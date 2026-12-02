@@ -135,6 +135,22 @@ def fetch_telegram(channel: dict, max_age_hours: int = 48) -> list[dict]:
     return items
 
 
+def telegram_diag(channel: dict) -> str:
+    """Why a channel gives no headlines: page, number of posts, posts with text, newest post."""
+    handle = channel["handle"].lstrip("@").split("/")[-1]
+    try:
+        req = urllib.request.Request(f"https://t.me/s/{handle}", headers={"User-Agent": UA})
+        page = urllib.request.urlopen(req, timeout=25).read().decode("utf-8", "replace")
+    except Exception as e:  # noqa: BLE001
+        return f"page did not load: {e}"
+    if "tgme_channel_info" not in page and "tgme_widget_message" not in page:
+        return "no public preview: private channel, a bot, or a person, not a public channel"
+    blocks = TG_MSG.findall(page)
+    texts = sum(1 for b in blocks if TG_TEXT.search(b))
+    times = sorted(m.group(1)[:10] for b in blocks if (m := TG_TIME.search(b)))
+    return f"{len(blocks)} posts, {texts} with text, newest {times[-1] if times else 'unknown'}"
+
+
 # ---------- Facebook tip line ----------
 def load_tips(max_age_days: int = 3) -> list[dict]:
     """Facebook posts the editor added to tips.yaml (by hand or with the 'Add a Facebook tip' workflow)."""
@@ -196,7 +212,8 @@ def feedcheck(cfg: dict, probe: bool = False) -> str:
     for f in cfg.get("feeds") or []:
         rows.append(f"| {f['name']} | {len(parse_feed(f, 72))} |")
     for c in cfg.get("telegram_channels") or []:
-        rows.append(f"| Telegram – {c['name']} | {len(fetch_telegram(c, 72))} |")
+        n = len(fetch_telegram(c, 72))
+        rows.append(f"| Telegram – {c['name']} | {n}{'' if n else ' (' + telegram_diag(c) + ')'} |")
     if probe:                       # which way of searching Google News in Khmer gives results
         rows += ["", "## Khmer search formats", "", "| Query | Edition | when | Headlines |", "|---|---|---|---|"]
         for q in ["កម្ពុជា", "ភ្នំពេញ", "អាស៊ាន", "ថៃ", "វៀតណាម", "ខ្មែរ", "សៀមរាប", "ក្រសួង", "ចិន", "អាមេរិក",
