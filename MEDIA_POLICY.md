@@ -20,8 +20,8 @@ not permission. So every story uses up-to-date photos and video **only in these 
 
 - Downloading or re-uploading someone else's photo or video, even with a credit, even without ads.
 - Screenshots of other outlets' photos or video.
-- AI-generated images presented as news photos. An AI or drawn **illustration** is allowed only for explainers,
-  clearly labelled "Illustration", never showing real people or a real event as if it happened.
+- **Any AI-generated image or video, for any purpose.** Khmer-Asian News never uses AI to make pictures.
+  Only real, existing photos and video from the internet, used in the ways listed above.
 
 ## Every photo or video shows
 
