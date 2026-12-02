@@ -182,4 +182,5 @@ telegram_channels:
   - {name: "Kampuchea Thmey", handle: "kampucheathmeytv", outlet: "Kampuchea Thmey", lang: km}
   - {name: "Sabay", handle: "sabaydigital", outlet: "Sabay", lang: km, enabled: false}   # newest post 20 Nov 2026: not active
   - {name: "Post Khmer", handle: "khmerpost", outlet: "Post Khmer", lang: km}
+  - {name: "AMS Plus", handle: "amsplus", outlet: "AMS", lang: km}
   # - {name: "Outlet name", handle: "handle-from-t.me", outlet: "Outlet name", lang: km}
