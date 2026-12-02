@@ -141,15 +141,10 @@ owners:
 #    `topic` = the topic given to a headline that matches no topic word. `lang` = km or en.
 google_news:
   # --- Khmer ---
-  - {name: "សេដ្ឋកិច្ច (economy)",       lang: km, topic: economy, q: "សេដ្ឋកិច្ច OR អតិផរណា OR អត្រាប្តូរប្រាក់ OR ការនាំចេញ OR ពាណិជ្ជកម្ម OR ថ្លៃប្រេង"}
-  - {name: "កសិផល នាំចេញ (farm exports)", lang: km, topic: economy, q: "(អង្ករ OR ស្រូវ OR ដំឡូងមី OR ស្វាយចន្ទី OR ម្រេច OR កៅស៊ូ) នាំចេញ"}
-  - {name: "ហេដ្ឋារចនាសម្ព័ន្ធ (infrastructure)", lang: km, topic: economy, q: "ផ្លូវល្បឿនលឿន OR កំពង់ផែ OR ផ្លូវដែក OR ព្រលានយន្តហោះ OR ហេដ្ឋារចនាសម្ព័ន្ធ"}
-  - {name: "វិនិយោគ (investment)",       lang: km, topic: invest,  q: "វិនិយោគ OR វិនិយោគិន OR \"តំបន់សេដ្ឋកិច្ចពិសេស\" OR \"គម្រោងវិនិយោគ\""}
-  - {name: "ទេសចរណ៍ (tourism)",          lang: km, topic: travel,  q: "ទេសចរណ៍ OR ទេសចរ OR ទិដ្ឋាការ OR \"ច្រកព្រំដែន\" OR ជើងហោះហើរ"}
-  - {name: "ពលករ (workers abroad)",     lang: km, topic: useful,  q: "ពលករ OR \"ពលករចំណាកស្រុក\" OR \"ការងារនៅបរទេស\" OR \"លិខិតអនុញ្ញាតការងារ\""}
-  - {name: "បោកប្រាស់ ទូទាត់ (scams, payments)", lang: km, topic: useful, q: "បោកប្រាស់ OR ឆបោក OR KHQR OR បាគង OR \"ផ្ញើប្រាក់\""}
-  - {name: "សហគ្រិន មេគង្គ (people, Mekong)", lang: km, topic: people, q: "សហគ្រិន OR កសិករ OR \"ទន្លេមេគង្គ\" OR ទឹកជំនន់ OR រាំងស្ងួត OR អាហារូបករណ៍"}
-  - {name: "អាស៊ាន (ASEAN)",             lang: km, topic: economy, q: "អាស៊ាន (សេដ្ឋកិច្ច OR ពាណិជ្ជកម្ម OR វិនិយោគ OR ទេសចរណ៍)"}
+  # Google News carries few Khmer-language stories: only broad names work (tested 2 Dec 2026: កម្ពុជា 74, ខ្មែរ 39,
+  # topic words like សេដ្ឋកិច្ច 0). The radar's own Khmer topic words then pick our topics out.
+  - {name: "កម្ពុជា (Cambodia, Khmer)", lang: km, q: "កម្ពុជា"}
+  - {name: "ខ្មែរ (Khmer)",             lang: km, q: "ខ្មែរ"}
   # --- English: Cambodia ---
   - {name: "Cambodia economy",          lang: en, topic: economy, q: "Cambodia (economy OR exports OR inflation OR tariff OR \"exchange rate\" OR garment OR rice)"}
   - {name: "Cambodia investment",       lang: en, topic: invest,  q: "Cambodia (investment OR investors OR \"special economic zone\" OR \"Council for the Development of Cambodia\")"}
@@ -169,7 +164,21 @@ google_news:
   - {name: "Migrant workers in ASEAN",  lang: en, topic: useful,  q: "(Thailand OR Malaysia OR Korea) \"migrant workers\" (Cambodian OR Cambodia OR ASEAN)"}
 
 # 2) Direct RSS feeds of outlets: {name, url, lang, topic}. A feed that fails is skipped and logged.
-feeds: []
+feeds:
+  - {name: "Koh Santepheap",        url: "https://kohsantepheapdaily.com.kh/feed", lang: km}
+  - {name: "Kampuchea Thmey",       url: "https://www.kampucheathmey.com/feed", lang: km}
+  - {name: "Rasmei Kampuchea",      url: "https://www.rasmeinews.com/feed", lang: km}
+  - {name: "Kampuchea Meas",        url: "https://kampucheameas.com/feed", lang: km}
+  - {name: "DAP News",              url: "https://www.dap-news.com/feed", lang: km}
+  - {name: "Thmey Thmey",           url: "https://www.thmeythmey.com/feed", lang: km}
+  - {name: "Fresh News",            url: "https://www.freshnewsasia.com/index.php/en/?format=feed&type=rss", lang: km}
+  - {name: "Post Khmer",            url: "https://www.postkhmer.com/rss.xml", lang: km}
+  - {name: "Sabay News",            url: "https://news.sabay.com.kh/rss", lang: km}
+  - {name: "AKP Khmer",             url: "https://www.akp.gov.kh/feed", lang: km}
+  - {name: "Khmer Times",           url: "https://www.khmertimeskh.com/feed/", lang: en}
+  - {name: "Kiripost",              url: "https://kiripost.com/feed", lang: en}
+  - {name: "Cambodianess",          url: "https://cambodianess.com/feed", lang: en}
+  - {name: "CNA Asia",              url: "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511", lang: en}
   # - {name: "Example outlet", url: "https://example.com/rss", lang: km, topic: economy}
 
 # 3) Public Telegram channels of news outlets. In the Telegram app, open the outlet's channel; its link is
