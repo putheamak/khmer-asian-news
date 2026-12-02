@@ -96,7 +96,7 @@ skip:
     unless: [scam, scams, fraud, phishing, fake job, migrant, បោកប្រាស់, ឆបោក, ការងារក្លែងក្លាយ, ពលករ]   # scam warnings stay
   celebrity:
     words: [celebrity, actress, actor, singer, concert, k-pop, kpop, influencer, tiktoker, dating, wedding of,
-            តារាចម្រៀង, តារាសម្តែង, ខ្សែភាពយន្ត, ប្រគុំតន្ត្រី]
+            តារាចម្រៀង, តារាសម្តែង, ខ្សែភាពយន្ត, ប្រគុំតន្ត្រី, ចម្រៀង, អ្នកចម្រៀង, ម្ចាស់សំឡេង]
     unless: []
   betting:
     words: [betting, casino, casinos, lottery, jackpot, gambling, ភ្នាល់, កាស៊ីណូ, ល្បែង, ឆ្នោតផ្គងរង្វាន់]
