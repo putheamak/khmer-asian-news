@@ -1,21 +1,19 @@
-# Khmer-Asian News · talking points (2026-12-02T15:14:13+00:00 UTC)
+# Khmer-Asian News · talking points (2026-12-02T16:40:57+00:00 UTC)
 
 Stories several independent outlets are covering now. Khmer first, then English.
 
 ## Khmer
 
-1. **នីសា ទម្លាក់ស្នាដៃចម្រៀងមួយបទ សាទរ «អាពាហ៍ពិពាហ៍ខ្មែរ» ក្លាយជាបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់ UNESCO** (3 outlets · people · cambodia)
-   - [Kampuchea Thmey](https://www.kampucheathmey.com/entertainment/1222963)
-   - [DAP News](https://dap-news.com/national/2026/12/02/650924/)
+1. **មោទនភាព​លើស​ពី​ពាក្យ​ថ្លែង​! «​អាពាហ៍ពិពាហ៍​ខ្មែរ​» ក្លាយជា​សម្បត្តិ​បេតិកភណ្ឌ​វប្បធម៌​អរូបី​នៃ​មនុស្សជាតិ​ជា​ផ្លូវការ​ហើយ​** (2 outlets · people · cambodia)
    - [Koh Santepheap](https://kohsantepheapdaily.com.kh/article/2320218.html)
    - [Kampuchea Thmey](https://www.kampucheathmey.com/local-news/1222881)
 
 ## English
 
-2. **Vietnam’s $480 Million AI Data Center Is About to Break Ground** (10 outlets · invest, economy · vietnam, asean, singapore)
+2. **Vietnam’s $480 Million AI Data Center Is About to Break Ground** (9 outlets · invest, economy · vietnam, asean, singapore)
    - [TechRepublic](https://news.google.com/rss/articles/CBMijgFBVV95cUxPY29hRmxjQlhNYV9qYldWVnJTLThyaUVHVktvWXB1WEhmQlloTGV1RW5tSnlobUp2V1dwVmt3MlhwY0gzNVhNcXZWbGxaX05UODFHT3QtcHdRMzI2RTE4MEpXU20xR0pseGw0YmNSU2hDcUlXR1Eya0tOTDItMi16ZXVhbEFBU0xSOVNpTTVB?oc=5)
    - [KuCoin](https://news.google.com/rss/articles/CBMimgFBVV95cUxNeDZYYXhxQ3BaVEdFcUY4RnpObUc1ZzdjRnBTMVhaTF9Eb1F4YnRrb1dlYTN5bEVwRDNfMXVldlJtY1U2eTk2eXU4ak83T3VQWHpVRFJUOUZRQkRzaXlSclFzdENDaUFzNThUd0M1LUszbGJXWEliSGVPM2NfdXpoOEZKcjkzQVhtMW84LWRIUWpnbVdsMXdpd1V3?oc=5)
-   - [Tuoi Tre News | The News Gateway to Vietnam](https://news.google.com/rss/articles/CBMiuAFBVV95cUxNczFKTThZa216V29tR0JNdG44NHc1bW5xOEViQzY1cEJyNXdXazRBRS1OMDV1QVdfM0dfLWJIWkdMSGdZeXV3U18zMFdxNko2aml2cndUUVZkSF9mNWY2UG5WODB2em9DVXhZQVlSVnVJR2JuU1QwbEIwNTBKYUJELUoyWlhzWVlLZFhXSWdqekxjb3d4X1E1YUVWaUZhMXRiR2JOYWRSWDJJaFN0ZUR1Y0tUVkJVVWpf?oc=5)
+   - [jiji press](https://news.google.com/rss/articles/CBMiY0FVX3lxTFBxVUNPYkVKWjRuOGlXcGNsM2g1eGVBRGhGYktSVkItZGtOcDFfR2Y4QnQ5RHlJUzhydzkwZ1VBQ2dxZ1Qwcng1enc0b3BRdkFPRjU5Qzh2dFBLMGZCNk9Ddi1NZw?oc=5)
    - [TNGlobal](https://news.google.com/rss/articles/CBMipwFBVV95cUxQZ2VWQmJQRjBoWkF4S29qSFdQTFE1TzhEUWR0WF9DMEVfaGdDVnA2bzd2TS16Z2NGVExPYVJadm5tbHBuTTVHUENMUWNEbHRlLWtCUWszckFpaFlyQUVfSElEMU1IZXlRQ1U2SG1WWkJBOHNVekVrdDItaUcyTngyU0tMcU10QjIzLWFlYkhhdkNkNkNybG1VZXo1WXgzanhpcFVBNTgwUQ?oc=5)
    - [NewsBreak: Local News & Alerts](https://news.google.com/rss/articles/CBMilwFBVV95cUxPZVcxM0p5cmdyLXJPOHE5RU13QlVXR0JpUUl0WjU5bWZxQkZkNXo4MnNTaWRYUlJjRnVTWWRJeE50VWg5ZEJha0hONTJRS1dXSmxZdWVaUllwQjBqTG52TjVka2k5UFNTeVFvZEdQSUNHVWVJSjE4YXNfb05yZVBXcldaRzR4RU5kUnpBdG5MN2lLOHBHbl9F?oc=5)
    - [Politico](https://news.google.com/rss/articles/CBMirAFBVV95cUxOQnpwczdJZ0hjT0JPckc1NGpiTDhLTEVsZGdjSDFmd2ZzVzBLXzNDZ0JOWnlLZkpsTTRkS1ZpNUtTa2NLWWtBeE9oQVRkb0hzZnhYeDZVd1ppdGpzLXUwVG5EUjNDVGZ2RGh0eFo4U3BoVHRmUW5lanRjeWhVUlo3M2I4bDd2bXdaVUhXLXFtb0Z4VERqWjJiQUF1QkdQdkFkSTdRU2Q3Q2VHRW5r?oc=5)
@@ -27,7 +25,7 @@ Stories several independent outlets are covering now. Khmer first, then English.
    - [KLSE Screener](https://news.google.com/rss/articles/CBMiuwFBVV95cUxPbkVmN3MydUZTSTQ2aDBqMmlxdkYtLUJTRFlPVTBNckdGeHR2MlczUHV4M01WVDZLMHNZMFpCenZpdkNYczdWenJxbzlUSy1pWG9kbUdDOUEtVUZjSDJFUHBvTlhjN2tIYzdVUW53a3RCRFdLQUdCNkd4MVE2NnM2eVFRQV9wQk4xZkFVaUtTSFFKdE8yQWxCb3dSbmpFVjNhUzcyazdnZWVHdlNwdnlVZFFZMXI3RnlURTZj?oc=5)
    - [The Edge Malaysia](https://news.google.com/rss/articles/CBMiUEFVX3lxTE5nZkdRaEYyYlhDQ1BFckpkSlR1ZjBQNEVjbllhczZITzNOek5LMXRXbUNBOWJqTEo0WUlyYnZoOXR6b2hlSGNtR0czQzhKdm12?oc=5)
 4. **Singapore, Vietnam ink agreements on business support, green aviation fuel project ahead of annual leaders' meeting** (6 outlets · economy, people, invest, travel · vietnam, singapore, cambodia, asean)
-   - [AsiaOne.com](https://news.google.com/rss/articles/CBMioAFBVV95cUxPZ19mS01OWnlEalZ3QkdnNkMtY2U1YngtVWxTV3Zpb1lqVkRReGc5eldQbDJIalVya05TX0tRdWVDVDhtd19Bd3RieUMwNUF3ak5wc0RvV21KWXBKRndEdGw1Nld6eEl0alFCM19rRTYyWHJJQVBtdXAxUlhMa09wek5iR05fTGlnRmQtdmk5RV9yUDdqX0ZBdjA2am82cEVR?oc=5)
+   - [AsiaOne](https://news.google.com/rss/articles/CBMioAFBVV95cUxPZ19mS01OWnlEalZ3QkdnNkMtY2U1YngtVWxTV3Zpb1lqVkRReGc5eldQbDJIalVya05TX0tRdWVDVDhtd19Bd3RieUMwNUF3ak5wc0RvV21KWXBKRndEdGw1Nld6eEl0alFCM19rRTYyWHJJQVBtdXAxUlhMa09wek5iR05fTGlnRmQtdmk5RV9yUDdqX0ZBdjA2am82cEVR?oc=5)
    - [Kiripost](https://news.google.com/rss/articles/CBMiqgFBVV95cUxNLUppa0FiUEkzRDJDOG05Nk1vVlRpNmZZUkJxR2ZZY05PN3EyeGpPNVJqWkt3REZBUFZqUllKTWlzcWRBdzhUV2dvNFRXNXREWnNhei0za2d1LTFtdEZUNXZnUk5JTWZVYWY4ZnhUQlJFazZ4TzliUl8tMVJrMHFTYVE1WFMxTzNsZlE1N3BjR0lVOEgxeGZTWGZPYVduYm5WcElpenRkSUF1QQ?oc=5)
    - [Kiripost](https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVWZCNVVDRENySzljWlRTSVFWRnFycHpVaHdEb1o3bW9rS3Fibnp5aU1JX3NYUFAyTk9LNnJpMXA5LW1CRnRvdVBoeTBoZnltUnRMSEpsak52Z01LZFZjV1F3bWFPNXh6ZDczanNVNnpzSnoxckVicVJBNmJpLVR2c1ZLTTFxVHRJcmQ0emJwMHFhUS1pZ09XUVMxOERKVUtCM245QmdlcVg?oc=5)
    - [The Straits Times](https://news.google.com/rss/articles/CBMitAFBVV95cUxNS0xkVnFaV1Nic0IxX09TWUNxY2wtcXFGTXdPczVaYnpxUXFxUVpzMzMzendrVzN6Q3VVMmJNeFhOZFFQSjlTUnQ5VjV1Rjl4RF9Pem44QmZkY1pROHRqQVRMQWR1bG5VRk1iZmhXaGJVY2ZpX3l1bnNzbkRDTlBydjNkdnRDbzdrUVVVY3hwVVcxUnRKNWpoMEppNngyWENCQ1hGMlhiYTR1N2tET0JORzN4Z2s?oc=5)
