@@ -123,3 +123,11 @@ def test_short_words_are_whole_words():
 def test_india_only_story_is_skipped():
     assert skip_reason("Air India gets ₹30,000 crore boost from Tata and Singapore Airlines", CFG) == "outside_region"
     assert skip_reason("India and Cambodia sign rice trade deal", CFG) is None
+
+
+def test_long_post_title_is_cut_to_one_line():
+    body = "PH leads discussion on ease of travel at ASEAN meeting\n\nMANILA – " + "word " * 100
+    rss = ("<?xml version='1.0'?><rss><channel><item><title><![CDATA[" + body + " - Facebook]]></title>"
+           "<link>https://news.google.com/rss/articles/x</link></item></channel></rss>")
+    out = parse_feed({"name": "GN", "url": "https://news.google.com/rss/search?q=x", "lang": "en"}, raw=rss)
+    assert out[0]["title"] == "PH leads discussion on ease of travel at ASEAN meeting"

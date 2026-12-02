@@ -67,6 +67,9 @@ def parse_feed(feed: dict, max_age_hours: int = 48, raw: bytes | str | None = No
         source = feed["name"]
         if "news.google.com" in feed.get("url", "") and " - " in title:      # "Headline - Publisher"
             title, source = title.rsplit(" - ", 1)
+        title = title.split("\n")[0].strip()
+        if len(title) > 200:                   # e.g. a whole Facebook post indexed by Google News
+            title = title[:197].rsplit(" ", 1)[0] + "…"
         if not title:
             continue
         summary = clean(e.get("summary", ""))[:600]

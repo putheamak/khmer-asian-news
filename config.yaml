@@ -102,7 +102,7 @@ skip:
     words: [betting, casino, casinos, lottery, jackpot, gambling, ភ្នាល់, កាស៊ីណូ, ល្បែង, ឆ្នោតផ្គងរង្វាន់]
     unless: []
   outside_region:             # e.g. Indian stories that only mention "Singapore Airlines"
-    words: [india, indian, rupee, crore, lakh, mumbai, delhi, bollywood]
+    words: [india, indian, rupee, crore, lakh, mumbai, delhi, bollywood, andaman, nicobar]
     unless: [cambodia, cambodian, asean, vietnam, thailand, laos, myanmar, malaysia, indonesia, philippines, brunei, timor,
              កម្ពុជា, អាស៊ាន]
   financial_tips:
@@ -189,7 +189,7 @@ telegram_channels:
   - {name: "CNC", handle: "cnc_hotnews", outlet: "CNC", lang: km}
   - {name: "Khmer Times", handle: "khmertimesbreakingnews", outlet: "Khmer Times", lang: en}
   - {name: "BTV News Cambodia", handle: "btvnewscambodia", outlet: "BTV", lang: km}
-  - {name: "BTV News Global", handle: "BTVNEWSGlobal", outlet: "BTV", lang: km}
+  - {name: "BTV News Global", handle: "BTVNEWSGlobal", outlet: "BTV", lang: en}
   - {name: "Bayon TV", handle: "bayontv", outlet: "Bayon TV", lang: km}
   - {name: "Phnom Penh Post", handle: "thephnompenhpost", outlet: "Phnom Penh Post", lang: en}
   # - {name: "Outlet name", handle: "handle-from-t.me", outlet: "Outlet name", lang: km}
