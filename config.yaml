@@ -184,4 +184,5 @@ telegram_channels:
   - {name: "Post Khmer", handle: "khmerpost", outlet: "Post Khmer", lang: km}
   - {name: "AMS Plus", handle: "amsplus", outlet: "AMS", lang: km, enabled: false}   # no public preview (2 Dec 2026)
   - {name: "CNC", handle: "cnc_hotnews", outlet: "CNC", lang: km}
+  - {name: "Khmer Times", handle: "khmertimesbreakingnews", outlet: "Khmer Times", lang: en}
   # - {name: "Outlet name", handle: "handle-from-t.me", outlet: "Outlet name", lang: km}
