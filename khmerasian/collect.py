@@ -39,10 +39,12 @@ def _published(entry) -> datetime | None:
     return None
 
 
-def google_news_url(q: str, when: str = "2d") -> str:
+EDITIONS = {"us": "&hl=en-US&gl=US&ceid=US:en", "kh": "&hl=km&gl=KH&ceid=KH:km", "sg": "&hl=en-SG&gl=SG&ceid=SG:en"}
+
+
+def google_news_url(q: str, when: str = "2d", edition: str = "us") -> str:
     query = f"{q} when:{when}" if when else q
-    return ("https://news.google.com/rss/search?q=" + urllib.parse.quote_plus(query)
-            + "&hl=en-US&gl=US&ceid=US:en")
+    return "https://news.google.com/rss/search?q=" + urllib.parse.quote_plus(query) + EDITIONS.get(edition, EDITIONS["us"])
 
 
 def parse_feed(feed: dict, max_age_hours: int = 48, raw: bytes | str | None = None) -> list[dict]:
@@ -165,7 +167,7 @@ def collect(cfg: dict) -> list[dict]:
     max_age = (cfg.get("radar") or {}).get("max_age_hours", 48)
     items: list[dict] = []
     for g in cfg.get("google_news") or []:
-        feed = {"name": f"Google News – {g['name']}", "url": google_news_url(g["q"], g.get("when", "2d")),
+        feed = {"name": f"Google News – {g['name']}", "url": google_news_url(g["q"], g.get("when", "2d"), g.get("edition", "us")),
                 "lang": g.get("lang", "en"), "topic": g.get("topic")}
         items += parse_feed(feed, max_age)
     for f in cfg.get("feeds") or []:
@@ -183,3 +185,27 @@ def collect(cfg: dict) -> list[dict]:
         out.append(it)
     log.info("Headlines collected: %d", len(out))
     return out
+
+
+def feedcheck(cfg: dict, probe: bool = False) -> str:
+    """How many headlines each source gives right now (written to data/feedcheck.md)."""
+    rows = ["# Source check", "", "| Source | Headlines |", "|---|---|"]
+    for g in cfg.get("google_news") or []:
+        f = {"name": g["name"], "url": google_news_url(g["q"], g.get("when", "2d"), g.get("edition", "us")), "lang": g.get("lang")}
+        rows.append(f"| Google News – {g['name']} | {len(parse_feed(f, 72))} |")
+    for f in cfg.get("feeds") or []:
+        rows.append(f"| {f['name']} | {len(parse_feed(f, 72))} |")
+    for c in cfg.get("telegram_channels") or []:
+        rows.append(f"| Telegram – {c['name']} | {len(fetch_telegram(c, 72))} |")
+    if probe:                       # which way of searching Google News in Khmer gives results
+        rows += ["", "## Khmer search formats", "", "| Query | Edition | when | Headlines |", "|---|---|---|---|"]
+        for q in ["សេដ្ឋកិច្ច", "ទេសចរណ៍", "កម្ពុជា", "សេដ្ឋកិច្ច OR ទេសចរណ៍", "(សេដ្ឋកិច្ច OR ទេសចរណ៍)", "Cambodia"]:
+            for ed in ("us", "kh"):
+                for when in ("2d", "7d", ""):
+                    n = len(parse_feed({"name": f"probe {q} {ed} {when}", "url": google_news_url(q, when, ed), "lang": "km"}, 24 * 30))
+                    rows.append(f"| {q} | {ed} | {when or '-'} | {n} |")
+    text = "\n".join(rows) + "\n"
+    from .common import DATA
+    DATA.mkdir(parents=True, exist_ok=True)
+    (DATA / "feedcheck.md").write_text(text, encoding="utf-8")
+    return text

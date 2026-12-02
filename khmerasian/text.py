@@ -64,6 +64,8 @@ def hit(keyword: str, text: str) -> bool:
     k = keyword.lower()
     if KHMER_RX.search(k):
         return k in text
+    if len(k) <= 4:            # short words and abbreviations must be whole words ('aff' not in 'affairs', 'tax' not in 'taxi')
+        return re.search(r"(?<![a-z0-9])" + re.escape(k) + r"s?(?![a-z0-9])", text) is not None
     return re.search(r"(?<![a-z0-9])" + re.escape(k), text) is not None
 
 

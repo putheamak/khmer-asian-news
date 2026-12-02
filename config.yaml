@@ -101,6 +101,10 @@ skip:
   betting:
     words: [betting, casino, casinos, lottery, jackpot, gambling, ភ្នាល់, កាស៊ីណូ, ល្បែង, ឆ្នោតផ្គងរង្វាន់]
     unless: []
+  outside_region:             # e.g. Indian stories that only mention "Singapore Airlines"
+    words: [india, indian, rupee, crore, lakh, mumbai, delhi, bollywood]
+    unless: [cambodia, cambodian, asean, vietnam, thailand, laos, myanmar, malaysia, indonesia, philippines, brunei, timor,
+             កម្ពុជា, អាស៊ាន]
   financial_tips:
     words: [stock tips, buy now, price prediction, price target, to the moon, crypto, bitcoin, forex signal, meme coin,
             គ្រីបតូ, ប៊ីតខញ]

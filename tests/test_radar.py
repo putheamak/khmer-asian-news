@@ -112,3 +112,14 @@ def test_telegram_preview_is_parsed():
                                           ("អង្ករ", "នាំចេញអង្ករ", True)])
 def test_keyword_match(word, text, ok):
     assert bool(hits([word], text)) is ok
+
+
+def test_short_words_are_whole_words():
+    assert skip_reason("2026 global affairs wrap-up", CFG) is None
+    assert skip_reason("Fitch affirms Malaysia rating", CFG) is None
+    assert skip_reason("Cambodia hosts AFF Championship", CFG) == "sport"
+
+
+def test_india_only_story_is_skipped():
+    assert skip_reason("Air India gets ₹30,000 crore boost from Tata and Singapore Airlines", CFG) == "outside_region"
+    assert skip_reason("India and Cambodia sign rice trade deal", CFG) is None
