@@ -167,18 +167,10 @@ google_news:
 feeds:
   - {name: "Koh Santepheap",        url: "https://kohsantepheapdaily.com.kh/feed", lang: km}
   - {name: "Kampuchea Thmey",       url: "https://www.kampucheathmey.com/feed", lang: km}
-  - {name: "Rasmei Kampuchea",      url: "https://www.rasmeinews.com/feed", lang: km}
-  - {name: "Kampuchea Meas",        url: "https://kampucheameas.com/feed", lang: km}
   - {name: "DAP News",              url: "https://www.dap-news.com/feed", lang: km}
-  - {name: "Thmey Thmey",           url: "https://www.thmeythmey.com/feed", lang: km}
-  - {name: "Fresh News",            url: "https://www.freshnewsasia.com/index.php/en/?format=feed&type=rss", lang: km}
-  - {name: "Post Khmer",            url: "https://www.postkhmer.com/rss.xml", lang: km}
-  - {name: "Sabay News",            url: "https://news.sabay.com.kh/rss", lang: km}
-  - {name: "AKP Khmer",             url: "https://www.akp.gov.kh/feed", lang: km}
-  - {name: "Khmer Times",           url: "https://www.khmertimeskh.com/feed/", lang: en}
-  - {name: "Kiripost",              url: "https://kiripost.com/feed", lang: en}
-  - {name: "Cambodianess",          url: "https://cambodianess.com/feed", lang: en}
   - {name: "CNA Asia",              url: "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511", lang: en}
+  # Tested 2 Dec 2026 and gave no headlines (no feed at that address): Rasmei, Kampuchea Meas, Thmey Thmey,
+  # Fresh News, Post Khmer, Sabay, AKP, Khmer Times (malformed), Kiripost, Cambodianess. Use their Telegram channels.
   # - {name: "Example outlet", url: "https://example.com/rss", lang: km, topic: economy}
 
 # 3) Public Telegram channels of news outlets. In the Telegram app, open the outlet's channel; its link is
