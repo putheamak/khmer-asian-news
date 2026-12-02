@@ -111,7 +111,7 @@ skip:
     unless: []
 
 # Not dropped, but marked ⚠️ in the digest: write these only with care, facts and official sources.
-sensitive: [border dispute, border clash, ceasefire, troops, military, soldiers, armed, landmine, sovereignty, land dispute,
+sensitive: [war, fighters, mercenary, mercenaries, ukraine, សង្គ្រាម, border dispute, border clash, ceasefire, troops, military, soldiers, armed, landmine, sovereignty, land dispute,
             eviction, ជម្លោះ, ប៉ះទង្គិច, បទឈប់បាញ់, ទាហាន, យោធា, កងទ័ព, អធិបតេយ្យភាព, គ្រាប់មីន, ដីធ្លី, បណ្តេញចេញ]
 
 # ---------------------------------------------------------------------------------------------
@@ -129,6 +129,9 @@ owners:
   koh-santepheap: ["koh santepheap", "kohsantepheap"]
   thmey-thmey: ["thmey thmey", "thmeythmey"]
   sabay: ["sabay"]
+  btv: ["btv"]
+  bayon-tv: ["bayon tv", "bayontv"]
+  cnc: ["cnc"]
   cna: ["cna", "channel newsasia", "channelnewsasia"]
   nikkei: ["nikkei"]
   reuters: ["reuters"]
@@ -185,4 +188,7 @@ telegram_channels:
   - {name: "AMS Plus", handle: "amsplus", outlet: "AMS", lang: km, enabled: false}   # no public preview (2 Dec 2026)
   - {name: "CNC", handle: "cnc_hotnews", outlet: "CNC", lang: km}
   - {name: "Khmer Times", handle: "khmertimesbreakingnews", outlet: "Khmer Times", lang: en}
+  - {name: "BTV News Cambodia", handle: "btvnewscambodia", outlet: "BTV", lang: km}
+  - {name: "BTV News Global", handle: "BTVNEWSGlobal", outlet: "BTV", lang: km}
+  - {name: "Bayon TV", handle: "bayontv", outlet: "Bayon TV", lang: km}
   # - {name: "Outlet name", handle: "handle-from-t.me", outlet: "Outlet name", lang: km}
