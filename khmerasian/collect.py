@@ -212,6 +212,9 @@ def feedcheck(cfg: dict, probe: bool = False) -> str:
     for f in cfg.get("feeds") or []:
         rows.append(f"| {f['name']} | {len(parse_feed(f, 72))} |")
     for c in cfg.get("telegram_channels") or []:
+        if c.get("enabled", True) is False:
+            rows.append(f"| Telegram – {c['name']} | off |")
+            continue
         n = len(fetch_telegram(c, 72))
         rows.append(f"| Telegram – {c['name']} | {n}{'' if n else ' (' + telegram_diag(c) + ')'} |")
     if probe:                       # which way of searching Google News in Khmer gives results
