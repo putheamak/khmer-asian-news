@@ -199,9 +199,10 @@ def feedcheck(cfg: dict, probe: bool = False) -> str:
         rows.append(f"| Telegram – {c['name']} | {len(fetch_telegram(c, 72))} |")
     if probe:                       # which way of searching Google News in Khmer gives results
         rows += ["", "## Khmer search formats", "", "| Query | Edition | when | Headlines |", "|---|---|---|---|"]
-        for q in ["សេដ្ឋកិច្ច", "ទេសចរណ៍", "កម្ពុជា", "សេដ្ឋកិច្ច OR ទេសចរណ៍", "(សេដ្ឋកិច្ច OR ទេសចរណ៍)", "Cambodia"]:
-            for ed in ("us", "kh"):
-                for when in ("2d", "7d", ""):
+        for q in ["កម្ពុជា", "ភ្នំពេញ", "អាស៊ាន", "ថៃ", "វៀតណាម", "ខ្មែរ", "សៀមរាប", "ក្រសួង", "ចិន", "អាមេរិក",
+                  "កម្ពុជា OR ភ្នំពេញ", "កម្ពុជា អង្ករ", "កម្ពុជា ទេសចរ", "site:freshnewsasia.com", "site:kohsantepheapdaily.com.kh"]:
+            for ed in ("us",):
+                for when in ("2d",):
                     n = len(parse_feed({"name": f"probe {q} {ed} {when}", "url": google_news_url(q, when, ed), "lang": "km"}, 24 * 30))
                     rows.append(f"| {q} | {ed} | {when or '-'} | {n} |")
     text = "\n".join(rows) + "\n"
