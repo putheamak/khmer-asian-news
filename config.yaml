@@ -176,5 +176,6 @@ feeds:
 # 3) Public Telegram channels of news outlets. In the Telegram app, open the outlet's channel; its link is
 #    t.me/<handle>. Add one line per channel. `outlet` must match a name in `owners`, so the outlet's website
 #    and its Telegram channel count as ONE outlet.
-telegram_channels: []
-  # - {name: "Fresh News (Telegram)", handle: "PUT-HANDLE-HERE", outlet: "Fresh News", lang: km}
+telegram_channels:
+  - {name: "Fresh News", handle: "freshnewsasia", outlet: "Fresh News", lang: km}
+  # - {name: "Outlet name", handle: "handle-from-t.me", outlet: "Outlet name", lang: km}
