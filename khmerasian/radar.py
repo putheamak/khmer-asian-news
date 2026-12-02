@@ -86,7 +86,7 @@ def group(items: list[dict], cfg: dict) -> list[dict]:
     for it in sorted(newest, key=lambda x: x["origin"] == "tip"):      # news first (newest leads), tips last
         g = next((g for g in groups if same_story(g["lead"], it, rare)), None)
         if g is None:
-            g = {"lead": it, "lang": it["lang"], "refs": [], "outlets": set(), "tips": 0,
+            g = {"lead": it, "lang": it["lang"], "refs": [], "outlets": set(), "tips": 0, "media": [],
                  "topics": [], "countries": [], "sensitive": False, "latest": None}
             groups.append(g)
         if it["origin"] == "tip":
@@ -97,6 +97,9 @@ def group(items: list[dict], cfg: dict) -> list[dict]:
                 g["outlets"].add(k)
         if not any(r["link"] == it["link"] for r in g["refs"]):
             g["refs"].append({"source": it["source"], "link": it["link"], "title": it["title"], "origin": it["origin"]})
+        if it.get("media") and not any(m["link"] == it["link"] for m in g["media"]):
+            g["media"].append({"type": it["media"], "link": it["link"], "source": it["source"],
+                               "published": it.get("published")})
         for t in it["topics"]:
             if t not in g["topics"]:
                 g["topics"].append(t)
@@ -149,7 +152,8 @@ def rank(cfg: dict, items: list[dict], prev: dict | None = None) -> dict:
         growth = n - prev_n.get(key, n)
         s = {"key": key, "title": it["title"], "lang": g["lang"], "outlets": n, "growth": growth, "tips": g["tips"],
              "topics": g["topics"], "countries": g["countries"], "sensitive": g["sensitive"],
-             "heat": heat(n, growth, age_h, g["countries"], g["tips"], w), "latest": g["latest"], "refs": g["refs"][:8]}
+             "heat": heat(n, growth, age_h, g["countries"], g["tips"], w), "latest": g["latest"], "refs": g["refs"][:8],
+             "media": sorted(g["media"], key=lambda m: m.get("published") or "", reverse=True)[:4]}
         if n >= rc.get("min_outlets", 2):
             stories.append(s)
         elif g["tips"]:
@@ -211,9 +215,11 @@ def _line(i, s, cfg) -> list[str]:
     rise = f", +{s['growth']} since last scan" if s.get("growth", 0) > 0 else ""
     extra = (" · 📘 Facebook tip" if s.get("tips") else "") + (" · ⚠️ sensitive: check carefully" if s["sensitive"] else "")
     src = ", ".join(dict.fromkeys(r["source"] for r in s["refs"]))
-    return [f"{i}. {s['title']}",
-            f"   {s['outlets']} outlet(s){rise} · {topic} · {where}{extra}",
-            f"   {src[:160]}", ""]
+    media = s.get("media") or []
+    out = [f"{i}. {s['title']}", f"   {s['outlets']} outlet(s){rise} · {topic} · {where}{extra}", f"   {src[:160]}"]
+    if media:
+        out.append("   " + " ".join(("🎬 " if m["type"] == "video" else "📷 ") + m["link"] for m in media[:2]))
+    return out + [""]
 
 
 def message(data: dict, cfg: dict) -> str:
@@ -249,6 +255,8 @@ def save_md(data: dict, cfg: dict) -> None:
             rows.append(f"{n}. **{s['title']}** ({s['outlets']} outlets · {', '.join(s['topics'])} · "
                         f"{', '.join(s['countries']) or '—'}{flags})")
             rows += [f"   - [{r['source']}]({r['link']})" for r in s["refs"][:6] if r["link"]]
+            for m in s.get("media") or []:
+                rows.append(f"   - {'🎬 video' if m['type'] == 'video' else '📷 photo'} to embed (credit {m['source']}): {m['link']}")
         rows.append("")
     if data.get("tips"):
         rows += ["## Facebook tips that need a news source", ""]

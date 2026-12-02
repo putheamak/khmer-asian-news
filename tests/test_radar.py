@@ -131,3 +131,16 @@ def test_long_post_title_is_cut_to_one_line():
            "<link>https://news.google.com/rss/articles/x</link></item></channel></rss>")
     out = parse_feed({"name": "GN", "url": "https://news.google.com/rss/search?q=x", "lang": "en"}, raw=rss)
     assert out[0]["title"] == "PH leads discussion on ease of travel at ASEAN meeting"
+
+
+def test_telegram_photo_is_kept_as_embed_link():
+    page = """<div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message" data-post="demo/7">
+    <a class="tgme_widget_message_photo_wrap" style="background-image:url('https://cdn/x.jpg')"></a>
+    <div class="tgme_widget_message_text js-message_text">Cambodia rice exports to China rise 20 percent this year</div>
+    <time datetime="%s">10:00</time></div></div>""" % NOW.isoformat()
+    out = parse_telegram({"name": "Demo", "handle": "demo", "lang": "en"}, page)
+    assert out[0]["media"] == "photo"
+    other = item("Cambodia rice exports to China rise by 20 percent", "Khmer Times", "https://khmertimeskh.com/r")
+    data = rank(CFG, out + [other])
+    m = data["lists"]["en"][0]["media"]
+    assert m and m[0]["link"] == "https://t.me/demo/7" and m[0]["type"] == "photo"

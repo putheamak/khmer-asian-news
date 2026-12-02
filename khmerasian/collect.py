@@ -115,11 +115,14 @@ def parse_telegram(channel: dict, page: str, max_age_hours: int = 48) -> list[di
         if pub and pub < cutoff:
             continue
         link = f"https://t.me/{post.group(1)}"
+        media = ("video" if ("tgme_widget_message_video" in block or "message_video_player" in block)
+                 else "photo" if "tgme_widget_message_photo" in block else None)
         items.append({
             "id": short_hash(link), "title": title, "summary": " ".join(lines[1:3])[:600], "link": link,
             "source": channel.get("outlet") or channel["name"], "feed": f"Telegram – {channel['name']}",
             "lang": "km" if is_khmer(title) else channel.get("lang", "en"),
             "published": pub.isoformat() if pub else None, "topic_hint": channel.get("topic"), "origin": "telegram",
+            "media": media,
         })
     return items
 

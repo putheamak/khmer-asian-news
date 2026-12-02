@@ -31,6 +31,11 @@ All of this is in `config.yaml` (`topics`, `skip`).
 6. Daily mix: the best Economy, Travel, Useful and People story are listed first when they exist.
 7. Stories marked ⚠️ (border, military, land disputes) are listed but need extra care.
 
+## Photos and video
+
+Free for readers, open source, no AdSense. Every talking point lists the newest **photo (📷) and video (🎬) posts**
+from the Telegram channels that covered it, ready to embed with credit. Full rule: [MEDIA_POLICY.md](MEDIA_POLICY.md).
+
 ## Sources
 
 - **Google News searches** in Khmer and English (`google_news` in `config.yaml`).
