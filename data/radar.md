@@ -1,59 +1,64 @@
-# Khmer-Asian News · talking points (2026-12-02T17:02:47+00:00 UTC)
+# Khmer-Asian News · talking points (2026-12-02T17:14:12+00:00 UTC)
 
 Stories several independent outlets are covering now. Khmer first, then English.
 
 ## Khmer
 
-1. **មោទនភាពជាតិ! «ពិធីមង្គលការប្រពៃណីខ្មែរ» ត្រូវបានចុះក្នុងបញ្ជីបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការ UNESCO ខណៈកម្ពុជាប្តេជ្ញាបន្តអភិរក្ស និងលើកកម្ពស់** (5 outlets · people · cambodia)
+1. **មោទនភាពជាតិ! «ពិធីមង្គលការប្រពៃណីខ្មែរ» ត្រូវបានចុះក្នុងបញ្ជីបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការ UNESCO ខណៈកម្ពុជាប្តេជ្ញាបន្តអភិរក្ស និងលើកកម្ពស់** (6 outlets · people · cambodia)
    - [CNC](https://t.me/cnc_hotnews/130199)
    - [Post Khmer](https://t.me/khmerpost/54882)
    - [CNC](https://t.me/cnc_hotnews/130195)
    - [CNC](https://t.me/cnc_hotnews/130193)
    - [Fresh News](https://t.me/freshnewsasia/310739)
    - [Fresh News](https://t.me/freshnewsasia/310738)
-2. **បណ្ឌិត យង់ ពៅ៖ ការចុះបញ្ជីប្រពៃណីអាពាហ៍ពិពាហ៍ជាបេតិកភណ្ឌពិភពលោក ឆ្លុះបញ្ចាំងពីអារ្យធម៌ខ្មែរនិងរួមចំណែកការអភិរក្សវប្បធម៌ដ៏ផូរផង់** (2 outlets · people, travel · cambodia, laos)
-   - [Fresh News](https://t.me/freshnewsasia/310745)
-   - [DAP News](https://dap-news.com/national/2026/12/02/650967/)
-   - [DAP News](https://dap-news.com/national/2026/12/02/650924/)
-3. **EXPERTS: FUNAN TECHO CANAL TO DRIVE TRADE, INVESTMENT AND ECONOMIC GROWTH** (2 outlets · economy, invest · —)
-   - [BTV](https://t.me/BTVNEWSGlobal/9766)
-   - [Khmer Times](https://news.google.com/rss/articles/CBMilAFBVV95cUxQQU9nengtN2RVdkFnb1dGbmxESFVseFhqcEVsYWpXT1E2SHNSNHJHMzAyemFEVnpSMENvZnFBSDUxcVBRandYdkdDYTc0eENsRkt6WW10N3NVR3JMSDdYal9IQld0dk9kNEtoeTBqWkJDSjlwUDB5SkY3Z3VsSy1feHpUSGlIT0M2Vk1vb1dZYzJDelRy?oc=5)
+   - 📷 photo to embed (credit CNC): https://t.me/cnc_hotnews/130199
+   - 🎬 video to embed (credit Post Khmer): https://t.me/khmerpost/54882
+   - 🎬 video to embed (credit CNC): https://t.me/cnc_hotnews/130195
+   - 🎬 video to embed (credit CNC): https://t.me/cnc_hotnews/130193
+2. **រដ្ឋបាលរាជធានីភ្នំពេញ ជូនដំណឹងស្តីពីការបញ្ចៀសចរាចរយានយន្តគ្រប់ប្រភេទជាបណ្តោះអាសន្ន ដើម្បីបង្កលក្ខណៈងាយស្រួលដល់ការរៀបចំពិធីអបអរសាទរការដាក់បញ្ចូល «អាពាហ៍ពិពាហ៍ខ្មែរ» ក្នុងបញ្ជីបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុ** (4 outlets · people · cambodia)
+   - [CNC](https://t.me/cnc_hotnews/130200)
+   - [Fresh News](https://t.me/freshnewsasia/310736)
+   - [Kampuchea Thmey](https://t.me/kampucheathmeytv/22058)
+   - [Bayon TV](https://t.me/bayontv/12361)
+   - [Bayon TV](https://t.me/bayontv/12354)
+   - [Kampuchea Thmey](https://www.kampucheathmey.com/local-news/1222881)
+   - 📷 photo to embed (credit CNC): https://t.me/cnc_hotnews/130200
+   - 📷 photo to embed (credit Fresh News): https://t.me/freshnewsasia/310736
+   - 🎬 video to embed (credit Kampuchea Thmey): https://t.me/kampucheathmeytv/22058
+   - 🎬 video to embed (credit Bayon TV): https://t.me/bayontv/12361
 
 ## English
 
-4. **PH leads discussion on ease of travel, efficient trade at ASEAN Transport Officials Meeting
-
-MANILA – Association of Southeast Asian Nations (ASEAN) officials on Wednesday finalized priority measures and policies that would improve ease of travel and regional trade for discussion at the ASEAN-Senior Transport Officials Meeting (ASEAN STOM) in Tagaytay City. 
-
-Department of Transportation (DOTr) Undersecretary for Planning and Project Development Atty. Nicasio Conti said the three-day meeting of ASEAN senior transport officials was guided by the ASEAN Transport Sector Plan (ATSP) 2026-2030, which aims to strengthen regional connectivity, enhance competitiveness, and promote sustainable and smart mobility across all member states.
-
-Conti said the policies and measures to be elevated to the Transport Ministers are consistent with the priorities of the Philippine government.
-
-“These priorities are also aligned with the directives of President Ferdinand R. Marcos Jr. to improve transport co** (11 outlets · economy, travel, invest, people, useful · philippines, asean, vietnam, singapore, cambodia)
-   - [Facebook](https://news.google.com/rss/articles/CBMi1AFBVV95cUxPdkM5dG0wbjZqU3FBaW1UNnRBQnBkcS1fenBwZ0J6aVBkdW5HbjdTMUVQU2tjZUpEbnRjbEx4YllZak1mdXdjU1plLXhKUzNFLVVwOXRlNFh6ZTBLam51d3pJR2hYaFRtdWlLX1Z1ZkZtekowRGZmTkkyRXlidTh5NlJWSGdQQk9UclpoNlEtVWNpdC1memVsV3lSZnAxQ3pyVXVGQTlaa1JZUy0tTS1IY29PUldMZmxIQ2Ewb2Vob3Q3RUZTaFJsM2hWWjFndkFocThDdA?oc=5)
-   - [ACROFAN USA](https://news.google.com/rss/articles/CBMiXEFVX3lxTE5UYXVVc3dId0szSFI2Zjc2V1hHLWlpQ09TZjJDZEdWTVdsY0lYZjQzTGdRdm40QmpvZEh4SVlGTTRmaTJQQUs3QTJmc1JvUHhKWjVfeWlHZjlzUWls?oc=5)
-   - [Vietnam.vn](https://news.google.com/rss/articles/CBMioAFBVV95cUxQSGtacnBybVRfUFJGbXZLeVZ1cGFjcm1MSm5iT3ctcG9fQ0FqYWNENzZZMDZLSTgyZmVZWXA1eWZGYmdsbDVXcTZYZXdDSHBfY1RCZDhrX0Y3Ny1jSkhoTVdSZWo0dVdMV01FRnFvc2xTVDVDSzBVZE9ocGNkMG5JUmsxZWNDQ0UxX2ZQQ2FBaHAxbEN2dnJNYUpZVWpPNVp0?oc=5)
+3. **GraphicAnalysis: China-ASEAN free trade pact enters new phase through shared rules, not just tariff cuts** (7 outlets · economy · asean)
+   - [Global Times](https://news.google.com/rss/articles/CBMiYkFVX3lxTE5wdWo0bkZ0VEtKQ0R0M2hVa25NWnNzTnMtQ3VLUGd0alp2QVNMaTRjMkJLb2thdlVEVHNJbmhDYm5ZUTdzTXdSckRkUXp6bktmbGZrTWFtcEI0ano1MWdqMVhB?oc=5)
+   - [UA.NEWS](https://news.google.com/rss/articles/CBMirAFBVV95cUxPUmY3X1l2VWs3YVp1T1hWV3lWLU45YmZXYUUtOHhHVzhiZTR6ZXB0SU9OZVFlTms3TXFOOTBUZ3VGUXNjNnVwb3pSOF9wUS1nOXlBZEhXOUEtSVIzVDU3MjZjRHhxb01pdDkyb2hhczRGby1NTVhKWkkzMkVMeFFvOWVMYWh0SXBsRXRpOG9Xd1UwZS0yOXdZN2piOGFlLV82YTFlMXNfeTN5aU5K?oc=5)
+   - [Chiang Rai Times](https://news.google.com/rss/articles/CBMieEFVX3lxTE1XdmlBbFpiX3hXUUlxcml0WnR0NE5KZ0xVRUVoS2JvVTV5OHk4MDExWFhPYUZGQVBCdXZYZ0cxVTVWWHhkQ3hGb3FKWnZYQ3hxRzdfS3hKX3JzMzZoUHItVjFCaVVFVUVKbUpkdVBZREZ0NUd5MTI0Vw?oc=5)
+   - [Khaosod English](https://news.google.com/rss/articles/CBMiwAFBVV95cUxPQ0JZeHpCeDZ2QmtEd1lXWVl3OGpJajlFWjVPeDdOR1k4MDR2Um9VX1U5TEZsTWtfX1NMWFZEdzM2N1R5TU9aaFdRNlg2VTc0dXRnR2REVG9TZEdJMjAwZFJWUjk4bkY3U0ljX1pkZDh2c29rdUtqZ3hydnhCT1VnR05UY09UT2ZpeldpakFNcFF1NmlTX1JRVWxET3ZWT0stOHFQZlZ0d3JhclFvdmphWHppZlFLRmJ2WWxUSE13WTTSAcYBQVVfeXFMTXpwX25ZNk1VaXJFQzVKX0N1WHY4UmdxWFM0ZmZwbFFOTFdPUzlJX3lNVS1ZSVcwazY0QjBFUnJ1WDRJWk5XU2EyR2h2MjJxVHZtS2F3YjY5LWdiSTV0cWN6M1ZQci1LM0VDUkk0VFBiX3FyaElMSFNILUdORkxydktyTEVwckp2ZzVWTDBpLWF0OXVuSk5kbXJrYmgtTERTbWpwdFM2bUNWSUtyVXZsWm9aTHd0RGtxZzQ5SktKRWV3dEFkOWV3?oc=5)
+   - [Belt and Road Portal](https://news.google.com/rss/articles/CBMiV0FVX3lxTE1vX0U4NVZ4M0E3bUNITXNSQ1lSWjl6VjJ6N0xuRXJPQ08xTEhwMWVsLVhpTGNZNk85a2xnblZGQVdIS05zdldNT0NxZ3FHYXdZVEVfN0pSQQ?oc=5)
+   - [CGTN](https://news.google.com/rss/articles/CBMiuAFBVV95cUxOZHhRc1hUMVFqelEzMzJBQVIyLXBqcmtTTEtUWHFWeEhiWTJnakRTa0tlanN3WEtybDNtQll3YUVoUllEUkJPMDlkNHVEakEwQlZQZEJoZmpKREVsSksyWlE3cVpVM01LS19LbTkzQjROY3JIbHY2Y1N1OU9mWGwzcVNiRDJTajlhVnlTR0ZwV3puRWdjaFJHVXAtRldKNWpsaHE4VzI2aERVTmlZV0pjdGxMMmVUamIt?oc=5)
+4. **Vietnam’s $480 Million AI Data Center Is About to Break Ground** (8 outlets · invest, economy · vietnam, asean, singapore)
+   - [TechRepublic](https://news.google.com/rss/articles/CBMijgFBVV95cUxPY29hRmxjQlhNYV9qYldWVnJTLThyaUVHVktvWXB1WEhmQlloTGV1RW5tSnlobUp2V1dwVmt3MlhwY0gzNVhNcXZWbGxaX05UODFHT3QtcHdRMzI2RTE4MEpXU20xR0pseGw0YmNSU2hDcUlXR1Eya0tOTDItMi16ZXVhbEFBU0xSOVNpTTVB?oc=5)
+   - [KuCoin](https://news.google.com/rss/articles/CBMimgFBVV95cUxNeDZYYXhxQ3BaVEdFcUY4RnpObUc1ZzdjRnBTMVhaTF9Eb1F4YnRrb1dlYTN5bEVwRDNfMXVldlJtY1U2eTk2eXU4ak83T3VQWHpVRFJUOUZRQkRzaXlSclFzdENDaUFzNThUd0M1LUszbGJXWEliSGVPM2NfdXpoOEZKcjkzQVhtMW84LWRIUWpnbVdsMXdpd1V3?oc=5)
+   - [Tuoi Tre News | The News Gateway to Vietnam](https://news.google.com/rss/articles/CBMiuAFBVV95cUxNczFKTThZa216V29tR0JNdG44NHc1bW5xOEViQzY1cEJyNXdXazRBRS1OMDV1QVdfM0dfLWJIWkdMSGdZeXV3U18zMFdxNko2aml2cndUUVZkSF9mNWY2UG5WODB2em9DVXhZQVlSVnVJR2JuU1QwbEIwNTBKYUJELUoyWlhzWVlLZFhXSWdqekxjb3d4X1E1YUVWaUZhMXRiR2JOYWRSWDJJaFN0ZUR1Y0tUVkJVVWpf?oc=5)
+   - [TNGlobal](https://news.google.com/rss/articles/CBMipwFBVV95cUxQZ2VWQmJQRjBoWkF4S29qSFdQTFE1TzhEUWR0WF9DMEVfaGdDVnA2bzd2TS16Z2NGVExPYVJadm5tbHBuTTVHUENMUWNEbHRlLWtCUWszckFpaFlyQUVfSElEMU1IZXlRQ1U2SG1WWkJBOHNVekVrdDItaUcyTngyU0tMcU10QjIzLWFlYkhhdkNkNkNybG1VZXo1WXgzanhpcFVBNTgwUQ?oc=5)
+   - [Politico](https://news.google.com/rss/articles/CBMirAFBVV95cUxOQnpwczdJZ0hjT0JPckc1NGpiTDhLTEVsZGdjSDFmd2ZzVzBLXzNDZ0JOWnlLZkpsTTRkS1ZpNUtTa2NLWWtBeE9oQVRkb0hzZnhYeDZVd1ppdGpzLXUwVG5EUjNDVGZ2RGh0eFo4U3BoVHRmUW5lanRjeWhVUlo3M2I4bDd2bXdaVUhXLXFtb0Z4VERqWjJiQUF1QkdQdkFkSTdRU2Q3Q2VHRW5r?oc=5)
+   - [VnExpress International](https://news.google.com/rss/articles/CBMivwFBVV95cUxOVFMxTWtYZTU3eU1zVExOOXhnWXhEMEhsSklUaGlqUU1QeGMwb0FHd0c4NVNiWTVLNU5pQ2JRS0NxWkRtam5FYzZxenZYNkNGVmoxRTUyQTJCY0VXQ2tjbFRfSktoYjFIU0FoN3lXSWF6Vzh5YzA2NEVqb1huZ3NzX2xOVS1tT1VlUFNmdXIyZFR5V01sZk40WG9HMmhuczItTmxEZjQ5UjZ2ZjR0X25jWWtSTVpjRzd4OGNGdkl5VQ?oc=5)
+5. **Singapore, Vietnam ink agreements on business support, green aviation fuel project ahead of annual leaders' meeting** (6 outlets · economy, people, invest, travel · vietnam, singapore, cambodia, asean)
    - [AsiaOne](https://news.google.com/rss/articles/CBMioAFBVV95cUxPZ19mS01OWnlEalZ3QkdnNkMtY2U1YngtVWxTV3Zpb1lqVkRReGc5eldQbDJIalVya05TX0tRdWVDVDhtd19Bd3RieUMwNUF3ak5wc0RvV21KWXBKRndEdGw1Nld6eEl0alFCM19rRTYyWHJJQVBtdXAxUlhMa09wek5iR05fTGlnRmQtdmk5RV9yUDdqX0ZBdjA2am82cEVR?oc=5)
-   - [Vietnam+ (VietnamPlus)](https://news.google.com/rss/articles/CBMipwFBVV95cUxPMnUtXzF0UGhRNkxHNE5FT3ZnNmxteFBsTU95LU4zTDBXUnpBVmJBQjN6amllOWc2a2JVUkY2R0ZMcUloZ3l5SnFTNVVzUjYwMXNfTEZ1TFJzQlBrNkxjajA1Y0Jhc2N3czJiSHBRYzVFY3ZfNzlhaWZxMEw3cDlzSEpNaDkwWnNhTlM0bld6b2lMSUZOYUFvQy0zd3hfNFRqNDd3bUNRQQ?oc=5)
-   - [Vietnam.vn](https://news.google.com/rss/articles/CBMiiwJBVV95cUxOazQ3cE45YVRNeTN3WkpOWGl4cmp0STNhbWJ0U3Qzdkx4TjBUNnFhMlFhMk80dURTNjh0cGFZLTFYSnVVOTlQNFAxclVsenRzdG93VmlvMF9tMjFlZElGN3dhSEpIendKNDVfU1dlcXJnenNDeG9rU1V2aTBnRTB1WXVKMlNhU2xoNGZCa0VZZTZkXzdIS01lSzhZRU9sLUdfR3pwTGlFQkxpdm9XZFJaUkxRUzVwU1FBUGhOUk42TTZlOURVMXVLbWZBUUdfVm9SOTl5RndwbWxnZTJuSGdGZ1RfNjI5ekVPd205Sl94cWJHOGxrNURNcXNyRGFsZlBBX2VWeG9HWHkwenM?oc=5)
-5. **Electricity bills keep Laos inflation stuck at 7.7% in November** (9 outlets · economy, people · laos, thailand, indonesia)
-   - [IntelliNews](https://news.google.com/rss/articles/CBMinwFBVV95cUxNTVRWSkJMY0V2T0tleXk5XzlOWTFkT3NDeGVJNFNUSmNyeVJfV0FucTJ6d2gyX0lWbjJrVmVpWFk2S05PTHlQNUIzLXo4TXRGWlV6UXpJanJLbktUdlNIVnpOOC1fQTZiaXkxUDM5X1ZYVW1xMWJ4SkU2eVFzZWlmdUdUQXkzZHBaT3RVeWptdnR1RkhuQ3ZFOTZ0WThUc0E?oc=5)
-   - [Pattaya Mail](https://news.google.com/rss/articles/CBMi1gFBVV95cUxOQ2Y4eld2bnN4WlFTOWM4ZzZabmJqTFFXNEtVS1RhaWVUOUxaTmQ1ZVhoTXNjWXlycE9qZnNNRWhZOWluRVFjMUJfamRVaUNadFlOQ3g0NWVoa0k3WWZ3bDVnVVNyQXlMNUUyVEpqaFU5Ri1rOVpGbFZ2bEhPVllBc3VGOE05a0s2ZDFXMjFGc0RwcUhPZ1lPRElnb2xfSTk3ZTRuU2FPZ3FKRFRnTjZYRU9XeU9CVXd6eHFoc3loRWdReEJPQ0RhVW1CWTJIa0Q2QUtBX1lB?oc=5)
-   - [The Star](https://news.google.com/rss/articles/CBMi0gFBVV95cUxQMnhUREgzWTlOYi13M252VWhUZ1V3ZFlBTDFRbExsR1RkTFpudmVzeUhjY2dBb0Y2TjJoSGZtdTM1XzB2QXVYSTBSMkRzUXVtV01xWFBZRVBLeUNycWltRjB5c3E4T3l3SzIxWGxTT2I3VmVxaHBCcUpGeVA5NzZSS2lwOUd1OC1EYU9idFV0UFhwNlZYNDRtbGllcE94WXNlTTAxNzM3SUlla0puMEhSNTFJSkR2blZuV21oRGJPdHV5SzhtZ3RBaVFNOEVWTXNxNWc?oc=5)
-   - [BigGo Finance](https://news.google.com/rss/articles/CBMidkFVX3lxTE45WVZydHpSUXhIcXNuOWdjQlZVUnpib2hlc3NwTG0zbkQ3ejFMT3lqX1dJTVdnM1FjVldrbzgtX2NvYk1rVUhCc0FaVU9Mc2l1UWdxeVo3al8zWTJhMlRGR1FoNnNHMWRfa015aTBINUxESlhKYWc?oc=5)
-   - [KLSE Screener](https://news.google.com/rss/articles/CBMiuwFBVV95cUxPbkVmN3MydUZTSTQ2aDBqMmlxdkYtLUJTRFlPVTBNckdGeHR2MlczUHV4M01WVDZLMHNZMFpCenZpdkNYczdWenJxbzlUSy1pWG9kbUdDOUEtVUZjSDJFUHBvTlhjN2tIYzdVUW53a3RCRFdLQUdCNkd4MVE2NnM2eVFRQV9wQk4xZkFVaUtTSFFKdE8yQWxCb3dSbmpFVjNhUzcyazdnZWVHdlNwdnlVZFFZMXI3RnlURTZj?oc=5)
-   - [The Edge Malaysia](https://news.google.com/rss/articles/CBMiUEFVX3lxTE5nZkdRaEYyYlhDQ1BFckpkSlR1ZjBQNEVjbllhczZITzNOek5LMXRXbUNBOWJqTEo0WUlyYnZoOXR6b2hlSGNtR0czQzhKdm12?oc=5)
-6. **Singapore PM Lawrence Wong to visit Ho Chi Minh City** (5 outlets · invest, travel, economy · vietnam, singapore, thailand)
-   - [VnExpress International](https://news.google.com/rss/articles/CBMirAFBVV95cUxPZTh2c2VFMnM4cDR5X0dJWGtXNnNuVHVUYzVZbndQYzJHTWZvaFVxbnlNMTBNMXpGR2JyajZJajlweFJiUWQtemVRZjF6eU9KR2FkZV9uSm1iM19EeUN0U0ItdlBFdFdtektPYTFFdDNTN0ZuM2h6WmpfanB5emh5RmdUVVhnand4ZkttdjBPNGpUbElIRkpMdHJfQnhPS1plbmF1YjVNM1RfU0xo?oc=5)
+   - [Kiripost](https://news.google.com/rss/articles/CBMiqgFBVV95cUxNLUppa0FiUEkzRDJDOG05Nk1vVlRpNmZZUkJxR2ZZY05PN3EyeGpPNVJqWkt3REZBUFZqUllKTWlzcWRBdzhUV2dvNFRXNXREWnNhei0za2d1LTFtdEZUNXZnUk5JTWZVYWY4ZnhUQlJFazZ4TzliUl8tMVJrMHFTYVE1WFMxTzNsZlE1N3BjR0lVOEgxeGZTWGZPYVduYm5WcElpenRkSUF1QQ?oc=5)
+   - [Kiripost](https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVWZCNVVDRENySzljWlRTSVFWRnFycHpVaHdEb1o3bW9rS3Fibnp5aU1JX3NYUFAyTk9LNnJpMXA5LW1CRnRvdVBoeTBoZnltUnRMSEpsak52Z01LZFZjV1F3bWFPNXh6ZDczanNVNnpzSnoxckVicVJBNmJpLVR2c1ZLTTFxVHRJcmQ0emJwMHFhUS1pZ09XUVMxOERKVUtCM245QmdlcVg?oc=5)
    - [The Straits Times](https://news.google.com/rss/articles/CBMitAFBVV95cUxNS0xkVnFaV1Nic0IxX09TWUNxY2wtcXFGTXdPczVaYnpxUXFxUVpzMzMzendrVzN6Q3VVMmJNeFhOZFFQSjlTUnQ5VjV1Rjl4RF9Pem44QmZkY1pROHRqQVRMQWR1bG5VRk1iZmhXaGJVY2ZpX3l1bnNzbkRDTlBydjNkdnRDbzdrUVVVY3hwVVcxUnRKNWpoMEppNngyWENCQ1hGMlhiYTR1N2tET0JORzN4Z2s?oc=5)
-   - [Travel Daily News Asia-Pacific](https://news.google.com/rss/articles/CBMingFBVV95cUxNcS1oRzZxQVdSSzdiSUJKWXU2U0JoeER1U3RrSUcyVlNVc1JSYTdJRTNQUGhxdWNkblV5bjJaY18xNUFyWUF3aUppZDV2UEc2eTR0cm1Lc0U1a3M0WThyR0dxY0pEQ2YyWjFBNGVkNzk2clZnU2FaaHV5cmNQUGhNZTAxdDFiYVZPcHZRRDlwejZtVmtINEplTXZNWGJHQQ?oc=5)
-   - [Vietnam.vn](https://news.google.com/rss/articles/CBMiqAFBVV95cUxQTktzZEVoenhEZ0JSMzVqZkdCZHJ2TExHTlgxYTl5YWYzNG1IR1BzS1pYZDVrMy1XeFVaUDRFMTdzcDBXQm9UQzZFOUlQVjNUbEFfZ2NpS3duSTE3RTNSTm1BdjBDeExUckhlS2JiaUlJVW1nazItYUV4MDV4Nk52R0VwOUFsM3ZXWkRMZlBxOE1OSGdfZmFjWFhiMjRvQ1p3VWNCeGd0Wjg?oc=5)
-   - [Briefs Finance](https://news.google.com/rss/articles/CBMikgFBVV95cUxOUWVEa3RYLTByQWdFQUxoeDFDSDN5TFh4WXk2M1VQRVFqVk9XM0s1U1NobHJBR19yM3ZuaVFNTjk0ZlVlTGc5Y3N2RGVqMEc2YXRfUE8ya3YzSFlyWFBQeVY5VXVma0NtTXhvOGpHMXU0TTNYT0x2eXRZSHlzOFJ5cGVyLUJMWXFOcm53c2YzNDF0dw?oc=5)
-7. **Tourism should be viewed as an effective instrument of cultural diplomacy: Andaman & Nicobar Governor** (3 outlets · travel, economy, invest · asean)
-   - [The Indian Express](https://news.google.com/rss/articles/CBMi5wFBVV95cUxNWUlkMkdORUFSaTJjZ2xPUlZSc2hpa3Q2VkM1YkdQTXVrQlllV3NwUWlRMWowOE53Xy1IYlFDdWh3Qm5JSUQ5YTN2enZVMURRX0FuYXYxWHIxTlFqa2oyVjR4VG1jNlNvZnliQ2tHSW1MTzZpOThtbVg1R0VWN1pjNEhkdGxPbkhIYnVhNWlYZGJVeTFvRm1td0pVNVJtSE8zSUxrZEhKUXk5WU1wNlNkRVBGaEZWaWZab3FVeHVXemtSVlhXeWVSTmVFNU0wNkFpU0huTkIxbEp5Q25CTUZxMDdkRkhBSknSAecBQVVfeXFMTVlJZDJHTkVBUmkyY2dsT1JWUnNoaWt0NlZDNWJHUE11a0JZZVdzcFFpUTFqMDhOd18tSGJRQ3Vod0JuSUlEOWEzdnp2VTFEUV9BbmF2MVhyMU5RamtqMlY0eFRtYzZTb2Z5YkNrR0ltTE82aTk4bW1YNUdFVjdaYzRIZHRsT25ISGJ1YTVpWGRiVXkxb0ZtbXdKVTVSbUhPM0lMa2RISlF5OVlNcDZTZEVQRmhGVmlmWm9xVXh1V3prUlZYV3llUk5lRTVNMDZBaVNIbk5CMWxKeUNuQk1GcTA3ZEZIQUpJ?oc=5)
-   - [The Wave Andaman](https://news.google.com/rss/articles/CBMiigFBVV95cUxNSUY4SDhuSWdkbHRwZzBjUHJmMWs1bHJfQXptSTllRk90TDNqbW5IRExLM0VzOVNjNEFfYnFIWmRucHZMUUJCS0hucnJEYmtnZnFuUXV6dlNCazhTSjZ0MUxfYmFOVjVXUkRPZDFURERtWF9kVHV1QzFZMUNyY1hMZnpWbXFfTWZ4MFE?oc=5)
-   - [Andaman Chronicle](https://news.google.com/rss/articles/CBMijwJBVV95cUxPV2hUcHVYYlVxSzlCV2RiVXU3T1E3YVFHX01xYkZQUkxvTnh1a2dxVXVoZTBaZ202dkVZTEJvdEx2SlRjV2s2blVpTnluQjhBUklOek1IV05WNS1sN2lKU0t3MTRVTmp1Y0tSVXFzeW5rUktmNm9URE1sZmxuQkFWZDNCa2Z3NWJKeXFYMmc1TDVZUDF2bFpPcFBtVUVBSFczOW9YWDZtQ0xYNnhUV2dWeU5YTXpwejRIS1M0a05yM2NxNVBmRUVpejc3WGNMRE5oandCbUR1Uy0zb1BZbk0yVnI1NElTUGFZMXp6cGJQWmR2RkJjamhYYkVFT2hoTnREdks1TGZuZElmd1FUQThJ?oc=5)
-8. **PM Orders Rescue of ‘Cambodian Fighters’ in Ukraine** (2 outlets · useful, economy · cambodia · ⚠️ sensitive)
+   - [Phnom Penh Post](https://news.google.com/rss/articles/CBMi0gFBVV95cUxNMGZha3BmRGFkOU9fZTV3RnlPZEhVZnFNZ1BhbXFXYllRenU1TFJsRWlFSHV6YjFmOHFSeHoxMVNyYzQ4REp3ZHE1M19pMDFvd3pYTnNaR0JlNnc2cndnU21ZbHYydExJRmV1V0ZXZHR4UVQzX3dwamc2dVp5MklVYzJDSzc4bmJLNWJ0ZHlNYmpRMWxIbnBvZnpMcXo0Q2J6Yzl4ZWlMdUt3Vms3RGNIVnhFQ1dPaUJsbzltMExUSDNQSERCOWhpa3BkR3V1dXBxOXc?oc=5)
+   - [뉴스웍스](https://news.google.com/rss/articles/CBMibEFVX3lxTE1DRXUwWVllU0xkd2lEaUlpYUh4Z0N6QkFET0tZc013STBGbHlvbGZpeURMZWE0Q3hfOU05WUdpSWkzU0xvUmpmVjZJb2F0SmlTRmtWajM2TUt4VlQzWGY4SlpwcDk2bVByZEpYcg?oc=5)
+6. **PM Orders Rescue of ‘Cambodian Fighters’ in Ukraine** (4 outlets · useful, people, economy, invest · cambodia · ⚠️ sensitive)
    - [Cambodianess](https://news.google.com/rss/articles/CBMilwFBVV95cUxOTnF0WEtweFRtY1V2ZURNTUttcnF5UFFqcVdvaDF4Zm9DSjVzeDhZcFVRNlF1d2pwaF84ZjNXUE92UHJUWTF6clAzSUtYc25aUVJpNVgxd205bHRobjJsNTVfMGtXcXpBWGk0MnZlemFCcjc2TWRkdFB2Y1pvczBDMlZKRGJXbFplWDFMUU4wbGVPZzRkMFZ3?oc=5)
    - [Kiripost](https://news.google.com/rss/articles/CBMiswFBVV95cUxNUVQwNjl2NHVkMkxtR3lleDhxc1BkUVFzUHRTWlZheEJZVjB1NTdlN3ZlbEduWC1KSFlZUGVHcE15M3BwTGdkZHZsblFQbFN1OTJLOTd1YUdiSV9VUnFXYWJNdFlVdVBfQnE4R3NzUlFSWDRqa1lMdEprN1c5ZnJvckhPUGJlRlNEQ21TYWVWODF6aWVBMkFBOGZTNThDbEhQaXJfRnlDWHM3ejNEMGhmOEt0cw?oc=5)
+   - [Khmer Times](https://news.google.com/rss/articles/CBMixwFBVV95cUxQaUZXbXJyYzNucGZHUmNPZjNRRC1MOGpYNl9vRlpTT05RQXpZWndyNXNDaGNzX3lpNExRNjRURHBleGZoS0RpcWJCeExvY2gwemt4ZFNJWDVocG9nVUZaa3VGS05peXFSOFlaUGdHVFJrdVc0X0c1QzhIQzh5QmpUOGZEWXB1SVdHUnFrZzVqdkh1bDBXSDlHenBGNndDM1d3ckRWRy1VdWxtUXZlYm5yclEzSElOS21oMjZaRF9yRjcwcFNVSHYw?oc=5)
+   - [Phnom Penh Post](https://t.me/thephnompenhpost/35076)
+   - [Phnom Penh Post](https://news.google.com/rss/articles/CBMitgFBVV95cUxPRFNOaFRvVE5EZ0pOZ0FJYTN0bmpoSVczLVJjMEZVZzQ2V0FDUWdsanVHZTBWaUY1c1ZyVU0zZDg2R1JxLVhPT1hfSExfMTlrQW1GNnBObzBrRkUxbW9sNkxMQTNsTlJ3M1ZXZDFUV21DMlNRN19Bby1lOGJWUjZ0ZzRRWVVzMVFXeFcwSEFMOFNEeTBJNjVtNnoyZGdfd1lDZUtfUHVlVmRwS3lhRXVjSkdQQmE5QQ?oc=5)
+   - 📷 photo to embed (credit Phnom Penh Post): https://t.me/thephnompenhpost/35076
+7. **ASEAN Community Day in Phnom Penh 2026** (3 outlets · people, invest · cambodia, asean)
+   - [Khmer Times](https://news.google.com/rss/articles/CBMihAFBVV95cUxPRF85eThwUFl0LWI1VnFLd3Q4bWFSbTBYZlU0T1FOUGRObEs3UUczNWtwbHg4dFNzUnltdEhWQzk1OFc5RThCNHFkempmTWIzZ2Ryc05jQmZNOXlLc08yT1FHb21rOWhCSEhHcFJLSHo1UkFEZENSeWN4aG1Pb1p3N1FqalQ?oc=5)
+   - [Cambodianess](https://news.google.com/rss/articles/CBMi0gFBVV95cUxQWW95Wmp3U3VzMUtDUkE1U2N0S3o1XzJ3Y05JMmpYcnBJdEx0U0xYaS1Nb2NIZ0E5OW1TTjFUa0RuT1k0UHpCVEhyVUNBOTFwMzBQcTRKSHJHNnNmbk5OeU9seF9vUXpEekE0YjRFUl94Sk1GbWw0OWpLWG9ISFNKanZuWF95ZzZhQ0hsbnhIdDJQZkFuaG1xRXFLQmotZ0hKQk5CMi0wbGx6aUFhbG5HbVJqdVpUemxDMUQ1eDd0bzh2WUZtUVdMQnUxZlpTdkpGU1E?oc=5)
+   - [Cambodia Investment Review](https://news.google.com/rss/articles/CBMilgJBVV95cUxQY3VxMEVVWkJCU09DUDJYVjRYSTkzZ3VINS0yWHVlOTdwX0k5NDlMaFNZY3NJODd3Mm1BT2xmS3RaYWdjdDBDSHoxTjRrMkItcGdZT1E1bXlUa1ZjcURzUXp1aWxHdDItcUdXT1lZbENKWFU4Rzg3S2ZTc2Y4LWxXdEZnTmctNW5nR1dSdzN2b3F0WDRnTE1xcUhENjZQSjNLTm0wSl8xMUxldXRTUVA3YUp6YnhkWV9JczV3LVdiWnBRY0JPY05KUU5pbXNFYjZNMzFwbE9xTEQyaWZDemg5bEhJeU5jMWxkQnZFNm9KOUhlay1YazFhWHZFaHhBODJpM2hSOU9EWU45ZUxnNklRbGY4V1FyZw?oc=5)
 

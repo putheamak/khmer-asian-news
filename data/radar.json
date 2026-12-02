@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-02T17:02:47+00:00",
+  "updated": "2026-12-02T17:14:12+00:00",
   "lists": {
     "km": [
       {
         "key": "d44f60da51",
         "title": "មោទនភាពជាតិ! «ពិធីមង្គលការប្រពៃណីខ្មែរ» ត្រូវបានចុះក្នុងបញ្ជីបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការ UNESCO ខណៈកម្ពុជាប្តេជ្ញាបន្តអភិរក្ស និងលើកកម្ពស់",
         "lang": "km",
-        "outlets": 5,
-        "growth": 0,
+        "outlets": 6,
+        "growth": 1,
         "tips": 0,
         "topics": [
           "people"
@@ -16,7 +16,7 @@
           "cambodia"
         ],
         "sensitive": false,
-        "heat": 12.85,
+        "heat": 16.34,
         "latest": "2026-12-02T15:17:37+00:00",
         "refs": [
           {
@@ -67,122 +67,273 @@
             "title": "«អាពាហ៍ពិពាហ៍ខ្មែរ»ដែលត្រូវបានចុះក្នុងបញ្ជី យូណេស្កូ គឺក្តោបគ្រប់ទិដ្ឋភាពវប្បធម៌ ប្រវត្តិសាស្ត្រ ប្រពៃណី",
             "origin": "telegram"
           }
-        ]
-      },
-      {
-        "key": "09e80acd4b",
-        "title": "បណ្ឌិត យង់ ពៅ៖ ការចុះបញ្ជីប្រពៃណីអាពាហ៍ពិពាហ៍ជាបេតិកភណ្ឌពិភពលោក ឆ្លុះបញ្ចាំងពីអារ្យធម៌ខ្មែរនិងរួមចំណែកការអភិរក្សវប្បធម៌ដ៏ផូរផង់",
-        "lang": "km",
-        "outlets": 2,
-        "growth": 0,
-        "tips": 0,
-        "topics": [
-          "people",
-          "travel"
         ],
-        "countries": [
-          "cambodia",
-          "laos"
-        ],
-        "sensitive": false,
-        "heat": 6.85,
-        "latest": "2026-12-02T15:17:12+00:00",
-        "refs": [
+        "media": [
           {
-            "source": "Fresh News",
-            "link": "https://t.me/freshnewsasia/310745",
-            "title": "បណ្ឌិត យង់ ពៅ៖ ការចុះបញ្ជីប្រពៃណីអាពាហ៍ពិពាហ៍ជាបេតិកភណ្ឌពិភពលោក ឆ្លុះបញ្ចាំងពីអារ្យធម៌ខ្មែរនិងរួមចំណែកការអភិរក្សវប្បធម៌ដ៏ផូរផង់",
-            "origin": "telegram"
+            "type": "photo",
+            "link": "https://t.me/cnc_hotnews/130199",
+            "source": "CNC",
+            "published": "2026-12-02T15:17:37+00:00"
           },
           {
-            "source": "DAP News",
-            "link": "https://dap-news.com/national/2026/12/02/650967/",
-            "title": "លោកសន្ដិបណ្ឌិត នេត សាវឿន៖ ព្រឹត្តិការណ៍ប្រកួវាយកូនហ្គោល Vattanac Legends Championship និង Vattanac Tour Championship គឺបង្ហាញពីសុខសន្តិភាព សុវត្ថិភាព និងបដិសណ្ឋារកិច្ចដ៏កក់ក្តៅរបស់កម្ពុជា ព្រមទាំងរួមចំណែកយ៉ាងសំខាន់ក្នុងការផ្សព្វផ្សាយទេសចរណ៍ វប្បធម៌ ការពង្រឹងមិត្តភាពអន្តរជាតិ",
-            "origin": "news"
+            "type": "video",
+            "link": "https://t.me/khmerpost/54882",
+            "source": "Post Khmer",
+            "published": "2026-12-02T14:35:05+00:00"
           },
           {
-            "source": "DAP News",
-            "link": "https://dap-news.com/national/2026/12/02/650924/",
-            "title": "សម្តេចធិបតី៖ ការចុះបញ្ជី «អាពាហ៍ពិពាហ៍ខ្មែរ» ដោយជោគជ័យ ជាការរួមចំណែកដ៏សំខាន់ ដល់ភាពសម្បូរបែប និងចម្រុះនៃបេតិកភណ្ឌវប្បធម៌ពិភពលោក",
-            "origin": "news"
+            "type": "video",
+            "link": "https://t.me/cnc_hotnews/130195",
+            "source": "CNC",
+            "published": "2026-12-02T14:27:40+00:00"
+          },
+          {
+            "type": "video",
+            "link": "https://t.me/cnc_hotnews/130193",
+            "source": "CNC",
+            "published": "2026-12-02T14:26:19+00:00"
           }
         ]
       },
       {
-        "key": "fdc1641dbe",
-        "title": "EXPERTS: FUNAN TECHO CANAL TO DRIVE TRADE, INVESTMENT AND ECONOMIC GROWTH",
+        "key": "caa0b7bbba",
+        "title": "រដ្ឋបាលរាជធានីភ្នំពេញ ជូនដំណឹងស្តីពីការបញ្ចៀសចរាចរយានយន្តគ្រប់ប្រភេទជាបណ្តោះអាសន្ន ដើម្បីបង្កលក្ខណៈងាយស្រួលដល់ការរៀបចំពិធីអបអរសាទរការដាក់បញ្ចូល «អាពាហ៍ពិពាហ៍ខ្មែរ» ក្នុងបញ្ជីបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុ",
         "lang": "km",
-        "outlets": 2,
+        "outlets": 4,
         "growth": 0,
         "tips": 0,
         "topics": [
-          "economy",
-          "invest"
+          "people"
         ],
-        "countries": [],
+        "countries": [
+          "cambodia"
+        ],
         "sensitive": false,
-        "heat": 4.0,
-        "latest": "2026-12-01T12:53:11+00:00",
+        "heat": 10.85,
+        "latest": "2026-12-02T15:27:19+00:00",
         "refs": [
           {
-            "source": "BTV",
-            "link": "https://t.me/BTVNEWSGlobal/9766",
-            "title": "EXPERTS: FUNAN TECHO CANAL TO DRIVE TRADE, INVESTMENT AND ECONOMIC GROWTH",
+            "source": "CNC",
+            "link": "https://t.me/cnc_hotnews/130200",
+            "title": "រដ្ឋបាលរាជធានីភ្នំពេញ ជូនដំណឹងស្តីពីការបញ្ចៀសចរាចរយានយន្តគ្រប់ប្រភេទជាបណ្តោះអាសន្ន ដើម្បីបង្កលក្ខណៈងាយស្រួលដល់ការរៀបចំពិធីអបអរសាទរការដាក់បញ្ចូល «អាពាហ៍ពិពាហ៍ខ្មែរ» ក្នុងបញ្ជីបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុ",
             "origin": "telegram"
           },
           {
-            "source": "Khmer Times",
-            "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQQU9nengtN2RVdkFnb1dGbmxESFVseFhqcEVsYWpXT1E2SHNSNHJHMzAyemFEVnpSMENvZnFBSDUxcVBRandYdkdDYTc0eENsRkt6WW10N3NVR3JMSDdYal9IQld0dk9kNEtoeTBqWkJDSjlwUDB5SkY3Z3VsSy1feHpUSGlIT0M2Vk1vb1dZYzJDelRy?oc=5",
-            "title": "Funan Techo Canal enters phase two across 11 sites",
+            "source": "Fresh News",
+            "link": "https://t.me/freshnewsasia/310736",
+            "title": "រដ្ឋបាលរាជធានីភ្នំពេញ ជូនដំណឹងពីការបញ្ចៀសចរាចរយានយន្តជាបណ្តោះអាសន្ន ក្នុងពិធីអបអរសាទរ «អាពាហ៍ពិពាហ៍ខ្មែរ» ចូលជាសម្បត្តិបេតិកភណ្ឌយូណេស្កូ",
+            "origin": "telegram"
+          },
+          {
+            "source": "Kampuchea Thmey",
+            "link": "https://t.me/kampucheathmeytv/22058",
+            "title": "អបអរសាទរ «អាពាហ៍ពិពាហ៍ខ្មែរ» ដាក់បញ្ចូលជាផ្លូវការក្នុងបញ្ជីបេតិកភណ្ឌវប្បធម៌អរូបីរបស់ UNESCO",
+            "origin": "telegram"
+          },
+          {
+            "source": "Bayon TV",
+            "link": "https://t.me/bayontv/12361",
+            "title": "អបអរសាទរ ដែល «អាពាហ៍ពិពាហ៍ខ្មែរ» ត្រូវបានដាក់បញ្ចូលក្នុងបញ្ជីតំណាងបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ របស់អង្គការយូណេស្កូ (UNESCO) ជាផ្លូវការនៅក្នុងកិច្ចប្រជុំលើកទី២១ នៃគណៈកម្មាធិការអន្តររដ្ឋាភិបាល​ដើម្",
+            "origin": "telegram"
+          },
+          {
+            "source": "Bayon TV",
+            "link": "https://t.me/bayontv/12354",
+            "title": "អបអរសាទរ ដែល «អាពាហ៍ពិពាហ៍ខ្មែរ» ត្រូវបានដាក់បញ្ចូលក្នុងបញ្ជីតំណាងបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ របស់អង្គការយូណេស្កូ (UNESCO) ជាផ្លូវការនៅក្នុងកិច្ចប្រជុំលើកទី២១ នៃគណៈកម្មាធិការអន្តររដ្ឋាភិបាល​ដើម្",
+            "origin": "telegram"
+          },
+          {
+            "source": "Kampuchea Thmey",
+            "link": "https://www.kampucheathmey.com/local-news/1222881",
+            "title": "អបអរសាទរ «អាពាហ៍ពិពាហ៍ខ្មែរ» ដាក់បញ្ចូលជាផ្លូវការក្នុងបញ្ជីបេតិកភណ្ឌវប្បធម៌អរូបីរបស់ UNESCO",
             "origin": "news"
+          }
+        ],
+        "media": [
+          {
+            "type": "photo",
+            "link": "https://t.me/cnc_hotnews/130200",
+            "source": "CNC",
+            "published": "2026-12-02T15:27:19+00:00"
+          },
+          {
+            "type": "photo",
+            "link": "https://t.me/freshnewsasia/310736",
+            "source": "Fresh News",
+            "published": "2026-12-02T13:29:18+00:00"
+          },
+          {
+            "type": "video",
+            "link": "https://t.me/kampucheathmeytv/22058",
+            "source": "Kampuchea Thmey",
+            "published": "2026-12-02T10:56:17+00:00"
+          },
+          {
+            "type": "video",
+            "link": "https://t.me/bayontv/12361",
+            "source": "Bayon TV",
+            "published": "2026-12-02T09:58:31+00:00"
           }
         ]
       }
     ],
     "en": [
       {
-        "key": "47d1041408",
-        "title": "PH leads discussion on ease of travel, efficient trade at ASEAN Transport Officials Meeting\n\nMANILA – Association of Southeast Asian Nations (ASEAN) officials on Wednesday finalized priority measures and policies that would improve ease of travel and regional trade for discussion at the ASEAN-Senior Transport Officials Meeting (ASEAN STOM) in Tagaytay City. \n\nDepartment of Transportation (DOTr) Undersecretary for Planning and Project Development Atty. Nicasio Conti said the three-day meeting of ASEAN senior transport officials was guided by the ASEAN Transport Sector Plan (ATSP) 2026-2030, which aims to strengthen regional connectivity, enhance competitiveness, and promote sustainable and smart mobility across all member states.\n\nConti said the policies and measures to be elevated to the Transport Ministers are consistent with the priorities of the Philippine government.\n\n“These priorities are also aligned with the directives of President Ferdinand R. Marcos Jr. to improve transport co",
+        "key": "0c30adbf94",
+        "title": "GraphicAnalysis: China-ASEAN free trade pact enters new phase through shared rules, not just tariff cuts",
         "lang": "en",
-        "outlets": 11,
+        "outlets": 7,
+        "growth": 3,
+        "tips": 0,
+        "topics": [
+          "economy"
+        ],
+        "countries": [
+          "asean"
+        ],
+        "sensitive": false,
+        "heat": 23.23,
+        "latest": "2026-12-02T13:59:00+00:00",
+        "refs": [
+          {
+            "source": "Global Times",
+            "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5wdWo0bkZ0VEtKQ0R0M2hVa25NWnNzTnMtQ3VLUGd0alp2QVNMaTRjMkJLb2thdlVEVHNJbmhDYm5ZUTdzTXdSckRkUXp6bktmbGZrTWFtcEI0ano1MWdqMVhB?oc=5",
+            "title": "GraphicAnalysis: China-ASEAN free trade pact enters new phase through shared rules, not just tariff cuts",
+            "origin": "news"
+          },
+          {
+            "source": "UA.NEWS",
+            "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPUmY3X1l2VWs3YVp1T1hWV3lWLU45YmZXYUUtOHhHVzhiZTR6ZXB0SU9OZVFlTms3TXFOOTBUZ3VGUXNjNnVwb3pSOF9wUS1nOXlBZEhXOUEtSVIzVDU3MjZjRHhxb01pdDkyb2hhczRGby1NTVhKWkkzMkVMeFFvOWVMYWh0SXBsRXRpOG9Xd1UwZS0yOXdZN2piOGFlLV82YTFlMXNfeTN5aU5K?oc=5",
+            "title": "Updated China-ASEAN free trade agreement takes effect — Euronews",
+            "origin": "news"
+          },
+          {
+            "source": "Chiang Rai Times",
+            "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1XdmlBbFpiX3hXUUlxcml0WnR0NE5KZ0xVRUVoS2JvVTV5OHk4MDExWFhPYUZGQVBCdXZYZ0cxVTVWWHhkQ3hGb3FKWnZYQ3hxRzdfS3hKX3JzMzZoUHItVjFCaVVFVUVKbUpkdVBZREZ0NUd5MTI0Vw?oc=5",
+            "title": "China-ASEAN Free Trade Area 3.0 Protocols Takes Effect",
+            "origin": "news"
+          },
+          {
+            "source": "Khaosod English",
+            "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPQ0JZeHpCeDZ2QmtEd1lXWVl3OGpJajlFWjVPeDdOR1k4MDR2Um9VX1U5TEZsTWtfX1NMWFZEdzM2N1R5TU9aaFdRNlg2VTc0dXRnR2REVG9TZEdJMjAwZFJWUjk4bkY3U0ljX1pkZDh2c29rdUtqZ3hydnhCT1VnR05UY09UT2ZpeldpakFNcFF1NmlTX1JRVWxET3ZWT0stOHFQZlZ0d3JhclFvdmphWHppZlFLRmJ2WWxUSE13WTTSAcYBQVVfeXFMTXpwX25ZNk1VaXJFQzVKX0N1WHY4UmdxWFM0ZmZwbFFOTFdPUzlJX3lNVS1ZSVcwazY0QjBFUnJ1WDRJWk5XU2EyR2h2MjJxVHZtS2F3YjY5LWdiSTV0cWN6M1ZQci1LM0VDUkk0VFBiX3FyaElMSFNILUdORkxydktyTEVwckp2ZzVWTDBpLWF0OXVuSk5kbXJrYmgtTERTbWpwdFM2bUNWSUtyVXZsWm9aTHd0RGtxZzQ5SktKRWV3dEFkOWV3?oc=5",
+            "title": "The real story behind China-ASEAN’s new trade pact isn’t tariffs. It’s rules.",
+            "origin": "news"
+          },
+          {
+            "source": "Belt and Road Portal",
+            "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1vX0U4NVZ4M0E3bUNITXNSQ1lSWjl6VjJ6N0xuRXJPQ08xTEhwMWVsLVhpTGNZNk85a2xnblZGQVdIS05zdldNT0NxZ3FHYXdZVEVfN0pSQQ?oc=5",
+            "title": "Column: ASEAN digital pact opens new space for China-ASEAN cooperation",
+            "origin": "news"
+          },
+          {
+            "source": "CGTN",
+            "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOZHhRc1hUMVFqelEzMzJBQVIyLXBqcmtTTEtUWHFWeEhiWTJnakRTa0tlanN3WEtybDNtQll3YUVoUllEUkJPMDlkNHVEakEwQlZQZEJoZmpKREVsSksyWlE3cVpVM01LS19LbTkzQjROY3JIbHY2Y1N1OU9mWGwzcVNiRDJTajlhVnlTR0ZwV3puRWdjaFJHVXAtRldKNWpsaHE4VzI2aERVTmlZV0pjdGxMMmVUamIt?oc=5",
+            "title": "What's in China-ASEAN Free Trade Area 3.0 Upgrade Protocol and why it matters",
+            "origin": "news"
+          },
+          {
+            "source": "People's Daily Online",
+            "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFAxWkhmX0JIS2FLaXRhNkNGUDBxR1RVR2NTbVdvV3A2MlpiZEQ5M0c2UTZZYzdYVkJTcXd0WXUtRGlXSWkwbV95U1daS2k2eUQ3eWlEcGw1ZjFra1gwVk1JMTJ0Yw?oc=5",
+            "title": "How an upgraded China-ASEAN free trade agreement will deepen regional integration",
+            "origin": "news"
+          }
+        ],
+        "media": []
+      },
+      {
+        "key": "7eb8027524",
+        "title": "Vietnam’s $480 Million AI Data Center Is About to Break Ground",
+        "lang": "en",
+        "outlets": 8,
+        "growth": 0,
+        "tips": 0,
+        "topics": [
+          "invest",
+          "economy"
+        ],
+        "countries": [
+          "vietnam",
+          "asean",
+          "singapore"
+        ],
+        "sensitive": false,
+        "heat": 20.8,
+        "latest": "2026-12-02T14:47:15+00:00",
+        "refs": [
+          {
+            "source": "TechRepublic",
+            "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPY29hRmxjQlhNYV9qYldWVnJTLThyaUVHVktvWXB1WEhmQlloTGV1RW5tSnlobUp2V1dwVmt3MlhwY0gzNVhNcXZWbGxaX05UODFHT3QtcHdRMzI2RTE4MEpXU20xR0pseGw0YmNSU2hDcUlXR1Eya0tOTDItMi16ZXVhbEFBU0xSOVNpTTVB?oc=5",
+            "title": "Vietnam’s $480 Million AI Data Center Is About to Break Ground",
+            "origin": "news"
+          },
+          {
+            "source": "KuCoin",
+            "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNeDZYYXhxQ3BaVEdFcUY4RnpObUc1ZzdjRnBTMVhaTF9Eb1F4YnRrb1dlYTN5bEVwRDNfMXVldlJtY1U2eTk2eXU4ak83T3VQWHpVRFJUOUZRQkRzaXlSclFzdENDaUFzNThUd0M1LUszbGJXWEliSGVPM2NfdXpoOEZKcjkzQVhtMW84LWRIUWpnbVdsMXdpd1V3?oc=5",
+            "title": "BIS Remote Compute Rules Affect Southeast Asian Data Centers",
+            "origin": "news"
+          },
+          {
+            "source": "Tuoi Tre News | The News Gateway to Vietnam",
+            "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNczFKTThZa216V29tR0JNdG44NHc1bW5xOEViQzY1cEJyNXdXazRBRS1OMDV1QVdfM0dfLWJIWkdMSGdZeXV3U18zMFdxNko2aml2cndUUVZkSF9mNWY2UG5WODB2em9DVXhZQVlSVnVJR2JuU1QwbEIwNTBKYUJELUoyWlhzWVlLZFhXSWdqekxjb3d4X1E1YUVWaUZhMXRiR2JOYWRSWDJJaFN0ZUR1Y0tUVkJVVWpf?oc=5",
+            "title": "Singapore's Temasek seeks to bring more data center projects to Vietnam",
+            "origin": "news"
+          },
+          {
+            "source": "TNGlobal",
+            "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQZ2VWQmJQRjBoWkF4S29qSFdQTFE1TzhEUWR0WF9DMEVfaGdDVnA2bzd2TS16Z2NGVExPYVJadm5tbHBuTTVHUENMUWNEbHRlLWtCUWszckFpaFlyQUVfSElEMU1IZXlRQ1U2SG1WWkJBOHNVekVrdDItaUcyTngyU0tMcU10QjIzLWFlYkhhdkNkNkNybG1VZXo1WXgzanhpcFVBNTgwUQ?oc=5",
+            "title": "US chip curbs to cool Southeast Asia data center investments - Maybank",
+            "origin": "news"
+          },
+          {
+            "source": "Politico",
+            "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOQnpwczdJZ0hjT0JPckc1NGpiTDhLTEVsZGdjSDFmd2ZzVzBLXzNDZ0JOWnlLZkpsTTRkS1ZpNUtTa2NLWWtBeE9oQVRkb0hzZnhYeDZVd1ppdGpzLXUwVG5EUjNDVGZ2RGh0eFo4U3BoVHRmUW5lanRjeWhVUlo3M2I4bDd2bXdaVUhXLXFtb0Z4VERqWjJiQUF1QkdQdkFkSTdRU2Q3Q2VHRW5r?oc=5",
+            "title": "US ignites data center shock in Asia",
+            "origin": "news"
+          },
+          {
+            "source": "VnExpress International",
+            "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOVFMxTWtYZTU3eU1zVExOOXhnWXhEMEhsSklUaGlqUU1QeGMwb0FHd0c4NVNiWTVLNU5pQ2JRS0NxWkRtam5FYzZxenZYNkNGVmoxRTUyQTJCY0VXQ2tjbFRfSktoYjFIU0FoN3lXSWF6Vzh5YzA2NEVqb1huZ3NzX2xOVS1tT1VlUFNmdXIyZFR5V01sZk40WG9HMmhuczItTmxEZjQ5UjZ2ZjR0X25jWWtSTVpjRzd4OGNGdkl5VQ?oc=5",
+            "title": "Long Thanh emerges as potential hyperscale data center hub amid AI boom",
+            "origin": "news"
+          },
+          {
+            "source": "Wisevoter",
+            "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPMlh2LUV1MUFSb1hNaDg0MEdOeFMtZkdhaTBHM3U4S01KcVNtLW9ZaWduSEw4RmRLN19VVVZheGFxV1c1NXAxMlBLTTFoWmRhSXdFSG5MN0IzUW5yelRkRzF1Tzh1alp3S2x6UXJ2dkExRHpUUnlFaGNLNTJqSzA2YlMzVWE4RlU?oc=5",
+            "title": "Chip Curbs Threaten Southeast Asia's Data Center Growth",
+            "origin": "news"
+          },
+          {
+            "source": "BigGo Finance",
+            "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB2RFE5UUNBeEpmWXptNjBLX3lOUHNuOWQ5bzRNOU42Z3plWURoWnA5c09hTXg1b1B1WkJPM2hkc0J6TmdaSmFTSVlIUDVVbFg2T09nRER5YUZRVkJrTlk2V2VQX0NBb2RuSTBxcDZMNWNqRXZ5aHc?oc=5",
+            "title": "Morgan Stanley Warns US Chip Rules to Hit Southeast Asia, Cuts Data Center Capacity Forecast by 15%",
+            "origin": "news"
+          }
+        ],
+        "media": []
+      },
+      {
+        "key": "5b61b0ec71",
+        "title": "Singapore, Vietnam ink agreements on business support, green aviation fuel project ahead of annual leaders' meeting",
+        "lang": "en",
+        "outlets": 6,
         "growth": 0,
         "tips": 0,
         "topics": [
           "economy",
-          "travel",
-          "invest",
           "people",
-          "useful"
+          "invest",
+          "travel"
         ],
         "countries": [
-          "philippines",
-          "asean",
           "vietnam",
           "singapore",
-          "cambodia"
+          "cambodia",
+          "asean"
         ],
         "sensitive": false,
-        "heat": 27.85,
-        "latest": "2026-12-02T15:15:29+00:00",
+        "heat": 17.5,
+        "latest": "2026-12-02T11:10:43+00:00",
         "refs": [
-          {
-            "source": "Facebook",
-            "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPdkM5dG0wbjZqU3FBaW1UNnRBQnBkcS1fenBwZ0J6aVBkdW5HbjdTMUVQU2tjZUpEbnRjbEx4YllZak1mdXdjU1plLXhKUzNFLVVwOXRlNFh6ZTBLam51d3pJR2hYaFRtdWlLX1Z1ZkZtekowRGZmTkkyRXlidTh5NlJWSGdQQk9UclpoNlEtVWNpdC1memVsV3lSZnAxQ3pyVXVGQTlaa1JZUy0tTS1IY29PUldMZmxIQ2Ewb2Vob3Q3RUZTaFJsM2hWWjFndkFocThDdA?oc=5",
-            "title": "PH leads discussion on ease of travel, efficient trade at ASEAN Transport Officials Meeting\n\nMANILA – Association of Southeast Asian Nations (ASEAN) officials on Wednesday finalized priority measures and policies that would improve ease of travel and regional trade for discussion at the ASEAN-Senior Transport Officials Meeting (ASEAN STOM) in Tagaytay City. \n\nDepartment of Transportation (DOTr) Undersecretary for Planning and Project Development Atty. Nicasio Conti said the three-day meeting of ASEAN senior transport officials was guided by the ASEAN Transport Sector Plan (ATSP) 2026-2030, which aims to strengthen regional connectivity, enhance competitiveness, and promote sustainable and smart mobility across all member states.\n\nConti said the policies and measures to be elevated to the Transport Ministers are consistent with the priorities of the Philippine government.\n\n“These priorities are also aligned with the directives of President Ferdinand R. Marcos Jr. to improve transport co",
-            "origin": "news"
-          },
-          {
-            "source": "ACROFAN USA",
-            "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5UYXVVc3dId0szSFI2Zjc2V1hHLWlpQ09TZjJDZEdWTVdsY0lYZjQzTGdRdm40QmpvZEh4SVlGTTRmaTJQQUs3QTJmc1JvUHhKWjVfeWlHZjlzUWls?oc=5",
-            "title": "Forklift Manufacturer Meenyon Launches Regional Distributor Program Across Emerging Markets for Material Handling Equipment",
-            "origin": "news"
-          },
-          {
-            "source": "Vietnam.vn",
-            "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQSGtacnBybVRfUFJGbXZLeVZ1cGFjcm1MSm5iT3ctcG9fQ0FqYWNENzZZMDZLSTgyZmVZWXA1eWZGYmdsbDVXcTZYZXdDSHBfY1RCZDhrX0Y3Ny1jSkhoTVdSZWo0dVdMV01FRnFvc2xTVDVDSzBVZE9ocGNkMG5JUmsxZWNDQ0UxX2ZQQ2FBaHAxbEN2dnJNYUpZVWpPNVp0?oc=5",
-            "title": "Shaping the AI ​​Economy: From Scientific Research to Policy Planning",
-            "origin": "news"
-          },
           {
             "source": "AsiaOne",
             "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPZ19mS01OWnlEalZ3QkdnNkMtY2U1YngtVWxTV3Zpb1lqVkRReGc5eldQbDJIalVya05TX0tRdWVDVDhtd19Bd3RieUMwNUF3ak5wc0RvV21KWXBKRndEdGw1Nld6eEl0alFCM19rRTYyWHJJQVBtdXAxUlhMa09wek5iR05fTGlnRmQtdmk5RV9yUDdqX0ZBdjA2am82cEVR?oc=5",
@@ -190,126 +341,15 @@
             "origin": "news"
           },
           {
-            "source": "Vietnam+ (VietnamPlus)",
-            "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPMnUtXzF0UGhRNkxHNE5FT3ZnNmxteFBsTU95LU4zTDBXUnpBVmJBQjN6amllOWc2a2JVUkY2R0ZMcUloZ3l5SnFTNVVzUjYwMXNfTEZ1TFJzQlBrNkxjajA1Y0Jhc2N3czJiSHBRYzVFY3ZfNzlhaWZxMEw3cDlzSEpNaDkwWnNhTlM0bld6b2lMSUZOYUFvQy0zd3hfNFRqNDd3bUNRQQ?oc=5",
-            "title": "Vietnam, Singapore convene 20th Connectivity Ministerial Meeting",
+            "source": "Kiripost",
+            "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNLUppa0FiUEkzRDJDOG05Nk1vVlRpNmZZUkJxR2ZZY05PN3EyeGpPNVJqWkt3REZBUFZqUllKTWlzcWRBdzhUV2dvNFRXNXREWnNhei0za2d1LTFtdEZUNXZnUk5JTWZVYWY4ZnhUQlJFazZ4TzliUl8tMVJrMHFTYVE1WFMxTzNsZlE1N3BjR0lVOEgxeGZTWGZPYVduYm5WcElpenRkSUF1QQ?oc=5",
+            "title": "Green Finance Is a Business Opportunity, Not Just Compliance, NBC Officer Says",
             "origin": "news"
           },
           {
-            "source": "Vietnam.vn",
-            "link": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOazQ3cE45YVRNeTN3WkpOWGl4cmp0STNhbWJ0U3Qzdkx4TjBUNnFhMlFhMk80dURTNjh0cGFZLTFYSnVVOTlQNFAxclVsenRzdG93VmlvMF9tMjFlZElGN3dhSEpIendKNDVfU1dlcXJnenNDeG9rU1V2aTBnRTB1WXVKMlNhU2xoNGZCa0VZZTZkXzdIS01lSzhZRU9sLUdfR3pwTGlFQkxpdm9XZFJaUkxRUzVwU1FBUGhOUk42TTZlOURVMXVLbWZBUUdfVm9SOTl5RndwbWxnZTJuSGdGZ1RfNjI5ekVPd205Sl94cWJHOGxrNURNcXNyRGFsZlBBX2VWeG9HWHkwenM?oc=5",
-            "title": "Seminar: “Innovation and the application of science and technology to promote dual transformation and improve corporate governance efficiency, contributing to economic development”",
-            "origin": "news"
-          },
-          {
-            "source": "Phnom Penh Post",
-            "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPYzJieVJiTWg4Z18tejlfQ2U4SVMwb2NYOUx5T1BseE1jWTA2b3prZmZIRG9qMzNTYy0xQUlSSDBiXzZ4amVtZXdLeFJKZXU4T0M2Z3hkYzZuLThMYVlBZUhFSS03eDRTc3RJbU9DV2tRUXc4MGhZbm85WjZuY1NwTkp5Mlp0RmtsTV9EZDFrX2szSzNoM1ZBazlVR2h6dDd1Q20tVk1UVFFQNWd0Ul81cTRKSFUzaGVoQ1hBeHNQSTlUV3lvaUE?oc=5",
-            "title": "Nobel laureate Maria Ressa testifies in former Philippine president Duterte’s ICC trial",
-            "origin": "news"
-          },
-          {
-            "source": "Phnom Penh Post",
-            "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNMGZha3BmRGFkOU9fZTV3RnlPZEhVZnFNZ1BhbXFXYllRenU1TFJsRWlFSHV6YjFmOHFSeHoxMVNyYzQ4REp3ZHE1M19pMDFvd3pYTnNaR0JlNnc2cndnU21ZbHYydExJRmV1V0ZXZHR4UVQzX3dwamc2dVp5MklVYzJDSzc4bmJLNWJ0ZHlNYmpRMWxIbnBvZnpMcXo0Q2J6Yzl4ZWlMdUt3Vms3RGNIVnhFQ1dPaUJsbzltMExUSDNQSERCOWhpa3BkR3V1dXBxOXc?oc=5",
-            "title": "North Korean leader Kim meets Chinese President Xi in Beijing with a stronger hand than in 2018",
-            "origin": "news"
-          }
-        ]
-      },
-      {
-        "key": "ca04215c4a",
-        "title": "Electricity bills keep Laos inflation stuck at 7.7% in November",
-        "lang": "en",
-        "outlets": 9,
-        "growth": 0,
-        "tips": 0,
-        "topics": [
-          "economy",
-          "people"
-        ],
-        "countries": [
-          "laos",
-          "thailand",
-          "indonesia"
-        ],
-        "sensitive": false,
-        "heat": 22.78,
-        "latest": "2026-12-02T14:24:18+00:00",
-        "refs": [
-          {
-            "source": "IntelliNews",
-            "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNTVRWSkJMY0V2T0tleXk5XzlOWTFkT3NDeGVJNFNUSmNyeVJfV0FucTJ6d2gyX0lWbjJrVmVpWFk2S05PTHlQNUIzLXo4TXRGWlV6UXpJanJLbktUdlNIVnpOOC1fQTZiaXkxUDM5X1ZYVW1xMWJ4SkU2eVFzZWlmdUdUQXkzZHBaT3RVeWptdnR1RkhuQ3ZFOTZ0WThUc0E?oc=5",
-            "title": "Electricity bills keep Laos inflation stuck at 7.7% in November",
-            "origin": "news"
-          },
-          {
-            "source": "Pattaya Mail",
-            "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOQ2Y4eld2bnN4WlFTOWM4ZzZabmJqTFFXNEtVS1RhaWVUOUxaTmQ1ZVhoTXNjWXlycE9qZnNNRWhZOWluRVFjMUJfamRVaUNadFlOQ3g0NWVoa0k3WWZ3bDVnVVNyQXlMNUUyVEpqaFU5Ri1rOVpGbFZ2bEhPVllBc3VGOE05a0s2ZDFXMjFGc0RwcUhPZ1lPRElnb2xfSTk3ZTRuU2FPZ3FKRFRnTjZYRU9XeU9CVXd6eHFoc3loRWdReEJPQ0RhVW1CWTJIa0Q2QUtBX1lB?oc=5",
-            "title": "Thailand keeps household electricity tariff at 3.86 baht while businesses face 4.73 baht",
-            "origin": "news"
-          },
-          {
-            "source": "The Star",
-            "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQMnhUREgzWTlOYi13M252VWhUZ1V3ZFlBTDFRbExsR1RkTFpudmVzeUhjY2dBb0Y2TjJoSGZtdTM1XzB2QXVYSTBSMkRzUXVtV01xWFBZRVBLeUNycWltRjB5c3E4T3l3SzIxWGxTT2I3VmVxaHBCcUpGeVA5NzZSS2lwOUd1OC1EYU9idFV0UFhwNlZYNDRtbGllcE94WXNlTTAxNzM3SUlla0puMEhSNTFJSkR2blZuV21oRGJPdHV5SzhtZ3RBaVFNOEVWTXNxNWc?oc=5",
-            "title": "Indonesia's inflation cools down in November but food prices still high",
-            "origin": "news"
-          },
-          {
-            "source": "BigGo Finance",
-            "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE45WVZydHpSUXhIcXNuOWdjQlZVUnpib2hlc3NwTG0zbkQ3ejFMT3lqX1dJTVdnM1FjVldrbzgtX2NvYk1rVUhCc0FaVU9Mc2l1UWdxeVo3al8zWTJhMlRGR1FoNnNHMWRfa015aTBINUxESlhKYWc?oc=5",
-            "title": "Indonesia's November Inflation Cools to 3.01%, Undershooting Forecasts as Rupiah Pressure Persists",
-            "origin": "news"
-          },
-          {
-            "source": "KLSE Screener",
-            "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPbkVmN3MydUZTSTQ2aDBqMmlxdkYtLUJTRFlPVTBNckdGeHR2MlczUHV4M01WVDZLMHNZMFpCenZpdkNYczdWenJxbzlUSy1pWG9kbUdDOUEtVUZjSDJFUHBvTlhjN2tIYzdVUW53a3RCRFdLQUdCNkd4MVE2NnM2eVFRQV9wQk4xZkFVaUtTSFFKdE8yQWxCb3dSbmpFVjNhUzcyazdnZWVHdlNwdnlVZFFZMXI3RnlURTZj?oc=5",
-            "title": "Indonesia's inflation eases to 3.01% in November, lowest in four months",
-            "origin": "news"
-          },
-          {
-            "source": "The Edge Malaysia",
-            "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5nZkdRaEYyYlhDQ1BFckpkSlR1ZjBQNEVjbllhczZITzNOek5LMXRXbUNBOWJqTEo0WUlyYnZoOXR6b2hlSGNtR0czQzhKdm12?oc=5",
-            "title": "Indonesia's inflation eases to 3.01% in November, lowest in four months",
-            "origin": "news"
-          },
-          {
-            "source": "IDNFinancials",
-            "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQNXZ1YlhQR1llUnhERjR4WmNXeUxyb01UbXlKelo1aGZ4a1paajhlM3JvWktkeFFfT212M01tWGlkLTAya2JSY3RJNHJSYldRYndjUkZ3YWk3ZXlpdk4yeTFfNFRzOUsyY2tLenM4cTk0SDE5aW9CT2lmb2pFT3N2aUZiRDJYeWJzZUdkazRhYlhidkhOZmczdnZWMjhBdw?oc=5",
-            "title": "Indonesia’s November inflation hits 3.01%: What’s driving it?",
-            "origin": "news"
-          },
-          {
-            "source": "Jakarta Globe",
-            "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNaE1fd3ZfMnN3X29LeWNSanU4YWdCZG1oMVl6aTI0TlBtdlpleTJBa3U1LUpRU2ZOLW10WTdhSXVmc1ROQV9qTER5cENqbXAtQUl4N3AxalBqUERnRHRpX01GMV8xeFg5YWJuc2lzY0FoVUtENExZamlVUXdhZDZ6UEU1YUd0Z3ZyRHlpVUV4dC0tY2h5ckFNc3NBLUhSMWNPRTZndWw4bG9acXFa?oc=5",
-            "title": "Indonesia's Annual Inflation Reaches 3.01% in November on Food, Transport Costs",
-            "origin": "news"
-          }
-        ]
-      },
-      {
-        "key": "064fac10b9",
-        "title": "Singapore PM Lawrence Wong to visit Ho Chi Minh City",
-        "lang": "en",
-        "outlets": 5,
-        "growth": 2,
-        "tips": 0,
-        "topics": [
-          "invest",
-          "travel",
-          "economy"
-        ],
-        "countries": [
-          "vietnam",
-          "singapore",
-          "thailand"
-        ],
-        "sensitive": false,
-        "heat": 17.26,
-        "latest": "2026-12-02T08:13:16+00:00",
-        "refs": [
-          {
-            "source": "VnExpress International",
-            "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPZTh2c2VFMnM4cDR5X0dJWGtXNnNuVHVUYzVZbndQYzJHTWZvaFVxbnlNMTBNMXpGR2JyajZJajlweFJiUWQtemVRZjF6eU9KR2FkZV9uSm1iM19EeUN0U0ItdlBFdFdtektPYTFFdDNTN0ZuM2h6WmpfanB5emh5RmdUVVhnand4ZkttdjBPNGpUbElIRkpMdHJfQnhPS1plbmF1YjVNM1RfU0xo?oc=5",
-            "title": "Singapore PM Lawrence Wong to visit Ho Chi Minh City",
+            "source": "Kiripost",
+            "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVWZCNVVDRENySzljWlRTSVFWRnFycHpVaHdEb1o3bW9rS3Fibnp5aU1JX3NYUFAyTk9LNnJpMXA5LW1CRnRvdVBoeTBoZnltUnRMSEpsak52Z01LZFZjV1F3bWFPNXh6ZDczanNVNnpzSnoxckVicVJBNmJpLVR2c1ZLTTFxVHRJcmQ0emJwMHFhUS1pZ09XUVMxOERKVUtCM245QmdlcVg?oc=5",
+            "title": "Green Finance Is a Business Opportunity, Not Just Compliance, NBC Officer Says",
             "origin": "news"
           },
           {
@@ -319,80 +359,44 @@
             "origin": "news"
           },
           {
-            "source": "Travel Daily News Asia-Pacific",
-            "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNcS1oRzZxQVdSSzdiSUJKWXU2U0JoeER1U3RrSUcyVlNVc1JSYTdJRTNQUGhxdWNkblV5bjJaY18xNUFyWUF3aUppZDV2UEc2eTR0cm1Lc0U1a3M0WThyR0dxY0pEQ2YyWjFBNGVkNzk2clZnU2FaaHV5cmNQUGhNZTAxdDFiYVZPcHZRRDlwejZtVmtINEplTXZNWGJHQQ?oc=5",
-            "title": "Vietnam tourism accelerates as Phu Quoc challenges Thailand and Ho Chi Minh City exceeds revenue target",
+            "source": "Phnom Penh Post",
+            "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNMGZha3BmRGFkOU9fZTV3RnlPZEhVZnFNZ1BhbXFXYllRenU1TFJsRWlFSHV6YjFmOHFSeHoxMVNyYzQ4REp3ZHE1M19pMDFvd3pYTnNaR0JlNnc2cndnU21ZbHYydExJRmV1V0ZXZHR4UVQzX3dwamc2dVp5MklVYzJDSzc4bmJLNWJ0ZHlNYmpRMWxIbnBvZnpMcXo0Q2J6Yzl4ZWlMdUt3Vms3RGNIVnhFQ1dPaUJsbzltMExUSDNQSERCOWhpa3BkR3V1dXBxOXc?oc=5",
+            "title": "North Korean leader Kim meets Chinese President Xi in Beijing with a stronger hand than in 2018",
             "origin": "news"
           },
           {
-            "source": "Vietnam.vn",
-            "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQTktzZEVoenhEZ0JSMzVqZkdCZHJ2TExHTlgxYTl5YWYzNG1IR1BzS1pYZDVrMy1XeFVaUDRFMTdzcDBXQm9UQzZFOUlQVjNUbEFfZ2NpS3duSTE3RTNSTm1BdjBDeExUckhlS2JiaUlJVW1nazItYUV4MDV4Nk52R0VwOUFsM3ZXWkRMZlBxOE1OSGdfZmFjWFhiMjRvQ1p3VWNCeGd0Wjg?oc=5",
-            "title": "Radisson Hotel Group launches the world's first Radisson Blu show room in Ho Chi Minh City.",
+            "source": "뉴스웍스",
+            "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1DRXUwWVllU0xkd2lEaUlpYUh4Z0N6QkFET0tZc013STBGbHlvbGZpeURMZWE0Q3hfOU05WUdpSWkzU0xvUmpmVjZJb2F0SmlTRmtWajM2TUt4VlQzWGY4SlpwcDk2bVByZEpYcg?oc=5",
+            "title": "[Suwon City News] Second Donation Delivered for the Expansion Project of Suwon Village Elementary School in Siem Reap Province, Cambodia · Completion of the 12th Level 6 Core Leader Training…",
             "origin": "news"
           },
           {
-            "source": "Briefs Finance",
-            "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOUWVEa3RYLTByQWdFQUxoeDFDSDN5TFh4WXk2M1VQRVFqVk9XM0s1U1NobHJBR19yM3ZuaVFNTjk0ZlVlTGc5Y3N2RGVqMEc2YXRfUE8ya3YzSFlyWFBQeVY5VXVma0NtTXhvOGpHMXU0TTNYT0x2eXRZSHlzOFJ5cGVyLUJMWXFOcm53c2YzNDF0dw?oc=5",
-            "title": "Singapore's Lawrence Wong Rebuts U.S. Tariff Push, Calls Claims \"misguided and Wrong\"",
+            "source": "Stomp Singapore",
+            "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQWU1uaTExaHJVMGh2dm44anpyRHFYZGJfTmhRS0p0X1h4SmpTekdBa2Q1d3lzeWlZcE1ZdmRpNG5DakRpby1VLXlsdmV6YWE4OE1XQTc3RklleXFYUDFmMG42NTlVTDNyMUxfcGF3M1gxNTdNUkFYOFdkWWtsOFJLM0pKZm5CQzR1bTlhbHMyRU9Kd29ucTNxcGFnOUt3M3hoRnRHV3hILWZDTTU2Ym1IMXljUU1pdGdQanNvQWd2ZUR4VGlC?oc=5",
+            "title": "Single market will remove friction, help firms grow: Business leaders at SPH Media dialogue on ASEAN",
             "origin": "news"
           }
-        ]
-      },
-      {
-        "key": "b65e374b17",
-        "title": "Tourism should be viewed as an effective instrument of cultural diplomacy: Andaman & Nicobar Governor",
-        "lang": "en",
-        "outlets": 3,
-        "growth": 0,
-        "tips": 0,
-        "topics": [
-          "travel",
-          "economy",
-          "invest"
         ],
-        "countries": [
-          "asean"
-        ],
-        "sensitive": false,
-        "heat": 10.35,
-        "latest": "2026-12-02T09:11:22+00:00",
-        "refs": [
-          {
-            "source": "The Indian Express",
-            "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNWUlkMkdORUFSaTJjZ2xPUlZSc2hpa3Q2VkM1YkdQTXVrQlllV3NwUWlRMWowOE53Xy1IYlFDdWh3Qm5JSUQ5YTN2enZVMURRX0FuYXYxWHIxTlFqa2oyVjR4VG1jNlNvZnliQ2tHSW1MTzZpOThtbVg1R0VWN1pjNEhkdGxPbkhIYnVhNWlYZGJVeTFvRm1td0pVNVJtSE8zSUxrZEhKUXk5WU1wNlNkRVBGaEZWaWZab3FVeHVXemtSVlhXeWVSTmVFNU0wNkFpU0huTkIxbEp5Q25CTUZxMDdkRkhBSknSAecBQVVfeXFMTVlJZDJHTkVBUmkyY2dsT1JWUnNoaWt0NlZDNWJHUE11a0JZZVdzcFFpUTFqMDhOd18tSGJRQ3Vod0JuSUlEOWEzdnp2VTFEUV9BbmF2MVhyMU5RamtqMlY0eFRtYzZTb2Z5YkNrR0ltTE82aTk4bW1YNUdFVjdaYzRIZHRsT25ISGJ1YTVpWGRiVXkxb0ZtbXdKVTVSbUhPM0lMa2RISlF5OVlNcDZTZEVQRmhGVmlmWm9xVXh1V3prUlZYV3llUk5lRTVNMDZBaVNIbk5CMWxKeUNuQk1GcTA3ZEZIQUpJ?oc=5",
-            "title": "Tourism should be viewed as an effective instrument of cultural diplomacy: Andaman & Nicobar Governor",
-            "origin": "news"
-          },
-          {
-            "source": "The Wave Andaman",
-            "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNSUY4SDhuSWdkbHRwZzBjUHJmMWs1bHJfQXptSTllRk90TDNqbW5IRExLM0VzOVNjNEFfYnFIWmRucHZMUUJCS0hucnJEYmtnZnFuUXV6dlNCazhTSjZ0MUxfYmFOVjVXUkRPZDFURERtWF9kVHV1QzFZMUNyY1hMZnpWbXFfTWZ4MFE?oc=5",
-            "title": "Andaman and Nicobar Islands: Rediscovering India’s Historic Trade Links with ASEAN",
-            "origin": "news"
-          },
-          {
-            "source": "Andaman Chronicle",
-            "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxPV2hUcHVYYlVxSzlCV2RiVXU3T1E3YVFHX01xYkZQUkxvTnh1a2dxVXVoZTBaZ202dkVZTEJvdEx2SlRjV2s2blVpTnluQjhBUklOek1IV05WNS1sN2lKU0t3MTRVTmp1Y0tSVXFzeW5rUktmNm9URE1sZmxuQkFWZDNCa2Z3NWJKeXFYMmc1TDVZUDF2bFpPcFBtVUVBSFczOW9YWDZtQ0xYNnhUV2dWeU5YTXpwejRIS1M0a05yM2NxNVBmRUVpejc3WGNMRE5oandCbUR1Uy0zb1BZbk0yVnI1NElTUGFZMXp6cGJQWmR2RkJjamhYYkVFT2hoTnREdks1TGZuZElmd1FUQThJ?oc=5",
-            "title": "Major initiative to develop Andaman & Nicobar Islands as a new International Hub for Maritime Tourism, Cultural Cooperation & Investment with ASEAN Countries – Andaman Chronicle",
-            "origin": "news"
-          }
-        ]
+        "media": []
       },
       {
         "key": "f2ce1ea83e",
         "title": "PM Orders Rescue of ‘Cambodian Fighters’ in Ukraine",
         "lang": "en",
-        "outlets": 2,
-        "growth": -2,
+        "outlets": 4,
+        "growth": 2,
         "tips": 0,
         "topics": [
           "useful",
-          "economy"
+          "people",
+          "economy",
+          "invest"
         ],
         "countries": [
           "cambodia"
         ],
         "sensitive": true,
-        "heat": 6.44,
+        "heat": 13.42,
         "latest": "2026-12-02T10:17:23+00:00",
         "refs": [
           {
@@ -406,16 +410,82 @@
             "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNUVQwNjl2NHVkMkxtR3lleDhxc1BkUVFzUHRTWlZheEJZVjB1NTdlN3ZlbEduWC1KSFlZUGVHcE15M3BwTGdkZHZsblFQbFN1OTJLOTd1YUdiSV9VUnFXYWJNdFlVdVBfQnE4R3NzUlFSWDRqa1lMdEprN1c5ZnJvckhPUGJlRlNEQ21TYWVWODF6aWVBMkFBOGZTNThDbEhQaXJfRnlDWHM3ejNEMGhmOEt0cw?oc=5",
             "title": "PM Orders Rescue of Cambodians Allegedly Forced to Fight on Ukraine-Russia Frontline",
             "origin": "news"
+          },
+          {
+            "source": "Khmer Times",
+            "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQaUZXbXJyYzNucGZHUmNPZjNRRC1MOGpYNl9vRlpTT05RQXpZWndyNXNDaGNzX3lpNExRNjRURHBleGZoS0RpcWJCeExvY2gwemt4ZFNJWDVocG9nVUZaa3VGS05peXFSOFlaUGdHVFJrdVc0X0c1QzhIQzh5QmpUOGZEWXB1SVdHUnFrZzVqdkh1bDBXSDlHenBGNndDM1d3ckRWRy1VdWxtUXZlYm5yclEzSElOS21oMjZaRF9yRjcwcFNVSHYw?oc=5",
+            "title": "Hun Manet orders urgent action to rescue Cambodians allegedly forced to fight in Ukraine (VIDEO)",
+            "origin": "news"
+          },
+          {
+            "source": "Phnom Penh Post",
+            "link": "https://t.me/thephnompenhpost/35076",
+            "title": "PM orders investigation into claims Cambodians tricked into fighting in Ukraine",
+            "origin": "telegram"
+          },
+          {
+            "source": "Phnom Penh Post",
+            "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPRFNOaFRvVE5EZ0pOZ0FJYTN0bmpoSVczLVJjMEZVZzQ2V0FDUWdsanVHZTBWaUY1c1ZyVU0zZDg2R1JxLVhPT1hfSExfMTlrQW1GNnBObzBrRkUxbW9sNkxMQTNsTlJ3M1ZXZDFUV21DMlNRN19Bby1lOGJWUjZ0ZzRRWVVzMVFXeFcwSEFMOFNEeTBJNjVtNnoyZGdfd1lDZUtfUHVlVmRwS3lhRXVjSkdQQmE5QQ?oc=5",
+            "title": "PM orders investigation into claims Cambodians tricked into fighting in Ukraine",
+            "origin": "news"
+          }
+        ],
+        "media": [
+          {
+            "type": "photo",
+            "link": "https://t.me/thephnompenhpost/35076",
+            "source": "Phnom Penh Post",
+            "published": "2026-12-02T02:12:42+00:00"
           }
         ]
+      },
+      {
+        "key": "4a52ecb106",
+        "title": "ASEAN Community Day in Phnom Penh 2026",
+        "lang": "en",
+        "outlets": 3,
+        "growth": 1,
+        "tips": 0,
+        "topics": [
+          "people",
+          "invest"
+        ],
+        "countries": [
+          "cambodia",
+          "asean"
+        ],
+        "sensitive": false,
+        "heat": 11.53,
+        "latest": "2026-12-01T17:35:33+00:00",
+        "refs": [
+          {
+            "source": "Khmer Times",
+            "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPRF85eThwUFl0LWI1VnFLd3Q4bWFSbTBYZlU0T1FOUGRObEs3UUczNWtwbHg4dFNzUnltdEhWQzk1OFc5RThCNHFkempmTWIzZ2Ryc05jQmZNOXlLc08yT1FHb21rOWhCSEhHcFJLSHo1UkFEZENSeWN4aG1Pb1p3N1FqalQ?oc=5",
+            "title": "ASEAN Community Day in Phnom Penh 2026",
+            "origin": "news"
+          },
+          {
+            "source": "Cambodianess",
+            "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQWW95Wmp3U3VzMUtDUkE1U2N0S3o1XzJ3Y05JMmpYcnBJdEx0U0xYaS1Nb2NIZ0E5OW1TTjFUa0RuT1k0UHpCVEhyVUNBOTFwMzBQcTRKSHJHNnNmbk5OeU9seF9vUXpEekE0YjRFUl94Sk1GbWw0OWpLWG9ISFNKanZuWF95ZzZhQ0hsbnhIdDJQZkFuaG1xRXFLQmotZ0hKQk5CMi0wbGx6aUFhbG5HbVJqdVpUemxDMUQ1eDd0bzh2WUZtUVdMQnUxZlpTdkpGU1E?oc=5",
+            "title": "French Tech Phnom Penh Turns International Connections into New Investments and Technology Partnerships",
+            "origin": "news"
+          },
+          {
+            "source": "Cambodia Investment Review",
+            "link": "https://news.google.com/rss/articles/CBMilgJBVV95cUxQY3VxMEVVWkJCU09DUDJYVjRYSTkzZ3VINS0yWHVlOTdwX0k5NDlMaFNZY3NJODd3Mm1BT2xmS3RaYWdjdDBDSHoxTjRrMkItcGdZT1E1bXlUa1ZjcURzUXp1aWxHdDItcUdXT1lZbENKWFU4Rzg3S2ZTc2Y4LWxXdEZnTmctNW5nR1dSdzN2b3F0WDRnTE1xcUhENjZQSjNLTm0wSl8xMUxldXRTUVA3YUp6YnhkWV9JczV3LVdiWnBRY0JPY05KUU5pbXNFYjZNMzFwbE9xTEQyaWZDemg5bEhJeU5jMWxkQnZFNm9KOUhlay1YazFhWHZFaHhBODJpM2hSOU9EWU45ZUxnNklRbGY4V1FyZw?oc=5",
+            "title": "French Tech Phnom Penh turns International Connections into New Investments and Technology Partnerships in Cambodia during FrancoTech 2026.",
+            "origin": "news"
+          }
+        ],
+        "media": []
       }
     ]
   },
   "tips": [],
   "all": [
     {
-      "key": "47d1041408",
-      "outlets": 11
+      "key": "0c30adbf94",
+      "outlets": 7
     },
     {
       "key": "ca04215c4a",
@@ -426,11 +496,15 @@
       "outlets": 8
     },
     {
-      "key": "064fac10b9",
-      "outlets": 5
+      "key": "5b61b0ec71",
+      "outlets": 6
     },
     {
       "key": "5defd8d21c",
+      "outlets": 6
+    },
+    {
+      "key": "d44f60da51",
       "outlets": 6
     },
     {
@@ -438,20 +512,40 @@
       "outlets": 5
     },
     {
-      "key": "bcfc2cb14f",
-      "outlets": 6
+      "key": "7f57e1d1cc",
+      "outlets": 4
     },
     {
-      "key": "d44f60da51",
+      "key": "25023f8b50",
       "outlets": 5
     },
     {
-      "key": "0c30adbf94",
+      "key": "e41beb274d",
+      "outlets": 4
+    },
+    {
+      "key": "f2ce1ea83e",
       "outlets": 4
     },
     {
       "key": "2c8dc3b6fc",
       "outlets": 4
+    },
+    {
+      "key": "064fac10b9",
+      "outlets": 4
+    },
+    {
+      "key": "9ea42720c6",
+      "outlets": 3
+    },
+    {
+      "key": "4a52ecb106",
+      "outlets": 3
+    },
+    {
+      "key": "ce771038c6",
+      "outlets": 3
     },
     {
       "key": "c65f8c9cf9",
@@ -462,23 +556,15 @@
       "outlets": 4
     },
     {
-      "key": "ce771038c6",
+      "key": "c2e1e88bfb",
       "outlets": 3
-    },
-    {
-      "key": "8ec86cb09a",
-      "outlets": 3
-    },
-    {
-      "key": "0531ccddad",
-      "outlets": 4
     },
     {
       "key": "67566cbea0",
       "outlets": 3
     },
     {
-      "key": "b65e374b17",
+      "key": "5eb1ad4fdf",
       "outlets": 3
     },
     {
@@ -486,8 +572,16 @@
       "outlets": 2
     },
     {
+      "key": "ed9ae2751a",
+      "outlets": 2
+    },
+    {
       "key": "a56bfeb00e",
       "outlets": 2
+    },
+    {
+      "key": "0531ccddad",
+      "outlets": 3
     },
     {
       "key": "db92b355e9",
@@ -495,10 +589,6 @@
     },
     {
       "key": "91843213e4",
-      "outlets": 2
-    },
-    {
-      "key": "91767f4bf8",
       "outlets": 2
     },
     {
@@ -510,40 +600,44 @@
       "outlets": 3
     },
     {
-      "key": "9ea42720c6",
-      "outlets": 2
+      "key": "b4cb3e97f3",
+      "outlets": 3
     },
     {
       "key": "157fb1d0ed",
       "outlets": 2
     },
     {
-      "key": "7f57e1d1cc",
+      "key": "3690c09ff9",
       "outlets": 2
     },
     {
-      "key": "2522f6b19f",
+      "key": "5d77c0d7a0",
       "outlets": 2
     },
     {
-      "key": "4a52ecb106",
-      "outlets": 2
+      "key": "f6f2568ccb",
+      "outlets": 3
     },
     {
       "key": "7ece6c2e11",
       "outlets": 2
     },
     {
-      "key": "31675e8c60",
+      "key": "db82f68d94",
       "outlets": 3
     },
     {
-      "key": "db82f68d94",
+      "key": "4dc64aba8e",
       "outlets": 3
     },
     {
       "key": "a806318c37",
       "outlets": 3
+    },
+    {
+      "key": "93248f7c44",
+      "outlets": 2
     },
     {
       "key": "4bf2c286e5",
@@ -554,15 +648,7 @@
       "outlets": 3
     },
     {
-      "key": "aeb82ca7d6",
-      "outlets": 2
-    },
-    {
       "key": "f372accf89",
-      "outlets": 3
-    },
-    {
-      "key": "3f6a11735c",
       "outlets": 3
     },
     {
@@ -578,27 +664,19 @@
       "outlets": 3
     },
     {
-      "key": "e41beb274d",
-      "outlets": 3
-    },
-    {
-      "key": "e646100dde",
-      "outlets": 3
-    },
-    {
-      "key": "912cc80374",
-      "outlets": 3
-    },
-    {
       "key": "f226617123",
       "outlets": 2
     },
     {
-      "key": "b69f87a463",
-      "outlets": 2
+      "key": "c9cd38556c",
+      "outlets": 3
     },
     {
       "key": "c87df5353b",
+      "outlets": 2
+    },
+    {
+      "key": "fd8f807487",
       "outlets": 2
     },
     {
@@ -606,15 +684,7 @@
       "outlets": 2
     },
     {
-      "key": "616e26b93f",
-      "outlets": 2
-    },
-    {
-      "key": "3a5897fd33",
-      "outlets": 2
-    },
-    {
-      "key": "4c780905ce",
+      "key": "12595daa14",
       "outlets": 2
     },
     {
@@ -622,7 +692,7 @@
       "outlets": 2
     },
     {
-      "key": "f2ce1ea83e",
+      "key": "e495716406",
       "outlets": 2
     },
     {
@@ -638,27 +708,23 @@
       "outlets": 2
     },
     {
-      "key": "a286afd149",
-      "outlets": 2
-    },
-    {
       "key": "79f0b574ff",
       "outlets": 3
     },
     {
-      "key": "e6c442a3af",
-      "outlets": 3
+      "key": "b71d117132",
+      "outlets": 2
     },
     {
       "key": "7f5294ac49",
       "outlets": 2
     },
     {
-      "key": "5da8d34168",
+      "key": "b495f2fe2a",
       "outlets": 2
     },
     {
-      "key": "238df470b5",
+      "key": "5da8d34168",
       "outlets": 2
     },
     {
@@ -674,10 +740,6 @@
       "outlets": 2
     },
     {
-      "key": "5eb1ad4fdf",
-      "outlets": 2
-    },
-    {
       "key": "7ff29b3512",
       "outlets": 2
     },
@@ -687,10 +749,6 @@
     },
     {
       "key": "642c4f1a66",
-      "outlets": 2
-    },
-    {
-      "key": "5217f0c673",
       "outlets": 2
     },
     {
@@ -706,6 +764,10 @@
       "outlets": 2
     },
     {
+      "key": "912cc80374",
+      "outlets": 2
+    },
+    {
       "key": "336f41adbe",
       "outlets": 2
     },
@@ -715,10 +777,6 @@
     },
     {
       "key": "2d18f03af7",
-      "outlets": 2
-    },
-    {
-      "key": "1567e565d5",
       "outlets": 2
     },
     {
@@ -742,7 +800,11 @@
       "outlets": 2
     },
     {
-      "key": "fdc1641dbe",
+      "key": "52fb28bf93",
+      "outlets": 2
+    },
+    {
+      "key": "c126a264bc",
       "outlets": 2
     },
     {
@@ -754,7 +816,15 @@
       "outlets": 2
     },
     {
+      "key": "8b65d39135",
+      "outlets": 2
+    },
+    {
       "key": "bff7d4b46b",
+      "outlets": 2
+    },
+    {
+      "key": "69d1f17574",
       "outlets": 2
     },
     {
