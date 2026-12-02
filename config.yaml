@@ -178,4 +178,5 @@ feeds:
 #    and its Telegram channel count as ONE outlet.
 telegram_channels:
   - {name: "Fresh News", handle: "freshnewsasia", outlet: "Fresh News", lang: km}
+  - {name: "Thmey Thmey", handle: "thmeythmeymedia", outlet: "Thmey Thmey", lang: km}
   # - {name: "Outlet name", handle: "handle-from-t.me", outlet: "Outlet name", lang: km}
