@@ -191,4 +191,5 @@ telegram_channels:
   - {name: "BTV News Cambodia", handle: "btvnewscambodia", outlet: "BTV", lang: km}
   - {name: "BTV News Global", handle: "BTVNEWSGlobal", outlet: "BTV", lang: km}
   - {name: "Bayon TV", handle: "bayontv", outlet: "Bayon TV", lang: km}
+  - {name: "Phnom Penh Post", handle: "thephnompenhpost", outlet: "Phnom Penh Post", lang: en}
   # - {name: "Outlet name", handle: "handle-from-t.me", outlet: "Outlet name", lang: km}
