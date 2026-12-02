@@ -1,0 +1,272 @@
+"""Talking-points radar for Khmer-Asian News. No AI.
+
+Every scan:
+1. tag each headline with its topics (economy, invest, travel, useful, people) and countries;
+2. drop what is not ours (sport, party politics, crime, celebrities, betting, financial tips);
+3. group the same story from different outlets (Khmer and English separately);
+4. count INDEPENDENT outlets: brands with one owner (config `owners`) count once;
+5. score the heat: outlets, growth since the last scan, freshness, regional reach, Facebook tips, Cambodia;
+6. pick a varied list (daily mix: money, travel, useful, people), Khmer first, then English;
+7. send the digest to Telegram and save data/radar.json and data/radar.md.
+"""
+from __future__ import annotations
+
+import re
+from datetime import datetime, timezone
+
+from .common import DATA, log, read_json, short_hash, write_json
+from .text import hits, tokens
+
+RADAR = DATA / "radar.json"
+FLAG = {"km": "🇰🇭", "en": "🇬🇧"}
+
+
+# ---------- tagging ----------
+def tag(it: dict, cfg: dict) -> dict:
+    text = f"{it['title']} {it.get('summary', '')}"
+    topics = [name for name, spec in (cfg.get("topics") or {}).items()
+              if hits(spec.get("en", []) + spec.get("km", []), it["title"])]
+    if not topics and it.get("topic_hint"):
+        topics = [it["topic_hint"]]
+    countries = [name for name, spec in (cfg.get("countries") or {}).items()
+                 if hits(spec.get("en", []) + spec.get("km", []), text)]
+    it["topics"], it["countries"] = topics, countries
+    it["skip"] = skip_reason(it["title"], cfg)
+    it["sensitive"] = bool(hits(cfg.get("sensitive") or [], it["title"]))
+    return it
+
+
+def skip_reason(title: str, cfg: dict) -> str | None:
+    for name, spec in (cfg.get("skip") or {}).items():
+        if hits(spec.get("words", []), title) and not hits(spec.get("unless", []), title):
+            return name
+    return None
+
+
+# ---------- independent outlets ----------
+def outlet_key(source: str, link: str, cfg: dict) -> str:
+    """One key per independent outlet. Brands listed under one owner in config `owners` share one key."""
+    host = ""
+    if "//" in (link or ""):
+        host = link.split("/")[2].lower()
+        host = "" if ("news.google." in host or host == "t.me") else host.removeprefix("www.")
+    name = (source or "").lower().strip()
+    for owner, names in (cfg.get("owners") or {}).items():
+        if any(n.lower() in name or (host and n.lower() in host) for n in names):
+            return f"owner:{owner}"
+    if host:
+        return host
+    return re.sub(r"^https?://(www\.)?|/+$|\s+[–-]\s+.*$", "", name)
+
+
+# ---------- grouping ----------
+def _rare(items: list[dict]):
+    """Words that identify a story. Words found in many headlines ('Cambodia', 'economy') do not."""
+    from collections import Counter
+    df = Counter(w for it in items for w in tokens(it["title"]))
+    limit = max(3, int(len(items) * 0.03))
+    return lambda title: {w for w in tokens(title) if df[w] <= limit}
+
+
+def same_story(a: dict, b: dict, rare) -> bool:
+    if a["lang"] != b["lang"]:
+        return False
+    shared = rare(a["title"]) & rare(b["title"])
+    need = 3 if a["lang"] == "km" else 2           # Khmer splits into more, shorter words
+    if len(shared) >= need:
+        return True
+    from rapidfuzz import fuzz
+    return fuzz.token_set_ratio(a["title"].lower(), b["title"].lower()) >= 85
+
+
+def group(items: list[dict], cfg: dict) -> list[dict]:
+    rare = _rare(items)
+    groups: list[dict] = []
+    newest = sorted(items, key=lambda x: x.get("published") or "", reverse=True)
+    for it in sorted(newest, key=lambda x: x["origin"] == "tip"):      # news first (newest leads), tips last
+        g = next((g for g in groups if same_story(g["lead"], it, rare)), None)
+        if g is None:
+            g = {"lead": it, "lang": it["lang"], "refs": [], "outlets": set(), "tips": 0,
+                 "topics": [], "countries": [], "sensitive": False, "latest": None}
+            groups.append(g)
+        if it["origin"] == "tip":
+            g["tips"] += 1
+        else:
+            k = outlet_key(it["source"], it["link"], cfg)
+            if k not in g["outlets"]:
+                g["outlets"].add(k)
+        if not any(r["link"] == it["link"] for r in g["refs"]):
+            g["refs"].append({"source": it["source"], "link": it["link"], "title": it["title"], "origin": it["origin"]})
+        for t in it["topics"]:
+            if t not in g["topics"]:
+                g["topics"].append(t)
+        for c in it["countries"]:
+            if c not in g["countries"]:
+                g["countries"].append(c)
+        g["sensitive"] = g["sensitive"] or it["sensitive"]
+        if it.get("published") and (not g["latest"] or it["published"] > g["latest"]):
+            g["latest"] = it["published"]
+    return groups
+
+
+# ---------- ranking ----------
+def heat(n: int, growth: int, age_h: float, countries: list[str], tips: int, w: dict) -> float:
+    real = [c for c in countries if c != "asean"]
+    return round(w.get("outlet", 2) * n
+                 + w.get("growth", 1.5) * max(growth, 0)
+                 + max(0.0, w.get("fresh", 2) - age_h / 12)
+                 + (w.get("regional", 3) if len(real) >= 3 or "asean" in countries else 0)
+                 + w.get("tip", 2) * tips
+                 + (w.get("cambodia", 1) if "cambodia" in countries else 0), 2)
+
+
+def rank(cfg: dict, items: list[dict], prev: dict | None = None) -> dict:
+    rc = cfg.get("radar") or {}
+    w = rc.get("weights") or {}
+    prev_n = {s["key"]: s["outlets"] for s in (prev or {}).get("all", [])}
+    now = datetime.now(timezone.utc)
+    kept = []
+    for it in items:
+        tag(it, cfg)
+        if it["skip"]:
+            log.info("Skipped (%s): %s", it["skip"], it["title"][:90])
+            continue
+        if rc.get("require_topic", True) and not it["topics"]:
+            continue
+        kept.append(it)
+    stories, tips_only = [], []
+    for g in group(kept, cfg):
+        it, n = g["lead"], len(g["outlets"])
+        key = short_hash(g["lang"] + "|" + " ".join(sorted(tokens(it["title"]))[:6]))
+        age_h = 24.0
+        if g["latest"]:
+            try:
+                age_h = (now - datetime.fromisoformat(g["latest"])).total_seconds() / 3600
+            except ValueError:
+                pass
+        if age_h > rc.get("max_age_hours", 48):
+            continue
+        growth = n - prev_n.get(key, n)
+        s = {"key": key, "title": it["title"], "lang": g["lang"], "outlets": n, "growth": growth, "tips": g["tips"],
+             "topics": g["topics"], "countries": g["countries"], "sensitive": g["sensitive"],
+             "heat": heat(n, growth, age_h, g["countries"], g["tips"], w), "latest": g["latest"], "refs": g["refs"][:8]}
+        if n >= rc.get("min_outlets", 2):
+            stories.append(s)
+        elif g["tips"]:
+            s["needs_source"] = True                    # a Facebook signal with no (or one) news outlet yet
+            tips_only.append(s)
+    stories.sort(key=lambda s: -s["heat"])
+    lists = {lang: pick(stories, lang, cfg) for lang in rc.get("languages", ["km", "en"])}
+    return {"updated": now.isoformat(timespec="seconds"), "lists": lists,
+            "tips": sorted(tips_only, key=lambda s: -s["heat"])[:5],
+            "all": [{"key": s["key"], "outlets": s["outlets"]} for s in stories]}
+
+
+def pick(stories: list[dict], lang: str, cfg: dict) -> list[dict]:
+    """A varied list: first the best story of each daily-mix topic (if one exists), then the hottest of the rest,
+    with at most N stories per topic and per country."""
+    rc = cfg.get("radar") or {}
+    top = rc.get("top", {}).get(lang, 5) if isinstance(rc.get("top"), dict) else rc.get("top", 5)
+    per_topic, per_country = rc.get("max_per_topic", 2), rc.get("max_per_country", 2)
+    cam = rc.get("max_cambodia", 3)
+    country_cap = {"cambodia": cam.get(lang, 3) if isinstance(cam, dict) else cam}
+    pool = [s for s in stories if s["lang"] == lang]
+    picked: list[dict] = []
+    used_t: dict[str, int] = {}
+    used_c: dict[str, int] = {}
+
+    def fits(s):
+        if s in picked:
+            return False
+        if s["topics"] and used_t.get(s["topics"][0], 0) >= per_topic:
+            return False
+        return all(used_c.get(c, 0) < country_cap.get(c, per_country) for c in s["countries"] if c != "asean")
+
+    def take(s):
+        picked.append(s)
+        if s["topics"]:
+            used_t[s["topics"][0]] = used_t.get(s["topics"][0], 0) + 1
+        for c in s["countries"]:
+            used_c[c] = used_c.get(c, 0) + 1
+
+    for topic in rc.get("daily_mix", []):
+        best = next((s for s in pool if topic in s["topics"] and fits(s)), None)
+        if best and len(picked) < top:
+            take(best)
+    for s in pool:
+        if len(picked) >= top:
+            break
+        if fits(s):
+            take(s)
+    picked.sort(key=lambda s: -s["heat"])
+    return picked
+
+
+# ---------- output ----------
+def _line(i, s, cfg) -> list[str]:
+    names = {k: v.get("label", k) for k, v in (cfg.get("topics") or {}).items()}
+    cnames = {k: v.get("label", k) for k, v in (cfg.get("countries") or {}).items()}
+    topic = " · ".join(names.get(t, t) for t in s["topics"][:2]) or "—"
+    where = ", ".join(cnames.get(c, c) for c in s["countries"][:4]) or "—"
+    rise = f", +{s['growth']} since last scan" if s.get("growth", 0) > 0 else ""
+    extra = (" · 📘 Facebook tip" if s.get("tips") else "") + (" · ⚠️ sensitive: check carefully" if s["sensitive"] else "")
+    src = ", ".join(dict.fromkeys(r["source"] for r in s["refs"]))
+    return [f"{i}. {s['title']}",
+            f"   {s['outlets']} outlet(s){rise} · {topic} · {where}{extra}",
+            f"   {src[:160]}", ""]
+
+
+def message(data: dict, cfg: dict) -> str:
+    out = ["📰 KHMER-ASIAN NEWS · TALKING POINTS", ""]
+    n = 0
+    for lang, title in (("km", "🇰🇭 ខ្មែរ (Khmer)"), ("en", "🇬🇧 English")):
+        lst = data["lists"].get(lang) or []
+        if not lst:
+            continue
+        out += [title, ""]
+        for s in lst:
+            n += 1
+            out += _line(n, s, cfg)
+    if data.get("tips"):
+        out += ["📘 FACEBOOK TIPS (need a news source before writing)", ""]
+        for i, s in enumerate(data["tips"], 1):
+            out += _line(f"F{i}", s, cfg)
+    if n == 0 and not data.get("tips"):
+        out += ["No talking points with 2+ independent outlets right now."]
+    out += ["Full list with links: data/radar.md in the repository."]
+    return "\n".join(out)
+
+
+def save_md(data: dict, cfg: dict) -> None:
+    rows = [f"# Khmer-Asian News · talking points ({data['updated']} UTC)", "",
+            "Stories several independent outlets are covering now. Khmer first, then English.", ""]
+    n = 0
+    for lang, title in (("km", "Khmer"), ("en", "English")):
+        rows += [f"## {title}", ""]
+        for s in data["lists"].get(lang) or []:
+            n += 1
+            flags = (" · Facebook tip" if s.get("tips") else "") + (" · ⚠️ sensitive" if s["sensitive"] else "")
+            rows.append(f"{n}. **{s['title']}** ({s['outlets']} outlets · {', '.join(s['topics'])} · "
+                        f"{', '.join(s['countries']) or '—'}{flags})")
+            rows += [f"   - [{r['source']}]({r['link']})" for r in s["refs"][:6] if r["link"]]
+        rows.append("")
+    if data.get("tips"):
+        rows += ["## Facebook tips that need a news source", ""]
+        for i, s in enumerate(data["tips"], 1):
+            rows.append(f"F{i}. **{s['title']}** ({s['outlets']} news outlet(s))")
+            rows += [f"   - [{r['source']}]({r['link']})" for r in s["refs"][:6] if r["link"]]
+    (DATA / "radar.md").write_text("\n".join(rows) + "\n", encoding="utf-8")
+
+
+def run(cfg: dict, send: bool = True) -> dict:
+    from .collect import collect
+    from .telegram import send_message
+    prev = read_json(RADAR, {})
+    data = rank(cfg, collect(cfg), prev)
+    write_json(RADAR, data)
+    save_md(data, cfg)
+    text = message(data, cfg)
+    log.info("\n%s", text)
+    if send:
+        send_message(text)
+    return data

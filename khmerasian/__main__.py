@@ -1,0 +1,50 @@
+"""Command line:
+
+python -m khmerasian radar            scan, rank, save data/radar.md and send the Telegram digest
+python -m khmerasian radar --no-send  same, without Telegram
+python -m khmerasian tip --link URL --headline "..." [--note "..."] [--page "Page name"]
+                                      add a Facebook post to tips.yaml
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+
+import yaml
+
+from .common import ROOT, load_config, load_yaml, log_to_file
+
+
+def add_tip(link: str, headline: str, note: str = "", page: str = "") -> None:
+    data = load_yaml("tips.yaml", {}) or {}
+    tips = [t for t in (data.get("tips") or []) if t]
+    tips.append({"added": datetime.now(timezone.utc).isoformat(timespec="minutes"), "link": link.strip(),
+                 "headline": headline.strip(), "note": note.strip(), "page": page.strip() or "Facebook"})
+    data["tips"] = tips[-200:]
+    header = ("# Facebook tip line. Add a Facebook post you saw going viral: its link and its headline in your own\n"
+              "# words (Khmer or English). The radar looks for news outlets covering the same story.\n"
+              "# Easiest: GitHub > Actions > 'Add a Facebook tip'. Tips older than 3 days are ignored.\n")
+    (ROOT / "tips.yaml").write_text(header + yaml.safe_dump(data, allow_unicode=True, sort_keys=False), encoding="utf-8")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(prog="khmerasian")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("radar")
+    r.add_argument("--no-send", action="store_true")
+    t = sub.add_parser("tip")
+    t.add_argument("--link", required=True)
+    t.add_argument("--headline", required=True)
+    t.add_argument("--note", default="")
+    t.add_argument("--page", default="")
+    a = ap.parse_args()
+    if a.cmd == "radar":
+        from .radar import run
+        log_to_file()
+        run(load_config(), send=not a.no_send)
+    elif a.cmd == "tip":
+        add_tip(a.link, a.headline, a.note, a.page)
+
+
+if __name__ == "__main__":
+    main()

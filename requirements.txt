@@ -1,0 +1,5 @@
+feedparser>=6.0
+rapidfuzz>=3.0
+pyyaml>=6.0
+khmer-nltk>=1.6
+pytest>=8.0

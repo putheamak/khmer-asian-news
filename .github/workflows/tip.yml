@@ -1,0 +1,55 @@
+name: Add a Facebook tip
+
+# Saw a Facebook post going viral? Actions > Add a Facebook tip > Run workflow, paste the link and write the
+# headline in your own words (Khmer or English). The next radar scan looks for news outlets covering it.
+on:
+  workflow_dispatch:
+    inputs:
+      link:
+        description: "Link to the Facebook post"
+        required: true
+      headline:
+        description: "What the post is about, in one line (Khmer or English)"
+        required: true
+      page:
+        description: "Facebook page name (optional)"
+        required: false
+        default: ""
+      note:
+        description: "Note for yourself (optional)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: khmerasian
+  cancel-in-progress: false
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Add the tip
+        env:
+          LINK: ${{ inputs.link }}
+          HEADLINE: ${{ inputs.headline }}
+          PAGE: ${{ inputs.page }}
+          NOTE: ${{ inputs.note }}
+        run: python -m khmerasian tip --link "$LINK" --headline "$HEADLINE" --page "$PAGE" --note "$NOTE"
+      - name: Save
+        run: |
+          git config user.name  "khmerasian-bot"
+          git config user.email "khmerasian-bot@users.noreply.github.com"
+          git add tips.yaml
+          git diff --cached --quiet || git commit -m "Facebook tip"
+          for i in 1 2 3; do
+            git pull --rebase --autostash && git push && break
+            sleep 10
+          done

@@ -1,0 +1,114 @@
+from datetime import datetime, timedelta, timezone
+
+import pytest
+
+from khmerasian.collect import parse_feed, parse_telegram
+from khmerasian.common import load_config
+from khmerasian.radar import outlet_key, rank, skip_reason, tag
+from khmerasian.text import hits, tokens
+
+CFG = load_config()
+NOW = datetime.now(timezone.utc)
+
+
+def item(title, source, link, lang="en", hours=2, origin="news", topic=None):
+    return {"id": title[:10] + source, "title": title, "summary": "", "link": link, "source": source,
+            "lang": lang, "published": (NOW - timedelta(hours=hours)).isoformat(), "topic_hint": topic,
+            "origin": origin}
+
+
+def test_sport_is_never_ours():
+    assert skip_reason("Cambodia beat Laos in AFF football qualifier", CFG) == "sport"
+    assert skip_reason("កីឡាករគុនខ្មែរ ឈ្នះ", CFG) == "sport"
+    assert skip_reason("Cambodia rice exports rise 20 percent", CFG) is None
+
+
+def test_scam_warning_survives_crime_filter():
+    assert skip_reason("Police arrest 20 in online scam targeting Cambodian job seekers", CFG) is None
+    assert skip_reason("Man arrested after robbery in Phnom Penh", CFG) == "crime"
+
+
+def test_policy_word_is_not_politics():
+    # គោលនយោបាយ (policy) must not be dropped as politics
+    assert skip_reason("គោលនយោបាយ ពន្ធ ថ្មី សម្រាប់ ការនាំចេញ អង្ករ", CFG) is None
+
+
+def test_topics_and_countries():
+    it = tag(item("Vietnam and Thailand cut rice export prices as Cambodia exports rise", "Reuters", "https://reuters.com/a"), CFG)
+    assert "economy" in it["topics"]
+    assert {"vietnam", "thailand", "cambodia"} <= set(it["countries"])
+    km = tag(item("ទេសចរបរទេសមកកម្ពុជាកើនឡើង", "Fresh News", "https://freshnewsasia.com/a", lang="km"), CFG)
+    assert "travel" in km["topics"] and "cambodia" in km["countries"]
+
+
+def test_khmer_words_are_split():
+    t = tokens("កម្ពុជានាំចេញអង្ករទៅកាន់ប្រទេសចិន")
+    assert "អង្ករ" in t or any("អង្ករ" in w for w in t)
+
+
+def test_brands_of_one_owner_count_once():
+    a = outlet_key("Fresh News", "https://www.freshnewsasia.com/x", CFG)
+    b = outlet_key("Fresh News English", "https://news.google.com/rss/articles/1", CFG)
+    c = outlet_key("Fresh News (Telegram)", "https://t.me/x/1", CFG)
+    assert a == b == c
+    assert outlet_key("Khmer Times", "https://www.khmertimeskh.com/1", CFG) != a
+
+
+def test_story_needs_two_independent_outlets():
+    items = [
+        item("Cambodia garment exports to US fall after new tariff", "Fresh News", "https://freshnewsasia.com/1"),
+        item("Cambodia's garment exports to the US fall after tariff hike", "Fresh News English", "https://freshnewsasia.com/2"),
+    ]
+    data = rank(CFG, items)
+    assert not data["lists"]["en"]          # one owner = one outlet = not yet a talking point
+    items.append(item("Garment exports from Cambodia fall as US tariff bites", "Khmer Times", "https://khmertimeskh.com/3"))
+    data = rank(CFG, items)
+    assert data["lists"]["en"] and data["lists"]["en"][0]["outlets"] == 2
+
+
+def test_regional_story_gets_bonus():
+    one = [item("Cambodia raises minimum wage for garment workers", s, f"https://{s}.com/1") for s in ("a", "b")]
+    reg = [item("ASEAN ministers agree tariff response for Vietnam, Thailand and Indonesia exporters", s, f"https://{s}.com/2")
+           for s in ("c", "d")]
+    data = rank(CFG, one + reg)
+    lst = data["lists"]["en"]
+    assert lst[0]["title"].startswith("ASEAN")
+
+
+def test_facebook_tip_without_news_waits_for_a_source():
+    tip = item("ពលករខ្មែរនៅថៃ ត្រូវការលិខិតអនុញ្ញាតការងារថ្មី", "Facebook", "https://facebook.com/p/1",
+               lang="km", origin="tip")
+    data = rank(CFG, [tip])
+    assert data["tips"] and data["tips"][0]["needs_source"]
+
+
+def test_daily_mix_brings_a_travel_story_in():
+    econ = [item(f"Cambodia economy story number {i} about inflation {w}", s, f"https://{s}{i}.com/x")
+            for i, w in enumerate(["alpha", "bravo", "charlie", "delta", "echo", "foxtrot"]) for s in ("p", "q")]
+    travel = [item("Visa-free travel between Cambodia and Laos starts next month", s, f"https://{s}.com/t", hours=30)
+              for s in ("r", "t")]
+    data = rank(CFG, econ + travel)
+    assert any("travel" in s["topics"] for s in data["lists"]["en"])
+
+
+def test_google_news_publisher_is_split_off():
+    rss = """<?xml version="1.0"?><rss><channel><item><title>Cambodia tourism up 15% - Khmer Times</title>
+    <link>https://news.google.com/rss/articles/abc</link><pubDate>DATE</pubDate></item></channel></rss>""".replace(
+        "DATE", NOW.strftime("%a, %d %b %Y %H:%M:%S GMT"))
+    out = parse_feed({"name": "GN", "url": "https://news.google.com/rss/search?q=x", "lang": "en"}, raw=rss)
+    assert out[0]["title"] == "Cambodia tourism up 15%" and out[0]["source"] == "Khmer Times"
+
+
+def test_telegram_preview_is_parsed():
+    page = """<div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message" data-post="demo/42">
+    <div class="tgme_widget_message_text js-message_text" dir="auto">ក្រសួងទេសចរណ៍៖ ទេសចរបរទេសកើនឡើង ២០ភាគរយ<br/>ព័ត៌មានបន្ថែម...</div>
+    <time datetime="%s" class="time">10:00</time></div></div>""" % NOW.isoformat()
+    out = parse_telegram({"name": "Demo", "handle": "demo", "outlet": "Fresh News"}, page)
+    assert out and out[0]["link"] == "https://t.me/demo/42" and out[0]["lang"] == "km"
+    assert out[0]["source"] == "Fresh News"
+
+
+@pytest.mark.parametrize("word,text,ok", [("port", "support for farmers", False), ("port", "new port opens", True),
+                                          ("អង្ករ", "នាំចេញអង្ករ", True)])
+def test_keyword_match(word, text, ok):
+    assert bool(hits([word], text)) is ok

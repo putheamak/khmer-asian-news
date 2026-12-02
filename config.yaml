@@ -1,0 +1,175 @@
+# Khmer-Asian News — radar settings. Almost everything the radar does is decided here.
+# Every story answers one question: "What does this mean for Cambodians?"  Khmer first, English second.
+
+radar:
+  languages: [km, en]       # order of the lists in the digest
+  top: {km: 5, en: 5}       # talking points per language
+  min_outlets: 2            # a story needs at least 2 INDEPENDENT outlets (see `owners`)
+  max_age_hours: 48         # older stories have gone quiet
+  tip_max_age_days: 3       # Facebook tips older than this are ignored
+  require_topic: true       # only stories that match one of our 5 topics
+  max_per_topic: 2          # variety
+  max_per_country: 2
+  max_cambodia: {km: 4, en: 3}   # Cambodia may take more room (most Khmer-language news is about Cambodia)
+  daily_mix: [economy, travel, useful, people]   # the best story of each of these is listed first, if one exists
+  weights:                  # heat = outlet*outlets + growth*new outlets + freshness + regional + tip*tips + cambodia
+    outlet: 2
+    growth: 1.5
+    fresh: 2                # up to +2 for a brand-new story, falling to 0 after 24 hours
+    regional: 3             # story covered across 3+ countries, or about ASEAN as a whole
+    tip: 2                  # per Facebook tip about the same story
+    cambodia: 1             # Khmer lens
+
+# ---------------------------------------------------------------------------------------------
+# The 5 topics. `en`/`km` are words in the HEADLINE that mark the topic. Add words freely.
+topics:
+  economy:
+    label: "Economy"
+    en: [economy, economic, gdp, inflation, prices, price of, fuel, petrol, electricity, exchange rate, riel, dollar,
+         export, import, trade, tariff, rcep, garment, factory, rice, cassava, cashew, pepper, rubber, budget,
+         central bank, interest rate, growth, port, expressway, railway, airport, infrastructure, energy, power plant,
+         canal, logistics, supply chain]
+    km: [សេដ្ឋកិច្ច, អតិផរណា, តម្លៃ, ប្រេងឥន្ធនៈ, ប្រេងសាំង, អគ្គិសនី, អត្រាប្តូរប្រាក់, ប្រាក់រៀល, ដុល្លារ, នាំចេញ, នាំចូល,
+         ពាណិជ្ជកម្ម, ពន្ធគយ, កាត់ដេរ, រោងចក្រ, អង្ករ, ស្រូវ, ដំឡូងមី, ស្វាយចន្ទី, ម្រេច, កៅស៊ូ, ថវិកា, ធនាគារជាតិ,
+         កំណើន, កំពង់ផែ, ផ្លូវល្បឿនលឿន, ផ្លូវដែក, ព្រលានយន្តហោះ, អាកាសយានដ្ឋាន, ហេដ្ឋារចនាសម្ព័ន្ធ, ថាមពល, ប្រឡាយ, ភស្តុភារ]
+  invest:
+    label: "Invest & trade"
+    en: [invest, investment, investor, fdi, special economic zone, sez, cdc, business registration, sme, startup,
+         license, licence, customs, tax, incentive, qualified investment project, joint venture, data center,
+         manufacturing, ipo, stock exchange, csx]
+    km: [វិនិយោគ, វិនិយោគិន, តំបន់សេដ្ឋកិច្ចពិសេស, ក្រុមប្រឹក្សាអភិវឌ្ឍន៍កម្ពុជា, គម្រោងវិនិយោគ, ចុះបញ្ជីអាជីវកម្ម,
+         សហគ្រាសធុនតូច, អាជ្ញាប័ណ្ណ, គយ, ពន្ធដារ, ការលើកទឹកចិត្ត, ផ្សារមូលបត្រ, សហគ្រាស, ក្រុមហ៊ុន]
+  travel:
+    label: "Travel SEA"
+    en: [tourism, tourist, tourists, travel, traveller, visa, visa-free, e-visa, border crossing, border checkpoint,
+         flight, flights, airline, hotel, resort, angkor, siem reap, sihanoukville, kampot, kep, koh rong, beach,
+         destination, khmer new year, pchum ben, water festival, songkran, holiday]
+    km: [ទេសចរណ៍, ទេសចរ, ទិដ្ឋាការ, លើកលែងទិដ្ឋាការ, ច្រកព្រំដែន, ច្រកទ្វារ, ជើងហោះហើរ, ក្រុមហ៊ុនអាកាសចរណ៍, សណ្ឋាគារ,
+         រមណីយដ្ឋាន, អង្គរ, សៀមរាប, ព្រះសីហនុ, កំពត, កែប, កោះរ៉ុង, ឆ្នេរ, បុណ្យចូលឆ្នាំ, ភ្ជុំបិណ្ឌ, បុណ្យអុំទូក, វិស្សមកាល]
+  useful:
+    label: "Working abroad & useful to know"
+    en: [migrant worker, migrant workers, cambodian workers, cambodian worker, work permit, labour, labor, overseas jobs,
+         remittance, remittances, send money, khqr, bakong, digital payment, scam, scams, fraud, phishing, fake job,
+         scholarship, scholarships, minimum wage, social security, nssf, id card, passport]
+    km: [ពលករ, ពលករចំណាកស្រុក, ការងារនៅបរទេស, លិខិតអនុញ្ញាតការងារ, ផ្ញើប្រាក់, បាគង, ការទូទាត់, បោកប្រាស់, ឆបោក,
+         ការងារក្លែងក្លាយ, អាហារូបករណ៍, ប្រាក់ឈ្នួលអប្បបរមា, ប្រាក់បៀវត្ស, ប្រសស, អត្តសញ្ញាណប័ណ្ណ, លិខិតឆ្លងដែន]
+  people:
+    label: "People & positive"
+    en: [entrepreneur, farmers, farmer, youth, innovation, innovator, culture, heritage, food, cuisine,
+         mekong, flood, floods, drought, climate, environment, forest, wildlife, community, women, award]
+    km: [សហគ្រិន, កសិករ, យុវជន, ច្នៃប្រឌិត, នវានុវត្តន៍, វប្បធម៌, បេតិកភណ្ឌ, ម្ហូប, ទន្លេមេគង្គ, ទឹកជំនន់, រាំងស្ងួត,
+         អាកាសធាតុ, បរិស្ថាន, ព្រៃឈើ, សត្វព្រៃ, សហគមន៍, ស្ត្រី, ពានរង្វាន់]
+
+# ---------------------------------------------------------------------------------------------
+# The 11 Southeast Asian countries (+ ASEAN as a whole). Words anywhere in the headline or summary.
+countries:
+  cambodia:    {label: "Cambodia",    en: [cambodia, cambodian, phnom penh, siem reap, sihanoukville, battambang, kampot], km: [កម្ពុជា, ខ្មែរ, ភ្នំពេញ, សៀមរាប, ព្រះសីហនុ, បាត់ដំបង, កំពត]}
+  thailand:    {label: "Thailand",    en: [thailand, thai, bangkok, phuket, chiang mai], km: [ថៃ, បាងកក, ភូកេត]}
+  vietnam:     {label: "Vietnam",     en: [vietnam, vietnamese, hanoi, ho chi minh, saigon, da nang], km: [វៀតណាម, ហាណូយ, ហូជីមិញ]}
+  laos:        {label: "Laos",        en: [laos, lao, vientiane, luang prabang], km: [ឡាវ, វៀងចន្ទន៍]}
+  myanmar:     {label: "Myanmar",     en: [myanmar, burmese, yangon, naypyidaw], km: [មីយ៉ាន់ម៉ា, ភូមា]}
+  malaysia:    {label: "Malaysia",    en: [malaysia, malaysian, kuala lumpur, penang, johor], km: [ម៉ាឡេស៊ី, កូឡាឡាំពួ]}
+  singapore:   {label: "Singapore",   en: [singapore, singaporean], km: [សិង្ហបុរី]}
+  indonesia:   {label: "Indonesia",   en: [indonesia, indonesian, jakarta, bali], km: [ឥណ្ឌូណេស៊ី, ចាការតា, បាលី]}
+  philippines: {label: "Philippines", en: [philippines, philippine, filipino, manila], km: [ហ្វីលីពីន, ម៉ានីល]}
+  brunei:      {label: "Brunei",      en: [brunei], km: [ប្រ៊ុយណេ]}
+  timor_leste: {label: "Timor-Leste", en: [timor-leste, east timor, timorese, dili], km: [ទីម័រ]}
+  asean:       {label: "ASEAN",       en: [asean, southeast asia, south-east asia, mekong region], km: [អាស៊ាន, អាស៊ីអាគ្នេយ៍]}
+
+# ---------------------------------------------------------------------------------------------
+# NOT covered. A headline with one of these words is dropped, unless it also has an `unless` word.
+# Sport always belongs to Bang Sport Daily.
+skip:
+  sport:
+    words: [football, soccer, sea games, olympic, olympics, fifa, afc, aff, boxing, kun khmer, bokator, muay thai, mma,
+            ufc, kickboxing, badminton, volleyball, basketball, tennis, golf, marathon, athlete, league, tournament,
+            striker, coach, national team, កីឡា, បាល់ទាត់, ស៊ីហ្គេម, គុនខ្មែរ, ប្រដាល់, បោកចំបាប់, ល្បុក្កតោ, កីឡាករ,
+            កីឡាការិនី, ក្រុមជម្រើសជាតិ, ពានរង្វាន់កីឡា]
+    unless: []
+  party_politics:
+    words: [opposition party, election campaign, candidate, cpp, candlelight party, parliament debate, protest,
+            គណបក្ស, យុទ្ធនាការឃោសនា, បេក្ខជន, បាតុកម្ម]
+    unless: []
+  crime:
+    words: [murder, killed, shot dead, stabbed, rape, robbery, arrested, arrest, drug, drugs, accident, crash, corpse,
+            body found, ឃាតកម្ម, រំលោភ, ប្លន់, ចាប់ខ្លួន, គ្រឿងញៀន, គ្រោះថ្នាក់ចរាចរណ៍, សាកសព]
+    unless: [scam, scams, fraud, phishing, fake job, migrant, បោកប្រាស់, ឆបោក, ការងារក្លែងក្លាយ, ពលករ]   # scam warnings stay
+  celebrity:
+    words: [celebrity, actress, actor, singer, concert, k-pop, kpop, influencer, tiktoker, dating, wedding of,
+            តារាចម្រៀង, តារាសម្តែង, ខ្សែភាពយន្ត, ប្រគុំតន្ត្រី]
+    unless: []
+  betting:
+    words: [betting, casino, casinos, lottery, jackpot, gambling, ភ្នាល់, កាស៊ីណូ, ល្បែង, ឆ្នោតផ្គងរង្វាន់]
+    unless: []
+  financial_tips:
+    words: [stock tips, buy now, price prediction, price target, to the moon, crypto, bitcoin, forex signal, meme coin,
+            គ្រីបតូ, ប៊ីតខញ]
+    unless: []
+
+# Not dropped, but marked ⚠️ in the digest: write these only with care, facts and official sources.
+sensitive: [border dispute, border clash, ceasefire, troops, military, soldiers, armed, landmine, sovereignty, land dispute,
+            eviction, ជម្លោះ, ប៉ះទង្គិច, បទឈប់បាញ់, ទាហាន, យោធា, កងទ័ព, អធិបតេយ្យភាព, គ្រាប់មីន, ដីធ្លី, បណ្តេញចេញ]
+
+# ---------------------------------------------------------------------------------------------
+# Independent outlets. Different names or websites of ONE organisation count as one outlet.
+# Format:  group-name: [words found in the outlet name or website]
+# Add groups of outlets that share an OWNER when you know it, so ten copies of one press release count once.
+owners:
+  fresh-news: ["fresh news", "freshnews", "freshnewsasia"]
+  khmer-times: ["khmer times", "khmertimeskh"]
+  phnom-penh-post: ["phnom penh post", "phnompenhpost", "post khmer", "postkhmer"]
+  agence-kampuchea-presse: ["agence kampuchea presse", "akp.gov.kh", "akp"]
+  cambodianess: ["cambodianess", "kampucheameas", "kampuchea meas"]
+  rasmei-kampuchea: ["rasmei", "rasmeinews"]
+  kampuchea-thmey: ["kampuchea thmey", "kampucheathmey"]
+  koh-santepheap: ["koh santepheap", "kohsantepheap"]
+  thmey-thmey: ["thmey thmey", "thmeythmey"]
+  sabay: ["sabay"]
+  cna: ["cna", "channel newsasia", "channelnewsasia"]
+  nikkei: ["nikkei"]
+  reuters: ["reuters"]
+  # example of a shared-owner group (fill in what you know):
+  # some-media-group: ["outlet one", "outlet two", "outlet three"]
+
+# ---------------------------------------------------------------------------------------------
+# SOURCES
+# 1) Google News searches. `q` is a Google News search; the radar adds "last 2 days" itself.
+#    `topic` = the topic given to a headline that matches no topic word. `lang` = km or en.
+google_news:
+  # --- Khmer ---
+  - {name: "សេដ្ឋកិច្ច (economy)",       lang: km, topic: economy, q: "សេដ្ឋកិច្ច OR អតិផរណា OR អត្រាប្តូរប្រាក់ OR ការនាំចេញ OR ពាណិជ្ជកម្ម OR ថ្លៃប្រេង"}
+  - {name: "កសិផល នាំចេញ (farm exports)", lang: km, topic: economy, q: "(អង្ករ OR ស្រូវ OR ដំឡូងមី OR ស្វាយចន្ទី OR ម្រេច OR កៅស៊ូ) នាំចេញ"}
+  - {name: "ហេដ្ឋារចនាសម្ព័ន្ធ (infrastructure)", lang: km, topic: economy, q: "ផ្លូវល្បឿនលឿន OR កំពង់ផែ OR ផ្លូវដែក OR ព្រលានយន្តហោះ OR ហេដ្ឋារចនាសម្ព័ន្ធ"}
+  - {name: "វិនិយោគ (investment)",       lang: km, topic: invest,  q: "វិនិយោគ OR វិនិយោគិន OR \"តំបន់សេដ្ឋកិច្ចពិសេស\" OR \"គម្រោងវិនិយោគ\""}
+  - {name: "ទេសចរណ៍ (tourism)",          lang: km, topic: travel,  q: "ទេសចរណ៍ OR ទេសចរ OR ទិដ្ឋាការ OR \"ច្រកព្រំដែន\" OR ជើងហោះហើរ"}
+  - {name: "ពលករ (workers abroad)",     lang: km, topic: useful,  q: "ពលករ OR \"ពលករចំណាកស្រុក\" OR \"ការងារនៅបរទេស\" OR \"លិខិតអនុញ្ញាតការងារ\""}
+  - {name: "បោកប្រាស់ ទូទាត់ (scams, payments)", lang: km, topic: useful, q: "បោកប្រាស់ OR ឆបោក OR KHQR OR បាគង OR \"ផ្ញើប្រាក់\""}
+  - {name: "សហគ្រិន មេគង្គ (people, Mekong)", lang: km, topic: people, q: "សហគ្រិន OR កសិករ OR \"ទន្លេមេគង្គ\" OR ទឹកជំនន់ OR រាំងស្ងួត OR អាហារូបករណ៍"}
+  - {name: "អាស៊ាន (ASEAN)",             lang: km, topic: economy, q: "អាស៊ាន (សេដ្ឋកិច្ច OR ពាណិជ្ជកម្ម OR វិនិយោគ OR ទេសចរណ៍)"}
+  # --- English: Cambodia ---
+  - {name: "Cambodia economy",          lang: en, topic: economy, q: "Cambodia (economy OR exports OR inflation OR tariff OR \"exchange rate\" OR garment OR rice)"}
+  - {name: "Cambodia investment",       lang: en, topic: invest,  q: "Cambodia (investment OR investors OR \"special economic zone\" OR \"Council for the Development of Cambodia\")"}
+  - {name: "Cambodia tourism",          lang: en, topic: travel,  q: "Cambodia (tourism OR tourists OR visa OR flights OR Angkor OR \"Siem Reap\")"}
+  - {name: "Cambodian workers abroad",  lang: en, topic: useful,  q: "\"Cambodian workers\" OR \"Cambodian migrant\" OR \"Cambodian migrants\" OR \"Cambodian labourers\""}
+  - {name: "Cambodia scams & payments", lang: en, topic: useful,  q: "Cambodia (scam OR fraud OR phishing OR KHQR OR Bakong OR remittances)"}
+  - {name: "Khmer Times business",      lang: en, topic: economy, q: "site:khmertimeskh.com (business OR economy OR investment OR tourism OR trade)"}
+  - {name: "Phnom Penh Post business",  lang: en, topic: economy, q: "site:phnompenhpost.com (business OR economy OR investment OR tourism)"}
+  - {name: "Kiripost / Cambodianess",   lang: en, topic: people,  q: "site:kiripost.com OR site:cambodianess.com"}
+  # --- English: region ---
+  - {name: "ASEAN economy",             lang: en, topic: economy, q: "ASEAN (economy OR trade OR tariff OR investment OR RCEP OR GDP)"}
+  - {name: "SEA countries economy",     lang: en, topic: economy, q: "(Vietnam OR Thailand OR Indonesia OR Malaysia OR Philippines OR Laos OR Myanmar OR Brunei OR \"Timor-Leste\") (economy OR exports OR inflation OR tariff OR \"central bank\")"}
+  - {name: "Singapore business",        lang: en, topic: invest,  q: "Singapore (investment OR economy OR \"central bank\" OR MAS OR trade)"}
+  - {name: "Southeast Asia investment", lang: en, topic: invest,  q: "\"Southeast Asia\" (investment OR investors OR FDI OR \"data center\" OR manufacturing)"}
+  - {name: "Southeast Asia travel",     lang: en, topic: travel,  q: "\"Southeast Asia\" (travel OR tourism OR \"visa-free\" OR flights OR tourists)"}
+  - {name: "Mekong & climate",          lang: en, topic: people,  q: "Mekong (drought OR flood OR dam OR climate OR fisheries OR farmers)"}
+  - {name: "Migrant workers in ASEAN",  lang: en, topic: useful,  q: "(Thailand OR Malaysia OR Korea) \"migrant workers\" (Cambodian OR Cambodia OR ASEAN)"}
+
+# 2) Direct RSS feeds of outlets: {name, url, lang, topic}. A feed that fails is skipped and logged.
+feeds: []
+  # - {name: "Example outlet", url: "https://example.com/rss", lang: km, topic: economy}
+
+# 3) Public Telegram channels of news outlets. In the Telegram app, open the outlet's channel; its link is
+#    t.me/<handle>. Add one line per channel. `outlet` must match a name in `owners`, so the outlet's website
+#    and its Telegram channel count as ONE outlet.
+telegram_channels: []
+  # - {name: "Fresh News (Telegram)", handle: "PUT-HANDLE-HERE", outlet: "Fresh News", lang: km}

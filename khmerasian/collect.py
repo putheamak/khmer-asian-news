@@ -1,0 +1,185 @@
+"""Collect headlines from four kinds of source:
+
+1. Google News searches (Khmer and English), built from the `google_news` list in config.yaml
+2. Direct RSS feeds of outlets (`feeds`)
+3. Public Telegram channels of outlets (`telegram_channels`), read from the channel's public web preview
+4. Facebook tips (tips.yaml): Facebook posts the editor saw going viral, pasted in by hand
+
+Facebook itself is not read automatically: Meta does not allow it without an approved app, and scraping it
+breaks Meta's terms. The tip line is the legal way to bring Facebook signals into the radar.
+"""
+from __future__ import annotations
+
+import html
+import re
+import time
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+import feedparser
+
+from .common import load_yaml, log, short_hash
+from .text import is_khmer
+
+UA = "KhmerAsianNews/1.0 (+https://github.com/putheamak/khmer-asian-news)"
+TAG_RE = re.compile(r"<[^>]+>")
+
+
+def clean(text: str) -> str:
+    text = re.sub(r"<br\s*/?>", "\n", text or "", flags=re.I)
+    return re.sub(r"[ \t\r\f\v]+", " ", html.unescape(TAG_RE.sub(" ", text))).strip()
+
+
+def _published(entry) -> datetime | None:
+    for key in ("published_parsed", "updated_parsed"):
+        t = entry.get(key)
+        if t:
+            return datetime.fromtimestamp(time.mktime(t), tz=timezone.utc)
+    return None
+
+
+def google_news_url(q: str, when: str = "2d") -> str:
+    query = f"{q} when:{when}" if when else q
+    return ("https://news.google.com/rss/search?q=" + urllib.parse.quote_plus(query)
+            + "&hl=en-US&gl=US&ceid=US:en")
+
+
+def parse_feed(feed: dict, max_age_hours: int = 48, raw: bytes | str | None = None) -> list[dict]:
+    """Read one RSS feed. `raw` lets tests pass a saved copy instead of downloading."""
+    try:
+        parsed = feedparser.parse(raw if raw is not None else feed["url"], agent=UA)
+    except Exception as e:  # noqa: BLE001
+        log.warning("Feed failed %s: %s", feed["name"], e)
+        return []
+    if parsed.get("bozo") and not parsed.entries:
+        log.warning("Feed unreadable %s: %s", feed["name"], parsed.get("bozo_exception"))
+        return []
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=max_age_hours)
+    items = []
+    for e in parsed.entries:
+        pub = _published(e)
+        if pub and pub < cutoff:
+            continue
+        title = clean(e.get("title", ""))
+        source = feed["name"]
+        if "news.google.com" in feed.get("url", "") and " - " in title:      # "Headline - Publisher"
+            title, source = title.rsplit(" - ", 1)
+        if not title:
+            continue
+        summary = clean(e.get("summary", ""))[:600]
+        if "news.google.com" in feed.get("url", ""):
+            summary = ""       # Google News summaries bundle other outlets' headlines: misleading for grouping
+        items.append({
+            "id": short_hash(e.get("link", "") + title), "title": title, "summary": summary,
+            "link": e.get("link", ""), "source": source.strip(), "feed": feed["name"],
+            "lang": "km" if is_khmer(title) else feed.get("lang", "en"),
+            "published": pub.isoformat() if pub else None, "topic_hint": feed.get("topic"), "origin": "news",
+        })
+    log.info("%-44s %3d items", feed["name"][:44], len(items))
+    return items
+
+
+# ---------- Telegram public channels ----------
+TG_MSG = re.compile(r'<div class="tgme_widget_message_wrap.*?(?=<div class="tgme_widget_message_wrap|\Z)', re.S)
+TG_POST = re.compile(r'data-post="([^"]+)"')
+TG_TEXT = re.compile(r'<div class="tgme_widget_message_text[^"]*"[^>]*>(.*?)</div>', re.S)
+TG_TIME = re.compile(r'<time[^>]*datetime="([^"]+)"')
+
+
+def parse_telegram(channel: dict, page: str, max_age_hours: int = 48) -> list[dict]:
+    """Turn the public web preview of a Telegram channel (https://t.me/s/<name>) into headlines.
+    The first line of each post is used as its headline."""
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=max_age_hours)
+    items = []
+    for block in TG_MSG.findall(page):
+        post, text, when = TG_POST.search(block), TG_TEXT.search(block), TG_TIME.search(block)
+        if not (post and text):
+            continue
+        body = clean(text.group(1))
+        lines = [ln.strip() for ln in body.split("\n") if len(ln.strip()) > 15 and not ln.strip().startswith(("#", "http"))]
+        if not lines:
+            continue
+        title = lines[0][:200]
+        pub = None
+        if when:
+            try:
+                pub = datetime.fromisoformat(when.group(1).replace("Z", "+00:00"))
+            except ValueError:
+                pub = None
+        if pub and pub < cutoff:
+            continue
+        link = f"https://t.me/{post.group(1)}"
+        items.append({
+            "id": short_hash(link), "title": title, "summary": " ".join(lines[1:3])[:600], "link": link,
+            "source": channel.get("outlet") or channel["name"], "feed": f"Telegram – {channel['name']}",
+            "lang": "km" if is_khmer(title) else channel.get("lang", "en"),
+            "published": pub.isoformat() if pub else None, "topic_hint": channel.get("topic"), "origin": "telegram",
+        })
+    return items
+
+
+def fetch_telegram(channel: dict, max_age_hours: int = 48) -> list[dict]:
+    handle = channel["handle"].lstrip("@").split("/")[-1]
+    url = f"https://t.me/s/{handle}"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        page = urllib.request.urlopen(req, timeout=25).read().decode("utf-8", "replace")
+    except Exception as e:  # noqa: BLE001
+        log.warning("Telegram channel failed %s: %s", handle, e)
+        return []
+    items = parse_telegram(channel, page, max_age_hours)
+    log.info("%-44s %3d items", f"Telegram – {channel['name']}"[:44], len(items))
+    return items
+
+
+# ---------- Facebook tip line ----------
+def load_tips(max_age_days: int = 3) -> list[dict]:
+    """Facebook posts the editor added to tips.yaml (by hand or with the 'Add a Facebook tip' workflow)."""
+    tips = load_yaml("tips.yaml", {}) or {}
+    cutoff = datetime.now(timezone.utc) - timedelta(days=max_age_days)
+    items = []
+    for t in tips.get("tips") or []:
+        if not t or not t.get("headline"):
+            continue
+        try:
+            added = datetime.fromisoformat(str(t.get("added")).replace("Z", "+00:00"))
+            if added.tzinfo is None:
+                added = added.replace(tzinfo=timezone.utc)
+        except ValueError:
+            added = datetime.now(timezone.utc)
+        if added < cutoff:
+            continue
+        items.append({
+            "id": short_hash((t.get("link") or "") + t["headline"]), "title": t["headline"].strip(),
+            "summary": (t.get("note") or "").strip(), "link": t.get("link") or "",
+            "source": t.get("page") or "Facebook", "feed": "Facebook tip",
+            "lang": "km" if is_khmer(t["headline"]) else "en", "published": added.isoformat(),
+            "topic_hint": t.get("topic"), "origin": "tip",
+        })
+    log.info("%-44s %3d items", "Facebook tips", len(items))
+    return items
+
+
+def collect(cfg: dict) -> list[dict]:
+    max_age = (cfg.get("radar") or {}).get("max_age_hours", 48)
+    items: list[dict] = []
+    for g in cfg.get("google_news") or []:
+        feed = {"name": f"Google News – {g['name']}", "url": google_news_url(g["q"], g.get("when", "2d")),
+                "lang": g.get("lang", "en"), "topic": g.get("topic")}
+        items += parse_feed(feed, max_age)
+    for f in cfg.get("feeds") or []:
+        items += parse_feed(f, f.get("max_age_hours", max_age))
+    for c in cfg.get("telegram_channels") or []:
+        if c.get("enabled", True):
+            items += fetch_telegram(c, max_age)
+    items += load_tips((cfg.get("radar") or {}).get("tip_max_age_days", 3))
+    seen, out = set(), []
+    for it in items:                       # the same article found by two searches counts once
+        k = it["link"] or it["id"]
+        if k in seen:
+            continue
+        seen.add(k)
+        out.append(it)
+    log.info("Headlines collected: %d", len(out))
+    return out
