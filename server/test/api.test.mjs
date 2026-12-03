@@ -1,0 +1,105 @@
+// End-to-end test against a running server:  npx wrangler dev --local   then   BASE=http://localhost:8787 node --test test/
+// Needs .dev.vars with TELEGRAM_BOT_TOKEN=123456:TESTTOKEN and EDITOR_TG_IDS=1001
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { createHash, createHmac } from "node:crypto";
+
+const BASE = process.env.BASE || "http://localhost:8787";
+const BOT = "123456:TESTTOKEN";
+const run = Date.now() % 100000;              // fresh users each run
+
+function tgLogin(id, first_name) {
+  const d = { id: String(id), first_name, username: "u" + id, auth_date: String(Math.floor(Date.now() / 1000)) };
+  const check = Object.keys(d).sort().map((k) => `${k}=${d[k]}`).join("\n");
+  d.hash = createHmac("sha256", createHash("sha256").update(BOT).digest()).update(check).digest("hex");
+  return d;
+}
+async function api(path, { method = "GET", body, token, origin } = {}) {
+  const headers = { "Content-Type": "application/json" };
+  if (token) headers.Authorization = "Bearer " + token;
+  if (origin) headers.Origin = origin;
+  const r = await fetch(BASE + path, { method, headers, body: body ? JSON.stringify(body) : undefined });
+  return { status: r.status, data: await r.json().catch(() => null), headers: r.headers };
+}
+async function signIn(id, name) {
+  const r = await api("/api/auth/telegram", { method: "POST", body: tgLogin(id, name) });
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  return r.data.token;
+}
+
+test("sign-in, review rule, trust, auto-check, reports, ban", async () => {
+  // a forged sign-in is refused
+  const bad = tgLogin(9, "Fake"); bad.hash = "00" + bad.hash.slice(2);
+  assert.equal((await api("/api/auth/telegram", { method: "POST", body: bad })).status, 401);
+
+  const editor = await signIn(1001, "Mak");
+  const member = await signIn(500000 + run, "Dara");
+  const me = await api("/api/me", { token: member });
+  assert.equal(me.data.user.editor, false);
+  assert.equal((await api("/api/me", { token: editor })).data.user.editor, true);
+
+  // not signed in: cannot post
+  assert.equal((await api("/api/posts", { method: "POST", body: { text: "hi" } })).status, 401);
+
+  // a new member's posts wait for review, but show on their own profile
+  const ids = [];
+  for (const text of ["Rice prices in Battambang this week", "Tourists back in Kampot", "New bus line to Siem Reap"]) {
+    const r = await api("/api/posts", { method: "POST", token: member, body: { text, topic: "economy" } });
+    assert.equal(r.status, 201); assert.equal(r.data.post.status, "pending"); assert.equal(r.data.post.held_why, "new member");
+    ids.push(r.data.post.id);
+  }
+  const phos = await api("/api/posts", { method: "POST", token: member, body: { kind: "phos", link: "https://t.me/freshnewsasia/310739", text: "Worth reading" } });
+  assert.equal(phos.data.post.platform, "telegram"); assert.equal(phos.data.post.status, "pending");
+  let feed = await api("/api/feed");
+  assert.ok(!feed.data.posts.some((p) => ids.includes(p.id)));
+  const uid = me.data.user.id;
+  assert.equal((await api(`/api/users/${uid}`, { token: member })).data.posts.length, 4);   // own profile: all 4
+  assert.equal((await api(`/api/users/${uid}`)).data.posts.length, 0);                    // public: none yet
+
+  // members cannot moderate; the editor approves 3 -> member becomes trusted
+  assert.equal((await api("/api/mod", { token: member })).status, 403);
+  const q = await api("/api/mod", { token: editor });
+  assert.ok(q.data.posts.length >= 4);
+  for (const id of ids) assert.equal((await api(`/api/mod/${id}`, { method: "POST", token: editor, body: { action: "approve" } })).status, 200);
+  feed = await api("/api/feed");
+  assert.ok(ids.every((id) => feed.data.posts.some((p) => p.id === id)));
+
+  // trusted: public at once, unless the auto-check holds it
+  const ok = await api("/api/posts", { method: "POST", token: member, body: { text: "Mango harvest starts early in Kampong Speu" } });
+  assert.equal(ok.data.post.status, "public");
+  const yt = await api("/api/posts", { method: "POST", token: member, body: { kind: "phos", link: "https://youtu.be/abcdefghijk" } });
+  assert.equal(yt.data.post.status, "public"); assert.equal(yt.data.post.platform, "youtube");
+  for (const [body, why] of [[{ text: "Call me 012 345 678 for cheap visas" }, "phone number"],
+                             [{ text: "The opposition party says the election was unfair" }, "political words"],
+                             [{ text: "Great deals at www.example-shop.xyz" }, "link in text"],
+                             [{ kind: "phos", link: "https://random-blog.example.com/post" }, "link to a website"]]) {
+    const r = await api("/api/posts", { method: "POST", token: member, body });
+    assert.equal(r.data.post.status, "pending"); assert.equal(r.data.post.held_why, why);
+  }
+  for (const [link, plat] of [["https://www.tiktok.com/@x/video/1", "tiktok"], ["https://www.facebook.com/x/posts/1", "facebook"], ["https://www.instagram.com/p/abc/", "instagram"]]) {
+    const r = await api("/api/posts", { method: "POST", token: editor, body: { kind: "phos", link } });
+    assert.equal(r.data.post.platform, plat); assert.equal(r.data.post.status, "public");   // editors are never held
+  }
+
+  // three readers report a post -> hidden for review
+  for (let i = 1; i <= 3; i++) {
+    const t = await signIn(700000 + run * 10 + i, "Reader " + i);
+    await api(`/api/posts/${ok.data.post.id}/report`, { method: "POST", token: t });
+  }
+  feed = await api("/api/feed");
+  assert.ok(!feed.data.posts.some((p) => p.id === ok.data.post.id));
+
+  // daily limit
+  const r429 = await api("/api/posts", { method: "POST", token: member, body: { text: "one too many" } });
+  assert.equal(r429.status, 429);
+
+  // ban removes everything and signs the member out
+  assert.equal((await api(`/api/mod/${ids[0]}`, { method: "POST", token: editor, body: { action: "ban" } })).status, 200);
+  assert.equal((await api("/api/me", { token: member })).data.user, null);
+  feed = await api("/api/feed");
+  assert.ok(!feed.data.posts.some((p) => p.user.id === uid));
+
+  // CORS: the site may call the server
+  const c = await api("/api/feed", { origin: "https://putheamak.github.io" });
+  assert.equal(c.headers.get("access-control-allow-origin"), "https://putheamak.github.io");
+});

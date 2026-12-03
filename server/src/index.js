@@ -1,0 +1,252 @@
+// Khmer-Asian News post server: reader accounts (Telegram sign-in), posts and ផុស, moderation.
+// Runs free on Cloudflare Workers + D1. Settings (wrangler.toml [vars] and secrets):
+//   TELEGRAM_BOT_TOKEN (secret)  token of the sign-in bot (BotFather)
+//   EDITOR_TG_IDS                Telegram user ids of editors, comma separated
+//   ALLOWED_ORIGINS              sites allowed to call this server, comma separated
+//   TRUST_AFTER                  approved posts before a member's posts go public at once (default 3)
+
+const DAY = 86400;
+const SESSION_DAYS = 60;
+const MAX_TEXT = 1000;
+const POSTS_PER_DAY = 10;
+const REPORTS_TO_HIDE = 3;
+const TOPICS = ["economy", "invest", "travel", "useful", "people"];
+
+// Held for review even from trusted members (same spirit as the comment rules on the site).
+const POLITICAL = ["គណបក្ស", "បក្សប្រឆាំង", "បោះឆ្នោត", "បេក្ខជន", "បាតុកម្ម", "យុទ្ធនាការឃោសនា",
+  "cpp", "candlelight", "opposition party", "election", "candidate", "protest", "ruling party", "political party"];
+const PHONE = /(?:\+?855|\b0)[\s.-]?\d{2}[\s.-]?\d{3}[\s.-]?\d{3,4}\b|\b\d{3}[\s.-]?\d{3}[\s.-]?\d{3,4}\b/;
+const URL_IN_TEXT = /https?:\/\/|www\.|t\.me\/|\b[a-z0-9-]+\.(?:com|net|org|kh|me|ly|io|xyz)\b/i;
+
+export default {
+  async fetch(req, env) {
+    const origin = req.headers.get("Origin") || "";
+    const cors = corsHeaders(origin, env);
+    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+    try {
+      const res = await route(req, env);
+      for (const [k, v] of Object.entries(cors)) res.headers.set(k, v);
+      return res;
+    } catch (e) {
+      const status = e.status || 500;
+      return json({ error: e.status ? e.message : "server error" }, status, cors);
+    }
+  },
+};
+
+function corsHeaders(origin, env) {
+  const allowed = String(env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean);
+  const ok = allowed.includes(origin) || allowed.includes("*");
+  return {
+    "Access-Control-Allow-Origin": ok ? origin : allowed[0] || "",
+    "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization",
+    "Access-Control-Max-Age": "86400",
+    Vary: "Origin",
+  };
+}
+
+const json = (data, status = 200, headers = {}) =>
+  new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...headers } });
+const fail = (message, status = 400) => Object.assign(new Error(message), { status });
+const now = () => Math.floor(Date.now() / 1000);
+
+async function route(req, env) {
+  const url = new URL(req.url);
+  const p = url.pathname.replace(/\/+$/, "");
+  const m = req.method;
+  if (m === "GET" && p === "/api/health") return json({ ok: true });
+  if (m === "POST" && p === "/api/auth/telegram") return signInTelegram(req, env);
+  if (m === "POST" && p === "/api/auth/sms") throw fail("SMS sign-in is not available yet; please sign in with Telegram", 501);
+  if (m === "GET" && p === "/api/feed") return feed(url, env);
+  let mm;
+  if (m === "GET" && (mm = p.match(/^\/api\/users\/(\d+)$/))) return profile(req, env, +mm[1]);
+  const me = await currentUser(req, env);
+  if (m === "GET" && p === "/api/me") return json({ user: me ? publicUser(me, env, true) : null });
+  if (m === "POST" && p === "/api/logout") return logout(req, env);
+  if (!me) throw fail("please sign in", 401);
+  if (me.banned) throw fail("this account cannot post", 403);
+  if (m === "POST" && p === "/api/posts") return createPost(req, env, me);
+  if (m === "DELETE" && (mm = p.match(/^\/api\/posts\/(\d+)$/))) return deletePost(env, me, +mm[1]);
+  if (m === "POST" && (mm = p.match(/^\/api\/posts\/(\d+)\/report$/))) return report(env, me, +mm[1]);
+  if (!isEditor(me, env)) throw fail("editors only", 403);
+  if (m === "GET" && p === "/api/mod") return modQueue(env);
+  if (m === "POST" && (mm = p.match(/^\/api\/mod\/(\d+)$/))) return moderate(req, env, +mm[1]);
+  throw fail("not found", 404);
+}
+
+// ---------- accounts ----------
+const isEditor = (u, env) => !!u && String(env.EDITOR_TG_IDS || "").split(",").map((s) => s.trim()).includes(String(u.tg_id));
+function publicUser(u, env, self = false) {
+  const out = { id: u.id, name: u.name, username: u.username || null, photo: u.photo || null, trusted: !!u.trusted || isEditor(u, env) };
+  if (self) Object.assign(out, { editor: isEditor(u, env), approved: u.approved });
+  return out;
+}
+
+async function hmacHex(keyBytes, text) {
+  const key = await crypto.subtle.importKey("raw", keyBytes, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(text));
+  return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+// https://core.telegram.org/widgets/login#checking-authorization
+export async function checkTelegram(data, botToken, nowSec = now()) {
+  if (!data || !data.hash || !data.id || !data.auth_date) return false;
+  const check = Object.keys(data).filter((k) => k !== "hash" && data[k] !== undefined && data[k] !== null)
+    .sort().map((k) => `${k}=${data[k]}`).join("\n");
+  const secret = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(botToken));
+  const hash = await hmacHex(secret, check);
+  if (hash !== String(data.hash).toLowerCase()) return false;
+  return nowSec - Number(data.auth_date) < DAY;
+}
+
+async function signInTelegram(req, env) {
+  const data = await req.json().catch(() => null);
+  if (!env.TELEGRAM_BOT_TOKEN) throw fail("sign-in is not set up", 503);
+  if (!(await checkTelegram(data, env.TELEGRAM_BOT_TOKEN))) throw fail("Telegram sign-in could not be verified", 401);
+  const name = [data.first_name, data.last_name].filter(Boolean).join(" ").slice(0, 60) || "Reader";
+  const db = env.DB;
+  await db.prepare(`INSERT INTO users (tg_id, name, username, photo, created) VALUES (?1, ?2, ?3, ?4, ?5)
+      ON CONFLICT(tg_id) DO UPDATE SET name = ?2, username = ?3, photo = ?4`)
+    .bind(String(data.id), name, data.username || null, data.photo_url || null, now()).run();
+  const user = await db.prepare("SELECT * FROM users WHERE tg_id = ?").bind(String(data.id)).first();
+  const token = [...crypto.getRandomValues(new Uint8Array(24))].map((b) => b.toString(16).padStart(2, "0")).join("");
+  await db.prepare("INSERT INTO sessions (token, user_id, expires) VALUES (?, ?, ?)").bind(token, user.id, now() + SESSION_DAYS * DAY).run();
+  await db.prepare("DELETE FROM sessions WHERE expires < ?").bind(now()).run();
+  return json({ token, user: publicUser(user, env, true) });
+}
+
+async function currentUser(req, env) {
+  const h = req.headers.get("Authorization") || "";
+  const token = h.startsWith("Bearer ") ? h.slice(7) : "";
+  if (!token) return null;
+  return env.DB.prepare(`SELECT u.* FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ? AND s.expires > ?`)
+    .bind(token, now()).first();
+}
+
+async function logout(req, env) {
+  const token = (req.headers.get("Authorization") || "").slice(7);
+  if (token) await env.DB.prepare("DELETE FROM sessions WHERE token = ?").bind(token).run();
+  return json({ ok: true });
+}
+
+// ---------- posts ----------
+export function platformOf(link) {
+  let u;
+  try { u = new URL(link); } catch { return null; }
+  if (!/^https?:$/.test(u.protocol)) return null;
+  const h = u.hostname.replace(/^(www|m|mobile|web)\./, "");
+  if (h === "t.me" && /^\/(s\/)?[\w]+\/\d+/.test(u.pathname)) return "telegram";
+  if (h === "youtu.be" || h.endsWith("youtube.com")) return "youtube";
+  if (h.endsWith("tiktok.com")) return "tiktok";
+  if (h.endsWith("facebook.com") || h === "fb.watch") return "facebook";
+  if (h.endsWith("instagram.com")) return "instagram";
+  return "web";
+}
+
+export function holdReason(post, trusted) {
+  if (!trusted) return "new member";
+  const t = post.text.toLowerCase();
+  if (POLITICAL.some((w) => t.includes(w))) return "political words";
+  if (PHONE.test(post.text)) return "phone number";
+  if (URL_IN_TEXT.test(post.text)) return "link in text";
+  if (post.kind === "post" && post.link) return "link";
+  if (post.platform === "web") return "link to a website";
+  return null;
+}
+
+async function createPost(req, env, me) {
+  const body = await req.json().catch(() => ({}));
+  const kind = body.kind === "phos" ? "phos" : "post";
+  const text = String(body.text || "").trim().slice(0, MAX_TEXT);
+  const link = String(body.link || "").trim() || null;
+  const topic = TOPICS.includes(body.topic) ? body.topic : null;
+  const platform = link ? platformOf(link) : null;
+  if (link && !platform) throw fail("the link is not valid");
+  if (kind === "phos" && !link) throw fail("ផុស needs a link to a post");
+  if (kind === "post" && !text) throw fail("write something first");
+  const db = env.DB;
+  const today = await db.prepare("SELECT COUNT(*) AS n FROM posts WHERE user_id = ? AND created > ?").bind(me.id, now() - DAY).first();
+  if (today.n >= POSTS_PER_DAY && !isEditor(me, env)) throw fail(`limit: ${POSTS_PER_DAY} posts a day`, 429);
+  const trusted = isEditor(me, env) || !!me.trusted;
+  const why = isEditor(me, env) ? null : holdReason({ kind, text, link, platform }, trusted);
+  const r = await db.prepare(`INSERT INTO posts (user_id, kind, text, link, platform, topic, status, held_why, created)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(me.id, kind, text, link, platform, topic, why ? "pending" : "public", why, now()).run();
+  const post = await getPost(env, r.meta.last_row_id);
+  return json({ post }, 201);
+}
+
+const POST_SQL = `SELECT p.id, p.kind, p.text, p.link, p.platform, p.topic, p.status, p.held_why, p.created,
+  u.id AS uid, u.name, u.username, u.photo, u.trusted, u.tg_id FROM posts p JOIN users u ON u.id = p.user_id`;
+function shape(r, env) {
+  return { id: r.id, kind: r.kind, text: r.text, link: r.link, platform: r.platform, topic: r.topic, status: r.status,
+    held_why: r.held_why, created: r.created,
+    user: { id: r.uid, name: r.name, username: r.username, photo: r.photo, trusted: !!r.trusted || isEditor(r, env) } };
+}
+async function getPost(env, id) {
+  const r = await env.DB.prepare(`${POST_SQL} WHERE p.id = ?`).bind(id).first();
+  return r ? shape(r, env) : null;
+}
+
+async function feed(url, env) {
+  const before = Number(url.searchParams.get("before")) || now() + 1;
+  const topic = url.searchParams.get("topic");
+  const q = topic && TOPICS.includes(topic)
+    ? env.DB.prepare(`${POST_SQL} WHERE p.status = 'public' AND u.banned = 0 AND p.created < ? AND p.topic = ? ORDER BY p.created DESC LIMIT 50`).bind(before, topic)
+    : env.DB.prepare(`${POST_SQL} WHERE p.status = 'public' AND u.banned = 0 AND p.created < ? ORDER BY p.created DESC LIMIT 50`).bind(before);
+  const { results } = await q.all();
+  return json({ posts: results.map((r) => shape(r, env)) });
+}
+
+async function profile(req, env, id) {
+  const u = await env.DB.prepare("SELECT * FROM users WHERE id = ?").bind(id).first();
+  if (!u || u.banned) throw fail("not found", 404);
+  const me = await currentUser(req, env);
+  const own = me && (me.id === id || isEditor(me, env));
+  const { results } = await env.DB.prepare(`${POST_SQL} WHERE p.user_id = ? AND ${own ? "p.status != 'removed'" : "p.status = 'public'"}
+      ORDER BY p.created DESC LIMIT 100`).bind(id).all();
+  return json({ user: publicUser(u, env), posts: results.map((r) => shape(r, env)) });
+}
+
+async function deletePost(env, me, id) {
+  const p = await env.DB.prepare("SELECT user_id FROM posts WHERE id = ?").bind(id).first();
+  if (!p) throw fail("not found", 404);
+  if (p.user_id !== me.id && !isEditor(me, env)) throw fail("not your post", 403);
+  await env.DB.prepare("UPDATE posts SET status = 'removed' WHERE id = ?").bind(id).run();
+  return json({ ok: true });
+}
+
+async function report(env, me, id) {
+  await env.DB.prepare("INSERT OR IGNORE INTO reports (post_id, user_id, created) VALUES (?, ?, ?)").bind(id, me.id, now()).run();
+  const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM reports WHERE post_id = ?").bind(id).first();
+  if (r.n >= REPORTS_TO_HIDE)
+    await env.DB.prepare("UPDATE posts SET status = 'pending', held_why = 'reported by readers' WHERE id = ? AND status = 'public'").bind(id).run();
+  return json({ ok: true });
+}
+
+// ---------- moderation (editors) ----------
+async function modQueue(env) {
+  const { results } = await env.DB.prepare(`${POST_SQL} WHERE p.status = 'pending' AND u.banned = 0 ORDER BY p.created ASC LIMIT 200`).all();
+  const reps = await env.DB.prepare(`SELECT post_id, COUNT(*) AS n FROM reports GROUP BY post_id`).all();
+  const n = Object.fromEntries(reps.results.map((r) => [r.post_id, r.n]));
+  return json({ posts: results.map((r) => ({ ...shape(r, env), reports: n[r.id] || 0 })) });
+}
+
+async function moderate(req, env, id) {
+  const { action } = await req.json().catch(() => ({}));
+  const p = await env.DB.prepare("SELECT * FROM posts WHERE id = ?").bind(id).first();
+  if (!p) throw fail("not found", 404);
+  const db = env.DB;
+  if (action === "approve") {
+    await db.prepare("UPDATE posts SET status = 'public', held_why = NULL WHERE id = ?").bind(id).run();
+    await db.prepare("UPDATE users SET approved = approved + 1 WHERE id = ?").bind(p.user_id).run();
+    await db.prepare("UPDATE users SET trusted = 1 WHERE id = ? AND approved >= ?").bind(p.user_id, Number(env.TRUST_AFTER || 3)).run();
+  } else if (action === "remove") {
+    await db.prepare("UPDATE posts SET status = 'removed' WHERE id = ?").bind(id).run();
+  } else if (action === "ban") {
+    await db.prepare("UPDATE posts SET status = 'removed' WHERE user_id = ?").bind(p.user_id).run();
+    await db.prepare("UPDATE users SET banned = 1, trusted = 0 WHERE id = ?").bind(p.user_id).run();
+    await db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(p.user_id).run();
+  } else throw fail("action must be approve, remove or ban");
+  return json({ ok: true });
+}

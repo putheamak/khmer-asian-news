@@ -1,0 +1,15 @@
+# Khmer-Asian News post server (Cloudflare Workers + D1, free tier).
+# The deploy workflow (.github/workflows/server.yml) fills DATABASE_ID from the D1_DATABASE_ID secret.
+name = "khmerasian-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://putheamak.github.io,http://localhost:8000"
+EDITOR_TG_IDS = ""          # filled by the deploy workflow from the EDITOR_TG_IDS secret
+TRUST_AFTER = "3"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "khmerasian"
+database_id = "DATABASE_ID"

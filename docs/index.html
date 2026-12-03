@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a2f9e">
 <title>Khmer-Asian News</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -158,6 +159,37 @@ button{font:inherit;color:inherit}
 .eps button{min-width:38px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:inherit;font-size:14px}
 .eps button[aria-current=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .eps .nx{margin-left:auto;background:#d81e3c;border-color:#d81e3c;color:#fff;font-weight:700}
+.newpost{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 20px);margin:14px 10px 0;border:0;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;padding:12px 16px;cursor:pointer;min-height:48px;font-size:17px}
+.newphos{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 20px);margin:8px 10px 0;border:1.5px solid var(--blue);border-radius:999px;background:none;color:var(--blue);font-weight:700;padding:10px 16px;cursor:pointer;min-height:44px}
+.fab{display:none;position:fixed;right:16px;bottom:78px;width:56px;height:56px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:26px;box-shadow:0 6px 20px rgba(10,47,158,.35);z-index:7;cursor:pointer}
+@media(max-width:860px){.newpost,.newphos{width:52px;height:52px;padding:0;margin:12px auto 0;font-size:22px}.newpost span,.newphos span{display:none}}
+@media(max-width:600px){.fab{display:block}}
+.uav{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;object-fit:cover}.uav.big{width:72px;height:72px;font-size:28px}
+.avb,.nm{border:0;background:none;padding:0;cursor:pointer;color:inherit;font:inherit}.avb{align-self:start}.post.up{cursor:default}.post.pend{background:color-mix(in srgb,#f5a524 7%,transparent)}
+.tick{color:#fff;background:var(--blue);border-radius:50%;width:16px;height:16px;display:inline-grid;place-items:center;font-size:11px}
+.phos{background:var(--soft);border-radius:999px;padding:0 8px;font-size:12px}.held{font-size:13px;color:#9a5b00;margin:4px 0}
+.ecard{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:8px 0}.ehead{display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:13px}
+.ehead a{margin-left:auto;font-weight:600}.ehost{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pbadge{color:#fff;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;opacity:.45}.pbadge.on,.ehead .pbadge{opacity:1}
+.eload{width:100%;border:0;border-top:1px solid var(--line);background:var(--soft);padding:14px;cursor:pointer;font-weight:600}
+.ebox{border-top:1px solid var(--line)}.emf{display:block;width:100%;border:0}.emf.v{aspect-ratio:16/9}.emf.t{height:640px}.emf.f{height:560px;background:#fff}
+.mbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px}.mbtns .why{font-size:13px;color:var(--mute);flex-basis:100%}
+.mbtns button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;cursor:pointer}.mbtns .ok{background:#13a36b;border-color:#13a36b;color:#fff}.mbtns .ban{color:#d81e3c}
+.prof{display:flex;gap:16px;align-items:center;padding:18px 16px;border-bottom:1px solid var(--line)}.prof h2{margin:0;font-size:22px}.muted{color:var(--mute)}.small{font-size:13px}
+.cbg{position:fixed;inset:0;background:rgba(5,10,30,.5);z-index:20}
+.cmp{position:fixed;z-index:21;left:50%;top:6vh;transform:translateX(-50%);width:min(600px,calc(100% - 20px));max-height:88vh;overflow:auto;background:var(--bg);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+@media(max-width:600px){.cmp{top:0;left:0;transform:none;width:100%;max-height:100%;height:100%;border-radius:0}}
+.chead{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg)}
+.x{border:0;background:none;font-size:20px;cursor:pointer;width:40px;height:40px}.ctabs{display:flex;gap:6px;flex-wrap:wrap}
+.ctabs button{border:1px solid var(--line);background:none;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600}.ctabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.cbody,.signin{padding:14px 16px 18px;display:grid;gap:10px}.lbl{font-weight:600;font-size:14px}
+.cin{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;background:var(--bg);color:var(--ink);resize:vertical}
+.plats{display:flex;flex-wrap:wrap;gap:6px}.ctop{display:flex;flex-wrap:wrap;gap:6px}
+.tchip{border:1px solid var(--line);background:none;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:14px}.tchip[aria-pressed=true]{background:var(--soft);border-color:var(--blue);color:var(--blue);font-weight:700}
+.cfoot{display:flex;align-items:center;justify-content:space-between}
+.pbtn{border:0;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;padding:11px 22px;cursor:pointer;min-height:44px}.pbtn:disabled{opacity:.5}
+.pbtn.ghost{background:none;border:1.5px solid var(--line);color:var(--ink)}
+body.noscroll{overflow:hidden}
 .kbadge{background:#13a36b;color:#fff;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 .toast.on{opacity:1}
@@ -208,7 +240,17 @@ const T={
   modNone:"គ្មានមតិរង់ចាំការពិនិត្យទេ",cTest:"របៀបសាកល្បង៖ មតិរក្សាទុកតែក្នុងកម្មវិធីរុករករបស់អ្នកប៉ុណ្ណោះ (មិនទាន់មានម៉ាស៊ីនមេមតិ)",modOn:"លើ",reports:"ការរាយការណ៍",someone:"អ្នកអាន",now:"ឥឡូវ",m:"នាទី",
   foot:"ខ្មែរ-អាស៊ី · ឥតគិតថ្លៃ · កូដបើកចំហ · រូបភាពពីប្រភពដើម មានបញ្ជាក់ប្រភព · គ្មានរូបភាព AI · ចំនួនប្រតិកម្មជាគំរូ",h:"ម៉ោង",posted:"ផ្សាយ",fAbout:"អំពីយើង",fPolicy:"គោលការណ៍វិចារណកថា",fPrivacy:"ឯកជនភាព",fTerms:"លក្ខខណ្ឌប្រើប្រាស់",fContact:"ទំនាក់ទំនង",fMap:"ផែនទីគេហទំព័រ",
   watch:"មើលអ្វីយប់នេះ",wTonight:"ជម្រើសសម្រាប់យប់នេះ",wOpensB:"ជម្រើសយប់នេះ បង្ហាញនៅម៉ោង ៧:០០ យប់",wOpensS:"ម៉ោងកម្ពុជា · នៅសល់ {t}",wSoon:"កំពុងជ្រើសរើស... សូមត្រឡប់មកវិញបន្តិចទៀត",wLast:"ជម្រើសយប់មិញ",wKhmer:"ផលិតកម្មខ្មែរ",wPlay:"ចាក់",wOnYT:"មើលលើ YouTube",
-  wNote:"រឿងភាគ និងភាពយន្ត ពីប៉ុស្តិ៍ផ្លូវការរបស់ម្ចាស់កម្មសិទ្ធិ។ វីដេអូចាក់ក្នុងកម្មវិធីចាក់របស់ YouTube៖ យើងមិនរក្សាទុក ឬផ្សាយឡើងវិញទេ ហើយចំនួនអ្នកមើលនៅជាមួយប៉ុស្តិ៍ដើម។",wNone:"មិនទាន់មានជម្រើសទេ។ សូមត្រឡប់មកវិញនៅម៉ោង ៧:០០ យប់។",wSeries:"📺 រឿងភាគ",wFilm:"🎬 ភាពយន្តយប់នេះ (មើលឥតគិតថ្លៃ)",wTrailer:"🍿 កំពុងបញ្ចាំងនៅរោងកុន (ឈុតខ្លីផ្លូវការ)",wCinema:"ទៅមើលនៅរោងកុនក្បែរអ្នក",wEp:"ភាគ",wNext:"ភាគបន្ទាប់ ▶",wOf:"ក្នុងចំណោម",wDone:"ចប់គ្រប់ភាគ",wAvail:"ភាគ ១–{n} មានហើយ តាមលំដាប់"},
+  wNote:"រឿងភាគ និងភាពយន្ត ពីប៉ុស្តិ៍ផ្លូវការរបស់ម្ចាស់កម្មសិទ្ធិ។ វីដេអូចាក់ក្នុងកម្មវិធីចាក់របស់ YouTube៖ យើងមិនរក្សាទុក ឬផ្សាយឡើងវិញទេ ហើយចំនួនអ្នកមើលនៅជាមួយប៉ុស្តិ៍ដើម។",wNone:"មិនទាន់មានជម្រើសទេ។ សូមត្រឡប់មកវិញនៅម៉ោង ៧:០០ យប់។",wSeries:"📺 រឿងភាគ",wFilm:"🎬 ភាពយន្តយប់នេះ (មើលឥតគិតថ្លៃ)",wTrailer:"🍿 កំពុងបញ្ចាំងនៅរោងកុន (ឈុតខ្លីផ្លូវការ)",wCinema:"ទៅមើលនៅរោងកុនក្បែរអ្នក",profile:"ទំព័រអ្នកប្រើ",pSignedIn:"បានចូលគណនីហើយ",pSignFail:"ចូលគណនីមិនបានទេ សូមព្យាយាមម្តងទៀត",pOpen:"បើកប្រភពដើម",pTap:"ចុចដើម្បីមើល",pPhosL:"🔗 ផុស",pWhy:"ហេតុផលរង់ចាំ",pBan:"ហាមឃាត់គណនី",
+  pTrusted:"សមាជិកដែលទុកចិត្ត",pNewMember:"សមាជិកថ្មី៖ ការផុស ៣ ដំបូង ត្រូវរង់ចាំការពិនិត្យ",pSignOut:"ចាកចេញ",pNoPosts:"មិនទាន់មានការផុសនៅឡើយទេ",
+  pSignH:"ចូលគណនី ដើម្បីផុស",pSignP:"ចូលដោយប្រើ Telegram។ គណនី Telegram ភ្ជាប់នឹងលេខទូរស័ព្ទរបស់អ្នករួចហើយ ហើយយើងមិនឃើញលេខទូរស័ព្ទរបស់អ្នកទេ។",
+  pTestSign:"ចូលជាអ្នកសាកល្បង",pTestNote:"របៀបសាកល្បង៖ ការផុសរក្សាទុកតែក្នុងកម្មវិធីរុករកនេះប៉ុណ្ណោះ (ម៉ាស៊ីនមេមិនទាន់ដំណើរការ)",pSms:"លេខទូរស័ព្ទ + លេខកូដ SMS (ឆាប់ៗនេះ)",
+  pPost:"ផុស",pWrite:"សរសេរ",pPhos:"ផុសពីបណ្តាញសង្គម",pNewPost:"សរសេរ",pNewPhos:"ផុសពីបណ្តាញសង្គម",
+  pLinkL:"បិទភ្ជាប់តំណពី Facebook, Telegram, TikTok, Instagram ឬ YouTube",pWebNote:"តំណទៅគេហទំព័រផ្សេងៗ ត្រូវរង់ចាំការពិនិត្យជានិច្ច",
+  pSayPh:"សរសេរពីរបីពាក្យអំពីរឿងនេះ (មិនចាំបាច់)",pWritePh:"តើមានរឿងអ្វីថ្មីនៅកន្លែងរបស់អ្នក?",
+  pRuleT:"ការផុសរបស់អ្នកនឹងបង្ហាញភ្លាម លើកលែងតែមានតំណ លេខទូរស័ព្ទ ឬពាក្យនយោបាយ។",
+  pRuleNew:"សមាជិកថ្មី៖ ការផុស ៣ ដំបូង បង្ហាញលើទំព័ររបស់អ្នកភ្លាម ហើយបង្ហាញលើទំព័រដើម បន្ទាប់ពីនិពន្ធនាយកពិនិត្យ។",
+  pSend:"ផុស",pBadLink:"តំណមិនត្រឹមត្រូវ",pEmpty:"សូមសរសេរអ្វីមួយសិន",pDone:"បានផុសហើយ!",pHeld:"បានផុសហើយ៖ កំពុងរង់ចាំការពិនិត្យ",pLimit:"អ្នកផុសគ្រប់ចំនួនសម្រាប់ថ្ងៃនេះហើយ",
+  pDelAgain:"ចុចម្តងទៀត ដើម្បីលុប",pModPosts:"ការផុសរង់ចាំការពិនិត្យ",wEp:"ភាគ",wNext:"ភាគបន្ទាប់ ▶",wOf:"ក្នុងចំណោម",wDone:"ចប់គ្រប់ភាគ",wAvail:"ភាគ ១–{n} មានហើយ តាមលំដាប់"},
  en:{home:"Home",talk:"Talking points",feeds:"Topic feeds",saved:"Saved",discuss:"Discuss on Telegram",search:"Search",trending:"Trending",feedsH:"Topic feeds",
   preview:"Preview",foryou:"For you",latest:"Latest",reply:"Discuss",repost:"Repost",like:"Like",save:"Save",copy:"Copy link",copied:"Link copied",
   means:"What it means for us",sources:"Sources",outlets:"independent outlets",radarTxt:"{n} independent outlets are reporting this. Tap a source to read the original:",
@@ -220,7 +262,17 @@ const T={
   modNone:"Nothing waiting for review",cTest:"Test mode: comments are saved in this browser only (no comment server yet)",modOn:"on",reports:"reports",someone:"Reader",now:"now",m:"m",
   foot:"Khmer-Asian News · free · open source · photos from original sources, credited · no AI images · reaction counts are samples",h:"h",posted:"Posted",fAbout:"About",fPolicy:"Editorial policy",fPrivacy:"Privacy",fTerms:"Terms",fContact:"Contact",fMap:"Sitemap",
   watch:"Watch tonight",wTonight:"Tonight's picks",wOpensB:"Tonight's picks open at 7:00 pm",wOpensS:"Cambodia time · in {t}",wSoon:"Picking now... check back in a few minutes",wLast:"Last night's picks",wKhmer:"Khmer-made",wPlay:"Play",wOnYT:"Watch on YouTube",
-  wNote:"Drama episodes and films from the rights holders' official channels. Videos play in YouTube's own player: we don't store or re-upload anything, and the views stay with the channel.",wNone:"No picks yet. Come back at 7:00 pm.",wSeries:"📺 Series",wFilm:"🎬 Movie night (free to watch)",wTrailer:"🍿 Now in cinemas (official trailers)",wCinema:"In cinemas near you",wEp:"Ep",wNext:"Next episode ▶",wOf:"of",wDone:"Complete series",wAvail:"Episodes 1–{n} available, in order"}};
+  wNote:"Drama episodes and films from the rights holders' official channels. Videos play in YouTube's own player: we don't store or re-upload anything, and the views stay with the channel.",wNone:"No picks yet. Come back at 7:00 pm.",wSeries:"📺 Series",wFilm:"🎬 Movie night (free to watch)",wTrailer:"🍿 Now in cinemas (official trailers)",wCinema:"In cinemas near you",profile:"Profile",pSignedIn:"Signed in",pSignFail:"Couldn't sign in, please try again",pOpen:"Open original",pTap:"Tap to view",pPhosL:"🔗 ផុស",pWhy:"Waiting because",pBan:"Ban account",
+  pTrusted:"Trusted member",pNewMember:"New member: first 3 posts are reviewed",pSignOut:"Sign out",pNoPosts:"No posts yet",
+  pSignH:"Sign in to post",pSignP:"Sign in with Telegram. Your Telegram account is already tied to your phone number, and we never see your number.",
+  pTestSign:"Sign in as a tester",pTestNote:"Test mode: posts are saved in this browser only (the server is not live yet)",pSms:"Phone number + SMS code (coming soon)",
+  pPost:"Post",pWrite:"Write",pPhos:"ផុស from social",pNewPost:"New post",pNewPhos:"ផុស from social",
+  pLinkL:"Paste a link from Facebook, Telegram, TikTok, Instagram or YouTube",pWebNote:"Links to other websites always wait for review",
+  pSayPh:"Say a few words about it (optional)",pWritePh:"What's new where you are?",
+  pRuleT:"Your post appears at once, unless it has a link, a phone number or political words.",
+  pRuleNew:"New member: your first 3 posts show on your profile at once, and on the home feed after the editor reviews them.",
+  pSend:"Post",pBadLink:"That link is not valid",pEmpty:"Write something first",pDone:"Posted!",pHeld:"Posted: waiting for review",pLimit:"You have reached today's post limit",
+  pDelAgain:"Tap again to delete",pModPosts:"Posts waiting for review",wEp:"Ep",wNext:"Next episode ▶",wOf:"of",wDone:"Complete series",wAvail:"Episodes 1–{n} available, in order"}};
 const TOP={economy:{km:"សេដ្ឋកិច្ច",en:"Economy",c:"#0a2f9e"},invest:{km:"វិនិយោគ និងពាណិជ្ជកម្ម",en:"Invest & trade",c:"#13a36b"},travel:{km:"ទេសចរណ៍",en:"Travel SEA",c:"#0b8fb0"},useful:{km:"ការងារ និងព័ត៌មានមានប្រយោជន៍",en:"Working abroad & useful",c:"#b4560b"},people:{km:"មនុស្ស និងវប្បធម៌",en:"People & culture",c:"#d81e3c"}};
 const ACC={news:{km:"ខ្មែរ-អាស៊ី",en:"Khmer-Asian News",h:"@khmerasian",i:"logo"},radar:{km:"រ៉ាដាប្រធានបទថ្មីៗ",en:"Talking-points radar",h:"@radar.khmerasian",i:"radar"}};
 const POSTS=[
@@ -414,6 +466,129 @@ function watchHTML(){const st=wState();let h="";
 let wLastState=null;
 setInterval(()=>{if(view!=="watch"||thread)return;const st=wState();if(st!==wLastState&&!playing.size){render();return}const el=document.getElementById("wLeft");if(el)el.textContent=t("wOpensS").replace("{t}",left())},30000);
 function footLinks(){return [["about.html","fAbout"],["policy.html","fPolicy"],["privacy.html","fPrivacy"],["terms.html","fTerms"],["about.html#contact","fContact"],["sitemap.html","fMap"]].map(([h,k])=>`<a href="${h}">${esc(t(k))}</a>`).join("")+`<span style="color:var(--mute)">© 2026</span>`}
+// ===== Reader posts: Post button, ផុស (share from social networks), profiles, moderation =====
+const API="";        // post server address after deploy, e.g. "https://khmerasian-api.NAME.workers.dev". Empty = test mode (this browser only)
+const TG_BOT="";     // Telegram sign-in bot username (without @), e.g. "KhmerAsianBot"
+const TEST=!API;
+let ME=null,SESSION=null,UPOSTS=[],MODQ=[],PROF=null,profileId=null,CMP=null;
+try{SESSION=localStorage.getItem("kan_session")}catch(e){}
+const lsGet=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const nowS=()=>Math.floor(Date.now()/1000);
+function platformOf(link){let u;try{u=new URL(link)}catch(e){return null}if(!/^https?:$/.test(u.protocol))return null;
+ const h=u.hostname.replace(/^(www|m|mobile|web)\./,"");
+ if(h==="t.me"&&/^\/(s\/)?\w+\/\d+/.test(u.pathname))return "telegram";if(h==="youtu.be"||h.endsWith("youtube.com"))return "youtube";
+ if(h.endsWith("tiktok.com"))return "tiktok";if(h.endsWith("facebook.com")||h==="fb.watch")return "facebook";if(h.endsWith("instagram.com"))return "instagram";return "web"}
+const PLAT={telegram:["Telegram","#229ED9"],youtube:["YouTube","#FF0033"],tiktok:["TikTok","#111"],facebook:["Facebook","#1877F2"],instagram:["Instagram","#C13584"],web:["Web","#5b6378"]};
+// test mode: a pretend account and posts kept in this browser, so the editor can try everything before the server is live
+async function testApi(path,o){const users=lsGet("kan_t_users",{}),posts=lsGet("kan_t_posts",[]);const uid=lsGet("kan_t_me",null);
+ const me=uid?users[uid]:null;const sh=p=>({...p,user:users[p.uid]});
+ if(path==="/api/me")return {user:me};
+ if(path==="/api/auth/test"){const id=String(Object.keys(users).length+1);users[id]={id:+id,name:o.body.name,username:null,photo:null,trusted:true,editor:true,approved:0};lsSet("kan_t_users",users);lsSet("kan_t_me",id);return {token:"test",user:users[id]}}
+ if(path==="/api/logout"){lsSet("kan_t_me",null);return {ok:true}}
+ if(path==="/api/feed")return {posts:posts.filter(p=>p.status==="public").map(sh).reverse()};
+ let m;if((m=path.match(/^\/api\/users\/(\d+)$/)))return {user:users[m[1]],posts:posts.filter(p=>p.uid==+m[1]&&p.status!=="removed").map(sh).reverse()};
+ if(!me)throw Object.assign(new Error("please sign in"),{status:401});
+ if(path==="/api/posts"){const b=o.body;const p={id:posts.length+1,uid:me.id,kind:b.kind,text:b.text||"",link:b.link||null,platform:b.link?platformOf(b.link):null,topic:b.topic||null,status:"public",held_why:null,created:nowS()};posts.push(p);lsSet("kan_t_posts",posts);return {post:sh(p)}}
+ if((m=path.match(/^\/api\/posts\/(\d+)$/))){const p=posts.find(x=>x.id==+m[1]);if(p)p.status="removed";lsSet("kan_t_posts",posts);return {ok:true}}
+ if(/report$/.test(path))return {ok:true};
+ if(path==="/api/mod")return {posts:posts.filter(p=>p.status==="pending").map(sh)};
+ if((m=path.match(/^\/api\/mod\/(\d+)$/))){const p=posts.find(x=>x.id==+m[1]);if(p)p.status=o.body.action==="approve"?"public":"removed";lsSet("kan_t_posts",posts);return {ok:true}}
+ throw new Error("not found")}
+async function api(path,o={}){if(TEST)return testApi(path,o);
+ const h={"Content-Type":"application/json"};if(SESSION)h.Authorization="Bearer "+SESSION;
+ const r=await fetch(API+path,{method:o.method||"GET",headers:h,body:o.body?JSON.stringify(o.body):undefined});
+ const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.error||"error"),{status:r.status});return d}
+async function loadMe(){try{ME=(await api("/api/me")).user}catch(e){ME=null}if(!ME&&!TEST&&SESSION){SESSION=null;try{localStorage.removeItem("kan_session")}catch(e){}}}
+async function loadFeed(){try{UPOSTS=(await api("/api/feed")).posts||[]}catch(e){UPOSTS=[]}}
+async function loadMod(){if(!(ME&&ME.editor))return;try{MODQ=(await api("/api/mod")).posts||[]}catch(e){MODQ=[]}}
+async function loadProfile(id){try{PROF=await api("/api/users/"+id)}catch(e){PROF={user:null,posts:[]}}}
+window.kanTgAuth=async u=>{try{const r=await fetch(API+"/api/auth/telegram",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(u)});const d=await r.json();if(!r.ok)throw new Error(d.error);
+ SESSION=d.token;localStorage.setItem("kan_session",SESSION);ME=d.user;await loadMod();if(CMP)CMP.need=false;toast(t("pSignedIn"));render()}catch(e){toast(t("pSignFail"))}};
+function avatar(u){if(u&&u.photo)return `<img class="uav" src="${esc(u.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
+ const n=(u&&u.name)||"?";const c=COLORS[[...n].reduce((a,ch)=>a+ch.charCodeAt(0),0)%COLORS.length];return `<span class="uav" style="background:${c}">${esc([...n][0])}</span>`}
+function embedFrame(link,plat){let m;
+ if(plat==="youtube"&&(m=link.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)))return `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen class="emf v"></iframe>`;
+ if(plat==="tiktok"&&(m=link.match(/video\/(\d+)/)))return `<iframe src="https://www.tiktok.com/embed/v2/${m[1]}" allow="encrypted-media; fullscreen" allowfullscreen class="emf t"></iframe>`;
+ if(plat==="instagram"&&(m=link.match(/instagram\.com\/(?:[\w.]+\/)?(p|reel|tv)\/([\w-]+)/)))return `<iframe src="https://www.instagram.com/${m[1]}/${m[2]}/embed" class="emf t" scrolling="no"></iframe>`;
+ if(plat==="facebook")return `<iframe src="https://www.facebook.com/plugins/${/\/videos?\/|fb\.watch|\/reel\//.test(link)?"video":"post"}.php?href=${encodeURIComponent(link)}&show_text=true&width=500" class="emf f" scrolling="no" allow="encrypted-media; fullscreen" allowfullscreen></iframe>`;
+ if(plat==="telegram")return `<div class="tgembed" data-tg="${esc(link.replace(/^https?:\/\/t\.me\/(s\/)?/,""))}"></div>`;
+ return null}
+function embedCard(p){if(!p.link)return "";const plat=p.platform||platformOf(p.link)||"web";const [nm,col]=PLAT[plat];let host="";try{host=new URL(p.link).hostname.replace(/^www\./,"")}catch(e){}
+ const canEmbed=plat!=="web";
+ return `<div class="ecard" id="ec-${p.id}"><div class="ehead"><span class="pbadge" style="background:${col}">${esc(nm)}</span><span class="ehost">${esc(host)}</span><a href="${esc(p.link)}" rel="noopener nofollow ugc" target="_blank">${esc(t("pOpen"))} ↗</a></div>
+  ${canEmbed?`<button class="eload" data-a="embed" data-id="${p.id}">▶ ${esc(t("pTap"))} · ${esc(nm)}</button>`:""}</div>`}
+function upHTML(p,mode){const u=p.user||{};const pend=p.status==="pending";const own=ME&&u.id===ME.id;
+ const when=ago(p.created*1000);const tg=p.topic&&TOP[p.topic]?`<button class="tag" data-topic="${p.topic}">#${esc(TOP[p.topic][lang].replace(/\s+/g,""))}</button>`:"";
+ const label=p.kind==="phos"?`<span class="phos">${esc(t("pPhosL"))}</span>`:"";
+ const modBtns=mode==="mod"?`<div class="mbtns"><span class="why">${esc(t("pWhy"))}: ${esc(p.held_why||"")}${p.reports?` · ${p.reports} ${esc(t("reports"))}`:""}</span><button class="ok" data-pm="approve" data-id="${p.id}">${esc(t("cApprove"))}</button><button data-pm="remove" data-id="${p.id}">${esc(t("cRemove"))}</button><button class="ban" data-pm="ban" data-id="${p.id}">${esc(t("pBan"))}</button></div>`:"";
+ return `<article class="post up${pend?" pend":""}"><button class="avb" data-prof="${u.id}" aria-label="${esc(u.name||"")}">${avatar(u)}</button><div>
+  <div class="meta"><button class="nm" data-prof="${u.id}"><b>${esc(u.name||t("someone"))}</b></button>${u.username?`<span>@${esc(u.username)}</span>`:""}${u.trusted?`<span class="tick" title="${esc(t("pTrusted"))}">✓</span>`:""}<span>· ${esc(when)}</span>${label}</div>
+  ${pend&&mode!=="mod"?`<div class="held">⏳ ${esc(t("cHeldMe"))}</div>`:""}
+  ${p.text?`<p class="txt">${esc(p.text)}</p>`:""}${embedCard(p)}${tg?`<div class="tags">${tg}</div>`:""}
+  <div class="acts">${own||(ME&&ME.editor)?`<button class="act" data-pdel="${p.id}">${esc(t("cDelete"))}</button>`:""}${ME&&!own?`<button class="act" data-prep="${p.id}">${esc(t("cReport"))}</button>`:""}</div>${modBtns}</div></article>`}
+function profileHTML(){if(!PROF)return `<p class="empty">…</p>`;const u=PROF.user;if(!u)return `<p class="empty">${esc(t("none"))}</p>`;const self=ME&&ME.id===u.id;
+ return `<div class="prof">${avatar(u).replace('class="uav"','class="uav big"')}<div><h2>${esc(u.name)}</h2>${u.username?`<span class="muted">@${esc(u.username)}</span>`:""}
+  <p class="muted">${u.trusted?esc(t("pTrusted")):esc(t("pNewMember"))}</p>${self?`<button class="pbtn ghost" data-a="logout">${esc(t("pSignOut"))}</button>`:""}</div></div>
+  ${PROF.posts.length?PROF.posts.map(p=>upHTML(p)).join(""):`<p class="empty">${esc(t("pNoPosts"))}</p>`}`}
+function composerHTML(){if(!CMP)return "";const k=CMP.kind;const plat=CMP.link?platformOf(CMP.link):null;
+ const signin=!ME?`<div class="signin"><p><b>${esc(t("pSignH"))}</b></p><p class="muted">${esc(t("pSignP"))}</p>
+  ${TEST?`<button class="pbtn" data-a="testsign">${esc(t("pTestSign"))}</button><p class="muted small">${esc(t("pTestNote"))}</p>`:`<div id="tgLogin"></div>`}
+  <button class="pbtn ghost" disabled>📱 ${esc(t("pSms"))}</button></div>`:"";
+ return `<div class="cbg" data-a="cclose"></div><div class="cmp" role="dialog" aria-modal="true" aria-label="${esc(t("pPost"))}">
+  <div class="chead"><button class="x" data-a="cclose" aria-label="Close">✕</button><div class="ctabs" role="tablist"><button role="tab" aria-selected="${k==="post"}" data-ck="post">✍️ ${esc(t("pWrite"))}</button><button role="tab" aria-selected="${k==="phos"}" data-ck="phos">🔗 ${esc(t("pPhos"))}</button></div></div>
+  ${signin||`<div class="cbody">
+   ${k==="phos"?`<label class="lbl">${esc(t("pLinkL"))}</label><input id="cLink" class="cin" type="url" inputmode="url" placeholder="https://" value="${esc(CMP.link||"")}">
+    <div class="plats">${["facebook","telegram","tiktok","instagram","youtube"].map(x=>`<span class="pbadge${plat===x?" on":""}" style="background:${PLAT[x][1]}">${PLAT[x][0]}</span>`).join("")}</div>
+    ${plat==="web"?`<p class="muted small">${esc(t("pWebNote"))}</p>`:""}`:""}
+   <textarea id="cTxt" class="cin" rows="${k==="phos"?3:6}" maxlength="1000" placeholder="${esc(k==="phos"?t("pSayPh"):t("pWritePh"))}">${esc(CMP.text||"")}</textarea>
+   <div class="ctop">${Object.keys(TOP).map(x=>`<button class="tchip" data-ct="${x}" aria-pressed="${CMP.topic===x}">${esc(TOP[x][lang])}</button>`).join("")}</div>
+   <p class="muted small">${esc(ME.trusted||ME.editor?t("pRuleT"):t("pRuleNew"))} <a href="terms.html" target="_blank">${esc(t("fTerms"))}</a></p>
+   ${TEST?`<p class="muted small">🧪 ${esc(t("pTestNote"))}</p>`:""}
+   <div class="cfoot"><span id="cLen" class="muted small">${(CMP.text||"").length}/1000</span><button class="pbtn" data-a="csend"${CMP.busy?" disabled":""}>${esc(t("pSend"))}</button></div></div>`}</div>`}
+function openComposer(kind,link,text){CMP={kind:kind||"post",link:link||"",text:text||"",topic:null};drawComposer()}
+function drawComposer(){let host=document.getElementById("cmpHost");if(!host){host=document.createElement("div");host.id="cmpHost";document.body.appendChild(host)}
+ host.innerHTML=composerHTML();document.body.classList.toggle("noscroll",!!CMP);
+ if(CMP&&!ME&&!TEST&&TG_BOT){const box=document.getElementById("tgLogin");const sc=document.createElement("script");sc.async=true;sc.src="https://telegram.org/js/telegram-widget.js?22";
+  sc.setAttribute("data-telegram-login",TG_BOT);sc.setAttribute("data-size","large");sc.setAttribute("data-radius","12");sc.setAttribute("data-onauth","kanTgAuth(user)");sc.setAttribute("data-request-access","write");box.appendChild(sc)}
+ const f=document.getElementById(CMP&&CMP.kind==="phos"&&!CMP.link?"cLink":"cTxt");if(f)f.focus()}
+async function sendPost(){const link=(document.getElementById("cLink")||{}).value||"";const text=(document.getElementById("cTxt")||{}).value||"";
+ if(CMP.kind==="phos"&&!platformOf(link.trim())){toast(t("pBadLink"));return}if(CMP.kind==="post"&&!text.trim()){toast(t("pEmpty"));return}
+ CMP.busy=true;drawComposer();
+ try{const r=await api("/api/posts",{method:"POST",body:{kind:CMP.kind,link:link.trim()||null,text:text.trim(),topic:CMP.topic}});
+  CMP=null;drawComposer();toast(r.post.status==="public"?t("pDone"):t("pHeld"));await loadFeed();
+  if(r.post.status!=="public"&&ME){profileId=ME.id;view="profile";thread=null;await loadProfile(ME.id)}render()}
+ catch(e){CMP.busy=false;drawComposer();toast(e.status===429?t("pLimit"):e.message||t("cFail"))}}
+document.addEventListener("input",e=>{if(!CMP)return;if(e.target.id==="cTxt"){CMP.text=e.target.value;const l=document.getElementById("cLen");if(l)l.textContent=CMP.text.length+"/1000"}
+ if(e.target.id==="cLink"){CMP.link=e.target.value;const p=platformOf(CMP.link.trim());document.querySelectorAll(".plats .pbadge").forEach((b,i)=>b.classList.toggle("on",["facebook","telegram","tiktok","instagram","youtube"][i]===p))}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&CMP){CMP=null;drawComposer()}});
+document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],[data-ck],[data-ct],[data-prof],[data-pdel],[data-prep],[data-pm]");if(!el)return;const d=el.dataset;
+ if(d.a==="newpost"){e.stopImmediatePropagation();openComposer("post");return}
+ if(d.a==="newphos"){e.stopImmediatePropagation();openComposer("phos");return}
+ if(d.a==="cclose"){CMP=null;drawComposer();return}
+ if(d.ck){CMP.kind=d.ck;drawComposer();return}
+ if(d.ct){CMP.topic=CMP.topic===d.ct?null:d.ct;drawComposer();return}
+ if(d.a==="csend"){sendPost();return}
+ if(d.a==="testsign"){const r=await api("/api/auth/test",{method:"POST",body:{name:lang==="km"?"អ្នកសាកល្បង":"Test reader"}});ME=r.user;drawComposer();render();return}
+ if(d.a==="logout"){await api("/api/logout",{method:"POST"}).catch(()=>{});SESSION=null;ME=null;try{localStorage.removeItem("kan_session")}catch(err){}view="home";render();return}
+ if(d.a==="embed"){e.stopImmediatePropagation();const p=[...UPOSTS,...MODQ,...((PROF&&PROF.posts)||[])].find(x=>String(x.id)===d.id);if(!p)return;
+  const box=document.getElementById("ec-"+p.id);const fr=embedFrame(p.link,p.platform||platformOf(p.link));if(box&&fr){el.outerHTML=`<div class="ebox">${fr}</div>`;
+   box.querySelectorAll(".tgembed[data-tg]").forEach(x=>{const sc=document.createElement("script");sc.async=true;sc.src="https://telegram.org/js/telegram-widget.js?22";sc.setAttribute("data-telegram-post",x.dataset.tg);sc.setAttribute("data-width","100%");sc.setAttribute("data-userpic","false");x.appendChild(sc);x.removeAttribute("data-tg")})}return}
+ if(d.prof){e.stopImmediatePropagation();profileId=+d.prof;view="profile";thread=null;PROF=null;render();await loadProfile(profileId);render();scrollTo(0,0);return}
+ if(d.pdel){e.stopImmediatePropagation();if(!confirmDel(d.pdel))return;await api("/api/posts/"+d.pdel,{method:"DELETE"}).catch(()=>{});await refreshAll();return}
+ if(d.prep){e.stopImmediatePropagation();await api(`/api/posts/${d.prep}/report`,{method:"POST"}).catch(()=>{});toast(t("cReported"));return}
+ if(d.pm){e.stopImmediatePropagation();await api("/api/mod/"+d.id,{method:"POST",body:{action:d.pm}}).catch(err=>toast(err.message));await refreshAll();return}
+},true);
+let delArm=null;function confirmDel(id){if(delArm===id){delArm=null;return true}delArm=id;toast(t("pDelAgain"));setTimeout(()=>{if(delArm===id)delArm=null},4000);return false}
+async function refreshAll(){await Promise.all([loadFeed(),loadMod()]);if(view==="profile"&&profileId)await loadProfile(profileId);render()}
+function shareIn(){const s=new URLSearchParams(location.search);if(!s.has("share"))return;const all=[s.get("url"),s.get("text"),s.get("title")].filter(Boolean).join(" ");
+ const m=all.match(/https?:\/\/\S+/);history.replaceState(null,"",location.pathname);openComposer("phos",m?m[0]:"",m?all.replace(m[0],"").trim():all)}
+async function initPosts(){await loadMe();await Promise.all([loadFeed(),loadMod()]);render();shareIn()}
+
+function feedHTML(ps){let items=ps.map(p=>({ts:Date.now()/1000-p.hrs*3600,h:postHTML(p)}));
+ if(view==="home"||view==="feeds"){let up=UPOSTS.slice();if(topicF)up=up.filter(p=>p.topic===topicF);if(q){const s=q.toLowerCase();up=up.filter(p=>((p.text||"")+" "+((p.user||{}).name||"")).toLowerCase().includes(s))}
+  items=items.concat(up.map(p=>({ts:p.created,h:upHTML(p)})));if(feed==="latest"||up.length)items.sort((a,b)=>b.ts-a.ts)}
+ return items.length?items.map(x=>x.h).join(""):`<p class="empty">${esc(view==="saved"?t("savedNone"):q?t("noResult"):t("none"))}</p>`}
 function list(){let ps=POSTS.slice();
  if(view==="talk")ps=ps.filter(p=>p.acc==="radar").sort((a,b)=>b.n-a.n);
  if(view==="saved")ps=ps.filter(p=>on(p,"bm"));
@@ -433,21 +608,22 @@ function render2(){
  document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
  document.querySelectorAll("[data-tp]").forEach(el=>el.placeholder=t(el.dataset.tp));
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
- const items=["home","talk","watch","feeds","saved"].concat(owner?["mod"]:[]);
+ const items=["home","talk","watch","feeds","saved"].concat(owner||(ME&&ME.editor)?["mod"]:[]);
  const nav=items.map(k=>`<button class="ni" data-view="${k}" aria-current="${view===k&&!thread}">${svg(k)}<span>${esc(t(k))}</span></button>`).join("");
- document.getElementById("navItems").innerHTML=nav;document.getElementById("bottom").innerHTML=nav;
+ document.getElementById("navItems").innerHTML=nav+`<button class="newpost" data-a="newpost" aria-label="${esc(t("pNewPost"))}">✍️<span>${esc(t("pNewPost"))}</span></button><button class="newphos" data-a="newphos" aria-label="${esc(t("pNewPhos"))}">🔗<span>${esc(t("pNewPhos"))}</span></button>`;document.getElementById("bottom").innerHTML=nav;
+ if(!document.getElementById("fab"))document.body.insertAdjacentHTML("beforeend",`<button class="fab" id="fab" data-a="newpost">✍️</button>`);document.getElementById("fab").setAttribute("aria-label",t("pNewPost"));
  const col=document.getElementById("col");
  if(thread){const p=POSTS.find(x=>x.id===thread);
   col.innerHTML=`<div class="top"><div class="toph"><button class="back" data-a="back" aria-label="Back">${svg("back")}</button><h1>${esc(ACC[p.acc][lang])}</h1><span class="preview">${esc(t("preview"))}</span></div></div>${threadHTML(p)}`}
  else{
   const title=topicF?TOP[topicF][lang]:t(view);
-  const tabs=view==="mod"||view==="watch"?"":view==="feeds"?Object.keys(TOP).map(k=>`<button data-topic="${k}" aria-pressed="${topicF===k}">${esc(TOP[k][lang])}</button>`).join("")
+  const tabs=view==="mod"||view==="watch"||view==="profile"?"":view==="feeds"?Object.keys(TOP).map(k=>`<button data-topic="${k}" aria-pressed="${topicF===k}">${esc(TOP[k][lang])}</button>`).join("")
    :`<button data-feed="foryou" aria-pressed="${feed==="foryou"}">${esc(t("foryou"))}</button><button data-feed="latest" aria-pressed="${feed==="latest"}">${esc(t("latest"))}</button>`;
-  const ps=view==="mod"||view==="watch"?[]:list();
+  const ps=view==="mod"||view==="watch"||view==="profile"?[]:list();
   col.innerHTML=`<div class="top"><div class="toph">${topicF?`<button class="back" data-a="clear" aria-label="Back">${svg("back")}</button>`:`<svg class="mark" style="width:32px;height:32px"><use href="#logo"/></svg>`}<h1>${esc(title)}</h1>
    <div class="lang mlang" role="group" aria-label="Language" style="margin:0 0 0 auto;display:"><button data-lang="km" aria-pressed="${lang==="km"}">ខ្មែរ</button><button data-lang="en" aria-pressed="${lang==="en"}">EN</button></div>
    <span class="preview">${esc(t("preview"))}</span></div><div class="feeds" role="group">${tabs}</div></div>
-   ${view==="watch"?(wLastState=wState(),watchHTML()):view==="mod"?modHTML():ps.length?ps.map(postHTML).join(""):`<p class="empty">${esc(view==="saved"?t("savedNone"):q?t("noResult"):t("none"))}</p>`}`}
+   ${view==="watch"?(wLastState=wState(),watchHTML()):view==="profile"?profileHTML():view==="mod"?(MODQ.length?`<div class="wsec">${esc(t("pModPosts"))} (${MODQ.length})</div>`+MODQ.map(p=>upHTML(p,"mod")).join(""):"")+modHTML():feedHTML(ps)}`}
  document.getElementById("flinks").innerHTML=footLinks();
  if(!thread){col.insertAdjacentHTML("beforeend",`<nav class="mfoot flinks" aria-label="Site">${footLinks()}</nav>`)}
  document.getElementById("trend").innerHTML=POSTS.slice().sort((a,b)=>b.n-a.n).slice(0,4).map((p,i)=>`<li data-open="${p.id}">${esc((p[lang].h||p[lang].s))}<small>${i+1} · ${p.n} ${esc(t("outlets"))}</small></li>`).join("");
@@ -510,6 +686,8 @@ document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim(
 {const h=decodeURIComponent(location.hash.slice(1));if(h&&POSTS.some(x=>x.id===h))thread=h}
 render();
 initDB();
+initPosts();
+if(LIVE&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 fetch("watch.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.picks)){W=j;render()}}).catch(()=>{});
 }
 </script>
