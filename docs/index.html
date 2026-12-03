@@ -645,7 +645,8 @@ function render2(){
    ${view==="watch"?(wLastState=wState(),watchHTML()):view==="profile"?profileHTML():view==="mod"?(MODQ.length?`<div class="wsec">${esc(t("pModPosts"))} (${MODQ.length})</div>`+MODQ.map(p=>upHTML(p,"mod")).join(""):"")+modHTML():feedHTML(ps)}`}
  document.getElementById("flinks").innerHTML=footLinks();
  if(!thread){col.insertAdjacentHTML("beforeend",`<nav class="mfoot flinks" aria-label="Site">${footLinks()}</nav>`)}
- document.getElementById("trend").innerHTML=POSTS.slice().sort((a,b)=>b.n-a.n).slice(0,4).map((p,i)=>`<li data-open="${p.id}">${esc((p[lang].h||p[lang].s))}<small>${i+1} · ${p.n} ${esc(t("outlets"))}</small></li>`).join("");
+ document.getElementById("trend").innerHTML=RADAR?RADAR.stories.slice().sort((a,b)=>(a.lang===lang?0:1)-(b.lang===lang?0:1)||b.outlets-a.outlets).slice(0,4).map((r,i)=>`<li><a href="${esc((r.refs[0]||{}).link||"#")}" rel="noopener nofollow" target="_blank" style="color:inherit;text-decoration:none">${esc(r.title)}</a><small>${i+1} · ${r.outlets} ${esc(t("outlets"))}</small></li>`).join("")
+  :POSTS.slice().sort((a,b)=>b.n-a.n).slice(0,4).map((p,i)=>`<li data-open="${p.id}">${esc((p[lang].h||p[lang].s))}<small>${i+1} · ${p.n} ${esc(t("outlets"))}</small></li>`).join("");
  document.getElementById("feedList").innerHTML=Object.entries(TOP).map(([k,v])=>`<button class="fd" data-topic="${k}"><i style="background:${v.c}">${esc(v.en[0])}</i><span>${esc(v[lang])}<small>${POSTS.filter(p=>p.topic===k).length} ${lang==="km"?"ប៉ុស្តិ៍":"posts"}</small></span></button>`).join("");
 }
 document.addEventListener("click",e=>{
