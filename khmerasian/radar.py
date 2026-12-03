@@ -95,11 +95,11 @@ def same_story(a: dict, b: dict, w: "_Weights", cfg: dict | None = None) -> bool
         if ca and cb and not (ca & cb):
             return False
     ta, tb = tokens(a["title"]), tokens(b["title"])
-    if min(len(ta), len(tb)) < 3:                  # 'International', 'Video': too short to know
-        return False
+    if min(len(ta), len(tb)) < 4:                  # 'International', 'ASEAN Investment Forum': too short to know
+        from rapidfuzz import fuzz
+        return fuzz.ratio(a["title"].lower(), b["title"].lower()) >= 92
     need = 3 if a["lang"] == "km" else 2           # Khmer splits into more, shorter words
-    shared, score = len(ta & tb), w.score(ta, tb)
-    if (shared >= need and score >= 0.55) or (a["lang"] == "en" and shared >= 4 and score >= 0.4):
+    if len(ta & tb) >= need and w.score(ta, tb) >= 0.55:
         return True
     from rapidfuzz import fuzz                     # near-identical wording of a full headline
     return min(len(ta), len(tb)) >= 4 and fuzz.token_sort_ratio(a["title"].lower(), b["title"].lower()) >= 90
