@@ -32,18 +32,32 @@ def _age(c: dict) -> float:
         return 0.0
 
 
+def series(title: str) -> str:
+    """'Apple Colada 06/30 | …' and 'Apple Colada 05/30 | …' are one series."""
+    head = re.split(r"[|｜]", title)[0]
+    head = re.sub(r"\[[^\]]*\]|ភាគទី|ភាគបញ្ចប់|\bEP\b|\bEpisode\b|\bEnd\b|[\d/#.:\-–]+", " ", head, flags=re.I)
+    return re.sub(r"\s+", " ", head).strip().lower()
+
+
 def choose(cands: list[dict], n: int, skip_words: list[str], hide: list[str] | None = None) -> list[dict]:
-    """Full episodes/films only (no Shorts). Khmer-made first, then full episodes, then newest; one per channel first."""
+    """Full episodes/films only (no Shorts). Khmer-made first, then full episodes, then newest.
+    One episode per series (the newest), and one per channel before a second from the same channel."""
     hidden = {video_id(h) or h for h in hide or []}
     ok = [c for c in cands if c.get("id") and c["id"] not in hidden and "/shorts/" not in c["link"]
           and not hits(skip_words, c["title"])]
     ok.sort(key=lambda c: (not c["khmer_made"], not c["episode"], _age(c)))
+    newest, shows = [], set()
+    for c in ok:                                    # newest episode of each series only
+        k = series(c["title"])
+        if k not in shows:
+            shows.add(k)
+            newest.append(c)
     picked, seen = [], set()
-    for c in ok:                                    # first pass: one per channel
+    for c in newest:                                # first pass: one per channel
         if len(picked) < n and c["channel"] not in seen:
             picked.append(c)
             seen.add(c["channel"])
-    for c in ok:                                    # then fill up
+    for c in newest:                                # then fill up with other series
         if len(picked) < n and c not in picked:
             picked.append(c)
     return picked
@@ -55,7 +69,7 @@ def run(cfg: dict, send: bool = True) -> dict:
     for ch in wc.get("channels") or []:
         if ch.get("enabled", True) is False:
             continue
-        for it in fetch_youtube(ch, wc.get("max_age_hours", 72)):
+        for it in fetch_youtube(ch, wc.get("max_age_hours", 336)):
             cands.append({"id": video_id(it["link"]), "title": it["title"], "link": it["link"],
                           "channel": ch["name"], "khmer_made": bool(ch.get("khmer_made")),
                           "episode": bool(EPISODE.search(it["title"])), "published": it.get("published")})
@@ -84,10 +98,10 @@ def run(cfg: dict, send: bool = True) -> dict:
 
 
 def check(cfg: dict) -> str:
-    rows = ["", "## Watch tonight channels", "", "| Channel | Videos (3 days) | Full episodes |", "|---|---|---|"]
+    rows = ["", "## Watch tonight channels", "", "| Channel | Videos (watch window) | Full episodes |", "|---|---|---|"]
     for ch in (cfg.get("watch") or {}).get("channels") or []:
         cid = youtube_channel_id(ch)
-        items = fetch_youtube(dict(ch, channel_id=cid), 72) if cid else []
+        items = fetch_youtube(dict(ch, channel_id=cid), (cfg.get("watch") or {}).get("max_age_hours", 336)) if cid else []
         eps = sum(1 for it in items if "/shorts/" not in it["link"] and EPISODE.search(it["title"]))
         rows.append(f"| {ch['name']} | {len(items) if cid else 'channel not found'} | {eps} |")
     return "\n".join(rows) + "\n"

@@ -194,10 +194,17 @@ def test_watch_picks_khmer_made_full_episodes_one_per_channel():
     from khmerasian.watch import choose, video_id
     def c(i, ch, km=False, ep=True, short=False, title=None, h=1):
         link = f"https://www.youtube.com/{'shorts/' if short else 'watch?v='}{i}"
-        return {"id": video_id(link), "title": title or f"រឿង ភាគទី {i}", "link": link, "channel": ch,
+        return {"id": video_id(link), "title": title or f"Series {chr(64 + int(i[-1]))} ភាគទី 3", "link": link, "channel": ch,
                 "khmer_made": km, "episode": ep, "published": (NOW - timedelta(hours=h)).isoformat()}
     cands = [c("AAAAAAAAAA1", "TVB"), c("AAAAAAAAAA2", "TVB", h=0), c("AAAAAAAAAA3", "Hang Meas", km=True, h=5),
              c("AAAAAAAAAA4", "PNN", short=True), c("AAAAAAAAAA5", "PNN", title="Trailer: new series"),
              c("AAAAAAAAAA6", "PNN", ep=False, h=2)]
     picks = choose(cands, 3, ["trailer"], hide=["https://www.youtube.com/watch?v=AAAAAAAAAA1"])
     assert [p["id"] for p in picks] == ["AAAAAAAAAA3", "AAAAAAAAAA2", "AAAAAAAAAA6"]
+
+
+def test_watch_one_episode_per_series():
+    from khmerasian.watch import series
+    a = "[ENG SUB] បងស្រីធំប្រឡូកពិភពគុន (Apple Colada) 06/30 | រឿងភាគហុងកុងនិយាយភាសាខ្មែរ #TVBCambodiaDrama"
+    b = "[ENG SUB] បងស្រីធំប្រឡូកពិភពគុន (Apple Colada) 05/30 | រឿងភាគហុងកុងនិយាយភាសាខ្មែរ #TVBCambodiaDrama"
+    assert series(a) == series(b) and series(a) != series("រឿង ផ្កាថ្ម ភាគទី 12")

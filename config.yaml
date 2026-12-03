@@ -258,10 +258,10 @@ youtube_channels:
 watch:
   opens: "19:00"
   picks: 3
-  max_age_hours: 72
+  max_age_hours: 336     # 14 days: episodes do not go stale like news
   skip_words: [18+, sexy, ស៊ិចស៊ី, trailer, teaser, ឈុតខ្លី]   # family-friendly; full episodes, not trailers
   hide: []          # paste a YouTube link here to keep a video off the site
   channels:
-    - {name: "Hang Meas Khmer Drama", channel_id: "UCd6StwIVjo8Zu4M4JAAFiSQ", khmer_made: true}
+    - {name: "Hang Meas Khmer Drama", handle: "HangMeasKhmerDramaOfficial", khmer_made: true}   # official, confirmed by Mak 3 Dec 2026
     - {name: "PNN Drama",             channel_id: "UC17iQotFFBVGmyYRiAv4SBA"}
     - {name: "TVB Cambodia",          handle: "TVB_Cambodia"}   # Hong Kong series dubbed in Khmer (Anywhere Ltd)
