@@ -22,5 +22,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Latest posts
         run: |
+          ID=$(npx wrangler d1 list --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{process.stdout.write(JSON.parse(s).find(x=>x.name==="khmerasian").uuid)})')
+          sed -i "s/DATABASE_ID/$ID/" wrangler.toml
           npx wrangler d1 execute khmerasian --remote --command "SELECT id, kind, platform, status, held_why, datetime(created,'unixepoch','+7 hours') AS created_kh FROM posts ORDER BY id DESC LIMIT 10"
           echo "Editor id set: $([ -n '${{ secrets.EDITOR_TG_IDS }}' ] && echo yes || echo NO)"
