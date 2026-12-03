@@ -252,3 +252,20 @@ def test_previews_are_not_episodes():
     import khmerasian.watch as w
     assert w.series("[ENG SUB] The Melody of Love EP01｜x") == w.series("The Melody of Love｜Preview EP06 | x")
     assert hits(["preview"], "The Melody of Love｜Preview EP06 | x")
+
+
+def test_site_gets_no_sensitive_stories_and_one_headline_per_outlet(tmp_path, monkeypatch):
+    import khmerasian.radar as R
+    monkeypatch.setattr(R, "DATA", tmp_path / "data")
+    (tmp_path / "docs").mkdir()
+    items = [item("Rice exports to China rise 20% in November", "Khmer Times", "https://khmertimeskh.com/1", topic="economy"),
+             item("Rice exports to China up 20 percent in November", "Phnom Penh Post", "https://phnompenhpost.com/1", topic="economy"),
+             item("Rice exports to China rise 20% in November, ministry says", "Khmer Times", "https://khmertimeskh.com/2", topic="economy"),
+             item("Border troops clash near Preah Vihear temple area", "Khmer Times", "https://khmertimeskh.com/3", topic="economy"),
+             item("Border troops clash near Preah Vihear temple, army says", "Phnom Penh Post", "https://phnompenhpost.com/3", topic="economy")]
+    site = R.publish(R.rank(CFG, items), CFG)
+    titles = [s["title"] for s in site["stories"]]
+    assert any("Rice" in t for t in titles) and not any("Border" in t for t in titles)
+    rice = next(s for s in site["stories"] if "Rice" in s["title"])
+    assert [r["source"] for r in rice["refs"]].count("Khmer Times") == 1
+    assert (tmp_path / "docs" / "radar.json").exists()

@@ -5,6 +5,7 @@ name: Watch tonight
 on:
   schedule:
     - cron: "31 11 * * *"     # 18:31 Cambodia time
+    - cron: "51 11 * * *"     # 18:51 backup (GitHub sometimes skips scheduled runs); does nothing if picks were made in the last 45 minutes
   workflow_dispatch:
 
 permissions:
@@ -23,14 +24,29 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+      - name: Skip if picks were just made (backup run)
+        id: done
+        if: github.event_name == 'schedule'
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, datetime as d
+          try:
+              u = d.datetime.fromisoformat(json.load(open("docs/watch.json"))["updated"])
+              print("skip=" + ("true" if (d.datetime.now(d.timezone.utc) - u).total_seconds() < 2700 else "false"))
+          except Exception:
+              print("skip=false")
+          PY
       - run: pip install -r requirements.txt
+        if: steps.done.outputs.skip != 'true'
       - name: Pick tonight's videos
+        if: steps.done.outputs.skip != 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}   # optional: finds older episodes
         run: python -m khmerasian watch
       - name: Save
+        if: steps.done.outputs.skip != 'true'
         run: |
           git config user.name  "khmerasian-bot"
           git config user.email "khmerasian-bot@users.noreply.github.com"

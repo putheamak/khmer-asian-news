@@ -8,6 +8,7 @@ radar:
   max_age_hours: 48         # older stories have gone quiet
   tip_max_age_days: 3       # Facebook tips older than this are ignored
   require_topic: true       # only stories that match one of our 5 topics
+  publish_sensitive: false  # ⚠️ border/military/land stories go to the editor's Telegram, NOT to the website
   max_per_topic: 2          # variety
   max_per_country: 2
   max_cambodia: {km: 4, en: 3}   # Cambodia may take more room (most Khmer-language news is about Cambodia)

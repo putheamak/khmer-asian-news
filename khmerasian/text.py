@@ -38,8 +38,9 @@ def _khmer_tokenizer():
 def _en_stem(w: str) -> str:
     for suf in ("ings", "ing", "ies", "es", "s", "ed"):
         if len(w) > len(suf) + 3 and w.endswith(suf):
-            return w[: -len(suf)] + ("y" if suf == "ies" else "")
-    return w
+            w = w[: -len(suf)] + ("y" if suf == "ies" else "")
+            break
+    return w[:-1] if len(w) > 4 and w.endswith("e") else w     # collapse / collapses / collapsed -> collaps
 
 
 @lru_cache(maxsize=20000)

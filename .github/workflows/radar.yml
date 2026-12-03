@@ -1,11 +1,16 @@
 name: Talking points radar
 
 # Twice a day: finds the stories several independent outlets are covering (no AI), sends the list to your
-# Telegram chat and saves it in data/radar.md. Run it any time: Actions > Talking points radar > Run workflow.
+# Telegram chat, saves it in data/radar.md and publishes it on the website (docs/radar.json, ⚠️ stories excluded).
+# Run it any time: Actions > Talking points radar > Run workflow.
+# GitHub sometimes skips scheduled runs, so each run has a backup 40 minutes later that does nothing
+# if the radar already ran in the last 2.5 hours.
 on:
   schedule:
     - cron: "47 23 * * *"     # 06:47 Cambodia time
+    - cron: "27 0 * * *"      # 07:27 backup
     - cron: "47 9 * * *"      # 16:47 Cambodia time
+    - cron: "27 10 * * *"     # 17:27 backup
   workflow_dispatch:
 
 permissions:
@@ -24,17 +29,32 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+      - name: Skip if the radar already ran recently (backup runs)
+        id: recent
+        if: github.event_name == 'schedule'
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, datetime as d
+          try:
+              u = d.datetime.fromisoformat(json.load(open("data/radar.json"))["updated"])
+              print("skip=" + ("true" if (d.datetime.now(d.timezone.utc) - u).total_seconds() < 9000 else "false"))
+          except Exception:
+              print("skip=false")
+          PY
       - run: pip install -r requirements.txt
+        if: steps.recent.outputs.skip != 'true'
       - name: Scan and send
+        if: steps.recent.outputs.skip != 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python -m khmerasian radar
       - name: Save
+        if: steps.recent.outputs.skip != 'true'
         run: |
           git config user.name  "khmerasian-bot"
           git config user.email "khmerasian-bot@users.noreply.github.com"
-          git add data/
+          git add data/ docs/radar.json
           git diff --cached --quiet || git commit -m "Talking points radar"
           for i in 1 2 3; do
             git pull --rebase --autostash && git push && break

@@ -190,6 +190,9 @@ button{font:inherit;color:inherit}
 .pbtn{border:0;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;padding:11px 22px;cursor:pointer;min-height:44px}.pbtn:disabled{opacity:.5}
 .pbtn.ghost{background:none;border:1.5px solid var(--line);color:var(--ink)}
 body.noscroll{overflow:hidden}
+.rrefs{list-style:none;padding:0;margin:8px 0 6px;display:grid;gap:6px}.rrefs a{display:block;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.5;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.rrefs a:hover{border-color:var(--blue)}.rrefs b{color:var(--blue)}.post.rdr{cursor:default}
+.pill{border:1px solid var(--blue);color:var(--blue);border-radius:999px;padding:0 8px;font-size:12px;font-weight:700}
 .kbadge{background:#13a36b;color:#fff;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 .toast.on{opacity:1}
@@ -250,7 +253,7 @@ const T={
   pRuleT:"ការផុសរបស់អ្នកនឹងបង្ហាញភ្លាម លើកលែងតែមានតំណ លេខទូរស័ព្ទ ឬពាក្យនយោបាយ។",
   pRuleNew:"សមាជិកថ្មី៖ ការផុស ៣ ដំបូង បង្ហាញលើទំព័ររបស់អ្នកភ្លាម ហើយបង្ហាញលើទំព័រដើម បន្ទាប់ពីនិពន្ធនាយកពិនិត្យ។",
   pSend:"ផុស",pBadLink:"តំណមិនត្រឹមត្រូវ",pEmpty:"សូមសរសេរអ្វីមួយសិន",pDone:"បានផុសហើយ!",pHeld:"បានផុសហើយ៖ កំពុងរង់ចាំការពិនិត្យ",pLimit:"អ្នកផុសគ្រប់ចំនួនសម្រាប់ថ្ងៃនេះហើយ",
-  pDelAgain:"ចុចម្តងទៀត ដើម្បីលុប",pModPosts:"ការផុសរង់ចាំការពិនិត្យ",wEp:"ភាគ",wNext:"ភាគបន្ទាប់ ▶",wOf:"ក្នុងចំណោម",wDone:"ចប់គ្រប់ភាគ",wAvail:"ភាគ ១–{n} មានហើយ តាមលំដាប់"},
+  pDelAgain:"ចុចម្តងទៀត ដើម្បីលុប",pModPosts:"ការផុសរង់ចាំការពិនិត្យ",rHead:"ចំណងជើងពីប្រភពនីមួយៗ",rNoAI:"រ៉ាដារកឃើញរឿងនេះដោយស្វ័យប្រវត្តិ (គ្មាន AI)។ ចំណងជើងខាងក្រោម ជារបស់ប្រភពនីមួយៗ។",rUpd:"ធ្វើបច្ចុប្បន្នភាព",rOfficial:"🏛 ប្រព័ន្ធផ្សព្វផ្សាយរដ្ឋក៏រាយការណ៍ដែរ",wEp:"ភាគ",wNext:"ភាគបន្ទាប់ ▶",wOf:"ក្នុងចំណោម",wDone:"ចប់គ្រប់ភាគ",wAvail:"ភាគ ១–{n} មានហើយ តាមលំដាប់"},
  en:{home:"Home",talk:"Talking points",feeds:"Topic feeds",saved:"Saved",discuss:"Discuss on Telegram",search:"Search",trending:"Trending",feedsH:"Topic feeds",
   preview:"Preview",foryou:"For you",latest:"Latest",reply:"Discuss",repost:"Repost",like:"Like",save:"Save",copy:"Copy link",copied:"Link copied",
   means:"What it means for us",sources:"Sources",outlets:"independent outlets",radarTxt:"{n} independent outlets are reporting this. Tap a source to read the original:",
@@ -272,7 +275,7 @@ const T={
   pRuleT:"Your post appears at once, unless it has a link, a phone number or political words.",
   pRuleNew:"New member: your first 3 posts show on your profile at once, and on the home feed after the editor reviews them.",
   pSend:"Post",pBadLink:"That link is not valid",pEmpty:"Write something first",pDone:"Posted!",pHeld:"Posted: waiting for review",pLimit:"You have reached today's post limit",
-  pDelAgain:"Tap again to delete",pModPosts:"Posts waiting for review",wEp:"Ep",wNext:"Next episode ▶",wOf:"of",wDone:"Complete series",wAvail:"Episodes 1–{n} available, in order"}};
+  pDelAgain:"Tap again to delete",pModPosts:"Posts waiting for review",rHead:"Each source's headline",rNoAI:"Found automatically by our radar (no AI). The headlines below are each outlet's own.",rUpd:"Updated",rOfficial:"🏛 State media also reports this",wEp:"Ep",wNext:"Next episode ▶",wOf:"of",wDone:"Complete series",wAvail:"Episodes 1–{n} available, in order"}};
 const TOP={economy:{km:"សេដ្ឋកិច្ច",en:"Economy",c:"#0a2f9e"},invest:{km:"វិនិយោគ និងពាណិជ្ជកម្ម",en:"Invest & trade",c:"#13a36b"},travel:{km:"ទេសចរណ៍",en:"Travel SEA",c:"#0b8fb0"},useful:{km:"ការងារ និងព័ត៌មានមានប្រយោជន៍",en:"Working abroad & useful",c:"#b4560b"},people:{km:"មនុស្ស និងវប្បធម៌",en:"People & culture",c:"#d81e3c"}};
 const ACC={news:{km:"ខ្មែរ-អាស៊ី",en:"Khmer-Asian News",h:"@khmerasian",i:"logo"},radar:{km:"រ៉ាដាប្រធានបទថ្មីៗ",en:"Talking-points radar",h:"@radar.khmerasian",i:"radar"}};
 const POSTS=[
@@ -585,9 +588,25 @@ function shareIn(){const s=new URLSearchParams(location.search);if(!s.has("share
  const m=all.match(/https?:\/\/\S+/);history.replaceState(null,"",location.pathname);openComposer("phos",m?m[0]:"",m?all.replace(m[0],"").trim():all)}
 async function initPosts(){await loadMe();await Promise.all([loadFeed(),loadMod()]);render();shareIn()}
 
-function feedHTML(ps){let items=ps.map(p=>({ts:Date.now()/1000-p.hrs*3600,h:postHTML(p)}));
+let RADAR=null;
+function radarHTML(r){const n=r.outlets;const tg=(r.topics||[]).filter(k=>TOP[k]).slice(0,2).map(k=>`<button class="tag" data-topic="${k}">#${esc(TOP[k][lang].replace(/\s+/g,""))}</button>`).join("");
+ const lead=r.refs[0]||{source:"",title:r.title,link:"#"};
+ return `<article class="post rdr"><svg class="av"><use href="#${ACC.radar.i}"/></svg><div>
+  <div class="meta"><b>${esc(ACC.radar[lang])}</b><span>${ACC.radar.h}</span><span>· ${esc(ago(Date.parse(r.latest||RADAR.updated)))}</span><span class="pill">${n} ${esc(t("outlets"))}</span></div>
+  <p class="txt"><b>${esc(r.title)}</b></p><div class="tags">${tg}</div>
+  <div class="quote">${esc(t("radarTxt").replace("{n}",n))}
+   <ul class="rrefs">${r.refs.map(x=>`<li><a href="${esc(x.link)}" rel="noopener nofollow" target="_blank"><b>${esc(x.source)}</b> — ${esc(x.title)} ↗</a></li>`).join("")}</ul>
+   ${r.official?`<div class="small muted">${esc(t("rOfficial"))}</div>`:""}<div class="small muted">${esc(t("rNoAI"))}</div></div></div></article>`}
+function radarItems(){if(!RADAR)return [];let rs=RADAR.stories.slice();if(topicF)rs=rs.filter(r=>(r.topics||[]).includes(topicF));
+ if(q){const s=q.toLowerCase();rs=rs.filter(r=>(r.title+" "+r.refs.map(x=>x.title+" "+x.source).join(" ")).toLowerCase().includes(s))}
+ if(view==="talk")rs.sort((a,b)=>(a.lang===lang?0:1)-(b.lang===lang?0:1)||b.outlets-a.outlets);
+ return rs.map(r=>({ts:Date.parse(r.latest||RADAR.updated)/1000,h:radarHTML(r)}))}
+function feedHTML(ps){if(RADAR&&["talk","home","feeds"].includes(view))ps=ps.filter(p=>p.acc!=="radar");
+ let items=ps.map(p=>({ts:Date.now()/1000-p.hrs*3600,h:postHTML(p)}));
+ if(RADAR&&["talk","home","feeds"].includes(view)){const ri=radarItems();if(view==="talk")return (ri.length?`<p class="wnote">${esc(t("rUpd"))} ${esc(ago(Date.parse(RADAR.updated)))} · ${esc(t("rNoAI"))}</p>`+ri.map(x=>x.h).join(""):`<p class="empty">${esc(q?t("noResult"):t("none"))}</p>`);items=items.concat(ri)}
  if(view==="home"||view==="feeds"){let up=UPOSTS.slice();if(topicF)up=up.filter(p=>p.topic===topicF);if(q){const s=q.toLowerCase();up=up.filter(p=>((p.text||"")+" "+((p.user||{}).name||"")).toLowerCase().includes(s))}
-  items=items.concat(up.map(p=>({ts:p.created,h:upHTML(p)})));if(feed==="latest"||up.length)items.sort((a,b)=>b.ts-a.ts)}
+  items=items.concat(up.map(p=>({ts:p.created,h:upHTML(p)})))}
+ if(view!=="talk"&&view!=="saved")items.sort((a,b)=>b.ts-a.ts);
  return items.length?items.map(x=>x.h).join(""):`<p class="empty">${esc(view==="saved"?t("savedNone"):q?t("noResult"):t("none"))}</p>`}
 function list(){let ps=POSTS.slice();
  if(view==="talk")ps=ps.filter(p=>p.acc==="radar").sort((a,b)=>b.n-a.n);
@@ -688,6 +707,7 @@ render();
 initDB();
 initPosts();
 if(LIVE&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+fetch("radar.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.stories)&&j.stories.length){RADAR=j;render()}}).catch(()=>{});
 fetch("watch.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.picks)){W=j;render()}}).catch(()=>{});
 }
 </script>

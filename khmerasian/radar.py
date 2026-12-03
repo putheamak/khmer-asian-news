@@ -62,38 +62,61 @@ def outlet_key(source: str, link: str, cfg: dict) -> str:
 
 
 # ---------- grouping ----------
-def _rare(items: list[dict]):
-    """Words that identify a story. Words found in many headlines ('Cambodia', 'economy') do not."""
-    from collections import Counter
-    df = Counter(w for it in items for w in tokens(it["title"]))
-    limit = max(3, int(len(items) * 0.03))
-    return lambda title: {w for w in tokens(title) if df[w] <= limit}
+class _Weights:
+    """How much each headline word says about WHICH story it is: rare words (names, numbers) weigh a lot,
+    words found in many of today's headlines ('Cambodia', 'inflation', 'November') weigh little."""
+
+    def __init__(self, items: list[dict]):
+        import math
+        from collections import Counter
+        self.df = Counter(w for it in items for w in tokens(it["title"]))
+        n = max(200, len(items))     # small test sets behave like a real run (~1,500 headlines)
+        self.idf = lambda w: math.log((n + 1) / (self.df[w] + 0.5))
+
+    def score(self, ta: frozenset, tb: frozenset) -> float:
+        shared = ta & tb
+        if not shared:
+            return 0.0
+        wa, wb = sum(map(self.idf, ta)), sum(map(self.idf, tb))
+        return sum(map(self.idf, shared)) / max(1e-9, min(wa, wb))
 
 
-def same_story(a: dict, b: dict, rare) -> bool:
+def title_countries(title: str, cfg: dict) -> set[str]:
+    return {name for name, spec in (cfg.get("countries") or {}).items() if hits(spec.get("en", []) + spec.get("km", []), title)}
+
+
+def same_story(a: dict, b: dict, w: "_Weights", cfg: dict | None = None) -> bool:
+    """Two headlines are one story when they share enough of their DISTINCTIVE words, and do not name
+    different countries (Laos inflation is not Indonesia inflation)."""
     if a["lang"] != b["lang"]:
         return False
-    ra, rb = rare(a["title"]), rare(b["title"])
-    shared = ra & rb
+    if cfg is not None:
+        ca, cb = title_countries(a["title"], cfg) - {"cambodia"}, title_countries(b["title"], cfg) - {"cambodia"}
+        if ca and cb and not (ca & cb):
+            return False
+    ta, tb = tokens(a["title"]), tokens(b["title"])
+    if min(len(ta), len(tb)) < 3:                  # 'International', 'Video': too short to know
+        return False
     need = 3 if a["lang"] == "km" else 2           # Khmer splits into more, shorter words
-    # the shared words must also be a real part of both headlines, so two stories that only share
-    # "Thai" and "market" (tourist arrivals vs. Thai brands leaving) are not grouped
-    if len(shared) >= need and len(shared) / max(1, min(len(ra), len(rb))) >= 0.4:
+    shared, score = len(ta & tb), w.score(ta, tb)
+    if (shared >= need and score >= 0.55) or (a["lang"] == "en" and shared >= 4 and score >= 0.4):
         return True
-    from rapidfuzz import fuzz
-    return fuzz.token_set_ratio(a["title"].lower(), b["title"].lower()) >= 85
+    from rapidfuzz import fuzz                     # near-identical wording of a full headline
+    return min(len(ta), len(tb)) >= 4 and fuzz.token_sort_ratio(a["title"].lower(), b["title"].lower()) >= 90
 
 
 def group(items: list[dict], cfg: dict) -> list[dict]:
-    rare = _rare(items)
+    weights = _Weights(items)
     groups: list[dict] = []
     newest = sorted(items, key=lambda x: x.get("published") or "", reverse=True)
     for it in sorted(newest, key=lambda x: x["origin"] == "tip"):      # news first (newest leads), tips last
-        g = next((g for g in groups if same_story(g["lead"], it, rare)), None)
+        # a headline joins a story if it matches ANY headline already in it (outlets word the same news differently)
+        g = next((g for g in groups if any(same_story(m, it, weights, cfg) for m in g["members"])), None)
         if g is None:
-            g = {"lead": it, "lang": it["lang"], "refs": [], "outlets": set(), "tips": 0, "media": [],
+            g = {"lead": it, "members": [], "lang": it["lang"], "refs": [], "outlets": set(), "tips": 0, "media": [],
                  "topics": [], "countries": [], "sensitive": False, "latest": None}
             groups.append(g)
+        g["members"].append(it)
         if it["origin"] == "tip":
             g["tips"] += 1
         else:
@@ -272,12 +295,42 @@ def save_md(data: dict, cfg: dict) -> None:
     (DATA / "radar.md").write_text("\n".join(rows) + "\n", encoding="utf-8")
 
 
+def publish(data: dict, cfg: dict) -> dict:
+    """docs/radar.json: the talking points shown on the website (ប្រធានបទថ្មីៗ). Only what the site needs.
+    ⚠️ sensitive stories (border, military, land…) stay off the site unless `radar: publish_sensitive: true`."""
+    rc = cfg.get("radar") or {}
+    out = []
+    for lang, lst in data["lists"].items():
+        for s in lst:
+            if s["sensitive"] and not rc.get("publish_sensitive", False):
+                continue
+            seen, refs = set(), []
+            for r in s["refs"]:                      # one headline per outlet, newest first as grouped
+                k = outlet_key(r["source"], r["link"], cfg)
+                if k in seen or r.get("origin") == "tip":
+                    continue
+                seen.add(k)
+                refs.append({"source": r["source"], "title": r["title"], "link": r["link"]})
+            out.append({"key": s["key"], "lang": lang, "title": s["title"], "outlets": s["outlets"],
+                        "topics": s["topics"], "countries": s["countries"], "official": s.get("official", False),
+                        "latest": s["latest"], "refs": refs[:6],
+                        "media": [m for m in s["media"] if "t.me/" in m["link"]][:1]})
+    site = {"updated": data["updated"], "stories": out}
+    write_json(DATA.parent / "docs" / "radar.json", site)
+    return site
+
+
 def run(cfg: dict, send: bool = True) -> dict:
     from .collect import collect
     from .telegram import send_message
     prev = read_json(RADAR, {})
-    data = rank(cfg, collect(cfg), prev)
+    items = collect(cfg)
+    # every headline of this run, so grouping quality can be checked and tuned on real data
+    write_json(DATA / "headlines.json", [{k: it.get(k) for k in ("title", "source", "link", "lang", "origin", "published")}
+                                         for it in items])
+    data = rank(cfg, items, prev)
     write_json(RADAR, data)
+    publish(data, cfg)
     save_md(data, cfg)
     text = message(data, cfg)
     log.info("\n%s", text)
