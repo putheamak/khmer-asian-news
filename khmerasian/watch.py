@@ -151,8 +151,9 @@ def playable_here(vid: str) -> bool:
         m = re.search(r'"playabilityStatus":\{"status":"(\w+)"', page)
         if m and m.group(1) != "OK":
             ok = False
-        if '"playableInEmbed":false' in page or '"isFamilySafe":false' in page:
+        if '"playableInEmbed":false' in page or '"isFamilySafe":false' in page or '"ytAgeRestricted"' in page:
             ok = False
+        log.info("Playable %s: status=%s ok=%s", vid, m.group(1) if m else "not found (YouTube gave no answer)", ok)
     except Exception as e:  # noqa: BLE001  (cannot check: keep it, the editor can hide it)
         log.warning("Playability check failed for %s: %s", vid, e)
     _PLAY[vid] = ok
@@ -180,7 +181,8 @@ def blocked_in(region: str, ids: list[str]) -> set[str]:
         for v in d.get("items") or []:
             rr = (v.get("contentDetails") or {}).get("regionRestriction") or {}
             if (rr.get("allowed") is not None and region not in rr["allowed"]) or region in (rr.get("blocked") or []) \
-                    or (v.get("status") or {}).get("embeddable") is False:
+                    or (v.get("status") or {}).get("embeddable") is False \
+                    or ((v.get("contentDetails") or {}).get("contentRating") or {}).get("ytRating") == "ytAgeRestricted":
                 out.add(v["id"])
     return out
 
