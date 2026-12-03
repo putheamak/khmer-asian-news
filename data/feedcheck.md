@@ -3,25 +3,25 @@
 | Source | Headlines |
 |---|---|
 | Google News – កម្ពុជា (Cambodia, Khmer) | 74 |
-| Google News – ខ្មែរ (Khmer) | 14 |
-| Google News – Cambodia economy | 26 |
+| Google News – ខ្មែរ (Khmer) | 19 |
+| Google News – Cambodia economy | 58 |
 | Google News – Cambodia investment | 28 |
-| Google News – Cambodia tourism | 28 |
+| Google News – Cambodia tourism | 60 |
 | Google News – Cambodian workers abroad | 2 |
-| Google News – Cambodia scams & payments | 16 |
+| Google News – Cambodia scams & payments | 13 |
 | Google News – Khmer Times business | 100 |
-| Google News – Phnom Penh Post business | 34 |
+| Google News – Phnom Penh Post business | 33 |
 | Google News – Kiripost / Cambodianess | 23 |
 | Google News – ASEAN economy | 53 |
-| Google News – SEA countries economy | 78 |
+| Google News – SEA countries economy | 76 |
 | Google News – Singapore business | 91 |
-| Google News – Southeast Asia investment | 52 |
+| Google News – Southeast Asia investment | 29 |
 | Google News – The Star (Malaysia) | 100 |
-| Google News – Jakarta Post | 42 |
-| Google News – Borneo Bulletin | 97 |
+| Google News – Jakarta Post | 43 |
+| Google News – Borneo Bulletin | 92 |
 | Google News – Southeast Asia travel | 22 |
-| Google News – Mekong & climate | 31 |
-| Google News – Migrant workers in ASEAN | 11 |
+| Google News – Mekong & climate | 19 |
+| Google News – Migrant workers in ASEAN | 13 |
 | Koh Santepheap | 1 |
 | Kampuchea Thmey | 8 |
 | DAP News | 10 |
@@ -42,7 +42,7 @@
 | Telegram – Thmey Thmey | 17 |
 | Telegram – Kampuchea Thmey | 20 |
 | Telegram – Sabay | off |
-| Telegram – Post Khmer | 8 |
+| Telegram – Post Khmer | 3 |
 | Telegram – AMS Plus | off |
 | Telegram – CNC | 16 |
 | Telegram – Khmer Times | 20 |
@@ -51,6 +51,7 @@
 | Telegram – Bayon TV | 11 |
 | Telegram – Phnom Penh Post | 20 |
 | Telegram – Vayo FM | 13 |
+| Telegram – Hang Meas HDTV | 20 |
 | YouTube – BTV News Cambodia | 15 |
 | YouTube – Hang Meas Flash News | 15 |
 | YouTube – Hang Meas HDTV | 1 |
