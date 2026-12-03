@@ -203,6 +203,7 @@ feeds:
   - {name: "Straits Times – Asia",  url: "https://www.straitstimes.com/news/asia/rss.xml", lang: en}
   - {name: "Straits Times – Business", url: "https://www.straitstimes.com/news/business/rss.xml", lang: en, topic: economy}
   - {name: "Antara",                url: "https://en.antaranews.com/rss/news.xml", lang: en}
+  - {name: "CNC website",           url: "https://cnc.com.kh/feed", lang: km}
   - {name: "Laotian Times",         url: "https://laotiantimes.com/feed/", lang: en}
   # Tested 3 Dec 2026, 0 headlines from their own feeds: Thai PBS World, The Star, Jakarta Post, Borneo Bulletin.
   # The Star, Jakarta Post, Borneo Bulletin are read through Google News instead. Thai PBS gave 0 there too: dropped.
@@ -241,6 +242,6 @@ youtube_channels:
   - {name: "TVK",                   handle: "tvkcambodia", outlet: "TVK", lang: km}
   - {name: "Bayon Television",      handle: "bayontelevisionofficial", outlet: "Bayon TV", lang: km}   # linked from BTV's own channel (3 Dec 2026)
   # Not added (sport, Bang Sport Daily only): BTV News Sport Live, @KunKhmeronBayonTV
-  # CNC and PNN: their official news channel links are still needed (Mak). Paste the @handle and remove `enabled: false`.
-  - {name: "CNC",                   handle: "", outlet: "CNC", lang: km, enabled: false}
+  # PNN: its official news channel link is still needed (Mak). Paste the @handle and remove `enabled: false`.
+  - {name: "CNC",                   handle: "cnctvcambodia", outlet: "CNC", lang: km}   # official, links cnc.com.kh (3 Dec 2026)
   - {name: "PNN",                   handle: "", outlet: "PNN", lang: km, enabled: false}
