@@ -3,6 +3,7 @@
 1. Google News searches (Khmer and English), built from the `google_news` list in config.yaml
 2. Direct RSS feeds of outlets (`feeds`)
 3. Public Telegram channels of outlets (`telegram_channels`), read from the channel's public web preview
+   + YouTube channels of Khmer TV (`youtube_channels`), read from YouTube's public video feed
 4. Facebook tips (tips.yaml): Facebook posts the editor saw going viral, pasted in by hand
 
 Facebook itself is not read automatically: Meta does not allow it without an approved app, and scraping it
@@ -157,6 +158,54 @@ def telegram_diag(channel: dict) -> str:
     return f"{len(blocks)} posts, {texts} with text, newest {times[-1] if times else 'unknown'}"
 
 
+# ---------- YouTube channels ----------
+YT_ID = re.compile(r'(?:youtube\.com/channel/|"externalId":"|"channelId":")(UC[\w-]{22})')
+
+
+def youtube_channel_id(channel: dict) -> str | None:
+    """The channel's UC… id: from config, or looked up once from its @handle page."""
+    if channel.get("channel_id"):
+        return channel["channel_id"]
+    handle = (channel.get("handle") or "").strip().lstrip("@").split("/")[-1]
+    if not handle:
+        return None
+    try:
+        req = urllib.request.Request(f"https://www.youtube.com/@{urllib.parse.quote(handle)}",
+                                     headers={"User-Agent": UA, "Accept-Language": "en"})
+        page = urllib.request.urlopen(req, timeout=25).read().decode("utf-8", "replace")
+    except Exception as e:  # noqa: BLE001
+        log.warning("YouTube handle failed %s: %s", handle, e)
+        return None
+    m = YT_ID.search(page)
+    return m.group(1) if m else None
+
+
+def parse_youtube(channel: dict, raw: bytes | str, max_age_hours: int = 48) -> list[dict]:
+    """A channel's public video feed. Each video is a headline and a 🎬 video to embed (with credit)."""
+    feed = {"name": f"YouTube – {channel['name']}", "url": "", "lang": channel.get("lang", "km"),
+            "topic": channel.get("topic")}
+    items = parse_feed(feed, max_age_hours, raw=raw)
+    for it in items:
+        it.update(source=channel.get("outlet") or channel["name"], origin="youtube", media="video", summary="")
+    return items
+
+
+def fetch_youtube(channel: dict, max_age_hours: int = 48) -> list[dict]:
+    cid = youtube_channel_id(channel)
+    if not cid:
+        log.warning("YouTube channel not found: %s", channel["name"])
+        return []
+    try:
+        req = urllib.request.Request(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}", headers={"User-Agent": UA})
+        raw = urllib.request.urlopen(req, timeout=25).read()
+    except Exception as e:  # noqa: BLE001
+        log.warning("YouTube feed failed %s: %s", channel["name"], e)
+        return []
+    items = parse_youtube(channel, raw, max_age_hours)
+    log.info("%-44s %3d items", f"YouTube – {channel['name']}"[:44], len(items))
+    return items
+
+
 # ---------- Facebook tip line ----------
 def load_tips(max_age_days: int = 3) -> list[dict]:
     """Facebook posts the editor added to tips.yaml (by hand or with the 'Add a Facebook tip' workflow)."""
@@ -197,6 +246,9 @@ def collect(cfg: dict) -> list[dict]:
     for c in cfg.get("telegram_channels") or []:
         if c.get("enabled", True):
             items += fetch_telegram(c, max_age)
+    for y in cfg.get("youtube_channels") or []:
+        if y.get("enabled", True):
+            items += fetch_youtube(y, max_age)
     items += load_tips((cfg.get("radar") or {}).get("tip_max_age_days", 3))
     seen, out = set(), []
     for it in items:                       # the same article found by two searches counts once
@@ -223,6 +275,14 @@ def feedcheck(cfg: dict, probe: bool = False) -> str:
             continue
         n = len(fetch_telegram(c, 72))
         rows.append(f"| Telegram – {c['name']} | {n}{'' if n else ' (' + telegram_diag(c) + ')'} |")
+    for y in cfg.get("youtube_channels") or []:
+        if y.get("enabled", True) is False:
+            rows.append(f"| YouTube – {y['name']} | off |")
+            continue
+        cid = youtube_channel_id(y)
+        n = len(fetch_youtube(dict(y, channel_id=cid), 72)) if cid else 0
+        why = "" if n else (" (channel not found: check the handle)" if not cid else f" (no videos in 3 days; id {cid})")
+        rows.append(f"| YouTube – {y['name']} | {n}{why} |")
     if probe:                       # which way of searching Google News in Khmer gives results
         rows += ["", "## Khmer search formats", "", "| Query | Edition | when | Headlines |", "|---|---|---|---|"]
         for q in ["កម្ពុជា", "ភ្នំពេញ", "អាស៊ាន", "ថៃ", "វៀតណាម", "ខ្មែរ", "សៀមរាប", "ក្រសួង", "ចិន", "អាមេរិក",

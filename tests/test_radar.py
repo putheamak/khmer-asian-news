@@ -2,7 +2,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from khmerasian.collect import parse_feed, parse_telegram
+from khmerasian.collect import YT_ID, parse_feed, parse_telegram, parse_youtube
 from khmerasian.common import load_config
 from khmerasian.radar import outlet_key, rank, skip_reason, tag
 from khmerasian.text import hits, tokens
@@ -153,3 +153,31 @@ def test_different_stories_sharing_two_words_stay_apart():
     data = rank(CFG, [a, b, c])
     lst = data["lists"]["en"]
     assert lst and all("t.me/BTVNEWSGlobal/9770" not in r["link"] for s in lst for r in s["refs"])
+
+
+def test_youtube_video_becomes_headline_and_embed():
+    xml = """<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015">
+    <entry><yt:videoId>abc123</yt:videoId><title>ក្រសួងពាណិជ្ជកម្ម៖ ការនាំចេញអង្ករកើនឡើង</title>
+    <link rel="alternate" href="https://www.youtube.com/watch?v=abc123"/><published>%s</published></entry></feed>""" % NOW.isoformat()
+    out = parse_youtube({"name": "BTV News Cambodia", "outlet": "BTV", "lang": "km"}, xml)
+    assert out and out[0]["link"] == "https://www.youtube.com/watch?v=abc123"
+    assert out[0]["media"] == "video" and out[0]["source"] == "BTV" and out[0]["lang"] == "km"
+
+
+def test_youtube_id_found_on_channel_page():
+    page = '<link rel="canonical" href="https://www.youtube.com/channel/UC4YFwRKcGfO88n3MkNd1rfQ">'
+    assert YT_ID.search(page).group(1) == "UC4YFwRKcGfO88n3MkNd1rfQ"
+
+
+def test_youtube_is_a_platform_not_one_outlet():
+    a = outlet_key("Hang Meas", "https://www.youtube.com/watch?v=1", CFG)
+    b = outlet_key("TVK", "https://www.youtube.com/watch?v=2", CFG)
+    assert a != b
+
+
+def test_btv_and_bayon_tv_are_one_owner():
+    assert outlet_key("BTV", "https://t.me/btvnewscambodia/1", CFG) == outlet_key("Bayon TV", "https://t.me/bayontv/1", CFG)
+
+
+def test_regional_outlet_sections_count_once():
+    assert outlet_key("Bangkok Post – Business", "", CFG) == outlet_key("Bangkok Post", "https://www.bangkokpost.com/x", CFG)

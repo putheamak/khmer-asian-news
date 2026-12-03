@@ -131,10 +131,23 @@ owners:
   koh-santepheap: ["koh santepheap", "kohsantepheap"]
   thmey-thmey: ["thmey thmey", "thmeythmey"]
   sabay: ["sabay"]
-  btv: ["btv"]
-  bayon-tv: ["bayon tv", "bayontv"]
-  cnc: ["cnc"]
+  bayon-group: ["btv", "bayon tv", "bayontv", "bayon television"]   # BTV News is Bayon TV's news channel: one owner
+  cbs-group: ["cnc", "ctn"]              # Cambodian Broadcasting Service runs both
+  hang-meas: ["hang meas", "hangmeas", "hmhdtv"]
+  tvk: ["tvk", "national television of cambodia"]
+  pnn: ["pnn"]
   cna: ["cna", "channel newsasia", "channelnewsasia"]
+  vnexpress: ["vnexpress"]
+  bangkok-post: ["bangkok post", "bangkokpost"]
+  thai-pbs: ["thai pbs", "thaipbs"]
+  rappler: ["rappler"]
+  inquirer: ["inquirer"]
+  the-star: ["the star", "thestar"]
+  straits-times: ["straits times", "straitstimes"]
+  jakarta-post: ["jakarta post", "thejakartapost"]
+  antara: ["antara"]
+  borneo-bulletin: ["borneo bulletin", "borneobulletin"]
+  laotian-times: ["laotian times", "laotiantimes"]
   nikkei: ["nikkei"]
   reuters: ["reuters"]
   # example of a shared-owner group (fill in what you know):
@@ -174,6 +187,24 @@ feeds:
   - {name: "Kampuchea Thmey",       url: "https://www.kampucheathmey.com/feed", lang: km}
   - {name: "DAP News",              url: "https://www.dap-news.com/feed", lang: km}
   - {name: "CNA Asia",              url: "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511", lang: en}
+  # --- English outlets of the region (added 3 Dec 2026). The skip list still drops their sport, crime etc. ---
+  - {name: "CNA Business",          url: "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6936", lang: en, topic: economy}
+  - {name: "VnExpress – Business",  url: "https://e.vnexpress.net/rss/business.rss", lang: en, topic: economy}
+  - {name: "VnExpress – News",      url: "https://e.vnexpress.net/rss/news.rss", lang: en}
+  - {name: "Bangkok Post – Business", url: "https://www.bangkokpost.com/rss/data/business.xml", lang: en, topic: economy}
+  - {name: "Bangkok Post – Thailand", url: "https://www.bangkokpost.com/rss/data/thailand.xml", lang: en}
+  - {name: "Thai PBS World",        url: "https://world.thaipbs.or.th/rss", lang: en}
+  - {name: "Rappler – Business",    url: "https://www.rappler.com/business/feed/", lang: en, topic: economy}
+  - {name: "Inquirer – Business",   url: "https://business.inquirer.net/feed", lang: en, topic: economy}
+  - {name: "Inquirer – Global Nation", url: "https://globalnation.inquirer.net/feed", lang: en}
+  - {name: "The Star – Business",   url: "https://www.thestar.com.my/rss/Business/Business-News", lang: en, topic: economy}
+  - {name: "The Star – ASEAN+",     url: "https://www.thestar.com.my/rss/AseanPlus/Aseanplus-News", lang: en}
+  - {name: "Straits Times – Asia",  url: "https://www.straitstimes.com/news/asia/rss.xml", lang: en}
+  - {name: "Straits Times – Business", url: "https://www.straitstimes.com/news/business/rss.xml", lang: en, topic: economy}
+  - {name: "Jakarta Post",          url: "https://www.thejakartapost.com/feed", lang: en}
+  - {name: "Antara",                url: "https://en.antaranews.com/rss/news.xml", lang: en}
+  - {name: "Borneo Bulletin",       url: "https://borneobulletin.com.bn/feed/", lang: en}
+  - {name: "Laotian Times",         url: "https://laotiantimes.com/feed/", lang: en}
   # Tested 2 Dec 2026 and gave no headlines (no feed at that address): Rasmei, Kampuchea Meas, Thmey Thmey,
   # Fresh News, Post Khmer, Sabay, AKP, Khmer Times (malformed), Kiripost, Cambodianess. Use their Telegram channels.
   # - {name: "Example outlet", url: "https://example.com/rss", lang: km, topic: economy}
@@ -196,3 +227,16 @@ telegram_channels:
   - {name: "Phnom Penh Post", handle: "thephnompenhpost", outlet: "Phnom Penh Post", lang: en}
   - {name: "Vayo FM", handle: "vayofm", outlet: "Vayo FM", lang: km}
   # - {name: "Outlet name", handle: "handle-from-t.me", outlet: "Outlet name", lang: km}
+
+# 4) YouTube channels of Khmer TV. Each new video is a headline and a 🎬 video to embed (with credit).
+#    `handle` is the part after youtube.com/@ ; or give `channel_id` (starts with UC) if you know it.
+#    `outlet` must match a name in `owners`. Check sources shows "channel not found" if a handle is wrong.
+#    To add one: open the channel in the YouTube app › Share › Copy link, and paste the @handle here.
+youtube_channels:
+  - {name: "BTV News Cambodia",     handle: "btvnewstv", outlet: "BTV", lang: km}
+  - {name: "Hang Meas Flash News",  channel_id: "UC4YFwRKcGfO88n3MkNd1rfQ", outlet: "Hang Meas", lang: km}
+  - {name: "Hang Meas HDTV",        channel_id: "UCm1syRy-B1uAkeecQS_2I3w", outlet: "Hang Meas", lang: km}
+  - {name: "TVK",                   handle: "tvkcambodia", outlet: "TVK", lang: km}
+  # CNC and PNN: their official news channel links are still needed (Mak). Paste the @handle and remove `enabled: false`.
+  - {name: "CNC",                   handle: "", outlet: "CNC", lang: km, enabled: false}
+  - {name: "PNN",                   handle: "", outlet: "PNN", lang: km, enabled: false}

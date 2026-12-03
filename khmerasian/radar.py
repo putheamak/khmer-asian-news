@@ -49,7 +49,9 @@ def outlet_key(source: str, link: str, cfg: dict) -> str:
     host = ""
     if "//" in (link or ""):
         host = link.split("/")[2].lower()
-        host = "" if ("news.google." in host or host == "t.me") else host.removeprefix("www.")
+        host = host.removeprefix("www.").removeprefix("m.")
+        if "news.google." in host or host in ("t.me", "youtube.com", "youtu.be"):   # platforms, not outlets
+            host = ""
     name = (source or "").lower().strip()
     for owner, names in (cfg.get("owners") or {}).items():
         if any(n.lower() in name or (host and n.lower() in host) for n in names):
