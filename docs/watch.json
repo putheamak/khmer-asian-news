@@ -1,42 +1,8 @@
 {
  "date": "2026-12-03",
  "opens": "19:00",
- "updated": "2026-12-03T05:56+00:00",
+ "updated": "2026-12-03T13:28+00:00",
  "picks": [
-  {
-   "id": "ip5CVsiUYJw",
-   "title": "The Melody of Love",
-   "link": "https://www.youtube.com/watch?v=ip5CVsiUYJw",
-   "channel": "WeTV English",
-   "country": "cn",
-   "kind": "series",
-   "khmer_made": false,
-   "published": "2026-12-02T16:09:54+00:00",
-   "total": null,
-   "complete": false,
-   "episodes": [
-    {
-     "n": 1,
-     "id": "ip5CVsiUYJw",
-     "title": "[ENG SUB] The Melody of Love EP01｜Li Yi Tong & Chen Xin Hai｜Watch Full Episode on WeTV!"
-    },
-    {
-     "n": 2,
-     "id": "bTFzZRfhgbY",
-     "title": "[ENG SUB] The Melody of Love EP02｜Li Yi Tong & Chen Xin Hai｜Watch Full Episode on WeTV!"
-    },
-    {
-     "n": 3,
-     "id": "vLhN2FTQxHM",
-     "title": "[ENG SUB] The Melody of Love EP03｜Li Yi Tong & Chen Xin Hai｜Watch Full Episode on WeTV!"
-    },
-    {
-     "n": 4,
-     "id": "68AOq3sHc4I",
-     "title": "[ENG SUB] The Melody of Love EP04｜Li Yi Tong & Chen Xin Hai｜Watch Full Episode on WeTV!"
-    }
-   ]
-  },
   {
    "id": "6rAzlP1a2wA",
    "title": "បងស្រីធំប្រឡូកពិភពគុន (Apple Colada)",
@@ -45,7 +11,7 @@
    "country": "hk",
    "kind": "series",
    "khmer_made": false,
-   "published": "2026-12-02T11:40:07+00:00",
+   "published": "2026-12-03T11:40:10+00:00",
    "total": 30,
    "complete": false,
    "episodes": [
@@ -78,18 +44,28 @@
      "n": 6,
      "id": "7GfdRLlt4G0",
      "title": "[ENG SUB] បងស្រីធំប្រឡូកពិភពគុន (Apple Colada) 06/30 | រឿងភាគហុងកុងនិយាយភាសាខ្មែរ #TVBCambodiaDrama"
+    },
+    {
+     "n": 7,
+     "id": "HyaT3dvhAPk",
+     "title": "[ENG SUB] បងស្រីធំប្រឡូកពិភពគុន (Apple Colada) 07/30 | រឿងភាគហុងកុងនិយាយភាសាខ្មែរ #TVBCambodiaDrama"
+    },
+    {
+     "n": 8,
+     "id": "AqBbFaIG468",
+     "title": "[ENG SUB] បងស្រីធំប្រឡូកពិភពគុន (Apple Colada) 08/30 | រឿងភាគហុងកុងនិយាយភាសាខ្មែរ #TVBCambodiaDrama"
     }
    ]
   },
   {
-   "id": "kNgIDzfoSKs",
-   "title": "A Merry Single Christmas | Full Movie",
-   "link": "https://www.youtube.com/watch?v=kNgIDzfoSKs",
-   "channel": "FilmRise Movies",
-   "country": "us",
+   "id": "ERY8FmeK8mI",
+   "title": "KOFA코멘터리극장: 벙어리 삼룡(1964) / KOFA Cinema with Commentary: Deaf Samryongi (1964)",
+   "link": "https://www.youtube.com/watch?v=ERY8FmeK8mI",
+   "channel": "Korean Classic Film (Korean Film Archive)",
+   "country": "kr",
    "kind": "film",
    "khmer_made": false,
-   "published": "2026-12-02T22:02:10+00:00",
+   "published": "2026-12-03T12:00:09+00:00",
    "total": null,
    "complete": null,
    "episodes": null
@@ -136,6 +112,7 @@
  ],
  "previous": null,
  "shown": [
-  "kNgIDzfoSKs"
+  "kNgIDzfoSKs",
+  "ERY8FmeK8mI"
  ]
 }
