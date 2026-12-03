@@ -35,8 +35,15 @@ def _age(c: dict) -> float:
 def series(title: str) -> str:
     """'Apple Colada 06/30 | …' and 'Apple Colada 05/30 | …' are one series."""
     head = re.split(r"[|｜]", title)[0]
-    head = re.sub(r"\[[^\]]*\]|ភាគទី|ភាគបញ្ចប់|\bEP\b|\bEpisode\b|\bEnd\b|[\d/#.:\-–]+", " ", head, flags=re.I)
-    return re.sub(r"\s+", " ", head).strip().lower()
+    head = re.sub(r"\[[^\]]*\]|\bEP\.?\s*\d+|\bEpisode\s*\d+|ភាគទី\s*[\d០-៩]+|\d{1,3}\s*/\s*\d{1,3}|ភាគបញ្ចប់|\bEnd\b", " ", head, flags=re.I)
+    return re.sub(r"\s+", " ", head).strip(" -–:").lower()
+
+
+def show_name(title: str) -> str:
+    """Series name for the site: no [ENG SUB], no episode number, nothing after '|'."""
+    head = re.split(r"[|｜]", title)[0]
+    head = re.sub(r"\[[^\]]*\]|\bEP\.?\s*\d+|\bEpisode\s*\d+|ភាគទី\s*[\d០-៩]+|\d{1,3}\s*/\s*\d{1,3}", " ", head, flags=re.I)
+    return re.sub(r"\s+", " ", head).strip(" -–:")
 
 
 def choose(cands: list[dict], n: int, skip_words: list[str], hide: list[str] | None = None) -> list[dict]:
@@ -147,7 +154,7 @@ def track_series(cfg: dict, items: list[dict]) -> dict:
         if ep[1]:
             s["total"] = ep[1]
         if ep[0] == 1 or not s["title"]:
-            s["title"] = re.split(r"[|｜]", it["title"])[0].strip()
+            s["title"] = show_name(it["title"])
         s["seen"] = now.isoformat(timespec="minutes")
         if it.get("published") and it["published"] > (s.get("latest") or ""):
             s["latest"] = it["published"]

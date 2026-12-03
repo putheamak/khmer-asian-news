@@ -245,3 +245,10 @@ def test_series_needs_episode_one_and_no_gap():
     from khmerasian.watch import in_order
     assert in_order({"1": 0, "2": 0, "3": 0, "5": 0}) == [1, 2, 3]
     assert in_order({"2": 0, "3": 0, "4": 0}) == []
+
+
+def test_previews_are_not_episodes():
+    from khmerasian.watch import track_series
+    import khmerasian.watch as w
+    assert w.series("[ENG SUB] The Melody of Love EP01｜x") == w.series("The Melody of Love｜Preview EP06 | x")
+    assert hits(["preview"], "The Melody of Love｜Preview EP06 | x")
