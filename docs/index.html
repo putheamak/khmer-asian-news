@@ -177,7 +177,7 @@ const T={
  km:{home:"ទំព័រដើម",talk:"ប្រធានបទក្តៅ",feeds:"ព័ត៌មានតាមប្រធានបទ",saved:"បានរក្សាទុក",discuss:"ពិភាក្សាលើតេឡេក្រាម",search:"ស្វែងរក",trending:"កំពុងពេញនិយម",feedsH:"ព័ត៌មានតាមប្រធានបទ",
   preview:"កំណែសាកល្បង",foryou:"សម្រាប់អ្នក",latest:"ថ្មីបំផុត",reply:"ពិភាក្សា",repost:"ចែករំលែកឡើងវិញ",like:"ចូលចិត្ត",save:"រក្សាទុក",copy:"ចម្លងតំណ",copied:"បានចម្លងតំណ",
   means:"តើមានន័យយ៉ាងណាសម្រាប់យើង?",sources:"ប្រភព",outlets:"ប្រភពឯករាជ្យ",radarTxt:"ប្រភពឯករាជ្យ {n} កំពុងរាយការណ៍រឿងនេះ។ មិនទាន់សរសេរជាអត្ថបទទេ។",
-  embedT:"ប៉ុស្តិ៍តេឡេក្រាម ដោយ CNC",embedP:"រូបភាពដើមបង្ហាញនៅទីនេះ លើគេហទំព័រពិត",readThread:"អានអត្ថបទពេញ",
+  embedT:"ប៉ុស្តិ៍តេឡេក្រាម ដោយ",embedP:"រូបភាពដើមបង្ហាញនៅទីនេះ លើគេហទំព័រពិត",readThread:"អានអត្ថបទពេញ",
   tgH:"ចូលរួមពិភាក្សារឿងនេះ",tgP:"ការពិភាក្សាធ្វើឡើងក្នុងក្រុមតេឡេក្រាមរបស់យើង ដែលមានអ្នកសម្របសម្រួល។",tgB:"បើកក្រុមតេឡេក្រាម",tgS:"ក្រុមមិនទាន់បង្កើតទេ (កំណែសាកល្បង)",
   likes:"ចូលចិត្ត",reposts:"ចែករំលែក",saves:"រក្សាទុក",none:"មិនទាន់មានអ្វីនៅទីនេះទេ",savedNone:"អត្ថបទដែលអ្នករក្សាទុក នឹងបង្ហាញនៅទីនេះ",noResult:"រកមិនឃើញ",
   mod:"ការត្រួតពិនិត្យ",cH:"មតិយោបល់",cRules:"សូមគោរពគ្នា · មិននិយាយនយោបាយបក្សពួក · មិនផ្សាយពាណិជ្ជកម្ម។ មតិដែលមានតំណភ្ជាប់ លេខទូរស័ព្ទ ឬពាក្យនយោបាយ ត្រូវរង់ចាំការពិនិត្យ។",cPh:"សរសេរមតិរបស់អ្នក...",cPost:"បញ្ចេញមតិ",cReplyTo:"ឆ្លើយតបទៅ",cReply:"ឆ្លើយតប",cReport:"រាយការណ៍",cReported:"បានរាយការណ៍ សូមអរគុណ",cDelete:"លុប",cApprove:"អនុម័ត",cRemove:"ដកចេញ",cHeld:"រង់ចាំការពិនិត្យ",cHeldMe:"មតិរបស់អ្នកកំពុងរង់ចាំការពិនិត្យ",
@@ -187,7 +187,7 @@ const T={
  en:{home:"Home",talk:"Talking points",feeds:"Topic feeds",saved:"Saved",discuss:"Discuss on Telegram",search:"Search",trending:"Trending",feedsH:"Topic feeds",
   preview:"Preview",foryou:"For you",latest:"Latest",reply:"Discuss",repost:"Repost",like:"Like",save:"Save",copy:"Copy link",copied:"Link copied",
   means:"What it means for us",sources:"Sources",outlets:"independent outlets",radarTxt:"{n} independent outlets are reporting this. Not written up yet.",
-  embedT:"Telegram post by CNC",embedP:"The original photo shows here on the live site",readThread:"Read the full story",
+  embedT:"Telegram post by",embedP:"The original photo shows here on the live site",readThread:"Read the full story",
   tgH:"Join the discussion",tgP:"Discussion happens in our moderated Telegram group.",tgB:"Open Telegram group",tgS:"Group not created yet (preview)",
   likes:"likes",reposts:"reposts",saves:"saves",none:"Nothing here yet",savedNone:"Stories you save will show here",noResult:"No results",
   mod:"Moderation",cH:"Discussion",cRules:"Be respectful · no party politics · no ads. Comments with links, phone numbers or political words wait for review.",cPh:"Write your comment...",cPost:"Post",cReplyTo:"Replying to",cReply:"Reply",cReport:"Report",cReported:"Reported, thank you",cDelete:"Delete",cApprove:"Approve",cRemove:"Remove",cHeld:"Waiting for review",cHeldMe:"Your comment is waiting for review",
@@ -197,7 +197,45 @@ const T={
 const TOP={economy:{km:"សេដ្ឋកិច្ច",en:"Economy",c:"#0a2f9e"},invest:{km:"វិនិយោគ និងពាណិជ្ជកម្ម",en:"Invest & trade",c:"#13a36b"},travel:{km:"ទេសចរណ៍",en:"Travel SEA",c:"#0b8fb0"},useful:{km:"ការងារ និងព័ត៌មានមានប្រយោជន៍",en:"Working abroad & useful",c:"#b4560b"},people:{km:"មនុស្ស និងវប្បធម៌",en:"People & culture",c:"#d81e3c"}};
 const ACC={news:{km:"ខ្មែរ-អាស៊ី",en:"Khmer-Asian News",h:"@khmerasian",i:"logo"},radar:{km:"រ៉ាដាប្រធានបទក្តៅ",en:"Talking-points radar",h:"@radar.khmerasian",i:"radar"}};
 const POSTS=[
- {id:"wedding",acc:"news",topic:"people",hrs:3,n:6,c:{like:212,rp:58,bm:31},
+ {id:"tourism",acc:"news",topic:"travel",hrs:1,n:6,c:{like:18,rp:6,bm:9},
+  km:{s:"📊 ភ្ញៀវទេសចរបរទេសជាង ៥២% ដែលមកកម្ពុជាក្នុងរយៈពេល ១០ ខែ មកពីវៀតណាម និងចិន ខណៈភ្ញៀវថៃស្ទើរតែបាត់។ តើអ្នកប្រកបរបរទេសចរណ៍គួរដឹងអ្វីខ្លះ?",
+   h:"វៀតណាម និងចិន នាំភ្ញៀវទេសចរជាងពាក់កណ្តាលមកកម្ពុជា ខណៈភ្ញៀវថៃធ្លាក់ចុះខ្លាំង៖ តើមានន័យយ៉ាងណាសម្រាប់អ្នកប្រកបរបរទេសចរណ៍?",
+   body:["យោងតាមរបាយការណ៍ក្រសួងទេសចរណ៍ ដែលចេញផ្សាយនៅថ្ងៃទី៣០ ខែវិច្ឆិកា កម្ពុជាបានទទួលភ្ញៀវទេសចរអន្តរជាតិចំនួន ២ ៧២៦ ៤៣៩ នាក់ ក្នុងរយៈពេល ១០ ខែដំបូងនៃឆ្នាំ២០២៦ ធ្លាក់ចុះ ៤២,៦% បើធៀបនឹង ៤ ៧៥០ ០៧៥ នាក់ ក្នុងរយៈពេលដូចគ្នាឆ្នាំមុន។",
+    "វៀតណាម និងចិន រួមគ្នាមាន ៥២,៨% នៃភ្ញៀវទាំងអស់ក្នុងរយៈពេល ១០ ខែ។ វៀតណាមនៅលំដាប់ទី១ ជាមួយភ្ញៀវ ៧៣១ ៨៦២ នាក់ (ធ្លាក់ចុះ ២៧,៧%) បន្ទាប់មកចិន ៧០៨ ៩៥៤ នាក់ (ធ្លាក់ចុះ ២៩%) និងសហរដ្ឋអាមេរិក ១៥៦ ៤៦៣ នាក់ (ធ្លាក់ចុះតែ ៣,៨%)។ ក្នុងខែតុលា ភ្ញៀវថៃមានត្រឹមតែ ៣ ៤៧៧ នាក់ ឬ ១,៣% ហើយភ្ញៀវថៃក្នុងរយៈពេល ១០ ខែ ធ្លាក់ចុះ ៩៤,៤% ក្នុងបរិបទជម្លោះព្រំដែន។",
+    "លោក ធឿន ស៊ីណាន ប្រធានសមាគមទេសចរណ៍អាស៊ីប៉ាស៊ីហ្វិក (PATA) សាខាកម្ពុជា បានឱ្យដឹងថា ការធ្លាក់ចុះនេះ បណ្តាលមកពីព័ត៌មានអវិជ្ជមានអំពីបណ្តាញបោកប្រាស់តាមអនឡាញ ភាពតានតឹងតាមព្រំដែនកម្ពុជា-ថៃ និងជម្លោះនៅមជ្ឈិមបូព៌ា ដែលធ្វើឱ្យតម្លៃប្រេងឡើងថ្លៃ។"],
+   means:["ពឹងផ្អែកលើទីផ្សារពីរ៖ ភ្ញៀវជាងពាក់កណ្តាលមកពីប្រទេសតែពីរ។ សណ្ឋាគារ ភោជនីយដ្ឋាន និងមគ្គុទ្ទេសក៍ ដែលអាចបម្រើភ្ញៀវជាភាសាវៀតណាម និងចិន អាចមានឱកាសច្រើនជាង។",
+    "ភ្ញៀវពីចម្ងាយនៅតែមក៖ ភ្ញៀវអាមេរិកធ្លាក់ចុះតែ ៣,៨% ប៉ុណ្ណោះ ដែលបង្ហាញថា អ្នកទេសចរមកតាមយន្តហោះពីចម្ងាយ នៅតែចាប់អារម្មណ៍មកកម្ពុជា។",
+    "នៅឆ្ងាយពីកម្រិតឆ្នាំមុន៖ ឆ្នាំ២០២៥ កម្ពុជាទទួលភ្ញៀវ ៥,៥៧ លាននាក់ និងចំណូលប្រមាណ ៣,៨៧ ពាន់លានដុល្លារ។ ឆ្នាំនេះ កម្ពុជាបាត់បង់ភ្ញៀវជាង ២ លាននាក់ រួចទៅហើយ។"]},
+  en:{s:"📊 More than 52% of Cambodia's foreign visitors in the first 10 months came from Vietnam and China, while Thai visitors almost disappeared. What should tourism workers know?",
+   h:"Vietnam and China now bring more than half of Cambodia's visitors as Thai arrivals collapse: what it means for tourism workers",
+   body:["Cambodia received 2,726,439 international visitors in the first 10 months of 2026, down 42.6% from 4,750,075 a year earlier, according to the Ministry of Tourism's report released on 30 November.",
+    "Vietnam and China together made up 52.8% of all arrivals over the ten months. Vietnam was the top market with 731,862 visitors (down 27.7%), followed by China with 708,954 (down 29%) and the United States with 156,463 (down only 3.8%). In October, Thailand sent just 3,477 visitors, or 1.3% of the month, and Thai arrivals over ten months fell 94.4% amid the border dispute.",
+    "Thourn Sinan, chairman of the Pacific Asia Travel Association's Cambodia chapter, said the slump was driven by negative publicity about online scam networks, friction on the Cambodia-Thailand border, and Middle East conflicts that pushed up fuel prices."],
+   means:["Two markets carry the sector: more than half of visitors now come from two countries. Hotels, restaurants and guides who can serve guests in Vietnamese and Chinese may have an edge.",
+    "Long-haul visitors are holding up: US arrivals fell only 3.8%, a sign that travellers flying in from far away are still interested in Cambodia.",
+    "Still far below last year: in 2025 Cambodia received 5.57 million visitors and about $3.87 billion in revenue. This year it has already lost more than 2 million arrivals."]},
+  src:[["The Star","https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/02/vietnam-china-account-for-over-half-of-tourist-arrivals-in-cambodia-as-thai-market-collapses"],["Xinhua","https://english.news.cn/20261130/c6e32368379947e78af4d1d7d2fbdb29/c.html"],["Asia Daily","https://asiadaily.org/news/22035/"],["Travel And Tour World","https://www.travelandtourworld.com/news/article/china-surpasses-others-in-top-3-market-losses-as-cambodia-tourism-arrivals-plunge-42-6/"]],
+  media:[["📷 BTV","https://t.me/BTVNEWSGlobal/9770"]]},
+ {id:"aon",acc:"news",topic:"invest",hrs:2,n:7,c:{like:9,rp:4,bm:6},
+  km:{s:"🏗️ ក្រុមហ៊ុន Aon ដាក់ចេញការធានារ៉ាប់រងរហូតដល់ ១ ពាន់លានដុល្លារ សម្រាប់គម្រោងមជ្ឈមណ្ឌលទិន្នន័យនៅអាស៊ី។ ពន្យល់ងាយៗ៖ វាជាអ្វី ហើយពាក់ព័ន្ធអ្វីជាមួយកម្ពុជា?",
+   h:"Aon ដាក់ចេញការធានារ៉ាប់រងរហូតដល់ ១ ពាន់លានដុល្លារ សម្រាប់មជ្ឈមណ្ឌលទិន្នន័យនៅអាស៊ី៖ តើវាគ្របដណ្តប់អ្វីខ្លះ?",
+   body:["ក្រុមហ៊ុនប្រឹក្សា និងជើងសារធានារ៉ាប់រង Aon បានដាក់ចេញនៅប្រទេសសិង្ហបុរី កាលពីថ្ងៃទី១ ខែធ្នូ ឆ្នាំ២០២៦ នូវកញ្ចប់ធានារ៉ាប់រងសម្រាប់គម្រោងសាងសង់មជ្ឈមណ្ឌលទិន្នន័យ (data centre) នៅទូទាំងអាស៊ី ដោយមានទំហំធានារ៉ាប់រងដែលបានព្រមព្រៀងជាមុន រហូតដល់ ១ ពាន់លានដុល្លារ។",
+    "កញ្ចប់នេះគ្របដណ្តប់ហានិភ័យក្នុងពេលសាងសង់ ការពន្យារពេលចាប់ផ្តើមដំណើរការ ការខូចខាតទ្រព្យសម្បត្តិ និងការរំខានអាជីវកម្ម ក្នុងឆ្នាំដំបូងបន្ទាប់ពីប្រគល់គម្រោង ព្រមទាំងការទទួលខុសត្រូវចំពោះភាគីទីបី។",
+    "ទោះជាយ៉ាងណា ១ ពាន់លានដុល្លារនេះ មិនមែនជាការសន្យាសម្រាប់គ្រប់គម្រោងនោះទេ។ Aon ជាជើងសារ ដែលរៀបចំការធានារ៉ាប់រង មិនមែនជាអ្នកទទួលហានិភ័យដោយខ្លួនឯងទេ ហើយគម្រោងនីមួយៗត្រូវឆ្លងកាត់ការវាយតម្លៃ និងការយល់ព្រមពីក្រុមហ៊ុនធានារ៉ាប់រង។ យោងតាមវិទ្យាស្ថាន Swiss Re បុព្វលាភធានារ៉ាប់រងមជ្ឈមណ្ឌលទិន្នន័យទូទាំងពិភពលោក អាចកើនពី ១០,៦ ពាន់លានដុល្លារ ដល់ ២៤,២ ពាន់លានដុល្លារ នៅឆ្នាំ២០៣០។"],
+   means:["ការធានារ៉ាប់រងមកមុន៖ គម្រោងធំៗ ត្រូវមានការធានារ៉ាប់រង ទើបអាចខ្ចីប្រាក់ពីធនាគារបាន។ កញ្ចប់បែបនេះ ធ្វើឱ្យការវិនិយោគលើហេដ្ឋារចនាសម្ព័ន្ធឌីជីថលនៅអាស៊ី កាន់តែងាយស្រួល។",
+    "កម្ពុជាមិនត្រូវបានលើកឡើងដោយផ្ទាល់ទេ ប៉ុន្តែគម្រោងដែលមានលក្ខណៈសម្បត្តិគ្រប់គ្រាន់នៅទូទាំងអាស៊ី អាចប្រើកញ្ចប់នេះបាន។",
+    "សម្រាប់យុវជនខ្មែរ៖ ការពង្រីកមជ្ឈមណ្ឌលទិន្នន័យក្នុងតំបន់ អាចបង្កើតតម្រូវការជំនាញអគ្គិសនី ប្រព័ន្ធត្រជាក់ បណ្តាញ និងសុវត្ថិភាពព័ត៌មានវិទ្យា។"]},
+  en:{s:"🏗️ Aon is offering up to $1 billion in insurance for data centre projects in Asia. Explained simply: what is it, and what does it have to do with Cambodia?",
+   h:"Aon offers up to $1 billion in data centre insurance for Asia: what it covers",
+   body:["Insurance broker and advisory firm Aon launched in Singapore on 1 December 2026 an insurance facility for data centre construction projects across Asia, with up to $1 billion in pre-agreed capacity.",
+    "It covers risks during construction, delays in starting operations, property damage and business interruption in the first year after handover, and third-party liability.",
+    "The $1 billion is not a promise for every project. Aon is a broker that arranges cover rather than carrying the risk itself, and each project must pass underwriting and be accepted by insurers. According to the Swiss Re Institute, global data centre insurance premiums could grow from $10.6 billion to $24.2 billion by 2030."],
+   means:["Insurance comes first: big projects need insurance before banks will lend. Facilities like this make investing in digital infrastructure in Asia easier.",
+    "Cambodia is not named, but eligible projects anywhere in Asia can use the facility.",
+    "For young Cambodians: more data centres in the region could mean more demand for skills in electrical work, cooling systems, networking and IT security."]},
+  src:[["Vietnam Investment Review","https://vir.com.vn/aon-launches-1-billion-asia-data-centre-insurance-facility-166330.html"],["TNGlobal","https://technode.global/2026/12/01/aon-launches-asia-data-center-insurance-facility-with-1b-pre-agreed-capacity/"],["CRN Asia","https://www.crnasia.com/news/2026/data-center/aon-launches-asia-data-center-insurance-facility-with-up-to"],["Insurance Business Asia","https://www.insurancebusinessmag.com/asia/news/construction/aon-launches-us1-billion-data-centre-insurance-facility-for-asia-599476.aspx"]],
+  media:[]},
+ {id:"wedding",acc:"news",topic:"people",hrs:20,n:6,c:{like:212,rp:58,bm:31},
   km:{s:"🎉 អាពាហ៍ពិពាហ៍ប្រពៃណីខ្មែរ ត្រូវបានចុះក្នុងបញ្ជីបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់យូណេស្កូ។ តើមានន័យយ៉ាងណាសម្រាប់ប្រជាជនកម្ពុជា?",
    h:"អាពាហ៍ពិពាហ៍ប្រពៃណីខ្មែរ ក្លាយជាបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ៖ តើមានន័យយ៉ាងណាសម្រាប់ប្រជាជនកម្ពុជា?",
    body:["អង្គការយូណេស្កូ (UNESCO) បានដាក់បញ្ចូល «អាពាហ៍ពិពាហ៍ប្រពៃណីខ្មែរ» ក្នុងបញ្ជីតំណាងនៃបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ កាលពីថ្ងៃទី២ ខែធ្នូ ឆ្នាំ២០២៦ ក្នុងសម័យប្រជុំលើកទី២១ នៃគណៈកម្មាធិការអន្តររដ្ឋាភិបាល នៅទីក្រុងស៊ៀម៉ិន ប្រទេសចិន។",
@@ -256,7 +294,8 @@ function acts(p){return `<div class="acts">
 function head(p){const a=ACC[p.acc];return `<div class="meta"><b>${esc(a[lang])}</b><span>${a.h}</span><span>· ${p.hrs}${esc(t("h"))}</span>${p.acc==="radar"?`<span class="badge">${p.n} ${esc(t("outlets"))}</span>`:""}</div>`}
 function tagRow(p){return `<div class="tags"><button class="tag" data-topic="${p.topic}">#${esc(TOP[p.topic][lang].replace(/\s+/g,""))}</button></div>`}
 function tgEmbed(post){return `<div class="tgembed" data-tg="${esc(post)}"></div>`}
-function media(p){if(LIVE)return `<div class="card">${tgEmbed(p.media[0][1].replace("https://t.me/",""))}<div class="ct"><b>${esc(p[lang].h)}</b><small>khmerasian.news · ${esc(t("readThread"))}</small></div></div>`;return `<div class="card"><div class="weave" role="img" aria-label="${esc(t("embedT"))}"><div class="emb"><b>${esc(t("embedT"))}</b>${esc(t("embedP"))}</div></div>
+function src0(p){return p.media[0][0].replace(/^\S+\s/,"")}
+function media(p){if(!p.media||!p.media.length)return `<div class="card"><div class="ct"><b>${esc(p[lang].h)}</b><small>khmerasian.news · ${esc(t("readThread"))}</small></div></div>`;if(LIVE)return `<div class="card">${tgEmbed(p.media[0][1].replace("https://t.me/",""))}<div class="ct"><b>${esc(p[lang].h)}</b><small>khmerasian.news · ${esc(t("readThread"))}</small></div></div>`;return `<div class="card"><div class="weave" role="img" aria-label="${esc(t("embedT"))}"><div class="emb"><b>${esc(t("embedT"))} ${esc(src0(p))}</b>${esc(t("embedP"))}</div></div>
  <div class="ct"><b>${esc(p[lang].h)}</b><small>khmerasian.news · ${esc(t("readThread"))}</small></div></div>`}
 function postHTML(p){const L=p[lang];
  const body=p.acc==="news"?`<p class="txt">${esc(L.s)}</p>${tagRow(p)}${media(p)}`
@@ -266,8 +305,8 @@ function threadHTML(p){const L=p[lang],a=ACC[p.acc];
  if(p.acc!=="news")return `<div class="thread">${postHTML(p)}${tg(p.id)}</div>`;
  return `<div class="thread"><div class="main"><div class="head"><svg class="av"><use href="#${a.i}"/></svg><div class="meta" style="display:block"><b>${esc(a[lang])}</b><br><span>${a.h}</span></div></div>
  ${tagRow(p)}<h2>${esc(L.h)}</h2><p>${esc(L.body[0])}</p>
- <div class="card">${LIVE?p.media.map(m=>tgEmbed(m[1].replace("https://t.me/",""))).join(""):`<div class="weave" role="img" aria-label="${esc(t("embedT"))}"><div class="emb"><b>${esc(t("embedT"))}</b>${esc(t("embedP"))}</div></div>`}
-  <div class="ct"><div class="srcs" style="margin:0">${p.media.map(m=>`<a href="${m[1]}" rel="noopener">${esc(m[0])}</a>`).join("")}</div></div></div>
+ ${!p.media.length?"":`<div class="card">${LIVE?p.media.map(m=>tgEmbed(m[1].replace("https://t.me/",""))).join(""):`<div class="weave" role="img" aria-label="${esc(t("embedT"))}"><div class="emb"><b>${esc(t("embedT"))} ${esc(src0(p))}</b>${esc(t("embedP"))}</div></div>`}
+  <div class="ct"><div class="srcs" style="margin:0">${p.media.map(m=>`<a href="${m[1]}" rel="noopener">${esc(m[0])}</a>`).join("")}</div></div></div>`}
  <div class="means"><h3>${esc(t("means"))}</h3><ul>${L.means.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
  ${L.body.slice(1).map(x=>`<p>${esc(x)}</p>`).join("")}
  <p style="font-size:15px;color:var(--mute)">${esc(t("sources"))}:</p><div class="srcs" style="margin-bottom:12px">${p.src.map(s=>`<a href="${s[1]}" rel="noopener">${esc(s[0])}</a>`).join("")}</div>
