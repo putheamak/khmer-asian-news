@@ -176,8 +176,21 @@ def youtube_channel_id(channel: dict) -> str | None:
     except Exception as e:  # noqa: BLE001
         log.warning("YouTube handle failed %s: %s", handle, e)
         return None
-    m = YT_ID.search(page)
+    m = re.search(r'<link rel="canonical" href="https://www\.youtube\.com/channel/(UC[\w-]{22})"', page) \
+        or re.search(r'"externalId":"(UC[\w-]{22})"', page) or YT_ID.search(page)
     return m.group(1) if m else None
+
+
+def youtube_diag(cid: str) -> str:
+    """What YouTube's feed returns for a channel id: status, number of videos, newest date."""
+    try:
+        req = urllib.request.Request(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}", headers={"User-Agent": UA})
+        raw = urllib.request.urlopen(req, timeout=25).read()
+    except Exception as e:  # noqa: BLE001
+        return f"feed error: {e}"
+    p = feedparser.parse(raw)
+    dates = sorted(str(e.get("published", ""))[:10] for e in p.entries)
+    return f"id {cid}: {len(p.entries)} in feed, newest {dates[-1] if dates else 'none'}, title '{p.feed.get('title', '')}'"
 
 
 def parse_youtube(channel: dict, raw: bytes | str, max_age_hours: int = 48) -> list[dict]:

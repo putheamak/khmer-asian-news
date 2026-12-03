@@ -11,7 +11,7 @@ import json
 import re
 from datetime import datetime, timedelta, timezone
 
-from .collect import fetch_youtube, youtube_channel_id
+from .collect import fetch_youtube, youtube_channel_id, youtube_diag
 from .common import ROOT, log
 from .text import hits
 
@@ -98,10 +98,10 @@ def run(cfg: dict, send: bool = True) -> dict:
 
 
 def check(cfg: dict) -> str:
-    rows = ["", "## Watch tonight channels", "", "| Channel | Videos (watch window) | Full episodes |", "|---|---|---|"]
+    rows = ["", "## Watch tonight channels", "", "| Channel | Videos (watch window) | Full episodes | Feed |", "|---|---|---|---|"]
     for ch in (cfg.get("watch") or {}).get("channels") or []:
         cid = youtube_channel_id(ch)
         items = fetch_youtube(dict(ch, channel_id=cid), (cfg.get("watch") or {}).get("max_age_hours", 336)) if cid else []
         eps = sum(1 for it in items if "/shorts/" not in it["link"] and EPISODE.search(it["title"]))
-        rows.append(f"| {ch['name']} | {len(items) if cid else 'channel not found'} | {eps} |")
+        rows.append(f"| {ch['name']} | {len(items) if cid else 'channel not found'} | {eps} | {youtube_diag(cid) if cid else ''} |")
     return "\n".join(rows) + "\n"
