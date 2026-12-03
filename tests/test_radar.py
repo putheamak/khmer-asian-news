@@ -181,3 +181,10 @@ def test_btv_and_bayon_tv_are_one_owner():
 
 def test_regional_outlet_sections_count_once():
     assert outlet_key("Bangkok Post – Business", "", CFG) == outlet_key("Bangkok Post", "https://www.bangkokpost.com/x", CFG)
+
+
+def test_state_media_is_marked_but_not_boosted():
+    items = [item("Ministry sets new rice export rules for 2027 season", "TVK", "https://t.me/TVKCambodia/1", topic="economy"),
+             item("Ministry sets new rice export rules for 2027 season", "Khmer Times", "https://khmertimeskh.com/1", topic="economy")]
+    stories = [s for lst in rank(CFG, items)["lists"].values() for s in lst]
+    assert stories and stories[0]["official"]

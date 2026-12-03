@@ -158,7 +158,8 @@ def rank(cfg: dict, items: list[dict], prev: dict | None = None) -> dict:
         s = {"key": key, "title": it["title"], "lang": g["lang"], "outlets": n, "growth": growth, "tips": g["tips"],
              "topics": g["topics"], "countries": g["countries"], "sensitive": g["sensitive"],
              "heat": heat(n, growth, age_h, g["countries"], g["tips"], w), "latest": g["latest"], "refs": g["refs"][:8],
-             "media": sorted(g["media"], key=lambda m: m.get("published") or "", reverse=True)[:4]}
+             "media": sorted(g["media"], key=lambda m: m.get("published") or "", reverse=True)[:4],
+             "official": any(f"owner:{o}" in g["outlets"] for o in cfg.get("official_outlets") or [])}
         if n >= rc.get("min_outlets", 2):
             stories.append(s)
         elif g["tips"]:
@@ -218,7 +219,7 @@ def _line(i, s, cfg) -> list[str]:
     topic = " · ".join(names.get(t, t) for t in s["topics"][:2]) or "—"
     where = ", ".join(cnames.get(c, c) for c in s["countries"][:4]) or "—"
     rise = f", +{s['growth']} since last scan" if s.get("growth", 0) > 0 else ""
-    extra = (" · 📘 Facebook tip" if s.get("tips") else "") + (" · ⚠️ sensitive: check carefully" if s["sensitive"] else "")
+    extra = (" · 🏛 state media confirms" if s.get("official") else "") + (" · 📘 Facebook tip" if s.get("tips") else "") + (" · ⚠️ sensitive: check carefully" if s["sensitive"] else "")
     src = ", ".join(dict.fromkeys(r["source"] for r in s["refs"]))
     media = s.get("media") or []
     out = [f"{i}. {s['title']}", f"   {s['outlets']} outlet(s){rise} · {topic} · {where}{extra}", f"   {src[:160]}"]
@@ -256,7 +257,7 @@ def save_md(data: dict, cfg: dict) -> None:
         rows += [f"## {title}", ""]
         for s in data["lists"].get(lang) or []:
             n += 1
-            flags = (" · Facebook tip" if s.get("tips") else "") + (" · ⚠️ sensitive" if s["sensitive"] else "")
+            flags = (" · 🏛 state media" if s.get("official") else "") + (" · Facebook tip" if s.get("tips") else "") + (" · ⚠️ sensitive" if s["sensitive"] else "")
             rows.append(f"{n}. **{s['title']}** ({s['outlets']} outlets · {', '.join(s['topics'])} · "
                         f"{', '.join(s['countries']) or '—'}{flags})")
             rows += [f"   - [{r['source']}]({r['link']})" for r in s["refs"][:6] if r["link"]]
