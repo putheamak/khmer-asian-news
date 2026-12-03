@@ -149,11 +149,13 @@ def playable_here(vid: str) -> bool:
                                      headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "en"})
         page = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "replace")
         m = re.search(r'"playabilityStatus":\{"status":"(\w+)"', page)
-        if m and m.group(1) != "OK":
+        status = m.group(1) if m else "none"
+        age = "confirm your age" in page or '"ytAgeRestricted"' in page or '"isFamilySafe":false' in page
+        bot_wall = "not a bot" in page  # YouTube asks cloud servers to sign in: no real answer, keep the video
+        if age or '"playableInEmbed":false' in page or status in ("ERROR", "UNPLAYABLE") \
+                or (status == "LOGIN_REQUIRED" and not bot_wall):
             ok = False
-        if '"playableInEmbed":false' in page or '"isFamilySafe":false' in page or '"ytAgeRestricted"' in page:
-            ok = False
-        log.info("Playable %s: status=%s ok=%s", vid, m.group(1) if m else "not found (YouTube gave no answer)", ok)
+        log.info("Playable %s: status=%s age=%s bot_wall=%s ok=%s", vid, status, age, bot_wall, ok)
     except Exception as e:  # noqa: BLE001  (cannot check: keep it, the editor can hide it)
         log.warning("Playability check failed for %s: %s", vid, e)
     _PLAY[vid] = ok

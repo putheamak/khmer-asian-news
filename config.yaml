@@ -276,7 +276,8 @@ watch:
   forget_days: 90        # a series not updated for 90 days is dropped
   max_age_hours: 336     # 14 days for series episodes and trailers (films: any age, each shown only once)
   skip_words: [18+, sexy, ស៊ិចស៊ី, trailer, teaser, preview, ឈុតខ្លី, highlight, highlights, reaction, behind the scenes, recap]
-  hide: []               # paste a YouTube link here to keep a video off the site
+  hide:                  # paste a YouTube link here to keep a video off the site
+    - https://www.youtube.com/watch?v=ERY8FmeK8mI   # KOFA film: would not play for Mak (3 Dec)
   region: KH             # with the YOUTUBE_API_KEY secret, videos blocked in this country are skipped
   # kind: series (episodes) · film (one full movie a night) · trailer (official trailers of films now in cinemas)
   # require: a pattern the title must contain (keeps clips and shorts out). country: kh, kr, cn, hk, us.
