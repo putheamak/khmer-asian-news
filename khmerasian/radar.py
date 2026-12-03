@@ -71,9 +71,12 @@ def _rare(items: list[dict]):
 def same_story(a: dict, b: dict, rare) -> bool:
     if a["lang"] != b["lang"]:
         return False
-    shared = rare(a["title"]) & rare(b["title"])
+    ra, rb = rare(a["title"]), rare(b["title"])
+    shared = ra & rb
     need = 3 if a["lang"] == "km" else 2           # Khmer splits into more, shorter words
-    if len(shared) >= need:
+    # the shared words must also be a real part of both headlines, so two stories that only share
+    # "Thai" and "market" (tourist arrivals vs. Thai brands leaving) are not grouped
+    if len(shared) >= need and len(shared) / max(1, min(len(ra), len(rb))) >= 0.4:
         return True
     from rapidfuzz import fuzz
     return fuzz.token_set_ratio(a["title"].lower(), b["title"].lower()) >= 85

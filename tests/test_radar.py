@@ -144,3 +144,12 @@ def test_telegram_photo_is_kept_as_embed_link():
     data = rank(CFG, out + [other])
     m = data["lists"]["en"][0]["media"]
     assert m and m[0]["link"] == "https://t.me/demo/7" and m[0]["type"] == "photo"
+
+
+def test_different_stories_sharing_two_words_stay_apart():
+    a = item("Vietnam, China account for over half of tourist arrivals in Cambodia as Thai market collapses", "The Star", "https://thestar.com.my/1")
+    b = item("FASMEC: Exit of major Thai brands creates market expansion opportunities for Cambodian SMEs", "BTV", "https://t.me/BTVNEWSGlobal/9770")
+    c = item("Thai market collapse leaves Vietnam and China as Cambodia's top tourist sources", "Khmer Times", "https://khmertimeskh.com/2")
+    data = rank(CFG, [a, b, c])
+    lst = data["lists"]["en"]
+    assert lst and all("t.me/BTVNEWSGlobal/9770" not in r["link"] for s in lst for r in s["refs"])
