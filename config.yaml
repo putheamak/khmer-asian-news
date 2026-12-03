@@ -241,7 +241,6 @@ youtube_channels:
   - {name: "TVK",                   handle: "tvkcambodia", outlet: "TVK", lang: km}
   - {name: "Bayon Television",      handle: "bayontelevisionofficial", outlet: "Bayon TV", lang: km}   # linked from BTV's own channel (3 Dec 2026)
   # Not added (sport, Bang Sport Daily only): BTV News Sport Live, @KunKhmeronBayonTV
-  # PNN: its official news channel link is still needed (Mak). Paste the @handle and remove `enabled: false`.
   - {name: "CNC",                   handle: "cnctvcambodia", outlet: "CNC", lang: km}   # official, links cnc.com.kh (3 Dec 2026)
   - {name: "CTN",                   handle: "ctntvcambodia", outlet: "CTN", lang: km}   # official, links ctn.com.kh; same owner as CNC
-  - {name: "PNN",                   handle: "", outlet: "PNN", lang: km, enabled: false}
+  - {name: "PNN",                   handle: "pnntvofficial", outlet: "PNN", lang: km}   # official, links pnn.com.kh (3 Dec 2026)
