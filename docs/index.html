@@ -467,7 +467,7 @@ let wLastState=null;
 setInterval(()=>{if(view!=="watch"||thread)return;const st=wState();if(st!==wLastState&&!playing.size){render();return}const el=document.getElementById("wLeft");if(el)el.textContent=t("wOpensS").replace("{t}",left())},30000);
 function footLinks(){return [["about.html","fAbout"],["policy.html","fPolicy"],["privacy.html","fPrivacy"],["terms.html","fTerms"],["about.html#contact","fContact"],["sitemap.html","fMap"]].map(([h,k])=>`<a href="${h}">${esc(t(k))}</a>`).join("")+`<span style="color:var(--mute)">© 2026</span>`}
 // ===== Reader posts: Post button, ផុស (share from social networks), profiles, moderation =====
-const API="";        // post server address after deploy, e.g. "https://khmerasian-api.NAME.workers.dev". Empty = test mode (this browser only)
+const API="https://khmerasian-api.putheamak.workers.dev";      // post server address after deploy, e.g. "https://khmerasian-api.NAME.workers.dev". Empty = test mode (this browser only)
 const TG_BOT="KhmerAsianLoginBot";   // Telegram sign-in bot username (without @), e.g. "KhmerAsianBot"
 const TEST=!API;
 let ME=null,SESSION=null,UPOSTS=[],MODQ=[],PROF=null,profileId=null,CMP=null;
