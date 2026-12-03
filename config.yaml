@@ -258,6 +258,11 @@ youtube_channels:
 watch:
   opens: "19:00"
   sections: {series: 3, film: 1, trailer: 3}   # how many of each kind per night
+  # RULE (Mak, 3 Dec 2026): a series is shown only with its episodes IN ORDER from Episode 1, with at least
+  # `min_episodes` available and no gap. If not, it is not played. Readers start at Episode 1 and press Next.
+  min_episodes: 3
+  api_pages: 4           # with the YOUTUBE_API_KEY secret: read up to 4 × 50 older uploads to find Episode 1
+  forget_days: 90        # a series not updated for 90 days is dropped
   max_age_hours: 336     # 14 days for series episodes and trailers (films: any age, each shown only once)
   skip_words: [18+, sexy, ស៊ិចស៊ី, trailer, teaser, ឈុតខ្លី, highlight, highlights, reaction, behind the scenes]
   hide: []               # paste a YouTube link here to keep a video off the site
@@ -269,16 +274,16 @@ watch:
     - {name: "Hang Meas Khmer Drama", handle: "HangMeasKhmerDramaOfficial", kind: series, country: kh, khmer_made: true}   # official (Mak, 3 Dec 2026); no YouTube upload since 4 Aug 2026
     - {name: "TVB Cambodia",          handle: "TVB_Cambodia", kind: series, country: hk}   # Hong Kong series dubbed in Khmer (Anywhere Ltd)
     - {name: "KBS World TV",          handle: "KBSWorldTV", kind: series, country: kr, require: "EP\\.?\\s*\\d|Episode|Drama Special|\\[Full\\]"}
-    - {name: "iQIYI",                 handle: "iQIYI", kind: series, country: cn, require: "EP\\.?\\s*\\d|Episode|Full"}
+    - {name: "iQIYI",                 handle: "", kind: series, country: cn, enabled: false}   # @iQIYI is not iQIYI ("Jie Wan"): official link needed
     - {name: "WeTV English",          handle: "WeTVEnglish", kind: series, country: cn, require: "EP\\.?\\s*\\d|Episode|Full"}
-    - {name: "Youku",                 handle: "YoukuDrama", kind: series, country: cn, require: "EP\\.?\\s*\\d|Episode|Full"}
+    - {name: "Youku",                 handle: "YoukuDrama", kind: series, country: cn, enabled: false}   # 1 upload, last Feb 2026: inactive
     # Removed 3 Dec 2026: "PNN Drama" (UC17iQ…) was renamed "Drama Vibe", no longer PNN.
     # --- Movie night (full films, free and licensed) ---
     - {name: "Korean Classic Film (Korean Film Archive)", handle: "KoreanFilm", kind: film, country: kr}
     - {name: "FilmRise Movies",       handle: "FilmRiseMovies", kind: film, country: us, require: "Full Movie|Full Film"}
     # --- Now in cinemas (official trailers) ---
     - {name: "Sony Pictures",         handle: "SonyPictures", kind: trailer, country: us, require: "trailer|teaser"}
-    - {name: "Warner Bros. Pictures", handle: "WarnerBrosPictures", kind: trailer, country: us, require: "trailer|teaser"}
+    - {name: "Warner Bros. Pictures", handle: "warnerbros", kind: trailer, country: us, require: "trailer|teaser"}
     - {name: "Universal Pictures",    handle: "UniversalPictures", kind: trailer, country: us, require: "trailer|teaser"}
     - {name: "Paramount Pictures",    handle: "ParamountPictures", kind: trailer, country: us, require: "trailer|teaser"}
     - {name: "Marvel Entertainment",  handle: "marvel", kind: trailer, country: us, require: "trailer|teaser"}

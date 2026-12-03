@@ -28,12 +28,13 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}   # optional: finds older episodes
         run: python -m khmerasian watch
       - name: Save
         run: |
           git config user.name  "khmerasian-bot"
           git config user.email "khmerasian-bot@users.noreply.github.com"
-          git add docs/watch.json
+          git add docs/watch.json data/watch_series.json
           git diff --cached --quiet || git commit -m "Watch tonight picks"
           for i in 1 2 3; do
             git pull --rebase --autostash && git push && break

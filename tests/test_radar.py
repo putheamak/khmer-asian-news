@@ -214,7 +214,9 @@ def test_watch_one_episode_per_series():
 def test_watch_sections_and_film_shown_once(tmp_path, monkeypatch):
     import khmerasian.watch as w
     vids = {
-        "S": [("SSSSSSSSSS1", "Love Story EP.3 [ENG SUB]")],
+        "S": [("SSSSSSSSSS3", "Love Story EP.3 [ENG SUB]"), ("SSSSSSSSSS2", "Love Story EP.2 [ENG SUB]"),
+              ("SSSSSSSSSS1", "Love Story EP.1 [ENG SUB]"), ("GGGGGGGGGG5", "Gap Story EP.5"), ("GGGGGGGGGG4", "Gap Story EP.4"),
+              ("GGGGGGGGGG2", "Gap Story EP.2")],
         "F": [("FFFFFFFFFF1", "Aimless Bullet (1961)"), ("FFFFFFFFFF2", "A Coachman (1961)")],
         "T": [("TTTTTTTTTT1", "JUMANJI 3 | Official Trailer"), ("TTTTTTTTTT2", "Behind the scenes clip")],
     }
@@ -223,14 +225,23 @@ def test_watch_sections_and_film_shown_once(tmp_path, monkeypatch):
                 for k, (i, t) in enumerate(vids[ch["name"]])]
     monkeypatch.setattr(w, "fetch_youtube", fake)
     monkeypatch.setattr(w, "OUT", tmp_path / "watch.json")
+    monkeypatch.setattr(w, "STATE", tmp_path / "watch_series.json")
     cfg = {"watch": {"sections": {"series": 3, "film": 1, "trailer": 3}, "skip_words": ["trailer", "behind the scenes"],
                      "channels": [{"name": "S", "kind": "series", "require": "EP"}, {"name": "F", "kind": "film"},
                                   {"name": "T", "kind": "trailer", "require": "trailer|teaser"}]}}
     d1 = w.run(cfg, send=False)
     kinds = {p["kind"]: p["id"] for p in d1["picks"]}
-    assert kinds == {"series": "SSSSSSSSSS1", "film": "FFFFFFFFFF1", "trailer": "TTTTTTTTTT1"}
+    assert kinds == {"series": "SSSSSSSSSS1", "film": "FFFFFFFFFF1", "trailer": "TTTTTTTTTT1"}   # Gap Story: no Episode 1, not shown
+    ser = next(p for p in d1["picks"] if p["kind"] == "series")
+    assert [e["n"] for e in ser["episodes"]] == [1, 2, 3]
     data = json.loads((tmp_path / "watch.json").read_text())
     data["date"] = "2000-01-01"                       # pretend that was yesterday
     (tmp_path / "watch.json").write_text(json.dumps(data))
     d2 = w.run(cfg, send=False)
     assert [p["id"] for p in d2["picks"] if p["kind"] == "film"] == ["FFFFFFFFFF2"]
+
+
+def test_series_needs_episode_one_and_no_gap():
+    from khmerasian.watch import in_order
+    assert in_order({"1": 0, "2": 0, "3": 0, "5": 0}) == [1, 2, 3]
+    assert in_order({"2": 0, "3": 0, "4": 0}) == []

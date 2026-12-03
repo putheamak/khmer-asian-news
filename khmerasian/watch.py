@@ -63,8 +63,131 @@ def choose(cands: list[dict], n: int, skip_words: list[str], hide: list[str] | N
     return picked
 
 
+KH_DIGITS = str.maketrans("០១២៣៤៥៦៧៨៩", "0123456789")
+EP_PATTERNS = [re.compile(p, re.I) for p in (
+    r"(?<![\d/])(\d{1,3})\s*/\s*(\d{1,3})(?![\d/])",     # TVB: 06/30
+    r"\bEP\.?\s*(\d{1,3})\b", r"\bEpisode\s*(\d{1,3})\b", r"ភាគទី\s*(\d{1,3})", r"ភាគ\s*(\d{1,3})")]
+MULTI = re.compile(r"(?:EP\.?|ភាគ(?:ទី)?)\s*\d+\s*[-–~]\s*\d+", re.I)   # "EP1-5" compilations are not episodes
+STATE = ROOT / "data" / "watch_series.json"
+
+
+def episode_no(title: str) -> tuple[int, int | None] | None:
+    """(episode, total) from a title, or None. Khmer digits work too."""
+    t = title.translate(KH_DIGITS)
+    if MULTI.search(t):
+        return None
+    for i, p in enumerate(EP_PATTERNS):
+        m = p.search(t)
+        if m:
+            n = int(m.group(1))
+            total = int(m.group(2)) if i == 0 else None
+            if n < 1 or (total and n > total):
+                continue
+            return n, total
+    return None
+
+
+def in_order(episodes: dict) -> list[int]:
+    """Episode numbers 1, 2, 3 … with no gap. Empty if Episode 1 is missing."""
+    run, n = [], 1
+    while str(n) in episodes:
+        run.append(n)
+        n += 1
+    return run
+
+
+def api_uploads(cid: str, pages: int) -> list[dict]:
+    """Older uploads through the YouTube Data API (only if the YOUTUBE_API_KEY secret is set)."""
+    import os
+    import urllib.parse
+    import urllib.request
+    key = os.environ.get("YOUTUBE_API_KEY")
+    if not key or not cid:
+        return []
+    out, token = [], ""
+    for _ in range(pages):
+        q = {"part": "snippet", "maxResults": 50, "playlistId": "UU" + cid[2:], "key": key}
+        if token:
+            q["pageToken"] = token
+        try:
+            with urllib.request.urlopen("https://www.googleapis.com/youtube/v3/playlistItems?" + urllib.parse.urlencode(q), timeout=25) as r:
+                d = json.loads(r.read())
+        except Exception as e:  # noqa: BLE001
+            log.warning("YouTube API failed for %s: %s", cid, e)
+            break
+        for it in d.get("items") or []:
+            sn = it.get("snippet") or {}
+            vid = (sn.get("resourceId") or {}).get("videoId")
+            if vid and sn.get("title") not in ("Private video", "Deleted video"):
+                out.append({"title": sn.get("title", ""), "link": f"https://www.youtube.com/watch?v={vid}",
+                            "published": sn.get("publishedAt")})
+        token = d.get("nextPageToken")
+        if not token:
+            break
+    return out
+
+
+def track_series(cfg: dict, items: list[dict]) -> dict:
+    """Add every episode seen tonight to data/watch_series.json; drop series not updated for `forget_days`."""
+    wc = cfg.get("watch") or {}
+    try:
+        state = json.loads(STATE.read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        state = {}
+    now = datetime.now(timezone.utc)
+    for it in items:
+        ep = episode_no(it["title"])
+        vid = video_id(it["link"])
+        if not ep or not vid or "/shorts/" in it["link"] or hits(wc.get("skip_words") or [], it["title"]):
+            continue
+        key = f"{it['channel']}|{series(it['title'])}"
+        s = state.setdefault(key, {"channel": it["channel"], "country": it.get("country", ""), "khmer_made": it.get("khmer_made", False),
+                                   "title": "", "total": None, "episodes": {}})
+        s["episodes"].setdefault(str(ep[0]), {"id": vid, "title": it["title"], "published": it.get("published")})
+        if ep[1]:
+            s["total"] = ep[1]
+        if ep[0] == 1 or not s["title"]:
+            s["title"] = re.split(r"[|｜]", it["title"])[0].strip()
+        s["seen"] = now.isoformat(timespec="minutes")
+        if it.get("published") and it["published"] > (s.get("latest") or ""):
+            s["latest"] = it["published"]
+    forget = now - timedelta(days=wc.get("forget_days", 90))
+    state = {k: v for k, v in state.items() if datetime.fromisoformat(v.get("seen", now.isoformat())) >= forget}
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return state
+
+
+def series_picks(cfg: dict, state: dict) -> list[dict]:
+    """RULE (Mak, 3 Dec 2026): a series is shown only with its episodes IN ORDER from Episode 1, and only when at
+    least `min_episodes` are available with no gap. Otherwise it is not played."""
+    wc = cfg.get("watch") or {}
+    need, n = wc.get("min_episodes", 3), (wc.get("sections") or {}).get("series", 3)
+    hidden = {video_id(h) or h for h in wc.get("hide") or []}
+    ok = []
+    for key, s in state.items():
+        run = in_order(s["episodes"])
+        if len(run) < need or s["episodes"]["1"]["id"] in hidden:
+            continue
+        eps = [{"n": i, "id": s["episodes"][str(i)]["id"], "title": s["episodes"][str(i)]["title"]} for i in run]
+        ok.append({"kind": "series", "id": eps[0]["id"], "title": s["title"] or eps[0]["title"], "channel": s["channel"],
+                   "country": s.get("country", ""), "khmer_made": s.get("khmer_made", False), "total": s.get("total"),
+                   "complete": bool(s.get("total") and len(run) >= s["total"]), "episodes": eps,
+                   "link": f"https://www.youtube.com/watch?v={eps[0]['id']}", "published": s.get("latest")})
+    ok.sort(key=lambda c: (not c["khmer_made"], _age(c)))
+    picked, seen = [], set()
+    for c in ok:                                         # one series per channel first
+        if len(picked) < n and c["channel"] not in seen:
+            picked.append(c)
+            seen.add(c["channel"])
+    for c in ok:
+        if len(picked) < n and c not in picked:
+            picked.append(c)
+    return picked
+
+
 KINDS = {"series": "📺 Series", "film": "🎬 Movie night", "trailer": "🍿 Now in cinemas (trailers)"}
-FIELDS = ("id", "title", "link", "channel", "country", "kind", "khmer_made", "published")
+FIELDS = ("id", "title", "link", "channel", "country", "kind", "khmer_made", "published", "total", "complete", "episodes")
 
 
 def candidates(cfg: dict) -> list[dict]:
@@ -76,7 +199,12 @@ def candidates(cfg: dict) -> list[dict]:
         kind = ch.get("kind", "series")
         age = ch.get("max_age_hours") or (wc.get("max_age_hours", 336) if kind != "film" else 24 * 365 * 10)
         need = re.compile(ch["require"], re.I) if ch.get("require") else None
-        for it in fetch_youtube(ch, age):
+        items = fetch_youtube(ch, age)
+        if kind == "series" and ch.get("api_pages", wc.get("api_pages", 4)):
+            seen_links = {i["link"] for i in items}
+            items += [i for i in api_uploads(youtube_channel_id(ch), ch.get("api_pages", wc.get("api_pages", 4)))
+                      if i["link"] not in seen_links]
+        for it in items:
             if need and not need.search(it["title"]):
                 continue
             out.append({"id": video_id(it["link"]), "title": it["title"], "link": it["link"], "channel": ch["name"],
@@ -98,7 +226,11 @@ def run(cfg: dict, send: bool = True) -> dict:
     hide = wc.get("hide") or []
     skip = wc.get("skip_words") or []
     picks = []
+    state = track_series(cfg, [c for c in cands if c["kind"] == "series"])
     for kind, n in (wc.get("sections") or {"series": 3, "film": 1, "trailer": 3}).items():
+        if kind == "series":
+            picks += series_picks(cfg, state)
+            continue
         pool = [c for c in cands if c["kind"] == kind]
         if kind == "film":                     # a film is shown once, then never again
             pool = [c for c in pool if c["id"] not in shown or c["id"] in {p["id"] for p in old.get("picks") or []
@@ -120,7 +252,8 @@ def run(cfg: dict, send: bool = True) -> dict:
         for kind, label in KINDS.items():
             ps = [p for p in picks if p["kind"] == kind]
             if ps:
-                lines += ["", label] + [f"• {p['title']}\n  {p['channel']}{' · Khmer-made' if p['khmer_made'] else ''} · {p['link']}" for p in ps]
+                lines += ["", label] + [f"• {p['title']}" + (f" (Ep 1–{len(p['episodes'])}{' of ' + str(p['total']) if p.get('total') else ''})" if p.get("episodes") else "")
+                                        + f"\n  {p['channel']}{' · Khmer-made' if p['khmer_made'] else ''} · {p['link']}" for p in ps]
         lines += ["", "To hide a video: add its link to `watch: hide:` in config.yaml."]
         send_message("\n".join(lines))
     return data
