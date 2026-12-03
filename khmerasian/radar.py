@@ -351,7 +351,8 @@ def publish(data: dict, cfg: dict) -> dict:
             out.append({"key": s["key"], "lang": lang, "title": s["title"], "outlets": s["outlets"],
                         "topics": s["topics"], "countries": s["countries"], "official": s.get("official", False),
                         "latest": s["latest"], "first": s["latest"], "refs": refs[:8],
-                        "media": [m for m in s["media"] if "t.me/" in m["link"]][:1]})
+                        # one photo per story: an original post we may embed (Telegram first, else a TV channel's YouTube video)
+                        "media": ([m for m in s["media"] if "t.me/" in m["link"]] + [m for m in s["media"] if "youtube.com/" in m["link"] or "youtu.be/" in m["link"]])[:1]})
     for s in out:
         s["outlets"] = len(s["refs"])                # the number readers can count in the list
         s["global"] = not (set(s["countries"]) & sea)

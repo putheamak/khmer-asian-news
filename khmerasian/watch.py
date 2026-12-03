@@ -134,6 +134,31 @@ def api_uploads(cid: str, pages: int) -> list[dict]:
     return out
 
 
+_PLAY: dict[str, bool] = {}
+
+
+def playable_here(vid: str) -> bool:
+    """Can this video play inside our page? Reads the public watch page: age-restricted ('LOGIN_REQUIRED'),
+    removed or private videos, and videos whose owner turned off embedding, are not playable on our site."""
+    import urllib.request
+    if vid in _PLAY:
+        return _PLAY[vid]
+    ok = True
+    try:
+        req = urllib.request.Request(f"https://www.youtube.com/watch?v={vid}&hl=en",
+                                     headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "en"})
+        page = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "replace")
+        m = re.search(r'"playabilityStatus":\{"status":"(\w+)"', page)
+        if m and m.group(1) != "OK":
+            ok = False
+        if '"playableInEmbed":false' in page or '"isFamilySafe":false' in page:
+            ok = False
+    except Exception as e:  # noqa: BLE001  (cannot check: keep it, the editor can hide it)
+        log.warning("Playability check failed for %s: %s", vid, e)
+    _PLAY[vid] = ok
+    return ok
+
+
 def blocked_in(region: str, ids: list[str]) -> set[str]:
     """Videos that cannot play in `region` (YouTube Data API; only with the YOUTUBE_API_KEY secret)."""
     import os
@@ -203,6 +228,11 @@ def series_picks(cfg: dict, state: dict) -> list[dict]:
         if s["channel"] not in active:              # channel switched off (e.g. blocked in Cambodia)
             continue
         run = in_order(s["episodes"])
+        if wc.get("check_playable", True) and run and len(run) >= need:
+            for i, n in enumerate(run):                  # in order from Episode 1: stop at the first that cannot play
+                if not playable_here(s["episodes"][str(n)]["id"]):
+                    run = run[:i]
+                    break
         if len(run) < need or s["episodes"]["1"]["id"] in hidden:
             continue
         eps = [{"n": i, "id": s["episodes"][str(i)]["id"], "title": s["episodes"][str(i)]["title"]} for i in run]
@@ -272,6 +302,8 @@ def run(cfg: dict, send: bool = True) -> dict:
             picks += series_picks(cfg, state)
             continue
         pool = [c for c in cands if c["kind"] == kind]
+        if wc.get("check_playable", True):
+            pool = [c for c in pool if c["id"] not in hide and playable_here(c["id"])] if len(pool) <= 60 else pool
         if kind == "film":                     # a film is shown once, then never again
             pool = [c for c in pool if c["id"] not in shown or c["id"] in {p["id"] for p in old.get("picks") or []
                                                                            if old.get("date") == today}]

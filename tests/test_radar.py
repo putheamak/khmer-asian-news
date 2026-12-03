@@ -226,19 +226,20 @@ def test_watch_sections_and_film_shown_once(tmp_path, monkeypatch):
     monkeypatch.setattr(w, "fetch_youtube", fake)
     monkeypatch.setattr(w, "OUT", tmp_path / "watch.json")
     monkeypatch.setattr(w, "STATE", tmp_path / "watch_series.json")
+    monkeypatch.setattr(w, "playable_here", lambda vid: vid != "FFFFFFFFFF1")   # first film is age-restricted
     cfg = {"watch": {"sections": {"series": 3, "film": 1, "trailer": 3}, "skip_words": ["trailer", "behind the scenes"],
                      "channels": [{"name": "S", "kind": "series", "require": "EP"}, {"name": "F", "kind": "film"},
                                   {"name": "T", "kind": "trailer", "require": "trailer|teaser"}]}}
     d1 = w.run(cfg, send=False)
     kinds = {p["kind"]: p["id"] for p in d1["picks"]}
-    assert kinds == {"series": "SSSSSSSSSS1", "film": "FFFFFFFFFF1", "trailer": "TTTTTTTTTT1"}   # Gap Story: no Episode 1, not shown
+    assert kinds == {"series": "SSSSSSSSSS1", "film": "FFFFFFFFFF2", "trailer": "TTTTTTTTTT1"}   # Gap Story: no Episode 1; film 1 cannot play
     ser = next(p for p in d1["picks"] if p["kind"] == "series")
     assert [e["n"] for e in ser["episodes"]] == [1, 2, 3]
     data = json.loads((tmp_path / "watch.json").read_text())
     data["date"] = "2000-01-01"                       # pretend that was yesterday
     (tmp_path / "watch.json").write_text(json.dumps(data))
     d2 = w.run(cfg, send=False)
-    assert [p["id"] for p in d2["picks"] if p["kind"] == "film"] == ["FFFFFFFFFF2"]
+    assert [p["id"] for p in d2["picks"] if p["kind"] == "film"] == []          # film 2 was shown, film 1 cannot play
 
 
 def test_series_needs_episode_one_and_no_gap():
