@@ -135,6 +135,11 @@ button{font:inherit;color:inherit}
 .fd i{width:34px;height:34px;border-radius:9px;flex:none;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700}
 .fd span{font-size:15px;line-height:1.3}.fd small{display:block;color:var(--mute);font-size:13px}
 .note{font-size:13px;color:var(--mute);margin:0}
+.brief{margin:6px 0 8px;font-size:15px;line-height:1.65;color:var(--ink)}
+.flinks{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;margin:4px 0 0}
+.flinks a{color:var(--mute);text-decoration:none}.flinks a:hover{text-decoration:underline}
+.mfoot{display:none;padding:18px 16px 90px;border-top:1px solid var(--line)}
+@media(max-width:1100px){.mfoot{display:block}}
 .empty{padding:40px 16px;text-align:center;color:var(--mute)}
 .wnote{padding:12px 16px;color:var(--mute);font-size:14px;border-bottom:1px solid var(--line)}
 .wbanner{margin:14px 16px;padding:16px;border-radius:16px;background:linear-gradient(135deg,#0a2f9e,#d81e3c);color:#fff}
@@ -184,7 +189,7 @@ button{font:inherit;color:inherit}
   <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" data-tp="search"></label>
   <section class="rbox"><h3 data-t="trending"></h3><ul class="trend" id="trend"></ul></section>
   <section class="rbox"><h3 data-t="feedsH"></h3><div id="feedList"></div></section>
-  <p class="note" data-t="foot"></p>
+  <nav class="flinks" id="flinks" aria-label="Site"></nav>
  </div></aside>
 </div>
 <nav class="bottom" id="bottom" aria-label="Main"></nav>
@@ -192,34 +197,34 @@ button{font:inherit;color:inherit}
 <script>
 {
 const T={
- km:{home:"ទំព័រដើម",talk:"ប្រធានបទក្តៅ",feeds:"ព័ត៌មានតាមប្រធានបទ",saved:"បានរក្សាទុក",discuss:"ពិភាក្សាលើតេឡេក្រាម",search:"ស្វែងរក",trending:"កំពុងពេញនិយម",feedsH:"ព័ត៌មានតាមប្រធានបទ",
+ km:{home:"ទំព័រដើម",talk:"ប្រធានបទថ្មីៗ",feeds:"ព័ត៌មានតាមប្រធានបទ",saved:"បានរក្សាទុក",discuss:"ពិភាក្សាលើតេឡេក្រាម",search:"ស្វែងរក",trending:"កំពុងពេញនិយម",feedsH:"ព័ត៌មានតាមប្រធានបទ",
   preview:"កំណែសាកល្បង",foryou:"សម្រាប់អ្នក",latest:"ថ្មីបំផុត",reply:"ពិភាក្សា",repost:"ចែករំលែកឡើងវិញ",like:"ចូលចិត្ត",save:"រក្សាទុក",copy:"ចម្លងតំណ",copied:"បានចម្លងតំណ",
-  means:"តើមានន័យយ៉ាងណាសម្រាប់យើង?",sources:"ប្រភព",outlets:"ប្រភពឯករាជ្យ",radarTxt:"ប្រភពឯករាជ្យ {n} កំពុងរាយការណ៍រឿងនេះ។ មិនទាន់សរសេរជាអត្ថបទទេ។",
+  means:"តើមានន័យយ៉ាងណាសម្រាប់យើង?",sources:"ប្រភព",outlets:"ប្រភពឯករាជ្យ",radarTxt:"ប្រភពឯករាជ្យ {n} កំពុងរាយការណ៍រឿងនេះ។ ចុចលើប្រភព ដើម្បីអានអត្ថបទដើម៖",
   embedT:"ប៉ុស្តិ៍តេឡេក្រាម ដោយ",embedP:"រូបភាពដើមបង្ហាញនៅទីនេះ លើគេហទំព័រពិត",readThread:"អានអត្ថបទពេញ",
   tgH:"ចូលរួមពិភាក្សារឿងនេះ",tgP:"ការពិភាក្សាធ្វើឡើងក្នុងក្រុមតេឡេក្រាមរបស់យើង ដែលមានអ្នកសម្របសម្រួល។",tgB:"បើកក្រុមតេឡេក្រាម",tgS:"ក្រុមមិនទាន់បង្កើតទេ (កំណែសាកល្បង)",
   likes:"ចូលចិត្ត",reposts:"ចែករំលែក",saves:"រក្សាទុក",none:"មិនទាន់មានអ្វីនៅទីនេះទេ",savedNone:"អត្ថបទដែលអ្នករក្សាទុក នឹងបង្ហាញនៅទីនេះ",noResult:"រកមិនឃើញ",
   mod:"ការត្រួតពិនិត្យ",cH:"មតិយោបល់",cRules:"សូមគោរពគ្នា · មិននិយាយនយោបាយបក្សពួក · មិនផ្សាយពាណិជ្ជកម្ម។ មតិដែលមានតំណភ្ជាប់ លេខទូរស័ព្ទ ឬពាក្យនយោបាយ ត្រូវរង់ចាំការពិនិត្យ។",cPh:"សរសេរមតិរបស់អ្នក...",cPost:"បញ្ចេញមតិ",cReplyTo:"ឆ្លើយតបទៅ",cReply:"ឆ្លើយតប",cReport:"រាយការណ៍",cReported:"បានរាយការណ៍ សូមអរគុណ",cDelete:"លុប",cApprove:"អនុម័ត",cRemove:"ដកចេញ",cHeld:"រង់ចាំការពិនិត្យ",cHeldMe:"មតិរបស់អ្នកកំពុងរង់ចាំការពិនិត្យ",
   cFirst:"មិនទាន់មានមតិទេ។ សូមចាប់ផ្តើមការពិភាក្សា!",cOff:"ការពិភាក្សាមិនអាចប្រើបានក្នុងទិដ្ឋភាពនេះទេ (សូមចូលគណនី)",cLoad:"កំពុងផ្ទុកមតិ...",cSlow:"មិនទាន់អាចភ្ជាប់បាន។ មតិអាចមិនទាន់ទាន់សម័យ។",cRO:"អ្នកអាចអានមតិ ប៉ុន្តែមិនអាចសរសេរបានទេ",cFail:"មិនអាចរក្សាទុកមតិបានទេ",
   modNone:"គ្មានមតិរង់ចាំការពិនិត្យទេ",cTest:"របៀបសាកល្បង៖ មតិរក្សាទុកតែក្នុងកម្មវិធីរុករករបស់អ្នកប៉ុណ្ណោះ (មិនទាន់មានម៉ាស៊ីនមេមតិ)",modOn:"លើ",reports:"ការរាយការណ៍",someone:"អ្នកអាន",now:"ឥឡូវ",m:"នាទី",
-  foot:"ខ្មែរ-អាស៊ី · ឥតគិតថ្លៃ · កូដបើកចំហ · រូបភាពពីប្រភពដើម មានបញ្ជាក់ប្រភព · គ្មានរូបភាព AI · ចំនួនប្រតិកម្មជាគំរូ",h:"ម៉ោង",posted:"ផ្សាយ",
+  foot:"ខ្មែរ-អាស៊ី · ឥតគិតថ្លៃ · កូដបើកចំហ · រូបភាពពីប្រភពដើម មានបញ្ជាក់ប្រភព · គ្មានរូបភាព AI · ចំនួនប្រតិកម្មជាគំរូ",h:"ម៉ោង",posted:"ផ្សាយ",fAbout:"អំពីយើង",fPolicy:"គោលការណ៍វិចារណកថា",fPrivacy:"ឯកជនភាព",fTerms:"លក្ខខណ្ឌប្រើប្រាស់",fContact:"ទំនាក់ទំនង",fMap:"ផែនទីគេហទំព័រ",
   watch:"មើលអ្វីយប់នេះ",wTonight:"ជម្រើសសម្រាប់យប់នេះ",wOpensB:"ជម្រើសយប់នេះ បង្ហាញនៅម៉ោង ៧:០០ យប់",wOpensS:"ម៉ោងកម្ពុជា · នៅសល់ {t}",wSoon:"កំពុងជ្រើសរើស... សូមត្រឡប់មកវិញបន្តិចទៀត",wLast:"ជម្រើសយប់មិញ",wKhmer:"ផលិតកម្មខ្មែរ",wPlay:"ចាក់",wOnYT:"មើលលើ YouTube",
   wNote:"រឿងភាគ និងភាពយន្ត ពីប៉ុស្តិ៍ផ្លូវការរបស់ម្ចាស់កម្មសិទ្ធិ។ វីដេអូចាក់ក្នុងកម្មវិធីចាក់របស់ YouTube៖ យើងមិនរក្សាទុក ឬផ្សាយឡើងវិញទេ ហើយចំនួនអ្នកមើលនៅជាមួយប៉ុស្តិ៍ដើម។",wNone:"មិនទាន់មានជម្រើសទេ។ សូមត្រឡប់មកវិញនៅម៉ោង ៧:០០ យប់។",wSeries:"📺 រឿងភាគ",wFilm:"🎬 ភាពយន្តយប់នេះ (មើលឥតគិតថ្លៃ)",wTrailer:"🍿 កំពុងបញ្ចាំងនៅរោងកុន (ឈុតខ្លីផ្លូវការ)",wCinema:"ទៅមើលនៅរោងកុនក្បែរអ្នក",wEp:"ភាគ",wNext:"ភាគបន្ទាប់ ▶",wOf:"ក្នុងចំណោម",wDone:"ចប់គ្រប់ភាគ",wAvail:"ភាគ ១–{n} មានហើយ តាមលំដាប់"},
  en:{home:"Home",talk:"Talking points",feeds:"Topic feeds",saved:"Saved",discuss:"Discuss on Telegram",search:"Search",trending:"Trending",feedsH:"Topic feeds",
   preview:"Preview",foryou:"For you",latest:"Latest",reply:"Discuss",repost:"Repost",like:"Like",save:"Save",copy:"Copy link",copied:"Link copied",
-  means:"What it means for us",sources:"Sources",outlets:"independent outlets",radarTxt:"{n} independent outlets are reporting this. Not written up yet.",
+  means:"What it means for us",sources:"Sources",outlets:"independent outlets",radarTxt:"{n} independent outlets are reporting this. Tap a source to read the original:",
   embedT:"Telegram post by",embedP:"The original photo shows here on the live site",readThread:"Read the full story",
   tgH:"Join the discussion",tgP:"Discussion happens in our moderated Telegram group.",tgB:"Open Telegram group",tgS:"Group not created yet (preview)",
   likes:"likes",reposts:"reposts",saves:"saves",none:"Nothing here yet",savedNone:"Stories you save will show here",noResult:"No results",
   mod:"Moderation",cH:"Discussion",cRules:"Be respectful · no party politics · no ads. Comments with links, phone numbers or political words wait for review.",cPh:"Write your comment...",cPost:"Post",cReplyTo:"Replying to",cReply:"Reply",cReport:"Report",cReported:"Reported, thank you",cDelete:"Delete",cApprove:"Approve",cRemove:"Remove",cHeld:"Waiting for review",cHeldMe:"Your comment is waiting for review",
   cFirst:"No comments yet. Start the discussion!",cOff:"Discussion isn't available in this view (sign in)",cLoad:"Loading comments...",cSlow:"Can't reach the discussion yet. Comments may be out of date.",cRO:"You can read comments but not write them",cFail:"Couldn't save the comment",
   modNone:"Nothing waiting for review",cTest:"Test mode: comments are saved in this browser only (no comment server yet)",modOn:"on",reports:"reports",someone:"Reader",now:"now",m:"m",
-  foot:"Khmer-Asian News · free · open source · photos from original sources, credited · no AI images · reaction counts are samples",h:"h",posted:"Posted",
+  foot:"Khmer-Asian News · free · open source · photos from original sources, credited · no AI images · reaction counts are samples",h:"h",posted:"Posted",fAbout:"About",fPolicy:"Editorial policy",fPrivacy:"Privacy",fTerms:"Terms",fContact:"Contact",fMap:"Sitemap",
   watch:"Watch tonight",wTonight:"Tonight's picks",wOpensB:"Tonight's picks open at 7:00 pm",wOpensS:"Cambodia time · in {t}",wSoon:"Picking now... check back in a few minutes",wLast:"Last night's picks",wKhmer:"Khmer-made",wPlay:"Play",wOnYT:"Watch on YouTube",
   wNote:"Drama episodes and films from the rights holders' official channels. Videos play in YouTube's own player: we don't store or re-upload anything, and the views stay with the channel.",wNone:"No picks yet. Come back at 7:00 pm.",wSeries:"📺 Series",wFilm:"🎬 Movie night (free to watch)",wTrailer:"🍿 Now in cinemas (official trailers)",wCinema:"In cinemas near you",wEp:"Ep",wNext:"Next episode ▶",wOf:"of",wDone:"Complete series",wAvail:"Episodes 1–{n} available, in order"}};
 const TOP={economy:{km:"សេដ្ឋកិច្ច",en:"Economy",c:"#0a2f9e"},invest:{km:"វិនិយោគ និងពាណិជ្ជកម្ម",en:"Invest & trade",c:"#13a36b"},travel:{km:"ទេសចរណ៍",en:"Travel SEA",c:"#0b8fb0"},useful:{km:"ការងារ និងព័ត៌មានមានប្រយោជន៍",en:"Working abroad & useful",c:"#b4560b"},people:{km:"មនុស្ស និងវប្បធម៌",en:"People & culture",c:"#d81e3c"}};
-const ACC={news:{km:"ខ្មែរ-អាស៊ី",en:"Khmer-Asian News",h:"@khmerasian",i:"logo"},radar:{km:"រ៉ាដាប្រធានបទក្តៅ",en:"Talking-points radar",h:"@radar.khmerasian",i:"radar"}};
+const ACC={news:{km:"ខ្មែរ-អាស៊ី",en:"Khmer-Asian News",h:"@khmerasian",i:"logo"},radar:{km:"រ៉ាដាប្រធានបទថ្មីៗ",en:"Talking-points radar",h:"@radar.khmerasian",i:"radar"}};
 const POSTS=[
- {id:"tourism",acc:"news",topic:"travel",hrs:1,n:6,c:{like:18,rp:6,bm:9},
+ {id:"tourism",acc:"news",topic:"travel",hrs:1,n:6,c:{like:0,rp:0,bm:0},
   km:{s:"📊 ភ្ញៀវទេសចរបរទេសជាង ៥២% ដែលមកកម្ពុជាក្នុងរយៈពេល ១០ ខែ មកពីវៀតណាម និងចិន ខណៈភ្ញៀវថៃស្ទើរតែបាត់។ តើអ្នកប្រកបរបរទេសចរណ៍គួរដឹងអ្វីខ្លះ?",
    h:"វៀតណាម និងចិន នាំភ្ញៀវទេសចរជាងពាក់កណ្តាលមកកម្ពុជា ខណៈភ្ញៀវថៃធ្លាក់ចុះខ្លាំង៖ តើមានន័យយ៉ាងណាសម្រាប់អ្នកប្រកបរបរទេសចរណ៍?",
    body:["យោងតាមរបាយការណ៍ក្រសួងទេសចរណ៍ ដែលចេញផ្សាយនៅថ្ងៃទី៣០ ខែវិច្ឆិកា កម្ពុជាបានទទួលភ្ញៀវទេសចរអន្តរជាតិចំនួន ២ ៧២៦ ៤៣៩ នាក់ ក្នុងរយៈពេល ១០ ខែដំបូងនៃឆ្នាំ២០២៦ ធ្លាក់ចុះ ៤២,៦% បើធៀបនឹង ៤ ៧៥០ ០៧៥ នាក់ ក្នុងរយៈពេលដូចគ្នាឆ្នាំមុន។",
@@ -238,7 +243,7 @@ const POSTS=[
     "Still far below last year: in 2025 Cambodia received 5.57 million visitors and about $3.87 billion in revenue. This year it has already lost more than 2 million arrivals."]},
   src:[["The Star","https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/02/vietnam-china-account-for-over-half-of-tourist-arrivals-in-cambodia-as-thai-market-collapses"],["Xinhua","https://english.news.cn/20261130/c6e32368379947e78af4d1d7d2fbdb29/c.html"],["Asia Daily","https://asiadaily.org/news/22035/"],["Travel And Tour World","https://www.travelandtourworld.com/news/article/china-surpasses-others-in-top-3-market-losses-as-cambodia-tourism-arrivals-plunge-42-6/"]],
   media:[]},
- {id:"aon",acc:"news",topic:"invest",hrs:2,n:7,c:{like:9,rp:4,bm:6},
+ {id:"aon",acc:"news",topic:"invest",hrs:2,n:7,c:{like:0,rp:0,bm:0},
   km:{s:"🏗️ ក្រុមហ៊ុន Aon ដាក់ចេញការធានារ៉ាប់រងរហូតដល់ ១ ពាន់លានដុល្លារ សម្រាប់គម្រោងមជ្ឈមណ្ឌលទិន្នន័យនៅអាស៊ី។ ពន្យល់ងាយៗ៖ វាជាអ្វី ហើយពាក់ព័ន្ធអ្វីជាមួយកម្ពុជា?",
    h:"Aon ដាក់ចេញការធានារ៉ាប់រងរហូតដល់ ១ ពាន់លានដុល្លារ សម្រាប់មជ្ឈមណ្ឌលទិន្នន័យនៅអាស៊ី៖ តើវាគ្របដណ្តប់អ្វីខ្លះ?",
    body:["ក្រុមហ៊ុនប្រឹក្សា និងជើងសារធានារ៉ាប់រង Aon បានដាក់ចេញនៅប្រទេសសិង្ហបុរី កាលពីថ្ងៃទី១ ខែធ្នូ ឆ្នាំ២០២៦ នូវកញ្ចប់ធានារ៉ាប់រងសម្រាប់គម្រោងសាងសង់មជ្ឈមណ្ឌលទិន្នន័យ (data centre) នៅទូទាំងអាស៊ី ដោយមានទំហំធានារ៉ាប់រងដែលបានព្រមព្រៀងជាមុន រហូតដល់ ១ ពាន់លានដុល្លារ។",
@@ -257,7 +262,7 @@ const POSTS=[
     "For young Cambodians: more data centres in the region could mean more demand for skills in electrical work, cooling systems, networking and IT security."]},
   src:[["Vietnam Investment Review","https://vir.com.vn/aon-launches-1-billion-asia-data-centre-insurance-facility-166330.html"],["TNGlobal","https://technode.global/2026/12/01/aon-launches-asia-data-center-insurance-facility-with-1b-pre-agreed-capacity/"],["CRN Asia","https://www.crnasia.com/news/2026/data-center/aon-launches-asia-data-center-insurance-facility-with-up-to"],["Insurance Business Asia","https://www.insurancebusinessmag.com/asia/news/construction/aon-launches-us1-billion-data-centre-insurance-facility-for-asia-599476.aspx"]],
   media:[]},
- {id:"wedding",acc:"news",topic:"people",hrs:20,n:6,c:{like:212,rp:58,bm:31},
+ {id:"wedding",acc:"news",topic:"people",hrs:20,n:6,c:{like:0,rp:0,bm:0},
   km:{s:"🎉 អាពាហ៍ពិពាហ៍ប្រពៃណីខ្មែរ ត្រូវបានចុះក្នុងបញ្ជីបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់យូណេស្កូ។ តើមានន័យយ៉ាងណាសម្រាប់ប្រជាជនកម្ពុជា?",
    h:"អាពាហ៍ពិពាហ៍ប្រពៃណីខ្មែរ ក្លាយជាបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ៖ តើមានន័យយ៉ាងណាសម្រាប់ប្រជាជនកម្ពុជា?",
    body:["អង្គការយូណេស្កូ (UNESCO) បានដាក់បញ្ចូល «អាពាហ៍ពិពាហ៍ប្រពៃណីខ្មែរ» ក្នុងបញ្ជីតំណាងនៃបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ កាលពីថ្ងៃទី២ ខែធ្នូ ឆ្នាំ២០២៦ ក្នុងសម័យប្រជុំលើកទី២១ នៃគណៈកម្មាធិការអន្តររដ្ឋាភិបាល នៅទីក្រុងស៊ៀម៉ិន ប្រទេសចិន។",
@@ -276,10 +281,30 @@ const POSTS=[
     "In Phnom Penh: temporary traffic diversions for the celebration. Check the official notice before travelling."]},
   src:[["CNC","https://t.me/cnc_hotnews/130199"],["Fresh News","https://t.me/freshnewsasia/310739"],["Post Khmer","https://t.me/khmerpost/54882"],["Khmer Times","https://www.khmertimeskh.com/502065487/traditional-khmer-wedding-inscribed-on-unesco-intangible-cultural-heritage-list"],["Kiripost","https://kiripost.com/stories/khmer-wedding-traditions-inscribed-on-unesco-heritage-list"]],
   media:[["📷 CNC","https://t.me/cnc_hotnews/130199"],["🎬 Post Khmer","https://t.me/khmerpost/54882"],["🎬 Kampuchea Thmey","https://t.me/kampucheathmeytv/22058"]]},
- {id:"laos",acc:"radar",topic:"economy",hrs:5,n:9,c:{like:41,rp:12,bm:9},km:{s:"វិក្កយបត្រអគ្គិសនី ធ្វើឱ្យអតិផរណានៅឡាវ នៅតែ ៧,៧% ក្នុងខែវិច្ឆិកា"},en:{s:"Electricity bills keep Laos inflation stuck at 7.7% in November"},src:[["IntelliNews","#"],["The Star","#"],["The Edge Malaysia","#"]]},
- {id:"vndc",acc:"radar",topic:"invest",hrs:6,n:8,c:{like:37,rp:15,bm:22},km:{s:"មជ្ឈមណ្ឌលទិន្នន័យ AI តម្លៃ ៤៨០ លានដុល្លាររបស់វៀតណាម ជិតចាប់ផ្តើមសាងសង់"},en:{s:"Vietnam's $480 million AI data centre is about to break ground"},src:[["VnExpress","#"],["Politico","#"],["TNGlobal","#"]]},
- {id:"sgvn",acc:"radar",topic:"invest",hrs:7,n:6,c:{like:19,rp:6,bm:4},km:{s:"សិង្ហបុរី និងវៀតណាម ចុះកិច្ចព្រមព្រៀងគាំទ្រអាជីវកម្ម និងប្រេងឥន្ធនៈអាកាសចរណ៍បៃតង"},en:{s:"Singapore and Vietnam sign deals on business support and green aviation fuel"},src:[["The Straits Times","#"],["Kiripost","#"],["Phnom Penh Post","#"]]},
- {id:"funan",acc:"radar",topic:"economy",hrs:8,n:2,c:{like:64,rp:21,bm:11},km:{s:"អ្នកជំនាញ៖ ព្រែកជីកហ្វូណន តេជោ នឹងជំរុញពាណិជ្ជកម្ម វិនិយោគ និងកំណើនសេដ្ឋកិច្ច"},en:{s:"Experts: Funan Techo canal to drive trade, investment and growth"},src:[["BTV","#"],["Khmer Times","#"]]}];
+ {id:"laos",acc:"radar",topic:"economy",hrs:5,n:5,c:{like:0,rp:0,bm:0},
+  km:{s:"វិក្កយបត្រអគ្គិសនី ធ្វើឱ្យអតិផរណានៅឡាវ នៅតែ ៧,៧% ក្នុងខែវិច្ឆិកា",
+   b:"អតិផរណានៅឡាវក្នុងខែវិច្ឆិកា ឆ្នាំ២០២៦ នៅតែស្ថិតក្នុងកម្រិត ៧,៧% ដដែល ដូចខែតុលា នេះបើតាមការិយាល័យស្ថិតិឡាវ។ ក្រុមទំនិញដែលឡើងថ្លៃខ្លាំងជាងគេ គឺលំនៅដ្ឋាន ទឹក អគ្គិសនី និងហ្គាស ដែលកើនឡើង ២៨,៤% បន្ទាប់ពីរដ្ឋាភិបាលដំឡើងថ្លៃអគ្គិសនី ដើម្បីពង្រឹងហិរញ្ញវត្ថុក្រុមហ៊ុនអគ្គិសនីរដ្ឋ EDL។ អតិផរណាមធ្យមរយៈពេល ១១ ខែ ស្ថិតនៅ ៧,៨% ខ្ពស់ជាងគោលដៅរបស់ធនាគារកណ្តាលឡាវ ដែលចង់រក្សាឱ្យនៅក្រោម ៧%។ សម្រាប់ពលករ និងឈ្មួញខ្មែរដែលធ្វើការ ឬរកស៊ីនៅឡាវ ថ្លៃជីវភាពនៅទីនោះនៅតែខ្ពស់។"},
+  en:{s:"Electricity bills keep Laos inflation stuck at 7.7% in November",
+   b:"Laos' inflation held at 7.7% in November 2026, unchanged from October, according to the Lao Statistics Bureau. The steepest rise was in housing, water, electricity and gas, up 28.4%, after the government raised power tariffs to shore up the finances of the state utility EDL. Average inflation over 11 months stood at 7.8%, above the central bank's goal of keeping it below 7%. For Cambodians working or trading in Laos, living costs there remain high."},
+  src:[["Xinhua","https://english.news.cn/asiapacific/20261127/74af176a08804f798b478f4b9e6a4620/c.html"],["Laotian Times","https://laotiantimes.com/2026/11/30/laos-inflation-holds-at-7-7-percent-in-november-as-electricity-costs-keep-rising/"],["Asia Daily","https://asiadaily.org/news/21659/"],["Lao Youth Radio","https://laoyouth-radio.com/flash-news/2026/11/27/10021/laos-inflation-for-november-2026-stands-at-7-7-with-electricity-and-fuel-prices-remaining-key-factors/"],["bne IntelliNews","https://www.intellinews.com/"]]},
+ {id:"vndc",acc:"radar",topic:"invest",hrs:6,n:4,c:{like:0,rp:0,bm:0},
+  km:{s:"វៀតណាម បើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យ AI តម្លៃ ៤៨០ លានដុល្លារ",
+   b:"ក្រុមហ៊ុនបណ្តាក់ទុនរួម StarMason រវាង Sembcorp Development របស់សិង្ហបុរី (៤៩%) និង BB Holding របស់វៀតណាម (៥១%) បានបើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យខ្នាតធំ នៅឧទ្យានបច្ចេកវិទ្យាខ្ពស់សៃហ្គន ទីក្រុងហូជីមិញ កាលពីថ្ងៃទី៣ ខែធ្នូ។ គម្រោងនេះមានទុនវិនិយោគប្រមាណ ៤៨០ លានដុល្លារ លើផ្ទៃដី ៤,៥ ហិកតា ចាប់ផ្តើមដោយសមត្ថភាព ៦០ មេហ្គាវ៉ាត់ និងអាចពង្រីកដល់ ៩០ មេហ្គាវ៉ាត់។ ដំណាក់កាលទី១ រំពឹងថានឹងដំណើរការក្នុងឆមាសទី១ ឆ្នាំ២០២៩ ដើម្បីបម្រើ AI និងសេវា cloud។ នេះជាសញ្ញាមួយនៃការប្រកួតប្រជែងក្នុងតំបន់ ដើម្បីទាក់ទាញការវិនិយោគហេដ្ឋារចនាសម្ព័ន្ធឌីជីថល។"},
+  en:{s:"Vietnam breaks ground on $480 million AI data centre",
+   b:"StarMason, a joint venture of Singapore's Sembcorp Development (49%) and Vietnam's BB Holding (51%), broke ground on 3 December on a hyperscale data centre at Saigon Hi-Tech Park in Ho Chi Minh City. The project, worth about $480 million on 4.5 hectares, starts at 60 MW of IT capacity and can expand to 90 MW. The first phase is expected to go live in the first half of 2029, serving AI and cloud computing. It is one more sign of the regional race to attract digital-infrastructure investment."},
+  src:[["TechRepublic","https://www.techrepublic.com/article/news-vietnam-ai-data-center-groundbreaking-apac/"],["TNGlobal","https://technode.global/2026/11/30/vietnam-hcmc-to-begin-building-480m-data-center-on-december-3/"],["Vietnam Investment Review","https://vir.com.vn/ho-chi-minh-city-data-centre-set-to-break-ground-on-december-3-166084.html"],["Lao Dong","https://news.laodong.vn/cong-nghe/trung-tam-du-lieu-480-trieu-usd-khoi-cong-tai-tphcm-1810725.ldo"]]},
+ {id:"sgvn",acc:"radar",topic:"invest",hrs:7,n:3,c:{like:0,rp:0,bm:0},
+  km:{s:"សិង្ហបុរី និងវៀតណាម ចុះកិច្ចព្រមព្រៀងគាំទ្រអាជីវកម្ម និងប្រេងឥន្ធនៈអាកាសចរណ៍បៃតង",
+   b:"សិង្ហបុរី និងវៀតណាម បានចុះកិច្ចព្រមព្រៀងពីរ ក្នុងកិច្ចប្រជុំថ្នាក់រដ្ឋមន្ត្រីស្តីពីការតភ្ជាប់ លើកទី២០ នៅថ្ងៃទី២ ខែធ្នូ។ ទីមួយ អនុស្សរណៈយោគយល់គ្នារវាង Enterprise Singapore និងទីភ្នាក់ងារវិនិយោគបរទេសរបស់វៀតណាម ធ្វើបច្ចុប្បន្នភាព «អង្គភាពសិង្ហបុរី» ដែលជួយក្រុមហ៊ុនសិង្ហបុរីវិនិយោគនៅវៀតណាម។ ទីពីរ Petrolimex, Keppel និង SCIC បានចុះលិខិតបង្ហាញឆន្ទៈ ដើម្បីរួមគ្នាអភិវឌ្ឍផ្នែកកែច្នៃបឋម នៃគម្រោងប្រេងឥន្ធនៈអាកាសចរណ៍និរន្តរភាព (SAF) នៅវៀតណាម។ នាយករដ្ឋមន្ត្រីសិង្ហបុរី លោក Lawrence Wong ទៅទស្សនកិច្ចវៀតណាមនៅថ្ងៃទី៣ ខែធ្នូ សម្រាប់កិច្ចប្រជុំថ្នាក់ដឹកនាំប្រចាំឆ្នាំលើកទី៣។"},
+  en:{s:"Singapore and Vietnam sign deals on business support and green aviation fuel",
+   b:"Singapore and Vietnam signed two agreements at their 20th Connectivity Ministerial Meeting on 2 December. An MOU between Enterprise Singapore and Vietnam's Foreign Investment Agency updates the \"Singapore Unit\" that helps Singapore companies invest in Vietnam. Petrolimex, Keppel and Vietnam's State Capital Investment Corporation also signed a memorandum of intent to jointly develop the pretreatment unit of a sustainable aviation fuel (SAF) project in Vietnam. Singapore's Prime Minister Lawrence Wong visits Vietnam on 3 December for the third annual leaders' meeting."},
+  src:[["AsiaOne","https://www.asiaone.com/singapore/singapore-vietnam-connectivity-meeting-investments-green-jet-fuel"],["VietnamPlus","https://en.vietnamplus.vn/vietnam-singapore-convene-20th-connectivity-ministerial-meeting-post356438.vnp"],["AsiaOne (PM Wong's visit)","https://www.asiaone.com/singapore/lawrence-wong-visit-vietnam-annual-leaders-meeting"]]},
+ {id:"funan",acc:"radar",topic:"economy",hrs:8,n:3,c:{like:0,rp:0,bm:0},
+  km:{s:"ព្រែកជីកហ្វូណនតេជោ ចាប់ផ្តើមសាងសង់ផ្នែកទី២ នៅ ១១ ទីតាំង",
+   b:"ការសាងសង់ផ្នែកទី២ នៃព្រែកជីកហ្វូណនតេជោ បានចាប់ផ្តើមនៅថ្ងៃទី៣០ ខែវិច្ឆិកា នៅ ១១ ទីតាំង ចាប់ពីស្រុកកោះធំ ខេត្តកណ្តាល ឆ្លងកាត់តាកែវ កំពត រហូតដល់កែប ដោយប្រើគ្រឿងចក្រប្រមាណ ១ ០០០ គ្រឿង។ ផ្នែកនេះមានប្រវែង ១៥១ គីឡូម៉ែត្រ ក្រោមភាពជាដៃគូក្នុងស្រុក-បរទេស ៥១-៤៩ និងប្រាក់កម្ចីពីចិនជិត ១ ពាន់លានដុល្លារ នេះបើតាម Khmer Times។ អ្នកជំនាញដែល BTV បានសម្ភាសន៍ ថាព្រែកជីកនេះនឹងជំរុញពាណិជ្ជកម្ម ការវិនិយោគ និងកំណើនសេដ្ឋកិច្ច។ ទោះជាយ៉ាងណា CamboJA News រាយការណ៍ថា ការងារផ្នែកទី១ នៅតែជាប់គាំង ព្រោះសំណងសម្រាប់ប្រជាពលរដ្ឋរងផលប៉ះពាល់ មិនទាន់បានទូទាត់គ្រប់គ្រាន់។"},
+  en:{s:"Funan Techo Canal starts section two at 11 sites",
+   b:"Construction of the second section of the Funan Techo Canal began on 30 November at 11 sites, from Koh Thom district in Kandal through Takeo and Kampot to Kep, with about 1,000 machines. The 151-km section is built under a 51-49 domestic-foreign partnership backed by nearly $1 billion in Chinese loans, Khmer Times reported. Experts interviewed by BTV said the canal will drive trade, investment and growth. CamboJA News reported, however, that work on section one remains stalled because compensation for affected residents has not been fully paid."},
+  src:[["Khmer Times","https://www.khmertimeskh.com/502064209/funan-techo-canal-enters-phase-two-across-11-sites"],["BTV","https://t.me/BTVNEWSGlobal/9766"],["CamboJA News (via ByteWire)","https://bytewire.news/construction-begins-at-11-sites-on-funan-techo-canal-section-two-as-first-section-stalls-over-unpaid-compensation/"]]}];
 const IC={home:'<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',talk:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="m12 12 6-6"/>',
  feeds:'<path d="M4 6h16M4 12h16M4 18h10"/>',saved:'<path d="M6 3h12v18l-6-4-6 4z"/>',reply:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
  rp:'<path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/>',like:'<path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/>',
@@ -303,8 +328,8 @@ const save=()=>{try{localStorage.setItem("kan2",JSON.stringify({lang,mine}))}cat
 const t=k=>T[lang][k];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const on=(p,k)=>!!(mine[p.id]&&mine[p.id][k]);
-const cnt=(p,k)=>p.c[k]+(on(p,k)?1:0);
-const url=p=>"https://khmerasian.news/"+p.id;
+const cnt=(p,k)=>{const n=p.c[k]+(on(p,k)?1:0);return n||""};
+const url=p=>location.origin+location.pathname+"#"+p.id;
 function toast(m){const el=document.getElementById("toast");el.textContent=m;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),1800)}
 function acts(p){return `<div class="acts">
  <button class="act" data-a="reply" data-id="${p.id}" aria-label="${esc(t("reply"))}">${svg("reply")}<span>${visible(p.id).length||esc(t("reply"))}</span></button>
@@ -317,11 +342,11 @@ function head(p){const a=ACC[p.acc];return `<div class="meta"><b>${esc(a[lang])}
 function tagRow(p){return `<div class="tags"><button class="tag" data-topic="${p.topic}">#${esc(TOP[p.topic][lang].replace(/\s+/g,""))}</button></div>`}
 function tgEmbed(post){return `<div class="tgembed" data-tg="${esc(post)}"></div>`}
 function src0(p){return p.media[0][0].replace(/^\S+\s/,"")}
-function media(p){if(!p.media||!p.media.length)return `<div class="card"><div class="ct"><b>${esc(p[lang].h)}</b><small>khmerasian.news · ${esc(t("readThread"))}</small></div></div>`;if(LIVE)return `<div class="card">${tgEmbed(p.media[0][1].replace("https://t.me/",""))}<div class="ct"><b>${esc(p[lang].h)}</b><small>khmerasian.news · ${esc(t("readThread"))}</small></div></div>`;return `<div class="card"><div class="weave" role="img" aria-label="${esc(t("embedT"))}"><div class="emb"><b>${esc(t("embedT"))} ${esc(src0(p))}</b>${esc(t("embedP"))}</div></div>
- <div class="ct"><b>${esc(p[lang].h)}</b><small>khmerasian.news · ${esc(t("readThread"))}</small></div></div>`}
+function media(p){if(!p.media||!p.media.length)return `<div class="card"><div class="ct"><b>${esc(p[lang].h)}</b><small>${esc(t("readThread"))}</small></div></div>`;if(LIVE)return `<div class="card">${tgEmbed(p.media[0][1].replace("https://t.me/",""))}<div class="ct"><b>${esc(p[lang].h)}</b><small>${esc(t("readThread"))}</small></div></div>`;return `<div class="card"><div class="weave" role="img" aria-label="${esc(t("embedT"))}"><div class="emb"><b>${esc(t("embedT"))} ${esc(src0(p))}</b>${esc(t("embedP"))}</div></div>
+ <div class="ct"><b>${esc(p[lang].h)}</b><small>${esc(t("readThread"))}</small></div></div>`}
 function postHTML(p){const L=p[lang];
  const body=p.acc==="news"?`<p class="txt">${esc(L.s)}</p>${tagRow(p)}${media(p)}`
-  :`<p class="txt">${esc(L.s)}</p>${tagRow(p)}<div class="quote">${esc(t("radarTxt").replace("{n}",p.n))}<div class="srcs">${p.src.map(s=>`<a href="${s[1]}" rel="noopener">${esc(s[0])}</a>`).join("")}</div></div>`;
+  :`<p class="txt"><b>${esc(L.s)}</b></p>${L.b?`<p class="brief">${esc(L.b)}</p>`:""}${tagRow(p)}<div class="quote">${esc(t("radarTxt").replace("{n}",p.n))}<div class="srcs">${p.src.map(s=>`<a href="${s[1]}" rel="noopener" target="_blank">${esc(s[0])} ↗</a>`).join("")}</div></div>`;
  return `<article class="post" data-open="${p.id}"><svg class="av"><use href="#${ACC[p.acc].i}"/></svg><div>${head(p)}${body}${acts(p)}</div></article>`}
 function threadHTML(p){const L=p[lang],a=ACC[p.acc];
  if(p.acc!=="news")return `<div class="thread">${postHTML(p)}${tg(p.id)}</div>`;
@@ -333,7 +358,7 @@ function threadHTML(p){const L=p[lang],a=ACC[p.acc];
  ${L.body.slice(1).map(x=>`<p>${esc(x)}</p>`).join("")}
  <p style="font-size:15px;color:var(--mute)">${esc(t("sources"))}:</p><div class="srcs" style="margin-bottom:12px">${p.src.map(s=>`<a href="${s[1]}" rel="noopener">${esc(s[0])}</a>`).join("")}</div>
  <div class="stamp">${esc(t("posted"))} · 3 ${lang==="km"?"ធ្នូ":"Dec"} 2026</div>
- <div class="stats"><span><b>${cnt(p,"rp")}</b> ${esc(t("reposts"))}</span><span><b>${cnt(p,"like")}</b> ${esc(t("likes"))}</span><span><b>${cnt(p,"bm")}</b> ${esc(t("saves"))}</span></div>
+ <div class="stats"><span><b>${cnt(p,"rp")||0}</b> ${esc(t("reposts"))}</span><span><b>${cnt(p,"like")||0}</b> ${esc(t("likes"))}</span><span><b>${cnt(p,"bm")||0}</b> ${esc(t("saves"))}</span></div>
  ${acts(p)}</div>${tg(p.id)}</div>`}
 function visible(pid){return comments.filter(c=>c.post===pid&&!modS.removed[c.id]&&(!c.held||modS.approved[c.id]||c.author===me||owner))}
 function ago(at){const m=Math.max(0,Math.round((Date.now()-at)/60000));return m<1?t("now"):m<60?m+t("m"):m<1440?Math.round(m/60)+t("h"):new Date(at).toLocaleDateString(lang==="km"?"km-KH":"en-GB",{day:"numeric",month:"short"})}
@@ -388,6 +413,7 @@ function watchHTML(){const st=wState();let h="";
  return h+`<p class="wnote">${esc(t("wNote"))}</p>`}
 let wLastState=null;
 setInterval(()=>{if(view!=="watch"||thread)return;const st=wState();if(st!==wLastState&&!playing.size){render();return}const el=document.getElementById("wLeft");if(el)el.textContent=t("wOpensS").replace("{t}",left())},30000);
+function footLinks(){return [["about.html","fAbout"],["policy.html","fPolicy"],["privacy.html","fPrivacy"],["terms.html","fTerms"],["about.html#contact","fContact"],["sitemap.html","fMap"]].map(([h,k])=>`<a href="${h}">${esc(t(k))}</a>`).join("")+`<span style="color:var(--mute)">© 2026</span>`}
 function list(){let ps=POSTS.slice();
  if(view==="talk")ps=ps.filter(p=>p.acc==="radar").sort((a,b)=>b.n-a.n);
  if(view==="saved")ps=ps.filter(p=>on(p,"bm"));
@@ -422,6 +448,8 @@ function render2(){
    <div class="lang mlang" role="group" aria-label="Language" style="margin:0 0 0 auto;display:"><button data-lang="km" aria-pressed="${lang==="km"}">ខ្មែរ</button><button data-lang="en" aria-pressed="${lang==="en"}">EN</button></div>
    <span class="preview">${esc(t("preview"))}</span></div><div class="feeds" role="group">${tabs}</div></div>
    ${view==="watch"?(wLastState=wState(),watchHTML()):view==="mod"?modHTML():ps.length?ps.map(postHTML).join(""):`<p class="empty">${esc(view==="saved"?t("savedNone"):q?t("noResult"):t("none"))}</p>`}`}
+ document.getElementById("flinks").innerHTML=footLinks();
+ if(!thread){col.insertAdjacentHTML("beforeend",`<nav class="mfoot flinks" aria-label="Site">${footLinks()}</nav>`)}
  document.getElementById("trend").innerHTML=POSTS.slice().sort((a,b)=>b.n-a.n).slice(0,4).map((p,i)=>`<li data-open="${p.id}">${esc((p[lang].h||p[lang].s))}<small>${i+1} · ${p.n} ${esc(t("outlets"))}</small></li>`).join("");
  document.getElementById("feedList").innerHTML=Object.entries(TOP).map(([k,v])=>`<button class="fd" data-topic="${k}"><i style="background:${v.c}">${esc(v.en[0])}</i><span>${esc(v[lang])}<small>${POSTS.filter(p=>p.topic===k).length} ${lang==="km"?"ប៉ុស្តិ៍":"posts"}</small></span></button>`).join("");
 }
@@ -441,7 +469,7 @@ document.addEventListener("click",e=>{
  if(d.a==="ep"&&d.s){const w=allPicks().find(x=>x.id===d.s);const n=+d.n;if(w&&n>=1&&n<=w.episodes.length){setProg(w,n);playing.add(w.id);const a=document.getElementById("wc-"+w.id);if(a)a.outerHTML=wCard(w)}return}
  if(d.a==="play"&&d.id){playing.add(d.id);const w=allPicks().find(x=>x.id===d.id);const box=document.getElementById("wp-"+d.id);if(box&&w)box.innerHTML=wCard(w).match(/<iframe[\s\S]*?<\/iframe>/)[0];return}
  if(d.a==="more"){shareFor=shareFor===d.id?null:d.id;render();return}
- if(d.a==="copy"){const u="https://khmerasian.news/"+d.id;try{navigator.clipboard.writeText(u).then(()=>toast(t("copied")),()=>toast(u))}catch(err){toast(u)}return}
+ if(d.a==="copy"){const u=location.origin+location.pathname+"#"+d.id;try{navigator.clipboard.writeText(u).then(()=>toast(t("copied")),()=>toast(u))}catch(err){toast(u)}return}
  if(d.open){if(thread!==d.open){draft="";replyTo=null}thread=d.open;render();scrollTo(0,0);return}
  if(el.id==="tgCta"){toast(t("tgS"));return}
 });
@@ -479,6 +507,7 @@ async function initDB(){
  render();
 }
 document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim();if(thread)thread=null;render()});
+{const h=decodeURIComponent(location.hash.slice(1));if(h&&POSTS.some(x=>x.id===h))thread=h}
 render();
 initDB();
 fetch("watch.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.picks)){W=j;render()}}).catch(()=>{});
