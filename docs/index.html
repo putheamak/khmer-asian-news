@@ -278,7 +278,7 @@ const T={
   pDelAgain:"Tap again to delete",pModPosts:"Posts waiting for review",rHead:"Each source's headline",rNoAI:"Found automatically by our radar (no AI). The headlines below are each outlet's own.",rUpd:"Updated",rOfficial:"🏛 State media also reports this",wEp:"Ep",wNext:"Next episode ▶",wOf:"of",wDone:"Complete series",wAvail:"Episodes 1–{n} available, in order"}};
 const TOP={economy:{km:"សេដ្ឋកិច្ច",en:"Economy",c:"#0a2f9e"},invest:{km:"វិនិយោគ និងពាណិជ្ជកម្ម",en:"Invest & trade",c:"#13a36b"},travel:{km:"ទេសចរណ៍",en:"Travel SEA",c:"#0b8fb0"},useful:{km:"ការងារ និងព័ត៌មានមានប្រយោជន៍",en:"Working abroad & useful",c:"#b4560b"},people:{km:"មនុស្ស និងវប្បធម៌",en:"People & culture",c:"#d81e3c"}};
 const ACC={news:{km:"ខ្មែរ-អាស៊ី",en:"Khmer-Asian News",h:"@khmerasian",i:"logo"},radar:{km:"រ៉ាដាប្រធានបទថ្មីៗ",en:"Talking-points radar",h:"@radar.khmerasian",i:"radar"}};
-const POSTS=[
+let POSTS=[
  {id:"tourism",acc:"news",topic:"travel",hrs:1,n:6,c:{like:0,rp:0,bm:0},
   km:{s:"📊 ភ្ញៀវទេសចរបរទេសជាង ៥២% ដែលមកកម្ពុជាក្នុងរយៈពេល ១០ ខែ មកពីវៀតណាម និងចិន ខណៈភ្ញៀវថៃស្ទើរតែបាត់។ តើអ្នកប្រកបរបរទេសចរណ៍គួរដឹងអ្វីខ្លះ?",
    h:"វៀតណាម និងចិន នាំភ្ញៀវទេសចរជាងពាក់កណ្តាលមកកម្ពុជា ខណៈភ្ញៀវថៃធ្លាក់ចុះខ្លាំង៖ តើមានន័យយ៉ាងណាសម្រាប់អ្នកប្រកបរបរទេសចរណ៍?",
@@ -377,6 +377,9 @@ let comments=[],modS={removed:{},approved:{}},reported={},names={},draft="",repl
 const COLORS=["#0a2f9e","#d81e3c","#13a36b","#0b8fb0","#b4560b","#7a3cc2"];
 const HOLD=[/https?:\/\//i,/www\./i,/t\.me\//i,/\.(com|net|org|kh)\b/i,/(\+?855|0)[ -]?\d{2}[ -]?\d{3}[ -]?\d{3,4}/,/\d{8,}/,/គណបក្ស|បោះឆ្នោត|បក្ស|ប្រឆាំង|party|election|opposition/i];
 let lang="km",view="home",feed="foryou",topicF=null,thread=null,q="",shareFor=null;
+{const base=Date.parse("2026-12-03T12:00:00+07:00");for(const p of POSTS)if(!p.ts){p.ts=(base-p.hrs*36e5)/1000}}
+function ageAll(){const now=Date.now();for(const p of POSTS)if(p.ts)p.hrs=Math.max(0,Math.round((now/1000-p.ts)/3600))}
+ageAll();setInterval(ageAll,6e5);
 let mine={};
 try{const s=JSON.parse(localStorage.getItem("kan2")||"{}");lang=s.lang||lang;mine=s.mine||{}}catch(e){}
 const save=()=>{try{localStorage.setItem("kan2",JSON.stringify({lang,mine}))}catch(e){}};
@@ -393,7 +396,7 @@ function acts(p){return `<div class="acts">
  <button class="act bm${on(p,"bm")?" on":""}" data-a="bm" data-id="${p.id}" aria-pressed="${on(p,"bm")}" aria-label="${esc(t("save"))}">${svg("bm")}</button>
  <button class="act" data-a="more" data-id="${p.id}" aria-label="${esc(t("copy"))}">${svg("more")}</button></div>
  <div class="share${shareFor===p.id?" open":""}"><a href="https://t.me/share/url?url=${encodeURIComponent(url(p))}" rel="noopener">Telegram</a><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url(p))}" rel="noopener">Facebook</a><button data-a="copy" data-id="${p.id}">${esc(t("copy"))}</button></div>`}
-function head(p){const a=ACC[p.acc];return `<div class="meta"><b>${esc(a[lang])}</b><span>${a.h}</span><span>· ${p.hrs}${esc(t("h"))}</span>${p.acc==="radar"?`<span class="badge">${p.n} ${esc(t("outlets"))}</span>`:""}</div>`}
+function head(p){const a=ACC[p.acc];return `<div class="meta"><b>${esc(a[lang])}</b><span>${a.h}</span><span>· ${p.ts?esc(ago(p.ts*1000)):p.hrs+esc(t("h"))}</span>${p.acc==="radar"?`<span class="badge">${p.n} ${esc(t("outlets"))}</span>`:""}</div>`}
 function tagRow(p){return `<div class="tags"><button class="tag" data-topic="${p.topic}">#${esc(TOP[p.topic][lang].replace(/\s+/g,""))}</button></div>`}
 function tgEmbed(post){return `<div class="tgembed" data-tg="${esc(post)}"></div>`}
 function src0(p){return p.media[0][0].replace(/^\S+\s/,"")}
@@ -401,7 +404,9 @@ function media(p){if(!p.media||!p.media.length)return `<div class="card"><div cl
  <div class="ct"><b>${esc(p[lang].h)}</b><small>${esc(t("readThread"))}</small></div></div>`}
 function postHTML(p){const L=p[lang];
  const body=p.acc==="news"?`<p class="txt">${esc(L.s)}</p>${tagRow(p)}${media(p)}`
-  :`<p class="txt"><b>${esc(L.s)}</b></p>${L.b?`<p class="brief">${esc(L.b)}</p>`:""}${tagRow(p)}<div class="quote">${esc(t("radarTxt").replace("{n}",p.n))}<div class="srcs">${p.src.map(s=>`<a href="${s[1]}" rel="noopener" target="_blank">${esc(s[0])} ↗</a>`).join("")}</div></div>`;
+  :`<p class="txt"><b>${esc(L.s)}</b></p>${L.b?`<p class="brief">${esc(L.b)}</p>`:""}${tagRow(p)}<div class="quote">${esc(t("radarTxt").replace("{n}",p.n))}${p.refs
+   ?`<ul class="rrefs">${p.refs.map(x=>`<li><a href="${esc(x.link)}" rel="noopener nofollow" target="_blank"><b>${esc(x.source)}</b> — ${esc(x.title)} ↗</a></li>`).join("")}</ul>${p.official?`<div class="small muted">${esc(t("rOfficial"))}</div>`:""}<div class="small muted">${esc(t("rNoAI"))}</div>`
+   :`<div class="srcs">${p.src.map(s=>`<a href="${s[1]}" rel="noopener" target="_blank">${esc(s[0])} ↗</a>`).join("")}</div>`}</div>`;
  return `<article class="post" data-open="${p.id}"><svg class="av"><use href="#${ACC[p.acc].i}"/></svg><div>${head(p)}${body}${acts(p)}</div></article>`}
 function threadHTML(p){const L=p[lang],a=ACC[p.acc];
  if(p.acc!=="news")return `<div class="thread">${postHTML(p)}${tg(p.id)}</div>`;
@@ -589,31 +594,29 @@ function shareIn(){const s=new URLSearchParams(location.search);if(!s.has("share
 async function initPosts(){await loadMe();await Promise.all([loadFeed(),loadMod()]);render();shareIn()}
 
 let RADAR=null;
-function radarHTML(r){const n=r.outlets;const tg=(r.topics||[]).filter(k=>TOP[k]).slice(0,2).map(k=>`<button class="tag" data-topic="${k}">#${esc(TOP[k][lang].replace(/\s+/g,""))}</button>`).join("");
- const lead=r.refs[0]||{source:"",title:r.title,link:"#"};
- return `<article class="post rdr"><svg class="av"><use href="#${ACC.radar.i}"/></svg><div>
-  <div class="meta"><b>${esc(ACC.radar[lang])}</b><span>${ACC.radar.h}</span><span>· ${esc(ago(Date.parse(r.latest||RADAR.updated)))}</span><span class="pill">${n} ${esc(t("outlets"))}</span></div>
-  <p class="txt"><b>${esc(r.title)}</b></p><div class="tags">${tg}</div>
-  <div class="quote">${esc(t("radarTxt").replace("{n}",n))}
-   <ul class="rrefs">${r.refs.map(x=>`<li><a href="${esc(x.link)}" rel="noopener nofollow" target="_blank"><b>${esc(x.source)}</b> — ${esc(x.title)} ↗</a></li>`).join("")}</ul>
-   ${r.official?`<div class="small muted">${esc(t("rOfficial"))}</div>`:""}<div class="small muted">${esc(t("rNoAI"))}</div></div></div></article>`}
-function radarItems(){if(!RADAR)return [];let rs=RADAR.stories.slice();if(topicF)rs=rs.filter(r=>(r.topics||[]).includes(topicF));
- if(q){const s=q.toLowerCase();rs=rs.filter(r=>(r.title+" "+r.refs.map(x=>x.title+" "+x.source).join(" ")).toLowerCase().includes(s))}
- if(view==="talk")rs.sort((a,b)=>(a.lang===lang?0:1)-(b.lang===lang?0:1)||b.outlets-a.outlets);
- return rs.map(r=>({ts:Date.parse(r.latest||RADAR.updated)/1000,h:radarHTML(r)}))}
-function feedHTML(ps){if(RADAR&&["talk","home","feeds"].includes(view))ps=ps.filter(p=>p.acc!=="radar");
- let items=ps.map(p=>({ts:Date.now()/1000-p.hrs*3600,h:postHTML(p)}));
- if(RADAR&&["talk","home","feeds"].includes(view)){const ri=radarItems();if(view==="talk")return (ri.length?`<p class="wnote">${esc(t("rUpd"))} ${esc(ago(Date.parse(RADAR.updated)))} · ${esc(t("rNoAI"))}</p>`+ri.map(x=>x.h).join(""):`<p class="empty">${esc(q?t("noResult"):t("none"))}</p>`);items=items.concat(ri)}
+function radarPosts(j){const now=Date.now();return j.stories.map(r=>({id:"r"+r.key,acc:"radar",lang:r.lang,topic:(r.topics||[]).find(k=>TOP[k])||"economy",topics:r.topics||[],
+  hrs:Math.max(0,Math.round((now-Date.parse(r.latest||j.updated))/36e5)),ts:Date.parse(r.latest||j.updated)/1000,n:r.refs.length,c:{like:0,rp:0,bm:0},
+  km:{s:r.title,b:r.brief_km||""},en:{s:r.title,b:r.brief_en||""},src:r.refs.map(x=>[x.source,x.link]),refs:r.refs,official:!!r.official}))}
+function feedHTML(ps){let items=ps.map(p=>({ts:p.ts||Date.now()/1000-p.hrs*3600,score:forYou(p),h:postHTML(p)}));
  if(view==="home"||view==="feeds"){let up=UPOSTS.slice();if(topicF)up=up.filter(p=>p.topic===topicF);if(q){const s=q.toLowerCase();up=up.filter(p=>((p.text||"")+" "+((p.user||{}).name||"")).toLowerCase().includes(s))}
-  items=items.concat(up.map(p=>({ts:p.created,h:upHTML(p)})))}
- if(view!=="talk"&&view!=="saved")items.sort((a,b)=>b.ts-a.ts);
+  items=items.concat(up.map(p=>({ts:p.created,score:forYouUser(p),h:upHTML(p)})))}
+ if(view==="talk"&&RADAR&&!q)items.unshift({h:`<p class="wnote">${esc(t("rUpd"))} ${esc(ago(Date.parse(RADAR.updated)))} · ${esc(t("rNoAI"))}</p>`});
+ const head0=view==="talk"&&RADAR&&!q?items.shift():null;
+ if(view!=="saved")items.sort(feed==="latest"?(a,b)=>b.ts-a.ts:(a,b)=>b.score-a.score);
+ if(head0)items.unshift(head0);
  return items.length?items.map(x=>x.h).join(""):`<p class="empty">${esc(view==="saved"?t("savedNone"):q?t("noResult"):t("none"))}</p>`}
-function list(){let ps=POSTS.slice();
- if(view==="talk")ps=ps.filter(p=>p.acc==="radar").sort((a,b)=>b.n-a.n);
+// For you: what matters more comes first: our own stories, stories many outlets cover, the topics you like or save,
+// and newer before older. Latest: simply newest first.
+function topicLove(){const c={};for(const p of POSTS){const m=mine[p.id];if(m&&(m.like||m.bm||m.rp))c[p.topic]=(c[p.topic]||0)+1}return c}
+let _love=null;
+function forYou(p){const love=_love||(_love=topicLove());const age=p.ts?(Date.now()/1000-p.ts)/3600:p.hrs;
+ return (p.acc==="news"?6:0)+Math.min(p.n||0,8)*0.8+(love[p.topic]||0)*1.5+(p.official?0.5:0)-Math.min(age,72)/8}
+function forYouUser(p){return 3-Math.min((Date.now()/1000-p.created)/3600,72)/8}
+function list(){_love=null;let ps=POSTS.slice().filter(p=>!p.lang||p.lang===lang);
+ if(view==="talk")ps=ps.filter(p=>p.acc==="radar");
  if(view==="saved")ps=ps.filter(p=>on(p,"bm"));
- if(topicF)ps=ps.filter(p=>p.topic===topicF);
- if(feed==="latest")ps.sort((a,b)=>a.hrs-b.hrs);
- if(q){const s=q.toLowerCase();ps=ps.filter(p=>(p.km.s+" "+p.en.s+" "+(p.km.h||"")+" "+(p.en.h||"")).toLowerCase().includes(s))}
+ if(topicF)ps=ps.filter(p=>p.topic===topicF||(p.topics||[]).includes(topicF));
+ if(q){const s=q.toLowerCase();ps=ps.filter(p=>(p.km.s+" "+p.en.s+" "+(p.km.h||"")+" "+(p.en.h||"")+" "+(p.refs||[]).map(x=>x.source+" "+x.title).join(" ")).toLowerCase().includes(s))}
  return ps}
 function render(){
  const ta0=document.getElementById("cText");const hadF=ta0&&document.activeElement===ta0;const sel=ta0?[ta0.selectionStart,ta0.selectionEnd]:null;
@@ -645,8 +648,7 @@ function render2(){
    ${view==="watch"?(wLastState=wState(),watchHTML()):view==="profile"?profileHTML():view==="mod"?(MODQ.length?`<div class="wsec">${esc(t("pModPosts"))} (${MODQ.length})</div>`+MODQ.map(p=>upHTML(p,"mod")).join(""):"")+modHTML():feedHTML(ps)}`}
  document.getElementById("flinks").innerHTML=footLinks();
  if(!thread){col.insertAdjacentHTML("beforeend",`<nav class="mfoot flinks" aria-label="Site">${footLinks()}</nav>`)}
- document.getElementById("trend").innerHTML=RADAR?RADAR.stories.slice().sort((a,b)=>(a.lang===lang?0:1)-(b.lang===lang?0:1)||b.outlets-a.outlets).slice(0,4).map((r,i)=>`<li><a href="${esc((r.refs[0]||{}).link||"#")}" rel="noopener nofollow" target="_blank" style="color:inherit;text-decoration:none">${esc(r.title)}</a><small>${i+1} · ${r.outlets} ${esc(t("outlets"))}</small></li>`).join("")
-  :POSTS.slice().sort((a,b)=>b.n-a.n).slice(0,4).map((p,i)=>`<li data-open="${p.id}">${esc((p[lang].h||p[lang].s))}<small>${i+1} · ${p.n} ${esc(t("outlets"))}</small></li>`).join("");
+ document.getElementById("trend").innerHTML=POSTS.filter(p=>!p.lang||p.lang===lang).sort((a,b)=>b.n-a.n||(a.hrs-b.hrs)).slice(0,4).map((p,i)=>`<li data-open="${p.id}">${esc((p[lang].h||p[lang].s))}<small>${i+1} · ${p.n} ${esc(t("outlets"))}</small></li>`).join("");
  document.getElementById("feedList").innerHTML=Object.entries(TOP).map(([k,v])=>`<button class="fd" data-topic="${k}"><i style="background:${v.c}">${esc(v.en[0])}</i><span>${esc(v[lang])}<small>${POSTS.filter(p=>p.topic===k).length} ${lang==="km"?"ប៉ុស្តិ៍":"posts"}</small></span></button>`).join("");
 }
 document.addEventListener("click",e=>{
@@ -708,7 +710,8 @@ render();
 initDB();
 initPosts();
 if(LIVE&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-fetch("radar.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.stories)&&j.stories.length){RADAR=j;render()}}).catch(()=>{});
+fetch("radar.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.stories)&&j.stories.length){RADAR=j;const have=new Set(POSTS.map(p=>p.id));POSTS=POSTS.concat(radarPosts(j).filter(p=>!have.has(p.id)));
+ {const h=decodeURIComponent(location.hash.slice(1));if(h&&POSTS.some(x=>x.id===h))thread=h}render()}}).catch(()=>{});
 fetch("watch.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.picks)){W=j;render()}}).catch(()=>{});
 }
 </script>

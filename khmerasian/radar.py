@@ -12,7 +12,7 @@ Every scan:
 from __future__ import annotations
 
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from .common import DATA, log, read_json, short_hash, write_json
 from .text import hits, tokens
@@ -180,7 +180,7 @@ def rank(cfg: dict, items: list[dict], prev: dict | None = None) -> dict:
         growth = n - prev_n.get(key, n)
         s = {"key": key, "title": it["title"], "lang": g["lang"], "outlets": n, "growth": growth, "tips": g["tips"],
              "topics": g["topics"], "countries": g["countries"], "sensitive": g["sensitive"],
-             "heat": heat(n, growth, age_h, g["countries"], g["tips"], w), "latest": g["latest"], "refs": g["refs"][:8],
+             "heat": heat(n, growth, age_h, g["countries"], g["tips"], w), "latest": g["latest"], "refs": one_per_outlet(g["refs"], cfg)[:12],
              "media": sorted(g["media"], key=lambda m: m.get("published") or "", reverse=True)[:4],
              "official": any(f"owner:{o}" in g["outlets"] for o in cfg.get("official_outlets") or [])}
         if n >= rc.get("min_outlets", 2):
@@ -295,6 +295,16 @@ def save_md(data: dict, cfg: dict) -> None:
     (DATA / "radar.md").write_text("\n".join(rows) + "\n", encoding="utf-8")
 
 
+def one_per_outlet(refs: list[dict], cfg: dict) -> list[dict]:
+    """Every outlet's first headline, then the rest (TVK posts the same story on TV, Telegram and its website)."""
+    seen, first, rest = set(), [], []
+    for r in refs:
+        k = outlet_key(r["source"], r["link"], cfg)
+        (rest if k in seen else first).append(r)
+        seen.add(k)
+    return first + rest
+
+
 def publish(data: dict, cfg: dict) -> dict:
     """docs/radar.json: the talking points shown on the website (ប្រធានបទថ្មីៗ). Only what the site needs.
     ⚠️ sensitive stories (border, military, land…) stay off the site unless `radar: publish_sensitive: true`."""
@@ -313,10 +323,29 @@ def publish(data: dict, cfg: dict) -> dict:
                 refs.append({"source": r["source"], "title": r["title"], "link": r["link"]})
             out.append({"key": s["key"], "lang": lang, "title": s["title"], "outlets": s["outlets"],
                         "topics": s["topics"], "countries": s["countries"], "official": s.get("official", False),
-                        "latest": s["latest"], "refs": refs[:6],
+                        "latest": s["latest"], "first": s["latest"], "refs": refs[:8],
                         "media": [m for m in s["media"] if "t.me/" in m["link"]][:1]})
-    site = {"updated": data["updated"], "stories": out}
-    write_json(DATA.parent / "docs" / "radar.json", site)
+    for s in out:
+        s["outlets"] = len(s["refs"])                # the number readers can count in the list
+    path = DATA.parent / "docs" / "radar.json"
+    old = read_json(path, {}).get("stories") or []
+    keep_days = rc.get("archive_days", 14)
+    cutoff = (datetime.fromisoformat(data["updated"]) - timedelta(days=keep_days)).isoformat()
+    links = {r["link"]: s["key"] for s in out for r in s["refs"]}
+    merged = {s["key"]: s for s in out}
+    for o in old:
+        k = o["key"] if o["key"] in merged else next((links[r["link"]] for r in o["refs"] if r["link"] in links), None)
+        if k:                                        # same story seen again: keep every outlet, newest time
+            n = merged[k]
+            have = {outlet_key(r["source"], r["link"], cfg) for r in n["refs"]}
+            n["refs"] += [r for r in o["refs"] if outlet_key(r["source"], r["link"], cfg) not in have][: max(0, 8 - len(n["refs"]))]
+            n["outlets"] = len(n["refs"])
+            n["first"] = min(o.get("first") or o["latest"], n.get("first") or n["latest"])
+        elif (o.get("latest") or "") >= cutoff:
+            merged[o["key"]] = o
+    stories = sorted(merged.values(), key=lambda s: s["latest"] or "", reverse=True)[: rc.get("archive_max", 200)]
+    site = {"updated": data["updated"], "stories": stories}
+    write_json(path, site)
     return site
 
 

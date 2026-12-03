@@ -134,6 +134,32 @@ def api_uploads(cid: str, pages: int) -> list[dict]:
     return out
 
 
+def blocked_in(region: str, ids: list[str]) -> set[str]:
+    """Videos that cannot play in `region` (YouTube Data API; only with the YOUTUBE_API_KEY secret)."""
+    import os
+    import urllib.parse
+    import urllib.request
+    key = os.environ.get("YOUTUBE_API_KEY")
+    out: set[str] = set()
+    if not key or not region:
+        return out
+    ids = [i for i in dict.fromkeys(ids) if i]
+    for n in range(0, len(ids), 50):
+        q = {"part": "contentDetails,status", "id": ",".join(ids[n:n + 50]), "key": key}
+        try:
+            with urllib.request.urlopen("https://www.googleapis.com/youtube/v3/videos?" + urllib.parse.urlencode(q), timeout=25) as r:
+                d = json.loads(r.read())
+        except Exception as e:  # noqa: BLE001
+            log.warning("YouTube API region check failed: %s", e)
+            return out
+        for v in d.get("items") or []:
+            rr = (v.get("contentDetails") or {}).get("regionRestriction") or {}
+            if (rr.get("allowed") is not None and region not in rr["allowed"]) or region in (rr.get("blocked") or []) \
+                    or (v.get("status") or {}).get("embeddable") is False:
+                out.add(v["id"])
+    return out
+
+
 def track_series(cfg: dict, items: list[dict]) -> dict:
     """Add every episode seen tonight to data/watch_series.json; drop series not updated for `forget_days`."""
     wc = cfg.get("watch") or {}
@@ -171,8 +197,11 @@ def series_picks(cfg: dict, state: dict) -> list[dict]:
     wc = cfg.get("watch") or {}
     need, n = wc.get("min_episodes", 3), (wc.get("sections") or {}).get("series", 3)
     hidden = {video_id(h) or h for h in wc.get("hide") or []}
+    active = {ch["name"] for ch in wc.get("channels") or [] if ch.get("enabled", True) is not False}
     ok = []
     for key, s in state.items():
+        if s["channel"] not in active:              # channel switched off (e.g. blocked in Cambodia)
+            continue
         run = in_order(s["episodes"])
         if len(run) < need or s["episodes"]["1"]["id"] in hidden:
             continue
@@ -230,7 +259,11 @@ def run(cfg: dict, send: bool = True) -> dict:
         pass
     shown = list(old.get("shown") or [])
     cands = candidates(cfg)
-    hide = wc.get("hide") or []
+    hide = list(wc.get("hide") or [])
+    bad = blocked_in(wc.get("region", "KH"), [c["id"] for c in cands])
+    if bad:
+        log.info("Watch tonight: %d videos blocked in %s or not embeddable, skipped", len(bad), wc.get("region", "KH"))
+        cands = [c for c in cands if c["id"] not in bad]
     skip = wc.get("skip_words") or []
     picks = []
     state = track_series(cfg, [c for c in cands if c["kind"] == "series"])

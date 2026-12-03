@@ -9,6 +9,7 @@ radar:
   tip_max_age_days: 3       # Facebook tips older than this are ignored
   require_topic: true       # only stories that match one of our 5 topics
   publish_sensitive: false  # ⚠️ border/military/land stories go to the editor's Telegram, NOT to the website
+  archive_days: 14          # earlier talking points stay on the website for 14 days (at most 200)
   max_per_topic: 2          # variety
   max_per_country: 2
   max_cambodia: {km: 4, en: 3}   # Cambodia may take more room (most Khmer-language news is about Cambodia)
@@ -267,6 +268,7 @@ watch:
   max_age_hours: 336     # 14 days for series episodes and trailers (films: any age, each shown only once)
   skip_words: [18+, sexy, ស៊ិចស៊ី, trailer, teaser, preview, ឈុតខ្លី, highlight, highlights, reaction, behind the scenes, recap]
   hide: []               # paste a YouTube link here to keep a video off the site
+  region: KH             # with the YOUTUBE_API_KEY secret, videos blocked in this country are skipped
   # kind: series (episodes) · film (one full movie a night) · trailer (official trailers of films now in cinemas)
   # require: a pattern the title must contain (keeps clips and shorts out). country: kh, kr, cn, hk, us.
   # Only OFFICIAL channels of rights holders. Check sources shows each channel's real name: check it is the official one.
@@ -276,12 +278,12 @@ watch:
     - {name: "TVB Cambodia",          handle: "TVB_Cambodia", kind: series, country: hk}   # Hong Kong series dubbed in Khmer (Anywhere Ltd)
     - {name: "KBS World TV",          handle: "KBSWorldTV", kind: series, country: kr, require: "EP\\.?\\s*\\d|Episode|Drama Special|\\[Full\\]"}
     - {name: "iQIYI",                 handle: "", kind: series, country: cn, enabled: false}   # @iQIYI is not iQIYI ("Jie Wan"): official link needed
-    - {name: "WeTV English",          handle: "WeTVEnglish", kind: series, country: cn, require: "EP\\.?\\s*\\d|Episode|Full"}
+    - {name: "WeTV English",          handle: "WeTVEnglish", kind: series, country: cn, require: "EP\\.?\\s*\\d|Episode|Full", enabled: false}   # blocked in Cambodia (Mak, 3 Dec 2026)
     - {name: "Youku",                 handle: "YoukuDrama", kind: series, country: cn, enabled: false}   # 1 upload, last Feb 2026: inactive
     # Removed 3 Dec 2026: "PNN Drama" (UC17iQ…) was renamed "Drama Vibe", no longer PNN.
     # --- Movie night (full films, free and licensed) ---
     - {name: "Korean Classic Film (Korean Film Archive)", handle: "KoreanFilm", kind: film, country: kr}
-    - {name: "FilmRise Movies",       handle: "FilmRiseMovies", kind: film, country: us, require: "Full Movie|Full Film"}
+    - {name: "FilmRise Movies",       handle: "FilmRiseMovies", kind: film, country: us, require: "Full Movie|Full Film", enabled: false}   # blocked in Cambodia (Mak, 3 Dec 2026)
     # --- Now in cinemas (official trailers) ---
     - {name: "Sony Pictures",         handle: "SonyPictures", kind: trailer, country: us, require: "trailer|teaser"}
     - {name: "Warner Bros. Pictures", handle: "warnerbros", kind: trailer, country: us, require: "trailer|teaser"}

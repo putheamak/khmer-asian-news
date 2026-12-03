@@ -269,3 +269,22 @@ def test_site_gets_no_sensitive_stories_and_one_headline_per_outlet(tmp_path, mo
     rice = next(s for s in site["stories"] if "Rice" in s["title"])
     assert [r["source"] for r in rice["refs"]].count("Khmer Times") == 1
     assert (tmp_path / "docs" / "radar.json").exists()
+
+
+def test_site_keeps_earlier_runs_and_counts_what_it_shows(tmp_path, monkeypatch):
+    import khmerasian.radar as R
+    monkeypatch.setattr(R, "DATA", tmp_path / "data")
+    (tmp_path / "docs").mkdir()
+    run1 = [item("Rice exports to China rise 20% in November", "Khmer Times", "https://khmertimeskh.com/1", topic="economy"),
+            item("Rice exports to China up 20 percent in November", "Phnom Penh Post", "https://phnompenhpost.com/1", topic="economy")]
+    R.publish(R.rank(CFG, run1), CFG)
+    run2 = [item("New bus line links Phnom Penh and Siem Reap airport", "Khmer Times", "https://khmertimeskh.com/9", topic="travel"),
+            item("Phnom Penh and Siem Reap airport get new bus line", "Phnom Penh Post", "https://phnompenhpost.com/9", topic="travel"),
+            item("Rice exports to China rise 20% in November, say traders", "Cambodianess", "https://cambodianess.com/1", topic="economy"),
+            item("Rice exports to China up 20 percent in November", "Phnom Penh Post", "https://phnompenhpost.com/1", topic="economy")]
+    site = R.publish(R.rank(CFG, run2), CFG)
+    titles = [s["title"] for s in site["stories"]]
+    assert any("bus" in t for t in titles)                       # new story
+    rice = [s for s in site["stories"] if "Rice" in s["title"]]
+    assert len(rice) == 1                                       # earlier story kept once, not twice
+    assert rice[0]["outlets"] == len(rice[0]["refs"]) == 3       # Khmer Times from run 1 kept; count = what is shown
