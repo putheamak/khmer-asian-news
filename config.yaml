@@ -178,7 +178,6 @@ google_news:
   - {name: "Singapore business",        lang: en, topic: invest,  q: "Singapore (investment OR economy OR \"central bank\" OR MAS OR trade)"}
   - {name: "Southeast Asia investment", lang: en, topic: invest,  q: "\"Southeast Asia\" (investment OR investors OR FDI OR \"data center\" OR manufacturing)"}
   # --- English: region outlets whose own RSS gives nothing (3 Dec 2026) ---
-  - {name: "Thai PBS World",            lang: en, q: "site:world.thaipbs.or.th"}
   - {name: "The Star (Malaysia)",       lang: en, q: "site:thestar.com.my (business OR economy OR ASEAN OR Cambodia OR investment OR tourism)"}
   - {name: "Jakarta Post",              lang: en, q: "site:thejakartapost.com"}
   - {name: "Borneo Bulletin",           lang: en, q: "site:borneobulletin.com.bn"}
@@ -206,7 +205,7 @@ feeds:
   - {name: "Antara",                url: "https://en.antaranews.com/rss/news.xml", lang: en}
   - {name: "Laotian Times",         url: "https://laotiantimes.com/feed/", lang: en}
   # Tested 3 Dec 2026, 0 headlines from their own feeds: Thai PBS World, The Star, Jakarta Post, Borneo Bulletin.
-  # They are read through Google News instead (see google_news, "region outlets").
+  # The Star, Jakarta Post, Borneo Bulletin are read through Google News instead. Thai PBS gave 0 there too: dropped.
   # Tested 2 Dec 2026 and gave no headlines (no feed at that address): Rasmei, Kampuchea Meas, Thmey Thmey,
   # Fresh News, Post Khmer, Sabay, AKP, Khmer Times (malformed), Kiripost, Cambodianess. Use their Telegram channels.
   # - {name: "Example outlet", url: "https://example.com/rss", lang: km, topic: economy}
