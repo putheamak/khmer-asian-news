@@ -177,6 +177,11 @@ google_news:
   - {name: "SEA countries economy",     lang: en, topic: economy, q: "(Vietnam OR Thailand OR Indonesia OR Malaysia OR Philippines OR Laos OR Myanmar OR Brunei OR \"Timor-Leste\") (economy OR exports OR inflation OR tariff OR \"central bank\")"}
   - {name: "Singapore business",        lang: en, topic: invest,  q: "Singapore (investment OR economy OR \"central bank\" OR MAS OR trade)"}
   - {name: "Southeast Asia investment", lang: en, topic: invest,  q: "\"Southeast Asia\" (investment OR investors OR FDI OR \"data center\" OR manufacturing)"}
+  # --- English: region outlets whose own RSS gives nothing (3 Dec 2026) ---
+  - {name: "Thai PBS World",            lang: en, q: "site:world.thaipbs.or.th"}
+  - {name: "The Star (Malaysia)",       lang: en, q: "site:thestar.com.my (business OR economy OR ASEAN OR Cambodia OR investment OR tourism)"}
+  - {name: "Jakarta Post",              lang: en, q: "site:thejakartapost.com"}
+  - {name: "Borneo Bulletin",           lang: en, q: "site:borneobulletin.com.bn"}
   - {name: "Southeast Asia travel",     lang: en, topic: travel,  q: "\"Southeast Asia\" (travel OR tourism OR \"visa-free\" OR flights OR tourists)"}
   - {name: "Mekong & climate",          lang: en, topic: people,  q: "Mekong (drought OR flood OR dam OR climate OR fisheries OR farmers)"}
   - {name: "Migrant workers in ASEAN",  lang: en, topic: useful,  q: "(Thailand OR Malaysia OR Korea) \"migrant workers\" (Cambodian OR Cambodia OR ASEAN)"}
@@ -193,18 +198,15 @@ feeds:
   - {name: "VnExpress – News",      url: "https://e.vnexpress.net/rss/news.rss", lang: en}
   - {name: "Bangkok Post – Business", url: "https://www.bangkokpost.com/rss/data/business.xml", lang: en, topic: economy}
   - {name: "Bangkok Post – Thailand", url: "https://www.bangkokpost.com/rss/data/thailand.xml", lang: en}
-  - {name: "Thai PBS World",        url: "https://world.thaipbs.or.th/rss", lang: en}
   - {name: "Rappler – Business",    url: "https://www.rappler.com/business/feed/", lang: en, topic: economy}
   - {name: "Inquirer – Business",   url: "https://business.inquirer.net/feed", lang: en, topic: economy}
   - {name: "Inquirer – Global Nation", url: "https://globalnation.inquirer.net/feed", lang: en}
-  - {name: "The Star – Business",   url: "https://www.thestar.com.my/rss/Business/Business-News", lang: en, topic: economy}
-  - {name: "The Star – ASEAN+",     url: "https://www.thestar.com.my/rss/AseanPlus/Aseanplus-News", lang: en}
   - {name: "Straits Times – Asia",  url: "https://www.straitstimes.com/news/asia/rss.xml", lang: en}
   - {name: "Straits Times – Business", url: "https://www.straitstimes.com/news/business/rss.xml", lang: en, topic: economy}
-  - {name: "Jakarta Post",          url: "https://www.thejakartapost.com/feed", lang: en}
   - {name: "Antara",                url: "https://en.antaranews.com/rss/news.xml", lang: en}
-  - {name: "Borneo Bulletin",       url: "https://borneobulletin.com.bn/feed/", lang: en}
   - {name: "Laotian Times",         url: "https://laotiantimes.com/feed/", lang: en}
+  # Tested 3 Dec 2026, 0 headlines from their own feeds: Thai PBS World, The Star, Jakarta Post, Borneo Bulletin.
+  # They are read through Google News instead (see google_news, "region outlets").
   # Tested 2 Dec 2026 and gave no headlines (no feed at that address): Rasmei, Kampuchea Meas, Thmey Thmey,
   # Fresh News, Post Khmer, Sabay, AKP, Khmer Times (malformed), Kiripost, Cambodianess. Use their Telegram channels.
   # - {name: "Example outlet", url: "https://example.com/rss", lang: km, topic: economy}
