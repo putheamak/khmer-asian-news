@@ -262,6 +262,6 @@ watch:
   skip_words: [18+, sexy, ស៊ិចស៊ី, trailer, teaser, ឈុតខ្លី]   # family-friendly; full episodes, not trailers
   hide: []          # paste a YouTube link here to keep a video off the site
   channels:
-    - {name: "Hang Meas Khmer Drama", handle: "HangMeasKhmerDramaOfficial", khmer_made: true}   # official, confirmed by Mak 3 Dec 2026
-    - {name: "PNN Drama",             channel_id: "UC17iQotFFBVGmyYRiAv4SBA"}
+    - {name: "Hang Meas Khmer Drama", handle: "HangMeasKhmerDramaOfficial", khmer_made: true}   # official (Mak, 3 Dec 2026); no YouTube upload since 4 Aug 2026
+    # Removed 3 Dec 2026: "PNN Drama" (UC17iQ…) was renamed "Drama Vibe", no longer PNN.
     - {name: "TVB Cambodia",          handle: "TVB_Cambodia"}   # Hong Kong series dubbed in Khmer (Anywhere Ltd)
