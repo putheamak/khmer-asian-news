@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Khmer-Asian News</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, calm and open: a timeline people scroll with their morning coffee
+   IDEA an open social timeline (Bluesky-like) where the newsroom and the radar post, and stories open as threads
+   PICTURE the timeline itself: posts with link cards and embedded source media, the story thread with its "what it means for us" card
+   COLOUR white ground, royal blue #0a2f9e for actions and links, krama red #d81e3c for likes and the live radar, silk gold for the key box; night #0d1226
+   TYPE Moul for the name only, Kantumruy Pro for Khmer and Latin
+   LAYOUT laptop: nav left, timeline centre (600px), trending right; 720px: icon nav + timeline; phone: timeline with bottom bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1226);--soft:light-dark(#f1f3f9,#161d38);--ink:light-dark(#0f1424,#eef0fa);--mute:light-dark(#5b6378,#9aa3c2);--line:light-dark(#e4e7ef,#232b4d);--blue:light-dark(#0a2f9e,#7d9bff);--blue2:light-dark(#e9eefc,#1b2556);--red:light-dark(#d81e3c,#ff6680);--gold:light-dark(#fff5d6,#2b2512);--goldl:#e7b730}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Kantumruy Pro",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue);text-decoration:none}
+button{font:inherit;color:inherit}
+.app{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px) minmax(0,1fr);gap:0}
+.nav{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:flex-end;padding:18px 20px}
+.navin{width:230px;display:grid;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 10px 18px}
+.mark{width:42px;height:42px;border-radius:50%;flex:none}
+.brand b{font-family:Moul,serif;font-weight:400;font-size:18px;color:var(--blue);line-height:1.2}
+.ni{display:flex;align-items:center;gap:14px;padding:12px;border-radius:12px;border:0;background:none;cursor:pointer;font-size:18px;text-align:left;min-height:48px}
+.ni:hover{background:var(--soft)}
+.ni[aria-current=true]{font-weight:700}
+.ni svg,.act svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:14px 10px 0;width:max-content}
+.lang button{border:0;background:none;padding:8px 14px;min-height:40px;cursor:pointer;font-weight:600;color:var(--mute)}
+.lang button[aria-pressed=true]{background:var(--blue);color:#fff}
+.cta{margin:14px 10px 0;border:0;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;padding:12px 16px;cursor:pointer;min-height:48px}
+.col{border-left:1px solid var(--line);border-right:1px solid var(--line);min-height:100vh;padding-bottom:80px}
+.top{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.toph{display:flex;align-items:center;gap:10px;padding:12px 16px 4px}
+.toph h1{font-size:20px;margin:0}
+.back{border:0;background:none;cursor:pointer;padding:6px;border-radius:50%;min-width:40px;min-height:40px}
+.back svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2}
+.preview{margin-left:auto;font-size:12px;color:var(--mute);background:var(--soft);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.feeds{display:flex;overflow-x:auto;scrollbar-width:none}
+.feeds button{flex:none;border:0;background:none;padding:12px 16px;cursor:pointer;color:var(--mute);font-weight:600;position:relative;min-height:48px}
+.feeds button[aria-pressed=true]{color:var(--ink)}
+.feeds button[aria-pressed=true]::after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:3px;border-radius:3px;background:var(--blue)}
+.post{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px 16px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.post:hover{background:color-mix(in srgb,var(--soft) 55%,transparent)}
+.av{width:44px;height:44px;border-radius:50%;flex:none}
+.meta{display:flex;flex-wrap:wrap;gap:0 6px;align-items:baseline;font-size:15px;line-height:1.4}
+.meta b{font-weight:700}.meta span{color:var(--mute)}
+.badge{font-size:12px;font-weight:700;color:var(--red);border:1px solid currentColor;border-radius:6px;padding:0 6px}
+.txt{margin:4px 0 8px;font-size:16px;white-space:pre-line}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.tag{font-size:14px;color:var(--blue);background:none;border:0;padding:0;cursor:pointer}
+.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 6px;display:block;color:var(--ink)}
+.card .ct{padding:10px 12px}
+.card .ct b{display:block;font-size:15px;line-height:1.4}
+.card .ct small{color:var(--mute);font-size:13px}
+.weave{height:clamp(150px,24vw,220px);display:grid;place-items:end start;padding:12px;background:
+ repeating-linear-gradient(90deg,transparent 0 18px,rgba(255,255,255,.55) 18px 22px,transparent 22px 40px),
+ repeating-linear-gradient(0deg,transparent 0 18px,rgba(255,255,255,.55) 18px 22px,transparent 22px 40px),
+ repeating-linear-gradient(90deg,transparent 0 30px,rgba(10,47,158,.55) 30px 34px,transparent 34px 40px),
+ repeating-linear-gradient(0deg,transparent 0 30px,rgba(10,47,158,.55) 30px 34px,transparent 34px 40px),#d81e3c}
+.emb{background:var(--bg);border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.4;max-width:300px}
+.emb b{display:block}
+.quote{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 6px;font-size:15px}
+.quote .meta{font-size:14px}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.srcs a{font-size:13px;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.acts{display:flex;justify-content:space-between;max-width:420px;margin-left:-8px}
+.act{display:flex;align-items:center;gap:6px;border:0;background:none;color:var(--mute);cursor:pointer;padding:8px;border-radius:999px;font-size:14px;min-height:40px}
+.act svg{width:19px;height:19px}
+.act:hover{background:var(--soft)}
+.act.on.like{color:var(--red)}.act.on.like svg{fill:var(--red)}
+.act.on.rp{color:#13a36b}
+.act.on.bm{color:var(--blue)}.act.on.bm svg{fill:var(--blue)}
+.thread .main{padding:16px;border-bottom:1px solid var(--line)}
+.thread .head{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.thread h2{font-size:clamp(22px,3vw,28px);line-height:1.3;margin:6px 0 10px;text-wrap:balance}
+.thread p{margin:0 0 12px;font-size:17px}
+.means{background:var(--gold);border-left:5px solid var(--goldl);border-radius:12px;padding:12px 16px;margin:6px 0 14px}
+.means h3{margin:0 0 6px;font-size:17px}.means ul{margin:0;padding-left:20px}.means li{margin:6px 0}
+.stamp{color:var(--mute);font-size:14px;padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:6px}
+.stats{display:flex;gap:18px;font-size:15px;padding:6px 0 10px;border-bottom:1px solid var(--line)}
+.stats b{font-weight:700}
+.tgbox{margin:16px;padding:16px;border-radius:14px;background:var(--blue);color:#fff}
+.tgbox h3{margin:0 0 6px}.tgbox p{margin:0 0 12px;font-size:15px}
+.tgbox a{display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#0a2f9e;font-weight:700;border-radius:999px;padding:10px 18px;min-height:44px}
+.tgbox small{display:block;margin-top:10px;opacity:.85;font-size:13px}
+.disc{padding:14px 16px;border-bottom:1px solid var(--line)}
+.disc h3{margin:0 0 4px;font-size:18px}
+.rules{font-size:13px;color:var(--mute);margin:0 0 10px}
+.comp{display:grid;gap:8px;margin-bottom:6px}
+.comp textarea{width:100%;font:16px/1.5 "Kantumruy Pro",sans-serif;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink);min-height:76px;resize:vertical}
+.comp textarea:focus{outline:2px solid var(--blue);border-color:transparent}
+.crow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.crow .post-btn{margin-left:auto;border:0;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;padding:9px 18px;cursor:pointer;min-height:42px}
+.crow .post-btn:disabled{opacity:.5;cursor:default}
+.crow small{color:var(--mute);font-size:13px}
+.replying{font-size:13px;color:var(--blue);display:flex;gap:6px;align-items:center}
+.replying button{border:0;background:var(--soft);border-radius:999px;cursor:pointer;padding:2px 9px}
+.cm{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.cm.rep{margin-left:46px;border-top:0;padding-top:4px}
+.ini{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px}
+.cm .meta{font-size:14px}
+.cm p{margin:2px 0 4px;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.held{font-size:12px;font-weight:700;color:#9a6200;background:var(--gold);border-radius:6px;padding:1px 7px}
+.ca{display:flex;gap:4px;flex-wrap:wrap;margin-left:-8px}
+.ca button{border:0;background:none;color:var(--mute);font-size:13px;cursor:pointer;padding:6px 8px;border-radius:999px;min-height:34px}
+.ca button:hover{background:var(--soft)}
+.ca .ok{color:#13a36b;font-weight:700}.ca .rm{color:var(--red);font-weight:700}
+.dnote{font-size:14px;color:var(--mute);padding:8px 0}
+.modi{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 16px}
+.modi .on{font-size:13px;color:var(--mute)}
+.tgembed{padding:8px 8px 0;background:var(--soft);min-height:120px}
+.testnote{font-size:13px;color:#9a6200;background:var(--gold);border-radius:8px;padding:6px 10px;margin:0 0 10px}
+.share{display:none;gap:8px;flex-wrap:wrap;padding:8px 0 10px}
+.share.open{display:flex}
+.share a,.share button{border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer;min-height:40px;font-size:14px}
+.right{padding:14px 20px;position:sticky;top:0;height:100vh;overflow:auto}
+.rin{width:300px;display:grid;gap:16px}
+.search{display:flex;align-items:center;gap:8px;border-radius:999px;background:var(--soft);padding:0 14px}
+.search svg{width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:2}
+.search input{border:0;background:none;font:16px "Kantumruy Pro",sans-serif;color:var(--ink);padding:11px 0;width:100%;outline:none}
+.rbox{border:1px solid var(--line);border-radius:14px;padding:14px}
+.rbox h3{margin:0 0 10px;font-size:17px}
+.trend{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.trend li{cursor:pointer;font-size:15px;line-height:1.4}
+.trend small{display:block;color:var(--mute);font-size:13px}
+.fd{display:flex;align-items:center;gap:10px;padding:6px 0;border:0;background:none;width:100%;text-align:left;cursor:pointer;min-height:44px}
+.fd i{width:34px;height:34px;border-radius:9px;flex:none;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700}
+.fd span{font-size:15px;line-height:1.3}.fd small{display:block;color:var(--mute);font-size:13px}
+.note{font-size:13px;color:var(--mute);margin:0}
+.empty{padding:40px 16px;text-align:center;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.toast.on{opacity:1}
+.bottom{display:none}
+:focus-visible{outline:3px solid var(--goldl);outline-offset:2px}
+@media(max-width:1100px){.right{display:none}.app{grid-template-columns:minmax(0,1fr) minmax(0,600px) minmax(0,.4fr)}}
+@media(max-width:860px){.app{grid-template-columns:76px minmax(0,1fr)}.nav{align-items:center;padding:14px 8px}.navin{width:auto}.ni span,.brand b,.cta,.lang{display:none}.brand{padding:6px 0 14px}}
+@media(max-width:600px){.app{grid-template-columns:minmax(0,1fr)}.nav{display:none}.col{border:0}
+.bottom{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);z-index:6;padding-bottom:env(safe-area-inset-bottom,0)}
+.bottom .ni{justify-content:center;padding:10px}.bottom .ni span{display:none}
+.mlang{display:flex}.post{grid-template-columns:40px minmax(0,1fr)}.av{width:40px;height:40px}}
+@media(min-width:861px){.mlang{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="logo" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#0a2f9e"/><path d="M10 31h24M13 31V21l9-8 9 8v10M18 31v-6h8v6M22 13V8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="10" y="33" width="24" height="3" rx="1" fill="#d81e3c"/></symbol>
+ <symbol id="radar" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#d81e3c"/><circle cx="22" cy="22" r="12" fill="none" stroke="#fff" stroke-width="2"/><circle cx="22" cy="22" r="6" fill="none" stroke="#fff" stroke-width="2"/><path d="M22 22 32 13" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="22" cy="22" r="2.4" fill="#fff"/></symbol>
+</svg>
+<div class="app">
+ <nav class="nav" aria-label="Main"><div class="navin">
+  <div class="brand"><svg class="mark"><use href="#logo"/></svg><b>ខ្មែរ-អាស៊ី</b></div>
+  <div id="navItems"></div>
+  <div class="lang" role="group" aria-label="Language"><button data-lang="km">ខ្មែរ</button><button data-lang="en">EN</button></div>
+ </div></nav>
+ <main class="col" id="col"></main>
+ <aside class="right"><div class="rin">
+  <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" data-tp="search"></label>
+  <section class="rbox"><h3 data-t="trending"></h3><ul class="trend" id="trend"></ul></section>
+  <section class="rbox"><h3 data-t="feedsH"></h3><div id="feedList"></div></section>
+  <p class="note" data-t="foot"></p>
+ </div></aside>
+</div>
+<nav class="bottom" id="bottom" aria-label="Main"></nav>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const T={
+ km:{home:"ទំព័រដើម",talk:"ប្រធានបទក្តៅ",feeds:"ព័ត៌មានតាមប្រធានបទ",saved:"បានរក្សាទុក",discuss:"ពិភាក្សាលើតេឡេក្រាម",search:"ស្វែងរក",trending:"កំពុងពេញនិយម",feedsH:"ព័ត៌មានតាមប្រធានបទ",
+  preview:"កំណែសាកល្បង",foryou:"សម្រាប់អ្នក",latest:"ថ្មីបំផុត",reply:"ពិភាក្សា",repost:"ចែករំលែកឡើងវិញ",like:"ចូលចិត្ត",save:"រក្សាទុក",copy:"ចម្លងតំណ",copied:"បានចម្លងតំណ",
+  means:"តើមានន័យយ៉ាងណាសម្រាប់យើង?",sources:"ប្រភព",outlets:"ប្រភពឯករាជ្យ",radarTxt:"ប្រភពឯករាជ្យ {n} កំពុងរាយការណ៍រឿងនេះ។ មិនទាន់សរសេរជាអត្ថបទទេ។",
+  embedT:"ប៉ុស្តិ៍តេឡេក្រាម ដោយ CNC",embedP:"រូបភាពដើមបង្ហាញនៅទីនេះ លើគេហទំព័រពិត",readThread:"អានអត្ថបទពេញ",
+  tgH:"ចូលរួមពិភាក្សារឿងនេះ",tgP:"ការពិភាក្សាធ្វើឡើងក្នុងក្រុមតេឡេក្រាមរបស់យើង ដែលមានអ្នកសម្របសម្រួល។",tgB:"បើកក្រុមតេឡេក្រាម",tgS:"ក្រុមមិនទាន់បង្កើតទេ (កំណែសាកល្បង)",
+  likes:"ចូលចិត្ត",reposts:"ចែករំលែក",saves:"រក្សាទុក",none:"មិនទាន់មានអ្វីនៅទីនេះទេ",savedNone:"អត្ថបទដែលអ្នករក្សាទុក នឹងបង្ហាញនៅទីនេះ",noResult:"រកមិនឃើញ",
+  mod:"ការត្រួតពិនិត្យ",cH:"មតិយោបល់",cRules:"សូមគោរពគ្នា · មិននិយាយនយោបាយបក្សពួក · មិនផ្សាយពាណិជ្ជកម្ម។ មតិដែលមានតំណភ្ជាប់ លេខទូរស័ព្ទ ឬពាក្យនយោបាយ ត្រូវរង់ចាំការពិនិត្យ។",cPh:"សរសេរមតិរបស់អ្នក...",cPost:"បញ្ចេញមតិ",cReplyTo:"ឆ្លើយតបទៅ",cReply:"ឆ្លើយតប",cReport:"រាយការណ៍",cReported:"បានរាយការណ៍ សូមអរគុណ",cDelete:"លុប",cApprove:"អនុម័ត",cRemove:"ដកចេញ",cHeld:"រង់ចាំការពិនិត្យ",cHeldMe:"មតិរបស់អ្នកកំពុងរង់ចាំការពិនិត្យ",
+  cFirst:"មិនទាន់មានមតិទេ។ សូមចាប់ផ្តើមការពិភាក្សា!",cOff:"ការពិភាក្សាមិនអាចប្រើបានក្នុងទិដ្ឋភាពនេះទេ (សូមចូលគណនី)",cLoad:"កំពុងផ្ទុកមតិ...",cSlow:"មិនទាន់អាចភ្ជាប់បាន។ មតិអាចមិនទាន់ទាន់សម័យ។",cRO:"អ្នកអាចអានមតិ ប៉ុន្តែមិនអាចសរសេរបានទេ",cFail:"មិនអាចរក្សាទុកមតិបានទេ",
+  modNone:"គ្មានមតិរង់ចាំការពិនិត្យទេ",cTest:"របៀបសាកល្បង៖ មតិរក្សាទុកតែក្នុងកម្មវិធីរុករករបស់អ្នកប៉ុណ្ណោះ (មិនទាន់មានម៉ាស៊ីនមេមតិ)",modOn:"លើ",reports:"ការរាយការណ៍",someone:"អ្នកអាន",now:"ឥឡូវ",m:"នាទី",
+  foot:"ខ្មែរ-អាស៊ី · ឥតគិតថ្លៃ · កូដបើកចំហ · រូបភាពពីប្រភពដើម មានបញ្ជាក់ប្រភព · គ្មានរូបភាព AI · ចំនួនប្រតិកម្មជាគំរូ",h:"ម៉ោង",posted:"ផ្សាយ"},
+ en:{home:"Home",talk:"Talking points",feeds:"Topic feeds",saved:"Saved",discuss:"Discuss on Telegram",search:"Search",trending:"Trending",feedsH:"Topic feeds",
+  preview:"Preview",foryou:"For you",latest:"Latest",reply:"Discuss",repost:"Repost",like:"Like",save:"Save",copy:"Copy link",copied:"Link copied",
+  means:"What it means for us",sources:"Sources",outlets:"independent outlets",radarTxt:"{n} independent outlets are reporting this. Not written up yet.",
+  embedT:"Telegram post by CNC",embedP:"The original photo shows here on the live site",readThread:"Read the full story",
+  tgH:"Join the discussion",tgP:"Discussion happens in our moderated Telegram group.",tgB:"Open Telegram group",tgS:"Group not created yet (preview)",
+  likes:"likes",reposts:"reposts",saves:"saves",none:"Nothing here yet",savedNone:"Stories you save will show here",noResult:"No results",
+  mod:"Moderation",cH:"Discussion",cRules:"Be respectful · no party politics · no ads. Comments with links, phone numbers or political words wait for review.",cPh:"Write your comment...",cPost:"Post",cReplyTo:"Replying to",cReply:"Reply",cReport:"Report",cReported:"Reported, thank you",cDelete:"Delete",cApprove:"Approve",cRemove:"Remove",cHeld:"Waiting for review",cHeldMe:"Your comment is waiting for review",
+  cFirst:"No comments yet. Start the discussion!",cOff:"Discussion isn't available in this view (sign in)",cLoad:"Loading comments...",cSlow:"Can't reach the discussion yet. Comments may be out of date.",cRO:"You can read comments but not write them",cFail:"Couldn't save the comment",
+  modNone:"Nothing waiting for review",cTest:"Test mode: comments are saved in this browser only (no comment server yet)",modOn:"on",reports:"reports",someone:"Reader",now:"now",m:"m",
+  foot:"Khmer-Asian News · free · open source · photos from original sources, credited · no AI images · reaction counts are samples",h:"h",posted:"Posted"}};
+const TOP={economy:{km:"សេដ្ឋកិច្ច",en:"Economy",c:"#0a2f9e"},invest:{km:"វិនិយោគ និងពាណិជ្ជកម្ម",en:"Invest & trade",c:"#13a36b"},travel:{km:"ទេសចរណ៍",en:"Travel SEA",c:"#0b8fb0"},useful:{km:"ការងារ និងព័ត៌មានមានប្រយោជន៍",en:"Working abroad & useful",c:"#b4560b"},people:{km:"មនុស្ស និងវប្បធម៌",en:"People & culture",c:"#d81e3c"}};
+const ACC={news:{km:"ខ្មែរ-អាស៊ី",en:"Khmer-Asian News",h:"@khmerasian",i:"logo"},radar:{km:"រ៉ាដាប្រធានបទក្តៅ",en:"Talking-points radar",h:"@radar.khmerasian",i:"radar"}};
+const POSTS=[
+ {id:"wedding",acc:"news",topic:"people",hrs:3,n:6,c:{like:212,rp:58,bm:31},
+  km:{s:"🎉 អាពាហ៍ពិពាហ៍ប្រពៃណីខ្មែរ ត្រូវបានចុះក្នុងបញ្ជីបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់យូណេស្កូ។ តើមានន័យយ៉ាងណាសម្រាប់ប្រជាជនកម្ពុជា?",
+   h:"អាពាហ៍ពិពាហ៍ប្រពៃណីខ្មែរ ក្លាយជាបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ៖ តើមានន័យយ៉ាងណាសម្រាប់ប្រជាជនកម្ពុជា?",
+   body:["អង្គការយូណេស្កូ (UNESCO) បានដាក់បញ្ចូល «អាពាហ៍ពិពាហ៍ប្រពៃណីខ្មែរ» ក្នុងបញ្ជីតំណាងនៃបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ កាលពីថ្ងៃទី២ ខែធ្នូ ឆ្នាំ២០២៦ ក្នុងសម័យប្រជុំលើកទី២១ នៃគណៈកម្មាធិការអន្តររដ្ឋាភិបាល នៅទីក្រុងស៊ៀម៉ិន ប្រទេសចិន។",
+    "ការចុះបញ្ជីនេះ ទទួលស្គាល់ពិធីទាំងមូល មិនមែនតែសម្លៀកបំពាក់ ឬស្បៃតែមួយមុខនោះទេ។ វារួមមាន ភ្លេងការ សម្លៀកបំពាក់ប្រពៃណី ស្បៃខ្មែរ សំពត់ គ្រឿងអលង្ការ របាំ និងម្ហូបអាហារប្រពៃណី។ ជាធម្មតា ពិធីការត្រូវបានរៀបចំឡើងបន្ទាប់ពីពិធី «ចែចូវ» និង «ភ្ជាប់ពាក្យ» ហើយលោកអាចារ្យជាអ្នកកំណត់ថ្ងៃល្អ ដោយផ្អែកលើថ្ងៃខែឆ្នាំកំណើតរបស់កូនកំលោះ និងកូនក្រមុំ។",
+    "យោងតាមកាសែត Khmer Times នេះជាធាតុទី៨ របស់កម្ពុជា ដែលត្រូវបានចុះក្នុងបញ្ជីបេតិកភណ្ឌអរូបីរបស់យូណេស្កូ បន្ទាប់ពី «ក្រមាខ្មែរ» កាលពីឆ្នាំ២០២៤។ សម្តេចធិបតី ហ៊ុន ម៉ាណែត នាយករដ្ឋមន្ត្រី បានថ្លែងតាមរយៈវីដេអូថា នេះជា «ពេលវេលាដ៏មានមោទនភាព និងសេចក្តីរីករាយយ៉ាងធំធេងសម្រាប់កម្ពុជា»។"],
+   means:["ការថែរក្សា៖ រដ្ឋត្រូវធានាការបន្ត និងការពារប្រពៃណីនេះ តាមរយៈការលើកកម្ពស់ការយល់ដឹង ការចងក្រងឯកសារ និងការបណ្តុះបណ្តាលមនុស្សជំនាន់ក្រោយ។",
+    "ទេសចរណ៍វប្បធម៌៖ អាចក្លាយជាឱកាសថ្មីសម្រាប់ក្រុមភ្លេងការ ជាងតុបតែងខ្លួន និងហាងជួលសម្លៀកបំពាក់។",
+    "សម្រាប់អ្នករស់នៅភ្នំពេញ៖ មានការបញ្ចៀសចរាចរណ៍ជាបណ្តោះអាសន្ន សម្រាប់ពិធីអបអរសាទរ។ សូមពិនិត្យសេចក្តីជូនដំណឹងផ្លូវការ មុនពេលធ្វើដំណើរ។"]},
+  en:{s:"🎉 The traditional Khmer wedding is now on UNESCO's list of the intangible cultural heritage of humanity. What does it mean for Cambodians?",
+   h:"Traditional Khmer wedding joins UNESCO's heritage list: what it means for Cambodians",
+   body:["UNESCO inscribed the traditional Khmer wedding on its Representative List of the Intangible Cultural Heritage of Humanity on 2 December 2026, at the 21st session of its intergovernmental committee in Xiamen, China.",
+    "The listing recognises the whole ceremony, not the sbai shawl or any single costume: wedding music, traditional clothing, the Khmer sbai, skirts, jewellery, dances and traditional food. The wedding is usually preceded by chae chov (seeking the bride's hand) and phchop piek (engagement), and an astrologer picks the date from the couple's birth dates.",
+    "According to Khmer Times, it is Cambodia's eighth element on UNESCO's lists, after the Krama in 2024. Prime Minister Hun Manet, in a recorded video, called it \"a moment of great pride and joy for Cambodia\"."],
+   means:["Safeguarding: the state must keep the tradition alive, through awareness, documentation and training the next generation.",
+    "Cultural tourism: possible new work for wedding musicians, make-up artists and costume rental shops.",
+    "In Phnom Penh: temporary traffic diversions for the celebration. Check the official notice before travelling."]},
+  src:[["CNC","https://t.me/cnc_hotnews/130199"],["Fresh News","https://t.me/freshnewsasia/310739"],["Post Khmer","https://t.me/khmerpost/54882"],["Khmer Times","https://www.khmertimeskh.com/502065487/traditional-khmer-wedding-inscribed-on-unesco-intangible-cultural-heritage-list"],["Kiripost","https://kiripost.com/stories/khmer-wedding-traditions-inscribed-on-unesco-heritage-list"]],
+  media:[["📷 CNC","https://t.me/cnc_hotnews/130199"],["🎬 Post Khmer","https://t.me/khmerpost/54882"],["🎬 Kampuchea Thmey","https://t.me/kampucheathmeytv/22058"]]},
+ {id:"laos",acc:"radar",topic:"economy",hrs:5,n:9,c:{like:41,rp:12,bm:9},km:{s:"វិក្កយបត្រអគ្គិសនី ធ្វើឱ្យអតិផរណានៅឡាវ នៅតែ ៧,៧% ក្នុងខែវិច្ឆិកា"},en:{s:"Electricity bills keep Laos inflation stuck at 7.7% in November"},src:[["IntelliNews","#"],["The Star","#"],["The Edge Malaysia","#"]]},
+ {id:"vndc",acc:"radar",topic:"invest",hrs:6,n:8,c:{like:37,rp:15,bm:22},km:{s:"មជ្ឈមណ្ឌលទិន្នន័យ AI តម្លៃ ៤៨០ លានដុល្លាររបស់វៀតណាម ជិតចាប់ផ្តើមសាងសង់"},en:{s:"Vietnam's $480 million AI data centre is about to break ground"},src:[["VnExpress","#"],["Politico","#"],["TNGlobal","#"]]},
+ {id:"sgvn",acc:"radar",topic:"invest",hrs:7,n:6,c:{like:19,rp:6,bm:4},km:{s:"សិង្ហបុរី និងវៀតណាម ចុះកិច្ចព្រមព្រៀងគាំទ្រអាជីវកម្ម និងប្រេងឥន្ធនៈអាកាសចរណ៍បៃតង"},en:{s:"Singapore and Vietnam sign deals on business support and green aviation fuel"},src:[["The Straits Times","#"],["Kiripost","#"],["Phnom Penh Post","#"]]},
+ {id:"funan",acc:"radar",topic:"economy",hrs:8,n:2,c:{like:64,rp:21,bm:11},km:{s:"អ្នកជំនាញ៖ ព្រែកជីកហ្វូណន តេជោ នឹងជំរុញពាណិជ្ជកម្ម វិនិយោគ និងកំណើនសេដ្ឋកិច្ច"},en:{s:"Experts: Funan Techo canal to drive trade, investment and growth"},src:[["BTV","#"],["Khmer Times","#"]]}];
+const IC={home:'<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',talk:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="m12 12 6-6"/>',
+ feeds:'<path d="M4 6h16M4 12h16M4 18h10"/>',saved:'<path d="M6 3h12v18l-6-4-6 4z"/>',reply:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+ rp:'<path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/>',like:'<path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/>',
+ bm:'<path d="M6 3h12v18l-6-4-6 4z"/>',mod:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>',more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',back:'<path d="M15 5l-7 7 7 7"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+const LIVE=!(window.claude&&window.claude.use);
+function localDB(){const KEY="kan_local_db";let store={};try{store=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+ const subs=[];const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};const notify=()=>{persist();subs.forEach(f=>f())};
+ const snapColl=path=>{const docs=Object.entries(store).filter(([k])=>k.startsWith(path+"/")&&k.split("/").length===path.split("/").length+1).map(([k,v])=>({id:k.split("/").pop(),exists:true,data:()=>v,metadata:{fromCache:false}}));return {docs,size:docs.length,empty:!docs.length,metadata:{fromCache:false,hasPendingWrites:false}}};
+ const doc=path=>({set:async d=>{store[path]=d;notify()},delete:async()=>{delete store[path];notify()},onSnapshot(n){const f=()=>n({exists:!!store[path],data:()=>store[path],metadata:{fromCache:false}});subs.push(f);setTimeout(f,0);return()=>{}}});
+ const coll=path=>{const q={orderBy:()=>q,limit:()=>q,where:()=>q,onSnapshot(n){const f=()=>n(snapColl(path));subs.push(f);setTimeout(f,0);return()=>{}},add:async d=>{const id="c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);store[path+"/"+id]=d;notify();return {id}},doc:id=>doc(path+"/"+id)};return q};
+ return {db:{collection:coll,doc},user:{id:async()=>"local",isOwner:async()=>true,can:async()=>true,profiles:async ids=>Object.fromEntries(ids.map(i=>[i,{name:lang==="km"?"អ្នក (សាកល្បង)":"You (test)"}]))}}}
+let DB=null,US=null,me=null,owner=false,dstate="loading",canWrite=true,slow=false,busy=false;
+let comments=[],modS={removed:{},approved:{}},reported={},names={},draft="",replyTo=null,focusC=false;
+const COLORS=["#0a2f9e","#d81e3c","#13a36b","#0b8fb0","#b4560b","#7a3cc2"];
+const HOLD=[/https?:\/\//i,/www\./i,/t\.me\//i,/\.(com|net|org|kh)\b/i,/(\+?855|0)[ -]?\d{2}[ -]?\d{3}[ -]?\d{3,4}/,/\d{8,}/,/គណបក្ស|បោះឆ្នោត|បក្ស|ប្រឆាំង|party|election|opposition/i];
+let lang="km",view="home",feed="foryou",topicF=null,thread=null,q="",shareFor=null;
+let mine={};
+try{const s=JSON.parse(localStorage.getItem("kan2")||"{}");lang=s.lang||lang;mine=s.mine||{}}catch(e){}
+const save=()=>{try{localStorage.setItem("kan2",JSON.stringify({lang,mine}))}catch(e){}};
+const t=k=>T[lang][k];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const on=(p,k)=>!!(mine[p.id]&&mine[p.id][k]);
+const cnt=(p,k)=>p.c[k]+(on(p,k)?1:0);
+const url=p=>"https://khmerasian.news/"+p.id;
+function toast(m){const el=document.getElementById("toast");el.textContent=m;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),1800)}
+function acts(p){return `<div class="acts">
+ <button class="act" data-a="reply" data-id="${p.id}" aria-label="${esc(t("reply"))}">${svg("reply")}<span>${visible(p.id).length||esc(t("reply"))}</span></button>
+ <button class="act rp${on(p,"rp")?" on":""}" data-a="rp" data-id="${p.id}" aria-pressed="${on(p,"rp")}" aria-label="${esc(t("repost"))}">${svg("rp")}<span>${cnt(p,"rp")}</span></button>
+ <button class="act like${on(p,"like")?" on":""}" data-a="like" data-id="${p.id}" aria-pressed="${on(p,"like")}" aria-label="${esc(t("like"))}">${svg("like")}<span>${cnt(p,"like")}</span></button>
+ <button class="act bm${on(p,"bm")?" on":""}" data-a="bm" data-id="${p.id}" aria-pressed="${on(p,"bm")}" aria-label="${esc(t("save"))}">${svg("bm")}</button>
+ <button class="act" data-a="more" data-id="${p.id}" aria-label="${esc(t("copy"))}">${svg("more")}</button></div>
+ <div class="share${shareFor===p.id?" open":""}"><a href="https://t.me/share/url?url=${encodeURIComponent(url(p))}" rel="noopener">Telegram</a><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url(p))}" rel="noopener">Facebook</a><button data-a="copy" data-id="${p.id}">${esc(t("copy"))}</button></div>`}
+function head(p){const a=ACC[p.acc];return `<div class="meta"><b>${esc(a[lang])}</b><span>${a.h}</span><span>· ${p.hrs}${esc(t("h"))}</span>${p.acc==="radar"?`<span class="badge">${p.n} ${esc(t("outlets"))}</span>`:""}</div>`}
+function tagRow(p){return `<div class="tags"><button class="tag" data-topic="${p.topic}">#${esc(TOP[p.topic][lang].replace(/\s+/g,""))}</button></div>`}
+function tgEmbed(post){return `<div class="tgembed" data-tg="${esc(post)}"></div>`}
+function media(p){if(LIVE)return `<div class="card">${tgEmbed(p.media[0][1].replace("https://t.me/",""))}<div class="ct"><b>${esc(p[lang].h)}</b><small>khmerasian.news · ${esc(t("readThread"))}</small></div></div>`;return `<div class="card"><div class="weave" role="img" aria-label="${esc(t("embedT"))}"><div class="emb"><b>${esc(t("embedT"))}</b>${esc(t("embedP"))}</div></div>
+ <div class="ct"><b>${esc(p[lang].h)}</b><small>khmerasian.news · ${esc(t("readThread"))}</small></div></div>`}
+function postHTML(p){const L=p[lang];
+ const body=p.acc==="news"?`<p class="txt">${esc(L.s)}</p>${tagRow(p)}${media(p)}`
+  :`<p class="txt">${esc(L.s)}</p>${tagRow(p)}<div class="quote">${esc(t("radarTxt").replace("{n}",p.n))}<div class="srcs">${p.src.map(s=>`<a href="${s[1]}" rel="noopener">${esc(s[0])}</a>`).join("")}</div></div>`;
+ return `<article class="post" data-open="${p.id}"><svg class="av"><use href="#${ACC[p.acc].i}"/></svg><div>${head(p)}${body}${acts(p)}</div></article>`}
+function threadHTML(p){const L=p[lang],a=ACC[p.acc];
+ if(p.acc!=="news")return `<div class="thread">${postHTML(p)}${tg(p.id)}</div>`;
+ return `<div class="thread"><div class="main"><div class="head"><svg class="av"><use href="#${a.i}"/></svg><div class="meta" style="display:block"><b>${esc(a[lang])}</b><br><span>${a.h}</span></div></div>
+ ${tagRow(p)}<h2>${esc(L.h)}</h2><p>${esc(L.body[0])}</p>
+ <div class="card">${LIVE?p.media.map(m=>tgEmbed(m[1].replace("https://t.me/",""))).join(""):`<div class="weave" role="img" aria-label="${esc(t("embedT"))}"><div class="emb"><b>${esc(t("embedT"))}</b>${esc(t("embedP"))}</div></div>`}
+  <div class="ct"><div class="srcs" style="margin:0">${p.media.map(m=>`<a href="${m[1]}" rel="noopener">${esc(m[0])}</a>`).join("")}</div></div></div>
+ <div class="means"><h3>${esc(t("means"))}</h3><ul>${L.means.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+ ${L.body.slice(1).map(x=>`<p>${esc(x)}</p>`).join("")}
+ <p style="font-size:15px;color:var(--mute)">${esc(t("sources"))}:</p><div class="srcs" style="margin-bottom:12px">${p.src.map(s=>`<a href="${s[1]}" rel="noopener">${esc(s[0])}</a>`).join("")}</div>
+ <div class="stamp">${esc(t("posted"))} · 3 ${lang==="km"?"ធ្នូ":"Dec"} 2026</div>
+ <div class="stats"><span><b>${cnt(p,"rp")}</b> ${esc(t("reposts"))}</span><span><b>${cnt(p,"like")}</b> ${esc(t("likes"))}</span><span><b>${cnt(p,"bm")}</b> ${esc(t("saves"))}</span></div>
+ ${acts(p)}</div>${tg(p.id)}</div>`}
+function visible(pid){return comments.filter(c=>c.post===pid&&!modS.removed[c.id]&&(!c.held||modS.approved[c.id]||c.author===me||owner))}
+function ago(at){const m=Math.max(0,Math.round((Date.now()-at)/60000));return m<1?t("now"):m<60?m+t("m"):m<1440?Math.round(m/60)+t("h"):new Date(at).toLocaleDateString(lang==="km"?"km-KH":"en-GB",{day:"numeric",month:"short"})}
+function nm(id){return names[id]||t("someone")}
+function ini(id){const n=nm(id);const c=COLORS[[...String(id)].reduce((a,ch)=>a+ch.charCodeAt(0),0)%COLORS.length];return `<span class="ini" style="background:${c}" aria-hidden="true">${esc([...n][0]||"?")}</span>`}
+function cmHTML(c,isRep){const held=c.held&&!modS.approved[c.id];
+ return `<div class="cm${isRep?" rep":""}">${ini(c.author)}<div><div class="meta"><b>${esc(nm(c.author))}</b><span>· ${esc(ago(c.at))}</span>${held?`<span class="held">${esc(t("cHeld"))}</span>`:""}${owner&&reported[c.id]?`<span class="badge">${reported[c.id]} ${esc(t("reports"))}</span>`:""}</div>
+ <p>${esc(c.text)}</p><div class="ca">${!isRep&&canWrite&&DB?`<button data-c="reply" data-cid="${c.id}">${esc(t("cReply"))}</button>`:""}
+ ${DB&&c.author!==me&&canWrite?`<button data-c="report" data-cid="${c.id}">${esc(t("cReport"))}</button>`:""}
+ ${DB&&c.author===me?`<button data-c="del" data-cid="${c.id}">${esc(t("cDelete"))}</button>`:""}
+ ${owner&&held?`<button class="ok" data-c="ok" data-cid="${c.id}">${esc(t("cApprove"))}</button>`:""}
+ ${owner?`<button class="rm" data-c="rm" data-cid="${c.id}">${esc(t("cRemove"))}</button>`:""}</div></div></div>`}
+function tg(pid){const vs=visible(pid);const tops=vs.filter(c=>!c.parent).sort((a,b)=>b.at-a.at);
+ let body="";
+ if(dstate==="off")body=`<p class="dnote">${esc(t("cOff"))}</p>`;
+ else{
+  const rp=replyTo&&comments.find(c=>c.id===replyTo);
+  body=(canWrite?`<div class="comp">${rp?`<div class="replying">${esc(t("cReplyTo"))} ${esc(nm(rp.author))} <button data-c="unreply" aria-label="Cancel">×</button></div>`:""}
+   <textarea id="cText" maxlength="1000" aria-label="${esc(t("cPh"))}" placeholder="${esc(t("cPh"))}"></textarea>
+   <div class="crow"><small id="cLen">0/1000</small><button class="post-btn" data-c="post" data-pid="${pid}" ${busy||dstate!=="ready"?"disabled":""}>${esc(t("cPost"))}</button></div></div>`:`<p class="dnote">${esc(t("cRO"))}</p>`)
+   +(dstate==="loading"?`<p class="dnote">${esc(slow?t("cSlow"):t("cLoad"))}</p>`:"")
+   +(dstate==="ready"&&!tops.length?`<p class="dnote">${esc(t("cFirst"))}</p>`:"")
+   +tops.map(c=>cmHTML(c,false)+vs.filter(r=>r.parent===c.id).sort((a,b)=>a.at-b.at).map(r=>cmHTML(r,true)).join("")).join("");
+ }
+ return `<section class="disc" id="disc"><h3>${esc(t("cH"))} (${vs.length})</h3>${LIVE?`<p class="testnote">${esc(t("cTest"))}</p>`:""}<p class="rules">${esc(t("cRules"))}</p>${body}</section>`}
+function modHTML(){const list=comments.filter(c=>!modS.removed[c.id]&&((c.held&&!modS.approved[c.id])||reported[c.id]));
+ return list.length?list.map(c=>{const p=POSTS.find(x=>x.id===c.post);return `<div class="modi"><div class="on">${esc(t("modOn"))}: ${esc(p?(p[lang].h||p[lang].s):c.post)}</div>${cmHTML(c,false)}</div>`}).join(""):`<p class="empty">${esc(t("modNone"))}</p>`}
+function oldTg(){return `<div class="tgbox"><h3>${esc(t("tgH"))}</h3><p>${esc(t("tgP"))}</p><a href="https://t.me/" rel="noopener">${esc(t("tgB"))}</a><small>${esc(t("tgS"))}</small></div>`}
+function list(){let ps=POSTS.slice();
+ if(view==="talk")ps=ps.filter(p=>p.acc==="radar").sort((a,b)=>b.n-a.n);
+ if(view==="saved")ps=ps.filter(p=>on(p,"bm"));
+ if(topicF)ps=ps.filter(p=>p.topic===topicF);
+ if(feed==="latest")ps.sort((a,b)=>a.hrs-b.hrs);
+ if(q){const s=q.toLowerCase();ps=ps.filter(p=>(p.km.s+" "+p.en.s+" "+(p.km.h||"")+" "+(p.en.h||"")).toLowerCase().includes(s))}
+ return ps}
+function render(){
+ const ta0=document.getElementById("cText");const hadF=ta0&&document.activeElement===ta0;const sel=ta0?[ta0.selectionStart,ta0.selectionEnd]:null;
+ render2();
+ if(LIVE)document.querySelectorAll(".tgembed[data-tg]").forEach(el=>{const sc=document.createElement("script");sc.async=true;sc.src="https://telegram.org/js/telegram-widget.js?22";sc.setAttribute("data-telegram-post",el.dataset.tg);sc.setAttribute("data-width","100%");sc.setAttribute("data-userpic","false");el.appendChild(sc);el.removeAttribute("data-tg")});
+ const ta=document.getElementById("cText");
+ if(ta){ta.value=draft;document.getElementById("cLen").textContent=draft.length+"/1000";if(hadF||focusC){ta.focus();if(sel&&hadF)ta.setSelectionRange(sel[0],sel[1]);focusC=false}}
+}
+function render2(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
+ document.querySelectorAll("[data-tp]").forEach(el=>el.placeholder=t(el.dataset.tp));
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+ const items=["home","talk","feeds","saved"].concat(owner?["mod"]:[]);
+ const nav=items.map(k=>`<button class="ni" data-view="${k}" aria-current="${view===k&&!thread}">${svg(k)}<span>${esc(t(k))}</span></button>`).join("");
+ document.getElementById("navItems").innerHTML=nav;document.getElementById("bottom").innerHTML=nav;
+ const col=document.getElementById("col");
+ if(thread){const p=POSTS.find(x=>x.id===thread);
+  col.innerHTML=`<div class="top"><div class="toph"><button class="back" data-a="back" aria-label="Back">${svg("back")}</button><h1>${esc(ACC[p.acc][lang])}</h1><span class="preview">${esc(t("preview"))}</span></div></div>${threadHTML(p)}`}
+ else{
+  const title=topicF?TOP[topicF][lang]:t(view);
+  const tabs=view==="mod"?"":view==="feeds"?Object.keys(TOP).map(k=>`<button data-topic="${k}" aria-pressed="${topicF===k}">${esc(TOP[k][lang])}</button>`).join("")
+   :`<button data-feed="foryou" aria-pressed="${feed==="foryou"}">${esc(t("foryou"))}</button><button data-feed="latest" aria-pressed="${feed==="latest"}">${esc(t("latest"))}</button>`;
+  const ps=view==="mod"?[]:list();
+  col.innerHTML=`<div class="top"><div class="toph">${topicF?`<button class="back" data-a="clear" aria-label="Back">${svg("back")}</button>`:`<svg class="mark" style="width:32px;height:32px"><use href="#logo"/></svg>`}<h1>${esc(title)}</h1>
+   <div class="lang mlang" role="group" aria-label="Language" style="margin:0 0 0 auto;display:"><button data-lang="km" aria-pressed="${lang==="km"}">ខ្មែរ</button><button data-lang="en" aria-pressed="${lang==="en"}">EN</button></div>
+   <span class="preview">${esc(t("preview"))}</span></div><div class="feeds" role="group">${tabs}</div></div>
+   ${view==="mod"?modHTML():ps.length?ps.map(postHTML).join(""):`<p class="empty">${esc(view==="saved"?t("savedNone"):q?t("noResult"):t("none"))}</p>`}`}
+ document.getElementById("trend").innerHTML=POSTS.slice().sort((a,b)=>b.n-a.n).slice(0,4).map((p,i)=>`<li data-open="${p.id}">${esc((p[lang].h||p[lang].s))}<small>${i+1} · ${p.n} ${esc(t("outlets"))}</small></li>`).join("");
+ document.getElementById("feedList").innerHTML=Object.entries(TOP).map(([k,v])=>`<button class="fd" data-topic="${k}"><i style="background:${v.c}">${esc(v.en[0])}</i><span>${esc(v[lang])}<small>${POSTS.filter(p=>p.topic===k).length} ${lang==="km"?"ប៉ុស្តិ៍":"posts"}</small></span></button>`).join("");
+}
+document.addEventListener("click",e=>{
+ const el=e.target.closest("button,[data-open],a");if(!el)return;
+ if(el.tagName==="A")return;
+ const d=el.dataset;
+ if(d.lang){lang=d.lang;save();render();return}
+ if(d.view){view=d.view;thread=null;topicF=null;render();scrollTo(0,0);return}
+ if(d.feed){feed=d.feed;render();return}
+ if(d.topic){topicF=d.topic;view=view==="feeds"?"feeds":"feeds";thread=null;render();scrollTo(0,0);return}
+ if(d.a==="back"){thread=null;replyTo=null;draft="";render();return}
+ if(d.a==="clear"){topicF=null;render();return}
+ if(d.a==="reply"){if(thread!==d.id){draft="";replyTo=null}thread=d.id;focusC=true;render();const el=document.getElementById("disc");if(el)el.scrollIntoView({block:"start"});return}
+ if(d.c){comment(d.c,d.cid,d.pid);return}
+ if(["rp","like","bm"].includes(d.a)){mine[d.id]=mine[d.id]||{};mine[d.id][d.a]=!mine[d.id][d.a];save();render();return}
+ if(d.a==="more"){shareFor=shareFor===d.id?null:d.id;render();return}
+ if(d.a==="copy"){const u="https://khmerasian.news/"+d.id;try{navigator.clipboard.writeText(u).then(()=>toast(t("copied")),()=>toast(u))}catch(err){toast(u)}return}
+ if(d.open){if(thread!==d.open){draft="";replyTo=null}thread=d.open;render();scrollTo(0,0);return}
+ if(el.id==="tgCta"){toast(t("tgS"));return}
+});
+document.addEventListener("input",e=>{if(e.target.id==="cText"){draft=e.target.value;const l=document.getElementById("cLen");if(l)l.textContent=draft.length+"/1000"}});
+async function comment(a,cid,pid){
+ if(a==="unreply"){replyTo=null;render();return}
+ if(a==="reply"){replyTo=cid;focusC=true;render();return}
+ if(!DB)return;
+ try{
+  if(a==="post"){const text=draft.trim();if(!text||busy)return;busy=true;render();
+   const parent=replyTo&&comments.find(c=>c.id===replyTo)?replyTo:null;
+   const held=HOLD.some(r=>r.test(text));
+   await DB.collection("comments").add({post:pid,parent,text:text.slice(0,1000),author:me||"",at:Date.now(),held});
+   draft="";replyTo=null;busy=false;if(held)toast(t("cHeldMe"));render();return}
+  if(a==="del"){await DB.doc("comments/"+cid).delete();return}
+  if(a==="report"){await DB.collection("reports").add({cid,by:me||"",at:Date.now()});toast(t("cReported"));return}
+  if(a==="ok"||a==="rm"){const next={removed:{...modS.removed},approved:{...modS.approved}};(a==="ok"?next.approved:next.removed)[cid]=true;await DB.doc("mod/state").set(next);return}
+ }catch(err){busy=false;if(err&&err.code==="invalid_argument"&&a==="post"){canWrite=false}toast(t("cFail"));render()}
+}
+async function initDB(){
+ let timer=setTimeout(()=>{slow=true;render()},10000);
+ if(LIVE){const L=localDB();DB=L.db;US=L.user}else{try{DB=await claude.use("db");US=await claude.use("user")}catch(e){DB=null}}
+ if(!DB){clearTimeout(timer);dstate="off";render();return}
+ try{me=US?await US.id():null;owner=US?((await US.isOwner())??false):false;const cw=US?await US.can("data.write"):null;if(cw===false)canWrite=false}catch(e){}
+ const fail=e=>{clearTimeout(timer);if(dstate==="loading")dstate="off";render()};
+ DB.collection("comments").orderBy("at","desc").limit(500).onSnapshot(async snap=>{
+  comments=snap.docs.map(d=>({id:d.id,...d.data()})).filter(c=>typeof c.text==="string"&&typeof c.post==="string").map(c=>({...c,at:Number(c.at)||0,held:!!c.held,parent:typeof c.parent==="string"?c.parent:null,author:String(c.author||"")}));
+  if(!snap.metadata.fromCache){clearTimeout(timer);slow=false}
+  dstate="ready";
+  const ids=[...new Set(comments.map(c=>c.author).filter(id=>id&&!names[id]))];
+  if(ids.length&&US&&US.profiles){try{const ps=await US.profiles(ids);for(const id of ids){names[id]=(ps&&ps[id]&&ps[id].name)||""}}catch(e){}}
+  render()},fail);
+ DB.doc("mod/state").onSnapshot(d=>{const v=d.exists?d.data():{};modS={removed:{...(v.removed||{})},approved:{...(v.approved||{})}};render()},()=>{});
+ DB.collection("reports").limit(1000).onSnapshot(snap=>{const r={};snap.docs.forEach(d=>{const c=d.data().cid;if(typeof c==="string")r[c]=(r[c]||0)+1});reported=r;render()},()=>{});
+ render();
+}
+document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim();if(thread)thread=null;render()});
+render();
+initDB();
+}
+</script>
+</body>
+</html>

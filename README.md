@@ -73,3 +73,12 @@ Without the secrets the radar still runs and saves `data/radar.md`; it just does
 | `khmerasian/text.py` | Khmer word splitting and keyword matching |
 | `data/radar.md`, `data/radar.json` | latest talking points; `data/last_run.log` = last run log |
 | `tests/` | `python -m pytest` |
+
+## Website (test)
+
+`docs/index.html` is the test website (Bluesky-style feed, Khmer first), served by GitHub Pages:
+https://putheamak.github.io/khmer-asian-news/
+
+- Hidden from search engines (`noindex`) until the official launch.
+- Photos and video are the original Telegram posts, embedded with credit.
+- Comments run in **test mode**: saved in each visitor's own browser only, until a comment server is added.
