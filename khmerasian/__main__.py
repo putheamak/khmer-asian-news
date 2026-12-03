@@ -3,6 +3,7 @@
 python -m khmerasian radar            scan, rank, save data/radar.md and send the Telegram digest
 python -m khmerasian radar --no-send  same, without Telegram
 python -m khmerasian feedcheck [--probe] how many headlines each source gives (data/feedcheck.md)
+python -m khmerasian watch [--no-send]  tonight's drama/film picks for the website (docs/watch.json)
 python -m khmerasian tip --link URL --headline "..." [--note "..."] [--page "Page name"]
                                       add a Facebook post to tips.yaml
 """
@@ -35,6 +36,8 @@ def main() -> None:
     r.add_argument("--no-send", action="store_true")
     fc = sub.add_parser("feedcheck")
     fc.add_argument("--probe", action="store_true")
+    w = sub.add_parser("watch")
+    w.add_argument("--no-send", action="store_true")
     t = sub.add_parser("tip")
     t.add_argument("--link", required=True)
     t.add_argument("--headline", required=True)
@@ -48,6 +51,9 @@ def main() -> None:
     elif a.cmd == "feedcheck":
         from .collect import feedcheck
         print(feedcheck(load_config(), a.probe))
+    elif a.cmd == "watch":
+        from .watch import run as watch_run
+        watch_run(load_config(), send=not a.no_send)
     elif a.cmd == "tip":
         add_tip(a.link, a.headline, a.note, a.page)
 

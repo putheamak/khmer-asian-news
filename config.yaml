@@ -250,3 +250,18 @@ youtube_channels:
   - {name: "CNC",                   handle: "cnctvcambodia", outlet: "CNC", lang: km}   # official, links cnc.com.kh (3 Dec 2026)
   - {name: "CTN",                   handle: "ctntvcambodia", outlet: "CTN", lang: km}   # official, links ctn.com.kh; same owner as CNC
   - {name: "PNN",                   handle: "pnntvofficial", outlet: "PNN", lang: km}   # official, links pnn.com.kh (3 Dec 2026)
+
+# ---------------------------------------------------------------------------------------------
+# WATCH TONIGHT (website tab): drama episodes and films from OFFICIAL channels of the rights holders only.
+# Picked at 18:31 Cambodia time, shown on the site from `opens`. They play in YouTube's own player (embed):
+# nothing is downloaded or re-hosted, and views stay with the channel. Separate from the news radar.
+watch:
+  opens: "19:00"
+  picks: 3
+  max_age_hours: 72
+  skip_words: [18+, sexy, ស៊ិចស៊ី, trailer, teaser, ឈុតខ្លី]   # family-friendly; full episodes, not trailers
+  hide: []          # paste a YouTube link here to keep a video off the site
+  channels:
+    - {name: "Hang Meas Khmer Drama", channel_id: "UCd6StwIVjo8Zu4M4JAAFiSQ", khmer_made: true}
+    - {name: "PNN Drama",             channel_id: "UC17iQotFFBVGmyYRiAv4SBA"}
+    - {name: "TVB Cambodia",          handle: "TVB_Cambodia"}   # Hong Kong series dubbed in Khmer (Anywhere Ltd)

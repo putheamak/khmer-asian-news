@@ -188,3 +188,16 @@ def test_state_media_is_marked_but_not_boosted():
              item("Ministry sets new rice export rules for 2027 season", "Khmer Times", "https://khmertimeskh.com/1", topic="economy")]
     stories = [s for lst in rank(CFG, items)["lists"].values() for s in lst]
     assert stories and stories[0]["official"]
+
+
+def test_watch_picks_khmer_made_full_episodes_one_per_channel():
+    from khmerasian.watch import choose, video_id
+    def c(i, ch, km=False, ep=True, short=False, title=None, h=1):
+        link = f"https://www.youtube.com/{'shorts/' if short else 'watch?v='}{i}"
+        return {"id": video_id(link), "title": title or f"រឿង ភាគទី {i}", "link": link, "channel": ch,
+                "khmer_made": km, "episode": ep, "published": (NOW - timedelta(hours=h)).isoformat()}
+    cands = [c("AAAAAAAAAA1", "TVB"), c("AAAAAAAAAA2", "TVB", h=0), c("AAAAAAAAAA3", "Hang Meas", km=True, h=5),
+             c("AAAAAAAAAA4", "PNN", short=True), c("AAAAAAAAAA5", "PNN", title="Trailer: new series"),
+             c("AAAAAAAAAA6", "PNN", ep=False, h=2)]
+    picks = choose(cands, 3, ["trailer"], hide=["https://www.youtube.com/watch?v=AAAAAAAAAA1"])
+    assert [p["id"] for p in picks] == ["AAAAAAAAAA3", "AAAAAAAAAA2", "AAAAAAAAAA6"]

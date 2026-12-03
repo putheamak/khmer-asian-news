@@ -136,6 +136,20 @@ button{font:inherit;color:inherit}
 .fd span{font-size:15px;line-height:1.3}.fd small{display:block;color:var(--mute);font-size:13px}
 .note{font-size:13px;color:var(--mute);margin:0}
 .empty{padding:40px 16px;text-align:center;color:var(--mute)}
+.wnote{padding:12px 16px;color:var(--mute);font-size:14px;border-bottom:1px solid var(--line)}
+.wbanner{margin:14px 16px;padding:16px;border-radius:16px;background:linear-gradient(135deg,#0a2f9e,#d81e3c);color:#fff}
+.wbanner b{display:block;font-size:18px;margin-bottom:4px}.wbanner span{font-size:15px;opacity:.92}
+.wsec{padding:14px 16px 4px;font-weight:700;font-size:17px}
+.wcard{padding:10px 16px 16px;border-bottom:1px solid var(--line)}
+.wplay{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#1b1f3b,#0a2f9e 60%,#d81e3c);display:grid;place-items:center}
+.wplay iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.wbtn{width:72px;height:72px;border-radius:50%;border:0;background:rgba(255,255,255,.95);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.wbtn svg{width:30px;height:30px;fill:#d81e3c;margin-left:4px}
+.wplay .wt{position:absolute;left:14px;right:14px;bottom:12px;color:#fff;font-size:15px;line-height:1.35;text-shadow:0 1px 3px rgba(0,0,0,.6);pointer-events:none}
+.wmeta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:10px;font-size:14px;color:var(--mute)}
+.wmeta b{width:100%;color:var(--ink);font-size:16px;font-weight:600}
+.wmeta a{margin-left:auto;color:var(--blue);text-decoration:none;font-weight:600}
+.kbadge{background:#13a36b;color:#fff;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 .toast.on{opacity:1}
 .bottom{display:none}
@@ -143,7 +157,7 @@ button{font:inherit;color:inherit}
 @media(max-width:1100px){.right{display:none}.app{grid-template-columns:minmax(0,1fr) minmax(0,600px) minmax(0,.4fr)}}
 @media(max-width:860px){.app{grid-template-columns:76px minmax(0,1fr)}.nav{align-items:center;padding:14px 8px}.navin{width:auto}.ni span,.brand b,.cta,.lang{display:none}.brand{padding:6px 0 14px}}
 @media(max-width:600px){.app{grid-template-columns:minmax(0,1fr)}.nav{display:none}.col{border:0}
-.bottom{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);z-index:6;padding-bottom:env(safe-area-inset-bottom,0)}
+.bottom{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);z-index:6;padding-bottom:env(safe-area-inset-bottom,0)}
 .bottom .ni{justify-content:center;padding:10px}.bottom .ni span{display:none}
 .mlang{display:flex}.post{grid-template-columns:40px minmax(0,1fr)}.av{width:40px;height:40px}}
 @media(min-width:861px){.mlang{display:none}}
@@ -183,7 +197,9 @@ const T={
   mod:"ការត្រួតពិនិត្យ",cH:"មតិយោបល់",cRules:"សូមគោរពគ្នា · មិននិយាយនយោបាយបក្សពួក · មិនផ្សាយពាណិជ្ជកម្ម។ មតិដែលមានតំណភ្ជាប់ លេខទូរស័ព្ទ ឬពាក្យនយោបាយ ត្រូវរង់ចាំការពិនិត្យ។",cPh:"សរសេរមតិរបស់អ្នក...",cPost:"បញ្ចេញមតិ",cReplyTo:"ឆ្លើយតបទៅ",cReply:"ឆ្លើយតប",cReport:"រាយការណ៍",cReported:"បានរាយការណ៍ សូមអរគុណ",cDelete:"លុប",cApprove:"អនុម័ត",cRemove:"ដកចេញ",cHeld:"រង់ចាំការពិនិត្យ",cHeldMe:"មតិរបស់អ្នកកំពុងរង់ចាំការពិនិត្យ",
   cFirst:"មិនទាន់មានមតិទេ។ សូមចាប់ផ្តើមការពិភាក្សា!",cOff:"ការពិភាក្សាមិនអាចប្រើបានក្នុងទិដ្ឋភាពនេះទេ (សូមចូលគណនី)",cLoad:"កំពុងផ្ទុកមតិ...",cSlow:"មិនទាន់អាចភ្ជាប់បាន។ មតិអាចមិនទាន់ទាន់សម័យ។",cRO:"អ្នកអាចអានមតិ ប៉ុន្តែមិនអាចសរសេរបានទេ",cFail:"មិនអាចរក្សាទុកមតិបានទេ",
   modNone:"គ្មានមតិរង់ចាំការពិនិត្យទេ",cTest:"របៀបសាកល្បង៖ មតិរក្សាទុកតែក្នុងកម្មវិធីរុករករបស់អ្នកប៉ុណ្ណោះ (មិនទាន់មានម៉ាស៊ីនមេមតិ)",modOn:"លើ",reports:"ការរាយការណ៍",someone:"អ្នកអាន",now:"ឥឡូវ",m:"នាទី",
-  foot:"ខ្មែរ-អាស៊ី · ឥតគិតថ្លៃ · កូដបើកចំហ · រូបភាពពីប្រភពដើម មានបញ្ជាក់ប្រភព · គ្មានរូបភាព AI · ចំនួនប្រតិកម្មជាគំរូ",h:"ម៉ោង",posted:"ផ្សាយ"},
+  foot:"ខ្មែរ-អាស៊ី · ឥតគិតថ្លៃ · កូដបើកចំហ · រូបភាពពីប្រភពដើម មានបញ្ជាក់ប្រភព · គ្មានរូបភាព AI · ចំនួនប្រតិកម្មជាគំរូ",h:"ម៉ោង",posted:"ផ្សាយ",
+  watch:"មើលអ្វីយប់នេះ",wTonight:"ជម្រើសសម្រាប់យប់នេះ",wOpensB:"ជម្រើសយប់នេះ បង្ហាញនៅម៉ោង ៧:០០ យប់",wOpensS:"ម៉ោងកម្ពុជា · នៅសល់ {t}",wSoon:"កំពុងជ្រើសរើស... សូមត្រឡប់មកវិញបន្តិចទៀត",wLast:"ជម្រើសយប់មិញ",wKhmer:"ផលិតកម្មខ្មែរ",wPlay:"ចាក់",wOnYT:"មើលលើ YouTube",
+  wNote:"រឿងភាគ និងភាពយន្ត ពីប៉ុស្តិ៍ផ្លូវការរបស់ម្ចាស់កម្មសិទ្ធិ។ វីដេអូចាក់ក្នុងកម្មវិធីចាក់របស់ YouTube៖ យើងមិនរក្សាទុក ឬផ្សាយឡើងវិញទេ ហើយចំនួនអ្នកមើលនៅជាមួយប៉ុស្តិ៍ដើម។",wNone:"មិនទាន់មានជម្រើសទេ។ សូមត្រឡប់មកវិញនៅម៉ោង ៧:០០ យប់។"},
  en:{home:"Home",talk:"Talking points",feeds:"Topic feeds",saved:"Saved",discuss:"Discuss on Telegram",search:"Search",trending:"Trending",feedsH:"Topic feeds",
   preview:"Preview",foryou:"For you",latest:"Latest",reply:"Discuss",repost:"Repost",like:"Like",save:"Save",copy:"Copy link",copied:"Link copied",
   means:"What it means for us",sources:"Sources",outlets:"independent outlets",radarTxt:"{n} independent outlets are reporting this. Not written up yet.",
@@ -193,7 +209,9 @@ const T={
   mod:"Moderation",cH:"Discussion",cRules:"Be respectful · no party politics · no ads. Comments with links, phone numbers or political words wait for review.",cPh:"Write your comment...",cPost:"Post",cReplyTo:"Replying to",cReply:"Reply",cReport:"Report",cReported:"Reported, thank you",cDelete:"Delete",cApprove:"Approve",cRemove:"Remove",cHeld:"Waiting for review",cHeldMe:"Your comment is waiting for review",
   cFirst:"No comments yet. Start the discussion!",cOff:"Discussion isn't available in this view (sign in)",cLoad:"Loading comments...",cSlow:"Can't reach the discussion yet. Comments may be out of date.",cRO:"You can read comments but not write them",cFail:"Couldn't save the comment",
   modNone:"Nothing waiting for review",cTest:"Test mode: comments are saved in this browser only (no comment server yet)",modOn:"on",reports:"reports",someone:"Reader",now:"now",m:"m",
-  foot:"Khmer-Asian News · free · open source · photos from original sources, credited · no AI images · reaction counts are samples",h:"h",posted:"Posted"}};
+  foot:"Khmer-Asian News · free · open source · photos from original sources, credited · no AI images · reaction counts are samples",h:"h",posted:"Posted",
+  watch:"Watch tonight",wTonight:"Tonight's picks",wOpensB:"Tonight's picks open at 7:00 pm",wOpensS:"Cambodia time · in {t}",wSoon:"Picking now... check back in a few minutes",wLast:"Last night's picks",wKhmer:"Khmer-made",wPlay:"Play",wOnYT:"Watch on YouTube",
+  wNote:"Drama episodes and films from the rights holders' official channels. Videos play in YouTube's own player: we don't store or re-upload anything, and the views stay with the channel.",wNone:"No picks yet. Come back at 7:00 pm."}};
 const TOP={economy:{km:"សេដ្ឋកិច្ច",en:"Economy",c:"#0a2f9e"},invest:{km:"វិនិយោគ និងពាណិជ្ជកម្ម",en:"Invest & trade",c:"#13a36b"},travel:{km:"ទេសចរណ៍",en:"Travel SEA",c:"#0b8fb0"},useful:{km:"ការងារ និងព័ត៌មានមានប្រយោជន៍",en:"Working abroad & useful",c:"#b4560b"},people:{km:"មនុស្ស និងវប្បធម៌",en:"People & culture",c:"#d81e3c"}};
 const ACC={news:{km:"ខ្មែរ-អាស៊ី",en:"Khmer-Asian News",h:"@khmerasian",i:"logo"},radar:{km:"រ៉ាដាប្រធានបទក្តៅ",en:"Talking-points radar",h:"@radar.khmerasian",i:"radar"}};
 const POSTS=[
@@ -261,7 +279,7 @@ const POSTS=[
 const IC={home:'<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',talk:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="m12 12 6-6"/>',
  feeds:'<path d="M4 6h16M4 12h16M4 18h10"/>',saved:'<path d="M6 3h12v18l-6-4-6 4z"/>',reply:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
  rp:'<path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/>',like:'<path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/>',
- bm:'<path d="M6 3h12v18l-6-4-6 4z"/>',mod:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>',more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',back:'<path d="M15 5l-7 7 7 7"/>'};
+ bm:'<path d="M6 3h12v18l-6-4-6 4z"/>',mod:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>',more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',back:'<path d="M15 5l-7 7 7 7"/>',watch:'<rect x="3" y="5" width="18" height="13" rx="2"/><path d="m10 9 5 2.5-5 2.5z"/><path d="M8 21h8"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
 const LIVE=!(window.claude&&window.claude.use);
 function localDB(){const KEY="kan_local_db";let store={};try{store=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
@@ -340,6 +358,24 @@ function tg(pid){const vs=visible(pid);const tops=vs.filter(c=>!c.parent).sort((
 function modHTML(){const list=comments.filter(c=>!modS.removed[c.id]&&((c.held&&!modS.approved[c.id])||reported[c.id]));
  return list.length?list.map(c=>{const p=POSTS.find(x=>x.id===c.post);return `<div class="modi"><div class="on">${esc(t("modOn"))}: ${esc(p?(p[lang].h||p[lang].s):c.post)}</div>${cmHTML(c,false)}</div>`}).join(""):`<p class="empty">${esc(t("modNone"))}</p>`}
 function oldTg(){return `<div class="tgbox"><h3>${esc(t("tgH"))}</h3><p>${esc(t("tgP"))}</p><a href="https://t.me/" rel="noopener">${esc(t("tgB"))}</a><small>${esc(t("tgS"))}</small></div>`}
+let W=null;const playing=new Set();
+function khNow(){const d=new Date(Date.now()+7*36e5);return {day:d.toISOString().slice(0,10),min:d.getUTCHours()*60+d.getUTCMinutes()}}
+function opensMin(){const o=String((W&&W.opens)||"19:00").split(":");return (+o[0])*60+(+o[1]||0)}
+function wState(){if(!W)return "none";const k=khNow();if(W.date===k.day&&k.min>=opensMin())return "open";if(k.min>=opensMin())return "soon";return "wait"}
+function left(){const m=Math.max(0,opensMin()-khNow().min);return lang==="km"?`${Math.floor(m/60)} ម៉ោង ${m%60} នាទី`:`${Math.floor(m/60)}h ${m%60}m`}
+function wCard(p){const id=esc(p.id);const when=p.published?ago(Date.parse(p.published)):"";
+ const inner=playing.has(p.id)?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+  :`<button class="wbtn" data-a="play" data-id="${id}" aria-label="${esc(t("wPlay"))}: ${esc(p.title)}"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button><div class="wt">${esc(p.title)}</div>`;
+ return `<article class="wcard"><div class="wplay" id="wp-${id}">${inner}</div><div class="wmeta"><b>${esc(p.title)}</b><span>${esc(p.channel)}</span>${p.khmer_made?`<span class="kbadge">${esc(t("wKhmer"))}</span>`:""}${when?`<span>· ${esc(when)}</span>`:""}<a href="${esc(p.link)}" rel="noopener" target="_blank">${esc(t("wOnYT"))} ↗</a></div></article>`}
+function watchHTML(){const st=wState();let h="";
+ if(st==="none")return `<p class="empty">${esc(t("wNone"))}</p><p class="wnote">${esc(t("wNote"))}</p>`;
+ if(st==="open"){h+=`<div class="wsec">🌙 ${esc(t("wTonight"))}</div>`+W.picks.map(wCard).join("")}
+ else{h+=st==="wait"?`<div class="wbanner"><b>🌙 ${esc(t("wOpensB"))}</b><span id="wLeft">${esc(t("wOpensS").replace("{t}",left()))}</span></div>`:`<div class="wbanner"><b>🌙 ${esc(t("wTonight"))}</b><span>${esc(t("wSoon"))}</span></div>`;
+  const last=W.date===khNow().day?W.previous:W;
+  if(last&&last.picks&&last.picks.length)h+=`<div class="wsec">${esc(t("wLast"))}</div>`+last.picks.map(wCard).join("")}
+ return h+`<p class="wnote">${esc(t("wNote"))}</p>`}
+let wLastState=null;
+setInterval(()=>{if(view!=="watch"||thread)return;const st=wState();if(st!==wLastState&&!playing.size){render();return}const el=document.getElementById("wLeft");if(el)el.textContent=t("wOpensS").replace("{t}",left())},30000);
 function list(){let ps=POSTS.slice();
  if(view==="talk")ps=ps.filter(p=>p.acc==="radar").sort((a,b)=>b.n-a.n);
  if(view==="saved")ps=ps.filter(p=>on(p,"bm"));
@@ -359,7 +395,7 @@ function render2(){
  document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
  document.querySelectorAll("[data-tp]").forEach(el=>el.placeholder=t(el.dataset.tp));
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
- const items=["home","talk","feeds","saved"].concat(owner?["mod"]:[]);
+ const items=["home","talk","watch","feeds","saved"].concat(owner?["mod"]:[]);
  const nav=items.map(k=>`<button class="ni" data-view="${k}" aria-current="${view===k&&!thread}">${svg(k)}<span>${esc(t(k))}</span></button>`).join("");
  document.getElementById("navItems").innerHTML=nav;document.getElementById("bottom").innerHTML=nav;
  const col=document.getElementById("col");
@@ -367,13 +403,13 @@ function render2(){
   col.innerHTML=`<div class="top"><div class="toph"><button class="back" data-a="back" aria-label="Back">${svg("back")}</button><h1>${esc(ACC[p.acc][lang])}</h1><span class="preview">${esc(t("preview"))}</span></div></div>${threadHTML(p)}`}
  else{
   const title=topicF?TOP[topicF][lang]:t(view);
-  const tabs=view==="mod"?"":view==="feeds"?Object.keys(TOP).map(k=>`<button data-topic="${k}" aria-pressed="${topicF===k}">${esc(TOP[k][lang])}</button>`).join("")
+  const tabs=view==="mod"||view==="watch"?"":view==="feeds"?Object.keys(TOP).map(k=>`<button data-topic="${k}" aria-pressed="${topicF===k}">${esc(TOP[k][lang])}</button>`).join("")
    :`<button data-feed="foryou" aria-pressed="${feed==="foryou"}">${esc(t("foryou"))}</button><button data-feed="latest" aria-pressed="${feed==="latest"}">${esc(t("latest"))}</button>`;
-  const ps=view==="mod"?[]:list();
+  const ps=view==="mod"||view==="watch"?[]:list();
   col.innerHTML=`<div class="top"><div class="toph">${topicF?`<button class="back" data-a="clear" aria-label="Back">${svg("back")}</button>`:`<svg class="mark" style="width:32px;height:32px"><use href="#logo"/></svg>`}<h1>${esc(title)}</h1>
    <div class="lang mlang" role="group" aria-label="Language" style="margin:0 0 0 auto;display:"><button data-lang="km" aria-pressed="${lang==="km"}">ខ្មែរ</button><button data-lang="en" aria-pressed="${lang==="en"}">EN</button></div>
    <span class="preview">${esc(t("preview"))}</span></div><div class="feeds" role="group">${tabs}</div></div>
-   ${view==="mod"?modHTML():ps.length?ps.map(postHTML).join(""):`<p class="empty">${esc(view==="saved"?t("savedNone"):q?t("noResult"):t("none"))}</p>`}`}
+   ${view==="watch"?(wLastState=wState(),watchHTML()):view==="mod"?modHTML():ps.length?ps.map(postHTML).join(""):`<p class="empty">${esc(view==="saved"?t("savedNone"):q?t("noResult"):t("none"))}</p>`}`}
  document.getElementById("trend").innerHTML=POSTS.slice().sort((a,b)=>b.n-a.n).slice(0,4).map((p,i)=>`<li data-open="${p.id}">${esc((p[lang].h||p[lang].s))}<small>${i+1} · ${p.n} ${esc(t("outlets"))}</small></li>`).join("");
  document.getElementById("feedList").innerHTML=Object.entries(TOP).map(([k,v])=>`<button class="fd" data-topic="${k}"><i style="background:${v.c}">${esc(v.en[0])}</i><span>${esc(v[lang])}<small>${POSTS.filter(p=>p.topic===k).length} ${lang==="km"?"ប៉ុស្តិ៍":"posts"}</small></span></button>`).join("");
 }
@@ -390,6 +426,7 @@ document.addEventListener("click",e=>{
  if(d.a==="reply"){if(thread!==d.id){draft="";replyTo=null}thread=d.id;focusC=true;render();const el=document.getElementById("disc");if(el)el.scrollIntoView({block:"start"});return}
  if(d.c){comment(d.c,d.cid,d.pid);return}
  if(["rp","like","bm"].includes(d.a)){mine[d.id]=mine[d.id]||{};mine[d.id][d.a]=!mine[d.id][d.a];save();render();return}
+ if(d.a==="play"&&d.id){playing.add(d.id);const w=W&&[...(W.picks||[]),...((W.previous&&W.previous.picks)||[])].find(x=>x.id===d.id);const box=document.getElementById("wp-"+d.id);if(box&&w)box.innerHTML=wCard(w).match(/<iframe[\s\S]*?<\/iframe>/)[0];return}
  if(d.a==="more"){shareFor=shareFor===d.id?null:d.id;render();return}
  if(d.a==="copy"){const u="https://khmerasian.news/"+d.id;try{navigator.clipboard.writeText(u).then(()=>toast(t("copied")),()=>toast(u))}catch(err){toast(u)}return}
  if(d.open){if(thread!==d.open){draft="";replyTo=null}thread=d.open;render();scrollTo(0,0);return}
@@ -431,6 +468,7 @@ async function initDB(){
 document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim();if(thread)thread=null;render()});
 render();
 initDB();
+fetch("watch.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.picks)){W=j;render()}}).catch(()=>{});
 }
 </script>
 </body>

@@ -283,6 +283,9 @@ def feedcheck(cfg: dict, probe: bool = False) -> str:
         n = len(fetch_youtube(dict(y, channel_id=cid), 72)) if cid else 0
         why = "" if n else (" (channel not found: check the handle)" if not cid else f" (no videos in 3 days; id {cid})")
         rows.append(f"| YouTube – {y['name']} | {n}{why} |")
+    if (cfg.get("watch") or {}).get("channels"):
+        from .watch import check
+        rows.append(check(cfg))
     if probe:                       # which way of searching Google News in Khmer gives results
         rows += ["", "## Khmer search formats", "", "| Query | Edition | when | Headlines |", "|---|---|---|---|"]
         for q in ["កម្ពុជា", "ភ្នំពេញ", "អាស៊ាន", "ថៃ", "វៀតណាម", "ខ្មែរ", "សៀមរាប", "ក្រសួង", "ចិន", "អាមេរិក",
