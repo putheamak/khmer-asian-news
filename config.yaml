@@ -257,11 +257,28 @@ youtube_channels:
 # nothing is downloaded or re-hosted, and views stay with the channel. Separate from the news radar.
 watch:
   opens: "19:00"
-  picks: 3
-  max_age_hours: 336     # 14 days: episodes do not go stale like news
-  skip_words: [18+, sexy, ស៊ិចស៊ី, trailer, teaser, ឈុតខ្លី]   # family-friendly; full episodes, not trailers
-  hide: []          # paste a YouTube link here to keep a video off the site
+  sections: {series: 3, film: 1, trailer: 3}   # how many of each kind per night
+  max_age_hours: 336     # 14 days for series episodes and trailers (films: any age, each shown only once)
+  skip_words: [18+, sexy, ស៊ិចស៊ី, trailer, teaser, ឈុតខ្លី, highlight, highlights, reaction, behind the scenes]
+  hide: []               # paste a YouTube link here to keep a video off the site
+  # kind: series (episodes) · film (one full movie a night) · trailer (official trailers of films now in cinemas)
+  # require: a pattern the title must contain (keeps clips and shorts out). country: kh, kr, cn, hk, us.
+  # Only OFFICIAL channels of rights holders. Check sources shows each channel's real name: check it is the official one.
   channels:
-    - {name: "Hang Meas Khmer Drama", handle: "HangMeasKhmerDramaOfficial", khmer_made: true}   # official (Mak, 3 Dec 2026); no YouTube upload since 4 Aug 2026
+    # --- Series ---
+    - {name: "Hang Meas Khmer Drama", handle: "HangMeasKhmerDramaOfficial", kind: series, country: kh, khmer_made: true}   # official (Mak, 3 Dec 2026); no YouTube upload since 4 Aug 2026
+    - {name: "TVB Cambodia",          handle: "TVB_Cambodia", kind: series, country: hk}   # Hong Kong series dubbed in Khmer (Anywhere Ltd)
+    - {name: "KBS World TV",          handle: "KBSWorldTV", kind: series, country: kr, require: "EP\\.?\\s*\\d|Episode|Drama Special|\\[Full\\]"}
+    - {name: "iQIYI",                 handle: "iQIYI", kind: series, country: cn, require: "EP\\.?\\s*\\d|Episode|Full"}
+    - {name: "WeTV English",          handle: "WeTVEnglish", kind: series, country: cn, require: "EP\\.?\\s*\\d|Episode|Full"}
+    - {name: "Youku",                 handle: "YoukuDrama", kind: series, country: cn, require: "EP\\.?\\s*\\d|Episode|Full"}
     # Removed 3 Dec 2026: "PNN Drama" (UC17iQ…) was renamed "Drama Vibe", no longer PNN.
-    - {name: "TVB Cambodia",          handle: "TVB_Cambodia"}   # Hong Kong series dubbed in Khmer (Anywhere Ltd)
+    # --- Movie night (full films, free and licensed) ---
+    - {name: "Korean Classic Film (Korean Film Archive)", handle: "KoreanFilm", kind: film, country: kr}
+    - {name: "FilmRise Movies",       handle: "FilmRiseMovies", kind: film, country: us, require: "Full Movie|Full Film"}
+    # --- Now in cinemas (official trailers) ---
+    - {name: "Sony Pictures",         handle: "SonyPictures", kind: trailer, country: us, require: "trailer|teaser"}
+    - {name: "Warner Bros. Pictures", handle: "WarnerBrosPictures", kind: trailer, country: us, require: "trailer|teaser"}
+    - {name: "Universal Pictures",    handle: "UniversalPictures", kind: trailer, country: us, require: "trailer|teaser"}
+    - {name: "Paramount Pictures",    handle: "ParamountPictures", kind: trailer, country: us, require: "trailer|teaser"}
+    - {name: "Marvel Entertainment",  handle: "marvel", kind: trailer, country: us, require: "trailer|teaser"}

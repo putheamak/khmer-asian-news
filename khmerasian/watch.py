@@ -63,45 +63,77 @@ def choose(cands: list[dict], n: int, skip_words: list[str], hide: list[str] | N
     return picked
 
 
-def run(cfg: dict, send: bool = True) -> dict:
+KINDS = {"series": "📺 Series", "film": "🎬 Movie night", "trailer": "🍿 Now in cinemas (trailers)"}
+FIELDS = ("id", "title", "link", "channel", "country", "kind", "khmer_made", "published")
+
+
+def candidates(cfg: dict) -> list[dict]:
     wc = cfg.get("watch") or {}
-    cands = []
+    out = []
     for ch in wc.get("channels") or []:
         if ch.get("enabled", True) is False:
             continue
-        for it in fetch_youtube(ch, wc.get("max_age_hours", 336)):
-            cands.append({"id": video_id(it["link"]), "title": it["title"], "link": it["link"],
-                          "channel": ch["name"], "khmer_made": bool(ch.get("khmer_made")),
-                          "episode": bool(EPISODE.search(it["title"])), "published": it.get("published")})
-    picks = choose(cands, wc.get("picks", 3), wc.get("skip_words") or [], wc.get("hide") or [])
+        kind = ch.get("kind", "series")
+        age = ch.get("max_age_hours") or (wc.get("max_age_hours", 336) if kind != "film" else 24 * 365 * 10)
+        need = re.compile(ch["require"], re.I) if ch.get("require") else None
+        for it in fetch_youtube(ch, age):
+            if need and not need.search(it["title"]):
+                continue
+            out.append({"id": video_id(it["link"]), "title": it["title"], "link": it["link"], "channel": ch["name"],
+                        "country": ch.get("country", ""), "kind": kind, "khmer_made": bool(ch.get("khmer_made")),
+                        "episode": kind != "series" or bool(EPISODE.search(it["title"])), "published": it.get("published")})
+    return out
+
+
+def run(cfg: dict, send: bool = True) -> dict:
+    wc = cfg.get("watch") or {}
     today = datetime.now(KH).date().isoformat()
     old = {}
     try:
         old = json.loads(OUT.read_text(encoding="utf-8"))
     except (FileNotFoundError, ValueError):
         pass
-    previous = old.get("previous") if old.get("date") == today else {k: old.get(k) for k in ("date", "picks")} if old.get("picks") else None
+    shown = list(old.get("shown") or [])
+    cands = candidates(cfg)
+    hide = wc.get("hide") or []
+    skip = wc.get("skip_words") or []
+    picks = []
+    for kind, n in (wc.get("sections") or {"series": 3, "film": 1, "trailer": 3}).items():
+        pool = [c for c in cands if c["kind"] == kind]
+        if kind == "film":                     # a film is shown once, then never again
+            pool = [c for c in pool if c["id"] not in shown or c["id"] in {p["id"] for p in old.get("picks") or []
+                                                                           if old.get("date") == today}]
+        picks += choose(pool, n, [w for w in skip if not (kind == "trailer" and w in ("trailer", "teaser"))], hide)
+    if old.get("date") == today:
+        previous = old.get("previous")
+    else:
+        previous = {k: old.get(k) for k in ("date", "picks")} if old.get("picks") else None
+    shown = (shown + [p["id"] for p in picks if p["kind"] == "film" and p["id"] not in shown])[-500:]
     data = {"date": today, "opens": wc.get("opens", "19:00"), "updated": datetime.now(timezone.utc).isoformat(timespec="minutes"),
-            "picks": [{k: p[k] for k in ("id", "title", "link", "channel", "khmer_made", "published")} for p in picks],
-            "previous": previous}
+            "picks": [{k: p.get(k) for k in FIELDS} for p in picks], "previous": previous, "shown": shown}
     if picks or not old.get("picks"):
         OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     log.info("Watch tonight: %d candidates, %d picks", len(cands), len(picks))
     if send and picks:
         from .telegram import send_message
-        lines = ["🎬 WATCH TONIGHT (on the site from 19:00)", ""]
-        lines += [f"{i}. {p['title']}\n   {p['channel']}{' · Khmer-made' if p['khmer_made'] else ''} · {p['link']}"
-                  for i, p in enumerate(picks, 1)]
+        lines = ["🌙 WATCH TONIGHT (on the site from 19:00)"]
+        for kind, label in KINDS.items():
+            ps = [p for p in picks if p["kind"] == kind]
+            if ps:
+                lines += ["", label] + [f"• {p['title']}\n  {p['channel']}{' · Khmer-made' if p['khmer_made'] else ''} · {p['link']}" for p in ps]
         lines += ["", "To hide a video: add its link to `watch: hide:` in config.yaml."]
         send_message("\n".join(lines))
     return data
 
 
 def check(cfg: dict) -> str:
-    rows = ["", "## Watch tonight channels", "", "| Channel | Videos (watch window) | Full episodes | Feed |", "|---|---|---|---|"]
-    for ch in (cfg.get("watch") or {}).get("channels") or []:
+    wc = cfg.get("watch") or {}
+    rows = ["", "## Watch tonight channels", "", "| Channel | Kind | Usable videos | Feed |", "|---|---|---|---|"]
+    for ch in wc.get("channels") or []:
+        if ch.get("enabled", True) is False:
+            rows.append(f"| {ch['name']} | {ch.get('kind', 'series')} | off | |")
+            continue
         cid = youtube_channel_id(ch)
-        items = fetch_youtube(dict(ch, channel_id=cid), (cfg.get("watch") or {}).get("max_age_hours", 336)) if cid else []
-        eps = sum(1 for it in items if "/shorts/" not in it["link"] and EPISODE.search(it["title"]))
-        rows.append(f"| {ch['name']} | {len(items) if cid else 'channel not found'} | {eps} | {youtube_diag(cid) if cid else ''} |")
+        n = len(candidates({"watch": dict(wc, channels=[dict(ch, channel_id=cid)])})) if cid else 0
+        rows.append(f"| {ch['name']} | {ch.get('kind', 'series')} | {n if cid else 'channel not found'} | {youtube_diag(cid) if cid else ''} |")
     return "\n".join(rows) + "\n"

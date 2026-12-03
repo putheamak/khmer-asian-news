@@ -1,3 +1,4 @@
+import json
 from datetime import datetime, timedelta, timezone
 
 import pytest
@@ -208,3 +209,28 @@ def test_watch_one_episode_per_series():
     a = "[ENG SUB] បងស្រីធំប្រឡូកពិភពគុន (Apple Colada) 06/30 | រឿងភាគហុងកុងនិយាយភាសាខ្មែរ #TVBCambodiaDrama"
     b = "[ENG SUB] បងស្រីធំប្រឡូកពិភពគុន (Apple Colada) 05/30 | រឿងភាគហុងកុងនិយាយភាសាខ្មែរ #TVBCambodiaDrama"
     assert series(a) == series(b) and series(a) != series("រឿង ផ្កាថ្ម ភាគទី 12")
+
+
+def test_watch_sections_and_film_shown_once(tmp_path, monkeypatch):
+    import khmerasian.watch as w
+    vids = {
+        "S": [("SSSSSSSSSS1", "Love Story EP.3 [ENG SUB]")],
+        "F": [("FFFFFFFFFF1", "Aimless Bullet (1961)"), ("FFFFFFFFFF2", "A Coachman (1961)")],
+        "T": [("TTTTTTTTTT1", "JUMANJI 3 | Official Trailer"), ("TTTTTTTTTT2", "Behind the scenes clip")],
+    }
+    def fake(ch, age):
+        return [{"title": t, "link": f"https://www.youtube.com/watch?v={i}", "published": (NOW - timedelta(hours=k + 1)).isoformat()}
+                for k, (i, t) in enumerate(vids[ch["name"]])]
+    monkeypatch.setattr(w, "fetch_youtube", fake)
+    monkeypatch.setattr(w, "OUT", tmp_path / "watch.json")
+    cfg = {"watch": {"sections": {"series": 3, "film": 1, "trailer": 3}, "skip_words": ["trailer", "behind the scenes"],
+                     "channels": [{"name": "S", "kind": "series", "require": "EP"}, {"name": "F", "kind": "film"},
+                                  {"name": "T", "kind": "trailer", "require": "trailer|teaser"}]}}
+    d1 = w.run(cfg, send=False)
+    kinds = {p["kind"]: p["id"] for p in d1["picks"]}
+    assert kinds == {"series": "SSSSSSSSSS1", "film": "FFFFFFFFFF1", "trailer": "TTTTTTTTTT1"}
+    data = json.loads((tmp_path / "watch.json").read_text())
+    data["date"] = "2000-01-01"                       # pretend that was yesterday
+    (tmp_path / "watch.json").write_text(json.dumps(data))
+    d2 = w.run(cfg, send=False)
+    assert [p["id"] for p in d2["picks"] if p["kind"] == "film"] == ["FFFFFFFFFF2"]
