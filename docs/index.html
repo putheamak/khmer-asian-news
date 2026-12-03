@@ -190,6 +190,7 @@ button{font:inherit;color:inherit}
 .pbtn{border:0;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;padding:11px 22px;cursor:pointer;min-height:44px}.pbtn:disabled{opacity:.5}
 .pbtn.ghost{background:none;border:1.5px solid var(--line);color:var(--ink)}
 body.noscroll{overflow:hidden}
+.ailbl{font-size:12.5px;color:#7a5b00;background:color-mix(in srgb,#f5a524 12%,transparent);border-radius:8px;padding:4px 8px;margin:0 0 8px;display:inline-block}.ailbl a{color:inherit}
 .rrefs{list-style:none;padding:0;margin:8px 0 6px;display:grid;gap:6px}.rrefs a{display:block;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.5;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 .rrefs a:hover{border-color:var(--blue)}.rrefs b{color:var(--blue)}.post.rdr{cursor:default}
 .pill{border:1px solid var(--blue);color:var(--blue);border-radius:999px;padding:0 8px;font-size:12px;font-weight:700}
@@ -253,7 +254,7 @@ const T={
   pRuleT:"ការផុសរបស់អ្នកនឹងបង្ហាញភ្លាម លើកលែងតែមានតំណ លេខទូរស័ព្ទ ឬពាក្យនយោបាយ។",
   pRuleNew:"សមាជិកថ្មី៖ ការផុស ៣ ដំបូង បង្ហាញលើទំព័ររបស់អ្នកភ្លាម ហើយបង្ហាញលើទំព័រដើម បន្ទាប់ពីនិពន្ធនាយកពិនិត្យ។",
   pSend:"ផុស",pBadLink:"តំណមិនត្រឹមត្រូវ",pEmpty:"សូមសរសេរអ្វីមួយសិន",pDone:"បានផុសហើយ!",pHeld:"បានផុសហើយ៖ កំពុងរង់ចាំការពិនិត្យ",pLimit:"អ្នកផុសគ្រប់ចំនួនសម្រាប់ថ្ងៃនេះហើយ",
-  pDelAgain:"ចុចម្តងទៀត ដើម្បីលុប",pModPosts:"ការផុសរង់ចាំការពិនិត្យ",rHead:"ចំណងជើងពីប្រភពនីមួយៗ",rNoAI:"រ៉ាដារកឃើញរឿងនេះដោយស្វ័យប្រវត្តិ (គ្មាន AI)។ ចំណងជើងខាងក្រោម ជារបស់ប្រភពនីមួយៗ។",rUpd:"ធ្វើបច្ចុប្បន្នភាព",rOfficial:"🏛 ប្រព័ន្ធផ្សព្វផ្សាយរដ្ឋក៏រាយការណ៍ដែរ",wEp:"ភាគ",wNext:"ភាគបន្ទាប់ ▶",wOf:"ក្នុងចំណោម",wDone:"ចប់គ្រប់ភាគ",wAvail:"ភាគ ១–{n} មានហើយ តាមលំដាប់"},
+  pDelAgain:"ចុចម្តងទៀត ដើម្បីលុប",pModPosts:"ការផុសរង់ចាំការពិនិត្យ",rHead:"ចំណងជើងពីប្រភពនីមួយៗ",rAI:"សេចក្តីសង្ខេបដោយ AI ពីចំណងជើងរបស់ប្រភពខាងក្រោម មិនទាន់ត្រួតពិនិត្យដោយនិពន្ធនាយកទេ។",rAIwhy:"ហេតុអ្វី?",rNoAI:"រ៉ាដារកឃើញរឿងនេះដោយស្វ័យប្រវត្តិ (គ្មាន AI)។ ចំណងជើងខាងក្រោម ជារបស់ប្រភពនីមួយៗ។",rUpd:"ធ្វើបច្ចុប្បន្នភាព",rOfficial:"🏛 ប្រព័ន្ធផ្សព្វផ្សាយរដ្ឋក៏រាយការណ៍ដែរ",wEp:"ភាគ",wNext:"ភាគបន្ទាប់ ▶",wOf:"ក្នុងចំណោម",wDone:"ចប់គ្រប់ភាគ",wAvail:"ភាគ ១–{n} មានហើយ តាមលំដាប់"},
  en:{home:"Home",talk:"Talking points",feeds:"Topic feeds",saved:"Saved",discuss:"Discuss on Telegram",search:"Search",trending:"Trending",feedsH:"Topic feeds",
   preview:"Preview",foryou:"For you",latest:"Latest",reply:"Discuss",repost:"Repost",like:"Like",save:"Save",copy:"Copy link",copied:"Link copied",
   means:"What it means for us",sources:"Sources",outlets:"independent outlets",radarTxt:"{n} independent outlets are reporting this. Tap a source to read the original:",
@@ -275,7 +276,7 @@ const T={
   pRuleT:"Your post appears at once, unless it has a link, a phone number or political words.",
   pRuleNew:"New member: your first 3 posts show on your profile at once, and on the home feed after the editor reviews them.",
   pSend:"Post",pBadLink:"That link is not valid",pEmpty:"Write something first",pDone:"Posted!",pHeld:"Posted: waiting for review",pLimit:"You have reached today's post limit",
-  pDelAgain:"Tap again to delete",pModPosts:"Posts waiting for review",rHead:"Each source's headline",rNoAI:"Found automatically by our radar (no AI). The headlines below are each outlet's own.",rUpd:"Updated",rOfficial:"🏛 State media also reports this",wEp:"Ep",wNext:"Next episode ▶",wOf:"of",wDone:"Complete series",wAvail:"Episodes 1–{n} available, in order"}};
+  pDelAgain:"Tap again to delete",pModPosts:"Posts waiting for review",rHead:"Each source's headline",rAI:"AI summary of the outlets' headlines below, not yet checked by the editor.",rAIwhy:"Why?",rNoAI:"Found automatically by our radar (no AI). The headlines below are each outlet's own.",rUpd:"Updated",rOfficial:"🏛 State media also reports this",wEp:"Ep",wNext:"Next episode ▶",wOf:"of",wDone:"Complete series",wAvail:"Episodes 1–{n} available, in order"}};
 const TOP={economy:{km:"សេដ្ឋកិច្ច",en:"Economy",c:"#0a2f9e"},invest:{km:"វិនិយោគ និងពាណិជ្ជកម្ម",en:"Invest & trade",c:"#13a36b"},travel:{km:"ទេសចរណ៍",en:"Travel SEA",c:"#0b8fb0"},useful:{km:"ការងារ និងព័ត៌មានមានប្រយោជន៍",en:"Working abroad & useful",c:"#b4560b"},people:{km:"មនុស្ស និងវប្បធម៌",en:"People & culture",c:"#d81e3c"}};
 const ACC={news:{km:"ខ្មែរ-អាស៊ី",en:"Khmer-Asian News",h:"@khmerasian",i:"logo"},radar:{km:"រ៉ាដាប្រធានបទថ្មីៗ",en:"Talking-points radar",h:"@radar.khmerasian",i:"radar"}};
 let POSTS=[
@@ -404,7 +405,7 @@ function media(p){if(!p.media||!p.media.length)return `<div class="card"><div cl
  <div class="ct"><b>${esc(p[lang].h)}</b><small>${esc(t("readThread"))}</small></div></div>`}
 function postHTML(p){const L=p[lang];
  const body=p.acc==="news"?`<p class="txt">${esc(L.s)}</p>${tagRow(p)}${media(p)}`
-  :`<p class="txt"><b>${esc(L.s)}</b></p>${L.b?`<p class="brief">${esc(L.b)}</p>`:""}${tagRow(p)}<div class="quote">${esc(t("radarTxt").replace("{n}",p.n))}${p.refs
+  :`<p class="txt"><b>${esc(L.s)}</b></p>${L.b?`<p class="brief">${esc(L.b)}</p>${p.ai?`<div class="ailbl">🤖 ${esc(t("rAI"))} <a href="policy.html#ai">${esc(t("rAIwhy"))}</a></div>`:""}`:""}${tagRow(p)}<div class="quote">${esc(t("radarTxt").replace("{n}",p.n))}${p.refs
    ?`<ul class="rrefs">${p.refs.map(x=>`<li><a href="${esc(x.link)}" rel="noopener nofollow" target="_blank"><b>${esc(x.source)}</b> — ${esc(x.title)} ↗</a></li>`).join("")}</ul>${p.official?`<div class="small muted">${esc(t("rOfficial"))}</div>`:""}<div class="small muted">${esc(t("rNoAI"))}</div>`
    :`<div class="srcs">${p.src.map(s=>`<a href="${s[1]}" rel="noopener" target="_blank">${esc(s[0])} ↗</a>`).join("")}</div>`}</div>`;
  return `<article class="post" data-open="${p.id}"><svg class="av"><use href="#${ACC[p.acc].i}"/></svg><div>${head(p)}${body}${acts(p)}</div></article>`}
@@ -594,9 +595,9 @@ function shareIn(){const s=new URLSearchParams(location.search);if(!s.has("share
 async function initPosts(){await loadMe();await Promise.all([loadFeed(),loadMod()]);render();shareIn()}
 
 let RADAR=null;
-function radarPosts(j){const now=Date.now();return j.stories.map(r=>({id:"r"+r.key,acc:"radar",lang:r.lang,topic:(r.topics||[]).find(k=>TOP[k])||"economy",topics:r.topics||[],
+function radarPosts(j){const now=Date.now();return j.stories.map(r=>({id:"r"+r.key,acc:"radar",lang:r.brief_km&&r.brief_en?null:r.lang,ai:!!r.ai,topic:(r.topics||[]).find(k=>TOP[k])||"economy",topics:r.topics||[],
   hrs:Math.max(0,Math.round((now-Date.parse(r.latest||j.updated))/36e5)),ts:Date.parse(r.latest||j.updated)/1000,n:r.refs.length,c:{like:0,rp:0,bm:0},
-  km:{s:r.title,b:r.brief_km||""},en:{s:r.title,b:r.brief_en||""},src:r.refs.map(x=>[x.source,x.link]),refs:r.refs,official:!!r.official}))}
+  km:{s:r.title_km||r.title,b:r.brief_km||""},en:{s:r.title_en||r.title,b:r.brief_en||""},src:r.refs.map(x=>[x.source,x.link]),refs:r.refs,official:!!r.official}))}
 function feedHTML(ps){let items=ps.map(p=>({ts:p.ts||Date.now()/1000-p.hrs*3600,score:forYou(p),h:postHTML(p)}));
  if(view==="home"||view==="feeds"){let up=UPOSTS.slice();if(topicF)up=up.filter(p=>p.topic===topicF);if(q){const s=q.toLowerCase();up=up.filter(p=>((p.text||"")+" "+((p.user||{}).name||"")).toLowerCase().includes(s))}
   items=items.concat(up.map(p=>({ts:p.created,score:forYouUser(p),h:upHTML(p)})))}

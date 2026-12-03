@@ -288,3 +288,22 @@ def test_site_keeps_earlier_runs_and_counts_what_it_shows(tmp_path, monkeypatch)
     rice = [s for s in site["stories"] if "Rice" in s["title"]]
     assert len(rice) == 1                                       # earlier story kept once, not twice
     assert rice[0]["outlets"] == len(rice[0]["refs"]) == 3       # Khmer Times from run 1 kept; count = what is shown
+
+
+def test_ai_summaries_only_from_outlet_text_and_only_new_stories(monkeypatch):
+    import khmerasian.brief as B
+    seen = []
+    def fake(model, key, prompt):
+        seen.append(prompt)
+        return {"title_km": "ចំណងជើង", "title_en": "Headline", "brief_km": "សង្ខេប។", "brief_en": "Summary."}
+    monkeypatch.setattr(B, "_call", fake)
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    stories = [{"key": "a", "refs": [{"source": "Khmer Times", "title": "Rice exports rise 20%", "summary": "Exports to China grew."}]},
+               {"key": "b", "brief_km": "already", "refs": [{"source": "X", "title": "Old story"}]},
+               {"key": "c", "refs": [{"source": "Y", "title": "Third"}]}]
+    n = B.add_briefs(stories, {"brief": {"max_per_run": 1}})
+    assert n == 1 and stories[0]["brief_en"] == "Summary." and stories[0]["ai"]
+    assert "c" not in [s["key"] for s in stories if s.get("brief_en")]          # limit per run
+    assert "Rice exports rise 20%" in seen[0] and "Exports to China grew." in seen[0] and "Old story" not in seen[0]
+    monkeypatch.delenv("GEMINI_API_KEY")
+    assert B.add_briefs([{"key": "d", "refs": []}], {}) == 0                     # no key: nothing happens

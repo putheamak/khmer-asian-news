@@ -124,7 +124,8 @@ def group(items: list[dict], cfg: dict) -> list[dict]:
             if k not in g["outlets"]:
                 g["outlets"].add(k)
         if not any(r["link"] == it["link"] for r in g["refs"]):
-            g["refs"].append({"source": it["source"], "link": it["link"], "title": it["title"], "origin": it["origin"]})
+            g["refs"].append({"source": it["source"], "link": it["link"], "title": it["title"], "origin": it["origin"],
+                              "summary": (it.get("summary") or "")[:300]})
         if it.get("media") and not any(m["link"] == it["link"] for m in g["media"]):
             g["media"].append({"type": it["media"], "link": it["link"], "source": it["source"],
                                "published": it.get("published")})
@@ -310,23 +311,30 @@ def publish(data: dict, cfg: dict) -> dict:
     ⚠️ sensitive stories (border, military, land…) stay off the site unless `radar: publish_sensitive: true`."""
     rc = cfg.get("radar") or {}
     out = []
+    sea = set((cfg.get("countries") or {}).keys())
     for lang, lst in data["lists"].items():
+        n_global = 0
         for s in lst:
             if s["sensitive"] and not rc.get("publish_sensitive", False):
                 continue
+            if not (set(s["countries"]) & sea):          # no Cambodian / Southeast Asian link: a global story
+                n_global += 1
+                if n_global > rc.get("max_global", 2):
+                    continue
             seen, refs = set(), []
             for r in s["refs"]:                      # one headline per outlet, newest first as grouped
                 k = outlet_key(r["source"], r["link"], cfg)
                 if k in seen or r.get("origin") == "tip":
                     continue
                 seen.add(k)
-                refs.append({"source": r["source"], "title": r["title"], "link": r["link"]})
+                refs.append({"source": r["source"], "title": r["title"], "link": r["link"], "summary": r.get("summary", "")})
             out.append({"key": s["key"], "lang": lang, "title": s["title"], "outlets": s["outlets"],
                         "topics": s["topics"], "countries": s["countries"], "official": s.get("official", False),
                         "latest": s["latest"], "first": s["latest"], "refs": refs[:8],
                         "media": [m for m in s["media"] if "t.me/" in m["link"]][:1]})
     for s in out:
         s["outlets"] = len(s["refs"])                # the number readers can count in the list
+        s["global"] = not (set(s["countries"]) & sea)
     path = DATA.parent / "docs" / "radar.json"
     old = read_json(path, {}).get("stories") or []
     keep_days = rc.get("archive_days", 14)
@@ -344,6 +352,18 @@ def publish(data: dict, cfg: dict) -> dict:
         elif (o.get("latest") or "") >= cutoff:
             merged[o["key"]] = o
     stories = sorted(merged.values(), key=lambda s: s["latest"] or "", reverse=True)[: rc.get("archive_max", 200)]
+    from .brief import add_briefs                    # AI summaries (labelled), only if GEMINI_API_KEY is set
+    old_by_key = {o["key"]: o for o in old}
+    for s in stories:                                # keep summaries already written
+        o = old_by_key.get(s["key"])
+        if o and o.get("brief_km") and not s.get("brief_km"):
+            for k in ("title_km", "title_en", "brief_km", "brief_en", "ai"):
+                if k in o:
+                    s[k] = o[k]
+    add_briefs(stories, cfg)
+    for s in stories:                                # outlet descriptions were only for the summary writer
+        for r in s["refs"]:
+            r.pop("summary", None)
     site = {"updated": data["updated"], "stories": stories}
     write_json(path, site)
     return site

@@ -10,6 +10,15 @@ radar:
   require_topic: true       # only stories that match one of our 5 topics
   publish_sensitive: false  # ⚠️ border/military/land stories go to the editor's Telegram, NOT to the website
   archive_days: 14          # earlier talking points stay on the website for 14 days (at most 200)
+  max_global: 2             # stories with no Cambodian / Southeast Asian link: at most 2 per language per run on the site
+
+# AI summaries of talking points (Mak, 3 Dec 2026: automatic, labelled "AI summary, not yet checked by the editor").
+# Written ONLY from the outlets' headlines and descriptions. Needs the GEMINI_API_KEY secret (its own project + cap).
+brief:
+  enabled: true
+  model: gemini-3.6-flash
+  fallback_models: [gemini-2.5-flash]
+  max_per_run: 20
   max_per_topic: 2          # variety
   max_per_country: 2
   max_cambodia: {km: 4, en: 3}   # Cambodia may take more room (most Khmer-language news is about Cambodia)
