@@ -306,6 +306,26 @@ def one_per_outlet(refs: list[dict], cfg: dict) -> list[dict]:
     return first + rest
 
 
+def merge_languages(stories: list[dict], cfg: dict) -> list[dict]:
+    """The same event reported by Khmer outlets and by English outlets becomes ONE story (with summaries, both show
+    on both language pages). Matched on the English headlines the summary writer gives both."""
+    w = _Weights([{"title": s.get("title_en") or s["title"]} for s in stories])
+    keep: list[dict] = []
+    for s in sorted(stories, key=lambda s: -s["outlets"]):
+        if s.get("title_en"):
+            twin = next((k for k in keep if k.get("title_en") and k["lang"] != s["lang"]
+                         and same_story({"title": k["title_en"], "lang": "en"}, {"title": s["title_en"], "lang": "en"}, w, cfg)), None)
+            if twin:
+                have = {outlet_key(r["source"], r["link"], cfg) for r in twin["refs"]}
+                twin["refs"] += [r for r in s["refs"] if outlet_key(r["source"], r["link"], cfg) not in have]
+                twin["outlets"] = len(twin["refs"])
+                twin["latest"] = max(twin["latest"] or "", s["latest"] or "")
+                twin.setdefault("merged", []).append(s["key"])
+                continue
+        keep.append(s)
+    return sorted(keep, key=lambda s: s["latest"] or "", reverse=True)
+
+
 def publish(data: dict, cfg: dict) -> dict:
     """docs/radar.json: the talking points shown on the website (ប្រធានបទថ្មីៗ). Only what the site needs.
     ⚠️ sensitive stories (border, military, land…) stay off the site unless `radar: publish_sensitive: true`."""
@@ -361,6 +381,7 @@ def publish(data: dict, cfg: dict) -> dict:
                 if k in o:
                     s[k] = o[k]
     add_briefs(stories, cfg)
+    stories = merge_languages(stories, cfg)
     for s in stories:                                # outlet descriptions were only for the summary writer
         for r in s["refs"]:
             r.pop("summary", None)

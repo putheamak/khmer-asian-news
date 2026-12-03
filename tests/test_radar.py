@@ -307,3 +307,19 @@ def test_ai_summaries_only_from_outlet_text_and_only_new_stories(monkeypatch):
     assert "Rice exports rise 20%" in seen[0] and "Exports to China grew." in seen[0] and "Old story" not in seen[0]
     monkeypatch.delenv("GEMINI_API_KEY")
     assert B.add_briefs([{"key": "d", "refs": []}], {}) == 0                     # no key: nothing happens
+
+
+def test_same_event_in_khmer_and_english_becomes_one_story():
+    from khmerasian.radar import merge_languages
+    km = {"key": "k", "lang": "km", "title": "អាពាហ៍ពិពាហ៍ខ្មែរ", "outlets": 2, "latest": "2026-12-03T05:00:00+00:00",
+          "title_en": "UNESCO inscribes Khmer wedding on intangible heritage list",
+          "refs": [{"source": "TVK", "title": "x", "link": "https://t.me/TVKCambodia/1"}, {"source": "BTV", "title": "y", "link": "https://t.me/btvnews/1"}]}
+    en = {"key": "e", "lang": "en", "title": "Khmer wedding joins UNESCO list", "outlets": 1, "latest": "2026-12-03T06:00:00+00:00",
+          "title_en": "Khmer wedding inscribed on UNESCO intangible heritage list",
+          "refs": [{"source": "Khmer Times", "title": "z", "link": "https://khmertimeskh.com/1"}]}
+    other = {"key": "o", "lang": "en", "title": "Bus line", "outlets": 2, "latest": "2026-12-03T04:00:00+00:00",
+             "title_en": "New bus line links Phnom Penh airport", "refs": []}
+    out = merge_languages([km, en, other], CFG)
+    assert len(out) == 2
+    merged = next(s for s in out if s["key"] == "k")
+    assert merged["outlets"] == 3 and merged["merged"] == ["e"]
