@@ -88,7 +88,9 @@ skip:
     unless: []
   party_politics:
     words: [opposition party, election campaign, candidate, cpp, candlelight party, parliament debate, protest,
-            គណបក្ស, យុទ្ធនាការឃោសនា, បេក្ខជន, បាតុកម្ម]
+            political party, political parties, ruling party, party congress, party leader, party president,
+            funcinpec, khmer will party, nation power party,
+            គណបក្ស, គណបក្សនយោបាយ, យុទ្ធនាការឃោសនា, បេក្ខជន, បាតុកម្ម]   # political parties skipped (Mak, 3 Dec 2026)
     unless: []
   crime:
     words: [murder, killed, shot dead, stabbed, rape, robbery, arrested, arrest, drug, drugs, accident, crash, corpse,
