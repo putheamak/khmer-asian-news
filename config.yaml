@@ -238,6 +238,8 @@ youtube_channels:
   - {name: "Hang Meas Flash News",  channel_id: "UC4YFwRKcGfO88n3MkNd1rfQ", outlet: "Hang Meas", lang: km}
   - {name: "Hang Meas HDTV",        channel_id: "UCm1syRy-B1uAkeecQS_2I3w", outlet: "Hang Meas", lang: km}
   - {name: "TVK",                   handle: "tvkcambodia", outlet: "TVK", lang: km}
+  - {name: "Bayon Television",      handle: "bayontelevisionofficial", outlet: "Bayon TV", lang: km}   # linked from BTV's own channel (3 Dec 2026)
+  # Not added (sport, Bang Sport Daily only): BTV News Sport Live, @KunKhmeronBayonTV
   # CNC and PNN: their official news channel links are still needed (Mak). Paste the @handle and remove `enabled: false`.
   - {name: "CNC",                   handle: "", outlet: "CNC", lang: km, enabled: false}
   - {name: "PNN",                   handle: "", outlet: "PNN", lang: km, enabled: false}
