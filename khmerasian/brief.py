@@ -142,7 +142,45 @@ def _post(model: str, key: str, prompt: str) -> dict:
                                  data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": key})
     with urllib.request.urlopen(req, timeout=60) as r:
         d = json.loads(r.read())
+    u = d.get("usageMetadata") or {}                 # exact tokens Google charges for (thinking counts as output)
+    USAGE["calls"] += 1
+    USAGE["in"] += int(u.get("promptTokenCount") or 0)
+    USAGE["out"] += int(u.get("candidatesTokenCount") or 0) + int(u.get("thoughtsTokenCount") or 0)
     return json.loads(d["candidates"][0]["content"]["parts"][0]["text"])
+
+
+# Gemini use in this run (every call goes through _post): calls and tokens, priced with config `brief: price_*`
+USAGE = {"calls": 0, "in": 0, "out": 0}
+
+
+def cost(cfg: dict, u: dict | None = None) -> float:
+    bc = cfg.get("brief") or {}
+    u = u or USAGE
+    return u["in"] / 1e6 * bc.get("price_in", 0.75) + u["out"] / 1e6 * bc.get("price_out", 3.75)
+
+
+def usage_today(cfg: dict) -> dict:
+    """Today's totals so far (Cambodia date), from data/ai_usage.json, plus this run."""
+    from .common import DATA, read_json
+    from datetime import datetime, timedelta, timezone
+    day = (datetime.now(timezone.utc) + timedelta(hours=7)).date().isoformat()
+    log_ = read_json(DATA / "ai_usage.json", {})
+    t = log_.get(day) or {"calls": 0, "in": 0, "out": 0, "usd": 0.0, "stories": 0}
+    return {**t, "day": day, "usd": t.get("usd", 0.0) + cost(cfg)}
+
+
+def save_usage(cfg: dict, stories_published: int) -> dict:
+    """Add this run to data/ai_usage.json (kept 60 days). Returns today's totals."""
+    from .common import DATA, read_json, write_json
+    t = usage_today(cfg)
+    log_ = read_json(DATA / "ai_usage.json", {})
+    old = log_.get(t["day"]) or {"calls": 0, "in": 0, "out": 0, "usd": 0.0, "stories": 0, "runs": 0}
+    new = {"calls": old["calls"] + USAGE["calls"], "in": old["in"] + USAGE["in"], "out": old["out"] + USAGE["out"],
+           "usd": round(old.get("usd", 0.0) + cost(cfg), 4), "stories": old.get("stories", 0) + stories_published,
+           "runs": old.get("runs", 0) + 1}
+    log_[t["day"]] = new
+    write_json(DATA / "ai_usage.json", dict(sorted(log_.items())[-60:]))
+    return {**new, "day": t["day"]}
 
 
 def _call(model: str, key: str, prompt: str) -> dict | None:
@@ -184,6 +222,10 @@ def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> in
     for s in stories:
         if s.get("brief_km") or s.get("ai_failed", 0) >= 2 or done >= bc.get("max_per_run", 20):
             continue
+        if usage_today(cfg)["usd"] >= bc.get("daily_budget_usd", 1.0):
+            if not any("budget" in x for x in report):
+                report.append(f"💰 Daily AI budget (${bc.get('daily_budget_usd', 1.0):.2f}) reached: no more summaries today")
+            break
         items = "\n".join(f"- {r['source']}: {r['title']}" + (f" | {r['summary']}" if r.get("summary") else "")
                           for r in s["refs"])
         title = s.get("title", "")[:70]

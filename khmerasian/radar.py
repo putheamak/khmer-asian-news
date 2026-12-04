@@ -351,7 +351,10 @@ def publish(data: dict, cfg: dict) -> dict:
             s["_known"] = s["key"] in known_keys or any(r["link"] in known_links for r in s["refs"])
             cands.append(s)
     cands.sort(key=lambda s: (s["_rank"], -s["outlets"]))
-    chosen = [c for c in cands if c["_known"]] + pick_by_quota([c for c in cands if not c["_known"]], cfg)
+    # quality bar for a NEW topic: 3+ independent outlets, or 2 when one of them is state media (official facts)
+    q = rc.get("new_min_outlets", 3)
+    fresh = [c for c in cands if not c["_known"] and (c["outlets"] >= q or (c["outlets"] >= 2 and c.get("official")))]
+    chosen = [c for c in cands if c["_known"]] + pick_by_quota(fresh, cfg)
     for s in chosen:
         lang = s["lang"]
         if True:
@@ -413,6 +416,13 @@ def publish(data: dict, cfg: dict) -> dict:
     report: list[str] = []
     add_briefs(stories, cfg, report)
     stories = merge_languages(stories, cfg)
+    # only stories whose AI summary passed the fact checks go on the website (Mak, 4 Dec: quality first);
+    # the others stay in the editor's Telegram digest
+    ok = (lambda s: True) if rc.get("publish_unchecked", False) else (lambda s: bool(s.get("checked")))
+    dropped = [s for s in stories if not ok(s)]
+    stories = [s for s in stories if ok(s)]
+    if dropped:
+        report.append(f"🚫 Not published (no checked summary): {len(dropped)}")
     stories = dedupe(stories, cfg, outlet_key, report)  # the same news twice → one story (AI decides close cases)
     for s in stories:                                # a story seen again keeps its embed choice up to date
         if s.get("media"):
@@ -475,6 +485,12 @@ def run(cfg: dict, send: bool = True) -> dict:
     rep = check_report(site, cfg)
     if rep:
         text += "\n\n" + rep
+    from .brief import USAGE, cost, save_usage
+    new = sum(1 for x in site.get("report") or [] if x.startswith("✅"))
+    t = save_usage(cfg, new)
+    text += (f"\n\n💰 Gemini this run: {USAGE['calls']} calls, {USAGE['in']:,} in / {USAGE['out']:,} out tokens ≈ ${cost(cfg):.3f}"
+             f"\n   Today ({t['day']}): {t['calls']} calls ≈ ${t['usd']:.2f} · {t['stories']} summaries published · "
+             f"budget ${(cfg.get('brief') or {}).get('daily_budget_usd', 1.0):.2f}/day")
     log.info("\n%s", text)
     if send:
         send_message(text)

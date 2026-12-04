@@ -255,6 +255,10 @@ def test_previews_are_not_episodes():
     assert hits(["preview"], "The Melody of Love｜Preview EP06 | x")
 
 
+# the site rules without Gemini: 2 outlets are enough and stories without an AI summary may be shown
+LOOSE = {**CFG, "radar": {**CFG["radar"], "publish_unchecked": True, "new_min_outlets": 2}}
+
+
 def test_site_gets_no_sensitive_stories_and_one_headline_per_outlet(tmp_path, monkeypatch):
     import khmerasian.radar as R
     monkeypatch.setattr(R, "DATA", tmp_path / "data")
@@ -264,7 +268,7 @@ def test_site_gets_no_sensitive_stories_and_one_headline_per_outlet(tmp_path, mo
              item("Rice exports to China rise 20% in November, ministry says", "Khmer Times", "https://khmertimeskh.com/2", topic="economy"),
              item("Border troops clash near Preah Vihear temple area", "Khmer Times", "https://khmertimeskh.com/3", topic="economy"),
              item("Border troops clash near Preah Vihear temple, army says", "Phnom Penh Post", "https://phnompenhpost.com/3", topic="economy")]
-    site = R.publish(R.rank(CFG, items), CFG)
+    site = R.publish(R.rank(CFG, items), LOOSE)
     titles = [s["title"] for s in site["stories"]]
     assert any("Rice" in t for t in titles) and not any("Border" in t for t in titles)
     rice = next(s for s in site["stories"] if "Rice" in s["title"])
@@ -278,12 +282,12 @@ def test_site_keeps_earlier_runs_and_counts_what_it_shows(tmp_path, monkeypatch)
     (tmp_path / "docs").mkdir()
     run1 = [item("Rice exports to China rise 20% in November", "Khmer Times", "https://khmertimeskh.com/1", topic="economy"),
             item("Rice exports to China up 20 percent in November", "Phnom Penh Post", "https://phnompenhpost.com/1", topic="economy")]
-    R.publish(R.rank(CFG, run1), CFG)
+    R.publish(R.rank(CFG, run1), LOOSE)
     run2 = [item("New bus line links Phnom Penh and Siem Reap airport", "Khmer Times", "https://khmertimeskh.com/9", topic="travel"),
             item("Phnom Penh and Siem Reap airport get new bus line", "Phnom Penh Post", "https://phnompenhpost.com/9", topic="travel"),
             item("Rice exports to China rise 20% in November, say traders", "Cambodianess", "https://cambodianess.com/1", topic="economy"),
             item("Rice exports to China up 20 percent in November", "Phnom Penh Post", "https://phnompenhpost.com/1", topic="economy")]
-    site = R.publish(R.rank(CFG, run2), CFG)
+    site = R.publish(R.rank(CFG, run2), LOOSE)
     titles = [s["title"] for s in site["stories"]]
     assert any("bus" in t for t in titles)                       # new story
     rice = [s for s in site["stories"] if "Rice" in s["title"]]
@@ -449,3 +453,18 @@ def test_region_quota_40_40_20():
     few = [{"region": r} for r in ["cambodia"] * 2 + ["asia"] * 8 + ["western"] * 8]
     got = pick_by_quota(few, {"radar": {"new_per_run": 10}})
     assert Counter(c["region"] for c in got) == {"cambodia": 2, "asia": 6, "western": 2}   # Western stays at 20%
+
+
+def test_new_topics_need_three_outlets_and_a_checked_summary(tmp_path, monkeypatch):
+    import khmerasian.radar as R
+    monkeypatch.setattr(R, "DATA", tmp_path / "data")
+    (tmp_path / "docs").mkdir()
+    two = [item("Rice exports to China rise 20% in November", "Khmer Times", "https://khmertimeskh.com/1", topic="economy"),
+           item("Rice exports to China up 20 percent in November", "Phnom Penh Post", "https://phnompenhpost.com/1", topic="economy")]
+    strict = {**CFG, "radar": {**CFG["radar"], "publish_unchecked": True}}
+    assert R.publish(R.rank(CFG, two), strict)["stories"] == []          # only 2 outlets: not a new topic yet
+    three = two + [item("Rice exports to China climb 20% in November", "Cambodianess", "https://cambodianess.com/1", topic="economy")]
+    assert len(R.publish(R.rank(CFG, three), strict)["stories"]) == 1
+    (tmp_path / "docs" / "radar.json").unlink()
+    site = R.publish(R.rank(CFG, three), CFG)                            # no checked AI summary: not published
+    assert site["stories"] == [] and any(x.startswith("🚫") for x in site["report"])

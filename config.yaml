@@ -5,7 +5,8 @@ radar:
   languages: [km, en]       # order of the lists in the digest
   top: {km: 10, en: 12}     # candidates per language (the site takes `new_per_run` of them by region quota)
   digest_top: 5             # talking points per language in the editor's Telegram digest
-  new_per_run: 10           # NEW topics on the website per run (repeats of earlier stories are merged, not new)
+  new_per_run: 8            # NEW topics on the website per run (repeats are merged, not new): ~16 a day from 2 runs
+  new_min_outlets: 3        # a NEW topic needs 3+ independent outlets (2 if one is state media)
   min_outlets: 2            # a story needs at least 2 INDEPENDENT outlets (see `owners`)
   max_age_hours: 48         # older stories have gone quiet
   tip_max_age_days: 3       # Facebook tips older than this are ignored
@@ -21,6 +22,11 @@ brief:
   model: gemini-3.6-flash
   fallback_models: [gemini-2.5-flash]
   max_per_run: 20
+  # Cost (Mak, 4 Dec 2026): exact tokens are counted every run (data/ai_usage.json, Telegram report).
+  # Prices per 1M tokens: Gemini 3.6 Flash introductory price until 31 Dec 2026 ($1.50 / $7.50 after).
+  price_in: 0.75
+  price_out: 3.75
+  daily_budget_usd: 1.00    # no new summaries after this (stories without a checked summary are not published)
   max_per_topic: 2          # variety
   max_per_country: 2
   max_cambodia: {km: 4, en: 3}   # Cambodia may take more room (most Khmer-language news is about Cambodia)
