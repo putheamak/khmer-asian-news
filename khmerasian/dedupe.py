@@ -23,14 +23,14 @@ from .text import hits, tokens
 
 CACHE = DATA / "dedupe_cache.json"
 
-PROMPT = """You are the editor of a news site that must never publish the same news twice.
-For each numbered pair of stories, decide whether B is the SAME news as A: the same event, speech, announcement,
-statement, ceremony, decision or report, or only a repeat or small follow-up of it that adds no new event,
-even if the wording, the outlets or the language (Khmer / English) differ.
-Two DIFFERENT events on related subjects are NOT the same (for example two different UNESCO listings, or the same
-person speaking on two different matters on different occasions).
+PROMPT = """You are the editor of a news site whose rule is: never repeat a topic, always move on to new news.
+For each numbered pair of stories, decide whether B REPEATS A. B repeats A when it is about the same news subject:
+the same event, speech, announcement, decision, ceremony or report, OR reactions to it (congratulations, messages,
+celebrations, praise, commentary) - even if the wording, the outlets or the language (Khmer / English) differ.
+B does NOT repeat A when it reports a genuinely NEW development: a new decision, new figures, a new event or a
+different subject (for example a different UNESCO listing, or the same person speaking about another matter).
 
-Return JSON: {{"same": [numbers of the pairs that are the same news]}}
+Return JSON: {{"same": [numbers of the pairs where B repeats A]}}
 
 {pairs}
 """
@@ -154,7 +154,7 @@ def dedupe(stories: list[dict], cfg: dict, outlet_key, report: list | None = Non
             x = sim(a, b)
             if x < low:
                 continue
-            ck = "|".join(sorted([a["key"], b["key"]]))
+            ck = "v2|" + "|".join(sorted([a["key"], b["key"]]))
             if ck in cache:
                 if cache[ck]:
                     strong.append((a, b))
@@ -164,7 +164,7 @@ def dedupe(stories: list[dict], cfg: dict, outlet_key, report: list | None = Non
     same = _ask(ask, cfg)
     if same is not None:
         for i, (a, b) in enumerate(ask):
-            ck = "|".join(sorted([a["key"], b["key"]]))
+            ck = "v2|" + "|".join(sorted([a["key"], b["key"]]))
             cache[ck] = i in same
             if i in same:
                 strong.append((a, b))
