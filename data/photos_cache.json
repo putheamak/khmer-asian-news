@@ -1,1 +1,645 @@
-{}
+{
+  "Singapore Marina Bay": {
+    "at": "2026-12-04T05:36:21.510400+00:00",
+    "photos": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/1_singapore_national_day_parade_2011_fireworks.jpg/960px-1_singapore_national_day_parade_2011_fireworks.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:1_singapore_national_day_parade_2011_fireworks.jpg",
+        "author": "chensiyuan",
+        "licence": "CC BY-SA 4.0",
+        "title": "1 singapore national day parade 2011 fireworks"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/ArtScience_Museum%2C_Marina_Bay_Sands%2C_Singapore.jpg/960px-ArtScience_Museum%2C_Marina_Bay_Sands%2C_Singapore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:ArtScience_Museum,_Marina_Bay_Sands,_Singapore.jpg",
+        "author": "Basile Morin",
+        "licence": "CC BY-SA 4.0",
+        "title": "ArtScience Museum, Marina Bay Sands, Singapore"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Puente_Helix%2C_museo_ArtScience_y_hotel_Marina_Bay_Sands%2C_Marina_Bay%2C_Singapur%2C_2023-08-17%2C_DD_67-69_HDR.jpg/960px-Puente_Helix%2C_museo_ArtScience_y_hotel_Marina_Bay_Sands%2C_Marina_Bay%2C_Singapur%2C_2023-08-17%2C_DD_67-69_HDR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Puente_Helix,_museo_ArtScience_y_hotel_Marina_Bay_Sands,_Marina_Bay,_Singapur,_2023-08-17,_DD_67-69_HDR.jpg",
+        "author": "Diego Delso",
+        "licence": "CC BY-SA 4.0",
+        "title": "Puente Helix, museo ArtScience y hotel Marina Bay Sands, Marina Bay, Singapur, 2023-08-17,"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Cricket_match_and_Marina_Bay_Sands_Hotel_in_Singapore.jpg/960px-Cricket_match_and_Marina_Bay_Sands_Hotel_in_Singapore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Cricket_match_and_Marina_Bay_Sands_Hotel_in_Singapore.jpg",
+        "author": "Basile Morin",
+        "licence": "CC BY-SA 4.0",
+        "title": "Cricket match and Marina Bay Sands Hotel in Singapore"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Merli%C3%B3n%2C_Marina_Bay%2C_Singapur%2C_2023-08-18%2C_DD_45-47_HDR.jpg/960px-Merli%C3%B3n%2C_Marina_Bay%2C_Singapur%2C_2023-08-18%2C_DD_45-47_HDR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Merli%C3%B3n,_Marina_Bay,_Singapur,_2023-08-18,_DD_45-47_HDR.jpg",
+        "author": "Diego Delso",
+        "licence": "CC BY-SA 4.0",
+        "title": "Merlión, Marina Bay, Singapur, 2023-08-18, DD 45-47 HDR"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Puente_Helix%2C_Marina_Bay%2C_Singapur%2C_2023-08-16%2C_DD_144-146_HDR.jpg/960px-Puente_Helix%2C_Marina_Bay%2C_Singapur%2C_2023-08-16%2C_DD_144-146_HDR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Puente_Helix,_Marina_Bay,_Singapur,_2023-08-16,_DD_144-146_HDR.jpg",
+        "author": "Diego Delso",
+        "licence": "CC BY-SA 4.0",
+        "title": "Puente Helix, Marina Bay, Singapur, 2023-08-16, DD 144-146 HDR"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Marina_Bay_Sands_and_illuminated_polyhedral_building_Louis_Vuitton_over_the_water_at_blue_hour_with_pink_clouds_in_Singapore.jpg/960px-Marina_Bay_Sands_and_illuminated_polyhedral_building_Louis_Vuitton_over_the_water_at_blue_hour_with_pink_clouds_in_Singapore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Marina_Bay_Sands_and_illuminated_polyhedral_building_Louis_Vuitton_over_the_water_at_blue_hour_with_pink_clouds_in_Singapore.jpg",
+        "author": "Basile Morin",
+        "licence": "CC BY-SA 4.0",
+        "title": "Marina Bay Sands and illuminated polyhedral building Louis Vuitton over the water at blue "
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Floating_Platform_and_illuminated_East_Coast_Parkway_seen_from_the_sky_observation_deck_of_Marina_Bay_Sands_Singapore.jpg/960px-Floating_Platform_and_illuminated_East_Coast_Parkway_seen_from_the_sky_observation_deck_of_Marina_Bay_Sands_Singapore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Floating_Platform_and_illuminated_East_Coast_Parkway_seen_from_the_sky_observation_deck_of_Marina_Bay_Sands_Singapore.jpg",
+        "author": "Basile Morin",
+        "licence": "CC BY-SA 4.0",
+        "title": "Floating Platform and illuminated East Coast Parkway seen from the sky observation deck of"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Apple_Marina_Bay_Sands%2C_Marina_Bay%2C_Singapur%2C_2023-08-16%2C_DD_105-107_HDR.jpg/960px-Apple_Marina_Bay_Sands%2C_Marina_Bay%2C_Singapur%2C_2023-08-16%2C_DD_105-107_HDR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Apple_Marina_Bay_Sands,_Marina_Bay,_Singapur,_2023-08-16,_DD_105-107_HDR.jpg",
+        "author": "Diego Delso",
+        "licence": "CC BY-SA 4.0",
+        "title": "Apple Marina Bay Sands, Marina Bay, Singapur, 2023-08-16, DD 105-107 HDR"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Interior_of_The_Shoppes_at_Marina_Bay_Sands%2C_Singapore.jpg/960px-Interior_of_The_Shoppes_at_Marina_Bay_Sands%2C_Singapore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Interior_of_The_Shoppes_at_Marina_Bay_Sands,_Singapore.jpg",
+        "author": "Basile Morin",
+        "licence": "CC BY-SA 4.0",
+        "title": "Interior of The Shoppes at Marina Bay Sands, Singapore"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/2016_Singapur%2C_Downtown_Core%2C_Marina_Bay_Sands_i_ArtScience_Museum_%2810%29.jpg/960px-2016_Singapur%2C_Downtown_Core%2C_Marina_Bay_Sands_i_ArtScience_Museum_%2810%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:2016_Singapur,_Downtown_Core,_Marina_Bay_Sands_i_ArtScience_Museum_(10).jpg",
+        "author": "Marcin Konsek",
+        "licence": "CC BY-SA 4.0",
+        "title": "2016 Singapur, Downtown Core, Marina Bay Sands i ArtScience Museum (10)"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Marina_Bay_Singapore-3499.jpg/960px-Marina_Bay_Singapore-3499.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Marina_Bay_Singapore-3499.jpg",
+        "author": "Bijay Chaurasia",
+        "licence": "CC BY-SA 4.0",
+        "title": "Marina Bay Singapore-3499"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Skylines_of_the_Central_Business_District%2C_Singapore_at_dusk.jpg/960px-Skylines_of_the_Central_Business_District%2C_Singapore_at_dusk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Skylines_of_the_Central_Business_District,_Singapore_at_dusk.jpg",
+        "author": "Basile Morin",
+        "licence": "CC BY-SA 4.0",
+        "title": "Skylines of the Central Business District, Singapore at dusk"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Teatro_Victoria%2C_Marina_Bay%2C_Singapur%2C_2023-08-16%2C_DD_74-76_HDR.jpg/960px-Teatro_Victoria%2C_Marina_Bay%2C_Singapur%2C_2023-08-16%2C_DD_74-76_HDR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Teatro_Victoria,_Marina_Bay,_Singapur,_2023-08-16,_DD_74-76_HDR.jpg",
+        "author": "Diego Delso",
+        "licence": "CC BY-SA 4.0",
+        "title": "Teatro Victoria, Marina Bay, Singapur, 2023-08-16, DD 74-76 HDR"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Singapore_%28SG%29%2C_Marina_Bay_--_2019_--_4439-48.jpg/960px-Singapore_%28SG%29%2C_Marina_Bay_--_2019_--_4439-48.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Singapore_(SG),_Marina_Bay_--_2019_--_4439-48.jpg",
+        "author": "Dietmar Rabich",
+        "licence": "CC BY-SA 4.0",
+        "title": "Singapore (SG), Marina Bay -- 2019 -- 4439-48"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Singapore_%28SG%29%2C_Marina_Bay_--_2019_--_4701-6.jpg/960px-Singapore_%28SG%29%2C_Marina_Bay_--_2019_--_4701-6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Singapore_(SG),_Marina_Bay_--_2019_--_4701-6.jpg",
+        "author": "Dietmar Rabich",
+        "licence": "CC BY-SA 4.0",
+        "title": "Singapore (SG), Marina Bay -- 2019 -- 4701-6"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Singapore_%28SG%29%2C_View_from_Marina_Bay_Sands%2C_ArtScience_Museum_--_2019_--_4714.jpg/960px-Singapore_%28SG%29%2C_View_from_Marina_Bay_Sands%2C_ArtScience_Museum_--_2019_--_4714.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Singapore_(SG),_View_from_Marina_Bay_Sands,_ArtScience_Museum_--_2019_--_4714.jpg",
+        "author": "Dietmar Rabich",
+        "licence": "CC BY-SA 4.0",
+        "title": "Singapore (SG), View from Marina Bay Sands, ArtScience Museum -- 2019 -- 4714"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Singapore_%28SG%29%2C_Marina_Bay_--_2019_--_4735-9.jpg/960px-Singapore_%28SG%29%2C_Marina_Bay_--_2019_--_4735-9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Singapore_(SG),_Marina_Bay_--_2019_--_4735-9.jpg",
+        "author": "Dietmar Rabich",
+        "licence": "CC BY-SA 4.0",
+        "title": "Singapore (SG), Marina Bay -- 2019 -- 4735-9"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Singapore_%28SG%29%2C_Marina_Bay_--_2019_--_4734.jpg/960px-Singapore_%28SG%29%2C_Marina_Bay_--_2019_--_4734.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Singapore_(SG),_Marina_Bay_--_2019_--_4734.jpg",
+        "author": "Dietmar Rabich",
+        "licence": "CC BY-SA 4.0",
+        "title": "Singapore (SG), Marina Bay -- 2019 -- 4734"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Marina_Bay_Sands_Singapore_2026_2.jpg/960px-Marina_Bay_Sands_Singapore_2026_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Marina_Bay_Sands_Singapore_2026_2.jpg",
+        "author": "kallerna",
+        "licence": "CC BY-SA 4.0",
+        "title": "Marina Bay Sands Singapore 2026 2"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Singapore_%28SG%29%2C_View_from_Marina_Bay_Sands%2C_Singapore_Flyer_--_2019_--_4720.jpg/960px-Singapore_%28SG%29%2C_View_from_Marina_Bay_Sands%2C_Singapore_Flyer_--_2019_--_4720.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Singapore_(SG),_View_from_Marina_Bay_Sands,_Singapore_Flyer_--_2019_--_4720.jpg",
+        "author": "Dietmar Rabich",
+        "licence": "CC BY-SA 4.0",
+        "title": "Singapore (SG), View from Marina Bay Sands, Singapore Flyer -- 2019 -- 4720"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Singapore_%28SG%29%2C_View_from_Marina_Bay_Sands%2C_Gardens_by_the_Bay_--_2019_--_4722.jpg/960px-Singapore_%28SG%29%2C_View_from_Marina_Bay_Sands%2C_Gardens_by_the_Bay_--_2019_--_4722.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Singapore_(SG),_View_from_Marina_Bay_Sands,_Gardens_by_the_Bay_--_2019_--_4722.jpg",
+        "author": "Dietmar Rabich",
+        "licence": "CC BY-SA 4.0",
+        "title": "Singapore (SG), View from Marina Bay Sands, Gardens by the Bay -- 2019 -- 4722"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Singapore_%28SG%29%2C_Marina_Bay_--_2019_--_4730.jpg/960px-Singapore_%28SG%29%2C_Marina_Bay_--_2019_--_4730.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Singapore_(SG),_Marina_Bay_--_2019_--_4730.jpg",
+        "author": "Dietmar Rabich",
+        "licence": "CC BY-SA 4.0",
+        "title": "Singapore (SG), Marina Bay -- 2019 -- 4730"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Marina_Bay_Sands%2C_Singapore-3491.jpg/960px-Marina_Bay_Sands%2C_Singapore-3491.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Marina_Bay_Sands,_Singapore-3491.jpg",
+        "author": "Bijay Chaurasia",
+        "licence": "CC BY-SA 4.0",
+        "title": "Marina Bay Sands, Singapore-3491"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Singapore_%28SG%29%2C_Marina_Bay_Sands_Hotel_--_2019_--_4535.jpg/960px-Singapore_%28SG%29%2C_Marina_Bay_Sands_Hotel_--_2019_--_4535.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Singapore_(SG),_Marina_Bay_Sands_Hotel_--_2019_--_4535.jpg",
+        "author": "Dietmar Rabich",
+        "licence": "CC BY-SA 4.0",
+        "title": "Singapore (SG), Marina Bay Sands Hotel -- 2019 -- 4535"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Singapore_%28SG%29%2C_Marina_Bay_Sands_Hotel_--_2019_--_4462.jpg/960px-Singapore_%28SG%29%2C_Marina_Bay_Sands_Hotel_--_2019_--_4462.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Singapore_(SG),_Marina_Bay_Sands_Hotel_--_2019_--_4462.jpg",
+        "author": "Dietmar Rabich",
+        "licence": "CC BY-SA 4.0",
+        "title": "Singapore (SG), Marina Bay Sands Hotel -- 2019 -- 4462"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Marina_Bay%2C_Singapore_%28233737%29.jpg/960px-Marina_Bay%2C_Singapore_%28233737%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Marina_Bay,_Singapore_(233737).jpg",
+        "author": "Moheen Reeyad",
+        "licence": "CC BY-SA 4.0",
+        "title": "Marina Bay, Singapore (233737)"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Marina_Bay%2C_Singapore_%28P1110050%29.jpg/960px-Marina_Bay%2C_Singapore_%28P1110050%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Marina_Bay,_Singapore_(P1110050).jpg",
+        "author": "Matti Blume",
+        "licence": "CC BY-SA 4.0",
+        "title": "Marina Bay, Singapore (P1110050)"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Singapore_%28SG%29%2C_Marina_Bay_Sands_Hotel_--_2019_--_4467.jpg/960px-Singapore_%28SG%29%2C_Marina_Bay_Sands_Hotel_--_2019_--_4467.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Singapore_(SG),_Marina_Bay_Sands_Hotel_--_2019_--_4467.jpg",
+        "author": "Dietmar Rabich",
+        "licence": "CC BY-SA 4.0",
+        "title": "Singapore (SG), Marina Bay Sands Hotel -- 2019 -- 4467"
+      }
+    ]
+  },
+  "Kathmandu": {
+    "at": "2026-12-04T05:36:22.426516+00:00",
+    "photos": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Three_saddhus_at_Kathmandu_Durbar_Square.jpg/960px-Three_saddhus_at_Kathmandu_Durbar_Square.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Three_saddhus_at_Kathmandu_Durbar_Square.jpg",
+        "author": "Markus Koljonen (Dilaudid)",
+        "licence": "CC BY-SA 3.0",
+        "title": "Three saddhus at Kathmandu Durbar Square"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Kathmandu_City-9812.jpg/960px-Kathmandu_City-9812.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Kathmandu_City-9812.jpg",
+        "author": "Bijay Chaurasia",
+        "licence": "CC BY-SA 4.0",
+        "title": "Kathmandu City-9812"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Sadu_Kathmandu_Pashupatinath_2006_Luca_Galuzzi.jpg/960px-Sadu_Kathmandu_Pashupatinath_2006_Luca_Galuzzi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Sadu_Kathmandu_Pashupatinath_2006_Luca_Galuzzi.jpg",
+        "author": "Luca Galuzzi (Lucag)",
+        "licence": "CC BY-SA 2.5",
+        "title": "Sadu Kathmandu Pashupatinath 2006 Luca Galuzzi"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/View_of_Kathmandu_Valley-070A1871.jpg/960px-View_of_Kathmandu_Valley-070A1871.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:View_of_Kathmandu_Valley-070A1871.jpg",
+        "author": "Bijay Chaurasia",
+        "licence": "CC BY-SA 4.0",
+        "title": "View of Kathmandu Valley-070A1871"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Pilgrims_at_Boudhanath_01.jpg/960px-Pilgrims_at_Boudhanath_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Pilgrims_at_Boudhanath_01.jpg",
+        "author": "Bernard Gagnon",
+        "licence": "CC BY-SA 4.0",
+        "title": "Pilgrims at Boudhanath 01"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Koteshwor%2C_Kathmandu-8647.jpg/960px-Koteshwor%2C_Kathmandu-8647.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Koteshwor,_Kathmandu-8647.jpg",
+        "author": "Bijay Chaurasia",
+        "licence": "CC BY-SA 4.0",
+        "title": "Koteshwor, Kathmandu-8647"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Gaddi_Baithak%2C_Kathmandu_Durbar_Square-070A1289.jpg/960px-Gaddi_Baithak%2C_Kathmandu_Durbar_Square-070A1289.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Gaddi_Baithak,_Kathmandu_Durbar_Square-070A1289.jpg",
+        "author": "Bijay Chaurasia",
+        "licence": "CC BY-SA 4.0",
+        "title": "Gaddi Baithak, Kathmandu Durbar Square-070A1289"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Kathmandu_Durbar_Square%2C_Shiva_Parvati_Temple%2C_Nepal_%28edit%29.jpg/960px-Kathmandu_Durbar_Square%2C_Shiva_Parvati_Temple%2C_Nepal_%28edit%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Kathmandu_Durbar_Square,_Shiva_Parvati_Temple,_Nepal_(edit).jpg",
+        "author": "Original:  Vyacheslav Argenberg\n\nDerivative work:  UnpetitproleX",
+        "licence": "CC BY 4.0",
+        "title": "Kathmandu Durbar Square, Shiva Parvati Temple, Nepal (edit)"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/A_building_on_a_street_towards_Kathmandu_Durbar_Sq.jpg/960px-A_building_on_a_street_towards_Kathmandu_Durbar_Sq.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:A_building_on_a_street_towards_Kathmandu_Durbar_Sq.jpg",
+        "author": "Chainwit.",
+        "licence": "CC BY-SA 4.0",
+        "title": "A building on a street towards Kathmandu Durbar Sq"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Shiva_Parvati_Temple%2C_Kathmandu_Durbar_Square-070A1279.jpg/960px-Shiva_Parvati_Temple%2C_Kathmandu_Durbar_Square-070A1279.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Shiva_Parvati_Temple,_Kathmandu_Durbar_Square-070A1279.jpg",
+        "author": "Bijay Chaurasia",
+        "licence": "CC BY-SA 4.0",
+        "title": "Shiva Parvati Temple, Kathmandu Durbar Square-070A1279"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Kasthamandap_%28Wood-Covered_Shelter%29_in_Kathmandu_Durbar_Square-070A1254.jpg/960px-Kasthamandap_%28Wood-Covered_Shelter%29_in_Kathmandu_Durbar_Square-070A1254.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Kasthamandap_(Wood-Covered_Shelter)_in_Kathmandu_Durbar_Square-070A1254.jpg",
+        "author": "Bijay Chaurasia",
+        "licence": "CC BY-SA 4.0",
+        "title": "Kasthamandap (Wood-Covered Shelter) in Kathmandu Durbar Square-070A1254"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Narayanhiti_Palace-070A1259.jpg/960px-Narayanhiti_Palace-070A1259.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Narayanhiti_Palace-070A1259.jpg",
+        "author": "Bijay Chaurasia",
+        "licence": "CC BY-SA 4.0",
+        "title": "Narayanhiti Palace-070A1259"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Tundikhel%2C_Kathmandu-6356.jpg/960px-Tundikhel%2C_Kathmandu-6356.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Tundikhel,_Kathmandu-6356.jpg",
+        "author": "Bijay Chaurasia",
+        "licence": "CC BY-SA 4.0",
+        "title": "Tundikhel, Kathmandu-6356"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Sadhu_during_Maha_Shivaratri_Celebrations_at_Pashupatinath_Temple%2C_Kathmandu%2C_Nepal-070A6901.jpg/960px-Sadhu_during_Maha_Shivaratri_Celebrations_at_Pashupatinath_Temple%2C_Kathmandu%2C_Nepal-070A6901.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Sadhu_during_Maha_Shivaratri_Celebrations_at_Pashupatinath_Temple,_Kathmandu,_Nepal-070A6901.jpg",
+        "author": "Bijay Chaurasia",
+        "licence": "CC BY-SA 4.0",
+        "title": "Sadhu during Maha Shivaratri Celebrations at Pashupatinath Temple, Kathmandu, Nepal-070A69"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Statue_at_Boudhanath%2C_Kathmandu_01.jpg/960px-Statue_at_Boudhanath%2C_Kathmandu_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Statue_at_Boudhanath,_Kathmandu_01.jpg",
+        "author": "Bernard Gagnon",
+        "licence": "CC BY-SA 4.0",
+        "title": "Statue at Boudhanath, Kathmandu 01"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Northern_pintail_at_Taudaha_Kathmandu.jpg/960px-Northern_pintail_at_Taudaha_Kathmandu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Northern_pintail_at_Taudaha_Kathmandu.jpg",
+        "author": "Prasan Shrestha",
+        "licence": "CC BY-SA 4.0",
+        "title": "Northern pintail at Taudaha Kathmandu"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Sainik_Manch_Tudikhel%2C_Kathmandu-6386.jpg/960px-Sainik_Manch_Tudikhel%2C_Kathmandu-6386.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Sainik_Manch_Tudikhel,_Kathmandu-6386.jpg",
+        "author": "Bijay Chaurasia",
+        "licence": "CC BY-SA 4.0",
+        "title": "Sainik Manch Tudikhel, Kathmandu-6386"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Sainik_Manch_Tudikhel%2C_Kathmandu-6388.jpg/960px-Sainik_Manch_Tudikhel%2C_Kathmandu-6388.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Sainik_Manch_Tudikhel,_Kathmandu-6388.jpg",
+        "author": "Bijay Chaurasia",
+        "licence": "CC BY-SA 4.0",
+        "title": "Sainik Manch Tudikhel, Kathmandu-6388"
+      }
+    ]
+  },
+  "New Delhi": {
+    "at": "2026-12-04T05:36:23.133258+00:00",
+    "photos": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Pink_dress_with_embroidery%2C_detail%2C_Crafts_Museum%2C_New_Delhi.jpg/960px-Pink_dress_with_embroidery%2C_detail%2C_Crafts_Museum%2C_New_Delhi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Pink_dress_with_embroidery,_detail,_Crafts_Museum,_New_Delhi.jpg",
+        "author": "Yann (talk)",
+        "licence": "CC BY-SA 4.0",
+        "title": "Pink dress with embroidery, detail, Crafts Museum, New Delhi"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Delhi%2C_India%2C_Khas_Mahal_2%2C_Red_Fort.jpg/960px-Delhi%2C_India%2C_Khas_Mahal_2%2C_Red_Fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Delhi,_India,_Khas_Mahal_2,_Red_Fort.jpg",
+        "author": "Vyacheslav Argenberg",
+        "licence": "CC BY 4.0",
+        "title": "Delhi, India, Khas Mahal 2, Red Fort"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/India_Gate%2C_New_Delhi_from_West.jpg/960px-India_Gate%2C_New_Delhi_from_West.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:India_Gate,_New_Delhi_from_West.jpg",
+        "author": "Nikhilb239",
+        "licence": "CC BY-SA 4.0",
+        "title": "India Gate, New Delhi from West"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Saris_3%2C_Crafts_Museum%2C_New_Delhi%2C_India.jpg/960px-Saris_3%2C_Crafts_Museum%2C_New_Delhi%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Saris_3,_Crafts_Museum,_New_Delhi,_India.jpg",
+        "author": "Yann (talk)",
+        "licence": "CC BY-SA 4.0",
+        "title": "Saris 3, Crafts Museum, New Delhi, India"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Bhopal_Shatabdi_Express%2C_New_Delhi%2C_2008_%284%29.JPG/960px-Bhopal_Shatabdi_Express%2C_New_Delhi%2C_2008_%284%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Bhopal_Shatabdi_Express,_New_Delhi,_2008_(4).JPG",
+        "author": "Bahnfrend",
+        "licence": "CC BY-SA 3.0",
+        "title": "Bhopal Shatabdi Express, New Delhi, 2008 (4)"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Sansad_Bhavan%2C_Delhi%2C_BNK.jpg/960px-Sansad_Bhavan%2C_Delhi%2C_BNK.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Sansad_Bhavan,_Delhi,_BNK.jpg",
+        "author": "Nikhilb239",
+        "licence": "CC BY-SA 4.0",
+        "title": "Sansad Bhavan, Delhi, BNK"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Saris_12%2C_Crafts_Museum%2C_New_Delhi%2C_India.jpg/960px-Saris_12%2C_Crafts_Museum%2C_New_Delhi%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Saris_12,_Crafts_Museum,_New_Delhi,_India.jpg",
+        "author": "Yann (talk)",
+        "licence": "CC BY-SA 4.0",
+        "title": "Saris 12, Crafts Museum, New Delhi, India"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Spirit_of_New_Delhi%2C_stern.jpg/960px-Spirit_of_New_Delhi%2C_stern.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Spirit_of_New_Delhi,_stern.jpg",
+        "author": "Till Niermann",
+        "licence": "CC BY 3.0",
+        "title": "Spirit of New Delhi, stern"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Karima_Delli%2C_Delhi%2C_India.jpg/960px-Karima_Delli%2C_Delhi%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Karima_Delli,_Delhi,_India.jpg",
+        "author": "Yann (talk)",
+        "licence": "CC BY-SA 4.0",
+        "title": "Karima Delli, Delhi, India"
+      }
+    ]
+  },
+  "Phnom Penh": {
+    "at": "2026-12-04T05:36:23.973269+00:00",
+    "photos": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/2016_Phnom_Penh%2C_Pa%C5%82ac_Kr%C3%B3lewski%2C_Preah_Tineang_Phhochani_%2814%29.jpg/960px-2016_Phnom_Penh%2C_Pa%C5%82ac_Kr%C3%B3lewski%2C_Preah_Tineang_Phhochani_%2814%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:2016_Phnom_Penh,_Pa%C5%82ac_Kr%C3%B3lewski,_Preah_Tineang_Phhochani_(14).jpg",
+        "author": "Marcin Konsek",
+        "licence": "CC BY-SA 4.0",
+        "title": "2016 Phnom Penh, Pałac Królewski, Preah Tineang Phhochani (14)"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/2016_Phnom_Penh%2C_Pa%C5%82ac_Kr%C3%B3lewski%2C_Srebrna_Pagoda_%2802%29.jpg/960px-2016_Phnom_Penh%2C_Pa%C5%82ac_Kr%C3%B3lewski%2C_Srebrna_Pagoda_%2802%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:2016_Phnom_Penh,_Pa%C5%82ac_Kr%C3%B3lewski,_Srebrna_Pagoda_(02).jpg",
+        "author": "Marcin Konsek",
+        "licence": "CC BY-SA 4.0",
+        "title": "2016 Phnom Penh, Pałac Królewski, Srebrna Pagoda (02)"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/2016_Phnom_Penh%2C_Pa%C5%82ac_Kr%C3%B3lewski%2C_Pawilon_Chanchhaya_%2802%29.jpg/960px-2016_Phnom_Penh%2C_Pa%C5%82ac_Kr%C3%B3lewski%2C_Pawilon_Chanchhaya_%2802%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:2016_Phnom_Penh,_Pa%C5%82ac_Kr%C3%B3lewski,_Pawilon_Chanchhaya_(02).jpg",
+        "author": "Marcin Konsek",
+        "licence": "CC BY-SA 4.0",
+        "title": "2016 Phnom Penh, Pałac Królewski, Pawilon Chanchhaya (02)"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/2016_Phnom_Penh%2C_Wat_Phnom_%2807%29.jpg/960px-2016_Phnom_Penh%2C_Wat_Phnom_%2807%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:2016_Phnom_Penh,_Wat_Phnom_(07).jpg",
+        "author": "Marcin Konsek",
+        "licence": "CC BY-SA 4.0",
+        "title": "2016 Phnom Penh, Wat Phnom (07)"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/2016_Phnom_Penh%2C_Biuro_UNESCO_%2803%29.jpg/960px-2016_Phnom_Penh%2C_Biuro_UNESCO_%2803%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:2016_Phnom_Penh,_Biuro_UNESCO_(03).jpg",
+        "author": "Marcin Konsek",
+        "licence": "CC BY-SA 4.0",
+        "title": "2016 Phnom Penh, Biuro UNESCO (03)"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/2016_Phnom_Penh%2C_Wat_Langka_%2827%29.jpg/960px-2016_Phnom_Penh%2C_Wat_Langka_%2827%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:2016_Phnom_Penh,_Wat_Langka_(27).jpg",
+        "author": "Marcin Konsek",
+        "licence": "CC BY-SA 4.0",
+        "title": "2016 Phnom Penh, Wat Langka (27)"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/2016_Phnom_Penh%2C_Pa%C5%82ac_Kr%C3%B3lewski%2C_Ogrody_kr%C3%B3lewskie_i_Pawilon_Chanchhaya_%2804%29.jpg/960px-2016_Phnom_Penh%2C_Pa%C5%82ac_Kr%C3%B3lewski%2C_Ogrody_kr%C3%B3lewskie_i_Pawilon_Chanchhaya_%2804%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:2016_Phnom_Penh,_Pa%C5%82ac_Kr%C3%B3lewski,_Ogrody_kr%C3%B3lewskie_i_Pawilon_Chanchhaya_(04).jpg",
+        "author": "Marcin Konsek",
+        "licence": "CC BY-SA 4.0",
+        "title": "2016 Phnom Penh, Pałac Królewski, Ogrody królewskie i Pawilon Chanchhaya (04)"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/20171124_Preah_Tineang_Phhochani_in_the_Royal_Palace%2C_Phnom_Penh_4106_DxO.jpg/960px-20171124_Preah_Tineang_Phhochani_in_the_Royal_Palace%2C_Phnom_Penh_4106_DxO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:20171124_Preah_Tineang_Phhochani_in_the_Royal_Palace,_Phnom_Penh_4106_DxO.jpg",
+        "author": "Jakub Hałun",
+        "licence": "CC BY-SA 4.0",
+        "title": "20171124 Preah Tineang Phhochani in the Royal Palace, Phnom Penh 4106 DxO"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/2016_Phnom_Penh%2C_Rzeka_w_centrum_miasta.jpg/960px-2016_Phnom_Penh%2C_Rzeka_w_centrum_miasta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:2016_Phnom_Penh,_Rzeka_w_centrum_miasta.jpg",
+        "author": "Marcin Konsek",
+        "licence": "CC BY-SA 4.0",
+        "title": "2016 Phnom Penh, Rzeka w centrum miasta"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/M%C3%A9t%C3%A9orite_de_Phnom_Penh_MHNT.MIN.2011.0.1.jpg/960px-M%C3%A9t%C3%A9orite_de_Phnom_Penh_MHNT.MIN.2011.0.1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:M%C3%A9t%C3%A9orite_de_Phnom_Penh_MHNT.MIN.2011.0.1.jpg",
+        "author": "Didier Descouens",
+        "licence": "CC BY-SA 4.0",
+        "title": "Météorite de Phnom Penh MHNT.MIN.2011.0.1"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/20171124_Mekong_River_Phnom_Penh_4205_DxO.jpg/960px-20171124_Mekong_River_Phnom_Penh_4205_DxO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:20171124_Mekong_River_Phnom_Penh_4205_DxO.jpg",
+        "author": "Jakub Hałun",
+        "licence": "CC BY-SA 4.0",
+        "title": "20171124 Mekong River Phnom Penh 4205 DxO"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/2016_Phnom_Penh%2C_Plac_w_centrum_miasta_pomi%C4%99dzy_Muzeum_Narodowym_a_Pa%C5%82acem_Kr%C3%B3lewskim.jpg/960px-2016_Phnom_Penh%2C_Plac_w_centrum_miasta_pomi%C4%99dzy_Muzeum_Narodowym_a_Pa%C5%82acem_Kr%C3%B3lewskim.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:2016_Phnom_Penh,_Plac_w_centrum_miasta_pomi%C4%99dzy_Muzeum_Narodowym_a_Pa%C5%82acem_Kr%C3%B3lewskim.jpg",
+        "author": "Marcin Konsek",
+        "licence": "CC BY-SA 4.0",
+        "title": "2016 Phnom Penh, Plac w centrum miasta pomiędzy Muzeum Narodowym a Pałacem Królewskim"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/20171125_Central_Market%2C_Phnom_Penh_4368_DxO.jpg/960px-20171125_Central_Market%2C_Phnom_Penh_4368_DxO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:20171125_Central_Market,_Phnom_Penh_4368_DxO.jpg",
+        "author": "Jakub Hałun",
+        "licence": "CC BY-SA 4.0",
+        "title": "20171125 Central Market, Phnom Penh 4368 DxO"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/2016_Phnom_Penh%2C_Wat_Phnom_%2804%29.jpg/960px-2016_Phnom_Penh%2C_Wat_Phnom_%2804%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:2016_Phnom_Penh,_Wat_Phnom_(04).jpg",
+        "author": "Marcin Konsek",
+        "licence": "CC BY-SA 4.0",
+        "title": "2016 Phnom Penh, Wat Phnom (04)"
+      }
+    ]
+  },
+  "Jakarta": {
+    "at": "2026-12-04T05:36:24.695674+00:00",
+    "photos": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Jakarta_old_football.jpg/960px-Jakarta_old_football.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Jakarta_old_football.jpg",
+        "author": "Jonathan McIntosh",
+        "licence": "CC BY 2.0",
+        "title": "Jakarta old football"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Jakarta_Indonesia_Business-in-Kota-Jakarta-01.jpg/960px-Jakarta_Indonesia_Business-in-Kota-Jakarta-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Jakarta_Indonesia_Business-in-Kota-Jakarta-01.jpg",
+        "author": "CEphoto, Uwe Aranas",
+        "licence": "CC BY-SA 3.0",
+        "title": "Jakarta Indonesia Business-in-Kota-Jakarta-01"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Jakarta_Indonesia_Hawkers-in-Kota-Jakarta-01.jpg/960px-Jakarta_Indonesia_Hawkers-in-Kota-Jakarta-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Jakarta_Indonesia_Hawkers-in-Kota-Jakarta-01.jpg",
+        "author": "CEphoto, Uwe Aranas",
+        "licence": "CC BY-SA 3.0",
+        "title": "Jakarta Indonesia Hawkers-in-Kota-Jakarta-01"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Jakarta_Indonesia_Hawkers-in-Kota-Jakarta-02.jpg/960px-Jakarta_Indonesia_Hawkers-in-Kota-Jakarta-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Jakarta_Indonesia_Hawkers-in-Kota-Jakarta-02.jpg",
+        "author": "CEphoto, Uwe Aranas",
+        "licence": "CC BY-SA 3.0",
+        "title": "Jakarta Indonesia Hawkers-in-Kota-Jakarta-02"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Jakarta_Indonesia_Jakarta-Cathedral-02.jpg/960px-Jakarta_Indonesia_Jakarta-Cathedral-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Jakarta_Indonesia_Jakarta-Cathedral-02.jpg",
+        "author": "CEphoto, Uwe Aranas",
+        "licence": "CC BY-SA 3.0",
+        "title": "Jakarta Indonesia Jakarta-Cathedral-02"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Jakarta_Indonesia_Stesen-Cirebon-02.jpg/960px-Jakarta_Indonesia_Stesen-Cirebon-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Jakarta_Indonesia_Stesen-Cirebon-02.jpg",
+        "author": "CEphoto, Uwe Aranas",
+        "licence": "CC BY-SA 3.0",
+        "title": "Jakarta Indonesia Stesen-Cirebon-02"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Jakarta_Indonesia_Jakarta-History-Museum-01.jpg/960px-Jakarta_Indonesia_Jakarta-History-Museum-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Jakarta_Indonesia_Jakarta-History-Museum-01.jpg",
+        "author": "CEphoto, Uwe Aranas",
+        "licence": "CC BY-SA 3.0",
+        "title": "Jakarta Indonesia Jakarta-History-Museum-01"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Jakarta_Indonesia_Ciliwung-River-01.jpg/960px-Jakarta_Indonesia_Ciliwung-River-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Jakarta_Indonesia_Ciliwung-River-01.jpg",
+        "author": "CEphoto, Uwe Aranas",
+        "licence": "CC BY-SA 3.0",
+        "title": "Jakarta Indonesia Ciliwung-River-01"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Jakarta_Indonesia_Jakarta-History-Museum-02.jpg/960px-Jakarta_Indonesia_Jakarta-History-Museum-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Jakarta_Indonesia_Jakarta-History-Museum-02.jpg",
+        "author": "CEphoto, Uwe Aranas",
+        "licence": "CC BY-SA 3.0",
+        "title": "Jakarta Indonesia Jakarta-History-Museum-02"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Jakarta_Indonesia_Street-artist-near-Halte-Glodok-01.jpg/960px-Jakarta_Indonesia_Street-artist-near-Halte-Glodok-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Jakarta_Indonesia_Street-artist-near-Halte-Glodok-01.jpg",
+        "author": "CEphoto, Uwe Aranas",
+        "licence": "CC BY-SA 3.0",
+        "title": "Jakarta Indonesia Street-artist-near-Halte-Glodok-01"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Jakarta_Indonesia_People-in-Kota-Jakarta-03.jpg/960px-Jakarta_Indonesia_People-in-Kota-Jakarta-03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Jakarta_Indonesia_People-in-Kota-Jakarta-03.jpg",
+        "author": "CEphoto, Uwe Aranas",
+        "licence": "CC BY-SA 3.0",
+        "title": "Jakarta Indonesia People-in-Kota-Jakarta-03"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Jakarta_Indonesia_Merdeka-Square-03.jpg/960px-Jakarta_Indonesia_Merdeka-Square-03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Jakarta_Indonesia_Merdeka-Square-03.jpg",
+        "author": "CEphoto, Uwe Aranas",
+        "licence": "CC BY-SA 3.0",
+        "title": "Jakarta Indonesia Merdeka-Square-03"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Jakarta_Indonesia_Colonial-houses-in-Kota-Jakarta-02.jpg/960px-Jakarta_Indonesia_Colonial-houses-in-Kota-Jakarta-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Jakarta_Indonesia_Colonial-houses-in-Kota-Jakarta-02.jpg",
+        "author": "CEphoto, Uwe Aranas",
+        "licence": "CC BY-SA 3.0",
+        "title": "Jakarta Indonesia Colonial-houses-in-Kota-Jakarta-02"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Jakarta_Indonesia_Hawkers-in-_Glodok-06.jpg/960px-Jakarta_Indonesia_Hawkers-in-_Glodok-06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Jakarta_Indonesia_Hawkers-in-_Glodok-06.jpg",
+        "author": "CEphoto, Uwe Aranas",
+        "licence": "CC BY-SA 3.0",
+        "title": "Jakarta Indonesia Hawkers-in- Glodok-06"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Jakarta_Indonesia_Post-office-at-Fatahillah-Square-01.jpg/960px-Jakarta_Indonesia_Post-office-at-Fatahillah-Square-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Jakarta_Indonesia_Post-office-at-Fatahillah-Square-01.jpg",
+        "author": "CEphoto, Uwe Aranas",
+        "licence": "CC BY-SA 3.0",
+        "title": "Jakarta Indonesia Post-office-at-Fatahillah-Square-01"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Jakarta_Indonesia_Abandoned-motor-rickshaws-in-Kota-Jakarta-01.jpg/960px-Jakarta_Indonesia_Abandoned-motor-rickshaws-in-Kota-Jakarta-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Jakarta_Indonesia_Abandoned-motor-rickshaws-in-Kota-Jakarta-01.jpg",
+        "author": "CEphoto, Uwe Aranas",
+        "licence": "CC BY-SA 3.0",
+        "title": "Jakarta Indonesia Abandoned-motor-rickshaws-in-Kota-Jakarta-01"
+      }
+    ]
+  },
+  "Bangkok skyline": {
+    "at": "2026-12-04T05:36:25.459959+00:00",
+    "photos": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Bangkok_Skyline_%28MK%29.jpg/960px-Bangkok_Skyline_%28MK%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Bangkok_Skyline_(MK).jpg",
+        "author": "Mathias Krumbholz",
+        "licence": "CC BY-SA 3.0",
+        "title": "Bangkok Skyline (MK)"
+      }
+    ]
+  },
+  "Washington D.C. skyline": {
+    "at": "2026-12-04T05:36:25.763297+00:00",
+    "photos": []
+  }
+}
