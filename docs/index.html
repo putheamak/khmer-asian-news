@@ -208,6 +208,22 @@ body.noscroll{overflow:hidden}
 .bottom .ni{justify-content:center;padding:10px}.bottom .ni span{display:none}
 .mlang{display:flex}.post{grid-template-columns:40px minmax(0,1fr)}.av{width:40px;height:40px}}
 @media(min-width:861px){.mlang{display:none}}
+/* phones and tablets (4 Dec 2026): wider reading column, photos and videos use the full screen width,
+   nothing hides under the round ✍ button, the header never squeezes */
+@media(min-width:601px) and (max-width:860px){.mlang{display:flex}}
+@media(max-width:600px){
+ .post{grid-template-columns:36px minmax(0,1fr);gap:10px;padding:12px 12px 4px}.post .av{width:36px;height:36px}
+ .post .card,.post .pic,.post .ecard,.post .quote,.post .emf{margin-left:-46px;width:calc(100% + 46px);max-width:none}
+ .toph{gap:8px}.toph h1{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+ .toph .preview{display:none}.mlang button{padding:6px 10px}
+ .fab{bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+ body[data-view=watch] .fab{display:none}
+ .col{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+ .wcard .wplay{margin:0 -16px;border-radius:0}.emf.v{width:100%;aspect-ratio:16/9;height:auto}
+}
+@media(max-width:600px) and (orientation:landscape){.bottom{display:none}.fab{display:none}}
+/* turn the phone sideways while a video plays: it fills the screen */
+@media(max-height:500px) and (orientation:landscape){.wplay.on{position:fixed;inset:0;z-index:60;border-radius:0;aspect-ratio:auto;margin:0;background:#000}.wplay.on iframe{width:100%;height:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -468,10 +484,10 @@ function allPicks(){return W?[...(W.picks||[]),...((W.previous&&W.previous.picks
 function wCard(p){const id=esc(p.id);const when=p.published?ago(Date.parse(p.published)):"";
  const ser=Array.isArray(p.episodes)&&p.episodes.length;const cur=ser?prog(p):0;const ep=ser?p.episodes[cur-1]:null;const vid=esc(ser?ep.id:p.id);
  const label=ser?`${esc(t("wEp"))} ${cur}${p.total?` ${esc(t("wOf"))} ${p.total}`:""} · `:"";
- const inner=playing.has(p.id)?`<iframe src="https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&rel=0" title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+ const inner=playing.has(p.id)?`<iframe src="https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&rel=0&playsinline=1&fs=1" title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen playsinline></iframe>`
   :`<button class="wbtn" data-a="play" data-id="${id}" aria-label="${esc(t("wPlay"))}: ${esc(p.title)}"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button><div class="wt">${label}${esc(p.title)}</div>`;
  const eps=ser?`<div class="eps" role="group" aria-label="${esc(t("wAvail").replace("{n}",p.episodes.length))}">${p.episodes.map(e=>`<button data-a="ep" data-s="${id}" data-n="${e.n}" aria-current="${e.n===cur}">${e.n}</button>`).join("")}${cur<p.episodes.length?`<button class="nx" data-a="ep" data-s="${id}" data-n="${cur+1}">${esc(t("wNext"))}</button>`:""}</div><div class="wmeta"><span>${esc(t("wAvail").replace("{n}",p.episodes.length))}</span>${p.complete?`<span class="kbadge" style="background:#0a2f9e">${esc(t("wDone"))}</span>`:""}</div>`:"";
- return `<article class="wcard" id="wc-${id}"><div class="wplay" id="wp-${id}">${inner}</div>${eps}<div class="wmeta"><b>${esc(p.title)}</b><span>${FLAG[p.country]||""} ${esc(p.channel)}</span>${p.kind==="trailer"?`<span>· ${esc(t("wCinema"))}</span>`:""}${p.khmer_made?`<span class="kbadge">${esc(t("wKhmer"))}</span>`:""}${when?`<span>· ${esc(when)}</span>`:""}<a href="${ser?"https://www.youtube.com/watch?v="+vid:esc(p.link)}" rel="noopener" target="_blank">${esc(t("wOnYT"))} ↗</a></div></article>`}
+ return `<article class="wcard" id="wc-${id}"><div class="wplay${playing.has(p.id)?" on":""}" id="wp-${id}">${inner}</div>${eps}<div class="wmeta"><b>${esc(p.title)}</b><span>${FLAG[p.country]||""} ${esc(p.channel)}</span>${p.kind==="trailer"?`<span>· ${esc(t("wCinema"))}</span>`:""}${p.khmer_made?`<span class="kbadge">${esc(t("wKhmer"))}</span>`:""}${when?`<span>· ${esc(when)}</span>`:""}<a href="${ser?"https://www.youtube.com/watch?v="+vid:esc(p.link)}" rel="noopener" target="_blank">${esc(t("wOnYT"))} ↗</a></div></article>`}
 function watchHTML(){const st=wState();let h="";
  if(st==="none")return `<p class="empty">${esc(t("wNone"))}</p><p class="wnote">${esc(t("wNote"))}</p>`;
  if(st==="open"){h+=`<div class="wbanner"><b>🌙 ${esc(t("wTonight"))}</b></div>`+wGroups(W.picks)}
@@ -534,7 +550,7 @@ window.kanTgAuth=async u=>{try{const r=await fetch(API+"/api/auth/telegram",{met
 function avatar(u){if(u&&u.photo)return `<img class="uav" src="${esc(u.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
  const n=(u&&u.name)||"?";const c=COLORS[[...n].reduce((a,ch)=>a+ch.charCodeAt(0),0)%COLORS.length];return `<span class="uav" style="background:${c}">${esc([...n][0])}</span>`}
 function embedFrame(link,plat){let m;
- if(plat==="youtube"&&(m=link.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)))return `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen class="emf v"></iframe>`;
+ if(plat==="youtube"&&(m=link.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)))return `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&playsinline=1&fs=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen playsinline class="emf v"></iframe>`;
  if(plat==="tiktok"&&(m=link.match(/video\/(\d+)/)))return `<iframe src="https://www.tiktok.com/embed/v2/${m[1]}" allow="encrypted-media; fullscreen" allowfullscreen class="emf t"></iframe>`;
  if(plat==="instagram"&&(m=link.match(/instagram\.com\/(?:[\w.]+\/)?(p|reel|tv)\/([\w-]+)/)))return `<iframe src="https://www.instagram.com/${m[1]}/${m[2]}/embed" class="emf t" scrolling="no"></iframe>`;
  if(plat==="facebook")return `<iframe src="https://www.facebook.com/plugins/${/\/videos?\/|fb\.watch|\/reel\//.test(link)?"video":"post"}.php?href=${encodeURIComponent(link)}&show_text=true&width=500" class="emf f" scrolling="no" allow="encrypted-media; fullscreen" allowfullscreen></iframe>`;
@@ -661,7 +677,7 @@ function list(){_love=null;let ps=POSTS.slice().filter(p=>!p.lang||p.lang===lang
  if(topicF)ps=ps.filter(p=>p.topic===topicF||(p.topics||[]).includes(topicF));
  if(q){const s=q.toLowerCase();ps=ps.filter(p=>(p.km.s+" "+p.en.s+" "+(p.km.h||"")+" "+(p.en.h||"")+" "+(p.refs||[]).map(x=>x.source+" "+x.title).join(" ")).toLowerCase().includes(s))}
  return ps}
-function render(){
+function render(){document.body.dataset.view=thread?"thread":view;
  const ta0=document.getElementById("cText");const hadF=ta0&&document.activeElement===ta0;const sel=ta0?[ta0.selectionStart,ta0.selectionEnd]:null;
  render2();
  if(LIVE)document.querySelectorAll(".tgembed[data-tg]").forEach(el=>{const sc=document.createElement("script");sc.async=true;sc.src="https://telegram.org/js/telegram-widget.js?22";sc.setAttribute("data-telegram-post",el.dataset.tg);sc.setAttribute("data-width","100%");sc.setAttribute("data-userpic","false");el.appendChild(sc);el.removeAttribute("data-tg")});
@@ -716,7 +732,7 @@ document.addEventListener("click",e=>{
   if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({title:p?(p[lang].h||p[lang].s):"Khmer-Asian News",url:url(p||{id:d.id})}).catch(()=>{});return}
   const prev=shareFor;shareFor=shareFor===d.id?null:d.id;if(prev&&prev!==d.id)patchActs(prev);patchActs(d.id);return}
  if(d.a==="ep"&&d.s){const w=allPicks().find(x=>x.id===d.s);const n=+d.n;if(w&&n>=1&&n<=w.episodes.length){setProg(w,n);playing.add(w.id);const a=document.getElementById("wc-"+w.id);if(a)a.outerHTML=wCard(w)}return}
- if(d.a==="play"&&d.id){playing.add(d.id);const w=allPicks().find(x=>x.id===d.id);const box=document.getElementById("wp-"+d.id);if(box&&w)box.innerHTML=wCard(w).match(/<iframe[\s\S]*?<\/iframe>/)[0];return}
+ if(d.a==="play"&&d.id){playing.add(d.id);const w=allPicks().find(x=>x.id===d.id);const box=document.getElementById("wp-"+d.id);if(box&&w){box.innerHTML=wCard(w).match(/<iframe[\s\S]*?<\/iframe>/)[0];box.classList.add("on")}return}
  if(d.a==="trmore"){trendAll=!trendAll;render();return}
  if(d.a==="copy"){const u=location.origin+location.pathname+"#"+d.id;try{navigator.clipboard.writeText(u).then(()=>toast(t("copied")),()=>toast(u))}catch(err){toast(u)}return}
  if(d.open){if(thread!==d.open){draft="";replyTo=null}thread=d.open;render();scrollTo(0,0);return}
