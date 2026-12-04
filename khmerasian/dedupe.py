@@ -176,9 +176,13 @@ def dedupe(stories: list[dict], cfg: dict, outlet_key, report: list | None = Non
         return k
 
     by_key = {s["key"]: s for s in stories}
+    direct = {frozenset((a["key"], b["key"])) for a, b in strong}
     for a, b in sorted(strong, key=lambda p: (p[0].get("first") or "", p[1].get("first") or "")):
         ka, kb = root(a["key"]), root(b["key"])
         if ka == kb:
+            continue
+        # no chains: A≈B and B≈C does not make A≈C. A story joins another only if the two were judged the same
+        if frozenset((ka, kb)) not in direct:
             continue
         keep, dup = sorted([by_key[ka], by_key[kb]], key=lambda s: s.get("first") or s.get("latest") or "")
         _merge_into(keep, dup, outlet_key, cfg)
