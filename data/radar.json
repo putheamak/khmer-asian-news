@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T15:25:59+00:00",
+  "updated": "2026-12-04T15:34:21+00:00",
   "lists": {
     "km": [
       {
@@ -17,7 +17,7 @@
           "asean"
         ],
         "sensitive": false,
-        "heat": 9.78,
+        "heat": 9.77,
         "latest": "2026-12-04T12:47:52+00:00",
         "refs": [
           {
@@ -43,7 +43,7 @@
         "title": "ព្រះសង្ឃ ប្រជាពលរដ្ឋ និងនិស្សិត នៅក្រុងបាត់ដំបង ថ្លែងអំណរគុណដល់ថ្នាក់ដឹកនាំកម្ពុជា ដែល អាពាហ៍ពិពាហ៍ខ្មែរ ត្រូវបានចុះបញ្ជីបេតិកភណ្ឌវប្បធម៌អរូបបីនៃមនុស្សជាតិរបស់អង្គការ UNESCO ជាផ្លូវការ",
         "lang": "km",
         "outlets": 3,
-        "growth": -1,
+        "growth": 0,
         "tips": 0,
         "topics": [
           "people"
@@ -52,7 +52,7 @@
           "cambodia"
         ],
         "sensitive": false,
-        "heat": 8.64,
+        "heat": 8.63,
         "latest": "2026-12-04T11:08:23+00:00",
         "refs": [
           {
@@ -132,7 +132,7 @@
         ],
         "countries": [],
         "sensitive": false,
-        "heat": 7.72,
+        "heat": 7.71,
         "latest": "2026-12-04T12:07:03+00:00",
         "refs": [
           {
@@ -194,7 +194,7 @@
           "cambodia"
         ],
         "sensitive": false,
-        "heat": 6.57,
+        "heat": 6.56,
         "latest": "2026-12-04T10:16:41+00:00",
         "refs": [
           {
@@ -218,69 +218,6 @@
     ],
     "en": [
       {
-        "key": "89493e8c46",
-        "title": "Delta Air Lines Announces Daily Nonstop Flights From Seattle to Singapore",
-        "lang": "en",
-        "outlets": 6,
-        "growth": 3,
-        "tips": 0,
-        "topics": [
-          "travel"
-        ],
-        "countries": [
-          "singapore"
-        ],
-        "sensitive": false,
-        "heat": 16.93,
-        "latest": "2026-12-03T20:36:34+00:00",
-        "refs": [
-          {
-            "source": "Rus Tourism News",
-            "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNN1BmNGpSWXpBZGY2UGltRXJiYVFpU096V2Q2VzdsbEozTUw5b1hDRDBsU2RKbmJJTzFlR1dUTDVHN2trV2NVVHRPRjZSb3hGdXJiYUV2VV92dXN3bE5kNFdOUy03NnZmWkRLdmotYk1GTUpOTjhobkRzbXZmLUZzZFp2eGNER0dvZmJQbWJKMVpad3F0RWJXSWRHclZKRFp2UDlGM2FwUE5ycFlOaGotQ2prbDNJSWM?oc=5",
-            "title": "Delta Air Lines Announces Daily Nonstop Flights From Seattle to Singapore",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "Peradaban.id",
-            "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1qSlVsQlUxR0VNaVl5ZThjTmNKcW1qbkVHTm9nQWNzZ3BSV0dmQ1J1OENqTEhUb3JvMHdUT0RNSEVsR1V4Q05yaW1fVC14ZklETFBzRUtLRVJLeFFlMnRGV2YwSnhIazhjbzd3WS1HV19fcXJsSlNYdGxZbGVJbGs?oc=5",
-            "title": "Delta Adds Daily Seattle Singapore Flights in 2027",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "SuaraGarut.ID",
-            "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOeXdFd2tCWWk4TmFlbzZza1dKYVFsWGtlSU14VlltS2JsNy0wNmN4NGx2UGF2Slg4U3ZMYlhRQTFuRVVnR0ZfcGJnVlB5WHY5T0ZLR0lMX2pYbXNINXR4Rko0VXZSdkd5RHR2YkZyU25DV21GQW5JWUJpdXVBWHlfNVVoRnRDUQ?oc=5",
-            "title": "Delta Launches Daily Singapore Seattle Flights in 2027",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "Limapagi",
-            "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5JMWQ5RzZ1UDM5bnc5MU1wa0Q1TndaaGVPVkI1R1dIeS1xY0ZZUUJ2cGRrWmhNaGl1OFZWNFJLUXo4RHdfVjBWeVBNTXU3ekp5WmFrUV9fVUQ3a0luNGM1ekNKTkF2TU0xRlE?oc=5",
-            "title": "Delta Launches Daily Singapore Seattle Flights in 2027",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "Demokratis.co.id",
-            "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5oeDlZWTlJX0s0Qm5yOTQxdTBmNElRNDNrcDllMjBfMUpRUm94RVdORVRRR0dqRnBlR3JsOXlLNWtCUjNCQ3NZeTlDcTBiT0dtaVlXdDFQT0l2ak1lZTBzc1NIUzVJRVVncDJUR1pWT3VaZw?oc=5",
-            "title": "Delta Adds Daily Seattle Singapore Flights in 2027",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "AsiaOne.com",
-            "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQQ1J1N1RyTTBiX1JJNnNpQ2ZpcEtsaXI2WGNFM3c3Mi1teVo1elhwYmR6elFfTTRkNXhPNVpjeFUxTGpKV2JVcU9SNFhoM2dtNE5HSmlkYXVIbUpYNGJIZE1mTUQyV1g1b0stU0VXMU9BdEo4Rld0NWlNekxlbWRWSlVmM20?oc=5",
-            "title": "Delta to make Singapore return in 2027 with direct flights from Seattle",
-            "origin": "news",
-            "summary": ""
-          }
-        ],
-        "media": [],
-        "official": false
-      },
-      {
         "key": "87bafe60e1",
         "title": "MAS Raises Cyber Alert After Breaches at Azalea and UOB Kay Hian",
         "lang": "en",
@@ -294,7 +231,7 @@
           "singapore"
         ],
         "sensitive": false,
-        "heat": 12.99,
+        "heat": 12.98,
         "latest": "2026-12-04T03:21:45+00:00",
         "refs": [
           {
@@ -380,7 +317,7 @@
           "asean"
         ],
         "sensitive": false,
-        "heat": 12.29,
+        "heat": 12.28,
         "latest": "2026-12-04T06:55:35+00:00",
         "refs": [
           {
@@ -391,16 +328,16 @@
             "summary": ""
           },
           {
-            "source": "ET Government",
-            "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQZFdrQXU0S055UnRTU2dVSjZKOE5yd1dTNTkweHNTRHJkZUxXb2d4Q1JTdWhQczROWUpKLXp6b0ZGY3Q4TlduOWo5QWNWdUFhMUQ0cHhBZ2FzX3NGTmhuY0tFQWxFNXNObkVfbl95X0FnZFhoTF9Mc3hjTHBLbXVJSE55aXdDTWFiOEhVQzVIamJWZzJDRmNuaTVGeFVsRU43SmtsWUYyNmI3MFZONFk3TzJ6ZmE1ZUVXV0w0ZGJZVkkwcDBYSEVmVDVpb2p6ZE85cU9aUHhXTlpPVUIxZWdJUVN30gHnAUFVX3lxTFBBdmRKX1BFSlNZTHlRQ3QzNXV5U044Q1AtZERLVmZGVUlLb1dGTEZiZjc4THRoTkU2azZ1MmFmT2pELWFQRFUxWEoweWFCakVtbEVTRXZrSXpKRWFXQzJmNEJ3T0NoVnNiZDQwOFBMeUhPeU11VnFXV0NOQTNnQzVZZlNoME9OU3dyU1NvTlB5QjUwOUJjWDNBN2RsdGx5VnBDc3d4dEZYSjdmVlZEMFBlYU80RTNidWFaNFN0ck53anlfSmZPd215ektPZ0ZjVjk5dmdrTmxpTEM4b3RtOVlmQ3pWX0ZkSQ?oc=5",
-            "title": "ASEAN delegation visits West Bengal to explore trade, investment opportunities",
+            "source": "Rediff MoneyWiz",
+            "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOLWdqS0s0RWh2Zk9GZ2NXSTFTX1VLUGhuN0t0eXljTkdBZmFpNlY5NUVFZUFOSno3M0VQYnBraDkxRHJZcE1ZYW9ZSV9obE1hTE9zQlRSaGpraldlbG5hN2J1VS1oS2YyOFlVdzlnOGQzbkZuVG9VQm5BajVTVkVCRWpFbzBpX21RdjZCM2dIeHdaeXJ2ZE00cmdCWXlzU0NNVGktcnU4SVPSAa4BQVVfeXFMUERrRVNSNTEweGZXT3pXQ0JkTk1LTVZBYVd1RTR5aFc5TjVNQnc0akR5TWdrZDEtRzVEYmxvc2VWQ0ZwR2EtdUJFS1ltY3cyYVdHWkp0RnRCbnRSUVl5WURxVUtOcHgxLWpnUG1oOGk1V2ptdDlnVHVZTWhtVmZlNkxGOWFVdVNad0hVLXgxZWVkaE96Snl5cFdkSUdPUHhFMTI0RjdHcVprVEZFdDJB?oc=5",
+            "title": "ASEAN Envoys Visit West Bengal to Boost Trade & Tourism",
             "origin": "news",
             "summary": ""
           },
           {
-            "source": "Rediff MoneyWiz",
-            "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOLWdqS0s0RWh2Zk9GZ2NXSTFTX1VLUGhuN0t0eXljTkdBZmFpNlY5NUVFZUFOSno3M0VQYnBraDkxRHJZcE1ZYW9ZSV9obE1hTE9zQlRSaGpraldlbG5hN2J1VS1oS2YyOFlVdzlnOGQzbkZuVG9VQm5BajVTVkVCRWpFbzBpX21RdjZCM2dIeHdaeXJ2ZE00cmdCWXlzU0NNVGktcnU4SVPSAa4BQVVfeXFMUERrRVNSNTEweGZXT3pXQ0JkTk1LTVZBYVd1RTR5aFc5TjVNQnc0akR5TWdrZDEtRzVEYmxvc2VWQ0ZwR2EtdUJFS1ltY3cyYVdHWkp0RnRCbnRSUVl5WURxVUtOcHgxLWpnUG1oOGk1V2ptdDlnVHVZTWhtVmZlNkxGOWFVdVNad0hVLXgxZWVkaE96Snl5cFdkSUdPUHhFMTI0RjdHcVprVEZFdDJB?oc=5",
-            "title": "ASEAN Envoys Visit West Bengal to Boost Trade & Tourism",
+            "source": "ThePrint",
+            "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNRnNsd1RjbVFiMVNqQUpKZGNjUVlZVVlMZW5HZ0owa1N1ZnJCNVNzMGxJMUJpNXdRNFdtRmNmVHl4VkpoNjJSN1JESHZaOU5ISzBKc3NTLWFfZGl3MTBJb1IxLXpNTlI2WmV6OUFBYi13T0FoU2ZaRm9fUGlZNDFJbG8tYW1MY3NmX0xKYnp4NWlPZWE1bFJUZ3VpcndmS08xWlBhckt0QjVVbFRCbGlSRXVGUXFIZmZhbnBONjNTWdIBxAFBVV95cUxNNnlrbXJxTWtmMmh1RmcwckN6VnNHRFExYUZfTlVpdnJRanpyUkx1YTZvMlc4aTFtMkJBbjByOURLM09JYUQ1d294WjBQbDR2QzBmWkJKaUp4d3hXdVdoOXc5bDdWV012UHNoWWxBZlhWWUpiRmZ6aTFaNjFsUkdBSXBNSHJTZWtpSUJBQWlpeGROZjVCXzR2T05Pd0VrRllhWFlpdTFyVjJOOEJvZVJIUmZqdG95MkdSazludVRjSzdPTEhJ?oc=5",
+            "title": "ASEAN envoy delegation visits WB to explore new avenues for boosting trade, tourism ties",
             "origin": "news",
             "summary": ""
           },
@@ -430,7 +367,7 @@
           "thailand"
         ],
         "sensitive": false,
-        "heat": 10.77,
+        "heat": 10.76,
         "latest": "2026-12-04T12:42:38+00:00",
         "refs": [
           {
@@ -472,7 +409,7 @@
           "cambodia"
         ],
         "sensitive": false,
-        "heat": 8.73,
+        "heat": 8.72,
         "latest": "2026-12-04T12:11:22+00:00",
         "refs": [
           {
@@ -483,8 +420,8 @@
             "summary": ""
           },
           {
-            "source": "Asia News Network",
-            "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQSXhhVVFFamtCbXVuWm1BOEd5QXkzV215YjZrZ3drVXRGMzBEMVQ4b1JTMUIwVnN3YlhzaGg0X0NpMHdDeWpkcmRLSEhrSHI0WmVjcEVHUG1RVGJWYUx4Z21SVVZNWVhUZEs0VVdNa1N3MHFmSnhOQWxrOUNkaEdsOF94Y2V1SmlsdXRDUk9DdXFiV2xxTURHZE9KME1OTDBVY29TdGZxVFhXclJFdEFYQlEwTE9kQmVlTk5PN2JaRQ?oc=5",
+            "source": "The Star",
+            "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQNWRKNVR1Q082ZnJfWXl3TjhZR280QlVvT3NKNjdNdjZXUXdxenZ2YTFOWG1vamN3SHNoN3RZR3ItMmdnT215a1N4cmhqVS1FVFJ5dFVjSDhpU2JEc2V6UVlkbzNnSE1zenRZTlQ4RWFZRnM1dm43OW1sc1gyVGVmb2V5RXRLM0hucXYxMEZyQ2RaWnNPNGlJQjFxMDZtblZmYUlmdFhOYy1NVDZPckdhM0R0WG9sYTNTTE5hZ3NCNzZOeTZuU0F6WEI0dXQyRWhHMWc5dnA1ejFIYWR5QlNXa1hSNzJodzFVUkJ4Y3NHSmM?oc=5",
             "title": "From 7-Eleven exits to factory closures: How Cambodia’s economic turmoil affects regional commerce",
             "origin": "news",
             "summary": ""
@@ -501,41 +438,34 @@
         "official": false
       },
       {
-        "key": "75040ec8e1",
-        "title": "Cambodia seizes 3 vessels carrying North Korean cargo in violation of UN sanctions",
+        "key": "799a50154d",
+        "title": "ARIDGE Makes Southeast Asian First Flight in Bali, Signs Strategic Partnership with Garuda Indonesia",
         "lang": "en",
-        "outlets": 3,
-        "growth": 0,
+        "outlets": 2,
+        "growth": -1,
         "tips": 0,
         "topics": [
-          "invest",
-          "useful"
+          "travel"
         ],
         "countries": [
-          "cambodia"
+          "indonesia",
+          "asean"
         ],
         "sensitive": false,
-        "heat": 7.0,
-        "latest": "2026-12-03T10:46:45+00:00",
+        "heat": 8.19,
+        "latest": "2026-12-04T05:52:39+00:00",
         "refs": [
           {
-            "source": "Latest news from Azerbaijan",
-            "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOQ21ON2V6b1ZIcDBYeUJ0a2pfUnZzU19GcllQQnRpOWlSZk9BU1J6Vk1jc1I4WU5DQTlvQjFVcFc3cDhGUm9hMS1zcko2NFQ1SGZPX3RLUWpoWlJ4aTFmTVhPajdRV0NxT3pzZEgxNjlrXzd5SG03MUpOWDFyWUtPZ3c3dVVGRklFYVY0Q2djSXVBclJpaF9JcTJnR05pdGY0NERZVGVR?oc=5",
-            "title": "Cambodia seizes 3 vessels carrying North Korean cargo in violation of UN sanctions",
+            "source": "Morningstar",
+            "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPVDF3NDh2c2Etb3pZR1RUZDAxWDJISUY4TEV6NlQ3TXJaNUNmX3hCMVRGUmRYUUd1eTBxcU03TFlpSE80OXRSQ1pqeXRuek5sUVBnSWJXWGdRMUp0clRncnphZC1ZcnNSTmVVaHMzZExFcXBBQ19Ed2R0NVJ5MGhJUE11WmVaM2pvaElwbEh0eVBjLUpUT1dTblV2YlhNby1TaEJhNkVJS0pJMnJVckZjU2gwalhaSGdoRnRURTJhdXhOaG5OdVgtLW0xZHdDT3BUUnpBSlVnUFEzbW5RaVFsa0dFNFpkdEsxUWQw?oc=5",
+            "title": "ARIDGE Makes Southeast Asian First Flight in Bali, Signs Strategic Partnership with Garuda Indonesia",
             "origin": "news",
             "summary": ""
           },
           {
-            "source": "Korea JoongAng Daily",
-            "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPY1czVGQxblRmYzVoSmpTb2gxV2Q0NW9sMUxwNEcxY1JEb3BNQmFqWVAwQ3U4XzZMbzNyOFRWanJqRE5FUTUyc1BfOU9PenNsNGYxRWg4ZFR1el93WHBDR1h1WlhTeG1iNlFFSTlIazVGeHRES1AwVHVHc2hHUWpYaTJ6QXF6cHFWaVpYWFpGbzlBRzdwM0R1RmNTQ1ktZmc?oc=5",
-            "title": "Cambodia seizes three North Korean cargo vessels",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "The Korea Times",
-            "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQM0N0TmtrT3czQ0hCZFh5MTZ6LWRoQUIzU3ZWcE9HdHl1eTZRZTFuSDE5VTFYWnM0OWNRWldvNktlT0lUSlZnRGc3M0x4c2pZMDdKelVoaGY0a3pJMEVMTWhCcVJHVm9BMmlPY05hMXJncUwyelREc1M4VnRfMnRocUpNSVVDdjRDT2l3LWU0enE1Rlk3WGhlNFQ2b1g5eHljakc0VWtLcGZUTDFCYUc5RjNNcmxOUC0zOUdYbmVPNzJWRE00YUY2UEgyblhsSkVNMklfcXd5QXJkN0drZ0NsTEc2MTFzRWpJRkpaTjR6QdIB7wFBVV95cUxQM0N0TmtrT3czQ0hCZFh5MTZ6LWRoQUIzU3ZWcE9HdHl1eTZRZTFuSDE5VTFYWnM0OWNRWldvNktlT0lUSlZnRGc3M0x4c2pZMDdKelVoaGY0a3pJMEVMTWhCcVJHVm9BMmlPY05hMXJncUwyelREc1M4VnRfMnRocUpNSVVDdjRDT2l3LWU0enE1Rlk3WGhlNFQ2b1g5eHljakc0VWtLcGZUTDFCYUc5RjNNcmxOUC0zOUdYbmVPNzJWRE00YUY2UEgyblhsSkVNMklfcXd5QXJkN0drZ0NsTEc2MTFzRWpJRkpaTjR6QQ?oc=5",
-            "title": "Cambodia seized 3 vessels carrying N. Korean cargo in violation of UN sanctions: US document",
+            "source": "markets.businessinsider.com",
+            "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQTDdnMk5LcnZFTk5Ob3Jzd1NaNlczT3IzMFJMdGVsZEFYcm5HVjdjR0xteGV4RDZNQm5sd01obTRMSUpLaEN4Y0UyUnJWQU1LVDFnQXB6Szk0OGFJMkJYay1BdXBFcHdYdUhaQXlWc2JfdGxOV0djMnJJMFNhQ2o2MGJ6QnBfQ2hidFdjZkZTVHF1YmZMQTloT2dlcXlqZ3B6UlBaRHZKYW9xdVl2YWN5THZEMVNTRG1GOVdteXJzMkhlTVRmd1lzRG5mX01fRV9UYVQ4YXQxdkJ2bjctM3kyNEh5R1NiaURKTXNHLV9XQQ?oc=5",
+            "title": "ARIDGE Makes Southeast Asian First Flight in Bali, Signs Strategic Partnership with Garuda Indonesia",
             "origin": "news",
             "summary": ""
           }
@@ -544,43 +474,45 @@
         "official": false
       },
       {
-        "key": "d337d6e1c7",
-        "title": "Nepal declares 3,900 missing since August flood dead",
+        "key": "185fee6d7a",
+        "title": "CAMBODIA COLLECTS OVER $6B IN TAX AND CUSTOMS REVENUE IN FIRST 11 MONTHS OF 2026, SAYS SAMDECH TECHO HUN SEN",
         "lang": "en",
-        "outlets": 3,
-        "growth": -1,
+        "outlets": 2,
+        "growth": 0,
         "tips": 0,
         "topics": [
-          "people"
+          "invest"
         ],
-        "countries": [],
+        "countries": [
+          "cambodia"
+        ],
         "sensitive": false,
-        "heat": 6.15,
-        "latest": "2026-12-03T17:13:49+00:00",
+        "heat": 6.63,
+        "latest": "2026-12-04T11:11:08+00:00",
         "refs": [
           {
+            "source": "BTV",
+            "link": "https://t.me/BTVNEWSGlobal/9802",
+            "title": "CAMBODIA COLLECTS OVER $6B IN TAX AND CUSTOMS REVENUE IN FIRST 11 MONTHS OF 2026, SAYS SAMDECH TECHO HUN SEN",
+            "origin": "telegram",
+            "summary": "December 4, 2026 — Senate President Samdech Techo Hun Sen on Friday said Cambodia collected approximately $6.311 billion in combined tax and customs revenues during the first 11 months of 2026, noting strong fiscal resilience despite overlapping global and regional crises. In a special message, Samd"
+          },
+          {
             "source": "Khmer Times",
-            "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQSzJZMS1DTllnLUxwTzcwd2d3YU9jMGg3a0llZEVUcEJUT1A2czRwcUh2aWVrTmxLOU01ckJWNTJ0ZGdwTUZ2T3BZdDY4d21qM2EzU1NyUG5XVml4X1dvTWZ2d0xkcDhTUkhxc0FDbUZVTDAyaTNtVW1wUkVSUktOZVpnSWpfYUpaYzlyR3VWRFpPT1F2d0E?oc=5",
-            "title": "Nepal declares 3,900 missing since August flood dead",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "Inquirer – Global Nation",
-            "link": "https://globalnation.inquirer.net/351211/3915-missing-people-after-august-flood-in-nepal-now-declared-dead",
-            "title": "3,915 missing people after August flood in Nepal now declared dead",
-            "origin": "news",
-            "summary": "KATHMANDU, Nepal – Nepal has declared dead 3,915 missing people after a catastrophic glacial flood in August, the national disaster authority said Thursday, one of the worst natural disasters to hit the Himalayan nation. The dead include hundreds of foreigners, many of whom were on holiday when the "
-          },
-          {
-            "source": "Kiripost",
-            "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNMDkyZkdDUGlHNEZEOXBqX0k1cTUxWU4zcHUxT19FalhMWkREeFY4NFhCRFllZldzYXBqNmxlWllDemJCZ2JlRHg5cjcxeTZibEdIdWVQM2R1WEZRaV91ZHJhamRwalRmVnB5ZHBXdEtpaTVaWGU2UmVxSFE0NzliR2hyQnprWnIxbml0NFEyeDlZWFhQZUZCZ0VTTm5pcTFiZDNITFNXamRhODBBX3E2ZWF0X2wtSzM0YkN2VmY5TGdyeEVHa1Jz?oc=5",
-            "title": "Nepal Declares Thousands Missing in August Floods Dead, Clearing Way for Closure, Death Certificates",
+            "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPVjB6WXBnLTh1Qmg4MnE1NzRFQl9Wb0hSMHh5dVR4c0JlVzJCQVczcW9yUHpiaVNWWHJOdW1IdnB0OWowdDlVN3plOUE1UnlHa25ETmEyTk1ZeXM3SmtTWUZMMm92eE9MLW9WVWp5elVQRUw4ZjhxZFd5RWpiOU96d1VQSHljLUdOdnpJ?oc=5",
+            "title": "GDT collects $3.67B tax revenue in 11 months",
             "origin": "news",
             "summary": ""
           }
         ],
-        "media": [],
+        "media": [
+          {
+            "type": "photo",
+            "link": "https://t.me/BTVNEWSGlobal/9802",
+            "source": "BTV",
+            "published": "2026-12-04T11:11:08+00:00"
+          }
+        ],
         "official": false
       },
       {
@@ -588,14 +520,14 @@
         "title": "Nepal makes first DNA matches of August flood victims",
         "lang": "en",
         "outlets": 2,
-        "growth": -1,
+        "growth": 0,
         "tips": 0,
         "topics": [
           "people"
         ],
         "countries": [],
         "sensitive": false,
-        "heat": 5.29,
+        "heat": 5.28,
         "latest": "2026-12-04T06:52:38+00:00",
         "refs": [
           {
@@ -615,15 +547,44 @@
         ],
         "media": [],
         "official": false
+      },
+      {
+        "key": "a49b27ce72",
+        "title": "3,915 missing people after August flood in Nepal now declared dead",
+        "lang": "en",
+        "outlets": 2,
+        "growth": 0,
+        "tips": 0,
+        "topics": [
+          "people"
+        ],
+        "countries": [],
+        "sensitive": false,
+        "heat": 4.0,
+        "latest": "2026-12-03T15:19:23+00:00",
+        "refs": [
+          {
+            "source": "Inquirer – Global Nation",
+            "link": "https://globalnation.inquirer.net/351211/3915-missing-people-after-august-flood-in-nepal-now-declared-dead",
+            "title": "3,915 missing people after August flood in Nepal now declared dead",
+            "origin": "news",
+            "summary": "KATHMANDU, Nepal – Nepal has declared dead 3,915 missing people after a catastrophic glacial flood in August, the national disaster authority said Thursday, one of the worst natural disasters to hit the Himalayan nation. The dead include hundreds of foreigners, many of whom were on holiday when the "
+          },
+          {
+            "source": "Kiripost",
+            "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNMDkyZkdDUGlHNEZEOXBqX0k1cTUxWU4zcHUxT19FalhMWkREeFY4NFhCRFllZldzYXBqNmxlWllDemJCZ2JlRHg5cjcxeTZibEdIdWVQM2R1WEZRaV91ZHJhamRwalRmVnB5ZHBXdEtpaTVaWGU2UmVxSFE0NzliR2hyQnprWnIxbml0NFEyeDlZWFhQZUZCZ0VTTm5pcTFiZDNITFNXamRhODBBX3E2ZWF0X2wtSzM0YkN2VmY5TGdyeEVHa1Jz?oc=5",
+            "title": "Nepal Declares Thousands Missing in August Floods Dead, Clearing Way for Closure, Death Certificates",
+            "origin": "news",
+            "summary": ""
+          }
+        ],
+        "media": [],
+        "official": false
       }
     ]
   },
   "tips": [],
   "all": [
-    {
-      "key": "89493e8c46",
-      "outlets": 6
-    },
     {
       "key": "87bafe60e1",
       "outlets": 6
@@ -633,15 +594,7 @@
       "outlets": 4
     },
     {
-      "key": "00ed4818fc",
-      "outlets": 5
-    },
-    {
       "key": "5a2c18699b",
-      "outlets": 3
-    },
-    {
-      "key": "799a50154d",
       "outlets": 3
     },
     {
@@ -654,6 +607,14 @@
     },
     {
       "key": "0b4d84c05d",
+      "outlets": 3
+    },
+    {
+      "key": "799a50154d",
+      "outlets": 2
+    },
+    {
+      "key": "00ed4818fc",
       "outlets": 3
     },
     {
@@ -673,15 +634,7 @@
       "outlets": 3
     },
     {
-      "key": "75040ec8e1",
-      "outlets": 3
-    },
-    {
       "key": "f3ca4e3197",
-      "outlets": 3
-    },
-    {
-      "key": "f6f5e4c89a",
       "outlets": 3
     },
     {
@@ -697,12 +650,8 @@
       "outlets": 2
     },
     {
-      "key": "d337d6e1c7",
+      "key": "89493e8c46",
       "outlets": 3
-    },
-    {
-      "key": "50848b1c4f",
-      "outlets": 2
     },
     {
       "key": "26384194fc",
@@ -729,6 +678,10 @@
       "outlets": 2
     },
     {
+      "key": "92cdf9b2c5",
+      "outlets": 2
+    },
+    {
       "key": "62d3aaa341",
       "outlets": 2
     },
@@ -742,14 +695,6 @@
     },
     {
       "key": "c25ff6a250",
-      "outlets": 2
-    },
-    {
-      "key": "857fa58702",
-      "outlets": 2
-    },
-    {
-      "key": "8963eae2c4",
       "outlets": 2
     },
     {
@@ -777,10 +722,6 @@
       "outlets": 2
     },
     {
-      "key": "6ec1cd1008",
-      "outlets": 2
-    },
-    {
       "key": "45118c399a",
       "outlets": 2
     },
@@ -789,7 +730,7 @@
       "outlets": 2
     },
     {
-      "key": "9fc89b3dfe",
+      "key": "a49b27ce72",
       "outlets": 2
     },
     {
