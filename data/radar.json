@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T06:34:10+00:00",
+  "updated": "2026-12-04T06:38:28+00:00",
   "lists": {
     "km": [
       {
@@ -136,8 +136,8 @@
         "key": "6edb4801a3",
         "title": "សម្តេចតេជោ ហ៊ុន សែន កោតសរសើររាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និងហរិញ្ញវត្ថុ និងអង្គភាពប្រមូលពន្ធដែលផ្តល់នូវស្ថិរភាពមួយរឹងមាំ ក្នុងសភាពការណ៍ចល័ត",
         "lang": "km",
-        "outlets": 5,
-        "growth": 0,
+        "outlets": 4,
+        "growth": -1,
         "tips": 0,
         "topics": [
           "economy",
@@ -145,7 +145,7 @@
         ],
         "countries": [],
         "sensitive": false,
-        "heat": 11.93,
+        "heat": 9.92,
         "latest": "2026-12-04T05:40:35+00:00",
         "refs": [
           {
@@ -159,13 +159,6 @@
             "source": "CNC",
             "link": "https://t.me/cnc_hotnews/130293",
             "title": "🔴 ផ្សាយបន្ត សារសម្ដេចតេជោ ៖ សម្តេចតេជោ ហ៊ុន សែន ថ្លែង កោតសរសើរ ចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និង ហិរញ្ញវត្ថុ និងអង្គភាពប្រមូលពន្ធ ទាំងពន្ធគយ និង ពន្ធដារ ដែលបានខិតខំប្រឹងប្រែង ដើម្បីធានាស្ថិរភាព ",
-            "origin": "telegram",
-            "summary": "ថ្ងៃសុក្រ ១០រោច ខែកត្តិក ឆ្នាំមមី អដ្ឋស័ក ពុទ្ធសករាជ ២៥៧០ ត្រូវនឹងថ្ងៃទី៤ ខែធ្នូ ឆ្នាំ២០២៦"
-          },
-          {
-            "source": "TVK",
-            "link": "https://t.me/TVKCambodia/142889",
-            "title": "សារសម្ដេចតេជោ ៖ សម្តេចតេជោ ហ៊ុន សែន ថ្លែង កោតសរសើរ ចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និង ហិរញ្ញវត្ថុ និងអង្គភាពប្រមូលពន្ធ ទាំងពន្ធគយ និង ពន្ធដារ ដែលបានខិតខំប្រឹងប្រែង ដើម្បីធានាស្ថិរភាព និងភាពធន់នៃស",
             "origin": "telegram",
             "summary": "ថ្ងៃសុក្រ ១០រោច ខែកត្តិក ឆ្នាំមមី អដ្ឋស័ក ពុទ្ធសករាជ ២៥៧០ ត្រូវនឹងថ្ងៃទី៤ ខែធ្នូ ឆ្នាំ២០២៦"
           },
@@ -207,12 +200,6 @@
           },
           {
             "type": "video",
-            "link": "https://t.me/TVKCambodia/142889",
-            "source": "TVK",
-            "published": "2026-12-04T04:12:33+00:00"
-          },
-          {
-            "type": "video",
             "link": "https://www.youtube.com/watch?v=KOA9jMsxOO0",
             "source": "BTV",
             "published": "2026-12-04T03:55:32+00:00"
@@ -222,53 +209,51 @@
             "link": "https://t.me/kampucheathmeytv/22098",
             "source": "Kampuchea Thmey",
             "published": "2026-12-04T03:52:36+00:00"
+          },
+          {
+            "type": "video",
+            "link": "https://t.me/cnc_hotnews/130290",
+            "source": "CNC",
+            "published": "2026-12-04T03:52:14+00:00"
           }
         ],
-        "official": true
+        "official": false
       },
       {
-        "key": "bd94d2151b",
-        "title": "សម្តេចតេជោជួយ៣០០លានដុល្លារទិញអាវុធ ពេលថៃបង្កសង្គ្រាមជាមួយកម្ពុជា",
+        "key": "b98c136622",
+        "title": "សម្ដេចតេជោ ហ៊ុន សែន ជូនសារទៅកាន់អ្នកវាយតម្លៃកម្ពុជាថា “អ្នកដែលចាញ់យើង គឺជាអ្នកដែលតែងតែវាយតម្លៃយើងខុស”",
         "lang": "km",
-        "outlets": 3,
+        "outlets": 2,
         "growth": 0,
         "tips": 0,
         "topics": [
           "economy"
         ],
         "countries": [
-          "cambodia",
-          "thailand"
+          "cambodia"
         ],
-        "sensitive": true,
-        "heat": 8.98,
-        "latest": "2026-12-04T06:17:23+00:00",
+        "sensitive": false,
+        "heat": 6.97,
+        "latest": "2026-12-04T06:18:04+00:00",
         "refs": [
           {
-            "source": "DAP News",
-            "link": "https://dap-news.com/national/2026/12/04/651540/",
-            "title": "សម្តេចតេជោជួយ៣០០លានដុល្លារទិញអាវុធ ពេលថៃបង្កសង្គ្រាមជាមួយកម្ពុជា",
-            "origin": "news",
-            "summary": "ភ្នំពេញ ៖ សម្ដេចតេជោ ហ៊ុន សែន ប្រធានព្រឹទ្ធសភានៃកម្ពុជាមានប្រសាសន៍ថា សម្តេចបានចូលរួមចំណែកថវិកាប្រមាណជា៣០០លានដុល្លារ ដើម្បីទិញអាវុធក្នុងអំឡុងពេលថៃធ្វើសង្គ្រាមឈ្លានពានកម្ពុជាកាលពីអំឡុងឆ្នាំ២០២៥ ។ ក្នុងសម័យប្រជុំលើកទី៦ ព្រឹទ្ធសភានីតិកាលទី៥ នៅថ្ងៃទី៤ ខែធ្នូ ឆ្នាំ២០២៦ សម្ដេចតេជោ មានប្រសាសន៍ថា អំឡុងផ្ទុះស"
+            "source": "CNC",
+            "link": "https://t.me/cnc_hotnews/130305",
+            "title": "សម្ដេចតេជោ ហ៊ុន សែន ជូនសារទៅកាន់អ្នកវាយតម្លៃកម្ពុជាថា “អ្នកដែលចាញ់យើង គឺជាអ្នកដែលតែងតែវាយតម្លៃយើងខុស”",
+            "origin": "telegram",
+            "summary": ""
           },
           {
             "source": "BTV",
-            "link": "https://t.me/btvnewscambodia/353780",
-            "title": "សម្ដេចតេជោ ហ៊ុន សែន៖ ពេលបរទេសឈ្លានពានរដ្ឋាភិបាលបានដកថវិកាភ្លាមៗ ១ពាន់លានដុល្លារ ដើម្បីដោះស្រាយបញ្ហា និងទិញអាវុធ ខណៈសម្ដេចផ្ទាល់ជួយជាង ៣០០លានដុល្លារ",
+            "link": "https://t.me/btvnewscambodia/353781",
+            "title": "សម្ដេចតេជោ ហ៊ុន សែន៖ «កម្ពុជាទទួលជោគជ័យដោយសារតែគេវាយតម្លៃខុស អ្នកដែលចាញ់យើងតែងតែវាយតម្លៃយើងខុស»",
             "origin": "telegram",
             "summary": "Website | Facebook | Telegram | TikTok"
           },
           {
-            "source": "Kampuchea Thmey",
-            "link": "https://t.me/kampucheathmeytv/22099",
-            "title": "សម្តេចតេជោ៖ កម្ពុជាអាចដកថវិកា១ពាន់លានដុល្លារភ្លាមៗដើម្បីចំណាយទិញអាវុធ និងដោះស្រាយបញ្ហាផ្សេងៗ ដើម្បីបម្រើឱ្យសេចក្តីត្រូវការ ទប់ទល់នឹងការឈ្លានពាន ដោយមិនចាំបាច់ទៅខ្ចីធនាគារ",
-            "origin": "telegram",
-            "summary": "😀 Telegram ​| 🎥 TikTok | 🎞 YouTube"
-          },
-          {
             "source": "BTV",
-            "link": "https://t.me/btvnewscambodia/353774",
-            "title": "[WATCH] សម្ដេចតេជោ ហ៊ុន សែន៖ ថវិកាប្រមាណ ១ពាន់លានដុល្លារត្រូវបានដកភ្លាមៗ ដើម្បីទិញអាវុធ និងដោះស្រាយបញ្ហាផ្សេងៗ បម្រើឲ្យសេចក្ដីត្រូវការទប់ទល់នឹងសត្រូវឈ្លានពាន ដោយមិនចាំបាច់ខ្ចីពីធនាគារ ហើយក៏មិនបានធ្វើឱ",
+            "link": "https://t.me/btvnewscambodia/353776",
+            "title": "[WATCH] សម្ដេចតេជោ ហ៊ុន សែន៖ «អ្នកចាញ់យើងតែងវាយតម្លៃយើងខុស», ខ្លះថាបិទទល់ដែននឹងបង្អត់កម្ពុជា តែផ្ទុយទៅវិញវាបានប្រែក្លាយជាកាលានុវត្តភាពឲ្យកម្ពុជាផលិតផលិតផល ដើម្បីបំពេញសេចក្ដីត្រូវការក្នុងស្រុក",
             "origin": "telegram",
             "summary": "Website | Facebook | Telegram | TikTok"
           }
@@ -276,21 +261,21 @@
         "media": [
           {
             "type": "photo",
-            "link": "https://t.me/btvnewscambodia/353780",
+            "link": "https://t.me/cnc_hotnews/130305",
+            "source": "CNC",
+            "published": "2026-12-04T06:18:04+00:00"
+          },
+          {
+            "type": "photo",
+            "link": "https://t.me/btvnewscambodia/353781",
             "source": "BTV",
-            "published": "2026-12-04T05:40:40+00:00"
+            "published": "2026-12-04T05:41:38+00:00"
           },
           {
             "type": "video",
-            "link": "https://t.me/btvnewscambodia/353774",
+            "link": "https://t.me/btvnewscambodia/353776",
             "source": "BTV",
-            "published": "2026-12-04T04:49:34+00:00"
-          },
-          {
-            "type": "video",
-            "link": "https://t.me/kampucheathmeytv/22099",
-            "source": "Kampuchea Thmey",
-            "published": "2026-12-04T04:08:54+00:00"
+            "published": "2026-12-04T05:06:24+00:00"
           }
         ],
         "official": false
@@ -300,7 +285,7 @@
         "title": "រដ្ឋមន្រ្តី ហេង សួរ ជួបពិភាក្សាការងារជាមួយប្រតិភូមកពីសាកលវិទ្យាល័យ Jungwon និងស្រុក Goesan សាធារណរដ្ឋកូរ៉េ ដើម្បីពង្រឹងកិច្ចសហប្រតិបត្តិការលើពលករតាមរដូវកាល និងវិស័យ TVET",
         "lang": "km",
         "outlets": 2,
-        "growth": -1,
+        "growth": 0,
         "tips": 0,
         "topics": [
           "useful"
@@ -309,7 +294,7 @@
           "cambodia"
         ],
         "sensitive": false,
-        "heat": 6.89,
+        "heat": 6.88,
         "latest": "2026-12-04T05:13:48+00:00",
         "refs": [
           {
@@ -391,7 +376,7 @@
         "title": "MAS Raises Cyber Alert After Breaches at Azalea and UOB Kay Hian",
         "lang": "en",
         "outlets": 7,
-        "growth": 4,
+        "growth": 0,
         "tips": 0,
         "topics": [
           "invest"
@@ -400,7 +385,7 @@
           "singapore"
         ],
         "sensitive": false,
-        "heat": 21.73,
+        "heat": 15.73,
         "latest": "2026-12-04T03:21:45+00:00",
         "refs": [
           {
@@ -485,6 +470,62 @@
         "official": false
       },
       {
+        "key": "89493e8c46",
+        "title": "Delta Air Lines Announces Daily Nonstop Flights From Seattle to Singapore",
+        "lang": "en",
+        "outlets": 5,
+        "growth": 2,
+        "tips": 0,
+        "topics": [
+          "travel"
+        ],
+        "countries": [
+          "singapore"
+        ],
+        "sensitive": false,
+        "heat": 14.16,
+        "latest": "2026-12-03T20:36:34+00:00",
+        "refs": [
+          {
+            "source": "Rus Tourism News",
+            "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNN1BmNGpSWXpBZGY2UGltRXJiYVFpU096V2Q2VzdsbEozTUw5b1hDRDBsU2RKbmJJTzFlR1dUTDVHN2trV2NVVHRPRjZSb3hGdXJiYUV2VV92dXN3bE5kNFdOUy03NnZmWkRLdmotYk1GTUpOTjhobkRzbXZmLUZzZFp2eGNER0dvZmJQbWJKMVpad3F0RWJXSWRHclZKRFp2UDlGM2FwUE5ycFlOaGotQ2prbDNJSWM?oc=5",
+            "title": "Delta Air Lines Announces Daily Nonstop Flights From Seattle to Singapore",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "Peradaban.id",
+            "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1qSlVsQlUxR0VNaVl5ZThjTmNKcW1qbkVHTm9nQWNzZ3BSV0dmQ1J1OENqTEhUb3JvMHdUT0RNSEVsR1V4Q05yaW1fVC14ZklETFBzRUtLRVJLeFFlMnRGV2YwSnhIazhjbzd3WS1HV19fcXJsSlNYdGxZbGVJbGs?oc=5",
+            "title": "Delta Adds Daily Seattle Singapore Flights in 2027",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "SuaraGarut.ID",
+            "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOeXdFd2tCWWk4TmFlbzZza1dKYVFsWGtlSU14VlltS2JsNy0wNmN4NGx2UGF2Slg4U3ZMYlhRQTFuRVVnR0ZfcGJnVlB5WHY5T0ZLR0lMX2pYbXNINXR4Rko0VXZSdkd5RHR2YkZyU25DV21GQW5JWUJpdXVBWHlfNVVoRnRDUQ?oc=5",
+            "title": "Delta Launches Daily Singapore Seattle Flights in 2027",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "Limapagi",
+            "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5JMWQ5RzZ1UDM5bnc5MU1wa0Q1TndaaGVPVkI1R1dIeS1xY0ZZUUJ2cGRrWmhNaGl1OFZWNFJLUXo4RHdfVjBWeVBNTXU3ekp5WmFrUV9fVUQ3a0luNGM1ekNKTkF2TU0xRlE?oc=5",
+            "title": "Delta Launches Daily Singapore Seattle Flights in 2027",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "Demokratis.co.id",
+            "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5oeDlZWTlJX0s0Qm5yOTQxdTBmNElRNDNrcDllMjBfMUpRUm94RVdORVRRR0dqRnBlR3JsOXlLNWtCUjNCQ3NZeTlDcTBiT0dtaVlXdDFQT0l2ak1lZTBzc1NIUzVJRVVncDJUR1pWT3VaZw?oc=5",
+            "title": "Delta Adds Daily Seattle Singapore Flights in 2027",
+            "origin": "news",
+            "summary": ""
+          }
+        ],
+        "media": [],
+        "official": false
+      },
+      {
         "key": "7e34e84147",
         "title": "Cambodia urges families to pass on the meaning of Khmer wedding rites after UNESCO listing",
         "lang": "en",
@@ -499,7 +540,7 @@
           "cambodia"
         ],
         "sensitive": false,
-        "heat": 11.81,
+        "heat": 11.8,
         "latest": "2026-12-03T16:15:40+00:00",
         "refs": [
           {
@@ -539,6 +580,13 @@
           },
           {
             "source": "BTV",
+            "link": "https://t.me/BTVNEWSGlobal/9777",
+            "title": "FIRST LADY PICH CHANMONY DESCRIBES THE “TRADITIONAL KHMER WEDDING” AS A TREASURED CULTURAL HERITAGE",
+            "origin": "telegram",
+            "summary": "December 2, 2026 - Cambodian First Lady Dr. Pich Chanmony Hun Manet has described the traditional Khmer wedding as a treasured cultural heritage that embodies the nation's identity, ancestral beliefs, traditions and enduring family values, following its inscription on UNESCO’s Representative List of"
+          },
+          {
+            "source": "BTV",
             "link": "https://t.me/BTVNEWSGlobal/9776",
             "title": "UNESCO INSCRIBES “TRADITIONAL KHMER WEDDING” ON INTANGIBLE CULTURAL HERITAGE LIST",
             "origin": "telegram",
@@ -568,6 +616,12 @@
           },
           {
             "type": "photo",
+            "link": "https://t.me/BTVNEWSGlobal/9777",
+            "source": "BTV",
+            "published": "2026-12-02T14:52:44+00:00"
+          },
+          {
+            "type": "photo",
             "link": "https://t.me/BTVNEWSGlobal/9776",
             "source": "BTV",
             "published": "2026-12-02T14:52:10+00:00"
@@ -576,49 +630,47 @@
         "official": false
       },
       {
-        "key": "c25fd97b9b",
-        "title": "ASEAN delegation visits West Bengal to explore trade, investment opportunities",
+        "key": "0ff399d900",
+        "title": "Indonesia central bank remains in the market to stabilise rupiah after new record low, Money News",
         "lang": "en",
         "outlets": 4,
         "growth": 0,
         "tips": 0,
         "topics": [
-          "economy",
-          "invest",
-          "travel"
+          "economy"
         ],
         "countries": [
-          "asean"
+          "indonesia"
         ],
         "sensitive": false,
-        "heat": 11.73,
-        "latest": "2026-12-03T15:19:19+00:00",
+        "heat": 9.73,
+        "latest": "2026-12-04T03:26:08+00:00",
         "refs": [
           {
-            "source": "ET Government",
-            "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQZFdrQXU0S055UnRTU2dVSjZKOE5yd1dTNTkweHNTRHJkZUxXb2d4Q1JTdWhQczROWUpKLXp6b0ZGY3Q4TlduOWo5QWNWdUFhMUQ0cHhBZ2FzX3NGTmhuY0tFQWxFNXNObkVfbl95X0FnZFhoTF9Mc3hjTHBLbXVJSE55aXdDTWFiOEhVQzVIamJWZzJDRmNuaTVGeFVsRU43SmtsWUYyNmI3MFZONFk3TzJ6ZmE1ZUVXV0w0ZGJZVkkwcDBYSEVmVDVpb2p6ZE85cU9aUHhXTlpPVUIxZWdJUVN30gHnAUFVX3lxTFBBdmRKX1BFSlNZTHlRQ3QzNXV5U044Q1AtZERLVmZGVUlLb1dGTEZiZjc4THRoTkU2azZ1MmFmT2pELWFQRFUxWEoweWFCakVtbEVTRXZrSXpKRWFXQzJmNEJ3T0NoVnNiZDQwOFBMeUhPeU11VnFXV0NOQTNnQzVZZlNoME9OU3dyU1NvTlB5QjUwOUJjWDNBN2RsdGx5VnBDc3d4dEZYSjdmVlZEMFBlYU80RTNidWFaNFN0ck53anlfSmZPd215ektPZ0ZjVjk5dmdrTmxpTEM4b3RtOVlmQ3pWX0ZkSQ?oc=5",
-            "title": "ASEAN delegation visits West Bengal to explore trade, investment opportunities",
+            "source": "AsiaOne.com",
+            "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNRHhjN1pyYVNNNDBUUnNKc1NjWnU0VVRGX21pQ1NnMEpVLWNjVzhXRFZ4YlczWHZiSUFMY1pyb2JGdFVNN2ladTlaa25JLW5MWW1td0ZYUV9DZ0s1X19SSVJPQ2lIcm9XUUZreEs5eXpCMm82emUyeFFGd01LYW5yb1BLbUp4cUhJWDdma3lFUGN2MGpOZ0FGRzduQkpSeURzY2RURm1EcmE?oc=5",
+            "title": "Indonesia central bank remains in the market to stabilise rupiah after new record low, Money News",
             "origin": "news",
             "summary": ""
           },
           {
-            "source": "Rediff MoneyWiz",
-            "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOLWdqS0s0RWh2Zk9GZ2NXSTFTX1VLUGhuN0t0eXljTkdBZmFpNlY5NUVFZUFOSno3M0VQYnBraDkxRHJZcE1ZYW9ZSV9obE1hTE9zQlRSaGpraldlbG5hN2J1VS1oS2YyOFlVdzlnOGQzbkZuVG9VQm5BajVTVkVCRWpFbzBpX21RdjZCM2dIeHdaeXJ2ZE00cmdCWXlzU0NNVGktcnU4SVPSAa4BQVVfeXFMUERrRVNSNTEweGZXT3pXQ0JkTk1LTVZBYVd1RTR5aFc5TjVNQnc0akR5TWdrZDEtRzVEYmxvc2VWQ0ZwR2EtdUJFS1ltY3cyYVdHWkp0RnRCbnRSUVl5WURxVUtOcHgxLWpnUG1oOGk1V2ptdDlnVHVZTWhtVmZlNkxGOWFVdVNad0hVLXgxZWVkaE96Snl5cFdkSUdPUHhFMTI0RjdHcVprVEZFdDJB?oc=5",
-            "title": "ASEAN Envoys Visit West Bengal to Boost Trade & Tourism",
+            "source": "Reuters",
+            "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNaHhFWkxKbHZQeHRtZVozZ01RLVB6dy00M0lqN2VIbDRleXltLWJEM0FNN1pyVXdMSnYzbE5vT2FJX2xlaW51VTNEQ3NBSzF4a2Ryd3FEVlQ2UzhKZDVCeUpzWXdRcXdxZnliOUc4SnhBV1RjQ0VBYUU4ekpkQUsySFdmVnd5aF9wZEVqYXZCRVZoa0pCWlZnSVlRMVkyREx5SV9hV185RGFTRG52ckpha2s2d2VnRHg4T205Y1ExVTNIdXRPVGZ5blBJV19mdw?oc=5",
+            "title": "Indonesia central bank remains in the market to stabilise rupiah after new record low",
             "origin": "news",
             "summary": ""
           },
           {
-            "source": "ThePrint",
-            "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNRnNsd1RjbVFiMVNqQUpKZGNjUVlZVVlMZW5HZ0owa1N1ZnJCNVNzMGxJMUJpNXdRNFdtRmNmVHl4VkpoNjJSN1JESHZaOU5ISzBKc3NTLWFfZGl3MTBJb1IxLXpNTlI2WmV6OUFBYi13T0FoU2ZaRm9fUGlZNDFJbG8tYW1MY3NmX0xKYnp4NWlPZWE1bFJUZ3VpcndmS08xWlBhckt0QjVVbFRCbGlSRXVGUXFIZmZhbnBONjNTWdIBxAFBVV95cUxNNnlrbXJxTWtmMmh1RmcwckN6VnNHRFExYUZfTlVpdnJRanpyUkx1YTZvMlc4aTFtMkJBbjByOURLM09JYUQ1d294WjBQbDR2QzBmWkJKaUp4d3hXdVdoOXc5bDdWV012UHNoWWxBZlhWWUpiRmZ6aTFaNjFsUkdBSXBNSHJTZWtpSUJBQWlpeGROZjVCXzR2T05Pd0VrRllhWFlpdTFyVjJOOEJvZVJIUmZqdG95MkdSazludVRjSzdPTEhJ?oc=5",
-            "title": "ASEAN envoy delegation visits WB to explore new avenues for boosting trade, tourism ties",
+            "source": "The Lufkin Daily News",
+            "link": "https://news.google.com/rss/articles/CBMikwJBVV95cUxNTVFfeGJ0QVVYR3FXOGhaU2FZdUhuVjBuYkpLc2JmNm05YmVnRDh3azAzbjd3bV9sYllLYWszZS1wLUNpc3dLcXphYVJ4bE1NOENBMlk2OUFVQzM2a1JzdFAtaVM4UW1ZQkhuU2FFSnVMQWRNRmFKYVRPbFM4bXB4akZGcnBmNUQweWpPOXBkVGNxd21VWml2SjZBdmRhdlo4dy1abldnaDZSTDVoamZmdE9EZFdpcjcyWmVTck1sd1FhVWV2dEdFVmVhZTNWR1pkQjhCdVd6U0xWalN6Z1J0ZXZ1N3VaUTNucHFVWFFRWld0RnVfdVd4U2c0NTBTdWY3RTJaUHhQNEdHaEJ0Uk04bWV0TQ?oc=5",
+            "title": "Indonesia central bank remains in the market to stabilise rupiah after new record low",
             "origin": "news",
             "summary": ""
           },
           {
-            "source": "News On AIR",
-            "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOckthTjd6SnpjaVZTZUNmZDhmTFNiZWhJU2FLQnRLdm9ubW1wZy1NbXlDS3NuaklKeUFYaFRaZE1UbEZUY0JWRDJkZ0RXZVR6bDBGMGhuMlgwRnc3TVhjdVQ0VWIzTU5mRHpEWG5WOXB3Rk5aa3I2WDFSVjl4NWRWYkg3bHp2dUdGSENiT19KUXRBZzQ4MHdVNTVvdmF6NG14MjdLbW5sbVFWOVFHbU1BWVA3STI1NVk?oc=5",
-            "title": "ASEAN delegation visits West Bengal to explore cooperation in trade, tourism and investment",
+            "source": "TradingView",
+            "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPMW9XVTY4TnJXWEdLTmYwYUdQb2I1TzBPZHhCY1NWMUNJRXp1c2tEa1pFM2pidDY5TVJHQV9oY3d6RWViVmVyYmNQQ1QwVGptdUU5eGJHMTRtOEpvYTNYNVFfdkFlWHdnOU14VjhWS2g2SGE4aG9aWmR3WHVlOFBNQlFXVDRPRWZtelZuWFp0RUZzLThyVFlyWER4ZW1Kc1d1eEFhcUpjcVVZNUVvRGdnbURZdGNSd2k0a2pia0FlQzdna0xIYlI5ZE9sWG5Say1rTVFNNWxkejdwWTd3bXpNUzlUN002dURwUk53?oc=5",
+            "title": "Indonesia central bank remains in the market to stabilise rupiah after new record low",
             "origin": "news",
             "summary": ""
           }
@@ -640,7 +692,7 @@
           "cambodia"
         ],
         "sensitive": true,
-        "heat": 9.59,
+        "heat": 9.58,
         "latest": "2026-12-03T13:38:51+00:00",
         "refs": [
           {
@@ -674,63 +726,21 @@
         ],
         "media": [],
         "official": false
-      },
-      {
-        "key": "89493e8c46",
-        "title": "Delta Air Lines Announces Daily Nonstop Flights From Seattle to Singapore",
-        "lang": "en",
-        "outlets": 3,
-        "growth": -1,
-        "tips": 0,
-        "topics": [
-          "travel"
-        ],
-        "countries": [
-          "singapore"
-        ],
-        "sensitive": false,
-        "heat": 7.17,
-        "latest": "2026-12-03T20:36:34+00:00",
-        "refs": [
-          {
-            "source": "Rus Tourism News",
-            "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNN1BmNGpSWXpBZGY2UGltRXJiYVFpU096V2Q2VzdsbEozTUw5b1hDRDBsU2RKbmJJTzFlR1dUTDVHN2trV2NVVHRPRjZSb3hGdXJiYUV2VV92dXN3bE5kNFdOUy03NnZmWkRLdmotYk1GTUpOTjhobkRzbXZmLUZzZFp2eGNER0dvZmJQbWJKMVpad3F0RWJXSWRHclZKRFp2UDlGM2FwUE5ycFlOaGotQ2prbDNJSWM?oc=5",
-            "title": "Delta Air Lines Announces Daily Nonstop Flights From Seattle to Singapore",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "Peradaban.id",
-            "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1qSlVsQlUxR0VNaVl5ZThjTmNKcW1qbkVHTm9nQWNzZ3BSV0dmQ1J1OENqTEhUb3JvMHdUT0RNSEVsR1V4Q05yaW1fVC14ZklETFBzRUtLRVJLeFFlMnRGV2YwSnhIazhjbzd3WS1HV19fcXJsSlNYdGxZbGVJbGs?oc=5",
-            "title": "Delta Adds Daily Seattle Singapore Flights in 2027",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "Demokratis.co.id",
-            "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5oeDlZWTlJX0s0Qm5yOTQxdTBmNElRNDNrcDllMjBfMUpRUm94RVdORVRRR0dqRnBlR3JsOXlLNWtCUjNCQ3NZeTlDcTBiT0dtaVlXdDFQT0l2ak1lZTBzc1NIUzVJRVVncDJUR1pWT3VaZw?oc=5",
-            "title": "Delta Adds Daily Seattle Singapore Flights in 2027",
-            "origin": "news",
-            "summary": ""
-          }
-        ],
-        "media": [],
-        "official": false
       }
     ]
   },
   "tips": [],
   "all": [
     {
-      "key": "87bafe60e1",
-      "outlets": 7
-    },
-    {
       "key": "5378b86a64",
       "outlets": 7
     },
     {
-      "key": "6edb4801a3",
+      "key": "87bafe60e1",
+      "outlets": 7
+    },
+    {
+      "key": "89493e8c46",
       "outlets": 5
     },
     {
@@ -738,43 +748,35 @@
       "outlets": 5
     },
     {
-      "key": "c25fd97b9b",
+      "key": "6edb4801a3",
       "outlets": 4
-    },
-    {
-      "key": "dc950e6302",
-      "outlets": 5
     },
     {
       "key": "0ff399d900",
       "outlets": 4
     },
     {
+      "key": "c25fd97b9b",
+      "outlets": 3
+    },
+    {
       "key": "18bbd88684",
       "outlets": 4
     },
     {
-      "key": "bd94d2151b",
-      "outlets": 3
+      "key": "799a50154d",
+      "outlets": 2
     },
     {
-      "key": "4f5fde8fb3",
-      "outlets": 3
+      "key": "dc950e6302",
+      "outlets": 4
     },
     {
-      "key": "f6f5e4c89a",
-      "outlets": 3
+      "key": "245c76695c",
+      "outlets": 2
     },
     {
-      "key": "6a422f9b4f",
-      "outlets": 3
-    },
-    {
-      "key": "4afc7756bf",
-      "outlets": 3
-    },
-    {
-      "key": "89493e8c46",
+      "key": "6cdf45ded7",
       "outlets": 3
     },
     {
@@ -783,6 +785,14 @@
     },
     {
       "key": "b98c136622",
+      "outlets": 2
+    },
+    {
+      "key": "bd94d2151b",
+      "outlets": 2
+    },
+    {
+      "key": "e92558c579",
       "outlets": 2
     },
     {
@@ -804,6 +814,14 @@
     {
       "key": "58368f80bc",
       "outlets": 3
+    },
+    {
+      "key": "4afc7756bf",
+      "outlets": 3
+    },
+    {
+      "key": "4f5fde8fb3",
+      "outlets": 2
     },
     {
       "key": "13f06be711",
@@ -838,15 +856,19 @@
       "outlets": 2
     },
     {
+      "key": "f3f35a2177",
+      "outlets": 2
+    },
+    {
+      "key": "6a422f9b4f",
+      "outlets": 2
+    },
+    {
       "key": "d70dafec5e",
       "outlets": 2
     },
     {
-      "key": "9fc89b3dfe",
-      "outlets": 2
-    },
-    {
-      "key": "75040ec8e1",
+      "key": "51321d81be",
       "outlets": 2
     },
     {
@@ -854,11 +876,11 @@
       "outlets": 2
     },
     {
-      "key": "6ec1cd1008",
+      "key": "d628ec4f4c",
       "outlets": 2
     },
     {
-      "key": "d628ec4f4c",
+      "key": "35c789befb",
       "outlets": 2
     },
     {
@@ -866,7 +888,15 @@
       "outlets": 2
     },
     {
+      "key": "420ef2f17f",
+      "outlets": 2
+    },
+    {
       "key": "ad4a02d6d3",
+      "outlets": 2
+    },
+    {
+      "key": "17cde68dad",
       "outlets": 2
     },
     {
@@ -883,6 +913,10 @@
     },
     {
       "key": "7cfad94697",
+      "outlets": 2
+    },
+    {
+      "key": "7ff29b3512",
       "outlets": 2
     }
   ]

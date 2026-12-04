@@ -1,6 +1,49 @@
 {
-  "updated": "2026-12-04T06:34:10+00:00",
+  "updated": "2026-12-04T06:38:28+00:00",
   "stories": [
+    {
+      "key": "b98c136622",
+      "lang": "km",
+      "title": "សម្ដេចតេជោ ហ៊ុន សែន ជូនសារទៅកាន់អ្នកវាយតម្លៃកម្ពុជាថា “អ្នកដែលចាញ់យើង គឺជាអ្នកដែលតែងតែវាយតម្លៃយើងខុស”",
+      "outlets": 2,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "official": false,
+      "latest": "2026-12-04T06:18:04+00:00",
+      "first": "2026-12-04T06:18:04+00:00",
+      "refs": [
+        {
+          "source": "CNC",
+          "title": "សម្ដេចតេជោ ហ៊ុន សែន ជូនសារទៅកាន់អ្នកវាយតម្លៃកម្ពុជាថា “អ្នកដែលចាញ់យើង គឺជាអ្នកដែលតែងតែវាយតម្លៃយើងខុស”",
+          "link": "https://t.me/cnc_hotnews/130305"
+        },
+        {
+          "source": "BTV",
+          "title": "សម្ដេចតេជោ ហ៊ុន សែន៖ «កម្ពុជាទទួលជោគជ័យដោយសារតែគេវាយតម្លៃខុស អ្នកដែលចាញ់យើងតែងតែវាយតម្លៃយើងខុស»",
+          "link": "https://t.me/btvnewscambodia/353781",
+          "snip": "Website | Facebook | Telegram | TikTok"
+        }
+      ],
+      "media": [
+        {
+          "type": "photo",
+          "link": "https://t.me/cnc_hotnews/130305",
+          "source": "CNC",
+          "published": "2026-12-04T06:18:04+00:00"
+        }
+      ],
+      "global": false,
+      "title_km": "សម្តេចតេជោ ហ៊ុន សែន ផ្ញើសារទៅកាន់អ្នកវាយតម្លៃកម្ពុជា",
+      "title_en": "Samdech Techo Hun Sen Sends Message to Evaluators of Cambodia",
+      "brief_km": "សម្តេចតេជោ ហ៊ុន សែន បានផ្ញើសារទៅកាន់អ្នកវាយតម្លៃកម្ពុជា។ លោកបានលើកឡើងថា កម្ពុជាទទួលជោគជ័យដោយសារតែគេវាយតម្លៃខុស។ លោកបានបន្ថែមថា អ្នកដែលចាញ់កម្ពុជា គឺជាអ្នកដែលតែងតែវាយតម្លៃកម្ពុជាខុស។ មិនទាន់មានសេចក្តីរាយការណ៍អំពីផលប៉ះពាល់ដោយផ្ទាល់សម្រាប់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
+      "brief_en": "Samdech Techo Hun Sen sent a message to those who evaluate Cambodia. He stated that Cambodia achieves success because others misevaluate it. He added that those who lose to Cambodia are the ones who always misevaluate it. There is no direct link to people in Cambodia or Southeast Asia reported yet.",
+      "ai": "gemini-3.6-flash",
+      "checked": true
+    },
     {
       "key": "6edb4801a3",
       "lang": "km",
@@ -11,7 +54,7 @@
         "invest"
       ],
       "countries": [],
-      "official": true,
+      "official": false,
       "latest": "2026-12-04T05:40:35+00:00",
       "first": "2026-12-04T04:12:33+00:00",
       "refs": [
@@ -28,12 +71,6 @@
           "snip": "ថ្ងៃសុក្រ ១០រោច ខែកត្តិក ឆ្នាំមមី អដ្ឋស័ក ពុទ្ធសករាជ ២៥៧០ ត្រូវនឹងថ្ងៃទី៤ ខែធ្នូ ឆ្នាំ២០២៦"
         },
         {
-          "source": "TVK",
-          "title": "សារសម្ដេចតេជោ ៖ សម្តេចតេជោ ហ៊ុន សែន ថ្លែង កោតសរសើរ ចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និង ហិរញ្ញវត្ថុ និងអង្គភាពប្រមូលពន្ធ ទាំងពន្ធគយ និង ពន្ធដារ ដែលបានខិតខំប្រឹងប្រែង ដើម្បីធានាស្ថិរភាព និងភាពធន់នៃស",
-          "link": "https://t.me/TVKCambodia/142889",
-          "snip": "ថ្ងៃសុក្រ ១០រោច ខែកត្តិក ឆ្នាំមមី អដ្ឋស័ក ពុទ្ធសករាជ ២៥៧០ ត្រូវនឹងថ្ងៃទី៤ ខែធ្នូ ឆ្នាំ២០២៦"
-        },
-        {
           "source": "BTV",
           "title": "សារពិសេស៖ សម្តេចតេជោ ហ៊ុន សែន ថ្លែងកោតសរសើរ ចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និងហិរញ្ញវត្ថុ និង..",
           "link": "https://www.youtube.com/watch?v=KOA9jMsxOO0"
@@ -43,6 +80,12 @@
           "title": "សម្តេចតេជោ ហ៊ុន សែន ថ្លែងកោតសរសើរ ចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និងហិរញ្ញវត្ថុ និងអង្គភាពប្រមូលពន្ធ ទាំងពន្ធគយ និងពន្ធដារ ដែលបានខិតខំប្រឹងប្រែង ដើម្បីធានាស្ថិរភាព និងភាពធន់នៃសាច់ប្រាក់។",
           "link": "https://t.me/kampucheathmeytv/22098",
           "snip": "😀 Telegram ​| 🎥 TikTok | 🎞 YouTube"
+        },
+        {
+          "source": "TVK",
+          "title": "សារសម្ដេចតេជោ ៖ សម្តេចតេជោ ហ៊ុន សែន ថ្លែង កោតសរសើរ ចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និង ហិរញ្ញវត្ថុ និងអង្គភាពប្រមូលពន្ធ ទាំងពន្ធគយ និង ពន្ធដារ ដែលបានខិតខំប្រឹងប្រែង ដើម្បីធានាស្ថិរភាព និងភាពធន់នៃស",
+          "link": "https://t.me/TVKCambodia/142889",
+          "snip": "ថ្ងៃសុក្រ ១០រោច ខែកត្តិក ឆ្នាំមមី អដ្ឋស័ក ពុទ្ធសករាជ ២៥៧០ ត្រូវនឹងថ្ងៃទី៤ ខែធ្នូ ឆ្នាំ២០២៦"
         }
       ],
       "media": [
@@ -243,6 +286,65 @@
       "brief_en": "The Khmer Wedding has been inscribed on UNESCO's Intangible Cultural Heritage of Humanity list, prompting congratulations from Neak Oknha Ing Bunhou to the Royal Government of Cambodia and the Cambodian people. Simultaneously, Samdech Moha Borvor Thipadei Hun Manet, alongside ministries, institutions, and citizens, issued congratulatory messages for the 2nd anniversary (4 December 2024 - 4 December 2026) of the Khmer Krama being listed as Cambodia's 7th intangible heritage. Additionally, Cambodia has prepared documents regarding Songkran and Khmer food for submission to UNESCO for intangible cultural heritage listing. There is no direct link reported yet regarding what this means for people in Cambodia or Southeast Asia.",
       "ai": "gemini-3.6-flash",
       "checked": true
+    },
+    {
+      "key": "0ff399d900",
+      "lang": "en",
+      "title": "Indonesia central bank remains in the market to stabilise rupiah after new record low, Money News",
+      "outlets": 4,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "indonesia"
+      ],
+      "official": false,
+      "latest": "2026-12-04T03:26:08+00:00",
+      "first": "2026-12-04T03:26:08+00:00",
+      "refs": [
+        {
+          "source": "AsiaOne.com",
+          "title": "Indonesia central bank remains in the market to stabilise rupiah after new record low, Money News",
+          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNRHhjN1pyYVNNNDBUUnNKc1NjWnU0VVRGX21pQ1NnMEpVLWNjVzhXRFZ4YlczWHZiSUFMY1pyb2JGdFVNN2ladTlaa25JLW5MWW1td0ZYUV9DZ0s1X19SSVJPQ2lIcm9XUUZreEs5eXpCMm82emUyeFFGd01LYW5yb1BLbUp4cUhJWDdma3lFUGN2MGpOZ0FGRzduQkpSeURzY2RURm1EcmE?oc=5"
+        },
+        {
+          "source": "Reuters",
+          "title": "Indonesia central bank remains in the market to stabilise rupiah after new record low",
+          "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNaHhFWkxKbHZQeHRtZVozZ01RLVB6dy00M0lqN2VIbDRleXltLWJEM0FNN1pyVXdMSnYzbE5vT2FJX2xlaW51VTNEQ3NBSzF4a2Ryd3FEVlQ2UzhKZDVCeUpzWXdRcXdxZnliOUc4SnhBV1RjQ0VBYUU4ekpkQUsySFdmVnd5aF9wZEVqYXZCRVZoa0pCWlZnSVlRMVkyREx5SV9hV185RGFTRG52ckpha2s2d2VnRHg4T205Y1ExVTNIdXRPVGZ5blBJV19mdw?oc=5"
+        },
+        {
+          "source": "The Lufkin Daily News",
+          "title": "Indonesia central bank remains in the market to stabilise rupiah after new record low",
+          "link": "https://news.google.com/rss/articles/CBMikwJBVV95cUxNTVFfeGJ0QVVYR3FXOGhaU2FZdUhuVjBuYkpLc2JmNm05YmVnRDh3azAzbjd3bV9sYllLYWszZS1wLUNpc3dLcXphYVJ4bE1NOENBMlk2OUFVQzM2a1JzdFAtaVM4UW1ZQkhuU2FFSnVMQWRNRmFKYVRPbFM4bXB4akZGcnBmNUQweWpPOXBkVGNxd21VWml2SjZBdmRhdlo4dy1abldnaDZSTDVoamZmdE9EZFdpcjcyWmVTck1sd1FhVWV2dEdFVmVhZTNWR1pkQjhCdVd6U0xWalN6Z1J0ZXZ1N3VaUTNucHFVWFFRWld0RnVfdVd4U2c0NTBTdWY3RTJaUHhQNEdHaEJ0Uk04bWV0TQ?oc=5"
+        },
+        {
+          "source": "TradingView",
+          "title": "Indonesia central bank remains in the market to stabilise rupiah after new record low",
+          "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPMW9XVTY4TnJXWEdLTmYwYUdQb2I1TzBPZHhCY1NWMUNJRXp1c2tEa1pFM2pidDY5TVJHQV9oY3d6RWViVmVyYmNQQ1QwVGptdUU5eGJHMTRtOEpvYTNYNVFfdkFlWHdnOU14VjhWS2g2SGE4aG9aWmR3WHVlOFBNQlFXVDRPRWZtelZuWFp0RUZzLThyVFlyWER4ZW1Kc1d1eEFhcUpjcVVZNUVvRGdnbURZdGNSd2k0a2pia0FlQzdna0xIYlI5ZE9sWG5Say1rTVFNNWxkejdwWTd3bXpNUzlUN002dURwUk53?oc=5"
+        }
+      ],
+      "media": [],
+      "global": false,
+      "title_km": "ធនាគារកណ្តាលឥណ្ឌូណេស៊ីបន្តអន្តរាគមន៍ក្នុងទីផ្សារដើម្បីពង្រឹងស្ថិរភាពប្រាក់រូពៀ ក្រោយធ្លាក់ចុះទាបបំផុតជាប្រវត្តិសាស្ត្រ",
+      "title_en": "Indonesia Central Bank Intervenes in Market to Stabilise Rupiah After New Record Low",
+      "brief_km": "ធនាគារកណ្តាលឥណ្ឌូណេស៊ីបន្តមានវត្តមាននៅក្នុងទីផ្សារ ដើម្បីជួយរក្សាស្ថិរភាពប្រាក់រូពៀ។ ការអន្តរាគមន៍នេះធ្វើឡើងបន្ទាប់ពីប្រាក់រូពៀបានធ្លាក់ចុះដល់កម្រិតទាបបំផុតជាប្រវត្តិសាស្ត្រថ្មីមួយ។ ធនាគារកណ្តាលខិតខំប្រឹងប្រែងកាត់បន្ថយការប្រែប្រួលអត្រាប្តូរប្រាក់នៅក្នុងទីផ្សារ។ ចំពោះផលប៉ះពាល់ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ណាមួយមកកាន់កម្ពុជា ឬតំបន់នៅឡើយទេ។",
+      "brief_en": "Indonesia's central bank remains active in the market to stabilise the rupiah. The intervention comes after the domestic currency dropped to a new record low. The central bank continues its efforts to manage currency volatility in the market. There is no direct link to Cambodia or the region reported yet.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "photo_words": "currency exchange",
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1580519542036-c47de6196ba5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8Y3VycmVuY3klMjBleGNoYW5nZXxlbnwxfDB8fHwxNzk2MzY2NDE0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/international-banknotes-scattered-on-surface-SAYzxuS1O3M?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Jason Leung",
+        "author_page": "https://unsplash.com/@ninjason?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "A collection of various international banknotes scattered across a flat surface",
+        "kind": "topic",
+        "words": "currency exchange",
+        "v": 4
+      }
     },
     {
       "key": "87bafe60e1",
@@ -473,11 +575,6 @@
           "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1qSlVsQlUxR0VNaVl5ZThjTmNKcW1qbkVHTm9nQWNzZ3BSV0dmQ1J1OENqTEhUb3JvMHdUT0RNSEVsR1V4Q05yaW1fVC14ZklETFBzRUtLRVJLeFFlMnRGV2YwSnhIazhjbzd3WS1HV19fcXJsSlNYdGxZbGVJbGs?oc=5"
         },
         {
-          "source": "Demokratis.co.id",
-          "title": "Delta Adds Daily Seattle Singapore Flights in 2027",
-          "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5oeDlZWTlJX0s0Qm5yOTQxdTBmNElRNDNrcDllMjBfMUpRUm94RVdORVRRR0dqRnBlR3JsOXlLNWtCUjNCQ3NZeTlDcTBiT0dtaVlXdDFQT0l2ak1lZTBzc1NIUzVJRVVncDJUR1pWT3VaZw?oc=5"
-        },
-        {
           "source": "SuaraGarut.ID",
           "title": "Delta Launches Daily Singapore Seattle Flights in 2027",
           "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOeXdFd2tCWWk4TmFlbzZza1dKYVFsWGtlSU14VlltS2JsNy0wNmN4NGx2UGF2Slg4U3ZMYlhRQTFuRVVnR0ZfcGJnVlB5WHY5T0ZLR0lMX2pYbXNINXR4Rko0VXZSdkd5RHR2YkZyU25DV21GQW5JWUJpdXVBWHlfNVVoRnRDUQ?oc=5"
@@ -486,6 +583,11 @@
           "source": "Limapagi",
           "title": "Delta Launches Daily Singapore Seattle Flights in 2027",
           "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5JMWQ5RzZ1UDM5bnc5MU1wa0Q1TndaaGVPVkI1R1dIeS1xY0ZZUUJ2cGRrWmhNaGl1OFZWNFJLUXo4RHdfVjBWeVBNTXU3ekp5WmFrUV9fVUQ3a0luNGM1ekNKTkF2TU0xRlE?oc=5"
+        },
+        {
+          "source": "Demokratis.co.id",
+          "title": "Delta Adds Daily Seattle Singapore Flights in 2027",
+          "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5oeDlZWTlJX0s0Qm5yOTQxdTBmNElRNDNrcDllMjBfMUpRUm94RVdORVRRR0dqRnBlR3JsOXlLNWtCUjNCQ3NZeTlDcTBiT0dtaVlXdDFQT0l2ak1lZTBzc1NIUzVJRVVncDJUR1pWT3VaZw?oc=5"
         },
         {
           "source": "cwibc.co.id",
@@ -506,19 +608,19 @@
       "brief_en": "Delta Air Lines has announced daily nonstop flights between Seattle and Singapore. The daily flight service is scheduled to launch in 2027. This marks Delta's return to Singapore with direct flights from Seattle. There is no direct link to Cambodia or the region reported yet.",
       "ai": "gemini-3.6-flash",
       "checked": true,
-      "photo_words": "airplane flying sky",
+      "photo_words": "airport plane",
       "photo": {
-        "src": "https://images.unsplash.com/photo-1483375801503-374c5f660610?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8YWlycGxhbmUlMjBmbHlpbmclMjBza3l8ZW58MXwwfHx8MTc5NjM2NjE3M3ww&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/blue-and-red-airplane-on-sky-dOOGrK3zcUc?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Gary Lopater",
-        "author_page": "https://unsplash.com/@glopater?utm_source=khmer_asian_news&utm_medium=referral",
+        "src": "https://images.unsplash.com/photo-1556388158-158ea5ccacbd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8YWlycG9ydCUyMHBsYW5lfGVufDF8MHx8fDE3OTYzNjY0MTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/commercial-airplane-landing-on-runway-UYiesSO4FiM?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Pascal Meier",
+        "author_page": "https://unsplash.com/@zhpix?utm_source=khmer_asian_news&utm_medium=referral",
         "licence": "Unsplash License",
         "site": "Unsplash",
         "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "blue and red airplane on sky",
+        "title": "commercial airplane landing on runway",
         "kind": "topic",
-        "words": "airplane flying sky",
-        "v": 3
+        "words": "airport plane",
+        "v": 4
       }
     },
     {
@@ -577,9 +679,9 @@
       "media": [
         {
           "type": "photo",
-          "link": "https://t.me/BTVNEWSGlobal/9776",
+          "link": "https://t.me/BTVNEWSGlobal/9777",
           "source": "BTV",
-          "published": "2026-12-02T14:52:10+00:00"
+          "published": "2026-12-02T14:52:44+00:00"
         }
       ],
       "global": false,
@@ -648,7 +750,7 @@
         "title": "man in white dress shirt sitting beside woman in black long sleeve shirt",
         "kind": "topic",
         "words": "business handshake",
-        "v": 3
+        "v": 4
       }
     },
     {
@@ -783,19 +885,21 @@
       ],
       "media": [],
       "ai_failed": 2,
-      "photo_words": "traditional wedding ceremony",
+      "photo_words": "none",
       "photo": {
-        "src": "https://images.unsplash.com/photo-1774024333413-0105b8fad20e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Nnx8dHJhZGl0aW9uYWwlMjB3ZWRkaW5nJTIwY2VyZW1vbnl8ZW58MXwwfHx8MTc5NjM2NjE4MHww&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/bride-wearing-traditional-attire-during-a-wedding-ceremony-qZg9aQRtk-U?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Sushanta Rokka",
-        "author_page": "https://unsplash.com/@sanoyatra?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "Bride wearing traditional attire during a wedding ceremony",
-        "kind": "topic",
-        "words": "traditional wedding ceremony",
-        "v": 3
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/2016_Phnom_Penh%2C_Wat_Phnom_%2804%29.jpg/960px-2016_Phnom_Penh%2C_Wat_Phnom_%2804%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:2016_Phnom_Penh,_Wat_Phnom_(04).jpg",
+        "author": "Marcin Konsek",
+        "licence": "CC BY-SA 4.0",
+        "title": "2016 Phnom Penh, Wat Phnom (04)",
+        "place": {
+          "km": "ភ្នំពេញ កម្ពុជា",
+          "en": "Phnom Penh, Cambodia"
+        },
+        "illus": true,
+        "kind": "place",
+        "site": "Wikimedia Commons",
+        "v": 4
       }
     },
     {
@@ -875,7 +979,7 @@
         "title": "Rows of solar panels in a grassy field from above",
         "kind": "topic",
         "words": "solar power grid",
-        "v": 3
+        "v": 4
       }
     },
     {
@@ -912,19 +1016,19 @@
       "brief_en": "A Chinese delegation and group of investors conducted a study visit on investment potential in Kampot province. Both news outlets reported on this study visit in the province. No direct link to people in Cambodia or Southeast Asia has been reported yet.",
       "ai": "gemini-3.6-flash",
       "checked": true,
-      "photo_words": "investors meeting",
+      "photo_words": "business meeting",
       "photo": {
-        "src": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8aW52ZXN0b3JzJTIwbWVldGluZ3xlbnwxfDB8fHwxNzk2MzY2MTg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/man-standing-in-front-of-people-sitting-beside-table-with-laptop-computers-gMsnXqILjp4?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Campaign Creators",
-        "author_page": "https://unsplash.com/@campaign_creators?utm_source=khmer_asian_news&utm_medium=referral",
+        "src": "https://images.unsplash.com/39/lIZrwvbeRuuzqOoWJUEn_Photoaday_CSD%20%281%20of%201%29-5.jpg?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8YnVzaW5lc3MlMjBtZWV0aW5nfGVufDF8MHx8fDE3OTYzNjY0MzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/people-standing-inside-city-building-3fPXt37X6UQ?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Charles Forerunner",
+        "author_page": "https://unsplash.com/@charles_forerunner?utm_source=khmer_asian_news&utm_medium=referral",
         "licence": "Unsplash License",
         "site": "Unsplash",
         "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "man standing in front of people sitting beside table with laptop computers",
+        "title": "people standing inside city building",
         "kind": "topic",
-        "words": "investors meeting",
-        "v": 3
+        "words": "business meeting",
+        "v": 4
       }
     },
     {
@@ -961,19 +1065,19 @@
       "brief_en": "Andaman is hosting the first ASEAN-India Maritime Tourism Conference. The conference involving ASEAN and India has officially opened. There is no direct link reported yet regarding how this impacts people in Cambodia or Southeast Asia.",
       "ai": "gemini-3.6-flash",
       "checked": true,
-      "photo_words": "maritime tourism",
+      "photo_words": "tropical beach boat",
       "photo": {
-        "src": "https://images.unsplash.com/photo-1674916374618-e5bade53a6b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8bWFyaXRpbWUlMjB0b3VyaXNtfGVufDF8MHx8fDE3OTYzNjYxOTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/a-boat-full-of-people-on-a-body-of-water-jDpAVFmZJ38?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Umair Ali Asad",
-        "author_page": "https://unsplash.com/@umairaliasad?utm_source=khmer_asian_news&utm_medium=referral",
+        "src": "https://images.unsplash.com/photo-1443397646383-16272048780e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8dHJvcGljYWwlMjBiZWFjaCUyMGJvYXR8ZW58MXwwfHx8MTc5NjM2NjQzNnww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/blue-boat-on-sand-near-body-of-water-during-daytime-xL66l--msXU?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Mickey O'neil",
+        "author_page": "https://unsplash.com/@mickeyoneil?utm_source=khmer_asian_news&utm_medium=referral",
         "licence": "Unsplash License",
         "site": "Unsplash",
         "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "a boat full of people on a body of water",
+        "title": "blue boat on sand near body of water during daytime",
         "kind": "topic",
-        "words": "maritime tourism",
-        "v": 3
+        "words": "tropical beach boat",
+        "v": 4
       }
     },
     {
@@ -1026,19 +1130,19 @@
       "brief_en": "SAS and Bangkok Airways have announced a codeshare partnership for flights via Bangkok. The agreement connects Scandinavia with key destinations in Thailand and Southeast Asia, including Koh Samui, Chiang Mai, and Phuket. It also opens up flight destinations in Thailand and Cambodia on a single ticket. For people in Cambodia and Southeast Asia, this offers easier air travel connections to and from Scandinavia on a single ticket.",
       "ai": "gemini-3.6-flash",
       "checked": true,
-      "photo_words": "airplane wing sky",
+      "photo_words": "passenger jet flying",
       "photo": {
-        "src": "https://images.unsplash.com/photo-1593182440709-4b7b56482c55?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8YWlycGxhbmUlMjB3aW5nJTIwc2t5fGVufDF8MHx8fDE3OTYzNjYxOTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/white-and-black-airplane-wing-over-white-clouds-during-daytime-KB9r_hTzyeQ?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Johny Goerend",
-        "author_page": "https://unsplash.com/@johnygoerend?utm_source=khmer_asian_news&utm_medium=referral",
+        "src": "https://images.unsplash.com/photo-1606768666853-403c90a981ad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8cGFzc2VuZ2VyJTIwamV0JTIwZmx5aW5nfGVufDF8MHx8fDE3OTYzNjY0Mzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/white-airplane-flying-in-the-sky-during-daytime-iiqpxCg2GD4?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Philip Myrtorp",
+        "author_page": "https://unsplash.com/@philipmyr?utm_source=khmer_asian_news&utm_medium=referral",
         "licence": "Unsplash License",
         "site": "Unsplash",
         "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "white and black airplane wing over white clouds during daytime",
+        "title": "white airplane flying in the sky during daytime",
         "kind": "topic",
-        "words": "airplane wing sky",
-        "v": 3
+        "words": "passenger jet flying",
+        "v": 4
       }
     },
     {
@@ -1073,20 +1177,7 @@
       "brief_en": "UNESCO has recommended or successfully inscribed the traditional \"Khmer Wedding\" on the Representative List of the Intangible Cultural Heritage of Humanity. Samdech Moha Borvor Thipadei Hun Manet delivered a special message on this occasion. The news outlets differ slightly, with one reporting a successful inscription and the other stating UNESCO recommended the listing. No direct link to further impacts for people in Cambodia or Southeast Asia has been reported yet in the text.",
       "ai": "gemini-3.6-flash",
       "checked": true,
-      "photo_words": "traditional wedding ceremony",
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1752159985395-ee98f2574448?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8dHJhZGl0aW9uYWwlMjB3ZWRkaW5nJTIwY2VyZW1vbnl8ZW58MXwwfHx8MTc5NjM2NjE4MHww&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/wedding-party-walking-together-through-a-garden-QWWeOuJ_PpE?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Dickson Ngeno",
-        "author_page": "https://unsplash.com/@dicksoness?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "Wedding party walking together through a garden",
-        "kind": "topic",
-        "words": "traditional wedding ceremony",
-        "v": 3
-      }
+      "photo_words": "none"
     },
     {
       "key": "ad4a02d6d3",
@@ -1121,19 +1212,19 @@
       "brief_en": "Thailand has issued warnings urging employers and migrant workers to renew work permits. The deadline for renewing permits for migrant workers is set for December 11. There is no direct link reported yet for people in Cambodia or Southeast Asia.",
       "ai": "gemini-3.6-flash",
       "checked": true,
-      "photo_words": "work permit documents",
+      "photo_words": "employment paperwork",
       "photo": {
-        "src": "https://images.unsplash.com/photo-1454496406107-dc34337da8d6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8M3x8d29yayUyMHBlcm1pdCUyMGRvY3VtZW50c3xlbnwxfDB8fHwxNzk2MzY2MjAyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/passport-booklet-on-top-of-white-paper-gMJ3tFOLvnA?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Nicole Geri",
-        "author_page": "https://unsplash.com/@nicolegeri?utm_source=khmer_asian_news&utm_medium=referral",
+        "src": "https://images.unsplash.com/photo-1562654501-a0ccc0fc3fb1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8M3x8ZW1wbG95bWVudCUyMHBhcGVyd29ya3xlbnwxfDB8fHwxNzk2MzY2NDQ1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/restaurant-menus-on-clipboards-close-up-0LaBRkmH4fM?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Arisa Chattasa",
+        "author_page": "https://unsplash.com/@golfarisa?utm_source=khmer_asian_news&utm_medium=referral",
         "licence": "Unsplash License",
         "site": "Unsplash",
         "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "passport booklet on top of white paper",
+        "title": "restaurant menus on clipboards close up",
         "kind": "topic",
-        "words": "work permit documents",
-        "v": 3
+        "words": "employment paperwork",
+        "v": 4
       }
     },
     {
@@ -1198,7 +1289,7 @@
         "title": "empty hospital bed inside room",
         "kind": "topic",
         "words": "hospital building",
-        "v": 3
+        "v": 4
       }
     },
     {
