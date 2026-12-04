@@ -117,6 +117,9 @@ countries:
 photos:
   enabled: true
   cache_days: 7
+  # 2) a photo matching the topic (AI picks 2-3 search words), from free photo libraries; labelled "Illustration".
+  #    Needs the UNSPLASH_ACCESS_KEY and/or PEXELS_API_KEY secrets; without them this step is skipped.
+  topic_photos: true
   places:
     cambodia:    {label: {km: "ភ្នំពេញ កម្ពុជា", en: "Phnom Penh, Cambodia"}, query: "Phnom Penh"}
     thailand:    {label: {km: "បាងកក ថៃ", en: "Bangkok, Thailand"}, query: "Bangkok skyline"}
@@ -297,6 +300,12 @@ telegram_channels:
   - {name: "Vayo FM", handle: "vayofm", outlet: "Vayo FM", lang: km}
   - {name: "Hang Meas HDTV", handle: "HangMeasHDTV", outlet: "Hang Meas", lang: km}   # linked from its YouTube channel (3 Dec 2026)
   - {name: "TVK", handle: "TVKCambodia", outlet: "TVK", lang: km}   # state TV, linked from its YouTube channel (3 Dec 2026)
+  # Regional English outlets (4 Dec 2026): their own posts give foreign stories a real photo we may embed.
+  #   Check sources says if a handle has no public preview; then set enabled: false.
+  - {name: "The Straits Times", handle: "straitstimes", outlet: "Straits Times", lang: en}
+  - {name: "CNA", handle: "cnalatest", outlet: "CNA", lang: en}
+  - {name: "Bangkok Post", handle: "bangkokpostnews", outlet: "Bangkok Post", lang: en}
+  - {name: "VnExpress International", handle: "vnexpressinternational", outlet: "VnExpress", lang: en}
   # - {name: "Outlet name", handle: "handle-from-t.me", outlet: "Outlet name", lang: km}
 
 # 4) YouTube channels of Khmer TV. Each new video is a headline and a 🎬 video to embed (with credit).
@@ -313,6 +322,9 @@ youtube_channels:
   - {name: "CNC",                   handle: "cnctvcambodia", outlet: "CNC", lang: km}   # official, links cnc.com.kh (3 Dec 2026)
   - {name: "CTN",                   handle: "ctntvcambodia", outlet: "CTN", lang: km}   # official, links ctn.com.kh; same owner as CNC
   - {name: "PNN",                   handle: "pnntvofficial", outlet: "PNN", lang: km}   # official, links pnn.com.kh (3 Dec 2026)
+  # Regional English outlets (4 Dec 2026): their videos can be embedded for foreign stories
+  - {name: "CNA",                   handle: "channelnewsasia", outlet: "CNA", lang: en}
+  - {name: "The Straits Times",     handle: "TheStraitsTimes", outlet: "Straits Times", lang: en}
 
 # ---------------------------------------------------------------------------------------------
 # WATCH TONIGHT (website tab): drama episodes and films from OFFICIAL channels of the rights holders only.

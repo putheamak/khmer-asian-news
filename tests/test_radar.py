@@ -396,3 +396,23 @@ def test_place_photo_only_for_a_place_we_can_name(monkeypatch, tmp_path):
     assert "photo" not in st[2] and "photo" not in st[3]          # no place, or an original post to embed
     assert "photo" not in st[4]                                   # news of deaths: no pretty place photo
     assert calls == ["Singapore Marina Bay", "Kathmandu"]
+
+
+def test_topic_photo_first_then_place(monkeypatch, tmp_path):
+    import khmerasian.photos as P
+    monkeypatch.setattr(P, "CACHE", tmp_path / "c.json")
+    monkeypatch.setenv("UNSPLASH_ACCESS_KEY", "k")
+    monkeypatch.delenv("PEXELS_API_KEY", raising=False)
+    monkeypatch.setattr(P, "photo_words", lambda s, c: "data breach laptop")
+    monkeypatch.setattr(P, "_get", lambda url, h: {})      # the "photo used" ping
+    monkeypatch.setattr(P, "unsplash_search", lambda w, k: [{"src": "https://images.unsplash.com/x", "page": "p", "author": "Ann",
+                                                             "author_page": "a", "licence": "Unsplash License", "site": "Unsplash", "ping": "u"}])
+    monkeypatch.setattr(P, "commons_search", lambda q: [{"src": "c", "page": "p", "author": "B", "licence": "CC BY", "title": "t"}])
+    cfg = {"photos": {"places": {"singapore": {"label": {"en": "Singapore"}, "query": "Singapore"}}}}
+    st = [{"key": "a", "countries": ["singapore"], "title_en": "UOB-Kay Hian data breach hits 85,000", "media": [], "refs": []}]
+    P.add_photos(st, cfg)
+    assert st[0]["photo"]["kind"] == "topic" and st[0]["photo"]["author"] == "Ann" and "ping" not in st[0]["photo"]
+    monkeypatch.delenv("UNSPLASH_ACCESS_KEY")                 # no key: place photo as before
+    st = [{"key": "b", "countries": ["singapore"], "title_en": "x", "media": [], "refs": []}]
+    P.add_photos(st, cfg)
+    assert st[0]["photo"]["kind"] == "place"

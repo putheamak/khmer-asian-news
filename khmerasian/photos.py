@@ -2,9 +2,12 @@
 
 1. an original post we may embed: a Telegram PHOTO post first (Telegram cannot play big videos inside other sites),
    then a TV channel's YouTube video, then a Telegram video post;
-2. when there is none (stories reported only by websites, often foreign news): a free-licence photo of the place
-   from Wikimedia Commons ("Quality images" only), shown with author and licence and labelled as a photo of the
-   place, not of the event. We link to Commons' own copy (never re-hosted) and never use AI images.
+2. when there is none: a photo matching the TOPIC (Mak, 4 Dec 2026). Gemini picks 2-3 plain English search words
+   from the headlines ("data breach laptop"); we search Unsplash (then Pexels), free licences that allow this use,
+   and show the photographer's credit with a link, labelled "Illustration" (it shows the topic, not the event).
+   Unsplash's rules: hotlink their image, credit "Photo by X on Unsplash", and tell them when a photo is used.
+3. else a free-licence photo of the place from Wikimedia Commons ("Quality images" only), credited and labelled
+   as a photo of the place, not of the event. Everything is linked, never re-hosted, and never AI-made.
 A story with no place we can name (e.g. a person's death abroad) gets no photo rather than a misleading one.
 """
 from __future__ import annotations
@@ -30,7 +33,8 @@ NOT_PLACE = re.compile(r"\b(flag|map|logo|coat of arms|seal|emblem|insect|spider
 # a pretty place photo next to news of deaths or disasters would be wrong: those stories get no place photo
 SAD = re.compile(r"\b(dead|death|deaths|dies|died|killed|kill|missing|flood|floods|earthquake|landslide|crash|fire|"
                  r"disaster|victims?|funeral|storm|typhoon|drown\w*|ស្លាប់|គ្រោះថ្នាក់|ទឹកជំនន់|បាត់ខ្លួន)\b", re.I)
-PHOTO_V = 2          # bump when the filters change: earlier picks are made again
+PHOTO_V = 3
+BAD_WORDS = re.compile(r"\b(weapon|gun|blood|dead|death|corpse|nude|naked|flag|war|bomb|soldier|police|prison|drug)\b")          # bump when the filters change: earlier picks are made again
 
 
 def pick_embed(media: list[dict]) -> list[dict]:
@@ -70,6 +74,105 @@ def commons_search(query: str, limit: int = 30) -> list[dict]:
     return out
 
 
+WORDS_PROMPT = """Give 2 or 3 plain English words to search a free stock-photo library for ONE neutral photo that
+illustrates the topic of this news story (not the event itself). No names of people, companies or brands, no
+violence, no flags. Examples: "data breach laptop", "rice field harvest", "airport plane", "bank building",
+"electricity power lines", "factory workers". Return JSON: {{"words": "..."}}
+
+Headlines:
+{items}
+"""
+
+
+def photo_words(story: dict, cfg: dict) -> str | None:
+    """Search words for a topic photo: from the summary writer if it gave some, else one small Gemini call."""
+    import os
+    if story.get("photo_words"):
+        return story["photo_words"]
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        return None
+    from .brief import _post
+    bc = cfg.get("brief") or {}
+    items = "\n".join(f"- {r.get('title', '')}" for r in (story.get("refs") or [])[:6])
+    if story.get("title_en"):
+        items = f"- {story['title_en']}\n" + items
+    for model in [bc.get("model", "gemini-3.6-flash")] + list(bc.get("fallback_models", ["gemini-2.5-flash"])):
+        try:
+            w = str(_post(model, key, WORDS_PROMPT.format(items=items)).get("words") or "").strip().lower()
+        except Exception as e:  # noqa: BLE001
+            log.warning("Photo words failed (%s): %s", model, e)
+            continue
+        w = re.sub(r"[^a-z ]", "", w)[:40].strip()
+        if w and not BAD_WORDS.search(w):
+            story["photo_words"] = w
+            return w
+    return None
+
+
+def _get(url: str, headers: dict) -> dict:
+    req = urllib.request.Request(url, headers={"User-Agent": UA, **headers})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read())
+
+
+def unsplash_search(words: str, key: str) -> list[dict]:
+    q = urllib.parse.urlencode({"query": words, "orientation": "landscape", "per_page": "12", "content_filter": "high"})
+    d = _get("https://api.unsplash.com/search/photos?" + q, {"Authorization": f"Client-ID {key}", "Accept-Version": "v1"})
+    out = []
+    utm = "utm_source=khmer_asian_news&utm_medium=referral"
+    for p in d.get("results") or []:
+        u = p.get("user") or {}
+        out.append({"src": (p.get("urls") or {}).get("regular", ""), "page": f"{(p.get('links') or {}).get('html', '')}?{utm}",
+                    "author": (u.get("name") or "")[:80], "author_page": f"{(u.get('links') or {}).get('html', '')}?{utm}",
+                    "licence": "Unsplash License", "site": "Unsplash", "site_page": f"https://unsplash.com/?{utm}",
+                    "ping": (p.get("links") or {}).get("download_location", ""), "title": (p.get("alt_description") or words)[:90]})
+    return [x for x in out if x["src"] and x["author"]]
+
+
+def pexels_search(words: str, key: str) -> list[dict]:
+    q = urllib.parse.urlencode({"query": words, "orientation": "landscape", "per_page": "12"})
+    d = _get("https://api.pexels.com/v1/search?" + q, {"Authorization": key})
+    return [{"src": (p.get("src") or {}).get("large", ""), "page": p.get("url", ""), "author": (p.get("photographer") or "")[:80],
+             "author_page": p.get("photographer_url", ""), "licence": "Pexels License", "site": "Pexels",
+             "site_page": "https://www.pexels.com", "title": (p.get("alt") or words)[:90]}
+            for p in d.get("photos") or [] if (p.get("src") or {}).get("large")]
+
+
+def topic_photo(story: dict, cfg: dict, cache: dict) -> dict | None:
+    """One topic photo for a story (Unsplash first, then Pexels), the same photo every time for the same story."""
+    import os
+    keys = {"unsplash": os.environ.get("UNSPLASH_ACCESS_KEY"), "pexels": os.environ.get("PEXELS_API_KEY")}
+    if not any(keys.values()) or (cfg.get("photos") or {}).get("topic_photos", True) is False:
+        return None
+    words = photo_words(story, cfg)
+    if not words:
+        return None
+    fresh = (datetime.now(timezone.utc) - timedelta(days=(cfg.get("photos") or {}).get("cache_days", 7))).isoformat()
+    for site, fn in (("unsplash", unsplash_search), ("pexels", pexels_search)):
+        if not keys[site]:
+            continue
+        ck = f"{site}:{words}"
+        c = cache.get(ck)
+        if not c or c.get("at", "") < fresh:
+            try:
+                c = cache[ck] = {"at": datetime.now(timezone.utc).isoformat(), "photos": fn(words, keys[site])}
+            except Exception as e:  # noqa: BLE001
+                log.warning("%s search failed for %r: %s", site, words, e)
+                continue
+        photos = c.get("photos") or []
+        if photos:
+            n = int(hashlib.sha1(story["key"].encode()).hexdigest(), 16) % min(len(photos), 6)
+            ph = dict(photos[n])
+            if ph.pop("ping", "") and site == "unsplash":      # Unsplash asks to be told when a photo is used
+                try:
+                    _get(photos[n]["ping"], {"Authorization": f"Client-ID {keys['unsplash']}"})
+                except Exception:  # noqa: BLE001
+                    pass
+            return {**ph, "kind": "topic", "words": words, "v": PHOTO_V}
+    return None
+
+
 def place_for(story: dict, cfg: dict) -> tuple[str, str] | None:
     """(label, search words) of the place a story is about, or None."""
     pc = cfg.get("photos") or {}
@@ -99,6 +202,11 @@ def add_photos(stories: list[dict], cfg: dict) -> int:
         text = " ".join([s.get("title_en") or "", s.get("title") or ""] + [r.get("title", "") for r in s.get("refs") or []])
         if SAD.search(text):
             continue
+        tp = topic_photo(s, cfg, cache)
+        if tp:
+            s["photo"] = tp
+            added += 1
+            continue
         place = place_for(s, cfg)
         if not place:
             continue
@@ -115,7 +223,7 @@ def add_photos(stories: list[dict], cfg: dict) -> int:
         if not photos:
             continue
         n = int(hashlib.sha1(s["key"].encode()).hexdigest(), 16) % len(photos)   # same story, same photo
-        s["photo"] = {**photos[n], "place": label, "illus": True, "v": PHOTO_V}
+        s["photo"] = {**photos[n], "place": label, "illus": True, "kind": "place", "site": "Wikimedia Commons", "v": PHOTO_V}
         added += 1
     write_json(CACHE, cache)
     log.info("Place photos added: %d", added)
