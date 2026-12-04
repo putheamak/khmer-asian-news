@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-04T03:21:29+00:00",
+  "updated": "2026-12-04T04:15:39+00:00",
   "stories": [
     {
-      "key": "4fe9922694",
+      "key": "965adf4986",
       "lang": "km",
-      "title": "អបអរសាទរ ខួបលើកទី២ ក្រមាខ្មែរ បានដាក់បញ្ចូលក្នុងបញ្ជីតំណាងនៃបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ របស់អង្គការយូណេស្កូ",
+      "title": "អបអរសាទរ « អាពាហ៍ពិពាហ៍ខ្មែរ » ជាសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការយូណេស្កូ",
       "outlets": 8,
       "topics": [
         "people"
@@ -13,13 +13,23 @@
         "cambodia"
       ],
       "official": true,
-      "latest": "2026-12-04T03:17:23+00:00",
+      "latest": "2026-12-04T04:13:35+00:00",
       "first": "2026-12-03T10:56:41+00:00",
       "refs": [
+        {
+          "source": "TVK",
+          "title": "អបអរសាទរ « អាពាហ៍ពិពាហ៍ខ្មែរ » ជាសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការយូណេស្កូ",
+          "link": "https://www.youtube.com/watch?v=B5KObrLNO50"
+        },
         {
           "source": "Post Khmer",
           "title": "អបអរសាទរ ខួបលើកទី២ ក្រមាខ្មែរ បានដាក់បញ្ចូលក្នុងបញ្ជីតំណាងនៃបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ របស់អង្គការយូណេស្កូ",
           "link": "https://t.me/khmerpost/54966"
+        },
+        {
+          "source": "Kampuchea Thmey",
+          "title": "កម្ពុជាបានរៀបចំឯកសារមួយចំនួនរួចរាល់ហើយ ជាពិសេសឯកសារពាក់ព័ន្ធនឹងសង្ក្រាន្ត និងម្ហូបអាហារខ្មែរ ដើម្បីដាក់ស្នើទៅអង្គការយូណេស្កូ សុំចុះបញ្ជីជាសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ ដោយបច្ចុប្បន្ន កម្ពុ",
+          "link": "https://t.me/kampucheathmeytv/22096"
         },
         {
           "source": "Fresh News",
@@ -37,19 +47,9 @@
           "link": "https://t.me/cnc_hotnews/130278"
         },
         {
-          "source": "TVK",
-          "title": "អបអរសាទរ ខួប២ឆ្នាំ នៃការដាក់បញ្ចូលក្រមា ក្នុងបញ្ជីបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ របស់អង្គការយូណេស្កូ",
-          "link": "https://t.me/TVKCambodia/142863"
-        },
-        {
           "source": "Bayon TV",
           "title": "អបអរសាទរ អង្គការយូណេស្កូ បានដាក់បញ្ចូលក្រមាជាមរតកវប្បធម៌អរូបីនៃមនុស្សជាតិ (មរតកអរូបីទី៧ របស់កម្ពុជា) ថ្ងៃទី៤ ខែធ្នូ ឆ្នាំ២០២៤ - ថ្ងៃទី៤ ខែធ្នូ ឆ្នាំ២០២៦។",
           "link": "https://t.me/bayontv/12374"
-        },
-        {
-          "source": "Kampuchea Thmey",
-          "title": "នៅថ្ងៃទី៥ ខែធ្នូ ខាងមុខនេះ នឹងមានការរៀបចំព្រឹត្តិការណ៍សំខាន់ចំនួនពីរ នៅពហុកីឡដ្ឋានជាតិអូឡាំពិក និងផ្លូវថ្មើរជើងចតុមុខ ដើម្បីអបអរសាទរការដាក់បញ្ចូល «អាពាហ៍ពិពាហ៍ខ្មែរ» ក្នុងបញ្ជីបេតិកភណ្ឌវប្បធម៌អរូបីនៃម",
-          "link": "https://t.me/kampucheathmeytv/22091"
         },
         {
           "source": "Hang Meas",
@@ -66,16 +66,68 @@
         }
       ],
       "global": false,
-      "title_km": "សារព័ត៌មាននានារាយការណ៍អំពីការអបអរសាទរបេតិកភណ្ឌវប្បធម៌អរូបីយូណេស្កូរបស់កម្ពុជា",
-      "title_en": "Cambodian Outlets Report on UNESCO Intangible Cultural Heritage Celebrations",
-      "brief_km": "ស្ថាប័នព័ត៌មាននៅកម្ពុជាបានចេញផ្សាយព័ត៌មានអបអរសាទរការដាក់បញ្ចូលបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការយូណេស្កូ ដោយមានការសរសេរលើប្រធានបទខុសគ្នាបន្តិចបន្តួច។ ប្រព័ន្ធផ្សព្វផ្សាយភាគច្រើនបានអបអរសាទរខួប ២ ឆ្នាំ (៤ ធ្នូ ២០២៤ - ៤ ធ្នូ ២០២៦) នៃការដាក់បញ្ចូល «ក្រមាខ្មែរ» ក្នុងបញ្ជីយូណេស្កូ ដោយមានសារអបអរសាទរពីសម្តេចធិបតី ហ៊ុន ម៉ាណែត ព្រមទាំងក្រសួង ស្ថាប័ន និងប្រជាពលរដ្ឋ។ ដោយឡែក សារព័ត៌មានកម្ពុជាថ្មី និងហង្សមាស បានរាយការណ៍អំពីការដាក់បញ្ចូល «អាពាហ៍ពិពាហ៍ខ្មែរ» ក្នុងបញ្ជីយូណេស្កូ ដោយមានការរៀបចំព្រឹត្តិការណ៍នៅថ្ងៃទី៥ ខែធ្នូ នៅពហុកីឡដ្ឋានជាតិអូឡាំពិក និងផ្លូវថ្មើរជើងចតុមុខ។ សម្រាប់ប្រជាពលរដ្ឋកម្ពុជា ព្រឹត្តិការណ៍ទាំងនេះគឺជាការរំលឹកអំពីភារកិច្ចរបស់កូនខ្មែរគ្រប់រូបក្នុងការចូលរួមការពារអត្តសញ្ញាណ និងបេតិកភណ្ឌវប្បធម៌ជាតិ។",
-      "brief_en": "Cambodian news outlets reported on national celebrations for UNESCO Intangible Cultural Heritage of Humanity listings, though they focused on different items. Most outlets marked the 2nd anniversary (4 Dec 2024 - 4 Dec 2026) of the Khmer Krama's inscription as Cambodia's 7th intangible heritage, accompanied by congratulatory messages from Prime Minister Hun Manet, state institutions, and citizens. Meanwhile, Kampuchea Thmey and Hang Meas reported on the UNESCO listing of \"Khmer Marriage,\" noting two major celebratory events scheduled for December 5 at the Olympic National Stadium and Chaktomuk Pedestrian Street. For people in Cambodia, these events serve as a reminder of the shared duty to protect and honor the nation's traditional cultural heritage.",
-      "ai": "gemini-3.6-flash"
+      "ai_failed": 1
+    },
+    {
+      "key": "687e987b02",
+      "lang": "km",
+      "title": "សារសម្ដេចតេជោ ៖ សម្តេចតេជោ ហ៊ុន សែន ថ្លែង កោតសរសើរ ចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និង ហិរញ្ញវត្ថុ និងអង្គភាពប្រមូលពន្ធ ទាំងពន្ធគយ និង ពន្ធដារ ដែលបានខិតខំប្រឹងប្រែង ដើម្បីធានាស្ថិរភាព និងភាពធន់នៃស",
+      "outlets": 5,
+      "topics": [
+        "economy",
+        "invest"
+      ],
+      "countries": [],
+      "official": true,
+      "latest": "2026-12-04T04:12:33+00:00",
+      "first": "2026-12-04T04:12:33+00:00",
+      "refs": [
+        {
+          "source": "TVK",
+          "title": "សារសម្ដេចតេជោ ៖ សម្តេចតេជោ ហ៊ុន សែន ថ្លែង កោតសរសើរ ចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និង ហិរញ្ញវត្ថុ និងអង្គភាពប្រមូលពន្ធ ទាំងពន្ធគយ និង ពន្ធដារ ដែលបានខិតខំប្រឹងប្រែង ដើម្បីធានាស្ថិរភាព និងភាពធន់នៃស",
+          "link": "https://t.me/TVKCambodia/142889"
+        },
+        {
+          "source": "BTV",
+          "title": "សារពិសេស៖ សម្តេចតេជោ ហ៊ុន សែន ថ្លែងកោតសរសើរ ចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និងហិរញ្ញវត្ថុ និង..",
+          "link": "https://www.youtube.com/watch?v=KOA9jMsxOO0"
+        },
+        {
+          "source": "Kampuchea Thmey",
+          "title": "សម្តេចតេជោ ហ៊ុន សែន ថ្លែងកោតសរសើរ ចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និងហិរញ្ញវត្ថុ និងអង្គភាពប្រមូលពន្ធ ទាំងពន្ធគយ និងពន្ធដារ ដែលបានខិតខំប្រឹងប្រែង ដើម្បីធានាស្ថិរភាព និងភាពធន់នៃសាច់ប្រាក់។",
+          "link": "https://t.me/kampucheathmeytv/22098"
+        },
+        {
+          "source": "CNC",
+          "title": "វីដេអូ៖ សារសម្ដេចតេជោ ៖ សម្តេចតេជោ ហ៊ុន សែន ថ្លែង កោតសរសើរ ចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និង ហិរញ្ញវត្ថុ និងអង្គភាពប្រមូលពន្ធ ទាំងពន្ធគយ និង ពន្ធដារ ដែលបានខិតខំប្រឹងប្រែង ដើម្បីធានាស្ថិរភាព និងភ",
+          "link": "https://t.me/cnc_hotnews/130290"
+        },
+        {
+          "source": "Post Khmer",
+          "title": "សារសម្ដេចតេជោ ៖ សម្តេចតេជោ ហ៊ុន សែន ថ្លែង កោតសរសើរ ចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និង ហិរញ្ញវត្ថុ និងអង្គភាពប្រមូលពន្ធ ទាំងពន្ធគយ និង ពន្ធដារ ដែលបានខិតខំប្រឹងប្រែង ដើម្បីធានាស្ថិរភាព និងភាពធន់នៃស",
+          "link": "https://t.me/khmerpost/54967"
+        }
+      ],
+      "media": [
+        {
+          "type": "video",
+          "link": "https://t.me/TVKCambodia/142889",
+          "source": "TVK",
+          "published": "2026-12-04T04:12:33+00:00"
+        }
+      ],
+      "global": true,
+      "title_km": "សម្តេចតេជោ ហ៊ុន សែន ថ្លែងកោតសរសើរចំពោះរាជរដ្ឋាភិបាល និងក្រសួងសេដ្ឋកិច្ច និងហិរញ្ញវត្ថុ",
+      "title_en": "Samdech Techo Hun Sen praises the Royal Government of Cambodia and Ministry of Economy and Finance",
+      "brief_km": "នៅថ្ងៃទី៤ ខែធ្នូ ឆ្នាំ២០២៦ សម្តេចតេជោ ហ៊ុន សែន បានថ្លែងសារកោតសរសើរចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និងហិរញ្ញវត្ថុ និងអង្គភាពប្រមូលពន្ធ ទាំងពន្ធគយ និងពន្ធដារ។ ការកោតសរសើរនេះ ធ្វើឡើងចំពោះកិច្ចខិតខំប្រឹងប្រែងក្នុងការធានាស្ថិរភាព និងភាពធន់នៃសាច់ប្រាក់។ មិនទាន់មានការរាយការណ៍អំពីផលប៉ះពាល់ផ្ទាល់សម្រាប់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
+      "brief_en": "On 4 December 2026, Samdech Techo Hun Sen issued a message praising the Royal Government of Cambodia, the Ministry of Economy and Finance, and tax collection units, including both customs and tax. This praise was given for their efforts to ensure cash stability and resilience. There is no direct link to people in Cambodia or Southeast Asia reported yet.",
+      "ai": "gemini-3.6-flash",
+      "checked": true
     },
     {
       "key": "dfe1b82f95",
       "lang": "km",
-      "title": "សម្ដេចតេជោ ហ៊ុន សែន អញ្ជើញបើកសម័យប្រជុំលើកទី៦ ព្រឹទ្ធសភានីតិកាលទី៥ ដើម្បីពិនិត្យ និងសម្រេច ទៅលើលើរបៀបវារៈចាំបាច់មួយចំនួន",
+      "title": "សម្ដេចតេជោ ហ៊ុន សែន អញ្ជើញបើកសម័យប្រជុំលើកទី៦ ព្រឹទ្ធសភានីតិកាលទី៥ ដើម្បីពិនិត្យ និងសម្រេច ទៅលើរបៀបវារៈចាំបាច់មួយចំនួន",
       "outlets": 3,
       "topics": [
         "economy"
@@ -89,18 +141,18 @@
       "refs": [
         {
           "source": "CNC",
-          "title": "សម្ដេចតេជោ ហ៊ុន សែន អញ្ជើញបើកសម័យប្រជុំលើកទី៦ ព្រឹទ្ធសភានីតិកាលទី៥ ដើម្បីពិនិត្យ និងសម្រេច ទៅលើលើរបៀបវារៈចាំបាច់មួយចំនួន",
+          "title": "សម្ដេចតេជោ ហ៊ុន សែន អញ្ជើញបើកសម័យប្រជុំលើកទី៦ ព្រឹទ្ធសភានីតិកាលទី៥ ដើម្បីពិនិត្យ និងសម្រេច ទៅលើរបៀបវារៈចាំបាច់មួយចំនួន",
           "link": "https://t.me/cnc_hotnews/130286"
-        },
-        {
-          "source": "BTV",
-          "title": "សម្ដេចតេជោ ហ៊ុន សែន អញ្ជើញបើកសម័យប្រជុំលើកទី៦ ព្រឹទ្ធសភានីតិកាលទី៥ ដើម្បីពិនិត្យ និងសម្រេច លើរបៀបវារៈចំនួន៥ https://www.btv.com.kh/article/119399",
-          "link": "https://t.me/btvnewscambodia/353735"
         },
         {
           "source": "TVK",
           "title": "សម្ដេចអគ្គមហាសេនាបតីតេជោ ហ៊ុន សែន ប្រធានព្រឹទ្ធសភានៃព្រះរាជាណាចក្រកម្ពុជា អញ្ជើញដឹកនាំកិច្ចប្រជុំគណៈអចិន្ត្រៃយ៍ព្រឹទ្ធសភាលើកទី២០ នៅវិមានព្រឹទ្ធសភា រាជធានីភ្នំពេញ ដើម្បីពិនិត្យ និងសម្រេច ទៅលើលើរបៀបវារៈ",
           "link": "https://t.me/TVKCambodia/142869"
+        },
+        {
+          "source": "BTV",
+          "title": "សម្ដេចតេជោ ហ៊ុន សែន អញ្ជើញបើកសម័យប្រជុំលើកទី៦ ព្រឹទ្ធសភានីតិកាលទី៥ ដើម្បីពិនិត្យ និងសម្រេច លើរបៀបវារៈចំនួន៥ https://www.btv.com.kh/article/119399",
+          "link": "https://t.me/btvnewscambodia/353735"
         }
       ],
       "media": [
@@ -112,17 +164,13 @@
         }
       ],
       "global": false,
-      "title_km": "សម្ដេចតេជោ ហ៊ុន សែន ដឹកនាំកិច្ចប្រជុំព្រឹទ្ធសភាដើម្បីពិនិត្យ និងសម្រេចលើរបៀបវារៈចាំបាច់",
-      "title_en": "Samdech Techo Hun Sen Leads Senate Meeting to Review Key Agendas",
-      "brief_km": "សម្ដេចអគ្គមហាសេនាបតីតេជោ ហ៊ុន សែន ប្រធានព្រឹទ្ធសភានៃព្រះរាជាណាចក្រកម្ពុជា បានដឹកនាំកិច្ចប្រជុំគណៈអចិន្ត្រៃយ៍ព្រឹទ្ធសភាលើកទី២០ នៅវិមានព្រឹទ្ធសភា រាជធានីភ្នំពេញ និងបើកសម័យប្រជុំលើកទី៦ ព្រឹទ្ធសភានីតិកាលទី៥។ កិច្ចប្រជុំនេះធ្វើឡើងដើម្បីពិនិត្យ និងសម្រេចលើរបៀបវារៈចាំបាច់ ដោយប្រភព BTV បញ្ជាក់ថាមានរបៀបវារៈចំនួន៥។ របៀបវារៈទាំងនោះរួមមានការពិនិត្យសំណើដាក់សេចក្ដីព្រាងច្បាប់ស្ដីពីការទូទាត់ថវិកាទូទៅរបស់រដ្ឋសម្រាប់ការគ្រប់គ្រងឆ្នាំ២០២៥ ចូលក្នុងសម័យប្រជុំព្រឹទ្ធសភា។ កិច្ចប្រជុំនីតិកាលនេះមានសារៈសំខាន់ដោយត្រង់សម្រាប់ប្រជាជនកម្ពុជា ក្នុងការគ្រប់គ្រងថវិការដ្ឋ និងការអនុម័តច្បាប់ជាតិ។",
-      "brief_en": "Samdech Techo Hun Sen, President of the Senate of Cambodia, led the 20th Senate Standing Committee meeting at the Senate Palace in Phnom Penh and opened the 6th session of the Senate's 5th legislature. The session was convened to review and decide on key agendas, with BTV noting there are five agenda items in total. Among the topics is the review of a proposal to include the draft law on general state budget settlement for 2025 management into the session agenda. This process directly impacts people in Cambodia as it deals with national budget management and key legislation.",
-      "ai": "gemini-3.6-flash"
+      "ai_failed": 1
     },
     {
       "key": "45118c399a",
       "lang": "en",
       "title": "UOB-Kay Hian, Azalea data breaches hit 172,000 individuals",
-      "outlets": 4,
+      "outlets": 5,
       "topics": [
         "invest"
       ],
@@ -139,9 +187,9 @@
           "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNbDlIUE93MFFkR1ByTTZJRTNlSzFvMkpaT201Z1pBQV9QanVMMWR3Qnh0N0pBdEhtd0hqMzRhbEFHNEpVbzNpaUlISkNIM1A1MHZUMFB3WDBBVlp1OG5TdVV3QlR2amZZU2Jla1lFRmpnUnhtd1pPbW16RmhTb082RVNacWhGbU1GaVNLTlRVQ1dRRnp4NnBXMXBYWnhRZVNy?oc=5"
         },
         {
-          "source": "101 WIXX",
+          "source": "The Mighty 790 KFGO",
           "title": "Singapore’s UOB-Kay Hian says data breach exposed 85,000 clients",
-          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNRW5WTC1KZkRqVll4cTFuc19VcWd4ZEtxNU90S2dXR0VLMFZ1bDdkVHk4S3JBZHBDVlpZSDk5Mi1xZjZ1VE9YRmFYRGZOQ183NkV2TnV3V0ZkYXYwXzVXd2hFZ0dtYlhlNjdZSE1pM0NPYnFxWFFWVFEyanJPUjNjN00tdnlxcEpQc2tmdGxCQjBqbjhwSWc?oc=5"
+          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOeEw0WGJrQTh6U1ZORnk4LWlmV29GYW1sd2oxdFk1dTBhZEZzeUY4MnQ3TFhlV19NbGtoVnpTSUl3RzNMaUpnQ2VYMF9ncFFLRnpYZkVxY0IwMm4zRXdBN3otUERJUE1vTWR2d2FBRkZaV2JKazhOU3QtS2h4dExQd09sQWxWdGNMaEd3cEw1ZGZYUHJseEE?oc=5"
         },
         {
           "source": "The Business Times",
@@ -152,15 +200,21 @@
           "source": "The Straits Times",
           "title": "Data breach at Azalea Investment Management, UOB Kay Hian affects about 172,000 users",
           "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQa2gwcGoycW1uSkw2eG9VTVp4NG9iWEJITk5jUzM5TEhNMlJGSFZYZk9zb0ZULW5uQXI3bTVCM2NZajRXc1FCbnpmV1h1Ym9qUElVRTZ3WUNZOWRlQzNCenlVLVZUaTdQVUQ1bk1kYkMxcEpnZEE3T0JDQXY0XzY3QUFhSUxMdU5TZno4aGluNWhIeEJoWm5fRFVOb3JBeS03ZUFFbEFTcUpSQ21iNGI2aWYydWVHNURvWExLd0lYMnYwbzZ1MFVvSw?oc=5"
+        },
+        {
+          "source": "101 WIXX",
+          "title": "Singapore’s UOB-Kay Hian says data breach exposed 85,000 clients",
+          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNRW5WTC1KZkRqVll4cTFuc19VcWd4ZEtxNU90S2dXR0VLMFZ1bDdkVHk4S3JBZHBDVlpZSDk5Mi1xZjZ1VE9YRmFYRGZOQ183NkV2TnV3V0ZkYXYwXzVXd2hFZ0dtYlhlNjdZSE1pM0NPYnFxWFFWVFEyanJPUjNjN00tdnlxcEpQc2tmdGxCQjBqbjhwSWc?oc=5"
         }
       ],
       "media": [],
       "global": false,
-      "title_km": "ការលេចធ្លាយទិន្នន័យនៅក្រុមហ៊ុន UOB-Kay Hian និង Azalea ក្នុងប្រទេសសិង្ហបុរី ប៉ះពាល់ដល់មនុស្សប្រហែល ១៧២ ០០០ នាក់",
-      "title_en": "Data Breaches at Singapore's UOB-Kay Hian and Azalea Affect Around 172,000 Individuals",
-      "brief_km": "ក្រុមហ៊ុន UOB-Kay Hian និងក្រុមហ៊ុន Azalea Investment Management នៅប្រទេសសិង្ហបុរី បានរងគ្រោះដោយសារការលេចធ្លាយទិន្នន័យ។ ហេតុការណ៍សន្តិសុខទិន្នន័យនេះ បានប៉ះពាល់ដល់បុគ្គលសរុបប្រហែល ១៧២ ០០០ នាក់។ ក្រុមហ៊ុន UOB-Kay Hian បានឱ្យដឹងថាអតិថិជនចន្លោះពី ៨០ ០០០ ទៅ ៨៥ ០០០ នាក់ត្រូវបានប៉ះពាល់ ខណៈក្រុមហ៊ុន Azalea ក៏បានរាយការណ៍ពីការប៉ះពាល់លើមនុស្សជាង ៨០ ០០០ នាក់ផងដែរ។ មិនទាន់មានរបាយការណ៍បញ្ជាក់ពីការផ្សារភ្ជាប់ផ្ទាល់ទៅកាន់ប្រទេសកម្ពុជា ឬតំបន់នៅឡើយទេ។",
-      "brief_en": "Data breaches have struck Singaporean financial firms UOB-Kay Hian and Azalea Investment Management. The security incidents affected a total of approximately 172,000 individuals. UOB-Kay Hian stated that between 80,000 and 85,000 of its clients were exposed, while Azalea also reported over 80,000 affected individuals. No direct link to Cambodia or broader impact on the region has been reported yet.",
-      "ai": "gemini-3.6-flash"
+      "title_km": "ការរំលោភបំពានទិន្នន័យប៉ះពាល់ដល់ក្រុមហ៊ុន UOB-Kay Hian និង Azalea នៅប្រទេសសិង្ហបុរី",
+      "title_en": "Data Breaches Hit UOB-Kay Hian and Azalea in Singapore",
+      "brief_km": "ការរំលោភបំពានទិន្នន័យបានកើតឡើងលើក្រុមហ៊ុន UOB-Kay Hian និងក្រុមហ៊ុន Azalea Investment Management នៅប្រទេសសិង្ហបុរី។ សារព័ត៌មានមួយចំនួនបានរាយការណ៍ថា ហេតុការណ៍នេះបានប៉ះពាល់ដល់បុគ្គលសរុបប្រមាណ 172,000 នាក់។ ទោះជាយ៉ាងណា ប្រភពព័ត៌មានមានការខុសគ្នា ដោយខ្លះថាអតិថិជនចំនួន 85,000 នាក់របស់ UOB-Kay Hian ត្រូវបានលេចធ្លាយទិន្នន័យ ខណៈប្រភពមួយទៀតបញ្ជាក់ថា មនុស្សជាង 80,000 នាក់បានរងផលប៉ះពាល់នៅក្នុងក្រុមហ៊ុននីមួយៗ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ជាមួយកម្ពុជានៅឡើយទេ។",
+      "brief_en": "Data breaches have affected UOB-Kay Hian and Azalea Investment Management in Singapore. Reports indicate that the breaches hit about 172,000 individuals in total. Outlets reported varying figures, with some stating that 85,000 clients were exposed at UOB-Kay Hian, while another noted over 80,000 individuals were affected in each company. There is no direct link to Cambodia reported yet.",
+      "ai": "gemini-3.6-flash",
+      "checked": true
     },
     {
       "key": "032ee6f61d",
@@ -195,57 +249,12 @@
         }
       ],
       "global": true,
-      "title_km": "ក្រសួងការងារ៖ កម្មករ ១,០០០ នាក់នៅរោងចក្រ ណៃ ភែកខេជីង ធ្វើការធម្មតា ខណៈអតីតកម្មករ ២០ នាក់ត្រូវបានអញ្ជើញឱ្យបន្តដោះស្រាយ",
-      "title_en": "Ministry of Labour Says 1,000 Nai Packaging Workers Resume Duties While 20 Former Staff Invited for Further Resolution",
-      "brief_km": "ក្រសួងការងារ និងបណ្តុះបណ្តាលវិជ្ជាជីវៈ បានឱ្យដឹងថា កម្មករនិយោជិតប្រមាណ ១,០០០ នាក់នៅរោងចក្រ ណៃ ភែកខេជីង បានទទួលយកដំណោះស្រាយ និងបំពេញការងារជាធម្មតា។ ដោយឡែក អតីតកម្មករប្រមាណ ២០ នាក់ដែលមិនទាន់ទទួលយកដំណោះស្រាយ ត្រូវបានអញ្ជើញឱ្យមកបន្តដោះស្រាយតាមនីតិវិធីនៅក្រសួង។ ក្រសួងក៏បានអំពាវនាវឱ្យចៀសវាងសកម្មភាពល្មើសច្បាប់ និងការរារាំងអ្នកដែលចង់ចូលធ្វើការ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនង ឬផលប៉ះពាល់ផ្ទាល់ចំពោះប្រជាជនទូទៅនៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
-      "brief_en": "The Ministry of Labour and Vocational Training stated that around 1,000 workers at the Nai Packaging factory have accepted a resolution and are working normally. Meanwhile, about 20 former workers who have not yet accepted the settlement were invited to continue legal procedures at the ministry. The ministry also called on them to avoid illegal activities and refrain from blocking those who wish to enter for work. No direct link or broader impact for people in Cambodia or Southeast Asia has been reported yet.",
-      "ai": "gemini-3.6-flash"
-    },
-    {
-      "key": "05b7218912",
-      "lang": "km",
-      "title": "កម្ពុជាត្រៀមឯកសារពាក់ព័ន្ធនឹង«សង្ក្រាន្តនិងម្ហូបអាហារខ្មែរ»ដើម្បីស្នើចុះក្នុងបញ្ជីអង្គការយូណេស្កូបន្ថែម!",
-      "outlets": 3,
-      "topics": [
-        "people"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "official": false,
-      "latest": "2026-12-04T02:31:59+00:00",
-      "first": "2026-12-04T02:31:59+00:00",
-      "refs": [
-        {
-          "source": "Vayo FM",
-          "title": "កម្ពុជាត្រៀមឯកសារពាក់ព័ន្ធនឹង«សង្ក្រាន្តនិងម្ហូបអាហារខ្មែរ»ដើម្បីស្នើចុះក្នុងបញ្ជីអង្គការយូណេស្កូបន្ថែម!",
-          "link": "https://t.me/vayofm/66957"
-        },
-        {
-          "source": "Kampuchea Thmey",
-          "title": "កម្ពុជាបានរៀបចំឯកសារមួយចំនួនរួចរាល់ហើយ ជាពិសេសឯកសារពាក់ព័ន្ធនឹងសង្ក្រាន្ត និងម្ហូបអាហារខ្មែរ ដើម្បីដាក់ស្នើទៅអង្គការយូណេស្កូ សុំចុះបញ្ជីជាសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ ដោយបច្ចុប្បន្ន កម្ពុ",
-          "link": "https://t.me/kampucheathmeytv/22096"
-        },
-        {
-          "source": "Fresh News",
-          "title": "ចំណេះដឹងទូទៅ៖ ចំនួនសម្បត្តិបេតិកភណ្ឌកម្ពុជា ដែលចុះបញ្ជីនៅអង្គការយូណេស្កូ",
-          "link": "https://t.me/freshnewsasia/311058"
-        }
-      ],
-      "media": [
-        {
-          "type": "photo",
-          "link": "https://t.me/vayofm/66957",
-          "source": "Vayo FM",
-          "published": "2026-12-04T02:31:59+00:00"
-        }
-      ],
-      "global": false,
-      "title_km": "កម្ពុជាត្រៀមឯកសារ «សង្ក្រាន្ត និងម្ហូបអាហារខ្មែរ» ដើម្បីស្នើសុំចុះបញ្ជីបេតិកភណ្ឌអរូបីយូណេស្កូ",
-      "title_en": "Cambodia Prepares Documents for UNESCO Heritage Listing of Sangkran and Khmer Cuisine",
-      "brief_km": "លោកស្រី ភឿង សកុណា រដ្ឋមន្ត្រីក្រសួងវប្បធម៌ និងវិចិត្រសិល្បៈ បានថ្លែងថា កម្ពុជាបានរៀបចំឯកសាររួចរាល់ពាក់ព័ន្ធនឹង «សង្ក្រាន្ត និងម្ហូបអាហារខ្មែរ»។ ការរៀបចំឯកសារនេះ គឺដើម្បីត្រៀមស្នើចុះក្នុងបញ្ជីបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការយូណេស្កូ (UNESCO)។ អាជ្ញាធរក៏កំពុងបន្តពិនិត្យ និងរៀបចំដំណើរការនេះបន្ថែមទៀតផងដែរ។ មិនទាន់មានសេចក្តីរាយការណ៍អំពីផលប៉ះពាល់ដោយផ្ទាល់ដល់ប្រជាជនកម្ពុជា ឬក្នុងតំបន់ពីព័ត៌មាននេះនៅឡើយទេ។",
-      "brief_en": "Phoeurng Sackona, Minister of Culture and Fine Arts, announced that Cambodia has prepared documents regarding Sangkran and Khmer food. These documents are intended for submission to UNESCO for inclusion on the Intangible Cultural Heritage of Humanity list. Authorities are also currently reviewing and finalizing related details for the application process. No direct link or impact on people in Cambodia or Southeast Asia was explicitly reported yet.",
-      "ai": "gemini-3.6-flash"
+      "title_km": "ក្រសួងការងារ និងបណ្តុះបណ្តាលវិជ្ជាជីវៈ៖ កម្មករ ១ពាន់នាក់នៅរោងចក្រ ណៃ ភែកខេជីង ធ្វើការធម្មតា ខណៈអតីតកម្មករ ២០នាក់ត្រូវបន្តដោះស្រាយ",
+      "title_en": "Ministry of Labour and Vocational Training states 1 thousand factory workers work normally while 20 former workers are invited for resolution",
+      "brief_km": "ក្រសួងការងារ និងបណ្តុះបណ្តាលវិជ្ជាជីវៈ បានឱ្យដឹងថា កម្មកររោងចក្រ ណៃ ភែកខេជីង ចំនួន ១ពាន់នាក់កំពុងធ្វើការជាធម្មតា។ ខណៈនោះ អតីតកម្មករចំនួន ២០នាក់ ត្រូវបានអញ្ជើញឱ្យមកបន្តដោះស្រាយ។ ក្រសួងក៏បានស្នើឱ្យអតីតកម្មករទាំងនោះ ចៀសវាងសកម្មភាពទាំងឡាយណាដែលល្មើសច្បាប់។ មិនទាន់មានសេចក្តីរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់សម្រាប់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
+      "brief_en": "The Ministry of Labour and Vocational Training stated that 1 thousand workers at the factory are working normally. Meanwhile, 20 former workers were invited to continue dispute resolution. The ministry also requested them to avoid illegal activities. There is no direct link reported yet for people in Cambodia or Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true
     },
     {
       "key": "316a9f05ef",
@@ -283,11 +292,12 @@
       ],
       "media": [],
       "global": true,
-      "title_km": "ប្រទេសនេប៉ាល់ប្រកាសថា មនុស្សបាត់ខ្លួន ៣.៩១៥ នាក់ក្នុងគ្រោះទឹកជំនន់ខែសីហា បានស្លាប់បាត់បង់ជីវិតហើយ",
+      "title_km": "ប្រទេសនេប៉ាល់ប្រកាសថា មនុស្ស ៣,៩១៥ នាក់ដែលបាត់ខ្លួនក្នុងគ្រោះទឹកជំនន់ខែសីហា បានស្លាប់បាត់បង់ជីវិតហើយ",
       "title_en": "Nepal Declares 3,915 People Missing in August Floods Dead",
-      "brief_km": "អាជ្ញាធរគ្រោះមហន្តរាយជាតិរបស់ប្រទេសនេប៉ាល់ កាលពីថ្ងៃព្រហស្បតិ៍ បានប្រកាសជាផ្លូវការថា មនុស្សចំនួន ៣.៩១៥ នាក់ដែលបានបាត់ខ្លួនក្នុងគ្រោះទឹកជំនន់ផ្ទាំងទឹកកកកាលពីខែសីហា ត្រូវបានសន្និដ្ឋានថាបានស្លាប់បាត់បង់ជីវិតហើយ។ ការប្រកាសនេះធ្វើឡើងនៅទីក្រុងកាត់មណ្ឌូ ដើម្បីបើកផ្លូវសម្រាប់ការចេញលិខិតបញ្ជាក់ការស្លាប់ និងការបញ្ចប់ផ្លូវច្បាប់សម្រាប់គ្រួសារជនរងគ្រោះ។ ជនរងគ្រោះដែលបានស្លាប់ រួមមានជនបរទេសរាប់រយនាក់ដែលកំពុងសម្រាកកម្សាន្ត ដែលធ្វើឱ្យព្រឹត្តិការណ៍នេះក្លាយជាគ្រោះមហន្តរាយដ៏អាក្រក់បំផុតក្នុងប្រទេស ចាប់តាំងពីគ្រោះរញ្ជួយដីឆ្នាំ ២០១៥ មក។ បច្ចុប្បន្ន មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ណាមួយចំពោះប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
-      "brief_en": "Nepal's national disaster authority on Thursday officially declared dead 3,915 people who had been missing since catastrophic glacial floods in August. The announcement in Kathmandu clears the way for issuing death certificates and providing closure for families. The deceased include hundreds of foreigners who were on holiday, making it the country's worst disaster since the 2015 earthquake. There is no direct link reported yet regarding the impact on people in Cambodia or Southeast Asia.",
-      "ai": "gemini-3.6-flash"
+      "brief_km": "អាជ្ញាធរគ្រប់គ្រងគ្រោះមហន្តរាយជាតិនៃប្រទេសនេប៉ាល់ បានប្រកាសកាលពីថ្ងៃព្រហស្បតិ៍ថា មនុស្ស ៣,៩១៥ នាក់ដែលបានបាត់ខ្លួនក្នុងគ្រោះទឹកជំនន់ទឹកកកកាលពីខែសីហា ត្រូវប្រកាសថាស្លាប់បាត់បង់ជីវិត។ អ្នកស្លាប់ទាំងនោះរួមមានជនបរទេសរាប់រយនាក់ ដែលកំពុងសម្រាកកម្សាន្តនៅពេលកើតមានគ្រោះមហន្តរាយនេះ។ ការប្រកាសនេះធ្វើឡើងដើម្បីបើកផ្លូវសម្រាប់ការចេញលិខិតបញ្ជាក់ការស្លាប់ ក្នុងគ្រោះមហន្តរាយដ៏អាក្រក់បំផុតចាប់តាំងពីគ្រោះរញ្ជួយដីឆ្នាំ ២០១៥។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ជាមួយប្រទេសកម្ពុជា ឬតំបន់អាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
+      "brief_en": "Nepal's national disaster authority announced on Thursday that 3,915 people missing since catastrophic August glacial floods are now declared dead. The victims include hundreds of foreigners who were on holiday when the flood occurred. This decision clears the way for issuing death certificates in the country's worst disaster since the 2015 earthquake. There is no direct link to Cambodia or Southeast Asia reported yet.",
+      "ai": "gemini-3.6-flash",
+      "checked": true
     },
     {
       "key": "89493e8c46",
@@ -342,17 +352,13 @@
       ],
       "media": [],
       "global": false,
-      "title_km": "ក្រុមហ៊ុន Delta Air Lines ប្រកាសបន្ថែមជើងហោះហើរត្រង់ប្រចាំថ្ងៃរវាងក្រុង Seattle និងសិង្ហបុរីនៅឆ្នាំ ២០២៧",
-      "title_en": "Delta Air Lines Announces Daily Seattle-Singapore Flights for 2027",
-      "brief_km": "ក្រុមហ៊ុនអាកាសចរណ៍ Delta Air Lines បានប្រកាសដាក់ឱ្យដំណើរការជើងហោះហើរត្រង់ប្រចាំថ្ងៃរវាងក្រុង Seattle និងប្រទេសសិង្ហបុរី។ សេវាកម្មហោះហើរថ្មីនេះត្រូវបានគ្រោងនឹងចាប់ផ្តើមនៅក្នុងឆ្នាំ ២០២៧។ ការបន្ថែមនេះនឹងពង្រីកការភ្ជាប់ទំនាក់ទំនងតាមផ្លូវអាកាសរវាងសហរដ្ឋអាមេរិក និងសិង្ហបុរី។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់សម្រាប់ប្រជាជននៅកម្ពុជានៅឡើយទេ។",
-      "brief_en": "Delta Air Lines has announced the launch of daily nonstop flights between Seattle and Singapore. The new flight service is scheduled to begin in 2027. This addition expands direct air connectivity between the United States and Singapore. No direct link or impact to people in Cambodia has been reported yet.",
-      "ai": "gemini-3.6-flash"
+      "ai_failed": 1
     },
     {
       "key": "7e34e84147",
       "lang": "en",
       "title": "Cambodia urges families to pass on the meaning of Khmer wedding rites after UNESCO listing",
-      "outlets": 5,
+      "outlets": 6,
       "topics": [
         "economy",
         "people"
@@ -388,6 +394,11 @@
           "source": "Kiripost",
           "title": "Khmer Wedding Traditions Inscribed on UNESCO Heritage List",
           "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMjYtcUF2MXNuVXA2VTY5a3R0Ykp1VDcxUkpWSG1aQ25MOGhtQ2xoMHRia3FXWlRtNVpuOG5MM0dGVVR3LUZNbjlNQ2lxNDd1WmFwNTZDT0c1ZEp1WklqT0dvSmVaRUNOVi1yZEtjTDhlRDZSNGVMX2xNQkdyRVJlTEdQWm1QMlBmX3M1b2ZIM2tHQQ?oc=5"
+        },
+        {
+          "source": "អង្គភាព​ព័ត៌មាន​ និងប្រតិកម្មរហ័ស",
+          "title": "Special Message of Samdech Thipadei Hun Manet on the Occasion of the Successful Inscription of “Khmer Wedding” on UNESCO’s Representative List of the Intangible Cultural Heritage of Humanity,…",
+          "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBMTnMxbHBpSDFWRlpRZXlEMlViNlJOeUdDYWFRNWdpYXo2bUM1YTZoZXFCRUNVRW03MlFac3lZY2g3bjZiQVZXRlhKVHZudHEwazZUVg?oc=5"
         }
       ],
       "media": [
@@ -399,11 +410,15 @@
         }
       ],
       "global": false,
-      "title_km": "ពិធីអាពាហ៍ពិពាហ៍ប្រពៃណីខ្មែរត្រូវបានចុះក្នុងបញ្ជីបេតិកភណ្ឌវប្បធម៌អរូបីនៃអង្គការ UNESCO",
+      "title_km": "ពិធីរៀបអាពាហ៍ពិពាហ៍ប្រពៃណីខ្មែរ ត្រូវបានចុះក្នុងបញ្ជីបេតិកភណ្ឌវប្បធម៌អរូបីនៃ យូណេស្កូ",
       "title_en": "Traditional Khmer Wedding Inscribed on UNESCO Intangible Cultural Heritage List",
-      "brief_km": "ពិធីអាពាហ៍ពិពាហ៍ប្រពៃណីខ្មែរត្រូវបានចុះបញ្ជីជាផ្លូវការនៅក្នុងបញ្ជីបេតិកភណ្ឌវប្បធម៌អរូបីនៃអង្គការ UNESCO។ បន្ទាប់ពីការចុះបញ្ជីនេះ កម្ពុជាបានတိုက်တွန်းឱ្យគ្រួសារនានាបន្តផ្ទេរអត្ថន័យនៃពិធីអាពាហ៍ពិពាហ៍ខ្មែរទៅកាន់ជំនាន់ក្រោយ។ ជាមួយគ្នានេះដែរ ស្ថានទូតនានាក៏បានចូលរួមអបអរសាទរចំពោះការទទួលស្គាល់នេះផងដែរ។ សម្រាប់ប្រជាជននៅកម្ពុជា ការទទួលស្គាល់នេះគឺជាការដាស់តឿនឱ្យគ្រួសារខ្មែរបន្តថែរក្សា និងបន្តវេនប្រពៃណីអាពាហ៍ពិពាហ៍បុរាណរបស់ខ្លួន។",
-      "brief_en": "Traditional Khmer wedding rites have been officially inscribed on UNESCO's Intangible Cultural Heritage List. Following the inscription, Cambodia urged families to pass on the meaning of these wedding customs. Additionally, foreign embassies have joined in celebrating the UNESCO listing. For people in Cambodia, this means an official encouragement for families to actively preserve and hand down their traditional wedding heritage.",
-      "ai": "gemini-3.6-flash"
+      "brief_km": "ពិធីរៀបអាពាហ៍ពិពាហ៍ប្រពៃណីខ្មែរ ត្រូវបានចុះក្នុងបញ្ជីបេតិកភណ្ឌវប្បធម៌អរូបីនៃ យូណេស្កូ។ ស្ថានទូតនានាបានចូលរួមប្រារព្ធពិធីអបអរសាទរចំពោះការចុះបញ្ជីផ្លូវការមួយនេះ។ បន្ទាប់ពីការចុះបញ្ជីនេះ ប្រទេសកម្ពុជាបានជំរុញឱ្យគ្រួសារនានាជួយផ្ទេរ និងបន្តអត្ថន័យនៃពិធីរៀបអាពាហ៍ពិពាហ៍ខ្មែរ។ សម្រាប់ប្រជាជននៅកម្ពុជា នេះមានន័យថា គ្រួសារនានាត្រូវបានលើកទឹកចិត្តឱ្យបន្តថែរក្សា និងផ្ទេរអត្ថន័យនៃពិធីរៀបអាពាហ៍ពិពាហ៍ប្រពៃណីដល់ជំនាន់ក្រោយ។",
+      "brief_en": "Traditional Khmer wedding rites have been inscribed on the UNESCO Intangible Cultural Heritage List. Embassies have celebrated this official UNESCO listing. Following the recognition, Cambodia has urged families to pass on the meaning of Khmer wedding rites. For people in Cambodia, this means families are encouraged to preserve and pass down the cultural meaning of traditional wedding ceremonies.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "merged": [
+        "5c1801639c"
+      ]
     },
     {
       "key": "c25fd97b9b",
@@ -445,11 +460,12 @@
       ],
       "media": [],
       "global": false,
-      "title_km": "ប្រតិភូអគ្គរដ្ឋទូតអាស៊ានបំពេញទស្សនកិច្ចនៅរដ្ឋ West Bengal ដើម្បីស្វែងរកកិច្ចសហប្រតិបត្តិការពាណិជ្ជកម្ម និងទេសចរណ៍",
-      "title_en": "ASEAN Delegation Visits West Bengal to Explore Trade, Tourism, and Investment Ties",
-      "brief_km": "ប្រតិភូនៃអគ្គរដ្ឋទូតអាស៊ានបានបំពេញទស្សនកិច្ចនៅរដ្ឋ West Bengal នៃប្រទេសឥណ្ឌា។ ទស្សនកិច្ចនេះធ្វើឡើងដើម្បីស្វែងរកឱកាស និងកិច្ចសហប្រតិបត្តិការក្នុងវិស័យពាណិជ្ជកម្ម ការវិនិយោគ និងទេសចរណ៍។ បណ្តាញព័ត៌មាននានាបានរាយការណ៍ថា បេសកកម្មនេះមានគោលបំណងពង្រឹងទំនាក់ទំនងសេដ្ឋកិច្ច និងទេសចរណ៍រវាងភាគីទាំងពីរ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់សម្រាប់ប្រជាជននៅកម្ពុជានៅឡើយទេ នៅក្នុងអត្ថបទដែលបានផ្តល់ឱ្យនេះ។",
-      "brief_en": "A delegation of ASEAN envoys visited the state of West Bengal in India. The visit aimed to explore new avenues and cooperation in trade, investment, and tourism. News outlets reported that the delegation sought to boost economic and tourism ties with the region. There is no direct link to Cambodia reported yet in the provided text.",
-      "ai": "gemini-3.6-flash"
+      "title_km": "គណៈប្រតិភូអាស៊ានបំពេញទស្សនកិច្ចនៅរដ្ឋ West Bengal ដើម្បីស្វែងរកកិច្ចសហប្រតិបត្តិការពាណិជ្ជកម្ម វិនិយោគ និងទេសចរណ៍",
+      "title_en": "ASEAN Delegation Visits West Bengal to Explore Trade, Investment, and Tourism Cooperation",
+      "brief_km": "គណៈប្រតិភូអាស៊ានបានចុះបំពេញទស្សនកិច្ចនៅរដ្ឋ West Bengal។ ទស្សនកិច្ចនេះធ្វើឡើងដើម្បីស្វែងរកឱកាស និងកិច្ចសហប្រតិបត្តិការលើវិស័យពាណិជ្ជកម្ម វិនិយោគ និងទេសចរណ៍។ គណៈប្រតិភូមានគោលបំណងពង្រឹងទំនាក់ទំនងពាណិជ្ជកម្ម និងទេសចរណ៍រវាងភាគីទាំងពីរ។ ចំពោះអត្ថន័យសម្រាប់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់នៅឡើយទេ។",
+      "brief_en": "A delegation of ASEAN envoys has visited West Bengal. The visit aimed to explore new avenues and opportunities for trade, investment, and tourism cooperation. Outlets reported that the delegation sought to boost economic and tourism ties with West Bengal. Regarding what this means for people in Cambodia or Southeast Asia, no direct link has been reported yet.",
+      "ai": "gemini-3.6-flash",
+      "checked": true
     },
     {
       "key": "3dd420554c",
@@ -489,76 +505,7 @@
         }
       ],
       "global": false,
-      "title_km": "ឯកឧត្តម ប៉េង ពោធិ៍នា ចូលរួមកិច្ចប្រជុំរដ្ឋមន្ត្រីដឹកជញ្ជូនអាស៊ានលើកទី៣២ និងចុះហត្ថលេខាលើ MOU ផ្លូវហាយវេអាស៊ាន",
-      "title_en": "Minister Peng Ponea Attends 32nd ASEAN Transport Ministers Meeting and Signs ASEAN Highway MoU",
-      "brief_km": "នាព្រឹកថ្ងៃទី៣ ខែធ្នូ ឆ្នាំ២០២៦ ឯកឧត្តម ប៉េង ពោធិ៍នា រដ្ឋមន្ត្រីក្រសួងសាធារណការ និងដឹកជញ្ជូន បានដឹកនាំគណៈប្រតិភូកម្ពុជាចូលរួមកិច្ចប្រជុំពេញអង្គរដ្ឋមន្ត្រីដឹកជញ្ជូនអាស៊ានលើកទី៣២ នៅទីក្រុងតាហ្គាយតាយ។ កិច្ចប្រជុំនេះត្រូវបានធ្វើឡើងក្រោមអធិបតីភាព ឯកឧត្តម Vivencio B. Dizon រដ្ឋមន្ត្រីក្រសួងដឹកជញ្ជូន។ ក្នុងឱកាសនោះ លោករដ្ឋមន្ត្រី ក៏បានចុះហត្ថលេខាលើអនុស្សរណៈនៃការយោគយល់គ្នាស្ដីពីការអភិវឌ្ឍបណ្ដាញផ្លូវហាយវេអាស៊ានផងដែរ។ ទោះជាយ៉ាងណា មិនទាន់មានការរាយការណ៍អំពីផលប៉ះពាល់ផ្ទាល់ជាក់លាក់សម្រាប់ប្រជាពលរដ្ឋនៅកម្ពុជា ឬក្នុងតំបន់នៅក្នុងប្រភពអត្ថបទនេះនៅឡើយទេ។",
-      "brief_en": "On the morning of December 3, 2026, Cambodia's Minister of Public Works and Transport, H.E. Peng Ponea, led a delegation to attend the 32nd ASEAN Transport Ministers Plenary Meeting in Tagaytay City. The meeting was chaired by H.E. Vivencio B. Dizon, Minister of Transportation. During the event, Minister Peng Ponea also signed a Memorandum of Understanding on the development of the ASEAN Highway Network. No direct link to specific impacts on people in Cambodia or Southeast Asia has been reported yet in the provided text.",
-      "ai": "gemini-3.6-flash"
-    },
-    {
-      "key": "6ffb9b0b45",
-      "lang": "en",
-      "title": "Indonesia proposes US$0.27 per kWh for electricity exports to Singapore",
-      "outlets": 8,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "singapore",
-        "indonesia"
-      ],
-      "official": false,
-      "latest": "2026-12-03T13:40:48+00:00",
-      "first": "2026-12-03T10:51:11+00:00",
-      "refs": [
-        {
-          "source": "Indonesia Business Post",
-          "title": "Indonesia proposes US$0.27 per kWh for electricity exports to Singapore",
-          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQZHFzZUJPMHJwQzZhRVFBT0RZdzB6VmV6ZWMzQ1BhdFBmc0xrQ211NWRUbFhfYjBNOHR6UjAxdmFKVzJZUVJvRGhJb28wcFFXdXhXNzJNUjloZTNFMWgtTFlSOWpsNVFtZHRfdFQ5Vzhyd1VrdzZQTkJNRnkzSktFSV94eWpadVl0c2htenF2XzIzNkk3eGdwSWk3UllpX251b241dkFvTHBnZ2dMTGJ5b0lYdDNIajlKU3FSZ3dYcUl6OGplSkpvUFc4aw?oc=5"
-        },
-        {
-          "source": "Mothership",
-          "title": "Indonesia energy minister proposes S$0.35/kWh for green electricity exports to S'pore, says 'don't dictate to my country'",
-          "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5zRkNRQklIbnBYMkhIaGxDQWJ5YUlHYTFQMTh2T0Ffek8xT2xGUDIycHdBd2FaTkZ4V2tpOUMwRTFfd1ZhdWh1aFRXbVRQeVEtY0R4dUVFVnNEYTl5Y1ZQVWZ6WmJ0aHdqRmNoaXpmV1g?oc=5"
-        },
-        {
-          "source": "The Business Times",
-          "title": "Indonesia’s Bahlil proposes price of US$0.27 per kWh for electricity exports to Singapore",
-          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPdE9FZTdBRWtULW9LbUh5dFRTc094ZlQxRFBSRmVTMjNlT0hrQl9meVlEWXpLaHl6cW5aRWdrUVp0VWJCbzNOYXBnRDRUODFObzVta2F3LVI5Q0dGSDZjZUdtX3dvNC1vajlEZFhzRFRNUTgtWmFqY2JyVXA2ZFQxRlI2NzZOY1RzRkotVW5pU1kySldMdHNMTEtNUUNGRkVOU09ESnZDZ3UwOVBER042RThHSmU0YVhTa3I4RWlmalA2UQ?oc=5"
-        },
-        {
-          "source": "联合早报",
-          "title": "Indonesia proposes green electricity exports to Singapore at 27 US cents per kWh",
-          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQcXZDVTc3OTVzdnBKaDZjUTlRalBENWZaNlcwYXZEYzVvbkNCOGtGZkoxcXNwVEN5MXlJVFkxQThZbHJZcW1KLUhtZDlkcTJPc0tYdzhBYTdQSEk2UWxIbnJmNjJUSlNmamMxODBDZk0xeFJtZU1Hb005d09zNTdxWEZmYXFaanpDV2d4SFF3RnlwRXBzZ1BHT2laZjMwS2RnSTZIY1hqalcwMFd2?oc=5"
-        },
-        {
-          "source": "The Straits Times",
-          "title": "Indonesia’s Bahlil proposes price of 27 US cents per kWh for electricity exports to Singapore",
-          "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOdGU4alNiMEZYSzlCbUtIbnBLXzZDY1VscHRQZ0Rkdl9zM0ZULUJOajN0UUZjRnFrYXI4M3c4elBudUw4VEpjejJQYkYwT3l5TWRnVk5FT1psLVJzSzQ4R2tJVE9aY3VCWWhPWGF2QjdnaGlSNFF4eEw1R01yVEhOY0pfdW11TUVieGRVZmlkMm00OFNkRFg4SmozbVVybnJ3eGdhc3JLM1NlZU1uRVJaZVc4eVQxMHgzNVk0VTd4a2NUaGRWYkU5Z1NmM0hfUUk?oc=5"
-        },
-        {
-          "source": "The Jakarta Post",
-          "title": "Indonesia proposes ‘high’ 27-cent price tag on solar exports to Singapore - Regulations",
-          "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxPd0xnbzZfdjNfUG1vaFpjSzJ2QXVFVEI2Ym1FTzcwcGZLVnF2Zi1YMDFsaXduLWROYUdfWEEtbS05TFJ5cW5ad2plVHZld25tbkU0bTY2dlV1QVphblQ1dkI4b2pkaEhqWm9LVG9ZMEFKOV94UVNKS2hiZ2NteUlqSFB2VGM4dFVqQ0hacDFueFUyOEVrbWxxSjZnWmwweDUzTVVtTDhYX1dROXRteWJWVnYwM3VJRVVzcW9UNHRQZzlpeVc0YnpBUUhZc2QzeF84M3U2dlFtN1J1TWU0OHZsWG94ZTdFYkd2d1Q2b2hUVTBESHJETkRSYnVscHQ?oc=5"
-        },
-        {
-          "source": "ANTARA News",
-          "title": "Indonesia proposes 27-cent per kWh tariff for Singapore power exports",
-          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNRXhuLXVSU3dEZHBtVnVrdDlwVDgzRGJScGdYR2F5THJiS2pNdmNOVFNpZ2pfSTlic0ZRSjFfZk55Q1EzR1JKQzA1VnZWZXhLM0x1R3ZYQUhmTEhQaVVPODF1MnQ0UWZMRUlzM2JVb0lpMnR1SlBuZGx6djVZUl9HNVlDMTFmMFRUaUwxUWxBTkhBWVdfVHVUcFlBUUlwWmpWR2VsY0dEU3pMRnRfQ0g0btIBsAFBVV95cUxNRXhuLXVSU3dEZHBtVnVrdDlwVDgzRGJScGdYR2F5THJiS2pNdmNOVFNpZ2pfSTlic0ZRSjFfZk55Q1EzR1JKQzA1VnZWZXhLM0x1R3ZYQUhmTEhQaVVPODF1MnQ0UWZMRUlzM2JVb0lpMnR1SlBuZGx6djVZUl9HNVlDMTFmMFRUaUwxUWxBTkhBWVdfVHVUcFlBUUlwWmpWR2VsY0dEU3pMRnRfQ0g0bg?oc=5"
-        },
-        {
-          "source": "BusinessToday Malaysia",
-          "title": "Indonesia Proposes Higher Green Electricity Tariff Of US$0.27 kWh From Singapore",
-          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPMURKTmtST3JaaE5nOWJvaFVYaFBMWEpabEJpTnJ5Q1Z1bnlkZnZvcjU4MzV3Y3IxUXdEcHJ1cEtQWm1JMERZdlhXeEhrejNBMjQ4Tm1neUhmazVNVHVMSk5mcFRZdmFIeFRtOXI4eHZMcVV6Z3E0SVF6Zzl6TlpXS3doSU9XVDVMTGNjV3IteXQ1eHdLQmpyejhGN2ItdVE1RFBkX0YxWDI4LWEydlYwSjVEVUVFakFseFVITnk5eFhDQQ?oc=5"
-        }
-      ],
-      "media": [],
-      "global": false,
-      "title_km": "ឥណ្ឌូណេស៊ីស្នើតម្លៃ ០,២៧ ដុល្លារអាមេរិកក្នុងមួយគីឡូវ៉ាត់ម៉ោងសម្រាប់ការនាំចេញអគ្គិសនីបៃតងទៅសិង្ហបុរី",
-      "title_en": "Indonesia Proposes US$0.27 per kWh Tariff for Green Electricity Exports to Singapore",
-      "brief_km": "រដ្ឋមន្ត្រីថាមពលឥណ្ឌូណេស៊ី លោក Bahlil បានស្នើតម្លៃ ០,២៧ ដុល្លារអាមេរិក (ឬ ០,៣៥ ដុល្លារសិង្ហបុរី) ក្នុងមួយគីឡូវ៉ាត់ម៉ោង សម្រាប់ការនាំចេញអគ្គិសនីបៃតង និងថាមពលពន្លឺព្រះអាទិត្យទៅកាន់ប្រទេសសិង្ហបុរី។ សារព័ត៌មាននានាបានរាយការណ៍ថា តម្លៃនេះមានកម្រិតខ្ពស់ ហើយលោក Bahlil បានថ្លែងថាកុំបញ្ជាមកលើប្រទេសរបស់លោក។ ការស្នើនេះធ្វើឡើងក្នុងបរិបទនៃការជួញដូរថាមពលរវាងប្រទេសទាំងពីរក្នុងតំបន់អាស៊ីអាគ្នេយ៍។ មិនទាន់មានសេចក្តីរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ណាមួយមកកាន់ប្រទេសកម្ពុជានៅឡើយទេ។",
-      "brief_en": "Indonesia's Energy Minister Bahlil has proposed a tariff of US$0.27 (S$0.35) per kWh for green electricity and solar exports to Singapore. Media outlets described the proposed price tag as high, while Bahlil stated that other nations should not dictate to his country. This proposal concerns cross-border energy trade between the two Southeast Asian nations. No direct link to Cambodia has been reported yet.",
-      "ai": "gemini-3.6-flash"
+      "ai_failed": 1
     },
     {
       "key": "39b481665e",
@@ -601,11 +548,7 @@
         }
       ],
       "global": false,
-      "title_km": "មហាសន្និបាតធុរជនចិនទៀជីវពិភពលោក លើកទី១១ និងពិព័រណ៍ឧស្សាហកម្ម ត្រូវបានបើកធ្វើនៅកម្ពុជា",
-      "title_en": "11th World Teochew Businessmen Convention and Industry Expo Held in Cambodia",
-      "brief_km": "ធុរជនចិនទៀជីវមកពីជុំវិញពិភពលោក បានជួបជុំគ្នានៅកម្ពុជា ក្នុងមហាសន្និបាតធុរជនចិនទៀជីវពិភពលោក លើកទី១១ និងពិធីបើកពិព័រណ៍ឧស្សាហកម្មចិនទៀជីវពិភពលោក ដែលប្រព្រឹត្តទៅរយៈពេល ៣ថ្ងៃ ចាប់ពីថ្ងៃទី៣ ដល់ថ្ងៃទី៥ ខែធ្នូ ឆ្នាំ២០២៦ នៅមជ្ឈមណ្ឌលសន្និបាត។ ឧបនាយករដ្ឋមន្ត្រីប្រចាំការ វង្សី វិស្សុត បានអញ្ជើញជាអធិបតីក្នុងពិធីបើក ក្រោមប្រធានបទ «សន្ទុះរលកនៃសហគ្រិនភាពទៀជីវ ពីតំបន់មេគង្គ តភ្ជាប់ទៅកាន់ពិភពលោក»។ ព្រឹត្តិការណ៍នេះរៀបចំឡើងសម្រាប់ការពង្រីកអាជីវកម្មទៅកាន់ទីផ្សារអន្តរជាតិ។ សម្រាប់ប្រជាជននៅកម្ពុជា និងក្នុងតំបន់ ព្រឹត្តិការណ៍នេះត្រូវបានរំពឹងថានឹងជួយពង្រីកបណ្តាញវិនិយោគពីតំបន់មេគង្គទៅកាន់ពិភពលោក។",
-      "brief_en": "Chinese Teochew businesspeople from around the world gathered in Cambodia for the 11th World Teochew Businessmen Convention and the World Teochew Industry Expo, held over three days from December 3 to 5, 2026, at a convention center. Permanent Deputy Prime Minister Vongsey Vissoth presided over the opening ceremony under the theme \"The Surge of Teochew Entrepreneurship: From the Mekong Region to the World.\" The event was organized to support business expansion into international markets. For people in Cambodia and the broader region, this gathering aims to expand investment networks from the Mekong region to the world.",
-      "ai": "gemini-3.6-flash"
+      "ai_failed": 1
     },
     {
       "key": "9077be9c17",
@@ -645,11 +588,73 @@
         }
       ],
       "media": [],
-      "title_km": "លោកជំទាវបណ្ឌិត ពេជ ចន្ទមុន្នី ហ៊ុនម៉ាណែត អញ្ជើញមកដល់កម្ពុជាវិញ ក្រោយ «អាពាហ៍ពិពាហ៍ខ្មែរ» ត្រូវបានចុះក្នុងបញ្ជីបេតិកភណ្ឌវប្បធម៌អរូបី",
-      "title_en": "Dr. Pich Chanmony Hun Manet Returns to Cambodia Following Successful Listing of 'Khmer Marriage' as Cultural Heritage",
-      "brief_km": "លោកជំទាវបណ្ឌិត ពេជ ចន្ទមុន្នី ហ៊ុនម៉ាណែត បានដឹកនាំគណៈប្រតិភូកម្ពុជា ចូលរួមកិច្ចប្រជុំពាក់ព័ន្ធនឹងការចុះ «អាពាហ៍ពិពាហ៍ខ្មែរ» ក្នុងបញ្ជីបេតិកភណ្ឌវប្បធម៌អរូបី។ ក្រោយទទួលបានជោគជ័យជាប្រវត្តិសាស្ត្រក្នុងការដាក់បញ្ចូល «អាពាហ៍ពិពាហ៍ខ្មែរ» ជាបេតិកភណ្ឌវប្បធម៌អរូបីរបស់មនុស្សជាតិ លោកជំទាវបានចាកចេញពីទីក្រុងសៀមិន ហើយបានអញ្ជើញមកដល់មាតុប្រទេសវិញ។ សម្រាប់ប្រជាជនកម្ពុជា ព្រឹត្តិការណ៍នេះគឺជាការដាក់បញ្ចូលប្រពៃណីអាពាហ៍ពិពាហ៍ខ្មែរជាផ្លូវការទៅក្នុងបញ្ជីបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ។",
-      "brief_en": "Dr. Pich Chanmony Hun Manet led a Cambodian delegation to attend a meeting regarding the listing of 'Khmer Marriage' in the intangible cultural heritage list. Following the historic success in inscribing 'Khmer Marriage' as Intangible Cultural Heritage of Humanity, she departed from Xiamen City and returned to Cambodia. For the people of Cambodia, this event marks the official inclusion of traditional Khmer marriage into humanity's intangible cultural heritage.",
-      "ai": "gemini-3.6-flash"
+      "ai_failed": 1
+    },
+    {
+      "key": "dc950e6302",
+      "lang": "en",
+      "title": "Indonesia energy minister proposes S$0.35/kWh for green electricity exports to S'pore, says 'don't dictate to my country'",
+      "outlets": 8,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "indonesia",
+        "singapore"
+      ],
+      "official": false,
+      "latest": "2026-12-03T10:50:45+00:00",
+      "first": "2026-12-03T10:50:45+00:00",
+      "refs": [
+        {
+          "source": "Mothership",
+          "title": "Indonesia energy minister proposes S$0.35/kWh for green electricity exports to S'pore, says 'don't dictate to my country'",
+          "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5zRkNRQklIbnBYMkhIaGxDQWJ5YUlHYTFQMTh2T0Ffek8xT2xGUDIycHdBd2FaTkZ4V2tpOUMwRTFfd1ZhdWh1aFRXbVRQeVEtY0R4dUVFVnNEYTl5Y1ZQVWZ6WmJ0aHdqRmNoaXpmV1g?oc=5"
+        },
+        {
+          "source": "The Business Times",
+          "title": "Indonesia’s Bahlil proposes price of US$0.27 per kWh for electricity exports to Singapore",
+          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPdE9FZTdBRWtULW9LbUh5dFRTc094ZlQxRFBSRmVTMjNlT0hrQl9meVlEWXpLaHl6cW5aRWdrUVp0VWJCbzNOYXBnRDRUODFObzVta2F3LVI5Q0dGSDZjZUdtX3dvNC1vajlEZFhzRFRNUTgtWmFqY2JyVXA2ZFQxRlI2NzZOY1RzRkotVW5pU1kySldMdHNMTEtNUUNGRkVOU09ESnZDZ3UwOVBER042RThHSmU0YVhTa3I4RWlmalA2UQ?oc=5"
+        },
+        {
+          "source": "联合早报",
+          "title": "Indonesia proposes green electricity exports to Singapore at 27 US cents per kWh",
+          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQcXZDVTc3OTVzdnBKaDZjUTlRalBENWZaNlcwYXZEYzVvbkNCOGtGZkoxcXNwVEN5MXlJVFkxQThZbHJZcW1KLUhtZDlkcTJPc0tYdzhBYTdQSEk2UWxIbnJmNjJUSlNmamMxODBDZk0xeFJtZU1Hb005d09zNTdxWEZmYXFaanpDV2d4SFF3RnlwRXBzZ1BHT2laZjMwS2RnSTZIY1hqalcwMFd2?oc=5"
+        },
+        {
+          "source": "The Straits Times",
+          "title": "Indonesia’s Bahlil proposes price of 27 US cents per kWh for electricity exports to Singapore",
+          "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOdGU4alNiMEZYSzlCbUtIbnBLXzZDY1VscHRQZ0Rkdl9zM0ZULUJOajN0UUZjRnFrYXI4M3c4elBudUw4VEpjejJQYkYwT3l5TWRnVk5FT1psLVJzSzQ4R2tJVE9aY3VCWWhPWGF2QjdnaGlSNFF4eEw1R01yVEhOY0pfdW11TUVieGRVZmlkMm00OFNkRFg4SmozbVVybnJ3eGdhc3JLM1NlZU1uRVJaZVc4eVQxMHgzNVk0VTd4a2NUaGRWYkU5Z1NmM0hfUUk?oc=5"
+        },
+        {
+          "source": "The Jakarta Post",
+          "title": "Indonesia proposes ‘high’ 27-cent price tag on solar exports to Singapore - Regulations",
+          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPNG1MQVVFQmxtdDA0NkxiNDFWODdRN2daM25teEs2WG5iM1ZJTm1HSEVHaUxINDNJc3NwdXhLdGE4TXJmVjJyNEhvcFlHb1UxcWNINW54NlFOcXhDODFKc0dXOXZYbkhXREhoT3NadG0yWExCMzBJaEpfcnFmd2I5YTBKSjY3cFpLMTNjZ3otdXk0NTE5c0VBTnlfcjlYVkJNNnk1aDdTQktjOFplMmg3M2NFSW9ndjRFWm1YX294OA?oc=5"
+        },
+        {
+          "source": "BusinessToday Malaysia",
+          "title": "Indonesia Proposes Higher Green Electricity Tariff Of US$0.27 kWh From Singapore",
+          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPMURKTmtST3JaaE5nOWJvaFVYaFBMWEpabEJpTnJ5Q1Z1bnlkZnZvcjU4MzV3Y3IxUXdEcHJ1cEtQWm1JMERZdlhXeEhrejNBMjQ4Tm1neUhmazVNVHVMSk5mcFRZdmFIeFRtOXI4eHZMcVV6Z3E0SVF6Zzl6TlpXS3doSU9XVDVMTGNjV3IteXQ1eHdLQmpyejhGN2ItdVE1RFBkX0YxWDI4LWEydlYwSjVEVUVFakFseFVITnk5eFhDQQ?oc=5"
+        },
+        {
+          "source": "ANTARA News",
+          "title": "Indonesia proposes 27-cent per kWh tariff for Singapore power exports",
+          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNRXhuLXVSU3dEZHBtVnVrdDlwVDgzRGJScGdYR2F5THJiS2pNdmNOVFNpZ2pfSTlic0ZRSjFfZk55Q1EzR1JKQzA1VnZWZXhLM0x1R3ZYQUhmTEhQaVVPODF1MnQ0UWZMRUlzM2JVb0lpMnR1SlBuZGx6djVZUl9HNVlDMTFmMFRUaUwxUWxBTkhBWVdfVHVUcFlBUUlwWmpWR2VsY0dEU3pMRnRfQ0g0btIBsAFBVV95cUxNRXhuLXVSU3dEZHBtVnVrdDlwVDgzRGJScGdYR2F5THJiS2pNdmNOVFNpZ2pfSTlic0ZRSjFfZk55Q1EzR1JKQzA1VnZWZXhLM0x1R3ZYQUhmTEhQaVVPODF1MnQ0UWZMRUlzM2JVb0lpMnR1SlBuZGx6djVZUl9HNVlDMTFmMFRUaUwxUWxBTkhBWVdfVHVUcFlBUUlwWmpWR2VsY0dEU3pMRnRfQ0g0bg?oc=5"
+        },
+        {
+          "source": "Indonesia Business Post",
+          "title": "Indonesia proposes US$0.27 per kWh for electricity exports to Singapore",
+          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQZHFzZUJPMHJwQzZhRVFBT0RZdzB6VmV6ZWMzQ1BhdFBmc0xrQ211NWRUbFhfYjBNOHR6UjAxdmFKVzJZUVJvRGhJb28wcFFXdXhXNzJNUjloZTNFMWgtTFlSOWpsNVFtZHRfdFQ5Vzhyd1VrdzZQTkJNRnkzSktFSV94eWpadVl0c2htenF2XzIzNkk3eGdwSWk3UllpX251b241dkFvTHBnZ2dMTGJ5b0lYdDNIajlKU3FSZ3dYcUl6OGplSkpvUFc4aw?oc=5"
+        }
+      ],
+      "media": [],
+      "global": false,
+      "title_km": "ឥណ្ឌូណេស៊ីស្នើតម្លៃ ០.២៧ ដុល្លារអាមេរិក ក្នុងមួយគីឡូវ៉ាត់ម៉ោង សម្រាប់ការនាំចេញអគ្គិសនីបៃតងទៅសិង្ហបុរី",
+      "title_en": "Indonesia Proposes Price of US$0.27 per kWh for Green Electricity Exports to Singapore",
+      "brief_km": "រដ្ឋមន្ត្រីថាមពលឥណ្ឌូណេស៊ី Bahlil បានស្នើឡើងនូវតម្លៃ ០.២៧ ដុល្លារអាមេរិក ក្នុងមួយគីឡូវ៉ាត់ម៉ោង សម្រាប់ការនាំចេញអគ្គិសនីបៃតងទៅកាន់ប្រទេសសិង្ហបុរី។ ប្រភពព័ត៌មានបានរាយការណ៍ថា តម្លៃដែលបានស្នើឡើងសម្រាប់ការនាំចេញថាមពលពន្លឺព្រះអាទិត្យនេះ គឺ ២៧ សេនអាមេរិក ឬ ០.៣៥ ដុល្លារសិង្ហបុរី ក្នុងមួយគីឡូវ៉ាត់ម៉ោង ដែលត្រូវបានពិពណ៌នាថាជាតម្លៃខ្ពស់។ រដ្ឋមន្ត្រីរូបនេះបានថ្លែងថា «កុំបញ្ជាមកលើប្រទេសរបស់ខ្ញុំ» ពាក់ព័ន្ធនឹងសំណើនេះ។ បច្ចុប្បន្ន មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់សម្រាប់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
+      "brief_en": "Indonesia's Energy Minister Bahlil has proposed a price of US$0.27 per kWh for green electricity exports to Singapore. Reports describe the proposed tariff on solar power exports as a higher price tag of 27 US cents or S$0.35 per kWh. The minister stated \"don't dictate to my country\" regarding the energy export proposal. Currently, there is no direct link reported yet regarding what this means for people in Cambodia or Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true
     },
     {
       "key": "a2ab52f01c",
@@ -679,11 +684,7 @@
         }
       ],
       "media": [],
-      "title_km": "គណៈប្រតិភូ និងវិនិយោគិនចិនធ្វើទស្សនកិច្ចសិក្សាអំពីសក្តានុពលវិនិយោគនៅខេត្តកំពត",
-      "title_en": "Chinese Delegation and Investors Visit Kampot to Study Investment Potential",
-      "brief_km": "គណៈប្រតិភូ និងក្រុមអ្នកវិនិយោគិនចិនបានចុះធ្វើទស្សនកិច្ចសិក្សាអំពីសក្តានុពលវិនិយោគនៅក្នុងខេត្តកំពត។ ការចុះទស្សនកិច្ចសិក្សានេះត្រូវបានរាយការណ៍ដោយប្រព័ន្ធផ្សព្វផ្សាយ CNC និង TVK។ ចំពោះផលប៉ះពាល់ ឬទំនាក់ទំនងផ្ទាល់សម្រាប់ប្រជាជននៅកម្ពុជា ឬក្នុងតំបន់អាស៊ីអាគ្នេយ៍ មិនទាន់មានការរាយការណ៍នៅក្នុងប្រភពនៅឡើយទេ។",
-      "brief_en": "A delegation and group of Chinese investors conducted a study visit regarding investment potential in Kampot province. Both CNC and TVK reported on this study visit by the Chinese representatives. There is no direct link or impact for people in Cambodia or Southeast Asia reported yet in the text.",
-      "ai": "gemini-3.6-flash"
+      "ai_failed": 1
     },
     {
       "key": "6cdf45ded7",
@@ -730,11 +731,7 @@
       ],
       "media": [],
       "global": false,
-      "title_km": "ក្រុមហ៊ុនអាកាសចរណ៍ SAS និង Bangkok Airways ចុះកិច្ចព្រមព្រៀងជើងហោះហើររួមគ្នាតភ្ជាប់តំបន់ស្កង់ឌីណាវ ថៃ និងកម្ពុជា",
-      "title_en": "SAS and Bangkok Airways Partner for Codeshare Flights Connecting Scandinavia, Thailand, and Cambodia",
-      "brief_km": "ក្រុមហ៊ុនអាកាសចរណ៍ SAS និង Bangkok Airways បានប្រកាសចាប់ដៃគូសហការលើជើងហោះហើររួមគ្នា (codeshare) តាមរយៈទីក្រុងបាងកក។ កិច្ចព្រមព្រៀងនេះអនុញ្ញាតឱ្យអ្នកធ្វើដំណើរអាចកក់សំបុត្រតែមួយសម្រាប់ការធ្វើដំណើររវាងតំបន់ស្កង់ឌីណាវ និងគោលដៅសំខាន់ៗនៅអាស៊ីអាគ្នេយ៍។ គោលដៅទាំងនោះរួមមានទីក្រុងឈៀងម៉ៃ ភូកេត កោះសមុយ ក្នុងប្រទេសថៃ និងគោលដៅនានានៅក្នុងប្រទេសកម្ពុជា។ សម្រាប់ប្រជាជននៅកម្ពុជា និងអាស៊ីអាគ្នេយ៍ កិច្ចព្រមព្រៀងនេះផ្តល់ភាពងាយស្រួលក្នុងការធ្វើដំណើរតាមផ្លូវអាកាស និងបង្កើនការតភ្ជាប់រវាងតំបន់នេះទៅកាន់តំបន់ស្កង់ឌីណាវលើសំបុត្រតែមួយ។",
-      "brief_en": "Airlines SAS and Bangkok Airways have announced a codeshare partnership connecting flights via Bangkok. The agreement allows passengers to travel between Scandinavia and key destinations in Thailand and Southeast Asia on a single ticket. Destinations covered under the partnership include Chiang Mai, Phuket, Koh Samui, as well as locations in Cambodia. For people in Cambodia and Southeast Asia, this agreement simplifies air travel and enhances connectivity between the region and Scandinavia using a single ticket.",
-      "ai": "gemini-3.6-flash"
+      "ai_failed": 1
     },
     {
       "key": "ad4a02d6d3",
@@ -763,11 +760,12 @@
         }
       ],
       "media": [],
-      "title_km": "ប្រទេសថៃក្រើនរំលឹកដល់និយោជក និងពលករចំណាកស្រុកឱ្យពន្យារអាជ្ញាប័ណ្ណធ្វើការត្រឹមថ្ងៃទី ១១ ខែធ្នូ",
+      "title_km": "ប្រទេសថៃរំលឹកឱ្យនិយោជក និងពលករចំណាកស្រុកបន្តអាជ្ញាប័ណ្ណធ្វើការត្រឹមថ្ងៃទី 11 ខែធ្នូ",
       "title_en": "Thailand Urges Employers and Migrant Workers to Renew Permits by December 11",
-      "brief_km": "អាជ្ញាធរថៃបានក្រើនរំលឹកដល់និយោជក និងពលករចំណាកស្រុក ឱ្យពន្យារអាជ្ញាប័ណ្ណធ្វើការងាររបស់ពួកគេ។ ឱសានវាទសម្រាប់ការចុះឈ្មោះពន្យារប័ណ្ណនេះ គឺត្រឹមថ្ងៃទី ១១ ខែធ្នូ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់មកកាន់ប្រទេសកម្ពុជានៅក្នុងអត្ថបទនេះនៅឡើយទេ។",
-      "brief_en": "Thailand has warned migrant workers and urged employers to renew work permits. The deadline set for the permit renewal is December 11. No direct link to Cambodia is reported in the provided text yet.",
-      "ai": "gemini-3.6-flash"
+      "brief_km": "ប្រទេសថៃបានចេញការព្រមាន និងជំរុញឱ្យនិយោជករៀបចំបន្តអាជ្ញាប័ណ្ណធ្វើការងារសម្រាប់ពលករចំណាកស្រុក។ ការបន្តអាជ្ញាប័ណ្ណធ្វើការងារនេះ ត្រូវធ្វើឡើងឱ្យបានត្រឹមថ្ងៃទី 11 ខែធ្នូ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់សម្រាប់ប្រជាជននៅកម្ពុជា ឬតំបន់អាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
+      "brief_en": "Thailand has issued warnings urging employers and migrant workers to renew work permits. The deadline for renewing permits for migrant workers is set for December 11. There is no direct link reported yet for people in Cambodia or Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true
     },
     {
       "key": "6ec1cd1008",
@@ -813,11 +811,12 @@
       ],
       "media": [],
       "global": false,
-      "title_km": "ADB អនុម័តកម្ចី ៥២,២ លានដុល្លារ ដើម្បីកែលម្អនិងសាងសង់មន្ទីរពេទ្យនៅកម្ពុជា",
+      "title_km": "ADB អនុម័តប្រាក់កម្ចី $52.2 million ដើម្បីសាងសង់ និងលើកកម្ពស់មន្ទីរពេទ្យនៅកម្ពុជា",
       "title_en": "ADB Approves $52.2 Million Loan to Build and Upgrade Hospitals in Cambodia",
-      "brief_km": "ធនាគារអភិវឌ្ឍន៍អាស៊ី (ADB) បានអនុម័តផ្តល់កម្ចីចំនួន ៥២,២ លានដុល្លារអាមេរិក ដល់ប្រទេសកម្ពុជា។ ថវិកានេះនឹងត្រូវយកទៅប្រើប្រាស់សម្រាប់សាងសង់ និងកែលម្អមន្ទីរពេទ្យខេត្តចំនួនប្រាំមួយ នៅក្នុងប្រទេស។ គម្រោងនេះមានគោលដៅពង្រីកការផ្តល់សេវាថែទាំសុខភាពឱ្យកាន់តែមានគុណភាព។ សម្រាប់ប្រជាជនកម្ពុជា គម្រោងនេះមានន័យថានឹងទទួលបានការសម្រួលដល់ការទទួលបានសេវាថែទាំសុខភាពដែលមានគុណភាព និងការអភិវឌ្ឍមន្ទីរពេទ្យនៅតាមបណ្តាខេត្ត។",
-      "brief_en": "The Asian Development Bank (ADB) has approved a $52.2 million loan for Cambodia. The funding will be used to build and upgrade six provincial hospitals across the country. The initiative aims to expand the coverage of quality healthcare services. For people in Cambodia, this means improved provincial hospital facilities and broader access to quality medical care.",
-      "ai": "gemini-3.6-flash"
+      "brief_km": "ធនាគារអភិវឌ្ឍន៍អាស៊ី (ADB) បានអនុម័តប្រាក់កម្ចីចំនួន $52.2 million ដើម្បីគាំទ្រដល់ការអភិវឌ្ឍវិស័យសុខាភិបាលនៅកម្ពុជា។ ថវិកានេះនឹងត្រូវយកទៅប្រើប្រាស់សម្រាប់ការសាងសង់ និងលើកកម្ពស់មន្ទីរពេទ្យចំនួន ៦ រួមទាំងការកែលម្អមន្ទីរពេទ្យនៅតាមខេត្តផងដែរ។ គម្រោងនេះមានគោលបំណងពង្រីកសេវាថែទាំសុខភាព និងលើកកម្ពស់គុណភាពនៃការព្យាបាលនៅក្នុងប្រទេស។ សម្រាប់ប្រជាជននៅកម្ពុជា គម្រោងនេះនឹងជួយបង្កើនលទ្ធភាពទទួលបានសេវាថែទាំសុខភាពដែលមានគុណភាព និងហេដ្ឋារចនាសម្ព័ន្ធមន្ទីរពេទ្យកាន់តែប្រសើរ។",
+      "brief_en": "The Asian Development Bank (ADB) has approved a $52.2 million loan to expand and upgrade healthcare infrastructure in Cambodia. The funding will be used to build and upgrade six hospitals, with a focus on provincial facility expansion. The project aims to enhance the quality and reach of healthcare services across the country. For people in Cambodia, this means improved access to quality medical care and upgraded healthcare facilities.",
+      "ai": "gemini-3.6-flash",
+      "checked": true
     },
     {
       "key": "1c2dd91c0d",
@@ -871,11 +870,12 @@
       ],
       "media": [],
       "global": true,
-      "title_km": "វិនិយោគិនរឿងព្រេងនិទានអាមេរិក លោក Warren Buffett ទទួលមរណភាពក្នុងជន្មាយុ ៩៦ ឆ្នាំ",
-      "title_en": "Legendary American Investor Warren Buffett Dies at 96",
-      "brief_km": "មហាសេដ្ឋី និងជាវិនិយោគិនរឿងព្រេងនិទានអាមេរិក លោក Warren Buffett បានទទួលមរណភាពកាលពីថ្ងៃអង្គារ ក្នុងជន្មាយុ ៩៦ ឆ្នាំ។ លោកបានប្រែក្លាយរោងចក្រកាត់ដេរ New England ដែលបរាជ័យ ទៅជាក្រុមហ៊ុន Berkshire Hathaway និងបានក្លាយជាវិនិយោគិនជោគជ័យបំផុតម្នាក់ក្នុងប្រវត្តិសាស្ត្រហិរញ្ញវត្ថុ។ មេដឹកនាំធុរកិច្ច រួមទាំងអគ្គនាយកប្រតិបត្តិក្រុមហ៊ុន JPMorgan លោក Jamie Dimon បានចូលរួមសម្តែងការសោកស្តាយ និងកោតសរសើរចំពោះភាពប៉ិនប្រសប់ ព្រមទាំងសុចរិតភាពរបស់លោក។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ណាមួយរវាងព្រឹត្តិការណ៍នេះ ជាមួយប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
-      "brief_en": "United States billionaire and investing legend Warren Buffett died at the age of 96 on Tuesday. Buffett turned a failing New England textile mill into Berkshire Hathaway, becoming one of the most successful investors in financial history. Business leaders, including JPMorgan CEO Jamie Dimon, paid tribute to his acumen, integrity, and extraordinary investment record. There is no direct link to Cambodia or Southeast Asia reported yet.",
-      "ai": "gemini-3.6-flash"
+      "title_km": "អ្នកវិនិយោគដ៏ល្បីល្បាញ Warren Buffett ទទួលមរណភាពក្នុងជន្មាយុ 96 ឆ្នាំ",
+      "title_en": "Legendary Investor Warren Buffett Dies at Age 96",
+      "brief_km": "លោក Warren Buffett ដែលជាអ្នកវិនិយោគដ៏ល្បីល្បាញ និងជាមហាសេដ្ឋីនៃក្រុមហ៊ុន Berkshire Hathaway បានទទួលមរណភាពក្នុងជន្មាយុ 96 ឆ្នាំ។ បណ្តាញសារព័ត៌មានជាច្រើនក្នុងតំបន់បានរាយការណ៍អំពីការបាត់បង់ជីវិតរបស់អ្នកវិនិយោគអាមេរិកដ៏ល្បីល្បាញរូបនេះ។ ទោះជាយ៉ាងណា របាយការណ៍ទាំងនោះមិនបានផ្តល់ព័ត៌មានលម្អិតបន្ថែមឡើយ។ មិនទាន់មានសេចក្តីរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ណាមួយមកកាន់ប្រទេសកម្ពុជា ឬតំបន់អាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
+      "brief_en": "Investing legend and billionaire Warren Buffett of Berkshire Hathaway has died at the age of 96. Multiple regional news outlets reported the passing of the legendary American investor. No further details were provided in the news headlines. There is no direct link to Cambodia or Southeast Asia reported yet.",
+      "ai": "gemini-3.6-flash",
+      "checked": true
     }
   ]
 }
