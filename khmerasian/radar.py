@@ -392,8 +392,9 @@ def publish(data: dict, cfg: dict) -> dict:
             for f in ("merged", "updated", "photo", "photo_words"):
                 if o.get(f) and not n.get(f):
                     n[f] = o[f]
-        elif (o.get("latest") or "") >= cutoff:
-            merged[o["key"]] = o
+        elif (o.get("latest") or "") >= cutoff and (rc.get("publish_sensitive", False) or not hits(
+                cfg.get("sensitive") or [], " ".join([o.get("title") or "", o.get("title_en") or ""] + [r["title"] for r in o["refs"]]))):
+            merged[o["key"]] = o                     # (a story that is now ⚠️ under new rules leaves the site)
     stories = sorted(merged.values(), key=lambda s: s["latest"] or "", reverse=True)[: rc.get("archive_max", 200)]
     from .brief import add_briefs                    # AI summaries (labelled), only if GEMINI_API_KEY is set
     old_by_key = {o["key"]: o for o in old}
