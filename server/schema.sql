@@ -55,3 +55,36 @@ CREATE TABLE IF NOT EXISTS story_flags (
   state      TEXT NOT NULL,          -- 'hidden' (waits for the editor), 'ok' (editor checked), 'removed' (editor removed the summary)
   updated    INTEGER NOT NULL
 );
+
+-- Comments on any story or post of the site (sign-in with Telegram needed to write; anyone can read).
+CREATE TABLE IF NOT EXISTS comments (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  story      TEXT NOT NULL,          -- the site's post id (e.g. 'r<key>' for a talking point, 'u<id>' for a reader post)
+  parent     INTEGER,                -- the comment this one answers
+  user_id    INTEGER NOT NULL,
+  text       TEXT NOT NULL,
+  status     TEXT NOT NULL,          -- 'public', 'pending', 'removed'
+  held_why   TEXT,
+  created    INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS comments_story ON comments (story, created);
+CREATE TABLE IF NOT EXISTS comment_reports (
+  comment_id INTEGER NOT NULL,
+  user_id    INTEGER NOT NULL,
+  created    INTEGER NOT NULL,
+  PRIMARY KEY (comment_id, user_id)
+);
+-- Likes (no sign-in needed: one like per reader, told apart like story_reports).
+CREATE TABLE IF NOT EXISTS likes (
+  story      TEXT NOT NULL,
+  who        TEXT NOT NULL,
+  created    INTEGER NOT NULL,
+  PRIMARY KEY (story, who)
+);
+-- The editor's corrected text for an AI summary that readers reported.
+CREATE TABLE IF NOT EXISTS story_edits (
+  story      TEXT PRIMARY KEY,
+  text_km    TEXT NOT NULL,
+  text_en    TEXT NOT NULL,
+  updated    INTEGER NOT NULL
+);

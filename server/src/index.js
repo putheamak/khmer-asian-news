@@ -60,11 +60,14 @@ async function route(req, env) {
   if (m === "POST" && p === "/api/auth/sms") throw fail("SMS sign-in is not available yet; please sign in with Telegram", 501);
   if (m === "GET" && p === "/api/feed") return feed(url, env);
   if (m === "GET" && p === "/api/story-flags") return storyFlags(env);
+  if (m === "GET" && p === "/api/counts") return counts(env);
   let mm;
   if (m === "GET" && (mm = p.match(/^\/api\/users\/(\d+)$/))) return profile(req, env, +mm[1]);
   const me = await currentUser(req, env);
   if (m === "GET" && p === "/api/me") return json({ user: me ? publicUser(me, env, true) : null });
   if (m === "POST" && p === "/api/logout") return logout(req, env);
+  if (m === "GET" && p === "/api/comments") return listComments(url, env, me);
+  if (m === "POST" && (mm = p.match(/^\/api\/likes\/([\w-]{1,48})$/))) return like(req, env, me, mm[1]);
   if (m === "POST" && (mm = p.match(/^\/api\/stories\/([\w-]{1,40})\/report$/))) return storyReport(req, env, me, mm[1]);
   if (m === "POST" && (mm = p.match(/^\/api\/stories\/([\w-]{1,40})\/check$/))) {
     if (!isEditor(me, env)) throw fail("editors only", 403);
@@ -73,11 +76,15 @@ async function route(req, env) {
   if (!me) throw fail("please sign in", 401);
   if (me.banned) throw fail("this account cannot post", 403);
   if (m === "POST" && p === "/api/posts") return createPost(req, env, me);
+  if (m === "POST" && p === "/api/comments") return createComment(req, env, me);
+  if (m === "DELETE" && (mm = p.match(/^\/api\/comments\/(\d+)$/))) return deleteComment(env, me, +mm[1]);
+  if (m === "POST" && (mm = p.match(/^\/api\/comments\/(\d+)\/report$/))) return reportComment(env, me, +mm[1]);
   if (m === "DELETE" && (mm = p.match(/^\/api\/posts\/(\d+)$/))) return deletePost(env, me, +mm[1]);
   if (m === "POST" && (mm = p.match(/^\/api\/posts\/(\d+)\/report$/))) return report(env, me, +mm[1]);
   if (!isEditor(me, env)) throw fail("editors only", 403);
   if (m === "GET" && p === "/api/mod") return modQueue(env);
   if (m === "POST" && (mm = p.match(/^\/api\/mod\/(\d+)$/))) return moderate(req, env, +mm[1]);
+  if (m === "POST" && (mm = p.match(/^\/api\/mod\/comments\/(\d+)$/))) return moderateComment(req, env, +mm[1]);
   throw fail("not found", 404);
 }
 
@@ -232,20 +239,21 @@ async function report(env, me, id) {
 
 // ---------- reports of wrong AI summaries on talking points ----------
 const STORY_REPORTS_TO_HIDE = 2;
+async function readerId(req, env, me) {
+  if (me) return "u" + me.id;
+  const ip = req.headers.get("CF-Connecting-IP") || "unknown";
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("kan-story:" + (env.REPORT_SALT || "khmerasian") + ":" + ip));
+  return "h" + [...new Uint8Array(d)].slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
 async function storyReport(req, env, me, story) {
-  let who = me ? "u" + me.id : null;
-  if (!who) {
-    const ip = req.headers.get("CF-Connecting-IP") || "unknown";
-    const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("kan-story:" + (env.REPORT_SALT || "khmerasian") + ":" + ip));
-    who = "h" + [...new Uint8Array(d)].slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
-  }
+  const who = await readerId(req, env, me);
   const db = env.DB;
   const day = await db.prepare("SELECT COUNT(*) AS n FROM story_reports WHERE who = ? AND created > ?").bind(who, now() - DAY).first();
   if (day.n >= 20) throw fail("too many reports today", 429);
   await db.prepare("INSERT OR IGNORE INTO story_reports (story, who, created) VALUES (?, ?, ?)").bind(story, who, now()).run();
   const r = await db.prepare("SELECT COUNT(*) AS n FROM story_reports WHERE story = ?").bind(story).first();
   const f = await db.prepare("SELECT state FROM story_flags WHERE story = ?").bind(story).first();
-  if (r.n >= STORY_REPORTS_TO_HIDE && (!f || f.state === "ok"))
+  if (r.n >= STORY_REPORTS_TO_HIDE && (!f || f.state === "ok" || f.state === "edited"))
     await db.prepare("INSERT INTO story_flags (story, state, updated) VALUES (?, 'hidden', ?) ON CONFLICT(story) DO UPDATE SET state = 'hidden', updated = excluded.updated").bind(story, now()).run();
   return json({ ok: true });
 }
@@ -253,15 +261,106 @@ async function storyFlags(env) {
   const { results } = await env.DB.prepare(`SELECT r.story AS key, COUNT(*) AS reports, f.state AS state FROM story_reports r
       LEFT JOIN story_flags f ON f.story = r.story GROUP BY r.story
       UNION SELECT f.story, 0, f.state FROM story_flags f WHERE f.story NOT IN (SELECT story FROM story_reports)`).all();
-  return json({ flags: results }, 200, { "Cache-Control": "max-age=60" });
+  const ed = await env.DB.prepare("SELECT story, text_km, text_en FROM story_edits").all();
+  return json({ flags: results, edits: Object.fromEntries(ed.results.map((e) => [e.story, { km: e.text_km, en: e.text_en }])) },
+    200, { "Cache-Control": "max-age=30" });
 }
 async function storyCheck(req, env, story) {
-  const { action } = await req.json().catch(() => ({}));
-  if (!["ok", "remove"].includes(action)) throw fail("action: ok or remove");
+  const { action } = await req.clone().json().catch(() => ({}));
+  const body = await req.clone().json().catch(() => ({}));
+  if (!["ok", "remove", "edit"].includes(action)) throw fail("action: ok, remove or edit");
   const db = env.DB;
+  if (action === "edit") {                     // the editor's corrected summary replaces the AI one
+    const km = String(body.text_km || "").trim().slice(0, 2000), en = String(body.text_en || "").trim().slice(0, 2000);
+    if (!km || !en) throw fail("write the corrected summary in Khmer and in English");
+    await db.prepare("INSERT INTO story_edits (story, text_km, text_en, updated) VALUES (?, ?, ?, ?) ON CONFLICT(story) DO UPDATE SET text_km = excluded.text_km, text_en = excluded.text_en, updated = excluded.updated")
+      .bind(story, km, en, now()).run();
+    await db.prepare("INSERT INTO story_flags (story, state, updated) VALUES (?, 'edited', ?) ON CONFLICT(story) DO UPDATE SET state = 'edited', updated = excluded.updated").bind(story, now()).run();
+    await db.prepare("DELETE FROM story_reports WHERE story = ?").bind(story).run();
+    return json({ ok: true });
+  }
   await db.prepare("INSERT INTO story_flags (story, state, updated) VALUES (?, ?, ?) ON CONFLICT(story) DO UPDATE SET state = excluded.state, updated = excluded.updated")
     .bind(story, action === "ok" ? "ok" : "removed", now()).run();
   await db.prepare("DELETE FROM story_reports WHERE story = ?").bind(story).run();  // a new round of reports starts from 0
+  return json({ ok: true });
+}
+
+// ---------- likes and counts ----------
+async function like(req, env, me, story) {
+  const { on } = await req.json().catch(() => ({}));
+  const who = await readerId(req, env, me);
+  if (on === false) await env.DB.prepare("DELETE FROM likes WHERE story = ? AND who = ?").bind(story, who).run();
+  else await env.DB.prepare("INSERT OR IGNORE INTO likes (story, who, created) VALUES (?, ?, ?)").bind(story, who, now()).run();
+  const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM likes WHERE story = ?").bind(story).first();
+  return json({ likes: r.n });
+}
+async function counts(env) {
+  const l = await env.DB.prepare("SELECT story, COUNT(*) AS n FROM likes GROUP BY story").all();
+  const c = await env.DB.prepare("SELECT story, COUNT(*) AS n FROM comments WHERE status = 'public' GROUP BY story").all();
+  return json({ likes: Object.fromEntries(l.results.map((r) => [r.story, r.n])), comments: Object.fromEntries(c.results.map((r) => [r.story, r.n])) },
+    200, { "Cache-Control": "max-age=20" });
+}
+
+// ---------- comments ----------
+const COMMENTS_PER_DAY = 40;
+const COMMENT_SQL = `SELECT c.id, c.story, c.parent, c.text, c.status, c.held_why, c.created, c.user_id,
+  u.name, u.username, u.photo FROM comments c JOIN users u ON u.id = c.user_id`;
+const cshape = (r, me) => ({ id: r.id, story: r.story, parent: r.parent, text: r.text, status: r.status, created: r.created,
+  held_why: me && me.id === r.user_id ? r.held_why : undefined, mine: !!me && me.id === r.user_id,
+  user: { id: r.user_id, name: r.name, username: r.username, photo: r.photo } });
+export function commentHold(text) {
+  const t = text.toLowerCase();
+  if (POLITICAL.some((w) => t.includes(w))) return "political words";
+  if (PHONE.test(text)) return "phone number";
+  if (URL_IN_TEXT.test(text)) return "link";
+  return null;
+}
+async function listComments(url, env, me) {
+  const story = String(url.searchParams.get("story") || "").slice(0, 48);
+  if (!story) throw fail("story?");
+  const { results } = await env.DB.prepare(`${COMMENT_SQL} WHERE c.story = ? AND u.banned = 0 AND (c.status = 'public' OR (c.status = 'pending' AND c.user_id = ?))
+      ORDER BY c.created ASC LIMIT 300`).bind(story, me ? me.id : -1).all();
+  return json({ comments: results.map((r) => cshape(r, me)) });
+}
+async function createComment(req, env, me) {
+  const b = await req.json().catch(() => ({}));
+  const story = String(b.story || "").slice(0, 48);
+  const text = String(b.text || "").trim().slice(0, MAX_TEXT);
+  if (!/^[\w-]{1,48}$/.test(story) || !text) throw fail("write something first");
+  const db = env.DB;
+  const day = await db.prepare("SELECT COUNT(*) AS n FROM comments WHERE user_id = ? AND created > ?").bind(me.id, now() - DAY).first();
+  if (day.n >= COMMENTS_PER_DAY && !isEditor(me, env)) throw fail(`limit: ${COMMENTS_PER_DAY} comments a day`, 429);
+  let parent = b.parent ? Number(b.parent) : null;
+  if (parent) {
+    const pc = await db.prepare("SELECT story FROM comments WHERE id = ?").bind(parent).first();
+    if (!pc || pc.story !== story) parent = null;
+  }
+  const why = isEditor(me, env) ? null : commentHold(text);
+  const r = await db.prepare("INSERT INTO comments (story, parent, user_id, text, status, held_why, created) VALUES (?, ?, ?, ?, ?, ?, ?)")
+    .bind(story, parent, me.id, text, why ? "pending" : "public", why, now()).run();
+  const c = await db.prepare(`${COMMENT_SQL} WHERE c.id = ?`).bind(r.meta.last_row_id).first();
+  return json({ comment: cshape(c, me) }, 201);
+}
+async function deleteComment(env, me, id) {
+  const c = await env.DB.prepare("SELECT user_id FROM comments WHERE id = ?").bind(id).first();
+  if (!c) throw fail("not found", 404);
+  if (c.user_id !== me.id && !isEditor(me, env)) throw fail("not yours", 403);
+  await env.DB.prepare("UPDATE comments SET status = 'removed' WHERE id = ?").bind(id).run();
+  return json({ ok: true });
+}
+async function reportComment(env, me, id) {
+  await env.DB.prepare("INSERT OR IGNORE INTO comment_reports (comment_id, user_id, created) VALUES (?, ?, ?)").bind(id, me.id, now()).run();
+  const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM comment_reports WHERE comment_id = ?").bind(id).first();
+  if (r.n >= REPORTS_TO_HIDE)
+    await env.DB.prepare("UPDATE comments SET status = 'pending', held_why = 'reported by readers' WHERE id = ? AND status = 'public'").bind(id).run();
+  return json({ ok: true });
+}
+async function moderateComment(req, env, id) {
+  const { action } = await req.json().catch(() => ({}));
+  if (action === "approve") await env.DB.prepare("UPDATE comments SET status = 'public', held_why = NULL WHERE id = ?").bind(id).run();
+  else if (action === "remove") await env.DB.prepare("UPDATE comments SET status = 'removed' WHERE id = ?").bind(id).run();
+  else throw fail("action must be approve or remove");
+  await env.DB.prepare("DELETE FROM comment_reports WHERE comment_id = ?").bind(id).run();
   return json({ ok: true });
 }
 
@@ -270,7 +369,9 @@ async function modQueue(env) {
   const { results } = await env.DB.prepare(`${POST_SQL} WHERE p.status = 'pending' AND u.banned = 0 ORDER BY p.created ASC LIMIT 200`).all();
   const reps = await env.DB.prepare(`SELECT post_id, COUNT(*) AS n FROM reports GROUP BY post_id`).all();
   const n = Object.fromEntries(reps.results.map((r) => [r.post_id, r.n]));
-  return json({ posts: results.map((r) => ({ ...shape(r, env), reports: n[r.id] || 0 })) });
+  const cm = await env.DB.prepare(`${COMMENT_SQL} WHERE c.status = 'pending' AND u.banned = 0 ORDER BY c.created ASC LIMIT 200`).all();
+  return json({ posts: results.map((r) => ({ ...shape(r, env), reports: n[r.id] || 0 })),
+    comments: cm.results.map((r) => ({ ...cshape(r, null), held_why: r.held_why })) });
 }
 
 async function moderate(req, env, id) {

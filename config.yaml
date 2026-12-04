@@ -112,6 +112,33 @@ countries:
   timor_leste: {label: "Timor-Leste", en: [timor-leste, east timor, timorese, dili], km: [ទីម័រ]}
   asean:       {label: "ASEAN",       en: [asean, southeast asia, south-east asia, mekong region], km: [អាស៊ាន, អាស៊ីអាគ្នេយ៍]}
 
+# One photo per story (photos.py). Stories with no post we may embed get a free-licence photo of the place they are
+# about, from Wikimedia Commons ("Quality images"), credited and labelled "photo of the place, not of the event".
+photos:
+  enabled: true
+  cache_days: 7
+  places:
+    cambodia:    {label: {km: "ភ្នំពេញ កម្ពុជា", en: "Phnom Penh, Cambodia"}, query: "Phnom Penh"}
+    thailand:    {label: {km: "បាងកក ថៃ", en: "Bangkok, Thailand"}, query: "Bangkok skyline"}
+    vietnam:     {label: {km: "ហាណូយ វៀតណាម", en: "Hanoi, Vietnam"}, query: "Hanoi"}
+    laos:        {label: {km: "វៀងចន្ទន៍ ឡាវ", en: "Vientiane, Laos"}, query: "Vientiane"}
+    myanmar:     {label: {km: "យ៉ាំងហ្គូន មីយ៉ាន់ម៉ា", en: "Yangon, Myanmar"}, query: "Yangon"}
+    malaysia:    {label: {km: "កូឡាឡាំពួ ម៉ាឡេស៊ី", en: "Kuala Lumpur, Malaysia"}, query: "Kuala Lumpur skyline"}
+    singapore:   {label: {km: "សិង្ហបុរី", en: "Singapore"}, query: "Singapore Marina Bay"}
+    indonesia:   {label: {km: "ចាការតា ឥណ្ឌូណេស៊ី", en: "Jakarta, Indonesia"}, query: "Jakarta"}
+    philippines: {label: {km: "ម៉ានីល ហ្វីលីពីន", en: "Manila, Philippines"}, query: "Manila skyline"}
+    brunei:      {label: {km: "ប្រ៊ុយណេ", en: "Brunei"}, query: "Bandar Seri Begawan"}
+    timor_leste: {label: {km: "ទីម័រឡេស្តេ", en: "Timor-Leste"}, query: "Dili Timor-Leste"}
+    nepal:       {label: {km: "នេប៉ាល់", en: "Nepal"}, query: "Kathmandu", words: [nepal, kathmandu, nepalese]}
+    china:       {label: {km: "ចិន", en: "China"}, query: "Shanghai skyline", words: [china, chinese, beijing, shanghai]}
+    japan:       {label: {km: "ជប៉ុន", en: "Japan"}, query: "Tokyo skyline", words: [japan, japanese, tokyo]}
+    korea:       {label: {km: "កូរ៉េខាងត្បូង", en: "South Korea"}, query: "Seoul skyline", words: [south korea, korean, seoul]}
+    india:       {label: {km: "ឥណ្ឌា", en: "India"}, query: "New Delhi", words: [india, indian, new delhi, mumbai, west bengal]}
+    taiwan:      {label: {km: "តៃវ៉ាន់", en: "Taiwan"}, query: "Taipei skyline", words: [taiwan, taipei]}
+    hong_kong:   {label: {km: "ហុងកុង", en: "Hong Kong"}, query: "Hong Kong skyline", words: [hong kong]}
+    australia:   {label: {km: "អូស្ត្រាលី", en: "Australia"}, query: "Sydney skyline", words: [australia, australian, sydney, canberra]}
+    usa:         {label: {km: "សហរដ្ឋអាមេរិក", en: "United States"}, query: "Washington D.C. skyline", words: [united states, american, usa]}
+
 # ---------------------------------------------------------------------------------------------
 # NOT covered. A headline with one of these words is dropped, unless it also has an `unless` word.
 # Sport always belongs to Bang Sport Daily.

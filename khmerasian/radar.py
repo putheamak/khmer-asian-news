@@ -16,6 +16,7 @@ import re
 from datetime import datetime, timedelta, timezone
 
 from .common import DATA, log, read_json, short_hash, write_json
+from .photos import add_photos, pick_embed
 from .text import hits, tokens
 
 RADAR = DATA / "radar.json"
@@ -352,8 +353,8 @@ def publish(data: dict, cfg: dict) -> dict:
             out.append({"key": s["key"], "lang": lang, "title": s["title"], "outlets": s["outlets"],
                         "topics": s["topics"], "countries": s["countries"], "official": s.get("official", False),
                         "latest": s["latest"], "first": s["latest"], "refs": refs[:8],
-                        # one photo per story: an original post we may embed (Telegram first, else a TV channel's YouTube video)
-                        "media": ([m for m in s["media"] if "t.me/" in m["link"]] + [m for m in s["media"] if "youtube.com/" in m["link"] or "youtu.be/" in m["link"]])[:1]})
+                        # one photo per story: an original post we may embed (photos.py: Telegram photo > YouTube > Telegram video)
+                        "media": pick_embed(s["media"])})
     for s in out:
         s["outlets"] = len(s["refs"])                # the number readers can count in the list
         s["global"] = not (set(s["countries"]) & sea)
@@ -391,9 +392,15 @@ def publish(data: dict, cfg: dict) -> dict:
     report: list[str] = []
     add_briefs(stories, cfg, report)
     stories = merge_languages(stories, cfg)
-    for s in stories:                                # outlet descriptions were only for the summary writer
+    for s in stories:                                # a story seen again keeps its embed choice up to date
+        if s.get("media"):
+            s.pop("photo", None)
+    add_photos(stories, cfg)                         # no embeddable post: a free-licence photo of the place
+    for s in stories:                                # outlet descriptions: a short preview for the source card only
         for r in s["refs"]:
-            r.pop("summary", None)
+            snip = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", r.pop("summary", "") or "")).strip()
+            if snip and "snip" not in r and snip.lower() not in (r.get("title") or "").lower():
+                r["snip"] = snip[:220].rsplit(" ", 1)[0] + "…" if len(snip) > 220 else snip
     site = {"updated": data["updated"], "stories": stories}
     write_json(path, site)
     return {**site, "report": report}

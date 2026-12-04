@@ -368,3 +368,29 @@ def test_same_event_in_khmer_and_english_becomes_one_story():
     assert len(out) == 2
     merged = next(s for s in out if s["key"] == "k")
     assert merged["outlets"] == 3 and merged["merged"] == ["e"]
+
+
+def test_one_photo_prefers_telegram_photo_then_youtube_then_telegram_video():
+    from khmerasian.photos import pick_embed
+    m = [{"type": "video", "link": "https://t.me/a/1"}, {"type": "video", "link": "https://www.youtube.com/watch?v=x"},
+         {"type": "photo", "link": "https://t.me/b/2"}]
+    assert pick_embed(m)[0]["link"] == "https://t.me/b/2"
+    assert pick_embed(m[:2])[0]["link"].startswith("https://www.youtube.com")
+    assert pick_embed(m[:1])[0]["link"] == "https://t.me/a/1" and pick_embed([]) == []
+
+
+def test_place_photo_only_for_a_place_we_can_name(monkeypatch, tmp_path):
+    import khmerasian.photos as P
+    monkeypatch.setattr(P, "CACHE", tmp_path / "c.json")
+    calls = []
+    monkeypatch.setattr(P, "commons_search", lambda q: calls.append(q) or [{"src": "https://upload.wikimedia.org/x.jpg", "page": "p", "author": "A", "licence": "CC BY-SA 4.0", "title": "t"}])
+    cfg = {"photos": {"places": {"singapore": {"label": {"en": "Singapore"}, "query": "Singapore Marina Bay"},
+                                 "nepal": {"label": {"en": "Nepal"}, "query": "Kathmandu", "words": ["nepal"]}}}}
+    st = [{"key": "a", "countries": ["singapore"], "media": [], "refs": []},
+          {"key": "b", "countries": [], "title_en": "Nepal declares missing dead", "media": [], "refs": []},
+          {"key": "c", "countries": [], "title_en": "Investing legend dies at 96", "media": [], "refs": []},
+          {"key": "d", "countries": ["singapore"], "media": [{"link": "https://t.me/x/1"}], "refs": []}]
+    assert P.add_photos(st, cfg) == 2
+    assert st[0]["photo"]["illus"] and st[1]["photo"]["place"] == {"en": "Nepal"}
+    assert "photo" not in st[2] and "photo" not in st[3]          # no place, or an original post to embed
+    assert calls == ["Singapore Marina Bay", "Kathmandu"]

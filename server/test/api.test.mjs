@@ -121,3 +121,32 @@ test("reports of a wrong AI summary hide it until the editor checks it", async (
   assert.equal(f.state, "ok");
   assert.equal((await api(`/api/stories/${key}/report`, { method: "POST" })).status, 200);           // no sign-in needed
 });
+
+test("comments, likes, counts and the editor's corrected summary", async () => {
+  const editor = await signIn(1001, "Mak");
+  const a = await signIn(720000 + run, "Sophea"), b = await signIn(730000 + run, "Rith");
+  const story = "r" + run;
+  assert.equal((await api("/api/comments", { method: "POST", body: { story, text: "hi" } })).status, 401);   // sign-in needed
+  const c1 = (await api("/api/comments", { method: "POST", token: a, body: { story, text: "Good news for farmers" } })).data.comment;
+  assert.equal(c1.status, "public");
+  const c2 = (await api("/api/comments", { method: "POST", token: b, body: { story, parent: c1.id, text: "call 012 345 678" } })).data.comment;
+  assert.equal(c2.status, "pending");                                   // phone number: waits for review
+  let list = (await api(`/api/comments?story=${story}`)).data.comments;
+  assert.deepEqual(list.map((c) => c.id), [c1.id]);                      // others do not see the held one
+  list = (await api(`/api/comments?story=${story}`, { token: b })).data.comments;
+  assert.equal(list.length, 2);                                          // the writer does
+  const mod = (await api("/api/mod", { token: editor })).data;
+  assert.ok(mod.comments.some((c) => c.id === c2.id));
+  await api(`/api/mod/comments/${c2.id}`, { method: "POST", token: editor, body: { action: "approve" } });
+  assert.equal((await api(`/api/comments?story=${story}`)).data.comments.length, 2);
+  assert.equal((await api(`/api/comments/${c1.id}`, { method: "DELETE", token: b })).status, 403);
+  assert.equal((await api(`/api/likes/${story}`, { method: "POST", body: { on: true } })).data.likes, 1);
+  assert.equal((await api(`/api/likes/${story}`, { method: "POST", body: { on: true } })).data.likes, 1);   // once per reader
+  assert.equal((await api(`/api/likes/${story}`, { method: "POST", token: a, body: { on: true } })).data.likes, 2);
+  const cnt = (await api("/api/counts")).data;
+  assert.equal(cnt.likes[story], 2); assert.equal(cnt.comments[story], 2);
+  // the editor corrects a reported AI summary
+  assert.equal((await api(`/api/stories/${story}/check`, { method: "POST", token: editor, body: { action: "edit", text_km: "សង្ខេប", text_en: "Summary" } })).status, 200);
+  const fl = (await api("/api/story-flags")).data;
+  assert.equal(fl.edits[story].en, "Summary"); assert.equal(fl.flags.find((f) => f.key === story).state, "edited");
+});

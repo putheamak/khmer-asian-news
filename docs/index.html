@@ -33,7 +33,7 @@ button{font:inherit;color:inherit}
 .ni:hover{background:var(--soft)}
 .ni[aria-current=true]{font-weight:700}
 .ni svg,.act svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:14px 10px 0;width:max-content}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:0 10px 12px;width:max-content}
 .lang button{border:0;background:none;padding:8px 14px;min-height:40px;cursor:pointer;font-weight:600;color:var(--mute)}
 .lang button[aria-pressed=true]{background:var(--blue);color:#fff}
 .cta{margin:14px 10px 0;border:0;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;padding:12px 16px;cursor:pointer;min-height:48px}
@@ -119,7 +119,7 @@ button{font:inherit;color:inherit}
 .modi .on{font-size:13px;color:var(--mute)}
 .tgembed{padding:8px 8px 0;background:var(--soft);min-height:120px}
 .testnote{font-size:13px;color:#9a6200;background:var(--gold);border-radius:8px;padding:6px 10px;margin:0 0 10px}
-.share{display:none;gap:8px;flex-wrap:wrap;padding:8px 0 10px}
+.share{display:none;gap:8px;flex-wrap:wrap;padding:8px 0 10px}.act span{min-width:2.2em;text-align:left}.act.sh.on{color:var(--blue)}
 .share.open{display:flex}
 .share a,.share button{border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer;min-height:40px;font-size:14px}
 .right{padding:14px 20px;position:sticky;top:0;height:100vh;overflow:auto}
@@ -131,7 +131,7 @@ button{font:inherit;color:inherit}
 .rbox h3{margin:0 0 10px;font-size:17px}
 .trend{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .trend li{cursor:pointer;font-size:15px;line-height:1.4}
-.trend small{display:block;color:var(--mute);font-size:13px}
+.trend small{display:block;color:var(--mute);font-size:13px}.tmore button{border:0;background:none;color:var(--blue);font:inherit;font-weight:600;padding:0;cursor:pointer}
 .fd{display:flex;align-items:center;gap:10px;padding:6px 0;border:0;background:none;width:100%;text-align:left;cursor:pointer;min-height:44px}
 .fd i{width:34px;height:34px;border-radius:9px;flex:none;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700}
 .fd span{font-size:15px;line-height:1.3}.fd small{display:block;color:var(--mute);font-size:13px}
@@ -176,7 +176,7 @@ button{font:inherit;color:inherit}
 .mbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px}.mbtns .why{font-size:13px;color:var(--mute);flex-basis:100%}
 .mbtns button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;cursor:pointer}.mbtns .ok{background:#13a36b;border-color:#13a36b;color:#fff}.mbtns .ban{color:#d81e3c}
 .prof{display:flex;gap:16px;align-items:center;padding:18px 16px;border-bottom:1px solid var(--line)}.prof h2{margin:0;font-size:22px}.muted{color:var(--mute)}.small{font-size:13px}
-.cbg{position:fixed;inset:0;background:rgba(5,10,30,.5);z-index:20}
+.cbg{position:fixed;inset:0;background:rgba(5,10,30,.5);z-index:20}.scard .chead{display:flex;align-items:center;gap:12px}.scard .cfoot a{text-decoration:none}.scard{max-height:70vh;height:auto}
 .cmp{position:fixed;z-index:21;left:50%;top:6vh;transform:translateX(-50%);width:min(600px,calc(100% - 20px));max-height:88vh;overflow:auto;background:var(--bg);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 @media(max-width:600px){.cmp{top:0;left:0;transform:none;width:100%;max-height:100%;height:100%;border-radius:0}}
 .chead{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg)}
@@ -190,6 +190,7 @@ button{font:inherit;color:inherit}
 .pbtn{border:0;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;padding:11px 22px;cursor:pointer;min-height:44px}.pbtn:disabled{opacity:.5}
 .pbtn.ghost{background:none;border:1.5px solid var(--line);color:var(--ink)}
 body.noscroll{overflow:hidden}
+.pic{margin:8px 0 10px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft)}.pic img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.pic figcaption{font-size:12px;color:var(--mute);padding:6px 10px;line-height:1.5}.pic a{color:var(--mute)}
 .srep{background:none;border:0;color:var(--mute);font:inherit;font-size:12px;padding:2px 0;cursor:pointer;margin-top:4px}.srep:hover{color:var(--ink)}.srep[disabled]{cursor:default}
 .ailbl{font-size:12.5px;color:#7a5b00;background:var(--gold);border:1px solid var(--line);border-radius:8px;padding:3px 8px;margin:0 0 8px;display:inline-block}.ailbl a{color:inherit}
 .rrefs{list-style:none;padding:0;margin:8px 0 6px;display:grid;gap:6px}.rrefs a{display:block;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.5;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
@@ -218,8 +219,8 @@ body.noscroll{overflow:hidden}
 <div class="app">
  <nav class="nav" aria-label="Main"><div class="navin">
   <div class="brand"><svg class="mark"><use href="#logo"/></svg><b>ខ្មែរ-អាស៊ី</b></div>
-  <div id="navItems"></div>
   <div class="lang" role="group" aria-label="Language"><button data-lang="km">ខ្មែរ</button><button data-lang="en">EN</button></div>
+  <div id="navItems"></div>
  </div></nav>
  <main class="col" id="col"></main>
  <aside class="right"><div class="rin">
@@ -235,15 +236,15 @@ body.noscroll{overflow:hidden}
 {
 const T={
  km:{home:"ទំព័រដើម",talk:"ប្រធានបទថ្មីៗ",feeds:"ព័ត៌មានតាមប្រធានបទ",saved:"បានរក្សាទុក",discuss:"ពិភាក្សាលើតេឡេក្រាម",search:"ស្វែងរក",trending:"កំពុងពេញនិយម",feedsH:"ព័ត៌មានតាមប្រធានបទ",
-  preview:"កំណែសាកល្បង",foryou:"សម្រាប់អ្នក",latest:"ថ្មីបំផុត",reply:"ពិភាក្សា",repost:"ចែករំលែកឡើងវិញ",like:"ចូលចិត្ត",save:"រក្សាទុក",copy:"ចម្លងតំណ",copied:"បានចម្លងតំណ",
+  preview:"កំណែសាកល្បង",foryou:"សម្រាប់អ្នក",latest:"ថ្មីបំផុត",reply:"ពិភាក្សា",share:"ចែករំលែក",saved1:"បានរក្សាទុក",cSign:"ចូលគណនីតាម Telegram ដើម្បីបញ្ចេញមតិ (គណនី Telegram បានផ្ទៀងផ្ទាត់លេខទូរស័ព្ទ)។",cSignB:"ចូលគណនី",cModH:"មតិរង់ចាំការពិនិត្យ",more5:"មើលបន្ថែម",less5:"បង្ហាញតិច",srcLeave:"អ្នកនឹងចាកចេញពីខ្មែរ-អាស៊ី ដើម្បីអានអត្ថបទដើមនៅ",srcRead:"អាននៅ",close:"បិទ",rEdited:"✏️ កែតម្រូវដោយនិពន្ធនាយក",rEdit:"កែសង្ខេប",rSave:"រក្សាទុកការកែ",rEditKm:"សង្ខេបជាភាសាខ្មែរ",rEditEn:"សង្ខេបជាភាសាអង់គ្លេស",photoBy:"រូបភាព",illus:"រូបភាពបង្ហាញទីកន្លែង (មិនមែនរូបព្រឹត្តិការណ៍)",repost:"ចែករំលែកឡើងវិញ",like:"ចូលចិត្ត",save:"រក្សាទុក",copy:"ចម្លងតំណ",copied:"បានចម្លងតំណ",
   means:"តើមានន័យយ៉ាងណាសម្រាប់យើង?",sources:"ប្រភព",outlets:"ប្រភពឯករាជ្យ",radarTxt:"ប្រភពឯករាជ្យ {n} កំពុងរាយការណ៍រឿងនេះ។ ចុចលើប្រភព ដើម្បីអានអត្ថបទដើម៖",
   embedT:"ប៉ុស្តិ៍តេឡេក្រាម ដោយ",embedP:"រូបភាពដើមបង្ហាញនៅទីនេះ លើគេហទំព័រពិត",readThread:"អានអត្ថបទពេញ",
   tgH:"ចូលរួមពិភាក្សារឿងនេះ",tgP:"ការពិភាក្សាធ្វើឡើងក្នុងក្រុមតេឡេក្រាមរបស់យើង ដែលមានអ្នកសម្របសម្រួល។",tgB:"បើកក្រុមតេឡេក្រាម",tgS:"ក្រុមមិនទាន់បង្កើតទេ (កំណែសាកល្បង)",
   likes:"ចូលចិត្ត",reposts:"ចែករំលែក",saves:"រក្សាទុក",none:"មិនទាន់មានអ្វីនៅទីនេះទេ",savedNone:"អត្ថបទដែលអ្នករក្សាទុក នឹងបង្ហាញនៅទីនេះ",noResult:"រកមិនឃើញ",
   mod:"ការត្រួតពិនិត្យ",cH:"មតិយោបល់",cRules:"សូមគោរពគ្នា · មិននិយាយនយោបាយបក្សពួក · មិនផ្សាយពាណិជ្ជកម្ម។ មតិដែលមានតំណភ្ជាប់ លេខទូរស័ព្ទ ឬពាក្យនយោបាយ ត្រូវរង់ចាំការពិនិត្យ។",cPh:"សរសេរមតិរបស់អ្នក...",cPost:"បញ្ចេញមតិ",cReplyTo:"ឆ្លើយតបទៅ",cReply:"ឆ្លើយតប",cReport:"រាយការណ៍",cReported:"បានរាយការណ៍ សូមអរគុណ",cDelete:"លុប",cApprove:"អនុម័ត",cRemove:"ដកចេញ",cHeld:"រង់ចាំការពិនិត្យ",cHeldMe:"មតិរបស់អ្នកកំពុងរង់ចាំការពិនិត្យ",
   cFirst:"មិនទាន់មានមតិទេ។ សូមចាប់ផ្តើមការពិភាក្សា!",cOff:"ការពិភាក្សាមិនអាចប្រើបានក្នុងទិដ្ឋភាពនេះទេ (សូមចូលគណនី)",cLoad:"កំពុងផ្ទុកមតិ...",cSlow:"មិនទាន់អាចភ្ជាប់បាន។ មតិអាចមិនទាន់ទាន់សម័យ។",cRO:"អ្នកអាចអានមតិ ប៉ុន្តែមិនអាចសរសេរបានទេ",cFail:"មិនអាចរក្សាទុកមតិបានទេ",
-  modNone:"គ្មានមតិរង់ចាំការពិនិត្យទេ",cTest:"របៀបសាកល្បង៖ មតិរក្សាទុកតែក្នុងកម្មវិធីរុករករបស់អ្នកប៉ុណ្ណោះ (មិនទាន់មានម៉ាស៊ីនមេមតិ)",modOn:"លើ",reports:"ការរាយការណ៍",someone:"អ្នកអាន",now:"ឥឡូវ",m:"នាទី",
-  foot:"ខ្មែរ-អាស៊ី · ឥតគិតថ្លៃ · កូដបើកចំហ · រូបភាពពីប្រភពដើម មានបញ្ជាក់ប្រភព · គ្មានរូបភាព AI · ចំនួនប្រតិកម្មជាគំរូ",h:"ម៉ោង",posted:"ផ្សាយ",fAbout:"អំពីយើង",fPolicy:"គោលការណ៍វិចារណកថា",fPrivacy:"ឯកជនភាព",fTerms:"លក្ខខណ្ឌប្រើប្រាស់",fContact:"ទំនាក់ទំនង",fMap:"ផែនទីគេហទំព័រ",
+  modNone:"គ្មានមតិរង់ចាំការពិនិត្យទេ",cTest:"",modOn:"លើ",reports:"ការរាយការណ៍",someone:"អ្នកអាន",now:"ឥឡូវ",m:"នាទី",
+  foot:"ខ្មែរ-អាស៊ី · ឥតគិតថ្លៃ · កូដបើកចំហ · រូបភាពពីប្រភពដើម មានបញ្ជាក់ប្រភព · គ្មានរូបភាព AI",h:"ម៉ោង",posted:"ផ្សាយ",fAbout:"អំពីយើង",fPolicy:"គោលការណ៍វិចារណកថា",fPrivacy:"ឯកជនភាព",fTerms:"លក្ខខណ្ឌប្រើប្រាស់",fContact:"ទំនាក់ទំនង",fMap:"ផែនទីគេហទំព័រ",
   watch:"មើលអ្វីយប់នេះ",wTonight:"ជម្រើសសម្រាប់យប់នេះ",wOpensB:"ជម្រើសយប់នេះ បង្ហាញនៅម៉ោង ៧:០០ យប់",wOpensS:"ម៉ោងកម្ពុជា · នៅសល់ {t}",wSoon:"កំពុងជ្រើសរើស... សូមត្រឡប់មកវិញបន្តិចទៀត",wLast:"ជម្រើសយប់មិញ",wKhmer:"ផលិតកម្មខ្មែរ",wPlay:"ចាក់",wOnYT:"មើលលើ YouTube",
   wNote:"រឿងភាគ និងភាពយន្ត ពីប៉ុស្តិ៍ផ្លូវការរបស់ម្ចាស់កម្មសិទ្ធិ។ វីដេអូចាក់ក្នុងកម្មវិធីចាក់របស់ YouTube៖ យើងមិនរក្សាទុក ឬផ្សាយឡើងវិញទេ ហើយចំនួនអ្នកមើលនៅជាមួយប៉ុស្តិ៍ដើម។",wNone:"មិនទាន់មានជម្រើសទេ។ សូមត្រឡប់មកវិញនៅម៉ោង ៧:០០ យប់។",wSeries:"📺 រឿងភាគ",wFilm:"🎬 ភាពយន្តយប់នេះ (មើលឥតគិតថ្លៃ)",wTrailer:"🍿 កំពុងបញ្ចាំងនៅរោងកុន (ឈុតខ្លីផ្លូវការ)",wCinema:"ទៅមើលនៅរោងកុនក្បែរអ្នក",profile:"ទំព័រអ្នកប្រើ",pSignedIn:"បានចូលគណនីហើយ",pSignFail:"ចូលគណនីមិនបានទេ សូមព្យាយាមម្តងទៀត",pOpen:"បើកប្រភពដើម",pTap:"ចុចដើម្បីមើល",pPhosL:"🔗 ផុស",pWhy:"ហេតុផលរង់ចាំ",pBan:"ហាមឃាត់គណនី",
   pTrusted:"សមាជិកដែលទុកចិត្ត",pNewMember:"សមាជិកថ្មី៖ ការផុស ៣ ដំបូង ត្រូវរង់ចាំការពិនិត្យ",pSignOut:"ចាកចេញ",pNoPosts:"មិនទាន់មានការផុសនៅឡើយទេ",
@@ -257,15 +258,15 @@ const T={
   pSend:"ផុស",pBadLink:"តំណមិនត្រឹមត្រូវ",pEmpty:"សូមសរសេរអ្វីមួយសិន",pDone:"បានផុសហើយ!",pHeld:"បានផុសហើយ៖ កំពុងរង់ចាំការពិនិត្យ",pLimit:"អ្នកផុសគ្រប់ចំនួនសម្រាប់ថ្ងៃនេះហើយ",
   pDelAgain:"ចុចម្តងទៀត ដើម្បីលុប",pModPosts:"ការផុសរង់ចាំការពិនិត្យ",rHead:"ចំណងជើងពីប្រភពនីមួយៗ",rAI:"សង្ខេបដោយ AI ហើយផ្ទៀងផ្ទាត់ជាមួយចំណងជើងប្រភពខាងក្រោម",rAIwhy:"ⓘ",rRep:"⚑ រាយការណ៍កំហុស",rRepd:"⚑ បានរាយការណ៍ — អរគុណ",rRepT:"អរគុណ! អ្នកកែសម្រួលនឹងពិនិត្យ",rHid:"សង្ខេប AI ត្រូវបានលាក់ ខណៈអ្នកកែសម្រួលកំពុងពិនិត្យ។ សូមអានចំណងជើងពីប្រភពខាងក្រោម។",rFlags:"សង្ខេប AI ដែលអ្នកអានរាយការណ៍",rOk:"សង្ខេបត្រឹមត្រូវ",rDel:"លុបសង្ខេប",rNoAI:"រ៉ាដារកឃើញរឿងនេះដោយស្វ័យប្រវត្តិ (គ្មាន AI)។ ចំណងជើងខាងក្រោម ជារបស់ប្រភពនីមួយៗ។",rUpd:"ធ្វើបច្ចុប្បន្នភាព",rOfficial:"🏛 ប្រព័ន្ធផ្សព្វផ្សាយរដ្ឋក៏រាយការណ៍ដែរ",wEp:"ភាគ",wNext:"ភាគបន្ទាប់ ▶",wOf:"ក្នុងចំណោម",wDone:"ចប់គ្រប់ភាគ",wAvail:"ភាគ ១–{n} មានហើយ តាមលំដាប់"},
  en:{home:"Home",talk:"Talking points",feeds:"Topic feeds",saved:"Saved",discuss:"Discuss on Telegram",search:"Search",trending:"Trending",feedsH:"Topic feeds",
-  preview:"Preview",foryou:"For you",latest:"Latest",reply:"Discuss",repost:"Repost",like:"Like",save:"Save",copy:"Copy link",copied:"Link copied",
+  preview:"Preview",foryou:"For you",latest:"Latest",reply:"Discuss",share:"Share",saved1:"Saved",cSign:"Sign in with Telegram to comment (Telegram accounts are phone-verified).",cSignB:"Sign in",cModH:"Comments waiting for review",more5:"Show more",less5:"Show less",srcLeave:"You are leaving Khmer-Asian News to read the original on",srcRead:"Read on",close:"Close",rEdited:"✏️ Corrected by the editor",rEdit:"Edit summary",rSave:"Save correction",rEditKm:"Summary in Khmer",rEditEn:"Summary in English",photoBy:"Photo",illus:"Photo of the place (not of the event)",repost:"Repost",like:"Like",save:"Save",copy:"Copy link",copied:"Link copied",
   means:"What it means for us",sources:"Sources",outlets:"independent outlets",radarTxt:"{n} independent outlets are reporting this. Tap a source to read the original:",
   embedT:"Telegram post by",embedP:"The original photo shows here on the live site",readThread:"Read the full story",
   tgH:"Join the discussion",tgP:"Discussion happens in our moderated Telegram group.",tgB:"Open Telegram group",tgS:"Group not created yet (preview)",
   likes:"likes",reposts:"reposts",saves:"saves",none:"Nothing here yet",savedNone:"Stories you save will show here",noResult:"No results",
   mod:"Moderation",cH:"Discussion",cRules:"Be respectful · no party politics · no ads. Comments with links, phone numbers or political words wait for review.",cPh:"Write your comment...",cPost:"Post",cReplyTo:"Replying to",cReply:"Reply",cReport:"Report",cReported:"Reported, thank you",cDelete:"Delete",cApprove:"Approve",cRemove:"Remove",cHeld:"Waiting for review",cHeldMe:"Your comment is waiting for review",
   cFirst:"No comments yet. Start the discussion!",cOff:"Discussion isn't available in this view (sign in)",cLoad:"Loading comments...",cSlow:"Can't reach the discussion yet. Comments may be out of date.",cRO:"You can read comments but not write them",cFail:"Couldn't save the comment",
-  modNone:"Nothing waiting for review",cTest:"Test mode: comments are saved in this browser only (no comment server yet)",modOn:"on",reports:"reports",someone:"Reader",now:"now",m:"m",
-  foot:"Khmer-Asian News · free · open source · photos from original sources, credited · no AI images · reaction counts are samples",h:"h",posted:"Posted",fAbout:"About",fPolicy:"Editorial policy",fPrivacy:"Privacy",fTerms:"Terms",fContact:"Contact",fMap:"Sitemap",
+  modNone:"Nothing waiting for review",cTest:"",modOn:"on",reports:"reports",someone:"Reader",now:"now",m:"m",
+  foot:"Khmer-Asian News · free · open source · photos from original sources, credited · no AI images",h:"h",posted:"Posted",fAbout:"About",fPolicy:"Editorial policy",fPrivacy:"Privacy",fTerms:"Terms",fContact:"Contact",fMap:"Sitemap",
   watch:"Watch tonight",wTonight:"Tonight's picks",wOpensB:"Tonight's picks open at 7:00 pm",wOpensS:"Cambodia time · in {t}",wSoon:"Picking now... check back in a few minutes",wLast:"Last night's picks",wKhmer:"Khmer-made",wPlay:"Play",wOnYT:"Watch on YouTube",
   wNote:"Drama episodes and films from the rights holders' official channels. Videos play in YouTube's own player: we don't store or re-upload anything, and the views stay with the channel.",wNone:"No picks yet. Come back at 7:00 pm.",wSeries:"📺 Series",wFilm:"🎬 Movie night (free to watch)",wTrailer:"🍿 Now in cinemas (official trailers)",wCinema:"In cinemas near you",profile:"Profile",pSignedIn:"Signed in",pSignFail:"Couldn't sign in, please try again",pOpen:"Open original",pTap:"Tap to view",pPhosL:"🔗 ផុស",pWhy:"Waiting because",pBan:"Ban account",
   pTrusted:"Trusted member",pNewMember:"New member: first 3 posts are reviewed",pSignOut:"Sign out",pNoPosts:"No posts yet",
@@ -365,17 +366,11 @@ let POSTS=[
 const IC={home:'<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',talk:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="m12 12 6-6"/>',
  feeds:'<path d="M4 6h16M4 12h16M4 18h10"/>',saved:'<path d="M6 3h12v18l-6-4-6 4z"/>',reply:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
  rp:'<path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/>',like:'<path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/>',
- bm:'<path d="M6 3h12v18l-6-4-6 4z"/>',mod:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>',more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',back:'<path d="M15 5l-7 7 7 7"/>',watch:'<rect x="3" y="5" width="18" height="13" rx="2"/><path d="m10 9 5 2.5-5 2.5z"/><path d="M8 21h8"/>'};
+ bm:'<path d="M6 3h12v18l-6-4-6 4z"/>',mod:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>',share:'<path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',back:'<path d="M15 5l-7 7 7 7"/>',watch:'<rect x="3" y="5" width="18" height="13" rx="2"/><path d="m10 9 5 2.5-5 2.5z"/><path d="M8 21h8"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
 const LIVE=!(window.claude&&window.claude.use);
-function localDB(){const KEY="kan_local_db";let store={};try{store=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
- const subs=[];const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};const notify=()=>{persist();subs.forEach(f=>f())};
- const snapColl=path=>{const docs=Object.entries(store).filter(([k])=>k.startsWith(path+"/")&&k.split("/").length===path.split("/").length+1).map(([k,v])=>({id:k.split("/").pop(),exists:true,data:()=>v,metadata:{fromCache:false}}));return {docs,size:docs.length,empty:!docs.length,metadata:{fromCache:false,hasPendingWrites:false}}};
- const doc=path=>({set:async d=>{store[path]=d;notify()},delete:async()=>{delete store[path];notify()},onSnapshot(n){const f=()=>n({exists:!!store[path],data:()=>store[path],metadata:{fromCache:false}});subs.push(f);setTimeout(f,0);return()=>{}}});
- const coll=path=>{const q={orderBy:()=>q,limit:()=>q,where:()=>q,onSnapshot(n){const f=()=>n(snapColl(path));subs.push(f);setTimeout(f,0);return()=>{}},add:async d=>{const id="c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);store[path+"/"+id]=d;notify();return {id}},doc:id=>doc(path+"/"+id)};return q};
- return {db:{collection:coll,doc},user:{id:async()=>"local",isOwner:async()=>true,can:async()=>true,profiles:async ids=>Object.fromEntries(ids.map(i=>[i,{name:lang==="km"?"អ្នក (សាកល្បង)":"You (test)"}]))}}}
-let DB=null,US=null,me=null,owner=false,dstate="loading",canWrite=true,slow=false,busy=false;
-let comments=[],modS={removed:{},approved:{}},reported={},names={},draft="",replyTo=null,focusC=false;
+let owner=false;
+let draft="",replyTo=null,focusC=false;
 const COLORS=["#0a2f9e","#d81e3c","#13a36b","#0b8fb0","#b4560b","#7a3cc2"];
 const HOLD=[/https?:\/\//i,/www\./i,/t\.me\//i,/\.(com|net|org|kh)\b/i,/(\+?855|0)[ -]?\d{2}[ -]?\d{3}[ -]?\d{3,4}/,/\d{8,}/,/គណបក្ស|បោះឆ្នោត|បក្ស|ប្រឆាំង|party|election|opposition/i];
 let lang="km",view="home",feed="foryou",topicF=null,thread=null,q="",shareFor=null;
@@ -389,29 +384,34 @@ const save=()=>{try{localStorage.setItem("kan2",JSON.stringify({lang,mine}))}cat
 const t=k=>T[lang][k];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const on=(p,k)=>!!(mine[p.id]&&mine[p.id][k]);
-const cnt=(p,k)=>{const n=p.c[k]+(on(p,k)?1:0);return n||""};
+
 const url=p=>location.origin+location.pathname+"#"+p.id;
 function toast(m){const el=document.getElementById("toast");el.textContent=m;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),1800)}
-function acts(p){return `<div class="acts">
- <button class="act" data-a="reply" data-id="${p.id}" aria-label="${esc(t("reply"))}">${svg("reply")}<span>${visible(p.id).length||esc(t("reply"))}</span></button>
- <button class="act rp${on(p,"rp")?" on":""}" data-a="rp" data-id="${p.id}" aria-pressed="${on(p,"rp")}" aria-label="${esc(t("repost"))}">${svg("rp")}<span>${cnt(p,"rp")}</span></button>
- <button class="act like${on(p,"like")?" on":""}" data-a="like" data-id="${p.id}" aria-pressed="${on(p,"like")}" aria-label="${esc(t("like"))}">${svg("like")}<span>${cnt(p,"like")}</span></button>
- <button class="act bm${on(p,"bm")?" on":""}" data-a="bm" data-id="${p.id}" aria-pressed="${on(p,"bm")}" aria-label="${esc(t("save"))}">${svg("bm")}</button>
- <button class="act" data-a="more" data-id="${p.id}" aria-label="${esc(t("copy"))}">${svg("more")}</button></div>
- <div class="share${shareFor===p.id?" open":""}"><a href="https://t.me/share/url?url=${encodeURIComponent(url(p))}" rel="noopener">Telegram</a><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url(p))}" rel="noopener">Facebook</a><button data-a="copy" data-id="${p.id}">${esc(t("copy"))}</button></div>`}
+function acts(p){const nc=ccount(p.id),nl=lcount(p.id),lk=on(p,"like"),bm=on(p,"bm"),so=shareFor===p.id;
+ return `<div class="actw" data-aw="${esc(p.id)}"><div class="acts">
+ <button class="act" data-a="reply" data-id="${p.id}" aria-label="${esc(t("reply"))}">${svg("reply")}<span>${nc||esc(t("reply"))}</span></button>
+ <button class="act sh${so?" on":""}" data-a="share" data-id="${p.id}" aria-expanded="${so}" aria-label="${esc(t("share"))}">${svg("share")}<span>${esc(t("share"))}</span></button>
+ <button class="act like${lk?" on":""}" data-a="like" data-id="${p.id}" aria-pressed="${lk}" aria-label="${esc(t("like"))}">${svg("like")}<span>${nl||""}</span></button>
+ <button class="act bm${bm?" on":""}" data-a="bm" data-id="${p.id}" aria-pressed="${bm}" aria-label="${esc(t("save"))}">${svg("bm")}<span>${esc(t(bm?"saved1":"save"))}</span></button></div>
+ <div class="share${so?" open":""}"><a href="https://t.me/share/url?url=${encodeURIComponent(url(p))}" target="_blank" rel="noopener">Telegram</a><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url(p))}" target="_blank" rel="noopener">Facebook</a><button data-a="copy" data-id="${p.id}">${esc(t("copy"))}</button></div></div>`}
+function patchActs(id){const p=POSTS.find(x=>x.id===id);if(!p)return;document.querySelectorAll(".actw").forEach(el=>{if(el.dataset.aw===id)el.outerHTML=acts(p)})}
 function head(p){const a=ACC[p.acc];return `<div class="meta"><b>${esc(a[lang])}</b><span>${a.h}</span><span>· ${p.ts?esc(ago(p.ts*1000)):p.hrs+esc(t("h"))}</span>${p.acc==="radar"?`<span class="badge">${p.n} ${esc(t("outlets"))}</span>`:""}</div>`}
 function tagRow(p){return `<div class="tags"><button class="tag" data-topic="${p.topic}">#${esc(TOP[p.topic][lang].replace(/\s+/g,""))}</button></div>`}
 function tgEmbed(post){return `<div class="tgembed" data-tg="${esc(post)}"></div>`}
 function src0(p){return p.media[0][0].replace(/^\S+\s/,"")}
 function media(p){if(!p.media||!p.media.length)return `<div class="card"><div class="ct"><b>${esc(p[lang].h)}</b><small>${esc(t("readThread"))}</small></div></div>`;if(LIVE)return `<div class="card">${tgEmbed(p.media[0][1].replace("https://t.me/",""))}<div class="ct"><b>${esc(p[lang].h)}</b><small>${esc(t("readThread"))}</small></div></div>`;return `<div class="card"><div class="weave" role="img" aria-label="${esc(t("embedT"))}"><div class="emb"><b>${esc(t("embedT"))} ${esc(src0(p))}</b>${esc(t("embedP"))}</div></div>
  <div class="ct"><b>${esc(p[lang].h)}</b><small>${esc(t("readThread"))}</small></div></div>`}
-function rTop(p,L){if(p.key&&FLAGS[p.key]&&FLAGS[p.key]!=="ok"&&!(ME&&ME.editor))
-  return `<p class="txt"><b>${esc(p.orig||L.s)}</b></p>${FLAGS[p.key]==="hidden"?`<p class="small muted">${esc(t("rHid"))}</p>`:""}`;
+function rTop(p,L){return `<div class="rtop" data-rt="${esc(p.key||p.id)}">${rTop2(p,L)}</div>`}
+function patchTop(p){document.querySelectorAll(".rtop").forEach(el=>{if(el.dataset.rt===(p.key||p.id))el.innerHTML=rTop2(p,p[lang])})}
+function rTop2(p,L){const st=p.key&&FLAGS[p.key];
+ if(st==="edited"&&EDITS[p.key])return `<p class="txt"><b>${esc(L.s)}</b></p><p class="brief">${esc(EDITS[p.key][lang])}</p><div class="ailbl">${esc(t("rEdited"))}</div>`;
+ if(st&&st!=="ok"&&!(ME&&ME.editor))
+  return `<p class="txt"><b>${esc(p.orig||L.s)}</b></p>${st==="hidden"?`<p class="small muted">${esc(t("rHid"))}</p>`:""}`;
  return `<p class="txt"><b>${esc(L.s)}</b></p>${L.b?`<p class="brief">${esc(L.b)}</p>${p.ai?`<div class="ailbl">🤖 ${esc(t("rAI"))} <a href="policy.html#ai" title="${esc(lang==="km"?"របៀបដែលយើងប្រើ AI":"How we use AI")}">${esc(t("rAIwhy"))}</a></div>${p.key?`<button class="srep" data-a="srep" data-id="${esc(p.key)}"${REPD[p.key]?" disabled":""}>${esc(t(REPD[p.key]?"rRepd":"rRep"))}</button>`:""}`:""}`:""}`}
 function postHTML(p){const L=p[lang];
  const body=p.acc==="news"?`<p class="txt">${esc(L.s)}</p>${tagRow(p)}${media(p)}`
-  :`${rTop(p,L)}${tagRow(p)}${p.photo?rPhoto(p):""}<div class="quote">${esc(t("radarTxt").replace("{n}",p.n))}${p.refs
-   ?`<ul class="rrefs">${p.refs.map(x=>`<li><a href="${esc(x.link)}" rel="noopener nofollow" target="_blank"><b>${esc(x.source)}</b>${x.title?" — "+esc(x.title):""} ↗</a></li>`).join("")}</ul>${p.official?`<div class="small muted">${esc(t("rOfficial"))}</div>`:""}<div class="small muted">${esc(t("rNoAI"))}</div>`
+  :`${rTop(p,L)}${tagRow(p)}${p.photo||p.pic?rPhoto(p):""}<div class="quote">${esc(t("radarTxt").replace("{n}",p.n))}${p.refs
+   ?`<ul class="rrefs">${p.refs.map((x,i)=>`<li><a href="${esc(x.link)}" rel="noopener nofollow" target="_blank" data-src="${esc(p.id)}" data-i="${i}"><b>${esc(x.source)}</b>${x.title?" — "+esc(x.title):""} ↗</a></li>`).join("")}</ul>${p.official?`<div class="small muted">${esc(t("rOfficial"))}</div>`:""}<div class="small muted">${esc(t("rNoAI"))}</div>`
    :`<div class="srcs">${p.src.map(s=>`<a href="${s[1]}" rel="noopener" target="_blank">${esc(s[0])} ↗</a>`).join("")}</div>`}</div>`;
  return `<article class="post" data-open="${p.id}"><svg class="av"><use href="#${ACC[p.acc].i}"/></svg><div>${head(p)}${body}${acts(p)}</div></article>`}
 function threadHTML(p){const L=p[lang],a=ACC[p.acc];
@@ -424,35 +424,37 @@ function threadHTML(p){const L=p[lang],a=ACC[p.acc];
  ${L.body.slice(1).map(x=>`<p>${esc(x)}</p>`).join("")}
  <p style="font-size:15px;color:var(--mute)">${esc(t("sources"))}:</p><div class="srcs" style="margin-bottom:12px">${p.src.map(s=>`<a href="${s[1]}" rel="noopener">${esc(s[0])}</a>`).join("")}</div>
  <div class="stamp">${esc(t("posted"))} · 3 ${lang==="km"?"ធ្នូ":"Dec"} 2026</div>
- <div class="stats"><span><b>${cnt(p,"rp")||0}</b> ${esc(t("reposts"))}</span><span><b>${cnt(p,"like")||0}</b> ${esc(t("likes"))}</span><span><b>${cnt(p,"bm")||0}</b> ${esc(t("saves"))}</span></div>
+ <div class="stats"><span><b>${ccount(p.id)}</b> ${esc(t("cH"))}</span><span><b>${lcount(p.id)}</b> ${esc(t("likes"))}</span></div>
  ${acts(p)}</div>${tg(p.id)}</div>`}
-function visible(pid){return comments.filter(c=>c.post===pid&&!modS.removed[c.id]&&(!c.held||modS.approved[c.id]||c.author===me||owner))}
+// comments and likes live on the post server (Cloudflare); writing a comment needs Telegram sign-in
+let CM={},COUNTS={likes:{},comments:{}},cmBusy=false,MODC=[];
+const ccount=id=>CM[id]&&!CM[id].err?CM[id].filter(c=>c.status==="public").length:(COUNTS.comments[id]||0);
+const lcount=id=>COUNTS.likes[id]||0;
+async function loadCounts(){try{const c=await api("/api/counts");COUNTS={likes:c.likes||{},comments:c.comments||{}}}catch(e){}}
 function ago(at){const m=Math.max(0,Math.round((Date.now()-at)/60000));return m<1?t("now"):m<60?m+t("m"):m<1440?Math.round(m/60)+t("h"):new Date(at).toLocaleDateString(lang==="km"?"km-KH":"en-GB",{day:"numeric",month:"short"})}
-function nm(id){return names[id]||t("someone")}
-function ini(id){const n=nm(id);const c=COLORS[[...String(id)].reduce((a,ch)=>a+ch.charCodeAt(0),0)%COLORS.length];return `<span class="ini" style="background:${c}" aria-hidden="true">${esc([...n][0]||"?")}</span>`}
-function cmHTML(c,isRep){const held=c.held&&!modS.approved[c.id];
- return `<div class="cm${isRep?" rep":""}">${ini(c.author)}<div><div class="meta"><b>${esc(nm(c.author))}</b><span>· ${esc(ago(c.at))}</span>${held?`<span class="held">${esc(t("cHeld"))}</span>`:""}${owner&&reported[c.id]?`<span class="badge">${reported[c.id]} ${esc(t("reports"))}</span>`:""}</div>
- <p>${esc(c.text)}</p><div class="ca">${!isRep&&canWrite&&DB?`<button data-c="reply" data-cid="${c.id}">${esc(t("cReply"))}</button>`:""}
- ${DB&&c.author!==me&&canWrite?`<button data-c="report" data-cid="${c.id}">${esc(t("cReport"))}</button>`:""}
- ${DB&&c.author===me?`<button data-c="del" data-cid="${c.id}">${esc(t("cDelete"))}</button>`:""}
- ${owner&&held?`<button class="ok" data-c="ok" data-cid="${c.id}">${esc(t("cApprove"))}</button>`:""}
- ${owner?`<button class="rm" data-c="rm" data-cid="${c.id}">${esc(t("cRemove"))}</button>`:""}</div></div></div>`}
-function tg(pid){const vs=visible(pid);const tops=vs.filter(c=>!c.parent).sort((a,b)=>b.at-a.at);
- let body="";
- if(dstate==="off")body=`<p class="dnote">${esc(t("cOff"))}</p>`;
- else{
-  const rp=replyTo&&comments.find(c=>c.id===replyTo);
-  body=(canWrite?`<div class="comp">${rp?`<div class="replying">${esc(t("cReplyTo"))} ${esc(nm(rp.author))} <button data-c="unreply" aria-label="Cancel">×</button></div>`:""}
+function ini(u){const n=(u&&u.name)||t("someone");if(u&&u.photo)return `<img class="ini" src="${esc(u.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
+ return `<span class="ini" style="background:${COLORS[((u&&u.id)||0)%COLORS.length]}" aria-hidden="true">${esc([...n][0]||"?")}</span>`}
+function cmHTML(c,isRep,mod){const held=c.status==="pending";
+ return `<div class="cm${isRep?" rep":""}">${ini(c.user)}<div><div class="meta"><b>${esc((c.user&&c.user.name)||t("someone"))}</b><span>· ${esc(ago(c.created*1000))}</span>${held?`<span class="held">${esc(t("cHeld"))}</span>`:""}</div>
+ <p>${esc(c.text)}</p><div class="ca">${!isRep&&!mod&&ME?`<button data-c="reply" data-cid="${c.id}">${esc(t("cReply"))}</button>`:""}
+ ${ME&&!c.mine&&!mod?`<button data-c="report" data-cid="${c.id}">${esc(t("cReport"))}</button>`:""}
+ ${ME&&(c.mine||ME.editor)&&!mod?`<button data-c="del" data-cid="${c.id}">${esc(t("cDelete"))}</button>`:""}
+ ${mod?`<button class="ok" data-c="ok" data-cid="${c.id}">${esc(t("cApprove"))}</button><button class="rm" data-c="rm" data-cid="${c.id}">${esc(t("cRemove"))}</button>`:""}</div></div></div>`}
+async function loadComments(pid){try{CM[pid]=(await api("/api/comments?story="+encodeURIComponent(pid))).comments||[]}catch(e){CM[pid]=[];CM[pid].err=true}}
+function tg(pid){
+ if(!CM[pid]&&!tg.wait){tg.wait=pid;loadComments(pid).then(()=>{tg.wait=null;redrawDisc()})}
+ const vs=CM[pid]||[];const tops=vs.filter(c=>!c.parent);const rp=replyTo&&vs.find(c=>c.id==replyTo);
+ const comp=ME?`<div class="comp">${rp?`<div class="replying">${esc(t("cReplyTo"))} ${esc((rp.user&&rp.user.name)||t("someone"))} <button data-c="unreply" aria-label="Cancel">×</button></div>`:""}
    <textarea id="cText" maxlength="1000" aria-label="${esc(t("cPh"))}" placeholder="${esc(t("cPh"))}"></textarea>
-   <div class="crow"><small id="cLen">0/1000</small><button class="post-btn" data-c="post" data-pid="${pid}" ${busy||dstate!=="ready"?"disabled":""}>${esc(t("cPost"))}</button></div></div>`:`<p class="dnote">${esc(t("cRO"))}</p>`)
-   +(dstate==="loading"?`<p class="dnote">${esc(slow?t("cSlow"):t("cLoad"))}</p>`:"")
-   +(dstate==="ready"&&!tops.length?`<p class="dnote">${esc(t("cFirst"))}</p>`:"")
-   +tops.map(c=>cmHTML(c,false)+vs.filter(r=>r.parent===c.id).sort((a,b)=>a.at-b.at).map(r=>cmHTML(r,true)).join("")).join("");
- }
- return `<section class="disc" id="disc"><h3>${esc(t("cH"))} (${vs.length})</h3>${LIVE?`<p class="testnote">${esc(t("cTest"))}</p>`:""}<p class="rules">${esc(t("cRules"))}</p>${body}</section>`}
-function modHTML(){const list=comments.filter(c=>!modS.removed[c.id]&&((c.held&&!modS.approved[c.id])||reported[c.id]));
- return list.length?list.map(c=>{const p=POSTS.find(x=>x.id===c.post);return `<div class="modi"><div class="on">${esc(t("modOn"))}: ${esc(p?(p[lang].h||p[lang].s):c.post)}</div>${cmHTML(c,false)}</div>`}).join(""):`<p class="empty">${esc(t("modNone"))}</p>`}
-function oldTg(){return `<div class="tgbox"><h3>${esc(t("tgH"))}</h3><p>${esc(t("tgP"))}</p><a href="https://t.me/" rel="noopener">${esc(t("tgB"))}</a><small>${esc(t("tgS"))}</small></div>`}
+   <div class="crow"><small id="cLen">0/1000</small><button class="post-btn" data-c="post" data-pid="${esc(pid)}" ${cmBusy?"disabled":""}>${esc(t("cPost"))}</button></div></div>`
+  :`<div class="comp"><p class="dnote">${esc(t("cSign"))}</p><button class="pbtn" data-a="signin" style="justify-self:start">${esc(t("cSignB"))}</button></div>`;
+ const body=!CM[pid]?`<p class="dnote">${esc(t("cLoad"))}</p>`:vs.err?`<p class="dnote">${esc(t("cSlow"))}</p>`:!tops.length?`<p class="dnote">${esc(t("cFirst"))}</p>`
+  :tops.map(c=>cmHTML(c,false)+vs.filter(r=>r.parent===c.id).map(r=>cmHTML(r,true)).join("")).join("");
+ return `<section class="disc" id="disc"><h3>${esc(t("cH"))} (${ccount(pid)})</h3><p class="rules">${esc(t("cRules"))}</p>${comp}${body}</section>`}
+function redrawDisc(){const el=document.getElementById("disc");if(!el||!thread)return;el.outerHTML=tg(thread);
+ const ta=document.getElementById("cText");if(ta){ta.value=draft;document.getElementById("cLen").textContent=draft.length+"/1000";if(focusC){ta.focus();focusC=false}}}
+function modHTML(){return MODC.length?`<div class="wsec">${esc(t("cModH"))} (${MODC.length})</div>`+MODC.map(c=>{const p=POSTS.find(x=>x.id===c.story);
+ return `<div class="modi"><div class="on">${esc(t("modOn"))}: ${esc(p?(p[lang].h||p[lang].s):c.story)} · ${esc(c.held_why||"")}</div>${cmHTML(c,false,true)}</div>`}).join(""):""}
 let W=null;const playing=new Set();
 function khNow(){const d=new Date(Date.now()+7*36e5);return {day:d.toISOString().slice(0,10),min:d.getUTCHours()*60+d.getUTCMinutes()}}
 function opensMin(){const o=String((W&&W.opens)||"19:00").split(":");return (+o[0])*60+(+o[1]||0)}
@@ -501,12 +503,22 @@ async function testApi(path,o){const users=lsGet("kan_t_users",{}),posts=lsGet("
  if(path==="/api/auth/test"){const id=String(Object.keys(users).length+1);users[id]={id:+id,name:o.body.name,username:null,photo:null,trusted:true,editor:true,approved:0};lsSet("kan_t_users",users);lsSet("kan_t_me",id);return {token:"test",user:users[id]}}
  if(path==="/api/logout"){lsSet("kan_t_me",null);return {ok:true}}
  if(path==="/api/feed")return {posts:posts.filter(p=>p.status==="public").map(sh).reverse()};
+ const cms=lsGet("kan_t_cm",[]),lks=lsGet("kan_t_likes",{});
+ if(path==="/api/counts"){const c={};cms.forEach(x=>{if(x.status==="public")c[x.story]=(c[x.story]||0)+1});const l={};for(const k in lks)l[k.split("|")[0]]=(l[k.split("|")[0]]||0)+1;return {likes:l,comments:c}}
+ if(path==="/api/story-flags")return lsGet("kan_t_flags",{flags:[],edits:{}});
+ if(path.startsWith("/api/comments?")){const st=decodeURIComponent(path.split("story=")[1]);return {comments:cms.filter(c=>c.story===st&&(c.status==="public"||(me&&c.uid===me.id))).map(c=>({...c,user:users[c.uid],mine:!!me&&c.uid===me.id}))}}
+ let mm;if((mm=path.match(/^\/api\/likes\/(.+)$/))){const k=decodeURIComponent(mm[1])+"|me";if(o.body.on)lks[k]=1;else delete lks[k];lsSet("kan_t_likes",lks);return {likes:Object.keys(lks).filter(x=>x.startsWith(decodeURIComponent(mm[1])+"|")).length}}
+ if(/^\/api\/stories\/.+\/report$/.test(path))return {ok:true};
  let m;if((m=path.match(/^\/api\/users\/(\d+)$/)))return {user:users[m[1]],posts:posts.filter(p=>p.uid==+m[1]&&p.status!=="removed").map(sh).reverse()};
  if(!me)throw Object.assign(new Error("please sign in"),{status:401});
  if(path==="/api/posts"){const b=o.body;const p={id:posts.length+1,uid:me.id,kind:b.kind,text:b.text||"",link:b.link||null,platform:b.link?platformOf(b.link):null,topic:b.topic||null,status:"public",held_why:null,created:nowS()};posts.push(p);lsSet("kan_t_posts",posts);return {post:sh(p)}}
  if((m=path.match(/^\/api\/posts\/(\d+)$/))){const p=posts.find(x=>x.id==+m[1]);if(p)p.status="removed";lsSet("kan_t_posts",posts);return {ok:true}}
  if(/report$/.test(path))return {ok:true};
- if(path==="/api/mod")return {posts:posts.filter(p=>p.status==="pending").map(sh)};
+ if(path==="/api/comments"){const b=o.body;const c={id:cms.length+1,story:b.story,parent:b.parent||null,uid:me.id,text:b.text,status:HOLD.some(r=>r.test(b.text))?"pending":"public",created:nowS()};cms.push(c);lsSet("kan_t_cm",cms);return {comment:{...c,user:me,mine:true}}}
+ if((mm=path.match(/^\/api\/comments\/(\d+)$/))){const c=cms.find(x=>x.id==+mm[1]);if(c)c.status="removed";lsSet("kan_t_cm",cms);return {ok:true}}
+ if((mm=path.match(/^\/api\/mod\/comments\/(\d+)$/))){const c=cms.find(x=>x.id==+mm[1]);if(c)c.status=o.body.action==="approve"?"public":"removed";lsSet("kan_t_cm",cms);return {ok:true}}
+ if((mm=path.match(/^\/api\/stories\/(.+)\/check$/))){const f=lsGet("kan_t_flags",{flags:[],edits:{}});const k=decodeURIComponent(mm[1]);f.flags=f.flags.filter(x=>x.key!==k);f.flags.push({key:k,reports:0,state:o.body.action==="ok"?"ok":o.body.action==="edit"?"edited":"removed"});if(o.body.action==="edit")f.edits[k]={km:o.body.text_km,en:o.body.text_en};lsSet("kan_t_flags",f);return {ok:true}}
+ if(path==="/api/mod")return {posts:posts.filter(p=>p.status==="pending").map(sh),comments:cms.filter(c=>c.status==="pending").map(c=>({...c,user:users[c.uid]}))};
  if((m=path.match(/^\/api\/mod\/(\d+)$/))){const p=posts.find(x=>x.id==+m[1]);if(p)p.status=o.body.action==="approve"?"public":"removed";lsSet("kan_t_posts",posts);return {ok:true}}
  throw new Error("not found")}
 async function api(path,o={}){if(TEST)return testApi(path,o);
@@ -515,10 +527,10 @@ async function api(path,o={}){if(TEST)return testApi(path,o);
  const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.error||"error"),{status:r.status});return d}
 async function loadMe(){try{ME=(await api("/api/me")).user}catch(e){ME=null}if(!ME&&!TEST&&SESSION){SESSION=null;try{localStorage.removeItem("kan_session")}catch(e){}}}
 async function loadFeed(){try{UPOSTS=(await api("/api/feed")).posts||[]}catch(e){UPOSTS=[]}}
-async function loadMod(){if(!(ME&&ME.editor))return;try{MODQ=(await api("/api/mod")).posts||[]}catch(e){MODQ=[]}}
+async function loadMod(){if(!(ME&&ME.editor))return;try{const r=await api("/api/mod");MODQ=r.posts||[];MODC=r.comments||[]}catch(e){MODQ=[];MODC=[]}}
 async function loadProfile(id){try{PROF=await api("/api/users/"+id)}catch(e){PROF={user:null,posts:[]}}}
 window.kanTgAuth=async u=>{try{const r=await fetch(API+"/api/auth/telegram",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(u)});const d=await r.json();if(!r.ok)throw new Error(d.error);
- SESSION=d.token;localStorage.setItem("kan_session",SESSION);ME=d.user;await loadMod();if(CMP)CMP.need=false;toast(t("pSignedIn"));render()}catch(e){toast(t("pSignFail"))}};
+ SESSION=d.token;localStorage.setItem("kan_session",SESSION);ME=d.user;await loadMod();if(CMP){CMP.need=false;if(CMP.kind==="signin")CMP=null;drawComposer()}toast(t("pSignedIn"));render()}catch(e){toast(t("pSignFail"))}};
 function avatar(u){if(u&&u.photo)return `<img class="uav" src="${esc(u.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
  const n=(u&&u.name)||"?";const c=COLORS[[...n].reduce((a,ch)=>a+ch.charCodeAt(0),0)%COLORS.length];return `<span class="uav" style="background:${c}">${esc([...n][0])}</span>`}
 function embedFrame(link,plat){let m;
@@ -550,7 +562,7 @@ function composerHTML(){if(!CMP)return "";const k=CMP.kind;const plat=CMP.link?p
   ${TEST?`<button class="pbtn" data-a="testsign">${esc(t("pTestSign"))}</button><p class="muted small">${esc(t("pTestNote"))}</p>`:`<div id="tgLogin"></div>`}
   <button class="pbtn ghost" disabled>📱 ${esc(t("pSms"))}</button></div>`:"";
  return `<div class="cbg" data-a="cclose"></div><div class="cmp" role="dialog" aria-modal="true" aria-label="${esc(t("pPost"))}">
-  <div class="chead"><button class="x" data-a="cclose" aria-label="Close">✕</button><div class="ctabs" role="tablist"><button role="tab" aria-selected="${k==="post"}" data-ck="post">✍️ ${esc(t("pWrite"))}</button><button role="tab" aria-selected="${k==="phos"}" data-ck="phos">🔗 ${esc(t("pPhos"))}</button></div></div>
+  <div class="chead"><button class="x" data-a="cclose" aria-label="Close">✕</button><div class="ctabs" role="tablist"${k==="signin"?" hidden":""}><button role="tab" aria-selected="${k==="post"}" data-ck="post">✍️ ${esc(t("pWrite"))}</button><button role="tab" aria-selected="${k==="phos"}" data-ck="phos">🔗 ${esc(t("pPhos"))}</button></div></div>
   ${signin||`<div class="cbody">
    ${k==="phos"?`<label class="lbl">${esc(t("pLinkL"))}</label><input id="cLink" class="cin" type="url" inputmode="url" placeholder="https://" value="${esc(CMP.link||"")}">
     <div class="plats">${["facebook","telegram","tiktok","instagram","youtube"].map(x=>`<span class="pbadge${plat===x?" on":""}" style="background:${PLAT[x][1]}">${PLAT[x][0]}</span>`).join("")}</div>
@@ -576,17 +588,21 @@ async function sendPost(){const link=(document.getElementById("cLink")||{}).valu
 document.addEventListener("input",e=>{if(!CMP)return;if(e.target.id==="cTxt"){CMP.text=e.target.value;const l=document.getElementById("cLen");if(l)l.textContent=CMP.text.length+"/1000"}
  if(e.target.id==="cLink"){CMP.link=e.target.value;const p=platformOf(CMP.link.trim());document.querySelectorAll(".plats .pbadge").forEach((b,i)=>b.classList.toggle("on",["facebook","telegram","tiktok","instagram","youtube"][i]===p))}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&CMP){CMP=null;drawComposer()}});
-document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],[data-ck],[data-ct],[data-prof],[data-pdel],[data-prep],[data-pm],[data-sc]");if(!el)return;const d=el.dataset;
+document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],[data-ck],[data-ct],[data-prof],[data-pdel],[data-prep],[data-pm],[data-sc]");if(el&&el.tagName==="A"&&!el.dataset.a)return;if(!el)return;const d=el.dataset;
  if(d.a==="srep"){e.stopImmediatePropagation();if(REPD[d.id])return;REPD[d.id]=1;try{localStorage.setItem("kan_srep",JSON.stringify(REPD))}catch(x){}
-  fetch(API+"/api/stories/"+encodeURIComponent(d.id)+"/report",{method:"POST",headers:Object.assign({"Content-Type":"application/json"},SESSION?{Authorization:"Bearer "+SESSION}:{})}).catch(()=>{});toast(t("rRepT"));render();return}
- if(d.sc){e.stopImmediatePropagation();await api("/api/stories/"+encodeURIComponent(d.id)+"/check",{method:"POST",body:{action:d.sc}}).catch(err=>toast(err.message));await loadFlags();render();return}
+  api("/api/stories/"+encodeURIComponent(d.id)+"/report",{method:"POST"}).catch(()=>{});toast(t("rRepT"));const rp=POSTS.find(x=>x.key===d.id);if(rp)patchTop(rp);return}
+ if(d.sc){e.stopImmediatePropagation();const body={action:d.sc};if(d.sc==="edit"){body.text_km=(document.getElementById("edKm")||{}).value||"";body.text_en=(document.getElementById("edEn")||{}).value||""}
+  try{await api("/api/stories/"+encodeURIComponent(d.id)+"/check",{method:"POST",body});EDITING=null;toast("✓")}catch(err){toast(err.message)}await loadFlags();render();return}
+ if(d.a==="edopen"){e.stopImmediatePropagation();EDITING=d.id;render();return}
+ if(d.a==="edcancel"){e.stopImmediatePropagation();EDITING=null;render();return}
  if(d.a==="newpost"){e.stopImmediatePropagation();openComposer("post");return}
  if(d.a==="newphos"){e.stopImmediatePropagation();openComposer("phos");return}
  if(d.a==="cclose"){CMP=null;drawComposer();return}
  if(d.ck){CMP.kind=d.ck;drawComposer();return}
  if(d.ct){CMP.topic=CMP.topic===d.ct?null:d.ct;drawComposer();return}
  if(d.a==="csend"){sendPost();return}
- if(d.a==="testsign"){const r=await api("/api/auth/test",{method:"POST",body:{name:lang==="km"?"អ្នកសាកល្បង":"Test reader"}});ME=r.user;drawComposer();render();return}
+ if(d.a==="testsign"){const r=await api("/api/auth/test",{method:"POST",body:{name:lang==="km"?"អ្នកសាកល្បង":"Test reader"}});ME=r.user;if(CMP&&CMP.kind==="signin")CMP=null;drawComposer();render();return}
+ if(d.a==="signin"){e.stopImmediatePropagation();openComposer("signin");return}
  if(d.a==="logout"){await api("/api/logout",{method:"POST"}).catch(()=>{});SESSION=null;ME=null;try{localStorage.removeItem("kan_session")}catch(err){}view="home";render();return}
  if(d.a==="embed"){e.stopImmediatePropagation();const p=[...UPOSTS,...MODQ,...((PROF&&PROF.posts)||[]),...Object.values(EMB)].find(x=>String(x.id)===d.id);if(!p)return;
   const box=document.getElementById("ec-"+p.id);const fr=embedFrame(p.link,p.platform||platformOf(p.link));if(box&&fr){el.outerHTML=`<div class="ebox">${fr}</div>`;
@@ -600,19 +616,24 @@ let delArm=null;function confirmDel(id){if(delArm===id){delArm=null;return true}
 async function refreshAll(){await Promise.all([loadFeed(),loadMod()]);if(view==="profile"&&profileId)await loadProfile(profileId);render()}
 function shareIn(){const s=new URLSearchParams(location.search);if(!s.has("share"))return;const all=[s.get("url"),s.get("text"),s.get("title")].filter(Boolean).join(" ");
  const m=all.match(/https?:\/\/\S+/);history.replaceState(null,"",location.pathname);openComposer("phos",m?m[0]:"",m?all.replace(m[0],"").trim():all)}
-async function initPosts(){await loadMe();await Promise.all([loadFeed(),loadMod(),loadFlags()]);render();shareIn()}
+async function initPosts(){await loadMe();await Promise.all([loadFeed(),loadMod(),loadFlags(),loadCounts()]);render();shareIn()}
 
-let RADAR=null;const EMB={};let FLAGS={},REPD={};try{REPD=JSON.parse(localStorage.getItem("kan_srep")||"{}")}catch(e){}
-async function loadFlags(){try{const r=await fetch(API+"/api/story-flags");if(r.ok){const j=await r.json();FLAGS={};for(const f of j.flags||[])if(f.state)FLAGS[f.key]=f.state;FLAGS._list=j.flags||[]}}catch(e){}}
-function rPhoto(p){const plat=platformOf(p.photo);if(plat==="telegram"&&LIVE)return `<div class="card">${tgEmbed(p.photo.replace(/^https?:\/\/t\.me\/(s\/)?/,""))}</div>`;
+let RADAR=null;const EMB={};let FLAGS={},REPD={},EDITS={},EDITING=null;try{REPD=JSON.parse(localStorage.getItem("kan_srep")||"{}")}catch(e){}
+async function loadFlags(){try{const j=await api("/api/story-flags");FLAGS={};for(const f of j.flags||[])if(f.state)FLAGS[f.key]=f.state;FLAGS._list=j.flags||[];EDITS=j.edits||{}}catch(e){}}
+function rPic(p){const x=p.pic;const pl=x.place&&(x.place[lang]||x.place.en||x.place)||"";
+ return `<figure class="pic"><img src="${esc(x.src)}" alt="${esc(pl)}" loading="lazy" referrerpolicy="no-referrer"><figcaption>📷 ${esc(pl)} — ${esc(t("illus"))} · ${esc(t("photoBy"))}: ${esc(x.author)}, <a href="${esc(x.page)}" target="_blank" rel="noopener">${esc(x.licence)} · Wikimedia Commons</a></figcaption></figure>`}
+function rPhoto(p){if(!p.photo&&p.pic)return rPic(p);const plat=platformOf(p.photo);if(plat==="telegram"&&LIVE)return `<div class="card">${tgEmbed(p.photo.replace(/^https?:\/\/t\.me\/(s\/)?/,""))}</div>`;
  if(plat==="youtube"){const id=p.id+"m";EMB[id]={id,link:p.photo,platform:"youtube"};return embedCard(EMB[id])}return ""}
-function flagsHTML(){if(!(ME&&ME.editor))return "";const L=(FLAGS._list||[]).filter(f=>f.state==="hidden"||(f.reports&&f.state!=="removed"&&f.state!=="ok"));if(!L.length)return "";
- return `<div class="wsec">${esc(t("rFlags"))} (${L.length})</div>`+L.map(f=>{const p=POSTS.find(x=>x.key===f.key);const P=p?p[lang]:{s:f.key,b:""};
-  return `<div class="post" style="display:block"><p class="txt"><b>${esc(P.s)}</b></p><p class="brief">${esc(P.b||"")}</p>${p&&p.refs?`<ul class="rrefs">${p.refs.map(x=>`<li><a href="${esc(x.link)}" rel="noopener nofollow" target="_blank"><b>${esc(x.source)}</b>${x.title?" — "+esc(x.title):""} ↗</a></li>`).join("")}</ul>`:""}
-  <div class="mbtns"><span class="why">${f.reports||0} ${esc(t("reports"))}</span><button class="ok" data-sc="ok" data-id="${esc(f.key)}">${esc(t("rOk"))}</button><button data-sc="remove" data-id="${esc(f.key)}">${esc(t("rDel"))}</button></div></div>`}).join("")}
+function flagsHTML(){if(!(ME&&ME.editor))return "";const L=(FLAGS._list||[]).filter(f=>f.state==="hidden"||(f.reports&&!["removed","ok","edited"].includes(f.state)));if(!L.length)return "";
+ return `<div class="wsec">${esc(t("rFlags"))} (${L.length})</div>`+L.map(f=>{const p=POSTS.find(x=>x.key===f.key);const P=p||{km:{s:f.key,b:""},en:{s:f.key,b:""}};
+  const ed=EDITING===f.key?`<label class="lbl">${esc(t("rEditKm"))}</label><textarea id="edKm" class="cin" rows="5">${esc(P.km.b||"")}</textarea>
+   <label class="lbl">${esc(t("rEditEn"))}</label><textarea id="edEn" class="cin" rows="5">${esc(P.en.b||"")}</textarea>
+   <div class="mbtns"><button class="ok" data-sc="edit" data-id="${esc(f.key)}">${esc(t("rSave"))}</button><button data-a="edcancel">${esc(t("close"))}</button></div>`:"";
+  return `<div class="post" style="display:block"><p class="txt"><b>${esc(P[lang].s)}</b></p><p class="brief">${esc(P[lang].b||"")}</p>${p&&p.refs?`<ul class="rrefs">${p.refs.map(x=>`<li><a href="${esc(x.link)}" rel="noopener nofollow" target="_blank"><b>${esc(x.source)}</b>${x.title?" — "+esc(x.title):""} ↗</a></li>`).join("")}</ul>`:""}
+  ${ed||`<div class="mbtns"><span class="why">${f.reports||0} ${esc(t("reports"))}</span><button class="ok" data-sc="ok" data-id="${esc(f.key)}">${esc(t("rOk"))}</button><button data-a="edopen" data-id="${esc(f.key)}">${esc(t("rEdit"))}</button><button data-sc="remove" data-id="${esc(f.key)}">${esc(t("rDel"))}</button></div>`}</div>`}).join("")}
 function radarPosts(j){const now=Date.now();return j.stories.map(r=>({id:"r"+r.key,key:r.key,orig:r.title,acc:"radar",lang:r.brief_km&&r.brief_en?null:r.lang,ai:!!r.ai,topic:(r.topics||[]).find(k=>TOP[k])||"economy",topics:r.topics||[],
   hrs:Math.max(0,Math.round((now-Date.parse(r.latest||j.updated))/36e5)),ts:Date.parse(r.latest||j.updated)/1000,n:r.refs.length,c:{like:0,rp:0,bm:0},
-  photo:(r.media||[])[0]?(r.media[0].link||r.media[0]):null,km:{s:r.title_km||r.title,b:r.brief_km||""},en:{s:r.title_en||r.title,b:r.brief_en||""},src:r.refs.map(x=>[x.source,x.link]),refs:r.refs,official:!!r.official}))}
+  photo:(r.media||[])[0]?(r.media[0].link||r.media[0]):null,pic:r.photo||null,km:{s:r.title_km||r.title,b:r.brief_km||""},en:{s:r.title_en||r.title,b:r.brief_en||""},src:r.refs.map(x=>[x.source,x.link]),refs:r.refs,official:!!r.official}))}
 function feedHTML(ps){let items=ps.map(p=>({ts:p.ts||Date.now()/1000-p.hrs*3600,score:forYou(p),h:postHTML(p)}));
  if(view==="home"||view==="feeds"){let up=UPOSTS.slice();if(topicF)up=up.filter(p=>p.topic===topicF);if(q){const s=q.toLowerCase();up=up.filter(p=>((p.text||"")+" "+((p.user||{}).name||"")).toLowerCase().includes(s))}
   items=items.concat(up.map(p=>({ts:p.created,score:forYouUser(p),h:upHTML(p)})))}
@@ -625,9 +646,13 @@ function feedHTML(ps){let items=ps.map(p=>({ts:p.ts||Date.now()/1000-p.hrs*3600,
 // and newer before older. Latest: simply newest first.
 function topicLove(){const c={};for(const p of POSTS){const m=mine[p.id];if(m&&(m.like||m.bm||m.rp))c[p.topic]=(c[p.topic]||0)+1}return c}
 let _love=null;
+// Trending: stories of the last 48 hours, the more independent outlets and the newer, the higher
+let trendAll=false;function trendScore(p){return Math.min(p.n||0,10)-(p.hrs||0)/8}
 function forYou(p){const love=_love||(_love=topicLove());const age=p.ts?(Date.now()/1000-p.ts)/3600:p.hrs;
- return (p.acc==="news"?6:0)+Math.min(p.n||0,8)*0.8+(love[p.topic]||0)*1.5+(p.official?0.5:0)-Math.min(age,72)/8}
-function forYouUser(p){return 3-Math.min((Date.now()/1000-p.created)/3600,72)/8}
+ // For you: new stories first. Importance (outlets, our own stories, topics you like) can lift a story,
+ // but every 4 hours of age costs 1 point, so a story from yesterday no longer sits above this morning's news.
+ return (p.acc==="news"?2:0)+Math.min(p.n||0,8)*0.6+(love[p.topic]||0)*1.5+(p.official?0.5:0)-Math.min(age,96)/4}
+function forYouUser(p){return 2-Math.min((Date.now()/1000-p.created)/3600,96)/4}
 function list(){_love=null;let ps=POSTS.slice().filter(p=>!p.lang||p.lang===lang);
  if(view==="talk")ps=ps.filter(p=>p.acc==="radar");
  if(view==="saved")ps=ps.filter(p=>on(p,"bm"));
@@ -661,10 +686,12 @@ function render2(){
   col.innerHTML=`<div class="top"><div class="toph">${topicF?`<button class="back" data-a="clear" aria-label="Back">${svg("back")}</button>`:`<svg class="mark" style="width:32px;height:32px"><use href="#logo"/></svg>`}<h1>${esc(title)}</h1>
    <div class="lang mlang" role="group" aria-label="Language" style="margin:0 0 0 auto;display:"><button data-lang="km" aria-pressed="${lang==="km"}">ខ្មែរ</button><button data-lang="en" aria-pressed="${lang==="en"}">EN</button></div>
    <span class="preview">${esc(t("preview"))}</span></div><div class="feeds" role="group">${tabs}</div></div>
-   ${view==="watch"?(wLastState=wState(),watchHTML()):view==="profile"?profileHTML():view==="mod"?flagsHTML()+(MODQ.length?`<div class="wsec">${esc(t("pModPosts"))} (${MODQ.length})</div>`+MODQ.map(p=>upHTML(p,"mod")).join(""):"")+modHTML():feedHTML(ps)}`}
+   ${view==="watch"?(wLastState=wState(),watchHTML()):view==="profile"?profileHTML():view==="mod"?(flagsHTML()+(MODQ.length?`<div class="wsec">${esc(t("pModPosts"))} (${MODQ.length})</div>`+MODQ.map(p=>upHTML(p,"mod")).join(""):"")+modHTML()||`<p class="empty">${esc(t("modNone"))}</p>`):feedHTML(ps)}`}
  document.getElementById("flinks").innerHTML=footLinks();
  if(!thread){col.insertAdjacentHTML("beforeend",`<nav class="mfoot flinks" aria-label="Site">${footLinks()}</nav>`)}
- document.getElementById("trend").innerHTML=POSTS.filter(p=>!p.lang||p.lang===lang).sort((a,b)=>b.n-a.n||(a.hrs-b.hrs)).slice(0,4).map((p,i)=>`<li data-open="${p.id}">${esc((p[lang].h||p[lang].s))}<small>${i+1} · ${p.n} ${esc(t("outlets"))}</small></li>`).join("");
+ {const tr=POSTS.filter(p=>(!p.lang||p.lang===lang)&&p.acc!=="news"&&p.hrs<=48).sort((a,b)=>trendScore(b)-trendScore(a));
+  document.getElementById("trend").innerHTML=tr.slice(0,trendAll?10:5).map((p,i)=>`<li data-open="${p.id}">${esc((p[lang].h||p[lang].s))}<small>${i+1} · ${p.n} ${esc(t("outlets"))} · ${esc(p.ts?ago(p.ts*1000):p.hrs+t("h"))}</small></li>`).join("")
+   +(tr.length>5?`<li class="tmore"><button data-a="trmore">${esc(t(trendAll?"less5":"more5"))}</button></li>`:"")}
  document.getElementById("feedList").innerHTML=Object.entries(TOP).map(([k,v])=>`<button class="fd" data-topic="${k}"><i style="background:${v.c}">${esc(v.en[0])}</i><span>${esc(v[lang])}<small>${POSTS.filter(p=>p.topic===k).length} ${lang==="km"?"ប៉ុស្តិ៍":"posts"}</small></span></button>`).join("");
 }
 document.addEventListener("click",e=>{
@@ -672,58 +699,58 @@ document.addEventListener("click",e=>{
  if(el.tagName==="A")return;
  const d=el.dataset;
  if(d.lang){lang=d.lang;save();render();return}
- if(d.view){view=d.view;thread=null;topicF=null;render();scrollTo(0,0);return}
+ if(d.view){view=d.view;thread=null;topicF=null;render();scrollTo(0,0);if(view==="mod")Promise.all([loadMod(),loadFlags()]).then(render);return}
  if(d.feed){feed=d.feed;render();return}
  if(d.topic){topicF=d.topic;view=view==="feeds"?"feeds":"feeds";thread=null;render();scrollTo(0,0);return}
  if(d.a==="back"){thread=null;replyTo=null;draft="";render();return}
  if(d.a==="clear"){topicF=null;render();return}
  if(d.a==="reply"){if(thread!==d.id){draft="";replyTo=null}thread=d.id;focusC=true;render();const el=document.getElementById("disc");if(el)el.scrollIntoView({block:"start"});return}
  if(d.c){comment(d.c,d.cid,d.pid);return}
- if(["rp","like","bm"].includes(d.a)){mine[d.id]=mine[d.id]||{};mine[d.id][d.a]=!mine[d.id][d.a];save();render();return}
+ if(d.a==="like"||d.a==="bm"){mine[d.id]=mine[d.id]||{};const v=mine[d.id][d.a]=!mine[d.id][d.a];save();
+  if(d.a==="like"){COUNTS.likes[d.id]=Math.max(0,(COUNTS.likes[d.id]||0)+(v?1:-1));api("/api/likes/"+encodeURIComponent(d.id),{method:"POST",body:{on:v}}).then(r=>{if(r&&typeof r.likes==="number"){COUNTS.likes[d.id]=r.likes;patchActs(d.id)}}).catch(()=>{})}
+  if(d.a==="bm"&&view==="saved"&&!thread){render();return}
+  patchActs(d.id);if(d.a==="bm")toast(t(v?"saved1":"save"));return}
+ if(d.a==="share"){const p=POSTS.find(x=>x.id===d.id);
+  if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({title:p?(p[lang].h||p[lang].s):"Khmer-Asian News",url:url(p||{id:d.id})}).catch(()=>{});return}
+  const prev=shareFor;shareFor=shareFor===d.id?null:d.id;if(prev&&prev!==d.id)patchActs(prev);patchActs(d.id);return}
  if(d.a==="ep"&&d.s){const w=allPicks().find(x=>x.id===d.s);const n=+d.n;if(w&&n>=1&&n<=w.episodes.length){setProg(w,n);playing.add(w.id);const a=document.getElementById("wc-"+w.id);if(a)a.outerHTML=wCard(w)}return}
  if(d.a==="play"&&d.id){playing.add(d.id);const w=allPicks().find(x=>x.id===d.id);const box=document.getElementById("wp-"+d.id);if(box&&w)box.innerHTML=wCard(w).match(/<iframe[\s\S]*?<\/iframe>/)[0];return}
- if(d.a==="more"){shareFor=shareFor===d.id?null:d.id;render();return}
+ if(d.a==="trmore"){trendAll=!trendAll;render();return}
  if(d.a==="copy"){const u=location.origin+location.pathname+"#"+d.id;try{navigator.clipboard.writeText(u).then(()=>toast(t("copied")),()=>toast(u))}catch(err){toast(u)}return}
  if(d.open){if(thread!==d.open){draft="";replyTo=null}thread=d.open;render();scrollTo(0,0);return}
  if(el.id==="tgCta"){toast(t("tgS"));return}
 });
 document.addEventListener("input",e=>{if(e.target.id==="cText"){draft=e.target.value;const l=document.getElementById("cLen");if(l)l.textContent=draft.length+"/1000"}});
 async function comment(a,cid,pid){
- if(a==="unreply"){replyTo=null;render();return}
- if(a==="reply"){replyTo=cid;focusC=true;render();return}
- if(!DB)return;
+ if(a==="unreply"){replyTo=null;redrawDisc();return}
+ if(a==="reply"){replyTo=+cid;focusC=true;redrawDisc();return}
  try{
-  if(a==="post"){const text=draft.trim();if(!text||busy)return;busy=true;render();
-   const parent=replyTo&&comments.find(c=>c.id===replyTo)?replyTo:null;
-   const held=HOLD.some(r=>r.test(text));
-   await DB.collection("comments").add({post:pid,parent,text:text.slice(0,1000),author:me||"",at:Date.now(),held});
-   draft="";replyTo=null;busy=false;if(held)toast(t("cHeldMe"));render();return}
-  if(a==="del"){await DB.doc("comments/"+cid).delete();return}
-  if(a==="report"){await DB.collection("reports").add({cid,by:me||"",at:Date.now()});toast(t("cReported"));return}
-  if(a==="ok"||a==="rm"){const next={removed:{...modS.removed},approved:{...modS.approved}};(a==="ok"?next.approved:next.removed)[cid]=true;await DB.doc("mod/state").set(next);return}
- }catch(err){busy=false;if(err&&err.code==="invalid_argument"&&a==="post"){canWrite=false}toast(t("cFail"));render()}
-}
-async function initDB(){
- let timer=setTimeout(()=>{slow=true;render()},10000);
- if(LIVE){const L=localDB();DB=L.db;US=L.user}else{try{DB=await claude.use("db");US=await claude.use("user")}catch(e){DB=null}}
- if(!DB){clearTimeout(timer);dstate="off";render();return}
- try{me=US?await US.id():null;owner=US?((await US.isOwner())??false):false;const cw=US?await US.can("data.write"):null;if(cw===false)canWrite=false}catch(e){}
- const fail=e=>{clearTimeout(timer);if(dstate==="loading")dstate="off";render()};
- DB.collection("comments").orderBy("at","desc").limit(500).onSnapshot(async snap=>{
-  comments=snap.docs.map(d=>({id:d.id,...d.data()})).filter(c=>typeof c.text==="string"&&typeof c.post==="string").map(c=>({...c,at:Number(c.at)||0,held:!!c.held,parent:typeof c.parent==="string"?c.parent:null,author:String(c.author||"")}));
-  if(!snap.metadata.fromCache){clearTimeout(timer);slow=false}
-  dstate="ready";
-  const ids=[...new Set(comments.map(c=>c.author).filter(id=>id&&!names[id]))];
-  if(ids.length&&US&&US.profiles){try{const ps=await US.profiles(ids);for(const id of ids){names[id]=(ps&&ps[id]&&ps[id].name)||""}}catch(e){}}
-  render()},fail);
- DB.doc("mod/state").onSnapshot(d=>{const v=d.exists?d.data():{};modS={removed:{...(v.removed||{})},approved:{...(v.approved||{})}};render()},()=>{});
- DB.collection("reports").limit(1000).onSnapshot(snap=>{const r={};snap.docs.forEach(d=>{const c=d.data().cid;if(typeof c==="string")r[c]=(r[c]||0)+1});reported=r;render()},()=>{});
- render();
-}
+  if(a==="post"){const text=draft.trim();if(!text||cmBusy)return;cmBusy=true;redrawDisc();
+   const r=await api("/api/comments",{method:"POST",body:{story:pid,parent:replyTo||null,text}});
+   (CM[pid]=CM[pid]||[]).push(r.comment);draft="";replyTo=null;cmBusy=false;
+   if(r.comment.status!=="public")toast(t("cHeldMe"));else COUNTS.comments[pid]=(COUNTS.comments[pid]||0)+1;
+   redrawDisc();patchActs(pid);return}
+  if(a==="del"){await api("/api/comments/"+cid,{method:"DELETE"});for(const k in CM)CM[k]=CM[k].filter(c=>c.id!=cid);redrawDisc();return}
+  if(a==="report"){await api("/api/comments/"+cid+"/report",{method:"POST"});toast(t("cReported"));return}
+  if(a==="ok"||a==="rm"){await api("/api/mod/comments/"+cid,{method:"POST",body:{action:a==="ok"?"approve":"remove"}});await loadMod();render();return}
+ }catch(err){cmBusy=false;toast(err.status===401?t("cSign"):(err.message||t("cFail")));redrawDisc()}}
+// A tap on a source opens a small card inside our site first; the original opens in a new tab only on "Read on …"
+function srcCard(p,x){const plat=platformOf(x.link);const host=(()=>{try{return new URL(x.link).hostname.replace(/^www\./,"")}catch(e){return ""}})();
+ return `<div class="cbg" data-a="sclose"></div><div class="cmp scard" role="dialog" aria-modal="true" aria-label="${esc(x.source)}">
+  <div class="chead"><button class="x" data-a="sclose" aria-label="${esc(t("close"))}">✕</button><b>${esc(x.source)}</b></div>
+  <div class="cbody"><p class="txt"><b>${esc(x.title||p[lang].s)}</b></p>${x.snip?`<p class="brief">${esc(x.snip)}</p>`:""}
+  <p class="muted small">${esc(t("srcLeave"))} ${esc(host)}${plat&&plat!=="web"?" ("+PLAT[plat][0]+")":""}.</p>
+  <div class="cfoot"><button class="pbtn ghost" data-a="scopy" data-l="${esc(x.link)}">${esc(t("copy"))}</button><a class="pbtn" href="${esc(x.link)}" target="_blank" rel="noopener nofollow" data-a="sgo">${esc(t("srcRead"))} ${esc(x.source)} ↗</a></div></div></div>`}
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-src]");if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ const p=POSTS.find(x=>x.id===a.dataset.src);const x=p&&p.refs&&p.refs[+a.dataset.i];if(!x)return;e.preventDefault();e.stopPropagation();
+ let h=document.getElementById("srcHost");if(!h){h=document.createElement("div");h.id="srcHost";document.body.appendChild(h)}h.innerHTML=srcCard(p,x);document.body.classList.add("noscroll")},true);
+document.addEventListener("click",e=>{const el=e.target.closest("[data-a=sclose],[data-a=scopy],[data-a=sgo]");if(!el)return;const h=document.getElementById("srcHost");
+ if(el.dataset.a==="scopy"){try{navigator.clipboard.writeText(el.dataset.l).then(()=>toast(t("copied")))}catch(err){toast(el.dataset.l)}return}
+ setTimeout(()=>{if(h)h.innerHTML="";document.body.classList.remove("noscroll")},el.dataset.a==="sgo"?50:0)},true);
+document.addEventListener("keydown",e=>{const h=document.getElementById("srcHost");if(e.key==="Escape"&&h&&h.innerHTML){h.innerHTML="";document.body.classList.remove("noscroll")}});
 document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim();if(thread)thread=null;render()});
 {const h=decodeURIComponent(location.hash.slice(1));if(h&&POSTS.some(x=>x.id===h))thread=h}
 render();
-initDB();
 initPosts();
 if(LIVE&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 fetch("radar.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.stories)&&j.stories.length){RADAR=j;const have=new Set(POSTS.map(p=>p.id));POSTS=POSTS.concat(radarPosts(j).filter(p=>!have.has(p.id)));
