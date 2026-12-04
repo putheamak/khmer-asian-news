@@ -5,7 +5,9 @@ name: Watch tonight
 on:
   schedule:
     - cron: "31 11 * * *"     # 18:31 Cambodia time
-    - cron: "51 11 * * *"     # 18:51 backup (GitHub sometimes skips scheduled runs); does nothing if picks were made in the last 45 minutes
+    - cron: "51 11 * * *"     # 18:51 backup (GitHub sometimes skips scheduled runs)
+    - cron: "17 12 * * *"     # 19:17 backup
+    - cron: "47 12 * * *"     # 19:47 backup — backups do nothing if tonight's picks are already made
   workflow_dispatch:
 
 permissions:
@@ -32,7 +34,8 @@ jobs:
           import json, datetime as d
           try:
               u = d.datetime.fromisoformat(json.load(open("docs/watch.json"))["updated"])
-              print("skip=" + ("true" if (d.datetime.now(d.timezone.utc) - u).total_seconds() < 2700 else "false"))
+              n = d.datetime.now(d.timezone.utc)   # skip if tonight's picks were made after 18:00 Cambodia time today
+              print("skip=" + ("true" if u.astimezone(d.timezone.utc) >= n.replace(hour=11, minute=0, second=0, microsecond=0) else "false"))
           except Exception:
               print("skip=false")
           PY
