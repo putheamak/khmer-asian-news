@@ -93,6 +93,13 @@ def numbers(text: str) -> set[str]:
     return out
 
 
+def _latin(text: str) -> bool:
+    """Mostly Latin letters (an English headline), not Khmer."""
+    lat = len(re.findall(r"[A-Za-z]", text))
+    km = len(re.findall(r"[\u1780-\u17FF]", text))
+    return lat > 0 and lat >= 3 * km
+
+
 def source_text(refs: list[dict]) -> str:
     return "\n".join(f"{r.get('source', '')} {r.get('title', '')} {r.get('summary', '')}" for r in refs)
 
@@ -108,17 +115,22 @@ def code_check(brief: dict, refs: list[dict], names: list[dict] | None = None, c
     for n in sorted(numbers(summary) - have):
         # a number the outlets wrote another way (e.g. "1.2 million" for 1,200,000) also fails: better safe
         problems.append(f"number {n} is not in the sources")
-    if re.search(r"[A-Za-z]", src):                  # names can only be checked against English sources
+    # Names can only be checked by code when every outlet wrote in English: a name taken from a Khmer outlet is
+    # spelled in Khmer there (the checker AI covers those). Headlines are in Title Case, so only the brief is checked.
+    english_only = refs and all(_latin(f"{r.get('title', '')} {r.get('summary', '')}") for r in refs)
+    if english_only:
         low = (src + " " + gloss).lower()
         allowed = _COMMON | _MONTHS | {c.lower() for c in countries or []}
-        en = (brief.get("title_en", "") + ". " + brief.get("brief_en", ""))
-        for sent in re.split(r"(?<=[.!?:])\s+|\n", en):
+        en = brief.get("brief_en", "")
+        for sent in re.split(r"(?<=[.!?:;—–\"“”(])\s*|\n", en):
             words = re.findall(r"[A-Za-z][A-Za-z'’\-]*", sent)
             for w in words[1:]:                      # the first word of a sentence is capitalised anyway
                 base = w.strip("'’-").removesuffix("'s").removesuffix("’s")
                 if not base[:1].isupper() or base.lower() in allowed:
                     continue
-                if base.lower() not in low and base.lower().rstrip("s") not in low:
+                parts = [x for x in re.split(r"[-’']", base.lower()) if x]
+                if not all(x in low or x.rstrip("s") in low or x[:max(4, len(x) - 3)] in low for x in parts):
+                    # (word parts and stems also match: Seattle-Singapore, Chinese ~ China, Investors ~ investor)
                     problems.append(f"name '{base}' is not in the sources")
     return list(dict.fromkeys(problems))
 

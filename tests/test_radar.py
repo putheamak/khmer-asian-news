@@ -319,11 +319,13 @@ def test_code_check_numbers_and_names():
             "brief_km": "ការនាំចេញកើន ២០%។", "brief_en": "Rice exports from Kampot rose 20% to 1200 tonnes. Most went to China."}
     assert code_check(good, refs, countries=["Cambodia"]) == []
     bad = dict(good, brief_en="Rice exports rose 25% to 1200 tonnes, said Minister Sok Chenda in Kampot.")
-    probs = code_check(bad, refs, countries=["Cambodia"])
+    assert code_check(bad, refs) == ["number 25 is not in the sources"]     # Khmer outlet too: names left to the checker AI
+    probs = code_check(bad, refs[:1], countries=["Cambodia"])               # English outlets only: names checked by code
     assert any("25" in p for p in probs) and any("Sok" in p for p in probs) and any("Chenda" in p for p in probs)
     # official names from the list are allowed; Khmer digits count as numbers
     named = dict(good, brief_en="Samdech Techo Hun Sen welcomed the 20% rise in Kampot.")
-    assert code_check(named, refs, names=[{"km": "សម្តេចតេជោ ហ៊ុន សែន", "en": "Samdech Techo Hun Sen"}]) == []
+    assert code_check(named, refs[:1], names=[{"km": "សម្តេចតេជោ ហ៊ុន សែន", "en": "Samdech Techo Hun Sen"}]) == []
+    assert code_check(dict(good, title_en="Rice Exports Surge In Kampot", brief_en="Chinese buyers took most."), refs[:1]) == []
     assert code_check(dict(good, brief_km="កើន ៣០%។"), refs) == ["number 30 is not in the sources"]
 
 

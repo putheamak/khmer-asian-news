@@ -406,7 +406,9 @@ def flagged(cfg: dict) -> list[dict]:
     if not api:
         return []
     try:
-        with urllib.request.urlopen(api.rstrip("/") + "/api/story-flags", timeout=20) as r:
+        req = urllib.request.Request(api.rstrip("/") + "/api/story-flags",
+                                     headers={"User-Agent": "Mozilla/5.0 (khmerasian radar)", "Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=20) as r:
             return json.loads(r.read()).get("flags") or []
     except Exception as e:  # noqa: BLE001
         log.warning("Could not read reader reports: %s", e)
