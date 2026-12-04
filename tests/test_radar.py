@@ -404,6 +404,7 @@ def test_topic_photo_first_then_place(monkeypatch, tmp_path):
     monkeypatch.setenv("UNSPLASH_ACCESS_KEY", "k")
     monkeypatch.delenv("PEXELS_API_KEY", raising=False)
     monkeypatch.setattr(P, "photo_words", lambda s, c: "data breach laptop")
+    monkeypatch.setattr(P, "fits", lambda s, ph, c: 0)
     monkeypatch.setattr(P, "_get", lambda url, h: {})      # the "photo used" ping
     monkeypatch.setattr(P, "unsplash_search", lambda w, k: [{"src": "https://images.unsplash.com/x", "page": "p", "author": "Ann",
                                                              "author_page": "a", "licence": "Unsplash License", "site": "Unsplash", "ping": "u"}])
@@ -416,3 +417,35 @@ def test_topic_photo_first_then_place(monkeypatch, tmp_path):
     st = [{"key": "b", "countries": ["singapore"], "title_en": "x", "media": [], "refs": []}]
     P.add_photos(st, cfg)
     assert st[0]["photo"]["kind"] == "place"
+
+
+def test_repeats_merge_into_the_first_story(monkeypatch, tmp_path):
+    import khmerasian.dedupe as D
+    from khmerasian.radar import outlet_key
+    monkeypatch.setattr(D, "CACHE", tmp_path / "d.json")
+    asked = []
+    def ask(pairs, cfg):
+        asked.extend(pairs)
+        return {i for i, (a, b) in enumerate(pairs) if "praises" in (a.get("title_en") or "").lower() and "commends" in (b.get("title_en") or "").lower()}
+    monkeypatch.setattr(D, "_ask", ask)
+    mk = lambda k, t, src, first: {"key": k, "lang": "en", "title": t, "title_en": t, "countries": ["cambodia"], "first": first,
+                                   "latest": first, "outlets": 1, "media": [], "refs": [{"source": src, "title": t, "link": f"https://{src}.com/{k}"}]}
+    a = mk("a", "Hun Sen praises government and tax department on revenue collection", "khmertimes", "2026-12-04T08:00:00+07:00")
+    b = mk("b", "Hun Sen commends government and tax department for revenue collection", "freshnews", "2026-12-04T15:00:00+07:00")
+    c = mk("c", "Vietnam and Singapore pledge deeper strategic partnership", "cna", "2026-12-04T15:00:00+07:00")
+    rep = []
+    out = D.dedupe([a, b, c], {}, outlet_key, rep)
+    assert [s["key"] for s in out] == ["a", "c"]                   # the repeat joined the FIRST story
+    assert a["outlets"] == 2 and a["merged"] == ["b"] and rep and rep[0].startswith("🔁")
+    assert all("Vietnam" not in (x.get("title_en") or "") for p in asked for x in p)   # unrelated story never asked
+
+
+def test_region_quota_40_40_20():
+    from khmerasian.dedupe import pick_by_quota
+    cands = [{"region": r, "i": i} for i, r in enumerate(["western"] * 6 + ["cambodia"] * 6 + ["asia"] * 6)]
+    got = pick_by_quota(cands, {"radar": {"new_per_run": 10}})
+    from collections import Counter
+    assert Counter(c["region"] for c in got) == {"cambodia": 4, "asia": 4, "western": 2}
+    few = [{"region": r} for r in ["cambodia"] * 2 + ["asia"] * 8 + ["western"] * 8]
+    got = pick_by_quota(few, {"radar": {"new_per_run": 10}})
+    assert Counter(c["region"] for c in got) == {"cambodia": 2, "asia": 6, "western": 2}   # Western stays at 20%

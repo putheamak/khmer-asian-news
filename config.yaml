@@ -3,14 +3,15 @@
 
 radar:
   languages: [km, en]       # order of the lists in the digest
-  top: {km: 5, en: 5}       # talking points per language
+  top: {km: 10, en: 12}     # candidates per language (the site takes `new_per_run` of them by region quota)
+  digest_top: 5             # talking points per language in the editor's Telegram digest
+  new_per_run: 10           # NEW topics on the website per run (repeats of earlier stories are merged, not new)
   min_outlets: 2            # a story needs at least 2 INDEPENDENT outlets (see `owners`)
   max_age_hours: 48         # older stories have gone quiet
   tip_max_age_days: 3       # Facebook tips older than this are ignored
   require_topic: true       # only stories that match one of our 5 topics
   publish_sensitive: false  # ⚠️ border/military/land stories go to the editor's Telegram, NOT to the website
   archive_days: 14          # earlier talking points stay on the website for 14 days (at most 200)
-  max_global: 2             # stories with no Cambodian / Southeast Asian link: at most 2 per language per run on the site
   posts_api: https://khmerasian-api.putheamak.workers.dev   # reader reports of wrong AI summaries
 
 # AI summaries of talking points (Mak, 3 Dec 2026: automatic, labelled "AI summary, not yet checked by the editor").
@@ -112,6 +113,21 @@ countries:
   timor_leste: {label: "Timor-Leste", en: [timor-leste, east timor, timorese, dili], km: [ទីម័រ]}
   asean:       {label: "ASEAN",       en: [asean, southeast asia, south-east asia, mekong region], km: [អាស៊ាន, អាស៊ីអាគ្នេយ៍]}
 
+# Region quota for NEW topics each run (Mak, 4 Dec 2026). Asia includes Southeast Asia.
+regions:
+  quota: {cambodia: 0.4, asia: 0.4, western: 0.2}
+  asia_words: [asia, asian, asean, china, chinese, beijing, shanghai, japan, japanese, tokyo, korea, korean, seoul,
+               india, indian, taiwan, taipei, hong kong, macau, nepal, bangladesh, pakistan, sri lanka, mongolia,
+               bhutan, maldives, central asia, kazakhstan, uzbekistan, mekong, south china sea]
+
+# Repeated stories (dedupe.py): candidates above `ask_above` go to Gemini, above `merge_above` merge at once.
+dedupe:
+  enabled: true
+  window_days: 4
+  ask_above: 0.2
+  merge_above: 0.75
+  max_ask: 40
+
 # One photo per story (photos.py). Stories with no post we may embed get a free-licence photo of the place they are
 # about, from Wikimedia Commons ("Quality images"), credited and labelled "photo of the place, not of the event".
 photos:
@@ -120,6 +136,7 @@ photos:
   # 2) a photo matching the topic (AI picks 2-3 search words), from free photo libraries; labelled "Illustration".
   #    Needs the UNSPLASH_ACCESS_KEY and/or PEXELS_API_KEY secrets; without them this step is skipped.
   topic_photos: true
+  place_photos: false     # Mak, 4 Dec: a photo of the city is often unrelated (Wat Phnom for a homecoming): no photo is better
   places:
     cambodia:    {label: {km: "ភ្នំពេញ កម្ពុជា", en: "Phnom Penh, Cambodia"}, query: "Phnom Penh"}
     thailand:    {label: {km: "បាងកក ថៃ", en: "Bangkok, Thailand"}, query: "Bangkok skyline"}

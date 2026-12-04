@@ -262,7 +262,7 @@ def message(data: dict, cfg: dict) -> str:
         if not lst:
             continue
         out += [title, ""]
-        for s in lst:
+        for s in lst[: (cfg.get("radar") or {}).get("digest_top", 5)]:
             n += 1
             out += _line(n, s, cfg)
     if data.get("tips"):
@@ -331,18 +331,30 @@ def merge_languages(stories: list[dict], cfg: dict) -> list[dict]:
 def publish(data: dict, cfg: dict) -> dict:
     """docs/radar.json: the talking points shown on the website (ប្រធានបទថ្មីៗ). Only what the site needs.
     ⚠️ sensitive stories (border, military, land…) stay off the site unless `radar: publish_sensitive: true`."""
+    from .dedupe import dedupe, pick_by_quota, region
     rc = cfg.get("radar") or {}
     out = []
     sea = set((cfg.get("countries") or {}).keys())
-    for lang, lst in data["lists"].items():
-        n_global = 0
-        for s in lst:
+    path = DATA.parent / "docs" / "radar.json"
+    old = read_json(path, {}).get("stories") or []
+    known_links = {r["link"] for o in old for r in o["refs"]}
+    known_keys = {o["key"] for o in old} | {k for o in old for k in o.get("merged") or []}
+    cands = []
+    for lang, lst in data["lists"].items():          # best first in each language; then mixed best first
+        for i, s in enumerate(lst):
             if s["sensitive"] and not rc.get("publish_sensitive", False):
                 continue
-            if not (set(s["countries"]) & sea):          # no Cambodian / Southeast Asian link: a global story
-                n_global += 1
-                if n_global > rc.get("max_global", 2):
-                    continue
+            s = {**s, "lang": lang, "_rank": i}
+            s["region"] = region(s, cfg)
+            # a story already on the site (same key, or one of its links) is an update, not a new topic:
+            # it never takes one of this run's places
+            s["_known"] = s["key"] in known_keys or any(r["link"] in known_links for r in s["refs"])
+            cands.append(s)
+    cands.sort(key=lambda s: (s["_rank"], -s["outlets"]))
+    chosen = [c for c in cands if c["_known"]] + pick_by_quota([c for c in cands if not c["_known"]], cfg)
+    for s in chosen:
+        lang = s["lang"]
+        if True:
             seen, refs = set(), []
             for r in s["refs"]:                      # one headline per outlet, newest first as grouped
                 k = outlet_key(r["source"], r["link"], cfg)
@@ -354,24 +366,32 @@ def publish(data: dict, cfg: dict) -> dict:
                         "topics": s["topics"], "countries": s["countries"], "official": s.get("official", False),
                         "latest": s["latest"], "first": s["latest"], "refs": refs[:8],
                         # one photo per story: an original post we may embed (photos.py: Telegram photo > YouTube > Telegram video)
-                        "media": pick_embed(s["media"])})
+                        "media": pick_embed(s["media"]), "region": s["region"]})
     for s in out:
         s["outlets"] = len(s["refs"])                # the number readers can count in the list
         s["global"] = not (set(s["countries"]) & sea)
-    path = DATA.parent / "docs" / "radar.json"
-    old = read_json(path, {}).get("stories") or []
     keep_days = rc.get("archive_days", 14)
     cutoff = (datetime.fromisoformat(data["updated"]) - timedelta(days=keep_days)).isoformat()
     links = {r["link"]: s["key"] for s in out for r in s["refs"]}
     merged = {s["key"]: s for s in out}
     for o in old:
-        k = o["key"] if o["key"] in merged else next((links[r["link"]] for r in o["refs"] if r["link"] in links), None)
+        k = o["key"] if o["key"] in merged else next((links[r["link"]] for r in o["refs"] if r["link"] in links), None) \
+            or next((m for m in o.get("merged") or [] if m in merged), None)
         if k:                                        # same story seen again: keep every outlet, newest time
             n = merged[k]
             have = {outlet_key(r["source"], r["link"], cfg) for r in n["refs"]}
             n["refs"] += [r for r in o["refs"] if outlet_key(r["source"], r["link"], cfg) not in have][: max(0, 8 - len(n["refs"]))]
             n["outlets"] = len(n["refs"])
             n["first"] = min(o.get("first") or o["latest"], n.get("first") or n["latest"])
+            if k != o["key"]:                        # the story keeps its first key (and its comments, likes)
+                merged.pop(k)
+                n["merged"] = sorted(set(o.get("merged") or []) | {k})
+                n["key"] = o["key"]
+                merged[o["key"]] = n
+                links.update({r["link"]: o["key"] for r in n["refs"]})
+            for f in ("merged", "updated", "photo", "photo_words"):
+                if o.get(f) and not n.get(f):
+                    n[f] = o[f]
         elif (o.get("latest") or "") >= cutoff:
             merged[o["key"]] = o
     stories = sorted(merged.values(), key=lambda s: s["latest"] or "", reverse=True)[: rc.get("archive_max", 200)]
@@ -392,6 +412,7 @@ def publish(data: dict, cfg: dict) -> dict:
     report: list[str] = []
     add_briefs(stories, cfg, report)
     stories = merge_languages(stories, cfg)
+    stories = dedupe(stories, cfg, outlet_key, report)  # the same news twice → one story (AI decides close cases)
     for s in stories:                                # a story seen again keeps its embed choice up to date
         if s.get("media"):
             s.pop("photo", None)

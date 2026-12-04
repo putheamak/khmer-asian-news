@@ -190,6 +190,13 @@ button{font:inherit;color:inherit}
 .pbtn{border:0;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;padding:11px 22px;cursor:pointer;min-height:44px}.pbtn:disabled{opacity:.5}
 .pbtn.ghost{background:none;border:1.5px solid var(--line);color:var(--ink)}
 body.noscroll{overflow:hidden}
+.ecard.yt{padding:0;overflow:hidden}.ythumb{position:relative;display:block;width:100%;border:0;padding:0;background:#000;cursor:pointer;aspect-ratio:16/9}
+.ythumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}.ybig{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:48px;border-radius:14px;background:#f00;color:#fff;font-size:22px;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.ylogo{position:absolute;left:10px;bottom:8px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px}
+#theatre{position:fixed;inset:0;z-index:80;display:grid;place-items:center}#theatre[hidden]{display:none}.thbg{position:absolute;inset:0;background:rgba(0,0,0,.92)}
+.thbox{position:relative;width:min(96vw,calc(88vh*16/9));aspect-ratio:16/9}.thbox iframe{width:100%;height:100%;border:0;border-radius:10px;background:#000}
+.thx{position:absolute;top:-44px;right:0;width:38px;height:38px;border-radius:50%;border:0;background:#fff;font-size:18px;cursor:pointer}
+@media(max-width:900px){.thbox{width:100vw}.thbox iframe{border-radius:0}.thx{top:8px;right:8px;z-index:2;opacity:.85}}
 .pic{margin:8px 0 10px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft)}.pic img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.pic figcaption{font-size:12px;color:var(--mute);padding:6px 10px;line-height:1.5}.pic a{color:var(--mute)}
 .srep{background:none;border:0;color:var(--mute);font:inherit;font-size:12px;padding:2px 0;cursor:pointer;margin-top:4px}.srep:hover{color:var(--ink)}.srep[disabled]{cursor:default}
 .ailbl{font-size:12.5px;color:#7a5b00;background:var(--gold);border:1px solid var(--line);border-radius:8px;padding:3px 8px;margin:0 0 8px;display:inline-block}.ailbl a{color:inherit}
@@ -549,6 +556,19 @@ window.kanTgAuth=async u=>{try{const r=await fetch(API+"/api/auth/telegram",{met
  SESSION=d.token;localStorage.setItem("kan_session",SESSION);ME=d.user;await loadMod();if(CMP){CMP.need=false;if(CMP.kind==="signin")CMP=null;drawComposer()}toast(t("pSignedIn"));render()}catch(e){toast(t("pSignFail"))}};
 function avatar(u){if(u&&u.photo)return `<img class="uav" src="${esc(u.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
  const n=(u&&u.name)||"?";const c=COLORS[[...n].reduce((a,ch)=>a+ch.charCodeAt(0),0)%COLORS.length];return `<span class="uav" style="background:${c}">${esc([...n][0])}</span>`}
+const ytId=l=>{const m=String(l||"").match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/);return m?m[1]:null};
+// Facebook can only embed a post's real address (facebook.com/<page>/posts/…, /videos/…, /reel/…, permalink.php…),
+// not a "share" link (facebook.com/share/p/…) and not a post that is not Public
+const fbEmbeddable=l=>/facebook\.com\/(?!share\/)[^?#]+\/(posts|videos|reel|photos)\/|facebook\.com\/(permalink|story|photo|watch)|facebook\.com\/reel\/|fb\.watch\//.test(String(l||""));
+// theatre: the video fills the screen (phone: full screen where the browser allows it)
+function theatre(v){let h=document.getElementById("theatre");if(!h){h=document.createElement("div");h.id="theatre";document.body.appendChild(h)}
+ h.innerHTML=`<div class="thbg" data-a="thclose"></div><div class="thbox"><button class="thx" data-a="thclose" aria-label="${esc(t("close"))}">✕</button><iframe src="https://www.youtube-nocookie.com/embed/${v}?autoplay=1&rel=0&playsinline=1&fs=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen></iframe></div>`;
+ h.hidden=false;document.body.classList.add("noscroll");try{if(matchMedia("(max-width:900px)").matches&&h.requestFullscreen)h.requestFullscreen().catch(()=>{})}catch(e){}}
+function theatreClose(){const h=document.getElementById("theatre");if(!h)return;h.innerHTML="";h.hidden=true;document.body.classList.remove("noscroll");try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
+document.addEventListener("click",e=>{const el=e.target.closest("[data-a=theatre],[data-a=thclose]");if(!el)return;e.preventDefault();e.stopImmediatePropagation();
+ if(el.dataset.a==="theatre")theatre(el.dataset.v);else theatreClose()},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")theatreClose()});
+document.addEventListener("fullscreenchange",()=>{const h=document.getElementById("theatre");if(h&&!h.hidden&&!document.fullscreenElement&&matchMedia("(max-width:900px)").matches)theatreClose()});
 function embedFrame(link,plat){let m;
  if(plat==="youtube"&&(m=link.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)))return `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&playsinline=1&fs=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen playsinline class="emf v"></iframe>`;
  if(plat==="tiktok"&&(m=link.match(/video\/(\d+)/)))return `<iframe src="https://www.tiktok.com/embed/v2/${m[1]}" allow="encrypted-media; fullscreen" allowfullscreen class="emf t"></iframe>`;
@@ -557,7 +577,9 @@ function embedFrame(link,plat){let m;
  if(plat==="telegram")return `<div class="tgembed" data-tg="${esc(link.replace(/^https?:\/\/t\.me\/(s\/)?/,""))}"></div>`;
  return null}
 function embedCard(p){if(!p.link)return "";const plat=p.platform||platformOf(p.link)||"web";const [nm,col]=PLAT[plat];let host="";try{host=new URL(p.link).hostname.replace(/^www\./,"")}catch(e){}
- const canEmbed=plat!=="web";
+ const canEmbed=plat!=="web"&&!(plat==="facebook"&&!fbEmbeddable(p.link));
+ const yt=plat==="youtube"&&ytId(p.link);
+ if(yt)return `<div class="ecard yt" id="ec-${p.id}"><button class="ythumb" data-a="theatre" data-v="${esc(yt)}" aria-label="▶ ${esc(t("pTap"))} · YouTube"><img src="https://i.ytimg.com/vi/${esc(yt)}/hqdefault.jpg" alt="" loading="lazy"><span class="ybig" aria-hidden="true">▶</span><span class="ylogo">YouTube</span></button></div>`;
  return `<div class="ecard" id="ec-${p.id}"><div class="ehead"><span class="pbadge" style="background:${col}">${esc(nm)}</span><span class="ehost">${esc(host)}</span><a href="${esc(p.link)}" rel="noopener nofollow ugc" target="_blank">${esc(t("pOpen"))} ↗</a></div>
   ${canEmbed?`<button class="eload" data-a="embed" data-id="${p.id}">▶ ${esc(t("pTap"))} · ${esc(nm)}</button>`:""}</div>`}
 function upHTML(p,mode){const u=p.user||{};const pend=p.status==="pending";const own=ME&&u.id===ME.id;
@@ -650,7 +672,7 @@ function flagsHTML(){if(!(ME&&ME.editor))return "";const L=(FLAGS._list||[]).fil
   return `<div class="post" style="display:block"><p class="txt"><b>${esc(P[lang].s)}</b></p><p class="brief">${esc(P[lang].b||"")}</p>${p&&p.refs?`<ul class="rrefs">${p.refs.map(x=>`<li><a href="${esc(x.link)}" rel="noopener nofollow" target="_blank"><b>${esc(x.source)}</b>${x.title?" — "+esc(x.title):""} ↗</a></li>`).join("")}</ul>`:""}
   ${ed||`<div class="mbtns"><span class="why">${f.reports||0} ${esc(t("reports"))}</span><button class="ok" data-sc="ok" data-id="${esc(f.key)}">${esc(t("rOk"))}</button><button data-a="edopen" data-id="${esc(f.key)}">${esc(t("rEdit"))}</button><button data-sc="remove" data-id="${esc(f.key)}">${esc(t("rDel"))}</button></div>`}</div>`}).join("")}
 function radarPosts(j){const now=Date.now();return j.stories.map(r=>({id:"r"+r.key,key:r.key,orig:r.title,acc:"radar",lang:r.brief_km&&r.brief_en?null:r.lang,ai:!!r.ai,topic:(r.topics||[]).find(k=>TOP[k])||"economy",topics:r.topics||[],
-  hrs:Math.max(0,Math.round((now-Date.parse(r.latest||j.updated))/36e5)),ts:Date.parse(r.latest||j.updated)/1000,n:r.refs.length,c:{like:0,rp:0,bm:0},
+  hrs:Math.max(0,Math.round((now-Date.parse(r.first||r.latest||j.updated))/36e5)),ts:Date.parse(r.first||r.latest||j.updated)/1000,upd:r.updated?Date.parse(r.updated)/1000:0,n:r.refs.length,c:{like:0,rp:0,bm:0},
   photo:(r.media||[])[0]?(r.media[0].link||r.media[0]):null,pic:r.photo||null,km:{s:r.title_km||r.title,b:r.brief_km||""},en:{s:r.title_en||r.title,b:r.brief_en||""},src:r.refs.map(x=>[x.source,x.link]),refs:r.refs,official:!!r.official}))}
 function feedHTML(ps){let items=ps.map(p=>({ts:p.ts||Date.now()/1000-p.hrs*3600,score:forYou(p),h:postHTML(p)}));
  if(view==="home"||view==="feeds"){let up=UPOSTS.slice();if(topicF)up=up.filter(p=>p.topic===topicF);if(q){const s=q.toLowerCase();up=up.filter(p=>((p.text||"")+" "+((p.user||{}).name||"")).toLowerCase().includes(s))}

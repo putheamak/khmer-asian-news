@@ -33,7 +33,7 @@ NOT_PLACE = re.compile(r"\b(flag|map|logo|coat of arms|seal|emblem|insect|spider
 # a pretty place photo next to news of deaths or disasters would be wrong: those stories get no place photo
 SAD = re.compile(r"\b(dead|death|deaths|dies|died|killed|kill|missing|flood|floods|earthquake|landslide|crash|fire|"
                  r"disaster|victims?|funeral|storm|typhoon|drown\w*|ស្លាប់|គ្រោះថ្នាក់|ទឹកជំនន់|បាត់ខ្លួន)\b", re.I)
-PHOTO_V = 4
+PHOTO_V = 5
 BAD_WORDS = re.compile(r"\b(weapon|gun|blood|dead|death|corpse|nude|naked|flag|war|bomb|soldier|police|prison|drug)\b")          # bump when the filters change: earlier picks are made again
 
 
@@ -145,6 +145,37 @@ def pexels_search(words: str, key: str) -> list[dict]:
             for p in d.get("photos") or [] if (p.get("src") or {}).get("large")]
 
 
+FIT_PROMPT = """A news story and descriptions of {n} stock photos. Which ONE photo fits the story's topic well
+enough that a reader would not be misled or confused? It must match the subject (not just one word). It must not
+show a different country's culture, a person who could be mistaken for someone in the story, or anything unrelated.
+If none fits well, answer null. Return JSON: {{"photo": number or null}}
+
+Story: {story}
+
+Photos:
+{photos}
+"""
+
+
+def fits(story: dict, photos: list[dict], cfg: dict) -> int | None:
+    """Gemini checks the photo descriptions against the story; index of the best photo, or None."""
+    import os
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        return None
+    from .brief import _post
+    bc = cfg.get("brief") or {}
+    st = (story.get("title_en") or story.get("title") or "") + ". " + (story.get("brief_en") or "")[:400]
+    lst = "\n".join(f"{i + 1}. {p.get('title') or '(no description)'}" for i, p in enumerate(photos))
+    for model in [bc.get("model", "gemini-3.6-flash")] + list(bc.get("fallback_models", ["gemini-2.5-flash"])):
+        try:
+            v = _post(model, key, FIT_PROMPT.format(n=len(photos), story=st, photos=lst)).get("photo")
+            return int(v) - 1 if isinstance(v, (int, float)) and 0 < int(v) <= len(photos) else None
+        except Exception as e:  # noqa: BLE001
+            log.warning("Photo check failed (%s): %s", model, e)
+    return None
+
+
 def topic_photo(story: dict, cfg: dict, cache: dict) -> dict | None:
     """One topic photo for a story (Unsplash first, then Pexels), the same photo every time for the same story."""
     import os
@@ -168,7 +199,10 @@ def topic_photo(story: dict, cfg: dict, cache: dict) -> dict | None:
                 continue
         photos = c.get("photos") or []
         if photos:
-            n = int(hashlib.sha1(story["key"].encode()).hexdigest(), 16) % min(len(photos), 6)
+            n = fits(story, photos[:8], cfg)
+            if n is None:                            # none of them fits the story: no photo is better
+                story["photo_words"] = "none"
+                return None
             ph = dict(photos[n])
             if ph.pop("ping", "") and site == "unsplash":      # Unsplash asks to be told when a photo is used
                 try:
@@ -215,7 +249,7 @@ def add_photos(stories: list[dict], cfg: dict) -> int:
             s["photo"] = tp
             added += 1
             continue
-        place = place_for(s, cfg)
+        place = place_for(s, cfg) if pc.get("place_photos", True) else None
         if not place:
             continue
         label, query = place

@@ -172,7 +172,8 @@ async function createPost(req, env, me) {
   const body = await req.json().catch(() => ({}));
   const kind = body.kind === "phos" ? "phos" : "post";
   const text = String(body.text || "").trim().slice(0, MAX_TEXT);
-  const link = String(body.link || "").trim() || null;
+  let link = String(body.link || "").trim() || null;
+  if (link && /^https?:\/\/(www\.|m\.)?facebook\.com\/share\/|^https?:\/\/fb\.me\//.test(link)) link = await facebookAddress(link);
   const topic = TOPICS.includes(body.topic) ? body.topic : null;
   const platform = link ? platformOf(link) : null;
   if (link && !platform) throw fail("the link is not valid");
@@ -283,6 +284,24 @@ async function storyCheck(req, env, story) {
     .bind(story, action === "ok" ? "ok" : "removed", now()).run();
   await db.prepare("DELETE FROM story_reports WHERE story = ?").bind(story).run();  // a new round of reports starts from 0
   return json({ ok: true });
+}
+
+// Facebook "share" links (facebook.com/share/p/…) cannot be embedded; the post's real address can.
+// We only follow Facebook's own redirect for a link the reader gave us (no page content is read).
+export async function facebookAddress(link) {
+  let u = link;
+  for (let i = 0; i < 3; i++) {
+    try {
+      const r = await fetch(u, { redirect: "manual", headers: { "User-Agent": "Mozilla/5.0 (compatible; KhmerAsianNews/1.0)" } });
+      const loc = r.headers.get("location");
+      if (!loc) break;
+      const next = new URL(loc, u).toString();
+      if (!/^https:\/\/(www\.|m\.)?facebook\.com\//.test(next) || /\/login|checkpoint/.test(next)) break;
+      u = next.replace("://m.facebook.com/", "://www.facebook.com/");
+      if (!/\/share\//.test(u)) break;
+    } catch (e) { break; }
+  }
+  return u;
 }
 
 // ---------- likes and counts ----------
