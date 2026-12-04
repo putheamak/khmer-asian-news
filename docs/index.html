@@ -390,7 +390,7 @@ function acts(p){const nc=ccount(p.id),nl=lcount(p.id),lk=on(p,"like"),bm=on(p,"
  return `<div class="actw" data-aw="${esc(p.id)}"><div class="acts">
  <button class="act" data-a="reply" data-id="${p.id}" aria-label="${esc(t("reply"))}">${svg("reply")}<span>${nc||esc(t("reply"))}</span></button>
  <button class="act sh${so?" on":""}" data-a="share" data-id="${p.id}" aria-expanded="${so}" aria-label="${esc(t("share"))}">${svg("share")}<span>${esc(t("share"))}</span></button>
- <button class="act like${lk?" on":""}" data-a="like" data-id="${p.id}" aria-pressed="${lk}" aria-label="${esc(t("like"))}">${svg("like")}<span>${nl||""}</span></button>
+ <button class="act like${lk?" on":""}" data-a="like" data-id="${p.id}" aria-pressed="${lk}" aria-label="${esc(t("like"))}">${svg("like")}<span>${nl?nl+" ":""}${esc(t("like"))}</span></button>
  <button class="act bm${bm?" on":""}" data-a="bm" data-id="${p.id}" aria-pressed="${bm}" aria-label="${esc(t("save"))}">${svg("bm")}<span>${esc(t(bm?"saved1":"save"))}</span></button></div>
  <div class="share${so?" open":""}"><a href="https://t.me/share/url?url=${encodeURIComponent(url(p))}" target="_blank" rel="noopener">Telegram</a><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url(p))}" target="_blank" rel="noopener">Facebook</a><button data-a="copy" data-id="${p.id}">${esc(t("copy"))}</button></div></div>`}
 function patchActs(id){const p=POSTS.find(x=>x.id===id);if(!p)return;document.querySelectorAll(".actw").forEach(el=>{if(el.dataset.aw===id)el.outerHTML=acts(p)})}
