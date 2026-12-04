@@ -33,7 +33,7 @@ NOT_PLACE = re.compile(r"\b(flag|map|logo|coat of arms|seal|emblem|insect|spider
 # a pretty place photo next to news of deaths or disasters would be wrong: those stories get no place photo
 SAD = re.compile(r"\b(dead|death|deaths|dies|died|killed|kill|missing|flood|floods|earthquake|landslide|crash|fire|"
                  r"disaster|victims?|funeral|storm|typhoon|drown\w*|ស្លាប់|គ្រោះថ្នាក់|ទឹកជំនន់|បាត់ខ្លួន)\b", re.I)
-PHOTO_V = 3
+PHOTO_V = 4
 BAD_WORDS = re.compile(r"\b(weapon|gun|blood|dead|death|corpse|nude|naked|flag|war|bomb|soldier|police|prison|drug)\b")          # bump when the filters change: earlier picks are made again
 
 
@@ -77,7 +77,10 @@ def commons_search(query: str, limit: int = 30) -> list[dict]:
 WORDS_PROMPT = """Give 2 or 3 plain English words to search a free stock-photo library for ONE neutral photo that
 illustrates the topic of this news story (not the event itself). No names of people, companies or brands, no
 violence, no flags. Examples: "data breach laptop", "rice field harvest", "airport plane", "bank building",
-"electricity power lines", "factory workers". Return JSON: {{"words": "..."}}
+"electricity power lines", "factory workers".
+If the story is about a specific culture, tradition, ceremony, religion or people (for example a Khmer wedding, a
+Cambodian festival, a royal event), answer "none": a stock photo from another country would misrepresent it.
+Return JSON: {{"words": "..."}}
 
 Headlines:
 {items}
@@ -88,7 +91,7 @@ def photo_words(story: dict, cfg: dict) -> str | None:
     """Search words for a topic photo: from the summary writer if it gave some, else one small Gemini call."""
     import os
     if story.get("photo_words"):
-        return story["photo_words"]
+        return None if story["photo_words"] == "none" else story["photo_words"]
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         return None
@@ -104,6 +107,9 @@ def photo_words(story: dict, cfg: dict) -> str | None:
             log.warning("Photo words failed (%s): %s", model, e)
             continue
         w = re.sub(r"[^a-z ]", "", w)[:40].strip()
+        if w == "none":
+            story["photo_words"] = "none"
+            return None
         if w and not BAD_WORDS.search(w):
             story["photo_words"] = w
             return w
@@ -198,6 +204,8 @@ def add_photos(stories: list[dict], cfg: dict) -> int:
     for s in stories:
         if s.get("media") or (s.get("photo") and s["photo"].get("v") == PHOTO_V):
             continue
+        if (s.get("photo") or {}).get("v") != PHOTO_V:
+            s.pop("photo_words", None)                   # rules changed: choose the words again
         s.pop("photo", None)
         text = " ".join([s.get("title_en") or "", s.get("title") or ""] + [r.get("title", "") for r in s.get("refs") or []])
         if SAD.search(text):
