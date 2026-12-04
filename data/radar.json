@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T16:35:14+00:00",
+  "updated": "2026-12-04T20:44:15+00:00",
   "lists": {
     "km": [
       {
@@ -17,7 +17,7 @@
           "asean"
         ],
         "sensitive": false,
-        "heat": 9.68,
+        "heat": 9.34,
         "latest": "2026-12-04T12:47:52+00:00",
         "refs": [
           {
@@ -52,7 +52,7 @@
           "cambodia"
         ],
         "sensitive": false,
-        "heat": 8.55,
+        "heat": 8.2,
         "latest": "2026-12-04T11:08:23+00:00",
         "refs": [
           {
@@ -132,7 +132,7 @@
         ],
         "countries": [],
         "sensitive": false,
-        "heat": 7.63,
+        "heat": 7.28,
         "latest": "2026-12-04T12:07:03+00:00",
         "refs": [
           {
@@ -194,7 +194,7 @@
           "cambodia"
         ],
         "sensitive": false,
-        "heat": 6.47,
+        "heat": 6.13,
         "latest": "2026-12-04T10:16:41+00:00",
         "refs": [
           {
@@ -218,26 +218,209 @@
     ],
     "en": [
       {
-        "key": "87bafe60e1",
-        "title": "MAS Raises Cyber Alert After Breaches at Azalea and UOB Kay Hian",
+        "key": "89493e8c46",
+        "title": "Delta Air Lines Announces Daily Nonstop Flights From Seattle to Singapore",
         "lang": "en",
         "outlets": 6,
-        "growth": 0,
+        "growth": 3,
         "tips": 0,
         "topics": [
-          "invest"
+          "travel"
         ],
         "countries": [
           "singapore"
         ],
         "sensitive": false,
-        "heat": 12.9,
-        "latest": "2026-12-04T03:21:45+00:00",
+        "heat": 16.5,
+        "latest": "2026-12-03T20:36:34+00:00",
         "refs": [
           {
-            "source": "Fintech Singapore",
-            "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOUlJVaU9EckF6SWNGWUh5ck9ieFVNU3F3c2N5TzdiczVWdEFtOEEyQkhPaEhTaTVONUVhQkc0TEpWTkdRWG9DUWxZM2NQemh4a1Ryeml2cW01WjBuWnBXSHhkNlE4V3FvTktDUkZ5LWJwMEhneDZ3MzEwMlYwd240YVluYXhUWFB1eUE?oc=5",
-            "title": "MAS Raises Cyber Alert After Breaches at Azalea and UOB Kay Hian",
+            "source": "Rus Tourism News",
+            "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNN1BmNGpSWXpBZGY2UGltRXJiYVFpU096V2Q2VzdsbEozTUw5b1hDRDBsU2RKbmJJTzFlR1dUTDVHN2trV2NVVHRPRjZSb3hGdXJiYUV2VV92dXN3bE5kNFdOUy03NnZmWkRLdmotYk1GTUpOTjhobkRzbXZmLUZzZFp2eGNER0dvZmJQbWJKMVpad3F0RWJXSWRHclZKRFp2UDlGM2FwUE5ycFlOaGotQ2prbDNJSWM?oc=5",
+            "title": "Delta Air Lines Announces Daily Nonstop Flights From Seattle to Singapore",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "Peradaban.id",
+            "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1qSlVsQlUxR0VNaVl5ZThjTmNKcW1qbkVHTm9nQWNzZ3BSV0dmQ1J1OENqTEhUb3JvMHdUT0RNSEVsR1V4Q05yaW1fVC14ZklETFBzRUtLRVJLeFFlMnRGV2YwSnhIazhjbzd3WS1HV19fcXJsSlNYdGxZbGVJbGs?oc=5",
+            "title": "Delta Adds Daily Seattle Singapore Flights in 2027",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "SuaraGarut.ID",
+            "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOeXdFd2tCWWk4TmFlbzZza1dKYVFsWGtlSU14VlltS2JsNy0wNmN4NGx2UGF2Slg4U3ZMYlhRQTFuRVVnR0ZfcGJnVlB5WHY5T0ZLR0lMX2pYbXNINXR4Rko0VXZSdkd5RHR2YkZyU25DV21GQW5JWUJpdXVBWHlfNVVoRnRDUQ?oc=5",
+            "title": "Delta Launches Daily Singapore Seattle Flights in 2027",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "Limapagi",
+            "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5JMWQ5RzZ1UDM5bnc5MU1wa0Q1TndaaGVPVkI1R1dIeS1xY0ZZUUJ2cGRrWmhNaGl1OFZWNFJLUXo4RHdfVjBWeVBNTXU3ekp5WmFrUV9fVUQ3a0luNGM1ekNKTkF2TU0xRlE?oc=5",
+            "title": "Delta Launches Daily Singapore Seattle Flights in 2027",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "Demokratis.co.id",
+            "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5oeDlZWTlJX0s0Qm5yOTQxdTBmNElRNDNrcDllMjBfMUpRUm94RVdORVRRR0dqRnBlR3JsOXlLNWtCUjNCQ3NZeTlDcTBiT0dtaVlXdDFQT0l2ak1lZTBzc1NIUzVJRVVncDJUR1pWT3VaZw?oc=5",
+            "title": "Delta Adds Daily Seattle Singapore Flights in 2027",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "AsiaOne.com",
+            "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQQ1J1N1RyTTBiX1JJNnNpQ2ZpcEtsaXI2WGNFM3c3Mi1teVo1elhwYmR6elFfTTRkNXhPNVpjeFUxTGpKV2JVcU9SNFhoM2dtNE5HSmlkYXVIbUpYNGJIZE1mTUQyV1g1b0stU0VXMU9BdEo4Rld0NWlNekxlbWRWSlVmM20?oc=5",
+            "title": "Delta to make Singapore return in 2027 with direct flights from Seattle",
+            "origin": "news",
+            "summary": ""
+          }
+        ],
+        "media": [],
+        "official": false
+      },
+      {
+        "key": "1d577abb10",
+        "title": "ASEAN delegation visits West Bengal to explore cooperation in trade, tourism and investment",
+        "lang": "en",
+        "outlets": 4,
+        "growth": 1,
+        "tips": 0,
+        "topics": [
+          "economy",
+          "invest",
+          "travel"
+        ],
+        "countries": [
+          "asean"
+        ],
+        "sensitive": false,
+        "heat": 14.1,
+        "latest": "2026-12-04T15:59:15+00:00",
+        "refs": [
+          {
+            "source": "News On AIR",
+            "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOckthTjd6SnpjaVZTZUNmZDhmTFNiZWhJU2FLQnRLdm9ubW1wZy1NbXlDS3NuaklKeUFYaFRaZE1UbEZUY0JWRDJkZ0RXZVR6bDBGMGhuMlgwRnc3TVhjdVQ0VWIzTU5mRHpEWG5WOXB3Rk5aa3I2WDFSVjl4NWRWYkg3bHp2dUdGSENiT19KUXRBZzQ4MHdVNTVvdmF6NG14MjdLbW5sbVFWOVFHbU1BWVA3STI1NVk?oc=5",
+            "title": "ASEAN delegation visits West Bengal to explore cooperation in trade, tourism and investment",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "ET Manufacturing",
+            "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPRXlLNnM4d2lqa1ZSUkRYNXhxYzBqZEhoMFJmSWlad21hZkdEQXVRT0NzOXpoMi01NnE0VEFwazNhUHZmeXBjak4yenFqc19acHJyajkyLUl3N0lUS2dDOGNyMTRWc2FweksxVmg5XzI3OVhVbXc3MVN5X3BsQnRtOEd0UzJvUS1LYnI5bXdpTzBvSDJteGdlNUdxZmpJMUVOSndDZTZIT2hVS2xqQ1N5SHlCVWhPSlY0TXBLTVMzMjlXNVdBV2JVTmtTV2pRa2V6TmtXRGNGS19TWVhtcnZjT1pzcjVjZXfSAewBQVVfeXFMTjF0eDZ1RW00RWtrVW9GeXo3Um5PZG15bUI4QTZuYUZJUHM4cVA0U3lzUjN1NkFZM1NIN0pZMUJlVEJKd1QtTmpGNDNsQVRwOFF3cXRFbVFaQTNxR0NfU05jbkV3OVhsVktBaUdZMldGWmdCdHJoekZ5bTNETjNSVnRNMjlYVnEwbVdCdE9MbGoza1c0MG9SY3ZXaUZxUlFFSTRYXzF3QUV2MWhCR2hSNFlnLVlQbTJVZTNTVWlsU25PaXhDeWhMelZZRkQxX1NGMER1MWk2RVNsNjJ4ME13WTBMMUJBdEFwNGh5QzM?oc=5",
+            "title": "ASEAN delegation visits West Bengal to explore trade, investment opportunities",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "Rediff MoneyWiz",
+            "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOLWdqS0s0RWh2Zk9GZ2NXSTFTX1VLUGhuN0t0eXljTkdBZmFpNlY5NUVFZUFOSno3M0VQYnBraDkxRHJZcE1ZYW9ZSV9obE1hTE9zQlRSaGpraldlbG5hN2J1VS1oS2YyOFlVdzlnOGQzbkZuVG9VQm5BajVTVkVCRWpFbzBpX21RdjZCM2dIeHdaeXJ2ZE00cmdCWXlzU0NNVGktcnU4SVPSAa4BQVVfeXFMUERrRVNSNTEweGZXT3pXQ0JkTk1LTVZBYVd1RTR5aFc5TjVNQnc0akR5TWdrZDEtRzVEYmxvc2VWQ0ZwR2EtdUJFS1ltY3cyYVdHWkp0RnRCbnRSUVl5WURxVUtOcHgxLWpnUG1oOGk1V2ptdDlnVHVZTWhtVmZlNkxGOWFVdVNad0hVLXgxZWVkaE96Snl5cFdkSUdPUHhFMTI0RjdHcVprVEZFdDJB?oc=5",
+            "title": "ASEAN Envoys Visit West Bengal to Boost Trade & Tourism",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "ThePrint",
+            "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNRnNsd1RjbVFiMVNqQUpKZGNjUVlZVVlMZW5HZ0owa1N1ZnJCNVNzMGxJMUJpNXdRNFdtRmNmVHl4VkpoNjJSN1JESHZaOU5ISzBKc3NTLWFfZGl3MTBJb1IxLXpNTlI2WmV6OUFBYi13T0FoU2ZaRm9fUGlZNDFJbG8tYW1MY3NmX0xKYnp4NWlPZWE1bFJUZ3VpcndmS08xWlBhckt0QjVVbFRCbGlSRXVGUXFIZmZhbnBONjNTWdIBxAFBVV95cUxNNnlrbXJxTWtmMmh1RmcwckN6VnNHRFExYUZfTlVpdnJRanpyUkx1YTZvMlc4aTFtMkJBbjByOURLM09JYUQ1d294WjBQbDR2QzBmWkJKaUp4d3hXdVdoOXc5bDdWV012UHNoWWxBZlhWWUpiRmZ6aTFaNjFsUkdBSXBNSHJTZWtpSUJBQWlpeGROZjVCXzR2T05Pd0VrRllhWFlpdTFyVjJOOEJvZVJIUmZqdG95MkdSazludVRjSzdPTEhJ?oc=5",
+            "title": "ASEAN envoy delegation visits WB to explore new avenues for boosting trade, tourism ties",
+            "origin": "news",
+            "summary": ""
+          }
+        ],
+        "media": [],
+        "official": false
+      },
+      {
+        "key": "77bb880950",
+        "title": "Singapore unlikely to import electricity from Indonesia at proposed price of US$0.27/kWh: METI",
+        "lang": "en",
+        "outlets": 5,
+        "growth": 0,
+        "tips": 0,
+        "topics": [
+          "economy"
+        ],
+        "countries": [
+          "singapore",
+          "indonesia"
+        ],
+        "sensitive": false,
+        "heat": 11.35,
+        "latest": "2026-12-04T12:54:00+00:00",
+        "refs": [
+          {
+            "source": "The Business Times",
+            "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOMXd1Wlg5NUJJR0dnZUpNc0s2SHM5MTdBWXRCdjJjcFFMSFJlNEYwYURCWnBoamRUOWgyb0hfd0dXMnpXRlo5LU9BY1lPaDhXQXRVNUNEc3RnMW1NRzRYMV9UZmI2WkZKQU1kelpFOXhELVlzRWp3Snd0eFkzaTFIX1F2RjV5R3d5UVJzUFRfcUhGWW1FYlRVTzVPRUVYZ2VBZDBBenVvSzFfQTJfX3BrRDhJQ1lDUjFBNmhfRw?oc=5",
+            "title": "Singapore unlikely to import electricity from Indonesia at proposed price of US$0.27/kWh: METI",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "Straits Times – Asia",
+            "link": "https://www.straitstimes.com/asia/se-asia/singapore-unlikely-to-import-electricity-from-indonesia-at-proposed-price-of-27-us-centskwh-meti",
+            "title": "Singapore unlikely to import Indonesian electricity at 27 US cents/kWh: METI",
+            "origin": "news",
+            "summary": "The two countries are working towards cross-border trade of 3.4GW of low-carbon electricity by 2035."
+          },
+          {
+            "source": "CNA Asia",
+            "link": "https://www.channelnewsasia.com/singapore/meti-indonesia-electricity-energy-import-bahlil-27-cents-kwh-6604956",
+            "title": "Singapore unlikely to import electricity from Indonesia at proposed 27 US cents per kWh: METI",
+            "origin": "news",
+            "summary": "The ministry says the proposed price excludes the cost of transmitting electricity to consumers in Singapore, making it significantly more expensive than comparable local electricity prices."
+          },
+          {
+            "source": "联合早报",
+            "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQcXZDVTc3OTVzdnBKaDZjUTlRalBENWZaNlcwYXZEYzVvbkNCOGtGZkoxcXNwVEN5MXlJVFkxQThZbHJZcW1KLUhtZDlkcTJPc0tYdzhBYTdQSEk2UWxIbnJmNjJUSlNmamMxODBDZk0xeFJtZU1Hb005d09zNTdxWEZmYXFaanpDV2d4SFF3RnlwRXBzZ1BHT2laZjMwS2RnSTZIY1hqalcwMFd2?oc=5",
+            "title": "Indonesia proposes green electricity exports to Singapore at 27 US cents per kWh",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "The Jakarta Post",
+            "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxPd0xnbzZfdjNfUG1vaFpjSzJ2QXVFVEI2Ym1FTzcwcGZLVnF2Zi1YMDFsaXduLWROYUdfWEEtbS05TFJ5cW5ad2plVHZld25tbkU0bTY2dlV1QVphblQ1dkI4b2pkaEhqWm9LVG9ZMEFKOV94UVNKS2hiZ2NteUlqSFB2VGM4dFVqQ0hacDFueFUyOEVrbWxxSjZnWmwweDUzTVVtTDhYX1dROXRteWJWVnYwM3VJRVVzcW9UNHRQZzlpeVc0YnpBUUhZc2QzeF84M3U2dlFtN1J1TWU0OHZsWG94ZTdFYkd2d1Q2b2hUVTBESHJETkRSYnVscHQ?oc=5",
+            "title": "Indonesia proposes ‘high’ 27-cent price tag on solar exports to Singapore - Regulations",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "The Straits Times",
+            "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOMnRlR0F5amZObVBkTHR0YmI4dG50X2FiaEVLbklsM1JZbXQyZjc4UklzMHlJZi1NM253d05vZTVJNlRUUWRWZzVBM3NBd0VsXzBFX0dSSzI5N3RZS3RXMk9BWVFmNmM1TU5SVlRBUnk2VlRUOWVISklkRm5QVDNOaWdua2M0dGhaYTdjMmZHRGdRSXVtZm40MFZES0FuQXBhTnJid1RyTGF3d0dpdXRNR294ZkVzemIzUmR2YWRVNElaTUQwTk5iRlFhMUM5VWV0bzF3R0R5b2trc1BNTGo3RHh0N0FZWjlQQXo4NGRrSTI?oc=5",
+            "title": "Singapore unlikely to import electricity from Indonesia at proposed price of 27 US cents/kWh: METI",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "The Straits Times",
+            "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOdGU4alNiMEZYSzlCbUtIbnBLXzZDY1VscHRQZ0Rkdl9zM0ZULUJOajN0UUZjRnFrYXI4M3c4elBudUw4VEpjejJQYkYwT3l5TWRnVk5FT1psLVJzSzQ4R2tJVE9aY3VCWWhPWGF2QjdnaGlSNFF4eEw1R01yVEhOY0pfdW11TUVieGRVZmlkMm00OFNkRFg4SmozbVVybnJ3eGdhc3JLM1NlZU1uRVJaZVc4eVQxMHgzNVk0VTd4a2NUaGRWYkU5Z1NmM0hfUUk?oc=5",
+            "title": "Indonesia’s Bahlil proposes price of 27 US cents per kWh for electricity exports to Singapore",
+            "origin": "news",
+            "summary": ""
+          }
+        ],
+        "media": [],
+        "official": false
+      },
+      {
+        "key": "96ebcf85f5",
+        "title": "MAS issues statement on cybersecurity incidents at Azalea Investment Management and UOB Kay Hian",
+        "lang": "en",
+        "outlets": 5,
+        "growth": 0,
+        "tips": 0,
+        "topics": [
+          "invest"
+        ],
+        "countries": [],
+        "sensitive": false,
+        "heat": 11.27,
+        "latest": "2026-12-04T12:00:47+00:00",
+        "refs": [
+          {
+            "source": "FX News Group",
+            "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQak41Zi1qSnNBejRkVUFNQWg2UEdnRENQUWk1TFFlMHF5YU1ZNnptWHNVY2dZaVFfQ29yMzlaT1NuNlJlVnN6a1B6aXZVeHNrY0hyOHJRNmxqQnhSYVZQU1llbUdmLUl6b3g0cEFYaFlkY0RMX0hLWk0wMnljWWFqTG5aOXlpSWJJRHotZU4xYTItNFhJRzNNOVk4ZEpONTdpbWVfdHlwSnB5R0V2cVdzc182WWx2YXlOdGNNVldrZ2x0V1ZWSGh5U0ZRSjZGU1YzaDktMlJueEhaVjg?oc=5",
+            "title": "MAS issues statement on cybersecurity incidents at Azalea Investment Management and UOB Kay Hian",
             "origin": "news",
             "summary": ""
           },
@@ -256,13 +439,6 @@
             "summary": ""
           },
           {
-            "source": "AsiaOne.com",
-            "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPWTJ3T2VtQkNTT3lHYWZIeXVRTmhRLUp5RDdPeHFxNk5VWnFsVG9mNHp5cDk5MWFaM2ZpMTE2WFR3N2hnbzlsb3BiQ243Ulp6cFJBNDBtUWg0R1R4V0VkOXdra0tUU2E0Zkt5OXhiaWdtMUJpVVA1eE1qVVFIeXY3TnRZcnEzWEV5RnVlRExUSElOMUhyM2hPMk1PRUpSZzc3eDVF?oc=5",
-            "title": "UOB Kay Hian, Azalea cyberattacks: Financial sector put on heightened alert, says MAS, Singapore News",
-            "origin": "news",
-            "summary": ""
-          },
-          {
             "source": "The Business Times",
             "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOMGJ1YVdvMjZTalFjc2lkOTlXZkx6cEc2REt1cDhmeno3Vk9LbHp6c2lHUkYyTmx0U2hIbzh6RGYwX0ZYbUFMNlFhSFhWTE10UndLT1VjbnZKX193UnJPcGVrYVlGVUlSSXE5XzBINWN0NUdmREZLcVJXdl9udF9qcjgxNGNxX1dsYTRTaThja2RsdzJSdGJFdjdEU1BpbnFtcGkzenlkU3dqNEhwQkw1M3gyUmVSSnRocVJUd29ZaXRMSTZvenBQdGhR?oc=5",
             "title": "Azalea Investment Management hit by cybersecurity incident, about 87,000 users' data affected",
@@ -273,6 +449,13 @@
             "source": "The Straits Times",
             "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQa2gwcGoycW1uSkw2eG9VTVp4NG9iWEJITk5jUzM5TEhNMlJGSFZYZk9zb0ZULW5uQXI3bTVCM2NZajRXc1FCbnpmV1h1Ym9qUElVRTZ3WUNZOWRlQzNCenlVLVZUaTdQVUQ1bk1kYkMxcEpnZEE3T0JDQXY0XzY3QUFhSUxMdU5TZno4aGluNWhIeEJoWm5fRFVOb3JBeS03ZUFFbEFTcUpSQ21iNGI2aWYydWVHNURvWExLd0lYMnYwbzZ1MFVvSw?oc=5",
             "title": "About 172,000 users affected by separate data breaches at Azalea Investment Management, UOB Kay Hian",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "CNA",
+            "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNVVFic2VBNUlXc1AtYU5kZ0d0dHo1VFZyQm9VRWdvUzVFYTVtc1QzdlYwbHZVRVY2NDlJd3ZvWXYzZUxpbzFYczU4TTI5WGtObV9MdXVWTE1EUXVGUnlMb01LSFdGYTgyQW5yUkdiS0hXSXRIb285eVQwX1l5SUZSaTZuRFVldWxuN0w0M2dUeW05VlBxQ2t1MmcxQlQydTdBZFlYbUxwQThOczMzdWc?oc=5",
+            "title": "UOB Kay Hian, Azalea customers' assets safe following cybersecurity incidents: MAS",
             "origin": "news",
             "summary": ""
           },
@@ -295,50 +478,6 @@
         "official": false
       },
       {
-        "key": "1d577abb10",
-        "title": "ASEAN delegation visits West Bengal to explore cooperation in trade, tourism and investment",
-        "lang": "en",
-        "outlets": 3,
-        "growth": -1,
-        "tips": 0,
-        "topics": [
-          "economy",
-          "invest",
-          "travel"
-        ],
-        "countries": [
-          "asean"
-        ],
-        "sensitive": false,
-        "heat": 10.95,
-        "latest": "2026-12-04T15:59:15+00:00",
-        "refs": [
-          {
-            "source": "News On AIR",
-            "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOckthTjd6SnpjaVZTZUNmZDhmTFNiZWhJU2FLQnRLdm9ubW1wZy1NbXlDS3NuaklKeUFYaFRaZE1UbEZUY0JWRDJkZ0RXZVR6bDBGMGhuMlgwRnc3TVhjdVQ0VWIzTU5mRHpEWG5WOXB3Rk5aa3I2WDFSVjl4NWRWYkg3bHp2dUdGSENiT19KUXRBZzQ4MHdVNTVvdmF6NG14MjdLbW5sbVFWOVFHbU1BWVA3STI1NVk?oc=5",
-            "title": "ASEAN delegation visits West Bengal to explore cooperation in trade, tourism and investment",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "ET Government",
-            "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQZFdrQXU0S055UnRTU2dVSjZKOE5yd1dTNTkweHNTRHJkZUxXb2d4Q1JTdWhQczROWUpKLXp6b0ZGY3Q4TlduOWo5QWNWdUFhMUQ0cHhBZ2FzX3NGTmhuY0tFQWxFNXNObkVfbl95X0FnZFhoTF9Mc3hjTHBLbXVJSE55aXdDTWFiOEhVQzVIamJWZzJDRmNuaTVGeFVsRU43SmtsWUYyNmI3MFZONFk3TzJ6ZmE1ZUVXV0w0ZGJZVkkwcDBYSEVmVDVpb2p6ZE85cU9aUHhXTlpPVUIxZWdJUVN30gHnAUFVX3lxTFBBdmRKX1BFSlNZTHlRQ3QzNXV5U044Q1AtZERLVmZGVUlLb1dGTEZiZjc4THRoTkU2azZ1MmFmT2pELWFQRFUxWEoweWFCakVtbEVTRXZrSXpKRWFXQzJmNEJ3T0NoVnNiZDQwOFBMeUhPeU11VnFXV0NOQTNnQzVZZlNoME9OU3dyU1NvTlB5QjUwOUJjWDNBN2RsdGx5VnBDc3d4dEZYSjdmVlZEMFBlYU80RTNidWFaNFN0ck53anlfSmZPd215ektPZ0ZjVjk5dmdrTmxpTEM4b3RtOVlmQ3pWX0ZkSQ?oc=5",
-            "title": "ASEAN delegation visits West Bengal to explore trade, investment opportunities",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "Rediff MoneyWiz",
-            "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOLWdqS0s0RWh2Zk9GZ2NXSTFTX1VLUGhuN0t0eXljTkdBZmFpNlY5NUVFZUFOSno3M0VQYnBraDkxRHJZcE1ZYW9ZSV9obE1hTE9zQlRSaGpraldlbG5hN2J1VS1oS2YyOFlVdzlnOGQzbkZuVG9VQm5BajVTVkVCRWpFbzBpX21RdjZCM2dIeHdaeXJ2ZE00cmdCWXlzU0NNVGktcnU4SVPSAa4BQVVfeXFMUERrRVNSNTEweGZXT3pXQ0JkTk1LTVZBYVd1RTR5aFc5TjVNQnc0akR5TWdrZDEtRzVEYmxvc2VWQ0ZwR2EtdUJFS1ltY3cyYVdHWkp0RnRCbnRSUVl5WURxVUtOcHgxLWpnUG1oOGk1V2ptdDlnVHVZTWhtVmZlNkxGOWFVdVNad0hVLXgxZWVkaE96Snl5cFdkSUdPUHhFMTI0RjdHcVprVEZFdDJB?oc=5",
-            "title": "ASEAN Envoys Visit West Bengal to Boost Trade & Tourism",
-            "origin": "news",
-            "summary": ""
-          }
-        ],
-        "media": [],
-        "official": false
-      },
-      {
         "key": "5a2c18699b",
         "title": "Andaman and Nicobar plan maritime tourism links with ASEAN nations",
         "lang": "en",
@@ -352,7 +491,7 @@
           "asean"
         ],
         "sensitive": false,
-        "heat": 10.68,
+        "heat": 10.33,
         "latest": "2026-12-04T12:42:38+00:00",
         "refs": [
           {
@@ -381,124 +520,88 @@
         "official": false
       },
       {
-        "key": "bced0ea8b3",
-        "title": "Cambodia’s economic turmoil takes a toll on regional commerce",
-        "lang": "en",
-        "outlets": 4,
-        "growth": 0,
-        "tips": 0,
-        "topics": [
-          "economy"
-        ],
-        "countries": [
-          "cambodia"
-        ],
-        "sensitive": false,
-        "heat": 10.63,
-        "latest": "2026-12-04T12:11:22+00:00",
-        "refs": [
-          {
-            "source": "Magzter",
-            "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNdElUdFlQTTFXSVlUR01qVmh4QThmYXJKYkxmYUdXb0RrLVA3QU1OYmpCNnFzc3FwTW9MOXhiNFFVai1ZQmpyOWlib0RzTHFORXdncllQODg1OEV3NUZqQjJ5dWRVc2pHd1Zad3JZODg4WUpxbTY5Z2Y5N0o2UDY5a2JnS3hhRDlTeDhvN1pDWGhpSzlOVjVOY3kzNklTMExnNlotUHdmR0xMeHBDWFNYMEJxb3JmYkx4TE9MRQ?oc=5",
-            "title": "Cambodia’s economic turmoil takes a toll on regional commerce",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "Asia News Network",
-            "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQSXhhVVFFamtCbXVuWm1BOEd5QXkzV215YjZrZ3drVXRGMzBEMVQ4b1JTMUIwVnN3YlhzaGg0X0NpMHdDeWpkcmRLSEhrSHI0WmVjcEVHUG1RVGJWYUx4Z21SVVZNWVhUZEs0VVdNa1N3MHFmSnhOQWxrOUNkaEdsOF94Y2V1SmlsdXRDUk9DdXFiV2xxTURHZE9KME1OTDBVY29TdGZxVFhXclJFdEFYQlEwTE9kQmVlTk5PN2JaRQ?oc=5",
-            "title": "From 7-Eleven exits to factory closures: How Cambodia’s economic turmoil affects regional commerce",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "The Star",
-            "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQNWRKNVR1Q082ZnJfWXl3TjhZR280QlVvT3NKNjdNdjZXUXdxenZ2YTFOWG1vamN3SHNoN3RZR3ItMmdnT215a1N4cmhqVS1FVFJ5dFVjSDhpU2JEc2V6UVlkbzNnSE1zenRZTlQ4RWFZRnM1dm43OW1sc1gyVGVmb2V5RXRLM0hucXYxMEZyQ2RaWnNPNGlJQjFxMDZtblZmYUlmdFhOYy1NVDZPckdhM0R0WG9sYTNTTE5hZ3NCNzZOeTZuU0F6WEI0dXQyRWhHMWc5dnA1ejFIYWR5QlNXa1hSNzJodzFVUkJ4Y3NHSmM?oc=5",
-            "title": "From 7-Eleven exits to factory closures: How Cambodia’s economic turmoil affects regional commerce",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "The Straits Times",
-            "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNa0swamRla2xGNzIzaVRtSkhET05ISm0zbHViRE52SmtUcmxlNkZtcHJ2UU9kS05uS093YzhaZm82YW5WcDZNUzJ0U0RWRDB2a0VFTFV6SEliOTZ6MFpPUGY3VXRWVE5PZmZ6VGVJUzRheEdWNkdGOTNnNzlfN2FScmF5N2JlamNRZWY2R0NwRTlRMHFmTFBIdnZFanRDdlZBWGtTZ3lfRnRDQmdiM0Zn?oc=5",
-            "title": "From 7-Eleven exits to factory closures: How Cambodia’s economic turmoil affects regional commerce",
-            "origin": "news",
-            "summary": ""
-          }
-        ],
-        "media": [],
-        "official": false
-      },
-      {
-        "key": "89424643d4",
-        "title": "US AI chip controls disrupt Southeast Asia’s data centre boom",
-        "lang": "en",
-        "outlets": 2,
-        "growth": 0,
-        "tips": 0,
-        "topics": [
-          "invest"
-        ],
-        "countries": [
-          "asean"
-        ],
-        "sensitive": false,
-        "heat": 7.96,
-        "latest": "2026-12-04T04:04:14+00:00",
-        "refs": [
-          {
-            "source": "ThinkChina",
-            "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNelZ4TTdOakhpYXZfbzBYMnotRHlCUnFWN1FkTUdCQ3BUT2Q2ZVV6RUFGcUhVRU1jUi1vTW9XUmRiSS1IZFVQdDBuMjNfcDE3SEZzcWU5dXh6TkYwMWgxSUxGc1JMNmE5a2ZNU1laRkpieDdmYkV5T25aSFhsVlVJclhfbDBuY3p5T2dEYmNaT0NrRGtTc3A3UkRR?oc=5",
-            "title": "US AI chip controls disrupt Southeast Asia’s data centre boom",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "Korea JoongAng Daily",
-            "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQVlV3NDJWbDQ4ZllCck4zVk44WmJGZVh3UUdpc0hzV1BmdThFNkRzLVp6ZzB6RnpYQnhwZndXRGl5ZXBKRHR1c1gyV0VJSWVEY3l2ZDdHdTVFdU5DNHN1VHRmenlfMnJ6S3ZJSGRRX2pra21HZmZUSUFvTENoTHMwVHJOSGl3OG4xWTZnS2pzOHZDd0Q3SGdRUTNDV1ZOLVQ0YkctOFZFWkdlX095?oc=5",
-            "title": "AI chip scandal rattles Southeast Asia’s data center boom",
-            "origin": "news",
-            "summary": ""
-          }
-        ],
-        "media": [],
-        "official": false
-      },
-      {
-        "key": "89493e8c46",
-        "title": "Delta Air Lines Announces Daily Nonstop Flights From Seattle to Singapore",
+        "key": "80c624f9c8",
+        "title": "Nepal makes first DNA matches of August flood victims",
         "lang": "en",
         "outlets": 3,
         "growth": 1,
         "tips": 0,
         "topics": [
-          "travel"
+          "people"
         ],
-        "countries": [
-          "singapore"
-        ],
+        "countries": [],
         "sensitive": false,
-        "heat": 7.84,
-        "latest": "2026-12-03T20:36:34+00:00",
+        "heat": 8.38,
+        "latest": "2026-12-04T07:20:02+00:00",
         "refs": [
           {
-            "source": "Rus Tourism News",
-            "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNN1BmNGpSWXpBZGY2UGltRXJiYVFpU096V2Q2VzdsbEozTUw5b1hDRDBsU2RKbmJJTzFlR1dUTDVHN2trV2NVVHRPRjZSb3hGdXJiYUV2VV92dXN3bE5kNFdOUy03NnZmWkRLdmotYk1GTUpOTjhobkRzbXZmLUZzZFp2eGNER0dvZmJQbWJKMVpad3F0RWJXSWRHclZKRFp2UDlGM2FwUE5ycFlOaGotQ2prbDNJSWM?oc=5",
-            "title": "Delta Air Lines Announces Daily Nonstop Flights From Seattle to Singapore",
+            "source": "Borneo Bulletin",
+            "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOdHM4SWZST1ByN01FWW8wR1ZDZ1hYZjdOMG0wSEJYYUtDLVRZWC15UUhVSzlHWmppZ1B0djZNR1NNbjV3c05NbEdGU01qY3N4NVhfSmpnVmFBTG5XWXJKX1JUUUpaTUt2WkRuOEJyRmQ3ZldEelRuQXFWekpmZHNNMXhCdzR5T3EwczNvZ2p4eWR4Tm8yNFc1eWJWcVV6a2U1VGc?oc=5",
+            "title": "Nepal makes first DNA matches of August flood victims",
             "origin": "news",
             "summary": ""
           },
           {
-            "source": "Peradaban.id",
-            "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1qSlVsQlUxR0VNaVl5ZThjTmNKcW1qbkVHTm9nQWNzZ3BSV0dmQ1J1OENqTEhUb3JvMHdUT0RNSEVsR1V4Q05yaW1fVC14ZklETFBzRUtLRVJLeFFlMnRGV2YwSnhIazhjbzd3WS1HV19fcXJsSlNYdGxZbGVJbGs?oc=5",
-            "title": "Delta Adds Daily Seattle Singapore Flights in 2027",
+            "source": "CNA Asia",
+            "link": "https://www.channelnewsasia.com/asia/nepal-flood-dna-matches-victims-6604441",
+            "title": "Nepal makes first DNA matches of August flood victims",
+            "origin": "news",
+            "summary": "Hundreds of foreigners are among the dead and missing, but all 13 people identified through DNA testing so far are Nepalis."
+          },
+          {
+            "source": "Straits Times – Asia",
+            "link": "https://www.straitstimes.com/asia/south-asia/nepal-makes-first-dna-matches-of-august-flood-victims",
+            "title": "Nepal makes first DNA matches of August flood victims",
+            "origin": "news",
+            "summary": "Hundreds of foreigners are among the dead and missing, but all 13 people identified through DNA testing so far are Nepalis."
+          },
+          {
+            "source": "Borneo Bulletin",
+            "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5tSlpaMmRRWlgzcTZoYXJEdEEwMkRHYVZQYnlYWmp0d3RwWmREVDBtelpNQm13bkhXRTNHWjYyVk9qWXBwTTBpRFB4eXlncDBIZnlQM05XOXVJd1BTUW9J?oc=5",
+            "title": "Nepal makes first DNA matches of August flood victims",
+            "origin": "news",
+            "summary": ""
+          }
+        ],
+        "media": [],
+        "official": false
+      },
+      {
+        "key": "75040ec8e1",
+        "title": "Cambodia seizes 3 vessels carrying North Korean cargo in violation of UN sanctions",
+        "lang": "en",
+        "outlets": 3,
+        "growth": 0,
+        "tips": 0,
+        "topics": [
+          "invest",
+          "useful"
+        ],
+        "countries": [
+          "cambodia"
+        ],
+        "sensitive": false,
+        "heat": 7.0,
+        "latest": "2026-12-03T10:46:45+00:00",
+        "refs": [
+          {
+            "source": "Latest news from Azerbaijan",
+            "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOQ21ON2V6b1ZIcDBYeUJ0a2pfUnZzU19GcllQQnRpOWlSZk9BU1J6Vk1jc1I4WU5DQTlvQjFVcFc3cDhGUm9hMS1zcko2NFQ1SGZPX3RLUWpoWlJ4aTFmTVhPajdRV0NxT3pzZEgxNjlrXzd5SG03MUpOWDFyWUtPZ3c3dVVGRklFYVY0Q2djSXVBclJpaF9JcTJnR05pdGY0NERZVGVR?oc=5",
+            "title": "Cambodia seizes 3 vessels carrying North Korean cargo in violation of UN sanctions",
             "origin": "news",
             "summary": ""
           },
           {
-            "source": "Demokratis.co.id",
-            "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5oeDlZWTlJX0s0Qm5yOTQxdTBmNElRNDNrcDllMjBfMUpRUm94RVdORVRRR0dqRnBlR3JsOXlLNWtCUjNCQ3NZeTlDcTBiT0dtaVlXdDFQT0l2ak1lZTBzc1NIUzVJRVVncDJUR1pWT3VaZw?oc=5",
-            "title": "Delta Adds Daily Seattle Singapore Flights in 2027",
+            "source": "Korea JoongAng Daily",
+            "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPY1czVGQxblRmYzVoSmpTb2gxV2Q0NW9sMUxwNEcxY1JEb3BNQmFqWVAwQ3U4XzZMbzNyOFRWanJqRE5FUTUyc1BfOU9PenNsNGYxRWg4ZFR1el93WHBDR1h1WlhTeG1iNlFFSTlIazVGeHRES1AwVHVHc2hHUWpYaTJ6QXF6cHFWaVpYWFpGbzlBRzdwM0R1RmNTQ1ktZmc?oc=5",
+            "title": "Cambodia seizes three North Korean cargo vessels",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "The Korea Times",
+            "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQM0N0TmtrT3czQ0hCZFh5MTZ6LWRoQUIzU3ZWcE9HdHl1eTZRZTFuSDE5VTFYWnM0OWNRWldvNktlT0lUSlZnRGc3M0x4c2pZMDdKelVoaGY0a3pJMEVMTWhCcVJHVm9BMmlPY05hMXJncUwyelREc1M4VnRfMnRocUpNSVVDdjRDT2l3LWU0enE1Rlk3WGhlNFQ2b1g5eHljakc0VWtLcGZUTDFCYUc5RjNNcmxOUC0zOUdYbmVPNzJWRE00YUY2UEgyblhsSkVNMklfcXd5QXJkN0drZ0NsTEc2MTFzRWpJRkpaTjR6QdIB7wFBVV95cUxQM0N0TmtrT3czQ0hCZFh5MTZ6LWRoQUIzU3ZWcE9HdHl1eTZRZTFuSDE5VTFYWnM0OWNRWldvNktlT0lUSlZnRGc3M0x4c2pZMDdKelVoaGY0a3pJMEVMTWhCcVJHVm9BMmlPY05hMXJncUwyelREc1M4VnRfMnRocUpNSVVDdjRDT2l3LWU0enE1Rlk3WGhlNFQ2b1g5eHljakc0VWtLcGZUTDFCYUc5RjNNcmxOUC0zOUdYbmVPNzJWRE00YUY2UEgyblhsSkVNMklfcXd5QXJkN0drZ0NsTEc2MTFzRWpJRkpaTjR6QQ?oc=5",
+            "title": "Cambodia seized 3 vessels carrying N. Korean cargo in violation of UN sanctions: US document",
             "origin": "news",
             "summary": ""
           }
@@ -518,7 +621,7 @@
         ],
         "countries": [],
         "sensitive": false,
-        "heat": 6.05,
+        "heat": 6.0,
         "latest": "2026-12-03T17:13:49+00:00",
         "refs": [
           {
@@ -545,62 +648,45 @@
         ],
         "media": [],
         "official": false
-      },
-      {
-        "key": "80c624f9c8",
-        "title": "Nepal makes first DNA matches of August flood victims",
-        "lang": "en",
-        "outlets": 2,
-        "growth": -1,
-        "tips": 0,
-        "topics": [
-          "people"
-        ],
-        "countries": [],
-        "sensitive": false,
-        "heat": 5.19,
-        "latest": "2026-12-04T06:52:38+00:00",
-        "refs": [
-          {
-            "source": "CNA Asia",
-            "link": "https://www.channelnewsasia.com/asia/nepal-flood-dna-matches-victims-6604441",
-            "title": "Nepal makes first DNA matches of August flood victims",
-            "origin": "news",
-            "summary": "Hundreds of foreigners are among the dead and missing, but all 13 people identified through DNA testing so far are Nepalis."
-          },
-          {
-            "source": "Straits Times – Asia",
-            "link": "https://www.straitstimes.com/asia/south-asia/nepal-makes-first-dna-matches-of-august-flood-victims",
-            "title": "Nepal makes first DNA matches of August flood victims",
-            "origin": "news",
-            "summary": "Hundreds of foreigners are among the dead and missing, but all 13 people identified through DNA testing so far are Nepalis."
-          }
-        ],
-        "media": [],
-        "official": false
       }
     ]
   },
   "tips": [],
   "all": [
     {
-      "key": "87bafe60e1",
+      "key": "89493e8c46",
       "outlets": 6
     },
     {
       "key": "1d577abb10",
-      "outlets": 3
+      "outlets": 4
+    },
+    {
+      "key": "77bb880950",
+      "outlets": 5
+    },
+    {
+      "key": "96ebcf85f5",
+      "outlets": 5
     },
     {
       "key": "5a2c18699b",
       "outlets": 3
     },
     {
-      "key": "bced0ea8b3",
-      "outlets": 4
+      "key": "799a50154d",
+      "outlets": 3
     },
     {
       "key": "f824ba0d8f",
+      "outlets": 2
+    },
+    {
+      "key": "b56de93a53",
+      "outlets": 3
+    },
+    {
+      "key": "e1182aa31f",
       "outlets": 2
     },
     {
@@ -608,19 +694,23 @@
       "outlets": 4
     },
     {
+      "key": "80c624f9c8",
+      "outlets": 3
+    },
+    {
+      "key": "bced0ea8b3",
+      "outlets": 3
+    },
+    {
       "key": "0b4d84c05d",
       "outlets": 3
     },
     {
-      "key": "89424643d4",
+      "key": "4a3db5457b",
       "outlets": 2
     },
     {
-      "key": "89493e8c46",
-      "outlets": 3
-    },
-    {
-      "key": "00ed4818fc",
+      "key": "256716ef10",
       "outlets": 3
     },
     {
@@ -636,11 +726,15 @@
       "outlets": 3
     },
     {
-      "key": "7e34e84147",
+      "key": "75040ec8e1",
       "outlets": 3
     },
     {
-      "key": "185fee6d7a",
+      "key": "61b7c11eb7",
+      "outlets": 2
+    },
+    {
+      "key": "9836de20b4",
       "outlets": 2
     },
     {
@@ -652,19 +746,39 @@
       "outlets": 2
     },
     {
+      "key": "d337d6e1c7",
+      "outlets": 3
+    },
+    {
+      "key": "233dfce40c",
+      "outlets": 2
+    },
+    {
       "key": "98ed503638",
       "outlets": 2
     },
     {
-      "key": "d337d6e1c7",
-      "outlets": 3
+      "key": "f62a9da6aa",
+      "outlets": 2
+    },
+    {
+      "key": "50848b1c4f",
+      "outlets": 2
+    },
+    {
+      "key": "96acc3043f",
+      "outlets": 2
+    },
+    {
+      "key": "87d10f7551",
+      "outlets": 2
     },
     {
       "key": "26384194fc",
       "outlets": 2
     },
     {
-      "key": "b56de93a53",
+      "key": "0e2f30d66b",
       "outlets": 2
     },
     {
@@ -680,10 +794,6 @@
       "outlets": 2
     },
     {
-      "key": "92cdf9b2c5",
-      "outlets": 2
-    },
-    {
       "key": "62d3aaa341",
       "outlets": 2
     },
@@ -692,23 +802,11 @@
       "outlets": 2
     },
     {
+      "key": "cfbfe2050c",
+      "outlets": 2
+    },
+    {
       "key": "c25ff6a250",
-      "outlets": 2
-    },
-    {
-      "key": "0a23e7e7ad",
-      "outlets": 2
-    },
-    {
-      "key": "80c624f9c8",
-      "outlets": 2
-    },
-    {
-      "key": "10680783ff",
-      "outlets": 2
-    },
-    {
-      "key": "13f06be711",
       "outlets": 2
     },
     {
@@ -716,7 +814,43 @@
       "outlets": 2
     },
     {
+      "key": "51321d81be",
+      "outlets": 2
+    },
+    {
+      "key": "857fa58702",
+      "outlets": 2
+    },
+    {
+      "key": "8963eae2c4",
+      "outlets": 2
+    },
+    {
+      "key": "0a23e7e7ad",
+      "outlets": 2
+    },
+    {
+      "key": "13f06be711",
+      "outlets": 2
+    },
+    {
       "key": "bbbcf65c95",
+      "outlets": 2
+    },
+    {
+      "key": "87bafe60e1",
+      "outlets": 2
+    },
+    {
+      "key": "f3f35a2177",
+      "outlets": 2
+    },
+    {
+      "key": "9fc89b3dfe",
+      "outlets": 2
+    },
+    {
+      "key": "1372b77a67",
       "outlets": 2
     },
     {
@@ -725,10 +859,6 @@
     },
     {
       "key": "64bc98165d",
-      "outlets": 2
-    },
-    {
-      "key": "4afc7756bf",
       "outlets": 2
     }
   ]
