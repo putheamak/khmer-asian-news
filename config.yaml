@@ -302,10 +302,10 @@ telegram_channels:
   - {name: "TVK", handle: "TVKCambodia", outlet: "TVK", lang: km}   # state TV, linked from its YouTube channel (3 Dec 2026)
   # Regional English outlets (4 Dec 2026): their own posts give foreign stories a real photo we may embed.
   #   Check sources says if a handle has no public preview; then set enabled: false.
-  - {name: "The Straits Times", handle: "straitstimes", outlet: "Straits Times", lang: en}
+  - {name: "The Straits Times", handle: "straitstimes", outlet: "Straits Times", lang: en, enabled: false}   # newest post 1 Sep 2026: not active
   - {name: "CNA", handle: "cnalatest", outlet: "CNA", lang: en}
-  - {name: "Bangkok Post", handle: "bangkokpostnews", outlet: "Bangkok Post", lang: en}
-  - {name: "VnExpress International", handle: "vnexpressinternational", outlet: "VnExpress", lang: en}
+  - {name: "Bangkok Post", handle: "bangkokpostnews", outlet: "Bangkok Post", lang: en, enabled: false}   # no public preview (4 Dec 2026)
+  - {name: "VnExpress International", handle: "vnexpressinternational", outlet: "VnExpress", lang: en, enabled: false}   # no public preview (4 Dec 2026)
   # - {name: "Outlet name", handle: "handle-from-t.me", outlet: "Outlet name", lang: km}
 
 # 4) YouTube channels of Khmer TV. Each new video is a headline and a 🎬 video to embed (with credit).
@@ -324,7 +324,7 @@ youtube_channels:
   - {name: "PNN",                   handle: "pnntvofficial", outlet: "PNN", lang: km}   # official, links pnn.com.kh (3 Dec 2026)
   # Regional English outlets (4 Dec 2026): their videos can be embedded for foreign stories
   - {name: "CNA",                   handle: "channelnewsasia", outlet: "CNA", lang: en}
-  - {name: "The Straits Times",     handle: "TheStraitsTimes", outlet: "Straits Times", lang: en}
+  - {name: "The Straits Times",     handle: "TheStraitsTimes", outlet: "Straits Times", lang: en, enabled: false}   # no videos in 3 days (4 Dec 2026)
 
 # ---------------------------------------------------------------------------------------------
 # WATCH TONIGHT (website tab): drama episodes and films from OFFICIAL channels of the rights holders only.
