@@ -30,7 +30,8 @@ PROMPT = """You write short, neutral news summaries for Khmer-Asian News, a Khme
 Below are headlines (and short descriptions where available) from {n} independent news outlets about ONE story.
 Write ONLY from this text. Do not add any fact, name, number, date or quote that is not in it. If the outlets
 disagree, say so. No opinions, no advice, no party politics. Write numbers with digits exactly as the outlets do
-(do not round, convert or add up numbers).
+(do not round, convert or add up numbers). Keep the STRENGTH of the outlets' words: never make news sound worse or
+better than they wrote it (for example "turmoil" or "difficulties" is not "crisis", "fall" is not "collapse").
 
 Return JSON with exactly these keys:
 - "title_km": a clear Khmer headline (natural, standard Khmer used by Cambodian news media)
@@ -52,6 +53,8 @@ List every problem:
 - a number or date that differs from the sources;
 - a person, title or organisation named wrongly (official forms: see NAMES, if given);
 - the Khmer and English versions saying different things;
+- a word stronger or weaker than the sources use, in English or in Khmer (for example "crisis" / វិបត្តិ for
+  "turmoil", "collapse" for "fall"), or a Khmer word that does not match the TERMS list, if given;
 - opinion, advice or party politics.
 A final sentence saying there is "no direct link reported yet" to Cambodia or Southeast Asia is allowed.
 A final sentence about what the story means for Cambodia or the region is allowed only if the sources support it.
@@ -199,11 +202,51 @@ def ai_check(model: str, key: str, items: str, brief: dict, names: str) -> list[
     return probs if out.get("ok") is not True or probs else []
 
 
+def terms_block(terms: list[dict]) -> str:
+    if not terms:
+        return ""
+    lines = "\n".join(f"- {t['en']} = {t['km']}" + (f" ({t['note']})" if t.get("note") else "") for t in terms if t.get("en") and t.get("km"))
+    return f"\nTERMS: translate these words into Khmer exactly like this (English = Khmer):\n{lines}\n"
+
+
 def names_block(names: list[dict]) -> str:
     if not names:
         return ""
     lines = "\n".join(f"- {n['km']} = {n['en']}" for n in names if n.get("km") and n.get("en"))
     return f"\nNAMES: when one of these people or bodies is in the story, write the name exactly like this (Khmer = English):\n{lines}\n"
+
+
+CHECK_V = 2    # bump when the check rules change: published summaries are checked again (4 Dec: word strength, TERMS)
+
+
+def recheck(stories: list[dict], cfg: dict, report: list) -> int:
+    """Check summaries made under older rules again; a summary that fails is removed and written again."""
+    key = os.environ.get("GEMINI_API_KEY")
+    bc = cfg.get("brief") or {}
+    if not key:
+        return 0
+    nb = names_block(cfg.get("names") or []) + terms_block(cfg.get("terms") or [])
+    n = 0
+    for s in stories:
+        if not s.get("brief_km") or s.get("check_v", 1) >= CHECK_V or n >= bc.get("max_recheck", 30):
+            continue
+        if usage_today(cfg)["usd"] >= bc.get("daily_budget_usd", 1.0):
+            break
+        items = "\n".join(f"- {r['source']}: {r['title']}" + (f" | {r.get('snip')}" if r.get("snip") else "") for r in s["refs"])
+        brief = {k: s[k] for k in ("title_km", "title_en", "brief_km", "brief_en")}
+        try:
+            probs = code_check(brief, s["refs"], cfg.get("names") or []) or ai_check(s.get("ai") or bc.get("model", "gemini-3.6-flash"), key, items, brief, nb)
+        except Exception as e:  # noqa: BLE001
+            log.warning("Re-check failed for %s: %s", s["key"], e)
+            continue
+        n += 1
+        if probs:
+            for k in ("title_km", "title_en", "brief_km", "brief_en", "ai", "checked"):
+                s.pop(k, None)
+            report.append(f"♻️ Re-checked, written again: {(brief['title_en'])[:60]} — {probs[0][:90]}")
+        else:
+            s["check_v"] = CHECK_V
+    return n
 
 
 def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> int:
@@ -214,7 +257,7 @@ def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> in
         return 0
     models = [bc.get("model", "gemini-3.6-flash")] + list(bc.get("fallback_models", ["gemini-2.5-flash"]))
     names = cfg.get("names") or []
-    nb = names_block(names)
+    nb = names_block(names) + terms_block(cfg.get("terms") or [])
     countries = [w for v in (cfg.get("countries") or {}).values() if isinstance(v, dict)
                  for phrase in (v.get("en") or []) + [v.get("label", "")] for w in str(phrase).split()]
     done = 0
@@ -226,7 +269,7 @@ def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> in
             if not any("budget" in x for x in report):
                 report.append(f"💰 Daily AI budget (${bc.get('daily_budget_usd', 1.0):.2f}) reached: no more summaries today")
             break
-        items = "\n".join(f"- {r['source']}: {r['title']}" + (f" | {r['summary']}" if r.get("summary") else "")
+        items = "\n".join(f"- {r['source']}: {r['title']}" + (f" | {r.get('summary') or r.get('snip')}" if r.get("summary") or r.get("snip") else "")
                           for r in s["refs"])
         title = s.get("title", "")[:70]
         fix, result = "", None
@@ -259,7 +302,7 @@ def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> in
                    "sources do not support it:\n" + "\n".join(f"- {p}" for p in probs[:8]) + "\n")
         if result:
             out, model_used, attempt = result
-            s.update(out, ai=model_used, checked=True)
+            s.update(out, ai=model_used, checked=True, check_v=CHECK_V)
             s.pop("ai_failed", None)
             done += 1
             report.append(f"✅ {title}" + (" (rewritten once)" if attempt == 2 else ""))

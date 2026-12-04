@@ -353,7 +353,10 @@ def publish(data: dict, cfg: dict) -> dict:
     cands.sort(key=lambda s: (s["_rank"], -s["outlets"]))
     # quality bar for a NEW topic: 3+ independent outlets, or 2 when one of them is state media (official facts)
     q = rc.get("new_min_outlets", 3)
-    fresh = [c for c in cands if not c["_known"] and (c["outlets"] >= q or (c["outlets"] >= 2 and c.get("official")))]
+    # and it must be today's news: its newest headline at most `new_max_age_hours` old (default 24)
+    newest_ok = (datetime.fromisoformat(data["updated"]) - timedelta(hours=rc.get("new_max_age_hours", 24))).isoformat()
+    fresh = [c for c in cands if not c["_known"] and (c["outlets"] >= q or (c["outlets"] >= 2 and c.get("official")))
+             and (c.get("latest") or "") >= newest_ok]
     chosen = [c for c in cands if c["_known"]] + pick_by_quota(fresh, cfg)
     for s in chosen:
         lang = s["lang"]
@@ -408,12 +411,14 @@ def publish(data: dict, cfg: dict) -> dict:
                 s.pop(k, None)                       # written before the checks: write it again, with checks
             continue
         if o is not s and o.get("brief_km") and not s.get("brief_km"):
-            for k in ("title_km", "title_en", "brief_km", "brief_en", "ai", "checked"):
+            for k in ("title_km", "title_en", "brief_km", "brief_en", "ai", "checked", "check_v", "published"):
                 if k in o:
                     s[k] = o[k]
         if o is not s and o.get("ai_failed") and not s.get("brief_km"):
             s["ai_failed"] = o["ai_failed"]
     report: list[str] = []
+    from .brief import recheck
+    recheck(stories, cfg, report)                    # summaries made under older rules are checked again
     add_briefs(stories, cfg, report)
     stories = merge_languages(stories, cfg)
     # only stories whose AI summary passed the fact checks go on the website (Mak, 4 Dec: quality first);
@@ -433,6 +438,8 @@ def publish(data: dict, cfg: dict) -> dict:
             snip = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", r.pop("summary", "") or "")).strip()
             if snip and "snip" not in r and snip.lower() not in (r.get("title") or "").lower():
                 r["snip"] = snip[:220].rsplit(" ", 1)[0] + "…" if len(snip) > 220 else snip
+    for s in stories:                                # when it first appeared on OUR site (shown and sorted by it)
+        s.setdefault("published", (old_by_key.get(s["key"]) or {}).get("published") or s.get("first") or data["updated"])
     site = {"updated": data["updated"], "stories": stories}
     write_json(path, site)
     return {**site, "report": report}

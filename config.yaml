@@ -7,6 +7,7 @@ radar:
   digest_top: 5             # talking points per language in the editor's Telegram digest
   new_per_run: 8            # NEW topics on the website per run (repeats are merged, not new): ~16 a day from 2 runs
   new_min_outlets: 3        # a NEW topic needs 3+ independent outlets (2 if one is state media)
+  new_max_age_hours: 24     # and today's news: its newest headline at most 24 hours old
   min_outlets: 2            # a story needs at least 2 INDEPENDENT outlets (see `owners`)
   max_age_hours: 48         # older stories have gone quiet
   tip_max_age_days: 3       # Facebook tips older than this are ignored
@@ -43,6 +44,16 @@ brief:
 # The 5 topics. `en`/`km` are words in the HEADLINE that mark the topic. Add words freely.
 # Official names and titles: the AI summary writer and the checker must use exactly these forms (Khmer = English).
 # Mak: please check the spelling; add people and bodies as they come up. Format: - {km: "...", en: "..."}
+# Khmer words for news terms (Mak, 4 Dec 2026). The writer must use them; the checker flags a different word, and any
+# word stronger or weaker than the outlets' ("turmoil" is not "crisis"). Mak: please check and add.
+terms:
+  - {en: "economic turmoil / economic difficulties", km: "ផលលំបាកសេដ្ឋកិច្ច"}
+  - {en: "crisis", km: "វិបត្តិ", note: "only when the outlets themselves say crisis"}
+  - {en: "fall / decline", km: "ការធ្លាក់ចុះ"}
+  - {en: "sanctions", km: "ទណ្ឌកម្ម"}
+  - {en: "data breach", km: "ការលេចធ្លាយទិន្នន័យ"}
+  - {en: "scam / fraud", km: "ការឆបោក"}
+
 names:
   - {km: "ព្រះករុណាព្រះបាទសម្តេចព្រះបរមនាថ នរោត្តម សីហមុនី", en: "His Majesty King Norodom Sihamoni"}
   - {km: "សម្តេចតេជោ ហ៊ុន សែន", en: "Samdech Techo Hun Sen"}
