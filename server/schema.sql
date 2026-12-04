@@ -41,3 +41,17 @@ CREATE TABLE IF NOT EXISTS reports (
   created    INTEGER NOT NULL,
   PRIMARY KEY (post_id, user_id)
 );
+
+-- Readers' reports that an AI summary on a talking point is wrong (no sign-in needed: one report per reader,
+-- readers are told apart by a salted hash of their address, never stored in plain form).
+CREATE TABLE IF NOT EXISTS story_reports (
+  story      TEXT NOT NULL,          -- talking point key (docs/radar.json)
+  who        TEXT NOT NULL,          -- 'u<user id>' when signed in, else a salted hash
+  created    INTEGER NOT NULL,
+  PRIMARY KEY (story, who)
+);
+CREATE TABLE IF NOT EXISTS story_flags (
+  story      TEXT PRIMARY KEY,
+  state      TEXT NOT NULL,          -- 'hidden' (waits for the editor), 'ok' (editor checked), 'removed' (editor removed the summary)
+  updated    INTEGER NOT NULL
+);

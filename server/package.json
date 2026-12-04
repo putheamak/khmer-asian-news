@@ -2,6 +2,6 @@
   "name": "khmerasian-api",
   "private": true,
   "type": "module",
-  "scripts": { "dev": "wrangler dev", "deploy": "wrangler deploy", "test": "node --test test/" },
+  "scripts": { "dev": "wrangler dev", "deploy": "wrangler deploy", "test": "node --test test/api.test.mjs" },
   "devDependencies": { "wrangler": "^4" }
 }

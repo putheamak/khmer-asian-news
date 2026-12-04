@@ -11,6 +11,7 @@ radar:
   publish_sensitive: false  # ⚠️ border/military/land stories go to the editor's Telegram, NOT to the website
   archive_days: 14          # earlier talking points stay on the website for 14 days (at most 200)
   max_global: 2             # stories with no Cambodian / Southeast Asian link: at most 2 per language per run on the site
+  posts_api: https://khmerasian-api.putheamak.workers.dev   # reader reports of wrong AI summaries
 
 # AI summaries of talking points (Mak, 3 Dec 2026: automatic, labelled "AI summary, not yet checked by the editor").
 # Written ONLY from the outlets' headlines and descriptions. Needs the GEMINI_API_KEY secret (its own project + cap).
@@ -33,6 +34,30 @@ brief:
 
 # ---------------------------------------------------------------------------------------------
 # The 5 topics. `en`/`km` are words in the HEADLINE that mark the topic. Add words freely.
+# Official names and titles: the AI summary writer and the checker must use exactly these forms (Khmer = English).
+# Mak: please check the spelling; add people and bodies as they come up. Format: - {km: "...", en: "..."}
+names:
+  - {km: "ព្រះករុណាព្រះបាទសម្តេចព្រះបរមនាថ នរោត្តម សីហមុនី", en: "His Majesty King Norodom Sihamoni"}
+  - {km: "សម្តេចតេជោ ហ៊ុន សែន", en: "Samdech Techo Hun Sen"}
+  - {km: "សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត", en: "Samdech Moha Borvor Thipadei Hun Manet"}
+  - {km: "រាជរដ្ឋាភិបាលកម្ពុជា", en: "Royal Government of Cambodia"}
+  - {km: "ព្រឹទ្ធសភា", en: "Senate"}
+  - {km: "រដ្ឋសភា", en: "National Assembly"}
+  - {km: "ធនាគារជាតិនៃកម្ពុជា", en: "National Bank of Cambodia"}
+  - {km: "ក្រុមប្រឹក្សាអភិវឌ្ឍន៍កម្ពុជា", en: "Council for the Development of Cambodia (CDC)"}
+  - {km: "ក្រសួងសេដ្ឋកិច្ច និងហិរញ្ញវត្ថុ", en: "Ministry of Economy and Finance"}
+  - {km: "ក្រសួងពាណិជ្ជកម្ម", en: "Ministry of Commerce"}
+  - {km: "ក្រសួងទេសចរណ៍", en: "Ministry of Tourism"}
+  - {km: "ក្រសួងការងារ និងបណ្តុះបណ្តាលវិជ្ជាជីវៈ", en: "Ministry of Labour and Vocational Training"}
+  - {km: "ក្រសួងសុខាភិបាល", en: "Ministry of Health"}
+  - {km: "ក្រសួងអប់រំ យុវជន និងកីឡា", en: "Ministry of Education, Youth and Sport"}
+  - {km: "ក្រសួងព័ត៌មាន", en: "Ministry of Information"}
+  - {km: "ក្រសួងកសិកម្ម រុក្ខាប្រមាញ់ និងនេសាទ", en: "Ministry of Agriculture, Forestry and Fisheries"}
+  - {km: "ក្រសួងការបរទេស និងសហប្រតិបត្តិការអន្តរជាតិ", en: "Ministry of Foreign Affairs and International Cooperation"}
+  - {km: "ទីភ្នាក់ងារសារព័ត៌មានកម្ពុជា", en: "Agence Kampuchea Presse (AKP)"}
+  - {km: "យូណេស្កូ", en: "UNESCO"}
+  - {km: "អាស៊ាន", en: "ASEAN"}
+
 topics:
   economy:
     label: "Economy"

@@ -1,17 +1,26 @@
-"""AI summaries for talking points (Gemini). Mak's choice (3 Dec 2026): automatic, clearly labelled
-"AI summary, not yet checked by the editor".
+"""AI summaries for talking points (Gemini). Mak's choice (3 Dec 2026): automatic, clearly labelled.
 
 Rules for the writer, so it cannot add what the outlets did not say:
 - it sees ONLY the outlets' headlines and the short descriptions they published;
 - no outside facts, no numbers that are not in that text, no opinions, no party politics;
 - 3-5 sentences in Khmer and in English, plus a Khmer and an English headline;
-- the last sentence says what it means for Cambodia / Southeast Asia, or honestly that there is no direct link yet.
+- the last sentence says what it means for Cambodia / Southeast Asia, or honestly that there is no direct link yet;
+- official names and titles use the exact forms in config.yaml `names:`.
+
+Checks before anything is published (Mak, 4 Dec 2026). A summary that fails is NOT published: the story shows its
+outlets' own headlines only.
+1. Code check: every number (dates, amounts, percentages) in the summary must be in the outlets' text; every name
+   in the English summary must be in the outlets' text (when there are English outlets) or in `names:`.
+2. A second AI reads the summary next to the sources and lists every claim the sources do not support.
+   One rewrite is allowed with that feedback; if it still fails, the story stays headline-only.
+A story that failed twice is not tried again (it keeps its headlines). Every result goes into the editor's report.
 Needs the GEMINI_API_KEY secret; without it nothing happens. At most `brief: max_per_run` new summaries a run.
 """
 from __future__ import annotations
 
 import json
 import os
+import re
 import urllib.request
 
 from .common import log
@@ -20,7 +29,8 @@ PROMPT = """You write short, neutral news summaries for Khmer-Asian News, a Khme
 
 Below are headlines (and short descriptions where available) from {n} independent news outlets about ONE story.
 Write ONLY from this text. Do not add any fact, name, number, date or quote that is not in it. If the outlets
-disagree, say so. No opinions, no advice, no party politics.
+disagree, say so. No opinions, no advice, no party politics. Write numbers with digits exactly as the outlets do
+(do not round, convert or add up numbers).
 
 Return JSON with exactly these keys:
 - "title_km": a clear Khmer headline (natural, standard Khmer used by Cambodian news media)
@@ -29,48 +39,179 @@ Return JSON with exactly these keys:
 - "brief_en": the same in English
 The LAST sentence of each brief says what this means for people in Cambodia or Southeast Asia. If the text gives
 no real link to Cambodia or the region, say honestly that there is no direct link reported yet. Do not invent one.
-
+{names}{fix}
 Outlets:
 {items}
 """
 
+CHECK = """You are the fact checker of a news site. Compare the SUMMARY with the SOURCES (headlines and short
+descriptions from news outlets). The summary may only say what the sources say.
 
-def _call(model: str, key: str, prompt: str) -> dict | None:
+List every problem:
+- a fact, name, number, date, place, cause or quote in the summary that is not in the sources;
+- a number or date that differs from the sources;
+- a person, title or organisation named wrongly (official forms: see NAMES, if given);
+- the Khmer and English versions saying different things;
+- opinion, advice or party politics.
+A final sentence saying there is "no direct link reported yet" to Cambodia or Southeast Asia is allowed.
+A final sentence about what the story means for Cambodia or the region is allowed only if the sources support it.
+
+Return JSON: {{"ok": true or false, "problems": ["...", "..."]}}  (ok is true only when there are no problems)
+{names}
+SOURCES:
+{items}
+
+SUMMARY:
+{summary}
+"""
+
+_KM_DIGITS = str.maketrans("០១២៣៤៥៦៧៨៩", "0123456789")
+_NUM = re.compile(r"\d+(?:[.,]\d+)*")
+_WORDS = {"one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6", "seven": "7", "eight": "8",
+          "nine": "9", "ten": "10", "eleven": "11", "twelve": "12", "hundred": "100", "thousand": "1000",
+          "million": "1000000", "billion": "1000000000", "first": "1", "second": "2", "third": "3", "fourth": "4",
+          "fifth": "5", "half": "50", "dozen": "12", "zero": "0"}
+_MONTHS = {"january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
+           "november", "december", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"}
+# capitalised words that are not names (or are general place words the summary may use)
+_COMMON = {"the", "a", "an", "this", "that", "these", "it", "its", "in", "on", "at", "for", "of", "and", "but", "no",
+           "there", "people", "cambodia", "cambodian", "cambodians", "khmer", "southeast", "asia", "asian", "asean",
+           "ai", "mr", "ms", "mrs", "dr", "prime", "minister", "ministry", "government", "president", "king",
+           "national", "royal", "kingdom", "international", "university", "province", "city", "district"}
+
+
+def numbers(text: str) -> set[str]:
+    """Numbers in a text, normalised (Khmer digits → 0-9, '1,200' → '1200', '3.0' → '3')."""
+    out = set()
+    for m in _NUM.findall(text.translate(_KM_DIGITS)):
+        n = m.replace(",", "")
+        if n.count(".") > 1:            # 1.200.000 (dots as thousands) → 1200000
+            n = n.replace(".", "")
+        if "." in n:
+            n = n.rstrip("0").rstrip(".")
+        out.add(n.lstrip("0") or "0")
+    return out
+
+
+def source_text(refs: list[dict]) -> str:
+    return "\n".join(f"{r.get('source', '')} {r.get('title', '')} {r.get('summary', '')}" for r in refs)
+
+
+def code_check(brief: dict, refs: list[dict], names: list[dict] | None = None, countries: list[str] | None = None) -> list[str]:
+    """Problems a program can find for sure: numbers and English names that are not in the sources."""
+    src = source_text(refs)
+    have = numbers(src) | {v for w, v in _WORDS.items() if re.search(rf"\b{w}\b", src, re.I)}
+    gloss = " ".join(f"{n.get('en', '')} {n.get('km', '')}" for n in names or [])
+    have |= numbers(gloss)
+    problems = []
+    summary = " ".join(brief.get(k, "") for k in ("title_km", "title_en", "brief_km", "brief_en"))
+    for n in sorted(numbers(summary) - have):
+        # a number the outlets wrote another way (e.g. "1.2 million" for 1,200,000) also fails: better safe
+        problems.append(f"number {n} is not in the sources")
+    if re.search(r"[A-Za-z]", src):                  # names can only be checked against English sources
+        low = (src + " " + gloss).lower()
+        allowed = _COMMON | _MONTHS | {c.lower() for c in countries or []}
+        en = (brief.get("title_en", "") + ". " + brief.get("brief_en", ""))
+        for sent in re.split(r"(?<=[.!?:])\s+|\n", en):
+            words = re.findall(r"[A-Za-z][A-Za-z'’\-]*", sent)
+            for w in words[1:]:                      # the first word of a sentence is capitalised anyway
+                base = w.strip("'’-").removesuffix("'s").removesuffix("’s")
+                if not base[:1].isupper() or base.lower() in allowed:
+                    continue
+                if base.lower() not in low and base.lower().rstrip("s") not in low:
+                    problems.append(f"name '{base}' is not in the sources")
+    return list(dict.fromkeys(problems))
+
+
+def _post(model: str, key: str, prompt: str) -> dict:
     body = {"contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}}
+            "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"}}
     req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                                  data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": key})
     with urllib.request.urlopen(req, timeout=60) as r:
         d = json.loads(r.read())
-    text = d["candidates"][0]["content"]["parts"][0]["text"]
-    out = json.loads(text)
+    return json.loads(d["candidates"][0]["content"]["parts"][0]["text"])
+
+
+def _call(model: str, key: str, prompt: str) -> dict | None:
+    out = _post(model, key, prompt)
     if not all(isinstance(out.get(k), str) and out[k].strip() for k in ("title_km", "title_en", "brief_km", "brief_en")):
         return None
     return out
 
 
-def add_briefs(stories: list[dict], cfg: dict) -> int:
+def ai_check(model: str, key: str, items: str, brief: dict, names: str) -> list[str]:
+    summary = "\n".join(f"{k}: {brief[k]}" for k in ("title_km", "title_en", "brief_km", "brief_en"))
+    out = _post(model, key, CHECK.format(items=items, summary=summary, names=names))
+    probs = [str(p) for p in (out.get("problems") or []) if str(p).strip()]
+    if out.get("ok") is not True and not probs:
+        probs = ["the checker did not confirm the summary"]
+    return probs if out.get("ok") is not True or probs else []
+
+
+def names_block(names: list[dict]) -> str:
+    if not names:
+        return ""
+    lines = "\n".join(f"- {n['km']} = {n['en']}" for n in names if n.get("km") and n.get("en"))
+    return f"\nNAMES: when one of these people or bodies is in the story, write the name exactly like this (Khmer = English):\n{lines}\n"
+
+
+def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> int:
+    """Write and check summaries. `report` (if given) gets one line per story tried: for the editor's Telegram."""
     key = os.environ.get("GEMINI_API_KEY")
     bc = cfg.get("brief") or {}
     if not key or bc.get("enabled", True) is False:
         return 0
     models = [bc.get("model", "gemini-3.6-flash")] + list(bc.get("fallback_models", ["gemini-2.5-flash"]))
+    names = cfg.get("names") or []
+    nb = names_block(names)
+    countries = [w for v in (cfg.get("countries") or {}).values() if isinstance(v, dict)
+                 for phrase in (v.get("en") or []) + [v.get("label", "")] for w in str(phrase).split()]
     done = 0
+    report = report if report is not None else []
     for s in stories:
-        if s.get("brief_km") or done >= bc.get("max_per_run", 20):
+        if s.get("brief_km") or s.get("ai_failed", 0) >= 2 or done >= bc.get("max_per_run", 20):
             continue
         items = "\n".join(f"- {r['source']}: {r['title']}" + (f" | {r['summary']}" if r.get("summary") else "")
                           for r in s["refs"])
-        prompt = PROMPT.format(n=len(s["refs"]), items=items)
-        for model in models:
-            try:
-                out = _call(model, key, prompt)
-            except Exception as e:  # noqa: BLE001
-                log.warning("Gemini %s failed for %s: %s", model, s["key"], e)
-                continue
-            if out:
-                s.update({k: out[k].strip() for k in ("title_km", "title_en", "brief_km", "brief_en")}, ai=model)
-                done += 1
+        title = s.get("title", "")[:70]
+        fix, result = "", None
+        for attempt in (1, 2):
+            prompt = PROMPT.format(n=len(s["refs"]), items=items, names=nb, fix=fix)
+            out = model_used = None
+            for model in models:
+                try:
+                    out = _call(model, key, prompt)
+                except Exception as e:  # noqa: BLE001
+                    log.warning("Gemini %s failed for %s: %s", model, s["key"], e)
+                    continue
+                if out:
+                    model_used = model
+                    break
+            if not out:
                 break
-    log.info("AI summaries written: %d", done)
+            out = {k: out[k].strip() for k in ("title_km", "title_en", "brief_km", "brief_en")}
+            probs = code_check(out, s["refs"], names, countries)
+            if not probs:
+                try:
+                    probs = ai_check(model_used, key, items, out, nb)
+                except Exception as e:  # noqa: BLE001  (no check = no publish)
+                    probs = [f"the fact check could not run ({e.__class__.__name__})"]
+            if not probs:
+                result = (out, model_used, attempt)
+                break
+            log.info("Summary check failed (try %d) for %s: %s", attempt, s["key"], "; ".join(probs))
+            fix = ("\nA first version had these problems. Write it again WITHOUT them; leave a detail out if the "
+                   "sources do not support it:\n" + "\n".join(f"- {p}" for p in probs[:8]) + "\n")
+        if result:
+            out, model_used, attempt = result
+            s.update(out, ai=model_used, checked=True)
+            s.pop("ai_failed", None)
+            done += 1
+            report.append(f"✅ {title}" + (" (rewritten once)" if attempt == 2 else ""))
+        else:
+            s["ai_failed"] = s.get("ai_failed", 0) + 1
+            why = probs[0] if out and probs else "the AI did not answer"
+            report.append(f"❌ {title} — headline only: {why}")
+    log.info("AI summaries written and checked: %d", done)
     return done

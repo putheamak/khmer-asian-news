@@ -11,6 +11,7 @@ Every scan:
 """
 from __future__ import annotations
 
+import json
 import re
 from datetime import datetime, timedelta, timezone
 
@@ -375,20 +376,56 @@ def publish(data: dict, cfg: dict) -> dict:
     stories = sorted(merged.values(), key=lambda s: s["latest"] or "", reverse=True)[: rc.get("archive_max", 200)]
     from .brief import add_briefs                    # AI summaries (labelled), only if GEMINI_API_KEY is set
     old_by_key = {o["key"]: o for o in old}
-    for s in stories:                                # keep summaries already written
-        o = old_by_key.get(s["key"])
-        if o and o.get("brief_km") and not s.get("brief_km"):
+    for s in stories:                                # keep summaries already written AND checked (since 4 Dec)
+        o = old_by_key.get(s["key"]) or s
+        if o.get("brief_km") and not o.get("checked"):
             for k in ("title_km", "title_en", "brief_km", "brief_en", "ai"):
+                s.pop(k, None)                       # written before the checks: write it again, with checks
+            continue
+        if o is not s and o.get("brief_km") and not s.get("brief_km"):
+            for k in ("title_km", "title_en", "brief_km", "brief_en", "ai", "checked"):
                 if k in o:
                     s[k] = o[k]
-    add_briefs(stories, cfg)
+        if o is not s and o.get("ai_failed") and not s.get("brief_km"):
+            s["ai_failed"] = o["ai_failed"]
+    report: list[str] = []
+    add_briefs(stories, cfg, report)
     stories = merge_languages(stories, cfg)
     for s in stories:                                # outlet descriptions were only for the summary writer
         for r in s["refs"]:
             r.pop("summary", None)
     site = {"updated": data["updated"], "stories": stories}
     write_json(path, site)
-    return site
+    return {**site, "report": report}
+
+
+def flagged(cfg: dict) -> list[dict]:
+    """Stories whose AI summary readers reported as wrong (from the post server); [] if it cannot be reached."""
+    import urllib.request
+    api = (cfg.get("radar") or {}).get("posts_api")
+    if not api:
+        return []
+    try:
+        with urllib.request.urlopen(api.rstrip("/") + "/api/story-flags", timeout=20) as r:
+            return json.loads(r.read()).get("flags") or []
+    except Exception as e:  # noqa: BLE001
+        log.warning("Could not read reader reports: %s", e)
+        return []
+
+
+def check_report(site: dict, cfg: dict) -> str:
+    """The editor's check report: what the AI summaries did this run, and what readers reported."""
+    lines = site.get("report") or []
+    titles = {s["key"]: (s.get("title_en") or s.get("title") or "")[:70] for s in site.get("stories") or []}
+    flags = [f for f in flagged(cfg) if f.get("state") in ("hidden", "removed") or f.get("reports")]
+    out = []
+    if lines:
+        ok = sum(1 for x in lines if x.startswith("✅"))
+        out += [f"🤖 AI summaries this run: {ok} published after the checks, {len(lines) - ok} kept headline-only", *lines]
+    if flags:
+        out += ["", "⚑ Reported by readers (hidden summaries wait for you in Review):"]
+        out += [f"- {titles.get(f['key'], f['key'])}: {f.get('reports', 0)} report(s), {f.get('state') or 'shown'}" for f in flags]
+    return "\n".join(out)
 
 
 def run(cfg: dict, send: bool = True) -> dict:
@@ -401,9 +438,12 @@ def run(cfg: dict, send: bool = True) -> dict:
                                          for it in items])
     data = rank(cfg, items, prev)
     write_json(RADAR, data)
-    publish(data, cfg)
+    site = publish(data, cfg)
     save_md(data, cfg)
     text = message(data, cfg)
+    rep = check_report(site, cfg)
+    if rep:
+        text += "\n\n" + rep
     log.info("\n%s", text)
     if send:
         send_message(text)

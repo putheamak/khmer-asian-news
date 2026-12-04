@@ -59,11 +59,17 @@ async function route(req, env) {
   if (m === "POST" && p === "/api/auth/telegram") return signInTelegram(req, env);
   if (m === "POST" && p === "/api/auth/sms") throw fail("SMS sign-in is not available yet; please sign in with Telegram", 501);
   if (m === "GET" && p === "/api/feed") return feed(url, env);
+  if (m === "GET" && p === "/api/story-flags") return storyFlags(env);
   let mm;
   if (m === "GET" && (mm = p.match(/^\/api\/users\/(\d+)$/))) return profile(req, env, +mm[1]);
   const me = await currentUser(req, env);
   if (m === "GET" && p === "/api/me") return json({ user: me ? publicUser(me, env, true) : null });
   if (m === "POST" && p === "/api/logout") return logout(req, env);
+  if (m === "POST" && (mm = p.match(/^\/api\/stories\/([\w-]{1,40})\/report$/))) return storyReport(req, env, me, mm[1]);
+  if (m === "POST" && (mm = p.match(/^\/api\/stories\/([\w-]{1,40})\/check$/))) {
+    if (!isEditor(me, env)) throw fail("editors only", 403);
+    return storyCheck(req, env, mm[1]);
+  }
   if (!me) throw fail("please sign in", 401);
   if (me.banned) throw fail("this account cannot post", 403);
   if (m === "POST" && p === "/api/posts") return createPost(req, env, me);
@@ -221,6 +227,41 @@ async function report(env, me, id) {
   const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM reports WHERE post_id = ?").bind(id).first();
   if (r.n >= REPORTS_TO_HIDE)
     await env.DB.prepare("UPDATE posts SET status = 'pending', held_why = 'reported by readers' WHERE id = ? AND status = 'public'").bind(id).run();
+  return json({ ok: true });
+}
+
+// ---------- reports of wrong AI summaries on talking points ----------
+const STORY_REPORTS_TO_HIDE = 2;
+async function storyReport(req, env, me, story) {
+  let who = me ? "u" + me.id : null;
+  if (!who) {
+    const ip = req.headers.get("CF-Connecting-IP") || "unknown";
+    const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("kan-story:" + (env.REPORT_SALT || "khmerasian") + ":" + ip));
+    who = "h" + [...new Uint8Array(d)].slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+  const db = env.DB;
+  const day = await db.prepare("SELECT COUNT(*) AS n FROM story_reports WHERE who = ? AND created > ?").bind(who, now() - DAY).first();
+  if (day.n >= 20) throw fail("too many reports today", 429);
+  await db.prepare("INSERT OR IGNORE INTO story_reports (story, who, created) VALUES (?, ?, ?)").bind(story, who, now()).run();
+  const r = await db.prepare("SELECT COUNT(*) AS n FROM story_reports WHERE story = ?").bind(story).first();
+  const f = await db.prepare("SELECT state FROM story_flags WHERE story = ?").bind(story).first();
+  if (r.n >= STORY_REPORTS_TO_HIDE && (!f || f.state === "ok"))
+    await db.prepare("INSERT INTO story_flags (story, state, updated) VALUES (?, 'hidden', ?) ON CONFLICT(story) DO UPDATE SET state = 'hidden', updated = excluded.updated").bind(story, now()).run();
+  return json({ ok: true });
+}
+async function storyFlags(env) {
+  const { results } = await env.DB.prepare(`SELECT r.story AS key, COUNT(*) AS reports, f.state AS state FROM story_reports r
+      LEFT JOIN story_flags f ON f.story = r.story GROUP BY r.story
+      UNION SELECT f.story, 0, f.state FROM story_flags f WHERE f.story NOT IN (SELECT story FROM story_reports)`).all();
+  return json({ flags: results }, 200, { "Cache-Control": "max-age=60" });
+}
+async function storyCheck(req, env, story) {
+  const { action } = await req.json().catch(() => ({}));
+  if (!["ok", "remove"].includes(action)) throw fail("action: ok or remove");
+  const db = env.DB;
+  await db.prepare("INSERT INTO story_flags (story, state, updated) VALUES (?, ?, ?) ON CONFLICT(story) DO UPDATE SET state = excluded.state, updated = excluded.updated")
+    .bind(story, action === "ok" ? "ok" : "removed", now()).run();
+  await db.prepare("DELETE FROM story_reports WHERE story = ?").bind(story).run();  // a new round of reports starts from 0
   return json({ ok: true });
 }
 

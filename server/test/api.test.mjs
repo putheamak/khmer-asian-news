@@ -103,3 +103,21 @@ test("sign-in, review rule, trust, auto-check, reports, ban", async () => {
   const c = await api("/api/feed", { origin: "https://putheamak.github.io" });
   assert.equal(c.headers.get("access-control-allow-origin"), "https://putheamak.github.io");
 });
+
+test("reports of a wrong AI summary hide it until the editor checks it", async () => {
+  const editor = await signIn(1001, "Mak");
+  const a = await signIn(700000 + run, "Sok"), b = await signIn(710000 + run, "Vanna");
+  const key = "t" + run;
+  assert.equal((await api(`/api/stories/${key}/report`, { method: "POST", token: a })).status, 200);
+  assert.equal((await api(`/api/stories/${key}/report`, { method: "POST", token: a })).status, 200);   // twice = once
+  let f = (await api("/api/story-flags")).data.flags.find((x) => x.key === key);
+  assert.equal(f.reports, 1); assert.notEqual(f.state, "hidden");
+  await api(`/api/stories/${key}/report`, { method: "POST", token: b });
+  f = (await api("/api/story-flags")).data.flags.find((x) => x.key === key);
+  assert.equal(f.state, "hidden");
+  assert.equal((await api(`/api/stories/${key}/check`, { method: "POST", token: a, body: { action: "ok" } })).status, 403);
+  assert.equal((await api(`/api/stories/${key}/check`, { method: "POST", token: editor, body: { action: "ok" } })).status, 200);
+  f = (await api("/api/story-flags")).data.flags.find((x) => x.key === key);
+  assert.equal(f.state, "ok");
+  assert.equal((await api(`/api/stories/${key}/report`, { method: "POST" })).status, 200);           // no sign-in needed
+});

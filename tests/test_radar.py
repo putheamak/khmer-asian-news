@@ -298,6 +298,7 @@ def test_ai_summaries_only_from_outlet_text_and_only_new_stories(monkeypatch):
         seen.append(prompt)
         return {"title_km": "ចំណងជើង", "title_en": "Headline", "brief_km": "សង្ខេប។", "brief_en": "Summary."}
     monkeypatch.setattr(B, "_call", fake)
+    monkeypatch.setattr(B, "ai_check", lambda *a: [])
     monkeypatch.setenv("GEMINI_API_KEY", "x")
     stories = [{"key": "a", "refs": [{"source": "Khmer Times", "title": "Rice exports rise 20%", "summary": "Exports to China grew."}]},
                {"key": "b", "brief_km": "already", "refs": [{"source": "X", "title": "Old story"}]},
@@ -308,6 +309,47 @@ def test_ai_summaries_only_from_outlet_text_and_only_new_stories(monkeypatch):
     assert "Rice exports rise 20%" in seen[0] and "Exports to China grew." in seen[0] and "Old story" not in seen[0]
     monkeypatch.delenv("GEMINI_API_KEY")
     assert B.add_briefs([{"key": "d", "refs": []}], {}) == 0                     # no key: nothing happens
+
+
+def test_code_check_numbers_and_names():
+    from khmerasian.brief import code_check
+    refs = [{"source": "Khmer Times", "title": "Rice exports rise 20% to 1,200 tonnes in Kampot", "summary": "Exports to China grew."},
+            {"source": "Fresh News", "title": "ការនាំចេញអង្ករកើនឡើង ២០%"}]
+    good = {"title_km": "អង្ករ ២០%", "title_en": "Rice exports up 20%",
+            "brief_km": "ការនាំចេញកើន ២០%។", "brief_en": "Rice exports from Kampot rose 20% to 1200 tonnes. Most went to China."}
+    assert code_check(good, refs, countries=["Cambodia"]) == []
+    bad = dict(good, brief_en="Rice exports rose 25% to 1200 tonnes, said Minister Sok Chenda in Kampot.")
+    probs = code_check(bad, refs, countries=["Cambodia"])
+    assert any("25" in p for p in probs) and any("Sok" in p for p in probs) and any("Chenda" in p for p in probs)
+    # official names from the list are allowed; Khmer digits count as numbers
+    named = dict(good, brief_en="Samdech Techo Hun Sen welcomed the 20% rise in Kampot.")
+    assert code_check(named, refs, names=[{"km": "សម្តេចតេជោ ហ៊ុន សែន", "en": "Samdech Techo Hun Sen"}]) == []
+    assert code_check(dict(good, brief_km="កើន ៣០%។"), refs) == ["number 30 is not in the sources"]
+
+
+def test_failed_check_rewrites_once_then_headline_only(monkeypatch):
+    import khmerasian.brief as B
+    calls = {"n": 0}
+    def fake(model, key, prompt):
+        calls["n"] += 1
+        return {"title_km": "ក", "title_en": "Rice", "brief_km": "ខ។", "brief_en": "Exports rose 99%."}
+    monkeypatch.setattr(B, "_call", fake)
+    monkeypatch.setattr(B, "ai_check", lambda *a: [])
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    s = {"key": "a", "title": "Rice exports rise 20%", "refs": [{"source": "KT", "title": "Rice exports rise 20%"}]}
+    report = []
+    assert B.add_briefs([s], {}, report) == 0
+    assert calls["n"] == 2 and "brief_en" not in s and s["ai_failed"] == 1      # one rewrite, then headline only
+    assert report[0].startswith("❌") and "99" in report[0]
+    # the checker AI can also stop it, and a story that failed twice is not tried again
+    monkeypatch.setattr(B, "_call", lambda *a: {"title_km": "ក", "title_en": "Rice", "brief_km": "ខ។", "brief_en": "Exports rose 20%."})
+    monkeypatch.setattr(B, "ai_check", lambda *a: ["cause not in sources"])
+    B.add_briefs([s], {}, report)
+    assert s["ai_failed"] == 2 and "brief_en" not in s
+    assert B.add_briefs([s], {}, []) == 0
+    monkeypatch.setattr(B, "ai_check", lambda *a: [])
+    s2 = {"key": "b", "title": "x", "refs": [{"source": "KT", "title": "Rice exports rise 20%"}]}
+    assert B.add_briefs([s2], {}, report) == 1 and s2["checked"] is True and report[-1].startswith("✅")
 
 
 def test_same_event_in_khmer_and_english_becomes_one_story():
