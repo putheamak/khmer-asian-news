@@ -24,7 +24,13 @@ UA = "KhmerAsianNews/1.0 (https://putheamak.github.io/khmer-asian-news/; free ne
 FREE = ("cc by", "cc-by", "cc0", "public domain", "pd")
 NOT_PLACE = re.compile(r"\b(flag|map|logo|coat of arms|seal|emblem|insect|spider|beetle|moth|butterfly|snake|nude|naked|"
                        r"portrait|diagram|chart|document|stamp|coin|banknote|grave|tomb|cemetery|funeral|weapon|gun|tank|"
-                       r"military|army|soldier|protest|police|accident|fire|flood|dead|skull)\b", re.I)
+                       r"military|army|soldier|protest|police|accident|fire|flood|dead|skull|"
+                       r"sadhu|sadu|monk|man|woman|men|women|girl|boy|child|children|people|vendor|worship|ritual|"
+                       r"wedding|bride|ship|boat|train|bus|aircraft|airplane|car)\b", re.I)
+# a pretty place photo next to news of deaths or disasters would be wrong: those stories get no place photo
+SAD = re.compile(r"\b(dead|death|deaths|dies|died|killed|kill|missing|flood|floods|earthquake|landslide|crash|fire|"
+                 r"disaster|victims?|funeral|storm|typhoon|drown\w*|ស្លាប់|គ្រោះថ្នាក់|ទឹកជំនន់|បាត់ខ្លួន)\b", re.I)
+PHOTO_V = 2          # bump when the filters change: earlier picks are made again
 
 
 def pick_embed(media: list[dict]) -> list[dict]:
@@ -87,16 +93,20 @@ def add_photos(stories: list[dict], cfg: dict) -> int:
     fresh = (datetime.now(timezone.utc) - timedelta(days=pc.get("cache_days", 7))).isoformat()
     added = 0
     for s in stories:
-        if s.get("media") or (s.get("photo") and not s["photo"].get("stale")):
+        if s.get("media") or (s.get("photo") and s["photo"].get("v") == PHOTO_V):
+            continue
+        s.pop("photo", None)
+        text = " ".join([s.get("title_en") or "", s.get("title") or ""] + [r.get("title", "") for r in s.get("refs") or []])
+        if SAD.search(text):
             continue
         place = place_for(s, cfg)
         if not place:
             continue
         label, query = place
         c = cache.get(query)
-        if not c or c.get("at", "") < fresh:
+        if not c or c.get("at", "") < fresh or c.get("v") != PHOTO_V:
             try:
-                c = {"at": datetime.now(timezone.utc).isoformat(), "photos": commons_search(query)}
+                c = {"at": datetime.now(timezone.utc).isoformat(), "v": PHOTO_V, "photos": commons_search(query)}
                 cache[query] = c
             except Exception as e:  # noqa: BLE001
                 log.warning("Commons search failed for %s: %s", query, e)
@@ -105,7 +115,7 @@ def add_photos(stories: list[dict], cfg: dict) -> int:
         if not photos:
             continue
         n = int(hashlib.sha1(s["key"].encode()).hexdigest(), 16) % len(photos)   # same story, same photo
-        s["photo"] = {**photos[n], "place": label, "illus": True}
+        s["photo"] = {**photos[n], "place": label, "illus": True, "v": PHOTO_V}
         added += 1
     write_json(CACHE, cache)
     log.info("Place photos added: %d", added)

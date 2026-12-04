@@ -387,10 +387,12 @@ def test_place_photo_only_for_a_place_we_can_name(monkeypatch, tmp_path):
     cfg = {"photos": {"places": {"singapore": {"label": {"en": "Singapore"}, "query": "Singapore Marina Bay"},
                                  "nepal": {"label": {"en": "Nepal"}, "query": "Kathmandu", "words": ["nepal"]}}}}
     st = [{"key": "a", "countries": ["singapore"], "media": [], "refs": []},
-          {"key": "b", "countries": [], "title_en": "Nepal declares missing dead", "media": [], "refs": []},
+          {"key": "b", "countries": [], "title_en": "Nepal opens new airport", "media": [], "refs": []},
+          {"key": "e", "countries": [], "title_en": "Nepal declares missing people dead", "media": [], "refs": []},
           {"key": "c", "countries": [], "title_en": "Investing legend dies at 96", "media": [], "refs": []},
           {"key": "d", "countries": ["singapore"], "media": [{"link": "https://t.me/x/1"}], "refs": []}]
     assert P.add_photos(st, cfg) == 2
     assert st[0]["photo"]["illus"] and st[1]["photo"]["place"] == {"en": "Nepal"}
     assert "photo" not in st[2] and "photo" not in st[3]          # no place, or an original post to embed
+    assert "photo" not in st[4]                                   # news of deaths: no pretty place photo
     assert calls == ["Singapore Marina Bay", "Kathmandu"]

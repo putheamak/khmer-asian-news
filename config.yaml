@@ -133,7 +133,7 @@ photos:
     china:       {label: {km: "ចិន", en: "China"}, query: "Shanghai skyline", words: [china, chinese, beijing, shanghai]}
     japan:       {label: {km: "ជប៉ុន", en: "Japan"}, query: "Tokyo skyline", words: [japan, japanese, tokyo]}
     korea:       {label: {km: "កូរ៉េខាងត្បូង", en: "South Korea"}, query: "Seoul skyline", words: [south korea, korean, seoul]}
-    india:       {label: {km: "ឥណ្ឌា", en: "India"}, query: "New Delhi", words: [india, indian, new delhi, mumbai, west bengal]}
+    india:       {label: {km: "ឥណ្ឌា", en: "India"}, query: "India Gate New Delhi", words: [india, indian, new delhi, mumbai, west bengal]}
     taiwan:      {label: {km: "តៃវ៉ាន់", en: "Taiwan"}, query: "Taipei skyline", words: [taiwan, taipei]}
     hong_kong:   {label: {km: "ហុងកុង", en: "Hong Kong"}, query: "Hong Kong skyline", words: [hong kong]}
     australia:   {label: {km: "អូស្ត្រាលី", en: "Australia"}, query: "Sydney skyline", words: [australia, australian, sydney, canberra]}
