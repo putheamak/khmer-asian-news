@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T16:06:20+00:00",
+  "updated": "2026-12-04T16:22:19+00:00",
   "stories": [
     {
       "key": "c25fd97b9b",
@@ -56,7 +56,9 @@
       "brief_en": "A delegation of ASEAN envoys has visited West Bengal. The visit aimed to explore new avenues and opportunities for trade, investment, and tourism cooperation. Outlets reported that the delegation sought to boost economic and tourism ties with West Bengal. Regarding what this means for people in Cambodia or Southeast Asia, no direct link has been reported yet.",
       "ai": "gemini-3.6-flash",
       "checked": true,
-      "photo_words": "none"
+      "check_v": 2,
+      "photo_words": "none",
+      "published": "2026-12-03T15:19:19+00:00"
     },
     {
       "key": "f824ba0d8f",
@@ -90,13 +92,6 @@
       "media": [],
       "region": "cambodia",
       "global": false,
-      "title_km": "ARDB ចូលរួមក្នុងសន្និសីទ SAERD 2026 នៅខេត្តសៀមរាប ដើម្បីជំរុញការស្រាវជ្រាវសេដ្ឋកិច្ច",
-      "title_en": "ARDB Joins 4th SAERD Conference in Siem Reap to Promote Economic Research",
-      "brief_km": "នាថ្ងៃទី៤ ខែវិច្ឆិកា ឆ្នាំ២០២៦ ប្រភពព័ត៌មានបានឱ្យដឹងថា ឯកឧត្ដមបណ្ឌិត កៅ ថាច និង ARDB បានចូលរួមជំរុញការស្រាវជ្រាវ ដើម្បីគាំទ្រការធ្វើបរិវត្តកម្មសេដ្ឋកិច្ចប្រកបដោយផលិតភាព បរិយាប័ន្ន ភាពធន់ និងចីរភាព។ ការលើកឡើងនេះធ្វើឡើងពាក់ព័ន្ធនឹងសន្និសីទស្តីពីការស្រាវជ្រាវ និងអភិវឌ្ឍន៍សេដ្ឋកិច្ចអាស៊ីអាគ្នេយ៍លើកទី៤ (SAERD 2026) ដែលប្រព្រឹត្តទៅចាប់ពីថ្ងៃទី២ ដល់ថ្ងៃទី៤ ខែធ្នូ ឆ្នាំ២០២៦ នៅខេត្តសៀមរាប។ សន្និសីទនេះគឺជាវេទិកាប្រមូលផ្តុំអ្នកស្រាវជ្រាវ អ្នកជំនាញ អ្នករៀបចំគោលនយោបាយ និងអ្នកអនុវត្តជាតិ និងអន្តរជាតិ ដើម្បីផ្លាស់ប្តូរចំណេះដឹង។ សម្រាប់ប្រជាជននៅកម្ពុជា និងក្នុងតំបន់អាស៊ីអាគ្នេយ៍ ព្រឹត្តិការណ៍នេះផ្តល់នូវវេទិកាផ្លាស់ប្តូរចំណេះដឹងរវាងអ្នកជំនាញជាតិ និងអន្តរជាតិ ដើម្បីគាំទ្រដល់ការអភិវឌ្ឍសេដ្ឋកិច្ច។",
-      "brief_en": "On 4 November 2026, reports indicated that Excellency Dr. Kao Thach and ARDB participated in promoting research to support economic transformation with productivity, inclusiveness, resilience, and sustainability. This comes in connection with the 4th Southeast Asia Economic Research and Development Conference (SAERD 2026), taking place from 2 to 4 December 2026 in Siem Reap. The conference serves as a platform gathering national and international researchers, experts, policymakers, and practitioners to exchange knowledge. For people in Cambodia and Southeast Asia, this event provides a platform for national and international experts to exchange knowledge supporting regional economic development.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "photo_words": "economic research conference",
       "photo": {
         "src": "https://images.unsplash.com/photo-1558008258-3256797b43f3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8M3x8ZWNvbm9taWMlMjByZXNlYXJjaCUyMGNvbmZlcmVuY2V8ZW58MXwwfHx8MTc5NjQwMDQ2NHww&ixlib=rb-4.1.0&q=80&w=1080",
         "page": "https://unsplash.com/photos/audience-in-a-conference-EVgsAbL51Rk?utm_source=khmer_asian_news&utm_medium=referral",
@@ -109,7 +104,16 @@
         "kind": "topic",
         "words": "economic research conference",
         "v": 5
-      }
+      },
+      "photo_words": "economic research conference",
+      "title_km": "ARDB ចូលរួមជំរុញការស្រាវជ្រាវដើម្បីគាំទ្រការធ្វើបរិវត្តកម្មសេដ្ឋកិច្ចក្នុងសន្និសីទ SAERD 2026 នៅខេត្តសៀមរាប",
+      "title_en": "ARDB Promotes Research to Support Economic Transformation at SAERD 2026 Conference in Siem Reap",
+      "brief_km": "នាថ្ងៃទី៤ ខែវិច្ឆិកា ឆ្នាំ២០២៦ ព័ត៌មានបានឲ្យដឹងថា សន្និសីទស្តីពីការស្រាវជ្រាវ និងអភិវឌ្ឍន៍សេដ្ឋកិច្ចអាស៊ីអាគ្នេយ៍លើកទី៤ (SAERD 2026) នឹងប្រព្រឹត្តទៅចាប់ពីថ្ងៃទី២ ដល់ថ្ងៃទី៤ ខែធ្នូ ឆ្នាំ២០២៦ នៅខេត្តសៀមរាប។ ឯកឧត្ដមបណ្ឌិត កៅ ថាច បានគូសបញ្ជាក់ថា ARDB ចូលរួមជំរុញការស្រាវជ្រាវ ដើម្បីគាំទ្រការធ្វើបរិវត្តកម្មសេដ្ឋកិច្ចប្រកបដោយផលិតភាព បរិយាប័ន្ន ភាពធន់ និងចីរភាព។ វេទិកានេះប្រមូលផ្តុំអ្នកស្រាវជ្រាវ អ្នកជំនាញ អ្នករៀបចំគោលនយោបាយ ព្រមទាំងអ្នកអនុវត្តជាតិ និងអន្តរជាតិ ដើម្បីផ្លាស់ប្តូរចំណេះដឹង។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ចំពោះប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
+      "brief_en": "On November 4, 2026, reports highlighted the 4th Southeast Asian Economic Research and Development Conference (SAERD 2026), taking place from December 2 to December 4, 2026, in Siem Reap. Excellency Dr. Kao Thach stated that ARDB joins in promoting research to support economic transformation with productivity, inclusiveness, resilience, and sustainability. The forum brings together national and international researchers, experts, policymakers, and practitioners to exchange knowledge. There is no direct link to the daily lives of people in Cambodia or Southeast Asia reported yet.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-04T12:47:52+00:00"
     },
     {
       "key": "245c76695c",
@@ -170,7 +174,97 @@
       "brief_en": "Andaman is hosting the first ASEAN-India Maritime Tourism Conference. The conference involving ASEAN and India has officially opened. There is no direct link reported yet regarding how this impacts people in Cambodia or Southeast Asia.",
       "ai": "gemini-3.6-flash",
       "checked": true,
-      "photo_words": "none"
+      "check_v": 2,
+      "photo_words": "none",
+      "published": "2026-12-03T08:28:47+00:00"
+    },
+    {
+      "key": "dc950e6302",
+      "lang": "en",
+      "title": "Singapore unlikely to import Indonesian electricity at 27 US cents/kWh: METI",
+      "outlets": 8,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "singapore",
+        "indonesia"
+      ],
+      "official": false,
+      "latest": "2026-12-04T12:22:18+00:00",
+      "first": "2026-12-03T10:50:45+00:00",
+      "refs": [
+        {
+          "source": "Straits Times – Asia",
+          "title": "Singapore unlikely to import Indonesian electricity at 27 US cents/kWh: METI",
+          "link": "https://www.straitstimes.com/asia/se-asia/singapore-unlikely-to-import-electricity-from-indonesia-at-proposed-price-of-27-us-centskwh-meti",
+          "snip": "The two countries are working towards cross-border trade of 3.4GW of low-carbon electricity by 2035."
+        },
+        {
+          "source": "CNA Asia",
+          "title": "Singapore unlikely to import electricity from Indonesia at proposed 27 US cents per kWh: METI",
+          "link": "https://www.channelnewsasia.com/singapore/meti-indonesia-electricity-energy-import-bahlil-27-cents-kwh-6604956",
+          "snip": "The ministry says the proposed price excludes the cost of transmitting electricity to consumers in Singapore, making it significantly more expensive than comparable local electricity prices."
+        },
+        {
+          "source": "The Business Times",
+          "title": "Indonesia’s Bahlil proposes price of US$0.27 per kWh for electricity exports to Singapore",
+          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPdE9FZTdBRWtULW9LbUh5dFRTc094ZlQxRFBSRmVTMjNlT0hrQl9meVlEWXpLaHl6cW5aRWdrUVp0VWJCbzNOYXBnRDRUODFObzVta2F3LVI5Q0dGSDZjZUdtX3dvNC1vajlEZFhzRFRNUTgtWmFqY2JyVXA2ZFQxRlI2NzZOY1RzRkotVW5pU1kySldMdHNMTEtNUUNGRkVOU09ESnZDZ3UwOVBER042RThHSmU0YVhTa3I4RWlmalA2UQ?oc=5"
+        },
+        {
+          "source": "The Jakarta Post",
+          "title": "Indonesia proposes ‘high’ 27-cent price tag on solar exports to Singapore - Regulations",
+          "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxPd0xnbzZfdjNfUG1vaFpjSzJ2QXVFVEI2Ym1FTzcwcGZLVnF2Zi1YMDFsaXduLWROYUdfWEEtbS05TFJ5cW5ad2plVHZld25tbkU0bTY2dlV1QVphblQ1dkI4b2pkaEhqWm9LVG9ZMEFKOV94UVNKS2hiZ2NteUlqSFB2VGM4dFVqQ0hacDFueFUyOEVrbWxxSjZnWmwweDUzTVVtTDhYX1dROXRteWJWVnYwM3VJRVVzcW9UNHRQZzlpeVc0YnpBUUhZc2QzeF84M3U2dlFtN1J1TWU0OHZsWG94ZTdFYkd2d1Q2b2hUVTBESHJETkRSYnVscHQ?oc=5"
+        },
+        {
+          "source": "Mothership",
+          "title": "Indonesia energy minister proposes S$0.35/kWh for green electricity exports to S'pore, says 'don't dictate to my country'",
+          "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5zRkNRQklIbnBYMkhIaGxDQWJ5YUlHYTFQMTh2T0Ffek8xT2xGUDIycHdBd2FaTkZ4V2tpOUMwRTFfd1ZhdWh1aFRXbVRQeVEtY0R4dUVFVnNEYTl5Y1ZQVWZ6WmJ0aHdqRmNoaXpmV1g?oc=5"
+        },
+        {
+          "source": "联合早报",
+          "title": "Indonesia proposes green electricity exports to Singapore at 27 US cents per kWh",
+          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQcXZDVTc3OTVzdnBKaDZjUTlRalBENWZaNlcwYXZEYzVvbkNCOGtGZkoxcXNwVEN5MXlJVFkxQThZbHJZcW1KLUhtZDlkcTJPc0tYdzhBYTdQSEk2UWxIbnJmNjJUSlNmamMxODBDZk0xeFJtZU1Hb005d09zNTdxWEZmYXFaanpDV2d4SFF3RnlwRXBzZ1BHT2laZjMwS2RnSTZIY1hqalcwMFd2?oc=5"
+        },
+        {
+          "source": "BusinessToday Malaysia",
+          "title": "Indonesia Proposes Higher Green Electricity Tariff Of US$0.27 kWh From Singapore",
+          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPMURKTmtST3JaaE5nOWJvaFVYaFBMWEpabEJpTnJ5Q1Z1bnlkZnZvcjU4MzV3Y3IxUXdEcHJ1cEtQWm1JMERZdlhXeEhrejNBMjQ4Tm1neUhmazVNVHVMSk5mcFRZdmFIeFRtOXI4eHZMcVV6Z3E0SVF6Zzl6TlpXS3doSU9XVDVMTGNjV3IteXQ1eHdLQmpyejhGN2ItdVE1RFBkX0YxWDI4LWEydlYwSjVEVUVFakFseFVITnk5eFhDQQ?oc=5"
+        },
+        {
+          "source": "ANTARA News",
+          "title": "Indonesia proposes 27-cent per kWh tariff for Singapore power exports",
+          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNRXhuLXVSU3dEZHBtVnVrdDlwVDgzRGJScGdYR2F5THJiS2pNdmNOVFNpZ2pfSTlic0ZRSjFfZk55Q1EzR1JKQzA1VnZWZXhLM0x1R3ZYQUhmTEhQaVVPODF1MnQ0UWZMRUlzM2JVb0lpMnR1SlBuZGx6djVZUl9HNVlDMTFmMFRUaUwxUWxBTkhBWVdfVHVUcFlBUUlwWmpWR2VsY0dEU3pMRnRfQ0g0btIBsAFBVV95cUxNRXhuLXVSU3dEZHBtVnVrdDlwVDgzRGJScGdYR2F5THJiS2pNdmNOVFNpZ2pfSTlic0ZRSjFfZk55Q1EzR1JKQzA1VnZWZXhLM0x1R3ZYQUhmTEhQaVVPODF1MnQ0UWZMRUlzM2JVb0lpMnR1SlBuZGx6djVZUl9HNVlDMTFmMFRUaUwxUWxBTkhBWVdfVHVUcFlBUUlwWmpWR2VsY0dEU3pMRnRfQ0g0bg?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "merged": [
+        "00ed4818fc"
+      ],
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1768839727824-28d6f0dcd1d1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8c29sYXIlMjBwb3dlciUyMGdyaWR8ZW58MXwwfHx8MTc5NjM2NjE4M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/solar-panels-in-a-field-under-a-cloudy-sky-PRJDZIHKNzU?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Sasun Bughdaryan",
+        "author_page": "https://unsplash.com/@sasun1990?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "Solar panels in a field under a cloudy sky",
+        "kind": "topic",
+        "words": "solar power grid",
+        "v": 5
+      },
+      "photo_words": "solar power grid",
+      "title_km": "ឥណ្ឌូណេស៊ីស្នើតម្លៃ ០.២៧ ដុល្លារអាមេរិក ក្នុងមួយគីឡូវ៉ាត់ម៉ោង សម្រាប់ការនាំចេញអគ្គិសនីបៃតងទៅសិង្ហបុរី",
+      "title_en": "Indonesia Proposes Price of US$0.27 per kWh for Green Electricity Exports to Singapore",
+      "brief_km": "រដ្ឋមន្ត្រីថាមពលឥណ្ឌូណេស៊ី Bahlil បានស្នើឡើងនូវតម្លៃ ០.២៧ ដុល្លារអាមេរិក ក្នុងមួយគីឡូវ៉ាត់ម៉ោង សម្រាប់ការនាំចេញអគ្គិសនីបៃតងទៅកាន់ប្រទេសសិង្ហបុរី។ ប្រភពព័ត៌មានបានរាយការណ៍ថា តម្លៃដែលបានស្នើឡើងសម្រាប់ការនាំចេញថាមពលពន្លឺព្រះអាទិត្យនេះ គឺ ២៧ សេនអាមេរិក ឬ ០.៣៥ ដុល្លារសិង្ហបុរី ក្នុងមួយគីឡូវ៉ាត់ម៉ោង ដែលត្រូវបានពិពណ៌នាថាជាតម្លៃខ្ពស់។ រដ្ឋមន្ត្រីរូបនេះបានថ្លែងថា «កុំបញ្ជាមកលើប្រទេសរបស់ខ្ញុំ» ពាក់ព័ន្ធនឹងសំណើនេះ។ បច្ចុប្បន្ន មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់សម្រាប់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
+      "brief_en": "Indonesia's Energy Minister Bahlil has proposed a price of US$0.27 per kWh for green electricity exports to Singapore. Reports describe the proposed tariff on solar power exports as a higher price tag of 27 US cents or S$0.35 per kWh. The minister stated \"don't dictate to my country\" regarding the energy export proposal. Currently, there is no direct link reported yet regarding what this means for people in Cambodia or Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-03T10:50:45+00:00"
     },
     {
       "key": "bced0ea8b3",
@@ -211,62 +305,15 @@
       "media": [],
       "region": "cambodia",
       "global": false,
-      "title_km": "វិបត្តិសេដ្ឋកិច្ចរបស់កម្ពុជាជះឥទ្ធិពលដល់ពាណិជ្ជកម្មក្នុងតំបន់",
-      "title_en": "Cambodia's Economic Turmoil Impacts Regional Commerce",
-      "brief_km": "ការរាយការណ៍ពីសារព័ត៌មានបានបង្ហាញថា វិបត្តិសេដ្ឋកិច្ចនៅកម្ពុជាកំពុងជះឥទ្ធិពលដល់ពាណិជ្ជកម្មក្នុងតំបន់។ ស្ថានភាពនេះរួមមានការបិទទ្វាររោងចក្រ និងការចាកចេញរបស់ហាង 7-Eleven។ ប្រភពព័ត៌មានបានរាយការណ៍ពីរបៀបដែលការលំបាកផ្នែកសេដ្ឋកិច្ចទាំងនេះប៉ះពាល់ដល់ពាណិជ្ជកម្មទូទាំងតំបន់។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់នៅឡើយទេ ថាជារឿងនេះមានន័យយ៉ាងណាចំពោះប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍។",
-      "brief_en": "Reports from news outlets highlight that economic turmoil in Cambodia is impacting regional commerce. The situation includes developments such as factory closures and 7-Eleven exits. Media outlets report that these economic challenges affect trade across the region. There is no direct link reported yet regarding what this means for people in Cambodia or Southeast Asia.",
+      "title_km": "ផលលំបាកសេដ្ឋកិច្ចរបស់កម្ពុជាប៉ះពាល់ដល់ពាណិជ្ជកម្មក្នុងតំបន់ តាមរយៈការចាកចេញរបស់ 7-Eleven និងការបិទរោងចក្រ",
+      "title_en": "Cambodia's Economic Turmoil Affects Regional Commerce Through 7-Eleven Exits and Factory Closures",
+      "brief_km": "សារព័ត៌មាននានាបានរាយការណ៍ថា ផលលំបាកសេដ្ឋកិច្ចនៅកម្ពុជាកំពុងជះឥទ្ធិពលដល់ពាណិជ្ជកម្មក្នុងតំបន់។ ព្រឹត្តិការណ៍ទាំងនេះរួមមានចាប់ពីការចាកចេញរបស់ហាង 7-Eleven រហូតដល់ការបិទទ្វាររោងចក្រ។ ស្ថាប័នព័ត៌មានទាំងនោះបានរៀបរាប់អំពីរបៀបដែលផលលំបាកសេដ្ឋកិច្ចរបស់កម្ពុជាប៉ះពាល់ដល់ពាណិជ្ជកម្មក្នុងតំបន់។ មិនទាន់មានការរាយការណ៍អំពីការភ្ជាប់ទំនាក់ទំនងផ្ទាល់ចំពោះប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅក្នុងប្រភពទាំងនេះនៅឡើយទេ។",
+      "brief_en": "News outlets reported that Cambodia's economic turmoil is affecting regional commerce. The situation includes events ranging from 7-Eleven exits to factory closures. The outlets highlighted how Cambodia's economic turmoil impacts commercial activities in the region. There is no direct link to specific impacts on people in Cambodia or Southeast Asia reported yet in the provided text.",
       "ai": "gemini-3.6-flash",
       "checked": true,
-      "photo_words": "none"
-    },
-    {
-      "key": "44f3c3c3da",
-      "lang": "km",
-      "title": "គយ ប្រកាសផ្អាកជាបណ្ដោះអាសន្ន ការអនុញ្ញាតឱ្យក្រុមហ៊ុនថ្មី ទទួលសិទ្ធិនាំចូលមុខទំនិញសាច់បង្កក។",
-      "outlets": 3,
-      "topics": [
-        "economy",
-        "invest"
-      ],
-      "countries": [],
-      "official": false,
-      "latest": "2026-12-04T12:07:03+00:00",
-      "first": "2026-12-04T12:07:03+00:00",
-      "refs": [
-        {
-          "source": "CNC",
-          "title": "គយ ប្រកាសផ្អាកជាបណ្ដោះអាសន្ន ការអនុញ្ញាតឱ្យក្រុមហ៊ុនថ្មី ទទួលសិទ្ធិនាំចូលមុខទំនិញសាច់បង្កក។",
-          "link": "https://t.me/cnc_hotnews/130336",
-          "snip": "ការផ្អាកនេះដោយហេតុថាចំនួនក្រុមហ៊ុនដែលបានស្នើសុំ និងទទួលបានគុណវុឌ្ឍនាំចូលសាច់បង្កកមានការកើនឡើងជាបន្តបន្ទាប់ ក្រុមការងារវាយតម្លៃ ក្រុមហ៊ុនមានគុណវុឌ្ឍនាំចូលសាច់បង្កកបាននិងកំពុងចាប់ផ្តើមដំណើរការពិនិត្យ…"
-        },
-        {
-          "source": "Fresh News",
-          "title": "រដ្ឋប្រកាសផ្អាកជាបណ្ដោះអាសន្ន ការអនុញ្ញាតឱ្យក្រុមហ៊ុនថ្មី ទទួលសិទ្ធិនាំចូលមុខទំនិញសាច់បង្កក",
-          "link": "https://t.me/freshnewsasia/311147",
-          "snip": "Join Channel & Reel CoolApp"
-        },
-        {
-          "source": "Vayo FM",
-          "title": "គយនិងក្រសួងកសិកម្មប្រកាសផ្អាកទទួលពាក្យនិងការផ្តល់គុណវុឌ្ឍនាំចូលមុខទំនិញសាច់បង្កកជាបណ្តោះអាសន្នចាប់ពីថ្ងៃទី៣ ខែធ្នូ ឆ្នាំ២០២៦នេះតទៅ",
-          "link": "https://t.me/vayofm/66984"
-        }
-      ],
-      "media": [
-        {
-          "type": "photo",
-          "link": "https://t.me/cnc_hotnews/130336",
-          "source": "CNC",
-          "published": "2026-12-04T12:07:03+00:00"
-        }
-      ],
-      "region": "cambodia",
-      "global": true,
-      "title_km": "ការផ្អាកជាបណ្តោះអាសន្នលើការផ្តល់សិទ្ធិនាំចូលសាច់បង្កកដល់ក្រុមហ៊ុនថ្មី",
-      "title_en": "Temporary Suspension on Granting Frozen Meat Import Rights to New Companies",
-      "brief_km": "អាជ្ញាធរបានប្រកាសផ្អាកជាបណ្តោះអាសន្ននូវការទទួលពាក្យ និងការផ្តល់សិទ្ធិ ឬគុណវុឌ្ឍនាំចូលមុខទំនិញសាច់បង្កកដល់ក្រុមហ៊ុនថ្មី។ CNC បានឱ្យដឹងថា ការផ្អាកនេះធ្វើឡើងដោយសារចំនួនក្រុមហ៊ុនស្នើសុំកើនឡើង ហើយក្រុមការងារកំពុងពិនិត្យ និងវាយតម្លៃឡើងវិញនូវអនុលោមភាព តម្រូវការប្រើប្រាស់ និងតុល្យភាពរវាងការនាំចូលនិងការផ្គត់ផ្គង់។ ប្រភពព័ត៌មានមានការខុសប្លែកគ្នា ដោយ Vayo FM លើកឡើងថាការផ្អាកនេះចាប់ផ្តើមពីថ្ងៃទី៣ ខែធ្នូ ឆ្នាំ២០២៦ តទៅ ខណៈប្រភពផ្សេងទៀតមិនបានបញ្ជាក់កាលបរិច្ឆេទឡើយ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ចំពោះប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
-      "brief_en": "Authorities have announced a temporary suspension on accepting applications and granting rights or qualifications to new companies for importing frozen meat items. CNC reported that the suspension is due to a continuous increase in applicant companies, prompt evaluation teams to review compliance, usage demand, and the balance between imports and supply. Outlets differ on details, with Vayo FM stating the suspension starts from December 3, 2026 onwards, while other sources did not mention a date. There is no direct link reported yet regarding the impact on people in Cambodia or Southeast Asia.",
-      "ai": "gemini-3.6-flash",
-      "checked": true
+      "check_v": 2,
+      "photo_words": "none",
+      "published": "2026-12-04T12:11:22+00:00"
     },
     {
       "key": "5c1801639c",
@@ -352,7 +399,9 @@
       "brief_km": "យូណេស្កូ បានផ្តល់អនុសាសន៍ ឬបានចុះបញ្ជី «អាពាហ៍ពិពាហ៍ខ្មែរ» ប្រពៃណី ទៅក្នុងបញ្ជីតំណាងនៃបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ។ សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត បានថ្លែងសារពិសេសក្នុងឱកាសនេះ។ ប្រភពព័ត៌មានទាំងពីរមានការរាយការណ៍ខុសគ្នាបន្តិចបន្តួច ដោយប្រភពមួយចែងថាជាការចុះបញ្ជីបានជោគជ័យ ហើយប្រភពមួយទៀតចែងថាជាការផ្តល់អនុសាសន៍ឱ្យចុះបញ្ជី។ មិនទាន់មានការរាយការណ៍អំពីផលប៉ះពាល់ផ្ទាល់សម្រាប់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅក្នុងអត្ថបទនៅឡើយទេ។",
       "brief_en": "UNESCO has recommended or successfully inscribed the traditional \"Khmer Wedding\" on the Representative List of the Intangible Cultural Heritage of Humanity. Samdech Moha Borvor Thipadei Hun Manet delivered a special message on this occasion. The news outlets differ slightly, with one reporting a successful inscription and the other stating UNESCO recommended the listing. No direct link to further impacts for people in Cambodia or Southeast Asia has been reported yet in the text.",
       "ai": "gemini-3.6-flash",
-      "checked": true
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-03T07:34:32+00:00"
     },
     {
       "key": "6edb4801a3",
@@ -421,7 +470,9 @@
       "merged": [
         "282c6b3bef"
       ],
-      "updated": "2026-12-04T11:00:31+00:00"
+      "updated": "2026-12-04T11:00:31+00:00",
+      "check_v": 2,
+      "published": "2026-12-04T04:12:33+00:00"
     },
     {
       "key": "6093c575a8",
@@ -462,12 +513,14 @@
         }
       ],
       "global": false,
-      "title_km": "វិទ្យាស្ថានពហុបច្ចេកទេសព្រះកុសុមៈ សម្រេចការធ្វើតេស្ត RPL ជំហានទី២ ជូនអតីតពលករជាង ៧០០នាក់ ដោយជោគជ័យមុនកំណត់",
+      "title_km": "វិទ្យាស្ថានពហុបច្ចេកទេសព្រះកុសុមៈ សម្រេចការធ្វើតេស្ត RPL ជំហានទី២ ជូនអតីតពលករជាង ៧០០នាក់ ដោយជោគជ័យមុនកាលកំណត់",
       "title_en": "Preah Kossomak Polytechnic Institute Completes Step 2 RPL Testing for Over 700 Former Workers Ahead of Schedule",
-      "brief_km": "វិទ្យាស្ថានពហុបច្ចេកទេសព្រះកុសុមៈ (PPI) នៃក្រសួងការងារ និងបណ្តុះបណ្តាលវិជ្ជាជីវៈ បានសម្រេចការធ្វើតេស្តទទួលស្គាល់ជំនាញពីមុន (RPL) ជំហានទី២ ជូនអតីតពលករជាង ៧០០នាក់ ដោយជោគជ័យមុនកាលកំណត់។ ការធ្វើតេស្តនេះបានដំណើរការអស់រយៈពេលមួយខែ គិតចាប់ពីថ្ងៃទី៣០ ខែតុលា ដល់ថ្ងៃទី៣០ ខែវិច្ឆិកា ឆ្នាំ២០២៦។ អតីតពលករខ្មែរដែលបានវិលត្រឡប់មកពីប្រទេសថៃបានចូលរួមក្នុងការធ្វើតេស្តជំនាញនេះ។ សម្រាប់ប្រជាពលរដ្ឋនៅកម្ពុជា នេះមានន័យថាអតីតពលករវិលត្រឡប់មកវិញទទួលបានការធ្វើតេស្តនិងទទួលស្គាល់ជំនាញរបស់ពួកគេជាផ្លូវការ។",
-      "brief_en": "Preah Kossomak Polytechnic Institute (PPI) under the Ministry of Labour and Vocational Training successfully completed the second step of Recognition of Prior Learning (RPL) testing for over 700 former workers ahead of schedule. The testing process took place over a one-month period from October 30 to November 30, 2026. Participants in the RPL testing included former Cambodian migrant workers who returned from Thailand. For people in Cambodia, this means returned migrant workers are able to have their prior skills formally tested and recognized.",
+      "brief_km": "វិទ្យាស្ថានពហុបច្ចេកទេសព្រះកុសុមៈ នៃ ក្រសួងការងារ និងបណ្តុះបណ្តាលវិជ្ជាជីវៈ បានសម្រេចការធ្វើតេស្តទទួលស្គាល់ជំនាញពីមុន (RPL) ជំហានទី២ ជូនអតីតពលករជាង ៧០០នាក់ ដោយជោគជ័យមុនកាលកំណត់។ ដំណើរការធ្វើតេស្តនេះត្រូវបានអនុវត្តក្នុងរយៈពេលត្រឹមតែមួយខែ។ ការផ្តល់ជូននេះត្រូវបានធ្វើឡើងដោយ រាជរដ្ឋាភិបាលកម្ពុជា តាមរយៈ ក្រសួងការងារ និងបណ្តុះបណ្តាលវិជ្ជាជីវៈ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់សម្រាប់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
+      "brief_en": "Preah Kossomak Polytechnic Institute under the Ministry of Labour and Vocational Training has successfully completed step two of Recognition of Prior Learning (RPL) testing for over 700 former workers ahead of schedule. The testing process was carried out within a period of one month. This initiative was provided by the Royal Government of Cambodia through the Ministry of Labour and Vocational Training. No direct link to broader impacts for people in Cambodia or Southeast Asia has been reported yet.",
       "ai": "gemini-3.6-flash",
-      "checked": true
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-04T10:45:00+00:00"
     },
     {
       "key": "7e9656b98f",
@@ -505,7 +558,9 @@
       "brief_en": "Cambodia is preparing dossiers for Sankranta, also referred to as Songkran, and Khmer cuisine for recognition by UNESCO. Media outlets reported that preparations are currently underway for these submissions. There is no direct link or impact on people in Cambodia or Southeast Asia reported yet.",
       "ai": "gemini-3.6-flash",
       "checked": true,
-      "photo_words": "none"
+      "check_v": 2,
+      "photo_words": "none",
+      "published": "2026-12-04T10:16:41+00:00"
     },
     {
       "key": "80c624f9c8",
@@ -541,12 +596,14 @@
       "media": [],
       "region": "asia",
       "global": true,
-      "title_km": "ប្រទេសនេប៉ាល់ធ្វើការផ្ទៀងផ្ទាត់ DNA លើកដំបូងលើជនរងគ្រោះដោយទឹកជំនន់ខែសីហា",
+      "title_km": "នេប៉ាល់ធ្វើការផ្គូផ្គង DNA លើកដំបូងលើជនរងគ្រោះដោយទឹកជំនន់កាលពីខែសីហា",
       "title_en": "Nepal Makes First DNA Matches of August Flood Victims",
-      "brief_km": "ប្រទេសនេប៉ាល់បានធ្វើការផ្ទៀងផ្ទាត់ DNA ជាលើកដំបូងលើជនរងគ្រោះដោយសារទឹកជំនន់ក្នុងខែសីហា។ ជនបរទេសរាប់រយនាក់ស្ថិតនៅក្នុងចំណោមអ្នកស្លាប់ និងបាត់ខ្លួន។ ទោះជាយ៉ាងណា មនុស្សទាំង 13 នាក់ដែលត្រូវបានអត្តសញ្ញាណកម្មតាមរយៈការធ្វើតេស្ត DNA រហូតមកដល់ពេលនេះ គឺជាជនជាតិនេប៉ាល់ទាំងអស់។ មិនទាន់មានសេចក្តីរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ជាមួយកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
-      "brief_en": "Nepal has made its first DNA matches of August flood victims. Hundreds of foreigners are among the dead and missing. However, all 13 people identified through DNA testing so far are Nepalis. There is no direct link to Cambodia or Southeast Asia reported yet.",
+      "brief_km": "ប្រទេសនេប៉ាល់បានធ្វើការផ្គូផ្គង DNA ជាលើកដំបូងលើជនរងគ្រោះដោយសារទឹកជំនន់កាលពីខែសីហា។ ជនបរទេសរាប់រយនាក់ស្ថិតនៅក្នុងចំណោមអ្នកស្លាប់ និងបាត់ខ្លួន។ ប៉ុន្តែមនុស្សទាំង 13 នាក់ដែលត្រូវបានកំណត់អត្តសញ្ញាណតាមរយៈការធ្វើតេស្ត DNA រហូតមកដល់ពេលនេះ គឺជាជនជាតិនេប៉ាល់ទាំងអស់។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ជាមួយប្រទេសកម្ពុជា ឬតំបន់នៅឡើយទេ។",
+      "brief_en": "Nepal has made its first DNA matches of victims from the August flood. Hundreds of foreigners are among the dead and missing. However, all 13 people identified through DNA testing so far are Nepalis. There is no direct link to Cambodia or the region reported yet.",
       "ai": "gemini-3.6-flash",
-      "checked": true
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-04T06:52:38+00:00"
     },
     {
       "key": "dfe1b82f95",
@@ -588,16 +645,18 @@
         }
       ],
       "global": false,
-      "title_km": "សម្តេចតេជោ ហ៊ុន សែន អញ្ជើញដឹកនាំកិច្ចប្រជុំព្រឹទ្ធសភា ដើម្បីពិនិត្យ និងសម្រេចលើរបៀបវារៈ",
-      "title_en": "Samdech Techo Hun Sen Leads Senate Meeting to Review Agendas",
-      "brief_km": "សម្តេចតេជោ ហ៊ុន សែន បានអញ្ជើញដឹកនាំកិច្ចប្រជុំគណៈអចិន្ត្រៃយ៍ព្រឹទ្ធសភាលើកទី២០ និងបើកសម័យប្រជុំលើកទី៦ ព្រឹទ្ធសភានីតិកាលទី៥ នៅវិមានព្រឹទ្ធសភា រាជធានីភ្នំពេញ។ កិច្ចប្រជុំនេះធ្វើឡើងដើម្បីពិនិត្យ និងសម្រេចលើរបៀបវារៈ រួមទាំងសំណើដាក់សេចក្តីព្រាងច្បាប់ស្តីពីការទូទាត់ថវិកាទូទៅរបស់រដ្ឋសម្រាប់ការគ្រប់គ្រងឆ្នាំ២០២៥។ ព័ត៌មាន BTV បានបញ្ជាក់ថា ជំនួបនេះមានរបៀបវារៈចំនួន៥។ សម្រាប់ប្រជាជននៅក្នុងប្រទេសកម្ពុជា ព្រឹត្តិការណ៍នេះទាក់ទងនឹងដំណើរការពិនិត្យ និងសម្រេចលើច្បាប់ថវិកាទូទៅរបស់រដ្ឋ។",
-      "brief_en": "Samdech Techo Hun Sen led the 20th Senate Standing Committee meeting and opened the 6th session of the 5th legislature at the Senate Palace in Phnom Penh. The meeting was held to review and decide on agendas, including a proposal to place the draft law on general state budget payment for management in 2025 into the session. BTV reported that there are 5 agenda items in total. For people in Cambodia, this concerns official legislative review and decisions regarding the state budget.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
       "merged": [
         "b98c136622"
       ],
-      "updated": "2026-12-04T06:18:04+00:00"
+      "updated": "2026-12-04T06:18:04+00:00",
+      "title_km": "សម្តេចតេជោ ហ៊ុន សែន អញ្ជើញដឹកនាំកិច្ចប្រជុំព្រឹទ្ធសភាដើម្បីពិនិត្យនិងសម្រេចលើរបៀបវារៈ",
+      "title_en": "Samdech Techo Hun Sen Leads Senate Meetings to Review Agendas",
+      "brief_km": "សម្តេចតេជោ ហ៊ុន សែន បានអញ្ជើញដឹកនាំកិច្ចប្រជុំដើម្បីពិនិត្យ និងសម្រេចលើរបៀបវារៈនៅវិមានព្រឹទ្ធសភា រាជធានីភ្នំពេញ។ ស្ថាប័នព័ត៌មានបានរាយការណ៍ខុសគ្នាបន្តិចបន្តួច ដោយ CNC និង BTV បានបញ្ជាក់ពីការបើកសម័យប្រជុំលើកទី៦ ព្រឹទ្ធសភានីតិកាលទី៥ ខណៈ TVK រាយការណ៍ថាជាកិច្ចប្រជុំគណៈអចិន្ត្រៃយ៍ព្រឹទ្ធសភាលើកទី២០។ លើសពីនេះ BTV បានបញ្ជាក់ថាកិច្ចប្រជុំនេះធ្វើឡើងដើម្បីពិនិត្យ និងសម្រេចលើរបៀបវារៈចំនួន៥ ខណៈ CNC លើកឡើងថាលើរបៀបវារៈចាំបាច់មួយចំនួន។ មិនទាន់មានការរាយការណ៍ពីទំនាក់ទំនងផ្ទាល់ចំពោះប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
+      "brief_en": "Samdech Techo Hun Sen convened meetings to review and decide on agendas at the Senate Palace in Phnom Penh. News outlets reported slightly different details, with CNC and BTV noting the opening of the 6th session of the 5th mandate Senate, while TVK reported he led the 20th Senate Standing Committee meeting. Additionally, BTV specified that the session was to review and decide on 5 agendas, whereas CNC noted a number of necessary agendas. There is no direct link to people in Cambodia or Southeast Asia reported yet.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-04T03:12:38+00:00"
     },
     {
       "key": "799a50154d",
@@ -658,7 +717,9 @@
       "brief_km": "ក្រុមហ៊ុន ARIDGE បានធ្វើការហោះហើរលើកដំបូងរបស់ខ្លួននៅអាស៊ីអាគ្នេយ៍ នៅក្នុងកោះបាលី។ ជាមួយគ្នានេះដែរ ក្រុមហ៊ុន ARIDGE បានចុះហត្ថលេខាលើកិច្ចព្រមព្រៀងដៃគូយុទ្ធសាស្ត្រជាមួយក្រុមហ៊ុន Garuda Indonesia។ ប្រភពព័ត៌មានជាច្រើនបានរាយការណ៍ពីព្រឹត្តិការណ៍ហោះហើរ និងកិច្ចព្រមព្រៀងនេះ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ចំពោះប្រទេសកម្ពុជានៅឡើយទេ។",
       "brief_en": "ARIDGE has completed its first flight in Southeast Asia, which took place in Bali. Alongside this flight, ARIDGE signed a strategic partnership with Garuda Indonesia. Multiple news outlets reported this milestone for ARIDGE in the region. There is no direct link or impact to Cambodia reported yet.",
       "ai": "gemini-3.6-flash",
-      "checked": true
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-04T05:52:39+00:00"
     },
     {
       "key": "13f06be711",
@@ -706,7 +767,9 @@
       "brief_en": "Vietnam and Singapore have vowed to deepen their Comprehensive Strategic Partnership. Both countries pledged to strengthen their bilateral ties and cooperation. No further details regarding locations or timelines were provided in the reports. There is no direct link to Cambodia reported yet.",
       "ai": "gemini-3.6-flash",
       "checked": true,
-      "photo_words": "none"
+      "check_v": 2,
+      "photo_words": "none",
+      "published": "2026-12-04T05:34:42+00:00"
     },
     {
       "key": "1f0de352b3",
@@ -751,62 +814,14 @@
         }
       ],
       "global": false,
-      "title_km": "រដ្ឋមន្ត្រី ក្រសួងការងារ និងបណ្តុះបណ្តាលវិជ្ជាជីវៈ ជួបពិភាក្សាការងារជាមួយប្រតិភូមកពីសាធារណរដ្ឋកូរ៉េ ដើម្បីពង្រឹងកិច្ចសហប្រតិបត្តិការលើពលករតាមរដូវកាល និងវិស័យ TVET",
-      "title_en": "Minister of Ministry of Labour and Vocational Training Meets Delegation from Republic of Korea to Strengthen Cooperation on Seasonal Workers and TVET Sector",
-      "brief_km": "នារសៀលថ្ងៃទី៣ ខែធ្នូ លោក ហេង សួរ រដ្ឋមន្ត្រី ក្រសួងការងារ និងបណ្តុះបណ្តាលវិជ្ជាជីវៈ បានទទួលជួបសម្តែងការគួរសម និងពិភាក្សាការងារជាមួយប្រតិភូមកពីសាធារណរដ្ឋកូរ៉េ នៅទីស្តីការក្រសួង ក្នុងរាជធានីភ្នំពេញ។ គណៈប្រតិភូនោះរួមមាន លោកបណ្ឌិត Kiwon Jang សាកលវិទ្យាធិការនៃសាកលវិទ្យាល័យ Jungwon និងលោក In-hern Song អភិបាលស្រុក Goesan។ កិច្ចជំនួបនេះធ្វើឡើងដើម្បីពង្រឹងកិច្ចសហប្រតិបត្តិការលើពលករតាមរដូវកាល និងវិស័យ TVET។ មិនទាន់មានការរាយការណ៍អំពីផលប៉ះពាល់ផ្ទាល់សម្រាប់ប្រជាជននៅក្នុងប្រទេសកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅក្នុងអត្ថបទនៅឡើយទេ។",
-      "brief_en": "On the afternoon of December 3, Heng Sour, Minister of the Ministry of Labour and Vocational Training, held a courtesy meeting and discussion with a delegation from the Republic of Korea at the ministry in Phnom Penh. The delegation included Dr. Kiwon Jang, President of Jungwon University, and Mr. In-hern Song, Governor of Goesan District. The discussion focused on strengthening cooperation regarding seasonal workers and the TVET sector. There is no direct link reported yet regarding what this means for people in Cambodia or Southeast Asia.",
+      "title_km": "រដ្ឋមន្ត្រី ក្រសួងការងារ និងបណ្តុះបណ្តាលវិជ្ជាជីវៈ ជួបពិភាក្សាជាមួយប្រតិភូកូរ៉េខាងត្បូង ដើម្បីពង្រឹងកិច្ចសហប្រតិបត្តិការលើពលករតាមរដូវកាល និងវិស័យ TVET",
+      "title_en": "Minister of Ministry of Labour and Vocational Training Meets South Korean Delegation to Strengthen Cooperation on Seasonal Workers and TVET",
+      "brief_km": "នៅរាជធានីភ្នំពេញ លោក ហេង សួរ រដ្ឋមន្ត្រី ក្រសួងការងារ និងបណ្តុះបណ្តាលវិជ្ជាជីវៈ បានទទួលជួបសម្តែងការគួរសម និងពិភាក្សាការងារជាមួយប្រតិភូមកពីសាធារណរដ្ឋកូរ៉េ។ ប្រតិភូរួមមាន លោកបណ្ឌិត Kiwon Jang សាកលវិទ្យាធិការនៃសាកលវិទ្យាល័យ Jungwon និងលោក In-hern Song អភិបាលស្រុក Goesan។ ជំនួបនេះត្រូវបានធ្វើឡើងដើម្បីពង្រឹងកិច្ចសហប្រតិបត្តិការលើពលករតាមរដូវកាល និងវិស័យ TVET។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់សម្រាប់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
+      "brief_en": "In Phnom Penh, Heng Sour, Minister of the Ministry of Labour and Vocational Training, met with a delegation from the Republic of Korea. The delegation included Dr. Kiwon Jang, Rector of Jungwon University, and Mr. In-hern Song, Governor of Goesan County. The discussion aimed to strengthen cooperation on seasonal workers and the TVET sector. There is no direct link reported yet regarding the impact on people in Cambodia or Southeast Asia.",
       "ai": "gemini-3.6-flash",
-      "checked": true
-    },
-    {
-      "key": "89424643d4",
-      "lang": "en",
-      "title": "US AI chip controls disrupt Southeast Asia’s data centre boom",
-      "outlets": 2,
-      "topics": [
-        "invest"
-      ],
-      "countries": [
-        "asean"
-      ],
-      "official": false,
-      "latest": "2026-12-04T04:04:14+00:00",
-      "first": "2026-12-04T04:04:14+00:00",
-      "refs": [
-        {
-          "source": "ThinkChina",
-          "title": "US AI chip controls disrupt Southeast Asia’s data centre boom",
-          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNelZ4TTdOakhpYXZfbzBYMnotRHlCUnFWN1FkTUdCQ3BUT2Q2ZVV6RUFGcUhVRU1jUi1vTW9XUmRiSS1IZFVQdDBuMjNfcDE3SEZzcWU5dXh6TkYwMWgxSUxGc1JMNmE5a2ZNU1laRkpieDdmYkV5T25aSFhsVlVJclhfbDBuY3p5T2dEYmNaT0NrRGtTc3A3UkRR?oc=5"
-        },
-        {
-          "source": "Korea JoongAng Daily",
-          "title": "AI chip scandal rattles Southeast Asia’s data center boom",
-          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQVlV3NDJWbDQ4ZllCck4zVk44WmJGZVh3UUdpc0hzV1BmdThFNkRzLVp6ZzB6RnpYQnhwZndXRGl5ZXBKRHR1c1gyV0VJSWVEY3l2ZDdHdTVFdU5DNHN1VHRmenlfMnJ6S3ZJSGRRX2pra21HZmZUSUFvTENoTHMwVHJOSGl3OG4xWTZnS2pzOHZDd0Q3SGdRUTNDV1ZOLVQ0YkctOFZFWkdlX095?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1506399558188-acca6f8cbf41?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8ZGF0YSUyMGNlbnRlciUyMHNlcnZlcnN8ZW58MXwwfHx8MTc5NjM5ODg3NHww&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/server-racks-in-data-center-klWUhr-wPJ8?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "imgix",
-        "author_page": "https://unsplash.com/@imgix?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "Rows of black server racks with white logos in a data center",
-        "kind": "topic",
-        "words": "data center servers",
-        "v": 5
-      },
-      "photo_words": "data center servers",
-      "title_km": "ការត្រួតពិនិត្យ និងអាស្រូវបន្ទះឈីប AI រំខានដល់ការរីកចម្រើននៃមជ្ឈមណ្ឌលទិន្នន័យនៅអាស៊ីអាគ្នេយ៍",
-      "title_en": "US AI Chip Controls and Scandal Disrupt Southeast Asia's Data Center Boom",
-      "brief_km": "ការត្រួតពិនិត្យបន្ទះឈីប AI របស់សហរដ្ឋអាមេរិក និងអាស្រូវបន្ទះឈីប AI កំពុងជះឥទ្ធិពលលើតំបន់អាស៊ីអាគ្នេយ៍។ សារព័ត៌មាន ThinkChina បានរាយការណ៍ថា ការត្រួតពិនិត្យបន្ទះឈីប AI របស់សហរដ្ឋអាមេរិក បានធ្វើឱ្យរំខានដល់ការរីកចម្រើននៃមជ្ឈមណ្ឌលទិន្នន័យនៅក្នុងតំបន់។ ដោយឡែក Korea JoongAng Daily បានឱ្យដឹងថា អាស្រូវបន្ទះឈីប AI ក៏កំពុងធ្វើឱ្យរង្គោះរង្គើដល់ការរីកចម្រើននៃមជ្ឈមណ្ឌលទិន្នន័យនេះដែរ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ជាមួយកម្ពុជានៅឡើយទេ ប៉ុន្តែព្រឹត្តិការណ៍នេះប៉ះពាល់ដល់ការរីកចម្រើននៃមជ្ឈមណ្ឌលទិន្នន័យនៅអាស៊ីអាគ្នេយ៍។",
-      "brief_en": "US AI chip controls and an AI chip scandal are affecting Southeast Asia. ThinkChina reported that US controls on AI chips are disrupting the region's data center boom. Meanwhile, Korea JoongAng Daily reported that an AI chip scandal is also rattling the data center expansion in Southeast Asia. No direct link to Cambodia has been reported yet, but the situation impacts the data center sector in the region.",
-      "ai": "gemini-3.6-flash",
-      "checked": true
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-04T05:13:48+00:00"
     },
     {
       "key": "0ff399d900",
@@ -846,12 +861,6 @@
       ],
       "media": [],
       "global": false,
-      "title_km": "ធនាគារកណ្តាលឥណ្ឌូណេស៊ីបន្តអន្តរាគមន៍ក្នុងទីផ្សារដើម្បីពង្រឹងស្ថិរភាពប្រាក់រូពៀ ក្រោយធ្លាក់ចុះទាបបំផុតជាប្រវត្តិសាស្ត្រ",
-      "title_en": "Indonesia Central Bank Intervenes in Market to Stabilise Rupiah After New Record Low",
-      "brief_km": "ធនាគារកណ្តាលឥណ្ឌូណេស៊ីបន្តមានវត្តមាននៅក្នុងទីផ្សារ ដើម្បីជួយរក្សាស្ថិរភាពប្រាក់រូពៀ។ ការអន្តរាគមន៍នេះធ្វើឡើងបន្ទាប់ពីប្រាក់រូពៀបានធ្លាក់ចុះដល់កម្រិតទាបបំផុតជាប្រវត្តិសាស្ត្រថ្មីមួយ។ ធនាគារកណ្តាលខិតខំប្រឹងប្រែងកាត់បន្ថយការប្រែប្រួលអត្រាប្តូរប្រាក់នៅក្នុងទីផ្សារ។ ចំពោះផលប៉ះពាល់ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ណាមួយមកកាន់កម្ពុជា ឬតំបន់នៅឡើយទេ។",
-      "brief_en": "Indonesia's central bank remains active in the market to stabilise the rupiah. The intervention comes after the domestic currency dropped to a new record low. The central bank continues its efforts to manage currency volatility in the market. There is no direct link to Cambodia or the region reported yet.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
       "photo_words": "currency exchange chart",
       "photo": {
         "src": "https://images.unsplash.com/photo-1745509267699-1b1db256601e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NHx8Y3VycmVuY3klMjBleGNoYW5nZSUyMGNoYXJ0fGVufDF8MHx8fDE3OTYzOTg4Nzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
@@ -865,7 +874,15 @@
         "kind": "topic",
         "words": "currency exchange chart",
         "v": 5
-      }
+      },
+      "title_km": "ធនាគារកណ្តាលឥណ្ឌូណេស៊ី បន្តស្ថិតក្នុងទីផ្សារដើម្បីរក្សាស្ថិរភាពប្រាក់រូពៀ បន្ទាប់ពីធ្លាក់ចុះដល់កម្រិតទាបបំផុតថ្មី",
+      "title_en": "Indonesia Central Bank Remains in Market to Stabilise Rupiah After New Record Low",
+      "brief_km": "ធនាគារកណ្តាលឥណ្ឌូណេស៊ី បន្តស្ថិតនៅក្នុងទីផ្សារដើម្បីរក្សាស្ថិរភាពប្រាក់រូពៀ។ សកម្មភាពនេះធ្វើឡើងបន្ទាប់ពីប្រាក់រូពៀបានធ្លាក់ចុះដល់កម្រិតទាបបំផុតថ្មី។ អង្គភាពព័ត៌មានចំនួនបួនបានរាយការណ៍អំពីអន្តរាគមន៍ទីផ្សាររបស់ធនាគារកណ្តាលនេះ។ មិនទាន់មានសេចក្តីរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់សម្រាប់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
+      "brief_en": "Indonesia's central bank remains in the market to stabilise the rupiah. This action follows the currency reaching a new record low. Four news outlets reported on the central bank's market intervention. There is no direct link reported yet for people in Cambodia or Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-04T03:26:08+00:00"
     },
     {
       "key": "87bafe60e1",
@@ -934,12 +951,14 @@
       ],
       "region": "asia",
       "global": false,
-      "title_km": "MAS ដំឡើងកម្រិតប្រកាសអាសន្នស៊ីប័រ បន្ទាប់ពីមានការលេចធ្លាយទិន្នន័យនៅ UOB Kay Hian និង Azalea",
-      "title_en": "MAS Raises Cyber Alert Following Data Breaches at UOB Kay Hian and Azalea",
-      "brief_km": "MAS បានដាក់វិស័យហិរញ្ញវត្ថុឱ្យស្ថិតក្នុងកម្រិតប្រកាសអាសន្នស៊ីប័រខ្ពស់ បន្ទាប់ពីមានការរំលោភបំពានទិន្នន័យនៅ UOB Kay Hian និង Azalea Investment Management ក្នុងប្រទេសសិង្ហបុរី។ ប្រភពព័ត៌មានរាយការណ៍ពីចំនួនអ្នករងផលប៉ះពាល់ខុសៗគ្នា ដោយសារព័ត៌មានខ្លះលើកឡើងថា UOB Kay Hian ប៉ះពាល់អតិថិជនប្រហែល 85,000 នាក់ ខណៈប្រភពខ្លះទៀតរាយការណ៍ថាមានមនុស្សលើសពី 80,000 នាក់រងផលប៉ះពាល់នៅស្ថាប័ននីមួយៗ ឬសរុបប្រហែល 172,000 នាក់។ MAS បានថ្លែងថា ទ្រព្យសកម្មរបស់អតិថិជននៅតែមានសុវត្ថិភាព ប៉ុន្តែបានអំពាវនាវឱ្យមានការប្រុងប្រយ័ត្នប្រឆាំងនឹងការឆបោក។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ណាមួយនៅឡើយទេសម្រាប់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍។",
-      "brief_en": "MAS has put the financial sector on heightened cyber alert following data breaches at UOB Kay Hian and Azalea Investment Management in Singapore. News outlets reported differing figures, with some stating that UOB Kay Hian affected about 85,000 clients, while others reported over 80,000 individuals affected in each breach or about 172,000 individuals in total. MAS stated that customers' assets remain safe, but urged vigilance against potential scams. No direct link has been reported yet for people in Cambodia or Southeast Asia.",
+      "title_km": "MAS ដំឡើងការប្រុងប្រយ័ត្នផ្នែកសាយប័រ បន្ទាប់ពីមានការលេចធ្លាយទិន្នន័យនៅ UOB Kay Hian និង Azalea Investment Management",
+      "title_en": "MAS Raises Cyber Alert After Data Breaches at UOB Kay Hian and Azalea Investment Management",
+      "brief_km": "ក្រុមហ៊ុន UOB Kay Hian និង Azalea Investment Management នៅប្រទេសសិង្ហបុរី ត្រូវបានរងផលប៉ះពាល់ដោយសារឧប្បត្តិហេតុសាយប័រ និងការលេចធ្លាយទិន្នន័យដាច់ដោយឡែកពីគ្នា។ ការលេចធ្លាយទិន្នន័យនៅ UOB Kay Hian អាចប៉ះពាល់ដល់អតិថិជនប្រមាណ 85,000 នាក់ ខណៈអ្នកប្រើប្រាស់ប្រមាណ 87,000 នាក់ត្រូវបានប៉ះពាល់នៅ Azalea Investment Management ដែលធ្វើឱ្យចំនួនអ្នកប្រើប្រាស់សរុបមានប្រមាណ 172,000 នាក់។ MAS បានដាក់វិស័យហិរញ្ញវត្ថុឱ្យស្ថិតក្នុងការប្រុងប្រយ័ត្នខ្ពស់ ដោយបញ្ជាក់ថាទ្រព្យសកម្មរបស់អតិថិជននៅតែមានសុវត្ថិភាព ប៉ុន្តែបានတိုက်တွန်းឱ្យមានការប្រុងប្រយ័ត្នប្រឆាំងនឹងការឆបោក។ មិនទាន់មានសេចក្តីរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ជាមួយកម្ពុជា ឬតំបន់នៅឡើយទេ។",
+      "brief_en": "UOB Kay Hian and Azalea Investment Management in Singapore were hit by separate cybersecurity incidents and data breaches. The data breach at UOB Kay Hian may have affected about 85,000 clients, while about 87,000 users were affected at Azalea Investment Management, affecting about 172,000 users in total. MAS placed the financial sector on heightened cyber alert and stated that customers' assets remain safe, while urging vigilance against scams. There is no direct link to Cambodia or the region reported yet.",
       "ai": "gemini-3.6-flash",
-      "checked": true
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-04T02:54:40+00:00"
     },
     {
       "key": "032ee6f61d",
@@ -979,7 +998,9 @@
       "brief_km": "ក្រសួងការងារ និងបណ្តុះបណ្តាលវិជ្ជាជីវៈ បានឱ្យដឹងថា កម្មកររោងចក្រ ណៃ ភែកខេជីង ចំនួន ១ពាន់នាក់កំពុងធ្វើការជាធម្មតា។ ខណៈនោះ អតីតកម្មករចំនួន ២០នាក់ ត្រូវបានអញ្ជើញឱ្យមកបន្តដោះស្រាយ។ ក្រសួងក៏បានស្នើឱ្យអតីតកម្មករទាំងនោះ ចៀសវាងសកម្មភាពទាំងឡាយណាដែលល្មើសច្បាប់។ មិនទាន់មានសេចក្តីរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់សម្រាប់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
       "brief_en": "The Ministry of Labour and Vocational Training stated that 1 thousand workers at the factory are working normally. Meanwhile, 20 former workers were invited to continue dispute resolution. The ministry also requested them to avoid illegal activities. There is no direct link reported yet for people in Cambodia or Southeast Asia.",
       "ai": "gemini-3.6-flash",
-      "checked": true
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-04T02:35:25+00:00"
     },
     {
       "key": "89493e8c46",
@@ -1054,7 +1075,9 @@
       "brief_km": "ក្រុមហ៊ុនអាកាសចរណ៍ Delta Air Lines បានប្រកាសរៀបចំជើងហោះហើរត្រង់ប្រចាំថ្ងៃរវាងទីក្រុង Seattle និងប្រទេសសិង្ហបុរី។ ជើងហោះហើរប្រចាំថ្ងៃនេះ គ្រោងនឹងចាប់ផ្តើមដំណើរការនៅក្នុងឆ្នាំ 2027។ ការបោះជំហាននេះ កត់សម្គាល់ពីការវិលត្រឡប់របស់ក្រុមហ៊ុន Delta មកកាន់ប្រទេសសិង្ហបុរី ជាមួយនឹងជើងហោះហើរផ្ទាល់ពីទីក្រុង Seattle។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ណាមួយសម្រាប់ប្រជាជននៅកម្ពុជា ឬតំបន់នៅឡើយទេ។",
       "brief_en": "Delta Air Lines has announced daily nonstop flights between Seattle and Singapore. The daily flight service is scheduled to launch in 2027. This marks Delta's return to Singapore with direct flights from Seattle. There is no direct link to Cambodia or the region reported yet.",
       "ai": "gemini-3.6-flash",
-      "checked": true
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-03T20:36:34+00:00"
     },
     {
       "key": "d337d6e1c7",
@@ -1103,12 +1126,14 @@
       "merged": [
         "a49b27ce72"
       ],
-      "title_km": "ប្រទេសនេប៉ាល់ប្រកាសថាមនុស្ស ៣,៩១៥ នាក់ដែលបាត់ខ្លួនក្នុងទឹកជំនន់ខែសីហា បានស្លាប់បាត់បង់ជីវិត",
-      "title_en": "Nepal Declares 3,915 Missing People Dead After August Flood",
-      "brief_km": "អាជ្ញាធរគ្រោះមហន្តរាយជាតិនៃប្រទេសនេប៉ាល់ បានប្រកាសថាមនុស្សចំនួន ៣,៩១៥ នាក់ដែលបានបាត់ខ្លួនបន្ទាប់ពីទឹកជំនន់ផ្ទាំងទឹកកកកាលពីខែសីហា បានស្លាប់បាត់បង់ជីវិត។ គ្រោះមហន្តរាយនេះ គឺជាគ្រោះធម្មជាតិដ៏អាក្រក់បំផុតមួយចាប់តាំងពីគ្រោះរញ្ជួយដីឆ្នាំ ២០១៥ ដោយក្នុងនោះមានជនបរទេសរាប់រយនាក់ផងដែរ។ ប្រភពព័ត៌មានមានការខុសគ្នាបន្តិចបន្តួច ដោយចំណងជើងមួយបានរាយការណ៍ថា ៣,៩០០ នាក់ ខណៈអត្ថបទ និងប្រភពផ្សេងទៀតបញ្ជាក់ថា ៣,៩១៥ នាក់។ មិនទាន់មានសេចក្តីរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ណាមួយមកកាន់ប្រទេសកម្ពុជា ឬតំបន់អាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
-      "brief_en": "Nepal's national disaster authority has declared dead 3,915 people missing since a catastrophic glacial flood in August. The event is one of the nation's worst natural disasters since the 2015 earthquake, with the dead including hundreds of foreigners. Outlets reported slightly different numbers, with one headline citing 3,900 missing while its text and other sources stated 3,915. There is no direct link to Cambodia or Southeast Asia reported yet.",
+      "title_km": "ប្រទេសនេប៉ាល់ប្រកាសថាមនុស្សរាប់ពាន់នាក់ដែលបាត់ខ្លួនក្នុងទឹកជំនន់ខែសីហាបានស្លាប់",
+      "title_en": "Nepal Declares Missing People from August Floods Dead",
+      "brief_km": "អាជ្ញាធរគ្រប់គ្រងគ្រោះមហន្តរាយជាតិនៃប្រទេសនេប៉ាល់បានប្រកាសកាលពីថ្ងៃព្រហស្បតិ៍ថា មនុស្សរាប់ពាន់នាក់ដែលបានបាត់ខ្លួនបន្ទាប់ពីទឹកជំនន់ផ្ទាំងទឹកកកក្នុងខែសីហា ត្រូវបានប្រកាសថាស្លាប់។ សារព័ត៌មាននានាបានរាយការណ៍តួលេខខុសគ្នា ដោយសារព័ត៌មាន Inquirer និង Borneo Bulletin លើកឡើងថាមានចំនួន 3,915 នាក់ ខណៈ Khmer Times រាយការណ៍ថា 3,900 នាក់ ហើយប្រភពផ្សេងទៀតបញ្ជាក់ថារាប់ពាន់នាក់។ គ្រោះមហន្តរាយនេះបានប៉ះពាល់ដល់ជនបរទេសរាប់រយនាក់ ហើយការប្រកាសនេះធ្វើឡើងដើម្បីសម្រួលដល់ការចេញលិខិតបញ្ជាក់ការស្លាប់។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ណាមួយមកកាន់ប្រទេសកម្ពុជា ឬតំបន់អាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
+      "brief_en": "Nepal's national disaster authority announced on Thursday that thousands of people missing after a catastrophic glacial flood in August have now been declared dead. News outlets reported differing figures, with Inquirer and Borneo Bulletin stating 3,915 people were declared dead, Khmer Times reporting 3,900, and others stating thousands. The disaster included hundreds of foreigners, and the declaration clears the way for issuing death certificates and achieving closure. There is no direct link to Cambodia or Southeast Asia reported yet.",
       "ai": "gemini-3.6-flash",
-      "checked": true
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-03T15:19:23+00:00"
     },
     {
       "key": "3dd420554c",
@@ -1153,7 +1178,9 @@
       "brief_km": "ឯកឧត្តម ប៉េង ពោធិ៍នា បានអញ្ជើញចូលរួមកិច្ចប្រជុំពេញអង្គរដ្ឋមន្ត្រីដឹកជញ្ជូនអាស៊ាន លើកទី៣២។ នៅក្នុងកិច្ចប្រជុំនេះ រដ្ឋមន្ត្រីក៏បានអញ្ជើញចុះហត្ថលេខាលើអនុស្សរណៈនៃការយោគយល់គ្នា ស្ដីពីការអភិវឌ្ឍបណ្ដាញផ្លូវហាយវេអាស៊ានផងដែរ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់សម្រាប់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
       "brief_en": "Minister Peng Ponea attended the plenary session of the 32nd ASEAN Transport Ministers Meeting. During the event, the minister also signed a Memorandum of Understanding on the Development of the ASEAN Highway Network. No direct link to people in Cambodia or Southeast Asia has been reported yet.",
       "ai": "gemini-3.6-flash",
-      "checked": true
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-03T14:13:48+00:00"
     },
     {
       "key": "39b481665e",
@@ -1196,92 +1223,14 @@
         }
       ],
       "global": false,
-      "title_km": "មហាសន្និបាតធុរជនចិនទៀជីវពិភពលោក លើកទី១១ និងពិព័រណ៍ឧស្សាហកម្ម ត្រូវ បានបើកធ្វើនៅកម្ពុជា",
-      "title_en": "11th World Teochew Businessmen Convention and Expo Opens in Cambodia",
-      "brief_km": "ឧបនាយករដ្ឋមន្ត្រីប្រចាំការ វង្សី វិស្សុត បានអញ្ជើញជាអធិបតីក្នុងពិធីបើកពិព័រណ៍ឧស្សាហកម្មចិនទៀជីវពិភពលោក និងមហាសន្និបាតលើកទី១១ នៅកម្ពុជា។ ព្រឹត្តិការណ៍នេះមានការជួបជុំពីធុរជនចិនទៀជីវមកពីជុំវិញពិភពលោក ក្រោមប្រធានបទ «សន្ទុះរលកនៃសហគ្រិនភាពទៀជីវ ពីតំបន់មេគង្គ តភ្ជាប់ទៅកាន់ពិភពលោក»។ ជំនួបនេះនឹងពង្រីកបណ្តាញវិនិយោគពីតំបន់មេគង្គទៅកាន់ពិភពលោក។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ចំពោះប្រជាជននៅកម្ពុជា ឬតំបន់អាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
-      "brief_en": "Permanent Deputy Prime Minister Vongsey Vissoth presided over the opening ceremony of the World Teochew Industry Expo and the 11th Convention in Cambodia. Teochew Chinese businessmen from around the world gathered under the theme \"The Surge of Teochew Entrepreneurship, from the Mekong Region to the World\". The event aims to expand investment networks from the Mekong region to the world. No direct link to the impact on people in Cambodia or Southeast Asia has been reported yet.",
-      "ai": "gemini-3.6-flash",
-      "checked": true
-    },
-    {
-      "key": "dc950e6302",
-      "lang": "en",
-      "title": "Indonesia energy minister proposes S$0.35/kWh for green electricity exports to S'pore, says 'don't dictate to my country'",
-      "outlets": 8,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "indonesia",
-        "singapore"
-      ],
-      "official": false,
-      "latest": "2026-12-03T10:50:45+00:00",
-      "first": "2026-12-03T10:50:45+00:00",
-      "refs": [
-        {
-          "source": "Mothership",
-          "title": "Indonesia energy minister proposes S$0.35/kWh for green electricity exports to S'pore, says 'don't dictate to my country'",
-          "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5zRkNRQklIbnBYMkhIaGxDQWJ5YUlHYTFQMTh2T0Ffek8xT2xGUDIycHdBd2FaTkZ4V2tpOUMwRTFfd1ZhdWh1aFRXbVRQeVEtY0R4dUVFVnNEYTl5Y1ZQVWZ6WmJ0aHdqRmNoaXpmV1g?oc=5"
-        },
-        {
-          "source": "The Business Times",
-          "title": "Indonesia’s Bahlil proposes price of US$0.27 per kWh for electricity exports to Singapore",
-          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPdE9FZTdBRWtULW9LbUh5dFRTc094ZlQxRFBSRmVTMjNlT0hrQl9meVlEWXpLaHl6cW5aRWdrUVp0VWJCbzNOYXBnRDRUODFObzVta2F3LVI5Q0dGSDZjZUdtX3dvNC1vajlEZFhzRFRNUTgtWmFqY2JyVXA2ZFQxRlI2NzZOY1RzRkotVW5pU1kySldMdHNMTEtNUUNGRkVOU09ESnZDZ3UwOVBER042RThHSmU0YVhTa3I4RWlmalA2UQ?oc=5"
-        },
-        {
-          "source": "联合早报",
-          "title": "Indonesia proposes green electricity exports to Singapore at 27 US cents per kWh",
-          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQcXZDVTc3OTVzdnBKaDZjUTlRalBENWZaNlcwYXZEYzVvbkNCOGtGZkoxcXNwVEN5MXlJVFkxQThZbHJZcW1KLUhtZDlkcTJPc0tYdzhBYTdQSEk2UWxIbnJmNjJUSlNmamMxODBDZk0xeFJtZU1Hb005d09zNTdxWEZmYXFaanpDV2d4SFF3RnlwRXBzZ1BHT2laZjMwS2RnSTZIY1hqalcwMFd2?oc=5"
-        },
-        {
-          "source": "The Straits Times",
-          "title": "Indonesia’s Bahlil proposes price of 27 US cents per kWh for electricity exports to Singapore",
-          "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOdGU4alNiMEZYSzlCbUtIbnBLXzZDY1VscHRQZ0Rkdl9zM0ZULUJOajN0UUZjRnFrYXI4M3c4elBudUw4VEpjejJQYkYwT3l5TWRnVk5FT1psLVJzSzQ4R2tJVE9aY3VCWWhPWGF2QjdnaGlSNFF4eEw1R01yVEhOY0pfdW11TUVieGRVZmlkMm00OFNkRFg4SmozbVVybnJ3eGdhc3JLM1NlZU1uRVJaZVc4eVQxMHgzNVk0VTd4a2NUaGRWYkU5Z1NmM0hfUUk?oc=5"
-        },
-        {
-          "source": "The Jakarta Post",
-          "title": "Indonesia proposes ‘high’ 27-cent price tag on solar exports to Singapore - Regulations",
-          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPNG1MQVVFQmxtdDA0NkxiNDFWODdRN2daM25teEs2WG5iM1ZJTm1HSEVHaUxINDNJc3NwdXhLdGE4TXJmVjJyNEhvcFlHb1UxcWNINW54NlFOcXhDODFKc0dXOXZYbkhXREhoT3NadG0yWExCMzBJaEpfcnFmd2I5YTBKSjY3cFpLMTNjZ3otdXk0NTE5c0VBTnlfcjlYVkJNNnk1aDdTQktjOFplMmg3M2NFSW9ndjRFWm1YX294OA?oc=5"
-        },
-        {
-          "source": "BusinessToday Malaysia",
-          "title": "Indonesia Proposes Higher Green Electricity Tariff Of US$0.27 kWh From Singapore",
-          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPMURKTmtST3JaaE5nOWJvaFVYaFBMWEpabEJpTnJ5Q1Z1bnlkZnZvcjU4MzV3Y3IxUXdEcHJ1cEtQWm1JMERZdlhXeEhrejNBMjQ4Tm1neUhmazVNVHVMSk5mcFRZdmFIeFRtOXI4eHZMcVV6Z3E0SVF6Zzl6TlpXS3doSU9XVDVMTGNjV3IteXQ1eHdLQmpyejhGN2ItdVE1RFBkX0YxWDI4LWEydlYwSjVEVUVFakFseFVITnk5eFhDQQ?oc=5"
-        },
-        {
-          "source": "ANTARA News",
-          "title": "Indonesia proposes 27-cent per kWh tariff for Singapore power exports",
-          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNRXhuLXVSU3dEZHBtVnVrdDlwVDgzRGJScGdYR2F5THJiS2pNdmNOVFNpZ2pfSTlic0ZRSjFfZk55Q1EzR1JKQzA1VnZWZXhLM0x1R3ZYQUhmTEhQaVVPODF1MnQ0UWZMRUlzM2JVb0lpMnR1SlBuZGx6djVZUl9HNVlDMTFmMFRUaUwxUWxBTkhBWVdfVHVUcFlBUUlwWmpWR2VsY0dEU3pMRnRfQ0g0btIBsAFBVV95cUxNRXhuLXVSU3dEZHBtVnVrdDlwVDgzRGJScGdYR2F5THJiS2pNdmNOVFNpZ2pfSTlic0ZRSjFfZk55Q1EzR1JKQzA1VnZWZXhLM0x1R3ZYQUhmTEhQaVVPODF1MnQ0UWZMRUlzM2JVb0lpMnR1SlBuZGx6djVZUl9HNVlDMTFmMFRUaUwxUWxBTkhBWVdfVHVUcFlBUUlwWmpWR2VsY0dEU3pMRnRfQ0g0bg?oc=5"
-        },
-        {
-          "source": "Indonesia Business Post",
-          "title": "Indonesia proposes US$0.27 per kWh for electricity exports to Singapore",
-          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQZHFzZUJPMHJwQzZhRVFBT0RZdzB6VmV6ZWMzQ1BhdFBmc0xrQ211NWRUbFhfYjBNOHR6UjAxdmFKVzJZUVJvRGhJb28wcFFXdXhXNzJNUjloZTNFMWgtTFlSOWpsNVFtZHRfdFQ5Vzhyd1VrdzZQTkJNRnkzSktFSV94eWpadVl0c2htenF2XzIzNkk3eGdwSWk3UllpX251b241dkFvTHBnZ2dMTGJ5b0lYdDNIajlKU3FSZ3dYcUl6OGplSkpvUFc4aw?oc=5"
-        }
-      ],
-      "media": [],
-      "global": false,
-      "title_km": "ឥណ្ឌូណេស៊ីស្នើតម្លៃ ០.២៧ ដុល្លារអាមេរិក ក្នុងមួយគីឡូវ៉ាត់ម៉ោង សម្រាប់ការនាំចេញអគ្គិសនីបៃតងទៅសិង្ហបុរី",
-      "title_en": "Indonesia Proposes Price of US$0.27 per kWh for Green Electricity Exports to Singapore",
-      "brief_km": "រដ្ឋមន្ត្រីថាមពលឥណ្ឌូណេស៊ី Bahlil បានស្នើឡើងនូវតម្លៃ ០.២៧ ដុល្លារអាមេរិក ក្នុងមួយគីឡូវ៉ាត់ម៉ោង សម្រាប់ការនាំចេញអគ្គិសនីបៃតងទៅកាន់ប្រទេសសិង្ហបុរី។ ប្រភពព័ត៌មានបានរាយការណ៍ថា តម្លៃដែលបានស្នើឡើងសម្រាប់ការនាំចេញថាមពលពន្លឺព្រះអាទិត្យនេះ គឺ ២៧ សេនអាមេរិក ឬ ០.៣៥ ដុល្លារសិង្ហបុរី ក្នុងមួយគីឡូវ៉ាត់ម៉ោង ដែលត្រូវបានពិពណ៌នាថាជាតម្លៃខ្ពស់។ រដ្ឋមន្ត្រីរូបនេះបានថ្លែងថា «កុំបញ្ជាមកលើប្រទេសរបស់ខ្ញុំ» ពាក់ព័ន្ធនឹងសំណើនេះ។ បច្ចុប្បន្ន មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់សម្រាប់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
-      "brief_en": "Indonesia's Energy Minister Bahlil has proposed a price of US$0.27 per kWh for green electricity exports to Singapore. Reports describe the proposed tariff on solar power exports as a higher price tag of 27 US cents or S$0.35 per kWh. The minister stated \"don't dictate to my country\" regarding the energy export proposal. Currently, there is no direct link reported yet regarding what this means for people in Cambodia or Southeast Asia.",
+      "title_km": "កម្ពុជាធ្វើជាម្ចាស់ផ្ទះរៀបចំមហាសន្និបាតធុរជនចិនទៀជីវពិភពលោកលើកទី១១ និងពិព័រណ៍ឧស្សាហកម្ម",
+      "title_en": "Cambodia Hosts 11th World Teochew Businessmen Convention and Industry Expo",
+      "brief_km": "ឧបនាយករដ្ឋមន្ត្រីប្រចាំការ វង្សី វិស្សុត បានអញ្ជើញជាអធិបតីក្នុងពិធីបើកពិព័រណ៍ឧស្សាហកម្មចិនទៀជីវពិភពលោកនៅកម្ពុជា។ ធុរជនចិនទៀជីវមកពីជុំវិញពិភពលោកបានជួបជុំគ្នាក្នុងមហាសន្និបាតលើកទី១១ ក្រោមប្រធានបទ «សន្ទុះរលកនៃសហគ្រិនភាពទៀជីវ ពីតំបន់មេគង្គ តភ្ជាប់ទៅកាន់ពិភពលោក»។ ព្រឹត្តិការណ៍នេះនឹងពង្រីកបណ្តាញវិនិយោគពីតំបន់មេគង្គទៅកាន់ពិភពលោក។ មិនទាន់មានការរាយការណ៍អំពីផលប៉ះពាល់ដោយផ្ទាល់សម្រាប់ប្រជាជននៅកម្ពុជា ឬតំបន់អាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
+      "brief_en": "Permanent Deputy Prime Minister Vongsey Vissoth presided over the opening ceremony of the World Teochew Industry Expo in Cambodia. Teochew businessmen from around the world gathered at the 11th Convention under the theme 'The Surge of Teochew Entrepreneurship from the Mekong Region to the World'. The event will expand investment networks from the Mekong region to the world. No direct link or impact for people in Cambodia or Southeast Asia has been reported yet.",
       "ai": "gemini-3.6-flash",
       "checked": true,
-      "photo_words": "solar power grid",
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1768839727824-28d6f0dcd1d1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8c29sYXIlMjBwb3dlciUyMGdyaWR8ZW58MXwwfHx8MTc5NjM2NjE4M3ww&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/solar-panels-in-a-field-under-a-cloudy-sky-PRJDZIHKNzU?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Sasun Bughdaryan",
-        "author_page": "https://unsplash.com/@sasun1990?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "Solar panels in a field under a cloudy sky",
-        "kind": "topic",
-        "words": "solar power grid",
-        "v": 5
-      }
+      "check_v": 2,
+      "published": "2026-12-03T08:56:53+00:00"
     },
     {
       "key": "75040ec8e1",
@@ -1337,7 +1286,9 @@
         "kind": "topic",
         "words": "cargo ship sea",
         "v": 5
-      }
+      },
+      "check_v": 2,
+      "published": "2026-12-03T10:46:45+00:00"
     },
     {
       "key": "a2ab52f01c",
@@ -1367,13 +1318,15 @@
         }
       ],
       "media": [],
-      "title_km": "ក្រុមអ្នកវិនិយោគិន និងគណៈប្រតិភូចិនធ្វើទស្សនកិច្ចសិក្សាអំពីសក្តានុពលវិនិយោគនៅខេត្តកំពត",
+      "title_km": "គណៈប្រតិភូ និងវិនិយោគិនចិនធ្វើទស្សនកិច្ចសិក្សាអំពីសក្តានុពលវិនិយោគនៅខេត្តកំពត",
       "title_en": "Chinese Delegation and Investors Conduct Study Visit on Investment Potential in Kampot Province",
-      "brief_km": "គណៈប្រតិភូ និងក្រុមអ្នកវិនិយោគិនចិនបានធ្វើទស្សនកិច្ចសិក្សាអំពីសក្តានុពលវិនិយោគនៅខេត្តកំពត។ ស្ថាប័នព័ត៌មានទាំងពីរបានរាយការណ៍អំពីសកម្មភាពទស្សនកិច្ចសិក្សានេះនៅក្នុងខេត្ត។ មិនទាន់មានការរាយការណ៍អំពីផលប៉ះពាល់ផ្ទាល់សម្រាប់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
-      "brief_en": "A Chinese delegation and group of investors conducted a study visit on investment potential in Kampot province. Both news outlets reported on this study visit in the province. No direct link to people in Cambodia or Southeast Asia has been reported yet.",
+      "brief_km": "គណៈប្រតិភូ និងក្រុមអ្នកវិនិយោគិនចិនបានធ្វើទស្សនកិច្ចសិក្សាអំពីសក្តានុពលវិនិយោគនៅក្នុងខេត្តកំពត។ ការធ្វើទស្សនកិច្ចសិក្សានេះត្រូវបានរាយការណ៍ដោយប្រព័ន្ធផ្សព្វផ្សាយ CNC និង TVK។ មិនទាន់មានការរាយការណ៍អំពីតំណភ្ជាប់ផ្ទាល់ចំពោះផលប៉ះពាល់លើប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
+      "brief_en": "A Chinese delegation and group of investors conducted a study visit on investment potential in Kampot province. The visit was reported by news outlets CNC and TVK. No direct link regarding specific impacts on people in Cambodia or Southeast Asia has been reported yet.",
       "ai": "gemini-3.6-flash",
       "checked": true,
-      "photo_words": "none"
+      "check_v": 2,
+      "photo_words": "none",
+      "published": "2026-12-03T09:33:48+00:00"
     },
     {
       "key": "6cdf45ded7",
@@ -1438,7 +1391,9 @@
         "kind": "topic",
         "words": "airplane flying sky",
         "v": 5
-      }
+      },
+      "check_v": 2,
+      "published": "2026-12-03T08:18:56+00:00"
     },
     {
       "key": "ad4a02d6d3",
@@ -1486,7 +1441,9 @@
         "kind": "topic",
         "words": "paperwork desk",
         "v": 5
-      }
+      },
+      "check_v": 2,
+      "published": "2026-12-03T07:25:08+00:00"
     },
     {
       "key": "6ec1cd1008",
@@ -1551,7 +1508,9 @@
         "kind": "topic",
         "words": "hospital building",
         "v": 5
-      }
+      },
+      "check_v": 2,
+      "published": "2026-12-03T03:17:13+00:00"
     },
     {
       "key": "1c2dd91c0d",
@@ -1610,7 +1569,9 @@
       "brief_km": "លោក Warren Buffett ដែលជាអ្នកវិនិយោគដ៏ល្បីល្បាញ និងជាមហាសេដ្ឋីនៃក្រុមហ៊ុន Berkshire Hathaway បានទទួលមរណភាពក្នុងជន្មាយុ 96 ឆ្នាំ។ បណ្តាញសារព័ត៌មានជាច្រើនក្នុងតំបន់បានរាយការណ៍អំពីការបាត់បង់ជីវិតរបស់អ្នកវិនិយោគអាមេរិកដ៏ល្បីល្បាញរូបនេះ។ ទោះជាយ៉ាងណា របាយការណ៍ទាំងនោះមិនបានផ្តល់ព័ត៌មានលម្អិតបន្ថែមឡើយ។ មិនទាន់មានសេចក្តីរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ណាមួយមកកាន់ប្រទេសកម្ពុជា ឬតំបន់អាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
       "brief_en": "Investing legend and billionaire Warren Buffett of Berkshire Hathaway has died at the age of 96. Multiple regional news outlets reported the passing of the legendary American investor. No further details were provided in the news headlines. There is no direct link to Cambodia or Southeast Asia reported yet.",
       "ai": "gemini-3.6-flash",
-      "checked": true
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-02T17:14:14+00:00"
     }
   ]
 }
