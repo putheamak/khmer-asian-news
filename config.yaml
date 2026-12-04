@@ -197,7 +197,8 @@ skip:
 
 # Not dropped, but marked ⚠️ in the digest: write these only with care, facts and official sources.
 sensitive: [war, fighters, mercenary, mercenaries, ukraine, សង្គ្រាម, border dispute, border clash, ceasefire, troops, military, soldiers, armed, landmine, sovereignty, land dispute,
-            eviction, ជម្លោះ, ប៉ះទង្គិច, បទឈប់បាញ់, ទាហាន, យោធា, កងទ័ព, អធិបតេយ្យភាព, គ្រាប់មីន, ដីធ្លី, បណ្តេញចេញ]
+            eviction, ជម្លោះ, ប៉ះទង្គិច, បទឈប់បាញ់, ទាហាន, យោធា, កងទ័ព, អធិបតេយ្យភាព, គ្រាប់មីន, ដីធ្លី, បណ្តេញចេញ,
+            weapon, weapons, invasion, invade, អាវុធ, ឈ្លានពាន, ការពារជាតិ]
 
 # State media (names from `owners`). A story they cover gets 🏛 in the digest: a reference for official facts,
 # useful for ⚠️ stories. It does NOT raise a story's ranking, so the radar does not follow one source's agenda.
