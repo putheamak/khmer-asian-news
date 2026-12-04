@@ -89,7 +89,7 @@ def _ask(pairs: list[tuple[dict, dict]], cfg: dict) -> set[int] | None:
     text = "\n".join(f"{i + 1}. A: {_label(a)}\n   B: {_label(b)}" for i, (a, b) in enumerate(pairs))
     for model in [bc.get("model", "gemini-3.6-flash")] + list(bc.get("fallback_models", ["gemini-2.5-flash"])):
         try:
-            out = _post(model, key, PROMPT.format(pairs=text))
+            out = _post(model, key, PROMPT.format(pairs=text), task="repeats", light=True)
             return {int(x) - 1 for x in out.get("same") or [] if str(x).isdigit() and 0 < int(x) <= len(pairs)}
         except Exception as e:  # noqa: BLE001
             log.warning("Duplicate check failed (%s): %s", model, e)

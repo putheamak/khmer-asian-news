@@ -497,7 +497,8 @@ def run(cfg: dict, send: bool = True) -> dict:
     t = save_usage(cfg, new)
     text += (f"\n\n💰 Gemini this run: {USAGE['calls']} calls, {USAGE['in']:,} in / {USAGE['out']:,} out tokens ≈ ${cost(cfg):.3f}"
              f"\n   Today ({t['day']}): {t['calls']} calls ≈ ${t['usd']:.2f} · {t['stories']} summaries published · "
-             f"budget ${(cfg.get('brief') or {}).get('daily_budget_usd', 1.0):.2f}/day")
+             f"budget ${(cfg.get('brief') or {}).get('daily_budget_usd', 1.0):.2f}/day"
+             + ("\n   By job: " + " · ".join(f"{k} {v['calls']} calls ${cost(cfg, v):.3f}" for k, v in USAGE["tasks"].items()) if USAGE["tasks"] else ""))
     log.info("\n%s", text)
     if send:
         send_message(text)

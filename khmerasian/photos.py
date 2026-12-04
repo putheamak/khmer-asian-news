@@ -102,7 +102,7 @@ def photo_words(story: dict, cfg: dict) -> str | None:
         items = f"- {story['title_en']}\n" + items
     for model in [bc.get("model", "gemini-3.6-flash")] + list(bc.get("fallback_models", ["gemini-2.5-flash"])):
         try:
-            w = str(_post(model, key, WORDS_PROMPT.format(items=items)).get("words") or "").strip().lower()
+            w = str(_post(model, key, WORDS_PROMPT.format(items=items), task="photo", light=True).get("words") or "").strip().lower()
         except Exception as e:  # noqa: BLE001
             log.warning("Photo words failed (%s): %s", model, e)
             continue
@@ -169,7 +169,7 @@ def fits(story: dict, photos: list[dict], cfg: dict) -> int | None:
     lst = "\n".join(f"{i + 1}. {p.get('title') or '(no description)'}" for i, p in enumerate(photos))
     for model in [bc.get("model", "gemini-3.6-flash")] + list(bc.get("fallback_models", ["gemini-2.5-flash"])):
         try:
-            v = _post(model, key, FIT_PROMPT.format(n=len(photos), story=st, photos=lst)).get("photo")
+            v = _post(model, key, FIT_PROMPT.format(n=len(photos), story=st, photos=lst), task="photo", light=True).get("photo")
             return int(v) - 1 if isinstance(v, (int, float)) and 0 < int(v) <= len(photos) else None
         except Exception as e:  # noqa: BLE001
             log.warning("Photo check failed (%s): %s", model, e)

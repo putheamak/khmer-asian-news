@@ -21,6 +21,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import urllib.error
 import urllib.request
 
 from .common import log
@@ -138,22 +139,45 @@ def code_check(brief: dict, refs: list[dict], names: list[dict] | None = None, c
     return list(dict.fromkeys(problems))
 
 
-def _post(model: str, key: str, prompt: str) -> dict:
-    body = {"contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"}}
-    req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                                 data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": key})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        d = json.loads(r.read())
+def _post(model: str, key: str, prompt: str, task: str = "write", light: bool = False) -> dict:
+    """One Gemini call (JSON answer). light=True: little "thinking" (Mak, 4 Dec 2026) for simple jobs such as
+    choosing a photo or spotting repeats; writing and fact-checking keep full thinking. Tokens are counted per task."""
+    gen = {"temperature": 0.1, "responseMimeType": "application/json"}
+    if light:
+        gen["thinkingConfig"] = {"thinkingLevel": LIGHT_LEVEL} if model.startswith("gemini-3") else {"thinkingBudget": 0}
+    body = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": gen}
+
+    def send(b: dict) -> dict:
+        req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                                     data=json.dumps(b).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": key})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.loads(r.read())
+    try:
+        d = send(body)
+    except urllib.error.HTTPError as e:
+        if e.code != 400 or "thinkingConfig" not in gen:
+            raise
+        log.warning("Light thinking not accepted by %s; calling with normal thinking", model)
+        gen.pop("thinkingConfig")
+        d = send(body)
     u = d.get("usageMetadata") or {}                 # exact tokens Google charges for (thinking counts as output)
+    t_in = int(u.get("promptTokenCount") or 0)
+    t_out = int(u.get("candidatesTokenCount") or 0) + int(u.get("thoughtsTokenCount") or 0)
     USAGE["calls"] += 1
-    USAGE["in"] += int(u.get("promptTokenCount") or 0)
-    USAGE["out"] += int(u.get("candidatesTokenCount") or 0) + int(u.get("thoughtsTokenCount") or 0)
+    USAGE["in"] += t_in
+    USAGE["out"] += t_out
+    k = USAGE["tasks"].setdefault(task, {"calls": 0, "in": 0, "out": 0})
+    k["calls"] += 1
+    k["in"] += t_in
+    k["out"] += t_out
     return json.loads(d["candidates"][0]["content"]["parts"][0]["text"])
 
 
+LIGHT_LEVEL = "low"
+
+
 # Gemini use in this run (every call goes through _post): calls and tokens, priced with config `brief: price_*`
-USAGE = {"calls": 0, "in": 0, "out": 0}
+USAGE = {"calls": 0, "in": 0, "out": 0, "tasks": {}}
 
 
 def cost(cfg: dict, u: dict | None = None) -> float:
@@ -180,7 +204,9 @@ def save_usage(cfg: dict, stories_published: int) -> dict:
     old = log_.get(t["day"]) or {"calls": 0, "in": 0, "out": 0, "usd": 0.0, "stories": 0, "runs": 0}
     new = {"calls": old["calls"] + USAGE["calls"], "in": old["in"] + USAGE["in"], "out": old["out"] + USAGE["out"],
            "usd": round(old.get("usd", 0.0) + cost(cfg), 4), "stories": old.get("stories", 0) + stories_published,
-           "runs": old.get("runs", 0) + 1}
+           "runs": old.get("runs", 0) + 1,
+           "tasks": {k: {f: (old.get("tasks") or {}).get(k, {}).get(f, 0) + v[f] for f in ("calls", "in", "out")}
+                     for k, v in {**{k: {"calls": 0, "in": 0, "out": 0} for k in (old.get("tasks") or {})}, **USAGE["tasks"]}.items()}}
     log_[t["day"]] = new
     write_json(DATA / "ai_usage.json", dict(sorted(log_.items())[-60:]))
     return {**new, "day": t["day"]}
@@ -195,7 +221,7 @@ def _call(model: str, key: str, prompt: str) -> dict | None:
 
 def ai_check(model: str, key: str, items: str, brief: dict, names: str) -> list[str]:
     summary = "\n".join(f"{k}: {brief[k]}" for k in ("title_km", "title_en", "brief_km", "brief_en"))
-    out = _post(model, key, CHECK.format(items=items, summary=summary, names=names))
+    out = _post(model, key, CHECK.format(items=items, summary=summary, names=names), task="check")
     probs = [str(p) for p in (out.get("problems") or []) if str(p).strip()]
     if out.get("ok") is not True and not probs:
         probs = ["the checker did not confirm the summary"]
