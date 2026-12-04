@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-04T04:15:39+00:00",
+  "updated": "2026-12-04T04:30:31+00:00",
   "stories": [
     {
-      "key": "965adf4986",
+      "key": "e66f529252",
       "lang": "km",
-      "title": "អបអរសាទរ « អាពាហ៍ពិពាហ៍ខ្មែរ » ជាសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការយូណេស្កូ",
+      "title": "ប្រសាសន៏ លោកជំទាវ ពេជ ចន្ទមុនី្ន ៖ «អាពាហ៍ពិពាហ៍ខ្មែរ» ជាសម្បត្តិបេតិកភណ្ឌ វប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការយូណេស្កូ។",
       "outlets": 8,
       "topics": [
         "people"
@@ -13,13 +13,13 @@
         "cambodia"
       ],
       "official": true,
-      "latest": "2026-12-04T04:13:35+00:00",
+      "latest": "2026-12-04T04:29:46+00:00",
       "first": "2026-12-03T10:56:41+00:00",
       "refs": [
         {
           "source": "TVK",
-          "title": "អបអរសាទរ « អាពាហ៍ពិពាហ៍ខ្មែរ » ជាសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការយូណេស្កូ",
-          "link": "https://www.youtube.com/watch?v=B5KObrLNO50"
+          "title": "ប្រសាសន៏ លោកជំទាវ ពេជ ចន្ទមុនី្ន ៖ «អាពាហ៍ពិពាហ៍ខ្មែរ» ជាសម្បត្តិបេតិកភណ្ឌ វប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការយូណេស្កូ។",
+          "link": "https://t.me/TVKCambodia/142890"
         },
         {
           "source": "Post Khmer",
@@ -60,18 +60,23 @@
       "media": [
         {
           "type": "video",
-          "link": "https://t.me/khmerpost/54966",
-          "source": "Post Khmer",
-          "published": "2026-12-04T03:17:23+00:00"
+          "link": "https://t.me/TVKCambodia/142890",
+          "source": "TVK",
+          "published": "2026-12-04T04:29:46+00:00"
         }
       ],
       "global": false,
-      "ai_failed": 1
+      "title_km": "កម្ពុជាអបអរសាទរខួប ២ឆ្នាំ នៃការដាក់បញ្ចូលក្រមាខ្មែរក្នុងបញ្ជី យូណេស្កូ និងបន្តរៀបចំឯកសារបេតិកភណ្ឌផ្សេងទៀត",
+      "title_en": "Cambodia Celebrates 2nd Anniversary of Khmer Krama UNESCO Listing and Prepares Further Cultural Submissions",
+      "brief_km": "កម្ពុជាបានប្រារព្ធខួបលើកទី២ (៤ ធ្នូ ២០២៤ - ៤ ធ្នូ ២០២៦) នៃការដាក់បញ្ចូល «ក្រមាខ្មែរ» ក្នុងបញ្ជីបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការ យូណេស្កូ ដែលជាមរតកអរូបីទី៧ របស់ប្រទេស។ សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត ព្រមទាំងក្រសួង ស្ថាប័ន និងប្រជាពលរដ្ឋ បានចេញសារអបអរសាទរចំពោះព្រឹត្តិការណ៍នេះ។ ជាមួយគ្នានេះ សារព័ត៌មានក៏បានបញ្ជាក់ពីការដាក់បញ្ចូល «អាពាហ៍ពិពាហ៍ខ្មែរ» ក្នុងបញ្ជី យូណេស្កូ ព្រមទាំងការរៀបចំឯកសារពាក់ព័ន្ធនឹងសង្ក្រាន្ត និងម្ហូបអាហារខ្មែរដើម្បីដាក់ស្នើបន្តទៀត។ សម្រាប់ប្រជាពលរដ្ឋកម្ពុជា ព្រឹត្តិការណ៍នេះបង្ហាញថាការការពារនិងថែរក្សាបេតិកភណ្ឌវប្បធម៌ជាភារកិច្ចរបស់កូនខ្មែរគ្រប់រូប ដើម្បីឱ្យមរតកនេះនៅតែមានជីវិតរស់រវើកក្នុងសង្គម។",
+      "brief_en": "Cambodia celebrated the 2nd anniversary (4 Dec 2024 - 4 Dec 2026) of the inscription of the Khmer Krama on UNESCO's List of the Intangible Cultural Heritage of Humanity, marking Cambodia's 7th intangible heritage. Samdech Moha Borvor Thipadei Hun Manet, along with various ministries, institutions, and citizens, issued messages of congratulations. Additionally, outlets reported the listing of the Khmer Wedding by UNESCO and ongoing preparations of documents regarding Songkran and Khmer food for future submission. For people in Cambodia, this highlights the ongoing duty of every Khmer person to protect and preserve their cultural heritage so that it remains vibrant in society.",
+      "ai": "gemini-3.6-flash",
+      "checked": true
     },
     {
-      "key": "687e987b02",
+      "key": "9b6380a761",
       "lang": "km",
-      "title": "សារសម្ដេចតេជោ ៖ សម្តេចតេជោ ហ៊ុន សែន ថ្លែង កោតសរសើរ ចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និង ហិរញ្ញវត្ថុ និងអង្គភាពប្រមូលពន្ធ ទាំងពន្ធគយ និង ពន្ធដារ ដែលបានខិតខំប្រឹងប្រែង ដើម្បីធានាស្ថិរភាព និងភាពធន់នៃស",
+      "title": "ចំណូលពន្ធដារ១១ខែសម្រេចបានជាង៣ពាន់លានដុល្លារ ខណៈចំណូលពីពន្ធគយសម្រចបានជាង២ពាន់លានដុល្លារ។ សម្តេចតេជោ ហ៊ុន សែន ប្រធានព្រឹទ្ទសភា ថ្លែងកោតសរសើរ ចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និងអង្គភាពប្រមូលពន្ធ ទាំង",
       "outlets": 5,
       "topics": [
         "economy",
@@ -79,9 +84,19 @@
       ],
       "countries": [],
       "official": true,
-      "latest": "2026-12-04T04:12:33+00:00",
+      "latest": "2026-12-04T04:16:51+00:00",
       "first": "2026-12-04T04:12:33+00:00",
       "refs": [
+        {
+          "source": "Kampuchea Thmey",
+          "title": "ចំណូលពន្ធដារ១១ខែសម្រេចបានជាង៣ពាន់លានដុល្លារ ខណៈចំណូលពីពន្ធគយសម្រចបានជាង២ពាន់លានដុល្លារ។ សម្តេចតេជោ ហ៊ុន សែន ប្រធានព្រឹទ្ទសភា ថ្លែងកោតសរសើរ ចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និងអង្គភាពប្រមូលពន្ធ ទាំង",
+          "link": "https://t.me/kampucheathmeytv/22100"
+        },
+        {
+          "source": "CNC",
+          "title": "🔴 ផ្សាយបន្ត សារសម្ដេចតេជោ ៖ សម្តេចតេជោ ហ៊ុន សែន ថ្លែង កោតសរសើរ ចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និង ហិរញ្ញវត្ថុ និងអង្គភាពប្រមូលពន្ធ ទាំងពន្ធគយ និង ពន្ធដារ ដែលបានខិតខំប្រឹងប្រែង ដើម្បីធានាស្ថិរភាព ",
+          "link": "https://t.me/cnc_hotnews/130293"
+        },
         {
           "source": "TVK",
           "title": "សារសម្ដេចតេជោ ៖ សម្តេចតេជោ ហ៊ុន សែន ថ្លែង កោតសរសើរ ចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និង ហិរញ្ញវត្ថុ និងអង្គភាពប្រមូលពន្ធ ទាំងពន្ធគយ និង ពន្ធដារ ដែលបានខិតខំប្រឹងប្រែង ដើម្បីធានាស្ថិរភាព និងភាពធន់នៃស",
@@ -93,16 +108,6 @@
           "link": "https://www.youtube.com/watch?v=KOA9jMsxOO0"
         },
         {
-          "source": "Kampuchea Thmey",
-          "title": "សម្តេចតេជោ ហ៊ុន សែន ថ្លែងកោតសរសើរ ចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និងហិរញ្ញវត្ថុ និងអង្គភាពប្រមូលពន្ធ ទាំងពន្ធគយ និងពន្ធដារ ដែលបានខិតខំប្រឹងប្រែង ដើម្បីធានាស្ថិរភាព និងភាពធន់នៃសាច់ប្រាក់។",
-          "link": "https://t.me/kampucheathmeytv/22098"
-        },
-        {
-          "source": "CNC",
-          "title": "វីដេអូ៖ សារសម្ដេចតេជោ ៖ សម្តេចតេជោ ហ៊ុន សែន ថ្លែង កោតសរសើរ ចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និង ហិរញ្ញវត្ថុ និងអង្គភាពប្រមូលពន្ធ ទាំងពន្ធគយ និង ពន្ធដារ ដែលបានខិតខំប្រឹងប្រែង ដើម្បីធានាស្ថិរភាព និងភ",
-          "link": "https://t.me/cnc_hotnews/130290"
-        },
-        {
           "source": "Post Khmer",
           "title": "សារសម្ដេចតេជោ ៖ សម្តេចតេជោ ហ៊ុន សែន ថ្លែង កោតសរសើរ ចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និង ហិរញ្ញវត្ថុ និងអង្គភាពប្រមូលពន្ធ ទាំងពន្ធគយ និង ពន្ធដារ ដែលបានខិតខំប្រឹងប្រែង ដើម្បីធានាស្ថិរភាព និងភាពធន់នៃស",
           "link": "https://t.me/khmerpost/54967"
@@ -111,16 +116,16 @@
       "media": [
         {
           "type": "video",
-          "link": "https://t.me/TVKCambodia/142889",
-          "source": "TVK",
-          "published": "2026-12-04T04:12:33+00:00"
+          "link": "https://t.me/kampucheathmeytv/22100",
+          "source": "Kampuchea Thmey",
+          "published": "2026-12-04T04:16:51+00:00"
         }
       ],
       "global": true,
-      "title_km": "សម្តេចតេជោ ហ៊ុន សែន ថ្លែងកោតសរសើរចំពោះរាជរដ្ឋាភិបាល និងក្រសួងសេដ្ឋកិច្ច និងហិរញ្ញវត្ថុ",
-      "title_en": "Samdech Techo Hun Sen praises the Royal Government of Cambodia and Ministry of Economy and Finance",
-      "brief_km": "នៅថ្ងៃទី៤ ខែធ្នូ ឆ្នាំ២០២៦ សម្តេចតេជោ ហ៊ុន សែន បានថ្លែងសារកោតសរសើរចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និងហិរញ្ញវត្ថុ និងអង្គភាពប្រមូលពន្ធ ទាំងពន្ធគយ និងពន្ធដារ។ ការកោតសរសើរនេះ ធ្វើឡើងចំពោះកិច្ចខិតខំប្រឹងប្រែងក្នុងការធានាស្ថិរភាព និងភាពធន់នៃសាច់ប្រាក់។ មិនទាន់មានការរាយការណ៍អំពីផលប៉ះពាល់ផ្ទាល់សម្រាប់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
-      "brief_en": "On 4 December 2026, Samdech Techo Hun Sen issued a message praising the Royal Government of Cambodia, the Ministry of Economy and Finance, and tax collection units, including both customs and tax. This praise was given for their efforts to ensure cash stability and resilience. There is no direct link to people in Cambodia or Southeast Asia reported yet.",
+      "title_km": "សម្តេចតេជោ ហ៊ុន សែន ថ្លែងកោតសរសើររាជរដ្ឋាភិបាល និងអង្គភាពប្រមូលពន្ធលើការប្រមូលចំណូល",
+      "title_en": "Samdech Techo Hun Sen Praises Royal Government of Cambodia and Tax Revenue Authorities",
+      "brief_km": "ក្នុងរយៈពេល១១ខែ ចំណូលពន្ធដារសម្រេចបានជាង៣ពាន់លានដុល្លារ ខណៈចំណូលពីពន្ធគយសម្រេចបានជាង២ពាន់លានដុល្លារ។ កាលពីថ្ងៃទី៤ ខែធ្នូ ឆ្នាំ២០២៦ សម្តេចតេជោ ហ៊ុន សែន ប្រធានព្រឹទ្ធសភា បានថ្លែងសារកោតសរសើរចំពោះ រាជរដ្ឋាភិបាលកម្ពុជា ក្រសួងសេដ្ឋកិច្ច និងហិរញ្ញវត្ថុ និងអង្គភាពប្រមូលពន្ធទាំងពន្ធគយ និងពន្ធដារ។ ការខិតខំប្រឹងប្រែងនេះ គឺធ្វើឡើងដើម្បីធានាស្ថិរភាព និងភាពធន់នៃសេដ្ឋកិច្ច។ មិនទាន់មានការរាយការណ៍អំពីផលប៉ះពាល់ផ្ទាល់ដល់ប្រជាពលរដ្ឋនៅក្នុងប្រទេសកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
+      "brief_en": "Over 11 months, tax revenue reached over 3 billion USD, while customs revenue reached over 2 billion USD. On 4 December 2026, Samdech Techo Hun Sen, President of the Senate, expressed praise for the Royal Government of Cambodia, the Ministry of Economy and Finance, and both customs and tax collection units. He commended their efforts to ensure stability and resilience. No direct link to what this means for people in Cambodia or Southeast Asia has been reported yet.",
       "ai": "gemini-3.6-flash",
       "checked": true
     },
@@ -164,7 +169,12 @@
         }
       ],
       "global": false,
-      "ai_failed": 1
+      "title_km": "សម្តេចតេជោ ហ៊ុន សែន អញ្ជើញដឹកនាំកិច្ចប្រជុំព្រឹទ្ធសភា ដើម្បីពិនិត្យ និងសម្រេចលើរបៀបវារៈ",
+      "title_en": "Samdech Techo Hun Sen Leads Senate Meeting to Review Agendas",
+      "brief_km": "សម្តេចតេជោ ហ៊ុន សែន បានអញ្ជើញដឹកនាំកិច្ចប្រជុំគណៈអចិន្ត្រៃយ៍ព្រឹទ្ធសភាលើកទី២០ និងបើកសម័យប្រជុំលើកទី៦ ព្រឹទ្ធសភានីតិកាលទី៥ នៅវិមានព្រឹទ្ធសភា រាជធានីភ្នំពេញ។ កិច្ចប្រជុំនេះធ្វើឡើងដើម្បីពិនិត្យ និងសម្រេចលើរបៀបវារៈ រួមទាំងសំណើដាក់សេចក្តីព្រាងច្បាប់ស្តីពីការទូទាត់ថវិកាទូទៅរបស់រដ្ឋសម្រាប់ការគ្រប់គ្រងឆ្នាំ២០២៥។ ព័ត៌មាន BTV បានបញ្ជាក់ថា ជំនួបនេះមានរបៀបវារៈចំនួន៥។ សម្រាប់ប្រជាជននៅក្នុងប្រទេសកម្ពុជា ព្រឹត្តិការណ៍នេះទាក់ទងនឹងដំណើរការពិនិត្យ និងសម្រេចលើច្បាប់ថវិកាទូទៅរបស់រដ្ឋ។",
+      "brief_en": "Samdech Techo Hun Sen led the 20th Senate Standing Committee meeting and opened the 6th session of the 5th legislature at the Senate Palace in Phnom Penh. The meeting was held to review and decide on agendas, including a proposal to place the draft law on general state budget payment for management in 2025 into the session. BTV reported that there are 5 agenda items in total. For people in Cambodia, this concerns official legislative review and decisions regarding the state budget.",
+      "ai": "gemini-3.6-flash",
+      "checked": true
     },
     {
       "key": "45118c399a",
@@ -187,9 +197,9 @@
           "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNbDlIUE93MFFkR1ByTTZJRTNlSzFvMkpaT201Z1pBQV9QanVMMWR3Qnh0N0pBdEhtd0hqMzRhbEFHNEpVbzNpaUlISkNIM1A1MHZUMFB3WDBBVlp1OG5TdVV3QlR2amZZU2Jla1lFRmpnUnhtd1pPbW16RmhTb082RVNacWhGbU1GaVNLTlRVQ1dRRnp4NnBXMXBYWnhRZVNy?oc=5"
         },
         {
-          "source": "The Mighty 790 KFGO",
+          "source": "101 WIXX",
           "title": "Singapore’s UOB-Kay Hian says data breach exposed 85,000 clients",
-          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOeEw0WGJrQTh6U1ZORnk4LWlmV29GYW1sd2oxdFk1dTBhZEZzeUY4MnQ3TFhlV19NbGtoVnpTSUl3RzNMaUpnQ2VYMF9ncFFLRnpYZkVxY0IwMm4zRXdBN3otUERJUE1vTWR2d2FBRkZaV2JKazhOU3QtS2h4dExQd09sQWxWdGNMaEd3cEw1ZGZYUHJseEE?oc=5"
+          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNRW5WTC1KZkRqVll4cTFuc19VcWd4ZEtxNU90S2dXR0VLMFZ1bDdkVHk4S3JBZHBDVlpZSDk5Mi1xZjZ1VE9YRmFYRGZOQ183NkV2TnV3V0ZkYXYwXzVXd2hFZ0dtYlhlNjdZSE1pM0NPYnFxWFFWVFEyanJPUjNjN00tdnlxcEpQc2tmdGxCQjBqbjhwSWc?oc=5"
         },
         {
           "source": "The Business Times",
@@ -202,9 +212,9 @@
           "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQa2gwcGoycW1uSkw2eG9VTVp4NG9iWEJITk5jUzM5TEhNMlJGSFZYZk9zb0ZULW5uQXI3bTVCM2NZajRXc1FCbnpmV1h1Ym9qUElVRTZ3WUNZOWRlQzNCenlVLVZUaTdQVUQ1bk1kYkMxcEpnZEE3T0JDQXY0XzY3QUFhSUxMdU5TZno4aGluNWhIeEJoWm5fRFVOb3JBeS03ZUFFbEFTcUpSQ21iNGI2aWYydWVHNURvWExLd0lYMnYwbzZ1MFVvSw?oc=5"
         },
         {
-          "source": "101 WIXX",
+          "source": "The Mighty 790 KFGO",
           "title": "Singapore’s UOB-Kay Hian says data breach exposed 85,000 clients",
-          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNRW5WTC1KZkRqVll4cTFuc19VcWd4ZEtxNU90S2dXR0VLMFZ1bDdkVHk4S3JBZHBDVlpZSDk5Mi1xZjZ1VE9YRmFYRGZOQ183NkV2TnV3V0ZkYXYwXzVXd2hFZ0dtYlhlNjdZSE1pM0NPYnFxWFFWVFEyanJPUjNjN00tdnlxcEpQc2tmdGxCQjBqbjhwSWc?oc=5"
+          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOeEw0WGJrQTh6U1ZORnk4LWlmV29GYW1sd2oxdFk1dTBhZEZzeUY4MnQ3TFhlV19NbGtoVnpTSUl3RzNMaUpnQ2VYMF9ncFFLRnpYZkVxY0IwMm4zRXdBN3otUERJUE1vTWR2d2FBRkZaV2JKazhOU3QtS2h4dExQd09sQWxWdGNMaEd3cEw1ZGZYUHJseEE?oc=5"
         }
       ],
       "media": [],
@@ -352,19 +362,25 @@
       ],
       "media": [],
       "global": false,
-      "ai_failed": 1
+      "title_km": "ក្រុមហ៊ុនអាកាសចរណ៍ Delta ប្រកាសបើកជើងហោះហើរត្រង់ប្រចាំថ្ងៃ រវាង Seattle និងសិង្ហបុរី នៅឆ្នាំ 2027",
+      "title_en": "Delta Air Lines to Launch Daily Nonstop Seattle-Singapore Flights in 2027",
+      "brief_km": "ក្រុមហ៊ុនអាកាសចរណ៍ Delta Air Lines បានប្រកាសរៀបចំជើងហោះហើរត្រង់ប្រចាំថ្ងៃរវាងទីក្រុង Seattle និងប្រទេសសិង្ហបុរី។ ជើងហោះហើរប្រចាំថ្ងៃនេះ គ្រោងនឹងចាប់ផ្តើមដំណើរការនៅក្នុងឆ្នាំ 2027។ ការបោះជំហាននេះ កត់សម្គាល់ពីការវិលត្រឡប់របស់ក្រុមហ៊ុន Delta មកកាន់ប្រទេសសិង្ហបុរី ជាមួយនឹងជើងហោះហើរផ្ទាល់ពីទីក្រុង Seattle។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ណាមួយសម្រាប់ប្រជាជននៅកម្ពុជា ឬតំបន់នៅឡើយទេ។",
+      "brief_en": "Delta Air Lines has announced daily nonstop flights between Seattle and Singapore. The daily flight service is scheduled to launch in 2027. This marks Delta's return to Singapore with direct flights from Seattle. There is no direct link to Cambodia or the region reported yet.",
+      "ai": "gemini-3.6-flash",
+      "checked": true
     },
     {
       "key": "7e34e84147",
       "lang": "en",
       "title": "Cambodia urges families to pass on the meaning of Khmer wedding rites after UNESCO listing",
-      "outlets": 6,
+      "outlets": 7,
       "topics": [
         "economy",
         "people"
       ],
       "countries": [
-        "cambodia"
+        "cambodia",
+        "thailand"
       ],
       "official": false,
       "latest": "2026-12-03T16:15:40+00:00",
@@ -396,6 +412,11 @@
           "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMjYtcUF2MXNuVXA2VTY5a3R0Ykp1VDcxUkpWSG1aQ25MOGhtQ2xoMHRia3FXWlRtNVpuOG5MM0dGVVR3LUZNbjlNQ2lxNDd1WmFwNTZDT0c1ZEp1WklqT0dvSmVaRUNOVi1yZEtjTDhlRDZSNGVMX2xNQkdyRVJlTEdQWm1QMlBmX3M1b2ZIM2tHQQ?oc=5"
         },
         {
+          "source": "Thai PBS World",
+          "title": "UNESCO inscribes traditional Thai dress as intangible cultural heritage",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9iQ0VBay1fcE0yZmU2VUQ3dVRkWlFwOE9BQTdzLUR4aG1tSjl3NTgxZU1mV01jYVJOa1BtNnVLWWlLeVZGdGZhZGxhUGVmTjI2S3Fadzl3?oc=5"
+        },
+        {
           "source": "អង្គភាព​ព័ត៌មាន​ និងប្រតិកម្មរហ័ស",
           "title": "Special Message of Samdech Thipadei Hun Manet on the Occasion of the Successful Inscription of “Khmer Wedding” on UNESCO’s Representative List of the Intangible Cultural Heritage of Humanity,…",
           "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBMTnMxbHBpSDFWRlpRZXlEMlViNlJOeUdDYWFRNWdpYXo2bUM1YTZoZXFCRUNVRW03MlFac3lZY2g3bjZiQVZXRlhKVHZudHEwazZUVg?oc=5"
@@ -415,10 +436,7 @@
       "brief_km": "ពិធីរៀបអាពាហ៍ពិពាហ៍ប្រពៃណីខ្មែរ ត្រូវបានចុះក្នុងបញ្ជីបេតិកភណ្ឌវប្បធម៌អរូបីនៃ យូណេស្កូ។ ស្ថានទូតនានាបានចូលរួមប្រារព្ធពិធីអបអរសាទរចំពោះការចុះបញ្ជីផ្លូវការមួយនេះ។ បន្ទាប់ពីការចុះបញ្ជីនេះ ប្រទេសកម្ពុជាបានជំរុញឱ្យគ្រួសារនានាជួយផ្ទេរ និងបន្តអត្ថន័យនៃពិធីរៀបអាពាហ៍ពិពាហ៍ខ្មែរ។ សម្រាប់ប្រជាជននៅកម្ពុជា នេះមានន័យថា គ្រួសារនានាត្រូវបានលើកទឹកចិត្តឱ្យបន្តថែរក្សា និងផ្ទេរអត្ថន័យនៃពិធីរៀបអាពាហ៍ពិពាហ៍ប្រពៃណីដល់ជំនាន់ក្រោយ។",
       "brief_en": "Traditional Khmer wedding rites have been inscribed on the UNESCO Intangible Cultural Heritage List. Embassies have celebrated this official UNESCO listing. Following the recognition, Cambodia has urged families to pass on the meaning of Khmer wedding rites. For people in Cambodia, this means families are encouraged to preserve and pass down the cultural meaning of traditional wedding ceremonies.",
       "ai": "gemini-3.6-flash",
-      "checked": true,
-      "merged": [
-        "5c1801639c"
-      ]
+      "checked": true
     },
     {
       "key": "c25fd97b9b",
@@ -505,7 +523,12 @@
         }
       ],
       "global": false,
-      "ai_failed": 1
+      "title_km": "រដ្ឋមន្ត្រី ប៉េង ពោធិ៍នា អញ្ជើញចូលរួមកិច្ចប្រជុំរដ្ឋមន្ត្រីដឹកជញ្ជូនអាស៊ាន លើកទី៣២ និងចុះហត្ថលេខាលើ MOU អភិវឌ្ឍន៍បណ្តាញផ្លូវហាយវេ",
+      "title_en": "Minister Peng Ponea Attends 32nd ASEAN Transport Ministers Meeting and Signs MoU on ASEAN Highway Network Development",
+      "brief_km": "ឯកឧត្តម ប៉េង ពោធិ៍នា បានអញ្ជើញចូលរួមកិច្ចប្រជុំពេញអង្គរដ្ឋមន្ត្រីដឹកជញ្ជូនអាស៊ាន លើកទី៣២។ នៅក្នុងកិច្ចប្រជុំនេះ រដ្ឋមន្ត្រីក៏បានអញ្ជើញចុះហត្ថលេខាលើអនុស្សរណៈនៃការយោគយល់គ្នា ស្ដីពីការអភិវឌ្ឍបណ្ដាញផ្លូវហាយវេអាស៊ានផងដែរ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់សម្រាប់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
+      "brief_en": "Minister Peng Ponea attended the plenary session of the 32nd ASEAN Transport Ministers Meeting. During the event, the minister also signed a Memorandum of Understanding on the Development of the ASEAN Highway Network. No direct link to people in Cambodia or Southeast Asia has been reported yet.",
+      "ai": "gemini-3.6-flash",
+      "checked": true
     },
     {
       "key": "39b481665e",
@@ -548,7 +571,12 @@
         }
       ],
       "global": false,
-      "ai_failed": 1
+      "title_km": "មហាសន្និបាតធុរជនចិនទៀជីវពិភពលោក លើកទី១១ និងពិព័រណ៍ឧស្សាហកម្ម ត្រូវ បានបើកធ្វើនៅកម្ពុជា",
+      "title_en": "11th World Teochew Businessmen Convention and Expo Opens in Cambodia",
+      "brief_km": "ឧបនាយករដ្ឋមន្ត្រីប្រចាំការ វង្សី វិស្សុត បានអញ្ជើញជាអធិបតីក្នុងពិធីបើកពិព័រណ៍ឧស្សាហកម្មចិនទៀជីវពិភពលោក និងមហាសន្និបាតលើកទី១១ នៅកម្ពុជា។ ព្រឹត្តិការណ៍នេះមានការជួបជុំពីធុរជនចិនទៀជីវមកពីជុំវិញពិភពលោក ក្រោមប្រធានបទ «សន្ទុះរលកនៃសហគ្រិនភាពទៀជីវ ពីតំបន់មេគង្គ តភ្ជាប់ទៅកាន់ពិភពលោក»។ ជំនួបនេះនឹងពង្រីកបណ្តាញវិនិយោគពីតំបន់មេគង្គទៅកាន់ពិភពលោក។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ចំពោះប្រជាជននៅកម្ពុជា ឬតំបន់អាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
+      "brief_en": "Permanent Deputy Prime Minister Vongsey Vissoth presided over the opening ceremony of the World Teochew Industry Expo and the 11th Convention in Cambodia. Teochew Chinese businessmen from around the world gathered under the theme \"The Surge of Teochew Entrepreneurship, from the Mekong Region to the World\". The event aims to expand investment networks from the Mekong region to the world. No direct link to the impact on people in Cambodia or Southeast Asia has been reported yet.",
+      "ai": "gemini-3.6-flash",
+      "checked": true
     },
     {
       "key": "9077be9c17",
@@ -588,7 +616,7 @@
         }
       ],
       "media": [],
-      "ai_failed": 1
+      "ai_failed": 2
     },
     {
       "key": "dc950e6302",
@@ -684,7 +712,12 @@
         }
       ],
       "media": [],
-      "ai_failed": 1
+      "title_km": "ក្រុមអ្នកវិនិយោគិន និងគណៈប្រតិភូចិនធ្វើទស្សនកិច្ចសិក្សាអំពីសក្តានុពលវិនិយោគនៅខេត្តកំពត",
+      "title_en": "Chinese Delegation and Investors Conduct Study Visit on Investment Potential in Kampot Province",
+      "brief_km": "គណៈប្រតិភូ និងក្រុមអ្នកវិនិយោគិនចិនបានធ្វើទស្សនកិច្ចសិក្សាអំពីសក្តានុពលវិនិយោគនៅខេត្តកំពត។ ស្ថាប័នព័ត៌មានទាំងពីរបានរាយការណ៍អំពីសកម្មភាពទស្សនកិច្ចសិក្សានេះនៅក្នុងខេត្ត។ មិនទាន់មានការរាយការណ៍អំពីផលប៉ះពាល់ផ្ទាល់សម្រាប់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
+      "brief_en": "A Chinese delegation and group of investors conducted a study visit on investment potential in Kampot province. Both news outlets reported on this study visit in the province. No direct link to people in Cambodia or Southeast Asia has been reported yet.",
+      "ai": "gemini-3.6-flash",
+      "checked": true
     },
     {
       "key": "6cdf45ded7",
@@ -696,8 +729,7 @@
       ],
       "countries": [
         "cambodia",
-        "thailand",
-        "asean"
+        "thailand"
       ],
       "official": false,
       "latest": "2026-12-03T08:18:56+00:00",
@@ -731,7 +763,45 @@
       ],
       "media": [],
       "global": false,
-      "ai_failed": 1
+      "title_km": "ក្រុមហ៊ុនអាកាសចរណ៍ SAS និង Bangkok Airways ចុះកិច្ចព្រមព្រៀង Codeshare ភ្ជាប់ជើងហោះហើរទៅកាន់ថៃ កម្ពុជា និងអាស៊ីអាគ្នេយ៍",
+      "title_en": "SAS and Bangkok Airways Partner on Codeshare Flights to Thailand, Cambodia, and Southeast Asia",
+      "brief_km": "ក្រុមហ៊ុនអាកាសចរណ៍ SAS និង Bangkok Airways បានប្រកាសពីកិច្ចព្រមព្រៀងសហប្រតិបត្តិការ Codeshare លើជើងហោះហើរតាមរយៈទីក្រុងបាងកក។ កិច្ចព្រមព្រៀងនេះភ្ជាប់តំបន់ស្កង់ឌីណាវី ជាមួយគោលដៅសំខាន់ៗនៅថៃ និងអាស៊ីអាគ្នេយ៍ រួមមានកោះសាមុយ ឈៀងម៉ៃ និងភូកេត។ កិច្ចព្រមព្រៀងនេះក៏បើកផ្លូវហោះហើរទៅកាន់គោលដៅនានានៅកម្ពុជា និងថៃលើសំបុត្រតែមួយផងដែរ។ សម្រាប់ប្រជាជននៅកម្ពុជា និងអាស៊ីអាគ្នេយ៍ កិច្ចព្រមព្រៀងនេះផ្ដល់ភាពងាយស្រួលក្នុងការធ្វើដំណើរតាមផ្លូវអាកាសទៅមកតំបន់ស្កង់ឌីណាវីលើសំបុត្រតែមួយ។",
+      "brief_en": "SAS and Bangkok Airways have announced a codeshare partnership for flights via Bangkok. The agreement connects Scandinavia with key destinations in Thailand and Southeast Asia, including Koh Samui, Chiang Mai, and Phuket. It also opens up flight destinations in Thailand and Cambodia on a single ticket. For people in Cambodia and Southeast Asia, this offers easier air travel connections to and from Scandinavia on a single ticket.",
+      "ai": "gemini-3.6-flash",
+      "checked": true
+    },
+    {
+      "key": "5c1801639c",
+      "lang": "km",
+      "title": "Special Message of Samdech Thipadei Hun Manet on the Occasion of the Successful Inscription of “Khmer Wedding” on UNESCO’s Representative List of the Intangible Cultural Heritage of Humanity,…",
+      "outlets": 2,
+      "topics": [
+        "people"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-03T07:34:32+00:00",
+      "first": "2026-12-03T07:34:32+00:00",
+      "refs": [
+        {
+          "source": "អង្គភាព​ព័ត៌មាន​ និងប្រតិកម្មរហ័ស",
+          "title": "Special Message of Samdech Thipadei Hun Manet on the Occasion of the Successful Inscription of “Khmer Wedding” on UNESCO’s Representative List of the Intangible Cultural Heritage of Humanity,…",
+          "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBMTnMxbHBpSDFWRlpRZXlEMlViNlJOeUdDYWFRNWdpYXo2bUM1YTZoZXFCRUNVRW03MlFac3lZY2g3bjZiQVZXRlhKVHZudHEwazZUVg?oc=5"
+        },
+        {
+          "source": "Khmer Times",
+          "title": "UNESCO recommends traditional Khmer Wedding for Intangible Cultural Heritage Listing (VIDEO)",
+          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNdU1QQ3R4WmtrcWlNeFlJeTQ2TWpUUkVnc3VvQmx5VmxlYnZuSzE0TThfSEhWSFMzVlBfazlmTmZzUFEwTDlzVVVmcVdHMnF3OW0teUdFbHJudktKTWJGRU5DM2ZrdTVJd0gyeU9sb1RaaU9BOGdlXzZHRFlYSlBfalM1THFKSnZ1TkZwb1doWFlQRGJEdTg0ZkpQM1NpUHNrNVRGUnFuN1MxbmhpOXRpdG5jeExhWVpCcTN1VTVld09wdw?oc=5"
+        }
+      ],
+      "media": [],
+      "global": true,
+      "title_km": "សារពិសេសរបស់សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត អំពីការចុះបញ្ជី «អាពាហ៍ពិពាហ៍ខ្មែរ» ក្នុងបញ្ជីយូណេស្កូ",
+      "title_en": "Special Message from Samdech Moha Borvor Thipadei Hun Manet on UNESCO Listing of Traditional Khmer Wedding",
+      "brief_km": "យូណេស្កូ បានផ្តល់អនុសាសន៍ ឬបានចុះបញ្ជី «អាពាហ៍ពិពាហ៍ខ្មែរ» ប្រពៃណី ទៅក្នុងបញ្ជីតំណាងនៃបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ។ សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត បានថ្លែងសារពិសេសក្នុងឱកាសនេះ។ ប្រភពព័ត៌មានទាំងពីរមានការរាយការណ៍ខុសគ្នាបន្តិចបន្តួច ដោយប្រភពមួយចែងថាជាការចុះបញ្ជីបានជោគជ័យ ហើយប្រភពមួយទៀតចែងថាជាការផ្តល់អនុសាសន៍ឱ្យចុះបញ្ជី។ មិនទាន់មានការរាយការណ៍អំពីផលប៉ះពាល់ផ្ទាល់សម្រាប់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅក្នុងអត្ថបទនៅឡើយទេ។",
+      "brief_en": "UNESCO has recommended or successfully inscribed the traditional \"Khmer Wedding\" on the Representative List of the Intangible Cultural Heritage of Humanity. Samdech Moha Borvor Thipadei Hun Manet delivered a special message on this occasion. The news outlets differ slightly, with one reporting a successful inscription and the other stating UNESCO recommended the listing. No direct link to further impacts for people in Cambodia or Southeast Asia has been reported yet in the text.",
+      "ai": "gemini-3.6-flash",
+      "checked": true
     },
     {
       "key": "ad4a02d6d3",

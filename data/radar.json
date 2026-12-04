@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-04T04:15:39+00:00",
+  "updated": "2026-12-04T04:30:31+00:00",
   "lists": {
     "km": [
       {
-        "key": "965adf4986",
-        "title": "អបអរសាទរ « អាពាហ៍ពិពាហ៍ខ្មែរ » ជាសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការយូណេស្កូ",
+        "key": "e66f529252",
+        "title": "ប្រសាសន៏ លោកជំទាវ ពេជ ចន្ទមុនី្ន ៖ «អាពាហ៍ពិពាហ៍ខ្មែរ» ជាសម្បត្តិបេតិកភណ្ឌ វប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការយូណេស្កូ។",
         "lang": "km",
         "outlets": 8,
         "growth": 0,
@@ -17,14 +17,14 @@
         ],
         "sensitive": false,
         "heat": 19.0,
-        "latest": "2026-12-04T04:13:35+00:00",
+        "latest": "2026-12-04T04:29:46+00:00",
         "refs": [
           {
             "source": "TVK",
-            "link": "https://www.youtube.com/watch?v=B5KObrLNO50",
-            "title": "អបអរសាទរ « អាពាហ៍ពិពាហ៍ខ្មែរ » ជាសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការយូណេស្កូ",
-            "origin": "youtube",
-            "summary": ""
+            "link": "https://t.me/TVKCambodia/142890",
+            "title": "ប្រសាសន៏ លោកជំទាវ ពេជ ចន្ទមុនី្ន ៖ «អាពាហ៍ពិពាហ៍ខ្មែរ» ជាសម្បត្តិបេតិកភណ្ឌ វប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការយូណេស្កូ។",
+            "origin": "telegram",
+            "summary": "សូមអោយកូនខ្មែរបន្តថែរក្សា ប្រពៃណីទំនៀមទម្លាប់នេះ បន្តដល់កូនចៅជំនាន់ក្រោយ ដើម្បីបេតិកភណ្ឌវប្បធម៌នេះនៅតែមានជីវិតរស់រវើកក្នុងសង្គមខ្មែរ ។"
           },
           {
             "source": "Post Khmer",
@@ -76,6 +76,13 @@
             "summary": ""
           },
           {
+            "source": "TVK",
+            "link": "https://www.youtube.com/watch?v=B5KObrLNO50",
+            "title": "អបអរសាទរ « អាពាហ៍ពិពាហ៍ខ្មែរ » ជាសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការយូណេស្កូ",
+            "origin": "youtube",
+            "summary": ""
+          },
+          {
             "source": "Fresh News",
             "link": "https://t.me/freshnewsasia/311061",
             "title": "អបអរសាទរ ខួបលើកទី២ ក្រមាខ្មែរ បានដាក់បញ្ចូលក្នុងបញ្ជីតំណាងនៃបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ របស់អង្គការយូណេស្កូ",
@@ -95,16 +102,15 @@
             "title": "ចំណេះដឹងទូទៅ៖ ចំនួនសម្បត្តិបេតិកភណ្ឌកម្ពុជា ដែលចុះបញ្ជីនៅអង្គការយូណេស្កូ",
             "origin": "telegram",
             "summary": "Join Channel & Reel CoolApp"
-          },
-          {
-            "source": "Kampuchea Thmey",
-            "link": "https://t.me/kampucheathmeytv/22091",
-            "title": "នៅថ្ងៃទី៥ ខែធ្នូ ខាងមុខនេះ នឹងមានការរៀបចំព្រឹត្តិការណ៍សំខាន់ចំនួនពីរ នៅពហុកីឡដ្ឋានជាតិអូឡាំពិក និងផ្លូវថ្មើរជើងចតុមុខ ដើម្បីអបអរសាទរការដាក់បញ្ចូល «អាពាហ៍ពិពាហ៍ខ្មែរ» ក្នុងបញ្ជីបេតិកភណ្ឌវប្បធម៌អរូបីនៃម",
-            "origin": "telegram",
-            "summary": "📲 Telegram ​| 🎥 TikTok | 🎞 YouTube"
           }
         ],
         "media": [
+          {
+            "type": "video",
+            "link": "https://t.me/TVKCambodia/142890",
+            "source": "TVK",
+            "published": "2026-12-04T04:29:46+00:00"
+          },
           {
             "type": "video",
             "link": "https://www.youtube.com/watch?v=B5KObrLNO50",
@@ -122,19 +128,13 @@
             "link": "https://t.me/kampucheathmeytv/22096",
             "source": "Kampuchea Thmey",
             "published": "2026-12-04T02:29:20+00:00"
-          },
-          {
-            "type": "video",
-            "link": "https://t.me/freshnewsasia/311064",
-            "source": "Fresh News",
-            "published": "2026-12-04T02:11:43+00:00"
           }
         ],
         "official": true
       },
       {
-        "key": "687e987b02",
-        "title": "សារសម្ដេចតេជោ ៖ សម្តេចតេជោ ហ៊ុន សែន ថ្លែង កោតសរសើរ ចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និង ហិរញ្ញវត្ថុ និងអង្គភាពប្រមូលពន្ធ ទាំងពន្ធគយ និង ពន្ធដារ ដែលបានខិតខំប្រឹងប្រែង ដើម្បីធានាស្ថិរភាព និងភាពធន់នៃស",
+        "key": "9b6380a761",
+        "title": "ចំណូលពន្ធដារ១១ខែសម្រេចបានជាង៣ពាន់លានដុល្លារ ខណៈចំណូលពីពន្ធគយសម្រចបានជាង២ពាន់លានដុល្លារ។ សម្តេចតេជោ ហ៊ុន សែន ប្រធានព្រឹទ្ទសភា ថ្លែងកោតសរសើរ ចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និងអង្គភាពប្រមូលពន្ធ ទាំង",
         "lang": "km",
         "outlets": 5,
         "growth": 0,
@@ -145,9 +145,23 @@
         ],
         "countries": [],
         "sensitive": false,
-        "heat": 12.0,
-        "latest": "2026-12-04T04:12:33+00:00",
+        "heat": 11.98,
+        "latest": "2026-12-04T04:16:51+00:00",
         "refs": [
+          {
+            "source": "Kampuchea Thmey",
+            "link": "https://t.me/kampucheathmeytv/22100",
+            "title": "ចំណូលពន្ធដារ១១ខែសម្រេចបានជាង៣ពាន់លានដុល្លារ ខណៈចំណូលពីពន្ធគយសម្រចបានជាង២ពាន់លានដុល្លារ។ សម្តេចតេជោ ហ៊ុន សែន ប្រធានព្រឹទ្ទសភា ថ្លែងកោតសរសើរ ចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និងអង្គភាពប្រមូលពន្ធ ទាំង",
+            "origin": "telegram",
+            "summary": "😀 Telegram ​| 🎥 TikTok | 🎞 YouTube"
+          },
+          {
+            "source": "CNC",
+            "link": "https://t.me/cnc_hotnews/130293",
+            "title": "🔴 ផ្សាយបន្ត សារសម្ដេចតេជោ ៖ សម្តេចតេជោ ហ៊ុន សែន ថ្លែង កោតសរសើរ ចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និង ហិរញ្ញវត្ថុ និងអង្គភាពប្រមូលពន្ធ ទាំងពន្ធគយ និង ពន្ធដារ ដែលបានខិតខំប្រឹងប្រែង ដើម្បីធានាស្ថិរភាព ",
+            "origin": "telegram",
+            "summary": "ថ្ងៃសុក្រ ១០រោច ខែកត្តិក ឆ្នាំមមី អដ្ឋស័ក ពុទ្ធសករាជ ២៥៧០ ត្រូវនឹងថ្ងៃទី៤ ខែធ្នូ ឆ្នាំ២០២៦"
+          },
           {
             "source": "TVK",
             "link": "https://t.me/TVKCambodia/142889",
@@ -163,20 +177,6 @@
             "summary": ""
           },
           {
-            "source": "Kampuchea Thmey",
-            "link": "https://t.me/kampucheathmeytv/22098",
-            "title": "សម្តេចតេជោ ហ៊ុន សែន ថ្លែងកោតសរសើរ ចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និងហិរញ្ញវត្ថុ និងអង្គភាពប្រមូលពន្ធ ទាំងពន្ធគយ និងពន្ធដារ ដែលបានខិតខំប្រឹងប្រែង ដើម្បីធានាស្ថិរភាព និងភាពធន់នៃសាច់ប្រាក់។",
-            "origin": "telegram",
-            "summary": "😀 Telegram ​| 🎥 TikTok | 🎞 YouTube"
-          },
-          {
-            "source": "CNC",
-            "link": "https://t.me/cnc_hotnews/130290",
-            "title": "វីដេអូ៖ សារសម្ដេចតេជោ ៖ សម្តេចតេជោ ហ៊ុន សែន ថ្លែង កោតសរសើរ ចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និង ហិរញ្ញវត្ថុ និងអង្គភាពប្រមូលពន្ធ ទាំងពន្ធគយ និង ពន្ធដារ ដែលបានខិតខំប្រឹងប្រែង ដើម្បីធានាស្ថិរភាព និងភ",
-            "origin": "telegram",
-            "summary": "ថ្ងៃទី៤ ខែធ្នូ ឆ្នាំ២០២៦"
-          },
-          {
             "source": "Post Khmer",
             "link": "https://t.me/khmerpost/54967",
             "title": "សារសម្ដេចតេជោ ៖ សម្តេចតេជោ ហ៊ុន សែន ថ្លែង កោតសរសើរ ចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និង ហិរញ្ញវត្ថុ និងអង្គភាពប្រមូលពន្ធ ទាំងពន្ធគយ និង ពន្ធដារ ដែលបានខិតខំប្រឹងប្រែង ដើម្បីធានាស្ថិរភាព និងភាពធន់នៃស",
@@ -189,9 +189,29 @@
             "title": "សារពិសេស៖ សម្តេចតេជោ ហ៊ុន សែន ថ្លែងកោតសរសើរ ចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និងហិរញ្ញវត្ថុ និងអង្គភាពប្រមូលពន្ធ ទាំងពន្ធគយ និងពន្ធដារ ដែលបានខិតខំប្រឹងប្រែង ដើម្បីធានាស្ថិរភាព និងភាពធន់នៃសាច់ប្រាក់",
             "origin": "telegram",
             "summary": "ថ្ងៃសុក្រ ១០រោច ខែកត្តិក ឆ្នាំមមី អដ្ឋស័ក ពុទ្ធសករាជ ២៥៧០ ត្រូវនឹងថ្ងៃទី៤ ខែធ្នូ ឆ្នាំ២០២៦ Website | Facebook | Telegram | TikTok"
+          },
+          {
+            "source": "Kampuchea Thmey",
+            "link": "https://t.me/kampucheathmeytv/22098",
+            "title": "សម្តេចតេជោ ហ៊ុន សែន ថ្លែងកោតសរសើរ ចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និងហិរញ្ញវត្ថុ និងអង្គភាពប្រមូលពន្ធ ទាំងពន្ធគយ និងពន្ធដារ ដែលបានខិតខំប្រឹងប្រែង ដើម្បីធានាស្ថិរភាព និងភាពធន់នៃសាច់ប្រាក់។",
+            "origin": "telegram",
+            "summary": "😀 Telegram ​| 🎥 TikTok | 🎞 YouTube"
+          },
+          {
+            "source": "CNC",
+            "link": "https://t.me/cnc_hotnews/130290",
+            "title": "វីដេអូ៖ សារសម្ដេចតេជោ ៖ សម្តេចតេជោ ហ៊ុន សែន ថ្លែង កោតសរសើរ ចំពោះរាជរដ្ឋាភិបាល ក្រសួងសេដ្ឋកិច្ច និង ហិរញ្ញវត្ថុ និងអង្គភាពប្រមូលពន្ធ ទាំងពន្ធគយ និង ពន្ធដារ ដែលបានខិតខំប្រឹងប្រែង ដើម្បីធានាស្ថិរភាព និងភ",
+            "origin": "telegram",
+            "summary": "ថ្ងៃទី៤ ខែធ្នូ ឆ្នាំ២០២៦"
           }
         ],
         "media": [
+          {
+            "type": "video",
+            "link": "https://t.me/kampucheathmeytv/22100",
+            "source": "Kampuchea Thmey",
+            "published": "2026-12-04T04:16:51+00:00"
+          },
           {
             "type": "video",
             "link": "https://t.me/TVKCambodia/142889",
@@ -209,12 +229,6 @@
             "link": "https://t.me/btvnewscambodia/353750",
             "source": "BTV",
             "published": "2026-12-04T03:54:46+00:00"
-          },
-          {
-            "type": "video",
-            "link": "https://t.me/kampucheathmeytv/22098",
-            "source": "Kampuchea Thmey",
-            "published": "2026-12-04T03:52:36+00:00"
           }
         ],
         "official": true
@@ -224,7 +238,7 @@
         "title": "សម្ដេចតេជោ ហ៊ុន សែន អញ្ជើញបើកសម័យប្រជុំលើកទី៦ ព្រឹទ្ធសភានីតិកាលទី៥ ដើម្បីពិនិត្យ និងសម្រេច ទៅលើរបៀបវារៈចាំបាច់មួយចំនួន",
         "lang": "km",
         "outlets": 2,
-        "growth": -1,
+        "growth": 0,
         "tips": 0,
         "topics": [
           "economy"
@@ -233,7 +247,7 @@
           "cambodia"
         ],
         "sensitive": false,
-        "heat": 6.91,
+        "heat": 6.89,
         "latest": "2026-12-04T03:12:38+00:00",
         "refs": [
           {
@@ -292,7 +306,7 @@
         ],
         "countries": [],
         "sensitive": false,
-        "heat": 4.28,
+        "heat": 4.26,
         "latest": "2026-12-03T07:34:32+00:00",
         "refs": [
           {
@@ -330,11 +344,110 @@
     ],
     "en": [
       {
+        "key": "7e34e84147",
+        "title": "Cambodia urges families to pass on the meaning of Khmer wedding rites after UNESCO listing",
+        "lang": "en",
+        "outlets": 6,
+        "growth": 1,
+        "tips": 0,
+        "topics": [
+          "economy",
+          "people"
+        ],
+        "countries": [
+          "cambodia",
+          "thailand"
+        ],
+        "sensitive": false,
+        "heat": 15.48,
+        "latest": "2026-12-03T16:15:40+00:00",
+        "refs": [
+          {
+            "source": "Phnom Penh Post",
+            "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNem1ENWdldi1VWjV3SldDcU5BYWJ5dGFhZzRXY0VGQ01yNHBXeExHbDQySUdWdm1pQmRSdnItVHc2Rk54eHZ0VDBaUkgtVWp1N21ldWN4UGhSd0NYQzlTMEJ5eFREVjM3YWJweFJQNUdKc1JrRUlmYjBLTFZnMzI4MmZZTUtlLVdFLXhWa3NOTWNNWVkwMGpLWXRwX0pITVJEcl9VMUdRS0cxdklwMlkwUXQ0WGstZURmSDZqQVdLZEFZcjc1?oc=5",
+            "title": "Cambodia urges families to pass on the meaning of Khmer wedding rites after UNESCO listing",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "Cambodianess",
+            "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPSXVoYU9qZ1c3cmw2RUlnOEE4QXNzRmxPblpMZXpwRHd0RmY1WDhjRkdHQW5LT0xHVkVUZ09VeC1hZ2FzT0FUMjVtRGNKSDFYU0EyVF9hc2ZrbVQ4bUVlRndabVU4emU5dUlhYzg1SVhWM0VtcXByRVJ6RkR3b0ZKZS1Ycnl2VDcx?oc=5",
+            "title": "Embassies Celebrate Khmer Wedding UNESCO Listing",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "Khmer Times",
+            "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPeFFnYlRwVjhUNWg4SnhjQTFISWFDeXlHc2RRR3VneFNPemNsNDR0Qzc2MEdqcm10ODZ5dnRzTVJsdWpHUm9mMHZIaFk5M0x6emdQbGJDRVhtMktQTmczdUEtOGtyWWdjYnk5aGZxSl83U25DVEJHcVRmbGx5TU05a3BSUXhTUllnVnBtSG40NWZva2xEM2lvbjRKUUtPZHVlZVJ2SU9hdlRZa2c?oc=5",
+            "title": "Khmer wedding inscribed on UNESCO Intangible Cultural Heritage List",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "BTV",
+            "link": "https://t.me/BTVNEWSGlobal/9780",
+            "title": "TRADITIONAL KHMER WEDDING INSCRIBED ON UNESCO’S INTANGIBLE CULTURAL HERITAGE LIST",
+            "origin": "telegram",
+            "summary": "FOLLOW US Facebook | Telegram"
+          },
+          {
+            "source": "Kiripost",
+            "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMjYtcUF2MXNuVXA2VTY5a3R0Ykp1VDcxUkpWSG1aQ25MOGhtQ2xoMHRia3FXWlRtNVpuOG5MM0dGVVR3LUZNbjlNQ2lxNDd1WmFwNTZDT0c1ZEp1WklqT0dvSmVaRUNOVi1yZEtjTDhlRDZSNGVMX2xNQkdyRVJlTEdQWm1QMlBmX3M1b2ZIM2tHQQ?oc=5",
+            "title": "Khmer Wedding Traditions Inscribed on UNESCO Heritage List",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "Thai PBS World",
+            "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9iQ0VBay1fcE0yZmU2VUQ3dVRkWlFwOE9BQTdzLUR4aG1tSjl3NTgxZU1mV01jYVJOa1BtNnVLWWlLeVZGdGZhZGxhUGVmTjI2S3Fadzl3?oc=5",
+            "title": "UNESCO inscribes traditional Thai dress as intangible cultural heritage",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "BTV",
+            "link": "https://t.me/BTVNEWSGlobal/9776",
+            "title": "UNESCO INSCRIBES “TRADITIONAL KHMER WEDDING” ON INTANGIBLE CULTURAL HERITAGE LIST",
+            "origin": "telegram",
+            "summary": "December 2, 2026 - The United Nations Educational, Scientific and Cultural Organization (UNESCO) has announced that Traditional Khmer Wedding has been inscribed on its Representative List of the Intangible Cultural Heritage of Humanity, following an official decision by the Intergovernmental Committ"
+          },
+          {
+            "source": "Khmer Times",
+            "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQMzEtZ3l6MnVJcFRTZWNqS245cVA3YlBKNVlhWWJXTXp3VkpkY2JoeEtHSzkzSHhxMEVWSWVGeVlPMlR5NGlQY09qRnExU0F1NFFVYTcydG5FV2kzNHQ3cEw5bkkwOEJMdVJzUlpfNU9jM1hENzh0ZzNXaHNUU2ZaZUctUmlLZWZMb0RscFJMdTFEVHJzVVZfRTlaXzhsM0c1akVoa0cxdjV5ai1zYXJCSVhGcHoxY2ZMTVUteDln?oc=5",
+            "title": "Traditional Khmer Wedding Inscribed on UNESCO Intangible Cultural Heritage List (VIDEO)",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "Phnom Penh Post",
+            "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQdktoVTZlcVhCVGdlUjZjQkdKRVliNjd4ekM5dnNIQ185SVRLajgxX2VoNEoyVUdqbVNvUDBwaW1zdHgyUWNGNmdhNEozSWNqMlRxYlFmb3drVFVBZmxpR09WcGIzUGdSalNacS1NZHp6bjV3ZEVYZFlSeVRPMTJaTGtUNVZFWlRrX3ZmdXFwQWdJYlA0dEZocHczZm5LREF3eV9jUmt1T2lCeVc3NEtadjhWRFU?oc=5",
+            "title": "UNESCO says ‘I do’: Traditional Khmer Wedding inscribed on cultural heritage list",
+            "origin": "news",
+            "summary": ""
+          }
+        ],
+        "media": [
+          {
+            "type": "video",
+            "link": "https://t.me/BTVNEWSGlobal/9780",
+            "source": "BTV",
+            "published": "2026-12-02T15:01:50+00:00"
+          },
+          {
+            "type": "photo",
+            "link": "https://t.me/BTVNEWSGlobal/9776",
+            "source": "BTV",
+            "published": "2026-12-02T14:52:10+00:00"
+          }
+        ],
+        "official": false
+      },
+      {
         "key": "dc950e6302",
         "title": "Indonesia energy minister proposes S$0.35/kWh for green electricity exports to S'pore, says 'don't dictate to my country'",
         "lang": "en",
         "outlets": 7,
-        "growth": 3,
+        "growth": 0,
         "tips": 0,
         "topics": [
           "economy"
@@ -344,7 +457,7 @@
           "singapore"
         ],
         "sensitive": false,
-        "heat": 19.05,
+        "heat": 14.53,
         "latest": "2026-12-03T10:50:45+00:00",
         "refs": [
           {
@@ -408,110 +521,6 @@
         "official": false
       },
       {
-        "key": "7e34e84147",
-        "title": "Cambodia urges families to pass on the meaning of Khmer wedding rites after UNESCO listing",
-        "lang": "en",
-        "outlets": 5,
-        "growth": 0,
-        "tips": 0,
-        "topics": [
-          "economy",
-          "people"
-        ],
-        "countries": [
-          "cambodia"
-        ],
-        "sensitive": false,
-        "heat": 12.0,
-        "latest": "2026-12-03T16:15:40+00:00",
-        "refs": [
-          {
-            "source": "Phnom Penh Post",
-            "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNem1ENWdldi1VWjV3SldDcU5BYWJ5dGFhZzRXY0VGQ01yNHBXeExHbDQySUdWdm1pQmRSdnItVHc2Rk54eHZ0VDBaUkgtVWp1N21ldWN4UGhSd0NYQzlTMEJ5eFREVjM3YWJweFJQNUdKc1JrRUlmYjBLTFZnMzI4MmZZTUtlLVdFLXhWa3NOTWNNWVkwMGpLWXRwX0pITVJEcl9VMUdRS0cxdklwMlkwUXQ0WGstZURmSDZqQVdLZEFZcjc1?oc=5",
-            "title": "Cambodia urges families to pass on the meaning of Khmer wedding rites after UNESCO listing",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "Cambodianess",
-            "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPSXVoYU9qZ1c3cmw2RUlnOEE4QXNzRmxPblpMZXpwRHd0RmY1WDhjRkdHQW5LT0xHVkVUZ09VeC1hZ2FzT0FUMjVtRGNKSDFYU0EyVF9hc2ZrbVQ4bUVlRndabVU4emU5dUlhYzg1SVhWM0VtcXByRVJ6RkR3b0ZKZS1Ycnl2VDcx?oc=5",
-            "title": "Embassies Celebrate Khmer Wedding UNESCO Listing",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "Khmer Times",
-            "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPeFFnYlRwVjhUNWg4SnhjQTFISWFDeXlHc2RRR3VneFNPemNsNDR0Qzc2MEdqcm10ODZ5dnRzTVJsdWpHUm9mMHZIaFk5M0x6emdQbGJDRVhtMktQTmczdUEtOGtyWWdjYnk5aGZxSl83U25DVEJHcVRmbGx5TU05a3BSUXhTUllnVnBtSG40NWZva2xEM2lvbjRKUUtPZHVlZVJ2SU9hdlRZa2c?oc=5",
-            "title": "Khmer wedding inscribed on UNESCO Intangible Cultural Heritage List",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "BTV",
-            "link": "https://t.me/BTVNEWSGlobal/9780",
-            "title": "TRADITIONAL KHMER WEDDING INSCRIBED ON UNESCO’S INTANGIBLE CULTURAL HERITAGE LIST",
-            "origin": "telegram",
-            "summary": "FOLLOW US Facebook | Telegram"
-          },
-          {
-            "source": "Kiripost",
-            "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMjYtcUF2MXNuVXA2VTY5a3R0Ykp1VDcxUkpWSG1aQ25MOGhtQ2xoMHRia3FXWlRtNVpuOG5MM0dGVVR3LUZNbjlNQ2lxNDd1WmFwNTZDT0c1ZEp1WklqT0dvSmVaRUNOVi1yZEtjTDhlRDZSNGVMX2xNQkdyRVJlTEdQWm1QMlBmX3M1b2ZIM2tHQQ?oc=5",
-            "title": "Khmer Wedding Traditions Inscribed on UNESCO Heritage List",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "BTV",
-            "link": "https://t.me/BTVNEWSGlobal/9777",
-            "title": "FIRST LADY PICH CHANMONY DESCRIBES THE “TRADITIONAL KHMER WEDDING” AS A TREASURED CULTURAL HERITAGE",
-            "origin": "telegram",
-            "summary": "December 2, 2026 - Cambodian First Lady Dr. Pich Chanmony Hun Manet has described the traditional Khmer wedding as a treasured cultural heritage that embodies the nation's identity, ancestral beliefs, traditions and enduring family values, following its inscription on UNESCO’s Representative List of"
-          },
-          {
-            "source": "BTV",
-            "link": "https://t.me/BTVNEWSGlobal/9776",
-            "title": "UNESCO INSCRIBES “TRADITIONAL KHMER WEDDING” ON INTANGIBLE CULTURAL HERITAGE LIST",
-            "origin": "telegram",
-            "summary": "December 2, 2026 - The United Nations Educational, Scientific and Cultural Organization (UNESCO) has announced that Traditional Khmer Wedding has been inscribed on its Representative List of the Intangible Cultural Heritage of Humanity, following an official decision by the Intergovernmental Committ"
-          },
-          {
-            "source": "Khmer Times",
-            "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQMzEtZ3l6MnVJcFRTZWNqS245cVA3YlBKNVlhWWJXTXp3VkpkY2JoeEtHSzkzSHhxMEVWSWVGeVlPMlR5NGlQY09qRnExU0F1NFFVYTcydG5FV2kzNHQ3cEw5bkkwOEJMdVJzUlpfNU9jM1hENzh0ZzNXaHNUU2ZaZUctUmlLZWZMb0RscFJMdTFEVHJzVVZfRTlaXzhsM0c1akVoa0cxdjV5ai1zYXJCSVhGcHoxY2ZMTVUteDln?oc=5",
-            "title": "Traditional Khmer Wedding Inscribed on UNESCO Intangible Cultural Heritage List (VIDEO)",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "Phnom Penh Post",
-            "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQdktoVTZlcVhCVGdlUjZjQkdKRVliNjd4ekM5dnNIQ185SVRLajgxX2VoNEoyVUdqbVNvUDBwaW1zdHgyUWNGNmdhNEozSWNqMlRxYlFmb3drVFVBZmxpR09WcGIzUGdSalNacS1NZHp6bjV3ZEVYZFlSeVRPMTJaTGtUNVZFWlRrX3ZmdXFwQWdJYlA0dEZocHczZm5LREF3eV9jUmt1T2lCeVc3NEtadjhWRFU?oc=5",
-            "title": "UNESCO says ‘I do’: Traditional Khmer Wedding inscribed on cultural heritage list",
-            "origin": "news",
-            "summary": ""
-          }
-        ],
-        "media": [
-          {
-            "type": "video",
-            "link": "https://t.me/BTVNEWSGlobal/9780",
-            "source": "BTV",
-            "published": "2026-12-02T15:01:50+00:00"
-          },
-          {
-            "type": "photo",
-            "link": "https://t.me/BTVNEWSGlobal/9777",
-            "source": "BTV",
-            "published": "2026-12-02T14:52:44+00:00"
-          },
-          {
-            "type": "photo",
-            "link": "https://t.me/BTVNEWSGlobal/9776",
-            "source": "BTV",
-            "published": "2026-12-02T14:52:10+00:00"
-          }
-        ],
-        "official": false
-      },
-      {
         "key": "45118c399a",
         "title": "UOB-Kay Hian, Azalea data breaches hit 172,000 individuals",
         "lang": "en",
@@ -525,7 +534,7 @@
           "singapore"
         ],
         "sensitive": false,
-        "heat": 9.89,
+        "heat": 9.87,
         "latest": "2026-12-04T02:54:40+00:00",
         "refs": [
           {
@@ -536,8 +545,8 @@
             "summary": ""
           },
           {
-            "source": "The Mighty 790 KFGO",
-            "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOeEw0WGJrQTh6U1ZORnk4LWlmV29GYW1sd2oxdFk1dTBhZEZzeUY4MnQ3TFhlV19NbGtoVnpTSUl3RzNMaUpnQ2VYMF9ncFFLRnpYZkVxY0IwMm4zRXdBN3otUERJUE1vTWR2d2FBRkZaV2JKazhOU3QtS2h4dExQd09sQWxWdGNMaEd3cEw1ZGZYUHJseEE?oc=5",
+            "source": "101 WIXX",
+            "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNRW5WTC1KZkRqVll4cTFuc19VcWd4ZEtxNU90S2dXR0VLMFZ1bDdkVHk4S3JBZHBDVlpZSDk5Mi1xZjZ1VE9YRmFYRGZOQ183NkV2TnV3V0ZkYXYwXzVXd2hFZ0dtYlhlNjdZSE1pM0NPYnFxWFFWVFEyanJPUjNjN00tdnlxcEpQc2tmdGxCQjBqbjhwSWc?oc=5",
             "title": "Singapore’s UOB-Kay Hian says data breach exposed 85,000 clients",
             "origin": "news",
             "summary": ""
@@ -555,60 +564,47 @@
             "title": "Data breach at Azalea Investment Management, UOB Kay Hian affects about 172,000 users",
             "origin": "news",
             "summary": ""
-          },
-          {
-            "source": "The Straits Times",
-            "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNeUdpUGFfc0VrdGwtSEpHUjdHTFFnNWlVdDZELTRmV3Q1R2ZrTmRtdmd0ekdieFIwcWJRanNNVEtrTUVFUDVzSVoxWXNvNjZ4aUg0a1JiUEhvZXNZMDFmM0RrQ0NpMWY4REdlMkExYTlSRzdXQUpONE1aWUtDMk1wY2lpLWpqRFRvWlRsd2wwRzNiUmt5aVdsUENDMDZxZjNZWHlndU40WTJuNXU1dGRtRjNicFVrVVNtZTRadHZRc1Q2NmhGSUFVTXlpN3d2UTUtVU5Vc01SM0lTUm44V1FCNEZMRXM?oc=5",
-            "title": "Azalea Investment Management hit by cybersecurity incident, about 87,000 users’ data affected",
-            "origin": "news",
-            "summary": ""
           }
         ],
         "media": [],
         "official": false
       },
       {
-        "key": "18bbd88684",
-        "title": "Cambodian PM Orders Investigation Into Nationals Reportedly Duped Into Fighting for Russia in Ukraine",
+        "key": "2b2b86c49c",
+        "title": "Cambodia opens new peace museum shaped like a landmine to highlight UXO risks",
         "lang": "en",
-        "outlets": 4,
+        "outlets": 3,
         "growth": 0,
         "tips": 0,
         "topics": [
-          "invest"
+          "travel",
+          "useful"
         ],
         "countries": [
           "cambodia"
         ],
         "sensitive": true,
-        "heat": 9.78,
-        "latest": "2026-12-03T13:38:51+00:00",
+        "heat": 8.46,
+        "latest": "2026-12-03T22:00:44+00:00",
         "refs": [
           {
-            "source": "The Diplomat – Asia-Pacific Current Affairs Magazine",
-            "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNTVdKeDJTUWZCaWhQZ2daRC04NXJSNmxJeTdOdi11UlUzMVFrd09adVNfNnYzcDBLX1pYNEFyV3Zxd2ZSOWZ1NkdvM2VqNDNQS0JZTVVCaE00RXhnclIwSGYtWDU5aXFER2xmMF85T0pNTGxRblZ5aTE0UUJrQ3BCU1dHNW9tVm9ZNEVHNGJCMmN6dU9xcUd6QmhRUklPcHZHOG92dUhEeHZjWnVOYXlpR0FRNjVLWHdXQXFJc3BhbUFzTDViVkVYWW5pLWtscTQ?oc=5",
-            "title": "Cambodian PM Orders Investigation Into Nationals Reportedly Duped Into Fighting for Russia in Ukraine",
+            "source": "The Peninsula Qatar",
+            "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQczVUZXhhcVdIR3FCblR4Q1FqYVJjbjZKZ1padFl0eE1GX1M4Zks4QTJDSUdnVUpOTzJaOW04eUEyRmhrZ3J2QlJod05zNndSM0RvQ1BpZUYzM3FsY09VaHd5SHBkRjg1a3IzY3dtRXAtdE9zeEdiMTRsXzgtWVN3TXZvcjhVbUZNdDV3b1o2bDJpdTZVTy11VUM5RlliaEhDeE9ma0ZEaE93OEhzeFFUZUg2ZmwtNWhmUFhxRHBQUERSS2Ri?oc=5",
+            "title": "Cambodia opens new peace museum shaped like a landmine to highlight UXO risks",
             "origin": "news",
             "summary": ""
           },
           {
-            "source": "The Independent",
-            "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOZE9XUUpHWTk3ZzRjV3cwUnhuYlhsMmNMUHFaQzdka1h0M1d0cFphX19vc0pQXzRPdzQ1V3ZsS2pSM1ctbW8xLUduRi1UR095ckZyWXBzN3djM0I4QWd4TW9MekhxWUpaRDZqNnNlejNhWDRZSmNPX0llaHlSek1XZVVoajJ4by1UX0JkZFlJVDZrY2s5T2hGZXVpNA?oc=5",
-            "title": "Cambodia to investigate claim man ‘duped’ by Russia to fight Ukraine",
+            "source": "Xinhua",
+            "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9Eek9JNHVRUF9ESzRjMDFXeFdGY0hkQkxqaHA2bklqN0hkNmp3UV9LRzNzcGt2Sk92Tl9WSkNiTGtzX25IYndxU1Q2dUxSWlU3X2FDOVV3dmtsallQRURpOE5DeGJadVg3YW9yd2tERFktRFBPU1NCcFBuakM?oc=5",
+            "title": "Cambodia opens peace museum highlighting UXO risks",
             "origin": "news",
             "summary": ""
           },
           {
-            "source": "South China Morning Post",
-            "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPRHNPaEZrLXJJWkpZaVVfLU5uYXJPazEtbWhVOWtSUmRub2FSMEpRRVFEdXl4QWJYMlUzbkUtNXd1a0xKN0Jzc0htUXlyR25aSWNVdnVJdVVZLXlLdnNoaGRLOW5lVE5nX3NzWFliUDFQdldiS3BXY3Ita251aFVqOGR3WW1ZNU9wU0lYeWJ0MFY3N1RqdUptTjJkVXZFVFBxWXd1d0tCdnVxRXY2ZGZnMGJtd21BSEhtOFVJQURDRU7SAcABQVVfeXFMTnV1MHNOVnNianhKOF9hb2FIaXYwMG1UeWZJMmFxZHZfM1dyQVRVZl9oR1JGZDZzQm9BZHQ4S1RaU3dvQlZ3cWt6NWpUcHl3eTAtY0VkNHNjLUJaS013dmpPOWJtR00xTzRic080VVJwVld6UXFpdFZFRTRnZEh5LVFmOVhLSHBwdllhX3JaZWxadGJjaXE4VUJsVS1XcE44ajd5dW1mR1BoZlEwaHMzMGFzWXo3RWlFbTVVcFVFcVhY?oc=5",
-            "title": "Cambodia investigates viral plea from man forced to fight in Ukraine war",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "ABC27",
-            "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPemJsbXo3ODJwTUFpSUNET2w5bmVtS0hwWndDWm5rQURNSUI5RmR2RGlNeVFObFFaN2pOMzh2MjBEdVg1alBleG4zUGh6TjU0MnU0TGtxanZ5MHpaRjQzWUQzTDREVm1fZS14T3N5MlFWM2ZJV2lGaVNlSFpOODhiaWQybW1HeVlrR0xsQ09kSksyTDZ2UWtmczRDbW52ZzMxbTg0SWhvQWxNWF9ObDlnXzFlSVcxb2RNUURHTDQ5SEdMQWxT0gHEAUFVX3lxTE96Ymxtejc4MnBNQWlJQ0RPbDluZW1LSHBad0NabmtBRE1JQjlGZHZEaU15UU5sUVo3ak4zOHYyMER1WDVqUGV4bjNQaHpONTQydTRMa3FqdnkwelpGNDNZRDNMNERWbV9lLXhPc3kyUVYzZklXaUZpU2VIWk44OGJpZDJtbUd5WWtHTGxDT2RKSzJMNnZRa2ZzNENtbnZnMzFtODRJaG9BbE1YX05sOWdfMWVJVzFvZE1RREdMNDlIR0xBbFM?oc=5",
-            "title": "Cambodia to investigate viral plea purportedly from man forced to fight in Ukraine",
+            "source": "NHKニュース",
+            "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1WaVVSMDJ2ODd2WUxHMUJwN0ZtdDVCYzVFV0FqQnd0Rjlvc3lJQV85bGRzdkZCT0VBTDE0WHY5dFBsVUJSa3ByX2dPR2pEU2lzSWc5OWNEajVaM29wS2NYc2pSaw?oc=5",
+            "title": "Cambodia opens Japan-backed peace museum",
             "origin": "news",
             "summary": ""
           }
@@ -617,54 +613,43 @@
         "official": false
       },
       {
-        "key": "316a9f05ef",
-        "title": "Nepal declares dead 3,915 people missing after flood",
+        "key": "6cdf45ded7",
+        "title": "SAS and Bangkok Airways Codeshare Opens Up Thai and Cambodian Destinations on a Single Ticket",
         "lang": "en",
-        "outlets": 4,
+        "outlets": 3,
         "growth": 0,
         "tips": 0,
         "topics": [
-          "people"
+          "travel"
         ],
-        "countries": [],
+        "countries": [
+          "cambodia",
+          "thailand"
+        ],
         "sensitive": false,
-        "heat": 9.49,
-        "latest": "2026-12-03T22:11:12+00:00",
+        "heat": 7.32,
+        "latest": "2026-12-03T08:18:56+00:00",
         "refs": [
           {
-            "source": "Borneo Bulletin",
-            "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNamRnbVQ3dm5vcUI0dVIzRE16UEpRVkxjTkxVeGFiSVRRZ1FMTER2UDZldkFPTk95R0xkU3ZET1FGcHI1MDFKMG5rUlFvb2R0cFRaZjVGcjdidnVINS03Q3YzYzk4d2gzblVPVHFRQ1pCRW5TN1JCYU9nVWt6ekR6U042dXFRTVBMUkE?oc=5",
-            "title": "Nepal declares dead 3,915 people missing after flood",
+            "source": "Business Traveller",
+            "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1Nd3pNaHNiN2oxZnQ0TVExYllZSVVGU01YbkpFTE1yeXJ5ZWtBREhSa3pDRHZoLVIyODNyYnBhTF9xZlphaDI1ZjhTcVF1OFdGRnN3UzhBRHlqWDhwd2xJZUpfckZLMjJTZmRzUnJSbmxlVWpadzlKbg?oc=5",
+            "title": "SAS and Bangkok Airways Codeshare Opens Up Thai and Cambodian Destinations on a Single Ticket",
             "origin": "news",
             "summary": ""
           },
           {
-            "source": "Inquirer – Global Nation",
-            "link": "https://globalnation.inquirer.net/351211/3915-missing-people-after-august-flood-in-nepal-now-declared-dead",
-            "title": "3,915 missing people after August flood in Nepal now declared dead",
-            "origin": "news",
-            "summary": "KATHMANDU, Nepal – Nepal has declared dead 3,915 missing people after a catastrophic glacial flood in August, the national disaster authority said Thursday, one of the worst natural disasters to hit the Himalayan nation. The dead include hundreds of foreigners, many of whom were on holiday when the "
-          },
-          {
-            "source": "Straits Times – Asia",
-            "link": "https://www.straitstimes.com/asia/nepal-declares-dead-thousands-missing-since-august-floods",
-            "title": "Nepal declares dead thousands missing since August floods",
-            "origin": "news",
-            "summary": "KATHMANDU, Dec 3 - Nepal has declared dead thousands of people missing since August's devastating floods, the head of the country's disaster authority said on Thursday, raising the toll in the country's worst disaster since the 2015 earthquake."
-          },
-          {
-            "source": "Kiripost",
-            "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNMDkyZkdDUGlHNEZEOXBqX0k1cTUxWU4zcHUxT19FalhMWkREeFY4NFhCRFllZldzYXBqNmxlWllDemJCZ2JlRHg5cjcxeTZibEdIdWVQM2R1WEZRaV91ZHJhamRwalRmVnB5ZHBXdEtpaTVaWGU2UmVxSFE0NzliR2hyQnprWnIxbml0NFEyeDlZWFhQZUZCZ0VTTm5pcTFiZDNITFNXamRhODBBX3E2ZWF0X2wtSzM0YkN2VmY5TGdyeEVHa1Jz?oc=5",
-            "title": "Nepal Declares Thousands Missing in August Floods Dead, Clearing Way for Closure, Death Certificates",
+            "source": "TravelWires",
+            "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMThhVGZEM3VYNDdGNUR0eTNUTG9DVmhiem1FOGs3c0JMdXROdHpXMHJUYlkyMzY4bUlHWV9sR09YS1g3NVNZVlI0cm1ldW5hTTdkTEJtR3JZWHhLRm92TFpvYlRQYlRXTlhvZlVsVDdnbnVGZWFxTjlGcDdYT0pRalJCaDlzUXlfTWYzUDhUX09Rdw?oc=5",
+            "title": "SAS and Bangkok Airways Sign Codeshare for Thailand Flights",
             "origin": "news",
             "summary": ""
           },
           {
-            "source": "Straits Times – Asia",
-            "link": "https://www.straitstimes.com/asia/south-asia/nepal-death-toll-jumps-to-5366-in-august-flood-disaster-authority",
-            "title": "Nepal declares dead 3,915 people missing after flood",
+            "source": "Scandasia",
+            "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPX091cnhBT3FvbzNOUkR3c3FTSGtpNmY3amZLTXhlU3F2UUlhLTZaam1mMUhIS0RvRTM2d0RQMUY2ZUJDekRHbmlCbjRrX0RjN2VqdHFOTmRuQU43bnRoSXVhaWxhUG1Nd29qMHBOSUFCUDFLZnZNVXVZMTY0QkVsMjA4UQ?oc=5",
+            "title": "SAS and Bangkok Airways team up on flights via Bangkok",
             "origin": "news",
-            "summary": "Nepal had earlier collected 1,451 bodies, of which only 112 have been formally identified."
+            "summary": ""
           }
         ],
         "media": [],
@@ -675,19 +660,19 @@
   "tips": [],
   "all": [
     {
+      "key": "e66f529252",
+      "outlets": 8
+    },
+    {
+      "key": "7e34e84147",
+      "outlets": 6
+    },
+    {
       "key": "dc950e6302",
       "outlets": 7
     },
     {
-      "key": "965adf4986",
-      "outlets": 8
-    },
-    {
-      "key": "687e987b02",
-      "outlets": 5
-    },
-    {
-      "key": "7e34e84147",
+      "key": "9b6380a761",
       "outlets": 5
     },
     {
@@ -703,20 +688,12 @@
       "outlets": 4
     },
     {
-      "key": "18bbd88684",
-      "outlets": 4
-    },
-    {
-      "key": "316a9f05ef",
-      "outlets": 4
+      "key": "87bafe60e1",
+      "outlets": 3
     },
     {
       "key": "89493e8c46",
       "outlets": 4
-    },
-    {
-      "key": "4003642066",
-      "outlets": 3
     },
     {
       "key": "2b2b86c49c",
@@ -727,20 +704,24 @@
       "outlets": 3
     },
     {
-      "key": "4f517c5cd6",
-      "outlets": 2
+      "key": "4afc7756bf",
+      "outlets": 3
     },
     {
       "key": "6cdf45ded7",
       "outlets": 3
     },
     {
-      "key": "6ec1cd1008",
+      "key": "92c7d3d0d9",
+      "outlets": 2
+    },
+    {
+      "key": "eb5b2eb93e",
       "outlets": 3
     },
     {
-      "key": "92c7d3d0d9",
-      "outlets": 2
+      "key": "a49b27ce72",
+      "outlets": 3
     },
     {
       "key": "dfe1b82f95",
@@ -751,15 +732,19 @@
       "outlets": 2
     },
     {
-      "key": "7ff29b3512",
+      "key": "4003642066",
+      "outlets": 2
+    },
+    {
+      "key": "58368f80bc",
+      "outlets": 3
+    },
+    {
+      "key": "652db3a960",
       "outlets": 3
     },
     {
       "key": "bbbcf65c95",
-      "outlets": 2
-    },
-    {
-      "key": "87bafe60e1",
       "outlets": 2
     },
     {
@@ -775,19 +760,15 @@
       "outlets": 2
     },
     {
-      "key": "35ae8fefc2",
-      "outlets": 2
-    },
-    {
-      "key": "98ced2c2d3",
-      "outlets": 2
-    },
-    {
       "key": "1d85621b52",
       "outlets": 2
     },
     {
       "key": "f3ca4e3197",
+      "outlets": 2
+    },
+    {
+      "key": "a165401c65",
       "outlets": 2
     },
     {
@@ -799,7 +780,15 @@
       "outlets": 2
     },
     {
+      "key": "f3fd80ced7",
+      "outlets": 2
+    },
+    {
       "key": "75040ec8e1",
+      "outlets": 2
+    },
+    {
+      "key": "b680425cc0",
       "outlets": 2
     },
     {
@@ -811,27 +800,11 @@
       "outlets": 2
     },
     {
-      "key": "3e4d2f273a",
+      "key": "6ec1cd1008",
       "outlets": 2
     },
     {
-      "key": "a9f98f41d5",
-      "outlets": 2
-    },
-    {
-      "key": "d628ec4f4c",
-      "outlets": 2
-    },
-    {
-      "key": "35c789befb",
-      "outlets": 2
-    },
-    {
-      "key": "d22deefb5c",
-      "outlets": 2
-    },
-    {
-      "key": "915b8872df",
+      "key": "46251e7db4",
       "outlets": 2
     },
     {
@@ -843,23 +816,27 @@
       "outlets": 2
     },
     {
-      "key": "17cde68dad",
-      "outlets": 2
-    },
-    {
-      "key": "64bc98165d",
-      "outlets": 2
-    },
-    {
-      "key": "4afc7756bf",
-      "outlets": 2
-    },
-    {
       "key": "4b935385c5",
       "outlets": 2
     },
     {
       "key": "22f6373fd3",
+      "outlets": 2
+    },
+    {
+      "key": "7cfad94697",
+      "outlets": 2
+    },
+    {
+      "key": "995159f13d",
+      "outlets": 2
+    },
+    {
+      "key": "7ff29b3512",
+      "outlets": 2
+    },
+    {
+      "key": "cfe571d8b2",
       "outlets": 2
     }
   ]
