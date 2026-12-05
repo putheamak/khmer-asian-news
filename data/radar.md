@@ -1,19 +1,20 @@
-# Khmer-Asian News · talking points (2026-12-05T06:07:00+00:00 UTC)
+# Khmer-Asian News · talking points (2026-12-05T06:32:36+00:00 UTC)
 
 Stories several independent outlets are covering now. Khmer first, then English.
 
 ## Khmer
 
-1. **WATCH VIDEO : ជំនួបមិត្តភាព អបអរសាទរ «អាពាហ៍ពិពាហ៍ខ្មែរ» ជាបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ របស់អង្គការយូណេស្កូ រវាង FCA និង AMS បញ្ចប់ដោយជោគជ័យ និងរីករាយ** (4 outlets · people · cambodia · 🏛 state media)
+1. **ពិធីអបអរសាទរ «អាពាហ៍ពិពាហ៍ខ្មែរ» ជាសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការយូណេស្កូ** (4 outlets · people · cambodia · 🏛 state media)
+   - [TVK](https://www.youtube.com/watch?v=_JpCUPnIt9s)
    - [Fresh News](https://t.me/freshnewsasia/311186)
-   - [TVK](https://www.youtube.com/watch?v=B5KObrLNO50)
    - [Post Khmer](https://t.me/khmerpost/54966)
    - [Bayon TV](https://t.me/bayontv/12374)
+   - [TVK](https://www.youtube.com/watch?v=B5KObrLNO50)
    - [TVK](https://www.youtube.com/watch?v=_TZUGV-wqzY)
+   - 🎬 video to embed (credit TVK): https://www.youtube.com/watch?v=_JpCUPnIt9s
    - 🎬 video to embed (credit Fresh News): https://t.me/freshnewsasia/311186
    - 🎬 video to embed (credit TVK): https://www.youtube.com/watch?v=B5KObrLNO50
    - 🎬 video to embed (credit Post Khmer): https://t.me/khmerpost/54966
-   - 📷 photo to embed (credit Bayon TV): https://t.me/bayontv/12374
 2. **ទិញសព្វាវុធ ផលិតដ្រូន ដើម្បីទប់ទល់ ការឈ្លានពានរបស់បរទេស កម្ពុជាចំណាយថវិកា ប្រមាណ១ពាន់លានដុល្លារ ជាមួយការឧបត្ថម្ភផ្ទាល់ ៣០០លានដុល្លារ ពីសម្ដេចតេជោ ហ៊ុន សែន** (2 outlets · economy · cambodia · ⚠️ sensitive)
    - [DAP News](https://dap-news.com/national/2026/12/05/651891/)
    - [Hang Meas](https://www.youtube.com/watch?v=88V69sJowbY)
@@ -33,19 +34,19 @@ Stories several independent outlets are covering now. Khmer first, then English.
 
 ## English
 
-5. **OECD cuts PH ’26 growth forecast to 2.5%** (5 outlets · economy · philippines, indonesia)
-   - [Inquirer – Business](https://business.inquirer.net/624154/oecd-cuts-ph-26-growth-forecast-to-2-5)
-   - [Borneo Bulletin](https://news.google.com/rss/articles/CBMihAFBVV95cUxORS0zZUc5T081VjFvVGRPM1dwZFE3WWhUbDBPUzVXM1NJdmMzVHpjall3dkJRYlpqdDliTzZKZk9BRzRJOGFZemxQRTdvSlc0Vl9DYTNJLV9yMDNNN3U5b3kwZWkyZ1lTSUpFeW9pSUxwaXpPb2pEUzc3dVRJYTRseHpDeFg?oc=5)
-   - [Straits Times – Business](https://www.straitstimes.com/business/economy/oecd-hikes-global-growth-outlook-despite-energy-shock)
-   - [CEO Magazyn](https://news.google.com/rss/articles/CBMigAFBVV95cUxQd01tb1FwcWFUQ2ZTczJYV1NXTlduQ0c1aXZXektPUlZhMjQ4WVVNMjhod1hRVHVkMERYSk91ZFl6ZDB6bEtmVmR4bUhIM3pzMmlIT3ktSkUwOVRVR1czalZTbXh4LUx0ZTJhSXNjcFdGVEIzb25HdE92SC0yZ1hseA?oc=5)
-   - [Bangkok Post – Business](https://www.bangkokpost.com/business/general/3366486/oecd-lifts-global-growth-outlook-despite-energy-shock)
-6. **Singapore unlikely to import Indonesian electricity at 27-cent price tag** (7 outlets · economy · singapore, indonesia)
+5. **Singapore unlikely to import Indonesian electricity at 27-cent price tag** (6 outlets · economy · singapore, indonesia)
    - [The Jakarta Post](https://news.google.com/rss/articles/CBMiwAFBVV95cUxQYmxNN3E0WU00NDN5aFhLRWcwQmdnaTFSWE9ZWk9fVnJqM3J1Wk9xVFRmaGo5eTdwOU9ORF96REJsbFZJaUxrVUcwZjZUMnRVNjlDQnhuYl9wcmdnS2w0NVdnTk41MHlBSG9kQkZIb3hQOTJWbl9oWkN6MkMydmt5TFRqSlc1eGM1c0N1UWJ5WjVES0N4a2FkUUVjSm1oZTVOWG5iRVVaekR0bXRJZGI0Wmg0Yk9LSEFwdTc0eUI2WHI?oc=5)
    - [The Business Times](https://news.google.com/rss/articles/CBMivAFBVV95cUxOMXd1Wlg5NUJJR0dnZUpNc0s2SHM5MTdBWXRCdjJjcFFMSFJlNEYwYURCWnBoamRUOWgyb0hfd0dXMnpXRlo5LU9BY1lPaDhXQXRVNUNEc3RnMW1NRzRYMV9UZmI2WkZKQU1kelpFOXhELVlzRWp3Snd0eFkzaTFIX1F2RjV5R3d5UVJzUFRfcUhGWW1FYlRVTzVPRUVYZ2VBZDBBenVvSzFfQTJfX3BrRDhJQ1lDUjFBNmhfRw?oc=5)
    - [Straits Times – Asia](https://www.straitstimes.com/asia/se-asia/singapore-unlikely-to-import-electricity-from-indonesia-at-proposed-price-of-27-us-centskwh-meti)
    - [CNA Asia](https://www.channelnewsasia.com/singapore/meti-indonesia-electricity-energy-import-bahlil-27-cents-kwh-6604956)
    - [Mothership](https://news.google.com/rss/articles/CBMickFVX3lxTE5CY25fZnYyTjVVSllvbi1ZcWlmTFVaRjJ6RzVlaFdRaThickpFVV9aSldfbVFGblExNHRLTnl5UVNOMFFVdmwtVTVWX0RwUmxzYTlLRHdLWlhHRzAyUjFLT3hiem0xUXY4VDU3dTJTLTA3Zw?oc=5)
    - [Indonesia Business Post](https://news.google.com/rss/articles/CBMiywFBVV95cUxQZHFzZUJPMHJwQzZhRVFBT0RZdzB6VmV6ZWMzQ1BhdFBmc0xrQ211NWRUbFhfYjBNOHR6UjAxdmFKVzJZUVJvRGhJb28wcFFXdXhXNzJNUjloZTNFMWgtTFlSOWpsNVFtZHRfdFQ5Vzhyd1VrdzZQTkJNRnkzSktFSV94eWpadVl0c2htenF2XzIzNkk3eGdwSWk3UllpX251b241dkFvTHBnZ2dMTGJ5b0lYdDNIajlKU3FSZ3dYcUl6OGplSkpvUFc4aw?oc=5)
+6. **ASEAN delegation visits West Bengal to explore trade, investment opportunities** (5 outlets · economy, invest, travel · asean)
+   - [ET Manufacturing](https://news.google.com/rss/articles/CBMi5wFBVV95cUxPRXlLNnM4d2lqa1ZSUkRYNXhxYzBqZEhoMFJmSWlad21hZkdEQXVRT0NzOXpoMi01NnE0VEFwazNhUHZmeXBjak4yenFqc19acHJyajkyLUl3N0lUS2dDOGNyMTRWc2FweksxVmg5XzI3OVhVbXc3MVN5X3BsQnRtOEd0UzJvUS1LYnI5bXdpTzBvSDJteGdlNUdxZmpJMUVOSndDZTZIT2hVS2xqQ1N5SHlCVWhPSlY0TXBLTVMzMjlXNVdBV2JVTmtTV2pRa2V6TmtXRGNGS19TWVhtcnZjT1pzcjVjZXfSAewBQVVfeXFMTjF0eDZ1RW00RWtrVW9GeXo3Um5PZG15bUI4QTZuYUZJUHM4cVA0U3lzUjN1NkFZM1NIN0pZMUJlVEJKd1QtTmpGNDNsQVRwOFF3cXRFbVFaQTNxR0NfU05jbkV3OVhsVktBaUdZMldGWmdCdHJoekZ5bTNETjNSVnRNMjlYVnEwbVdCdE9MbGoza1c0MG9SY3ZXaUZxUlFFSTRYXzF3QUV2MWhCR2hSNFlnLVlQbTJVZTNTVWlsU25PaXhDeWhMelZZRkQxX1NGMER1MWk2RVNsNjJ4ME13WTBMMUJBdEFwNGh5QzM?oc=5)
+   - [ET Government](https://news.google.com/rss/articles/CBMi4gFBVV95cUxQZFdrQXU0S055UnRTU2dVSjZKOE5yd1dTNTkweHNTRHJkZUxXb2d4Q1JTdWhQczROWUpKLXp6b0ZGY3Q4TlduOWo5QWNWdUFhMUQ0cHhBZ2FzX3NGTmhuY0tFQWxFNXNObkVfbl95X0FnZFhoTF9Mc3hjTHBLbXVJSE55aXdDTWFiOEhVQzVIamJWZzJDRmNuaTVGeFVsRU43SmtsWUYyNmI3MFZONFk3TzJ6ZmE1ZUVXV0w0ZGJZVkkwcDBYSEVmVDVpb2p6ZE85cU9aUHhXTlpPVUIxZWdJUVN30gHnAUFVX3lxTFBBdmRKX1BFSlNZTHlRQ3QzNXV5U044Q1AtZERLVmZGVUlLb1dGTEZiZjc4THRoTkU2azZ1MmFmT2pELWFQRFUxWEoweWFCakVtbEVTRXZrSXpKRWFXQzJmNEJ3T0NoVnNiZDQwOFBMeUhPeU11VnFXV0NOQTNnQzVZZlNoME9OU3dyU1NvTlB5QjUwOUJjWDNBN2RsdGx5VnBDc3d4dEZYSjdmVlZEMFBlYU80RTNidWFaNFN0ck53anlfSmZPd215ektPZ0ZjVjk5dmdrTmxpTEM4b3RtOVlmQ3pWX0ZkSQ?oc=5)
+   - [Rediff MoneyWiz](https://news.google.com/rss/articles/CBMiqAFBVV95cUxOLWdqS0s0RWh2Zk9GZ2NXSTFTX1VLUGhuN0t0eXljTkdBZmFpNlY5NUVFZUFOSno3M0VQYnBraDkxRHJZcE1ZYW9ZSV9obE1hTE9zQlRSaGpraldlbG5hN2J1VS1oS2YyOFlVdzlnOGQzbkZuVG9VQm5BajVTVkVCRWpFbzBpX21RdjZCM2dIeHdaeXJ2ZE00cmdCWXlzU0NNVGktcnU4SVPSAa4BQVVfeXFMUERrRVNSNTEweGZXT3pXQ0JkTk1LTVZBYVd1RTR5aFc5TjVNQnc0akR5TWdrZDEtRzVEYmxvc2VWQ0ZwR2EtdUJFS1ltY3cyYVdHWkp0RnRCbnRSUVl5WURxVUtOcHgxLWpnUG1oOGk1V2ptdDlnVHVZTWhtVmZlNkxGOWFVdVNad0hVLXgxZWVkaE96Snl5cFdkSUdPUHhFMTI0RjdHcVprVEZFdDJB?oc=5)
+   - [ThePrint](https://news.google.com/rss/articles/CBMivwFBVV95cUxNRnNsd1RjbVFiMVNqQUpKZGNjUVlZVVlMZW5HZ0owa1N1ZnJCNVNzMGxJMUJpNXdRNFdtRmNmVHl4VkpoNjJSN1JESHZaOU5ISzBKc3NTLWFfZGl3MTBJb1IxLXpNTlI2WmV6OUFBYi13T0FoU2ZaRm9fUGlZNDFJbG8tYW1MY3NmX0xKYnp4NWlPZWE1bFJUZ3VpcndmS08xWlBhckt0QjVVbFRCbGlSRXVGUXFIZmZhbnBONjNTWdIBxAFBVV95cUxNNnlrbXJxTWtmMmh1RmcwckN6VnNHRFExYUZfTlVpdnJRanpyUkx1YTZvMlc4aTFtMkJBbjByOURLM09JYUQ1d294WjBQbDR2QzBmWkJKaUp4d3hXdVdoOXc5bDdWV012UHNoWWxBZlhWWUpiRmZ6aTFaNjFsUkdBSXBNSHJTZWtpSUJBQWlpeGROZjVCXzR2T05Pd0VrRllhWFlpdTFyVjJOOEJvZVJIUmZqdG95MkdSazludVRjSzdPTEhJ?oc=5)
+   - [News On AIR](https://news.google.com/rss/articles/CBMitwFBVV95cUxOckthTjd6SnpjaVZTZUNmZDhmTFNiZWhJU2FLQnRLdm9ubW1wZy1NbXlDS3NuaklKeUFYaFRaZE1UbEZUY0JWRDJkZ0RXZVR6bDBGMGhuMlgwRnc3TVhjdVQ0VWIzTU5mRHpEWG5WOXB3Rk5aa3I2WDFSVjl4NWRWYkg3bHp2dUdGSENiT19KUXRBZzQ4MHdVNTVvdmF6NG14MjdLbW5sbVFWOVFHbU1BWVA3STI1NVk?oc=5)
 7. **MAS issues statement on cybersecurity incidents at Azalea Investment Management and UOB Kay Hian** (5 outlets · invest · —)
    - [FX News Group](https://news.google.com/rss/articles/CBMi2wFBVV95cUxQak41Zi1qSnNBejRkVUFNQWg2UEdnRENQUWk1TFFlMHF5YU1ZNnptWHNVY2dZaVFfQ29yMzlaT1NuNlJlVnN6a1B6aXZVeHNrY0hyOHJRNmxqQnhSYVZQU1llbUdmLUl6b3g0cEFYaFlkY0RMX0hLWk0wMnljWWFqTG5aOXlpSWJJRHotZU4xYTItNFhJRzNNOVk4ZEpONTdpbWVfdHlwSnB5R0V2cVdzc182WWx2YXlOdGNNVldrZ2x0V1ZWSGh5U0ZRSjZGU1YzaDktMlJueEhaVjg?oc=5)
    - [CNA](https://t.me/cnalatest/23445)

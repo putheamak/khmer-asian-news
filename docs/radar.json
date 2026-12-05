@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-05T06:07:00+00:00",
+  "updated": "2026-12-05T06:32:36+00:00",
   "stories": [
     {
       "key": "5c1801639c",
       "lang": "km",
-      "title": "WATCH VIDEO : ជំនួបមិត្តភាព អបអរសាទរ «អាពាហ៍ពិពាហ៍ខ្មែរ» ជាបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ របស់អង្គការយូណេស្កូ រវាង FCA និង AMS បញ្ចប់ដោយជោគជ័យ និងរីករាយ",
+      "title": "ពិធីអបអរសាទរ «អាពាហ៍ពិពាហ៍ខ្មែរ» ជាសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការយូណេស្កូ",
       "outlets": 8,
       "topics": [
         "people"
@@ -13,19 +13,19 @@
         "cambodia"
       ],
       "official": true,
-      "latest": "2026-12-05T06:05:05+00:00",
+      "latest": "2026-12-05T06:14:12+00:00",
       "first": "2026-12-03T07:34:32+00:00",
       "refs": [
+        {
+          "source": "TVK",
+          "title": "ពិធីអបអរសាទរ «អាពាហ៍ពិពាហ៍ខ្មែរ» ជាសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការយូណេស្កូ",
+          "link": "https://www.youtube.com/watch?v=_JpCUPnIt9s"
+        },
         {
           "source": "Fresh News",
           "title": "WATCH VIDEO : ជំនួបមិត្តភាព អបអរសាទរ «អាពាហ៍ពិពាហ៍ខ្មែរ» ជាបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ របស់អង្គការយូណេស្កូ រវាង FCA និង AMS បញ្ចប់ដោយជោគជ័យ និងរីករាយ",
           "link": "https://t.me/freshnewsasia/311186",
           "snip": "Join Channel & Reel CoolApp"
-        },
-        {
-          "source": "TVK",
-          "title": "អបអរសាទរ « អាពាហ៍ពិពាហ៍ខ្មែរ » ជាសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការយូណេស្កូ",
-          "link": "https://www.youtube.com/watch?v=B5KObrLNO50"
         },
         {
           "source": "Post Khmer",
@@ -64,16 +64,17 @@
       ],
       "media": [
         {
-          "type": "photo",
-          "link": "https://t.me/bayontv/12374",
-          "source": "Bayon TV",
-          "published": "2026-12-03T23:05:23+00:00"
+          "type": "video",
+          "link": "https://www.youtube.com/watch?v=_JpCUPnIt9s",
+          "source": "TVK",
+          "published": "2026-12-05T06:14:12+00:00"
         }
       ],
       "region": "cambodia",
       "global": false,
       "merged": [
         "0b4d84c05d",
+        "1610e4c628",
         "5951c20496",
         "7e34e84147",
         "9077be9c17",
@@ -284,78 +285,6 @@
       "published": "2026-12-03T10:50:45+00:00"
     },
     {
-      "key": "c25fd97b9b",
-      "lang": "en",
-      "title": "ASEAN delegation visits West Bengal to explore cooperation in trade, tourism and investment",
-      "outlets": 5,
-      "topics": [
-        "economy",
-        "invest",
-        "travel"
-      ],
-      "countries": [
-        "asean"
-      ],
-      "official": false,
-      "latest": "2026-12-04T15:59:15+00:00",
-      "first": "2026-12-03T15:19:19+00:00",
-      "refs": [
-        {
-          "source": "News On AIR",
-          "title": "ASEAN delegation visits West Bengal to explore cooperation in trade, tourism and investment",
-          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOckthTjd6SnpjaVZTZUNmZDhmTFNiZWhJU2FLQnRLdm9ubW1wZy1NbXlDS3NuaklKeUFYaFRaZE1UbEZUY0JWRDJkZ0RXZVR6bDBGMGhuMlgwRnc3TVhjdVQ0VWIzTU5mRHpEWG5WOXB3Rk5aa3I2WDFSVjl4NWRWYkg3bHp2dUdGSENiT19KUXRBZzQ4MHdVNTVvdmF6NG14MjdLbW5sbVFWOVFHbU1BWVA3STI1NVk?oc=5"
-        },
-        {
-          "source": "ET Manufacturing",
-          "title": "ASEAN delegation visits West Bengal to explore trade, investment opportunities",
-          "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPRXlLNnM4d2lqa1ZSUkRYNXhxYzBqZEhoMFJmSWlad21hZkdEQXVRT0NzOXpoMi01NnE0VEFwazNhUHZmeXBjak4yenFqc19acHJyajkyLUl3N0lUS2dDOGNyMTRWc2FweksxVmg5XzI3OVhVbXc3MVN5X3BsQnRtOEd0UzJvUS1LYnI5bXdpTzBvSDJteGdlNUdxZmpJMUVOSndDZTZIT2hVS2xqQ1N5SHlCVWhPSlY0TXBLTVMzMjlXNVdBV2JVTmtTV2pRa2V6TmtXRGNGS19TWVhtcnZjT1pzcjVjZXfSAewBQVVfeXFMTjF0eDZ1RW00RWtrVW9GeXo3Um5PZG15bUI4QTZuYUZJUHM4cVA0U3lzUjN1NkFZM1NIN0pZMUJlVEJKd1QtTmpGNDNsQVRwOFF3cXRFbVFaQTNxR0NfU05jbkV3OVhsVktBaUdZMldGWmdCdHJoekZ5bTNETjNSVnRNMjlYVnEwbVdCdE9MbGoza1c0MG9SY3ZXaUZxUlFFSTRYXzF3QUV2MWhCR2hSNFlnLVlQbTJVZTNTVWlsU25PaXhDeWhMelZZRkQxX1NGMER1MWk2RVNsNjJ4ME13WTBMMUJBdEFwNGh5QzM?oc=5"
-        },
-        {
-          "source": "ET Government",
-          "title": "ASEAN delegation visits West Bengal to explore trade, investment opportunities",
-          "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQZFdrQXU0S055UnRTU2dVSjZKOE5yd1dTNTkweHNTRHJkZUxXb2d4Q1JTdWhQczROWUpKLXp6b0ZGY3Q4TlduOWo5QWNWdUFhMUQ0cHhBZ2FzX3NGTmhuY0tFQWxFNXNObkVfbl95X0FnZFhoTF9Mc3hjTHBLbXVJSE55aXdDTWFiOEhVQzVIamJWZzJDRmNuaTVGeFVsRU43SmtsWUYyNmI3MFZONFk3TzJ6ZmE1ZUVXV0w0ZGJZVkkwcDBYSEVmVDVpb2p6ZE85cU9aUHhXTlpPVUIxZWdJUVN30gHnAUFVX3lxTFBBdmRKX1BFSlNZTHlRQ3QzNXV5U044Q1AtZERLVmZGVUlLb1dGTEZiZjc4THRoTkU2azZ1MmFmT2pELWFQRFUxWEoweWFCakVtbEVTRXZrSXpKRWFXQzJmNEJ3T0NoVnNiZDQwOFBMeUhPeU11VnFXV0NOQTNnQzVZZlNoME9OU3dyU1NvTlB5QjUwOUJjWDNBN2RsdGx5VnBDc3d4dEZYSjdmVlZEMFBlYU80RTNidWFaNFN0ck53anlfSmZPd215ektPZ0ZjVjk5dmdrTmxpTEM4b3RtOVlmQ3pWX0ZkSQ?oc=5"
-        },
-        {
-          "source": "Rediff MoneyWiz",
-          "title": "ASEAN Envoys Visit West Bengal to Boost Trade & Tourism",
-          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOLWdqS0s0RWh2Zk9GZ2NXSTFTX1VLUGhuN0t0eXljTkdBZmFpNlY5NUVFZUFOSno3M0VQYnBraDkxRHJZcE1ZYW9ZSV9obE1hTE9zQlRSaGpraldlbG5hN2J1VS1oS2YyOFlVdzlnOGQzbkZuVG9VQm5BajVTVkVCRWpFbzBpX21RdjZCM2dIeHdaeXJ2ZE00cmdCWXlzU0NNVGktcnU4SVPSAa4BQVVfeXFMUERrRVNSNTEweGZXT3pXQ0JkTk1LTVZBYVd1RTR5aFc5TjVNQnc0akR5TWdrZDEtRzVEYmxvc2VWQ0ZwR2EtdUJFS1ltY3cyYVdHWkp0RnRCbnRSUVl5WURxVUtOcHgxLWpnUG1oOGk1V2ptdDlnVHVZTWhtVmZlNkxGOWFVdVNad0hVLXgxZWVkaE96Snl5cFdkSUdPUHhFMTI0RjdHcVprVEZFdDJB?oc=5"
-        },
-        {
-          "source": "ThePrint",
-          "title": "ASEAN envoy delegation visits WB to explore new avenues for boosting trade, tourism ties",
-          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNRnNsd1RjbVFiMVNqQUpKZGNjUVlZVVlMZW5HZ0owa1N1ZnJCNVNzMGxJMUJpNXdRNFdtRmNmVHl4VkpoNjJSN1JESHZaOU5ISzBKc3NTLWFfZGl3MTBJb1IxLXpNTlI2WmV6OUFBYi13T0FoU2ZaRm9fUGlZNDFJbG8tYW1MY3NmX0xKYnp4NWlPZWE1bFJUZ3VpcndmS08xWlBhckt0QjVVbFRCbGlSRXVGUXFIZmZhbnBONjNTWdIBxAFBVV95cUxNNnlrbXJxTWtmMmh1RmcwckN6VnNHRFExYUZfTlVpdnJRanpyUkx1YTZvMlc4aTFtMkJBbjByOURLM09JYUQ1d294WjBQbDR2QzBmWkJKaUp4d3hXdVdoOXc5bDdWV012UHNoWWxBZlhWWUpiRmZ6aTFaNjFsUkdBSXBNSHJTZWtpSUJBQWlpeGROZjVCXzR2T05Pd0VrRllhWFlpdTFyVjJOOEJvZVJIUmZqdG95MkdSazludVRjSzdPTEhJ?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "merged": [
-        "1d577abb10"
-      ],
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1521791136064-7986c2920216?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NHx8YnVzaW5lc3MlMjBoYW5kc2hha2V8ZW58MXwwfHx8MTc5NjM2NjE3N3ww&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/two-people-shaking-hands-n95VMLxqM2I?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Cytonn Photography",
-        "author_page": "https://unsplash.com/@cytonn_photography?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "two people shaking hands",
-        "kind": "topic",
-        "words": "business handshake",
-        "v": 5
-      },
-      "photo_words": "business handshake",
-      "title_km": "គណៈប្រតិភូអាស៊ានបំពេញទស្សនកិច្ចនៅរដ្ឋ West Bengal ដើម្បីស្វែងរកកិច្ចសហប្រតិបត្តិការពាណិជ្ជកម្ម វិនិយោគ និងទេសចរណ៍",
-      "title_en": "ASEAN Delegation Visits West Bengal to Explore Trade, Investment, and Tourism Cooperation",
-      "brief_km": "គណៈប្រតិភូអាស៊ានបានចុះបំពេញទស្សនកិច្ចនៅរដ្ឋ West Bengal។ ទស្សនកិច្ចនេះធ្វើឡើងដើម្បីស្វែងរកឱកាស និងកិច្ចសហប្រតិបត្តិការលើវិស័យពាណិជ្ជកម្ម វិនិយោគ និងទេសចរណ៍។ គណៈប្រតិភូមានគោលបំណងពង្រឹងទំនាក់ទំនងពាណិជ្ជកម្ម និងទេសចរណ៍រវាងភាគីទាំងពីរ។ ចំពោះអត្ថន័យសម្រាប់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់នៅឡើយទេ។",
-      "brief_en": "A delegation of ASEAN envoys has visited West Bengal. The visit aimed to explore new avenues and opportunities for trade, investment, and tourism cooperation. Outlets reported that the delegation sought to boost economic and tourism ties with West Bengal. Regarding what this means for people in Cambodia or Southeast Asia, no direct link has been reported yet.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-03T15:19:19+00:00"
-    },
-    {
       "key": "f824ba0d8f",
       "lang": "km",
       "title": "ARDB ចូលរួមជំរុញការស្រាវជ្រាវ ដើម្បីគាំទ្រការធ្វើបរិវត្តកម្ម សេដ្ឋកិច្ចប្រកបដោយផលិតភាព បរិយាប័ន្ន ភាពធន់ និងចីរភាព”",
@@ -474,6 +403,7 @@
       ],
       "updated": "2026-12-04T12:42:38+00:00",
       "photo_words": "none",
+      "photo_tried": 5,
       "title_km": "កិច្ចប្រជុំទេសចរណ៍ផ្លូវទឹកអាស៊ាន-ឥណ្ឌាលើកដំបូងបានបើកធ្វើឡើងនៅប្រជុំកោះអង់ដាម៉ាន់",
       "title_en": "First ASEAN-India Maritime Tourism Conference Opens in Andaman",
       "brief_km": "ប្រជុំកោះអង់ដាម៉ាន់កំពុងធ្វើជាម្ចាស់ផ្ទះរៀបចំកិច្ចប្រជុំទេសចរណ៍ផ្លូវទឹកអាស៊ាន-ឥណ្ឌា លើកដំបូង។ កិច្ចប្រជុំរវាងអាស៊ាន និងឥណ្ឌានេះ ត្រូវបានប្រកាសបើកជាផ្លូវការហើយ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ចំពោះប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
@@ -481,8 +411,7 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "published": "2026-12-03T08:28:47+00:00",
-      "photo_tried": 5
+      "published": "2026-12-03T08:28:47+00:00"
     },
     {
       "key": "bced0ea8b3",
@@ -798,6 +727,7 @@
       "media": [],
       "region": "asia",
       "global": true,
+      "photo_tried": 5,
       "title_km": "នេប៉ាល់ធ្វើការផ្គូផ្គង DNA លើកដំបូងលើជនរងគ្រោះដោយទឹកជំនន់កាលពីខែសីហា",
       "title_en": "Nepal Makes First DNA Matches of August Flood Victims",
       "brief_km": "ប្រទេសនេប៉ាល់បានធ្វើការផ្គូផ្គង DNA ជាលើកដំបូងលើជនរងគ្រោះដោយសារទឹកជំនន់កាលពីខែសីហា។ ជនបរទេសរាប់រយនាក់ស្ថិតនៅក្នុងចំណោមអ្នកស្លាប់ និងបាត់ខ្លួន។ ប៉ុន្តែមនុស្សទាំង 13 នាក់ដែលត្រូវបានកំណត់អត្តសញ្ញាណតាមរយៈការធ្វើតេស្ត DNA រហូតមកដល់ពេលនេះ គឺជាជនជាតិនេប៉ាល់ទាំងអស់។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ជាមួយប្រទេសកម្ពុជា ឬតំបន់នៅឡើយទេ។",
@@ -805,8 +735,7 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "published": "2026-12-04T06:52:38+00:00",
-      "photo_tried": 5
+      "published": "2026-12-04T06:52:38+00:00"
     },
     {
       "key": "6edb4801a3",
@@ -879,6 +808,78 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-04T04:12:33+00:00"
+    },
+    {
+      "key": "c25fd97b9b",
+      "lang": "en",
+      "title": "ASEAN delegation visits West Bengal to explore trade, investment opportunities",
+      "outlets": 5,
+      "topics": [
+        "economy",
+        "invest",
+        "travel"
+      ],
+      "countries": [
+        "asean"
+      ],
+      "official": false,
+      "latest": "2026-12-04T06:55:35+00:00",
+      "first": "2026-12-03T15:19:19+00:00",
+      "refs": [
+        {
+          "source": "ET Manufacturing",
+          "title": "ASEAN delegation visits West Bengal to explore trade, investment opportunities",
+          "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPRXlLNnM4d2lqa1ZSUkRYNXhxYzBqZEhoMFJmSWlad21hZkdEQXVRT0NzOXpoMi01NnE0VEFwazNhUHZmeXBjak4yenFqc19acHJyajkyLUl3N0lUS2dDOGNyMTRWc2FweksxVmg5XzI3OVhVbXc3MVN5X3BsQnRtOEd0UzJvUS1LYnI5bXdpTzBvSDJteGdlNUdxZmpJMUVOSndDZTZIT2hVS2xqQ1N5SHlCVWhPSlY0TXBLTVMzMjlXNVdBV2JVTmtTV2pRa2V6TmtXRGNGS19TWVhtcnZjT1pzcjVjZXfSAewBQVVfeXFMTjF0eDZ1RW00RWtrVW9GeXo3Um5PZG15bUI4QTZuYUZJUHM4cVA0U3lzUjN1NkFZM1NIN0pZMUJlVEJKd1QtTmpGNDNsQVRwOFF3cXRFbVFaQTNxR0NfU05jbkV3OVhsVktBaUdZMldGWmdCdHJoekZ5bTNETjNSVnRNMjlYVnEwbVdCdE9MbGoza1c0MG9SY3ZXaUZxUlFFSTRYXzF3QUV2MWhCR2hSNFlnLVlQbTJVZTNTVWlsU25PaXhDeWhMelZZRkQxX1NGMER1MWk2RVNsNjJ4ME13WTBMMUJBdEFwNGh5QzM?oc=5"
+        },
+        {
+          "source": "ET Government",
+          "title": "ASEAN delegation visits West Bengal to explore trade, investment opportunities",
+          "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQZFdrQXU0S055UnRTU2dVSjZKOE5yd1dTNTkweHNTRHJkZUxXb2d4Q1JTdWhQczROWUpKLXp6b0ZGY3Q4TlduOWo5QWNWdUFhMUQ0cHhBZ2FzX3NGTmhuY0tFQWxFNXNObkVfbl95X0FnZFhoTF9Mc3hjTHBLbXVJSE55aXdDTWFiOEhVQzVIamJWZzJDRmNuaTVGeFVsRU43SmtsWUYyNmI3MFZONFk3TzJ6ZmE1ZUVXV0w0ZGJZVkkwcDBYSEVmVDVpb2p6ZE85cU9aUHhXTlpPVUIxZWdJUVN30gHnAUFVX3lxTFBBdmRKX1BFSlNZTHlRQ3QzNXV5U044Q1AtZERLVmZGVUlLb1dGTEZiZjc4THRoTkU2azZ1MmFmT2pELWFQRFUxWEoweWFCakVtbEVTRXZrSXpKRWFXQzJmNEJ3T0NoVnNiZDQwOFBMeUhPeU11VnFXV0NOQTNnQzVZZlNoME9OU3dyU1NvTlB5QjUwOUJjWDNBN2RsdGx5VnBDc3d4dEZYSjdmVlZEMFBlYU80RTNidWFaNFN0ck53anlfSmZPd215ektPZ0ZjVjk5dmdrTmxpTEM4b3RtOVlmQ3pWX0ZkSQ?oc=5"
+        },
+        {
+          "source": "Rediff MoneyWiz",
+          "title": "ASEAN Envoys Visit West Bengal to Boost Trade & Tourism",
+          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOLWdqS0s0RWh2Zk9GZ2NXSTFTX1VLUGhuN0t0eXljTkdBZmFpNlY5NUVFZUFOSno3M0VQYnBraDkxRHJZcE1ZYW9ZSV9obE1hTE9zQlRSaGpraldlbG5hN2J1VS1oS2YyOFlVdzlnOGQzbkZuVG9VQm5BajVTVkVCRWpFbzBpX21RdjZCM2dIeHdaeXJ2ZE00cmdCWXlzU0NNVGktcnU4SVPSAa4BQVVfeXFMUERrRVNSNTEweGZXT3pXQ0JkTk1LTVZBYVd1RTR5aFc5TjVNQnc0akR5TWdrZDEtRzVEYmxvc2VWQ0ZwR2EtdUJFS1ltY3cyYVdHWkp0RnRCbnRSUVl5WURxVUtOcHgxLWpnUG1oOGk1V2ptdDlnVHVZTWhtVmZlNkxGOWFVdVNad0hVLXgxZWVkaE96Snl5cFdkSUdPUHhFMTI0RjdHcVprVEZFdDJB?oc=5"
+        },
+        {
+          "source": "ThePrint",
+          "title": "ASEAN envoy delegation visits WB to explore new avenues for boosting trade, tourism ties",
+          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNRnNsd1RjbVFiMVNqQUpKZGNjUVlZVVlMZW5HZ0owa1N1ZnJCNVNzMGxJMUJpNXdRNFdtRmNmVHl4VkpoNjJSN1JESHZaOU5ISzBKc3NTLWFfZGl3MTBJb1IxLXpNTlI2WmV6OUFBYi13T0FoU2ZaRm9fUGlZNDFJbG8tYW1MY3NmX0xKYnp4NWlPZWE1bFJUZ3VpcndmS08xWlBhckt0QjVVbFRCbGlSRXVGUXFIZmZhbnBONjNTWdIBxAFBVV95cUxNNnlrbXJxTWtmMmh1RmcwckN6VnNHRFExYUZfTlVpdnJRanpyUkx1YTZvMlc4aTFtMkJBbjByOURLM09JYUQ1d294WjBQbDR2QzBmWkJKaUp4d3hXdVdoOXc5bDdWV012UHNoWWxBZlhWWUpiRmZ6aTFaNjFsUkdBSXBNSHJTZWtpSUJBQWlpeGROZjVCXzR2T05Pd0VrRllhWFlpdTFyVjJOOEJvZVJIUmZqdG95MkdSazludVRjSzdPTEhJ?oc=5"
+        },
+        {
+          "source": "News On AIR",
+          "title": "ASEAN delegation visits West Bengal to explore cooperation in trade, tourism and investment",
+          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOckthTjd6SnpjaVZTZUNmZDhmTFNiZWhJU2FLQnRLdm9ubW1wZy1NbXlDS3NuaklKeUFYaFRaZE1UbEZUY0JWRDJkZ0RXZVR6bDBGMGhuMlgwRnc3TVhjdVQ0VWIzTU5mRHpEWG5WOXB3Rk5aa3I2WDFSVjl4NWRWYkg3bHp2dUdGSENiT19KUXRBZzQ4MHdVNTVvdmF6NG14MjdLbW5sbVFWOVFHbU1BWVA3STI1NVk?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "merged": [
+        "1d577abb10"
+      ],
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1521791136064-7986c2920216?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NHx8YnVzaW5lc3MlMjBoYW5kc2hha2V8ZW58MXwwfHx8MTc5NjM2NjE3N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/two-people-shaking-hands-n95VMLxqM2I?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Cytonn Photography",
+        "author_page": "https://unsplash.com/@cytonn_photography?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "two people shaking hands",
+        "kind": "topic",
+        "words": "business handshake",
+        "v": 5
+      },
+      "photo_words": "business handshake",
+      "title_km": "គណៈប្រតិភូអាស៊ានបំពេញទស្សនកិច្ចនៅរដ្ឋ West Bengal ដើម្បីស្វែងរកកិច្ចសហប្រតិបត្តិការពាណិជ្ជកម្ម វិនិយោគ និងទេសចរណ៍",
+      "title_en": "ASEAN Delegation Visits West Bengal to Explore Trade, Investment, and Tourism Cooperation",
+      "brief_km": "គណៈប្រតិភូអាស៊ានបានចុះបំពេញទស្សនកិច្ចនៅរដ្ឋ West Bengal។ ទស្សនកិច្ចនេះធ្វើឡើងដើម្បីស្វែងរកឱកាស និងកិច្ចសហប្រតិបត្តិការលើវិស័យពាណិជ្ជកម្ម វិនិយោគ និងទេសចរណ៍។ គណៈប្រតិភូមានគោលបំណងពង្រឹងទំនាក់ទំនងពាណិជ្ជកម្ម និងទេសចរណ៍រវាងភាគីទាំងពីរ។ ចំពោះអត្ថន័យសម្រាប់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់នៅឡើយទេ។",
+      "brief_en": "A delegation of ASEAN envoys has visited West Bengal. The visit aimed to explore new avenues and opportunities for trade, investment, and tourism cooperation. Outlets reported that the delegation sought to boost economic and tourism ties with West Bengal. Regarding what this means for people in Cambodia or Southeast Asia, no direct link has been reported yet.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-03T15:19:19+00:00"
     },
     {
       "key": "dfe1b82f95",
@@ -1044,20 +1045,8 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-04T05:34:42+00:00",
-      "photo_words": "diplomacy handshake business",
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1521791136064-7986c2920216?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8M3x8ZGlwbG9tYWN5JTIwaGFuZHNoYWtlJTIwYnVzaW5lc3N8ZW58MXwwfHx8MTc5NjQxNzE4NHww&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/two-people-shaking-hands-n95VMLxqM2I?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Cytonn Photography",
-        "author_page": "https://unsplash.com/@cytonn_photography?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "two people shaking hands",
-        "kind": "topic",
-        "words": "diplomacy handshake business",
-        "v": 5
-      }
+      "photo_words": "none",
+      "photo_tried": 5
     },
     {
       "key": "1f0de352b3",
@@ -1338,6 +1327,7 @@
       "merged": [
         "a49b27ce72"
       ],
+      "photo_tried": 5,
       "title_km": "ប្រទេសនេប៉ាល់ប្រកាសថាមនុស្សរាប់ពាន់នាក់ដែលបាត់ខ្លួនក្នុងទឹកជំនន់ខែសីហាបានស្លាប់",
       "title_en": "Nepal Declares Missing People from August Floods Dead",
       "brief_km": "អាជ្ញាធរគ្រប់គ្រងគ្រោះមហន្តរាយជាតិនៃប្រទេសនេប៉ាល់បានប្រកាសកាលពីថ្ងៃព្រហស្បតិ៍ថា មនុស្សរាប់ពាន់នាក់ដែលបានបាត់ខ្លួនបន្ទាប់ពីទឹកជំនន់ផ្ទាំងទឹកកកក្នុងខែសីហា ត្រូវបានប្រកាសថាស្លាប់។ សារព័ត៌មាននានាបានរាយការណ៍តួលេខខុសគ្នា ដោយសារព័ត៌មាន Inquirer និង Borneo Bulletin លើកឡើងថាមានចំនួន 3,915 នាក់ ខណៈ Khmer Times រាយការណ៍ថា 3,900 នាក់ ហើយប្រភពផ្សេងទៀតបញ្ជាក់ថារាប់ពាន់នាក់។ គ្រោះមហន្តរាយនេះបានប៉ះពាល់ដល់ជនបរទេសរាប់រយនាក់ ហើយការប្រកាសនេះធ្វើឡើងដើម្បីសម្រួលដល់ការចេញលិខិតបញ្ជាក់ការស្លាប់។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ណាមួយមកកាន់ប្រទេសកម្ពុជា ឬតំបន់អាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
@@ -1345,8 +1335,7 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "published": "2026-12-03T15:19:23+00:00",
-      "photo_tried": 5
+      "published": "2026-12-03T15:19:23+00:00"
     },
     {
       "key": "3dd420554c",
