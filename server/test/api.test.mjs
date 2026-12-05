@@ -172,3 +172,25 @@ test("repost puts a story on the reader's profile; needs sign-in", async () => {
   assert.ok((await api(`/api/users/${me.id}`)).data.reposts.some((r) => r.story === story));
   assert.equal((await api(`/api/reposts/${story}`, { method: "POST", token: a, body: { on: false } })).data.reposts, 0);
 });
+
+test("profile set-up once after sign-up; Telegram sign-in keeps the chosen name; reposts show on the profile", async () => {
+  const id = 700000 + run;
+  const a = await signIn(id, "TgName");
+  let me = (await api("/api/me", { token: a })).data.user;
+  assert.equal(me.setup, false);
+  assert.equal((await api("/api/me", { method: "PATCH", body: { name: "Sokha" } })).status, 401);
+  assert.equal((await api("/api/me", { method: "PATCH", token: a, body: { name: "x" } })).status, 400);
+  assert.equal((await api("/api/me", { method: "PATCH", token: a, body: { name: "Sokha", bio: "call 012 345 678" } })).status, 400);
+  const r = await api("/api/me", { method: "PATCH", token: a, body: { name: "  Sokha   Chan ", bio: "Teacher in Kampot" } });
+  assert.equal(r.status, 200); assert.equal(r.data.user.name, "Sokha Chan"); assert.equal(r.data.user.setup, true);
+  const again = await signIn(id, "TgName");                         // signing in again does not undo the set-up
+  me = (await api("/api/me", { token: again })).data.user;
+  assert.equal(me.name, "Sokha Chan"); assert.equal(me.setup, true); assert.equal(me.bio, "Teacher in Kampot");
+  // a reposted reader post comes with the profile, and the public view hides account-only fields
+  const w = await signIn(1001, "Mak");
+  const post = (await api("/api/posts", { method: "POST", token: w, body: { text: "Market day in Takeo" } })).data.post;
+  await api(`/api/reposts/u${post.id}`, { method: "POST", token: again, body: { on: true } });
+  const pub = (await api(`/api/users/${me.id}`)).data;
+  assert.equal(pub.user.bio, "Teacher in Kampot"); assert.equal(pub.user.setup, undefined);
+  assert.ok(pub.reposted_posts.some((p) => p.id === post.id));
+});

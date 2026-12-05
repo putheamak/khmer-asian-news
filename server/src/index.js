@@ -86,6 +86,7 @@ async function route(req, env) {
   const me = await currentUser(req, env);
   if (m === "GET" && p === "/api/me") return json({ user: me ? publicUser(me, env, true) : null });
   if (m === "POST" && p === "/api/logout") return logout(req, env);
+  if (m === "PATCH" && p === "/api/me") return saveProfile(req, env, me);
   if (m === "GET" && p === "/api/comments") return listComments(url, env, me);
   if (m === "POST" && (mm = p.match(/^\/api\/likes\/([\w-]{1,48})$/))) return like(req, env, me, mm[1]);
   if (m === "POST" && (mm = p.match(/^\/api\/stories\/([\w-]{1,40})\/report$/))) return storyReport(req, env, me, mm[1]);
@@ -113,8 +114,9 @@ async function route(req, env) {
 // ---------- accounts ----------
 const isEditor = (u, env) => !!u && String(env.EDITOR_TG_IDS || "").split(",").map((s) => s.trim()).includes(String(u.tg_id));
 function publicUser(u, env, self = false) {
-  const out = { id: u.id, name: u.name, username: u.username || null, photo: u.photo || null, trusted: !!u.trusted || isEditor(u, env) };
-  if (self) Object.assign(out, { editor: isEditor(u, env), approved: u.approved });
+  const out = { id: u.id, name: u.name, username: u.username || null, photo: u.photo || null, trusted: !!u.trusted || isEditor(u, env),
+    bio: u.bio || "", joined: u.created };
+  if (self) Object.assign(out, { editor: isEditor(u, env), approved: u.approved, setup: u.setup_at != null });
   return out;
 }
 
@@ -142,20 +144,44 @@ async function signInTelegram(req, env) {
   const name = [data.first_name, data.last_name].filter(Boolean).join(" ").slice(0, 60) || "Reader";
   const db = env.DB;
   await db.prepare(`INSERT INTO users (tg_id, name, username, photo, created) VALUES (?1, ?2, ?3, ?4, ?5)
-      ON CONFLICT(tg_id) DO UPDATE SET name = ?2, username = ?3, photo = ?4`)
+      ON CONFLICT(tg_id) DO UPDATE SET username = ?3, photo = ?4,
+        name = CASE WHEN EXISTS (SELECT 1 FROM profiles WHERE user_id = users.id) THEN users.name ELSE ?2 END`)
     .bind(String(data.id), name, data.username || null, data.photo_url || null, now()).run();
-  const user = await db.prepare("SELECT * FROM users WHERE tg_id = ?").bind(String(data.id)).first();
+  const user = await db.prepare(`${USER_SQL} WHERE u.tg_id = ?`).bind(String(data.id)).first();
   const token = [...crypto.getRandomValues(new Uint8Array(24))].map((b) => b.toString(16).padStart(2, "0")).join("");
   await db.prepare("INSERT INTO sessions (token, user_id, expires) VALUES (?, ?, ?)").bind(token, user.id, now() + SESSION_DAYS * DAY).run();
   await db.prepare("DELETE FROM sessions WHERE expires < ?").bind(now()).run();
   return json({ token, user: publicUser(user, env, true) });
 }
 
+const USER_SQL = "SELECT u.*, pr.bio, pr.updated AS setup_at FROM users u LEFT JOIN profiles pr ON pr.user_id = u.id";
+
+// The one-time profile set-up after sign-up (and "Edit profile" later): display name and a short bio.
+export function cleanProfile(body) {
+  const name = String((body && body.name) || "").replace(/\s+/g, " ").trim().slice(0, 40);
+  const bio = String((body && body.bio) || "").replace(/\n{3,}/g, "\n\n").trim().slice(0, 160);
+  if ([...name].length < 2) throw fail("name: at least 2 letters");
+  if (/https?:\/\/|www\.|t\.me\//i.test(name + " " + bio) || PHONE.test(name + " " + bio)) throw fail("no links or phone numbers in the profile");
+  return { name, bio };
+}
+async function saveProfile(req, env, me) {
+  if (!me) throw fail("please sign in", 401);
+  const { name, bio } = cleanProfile(await req.json().catch(() => ({})));
+  await env.DB.batch([
+    env.DB.prepare("UPDATE users SET name = ? WHERE id = ?").bind(name, me.id),
+    env.DB.prepare(`INSERT INTO profiles (user_id, bio, updated) VALUES (?1, ?2, ?3)
+        ON CONFLICT(user_id) DO UPDATE SET bio = ?2, updated = ?3`).bind(me.id, bio, now()),
+  ]);
+  const u = await env.DB.prepare(`${USER_SQL} WHERE u.id = ?`).bind(me.id).first();
+  return json({ user: publicUser(u, env, true) });
+}
+
 async function currentUser(req, env) {
   const h = req.headers.get("Authorization") || "";
   const token = h.startsWith("Bearer ") ? h.slice(7) : "";
   if (!token) return null;
-  return env.DB.prepare(`SELECT u.* FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ? AND s.expires > ?`)
+  return env.DB.prepare(`SELECT u.*, pr.bio, pr.updated AS setup_at FROM sessions s JOIN users u ON u.id = s.user_id
+      LEFT JOIN profiles pr ON pr.user_id = u.id WHERE s.token = ? AND s.expires > ?`)
     .bind(token, now()).first();
 }
 
@@ -236,14 +262,20 @@ async function feed(url, env) {
 }
 
 async function profile(req, env, id) {
-  const u = await env.DB.prepare("SELECT * FROM users WHERE id = ?").bind(id).first();
+  const u = await env.DB.prepare(`${USER_SQL} WHERE u.id = ?`).bind(id).first();
   if (!u || u.banned) throw fail("not found", 404);
   const me = await currentUser(req, env);
   const own = me && (me.id === id || isEditor(me, env));
   const { results } = await env.DB.prepare(`${POST_SQL} WHERE p.user_id = ? AND ${own ? "p.status != 'removed'" : "p.status = 'public'"}
       ORDER BY p.created DESC LIMIT 100`).bind(id).all();
   const rp = await env.DB.prepare("SELECT story, created FROM reposts WHERE user_id = ? ORDER BY created DESC LIMIT 100").bind(id).all();
-  return json({ user: publicUser(u, env), posts: results.map((r) => shape(r, env)), reposts: rp.results });
+  // reposted reader posts come with the post itself, so they show even when they are no longer in the home feed
+  const ids = rp.results.map((r) => /^u(\d+)$/.exec(r.story)).filter(Boolean).map((x) => +x[1]);
+  const rposts = ids.length ? (await env.DB.prepare(`${POST_SQL} WHERE p.status = 'public' AND u.banned = 0 AND p.id IN (${ids.map(() => "?").join(",")})`)
+    .bind(...ids).all()).results.map((r) => shape(r, env)) : [];
+  const out = { user: publicUser(u, env, !!me && me.id === id), posts: results.map((r) => shape(r, env)), reposts: rp.results, reposted_posts: rposts };
+  if (!(me && me.id === id)) for (const k of ["editor", "approved", "setup"]) delete out.user[k];
+  return json(out);
 }
 
 // The writer (or an editor) can change the text, link or topic. The same review rules apply again:

@@ -103,3 +103,11 @@ CREATE TABLE IF NOT EXISTS reposts (
   PRIMARY KEY (story, user_id)
 );
 CREATE INDEX IF NOT EXISTS reposts_user ON reposts (user_id, created);
+
+-- A reader's own profile page, set up once after the first sign-in (a row here = set up done).
+-- The chosen name is also copied into users.name; Telegram sign-in then no longer overwrites it.
+CREATE TABLE IF NOT EXISTS profiles (
+  user_id    INTEGER PRIMARY KEY,
+  bio        TEXT NOT NULL DEFAULT '',
+  updated    INTEGER NOT NULL
+);

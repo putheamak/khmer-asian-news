@@ -45,6 +45,11 @@ When Mak gives a new rule, add it here (with the date) in the same session.
 - Every post (radar, articles, reader posts) has the same 5 buttons below it, in this order (5 Dec):
   ពិភាក្សា Discuss · ផុសឡើងវិញ Repost (to the reader's own profile, sign-in needed) · ចូលចិត្ត Like · រក្សាទុក Save ·
   ចែករំលែក Share (to Telegram, Facebook, copy link; the phone's share menu on phones).
+- Reader pages (5 Dec): right after the first Telegram sign-in the reader sets up their page once (name readers see +
+  short "about me", no phone numbers/links; photo from Telegram). Signing in again never asks again and never
+  overwrites the chosen name. "Edit page" changes it later. Tab "👤 ទំព័រខ្ញុំ My page" sits next to ថ្មីបំផុត.
+  The page has two tabs: ការផុស Posts and 🔁 ការផុសឡើងវិញ Reposts — every repost (radar stories and reader posts)
+  shows there, and the green Repost button follows the reader on every device.
 - Like button shows "ចូលចិត្ត / Like" (4 Dec). YouTube opens in a large player that works on phones (4–5 Dec).
 - Sources open a small card inside the site first (4 Dec). Trending shows top 5 + "Show more" (4 Dec).
 
