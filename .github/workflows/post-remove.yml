@@ -1,0 +1,34 @@
+name: Remove a reader post (editor)
+
+# Editor tool: hides one reader post from the website (status = removed; nothing else is changed).
+# Find the post number with "Posts check (read only)".
+on:
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: "Post number to remove"
+        required: true
+
+jobs:
+  remove:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      POST_ID: ${{ inputs.post_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci --no-audit --no-fund
+      - name: Remove the post
+        run: |
+          case "$POST_ID" in ''|*[!0-9]*) echo "post_id must be a number"; exit 1;; esac
+          ID=$(npx wrangler d1 list --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{process.stdout.write(JSON.parse(s).find(x=>x.name==="khmerasian").uuid)})')
+          sed -i "s/DATABASE_ID/$ID/" wrangler.toml
+          npx wrangler d1 execute khmerasian --remote --command "UPDATE posts SET status = 'removed' WHERE id = $POST_ID"
+          npx wrangler d1 execute khmerasian --remote --command "SELECT id, kind, platform, status FROM posts WHERE id = $POST_ID"
