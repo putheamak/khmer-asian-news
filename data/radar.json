@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-05T05:10:51+00:00",
+  "updated": "2026-12-05T06:07:00+00:00",
   "lists": {
     "km": [
       {
-        "key": "965adf4986",
-        "title": "អបអរសាទរ « អាពាហ៍ពិពាហ៍ខ្មែរ » ជាសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការយូណេស្កូ",
+        "key": "5951c20496",
+        "title": "WATCH VIDEO : ជំនួបមិត្តភាព អបអរសាទរ «អាពាហ៍ពិពាហ៍ខ្មែរ» ជាបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ របស់អង្គការយូណេស្កូ រវាង FCA និង AMS បញ្ចប់ដោយជោគជ័យ និងរីករាយ",
         "lang": "km",
-        "outlets": 3,
+        "outlets": 4,
         "growth": 0,
         "tips": 0,
         "topics": [
@@ -16,9 +16,16 @@
           "cambodia"
         ],
         "sensitive": false,
-        "heat": 7.0,
-        "latest": "2026-12-04T04:13:35+00:00",
+        "heat": 11.0,
+        "latest": "2026-12-05T06:05:05+00:00",
         "refs": [
+          {
+            "source": "Fresh News",
+            "link": "https://t.me/freshnewsasia/311186",
+            "title": "WATCH VIDEO : ជំនួបមិត្តភាព អបអរសាទរ «អាពាហ៍ពិពាហ៍ខ្មែរ» ជាបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ របស់អង្គការយូណេស្កូ រវាង FCA និង AMS បញ្ចប់ដោយជោគជ័យ និងរីករាយ",
+            "origin": "telegram",
+            "summary": "Join Channel & Reel CoolApp"
+          },
           {
             "source": "TVK",
             "link": "https://www.youtube.com/watch?v=B5KObrLNO50",
@@ -51,6 +58,12 @@
         "media": [
           {
             "type": "video",
+            "link": "https://t.me/freshnewsasia/311186",
+            "source": "Fresh News",
+            "published": "2026-12-05T06:05:05+00:00"
+          },
+          {
+            "type": "video",
             "link": "https://www.youtube.com/watch?v=B5KObrLNO50",
             "source": "TVK",
             "published": "2026-12-04T04:13:35+00:00"
@@ -66,12 +79,6 @@
             "link": "https://t.me/bayontv/12374",
             "source": "Bayon TV",
             "published": "2026-12-03T23:05:23+00:00"
-          },
-          {
-            "type": "video",
-            "link": "https://www.youtube.com/watch?v=_TZUGV-wqzY",
-            "source": "TVK",
-            "published": "2026-12-03T22:58:31+00:00"
           }
         ],
         "official": true
@@ -90,7 +97,7 @@
           "cambodia"
         ],
         "sensitive": true,
-        "heat": 6.97,
+        "heat": 6.89,
         "latest": "2026-12-05T04:46:55+00:00",
         "refs": [
           {
@@ -132,7 +139,7 @@
           "cambodia"
         ],
         "sensitive": false,
-        "heat": 6.92,
+        "heat": 6.84,
         "latest": "2026-12-05T04:14:00+00:00",
         "refs": [
           {
@@ -180,7 +187,7 @@
         ],
         "countries": [],
         "sensitive": false,
-        "heat": 4.16,
+        "heat": 4.08,
         "latest": "2026-12-04T07:08:08+00:00",
         "refs": [
           {
@@ -230,11 +237,68 @@
     ],
     "en": [
       {
+        "key": "61b7c11eb7",
+        "title": "OECD cuts PH ’26 growth forecast to 2.5%",
+        "lang": "en",
+        "outlets": 5,
+        "growth": 3,
+        "tips": 0,
+        "topics": [
+          "economy"
+        ],
+        "countries": [
+          "philippines",
+          "indonesia"
+        ],
+        "sensitive": false,
+        "heat": 16.18,
+        "latest": "2026-12-05T02:16:00+00:00",
+        "refs": [
+          {
+            "source": "Inquirer – Business",
+            "link": "https://business.inquirer.net/624154/oecd-cuts-ph-26-growth-forecast-to-2-5",
+            "title": "OECD cuts PH ’26 growth forecast to 2.5%",
+            "origin": "news",
+            "summary": "MANILA, Philippines — The Organization for Economic Cooperation and Development (OECD) has placed the Philippines among the region’s weakest performers this year, further dimming hopes for near-term economic recovery amid price shocks and delays in public investment. In its latest economic outlook, "
+          },
+          {
+            "source": "Borneo Bulletin",
+            "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxORS0zZUc5T081VjFvVGRPM1dwZFE3WWhUbDBPUzVXM1NJdmMzVHpjall3dkJRYlpqdDliTzZKZk9BRzRJOGFZemxQRTdvSlc0Vl9DYTNJLV9yMDNNN3U5b3kwZWkyZ1lTSUpFeW9pSUxwaXpPb2pEUzc3dVRJYTRseHpDeFg?oc=5",
+            "title": "OECD hikes 2026 global growth forecast to 3.2pc",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "Straits Times – Business",
+            "link": "https://www.straitstimes.com/business/economy/oecd-hikes-global-growth-outlook-despite-energy-shock",
+            "title": "OECD hikes global growth outlook despite energy shock",
+            "origin": "news",
+            "summary": "Government support and AI outlays help sustain expansion, but debt and energy risks cloud prospects."
+          },
+          {
+            "source": "CEO Magazyn",
+            "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQd01tb1FwcWFUQ2ZTczJYV1NXTlduQ0c1aXZXektPUlZhMjQ4WVVNMjhod1hRVHVkMERYSk91ZFl6ZDB6bEtmVmR4bUhIM3pzMmlIT3ktSkUwOVRVR1czalZTbXh4LUx0ZTJhSXNjcFdGVEIzb25HdE92SC0yZ1hseA?oc=5",
+            "title": "Indonesia growth outlook: OECD forecasts above 5%",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "Bangkok Post – Business",
+            "link": "https://www.bangkokpost.com/business/general/3366486/oecd-lifts-global-growth-outlook-despite-energy-shock",
+            "title": "OECD lifts global growth outlook despite energy shock",
+            "origin": "news",
+            "summary": "PARIS - The global economy has “defied expectations” by continuing to expand despite the energy shock from the US war against Iran, the OECD said Friday as it raised its GDP forecasts again."
+          }
+        ],
+        "media": [],
+        "official": false
+      },
+      {
         "key": "df8892a919",
         "title": "Singapore unlikely to import Indonesian electricity at 27-cent price tag",
         "lang": "en",
         "outlets": 7,
-        "growth": 1,
+        "growth": 0,
         "tips": 0,
         "topics": [
           "economy"
@@ -244,7 +308,7 @@
           "indonesia"
         ],
         "sensitive": false,
-        "heat": 17.26,
+        "heat": 15.68,
         "latest": "2026-12-05T02:17:52+00:00",
         "refs": [
           {
@@ -322,113 +386,6 @@
         "official": false
       },
       {
-        "key": "1d577abb10",
-        "title": "ASEAN delegation visits West Bengal to explore cooperation in trade, tourism and investment",
-        "lang": "en",
-        "outlets": 5,
-        "growth": 0,
-        "tips": 0,
-        "topics": [
-          "economy",
-          "invest",
-          "travel"
-        ],
-        "countries": [
-          "asean"
-        ],
-        "sensitive": false,
-        "heat": 13.9,
-        "latest": "2026-12-04T15:59:15+00:00",
-        "refs": [
-          {
-            "source": "News On AIR",
-            "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOckthTjd6SnpjaVZTZUNmZDhmTFNiZWhJU2FLQnRLdm9ubW1wZy1NbXlDS3NuaklKeUFYaFRaZE1UbEZUY0JWRDJkZ0RXZVR6bDBGMGhuMlgwRnc3TVhjdVQ0VWIzTU5mRHpEWG5WOXB3Rk5aa3I2WDFSVjl4NWRWYkg3bHp2dUdGSENiT19KUXRBZzQ4MHdVNTVvdmF6NG14MjdLbW5sbVFWOVFHbU1BWVA3STI1NVk?oc=5",
-            "title": "ASEAN delegation visits West Bengal to explore cooperation in trade, tourism and investment",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "ET Manufacturing",
-            "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPRXlLNnM4d2lqa1ZSUkRYNXhxYzBqZEhoMFJmSWlad21hZkdEQXVRT0NzOXpoMi01NnE0VEFwazNhUHZmeXBjak4yenFqc19acHJyajkyLUl3N0lUS2dDOGNyMTRWc2FweksxVmg5XzI3OVhVbXc3MVN5X3BsQnRtOEd0UzJvUS1LYnI5bXdpTzBvSDJteGdlNUdxZmpJMUVOSndDZTZIT2hVS2xqQ1N5SHlCVWhPSlY0TXBLTVMzMjlXNVdBV2JVTmtTV2pRa2V6TmtXRGNGS19TWVhtcnZjT1pzcjVjZXfSAewBQVVfeXFMTjF0eDZ1RW00RWtrVW9GeXo3Um5PZG15bUI4QTZuYUZJUHM4cVA0U3lzUjN1NkFZM1NIN0pZMUJlVEJKd1QtTmpGNDNsQVRwOFF3cXRFbVFaQTNxR0NfU05jbkV3OVhsVktBaUdZMldGWmdCdHJoekZ5bTNETjNSVnRNMjlYVnEwbVdCdE9MbGoza1c0MG9SY3ZXaUZxUlFFSTRYXzF3QUV2MWhCR2hSNFlnLVlQbTJVZTNTVWlsU25PaXhDeWhMelZZRkQxX1NGMER1MWk2RVNsNjJ4ME13WTBMMUJBdEFwNGh5QzM?oc=5",
-            "title": "ASEAN delegation visits West Bengal to explore trade, investment opportunities",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "ET Government",
-            "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQZFdrQXU0S055UnRTU2dVSjZKOE5yd1dTNTkweHNTRHJkZUxXb2d4Q1JTdWhQczROWUpKLXp6b0ZGY3Q4TlduOWo5QWNWdUFhMUQ0cHhBZ2FzX3NGTmhuY0tFQWxFNXNObkVfbl95X0FnZFhoTF9Mc3hjTHBLbXVJSE55aXdDTWFiOEhVQzVIamJWZzJDRmNuaTVGeFVsRU43SmtsWUYyNmI3MFZONFk3TzJ6ZmE1ZUVXV0w0ZGJZVkkwcDBYSEVmVDVpb2p6ZE85cU9aUHhXTlpPVUIxZWdJUVN30gHnAUFVX3lxTFBBdmRKX1BFSlNZTHlRQ3QzNXV5U044Q1AtZERLVmZGVUlLb1dGTEZiZjc4THRoTkU2azZ1MmFmT2pELWFQRFUxWEoweWFCakVtbEVTRXZrSXpKRWFXQzJmNEJ3T0NoVnNiZDQwOFBMeUhPeU11VnFXV0NOQTNnQzVZZlNoME9OU3dyU1NvTlB5QjUwOUJjWDNBN2RsdGx5VnBDc3d4dEZYSjdmVlZEMFBlYU80RTNidWFaNFN0ck53anlfSmZPd215ektPZ0ZjVjk5dmdrTmxpTEM4b3RtOVlmQ3pWX0ZkSQ?oc=5",
-            "title": "ASEAN delegation visits West Bengal to explore trade, investment opportunities",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "Rediff MoneyWiz",
-            "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOLWdqS0s0RWh2Zk9GZ2NXSTFTX1VLUGhuN0t0eXljTkdBZmFpNlY5NUVFZUFOSno3M0VQYnBraDkxRHJZcE1ZYW9ZSV9obE1hTE9zQlRSaGpraldlbG5hN2J1VS1oS2YyOFlVdzlnOGQzbkZuVG9VQm5BajVTVkVCRWpFbzBpX21RdjZCM2dIeHdaeXJ2ZE00cmdCWXlzU0NNVGktcnU4SVPSAa4BQVVfeXFMUERrRVNSNTEweGZXT3pXQ0JkTk1LTVZBYVd1RTR5aFc5TjVNQnc0akR5TWdrZDEtRzVEYmxvc2VWQ0ZwR2EtdUJFS1ltY3cyYVdHWkp0RnRCbnRSUVl5WURxVUtOcHgxLWpnUG1oOGk1V2ptdDlnVHVZTWhtVmZlNkxGOWFVdVNad0hVLXgxZWVkaE96Snl5cFdkSUdPUHhFMTI0RjdHcVprVEZFdDJB?oc=5",
-            "title": "ASEAN Envoys Visit West Bengal to Boost Trade & Tourism",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "ThePrint",
-            "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNRnNsd1RjbVFiMVNqQUpKZGNjUVlZVVlMZW5HZ0owa1N1ZnJCNVNzMGxJMUJpNXdRNFdtRmNmVHl4VkpoNjJSN1JESHZaOU5ISzBKc3NTLWFfZGl3MTBJb1IxLXpNTlI2WmV6OUFBYi13T0FoU2ZaRm9fUGlZNDFJbG8tYW1MY3NmX0xKYnp4NWlPZWE1bFJUZ3VpcndmS08xWlBhckt0QjVVbFRCbGlSRXVGUXFIZmZhbnBONjNTWdIBxAFBVV95cUxNNnlrbXJxTWtmMmh1RmcwckN6VnNHRFExYUZfTlVpdnJRanpyUkx1YTZvMlc4aTFtMkJBbjByOURLM09JYUQ1d294WjBQbDR2QzBmWkJKaUp4d3hXdVdoOXc5bDdWV012UHNoWWxBZlhWWUpiRmZ6aTFaNjFsUkdBSXBNSHJTZWtpSUJBQWlpeGROZjVCXzR2T05Pd0VrRllhWFlpdTFyVjJOOEJvZVJIUmZqdG95MkdSazludVRjSzdPTEhJ?oc=5",
-            "title": "ASEAN envoy delegation visits WB to explore new avenues for boosting trade, tourism ties",
-            "origin": "news",
-            "summary": ""
-          }
-        ],
-        "media": [],
-        "official": false
-      },
-      {
-        "key": "87bafe60e1",
-        "title": "MAS Raises Cyber Alert After Breaches at Azalea and UOB Kay Hian",
-        "lang": "en",
-        "outlets": 4,
-        "growth": 2,
-        "tips": 0,
-        "topics": [
-          "invest"
-        ],
-        "countries": [
-          "singapore"
-        ],
-        "sensitive": false,
-        "heat": 11.0,
-        "latest": "2026-12-04T03:21:45+00:00",
-        "refs": [
-          {
-            "source": "Fintech Singapore",
-            "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOUlJVaU9EckF6SWNGWUh5ck9ieFVNU3F3c2N5TzdiczVWdEFtOEEyQkhPaEhTaTVONUVhQkc0TEpWTkdRWG9DUWxZM2NQemh4a1Ryeml2cW01WjBuWnBXSHhkNlE4V3FvTktDUkZ5LWJwMEhneDZ3MzEwMlYwd240YVluYXhUWFB1eUE?oc=5",
-            "title": "MAS Raises Cyber Alert After Breaches at Azalea and UOB Kay Hian",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "TradingView",
-            "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNS3JuV0xXNTEwcGpqaVY0SWJ2VHlvUWVURENEX3hSU2JncnlOU25GVlRVY1RhWGRwaGlTNFR4Qy0xdHExN0dEYy1LYjBCdDJTOXFUTmNxWHRmMkFlclFwOHM3dmVzMnduMjF1QWExVmNjMXp5RFZtSnJFWWN1azZPMmxZb01MbGEyTGhwLURhaU9kYktSYkZDRi0ycW9ZMGF5bktpaXhyd0R6TEJCd1A0VlVvRGRGcklESVBNNUV0OElFTm1rUEktQWVOZml0cENqTUloNUVWRXJiek92b3dvXy1lN00?oc=5",
-            "title": "Singapore MAS: Temasek's Azalea and UOB Kay Hian Assets Remain Safe After Cyber Incident",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "AsiaOne.com",
-            "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPWTJ3T2VtQkNTT3lHYWZIeXVRTmhRLUp5RDdPeHFxNk5VWnFsVG9mNHp5cDk5MWFaM2ZpMTE2WFR3N2hnbzlsb3BiQ243Ulp6cFJBNDBtUWg0R1R4V0VkOXdra0tUU2E0Zkt5OXhiaWdtMUJpVVA1eE1qVVFIeXY3TnRZcnEzWEV5RnVlRExUSElOMUhyM2hPMk1PRUpSZzc3eDVF?oc=5",
-            "title": "UOB Kay Hian, Azalea cyberattacks: Financial sector put on heightened alert, says MAS, Singapore News",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "联合早报",
-            "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNRVcta3ZXRVFicFo2azNVWjM2dkdqRTlVRi13VGhyWmwwM3hqalBuWEJabkFONnhwX2ZsMXJGbnlrckhWRFBzOFlTNFlwbGdfUVYtSEgyTTkwenMwZ1pvWTJyNUVPaGlDZ3RZYlJ0eEl0TEtvOTlxblZnRndvSEx1WGZfcFZySXJPREpOQnlzc3RtTE5tcGVUVVFDRmVvZlcwbWNGQTM1Rm00V2puUUF6c1hpN0Yyazl0VDFlU2ln?oc=5",
-            "title": "UOB Kay Hian and Azalea hit by cyberattacks; client assets remain safe, says MAS",
-            "origin": "news",
-            "summary": ""
-          }
-        ],
-        "media": [],
-        "official": false
-      },
-      {
         "key": "96ebcf85f5",
         "title": "MAS issues statement on cybersecurity incidents at Azalea Investment Management and UOB Kay Hian",
         "lang": "en",
@@ -440,7 +397,7 @@
         ],
         "countries": [],
         "sensitive": false,
-        "heat": 10.57,
+        "heat": 10.49,
         "latest": "2026-12-04T12:00:47+00:00",
         "refs": [
           {
@@ -466,8 +423,8 @@
           },
           {
             "source": "The Business Times",
-            "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNelVtSVhqWVZBd0xoa1Y1U3VTSFlPSGZmem1NNW5uc1hYT0w4dnBGZjVNYmlEeFQ3emZqQVRDeVFnc1VtOFl4d1IyVE1QMzZ5dnFnSFJ5Q0oxMnRBZVVLbnBUR2o5aS1mM2VsTFBTT2NsYm44YzFzQUl1TTEwRmpVaHFyYWh5ZjRUYVhTbDZxbVJ5V0JPdVY0WkhINmYxaWNXay1YS3BPYjVCV18tNDlKZjJtR0ZsZVo0MDNTLUthYVNYbmt0Vnl0Y0ZMZVRxSDZESEhzQ3JxTU1iS2NLNWc?oc=5",
-            "title": "UOB-Kay Hian and Azalea hit by data breaches; over 80,000 individuals affected in each",
+            "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOMGJ1YVdvMjZTalFjc2lkOTlXZkx6cEc2REt1cDhmeno3Vk9LbHp6c2lHUkYyTmx0U2hIbzh6RGYwX0ZYbUFMNlFhSFhWTE10UndLT1VjbnZKX193UnJPcGVrYVlGVUlSSXE5XzBINWN0NUdmREZLcVJXdl9udF9qcjgxNGNxX1dsYTRTaThja2RsdzJSdGJFdjdEU1BpbnFtcGkzenlkU3dqNEhwQkw1M3gyUmVSSnRocVJUd29ZaXRMSTZvenBQdGhR?oc=5",
+            "title": "Azalea Investment Management hit by cybersecurity incident, about 87,000 users' data affected",
             "origin": "news",
             "summary": ""
           },
@@ -482,13 +439,6 @@
             "source": "CNA",
             "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNVVFic2VBNUlXc1AtYU5kZ0d0dHo1VFZyQm9VRWdvUzVFYTVtc1QzdlYwbHZVRVY2NDlJd3ZvWXYzZUxpbzFYczU4TTI5WGtObV9MdXVWTE1EUXVGUnlMb01LSFdGYTgyQW5yUkdiS0hXSXRIb285eVQwX1l5SUZSaTZuRFVldWxuN0w0M2dUeW05VlBxQ2t1MmcxQlQydTdBZFlYbUxwQThOczMzdWc?oc=5",
             "title": "UOB Kay Hian, Azalea customers' assets safe following cybersecurity incidents: MAS",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "The Business Times",
-            "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOMGJ1YVdvMjZTalFjc2lkOTlXZkx6cEc2REt1cDhmeno3Vk9LbHp6c2lHUkYyTmx0U2hIbzh6RGYwX0ZYbUFMNlFhSFhWTE10UndLT1VjbnZKX193UnJPcGVrYVlGVUlSSXE5XzBINWN0NUdmREZLcVJXdl9udF9qcjgxNGNxX1dsYTRTaThja2RsdzJSdGJFdjdEU1BpbnFtcGkzenlkU3dqNEhwQkw1M3gyUmVSSnRocVJUd29ZaXRMSTZvenBQdGhR?oc=5",
-            "title": "Azalea Investment Management hit by cybersecurity incident, about 87,000 users' data affected",
             "origin": "news",
             "summary": ""
           },
@@ -511,6 +461,62 @@
         "official": false
       },
       {
+        "key": "89493e8c46",
+        "title": "Delta Air Lines Announces Daily Nonstop Flights From Seattle to Singapore",
+        "lang": "en",
+        "outlets": 5,
+        "growth": 0,
+        "tips": 0,
+        "topics": [
+          "travel"
+        ],
+        "countries": [
+          "singapore"
+        ],
+        "sensitive": false,
+        "heat": 10.0,
+        "latest": "2026-12-03T20:36:34+00:00",
+        "refs": [
+          {
+            "source": "Rus Tourism News",
+            "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNN1BmNGpSWXpBZGY2UGltRXJiYVFpU096V2Q2VzdsbEozTUw5b1hDRDBsU2RKbmJJTzFlR1dUTDVHN2trV2NVVHRPRjZSb3hGdXJiYUV2VV92dXN3bE5kNFdOUy03NnZmWkRLdmotYk1GTUpOTjhobkRzbXZmLUZzZFp2eGNER0dvZmJQbWJKMVpad3F0RWJXSWRHclZKRFp2UDlGM2FwUE5ycFlOaGotQ2prbDNJSWM?oc=5",
+            "title": "Delta Air Lines Announces Daily Nonstop Flights From Seattle to Singapore",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "Peradaban.id",
+            "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1qSlVsQlUxR0VNaVl5ZThjTmNKcW1qbkVHTm9nQWNzZ3BSV0dmQ1J1OENqTEhUb3JvMHdUT0RNSEVsR1V4Q05yaW1fVC14ZklETFBzRUtLRVJLeFFlMnRGV2YwSnhIazhjbzd3WS1HV19fcXJsSlNYdGxZbGVJbGs?oc=5",
+            "title": "Delta Adds Daily Seattle Singapore Flights in 2027",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "SuaraGarut.ID",
+            "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOeXdFd2tCWWk4TmFlbzZza1dKYVFsWGtlSU14VlltS2JsNy0wNmN4NGx2UGF2Slg4U3ZMYlhRQTFuRVVnR0ZfcGJnVlB5WHY5T0ZLR0lMX2pYbXNINXR4Rko0VXZSdkd5RHR2YkZyU25DV21GQW5JWUJpdXVBWHlfNVVoRnRDUQ?oc=5",
+            "title": "Delta Launches Daily Singapore Seattle Flights in 2027",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "Limapagi",
+            "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5JMWQ5RzZ1UDM5bnc5MU1wa0Q1TndaaGVPVkI1R1dIeS1xY0ZZUUJ2cGRrWmhNaGl1OFZWNFJLUXo4RHdfVjBWeVBNTXU3ekp5WmFrUV9fVUQ3a0luNGM1ekNKTkF2TU0xRlE?oc=5",
+            "title": "Delta Launches Daily Singapore Seattle Flights in 2027",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "Demokratis.co.id",
+            "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5oeDlZWTlJX0s0Qm5yOTQxdTBmNElRNDNrcDllMjBfMUpRUm94RVdORVRRR0dqRnBlR3JsOXlLNWtCUjNCQ3NZeTlDcTBiT0dtaVlXdDFQT0l2ak1lZTBzc1NIUzVJRVVncDJUR1pWT3VaZw?oc=5",
+            "title": "Delta Adds Daily Seattle Singapore Flights in 2027",
+            "origin": "news",
+            "summary": ""
+          }
+        ],
+        "media": [],
+        "official": false
+      },
+      {
         "key": "5a2c18699b",
         "title": "Andaman and Nicobar plan maritime tourism links with ASEAN nations",
         "lang": "en",
@@ -524,7 +530,7 @@
           "asean"
         ],
         "sensitive": false,
-        "heat": 9.63,
+        "heat": 9.55,
         "latest": "2026-12-04T12:42:38+00:00",
         "refs": [
           {
@@ -553,49 +559,6 @@
         "official": false
       },
       {
-        "key": "799a50154d",
-        "title": "ARIDGE Makes Southeast Asian First Flight in Bali, Signs Strategic Partnership with Garuda Indonesia",
-        "lang": "en",
-        "outlets": 3,
-        "growth": 0,
-        "tips": 0,
-        "topics": [
-          "travel"
-        ],
-        "countries": [
-          "indonesia",
-          "asean"
-        ],
-        "sensitive": false,
-        "heat": 9.06,
-        "latest": "2026-12-04T05:52:39+00:00",
-        "refs": [
-          {
-            "source": "Morningstar",
-            "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPVDF3NDh2c2Etb3pZR1RUZDAxWDJISUY4TEV6NlQ3TXJaNUNmX3hCMVRGUmRYUUd1eTBxcU03TFlpSE80OXRSQ1pqeXRuek5sUVBnSWJXWGdRMUp0clRncnphZC1ZcnNSTmVVaHMzZExFcXBBQ19Ed2R0NVJ5MGhJUE11WmVaM2pvaElwbEh0eVBjLUpUT1dTblV2YlhNby1TaEJhNkVJS0pJMnJVckZjU2gwalhaSGdoRnRURTJhdXhOaG5OdVgtLW0xZHdDT3BUUnpBSlVnUFEzbW5RaVFsa0dFNFpkdEsxUWQw?oc=5",
-            "title": "ARIDGE Makes Southeast Asian First Flight in Bali, Signs Strategic Partnership with Garuda Indonesia",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "Yahoo! Finance Canada",
-            "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOZHdJRTNtZ2pBWWNMbTY4TWFDSnozN1NCaGhGQTlhUjlEdDBNR3JGaG8wT05jVk5uMGRnaHdxNk5Sc0ZDUHVNR0pXeEwwOTJOSktzd2FwaW42bm9lWUpMMmhHY1VUUFB2OWpDN2ZjVEgyZXJzd3Y3X0VhV0xTaGFJb3pZQWRZVXVFTDlN?oc=5",
-            "title": "ARIDGE Makes Southeast Asian First Flight in Bali, Signs Strategic Partnership with Garuda Indonesia",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "Quantisnow",
-            "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNRkg0QTBKNklzZ2JDSVJvM0kwWElmTG9XS2hGWThhV3BaVkFESURLWDVWVVFMWUVMTXp5ekFpbXI3WWFFWmdpNEdCOVBtSTNwMFMyLVJOTEFINGFQR0NOQmo4dXdzNWRHbUM0dlFVc3RydGd1SEZXZzVjb0VtR2hOSU9KUjhHOVp1THRURDFvMUMtNk9XSXRQUDBxNlB0WTJmY1NtbE5ZWQ?oc=5",
-            "title": "ARIDGE Makes Southeast Asian First Flight in Bali, Signs Strategic Partnership with Garuda Indonesia",
-            "origin": "news",
-            "summary": ""
-          }
-        ],
-        "media": [],
-        "official": false
-      },
-      {
         "key": "80c624f9c8",
         "title": "Nepal makes first DNA matches of August flood victims",
         "lang": "en",
@@ -607,7 +570,7 @@
         ],
         "countries": [],
         "sensitive": false,
-        "heat": 6.18,
+        "heat": 6.1,
         "latest": "2026-12-04T07:20:02+00:00",
         "refs": [
           {
@@ -674,6 +637,48 @@
         ],
         "media": [],
         "official": false
+      },
+      {
+        "key": "185fee6d7a",
+        "title": "CAMBODIA COLLECTS OVER $6B IN TAX AND CUSTOMS REVENUE IN FIRST 11 MONTHS OF 2026, SAYS SAMDECH TECHO HUN SEN",
+        "lang": "en",
+        "outlets": 2,
+        "growth": 0,
+        "tips": 0,
+        "topics": [
+          "invest"
+        ],
+        "countries": [
+          "cambodia"
+        ],
+        "sensitive": false,
+        "heat": 5.42,
+        "latest": "2026-12-04T11:11:08+00:00",
+        "refs": [
+          {
+            "source": "BTV",
+            "link": "https://t.me/BTVNEWSGlobal/9802",
+            "title": "CAMBODIA COLLECTS OVER $6B IN TAX AND CUSTOMS REVENUE IN FIRST 11 MONTHS OF 2026, SAYS SAMDECH TECHO HUN SEN",
+            "origin": "telegram",
+            "summary": "December 4, 2026 — Senate President Samdech Techo Hun Sen on Friday said Cambodia collected approximately $6.311 billion in combined tax and customs revenues during the first 11 months of 2026, noting strong fiscal resilience despite overlapping global and regional crises. In a special message, Samd"
+          },
+          {
+            "source": "គណបក្សប្រជាជនកម្ពុជា",
+            "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE82MUxpN1JsSW5adGxnSjBTS1pma0ZoQmUwSU1aeXlMaUFwNl9ERFZvOGltbE9QbGU5S2J3dXhUMGdhTHFIMU1yeWRSc0w0U2hUZHc?oc=5",
+            "title": "Cambodia Collects US$6.31 Billion in Tax Revenue in First 11 Months of 2026",
+            "origin": "news",
+            "summary": ""
+          }
+        ],
+        "media": [
+          {
+            "type": "photo",
+            "link": "https://t.me/BTVNEWSGlobal/9802",
+            "source": "BTV",
+            "published": "2026-12-04T11:11:08+00:00"
+          }
+        ],
+        "official": false
       }
     ]
   },
@@ -694,7 +699,7 @@
         "asean"
       ],
       "sensitive": false,
-      "heat": 6.75,
+      "heat": 6.68,
       "latest": "2026-12-05T02:14:00+00:00",
       "refs": [
         {
@@ -725,7 +730,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 6.22,
+      "heat": 6.14,
       "latest": "2026-12-04T07:47:15+00:00",
       "refs": [
         {
@@ -754,7 +759,7 @@
         "asean"
       ],
       "sensitive": false,
-      "heat": 5.53,
+      "heat": 5.45,
       "latest": "2026-12-04T11:29:12+00:00",
       "refs": [
         {
@@ -783,7 +788,7 @@
         "asean"
       ],
       "sensitive": false,
-      "heat": 5.35,
+      "heat": 5.27,
       "latest": "2026-12-04T09:24:22+00:00",
       "refs": [
         {
@@ -812,7 +817,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 4.03,
+      "heat": 3.95,
       "latest": "2026-12-05T05:32:00+00:00",
       "refs": [
         {
@@ -839,7 +844,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 4.03,
+      "heat": 3.95,
       "latest": "2026-12-05T05:31:46+00:00",
       "refs": [
         {
@@ -868,7 +873,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 4.03,
+      "heat": 3.95,
       "latest": "2026-12-05T05:30:00+00:00",
       "refs": [
         {
@@ -877,6 +882,37 @@
           "title": "PH, Oman working on trade, taxation agreement",
           "origin": "news",
           "summary": "The Philippines and Oman have moved a step closer to a deal on expanding trade and investment and avoiding double taxation, the Department of Foreign Affairs (DFA) said on Friday. According to the Board of Investments (BOI), Omani investments in the Philippines totaled $140,000 from 2021 to 2025 but"
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "ab1f909cde",
+      "title": "US tariffs, chip curbs make rationale for Johor-Singapore SEZ more compelling: PM Wong",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy",
+        "invest"
+      ],
+      "countries": [
+        "malaysia",
+        "singapore"
+      ],
+      "sensitive": false,
+      "heat": 3.92,
+      "latest": "2026-12-05T05:12:00+00:00",
+      "refs": [
+        {
+          "source": "The Straits Times",
+          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQVTE0VHVwVVRYSGhPbHN6dk9sOF8xTGE4dDdqWTJIMFdFeXJhbG8zbURBeXUxT3VCUWNzZjIwOXhRVDJGeTV0ckwzbTJyUzFWQ3M1RjByT1N0ZlFCS3FfbnpxSVdVRlo5M2RiaVltbERabHdpaXZ0R2FZTzBCSWJ6ektaUzdUVGNWYmJOREZDUkg3RUw3eU1tdmVOS3VBRGhjSjdyZkZDdVZLWVd0cUJtMkRZWl95VWkyUGpNblRlQXk?oc=5",
+          "title": "US tariffs, chip curbs make rationale for Johor-Singapore SEZ more compelling: PM Wong",
+          "origin": "news",
+          "summary": ""
         }
       ],
       "media": [],
@@ -895,7 +931,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.95,
+      "heat": 3.88,
       "latest": "2026-12-05T04:38:23+00:00",
       "refs": [
         {
@@ -924,7 +960,7 @@
         "vietnam"
       ],
       "sensitive": false,
-      "heat": 3.94,
+      "heat": 3.87,
       "latest": "2026-12-05T04:30:00+00:00",
       "refs": [
         {
@@ -954,9 +990,16 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 3.92,
+      "heat": 3.84,
       "latest": "2026-12-05T04:14:21+00:00",
       "refs": [
+        {
+          "source": "CNA",
+          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOU1FhX0hOdGFCNWd1STBzOXRUNmpvYUxEQ09LVllFZVpVRUdGUHBtNmNobW1XYUtPb0pXS05SUzVGQmFnclJiMTdNSklmVlI2Q1UwRUNwaHJlVWV2b1hka2VpYmZMVlRPaXhjVE9JcnRyN3J4RUthTDhXQWJ1QmI3R0pIQmp3MDFDaHAtTnpjQlktYXp2Y0FLd0QxNWlVMVhmZDJ1c084SGZqUGduTVQ2OHlsdElSTXc?oc=5",
+          "title": "Malaysia & Singapore should share notes on US trade, tariff situation: Anwar",
+          "origin": "news",
+          "summary": ""
+        },
         {
           "source": "CNA",
           "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOX19rM2dsNUtzWGhmYllqUFJBb0xhSmJIamNBMDFwb19IWmMzdjVsei1zSjMwdnBpUFNYeXZ5U0dneE9iYk9Fd0ZtRm1EVmNCMW5od1lZR3BqZDlrRHNqY2NCOGxoV3NaVUhfSHhoX0h1Tk43Qm9wVTRzY09KdFRiMDRYRDNXY2JQVllaNGs1VWFmelMxN0hIdkZLRkhrQjhLb004dVpaQ0lnQU1VVXVSVVQ1LVl1Z0ZQQ181RlR5b0NLUmVTQ0x4T0tkZTJCTWpocTUwU01pSDZ0dXVsLWZoY2JTLVhqd1hp?oc=5",
@@ -970,13 +1013,6 @@
           "title": "Malaysia & Singapore should share notes on US trade, tariff situation: Anwar",
           "origin": "youtube",
           "summary": ""
-        },
-        {
-          "source": "CNA",
-          "link": "https://www.youtube.com/watch?v=DmP78GkUtA0",
-          "title": "Singapore, Malaysia discussed chips, US tariffs, should share notes: PM Wong & PM Anwar",
-          "origin": "youtube",
-          "summary": ""
         }
       ],
       "media": [
@@ -985,12 +1021,6 @@
           "link": "https://www.youtube.com/shorts/vAt3jxnqZLA",
           "source": "CNA",
           "published": "2026-12-05T03:54:07+00:00"
-        },
-        {
-          "type": "video",
-          "link": "https://www.youtube.com/watch?v=DmP78GkUtA0",
-          "source": "CNA",
-          "published": "2026-12-05T03:29:51+00:00"
         }
       ],
       "official": false,
@@ -1010,7 +1040,7 @@
         "vietnam"
       ],
       "sensitive": false,
-      "heat": 3.88,
+      "heat": 3.8,
       "latest": "2026-12-05T03:45:20+00:00",
       "refs": [
         {
@@ -1045,7 +1075,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.88,
+      "heat": 3.8,
       "latest": "2026-12-05T03:44:08+00:00",
       "refs": [
         {
@@ -1079,7 +1109,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.88,
+      "heat": 3.8,
       "latest": "2026-12-05T03:42:51+00:00",
       "refs": [
         {
@@ -1106,7 +1136,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.88,
+      "heat": 3.8,
       "latest": "2026-12-05T03:42:18+00:00",
       "refs": [
         {
@@ -1140,7 +1170,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.87,
+      "heat": 3.79,
       "latest": "2026-12-05T03:39:01+00:00",
       "refs": [
         {
@@ -1152,43 +1182,6 @@
         }
       ],
       "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "05e746c091",
-      "title": "Singapore, Malaysia discussed chips, US tariffs: PM Wong",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "malaysia",
-        "singapore"
-      ],
-      "sensitive": false,
-      "heat": 3.87,
-      "latest": "2026-12-05T03:37:57+00:00",
-      "refs": [
-        {
-          "source": "CNA",
-          "link": "https://www.youtube.com/shorts/WqcHD9nfudQ",
-          "title": "Singapore, Malaysia discussed chips, US tariffs: PM Wong",
-          "origin": "youtube",
-          "summary": ""
-        }
-      ],
-      "media": [
-        {
-          "type": "video",
-          "link": "https://www.youtube.com/shorts/WqcHD9nfudQ",
-          "source": "CNA",
-          "published": "2026-12-05T03:37:57+00:00"
-        }
-      ],
       "official": false,
       "single": true
     },
@@ -1207,7 +1200,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 3.86,
+      "heat": 3.78,
       "latest": "2026-12-05T03:29:23+00:00",
       "refs": [
         {
@@ -1234,7 +1227,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.86,
+      "heat": 3.78,
       "latest": "2026-12-05T03:28:00+00:00",
       "refs": [
         {
@@ -1263,7 +1256,7 @@
         "vietnam"
       ],
       "sensitive": false,
-      "heat": 3.85,
+      "heat": 3.77,
       "latest": "2026-12-05T03:21:05+00:00",
       "refs": [
         {
@@ -1293,7 +1286,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 3.83,
+      "heat": 3.75,
       "latest": "2026-12-05T03:07:59+00:00",
       "refs": [
         {
@@ -1340,7 +1333,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.82,
+      "heat": 3.74,
       "latest": "2026-12-05T03:00:00+00:00",
       "refs": [
         {
@@ -1370,7 +1363,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 3.79,
+      "heat": 3.71,
       "latest": "2026-12-05T02:40:12+00:00",
       "refs": [
         {
@@ -1406,7 +1399,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 3.76,
+      "heat": 3.68,
       "latest": "2026-12-05T02:18:00+00:00",
       "refs": [
         {
@@ -1435,7 +1428,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 3.75,
+      "heat": 3.67,
       "latest": "2026-12-05T02:12:00+00:00",
       "refs": [
         {
@@ -1464,7 +1457,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 3.75,
+      "heat": 3.67,
       "latest": "2026-12-05T02:10:00+00:00",
       "refs": [
         {
@@ -1493,7 +1486,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 3.75,
+      "heat": 3.67,
       "latest": "2026-12-05T02:08:00+00:00",
       "refs": [
         {
@@ -1522,7 +1515,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 3.74,
+      "heat": 3.67,
       "latest": "2026-12-05T02:06:00+00:00",
       "refs": [
         {
@@ -1551,7 +1544,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 3.74,
+      "heat": 3.66,
       "latest": "2026-12-05T02:04:00+00:00",
       "refs": [
         {
@@ -1580,7 +1573,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 3.74,
+      "heat": 3.66,
       "latest": "2026-12-05T02:02:00+00:00",
       "refs": [
         {
@@ -1609,7 +1602,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 3.73,
+      "heat": 3.66,
       "latest": "2026-12-05T02:00:00+00:00",
       "refs": [
         {
@@ -1637,7 +1630,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.72,
+      "heat": 3.64,
       "latest": "2026-12-05T01:51:00+00:00",
       "refs": [
         {
@@ -1664,13 +1657,40 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.7,
+      "heat": 3.62,
       "latest": "2026-12-05T01:32:09+00:00",
       "refs": [
         {
           "source": "CNA Business",
           "link": "https://www.channelnewsasia.com/world/christine-ladarde-world-economic-forum-6606351",
           "title": "World Economic Forum offers Lagarde its top job after she leaves European Central Bank next year",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "7f78f7cc67",
+      "title": "Batik Air launches cycling tourism event",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "travel"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.57,
+      "latest": "2026-12-05T00:55:45+00:00",
+      "refs": [
+        {
+          "source": "The Star",
+          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQQUNUdU5VVWhGVG5XTVN1V1ZLV005YUNnbDF3X3BXWFRHb2JEemJDaFB6UHU1ZE5sUlBnWjRwTUFDdjVNLTFCLWNhOVBPU2Yza0JydHB2RXl6UUZNR3NkbHB6NHVibzRGXzBRakZsVDVfNjFuR0FCU2ljSThUTkY5ZDR3MzE3dGRlampYTzZFOFlvanJY?oc=5",
+          "title": "Batik Air launches cycling tourism event",
           "origin": "news",
           "summary": ""
         }
@@ -1693,7 +1713,7 @@
         "malaysia"
       ],
       "sensitive": false,
-      "heat": 3.57,
+      "heat": 3.49,
       "latest": "2026-12-05T00:00:00+00:00",
       "refs": [
         {
@@ -1720,7 +1740,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.57,
+      "heat": 3.49,
       "latest": "2026-12-05T00:00:00+00:00",
       "refs": [
         {
@@ -1736,8 +1756,8 @@
       "single": true
     },
     {
-      "key": "573a11bb91",
-      "title": "UNESCO listing of traditional dress could bring Thailand nearly $600M",
+      "key": "c4dffcc5ac",
+      "title": "UNESCO listing of traditional dress could bring Thailand nearly $600 million",
       "lang": "en",
       "outlets": 1,
       "growth": 0,
@@ -1749,13 +1769,13 @@
         "thailand"
       ],
       "sensitive": false,
-      "heat": 3.56,
+      "heat": 3.48,
       "latest": "2026-12-04T23:52:26+00:00",
       "refs": [
         {
           "source": "VnExpress International",
-          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOaEppRF9hZ2V6bkRvTnlBVUNXc3p0X0E0cUJDcTg0N3A5bnVlUXVTbFBiNko3ajJQNEVaU3BJcnBlNzRwOHVqeUpDNXZkNU1saE85NXJUNzU4TFdnRVpCNW1FNm9YZE41UklwZk1tWFMzSktRZVlpb05MTHh6UF8zWkJjMG9lU3Fyb2tLMDBLeWtiMVNNcUZVNFBtWml1a0RvZG8xandvc3N1akR5WWhYc2NxNVNrNUdwVFNIeFRjX1h5Q185UHc?oc=5",
-          "title": "UNESCO listing of traditional dress could bring Thailand nearly $600M",
+          "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOd2x0TndIZjNUUkNjY1RGeEZ6VHJQZmp4aEtjc2lrNmgyVVgtcFhrSlZ0LUQ0XzB6RUozRE9aWUNZTHg0V25HT2hhQllyUVNUek83QXlHRVBrUnNsZTNRZVhyeTJ1QUFDR0ZDQWZjOTA5dDhGV2lYSGlUV25vdElFY0tLMmE0VGdTMDBTS3BKbGNDeGIxSUxrZUNYTWduNU1uZFBzQlZwNmVwVDNSVmQ2aHdnaVdSYUNydGZqLW5lWWN1WEQxSnE4bzR0RC1fUGs?oc=5",
+          "title": "UNESCO listing of traditional dress could bring Thailand nearly $600 million",
           "origin": "news",
           "summary": ""
         },
@@ -1785,7 +1805,7 @@
         "vietnam"
       ],
       "sensitive": false,
-      "heat": 3.55,
+      "heat": 3.47,
       "latest": "2026-12-04T23:44:10+00:00",
       "refs": [
         {
@@ -1812,7 +1832,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.52,
+      "heat": 3.45,
       "latest": "2026-12-04T23:27:52+00:00",
       "refs": [
         {
@@ -1839,7 +1859,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.51,
+      "heat": 3.43,
       "latest": "2026-12-04T23:15:37+00:00",
       "refs": [
         {
@@ -1862,33 +1882,6 @@
       "single": true
     },
     {
-      "key": "5d0d1062fb",
-      "title": "Putting your finger on index investing",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "invest"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 3.46,
-      "latest": "2026-12-04T22:43:44+00:00",
-      "refs": [
-        {
-          "source": "The Star",
-          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOa3BsUkdpX3E4WXI0WDROMDk2ajJNdDRWVEJSN3ZBVUlfVDg2RjE4Y3RsQnR2RzFNWGs1S1pCRlFGNXBHRjUtM1QwcEpGTEFHcWtMdE1vR1IxbDNMUnFZY1EwYmhmN2dZa2RsVGRqYzVUaUU0NUUzUVk3R3NZNkVZYlAybXpPZi16SUtLV0Z1SlN0ek5uVnpmaQ?oc=5",
-          "title": "Putting your finger on index investing",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
       "key": "eba483c0bc",
       "title": "BoT seeks to enhance small firms' access to loans with alternative data",
       "lang": "en",
@@ -1902,7 +1895,7 @@
         "thailand"
       ],
       "sensitive": false,
-      "heat": 3.45,
+      "heat": 3.37,
       "latest": "2026-12-04T22:37:00+00:00",
       "refs": [
         {
@@ -1931,7 +1924,7 @@
         "thailand"
       ],
       "sensitive": false,
-      "heat": 3.44,
+      "heat": 3.36,
       "latest": "2026-12-04T22:28:00+00:00",
       "refs": [
         {
@@ -1960,7 +1953,7 @@
         "thailand"
       ],
       "sensitive": false,
-      "heat": 3.41,
+      "heat": 3.33,
       "latest": "2026-12-04T22:03:00+00:00",
       "refs": [
         {
@@ -1987,7 +1980,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.4,
+      "heat": 3.33,
       "latest": "2026-12-04T22:02:10+00:00",
       "refs": [
         {
@@ -2014,7 +2007,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.4,
+      "heat": 3.32,
       "latest": "2026-12-04T22:00:00+00:00",
       "refs": [
         {
@@ -2041,7 +2034,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.39,
+      "heat": 3.31,
       "latest": "2026-12-04T21:51:00+00:00",
       "refs": [
         {
@@ -2070,7 +2063,7 @@
         "thailand"
       ],
       "sensitive": false,
-      "heat": 3.38,
+      "heat": 3.3,
       "latest": "2026-12-04T21:44:00+00:00",
       "refs": [
         {
@@ -2099,7 +2092,7 @@
         "thailand"
       ],
       "sensitive": false,
-      "heat": 3.34,
+      "heat": 3.26,
       "latest": "2026-12-04T21:13:19+00:00",
       "refs": [
         {
@@ -2129,7 +2122,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 3.32,
+      "heat": 3.24,
       "latest": "2026-12-04T21:00:00+00:00",
       "refs": [
         {
@@ -2156,7 +2149,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.32,
+      "heat": 3.24,
       "latest": "2026-12-04T21:00:00+00:00",
       "refs": [
         {
@@ -2183,7 +2176,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.25,
+      "heat": 3.17,
       "latest": "2026-12-04T20:11:35+00:00",
       "refs": [
         {
@@ -2210,7 +2203,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.25,
+      "heat": 3.17,
       "latest": "2026-12-04T20:07:41+00:00",
       "refs": [
         {
@@ -2237,7 +2230,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.13,
+      "heat": 3.05,
       "latest": "2026-12-04T18:45:00+00:00",
       "refs": [
         {
@@ -2267,7 +2260,7 @@
         "laos"
       ],
       "sensitive": false,
-      "heat": 3.12,
+      "heat": 3.04,
       "latest": "2026-12-04T06:35:00+00:00",
       "refs": [
         {
@@ -2301,7 +2294,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.07,
+      "heat": 2.99,
       "latest": "2026-12-04T18:00:00+00:00",
       "refs": [
         {
@@ -2328,7 +2321,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.07,
+      "heat": 2.99,
       "latest": "2026-12-04T18:00:00+00:00",
       "refs": [
         {
@@ -2337,33 +2330,6 @@
           "title": "KTC keen on double-digit growth",
           "origin": "news",
           "summary": "Krungthai Card Plc (KTC) is targeting double-digit growth in its credit card business next year, driven by stronger digital capabilities amid an uneven economic recovery."
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "d7efc06f85",
-      "title": "Cancer plan targets long waits and travel burdens",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "travel"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 3.07,
-      "latest": "2026-12-04T18:00:00+00:00",
-      "refs": [
-        {
-          "source": "Bangkok Post – Thailand",
-          "link": "https://www.bangkokpost.com/thailand/general/3366675/cancer-plan-targets-long-waits-and-travel-burdens",
-          "title": "Cancer plan targets long waits and travel burdens",
-          "origin": "news",
-          "summary": "The National Health Security Office (NHSO) board has approved, in principle, a proposal to help reduce waiting times and ease the travel burden on cancer patients and their families."
         }
       ],
       "media": [],
@@ -2382,7 +2348,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.03,
+      "heat": 2.95,
       "latest": "2026-12-04T17:34:32+00:00",
       "refs": [
         {
@@ -2416,7 +2382,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.0,
+      "heat": 2.92,
       "latest": "2026-12-04T17:09:41+00:00",
       "refs": [
         {
@@ -2445,7 +2411,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 3.0,
+      "heat": 2.92,
       "latest": "2026-12-04T17:09:24+00:00",
       "refs": [
         {
@@ -2472,7 +2438,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.98,
+      "heat": 2.9,
       "latest": "2026-12-04T16:57:00+00:00",
       "refs": [
         {
@@ -2501,7 +2467,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 2.97,
+      "heat": 2.89,
       "latest": "2026-12-04T16:50:49+00:00",
       "refs": [
         {
@@ -2530,7 +2496,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 2.93,
+      "heat": 2.85,
       "latest": "2026-12-04T16:21:29+00:00",
       "refs": [
         {
@@ -2557,7 +2523,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.93,
+      "heat": 2.85,
       "latest": "2026-12-04T16:20:52+00:00",
       "refs": [
         {
@@ -2584,7 +2550,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.93,
+      "heat": 2.85,
       "latest": "2026-12-04T16:18:47+00:00",
       "refs": [
         {
@@ -2611,7 +2577,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.89,
+      "heat": 2.81,
       "latest": "2026-12-04T15:49:09+00:00",
       "refs": [
         {
@@ -2640,7 +2606,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 2.88,
+      "heat": 2.8,
       "latest": "2026-12-04T15:43:56+00:00",
       "refs": [
         {
@@ -2667,7 +2633,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.86,
+      "heat": 2.78,
       "latest": "2026-12-04T15:28:09+00:00",
       "refs": [
         {
@@ -2694,7 +2660,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.78,
+      "heat": 2.7,
       "latest": "2026-12-04T14:30:24+00:00",
       "refs": [
         {
@@ -2721,7 +2687,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.76,
+      "heat": 2.69,
       "latest": "2026-12-04T14:20:29+00:00",
       "refs": [
         {
@@ -2748,7 +2714,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.76,
+      "heat": 2.68,
       "latest": "2026-12-04T14:20:00+00:00",
       "refs": [
         {
@@ -2775,7 +2741,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.73,
+      "heat": 2.66,
       "latest": "2026-12-04T14:00:00+00:00",
       "refs": [
         {
@@ -2802,7 +2768,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.73,
+      "heat": 2.65,
       "latest": "2026-12-04T13:56:39+00:00",
       "refs": [
         {
@@ -2831,7 +2797,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 2.72,
+      "heat": 2.64,
       "latest": "2026-12-04T13:51:09+00:00",
       "refs": [
         {
@@ -2860,7 +2826,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 2.67,
+      "heat": 2.59,
       "latest": "2026-12-04T13:11:31+00:00",
       "refs": [
         {
@@ -2889,7 +2855,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 2.67,
+      "heat": 2.59,
       "latest": "2026-12-04T13:09:46+00:00",
       "refs": [
         {
@@ -2923,7 +2889,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.62,
+      "heat": 2.54,
       "latest": "2026-12-04T12:36:37+00:00",
       "refs": [
         {
@@ -2950,7 +2916,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.61,
+      "heat": 2.53,
       "latest": "2026-12-04T12:28:12+00:00",
       "refs": [
         {
@@ -2979,7 +2945,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 2.58,
+      "heat": 2.5,
       "latest": "2026-12-04T12:07:18+00:00",
       "refs": [
         {
@@ -3006,7 +2972,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.57,
+      "heat": 2.5,
       "latest": "2026-12-04T12:04:00+00:00",
       "refs": [
         {
@@ -3033,7 +2999,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.57,
+      "heat": 2.49,
       "latest": "2026-12-04T12:03:00+00:00",
       "refs": [
         {
@@ -3047,19 +3013,50 @@
       "media": [],
       "official": false,
       "single": true
+    },
+    {
+      "key": "37c32f812a",
+      "title": "Ministry pushes regional innovation to overcome fiscal constraints",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "people"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 2.49,
+      "latest": "2026-12-04T12:00:19+00:00",
+      "refs": [
+        {
+          "source": "Antara",
+          "link": "https://en.antaranews.com/news/447515/ministry-pushes-regional-innovation-to-overcome-fiscal-constraints",
+          "title": "Ministry pushes regional innovation to overcome fiscal constraints",
+          "origin": "news",
+          "summary": "The Ministry of Home Affairs has urged regional governments to strengthen innovation and creativity to overcome fiscal ..."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
     }
   ],
   "all": [
+    {
+      "key": "61b7c11eb7",
+      "outlets": 5
+    },
     {
       "key": "df8892a919",
       "outlets": 7
     },
     {
-      "key": "1d577abb10",
+      "key": "c25fd97b9b",
       "outlets": 5
     },
     {
-      "key": "87bafe60e1",
+      "key": "5951c20496",
       "outlets": 4
     },
     {
@@ -3079,10 +3076,6 @@
       "outlets": 4
     },
     {
-      "key": "c013166755",
-      "outlets": 3
-    },
-    {
       "key": "799a50154d",
       "outlets": 3
     },
@@ -3099,24 +3092,24 @@
       "outlets": 2
     },
     {
-      "key": "e1182aa31f",
-      "outlets": 2
-    },
-    {
       "key": "0ff399d900",
       "outlets": 4
     },
     {
+      "key": "87bafe60e1",
+      "outlets": 4
+    },
+    {
+      "key": "022e485f8f",
+      "outlets": 3
+    },
+    {
+      "key": "e1182aa31f",
+      "outlets": 2
+    },
+    {
       "key": "cbb5fac2fd",
       "outlets": 3
-    },
-    {
-      "key": "965adf4986",
-      "outlets": 3
-    },
-    {
-      "key": "4a3db5457b",
-      "outlets": 2
     },
     {
       "key": "2d2400a9d3",
@@ -3143,16 +3136,20 @@
       "outlets": 3
     },
     {
-      "key": "84a27523dd",
-      "outlets": 2
-    },
-    {
       "key": "80c624f9c8",
       "outlets": 3
     },
     {
       "key": "d337d6e1c7",
       "outlets": 3
+    },
+    {
+      "key": "81e32d9a83",
+      "outlets": 2
+    },
+    {
+      "key": "c013166755",
+      "outlets": 2
     },
     {
       "key": "f991b4774f",
@@ -3164,10 +3161,6 @@
     },
     {
       "key": "6ba64f4ebd",
-      "outlets": 2
-    },
-    {
-      "key": "61b7c11eb7",
       "outlets": 2
     },
     {
@@ -3199,10 +3192,6 @@
       "outlets": 2
     },
     {
-      "key": "1d85621b52",
-      "outlets": 2
-    },
-    {
       "key": "96acc3043f",
       "outlets": 2
     },
@@ -3211,11 +3200,11 @@
       "outlets": 2
     },
     {
-      "key": "f967b979f0",
+      "key": "26384194fc",
       "outlets": 2
     },
     {
-      "key": "d3412b686d",
+      "key": "f967b979f0",
       "outlets": 2
     },
     {
@@ -3243,10 +3232,6 @@
       "outlets": 2
     },
     {
-      "key": "cddcf6a243",
-      "outlets": 2
-    },
-    {
       "key": "bbbcf65c95",
       "outlets": 2
     },
@@ -3260,6 +3245,10 @@
     },
     {
       "key": "1372b77a67",
+      "outlets": 2
+    },
+    {
+      "key": "5e6e93ad99",
       "outlets": 2
     },
     {

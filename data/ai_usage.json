@@ -30,7 +30,12 @@
     "out": 44987,
     "usd": 0.1944,
     "stories": 7,
-    "runs": 3,
+    "runs": 4,
+    "passed": 0,
+    "failed": 1,
+    "rewritten": 0,
+    "rechecked_rewritten": 0,
+    "fact_checks": 0,
     "tasks": {
       "photo": {
         "calls": 33,
