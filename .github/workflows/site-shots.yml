@@ -5,6 +5,9 @@ name: Site screenshots (read only)
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   shots:
     runs-on: ubuntu-latest
@@ -20,3 +23,8 @@ jobs:
           name: site-shots
           path: shots/
           retention-days: 3
+      - name: Keep the screenshots on the site-shots branch (overwritten each time)
+        run: |
+          cd shots && git init -q -b site-shots && git add -A
+          git -c user.name="site check" -c user.email="actions@github.com" commit -qm "Site screenshots"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" site-shots

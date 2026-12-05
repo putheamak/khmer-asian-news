@@ -16,7 +16,7 @@ with sync_playwright() as p:
         pg.goto(SITE + "?shot=1", wait_until="networkidle"); pg.wait_for_timeout(2500)
         pg.locator("[data-feed=latest]").first.click(); pg.wait_for_timeout(1500)
         cards = pg.locator(".ecard"); n = cards.count()
-        for i in range(min(n, 6)):
+        for i in range(min(n, 8)):
             c = cards.nth(i); c.scroll_into_view_if_needed(); pg.wait_for_timeout(7000)
             art = c.locator("xpath=ancestor::article[1]")
             fr = c.locator("iframe").first
