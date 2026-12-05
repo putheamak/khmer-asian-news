@@ -53,7 +53,9 @@ def region(s: dict, cfg: dict) -> str:
     text = " ".join(_texts(s))
     if "cambodia" in countries or (s.get("lang") == "km" and not countries - {"cambodia"}):
         return "cambodia"
-    if countries or hits(rc.get("asia_words") or [], text):
+    sea_words = [w for k, v in (cfg.get("countries") or {}).items() if k != "cambodia" and isinstance(v, dict)
+                 for w in (v.get("en") or []) + (v.get("km") or [])]
+    if countries or hits(rc.get("asia_words") or [], text) or hits(sea_words, text):   # any headline naming Asia
         return "asia"
     return "western"
 
