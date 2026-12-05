@@ -20,12 +20,19 @@ const URL_IN_TEXT = /https?:\/\/|www\.|t\.me\/|\b[a-z0-9-]+\.(?:com|net|org|kh|m
 
 // Cloudflare's timers (wrangler.toml [triggers]) start the scheduled jobs on GitHub, because GitHub's own timer
 // is often late or skips runs (Mak, 5 Dec 2026). The jobs skip themselves if they already ran recently.
-// Cloudflare's free plan allows only 5 timers per account (Bang Sport Daily uses some), so ONE hourly timer is used:
-// at 23:47 and 09:47 UTC (06:47 and 16:47 Cambodia time) it starts the radar; at 11:47 UTC (18:47) Watch tonight.
-const JOBS = { 23: "radar.yml", 9: "radar.yml", 11: "watch.yml" };
+// Cloudflare's free plan allows only 5 timers per account (Bang Sport Daily uses some), so ONE hourly timer (:47) is used.
+// Main runs AND their backups come from this timer, so a run never depends on GitHub's own timer (Mak, 5 Dec 2026:
+// "do not excuse GitHub not running"). Backups do nothing if that slot already ran (the jobs check this themselves).
+//   radar: 06:47 + backups 07:47, 08:47 · 16:47 + backups 17:47, 18:47 (Cambodia time)
+//   Watch tonight: 18:47 + backup 19:47
+export const JOBS = { 23: ["radar.yml"], 0: ["radar.yml"], 1: ["radar.yml"],
+  9: ["radar.yml"], 10: ["radar.yml"], 11: ["radar.yml", "watch.yml"], 12: ["watch.yml"] };
 async function startJob(time, env) {
-  const wf = JOBS[new Date(time).getUTCHours()];
-  if (!wf || !env.GH_DISPATCH_TOKEN) return;
+  const list = JOBS[new Date(time).getUTCHours()] || [];
+  if (!env.GH_DISPATCH_TOKEN) return;
+  for (const wf of list) await dispatch(wf, env);
+}
+async function dispatch(wf, env) {
   const r = await fetch(`https://api.github.com/repos/${env.GH_REPO || "putheamak/khmer-asian-news"}/actions/workflows/${wf}/dispatches`, {
     method: "POST",
     headers: { Authorization: `Bearer ${env.GH_DISPATCH_TOKEN}`, Accept: "application/vnd.github+json",

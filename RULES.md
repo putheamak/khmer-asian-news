@@ -60,3 +60,8 @@ When Mak gives a new rule, add it here (with the date) in the same session.
 ## Working with Mak
 - Explain honestly, in plain words; show proof (numbers, logs) when asked about cost or results.
 - Secrets/tokens go only into GitHub secrets, never into chat.
+
+- Timed runs never depend on GitHub's own timer (5 Dec: "do not excuse GitHub not running"). The hourly Cloudflare
+  timer starts the radar at 06:47 and 16:47 plus backups at 07:47, 08:47, 17:47, 18:47, and Watch tonight at 18:47
+  plus a 19:47 backup (GitHub's timer is only an extra layer). A backup skips only if that same slot already ran:
+  a run started by hand earlier in the day must never cancel the next timed run.

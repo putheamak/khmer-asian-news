@@ -4,7 +4,7 @@ name: Talking points radar
 # Telegram chat, saves it in data/radar.md and publishes it on the website (docs/radar.json, ⚠️ stories excluded).
 # Run it any time: Actions > Talking points radar > Run workflow.
 # GitHub sometimes skips scheduled runs, so each run has three backups (40, 90 and 140 minutes later) that does nothing
-# if the radar already ran in the last 4 hours.
+# if the radar already ran since that slot's time (a run started by hand earlier never cancels a timed run).
 on:
   schedule:
     - cron: "47 23 * * *"     # 06:47 Cambodia time
@@ -45,8 +45,13 @@ jobs:
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, datetime as d
           try:
+              # skip only if the radar already ran since THIS slot started (06:47 / 16:47 Cambodia = 23:47 / 09:47 UTC);
+              # a run started by hand earlier in the day must never cancel the next timed run (lesson of 5 Dec 2026)
               u = d.datetime.fromisoformat(json.load(open("data/radar.json"))["updated"])
-              print("skip=" + ("true" if (d.datetime.now(d.timezone.utc) - u).total_seconds() < 14400 else "false"))
+              now = d.datetime.now(d.timezone.utc)
+              slots = [now.replace(hour=h, minute=47, second=0, microsecond=0) - d.timedelta(days=k) for k in (0, 1) for h in (23, 9)]
+              start = max(t for t in slots if t <= now) - d.timedelta(minutes=15)
+              print("skip=" + ("true" if u >= start else "false"))
           except Exception:
               print("skip=false")
           PY
