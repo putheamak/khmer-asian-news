@@ -13,3 +13,7 @@ TRUST_AFTER = "3"
 binding = "DB"
 database_name = "khmerasian"
 database_id = "DATABASE_ID"
+
+# Timers (UTC): 06:47 and 16:47 Cambodia time → talking points radar; 18:31 → Watch tonight. They start the GitHub jobs.
+[triggers]
+crons = ["47 23 * * *", "47 9 * * *", "31 11 * * *"]

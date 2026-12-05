@@ -18,7 +18,25 @@ const POLITICAL = ["គណបក្ស", "បក្សប្រឆាំង", "�
 const PHONE = /(?:\+?855|\b0)[\s.-]?\d{2}[\s.-]?\d{3}[\s.-]?\d{3,4}\b|\b\d{3}[\s.-]?\d{3}[\s.-]?\d{3,4}\b/;
 const URL_IN_TEXT = /https?:\/\/|www\.|t\.me\/|\b[a-z0-9-]+\.(?:com|net|org|kh|me|ly|io|xyz)\b/i;
 
+// Cloudflare's timers (wrangler.toml [triggers]) start the scheduled jobs on GitHub, because GitHub's own timer
+// is often late or skips runs (Mak, 5 Dec 2026). The jobs skip themselves if they already ran recently.
+const JOBS = { "47 23 * * *": "radar.yml", "47 9 * * *": "radar.yml", "31 11 * * *": "watch.yml" };
+async function startJob(cron, env) {
+  const wf = JOBS[cron];
+  if (!wf || !env.GH_DISPATCH_TOKEN) return;
+  const r = await fetch(`https://api.github.com/repos/${env.GH_REPO || "putheamak/khmer-asian-news"}/actions/workflows/${wf}/dispatches`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.GH_DISPATCH_TOKEN}`, Accept: "application/vnd.github+json",
+      "User-Agent": "khmerasian-api", "Content-Type": "application/json" },
+    body: JSON.stringify({ ref: "main", inputs: { auto: "true" } }),
+  });
+  if (!r.ok) console.log("start", wf, "failed", r.status, await r.text());
+}
+
 export default {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(startJob(event.cron, env));
+  },
   async fetch(req, env) {
     const origin = req.headers.get("Origin") || "";
     const cors = corsHeaders(origin, env);

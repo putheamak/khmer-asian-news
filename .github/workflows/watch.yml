@@ -9,6 +9,11 @@ on:
     - cron: "17 12 * * *"     # 19:17 backup
     - cron: "47 12 * * *"     # 19:47 backup — backups do nothing if tonight's picks are already made
   workflow_dispatch:
+    inputs:
+      auto:
+        description: "Started by the Cloudflare timer (skips if it already ran)"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
@@ -28,7 +33,7 @@ jobs:
           cache: pip
       - name: Skip if picks were just made (backup run)
         id: done
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || inputs.auto == 'true'
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, datetime as d

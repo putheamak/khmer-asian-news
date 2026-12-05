@@ -16,6 +16,11 @@ on:
     - cron: "17 11 * * *"     # 18:17 backup
     - cron: "7 12 * * *"      # 19:07 backup
   workflow_dispatch:
+    inputs:
+      auto:
+        description: "Started by the Cloudflare timer (skips if it already ran)"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
@@ -35,7 +40,7 @@ jobs:
           cache: pip
       - name: Skip if the radar already ran recently (backup runs)
         id: recent
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || inputs.auto == 'true'
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, datetime as d

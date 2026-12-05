@@ -7,6 +7,8 @@ name: Post server (deploy)
 #   CLOUDFLARE_ACCOUNT_ID  Cloudflare dashboard > Workers & Pages (right side, "Account ID")
 #   LOGIN_BOT_TOKEN        the sign-in bot's token from @BotFather (then /setdomain → putheamak.github.io)
 #   EDITOR_TG_IDS          your Telegram user id (ask @userinfobot); several ids: comma separated
+#   GH_DISPATCH_TOKEN      (optional) fine-grained GitHub token, this repository only, permission Actions: Read and write.
+#                          Cloudflare's timers use it to start the radar and Watch jobs on time.
 # Then: Actions > Post server (deploy) > Run workflow. The database is created on the first run.
 on:
   workflow_dispatch:
@@ -48,6 +50,12 @@ jobs:
         run: npx wrangler deploy | tee deploy.log
       - name: Set the sign-in bot token
         run: printf '%s' "${{ secrets.LOGIN_BOT_TOKEN }}" | npx wrangler secret put TELEGRAM_BOT_TOKEN
+      - name: Set the token that lets Cloudflare's timers start the scheduled jobs (optional)
+        env:
+          GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
+        run: |
+          if [ -n "$GH_DISPATCH_TOKEN" ]; then printf '%s' "$GH_DISPATCH_TOKEN" | npx wrangler secret put GH_DISPATCH_TOKEN
+          else echo "GH_DISPATCH_TOKEN not set: Cloudflare timers cannot start jobs yet"; fi
       - name: Show the server address
         run: |
           grep -o 'https://[a-z0-9.-]*workers.dev' deploy.log | head -1 | tee -a "$GITHUB_STEP_SUMMARY"
