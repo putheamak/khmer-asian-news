@@ -201,6 +201,7 @@ body.noscroll{overflow:hidden}
 .pic{margin:8px 0 10px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft)}.pic img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.pic figcaption{font-size:12px;color:var(--mute);padding:6px 10px;line-height:1.5}.pic a{color:var(--mute)}
 .pmw{margin-left:auto;position:relative}.pmb{border:0;background:none;font-size:20px;line-height:1;padding:2px 8px;border-radius:999px;color:var(--mute);cursor:pointer}.pmb:hover{background:var(--soft)}
 .pmenu{position:absolute;right:0;top:28px;z-index:30;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.12);min-width:170px;padding:6px;display:grid}
+.pmenu[hidden]{display:none}
 .pmenu button{border:0;background:none;text-align:left;font:inherit;padding:9px 10px;border-radius:8px;cursor:pointer}.pmenu button:hover{background:var(--soft)}.pmenu .danger{color:#c0262d}
 .srep{background:none;border:0;color:var(--mute);font:inherit;font-size:12px;padding:2px 0;cursor:pointer;margin-top:4px}.srep:hover{color:var(--ink)}.srep[disabled]{cursor:default}
 .ailbl{font-size:12.5px;color:#7a5b00;background:var(--gold);border:1px solid var(--line);border-radius:8px;padding:3px 8px;margin:0 0 8px;display:inline-block}.ailbl a{color:inherit}
@@ -564,7 +565,8 @@ function embedCard(p){if(!p.link)return "";const plat=p.platform||platformOf(p.l
   ${canEmbed?`<button class="eload" data-a="embed" data-id="${p.id}">▶ ${esc(t("pTap"))} · ${esc(nm)}</button>`:""}</div>`}
 // ⋯ menus: a tap outside, Escape or scrolling closes them
 function closeMenus(){document.querySelectorAll(".pmenu:not([hidden])").forEach(m=>{m.hidden=true;const b=m.previousElementSibling;if(b)b.setAttribute("aria-expanded","false")})}
-document.addEventListener("click",e=>{if(!e.target.closest(".pmw"))closeMenus()},true);
+// a tap outside an open ⋯ menu only closes it (it does not also open a story or press a button)
+document.addEventListener("click",e=>{if(e.target.closest(".pmw"))return;if(document.querySelector(".pmenu:not([hidden])")){e.preventDefault();e.stopImmediatePropagation();closeMenus()}},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenus()});
 function upHTML(p,mode){const u=p.user||{};const pend=p.status==="pending";const own=ME&&u.id===ME.id;
  const when=ago(p.created*1000);const tg=p.topic&&TOP[p.topic]?`<button class="tag" data-topic="${p.topic}">#${esc(TOP[p.topic][lang].replace(/\s+/g,""))}</button>`:"";
