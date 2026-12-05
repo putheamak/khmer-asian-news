@@ -1,0 +1,22 @@
+name: Site screenshots (read only)
+
+# Opens the live website in a real browser (phone + computer) and saves screenshots of reader posts with
+# embeds (Facebook, YouTube…) as a download on the run page. Changes nothing.
+on:
+  workflow_dispatch:
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python tools/site_shots.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-shots
+          path: shots/
+          retention-days: 3
