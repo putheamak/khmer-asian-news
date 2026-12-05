@@ -160,3 +160,15 @@ test("the writer can edit a post; others cannot; review rules apply again", asyn
   const h = (await api(`/api/posts/${p.id}`, { method: "PATCH", token: a, body: { text: "call 012 345 678" } })).data.post;
   assert.equal(h.status, "pending");                                   // a phone number: waits for review again
 });
+
+test("repost puts a story on the reader's profile; needs sign-in", async () => {
+  const a = await signIn(760000 + run, "Vibol");
+  const story = "r-rp" + run;
+  assert.equal((await api(`/api/reposts/${story}`, { method: "POST", body: { on: true } })).status, 401);
+  assert.equal((await api(`/api/reposts/${story}`, { method: "POST", token: a, body: { on: true } })).data.reposts, 1);
+  assert.equal((await api(`/api/reposts/${story}`, { method: "POST", token: a, body: { on: true } })).data.reposts, 1);
+  assert.equal((await api("/api/counts")).data.reposts[story], 1);
+  const me = (await api("/api/me", { token: a })).data.user;
+  assert.ok((await api(`/api/users/${me.id}`)).data.reposts.some((r) => r.story === story));
+  assert.equal((await api(`/api/reposts/${story}`, { method: "POST", token: a, body: { on: false } })).data.reposts, 0);
+});

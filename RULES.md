@@ -42,7 +42,9 @@ When Mak gives a new rule, add it here (with the date) in the same session.
 - Buttons must never make the page jump ("float"): update only the button, never redraw the page (4–5 Dec).
 - Menus (⋯) open in place and close when tapping outside (5 Dec).
 - Reader posts: ⋯ menu with Edit / Delete (own posts; editor: all), Copy link, Report (5 Dec).
-- Every post (radar, articles, reader posts) has the same bar below it: ពិភាក្សា · ចែករំលែក · ចូលចិត្ត · រក្សាទុក (5 Dec).
+- Every post (radar, articles, reader posts) has the same 5 buttons below it, in this order (5 Dec):
+  ពិភាក្សា Discuss · ផុសឡើងវិញ Repost (to the reader's own profile, sign-in needed) · ចូលចិត្ត Like · រក្សាទុក Save ·
+  ចែករំលែក Share (to Telegram, Facebook, copy link; the phone's share menu on phones).
 - Like button shows "ចូលចិត្ត / Like" (4 Dec). YouTube opens in a large player that works on phones (4–5 Dec).
 - Sources open a small card inside the site first (4 Dec). Trending shows top 5 + "Show more" (4 Dec).
 

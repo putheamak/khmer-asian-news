@@ -94,3 +94,12 @@ CREATE TABLE IF NOT EXISTS post_edits (
   post_id    INTEGER PRIMARY KEY,
   edited     INTEGER NOT NULL
 );
+
+-- Reposts: a signed-in reader puts a story or post on their own profile ("Repost"). One per reader per story.
+CREATE TABLE IF NOT EXISTS reposts (
+  story      TEXT NOT NULL,          -- site post id: 'r<key>' talking point, 'u<id>' reader post, or an article id
+  user_id    INTEGER NOT NULL,
+  created    INTEGER NOT NULL,
+  PRIMARY KEY (story, user_id)
+);
+CREATE INDEX IF NOT EXISTS reposts_user ON reposts (user_id, created);

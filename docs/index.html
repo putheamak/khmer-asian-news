@@ -72,7 +72,9 @@ button{font:inherit;color:inherit}
 .quote .meta{font-size:14px}
 .srcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .srcs a{font-size:13px;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--ink);white-space:nowrap}
-.acts{display:flex;justify-content:space-between;max-width:420px;margin-left:-8px}
+.acts{display:flex;justify-content:space-between;max-width:520px;margin-left:-8px}
+/* phones: five equal buttons, icon above a one-line label, never wider than the screen */
+@media(max-width:600px){.acts{margin-left:0;max-width:none;gap:2px}.act{flex:1 1 0;min-width:0;flex-direction:column;gap:2px;padding:6px 2px;font-size:11px;min-height:48px;border-radius:10px}.act span{min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}.act svg{width:19px;height:19px;flex:none}}
 .act{display:flex;align-items:center;gap:6px;border:0;background:none;color:var(--mute);cursor:pointer;padding:8px;border-radius:999px;font-size:14px;min-height:40px}
 .act svg{width:19px;height:19px}
 .act:hover{background:var(--soft)}
@@ -119,7 +121,7 @@ button{font:inherit;color:inherit}
 .modi .on{font-size:13px;color:var(--mute)}
 .tgembed{padding:8px 8px 0;background:var(--soft);min-height:120px}
 .testnote{font-size:13px;color:#9a6200;background:var(--gold);border-radius:8px;padding:6px 10px;margin:0 0 10px}
-.share{display:none;gap:8px;flex-wrap:wrap;padding:8px 0 10px}.act span{min-width:2.2em;text-align:left}.act.sh.on{color:var(--blue)}
+.share{display:none;gap:8px;flex-wrap:wrap;padding:8px 0 10px}.act span{min-width:2.2em;text-align:left;white-space:nowrap}.act.sh.on{color:var(--blue)}
 .share.open{display:flex}
 .share a,.share button{border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer;min-height:40px;font-size:14px}
 .right{padding:14px 20px;position:sticky;top:0;height:100vh;overflow:auto}
@@ -203,6 +205,7 @@ body.noscroll{overflow:hidden}
 .pmenu{position:absolute;right:0;top:28px;z-index:30;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.12);min-width:170px;padding:6px;display:grid}
 .pmenu[hidden]{display:none}
 .pmenu button{border:0;background:none;text-align:left;font:inherit;padding:9px 10px;border-radius:8px;cursor:pointer}.pmenu button:hover{background:var(--soft)}.pmenu .danger{color:#c0262d}
+.rpby{font-size:13px;color:var(--mute);padding:10px 16px 0 64px}.act.rpb.on{color:#16a34a}
 .srep{background:none;border:0;color:var(--mute);font:inherit;font-size:12px;padding:2px 0;cursor:pointer;margin-top:4px}.srep:hover{color:var(--ink)}.srep[disabled]{cursor:default}
 .ailbl{font-size:12.5px;color:#7a5b00;background:var(--gold);border:1px solid var(--line);border-radius:8px;padding:3px 8px;margin:0 0 8px;display:inline-block}.ailbl a{color:inherit}
 .rrefs{list-style:none;padding:0;margin:8px 0 6px;display:grid;gap:6px}.rrefs a{display:block;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.5;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
@@ -264,7 +267,7 @@ body.noscroll{overflow:hidden}
 {
 const T={
  km:{home:"ទំព័រដើម",talk:"ប្រធានបទថ្មីៗ",feeds:"ព័ត៌មានតាមប្រធានបទ",saved:"បានរក្សាទុក",discuss:"ពិភាក្សាលើតេឡេក្រាម",search:"ស្វែងរក",trending:"កំពុងពេញនិយម",feedsH:"ព័ត៌មានតាមប្រធានបទ",
-  preview:"កំណែសាកល្បង",foryou:"សម្រាប់អ្នក",latest:"ថ្មីបំផុត",reply:"ពិភាក្សា",share:"ចែករំលែក",saved1:"បានរក្សាទុក",cSign:"ចូលគណនីតាម Telegram ដើម្បីបញ្ចេញមតិ (គណនី Telegram បានផ្ទៀងផ្ទាត់លេខទូរស័ព្ទ)។",cSignB:"ចូលគណនី",cModH:"មតិរង់ចាំការពិនិត្យ",more5:"មើលបន្ថែម",less5:"បង្ហាញតិច",srcLeave:"អ្នកនឹងចាកចេញពីខ្មែរ-អាស៊ី ដើម្បីអានអត្ថបទដើមនៅ",srcRead:"អាននៅ",close:"បិទ",rEdited:"✏️ កែតម្រូវដោយនិពន្ធនាយក",rEdit:"កែសង្ខេប",rSave:"រក្សាទុកការកែ",rEditKm:"សង្ខេបជាភាសាខ្មែរ",rEditEn:"សង្ខេបជាភាសាអង់គ្លេស",photoBy:"រូបភាព",illus:"រូបភាពបង្ហាញទីកន្លែង (មិនមែនរូបព្រឹត្តិការណ៍)",illusT:"រូបភាពបង្ហាញប្រធានបទ (មិនមែនរូបព្រឹត្តិការណ៍)",on:"នៅលើ",repost:"ចែករំលែកឡើងវិញ",like:"ចូលចិត្ត",save:"រក្សាទុក",copy:"ចម្លងតំណ",copied:"បានចម្លងតំណ",
+  preview:"កំណែសាកល្បង",foryou:"សម្រាប់អ្នក",latest:"ថ្មីបំផុត",reply:"ពិភាក្សា",share:"ចែករំលែក",repost:"ផុសឡើងវិញ",reposted:"បានផុសឡើងវិញ",repostedBy:"បានផុសឡើងវិញ",repostSign:"ចូលគណនីតាម Telegram ដើម្បីផុសឡើងវិញ",unrepost:"បានដកការផុសឡើងវិញ",rpTitle:"ការផុសឡើងវិញ",saved1:"បានរក្សាទុក",cSign:"ចូលគណនីតាម Telegram ដើម្បីបញ្ចេញមតិ (គណនី Telegram បានផ្ទៀងផ្ទាត់លេខទូរស័ព្ទ)។",cSignB:"ចូលគណនី",cModH:"មតិរង់ចាំការពិនិត្យ",more5:"មើលបន្ថែម",less5:"បង្ហាញតិច",srcLeave:"អ្នកនឹងចាកចេញពីខ្មែរ-អាស៊ី ដើម្បីអានអត្ថបទដើមនៅ",srcRead:"អាននៅ",close:"បិទ",rEdited:"✏️ កែតម្រូវដោយនិពន្ធនាយក",rEdit:"កែសង្ខេប",rSave:"រក្សាទុកការកែ",rEditKm:"សង្ខេបជាភាសាខ្មែរ",rEditEn:"សង្ខេបជាភាសាអង់គ្លេស",photoBy:"រូបភាព",illus:"រូបភាពបង្ហាញទីកន្លែង (មិនមែនរូបព្រឹត្តិការណ៍)",illusT:"រូបភាពបង្ហាញប្រធានបទ (មិនមែនរូបព្រឹត្តិការណ៍)",on:"នៅលើ",repost:"ផុសឡើងវិញ",like:"ចូលចិត្ត",save:"រក្សាទុក",copy:"ចម្លងតំណ",copied:"បានចម្លងតំណ",
   means:"តើមានន័យយ៉ាងណាសម្រាប់យើង?",sources:"ប្រភព",outlets:"ប្រភពឯករាជ្យ",radarTxt:"ប្រភពឯករាជ្យ {n} កំពុងរាយការណ៍រឿងនេះ។ ចុចលើប្រភព ដើម្បីអានអត្ថបទដើម៖",
   embedT:"ប៉ុស្តិ៍តេឡេក្រាម ដោយ",embedP:"រូបភាពដើមបង្ហាញនៅទីនេះ លើគេហទំព័រពិត",readThread:"អានអត្ថបទពេញ",
   tgH:"ចូលរួមពិភាក្សារឿងនេះ",tgP:"ការពិភាក្សាធ្វើឡើងក្នុងក្រុមតេឡេក្រាមរបស់យើង ដែលមានអ្នកសម្របសម្រួល។",tgB:"បើកក្រុមតេឡេក្រាម",tgS:"ក្រុមមិនទាន់បង្កើតទេ (កំណែសាកល្បង)",
@@ -286,7 +289,7 @@ const T={
   pSend:"ផុស",pBadLink:"តំណមិនត្រឹមត្រូវ",pEmpty:"សូមសរសេរអ្វីមួយសិន",pDone:"បានផុសហើយ!",pHeld:"បានផុសហើយ៖ កំពុងរង់ចាំការពិនិត្យ",pLimit:"អ្នកផុសគ្រប់ចំនួនសម្រាប់ថ្ងៃនេះហើយ",
   pDelAgain:"ចុចម្តងទៀត ដើម្បីលុប",pModPosts:"ការផុសរង់ចាំការពិនិត្យ",rHead:"ចំណងជើងពីប្រភពនីមួយៗ",rAI:"សង្ខេបដោយ AI ហើយផ្ទៀងផ្ទាត់ជាមួយចំណងជើងប្រភពខាងក្រោម",rAIwhy:"ⓘ",rRep:"⚑ រាយការណ៍កំហុស",rRepd:"⚑ បានរាយការណ៍ — អរគុណ",rRepT:"អរគុណ! អ្នកកែសម្រួលនឹងពិនិត្យ",rHid:"សង្ខេប AI ត្រូវបានលាក់ ខណៈអ្នកកែសម្រួលកំពុងពិនិត្យ។ សូមអានចំណងជើងពីប្រភពខាងក្រោម។",rFlags:"សង្ខេប AI ដែលអ្នកអានរាយការណ៍",rOk:"សង្ខេបត្រឹមត្រូវ",rDel:"លុបសង្ខេប",rNoAI:"រ៉ាដារកឃើញរឿងនេះដោយស្វ័យប្រវត្តិ (គ្មាន AI)។ ចំណងជើងខាងក្រោម ជារបស់ប្រភពនីមួយៗ។",rUpd:"ធ្វើបច្ចុប្បន្នភាព",rOfficial:"🏛 ប្រព័ន្ធផ្សព្វផ្សាយរដ្ឋក៏រាយការណ៍ដែរ",wEp:"ភាគ",wNext:"ភាគបន្ទាប់ ▶",wOf:"ក្នុងចំណោម",wDone:"ចប់គ្រប់ភាគ",wAvail:"ភាគ ១–{n} មានហើយ តាមលំដាប់"},
  en:{home:"Home",talk:"Talking points",feeds:"Topic feeds",saved:"Saved",discuss:"Discuss on Telegram",search:"Search",trending:"Trending",feedsH:"Topic feeds",
-  preview:"Preview",foryou:"For you",latest:"Latest",reply:"Discuss",share:"Share",saved1:"Saved",cSign:"Sign in with Telegram to comment (Telegram accounts are phone-verified).",cSignB:"Sign in",cModH:"Comments waiting for review",more5:"Show more",less5:"Show less",srcLeave:"You are leaving Khmer-Asian News to read the original on",srcRead:"Read on",close:"Close",rEdited:"✏️ Corrected by the editor",rEdit:"Edit summary",rSave:"Save correction",rEditKm:"Summary in Khmer",rEditEn:"Summary in English",photoBy:"Photo",illus:"Photo of the place (not of the event)",illusT:"Illustration (shows the topic, not the event)",on:"on",repost:"Repost",like:"Like",save:"Save",copy:"Copy link",copied:"Link copied",
+  preview:"Preview",foryou:"For you",latest:"Latest",reply:"Discuss",share:"Share",repost:"Repost",reposted:"Reposted",repostedBy:"reposted",repostSign:"Sign in with Telegram to repost",unrepost:"Repost removed",rpTitle:"Reposts",saved1:"Saved",cSign:"Sign in with Telegram to comment (Telegram accounts are phone-verified).",cSignB:"Sign in",cModH:"Comments waiting for review",more5:"Show more",less5:"Show less",srcLeave:"You are leaving Khmer-Asian News to read the original on",srcRead:"Read on",close:"Close",rEdited:"✏️ Corrected by the editor",rEdit:"Edit summary",rSave:"Save correction",rEditKm:"Summary in Khmer",rEditEn:"Summary in English",photoBy:"Photo",illus:"Photo of the place (not of the event)",illusT:"Illustration (shows the topic, not the event)",on:"on",repost:"Repost",like:"Like",save:"Save",copy:"Copy link",copied:"Link copied",
   means:"What it means for us",sources:"Sources",outlets:"independent outlets",radarTxt:"{n} independent outlets are reporting this. Tap a source to read the original:",
   embedT:"Telegram post by",embedP:"The original photo shows here on the live site",readThread:"Read the full story",
   tgH:"Join the discussion",tgP:"Discussion happens in our moderated Telegram group.",tgB:"Open Telegram group",tgS:"Group not created yet (preview)",
@@ -391,12 +394,13 @@ const on=(p,k)=>!!(mine[p.id]&&mine[p.id][k]);
 
 const url=p=>location.origin+location.pathname+"#"+p.id;
 function toast(m){const el=document.getElementById("toast");el.textContent=m;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),1800)}
-function acts(p){const nc=ccount(p.id),nl=lcount(p.id),lk=on(p,"like"),bm=on(p,"bm"),so=shareFor===p.id;
+function acts(p){const nc=ccount(p.id),nl=lcount(p.id),nr=COUNTS.reposts&&COUNTS.reposts[p.id]||0,lk=on(p,"like"),bm=on(p,"bm"),rp=on(p,"rp"),so=shareFor===p.id;
  return `<div class="actw" data-aw="${esc(p.id)}"><div class="acts">
- <button class="act" data-a="reply" data-id="${p.id}" aria-label="${esc(t("reply"))}">${svg("reply")}<span>${nc||esc(t("reply"))}</span></button>
- <button class="act sh${so?" on":""}" data-a="share" data-id="${p.id}" aria-expanded="${so}" aria-label="${esc(t("share"))}">${svg("share")}<span>${esc(t("share"))}</span></button>
+ <button class="act" data-a="reply" data-id="${p.id}" aria-label="${esc(t("reply"))}">${svg("reply")}<span>${nc?nc+" ":""}${esc(t("reply"))}</span></button>
+ <button class="act rpb${rp?" on":""}" data-a="rpost" data-id="${p.id}" aria-pressed="${rp}" aria-label="${esc(t("repost"))}">${svg("rp")}<span>${nr?nr+" ":""}${esc(t(rp?"reposted":"repost"))}</span></button>
  <button class="act like${lk?" on":""}" data-a="like" data-id="${p.id}" aria-pressed="${lk}" aria-label="${esc(t("like"))}">${svg("like")}<span>${nl?nl+" ":""}${esc(t("like"))}</span></button>
- <button class="act bm${bm?" on":""}" data-a="bm" data-id="${p.id}" aria-pressed="${bm}" aria-label="${esc(t("save"))}">${svg("bm")}<span>${esc(t(bm?"saved1":"save"))}</span></button></div>
+ <button class="act bm${bm?" on":""}" data-a="bm" data-id="${p.id}" aria-pressed="${bm}" aria-label="${esc(t("save"))}">${svg("bm")}<span>${esc(t(bm?"saved1":"save"))}</span></button>
+ <button class="act sh${so?" on":""}" data-a="share" data-id="${p.id}" aria-expanded="${so}" aria-label="${esc(t("share"))}">${svg("share")}<span>${esc(t("share"))}</span></button></div>
  <div class="share${so?" open":""}"><a href="https://t.me/share/url?url=${encodeURIComponent(url(p))}" target="_blank" rel="noopener">Telegram</a><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url(p))}" target="_blank" rel="noopener">Facebook</a><button data-a="copy" data-id="${p.id}">${esc(t("copy"))}</button></div></div>`}
 function patchActs(id){const p=POSTS.find(x=>x.id===id)||UPM[id];if(!p)return;document.querySelectorAll(".actw").forEach(el=>{if(el.dataset.aw===id)el.outerHTML=acts(p)})}
 function head(p){const a=ACC[p.acc];return `<div class="meta"><b>${esc(a[lang])}</b><span>${a.h}</span><span>· ${p.ts?esc(ago(p.ts*1000)):p.hrs+esc(t("h"))}</span>${p.acc==="radar"?`<span class="badge">${p.n} ${esc(t("outlets"))}</span>`:""}</div>`}
@@ -431,10 +435,10 @@ function threadHTML(p){const L=p[lang],a=ACC[p.acc];
  <div class="stats"><span><b>${ccount(p.id)}</b> ${esc(t("cH"))}</span><span><b>${lcount(p.id)}</b> ${esc(t("likes"))}</span></div>
  ${acts(p)}</div>${tg(p.id)}</div>`}
 // comments and likes live on the post server (Cloudflare); writing a comment needs Telegram sign-in
-let CM={},COUNTS={likes:{},comments:{}},cmBusy=false,MODC=[];
+let CM={},COUNTS={likes:{},comments:{},reposts:{}},cmBusy=false,MODC=[];
 const ccount=id=>CM[id]&&!CM[id].err?CM[id].filter(c=>c.status==="public").length:(COUNTS.comments[id]||0);
 const lcount=id=>COUNTS.likes[id]||0;
-async function loadCounts(){try{const c=await api("/api/counts");COUNTS={likes:c.likes||{},comments:c.comments||{}}}catch(e){}}
+async function loadCounts(){try{const c=await api("/api/counts");COUNTS={likes:c.likes||{},comments:c.comments||{},reposts:c.reposts||{}}}catch(e){}}
 function ago(at){const m=Math.max(0,Math.round((Date.now()-at)/60000));return m<1?t("now"):m<60?m+t("m"):m<1440?Math.round(m/60)+t("h"):new Date(at).toLocaleDateString(lang==="km"?"km-KH":"en-GB",{day:"numeric",month:"short"})}
 function ini(u){const n=(u&&u.name)||t("someone");if(u&&u.photo)return `<img class="ini" src="${esc(u.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
  return `<span class="ini" style="background:${COLORS[((u&&u.id)||0)%COLORS.length]}" aria-hidden="true">${esc([...n][0]||"?")}</span>`}
@@ -513,7 +517,8 @@ async function testApi(path,o){const users=lsGet("kan_t_users",{}),posts=lsGet("
  if(path.startsWith("/api/comments?")){const st=decodeURIComponent(path.split("story=")[1]);return {comments:cms.filter(c=>c.story===st&&(c.status==="public"||(me&&c.uid===me.id))).map(c=>({...c,user:users[c.uid],mine:!!me&&c.uid===me.id}))}}
  let mm;if((mm=path.match(/^\/api\/likes\/(.+)$/))){const k=decodeURIComponent(mm[1])+"|me";if(o.body.on)lks[k]=1;else delete lks[k];lsSet("kan_t_likes",lks);return {likes:Object.keys(lks).filter(x=>x.startsWith(decodeURIComponent(mm[1])+"|")).length}}
  if(/^\/api\/stories\/.+\/report$/.test(path))return {ok:true};
- let m;if((m=path.match(/^\/api\/users\/(\d+)$/)))return {user:users[m[1]],posts:posts.filter(p=>p.uid==+m[1]&&p.status!=="removed").map(sh).reverse()};
+ let m;if((m=path.match(/^\/api\/reposts\/(.+)$/))){const rps=lsGet("kan_t_rp",{});const k=decodeURIComponent(m[1]);rps[k]=rps[k]||[];rps[k]=rps[k].filter(x=>x.uid!==me.id);if(o.body.on)rps[k].push({uid:me.id,created:nowS()});lsSet("kan_t_rp",rps);return {reposts:rps[k].length}}
+ if((m=path.match(/^\/api\/users\/(\d+)$/))){const rps=lsGet("kan_t_rp",{});return {user:users[m[1]],posts:posts.filter(p=>p.uid==+m[1]&&p.status!=="removed").map(sh).reverse(),reposts:Object.entries(rps).filter(([k,v])=>v.some(x=>x.uid==+m[1])).map(([k,v])=>({story:k,created:v.find(x=>x.uid==+m[1]).created}))}}
  if(!me)throw Object.assign(new Error("please sign in"),{status:401});
  if(path==="/api/posts"){const b=o.body;const p={id:posts.length+1,uid:me.id,kind:b.kind,text:b.text||"",link:b.link||null,platform:b.link?platformOf(b.link):null,topic:b.topic||null,status:"public",held_why:null,created:nowS()};posts.push(p);lsSet("kan_t_posts",posts);return {post:sh(p)}}
  if((m=path.match(/^\/api\/posts\/(\d+)$/))&&o.method==="PATCH"){const p=posts.find(x=>x.id==+m[1]);if(p){Object.assign(p,{text:o.body.text,link:o.body.link,topic:o.body.topic,edited:nowS()});p.platform=p.link?platformOf(p.link):null}lsSet("kan_t_posts",posts);return {post:sh(p)}}
@@ -586,7 +591,11 @@ function upHTML(p,mode){const u=p.user||{};const pend=p.status==="pending";const
 function profileHTML(){if(!PROF)return `<p class="empty">…</p>`;const u=PROF.user;if(!u)return `<p class="empty">${esc(t("none"))}</p>`;const self=ME&&ME.id===u.id;
  return `<div class="prof">${avatar(u).replace('class="uav"','class="uav big"')}<div><h2>${esc(u.name)}</h2>${u.username?`<span class="muted">@${esc(u.username)}</span>`:""}
   <p class="muted">${u.trusted?esc(t("pTrusted")):esc(t("pNewMember"))}</p>${self?`<button class="pbtn ghost" data-a="logout">${esc(t("pSignOut"))}</button>`:""}</div></div>
-  ${PROF.posts.length?PROF.posts.map(p=>upHTML(p)).join(""):`<p class="empty">${esc(t("pNoPosts"))}</p>`}`}
+  ${PROF.posts.length?PROF.posts.map(p=>upHTML(p)).join(""):`<p class="empty">${esc(t("pNoPosts"))}</p>`}
+  ${(PROF.reposts||[]).length?`<div class="wsec">🔁 ${esc(t("rpTitle"))} (${PROF.reposts.length})</div>`+PROF.reposts.map(r=>{
+    const p=POSTS.find(x=>x.id===r.story);const u=!p&&/^u\d+$/.test(r.story)&&UPOSTS.find(x=>"u"+x.id===r.story);
+    const h=p?postHTML(p):u?upHTML(u):"";return h?`<div class="rpby">🔁 ${esc(u0name(PROF.user))} ${esc(t("repostedBy"))}</div>`+h:""}).join(""):""}`}
+const u0name=u=>(u&&u.name)||t("someone");
 function composerHTML(){if(!CMP)return "";const k=CMP.kind;const plat=CMP.link?platformOf(CMP.link):null;
  const signin=!ME?`<div class="signin"><p><b>${esc(t("pSignH"))}</b></p><p class="muted">${esc(t("pSignP"))}</p>
   ${TEST?`<button class="pbtn" data-a="testsign">${esc(t("pTestSign"))}</button><p class="muted small">${esc(t("pTestNote"))}</p>`:`<div id="tgLogin"></div>`}
@@ -745,6 +754,10 @@ document.addEventListener("click",e=>{
  if(d.a==="clear"){topicF=null;render();return}
  if(d.a==="reply"){if(thread!==d.id){draft="";replyTo=null}thread=d.id;focusC=true;render();const el=document.getElementById("disc");if(el)el.scrollIntoView({block:"start"});return}
  if(d.c){comment(d.c,d.cid,d.pid);return}
+ if(d.a==="rpost"){if(!ME){openComposer("signin");toast(t("repostSign"));return}
+  mine[d.id]=mine[d.id]||{};const v=mine[d.id].rp=!mine[d.id].rp;save();COUNTS.reposts=COUNTS.reposts||{};
+  COUNTS.reposts[d.id]=Math.max(0,(COUNTS.reposts[d.id]||0)+(v?1:-1));patchActs(d.id);toast(t(v?"reposted":"unrepost"));
+  api("/api/reposts/"+encodeURIComponent(d.id),{method:"POST",body:{on:v}}).then(r=>{if(r&&typeof r.reposts==="number"){COUNTS.reposts[d.id]=r.reposts;patchActs(d.id)}}).catch(()=>{});return}
  if(d.a==="like"||d.a==="bm"){mine[d.id]=mine[d.id]||{};const v=mine[d.id][d.a]=!mine[d.id][d.a];save();
   if(d.a==="like"){COUNTS.likes[d.id]=Math.max(0,(COUNTS.likes[d.id]||0)+(v?1:-1));api("/api/likes/"+encodeURIComponent(d.id),{method:"POST",body:{on:v}}).then(r=>{if(r&&typeof r.likes==="number"){COUNTS.likes[d.id]=r.likes;patchActs(d.id)}}).catch(()=>{})}
   if(d.a==="bm"&&view==="saved"&&!thread){render();return}

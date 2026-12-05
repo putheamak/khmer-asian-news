@@ -97,6 +97,7 @@ async function route(req, env) {
   if (me.banned) throw fail("this account cannot post", 403);
   if (m === "POST" && p === "/api/posts") return createPost(req, env, me);
   if (m === "POST" && p === "/api/comments") return createComment(req, env, me);
+  if (m === "POST" && (mm = p.match(/^\/api\/reposts\/([\w-]{1,48})$/))) return repost(req, env, me, mm[1]);
   if (m === "DELETE" && (mm = p.match(/^\/api\/comments\/(\d+)$/))) return deleteComment(env, me, +mm[1]);
   if (m === "POST" && (mm = p.match(/^\/api\/comments\/(\d+)\/report$/))) return reportComment(env, me, +mm[1]);
   if (m === "DELETE" && (mm = p.match(/^\/api\/posts\/(\d+)$/))) return deletePost(env, me, +mm[1]);
@@ -241,7 +242,8 @@ async function profile(req, env, id) {
   const own = me && (me.id === id || isEditor(me, env));
   const { results } = await env.DB.prepare(`${POST_SQL} WHERE p.user_id = ? AND ${own ? "p.status != 'removed'" : "p.status = 'public'"}
       ORDER BY p.created DESC LIMIT 100`).bind(id).all();
-  return json({ user: publicUser(u, env), posts: results.map((r) => shape(r, env)) });
+  const rp = await env.DB.prepare("SELECT story, created FROM reposts WHERE user_id = ? ORDER BY created DESC LIMIT 100").bind(id).all();
+  return json({ user: publicUser(u, env), posts: results.map((r) => shape(r, env)), reposts: rp.results });
 }
 
 // The writer (or an editor) can change the text, link or topic. The same review rules apply again:
@@ -349,6 +351,15 @@ export async function facebookAddress(link) {
   return u;
 }
 
+// ---------- reposts (needs sign-in: the story goes on the reader's own profile) ----------
+async function repost(req, env, me, story) {
+  const { on } = await req.json().catch(() => ({}));
+  if (on === false) await env.DB.prepare("DELETE FROM reposts WHERE story = ? AND user_id = ?").bind(story, me.id).run();
+  else await env.DB.prepare("INSERT OR IGNORE INTO reposts (story, user_id, created) VALUES (?, ?, ?)").bind(story, me.id, now()).run();
+  const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM reposts WHERE story = ?").bind(story).first();
+  return json({ reposts: n.n });
+}
+
 // ---------- likes and counts ----------
 async function like(req, env, me, story) {
   const { on } = await req.json().catch(() => ({}));
@@ -361,7 +372,9 @@ async function like(req, env, me, story) {
 async function counts(env) {
   const l = await env.DB.prepare("SELECT story, COUNT(*) AS n FROM likes GROUP BY story").all();
   const c = await env.DB.prepare("SELECT story, COUNT(*) AS n FROM comments WHERE status = 'public' GROUP BY story").all();
-  return json({ likes: Object.fromEntries(l.results.map((r) => [r.story, r.n])), comments: Object.fromEntries(c.results.map((r) => [r.story, r.n])) },
+  const r = await env.DB.prepare("SELECT story, COUNT(*) AS n FROM reposts GROUP BY story").all();
+  return json({ likes: Object.fromEntries(l.results.map((r) => [r.story, r.n])), comments: Object.fromEntries(c.results.map((r) => [r.story, r.n])),
+    reposts: Object.fromEntries(r.results.map((x) => [x.story, x.n])) },
     200, { "Cache-Control": "max-age=20" });
 }
 
