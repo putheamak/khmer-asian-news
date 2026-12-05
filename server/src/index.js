@@ -23,10 +23,10 @@ const URL_IN_TEXT = /https?:\/\/|www\.|t\.me\/|\b[a-z0-9-]+\.(?:com|net|org|kh|m
 // Cloudflare's free plan allows only 5 timers per account (Bang Sport Daily uses some), so ONE hourly timer (:47) is used.
 // Main runs AND their backups come from this timer, so a run never depends on GitHub's own timer (Mak, 5 Dec 2026:
 // "do not excuse GitHub not running"). Backups do nothing if that slot already ran (the jobs check this themselves).
-//   radar: 06:47 + backups 07:47, 08:47 · 16:47 + backups 17:47, 18:47 (Cambodia time)
+//   radar: 06:47 + backups 07:47, 08:47 · 14:47 + backups 15:47, 16:47 (Cambodia time; 2nd slot moved from 16:47 on 5 Dec)
 //   Watch tonight: 18:47 + backup 19:47
 export const JOBS = { 23: ["radar.yml"], 0: ["radar.yml"], 1: ["radar.yml"],
-  9: ["radar.yml"], 10: ["radar.yml"], 11: ["radar.yml", "watch.yml"], 12: ["watch.yml"] };
+  7: ["radar.yml"], 8: ["radar.yml"], 9: ["radar.yml"], 11: ["watch.yml"], 12: ["watch.yml"] };
 async function startJob(time, env) {
   const list = JOBS[new Date(time).getUTCHours()] || [];
   if (!env.GH_DISPATCH_TOKEN) return;

@@ -2,6 +2,8 @@
 
 - **Start of every session: read `RULES.md` (Mak's rules) and the newest `HANDOVER-*.md` before doing anything.**
   Add every new rule Mak gives to `RULES.md` in the same session. Never undo a rule without asking Mak.
+  Follow the "Lessons of 5 Dec 2026" in RULES.md: stories live on time, new looks new, no excuses, prove before
+  saying "published".
 
 - Khmer-lens Southeast Asia news, Khmer first, English second. Owner/editor: Mak (putheamak).
 - Current stage: radar only (no AI). The newsroom (writer, website, channels) comes later, copied from

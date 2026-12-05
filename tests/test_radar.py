@@ -496,3 +496,25 @@ def test_one_photo_never_on_two_stories(monkeypatch, tmp_path):
     P.add_photos([b, a], {})
     assert a["photo"]["author"] == "Cytonn" and "photo" not in b          # the earlier story keeps it; the later loses it
     assert seen and "https://images.unsplash.com/photo-1521791136064" in seen[0]   # and cannot pick it again
+
+
+def test_story_time_on_site_is_when_it_arrived_not_the_article_time(tmp_path, monkeypatch):
+    """Mak, 5 Dec: a story added by the 22:44 run showed "14 hours ago" and was missed. A new story gets the run's
+    time (and the 🆕 label on the site); a story already on the site keeps its first time."""
+    import khmerasian.radar as R
+    monkeypatch.setattr(R, "DATA", tmp_path / "data")
+    (tmp_path / "docs").mkdir()
+    run1 = [item("Cambodia rice exports rise 20% in November", "Khmer Times", "https://khmertimeskh.com/1", topic="economy", hours=14),
+            item("Cambodia rice exports up 20 percent in November", "Phnom Penh Post", "https://phnompenhpost.com/1", topic="economy", hours=13)]
+    d1 = R.rank(CFG, run1)
+    s1 = R.publish(d1, LOOSE)
+    rice = next(s for s in s1["stories"] if "ice" in s["title"])
+    assert rice["published"] == d1["updated"] and s1["new"] == 1       # arrived now, not 14 hours ago
+    run2 = run1 + [item("New bus line links Phnom Penh and Siem Reap airport", "Khmer Times", "https://khmertimeskh.com/9", topic="travel"),
+                   item("Phnom Penh and Siem Reap airport get new bus line", "Phnom Penh Post", "https://phnompenhpost.com/9", topic="travel")]
+    d2 = R.rank(CFG, run2)
+    d2["updated"] = (datetime.fromisoformat(d1["updated"]) + timedelta(hours=8)).isoformat()
+    s2 = R.publish(d2, LOOSE)
+    by = {("bus" if "bus" in s["title"] else "rice"): s for s in s2["stories"]}
+    assert by["rice"]["published"] == d1["updated"]                     # kept its first time
+    assert by["bus"]["published"] == d2["updated"] and s2["new"] == 1

@@ -12,7 +12,8 @@ When Mak gives a new rule, add it here (with the date) in the same session.
 
 ## Talking points (radar) on the website
 - Every scheduled run publishes automatically. Mak never has to ask (4 Dec).
-- Runs: 06:47 and 16:47 Cambodia time, started by the Cloudflare timer (GitHub timer is a backup) (5 Dec).
+- Runs: 06:47 and 14:47 Cambodia time (2nd slot moved from 16:47 on 5 Dec so readers get it in the afternoon), started
+  by the Cloudflare timer (GitHub timer is only an extra layer).
 - New topics per run: up to 8, region quota 40% Cambodia, 40% Asia (incl. Southeast Asia), 20% Western (4 Dec).
 - No repeats: the same news (or reactions/congratulations about it) joins the earlier story, never a second post (4 Dec).
 - New topics must be today's news (newest headline at most 24 h old) (4 Dec).
@@ -62,6 +63,18 @@ When Mak gives a new rule, add it here (with the date) in the same session.
 - Secrets/tokens go only into GitHub secrets, never into chat.
 
 - Timed runs never depend on GitHub's own timer (5 Dec: "do not excuse GitHub not running"). The hourly Cloudflare
-  timer starts the radar at 06:47 and 16:47 plus backups at 07:47, 08:47, 17:47, 18:47, and Watch tonight at 18:47
+  timer starts the radar at 06:47 and 14:47 plus backups at 07:47, 08:47, 15:47, 16:47, and Watch tonight at 18:47
   plus a 19:47 backup (GitHub's timer is only an extra layer). A backup skips only if that same slot already ran:
   a run started by hand earlier in the day must never cancel the next timed run.
+
+## Lessons of 5 Dec 2026 — every agent/session must work by these
+1. **Live means live, on time.** Each slot's stories are on the website within minutes of the run finishing,
+   and never later than the slot's last backup + 15 min (morning ≤ 09:00, afternoon ≤ 17:00). Nothing waits for Mak.
+2. **New must look new.** A story's time on the site is when it ARRIVED on our site (radar.json `published` = the
+   run's time), never the outlet's article time. Stories from the latest run carry "🆕 ទើបបន្ថែម" for 12 hours and come
+   first in ថ្មីបំផុត. The Telegram digest starts with "🆕 N new stories are live" (or says plainly that there are none).
+3. **No excuses — not GitHub, not anything.** A missed run is our design's fault and gets fixed the same day.
+   Never blame a tool; say what went wrong in our setup, fix it, and add the lesson here.
+4. **Check before saying "done/published".** Prove it from the run log + the Pages deploy + the data file (count of
+   new stories), and say plainly what could not be checked (e.g. the live page from the sandbox).
+5. **A run started by hand never cancels a timed run** (the skip test is "did THIS slot already run?").

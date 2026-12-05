@@ -452,9 +452,16 @@ def publish(data: dict, cfg: dict) -> dict:
             snip = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", r.pop("summary", "") or "")).strip()
             if snip and "snip" not in r and snip.lower() not in (r.get("title") or "").lower():
                 r["snip"] = snip[:220].rsplit(" ", 1)[0] + "…" if len(snip) > 220 else snip
-    for s in stories:                                # when it first appeared on OUR site (shown and sorted by it)
-        s.setdefault("published", (old_by_key.get(s["key"]) or {}).get("published") or s.get("first") or data["updated"])
-    site = {"updated": data["updated"], "stories": stories}
+    # when it first appeared on OUR site (shown and sorted by it). A story new in this run gets THIS run's time,
+    # never the outlet's article time (Mak, 5 Dec: a 22:44 catch-up story looked "14 hours old" and was missed).
+    old_keys = set(old_by_key) | {k for o in old for k in o.get("merged") or []}
+    for s in stories:
+        was = (old_by_key.get(s["key"]) or {}).get("published")
+        if not was and s["key"] in old_keys:
+            was = next((o.get("published") for o in old if s["key"] in (o.get("merged") or [])), None)
+        s["published"] = was or (s.get("published") if s["key"] in old_keys else None) or data["updated"]
+    site = {"updated": data["updated"], "stories": stories,
+            "new": sum(1 for s in stories if s["published"] == data["updated"])}
     write_json(path, site)
     return {**site, "report": report}
 
@@ -503,6 +510,9 @@ def run(cfg: dict, send: bool = True) -> dict:
     site = publish(data, cfg)
     save_md(data, cfg)
     text = message(data, cfg)
+    n_new = site.get("new", 0)                       # Mak, 5 Dec: say plainly what this run put live
+    text = (f"🆕 {n_new} new stories are live on the website now (marked 🆕, first in ថ្មីបំផុត)\n\n" if n_new
+            else "ℹ️ No new stories this run: nothing new passed the rules (2+ outlets, not a repeat)\n\n") + text
     rep = check_report(site, cfg)
     if rep:
         text += "\n\n" + rep

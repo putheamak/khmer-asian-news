@@ -60,7 +60,7 @@ Without the secrets the radar still runs and saves `data/radar.md`; it just does
 
 ## Schedule
 
-06:47 and 16:47 Cambodia time (`.github/workflows/radar.yml`).
+06:47 and 14:47 Cambodia time (`.github/workflows/radar.yml`).
 
 ## Files
 
