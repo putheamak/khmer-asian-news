@@ -78,3 +78,7 @@ When Mak gives a new rule, add it here (with the date) in the same session.
 4. **Check before saying "done/published".** Prove it from the run log + the Pages deploy + the data file (count of
    new stories), and say plainly what could not be checked (e.g. the live page from the sandbox).
 5. **A run started by hand never cancels a timed run** (the skip test is "did THIS slot already run?").
+
+- Facebook in posts (6 Dec): a shared Facebook post/reel/video opens by itself (no tap), at its real size — photo or
+  video centred, reels upright, the whole caption shown (Facebook's own embed code). App "share" links are turned
+  into the post's real address; if that fails the card offers "Open on Facebook", never an empty box.
