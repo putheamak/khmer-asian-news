@@ -26,5 +26,8 @@ jobs:
           sed -i "s/DATABASE_ID/$ID/" wrangler.toml
           npx wrangler d1 execute khmerasian --remote --command "SELECT id, kind, platform, status, held_why, datetime(created,'unixepoch','+7 hours') AS created_kh FROM posts ORDER BY id DESC LIMIT 10"
           npx wrangler d1 execute khmerasian --remote --command "SELECT u.id AS user_no, length(u.tg_id) AS id_digits, (u.tg_id = trim('${{ secrets.EDITOR_TG_IDS }}')) AS is_editor_id, (SELECT COUNT(*) FROM posts p WHERE p.user_id = u.id) AS posts FROM users u ORDER BY u.id"
+          echo "Link shapes of the latest 10 posts (letters/numbers of 5+ masked as #):"
+          npx wrangler d1 execute khmerasian --remote --json --command "SELECT id, platform, link FROM posts ORDER BY id DESC LIMIT 10" \
+            | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{for(const r of JSON.parse(s)[0].results)console.log(r.id,r.platform,String(r.link||"").replace(/[A-Za-z0-9_-]{5,}/g,m=>/^(watch|share|posts|videos|reel|reels|shorts|photo|photos|story|permalink|youtube|facebook|youtu|mobile|groups|fbid)$/i.test(m)?m:"#"))})'
           echo "Editor id length: $(printf '%s' '${{ secrets.EDITOR_TG_IDS }}' | wc -c)"
           echo "Editor id set: $([ -n '${{ secrets.EDITOR_TG_IDS }}' ] && echo yes || echo NO)"
