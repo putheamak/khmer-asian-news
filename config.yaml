@@ -6,11 +6,12 @@ radar:
   top: {km: 10, en: 12}     # candidates per language (the site takes `new_per_run` of them by region quota)
   digest_top: 5             # talking points per language in the editor's Telegram digest
   new_per_run: 8            # NEW topics on the website per run (repeats are merged, not new): ~16 a day from 2 runs
-  new_min_outlets: 3        # a NEW topic needs 3+ independent outlets (2 if one is state media)
+  new_min_outlets: {cambodia: 3, asia: 2, western: 2}   # independent outlets a NEW topic needs (Cambodia: 2 if one is state media)
+  min_outlets_site: 2       # Mak, 5 Dec: no story on the site with only 1 outlet
   new_max_age_hours: 24     # and today's news: its newest headline at most 24 hours old
   # Asia / Western places that 3-outlet stories cannot fill: the AI editor picks stories reported by ONE of these
   # major regional outlets (most foreign news is reported by one outlet in our feeds). Shown as "1 outlet".
-  singles: true
+  singles: false            # Mak, 5 Dec: one outlet is not strong enough (needs at least 2)
   trusted_single: [CNA, Straits Times, The Business Times, Bangkok Post, Jakarta Post, VnExpress, Inquirer,
                    The Star, Antara, Nikkei, Laotian Times, Borneo Bulletin, Rappler, Nation Thailand, Edge Singapore]
   min_outlets: 2            # a story needs at least 2 INDEPENDENT outlets (see `owners`)

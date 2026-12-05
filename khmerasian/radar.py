@@ -358,10 +358,11 @@ def publish(data: dict, cfg: dict) -> dict:
             cands.append(s)
     cands.sort(key=lambda s: (s["_rank"], -s["outlets"]))
     # quality bar for a NEW topic: 3+ independent outlets, or 2 when one of them is state media (official facts)
-    q = rc.get("new_min_outlets", 3)
+    mins = rc.get("new_min_outlets", 3)
+    q_of = (lambda r: mins.get(r, 3)) if isinstance(mins, dict) else (lambda r: mins)
     # and it must be today's news: its newest headline at most `new_max_age_hours` old (default 24)
     newest_ok = (datetime.fromisoformat(data["updated"]) - timedelta(hours=rc.get("new_max_age_hours", 24))).isoformat()
-    fresh = [c for c in cands if not c["_known"] and (c["outlets"] >= q or (c["outlets"] >= 2 and c.get("official")))
+    fresh = [c for c in cands if not c["_known"] and (c["outlets"] >= q_of(c["region"]) or (c["outlets"] >= 2 and c.get("official")))
              and (c.get("latest") or "") >= newest_ok]
     chosen = [c for c in cands if c["_known"]] + pick_by_quota(fresh, cfg)
     # Asia / Western places still empty: few foreign stories are reported by 3 outlets, so the AI editor picks the
@@ -406,9 +407,11 @@ def publish(data: dict, cfg: dict) -> dict:
                 n["key"] = o["key"]
                 merged[o["key"]] = n
                 links.update({r["link"]: o["key"] for r in n["refs"]})
-            for f in ("merged", "updated", "photo", "photo_words"):
+            for f in ("merged", "updated", "photo", "photo_words", "photo_tried"):
                 if o.get(f) and not n.get(f):
                     n[f] = o[f]
+        elif len(o.get("refs") or []) < rc.get("min_outlets_site", 2):
+            pass                                     # Mak, 5 Dec: every story on the site needs 2+ independent outlets
         elif (o.get("latest") or "") >= cutoff and (rc.get("publish_sensitive", False) or not hits(
                 cfg.get("sensitive") or [], " ".join([o.get("title") or "", o.get("title_en") or ""] + [r["title"] for r in o["refs"]]))):
             merged[o["key"]] = o                     # (a story that is now ⚠️ under new rules leaves the site)

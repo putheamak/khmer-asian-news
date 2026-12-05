@@ -33,6 +33,8 @@ Write ONLY from this text. Do not add any fact, name, number, date or quote that
 disagree, say so. No opinions, no advice, no party politics. Write numbers with digits exactly as the outlets do
 (do not round, convert or add up numbers). Keep the STRENGTH of the outlets' words: never make news sound worse or
 better than they wrote it (for example "turmoil" or "difficulties" is not "crisis", "fall" is not "collapse").
+Write so that an ordinary Cambodian reader understands it at once: say in plain words what any acronym, agency or
+programme is (only from the text given; if the text does not say what it is, describe it simply or leave it out).
 
 Return JSON with exactly these keys:
 - "title_km": a clear Khmer headline (natural, standard Khmer used by Cambodian news media)
@@ -57,6 +59,7 @@ List every problem:
 - a word stronger or weaker than the sources use, in English or in Khmer (for example "crisis" / វិបត្តិ for
   "turmoil", "collapse" for "fall"), or a Khmer word that does not match the TERMS list, if given;
 - opinion, advice or party politics.
+- a summary an ordinary reader cannot understand (an unexplained acronym or programme, a vague sentence).
 A final sentence saying there is "no direct link reported yet" to Cambodia or Southeast Asia is allowed.
 A final sentence about what the story means for Cambodia or the region is allowed only if the sources support it.
 

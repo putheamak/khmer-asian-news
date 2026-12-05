@@ -562,17 +562,20 @@ function embedCard(p){if(!p.link)return "";const plat=p.platform||platformOf(p.l
  if(yt)return `<div class="ecard yt" id="ec-${p.id}"><button class="ythumb" data-a="theatre" data-v="${esc(yt)}" aria-label="▶ ${esc(t("pTap"))} · YouTube"><img src="https://i.ytimg.com/vi/${esc(yt)}/hqdefault.jpg" alt="" loading="lazy"><span class="ybig" aria-hidden="true">▶</span><span class="ylogo">YouTube</span></button></div>`;
  return `<div class="ecard" id="ec-${p.id}"><div class="ehead"><span class="pbadge" style="background:${col}">${esc(nm)}</span><span class="ehost">${esc(host)}</span><a href="${esc(p.link)}" rel="noopener nofollow ugc" target="_blank">${esc(t("pOpen"))} ↗</a></div>
   ${canEmbed?`<button class="eload" data-a="embed" data-id="${p.id}">▶ ${esc(t("pTap"))} · ${esc(nm)}</button>`:""}</div>`}
-let PMENU=null;
+// ⋯ menus: a tap outside, Escape or scrolling closes them
+function closeMenus(){document.querySelectorAll(".pmenu:not([hidden])").forEach(m=>{m.hidden=true;const b=m.previousElementSibling;if(b)b.setAttribute("aria-expanded","false")})}
+document.addEventListener("click",e=>{if(!e.target.closest(".pmw"))closeMenus()},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenus()});
 function upHTML(p,mode){const u=p.user||{};const pend=p.status==="pending";const own=ME&&u.id===ME.id;
  const when=ago(p.created*1000);const tg=p.topic&&TOP[p.topic]?`<button class="tag" data-topic="${p.topic}">#${esc(TOP[p.topic][lang].replace(/\s+/g,""))}</button>`:"";
  const label=p.kind==="phos"?`<span class="phos">${esc(t("pPhosL"))}</span>`:"";
  const modBtns=mode==="mod"?`<div class="mbtns"><span class="why">${esc(t("pWhy"))}: ${esc(p.held_why||"")}${p.reports?` · ${p.reports} ${esc(t("reports"))}`:""}</span><button class="ok" data-pm="approve" data-id="${p.id}">${esc(t("cApprove"))}</button><button data-pm="remove" data-id="${p.id}">${esc(t("cRemove"))}</button><button class="ban" data-pm="ban" data-id="${p.id}">${esc(t("pBan"))}</button></div>`:"";
  return `<article class="post up${pend?" pend":""}"><button class="avb" data-prof="${u.id}" aria-label="${esc(u.name||"")}">${avatar(u)}</button><div>
   <div class="meta"><button class="nm" data-prof="${u.id}"><b>${esc(u.name||t("someone"))}</b></button>${u.username?`<span>@${esc(u.username)}</span>`:""}${u.trusted?`<span class="tick" title="${esc(t("pTrusted"))}">✓</span>`:""}<span>· ${esc(when)}</span>${p.edited?`<span class="muted">· ${esc(t("pEdited"))}</span>`:""}${label}
-   ${mode!=="mod"?`<span class="pmw"><button class="pmb" data-a="pmenu" data-id="${p.id}" aria-haspopup="menu" aria-expanded="${PMENU===p.id}" aria-label="${esc(t("pMore"))}">⋯</button>${PMENU===p.id?`<div class="pmenu" role="menu">
+   ${mode!=="mod"?`<span class="pmw"><button class="pmb" data-a="pmenu" data-id="${p.id}" aria-haspopup="menu" aria-expanded="false" aria-label="${esc(t("pMore"))}">⋯</button><div class="pmenu" role="menu" hidden>
     ${own||(ME&&ME.editor)?`<button role="menuitem" data-a="pedit" data-id="${p.id}">✏️ ${esc(t("pEdit"))}</button><button role="menuitem" class="danger" data-pdel="${p.id}">🗑 ${esc(t("cDelete"))}</button>`:""}
     <button role="menuitem" data-a="pcopy" data-id="${p.id}">🔗 ${esc(t("copy"))}</button>
-    ${ME&&!own?`<button role="menuitem" data-prep="${p.id}">⚑ ${esc(t("cReport"))}</button>`:""}</div>`:""}</span>`:""}</div>
+    ${ME&&!own?`<button role="menuitem" data-prep="${p.id}">⚑ ${esc(t("cReport"))}</button>`:""}</div></span>`:""}</div>
   ${pend&&mode!=="mod"?`<div class="held">⏳ ${esc(t("cHeldMe"))}</div>`:""}
   ${p.text?`<p class="txt">${esc(p.text)}</p>`:""}${embedCard(p)}${tg?`<div class="tags">${tg}</div>`:""}
   ${modBtns}</div></article>`}
@@ -625,9 +628,9 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],
  if(d.ck){CMP.kind=d.ck;drawComposer();return}
  if(d.ct){CMP.topic=CMP.topic===d.ct?null:d.ct;drawComposer();return}
  if(d.a==="csend"){sendPost();return}
- if(d.a==="pmenu"){e.stopImmediatePropagation();PMENU=PMENU===+d.id?null:+d.id;render();return}
- if(d.a==="pedit"){e.stopImmediatePropagation();PMENU=null;const p=[...UPOSTS,...MODQ,...((PROF&&PROF.posts)||[])].find(x=>x.id===+d.id);if(p)editComposer(p);render();return}
- if(d.a==="pcopy"){e.stopImmediatePropagation();PMENU=null;const u=location.origin+location.pathname+"#u"+d.id;try{navigator.clipboard.writeText(u).then(()=>toast(t("copied")))}catch(x){toast(u)}render();return}
+ if(d.a==="pmenu"){e.stopImmediatePropagation();const m=el.nextElementSibling;const open=m&&m.hidden;closeMenus();if(m&&open){m.hidden=false;el.setAttribute("aria-expanded","true")}return}
+ if(d.a==="pedit"){e.stopImmediatePropagation();closeMenus();const p=[...UPOSTS,...MODQ,...((PROF&&PROF.posts)||[])].find(x=>x.id===+d.id);if(p)editComposer(p);return}
+ if(d.a==="pcopy"){e.stopImmediatePropagation();const u=location.origin+location.pathname+"#u"+d.id;try{navigator.clipboard.writeText(u).then(()=>toast(t("copied")))}catch(x){toast(u)}closeMenus();return}
  if(d.a==="testsign"){const r=await api("/api/auth/test",{method:"POST",body:{name:lang==="km"?"អ្នកសាកល្បង":"Test reader"}});ME=r.user;if(CMP&&CMP.kind==="signin")CMP=null;drawComposer();render();return}
  if(d.a==="signin"){e.stopImmediatePropagation();openComposer("signin");return}
  if(d.a==="logout"){await api("/api/logout",{method:"POST"}).catch(()=>{});SESSION=null;ME=null;try{localStorage.removeItem("kan_session")}catch(err){}view="home";render();return}
@@ -635,8 +638,8 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],
   const box=document.getElementById("ec-"+p.id);const fr=embedFrame(p.link,p.platform||platformOf(p.link));if(box&&fr){el.outerHTML=`<div class="ebox">${fr}</div>`;
    box.querySelectorAll(".tgembed[data-tg]").forEach(x=>{const sc=document.createElement("script");sc.async=true;sc.src="https://telegram.org/js/telegram-widget.js?22";sc.setAttribute("data-telegram-post",x.dataset.tg);sc.setAttribute("data-width","100%");sc.setAttribute("data-userpic","false");x.appendChild(sc);x.removeAttribute("data-tg")})}return}
  if(d.prof){e.stopImmediatePropagation();profileId=+d.prof;view="profile";thread=null;PROF=null;render();await loadProfile(profileId);render();scrollTo(0,0);return}
- if(d.pdel){e.stopImmediatePropagation();PMENU=null;if(!confirmDel(d.pdel))return;await api("/api/posts/"+d.pdel,{method:"DELETE"}).catch(()=>{});await refreshAll();return}
- if(d.prep){e.stopImmediatePropagation();PMENU=null;render();await api(`/api/posts/${d.prep}/report`,{method:"POST"}).catch(()=>{});toast(t("cReported"));return}
+ if(d.pdel){e.stopImmediatePropagation();if(!confirmDel(d.pdel)){if(el.closest(".pmenu"))el.textContent="🗑 "+t("pDelAgain");return}closeMenus();await api("/api/posts/"+d.pdel,{method:"DELETE"}).catch(()=>{});await refreshAll();return}
+ if(d.prep){e.stopImmediatePropagation();closeMenus();await api(`/api/posts/${d.prep}/report`,{method:"POST"}).catch(()=>{});toast(t("cReported"));return}
  if(d.pm){e.stopImmediatePropagation();await api("/api/mod/"+d.id,{method:"POST",body:{action:d.pm}}).catch(err=>toast(err.message));await refreshAll();return}
 },true);
 let delArm=null;function confirmDel(id){if(delArm===id){delArm=null;return true}delArm=id;toast(t("pDelAgain"));setTimeout(()=>{if(delArm===id)delArm=null},4000);return false}

@@ -176,7 +176,7 @@ def fits(story: dict, photos: list[dict], cfg: dict) -> int | None:
     return None
 
 
-def topic_photo(story: dict, cfg: dict, cache: dict) -> dict | None:
+def topic_photo(story: dict, cfg: dict, cache: dict, used: set | None = None) -> dict | None:
     """One topic photo for a story (Unsplash first, then Pexels), the same photo every time for the same story."""
     import os
     keys = {"unsplash": os.environ.get("UNSPLASH_ACCESS_KEY"), "pexels": os.environ.get("PEXELS_API_KEY")}
@@ -197,7 +197,7 @@ def topic_photo(story: dict, cfg: dict, cache: dict) -> dict | None:
             except Exception as e:  # noqa: BLE001
                 log.warning("%s search failed for %r: %s", site, words, e)
                 continue
-        photos = c.get("photos") or []
+        photos = [p for p in c.get("photos") or [] if p.get("src") not in (used or set())]   # never a photo already on the site
         if photos:
             n = fits(story, photos[:8], cfg)
             if n is None:                            # none of them fits the story: no photo is better
@@ -235,18 +235,30 @@ def add_photos(stories: list[dict], cfg: dict) -> int:
     cache = read_json(CACHE, {})
     fresh = (datetime.now(timezone.utc) - timedelta(days=pc.get("cache_days", 7))).isoformat()
     added = 0
-    for s in stories:
-        if s.get("media") or (s.get("photo") and s["photo"].get("v") == PHOTO_V):
+    # Mak, 5 Dec: a photo is never used for two stories, and a story keeps its photo once it has one.
+    # Earliest story first, so it keeps its photo; a later story with the same photo gets another one.
+    used: set[str] = set()
+    for s in sorted(stories, key=lambda x: x.get("published") or x.get("first") or ""):
+        ph = s.get("photo")
+        if s.get("media") or not ph:
             continue
-        if (s.get("photo") or {}).get("v") != PHOTO_V:
-            s.pop("photo_words", None)                   # rules changed: choose the words again
-        s.pop("photo", None)
+        if ph.get("src") in used:
+            s.pop("photo")
+            s.pop("photo_tried", None)               # a duplicate: choose again below
+            s["photo_words"] = s.get("photo_words") if s.get("photo_words") != "none" else None
+        else:
+            used.add(ph.get("src"))
+    for s in sorted(stories, key=lambda x: x.get("published") or x.get("first") or ""):
+        if s.get("media") or s.get("photo") or s.get("photo_tried") == PHOTO_V:
+            continue                                 # has a post/photo, or was already tried: no new attempt
+        s["photo_tried"] = PHOTO_V
         text = " ".join([s.get("title_en") or "", s.get("title") or ""] + [r.get("title", "") for r in s.get("refs") or []])
         if SAD.search(text):
             continue
-        tp = topic_photo(s, cfg, cache)
+        tp = topic_photo(s, cfg, cache, used)
         if tp:
             s["photo"] = tp
+            used.add(tp["src"])
             added += 1
             continue
         place = place_for(s, cfg) if pc.get("place_photos", True) else None
