@@ -53,6 +53,8 @@ button{font:inherit;color:inherit}
 .av{width:44px;height:44px;border-radius:50%;flex:none}
 .meta{display:flex;flex-wrap:wrap;gap:0 6px;align-items:baseline;font-size:15px;line-height:1.4}
 .meta b{font-weight:700}.meta span{color:var(--mute)}
+.ythumb.ypl{background:linear-gradient(135deg,#1f1f1f,#3a0d0d)}
+a.eload{display:block;text-align:center;text-decoration:none}
 .newb{font-size:12px;font-weight:700;color:#fff;background:var(--green,#16a34a);border-radius:6px;padding:0 6px;margin-left:4px}
 .badge{font-size:12px;font-weight:700;color:var(--red);border:1px solid currentColor;border-radius:6px;padding:0 6px}
 .txt{margin:4px 0 8px;font-size:16px;white-space:pre-line}
@@ -281,7 +283,7 @@ const T={
   foot:"ខ្មែរ-អាស៊ី · ឥតគិតថ្លៃ · កូដបើកចំហ · រូបភាពពីប្រភពដើម មានបញ្ជាក់ប្រភព · គ្មានរូបភាព AI",h:"ម៉ោង",posted:"ផ្សាយ",fAbout:"អំពីយើង",fPolicy:"គោលការណ៍វិចារណកថា",fPrivacy:"ឯកជនភាព",fTerms:"លក្ខខណ្ឌប្រើប្រាស់",fContact:"ទំនាក់ទំនង",fMap:"ផែនទីគេហទំព័រ",
   watch:"មើលអ្វីយប់នេះ",wTonight:"ជម្រើសសម្រាប់យប់នេះ",wOpensB:"ជម្រើសយប់នេះ បង្ហាញនៅម៉ោង ៧:០០ យប់",wOpensS:"ម៉ោងកម្ពុជា · នៅសល់ {t}",wSoon:"កំពុងជ្រើសរើស... សូមត្រឡប់មកវិញបន្តិចទៀត",wLast:"ជម្រើសយប់មិញ",wKhmer:"ផលិតកម្មខ្មែរ",wPlay:"ចាក់",wOnYT:"មើលលើ YouTube",
   wNote:"រឿងភាគ និងភាពយន្ត ពីប៉ុស្តិ៍ផ្លូវការរបស់ម្ចាស់កម្មសិទ្ធិ។ វីដេអូចាក់ក្នុងកម្មវិធីចាក់របស់ YouTube៖ យើងមិនរក្សាទុក ឬផ្សាយឡើងវិញទេ ហើយចំនួនអ្នកមើលនៅជាមួយប៉ុស្តិ៍ដើម។",wNone:"មិនទាន់មានជម្រើសទេ។ សូមត្រឡប់មកវិញនៅម៉ោង ៧:០០ យប់។",wSeries:"📺 រឿងភាគ",wFilm:"🎬 ភាពយន្តយប់នេះ (មើលឥតគិតថ្លៃ)",wTrailer:"🍿 កំពុងបញ្ចាំងនៅរោងកុន (ឈុតខ្លីផ្លូវការ)",wCinema:"ទៅមើលនៅរោងកុនក្បែរអ្នក",profile:"ទំព័រអ្នកប្រើ",myPage:"ទំព័រខ្ញុំ",suTitle:"រៀបចំទំព័ររបស់អ្នក",suIntro:"ធ្វើតែម្តងប៉ុណ្ណោះ។ ឈ្មោះ និងពាក្យខ្លីៗអំពីអ្នក នឹងបង្ហាញលើទំព័ររបស់អ្នក ជាមួយការផុស និងការផុសឡើងវិញរបស់អ្នក។",suName:"ឈ្មោះដែលអ្នកអានឃើញ",suBio:"អំពីខ្ញុំ (មិនចាំបាច់)",suBioPh:"ឧ. គ្រូបង្រៀននៅកំពត ចូលចិត្តព័ត៌មានទេសចរណ៍",suNote:"កុំដាក់លេខទូរស័ព្ទ ឬតំណភ្ជាប់។ រូបថតយកពី Telegram។",suSave:"រក្សាទុកទំព័រ",suLater:"ពេលក្រោយ",suDone:"ទំព័ររបស់អ្នករួចរាល់ហើយ",suEdit:"កែទំព័រ",suNeed:"ទំព័ររបស់អ្នកមិនទាន់បានរៀបចំទេ",suShort:"ឈ្មោះត្រូវមានយ៉ាងហោចណាស់ ២ តួអក្សរ",joined:"ចូលរួម",tabPosts:"ការផុស",noReposts:"មិនទាន់មានការផុសឡើងវិញទេ។ ចុច «ផុសឡើងវិញ» ក្រោមរឿងណាមួយ ដើម្បីដាក់វានៅទីនេះ។",myPageSign:"ចូលគណនីតាម Telegram ដើម្បីមានទំព័រផ្ទាល់ខ្លួន",rpGone:"រឿងនេះលែងមាននៅលើគេហទំព័រហើយ",pSignedIn:"បានចូលគណនីហើយ",pSignFail:"ចូលគណនីមិនបានទេ សូមព្យាយាមម្តងទៀត",pOpen:"បើកប្រភពដើម",pTap:"ចុចដើម្បីមើល",pPhosL:"🔗 ផុស",pWhy:"ហេតុផលរង់ចាំ",pBan:"ហាមឃាត់គណនី",
-  pTrusted:"សមាជិកដែលទុកចិត្ត",pNewMember:"សមាជិកថ្មី៖ ការផុស ៣ ដំបូង ត្រូវរង់ចាំការពិនិត្យ",pSignOut:"ចាកចេញ",pNoPosts:"មិនទាន់មានការផុសនៅឡើយទេ",justAdded:"ទើបបន្ថែម",
+  pTrusted:"សមាជិកដែលទុកចិត្ត",pNewMember:"សមាជិកថ្មី៖ ការផុស ៣ ដំបូង ត្រូវរង់ចាំការពិនិត្យ",pSignOut:"ចាកចេញ",pNoPosts:"មិនទាន់មានការផុសនៅឡើយទេ",justAdded:"ទើបបន្ថែម",pOpenOn:"បើកមើលនៅលើ",pPlaylist:"បញ្ជីវីដេអូ",
   pSignH:"ចូលគណនី ដើម្បីផុស",pSignP:"ចូលដោយប្រើ Telegram។ គណនី Telegram ភ្ជាប់នឹងលេខទូរស័ព្ទរបស់អ្នករួចហើយ ហើយយើងមិនឃើញលេខទូរស័ព្ទរបស់អ្នកទេ។",
   pTestSign:"ចូលជាអ្នកសាកល្បង",pTestNote:"របៀបសាកល្បង៖ ការផុសរក្សាទុកតែក្នុងកម្មវិធីរុករកនេះប៉ុណ្ណោះ (ម៉ាស៊ីនមេមិនទាន់ដំណើរការ)",pSms:"លេខទូរស័ព្ទ + លេខកូដ SMS (ឆាប់ៗនេះ)",
   pPost:"ផុស",pWrite:"សរសេរ",pPhos:"ផុសពីបណ្តាញសង្គម",pNewPost:"សរសេរ",pEdit:"កែសម្រួល",pEdited:"បានកែ",pSaved:"បានរក្សាទុកការកែ",pMore:"ជម្រើសផ្សេងទៀត",pNewPhos:"ផុសពីបណ្តាញសង្គម",
@@ -303,7 +305,7 @@ const T={
   foot:"Khmer-Asian News · free · open source · photos from original sources, credited · no AI images",h:"h",posted:"Posted",fAbout:"About",fPolicy:"Editorial policy",fPrivacy:"Privacy",fTerms:"Terms",fContact:"Contact",fMap:"Sitemap",
   watch:"Watch tonight",wTonight:"Tonight's picks",wOpensB:"Tonight's picks open at 7:00 pm",wOpensS:"Cambodia time · in {t}",wSoon:"Picking now... check back in a few minutes",wLast:"Last night's picks",wKhmer:"Khmer-made",wPlay:"Play",wOnYT:"Watch on YouTube",
   wNote:"Drama episodes and films from the rights holders' official channels. Videos play in YouTube's own player: we don't store or re-upload anything, and the views stay with the channel.",wNone:"No picks yet. Come back at 7:00 pm.",wSeries:"📺 Series",wFilm:"🎬 Movie night (free to watch)",wTrailer:"🍿 Now in cinemas (official trailers)",wCinema:"In cinemas near you",profile:"Profile",myPage:"My page",suTitle:"Set up your page",suIntro:"You only do this once. Your name and a few words about you show on your page, with your posts and reposts.",suName:"Name readers see",suBio:"About me (optional)",suBioPh:"e.g. Teacher in Kampot, follows tourism news",suNote:"No phone numbers or links. Your photo comes from Telegram.",suSave:"Save my page",suLater:"Later",suDone:"Your page is ready",suEdit:"Edit page",suNeed:"Your page isn't set up yet",suShort:"The name needs at least 2 letters",joined:"Joined",tabPosts:"Posts",noReposts:"No reposts yet. Tap “Repost” under any story to put it here.",myPageSign:"Sign in with Telegram to get your own page",rpGone:"This story is no longer on the site",pSignedIn:"Signed in",pSignFail:"Couldn't sign in, please try again",pOpen:"Open original",pTap:"Tap to view",pPhosL:"🔗 ផុស",pWhy:"Waiting because",pBan:"Ban account",
-  pTrusted:"Trusted member",pNewMember:"New member: first 3 posts are reviewed",pSignOut:"Sign out",pNoPosts:"No posts yet",justAdded:"Just added",
+  pTrusted:"Trusted member",pNewMember:"New member: first 3 posts are reviewed",pSignOut:"Sign out",pNoPosts:"No posts yet",justAdded:"Just added",pOpenOn:"Open on",pPlaylist:"playlist",
   pSignH:"Sign in to post",pSignP:"Sign in with Telegram. Your Telegram account is already tied to your phone number, and we never see your number.",
   pTestSign:"Sign in as a tester",pTestNote:"Test mode: posts are saved in this browser only (the server is not live yet)",pSms:"Phone number + SMS code (coming soon)",
   pPost:"Post",pWrite:"Write",pPhos:"ផុស from social",pNewPost:"New post",pEdit:"Edit",pEdited:"edited",pSaved:"Changes saved",pMore:"More options",pNewPhos:"ផុស from social",
@@ -555,17 +557,18 @@ window.kanTgAuth=async u=>{try{const r=await fetch(API+"/api/auth/telegram",{met
  if(!ME.setup)askSetup();else if(AFTER_SIGN==="mypage"){AFTER_SIGN=null;goMyPage();return}render()}catch(e){toast(t("pSignFail"))}};
 function avatar(u){if(u&&u.photo)return `<img class="uav" src="${esc(u.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
  const n=(u&&u.name)||"?";const c=COLORS[[...n].reduce((a,ch)=>a+ch.charCodeAt(0),0)%COLORS.length];return `<span class="uav" style="background:${c}">${esc([...n][0])}</span>`}
+const ytList=l=>{const m=String(l||"").match(/[?&]list=([\w-]{10,})/);return m?m[1]:null};
 const ytId=l=>{const m=String(l||"").match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/);return m?m[1]:null};
 // Facebook can only embed a post's real address (facebook.com/<page>/posts/…, /videos/…, /reel/…, permalink.php…),
 // not a "share" link (facebook.com/share/p/…) and not a post that is not Public
 const fbEmbeddable=l=>/facebook\.com\/(?!share\/)[^?#]+\/(posts|videos|reel|photos)\/|facebook\.com\/(permalink|story|photo|watch)|facebook\.com\/reel\/|fb\.watch\//.test(String(l||""));
 // theatre: the video fills the screen (phone: full screen where the browser allows it)
-function theatre(v){let h=document.getElementById("theatre");if(!h){h=document.createElement("div");h.id="theatre";document.body.appendChild(h)}
- h.innerHTML=`<div class="thbg" data-a="thclose"></div><div class="thbox"><button class="thx" data-a="thclose" aria-label="${esc(t("close"))}">✕</button><iframe src="https://www.youtube-nocookie.com/embed/${v}?autoplay=1&rel=0&playsinline=1&fs=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen></iframe></div>`;
+function theatre(v,list){let h=document.getElementById("theatre");if(!h){h=document.createElement("div");h.id="theatre";document.body.appendChild(h)}
+ h.innerHTML=`<div class="thbg" data-a="thclose"></div><div class="thbox"><button class="thx" data-a="thclose" aria-label="${esc(t("close"))}">✕</button><iframe src="https://www.youtube-nocookie.com/embed/${v?v+"?":"videoseries?list="+encodeURIComponent(list)+"&"}autoplay=1&rel=0&playsinline=1&fs=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen></iframe></div>`;
  h.hidden=false;document.body.classList.add("noscroll")}
 function theatreClose(){const h=document.getElementById("theatre");if(!h)return;h.innerHTML="";h.hidden=true;document.body.classList.remove("noscroll");try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
 document.addEventListener("click",e=>{const el=e.target.closest("[data-a=theatre],[data-a=thclose]");if(!el)return;e.preventDefault();e.stopImmediatePropagation();
- if(el.dataset.a==="theatre")theatre(el.dataset.v);else theatreClose()},true);
+ if(el.dataset.a==="theatre")theatre(el.dataset.v,el.dataset.l);else theatreClose()},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")theatreClose()});
 function embedFrame(link,plat){let m;
  if(plat==="youtube"&&(m=link.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)))return `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&playsinline=1&fs=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen playsinline class="emf v"></iframe>`;
@@ -577,9 +580,12 @@ function embedFrame(link,plat){let m;
 function embedCard(p){if(!p.link)return "";const plat=p.platform||platformOf(p.link)||"web";const [nm,col]=PLAT[plat];let host="";try{host=new URL(p.link).hostname.replace(/^www\./,"")}catch(e){}
  const canEmbed=plat!=="web"&&!(plat==="facebook"&&!fbEmbeddable(p.link));
  const yt=plat==="youtube"&&ytId(p.link);
+ const pl=plat==="youtube"&&!yt&&ytList(p.link);
+ if(pl)return `<div class="ecard yt"><button class="ythumb ypl" data-a="theatre" data-l="${esc(pl)}" aria-label="▶ ${esc(t("pTap"))} · YouTube ${esc(t("pPlaylist"))}"><span class="ybig" aria-hidden="true">▶</span><span class="ylogo">YouTube · ☰ ${esc(t("pPlaylist"))}</span></button></div>`;
  if(yt)return `<div class="ecard yt" id="ec-${p.id}"><button class="ythumb" data-a="theatre" data-v="${esc(yt)}" aria-label="▶ ${esc(t("pTap"))} · YouTube"><img src="https://i.ytimg.com/vi/${esc(yt)}/hqdefault.jpg" alt="" loading="lazy"><span class="ybig" aria-hidden="true">▶</span><span class="ylogo">YouTube</span></button></div>`;
  return `<div class="ecard" id="ec-${p.id}"><div class="ehead"><span class="pbadge" style="background:${col}">${esc(nm)}</span><span class="ehost">${esc(host)}</span><a href="${esc(p.link)}" rel="noopener nofollow ugc" target="_blank">${esc(t("pOpen"))} ↗</a></div>
-  ${canEmbed?`<button class="eload" data-a="embed" data-id="${p.id}">▶ ${esc(t("pTap"))} · ${esc(nm)}</button>`:""}</div>`}
+  ${canEmbed?`<button class="eload" data-a="embed" data-id="${p.id}">▶ ${esc(t("pTap"))} · ${esc(nm)}</button>`
+   :plat!=="web"?`<a class="eload" href="${esc(p.link)}" rel="noopener nofollow ugc" target="_blank">↗ ${esc(t("pOpenOn"))} ${esc(nm)}</a>`:""}</div>`}
 // ⋯ menus: a tap outside, Escape or scrolling closes them
 function closeMenus(){document.querySelectorAll(".pmenu:not([hidden])").forEach(m=>{m.hidden=true;const b=m.previousElementSibling;if(b)b.setAttribute("aria-expanded","false")})}
 // a tap outside an open ⋯ menu only closes it (it does not also open a story or press a button)

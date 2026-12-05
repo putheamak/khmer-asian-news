@@ -45,6 +45,7 @@ async function dispatch(wf, env) {
 export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil(startJob(event.scheduledTime, env));
+    ctx.waitUntil(fixFbLinks(env).catch((e) => console.log("fb links", e)));  // share links not resolved yet: retry hourly
   },
   async fetch(req, env) {
     const origin = req.headers.get("Origin") || "";
@@ -93,6 +94,7 @@ async function route(req, env) {
   const me = await currentUser(req, env);
   if (m === "GET" && p === "/api/me") return json({ user: me ? publicUser(me, env, true) : null });
   if (m === "POST" && p === "/api/logout") return logout(req, env);
+  if (m === "POST" && p === "/api/fix-links") return json(await fixFbLinks(env));   // harmless: only re-resolves share links
   if (m === "PATCH" && p === "/api/me") return saveProfile(req, env, me);
   if (m === "GET" && p === "/api/comments") return listComments(url, env, me);
   if (m === "POST" && (mm = p.match(/^\/api\/likes\/([\w-]{1,48})$/))) return like(req, env, me, mm[1]);
@@ -228,7 +230,7 @@ async function createPost(req, env, me) {
   const kind = body.kind === "phos" ? "phos" : "post";
   const text = String(body.text || "").trim().slice(0, MAX_TEXT);
   let link = String(body.link || "").trim() || null;
-  if (link && /^https?:\/\/(www\.|m\.)?facebook\.com\/share\/|^https?:\/\/fb\.me\//.test(link)) link = await facebookAddress(link);
+  if (link && isFbShare(link)) link = await facebookAddress(link);
   const topic = TOPICS.includes(body.topic) ? body.topic : null;
   const platform = link ? platformOf(link) : null;
   if (link && !platform) throw fail("the link is not valid");
@@ -294,7 +296,7 @@ async function editPost(req, env, me, id) {
   const body = await req.json().catch(() => ({}));
   const text = String(body.text || "").trim().slice(0, MAX_TEXT);
   let link = String(body.link || "").trim() || null;
-  if (link && /^https?:\/\/(www\.|m\.)?facebook\.com\/share\/|^https?:\/\/fb\.me\//.test(link)) link = await facebookAddress(link);
+  if (link && isFbShare(link)) link = await facebookAddress(link);
   const topic = TOPICS.includes(body.topic) ? body.topic : null;
   const platform = link ? platformOf(link) : null;
   if (link && !platform) throw fail("the link is not valid");
@@ -372,22 +374,53 @@ async function storyCheck(req, env, story) {
   return json({ ok: true });
 }
 
-// Facebook "share" links (facebook.com/share/p/…) cannot be embedded; the post's real address can.
-// We only follow Facebook's own redirect for a link the reader gave us (no page content is read).
-export async function facebookAddress(link) {
-  let u = link;
-  for (let i = 0; i < 3; i++) {
-    try {
-      const r = await fetch(u, { redirect: "manual", headers: { "User-Agent": "Mozilla/5.0 (compatible; KhmerAsianNews/1.0)" } });
+// Facebook "share" links (facebook.com/share/p/…, /share/r/…, /share/v/…, fb.me/…) cannot be embedded; the post's
+// real address (…/posts/…, /reel/…, /videos/…) can. Facebook often sends a server to its login page, so we try as a
+// browser first and then as Facebook's own link-preview reader, which gets the redirect or the page's og:url
+// (Mak, 5 Dec: shared links showed empty cards). Only the address is taken, nothing else from the page.
+const FB_REAL = /^https:\/\/(www\.|m\.)?facebook\.com\/(?!share\/|login|checkpoint|sharer)[^?#]+/;
+const FB_UAS = ["Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36",
+  "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)"];
+export const isFbShare = (l) => /^https?:\/\/(www\.|m\.|web\.)?facebook\.com\/share\/|^https?:\/\/fb\.me\//.test(String(l || ""));
+function fbClean(u) {
+  u = u.replace(/^https:\/\/(m|web)\.facebook\.com\//, "https://www.facebook.com/").replace(/&amp;/g, "&");
+  try { const x = new URL(u); for (const k of [...x.searchParams.keys()]) if (!/^(story_fbid|id|v|fbid|set)$/.test(k)) x.searchParams.delete(k); return x.toString(); }
+  catch { return u; }
+}
+export async function facebookAddress(link, fetcher = fetch) {
+  for (const ua of FB_UAS) {
+    let u = link;
+    for (let i = 0; i < 4; i++) {
+      let r;
+      try { r = await fetcher(u, { redirect: "manual", headers: { "User-Agent": ua, "Accept-Language": "en" } }); } catch { break; }
       const loc = r.headers.get("location");
-      if (!loc) break;
-      const next = new URL(loc, u).toString();
-      if (!/^https:\/\/(www\.|m\.)?facebook\.com\//.test(next) || /\/login|checkpoint/.test(next)) break;
-      u = next.replace("://m.facebook.com/", "://www.facebook.com/");
-      if (!/\/share\//.test(u)) break;
-    } catch (e) { break; }
+      if (loc) {
+        const next = new URL(loc, u).toString();
+        if (FB_REAL.test(next) && !isFbShare(next)) return fbClean(next);
+        if (!/facebook\.com\/share\/|fb\.me\//.test(next)) break;         // login page or elsewhere: try the next way
+        u = next; continue;
+      }
+      if (r.status === 200) {
+        const html = (await r.text()).slice(0, 300000);
+        const m = html.match(/<meta[^>]+property=["']og:url["'][^>]+content=["']([^"']+)/i) || html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)/i);
+        if (m && FB_REAL.test(fbClean(m[1])) && !isFbShare(m[1])) return fbClean(m[1]);
+      }
+      break;
+    }
   }
-  return u;
+  return link;
+}
+
+// Posts saved with a Facebook share link: try again to find the real address (hourly, and on request).
+export async function fixFbLinks(env, fetcher = fetch) {
+  const { results } = await env.DB.prepare(
+    "SELECT id, link FROM posts WHERE link LIKE '%facebook.com/share/%' OR link LIKE '%fb.me/%' ORDER BY id DESC LIMIT 10").all();
+  let fixed = 0;
+  for (const r of results) {
+    const real = await facebookAddress(r.link, fetcher);
+    if (real !== r.link) { await env.DB.prepare("UPDATE posts SET link = ? WHERE id = ?").bind(real, r.id).run(); fixed++; }
+  }
+  return { checked: results.length, fixed };
 }
 
 // ---------- reposts (needs sign-in: the story goes on the reader's own profile) ----------
