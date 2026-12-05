@@ -168,7 +168,8 @@ def rank(cfg: dict, items: list[dict], prev: dict | None = None) -> dict:
         if rc.get("require_topic", True) and not it["topics"]:
             continue
         kept.append(it)
-    stories, tips_only = [], []
+    stories, tips_only, singles = [], [], []
+    trusted = [t.lower() for t in rc.get("trusted_single") or []]
     for g in group(kept, cfg):
         it, n = g["lead"], len(g["outlets"])
         key = short_hash(g["lang"] + "|" + " ".join(sorted(tokens(it["title"]))[:6]))
@@ -191,10 +192,15 @@ def rank(cfg: dict, items: list[dict], prev: dict | None = None) -> dict:
         elif g["tips"]:
             s["needs_source"] = True                    # a Facebook signal with no (or one) news outlet yet
             tips_only.append(s)
+        elif (n == 1 and g["lang"] == "en" and not g["sensitive"] and age_h <= rc.get("new_max_age_hours", 24)
+              and any(t in (it.get("source") or "").lower() for t in trusted)):
+            s["single"] = True                          # one major regional outlet: a candidate for Asia / Western
+            singles.append(s)
     stories.sort(key=lambda s: -s["heat"])
     lists = {lang: pick(stories, lang, cfg) for lang in rc.get("languages", ["km", "en"])}
     return {"updated": now.isoformat(timespec="seconds"), "lists": lists,
             "tips": sorted(tips_only, key=lambda s: -s["heat"])[:5],
+            "singles": sorted(singles, key=lambda s: -s["heat"])[: rc.get("singles_pool", 80)],
             "all": [{"key": s["key"], "outlets": s["outlets"]} for s in stories]}
 
 
@@ -358,6 +364,11 @@ def publish(data: dict, cfg: dict) -> dict:
     fresh = [c for c in cands if not c["_known"] and (c["outlets"] >= q or (c["outlets"] >= 2 and c.get("official")))
              and (c.get("latest") or "") >= newest_ok]
     chosen = [c for c in cands if c["_known"]] + pick_by_quota(fresh, cfg)
+    # Asia / Western places still empty: few foreign stories are reported by 3 outlets, so the AI editor picks the
+    # most useful stories reported by ONE major regional outlet (CNA, Straits Times, Bangkok Post…). They pass the
+    # same fact checks and show "1 outlet".
+    from .dedupe import fill_from_singles
+    chosen += fill_from_singles(chosen, data.get("singles") or [], old, known_links, cfg)
     for s in chosen:
         lang = s["lang"]
         if True:
@@ -372,7 +383,7 @@ def publish(data: dict, cfg: dict) -> dict:
                         "topics": s["topics"], "countries": s["countries"], "official": s.get("official", False),
                         "latest": s["latest"], "first": s["latest"], "refs": refs[:8],
                         # one photo per story: an original post we may embed (photos.py: Telegram photo > YouTube > Telegram video)
-                        "media": pick_embed(s["media"]), "region": s["region"]})
+                        "media": pick_embed(s["media"]), "region": s["region"], **({"single": True} if s.get("single") else {})})
     for s in out:
         s["outlets"] = len(s["refs"])                # the number readers can count in the list
         s["global"] = not (set(s["countries"]) & sea)

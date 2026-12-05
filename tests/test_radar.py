@@ -468,3 +468,18 @@ def test_new_topics_need_three_outlets_and_a_checked_summary(tmp_path, monkeypat
     (tmp_path / "docs" / "radar.json").unlink()
     site = R.publish(R.rank(CFG, three), CFG)                            # no checked AI summary: not published
     assert site["stories"] == [] and any(x.startswith("🚫") for x in site["report"])
+
+
+def test_asia_and_western_places_filled_by_the_ai_editor(monkeypatch):
+    import khmerasian.brief as B
+    from khmerasian.dedupe import fill_from_singles
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    monkeypatch.setattr(B, "_post", lambda *a, **k: {"pick": [2, 1, 3]})
+    mk = lambda t, src: {"key": t[:5], "title": t, "outlets": 1, "countries": [], "refs": [{"source": src, "title": t, "link": "https://x/" + t[:5]}]}
+    singles = [mk("Thailand raises minimum wage for factory workers", "Bangkok Post"),
+               mk("Vietnam rice exports hit record in November", "VnExpress"),
+               mk("US Federal Reserve holds interest rates", "CNA")]
+    cfg = {"radar": {"new_per_run": 5}, "regions": {"quota": {"cambodia": 0.4, "asia": 0.4, "western": 0.2}},
+           "countries": {"thailand": {"en": ["thailand"]}, "vietnam": {"en": ["vietnam"]}}}
+    got = fill_from_singles([{"region": "cambodia"}, {"region": "cambodia"}], singles, [], set(), cfg)
+    assert [g["title"][:7] for g in got] == ["Vietnam", "Thailan", "US Fede"]       # 2 Asia + 1 Western, editor's order

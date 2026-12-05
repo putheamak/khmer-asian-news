@@ -195,3 +195,63 @@ def dedupe(stories: list[dict], cfg: dict, outlet_key, report: list | None = Non
     if gone:
         log.info("Repeated stories merged: %d", len(gone))
     return [s for s in stories if s["key"] not in gone]
+
+
+EDITOR = """You are the editor of Khmer-Asian News, a Khmer-language news site for Cambodian readers.
+From the numbered headlines below (each from one major regional news outlet), choose up to {k} stories that are
+the most important and useful for Cambodian readers: economy, trade, investment, prices, jobs and migrant work,
+travel and tourism, technology, health, education, environment, disasters' effects on the region, ASEAN cooperation.
+Never choose: party politics or elections, crime, celebrities, sport, war or military, betting, financial tips,
+or a story that repeats one of the stories ALREADY PUBLISHED. Prefer different subjects and different countries.
+Return JSON: {{"pick": [numbers, best first]}}
+
+ALREADY PUBLISHED:
+{done}
+
+HEADLINES:
+{items}
+"""
+
+
+def fill_from_singles(chosen: list[dict], singles: list[dict], old: list[dict], known_links: set, cfg: dict) -> list[dict]:
+    """Fill the Asia / Western places of this run that 3-outlet stories could not fill."""
+    rc = cfg.get("radar") or {}
+    share = (cfg.get("regions") or {}).get("quota") or {"cambodia": 0.4, "asia": 0.4, "western": 0.2}
+    n = rc.get("new_per_run", 10)
+    have = {r: sum(1 for c in chosen if not c.get("_known") and c.get("region") == r) for r in share}
+    need = {r: max(0, round(n * share[r]) - have[r]) for r in ("asia", "western") if r in share}
+    if not sum(need.values()) or not singles or rc.get("singles", True) is False:
+        return []
+    pool = []
+    for sg in singles:
+        if any(r["link"] in known_links for r in sg["refs"]):
+            continue
+        sg = {**sg, "lang": "en", "_rank": 99, "_known": False}
+        sg["region"] = region(sg, cfg)
+        if need.get(sg["region"], 0) > 0:
+            pool.append(sg)
+    if not pool:
+        return []
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        return []
+    from .brief import _post
+    bc = cfg.get("brief") or {}
+    done = "\n".join(f"- {o.get('title_en') or o.get('title')}" for o in old[:60]) or "(none)"
+    items = "\n".join(f"{i + 1}. [{sg['region']}] {sg['refs'][0]['source']}: {sg['title']}" for i, sg in enumerate(pool[:60]))
+    picks = None
+    for model in [bc.get("model", "gemini-3.6-flash")] + list(bc.get("fallback_models", ["gemini-2.5-flash"])):
+        try:
+            out = _post(model, key, EDITOR.format(k=sum(need.values()) * 2, done=done, items=items), task="editor", light=True)
+            picks = [int(x) - 1 for x in out.get("pick") or [] if str(x).isdigit() and 0 < int(x) <= len(pool[:60])]
+            break
+        except Exception as e:  # noqa: BLE001
+            log.warning("Editor pick failed (%s): %s", model, e)
+    out = []
+    for i in picks or []:
+        sg = pool[i]
+        if need.get(sg["region"], 0) > 0:
+            need[sg["region"]] -= 1
+            out.append(sg)
+    log.info("One-outlet stories picked for Asia/Western: %d", len(out))
+    return out

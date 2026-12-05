@@ -8,6 +8,11 @@ radar:
   new_per_run: 8            # NEW topics on the website per run (repeats are merged, not new): ~16 a day from 2 runs
   new_min_outlets: 3        # a NEW topic needs 3+ independent outlets (2 if one is state media)
   new_max_age_hours: 24     # and today's news: its newest headline at most 24 hours old
+  # Asia / Western places that 3-outlet stories cannot fill: the AI editor picks stories reported by ONE of these
+  # major regional outlets (most foreign news is reported by one outlet in our feeds). Shown as "1 outlet".
+  singles: true
+  trusted_single: [CNA, Straits Times, The Business Times, Bangkok Post, Jakarta Post, VnExpress, Inquirer,
+                   The Star, Antara, Nikkei, Laotian Times, Borneo Bulletin, Rappler, Nation Thailand, Edge Singapore]
   min_outlets: 2            # a story needs at least 2 INDEPENDENT outlets (see `owners`)
   max_age_hours: 48         # older stories have gone quiet
   tip_max_age_days: 3       # Facebook tips older than this are ignored
