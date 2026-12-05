@@ -25,17 +25,32 @@
     }
   },
   "2026-12-05": {
-    "calls": 11,
-    "in": 2608,
-    "out": 1816,
-    "usd": 0.0088,
-    "stories": 0,
-    "runs": 1,
+    "calls": 30,
+    "in": 15745,
+    "out": 20529,
+    "usd": 0.0888,
+    "stories": 3,
+    "runs": 2,
     "tasks": {
       "photo": {
-        "calls": 11,
-        "in": 2608,
-        "out": 1816
+        "calls": 22,
+        "in": 5326,
+        "out": 5336
+      },
+      "write": {
+        "calls": 4,
+        "in": 5034,
+        "out": 11180
+      },
+      "check": {
+        "calls": 3,
+        "in": 4911,
+        "out": 4004
+      },
+      "repeats": {
+        "calls": 1,
+        "in": 474,
+        "out": 9
       }
     }
   }
