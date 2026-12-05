@@ -22,7 +22,7 @@ const URL_IN_TEXT = /https?:\/\/|www\.|t\.me\/|\b[a-z0-9-]+\.(?:com|net|org|kh|m
 // is often late or skips runs (Mak, 5 Dec 2026). The jobs skip themselves if they already ran recently.
 // Cloudflare's free plan allows only 5 timers per account (Bang Sport Daily uses some), so ONE hourly timer is used:
 // at 23:47 and 09:47 UTC (06:47 and 16:47 Cambodia time) it starts the radar; at 11:47 UTC (18:47) Watch tonight.
-const JOBS = { 23: "radar.yml", 9: "radar.yml", 11: "watch.yml", 5: "radar.yml" };  // 5: one-time test (5 Dec), remove
+const JOBS = { 23: "radar.yml", 9: "radar.yml", 11: "watch.yml" };
 async function startJob(time, env) {
   const wf = JOBS[new Date(time).getUTCHours()];
   if (!wf || !env.GH_DISPATCH_TOKEN) return;
