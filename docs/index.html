@@ -398,7 +398,7 @@ function acts(p){const nc=ccount(p.id),nl=lcount(p.id),lk=on(p,"like"),bm=on(p,"
  <button class="act like${lk?" on":""}" data-a="like" data-id="${p.id}" aria-pressed="${lk}" aria-label="${esc(t("like"))}">${svg("like")}<span>${nl?nl+" ":""}${esc(t("like"))}</span></button>
  <button class="act bm${bm?" on":""}" data-a="bm" data-id="${p.id}" aria-pressed="${bm}" aria-label="${esc(t("save"))}">${svg("bm")}<span>${esc(t(bm?"saved1":"save"))}</span></button></div>
  <div class="share${so?" open":""}"><a href="https://t.me/share/url?url=${encodeURIComponent(url(p))}" target="_blank" rel="noopener">Telegram</a><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url(p))}" target="_blank" rel="noopener">Facebook</a><button data-a="copy" data-id="${p.id}">${esc(t("copy"))}</button></div></div>`}
-function patchActs(id){const p=POSTS.find(x=>x.id===id);if(!p)return;document.querySelectorAll(".actw").forEach(el=>{if(el.dataset.aw===id)el.outerHTML=acts(p)})}
+function patchActs(id){const p=POSTS.find(x=>x.id===id)||UPM[id];if(!p)return;document.querySelectorAll(".actw").forEach(el=>{if(el.dataset.aw===id)el.outerHTML=acts(p)})}
 function head(p){const a=ACC[p.acc];return `<div class="meta"><b>${esc(a[lang])}</b><span>${a.h}</span><span>· ${p.ts?esc(ago(p.ts*1000)):p.hrs+esc(t("h"))}</span>${p.acc==="radar"?`<span class="badge">${p.n} ${esc(t("outlets"))}</span>`:""}</div>`}
 function tagRow(p){return `<div class="tags"><button class="tag" data-topic="${p.topic}">#${esc(TOP[p.topic][lang].replace(/\s+/g,""))}</button></div>`}
 function tgEmbed(post){return `<div class="tgembed" data-tg="${esc(post)}"></div>`}
@@ -568,6 +568,8 @@ function closeMenus(){document.querySelectorAll(".pmenu:not([hidden])").forEach(
 // a tap outside an open ⋯ menu only closes it (it does not also open a story or press a button)
 document.addEventListener("click",e=>{if(e.target.closest(".pmw"))return;if(document.querySelector(".pmenu:not([hidden])")){e.preventDefault();e.stopImmediatePropagation();closeMenus()}},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenus()});
+const UPM={};   // reader posts as action targets: id "u<number>" (comments, likes, saves, share link)
+function upAP(p){const id="u"+p.id;return UPM[id]=Object.assign(UPM[id]||{},{id,acc:"user",up:p,km:{s:p.text||"",h:p.text||""},en:{s:p.text||"",h:p.text||""}})}
 function upHTML(p,mode){const u=p.user||{};const pend=p.status==="pending";const own=ME&&u.id===ME.id;
  const when=ago(p.created*1000);const tg=p.topic&&TOP[p.topic]?`<button class="tag" data-topic="${p.topic}">#${esc(TOP[p.topic][lang].replace(/\s+/g,""))}</button>`:"";
  const label=p.kind==="phos"?`<span class="phos">${esc(t("pPhosL"))}</span>`:"";
@@ -580,7 +582,7 @@ function upHTML(p,mode){const u=p.user||{};const pend=p.status==="pending";const
     ${ME&&!own?`<button role="menuitem" data-prep="${p.id}">⚑ ${esc(t("cReport"))}</button>`:""}</div></span>`:""}</div>
   ${pend&&mode!=="mod"?`<div class="held">⏳ ${esc(t("cHeldMe"))}</div>`:""}
   ${p.text?`<p class="txt">${esc(p.text)}</p>`:""}${embedCard(p)}${tg?`<div class="tags">${tg}</div>`:""}
-  ${modBtns}</div></article>`}
+  ${mode==="mod"?"":acts(upAP(p))}${modBtns}</div></article>`}
 function profileHTML(){if(!PROF)return `<p class="empty">…</p>`;const u=PROF.user;if(!u)return `<p class="empty">${esc(t("none"))}</p>`;const self=ME&&ME.id===u.id;
  return `<div class="prof">${avatar(u).replace('class="uav"','class="uav big"')}<div><h2>${esc(u.name)}</h2>${u.username?`<span class="muted">@${esc(u.username)}</span>`:""}
   <p class="muted">${u.trusted?esc(t("pTrusted")):esc(t("pNewMember"))}</p>${self?`<button class="pbtn ghost" data-a="logout">${esc(t("pSignOut"))}</button>`:""}</div></div>
@@ -671,6 +673,7 @@ function radarPosts(j){const now=Date.now();return j.stories.map(r=>({id:"r"+r.k
 function feedHTML(ps){let items=ps.map(p=>({ts:p.ts||Date.now()/1000-p.hrs*3600,score:forYou(p),h:postHTML(p)}));
  if(view==="home"||view==="feeds"){let up=UPOSTS.slice();if(topicF)up=up.filter(p=>p.topic===topicF);if(q){const s=q.toLowerCase();up=up.filter(p=>((p.text||"")+" "+((p.user||{}).name||"")).toLowerCase().includes(s))}
   items=items.concat(up.map(p=>({ts:p.created,score:forYouUser(p),h:upHTML(p)})))}
+ if(view==="saved")items=items.concat(UPOSTS.filter(p=>on({id:"u"+p.id},"bm")).map(p=>({ts:p.created,score:0,h:upHTML(p)})));
  if(view==="talk"&&RADAR&&!q)items.unshift({h:`<p class="wnote">${esc(t("rUpd"))} ${esc(ago(Date.parse(RADAR.updated)))} · ${esc(t("rNoAI"))}</p>`});
  const head0=view==="talk"&&RADAR&&!q?items.shift():null;
  if(view!=="saved")items.sort(feed==="latest"?(a,b)=>b.ts-a.ts:(a,b)=>b.score-a.score);
@@ -710,7 +713,9 @@ function render2(){
  document.getElementById("navItems").innerHTML=nav+`<button class="newpost" data-a="newpost" aria-label="${esc(t("pNewPost"))}">✍️<span>${esc(t("pNewPost"))}</span></button><button class="newphos" data-a="newphos" aria-label="${esc(t("pNewPhos"))}">🔗<span>${esc(t("pNewPhos"))}</span></button>`;document.getElementById("bottom").innerHTML=nav;
  if(!document.getElementById("fab"))document.body.insertAdjacentHTML("beforeend",`<button class="fab" id="fab" data-a="newpost">✍️</button>`);document.getElementById("fab").setAttribute("aria-label",t("pNewPost"));
  const col=document.getElementById("col");
- if(thread){const p=POSTS.find(x=>x.id===thread);
+ if(thread&&UPM[thread]){const a=UPM[thread];
+  col.innerHTML=`<div class="top"><div class="toph"><button class="back" data-a="back" aria-label="Back">${svg("back")}</button><h1>${esc((a.up.user||{}).name||t("someone"))}</h1></div></div><div class="thread">${upHTML(a.up)}${tg(thread)}</div>`}
+ else if(thread){const p=POSTS.find(x=>x.id===thread);
   col.innerHTML=`<div class="top"><div class="toph"><button class="back" data-a="back" aria-label="Back">${svg("back")}</button><h1>${esc(ACC[p.acc][lang])}</h1><span class="preview">${esc(t("preview"))}</span></div></div>${threadHTML(p)}`}
  else{
   const title=topicF?TOP[topicF][lang]:t(view);
