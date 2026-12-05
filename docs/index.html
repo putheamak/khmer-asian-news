@@ -190,14 +190,18 @@ button{font:inherit;color:inherit}
 .pbtn{border:0;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;padding:11px 22px;cursor:pointer;min-height:44px}.pbtn:disabled{opacity:.5}
 .pbtn.ghost{background:none;border:1.5px solid var(--line);color:var(--ink)}
 body.noscroll{overflow:hidden}
-.ecard.yt{padding:0;overflow:hidden}.ythumb{position:relative;display:block;width:100%;border:0;padding:0;background:#000;cursor:pointer;aspect-ratio:16/9}
-.ythumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}.ybig{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:48px;border-radius:14px;background:#f00;color:#fff;font-size:22px;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.ecard.yt{padding:0;overflow:hidden}.ythumb{position:relative;display:block;width:100%;border:0;padding:0 0 56.25%;height:0;background:#000;cursor:pointer}
+.ythumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:.92}.ybig{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:48px;border-radius:14px;background:#f00;color:#fff;font-size:22px;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 .ylogo{position:absolute;left:10px;bottom:8px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px}
+@supports not (aspect-ratio:1){.wplay{height:0;padding-bottom:56.25%;display:block}.wplay>*{position:absolute;inset:0;width:100%;height:100%}.emf.v{height:56vw;max-height:420px}}
 #theatre{position:fixed;inset:0;z-index:80;display:grid;place-items:center}#theatre[hidden]{display:none}.thbg{position:absolute;inset:0;background:rgba(0,0,0,.92)}
-.thbox{position:relative;width:min(96vw,calc(88vh*16/9));aspect-ratio:16/9}.thbox iframe{width:100%;height:100%;border:0;border-radius:10px;background:#000}
+.thbox{position:relative;width:min(96vw,calc(88vh*16/9));height:0;padding-bottom:min(54vw,88vh)}.thbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:10px;background:#000}
 .thx{position:absolute;top:-44px;right:0;width:38px;height:38px;border-radius:50%;border:0;background:#fff;font-size:18px;cursor:pointer}
-@media(max-width:900px){.thbox{width:100vw}.thbox iframe{border-radius:0}.thx{top:8px;right:8px;z-index:2;opacity:.85}}
+@media(max-width:900px){.thbox{width:100vw;padding-bottom:56.25%}.thbox iframe{border-radius:0}.thx{top:8px;right:8px;z-index:2;opacity:.85}}
 .pic{margin:8px 0 10px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft)}.pic img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.pic figcaption{font-size:12px;color:var(--mute);padding:6px 10px;line-height:1.5}.pic a{color:var(--mute)}
+.pmw{margin-left:auto;position:relative}.pmb{border:0;background:none;font-size:20px;line-height:1;padding:2px 8px;border-radius:999px;color:var(--mute);cursor:pointer}.pmb:hover{background:var(--soft)}
+.pmenu{position:absolute;right:0;top:28px;z-index:30;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.12);min-width:170px;padding:6px;display:grid}
+.pmenu button{border:0;background:none;text-align:left;font:inherit;padding:9px 10px;border-radius:8px;cursor:pointer}.pmenu button:hover{background:var(--soft)}.pmenu .danger{color:#c0262d}
 .srep{background:none;border:0;color:var(--mute);font:inherit;font-size:12px;padding:2px 0;cursor:pointer;margin-top:4px}.srep:hover{color:var(--ink)}.srep[disabled]{cursor:default}
 .ailbl{font-size:12.5px;color:#7a5b00;background:var(--gold);border:1px solid var(--line);border-radius:8px;padding:3px 8px;margin:0 0 8px;display:inline-block}.ailbl a{color:inherit}
 .rrefs{list-style:none;padding:0;margin:8px 0 6px;display:grid;gap:6px}.rrefs a{display:block;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.5;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
@@ -273,7 +277,7 @@ const T={
   pTrusted:"សមាជិកដែលទុកចិត្ត",pNewMember:"សមាជិកថ្មី៖ ការផុស ៣ ដំបូង ត្រូវរង់ចាំការពិនិត្យ",pSignOut:"ចាកចេញ",pNoPosts:"មិនទាន់មានការផុសនៅឡើយទេ",
   pSignH:"ចូលគណនី ដើម្បីផុស",pSignP:"ចូលដោយប្រើ Telegram។ គណនី Telegram ភ្ជាប់នឹងលេខទូរស័ព្ទរបស់អ្នករួចហើយ ហើយយើងមិនឃើញលេខទូរស័ព្ទរបស់អ្នកទេ។",
   pTestSign:"ចូលជាអ្នកសាកល្បង",pTestNote:"របៀបសាកល្បង៖ ការផុសរក្សាទុកតែក្នុងកម្មវិធីរុករកនេះប៉ុណ្ណោះ (ម៉ាស៊ីនមេមិនទាន់ដំណើរការ)",pSms:"លេខទូរស័ព្ទ + លេខកូដ SMS (ឆាប់ៗនេះ)",
-  pPost:"ផុស",pWrite:"សរសេរ",pPhos:"ផុសពីបណ្តាញសង្គម",pNewPost:"សរសេរ",pNewPhos:"ផុសពីបណ្តាញសង្គម",
+  pPost:"ផុស",pWrite:"សរសេរ",pPhos:"ផុសពីបណ្តាញសង្គម",pNewPost:"សរសេរ",pEdit:"កែសម្រួល",pEdited:"បានកែ",pSaved:"បានរក្សាទុកការកែ",pMore:"ជម្រើសផ្សេងទៀត",pNewPhos:"ផុសពីបណ្តាញសង្គម",
   pLinkL:"បិទភ្ជាប់តំណពី Facebook, Telegram, TikTok, Instagram ឬ YouTube",pWebNote:"តំណទៅគេហទំព័រផ្សេងៗ ត្រូវរង់ចាំការពិនិត្យជានិច្ច",
   pSayPh:"សរសេរពីរបីពាក្យអំពីរឿងនេះ (មិនចាំបាច់)",pWritePh:"តើមានរឿងអ្វីថ្មីនៅកន្លែងរបស់អ្នក?",
   pRuleT:"ការផុសរបស់អ្នកនឹងបង្ហាញភ្លាម លើកលែងតែមានតំណ លេខទូរស័ព្ទ ឬពាក្យនយោបាយ។",
@@ -295,7 +299,7 @@ const T={
   pTrusted:"Trusted member",pNewMember:"New member: first 3 posts are reviewed",pSignOut:"Sign out",pNoPosts:"No posts yet",
   pSignH:"Sign in to post",pSignP:"Sign in with Telegram. Your Telegram account is already tied to your phone number, and we never see your number.",
   pTestSign:"Sign in as a tester",pTestNote:"Test mode: posts are saved in this browser only (the server is not live yet)",pSms:"Phone number + SMS code (coming soon)",
-  pPost:"Post",pWrite:"Write",pPhos:"ផុស from social",pNewPost:"New post",pNewPhos:"ផុស from social",
+  pPost:"Post",pWrite:"Write",pPhos:"ផុស from social",pNewPost:"New post",pEdit:"Edit",pEdited:"edited",pSaved:"Changes saved",pMore:"More options",pNewPhos:"ផុស from social",
   pLinkL:"Paste a link from Facebook, Telegram, TikTok, Instagram or YouTube",pWebNote:"Links to other websites always wait for review",
   pSayPh:"Say a few words about it (optional)",pWritePh:"What's new where you are?",
   pRuleT:"Your post appears at once, unless it has a link, a phone number or political words.",
@@ -511,6 +515,7 @@ async function testApi(path,o){const users=lsGet("kan_t_users",{}),posts=lsGet("
  let m;if((m=path.match(/^\/api\/users\/(\d+)$/)))return {user:users[m[1]],posts:posts.filter(p=>p.uid==+m[1]&&p.status!=="removed").map(sh).reverse()};
  if(!me)throw Object.assign(new Error("please sign in"),{status:401});
  if(path==="/api/posts"){const b=o.body;const p={id:posts.length+1,uid:me.id,kind:b.kind,text:b.text||"",link:b.link||null,platform:b.link?platformOf(b.link):null,topic:b.topic||null,status:"public",held_why:null,created:nowS()};posts.push(p);lsSet("kan_t_posts",posts);return {post:sh(p)}}
+ if((m=path.match(/^\/api\/posts\/(\d+)$/))&&o.method==="PATCH"){const p=posts.find(x=>x.id==+m[1]);if(p){Object.assign(p,{text:o.body.text,link:o.body.link,topic:o.body.topic,edited:nowS()});p.platform=p.link?platformOf(p.link):null}lsSet("kan_t_posts",posts);return {post:sh(p)}}
  if((m=path.match(/^\/api\/posts\/(\d+)$/))){const p=posts.find(x=>x.id==+m[1]);if(p)p.status="removed";lsSet("kan_t_posts",posts);return {ok:true}}
  if(/report$/.test(path))return {ok:true};
  if(path==="/api/comments"){const b=o.body;const c={id:cms.length+1,story:b.story,parent:b.parent||null,uid:me.id,text:b.text,status:HOLD.some(r=>r.test(b.text))?"pending":"public",created:nowS()};cms.push(c);lsSet("kan_t_cm",cms);return {comment:{...c,user:me,mine:true}}}
@@ -539,12 +544,11 @@ const fbEmbeddable=l=>/facebook\.com\/(?!share\/)[^?#]+\/(posts|videos|reel|phot
 // theatre: the video fills the screen (phone: full screen where the browser allows it)
 function theatre(v){let h=document.getElementById("theatre");if(!h){h=document.createElement("div");h.id="theatre";document.body.appendChild(h)}
  h.innerHTML=`<div class="thbg" data-a="thclose"></div><div class="thbox"><button class="thx" data-a="thclose" aria-label="${esc(t("close"))}">✕</button><iframe src="https://www.youtube-nocookie.com/embed/${v}?autoplay=1&rel=0&playsinline=1&fs=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen></iframe></div>`;
- h.hidden=false;document.body.classList.add("noscroll");try{if(matchMedia("(max-width:900px)").matches&&h.requestFullscreen)h.requestFullscreen().catch(()=>{})}catch(e){}}
+ h.hidden=false;document.body.classList.add("noscroll")}
 function theatreClose(){const h=document.getElementById("theatre");if(!h)return;h.innerHTML="";h.hidden=true;document.body.classList.remove("noscroll");try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
 document.addEventListener("click",e=>{const el=e.target.closest("[data-a=theatre],[data-a=thclose]");if(!el)return;e.preventDefault();e.stopImmediatePropagation();
  if(el.dataset.a==="theatre")theatre(el.dataset.v);else theatreClose()},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")theatreClose()});
-document.addEventListener("fullscreenchange",()=>{const h=document.getElementById("theatre");if(h&&!h.hidden&&!document.fullscreenElement&&matchMedia("(max-width:900px)").matches)theatreClose()});
 function embedFrame(link,plat){let m;
  if(plat==="youtube"&&(m=link.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)))return `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&playsinline=1&fs=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen playsinline class="emf v"></iframe>`;
  if(plat==="tiktok"&&(m=link.match(/video\/(\d+)/)))return `<iframe src="https://www.tiktok.com/embed/v2/${m[1]}" allow="encrypted-media; fullscreen" allowfullscreen class="emf t"></iframe>`;
@@ -558,15 +562,20 @@ function embedCard(p){if(!p.link)return "";const plat=p.platform||platformOf(p.l
  if(yt)return `<div class="ecard yt" id="ec-${p.id}"><button class="ythumb" data-a="theatre" data-v="${esc(yt)}" aria-label="▶ ${esc(t("pTap"))} · YouTube"><img src="https://i.ytimg.com/vi/${esc(yt)}/hqdefault.jpg" alt="" loading="lazy"><span class="ybig" aria-hidden="true">▶</span><span class="ylogo">YouTube</span></button></div>`;
  return `<div class="ecard" id="ec-${p.id}"><div class="ehead"><span class="pbadge" style="background:${col}">${esc(nm)}</span><span class="ehost">${esc(host)}</span><a href="${esc(p.link)}" rel="noopener nofollow ugc" target="_blank">${esc(t("pOpen"))} ↗</a></div>
   ${canEmbed?`<button class="eload" data-a="embed" data-id="${p.id}">▶ ${esc(t("pTap"))} · ${esc(nm)}</button>`:""}</div>`}
+let PMENU=null;
 function upHTML(p,mode){const u=p.user||{};const pend=p.status==="pending";const own=ME&&u.id===ME.id;
  const when=ago(p.created*1000);const tg=p.topic&&TOP[p.topic]?`<button class="tag" data-topic="${p.topic}">#${esc(TOP[p.topic][lang].replace(/\s+/g,""))}</button>`:"";
  const label=p.kind==="phos"?`<span class="phos">${esc(t("pPhosL"))}</span>`:"";
  const modBtns=mode==="mod"?`<div class="mbtns"><span class="why">${esc(t("pWhy"))}: ${esc(p.held_why||"")}${p.reports?` · ${p.reports} ${esc(t("reports"))}`:""}</span><button class="ok" data-pm="approve" data-id="${p.id}">${esc(t("cApprove"))}</button><button data-pm="remove" data-id="${p.id}">${esc(t("cRemove"))}</button><button class="ban" data-pm="ban" data-id="${p.id}">${esc(t("pBan"))}</button></div>`:"";
  return `<article class="post up${pend?" pend":""}"><button class="avb" data-prof="${u.id}" aria-label="${esc(u.name||"")}">${avatar(u)}</button><div>
-  <div class="meta"><button class="nm" data-prof="${u.id}"><b>${esc(u.name||t("someone"))}</b></button>${u.username?`<span>@${esc(u.username)}</span>`:""}${u.trusted?`<span class="tick" title="${esc(t("pTrusted"))}">✓</span>`:""}<span>· ${esc(when)}</span>${label}</div>
+  <div class="meta"><button class="nm" data-prof="${u.id}"><b>${esc(u.name||t("someone"))}</b></button>${u.username?`<span>@${esc(u.username)}</span>`:""}${u.trusted?`<span class="tick" title="${esc(t("pTrusted"))}">✓</span>`:""}<span>· ${esc(when)}</span>${p.edited?`<span class="muted">· ${esc(t("pEdited"))}</span>`:""}${label}
+   ${mode!=="mod"?`<span class="pmw"><button class="pmb" data-a="pmenu" data-id="${p.id}" aria-haspopup="menu" aria-expanded="${PMENU===p.id}" aria-label="${esc(t("pMore"))}">⋯</button>${PMENU===p.id?`<div class="pmenu" role="menu">
+    ${own||(ME&&ME.editor)?`<button role="menuitem" data-a="pedit" data-id="${p.id}">✏️ ${esc(t("pEdit"))}</button><button role="menuitem" class="danger" data-pdel="${p.id}">🗑 ${esc(t("cDelete"))}</button>`:""}
+    <button role="menuitem" data-a="pcopy" data-id="${p.id}">🔗 ${esc(t("copy"))}</button>
+    ${ME&&!own?`<button role="menuitem" data-prep="${p.id}">⚑ ${esc(t("cReport"))}</button>`:""}</div>`:""}</span>`:""}</div>
   ${pend&&mode!=="mod"?`<div class="held">⏳ ${esc(t("cHeldMe"))}</div>`:""}
   ${p.text?`<p class="txt">${esc(p.text)}</p>`:""}${embedCard(p)}${tg?`<div class="tags">${tg}</div>`:""}
-  <div class="acts">${own||(ME&&ME.editor)?`<button class="act" data-pdel="${p.id}">${esc(t("cDelete"))}</button>`:""}${ME&&!own?`<button class="act" data-prep="${p.id}">${esc(t("cReport"))}</button>`:""}</div>${modBtns}</div></article>`}
+  ${modBtns}</div></article>`}
 function profileHTML(){if(!PROF)return `<p class="empty">…</p>`;const u=PROF.user;if(!u)return `<p class="empty">${esc(t("none"))}</p>`;const self=ME&&ME.id===u.id;
  return `<div class="prof">${avatar(u).replace('class="uav"','class="uav big"')}<div><h2>${esc(u.name)}</h2>${u.username?`<span class="muted">@${esc(u.username)}</span>`:""}
   <p class="muted">${u.trusted?esc(t("pTrusted")):esc(t("pNewMember"))}</p>${self?`<button class="pbtn ghost" data-a="logout">${esc(t("pSignOut"))}</button>`:""}</div></div>
@@ -587,6 +596,7 @@ function composerHTML(){if(!CMP)return "";const k=CMP.kind;const plat=CMP.link?p
    ${TEST?`<p class="muted small">🧪 ${esc(t("pTestNote"))}</p>`:""}
    <div class="cfoot"><span id="cLen" class="muted small">${(CMP.text||"").length}/1000</span><button class="pbtn" data-a="csend"${CMP.busy?" disabled":""}>${esc(t("pSend"))}</button></div></div>`}</div>`}
 function openComposer(kind,link,text){CMP={kind:kind||"post",link:link||"",text:text||"",topic:null};drawComposer()}
+function editComposer(p){CMP={kind:p.kind||"post",link:p.link||"",text:p.text||"",topic:p.topic||null,editId:p.id};drawComposer()}
 function drawComposer(){let host=document.getElementById("cmpHost");if(!host){host=document.createElement("div");host.id="cmpHost";document.body.appendChild(host)}
  host.innerHTML=composerHTML();document.body.classList.toggle("noscroll",!!CMP);
  if(CMP&&!ME&&!TEST&&TG_BOT){const box=document.getElementById("tgLogin");const sc=document.createElement("script");sc.async=true;sc.src="https://telegram.org/js/telegram-widget.js?22";
@@ -595,8 +605,8 @@ function drawComposer(){let host=document.getElementById("cmpHost");if(!host){ho
 async function sendPost(){const link=(document.getElementById("cLink")||{}).value||"";const text=(document.getElementById("cTxt")||{}).value||"";
  if(CMP.kind==="phos"&&!platformOf(link.trim())){toast(t("pBadLink"));return}if(CMP.kind==="post"&&!text.trim()){toast(t("pEmpty"));return}
  CMP.busy=true;drawComposer();
- try{const r=await api("/api/posts",{method:"POST",body:{kind:CMP.kind,link:link.trim()||null,text:text.trim(),topic:CMP.topic}});
-  CMP=null;drawComposer();toast(r.post.status==="public"?t("pDone"):t("pHeld"));await loadFeed();
+ try{const ed=CMP.editId;const r=await api(ed?"/api/posts/"+ed:"/api/posts",{method:ed?"PATCH":"POST",body:{kind:CMP.kind,link:link.trim()||null,text:text.trim(),topic:CMP.topic}});
+  CMP=null;drawComposer();toast(r.post.status==="public"?t(ed?"pSaved":"pDone"):t("pHeld"));await loadFeed();
   if(r.post.status!=="public"&&ME){profileId=ME.id;view="profile";thread=null;await loadProfile(ME.id)}render()}
  catch(e){CMP.busy=false;drawComposer();toast(e.status===429?t("pLimit"):e.message||t("cFail"))}}
 document.addEventListener("input",e=>{if(!CMP)return;if(e.target.id==="cTxt"){CMP.text=e.target.value;const l=document.getElementById("cLen");if(l)l.textContent=CMP.text.length+"/1000"}
@@ -615,6 +625,9 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],
  if(d.ck){CMP.kind=d.ck;drawComposer();return}
  if(d.ct){CMP.topic=CMP.topic===d.ct?null:d.ct;drawComposer();return}
  if(d.a==="csend"){sendPost();return}
+ if(d.a==="pmenu"){e.stopImmediatePropagation();PMENU=PMENU===+d.id?null:+d.id;render();return}
+ if(d.a==="pedit"){e.stopImmediatePropagation();PMENU=null;const p=[...UPOSTS,...MODQ,...((PROF&&PROF.posts)||[])].find(x=>x.id===+d.id);if(p)editComposer(p);render();return}
+ if(d.a==="pcopy"){e.stopImmediatePropagation();PMENU=null;const u=location.origin+location.pathname+"#u"+d.id;try{navigator.clipboard.writeText(u).then(()=>toast(t("copied")))}catch(x){toast(u)}render();return}
  if(d.a==="testsign"){const r=await api("/api/auth/test",{method:"POST",body:{name:lang==="km"?"អ្នកសាកល្បង":"Test reader"}});ME=r.user;if(CMP&&CMP.kind==="signin")CMP=null;drawComposer();render();return}
  if(d.a==="signin"){e.stopImmediatePropagation();openComposer("signin");return}
  if(d.a==="logout"){await api("/api/logout",{method:"POST"}).catch(()=>{});SESSION=null;ME=null;try{localStorage.removeItem("kan_session")}catch(err){}view="home";render();return}
@@ -622,8 +635,8 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],
   const box=document.getElementById("ec-"+p.id);const fr=embedFrame(p.link,p.platform||platformOf(p.link));if(box&&fr){el.outerHTML=`<div class="ebox">${fr}</div>`;
    box.querySelectorAll(".tgembed[data-tg]").forEach(x=>{const sc=document.createElement("script");sc.async=true;sc.src="https://telegram.org/js/telegram-widget.js?22";sc.setAttribute("data-telegram-post",x.dataset.tg);sc.setAttribute("data-width","100%");sc.setAttribute("data-userpic","false");x.appendChild(sc);x.removeAttribute("data-tg")})}return}
  if(d.prof){e.stopImmediatePropagation();profileId=+d.prof;view="profile";thread=null;PROF=null;render();await loadProfile(profileId);render();scrollTo(0,0);return}
- if(d.pdel){e.stopImmediatePropagation();if(!confirmDel(d.pdel))return;await api("/api/posts/"+d.pdel,{method:"DELETE"}).catch(()=>{});await refreshAll();return}
- if(d.prep){e.stopImmediatePropagation();await api(`/api/posts/${d.prep}/report`,{method:"POST"}).catch(()=>{});toast(t("cReported"));return}
+ if(d.pdel){e.stopImmediatePropagation();PMENU=null;if(!confirmDel(d.pdel))return;await api("/api/posts/"+d.pdel,{method:"DELETE"}).catch(()=>{});await refreshAll();return}
+ if(d.prep){e.stopImmediatePropagation();PMENU=null;render();await api(`/api/posts/${d.prep}/report`,{method:"POST"}).catch(()=>{});toast(t("cReported"));return}
  if(d.pm){e.stopImmediatePropagation();await api("/api/mod/"+d.id,{method:"POST",body:{action:d.pm}}).catch(err=>toast(err.message));await refreshAll();return}
 },true);
 let delArm=null;function confirmDel(id){if(delArm===id){delArm=null;return true}delArm=id;toast(t("pDelAgain"));setTimeout(()=>{if(delArm===id)delArm=null},4000);return false}

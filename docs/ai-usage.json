@@ -1,0 +1,67 @@
+{
+ "note": "",
+ "price_in": 0.75,
+ "price_out": 3.75,
+ "days": {
+  "2026-12-04": {
+   "calls": 98,
+   "in": 89968,
+   "out": 129777,
+   "usd": 0.5541,
+   "stories": 12,
+   "runs": 3,
+   "tasks": {
+    "write": {
+     "calls": 2,
+     "in": 2440,
+     "out": 5330
+    },
+    "check": {
+     "calls": 2,
+     "in": 3182,
+     "out": 2474
+    },
+    "photo": {
+     "calls": 11,
+     "in": 2613,
+     "out": 3008
+    }
+   }
+  },
+  "2026-12-05": {
+   "calls": 55,
+   "in": 34215,
+   "out": 44987,
+   "usd": 0.1944,
+   "stories": 7,
+   "runs": 3,
+   "tasks": {
+    "photo": {
+     "calls": 33,
+     "in": 7917,
+     "out": 7449
+    },
+    "write": {
+     "calls": 11,
+     "in": 11731,
+     "out": 26525
+    },
+    "check": {
+     "calls": 9,
+     "in": 11939,
+     "out": 10398
+    },
+    "repeats": {
+     "calls": 1,
+     "in": 474,
+     "out": 9
+    },
+    "editor": {
+     "calls": 1,
+     "in": 2154,
+     "out": 606
+    }
+   }
+  }
+ }
+}

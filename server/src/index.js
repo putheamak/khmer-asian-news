@@ -59,7 +59,7 @@ function corsHeaders(origin, env) {
   const ok = allowed.includes(origin) || allowed.includes("*");
   return {
     "Access-Control-Allow-Origin": ok ? origin : allowed[0] || "",
-    "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, PATCH, DELETE, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
@@ -100,6 +100,7 @@ async function route(req, env) {
   if (m === "DELETE" && (mm = p.match(/^\/api\/comments\/(\d+)$/))) return deleteComment(env, me, +mm[1]);
   if (m === "POST" && (mm = p.match(/^\/api\/comments\/(\d+)\/report$/))) return reportComment(env, me, +mm[1]);
   if (m === "DELETE" && (mm = p.match(/^\/api\/posts\/(\d+)$/))) return deletePost(env, me, +mm[1]);
+  if (m === "PATCH" && (mm = p.match(/^\/api\/posts\/(\d+)$/))) return editPost(req, env, me, +mm[1]);
   if (m === "POST" && (mm = p.match(/^\/api\/posts\/(\d+)\/report$/))) return report(env, me, +mm[1]);
   if (!isEditor(me, env)) throw fail("editors only", 403);
   if (m === "GET" && p === "/api/mod") return modQueue(env);
@@ -210,11 +211,12 @@ async function createPost(req, env, me) {
   return json({ post }, 201);
 }
 
-const POST_SQL = `SELECT p.id, p.kind, p.text, p.link, p.platform, p.topic, p.status, p.held_why, p.created,
-  u.id AS uid, u.name, u.username, u.photo, u.trusted, u.tg_id FROM posts p JOIN users u ON u.id = p.user_id`;
+const POST_SQL = `SELECT p.id, p.kind, p.text, p.link, p.platform, p.topic, p.status, p.held_why, p.created, e.edited,
+  u.id AS uid, u.name, u.username, u.photo, u.trusted, u.tg_id FROM posts p JOIN users u ON u.id = p.user_id
+  LEFT JOIN post_edits e ON e.post_id = p.id`;
 function shape(r, env) {
   return { id: r.id, kind: r.kind, text: r.text, link: r.link, platform: r.platform, topic: r.topic, status: r.status,
-    held_why: r.held_why, created: r.created,
+    held_why: r.held_why, created: r.created, edited: r.edited || null,
     user: { id: r.uid, name: r.name, username: r.username, photo: r.photo, trusted: !!r.trusted || isEditor(r, env) } };
 }
 async function getPost(env, id) {
@@ -240,6 +242,29 @@ async function profile(req, env, id) {
   const { results } = await env.DB.prepare(`${POST_SQL} WHERE p.user_id = ? AND ${own ? "p.status != 'removed'" : "p.status = 'public'"}
       ORDER BY p.created DESC LIMIT 100`).bind(id).all();
   return json({ user: publicUser(u, env), posts: results.map((r) => shape(r, env)) });
+}
+
+// The writer (or an editor) can change the text, link or topic. The same review rules apply again:
+// a changed post with a link, phone number or political words waits for review.
+async function editPost(req, env, me, id) {
+  const old = await env.DB.prepare("SELECT user_id, kind, status FROM posts WHERE id = ?").bind(id).first();
+  if (!old || old.status === "removed") throw fail("not found", 404);
+  if (old.user_id !== me.id && !isEditor(me, env)) throw fail("not your post", 403);
+  const body = await req.json().catch(() => ({}));
+  const text = String(body.text || "").trim().slice(0, MAX_TEXT);
+  let link = String(body.link || "").trim() || null;
+  if (link && /^https?:\/\/(www\.|m\.)?facebook\.com\/share\/|^https?:\/\/fb\.me\//.test(link)) link = await facebookAddress(link);
+  const topic = TOPICS.includes(body.topic) ? body.topic : null;
+  const platform = link ? platformOf(link) : null;
+  if (link && !platform) throw fail("the link is not valid");
+  if (old.kind === "phos" && !link) throw fail("ផុស needs a link to a post");
+  if (old.kind === "post" && !text) throw fail("write something first");
+  const why = isEditor(me, env) ? null : holdReason({ kind: old.kind, text, link, platform }, !!me.trusted);
+  const status = why ? "pending" : old.status === "pending" && !isEditor(me, env) ? "pending" : "public";
+  await env.DB.prepare("UPDATE posts SET text = ?, link = ?, platform = ?, topic = ?, status = ?, held_why = ? WHERE id = ?")
+    .bind(text, link, platform, topic, status, why || (status === "pending" ? "edited, waits for review" : null), id).run();
+  await env.DB.prepare("INSERT INTO post_edits (post_id, edited) VALUES (?, ?) ON CONFLICT(post_id) DO UPDATE SET edited = excluded.edited").bind(id, now()).run();
+  return json({ post: await getPost(env, id) });
 }
 
 async function deletePost(env, me, id) {

@@ -505,7 +505,7 @@ def run(cfg: dict, send: bool = True) -> dict:
         text += "\n\n" + rep
     from .brief import USAGE, cost, save_usage
     new = sum(1 for x in site.get("report") or [] if x.startswith("✅"))
-    t = save_usage(cfg, new)
+    t = save_usage(cfg, new, site.get("report"))
     text += (f"\n\n💰 Gemini this run: {USAGE['calls']} calls, {USAGE['in']:,} in / {USAGE['out']:,} out tokens ≈ ${cost(cfg):.3f}"
              f"\n   Today ({t['day']}): {t['calls']} calls ≈ ${t['usd']:.2f} · {t['stories']} summaries published · "
              f"budget ${(cfg.get('brief') or {}).get('daily_budget_usd', 1.0):.2f}/day"

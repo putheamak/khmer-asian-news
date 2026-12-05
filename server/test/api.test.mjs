@@ -150,3 +150,13 @@ test("comments, likes, counts and the editor's corrected summary", async () => {
   const fl = (await api("/api/story-flags")).data;
   assert.equal(fl.edits[story].en, "Summary"); assert.equal(fl.flags.find((f) => f.key === story).state, "edited");
 });
+
+test("the writer can edit a post; others cannot; review rules apply again", async () => {
+  const a = await signIn(740000 + run, "Dara"), b = await signIn(750000 + run, "Nita");
+  const p = (await api("/api/posts", { method: "POST", token: a, body: { kind: "post", text: "Rice prices are up", topic: "economy" } })).data.post;
+  assert.equal((await api(`/api/posts/${p.id}`, { method: "PATCH", token: b, body: { text: "x" } })).status, 403);
+  const e = (await api(`/api/posts/${p.id}`, { method: "PATCH", token: a, body: { text: "Rice prices are up 5%", topic: "economy" } })).data.post;
+  assert.equal(e.text, "Rice prices are up 5%"); assert.ok(e.edited);
+  const h = (await api(`/api/posts/${p.id}`, { method: "PATCH", token: a, body: { text: "call 012 345 678" } })).data.post;
+  assert.equal(h.status, "pending");                                   // a phone number: waits for review again
+});

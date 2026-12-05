@@ -88,3 +88,9 @@ CREATE TABLE IF NOT EXISTS story_edits (
   text_en    TEXT NOT NULL,
   updated    INTEGER NOT NULL
 );
+
+-- When a post was last edited by its writer (or an editor).
+CREATE TABLE IF NOT EXISTS post_edits (
+  post_id    INTEGER PRIMARY KEY,
+  edited     INTEGER NOT NULL
+);

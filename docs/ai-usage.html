@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="km"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>ការប្រើ AI · AI usage — ខ្មែរ-អាស៊ី</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&family=Moul&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1226);--soft:light-dark(#f1f3f9,#161d38);--ink:light-dark(#0f1424,#eef0fa);--mute:light-dark(#5b6378,#9aa3c2);--line:light-dark(#e4e7ef,#232b4d);--blue:light-dark(#0a2f9e,#7f9cff)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Kantumruy Pro",system-ui,sans-serif}
+a{color:var(--blue)}main{max-width:720px;margin:0 auto;padding:20px 18px 60px}
+.top{display:flex;align-items:center;gap:12px;padding:10px 0 18px;border-bottom:1px solid var(--line)}
+.top a.home{font-family:Moul,serif;color:var(--blue);text-decoration:none;font-size:19px}
+.top .sp{flex:1}.top a.back{font-size:14px}
+h1{font-size:26px;margin:22px 0 4px}h2{font-size:19px;margin:26px 0 6px}
+.en{color:var(--mute);font-size:15px;line-height:1.65;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0 14px}
+.en h2,.en h1{color:var(--ink)}ul{padding-left:22px}li{margin:4px 0}
+.upd{color:var(--mute);font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:36px;padding-top:14px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+footer a{color:var(--mute);text-decoration:none}
+</style></head><body><main>
+<div class="top"><a class="home" href="./">ខ្មែរ-អាស៊ី</a><span class="sp"></span><a class="back" href="./">← ត្រឡប់ទៅទំព័រដើម · Back to home</a></div>
+<h1>ការប្រើ AI ប្រចាំថ្ងៃ</h1>
+<p>កំណត់ត្រានេះធ្វើបច្ចុប្បន្នភាពដោយស្វ័យប្រវត្តិ រាល់ពេលរ៉ាដាដំណើរការ។ ចំនួន token គឺជាលេខដែល Google ផ្ញើមកជាមួយចម្លើយនីមួយៗ (usageMetadata) ដែលជាលេខដូចគ្នាដែល Google គិតថ្លៃ។</p>
+<div class="en"><h2>AI use per day</h2><p>This record updates itself after every radar run. Token numbers are the ones Google returns with every answer
+(<i>usageMetadata</i>), the same numbers Google bills. The cost column uses the price per million tokens shown below.
+To compare, open Google AI Studio › <b>Usage</b> (or Google Cloud › Billing › Reports) for the project of the API key:
+the daily tokens should match. Note: while the key is shared with Bang Sport Daily, Google's total includes that site too.</p></div>
+<div style="overflow-x:auto"><table id="t" style="border-collapse:collapse;width:100%;font-size:14px"></table></div>
+<p class="upd" id="p"></p>
+<script>
+fetch("ai-usage.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
+ const c=["Day / ថ្ងៃ","Runs","Summaries passed","Failed","Rewritten","Fact checks","Gemini calls","Tokens in","Tokens out","Cost (USD)"];
+ const td=(x,h)=>`<${h?"th":"td"} style="border:1px solid #ddd;padding:6px 8px;text-align:${h?"left":"right"}">${x}</${h?"th":"td"}>`;
+ const rows=Object.entries(j.days).reverse().map(([d,v])=>"<tr>"+[d,v.runs||0,v.passed??"–",v.failed??"–",v.rewritten??"–",v.fact_checks??((v.tasks||{}).check||{}).calls??"–",v.calls,(v.in||0).toLocaleString(),(v.out||0).toLocaleString(),"$"+(+v.usd).toFixed(3)].map((x,i)=>i?td(x):`<td style="border:1px solid #ddd;padding:6px 8px">${x}</td>`).join("")+"</tr>");
+ document.getElementById("t").innerHTML="<tr>"+c.map(x=>td(x,1)).join("")+"</tr>"+rows.join("");
+ document.getElementById("p").textContent=`Price per 1M tokens: $${j.price_in} in / $${j.price_out} out (Gemini 3.6 Flash). "–" = not recorded yet that day.`;
+}).catch(()=>{document.getElementById("t").innerHTML="<tr><td>No record yet.</td></tr>"});
+</script>
+</main></body></html>

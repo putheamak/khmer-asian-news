@@ -196,7 +196,7 @@ def usage_today(cfg: dict) -> dict:
     return {**t, "day": day, "usd": t.get("usd", 0.0) + cost(cfg)}
 
 
-def save_usage(cfg: dict, stories_published: int) -> dict:
+def save_usage(cfg: dict, stories_published: int, report: list | None = None) -> dict:
     """Add this run to data/ai_usage.json (kept 60 days). Returns today's totals."""
     from .common import DATA, read_json, write_json
     t = usage_today(cfg)
@@ -205,10 +205,20 @@ def save_usage(cfg: dict, stories_published: int) -> dict:
     new = {"calls": old["calls"] + USAGE["calls"], "in": old["in"] + USAGE["in"], "out": old["out"] + USAGE["out"],
            "usd": round(old.get("usd", 0.0) + cost(cfg), 4), "stories": old.get("stories", 0) + stories_published,
            "runs": old.get("runs", 0) + 1,
+           # fact-check record (Mak, 5 Dec): how many summaries passed, failed, needed a rewrite, were checked again
+           "passed": old.get("passed", 0) + sum(1 for x in report or [] if x.startswith("✅")),
+           "failed": old.get("failed", 0) + sum(1 for x in report or [] if x.startswith("❌")),
+           "rewritten": old.get("rewritten", 0) + sum(1 for x in report or [] if x.startswith("✅") and "rewritten" in x),
+           "rechecked_rewritten": old.get("rechecked_rewritten", 0) + sum(1 for x in report or [] if x.startswith("♻️")),
+           "fact_checks": old.get("fact_checks", 0) + (USAGE["tasks"].get("check") or {}).get("calls", 0),
            "tasks": {k: {f: (old.get("tasks") or {}).get(k, {}).get(f, 0) + v[f] for f in ("calls", "in", "out")}
                      for k, v in {**{k: {"calls": 0, "in": 0, "out": 0} for k in (old.get("tasks") or {})}, **USAGE["tasks"]}.items()}}
     log_[t["day"]] = new
     write_json(DATA / "ai_usage.json", dict(sorted(log_.items())[-60:]))
+    write_json(DATA.parent / "docs" / "ai-usage.json", {"note": "Gemini use by Khmer-Asian News, per day (Cambodia time). "
+               "Tokens are the numbers Google returns with every answer (usageMetadata); cost uses the prices in config.yaml.",
+               "price_in": (cfg.get("brief") or {}).get("price_in", 0.75), "price_out": (cfg.get("brief") or {}).get("price_out", 3.75),
+               "days": dict(sorted(log_.items())[-60:])})
     return {**new, "day": t["day"]}
 
 
