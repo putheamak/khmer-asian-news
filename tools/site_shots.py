@@ -17,14 +17,18 @@ with sync_playwright() as p:
         pg.locator("[data-feed=latest]").first.click(); pg.wait_for_timeout(1500)
         cards = pg.locator(".ecard"); n = cards.count()
         for i in range(min(n, 8)):
-            c = cards.nth(i); c.scroll_into_view_if_needed(); pg.wait_for_timeout(7000)
-            art = c.locator("xpath=ancestor::article[1]")
+            c = cards.nth(i); c.scroll_into_view_if_needed(); pg.wait_for_timeout(1500)
+            pg.evaluate("el => window.scrollBy(0, el.getBoundingClientRect().top - 110)", c.element_handle())
+            pg.wait_for_timeout(9000)
             fr = c.locator("iframe").first
             size = fr.bounding_box() if fr.count() else None
             report.append({"view": tag, "card": i, "frames": c.locator("iframe").count(),
                            "frame_size": [round(size["width"]), round(size["height"])] if size else None,
                            "text": c.inner_text()[:80].replace("\n", " ")})
-            art.screenshot(path=str(out / f"{tag}-{i}.png"))
+            pg.screenshot(path=str(out / f"{tag}-{i}.png"))                # what a reader sees on the screen
+            if c.locator("iframe").count():                                    # and further down the same card
+                pg.mouse.wheel(0, vp["height"] - 200); pg.wait_for_timeout(4000)
+                pg.screenshot(path=str(out / f"{tag}-{i}b.png"))
         report.append({"view": tag, "errors": errs})
         ctx.close()
     b.close()
