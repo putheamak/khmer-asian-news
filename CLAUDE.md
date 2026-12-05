@@ -1,5 +1,8 @@
 # Khmer-Asian News — notes for Claude
 
+- **Start of every session: read `RULES.md` (Mak's rules) and the newest `HANDOVER-*.md` before doing anything.**
+  Add every new rule Mak gives to `RULES.md` in the same session. Never undo a rule without asking Mak.
+
 - Khmer-lens Southeast Asia news, Khmer first, English second. Owner/editor: Mak (putheamak).
 - Current stage: radar only (no AI). The newsroom (writer, website, channels) comes later, copied from
   putheamak/bang-sport-daily, but this repository never shares data with it.
