@@ -483,3 +483,16 @@ def test_asia_and_western_places_filled_by_the_ai_editor(monkeypatch):
            "countries": {"thailand": {"en": ["thailand"]}, "vietnam": {"en": ["vietnam"]}}}
     got = fill_from_singles([{"region": "cambodia"}, {"region": "cambodia"}], singles, [], set(), cfg)
     assert [g["title"][:7] for g in got] == ["Vietnam", "Thailan", "US Fede"]       # 2 Asia + 1 Western, editor's order
+
+
+def test_one_photo_never_on_two_stories(monkeypatch, tmp_path):
+    import khmerasian.photos as P
+    monkeypatch.setattr(P, "CACHE", tmp_path / "c.json")
+    hand = lambda q: {"src": "https://images.unsplash.com/photo-1521791136064?ixid=" + q, "author": "Cytonn", "kind": "topic"}
+    a = {"key": "a", "published": "2026-12-03", "media": [], "refs": [], "photo": hand("one")}
+    b = {"key": "b", "published": "2026-12-04", "media": [], "refs": [], "photo": hand("two")}   # same photo, other address
+    seen = []
+    monkeypatch.setattr(P, "topic_photo", lambda s, cfg, cache, used: seen.append(set(used)) or None)
+    P.add_photos([b, a], {})
+    assert a["photo"]["author"] == "Cytonn" and "photo" not in b          # the earlier story keeps it; the later loses it
+    assert seen and "https://images.unsplash.com/photo-1521791136064" in seen[0]   # and cannot pick it again

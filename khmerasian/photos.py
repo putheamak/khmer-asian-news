@@ -197,7 +197,7 @@ def topic_photo(story: dict, cfg: dict, cache: dict, used: set | None = None) ->
             except Exception as e:  # noqa: BLE001
                 log.warning("%s search failed for %r: %s", site, words, e)
                 continue
-        photos = [p for p in c.get("photos") or [] if p.get("src") not in (used or set())]   # never a photo already on the site
+        photos = [p for p in c.get("photos") or [] if photo_id(p) not in (used or set())]   # never a photo already on the site
         if photos:
             n = fits(story, photos[:8], cfg)
             if n is None:                            # none of them fits the story: no photo is better
@@ -227,6 +227,13 @@ def place_for(story: dict, cfg: dict) -> tuple[str, str] | None:
     return None
 
 
+def photo_id(ph: dict | None) -> str:
+    """The same photo, however the address is written: Unsplash adds different "?ixid=…" parts to each search result,
+    so compare the address WITHOUT its query (bug found by Mak on 5 Dec: one handshake photo on two stories)."""
+    src = (ph or {}).get("src") or ""
+    return src.split("?", 1)[0]
+
+
 def add_photos(stories: list[dict], cfg: dict) -> int:
     """Give each story without an embeddable post one free-licence photo of its place. Returns how many were added."""
     pc = cfg.get("photos") or {}
@@ -242,12 +249,12 @@ def add_photos(stories: list[dict], cfg: dict) -> int:
         ph = s.get("photo")
         if s.get("media") or not ph:
             continue
-        if ph.get("src") in used:
+        if photo_id(ph) in used:
             s.pop("photo")
             s.pop("photo_tried", None)               # a duplicate: choose again below
             s["photo_words"] = s.get("photo_words") if s.get("photo_words") != "none" else None
         else:
-            used.add(ph.get("src"))
+            used.add(photo_id(ph))
     for s in sorted(stories, key=lambda x: x.get("published") or x.get("first") or ""):
         if s.get("media") or s.get("photo") or s.get("photo_tried") == PHOTO_V:
             continue                                 # has a post/photo, or was already tried: no new attempt
@@ -258,7 +265,7 @@ def add_photos(stories: list[dict], cfg: dict) -> int:
         tp = topic_photo(s, cfg, cache, used)
         if tp:
             s["photo"] = tp
-            used.add(tp["src"])
+            used.add(photo_id(tp))
             added += 1
             continue
         place = place_for(s, cfg) if pc.get("place_photos", True) else None
