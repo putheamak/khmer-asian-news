@@ -20,9 +20,11 @@ const URL_IN_TEXT = /https?:\/\/|www\.|t\.me\/|\b[a-z0-9-]+\.(?:com|net|org|kh|m
 
 // Cloudflare's timers (wrangler.toml [triggers]) start the scheduled jobs on GitHub, because GitHub's own timer
 // is often late or skips runs (Mak, 5 Dec 2026). The jobs skip themselves if they already ran recently.
-const JOBS = { "9 5 * * *": "radar.yml", "47 23 * * *": "radar.yml", "47 9 * * *": "radar.yml", "31 11 * * *": "watch.yml" };
-async function startJob(cron, env) {
-  const wf = JOBS[cron];
+// Cloudflare's free plan allows only 5 timers per account (Bang Sport Daily uses some), so ONE hourly timer is used:
+// at 23:47 and 09:47 UTC (06:47 and 16:47 Cambodia time) it starts the radar; at 11:47 UTC (18:47) Watch tonight.
+const JOBS = { 23: "radar.yml", 9: "radar.yml", 11: "watch.yml" };
+async function startJob(time, env) {
+  const wf = JOBS[new Date(time).getUTCHours()];
   if (!wf || !env.GH_DISPATCH_TOKEN) return;
   const r = await fetch(`https://api.github.com/repos/${env.GH_REPO || "putheamak/khmer-asian-news"}/actions/workflows/${wf}/dispatches`, {
     method: "POST",
@@ -35,7 +37,7 @@ async function startJob(cron, env) {
 
 export default {
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(startJob(event.cron, env));
+    ctx.waitUntil(startJob(event.scheduledTime, env));
   },
   async fetch(req, env) {
     const origin = req.headers.get("Origin") || "";
