@@ -25,32 +25,37 @@
     }
   },
   "2026-12-05": {
-    "calls": 30,
-    "in": 15745,
-    "out": 20529,
-    "usd": 0.0888,
-    "stories": 3,
-    "runs": 2,
+    "calls": 55,
+    "in": 34215,
+    "out": 44987,
+    "usd": 0.1944,
+    "stories": 7,
+    "runs": 3,
     "tasks": {
       "photo": {
-        "calls": 22,
-        "in": 5326,
-        "out": 5336
+        "calls": 33,
+        "in": 7917,
+        "out": 7449
       },
       "write": {
-        "calls": 4,
-        "in": 5034,
-        "out": 11180
+        "calls": 11,
+        "in": 11731,
+        "out": 26525
       },
       "check": {
-        "calls": 3,
-        "in": 4911,
-        "out": 4004
+        "calls": 9,
+        "in": 11939,
+        "out": 10398
       },
       "repeats": {
         "calls": 1,
         "in": 474,
         "out": 9
+      },
+      "editor": {
+        "calls": 1,
+        "in": 2154,
+        "out": 606
       }
     }
   }
