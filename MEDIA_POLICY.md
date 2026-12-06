@@ -1,6 +1,6 @@
 # Khmer-Asian News — photo and video rule
 
-Khmer-Asian News is **free for readers and open source**. It is **not** built to earn money from Google AdSense.
+Khmer-Asian News is **free for readers** (code visible, all rights reserved — not open source). It is **not** built to earn money from Google AdSense.
 That does not change copyright: a photo belongs to whoever took it, even on a free site, and a credit line is
 not permission. So every story uses up-to-date photos and video **only in these ways**:
 

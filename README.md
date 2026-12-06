@@ -33,7 +33,7 @@ All of this is in `config.yaml` (`topics`, `skip`).
 
 ## Photos and video
 
-Free for readers, open source, no AdSense. Every talking point lists the newest **photo (📷) and video (🎬) posts**
+© 2026 Mak (putheamak). All rights reserved: the code is visible here for transparency, not licensed for reuse (see COPYRIGHT). No AdSense. Every talking point lists the newest **photo (📷) and video (🎬) posts**
 from the Telegram channels that covered it, ready to embed with credit. Full rule: [MEDIA_POLICY.md](MEDIA_POLICY.md).
 
 ## Sources
