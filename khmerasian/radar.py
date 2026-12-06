@@ -419,6 +419,8 @@ def publish(data: dict, cfg: dict) -> dict:
                     n[f] = o[f]
         elif len(o.get("refs") or []) < rc.get("min_outlets_site", 2):
             pass                                     # Mak, 5 Dec: every story on the site needs 2+ independent outlets
+        elif skip_reason(" ".join([o.get("title") or "", o.get("title_en") or ""] + [r["title"] for r in o["refs"]]), cfg):
+            pass                                     # a story our rules now exclude (e.g. party politics) leaves the site
         elif (o.get("latest") or "") >= cutoff and (rc.get("publish_sensitive", False) or not hits(
                 cfg.get("sensitive") or [], " ".join([o.get("title") or "", o.get("title_en") or ""] + [r["title"] for r in o["refs"]]))):
             merged[o["key"]] = o                     # (a story that is now ⚠️ under new rules leaves the site)

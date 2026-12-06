@@ -85,3 +85,5 @@ When Mak gives a new rule, add it here (with the date) in the same session.
 6. **Every run must bring new stories when new stories exist** (6 Dec). The site chooses its new stories from ALL
    stories with 2+ outlets (the "pool"), skipping what is already on the site — never only from the digest's
    short lists. A run that finds many stories but adds 0 is a fault to fix the same day.
+- Party politics abroad is out too (6 Dec): elections, second terms, party leaders and party names (UMNO, DAP, PAP,
+  Pheu Thai, Golkar…) are skipped; a story on the site that the rules now exclude leaves the site at the next run.

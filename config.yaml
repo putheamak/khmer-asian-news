@@ -196,7 +196,11 @@ skip:
     words: [opposition party, election campaign, candidate, cpp, candlelight party, parliament debate, protest,
             political party, political parties, ruling party, party congress, party leader, party president,
             funcinpec, khmer will party, nation power party,
-            គណបក្ស, គណបក្សនយោបាយ, យុទ្ធនាការឃោសនា, បេក្ខជន, បាតុកម្ម]   # political parties skipped (Mak, 3 Dec 2026)
+            គណបក្ស, គណបក្សនយោបាយ, យុទ្ធនាការឃោសនា, បេក្ខជន, បាតុកម្ម,
+            # 6 Dec: party politics abroad slipped through ("DAP's Nga backs Anwar for second term")
+            election, re-election, reelection, by-election, snap poll, second term, third term, coalition government,
+            dap's, dap leader, umno, pkr, pakatan, barisan nasional, perikatan, pdi-p, pdip, golkar, gerindra,
+            pheu thai, bhumjaithai, people's party, people's action party, workers' party, ការបោះឆ្នោត, អាណត្តិទីពីរ]
     unless: []
   crime:
     words: [murder, killed, shot dead, stabbed, rape, robbery, arrested, arrest, drug, drugs, accident, crash, corpse,
