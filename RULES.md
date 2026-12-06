@@ -110,4 +110,4 @@ When Mak gives a new rule, add it here (with the date) in the same session.
   Cambodian stories from bangsportdaily.com will be linked on the site later.
 - About page (6 Dec): editor shown as "Mak" only; the "free and open source" section is removed.
 - Site wording (6 Dec): when Mak corrects text, change ONLY the Khmer (use his wording exactly); keep the English as
-  it is until he asks. Done so far on policy.html: Sources, AI use, Photos and video.
+  it is until he asks. Done so far on policy.html: Sources, AI use, Photos and video, Corrections.
