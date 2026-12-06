@@ -101,3 +101,7 @@ When Mak gives a new rule, add it here (with the date) in the same session.
   (ពិភាក្សា · ផុសឡើងវិញ · ចូលចិត្ត · រក្សាទុក · ចែករំលែក) span the post's width, centred, whole words on one line
   (text size follows the screen). Facebook captions must be readable in dark mode and in a browser's own night
   mode (Vivo, Samsung…): no white box behind Facebook in dark mode.
+- Smooth like Bluesky (6 Dec): grey placeholder cards first, the feed drawn ONCE at start-up (not redrawn as data
+  arrives), 15 posts at a time with more added while scrolling, Facebook/Telegram embeds load only near the screen
+  with their space kept (no jumping), new posts/stories shown as a "↑ ប៉ុស្តិ៍ថ្មី" button instead of moving the page.
+  Check with "Site screenshots" (speed.json: first post, kB, layout jumps < 0.1, freezes).

@@ -65,6 +65,12 @@ a.eload{display:block;text-align:center;text-decoration:none}
 .cmedia .cmx{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.6);color:#fff;border-radius:50%}.cup{color:#fff;padding:40px 16px}
 .umedia{margin:8px 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000;display:flex;justify-content:center}.umedia img{max-width:100%;max-height:640px;display:block;object-fit:contain}.umedia video{width:100%;max-height:640px;display:block}
 .htag{border:0;background:none;padding:0;color:var(--brand,#0b2e9c);font:inherit;font-weight:600;cursor:pointer}.htag:hover{text-decoration:underline}
+.skel{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:16px;border-bottom:1px solid var(--line)}.skel i{display:block;background:linear-gradient(90deg,var(--soft) 25%,var(--line) 37%,var(--soft) 63%);background-size:400% 100%;animation:shim 1.4s ease infinite;border-radius:8px}
+.skel .sa{width:44px;height:44px;border-radius:50%}.skel .sl{height:12px;margin:4px 0 10px;width:70%}.skel .sb{height:180px;border-radius:14px;margin-top:6px}
+@keyframes shim{0%{background-position:100% 50%}100%{background-position:0 50%}}@media(prefers-reduced-motion:reduce){.skel i{animation:none}}
+.more .skel{border:0}.tgembed[data-tg],.tgembed:not(.on){min-height:240px}.tgembed.on{min-height:0}
+.newpill{position:fixed;left:50%;top:72px;transform:translate(-50%,-20px);opacity:0;pointer-events:none;z-index:8;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:9px 18px;font:inherit;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.25);transition:all .25s}
+.newpill.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .newb{font-size:12px;font-weight:700;color:#fff;background:var(--green,#16a34a);border-radius:6px;padding:0 6px;margin-left:4px}
 .badge{font-size:12px;font-weight:700;color:var(--red);border:1px solid currentColor;border-radius:6px;padding:0 6px}
 .txt{margin:4px 0 8px;font-size:16px;white-space:pre-line}
@@ -296,7 +302,7 @@ const T={
   foot:"ខ្មែរ-អាស៊ី · ឥតគិតថ្លៃ · កូដបើកចំហ · រូបភាពពីប្រភពដើម មានបញ្ជាក់ប្រភព · គ្មានរូបភាព AI",h:"ម៉ោង",posted:"ផ្សាយ",fAbout:"អំពីយើង",fPolicy:"គោលការណ៍វិចារណកថា",fPrivacy:"ឯកជនភាព",fTerms:"លក្ខខណ្ឌប្រើប្រាស់",fContact:"ទំនាក់ទំនង",fMap:"ផែនទីគេហទំព័រ",
   watch:"មើលអ្វីយប់នេះ",wTonight:"ជម្រើសសម្រាប់យប់នេះ",wOpensB:"ជម្រើសយប់នេះ បង្ហាញនៅម៉ោង ៧:០០ យប់",wOpensS:"ម៉ោងកម្ពុជា · នៅសល់ {t}",wSoon:"កំពុងជ្រើសរើស... សូមត្រឡប់មកវិញបន្តិចទៀត",wLast:"ជម្រើសយប់មិញ",wKhmer:"ផលិតកម្មខ្មែរ",wPlay:"ចាក់",wOnYT:"មើលលើ YouTube",
   wNote:"រឿងភាគ និងភាពយន្ត ពីប៉ុស្តិ៍ផ្លូវការរបស់ម្ចាស់កម្មសិទ្ធិ។ វីដេអូចាក់ក្នុងកម្មវិធីចាក់របស់ YouTube៖ យើងមិនរក្សាទុក ឬផ្សាយឡើងវិញទេ ហើយចំនួនអ្នកមើលនៅជាមួយប៉ុស្តិ៍ដើម។",wNone:"មិនទាន់មានជម្រើសទេ។ សូមត្រឡប់មកវិញនៅម៉ោង ៧:០០ យប់។",wSeries:"📺 រឿងភាគ",wFilm:"🎬 ភាពយន្តយប់នេះ (មើលឥតគិតថ្លៃ)",wTrailer:"🍿 កំពុងបញ្ចាំងនៅរោងកុន (ឈុតខ្លីផ្លូវការ)",wCinema:"ទៅមើលនៅរោងកុនក្បែរអ្នក",profile:"ទំព័រអ្នកប្រើ",myPage:"ទំព័រខ្ញុំ",suTitle:"រៀបចំទំព័ររបស់អ្នក",suIntro:"ធ្វើតែម្តងប៉ុណ្ណោះ។ ឈ្មោះ និងពាក្យខ្លីៗអំពីអ្នក នឹងបង្ហាញលើទំព័ររបស់អ្នក ជាមួយការផុស និងការផុសឡើងវិញរបស់អ្នក។",suName:"ឈ្មោះដែលអ្នកអានឃើញ",suBio:"អំពីខ្ញុំ (មិនចាំបាច់)",suBioPh:"ឧ. គ្រូបង្រៀននៅកំពត ចូលចិត្តព័ត៌មានទេសចរណ៍",suNote:"កុំដាក់លេខទូរស័ព្ទ ឬតំណភ្ជាប់។ រូបថតយកពី Telegram។",suSave:"រក្សាទុកទំព័រ",suLater:"ពេលក្រោយ",suDone:"ទំព័ររបស់អ្នករួចរាល់ហើយ",suEdit:"កែទំព័រ",suNeed:"ទំព័ររបស់អ្នកមិនទាន់បានរៀបចំទេ",suShort:"ឈ្មោះត្រូវមានយ៉ាងហោចណាស់ ២ តួអក្សរ",joined:"ចូលរួម",tabPosts:"ការផុស",noReposts:"មិនទាន់មានការផុសឡើងវិញទេ។ ចុច «ផុសឡើងវិញ» ក្រោមរឿងណាមួយ ដើម្បីដាក់វានៅទីនេះ។",myPageSign:"ចូលគណនីតាម Telegram ដើម្បីមានទំព័រផ្ទាល់ខ្លួន",rpGone:"រឿងនេះលែងមាននៅលើគេហទំព័រហើយ",pSignedIn:"បានចូលគណនីហើយ",pSignFail:"ចូលគណនីមិនបានទេ សូមព្យាយាមម្តងទៀត",pOpen:"បើកប្រភពដើម",pTap:"ចុចដើម្បីមើល",pPhosL:"🔗 ផុស",pWhy:"ហេតុផលរង់ចាំ",pBan:"ហាមឃាត់គណនី",
-  pTrusted:"សមាជិកដែលទុកចិត្ត",pNewMember:"សមាជិកថ្មី៖ ការផុស ៣ ដំបូង ត្រូវរង់ចាំការពិនិត្យ",pSignOut:"ចាកចេញ",pNoPosts:"មិនទាន់មានការផុសនៅឡើយទេ",justAdded:"ទើបបន្ថែម",pOpenOn:"បើកមើលនៅលើ",pImport:"បញ្ចូលរូប/វីដេអូ",pAddHash:"បន្ថែម #",pAddLink:"ភ្ជាប់តំណ",pHashTip:"ឬវាយពាក្យរបស់អ្នកក្រោយ #",pUploading:"កំពុងបញ្ចូល",pRemoveFile:"ដកឯកសារចេញ",pVidBig:"វីដេអូធំពេក (អតិបរមា 50 MB)",pVidLong:"វីដេអូវែងពេក (អតិបរមា 3 នាទី)",pBadFile:"មិនអាចបើករូបនេះបានទេ",pNoStorage:"ការបញ្ចូលរូប/វីដេអូ មិនទាន់រួចរាល់នៅឡើយទេ",pLoading:"កំពុងបើក Facebook…",pPlaylist:"បញ្ជីវីដេអូ",
+  pTrusted:"សមាជិកដែលទុកចិត្ត",pNewMember:"សមាជិកថ្មី៖ ការផុស ៣ ដំបូង ត្រូវរង់ចាំការពិនិត្យ",pSignOut:"ចាកចេញ",pNoPosts:"មិនទាន់មានការផុសនៅឡើយទេ",justAdded:"ទើបបន្ថែម",pOpenOn:"បើកមើលនៅលើ",newPosts:"ប៉ុស្តិ៍ថ្មី",pImport:"បញ្ចូលរូប/វីដេអូ",pAddHash:"បន្ថែម #",pAddLink:"ភ្ជាប់តំណ",pHashTip:"ឬវាយពាក្យរបស់អ្នកក្រោយ #",pUploading:"កំពុងបញ្ចូល",pRemoveFile:"ដកឯកសារចេញ",pVidBig:"វីដេអូធំពេក (អតិបរមា 50 MB)",pVidLong:"វីដេអូវែងពេក (អតិបរមា 3 នាទី)",pBadFile:"មិនអាចបើករូបនេះបានទេ",pNoStorage:"ការបញ្ចូលរូប/វីដេអូ មិនទាន់រួចរាល់នៅឡើយទេ",pLoading:"កំពុងបើក Facebook…",pPlaylist:"បញ្ជីវីដេអូ",
   pSignH:"ចូលគណនី ដើម្បីផុស",pSignP:"ចូលដោយប្រើ Telegram។ គណនី Telegram ភ្ជាប់នឹងលេខទូរស័ព្ទរបស់អ្នករួចហើយ ហើយយើងមិនឃើញលេខទូរស័ព្ទរបស់អ្នកទេ។",
   pTestSign:"ចូលជាអ្នកសាកល្បង",pTestNote:"របៀបសាកល្បង៖ ការផុសរក្សាទុកតែក្នុងកម្មវិធីរុករកនេះប៉ុណ្ណោះ (ម៉ាស៊ីនមេមិនទាន់ដំណើរការ)",pSms:"លេខទូរស័ព្ទ + លេខកូដ SMS (ឆាប់ៗនេះ)",
   pPost:"ផុស",pWrite:"សរសេរ",pPhos:"ផុសពីបណ្តាញសង្គម",pNewPost:"សរសេរ",pEdit:"កែសម្រួល",pEdited:"បានកែ",pSaved:"បានរក្សាទុកការកែ",pMore:"ជម្រើសផ្សេងទៀត",pNewPhos:"ផុសពីបណ្តាញសង្គម",
@@ -318,7 +324,7 @@ const T={
   foot:"Khmer-Asian News · free · open source · photos from original sources, credited · no AI images",h:"h",posted:"Posted",fAbout:"About",fPolicy:"Editorial policy",fPrivacy:"Privacy",fTerms:"Terms",fContact:"Contact",fMap:"Sitemap",
   watch:"Watch tonight",wTonight:"Tonight's picks",wOpensB:"Tonight's picks open at 7:00 pm",wOpensS:"Cambodia time · in {t}",wSoon:"Picking now... check back in a few minutes",wLast:"Last night's picks",wKhmer:"Khmer-made",wPlay:"Play",wOnYT:"Watch on YouTube",
   wNote:"Drama episodes and films from the rights holders' official channels. Videos play in YouTube's own player: we don't store or re-upload anything, and the views stay with the channel.",wNone:"No picks yet. Come back at 7:00 pm.",wSeries:"📺 Series",wFilm:"🎬 Movie night (free to watch)",wTrailer:"🍿 Now in cinemas (official trailers)",wCinema:"In cinemas near you",profile:"Profile",myPage:"My page",suTitle:"Set up your page",suIntro:"You only do this once. Your name and a few words about you show on your page, with your posts and reposts.",suName:"Name readers see",suBio:"About me (optional)",suBioPh:"e.g. Teacher in Kampot, follows tourism news",suNote:"No phone numbers or links. Your photo comes from Telegram.",suSave:"Save my page",suLater:"Later",suDone:"Your page is ready",suEdit:"Edit page",suNeed:"Your page isn't set up yet",suShort:"The name needs at least 2 letters",joined:"Joined",tabPosts:"Posts",noReposts:"No reposts yet. Tap “Repost” under any story to put it here.",myPageSign:"Sign in with Telegram to get your own page",rpGone:"This story is no longer on the site",pSignedIn:"Signed in",pSignFail:"Couldn't sign in, please try again",pOpen:"Open original",pTap:"Tap to view",pPhosL:"🔗 ផុស",pWhy:"Waiting because",pBan:"Ban account",
-  pTrusted:"Trusted member",pNewMember:"New member: first 3 posts are reviewed",pSignOut:"Sign out",pNoPosts:"No posts yet",justAdded:"Just added",pOpenOn:"Open on",pImport:"Import files",pAddHash:"Add #",pAddLink:"Add link",pHashTip:"or type your own word after #",pUploading:"Uploading",pRemoveFile:"Remove file",pVidBig:"Video too big (50 MB at most)",pVidLong:"Video too long (3 minutes at most)",pBadFile:"This photo could not be opened",pNoStorage:"Importing photos/videos is not ready yet",pLoading:"Opening Facebook…",pPlaylist:"playlist",
+  pTrusted:"Trusted member",pNewMember:"New member: first 3 posts are reviewed",pSignOut:"Sign out",pNoPosts:"No posts yet",justAdded:"Just added",pOpenOn:"Open on",newPosts:"New posts",pImport:"Import files",pAddHash:"Add #",pAddLink:"Add link",pHashTip:"or type your own word after #",pUploading:"Uploading",pRemoveFile:"Remove file",pVidBig:"Video too big (50 MB at most)",pVidLong:"Video too long (3 minutes at most)",pBadFile:"This photo could not be opened",pNoStorage:"Importing photos/videos is not ready yet",pLoading:"Opening Facebook…",pPlaylist:"playlist",
   pSignH:"Sign in to post",pSignP:"Sign in with Telegram. Your Telegram account is already tied to your phone number, and we never see your number.",
   pTestSign:"Sign in as a tester",pTestNote:"Test mode: posts are saved in this browser only (the server is not live yet)",pSms:"Phone number + SMS code (coming soon)",
   pPost:"Post",pWrite:"Write",pPhos:"ផុស from social",pNewPost:"New post",pEdit:"Edit",pEdited:"edited",pSaved:"Changes saved",pMore:"More options",pNewPhos:"ផុស from social",
@@ -599,18 +605,24 @@ function fbSDK(){return FBP||(FBP=new Promise((ok,no)=>{if(window.FB)return ok(w
 // Turning a tablet/phone sideways re-fits it.
 function fbEmbed(el,link){const vid=/\/videos?\/|\/reel\/|fb\.watch|\/watch/.test(link),reel=/\/reel\//.test(link);
  const MIN=vid?220:350,avail=Math.max(200,el.clientWidth-2);let w=Math.min(avail,reel?380:vid?640:500),k=1;if(w<MIN){k=w/MIN;w=MIN}
- el.removeAttribute("data-auto");el.classList.add("on");el.dataset.link=link;el.dataset.fw=String(avail);el.classList.toggle("scaled",k<1);el.style.height="";
+ el.removeAttribute("data-auto");el.style.minHeight=Math.max(el.offsetHeight,reel?560:vid?260:420)+"px";el.classList.add("on");el.dataset.link=link;el.dataset.fw=String(avail);el.classList.toggle("scaled",k<1);el.style.height="";
  const tag=vid?`<div class="fb-video" data-href="${esc(link)}" data-width="${w}" data-show-text="true" data-allowfullscreen="true" data-autoplay="false"></div>`
   :`<div class="fb-post" data-href="${esc(link)}" data-width="${w}" data-show-text="true"></div>`;
  // zoom (not transform): the browser shrinks the height too, so nothing is hidden or cut
  el.innerHTML=`<div class="fbs" style="width:${w}px${k<1?`;zoom:${k.toFixed(4)}`:""}">${tag}</div>`;
  const fail=()=>{if(el.querySelector("iframe"))return;el.classList.remove("scaled");el.style.height="";el.innerHTML=`<a class="eload" href="${esc(link)}" rel="noopener nofollow ugc" target="_blank">↗ ${esc(t("pOpenOn"))} Facebook</a>`};
- fbSDK().then(F=>{F.XFBML.parse(el);setTimeout(fail,12000)}).catch(fail)}
+ fbSDK().then(F=>{F.XFBML.parse(el,()=>{el.style.minHeight=""});setTimeout(fail,12000)}).catch(fail)}
 let FBW=innerWidth;addEventListener("resize",()=>{clearTimeout(FBW.t);FBW.t=setTimeout(()=>{if(Math.abs(innerWidth-FBW)<40)return;FBW=innerWidth;
  document.querySelectorAll(".fbx.on[data-link]").forEach(el=>{if(Math.abs(el.clientWidth-2-(+el.dataset.fw||0))>30)fbEmbed(el,el.dataset.link)})},400)});
 // cards that open by themselves: loaded when they come within ~1 screen of view
-const AUTO=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){AUTO.unobserve(x.target);if(x.target.dataset.auto)loadEmbed(x.target,x.target.dataset.auto)}}),{rootMargin:"800px 0px"}):null;
-function watchAuto(){document.querySelectorAll("[data-auto]:not([data-obs])").forEach(x=>{x.setAttribute("data-obs","1");if(AUTO)AUTO.observe(x);else loadEmbed(x,x.dataset.auto)});
+// Speed (Mak, 6 Dec): embeds load only when they come near the screen (not all 50+ at once), and keep their space
+const AUTO=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){AUTO.unobserve(x.target);
+ if(x.target.dataset.auto)loadEmbed(x.target,x.target.dataset.auto);else if(x.target.dataset.tg)loadTg(x.target)}}),{rootMargin:"500px 0px"}):null;
+function loadTg(el){if(!el.dataset.tg)return;const sc=document.createElement("script");sc.async=true;sc.src="https://telegram.org/js/telegram-widget.js?22";sc.setAttribute("data-telegram-post",el.dataset.tg);
+ sc.setAttribute("data-width","100%");sc.setAttribute("data-userpic","false");el.appendChild(sc);el.removeAttribute("data-tg");
+ const done=()=>{if(el.querySelector("iframe")&&el.querySelector("iframe").offsetHeight>60){el.classList.add("on");return true}};let n=0;const iv=setInterval(()=>{if(done()||++n>40)clearInterval(iv)},250)}
+function watchAuto(){document.querySelectorAll("[data-auto]:not([data-obs]),.tgembed[data-tg]:not([data-obs])").forEach(x=>{x.setAttribute("data-obs","1");if(AUTO)AUTO.observe(x);else if(x.dataset.auto)loadEmbed(x,x.dataset.auto);else loadTg(x)});
+ const more=document.getElementById("more");if(more&&!more.dataset.obs){more.dataset.obs="1";if(MOREOBS)MOREOBS.observe(more)}
  document.querySelectorAll("[data-fixfb]:not([data-obs])").forEach(x=>{x.setAttribute("data-obs","1");fixFbCard(x,x.dataset.fixfb)})}
 // a Facebook "share" link not yet turned into the post's real address (Facebook refused the first try): ask the
 // server again a few times; as soon as it works the post opens right here (Mak, 6 Dec). Last resort: "Open on Facebook".
@@ -768,6 +780,7 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],
  if(d.a==="edcancel"){e.stopImmediatePropagation();EDITING=null;render();return}
  if(d.a==="newpost"){e.stopImmediatePropagation();openComposer("post");return}
  if(d.a==="newphos"){e.stopImmediatePropagation();openComposer("phos");return}
+ if(d.a==="shownew"){e.stopImmediatePropagation();showNew();return}
  if(d.a==="addhash"){e.stopImmediatePropagation();CMP.text=(document.getElementById("cTxt")||{}).value||CMP.text;CMP.hashOpen=true;drawComposer();insertAtCursor("#");return}
  if(d.a==="hashpick"){e.stopImmediatePropagation();const ta=document.getElementById("cTxt");if(ta&&/#$/.test(ta.value.slice(0,ta.selectionStart)))ta.value=ta.value.slice(0,ta.selectionStart-1)+ta.value.slice(ta.selectionStart),ta.setSelectionRange(ta.value.length,ta.value.length);insertAtCursor("#"+d.h+" ");return}
  if(d.a==="pickfile"){e.stopImmediatePropagation();CMP.text=(document.getElementById("cTxt")||{}).value||CMP.text;const f=document.getElementById("cFile");if(f)f.click();return}
@@ -798,7 +811,17 @@ let delArm=null;function confirmDel(id){if(delArm===id){delArm=null;return true}
 async function refreshAll(){await Promise.all([loadFeed(),loadMod()]);if(view==="profile"&&profileId)await loadProfile(profileId);render()}
 function shareIn(){const s=new URLSearchParams(location.search);if(!s.has("share"))return;const all=[s.get("url"),s.get("text"),s.get("title")].filter(Boolean).join(" ");
  const m=all.match(/https?:\/\/\S+/);history.replaceState(null,"",location.pathname);openComposer("phos",m?m[0]:"",m?all.replace(m[0],"").trim():all)}
-async function initPosts(){await loadMe();await Promise.all([loadFeed(),loadMod(),loadFlags(),loadCounts(),loadMyReposts()]);render();shareIn()}
+async function initPosts(quiet){await loadMe();await Promise.all([loadFeed(),loadMod(),loadFlags(),loadCounts(),loadMyReposts()]);if(!quiet){render();shareIn()}}
+let BOOTING=false,BOOTED=false,NEWP=null,NEWR=null;
+function takeRadar(j){RADAR=j;const have=new Set(POSTS.map(p=>p.id));POSTS=POSTS.concat(radarPosts(j).filter(p=>!have.has(p.id)))}
+// New stories / posts while reading: a "↑ New posts" button at the top (like Bluesky) instead of moving the page
+async function checkNew(){if(document.hidden||BOOTING||thread||!(view==="home"||view==="talk"||view==="feeds"))return;let n=0;
+ try{const r=await api("/api/feed");const have=new Set(UPOSTS.map(p=>p.id));const fresh=(r.posts||[]).filter(p=>!have.has(p.id)&&!(ME&&p.user&&p.user.id===ME.id));if(fresh.length){NEWP=r.posts;n+=fresh.length}}catch(e){}
+ try{const j=await (await fetch("radar.json",{cache:"no-cache"})).json();if(j&&j.updated!==(RADAR&&RADAR.updated)){const have=new Set(POSTS.map(p=>p.id));const k=radarPosts(j).filter(p=>!have.has(p.id)).length;if(k){NEWR=j;n+=k}}}catch(e){}
+ if(n)newPill(n)}
+function newPill(n){let b=document.getElementById("newpill");if(!b){document.body.insertAdjacentHTML("beforeend",`<button id="newpill" class="newpill" data-a="shownew"></button>`);b=document.getElementById("newpill")}
+ b.textContent="↑ "+t("newPosts");b.classList.add("on")}
+function showNew(){if(NEWP){UPOSTS=NEWP;NEWP=null}if(NEWR){takeRadar(NEWR);NEWR=null}const b=document.getElementById("newpill");if(b)b.classList.remove("on");PAGEKEY="";render();scrollTo({top:0,behavior:"smooth"})}
 
 let RADAR=null;const EMB={};let FLAGS={},REPD={},EDITS={},EDITING=null;try{REPD=JSON.parse(localStorage.getItem("kan_srep")||"{}")}catch(e){}
 async function loadFlags(){try{const j=await api("/api/story-flags");FLAGS={};for(const f of j.flags||[])if(f.state)FLAGS[f.key]=f.state;FLAGS._list=j.flags||[];EDITS=j.edits||{}}catch(e){}}
@@ -818,7 +841,12 @@ function flagsHTML(){if(!(ME&&ME.editor))return "";const L=(FLAGS._list||[]).fil
 function radarPosts(j){const now=Date.now();return j.stories.map(r=>({id:"r"+r.key,key:r.key,orig:r.title,acc:"radar",lang:r.brief_km&&r.brief_en?null:r.lang,ai:!!r.ai,topic:(r.topics||[]).find(k=>TOP[k])||"economy",topics:r.topics||[],
   hrs:Math.max(0,Math.round((now-Date.parse(r.published||r.first||r.latest||j.updated))/36e5)),ts:Date.parse(r.published||r.first||r.latest||j.updated)/1000,fresh:r.published===j.updated&&now-Date.parse(j.updated)<12*36e5,upd:r.updated?Date.parse(r.updated)/1000:0,n:r.refs.length,c:{like:0,rp:0,bm:0},
   photo:(r.media||[])[0]?(r.media[0].link||r.media[0]):null,pic:r.photo||null,km:{s:r.title_km||r.title,b:r.brief_km||""},en:{s:r.title_en||r.title,b:r.brief_en||""},src:r.refs.map(x=>[x.source,x.link]),refs:r.refs,official:!!r.official}))}
-function feedHTML(ps){let items=ps.map(p=>({ts:p.ts||Date.now()/1000-p.hrs*3600,score:forYou(p),h:postHTML(p)}));
+let PAGE=15,PAGEKEY="",MORE=[];
+const MOREOBS=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)showMore()}),{rootMargin:"2500px 0px"}):null;
+function showMore(){const el=document.getElementById("more");if(!el||!MORE.length)return;const next=MORE.splice(0,15);PAGE+=next.length;
+ el.insertAdjacentHTML("beforebegin",next.join(""));if(!MORE.length)el.remove();else{MOREOBS&&MOREOBS.unobserve(el);el.dataset.obs="";watchAuto()}}
+function feedHTML(ps){if(BOOTING)return skeletonHTML();const key=[view,feed,topicF,q,lang].join("|");if(key!==PAGEKEY){PAGEKEY=key;PAGE=15}
+ let items=ps.map(p=>({ts:p.ts||Date.now()/1000-p.hrs*3600,score:forYou(p),h:postHTML(p)}));
  if(view==="home"||view==="feeds"){let up=UPOSTS.slice();if(topicF)up=up.filter(p=>p.topic===topicF);if(q){const s=q.toLowerCase();up=up.filter(p=>((p.text||"")+" "+((p.user||{}).name||"")).toLowerCase().includes(s))}
   items=items.concat(up.map(p=>({ts:p.created,score:forYouUser(p),h:upHTML(p)})))}
  if(view==="saved")items=items.concat(UPOSTS.filter(p=>on({id:"u"+p.id},"bm")).map(p=>({ts:p.created,score:0,h:upHTML(p)})));
@@ -826,9 +854,11 @@ function feedHTML(ps){let items=ps.map(p=>({ts:p.ts||Date.now()/1000-p.hrs*3600,
  const head0=view==="talk"&&RADAR&&!q?items.shift():null;
  if(view!=="saved")items.sort(feed==="latest"?(a,b)=>b.ts-a.ts:(a,b)=>b.score-a.score);
  if(head0)items.unshift(head0);
- return items.length?items.map(x=>x.h).join(""):`<p class="empty">${esc(view==="saved"?t("savedNone"):q?t("noResult"):t("none"))}</p>`}
+ const all=items.map(x=>x.h);MORE=all.slice(PAGE);
+ return all.length?all.slice(0,PAGE).join("")+(MORE.length?`<div id="more" class="more" aria-hidden="true">${skeletonHTML(1)}</div>`:""):`<p class="empty">${esc(view==="saved"?t("savedNone"):q?t("noResult"):t("none"))}</p>`}
 // For you: what matters more comes first: our own stories, stories many outlets cover, the topics you like or save,
 // and newer before older. Latest: simply newest first.
+function skeletonHTML(n=4){return Array.from({length:n},(_,i)=>`<div class="skel" aria-hidden="true"><i class="sa"></i><div><i class="sl" style="width:${40+i*7%30}%"></i><i class="sl"></i><i class="sl" style="width:85%"></i><i class="sb"></i></div></div>`).join("")}
 function topicLove(){const c={};for(const p of POSTS){const m=mine[p.id];if(m&&(m.like||m.bm||m.rp))c[p.topic]=(c[p.topic]||0)+1}return c}
 let _love=null;
 // Trending: stories of the last 48 hours, the more independent outlets and the newer, the higher
@@ -847,7 +877,7 @@ function list(){_love=null;let ps=POSTS.slice().filter(p=>!p.lang||p.lang===lang
 function render(){document.body.dataset.view=thread?"thread":view;
  const ta0=document.getElementById("cText");const hadF=ta0&&document.activeElement===ta0;const sel=ta0?[ta0.selectionStart,ta0.selectionEnd]:null;
  render2();
- if(LIVE)document.querySelectorAll(".tgembed[data-tg]").forEach(el=>{const sc=document.createElement("script");sc.async=true;sc.src="https://telegram.org/js/telegram-widget.js?22";sc.setAttribute("data-telegram-post",el.dataset.tg);sc.setAttribute("data-width","100%");sc.setAttribute("data-userpic","false");el.appendChild(sc);el.removeAttribute("data-tg")});
+ if(!LIVE)document.querySelectorAll(".tgembed[data-tg]").forEach(el=>el.setAttribute("data-obs","1"));   // test mode: no Telegram
  const ta=document.getElementById("cText");
  if(ta){ta.value=draft;document.getElementById("cLen").textContent=draft.length+"/1000";if(hadF||focusC){ta.focus();if(sel&&hadF)ta.setSelectionRange(sel[0],sel[1]);focusC=false}}
 }
@@ -943,12 +973,17 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-a=sclose]
 document.addEventListener("keydown",e=>{const h=document.getElementById("srcHost");if(e.key==="Escape"&&h&&h.innerHTML){h.innerHTML="";document.body.classList.remove("noscroll")}});
 document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim();if(thread)thread=null;render()});
 {const h=decodeURIComponent(location.hash.slice(1));if(h&&POSTS.some(x=>x.id===h))thread=h}
-render();
-initPosts();
+// Start-up (Mak, 6 Dec: "not smooth"): grey placeholder cards first, then the feed is drawn ONCE when the stories and
+// readers' posts are in (or after 4 s). Before, the page was drawn 4 times and every embed loaded again each time.
+BOOTING=!thread;render();
 if(LIVE&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-fetch("radar.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.stories)&&j.stories.length){RADAR=j;const have=new Set(POSTS.map(p=>p.id));POSTS=POSTS.concat(radarPosts(j).filter(p=>!have.has(p.id)));
- {const h=decodeURIComponent(location.hash.slice(1));if(h&&POSTS.some(x=>x.id===h))thread=h}render()}}).catch(()=>{});
-fetch("watch.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.picks)){W=j;render()}}).catch(()=>{});
+const radarIn=fetch("radar.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.stories)&&j.stories.length)takeRadar(j)}).catch(()=>{});
+const postsIn=initPosts(true);
+Promise.race([Promise.all([radarIn,postsIn]),new Promise(r=>setTimeout(r,4000))]).then(()=>{BOOTING=false;
+ {const h=decodeURIComponent(location.hash.slice(1));if(h&&POSTS.some(x=>x.id===h))thread=h}render();shareIn();
+ Promise.all([radarIn,postsIn]).then(()=>{if(!BOOTED)return;if(scrollY<80&&!CMP)render();else newPill(true)});BOOTED=true});
+setInterval(checkNew,120000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkNew()});
+fetch("watch.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.picks)){W=j;if(view==="watch"&&!BOOTING)render()}}).catch(()=>{});
 }
 </script>
 </body>
