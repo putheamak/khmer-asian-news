@@ -37,6 +37,9 @@ with sync_playwright() as p:
                 r["fits_screen"] = bb["x"] >= -1 and bb["x"] + bb["width"] <= w + 1
                 r["fits_card"] = bb["x"] >= card["x"] - 1 and bb["x"] + bb["width"] <= card["x"] + card["width"] + 1
                 r["centre_offset_px"] = round((bb["x"] + bb["width"] / 2) - (card["x"] + card["width"] / 2))
+                box = c.locator(".fbx").first.bounding_box()
+                r["box_h"] = round(box["height"])
+                r["nothing_hidden"] = bb["y"] + bb["height"] <= box["y"] + box["height"] + 2 and box["height"] > 150
             report.append(r)
             pg.screenshot(path=str(out / f"{tag}-{i}.png"))
             done += 1
