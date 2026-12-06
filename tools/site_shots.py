@@ -29,6 +29,9 @@ with sync_playwright() as p:
         pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
         pg.goto(SITE + "?shot=1", wait_until="networkidle"); pg.wait_for_timeout(2500)
         pg.locator("[data-feed=latest]").first.click(); pg.wait_for_timeout(1500)
+        for _ in range(6):                              # let the 15-at-a-time feed add more posts
+            pg.evaluate("scrollTo(0, document.body.scrollHeight)"); pg.wait_for_timeout(700)
+        pg.evaluate("scrollTo(0,0)"); pg.wait_for_timeout(500)
         cards = pg.locator(".ecard"); n = cards.count(); done = 0
         for i in range(n):
             c = cards.nth(i)
