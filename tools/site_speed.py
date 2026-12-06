@@ -14,7 +14,7 @@ res = []
 with sync_playwright() as p:
     b = p.chromium.launch()
     ctx = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, locale="km-KH")
-    for visit in ("first", "return"):
+    for visit in ("first", "return", "no-scroll"):
         pg = ctx.new_page(); pg.add_init_script(OBS)
         cdp = ctx.new_cdp_session(pg)
         cdp.send("Network.enable")
@@ -28,7 +28,10 @@ with sync_playwright() as p:
         except Exception:
             first_post = None
         pg.wait_for_timeout(8000)
-        pg.mouse.wheel(0, 3000); pg.wait_for_timeout(4000)
+        if visit != "no-scroll":
+            pg.mouse.wheel(0, 3000)
+        pg.wait_for_timeout(4000)
+        fbx = pg.evaluate("()=>[...document.querySelectorAll('.fbx')].map(e=>({min:e.style.minHeight,h:e.offsetHeight,ifr:(e.querySelector('iframe')||{}).offsetHeight||0,y:Math.round(e.getBoundingClientRect().top+scrollY)}))")
         size = 0; kinds = {}
         for r in reqs:
             try:
@@ -41,7 +44,7 @@ with sync_playwright() as p:
         res.append({"visit": visit, "first_post_s": first_post, "requests": len(reqs), "kB": round(size / 1024),
                     "kB_by_host": {k: round(v / 1024) for k, v in sorted(kinds.items(), key=lambda x: -x[1])[:8]},
                     "layout_jumps_cls": round(m["cls"], 3), "frozen_ms": round(m["long"]), "freezes": m["longN"],
-                    "posts_drawn": m["posts"], "page_elements": m["dom"], "biggest_jumps": m["shifts"]})
+                    "posts_drawn": m["posts"], "page_elements": m["dom"], "biggest_jumps": m["shifts"], "facebook_boxes": fbx, "scrollY": pg.evaluate("Math.round(scrollY)")})
         pg.close()
     b.close()
 print(json.dumps(res, indent=1))
