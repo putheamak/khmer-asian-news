@@ -83,7 +83,8 @@ async function route(req, env) {
   const url = new URL(req.url);
   const p = url.pathname.replace(/\/+$/, "");
   const m = req.method;
-  if (m === "GET" && p === "/api/health") return json({ ok: true });
+  if (m === "GET" && p === "/api/health") return json({ ok: true, media: !!env.MEDIA });
+  if ((m === "GET" || m === "HEAD") && p.startsWith("/m/")) return serveMedia(req, env, p.slice(3));
   if (m === "POST" && p === "/api/auth/telegram") return signInTelegram(req, env);
   if (m === "POST" && p === "/api/auth/sms") throw fail("SMS sign-in is not available yet; please sign in with Telegram", 501);
   if (m === "GET" && p === "/api/feed") return feed(url, env);
@@ -107,6 +108,7 @@ async function route(req, env) {
   if (!me) throw fail("please sign in", 401);
   if (me.banned) throw fail("this account cannot post", 403);
   if (m === "POST" && p === "/api/posts") return createPost(req, env, me);
+  if (m === "POST" && p === "/api/upload") return upload(req, env, me);
   if (m === "POST" && p === "/api/comments") return createComment(req, env, me);
   if (m === "POST" && (mm = p.match(/^\/api\/reposts\/([\w-]{1,48})$/))) return repost(req, env, me, mm[1]);
   if (m === "DELETE" && (mm = p.match(/^\/api\/comments\/(\d+)$/))) return deleteComment(env, me, +mm[1]);
@@ -236,24 +238,32 @@ async function createPost(req, env, me) {
   const platform = link ? platformOf(link) : null;
   if (link && !platform) throw fail("the link is not valid");
   if (kind === "phos" && !link) throw fail("ផុស needs a link to a post");
-  if (kind === "post" && !text) throw fail("write something first");
   const db = env.DB;
+  const media = body.media_key ? await db.prepare("SELECT * FROM uploads WHERE key = ? AND user_id = ? AND post_id IS NULL")
+    .bind(String(body.media_key), me.id).first() : null;
+  if (body.media_key && !media) throw fail("the photo or video was not found, add it again");
+  if (kind === "post" && !text && !media) throw fail("write something first");
   const today = await db.prepare("SELECT COUNT(*) AS n FROM posts WHERE user_id = ? AND created > ?").bind(me.id, now() - DAY).first();
   if (today.n >= POSTS_PER_DAY && !isEditor(me, env)) throw fail(`limit: ${POSTS_PER_DAY} posts a day`, 429);
   const trusted = isEditor(me, env) || !!me.trusted;
-  const why = isEditor(me, env) ? null : holdReason({ kind, text, link, platform }, trusted);
+  let why = isEditor(me, env) ? null : holdReason({ kind, text, link, platform }, trusted);
+  // a photo/video from a reader who is not trusted yet waits for the editor (we host it, so we check it first)
+  if (!why && media && !trusted) why = `new member's ${media.type}: editor checks it first`;
   const r = await db.prepare(`INSERT INTO posts (user_id, kind, text, link, platform, topic, status, held_why, created)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(me.id, kind, text, link, platform, topic, why ? "pending" : "public", why, now()).run();
+  if (media) await db.prepare("UPDATE uploads SET post_id = ? WHERE key = ?").bind(r.meta.last_row_id, media.key).run();
   const post = await getPost(env, r.meta.last_row_id);
   return json({ post }, 201);
 }
 
 const POST_SQL = `SELECT p.id, p.kind, p.text, p.link, p.platform, p.topic, p.status, p.held_why, p.created, e.edited,
-  u.id AS uid, u.name, u.username, u.photo, u.trusted, u.tg_id FROM posts p JOIN users u ON u.id = p.user_id
-  LEFT JOIN post_edits e ON e.post_id = p.id`;
+  u.id AS uid, u.name, u.username, u.photo, u.trusted, u.tg_id, up.key AS media_key, up.type AS media_type
+  FROM posts p JOIN users u ON u.id = p.user_id
+  LEFT JOIN post_edits e ON e.post_id = p.id LEFT JOIN uploads up ON up.post_id = p.id`;
 function shape(r, env) {
   return { id: r.id, kind: r.kind, text: r.text, link: r.link, platform: r.platform, topic: r.topic, status: r.status,
     held_why: r.held_why, created: r.created, edited: r.edited || null,
+    media: r.media_key ? { url: `/m/${r.media_key}`, type: r.media_type } : null,
     user: { id: r.uid, name: r.name, username: r.username, photo: r.photo, trusted: !!r.trusted || isEditor(r, env) } };
 }
 async function getPost(env, id) {
@@ -410,6 +420,51 @@ export async function facebookAddress(link, fetcher = fetch) {
     }
   }
   return link;
+}
+
+// ---------- reader photos / videos ("Import files", 6 Dec) ----------
+// One file per post (site rule: one photo per post). Photos are made smaller and stripped of location data in the
+// browser before upload. Stored in R2; served from /m/<key>. Without R2 (not enabled yet) uploads say so.
+export const MEDIA_TYPES = { "image/jpeg": ["image", "jpg"], "image/png": ["image", "png"], "image/webp": ["image", "webp"],
+  "video/mp4": ["video", "mp4"], "video/webm": ["video", "webm"], "video/quicktime": ["video", "mov"] };
+export const MEDIA_MAX = { image: 8 * 1024 * 1024, video: 50 * 1024 * 1024 };
+const UPLOADS_PER_DAY = 20;
+async function upload(req, env, me) {
+  if (!me) throw fail("please sign in", 401);
+  if (!env.MEDIA) throw fail("file storage is not ready yet", 503);
+  const ct = (req.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+  const t = MEDIA_TYPES[ct];
+  if (!t) throw fail("only photos (JPG, PNG, WebP) or videos (MP4, WebM, MOV)");
+  const size = Number(req.headers.get("content-length") || 0);
+  if (!size || size > MEDIA_MAX[t[0]]) throw fail(t[0] === "image" ? "photo: 8 MB at most" : "video: 50 MB at most", 413);
+  const today = await env.DB.prepare("SELECT COUNT(*) AS n FROM uploads WHERE user_id = ? AND created > ?").bind(me.id, now() - DAY).first();
+  if (today.n >= UPLOADS_PER_DAY && !isEditor(me, env)) throw fail(`limit: ${UPLOADS_PER_DAY} files a day`, 429);
+  const key = `u${me.id}/${crypto.randomUUID().replace(/-/g, "").slice(0, 20)}.${t[1]}`;
+  const obj = await env.MEDIA.put(key, req.body, { httpMetadata: { contentType: ct, cacheControl: "public, max-age=31536000, immutable" },
+    customMetadata: { user: String(me.id) } });
+  if (!obj || obj.size > MEDIA_MAX[t[0]]) { if (obj) await env.MEDIA.delete(key); throw fail("file too big", 413); }
+  await env.DB.prepare("INSERT INTO uploads (key, user_id, type, bytes, created) VALUES (?, ?, ?, ?, ?)")
+    .bind(key, me.id, t[0], obj.size, now()).run();
+  return json({ key, type: t[0], url: `/m/${key}` }, 201);
+}
+async function serveMedia(req, env, key) {
+  if (!env.MEDIA || !/^u\d+\/[a-f0-9]{20}\.(jpg|png|webp|mp4|webm|mov)$/.test(key)) return new Response("not found", { status: 404 });
+  const row = await env.DB.prepare(`SELECT p.status FROM uploads up LEFT JOIN posts p ON p.id = up.post_id WHERE up.key = ?`).bind(key).first();
+  if (!row || row.status === "removed") return new Response("not found", { status: 404 });
+  const range = req.headers.get("range");
+  const obj = await env.MEDIA.get(key, range ? { range: req.headers } : {});
+  if (!obj) return new Response("not found", { status: 404 });
+  const h = new Headers({ "Accept-Ranges": "bytes", "Cache-Control": "public, max-age=31536000, immutable",
+    "Access-Control-Allow-Origin": "*", "X-Content-Type-Options": "nosniff" });
+  obj.writeHttpMetadata(h);
+  h.set("Cache-Control", "public, max-age=31536000, immutable");
+  if (range && obj.range) {
+    const off = obj.range.offset || 0, len = obj.range.length ?? obj.size - off;
+    h.set("Content-Range", `bytes ${off}-${off + len - 1}/${obj.size}`); h.set("Content-Length", String(len));
+    return new Response(req.method === "HEAD" ? null : obj.body, { status: 206, headers: h });
+  }
+  h.set("Content-Length", String(obj.size));
+  return new Response(req.method === "HEAD" ? null : obj.body, { headers: h });
 }
 
 // Facebook often refuses the first try and answers the next (Mak, 6 Dec: a post stayed "Open on Facebook" until the

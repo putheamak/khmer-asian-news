@@ -58,6 +58,13 @@ a.eload{display:block;text-align:center;text-decoration:none}
 .fbx{border-top:1px solid var(--line);background:#fff;display:flex;justify-content:center;min-height:120px;overflow:visible}
 .fbx.on{min-height:0;padding:8px 0}.fbx .fbwait{align-self:center;color:#65676b;font-size:14px}.fbx .fb-post,.fbx .fb-video,.fbx>span,.fbx iframe{max-width:100%}
 .fbx a.eload{width:100%}
+.txtw{position:relative}.txtw textarea{padding-right:46px}.hashin{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--bg,#fff);font-weight:800;font-size:16px;color:var(--brand,#0b2e9c);cursor:pointer}
+.ctools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}.ctools .tool{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;min-height:40px;border-radius:999px;border:1.5px solid var(--brand,#0b2e9c);background:transparent;color:var(--brand,#0b2e9c);font:inherit;font-weight:600;cursor:pointer}
+.ctools .tool:disabled{opacity:.4;cursor:default}.hsug{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.cmedia{position:relative;margin:10px 0;border-radius:14px;overflow:hidden;background:#000;display:flex;justify-content:center}.cmedia img,.cmedia video{max-width:100%;max-height:320px;display:block}
+.cmedia .cmx{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.6);color:#fff;border-radius:50%}.cup{color:#fff;padding:40px 16px}
+.umedia{margin:8px 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000;display:flex;justify-content:center}.umedia img{max-width:100%;max-height:640px;display:block;object-fit:contain}.umedia video{width:100%;max-height:640px;display:block}
+.htag{border:0;background:none;padding:0;color:var(--brand,#0b2e9c);font:inherit;font-weight:600;cursor:pointer}.htag:hover{text-decoration:underline}
 .newb{font-size:12px;font-weight:700;color:#fff;background:var(--green,#16a34a);border-radius:6px;padding:0 6px;margin-left:4px}
 .badge{font-size:12px;font-weight:700;color:var(--red);border:1px solid currentColor;border-radius:6px;padding:0 6px}
 .txt{margin:4px 0 8px;font-size:16px;white-space:pre-line}
@@ -286,7 +293,7 @@ const T={
   foot:"ខ្មែរ-អាស៊ី · ឥតគិតថ្លៃ · កូដបើកចំហ · រូបភាពពីប្រភពដើម មានបញ្ជាក់ប្រភព · គ្មានរូបភាព AI",h:"ម៉ោង",posted:"ផ្សាយ",fAbout:"អំពីយើង",fPolicy:"គោលការណ៍វិចារណកថា",fPrivacy:"ឯកជនភាព",fTerms:"លក្ខខណ្ឌប្រើប្រាស់",fContact:"ទំនាក់ទំនង",fMap:"ផែនទីគេហទំព័រ",
   watch:"មើលអ្វីយប់នេះ",wTonight:"ជម្រើសសម្រាប់យប់នេះ",wOpensB:"ជម្រើសយប់នេះ បង្ហាញនៅម៉ោង ៧:០០ យប់",wOpensS:"ម៉ោងកម្ពុជា · នៅសល់ {t}",wSoon:"កំពុងជ្រើសរើស... សូមត្រឡប់មកវិញបន្តិចទៀត",wLast:"ជម្រើសយប់មិញ",wKhmer:"ផលិតកម្មខ្មែរ",wPlay:"ចាក់",wOnYT:"មើលលើ YouTube",
   wNote:"រឿងភាគ និងភាពយន្ត ពីប៉ុស្តិ៍ផ្លូវការរបស់ម្ចាស់កម្មសិទ្ធិ។ វីដេអូចាក់ក្នុងកម្មវិធីចាក់របស់ YouTube៖ យើងមិនរក្សាទុក ឬផ្សាយឡើងវិញទេ ហើយចំនួនអ្នកមើលនៅជាមួយប៉ុស្តិ៍ដើម។",wNone:"មិនទាន់មានជម្រើសទេ។ សូមត្រឡប់មកវិញនៅម៉ោង ៧:០០ យប់។",wSeries:"📺 រឿងភាគ",wFilm:"🎬 ភាពយន្តយប់នេះ (មើលឥតគិតថ្លៃ)",wTrailer:"🍿 កំពុងបញ្ចាំងនៅរោងកុន (ឈុតខ្លីផ្លូវការ)",wCinema:"ទៅមើលនៅរោងកុនក្បែរអ្នក",profile:"ទំព័រអ្នកប្រើ",myPage:"ទំព័រខ្ញុំ",suTitle:"រៀបចំទំព័ររបស់អ្នក",suIntro:"ធ្វើតែម្តងប៉ុណ្ណោះ។ ឈ្មោះ និងពាក្យខ្លីៗអំពីអ្នក នឹងបង្ហាញលើទំព័ររបស់អ្នក ជាមួយការផុស និងការផុសឡើងវិញរបស់អ្នក។",suName:"ឈ្មោះដែលអ្នកអានឃើញ",suBio:"អំពីខ្ញុំ (មិនចាំបាច់)",suBioPh:"ឧ. គ្រូបង្រៀននៅកំពត ចូលចិត្តព័ត៌មានទេសចរណ៍",suNote:"កុំដាក់លេខទូរស័ព្ទ ឬតំណភ្ជាប់។ រូបថតយកពី Telegram។",suSave:"រក្សាទុកទំព័រ",suLater:"ពេលក្រោយ",suDone:"ទំព័ររបស់អ្នករួចរាល់ហើយ",suEdit:"កែទំព័រ",suNeed:"ទំព័ររបស់អ្នកមិនទាន់បានរៀបចំទេ",suShort:"ឈ្មោះត្រូវមានយ៉ាងហោចណាស់ ២ តួអក្សរ",joined:"ចូលរួម",tabPosts:"ការផុស",noReposts:"មិនទាន់មានការផុសឡើងវិញទេ។ ចុច «ផុសឡើងវិញ» ក្រោមរឿងណាមួយ ដើម្បីដាក់វានៅទីនេះ។",myPageSign:"ចូលគណនីតាម Telegram ដើម្បីមានទំព័រផ្ទាល់ខ្លួន",rpGone:"រឿងនេះលែងមាននៅលើគេហទំព័រហើយ",pSignedIn:"បានចូលគណនីហើយ",pSignFail:"ចូលគណនីមិនបានទេ សូមព្យាយាមម្តងទៀត",pOpen:"បើកប្រភពដើម",pTap:"ចុចដើម្បីមើល",pPhosL:"🔗 ផុស",pWhy:"ហេតុផលរង់ចាំ",pBan:"ហាមឃាត់គណនី",
-  pTrusted:"សមាជិកដែលទុកចិត្ត",pNewMember:"សមាជិកថ្មី៖ ការផុស ៣ ដំបូង ត្រូវរង់ចាំការពិនិត្យ",pSignOut:"ចាកចេញ",pNoPosts:"មិនទាន់មានការផុសនៅឡើយទេ",justAdded:"ទើបបន្ថែម",pOpenOn:"បើកមើលនៅលើ",pLoading:"កំពុងបើក Facebook…",pPlaylist:"បញ្ជីវីដេអូ",
+  pTrusted:"សមាជិកដែលទុកចិត្ត",pNewMember:"សមាជិកថ្មី៖ ការផុស ៣ ដំបូង ត្រូវរង់ចាំការពិនិត្យ",pSignOut:"ចាកចេញ",pNoPosts:"មិនទាន់មានការផុសនៅឡើយទេ",justAdded:"ទើបបន្ថែម",pOpenOn:"បើកមើលនៅលើ",pImport:"បញ្ចូលរូប/វីដេអូ",pAddHash:"បន្ថែម #",pAddLink:"ភ្ជាប់តំណ",pHashTip:"ឬវាយពាក្យរបស់អ្នកក្រោយ #",pUploading:"កំពុងបញ្ចូល",pRemoveFile:"ដកឯកសារចេញ",pVidBig:"វីដេអូធំពេក (អតិបរមា 50 MB)",pVidLong:"វីដេអូវែងពេក (អតិបរមា 3 នាទី)",pBadFile:"មិនអាចបើករូបនេះបានទេ",pNoStorage:"ការបញ្ចូលរូប/វីដេអូ មិនទាន់រួចរាល់នៅឡើយទេ",pLoading:"កំពុងបើក Facebook…",pPlaylist:"បញ្ជីវីដេអូ",
   pSignH:"ចូលគណនី ដើម្បីផុស",pSignP:"ចូលដោយប្រើ Telegram។ គណនី Telegram ភ្ជាប់នឹងលេខទូរស័ព្ទរបស់អ្នករួចហើយ ហើយយើងមិនឃើញលេខទូរស័ព្ទរបស់អ្នកទេ។",
   pTestSign:"ចូលជាអ្នកសាកល្បង",pTestNote:"របៀបសាកល្បង៖ ការផុសរក្សាទុកតែក្នុងកម្មវិធីរុករកនេះប៉ុណ្ណោះ (ម៉ាស៊ីនមេមិនទាន់ដំណើរការ)",pSms:"លេខទូរស័ព្ទ + លេខកូដ SMS (ឆាប់ៗនេះ)",
   pPost:"ផុស",pWrite:"សរសេរ",pPhos:"ផុសពីបណ្តាញសង្គម",pNewPost:"សរសេរ",pEdit:"កែសម្រួល",pEdited:"បានកែ",pSaved:"បានរក្សាទុកការកែ",pMore:"ជម្រើសផ្សេងទៀត",pNewPhos:"ផុសពីបណ្តាញសង្គម",
@@ -308,7 +315,7 @@ const T={
   foot:"Khmer-Asian News · free · open source · photos from original sources, credited · no AI images",h:"h",posted:"Posted",fAbout:"About",fPolicy:"Editorial policy",fPrivacy:"Privacy",fTerms:"Terms",fContact:"Contact",fMap:"Sitemap",
   watch:"Watch tonight",wTonight:"Tonight's picks",wOpensB:"Tonight's picks open at 7:00 pm",wOpensS:"Cambodia time · in {t}",wSoon:"Picking now... check back in a few minutes",wLast:"Last night's picks",wKhmer:"Khmer-made",wPlay:"Play",wOnYT:"Watch on YouTube",
   wNote:"Drama episodes and films from the rights holders' official channels. Videos play in YouTube's own player: we don't store or re-upload anything, and the views stay with the channel.",wNone:"No picks yet. Come back at 7:00 pm.",wSeries:"📺 Series",wFilm:"🎬 Movie night (free to watch)",wTrailer:"🍿 Now in cinemas (official trailers)",wCinema:"In cinemas near you",profile:"Profile",myPage:"My page",suTitle:"Set up your page",suIntro:"You only do this once. Your name and a few words about you show on your page, with your posts and reposts.",suName:"Name readers see",suBio:"About me (optional)",suBioPh:"e.g. Teacher in Kampot, follows tourism news",suNote:"No phone numbers or links. Your photo comes from Telegram.",suSave:"Save my page",suLater:"Later",suDone:"Your page is ready",suEdit:"Edit page",suNeed:"Your page isn't set up yet",suShort:"The name needs at least 2 letters",joined:"Joined",tabPosts:"Posts",noReposts:"No reposts yet. Tap “Repost” under any story to put it here.",myPageSign:"Sign in with Telegram to get your own page",rpGone:"This story is no longer on the site",pSignedIn:"Signed in",pSignFail:"Couldn't sign in, please try again",pOpen:"Open original",pTap:"Tap to view",pPhosL:"🔗 ផុស",pWhy:"Waiting because",pBan:"Ban account",
-  pTrusted:"Trusted member",pNewMember:"New member: first 3 posts are reviewed",pSignOut:"Sign out",pNoPosts:"No posts yet",justAdded:"Just added",pOpenOn:"Open on",pLoading:"Opening Facebook…",pPlaylist:"playlist",
+  pTrusted:"Trusted member",pNewMember:"New member: first 3 posts are reviewed",pSignOut:"Sign out",pNoPosts:"No posts yet",justAdded:"Just added",pOpenOn:"Open on",pImport:"Import files",pAddHash:"Add #",pAddLink:"Add link",pHashTip:"or type your own word after #",pUploading:"Uploading",pRemoveFile:"Remove file",pVidBig:"Video too big (50 MB at most)",pVidLong:"Video too long (3 minutes at most)",pBadFile:"This photo could not be opened",pNoStorage:"Importing photos/videos is not ready yet",pLoading:"Opening Facebook…",pPlaylist:"playlist",
   pSignH:"Sign in to post",pSignP:"Sign in with Telegram. Your Telegram account is already tied to your phone number, and we never see your number.",
   pTestSign:"Sign in as a tester",pTestNote:"Test mode: posts are saved in this browser only (the server is not live yet)",pSms:"Phone number + SMS code (coming soon)",
   pPost:"Post",pWrite:"Write",pPhos:"ផុស from social",pNewPost:"New post",pEdit:"Edit",pEdited:"edited",pSaved:"Changes saved",pMore:"More options",pNewPhos:"ផុស from social",
@@ -631,6 +638,13 @@ document.addEventListener("click",e=>{if(e.target.closest(".pmw"))return;if(docu
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenus()});
 const UPM={};   // reader posts as action targets: id "u<number>" (comments, likes, saves, share link)
 function upAP(p){const id="u"+p.id;return UPM[id]=Object.assign(UPM[id]||{},{id,acc:"user",up:p,km:{s:p.text||"",h:p.text||""},en:{s:p.text||"",h:p.text||""}})}
+// #hashtags in reader posts (Khmer or Latin letters): tap one to see every post with it (Mak, 6 Dec)
+const HASH_RX=/(^|[\s(])#([\p{L}\p{M}\p{N}_]{2,40})/gu;
+function hashtags(h){return h.replace(HASH_RX,(m,pre,tag)=>`${pre}<button class="htag" data-htag="${tag}">#${tag}</button>`)}
+function mediaURL(u){return /^https?:/.test(u)?u:API+u}
+function mediaHTML(m){const u=esc(mediaURL(m.url));return m.type==="video"
+ ?`<div class="umedia"><video src="${u}" controls playsinline preload="metadata"></video></div>`
+ :`<div class="umedia"><img src="${u}" alt="" loading="lazy" decoding="async"></div>`}
 function upHTML(p,mode){const u=p.user||{};const pend=p.status==="pending";const own=ME&&u.id===ME.id;
  const when=ago(p.created*1000);const tg=p.topic&&TOP[p.topic]?`<button class="tag" data-topic="${p.topic}">#${esc(TOP[p.topic][lang].replace(/\s+/g,""))}</button>`:"";
  const label=p.kind==="phos"?`<span class="phos">${esc(t("pPhosL"))}</span>`:"";
@@ -642,7 +656,7 @@ function upHTML(p,mode){const u=p.user||{};const pend=p.status==="pending";const
     <button role="menuitem" data-a="pcopy" data-id="${p.id}">🔗 ${esc(t("copy"))}</button>
     ${ME&&!own?`<button role="menuitem" data-prep="${p.id}">⚑ ${esc(t("cReport"))}</button>`:""}</div></span>`:""}</div>
   ${pend&&mode!=="mod"?`<div class="held">⏳ ${esc(t("cHeldMe"))}</div>`:""}
-  ${p.text?`<p class="txt">${esc(p.text)}</p>`:""}${embedCard(p)}${tg?`<div class="tags">${tg}</div>`:""}
+  ${p.text?`<p class="txt">${hashtags(esc(p.text))}</p>`:""}${p.media?mediaHTML(p.media):""}${embedCard(p)}${tg?`<div class="tags">${tg}</div>`:""}
   ${mode==="mod"?"":acts(upAP(p))}${modBtns}</div></article>`}
 function profileHTML(){if(!PROF)return `<p class="empty">…</p>`;const u=PROF.user;if(!u)return `<p class="empty">${esc(t("none"))}</p>`;const self=ME&&ME.id===u.id;
  const tab=ptab();const jd=u.joined?new Date(u.joined*1000).toLocaleDateString(lang==="km"?"km-KH":"en-GB",{month:"long",year:"numeric"}):"";
@@ -674,35 +688,68 @@ function composerHTML(){if(!CMP)return "";const k=CMP.kind;if(k==="setup")return
  const signin=!ME?`<div class="signin"><p><b>${esc(t("pSignH"))}</b></p><p class="muted">${esc(t("pSignP"))}</p>
   ${TEST?`<button class="pbtn" data-a="testsign">${esc(t("pTestSign"))}</button><p class="muted small">${esc(t("pTestNote"))}</p>`:`<div id="tgLogin"></div>`}
   <button class="pbtn ghost" disabled>📱 ${esc(t("pSms"))}</button></div>`:"";
- return `<div class="cbg" data-a="cclose"></div><div class="cmp" role="dialog" aria-modal="true" aria-label="${esc(t("pPost"))}">
-  <div class="chead"><button class="x" data-a="cclose" aria-label="Close">✕</button><div class="ctabs" role="tablist"${k==="signin"?" hidden":""}><button role="tab" aria-selected="${k==="post"}" data-ck="post">✍️ ${esc(t("pWrite"))}</button><button role="tab" aria-selected="${k==="phos"}" data-ck="phos">🔗 ${esc(t("pPhos"))}</button></div></div>
+ const showLink=CMP.showLink||!!CMP.link,m=CMP.media;
+ return `<div class="cbg" data-a="cclose"></div><div class="cmp" role="dialog" aria-modal="true" aria-label="${esc(t("pNewPost"))}">
+  <div class="chead"><button class="x" data-a="cclose" aria-label="Close">✕</button><b>${esc(CMP.editId?t("pEdit"):t("pNewPost"))}</b></div>
   ${signin||`<div class="cbody">
-   ${k==="phos"?`<label class="lbl">${esc(t("pLinkL"))}</label><input id="cLink" class="cin" type="url" inputmode="url" placeholder="https://" value="${esc(CMP.link||"")}">
+   <div class="txtw"><textarea id="cTxt" class="cin" rows="5" maxlength="1000" placeholder="${esc(t("pWritePh"))}">${esc(CMP.text||"")}</textarea>
+    <button class="hashin" data-a="addhash" title="${esc(t("pAddHash"))}" aria-label="${esc(t("pAddHash"))}">#</button></div>
+   ${CMP.hashOpen?`<div class="hsug" role="listbox" aria-label="${esc(t("pAddHash"))}">${hashSuggest().map(h=>`<button class="tchip" data-a="hashpick" data-h="${esc(h)}">#${esc(h)}</button>`).join("")}<span class="muted small">${esc(t("pHashTip"))}</span></div>`:""}
+   ${m?`<div class="cmedia">${m.busy?`<div class="cup">⏳ ${esc(t("pUploading"))} ${m.pct||0}%</div>`:m.type==="video"?`<video src="${esc(m.preview)}" muted playsinline controls></video>`:`<img src="${esc(m.preview)}" alt="">`}
+     <button class="x cmx" data-a="mediarm" aria-label="${esc(t("pRemoveFile"))}">✕</button></div>`:""}
+   ${showLink?`<label class="lbl" for="cLink">${esc(t("pLinkL"))}</label><input id="cLink" class="cin" type="url" inputmode="url" placeholder="https://" value="${esc(CMP.link||"")}">
     <div class="plats">${["facebook","telegram","tiktok","instagram","youtube"].map(x=>`<span class="pbadge${plat===x?" on":""}" style="background:${PLAT[x][1]}">${PLAT[x][0]}</span>`).join("")}</div>
     ${plat==="web"?`<p class="muted small">${esc(t("pWebNote"))}</p>`:""}`:""}
-   <textarea id="cTxt" class="cin" rows="${k==="phos"?3:6}" maxlength="1000" placeholder="${esc(k==="phos"?t("pSayPh"):t("pWritePh"))}">${esc(CMP.text||"")}</textarea>
+   <div class="ctools"><button class="tool" data-a="pickfile"${m||CMP.link?" disabled":""}>🖼️ ${esc(t("pImport"))}</button><button class="tool" data-a="addhash">＃ ${esc(t("pAddHash"))}</button>
+    <button class="tool" data-a="showlink"${m?" disabled":""}>🔗 ${esc(t("pAddLink"))}</button><input id="cFile" type="file" accept="image/jpeg,image/png,image/webp,image/heic,video/mp4,video/webm,video/quicktime" hidden></div>
    <div class="ctop">${Object.keys(TOP).map(x=>`<button class="tchip" data-ct="${x}" aria-pressed="${CMP.topic===x}">${esc(TOP[x][lang])}</button>`).join("")}</div>
    <p class="muted small">${esc(ME.trusted||ME.editor?t("pRuleT"):t("pRuleNew"))} <a href="terms.html" target="_blank">${esc(t("fTerms"))}</a></p>
    ${TEST?`<p class="muted small">🧪 ${esc(t("pTestNote"))}</p>`:""}
-   <div class="cfoot"><span id="cLen" class="muted small">${(CMP.text||"").length}/1000</span><button class="pbtn" data-a="csend"${CMP.busy?" disabled":""}>${esc(t("pSend"))}</button></div></div>`}</div>`}
-function openComposer(kind,link,text){CMP={kind:kind||"post",link:link||"",text:text||"",topic:null};drawComposer()}
-function editComposer(p){CMP={kind:p.kind||"post",link:p.link||"",text:p.text||"",topic:p.topic||null,editId:p.id};drawComposer()}
+   <div class="cfoot"><span id="cLen" class="muted small">${(CMP.text||"").length}/1000</span><button class="pbtn" data-a="csend"${CMP.busy||(m&&m.busy)?" disabled":""}>${esc(t("pSend"))}</button></div></div>`}</div>`}
+// hashtag ideas: the topics, then tags readers used lately (most used first)
+function hashSuggest(){const n={};UPOSTS.forEach(p=>(p.text||"").replace(HASH_RX,(x,pre,tag)=>{n[tag]=(n[tag]||0)+1}));
+ const used=Object.keys(n).sort((a,b)=>n[b]-n[a]);const tops=Object.keys(TOP).map(k=>TOP[k][lang].replace(/\s+/g,"").replace(/&/g,""));
+ return [...new Set([...tops,...used])].slice(0,12)}
+function insertAtCursor(txt){const ta=document.getElementById("cTxt");if(!ta)return;const a=ta.selectionStart??ta.value.length,b=ta.selectionEnd??a;
+ const before=ta.value.slice(0,a),pre=before&&!/\s$/.test(before)?" ":"";ta.value=before+pre+txt+ta.value.slice(b);const c=(before+pre+txt).length;
+ ta.focus();ta.setSelectionRange(c,c);CMP.text=ta.value;const l=document.getElementById("cLen");if(l)l.textContent=CMP.text.length+"/1000"}
+// photos: made smaller (longest side 1600 px) and re-saved, which also removes location data; videos: 50 MB, 3 min
+async function shrinkImage(file){const url=URL.createObjectURL(file);try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+ const k=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement("canvas");c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);
+ c.getContext("2d").drawImage(img,0,0,c.width,c.height);return await new Promise(ok=>c.toBlob(ok,"image/jpeg",0.85))}finally{URL.revokeObjectURL(url)}}
+function videoSecs(file){return new Promise(ok=>{const v=document.createElement("video");v.preload="metadata";v.onloadedmetadata=()=>{ok(v.duration);URL.revokeObjectURL(v.src)};v.onerror=()=>ok(0);v.src=URL.createObjectURL(file)})}
+function sendFile(blob,type,onpct){return new Promise((ok,no)=>{const x=new XMLHttpRequest();x.open("POST",API+"/api/upload");x.setRequestHeader("Content-Type",type);
+ if(SESSION)x.setRequestHeader("Authorization","Bearer "+SESSION);x.upload.onprogress=e=>{if(e.lengthComputable)onpct(Math.round(e.loaded*100/e.total))};
+ x.onload=()=>{let d={};try{d=JSON.parse(x.responseText)}catch(e){}x.status<300?ok(d):no(Object.assign(new Error(d.error||"upload failed"),{status:x.status}))};x.onerror=()=>no(new Error(t("cFail")));x.send(blob)})}
+async function pickedFile(file){if(!file||!CMP)return;const isV=/^video\//.test(file.type);
+ if(isV&&file.size>50*1024*1024){toast(t("pVidBig"));return}
+ if(isV&&await videoSecs(file)>180){toast(t("pVidLong"));return}
+ let blob=file,type=file.type;if(!isV){try{blob=await shrinkImage(file);type="image/jpeg"}catch(e){toast(t("pBadFile"));return}}
+ const preview=URL.createObjectURL(blob);CMP.media={busy:true,pct:0,type:isV?"video":"image",preview};drawComposer();
+ try{const r=TEST?{key:"test",type:CMP.media.type,url:preview}:await sendFile(blob,type,pct=>{if(CMP&&CMP.media){CMP.media.pct=pct;const u=document.querySelector(".cup");if(u)u.textContent=`⏳ ${t("pUploading")} ${pct}%`}});
+  if(!CMP||!CMP.media)return;Object.assign(CMP.media,{busy:false,key:r.key});drawComposer()}
+ catch(e){if(CMP)CMP.media=null;drawComposer();toast(e.status===503?t("pNoStorage"):e.status===429?t("pLimit"):e.message||t("cFail"))}}
+function openComposer(kind,link,text){CMP={kind:kind||"post",link:link||"",text:text||"",topic:null,showLink:kind==="phos"};drawComposer()}
+function editComposer(p){CMP={kind:p.kind||"post",link:p.link||"",text:p.text||"",topic:p.topic||null,editId:p.id,lockMedia:true};drawComposer()}
 function drawComposer(){let host=document.getElementById("cmpHost");if(!host){host=document.createElement("div");host.id="cmpHost";document.body.appendChild(host)}
  host.innerHTML=composerHTML();document.body.classList.toggle("noscroll",!!CMP);
  if(CMP&&!ME&&!TEST&&TG_BOT){const box=document.getElementById("tgLogin");const sc=document.createElement("script");sc.async=true;sc.src="https://telegram.org/js/telegram-widget.js?22";
   sc.setAttribute("data-telegram-login",TG_BOT);sc.setAttribute("data-size","large");sc.setAttribute("data-radius","12");sc.setAttribute("data-onauth","kanTgAuth(user)");sc.setAttribute("data-request-access","write");box.appendChild(sc)}
- const f=document.getElementById(CMP&&CMP.kind==="setup"?"suName":CMP&&CMP.kind==="phos"&&!CMP.link?"cLink":"cTxt");if(f&&!(CMP.kind==="setup"&&matchMedia("(pointer:coarse)").matches))f.focus()}
-async function sendPost(){const link=(document.getElementById("cLink")||{}).value||"";const text=(document.getElementById("cTxt")||{}).value||"";
- if(CMP.kind==="phos"&&!platformOf(link.trim())){toast(t("pBadLink"));return}if(CMP.kind==="post"&&!text.trim()){toast(t("pEmpty"));return}
+ const f=document.getElementById(CMP&&CMP.kind==="setup"?"suName":CMP&&CMP.showLink&&!CMP.link?"cLink":"cTxt");if(f&&!(CMP.kind==="setup"&&matchMedia("(pointer:coarse)").matches))f.focus()}
+async function sendPost(){const link=((document.getElementById("cLink")||{}).value||"").trim();const text=(document.getElementById("cTxt")||{}).value||"";
+ if(link&&!platformOf(link)){toast(t("pBadLink"));return}const m=CMP.media;if(m&&m.busy)return;
+ if(!text.trim()&&!link&&!(m&&m.key)){toast(t("pEmpty"));return}
+ const kind=link&&platformOf(link)!=="web"?"phos":(CMP.editId?CMP.kind:"post");CMP.kind=kind;CMP.text=text;CMP.link=link;
  CMP.busy=true;drawComposer();
- try{const ed=CMP.editId;const r=await api(ed?"/api/posts/"+ed:"/api/posts",{method:ed?"PATCH":"POST",body:{kind:CMP.kind,link:link.trim()||null,text:text.trim(),topic:CMP.topic}});
+ try{const ed=CMP.editId;const r=await api(ed?"/api/posts/"+ed:"/api/posts",{method:ed?"PATCH":"POST",body:{kind,link:link||null,text:text.trim(),topic:CMP.topic,...(m&&m.key&&!ed?{media_key:m.key}:{})}});
   CMP=null;drawComposer();toast(r.post.status==="public"?t(ed?"pSaved":"pDone"):t("pHeld"));await loadFeed();
   if(r.post.status!=="public"&&ME){profileId=ME.id;view="profile";thread=null;await loadProfile(ME.id)}render()}
  catch(e){CMP.busy=false;drawComposer();toast(e.status===429?t("pLimit"):e.message||t("cFail"))}}
 document.addEventListener("input",e=>{if(!CMP)return;if(e.target.id==="suName")CMP.name=e.target.value;if(e.target.id==="suBio")CMP.bio=e.target.value;if(e.target.id==="cTxt"){CMP.text=e.target.value;const l=document.getElementById("cLen");if(l)l.textContent=CMP.text.length+"/1000"}
  if(e.target.id==="cLink"){CMP.link=e.target.value;const p=platformOf(CMP.link.trim());document.querySelectorAll(".plats .pbadge").forEach((b,i)=>b.classList.toggle("on",["facebook","telegram","tiktok","instagram","youtube"][i]===p))}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&CMP){CMP=null;drawComposer()}});
-document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],[data-ck],[data-ct],[data-prof],[data-pdel],[data-prep],[data-pm],[data-sc],[data-ptab]");if(el&&el.tagName==="A"&&!el.dataset.a)return;if(!el)return;const d=el.dataset;
+document.addEventListener("change",e=>{if(e.target.id==="cFile"){const f=e.target.files&&e.target.files[0];e.target.value="";pickedFile(f)}});
+document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],[data-ck],[data-ct],[data-prof],[data-pdel],[data-prep],[data-pm],[data-sc],[data-ptab],[data-htag]");if(el&&el.tagName==="A"&&!el.dataset.a)return;if(!el)return;const d=el.dataset;
  if(d.a==="srep"){e.stopImmediatePropagation();if(REPD[d.id])return;REPD[d.id]=1;try{localStorage.setItem("kan_srep",JSON.stringify(REPD))}catch(x){}
   api("/api/stories/"+encodeURIComponent(d.id)+"/report",{method:"POST"}).catch(()=>{});toast(t("rRepT"));const rp=POSTS.find(x=>x.key===d.id);if(rp)patchTop(rp);return}
  if(d.sc){e.stopImmediatePropagation();const body={action:d.sc};if(d.sc==="edit"){body.text_km=(document.getElementById("edKm")||{}).value||"";body.text_en=(document.getElementById("edEn")||{}).value||""}
@@ -711,6 +758,11 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],
  if(d.a==="edcancel"){e.stopImmediatePropagation();EDITING=null;render();return}
  if(d.a==="newpost"){e.stopImmediatePropagation();openComposer("post");return}
  if(d.a==="newphos"){e.stopImmediatePropagation();openComposer("phos");return}
+ if(d.a==="addhash"){e.stopImmediatePropagation();CMP.text=(document.getElementById("cTxt")||{}).value||CMP.text;CMP.hashOpen=true;drawComposer();insertAtCursor("#");return}
+ if(d.a==="hashpick"){e.stopImmediatePropagation();const ta=document.getElementById("cTxt");if(ta&&/#$/.test(ta.value.slice(0,ta.selectionStart)))ta.value=ta.value.slice(0,ta.selectionStart-1)+ta.value.slice(ta.selectionStart),ta.setSelectionRange(ta.value.length,ta.value.length);insertAtCursor("#"+d.h+" ");return}
+ if(d.a==="pickfile"){e.stopImmediatePropagation();CMP.text=(document.getElementById("cTxt")||{}).value||CMP.text;const f=document.getElementById("cFile");if(f)f.click();return}
+ if(d.a==="mediarm"){e.stopImmediatePropagation();if(CMP.media&&CMP.media.preview)URL.revokeObjectURL(CMP.media.preview);CMP.media=null;drawComposer();return}
+ if(d.a==="showlink"){e.stopImmediatePropagation();CMP.text=(document.getElementById("cTxt")||{}).value||CMP.text;CMP.showLink=true;drawComposer();return}
  if(d.a==="cclose"){const next=CMP&&CMP.kind==="setup"?CMP.next:null;CMP=next||null;AFTER_SIGN=null;drawComposer();return}
  if(d.a==="susave"){e.stopImmediatePropagation();saveSetup();return}
  if(d.a==="suedit"){e.stopImmediatePropagation();if(ME){CMP={kind:"setup",edit:!!ME.setup,name:ME.name||"",bio:ME.bio||""};drawComposer()}return}
@@ -726,6 +778,7 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],
  if(d.a==="signin"){e.stopImmediatePropagation();openComposer("signin");return}
  if(d.a==="logout"){await api("/api/logout",{method:"POST"}).catch(()=>{});SESSION=null;ME=null;try{localStorage.removeItem("kan_session")}catch(err){}view="home";render();return}
  if(d.a==="embed"){e.stopImmediatePropagation();loadEmbed(el,d.id);return}
+ if(d.htag){e.stopImmediatePropagation();q="#"+d.htag;const qi=document.getElementById("q");if(qi)qi.value=q;view="home";feed="latest";thread=null;topicF=null;render();scrollTo(0,0);return}
  if(d.prof){e.stopImmediatePropagation();profileId=+d.prof;view="profile";thread=null;PROF=null;PTAB=null;render();await loadProfile(profileId);render();scrollTo(0,0);return}
  if(d.pdel){e.stopImmediatePropagation();if(!confirmDel(d.pdel)){if(el.closest(".pmenu"))el.textContent="🗑 "+t("pDelAgain");return}closeMenus();await api("/api/posts/"+d.pdel,{method:"DELETE"}).catch(()=>{});await refreshAll();return}
  if(d.prep){e.stopImmediatePropagation();closeMenus();await api(`/api/posts/${d.prep}/report`,{method:"POST"}).catch(()=>{});toast(t("cReported"));return}
@@ -795,7 +848,7 @@ function render2(){
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
  const items=["home","talk","watch","feeds","saved"].concat(owner||(ME&&ME.editor)?["mod"]:[]);
  const nav=items.map(k=>`<button class="ni" data-view="${k}" aria-current="${view===k&&!thread}">${svg(k)}<span>${esc(t(k))}</span></button>`).join("");
- document.getElementById("navItems").innerHTML=nav+`<button class="newpost" data-a="newpost" aria-label="${esc(t("pNewPost"))}">✍️<span>${esc(t("pNewPost"))}</span></button><button class="newphos" data-a="newphos" aria-label="${esc(t("pNewPhos"))}">🔗<span>${esc(t("pNewPhos"))}</span></button>`;document.getElementById("bottom").innerHTML=nav;
+ document.getElementById("navItems").innerHTML=nav+`<button class="newpost" data-a="newpost" aria-label="${esc(t("pNewPost"))}">✍️<span>${esc(t("pNewPost"))}</span></button>`;document.getElementById("bottom").innerHTML=nav;
  if(!document.getElementById("fab"))document.body.insertAdjacentHTML("beforeend",`<button class="fab" id="fab" data-a="newpost">✍️</button>`);document.getElementById("fab").setAttribute("aria-label",t("pNewPost"));
  const col=document.getElementById("col");
  if(thread&&UPM[thread]){const a=UPM[thread];

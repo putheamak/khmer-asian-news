@@ -194,3 +194,30 @@ test("profile set-up once after sign-up; Telegram sign-in keeps the chosen name;
   assert.equal(pub.user.bio, "Teacher in Kampot"); assert.equal(pub.user.setup, undefined);
   assert.ok(pub.reposted_posts.some((p) => p.id === post.id));
 });
+
+test("Import files: photo uploaded, posted (new member waits for review, trusted shows at once), served back", async (t) => {
+  const health = await (await fetch(`${BASE}/api/health`)).json();
+  if (!health.media) return t.skip("file storage (R2) not connected here");
+  const png = Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg=="), (c) => c.charCodeAt(0));
+  const up = async (token, body, type = "image/png") => fetch(`${BASE}/api/upload`, { method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": type }, body });
+  assert.equal((await fetch(`${BASE}/api/upload`, { method: "POST", headers: { "Content-Type": "image/png" }, body: png })).status, 401);
+  const newbie = await signIn(810000 + run, "New");
+  assert.equal((await up(newbie, png, "application/pdf")).status, 400);
+  const u1 = await (await up(newbie, png)).json();
+  assert.match(u1.key, /^u\d+\/[a-f0-9]{20}\.png$/);
+  const p1 = (await api("/api/posts", { method: "POST", token: newbie, body: { text: "Rice field #Takeo", media_key: u1.key } })).data.post;
+  assert.equal(p1.status, "pending"); assert.equal(p1.media.type, "image");
+  const again = await api("/api/posts", { method: "POST", token: newbie, body: { text: "reuse", media_key: u1.key } });
+  assert.equal(again.status, 400);                                    // one file belongs to one post
+  const ed = await signIn(1001, "Mak");                                // editor = trusted: shows at once
+  const u2 = await (await up(ed, png)).json();
+  const p2 = (await api("/api/posts", { method: "POST", token: ed, body: { text: "", media_key: u2.key } })).data.post;
+  assert.equal(p2.status, "public");
+  const img = await fetch(`${BASE}${p2.media.url}`);
+  assert.equal(img.status, 200); assert.equal(img.headers.get("content-type"), "image/png");
+  assert.equal((await img.arrayBuffer()).byteLength, png.length);
+  const part = await fetch(`${BASE}${p2.media.url}`, { headers: { Range: "bytes=0-9" } });   // videos need ranges
+  assert.equal(part.status, 206); assert.equal((await part.arrayBuffer()).byteLength, 10);
+  assert.equal((await fetch(`${BASE}/m/u1/0123456789abcdef0123.png`)).status, 404);   // not uploaded
+  assert.equal((await fetch(`${BASE}/m/u1%2F..%2Fsecret`)).status, 404);
+});

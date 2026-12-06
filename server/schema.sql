@@ -111,3 +111,15 @@ CREATE TABLE IF NOT EXISTS profiles (
   bio        TEXT NOT NULL DEFAULT '',
   updated    INTEGER NOT NULL
 );
+
+-- Reader photos/videos (6 Dec, "Import files"): stored in Cloudflare R2 (binding MEDIA), one file per post.
+CREATE TABLE IF NOT EXISTS uploads (
+  key        TEXT PRIMARY KEY,         -- R2 object key, served at /m/<key>
+  user_id    INTEGER NOT NULL,
+  type       TEXT NOT NULL,            -- 'image' or 'video'
+  bytes      INTEGER NOT NULL,
+  post_id    INTEGER,                  -- set when used in a post
+  created    INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS uploads_user ON uploads (user_id, created);
+CREATE INDEX IF NOT EXISTS uploads_post ON uploads (post_id);

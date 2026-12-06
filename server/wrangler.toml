@@ -18,3 +18,9 @@ database_id = "DATABASE_ID"
 # and Watch tonight at 18:47; the other hours it does nothing.
 [triggers]
 crons = ["47 * * * *"]
+
+# Reader photos/videos ("Import files"). Turned on once R2 is enabled in the Cloudflare dashboard
+# (the "Storage check" workflow then creates the bucket). Without it, uploads answer "not ready yet".
+# [[r2_buckets]]
+# binding = "MEDIA"
+# bucket_name = "khmerasian-media"

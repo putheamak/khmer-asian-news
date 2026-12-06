@@ -89,3 +89,8 @@ When Mak gives a new rule, add it here (with the date) in the same session.
   Pheu Thai, Golkar…) are skipped; a story on the site that the rules now exclude leaves the site at the next run.
 - A shared Facebook link opens on the site right after posting (6 Dec): the server tries 3 times while posting,
   the page asks again at once (0/4/10/25 s) and opens the post in place; the hourly repair is only a last net.
+- Posting (6 Dec): one "New post" button only (the separate "ផុស from social" button is gone). The composer has
+  "# " inside the text box, and tools "🖼️ Import files" (one photo or video per post), "＃ Add #", "🔗 Add link".
+  Hashtags in posts are tappable and search the site. Photos are resized to 1600 px and re-saved (location data
+  removed); videos up to 50 MB / 3 min. A new member's photo/video waits for the editor; trusted members' show at once.
+  Readers' own files are stored in Cloudflare R2 (needs R2 enabled on the account).
