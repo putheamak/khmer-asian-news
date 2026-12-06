@@ -94,3 +94,6 @@ When Mak gives a new rule, add it here (with the date) in the same session.
   Hashtags in posts are tappable and search the site. Photos are resized to 1600 px and re-saved (location data
   removed); videos up to 50 MB / 3 min. A new member's photo/video waits for the editor; trusted members' show at once.
   Readers' own files are stored in Cloudflare R2 (needs R2 enabled on the account).
+- Embeds fit every screen (6 Dec): Facebook posts/reels are centred and never cut off on small phones (320 px),
+  phones, tablets and computers; posts at most 500 px wide, reels upright. Checked with "Site screenshots" on
+  320/360/412/768/1024/1366 px (width, centre and height measured).

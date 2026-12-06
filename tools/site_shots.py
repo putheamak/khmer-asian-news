@@ -6,8 +6,10 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 SITE = sys.argv[1] if len(sys.argv) > 1 else "https://putheamak.github.io/khmer-asian-news/"
-SIZES = [("phone320-d1", 320, 700, True, 1), ("phone320-d3", 320, 700, True, 3), ("phone412-d2", 412, 915, True, 2),
-         ("tablet768-d1", 768, 1024, True, 1), ("tablet768-d2", 768, 1024, True, 2), ("desktop", 1366, 900, False, 1)]
+# Screen density stays 1: headless Chromium draws Facebook's iframe at 1/density on emulated 2x/3x screens
+# (seen 6 Dec even where the site shrinks nothing); real phones are not affected.
+SIZES = [("phone320", 320, 700, True, 1), ("phone360", 360, 780, True, 1), ("phone412", 412, 915, True, 1),
+         ("tablet768", 768, 1024, True, 1), ("tablet1024", 1024, 1366, True, 1), ("desktop", 1366, 900, False, 1)]
 out = Path("shots"); out.mkdir(exist_ok=True)
 report = []
 with sync_playwright() as p:
@@ -22,7 +24,7 @@ with sync_playwright() as p:
         cards = pg.locator(".ecard"); n = cards.count(); done = 0
         for i in range(n):
             c = cards.nth(i)
-            if done >= 1:
+            if done >= 3:
                 break
             c.scroll_into_view_if_needed(); pg.wait_for_timeout(1500)
             if not c.locator(".fbx").count():
