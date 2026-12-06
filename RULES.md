@@ -116,3 +116,5 @@ When Mak gives a new rule, add it here (with the date) in the same session.
   site never says "open source"; Terms say "Ownership: all rights reserved, code visible for transparency".
   Later: move moderation word lists to a hidden setting if they are abused; go private (GitHub Pro) when the
   business needs it.
+- YouTube playlists (6 Dec): a shared playlist shows YouTube's own player by itself when it comes near the screen
+  (picture + title, no empty box); it plays only when the reader taps ▶. Single videos keep their picture + ▶.

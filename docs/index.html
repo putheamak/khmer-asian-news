@@ -71,6 +71,7 @@ a.eload{display:block;text-align:center;text-decoration:none}
 .more .skel{border:0}.tgembed[data-tg],.tgembed:not(.on){min-height:240px}.tgembed.on{min-height:0}
 .newpill{position:fixed;left:50%;top:72px;transform:translate(-50%,-20px);opacity:0;pointer-events:none;z-index:8;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:9px 18px;font:inherit;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.25);transition:all .25s}
 .newpill.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.ytl{position:relative;width:100%;aspect-ratio:16/9;background:#000}.ytl>.ythumb{position:absolute;inset:0;width:100%;height:100%;padding:0}.ytl iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .newb{font-size:12px;font-weight:700;color:#fff;background:var(--green,#16a34a);border-radius:6px;padding:0 6px;margin-left:4px}
 .badge{font-size:12px;font-weight:700;color:var(--red);border:1px solid currentColor;border-radius:6px;padding:0 6px}
 .txt{margin:4px 0 8px;font-size:16px;white-space:pre-line}
@@ -617,11 +618,13 @@ let FBW=innerWidth;addEventListener("resize",()=>{clearTimeout(FBW.t);FBW.t=setT
 // cards that open by themselves: loaded when they come within ~1 screen of view
 // Speed (Mak, 6 Dec): embeds load only when they come near the screen (not all 50+ at once), and keep their space
 const AUTO=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){AUTO.unobserve(x.target);
- if(x.target.dataset.auto)loadEmbed(x.target,x.target.dataset.auto);else if(x.target.dataset.tg)loadTg(x.target)}}),{rootMargin:"500px 0px"}):null;
+ if(x.target.dataset.auto)loadEmbed(x.target,x.target.dataset.auto);else if(x.target.dataset.ytl)loadYtl(x.target);else if(x.target.dataset.tg)loadTg(x.target)}}),{rootMargin:"500px 0px"}):null;
+function loadYtl(el){const l=el.dataset.ytl;if(!l)return;el.removeAttribute("data-ytl");
+ el.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(l)}&rel=0&playsinline=1" title="YouTube ${esc(t("pPlaylist"))}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`}
 function loadTg(el){if(!el.dataset.tg)return;const sc=document.createElement("script");sc.async=true;sc.src="https://telegram.org/js/telegram-widget.js?22";sc.setAttribute("data-telegram-post",el.dataset.tg);
  sc.setAttribute("data-width","100%");sc.setAttribute("data-userpic","false");el.appendChild(sc);el.removeAttribute("data-tg");
  const done=()=>{if(el.querySelector("iframe")&&el.querySelector("iframe").offsetHeight>60){el.classList.add("on");return true}};let n=0;const iv=setInterval(()=>{if(done()||++n>40)clearInterval(iv)},250)}
-function watchAuto(){document.querySelectorAll("[data-auto]:not([data-obs]),.tgembed[data-tg]:not([data-obs])").forEach(x=>{x.setAttribute("data-obs","1");if(AUTO)AUTO.observe(x);else if(x.dataset.auto)loadEmbed(x,x.dataset.auto);else loadTg(x)});
+function watchAuto(){document.querySelectorAll("[data-auto]:not([data-obs]),[data-ytl]:not([data-obs]),.tgembed[data-tg]:not([data-obs])").forEach(x=>{x.setAttribute("data-obs","1");if(AUTO)AUTO.observe(x);else if(x.dataset.auto)loadEmbed(x,x.dataset.auto);else if(x.dataset.ytl)loadYtl(x);else loadTg(x)});
  const more=document.getElementById("more");if(more&&!more.dataset.obs){more.dataset.obs="1";if(MOREOBS)MOREOBS.observe(more)}
  document.querySelectorAll("[data-fixfb]:not([data-obs])").forEach(x=>{x.setAttribute("data-obs","1");fixFbCard(x,x.dataset.fixfb)})}
 // a Facebook "share" link not yet turned into the post's real address (Facebook refused the first try): ask the
@@ -646,7 +649,8 @@ function embedCard(p){if(!p.link)return "";const plat=p.platform||platformOf(p.l
  const canEmbed=plat!=="web"&&!(plat==="facebook"&&!fbEmbeddable(p.link));
  const yt=plat==="youtube"&&ytId(p.link);
  const pl=plat==="youtube"&&!yt&&ytList(p.link);
- if(pl)return `<div class="ecard yt"><button class="ythumb ypl" data-a="theatre" data-l="${esc(pl)}" aria-label="▶ ${esc(t("pTap"))} · YouTube ${esc(t("pPlaylist"))}"><span class="ybig" aria-hidden="true">▶</span><span class="ylogo">YouTube · ☰ ${esc(t("pPlaylist"))}</span></button></div>`;
+ // playlist (Mak, 6 Dec): YouTube's own player opens by itself near the screen (picture + title shown), plays on ▶
+ if(pl)return `<div class="ecard yt"><div class="ytl" data-ytl="${esc(pl)}"><button class="ythumb ypl" data-a="theatre" data-l="${esc(pl)}" aria-label="▶ ${esc(t("pTap"))} · YouTube ${esc(t("pPlaylist"))}"><span class="ybig" aria-hidden="true">▶</span><span class="ylogo">YouTube · ☰ ${esc(t("pPlaylist"))}</span></button></div></div>`;
  if(yt)return `<div class="ecard yt" id="ec-${p.id}"><button class="ythumb" data-a="theatre" data-v="${esc(yt)}" aria-label="▶ ${esc(t("pTap"))} · YouTube"><img src="https://i.ytimg.com/vi/${esc(yt)}/hqdefault.jpg" alt="" loading="lazy"><span class="ybig" aria-hidden="true">▶</span><span class="ylogo">YouTube</span></button></div>`;
  return `<div class="ecard" id="ec-${p.id}"><div class="ehead"><span class="pbadge" style="background:${col}">${esc(nm)}</span><span class="ehost">${esc(host)}</span><a href="${esc(p.link)}" rel="noopener nofollow ugc" target="_blank">${esc(t("pOpen"))} ↗</a></div>
   ${plat==="facebook"&&!canEmbed&&/facebook\.com\/share\/|fb\.me\//.test(p.link)&&/^\d+$/.test(String(p.id))?`<div class="fbx" data-fixfb="${p.id}"><span class="fbwait">${esc(t("pLoading"))}</span></div>`
