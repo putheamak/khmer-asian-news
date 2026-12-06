@@ -29,7 +29,8 @@ with sync_playwright() as p:
             first_post = None
         pg.wait_for_timeout(8000)
         if visit != "no-scroll":
-            pg.mouse.wheel(0, 3000)
+            for _ in range(12):                      # like a finger: 12 flicks of 250 px
+                pg.mouse.wheel(0, 250); pg.wait_for_timeout(250)
         pg.wait_for_timeout(4000)
         fbx = pg.evaluate("()=>[...document.querySelectorAll('.fbx')].map(e=>({min:e.style.minHeight,h:e.offsetHeight,ifr:(e.querySelector('iframe')||{}).offsetHeight||0,y:Math.round(e.getBoundingClientRect().top+scrollY)}))")
         size = 0; kinds = {}
