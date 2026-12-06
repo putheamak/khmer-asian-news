@@ -10,7 +10,7 @@ const SESSION_DAYS = 60;
 const MAX_TEXT = 1000;
 const POSTS_PER_DAY = 10;
 const REPORTS_TO_HIDE = 3;
-const TOPICS = ["economy", "invest", "travel", "useful", "people"];
+const TOPICS = ["economy", "invest", "travel", "useful", "people", "sport"];   // sport: readers' posts only (6 Dec)
 
 // Held for review even from trusted members (same spirit as the comment rules on the site).
 const POLITICAL = ["គណបក្ស", "បក្សប្រឆាំង", "បោះឆ្នោត", "បេក្ខជន", "បាតុកម្ម", "យុទ្ធនាការឃោសនា",

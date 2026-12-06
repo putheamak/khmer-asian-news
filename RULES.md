@@ -105,3 +105,7 @@ When Mak gives a new rule, add it here (with the date) in the same session.
   arrives), 15 posts at a time with more added while scrolling, Facebook/Telegram embeds load only near the screen
   with their space kept (no jumping), new posts/stories shown as a "↑ ប៉ុស្តិ៍ថ្មី" button instead of moving the page.
   Check with "Site screenshots" (speed.json: first post, kB, layout jumps < 0.1, freezes).
+- Sport (6 Dec, Mak): readers may post sport — it is a 6th topic "កីឡា / Sport" for reader posts only, listed on the
+  About page and allowed by the Terms. The radar still never picks up sport (Bang Sport Daily covers it); some
+  Cambodian stories from bangsportdaily.com will be linked on the site later.
+- About page (6 Dec): editor shown as "Mak" only; the "free and open source" section is removed.
