@@ -201,7 +201,11 @@ def rank(cfg: dict, items: list[dict], prev: dict | None = None) -> dict:
     return {"updated": now.isoformat(timespec="seconds"), "lists": lists,
             "tips": sorted(tips_only, key=lambda s: -s["heat"])[:5],
             "singles": sorted(singles, key=lambda s: -s["heat"])[: rc.get("singles_pool", 80)],
-            "all": [{"key": s["key"], "outlets": s["outlets"]} for s in stories]}
+            "all": [{"key": s["key"], "outlets": s["outlets"]} for s in stories],
+            # every story with 2+ outlets, hottest first: the website chooses its NEW stories from all of them, not only
+            # from the digest's short lists (Mak, 6 Dec: those lists were full of stories already on the site, so a run
+            # added 0 new stories although 49 were found)
+            "pool": stories[: rc.get("pool_max", 150)]}
 
 
 def pick(stories: list[dict], lang: str, cfg: dict) -> list[dict]:
@@ -346,8 +350,11 @@ def publish(data: dict, cfg: dict) -> dict:
     known_links = {r["link"] for o in old for r in o["refs"]}
     known_keys = {o["key"] for o in old} | {k for o in old for k in o.get("merged") or []}
     cands = []
-    for lang, lst in data["lists"].items():          # best first in each language; then mixed best first
+    pool = data.get("pool")
+    source = ({"all": pool} if pool is not None else data["lists"]).items()
+    for lang, lst in source:                         # hottest first (whole pool), or the digest lists (old data)
         for i, s in enumerate(lst):
+            lang = s.get("lang") or lang
             if s["sensitive"] and not rc.get("publish_sensitive", False):
                 continue
             s = {**s, "lang": lang, "_rank": i}

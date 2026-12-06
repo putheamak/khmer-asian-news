@@ -518,3 +518,22 @@ def test_story_time_on_site_is_when_it_arrived_not_the_article_time(tmp_path, mo
     by = {("bus" if "bus" in s["title"] else "rice"): s for s in s2["stories"]}
     assert by["rice"]["published"] == d1["updated"]                     # kept its first time
     assert by["bus"]["published"] == d2["updated"] and s2["new"] == 1
+
+
+def test_new_stories_come_from_the_whole_pool_not_only_the_digest_lists(tmp_path, monkeypatch):
+    """Mak, 6 Dec: the 06:47 run found 49 stories but added 0, because the site only looked at the digest's short
+    lists, which were full of stories already on the site. New stories lower in the pool must be taken too."""
+    import khmerasian.radar as R
+    monkeypatch.setattr(R, "DATA", tmp_path / "data")
+    (tmp_path / "docs").mkdir()
+    old = [item("Cambodia rice exports rise 20% in November", "Khmer Times", "https://khmertimeskh.com/1", topic="economy", hours=3),
+           item("Cambodia rice exports up 20 percent in November", "Phnom Penh Post", "https://phnompenhpost.com/1", topic="economy", hours=3)]
+    s1 = R.publish(R.rank(CFG, old), LOOSE)
+    assert len(s1["stories"]) == 1
+    fresh = [item("New bus line links Phnom Penh and Siem Reap airport", "Khmer Times", "https://khmertimeskh.com/9", topic="travel"),
+             item("Phnom Penh and Siem Reap airport get new bus line", "Phnom Penh Post", "https://phnompenhpost.com/9", topic="travel")]
+    d2 = R.rank(CFG, old + fresh)
+    d2["updated"] = (datetime.fromisoformat(d2["updated"]) + timedelta(hours=8)).isoformat()
+    d2["lists"] = {"km": [], "en": [s for s in d2["pool"] if "ice" in s["title"]]}   # digest shows only the old story
+    s2 = R.publish(d2, LOOSE)
+    assert any("bus" in s["title"] for s in s2["stories"]) and s2["new"] == 1

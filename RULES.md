@@ -82,3 +82,6 @@ When Mak gives a new rule, add it here (with the date) in the same session.
 - Facebook in posts (6 Dec): a shared Facebook post/reel/video opens by itself (no tap), at its real size — photo or
   video centred, reels upright, the whole caption shown (Facebook's own embed code). App "share" links are turned
   into the post's real address; if that fails the card offers "Open on Facebook", never an empty box.
+6. **Every run must bring new stories when new stories exist** (6 Dec). The site chooses its new stories from ALL
+   stories with 2+ outlets (the "pool"), skipping what is already on the site — never only from the digest's
+   short lists. A run that finds many stories but adds 0 is a fault to fix the same day.
