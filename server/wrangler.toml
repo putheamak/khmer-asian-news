@@ -19,8 +19,7 @@ database_id = "DATABASE_ID"
 [triggers]
 crons = ["47 * * * *"]
 
-# Reader photos/videos ("Import files"). Turned on once R2 is enabled in the Cloudflare dashboard
-# (the "Storage check" workflow then creates the bucket). Without it, uploads answer "not ready yet".
-# [[r2_buckets]]
-# binding = "MEDIA"
-# bucket_name = "khmerasian-media"
+# Reader photos/videos ("Import files", 6 Dec). R2 enabled by Mak on 6 Dec; bucket made by the "Storage check" job.
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "khmerasian-media"
