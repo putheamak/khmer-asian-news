@@ -1,0 +1,17 @@
+name: Storage check (read only)
+
+# Checks whether the Cloudflare account can store reader photos/videos (R2) and creates the bucket if allowed.
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: List buckets, create khmerasian-media if missing
+        run: |
+          npx --yes wrangler@3 r2 bucket list 2>&1 | tail -15 || true
+          npx --yes wrangler@3 r2 bucket create khmerasian-media 2>&1 | tail -8 || true
