@@ -1,0 +1,47 @@
+"""Read-only speed check of the LIVE site, like a reader on a mid-range phone with 4G (throttled):
+time to first post, bytes downloaded, requests, layout jumps (CLS) and how long the page froze (long tasks).
+Run twice: first visit (empty cache) and a return visit. Prints JSON; saves shots/speed.json."""
+import json, sys, time
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+SITE = sys.argv[1] if len(sys.argv) > 1 else "https://putheamak.github.io/khmer-asian-news/"
+OBS = """window.__cls=0;window.__long=0;window.__longN=0;
+new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__cls+=e.value}).observe({type:'layout-shift',buffered:true});
+new PerformanceObserver(l=>{for(const e of l.getEntries()){window.__long+=e.duration;window.__longN++}}).observe({type:'longtask',buffered:true});"""
+res = []
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    ctx = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, locale="km-KH")
+    for visit in ("first", "return"):
+        pg = ctx.new_page(); pg.add_init_script(OBS)
+        cdp = ctx.new_cdp_session(pg)
+        cdp.send("Network.enable")
+        cdp.send("Network.emulateNetworkConditions", {"offline": False, "latency": 150, "downloadThroughput": 1.6e6 / 8 * 1.0 * 5, "uploadThroughput": 750e3 / 8})
+        cdp.send("Emulation.setCPUThrottlingRate", {"rate": 4})
+        reqs = []; pg.on("requestfinished", lambda r: reqs.append(r))
+        t0 = time.time()
+        pg.goto(SITE, wait_until="commit")
+        try:
+            pg.wait_for_selector("article.post", timeout=30000); first_post = round(time.time() - t0, 2)
+        except Exception:
+            first_post = None
+        pg.wait_for_timeout(8000)
+        pg.mouse.wheel(0, 3000); pg.wait_for_timeout(4000)
+        size = 0; kinds = {}
+        for r in reqs:
+            try:
+                s = r.sizes(); n = s["responseBodySize"] + s["responseHeadersSize"]
+            except Exception:
+                n = 0
+            size += max(n, 0)
+            host = r.url.split("/")[2]; kinds[host] = kinds.get(host, 0) + max(n, 0)
+        m = pg.evaluate("()=>({cls:window.__cls,long:window.__long,longN:window.__longN,posts:document.querySelectorAll('article.post').length,dom:document.getElementsByTagName('*').length})")
+        res.append({"visit": visit, "first_post_s": first_post, "requests": len(reqs), "kB": round(size / 1024),
+                    "kB_by_host": {k: round(v / 1024) for k, v in sorted(kinds.items(), key=lambda x: -x[1])[:8]},
+                    "layout_jumps_cls": round(m["cls"], 3), "frozen_ms": round(m["long"]), "freezes": m["longN"],
+                    "posts_drawn": m["posts"], "page_elements": m["dom"]})
+        pg.close()
+    b.close()
+print(json.dumps(res, indent=1))
+Path("shots").mkdir(exist_ok=True); Path("shots/speed.json").write_text(json.dumps(res, indent=1))
