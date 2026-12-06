@@ -4,6 +4,14 @@ name: Site screenshots (read only)
 # embeds (Facebook, YouTube…) as a download on the run page. Changes nothing.
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: "Screens to check, e.g. phone412,desktop (empty = all)"
+        required: false
+      max:
+        description: "Embeds per screen"
+        required: false
+        default: "3"
 
 permissions:
   contents: write
@@ -19,6 +27,9 @@ jobs:
       - run: pip install playwright && python -m playwright install --with-deps chromium
       - run: python tools/site_speed.py
       - run: python tools/site_shots.py
+        env:
+          ONLY: ${{ inputs.only }}
+          MAX: ${{ inputs.max || '3' }}
       - uses: actions/upload-artifact@v4
         with:
           name: site-shots

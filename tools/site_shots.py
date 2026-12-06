@@ -13,6 +13,10 @@ SITE = sys.argv[1] if len(sys.argv) > 1 else "https://putheamak.github.io/khmer-
 SIZES = [("phone320", 320, 700, True, 1, "light", "std"), ("phone360-dark", 360, 780, True, 1, "dark", "std"),
          ("phone360-vivo-night", 360, 780, True, 1, "dark", "forcedark"), ("phone412", 412, 915, True, 1, "light", "std"),
          ("tablet768", 768, 1024, True, 1, "light", "std"), ("desktop", 1366, 900, False, 1, "light", "std")]
+import os
+if os.environ.get("ONLY"):                          # e.g. ONLY=phone412,desktop MAX=8 for a quick check
+    SIZES = [x for x in SIZES if x[0] in os.environ["ONLY"].split(",")]
+MAX = int(os.environ.get("MAX", "3"))
 out = Path("shots"); out.mkdir(exist_ok=True)
 report = []
 with sync_playwright() as p:
@@ -28,7 +32,7 @@ with sync_playwright() as p:
         cards = pg.locator(".ecard"); n = cards.count(); done = 0
         for i in range(n):
             c = cards.nth(i)
-            if done >= 3:
+            if done >= MAX:
                 break
             c.scroll_into_view_if_needed(); pg.wait_for_timeout(1500)
             if not c.locator(".fbx, .ytl").count():
