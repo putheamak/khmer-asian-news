@@ -87,3 +87,5 @@ When Mak gives a new rule, add it here (with the date) in the same session.
    short lists. A run that finds many stories but adds 0 is a fault to fix the same day.
 - Party politics abroad is out too (6 Dec): elections, second terms, party leaders and party names (UMNO, DAP, PAP,
   Pheu Thai, Golkar…) are skipped; a story on the site that the rules now exclude leaves the site at the next run.
+- A shared Facebook link opens on the site right after posting (6 Dec): the server tries 3 times while posting,
+  the page asks again at once (0/4/10/25 s) and opens the post in place; the hourly repair is only a last net.

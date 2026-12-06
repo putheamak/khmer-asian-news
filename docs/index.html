@@ -593,7 +593,18 @@ function fbEmbed(el,link){const vid=/\/videos?\/|\/reel\/|fb\.watch|\/watch/.tes
  fbSDK().then(F=>{F.XFBML.parse(el);setTimeout(fail,12000)}).catch(fail)}
 // cards that open by themselves: loaded when they come within ~1 screen of view
 const AUTO=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){AUTO.unobserve(x.target);if(x.target.dataset.auto)loadEmbed(x.target,x.target.dataset.auto)}}),{rootMargin:"800px 0px"}):null;
-function watchAuto(){document.querySelectorAll("[data-auto]:not([data-obs])").forEach(x=>{x.setAttribute("data-obs","1");if(AUTO)AUTO.observe(x);else loadEmbed(x,x.dataset.auto)})}
+function watchAuto(){document.querySelectorAll("[data-auto]:not([data-obs])").forEach(x=>{x.setAttribute("data-obs","1");if(AUTO)AUTO.observe(x);else loadEmbed(x,x.dataset.auto)});
+ document.querySelectorAll("[data-fixfb]:not([data-obs])").forEach(x=>{x.setAttribute("data-obs","1");fixFbCard(x,x.dataset.fixfb)})}
+// a Facebook "share" link not yet turned into the post's real address (Facebook refused the first try): ask the
+// server again a few times; as soon as it works the post opens right here (Mak, 6 Dec). Last resort: "Open on Facebook".
+const FIXING={};
+async function fixFbCard(el,id){const waits=[0,4000,10000,25000];let real=null;
+ for(const w of waits){if(w)await new Promise(r=>setTimeout(r,w));
+  try{if(!FIXING[id])FIXING[id]=api(`/api/posts/${id}/fix-link`,{method:"POST"}).finally(()=>setTimeout(()=>delete FIXING[id],0));const r=await FIXING[id];
+   if(r&&r.post&&!/facebook\.com\/share\/|fb\.me\//.test(r.post.link)){real=r.post.link;break}}catch(e){}}
+ const p=findUP(id);if(real){if(p)p.link=real;[...UPOSTS,...((PROF&&PROF.posts)||[])].forEach(x=>{if(String(x.id)===String(id))x.link=real});
+  el.removeAttribute("data-fixfb");if(el.isConnected)fbEmbed(el,real);return}
+ if(el.isConnected){const link=p?p.link:"";el.outerHTML=`<a class="eload" href="${esc(link)}" rel="noopener nofollow ugc" target="_blank">↗ ${esc(t("pOpenOn"))} Facebook</a>`}}
 new MutationObserver(()=>{clearTimeout(watchAuto.t);watchAuto.t=setTimeout(watchAuto,60)}).observe(document.documentElement,{childList:true,subtree:true});
 function embedFrame(link,plat){let m;
  if(plat==="youtube"&&(m=link.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)))return `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&playsinline=1&fs=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen playsinline class="emf v"></iframe>`;
@@ -609,7 +620,8 @@ function embedCard(p){if(!p.link)return "";const plat=p.platform||platformOf(p.l
  if(pl)return `<div class="ecard yt"><button class="ythumb ypl" data-a="theatre" data-l="${esc(pl)}" aria-label="▶ ${esc(t("pTap"))} · YouTube ${esc(t("pPlaylist"))}"><span class="ybig" aria-hidden="true">▶</span><span class="ylogo">YouTube · ☰ ${esc(t("pPlaylist"))}</span></button></div>`;
  if(yt)return `<div class="ecard yt" id="ec-${p.id}"><button class="ythumb" data-a="theatre" data-v="${esc(yt)}" aria-label="▶ ${esc(t("pTap"))} · YouTube"><img src="https://i.ytimg.com/vi/${esc(yt)}/hqdefault.jpg" alt="" loading="lazy"><span class="ybig" aria-hidden="true">▶</span><span class="ylogo">YouTube</span></button></div>`;
  return `<div class="ecard" id="ec-${p.id}"><div class="ehead"><span class="pbadge" style="background:${col}">${esc(nm)}</span><span class="ehost">${esc(host)}</span><a href="${esc(p.link)}" rel="noopener nofollow ugc" target="_blank">${esc(t("pOpen"))} ↗</a></div>
-  ${canEmbed&&plat==="facebook"?`<div class="fbx" data-auto="${p.id}"><span class="fbwait">${esc(t("pLoading"))}</span></div>`
+  ${plat==="facebook"&&!canEmbed&&/facebook\.com\/share\/|fb\.me\//.test(p.link)&&/^\d+$/.test(String(p.id))?`<div class="fbx" data-fixfb="${p.id}"><span class="fbwait">${esc(t("pLoading"))}</span></div>`
+   :canEmbed&&plat==="facebook"?`<div class="fbx" data-auto="${p.id}"><span class="fbwait">${esc(t("pLoading"))}</span></div>`
    :canEmbed?`<button class="eload" data-a="embed" data-id="${p.id}">▶ ${esc(t("pTap"))} · ${esc(nm)}</button>`
    :plat!=="web"?`<a class="eload" href="${esc(p.link)}" rel="noopener nofollow ugc" target="_blank">↗ ${esc(t("pOpenOn"))} ${esc(nm)}</a>`:""}</div>`}
 // ⋯ menus: a tap outside, Escape or scrolling closes them

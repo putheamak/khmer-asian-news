@@ -21,3 +21,14 @@ test("share link that cannot be resolved stays as it was (the card then offers '
   assert.equal(await facebookAddress("https://www.facebook.com/share/v/Zz9/", f), "https://www.facebook.com/share/v/Zz9/");
   assert.ok(isFbShare("https://www.facebook.com/share/v/Zz9/") && !isFbShare("https://www.facebook.com/reel/1/"));
 });
+
+test("posting: Facebook refuses the first try and answers the next — the real address is still saved", async () => {
+  const { resolveFb } = await import("../src/index.js");
+  let round = 0;
+  const f = async (u, o) => {
+    if (o.headers["User-Agent"].startsWith("Mozilla")) round++;
+    return round < 2 ? res(302, { location: "https://www.facebook.com/login/" })
+      : res(302, { location: "https://www.facebook.com/KhmerTimes/posts/pfbid0abc/?mibextid=x" });
+  };
+  assert.equal(await resolveFb("https://www.facebook.com/share/p/Qq1/", f, 3, 1), "https://www.facebook.com/KhmerTimes/posts/pfbid0abc/");
+});

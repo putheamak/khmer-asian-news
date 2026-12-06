@@ -94,7 +94,8 @@ async function route(req, env) {
   const me = await currentUser(req, env);
   if (m === "GET" && p === "/api/me") return json({ user: me ? publicUser(me, env, true) : null });
   if (m === "POST" && p === "/api/logout") return logout(req, env);
-  if (m === "POST" && p === "/api/fix-links") return json(await fixFbLinks(env));   // harmless: only re-resolves share links
+  if (m === "POST" && p === "/api/fix-links") return json(await fixFbLinks(env));
+  if (m === "POST" && (mm = p.match(/^\/api\/posts\/(\d+)\/fix-link$/))) return fixOneLink(env, +mm[1]);   // harmless: only re-resolves share links
   if (m === "PATCH" && p === "/api/me") return saveProfile(req, env, me);
   if (m === "GET" && p === "/api/comments") return listComments(url, env, me);
   if (m === "POST" && (mm = p.match(/^\/api\/likes\/([\w-]{1,48})$/))) return like(req, env, me, mm[1]);
@@ -230,7 +231,7 @@ async function createPost(req, env, me) {
   const kind = body.kind === "phos" ? "phos" : "post";
   const text = String(body.text || "").trim().slice(0, MAX_TEXT);
   let link = String(body.link || "").trim() || null;
-  if (link && isFbShare(link)) link = await facebookAddress(link);
+  if (link && isFbShare(link)) link = await resolveFb(link);
   const topic = TOPICS.includes(body.topic) ? body.topic : null;
   const platform = link ? platformOf(link) : null;
   if (link && !platform) throw fail("the link is not valid");
@@ -296,7 +297,7 @@ async function editPost(req, env, me, id) {
   const body = await req.json().catch(() => ({}));
   const text = String(body.text || "").trim().slice(0, MAX_TEXT);
   let link = String(body.link || "").trim() || null;
-  if (link && isFbShare(link)) link = await facebookAddress(link);
+  if (link && isFbShare(link)) link = await resolveFb(link);
   const topic = TOPICS.includes(body.topic) ? body.topic : null;
   const platform = link ? platformOf(link) : null;
   if (link && !platform) throw fail("the link is not valid");
@@ -409,6 +410,26 @@ export async function facebookAddress(link, fetcher = fetch) {
     }
   }
   return link;
+}
+
+// Facebook often refuses the first try and answers the next (Mak, 6 Dec: a post stayed "Open on Facebook" until the
+// hourly repair). So: up to 3 tries a moment apart when posting, and the page asks again right after (fix-link).
+export async function resolveFb(link, fetcher = fetch, tries = 3, pause = 1200) {
+  for (let i = 0; i < tries; i++) {
+    const real = await facebookAddress(link, fetcher);
+    if (real !== link) return real;
+    if (i < tries - 1) await new Promise((r) => setTimeout(r, pause * (i + 1)));
+  }
+  return link;
+}
+async function fixOneLink(env, id) {
+  const r = await env.DB.prepare(`${POST_SQL} WHERE p.id = ? AND p.status = 'public' AND u.banned = 0`).bind(id).first();
+  if (!r) throw fail("not found", 404);
+  if (isFbShare(r.link)) {
+    const real = await resolveFb(r.link, fetch, 2);
+    if (real !== r.link) { await env.DB.prepare("UPDATE posts SET link = ? WHERE id = ?").bind(real, id).run(); r.link = real; }
+  }
+  return json({ post: shape(r, env) });
 }
 
 // Posts saved with a Facebook share link: try again to find the real address (hourly, and on request).
