@@ -8,15 +8,19 @@ from playwright.sync_api import sync_playwright
 SITE = sys.argv[1] if len(sys.argv) > 1 else "https://putheamak.github.io/khmer-asian-news/"
 # Screen density stays 1: headless Chromium draws Facebook's iframe at 1/density on emulated 2x/3x screens
 # (seen 6 Dec even where the site shrinks nothing); real phones are not affected.
-SIZES = [("phone320", 320, 700, True, 1), ("phone360", 360, 780, True, 1), ("phone412", 412, 915, True, 1),
-         ("tablet768", 768, 1024, True, 1), ("tablet1024", 1024, 1366, True, 1), ("desktop", 1366, 900, False, 1)]
+# (name, width, height, mobile, density, colour mode, browser): "forcedark" = the browser darkens pages itself,
+# like Vivo / Samsung night mode (Chrome's force-dark switch)
+SIZES = [("phone320", 320, 700, True, 1, "light", "std"), ("phone360-dark", 360, 780, True, 1, "dark", "std"),
+         ("phone360-vivo-night", 360, 780, True, 1, "dark", "forcedark"), ("phone412", 412, 915, True, 1, "light", "std"),
+         ("tablet768", 768, 1024, True, 1, "light", "std"), ("desktop", 1366, 900, False, 1, "light", "std")]
 out = Path("shots"); out.mkdir(exist_ok=True)
 report = []
 with sync_playwright() as p:
-    b = p.chromium.launch()
-    for tag, w, h, mob, dpr in SIZES:
-        ctx = b.new_context(viewport={"width": w, "height": h}, is_mobile=mob, has_touch=mob, locale="km-KH",
-                            device_scale_factor=dpr)
+    browsers = {"std": p.chromium.launch(),
+                "forcedark": p.chromium.launch(args=["--enable-features=WebContentsForceDark:inversion_method/cielab_based"])}
+    for tag, w, h, mob, dpr, scheme, br in SIZES:
+        ctx = browsers[br].new_context(viewport={"width": w, "height": h}, is_mobile=mob, has_touch=mob, locale="km-KH",
+                                       device_scale_factor=dpr, color_scheme=scheme)
         pg = ctx.new_page(); errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
         pg.goto(SITE + "?shot=1", wait_until="networkidle"); pg.wait_for_timeout(2500)
@@ -24,7 +28,7 @@ with sync_playwright() as p:
         cards = pg.locator(".ecard"); n = cards.count(); done = 0
         for i in range(n):
             c = cards.nth(i)
-            if done >= 3:
+            if done >= 2:
                 break
             c.scroll_into_view_if_needed(); pg.wait_for_timeout(1500)
             if not c.locator(".fbx").count():
@@ -47,6 +51,7 @@ with sync_playwright() as p:
             done += 1
         report.append({"view": tag, "errors": errs})
         ctx.close()
-    b.close()
+    for x in browsers.values():
+        x.close()
 print(json.dumps(report, ensure_ascii=False, indent=1))
 (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1))

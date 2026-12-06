@@ -97,3 +97,7 @@ When Mak gives a new rule, add it here (with the date) in the same session.
 - Embeds fit every screen (6 Dec): Facebook posts/reels are centred and never cut off on small phones (320 px),
   phones, tablets and computers; posts at most 500 px wide, reels upright. Checked with "Site screenshots" on
   320/360/412/768/1024/1366 px (width, centre and height measured).
+- Phones first (6 Dec): every screen size must look right, not only the computer. Under each post the buttons
+  (ពិភាក្សា · ផុសឡើងវិញ · ចូលចិត្ត · រក្សាទុក · ចែករំលែក) span the post's width, centred, whole words on one line
+  (text size follows the screen). Facebook captions must be readable in dark mode and in a browser's own night
+  mode (Vivo, Samsung…): no white box behind Facebook in dark mode.
