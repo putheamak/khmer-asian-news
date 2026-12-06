@@ -6,15 +6,15 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 SITE = sys.argv[1] if len(sys.argv) > 1 else "https://putheamak.github.io/khmer-asian-news/"
-SIZES = [("phone320", 320, 700, True), ("phone360", 360, 780, True), ("phone412", 412, 915, True),
-         ("tablet768", 768, 1024, True), ("desktop", 1366, 900, False)]
+SIZES = [("phone320-d1", 320, 700, True, 1), ("phone320-d3", 320, 700, True, 3), ("phone412-d2", 412, 915, True, 2),
+         ("tablet768-d1", 768, 1024, True, 1), ("tablet768-d2", 768, 1024, True, 2), ("desktop", 1366, 900, False, 1)]
 out = Path("shots"); out.mkdir(exist_ok=True)
 report = []
 with sync_playwright() as p:
     b = p.chromium.launch()
-    for tag, w, h, mob in SIZES:
+    for tag, w, h, mob, dpr in SIZES:
         ctx = b.new_context(viewport={"width": w, "height": h}, is_mobile=mob, has_touch=mob, locale="km-KH",
-                            device_scale_factor=2 if mob else 1)
+                            device_scale_factor=dpr)
         pg = ctx.new_page(); errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
         pg.goto(SITE + "?shot=1", wait_until="networkidle"); pg.wait_for_timeout(2500)
@@ -22,13 +22,13 @@ with sync_playwright() as p:
         cards = pg.locator(".ecard"); n = cards.count(); done = 0
         for i in range(n):
             c = cards.nth(i)
-            if done >= 3:
+            if done >= 1:
                 break
             c.scroll_into_view_if_needed(); pg.wait_for_timeout(1500)
             if not c.locator(".fbx").count():
                 continue
             pg.evaluate("el => window.scrollBy(0, el.getBoundingClientRect().top - 110)", c.element_handle())
-            pg.wait_for_timeout(9000)
+            pg.wait_for_timeout(15000)
             fr = c.locator("iframe").first
             bb = fr.bounding_box() if fr.count() else None
             card = c.bounding_box()
