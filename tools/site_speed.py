@@ -6,8 +6,9 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 SITE = sys.argv[1] if len(sys.argv) > 1 else "https://putheamak.github.io/khmer-asian-news/"
-OBS = """window.__cls=0;window.__long=0;window.__longN=0;
-new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__cls+=e.value}).observe({type:'layout-shift',buffered:true});
+OBS = """window.__cls=0;window.__long=0;window.__longN=0;window.__shifts=[];
+const __name=n=>{if(!n||!n.closest)return String(n&&n.nodeName);const a=n.closest('article,.skel,.top,.feeds,#col,header,nav');return (n.nodeName+'.'+(n.className&&n.className.baseVal===undefined?String(n.className).split(' ')[0]:''))+' in '+(a?(a.nodeName+'.'+String(a.className).split(' ').slice(0,2).join('.')):'-')};
+new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput){window.__cls+=e.value;window.__shifts.push({v:+e.value.toFixed(3),t:Math.round(e.startTime),src:(e.sources||[]).slice(0,3).map(x=>__name(x.node)+' '+Math.round(x.previousRect.y)+'→'+Math.round(x.currentRect.y))})}}).observe({type:'layout-shift',buffered:true});
 new PerformanceObserver(l=>{for(const e of l.getEntries()){window.__long+=e.duration;window.__longN++}}).observe({type:'longtask',buffered:true});"""
 res = []
 with sync_playwright() as p:
@@ -36,11 +37,11 @@ with sync_playwright() as p:
                 n = 0
             size += max(n, 0)
             host = r.url.split("/")[2]; kinds[host] = kinds.get(host, 0) + max(n, 0)
-        m = pg.evaluate("()=>({cls:window.__cls,long:window.__long,longN:window.__longN,posts:document.querySelectorAll('article.post').length,dom:document.getElementsByTagName('*').length})")
+        m = pg.evaluate("()=>({shifts:window.__shifts.sort((a,b)=>b.v-a.v).slice(0,6),cls:window.__cls,long:window.__long,longN:window.__longN,posts:document.querySelectorAll('article.post').length,dom:document.getElementsByTagName('*').length})")
         res.append({"visit": visit, "first_post_s": first_post, "requests": len(reqs), "kB": round(size / 1024),
                     "kB_by_host": {k: round(v / 1024) for k, v in sorted(kinds.items(), key=lambda x: -x[1])[:8]},
                     "layout_jumps_cls": round(m["cls"], 3), "frozen_ms": round(m["long"]), "freezes": m["longN"],
-                    "posts_drawn": m["posts"], "page_elements": m["dom"]})
+                    "posts_drawn": m["posts"], "page_elements": m["dom"], "biggest_jumps": m["shifts"]})
         pg.close()
     b.close()
 print(json.dumps(res, indent=1))
