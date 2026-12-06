@@ -361,20 +361,36 @@ async function storyFlags(env) {
   const { results } = await env.DB.prepare(`SELECT r.story AS key, COUNT(*) AS reports, f.state AS state FROM story_reports r
       LEFT JOIN story_flags f ON f.story = r.story GROUP BY r.story
       UNION SELECT f.story, 0, f.state FROM story_flags f WHERE f.story NOT IN (SELECT story FROM story_reports)`).all();
-  const ed = await env.DB.prepare("SELECT story, text_km, text_en FROM story_edits").all();
-  return json({ flags: results, edits: Object.fromEntries(ed.results.map((e) => [e.story, { km: e.text_km, en: e.text_en }])) },
+  const ed = await env.DB.prepare(`SELECT s.story, s.text_km, s.text_en, t.title_km, t.title_en FROM story_edits s
+      LEFT JOIN story_titles t ON t.story = s.story`).all();
+  return json({ flags: results, edits: Object.fromEntries(ed.results.map((e) => [e.story,
+    { km: e.text_km, en: e.text_en, tkm: e.title_km || "", ten: e.title_en || "" }])) },
     200, { "Cache-Control": "max-age=30" });
 }
 async function storyCheck(req, env, story) {
   const { action } = await req.clone().json().catch(() => ({}));
   const body = await req.clone().json().catch(() => ({}));
-  if (!["ok", "remove", "edit"].includes(action)) throw fail("action: ok, remove or edit");
+  if (!["ok", "remove", "edit", "revert", "show"].includes(action)) throw fail("action: ok, remove, edit, revert or show");
   const db = env.DB;
-  if (action === "edit") {                     // the editor's corrected summary replaces the AI one
+  if (action === "show") {                     // un-hide: back to the editor's edit if there is one, else the radar's text
+    const e = await db.prepare("SELECT 1 FROM story_edits WHERE story = ?").bind(story).first();
+    await db.prepare("INSERT INTO story_flags (story, state, updated) VALUES (?, ?, ?) ON CONFLICT(story) DO UPDATE SET state = excluded.state, updated = excluded.updated")
+      .bind(story, e ? "edited" : "ok", now()).run();
+    return json({ ok: true });
+  }
+  if (action === "revert") {                   // undo the editor's edit: the radar's own text shows again
+    await db.batch([db.prepare("DELETE FROM story_edits WHERE story = ?").bind(story), db.prepare("DELETE FROM story_titles WHERE story = ?").bind(story),
+      db.prepare("INSERT INTO story_flags (story, state, updated) VALUES (?, 'ok', ?) ON CONFLICT(story) DO UPDATE SET state = 'ok', updated = excluded.updated").bind(story, now())]);
+    return json({ ok: true });
+  }
+  if (action === "edit") {                     // the editor's own title/summary replaces the AI one (6 Dec: any story, any time)
     const km = String(body.text_km || "").trim().slice(0, 2000), en = String(body.text_en || "").trim().slice(0, 2000);
-    if (!km || !en) throw fail("write the corrected summary in Khmer and in English");
+    const tkm = String(body.title_km || "").replace(/\s+/g, " ").trim().slice(0, 300), ten = String(body.title_en || "").replace(/\s+/g, " ").trim().slice(0, 300);
+    if (!km && !en && !tkm && !ten) throw fail("write the corrected title or summary");
     await db.prepare("INSERT INTO story_edits (story, text_km, text_en, updated) VALUES (?, ?, ?, ?) ON CONFLICT(story) DO UPDATE SET text_km = excluded.text_km, text_en = excluded.text_en, updated = excluded.updated")
       .bind(story, km, en, now()).run();
+    await db.prepare("INSERT INTO story_titles (story, title_km, title_en, updated) VALUES (?, ?, ?, ?) ON CONFLICT(story) DO UPDATE SET title_km = excluded.title_km, title_en = excluded.title_en, updated = excluded.updated")
+      .bind(story, tkm, ten, now()).run();
     await db.prepare("INSERT INTO story_flags (story, state, updated) VALUES (?, 'edited', ?) ON CONFLICT(story) DO UPDATE SET state = 'edited', updated = excluded.updated").bind(story, now()).run();
     await db.prepare("DELETE FROM story_reports WHERE story = ?").bind(story).run();
     return json({ ok: true });

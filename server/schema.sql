@@ -123,3 +123,11 @@ CREATE TABLE IF NOT EXISTS uploads (
 );
 CREATE INDEX IF NOT EXISTS uploads_user ON uploads (user_id, created);
 CREATE INDEX IF NOT EXISTS uploads_post ON uploads (post_id);
+
+-- The editor's own titles for radar stories (6 Dec, "⋯ → Edit" on any story); summaries stay in story_edits.
+CREATE TABLE IF NOT EXISTS story_titles (
+  story      TEXT PRIMARY KEY,
+  title_km   TEXT NOT NULL DEFAULT '',
+  title_en   TEXT NOT NULL DEFAULT '',
+  updated    INTEGER NOT NULL
+);

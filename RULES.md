@@ -118,3 +118,7 @@ When Mak gives a new rule, add it here (with the date) in the same session.
   business needs it.
 - YouTube playlists (6 Dec): a shared playlist shows YouTube's own player by itself when it comes near the screen
   (picture + title, no empty box); it plays only when the reader taps ▶. Single videos keep their picture + ▶.
+- Editor edits radar stories by hand (6 Dec): "⋯" on every radar story. Editor sees ✏️ កែសម្រួល (title + summary,
+  Khmer and English, prefilled), 🙈 លាក់រឿងនេះ (gone for readers, editor still sees it), ↩️ show again / back to the
+  original. The edit is stored on the server (story_edits + story_titles) and the radar never overwrites it; the
+  story shows "✏️ កែតម្រូវដោយនិពន្ធនាយក" instead of the AI label. Readers' "⋯": copy link, report a mistake.

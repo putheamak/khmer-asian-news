@@ -221,3 +221,22 @@ test("Import files: photo uploaded, posted (new member waits for review, trusted
   assert.equal((await fetch(`${BASE}/m/u1/0123456789abcdef0123.png`)).status, 404);   // not uploaded
   assert.equal((await fetch(`${BASE}/m/u1%2F..%2Fsecret`)).status, 404);
 });
+
+test("editor edits any radar story (title + summary), hides/shows it, undoes the edit; readers cannot", async () => {
+  const key = "kanedit" + run;
+  const reader = await signIn(820000 + run, "Reader");
+  assert.equal((await api(`/api/stories/${key}/check`, { method: "POST", token: reader, body: { action: "edit", text_km: "x" } })).status, 403);
+  const ed = await signIn(1001, "Mak");
+  const r = await api(`/api/stories/${key}/check`, { method: "POST", token: ed, body: { action: "edit", title_km: "ចំណងជើងថ្មី", text_km: "សេចក្តីសង្ខេបត្រឹមត្រូវ", title_en: "", text_en: "" } });
+  assert.equal(r.status, 200);
+  let f = (await api("/api/story-flags")).data;
+  assert.equal(f.edits[key].tkm, "ចំណងជើងថ្មី"); assert.equal(f.edits[key].km, "សេចក្តីសង្ខេបត្រឹមត្រូវ"); assert.equal(f.edits[key].en, "");
+  assert.equal(f.flags.find((x) => x.key === key).state, "edited");
+  await api(`/api/stories/${key}/check`, { method: "POST", token: ed, body: { action: "remove" } });
+  assert.equal((await api("/api/story-flags")).data.flags.find((x) => x.key === key).state, "removed");
+  await api(`/api/stories/${key}/check`, { method: "POST", token: ed, body: { action: "show" } });   // edit kept
+  assert.equal((await api("/api/story-flags")).data.flags.find((x) => x.key === key).state, "edited");
+  await api(`/api/stories/${key}/check`, { method: "POST", token: ed, body: { action: "revert" } });
+  f = (await api("/api/story-flags")).data;
+  assert.equal(f.edits[key], undefined); assert.equal(f.flags.find((x) => x.key === key).state, "ok");
+});
