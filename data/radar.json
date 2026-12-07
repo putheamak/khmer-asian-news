@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T21:01:58+00:00",
+  "updated": "2026-12-07T23:48:45+00:00",
   "lists": {
     "km": [
       {
@@ -16,7 +16,7 @@
           "cambodia"
         ],
         "sensitive": true,
-        "heat": 8.15,
+        "heat": 7.92,
         "latest": "2026-12-07T10:53:19+00:00",
         "refs": [
           {
@@ -75,6 +75,54 @@
           }
         ],
         "official": true
+      },
+      {
+        "key": "61cd20bc91",
+        "title": "រដ្ឋមន្រ្តី ឌិត ទីណា អបអរសាទរការសម្រេចបាននូវការនាំចេញអង្ករលើសពី ១លានតោន ជាលើកដំបូងរបស់កម្ពុជាទៅកាន់ពិភពលោក",
+        "lang": "km",
+        "outlets": 2,
+        "growth": 0,
+        "tips": 0,
+        "topics": [
+          "economy"
+        ],
+        "countries": [
+          "cambodia"
+        ],
+        "sensitive": false,
+        "heat": 6.31,
+        "latest": "2026-12-07T15:34:55+00:00",
+        "refs": [
+          {
+            "source": "Fresh News",
+            "link": "https://t.me/freshnewsasia/311666",
+            "title": "រដ្ឋមន្រ្តី ឌិត ទីណា អបអរសាទរការសម្រេចបាននូវការនាំចេញអង្ករលើសពី ១លានតោន ជាលើកដំបូងរបស់កម្ពុជាទៅកាន់ពិភពលោក",
+            "origin": "telegram",
+            "summary": "Join Channel & Reel CoolApp"
+          },
+          {
+            "source": "Vayo FM",
+            "link": "https://t.me/vayofm/67107",
+            "title": "ពិធីអបអរសាទរ និងថ្លែងអំណរគុណ នៃការខិតខំប្រឹងប្រែងចូលរួមសម្រេចបានការនាំចេញអង្ករលើសពី១លានតោន លើកដំបូងទៅកាន់ពិភពលោក។",
+            "origin": "telegram",
+            "summary": "ពិធីខាងលើនេះ ប្រព្រឹត្តទៅនៅរសៀលថ្ងៃទី៧ ខែធ្នូ ឆ្នាំ២០២៦ ក្រោមអធិបតីភាពលោកឧបនាយករដ្ឋមន្រី សុខ ចិន្តាសោភា និងមានការចូលរួមពីលោកស្រី ចម និម្មល រដ្ឋមន្រ្តីក្រសួងពាណិជ្ជកម្ម លោក ឌិត ទីណា រដ្ឋមន្រ្តីក្រសួងកសិកម្ម រុក្ខាប្រមាញ់ និង នេសាទ លោក ហែម វណ្ណឌី រដ្ឋមន្រ្តីក្រសួងឧស្សាហកម្ម វិទ្យាសាស្រ្ត បច្ចេកវិទ្យា "
+          }
+        ],
+        "media": [
+          {
+            "type": "photo",
+            "link": "https://t.me/freshnewsasia/311666",
+            "source": "Fresh News",
+            "published": "2026-12-07T15:34:55+00:00"
+          },
+          {
+            "type": "photo",
+            "link": "https://t.me/vayofm/67107",
+            "source": "Vayo FM",
+            "published": "2026-12-07T09:27:49+00:00"
+          }
+        ],
+        "official": false
       }
     ],
     "en": [
@@ -93,7 +141,7 @@
           "singapore"
         ],
         "sensitive": false,
-        "heat": 15.65,
+        "heat": 15.42,
         "latest": "2026-12-07T16:52:51+00:00",
         "refs": [
           {
@@ -150,11 +198,112 @@
         "official": false
       },
       {
-        "key": "049f647229",
-        "title": "India Extends Free 30-Day Tourist E-Visas to Six ASEAN Nations",
+        "key": "1aafe8e2a7",
+        "title": "Vietnam a Mekong regional trade hub: Thai Trade Office",
         "lang": "en",
         "outlets": 4,
         "growth": 1,
+        "tips": 0,
+        "topics": [
+          "economy",
+          "people"
+        ],
+        "countries": [
+          "thailand",
+          "vietnam",
+          "asean"
+        ],
+        "sensitive": false,
+        "heat": 13.76,
+        "latest": "2026-12-07T14:53:00+00:00",
+        "refs": [
+          {
+            "source": "Tuoi Tre News | The News Gateway to Vietnam",
+            "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPZkVpZk95OHhaRXd5VDVHQlV0ajFJWlE4YnRrOWtSZnY3ZF9rMTk0bkxWMFRzSUtvc3VZNll2T09UTTFCTWNKNXJwbk5kS0NMekd4ZWpsak50UXZBSW4xZmFubkg5MlE2N2Q1M3hZNGU2d0xEdUJ4NG4wNXplMFBoU3JyUVB3Y0xtREltVC1xLUh3M1d1WTF4TmtJZGhld2gyX2c?oc=5",
+            "title": "Vietnam a Mekong regional trade hub: Thai Trade Office",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "The Star",
+            "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPeGpUTHB2Z3cteVlJUG04azJkYXlyMlRwb0xoeXdva0tQb3JsRHhfSzR2aHhyNFZVa3UtdW5oYm5leE1YeDdJRlNNRWpjcFNWWmgtY1hydjBtcm9qQTFldE1ydVhZWFplMHpveWt4SU9XUE9KOGFsMlJVVi0yMHFwTjA2QXUtVHZ3Skc1LWRiZ0haSGRDVjNFdzJOeHdEbnpoODFCRFZ6bl9zWU1SQlliM0wyNW1Ucnk3MnktYw?oc=5",
+            "title": "Thai trade office sees Vietnam as a base for Mekong trade",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "jiji press",
+            "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE14NVBUX0RQcW4tdElDemVoRS1GMmVwcnR0MUpOZE9KY29tTm1wOGtGa0Y5UTNuNnRHRWp0b2RVUHhYOWVxcVl1NlJjanhLMjFXSzlzQVRvdzlOZktNSzlyMmhsUVpNU0xnWEczV0Vn?oc=5",
+            "title": "Thai trade office sees Vietnam as a base for Mekong trade",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "Nation Thailand",
+            "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5Ea21SdjVtZ19TcVgzUzQySm1HdjRSY3Vablc1WnlDMXhUaXpseGpkcE1kNVQyVHFmQU5UdTFjUHNSaXNyOXZYaFBqLUNqTjJWVzloc3hXYkxjaU1UaWkzRWwwU0E?oc=5",
+            "title": "Thai trade office sees Vietnam as a base for Mekong trade",
+            "origin": "news",
+            "summary": ""
+          }
+        ],
+        "media": [],
+        "official": false
+      },
+      {
+        "key": "e1b19729b8",
+        "title": "NYT Finds Chinese Links at 29 Southeast Asian Data Centers",
+        "lang": "en",
+        "outlets": 4,
+        "growth": 0,
+        "tips": 0,
+        "topics": [
+          "invest"
+        ],
+        "countries": [
+          "asean"
+        ],
+        "sensitive": false,
+        "heat": 12.79,
+        "latest": "2026-12-07T21:16:00+00:00",
+        "refs": [
+          {
+            "source": "Peradaban.id",
+            "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBvMjZsU3ZBVVJkNVlOcGxRVDdZTndVa0dMUldwZ2lSUXFBTElYb2RIMFFOaF9wNGp1QTc3Wnp2ZnI0ejkweDA0empydWNJd3ZQNV9WRTZuTGNNeE9Sb1pjT0RGUQ?oc=5",
+            "title": "NYT Finds Chinese Links at 29 Southeast Asian Data Centers",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "MLQ.ai",
+            "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPbWZMRlViYnk3MTlGeUxLWVFEZGpOaUJKcEp2cGRTbmJZZFRkbVJobFdLVDh6UVVJV2g5eWtEZ3hoU3M1RjZPOGdKUWx5SjZwUDZFR1BPZEc1aFZFMHJCLXFPZFdNR2ZDeV9MekRyQlIweE91ZWJVekt4akc4MHBaOHdlT3NUZGF4c2xvcExNblNhUExoLXdhSUdOYnk?oc=5",
+            "title": "NYT analysis finds 29 of 85 big Southeast Asia data centers have China ties",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "AI Weekly",
+            "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPcUFRRGUyZkJqVTVENmdjMkpic2hQdXhBS3plVEZaRzVFVlJPZy02Ni0ya2NrempFVWhQX20tbG1vOHMtOXM2U0JYNXZodWNoNnJoTEdnalVLZFFZU09senZJeUFzcE9xZXZndzBZM29Ickc1T29DVEdsbDd0MUxmTWhLSVZVWE4tT056YjZR?oc=5",
+            "title": "NYT Finds 29 of 85 SE Asia AI Data Centers Have China Ties",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "explainx.ai",
+            "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQa25Ca19lS3l3OVo4N2gxaV9PazJBeGxRYm95RE1vdFkxUEp0V2VndEhoU0JPeVpNUVpUdEFTZ3ZkOEhVNVFENHM1Mi0tek1QM3c3UXg5MTJMTUVBY2N6XzdxVjdaeTVUR1psUmc0ZzhmNDB2ajdlSG9VaThZTm9tUmxYY1U5N0tacGlzdmpGdGllWDBxdzY4OXFVUkhjbjhRSXpTMDltRU92RFRUVFNPa29rSmpTZw?oc=5",
+            "title": "NYT: 29 of 85 Big Southeast Asia Data Centers Tie to Chinese Firms",
+            "origin": "news",
+            "summary": ""
+          }
+        ],
+        "media": [],
+        "official": false
+      },
+      {
+        "key": "00a2afdca9",
+        "title": "India extends free 30-day tourist e-visas to all 11 ASEAN countries",
+        "lang": "en",
+        "outlets": 4,
+        "growth": 0,
         "tips": 0,
         "topics": [
           "travel"
@@ -163,20 +312,20 @@
           "asean"
         ],
         "sensitive": false,
-        "heat": 13.76,
-        "latest": "2026-12-07T12:10:22+00:00",
+        "heat": 11.96,
+        "latest": "2026-12-07T11:22:24+00:00",
         "refs": [
-          {
-            "source": "https://safariindia.com/",
-            "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5tb1JZc2d1Z3l5SzZKMnhQYkp2am4xT212bEg1UXY2aWxHM2t4dDFObmgyTmVTRU56bFl2RXRpWFlLS1JVTUwyWERtbHFhVVU2RE9LcVQ1SVQ4RDRsUE9YZnNwTFg1VWJDQTM4Z2pKQjd3OGxYWFBzRGlzeWc?oc=5",
-            "title": "India Extends Free 30-Day Tourist E-Visas to Six ASEAN Nations",
-            "origin": "news",
-            "summary": ""
-          },
           {
             "source": "The Economic Times",
             "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQcy1ZR0ItLW1raWtTUUUxUnNERmEwRDhzb2kzdXViUERiR3dDcVpDUUhCbjZTaHpmSFpmLWJWOFg1QVRiTkZ3dGZrc1l0QUVIdzVuZ2t3eTVUVk9TUDBJVER5S1gyWTNyMjFMQ3NhQ2RReThwNV9hcXlaenR2c2tqQmY5bkgwMWlLU0RCb2x6SER5SG05T3A0aks5MEgwaUFGaXpwTFhfMHJtbEQ2WW9TNm0yMkNzTHhOU2xoLUpwNGoxVEF1N2hkUHRSNNIB0AFBVV95cUxOcnlmZDRuR3B6cnd2QW93ZGNsWEhlR2R0dEZxZ1MwT3BJTmlVS291TlVsNHpEMm5Gc1hWRHptVlExZnpPZ0lsWUY2ZktzSUxaSHRrLTdJMFNMZEQ2RU4zdldwX2RIQ3FQbzhiaFBYX0NQdGlJTWpqZFVOR2tNUlFmZ0ZjTkdZVndUSU9nYkVzNXVzU1BkeVRNMDZSczVqVzBfN1RvSERKR19RLU91dlZ3UDB1QlN6N043emZiZGhWaTZldzVIdllJNVFSNlgxaUhn?oc=5",
             "title": "India extends free 30-day tourist e-visas to all 11 ASEAN countries",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "https://safariindia.com/",
+            "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5tb1JZc2d1Z3l5SzZKMnhQYkp2am4xT212bEg1UXY2aWxHM2t4dDFObmgyTmVTRU56bFl2RXRpWFlLS1JVTUwyWERtbHFhVVU2RE9LcVQ1SVQ4RDRsUE9YZnNwTFg1VWJDQTM4Z2pKQjd3OGxYWFBzRGlzeWc?oc=5",
+            "title": "India Extends Free 30-Day Tourist E-Visas to Six ASEAN Nations",
             "origin": "news",
             "summary": ""
           },
@@ -202,15 +351,15 @@
         "key": "85fde1f476",
         "title": "Sri Lankan Police Arrest 120 Foreign Nationals in Colombo Scam Center Raid",
         "lang": "en",
-        "outlets": 6,
-        "growth": 0,
+        "outlets": 5,
+        "growth": -1,
         "tips": 0,
         "topics": [
           "useful"
         ],
         "countries": [],
         "sensitive": false,
-        "heat": 13.43,
+        "heat": 11.2,
         "latest": "2026-12-07T14:15:04+00:00",
         "refs": [
           {
@@ -242,18 +391,60 @@
             "summary": ""
           },
           {
-            "source": "Arab News",
-            "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPUlBxdXY3bFFxWTFhN1hIUldsTkJDVjQxcjB6R0JTdXNFUW9penZYdFFyNWlSUnlaVTlTMHREWXBlLWk0aVpWa3pmTzQyQWVHT0Q2bExjVlBFZ2pyNWdXVXBoNVJKMDJDSEdnVEl5R1psckRqa3ViVDRpRTNQODlqVERBRGwteUFzNXM0QVNRYmM3aHpXNlRCSw?oc=5",
-            "title": "Sri Lanka arrests 120 in Chinese-backed scam crackdown",
-            "origin": "news",
-            "summary": ""
-          },
-          {
             "source": "Khmer Times",
             "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBaUTNfUHAwSkhHSFVCQzRFS1FaZXR6alZsTjZPblZ6U2lkMGpzNzdFcXBRcVRMREJ2OXNEdjRhX2ctb3N3c1NQbm95OVVsVGpCbkNKdlJQTnZPcUpJQ3JTV0hzcUtSYzBwRjBnNTJXY1k4aTVWTUNUNF9JdUl4Q1U?oc=5",
             "title": "17 arrested in Pailin scam raids",
             "origin": "news",
             "summary": ""
+          }
+        ],
+        "media": [],
+        "official": false
+      },
+      {
+        "key": "1a9f6500b0",
+        "title": "Malaysia restarts search for missing MH370 airliner",
+        "lang": "en",
+        "outlets": 4,
+        "growth": 1,
+        "tips": 0,
+        "topics": [
+          "travel"
+        ],
+        "countries": [
+          "malaysia"
+        ],
+        "sensitive": false,
+        "heat": 11.01,
+        "latest": "2026-12-07T17:53:15+00:00",
+        "refs": [
+          {
+            "source": "Inquirer – Global Nation",
+            "link": "https://globalnation.inquirer.net/351623/malaysia-restarts-search-for-missing-mh370-airliner",
+            "title": "Malaysia restarts search for missing MH370 airliner",
+            "origin": "news",
+            "summary": "KUALA LUMPUR, Malaysia — Malaysia is resuming the search for Malaysia Airlines Flight MH370, the country’s transport ministry said Monday. The renewed search began Sunday and will be carried out on an intermittent basis for 60 days in the southern Indian Ocean by a deep-sea search vessel Armada 86-0"
+          },
+          {
+            "source": "The Jakarta Post",
+            "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOUVRsRXlPVzExZnlWeWgtYTNBMkp2RjFfam13WUdMYWlBV0MzalgxY0owR0xNanF5VzhwSDN4elRZeHFXOE05MHpHM2RZVUN6SU5GaEZxeVNzMGNnMVpuN1FUcUUwcFBPYUQ2OHRmeEJndVFJSE0tLU9lOWZScmhDZGJjaW5tSFN3NVpJQWRlajZjTER2WHFlaDZyVnRIdGpuYkUtaDd5cEZrc3NuazVhejJpR05nWlF3OFk4OEhLcXFadFd0M3FBNDBfRkFNWlVtc3JWS3FjTVFSenM4MEdlUkZJeFU?oc=5",
+            "title": "Malaysia says search for missing flight MH370 has resumed",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "Straits Times – Asia",
+            "link": "https://www.straitstimes.com/asia/se-asia/malaysia-confirms-search-for-missing-flight-mh370-under-way",
+            "title": "Malaysia says search for missing flight MH370 has resumed",
+            "origin": "news",
+            "summary": "Deep-sea search vessel Armada 86-05 will scour an area of the Southern Indian Ocean."
+          },
+          {
+            "source": "CNA Asia",
+            "link": "https://www.channelnewsasia.com/asia/search-missing-malaysia-airlines-mh370-plane-resumes-6607581",
+            "title": "Malaysia confirms search for missing flight MH370 underway",
+            "origin": "news",
+            "summary": "The renewed search for missing MH370 comes more than 12 years after the Malaysia Airlines plane disappeared with 239 people on board, leaving families still waiting for answers."
           }
         ],
         "media": [],
@@ -274,7 +465,7 @@
           "singapore"
         ],
         "sensitive": false,
-        "heat": 10.91,
+        "heat": 10.68,
         "latest": "2026-12-07T07:55:33+00:00",
         "refs": [
           {
@@ -317,135 +508,6 @@
         "official": false
       },
       {
-        "key": "45f3cadfcc",
-        "title": "Chinese Firms Expand Data Center Investment Across Southeast Asia",
-        "lang": "en",
-        "outlets": 3,
-        "growth": 0,
-        "tips": 0,
-        "topics": [
-          "invest"
-        ],
-        "countries": [
-          "asean"
-        ],
-        "sensitive": false,
-        "heat": 10.84,
-        "latest": "2026-12-07T19:09:00+00:00",
-        "refs": [
-          {
-            "source": "SuaraGarut.ID",
-            "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE4ycEVOdndvcDBNdHlSSWNuNk9fc3VRTDJsQ1RZZF9MVXhDSVZGdTBDdE9XZEtVWnA2OFBoazBMU1NQellDSkswVk9WS09RWVMzR25aYUlXS2lOUzFPX25wYXFhVWlySDh4bzdTLXpLZmFRakphWkE?oc=5",
-            "title": "Chinese Firms Expand Data Center Investment Across Southeast Asia",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "bsinews.id",
-            "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBWdUxUWWNYNl9GTW82RFhnb1RrQWVqY0FXUmR2UkZLUW83VjZQemJ1bHItbWFYZHR6LU9wdHJMVXJnNV9vNUxaeU4tcXVpVl84U1RvTF8xamo4YklXUkxqM1JiVkZuQQ?oc=5",
-            "title": "Chinese Firms Expand Southeast Asian Data Centre Investments",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "explainx.ai",
-            "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQa25Ca19lS3l3OVo4N2gxaV9PazJBeGxRYm95RE1vdFkxUEp0V2VndEhoU0JPeVpNUVpUdEFTZ3ZkOEhVNVFENHM1Mi0tek1QM3c3UXg5MTJMTUVBY2N6XzdxVjdaeTVUR1psUmc0ZzhmNDB2ajdlSG9VaThZTm9tUmxYY1U5N0tacGlzdmpGdGllWDBxdzY4OXFVUkhjbjhRSXpTMDltRU92RFRUVFNPa29rSmpTZw?oc=5",
-            "title": "NYT: 29 of 85 Big Southeast Asia Data Centers Tie to Chinese Firms",
-            "origin": "news",
-            "summary": ""
-          }
-        ],
-        "media": [],
-        "official": false
-      },
-      {
-        "key": "1aafe8e2a7",
-        "title": "Vietnam a Mekong regional trade hub: Thai Trade Office",
-        "lang": "en",
-        "outlets": 3,
-        "growth": 0,
-        "tips": 0,
-        "topics": [
-          "economy",
-          "people"
-        ],
-        "countries": [
-          "thailand",
-          "vietnam",
-          "asean"
-        ],
-        "sensitive": false,
-        "heat": 10.49,
-        "latest": "2026-12-07T14:53:00+00:00",
-        "refs": [
-          {
-            "source": "Tuoi Tre News | The News Gateway to Vietnam",
-            "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPZkVpZk95OHhaRXd5VDVHQlV0ajFJWlE4YnRrOWtSZnY3ZF9rMTk0bkxWMFRzSUtvc3VZNll2T09UTTFCTWNKNXJwbk5kS0NMekd4ZWpsak50UXZBSW4xZmFubkg5MlE2N2Q1M3hZNGU2d0xEdUJ4NG4wNXplMFBoU3JyUVB3Y0xtREltVC1xLUh3M1d1WTF4TmtJZGhld2gyX2c?oc=5",
-            "title": "Vietnam a Mekong regional trade hub: Thai Trade Office",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "The Star",
-            "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPeGpUTHB2Z3cteVlJUG04azJkYXlyMlRwb0xoeXdva0tQb3JsRHhfSzR2aHhyNFZVa3UtdW5oYm5leE1YeDdJRlNNRWpjcFNWWmgtY1hydjBtcm9qQTFldE1ydVhZWFplMHpveWt4SU9XUE9KOGFsMlJVVi0yMHFwTjA2QXUtVHZ3Skc1LWRiZ0haSGRDVjNFdzJOeHdEbnpoODFCRFZ6bl9zWU1SQlliM0wyNW1Ucnk3MnktYw?oc=5",
-            "title": "Thai trade office sees Vietnam as a base for Mekong trade",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "Nation Thailand",
-            "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5Ea21SdjVtZ19TcVgzUzQySm1HdjRSY3Vablc1WnlDMXhUaXpseGpkcE1kNVQyVHFmQU5UdTFjUHNSaXNyOXZYaFBqLUNqTjJWVzloc3hXYkxjaU1UaWkzRWwwU0E?oc=5",
-            "title": "Thai trade office sees Vietnam as a base for Mekong trade",
-            "origin": "news",
-            "summary": ""
-          }
-        ],
-        "media": [],
-        "official": false
-      },
-      {
-        "key": "1a9f6500b0",
-        "title": "Malaysia restarts search for missing MH370 airliner",
-        "lang": "en",
-        "outlets": 3,
-        "growth": 0,
-        "tips": 0,
-        "topics": [
-          "travel"
-        ],
-        "countries": [
-          "malaysia"
-        ],
-        "sensitive": false,
-        "heat": 7.74,
-        "latest": "2026-12-07T17:53:15+00:00",
-        "refs": [
-          {
-            "source": "Inquirer – Global Nation",
-            "link": "https://globalnation.inquirer.net/351623/malaysia-restarts-search-for-missing-mh370-airliner",
-            "title": "Malaysia restarts search for missing MH370 airliner",
-            "origin": "news",
-            "summary": "KUALA LUMPUR, Malaysia — Malaysia is resuming the search for Malaysia Airlines Flight MH370, the country’s transport ministry said Monday. The renewed search began Sunday and will be carried out on an intermittent basis for 60 days in the southern Indian Ocean by a deep-sea search vessel Armada 86-0"
-          },
-          {
-            "source": "Straits Times – Asia",
-            "link": "https://www.straitstimes.com/asia/se-asia/malaysia-confirms-search-for-missing-flight-mh370-under-way",
-            "title": "Malaysia says search for missing flight MH370 has resumed",
-            "origin": "news",
-            "summary": "Deep-sea search vessel Armada 86-05 will scour an area of the Southern Indian Ocean."
-          },
-          {
-            "source": "CNA Asia",
-            "link": "https://www.channelnewsasia.com/asia/search-missing-malaysia-airlines-mh370-plane-resumes-6607581",
-            "title": "Malaysia confirms search for missing flight MH370 underway",
-            "origin": "news",
-            "summary": "The renewed search for missing MH370 comes more than 12 years after the Malaysia Airlines plane disappeared with 239 people on board, leaving families still waiting for answers."
-          }
-        ],
-        "media": [],
-        "official": false
-      },
-      {
         "key": "fac6361fd6",
         "title": "Swiss food maker Nestle probing possible cyberattack after hackers demand US$80 million",
         "lang": "en",
@@ -458,7 +520,7 @@
         ],
         "countries": [],
         "sensitive": false,
-        "heat": 5.95,
+        "heat": 5.72,
         "latest": "2026-12-07T20:26:28+00:00",
         "refs": [
           {
@@ -480,33 +542,41 @@
         "official": false
       },
       {
-        "key": "c132768deb",
-        "title": "South Korean ambassador cites success of scam crackdown; invites president to visit Cambodia",
+        "key": "21291d8628",
+        "title": "Record-setting 102kg fish released into Tonle Sap",
         "lang": "en",
         "outlets": 2,
         "growth": 0,
         "tips": 0,
         "topics": [
-          "useful"
+          "useful",
+          "travel"
         ],
         "countries": [
           "cambodia"
         ],
         "sensitive": false,
-        "heat": 5.52,
-        "latest": "2026-12-07T03:19:51+00:00",
+        "heat": 5.03,
+        "latest": "2026-12-07T00:08:32+00:00",
         "refs": [
           {
-            "source": "Asia News Network",
-            "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPMWp1cENFNTMyZGp1WE05aS0wS3ZwQnhPNDlvbHNzVjc5RVU3bmJXc0hLRlBFanpqQTV0NDVVLVhKS0J2dWcyR0lJakhoaW02RlUwNWpycE5tNVFOWGxDeC11Y3lJcThWRzNqTDlFX1UyV2NheVhFZUZvQUZaMUljcUYxT3ctY3pUV0dNa0MwSThBZWNad1ZJUExVaVYtR21CdkxqVzhjWnNWaEg0T3d3NUoyeWF0dFdk?oc=5",
-            "title": "South Korean ambassador cites success of scam crackdown; invites president to visit Cambodia",
+            "source": "The Star",
+            "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOdWgtTllUUzZrdEZpQkFxVXBwUGtaVXEwaXV0eEthRmdLeDB0N0Y5NUg2QjlXMjF0YlEyRHhHWlR6c3NRT3lvYldVTmNNdDJuQ0piMGdBZ1ZGa0JMZ09xaVh2VGc4WmZ2SF9uS0s2Q211X1BrTko2dnF1cjlXZG9vZHo3SVN1RmpEbzE2SWpqM01KSnNTTk5GTTFocVN5UTVjOTZMRXF5UHRwVERPSjhyTEJB?oc=5",
+            "title": "Record-setting 102kg fish released into Tonle Sap",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "The Straits Times",
+            "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQTVZ0YVdpQ1Ixbmk2SlRyejhDTkFENEV5STVXUGtnWDRBWnVTSlRiRlhmOG8zcUYxV2hRT3E4LUpBNU1FV1dRcXBjMDRvSjZyU3ZnLVIwVFpwQU1uaE5pOTVINFhwVkJUMUV5cTk4S2Y4cTFKR04tRUVWdjV4MTNnRy1jRkJQdllJZTAxbU1maWk2S19tUGd6RVdCN045WUNzdTBJXzd1LUt0T3RENjdhUG9XSlRUc3NGSUVycWlOV0Z3MFktMjNj?oc=5",
+            "title": "Cambodia welcomes 2027 with release of record-breaking 102kg giant barb into Tonle Sap",
             "origin": "news",
             "summary": ""
           },
           {
             "source": "The Star",
-            "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQRDU5U3hUWl9VMFhYM1RpNWcyQmVtdW5vV01uTDdjdkp0MVpKOFpYdUNCV0xDcDA0blhZWHRUTUFPOUtTVzkyaW5mcXRmNU0xN0FBMGNKa0hqaXJ5TUVkRmFmN1Z4M0M2ekphTHlqZ25fQXNrbDhBRGZtSHJhMXBPMzliaWJyczBkVm5OMkRMNG5Qb0UwWk5IbWREUi1qb002QUMwQTAzV0NuYVVvdjczS09fT1o0cktYSXY2SVo3TTFmQjVUcFlOTW91TU5meENLSFNrSjRMcWtON2RHbzM2TWhWaDVDLU1pbXc?oc=5",
-            "title": "South Korean ambassador cites success of scam crackdown; invites president to visit Cambodia",
+            "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOM3V1aW9pUDVKY2NVOV85cVNzRUxYS2dQcWoydUFZQXgwQnN3TEw3OVoxLTVqTWhkOGhsLVdRaUphRHlaV2hzVjU1S3ljYUtSN19kVDVYSVJGQWM4THRhM0ZQNk93MXR5YVlFQmNjVU5QX3pGS0RKVlpvOHh3TF9RZ0JFWlVNcHNBUGl5X2tSemJ4WjgwTWwtd2p6MlR5dEhrYmxNU09keDJVUXNMNFdBVWFBdThJQ19yVzdDYm1iYzJTdkE0WWJDQlVBcW5mdDdxN0pCWmhPYjhmVTVqWGpnWW1oMlVlcXhwbXc?oc=5",
+            "title": "Record-breaking 102kg giant barb released into Cambodia's Tonle Sap River to welcome 2027",
             "origin": "news",
             "summary": ""
           }
@@ -518,6 +588,35 @@
   },
   "tips": [],
   "singles": [
+    {
+      "key": "297ff82997",
+      "title": "Asean is opening its digital borders. Now it must strengthen the roads.",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "asean"
+      ],
+      "sensitive": false,
+      "heat": 6.93,
+      "latest": "2026-12-07T23:00:00+00:00",
+      "refs": [
+        {
+          "source": "The Business Times",
+          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxORjk5UDN0ZnFoTnM2UkpuTW9za05IYkZKemtoTF84N3V1YlFuaWFYbS02c3pHc2Y3MU1YN1BnNkFHakxOc0tVb0VfM1dwbllzTWF0T3lKd3g1T1RpdkVDekdvZm96M29qVWIza3VvMEpOQkxhV0dwb1BzczlUNDJ1Q0xrZFBLNTVFMUFqUFBlRlBmZXhDSXJYQUNGenNicEZGRmo2T1BTZDRBUVVkOHBQQ1ln?oc=5",
+          "title": "Asean is opening its digital borders. Now it must strengthen the roads.",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
     {
       "key": "bffe35dfcd",
       "title": "Southeast Asia's largest airport one of strongest air connectivity improvers in Asia",
@@ -532,7 +631,7 @@
         "asean"
       ],
       "sensitive": false,
-      "heat": 6.42,
+      "heat": 6.18,
       "latest": "2026-12-07T14:01:46+00:00",
       "refs": [
         {
@@ -561,7 +660,7 @@
         "asean"
       ],
       "sensitive": false,
-      "heat": 6.3,
+      "heat": 6.07,
       "latest": "2026-12-07T12:38:22+00:00",
       "refs": [
         {
@@ -590,7 +689,7 @@
         "asean"
       ],
       "sensitive": false,
-      "heat": 5.37,
+      "heat": 5.13,
       "latest": "2026-12-07T01:25:05+00:00",
       "refs": [
         {
@@ -606,28 +705,26 @@
       "single": true
     },
     {
-      "key": "577a6ea99f",
-      "title": "Southeast Asia’s Climate Ambitions Face a Financing Test",
+      "key": "b446efa52c",
+      "title": "New fuel price hikes of nearly P3/L set Dec. 8",
       "lang": "en",
       "outlets": 1,
       "growth": 0,
       "tips": 0,
       "topics": [
-        "people"
+        "economy"
       ],
-      "countries": [
-        "asean"
-      ],
+      "countries": [],
       "sensitive": false,
-      "heat": 5.16,
-      "latest": "2026-12-06T23:00:00+00:00",
+      "heat": 4.48,
+      "latest": "2026-12-08T05:35:00+00:00",
       "refs": [
         {
-          "source": "The Edge Singapore",
-          "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOeGV4YVlfdnlPV0FiS3kxOFVyN21WLTR0d0lMT1p5VnpWQnhuR2JpUGFLZmNGZUJrRElnTW9sZWRXNXJoOFlDMkRxb2h2T09rdk9PU3lGTjF0bkhSSnB6UllJaTFDOW42VWlXbHZRbmNaNHpmRnl3UHVOaWJ2Q2lwWk5jaXpaV2t6dGU5RnJ3MGlJVmdIOWZ3NXZfV0E4YjJRNDkyMWhHa2lfM0k?oc=5",
-          "title": "Southeast Asia’s Climate Ambitions Face a Financing Test",
+          "source": "Inquirer – Business",
+          "link": "https://business.inquirer.net/625420/new-fuel-price-hikes-of-nearly-p3-l-set-dec-8",
+          "title": "New fuel price hikes of nearly P3/L set Dec. 8",
           "origin": "news",
-          "summary": ""
+          "summary": "Prices of petroleum products have been hiked beginning Dec. 8, following five straight weeks of rollbacks. In a media briefing on Monday, the Department of Energy (DOE) said gasoline prices would increase by P2.90 per liter, and diesel and kerosene products, by P1.30 and 65 centavos per liter, respe"
         }
       ],
       "media": [],
@@ -648,7 +745,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 4.43,
+      "heat": 4.2,
       "latest": "2026-12-08T02:12:00+00:00",
       "refs": [
         {
@@ -677,7 +774,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 4.43,
+      "heat": 4.2,
       "latest": "2026-12-08T02:10:00+00:00",
       "refs": [
         {
@@ -706,7 +803,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 4.43,
+      "heat": 4.19,
       "latest": "2026-12-08T02:09:00+00:00",
       "refs": [
         {
@@ -735,7 +832,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 4.43,
+      "heat": 4.19,
       "latest": "2026-12-08T02:08:00+00:00",
       "refs": [
         {
@@ -764,7 +861,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 4.42,
+      "heat": 4.19,
       "latest": "2026-12-08T02:07:00+00:00",
       "refs": [
         {
@@ -793,7 +890,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 4.42,
+      "heat": 4.19,
       "latest": "2026-12-08T02:06:00+00:00",
       "refs": [
         {
@@ -822,7 +919,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 4.42,
+      "heat": 4.19,
       "latest": "2026-12-08T02:05:00+00:00",
       "refs": [
         {
@@ -851,7 +948,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 4.42,
+      "heat": 4.19,
       "latest": "2026-12-08T02:04:00+00:00",
       "refs": [
         {
@@ -880,7 +977,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 4.42,
+      "heat": 4.19,
       "latest": "2026-12-08T02:03:00+00:00",
       "refs": [
         {
@@ -909,7 +1006,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 4.42,
+      "heat": 4.19,
       "latest": "2026-12-08T02:02:00+00:00",
       "refs": [
         {
@@ -938,7 +1035,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 4.42,
+      "heat": 4.18,
       "latest": "2026-12-08T02:01:00+00:00",
       "refs": [
         {
@@ -954,28 +1051,506 @@
       "single": true
     },
     {
-      "key": "92e6fd1fce",
-      "title": "Cambodian royal and former finance minister Norodom Sirivudh dies at 75",
+      "key": "073cb845fd",
+      "title": "China to foster new growth drivers in 2027",
       "lang": "en",
       "outlets": 1,
       "growth": 0,
       "tips": 0,
       "topics": [
-        "useful"
+        "economy"
       ],
-      "countries": [
-        "cambodia"
-      ],
+      "countries": [],
       "sensitive": false,
-      "heat": 4.24,
-      "latest": "2026-12-07T11:52:00+00:00",
+      "heat": 3.99,
+      "latest": "2026-12-07T23:39:37+00:00",
       "refs": [
         {
           "source": "The Star",
-          "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQakhfSnM3Q0lyWEN6eGZsZmk3WFZXRWcxaERZTjVxeGFkT3cxNVNRNDZUclIzMXZPY0pDTXhtcTVwWDNsbnYzUXNJWXdjTWpBSTFDMG01bjZvSExiQy1mRUNfOFFJSmVtaGJtLThLU0FmSzktSXB5Nm93TjhRbFBkMEMyNVY0MDBFbEFKaGZKQkFkc05NQllfZGk5ZS12LXNlQ3EwX0dkTmItZm56cV9td3I3bTBwS0JyLXZEajlVVUc5SGFMMWJFYkotdDdrbXc?oc=5",
-          "title": "Cambodian royal and former finance minister Norodom Sirivudh dies at 75",
+          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQOVBkaUE1MjBNdDVkTFczUFlsWnZWYzRKQTZZWjg2MktNemNXSklNMjlBVFJFOWNMMDJDNTFKN1NOeklhTDdpUWdPQWxvWHpZbFhSUFdsVHlhUUxzWmpZMEVidFMwNDA1S3JiMFFlbG9HMjJEd0VCVnptUkhqNzF3aFZaQ2JSOVRiRFQ5c25aczZKQUIyWUo1a0FyWnRYeWNLTHo1bDh3?oc=5",
+          "title": "China to foster new growth drivers in 2027",
           "origin": "news",
           "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "4afc937d65",
+      "title": "Japan's October real wage growth slowest since January",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.98,
+      "latest": "2026-12-07T23:34:41+00:00",
+      "refs": [
+        {
+          "source": "CNA Business",
+          "link": "https://www.channelnewsasia.com/business/japans-october-real-wage-growth-slowest-january-6618776",
+          "title": "Japan's October real wage growth slowest since January",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "31ae365550",
+      "title": "Amazon expected to build UK data center, ITV News reports",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "invest"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.96,
+      "latest": "2026-12-07T23:17:57+00:00",
+      "refs": [
+        {
+          "source": "CNA Business",
+          "link": "https://www.channelnewsasia.com/business/amazon-expected-build-uk-data-center-itv-news-reports-6618756",
+          "title": "Amazon expected to build UK data center, ITV News reports",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "b2238bba16",
+      "title": "Thammasat University Hospital lifts bed capacity",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "thailand"
+      ],
+      "sensitive": false,
+      "heat": 3.95,
+      "latest": "2026-12-07T23:10:00+00:00",
+      "refs": [
+        {
+          "source": "Bangkok Post – Business",
+          "link": "https://www.bangkokpost.com/business/general/3368324/thammasat-university-hospital-lifts-bed-capacity",
+          "title": "Thammasat University Hospital lifts bed capacity",
+          "origin": "news",
+          "summary": "Thammasat University Hospital (TUH) is increasing its bed capacity in Bangkok and nearby provinces to improve healthcare access, expecting to expand from 1,000 beds to between 1,200 and 1,300 beds by 2027."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "bd3e288945",
+      "title": "Vietnam plans aerospace, chip and AI hub around new Long Thanh mega airport",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "vietnam"
+      ],
+      "sensitive": false,
+      "heat": 3.94,
+      "latest": "2026-12-07T23:07:18+00:00",
+      "refs": [
+        {
+          "source": "VnExpress – News",
+          "link": "https://e.vnexpress.net/news/news/vietnam-plans-aerospace-chip-and-ai-hub-around-new-long-thanh-mega-airport-5153452.html",
+          "title": "Vietnam plans aerospace, chip and AI hub around new Long Thanh mega airport",
+          "origin": "news",
+          "summary": "Vietnam's Politburo has approved the creation of the Long Thanh special economic zone in Dong Nai City, with the new Long Thanh International Airport at its core."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "142c6c9da2",
+      "title": "Coke bristles at stricter food health rules",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "people"
+      ],
+      "countries": [
+        "thailand"
+      ],
+      "sensitive": false,
+      "heat": 3.94,
+      "latest": "2026-12-07T23:05:00+00:00",
+      "refs": [
+        {
+          "source": "Bangkok Post – Business",
+          "link": "https://www.bangkokpost.com/business/general/3368394/coke-bristles-at-stricter-food-health-rules",
+          "title": "Coke bristles at stricter food health rules",
+          "origin": "news",
+          "summary": "Coca-Cola Thailand has expressed support for legal controls on the marketing of food and beverages that could affect children's health, while raising concerns that provisions in a draft law could place an excessive burden on businesses."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "734b638081",
+      "title": "Council forecasts 2027 exports of up to $440bn",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "thailand"
+      ],
+      "sensitive": false,
+      "heat": 3.93,
+      "latest": "2026-12-07T22:57:00+00:00",
+      "refs": [
+        {
+          "source": "Bangkok Post – Business",
+          "link": "https://www.bangkokpost.com/business/general/3368319/council-forecasts-2027-exports-of-up-to-440bn",
+          "title": "Council forecasts 2027 exports of up to $440bn",
+          "origin": "news",
+          "summary": "The Thai National Shippers' Council (TNSC) forecasts exports will reach US$410-440 billion in 2027, up 6-8% from 2026, driven by the artificial intelligence (AI) boom."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "601ee2e956",
+      "title": "Airlines offer discounts for NY holidays",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "travel"
+      ],
+      "countries": [
+        "thailand"
+      ],
+      "sensitive": false,
+      "heat": 3.91,
+      "latest": "2026-12-07T22:46:00+00:00",
+      "refs": [
+        {
+          "source": "Bangkok Post – Thailand",
+          "link": "https://www.bangkokpost.com/thailand/general/3368184/airlines-offer-discounts-for-ny-holidays",
+          "title": "Airlines offer discounts for NY holidays",
+          "origin": "news",
+          "summary": "Five airlines are offering New Year fare discounts of up to 60% on 62,573 seats under a campaign led by the Civil Aviation Authority of Thailand (CAAT) to make domestic travel more affordable."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "7ff2c6c66f",
+      "title": "Britain's sweeping social media ban for under-16s to begin in May 2027",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.89,
+      "latest": "2026-12-07T22:32:27+00:00",
+      "refs": [
+        {
+          "source": "CNA Business",
+          "link": "https://www.channelnewsasia.com/business/britains-sweeping-social-media-ban-under-16s-begin-in-may-2027-6618706",
+          "title": "Britain's sweeping social media ban for under-16s to begin in May 2027",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "d97db34e0b",
+      "title": "US State Department payment tool 'SHIFTS' breached in hack, NBC News reports",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.87,
+      "latest": "2026-12-07T22:16:15+00:00",
+      "refs": [
+        {
+          "source": "CNA Business",
+          "link": "https://www.channelnewsasia.com/business/us-state-department-payment-tool-shifts-breached-in-hack-nbc-news-reports-6618691",
+          "title": "US State Department payment tool 'SHIFTS' breached in hack, NBC News reports",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "8bc2fdc63d",
+      "title": "Trading Day: AI, Nvidia jitters set gloomy tone",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.86,
+      "latest": "2026-12-07T22:07:24+00:00",
+      "refs": [
+        {
+          "source": "CNA Business",
+          "link": "https://www.channelnewsasia.com/business/trading-day-ai-nvidia-jitters-set-gloomy-tone-6618686",
+          "title": "Trading Day: AI, Nvidia jitters set gloomy tone",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "9feb2934fa",
+      "title": "Ministry to assess informal debt plan",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.86,
+      "latest": "2026-12-07T22:05:00+00:00",
+      "refs": [
+        {
+          "source": "Bangkok Post – Business",
+          "link": "https://www.bangkokpost.com/business/general/3368334/ministry-to-assess-informal-debt-plan",
+          "title": "Ministry to assess informal debt plan",
+          "origin": "news",
+          "summary": "The Finance Ministry has ordered a comprehensive review of its master plan covering 5-10 years, calling for an assessment of the effectiveness of virtual banks, pico-finance operators and grassroots financial institutions, while promoting the development of a data lake to tackle informal debt, parti"
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "4a756b2e09",
+      "title": "New code rejigs renewables market",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "thailand"
+      ],
+      "sensitive": false,
+      "heat": 3.8,
+      "latest": "2026-12-07T21:22:00+00:00",
+      "refs": [
+        {
+          "source": "Bangkok Post – Business",
+          "link": "https://www.bangkokpost.com/business/general/3368329/new-code-rejigs-renewables-market",
+          "title": "New code rejigs renewables market",
+          "origin": "news",
+          "summary": "Thailand is reshaping its electricity sector as regulators push ahead with plans to dismantle the long-standing state-controlled power structure and create a more competitive market for renewable energy through the Third Party Access (TPA) Code."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "ec1e6337e9",
+      "title": "US tariffs likely to spark relocations across Asia",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "thailand"
+      ],
+      "sensitive": false,
+      "heat": 3.79,
+      "latest": "2026-12-07T21:14:00+00:00",
+      "refs": [
+        {
+          "source": "Bangkok Post",
+          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOSTJ2QTlwWl9rYmVEcTZpbmhOZlMwOU9UX1NnNjU3OVFleEdPODRhdnQzWlVYZ0hJRkFRYW5ZdGpZRVlXRTJLMGJVTlZsaGJObGIyZ25yWm1jRU1uVG5DN2tnZTI2OVpFQmtXak56dEVadTlZa1NNa1ByRDc1cUY0OGsyTWx1VV90YmlSMTFnME1zMjB0anV2OHh4VXBnMkU0YmRrdnNn?oc=5",
+          "title": "US tariffs likely to spark relocations across Asia",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "Bangkok Post – Business",
+          "link": "https://www.bangkokpost.com/business/general/3368339/us-tariffs-likely-to-spark-relocations-across-asia",
+          "title": "US tariffs likely to spark relocations across Asia",
+          "origin": "news",
+          "summary": "The latest proposed US tariff rates on Asian countries, including Thailand, are expected to trigger a new wave of investment relocation across the region, say business leaders."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "ac9f4ee4a5",
+      "title": "Australia rules out Ebola in traveller returning from Congo",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "travel"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.78,
+      "latest": "2026-12-07T21:10:06+00:00",
+      "refs": [
+        {
+          "source": "Straits Times – Asia",
+          "link": "https://www.straitstimes.com/asia/australianz/australia-rules-out-ebola-in-traveller-returning-from-congo",
+          "title": "Australia rules out Ebola in traveller returning from Congo",
+          "origin": "news",
+          "summary": "The patient, who developed symptoms consistent with several infectious diseases, was transferred to the New South Wales Biocontainment Centre in Sydney."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "bc900e2572",
+      "title": "Stocks drop as traders struggle to recover from latest tech-led losses",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.77,
+      "latest": "2026-12-07T21:05:08+00:00",
+      "refs": [
+        {
+          "source": "Borneo Bulletin",
+          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPSnhTNzQ4bUpmNWlQN0h3NEZSWm9ydm9VMFoxSHJkbGtYVVlsWFZkOG9rWGxiWGpJYWhKV0ktWmNNTGgxWTdaZkUyeVBiVmhqem9zajhXU3BDM0pwM014ZXhvMnRFeTh6OW9SdkktM2ljUU1iNnYzVDVUcVZjd1JuOVdFdUtDZnFlTWNnWE51cHVTTzR6cC0tbGVaT2Rtclp0X2lz?oc=5",
+          "title": "Stocks drop as traders struggle to recover from latest tech-led losses",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "2c3afbd44d",
+      "title": "Asset managers’ Q3 net sharply down on fall in investment gains",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "invest"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.77,
+      "latest": "2026-12-07T21:01:24+00:00",
+      "refs": [
+        {
+          "source": "Borneo Bulletin",
+          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPcnlZejFKSDB3d0U5ekk5VnU1OHJNRmhQWFBUYlFGWmVybkE1OEpkb2JtYWdnbnhHNm4wc3RrLVJCODhjRVhCNjdSVi0zVUZRWnotTlc1cXRxTENhWlRBTlhmUFV5RWxpQjNDX1VnRWRKSVVOSllOWElERXQ4RG41NlUzaEhYeTJrTnVON0JCZUVvUDhqeHVUeQ?oc=5",
+          "title": "Asset managers’ Q3 net sharply down on fall in investment gains",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "195b95e2fb",
+      "title": "Life as a ‘crane man’: A 55m-high game of shipping-container jigsaw",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.77,
+      "latest": "2026-12-07T21:00:00+00:00",
+      "refs": [
+        {
+          "source": "Straits Times – Business",
+          "link": "https://www.straitstimes.com/singapore/jobs/life-as-a-crane-man-a-55m-high-game-of-shipping-container-jigsaw",
+          "title": "Life as a ‘crane man’: A 55m-high game of shipping-container jigsaw",
+          "origin": "news",
+          "summary": "He has a daily target of moving 30 containers per hour."
         }
       ],
       "media": [],
@@ -994,7 +1569,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.91,
+      "heat": 3.68,
       "latest": "2026-12-07T20:00:00+00:00",
       "refs": [
         {
@@ -1021,7 +1596,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.83,
+      "heat": 3.6,
       "latest": "2026-12-07T19:01:46+00:00",
       "refs": [
         {
@@ -1048,7 +1623,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.81,
+      "heat": 3.58,
       "latest": "2026-12-07T18:44:30+00:00",
       "refs": [
         {
@@ -1075,7 +1650,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.77,
+      "heat": 3.54,
       "latest": "2026-12-07T18:19:48+00:00",
       "refs": [
         {
@@ -1102,7 +1677,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.77,
+      "heat": 3.54,
       "latest": "2026-12-07T18:16:20+00:00",
       "refs": [
         {
@@ -1129,7 +1704,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.77,
+      "heat": 3.54,
       "latest": "2026-12-07T18:14:33+00:00",
       "refs": [
         {
@@ -1156,7 +1731,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.72,
+      "heat": 3.49,
       "latest": "2026-12-07T17:42:00+00:00",
       "refs": [
         {
@@ -1186,7 +1761,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 3.71,
+      "heat": 3.48,
       "latest": "2026-12-07T17:31:51+00:00",
       "refs": [
         {
@@ -1213,7 +1788,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.71,
+      "heat": 3.48,
       "latest": "2026-12-07T17:31:07+00:00",
       "refs": [
         {
@@ -1242,7 +1817,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 3.69,
+      "heat": 3.46,
       "latest": "2026-12-07T17:21:07+00:00",
       "refs": [
         {
@@ -1271,7 +1846,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 3.65,
+      "heat": 3.42,
       "latest": "2026-12-07T16:50:04+00:00",
       "refs": [
         {
@@ -1298,7 +1873,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.64,
+      "heat": 3.41,
       "latest": "2026-12-07T16:44:03+00:00",
       "refs": [
         {
@@ -1325,7 +1900,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.62,
+      "heat": 3.39,
       "latest": "2026-12-07T16:31:58+00:00",
       "refs": [
         {
@@ -1352,7 +1927,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.59,
+      "heat": 3.35,
       "latest": "2026-12-07T16:04:12+00:00",
       "refs": [
         {
@@ -1379,7 +1954,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.55,
+      "heat": 3.32,
       "latest": "2026-12-07T15:35:38+00:00",
       "refs": [
         {
@@ -1408,7 +1983,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 3.55,
+      "heat": 3.31,
       "latest": "2026-12-07T15:35:12+00:00",
       "refs": [
         {
@@ -1442,7 +2017,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.52,
+      "heat": 3.29,
       "latest": "2026-12-07T15:17:29+00:00",
       "refs": [
         {
@@ -1477,7 +2052,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.5,
+      "heat": 3.27,
       "latest": "2026-12-07T15:00:28+00:00",
       "refs": [
         {
@@ -1511,7 +2086,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.49,
+      "heat": 3.26,
       "latest": "2026-12-07T14:56:38+00:00",
       "refs": [
         {
@@ -1538,7 +2113,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.48,
+      "heat": 3.25,
       "latest": "2026-12-07T14:46:19+00:00",
       "refs": [
         {
@@ -1572,7 +2147,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.48,
+      "heat": 3.24,
       "latest": "2026-12-07T14:44:44+00:00",
       "refs": [
         {
@@ -1599,7 +2174,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.46,
+      "heat": 3.23,
       "latest": "2026-12-07T14:32:41+00:00",
       "refs": [
         {
@@ -1628,9 +2203,16 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 3.45,
+      "heat": 3.22,
       "latest": "2026-12-07T14:27:01+00:00",
       "refs": [
+        {
+          "source": "ANTARA News",
+          "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQMHBSM0dGMS0tSWVHUXdNX3FzS2RLSG5yUnBFeGRKRG5ERDd3TWZxNjVPZVpkRkRrZ3VoOXJ4WkQxa1c0eFc4MWxIa25feFV6T3lqaXVlMFJka3dMcjBCZnVfZjJadU5nLWNtSkROZkZtdUtXMmN0V1Y0cldDUHROZmpaUFVrU09YY1RpeUt0VzZoQUZUOUF5dWd3Y3hpSk1zZ0tHOTE4T2VIUFHSAasBQVVfeXFMUDBwUjNHRjEtLUllR1F3TV9xc0tkS0huclJwRXhkSkRuREQ3d01mcTY1T2VaZEZEa2d1aDlyeFpEMWtXNHhXODFsSGtuX3hVek95aml1ZTBSZGt3THIwQmZ1X2YyWnVOZy1jbUpETmZGbXVLVzJjdFdWNHJXQ1B0TmZqWlBVa1NPWGNUaXlLdFc2aEFGVDlBeXVnd2N4aUpNc2dLRzkxOE9lSFBR?oc=5",
+          "title": "BI deepens global ties to shield economy from geopolitical shifts",
+          "origin": "news",
+          "summary": ""
+        },
         {
           "source": "Antara",
           "link": "https://en.antaranews.com/news/448211/bi-deepens-global-ties-to-shield-economy-from-geopolitical-shifts",
@@ -1657,7 +2239,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 3.45,
+      "heat": 3.22,
       "latest": "2026-12-07T14:24:39+00:00",
       "refs": [
         {
@@ -1684,7 +2266,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.43,
+      "heat": 3.2,
       "latest": "2026-12-07T14:15:00+00:00",
       "refs": [
         {
@@ -1711,7 +2293,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.42,
+      "heat": 3.19,
       "latest": "2026-12-07T14:02:42+00:00",
       "refs": [
         {
@@ -1740,7 +2322,7 @@
         "malaysia"
       ],
       "sensitive": false,
-      "heat": 3.39,
+      "heat": 3.16,
       "latest": "2026-12-07T13:46:00+00:00",
       "refs": [
         {
@@ -1769,7 +2351,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 3.38,
+      "heat": 3.15,
       "latest": "2026-12-07T13:37:05+00:00",
       "refs": [
         {
@@ -1778,33 +2360,6 @@
           "title": "Taking bribe out of cost of doing business",
           "origin": "news",
           "summary": "MANILA, Philippines — Ask any business owner what it costs to open a shop, and the honest answer rarely matches the official fee schedule. There is the permit fee, and then there is the “facilitation” fee. There is the tax due, and then there is what the collector says is due. That second number nev"
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "b6f48fd3ee",
-      "title": "German financial watchdog urges financial firms to prepare for quantum computing risks",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 3.32,
-      "latest": "2026-12-07T12:52:42+00:00",
-      "refs": [
-        {
-          "source": "CNA Business",
-          "link": "https://www.channelnewsasia.com/business/german-financial-watchdog-urges-financial-firms-prepare-quantum-computing-risks-6617816",
-          "title": "German financial watchdog urges financial firms to prepare for quantum computing risks",
-          "origin": "news",
-          "summary": ""
         }
       ],
       "media": [],
@@ -1825,7 +2380,7 @@
         "thailand"
       ],
       "sensitive": false,
-      "heat": 3.31,
+      "heat": 3.08,
       "latest": "2026-12-07T12:43:00+00:00",
       "refs": [
         {
@@ -1852,7 +2407,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.28,
+      "heat": 3.05,
       "latest": "2026-12-07T12:25:19+00:00",
       "refs": [
         {
@@ -1861,33 +2416,6 @@
           "title": "Natuna subsidized fertilizer reaches farmers on outer islands",
           "origin": "news",
           "summary": "The Natuna District Government in the Riau Islands Province said subsidized fertilizer had reached farmers, including ..."
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "3d41910f8a",
-      "title": "AI market selloff 'healthy development', central bank body BIS says",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 3.27,
-      "latest": "2026-12-07T12:15:51+00:00",
-      "refs": [
-        {
-          "source": "CNA Business",
-          "link": "https://www.channelnewsasia.com/business/ai-market-selloff-healthy-development-central-bank-body-bis-says-6617711",
-          "title": "AI market selloff 'healthy development', central bank body BIS says",
-          "origin": "news",
-          "summary": ""
         }
       ],
       "media": [],
@@ -1906,7 +2434,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.26,
+      "heat": 3.03,
       "latest": "2026-12-07T12:12:23+00:00",
       "refs": [
         {
@@ -1940,7 +2468,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.26,
+      "heat": 3.03,
       "latest": "2026-12-07T12:10:00+00:00",
       "refs": [
         {
@@ -1974,7 +2502,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.26,
+      "heat": 3.03,
       "latest": "2026-12-07T12:10:00+00:00",
       "refs": [
         {
@@ -2003,7 +2531,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 3.26,
+      "heat": 3.03,
       "latest": "2026-12-07T12:09:20+00:00",
       "refs": [
         {
@@ -2012,6 +2540,33 @@
           "title": "SMPC mulls backing out of coal mine bidding",
           "origin": "news",
           "summary": "MANILA, Philippines — Semirara Mining and Power Corp. (SMPC), the country’s largest coal producer, may withdraw from the highly anticipated coal mine bidding amid mounting concerns about auction rules. In a regulatory filing on Monday, the Consunji-led firm hinted at this possibility, after the Depa"
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "83c569f5ac",
+      "title": "Emergency food makers target vegan, halal, allergy markets",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "people"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.02,
+      "latest": "2026-12-07T12:00:54+00:00",
+      "refs": [
+        {
+          "source": "Borneo Bulletin",
+          "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQc0stN3RDQ0tla2JDOHpzUU5JUzRaQURjQi1hbFBjWmpKWlFoaFlzd2QwS2lQdzFWcFZlVE9WcmJaa2JiQXNrakVzeWgxdkc2MjhKYkRTT29lbmZjelQ5V0ZFQ3lYdWw4bDNIa05MUmNNVXNnWFN2NVFVZ3A3aTQ1bHNnUkN3azdlb3c1Sm9kXzE?oc=5",
+          "title": "Emergency food makers target vegan, halal, allergy markets",
+          "origin": "news",
+          "summary": ""
         }
       ],
       "media": [],
@@ -2032,7 +2587,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 3.23,
+      "heat": 3.0,
       "latest": "2026-12-07T11:49:40+00:00",
       "refs": [
         {
@@ -2059,7 +2614,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.21,
+      "heat": 2.98,
       "latest": "2026-12-07T11:34:00+00:00",
       "refs": [
         {
@@ -2088,7 +2643,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 3.21,
+      "heat": 2.98,
       "latest": "2026-12-07T11:32:55+00:00",
       "refs": [
         {
@@ -2115,7 +2670,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.2,
+      "heat": 2.96,
       "latest": "2026-12-07T11:23:00+00:00",
       "refs": [
         {
@@ -2143,7 +2698,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.19,
+      "heat": 2.96,
       "latest": "2026-12-07T11:20:00+00:00",
       "refs": [
         {
@@ -2177,7 +2732,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.19,
+      "heat": 2.96,
       "latest": "2026-12-07T11:20:00+00:00",
       "refs": [
         {
@@ -2186,6 +2741,33 @@
           "title": "OCBC shares slump about 3% as bank stocks face renewed selling pressure",
           "origin": "news",
           "summary": "DBS and UOB also have a bearish day as analysts expect a squeeze on banks’ margins in the near term."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "a0b1d32dab",
+      "title": "Why China’s biggest firms are facing a growth squeeze despite boom in strategic industries",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 2.95,
+      "latest": "2026-12-07T11:12:00+00:00",
+      "refs": [
+        {
+          "source": "The Star",
+          "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOOGxmRnJVV01NY3BHVUJhbWlITDJZQ3gtdE1wdTVaSjViSVRid2JJZU9uVWRaNWs0eXBSWTRfOW1DQVF3QzlKN2kxQlZYTG1IQjBBTTRZM1U0WE1kdEFfanR1TjJHelRqRnZ5dUMxMFg4cmRPRDFoWlBVTENkUm50YmpPYVduQWZoN0hGUjhlZElUUjQxUVhCbDdlRFM0SC02cHU4UjA1ZVpEVWcwVV9EVDQwWkh2SnlZbnN6V25ENk5tWnNMNmhTSzd0Zy1zcHFWamtXWHpkQWdhVmJNWUxSQ0wweGpsdDg?oc=5",
+          "title": "Why China’s biggest firms are facing a growth squeeze despite boom in strategic industries",
+          "origin": "news",
+          "summary": ""
         }
       ],
       "media": [],
@@ -2204,7 +2786,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.18,
+      "heat": 2.95,
       "latest": "2026-12-07T11:11:00+00:00",
       "refs": [
         {
@@ -2213,6 +2795,33 @@
           "title": "Anthropic CEO says US should pause AI development only if China does too",
           "origin": "news",
           "summary": "Amodei believes a global AI pause could give researchers more time to make progress on safety and alignment."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "9862c217bb",
+      "title": "ACE Market-bound Advance Technologies Asia aims to raise RM23.84mil from IPO",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "invest"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 2.94,
+      "latest": "2026-12-07T11:04:00+00:00",
+      "refs": [
+        {
+          "source": "The Star",
+          "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPejRJdlhueWVpMnMzVS1DcjZQNlREdGRLS3RlVDdoSE84M0xUd0tWTnRONHdGU08tckRDWHdHbjM2c3hJS0FpNWlCdGxSeTlWMXJXZU5uM1lwM1Zsd25VRUsxY3FMR0tMQmM3LU9OUGs2Qk12Vklza0Y1dVFmY3oxSlo3ZDRTQjRpMmZEa1QxbWM0NDhZQ2VYX2JpMVZOR1ZIT3NKbHEzY29yWDZoVlFIVDVVRDE1UTNjU2loTy1MVjFzb21ZM09oUzZYMTdRV2RzYkE?oc=5",
+          "title": "ACE Market-bound Advance Technologies Asia aims to raise RM23.84mil from IPO",
+          "origin": "news",
+          "summary": ""
         }
       ],
       "media": [],
@@ -2233,7 +2842,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 3.17,
+      "heat": 2.94,
       "latest": "2026-12-07T11:03:06+00:00",
       "refs": [
         {
@@ -2242,60 +2851,6 @@
           "title": "Indonesia boosts job training access for youth outside education, work",
           "origin": "news",
           "summary": "Population and Family Development Minister Wihaji said here on Monday that the program targets people who have limited ..."
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "0d0cf92ec1",
-      "title": "Syngenta to cut global workforce by 2% in response to farming downturn, source says",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 3.17,
-      "latest": "2026-12-07T11:02:53+00:00",
-      "refs": [
-        {
-          "source": "CNA Business",
-          "link": "https://www.channelnewsasia.com/business/syngenta-cut-global-workforce-2-in-response-farming-downturn-source-says-6616756",
-          "title": "Syngenta to cut global workforce by 2% in response to farming downturn, source says",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "59a2437058",
-      "title": "NASA unveils Nancy Grace Roman Space Telescope's 'magical' first images",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 3.17,
-      "latest": "2026-12-07T11:01:59+00:00",
-      "refs": [
-        {
-          "source": "CNA Business",
-          "link": "https://www.channelnewsasia.com/business/nasa-unveils-nancy-grace-roman-space-telescopes-magical-first-images-6616746",
-          "title": "NASA unveils Nancy Grace Roman Space Telescope's 'magical' first images",
-          "origin": "news",
-          "summary": ""
         }
       ],
       "media": [],
@@ -2314,7 +2869,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.14,
+      "heat": 2.91,
       "latest": "2026-12-07T10:45:00+00:00",
       "refs": [
         {
@@ -2328,476 +2883,6 @@
       "media": [],
       "official": false,
       "single": true
-    },
-    {
-      "key": "609d4d6f5b",
-      "title": "Commission VII seeks to safeguard Indonesia's maritime heritage",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "people"
-      ],
-      "countries": [
-        "indonesia"
-      ],
-      "sensitive": false,
-      "heat": 3.13,
-      "latest": "2026-12-07T10:37:47+00:00",
-      "refs": [
-        {
-          "source": "Antara",
-          "link": "https://en.antaranews.com/news/448131/commission-vii-seeks-to-safeguard-indonesias-maritime-heritage",
-          "title": "Commission VII seeks to safeguard Indonesia's maritime heritage",
-          "origin": "news",
-          "summary": "The House of Representatives' Commission VII has called for stronger management and preservation efforts at the ..."
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "5b0b96433c",
-      "title": "Sri Lanka investigates 120 foreigners over cybercrime, official says",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "invest"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 3.13,
-      "latest": "2026-12-07T10:36:39+00:00",
-      "refs": [
-        {
-          "source": "Straits Times – Asia",
-          "link": "https://www.straitstimes.com/asia/sri-lanka-investigates-120-foreigners-over-cybercrime-official-says",
-          "title": "Sri Lanka investigates 120 foreigners over cybercrime, official says",
-          "origin": "news",
-          "summary": "COLOMBO, Dec 7 - Sri Lankan authorities are investigating 120 foreigners arrested for possible links to cybercrime and money laundering, an official said on Monday, as part of efforts by the island nation to crack down on online fraud and tourist visa violations."
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "45cfeeef1e",
-      "title": "Blue Origin says first outside fundraising tops $10 billion at $140 billion valuation",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 3.13,
-      "latest": "2026-12-07T10:33:17+00:00",
-      "refs": [
-        {
-          "source": "CNA Business",
-          "link": "https://www.channelnewsasia.com/business/blue-origin-says-first-outside-fundraising-tops-10-billion-140-billion-valuation-6616051",
-          "title": "Blue Origin says first outside fundraising tops $10 billion at $140 billion valuation",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "2589472333",
-      "title": "China taps vice premier to lead Shanghai after shock investigation of party chief",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "invest"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 3.13,
-      "latest": "2026-12-07T10:33:00+00:00",
-      "refs": [
-        {
-          "source": "CNA Asia",
-          "link": "https://www.channelnewsasia.com/east-asia/china-zhang-guoqing-shanghai-party-chief-6616026",
-          "title": "China taps vice premier to lead Shanghai after shock investigation of party chief",
-          "origin": "news",
-          "summary": "Chinese Vice Premier and Politburo member Zhang Guoqing, 62, will concurrently serve as Shanghai party boss, said state news agency Xinhua. He replaces Chen Jining, who has been placed under investigation."
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "2b5022a5b0",
-      "title": "Chinese billionaire Zhong Shanshan donates $1.5B to fund hometown university",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 3.1,
-      "latest": "2026-12-07T10:15:02+00:00",
-      "refs": [
-        {
-          "source": "VnExpress – Business",
-          "link": "https://e.vnexpress.net/news/business/billionaires/chinese-billionaire-zhong-shanshan-donates-1-5b-to-fund-hometown-university-5153386.html",
-          "title": "Chinese billionaire Zhong Shanshan donates $1.5B to fund hometown university",
-          "origin": "news",
-          "summary": "China's second-richest man Zhong Shanshan has agreed to transfer around HK$11.7 billion (US$1.5 billion) worth of Nongfu Spring shares to help build the Tsientang University in his hometown."
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "e284c6e542",
-      "title": "China property stocks jump as Politburo pledges support for housing, capital markets",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 3.09,
-      "latest": "2026-12-07T10:09:00+00:00",
-      "refs": [
-        {
-          "source": "Straits Times – Business",
-          "link": "https://www.straitstimes.com/business/china-property-stocks-jump-as-politburo-pledges-support-for-housing-capital-markets",
-          "title": "China property stocks jump as Politburo pledges support for housing, capital markets",
-          "origin": "news",
-          "summary": "A Hong Kong index tracking mainland developers rose 1.75%."
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "93ffbd93ba",
-      "title": "Indonesia boosts garlic seed production to end imports by 2029",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "indonesia"
-      ],
-      "sensitive": false,
-      "heat": 3.09,
-      "latest": "2026-12-07T10:04:38+00:00",
-      "refs": [
-        {
-          "source": "Antara",
-          "link": "https://en.antaranews.com/news/448099/indonesia-boosts-garlic-seed-production-to-end-imports-by-2029",
-          "title": "Indonesia boosts garlic seed production to end imports by 2029",
-          "origin": "news",
-          "summary": "Indonesia is strengthening domestic garlic seed cultivation as a foundational step to achieve national self-sufficiency ..."
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "dbb7d931db",
-      "title": "More S’pore manufacturers look to markets like Johor in ‘redesign of footprint’",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "malaysia",
-        "singapore"
-      ],
-      "sensitive": false,
-      "heat": 3.08,
-      "latest": "2026-12-07T10:00:00+00:00",
-      "refs": [
-        {
-          "source": "Straits Times – Business",
-          "link": "https://www.straitstimes.com/business/more-spore-manufacturers-look-to-markets-like-johor-in-redesign-of-footprint",
-          "title": "More S’pore manufacturers look to markets like Johor in ‘redesign of footprint’",
-          "origin": "news",
-          "summary": "Firms are shifting their operations while keeping key functions in Singapore."
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "41a30e8596",
-      "title": "Prabowo expands medical scholarships to address doctor shortage",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "useful"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 3.08,
-      "latest": "2026-12-07T09:59:14+00:00",
-      "refs": [
-        {
-          "source": "Antara",
-          "link": "https://en.antaranews.com/news/448079/prabowo-expands-medical-scholarships-to-address-doctor-shortage",
-          "title": "Prabowo expands medical scholarships to address doctor shortage",
-          "origin": "news",
-          "summary": "President Prabowo Subianto said the government would not only establish new medical faculties but also provide ..."
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "4f88d29525",
-      "title": "Rising soybean prices put Jakarta's tofu and tempeh producers on alert",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "indonesia"
-      ],
-      "sensitive": false,
-      "heat": 3.07,
-      "latest": "2026-12-07T09:49:29+00:00",
-      "refs": [
-        {
-          "source": "Antara",
-          "link": "https://en.antaranews.com/news/448071/rising-soybean-prices-put-jakartas-tofu-and-tempeh-producers-on-alert",
-          "title": "Rising soybean prices put Jakarta's tofu and tempeh producers on alert",
-          "origin": "news",
-          "summary": "The Jakarta provincial government is coordinating with the central government to address rising soybean prices and ..."
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "15be8b1c95",
-      "title": "China reins in billion-dollar betel nut industry as cancer concerns grow",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 3.06,
-      "latest": "2026-12-07T09:43:00+00:00",
-      "refs": [
-        {
-          "source": "The Star",
-          "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQZXR0UmV2cWZmcGUteEFFOUtKNzZDMjRTUGVzTjNvUnduSWZpU2psd3FHNnVhbGZFZVhnTTB3emNfeUZETk1lQl9sYldCVy1McHJ1OEVSZzVObkpXRUlVRk5fTzlEd1c1UWdDWXhvZ0VFN2FEcUdKRkhpOWdubm9KQmpqTUZ0YWZVOTRWM1hjZXBxQm5oUzh4azBmTGVfS1IyV3lqSUJaRzV0MWEyNXd1bWJvcFJuZzdZOGN4bGo0VVV4UHpsejVibFZIRmVoeVZZ?oc=5",
-          "title": "China reins in billion-dollar betel nut industry as cancer concerns grow",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "554974e838",
-      "title": "TransNusa to pioneer China-built C909 scheduled flights to Australia",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "travel"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 3.04,
-      "latest": "2026-12-07T09:30:00+00:00",
-      "refs": [
-        {
-          "source": "The Star",
-          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNMnZKbmlYV2NjYzBad2JUbFl1ZG5YNnN5RERFOVZORWVoOW5YQ25RTHktYldrdHZ4MkV2RkZyU1lHd3AzaHdaOUJrSHJVVlhhRl9mRWdvSW5oTFlNbGpzR2pNZnlUZDNoOWpEUENnZnVzdmlhVEI2bFpCelhsVnpWZjUwc1dEMlh1UHlEMXNVMXptSEhmZTYweDhscXNVWFI2NGx6em1JV2FWOVEzRlZwM0tsUF9USFFsTGtYSHRNWHZXRDZ3Q2FIaEF6Zw?oc=5",
-          "title": "TransNusa to pioneer China-built C909 scheduled flights to Australia",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "ab81794f39",
-      "title": "China pledges to modernise factories as US trade truce nears expiry",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 3.03,
-      "latest": "2026-12-07T09:25:00+00:00",
-      "refs": [
-        {
-          "source": "Straits Times – Asia",
-          "link": "https://www.straitstimes.com/asia/east-asia/china-vows-to-push-industrial-upgrading-as-exports-carry-its-economy",
-          "title": "China pledges to modernise factories as US trade truce nears expiry",
-          "origin": "news",
-          "summary": "China will pursue a more “proactive and effective” fiscal policy to achieve these aims, said the Politburo."
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "9eba7ef04b",
-      "title": "‘Groundless’: Beijing slams US warnings over China’s business environment",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "people"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 3.02,
-      "latest": "2026-12-07T09:13:00+00:00",
-      "refs": [
-        {
-          "source": "The Star",
-          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPQnY0ZDcxRWpkN3A1d1J5bkdUYjhuZjZKU0tKc1VtQ2lkTFhYNG1Fd1pFNHdVdWpMTGNpdEJ3X2wweEtXcWdUMmdMUmZKVWt2UFIwdDlwckd1aEJEckZlbW9FZzZUaTk4LXQtYzZ0MDhxd0lOMXVjX1lPUVV1MWdWLU5hekloaHJJZkdnRERWOWZCbkpFenhWSWVuanFBOUl3UEdOakZlRjNHMC1zSnkzSnVnM1pVdDltSWJQREU1c1FFWWNWT0l2QnFqNEk?oc=5",
-          "title": "‘Groundless’: Beijing slams US warnings over China’s business environment",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "91ff3f19fa",
-      "title": "Fourth-Generation Model of the Award-Winning LDS Series of Mobile LED Displays from ViewSonic Now Shipping in Asia Pacific",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "people"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 3.01,
-      "latest": "2026-12-07T09:10:46+00:00",
-      "refs": [
-        {
-          "source": "Antara",
-          "link": "https://en.antaranews.com/news/448047/fourth-generation-model-of-the-award-winning-lds-series-of-mobile-led-displays-from-viewsonic-now-shipping-in-asia-pacific",
-          "title": "Fourth-Generation Model of the Award-Winning LDS Series of Mobile LED Displays from ViewSonic Now Shipping in Asia Pacific",
-          "origin": "news",
-          "summary": "ViewSonic Corp., a leading global provider of visual and edtech solutions, announces that the latest generation of the ..."
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "89c72a5bc1",
-      "title": "President Lee Jae Myung wants South Korea’s tourism boom to reach beyond Seoul",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "travel"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 3.0,
-      "latest": "2026-12-07T09:04:00+00:00",
-      "refs": [
-        {
-          "source": "Straits Times – Asia",
-          "link": "https://www.straitstimes.com/asia/east-asia/president-lee-jae-myung-wants-south-koreas-tourism-boom-to-reach-beyond-seoul",
-          "title": "President Lee Jae Myung wants South Korea’s tourism boom to reach beyond Seoul",
-          "origin": "news",
-          "summary": "It is hoped that more visitors head to provincial cities and towns to revitalise their economies."
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "6dc0c1a85c",
-      "title": "No Metro Manila water crisis expected despite Super El Niño – MWSS",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "philippines"
-      ],
-      "sensitive": false,
-      "heat": 3.0,
-      "latest": "2026-12-07T09:01:35+00:00",
-      "refs": [
-        {
-          "source": "Rappler – Business",
-          "link": "https://www.rappler.com/business/no-metro-manila-water-crisis-expected-super-el-nino-mwss/",
-          "title": "No Metro Manila water crisis expected despite Super El Niño – MWSS",
-          "origin": "news",
-          "summary": "'We don't see any problem next year. We are very confident actually that we will not have any water crisis in Metro Manila,' says Metropolitan Waterworks and Sewerage System Chief Regulator Patrick Ty"
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
     }
   ],
   "all": [
@@ -2806,12 +2891,24 @@
       "outlets": 7
     },
     {
-      "key": "049f647229",
+      "key": "1aafe8e2a7",
+      "outlets": 4
+    },
+    {
+      "key": "e1b19729b8",
+      "outlets": 4
+    },
+    {
+      "key": "00a2afdca9",
       "outlets": 4
     },
     {
       "key": "85fde1f476",
-      "outlets": 6
+      "outlets": 5
+    },
+    {
+      "key": "1a9f6500b0",
+      "outlets": 4
     },
     {
       "key": "77747b07b4",
@@ -2822,16 +2919,28 @@
       "outlets": 3
     },
     {
-      "key": "1aafe8e2a7",
-      "outlets": 3
-    },
-    {
       "key": "faa75b8812",
       "outlets": 5
     },
     {
-      "key": "1824176e5a",
+      "key": "a002593a6e",
+      "outlets": 3
+    },
+    {
+      "key": "245e789343",
       "outlets": 2
+    },
+    {
+      "key": "35b7b2e120",
+      "outlets": 2
+    },
+    {
+      "key": "81e72766cd",
+      "outlets": 3
+    },
+    {
+      "key": "8f2cd84d75",
+      "outlets": 3
     },
     {
       "key": "17cbb93df7",
@@ -2846,20 +2955,12 @@
       "outlets": 3
     },
     {
-      "key": "1a9f6500b0",
-      "outlets": 3
-    },
-    {
       "key": "d2becd6b31",
       "outlets": 2
     },
     {
       "key": "3ab9c9873e",
       "outlets": 2
-    },
-    {
-      "key": "f5debcc4b5",
-      "outlets": 3
     },
     {
       "key": "e0b2fe79fc",
@@ -2870,11 +2971,19 @@
       "outlets": 2
     },
     {
+      "key": "61cd20bc91",
+      "outlets": 2
+    },
+    {
       "key": "978a87c7a9",
       "outlets": 2
     },
     {
-      "key": "02e14a9cc8",
+      "key": "ae2fb8a685",
+      "outlets": 2
+    },
+    {
+      "key": "c5dc9d5db6",
       "outlets": 2
     },
     {
@@ -2894,11 +3003,23 @@
       "outlets": 2
     },
     {
-      "key": "c132768deb",
+      "key": "52471bb81d",
+      "outlets": 2
+    },
+    {
+      "key": "0e9eaf528b",
+      "outlets": 2
+    },
+    {
+      "key": "c3ad328e34",
       "outlets": 2
     },
     {
       "key": "0a20ff6585",
+      "outlets": 2
+    },
+    {
+      "key": "f5debcc4b5",
       "outlets": 2
     },
     {
@@ -2910,11 +3031,11 @@
       "outlets": 2
     },
     {
-      "key": "21291d8628",
+      "key": "6fc245e9d2",
       "outlets": 2
     },
     {
-      "key": "8f2cd84d75",
+      "key": "21291d8628",
       "outlets": 2
     },
     {
@@ -2923,6 +3044,10 @@
     },
     {
       "key": "f6e123a10c",
+      "outlets": 2
+    },
+    {
+      "key": "ed2f8cab19",
       "outlets": 2
     },
     {
@@ -2947,6 +3072,14 @@
     },
     {
       "key": "3851232ccb",
+      "outlets": 2
+    },
+    {
+      "key": "335e3be2f3",
+      "outlets": 2
+    },
+    {
+      "key": "65698c78c0",
       "outlets": 2
     },
     {
@@ -2978,7 +3111,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 15.65,
+      "heat": 15.42,
       "latest": "2026-12-07T16:52:51+00:00",
       "refs": [
         {
@@ -3035,11 +3168,112 @@
       "official": false
     },
     {
-      "key": "049f647229",
-      "title": "India Extends Free 30-Day Tourist E-Visas to Six ASEAN Nations",
+      "key": "1aafe8e2a7",
+      "title": "Vietnam a Mekong regional trade hub: Thai Trade Office",
       "lang": "en",
       "outlets": 4,
       "growth": 1,
+      "tips": 0,
+      "topics": [
+        "economy",
+        "people"
+      ],
+      "countries": [
+        "thailand",
+        "vietnam",
+        "asean"
+      ],
+      "sensitive": false,
+      "heat": 13.76,
+      "latest": "2026-12-07T14:53:00+00:00",
+      "refs": [
+        {
+          "source": "Tuoi Tre News | The News Gateway to Vietnam",
+          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPZkVpZk95OHhaRXd5VDVHQlV0ajFJWlE4YnRrOWtSZnY3ZF9rMTk0bkxWMFRzSUtvc3VZNll2T09UTTFCTWNKNXJwbk5kS0NMekd4ZWpsak50UXZBSW4xZmFubkg5MlE2N2Q1M3hZNGU2d0xEdUJ4NG4wNXplMFBoU3JyUVB3Y0xtREltVC1xLUh3M1d1WTF4TmtJZGhld2gyX2c?oc=5",
+          "title": "Vietnam a Mekong regional trade hub: Thai Trade Office",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "The Star",
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPeGpUTHB2Z3cteVlJUG04azJkYXlyMlRwb0xoeXdva0tQb3JsRHhfSzR2aHhyNFZVa3UtdW5oYm5leE1YeDdJRlNNRWpjcFNWWmgtY1hydjBtcm9qQTFldE1ydVhZWFplMHpveWt4SU9XUE9KOGFsMlJVVi0yMHFwTjA2QXUtVHZ3Skc1LWRiZ0haSGRDVjNFdzJOeHdEbnpoODFCRFZ6bl9zWU1SQlliM0wyNW1Ucnk3MnktYw?oc=5",
+          "title": "Thai trade office sees Vietnam as a base for Mekong trade",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "jiji press",
+          "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE14NVBUX0RQcW4tdElDemVoRS1GMmVwcnR0MUpOZE9KY29tTm1wOGtGa0Y5UTNuNnRHRWp0b2RVUHhYOWVxcVl1NlJjanhLMjFXSzlzQVRvdzlOZktNSzlyMmhsUVpNU0xnWEczV0Vn?oc=5",
+          "title": "Thai trade office sees Vietnam as a base for Mekong trade",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "Nation Thailand",
+          "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5Ea21SdjVtZ19TcVgzUzQySm1HdjRSY3Vablc1WnlDMXhUaXpseGpkcE1kNVQyVHFmQU5UdTFjUHNSaXNyOXZYaFBqLUNqTjJWVzloc3hXYkxjaU1UaWkzRWwwU0E?oc=5",
+          "title": "Thai trade office sees Vietnam as a base for Mekong trade",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false
+    },
+    {
+      "key": "e1b19729b8",
+      "title": "NYT Finds Chinese Links at 29 Southeast Asian Data Centers",
+      "lang": "en",
+      "outlets": 4,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "invest"
+      ],
+      "countries": [
+        "asean"
+      ],
+      "sensitive": false,
+      "heat": 12.79,
+      "latest": "2026-12-07T21:16:00+00:00",
+      "refs": [
+        {
+          "source": "Peradaban.id",
+          "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBvMjZsU3ZBVVJkNVlOcGxRVDdZTndVa0dMUldwZ2lSUXFBTElYb2RIMFFOaF9wNGp1QTc3Wnp2ZnI0ejkweDA0empydWNJd3ZQNV9WRTZuTGNNeE9Sb1pjT0RGUQ?oc=5",
+          "title": "NYT Finds Chinese Links at 29 Southeast Asian Data Centers",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "MLQ.ai",
+          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPbWZMRlViYnk3MTlGeUxLWVFEZGpOaUJKcEp2cGRTbmJZZFRkbVJobFdLVDh6UVVJV2g5eWtEZ3hoU3M1RjZPOGdKUWx5SjZwUDZFR1BPZEc1aFZFMHJCLXFPZFdNR2ZDeV9MekRyQlIweE91ZWJVekt4akc4MHBaOHdlT3NUZGF4c2xvcExNblNhUExoLXdhSUdOYnk?oc=5",
+          "title": "NYT analysis finds 29 of 85 big Southeast Asia data centers have China ties",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "AI Weekly",
+          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPcUFRRGUyZkJqVTVENmdjMkpic2hQdXhBS3plVEZaRzVFVlJPZy02Ni0ya2NrempFVWhQX20tbG1vOHMtOXM2U0JYNXZodWNoNnJoTEdnalVLZFFZU09senZJeUFzcE9xZXZndzBZM29Ickc1T29DVEdsbDd0MUxmTWhLSVZVWE4tT056YjZR?oc=5",
+          "title": "NYT Finds 29 of 85 SE Asia AI Data Centers Have China Ties",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "explainx.ai",
+          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQa25Ca19lS3l3OVo4N2gxaV9PazJBeGxRYm95RE1vdFkxUEp0V2VndEhoU0JPeVpNUVpUdEFTZ3ZkOEhVNVFENHM1Mi0tek1QM3c3UXg5MTJMTUVBY2N6XzdxVjdaeTVUR1psUmc0ZzhmNDB2ajdlSG9VaThZTm9tUmxYY1U5N0tacGlzdmpGdGllWDBxdzY4OXFVUkhjbjhRSXpTMDltRU92RFRUVFNPa29rSmpTZw?oc=5",
+          "title": "NYT: 29 of 85 Big Southeast Asia Data Centers Tie to Chinese Firms",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false
+    },
+    {
+      "key": "00a2afdca9",
+      "title": "India extends free 30-day tourist e-visas to all 11 ASEAN countries",
+      "lang": "en",
+      "outlets": 4,
+      "growth": 0,
       "tips": 0,
       "topics": [
         "travel"
@@ -3048,20 +3282,20 @@
         "asean"
       ],
       "sensitive": false,
-      "heat": 13.76,
-      "latest": "2026-12-07T12:10:22+00:00",
+      "heat": 11.96,
+      "latest": "2026-12-07T11:22:24+00:00",
       "refs": [
-        {
-          "source": "https://safariindia.com/",
-          "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5tb1JZc2d1Z3l5SzZKMnhQYkp2am4xT212bEg1UXY2aWxHM2t4dDFObmgyTmVTRU56bFl2RXRpWFlLS1JVTUwyWERtbHFhVVU2RE9LcVQ1SVQ4RDRsUE9YZnNwTFg1VWJDQTM4Z2pKQjd3OGxYWFBzRGlzeWc?oc=5",
-          "title": "India Extends Free 30-Day Tourist E-Visas to Six ASEAN Nations",
-          "origin": "news",
-          "summary": ""
-        },
         {
           "source": "The Economic Times",
           "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQcy1ZR0ItLW1raWtTUUUxUnNERmEwRDhzb2kzdXViUERiR3dDcVpDUUhCbjZTaHpmSFpmLWJWOFg1QVRiTkZ3dGZrc1l0QUVIdzVuZ2t3eTVUVk9TUDBJVER5S1gyWTNyMjFMQ3NhQ2RReThwNV9hcXlaenR2c2tqQmY5bkgwMWlLU0RCb2x6SER5SG05T3A0aks5MEgwaUFGaXpwTFhfMHJtbEQ2WW9TNm0yMkNzTHhOU2xoLUpwNGoxVEF1N2hkUHRSNNIB0AFBVV95cUxOcnlmZDRuR3B6cnd2QW93ZGNsWEhlR2R0dEZxZ1MwT3BJTmlVS291TlVsNHpEMm5Gc1hWRHptVlExZnpPZ0lsWUY2ZktzSUxaSHRrLTdJMFNMZEQ2RU4zdldwX2RIQ3FQbzhiaFBYX0NQdGlJTWpqZFVOR2tNUlFmZ0ZjTkdZVndUSU9nYkVzNXVzU1BkeVRNMDZSczVqVzBfN1RvSERKR19RLU91dlZ3UDB1QlN6N043emZiZGhWaTZldzVIdllJNVFSNlgxaUhn?oc=5",
           "title": "India extends free 30-day tourist e-visas to all 11 ASEAN countries",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "https://safariindia.com/",
+          "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5tb1JZc2d1Z3l5SzZKMnhQYkp2am4xT212bEg1UXY2aWxHM2t4dDFObmgyTmVTRU56bFl2RXRpWFlLS1JVTUwyWERtbHFhVVU2RE9LcVQ1SVQ4RDRsUE9YZnNwTFg1VWJDQTM4Z2pKQjd3OGxYWFBzRGlzeWc?oc=5",
+          "title": "India Extends Free 30-Day Tourist E-Visas to Six ASEAN Nations",
           "origin": "news",
           "summary": ""
         },
@@ -3087,15 +3321,15 @@
       "key": "85fde1f476",
       "title": "Sri Lankan Police Arrest 120 Foreign Nationals in Colombo Scam Center Raid",
       "lang": "en",
-      "outlets": 6,
-      "growth": 0,
+      "outlets": 5,
+      "growth": -1,
       "tips": 0,
       "topics": [
         "useful"
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 13.43,
+      "heat": 11.2,
       "latest": "2026-12-07T14:15:04+00:00",
       "refs": [
         {
@@ -3127,18 +3361,60 @@
           "summary": ""
         },
         {
-          "source": "Arab News",
-          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPUlBxdXY3bFFxWTFhN1hIUldsTkJDVjQxcjB6R0JTdXNFUW9penZYdFFyNWlSUnlaVTlTMHREWXBlLWk0aVpWa3pmTzQyQWVHT0Q2bExjVlBFZ2pyNWdXVXBoNVJKMDJDSEdnVEl5R1psckRqa3ViVDRpRTNQODlqVERBRGwteUFzNXM0QVNRYmM3aHpXNlRCSw?oc=5",
-          "title": "Sri Lanka arrests 120 in Chinese-backed scam crackdown",
-          "origin": "news",
-          "summary": ""
-        },
-        {
           "source": "Khmer Times",
           "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBaUTNfUHAwSkhHSFVCQzRFS1FaZXR6alZsTjZPblZ6U2lkMGpzNzdFcXBRcVRMREJ2OXNEdjRhX2ctb3N3c1NQbm95OVVsVGpCbkNKdlJQTnZPcUpJQ3JTV0hzcUtSYzBwRjBnNTJXY1k4aTVWTUNUNF9JdUl4Q1U?oc=5",
           "title": "17 arrested in Pailin scam raids",
           "origin": "news",
           "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false
+    },
+    {
+      "key": "1a9f6500b0",
+      "title": "Malaysia restarts search for missing MH370 airliner",
+      "lang": "en",
+      "outlets": 4,
+      "growth": 1,
+      "tips": 0,
+      "topics": [
+        "travel"
+      ],
+      "countries": [
+        "malaysia"
+      ],
+      "sensitive": false,
+      "heat": 11.01,
+      "latest": "2026-12-07T17:53:15+00:00",
+      "refs": [
+        {
+          "source": "Inquirer – Global Nation",
+          "link": "https://globalnation.inquirer.net/351623/malaysia-restarts-search-for-missing-mh370-airliner",
+          "title": "Malaysia restarts search for missing MH370 airliner",
+          "origin": "news",
+          "summary": "KUALA LUMPUR, Malaysia — Malaysia is resuming the search for Malaysia Airlines Flight MH370, the country’s transport ministry said Monday. The renewed search began Sunday and will be carried out on an intermittent basis for 60 days in the southern Indian Ocean by a deep-sea search vessel Armada 86-0"
+        },
+        {
+          "source": "The Jakarta Post",
+          "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOUVRsRXlPVzExZnlWeWgtYTNBMkp2RjFfam13WUdMYWlBV0MzalgxY0owR0xNanF5VzhwSDN4elRZeHFXOE05MHpHM2RZVUN6SU5GaEZxeVNzMGNnMVpuN1FUcUUwcFBPYUQ2OHRmeEJndVFJSE0tLU9lOWZScmhDZGJjaW5tSFN3NVpJQWRlajZjTER2WHFlaDZyVnRIdGpuYkUtaDd5cEZrc3NuazVhejJpR05nWlF3OFk4OEhLcXFadFd0M3FBNDBfRkFNWlVtc3JWS3FjTVFSenM4MEdlUkZJeFU?oc=5",
+          "title": "Malaysia says search for missing flight MH370 has resumed",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "Straits Times – Asia",
+          "link": "https://www.straitstimes.com/asia/se-asia/malaysia-confirms-search-for-missing-flight-mh370-under-way",
+          "title": "Malaysia says search for missing flight MH370 has resumed",
+          "origin": "news",
+          "summary": "Deep-sea search vessel Armada 86-05 will scour an area of the Southern Indian Ocean."
+        },
+        {
+          "source": "CNA Asia",
+          "link": "https://www.channelnewsasia.com/asia/search-missing-malaysia-airlines-mh370-plane-resumes-6607581",
+          "title": "Malaysia confirms search for missing flight MH370 underway",
+          "origin": "news",
+          "summary": "The renewed search for missing MH370 comes more than 12 years after the Malaysia Airlines plane disappeared with 239 people on board, leaving families still waiting for answers."
         }
       ],
       "media": [],
@@ -3159,7 +3435,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 10.91,
+      "heat": 10.68,
       "latest": "2026-12-07T07:55:33+00:00",
       "refs": [
         {
@@ -3215,7 +3491,7 @@
         "asean"
       ],
       "sensitive": false,
-      "heat": 10.84,
+      "heat": 10.61,
       "latest": "2026-12-07T19:09:00+00:00",
       "refs": [
         {
@@ -3226,61 +3502,16 @@
           "summary": ""
         },
         {
+          "source": "Demokratis.co.id",
+          "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE15TkJIR1dEcnFSRmQ5YWRxMmNybzBUWUhJU3o0UHBkUDk3WmNPOFVHSzBDT1FnYllXLVBNUnhjZzN3NFZYcEF4QjZUT3B4djZ1MS04M09WY3lvVmRPN29EMEN4TzdXZGVaWndvZHVjNlc?oc=5",
+          "title": "Chinese Firms Expand Southeast Asia Data Center Network",
+          "origin": "news",
+          "summary": ""
+        },
+        {
           "source": "bsinews.id",
           "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBWdUxUWWNYNl9GTW82RFhnb1RrQWVqY0FXUmR2UkZLUW83VjZQemJ1bHItbWFYZHR6LU9wdHJMVXJnNV9vNUxaeU4tcXVpVl84U1RvTF8xamo4YklXUkxqM1JiVkZuQQ?oc=5",
           "title": "Chinese Firms Expand Southeast Asian Data Centre Investments",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "explainx.ai",
-          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQa25Ca19lS3l3OVo4N2gxaV9PazJBeGxRYm95RE1vdFkxUEp0V2VndEhoU0JPeVpNUVpUdEFTZ3ZkOEhVNVFENHM1Mi0tek1QM3c3UXg5MTJMTUVBY2N6XzdxVjdaeTVUR1psUmc0ZzhmNDB2ajdlSG9VaThZTm9tUmxYY1U5N0tacGlzdmpGdGllWDBxdzY4OXFVUkhjbjhRSXpTMDltRU92RFRUVFNPa29rSmpTZw?oc=5",
-          "title": "NYT: 29 of 85 Big Southeast Asia Data Centers Tie to Chinese Firms",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false
-    },
-    {
-      "key": "1aafe8e2a7",
-      "title": "Vietnam a Mekong regional trade hub: Thai Trade Office",
-      "lang": "en",
-      "outlets": 3,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy",
-        "people"
-      ],
-      "countries": [
-        "thailand",
-        "vietnam",
-        "asean"
-      ],
-      "sensitive": false,
-      "heat": 10.49,
-      "latest": "2026-12-07T14:53:00+00:00",
-      "refs": [
-        {
-          "source": "Tuoi Tre News | The News Gateway to Vietnam",
-          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPZkVpZk95OHhaRXd5VDVHQlV0ajFJWlE4YnRrOWtSZnY3ZF9rMTk0bkxWMFRzSUtvc3VZNll2T09UTTFCTWNKNXJwbk5kS0NMekd4ZWpsak50UXZBSW4xZmFubkg5MlE2N2Q1M3hZNGU2d0xEdUJ4NG4wNXplMFBoU3JyUVB3Y0xtREltVC1xLUh3M1d1WTF4TmtJZGhld2gyX2c?oc=5",
-          "title": "Vietnam a Mekong regional trade hub: Thai Trade Office",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "The Star",
-          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPeGpUTHB2Z3cteVlJUG04azJkYXlyMlRwb0xoeXdva0tQb3JsRHhfSzR2aHhyNFZVa3UtdW5oYm5leE1YeDdJRlNNRWpjcFNWWmgtY1hydjBtcm9qQTFldE1ydVhZWFplMHpveWt4SU9XUE9KOGFsMlJVVi0yMHFwTjA2QXUtVHZ3Skc1LWRiZ0haSGRDVjNFdzJOeHdEbnpoODFCRFZ6bl9zWU1SQlliM0wyNW1Ucnk3MnktYw?oc=5",
-          "title": "Thai trade office sees Vietnam as a base for Mekong trade",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "Nation Thailand",
-          "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5Ea21SdjVtZ19TcVgzUzQySm1HdjRSY3Vablc1WnlDMXhUaXpseGpkcE1kNVQyVHFmQU5UdTFjUHNSaXNyOXZYaFBqLUNqTjJWVzloc3hXYkxjaU1UaWkzRWwwU0E?oc=5",
-          "title": "Thai trade office sees Vietnam as a base for Mekong trade",
           "origin": "news",
           "summary": ""
         }
@@ -3303,7 +3534,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 10.44,
+      "heat": 10.21,
       "latest": "2026-12-07T02:20:49+00:00",
       "refs": [
         {
@@ -3346,8 +3577,86 @@
       "official": false
     },
     {
-      "key": "1824176e5a",
-      "title": "NYT analysis finds 29 of 85 big Southeast Asia data centers have China ties",
+      "key": "a002593a6e",
+      "title": "Vietnam emerges as S.Korean chip hub as exports hit $24.6bn",
+      "lang": "en",
+      "outlets": 3,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "vietnam",
+        "asean"
+      ],
+      "sensitive": false,
+      "heat": 10.1,
+      "latest": "2026-12-07T12:59:00+00:00",
+      "refs": [
+        {
+          "source": "Tuoi Tre News | The News Gateway to Vietnam",
+          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOWFRuaE1reG44bE0xTG9iR3hrWjlacjlOLU1CMUpMSHdXWDBxbUxlLVN5NW9HMnZfSFFCX0dhVXdlNXNLQVlTVTFXRDR0a0MtSHB4YmlVTXo2WUpQVUtKQXpHb05aa0dDUUtBaVVoWVV3MlQ2dzdXV1ZwU3Jyam5OcGs1WVRKT0FoWE0wVUo4a2t3Q3liUHNfWWpqRGI1V2hKRW5nbWNn?oc=5",
+          "title": "Vietnam emerges as S.Korean chip hub as exports hit $24.6bn",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "BigGo Finance",
+          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1pZGZoTnpOYjI2MVh1RUNKSnNxV0pkTVZkQUdSelVXVThVMnJLV1Y5Mk1MR0FqbnBIVFIzanRHVjlodXVJWndpRUt3aDhxUHhqaUtlRUJMQThfTGhzUnh5VURCeFd3b1pwMzI2aFJVRXQtVTJBLWc?oc=5",
+          "title": "Vietnam Absorbs 14% of South Korea's Semiconductor Exports, Emerges as ASEAN Supply Chain Hub",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "Chosunbiz",
+          "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE13Y0NBOXpXS2tMdGRWaG5jUDlySVVHVV9BOHF5bTVPRDRDalBfU3Exa29qMVlZSjBSQ0RrMU9RbG9PMUZhN1FwWFQ3dTREcFFxd1Z5NnRfM2Vua3FOX2I3cDgyNmk5UVBhZDZ2dl91TFp2UnVIbkdrbVFB0gGOAUFVX3lxTFBMN0hMRE9wR3N0LTZ3V0ZCSWZ4ekxhN2dBTmlJMGRHbDQtTVlPWFdsMF9wNGpUVUFTY2Z4TUVTTkpxYTdhdnY3dGdUWUxNWTNFejVBWk1mX2ljSE92M0lQbkp1eVJGT2h0SWxsaXkySjc5SkZFRkJLWUFRdE9SeHpVUm5xcmNMb1d0cWNWNGc?oc=5",
+          "title": "Vietnam emerges as key hub for Korea's semiconductor supply chain",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false
+    },
+    {
+      "key": "245e789343",
+      "title": "Bright prospects for China-Asean AI cooperation",
+      "lang": "en",
+      "outlets": 2,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "asean"
+      ],
+      "sensitive": false,
+      "heat": 8.99,
+      "latest": "2026-12-07T23:39:36+00:00",
+      "refs": [
+        {
+          "source": "The Star",
+          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNR1BnTllyQ2l4MGpDbDhvOW1yTHJhbkZneVhRbEk1RllhWXlNTHpxS3JMUUNJV2lJS21YMXNfRTRRZWhNd212SVZRRDBLaWc4aDA0WjZTbFptQW14TXJpUDdldDdnSklRTXZxWGZvYmlrZW1XNnJGOUZQR3lBSW5kc28zZGh4RTU4eGt5Ymc0Sjl3anJlN0I5SVg0TXNORTZhR3pyaXRpRnU1VGdm?oc=5",
+          "title": "Bright prospects for China-Asean AI cooperation",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "China Daily",
+          "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBTalZKVGROSzZQRE82SGRVbTd4bFY5dEFOMTh0NElpTWhqMGxjN2dQVVhQWnRYWHBjMTRtZE52enJ5R1FIOWxwdmxkeGdoZ3lxOGtVMlNPM1puTU1UV3lGV3dRNTZrNV9UN29OTGZRNjZBSEF2UlN0QjBSR3RLUQ?oc=5",
+          "title": "Prospects bright for China-ASEAN FTA 3.0",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false
+    },
+    {
+      "key": "35b7b2e120",
+      "title": "Rhodium Tracks Chinese Data Center Expansion in Southeast Asia",
       "lang": "en",
       "outlets": 2,
       "growth": 0,
@@ -3359,20 +3668,105 @@
         "asean"
       ],
       "sensitive": false,
-      "heat": 8.5,
-      "latest": "2026-12-07T15:02:07+00:00",
+      "heat": 8.59,
+      "latest": "2026-12-07T18:56:00+00:00",
       "refs": [
         {
-          "source": "MLQ.ai",
-          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPbWZMRlViYnk3MTlGeUxLWVFEZGpOaUJKcEp2cGRTbmJZZFRkbVJobFdLVDh6UVVJV2g5eWtEZ3hoU3M1RjZPOGdKUWx5SjZwUDZFR1BPZEc1aFZFMHJCLXFPZFdNR2ZDeV9MekRyQlIweE91ZWJVekt4akc4MHBaOHdlT3NUZGF4c2xvcExNblNhUExoLXdhSUdOYnk?oc=5",
-          "title": "NYT analysis finds 29 of 85 big Southeast Asia data centers have China ties",
+          "source": "cwibc.co.id",
+          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9UY0t5aFdZX2tqeXEyNUVHYkF3V1YtTGZNRVcyWWRReElsTkozcUtJeVROcEFFVnJOMlFwWnloOEZOYURkNW1yNkZLV20zUFFla1NsRHZtMDVLQ1ZiTUNwMGExTDZKMzVuc0E?oc=5",
+          "title": "Rhodium Tracks Chinese Data Center Expansion in Southeast Asia",
           "origin": "news",
           "summary": ""
         },
         {
-          "source": "AI Weekly",
-          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPcUFRRGUyZkJqVTVENmdjMkpic2hQdXhBS3plVEZaRzVFVlJPZy02Ni0ya2NrempFVWhQX20tbG1vOHMtOXM2U0JYNXZodWNoNnJoTEdnalVLZFFZU09senZJeUFzcE9xZXZndzBZM29Ickc1T29DVEdsbDd0MUxmTWhLSVZVWE4tT056YjZR?oc=5",
-          "title": "NYT Finds 29 of 85 SE Asia AI Data Centers Have China Ties",
+          "source": "Limapagi",
+          "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9kdjkwV3ZDLUxzOTA1czRxMDlwQWRzSjBMVFJQYThyOFZIajVDRjlucVlqNlpBSFVway1zX0RiV25rYktPMi1NSGZkTFFqLVh5b2lfNXpKcUU2MmwtZzhKY3FCLUlyUWRwZFdxcTlma1JIMGU5enJIbQ?oc=5",
+          "title": "Rhodium Tracks Chinese Data Centre Expansion Across Southeast Asia",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false
+    },
+    {
+      "key": "81e72766cd",
+      "title": "Prince Norodom Sirivudh dies at 75",
+      "lang": "en",
+      "outlets": 3,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy",
+        "useful"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "sensitive": false,
+      "heat": 8.47,
+      "latest": "2026-12-07T17:29:12+00:00",
+      "refs": [
+        {
+          "source": "Khmer Times",
+          "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBMcy1adDNHSlFfcHI4dlByNnFOWnlKSzEycVU3ZlJucmZ6dHNXai1NdkhqOEFjdHRNYy0zeDhqdzdUQkgxS21JdVlYQmtyY2FQT1VVS3RwZ1lJcUs3amVCbVlxeURtWnZBYVd5Z3VXRWVzVWp6dDVsUXhLTHFzdzg?oc=5",
+          "title": "Prince Norodom Sirivudh dies at 75",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "The Star",
+          "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQakhfSnM3Q0lyWEN6eGZsZmk3WFZXRWcxaERZTjVxeGFkT3cxNVNRNDZUclIzMXZPY0pDTXhtcTVwWDNsbnYzUXNJWXdjTWpBSTFDMG01bjZvSExiQy1mRUNfOFFJSmVtaGJtLThLU0FmSzktSXB5Nm93TjhRbFBkMEMyNVY0MDBFbEFKaGZKQkFkc05NQllfZGk5ZS12LXNlQ3EwX0dkTmItZm56cV9td3I3bTBwS0JyLXZEajlVVUc5SGFMMWJFYkotdDdrbXc?oc=5",
+          "title": "Cambodian royal and former finance minister Norodom Sirivudh dies at 75",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "Cambodgemag",
+          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPdEUxdy1WVDVBUXFyMDZWcndnVy1UWUVtd3dsYUc2VktRZ0xhYWozWXkyWmMtUEpUODhrWWVJSjZfT1VjR0gwX1I0Y2V5LXRCSjVJekV3YXFVOVU2eEM0ZHY3Y1UxckVSN0M1elJpMEFZcnZab1F5UEFYVS1lS1d5NjRVenN3V0JO?oc=5",
+          "title": "Norodom Sirivudh, the diplomat prince, has died",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false
+    },
+    {
+      "key": "8f2cd84d75",
+      "title": "China-built C909 jet set for first scheduled flights on Bali-Darwin route",
+      "lang": "en",
+      "outlets": 3,
+      "growth": 1,
+      "tips": 0,
+      "topics": [
+        "travel"
+      ],
+      "countries": [
+        "indonesia"
+      ],
+      "sensitive": false,
+      "heat": 8.32,
+      "latest": "2026-12-07T09:36:19+00:00",
+      "refs": [
+        {
+          "source": "Straits Times – Asia",
+          "link": "https://www.straitstimes.com/asia/australianz/china-built-c909-jet-set-for-first-scheduled-flights-on-bali-darwin-route",
+          "title": "China-built C909 jet set for first scheduled flights on Bali-Darwin route",
+          "origin": "news",
+          "summary": "TransNusa plans five weekly Bali–Darwin flights from March 2027 with tickets for the route on sale."
+        },
+        {
+          "source": "Bangkok Post – Business",
+          "link": "https://www.bangkokpost.com/business/general/3367990/chinabuilt-c909-jet-set-for-first-scheduled-flights-to-australia",
+          "title": "China-built C909 jet set for first scheduled flights to Australia",
+          "origin": "news",
+          "summary": "HONG ​KONG - ⁠Indonesian airline TransNusa will ​start scheduled flights using China's Comac C909 ​regional jet between Denpasar ‌in Bali and Australia's northern city of Darwin from March next year, in the first regular passenger service to Australia using a Chinese-built commercial ​aircraft."
+        },
+        {
+          "source": "The Jakarta Post",
+          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPNlREMTJ1SlpSQ0VDQ003ZHgyRmVxZWFEcEtQcDBLeGhqUFRIbmpTYS1NbmhmazdqWXdqbWg1ZUd0M2xycnlIV0ZQU0dNclFiRDBSd040SnB0UkJGZE1fVVZwYmFNcExxWFVxeDFxTzJSZHZHUDh1OWJ3aHB1OW10NlU3YkdvVGVtQTJORWFuUENVdWZiVXo5aUZaUGhKVDBaNHo4R0FjV0ZpSXRrLUNhZDZwWmVpVlFWcmFr?oc=5",
+          "title": "TransNusa to pioneer China-built C909 scheduled flights to Australia",
           "origin": "news",
           "summary": ""
         }
@@ -3395,7 +3789,7 @@
         "asean"
       ],
       "sensitive": false,
-      "heat": 8.39,
+      "heat": 8.15,
       "latest": "2026-12-07T13:40:05+00:00",
       "refs": [
         {
@@ -3431,7 +3825,7 @@
         "asean"
       ],
       "sensitive": false,
-      "heat": 8.25,
+      "heat": 8.02,
       "latest": "2026-12-07T12:03:16+00:00",
       "refs": [
         {
@@ -3466,7 +3860,7 @@
         "cambodia"
       ],
       "sensitive": true,
-      "heat": 8.15,
+      "heat": 7.92,
       "latest": "2026-12-07T10:53:19+00:00",
       "refs": [
         {
@@ -3527,48 +3921,6 @@
       "official": true
     },
     {
-      "key": "1a9f6500b0",
-      "title": "Malaysia restarts search for missing MH370 airliner",
-      "lang": "en",
-      "outlets": 3,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "travel"
-      ],
-      "countries": [
-        "malaysia"
-      ],
-      "sensitive": false,
-      "heat": 7.74,
-      "latest": "2026-12-07T17:53:15+00:00",
-      "refs": [
-        {
-          "source": "Inquirer – Global Nation",
-          "link": "https://globalnation.inquirer.net/351623/malaysia-restarts-search-for-missing-mh370-airliner",
-          "title": "Malaysia restarts search for missing MH370 airliner",
-          "origin": "news",
-          "summary": "KUALA LUMPUR, Malaysia — Malaysia is resuming the search for Malaysia Airlines Flight MH370, the country’s transport ministry said Monday. The renewed search began Sunday and will be carried out on an intermittent basis for 60 days in the southern Indian Ocean by a deep-sea search vessel Armada 86-0"
-        },
-        {
-          "source": "Straits Times – Asia",
-          "link": "https://www.straitstimes.com/asia/se-asia/malaysia-confirms-search-for-missing-flight-mh370-under-way",
-          "title": "Malaysia says search for missing flight MH370 has resumed",
-          "origin": "news",
-          "summary": "Deep-sea search vessel Armada 86-05 will scour an area of the Southern Indian Ocean."
-        },
-        {
-          "source": "CNA Asia",
-          "link": "https://www.channelnewsasia.com/asia/search-missing-malaysia-airlines-mh370-plane-resumes-6607581",
-          "title": "Malaysia confirms search for missing flight MH370 underway",
-          "origin": "news",
-          "summary": "The renewed search for missing MH370 comes more than 12 years after the Malaysia Airlines plane disappeared with 239 people on board, leaving families still waiting for answers."
-        }
-      ],
-      "media": [],
-      "official": false
-    },
-    {
       "key": "d2becd6b31",
       "title": "ASEAN must turn declarations into regional resilience | The Straits Times - newspaper",
       "lang": "en",
@@ -3582,7 +3934,7 @@
         "asean"
       ],
       "sensitive": false,
-      "heat": 7.59,
+      "heat": 7.36,
       "latest": "2026-12-07T04:05:19+00:00",
       "refs": [
         {
@@ -3618,7 +3970,7 @@
         "asean"
       ],
       "sensitive": false,
-      "heat": 7.55,
+      "heat": 7.32,
       "latest": "2026-12-07T03:35:49+00:00",
       "refs": [
         {
@@ -3640,46 +3992,6 @@
       "official": false
     },
     {
-      "key": "f5debcc4b5",
-      "title": "SpaceX and Tesla end merger talks",
-      "lang": "en",
-      "outlets": 3,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 7.41,
-      "latest": "2026-12-07T13:57:00+00:00",
-      "refs": [
-        {
-          "source": "Bangkok Post – Business",
-          "link": "https://www.bangkokpost.com/business/general/3368034/spacex-and-tesla-end-merger-talks",
-          "title": "SpaceX and Tesla end merger talks",
-          "origin": "news",
-          "summary": "WASHINGTON (UNITED STATES) - SpaceX and Tesla were unable to reach an agreement on a merger and have terminated talks, according to a securities filing Monday, calling off what could have been one of the largest corporate tie-ups ever."
-        },
-        {
-          "source": "CNA Business",
-          "link": "https://www.channelnewsasia.com/business/tesla-spacex-elon-musk-merger-ends-6617781",
-          "title": "Tesla, SpaceX slam brakes on merger talks; Elon Musk's AI plans dented",
-          "origin": "news",
-          "summary": "Investors are now focusing on Tesla's standalone value, while SpaceX avoids the risk of overpaying for the deal."
-        },
-        {
-          "source": "Straits Times – Business",
-          "link": "https://www.straitstimes.com/business/companies-markets/tesla-spacex-call-off-merger-talks-after-valuation-deadlock",
-          "title": "Tesla, SpaceX call off merger talks after valuation deadlock",
-          "origin": "news",
-          "summary": "A successful deal would have ranked among the largest in history."
-        }
-      ],
-      "media": [],
-      "official": false
-    },
-    {
       "key": "e0b2fe79fc",
       "title": "South Korea, ASEAN Launch Third Round of FTA Upgrade Talks; 13 Areas, Including Supply Chains and Digital Trade, on Agenda",
       "lang": "en",
@@ -3693,7 +4005,7 @@
         "asean"
       ],
       "sensitive": false,
-      "heat": 7.22,
+      "heat": 7.0,
       "latest": "2026-12-06T23:37:50+00:00",
       "refs": [
         {
@@ -3751,6 +4063,54 @@
       "official": false
     },
     {
+      "key": "61cd20bc91",
+      "title": "រដ្ឋមន្រ្តី ឌិត ទីណា អបអរសាទរការសម្រេចបាននូវការនាំចេញអង្ករលើសពី ១លានតោន ជាលើកដំបូងរបស់កម្ពុជាទៅកាន់ពិភពលោក",
+      "lang": "km",
+      "outlets": 2,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "sensitive": false,
+      "heat": 6.31,
+      "latest": "2026-12-07T15:34:55+00:00",
+      "refs": [
+        {
+          "source": "Fresh News",
+          "link": "https://t.me/freshnewsasia/311666",
+          "title": "រដ្ឋមន្រ្តី ឌិត ទីណា អបអរសាទរការសម្រេចបាននូវការនាំចេញអង្ករលើសពី ១លានតោន ជាលើកដំបូងរបស់កម្ពុជាទៅកាន់ពិភពលោក",
+          "origin": "telegram",
+          "summary": "Join Channel & Reel CoolApp"
+        },
+        {
+          "source": "Vayo FM",
+          "link": "https://t.me/vayofm/67107",
+          "title": "ពិធីអបអរសាទរ និងថ្លែងអំណរគុណ នៃការខិតខំប្រឹងប្រែងចូលរួមសម្រេចបានការនាំចេញអង្ករលើសពី១លានតោន លើកដំបូងទៅកាន់ពិភពលោក។",
+          "origin": "telegram",
+          "summary": "ពិធីខាងលើនេះ ប្រព្រឹត្តទៅនៅរសៀលថ្ងៃទី៧ ខែធ្នូ ឆ្នាំ២០២៦ ក្រោមអធិបតីភាពលោកឧបនាយករដ្ឋមន្រី សុខ ចិន្តាសោភា និងមានការចូលរួមពីលោកស្រី ចម និម្មល រដ្ឋមន្រ្តីក្រសួងពាណិជ្ជកម្ម លោក ឌិត ទីណា រដ្ឋមន្រ្តីក្រសួងកសិកម្ម រុក្ខាប្រមាញ់ និង នេសាទ លោក ហែម វណ្ណឌី រដ្ឋមន្រ្តីក្រសួងឧស្សាហកម្ម វិទ្យាសាស្រ្ត បច្ចេកវិទ្យា "
+        }
+      ],
+      "media": [
+        {
+          "type": "photo",
+          "link": "https://t.me/freshnewsasia/311666",
+          "source": "Fresh News",
+          "published": "2026-12-07T15:34:55+00:00"
+        },
+        {
+          "type": "photo",
+          "link": "https://t.me/vayofm/67107",
+          "source": "Vayo FM",
+          "published": "2026-12-07T09:27:49+00:00"
+        }
+      ],
+      "official": false
+    },
+    {
       "key": "978a87c7a9",
       "title": "Chinabank chair emeritus Gilbert Dee dies at 91",
       "lang": "en",
@@ -3764,7 +4124,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 6.43,
+      "heat": 6.2,
       "latest": "2026-12-08T02:11:00+00:00",
       "refs": [
         {
@@ -3793,36 +4153,66 @@
       "official": false
     },
     {
-      "key": "02e14a9cc8",
-      "title": "Vietnam says $919 million Trump Tower project planned in Hanoi",
+      "key": "ae2fb8a685",
+      "title": "South Korean ski resorts struggle to open slopes amid warm weather",
       "lang": "en",
       "outlets": 2,
       "growth": 0,
       "tips": 0,
       "topics": [
-        "travel",
-        "economy"
+        "travel"
       ],
-      "countries": [
-        "vietnam"
-      ],
+      "countries": [],
       "sensitive": false,
-      "heat": 5.97,
-      "latest": "2026-12-07T20:42:00+00:00",
+      "heat": 5.86,
+      "latest": "2026-12-07T22:11:26+00:00",
       "refs": [
         {
-          "source": "Jing Daily",
-          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPOThuVWw2d1IwcGczeHdOWURFRE1tZmI0T3JBWVR3bkU4anp3WFgtMTlJN0h5T09XektFQnIyYzl5Y3BoRlpfZ3drM1R1QjBtMF9maDZVUjY5cXdBcTlteG1GdjkwTlZGSks2dHhzQkZrYmxfcHF1YlF3NEJlQTIwRG9Ieldja3dPM0U3RzlYS0YzSUU?oc=5",
-          "title": "Vietnam says $919 million Trump Tower project planned in Hanoi",
+          "source": "Borneo Bulletin",
+          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNajVBbVk5N0FSYXBKRV9WRGhRY05oOWhOMzJXRGc5Q2tSV0tGR0ZxRC03UmxDc0JRZkZ3Ymk4dDFDNmdveGVQOVhzUjlDMkhPSExqVHI0SVI3ZnhaaVdJTExLRDZHMUZwRlN4SHpMWFZpQTgwSVR1Vkk3LUY3WWphR2Q3Ul9UNF81SXBhcVFGM3pkRmd5SjZUT2N3d3RPUQ?oc=5",
+          "title": "South Korean ski resorts struggle to open slopes amid warm weather",
           "origin": "news",
           "summary": ""
         },
         {
-          "source": "VnExpress – Business",
-          "link": "https://e.vnexpress.net/news/business/property/hanoi-plans-86-story-trump-tower-worth-919m-5153375.html",
-          "title": "Hanoi plans 86-story Trump Tower worth $919M",
+          "source": "Straits Times – Asia",
+          "link": "https://www.straitstimes.com/asia/east-asia/south-korean-ski-resorts-struggle-to-open-slopes-amid-unusually-warm-weather",
+          "title": "South Korean ski resorts struggle to open slopes amid unusually warm weather",
           "origin": "news",
-          "summary": "Hanoi has unveiled plans to build a 360-meter Trump Tower at an estimated cost of VND23.87 trillion (US$919 million), potentially making it one of the city's tallest buildings."
+          "summary": "On the southern island of Jeju, temperatures hit 24 deg C on Dec 7, well above the historical average of around 8 deg C."
+        }
+      ],
+      "media": [],
+      "official": false
+    },
+    {
+      "key": "c5dc9d5db6",
+      "title": "Wall Street drops as AI growth worries mount, Tesla tumbles",
+      "lang": "en",
+      "outlets": 2,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 5.86,
+      "latest": "2026-12-07T22:08:40+00:00",
+      "refs": [
+        {
+          "source": "Straits Times – Business",
+          "link": "https://www.straitstimes.com/business/companies-markets/wall-street-drops-as-ai-growth-worries-mount-tesla-tumbles",
+          "title": "Wall Street drops as AI growth worries mount, Tesla tumbles",
+          "origin": "news",
+          "summary": "The Dow Jones Industrial Average fell 340.18 points, or 0.67%, to 50,420.61, the S&P 500 lost 74.53 points, or 1.02%, to 7,222.54."
+        },
+        {
+          "source": "CNA Business",
+          "link": "https://www.channelnewsasia.com/business/wall-street-us-stocks-nvidia-ai-tesla-6618636",
+          "title": "Wall Street drops as AI growth worries mount, Tesla tumbles",
+          "origin": "news",
+          "summary": "\"Today we're getting certainly a double whammy,\" said one analyst, pointing to the selloff in Tesla as well as Nvidia, which has provided financing to many companies in the AI space."
         }
       ],
       "media": [],
@@ -3841,7 +4231,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 5.95,
+      "heat": 5.72,
       "latest": "2026-12-07T20:26:28+00:00",
       "refs": [
         {
@@ -3877,7 +4267,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 5.78,
+      "heat": 5.54,
       "latest": "2026-12-07T18:20:00+00:00",
       "refs": [
         {
@@ -3913,7 +4303,7 @@
         "cambodia"
       ],
       "sensitive": false,
-      "heat": 5.76,
+      "heat": 5.53,
       "latest": "2026-12-07T06:10:00+00:00",
       "refs": [
         {
@@ -3949,7 +4339,7 @@
         "thailand"
       ],
       "sensitive": false,
-      "heat": 5.71,
+      "heat": 5.48,
       "latest": "2026-12-07T17:31:01+00:00",
       "refs": [
         {
@@ -3971,33 +4361,101 @@
       "official": false
     },
     {
-      "key": "c132768deb",
-      "title": "South Korean ambassador cites success of scam crackdown; invites president to visit Cambodia",
+      "key": "52471bb81d",
+      "title": "Why Hanoi Put A $919 Million Trump Tower On The Table During Tariff Talks",
       "lang": "en",
       "outlets": 2,
       "growth": 0,
       "tips": 0,
       "topics": [
-        "useful"
+        "economy"
       ],
       "countries": [
-        "cambodia"
+        "vietnam"
       ],
       "sensitive": false,
-      "heat": 5.52,
-      "latest": "2026-12-07T03:19:51+00:00",
+      "heat": 5.44,
+      "latest": "2026-12-07T17:06:16+00:00",
       "refs": [
         {
-          "source": "Asia News Network",
-          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPMWp1cENFNTMyZGp1WE05aS0wS3ZwQnhPNDlvbHNzVjc5RVU3bmJXc0hLRlBFanpqQTV0NDVVLVhKS0J2dWcyR0lJakhoaW02RlUwNWpycE5tNVFOWGxDeC11Y3lJcThWRzNqTDlFX1UyV2NheVhFZUZvQUZaMUljcUYxT3ctY3pUV0dNa0MwSThBZWNad1ZJUExVaVYtR21CdkxqVzhjWnNWaEg0T3d3NUoyeWF0dFdk?oc=5",
-          "title": "South Korean ambassador cites success of scam crackdown; invites president to visit Cambodia",
+          "source": "ИФЗ РАН",
+          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPcFFaQ1o1TDJxWW4tVElheGtzdnRRXzFkOFVGaWpRYzcxb1lBVy1QcGJ4eWZWSW9kYzZXcERHLWl4dXItREJLYmtFT2FjSUp1MDVqRXl3MGZ3OXNzd1ZsMFhTTkFNMnNmcjdBMW9QM0QwcW5Nd2wwcDhVZDhHV2R6cU13VQ?oc=5",
+          "title": "Why Hanoi Put A $919 Million Trump Tower On The Table During Tariff Talks",
           "origin": "news",
           "summary": ""
         },
         {
-          "source": "The Star",
-          "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQRDU5U3hUWl9VMFhYM1RpNWcyQmVtdW5vV01uTDdjdkp0MVpKOFpYdUNCV0xDcDA0blhZWHRUTUFPOUtTVzkyaW5mcXRmNU0xN0FBMGNKa0hqaXJ5TUVkRmFmN1Z4M0M2ekphTHlqZ25fQXNrbDhBRGZtSHJhMXBPMzliaWJyczBkVm5OMkRMNG5Qb0UwWk5IbWREUi1qb002QUMwQTAzV0NuYVVvdjczS09fT1o0cktYSXY2SVo3TTFmQjVUcFlOTW91TU5meENLSFNrSjRMcWtON2RHbzM2TWhWaDVDLU1pbXc?oc=5",
-          "title": "South Korean ambassador cites success of scam crackdown; invites president to visit Cambodia",
+          "source": "VnExpress – Business",
+          "link": "https://e.vnexpress.net/news/business/property/hanoi-plans-86-story-trump-tower-worth-919m-5153375.html",
+          "title": "Hanoi plans 86-story Trump Tower worth $919M",
+          "origin": "news",
+          "summary": "Hanoi has unveiled plans to build a 360-meter Trump Tower at an estimated cost of VND23.87 trillion (US$919 million), potentially making it one of the city's tallest buildings."
+        }
+      ],
+      "media": [],
+      "official": false
+    },
+    {
+      "key": "0e9eaf528b",
+      "title": "KNF attack: Cement exports to Myanmar halted",
+      "lang": "en",
+      "outlets": 2,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "myanmar"
+      ],
+      "sensitive": false,
+      "heat": 5.43,
+      "latest": "2026-12-07T16:57:16+00:00",
+      "refs": [
+        {
+          "source": "Daily Times Of Bangladesh",
+          "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPVHFPSGNudUwxNGtjek5FSVdybHZSdDZaMWcwTHZ4OUwzcnFkX2ZrSGpScDVTRjFLTkxWNUVnU00xdG9iNGZpclZOMHRBS0JnSkZmVVI2bjM3WlZFSV9ELVU0eHRjWjh2NXhWVUJvRTVtT3Vja0doQkZaTzM4Nk1TeFJ1UnA?oc=5",
+          "title": "KNF attack: Cement exports to Myanmar halted",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "Daily Observer",
+          "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTFBsSkJiSnVvWWczUHYxcGo4bVJDS1FmSTJ2Y1NSYzdMdldvcjlldUVWc0RqTDNfclpsamRockVCeU1LcVFVeHA4cjVn?oc=5",
+          "title": "Cement exports to Myanmar halted at Teknaf after KNF attack",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false
+    },
+    {
+      "key": "c3ad328e34",
+      "title": "PSA: Rice stocks up 10.3% year-on-year in November",
+      "lang": "en",
+      "outlets": 2,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 5.36,
+      "latest": "2026-12-07T16:08:00+00:00",
+      "refs": [
+        {
+          "source": "Panay News",
+          "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQRm8yTHBlVEdjYVc5VFk2aXdCZVdYOVU0d1ZvN1cyYWJkaWhyNVY0R2VEVUxCRWNISU1sUk9CRENXdXl6UUxaV24wOHFTVDY5RGp6VE5ZREJtbkdvVWhWT0R2aGRpRTdkU1dXZkMxR1lmMDBZLS1Uam9mNjUtTF9IQg?oc=5",
+          "title": "PSA: Rice stocks up 10.3% year-on-year in November",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "GMA Network",
+          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOcWo5bGlTRDB0YjQ2LUY2TEpzMG5DcXAtamVXUm9ReVFta0Y0Z3FidjNMQjNYTVJpMERaaFlPZExWTS1vZzRTZ25vSGxZV3hBUWgzRG1wVHhsZ1NDYUhnOXpuUFViX3RrZlAxb2hqMmFwdmF5M2czOTM0MWFXRVBVRWVlTFNXLXNNb0N2SzFLVDN6Z3NWeUNaWlRNdHI4YUFkUzZ0VWRrOTJiUVJac0Q1YUJB0gG3AUFVX3lxTFBmM3hERGxGWXBLb2x1eGJXNGEyX1U0UGEya0FURnR4dGN3aEV4a0tBTmZjNG5admhLcmhuREx1ZXRQZjZGZkIyaUFLVUh1bVlGc0lVd2pOQXl3OG5FYXRpaGwwSTlUbnQ5bnpZM244X2loclYtSG9OeDFUekdDckhWSC1qZS1WNkJRNldiXy1SbDNod2dKWmFaQ1Q2UmtlRW9XR25QTlFrcXplajh5aE9VaEY2TDFHNA?oc=5",
+          "title": "PH rice stocks up 10.3% year-on-year in November — PSA",
           "origin": "news",
           "summary": ""
         }
@@ -4018,7 +4476,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 5.45,
+      "heat": 5.22,
       "latest": "2026-12-07T14:29:33+00:00",
       "refs": [
         {
@@ -4040,6 +4498,39 @@
       "official": false
     },
     {
+      "key": "f5debcc4b5",
+      "title": "SpaceX and Tesla end merger talks",
+      "lang": "en",
+      "outlets": 2,
+      "growth": -1,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 5.18,
+      "latest": "2026-12-07T13:57:00+00:00",
+      "refs": [
+        {
+          "source": "Bangkok Post – Business",
+          "link": "https://www.bangkokpost.com/business/general/3368034/spacex-and-tesla-end-merger-talks",
+          "title": "SpaceX and Tesla end merger talks",
+          "origin": "news",
+          "summary": "WASHINGTON (UNITED STATES) - SpaceX and Tesla were unable to reach an agreement on a merger and have terminated talks, according to a securities filing Monday, calling off what could have been one of the largest corporate tie-ups ever."
+        },
+        {
+          "source": "Straits Times – Business",
+          "link": "https://www.straitstimes.com/business/companies-markets/tesla-spacex-call-off-merger-talks-after-valuation-deadlock",
+          "title": "Tesla, SpaceX call off merger talks after valuation deadlock",
+          "origin": "news",
+          "summary": "A successful deal would have ranked among the largest in history."
+        }
+      ],
+      "media": [],
+      "official": false
+    },
+    {
       "key": "92ba664fcc",
       "title": "Da Cheng Galaxy HKEX Bursa Malaysia Large Cap ETF Lists on Bursa Malaysia as First ETF to Track a Hong Kong-Malaysia Cross-Market Index and Among the First Listed in Both Markets",
       "lang": "en",
@@ -4053,7 +4544,7 @@
         "malaysia"
       ],
       "sensitive": false,
-      "heat": 5.32,
+      "heat": 5.08,
       "latest": "2026-12-07T12:49:48+00:00",
       "refs": [
         {
@@ -4088,7 +4579,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 5.28,
+      "heat": 5.05,
       "latest": "2026-12-07T12:24:20+00:00",
       "refs": [
         {
@@ -4110,11 +4601,46 @@
       "official": false
     },
     {
+      "key": "6fc245e9d2",
+      "title": "Malaysia Offers Halal Certification Expertise to Georgia",
+      "lang": "en",
+      "outlets": 2,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "malaysia"
+      ],
+      "sensitive": false,
+      "heat": 5.05,
+      "latest": "2026-12-07T12:23:00+00:00",
+      "refs": [
+        {
+          "source": "Wisevoter",
+          "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPOVJkbGJPMHhQZF9hYWlDQ0NsSTlBTlpoTUt4MFBXZm95aUJ0Z3VJOTBuNk5NdEZoZ0NVWmJOUGhXZGt6NDByU1BvUXJCQ3E5QzNQQ05BRnljWjVXdThoZmJsSklsWFgzeDdkbnB4OXFZVTd1UVlybV9BZDBDZ1hDd3ZnWlp5MUE?oc=5",
+          "title": "Malaysia Offers Halal Certification Expertise to Georgia",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "خبرگزاری بین المللی قرآن",
+          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPbmZ4TmxwOGc3QU50UmlDaDdiM1BRT1hxZXp1QkZfYWpYNzVLU3p2cWliSWtPZThIRmZqMlZrN1JSd2VZQ0t4aWFFRnd6WnBhUUJCZXRWcTllTjlWclVGVTJkWG1VSmFkZW1QVzJRSVRMeGpiZlpUaWVwdWJRdlR3X19TbG5zX2V2b1VYcXBZZnNBNjk1OXc?oc=5",
+          "title": "Malaysia to Share Halal Certification Know-How with Georgia",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false
+    },
+    {
       "key": "21291d8628",
       "title": "Record-setting 102kg fish released into Tonle Sap",
       "lang": "en",
       "outlets": 2,
-      "growth": -1,
+      "growth": 0,
       "tips": 0,
       "topics": [
         "useful",
@@ -4124,7 +4650,7 @@
         "cambodia"
       ],
       "sensitive": false,
-      "heat": 5.26,
+      "heat": 5.03,
       "latest": "2026-12-07T00:08:32+00:00",
       "refs": [
         {
@@ -4147,41 +4673,6 @@
           "title": "Record-breaking 102kg giant barb released into Cambodia's Tonle Sap River to welcome 2027",
           "origin": "news",
           "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false
-    },
-    {
-      "key": "8f2cd84d75",
-      "title": "China-built C909 jet set for first scheduled flights on Bali-Darwin route",
-      "lang": "en",
-      "outlets": 2,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "travel"
-      ],
-      "countries": [
-        "indonesia"
-      ],
-      "sensitive": false,
-      "heat": 5.05,
-      "latest": "2026-12-07T09:36:19+00:00",
-      "refs": [
-        {
-          "source": "Straits Times – Asia",
-          "link": "https://www.straitstimes.com/asia/australianz/china-built-c909-jet-set-for-first-scheduled-flights-on-bali-darwin-route",
-          "title": "China-built C909 jet set for first scheduled flights on Bali-Darwin route",
-          "origin": "news",
-          "summary": "TransNusa plans five weekly Bali–Darwin flights from March 2027 with tickets for the route on sale."
-        },
-        {
-          "source": "Bangkok Post – Business",
-          "link": "https://www.bangkokpost.com/business/general/3367990/chinabuilt-c909-jet-set-for-first-scheduled-flights-to-australia",
-          "title": "China-built C909 jet set for first scheduled flights to Australia",
-          "origin": "news",
-          "summary": "HONG ​KONG - ⁠Indonesian airline TransNusa will ​start scheduled flights using China's Comac C909 ​regional jet between Denpasar ‌in Bali and Australia's northern city of Darwin from March next year, in the first regular passenger service to Australia using a Chinese-built commercial ​aircraft."
         }
       ],
       "media": [],
@@ -4238,7 +4729,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 4.98,
+      "heat": 4.75,
       "latest": "2026-12-07T08:47:31+00:00",
       "refs": [
         {
@@ -4260,6 +4751,41 @@
       "official": false
     },
     {
+      "key": "ed2f8cab19",
+      "title": "The State of the Nation: Fresh round of US tariffs poses limited near-term threat to Malaysia’s exports",
+      "lang": "en",
+      "outlets": 2,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "malaysia"
+      ],
+      "sensitive": false,
+      "heat": 4.68,
+      "latest": "2026-12-07T08:00:00+00:00",
+      "refs": [
+        {
+          "source": "KLSE Screener",
+          "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNWFhCemJ6LUJvYTZrSWFzdWtocE1aUEpGdk5iSDgwQzBIbkhfYWVGVGRuREN6Z0JCTDY5SXd0d2hMSElKRllUelMzNnZRaWR3b20tWG1HSGdXMFgtYkRaQXM0alpLNF9yU2VrV0xGbWdJeDZIblk3R09KOUtHamg5S1Q0MXhxejNXTXBlVndVOGFZYVduQ3VHdUl6SGZyOFBQS0hxSWJ0a0lXcHVPeE9IZkR6dkNDejlJd3ViSlFiVXdnMTRVNWR2VnlkMnhmZnBQQl9jQ1ZFMFNpb3NhXzhBam55bDk1MmM?oc=5",
+          "title": "The State of the Nation: Fresh round of US tariffs poses limited near-term threat to Malaysia’s exports",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "The Edge Malaysia",
+          "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9SbHFWOXBMNkFib1NNQ2liZjJCanFwNEZaUWYza1MxOU9uQnZyNDBmMnY2azBmWFlJLUZVV1g5RnY1d1hYUDJqX0pnOS01cmow?oc=5",
+          "title": "The State of the Nation: Fresh round of US tariffs poses limited near-term threat to Malaysia’s exports",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false
+    },
+    {
       "key": "ca8650adeb",
       "title": "TWSE deepens Taiwan-Singapore capital market ties",
       "lang": "en",
@@ -4273,7 +4799,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 4.72,
+      "heat": 4.49,
       "latest": "2026-12-07T05:42:39+00:00",
       "refs": [
         {
@@ -4306,7 +4832,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 4.62,
+      "heat": 4.38,
       "latest": "2026-12-07T04:24:53+00:00",
       "refs": [
         {
@@ -4342,7 +4868,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 4.61,
+      "heat": 4.37,
       "latest": "2026-12-07T04:18:44+00:00",
       "refs": [
         {
@@ -4379,7 +4905,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 4.5,
+      "heat": 4.27,
       "latest": "2026-12-07T03:02:29+00:00",
       "refs": [
         {
@@ -4421,7 +4947,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 4.49,
+      "heat": 4.26,
       "latest": "2026-12-07T02:56:20+00:00",
       "refs": [
         {
@@ -4456,7 +4982,7 @@
         "malaysia"
       ],
       "sensitive": false,
-      "heat": 4.38,
+      "heat": 4.14,
       "latest": "2026-12-07T01:33:00+00:00",
       "refs": [
         {
@@ -4472,6 +4998,75 @@
           "title": "Penang, Phu Quoc among best places in Asia to travel in 2027",
           "origin": "news",
           "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false
+    },
+    {
+      "key": "335e3be2f3",
+      "title": "Malaysia to diversify investment sources amid potential US chip curbs, says economy minister",
+      "lang": "en",
+      "outlets": 2,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy",
+        "invest"
+      ],
+      "countries": [
+        "malaysia"
+      ],
+      "sensitive": false,
+      "heat": 4.14,
+      "latest": "2026-12-07T01:27:37+00:00",
+      "refs": [
+        {
+          "source": "Asia News Network",
+          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZkt3eEZPX1R5blBsUENNX1UtZnBrUlVfd09hZzZqbXk4dDdwX01peENicFVRZTJ2T3d5VkxGT2lRSzJrUDF1TnkwRXF6clhOQlU5ZmhKTmlQSlc5MHRVNm1uTjZUR2h3RmpvOE5jRV9VcE1YbGtBTEhQVndSbkZHdXZidHNLTWFWb3VsUkMwOFlLaklPMno5eDQ2aTlpdENWNTdnZlRTQ0RDLVlXRmQ3MDZ4WGdGWW9u?oc=5",
+          "title": "Malaysia to diversify investment sources amid potential US chip curbs, says economy minister",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "The Star",
+          "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQSkRwOEIxODRQSTM2ZExScWNHOFl2NGZMcnp2TnJCTG9EbExUeVY0ZXVwa2U0NDZ4TTNFcWlSM2kxQUNNd1FudGpXLVRkQVBPUXBXSW52WWVjNjlIQXQ2dkFaZTJRRlAxTU1TWHJvdjlzcVpJNFNhWHNpTzBHNGM2MTBMVW4zMWJkckZnaEdFU3NVM2NmRDhlM0xFTDcyNEU1ZUpyc3Rsd0d1VWdhU0JOek5Rcl80R3JYWXJ0a01BT1hQSzJObmxFY1hn?oc=5",
+          "title": "Malaysia to diversify investment sources amid potential US chip curbs, says Akmal",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false
+    },
+    {
+      "key": "65698c78c0",
+      "title": "Fed expected to raise rates as inflation bites",
+      "lang": "en",
+      "outlets": 2,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 4.0,
+      "latest": "2026-12-06T21:03:57+00:00",
+      "refs": [
+        {
+          "source": "Borneo Bulletin",
+          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxORlU2VHNEUHFLaTREb3ZaUVhvZHZDUzYtd3FuVEpZZEN4cVExWE5yc19pN0RoVDBOQ0phNHhIUDg1d2dpdVVTdmM2RTdmUEdSN2hQbklNOWJqYUNoSWVWSHVtTEN3ZFFfQW5kUkxyTHc3ejczNTBmaGdMc2NXMWd3bl9sWQ?oc=5",
+          "title": "Fed expected to raise rates as inflation bites",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "Straits Times – Business",
+          "link": "https://www.straitstimes.com/business/us-federal-reserve-expected-to-raise-rates-as-inflation-bites",
+          "title": "US Federal Reserve expected to raise rates as inflation bites",
+          "origin": "news",
+          "summary": "The central bank’s Federal Open Market Committee will begin a two-day meeting on Dec 8."
         }
       ],
       "media": [],
