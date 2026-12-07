@@ -1,6 +1,6 @@
 name: Talking points radar
 
-# Twice a day: finds the stories several independent outlets are covering (no AI), sends the list to your
+# Three times a day (06:47, 14:47, 18:47 Cambodia): finds the stories several independent outlets are covering (no AI), sends the list to your
 # Telegram chat, saves it in data/radar.md and publishes it on the website (docs/radar.json, ⚠️ stories excluded).
 # Run it any time: Actions > Talking points radar > Run workflow.
 # GitHub sometimes skips scheduled runs, so each run has three backups (40, 90 and 140 minutes later) that does nothing
@@ -15,6 +15,9 @@ on:
     - cron: "27 8 * * *"      # 15:27 backup
     - cron: "17 9 * * *"      # 16:17 backup
     - cron: "7 10 * * *"      # 17:07 backup
+    - cron: "47 11 * * *"     # 18:47 Cambodia time: evening run, up to 5 new stories (added 7 Dec)
+    - cron: "37 12 * * *"     # 19:37 backup
+    - cron: "27 13 * * *"     # 20:27 backup
   workflow_dispatch:
     inputs:
       auto:
@@ -45,11 +48,11 @@ jobs:
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, datetime as d
           try:
-              # skip only if the radar already ran since THIS slot started (06:47 / 14:47 Cambodia = 23:47 / 07:47 UTC);
+              # skip only if the radar already ran since THIS slot started (06:47 / 14:47 / 18:47 Cambodia = 23:47 / 07:47 / 11:47 UTC);
               # a run started by hand earlier in the day must never cancel the next timed run (lesson of 5 Dec 2026)
               u = d.datetime.fromisoformat(json.load(open("data/radar.json"))["updated"])
               now = d.datetime.now(d.timezone.utc)
-              slots = [now.replace(hour=h, minute=47, second=0, microsecond=0) - d.timedelta(days=k) for k in (0, 1) for h in (23, 7)]
+              slots = [now.replace(hour=h, minute=47, second=0, microsecond=0) - d.timedelta(days=k) for k in (0, 1) for h in (23, 7, 11)]
               start = max(t for t in slots if t <= now) - d.timedelta(minutes=15)
               print("skip=" + ("true" if u >= start else "false"))
           except Exception:

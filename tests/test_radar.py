@@ -537,3 +537,25 @@ def test_new_stories_come_from_the_whole_pool_not_only_the_digest_lists(tmp_path
     d2["lists"] = {"km": [], "en": [s for s in d2["pool"] if "ice" in s["title"]]}   # digest shows only the old story
     s2 = R.publish(d2, LOOSE)
     assert any("bus" in s["title"] for s in s2["stories"]) and s2["new"] == 1
+
+
+def test_evening_run_takes_up_to_five(monkeypatch):
+    """Mak, 7 Dec: the 18:47 evening run adds up to 5 new stories; morning and afternoon runs 8."""
+    import datetime as real
+    from khmerasian import dedupe
+
+    class Fake(real.datetime):
+        hour_utc = 0
+
+        @classmethod
+        def now(cls, tz=None):
+            return real.datetime(2026, 12, 7, cls.hour_utc, 47, tzinfo=real.timezone.utc)
+
+    monkeypatch.setattr(real, "datetime", Fake)
+    rc = {"new_per_run": 8, "new_per_run_evening": 5}
+    Fake.hour_utc = 11          # 18:47 Cambodia
+    assert dedupe.per_run(rc) == 5
+    Fake.hour_utc = 7           # 14:47 Cambodia
+    assert dedupe.per_run(rc) == 8
+    Fake.hour_utc = 23          # 06:47 Cambodia
+    assert dedupe.per_run(rc) == 8

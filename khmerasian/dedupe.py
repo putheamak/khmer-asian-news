@@ -60,12 +60,21 @@ def region(s: dict, cfg: dict) -> str:
     return "western"
 
 
+def per_run(rc: dict) -> int:
+    """New stories this run: `new_per_run`, or `new_per_run_evening` for the evening run (17:00–23:59 Cambodia, Mak 7 Dec)."""
+    import datetime as _d
+    h = (_d.datetime.now(_d.timezone.utc) + _d.timedelta(hours=7)).hour
+    if 17 <= h and "new_per_run_evening" in rc:
+        return rc["new_per_run_evening"]
+    return rc.get("new_per_run", 10)
+
+
 def pick_by_quota(cands: list[dict], cfg: dict) -> list[dict]:
     """Choose this run's NEW talking points: Cambodia 40%, Asia 40%, Western 20% of `radar: new_per_run`.
     Candidates come best-first; a region without enough stories leaves its places to the others (Cambodia and
     Asia first; Western never gets more than its share)."""
     rc = cfg.get("radar") or {}
-    n = rc.get("new_per_run", 10)
+    n = per_run(rc)
     share = (cfg.get("regions") or {}).get("quota") or {"cambodia": 0.4, "asia": 0.4, "western": 0.2}
     want = {r: round(n * q) for r, q in share.items()}
     by = {r: [c for c in cands if c["region"] == r] for r in share}
@@ -217,7 +226,7 @@ def fill_from_singles(chosen: list[dict], singles: list[dict], old: list[dict], 
     """Fill the Asia / Western places of this run that 3-outlet stories could not fill."""
     rc = cfg.get("radar") or {}
     share = (cfg.get("regions") or {}).get("quota") or {"cambodia": 0.4, "asia": 0.4, "western": 0.2}
-    n = rc.get("new_per_run", 10)
+    n = per_run(rc)
     have = {r: sum(1 for c in chosen if not c.get("_known") and c.get("region") == r) for r in share}
     need = {r: max(0, round(n * share[r]) - have[r]) for r in ("asia", "western") if r in share}
     if not sum(need.values()) or not singles or rc.get("singles", True) is False:

@@ -19,7 +19,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: khmerasian
+  group: watch            # own queue: the evening radar starts at the same minute (a shared queue could drop one)
   cancel-in-progress: false
 
 jobs:

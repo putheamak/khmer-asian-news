@@ -26,7 +26,8 @@ const URL_IN_TEXT = /https?:\/\/|www\.|t\.me\/|\b[a-z0-9-]+\.(?:com|net|org|kh|m
 //   radar: 06:47 + backups 07:47, 08:47 · 14:47 + backups 15:47, 16:47 (Cambodia time; 2nd slot moved from 16:47 on 5 Dec)
 //   Watch tonight: 18:47 + backup 19:47
 export const JOBS = { 23: ["radar.yml"], 0: ["radar.yml"], 1: ["radar.yml"],
-  7: ["radar.yml"], 8: ["radar.yml"], 9: ["radar.yml"], 11: ["watch.yml"], 12: ["watch.yml"] };
+  7: ["radar.yml"], 8: ["radar.yml"], 9: ["radar.yml"], 11: ["watch.yml", "radar.yml"], 12: ["watch.yml", "radar.yml"],
+  13: ["radar.yml"] };   // 11–13 UTC: evening radar 18:47 Cambodia + backups (7 Dec)
 async function startJob(time, env) {
   const list = JOBS[new Date(time).getUTCHours()] || [];
   if (!env.GH_DISPATCH_TOKEN) return;

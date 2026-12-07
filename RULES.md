@@ -183,3 +183,11 @@ When Mak gives a new rule, add it here (with the date) in the same session.
 - Phones (Mak, 7 Dec 20:59): Share opens the same row as on computers (Telegram · Facebook · Copy link · More…). The
   Facebook button uses facebook.com/sharer with the story's own link. "More…" = phone share menu with the link only
   (sending a title too made the Facebook app keep showing the first story).
+
+## Evening radar run (Mak, 7 Dec 22:57)
+- Three runs a day: 06:47 (8 new), 14:47 (8 new), 18:47 evening (UP TO 5 new, never padded with weak stories) = about 20 a day.
+  Evening backups 19:37 and 20:27 (GitHub) plus the Cloudflare timer at 19:47 and 20:47. Same skip rule: a backup does
+  nothing if the radar already ran since 18:32.
+- A quiet evening with fewer than 5 good stories is honest, not a failure (the "every run must bring new stories"
+  lesson applies in full to the morning and afternoon runs). Review after two weeks (around 21 Dec).
+- Watch has its own run queue (it starts at the same minute as the evening radar).
