@@ -148,3 +148,7 @@ When Mak gives a new rule, add it here (with the date) in the same session.
 
 ## Tabs on a computer (7 Dec)
 - Any row that swipes left-right on a phone must also move on a computer: ‹ › arrows, mouse wheel and drag.
+
+## Icons (7 Dec)
+- All buttons, labels and menus use the site's own modern line icons (svg, same style as the side menu), never emoji.
+  New UI needs an icon: add it to IC in index.html and use ic("name"). Emoji inside story text and country flags stay.
