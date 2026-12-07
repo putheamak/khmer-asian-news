@@ -173,3 +173,10 @@ When Mak gives a new rule, add it here (with the date) in the same session.
 - Share links follow the page language and the editor's hand edits (Mak, 7 Dec): copied on the Khmer site = Khmer card
   and Khmer words; on the English site (?l=en) = English card (<id>.en.jpg) and words, and it opens the English site.
   An edit or undo by the editor remakes the cards at once (the post server starts "Share cards").
+
+## Sharing confirmed (Mak, 7 Dec 20:42) — keep it this way
+- Mak tested the share links on Facebook and confirmed they work. This setup is now the standard; do not change it
+  without asking Mak: /s/<id> links, story cards (headline over photo / words card, Khmer + English), readers' posts
+  by the PREVIEW RULES above, cards made only by the "Share cards" job, fresh ?v= on every copied link.
+- After any change that touches sharing: run "Share link check" (id = all); all links must be ✅ or ↪ before saying done.
+- When testing a link Facebook has already seen, change the ending (?v=t2…): Facebook keeps its first copy.
