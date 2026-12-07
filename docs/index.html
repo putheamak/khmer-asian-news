@@ -6,6 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a2f9e">
 <title>Khmer-Asian News</title>
+<meta property="og:type" content="website"><meta property="og:site_name" content="ខ្មែរ-អាស៊ី · Khmer-Asian News">
+<meta property="og:title" content="ខ្មែរ-អាស៊ី · Khmer-Asian News"><meta property="og:description" content="ព័ត៌មានអាស៊ីអាគ្នេយ៍ ជាភាសាខ្មែរ — Southeast Asia news, Khmer first.">
+<meta property="og:image" content="https://putheamak.github.io/khmer-asian-news/cards/site.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&display=swap" rel="stylesheet">
@@ -460,7 +464,8 @@ const t=k=>T[lang][k];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const on=(p,k)=>!!(mine[p.id]&&mine[p.id][k]);
 
-const url=p=>location.origin+location.pathname+"#"+p.id;
+const shareURL=id=>API?API+"/s/"+encodeURIComponent(id):location.origin+location.pathname+"#"+id;   // /s/<id>: big preview card on Facebook, Telegram… (7 Dec)
+const url=p=>shareURL(p.id);
 function toast(m){const el=document.getElementById("toast");el.textContent=m;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),1800)}
 function acts(p){const nc=ccount(p.id),nl=lcount(p.id),nr=COUNTS.reposts&&COUNTS.reposts[p.id]||0,lk=on(p,"like"),bm=on(p,"bm"),rp=on(p,"rp"),so=shareFor===p.id;
  return `<div class="actw" data-aw="${esc(p.id)}"><div class="acts">
@@ -938,7 +943,7 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],
   if(await storyAction(CMP.key,body,t("rSaved"))){CMP=null;drawComposer()}else{CMP.busy=false;drawComposer()}return}
  if(d.a==="srevert"){e.stopImmediatePropagation();closeMenus();const was=FLAGS[d.id];if(await storyAction(d.id,{action:was==="removed"?"show":"revert"},t(was==="removed"?"rUnhidden":"rReverted"))&&was==="removed")render();return}
  if(d.a==="shide"){e.stopImmediatePropagation();closeMenus();if(await storyAction(d.id,{action:"remove"},t("rHidden")))render();return}
- if(d.a==="rcopy"){e.stopImmediatePropagation();const u=location.origin+location.pathname+"#"+d.id;try{navigator.clipboard.writeText(u).then(()=>toast(t("copied")))}catch(x){toast(u)}closeMenus();return}
+ if(d.a==="rcopy"){e.stopImmediatePropagation();const u=shareURL(d.id);try{navigator.clipboard.writeText(u).then(()=>toast(t("copied")))}catch(x){toast(u)}closeMenus();return}
  if(d.a==="addhash"){e.stopImmediatePropagation();CMP.text=(document.getElementById("cTxt")||{}).value||CMP.text;CMP.hashOpen=true;drawComposer();insertAtCursor("#");return}
  if(d.a==="hashpick"){e.stopImmediatePropagation();const ta=document.getElementById("cTxt");if(ta&&/#$/.test(ta.value.slice(0,ta.selectionStart)))ta.value=ta.value.slice(0,ta.selectionStart-1)+ta.value.slice(ta.selectionStart),ta.setSelectionRange(ta.value.length,ta.value.length);insertAtCursor("#"+d.h+" ");return}
  if(d.a==="pickfile"){e.stopImmediatePropagation();CMP.text=(document.getElementById("cTxt")||{}).value||CMP.text;const f=document.getElementById("cFile");if(f)f.click();return}
@@ -954,7 +959,7 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],
  if(d.a==="csend"){sendPost();return}
  if(d.a==="pmenu"){e.stopImmediatePropagation();const m=el.nextElementSibling;const open=m&&m.hidden;closeMenus();if(m&&open){m.hidden=false;el.setAttribute("aria-expanded","true")}return}
  if(d.a==="pedit"){e.stopImmediatePropagation();closeMenus();const p=[...UPOSTS,...MODQ,...((PROF&&PROF.posts)||[])].find(x=>x.id===+d.id);if(p)editComposer(p);return}
- if(d.a==="pcopy"){e.stopImmediatePropagation();const u=location.origin+location.pathname+"#u"+d.id;try{navigator.clipboard.writeText(u).then(()=>toast(t("copied")))}catch(x){toast(u)}closeMenus();return}
+ if(d.a==="pcopy"){e.stopImmediatePropagation();const u=shareURL("u"+d.id);try{navigator.clipboard.writeText(u).then(()=>toast(t("copied")))}catch(x){toast(u)}closeMenus();return}
  if(d.a==="testsign"){const r=await api("/api/auth/test",{method:"POST",body:{name:lang==="km"?"អ្នកសាកល្បង":"Test reader"}});ME=r.user;if(CMP&&CMP.kind==="signin")CMP=null;drawComposer();if(!ME.setup)askSetup();else if(AFTER_SIGN==="mypage"){AFTER_SIGN=null;goMyPage();return}render();return}
  if(d.a==="signin"){e.stopImmediatePropagation();openComposer("signin");return}
  if(d.a==="logout"){await api("/api/logout",{method:"POST"}).catch(()=>{});SESSION=null;ME=null;try{localStorage.removeItem("kan_session")}catch(err){}view="home";render();return}
@@ -1119,7 +1124,7 @@ document.addEventListener("click",e=>{
  if(d.a==="ep"&&d.s){const w=allPicks().find(x=>x.id===d.s);const n=+d.n;if(w&&n>=1&&n<=w.episodes.length){setProg(w,n);playing.add(w.id);const a=document.getElementById("wc-"+w.id);if(a)a.outerHTML=wCard(w)}return}
  if(d.a==="play"&&d.id){playing.add(d.id);const w=allPicks().find(x=>x.id===d.id);const box=document.getElementById("wp-"+d.id);if(box&&w){box.innerHTML=wCard(w).match(/<iframe[\s\S]*?<\/iframe>/)[0];box.classList.add("on")}return}
  if(d.a==="trmore"){trendAll=!trendAll;render();return}
- if(d.a==="copy"){const u=location.origin+location.pathname+"#"+d.id;try{navigator.clipboard.writeText(u).then(()=>toast(t("copied")),()=>toast(u))}catch(err){toast(u)}return}
+ if(d.a==="copy"){const u=shareURL(d.id);try{navigator.clipboard.writeText(u).then(()=>toast(t("copied")),()=>toast(u))}catch(err){toast(u)}return}
  if(d.open){if(thread!==d.open){draft="";replyTo=null}thread=d.open;render();scrollTo(0,0);return}
  if(el.id==="tgCta"){toast(t("tgS"));return}
 });

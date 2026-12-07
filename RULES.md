@@ -152,3 +152,8 @@ When Mak gives a new rule, add it here (with the date) in the same session.
 ## Icons (7 Dec)
 - All buttons, labels and menus use the site's own modern line icons (svg, same style as the side menu), never emoji.
   New UI needs an icon: add it to IC in index.html and use ic("name"). Emoji inside story text and country flags stay.
+
+## Share links (7 Dec)
+- Copy link / Share give https://khmerasian-api.putheamak.workers.dev/s/<id>: Facebook, Telegram, X… see a big card
+  (Khmer headline on the site colours, docs/cards/<id>.jpg); people are sent straight to the story.
+- Cards are typography only (no photos of others, no AI images). The radar makes them each run; "Share cards" workflow by hand.

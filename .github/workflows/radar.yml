@@ -66,12 +66,19 @@ jobs:
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}   # topic photos (optional)
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}             # topic photos, backup (optional)
         run: python -m khmerasian radar
+      - name: Share cards (big previews on Facebook, Telegram…)
+        if: steps.recent.outputs.skip != 'true'
+        continue-on-error: true
+        run: |
+          pip install playwright && python -m playwright install --with-deps chromium
+          python tools/cards.py
       - name: Save
         if: steps.recent.outputs.skip != 'true'
         run: |
           git config user.name  "khmerasian-bot"
           git config user.email "khmerasian-bot@users.noreply.github.com"
           git add data/ docs/radar.json docs/ai-usage.json
+          if [ -d docs/cards ]; then git add -A docs/cards; fi
           git diff --cached --quiet || git commit -m "Talking points radar"
           for i in 1 2 3; do
             git pull --rebase --autostash && git push && break

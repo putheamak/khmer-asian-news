@@ -300,3 +300,21 @@ test("delete my account: posts, comments, reposts and the account are gone", asy
   assert.equal((await api(`/api/users/${post.user.id}`)).status, 404);
   assert.ok(!(await api("/api/feed")).data.posts.some((p) => p.id === post.id));
 });
+
+test("share links: preview cards for Facebook/Telegram, people go straight to the story", async () => {
+  const editor = await signIn(1001, "Mak");
+  const r = await api("/api/posts", { method: "POST", token: editor, body: { text: "Phnom Penh night market opens on the riverside <b>", topic: "people" } });
+  const id = r.data.post.id;
+  if (r.data.post.status !== "public") await api(`/api/mod/${id}`, { method: "POST", token: editor, body: { action: "approve" } });
+  const fb = await fetch(`${BASE}/s/u${id}`, { headers: { "User-Agent": "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)" }, redirect: "manual" });
+  assert.equal(fb.status, 200);
+  const page = await fb.text();
+  assert.match(page, /<meta property="og:title" content="Phnom Penh night market opens on the riverside &lt;b&gt; — Mak"/);
+  assert.match(page, /og:image" content="https:\/\/putheamak\.github\.io\/khmer-asian-news\/cards\/site\.jpg"/);
+  assert.match(page, new RegExp(`og:url" content="[^"]*/s/u${id}"`));
+  const person = await fetch(`${BASE}/s/u${id}`, { headers: { "User-Agent": "Mozilla/5.0 (Linux; Android 14)" }, redirect: "manual" });
+  assert.equal(person.status, 302);
+  assert.equal(person.headers.get("location"), `https://putheamak.github.io/khmer-asian-news/#u${id}`);
+  const tg = await (await fetch(`${BASE}/s/nothing-here`, { headers: { "User-Agent": "TelegramBot (like TwitterBot)" } })).text();
+  assert.match(tg, /og:title" content="ខ្មែរ-អាស៊ី · Khmer-Asian News"/);   // unknown id: the site's own card
+});

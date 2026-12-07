@@ -86,6 +86,7 @@ async function route(req, env) {
   const m = req.method;
   if (m === "GET" && p === "/api/health") return json({ ok: true, media: !!env.MEDIA });
   if ((m === "GET" || m === "HEAD") && p.startsWith("/m/")) return serveMedia(req, env, p.slice(3));
+  if ((m === "GET" || m === "HEAD") && p.startsWith("/s/")) return sharePage(req, env, decodeURIComponent(p.slice(3)));
   if (m === "POST" && p === "/api/auth/telegram") return signInTelegram(req, env);
   if (m === "POST" && p === "/api/auth/sms") throw fail("SMS sign-in is not available yet; please sign in with Telegram", 501);
   if (m === "GET" && p === "/api/feed") return feed(url, env);
@@ -814,4 +815,79 @@ async function moderate(req, env, id, me) {
     await db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(p.user_id).run();
   } else throw fail("action must be approve, remove or ban");
   return json({ ok: true });
+}
+
+
+// ---------- share links (7 Dec): /s/<id> gives Facebook, Telegram, X… a big preview card; people go to the story ----------
+const SITE_DEFAULT = "https://putheamak.github.io/khmer-asian-news/";
+const BOT = /facebookexternalhit|facebot|meta-externalagent|twitterbot|telegrambot|slackbot|linkedinbot|discordbot|whatsapp|skypeuripreview|pinterest|redditbot|googlebot|bingbot|applebot|embedly|iframely|vkshare|viber|zalo|kakaotalk|line\/|mastodon|bluesky|cardyb|preview/i;
+const clip = (t, n) => { t = String(t || "").replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t; };
+const hx = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+async function siteJSON(site, file) {
+  try {
+    const r = await fetch(site + file, { cf: { cacheTtl: 300, cacheEverything: true } });
+    return r.ok ? await r.json() : null;
+  } catch { return null; }
+}
+async function cardExists(url) {
+  try { return (await fetch(url, { method: "HEAD", cf: { cacheTtl: 600, cacheEverything: true } })).ok; } catch { return false; }
+}
+
+async function shareInfo(req, env, id) {
+  const site = env.SITE || SITE_DEFAULT;
+  const info = { title: "ខ្មែរ-អាស៊ី · Khmer-Asian News", desc: "ព័ត៌មានអាស៊ីអាគ្នេយ៍ ជាភាសាខ្មែរ — Southeast Asia news, Khmer first.",
+    image: site + "cards/site.jpg", site };
+  let mm;
+  if ((mm = id.match(/^r([\w-]{4,40})$/))) {
+    const radar = await siteJSON(site, "radar.json");
+    const s = radar && (radar.stories || []).find(x => x.key === mm[1] || (x.merged || []).includes(mm[1]));
+    if (s) {
+      const ed = await env.DB.prepare("SELECT title_km FROM story_titles WHERE story = ?").bind(s.key).first().catch(() => null);
+      info.title = clip((ed && ed.title_km) || s.title_km || s.title_en || s.title, 150);
+      info.desc = clip(s.brief_km || s.brief_en || "", 220);
+      info.id = "r" + s.key;
+      if (await cardExists(site + "cards/r" + s.key + ".jpg")) info.image = site + "cards/r" + s.key + ".jpg";
+    }
+  } else if (id.startsWith("bsd-")) {
+    const sport = await siteJSON(site, "sport.json");
+    const s = sport && (sport.stories || []).find(x => x.key === id);
+    if (s) {
+      info.title = clip(s.title_km || s.title_en, 150); info.desc = clip(s.brief_km || s.brief_en, 220);
+      if (await cardExists(site + "cards/" + s.key + ".jpg")) info.image = site + "cards/" + s.key + ".jpg";
+    }
+  } else if ((mm = id.match(/^u(\d{1,12})$/))) {
+    const row = await env.DB.prepare(`SELECT p.id, p.text, p.link, p.platform, u.name, (SELECT key FROM uploads WHERE post_id = p.id AND type = 'image' LIMIT 1) AS img
+      FROM posts p JOIN users u ON u.id = p.user_id WHERE p.id = ? AND p.status = 'public' AND u.banned = 0`).bind(+mm[1]).first();
+    if (row) {
+      const text = clip(row.text, 300);
+      info.title = clip(`${row.name} · ខ្មែរ-អាស៊ី`, 120);
+      info.desc = text || (row.link ? clip(row.link, 200) : info.desc);
+      if (text) info.title = clip(text, 110) + ` — ${row.name}`;
+      const yt = String(row.link || "").match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
+      if (row.img) info.image = new URL(req.url).origin + "/m/" + row.img;
+      else if (yt) info.image = `https://i.ytimg.com/vi/${yt[1]}/hqdefault.jpg`;
+    }
+  }
+  return info;
+}
+
+async function sharePage(req, env, id) {
+  id = String(id || "").slice(0, 60);
+  const site = env.SITE || SITE_DEFAULT;
+  const target = site + (id ? "#" + encodeURIComponent(id).replace(/%2D/g, "-") : "");
+  const ua = req.headers.get("User-Agent") || "";
+  if (!BOT.test(ua)) return new Response(null, { status: 302, headers: { Location: target, "Cache-Control": "no-store" } });
+  const i = await shareInfo(req, env, id);
+  const self = new URL(req.url).origin + "/s/" + encodeURIComponent(id);
+  const page = `<!doctype html><html lang="km"><head><meta charset="utf-8"><title>${hx(i.title)}</title>
+<meta name="description" content="${hx(i.desc)}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ខ្មែរ-អាស៊ី · Khmer-Asian News">
+<meta property="og:locale" content="km_KH"><meta property="og:url" content="${hx(self)}">
+<meta property="og:title" content="${hx(i.title)}"><meta property="og:description" content="${hx(i.desc)}">
+<meta property="og:image" content="${hx(i.image)}">${i.image.includes("/cards/")?'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">':""}
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${hx(i.title)}">
+<meta name="twitter:description" content="${hx(i.desc)}"><meta name="twitter:image" content="${hx(i.image)}">
+<link rel="canonical" href="${hx(self)}"></head><body><h1>${hx(i.title)}</h1><p>${hx(i.desc)}</p><p><a href="${hx(target)}">${hx(target)}</a></p></body></html>`;
+  return new Response(req.method === "HEAD" ? null : page, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" } });
 }
