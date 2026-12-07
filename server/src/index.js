@@ -277,6 +277,7 @@ async function createPost(req, env, me) {
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(me.id, kind, text, link, platform, topic, why ? "pending" : "public", why, now()).run();
   if (media) await db.prepare("UPDATE uploads SET post_id = ? WHERE key = ?").bind(r.meta.last_row_id, media.key).run();
   const post = await getPost(env, r.meta.last_row_id);
+  if (post && post.status === "public") await cardsSoon(env);
   return json({ post }, 201);
 }
 
@@ -347,7 +348,9 @@ async function editPost(req, env, me, id) {
     .bind(text, link, platform, topic, status, why || (status === "pending" ? "edited, waits for review" : null), id).run();
   await env.DB.prepare("INSERT INTO post_edits (post_id, edited) VALUES (?, ?) ON CONFLICT(post_id) DO UPDATE SET edited = excluded.edited").bind(id, now()).run();
   await env.DB.prepare("DELETE FROM post_cards WHERE post_id = ?").bind(id).run();      // text changed: the card is made again
-  return json({ post: await getPost(env, id) });
+  const edited = await getPost(env, id);
+  if (edited && edited.status === "public") await cardsSoon(env);
+  return json({ post: edited });
 }
 
 async function deletePost(env, me, id) {
@@ -814,6 +817,7 @@ async function moderate(req, env, id, me) {
   const db = env.DB;
   if (action === "approve") {
     await db.prepare("UPDATE posts SET status = 'public', held_why = NULL WHERE id = ?").bind(id).run();
+    await cardsSoon(env);
     await db.prepare("UPDATE users SET approved = approved + 1 WHERE id = ?").bind(p.user_id).run();
     await db.prepare("UPDATE users SET trusted = 1 WHERE id = ? AND approved >= ?").bind(p.user_id, Number(env.TRUST_AFTER || 3)).run();
   } else if (action === "remove") {
@@ -849,6 +853,11 @@ async function cardURL(site, id) {
   return `${site}cards/${id}.jpg?v=${(h >>> 0).toString(36)}`;
 }
 
+// A reader's post went public or changed: "Share cards" makes its preview picture (video frame / words card).
+async function cardsSoon(env) {
+  if (env.GH_DISPATCH_TOKEN) await dispatch("cards.yml", env).catch(() => {});
+}
+
 async function storyEdit(env, key) {             // the editor's hand-corrected headline/summary (⋯ → edit) wins
   return env.DB.prepare(`SELECT s.text_km, s.text_en, t.title_km, t.title_en FROM story_flags f JOIN story_edits s ON s.story = f.story
     LEFT JOIN story_titles t ON t.story = f.story WHERE f.story = ? AND f.state = 'edited'`).bind(key).first().catch(() => null);
@@ -872,6 +881,11 @@ async function shareInfo(req, env, id, en) {
     story = sport && (sport.stories || []).find(x => x.key === id.replace(/^s/, ""));
     if (story) cardId = story.key;
   }
+  if (!story && !/^u\d/.test(id)) {               // the first hand-written stories (tourism, aon, wedding…)
+    const meta = await siteJSON(site, "cards/meta.json");
+    const b = meta && meta[id];
+    if (b) story = { key: id, title_km: b.km.t, brief_km: b.km.d, title_en: b.en.t, brief_en: b.en.d }, cardId = id;
+  }
   if (story) {
     const e = (await storyEdit(env, story.key)) || {};
     const km = { t: e.title_km || story.title_km, d: e.text_km || story.brief_km };
@@ -884,6 +898,7 @@ async function shareInfo(req, env, id, en) {
     const row = await env.DB.prepare(`SELECT p.id, p.text, p.link, p.platform, u.name, (SELECT key FROM uploads WHERE post_id = p.id AND type = 'image' LIMIT 1) AS img,
       (SELECT v FROM post_cards WHERE post_id = p.id AND v >= ${CARD_SINCE}) AS card
       FROM posts p JOIN users u ON u.id = p.user_id WHERE p.id = ? AND p.status = 'public' AND u.banned = 0`).bind(+mm[1]).first();
+    let pc;
     if (row) {
       const text = clip(row.text, 300);
       info.title = clip(`${row.name} · ខ្មែរ-អាស៊ី`, 120);
@@ -894,6 +909,7 @@ async function shareInfo(req, env, id, en) {
       if (row.img) info.image = new URL(req.url).origin + "/m/" + row.img;                       // uploaded photo as it is
       else if (row.link && /^(facebook|tiktok|instagram|telegram)$/.test(row.platform || "")) info.redirect = row.link;   // the original's own preview
       else if (yt) info.image = `https://i.ytimg.com/vi/${yt[1]}/hqdefault.jpg`;                  // YouTube's own picture
+      else if ((pc = await cardURL(site, "u" + row.id))) { info.image = pc; info.card = true; }   // video frame / words card made by "Share cards"
       else if (row.card) { info.image = new URL(req.url).origin + `/c/${row.id}.jpg?v=${row.card}`; info.card = true; }   // video frame (or words-only post)
     }
   }

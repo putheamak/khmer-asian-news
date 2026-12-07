@@ -167,6 +167,9 @@ When Mak gives a new rule, add it here (with the date) in the same session.
      original link); people who tap our link still come to our site.
   5. Words-only post (no photo, video or social link) -> the only case with a words card on the site colours.
   Headline-over-photo cards are for the site's own stories (radar, Bang Sport Daily) only.
+  Cards (video frames, words cards, story cards) are made by the "Share cards" job, never by readers' browsers; the post
+  server starts it when a post goes public or is edited. Proof: "Share link check" with id = all -> data/share-report.md
+  lists every story and post as ✅ / ↪ / ❌. Run it before saying sharing works.
 - Share links follow the page language and the editor's hand edits (Mak, 7 Dec): copied on the Khmer site = Khmer card
   and Khmer words; on the English site (?l=en) = English card (<id>.en.jpg) and words, and it opens the English site.
   An edit or undo by the editor remakes the cards at once (the post server starts "Share cards").

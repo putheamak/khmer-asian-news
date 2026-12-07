@@ -1,21 +1,38 @@
 name: Share link check (read only)
 
-# Shows what Facebook and Telegram see for a share link, and where people are sent.
+# What Facebook gets when a link is pasted. id = all: every story and reader post (data/share-report.md).
 on:
   workflow_dispatch:
     inputs:
       id:
-        description: "Story id, e.g. r0e2887df56 or u12"
+        description: "all, or one id such as r0e2887df56 or u12"
         required: false
-        default: "r0e2887df56"
+        default: "all"
+
+permissions:
+  contents: write
 
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - run: |
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - if: inputs.id == 'all'
+        run: python tools/share_report.py
+      - if: inputs.id == 'all'
+        name: Save
+        run: |
+          git config user.name  "khmerasian-bot"
+          git config user.email "khmerasian-bot@users.noreply.github.com"
+          git add data/share-report.md
+          git diff --cached --quiet || git commit -m "Share report"
+          for i in 1 2 3; do git pull --rebase --autostash && git push && break; sleep 10; done
+      - if: inputs.id != 'all'
+        run: |
           U="https://khmerasian-api.putheamak.workers.dev/s/${{ inputs.id }}"
           echo "== Facebook gets:"; curl -sI -A "facebookexternalhit/1.1" "$U" | grep -i "^HTTP\|^location"
           echo "== Facebook sees:"; curl -s -A "facebookexternalhit/1.1" "$U" | grep -o '<meta property="og:[^>]*>'
-          echo "== card picture:"; IMG=$(curl -s -A "facebookexternalhit/1.1" "$U" | grep -o 'og:image" content="[^"]*' | cut -d'"' -f3); curl -sI "$IMG" | head -3
           echo "== a person is sent to:"; curl -sI -A "Mozilla/5.0" "$U" | grep -i '^location\|^HTTP'

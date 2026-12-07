@@ -12,6 +12,7 @@ Run: python tools/cards.py   (needs: pip install playwright && python -m playwri
 from __future__ import annotations
 
 import html
+import re
 import json
 import pathlib
 import os
@@ -123,6 +124,47 @@ def editor_edits() -> dict:
         return {}
 
 
+VIDEO = """<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0}body{width:1200px;height:630px;overflow:hidden;background:#000;position:relative}
+video{position:absolute}#bg{inset:-40px;width:1280px;height:710px;object-fit:cover;filter:blur(28px) brightness(.55)}
+#fg{inset:0;width:100%;height:100%;object-fit:contain}
+.play{position:absolute;left:50%;top:50%;width:124px;height:124px;margin:-62px 0 0 -62px;border-radius:50%;background:rgba(0,0,0,.45);border:6px solid #fff;box-sizing:border-box}
+.play:after{content:"";position:absolute;left:44px;top:28px;border-left:52px solid #fff;border-top:32px solid transparent;border-bottom:32px solid transparent}
+</style></head><body><video id="bg" muted playsinline preload="auto" src="SRC#t=1"></video><video id="fg" muted playsinline preload="auto" src="SRC#t=1"></video><div class="play"></div></body></html>"""
+
+
+def builtin_stories() -> dict:
+    """The site's first hand-written stories (inside index.html: tourism, aon, wedding…)."""
+    s = (DOCS / "index.html").read_text(encoding="utf-8")
+    out = {}
+    for m in re.finditer(r'\{id:"([\w-]+)",acc:"news",topic:"(\w+)"', s):
+        chunk = s[m.end():m.end() + 20000]
+        km = re.search(r'km:\{s:"([^"]*)",\s*h:"([^"]*)"', chunk)
+        en = re.search(r'en:\{s:"([^"]*)",\s*h:"([^"]*)"', chunk)
+        clean = lambda t: re.sub(r"^[^\w\u1780-\u17ff«(]+", "", t or "").strip()
+        if km:
+            out[m.group(1)] = {"topic": m.group(2), "km": {"t": clean(km.group(2)) or clean(km.group(1)), "d": clean(km.group(1))},
+                               "en": {"t": clean(en.group(2)) if en else "", "d": clean(en.group(1)) if en else ""}}
+    return out
+
+
+def reader_posts() -> list[dict]:
+    """Readers' public posts (from the post server)."""
+    posts, before = [], ""
+    for _ in range(10):
+        try:
+            req = urllib.request.Request(API + "/api/feed" + (f"?before={before}" if before else ""), headers={"User-Agent": "khmerasian-cards"})
+            page = json.loads(urllib.request.urlopen(req, timeout=25).read()).get("posts") or []
+        except Exception as e:  # noqa: BLE001
+            print("feed not read:", e)
+            break
+        posts += page
+        if len(page) < 50:
+            break
+        before = page[-1]["created"]
+    return posts
+
+
 def wanted() -> dict[str, tuple[str, str | None, dict | None, str]]:
     """card file name -> (headline, topic, photo, language)"""
     out: dict = {}
@@ -146,6 +188,22 @@ def wanted() -> dict[str, tuple[str, str | None, dict | None, str]]:
             add(s["key"], s["key"], s.get("title_km") or "", s.get("title_en") or "", "sport", ph)
     except FileNotFoundError:
         pass
+    meta = {}
+    for sid, b in builtin_stories().items():          # the first hand-written stories
+        add(sid, sid, b["km"]["t"], b["en"]["t"], b["topic"], None)
+        meta[sid] = b
+    # Readers' posts (PREVIEW RULES in RULES.md): a video gets its frame with ▶, a words-only post gets a words card.
+    # Photos, YouTube and shared Facebook/Telegram/TikTok/Instagram posts use their own picture (post server).
+    for p in reader_posts():
+        m, social = p.get("media"), p.get("link") and p.get("platform") in ("facebook", "tiktok", "instagram", "telegram", "youtube")
+        cid = f"u{p['id']}"
+        if m and m.get("type") == "video":
+            url = m["url"] if m["url"].startswith("http") else API + m["url"]
+            out[cid] = ("", p.get("topic"), {"src": url, "video": True}, "km")
+        elif not m and not social:
+            words = re.sub(r"(^|\s)#[^\s#]+", " ", p.get("text") or "").strip() or (p.get("user") or {}).get("name", "")
+            out[cid] = (words, p.get("topic"), None, "km")
+    (OUT / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=0), encoding="utf-8")
     out["site"] = (WORDS["km"]["site"], None, None, "km")
     out["site.en"] = (WORDS["en"]["site"], None, None, "en")
     return out
@@ -172,6 +230,16 @@ def main() -> int:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=1)
         for k, (title, topic, ph, lang) in todo.items():
+            if ph and ph.get("video"):                   # a reader's video: its own frame, no words (Mak, 7 Dec)
+                try:
+                    pg.set_content(VIDEO.replace("SRC", html.escape(ph["src"])), wait_until="load", timeout=60000)
+                    pg.wait_for_function("[...document.querySelectorAll('video')].every(v=>v.readyState>=2)", timeout=60000)
+                    pg.wait_for_timeout(500)
+                    pg.screenshot(path=str(OUT / f"{k}.jpg"), type="jpeg", quality=84)
+                except Exception as e:  # noqa: BLE001
+                    print("video card", k, e)
+                    sig.pop(k, None)                       # try again next run
+                continue
             try:
                 pg.set_content(photo_page(title, topic, ph, lang) if ph else page(title, topic, lang), wait_until="networkidle", timeout=30000)
                 if ph and not pg.evaluate("(()=>{const i=document.querySelector('img.ph');return i.complete&&i.naturalWidth>0})()"):
@@ -182,7 +250,7 @@ def main() -> int:
             pg.evaluate("document.fonts.ready")
             pg.screenshot(path=str(OUT / f"{k}.jpg"), type="jpeg", quality=82)
         b.close()
-    idx_file.write_text(json.dumps({k: sig[k] for k in want}, ensure_ascii=False, indent=0), encoding="utf-8")
+    idx_file.write_text(json.dumps({k: sig[k] for k in want if k in sig}, ensure_ascii=False, indent=0), encoding="utf-8")
     return 0
 
 

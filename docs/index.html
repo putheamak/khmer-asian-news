@@ -669,7 +669,7 @@ async function api(path,o={}){if(TEST)return testApi(path,o);
  const r=await fetch(API+path,{method:o.method||"GET",headers:h,body:o.body?JSON.stringify(o.body):undefined});
  const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.error||"error"),{status:r.status});return d}
 
-/* Share cards for readers' posts (7 Dec): the writer's (or the editor's) browser draws a 1200×630 picture once —
+/* NOT USED since 7 Dec 20:30 (cards are made by the "Share cards" job; kept for reference). Share cards for readers' posts: the writer's (or the editor's) browser draws a 1200×630 picture once —
    photo/video frame/YouTube picture with the words over it, or words on the site colours — and the server keeps it,
    so a pasted link shows a big card on Facebook, Telegram… */
 const CARDQ=new Set();
@@ -721,9 +721,9 @@ const needCard=p=>p.media?p.media.type==="video":!(p.link&&/^(facebook|tiktok|in
 async function ensureCards(list){if(!ME||!API||TEST)return;const todo=(list||[]).filter(p=>p&&!p.card&&p.status!=="removed"&&needCard(p)&&(ME.editor||(p.user&&p.user.id===ME.id))).slice(0,6);
  for(const p of todo)await makeCard(p)}
 async function loadMe(){try{ME=(await api("/api/me")).user}catch(e){ME=null}if(!ME&&!TEST&&SESSION){SESSION=null;try{localStorage.removeItem("kan_session")}catch(e){}}}
-async function loadFeed(){try{UPOSTS=(await api("/api/feed")).posts||[]}catch(e){UPOSTS=[]}setTimeout(()=>ensureCards(UPOSTS),3000)}
+async function loadFeed(){try{UPOSTS=(await api("/api/feed")).posts||[]}catch(e){UPOSTS=[]}}
 async function loadMod(){if(!(ME&&ME.editor))return;try{const r=await api("/api/mod");MODQ=r.posts||[];MODC=r.comments||[]}catch(e){MODQ=[];MODC=[]}}
-async function loadProfile(id){try{PROF=await api("/api/users/"+id)}catch(e){PROF={user:null,posts:[]}}setTimeout(()=>ensureCards(PROF.posts),3000);if(ME&&PROF.user&&PROF.user.id===ME.id)syncReposts(PROF.reposts)}
+async function loadProfile(id){try{PROF=await api("/api/users/"+id)}catch(e){PROF={user:null,posts:[]}}if(ME&&PROF.user&&PROF.user.id===ME.id)syncReposts(PROF.reposts)}
 // the server knows which stories this reader reposted: the green Repost button follows it on every phone/computer
 function syncReposts(list){const on=new Set((list||[]).map(r=>r.story));for(const k in mine)if(mine[k].rp&&!on.has(k))mine[k].rp=false;on.forEach(k=>{mine[k]=mine[k]||{};mine[k].rp=true});save()}
 async function loadMyReposts(){if(!ME)return;try{const r=await api("/api/users/"+ME.id);syncReposts(r.reposts);if(view==="profile"&&profileId===ME.id)PROF=r}catch(e){}}
@@ -955,7 +955,7 @@ async function sendPost(){const link=((document.getElementById("cLink")||{}).val
  const kind=link&&platformOf(link)!=="web"?"phos":(CMP.editId?CMP.kind:"post");CMP.kind=kind;CMP.text=text;CMP.link=link;
  CMP.busy=true;drawComposer();
  try{const ed=CMP.editId;const r=await api(ed?"/api/posts/"+ed:"/api/posts",{method:ed?"PATCH":"POST",body:{kind,link:link||null,text:text.trim(),topic:CMP.topic,...(m&&m.key&&!ed?{media_key:m.key}:{})}});
-  CMP=null;drawComposer();toast(r.post.status==="public"?t(ed?"pSaved":"pDone"):t("pHeld"));CARDQ.delete(r.post.id);if(needCard(r.post))makeCard(r.post);await loadFeed();
+  CMP=null;drawComposer();toast(r.post.status==="public"?t(ed?"pSaved":"pDone"):t("pHeld"));await loadFeed();
   if(r.post.status!=="public"&&ME){profileId=ME.id;view="profile";thread=null;await loadProfile(ME.id)}render()}
  catch(e){CMP.busy=false;if(e.status===428)return needAdult();drawComposer();toast(e.status===429?t("pLimit"):e.message||t("cFail"))}}
 document.addEventListener("input",e=>{if(!CMP)return;if(e.target.id==="suName")CMP.name=e.target.value;if(e.target.id==="suBio")CMP.bio=e.target.value;if(e.target.id==="cTxt"){CMP.text=e.target.value;const l=document.getElementById("cLen");if(l)l.textContent=CMP.text.length+"/1000"}
