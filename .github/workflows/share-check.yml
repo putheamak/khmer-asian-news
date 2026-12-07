@@ -1,0 +1,20 @@
+name: Share link check (read only)
+
+# Shows what Facebook and Telegram see for a share link, and where people are sent.
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "Story id, e.g. r0e2887df56 or u12"
+        required: false
+        default: "r0e2887df56"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          U="https://khmerasian-api.putheamak.workers.dev/s/${{ inputs.id }}"
+          echo "== Facebook sees:"; curl -s -A "facebookexternalhit/1.1" "$U" | grep -o '<meta property="og:[^>]*>'
+          echo "== card picture:"; IMG=$(curl -s -A "facebookexternalhit/1.1" "$U" | grep -o 'og:image" content="[^"]*' | cut -d'"' -f3); curl -sI "$IMG" | head -3
+          echo "== a person is sent to:"; curl -sI -A "Mozilla/5.0" "$U" | grep -i '^location\|^HTTP'
