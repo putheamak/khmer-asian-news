@@ -1,11 +1,516 @@
 {
-  "updated": "2026-12-07T07:48:50+00:00",
+  "updated": "2026-12-07T21:01:58+00:00",
   "stories": [
+    {
+      "key": "fac6361fd6",
+      "lang": "en",
+      "title": "Swiss food maker Nestle probing possible cyberattack after hackers demand US$80 million",
+      "outlets": 2,
+      "topics": [
+        "people",
+        "economy"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-07T20:26:28+00:00",
+      "first": "2026-12-07T20:26:28+00:00",
+      "refs": [
+        {
+          "source": "Straits Times – Business",
+          "title": "Swiss food maker Nestle probing possible cyberattack after hackers demand US$80 million",
+          "link": "https://www.straitstimes.com/business/swiss-food-maker-nestle-probing-possible-cyberattack-after-hackers-demand-us80-million",
+          "snip": "The hackers launched a 20-day countdown and demanded an US$80 million ransom payable in Bitcoin or Monero."
+        },
+        {
+          "source": "CNA Business",
+          "title": "Nestle probes possible cyberattack, says operations unaffected",
+          "link": "https://www.channelnewsasia.com/business/nestle-probes-possible-cyberattack-says-operations-unaffected-6618481"
+        }
+      ],
+      "media": [],
+      "region": "western",
+      "global": true,
+      "title_km": "ក្រុមហ៊ុន Nestle កំពុងស៊ើបអង្កេតលើការវាយប្រហារតាមប្រព័ន្ធសាយប័រដែលអាចកើតមាន ខណៈប្រតិបត្តិការមិនរងផលប៉ះពាល់",
+      "title_en": "Nestle investigates possible cyberattack as operations remain unaffected",
+      "brief_km": "ក្រុមហ៊ុនផលិតចំណីអាហារស្វីស Nestle កំពុងស៊ើបអង្កេតលើការវាយប្រហារតាមប្រព័ន្ធសាយប័រដែលអាចកើតមាន។ ក្រុមហែកឃ័របានចាប់ផ្តើមការរាប់ថយក្រោយរយៈពេល 20 ថ្ងៃ និងបានទាមទារប្រាក់លស់ចំនួន US$80 million ជា Bitcoin ឬ Monero។ ក្រុមហ៊ុន Nestle បានឱ្យដឹងថា ប្រតិបត្តិការរបស់ខ្លួនមិនរងផលប៉ះពាល់នោះទេ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ទៅកាន់ប្រទេសកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
+      "brief_en": "Swiss food maker Nestle is probing a possible cyberattack. Hackers launched a 20-day countdown and demanded an US$80 million ransom payable in Bitcoin or Monero. Nestle said its operations remain unaffected. There is no direct link to Cambodia or Southeast Asia reported yet.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_tried": 5,
+      "photo_words": "hacker typing laptop",
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1624969862644-791f3dc98927?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8aGFja2VyJTIwdHlwaW5nJTIwbGFwdG9wfGVufDF8MHx8fDE3OTY2Nzc2MzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/person-typing-on-laptop-in-gloves-em5w9_xj3uU?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Towfiqu barbhuiya",
+        "author_page": "https://unsplash.com/@towfiqu999999?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "A person wearing fingerless gloves typing on a laptop on a dark surface",
+        "kind": "topic",
+        "words": "hacker typing laptop",
+        "v": 5
+      },
+      "published": "2026-12-07T21:01:58+00:00"
+    },
+    {
+      "key": "1a9f6500b0",
+      "lang": "en",
+      "title": "Malaysia restarts search for missing MH370 airliner",
+      "outlets": 3,
+      "topics": [
+        "travel"
+      ],
+      "countries": [
+        "malaysia"
+      ],
+      "official": false,
+      "latest": "2026-12-07T17:53:15+00:00",
+      "first": "2026-12-07T17:53:15+00:00",
+      "refs": [
+        {
+          "source": "Inquirer – Global Nation",
+          "title": "Malaysia restarts search for missing MH370 airliner",
+          "link": "https://globalnation.inquirer.net/351623/malaysia-restarts-search-for-missing-mh370-airliner",
+          "snip": "KUALA LUMPUR, Malaysia — Malaysia is resuming the search for Malaysia Airlines Flight MH370, the country’s transport ministry said Monday. The renewed search began Sunday and will be carried out on an intermittent basis…"
+        },
+        {
+          "source": "Straits Times – Asia",
+          "title": "Malaysia says search for missing flight MH370 has resumed",
+          "link": "https://www.straitstimes.com/asia/se-asia/malaysia-confirms-search-for-missing-flight-mh370-under-way",
+          "snip": "Deep-sea search vessel Armada 86-05 will scour an area of the Southern Indian Ocean."
+        },
+        {
+          "source": "CNA Asia",
+          "title": "Malaysia confirms search for missing flight MH370 underway",
+          "link": "https://www.channelnewsasia.com/asia/search-missing-malaysia-airlines-mh370-plane-resumes-6607581",
+          "snip": "The renewed search for missing MH370 comes more than 12 years after the Malaysia Airlines plane disappeared with 239 people on board, leaving families still waiting for answers."
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "title_km": "ប្រទេសម៉ាឡេស៊ីចាប់ផ្តើមការស្វែងរកយន្តហោះ MH370 ដែលបានបាត់ខ្លួនឡើងវិញ",
+      "title_en": "Malaysia Resumes Search for Missing Flight MH370",
+      "brief_km": "ប្រទេសម៉ាឡេស៊ីបានចាប់ផ្តើមការស្វែងរកយន្តហោះ Malaysia Airlines ជើងហោះហើរ MH370 ដែលបានបាត់ខ្លួនឡើងវិញនៅមហាសមុទ្រឥណ្ឌាភាគខាងត្បូង នេះបើយោងតាមក្រសួងដឹកជញ្ជូនរបស់ប្រទេសនេះបានថ្លែងកាលពីថ្ងៃចន្ទ។ ការស្វែងរកសារជាថ្មីនេះបានចាប់ផ្តើមនៅថ្ងៃអាទិត្យ ហើយនឹងត្រូវធ្វើឡើងជាចន្លោះៗរយៈពេល 60 ថ្ងៃ ដោយប្រើប្រាស់នាវាស្វែងរកបាតសមុទ្រជ្រៅ ដែលប្រភពព័ត៌មានបានរាយការណ៍ឈ្មោះខុសគ្នាថា Armada 86-0 ឬ Armada 86-05។ ការស្វែងរកនេះបានធ្វើឡើងជាង 12 ឆ្នាំបន្ទាប់ពីយន្តហោះនេះបានបាត់ខ្លួនជាមួយមនុស្ស 239 នាក់នៅលើនោះ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ចំពោះប្រជាជននៅកម្ពុជា ឬតំបន់នៅឡើយទេ។",
+      "brief_en": "Malaysia has resumed the search for missing Malaysia Airlines Flight MH370 in the southern Indian Ocean, the country's transport ministry said on Monday. The renewed search began Sunday and will be carried out on an intermittent basis for 60 days using a deep-sea search vessel, which outlets named differently as Armada 86-0 or Armada 86-05. The search comes more than 12 years after the plane disappeared with 239 people on board. There is no direct link to people in Cambodia or the region reported yet.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_tried": 5,
+      "published": "2026-12-07T21:01:58+00:00"
+    },
+    {
+      "key": "9e3c2a87c3",
+      "lang": "en",
+      "title": "Oman, Singapore sign 10 agreements to strengthen trade, investment ties",
+      "outlets": 8,
+      "topics": [
+        "economy",
+        "invest"
+      ],
+      "countries": [
+        "singapore"
+      ],
+      "official": false,
+      "latest": "2026-12-07T16:52:51+00:00",
+      "first": "2026-12-06T16:29:59+00:00",
+      "refs": [
+        {
+          "source": "Muscat Daily",
+          "title": "Oman, Singapore sign 10 agreements to strengthen trade, investment ties",
+          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQS0VZcmhNMzRyYXF2cFVERFhwWUoxN3dZM3p4U25GWG13cmw3dldaZU96aFVWS3JDbDhCLTBJbkVzZ2k3aVJPbWVnWm9FTks1dmtWbTdQNVAzNkpXYjJ3RmNXZWNYSmF5XzFsRWY1ZXRrb09uUWFpanFXRlEzY1R3dVVpdmZjWjNjRWNxTzJyVGE1VWdmempzdUpUNHVoeVV3LXpjaFFPaDJYS2NTb0E?oc=5"
+        },
+        {
+          "source": "Wisevoter",
+          "title": "Oman, Singapore Sign Digital Economy and Trade Agreements",
+          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPbVR0dkVadU9xa2tGRjhnX1FRSUwteWhwOHFKbUE4R0l2cmRlQ3R0azhOUk9UZEJBbWVtek9fQy1ZaTRxa2pycHdXMjdkdF8waHBLR1FqV2ZCdTFqbUlNYXktaUpoRXhVUXdzcXMtcjF5RUdfUldqb2tMSEE1clpndHV2Z0Z1RlFrQk0wN042bEc0cDVKaVE?oc=5"
+        },
+        {
+          "source": "CEO Insights Asia",
+          "title": "Oman, Singapore Ink Pacts on Digital Economy, Trade and Ports",
+          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQV2cwUlZ2bWdTUng5ZURDeUUwSnVDWEVPOFZ5UXhBNklmcmpqR0JJSl9ITm40bU9DeVZwTWdQTV85ci1IV3BPUnpaeEtiYXg0WUEzLWdOcTJnakNIVGZnZUVqNHBaV1BiZzhLNGJDSWNJVV81T3hGTnFQMXRWMV94RFhXTTAzUHlNUjF4cTBMY0NfRTBfVzRNY3pFTHd4OFFJMWY5SEVaWm5ucUdydUZBR0h3?oc=5"
+        },
+        {
+          "source": "TradeArabia",
+          "title": "Oman, Singapore ink pacts on digital economy, trade and ports",
+          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPQmFoblFSSGdYbVJpbEx4aVVMdG9yY1VJckh6dzdRSWV3Nk9BS01uY1FVWGZGRVJWM2RWZjFFSEZuOEJWazdjQmJtOTJ4YWo0SE1zbXZaZjFwSGYtTTE0ZjQ2ZXpqYXBzbzRWVjdRdkRZMzY0RHo4ejFFQ2Z1N2NLSnNtQlNGZGdYV0x2MF9mOEdHb2NlYTJSb2FYaw?oc=5"
+        },
+        {
+          "source": "برق الإمارات",
+          "title": "Oman and Singapore sign a roadmap for cooperation on digital economy, trade and ports",
+          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQdm9YczVKTThoUEpLRkN2b1kzVjBSRE42RXhycFRkRm1TM0todDNRWVpjM2ZQY0xkSXUxTHpCRDc0VEoyVTZ5emNUZ0c1X2huTFZKSE5PMGhGVnBxRjEtZjJOcGI1QzgxTnc0RmVLamhhak9SMHBUWHNEWVF6QjlpLVg5YTBuSDZFWl9IeDBKUTVrdlVsVkdFU0JfdFdEdkVmQWN0ZTdfNmZGMHNzdkRsd1RJY3ltaUxHRTR3c0lkSQ?oc=5"
+        },
+        {
+          "source": "Gulf Daily News (Bahrain)",
+          "title": "Oman Business: Oman, Singapore ink pacts on digital economy, trade and ports",
+          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxON3FsZWlCMnQxak5CdlZzTlpOMUg2OEIwMDNZUzlsSU9CTVVDaExQcWNYZkhsTHlTNTRwTUVJQnJiYXB4RTgwenF0MGlETGZ4OGFxdDRTRnVLeHV0NFBsR3dRNF90bzhGQ0d0VkRRRmVDQ0FFNHUtR2ctWl8xYnpNeEl5RHFCQUNGS1pRbUxGODlpdG9VU3dUSE9PdkF4a3F5WkpwWHJn?oc=5"
+        },
+        {
+          "source": "Oman Observer",
+          "title": "Oman and Singapore ink pacts on digital economy, trade and ports",
+          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxObGhIZ3EtYW8xMkMtRlpfLW1xVjdFYTRlLW1SY1Rxb280R3JmU2l2M0FJX20tQmhfRGpyX1F3c01VS1BMYnNKd3l0UFNSR1A4eEpCS1FxRWV5V1lNaXZSa1BIY2hramw4RzYyNWZ6M2lMQzBBdTYwWXFHdGpDbWFBSmlOcEhSd3BKUTgzMVJBd2o2bGMyUEtKMi1NZkhNc1dVSXNORWdVVm5zZVI5VUlZZklB0gFaQVVfeXFMT0lhdTVSb0hhVkJKMWVodUItVnJ6VkJaQkJrN2NWaEtheExveEpxQmEyS1V3cGh1aDBQNU5PZ3MtMlRsbkVRYUk5SXlic292MGVGY1VTY1pLazVR?oc=5"
+        },
+        {
+          "source": "IndexBox",
+          "title": "Oman, Singapore Sign Digital Economy Roadmap, Six MoUs During State Visit - News and Statistics",
+          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPLWp4NElrZ0VPRlZnblg5Vk1tbWc3VHZYSks5UjZCTXNzQzZ4UEhLRlBVdW52d3FENDdmTW93WXZtRXozUnpieVVsaEFROVRSanhQaHpOVXRkOFllUlhRb0V5c3BLSFdrckdRU2lWSkNrZkRyNnhJQzE1YVVYcTVkRW1ueHd4S3ozUTd6RkNacTBYemY0TE9zVXhZR0o1NW1BeWRmVG52Tm95SlZO?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "merged": [
+        "9250d0e041"
+      ],
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1696861273647-92dfe8bb697c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OXx8ZGlnaXRhbCUyMGVjb25vbXklMjBoYW5kc2hha2V8ZW58MXwwfHx8MTc5NjYwMTE4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/two-people-shaking-hands-in-front-of-a-computer-monitor-CTlq8OuK8-U?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "David Trinks",
+        "author_page": "https://unsplash.com/@dtrinksrph?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "two people shaking hands in front of a computer monitor",
+        "kind": "topic",
+        "words": "digital economy handshake",
+        "v": 5
+      },
+      "photo_words": "digital economy handshake",
+      "photo_tried": 5,
+      "title_km": "អូម៉ង់ និងសិង្ហបុរី ចុះហត្ថលេខាលើផែនទីបង្ហាញផ្លូវសេដ្ឋកិច្ចឌីជីថល និងអនុស្សរណៈនៃការយោគយល់គ្នាចំនួនប្រាំមួយ",
+      "title_en": "Oman and Singapore Sign Digital Economy Roadmap and Six MoUs",
+      "brief_km": "ប្រទេសអូម៉ង់ និងប្រទេសសិង្ហបុរី បានចុះហត្ថលេខាលើផែនទីបង្ហាញផ្លូវសម្រាប់កិច្ចសហប្រតិបត្តិការលើសេដ្ឋកិច្ចឌីជីថល ពាណិជ្ជកម្ម និងកំពង់ផែ ក្នុងអំឡុងពេលទស្សនកិច្ចផ្លូវរដ្ឋ។ ប្រទេសទាំងពីរបានចុះហត្ថលេខាលើអនុស្សរណៈនៃការយោគយល់គ្នាចំនួនប្រាំមួយ ដើម្បីពង្រឹងភាពជាដៃគូ។ កិច្ចព្រមព្រៀងទាំងនេះផ្តោតលើការលើកកម្ពស់ពាណិជ្ជកម្ម និងកិច្ចសហប្រតិបត្តិការឌីជីថលរវាងប្រជាជាតិទាំងពីរ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ជាមួយកម្ពុជា ឬតំបន់នៅឡើយទេ។",
+      "brief_en": "Oman and Singapore signed a roadmap for cooperation on the digital economy, trade, and ports during a state visit. The two countries also signed six memorandums of understanding to strengthen their partnership. These pacts focus on boosting trade and digital development between the two nations. There is no direct link to Cambodia or Southeast Asia reported yet.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-06T23:48:49+00:00"
+    },
+    {
+      "key": "1824176e5a",
+      "lang": "en",
+      "title": "NYT analysis finds 29 of 85 big Southeast Asia data centers have China ties",
+      "outlets": 5,
+      "topics": [
+        "invest"
+      ],
+      "countries": [
+        "asean"
+      ],
+      "official": false,
+      "latest": "2026-12-07T19:09:00+00:00",
+      "first": "2026-12-07T15:02:07+00:00",
+      "refs": [
+        {
+          "source": "MLQ.ai",
+          "title": "NYT analysis finds 29 of 85 big Southeast Asia data centers have China ties",
+          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPbWZMRlViYnk3MTlGeUxLWVFEZGpOaUJKcEp2cGRTbmJZZFRkbVJobFdLVDh6UVVJV2g5eWtEZ3hoU3M1RjZPOGdKUWx5SjZwUDZFR1BPZEc1aFZFMHJCLXFPZFdNR2ZDeV9MekRyQlIweE91ZWJVekt4akc4MHBaOHdlT3NUZGF4c2xvcExNblNhUExoLXdhSUdOYnk?oc=5"
+        },
+        {
+          "source": "AI Weekly",
+          "title": "NYT Finds 29 of 85 SE Asia AI Data Centers Have China Ties",
+          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPcUFRRGUyZkJqVTVENmdjMkpic2hQdXhBS3plVEZaRzVFVlJPZy02Ni0ya2NrempFVWhQX20tbG1vOHMtOXM2U0JYNXZodWNoNnJoTEdnalVLZFFZU09senZJeUFzcE9xZXZndzBZM29Ickc1T29DVEdsbDd0MUxmTWhLSVZVWE4tT056YjZR?oc=5"
+        },
+        {
+          "source": "SuaraGarut.ID",
+          "title": "Chinese Firms Expand Data Center Investment Across Southeast Asia",
+          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE4ycEVOdndvcDBNdHlSSWNuNk9fc3VRTDJsQ1RZZF9MVXhDSVZGdTBDdE9XZEtVWnA2OFBoazBMU1NQellDSkswVk9WS09RWVMzR25aYUlXS2lOUzFPX25wYXFhVWlySDh4bzdTLXpLZmFRakphWkE?oc=5"
+        },
+        {
+          "source": "bsinews.id",
+          "title": "Chinese Firms Expand Southeast Asian Data Centre Investments",
+          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBWdUxUWWNYNl9GTW82RFhnb1RrQWVqY0FXUmR2UkZLUW83VjZQemJ1bHItbWFYZHR6LU9wdHJMVXJnNV9vNUxaeU4tcXVpVl84U1RvTF8xamo4YklXUkxqM1JiVkZuQQ?oc=5"
+        },
+        {
+          "source": "explainx.ai",
+          "title": "NYT: 29 of 85 Big Southeast Asia Data Centers Tie to Chinese Firms",
+          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQa25Ca19lS3l3OVo4N2gxaV9PazJBeGxRYm95RE1vdFkxUEp0V2VndEhoU0JPeVpNUVpUdEFTZ3ZkOEhVNVFENHM1Mi0tek1QM3c3UXg5MTJMTUVBY2N6XzdxVjdaeTVUR1psUmc0ZzhmNDB2ajdlSG9VaThZTm9tUmxYY1U5N0tacGlzdmpGdGllWDBxdzY4OXFVUkhjbjhRSXpTMDltRU92RFRUVFNPa29rSmpTZw?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "title_km": "ការវិភាគរបស់ NYT រកឃើញថា មជ្ឈមណ្ឌលទិន្នន័យ ២៩ ក្នុងចំណោម ៨៥ នៅអាស៊ីអាគ្នេយ៍ មានទំនាក់ទំនងជាមួយប្រទេសចិន",
+      "title_en": "NYT Analysis Finds 29 of 85 Southeast Asia Data Centers Have China Ties",
+      "brief_km": "ការវិភាគរបស់ NYT បានរកឃើញថា មជ្ឈមណ្ឌលទិន្នន័យ AI ធំៗចំនួន 29 ក្នុងចំណោម 85 នៅអាស៊ីអាគ្នេយ៍ មានទំនាក់ទំនងជាមួយប្រទេសចិន។ ប្រភពព័ត៌មានទាំងពីរបានរាយការណ៍ដូចគ្នាអំពីរបកគំហើញពាក់ព័ន្ធនឹងមជ្ឈមណ្ឌលទិន្នន័យទាំងនេះ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់មកកាន់ប្រទេសកម្ពុជានៅឡើយទេ។",
+      "brief_en": "An NYT analysis found that 29 of 85 big AI data centers in Southeast Asia have ties to China. Both news outlets reported the same findings regarding these data centers in the region. There is no direct link to Cambodia reported yet in the text.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "merged": [
+        "45f3cadfcc"
+      ],
+      "updated": "2026-12-07T19:09:00+00:00",
+      "photo_tried": 5,
+      "photo_words": "server room data",
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1782094673136-5198a372980c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8M3x8c2VydmVyJTIwcm9vbSUyMGRhdGF8ZW58MXwwfHx8MTc5NjY3NzYyNnww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/close-up-of-server-cooling-fans-in-a-vibrant-data-center-iZe21DzHnUg?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Winston Chen",
+        "author_page": "https://unsplash.com/@winstonchen?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "Close-up of server cooling fans in a vibrant data center",
+        "kind": "topic",
+        "words": "server room data",
+        "v": 5
+      },
+      "published": "2026-12-07T21:01:58+00:00"
+    },
+    {
+      "key": "1aafe8e2a7",
+      "lang": "en",
+      "title": "Vietnam a Mekong regional trade hub: Thai Trade Office",
+      "outlets": 3,
+      "topics": [
+        "economy",
+        "people"
+      ],
+      "countries": [
+        "thailand",
+        "vietnam",
+        "asean"
+      ],
+      "official": false,
+      "latest": "2026-12-07T14:53:00+00:00",
+      "first": "2026-12-07T14:53:00+00:00",
+      "refs": [
+        {
+          "source": "Tuoi Tre News | The News Gateway to Vietnam",
+          "title": "Vietnam a Mekong regional trade hub: Thai Trade Office",
+          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPZkVpZk95OHhaRXd5VDVHQlV0ajFJWlE4YnRrOWtSZnY3ZF9rMTk0bkxWMFRzSUtvc3VZNll2T09UTTFCTWNKNXJwbk5kS0NMekd4ZWpsak50UXZBSW4xZmFubkg5MlE2N2Q1M3hZNGU2d0xEdUJ4NG4wNXplMFBoU3JyUVB3Y0xtREltVC1xLUh3M1d1WTF4TmtJZGhld2gyX2c?oc=5"
+        },
+        {
+          "source": "The Star",
+          "title": "Thai trade office sees Vietnam as a base for Mekong trade",
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPeGpUTHB2Z3cteVlJUG04azJkYXlyMlRwb0xoeXdva0tQb3JsRHhfSzR2aHhyNFZVa3UtdW5oYm5leE1YeDdJRlNNRWpjcFNWWmgtY1hydjBtcm9qQTFldE1ydVhZWFplMHpveWt4SU9XUE9KOGFsMlJVVi0yMHFwTjA2QXUtVHZ3Skc1LWRiZ0haSGRDVjNFdzJOeHdEbnpoODFCRFZ6bl9zWU1SQlliM0wyNW1Ucnk3MnktYw?oc=5"
+        },
+        {
+          "source": "Nation Thailand",
+          "title": "Thai trade office sees Vietnam as a base for Mekong trade",
+          "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5Ea21SdjVtZ19TcVgzUzQySm1HdjRSY3Vablc1WnlDMXhUaXpseGpkcE1kNVQyVHFmQU5UdTFjUHNSaXNyOXZYaFBqLUNqTjJWVzloc3hXYkxjaU1UaWkzRWwwU0E?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "title_km": "ការិយាល័យពាណិជ្ជកម្មថៃមើលឃើញវៀតណាមជាមជ្ឈមណ្ឌលពាណិជ្ជកម្មតំបន់មេគង្គ",
+      "title_en": "Thai Trade Office Sees Vietnam as Mekong Regional Trade Hub",
+      "brief_km": "ការិយាល័យពាណិជ្ជកម្មថៃមើលឃើញថា ប្រទេសវៀតណាមជាមូលដ្ឋាន និងជាមជ្ឈមណ្ឌលពាណិជ្ជកម្មតំបន់សម្រាប់ពាណិជ្ជកម្មមេគង្គ។ ការវាយតម្លៃនេះត្រូវបានចុះផ្សាយដោយសារព័ត៌មានរួមមាន Tuoi Tre News, The Star និង Nation Thailand។ មិនទាន់មានសេចក្តីរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់សម្រាប់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
+      "brief_en": "A Thai trade office views Vietnam as a base and regional hub for trade in the Mekong region. This assessment was published by regional news outlets including Tuoi Tre News, The Star, and Nation Thailand. No direct link to people in Cambodia or the broader Southeast Asian region has been reported yet.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_tried": 5,
+      "photo_words": "cargo port shipping",
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1769144256207-bc4bb75b29db?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OHx8Y2FyZ28lMjBwb3J0JTIwc2hpcHBpbmd8ZW58MXwwfHx8MTc5NjYzMDAxMnww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/cargo-ship-loaded-with-colorful-containers-at-a-busy-port-4ZornyPnGlA?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Daniel Miksha",
+        "author_page": "https://unsplash.com/@danielmiksha?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "Cargo ship loaded with colorful containers at a busy port",
+        "kind": "topic",
+        "words": "cargo port shipping",
+        "v": 5
+      },
+      "published": "2026-12-07T21:01:58+00:00"
+    },
+    {
+      "key": "b64287a862",
+      "lang": "en",
+      "title": "Sri Lankan Police Arrest 120 Foreign Nationals in Colombo Scam Center Raid",
+      "outlets": 8,
+      "topics": [
+        "useful"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-07T14:15:04+00:00",
+      "first": "2026-12-06T17:08:27+00:00",
+      "refs": [
+        {
+          "source": "The Taiwan Times",
+          "title": "Sri Lankan Police Arrest 120 Foreign Nationals in Colombo Scam Center Raid",
+          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNbW0wdGRMakhiVmxxOWVNQUtuRDdWVGFxcXpUbFNkYXc0T0JqOUQ4R2YyWl8ycEZzYmJWaEY3Vm94Vzhnd0pIVkF6bXd3YWZpZ0szQkc0S3VLbFU4M2pvTzhuZHY0QmZKTG1UYktYeVJ6Tnp3dGNnUTY1MmlHRXJ0bmgwZlIwY3hBaXFfa3ZWbUtDNnlpd0xOamYzZUk2bEtwc2QxQzVrS25DWXVX?oc=5"
+        },
+        {
+          "source": "UkrMedia News",
+          "title": "Sri Lanka arrests 120 foreign nationals in major scam raid",
+          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPZzh6Q0ZDTFhRQnM3UEx4X2JEU2UwUHN5RTcxMEZiSi04QlZWY1V3dkpDZHR1bVRTR3BkbWhCazZQd2xkbm1XdDB5YkpRNjNLM3MwNDFYSnRMWXhfQ21fSmVHdzhjYXJNWjU5SkluczctM3lqQ2NYVVBQWWwzOVBjaTU4RVpYcE0y?oc=5"
+        },
+        {
+          "source": "The 420.in",
+          "title": "Sri Lanka Remands 120 Foreign Nationals In Major Cybercrime Crackdown After Chinese Tip-Off",
+          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQakZfOFBYUV9icE9fTHY5VGh6ck02Um1Fc1hTNkk1VjlKVzNSRGFjbDk1el9kNzJyUUpyMTZpM0Jud0FiMkJnQmZqNXByNEUtbVJROFJ1eFpRT3ZScUxiT1VGa0RZWldCS1dpcmo3dHJmUDdpaXB3N1QtX05MakJZak9pLUFPX295MDFnbGl1Zl8zd001MmYxMlFoVktLeHRyZkV3X2JaNGtGY0N5dlJr?oc=5"
+        },
+        {
+          "source": "Wisevoter",
+          "title": "Sri Lanka Arrests 120 in Cyber Scam Center Raid",
+          "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNSGtjQURxeEpxRndlbGdfT0ZQQXduOEQ4amtMRjRQaVdxSHhOblRINk1oTUFGOFBVRksydjR1NmNTWWozTVVYOVhzSnpnSXMzQjdkaGNmc0FsRUFjVDI1S1Z5Sm5PcFd1bEZpUWhuaTdjSElOaUJjRm9leTFCS0U0ekh3?oc=5"
+        },
+        {
+          "source": "Arab News",
+          "title": "Sri Lanka arrests 120 in Chinese-backed scam crackdown",
+          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPUlBxdXY3bFFxWTFhN1hIUldsTkJDVjQxcjB6R0JTdXNFUW9penZYdFFyNWlSUnlaVTlTMHREWXBlLWk0aVpWa3pmTzQyQWVHT0Q2bExjVlBFZ2pyNWdXVXBoNVJKMDJDSEdnVEl5R1psckRqa3ViVDRpRTNQODlqVERBRGwteUFzNXM0QVNRYmM3aHpXNlRCSw?oc=5"
+        },
+        {
+          "source": "Khmer Times",
+          "title": "17 arrested in Pailin scam raids",
+          "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBaUTNfUHAwSkhHSFVCQzRFS1FaZXR6alZsTjZPblZ6U2lkMGpzNzdFcXBRcVRMREJ2OXNEdjRhX2ctb3N3c1NQbm95OVVsVGpCbkNKdlJQTnZPcUpJQ3JTV0hzcUtSYzBwRjBnNTJXY1k4aTVWTUNUNF9JdUl4Q1U?oc=5"
+        },
+        {
+          "source": "The Business Standard",
+          "title": "Sri Lankan police arrest 120 foreigners in suspected cyber scam raid",
+          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQcmNFVFJlYVVCSng0ZUs0V2JiZEZNWkR3SG5YTUhrTTg4VmJfbHBneVBEcklUZTI4WmlicWtKR0wzbWp1V0s5NlBsemswQ2xCZEZYZWFZaloxZEpZX1JWNElwZEtzeUgtSldaN1laU2IwdzNDeGRhTFlWcWJFN0FQM2txbXFfWDdrZXNmZFM4Ul9ydUdaUHVyQ1I1N2dVdmR5R2VocGJpWDdKeS11bXBHMVZsVTU?oc=5"
+        },
+        {
+          "source": "Straits Times – Asia",
+          "title": "Sri Lanka arrests 120 in Chinese-backed scam crackdown",
+          "link": "https://www.straitstimes.com/asia/south-asia/sri-lanka-arrests-120-in-chinese-backed-scam-crackdown",
+          "snip": "Those detained comprise 39 Chinese nationals, 79 Vietnamese nationals and two Cambodians."
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": true,
+      "merged": [
+        "85fde1f476"
+      ],
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1691435828932-911a7801adfb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8Y29tcHV0ZXIlMjBzZXJ2ZXIlMjBvZmZpY2V8ZW58MXwwfHx8MTc5NjYzMDAxN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-close-up-of-a-network-with-wires-connected-to-it-dyUp7WPu5q4?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Albert Stoynov",
+        "author_page": "https://unsplash.com/@albertstoynov?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "a close up of a network with wires connected to it",
+        "kind": "topic",
+        "words": "computer server office",
+        "v": 5
+      },
+      "photo_words": "computer server office",
+      "photo_tried": 5,
+      "title_km": "អាជ្ញាធរនៅស្រីលង្កា ថៃ និងកម្ពុជា ចុះបង្ក្រាបទីតាំងការឆបោកតាមប្រព័ន្ធសាយប័រ",
+      "title_en": "Authorities in Sri Lanka, Thailand, and Cambodia Raid Cyber Scam Centres",
+      "brief_km": "នគរបាលស្រីលង្កាបានចាប់ខ្លួនជនបរទេសចំនួន 120 នាក់ រួមមានជនជាតិចិន 39 នាក់ ជនជាតិវៀតណាម 79 នាក់ និងជនជាតិកម្ពុជា 2 នាក់ ក្នុងការបង្ក្រាបការឆបោកតាមប្រព័ន្ធសាយប័រ។ នៅប្រទេសថៃ នគរបាលបានចុះឆែកឆេរមជ្ឈមណ្ឌលសង្ស័យថាជាកន្លែងការឆបោកតាមប្រព័ន្ធសាយប័រចំនួន 3 នៅឈៀងម៉ៃ និងបានចាប់ខ្លួនជនបរទេសចំនួន 15 នាក់។ នៅថ្ងៃទី 6 ខែធ្នូ ឆ្នាំ 2026 អាជ្ញាធរខេត្តប៉ៃលិនបានចុះឆែកឆេរទីតាំងមួយចំនួនក្នុងខេត្ត ដោយបានចាប់ខ្លួនមនុស្សចំនួន 17 នាក់។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ ឬអត្ថន័យសម្រាប់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
+      "brief_en": "Police in Sri Lanka arrested 120 foreigners, including 39 Chinese nationals, 79 Vietnamese nationals, and two Cambodians, in a crackdown on a suspected cyber scam. In Thailand, police raided three suspected cyber scam centres in Chiang Mai and arrested 15 foreigners. On December 6, 2026, Pailin authorities in Cambodia carried out raids on several locations in the province, leading to the arrest of 17 people. There is no direct link reported yet on what this means for people in Cambodia or Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-06T23:48:49+00:00"
+    },
+    {
+      "key": "f5debcc4b5",
+      "lang": "en",
+      "title": "SpaceX and Tesla end merger talks",
+      "outlets": 3,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-07T13:57:00+00:00",
+      "first": "2026-12-07T13:57:00+00:00",
+      "refs": [
+        {
+          "source": "Bangkok Post – Business",
+          "title": "SpaceX and Tesla end merger talks",
+          "link": "https://www.bangkokpost.com/business/general/3368034/spacex-and-tesla-end-merger-talks",
+          "snip": "WASHINGTON (UNITED STATES) - SpaceX and Tesla were unable to reach an agreement on a merger and have terminated talks, according to a securities filing Monday, calling off what could have been one of the largest…"
+        },
+        {
+          "source": "CNA Business",
+          "title": "Tesla, SpaceX slam brakes on merger talks; Elon Musk's AI plans dented",
+          "link": "https://www.channelnewsasia.com/business/tesla-spacex-elon-musk-merger-ends-6617781",
+          "snip": "Investors are now focusing on Tesla's standalone value, while SpaceX avoids the risk of overpaying for the deal."
+        },
+        {
+          "source": "Straits Times – Business",
+          "title": "Tesla, SpaceX call off merger talks after valuation deadlock",
+          "link": "https://www.straitstimes.com/business/companies-markets/tesla-spacex-call-off-merger-talks-after-valuation-deadlock",
+          "snip": "A successful deal would have ranked among the largest in history."
+        }
+      ],
+      "media": [],
+      "region": "western",
+      "global": true,
+      "title_km": "ក្រុមហ៊ុន Tesla និង SpaceX បញ្ចប់ការពិភាក្សាលើការរួមបញ្ចូលគ្នារវាងក្រុមហ៊ុនទាំងពីរ",
+      "title_en": "Tesla and SpaceX Call Off Merger Talks",
+      "brief_km": "ក្រុមហ៊ុន SpaceX និង Tesla បានបញ្ចប់ការពិភាក្សាលើការរួមបញ្ចូលគ្នា បន្ទាប់ពីមិនអាចឈានដល់កិច្ចព្រមព្រៀងដោយសារភាពទាល់ច្រកលើការវាយតម្លៃ យោងតាមការដាក់ឯកសារមូលបត្រកាលពីថ្ងៃចន្ទ នៅវ៉ាស៊ីនតោន សហរដ្ឋអាមេរិក។ កិច្ចព្រមព្រៀងដែលត្រូវបានលុបចោលនេះ អាចជាការរួមបញ្ចូលគ្នានៃក្រុមហ៊ុនធំបំផុតមួយនៅក្នុងប្រវត្តិសាស្ត្រ។ ការសម្រេចចិត្តនេះបានប៉ះពាល់ដល់ផែនការប្រាជ្ញាសិប្បនិម្មិត (AI) របស់លោក Elon Musk ខណៈវិនិយោគិនផ្តោតលើតម្លៃដាច់ដោយឡែករបស់ Tesla ហើយ SpaceX ចៀសវាងហានិភ័យនៃការបង់ប្រាក់លើសលប់។ បច្ចុប្បន្ន មិនទាន់មានសេចក្តីរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ជាមួយប្រទេសកម្ពុជា ឬតំបន់អាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
+      "brief_en": "SpaceX and Tesla have terminated merger talks after being unable to reach an agreement due to a valuation deadlock, according to a securities filing on Monday in Washington, United States. A successful deal would have ranked among the largest corporate tie-ups in history. The decision dents Elon Musk's AI plans, while investors focus on Tesla's standalone value and SpaceX avoids the risk of overpaying. Currently, there is no direct link to Cambodia or Southeast Asia reported in the text.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_tried": 5,
+      "photo_words": "none",
+      "published": "2026-12-07T21:01:58+00:00"
+    },
+    {
+      "key": "17cbb93df7",
+      "lang": "en",
+      "title": "China–ASEAN economic integration reshapes regional supply chains",
+      "outlets": 2,
+      "topics": [
+        "economy",
+        "invest"
+      ],
+      "countries": [
+        "asean"
+      ],
+      "official": false,
+      "latest": "2026-12-07T13:40:05+00:00",
+      "first": "2026-12-07T13:40:05+00:00",
+      "refs": [
+        {
+          "source": "Islamabad Post",
+          "title": "China–ASEAN economic integration reshapes regional supply chains",
+          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQdlJLdjlIc1AzT2U2T1lJdlZ1N0dJaGh0MFRtNGpqemJfb2NaMlAxYmgyV1E2ZWJBcFZVSEZ5UWw0Z1lXSU53M3FVdGpHYUFObjM2bUVsWElTRWVHWlM2emYyWHhZQWVkRk5HdHVDb1ZXTF9OMVlUcFVUZWRhZGxvQzM5WEI0YVF0dG10ZVByOVFtRWhnY1BHdC1B?oc=5"
+        },
+        {
+          "source": "Independent News Pakistan",
+          "title": "China–ASEAN economic integration reshapes regional manufacturing supply chains-INP",
+          "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQY1lUeUI4V01ha0NVZUU3ZWdHbl9yZ2FWOU8wTUM5a2hoNDZYeXZVN1FWRkVOMkx5aFNtNEd0c1lBUDhZdUNtQkRqTVhVdHJjWGhBRjNPdG5QMHIyX29pRTR4Y0QxU1l4SXN0LTlleTBjNHBIaG53cG1FV0NVNUZEbUZHanNueHhJRzBxV3VObDFMVkc4UXdWeGgzRVdNYk9XcU5qTjAtR0VpQ0ZFN1F6N2lfdHZmZ0xPcmtrNDZ2WklyS0JaR3VZ?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "title_km": "ការធ្វើសមាហរណកម្មសេដ្ឋកិច្ចរវាងចិន និងអាស៊ានផ្លាស់ប្តូររូបរាងខ្សែច្រវាក់ផ្គត់ផ្គង់ក្នុងតំបន់",
+      "title_en": "China-ASEAN Economic Integration Reshapes Regional Supply Chains",
+      "brief_km": "ការធ្វើសមាហរណកម្មសេដ្ឋកិច្ចរវាងចិន និងអាស៊ានកំពុងផ្លាស់ប្តូររូបរាងខ្សែច្រវាក់ផ្គត់ផ្គង់ក្នុងតំបន់។ ប្រភពព័ត៌មានបានរាយការណ៍ថា ការធ្វើសមាហរណកម្មនេះក៏កំពុងផ្លាស់ប្តូររូបរាងខ្សែច្រវាក់ផ្គត់ផ្គង់ផលិតកម្មក្នុងតំបន់ផងដែរ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ថា តើរឿងនេះមានន័យយ៉ាងណាចំពោះប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
+      "brief_en": "Economic integration between China and ASEAN is reshaping regional supply chains. Outlets report that this integration is specifically reshaping regional manufacturing supply chains. There is no direct link reported yet on what this means for people in Cambodia or Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_tried": 5,
+      "photo_words": "cargo container ship",
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1699588999949-e25959a59550?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NXx8Y2FyZ28lMjBjb250YWluZXIlMjBzaGlwfGVufDF8MHx8fDE3OTY2Nzc2MTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-large-cargo-ship-with-lots-of-containers-on-its-back-ZT3i-6XW8J8?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Haydn",
+        "author_page": "https://unsplash.com/@hgpound?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "a large cargo ship with lots of containers on it's back",
+        "kind": "topic",
+        "words": "cargo container ship",
+        "v": 5
+      },
+      "published": "2026-12-07T21:01:58+00:00"
+    },
     {
       "key": "d3cea55d5c",
       "lang": "en",
-      "title": "India visa update: Free 30-day tourist e-visas extended to six ASEAN nations",
-      "outlets": 4,
+      "title": "India Extends Free 30-Day Tourist E-Visas to Six ASEAN Nations",
+      "outlets": 7,
       "topics": [
         "travel"
       ],
@@ -13,9 +518,24 @@
         "asean"
       ],
       "official": false,
-      "latest": "2026-12-07T07:41:28+00:00",
+      "latest": "2026-12-07T12:10:22+00:00",
       "first": "2026-12-05T08:45:28+00:00",
       "refs": [
+        {
+          "source": "https://safariindia.com/",
+          "title": "India Extends Free 30-Day Tourist E-Visas to Six ASEAN Nations",
+          "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5tb1JZc2d1Z3l5SzZKMnhQYkp2am4xT212bEg1UXY2aWxHM2t4dDFObmgyTmVTRU56bFl2RXRpWFlLS1JVTUwyWERtbHFhVVU2RE9LcVQ1SVQ4RDRsUE9YZnNwTFg1VWJDQTM4Z2pKQjd3OGxYWFBzRGlzeWc?oc=5"
+        },
+        {
+          "source": "The Economic Times",
+          "title": "India extends free 30-day tourist e-visas to all 11 ASEAN countries",
+          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQcy1ZR0ItLW1raWtTUUUxUnNERmEwRDhzb2kzdXViUERiR3dDcVpDUUhCbjZTaHpmSFpmLWJWOFg1QVRiTkZ3dGZrc1l0QUVIdzVuZ2t3eTVUVk9TUDBJVER5S1gyWTNyMjFMQ3NhQ2RReThwNV9hcXlaenR2c2tqQmY5bkgwMWlLU0RCb2x6SER5SG05T3A0aks5MEgwaUFGaXpwTFhfMHJtbEQ2WW9TNm0yMkNzTHhOU2xoLUpwNGoxVEF1N2hkUHRSNNIB0AFBVV95cUxOcnlmZDRuR3B6cnd2QW93ZGNsWEhlR2R0dEZxZ1MwT3BJTmlVS291TlVsNHpEMm5Gc1hWRHptVlExZnpPZ0lsWUY2ZktzSUxaSHRrLTdJMFNMZEQ2RU4zdldwX2RIQ3FQbzhiaFBYX0NQdGlJTWpqZFVOR2tNUlFmZ0ZjTkdZVndUSU9nYkVzNXVzU1BkeVRNMDZSczVqVzBfN1RvSERKR19RLU91dlZ3UDB1QlN6N043emZiZGhWaTZldzVIdllJNVFSNlgxaUhn?oc=5"
+        },
+        {
+          "source": "Rus Tourism News",
+          "title": "India Extends Free Tourist e-Visas to All 11 ASEAN Countries",
+          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOZEJjZlJjRFFEOGV3ZjJOamFULWRubDczMlJWLWtNUHFzdGVZWEZRU1RPUl9UajkzYVdORER6RjNWTDhySW9oa2M5U3ByRGdsUGVlQWtOd0ZzSlNpNjNyVC0xNVNLR3FMM1FaZ2VzazJrdm1aYndXV2lwODNxSHdURWRJdFE0cjNjTWhIam5zT0hDQy1WMkRiRERoUzhZbTFUd2E5MFFB?oc=5"
+        },
         {
           "source": "Gulf News",
           "title": "India visa update: Free 30-day tourist e-visas extended to six ASEAN nations",
@@ -66,6 +586,126 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-06T03:05:45+00:00"
+    },
+    {
+      "key": "11f0becf54",
+      "lang": "en",
+      "title": "Anwar and Anutin to discuss southern border",
+      "outlets": 2,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "thailand",
+        "asean"
+      ],
+      "official": false,
+      "latest": "2026-12-07T12:03:16+00:00",
+      "first": "2026-12-07T12:03:16+00:00",
+      "refs": [
+        {
+          "source": "Thai PBS World",
+          "title": "Anwar and Anutin to discuss southern border",
+          "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5GQTVQUVdKMGdSZFJLdkZYTFM4bi1RRFlTSHRtOVFLcGRzaExnWjNVVjQ0M2NwdEpHN0hDeDB6YlYtSFQ3ZkFQWnV2UUcxTjFWR05N?oc=5"
+        },
+        {
+          "source": "BusinessToday Malaysia",
+          "title": "PM Anwar To Discuss Bilateral Relations, ASEAN Framework With Thai PM Anutin In Bangkok",
+          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOanVONG5IVVVBbzBIcEtxOFBYV0pCVEpHRWJRc29wMnVId3diUjU1ck5IUWZva2UxR0YzTWlrS2JJUjVnWFpYVUZJakl1TGMxYUc2UFdoVHNtMUptR29PNHJQcXpPeUt6a1dQdTJ2RzBRTHVud0pxM2ZHYjZMU0F0MmoteFNsN3B0bWpVYkw0OW1kT1I3cjVkTExYdElNWjZVaE56WmFIVkRFVVc2OW5uWEhTRkVqbFNNNWZNdHE2RV8wTGFncWtVSk9Tdw?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "title_km": "នាយករដ្ឋមន្ត្រី Anwar និងនាយករដ្ឋមន្ត្រីថៃ Anutin នឹងពិភាក្សាអំពីទំនាក់ទំនងទ្វេភាគី ព្រំដែនភាគខាងត្បូង និងក្របខ័ណ្ឌអាស៊ាន នៅទីក្រុងបាងកក",
+      "title_en": "PM Anwar and Thai PM Anutin to Discuss Bilateral Relations, Southern Border, and ASEAN Framework in Bangkok",
+      "brief_km": "នាយករដ្ឋមន្ត្រីម៉ាឡេស៊ី Anwar នឹងពិភាក្សាអំពីទំនាក់ទំនងទ្វេភាគី និងក្របខ័ណ្ឌ អាស៊ាន ជាមួយនាយករដ្ឋមន្ត្រីថៃ Anutin នៅទីក្រុងបាងកក។ កិច្ចពិភាក្សារវាងថ្នាក់ដឹកនាំទាំងពីរ ក៏នឹងគ្របដណ្តប់លើបញ្ហាព្រំដែនភាគខាងត្បូងផងដែរ។ មិនទាន់មានសេចក្តីរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់មកកាន់ប្រទេសកម្ពុជានៅឡើយទេ។",
+      "brief_en": "Malaysian Prime Minister Anwar will discuss bilateral relations and the ASEAN framework with Thai Prime Minister Anutin in Bangkok. The discussions between the two leaders will also cover the southern border. There is no direct link to Cambodia reported yet.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_tried": 5,
+      "photo_words": "none",
+      "published": "2026-12-07T21:01:58+00:00"
+    },
+    {
+      "key": "c3f0dc5bac",
+      "lang": "en",
+      "title": "Standard Chartered restores Singapore mobile banking after two-day digital services suspension",
+      "outlets": 6,
+      "topics": [
+        "invest",
+        "economy"
+      ],
+      "countries": [
+        "singapore"
+      ],
+      "official": false,
+      "latest": "2026-12-07T07:55:33+00:00",
+      "first": "2026-12-05T11:29:00+00:00",
+      "refs": [
+        {
+          "source": "The Online Citizen",
+          "title": "Standard Chartered restores Singapore mobile banking after two-day digital services suspension",
+          "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOZWZ4UnZkRGdkV2Mwd0tydEJ4YWxleDR0RE9hN1F6S3FNcENZdC1jSzZvSktvOUpqQnFzNlM1R2xSMWhGZWZaUnp6RWl4ZUxZY25aRmNwS2gxMnVnbzFpS2NPQ2VPZXFXSFJpSUxzcEYyNDZINklHQ2laNGFUMU1jNUlNVnhCUnlxRXBWbDRSMVZmVXk5VGdabXN4QXRhMUJuaGVBRFM5WU1iS1ItMGpJTk56QUpYM2tTYmxJUXZ6RlJpMXFrdV9QRzVIT1F0TmlnaFlYM1Z3?oc=5"
+        },
+        {
+          "source": "Straits Times – Business",
+          "title": "Standard Chartered restores mobile banking services after major outage",
+          "link": "https://www.straitstimes.com/business/banking/standard-chartered-restores-mobile-banking-services-after-major-outage",
+          "snip": "The outage lasted more than 24 hours in some key markets."
+        },
+        {
+          "source": "AsiaOne.com",
+          "title": "Standard Chartered Singapore's digital banking services disruption continues into Dec 6, mobile banking app restored",
+          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNQVJoS210N19UQU1vYTJOVlcwd09hV3ZtNk1hYXBWQjJxRWlGYnk2aWdLb0huSVJtUnBoRC1PN0RZdUQzV01FUHJ1WWRud2VvV1lmWVlRLXVBUGpZQmEwdENQZFJkLThha0JJMVdNVE1KekpSZXFpUEpXS2t2QjgwMExZa1VjVEVhYjNzX3NEWjkyaTd1d01URzdCWTQ0b0E?oc=5"
+        },
+        {
+          "source": "The Business Times",
+          "title": "Standard Chartered Singapore's mobile service resumes but online banking remains unavailable",
+          "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOc0dkLVVhV05hNHVESi1odUxsMzVaWERfd3JBd3RwZWJSOXVBcTRBbHZDRXpHdllrV1AyemNCVWlra2x2TjA5RVpTQ3BoTC1aTXZ2MHJ5QW5ZWlRrQkVFbXlNNEp5R05PaVliS1k0OTh6bU54TnA5Y0JSMFBjcWxlUXlOV1d6YVQ1VmJ5WUFZX3BucWY3V2FTZjFZMldKYU15WHNGRGhkcWVLVGMtTVoyazI5Wkc0YUtIM3BrU1BzanlCalRpS3VYLXhaUU1rY2pKNm5Gcmx1OU5ONk5xd012YXQyLVlnUFFxVVE?oc=5"
+        },
+        {
+          "source": "CNA",
+          "title": "Standard Chartered Singapore's online and mobile banking services being progressively restored after disruption",
+          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPWWNlRFh5dTVJblN1ZEt4REY0OWxUa1Z5SFBEZmszeldRbDVjMk9zbG1KVmZ3LVM4N01vSHJncmFaS0thd0hXWWszQ29VVEhPZ1ZXeElKemUxaktMaW1OOG5DUjZ0akhQa3p1ZGxFZTltNGVtdFJ6RzI3aFM2ZVRNa284dHhTSHpQX1JadVUzX2hZcml4eVdHVGpXWDdUUlBqeVp1NEdEbGM?oc=5"
+        },
+        {
+          "source": "Yahoo News Singapore",
+          "title": "Standard Chartered Singapore’s mobile service resumes, but online banking remains unavailable",
+          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNUWZKVXh5RWdTZXdJSDFEZzc1VlJIUEVoRENjbmVmWUg4aE1Wdy1TaVBHakpRc0hta1dKdnVzQmpXVkZhSW1SXzluSllPU1BFVV8xQjZGYWhtQWZ2THRLV1o4c2xTNVlRMDVvTFhIbEZwWVp4aUFNSGZiZXczc2FyTHlCZ3JabW5kOTNr?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "merged": [
+        "77747b07b4",
+        "ae06ecbff3"
+      ],
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1526045612212-70caf35c14df?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8b25saW5lJTIwYmFua2luZyUyMHBob25lfGVufDF8MHx8fDE3OTY1NDM2MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/selective-focus-photography-of-person-using-smartphone-mw6Onwg4frY?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "freestocks",
+        "author_page": "https://unsplash.com/@freestocks?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "selective focus photography of person using smartphone",
+        "kind": "topic",
+        "words": "online banking phone",
+        "v": 5
+      },
+      "photo_words": "online banking phone",
+      "photo_tried": 5,
+      "title_km": "សេវាធនាគារតាមទូរស័ព្ទដៃរបស់ Standard Chartered Singapore បានដំណើរការឡើងវិញ ប៉ុន្តែសេវាធនាគារតាមអ៊ីនធឺណិតនៅតែមិនអាចប្រើប្រាស់បាន",
+      "title_en": "Standard Chartered Singapore's Mobile Service Resumes While Online Banking Remains Unavailable",
+      "brief_km": "សេវាធនាគារតាមទូរស័ព្ទដៃរបស់ Standard Chartered Singapore បានចាប់ផ្តើមដំណើរការឡើងវិញហើយ។ ទោះជាយ៉ាងណាក៏ដោយ សេវាធនាគារតាមប្រព័ន្ធអ៊ីនធឺណិតរបស់ធនាគារនេះនៅតែមិនទាន់អាចប្រើប្រាស់បាននៅឡើយទេ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ណាមួយមកកាន់ប្រទេសកម្ពុជា ឬតំបន់នៅឡើយទេ។",
+      "brief_en": "Standard Chartered Singapore's mobile banking service has resumed operations. However, the bank's online banking services remain unavailable. There is no direct link to Cambodia or the region reported yet in the text.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-06T07:48:44+00:00"
     },
     {
       "key": "0e2887df56",
@@ -161,6 +801,53 @@
       "published": "2026-12-07T07:48:50+00:00"
     },
     {
+      "key": "41d1e4d234",
+      "lang": "en",
+      "title": "South Korean Battery Maker LG Energy Solution Shuts Down Global Production Following a Cyberattack",
+      "outlets": 3,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-07T04:24:53+00:00",
+      "first": "2026-12-07T02:22:29+00:00",
+      "refs": [
+        {
+          "source": "Kiripost",
+          "title": "South Korean Battery Maker LG Energy Solution Shuts Down Global Production Following a Cyberattack",
+          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPRFZBb0xFZk1NOWNoOXdLZHYwU3JQMG15YzFUZTJsX3plRXVBR2RfSXBIeHZEbTdGX1dZSWFpMFRjSHZpdFdpdXZIU2VVV0NWMWowMlhMeFE2b2oxaGIwSEJIT0NkSDFKZldlckJCbTVjbEJYNjU3NGtJTkNLRGJCX1BUN2Q2Zksyc0hWY3p6eWtyYk8wempJY3JUOURmZnZtQ09fbk1VTUlKYW42STZ0ZVN6VDl5TksxNUNvampZRjh3M0VUNVE?oc=5"
+        },
+        {
+          "source": "Straits Times – Business",
+          "title": "South Korean battery maker LG Energy Solution’s partially resumes production after cyberattack",
+          "link": "https://www.straitstimes.com/business/battery-maker-lg-energy-solution-suspends-plants-globally-over-cyberattack",
+          "snip": "The company said it has set up an emergency response system and is focused on restoring normal ops."
+        },
+        {
+          "source": "The Jakarta Post",
+          "title": "Battery maker LG Energy Solution suspends plants globally over cyberattack - Companies",
+          "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPVnV6RG9rSzVrT0dQekRZT0dVTGRQUUtmWEJIU0hBaHptdHc2TlIwYlprRVdETDdYN0xFYjYxMTZTa3hueVNWLVIxeElWOFJTZFktRDA2UWtadW16V3NIdjYwZm9FR0RMR3ltTy1MTnloS0lRMElrdXNqbUJrZ0ZXbXNSU1M0eUZhQXJnZlplRjBQaEN3N3Y1OXZKSHBCSFhjUVpDOGtHM3l3Z3lXMy1ZX0dWaWF4N2s2T25vNnc0bDRwazYzbHl6ZUVB?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": true,
+      "merged": [
+        "f4f86d4ae3"
+      ],
+      "photo_words": "none",
+      "photo_tried": 5,
+      "title_km": "ការវាយប្រហារតាមសាយប័របានធ្វើឱ្យក្រុមហ៊ុន LG Energy Solution ផ្អាកដំណើរការរោងចក្រនៅទូទាំងពិភពលោក",
+      "title_en": "Cyberattack Forces Battery Maker LG Energy Solution to Suspend Plants Worldwide",
+      "brief_km": "ក្រុមហ៊ុនផលិតអាគុយ LG Energy Solution បានផ្អាកដំណើរការរោងចក្ររបស់ខ្លួននៅទូទាំងពិភពលោក បន្ទាប់ពីមានការវាយប្រហារតាមសាយប័រ។ ក្រុមហ៊ុន LG ផ្សេងទៀតក៏បានរាយការណ៍អំពីការជ្រៀតចូលប្រព័ន្ធផងដែរ។ ក្រុមហ៊ុននេះបាននិយាយថា ខ្លួនបានរៀបចំប្រព័ន្ធឆ្លើយតបបន្ទាន់ និងកំពុងផ្តោតលើការស្តារប្រតិបត្តិការធម្មតាឡើងវិញ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ណាមួយមកកាន់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
+      "brief_en": "Battery maker LG Energy Solution has suspended its plants worldwide following a cyberattack. Other LG firms have also reported network intrusions. The company stated that it has set up an emergency response system and is focused on restoring normal operations. There is no direct link to people in Cambodia or Southeast Asia reported yet.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-07T07:48:50+00:00"
+    },
+    {
       "key": "d2becd6b31",
       "lang": "en",
       "title": "ASEAN must turn declarations into regional resilience | The Straits Times - newspaper",
@@ -189,6 +876,8 @@
       "media": [],
       "region": "asia",
       "global": false,
+      "photo_words": "none",
+      "photo_tried": 5,
       "title_km": "អាស៊ានត្រូវតែបង្វែរសេចក្តីប្រកាសទៅជាភាពធន់ក្នុងតំបន់",
       "title_en": "ASEAN Must Turn Declarations into Regional Resilience",
       "brief_km": "សារព័ត៌មាន The Straits Times បានរាយការណ៍ថា អាស៊ានត្រូវតែបង្វែរសេចក្តីប្រកាសរបស់ខ្លួនឱ្យទៅជាភាពធន់នៅក្នុងតំបន់។ ការចុះផ្សាយនេះបានសង្កត់ធ្ងន់លើការប្រែក្លាយសេចក្តីថ្លែងការណ៍ផ្លូវការទាំងឡាយឱ្យទៅជាការកសាងភាពធន់ពិតប្រាកដ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់សម្រាប់ប្រជាជននៅកម្ពុជា ឬព័ត៌មានលម្អិតបន្ថែមនៅក្នុងអត្ថបទដែលបានផ្តល់ជូននៅឡើយទេ។",
@@ -196,8 +885,6 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "photo_tried": 5,
-      "photo_words": "none",
       "published": "2026-12-07T07:48:50+00:00"
     },
     {
@@ -230,6 +917,8 @@
       "media": [],
       "region": "asia",
       "global": false,
+      "photo_words": "none",
+      "photo_tried": 5,
       "title_km": "ប្រេសិតម៉ាឡេស៊ីជំរុញតំបន់ Clark ជាមជ្ឈមណ្ឌលវិនិយោគ និងបច្ចេកវិទ្យាអាស៊ាន",
       "title_en": "Malaysian Envoy Pitches Clark as ASEAN Investment and Tech Hub",
       "brief_km": "ប្រេសិតម៉ាឡេស៊ីបានជំរុញឱ្យតំបន់ Clark ក្លាយជាមជ្ឈមណ្ឌលវិនិយោគ និងបច្ចេកវិទ្យា។ សារព័ត៌មាន Punto! Central Luzon បានរាយការណ៍ថា ប្រេសិតរូបនេះបានបង្ហាញតំបន់ Clark ជាមជ្ឈមណ្ឌលវិនិយោគ និងបច្ចេកវិទ្យារបស់អាស៊ាន។ សារព័ត៌មាន SunStar Publishing Inc. ក៏បានរាយការណ៍អំពីការផ្សព្វផ្សាយពីទីតាំងវិនិយោគនេះផងដែរ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ចំពោះកម្ពុជានៅឡើយទេនៅក្នុងអត្ថបទនេះ។",
@@ -237,8 +926,6 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "photo_tried": 5,
-      "photo_words": "none",
       "published": "2026-12-07T07:48:50+00:00"
     },
     {
@@ -283,122 +970,13 @@
       "published": "2026-12-07T07:48:50+00:00"
     },
     {
-      "key": "c3f0dc5bac",
-      "lang": "en",
-      "title": "Standard Chartered restores mobile banking services after major outage",
-      "outlets": 4,
-      "topics": [
-        "economy",
-        "invest"
-      ],
-      "countries": [
-        "singapore"
-      ],
-      "official": false,
-      "latest": "2026-12-07T02:40:00+00:00",
-      "first": "2026-12-05T11:29:00+00:00",
-      "refs": [
-        {
-          "source": "Straits Times – Business",
-          "title": "Standard Chartered restores mobile banking services after major outage",
-          "link": "https://www.straitstimes.com/business/banking/standard-chartered-restores-mobile-banking-services-after-major-outage",
-          "snip": "The outage that lasted more than 24 hours in some key markets."
-        },
-        {
-          "source": "CNA Business",
-          "title": "Standard Chartered restores digital banking services in some countries after outage",
-          "link": "https://www.channelnewsasia.com/business/standard-chartered-bank-restores-digital-services-outage-some-countries-6607971",
-          "snip": "Standard Chartered said Singapore and Hong Kong were the first to go live again as its largest businesses are based there."
-        },
-        {
-          "source": "The Business Times",
-          "title": "Standard Chartered Singapore's mobile service resumes but online banking remains unavailable",
-          "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOc0dkLVVhV05hNHVESi1odUxsMzVaWERfd3JBd3RwZWJSOXVBcTRBbHZDRXpHdllrV1AyemNCVWlra2x2TjA5RVpTQ3BoTC1aTXZ2MHJ5QW5ZWlRrQkVFbXlNNEp5R05PaVliS1k0OTh6bU54TnA5Y0JSMFBjcWxlUXlOV1d6YVQ1VmJ5WUFZX3BucWY3V2FTZjFZMldKYU15WHNGRGhkcWVLVGMtTVoyazI5Wkc0YUtIM3BrU1BzanlCalRpS3VYLXhaUU1rY2pKNm5Gcmx1OU5ONk5xd012YXQyLVlnUFFxVVE?oc=5"
-        },
-        {
-          "source": "Yahoo News Singapore",
-          "title": "Standard Chartered Singapore’s mobile service resumes, but online banking remains unavailable",
-          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNUWZKVXh5RWdTZXdJSDFEZzc1VlJIUEVoRENjbmVmWUg4aE1Wdy1TaVBHakpRc0hta1dKdnVzQmpXVkZhSW1SXzluSllPU1BFVV8xQjZGYWhtQWZ2THRLV1o4c2xTNVlRMDVvTFhIbEZwWVp4aUFNSGZiZXczc2FyTHlCZ3JabW5kOTNr?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "merged": [
-        "ae06ecbff3"
-      ],
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1526045612212-70caf35c14df?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8b25saW5lJTIwYmFua2luZyUyMHBob25lfGVufDF8MHx8fDE3OTY1NDM2MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/selective-focus-photography-of-person-using-smartphone-mw6Onwg4frY?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "freestocks",
-        "author_page": "https://unsplash.com/@freestocks?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "selective focus photography of person using smartphone",
-        "kind": "topic",
-        "words": "online banking phone",
-        "v": 5
-      },
-      "photo_words": "online banking phone",
-      "photo_tried": 5,
-      "title_km": "សេវាធនាគារតាមទូរស័ព្ទដៃរបស់ Standard Chartered Singapore បានដំណើរការឡើងវិញ ប៉ុន្តែសេវាធនាគារតាមអ៊ីនធឺណិតនៅតែមិនអាចប្រើប្រាស់បាន",
-      "title_en": "Standard Chartered Singapore's Mobile Service Resumes While Online Banking Remains Unavailable",
-      "brief_km": "សេវាធនាគារតាមទូរស័ព្ទដៃរបស់ Standard Chartered Singapore បានចាប់ផ្តើមដំណើរការឡើងវិញហើយ។ ទោះជាយ៉ាងណាក៏ដោយ សេវាធនាគារតាមប្រព័ន្ធអ៊ីនធឺណិតរបស់ធនាគារនេះនៅតែមិនទាន់អាចប្រើប្រាស់បាននៅឡើយទេ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ណាមួយមកកាន់ប្រទេសកម្ពុជា ឬតំបន់នៅឡើយទេ។",
-      "brief_en": "Standard Chartered Singapore's mobile banking service has resumed operations. However, the bank's online banking services remain unavailable. There is no direct link to Cambodia or the region reported yet in the text.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-06T07:48:44+00:00"
-    },
-    {
-      "key": "41d1e4d234",
-      "lang": "en",
-      "title": "Battery maker LG Energy Solution suspends plants globally over cyberattack - Companies",
-      "outlets": 2,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "official": false,
-      "latest": "2026-12-07T02:22:29+00:00",
-      "first": "2026-12-07T02:22:29+00:00",
-      "refs": [
-        {
-          "source": "The Jakarta Post",
-          "title": "Battery maker LG Energy Solution suspends plants globally over cyberattack - Companies",
-          "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPVnV6RG9rSzVrT0dQekRZT0dVTGRQUUtmWEJIU0hBaHptdHc2TlIwYlprRVdETDdYN0xFYjYxMTZTa3hueVNWLVIxeElWOFJTZFktRDA2UWtadW16V3NIdjYwZm9FR0RMR3ltTy1MTnloS0lRMElrdXNqbUJrZ0ZXbXNSU1M0eUZhQXJnZlplRjBQaEN3N3Y1OXZKSHBCSFhjUVpDOGtHM3l3Z3lXMy1ZX0dWaWF4N2s2T25vNnc0bDRwazYzbHl6ZUVB?oc=5"
-        },
-        {
-          "source": "Straits Times – Business",
-          "title": "Cyberattack shuts battery maker LG Energy Solution’s plants worldwide; other LG firms report intrusions",
-          "link": "https://www.straitstimes.com/business/battery-maker-lg-energy-solution-suspends-plants-globally-over-cyberattack",
-          "snip": "The company said it has set up an emergency response system and is focused on restoring normal ops."
-        }
-      ],
-      "media": [],
-      "region": "western",
-      "global": true,
-      "title_km": "ការវាយប្រហារតាមសាយប័របានធ្វើឱ្យក្រុមហ៊ុន LG Energy Solution ផ្អាកដំណើរការរោងចក្រនៅទូទាំងពិភពលោក",
-      "title_en": "Cyberattack Forces Battery Maker LG Energy Solution to Suspend Plants Worldwide",
-      "brief_km": "ក្រុមហ៊ុនផលិតអាគុយ LG Energy Solution បានផ្អាកដំណើរការរោងចក្ររបស់ខ្លួននៅទូទាំងពិភពលោក បន្ទាប់ពីមានការវាយប្រហារតាមសាយប័រ។ ក្រុមហ៊ុន LG ផ្សេងទៀតក៏បានរាយការណ៍អំពីការជ្រៀតចូលប្រព័ន្ធផងដែរ។ ក្រុមហ៊ុននេះបាននិយាយថា ខ្លួនបានរៀបចំប្រព័ន្ធឆ្លើយតបបន្ទាន់ និងកំពុងផ្តោតលើការស្តារប្រតិបត្តិការធម្មតាឡើងវិញ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ណាមួយមកកាន់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
-      "brief_en": "Battery maker LG Energy Solution has suspended its plants worldwide following a cyberattack. Other LG firms have also reported network intrusions. The company stated that it has set up an emergency response system and is focused on restoring normal operations. There is no direct link to people in Cambodia or Southeast Asia reported yet.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_tried": 5,
-      "photo_words": "none",
-      "published": "2026-12-07T07:48:50+00:00"
-    },
-    {
       "key": "4db059bda3",
       "lang": "en",
       "title": "Record-setting 102kg fish released into Tonle Sap",
       "outlets": 3,
       "topics": [
         "useful",
-        "travel",
-        "economy"
+        "travel"
       ],
       "countries": [
         "cambodia"
@@ -469,6 +1047,8 @@
       "media": [],
       "region": "asia",
       "global": false,
+      "photo_words": "none",
+      "photo_tried": 5,
       "title_km": "កូរ៉េខាងត្បូង និង អាស៊ាន បើកកិច្ចពិភាក្សាលើកកម្ពស់ FTA ជុំទី ៣ នៅប៊ូសាន",
       "title_en": "South Korea and ASEAN Launch Third Round of FTA Upgrade Talks in Busan",
       "brief_km": "កូរ៉េខាងត្បូង និង អាស៊ាន បានបើកកិច្ចពិភាក្សាលើកកម្ពស់ FTA ជុំទី ៣ នៅក្រុងប៊ូសាន។ កិច្ចពិភាក្សានេះមាន ១៣ វិស័យនៅក្នុងរបៀបវារៈ។ វិស័យទាំងនោះរួមមានខ្សែច្រវាក់ផ្គត់ផ្គង់ និងពាណិជ្ជកម្មឌីជីថល។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់សម្រាប់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
@@ -476,82 +1056,7 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "photo_tried": 5,
-      "photo_words": "none",
       "published": "2026-12-07T07:48:50+00:00"
-    },
-    {
-      "key": "9e3c2a87c3",
-      "lang": "en",
-      "title": "Oman, Singapore Ink Pacts on Digital Economy, Trade and Ports",
-      "outlets": 6,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "singapore"
-      ],
-      "official": false,
-      "latest": "2026-12-06T23:32:07+00:00",
-      "first": "2026-12-06T16:29:59+00:00",
-      "refs": [
-        {
-          "source": "CEO Insights Asia",
-          "title": "Oman, Singapore Ink Pacts on Digital Economy, Trade and Ports",
-          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQV2cwUlZ2bWdTUng5ZURDeUUwSnVDWEVPOFZ5UXhBNklmcmpqR0JJSl9ITm40bU9DeVZwTWdQTV85ci1IV3BPUnpaeEtiYXg0WUEzLWdOcTJnakNIVGZnZUVqNHBaV1BiZzhLNGJDSWNJVV81T3hGTnFQMXRWMV94RFhXTTAzUHlNUjF4cTBMY0NfRTBfVzRNY3pFTHd4OFFJMWY5SEVaWm5ucUdydUZBR0h3?oc=5"
-        },
-        {
-          "source": "TradeArabia",
-          "title": "Oman, Singapore ink pacts on digital economy, trade and ports",
-          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPQmFoblFSSGdYbVJpbEx4aVVMdG9yY1VJckh6dzdRSWV3Nk9BS01uY1FVWGZGRVJWM2RWZjFFSEZuOEJWazdjQmJtOTJ4YWo0SE1zbXZaZjFwSGYtTTE0ZjQ2ZXpqYXBzbzRWVjdRdkRZMzY0RHo4ejFFQ2Z1N2NLSnNtQlNGZGdYV0x2MF9mOEdHb2NlYTJSb2FYaw?oc=5"
-        },
-        {
-          "source": "برق الإمارات",
-          "title": "Oman and Singapore sign a roadmap for cooperation on digital economy, trade and ports",
-          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQdm9YczVKTThoUEpLRkN2b1kzVjBSRE42RXhycFRkRm1TM0todDNRWVpjM2ZQY0xkSXUxTHpCRDc0VEoyVTZ5emNUZ0c1X2huTFZKSE5PMGhGVnBxRjEtZjJOcGI1QzgxTnc0RmVLamhhak9SMHBUWHNEWVF6QjlpLVg5YTBuSDZFWl9IeDBKUTVrdlVsVkdFU0JfdFdEdkVmQWN0ZTdfNmZGMHNzdkRsd1RJY3ltaUxHRTR3c0lkSQ?oc=5"
-        },
-        {
-          "source": "IndexBox",
-          "title": "Oman, Singapore Sign Digital Economy Roadmap, Six MoUs During State Visit - News and Statistics",
-          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPLWp4NElrZ0VPRlZnblg5Vk1tbWc3VHZYSks5UjZCTXNzQzZ4UEhLRlBVdW52d3FENDdmTW93WXZtRXozUnpieVVsaEFROVRSanhQaHpOVXRkOFllUlhRb0V5c3BLSFdrckdRU2lWSkNrZkRyNnhJQzE1YVVYcTVkRW1ueHd4S3ozUTd6RkNacTBYemY0TE9zVXhZR0o1NW1BeWRmVG52Tm95SlZO?oc=5"
-        },
-        {
-          "source": "Oman Observer",
-          "title": "Oman and Singapore ink pacts on digital economy, trade and ports",
-          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxObGhIZ3EtYW8xMkMtRlpfLW1xVjdFYTRlLW1SY1Rxb280R3JmU2l2M0FJX20tQmhfRGpyX1F3c01VS1BMYnNKd3l0UFNSR1A4eEpCS1FxRWV5V1lNaXZSa1BIY2hramw4RzYyNWZ6M2lMQzBBdTYwWXFHdGpDbWFBSmlOcEhSd3BKUTgzMVJBd2o2bGMyUEtKMi1NZkhNc1dVSXNORWdVVm5zZVI5VUlZZklB0gFaQVVfeXFMT0lhdTVSb0hhVkJKMWVodUItVnJ6VkJaQkJrN2NWaEtheExveEpxQmEyS1V3cGh1aDBQNU5PZ3MtMlRsbkVRYUk5SXlic292MGVGY1VTY1pLazVR?oc=5"
-        },
-        {
-          "source": "www.wam.ae",
-          "title": "Oman and Singapore sign a roadmap for cooperation on digital economy, trade and ports",
-          "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNNUhQcVFfcDFvQU5xdTN2djUzZHVqdVZwbXFWaC01bHVyeGFwVV9uSjdHXy03VmpMSjM0YXdVQ1k3UjN1QmVDZ1JqX0c1ekRBTktJTHNMME5jX1RjaFJQN3ZzMDZhdVQtd0RVT083LU1CTW83bWRzdm1aZlBrMEVRUUlicnJ1dDI1UE5IS2tXNXZjZw?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1696861273647-92dfe8bb697c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OXx8ZGlnaXRhbCUyMGVjb25vbXklMjBoYW5kc2hha2V8ZW58MXwwfHx8MTc5NjYwMTE4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/two-people-shaking-hands-in-front-of-a-computer-monitor-CTlq8OuK8-U?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "David Trinks",
-        "author_page": "https://unsplash.com/@dtrinksrph?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "two people shaking hands in front of a computer monitor",
-        "kind": "topic",
-        "words": "digital economy handshake",
-        "v": 5
-      },
-      "photo_words": "digital economy handshake",
-      "photo_tried": 5,
-      "title_km": "អូម៉ង់ និងសិង្ហបុរី ចុះហត្ថលេខាលើផែនទីបង្ហាញផ្លូវសេដ្ឋកិច្ចឌីជីថល និងអនុស្សរណៈនៃការយោគយល់គ្នាចំនួនប្រាំមួយ",
-      "title_en": "Oman and Singapore Sign Digital Economy Roadmap and Six MoUs",
-      "brief_km": "ប្រទេសអូម៉ង់ និងប្រទេសសិង្ហបុរី បានចុះហត្ថលេខាលើផែនទីបង្ហាញផ្លូវសម្រាប់កិច្ចសហប្រតិបត្តិការលើសេដ្ឋកិច្ចឌីជីថល ពាណិជ្ជកម្ម និងកំពង់ផែ ក្នុងអំឡុងពេលទស្សនកិច្ចផ្លូវរដ្ឋ។ ប្រទេសទាំងពីរបានចុះហត្ថលេខាលើអនុស្សរណៈនៃការយោគយល់គ្នាចំនួនប្រាំមួយ ដើម្បីពង្រឹងភាពជាដៃគូ។ កិច្ចព្រមព្រៀងទាំងនេះផ្តោតលើការលើកកម្ពស់ពាណិជ្ជកម្ម និងកិច្ចសហប្រតិបត្តិការឌីជីថលរវាងប្រជាជាតិទាំងពីរ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ជាមួយកម្ពុជា ឬតំបន់នៅឡើយទេ។",
-      "brief_en": "Oman and Singapore signed a roadmap for cooperation on the digital economy, trade, and ports during a state visit. The two countries also signed six memorandums of understanding to strengthen their partnership. These pacts focus on boosting trade and digital development between the two nations. There is no direct link to Cambodia or Southeast Asia reported yet.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-06T23:48:49+00:00"
     },
     {
       "key": "88374ea0b1",
@@ -645,82 +1150,6 @@
         "v": 5
       },
       "published": "2026-12-07T07:48:50+00:00"
-    },
-    {
-      "key": "b64287a862",
-      "lang": "en",
-      "title": "Thai Police Raid Three Suspected Cyber Scam Centres In Chiang Mai, Arrest 15 Foreigners",
-      "outlets": 6,
-      "topics": [
-        "useful"
-      ],
-      "countries": [
-        "thailand",
-        "cambodia",
-        "vietnam"
-      ],
-      "official": false,
-      "latest": "2026-12-06T17:08:27+00:00",
-      "first": "2026-12-06T17:08:27+00:00",
-      "refs": [
-        {
-          "source": "The 420.in",
-          "title": "Thai Police Raid Three Suspected Cyber Scam Centres In Chiang Mai, Arrest 15 Foreigners",
-          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOZzNDbXRFTkdiVzV3NTh0Z21ubmRpRjhIMnBIbHFWSXo0UEpKRWhGaFBNRHZuYXA2dGZOaklKSjUzbnl1LVQ0aERVMHZOQl9Ob1U4TTVNRWpjY1BtY0Z3M2NIeWZLY2dzRllJcXBLbkdzalV5YVA5bjNFZHQ5QTRZU1ljdC1fdTRRazRBTXZZLUl4UXJRTWRublNBV3hfU0N6blVjRkpKLWw?oc=5"
-        },
-        {
-          "source": "The Business Standard",
-          "title": "Sri Lankan police arrest 120 foreigners in suspected cyber scam raid",
-          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQcmNFVFJlYVVCSng0ZUs0V2JiZEZNWkR3SG5YTUhrTTg4VmJfbHBneVBEcklUZTI4WmlicWtKR0wzbWp1V0s5NlBsemswQ2xCZEZYZWFZaloxZEpZX1JWNElwZEtzeUgtSldaN1laU2IwdzNDeGRhTFlWcWJFN0FQM2txbXFfWDdrZXNmZFM4Ul9ydUdaUHVyQ1I1N2dVdmR5R2VocGJpWDdKeS11bXBHMVZsVTU?oc=5"
-        },
-        {
-          "source": "Wisevoter",
-          "title": "Sri Lanka Arrests 120 in Cyber Scam Center Raid",
-          "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNSGtjQURxeEpxRndlbGdfT0ZQQXduOEQ4amtMRjRQaVdxSHhOblRINk1oTUFGOFBVRksydjR1NmNTWWozTVVYOVhzSnpnSXMzQjdkaGNmc0FsRUFjVDI1S1Z5Sm5PcFd1bEZpUWhuaTdjSElOaUJjRm9leTFCS0U0ekh3?oc=5"
-        },
-        {
-          "source": "Straits Times – Asia",
-          "title": "Sri Lanka arrests 120 in Chinese-backed scam crackdown",
-          "link": "https://www.straitstimes.com/asia/south-asia/sri-lanka-arrests-120-in-chinese-backed-scam-crackdown",
-          "snip": "Those detained comprise 39 Chinese nationals, 79 Vietnamese nationals and two Cambodians."
-        },
-        {
-          "source": "Arab News",
-          "title": "Sri Lanka arrests 120 in Chinese-backed scam crackdown",
-          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPUlBxdXY3bFFxWTFhN1hIUldsTkJDVjQxcjB6R0JTdXNFUW9penZYdFFyNWlSUnlaVTlTMHREWXBlLWk0aVpWa3pmTzQyQWVHT0Q2bExjVlBFZ2pyNWdXVXBoNVJKMDJDSEdnVEl5R1psckRqa3ViVDRpRTNQODlqVERBRGwteUFzNXM0QVNRYmM3aHpXNlRCSw?oc=5"
-        },
-        {
-          "source": "Khmer Times",
-          "title": "17 arrested in Pailin scam raids",
-          "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBaUTNfUHAwSkhHSFVCQzRFS1FaZXR6alZsTjZPblZ6U2lkMGpzNzdFcXBRcVRMREJ2OXNEdjRhX2ctb3N3c1NQbm95OVVsVGpCbkNKdlJQTnZPcUpJQ3JTV0hzcUtSYzBwRjBnNTJXY1k4aTVWTUNUNF9JdUl4Q1U?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "cambodia",
-      "global": false,
-      "title_km": "អាជ្ញាធរនៅស្រីលង្កា ថៃ និងកម្ពុជា ចុះបង្ក្រាបទីតាំងការឆបោកតាមប្រព័ន្ធសាយប័រ",
-      "title_en": "Authorities in Sri Lanka, Thailand, and Cambodia Raid Cyber Scam Centres",
-      "brief_km": "នគរបាលស្រីលង្កាបានចាប់ខ្លួនជនបរទេសចំនួន 120 នាក់ រួមមានជនជាតិចិន 39 នាក់ ជនជាតិវៀតណាម 79 នាក់ និងជនជាតិកម្ពុជា 2 នាក់ ក្នុងការបង្ក្រាបការឆបោកតាមប្រព័ន្ធសាយប័រ។ នៅប្រទេសថៃ នគរបាលបានចុះឆែកឆេរមជ្ឈមណ្ឌលសង្ស័យថាជាកន្លែងការឆបោកតាមប្រព័ន្ធសាយប័រចំនួន 3 នៅឈៀងម៉ៃ និងបានចាប់ខ្លួនជនបរទេសចំនួន 15 នាក់។ នៅថ្ងៃទី 6 ខែធ្នូ ឆ្នាំ 2026 អាជ្ញាធរខេត្តប៉ៃលិនបានចុះឆែកឆេរទីតាំងមួយចំនួនក្នុងខេត្ត ដោយបានចាប់ខ្លួនមនុស្សចំនួន 17 នាក់។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ ឬអត្ថន័យសម្រាប់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
-      "brief_en": "Police in Sri Lanka arrested 120 foreigners, including 39 Chinese nationals, 79 Vietnamese nationals, and two Cambodians, in a crackdown on a suspected cyber scam. In Thailand, police raided three suspected cyber scam centres in Chiang Mai and arrested 15 foreigners. On December 6, 2026, Pailin authorities in Cambodia carried out raids on several locations in the province, leading to the arrest of 17 people. There is no direct link reported yet on what this means for people in Cambodia or Southeast Asia.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-06T23:48:49+00:00",
-      "photo_tried": 5,
-      "photo_words": "computer server office",
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1691435828932-911a7801adfb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8Y29tcHV0ZXIlMjBzZXJ2ZXIlMjBvZmZpY2V8ZW58MXwwfHx8MTc5NjYzMDAxN3ww&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/a-close-up-of-a-network-with-wires-connected-to-it-dyUp7WPu5q4?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Albert Stoynov",
-        "author_page": "https://unsplash.com/@albertstoynov?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "a close up of a network with wires connected to it",
-        "kind": "topic",
-        "words": "computer server office",
-        "v": 5
-      }
     },
     {
       "key": "5c1801639c",
@@ -885,6 +1314,7 @@
         "7b13a16370",
         "faa75b8812"
       ],
+      "updated": "2026-12-07T04:18:44+00:00",
       "photo_words": "none",
       "photo_tried": 5,
       "title_km": "ម៉ាឡេស៊ី និងសិង្ហបុរី សម្រេចបានព្រាងចុងក្រោយនៃផែនការមេ JS-SEZ",
@@ -894,8 +1324,7 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "published": "2026-12-06T07:48:44+00:00",
-      "updated": "2026-12-07T04:18:44+00:00"
+      "published": "2026-12-06T07:48:44+00:00"
     },
     {
       "key": "10d5f4bc1f",
@@ -3324,5 +3753,5 @@
       "photo_tried": 5
     }
   ],
-  "new": 8
+  "new": 7
 }
