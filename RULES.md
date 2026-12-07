@@ -110,7 +110,7 @@ When Mak gives a new rule, add it here (with the date) in the same session.
   Cambodian stories from bangsportdaily.com will be linked on the site later.
 - About page (6 Dec): editor shown as "Mak" only; the "free and open source" section is removed.
 - Site wording (6 Dec): when Mak corrects text, change ONLY the Khmer (use his wording exactly); keep the English as
-  it is until he asks. Done so far: policy.html (Sources, AI use, Photos and video, Corrections, Independence), privacy.html (main list), terms.html (main list).
+  it is until he asks. Done so far: policy.html (Sources, AI use, Photos and video, Corrections, Independence), privacy.html (main list; account, delete-account and age/badge items 7 Dec), terms.html (main list).
 - Code and business (6 Dec): Mak is moving Khmer-Asian News toward a business. The repository stays public (free
   hosting/automation, transparency) but is NOT open source: no licence, COPYRIGHT file = all rights reserved. The
   site never says "open source"; Terms say "Ownership: all rights reserved, code visible for transparency".
