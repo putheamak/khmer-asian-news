@@ -895,7 +895,8 @@ async function sharePage(req, env, id) {
   const ua = req.headers.get("User-Agent") || "";
   if (!BOT.test(ua)) return new Response(null, { status: 302, headers: { Location: target, "Cache-Control": "no-store" } });
   const i = await shareInfo(req, env, id);
-  const self = new URL(req.url).origin + "/s/" + encodeURIComponent(id);
+  const u0 = new URL(req.url), vq = u0.searchParams.get("v");
+  const self = u0.origin + "/s/" + encodeURIComponent(id) + (vq ? "?v=" + encodeURIComponent(vq.slice(0, 20)) : "");   // ?v= keeps a new card from Facebook's old copy
   const page = `<!doctype html><html lang="km"><head><meta charset="utf-8"><title>${hx(i.title)}</title>
 <meta name="description" content="${hx(i.desc)}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="ខ្មែរ-អាស៊ី · Khmer-Asian News">

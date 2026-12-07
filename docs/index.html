@@ -464,7 +464,8 @@ const t=k=>T[lang][k];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const on=(p,k)=>!!(mine[p.id]&&mine[p.id][k]);
 
-const shareURL=id=>API?API+"/s/"+encodeURIComponent(String(id).replace(/^sbsd-/,"bsd-")):location.origin+location.pathname+"#"+id;   // /s/<id>: big preview card on Facebook, Telegram… (7 Dec)
+const shareURL=id=>{if(!API)return location.origin+location.pathname+"#"+id;id=String(id);const up=/^u\d+$/.test(id)&&[...UPOSTS,...((PROF&&PROF.posts)||[])].find(x=>"u"+x.id===id);
+ return API+"/s/"+encodeURIComponent(id.replace(/^sbsd-/,"bsd-"))+"?v="+(up?(up.card||"0"):"3")};   // ?v= is a fresh link for Facebook when the card changes   // /s/<id>: big preview card on Facebook, Telegram… (7 Dec)
 const url=p=>shareURL(p.id);
 function toast(m){const el=document.getElementById("toast");el.textContent=m;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),1800)}
 function acts(p){const nc=ccount(p.id),nl=lcount(p.id),nr=COUNTS.reposts&&COUNTS.reposts[p.id]||0,lk=on(p,"like"),bm=on(p,"bm"),rp=on(p,"rp"),so=shareFor===p.id;
