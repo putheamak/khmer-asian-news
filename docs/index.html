@@ -45,6 +45,12 @@ button{font:inherit;color:inherit}
 .back svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2}
 .preview{margin-left:auto;font-size:12px;color:var(--mute);background:var(--soft);padding:3px 10px;border-radius:999px;white-space:nowrap}
 .feeds{display:flex;overflow-x:auto;scrollbar-width:none}
+.feeds::-webkit-scrollbar{display:none}.fwrap{position:relative}
+.farr{position:absolute;top:0;bottom:0;z-index:3;width:44px;border:0;cursor:pointer;font-size:26px;line-height:1;color:var(--ink);padding:0}
+.farr.l{left:0;background:linear-gradient(90deg,var(--bg) 55%,transparent);text-align:left;padding-left:6px}
+.farr.r{right:0;background:linear-gradient(270deg,var(--bg) 55%,transparent);text-align:right;padding-right:6px}
+.farr:hover{color:var(--blue)}
+@media(hover:none){.farr{display:none}}
 .feeds button{flex:none;border:0;background:none;padding:12px 16px;cursor:pointer;color:var(--mute);font-weight:600;position:relative;min-height:48px}
 .feeds button[aria-pressed=true]{color:var(--ink)}
 .feeds button[aria-pressed=true]::after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:3px;border-radius:3px;background:var(--blue)}
@@ -1028,6 +1034,23 @@ function list(){_love=null;let ps=POSTS.slice().filter(p=>!p.lang||p.lang===lang
  if(topicF)ps=ps.filter(p=>p.topic===topicF||(p.topics||[]).includes(topicF));
  if(q){const s=q.toLowerCase();ps=ps.filter(p=>(p.km.s+" "+p.en.s+" "+(p.km.h||"")+" "+(p.en.h||"")+" "+(p.refs||[]).map(x=>x.source+" "+x.title).join(" ")).toLowerCase().includes(s))}
  return ps}
+
+/* Topic tabs on a computer: ‹ › arrows, mouse wheel and drag move the row left-right (phones swipe as before) */
+function fArrows(keep){const f=document.querySelector(".feeds");if(!f)return;const w=f.parentNode;
+ if(keep){const on=f.querySelector('[aria-pressed="true"]');if(on&&(on.offsetLeft<f.scrollLeft||on.offsetLeft+on.offsetWidth>f.scrollLeft+f.clientWidth))f.scrollLeft=on.offsetLeft-40}
+ const l=w.querySelector(".farr.l"),r=w.querySelector(".farr.r");if(!l)return;
+ l.hidden=f.scrollLeft<4;r.hidden=f.scrollLeft+f.clientWidth>=f.scrollWidth-4}
+document.addEventListener("scroll",e=>{if(e.target.classList&&e.target.classList.contains("feeds"))fArrows()},true);
+addEventListener("resize",()=>fArrows());
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".farr");if(!b)return;e.stopPropagation();
+ const f=b.parentNode.querySelector(".feeds");f.scrollBy({left:(+b.dataset.fs)*f.clientWidth*.7,behavior:"smooth"})},true);
+document.addEventListener("wheel",e=>{const f=e.target.closest&&e.target.closest(".feeds");if(!f||f.scrollWidth<=f.clientWidth)return;
+ if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){const before=f.scrollLeft;f.scrollLeft+=e.deltaY;if(f.scrollLeft!==before)e.preventDefault()}},{passive:false});
+(function(){let f=null,x=0,sl=0,moved=false;
+ document.addEventListener("mousedown",e=>{const t=e.target.closest&&e.target.closest(".feeds");if(!t||e.button)return;f=t;x=e.clientX;sl=f.scrollLeft;moved=false});
+ document.addEventListener("mousemove",e=>{if(!f)return;const d=e.clientX-x;if(Math.abs(d)>5)moved=true;if(moved)f.scrollLeft=sl-d});
+ document.addEventListener("mouseup",()=>{setTimeout(()=>{moved=false},0);f=null});
+ document.addEventListener("click",e=>{if(moved&&e.target.closest&&e.target.closest(".feeds")){e.stopPropagation();e.preventDefault()}},true)})();
 function render(){document.body.dataset.view=thread?"thread":view;
  const ta0=document.getElementById("cText");const hadF=ta0&&document.activeElement===ta0;const sel=ta0?[ta0.selectionStart,ta0.selectionEnd]:null;
  render2();
@@ -1057,9 +1080,9 @@ function render2(){
   const ps=view==="mod"||view==="watch"||view==="profile"?[]:list();
   col.innerHTML=`<div class="top"><div class="toph">${topicF?`<button class="back" data-a="clear" aria-label="Back">${svg("back")}</button>`:`<svg class="mark" style="width:32px;height:32px"><use href="#logo"/></svg>`}<h1>${esc(title)}</h1>
    <div class="lang mlang" role="group" aria-label="Language" style="margin:0 0 0 auto;display:"><button data-lang="km" aria-pressed="${lang==="km"}">ខ្មែរ</button><button data-lang="en" aria-pressed="${lang==="en"}">EN</button></div>
-   <span class="preview">${esc(t("preview"))}</span></div><div class="feeds" role="group">${tabs}</div></div>
+   <span class="preview">${esc(t("preview"))}</span></div><div class="fwrap"><button class="farr l" data-fs="-1" aria-label="‹" tabindex="-1" hidden>‹</button><div class="feeds" role="group">${tabs}</div><button class="farr r" data-fs="1" aria-label="›" tabindex="-1" hidden>›</button></div></div>
    ${view==="watch"?(wLastState=wState(),watchHTML()):view==="profile"?profileHTML():view==="mod"&&MUSER?memberHTML():view==="mod"&&MTAB==="members"?membersHTML():view==="mod"&&MTAB==="badges"?badgesHTML():view==="mod"?(flagsHTML()+(MODQ.length?`<div class="wsec">${esc(t("pModPosts"))} (${MODQ.length})</div>`+MODQ.map(p=>upHTML(p,"mod")).join(""):"")+modHTML()||`<p class="empty">${esc(t("modNone"))}</p>`):feedHTML(ps)}`}
- document.getElementById("flinks").innerHTML=footLinks();
+ document.getElementById("flinks").innerHTML=footLinks();fArrows(true);
  if(!thread){col.insertAdjacentHTML("beforeend",`<nav class="mfoot flinks" aria-label="Site">${footLinks()}</nav>`)}
  {const tr=POSTS.filter(p=>(!p.lang||p.lang===lang)&&p.acc!=="news"&&p.hrs<=48).sort((a,b)=>trendScore(b)-trendScore(a));
   document.getElementById("trend").innerHTML=tr.slice(0,trendAll?10:5).map((p,i)=>`<li data-open="${p.id}">${esc((p[lang].h||p[lang].s))}<small>${i+1} · ${p.n} ${esc(t("outlets"))} · ${esc(p.ts?ago(p.ts*1000):p.hrs+t("h"))}</small></li>`).join("")

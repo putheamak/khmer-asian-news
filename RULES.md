@@ -145,3 +145,6 @@ When Mak gives a new rule, add it here (with the date) in the same session.
     comments, private notes, trust/ban/unban, badge, action log) · សំណើសញ្ញា (badge requests).
   - Telegram alerts to the editor from the post server: at :47 each hour when something new waits (posts, comments,
     reports, badge requests) and a daily summary at 21:47 Cambodia.
+
+## Tabs on a computer (7 Dec)
+- Any row that swipes left-right on a phone must also move on a computer: ‹ › arrows, mouse wheel and drag.
