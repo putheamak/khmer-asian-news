@@ -315,6 +315,8 @@ test("share links: preview cards for Facebook/Telegram, people go straight to th
   const person = await fetch(`${BASE}/s/u${id}`, { headers: { "User-Agent": "Mozilla/5.0 (Linux; Android 14)" }, redirect: "manual" });
   assert.equal(person.status, 302);
   assert.equal(person.headers.get("location"), `https://putheamak.github.io/khmer-asian-news/#u${id}`);
+  const bsd = await fetch(`${BASE}/s/bsd-20261206-crown-svay`, { headers: { "User-Agent": "Mozilla/5.0" }, redirect: "manual" });
+  assert.equal(bsd.headers.get("location"), "https://putheamak.github.io/khmer-asian-news/#sbsd-20261206-crown-svay");
   const tg = await (await fetch(`${BASE}/s/nothing-here`, { headers: { "User-Agent": "TelegramBot (like TwitterBot)" } })).text();
   assert.match(tg, /og:title" content="ខ្មែរ-អាស៊ី · Khmer-Asian News"/);   // unknown id: the site's own card
 });

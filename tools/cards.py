@@ -1,7 +1,9 @@
 """Share cards (7 Dec 2026): one 1200×630 picture per story, so a link pasted on Facebook, Telegram, X…
 shows a big preview with the Khmer headline (like a Facebook post card).
 
-The cards are typography only (headline on the site's colours): no photos of others, no AI images.
+Two looks (Mak, 7 Dec): a story WITH a photo gets a photo card (photo full size, headline over it, like a
+Facebook photo post); a story without a photo gets a text card (headline on the site's colours). Photos are only
+the free-licence photos the site already shows (Unsplash/Pexels/Wikimedia…), with their credit on the card. No AI images.
 Writes docs/cards/<id>.jpg for every story on the site (radar "r<key>", Bang Sport Daily "bsd-…"),
 plus docs/cards/site.jpg for the home page and reader posts. Cards of stories that left the site are deleted.
 
@@ -17,6 +19,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 OUT = DOCS / "cards"
+DESIGN = "2"           # change to remake every card after a design change
 
 TOP = {"economy": ("សេដ្ឋកិច្ច", "#0a2f9e"), "invest": ("វិនិយោគ និងពាណិជ្ជកម្ម", "#13a36b"),
        "travel": ("ទេសចរណ៍", "#0b8fb0"), "useful": ("ការងារ និងព័ត៌មានមានប្រយោជន៍", "#b4560b"),
@@ -44,7 +47,7 @@ h1{font-weight:700;font-size:FSpx;line-height:1.55;display:-webkit-box;-webkit-l
 </style></head><body>
 <div class="top">LOGO<div><div class="brand">ខ្មែរ-អាស៊ី</div><div class="sub">Khmer-Asian News</div></div></div>
 <div class="mid"><h1>TITLE</h1></div>
-<div class="bot">PILL<span class="bar">ព័ត៌មានអាស៊ីអាគ្នេយ៍ តាមរយៈភ្នែកខ្មែរ</span></div>
+<div class="bot">PILL<span class="bar">ព័ត៌មានអំពីអាស៊ីអាគ្នេយ៍ តាមរយៈទស្សនៈវិស័យខ្មែរ</span></div>
 </body></html>"""
 
 
@@ -59,22 +62,61 @@ def page(title: str, topic: str | None) -> str:
             .replace("LOGO", LOGO).replace("PILL", pill).replace("TITLE", html.escape(title)))
 
 
-def wanted() -> dict[str, tuple[str, str | None]]:
+PHOTO = """<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@500;700&family=Moul&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;overflow:hidden;font-family:'Kantumruy Pro',sans-serif;color:#fff;position:relative;background:#111}
+img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 38%,rgba(0,0,0,.78) 70%,rgba(0,0,0,.9) 100%)}
+.top{position:absolute;left:40px;top:34px;display:flex;align-items:center;gap:12px;background:rgba(10,47,158,.92);padding:8px 20px 8px 8px;border-radius:999px}
+.top svg{width:48px;height:48px}.brand{font-family:Moul,serif;font-size:24px;line-height:1.3}
+.bot{position:absolute;left:56px;right:56px;bottom:34px}
+.pill{display:inline-block;background:PC;color:#fff;padding:4px 18px;border-radius:999px;font-weight:700;font-size:22px;margin-bottom:12px}
+h1{font-weight:700;font-size:FSpx;line-height:1.5;display:-webkit-box;-webkit-line-clamp:LINES;-webkit-box-orient:vertical;overflow:hidden;
+ text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.cr{margin-top:10px;font-size:17px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.line{position:absolute;left:0;right:0;bottom:0;height:8px;background:#d81e3c}
+</style></head><body>
+<img class="ph" src="SRC"><div class="shade"></div>
+<div class="top">LOGO<span class="brand">ខ្មែរ-អាស៊ី</span></div>
+<div class="bot">PILL<h1>TITLE</h1><div class="cr">CREDIT</div></div><div class="line"></div>
+</body></html>"""
+
+
+def photo_page(title: str, topic: str | None, photo: dict) -> str:
+    name, colour = TOP.get(topic or "", ("", "#0a2f9e"))
+    src = photo["src"]
+    if "images.unsplash.com" in src:                    # Unsplash: ask for a 1200-wide copy
+        src = src.replace("&w=1080", "&w=1200")
+    kind = {"topic": "រូបភាពតំណាង", "place": "រូបភាពទីកន្លែង"}.get(photo.get("kind"), "រូបភាព")
+    who = " · ".join(x for x in (photo.get("author"), photo.get("site") or photo.get("licence")) if x)
+    n = len(title)
+    fs, lines = (52, 2) if n <= 80 else (44, 3)
+    pill = f'<span class="pill">{html.escape(name)}</span><br>' if name else ""
+    return (PHOTO.replace("PC", colour).replace("FS", str(fs)).replace("LINES", str(lines)).replace("SRC", html.escape(src))
+            .replace("LOGO", LOGO).replace("PILL", pill).replace("TITLE", html.escape(title))
+            .replace("CREDIT", html.escape(f"{kind} · {who}" if who else kind)))
+
+
+def wanted() -> dict[str, tuple[str, str | None, dict | None]]:
     """card id -> (Khmer headline, topic)"""
     out: dict[str, tuple[str, str | None]] = {}
     radar = json.loads((DOCS / "radar.json").read_text(encoding="utf-8"))
     for s in radar.get("stories") or []:
         title = s.get("title_km") or s.get("title_en") or s.get("title") or ""
         if title:
-            out["r" + s["key"]] = (title, (s.get("topics") or [None])[0])
+            ph = s.get("photo") if (s.get("photo") or {}).get("src") else None
+            out["r" + s["key"]] = (title, (s.get("topics") or [None])[0], ph)
     try:
         sport = json.loads((DOCS / "sport.json").read_text(encoding="utf-8"))
         for s in sport.get("stories") or []:
             if s.get("title_km"):
-                out[s["key"]] = (s["title_km"], "sport")
+                ph = s.get("photo") if (s.get("photo") or {}).get("src") else None
+                out[s["key"]] = (s["title_km"], "sport", ph)
     except FileNotFoundError:
         pass
-    out["site"] = ("ព័ត៌មានអាស៊ីអាគ្នេយ៍ ជាភាសាខ្មែរ — រឿងដែលប្រជាជនកម្ពុជាកំពុងនិយាយ ផ្ទៀងផ្ទាត់ជាមួយប្រភពច្រើន", None)
+    out["site"] = ("ព័ត៌មានអាស៊ីអាគ្នេយ៍ ជាភាសាខ្មែរ — រឿងដែលប្រជាជនកម្ពុជាកំពុងនិយាយ ផ្ទៀងផ្ទាត់ជាមួយប្រភពច្រើន", None, None)
     return out
 
 
@@ -85,18 +127,31 @@ def main() -> int:
     for f in OUT.glob("*.jpg"):                       # stories that left the site
         if f.stem not in want:
             f.unlink()
-    todo = {k: v for k, v in want.items() if not (OUT / f"{k}.jpg").exists()}
+    idx_file = OUT / "index.json"                      # what each card shows; a changed headline/photo = new card
+    try:
+        idx = json.loads(idx_file.read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        idx = {}
+    sig = {k: f"{DESIGN}|{t}|{(ph or {}).get('src', '')}" for k, (t, _, ph) in want.items()}
+    todo = {k: v for k, v in want.items() if not (OUT / f"{k}.jpg").exists() or idx.get(k) != sig[k]}
     print(f"cards: {len(want)} wanted, {len(todo)} to make")
     if not todo:
         return 0
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=1)
-        for k, (title, topic) in todo.items():
-            pg.set_content(page(title, topic), wait_until="networkidle")
+        for k, (title, topic, ph) in todo.items():
+            try:
+                pg.set_content(photo_page(title, topic, ph) if ph else page(title, topic), wait_until="networkidle", timeout=30000)
+                if ph and not pg.evaluate("(()=>{const i=document.querySelector('img.ph');return i.complete&&i.naturalWidth>0})()"):
+                    pg.set_content(page(title, topic), wait_until="networkidle")      # photo would not load: text card
+            except Exception as e:  # noqa: BLE001
+                print("card", k, e)
+                pg.set_content(page(title, topic), wait_until="networkidle")
             pg.evaluate("document.fonts.ready")
             pg.screenshot(path=str(OUT / f"{k}.jpg"), type="jpeg", quality=82)
         b.close()
+    idx_file.write_text(json.dumps({k: sig[k] for k in want}, ensure_ascii=False, indent=0), encoding="utf-8")
     return 0
 
 

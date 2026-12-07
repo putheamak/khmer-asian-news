@@ -830,14 +830,20 @@ async function siteJSON(site, file) {
     return r.ok ? await r.json() : null;
   } catch { return null; }
 }
-async function cardExists(url) {
-  try { return (await fetch(url, { method: "HEAD", cf: { cacheTtl: 600, cacheEverything: true } })).ok; } catch { return false; }
+// The card picture for a story, with ?v=<version> so Facebook fetches it again after the card changes.
+async function cardURL(site, id) {
+  const idx = await siteJSON(site, "cards/index.json");
+  const sig = idx && idx[id];
+  if (!sig) return null;
+  let h = 0;
+  for (const ch of sig) h = (h * 31 + ch.charCodeAt(0)) | 0;
+  return `${site}cards/${id}.jpg?v=${(h >>> 0).toString(36)}`;
 }
 
 async function shareInfo(req, env, id) {
   const site = env.SITE || SITE_DEFAULT;
   const info = { title: "ខ្មែរ-អាស៊ី · Khmer-Asian News", desc: "ព័ត៌មានអាស៊ីអាគ្នេយ៍ ជាភាសាខ្មែរ — Southeast Asia news, Khmer first.",
-    image: site + "cards/site.jpg", site };
+    image: (await cardURL(site, "site")) || site + "cards/site.jpg", site };
   let mm;
   if ((mm = id.match(/^r([\w-]{4,40})$/))) {
     const radar = await siteJSON(site, "radar.json");
@@ -847,14 +853,15 @@ async function shareInfo(req, env, id) {
       info.title = clip((ed && ed.title_km) || s.title_km || s.title_en || s.title, 150);
       info.desc = clip(s.brief_km || s.brief_en || "", 220);
       info.id = "r" + s.key;
-      if (await cardExists(site + "cards/r" + s.key + ".jpg")) info.image = site + "cards/r" + s.key + ".jpg";
+      info.image = (await cardURL(site, "r" + s.key)) || info.image;
     }
-  } else if (id.startsWith("bsd-")) {
+  } else if (/^s?bsd-/.test(id)) {
+    id = id.replace(/^s/, "");
     const sport = await siteJSON(site, "sport.json");
     const s = sport && (sport.stories || []).find(x => x.key === id);
     if (s) {
       info.title = clip(s.title_km || s.title_en, 150); info.desc = clip(s.brief_km || s.brief_en, 220);
-      if (await cardExists(site + "cards/" + s.key + ".jpg")) info.image = site + "cards/" + s.key + ".jpg";
+      info.image = (await cardURL(site, s.key)) || info.image;
     }
   } else if ((mm = id.match(/^u(\d{1,12})$/))) {
     const row = await env.DB.prepare(`SELECT p.id, p.text, p.link, p.platform, u.name, (SELECT key FROM uploads WHERE post_id = p.id AND type = 'image' LIMIT 1) AS img
@@ -875,7 +882,8 @@ async function shareInfo(req, env, id) {
 async function sharePage(req, env, id) {
   id = String(id || "").slice(0, 60);
   const site = env.SITE || SITE_DEFAULT;
-  const target = site + (id ? "#" + encodeURIComponent(id).replace(/%2D/g, "-") : "");
+  const hash = id.startsWith("bsd-") ? "s" + id : id;               // Bang Sport Daily stories are "#sbsd-…" on the site
+  const target = site + (hash ? "#" + encodeURIComponent(hash).replace(/%2D/g, "-") : "");
   const ua = req.headers.get("User-Agent") || "";
   if (!BOT.test(ua)) return new Response(null, { status: 302, headers: { Location: target, "Cache-Control": "no-store" } });
   const i = await shareInfo(req, env, id);
