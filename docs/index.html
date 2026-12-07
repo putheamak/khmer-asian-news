@@ -76,6 +76,13 @@ a.eload{display:block;text-align:center;text-decoration:none}
 html,body{overscroll-behavior-y:contain}
 .ptr{position:fixed;left:50%;top:0;transform:translate(-50%,-50px);width:38px;height:38px;border-radius:50%;background:var(--bg,#fff);color:var(--blue);box-shadow:0 2px 10px rgba(0,0,0,.2);display:grid;place-items:center;font-size:20px;font-weight:700;z-index:9;opacity:0;transition:opacity .15s}
 .ptr.on{opacity:1}.ptr.ready{color:#fff;background:var(--blue)}.ptr.spin{transform:translate(-50%,40px)!important;animation:ptrs .8s linear infinite}@keyframes ptrs{to{transform:translate(-50%,40px) rotate(360deg)}}
+.vbadge{display:inline-block;margin-left:4px;padding:0 6px;border-radius:999px;background:#e8f0ff;color:#0b4bd8;font-size:11.5px;font-weight:700;white-space:nowrap;vertical-align:middle}
+.chk{display:flex;gap:8px;align-items:center;margin:12px 0 4px;font-weight:600}.chk input{width:20px;height:20px}
+.pbtn.danger{color:#c62828;border-color:#c62828}.pbtn.danger:not(.ghost){background:#c62828;color:#fff}.pbtn.sure{background:#c62828!important;color:#fff!important}
+.mhead{padding:12px 16px;display:grid;gap:8px}.mrow{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.mrow:hover{background:var(--soft)}.mmain{flex:1;display:grid;gap:2px}.mmain small{color:var(--mute)}.warn{color:#c62828}
+.mst{display:inline-block;font-size:11.5px;font-weight:700;padding:0 6px;border-radius:6px;background:var(--soft)}.mst.ok,.mst.public{background:#e7f6ec;color:#1b7a3a}.mst.ban,.mst.removed{background:#fde8e8;color:#c62828}.mst.new,.mst.pending{background:#fff4dc;color:#9a6700}
+.mback{margin:12px 16px 0}.mnotes{padding:0 16px 8px;display:grid;gap:8px}.mnote{margin:0;padding:8px 10px;background:var(--soft);border-radius:10px}.mnote small{color:var(--mute)}.mpost{border-top:1px solid var(--line);padding-top:8px}.mpost>.mst{margin-left:16px}
 .newb{font-size:12px;font-weight:700;color:#fff;background:var(--green,#16a34a);border-radius:6px;padding:0 6px;margin-left:4px}
 .badge{font-size:12px;font-weight:700;color:var(--red);border:1px solid currentColor;border-radius:6px;padding:0 6px}
 .txt{margin:4px 0 8px;font-size:16px;white-space:pre-line}
@@ -308,7 +315,15 @@ const T={
   foot:"ខ្មែរ-អាស៊ី · រូបភាពពីប្រភពដើម មានបញ្ជាក់ប្រភព · គ្មានរូបភាព AI",h:"ម៉ោង",posted:"ផ្សាយ",fAbout:"អំពីយើង",fPolicy:"គោលការណ៍វិចារណកថា",fPrivacy:"ឯកជនភាព",fTerms:"លក្ខខណ្ឌប្រើប្រាស់",fContact:"ទំនាក់ទំនង",fMap:"ផែនទីគេហទំព័រ",
   watch:"មើលអ្វីយប់នេះ",wTonight:"ជម្រើសសម្រាប់យប់នេះ",wOpensB:"ជម្រើសយប់នេះ បង្ហាញនៅម៉ោង ៧:០០ យប់",wOpensS:"ម៉ោងកម្ពុជា · នៅសល់ {t}",wSoon:"កំពុងជ្រើសរើស... សូមត្រឡប់មកវិញបន្តិចទៀត",wLast:"ជម្រើសយប់មិញ",wKhmer:"ផលិតកម្មខ្មែរ",wPlay:"ចាក់",wOnYT:"មើលលើ YouTube",
   wNote:"រឿងភាគ និងភាពយន្ត ពីប៉ុស្តិ៍ផ្លូវការរបស់ម្ចាស់កម្មសិទ្ធិ។ វីដេអូចាក់ក្នុងកម្មវិធីចាក់របស់ YouTube៖ យើងមិនរក្សាទុក ឬផ្សាយឡើងវិញទេ ហើយចំនួនអ្នកមើលនៅជាមួយប៉ុស្តិ៍ដើម។",wNone:"មិនទាន់មានជម្រើសទេ។ សូមត្រឡប់មកវិញនៅម៉ោង ៧:០០ យប់។",wSeries:"📺 រឿងភាគ",wFilm:"🎬 ភាពយន្តយប់នេះ (មើលឥតគិតថ្លៃ)",wTrailer:"🍿 កំពុងបញ្ចាំងនៅរោងកុន (ឈុតខ្លីផ្លូវការ)",wCinema:"ទៅមើលនៅរោងកុនក្បែរអ្នក",profile:"ទំព័រអ្នកប្រើ",myPage:"ទំព័រខ្ញុំ",suTitle:"រៀបចំទំព័ររបស់អ្នក",suIntro:"ធ្វើតែម្តងប៉ុណ្ណោះ។ ឈ្មោះ និងពាក្យខ្លីៗអំពីអ្នក នឹងបង្ហាញលើទំព័ររបស់អ្នក ជាមួយការផុស និងការផុសឡើងវិញរបស់អ្នក។",suName:"ឈ្មោះដែលអ្នកអានឃើញ",suBio:"អំពីខ្ញុំ (មិនចាំបាច់)",suBioPh:"ឧ. គ្រូបង្រៀននៅកំពត ចូលចិត្តព័ត៌មានទេសចរណ៍",suNote:"កុំដាក់លេខទូរស័ព្ទ ឬតំណភ្ជាប់។ រូបថតយកពី Telegram។",suSave:"រក្សាទុកទំព័រ",suLater:"ពេលក្រោយ",suDone:"ទំព័ររបស់អ្នករួចរាល់ហើយ",suEdit:"កែទំព័រ",suNeed:"ទំព័ររបស់អ្នកមិនទាន់បានរៀបចំទេ",suShort:"ឈ្មោះត្រូវមានយ៉ាងហោចណាស់ ២ តួអក្សរ",joined:"ចូលរួម",tabPosts:"ការផុស",noReposts:"មិនទាន់មានការផុសឡើងវិញទេ។ ចុច «ផុសឡើងវិញ» ក្រោមរឿងណាមួយ ដើម្បីដាក់វានៅទីនេះ។",myPageSign:"ចូលគណនីតាម Telegram ដើម្បីមានទំព័រផ្ទាល់ខ្លួន",rpGone:"រឿងនេះលែងមាននៅលើគេហទំព័រហើយ",pSignedIn:"បានចូលគណនីហើយ",pSignFail:"ចូលគណនីមិនបានទេ សូមព្យាយាមម្តងទៀត",pOpen:"បើកប្រភពដើម",pTap:"ចុចដើម្បីមើល",pPhosL:"🔗 ផុស",pWhy:"ហេតុផលរង់ចាំ",pBan:"ហាមឃាត់គណនី",
-  pTrusted:"សមាជិកដែលទុកចិត្ត",pNewMember:"សមាជិកថ្មី៖ ការផុស ៣ ដំបូង ត្រូវរង់ចាំការពិនិត្យ",pSignOut:"ចាកចេញ",pNoPosts:"មិនទាន់មានការផុសនៅឡើយទេ",justAdded:"ទើបបន្ថែម",pOpenOn:"បើកមើលនៅលើ",upToDate:"ទាន់សម័យហើយ",bsdRead:"អានអត្ថបទពេញនៅ Bang Sport Daily",bsdAI:"សង្ខេបដោយ AI ពីអត្ថបទ Bang Sport Daily",rRevert:"ត្រឡប់ទៅអត្ថបទដើម",rHide:"លាក់រឿងនេះ",rEditT:"កែសម្រួលរឿងនេះ",rEditNote:"អត្ថបទរបស់អ្នកជំនួសអត្ថបទ AI ហើយរ៉ាដាលើកក្រោយមិនសរសេរជាន់ទេ។ ទុកប្រអប់ទទេ = ប្រើអត្ថបទដើម។",rSaved:"បានរក្សាទុក",rReverted:"បានត្រឡប់ទៅអត្ថបទដើម",rHidden:"បានលាក់រឿងនេះ",rUnhide:"បង្ហាញរឿងនេះវិញ",rUnhidden:"រឿងនេះបង្ហាញវិញហើយ",rHiddenEd:"បានលាក់ពីអ្នកអាន (មានតែអ្នកឃើញ)",newPosts:"ប៉ុស្តិ៍ថ្មី",pImport:"បញ្ចូលរូប/វីដេអូ",pAddHash:"បន្ថែម #",pAddLink:"ភ្ជាប់តំណ",pHashTip:"ឬវាយពាក្យរបស់អ្នកក្រោយ #",pUploading:"កំពុងបញ្ចូល",pRemoveFile:"ដកឯកសារចេញ",pVidBig:"វីដេអូធំពេក (អតិបរមា 50 MB)",pVidLong:"វីដេអូវែងពេក (អតិបរមា 3 នាទី)",pBadFile:"មិនអាចបើករូបនេះបានទេ",pNoStorage:"ការបញ្ចូលរូប/វីដេអូ មិនទាន់រួចរាល់នៅឡើយទេ",pLoading:"កំពុងបើក Facebook…",pPlaylist:"បញ្ជីវីដេអូ",
+  pTrusted:"សមាជិកដែលទុកចិត្ត",pNewMember:"សមាជិកថ្មី៖ ការផុស ៣ ដំបូង ត្រូវរង់ចាំការពិនិត្យ",pSignOut:"ចាកចេញ",pNoPosts:"មិនទាន់មានការផុសនៅឡើយទេ",justAdded:"ទើបបន្ថែម",pOpenOn:"បើកមើលនៅលើ",bdg_journalist:"អ្នកសារព័ត៌មាន",bdg_official:"ស្ថាប័នរដ្ឋ",bdg_business:"អាជីវកម្ម",bdg_organisation:"អង្គការ",bdgVer:"បានផ្ទៀងផ្ទាត់ដោយនិពន្ធនាយក",
+bdgAsk:"ស្នើសុំសញ្ញាផ្ទៀងផ្ទាត់",bdgKind:"គណនីនេះជា",bdgAbout:"អ្នកជានរណា (មួយប្រយោគ)",bdgProof:"តំណភ្ជាប់ដែលបញ្ជាក់ (មិនចាំបាច់)",bdgSend:"ផ្ញើសំណើ",bdgSent:"បានផ្ញើសំណើ។ និពន្ធនាយកនឹងពិនិត្យ។",bdgNote:"សម្រាប់អ្នកសារព័ត៌មាន ស្ថាប័នរដ្ឋ អាជីវកម្ម ឬអង្គការ។ និពន្ធនាយកពិនិត្យដោយផ្ទាល់។ យើងមិនសុំអត្តសញ្ញាណប័ណ្ណទេ។",
+delAcct:"លុបគណនីរបស់ខ្ញុំ",delH:"លុបគណនីរបស់អ្នក?",delP:"ការផុស មតិយោបល់ ការផុសឡើងវិញ រូបភាព និងវីដេអូរបស់អ្នក និងគណនីរបស់អ្នក នឹងត្រូវលុបជាអចិន្ត្រៃយ៍។ មិនអាចយកមកវិញបានទេ។",delType:"វាយពាក្យ «លុប» ដើម្បីបញ្ជាក់",delGo:"លុបជាអចិន្ត្រៃយ៍",delDone:"គណនីរបស់អ្នកត្រូវបានលុប",
+adultL:"ខ្ញុំមានអាយុ ១៨ ឆ្នាំ ឬលើស",adultH:"ការផុស និងមតិយោបល់ សម្រាប់អ្នកដែលមានអាយុ ១៨ ឆ្នាំ ឡើងទៅ",adultNeed:"សូមបញ្ជាក់ថាអ្នកមានអាយុ ១៨ ឆ្នាំ ឬលើស",adultOk:"បញ្ជាក់",
+mQueue:"រង់ចាំពិនិត្យ",mMembers:"សមាជិក",mBadges:"សំណើសញ្ញា",mSearch:"ស្វែងរកឈ្មោះ @username ឬលេខ",mAll:"ទាំងអស់",mWaiting:"មានការផុសរង់ចាំ",mReported:"ត្រូវបានរាយការណ៍",mNew:"សមាជិកថ្មី",mTrusted:"ទុកចិត្ត",mBanned:"ហាមឃាត់",mVerified:"បានផ្ទៀងផ្ទាត់",
+mPosts:"ការផុស",mPend:"រង់ចាំ",mRem:"បានលុប",mRep:"របាយការណ៍",mCm:"មតិ",mJoined:"ចូលរួម",mMembersN:"សមាជិក",mNewToday:"ថ្មីថ្ងៃនេះ",
+mTrust:"ទុកចិត្ត",mUntrust:"ដកការទុកចិត្ត",mBan:"ហាមឃាត់",mUnban:"លើកការហាមឃាត់",mVerify:"ផ្ទៀងផ្ទាត់ជា",mUnverify:"ដកសញ្ញា",mDecline:"បដិសេធ",mNote:"កំណត់ចំណាំឯកជន (មានតែនិពន្ធនាយកឃើញ)",mAddNote:"បន្ថែមកំណត់ចំណាំ",
+mNotes:"កំណត់ចំណាំ",mLog:"ប្រវត្តិសកម្មភាព",mComments:"មតិយោបល់ចុងក្រោយ",mBack:"សមាជិកទាំងអស់",mNoAdult:"មិនទាន់បញ្ជាក់ ១៨+",mAdult:"បានបញ្ជាក់ ១៨+",mNone:"មិនមានទេ",mBanAsk:"ហាមឃាត់សមាជិកនេះ? ការផុសដែលរង់ចាំនឹងត្រូវលុប ហើយគេនឹងត្រូវចេញពីគណនី។",
+st_public:"បង្ហាញ",st_pending:"រង់ចាំ",st_removed:"បានលុប",upToDate:"ទាន់សម័យហើយ",bsdRead:"អានអត្ថបទពេញនៅ Bang Sport Daily",bsdAI:"សង្ខេបដោយ AI ពីអត្ថបទ Bang Sport Daily",rRevert:"ត្រឡប់ទៅអត្ថបទដើម",rHide:"លាក់រឿងនេះ",rEditT:"កែសម្រួលរឿងនេះ",rEditNote:"អត្ថបទរបស់អ្នកជំនួសអត្ថបទ AI ហើយរ៉ាដាលើកក្រោយមិនសរសេរជាន់ទេ។ ទុកប្រអប់ទទេ = ប្រើអត្ថបទដើម។",rSaved:"បានរក្សាទុក",rReverted:"បានត្រឡប់ទៅអត្ថបទដើម",rHidden:"បានលាក់រឿងនេះ",rUnhide:"បង្ហាញរឿងនេះវិញ",rUnhidden:"រឿងនេះបង្ហាញវិញហើយ",rHiddenEd:"បានលាក់ពីអ្នកអាន (មានតែអ្នកឃើញ)",newPosts:"ប៉ុស្តិ៍ថ្មី",pImport:"បញ្ចូលរូប/វីដេអូ",pAddHash:"បន្ថែម #",pAddLink:"ភ្ជាប់តំណ",pHashTip:"ឬវាយពាក្យរបស់អ្នកក្រោយ #",pUploading:"កំពុងបញ្ចូល",pRemoveFile:"ដកឯកសារចេញ",pVidBig:"វីដេអូធំពេក (អតិបរមា 50 MB)",pVidLong:"វីដេអូវែងពេក (អតិបរមា 3 នាទី)",pBadFile:"មិនអាចបើករូបនេះបានទេ",pNoStorage:"ការបញ្ចូលរូប/វីដេអូ មិនទាន់រួចរាល់នៅឡើយទេ",pLoading:"កំពុងបើក Facebook…",pPlaylist:"បញ្ជីវីដេអូ",
   pSignH:"ចូលគណនី ដើម្បីផុស",pSignP:"ចូលដោយប្រើ Telegram។ គណនី Telegram ភ្ជាប់នឹងលេខទូរស័ព្ទរបស់អ្នករួចហើយ ហើយយើងមិនឃើញលេខទូរស័ព្ទរបស់អ្នកទេ។",
   pTestSign:"ចូលជាអ្នកសាកល្បង",pTestNote:"របៀបសាកល្បង៖ ការផុសរក្សាទុកតែក្នុងកម្មវិធីរុករកនេះប៉ុណ្ណោះ (ម៉ាស៊ីនមេមិនទាន់ដំណើរការ)",pSms:"លេខទូរស័ព្ទ + លេខកូដ SMS (ឆាប់ៗនេះ)",
   pPost:"ផុស",pWrite:"សរសេរ",pPhos:"ផុសពីបណ្តាញសង្គម",pNewPost:"សរសេរ",pEdit:"កែសម្រួល",pEdited:"បានកែ",pSaved:"បានរក្សាទុកការកែ",pMore:"ជម្រើសផ្សេងទៀត",pNewPhos:"ផុសពីបណ្តាញសង្គម",
@@ -330,7 +345,15 @@ const T={
   foot:"Khmer-Asian News · photos from original sources, credited · no AI images",h:"h",posted:"Posted",fAbout:"About",fPolicy:"Editorial policy",fPrivacy:"Privacy",fTerms:"Terms",fContact:"Contact",fMap:"Sitemap",
   watch:"Watch tonight",wTonight:"Tonight's picks",wOpensB:"Tonight's picks open at 7:00 pm",wOpensS:"Cambodia time · in {t}",wSoon:"Picking now... check back in a few minutes",wLast:"Last night's picks",wKhmer:"Khmer-made",wPlay:"Play",wOnYT:"Watch on YouTube",
   wNote:"Drama episodes and films from the rights holders' official channels. Videos play in YouTube's own player: we don't store or re-upload anything, and the views stay with the channel.",wNone:"No picks yet. Come back at 7:00 pm.",wSeries:"📺 Series",wFilm:"🎬 Movie night (free to watch)",wTrailer:"🍿 Now in cinemas (official trailers)",wCinema:"In cinemas near you",profile:"Profile",myPage:"My page",suTitle:"Set up your page",suIntro:"You only do this once. Your name and a few words about you show on your page, with your posts and reposts.",suName:"Name readers see",suBio:"About me (optional)",suBioPh:"e.g. Teacher in Kampot, follows tourism news",suNote:"No phone numbers or links. Your photo comes from Telegram.",suSave:"Save my page",suLater:"Later",suDone:"Your page is ready",suEdit:"Edit page",suNeed:"Your page isn't set up yet",suShort:"The name needs at least 2 letters",joined:"Joined",tabPosts:"Posts",noReposts:"No reposts yet. Tap “Repost” under any story to put it here.",myPageSign:"Sign in with Telegram to get your own page",rpGone:"This story is no longer on the site",pSignedIn:"Signed in",pSignFail:"Couldn't sign in, please try again",pOpen:"Open original",pTap:"Tap to view",pPhosL:"🔗 ផុស",pWhy:"Waiting because",pBan:"Ban account",
-  pTrusted:"Trusted member",pNewMember:"New member: first 3 posts are reviewed",pSignOut:"Sign out",pNoPosts:"No posts yet",justAdded:"Just added",pOpenOn:"Open on",upToDate:"You're up to date",bsdRead:"Read the full article on Bang Sport Daily",bsdAI:"AI summary of the Bang Sport Daily article",rRevert:"Back to the original text",rHide:"Hide this story",rEditT:"Edit this story",rEditNote:"Your text replaces the AI text and the next radar run will not overwrite it. Leave a box empty to keep the original.",rSaved:"Saved",rReverted:"Original text restored",rHidden:"Story hidden",rUnhide:"Show this story again",rUnhidden:"Story is shown again",rHiddenEd:"Hidden from readers (only you see it)",newPosts:"New posts",pImport:"Import files",pAddHash:"Add #",pAddLink:"Add link",pHashTip:"or type your own word after #",pUploading:"Uploading",pRemoveFile:"Remove file",pVidBig:"Video too big (50 MB at most)",pVidLong:"Video too long (3 minutes at most)",pBadFile:"This photo could not be opened",pNoStorage:"Importing photos/videos is not ready yet",pLoading:"Opening Facebook…",pPlaylist:"playlist",
+  pTrusted:"Trusted member",pNewMember:"New member: first 3 posts are reviewed",pSignOut:"Sign out",pNoPosts:"No posts yet",justAdded:"Just added",pOpenOn:"Open on",bdg_journalist:"Journalist",bdg_official:"Government",bdg_business:"Business",bdg_organisation:"Organisation",bdgVer:"Verified by the editor",
+bdgAsk:"Request a verified badge",bdgKind:"This account is a",bdgAbout:"Who you are (one sentence)",bdgProof:"A link that shows it (optional)",bdgSend:"Send request",bdgSent:"Request sent. The editor will check it.",bdgNote:"For journalists, government bodies, businesses and organisations. The editor checks by hand. We never ask for an ID card.",
+delAcct:"Delete my account",delH:"Delete your account?",delP:"Your posts, comments, reposts, photos and videos and your account will be deleted for good. This cannot be undone.",delType:"Type DELETE to confirm",delGo:"Delete for good",delDone:"Your account was deleted",
+adultL:"I am 18 or older",adultH:"Posting and commenting are for people aged 18 or older",adultNeed:"Please confirm you are 18 or older",adultOk:"Confirm",
+mQueue:"Waiting",mMembers:"Members",mBadges:"Badge requests",mSearch:"Search name, @username or number",mAll:"All",mWaiting:"Posts waiting",mReported:"Reported",mNew:"New",mTrusted:"Trusted",mBanned:"Banned",mVerified:"Verified",
+mPosts:"posts",mPend:"waiting",mRem:"removed",mRep:"reports",mCm:"comments",mJoined:"Joined",mMembersN:"members",mNewToday:"new today",
+mTrust:"Trust",mUntrust:"Untrust",mBan:"Ban",mUnban:"Unban",mVerify:"Verify as",mUnverify:"Remove badge",mDecline:"Decline",mNote:"Private note (only editors see it)",mAddNote:"Add note",
+mNotes:"Notes",mLog:"Action log",mComments:"Latest comments",mBack:"All members",mNoAdult:"18+ not confirmed",mAdult:"18+ confirmed",mNone:"None",mBanAsk:"Ban this member? Waiting posts are removed and they are signed out.",
+st_public:"shown",st_pending:"waiting",st_removed:"removed",upToDate:"You're up to date",bsdRead:"Read the full article on Bang Sport Daily",bsdAI:"AI summary of the Bang Sport Daily article",rRevert:"Back to the original text",rHide:"Hide this story",rEditT:"Edit this story",rEditNote:"Your text replaces the AI text and the next radar run will not overwrite it. Leave a box empty to keep the original.",rSaved:"Saved",rReverted:"Original text restored",rHidden:"Story hidden",rUnhide:"Show this story again",rUnhidden:"Story is shown again",rHiddenEd:"Hidden from readers (only you see it)",newPosts:"New posts",pImport:"Import files",pAddHash:"Add #",pAddLink:"Add link",pHashTip:"or type your own word after #",pUploading:"Uploading",pRemoveFile:"Remove file",pVidBig:"Video too big (50 MB at most)",pVidLong:"Video too long (3 minutes at most)",pBadFile:"This photo could not be opened",pNoStorage:"Importing photos/videos is not ready yet",pLoading:"Opening Facebook…",pPlaylist:"playlist",
   pSignH:"Sign in to post",pSignP:"Sign in with Telegram. Your Telegram account is already tied to your phone number, and we never see your number.",
   pTestSign:"Sign in as a tester",pTestNote:"Test mode: posts are saved in this browser only (the server is not live yet)",pSms:"Phone number + SMS code (coming soon)",
   pPost:"Post",pWrite:"Write",pPhos:"ផុស from social",pNewPost:"New post",pEdit:"Edit",pEdited:"edited",pSaved:"Changes saved",pMore:"More options",pNewPhos:"ផុស from social",
@@ -439,7 +462,7 @@ function head(p){const a=ACC[p.acc];return `<div class="meta"><b>${esc(a[lang])}
 function radarMenu(p){const ed=ME&&ME.editor,edited=FLAGS[p.key]==="edited";
  return `<span class="pmw"><button class="pmb" data-a="pmenu" aria-haspopup="menu" aria-expanded="false" aria-label="${esc(t("pMore"))}">⋯</button><div class="pmenu" role="menu" hidden>
   ${ed?`<button role="menuitem" data-a="sedit" data-id="${esc(p.key)}">✏️ ${esc(t("pEdit"))}</button>${edited||FLAGS[p.key]==="removed"?`<button role="menuitem" data-a="srevert" data-id="${esc(p.key)}">↩️ ${esc(t(FLAGS[p.key]==="removed"?"rUnhide":"rRevert"))}</button>`:""}${FLAGS[p.key]==="removed"?"":`<button role="menuitem" class="danger" data-a="shide" data-id="${esc(p.key)}">🙈 ${esc(t("rHide"))}</button>`}`:""}
-  <button role="menuitem" data-a="scopy" data-id="${esc(p.id)}">🔗 ${esc(t("copy"))}</button>
+  <button role="menuitem" data-a="rcopy" data-id="${esc(p.id)}">🔗 ${esc(t("copy"))}</button>
   ${p.ai&&!REPD[p.key]?`<button role="menuitem" data-a="srep" data-id="${esc(p.key)}">${esc(t("rRep"))}</button>`:""}</div></span>`}
 function tagRow(p){return `<div class="tags"><button class="tag" data-topic="${p.topic}">#${esc(TOP[p.topic][lang].replace(/\s+/g,""))}</button></div>`}
 function tgEmbed(post){return `<div class="tgembed" data-tg="${esc(post)}"></div>`}
@@ -483,7 +506,7 @@ function ago(at){const m=Math.max(0,Math.round((Date.now()-at)/60000));return m<
 function ini(u){const n=(u&&u.name)||t("someone");if(u&&u.photo)return `<img class="ini" src="${esc(u.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
  return `<span class="ini" style="background:${COLORS[((u&&u.id)||0)%COLORS.length]}" aria-hidden="true">${esc([...n][0]||"?")}</span>`}
 function cmHTML(c,isRep,mod){const held=c.status==="pending";
- return `<div class="cm${isRep?" rep":""}">${ini(c.user)}<div><div class="meta"><b>${esc((c.user&&c.user.name)||t("someone"))}</b><span>· ${esc(ago(c.created*1000))}</span>${held?`<span class="held">${esc(t("cHeld"))}</span>`:""}</div>
+ return `<div class="cm${isRep?" rep":""}">${ini(c.user)}<div><div class="meta"><b>${esc((c.user&&c.user.name)||t("someone"))}</b>${vbadge(c.user)}<span>· ${esc(ago(c.created*1000))}</span>${held?`<span class="held">${esc(t("cHeld"))}</span>`:""}</div>
  <p>${esc(c.text)}</p><div class="ca">${!isRep&&!mod&&ME?`<button data-c="reply" data-cid="${c.id}">${esc(t("cReply"))}</button>`:""}
  ${ME&&!c.mine&&!mod?`<button data-c="report" data-cid="${c.id}">${esc(t("cReport"))}</button>`:""}
  ${ME&&(c.mine||ME.editor)&&!mod?`<button data-c="del" data-cid="${c.id}">${esc(t("cDelete"))}</button>`:""}
@@ -501,6 +524,41 @@ function tg(pid){
  return `<section class="disc" id="disc"><h3>${esc(t("cH"))} (${ccount(pid)})</h3><p class="rules">${esc(t("cRules"))}</p>${comp}${body}</section>`}
 function redrawDisc(){const el=document.getElementById("disc");if(!el||!thread)return;el.outerHTML=tg(thread);
  const ta=document.getElementById("cText");if(ta){ta.value=draft;document.getElementById("cLen").textContent=draft.length+"/1000";if(focusC){ta.focus();focusC=false}}}
+// ---------- editor: members page and badge requests (Mak, 7 Dec) ----------
+let MTAB="queue",MUSERS=null,MQ="",MF="all",MUSER=null,MBADGES=null;
+async function loadMembers(){try{MUSERS=await api("/api/mod/users?q="+encodeURIComponent(MQ)+"&f="+MF)}catch(e){MUSERS={users:[],counts:{}}}}
+async function loadBadges(){try{MBADGES=(await api("/api/mod/badges")).requests||[]}catch(e){MBADGES=[]}}
+async function openMember(id){try{MUSER=await api("/api/mod/users/"+id);MUSER.opened=true;render();scrollTo(0,0)}catch(e){toast(e.message)}}
+function confirmBan(el){if(el.dataset.sure)return true;el.dataset.sure="1";el.textContent="⚠️ "+t("mBanAsk");el.classList.add("sure");setTimeout(()=>{if(el.isConnected){delete el.dataset.sure;el.textContent="⛔ "+t("mBan");el.classList.remove("sure")}},6000);return false}
+const ymd=s=>new Date(s*1000).toLocaleDateString(lang==="km"?"km-KH":"en-GB",{day:"numeric",month:"short",year:"numeric"});
+function mStatus(u){return u.banned?`<span class="mst ban">${esc(t("mBanned"))}</span>`:u.trusted?`<span class="mst ok">${esc(t("mTrusted"))}</span>`:`<span class="mst new">${esc(t("mNew"))}</span>`}
+function memberRow(u){return `<button class="mrow" data-mu="${u.id}">${avatar(u)}<span class="mmain"><b>${esc(u.name)}</b> ${vbadge(u)} ${mStatus(u)}<small>${u.username?"@"+esc(u.username)+" · ":""}#${u.id} · ${esc(t("mJoined"))} ${esc(ymd(u.created))}</small>
+  <small>${u.posts} ${esc(t("mPosts"))}${u.pending?` · <b class="warn">${u.pending} ${esc(t("mPend"))}</b>`:""}${u.rep?` · <b class="warn">⚑ ${u.rep} ${esc(t("mRep"))}</b>`:""}${u.removed?` · ${u.removed} ${esc(t("mRem"))}`:""} · ${u.comments} ${esc(t("mCm"))}</small></span><span aria-hidden="true">›</span></button>`}
+function drawMembers(){const el=document.getElementById("mlist");if(!el)return;el.innerHTML=membersList();document.querySelectorAll(".mfchip").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mf===MF)))}
+function membersList(){if(!MUSERS)return `<p class="empty">…</p>`;return MUSERS.users.length?MUSERS.users.map(memberRow).join(""):`<p class="empty">${esc(t("mNone"))}</p>`}
+function membersHTML(){const c=(MUSERS&&MUSERS.counts)||{};
+ return `<div class="mhead"><p class="muted small">👥 ${c.members??"…"} ${esc(t("mMembersN"))} · 🆕 ${c.new_today??"…"} ${esc(t("mNewToday"))} · ⏳ ${c.waiting??"…"} ${esc(t("mPend"))} · ⛔ ${c.banned??"…"} ${esc(t("mBanned"))}</p>
+  <input id="mq" class="cin" type="search" placeholder="${esc(t("mSearch"))}" value="${esc(MQ)}">
+  <div class="ctop">${[["all","mAll"],["waiting","mWaiting"],["reported","mReported"],["new","mNew"],["trusted","mTrusted"],["verified","mVerified"],["banned","mBanned"]].map(([k,l])=>`<button class="tchip mfchip" data-mf="${k}" aria-pressed="${MF===k}">${esc(t(l))}</button>`).join("")}</div></div>
+  <div id="mlist">${membersList()}</div>`}
+function memberHTML(){const d=MUSER,u=d.user;const br=d.badge_request;
+ const acts=`<div class="pacts">${u.trusted?`<button class="pbtn ghost" data-mua="untrust" data-uid="${u.id}">${esc(t("mUntrust"))}</button>`:`<button class="pbtn ghost" data-mua="trust" data-uid="${u.id}">✓ ${esc(t("mTrust"))}</button>`}
+  ${u.banned?`<button class="pbtn ghost" data-mua="unban" data-uid="${u.id}">${esc(t("mUnban"))}</button>`:`<button class="pbtn ghost danger" data-mua="ban" data-uid="${u.id}">⛔ ${esc(t("mBan"))}</button>`}
+  ${u.badge?`<button class="pbtn ghost" data-mua="unverify" data-uid="${u.id}">${esc(t("mUnverify"))}</button>`:""}</div>
+  <div class="ctop"><span class="muted small">${esc(t("mVerify"))}:</span>${BKINDS.map(k=>`<button class="tchip" data-mua="verify" data-k="${k}" data-uid="${u.id}" aria-pressed="${u.badge===k}">✔ ${esc(t("bdg_"+k))}</button>`).join("")}</div>`;
+ return `<button class="pbtn ghost mback" data-a="mback">‹ ${esc(t(MTAB==="badges"?"mBadges":"mBack"))}</button>
+  <div class="prof">${avatar(u).replace('class="uav"','class="uav big"')}<div><h2>${esc(u.name)} ${vbadge(u)}</h2><span class="muted">${u.username?"@"+esc(u.username)+" · ":""}#${u.id}</span>
+   <p class="muted small">${mStatus(u)} · ${esc(t("mJoined"))} ${esc(ymd(u.joined))} · ${esc(t(u.adult?"mAdult":"mNoAdult"))}</p>${u.bio?`<p class="bio">${esc(u.bio)}</p>`:""}${acts}</div></div>
+  ${br&&br.status==="pending"?`<div class="suask"><div><b>🛡 ${esc(t("mBadges"))}: ${esc(t("bdg_"+br.kind))}</b><p>${esc(br.about)}</p>${br.proof?`<a href="${esc(br.proof)}" target="_blank" rel="noopener nofollow">${esc(br.proof)} ↗</a>`:""}</div>
+   <div class="pacts"><button class="pbtn" data-mua="verify" data-k="${esc(br.kind)}" data-uid="${u.id}">✔ ${esc(t("mVerify"))} ${esc(t("bdg_"+br.kind))}</button><button class="pbtn ghost" data-mua="decline" data-uid="${u.id}">${esc(t("mDecline"))}</button></div></div>`:""}
+  <div class="wsec">📝 ${esc(t("mNotes"))}</div><div class="mnotes"><textarea id="mNote" class="cin" rows="2" placeholder="${esc(t("mNote"))}"></textarea><button class="pbtn" data-mua="note" data-uid="${u.id}">${esc(t("mAddNote"))}</button>
+   ${d.notes.map(n=>`<p class="mnote">${esc(n.text)}<small> — ${esc(n.by_name||"")} · ${esc(ymd(n.created))}</small></p>`).join("")}</div>
+  <div class="wsec">${esc(t("mPosts"))} (${d.posts.length})</div>${d.posts.length?d.posts.map(p=>`<div class="mpost"><span class="mst ${p.status}">${esc(t("st_"+p.status))}</span>${p.reports?` <b class="warn">⚑ ${p.reports}</b>`:""}${p.held_why?` <small class="muted">${esc(p.held_why)}</small>`:""}${upHTML(p,p.status==="pending"?"mod":"view")}</div>`).join(""):`<p class="empty">${esc(t("mNone"))}</p>`}
+  <div class="wsec">💬 ${esc(t("mComments"))} (${d.comments.length})</div>${d.comments.map(c=>`<div class="mpost"><span class="mst ${c.status}">${esc(t("st_"+c.status))}</span> <small class="muted">${esc(c.story)}</small>${cmHTML(c,false,true)}</div>`).join("")||`<p class="empty">${esc(t("mNone"))}</p>`}
+  <div class="wsec">🧾 ${esc(t("mLog"))}</div>${d.log.map(l=>`<p class="small muted">${esc(ymd(l.created))} · ${esc(l.action)}${l.detail?" ("+esc(l.detail)+")":""}${l.post_id?" · #"+l.post_id:""}</p>`).join("")||`<p class="empty">${esc(t("mNone"))}</p>`}`}
+function badgesHTML(){if(!MBADGES)return `<p class="empty">…</p>`;if(!MBADGES.length)return `<p class="empty">${esc(t("mNone"))}</p>`;
+ return MBADGES.map(r=>`<div class="suask"><div>${avatar(r)} <b>${esc(r.name)}</b> ${r.username?"@"+esc(r.username):""} · <b>${esc(t("bdg_"+r.kind))}</b><p>${esc(r.about)}</p>${r.proof?`<a href="${esc(r.proof)}" target="_blank" rel="noopener nofollow">${esc(r.proof)} ↗</a>`:""}</div>
+  <div class="pacts"><button class="pbtn" data-mua="verify" data-k="${esc(r.kind)}" data-uid="${r.user_id}">✔ ${esc(t("mVerify"))} ${esc(t("bdg_"+r.kind))}</button><button class="pbtn ghost" data-mua="decline" data-uid="${r.user_id}">${esc(t("mDecline"))}</button><button class="pbtn ghost" data-mu="${r.user_id}">${esc(t("mMembers"))} ›</button></div></div>`).join("")}
 function modHTML(){return MODC.length?`<div class="wsec">${esc(t("cModH"))} (${MODC.length})</div>`+MODC.map(c=>{const p=POSTS.find(x=>x.id===c.story);
  return `<div class="modi"><div class="on">${esc(t("modOn"))}: ${esc(p?(p[lang].h||p[lang].s):c.story)} · ${esc(c.held_why||"")}</div>${cmHTML(c,false,true)}</div>`}).join(""):""}
 let W=null;const playing=new Set();
@@ -589,6 +647,8 @@ function askSetup(){if(!ME||ME.setup||(CMP&&CMP.kind==="setup"))return;const nex
 window.kanTgAuth=async u=>{try{const r=await fetch(API+"/api/auth/telegram",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(u)});const d=await r.json();if(!r.ok)throw new Error(d.error);
  SESSION=d.token;localStorage.setItem("kan_session",SESSION);ME=d.user;await loadMod();if(CMP){CMP.need=false;if(CMP.kind==="signin")CMP=null;drawComposer()}toast(t("pSignedIn"));loadMyReposts().then(()=>patchAllActs());
  if(!ME.setup)askSetup();else if(AFTER_SIGN==="mypage"){AFTER_SIGN=null;goMyPage();return}render()}catch(e){toast(t("pSignFail"))}};
+const BKINDS=["journalist","official","business","organisation"];
+function vbadge(u){return u&&u.badge?`<span class="vbadge" title="${esc(t("bdgVer"))}">✔ ${esc(t("bdg_"+u.badge))}</span>`:""}
 function avatar(u){if(u&&u.photo)return `<img class="uav" src="${esc(u.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
  const n=(u&&u.name)||"?";const c=COLORS[[...n].reduce((a,ch)=>a+ch.charCodeAt(0),0)%COLORS.length];return `<span class="uav" style="background:${c}">${esc([...n][0])}</span>`}
 const ytList=l=>{const m=String(l||"").match(/[?&]list=([\w-]{10,})/);return m?m[1]:null};
@@ -690,7 +750,7 @@ function upHTML(p,mode){const u=p.user||{};const pend=p.status==="pending";const
  const label=p.kind==="phos"?`<span class="phos">${esc(t("pPhosL"))}</span>`:"";
  const modBtns=mode==="mod"?`<div class="mbtns"><span class="why">${esc(t("pWhy"))}: ${esc(p.held_why||"")}${p.reports?` · ${p.reports} ${esc(t("reports"))}`:""}</span><button class="ok" data-pm="approve" data-id="${p.id}">${esc(t("cApprove"))}</button><button data-pm="remove" data-id="${p.id}">${esc(t("cRemove"))}</button><button class="ban" data-pm="ban" data-id="${p.id}">${esc(t("pBan"))}</button></div>`:"";
  return `<article class="post up${pend?" pend":""}"><button class="avb" data-prof="${u.id}" aria-label="${esc(u.name||"")}">${avatar(u)}</button><div>
-  <div class="meta"><button class="nm" data-prof="${u.id}"><b>${esc(u.name||t("someone"))}</b></button>${u.username?`<span>@${esc(u.username)}</span>`:""}${u.trusted?`<span class="tick" title="${esc(t("pTrusted"))}">✓</span>`:""}<span>· ${esc(when)}</span>${p.edited?`<span class="muted">· ${esc(t("pEdited"))}</span>`:""}${label}
+  <div class="meta"><button class="nm" data-prof="${u.id}"><b>${esc(u.name||t("someone"))}</b></button>${vbadge(u)}${u.username?`<span>@${esc(u.username)}</span>`:""}${u.trusted?`<span class="tick" title="${esc(t("pTrusted"))}">✓</span>`:""}<span>· ${esc(when)}</span>${p.edited?`<span class="muted">· ${esc(t("pEdited"))}</span>`:""}${label}
    ${mode!=="mod"?`<span class="pmw"><button class="pmb" data-a="pmenu" data-id="${p.id}" aria-haspopup="menu" aria-expanded="false" aria-label="${esc(t("pMore"))}">⋯</button><div class="pmenu" role="menu" hidden>
     ${own||(ME&&ME.editor)?`<button role="menuitem" data-a="pedit" data-id="${p.id}">✏️ ${esc(t("pEdit"))}</button><button role="menuitem" class="danger" data-pdel="${p.id}">🗑 ${esc(t("cDelete"))}</button>`:""}
     <button role="menuitem" data-a="pcopy" data-id="${p.id}">🔗 ${esc(t("copy"))}</button>
@@ -700,9 +760,9 @@ function upHTML(p,mode){const u=p.user||{};const pend=p.status==="pending";const
   ${mode==="mod"?"":acts(upAP(p))}${modBtns}</div></article>`}
 function profileHTML(){if(!PROF)return `<p class="empty">…</p>`;const u=PROF.user;if(!u)return `<p class="empty">${esc(t("none"))}</p>`;const self=ME&&ME.id===u.id;
  const tab=ptab();const jd=u.joined?new Date(u.joined*1000).toLocaleDateString(lang==="km"?"km-KH":"en-GB",{month:"long",year:"numeric"}):"";
- const head=`<div class="prof">${avatar(u).replace('class="uav"','class="uav big"')}<div><h2>${esc(u.name)}</h2>${u.username?`<span class="muted">@${esc(u.username)}</span>`:""}
+ const head=`<div class="prof">${avatar(u).replace('class="uav"','class="uav big"')}<div><h2>${esc(u.name)} ${vbadge(u)}</h2>${u.username?`<span class="muted">@${esc(u.username)}</span>`:""}
   ${u.bio?`<p class="bio">${esc(u.bio)}</p>`:""}<p class="muted small">${u.trusted?esc(t("pTrusted")):esc(t("pNewMember"))}${jd?` · ${esc(t("joined"))} ${esc(jd)}`:""}</p>
-  ${self?`<div class="pacts"><button class="pbtn ghost" data-a="suedit">✏️ ${esc(t("suEdit"))}</button><button class="pbtn ghost" data-a="logout">${esc(t("pSignOut"))}</button></div>`:""}</div></div>
+  ${self?`<div class="pacts"><button class="pbtn ghost" data-a="suedit">✏️ ${esc(t("suEdit"))}</button>${u.badge?"":`<button class="pbtn ghost" data-a="bdgask">🛡 ${esc(t("bdgAsk"))}</button>`}<button class="pbtn ghost" data-a="logout">${esc(t("pSignOut"))}</button><button class="pbtn ghost danger" data-a="delacct">🗑 ${esc(t("delAcct"))}</button></div>`:""}</div></div>
   ${self&&!ME.setup?`<div class="suask"><span>${esc(t("suNeed"))}</span><button class="pbtn" data-a="suedit">${esc(t("suTitle"))}</button></div>`:""}`;
  if(tab==="posts")return head+(PROF.posts.length?PROF.posts.map(p=>upHTML(p)).join(""):`<p class="empty">${esc(t("pNoPosts"))}</p>`);
  const rp=(PROF.reposts||[]).map(r=>{const p=POSTS.find(x=>x.id===r.story);
@@ -717,14 +777,16 @@ function setupHTML(){const c=CMP;return `<div class="cbg" data-a="cclose"></div>
    <label class="lbl" for="suName">${esc(t("suName"))}</label><input id="suName" class="cin" maxlength="40" value="${esc(c.name)}" autocomplete="name">
    <label class="lbl" for="suBio">${esc(t("suBio"))}</label><textarea id="suBio" class="cin" rows="3" maxlength="160" placeholder="${esc(t("suBioPh"))}">${esc(c.bio)}</textarea>
    <p class="muted small">${esc(t("suNote"))}</p>
+   ${ME.adult?"":`<label class="chk"><input type="checkbox" id="suAdult"${c.adult?" checked":""}> ${esc(t("adultL"))}</label><p class="muted small">${esc(t("adultH"))}</p>`}
    <div class="cfoot"><button class="pbtn ghost" data-a="cclose">${esc(c.edit?t("close"):t("suLater"))}</button><button class="pbtn" data-a="susave"${c.busy?" disabled":""}>${esc(t("suSave"))}</button></div></div></div>`}
 // my own name/photo/bio changed: every post and comment of mine already on the page shows it at once (no refresh)
 function syncMe(){if(!ME)return;const fix=u=>{if(u&&u.id===ME.id)Object.assign(u,{name:ME.name,photo:ME.photo,username:ME.username,bio:ME.bio})};
  [UPOSTS,MODQ,(PROF&&PROF.posts)||[],(PROF&&PROF.reposted_posts)||[]].forEach(a=>a.forEach(p=>fix(p.user)));if(PROF)fix(PROF.user);
  Object.values(CM).forEach(l=>Array.isArray(l)&&l.forEach(c=>fix(c.user)))}
 async function saveSetup(){const n=(document.getElementById("suName")||{}).value||"",b=(document.getElementById("suBio")||{}).value||"";
- if([...n.trim()].length<2){toast(t("suShort"));return}CMP.busy=true;CMP.name=n;CMP.bio=b;drawComposer();
- try{const r=await api("/api/me",{method:"PATCH",body:{name:n.trim(),bio:b.trim()}});ME=r.user;syncMe();const next=CMP.next,first=!CMP.edit;CMP=next||null;drawComposer();toast(t("suDone"));
+ if([...n.trim()].length<2){toast(t("suShort"));return}const ad=ME.adult||!!(document.getElementById("suAdult")||{}).checked;if(!ad){toast(t("adultNeed"));return}
+ CMP.busy=true;CMP.name=n;CMP.bio=b;CMP.adult=true;drawComposer();
+ try{const r=await api("/api/me",{method:"PATCH",body:{name:n.trim(),bio:b.trim(),adult:true}});ME=r.user;syncMe();const next=CMP.next,first=!CMP.edit;CMP=next||null;drawComposer();toast(t("suDone"));
   AFTER_SIGN=null;if(!next&&first)return goMyPage();if(view==="profile"&&profileId===ME.id){await loadProfile(ME.id)}render()}
  catch(e){CMP.busy=false;drawComposer();toast(e.message||t("cFail"))}}
 const u0name=u=>(u&&u.name)||t("someone");
@@ -737,7 +799,19 @@ function seditHTML(){const c=CMP;const f=(id,lbl,v,rows)=>`<label class="lbl" fo
 function storyText(p){const E=FLAGS[p.key]==="edited"&&EDITS[p.key]||{};return {tkm:E.tkm||p.km.s||"",km:E.km||p.km.b||"",ten:E.ten||p.en.s||"",en:E.en||p.en.b||""}}
 async function storyAction(key,body,msg){const p=POSTS.find(x=>x.key===key);try{await api("/api/stories/"+encodeURIComponent(key)+"/check",{method:"POST",body});await loadFlags(true);
  if(p)patchTop(p);toast(msg||"✓");return true}catch(err){toast(err.message);return false}}
-function composerHTML(){if(!CMP)return "";const k=CMP.kind;if(k==="setup")return setupHTML();if(k==="sedit")return seditHTML();const plat=CMP.link?platformOf(CMP.link):null;
+function dlg(title,body){return `<div class="cbg" data-a="cclose"></div><div class="cmp" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="chead"><button class="x" data-a="cclose" aria-label="Close">✕</button><b>${esc(title)}</b></div><div class="cbody">${body}</div></div>`}
+function badgeDlg(){const c=CMP;return dlg(t("bdgAsk"),`<p class="muted small">${esc(t("bdgNote"))}</p><p class="lbl">${esc(t("bdgKind"))}</p>
+  <div class="ctop">${BKINDS.map(k=>`<button class="tchip" data-a="bdgkind" data-k="${k}" aria-pressed="${c.bk===k}">${esc(t("bdg_"+k))}</button>`).join("")}</div>
+  <label class="lbl" for="bAbout">${esc(t("bdgAbout"))}</label><textarea id="bAbout" class="cin" rows="3" maxlength="500">${esc(c.about||"")}</textarea>
+  <label class="lbl" for="bProof">${esc(t("bdgProof"))}</label><input id="bProof" class="cin" type="url" placeholder="https://" value="${esc(c.proof||"")}">
+  <div class="cfoot"><button class="pbtn ghost" data-a="cclose">${esc(t("close"))}</button><button class="pbtn" data-a="bdgsend"${c.busy||!c.bk?" disabled":""}>${esc(t("bdgSend"))}</button></div>`)}
+function delDlg(){return dlg(t("delH"),`<p>${esc(t("delP"))}</p><label class="lbl" for="dConf">${esc(t("delType"))}</label><input id="dConf" class="cin" autocomplete="off">
+  <div class="cfoot"><button class="pbtn ghost" data-a="cclose">${esc(t("close"))}</button><button class="pbtn danger" data-a="delgo"${CMP.busy?" disabled":""}>${esc(t("delGo"))}</button></div>`)}
+function adultDlg(){return dlg(t("adultNeed"),`<p class="muted">${esc(t("adultH"))}</p><label class="chk"><input type="checkbox" id="aOk"> ${esc(t("adultL"))}</label>
+  <div class="cfoot"><button class="pbtn ghost" data-a="cclose">${esc(t("close"))}</button><button class="pbtn" data-a="adultgo">${esc(t("adultOk"))}</button></div>`)}
+// 18+ (Mak, 7 Dec): posting/commenting needs the confirmation; members from before confirm once, then carry on
+function needAdult(){CMP={kind:"adult",next:CMP&&CMP.kind!=="adult"?Object.assign(CMP,{busy:false}):null};drawComposer()}
+function composerHTML(){if(!CMP)return "";const k=CMP.kind;if(k==="setup")return setupHTML();if(k==="sedit")return seditHTML();if(k==="badge")return badgeDlg();if(k==="delacct")return delDlg();if(k==="adult")return adultDlg();const plat=CMP.link?platformOf(CMP.link):null;
  const signin=!ME?`<div class="signin"><p><b>${esc(t("pSignH"))}</b></p><p class="muted">${esc(t("pSignP"))}</p>
   ${TEST?`<button class="pbtn" data-a="testsign">${esc(t("pTestSign"))}</button><p class="muted small">${esc(t("pTestNote"))}</p>`:`<div id="tgLogin"></div>`}
   <button class="pbtn ghost" disabled>📱 ${esc(t("pSms"))}</button></div>`:"";
@@ -797,12 +871,12 @@ async function sendPost(){const link=((document.getElementById("cLink")||{}).val
  try{const ed=CMP.editId;const r=await api(ed?"/api/posts/"+ed:"/api/posts",{method:ed?"PATCH":"POST",body:{kind,link:link||null,text:text.trim(),topic:CMP.topic,...(m&&m.key&&!ed?{media_key:m.key}:{})}});
   CMP=null;drawComposer();toast(r.post.status==="public"?t(ed?"pSaved":"pDone"):t("pHeld"));await loadFeed();
   if(r.post.status!=="public"&&ME){profileId=ME.id;view="profile";thread=null;await loadProfile(ME.id)}render()}
- catch(e){CMP.busy=false;drawComposer();toast(e.status===429?t("pLimit"):e.message||t("cFail"))}}
+ catch(e){CMP.busy=false;if(e.status===428)return needAdult();drawComposer();toast(e.status===429?t("pLimit"):e.message||t("cFail"))}}
 document.addEventListener("input",e=>{if(!CMP)return;if(e.target.id==="suName")CMP.name=e.target.value;if(e.target.id==="suBio")CMP.bio=e.target.value;if(e.target.id==="cTxt"){CMP.text=e.target.value;const l=document.getElementById("cLen");if(l)l.textContent=CMP.text.length+"/1000"}
  if(e.target.id==="cLink"){CMP.link=e.target.value;const p=platformOf(CMP.link.trim());document.querySelectorAll(".plats .pbadge").forEach((b,i)=>b.classList.toggle("on",["facebook","telegram","tiktok","instagram","youtube"][i]===p))}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&CMP){CMP=null;drawComposer()}});
 document.addEventListener("change",e=>{if(e.target.id==="cFile"){const f=e.target.files&&e.target.files[0];e.target.value="";pickedFile(f)}});
-document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],[data-ck],[data-ct],[data-prof],[data-pdel],[data-prep],[data-pm],[data-sc],[data-ptab],[data-htag]");if(el&&el.tagName==="A"&&!el.dataset.a)return;if(!el)return;const d=el.dataset;
+document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],[data-ck],[data-ct],[data-prof],[data-pdel],[data-prep],[data-pm],[data-sc],[data-ptab],[data-htag],[data-mtab],[data-mf],[data-mu],[data-mua]");if(el&&el.tagName==="A"&&!el.dataset.a)return;if(!el)return;const d=el.dataset;
  if(d.a==="srep"){e.stopImmediatePropagation();if(REPD[d.id])return;REPD[d.id]=1;try{localStorage.setItem("kan_srep",JSON.stringify(REPD))}catch(x){}
   api("/api/stories/"+encodeURIComponent(d.id)+"/report",{method:"POST"}).catch(()=>{});toast(t("rRepT"));const rp=POSTS.find(x=>x.key===d.id);if(rp)patchTop(rp);return}
  if(d.sc){e.stopImmediatePropagation();const body={action:d.sc};if(d.sc==="edit"){body.text_km=(document.getElementById("edKm")||{}).value||"";body.text_en=(document.getElementById("edEn")||{}).value||""}
@@ -812,13 +886,34 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],
  if(d.a==="newpost"){e.stopImmediatePropagation();openComposer("post");return}
  if(d.a==="newphos"){e.stopImmediatePropagation();openComposer("phos");return}
  if(d.a==="shownew"){e.stopImmediatePropagation();showNew();return}
+ // --- my account: badge request, delete account, 18+
+ if(d.a==="bdgask"){e.stopImmediatePropagation();CMP={kind:"badge",bk:null};drawComposer();return}
+ if(d.a==="bdgkind"){e.stopImmediatePropagation();CMP.about=(document.getElementById("bAbout")||{}).value||CMP.about;CMP.proof=(document.getElementById("bProof")||{}).value||CMP.proof;CMP.bk=d.k;drawComposer();return}
+ if(d.a==="bdgsend"){e.stopImmediatePropagation();const about=(document.getElementById("bAbout")||{}).value||"",proof=((document.getElementById("bProof")||{}).value||"").trim();
+  CMP.about=about;CMP.proof=proof;CMP.busy=true;drawComposer();
+  try{await api("/api/me/badge",{method:"POST",body:{kind:CMP.bk,about,proof}});CMP=null;drawComposer();toast(t("bdgSent"))}catch(err){CMP.busy=false;drawComposer();toast(err.message)}return}
+ if(d.a==="delacct"){e.stopImmediatePropagation();CMP={kind:"delacct"};drawComposer();return}
+ if(d.a==="delgo"){e.stopImmediatePropagation();const v=((document.getElementById("dConf")||{}).value||"").trim();if(v!=="លុប"&&v.toUpperCase()!=="DELETE"){toast(t("delType"));return}
+  CMP.busy=true;drawComposer();try{await api("/api/me",{method:"DELETE",body:{confirm:"DELETE"}});CMP=null;drawComposer();ME=null;SESSION=null;try{localStorage.removeItem("kan_session")}catch(x){}
+   UPOSTS=UPOSTS.filter(p=>!(p.user&&PROF&&PROF.user&&p.user.id===PROF.user.id));view="home";PROF=null;render();scrollTo(0,0);toast(t("delDone"))}catch(err){CMP.busy=false;drawComposer();toast(err.message)}return}
+ if(d.a==="adultgo"){e.stopImmediatePropagation();if(!(document.getElementById("aOk")||{}).checked){toast(t("adultNeed"));return}
+  try{await api("/api/me/adult",{method:"POST",body:{adult:true}});ME.adult=true;const next=CMP.next;CMP=next||null;drawComposer()}catch(err){toast(err.message)}return}
+ // --- editor: members page
+ if(d.mtab){e.stopImmediatePropagation();MTAB=d.mtab;MUSER=null;if(MTAB==="members")loadMembers().then(render);if(MTAB==="badges")loadBadges().then(render);render();scrollTo(0,0);return}
+ if(d.mf!==undefined&&d.mf!==null&&el.classList.contains("mfchip")){e.stopImmediatePropagation();MF=d.mf;await loadMembers();drawMembers();return}
+ if(d.mu){e.stopImmediatePropagation();await openMember(+d.mu);return}
+ if(d.a==="mback"){e.stopImmediatePropagation();MUSER=null;render();return}
+ if(d.mua){e.stopImmediatePropagation();const uid=+d.uid,body={action:d.mua};if(d.mua==="verify")body.kind=d.k;
+  if(d.mua==="note"){body.text=((document.getElementById("mNote")||{}).value||"").trim();if(!body.text)return}
+  if(d.mua==="ban"&&!confirmBan(el))return;
+  try{MUSER=await api("/api/mod/users/"+uid,{method:"POST",body});toast("✓");if(MTAB==="badges"&&!MUSER.opened){await loadBadges();MUSER=null}render()}catch(err){toast(err.message)}return}
  if(d.a==="sedit"){e.stopImmediatePropagation();closeMenus();const p=POSTS.find(x=>x.key===d.id);if(!p)return;CMP={kind:"sedit",key:d.id,...storyText(p)};drawComposer();return}
  if(d.a==="ssave"){e.stopImmediatePropagation();const v=id=>(document.getElementById(id)||{}).value||"";const body={action:"edit",title_km:v("sTkm"),text_km:v("sKm"),title_en:v("sTen"),text_en:v("sEn")};
   CMP.busy=true;Object.assign(CMP,{tkm:body.title_km,km:body.text_km,ten:body.title_en,en:body.text_en});drawComposer();
   if(await storyAction(CMP.key,body,t("rSaved"))){CMP=null;drawComposer()}else{CMP.busy=false;drawComposer()}return}
  if(d.a==="srevert"){e.stopImmediatePropagation();closeMenus();const was=FLAGS[d.id];if(await storyAction(d.id,{action:was==="removed"?"show":"revert"},t(was==="removed"?"rUnhidden":"rReverted"))&&was==="removed")render();return}
  if(d.a==="shide"){e.stopImmediatePropagation();closeMenus();if(await storyAction(d.id,{action:"remove"},t("rHidden")))render();return}
- if(d.a==="scopy"){e.stopImmediatePropagation();const u=location.origin+location.pathname+"#"+d.id;try{navigator.clipboard.writeText(u).then(()=>toast(t("copied")))}catch(x){toast(u)}closeMenus();return}
+ if(d.a==="rcopy"){e.stopImmediatePropagation();const u=location.origin+location.pathname+"#"+d.id;try{navigator.clipboard.writeText(u).then(()=>toast(t("copied")))}catch(x){toast(u)}closeMenus();return}
  if(d.a==="addhash"){e.stopImmediatePropagation();CMP.text=(document.getElementById("cTxt")||{}).value||CMP.text;CMP.hashOpen=true;drawComposer();insertAtCursor("#");return}
  if(d.a==="hashpick"){e.stopImmediatePropagation();const ta=document.getElementById("cTxt");if(ta&&/#$/.test(ta.value.slice(0,ta.selectionStart)))ta.value=ta.value.slice(0,ta.selectionStart-1)+ta.value.slice(ta.selectionStart),ta.setSelectionRange(ta.value.length,ta.value.length);insertAtCursor("#"+d.h+" ");return}
  if(d.a==="pickfile"){e.stopImmediatePropagation();CMP.text=(document.getElementById("cTxt")||{}).value||CMP.text;const f=document.getElementById("cFile");if(f)f.click();return}
@@ -941,13 +1036,13 @@ function render2(){
  else{
   const own=view==="profile"&&ME&&profileId===ME.id;
   const title=topicF?TOP[topicF][lang]:own?t("myPage"):t(view);
-  const tabs=view==="profile"?(PROF&&PROF.user?`<button data-ptab="posts" aria-pressed="${ptab()==="posts"}">${esc(t("tabPosts"))} ${PROF.posts.length}</button><button data-ptab="reposts" aria-pressed="${ptab()==="reposts"}">🔁 ${esc(t("rpTitle"))} ${(PROF.reposts||[]).length}</button>`:""):view==="mod"||view==="watch"?"":view==="feeds"?Object.keys(TOP).map(k=>`<button data-topic="${k}" aria-pressed="${topicF===k}">${esc(TOP[k][lang])}</button>`).join("")
+  const tabs=view==="profile"?(PROF&&PROF.user?`<button data-ptab="posts" aria-pressed="${ptab()==="posts"}">${esc(t("tabPosts"))} ${PROF.posts.length}</button><button data-ptab="reposts" aria-pressed="${ptab()==="reposts"}">🔁 ${esc(t("rpTitle"))} ${(PROF.reposts||[]).length}</button>`:""):view==="mod"?[["queue","mQueue",MODQ.length],["members","mMembers",0],["badges","mBadges",(MBADGES||[]).length]].map(([k,l,n])=>`<button data-mtab="${k}" aria-pressed="${MTAB===k}">${esc(t(l))}${n?` (${n})`:""}</button>`).join(""):view==="watch"?"":view==="feeds"?Object.keys(TOP).map(k=>`<button data-topic="${k}" aria-pressed="${topicF===k}">${esc(TOP[k][lang])}</button>`).join("")
    :`<button data-feed="foryou" aria-pressed="${feed==="foryou"}">${esc(t("foryou"))}</button><button data-feed="latest" aria-pressed="${feed==="latest"}">${esc(t("latest"))}</button><button data-a="mypage" aria-pressed="false">👤 ${esc(t("myPage"))}</button>`;
   const ps=view==="mod"||view==="watch"||view==="profile"?[]:list();
   col.innerHTML=`<div class="top"><div class="toph">${topicF?`<button class="back" data-a="clear" aria-label="Back">${svg("back")}</button>`:`<svg class="mark" style="width:32px;height:32px"><use href="#logo"/></svg>`}<h1>${esc(title)}</h1>
    <div class="lang mlang" role="group" aria-label="Language" style="margin:0 0 0 auto;display:"><button data-lang="km" aria-pressed="${lang==="km"}">ខ្មែរ</button><button data-lang="en" aria-pressed="${lang==="en"}">EN</button></div>
    <span class="preview">${esc(t("preview"))}</span></div><div class="feeds" role="group">${tabs}</div></div>
-   ${view==="watch"?(wLastState=wState(),watchHTML()):view==="profile"?profileHTML():view==="mod"?(flagsHTML()+(MODQ.length?`<div class="wsec">${esc(t("pModPosts"))} (${MODQ.length})</div>`+MODQ.map(p=>upHTML(p,"mod")).join(""):"")+modHTML()||`<p class="empty">${esc(t("modNone"))}</p>`):feedHTML(ps)}`}
+   ${view==="watch"?(wLastState=wState(),watchHTML()):view==="profile"?profileHTML():view==="mod"&&MUSER?memberHTML():view==="mod"&&MTAB==="members"?membersHTML():view==="mod"&&MTAB==="badges"?badgesHTML():view==="mod"?(flagsHTML()+(MODQ.length?`<div class="wsec">${esc(t("pModPosts"))} (${MODQ.length})</div>`+MODQ.map(p=>upHTML(p,"mod")).join(""):"")+modHTML()||`<p class="empty">${esc(t("modNone"))}</p>`):feedHTML(ps)}`}
  document.getElementById("flinks").innerHTML=footLinks();
  if(!thread){col.insertAdjacentHTML("beforeend",`<nav class="mfoot flinks" aria-label="Site">${footLinks()}</nav>`)}
  {const tr=POSTS.filter(p=>(!p.lang||p.lang===lang)&&p.acc!=="news"&&p.hrs<=48).sort((a,b)=>trendScore(b)-trendScore(a));
@@ -960,7 +1055,7 @@ document.addEventListener("click",e=>{
  if(el.tagName==="A")return;
  const d=el.dataset;
  if(d.lang){lang=d.lang;save();render();return}
- if(d.view){view=d.view;thread=null;topicF=null;render();scrollTo(0,0);if(view==="mod")Promise.all([loadMod(),loadFlags()]).then(render);return}
+ if(d.view){view=d.view;thread=null;topicF=null;render();scrollTo(0,0);if(view==="mod"){MUSER=null;Promise.all([loadMod(),loadFlags(),loadBadges(),MTAB==="members"?loadMembers():null]).then(render)}return}
  if(d.feed){feed=d.feed;render();return}
  if(d.topic){topicF=d.topic;view=view==="feeds"?"feeds":"feeds";thread=null;render();scrollTo(0,0);return}
  if(d.a==="back"){thread=null;replyTo=null;draft="";render();return}
@@ -986,7 +1081,7 @@ document.addEventListener("click",e=>{
  if(d.open){if(thread!==d.open){draft="";replyTo=null}thread=d.open;render();scrollTo(0,0);return}
  if(el.id==="tgCta"){toast(t("tgS"));return}
 });
-document.addEventListener("input",e=>{if(e.target.id==="cText"){draft=e.target.value;const l=document.getElementById("cLen");if(l)l.textContent=draft.length+"/1000"}});
+document.addEventListener("input",e=>{if(e.target.id==="mq"){MQ=e.target.value;clearTimeout(window.__mqt);window.__mqt=setTimeout(()=>loadMembers().then(drawMembers),300);return}if(e.target.id==="cText"){draft=e.target.value;const l=document.getElementById("cLen");if(l)l.textContent=draft.length+"/1000"}});
 async function comment(a,cid,pid){
  if(a==="unreply"){replyTo=null;redrawDisc();return}
  if(a==="reply"){replyTo=+cid;focusC=true;redrawDisc();return}
@@ -999,7 +1094,7 @@ async function comment(a,cid,pid){
   if(a==="del"){await api("/api/comments/"+cid,{method:"DELETE"});for(const k in CM)CM[k]=CM[k].filter(c=>c.id!=cid);redrawDisc();return}
   if(a==="report"){await api("/api/comments/"+cid+"/report",{method:"POST"});toast(t("cReported"));return}
   if(a==="ok"||a==="rm"){await api("/api/mod/comments/"+cid,{method:"POST",body:{action:a==="ok"?"approve":"remove"}});await loadMod();render();return}
- }catch(err){cmBusy=false;toast(err.status===401?t("cSign"):(err.message||t("cFail")));redrawDisc()}}
+ }catch(err){cmBusy=false;if(err.status===428){redrawDisc();CMP=null;return needAdult()}toast(err.status===401?t("cSign"):(err.message||t("cFail")));redrawDisc()}}
 // A tap on a source opens a small card inside our site first; the original opens in a new tab only on "Read on …"
 function srcCard(p,x){const plat=platformOf(x.link);const host=(()=>{try{return new URL(x.link).hostname.replace(/^www\./,"")}catch(e){return ""}})();
  return `<div class="cbg" data-a="sclose"></div><div class="cmp scard" role="dialog" aria-modal="true" aria-label="${esc(x.source)}">

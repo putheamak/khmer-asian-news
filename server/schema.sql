@@ -131,3 +131,49 @@ CREATE TABLE IF NOT EXISTS story_titles (
   title_en   TEXT NOT NULL DEFAULT '',
   updated    INTEGER NOT NULL
 );
+
+-- 7 Dec: account management (Mak). Verified badges given by the editor on request; 18+ confirmation;
+-- the editor's private notes and a log of moderation actions; small key/value store (alert times).
+CREATE TABLE IF NOT EXISTS badges (
+  user_id    INTEGER PRIMARY KEY,
+  kind       TEXT NOT NULL,          -- journalist, official, business, organisation
+  created    INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS badge_requests (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id    INTEGER NOT NULL,
+  kind       TEXT NOT NULL,
+  about      TEXT NOT NULL,          -- who they are, in their words
+  proof      TEXT NOT NULL DEFAULT '', -- a public link that shows it (office page, press card post…)
+  status     TEXT NOT NULL,          -- pending, approved, declined
+  created    INTEGER NOT NULL,
+  decided    INTEGER
+);
+CREATE INDEX IF NOT EXISTS badge_requests_status ON badge_requests (status, created);
+CREATE TABLE IF NOT EXISTS consents (
+  user_id    INTEGER PRIMARY KEY,
+  adult      INTEGER NOT NULL,       -- 1 = confirmed 18 or older
+  at         INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS mod_notes (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id    INTEGER NOT NULL,       -- the member the note is about
+  text       TEXT NOT NULL,
+  by_user    INTEGER NOT NULL,
+  created    INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS mod_notes_user ON mod_notes (user_id, created);
+CREATE TABLE IF NOT EXISTS mod_log (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  actor      INTEGER NOT NULL,
+  action     TEXT NOT NULL,
+  user_id    INTEGER,
+  post_id    INTEGER,
+  detail     TEXT,
+  created    INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS mod_log_user ON mod_log (user_id, created);
+CREATE TABLE IF NOT EXISTS meta (
+  k          TEXT PRIMARY KEY,
+  v          TEXT NOT NULL
+);

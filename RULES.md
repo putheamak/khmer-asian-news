@@ -131,3 +131,14 @@ When Mak gives a new rule, add it here (with the date) in the same session.
   posts); every minute and on returning to the tab the site quietly syncs counts and story edits in place, new
   posts/stories come via "↑ ប៉ុស្តិ៍ថ្មី"; pull down at the top refreshes without reloading; a newly published
   version is switched in when the reader returns to the tab (same page, same scroll position).
+- Accounts and moderation (7 Dec, Mak):
+  - Sign-in stays Telegram only (Telegram verifies a real phone number; the site never stores the number).
+  - 18+ only: set-up asks "ខ្ញុំមានអាយុ ១៨ ឆ្នាំ ឬលើស"; posting/commenting needs it (older members confirm once).
+  - "លុបគណនីរបស់ខ្ញុំ" on My page deletes posts, comments, reposts, files and the account; a banned member keeps a
+    blank record so the same Telegram account cannot come back.
+  - Verified badge "✔ អ្នកសារព័ត៌មាន / ស្ថាប័នរដ្ឋ / អាជីវកម្ម / អង្គការ" on request (who + proof link), checked by
+    the editor by hand; never ask for ID cards.
+  - Moderation page has 3 tabs: រង់ចាំពិនិត្យ (queue) · សមាជិក (members: search, filters, each member's posts,
+    comments, private notes, trust/ban/unban, badge, action log) · សំណើសញ្ញា (badge requests).
+  - Telegram alerts to the editor from the post server: at :47 each hour when something new waits (posts, comments,
+    reports, badge requests) and a daily summary at 21:47 Cambodia.

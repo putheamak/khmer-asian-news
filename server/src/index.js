@@ -45,7 +45,8 @@ async function dispatch(wf, env) {
 export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil(startJob(event.scheduledTime, env));
-    ctx.waitUntil(fixFbLinks(env).catch((e) => console.log("fb links", e)));  // share links not resolved yet: retry hourly
+    ctx.waitUntil(fixFbLinks(env).catch((e) => console.log("fb links", e)));
+    ctx.waitUntil(editorAlerts(env, event.scheduledTime).catch((e) => console.log("alerts", e)));  // share links not resolved yet: retry hourly
   },
   async fetch(req, env) {
     const origin = req.headers.get("Origin") || "";
@@ -98,6 +99,15 @@ async function route(req, env) {
   if (m === "POST" && p === "/api/fix-links") return json(await fixFbLinks(env));
   if (m === "POST" && (mm = p.match(/^\/api\/posts\/(\d+)\/fix-link$/))) return fixOneLink(env, +mm[1]);   // harmless: only re-resolves share links
   if (m === "PATCH" && p === "/api/me") return saveProfile(req, env, me);
+  if (m === "DELETE" && p === "/api/me") return deleteMe(req, env, me);
+  if (m === "POST" && p === "/api/me/badge") return requestBadge(req, env, me);
+  if (m === "POST" && p === "/api/me/adult") {                 // "I am 18 or older" (members from before 7 Dec confirm once)
+    if (!me) throw fail("please sign in", 401);
+    const b = await req.json().catch(() => ({}));
+    if (b.adult !== true) throw fail("posting is for people aged 18 or older");
+    await env.DB.prepare("INSERT INTO consents (user_id, adult, at) VALUES (?, 1, ?) ON CONFLICT(user_id) DO UPDATE SET adult = 1, at = excluded.at").bind(me.id, now()).run();
+    return json({ ok: true });
+  }
   if (m === "GET" && p === "/api/comments") return listComments(url, env, me);
   if (m === "POST" && (mm = p.match(/^\/api\/likes\/([\w-]{1,48})$/))) return like(req, env, me, mm[1]);
   if (m === "POST" && (mm = p.match(/^\/api\/stories\/([\w-]{1,40})\/report$/))) return storyReport(req, env, me, mm[1]);
@@ -118,7 +128,11 @@ async function route(req, env) {
   if (m === "POST" && (mm = p.match(/^\/api\/posts\/(\d+)\/report$/))) return report(env, me, +mm[1]);
   if (!isEditor(me, env)) throw fail("editors only", 403);
   if (m === "GET" && p === "/api/mod") return modQueue(env);
-  if (m === "POST" && (mm = p.match(/^\/api\/mod\/(\d+)$/))) return moderate(req, env, +mm[1]);
+  if (m === "GET" && p === "/api/mod/users") return modUsers(env, url);
+  if (m === "GET" && (mm = p.match(/^\/api\/mod\/users\/(\d+)$/))) return modUser(env, +mm[1]);
+  if (m === "POST" && (mm = p.match(/^\/api\/mod\/users\/(\d+)$/))) return modUserAction(req, env, me, +mm[1]);
+  if (m === "GET" && p === "/api/mod/badges") return modBadges(env);
+  if (m === "POST" && (mm = p.match(/^\/api\/mod\/(\d+)$/))) return moderate(req, env, +mm[1], me);
   if (m === "POST" && (mm = p.match(/^\/api\/mod\/comments\/(\d+)$/))) return moderateComment(req, env, +mm[1]);
   throw fail("not found", 404);
 }
@@ -127,8 +141,8 @@ async function route(req, env) {
 const isEditor = (u, env) => !!u && String(env.EDITOR_TG_IDS || "").split(",").map((s) => s.trim()).includes(String(u.tg_id));
 function publicUser(u, env, self = false) {
   const out = { id: u.id, name: u.name, username: u.username || null, photo: u.photo || null, trusted: !!u.trusted || isEditor(u, env),
-    bio: u.bio || "", joined: u.created };
-  if (self) Object.assign(out, { editor: isEditor(u, env), approved: u.approved, setup: u.setup_at != null });
+    bio: u.bio || "", joined: u.created, badge: u.badge || null };
+  if (self) Object.assign(out, { editor: isEditor(u, env), approved: u.approved, setup: u.setup_at != null, adult: !!u.adult });
   return out;
 }
 
@@ -166,7 +180,8 @@ async function signInTelegram(req, env) {
   return json({ token, user: publicUser(user, env, true) });
 }
 
-const USER_SQL = "SELECT u.*, pr.bio, pr.updated AS setup_at FROM users u LEFT JOIN profiles pr ON pr.user_id = u.id";
+const USER_SQL = `SELECT u.*, pr.bio, pr.updated AS setup_at, bd.kind AS badge, cs.adult FROM users u LEFT JOIN profiles pr ON pr.user_id = u.id
+  LEFT JOIN badges bd ON bd.user_id = u.id LEFT JOIN consents cs ON cs.user_id = u.id`;
 
 // The one-time profile set-up after sign-up (and "Edit profile" later): display name and a short bio.
 export function cleanProfile(body) {
@@ -178,7 +193,10 @@ export function cleanProfile(body) {
 }
 async function saveProfile(req, env, me) {
   if (!me) throw fail("please sign in", 401);
-  const { name, bio } = cleanProfile(await req.json().catch(() => ({})));
+  const body = await req.json().catch(() => ({}));
+  const { name, bio } = cleanProfile(body);
+  if (!me.adult && body.adult !== true) throw fail("please confirm you are 18 or older", 428);
+  if (body.adult === true) await env.DB.prepare("INSERT INTO consents (user_id, adult, at) VALUES (?, 1, ?) ON CONFLICT(user_id) DO UPDATE SET adult = 1, at = excluded.at").bind(me.id, now()).run();
   await env.DB.batch([
     env.DB.prepare("UPDATE users SET name = ? WHERE id = ?").bind(name, me.id),
     env.DB.prepare(`INSERT INTO profiles (user_id, bio, updated) VALUES (?1, ?2, ?3)
@@ -192,8 +210,9 @@ async function currentUser(req, env) {
   const h = req.headers.get("Authorization") || "";
   const token = h.startsWith("Bearer ") ? h.slice(7) : "";
   if (!token) return null;
-  return env.DB.prepare(`SELECT u.*, pr.bio, pr.updated AS setup_at FROM sessions s JOIN users u ON u.id = s.user_id
-      LEFT JOIN profiles pr ON pr.user_id = u.id WHERE s.token = ? AND s.expires > ?`)
+  return env.DB.prepare(`SELECT u.*, pr.bio, pr.updated AS setup_at, bd.kind AS badge, cs.adult FROM sessions s JOIN users u ON u.id = s.user_id
+      LEFT JOIN profiles pr ON pr.user_id = u.id LEFT JOIN badges bd ON bd.user_id = u.id LEFT JOIN consents cs ON cs.user_id = u.id
+      WHERE s.token = ? AND s.expires > ?`)
     .bind(token, now()).first();
 }
 
@@ -238,6 +257,7 @@ async function createPost(req, env, me) {
   const platform = link ? platformOf(link) : null;
   if (link && !platform) throw fail("the link is not valid");
   if (kind === "phos" && !link) throw fail("ផុស needs a link to a post");
+  if (!me.adult) throw fail("please confirm you are 18 or older", 428);
   const db = env.DB;
   const media = body.media_key ? await db.prepare("SELECT * FROM uploads WHERE key = ? AND user_id = ? AND post_id IS NULL")
     .bind(String(body.media_key), me.id).first() : null;
@@ -257,14 +277,14 @@ async function createPost(req, env, me) {
 }
 
 const POST_SQL = `SELECT p.id, p.kind, p.text, p.link, p.platform, p.topic, p.status, p.held_why, p.created, e.edited,
-  u.id AS uid, u.name, u.username, u.photo, u.trusted, u.tg_id, up.key AS media_key, up.type AS media_type
+  u.id AS uid, u.name, u.username, u.photo, u.trusted, u.tg_id, up.key AS media_key, up.type AS media_type, bd.kind AS badge
   FROM posts p JOIN users u ON u.id = p.user_id
-  LEFT JOIN post_edits e ON e.post_id = p.id LEFT JOIN uploads up ON up.post_id = p.id`;
+  LEFT JOIN post_edits e ON e.post_id = p.id LEFT JOIN uploads up ON up.post_id = p.id LEFT JOIN badges bd ON bd.user_id = u.id`;
 function shape(r, env) {
   return { id: r.id, kind: r.kind, text: r.text, link: r.link, platform: r.platform, topic: r.topic, status: r.status,
     held_why: r.held_why, created: r.created, edited: r.edited || null,
     media: r.media_key ? { url: `/m/${r.media_key}`, type: r.media_type } : null,
-    user: { id: r.uid, name: r.name, username: r.username, photo: r.photo, trusted: !!r.trusted || isEditor(r, env) } };
+    user: { id: r.uid, name: r.name, username: r.username, photo: r.photo, trusted: !!r.trusted || isEditor(r, env), badge: r.badge || null } };
 }
 async function getPost(env, id) {
   const r = await env.DB.prepare(`${POST_SQL} WHERE p.id = ?`).bind(id).first();
@@ -545,10 +565,10 @@ async function counts(env) {
 // ---------- comments ----------
 const COMMENTS_PER_DAY = 40;
 const COMMENT_SQL = `SELECT c.id, c.story, c.parent, c.text, c.status, c.held_why, c.created, c.user_id,
-  u.name, u.username, u.photo FROM comments c JOIN users u ON u.id = c.user_id`;
+  u.name, u.username, u.photo, bd.kind AS badge FROM comments c JOIN users u ON u.id = c.user_id LEFT JOIN badges bd ON bd.user_id = u.id`;
 const cshape = (r, me) => ({ id: r.id, story: r.story, parent: r.parent, text: r.text, status: r.status, created: r.created,
   held_why: me && me.id === r.user_id ? r.held_why : undefined, mine: !!me && me.id === r.user_id,
-  user: { id: r.user_id, name: r.name, username: r.username, photo: r.photo } });
+  user: { id: r.user_id, name: r.name, username: r.username, photo: r.photo, badge: r.badge || null } });
 export function commentHold(text) {
   const t = text.toLowerCase();
   if (POLITICAL.some((w) => t.includes(w))) return "political words";
@@ -568,6 +588,7 @@ async function createComment(req, env, me) {
   const story = String(b.story || "").slice(0, 48);
   const text = String(b.text || "").trim().slice(0, MAX_TEXT);
   if (!/^[\w-]{1,48}$/.test(story) || !text) throw fail("write something first");
+  if (!me.adult) throw fail("please confirm you are 18 or older", 428);
   const db = env.DB;
   const day = await db.prepare("SELECT COUNT(*) AS n FROM comments WHERE user_id = ? AND created > ?").bind(me.id, now() - DAY).first();
   if (day.n >= COMMENTS_PER_DAY && !isEditor(me, env)) throw fail(`limit: ${COMMENTS_PER_DAY} comments a day`, 429);
@@ -605,6 +626,163 @@ async function moderateComment(req, env, id) {
   return json({ ok: true });
 }
 
+// ---------- account management (7 Dec, Mak) ----------
+// Delete my account: everything the member wrote or uploaded is deleted. A banned member keeps a blank record
+// (no name/photo/posts) so the same Telegram account cannot sign up again.
+async function deleteMe(req, env, me) {
+  if (!me) throw fail("please sign in", 401);
+  const b = await req.json().catch(() => ({}));
+  if (b.confirm !== "DELETE") throw fail("confirm with DELETE");
+  const db = env.DB, uid = me.id;
+  if (env.MEDIA) {
+    const files = await db.prepare("SELECT key FROM uploads WHERE user_id = ?").bind(uid).all();
+    for (const f of files.results) await env.MEDIA.delete(f.key).catch(() => {});
+  }
+  const posts = "SELECT id FROM posts WHERE user_id = ?1";
+  await db.batch([
+    db.prepare(`DELETE FROM reports WHERE post_id IN (${posts}) OR user_id = ?1`).bind(uid),
+    db.prepare(`DELETE FROM post_edits WHERE post_id IN (${posts})`).bind(uid),
+    db.prepare(`DELETE FROM reposts WHERE user_id = ?1 OR story IN (SELECT 'u' || id FROM posts WHERE user_id = ?1)`).bind(uid),
+    db.prepare(`DELETE FROM likes WHERE who = ?1 OR story IN (SELECT 'u' || id FROM posts WHERE user_id = ?2)`).bind("u" + uid, uid),
+    db.prepare("DELETE FROM comment_reports WHERE user_id = ?1 OR comment_id IN (SELECT id FROM comments WHERE user_id = ?1)").bind(uid),
+    db.prepare("DELETE FROM comments WHERE user_id = ?1 OR story IN (SELECT 'u' || id FROM posts WHERE user_id = ?1)").bind(uid),
+    db.prepare("DELETE FROM uploads WHERE user_id = ?").bind(uid),
+    db.prepare("DELETE FROM posts WHERE user_id = ?").bind(uid),
+    db.prepare("DELETE FROM profiles WHERE user_id = ?").bind(uid),
+    db.prepare("DELETE FROM consents WHERE user_id = ?").bind(uid),
+    db.prepare("DELETE FROM badges WHERE user_id = ?").bind(uid),
+    db.prepare("DELETE FROM badge_requests WHERE user_id = ?").bind(uid),
+    db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(uid),
+    me.banned ? db.prepare("UPDATE users SET name = '(deleted)', username = NULL, photo = NULL WHERE id = ?").bind(uid)
+      : db.prepare("DELETE FROM users WHERE id = ?").bind(uid),
+    db.prepare("DELETE FROM mod_notes WHERE user_id = ? AND ? = 0").bind(uid, me.banned ? 1 : 0),
+  ]);
+  return json({ ok: true });
+}
+
+// Verified badge on request: who you are + a public link that shows it; the editor checks by hand.
+export const BADGE_KINDS = ["journalist", "official", "business", "organisation"];
+async function requestBadge(req, env, me) {
+  if (!me) throw fail("please sign in", 401);
+  const b = await req.json().catch(() => ({}));
+  const kind = String(b.kind || ""), about = String(b.about || "").trim().slice(0, 500), proof = String(b.proof || "").trim().slice(0, 300);
+  if (!BADGE_KINDS.includes(kind)) throw fail("choose what kind of account this is");
+  if (about.length < 10) throw fail("say in a sentence who you are");
+  if (proof && !/^https:\/\/\S+$/.test(proof)) throw fail("the proof must be a https:// link");
+  const open = await env.DB.prepare("SELECT 1 FROM badge_requests WHERE user_id = ? AND status = 'pending'").bind(me.id).first();
+  if (open) throw fail("your request is already waiting for the editor", 409);
+  await env.DB.prepare("INSERT INTO badge_requests (user_id, kind, about, proof, status, created) VALUES (?, ?, ?, ?, 'pending', ?)")
+    .bind(me.id, kind, about, proof, now()).run();
+  return json({ ok: true }, 201);
+}
+
+const logMod = (env, actor, action, user_id, post_id = null, detail = null) => env.DB.prepare(
+  "INSERT INTO mod_log (actor, action, user_id, post_id, detail, created) VALUES (?, ?, ?, ?, ?, ?)").bind(actor, action, user_id, post_id, detail, now()).run();
+
+// Members page (editor): search and filter members, newest activity first
+async function modUsers(env, url) {
+  const q = (url.searchParams.get("q") || "").trim().slice(0, 40), f = url.searchParams.get("f") || "all";
+  const page = Math.max(0, Number(url.searchParams.get("page") || 0) | 0);
+  const where = { all: "1", banned: "u.banned = 1", trusted: "u.trusted = 1 AND u.banned = 0", new: "u.trusted = 0 AND u.banned = 0",
+    verified: "bd.kind IS NOT NULL", reported: "rep > 0", waiting: "pending > 0" }[f] || "1";
+  const { results } = await env.DB.prepare(`SELECT * FROM (SELECT u.id, u.name, u.username, u.photo, u.trusted, u.banned, u.created, u.approved, bd.kind AS badge,
+      (SELECT COUNT(*) FROM posts WHERE user_id = u.id AND status = 'public') AS posts,
+      (SELECT COUNT(*) FROM posts WHERE user_id = u.id AND status = 'pending') AS pending,
+      (SELECT COUNT(*) FROM posts WHERE user_id = u.id AND status = 'removed') AS removed,
+      (SELECT COUNT(*) FROM reports r JOIN posts p ON p.id = r.post_id WHERE p.user_id = u.id) AS rep,
+      (SELECT COUNT(*) FROM comments WHERE user_id = u.id) AS comments,
+      COALESCE((SELECT MAX(created) FROM posts WHERE user_id = u.id), u.created) AS active
+      FROM users u LEFT JOIN badges bd ON bd.user_id = u.id
+      WHERE (?1 = '' OR u.name LIKE ?2 OR u.username LIKE ?2 OR CAST(u.id AS TEXT) = ?1)) AS x
+    WHERE ${where.replace(/u\.|bd\./g, "x.").replace("x.kind", "x.badge")} ORDER BY active DESC LIMIT 50 OFFSET ?3`)
+    .bind(q, `%${q}%`, page * 50).all();
+  const c = await env.DB.prepare(`SELECT (SELECT COUNT(*) FROM users) AS members, (SELECT COUNT(*) FROM users WHERE created > ?1) AS new_today,
+      (SELECT COUNT(*) FROM badge_requests WHERE status = 'pending') AS badge_requests,
+      (SELECT COUNT(*) FROM posts WHERE status = 'pending') AS waiting, (SELECT COUNT(*) FROM users WHERE banned = 1) AS banned`).bind(now() - DAY).first();
+  return json({ users: results.map((u) => ({ ...u, trusted: !!u.trusted, banned: !!u.banned })), counts: c });
+}
+async function modUser(env, id) {
+  const u = await env.DB.prepare(`${USER_SQL} WHERE u.id = ?`).bind(id).first();
+  if (!u) throw fail("not found", 404);
+  const db = env.DB;
+  const posts = await db.prepare(`${POST_SQL} WHERE p.user_id = ? ORDER BY p.created DESC LIMIT 100`).bind(id).all();
+  const reps = await db.prepare("SELECT post_id, COUNT(*) AS n FROM reports WHERE post_id IN (SELECT id FROM posts WHERE user_id = ?) GROUP BY post_id").bind(id).all();
+  const rn = Object.fromEntries(reps.results.map((r) => [r.post_id, r.n]));
+  const comments = await db.prepare(`${COMMENT_SQL} WHERE c.user_id = ? ORDER BY c.created DESC LIMIT 50`).bind(id).all();
+  const notes = await db.prepare("SELECT n.id, n.text, n.created, a.name AS by_name FROM mod_notes n LEFT JOIN users a ON a.id = n.by_user WHERE n.user_id = ? ORDER BY n.created DESC").bind(id).all();
+  const log = await db.prepare("SELECT action, post_id, detail, created FROM mod_log WHERE user_id = ? ORDER BY created DESC LIMIT 30").bind(id).all();
+  const badgeReq = await db.prepare("SELECT id, kind, about, proof, status, created FROM badge_requests WHERE user_id = ? ORDER BY created DESC LIMIT 1").bind(id).first();
+  return json({ user: { ...publicUser(u, env), banned: !!u.banned, approved: u.approved, adult: !!u.adult, setup: u.setup_at != null },
+    posts: posts.results.map((r) => ({ ...shape(r, env), reports: rn[r.id] || 0 })), comments: comments.results.map((r) => ({ ...cshape(r, null), held_why: r.held_why })),
+    notes: notes.results, log: log.results, badge_request: badgeReq || null });
+}
+async function modUserAction(req, env, me, id) {
+  const b = await req.json().catch(() => ({}));
+  const db = env.DB, a = String(b.action || "");
+  const u = await db.prepare("SELECT id FROM users WHERE id = ?").bind(id).first();
+  if (!u) throw fail("not found", 404);
+  if (a === "trust") await db.prepare("UPDATE users SET trusted = 1 WHERE id = ?").bind(id).run();
+  else if (a === "untrust") await db.prepare("UPDATE users SET trusted = 0 WHERE id = ?").bind(id).run();
+  else if (a === "ban") await db.batch([db.prepare("UPDATE users SET banned = 1 WHERE id = ?").bind(id), db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(id),
+    db.prepare("UPDATE posts SET status = 'removed' WHERE user_id = ? AND status = 'pending'").bind(id)]);
+  else if (a === "unban") await db.prepare("UPDATE users SET banned = 0 WHERE id = ?").bind(id).run();
+  else if (a === "verify") {
+    const kind = String(b.kind || "");
+    if (!BADGE_KINDS.includes(kind)) throw fail("badge kind: " + BADGE_KINDS.join(", "));
+    await db.batch([db.prepare("INSERT INTO badges (user_id, kind, created) VALUES (?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET kind = excluded.kind").bind(id, kind, now()),
+      db.prepare("UPDATE badge_requests SET status = 'approved', decided = ? WHERE user_id = ? AND status = 'pending'").bind(now(), id)]);
+  } else if (a === "unverify") await db.prepare("DELETE FROM badges WHERE user_id = ?").bind(id).run();
+  else if (a === "decline") await db.prepare("UPDATE badge_requests SET status = 'declined', decided = ? WHERE user_id = ? AND status = 'pending'").bind(now(), id).run();
+  else if (a === "note") {
+    const t = String(b.text || "").trim().slice(0, 1000);
+    if (!t) throw fail("write the note first");
+    await db.prepare("INSERT INTO mod_notes (user_id, text, by_user, created) VALUES (?, ?, ?, ?)").bind(id, t, me.id, now()).run();
+  } else throw fail("action: trust, untrust, ban, unban, verify, unverify, decline or note");
+  await logMod(env, me.id, a, id, null, a === "verify" ? String(b.kind) : null);
+  return modUser(env, id);
+}
+async function modBadges(env) {
+  const { results } = await env.DB.prepare(`SELECT r.id, r.user_id, r.kind, r.about, r.proof, r.created, u.name, u.username, u.photo
+      FROM badge_requests r JOIN users u ON u.id = r.user_id WHERE r.status = 'pending' ORDER BY r.created ASC LIMIT 100`).all();
+  return json({ requests: results });
+}
+
+// Telegram alerts to the editor (hourly at :47 when something new waits; a summary every evening at 21:47 Cambodia)
+async function tgSend(env, chat, text) {
+  if (!env.TELEGRAM_BOT_TOKEN || !chat) return false;
+  const r = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chat_id: chat, text, disable_web_page_preview: true }) }).catch(() => null);
+  return !!(r && r.ok);
+}
+export async function editorAlerts(env, time = Date.now(), send = tgSend) {
+  const db = env.DB, t = Math.floor(time / 1000), site = env.SITE_URL || "https://putheamak.github.io/khmer-asian-news/";
+  const last = Number((await db.prepare("SELECT v FROM meta WHERE k = 'alert_last'").first() || {}).v || t - 3600);
+  const n = await db.prepare(`SELECT (SELECT COUNT(*) FROM posts WHERE status = 'pending' AND created > ?1) AS posts,
+      (SELECT COUNT(*) FROM comments WHERE status = 'pending' AND created > ?1) AS comments,
+      (SELECT COUNT(*) FROM reports WHERE created > ?1) AS reports,
+      (SELECT COUNT(*) FROM badge_requests WHERE status = 'pending' AND created > ?1) AS badges,
+      (SELECT COUNT(*) FROM posts WHERE status = 'pending') AS waiting`).bind(last).first();
+  const lines = [];
+  if (n.posts) lines.push(`⏳ ${n.posts} new post(s) waiting for you`);
+  if (n.comments) lines.push(`💬 ${n.comments} new comment(s) waiting`);
+  if (n.reports) lines.push(`⚑ ${n.reports} new report(s) from readers`);
+  if (n.badges) lines.push(`🛡 ${n.badges} new verified-badge request(s)`);
+  const evening = new Date(time).getUTCHours() === 14;
+  let text = "";
+  if (lines.length) text = `Khmer-Asian News — moderation\n${lines.join("\n")}\n(${n.waiting} post(s) waiting in total)\nOpen: ${site}#mod`;
+  if (evening) {
+    const d = await db.prepare(`SELECT (SELECT COUNT(*) FROM users WHERE created > ?1) AS members, (SELECT COUNT(*) FROM posts WHERE created > ?1) AS posts,
+        (SELECT COUNT(*) FROM posts WHERE status = 'removed' AND created > ?1) AS removed, (SELECT COUNT(*) FROM comments WHERE created > ?1) AS comments,
+        (SELECT COUNT(*) FROM reports WHERE created > ?1) AS reports, (SELECT COUNT(*) FROM posts WHERE status = 'pending') AS waiting`).bind(t - 86400).first();
+    text = `Khmer-Asian News — today\n👥 ${d.members} new member(s) · 📝 ${d.posts} post(s) · 💬 ${d.comments} comment(s)\n⚑ ${d.reports} report(s) · 🗑 ${d.removed} removed\n⏳ ${d.waiting} post(s) waiting for you`
+      + (lines.length ? `\n\nNew since the last alert:\n${lines.join("\n")}` : "") + `\nOpen: ${site}#mod`;
+  }
+  let sent = 0;
+  if (text) for (const chat of String(env.EDITOR_TG_IDS || "").split(",").map((x) => x.trim()).filter(Boolean)) if (await send(env, chat, text)) sent++;
+  await db.prepare("INSERT INTO meta (k, v) VALUES ('alert_last', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v").bind(String(t)).run();
+  return { text, sent };
+}
+
 // ---------- moderation (editors) ----------
 async function modQueue(env) {
   const { results } = await env.DB.prepare(`${POST_SQL} WHERE p.status = 'pending' AND u.banned = 0 ORDER BY p.created ASC LIMIT 200`).all();
@@ -615,8 +793,12 @@ async function modQueue(env) {
     comments: cm.results.map((r) => ({ ...cshape(r, null), held_why: r.held_why })) });
 }
 
-async function moderate(req, env, id) {
+async function moderate(req, env, id, me) {
   const { action } = await req.json().catch(() => ({}));
+  if (me && ["approve", "remove", "ban"].includes(action)) {
+    const pu = await env.DB.prepare("SELECT user_id FROM posts WHERE id = ?").bind(id).first();
+    if (pu) await logMod(env, me.id, "post_" + action, pu.user_id, id);
+  }
   const p = await env.DB.prepare("SELECT * FROM posts WHERE id = ?").bind(id).first();
   if (!p) throw fail("not found", 404);
   const db = env.DB;

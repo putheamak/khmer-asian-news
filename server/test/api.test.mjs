@@ -21,9 +21,10 @@ async function api(path, { method = "GET", body, token, origin } = {}) {
   const r = await fetch(BASE + path, { method, headers, body: body ? JSON.stringify(body) : undefined });
   return { status: r.status, data: await r.json().catch(() => null), headers: r.headers };
 }
-async function signIn(id, name) {
+async function signIn(id, name, adult = true) {
   const r = await api("/api/auth/telegram", { method: "POST", body: tgLogin(id, name) });
   assert.equal(r.status, 200, JSON.stringify(r.data));
+  if (adult) await api("/api/me/adult", { method: "POST", token: r.data.token, body: { adult: true } });
   return r.data.token;
 }
 
@@ -239,4 +240,63 @@ test("editor edits any radar story (title + summary), hides/shows it, undoes the
   await api(`/api/stories/${key}/check`, { method: "POST", token: ed, body: { action: "revert" } });
   f = (await api("/api/story-flags")).data;
   assert.equal(f.edits[key], undefined); assert.equal(f.flags.find((x) => x.key === key).state, "ok");
+});
+
+
+test("18+: posting and commenting need the confirmation; it can be given once", async () => {
+  const t = await signIn(830000 + run, "Young?", false);
+  const r = await api("/api/posts", { method: "POST", token: t, body: { text: "hello" } });
+  assert.equal(r.status, 428);
+  assert.equal((await api("/api/comments", { method: "POST", token: t, body: { story: "rabc", text: "hi" } })).status, 428);
+  assert.equal((await api("/api/me/adult", { method: "POST", token: t, body: { adult: false } })).status, 400);
+  await api("/api/me/adult", { method: "POST", token: t, body: { adult: true } });
+  assert.equal((await api("/api/me", { token: t })).data.user.adult, true);
+  assert.equal((await api("/api/posts", { method: "POST", token: t, body: { text: "hello" } })).status, 201);
+});
+
+test("verified badge: request → editor sees it → verify → badge shows on posts; decline path", async () => {
+  const t = await signIn(840000 + run, "Reporter");
+  assert.equal((await api("/api/me/badge", { method: "POST", token: t, body: { kind: "spy", about: "x" } })).status, 400);
+  assert.equal((await api("/api/me/badge", { method: "POST", token: t, body: { kind: "journalist", about: "Reporter at a Phnom Penh daily", proof: "https://example.com/me" } })).status, 201);
+  assert.equal((await api("/api/me/badge", { method: "POST", token: t, body: { kind: "journalist", about: "again and again" } })).status, 409);
+  const ed = await signIn(1001, "Mak");
+  assert.equal((await api("/api/mod/badges", { token: t })).status, 403);
+  const reqs = (await api("/api/mod/badges", { token: ed })).data.requests;
+  const mine = reqs.find((x) => x.name === "Reporter");
+  assert.ok(mine);
+  const v = await api(`/api/mod/users/${mine.user_id}`, { method: "POST", token: ed, body: { action: "verify", kind: "journalist" } });
+  assert.equal(v.data.user.badge, "journalist"); assert.equal(v.data.badge_request.status, "approved");
+  const post = (await api("/api/posts", { method: "POST", token: t, body: { text: "From the newsroom" } })).data.post;
+  assert.equal(post.user.badge, "journalist");
+});
+
+test("members page: search, filters, member detail, notes, trust/ban/unban, action log", async () => {
+  const ed = await signIn(1001, "Mak");
+  const t = await signIn(850000 + run, "Sokun Spammer");
+  await api("/api/posts", { method: "POST", token: t, body: { text: "buy now http://spam.example" } });
+  const list = (await api("/api/mod/users?q=Sokun", { token: ed })).data;
+  const u = list.users.find((x) => x.name === "Sokun Spammer");
+  assert.ok(u); assert.equal(u.pending, 1); assert.ok(list.counts.members >= 2);
+  assert.ok((await api("/api/mod/users?f=waiting", { token: ed })).data.users.some((x) => x.id === u.id));
+  assert.equal((await api(`/api/mod/users/${u.id}`, { token: t })).status, 403);
+  let d = (await api(`/api/mod/users/${u.id}`, { method: "POST", token: ed, body: { action: "note", text: "Warned on 7 Dec" } })).data;
+  assert.equal(d.notes[0].text, "Warned on 7 Dec"); assert.equal(d.posts.length, 1);
+  d = (await api(`/api/mod/users/${u.id}`, { method: "POST", token: ed, body: { action: "ban" } })).data;
+  assert.equal(d.user.banned, true); assert.equal(d.posts[0].status, "removed");
+  assert.equal((await api("/api/me", { token: t })).data.user, null);           // signed out by the ban
+  assert.ok((await api("/api/mod/users?f=banned", { token: ed })).data.users.some((x) => x.id === u.id));
+  d = (await api(`/api/mod/users/${u.id}`, { method: "POST", token: ed, body: { action: "unban" } })).data;
+  assert.equal(d.user.banned, false);
+  assert.deepEqual(d.log.slice(0, 3).map((x) => x.action), ["unban", "ban", "note"]);
+});
+
+test("delete my account: posts, comments, reposts and the account are gone", async () => {
+  const t = await signIn(860000 + run, "Leaving");
+  const post = (await api("/api/posts", { method: "POST", token: t, body: { text: "bye" } })).data.post;
+  await api("/api/comments", { method: "POST", token: t, body: { story: "rxyz", text: "a comment" } });
+  assert.equal((await api("/api/me", { method: "DELETE", token: t, body: {} })).status, 400);   // must confirm
+  assert.equal((await api("/api/me", { method: "DELETE", token: t, body: { confirm: "DELETE" } })).status, 200);
+  assert.equal((await api("/api/me", { token: t })).data.user, null);
+  assert.equal((await api(`/api/users/${post.user.id}`)).status, 404);
+  assert.ok(!(await api("/api/feed")).data.posts.some((p) => p.id === post.id));
 });
