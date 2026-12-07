@@ -14,16 +14,24 @@ from __future__ import annotations
 import html
 import json
 import pathlib
+import os
 import sys
+import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 OUT = DOCS / "cards"
-DESIGN = "2"           # change to remake every card after a design change
+DESIGN = "3"           # change to remake every card after a design change
 
-TOP = {"economy": ("សេដ្ឋកិច្ច", "#0a2f9e"), "invest": ("វិនិយោគ និងពាណិជ្ជកម្ម", "#13a36b"),
-       "travel": ("ទេសចរណ៍", "#0b8fb0"), "useful": ("ការងារ និងព័ត៌មានមានប្រយោជន៍", "#b4560b"),
-       "people": ("មនុស្ស និងវប្បធម៌", "#d81e3c"), "sport": ("កីឡា", "#c2410c")}
+API = os.environ.get("CARDS_API", "https://khmerasian-api.putheamak.workers.dev")
+TOP = {"economy": ("សេដ្ឋកិច្ច", "#0a2f9e", "Economy"), "invest": ("វិនិយោគ និងពាណិជ្ជកម្ម", "#13a36b", "Invest & trade"),
+       "travel": ("ទេសចរណ៍", "#0b8fb0", "Travel SEA"), "useful": ("ការងារ និងព័ត៌មានមានប្រយោជន៍", "#b4560b", "Working abroad & useful"),
+       "people": ("មនុស្ស និងវប្បធម៌", "#d81e3c", "People & culture"), "sport": ("កីឡា", "#c2410c", "Sport")}
+# Khmer card = <id>.jpg, English card = <id>.en.jpg (a link copied on the English site shows the English card)
+WORDS = {"km": {"tag": "ព័ត៌មានអំពីអាស៊ីអាគ្នេយ៍ តាមរយៈទស្សនៈវិស័យខ្មែរ", "topic": "រូបភាពតំណាង", "place": "រូបភាពទីកន្លែង", "photo": "រូបភាព",
+                "site": "ព័ត៌មានអាស៊ីអាគ្នេយ៍ ជាភាសាខ្មែរ — រឿងដែលប្រជាជនកម្ពុជាកំពុងនិយាយ ផ្ទៀងផ្ទាត់ជាមួយប្រភពច្រើន"},
+         "en": {"tag": "News about Southeast Asia, from a Khmer perspective", "topic": "Illustration", "place": "Photo of the place",
+                "photo": "Photo", "site": "Southeast Asia news, Khmer first — what Cambodians are talking about, checked against many sources"}}
 
 LOGO = ('<svg viewBox="0 0 44 44" width="76" height="76"><circle cx="22" cy="22" r="22" fill="#fff"/>'
         '<path d="M10 31h24M13 31V21l9-8 9 8v10M18 31v-6h8v6M22 13V8" stroke="#0a2f9e" stroke-width="2.4" fill="none" '
@@ -51,15 +59,17 @@ h1{font-weight:700;font-size:FSpx;line-height:1.55;display:-webkit-box;-webkit-l
 </body></html>"""
 
 
-def page(title: str, topic: str | None) -> str:
-    name, colour = TOP.get(topic or "", ("", "#0a2f9e"))
+def page(title: str, topic: str | None, lang: str = "km") -> str:
+    name, colour, en = TOP.get(topic or "", ("", "#0a2f9e", ""))
+    name = en if lang == "en" else name
     bg = ("linear-gradient(135deg,#7c2d12,#c2410c 55%,#ea580c)" if topic == "sport"
           else "linear-gradient(135deg,#0a2f9e,#1d3fb8 45%,#d81e3c)")
     n = len(title)
     fs, lines = (64, 3) if n <= 70 else (54, 4) if n <= 120 else (46, 5)
     pill = f'<span class="pill">{html.escape(name)}</span>' if name else ""
     return (PAGE.replace("BG", bg).replace("PC", colour).replace("FS", str(fs)).replace("LINES", str(lines))
-            .replace("LOGO", LOGO).replace("PILL", pill).replace("TITLE", html.escape(title)))
+            .replace("LOGO", LOGO).replace("PILL", pill).replace("TITLE", html.escape(title))
+            .replace("ព័ត៌មានអំពីអាស៊ីអាគ្នេយ៍ តាមរយៈទស្សនៈវិស័យខ្មែរ", html.escape(WORDS[lang]["tag"])))
 
 
 PHOTO = """<!doctype html><html><head><meta charset="utf-8">
@@ -84,12 +94,14 @@ h1{font-weight:700;font-size:FSpx;line-height:1.5;display:-webkit-box;-webkit-li
 </body></html>"""
 
 
-def photo_page(title: str, topic: str | None, photo: dict) -> str:
-    name, colour = TOP.get(topic or "", ("", "#0a2f9e"))
+def photo_page(title: str, topic: str | None, photo: dict, lang: str = "km") -> str:
+    name, colour, en = TOP.get(topic or "", ("", "#0a2f9e", ""))
+    name = en if lang == "en" else name
     src = photo["src"]
     if "images.unsplash.com" in src:                    # Unsplash: ask for a 1200-wide copy
         src = src.replace("&w=1080", "&w=1200")
-    kind = {"topic": "រូបភាពតំណាង", "place": "រូបភាពទីកន្លែង"}.get(photo.get("kind"), "រូបភាព")
+    w = WORDS[lang]
+    kind = {"topic": w["topic"], "place": w["place"]}.get(photo.get("kind"), w["photo"])
     who = " · ".join(x for x in (photo.get("author"), photo.get("site") or photo.get("licence")) if x)
     n = len(title)
     fs, lines = (52, 2) if n <= 80 else (44, 3)
@@ -99,24 +111,43 @@ def photo_page(title: str, topic: str | None, photo: dict) -> str:
             .replace("CREDIT", html.escape(f"{kind} · {who}" if who else kind)))
 
 
-def wanted() -> dict[str, tuple[str, str | None, dict | None]]:
-    """card id -> (Khmer headline, topic)"""
-    out: dict[str, tuple[str, str | None]] = {}
+def editor_edits() -> dict:
+    """Headlines the editor corrected by hand on the site (⋯ → edit): they win over the radar's own words."""
+    try:
+        req = urllib.request.Request(API + "/api/story-flags", headers={"User-Agent": "khmerasian-cards"})
+        j = json.loads(urllib.request.urlopen(req, timeout=20).read())
+        flags = {f.get("key"): f.get("state") for f in j.get("flags") or []}
+        return {k: v for k, v in (j.get("edits") or {}).items() if flags.get(k) == "edited"}
+    except Exception as e:  # noqa: BLE001
+        print("editor edits not read:", e)
+        return {}
+
+
+def wanted() -> dict[str, tuple[str, str | None, dict | None, str]]:
+    """card file name -> (headline, topic, photo, language)"""
+    out: dict = {}
+    ed = editor_edits()
+
+    def add(cid: str, key: str, km: str, en: str, topic, ph):
+        e = ed.get(key) or {}
+        km, en = e.get("tkm") or km, e.get("ten") or en
+        if km or en:
+            out[cid] = (km or en, topic, ph, "km")
+            out[cid + ".en"] = (en or km, topic, ph, "en")
+
     radar = json.loads((DOCS / "radar.json").read_text(encoding="utf-8"))
     for s in radar.get("stories") or []:
-        title = s.get("title_km") or s.get("title_en") or s.get("title") or ""
-        if title:
-            ph = s.get("photo") if (s.get("photo") or {}).get("src") else None
-            out["r" + s["key"]] = (title, (s.get("topics") or [None])[0], ph)
+        ph = s.get("photo") if (s.get("photo") or {}).get("src") else None
+        add("r" + s["key"], s["key"], s.get("title_km") or "", s.get("title_en") or s.get("title") or "", (s.get("topics") or [None])[0], ph)
     try:
         sport = json.loads((DOCS / "sport.json").read_text(encoding="utf-8"))
         for s in sport.get("stories") or []:
-            if s.get("title_km"):
-                ph = s.get("photo") if (s.get("photo") or {}).get("src") else None
-                out[s["key"]] = (s["title_km"], "sport", ph)
+            ph = s.get("photo") if (s.get("photo") or {}).get("src") else None
+            add(s["key"], s["key"], s.get("title_km") or "", s.get("title_en") or "", "sport", ph)
     except FileNotFoundError:
         pass
-    out["site"] = ("ព័ត៌មានអាស៊ីអាគ្នេយ៍ ជាភាសាខ្មែរ — រឿងដែលប្រជាជនកម្ពុជាកំពុងនិយាយ ផ្ទៀងផ្ទាត់ជាមួយប្រភពច្រើន", None, None)
+    out["site"] = (WORDS["km"]["site"], None, None, "km")
+    out["site.en"] = (WORDS["en"]["site"], None, None, "en")
     return out
 
 
@@ -132,7 +163,7 @@ def main() -> int:
         idx = json.loads(idx_file.read_text(encoding="utf-8"))
     except (FileNotFoundError, ValueError):
         idx = {}
-    sig = {k: f"{DESIGN}|{t}|{(ph or {}).get('src', '')}" for k, (t, _, ph) in want.items()}
+    sig = {k: f"{DESIGN}|{t}|{(ph or {}).get('src', '')}" for k, (t, _, ph, _l) in want.items()}
     todo = {k: v for k, v in want.items() if not (OUT / f"{k}.jpg").exists() or idx.get(k) != sig[k]}
     print(f"cards: {len(want)} wanted, {len(todo)} to make")
     if not todo:
@@ -140,14 +171,14 @@ def main() -> int:
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=1)
-        for k, (title, topic, ph) in todo.items():
+        for k, (title, topic, ph, lang) in todo.items():
             try:
-                pg.set_content(photo_page(title, topic, ph) if ph else page(title, topic), wait_until="networkidle", timeout=30000)
+                pg.set_content(photo_page(title, topic, ph, lang) if ph else page(title, topic, lang), wait_until="networkidle", timeout=30000)
                 if ph and not pg.evaluate("(()=>{const i=document.querySelector('img.ph');return i.complete&&i.naturalWidth>0})()"):
-                    pg.set_content(page(title, topic), wait_until="networkidle")      # photo would not load: text card
+                    pg.set_content(page(title, topic, lang), wait_until="networkidle")      # photo would not load: text card
             except Exception as e:  # noqa: BLE001
                 print("card", k, e)
-                pg.set_content(page(title, topic), wait_until="networkidle")
+                pg.set_content(page(title, topic, lang), wait_until="networkidle")
             pg.evaluate("document.fonts.ready")
             pg.screenshot(path=str(OUT / f"{k}.jpg"), type="jpeg", quality=82)
         b.close()

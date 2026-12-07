@@ -161,3 +161,6 @@ When Mak gives a new rule, add it here (with the date) in the same session.
   no photo = text card. Tagline on cards: "ព័ត៌មានអំពីអាស៊ីអាគ្នេយ៍ តាមរយៈទស្សនៈវិស័យខ្មែរ" (Mak's words).
 - Readers' posts get their own card too: the writer's browser draws it when posting (photo / video frame / YouTube
   picture with the words over it, or words on the site colours); the editor's browser makes missing ones. Edited post = new card.
+- Share links follow the page language and the editor's hand edits (Mak, 7 Dec): copied on the Khmer site = Khmer card
+  and Khmer words; on the English site (?l=en) = English card (<id>.en.jpg) and words, and it opens the English site.
+  An edit or undo by the editor remakes the cards at once (the post server starts "Share cards").

@@ -9,6 +9,10 @@ on:
         description: "Make all cards again (true/false)"
         required: false
         default: "false"
+      auto:
+        description: "Started by the post server (editor edited a story)"
+        required: false
+        default: "false"
 
 permissions:
   contents: write

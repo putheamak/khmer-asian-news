@@ -404,6 +404,7 @@ async function storyCheck(req, env, story) {
       .bind(story, e ? "edited" : "ok", now()).run();
     return json({ ok: true });
   }
+  if (action === "revert" || action === "edit") await dispatch("cards.yml", env).catch(() => {});   // share cards follow the editor's words
   if (action === "revert") {                   // undo the editor's edit: the radar's own text shows again
     await db.batch([db.prepare("DELETE FROM story_edits WHERE story = ?").bind(story), db.prepare("DELETE FROM story_titles WHERE story = ?").bind(story),
       db.prepare("INSERT INTO story_flags (story, state, updated) VALUES (?, 'ok', ?) ON CONFLICT(story) DO UPDATE SET state = 'ok', updated = excluded.updated").bind(story, now())]);
@@ -845,29 +846,37 @@ async function cardURL(site, id) {
   return `${site}cards/${id}.jpg?v=${(h >>> 0).toString(36)}`;
 }
 
-async function shareInfo(req, env, id) {
+async function storyEdit(env, key) {             // the editor's hand-corrected headline/summary (⋯ → edit) wins
+  return env.DB.prepare(`SELECT s.text_km, s.text_en, t.title_km, t.title_en FROM story_flags f JOIN story_edits s ON s.story = f.story
+    LEFT JOIN story_titles t ON t.story = f.story WHERE f.story = ? AND f.state = 'edited'`).bind(key).first().catch(() => null);
+}
+
+async function shareInfo(req, env, id, en) {
   const site = env.SITE || SITE_DEFAULT;
-  const info = { title: "ខ្មែរ-អាស៊ី · Khmer-Asian News", desc: "ព័ត៌មានអាស៊ីអាគ្នេយ៍ ជាភាសាខ្មែរ — Southeast Asia news, Khmer first.",
-    image: (await cardURL(site, "site")) || site + "cards/site.jpg", site };
-  let mm;
+  const sfx = en ? ".en" : "";
+  const info = en
+    ? { title: "Khmer-Asian News", desc: "Southeast Asia news, Khmer first — what Cambodians are talking about, checked against many sources." }
+    : { title: "ខ្មែរ-អាស៊ី · Khmer-Asian News", desc: "ព័ត៌មានអាស៊ីអាគ្នេយ៍ ជាភាសាខ្មែរ — Southeast Asia news, Khmer first." };
+  info.image = (await cardURL(site, "site" + sfx)) || site + "cards/site.jpg";
+  info.site = site;
+  let mm, story = null, cardId = null;
   if ((mm = id.match(/^r([\w-]{4,40})$/))) {
     const radar = await siteJSON(site, "radar.json");
-    const s = radar && (radar.stories || []).find(x => x.key === mm[1] || (x.merged || []).includes(mm[1]));
-    if (s) {
-      const ed = await env.DB.prepare("SELECT title_km FROM story_titles WHERE story = ?").bind(s.key).first().catch(() => null);
-      info.title = clip((ed && ed.title_km) || s.title_km || s.title_en || s.title, 150);
-      info.desc = clip(s.brief_km || s.brief_en || "", 220);
-      info.id = "r" + s.key;
-      info.image = (await cardURL(site, "r" + s.key)) || info.image;
-    }
+    story = radar && (radar.stories || []).find(x => x.key === mm[1] || (x.merged || []).includes(mm[1]));
+    if (story) { cardId = "r" + story.key; info.id = cardId; }
   } else if (/^s?bsd-/.test(id)) {
-    id = id.replace(/^s/, "");
     const sport = await siteJSON(site, "sport.json");
-    const s = sport && (sport.stories || []).find(x => x.key === id);
-    if (s) {
-      info.title = clip(s.title_km || s.title_en, 150); info.desc = clip(s.brief_km || s.brief_en, 220);
-      info.image = (await cardURL(site, s.key)) || info.image;
-    }
+    story = sport && (sport.stories || []).find(x => x.key === id.replace(/^s/, ""));
+    if (story) cardId = story.key;
+  }
+  if (story) {
+    const e = (await storyEdit(env, story.key)) || {};
+    const km = { t: e.title_km || story.title_km, d: e.text_km || story.brief_km };
+    const ens = { t: e.title_en || story.title_en || story.title, d: e.text_en || story.brief_en };
+    const a = en ? ens : km, b = en ? km : ens;
+    info.title = clip(a.t || b.t, 150);
+    info.desc = clip(a.d || b.d || "", 220);
+    info.image = (await cardURL(site, cardId + sfx)) || (await cardURL(site, cardId)) || info.image;
   } else if ((mm = id.match(/^u(\d{1,12})$/))) {
     const row = await env.DB.prepare(`SELECT p.id, p.text, p.link, p.platform, u.name, (SELECT key FROM uploads WHERE post_id = p.id AND type = 'image' LIMIT 1) AS img,
       (SELECT v FROM post_cards WHERE post_id = p.id) AS card
@@ -891,16 +900,17 @@ async function sharePage(req, env, id) {
   id = String(id || "").slice(0, 60);
   const site = env.SITE || SITE_DEFAULT;
   const hash = id.startsWith("bsd-") ? "s" + id : id;               // Bang Sport Daily stories are "#sbsd-…" on the site
-  const target = site + (hash ? "#" + encodeURIComponent(hash).replace(/%2D/g, "-") : "");
+  const target = site + (new URL(req.url).searchParams.get("l") === "en" ? "?lang=en" : "") + (hash ? "#" + encodeURIComponent(hash).replace(/%2D/g, "-") : "");
   const ua = req.headers.get("User-Agent") || "";
   if (!BOT.test(ua)) return new Response(null, { status: 302, headers: { Location: target, "Cache-Control": "no-store" } });
-  const i = await shareInfo(req, env, id);
+  const en = new URL(req.url).searchParams.get("l") === "en";
+  const i = await shareInfo(req, env, id, en);
   const u0 = new URL(req.url), vq = u0.searchParams.get("v");
-  const self = u0.origin + "/s/" + encodeURIComponent(id) + (vq ? "?v=" + encodeURIComponent(vq.slice(0, 20)) : "");   // ?v= keeps a new card from Facebook's old copy
-  const page = `<!doctype html><html lang="km"><head><meta charset="utf-8"><title>${hx(i.title)}</title>
+  const self = u0.origin + "/s/" + encodeURIComponent(id) + "?" + (en ? "l=en&" : "") + (vq ? "v=" + encodeURIComponent(vq.slice(0, 20)) : "");   // ?v= keeps a new card from Facebook's old copy
+  const page = `<!doctype html><html lang="${en ? "en" : "km"}"><head><meta charset="utf-8"><title>${hx(i.title)}</title>
 <meta name="description" content="${hx(i.desc)}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="ខ្មែរ-អាស៊ី · Khmer-Asian News">
-<meta property="og:locale" content="km_KH"><meta property="og:url" content="${hx(self)}">
+<meta property="og:locale" content="${en ? "en_US" : "km_KH"}"><meta property="og:url" content="${hx(self)}">
 <meta property="og:title" content="${hx(i.title)}"><meta property="og:description" content="${hx(i.desc)}">
 <meta property="og:image" content="${hx(i.image)}">${i.image.includes("/cards/")||i.card?'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">':""}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${hx(i.title)}">

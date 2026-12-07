@@ -311,10 +311,13 @@ test("share links: preview cards for Facebook/Telegram, people go straight to th
   const page = await fb.text();
   assert.match(page, /<meta property="og:title" content="Phnom Penh night market opens on the riverside &lt;b&gt; — Mak"/);
   assert.match(page, /og:image" content="https:\/\/putheamak\.github\.io\/khmer-asian-news\/cards\/site\.jpg"/);
-  assert.match(page, new RegExp(`og:url" content="[^"]*/s/u${id}"`));
+  assert.match(page, new RegExp(`og:url" content="[^"]*/s/u${id}\\?`));
   const person = await fetch(`${BASE}/s/u${id}`, { headers: { "User-Agent": "Mozilla/5.0 (Linux; Android 14)" }, redirect: "manual" });
   assert.equal(person.status, 302);
   assert.equal(person.headers.get("location"), `https://putheamak.github.io/khmer-asian-news/#u${id}`);
+  const enp = await fetch(`${BASE}/s/u${id}?l=en`, { headers: { "User-Agent": "Mozilla/5.0" }, redirect: "manual" });
+  assert.equal(enp.headers.get("location"), `https://putheamak.github.io/khmer-asian-news/?lang=en#u${id}`);   // English link opens the English site
+  assert.match(await (await fetch(`${BASE}/s/x?l=en`, { headers: { "User-Agent": "facebookexternalhit/1.1" } })).text(), /og:locale" content="en_US"/);
   const bsd = await fetch(`${BASE}/s/bsd-20261206-crown-svay`, { headers: { "User-Agent": "Mozilla/5.0" }, redirect: "manual" });
   assert.equal(bsd.headers.get("location"), "https://putheamak.github.io/khmer-asian-news/#sbsd-20261206-crown-svay");
   const tg = await (await fetch(`${BASE}/s/nothing-here`, { headers: { "User-Agent": "TelegramBot (like TwitterBot)" } })).text();
