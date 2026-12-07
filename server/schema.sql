@@ -177,3 +177,10 @@ CREATE TABLE IF NOT EXISTS meta (
   k          TEXT PRIMARY KEY,
   v          TEXT NOT NULL
 );
+
+-- Share cards for readers' posts (7 Dec): a 1200×630 picture the writer's (or editor's) browser draws,
+-- stored in R2 at cards/p<id>.jpg, shown when the post's link is pasted on Facebook, Telegram…
+CREATE TABLE IF NOT EXISTS post_cards (
+  post_id    INTEGER PRIMARY KEY,
+  v          INTEGER NOT NULL            -- time made; also the ?v= that makes Facebook fetch a new card
+);

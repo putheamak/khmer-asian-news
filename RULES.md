@@ -159,3 +159,5 @@ When Mak gives a new rule, add it here (with the date) in the same session.
 - Cards are typography only (no photos of others, no AI images). The radar makes them each run; "Share cards" workflow by hand.
 - Card looks (Mak, 7 Dec): story with a photo = photo card (photo full size, headline over it, photo credit on the card);
   no photo = text card. Tagline on cards: "ព័ត៌មានអំពីអាស៊ីអាគ្នេយ៍ តាមរយៈទស្សនៈវិស័យខ្មែរ" (Mak's words).
+- Readers' posts get their own card too: the writer's browser draws it when posting (photo / video frame / YouTube
+  picture with the words over it, or words on the site colours); the editor's browser makes missing ones. Edited post = new card.

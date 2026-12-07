@@ -81,12 +81,14 @@ const fail = (message, status = 400) => Object.assign(new Error(message), { stat
 const now = () => Math.floor(Date.now() / 1000);
 
 async function route(req, env) {
+  let mm0;
   const url = new URL(req.url);
   const p = url.pathname.replace(/\/+$/, "");
   const m = req.method;
   if (m === "GET" && p === "/api/health") return json({ ok: true, media: !!env.MEDIA });
   if ((m === "GET" || m === "HEAD") && p.startsWith("/m/")) return serveMedia(req, env, p.slice(3));
   if ((m === "GET" || m === "HEAD") && p.startsWith("/s/")) return sharePage(req, env, decodeURIComponent(p.slice(3)));
+  if ((m === "GET" || m === "HEAD") && (mm0 = p.match(/^\/c\/(\d{1,12})\.jpg$/))) return serveCard(req, env, +mm0[1]);
   if (m === "POST" && p === "/api/auth/telegram") return signInTelegram(req, env);
   if (m === "POST" && p === "/api/auth/sms") throw fail("SMS sign-in is not available yet; please sign in with Telegram", 501);
   if (m === "GET" && p === "/api/feed") return feed(url, env);
@@ -120,6 +122,7 @@ async function route(req, env) {
   if (me.banned) throw fail("this account cannot post", 403);
   if (m === "POST" && p === "/api/posts") return createPost(req, env, me);
   if (m === "POST" && p === "/api/upload") return upload(req, env, me);
+  if (m === "POST" && (mm = p.match(/^\/api\/posts\/(\d+)\/card$/))) return saveCard(req, env, me, +mm[1]);
   if (m === "POST" && p === "/api/comments") return createComment(req, env, me);
   if (m === "POST" && (mm = p.match(/^\/api\/reposts\/([\w-]{1,48})$/))) return repost(req, env, me, mm[1]);
   if (m === "DELETE" && (mm = p.match(/^\/api\/comments\/(\d+)$/))) return deleteComment(env, me, +mm[1]);
@@ -278,12 +281,13 @@ async function createPost(req, env, me) {
 }
 
 const POST_SQL = `SELECT p.id, p.kind, p.text, p.link, p.platform, p.topic, p.status, p.held_why, p.created, e.edited,
-  u.id AS uid, u.name, u.username, u.photo, u.trusted, u.tg_id, up.key AS media_key, up.type AS media_type, bd.kind AS badge
+  u.id AS uid, u.name, u.username, u.photo, u.trusted, u.tg_id, up.key AS media_key, up.type AS media_type, bd.kind AS badge, pc.v AS card
   FROM posts p JOIN users u ON u.id = p.user_id
-  LEFT JOIN post_edits e ON e.post_id = p.id LEFT JOIN uploads up ON up.post_id = p.id LEFT JOIN badges bd ON bd.user_id = u.id`;
+  LEFT JOIN post_edits e ON e.post_id = p.id LEFT JOIN uploads up ON up.post_id = p.id LEFT JOIN badges bd ON bd.user_id = u.id
+  LEFT JOIN post_cards pc ON pc.post_id = p.id`;
 function shape(r, env) {
   return { id: r.id, kind: r.kind, text: r.text, link: r.link, platform: r.platform, topic: r.topic, status: r.status,
-    held_why: r.held_why, created: r.created, edited: r.edited || null,
+    held_why: r.held_why, created: r.created, edited: r.edited || null, card: r.card || null,
     media: r.media_key ? { url: `/m/${r.media_key}`, type: r.media_type } : null,
     user: { id: r.uid, name: r.name, username: r.username, photo: r.photo, trusted: !!r.trusted || isEditor(r, env), badge: r.badge || null } };
 }
@@ -339,6 +343,7 @@ async function editPost(req, env, me, id) {
   await env.DB.prepare("UPDATE posts SET text = ?, link = ?, platform = ?, topic = ?, status = ?, held_why = ? WHERE id = ?")
     .bind(text, link, platform, topic, status, why || (status === "pending" ? "edited, waits for review" : null), id).run();
   await env.DB.prepare("INSERT INTO post_edits (post_id, edited) VALUES (?, ?) ON CONFLICT(post_id) DO UPDATE SET edited = excluded.edited").bind(id, now()).run();
+  await env.DB.prepare("DELETE FROM post_cards WHERE post_id = ?").bind(id).run();      // text changed: the card is made again
   return json({ post: await getPost(env, id) });
 }
 
@@ -864,15 +869,18 @@ async function shareInfo(req, env, id) {
       info.image = (await cardURL(site, s.key)) || info.image;
     }
   } else if ((mm = id.match(/^u(\d{1,12})$/))) {
-    const row = await env.DB.prepare(`SELECT p.id, p.text, p.link, p.platform, u.name, (SELECT key FROM uploads WHERE post_id = p.id AND type = 'image' LIMIT 1) AS img
+    const row = await env.DB.prepare(`SELECT p.id, p.text, p.link, p.platform, u.name, (SELECT key FROM uploads WHERE post_id = p.id AND type = 'image' LIMIT 1) AS img,
+      (SELECT v FROM post_cards WHERE post_id = p.id) AS card
       FROM posts p JOIN users u ON u.id = p.user_id WHERE p.id = ? AND p.status = 'public' AND u.banned = 0`).bind(+mm[1]).first();
     if (row) {
       const text = clip(row.text, 300);
       info.title = clip(`${row.name} · ខ្មែរ-អាស៊ី`, 120);
       info.desc = text || (row.link ? clip(row.link, 200) : info.desc);
       if (text) info.title = clip(text, 110) + ` — ${row.name}`;
+      if (row.card) { info.image = new URL(req.url).origin + `/c/${row.id}.jpg?v=${row.card}`; info.card = true; }
       const yt = String(row.link || "").match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
-      if (row.img) info.image = new URL(req.url).origin + "/m/" + row.img;
+      if (row.card) { /* the post's own card */ }
+      else if (row.img) info.image = new URL(req.url).origin + "/m/" + row.img;
       else if (yt) info.image = `https://i.ytimg.com/vi/${yt[1]}/hqdefault.jpg`;
     }
   }
@@ -893,9 +901,32 @@ async function sharePage(req, env, id) {
 <meta property="og:type" content="article"><meta property="og:site_name" content="ខ្មែរ-អាស៊ី · Khmer-Asian News">
 <meta property="og:locale" content="km_KH"><meta property="og:url" content="${hx(self)}">
 <meta property="og:title" content="${hx(i.title)}"><meta property="og:description" content="${hx(i.desc)}">
-<meta property="og:image" content="${hx(i.image)}">${i.image.includes("/cards/")?'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">':""}
+<meta property="og:image" content="${hx(i.image)}">${i.image.includes("/cards/")||i.card?'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">':""}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${hx(i.title)}">
 <meta name="twitter:description" content="${hx(i.desc)}"><meta name="twitter:image" content="${hx(i.image)}">
 <link rel="canonical" href="${hx(self)}"></head><body><h1>${hx(i.title)}</h1><p>${hx(i.desc)}</p><p><a href="${hx(target)}">${hx(target)}</a></p></body></html>`;
   return new Response(req.method === "HEAD" ? null : page, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" } });
+}
+
+// Card picture for a reader's post: drawn by the writer's or the editor's browser (it has the Khmer fonts), JPEG only.
+async function saveCard(req, env, me, id) {
+  if (!env.MEDIA) throw fail("storage is not ready", 503);
+  const p = await env.DB.prepare("SELECT user_id, status FROM posts WHERE id = ?").bind(id).first();
+  if (!p || p.status === "removed") throw fail("not found", 404);
+  if (p.user_id !== me.id && !isEditor(me, env)) throw fail("not your post", 403);
+  const buf = new Uint8Array(await req.arrayBuffer());
+  if (buf.length < 2000 || buf.length > 700000) throw fail("card picture must be 2–700 kB");
+  if (buf[0] !== 0xff || buf[1] !== 0xd8 || buf[2] !== 0xff) throw fail("card picture must be a JPEG");
+  await env.MEDIA.put(`cards/p${id}.jpg`, buf, { httpMetadata: { contentType: "image/jpeg" } });
+  const v = now();
+  await env.DB.prepare("INSERT INTO post_cards (post_id, v) VALUES (?, ?) ON CONFLICT(post_id) DO UPDATE SET v = excluded.v").bind(id, v).run();
+  return json({ ok: true, card: v });
+}
+async function serveCard(req, env, id) {
+  const row = await env.DB.prepare(`SELECT p.status FROM posts p JOIN users u ON u.id = p.user_id JOIN post_cards c ON c.post_id = p.id
+    WHERE p.id = ? AND p.status = 'public' AND u.banned = 0`).bind(id).first();
+  const obj = row && env.MEDIA ? await env.MEDIA.get(`cards/p${id}.jpg`) : null;
+  if (!obj) return new Response("not found", { status: 404 });
+  return new Response(req.method === "HEAD" ? null : obj.body, { headers: { "Content-Type": "image/jpeg", "Content-Length": String(obj.size),
+    "Cache-Control": "public, max-age=86400", "Access-Control-Allow-Origin": "*", "X-Content-Type-Options": "nosniff" } });
 }

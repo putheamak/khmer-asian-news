@@ -320,3 +320,21 @@ test("share links: preview cards for Facebook/Telegram, people go straight to th
   const tg = await (await fetch(`${BASE}/s/nothing-here`, { headers: { "User-Agent": "TelegramBot (like TwitterBot)" } })).text();
   assert.match(tg, /og:title" content="ខ្មែរ-អាស៊ី · Khmer-Asian News"/);   // unknown id: the site's own card
 });
+
+test("reader post share card: the writer uploads it, Facebook gets it, others cannot replace it", async () => {
+  const editor = await signIn(1001, "Mak");
+  const other = await signIn(700000 + run, "Sok");
+  const r = await api("/api/posts", { method: "POST", token: editor, body: { text: "Card test", topic: "sport" } });
+  const id = r.data.post.id;
+  const jpeg = new Uint8Array(5000); jpeg.set([0xff, 0xd8, 0xff, 0xe0]);
+  const up = (tok) => fetch(`${BASE}/api/posts/${id}/card`, { method: "POST", headers: { "Content-Type": "image/jpeg", Authorization: "Bearer " + tok }, body: jpeg });
+  assert.equal((await up(other)).status, 403);
+  const ok = await up(editor); assert.equal(ok.status, 200);
+  const v = (await ok.json()).card;
+  assert.equal((await api("/api/feed")).data.posts.find((p) => p.id === id).card, v);
+  const img = await fetch(`${BASE}/c/${id}.jpg`); assert.equal(img.status, 200); assert.equal(img.headers.get("content-type"), "image/jpeg");
+  const page = await (await fetch(`${BASE}/s/u${id}`, { headers: { "User-Agent": "facebookexternalhit/1.1" } })).text();
+  assert.match(page, new RegExp(`og:image" content="[^"]*/c/${id}\\.jpg\\?v=${v}"`));
+  await api(`/api/posts/${id}`, { method: "PATCH", token: editor, body: { text: "Card test, edited", topic: "sport" } });
+  assert.equal((await api("/api/feed")).data.posts.find((p) => p.id === id).card, null);   // edited: card made again
+});
