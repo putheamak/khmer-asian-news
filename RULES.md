@@ -57,6 +57,9 @@ When Mak gives a new rule, add it here (with the date) in the same session.
 ## Watch tonight
 - From 19:00. Series only if episodes play in order from Episode 1; otherwise not shown (3 Dec).
 - Videos that cannot play here (age-restricted, embedding off, blocked) are skipped.
+- Looks like YouTube (7 Dec): each video shows its YouTube thumbnail (loaded from YouTube, never re-hosted); on a
+  computer, resting the mouse on it plays a silent moving preview. Phones get no auto preview (saves readers' data).
+- Channels Mak adds by link are added as he asks (7 Dec: KOOL ដ្រាម៉ា Khmer Dub, KUKAN Drama Channel).
 
 ## Working with Mak
 - Explain honestly, in plain words; show proof (numbers, logs) when asked about cost or results.

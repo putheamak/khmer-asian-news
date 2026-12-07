@@ -182,6 +182,12 @@ html,body{overscroll-behavior-y:contain}
 .wcard{padding:10px 16px 16px;border-bottom:1px solid var(--line)}
 .wplay{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#1b1f3b,#0a2f9e 60%,#d81e3c);display:grid;place-items:center}
 .wplay iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.wthumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.wplay:not(.on)::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.7));pointer-events:none}
+.wplay .wt,.wplay .wbtn{z-index:2}
+.wprev{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;z-index:1}
+.wprev.go{opacity:1}.wprev iframe{transform:scale(1.02)}
+@media(hover:hover) and (pointer:fine){.wplay:not(.on):hover .wthumb{transform:scale(1.04)}.wplay:not(.on):hover .wbtn{transform:scale(1.08)}.wbtn{transition:transform .2s}}
 .wbtn{width:72px;height:72px;border-radius:50%;border:0;background:rgba(255,255,255,.95);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.35)}
 .wbtn svg{width:30px;height:30px;fill:#d81e3c;margin-left:4px}
 .wplay .wt{position:absolute;left:14px;right:14px;bottom:12px;color:#fff;font-size:15px;line-height:1.35;text-shadow:0 1px 3px rgba(0,0,0,.6);pointer-events:none}
@@ -562,6 +568,16 @@ function badgesHTML(){if(!MBADGES)return `<p class="empty">…</p>`;if(!MBADGES.
 function modHTML(){return MODC.length?`<div class="wsec">${esc(t("cModH"))} (${MODC.length})</div>`+MODC.map(c=>{const p=POSTS.find(x=>x.id===c.story);
  return `<div class="modi"><div class="on">${esc(t("modOn"))}: ${esc(p?(p[lang].h||p[lang].s):c.story)} · ${esc(c.held_why||"")}</div>${cmHTML(c,false,true)}</div>`}).join(""):""}
 let W=null;const playing=new Set();
+/* Watch: YouTube-style moving preview on mouse hover (computers only; phones never load it, to save data) */
+(function(){if(!matchMedia("(hover:hover) and (pointer:fine)").matches)return;let tm=null,cur=null;
+ function stop(){clearTimeout(tm);tm=null;if(cur){cur.classList.remove("go");const c=cur;setTimeout(()=>{if(!c.classList.contains("go"))c.innerHTML=""},400);cur=null}}
+ document.addEventListener("mouseover",e=>{const w=e.target.closest&&e.target.closest(".wplay:not(.on)");const pv=w&&w.querySelector(".wprev");
+  if(pv===cur)return;stop();if(!pv)return;cur=pv;
+  tm=setTimeout(()=>{if(cur!==pv)return;pv.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${pv.dataset.v}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3&start=30" title="" tabindex="-1" allow="autoplay; encrypted-media"></iframe>`;
+   pv.querySelector("iframe").addEventListener("load",()=>setTimeout(()=>{if(cur===pv)pv.classList.add("go")},700))},600)});
+ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(".wplay"))stop()},true);
+})();
+
 function khNow(){const d=new Date(Date.now()+7*36e5);return {day:d.toISOString().slice(0,10),min:d.getUTCHours()*60+d.getUTCMinutes()}}
 function opensMin(){const o=String((W&&W.opens)||"19:00").split(":");return (+o[0])*60+(+o[1]||0)}
 function wState(){if(!W)return "none";const k=khNow();if(W.date===k.day&&k.min>=opensMin())return "open";if(k.min>=opensMin())return "soon";return "wait"}
@@ -575,7 +591,7 @@ function wCard(p){const id=esc(p.id);const when=p.published?ago(Date.parse(p.pub
  const ser=Array.isArray(p.episodes)&&p.episodes.length;const cur=ser?prog(p):0;const ep=ser?p.episodes[cur-1]:null;const vid=esc(ser?ep.id:p.id);
  const label=ser?`${esc(t("wEp"))} ${cur}${p.total?` ${esc(t("wOf"))} ${p.total}`:""} · `:"";
  const inner=playing.has(p.id)?`<iframe src="https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&rel=0&playsinline=1&fs=1" title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen playsinline></iframe>`
-  :`<button class="wbtn" data-a="play" data-id="${id}" aria-label="${esc(t("wPlay"))}: ${esc(p.title)}"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button><div class="wt">${label}${esc(p.title)}</div>`;
+  :`<img class="wthumb" src="https://i.ytimg.com/vi/${vid}/hqdefault.jpg" alt="" loading="lazy" decoding="async"><div class="wprev" data-v="${vid}" aria-hidden="true"></div><button class="wbtn" data-a="play" data-id="${id}" aria-label="${esc(t("wPlay"))}: ${esc(p.title)}"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button><div class="wt">${label}${esc(p.title)}</div>`;
  const eps=ser?`<div class="eps" role="group" aria-label="${esc(t("wAvail").replace("{n}",p.episodes.length))}">${p.episodes.map(e=>`<button data-a="ep" data-s="${id}" data-n="${e.n}" aria-current="${e.n===cur}">${e.n}</button>`).join("")}${cur<p.episodes.length?`<button class="nx" data-a="ep" data-s="${id}" data-n="${cur+1}">${esc(t("wNext"))}</button>`:""}</div><div class="wmeta"><span>${esc(t("wAvail").replace("{n}",p.episodes.length))}</span>${p.complete?`<span class="kbadge" style="background:#0a2f9e">${esc(t("wDone"))}</span>`:""}</div>`:"";
  return `<article class="wcard" id="wc-${id}"><div class="wplay${playing.has(p.id)?" on":""}" id="wp-${id}">${inner}</div>${eps}<div class="wmeta"><b>${esc(p.title)}</b><span>${FLAG[p.country]||""} ${esc(p.channel)}</span>${p.kind==="trailer"?`<span>· ${esc(t("wCinema"))}</span>`:""}${p.khmer_made?`<span class="kbadge">${esc(t("wKhmer"))}</span>`:""}${when?`<span>· ${esc(when)}</span>`:""}<a href="${ser?"https://www.youtube.com/watch?v="+vid:esc(p.link)}" rel="noopener" target="_blank">${esc(t("wOnYT"))} ↗</a></div></article>`}
 function watchHTML(){const st=wState();let h="";
