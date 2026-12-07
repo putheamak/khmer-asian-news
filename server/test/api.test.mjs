@@ -330,7 +330,7 @@ test("reader post share card: the writer uploads it, Facebook gets it, others ca
   const r = await api("/api/posts", { method: "POST", token: editor, body: { text: "Card test", topic: "sport" } });
   const id = r.data.post.id;
   const jpeg = new Uint8Array(5000); jpeg.set([0xff, 0xd8, 0xff, 0xe0]);
-  const up = (tok) => fetch(`${BASE}/api/posts/${id}/card`, { method: "POST", headers: { "Content-Type": "image/jpeg", Authorization: "Bearer " + tok }, body: jpeg });
+  const up = (tok) => fetch(`${BASE}/api/posts/${id}/card?d=2`, { method: "POST", headers: { "Content-Type": "image/jpeg", Authorization: "Bearer " + tok }, body: jpeg });
   assert.equal((await up(other)).status, 403);
   const ok = await up(editor); assert.equal(ok.status, 200);
   const v = (await ok.json()).card;

@@ -281,7 +281,8 @@ async function createPost(req, env, me) {
 }
 
 // Readers' post cards made before this time had words over the picture; Mak (7 Dec 19:11): picture only -> made again
-const CARD_SINCE = 1796645500;
+const CARD_SINCE = 1796648100;   // 7 Dec 19:56: cards drawn by pages still open with the old code are not used
+const CARD_DESIGN = "2";         // the page sends ?d=2; older open pages (words over the picture) are refused
 const POST_SQL = `SELECT p.id, p.kind, p.text, p.link, p.platform, p.topic, p.status, p.held_why, p.created, e.edited,
   u.id AS uid, u.name, u.username, u.photo, u.trusted, u.tg_id, up.key AS media_key, up.type AS media_type, bd.kind AS badge, CASE WHEN pc.v >= ${CARD_SINCE} THEN pc.v END AS card
   FROM posts p JOIN users u ON u.id = p.user_id
@@ -891,9 +892,9 @@ async function shareInfo(req, env, id, en) {
       // Mak (7 Dec): the preview is the post's own photo or video, with no words over it.
       const yt = String(row.link || "").match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
       if (row.img) info.image = new URL(req.url).origin + "/m/" + row.img;                       // uploaded photo as it is
-      else if (row.card) { info.image = new URL(req.url).origin + `/c/${row.id}.jpg?v=${row.card}`; info.card = true; }   // video frame (or words-only post)
-      else if (yt) info.image = `https://i.ytimg.com/vi/${yt[1]}/hqdefault.jpg`;                  // YouTube's own picture
       else if (row.link && /^(facebook|tiktok|instagram|telegram)$/.test(row.platform || "")) info.redirect = row.link;   // the original's own preview
+      else if (yt) info.image = `https://i.ytimg.com/vi/${yt[1]}/hqdefault.jpg`;                  // YouTube's own picture
+      else if (row.card) { info.image = new URL(req.url).origin + `/c/${row.id}.jpg?v=${row.card}`; info.card = true; }   // video frame (or words-only post)
     }
   }
   return info;
@@ -930,6 +931,7 @@ async function saveCard(req, env, me, id) {
   const p = await env.DB.prepare("SELECT user_id, status FROM posts WHERE id = ?").bind(id).first();
   if (!p || p.status === "removed") throw fail("not found", 404);
   if (p.user_id !== me.id && !isEditor(me, env)) throw fail("not your post", 403);
+  if (new URL(req.url).searchParams.get("d") !== CARD_DESIGN) throw fail("please reload the page", 409);
   const buf = new Uint8Array(await req.arrayBuffer());
   if (buf.length < 2000 || buf.length > 700000) throw fail("card picture must be 2–700 kB");
   if (buf[0] !== 0xff || buf[1] !== 0xd8 || buf[2] !== 0xff) throw fail("card picture must be a JPEG");

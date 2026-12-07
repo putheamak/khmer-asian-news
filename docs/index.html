@@ -713,7 +713,7 @@ async function drawCard(p,useBg=true){const W=1200,H=630,c=document.createElemen
  return new Promise(res=>{try{c.toBlob(b=>res(b),"image/jpeg",.85)}catch(e){res(null)}})}   // picture from a site that forbids reuse: no blob, words-only card instead
 async function makeCard(p){if(!API||TEST||!SESSION||!p||CARDQ.has(p.id))return;CARDQ.add(p.id);
  try{let b=await drawCard(p);if(!b)b=await drawCard(p,false);if(!b)return;
-  const r=await fetch(API+"/api/posts/"+p.id+"/card",{method:"POST",headers:{"Content-Type":"image/jpeg",Authorization:"Bearer "+SESSION},body:b});
+  const r=await fetch(API+"/api/posts/"+p.id+"/card?d=2",{method:"POST",headers:{"Content-Type":"image/jpeg",Authorization:"Bearer "+SESSION},body:b});
   if(r.ok){const d=await r.json();p.card=d.card}}catch(e){}}
 // which posts need a drawn card: a video (its frame) or a words-only post. Photos, YouTube and shared Facebook/Telegram…
 // posts use their own picture directly (see /s/ on the post server).
