@@ -15,6 +15,7 @@ jobs:
     steps:
       - run: |
           U="https://khmerasian-api.putheamak.workers.dev/s/${{ inputs.id }}"
+          echo "== Facebook gets:"; curl -sI -A "facebookexternalhit/1.1" "$U" | grep -i "^HTTP\|^location"
           echo "== Facebook sees:"; curl -s -A "facebookexternalhit/1.1" "$U" | grep -o '<meta property="og:[^>]*>'
           echo "== card picture:"; IMG=$(curl -s -A "facebookexternalhit/1.1" "$U" | grep -o 'og:image" content="[^"]*' | cut -d'"' -f3); curl -sI "$IMG" | head -3
           echo "== a person is sent to:"; curl -sI -A "Mozilla/5.0" "$U" | grep -i '^location\|^HTTP'
