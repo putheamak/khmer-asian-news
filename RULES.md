@@ -159,8 +159,14 @@ When Mak gives a new rule, add it here (with the date) in the same session.
 - Cards are typography only (no photos of others, no AI images). The radar makes them each run; "Share cards" workflow by hand.
 - Card looks (Mak, 7 Dec): story with a photo = photo card (photo full size, headline over it, photo credit on the card);
   no photo = text card. Tagline on cards: "ព័ត៌មានអំពីអាស៊ីអាគ្នេយ៍ តាមរយៈទស្សនៈវិស័យខ្មែរ" (Mak's words).
-- Readers' posts get their own card too: the writer's browser draws it when posting (photo / video frame / YouTube
-  picture with the words over it, or words on the site colours); the editor's browser makes missing ones. Edited post = new card.
+- PREVIEW RULES FOR READERS' POSTS (Mak, 7 Dec 19:11) — what Facebook/Telegram show when a post's link is pasted:
+  1. Uploaded photo -> the photo itself, no words over it.
+  2. Uploaded video -> a frame of the video with a ▶ (portrait video: blurred sides like Facebook), no words over it.
+  3. Shared YouTube link -> YouTube's own picture of the video.
+  4. Shared Facebook / Telegram / TikTok / Instagram post -> the original's own preview (preview apps are sent to the
+     original link); people who tap our link still come to our site.
+  5. Words-only post (no photo, video or social link) -> the only case with a words card on the site colours.
+  Headline-over-photo cards are for the site's own stories (radar, Bang Sport Daily) only.
 - Share links follow the page language and the editor's hand edits (Mak, 7 Dec): copied on the Khmer site = Khmer card
   and Khmer words; on the English site (?l=en) = English card (<id>.en.jpg) and words, and it opens the English site.
   An edit or undo by the editor remakes the cards at once (the post server starts "Share cards").

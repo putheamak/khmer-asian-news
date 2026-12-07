@@ -280,8 +280,10 @@ async function createPost(req, env, me) {
   return json({ post }, 201);
 }
 
+// Readers' post cards made before this time had words over the picture; Mak (7 Dec 19:11): picture only -> made again
+const CARD_SINCE = 1796645500;
 const POST_SQL = `SELECT p.id, p.kind, p.text, p.link, p.platform, p.topic, p.status, p.held_why, p.created, e.edited,
-  u.id AS uid, u.name, u.username, u.photo, u.trusted, u.tg_id, up.key AS media_key, up.type AS media_type, bd.kind AS badge, pc.v AS card
+  u.id AS uid, u.name, u.username, u.photo, u.trusted, u.tg_id, up.key AS media_key, up.type AS media_type, bd.kind AS badge, CASE WHEN pc.v >= ${CARD_SINCE} THEN pc.v END AS card
   FROM posts p JOIN users u ON u.id = p.user_id
   LEFT JOIN post_edits e ON e.post_id = p.id LEFT JOIN uploads up ON up.post_id = p.id LEFT JOIN badges bd ON bd.user_id = u.id
   LEFT JOIN post_cards pc ON pc.post_id = p.id`;
@@ -879,18 +881,19 @@ async function shareInfo(req, env, id, en) {
     info.image = (await cardURL(site, cardId + sfx)) || (await cardURL(site, cardId)) || info.image;
   } else if ((mm = id.match(/^u(\d{1,12})$/))) {
     const row = await env.DB.prepare(`SELECT p.id, p.text, p.link, p.platform, u.name, (SELECT key FROM uploads WHERE post_id = p.id AND type = 'image' LIMIT 1) AS img,
-      (SELECT v FROM post_cards WHERE post_id = p.id) AS card
+      (SELECT v FROM post_cards WHERE post_id = p.id AND v >= ${CARD_SINCE}) AS card
       FROM posts p JOIN users u ON u.id = p.user_id WHERE p.id = ? AND p.status = 'public' AND u.banned = 0`).bind(+mm[1]).first();
     if (row) {
       const text = clip(row.text, 300);
       info.title = clip(`${row.name} · ខ្មែរ-អាស៊ី`, 120);
       info.desc = text || (row.link ? clip(row.link, 200) : info.desc);
       if (text) info.title = clip(text, 110) + ` — ${row.name}`;
-      if (row.card) { info.image = new URL(req.url).origin + `/c/${row.id}.jpg?v=${row.card}`; info.card = true; }
+      // Mak (7 Dec): the preview is the post's own photo or video, with no words over it.
       const yt = String(row.link || "").match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
-      if (row.card) { /* the post's own card */ }
-      else if (row.img) info.image = new URL(req.url).origin + "/m/" + row.img;
-      else if (yt) info.image = `https://i.ytimg.com/vi/${yt[1]}/hqdefault.jpg`;
+      if (row.img) info.image = new URL(req.url).origin + "/m/" + row.img;                       // uploaded photo as it is
+      else if (row.card) { info.image = new URL(req.url).origin + `/c/${row.id}.jpg?v=${row.card}`; info.card = true; }   // video frame (or words-only post)
+      else if (yt) info.image = `https://i.ytimg.com/vi/${yt[1]}/hqdefault.jpg`;                  // YouTube's own picture
+      else if (row.link && /^(facebook|tiktok|instagram|telegram)$/.test(row.platform || "")) info.redirect = row.link;   // the original's own preview
     }
   }
   return info;
@@ -905,6 +908,8 @@ async function sharePage(req, env, id) {
   if (!BOT.test(ua)) return new Response(null, { status: 302, headers: { Location: target, "Cache-Control": "no-store" } });
   const en = new URL(req.url).searchParams.get("l") === "en";
   const i = await shareInfo(req, env, id, en);
+  // a shared Facebook/Telegram/TikTok/Instagram post: preview apps are sent to the original, so they show its own photo/video
+  if (i.redirect && /^https:\/\//.test(i.redirect)) return new Response(null, { status: 301, headers: { Location: i.redirect, "Cache-Control": "public, max-age=300" } });
   const u0 = new URL(req.url), vq = u0.searchParams.get("v");
   const self = u0.origin + "/s/" + encodeURIComponent(id) + "?" + (en ? "l=en&" : "") + (vq ? "v=" + encodeURIComponent(vq.slice(0, 20)) : "");   // ?v= keeps a new card from Facebook's old copy
   const page = `<!doctype html><html lang="${en ? "en" : "km"}"><head><meta charset="utf-8"><title>${hx(i.title)}</title>

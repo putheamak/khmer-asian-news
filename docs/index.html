@@ -674,7 +674,7 @@ async function api(path,o={}){if(TEST)return testApi(path,o);
    so a pasted link shows a big card on Facebook, Telegram… */
 const CARDQ=new Set();
 function cardLoad(src,video){return new Promise(res=>{const el=video?document.createElement("video"):new Image();el.crossOrigin="anonymous";
- const done=v=>{clearTimeout(tm);res(v)};const tm=setTimeout(()=>done(null),12000);
+ const done=v=>{clearTimeout(tm);res(v)};const tm=setTimeout(()=>done(null),25000);
  if(video){el.muted=true;el.preload="auto";el.playsInline=true;el.onloadeddata=()=>{try{el.currentTime=Math.min(1,(el.duration||2)/3)}catch(e){done(null)}};el.onseeked=()=>done(el);el.onerror=()=>done(null)}
  else{el.onload=()=>done(el.naturalWidth>200?el:null);el.onerror=()=>done(null)}el.src=src})}
 function cardLines(ctx,text,maxW,maxL){const seg=window.Intl&&Intl.Segmenter?[...new Intl.Segmenter("km",{granularity:"word"}).segment(text)].map(x=>x.segment):text.split(/(\s+)/);
@@ -686,7 +686,14 @@ function rrect(ctx,x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y
 async function drawCard(p,useBg=true){const W=1200,H=630,c=document.createElement("canvas");c.width=W;c.height=H;const ctx=c.getContext("2d");
  try{await Promise.all([document.fonts.load("700 48px 'Kantumruy Pro'"),document.fonts.load("24px Moul")])}catch(e){}
  const m=p.media,yt=ytId(p.link||"");let bg=null;
- if(useBg){if(m&&m.type==="image")bg=await cardLoad(mediaURL(m.url));else if(m&&m.type==="video")bg=await cardLoad(mediaURL(m.url),true);else if(yt)bg=await cardLoad(`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`)}
+ if(useBg){if(m&&m.type==="image")bg=await cardLoad(mediaURL(m.url)+"?card=1");else if(m&&m.type==="video")bg=await cardLoad(mediaURL(m.url)+"?card=1",true)}
+ if(bg){   // Mak (7 Dec): photo or video only, no words over it; a video gets a ▶ like Facebook's
+  const bw=bg.videoWidth||bg.naturalWidth,bh=bg.videoHeight||bg.naturalHeight;ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
+  const fit=Math.min(W/bw,H/bh),cov=Math.max(W/bw,H/bh);
+  if(bh>bw){ctx.save();ctx.filter="blur(28px) brightness(.55)";ctx.drawImage(bg,(W-bw*cov)/2,(H-bh*cov)/2,bw*cov,bh*cov);ctx.restore();ctx.drawImage(bg,(W-bw*fit)/2,(H-bh*fit)/2,bw*fit,bh*fit)}
+  else ctx.drawImage(bg,(W-bw*cov)/2,(H-bh*cov)/2,bw*cov,bh*cov);
+  if(m&&m.type==="video"){ctx.fillStyle="rgba(0,0,0,.45)";ctx.beginPath();ctx.arc(W/2,H/2,62,0,7);ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=6;ctx.stroke();ctx.fillStyle="#fff";ctx.beginPath();ctx.moveTo(W/2-20,H/2-32);ctx.lineTo(W/2+34,H/2);ctx.lineTo(W/2-20,H/2+32);ctx.closePath();ctx.fill()}
+  return new Promise(res=>{try{c.toBlob(b=>res(b),"image/jpeg",.86)}catch(e){res(null)}})}
  const sport=p.topic==="sport";
  if(bg){const bw=bg.videoWidth||bg.naturalWidth,bh=bg.videoHeight||bg.naturalHeight,sc=Math.max(W/bw,H/bh);ctx.fillStyle="#111";ctx.fillRect(0,0,W,H);ctx.drawImage(bg,(W-bw*sc)/2,(H-bh*sc)/2,bw*sc,bh*sc);
   const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,"rgba(0,0,0,.35)");g.addColorStop(.22,"rgba(0,0,0,0)");g.addColorStop(.4,"rgba(0,0,0,0)");g.addColorStop(.72,"rgba(0,0,0,.78)");g.addColorStop(1,"rgba(0,0,0,.9)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
@@ -708,7 +715,10 @@ async function makeCard(p){if(!API||TEST||!SESSION||!p||CARDQ.has(p.id))return;C
  try{let b=await drawCard(p);if(!b)b=await drawCard(p,false);if(!b)return;
   const r=await fetch(API+"/api/posts/"+p.id+"/card",{method:"POST",headers:{"Content-Type":"image/jpeg",Authorization:"Bearer "+SESSION},body:b});
   if(r.ok){const d=await r.json();p.card=d.card}}catch(e){}}
-async function ensureCards(list){if(!ME||!API||TEST)return;const todo=(list||[]).filter(p=>p&&!p.card&&p.status!=="removed"&&(ME.editor||(p.user&&p.user.id===ME.id))).slice(0,6);
+// which posts need a drawn card: a video (its frame) or a words-only post. Photos, YouTube and shared Facebook/Telegram…
+// posts use their own picture directly (see /s/ on the post server).
+const needCard=p=>p.media?p.media.type==="video":!(p.link&&/^(facebook|tiktok|instagram|telegram|youtube)$/.test(p.platform||""));
+async function ensureCards(list){if(!ME||!API||TEST)return;const todo=(list||[]).filter(p=>p&&!p.card&&p.status!=="removed"&&needCard(p)&&(ME.editor||(p.user&&p.user.id===ME.id))).slice(0,6);
  for(const p of todo)await makeCard(p)}
 async function loadMe(){try{ME=(await api("/api/me")).user}catch(e){ME=null}if(!ME&&!TEST&&SESSION){SESSION=null;try{localStorage.removeItem("kan_session")}catch(e){}}}
 async function loadFeed(){try{UPOSTS=(await api("/api/feed")).posts||[]}catch(e){UPOSTS=[]}setTimeout(()=>ensureCards(UPOSTS),3000)}
@@ -945,7 +955,7 @@ async function sendPost(){const link=((document.getElementById("cLink")||{}).val
  const kind=link&&platformOf(link)!=="web"?"phos":(CMP.editId?CMP.kind:"post");CMP.kind=kind;CMP.text=text;CMP.link=link;
  CMP.busy=true;drawComposer();
  try{const ed=CMP.editId;const r=await api(ed?"/api/posts/"+ed:"/api/posts",{method:ed?"PATCH":"POST",body:{kind,link:link||null,text:text.trim(),topic:CMP.topic,...(m&&m.key&&!ed?{media_key:m.key}:{})}});
-  CMP=null;drawComposer();toast(r.post.status==="public"?t(ed?"pSaved":"pDone"):t("pHeld"));CARDQ.delete(r.post.id);makeCard(r.post);await loadFeed();
+  CMP=null;drawComposer();toast(r.post.status==="public"?t(ed?"pSaved":"pDone"):t("pHeld"));CARDQ.delete(r.post.id);if(needCard(r.post))makeCard(r.post);await loadFeed();
   if(r.post.status!=="public"&&ME){profileId=ME.id;view="profile";thread=null;await loadProfile(ME.id)}render()}
  catch(e){CMP.busy=false;if(e.status===428)return needAdult();drawComposer();toast(e.status===429?t("pLimit"):e.message||t("cFail"))}}
 document.addEventListener("input",e=>{if(!CMP)return;if(e.target.id==="suName")CMP.name=e.target.value;if(e.target.id==="suBio")CMP.bio=e.target.value;if(e.target.id==="cTxt"){CMP.text=e.target.value;const l=document.getElementById("cLen");if(l)l.textContent=CMP.text.length+"/1000"}

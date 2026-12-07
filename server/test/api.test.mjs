@@ -341,3 +341,14 @@ test("reader post share card: the writer uploads it, Facebook gets it, others ca
   await api(`/api/posts/${id}`, { method: "PATCH", token: editor, body: { text: "Card test, edited", topic: "sport" } });
   assert.equal((await api("/api/feed")).data.posts.find((p) => p.id === id).card, null);   // edited: card made again
 });
+
+test("a shared Facebook post: preview apps are sent to the original (its own photo/video)", async () => {
+  const editor = await signIn(1001, "Mak");
+  const r = await api("/api/posts", { method: "POST", token: editor, body: { kind: "phos", link: "https://t.me/freshnewsasia/310739", text: "Worth reading" } });
+  const id = r.data.post.id;
+  if (r.data.post.status !== "public") await api(`/api/mod/${id}`, { method: "POST", token: editor, body: { action: "approve" } });
+  const bot = await fetch(`${BASE}/s/u${id}`, { headers: { "User-Agent": "facebookexternalhit/1.1" }, redirect: "manual" });
+  assert.equal(bot.status, 301); assert.equal(bot.headers.get("location"), "https://t.me/freshnewsasia/310739");
+  const person = await fetch(`${BASE}/s/u${id}`, { headers: { "User-Agent": "Mozilla/5.0" }, redirect: "manual" });
+  assert.equal(person.headers.get("location"), `https://putheamak.github.io/khmer-asian-news/#u${id}`);   // people still come to us
+});
