@@ -396,6 +396,8 @@ watch:
     - {name: "Hang Meas Khmer Drama", handle: "HangMeasKhmerDramaOfficial", kind: series, country: kh, khmer_made: true}   # official (Mak, 3 Dec 2026); no YouTube upload since 4 Aug 2026
     - {name: "TVB Cambodia",          handle: "TVB_Cambodia", kind: series, country: hk}   # Hong Kong series dubbed in Khmer (Anywhere Ltd)
     - {name: "KBS World TV",          handle: "KBSWorldTV", kind: series, country: kr, require: "EP\\.?\\s*\\d|Episode|Drama Special|\\[Full\\]"}
+    - {name: "KOOL Drama (Khmer Dub)", handle: "", channel_id: "UCMSSQLLqGTMn2ymnLtZbyyg", kind: series, country: cn}   # Chinese dramas dubbed in Khmer; added by Mak 7 Dec 2026
+    - {name: "KUKAN Channel",          handle: "", channel_id: "UCVm75cj78njo38Izz_suQQA", kind: series, country: cn}   # sister channel of KOOL; added by Mak 7 Dec 2026
     - {name: "iQIYI",                 handle: "", kind: series, country: cn, enabled: false}   # @iQIYI is not iQIYI ("Jie Wan"): official link needed
     - {name: "WeTV English",          handle: "WeTVEnglish", kind: series, country: cn, require: "EP\\.?\\s*\\d|Episode|Full", enabled: false}   # blocked in Cambodia (Mak, 3 Dec 2026)
     - {name: "Youku",                 handle: "YoukuDrama", kind: series, country: cn, enabled: false}   # 1 upload, last Feb 2026: inactive
