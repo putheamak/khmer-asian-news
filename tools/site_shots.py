@@ -56,6 +56,15 @@ with sync_playwright() as p:
             report.append(r)
             pg.screenshot(path=str(out / f"{tag}-{i}.png"))
             done += 1
+        if tag in ("desktop", "phone412"):              # Sport feed: Bang Sport Daily briefs + their photos
+            pg.evaluate("scrollTo(0,0)"); pg.locator("[data-view=feeds]:visible").first.click(); pg.wait_for_timeout(600)
+            pg.locator("button[data-topic=sport]").first.click(); pg.wait_for_timeout(4000)
+            bsd = pg.locator("article.post:has(.bsdlink)")
+            imgs = pg.evaluate("()=>[...document.querySelectorAll('article.post:has(.bsdlink) img')].map(i=>i.naturalWidth)")
+            report.append({"view": tag, "sport_feed_bsd_posts": bsd.count(), "bsd_photo_widths": imgs,
+                           "sport_count_label": pg.locator("#feedList [data-topic=sport] small").first.inner_text() if pg.locator("#feedList [data-topic=sport] small").count() else None})
+            if bsd.count():
+                bsd.first.scroll_into_view_if_needed(); pg.wait_for_timeout(1500); pg.screenshot(path=str(out / f"{tag}-sport.png"))
         report.append({"view": tag, "errors": errs})
         ctx.close()
     for x in browsers.values():

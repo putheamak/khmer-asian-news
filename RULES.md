@@ -122,3 +122,8 @@ When Mak gives a new rule, add it here (with the date) in the same session.
   Khmer and English, prefilled), 🙈 លាក់រឿងនេះ (gone for readers, editor still sees it), ↩️ show again / back to the
   original. The edit is stored on the server (story_edits + story_titles) and the radar never overwrites it; the
   story shows "✏️ កែតម្រូវដោយនិពន្ធនាយក" instead of the AI label. Readers' "⋯": copy link, report a mistake.
+- Sport content (7 Dec): two ways, both tagged #កីឡា and counted in the Sport feed: (1) Mak's own posts of sport links;
+  (2) on Mak's request, a brief of a bangsportdaily.com article, written by Claude (AI) in Khmer + English into
+  docs/sport.json, shown by the "Bang Sport Daily" account with "សង្ខេបដោយ AI ពីអត្ថបទ Bang Sport Daily", the
+  article's own credited photo and a "read the full article" link. Mak can correct it with ⋯ → ✏️. The radar still
+  never picks up sport. Topic counts include readers' posts.
