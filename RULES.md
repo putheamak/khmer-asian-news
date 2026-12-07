@@ -127,3 +127,7 @@ When Mak gives a new rule, add it here (with the date) in the same session.
   docs/sport.json, shown by the "Bang Sport Daily" account with "សង្ខេបដោយ AI ពីអត្ថបទ Bang Sport Daily", the
   article's own credited photo and a "read the full article" link. Mak can correct it with ⋯ → ✏️. The radar still
   never picks up sport. Topic counts include readers' posts.
+- App-like, no refresh button (7 Dec): the reader's own changes show at once everywhere (e.g. a new name on all their
+  posts); every minute and on returning to the tab the site quietly syncs counts and story edits in place, new
+  posts/stories come via "↑ ប៉ុស្តិ៍ថ្មី"; pull down at the top refreshes without reloading; a newly published
+  version is switched in when the reader returns to the tab (same page, same scroll position).
