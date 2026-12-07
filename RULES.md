@@ -157,3 +157,5 @@ When Mak gives a new rule, add it here (with the date) in the same session.
 - Copy link / Share give https://khmerasian-api.putheamak.workers.dev/s/<id>: Facebook, Telegram, X… see a big card
   (Khmer headline on the site colours, docs/cards/<id>.jpg); people are sent straight to the story.
 - Cards are typography only (no photos of others, no AI images). The radar makes them each run; "Share cards" workflow by hand.
+- Card looks (Mak, 7 Dec): story with a photo = photo card (photo full size, headline over it, photo credit on the card);
+  no photo = text card. Tagline on cards: "ព័ត៌មានអំពីអាស៊ីអាគ្នេយ៍ តាមរយៈទស្សនៈវិស័យខ្មែរ" (Mak's words).
