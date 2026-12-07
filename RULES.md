@@ -180,3 +180,6 @@ When Mak gives a new rule, add it here (with the date) in the same session.
   by the PREVIEW RULES above, cards made only by the "Share cards" job, fresh ?v= on every copied link.
 - After any change that touches sharing: run "Share link check" (id = all); all links must be ✅ or ↪ before saying done.
 - When testing a link Facebook has already seen, change the ending (?v=t2…): Facebook keeps its first copy.
+- Phones (Mak, 7 Dec 20:59): Share opens the same row as on computers (Telegram · Facebook · Copy link · More…). The
+  Facebook button uses facebook.com/sharer with the story's own link. "More…" = phone share menu with the link only
+  (sending a title too made the Facebook app keep showing the first story).
