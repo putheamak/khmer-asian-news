@@ -238,6 +238,7 @@ export function platformOf(link) {
   if (h.endsWith("tiktok.com")) return "tiktok";
   if (h.endsWith("facebook.com") || h === "fb.watch") return "facebook";
   if (h.endsWith("instagram.com")) return "instagram";
+  if (h === "bsky.app" && /^\/profile\/[^/]+\/post\/[\w]+/.test(u.pathname)) return "bluesky";   // Bluesky post (8 Dec)
   return "web";
 }
 
@@ -908,7 +909,7 @@ async function shareInfo(req, env, id, en) {
       // Mak (7 Dec): the preview is the post's own photo or video, with no words over it.
       const yt = String(row.link || "").match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
       if (row.img) info.image = new URL(req.url).origin + "/m/" + row.img;                       // uploaded photo as it is
-      else if (row.link && /^(facebook|tiktok|instagram|telegram)$/.test(row.platform || "")) info.redirect = row.link;   // the original's own preview
+      else if (row.link && /^(facebook|tiktok|instagram|telegram|bluesky)$/.test(platformOf(row.link) || "")) info.redirect = row.link;   // the original's own preview
       else if (yt) info.image = `https://i.ytimg.com/vi/${yt[1]}/hqdefault.jpg`;                  // YouTube's own picture
       else if ((pc = await cardURL(site, "u" + row.id))) { info.image = pc; info.card = true; }   // video frame / words card made by "Share cards"
       else if (row.card) { info.image = new URL(req.url).origin + `/c/${row.id}.jpg?v=${row.card}`; info.card = true; }   // video frame (or words-only post)

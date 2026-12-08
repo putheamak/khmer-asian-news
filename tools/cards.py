@@ -195,7 +195,7 @@ def wanted() -> dict[str, tuple[str, str | None, dict | None, str]]:
     # Readers' posts (PREVIEW RULES in RULES.md): a video gets its frame with ▶, a words-only post gets a words card.
     # Photos, YouTube and shared Facebook/Telegram/TikTok/Instagram posts use their own picture (post server).
     for p in reader_posts():
-        m, social = p.get("media"), p.get("link") and p.get("platform") in ("facebook", "tiktok", "instagram", "telegram", "youtube")
+        m, social = p.get("media"), p.get("link") and (p.get("platform") in ("facebook", "tiktok", "instagram", "telegram", "youtube") or "bsky.app/profile/" in (p.get("link") or ""))
         cid = f"u{p['id']}"
         if m and m.get("type") == "video":
             url = m["url"] if m["url"].startswith("http") else API + m["url"]

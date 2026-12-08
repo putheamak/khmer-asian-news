@@ -163,6 +163,7 @@ html,body{overscroll-behavior-y:contain}
 .modi{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 16px}
 .modi .on{font-size:13px;color:var(--mute)}
 .tgembed{padding:8px 8px 0;background:var(--soft);min-height:120px}
+.bskx{min-height:300px;padding:8px}.bskx.on{min-height:0}
 .testnote{font-size:13px;color:#9a6200;background:var(--gold);border-radius:8px;padding:6px 10px;margin:0 0 10px}
 .share{display:none;gap:8px;flex-wrap:wrap;padding:8px 0 10px}.act span{min-width:2.2em;text-align:left;white-space:nowrap}.act.sh.on{color:var(--blue)}
 .share.open{display:flex}
@@ -634,8 +635,8 @@ const nowS=()=>Math.floor(Date.now()/1000);
 function platformOf(link){let u;try{u=new URL(link)}catch(e){return null}if(!/^https?:$/.test(u.protocol))return null;
  const h=u.hostname.replace(/^(www|m|mobile|web)\./,"");
  if(h==="t.me"&&/^\/(s\/)?\w+\/\d+/.test(u.pathname))return "telegram";if(h==="youtu.be"||h.endsWith("youtube.com"))return "youtube";
- if(h.endsWith("tiktok.com"))return "tiktok";if(h.endsWith("facebook.com")||h==="fb.watch")return "facebook";if(h.endsWith("instagram.com"))return "instagram";return "web"}
-const PLAT={telegram:["Telegram","#229ED9"],youtube:["YouTube","#FF0033"],tiktok:["TikTok","#111"],facebook:["Facebook","#1877F2"],instagram:["Instagram","#C13584"],web:["Web","#5b6378"]};
+ if(h.endsWith("tiktok.com"))return "tiktok";if(h.endsWith("facebook.com")||h==="fb.watch")return "facebook";if(h.endsWith("instagram.com"))return "instagram";if(h==="bsky.app"&&/^\/profile\/[^/]+\/post\/\w+/.test(u.pathname))return "bluesky";return "web"}
+const PLAT={telegram:["Telegram","#229ED9"],youtube:["YouTube","#FF0033"],tiktok:["TikTok","#111"],facebook:["Facebook","#1877F2"],instagram:["Instagram","#C13584"],bluesky:["Bluesky","#1185FE"],web:["Web","#5b6378"]};
 // test mode: a pretend account and posts kept in this browser, so the editor can try everything before the server is live
 async function testApi(path,o){const users=lsGet("kan_t_users",{}),posts=lsGet("kan_t_posts",[]);const uid=lsGet("kan_t_me",null);
  const me=uid?users[uid]:null;const sh=p=>({...p,user:users[p.uid]});
@@ -798,6 +799,17 @@ async function fixFbCard(el,id){const waits=[0,4000,10000,25000];let real=null;
   el.removeAttribute("data-fixfb");if(el.isConnected)fbEmbed(el,real);return}
  if(el.isConnected){const link=p?p.link:"";el.outerHTML=`<a class="eload" href="${esc(link)}" rel="noopener nofollow ugc" target="_blank">↗ ${esc(t("pOpenOn"))} Facebook</a>`}}
 new MutationObserver(()=>{clearTimeout(watchAuto.t);watchAuto.t=setTimeout(watchAuto,60)}).observe(document.documentElement,{childList:true,subtree:true});
+
+/* Bluesky posts (8 Dec): Bluesky's own embed opens by itself near the screen, at its real height */
+let BSKN=0;const BSK={};
+async function loadBsky(el){const link=el.dataset.bsky;el.removeAttribute("data-bsky");const m=link.match(/bsky\.app\/profile\/([^/]+)\/post\/(\w+)/);
+ const fail=()=>{el.outerHTML=`<a class="eload" href="${esc(link)}" rel="noopener nofollow ugc" target="_blank">↗ ${esc(t("pOpenOn"))} Bluesky</a>`};if(!m)return fail();
+ let did=m[1];try{if(!did.startsWith("did:")){const r=await fetch("https://public.api.bsky.app/xrpc/com.atproto.identity.resolveHandle?handle="+encodeURIComponent(did));did=(await r.json()).did}}catch(e){did=null}
+ if(!did||!el.isConnected)return did?null:fail();const id="b"+(++BSKN);
+ el.innerHTML=`<iframe src="https://embed.bsky.app/embed/${encodeURIComponent(did)}/app.bsky.feed.post/${encodeURIComponent(m[2])}?id=${id}" id="bsk-${id}" title="Bluesky" scrolling="no" style="width:100%;max-width:550px;height:340px;border:0;display:block;margin:0 auto"></iframe>`;el.classList.add("on")}
+addEventListener("message",e=>{if(e.origin!=="https://embed.bsky.app"||!e.data||!e.data.id)return;const f=document.getElementById("bsk-"+e.data.id);if(f&&e.data.height)f.style.height=e.data.height+"px"});
+const BSKO="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){BSKO.unobserve(x.target);loadBsky(x.target)}}),{rootMargin:"500px 0px"}):null;
+new MutationObserver(()=>document.querySelectorAll(".bskx[data-bsky]:not([data-obs])").forEach(x=>{x.setAttribute("data-obs","1");if(BSKO)BSKO.observe(x);else loadBsky(x)})).observe(document.documentElement,{childList:true,subtree:true});
 function embedFrame(link,plat){let m;
  if(plat==="youtube"&&(m=link.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)))return `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&playsinline=1&fs=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen playsinline class="emf v"></iframe>`;
  if(plat==="tiktok"&&(m=link.match(/video\/(\d+)/)))return `<iframe src="https://www.tiktok.com/embed/v2/${m[1]}" allow="encrypted-media; fullscreen" allowfullscreen class="emf t"></iframe>`;
@@ -805,7 +817,7 @@ function embedFrame(link,plat){let m;
  if(plat==="facebook")return `<iframe src="https://www.facebook.com/plugins/${/\/videos?\/|fb\.watch|\/reel\//.test(link)?"video":"post"}.php?href=${encodeURIComponent(link)}&show_text=true&width=500" class="emf f" scrolling="no" allow="encrypted-media; fullscreen" allowfullscreen></iframe>`;
  if(plat==="telegram")return `<div class="tgembed" data-tg="${esc(link.replace(/^https?:\/\/t\.me\/(s\/)?/,""))}"></div>`;
  return null}
-function embedCard(p){if(!p.link)return "";const plat=p.platform||platformOf(p.link)||"web";const [nm,col]=PLAT[plat];let host="";try{host=new URL(p.link).hostname.replace(/^www\./,"")}catch(e){}
+function embedCard(p){if(!p.link)return "";let plat=p.platform||"web";if(plat==="web")plat=platformOf(p.link)||"web";const [nm,col]=PLAT[plat];let host="";try{host=new URL(p.link).hostname.replace(/^www\./,"")}catch(e){}
  const canEmbed=plat!=="web"&&!(plat==="facebook"&&!fbEmbeddable(p.link));
  const yt=plat==="youtube"&&ytId(p.link);
  const pl=plat==="youtube"&&!yt&&ytList(p.link);
@@ -813,7 +825,7 @@ function embedCard(p){if(!p.link)return "";const plat=p.platform||platformOf(p.l
  if(pl)return `<div class="ecard yt"><div class="ytl" data-ytl="${esc(pl)}"><button class="ythumb ypl" data-a="theatre" data-l="${esc(pl)}" aria-label="▶ ${esc(t("pTap"))} · YouTube ${esc(t("pPlaylist"))}"><span class="ybig" aria-hidden="true">▶</span><span class="ylogo">YouTube · ${ic("list")}${esc(t("pPlaylist"))}</span></button></div></div>`;
  if(yt)return `<div class="ecard yt" id="ec-${p.id}"><button class="ythumb" data-a="theatre" data-v="${esc(yt)}" aria-label="▶ ${esc(t("pTap"))} · YouTube"><img src="https://i.ytimg.com/vi/${esc(yt)}/hqdefault.jpg" alt="" loading="lazy"><span class="ybig" aria-hidden="true">▶</span><span class="ylogo">YouTube</span></button></div>`;
  return `<div class="ecard" id="ec-${p.id}"><div class="ehead"><span class="pbadge" style="background:${col}">${esc(nm)}</span><span class="ehost">${esc(host)}</span><a href="${esc(p.link)}" rel="noopener nofollow ugc" target="_blank">${esc(t("pOpen"))} ↗</a></div>
-  ${plat==="facebook"&&!canEmbed&&/facebook\.com\/share\/|fb\.me\//.test(p.link)&&/^\d+$/.test(String(p.id))?`<div class="fbx" data-fixfb="${p.id}"><span class="fbwait">${esc(t("pLoading"))}</span></div>`
+  ${plat==="bluesky"?`<div class="bskx" data-bsky="${esc(p.link)}"><span class="fbwait">${esc(t("pLoading"))}</span></div>`:plat==="facebook"&&!canEmbed&&/facebook\.com\/share\/|fb\.me\//.test(p.link)&&/^\d+$/.test(String(p.id))?`<div class="fbx" data-fixfb="${p.id}"><span class="fbwait">${esc(t("pLoading"))}</span></div>`
    :canEmbed&&plat==="facebook"?`<div class="fbx ${/\/reel\//.test(p.link)?"fr":/\/videos?\/|fb\.watch|\/watch/.test(p.link)?"fv":"fp"}" data-auto="${p.id}"><span class="fbwait">${esc(t("pLoading"))}</span></div>`
    :canEmbed?`<button class="eload" data-a="embed" data-id="${p.id}">▶ ${esc(t("pTap"))} · ${esc(nm)}</button>`
    :plat!=="web"?`<a class="eload" href="${esc(p.link)}" rel="noopener nofollow ugc" target="_blank">↗ ${esc(t("pOpenOn"))} ${esc(nm)}</a>`:""}</div>`}
@@ -911,7 +923,7 @@ function composerHTML(){if(!CMP)return "";const k=CMP.kind;if(k==="setup")return
    ${m?`<div class="cmedia">${m.busy?`<div class="cup">${ic("clock")}${esc(t("pUploading"))} ${m.pct||0}%</div>`:m.type==="video"?`<video src="${esc(m.preview)}" muted playsinline controls></video>`:`<img src="${esc(m.preview)}" alt="">`}
      <button class="x cmx" data-a="mediarm" aria-label="${esc(t("pRemoveFile"))}">✕</button></div>`:""}
    ${showLink?`<label class="lbl" for="cLink">${esc(t("pLinkL"))}</label><input id="cLink" class="cin" type="url" inputmode="url" placeholder="https://" value="${esc(CMP.link||"")}">
-    <div class="plats">${["facebook","telegram","tiktok","instagram","youtube"].map(x=>`<span class="pbadge${plat===x?" on":""}" style="background:${PLAT[x][1]}">${PLAT[x][0]}</span>`).join("")}</div>
+    <div class="plats">${["facebook","telegram","tiktok","instagram","youtube","bluesky"].map(x=>`<span class="pbadge${plat===x?" on":""}" style="background:${PLAT[x][1]}">${PLAT[x][0]}</span>`).join("")}</div>
     ${plat==="web"?`<p class="muted small">${esc(t("pWebNote"))}</p>`:""}`:""}
    <div class="ctools"><button class="tool" data-a="pickfile"${m||CMP.link?" disabled":""}>${ic("image")}${esc(t("pImport"))}</button><button class="tool" data-a="addhash">＃ ${esc(t("pAddHash"))}</button>
     <button class="tool" data-a="showlink"${m?" disabled":""}>${ic("link")}${esc(t("pAddLink"))}</button><input id="cFile" type="file" accept="image/jpeg,image/png,image/webp,image/heic,video/mp4,video/webm,video/quicktime" hidden></div>
@@ -956,10 +968,12 @@ async function sendPost(){const link=((document.getElementById("cLink")||{}).val
  CMP.busy=true;drawComposer();
  try{const ed=CMP.editId;const r=await api(ed?"/api/posts/"+ed:"/api/posts",{method:ed?"PATCH":"POST",body:{kind,link:link||null,text:text.trim(),topic:CMP.topic,...(m&&m.key&&!ed?{media_key:m.key}:{})}});
   CMP=null;drawComposer();toast(r.post.status==="public"?t(ed?"pSaved":"pDone"):t("pHeld"));await loadFeed();
-  if(r.post.status!=="public"&&ME){profileId=ME.id;view="profile";thread=null;await loadProfile(ME.id)}render()}
+  if(r.post.status!=="public"&&ME){profileId=ME.id;view="profile";thread=null;await loadProfile(ME.id)}
+  else if(ME&&view==="profile"&&String(profileId)===String(ME.id))await loadProfile(ME.id);   // on My page: the new post shows at once (Mak, 8 Dec)
+  render()}
  catch(e){CMP.busy=false;if(e.status===428)return needAdult();drawComposer();toast(e.status===429?t("pLimit"):e.message||t("cFail"))}}
 document.addEventListener("input",e=>{if(!CMP)return;if(e.target.id==="suName")CMP.name=e.target.value;if(e.target.id==="suBio")CMP.bio=e.target.value;if(e.target.id==="cTxt"){CMP.text=e.target.value;const l=document.getElementById("cLen");if(l)l.textContent=CMP.text.length+"/1000"}
- if(e.target.id==="cLink"){CMP.link=e.target.value;const p=platformOf(CMP.link.trim());document.querySelectorAll(".plats .pbadge").forEach((b,i)=>b.classList.toggle("on",["facebook","telegram","tiktok","instagram","youtube"][i]===p))}});
+ if(e.target.id==="cLink"){CMP.link=e.target.value;const p=platformOf(CMP.link.trim());document.querySelectorAll(".plats .pbadge").forEach((b,i)=>b.classList.toggle("on",["facebook","telegram","tiktok","instagram","youtube","bluesky"][i]===p))}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&CMP){CMP=null;drawComposer()}});
 document.addEventListener("change",e=>{if(e.target.id==="cFile"){const f=e.target.files&&e.target.files[0];e.target.value="";pickedFile(f)}});
 document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],[data-ck],[data-ct],[data-prof],[data-pdel],[data-prep],[data-pm],[data-sc],[data-ptab],[data-htag],[data-mtab],[data-mf],[data-mu],[data-mua]");if(el&&el.tagName==="A"&&!el.dataset.a)return;if(!el)return;const d=el.dataset;
