@@ -196,3 +196,12 @@ When Mak gives a new rule, add it here (with the date) in the same session.
 - A Bluesky post link (bsky.app/profile/…/post/…) opens Bluesky's own embed by itself, like Facebook posts; shared
   links send preview apps to the original Bluesky post.
 - A new post shows on My page at once after posting (no refresh).
+
+## Follow and the bell (Mak, 8 Dec)
+- Follow: "· តាមដាន" next to a member's name on posts, a Follow / Following button and follower counts on profiles,
+  and a "តាមដាន" (Following) tab on the home page with posts from people you follow. Up to 200 follows a day.
+- Bell (top right): notifications for follows, likes and reposts of your post (once per person), comments and
+  replies, your post approved or removed, badge decisions; plus announcements from the editor to all readers
+  (written from the bell page; readers who are not signed in see announcements only). Red count = unread;
+  opening the bell marks them read. Checked every minute while the site is open.
+- Chat (private messages) is NOT built yet: waiting for Mak's decisions on the rules (see HANDOVER 8 Dec).

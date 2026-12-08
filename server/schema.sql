@@ -184,3 +184,35 @@ CREATE TABLE IF NOT EXISTS post_cards (
   post_id    INTEGER PRIMARY KEY,
   v          INTEGER NOT NULL            -- time made; also the ?v= that makes Facebook fetch a new card
 );
+
+-- Follow (8 Dec): who follows whom. Bell (8 Dec): notifications for one member, and announcements from the editor to all.
+CREATE TABLE IF NOT EXISTS follows (
+  follower   INTEGER NOT NULL,
+  followee   INTEGER NOT NULL,
+  created    INTEGER NOT NULL,
+  PRIMARY KEY (follower, followee)
+);
+CREATE INDEX IF NOT EXISTS follows_followee ON follows (followee, created);
+CREATE TABLE IF NOT EXISTS notes (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id    INTEGER NOT NULL,          -- who gets it
+  kind       TEXT NOT NULL,             -- follow, like, repost, comment, reply, approved, removed, badge_ok, badge_no
+  actor_id   INTEGER,                   -- who did it (null = the site/editor)
+  story      TEXT,                      -- 'u<id>' / 'r<key>' it is about
+  text       TEXT,                      -- short excerpt (comment)
+  created    INTEGER NOT NULL,
+  seen       INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS notes_user ON notes (user_id, created);
+CREATE TABLE IF NOT EXISTS announcements (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  text_km    TEXT NOT NULL,
+  text_en    TEXT,
+  link       TEXT,
+  created    INTEGER NOT NULL,
+  removed    INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS ann_seen (
+  user_id    INTEGER PRIMARY KEY,
+  last_id    INTEGER NOT NULL
+);

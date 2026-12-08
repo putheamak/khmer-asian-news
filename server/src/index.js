@@ -92,13 +92,19 @@ async function route(req, env) {
   if ((m === "GET" || m === "HEAD") && (mm0 = p.match(/^\/c\/(\d{1,12})\.jpg$/))) return serveCard(req, env, +mm0[1]);
   if (m === "POST" && p === "/api/auth/telegram") return signInTelegram(req, env);
   if (m === "POST" && p === "/api/auth/sms") throw fail("SMS sign-in is not available yet; please sign in with Telegram", 501);
-  if (m === "GET" && p === "/api/feed") return feed(url, env);
+  if (m === "GET" && p === "/api/feed" && !url.searchParams.get("following")) return feed(url, env);
+  if (m === "GET" && p === "/api/announcements") return announcements(env);
   if (m === "GET" && p === "/api/story-flags") return storyFlags(env);
   if (m === "GET" && p === "/api/counts") return counts(env);
   let mm;
   if (m === "GET" && (mm = p.match(/^\/api\/users\/(\d+)$/))) return profile(req, env, +mm[1]);
+  if (m === "GET" && (mm = p.match(/^\/api\/users\/(\d+)\/(followers|following)$/))) return followList(env, +mm[1], mm[2]);
   const me = await currentUser(req, env);
-  if (m === "GET" && p === "/api/me") return json({ user: me ? publicUser(me, env, true) : null });
+  if (m === "GET" && p === "/api/me") {
+    if (!me) return json({ user: null });
+    const f = await env.DB.prepare("SELECT followee FROM follows WHERE follower = ?").bind(me.id).all();
+    return json({ user: { ...publicUser(me, env, true), following: f.results.map((r) => r.followee) } });
+  }
   if (m === "POST" && p === "/api/logout") return logout(req, env);
   if (m === "POST" && p === "/api/fix-links") return json(await fixFbLinks(env));
   if (m === "POST" && (mm = p.match(/^\/api\/posts\/(\d+)\/fix-link$/))) return fixOneLink(env, +mm[1]);   // harmless: only re-resolves share links
@@ -121,6 +127,10 @@ async function route(req, env) {
   }
   if (!me) throw fail("please sign in", 401);
   if (me.banned) throw fail("this account cannot post", 403);
+  if (m === "GET" && p === "/api/feed") return followingFeed(url, env, me);
+  if (m === "GET" && p === "/api/notifications") return listNotes(env, me);
+  if (m === "POST" && p === "/api/notifications/seen") return seenNotes(env, me);
+  if (m === "POST" && (mm = p.match(/^\/api\/follow\/(\d+)$/))) return follow(req, env, me, +mm[1]);
   if (m === "POST" && p === "/api/posts") return createPost(req, env, me);
   if (m === "POST" && p === "/api/upload") return upload(req, env, me);
   if (m === "POST" && (mm = p.match(/^\/api\/posts\/(\d+)\/card$/))) return saveCard(req, env, me, +mm[1]);
@@ -133,6 +143,11 @@ async function route(req, env) {
   if (m === "POST" && (mm = p.match(/^\/api\/posts\/(\d+)\/report$/))) return report(env, me, +mm[1]);
   if (!isEditor(me, env)) throw fail("editors only", 403);
   if (m === "GET" && p === "/api/mod") return modQueue(env);
+  if (m === "POST" && p === "/api/announcements") return announce(req, env);
+  if (m === "DELETE" && (mm = p.match(/^\/api\/announcements\/(\d+)$/))) {
+    await env.DB.prepare("UPDATE announcements SET removed = 1 WHERE id = ?").bind(+mm[1]).run();
+    return json({ ok: true });
+  }
   if (m === "GET" && p === "/api/mod/users") return modUsers(env, url);
   if (m === "GET" && (mm = p.match(/^\/api\/mod\/users\/(\d+)$/))) return modUser(env, +mm[1]);
   if (m === "POST" && (mm = p.match(/^\/api\/mod\/users\/(\d+)$/))) return modUserAction(req, env, me, +mm[1]);
@@ -324,7 +339,11 @@ async function profile(req, env, id) {
   const ids = rp.results.map((r) => /^u(\d+)$/.exec(r.story)).filter(Boolean).map((x) => +x[1]);
   const rposts = ids.length ? (await env.DB.prepare(`${POST_SQL} WHERE p.status = 'public' AND u.banned = 0 AND p.id IN (${ids.map(() => "?").join(",")})`)
     .bind(...ids).all()).results.map((r) => shape(r, env)) : [];
-  const out = { user: publicUser(u, env, !!me && me.id === id), posts: results.map((r) => shape(r, env)), reposts: rp.results, reposted_posts: rposts };
+  const fc = await env.DB.prepare(`SELECT (SELECT COUNT(*) FROM follows f JOIN users x ON x.id = f.follower WHERE f.followee = ?1 AND x.banned = 0) AS followers,
+      (SELECT COUNT(*) FROM follows f JOIN users x ON x.id = f.followee WHERE f.follower = ?1 AND x.banned = 0) AS following,
+      (SELECT 1 FROM follows WHERE follower = ?2 AND followee = ?1) AS mine`).bind(id, me ? me.id : -1).first();
+  const out = { user: { ...publicUser(u, env, !!me && me.id === id), followers: fc.followers, following: fc.following, i_follow: !!fc.mine },
+    posts: results.map((r) => shape(r, env)), reposts: rp.results, reposted_posts: rposts };
   if (!(me && me.id === id)) for (const k of ["editor", "approved", "setup"]) delete out.user[k];
   return json(out);
 }
@@ -554,7 +573,10 @@ export async function fixFbLinks(env, fetcher = fetch) {
 async function repost(req, env, me, story) {
   const { on } = await req.json().catch(() => ({}));
   if (on === false) await env.DB.prepare("DELETE FROM reposts WHERE story = ? AND user_id = ?").bind(story, me.id).run();
-  else await env.DB.prepare("INSERT OR IGNORE INTO reposts (story, user_id, created) VALUES (?, ?, ?)").bind(story, me.id, now()).run();
+  else {
+    const ins = await env.DB.prepare("INSERT OR IGNORE INTO reposts (story, user_id, created) VALUES (?, ?, ?)").bind(story, me.id, now()).run();
+    if (ins.meta.changes) await notifyOwner(env, story, "repost", me.id);
+  }
   const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM reposts WHERE story = ?").bind(story).first();
   return json({ reposts: n.n });
 }
@@ -564,7 +586,10 @@ async function like(req, env, me, story) {
   const { on } = await req.json().catch(() => ({}));
   const who = await readerId(req, env, me);
   if (on === false) await env.DB.prepare("DELETE FROM likes WHERE story = ? AND who = ?").bind(story, who).run();
-  else await env.DB.prepare("INSERT OR IGNORE INTO likes (story, who, created) VALUES (?, ?, ?)").bind(story, who, now()).run();
+  else {
+    const ins = await env.DB.prepare("INSERT OR IGNORE INTO likes (story, who, created) VALUES (?, ?, ?)").bind(story, who, now()).run();
+    if (me && ins.meta.changes) await notifyOwner(env, story, "like", me.id);
+  }
   const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM likes WHERE story = ?").bind(story).first();
   return json({ likes: r.n });
 }
@@ -616,6 +641,13 @@ async function createComment(req, env, me) {
   const r = await db.prepare("INSERT INTO comments (story, parent, user_id, text, status, held_why, created) VALUES (?, ?, ?, ?, ?, ?, ?)")
     .bind(story, parent, me.id, text, why ? "pending" : "public", why, now()).run();
   const c = await db.prepare(`${COMMENT_SQL} WHERE c.id = ?`).bind(r.meta.last_row_id).first();
+  if (!why) {
+    const snip = text.slice(0, 120);
+    const pa = parent ? await db.prepare("SELECT user_id FROM comments WHERE id = ?").bind(parent).first() : null;
+    if (pa) await notify(env, pa.user_id, "reply", me.id, story, snip);
+    const owner = await storyOwner(env, story);
+    if (owner && (!pa || owner !== pa.user_id)) await notify(env, owner, "comment", me.id, story, snip);
+  }
   return json({ comment: cshape(c, me) }, 201);
 }
 async function deleteComment(env, me, id) {
@@ -668,6 +700,9 @@ async function deleteMe(req, env, me) {
     db.prepare("DELETE FROM badges WHERE user_id = ?").bind(uid),
     db.prepare("DELETE FROM badge_requests WHERE user_id = ?").bind(uid),
     db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(uid),
+    db.prepare("DELETE FROM follows WHERE follower = ?1 OR followee = ?1").bind(uid),
+    db.prepare("DELETE FROM notes WHERE user_id = ?1 OR actor_id = ?1").bind(uid),
+    db.prepare("DELETE FROM ann_seen WHERE user_id = ?").bind(uid),
     me.banned ? db.prepare("UPDATE users SET name = '(deleted)', username = NULL, photo = NULL WHERE id = ?").bind(uid)
       : db.prepare("DELETE FROM users WHERE id = ?").bind(uid),
     db.prepare("DELETE FROM mod_notes WHERE user_id = ? AND ? = 0").bind(uid, me.banned ? 1 : 0),
@@ -747,12 +782,16 @@ async function modUserAction(req, env, me, id) {
     await db.batch([db.prepare("INSERT INTO badges (user_id, kind, created) VALUES (?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET kind = excluded.kind").bind(id, kind, now()),
       db.prepare("UPDATE badge_requests SET status = 'approved', decided = ? WHERE user_id = ? AND status = 'pending'").bind(now(), id)]);
   } else if (a === "unverify") await db.prepare("DELETE FROM badges WHERE user_id = ?").bind(id).run();
-  else if (a === "decline") await db.prepare("UPDATE badge_requests SET status = 'declined', decided = ? WHERE user_id = ? AND status = 'pending'").bind(now(), id).run();
+  else if (a === "decline") {
+    await db.prepare("UPDATE badge_requests SET status = 'declined', decided = ? WHERE user_id = ? AND status = 'pending'").bind(now(), id).run();
+    await notify(env, id, "badge_no", null, null, null);
+  }
   else if (a === "note") {
     const t = String(b.text || "").trim().slice(0, 1000);
     if (!t) throw fail("write the note first");
     await db.prepare("INSERT INTO mod_notes (user_id, text, by_user, created) VALUES (?, ?, ?, ?)").bind(id, t, me.id, now()).run();
   } else throw fail("action: trust, untrust, ban, unban, verify, unverify, decline or note");
+  if (a === "verify") await notify(env, id, "badge_ok", null, null, String(b.kind || ""));
   await logMod(env, me.id, a, id, null, a === "verify" ? String(b.kind) : null);
   return modUser(env, id);
 }
@@ -819,11 +858,13 @@ async function moderate(req, env, id, me) {
   const db = env.DB;
   if (action === "approve") {
     await db.prepare("UPDATE posts SET status = 'public', held_why = NULL WHERE id = ?").bind(id).run();
+    await notify(env, p.user_id, "approved", null, "u" + id, null);
     await cardsSoon(env);
     await db.prepare("UPDATE users SET approved = approved + 1 WHERE id = ?").bind(p.user_id).run();
     await db.prepare("UPDATE users SET trusted = 1 WHERE id = ? AND approved >= ?").bind(p.user_id, Number(env.TRUST_AFTER || 3)).run();
   } else if (action === "remove") {
     await db.prepare("UPDATE posts SET status = 'removed' WHERE id = ?").bind(id).run();
+    await notify(env, p.user_id, "removed", null, "u" + id, null);
   } else if (action === "ban") {
     await db.prepare("UPDATE posts SET status = 'removed' WHERE user_id = ?").bind(p.user_id).run();
     await db.prepare("UPDATE users SET banned = 1, trusted = 0 WHERE id = ?").bind(p.user_id).run();
@@ -965,4 +1006,87 @@ async function serveCard(req, env, id) {
   if (!obj) return new Response("not found", { status: 404 });
   return new Response(req.method === "HEAD" ? null : obj.body, { headers: { "Content-Type": "image/jpeg", "Content-Length": String(obj.size),
     "Cache-Control": "public, max-age=86400", "Access-Control-Allow-Origin": "*", "X-Content-Type-Options": "nosniff" } });
+}
+
+
+// ---------- follow and the bell (8 Dec) ----------
+async function follow(req, env, me, id) {
+  if (id === me.id) throw fail("you cannot follow yourself");
+  const { on } = await req.json().catch(() => ({}));
+  const u = await env.DB.prepare("SELECT id FROM users WHERE id = ? AND banned = 0").bind(id).first();
+  if (!u) throw fail("not found", 404);
+  if (on === false) await env.DB.prepare("DELETE FROM follows WHERE follower = ? AND followee = ?").bind(me.id, id).run();
+  else {
+    const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM follows WHERE follower = ? AND created > ?").bind(me.id, now() - DAY).first();
+    if (n.n >= 200) throw fail("limit: 200 follows a day", 429);
+    const ins = await env.DB.prepare("INSERT OR IGNORE INTO follows (follower, followee, created) VALUES (?, ?, ?)").bind(me.id, id, now()).run();
+    if (ins.meta.changes) await notify(env, id, "follow", me.id, null, null);
+  }
+  const c = await env.DB.prepare("SELECT COUNT(*) AS n FROM follows WHERE followee = ?").bind(id).first();
+  return json({ following: on !== false, followers: c.n });
+}
+async function followList(env, id, which) {
+  const sql = which === "followers"
+    ? "SELECT u.id, u.name, u.username, u.photo, bd.kind AS badge FROM follows f JOIN users u ON u.id = f.follower LEFT JOIN badges bd ON bd.user_id = u.id WHERE f.followee = ? AND u.banned = 0 ORDER BY f.created DESC LIMIT 200"
+    : "SELECT u.id, u.name, u.username, u.photo, bd.kind AS badge FROM follows f JOIN users u ON u.id = f.followee LEFT JOIN badges bd ON bd.user_id = u.id WHERE f.follower = ? AND u.banned = 0 ORDER BY f.created DESC LIMIT 200";
+  const { results } = await env.DB.prepare(sql).bind(id).all();
+  return json({ users: results.map((r) => ({ id: r.id, name: r.name, username: r.username, photo: r.photo, badge: r.badge || null })) });
+}
+async function followingFeed(url, env, me) {
+  const before = Number(url.searchParams.get("before")) || now() + 1;
+  const { results } = await env.DB.prepare(`${POST_SQL} WHERE p.status = 'public' AND u.banned = 0 AND p.created < ?
+      AND p.user_id IN (SELECT followee FROM follows WHERE follower = ?) ORDER BY p.created DESC LIMIT 50`).bind(before, me.id).all();
+  return json({ posts: results.map((r) => shape(r, env)) });
+}
+
+// Who should hear about something done to a story: the writer of a reader post ('u<id>').
+async function storyOwner(env, story) {
+  const m = /^u(\d+)$/.exec(story || "");
+  if (!m) return null;
+  const r = await env.DB.prepare("SELECT user_id FROM posts WHERE id = ? AND status = 'public'").bind(+m[1]).first();
+  return r ? r.user_id : null;
+}
+async function notifyOwner(env, story, kind, actor) {
+  const owner = await storyOwner(env, story);
+  if (owner) await notify(env, owner, kind, actor, story, null);
+}
+async function notify(env, user, kind, actor, story, text) {
+  if (!user || user === actor) return;
+  if (actor && ["like", "repost", "follow"].includes(kind)) {     // one note per person and thing (liking again does not ring twice)
+    const dup = await env.DB.prepare("SELECT 1 FROM notes WHERE user_id = ? AND kind = ? AND actor_id = ? AND IFNULL(story,'') = ?").bind(user, kind, actor, story || "").first();
+    if (dup) return;
+  }
+  await env.DB.prepare("INSERT INTO notes (user_id, kind, actor_id, story, text, created) VALUES (?, ?, ?, ?, ?, ?)")
+    .bind(user, kind, actor || null, story || null, text || null, now()).run();
+}
+async function announcements(env) {
+  const { results } = await env.DB.prepare("SELECT id, text_km, text_en, link, created FROM announcements WHERE removed = 0 ORDER BY id DESC LIMIT 20").all();
+  return json({ announcements: results }, 200, { "Cache-Control": "max-age=30" });
+}
+async function announce(req, env) {
+  const b = await req.json().catch(() => ({}));
+  const km = String(b.text_km || "").trim().slice(0, 600), en = String(b.text_en || "").trim().slice(0, 600);
+  const link = String(b.link || "").trim().slice(0, 300);
+  if (!km && !en) throw fail("write the announcement first");
+  if (link && !/^https:\/\//.test(link)) throw fail("the link must start with https://");
+  const r = await env.DB.prepare("INSERT INTO announcements (text_km, text_en, link, created) VALUES (?, ?, ?, ?)").bind(km || en, en || null, link || null, now()).run();
+  return json({ id: r.meta.last_row_id }, 201);
+}
+async function listNotes(env, me) {
+  const { results } = await env.DB.prepare(`SELECT n.id, n.kind, n.story, n.text, n.created, n.seen, u.id AS aid, u.name, u.username, u.photo
+      FROM notes n LEFT JOIN users u ON u.id = n.actor_id WHERE n.user_id = ? AND (u.id IS NULL OR u.banned = 0) ORDER BY n.id DESC LIMIT 60`).bind(me.id).all();
+  const ann = (await env.DB.prepare("SELECT id, text_km, text_en, link, created FROM announcements WHERE removed = 0 ORDER BY id DESC LIMIT 10").all()).results;
+  const seen = await env.DB.prepare("SELECT last_id FROM ann_seen WHERE user_id = ?").bind(me.id).first();
+  const last = seen ? seen.last_id : 0;
+  const items = results.map((r) => ({ id: r.id, kind: r.kind, story: r.story, text: r.text, created: r.created, seen: !!r.seen,
+    actor: r.aid ? { id: r.aid, name: r.name, username: r.username, photo: r.photo } : null }));
+  const anns = ann.map((a) => ({ ...a, kind: "announce", seen: a.id <= last || a.created < (me.created || 0) }));
+  const unread = items.filter((x) => !x.seen).length + anns.filter((x) => !x.seen).length;
+  return json({ notes: items, announcements: anns, unread });
+}
+async function seenNotes(env, me) {
+  await env.DB.prepare("UPDATE notes SET seen = 1 WHERE user_id = ? AND seen = 0").bind(me.id).run();
+  const a = await env.DB.prepare("SELECT MAX(id) AS m FROM announcements").first();
+  await env.DB.prepare("INSERT INTO ann_seen (user_id, last_id) VALUES (?, ?) ON CONFLICT(user_id) DO UPDATE SET last_id = excluded.last_id").bind(me.id, a.m || 0).run();
+  return json({ ok: true });
 }

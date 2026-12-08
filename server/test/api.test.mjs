@@ -352,3 +352,36 @@ test("a shared Facebook post: preview apps are sent to the original (its own pho
   const person = await fetch(`${BASE}/s/u${id}`, { headers: { "User-Agent": "Mozilla/5.0" }, redirect: "manual" });
   assert.equal(person.headers.get("location"), `https://putheamak.github.io/khmer-asian-news/#u${id}`);   // people still come to us
 });
+
+test("follow, following feed, and the bell", async () => {
+  const a = await signIn(800000 + run, "Dara");
+  const b = await signIn(810000 + run, "Sophea");
+  const editor = await signIn(1001, "Mak");
+  for (const tok of [a, b]) await api("/api/me/adult", { method: "POST", token: tok, body: { adult: true } });
+  const meB = (await api("/api/me", { token: b })).data.user;
+  const meA = (await api("/api/me", { token: a })).data.user;
+  assert.equal((await api(`/api/follow/${meB.id}`, { method: "POST", token: a, body: { on: true } })).data.followers, 1);
+  assert.deepEqual((await api("/api/me", { token: a })).data.user.following, [meB.id]);
+  const prof = (await api(`/api/users/${meB.id}`, { token: a })).data.user;
+  assert.equal(prof.followers, 1); assert.equal(prof.i_follow, true);
+  // B posts (editor approves, B is new) -> shows in A's Following feed; B hears about the follow and the approval
+  const r = await api("/api/posts", { method: "POST", token: b, body: { text: "Hello from Sophea", topic: "people" } });
+  await api(`/api/mod/${r.data.post.id}`, { method: "POST", token: editor, body: { action: "approve" } });
+  const ff = (await api("/api/feed?following=1", { token: a })).data.posts;
+  assert.ok(ff.some((p) => p.id === r.data.post.id));
+  await api(`/api/likes/u${r.data.post.id}`, { method: "POST", token: a, body: { on: true } });
+  await api(`/api/likes/u${r.data.post.id}`, { method: "POST", token: a, body: { on: false } });
+  await api(`/api/likes/u${r.data.post.id}`, { method: "POST", token: a, body: { on: true } });   // liking again: still one note
+  await api("/api/comments", { method: "POST", token: a, body: { story: `u${r.data.post.id}`, text: "Nice one" } });
+  await api("/api/announcements", { method: "POST", token: editor, body: { text_km: "សួស្តី", text_en: "Hello all" } });
+  const bell = (await api("/api/notifications", { token: b })).data;
+  const kinds = bell.notes.map((n) => n.kind).sort();
+  assert.deepEqual(kinds, ["approved", "comment", "follow", "like"]);
+  assert.equal(bell.notes.find((n) => n.kind === "follow").actor.id, meA.id);
+  assert.ok(bell.announcements.some((x) => x.text_en === "Hello all"));
+  assert.ok(bell.unread >= 4);
+  await api("/api/notifications/seen", { method: "POST", token: b });
+  assert.equal((await api("/api/notifications", { token: b })).data.unread, 0);
+  assert.equal((await api("/api/announcements", { method: "POST", token: a, body: { text_km: "x" } })).status, 403);   // editor only
+  assert.equal((await api(`/api/follow/${meB.id}`, { method: "POST", token: a, body: { on: false } })).data.followers, 0);
+});
