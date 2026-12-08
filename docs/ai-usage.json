@@ -172,6 +172,41 @@
           "out": 7688
         }
       }
+    },
+    "2026-12-09": {
+      "calls": 35,
+      "in": 27576,
+      "out": 39559,
+      "usd": 0.169,
+      "stories": 8,
+      "runs": 1,
+      "passed": 8,
+      "failed": 1,
+      "rewritten": 2,
+      "rechecked_rewritten": 0,
+      "fact_checks": 10,
+      "tasks": {
+        "write": {
+          "calls": 12,
+          "in": 11825,
+          "out": 24680
+        },
+        "check": {
+          "calls": 10,
+          "in": 12117,
+          "out": 12142
+        },
+        "repeats": {
+          "calls": 1,
+          "in": 792,
+          "out": 23
+        },
+        "photo": {
+          "calls": 12,
+          "in": 2842,
+          "out": 2714
+        }
+      }
     }
   }
 }
