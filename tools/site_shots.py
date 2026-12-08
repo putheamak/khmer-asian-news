@@ -38,7 +38,7 @@ with sync_playwright() as p:
             if done >= MAX:
                 break
             c.scroll_into_view_if_needed(); pg.wait_for_timeout(1500)
-            if not c.locator(".fbx, .ytl").count():
+            if not c.locator(".fbx, .ytl, .bskx").count():
                 continue
             pg.evaluate("el => window.scrollBy(0, el.getBoundingClientRect().top - 110)", c.element_handle())
             pg.wait_for_timeout(15000)
@@ -50,7 +50,7 @@ with sync_playwright() as p:
                 r["fits_screen"] = bb["x"] >= -1 and bb["x"] + bb["width"] <= w + 1
                 r["fits_card"] = bb["x"] >= card["x"] - 1 and bb["x"] + bb["width"] <= card["x"] + card["width"] + 1
                 r["centre_offset_px"] = round((bb["x"] + bb["width"] / 2) - (card["x"] + card["width"] / 2))
-                box = c.locator(".fbx, .ytl").first.bounding_box()
+                box = c.locator(".fbx, .ytl, .bskx").first.bounding_box()
                 r["box_h"] = round(box["height"])
                 r["nothing_hidden"] = bb["y"] + bb["height"] <= box["y"] + box["height"] + 2 and box["height"] > 150
             report.append(r)
