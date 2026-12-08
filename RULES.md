@@ -224,3 +224,5 @@ When Mak gives a new rule, add it here (with the date) in the same session.
 - An open discussion updates by itself: every 5 s, every 20 s after 2 quiet minutes, paused when the tab is hidden;
   the writing box is never touched. Open chat: every 2.5 s, 8 s after a quiet minute. Bell and chat counts: every 20 s
   and at once when you come back to the tab.
+- Profiles (8 Dec 23:01): the follower / following counts open lists of those members (each with Follow); every
+  member name and picture (posts, comments, chat, lists) opens that member's page; profile buttons all the same style.
