@@ -805,8 +805,8 @@ let BSKN=0;const BSK={};
 async function loadBsky(el){const link=el.dataset.bsky;el.removeAttribute("data-bsky");const m=link.match(/bsky\.app\/profile\/([^/]+)\/post\/(\w+)/);
  const fail=()=>{el.outerHTML=`<a class="eload" href="${esc(link)}" rel="noopener nofollow ugc" target="_blank">↗ ${esc(t("pOpenOn"))} Bluesky</a>`};if(!m)return fail();
  let did=m[1];try{if(!did.startsWith("did:")){const r=await fetch("https://public.api.bsky.app/xrpc/com.atproto.identity.resolveHandle?handle="+encodeURIComponent(did));did=(await r.json()).did}}catch(e){did=null}
- if(!did||!el.isConnected)return did?null:fail();const id="b"+(++BSKN);
- el.innerHTML=`<iframe src="https://embed.bsky.app/embed/${encodeURIComponent(did)}/app.bsky.feed.post/${encodeURIComponent(m[2])}?id=${id}" id="bsk-${id}" title="Bluesky" scrolling="no" style="width:100%;max-width:550px;height:340px;border:0;display:block;margin:0 auto"></iframe>`;el.classList.add("on")}
+ if(did&&!/^did:[a-z]+:[\w.:%-]+$/.test(did))did=null;if(!did||!el.isConnected)return did?null:fail();const id="b"+(++BSKN);
+ el.innerHTML=`<iframe src="https://embed.bsky.app/embed/${did}/app.bsky.feed.post/${m[2]}?id=${id}" id="bsk-${id}" title="Bluesky" scrolling="no" style="width:100%;max-width:550px;height:340px;border:0;display:block;margin:0 auto"></iframe>`;el.classList.add("on")}
 addEventListener("message",e=>{if(e.origin!=="https://embed.bsky.app"||!e.data||!e.data.id)return;const f=document.getElementById("bsk-"+e.data.id);if(f&&e.data.height)f.style.height=e.data.height+"px"});
 const BSKO="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){BSKO.unobserve(x.target);loadBsky(x.target)}}),{rootMargin:"500px 0px"}):null;
 new MutationObserver(()=>document.querySelectorAll(".bskx[data-bsky]:not([data-obs])").forEach(x=>{x.setAttribute("data-obs","1");if(BSKO)BSKO.observe(x);else loadBsky(x)})).observe(document.documentElement,{childList:true,subtree:true});
