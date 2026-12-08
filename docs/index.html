@@ -555,7 +555,7 @@ function ini(u){const n=(u&&u.name)||t("someone");if(u&&u.photo)return `<img cla
  return `<span class="ini" style="background:${COLORS[((u&&u.id)||0)%COLORS.length]}" aria-hidden="true">${esc([...n][0]||"?")}</span>`}
 function cmHTML(c,isRep,mod){const held=c.status==="pending";
  return `<div class="cm${isRep?" rep":""}">${ini(c.user)}<div><div class="meta"><b>${esc((c.user&&c.user.name)||t("someone"))}</b>${vbadge(c.user)}<span>· ${esc(ago(c.created*1000))}</span>${held?`<span class="held">${esc(t("cHeld"))}</span>`:""}</div>
- <p>${esc(c.text)}</p><div class="ca">${!isRep&&!mod&&ME?`<button data-c="reply" data-cid="${c.id}">${esc(t("cReply"))}</button>`:""}
+ <p>${esc(c.text)}</p><div class="ca">${!mod&&ME&&!held?`<button data-c="reply" data-cid="${c.id}">${esc(t("cReply"))}</button>`:""}
  ${ME&&!c.mine&&!mod?`<button data-c="report" data-cid="${c.id}">${esc(t("cReport"))}</button>`:""}
  ${ME&&(c.mine||ME.editor)&&!mod?`<button data-c="del" data-cid="${c.id}">${esc(t("cDelete"))}</button>`:""}
  ${mod?`<button class="ok" data-c="ok" data-cid="${c.id}">${esc(t("cApprove"))}</button><button class="rm" data-c="rm" data-cid="${c.id}">${esc(t("cRemove"))}</button>`:""}</div></div></div>`}
@@ -569,7 +569,17 @@ function tg(pid){
   :`<div class="comp"><p class="dnote">${esc(t("cSign"))}</p><button class="pbtn" data-a="signin" style="justify-self:start">${esc(t("cSignB"))}</button></div>`;
  const body=!CM[pid]?`<p class="dnote">${esc(t("cLoad"))}</p>`:vs.err?`<p class="dnote">${esc(t("cSlow"))}</p>`:!tops.length?`<p class="dnote">${esc(t("cFirst"))}</p>`
   :tops.map(c=>cmHTML(c,false)+vs.filter(r=>r.parent===c.id).map(r=>cmHTML(r,true)).join("")).join("");
- return `<section class="disc" id="disc"><h3>${esc(t("cH"))} (${ccount(pid)})</h3><p class="rules">${esc(t("cRules"))}</p>${comp}${body}</section>`}
+ return `<section class="disc" id="disc"><h3 id="cmH">${esc(t("cH"))} (${ccount(pid)})</h3><p class="rules">${esc(t("cRules"))}</p>${comp}<div id="cmlist">${body}</div></section>`}
+function cmBody(pid){const vs=CM[pid]||[];const tops=vs.filter(c=>!c.parent);
+ return !tops.length?`<p class="dnote">${esc(t("cFirst"))}</p>`:tops.map(c=>cmHTML(c,false)+vs.filter(r=>r.parent===c.id).map(r=>cmHTML(r,true)).join("")).join("")}
+/* Live discussion (8 Dec): while a post is open, new comments appear by themselves — every 5 s, slowing to 20 s
+   when nothing new comes for 2 minutes, paused when the tab is hidden. The writing box is never touched. */
+let CMLIVE=null,CMQUIET=0;
+function liveComments(){clearTimeout(CMLIVE);if(!thread)return;const pid=thread,wait=Date.now()-CMQUIET>120000?20000:5000;
+ CMLIVE=setTimeout(async()=>{if(thread!==pid)return;if(document.hidden){liveComments();return}
+  const sig=()=>(CM[pid]||[]).map(c=>c.id+c.status).join();const before=sig();await loadComments(pid);
+  if(sig()!==before&&thread===pid){CMQUIET=Date.now();const l=document.getElementById("cmlist"),h=document.getElementById("cmH");if(l)l.innerHTML=cmBody(pid);if(h)h.textContent=`${t("cH")} (${ccount(pid)})`;patchAllActs()}
+  liveComments()},wait)}
 function redrawDisc(){const el=document.getElementById("disc");if(!el||!thread)return;el.outerHTML=tg(thread);
  const ta=document.getElementById("cText");if(ta){ta.value=draft;document.getElementById("cLen").textContent=draft.length+"/1000";if(focusC){ta.focus();focusC=false}}}
 // ---------- editor: members page and badge requests (Mak, 7 Dec) ----------
@@ -779,7 +789,7 @@ async function toggleFollow(uid){if(!ME)return;const on=!FOLLOW.has(uid);on?FOLL
 
 /* Chat (8 Dec) — the 5 rules Mak agreed (RULES.md "Chat"): mutual follows only, text and links only, block and report,
    phone numbers and money words held for the editor, messages kept 6 months at most (bell reminder 2 weeks before). */
-let CHATS={chats:[],unread:0,accepted:false},CHAT=null,CHATID=null,CHATPOLL=null,MCHATS=null;
+let CHATQUIET=0,CHATS={chats:[],unread:0,accepted:false},CHAT=null,CHATID=null,CHATPOLL=null,MCHATS=null;
 async function loadChats(){if(!ME){CHATS={chats:[],unread:0,accepted:false};return paintChat()}try{CHATS=await api("/api/chats")}catch(e){}paintChat()}
 function paintChat(){document.querySelectorAll(".chatb i").forEach(i=>{const n=CHATS.unread||0;i.textContent=n>99?"99+":n;i.hidden=!n})}
 function chatIconHTML(){return ME?`<button class="bell chatb" data-a="chats" aria-label="${esc(t("chatT"))}">${svg("chat")}<i ${CHATS.unread?"":"hidden"}>${CHATS.unread||""}</i></button>`:""}
@@ -802,8 +812,11 @@ function chatBox(){const can=CHAT.mutual&&!CHAT.blocked&&!CHAT.they_blocked;
  return box}
 async function openChatWith(uid){try{const r=await api("/api/chats",{method:"POST",body:{to:uid}});await showChat(r.chat)}catch(e){if(e.status===428){view="chats";render()}else toast(e.message||t("cFail"))}}
 async function showChat(id){CHATID=id;view="chat";thread=null;await fetchChat();render();scrollMsgs();clearInterval(CHATPOLL);
- CHATPOLL=setInterval(async()=>{if(view!=="chat"||document.hidden)return;const sig=()=>(CHAT&&CHAT.messages||[]).map(m=>m.id+m.status).join();const n=sig();await fetchChat();if(sig()!==n){const box=document.getElementById("msgs");if(box)box.innerHTML=msgsHTML();scrollMsgs()}},4000)}
-async function fetchChat(){try{CHAT=await api("/api/chats/"+CHATID+"/messages");api("/api/chats/"+CHATID+"/read",{method:"POST"}).then(loadChats).catch(()=>{})}catch(e){CHAT=null}}
+ CHATQUIET=Date.now();clearTimeout(CHATPOLL);const tick=async()=>{if(view!=="chat"){return}if(document.hidden){CHATPOLL=setTimeout(tick,3000);return}const sig=()=>(CHAT&&CHAT.messages||[]).map(m=>m.id+m.status).join();const n=sig();await fetchChat();if(sig()!==n){CHATQUIET=Date.now();const box=document.getElementById("msgs");if(box)box.innerHTML=msgsHTML();scrollMsgs()}
+  CHATPOLL=setTimeout(tick,Date.now()-CHATQUIET>60000?8000:2500)};   // 2.5 s while talking, 8 s after a quiet minute
+ CHATPOLL=setTimeout(tick,2500)}
+async function fetchChat(){try{const prev=CHAT&&CHAT.messages?CHAT.messages.length:-1;CHAT=await api("/api/chats/"+CHATID+"/messages");
+ if(CHAT.messages.length!==prev&&CHAT.messages.some(m=>m.sender!==ME.id&&!m.seen))api("/api/chats/"+CHATID+"/read",{method:"POST"}).then(loadChats).catch(()=>{})}catch(e){}}
 function scrollMsgs(){const b=document.getElementById("msgs");if(b)b.scrollTop=b.scrollHeight}
 function modChatsHTML(){if(!MCHATS)return `<p class="empty">…</p>`;const h=MCHATS.held||[],r=MCHATS.reports||[];
  if(!h.length&&!r.length)return `<p class="empty">${esc(t("mChatNone"))}</p>`;
@@ -1223,7 +1236,8 @@ document.addEventListener("wheel",e=>{const f=e.target.closest&&e.target.closest
  document.addEventListener("mousemove",e=>{if(!f)return;const d=e.clientX-x;if(Math.abs(d)>5)moved=true;if(moved)f.scrollLeft=sl-d});
  document.addEventListener("mouseup",()=>{setTimeout(()=>{moved=false},0);f=null});
  document.addEventListener("click",e=>{if(moved&&e.target.closest&&e.target.closest(".feeds")){e.stopPropagation();e.preventDefault()}},true)})();
-function render(){document.body.dataset.view=thread?"thread":view;
+let LIVEFOR=null;
+function render(){document.body.dataset.view=thread?"thread":view;if(thread!==LIVEFOR){LIVEFOR=thread;CMQUIET=Date.now();if(thread)liveComments();else clearTimeout(CMLIVE)}
  const ta0=document.getElementById("cText");const hadF=ta0&&document.activeElement===ta0;const sel=ta0?[ta0.selectionStart,ta0.selectionEnd]:null;
  render2();
  if(!LIVE)document.querySelectorAll(".tgembed[data-tg]").forEach(el=>el.setAttribute("data-obs","1"));   // test mode: no Telegram
@@ -1262,7 +1276,7 @@ function render2(){
  document.getElementById("feedList").innerHTML=Object.entries(TOP).map(([k,v])=>`<button class="fd" data-topic="${k}"><i style="background:${v.c}">${esc(v.en[0])}</i><span>${esc(v[lang])}<small>${POSTS.filter(p=>p.topic===k&&!(p.key&&FLAGS[p.key]==="removed")).length+UPOSTS.filter(p=>p.topic===k&&p.status!=="pending").length} ${lang==="km"?"ប៉ុស្តិ៍":"posts"}</small></span></button>`).join("");
 }
 document.addEventListener("submit",async e=>{if(e.target.id!=="chForm")return;e.preventDefault();const ta=document.getElementById("chText"),text=ta.value.trim();if(!text)return;
- ta.disabled=true;try{const r=await api("/api/chats/"+CHATID+"/messages",{method:"POST",body:{text}});CHAT.messages.push(r.message);if(r.message.status==="held")toast(t("chHeldT"));const box=document.getElementById("msgs");if(box)box.innerHTML=msgsHTML();ta.value="";ta.disabled=false;ta.focus();scrollMsgs()}
+ ta.disabled=true;try{const r=await api("/api/chats/"+CHATID+"/messages",{method:"POST",body:{text}});CHAT.messages.push(r.message);CHATQUIET=Date.now();if(r.message.status==="held")toast(t("chHeldT"));const box=document.getElementById("msgs");if(box)box.innerHTML=msgsHTML();ta.value="";ta.disabled=false;ta.focus();scrollMsgs()}
  catch(err){ta.disabled=false;toast(err.message||t("cFail"))}});
 document.addEventListener("submit",async e=>{if(e.target.id!=="annForm")return;e.preventDefault();
  const km=document.getElementById("annKm").value.trim(),en=document.getElementById("annEn").value.trim(),link=document.getElementById("annLink").value.trim();
@@ -1313,7 +1327,9 @@ document.addEventListener("click",e=>{
 document.addEventListener("input",e=>{if(e.target.id==="mq"){MQ=e.target.value;clearTimeout(window.__mqt);window.__mqt=setTimeout(()=>loadMembers().then(drawMembers),300);return}if(e.target.id==="cText"){draft=e.target.value;const l=document.getElementById("cLen");if(l)l.textContent=draft.length+"/1000"}});
 async function comment(a,cid,pid){
  if(a==="unreply"){replyTo=null;redrawDisc();return}
- if(a==="reply"){replyTo=+cid;focusC=true;redrawDisc();return}
+ if(a==="reply"){replyTo=+cid;const rc=(CM[thread]||[]).find(c=>c.id==cid);
+  if(rc&&rc.parent&&rc.user&&rc.user.name&&!draft.startsWith("@"))draft="@"+rc.user.name+" "+draft;   // replying to a reply: name it
+  focusC=true;redrawDisc();return}
  try{
   if(a==="post"){const text=draft.trim();if(!text||cmBusy)return;cmBusy=true;redrawDisc();
    const r=await api("/api/comments",{method:"POST",body:{story:pid,parent:replyTo||null,text}});
@@ -1353,6 +1369,8 @@ Promise.race([Promise.all([radarIn,postsIn,sportIn]),new Promise(r=>setTimeout(r
 // App-like (Mak, 7 Dec: "no refresh button"): quiet sync every minute and when the reader comes back to the tab —
 // counts and story edits update in place, new posts/stories wait behind the "↑ New posts" button, and a new version
 // of the site is switched in when the reader returns to the tab (same page and scroll position).
+setInterval(()=>{if(!document.hidden&&!BOOTING&&ME){loadChats();loadNotes()}},20000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ME&&!BOOTING){loadChats();loadNotes();if(thread){CMQUIET=Date.now();liveComments()}}});
 async function syncQuiet(){if(document.hidden||BOOTING)return;await Promise.all([loadCounts(),loadFlags(true),loadNotes(),loadChats()]);patchAllActs();POSTS.forEach(p=>{if(p.key)patchTop(p)});checkNew();checkVersion()}
 let VER=null,NEWVER=false;
 async function checkVersion(){try{const r=await fetch(location.pathname.replace(/[^/]*$/,"")+"index.html",{method:"HEAD",cache:"no-cache"});

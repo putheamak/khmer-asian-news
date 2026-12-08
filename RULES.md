@@ -217,3 +217,10 @@ When Mak gives a new rule, add it here (with the date) in the same session.
 - The rules are shown in full and must be accepted ("ខ្ញុំយល់ និងយល់ព្រម") before the first chat, are in the Terms and
   Privacy pages, and a short reminder sits at the top of every chat. Never weaken these without asking Mak.
 
+
+## Discussion and chat speed (Mak, 8 Dec 22:21)
+- Every comment has Reply (replies to replies stay in the same thread, start with "@name", and that person is told).
+  Report shows on other people's comments, Delete on your own (the editor sees Delete on all).
+- An open discussion updates by itself: every 5 s, every 20 s after 2 quiet minutes, paused when the tab is hidden;
+  the writing box is never touched. Open chat: every 2.5 s, 8 s after a quiet minute. Bell and chat counts: every 20 s
+  and at once when you come back to the tab.

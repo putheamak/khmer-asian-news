@@ -640,10 +640,11 @@ async function createComment(req, env, me) {
   const db = env.DB;
   const day = await db.prepare("SELECT COUNT(*) AS n FROM comments WHERE user_id = ? AND created > ?").bind(me.id, now() - DAY).first();
   if (day.n >= COMMENTS_PER_DAY && !isEditor(me, env)) throw fail(`limit: ${COMMENTS_PER_DAY} comments a day`, 429);
-  let parent = b.parent ? Number(b.parent) : null;
-  if (parent) {
-    const pc = await db.prepare("SELECT story FROM comments WHERE id = ?").bind(parent).first();
+  let parent = b.parent ? Number(b.parent) : null, replyTo = null;
+  if (parent) {   // a reply to a reply joins the same thread (2 levels on screen, like Facebook); its writer is told
+    const pc = await db.prepare("SELECT id, story, parent, user_id FROM comments WHERE id = ?").bind(parent).first();
     if (!pc || pc.story !== story) parent = null;
+    else { replyTo = pc.user_id; if (pc.parent) parent = pc.parent; }
   }
   const why = isEditor(me, env) ? null : commentHold(text);
   const r = await db.prepare("INSERT INTO comments (story, parent, user_id, text, status, held_why, created) VALUES (?, ?, ?, ?, ?, ?, ?)")
@@ -651,8 +652,8 @@ async function createComment(req, env, me) {
   const c = await db.prepare(`${COMMENT_SQL} WHERE c.id = ?`).bind(r.meta.last_row_id).first();
   if (!why) {
     const snip = text.slice(0, 120);
-    const pa = parent ? await db.prepare("SELECT user_id FROM comments WHERE id = ?").bind(parent).first() : null;
-    if (pa) await notify(env, pa.user_id, "reply", me.id, story, snip);
+    const pa = parent ? { user_id: replyTo } : null;
+    if (pa && pa.user_id) await notify(env, pa.user_id, "reply", me.id, story, snip);
     const owner = await storyOwner(env, story);
     if (owner && (!pa || owner !== pa.user_id)) await notify(env, owner, "comment", me.id, story, snip);
   }
