@@ -200,7 +200,7 @@ When Mak gives a new rule, add it here (with the date) in the same session.
 ## Follow and the bell (Mak, 8 Dec)
 - Follow: "· តាមដាន" next to a member's name on posts, a Follow / Following button and follower counts on profiles,
   and a "តាមដាន" (Following) tab on the home page with posts from people you follow. Up to 200 follows a day.
-- Bell (top right): notifications for follows, likes and reposts of your post (once per person), comments and
+- Bell (top right; the "write an announcement" box is a small editor-only button, 8 Dec): notifications for follows, likes and reposts of your post (once per person), comments and
   replies, your post approved or removed, badge decisions; plus announcements from the editor to all readers
   (written from the bell page; readers who are not signed in see announcements only). Red count = unread;
   opening the bell marks them read. Checked every minute while the site is open.
