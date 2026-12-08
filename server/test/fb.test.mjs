@@ -52,3 +52,21 @@ test("editor alerts: message when something new waits; nothing when quiet; eveni
   r = await editorAlerts(env, Date.UTC(2026, 11, 7, 14, 47), send);
   assert.equal(r.sent, 1); assert.match(sent[1][1], /today/); assert.match(sent[1][1], /4 new member/);
 });
+
+test("chat retention: bell reminder 2 weeks before, deleted after 6 months", async () => {
+  const { chatRetention } = await import("../src/index.js");
+  const DAY = 86400, t = Math.floor(Date.now() / 1000);
+  const msgs = [{ id: 1, chat_id: 7, created: t - 170 * DAY }, { id: 2, chat_id: 7, created: t - 181 * DAY }, { id: 3, chat_id: 7, created: t - 10 * DAY }];
+  const notes = [], chats = [{ id: 7, a: 1, b: 2, warned: 0 }];
+  const env = { DB: { prepare(sql) { const q = { args: [], bind(...x) { q.args = x; return q; },
+    async all() { if (/GROUP BY c.id/.test(sql)) { const lim = q.args[0]; const due = msgs.filter((m) => m.created <= lim && m.created > chats[0].warned);
+        return { results: due.length ? [{ id: 7, a: 1, b: 2, oldest: Math.min(...due.map((m) => m.created)), newest_due: Math.max(...due.map((m) => m.created)) }] : [] }; } return { results: [] }; },
+    async first() { return null; },
+    async run() { if (sql.startsWith("INSERT INTO notes")) notes.push(q.args); if (sql.startsWith("UPDATE chats SET warned")) chats[0].warned = q.args[0];
+      if (sql.startsWith("DELETE FROM messages")) { const n = msgs.length; for (let i = msgs.length - 1; i >= 0; i--) if (msgs[i].created <= q.args[0]) msgs.splice(i, 1); return { meta: { changes: n - msgs.length } }; }
+      return { meta: { changes: 0 } }; } }; return q; } } };
+  const r = await chatRetention(env, Date.now());
+  assert.equal(r.warned, 1); assert.equal(notes.length, 2); assert.equal(notes[0][1], "chat_expiring");
+  assert.equal(r.deleted, 1); assert.equal(msgs.length, 2);
+  assert.equal((await chatRetention(env, Date.now())).warned, 0);   // told once, not every day
+});

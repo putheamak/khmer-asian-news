@@ -204,4 +204,16 @@ When Mak gives a new rule, add it here (with the date) in the same session.
   replies, your post approved or removed, badge decisions; plus announcements from the editor to all readers
   (written from the bell page; readers who are not signed in see announcements only). Red count = unread;
   opening the bell marks them read. Checked every minute while the site is open.
-- Chat (private messages) is NOT built yet: waiting for Mak's decisions on the rules (see HANDOVER 8 Dec).
+
+## Chat (Mak agreed, 8 Dec 21:59) — the 5 rules, shown to every member before their first chat
+1. Mutual follow only: you can message someone only when you both follow each other.
+2. Text and links only (no photos or files).
+3. Block and report on every chat. Only a reported chat lets the editor see its latest 30 messages; otherwise
+   nobody, including the editor, reads private messages.
+4. Same checks as posts: messages with a phone number or money/transfer words are held until the editor lets them
+   through (Moderation → សារ). New members: 30 messages a day; trusted members: 300.
+5. Messages are kept on Cloudflare for 6 months at most, then deleted automatically (daily at 09:47 Cambodia).
+   Each member gets a bell notice at least 2 weeks before their old messages are deleted.
+- The rules are shown in full and must be accepted ("ខ្ញុំយល់ និងយល់ព្រម") before the first chat, are in the Terms and
+  Privacy pages, and a short reminder sits at the top of every chat. Never weaken these without asking Mak.
+

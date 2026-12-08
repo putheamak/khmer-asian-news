@@ -47,7 +47,8 @@ export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil(startJob(event.scheduledTime, env));
     ctx.waitUntil(fixFbLinks(env).catch((e) => console.log("fb links", e)));
-    ctx.waitUntil(editorAlerts(env, event.scheduledTime).catch((e) => console.log("alerts", e)));  // share links not resolved yet: retry hourly
+    ctx.waitUntil(editorAlerts(env, event.scheduledTime).catch((e) => console.log("alerts", e)));
+    if (new Date(event.scheduledTime).getUTCHours() === 2) ctx.waitUntil(chatRetention(env, event.scheduledTime).catch((e) => console.log("chat retention", e)));  // share links not resolved yet: retry hourly
   },
   async fetch(req, env) {
     const origin = req.headers.get("Origin") || "";
@@ -129,6 +130,10 @@ async function route(req, env) {
   if (me.banned) throw fail("this account cannot post", 403);
   if (m === "GET" && p === "/api/feed") return followingFeed(url, env, me);
   if (m === "GET" && p === "/api/notifications") return listNotes(env, me);
+  if (m === "POST" && p === "/api/chat/accept") { await env.DB.prepare("INSERT OR IGNORE INTO chat_ok (user_id, created) VALUES (?, ?)").bind(me.id, now()).run(); return json({ ok: true }); }
+  if (m === "GET" && p === "/api/chats") return listChats(env, me);
+  if (m === "POST" && p === "/api/chats") return openChat(req, env, me);
+  if ((mm = p.match(/^\/api\/chats\/(\d+)\/(messages|read|block|report)$/))) return chatAction(req, env, me, +mm[1], mm[2], url);
   if (m === "POST" && p === "/api/notifications/seen") return seenNotes(env, me);
   if (m === "POST" && (mm = p.match(/^\/api\/follow\/(\d+)$/))) return follow(req, env, me, +mm[1]);
   if (m === "POST" && p === "/api/posts") return createPost(req, env, me);
@@ -144,6 +149,8 @@ async function route(req, env) {
   if (!isEditor(me, env)) throw fail("editors only", 403);
   if (m === "GET" && p === "/api/mod") return modQueue(env);
   if (m === "POST" && p === "/api/announcements") return announce(req, env);
+  if (m === "GET" && p === "/api/mod/chats") return modChats(env);
+  if (m === "POST" && (mm = p.match(/^\/api\/mod\/chats\/(report|message)\/(\d+)$/))) return modChatAction(req, env, me, mm[1], +mm[2]);
   if (m === "DELETE" && (mm = p.match(/^\/api\/announcements\/(\d+)$/))) {
     await env.DB.prepare("UPDATE announcements SET removed = 1 WHERE id = ?").bind(+mm[1]).run();
     return json({ ok: true });
@@ -341,8 +348,9 @@ async function profile(req, env, id) {
     .bind(...ids).all()).results.map((r) => shape(r, env)) : [];
   const fc = await env.DB.prepare(`SELECT (SELECT COUNT(*) FROM follows f JOIN users x ON x.id = f.follower WHERE f.followee = ?1 AND x.banned = 0) AS followers,
       (SELECT COUNT(*) FROM follows f JOIN users x ON x.id = f.followee WHERE f.follower = ?1 AND x.banned = 0) AS following,
-      (SELECT 1 FROM follows WHERE follower = ?2 AND followee = ?1) AS mine`).bind(id, me ? me.id : -1).first();
-  const out = { user: { ...publicUser(u, env, !!me && me.id === id), followers: fc.followers, following: fc.following, i_follow: !!fc.mine },
+      (SELECT 1 FROM follows WHERE follower = ?2 AND followee = ?1) AS mine,
+      (SELECT 1 FROM follows WHERE follower = ?1 AND followee = ?2) AS back`).bind(id, me ? me.id : -1).first();
+  const out = { user: { ...publicUser(u, env, !!me && me.id === id), followers: fc.followers, following: fc.following, i_follow: !!fc.mine, follows_me: !!fc.back },
     posts: results.map((r) => shape(r, env)), reposts: rp.results, reposted_posts: rposts };
   if (!(me && me.id === id)) for (const k of ["editor", "approved", "setup"]) delete out.user[k];
   return json(out);
@@ -703,6 +711,11 @@ async function deleteMe(req, env, me) {
     db.prepare("DELETE FROM follows WHERE follower = ?1 OR followee = ?1").bind(uid),
     db.prepare("DELETE FROM notes WHERE user_id = ?1 OR actor_id = ?1").bind(uid),
     db.prepare("DELETE FROM ann_seen WHERE user_id = ?").bind(uid),
+    db.prepare("DELETE FROM messages WHERE chat_id IN (SELECT id FROM chats WHERE a = ?1 OR b = ?1)").bind(uid),
+    db.prepare("DELETE FROM chat_reports WHERE chat_id IN (SELECT id FROM chats WHERE a = ?1 OR b = ?1)").bind(uid),
+    db.prepare("DELETE FROM chats WHERE a = ?1 OR b = ?1").bind(uid),
+    db.prepare("DELETE FROM chat_blocks WHERE blocker = ?1 OR blocked = ?1").bind(uid),
+    db.prepare("DELETE FROM chat_ok WHERE user_id = ?").bind(uid),
     me.banned ? db.prepare("UPDATE users SET name = '(deleted)', username = NULL, photo = NULL WHERE id = ?").bind(uid)
       : db.prepare("DELETE FROM users WHERE id = ?").bind(uid),
     db.prepare("DELETE FROM mod_notes WHERE user_id = ? AND ? = 0").bind(uid, me.banned ? 1 : 0),
@@ -815,12 +828,16 @@ export async function editorAlerts(env, time = Date.now(), send = tgSend) {
       (SELECT COUNT(*) FROM comments WHERE status = 'pending' AND created > ?1) AS comments,
       (SELECT COUNT(*) FROM reports WHERE created > ?1) AS reports,
       (SELECT COUNT(*) FROM badge_requests WHERE status = 'pending' AND created > ?1) AS badges,
+      (SELECT COUNT(*) FROM chat_reports WHERE created > ?1) AS chatrep,
+      (SELECT COUNT(*) FROM messages WHERE status = 'held' AND created > ?1) AS held,
       (SELECT COUNT(*) FROM posts WHERE status = 'pending') AS waiting`).bind(last).first();
   const lines = [];
   if (n.posts) lines.push(`⏳ ${n.posts} new post(s) waiting for you`);
   if (n.comments) lines.push(`💬 ${n.comments} new comment(s) waiting`);
   if (n.reports) lines.push(`⚑ ${n.reports} new report(s) from readers`);
   if (n.badges) lines.push(`🛡 ${n.badges} new verified-badge request(s)`);
+  if (n.chatrep) lines.push(`🚩 ${n.chatrep} chat report(s)`);
+  if (n.held) lines.push(`✉️ ${n.held} chat message(s) held (phone number / money words)`);
   const evening = new Date(time).getUTCHours() === 14;
   let text = "";
   if (lines.length) text = `Khmer-Asian News — moderation\n${lines.join("\n")}\n(${n.waiting} post(s) waiting in total)\nOpen: ${site}#mod`;
@@ -1089,4 +1106,146 @@ async function seenNotes(env, me) {
   const a = await env.DB.prepare("SELECT MAX(id) AS m FROM announcements").first();
   await env.DB.prepare("INSERT INTO ann_seen (user_id, last_id) VALUES (?, ?) ON CONFLICT(user_id) DO UPDATE SET last_id = excluded.last_id").bind(me.id, a.m || 0).run();
   return json({ ok: true });
+}
+
+
+// ---------- chat (8 Dec) — the 5 rules Mak agreed: see RULES.md "Chat" ----------
+const CHAT_KEEP = 180 * DAY;            // messages are kept 6 months at most
+const CHAT_WARN = 14 * DAY;             // members are told in the bell 2 weeks before
+const MONEY = ["ផ្ទេរលុយ", "ផ្ទេរប្រាក់", "ខ្ចីលុយ", "កម្ចី", "បង់ប្រាក់", "ឈ្នះរង្វាន់", "លេខគណនី", "គណនីធនាគារ", "វិនិយោគ", "ចំណេញ",
+  "aba", "acleda", "wing bank", "western union", "usdt", "crypto", "bitcoin", "loan", "deposit", "send money", "transfer money",
+  "bank account", "account number", "otp", "prize", "investment", "profit"];
+export function chatHoldReason(text) {
+  const t = text.toLowerCase();
+  if (PHONE.test(text)) return "phone number";
+  if (MONEY.some((w) => t.includes(w))) return "money words";
+  return null;
+}
+const pair = (x, y) => (x < y ? [x, y] : [y, x]);
+async function mutual(env, x, y) {
+  const r = await env.DB.prepare("SELECT (SELECT 1 FROM follows WHERE follower = ?1 AND followee = ?2) AS ab, (SELECT 1 FROM follows WHERE follower = ?2 AND followee = ?1) AS ba").bind(x, y).first();
+  return !!(r.ab && r.ba);
+}
+async function blockedEither(env, x, y) {
+  return !!(await env.DB.prepare("SELECT 1 FROM chat_blocks WHERE (blocker = ?1 AND blocked = ?2) OR (blocker = ?2 AND blocked = ?1)").bind(x, y).first());
+}
+async function chatAccepted(env, me) {
+  return !!(await env.DB.prepare("SELECT 1 FROM chat_ok WHERE user_id = ?").bind(me.id).first());
+}
+async function listChats(env, me) {
+  const { results } = await env.DB.prepare(`SELECT c.id, c.last_at, CASE WHEN c.a = ?1 THEN c.b ELSE c.a END AS other,
+      u.name, u.username, u.photo, bd.kind AS badge,
+      (SELECT text FROM messages WHERE chat_id = c.id AND (status = 'sent' OR sender = ?1) ORDER BY id DESC LIMIT 1) AS last_text,
+      (SELECT COUNT(*) FROM messages WHERE chat_id = c.id AND sender != ?1 AND status = 'sent' AND seen = 0) AS unread,
+      (SELECT 1 FROM chat_blocks WHERE blocker = ?1 AND blocked = (CASE WHEN c.a = ?1 THEN c.b ELSE c.a END)) AS i_blocked
+    FROM chats c JOIN users u ON u.id = (CASE WHEN c.a = ?1 THEN c.b ELSE c.a END) LEFT JOIN badges bd ON bd.user_id = u.id
+    WHERE (c.a = ?1 OR c.b = ?1) AND u.banned = 0 ORDER BY c.last_at DESC LIMIT 100`).bind(me.id).all();
+  const chats = results.map((r) => ({ id: r.id, last_at: r.last_at, last_text: r.last_text, unread: r.unread, i_blocked: !!r.i_blocked,
+    user: { id: r.other, name: r.name, username: r.username, photo: r.photo, badge: r.badge || null } }));
+  return json({ chats, unread: chats.reduce((n, c) => n + c.unread, 0), accepted: await chatAccepted(env, me) });
+}
+async function openChat(req, env, me) {
+  const { to } = await req.json().catch(() => ({}));
+  const other = Number(to);
+  if (!other || other === me.id) throw fail("choose someone to message");
+  if (!(await chatAccepted(env, me))) throw fail("please read and accept the chat rules first", 428);
+  const u = await env.DB.prepare("SELECT id FROM users WHERE id = ? AND banned = 0").bind(other).first();
+  if (!u) throw fail("not found", 404);
+  if (!(await mutual(env, me.id, other))) throw fail("you can message someone only when you both follow each other", 403);
+  if (await blockedEither(env, me.id, other)) throw fail("you cannot message this member", 403);
+  const [a, b] = pair(me.id, other);
+  await env.DB.prepare("INSERT OR IGNORE INTO chats (a, b, created, last_at) VALUES (?, ?, ?, ?)").bind(a, b, now(), now()).run();
+  const c = await env.DB.prepare("SELECT id FROM chats WHERE a = ? AND b = ?").bind(a, b).first();
+  return json({ chat: c.id });
+}
+async function chatAction(req, env, me, id, what, url) {
+  const c = await env.DB.prepare("SELECT * FROM chats WHERE id = ? AND (a = ?2 OR b = ?2)").bind(id, me.id).first();
+  if (!c) throw fail("not found", 404);
+  const other = c.a === me.id ? c.b : c.a;
+  if (what === "messages" && req.method === "GET") {
+    const after = Number(url.searchParams.get("after")) || 0;
+    const { results } = await env.DB.prepare(`SELECT id, sender, text, created, status, seen FROM messages WHERE chat_id = ? AND id > ?
+        AND (status = 'sent' OR (status = 'held' AND sender = ?)) ORDER BY id DESC LIMIT 100`).bind(id, after, me.id).all();
+    const ou = await env.DB.prepare(`SELECT u.id, u.name, u.username, u.photo, bd.kind AS badge FROM users u LEFT JOIN badges bd ON bd.user_id = u.id WHERE u.id = ?`).bind(other).first();
+    return json({ messages: results.reverse(), user: ou, mutual: await mutual(env, me.id, other),
+      blocked: !!(await env.DB.prepare("SELECT 1 FROM chat_blocks WHERE blocker = ? AND blocked = ?").bind(me.id, other).first()),
+      they_blocked: !!(await env.DB.prepare("SELECT 1 FROM chat_blocks WHERE blocker = ? AND blocked = ?").bind(other, me.id).first()) });
+  }
+  if (req.method !== "POST") throw fail("not found", 404);
+  const b = await req.json().catch(() => ({}));
+  if (what === "messages") {
+    if (!(await chatAccepted(env, me))) throw fail("please read and accept the chat rules first", 428);
+    const text = String(b.text || "").trim().slice(0, 1000);
+    if (!text) throw fail("write a message first");
+    if (b.media || b.file) throw fail("chat is text and links only");
+    if (!(await mutual(env, me.id, other))) throw fail("you can message someone only when you both follow each other", 403);
+    if (await blockedEither(env, me.id, other)) throw fail("you cannot message this member", 403);
+    const limit = me.trusted ? 300 : 30;
+    const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM messages WHERE sender = ? AND created > ?").bind(me.id, now() - DAY).first();
+    if (n.n >= limit) throw fail(`limit: ${limit} messages a day`, 429);
+    const why = chatHoldReason(text);
+    const r = await env.DB.prepare("INSERT INTO messages (chat_id, sender, text, created, status, held_why) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(id, me.id, text, now(), why ? "held" : "sent", why).run();
+    if (!why) await env.DB.prepare("UPDATE chats SET last_at = ? WHERE id = ?").bind(now(), id).run();
+    return json({ message: { id: r.meta.last_row_id, sender: me.id, text, created: now(), status: why ? "held" : "sent", held_why: why } }, 201);
+  }
+  if (what === "read") {
+    await env.DB.prepare("UPDATE messages SET seen = 1 WHERE chat_id = ? AND sender != ? AND seen = 0").bind(id, me.id).run();
+    return json({ ok: true });
+  }
+  if (what === "block") {
+    if (b.on === false) await env.DB.prepare("DELETE FROM chat_blocks WHERE blocker = ? AND blocked = ?").bind(me.id, other).run();
+    else await env.DB.prepare("INSERT OR IGNORE INTO chat_blocks (blocker, blocked, created) VALUES (?, ?, ?)").bind(me.id, other, now()).run();
+    return json({ blocked: b.on !== false });
+  }
+  if (what === "report") {
+    await env.DB.prepare("INSERT INTO chat_reports (chat_id, reporter, reason, created) VALUES (?, ?, ?, ?)").bind(id, me.id, String(b.reason || "").slice(0, 300), now()).run();
+    return json({ ok: true });
+  }
+  throw fail("not found", 404);
+}
+// Editor: only reported chats (last 30 messages) and messages held by the automatic check. Nothing else is shown.
+async function modChats(env) {
+  const reps = (await env.DB.prepare(`SELECT r.id, r.chat_id, r.reason, r.created, r.reporter, u.name AS reporter_name, c.a, c.b
+      FROM chat_reports r JOIN chats c ON c.id = r.chat_id JOIN users u ON u.id = r.reporter WHERE r.status = 'open' ORDER BY r.id DESC LIMIT 30`).all()).results;
+  const out = [];
+  for (const r of reps) {
+    const msgs = (await env.DB.prepare(`SELECT m.id, m.sender, u.name, m.text, m.created, m.status FROM messages m JOIN users u ON u.id = m.sender
+        WHERE m.chat_id = ? ORDER BY m.id DESC LIMIT 30`).bind(r.chat_id).all()).results.reverse();
+    const names = await env.DB.prepare("SELECT id, name FROM users WHERE id IN (?, ?)").bind(r.a, r.b).all();
+    out.push({ ...r, people: names.results, messages: msgs });
+  }
+  const held = (await env.DB.prepare(`SELECT m.id, m.chat_id, m.sender, u.name, m.text, m.held_why, m.created FROM messages m JOIN users u ON u.id = m.sender
+      WHERE m.status = 'held' ORDER BY m.id LIMIT 100`).all()).results;
+  return json({ reports: out, held });
+}
+async function modChatAction(req, env, me, kind, id) {
+  const { action } = await req.json().catch(() => ({}));
+  if (kind === "message") {
+    if (action === "approve") {
+      const m = await env.DB.prepare("SELECT chat_id FROM messages WHERE id = ? AND status = 'held'").bind(id).first();
+      await env.DB.prepare("UPDATE messages SET status = 'sent', held_why = NULL WHERE id = ? AND status = 'held'").bind(id).run();
+      if (m) await env.DB.prepare("UPDATE chats SET last_at = ? WHERE id = ?").bind(now(), m.chat_id).run();
+    } else if (action === "remove") await env.DB.prepare("UPDATE messages SET status = 'removed' WHERE id = ?").bind(id).run();
+    else throw fail("action: approve or remove");
+  } else {
+    if (action !== "done") throw fail("action: done");
+    await env.DB.prepare("UPDATE chat_reports SET status = 'done' WHERE id = ?").bind(id).run();
+  }
+  await logMod(env, me.id, "chat_" + kind + "_" + action, null, null, String(id));
+  return json({ ok: true });
+}
+// Daily: tell members 2 weeks before old messages are deleted (bell), then delete messages older than 6 months.
+export async function chatRetention(env, time = Date.now()) {
+  const t = Math.floor(time / 1000), db = env.DB;
+  const soon = (await db.prepare(`SELECT c.id, c.a, c.b, MIN(m.created) AS oldest, MAX(m.created) AS newest_due FROM chats c JOIN messages m ON m.chat_id = c.id
+      WHERE m.created <= ?1 AND m.created > c.warned GROUP BY c.id`).bind(t - CHAT_KEEP + CHAT_WARN).all()).results;
+  for (const c of soon) {
+    const day = new Date((c.oldest + CHAT_KEEP) * 1000).toISOString().slice(0, 10);
+    for (const [u, o] of [[c.a, c.b], [c.b, c.a]]) await notify(env, u, "chat_expiring", o, null, day);
+    await db.prepare("UPDATE chats SET warned = ? WHERE id = ?").bind(c.newest_due, c.id).run();
+  }
+  const del = await db.prepare("DELETE FROM messages WHERE created <= ?").bind(t - CHAT_KEEP).run();
+  await db.prepare("DELETE FROM chat_reports WHERE created <= ?").bind(t - CHAT_KEEP).run();
+  return { warned: soon.length, deleted: del.meta.changes };
 }

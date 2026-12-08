@@ -216,3 +216,45 @@ CREATE TABLE IF NOT EXISTS ann_seen (
   user_id    INTEGER PRIMARY KEY,
   last_id    INTEGER NOT NULL
 );
+
+-- Chat (8 Dec, Mak agreed the 5 rules): mutual follows only, text and links only, block/report,
+-- same checks as posts, messages kept 6 months at most (bell reminder 2 weeks before).
+CREATE TABLE IF NOT EXISTS chats (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  a          INTEGER NOT NULL,          -- smaller user id
+  b          INTEGER NOT NULL,          -- larger user id
+  created    INTEGER NOT NULL,
+  last_at    INTEGER NOT NULL,
+  warned     INTEGER NOT NULL DEFAULT 0,  -- messages up to this time were announced for deletion
+  UNIQUE (a, b)
+);
+CREATE TABLE IF NOT EXISTS messages (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  chat_id    INTEGER NOT NULL,
+  sender     INTEGER NOT NULL,
+  text       TEXT NOT NULL,
+  created    INTEGER NOT NULL,
+  status     TEXT NOT NULL DEFAULT 'sent',   -- sent | held (phone number / money words, editor checks) | removed
+  held_why   TEXT,
+  seen       INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS messages_chat ON messages (chat_id, id);
+CREATE INDEX IF NOT EXISTS messages_time ON messages (created);
+CREATE TABLE IF NOT EXISTS chat_blocks (
+  blocker    INTEGER NOT NULL,
+  blocked    INTEGER NOT NULL,
+  created    INTEGER NOT NULL,
+  PRIMARY KEY (blocker, blocked)
+);
+CREATE TABLE IF NOT EXISTS chat_reports (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  chat_id    INTEGER NOT NULL,
+  reporter   INTEGER NOT NULL,
+  reason     TEXT,
+  created    INTEGER NOT NULL,
+  status     TEXT NOT NULL DEFAULT 'open'    -- open | done
+);
+CREATE TABLE IF NOT EXISTS chat_ok (
+  user_id    INTEGER PRIMARY KEY,           -- accepted the chat rules
+  created    INTEGER NOT NULL
+);

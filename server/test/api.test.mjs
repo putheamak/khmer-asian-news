@@ -385,3 +385,47 @@ test("follow, following feed, and the bell", async () => {
   assert.equal((await api("/api/announcements", { method: "POST", token: a, body: { text_km: "x" } })).status, 403);   // editor only
   assert.equal((await api(`/api/follow/${meB.id}`, { method: "POST", token: a, body: { on: false } })).data.followers, 0);
 });
+
+test("chat: mutual follow only, rules first, block, report, held money/phone words", async () => {
+  const a = await signIn(820000 + run, "Vanna");
+  const b = await signIn(830000 + run, "Rotha");
+  const c = await signIn(840000 + run, "Stranger");
+  const editor = await signIn(1001, "Mak");
+  const id = async (tok) => (await api("/api/me", { token: tok })).data.user.id;
+  const A = await id(a), B = await id(b);
+  assert.equal((await api("/api/chats", { method: "POST", token: a, body: { to: B } })).status, 428);   // rules not accepted
+  await api("/api/chat/accept", { method: "POST", token: a });
+  await api("/api/chat/accept", { method: "POST", token: b });
+  await api("/api/chat/accept", { method: "POST", token: c });
+  await api(`/api/follow/${B}`, { method: "POST", token: a, body: { on: true } });
+  assert.equal((await api("/api/chats", { method: "POST", token: a, body: { to: B } })).status, 403);   // B does not follow back
+  await api(`/api/follow/${A}`, { method: "POST", token: b, body: { on: true } });
+  const chat = (await api("/api/chats", { method: "POST", token: a, body: { to: B } })).data.chat;
+  assert.ok(chat);
+  assert.equal((await api(`/api/chats/${chat}/messages`, { method: "POST", token: a, body: { text: "Hi Rotha, see https://example.com" } })).data.message.status, "sent");
+  assert.equal((await api(`/api/chats/${chat}/messages`, { method: "POST", token: a, body: { text: "call me 012 345 678" } })).data.message.status, "held");
+  assert.equal((await api(`/api/chats/${chat}/messages`, { method: "POST", token: a, body: { text: "send money by ABA please" } })).data.message.status, "held");
+  // B sees only the sent message; A sees all three (two waiting)
+  assert.equal((await api(`/api/chats/${chat}/messages`, { token: b })).data.messages.length, 1);
+  assert.equal((await api(`/api/chats/${chat}/messages`, { token: a })).data.messages.length, 3);
+  assert.equal((await api("/api/chats", { token: b })).data.unread, 1);
+  await api(`/api/chats/${chat}/read`, { method: "POST", token: b });
+  assert.equal((await api("/api/chats", { token: b })).data.unread, 0);
+  // a stranger cannot read or write it
+  assert.equal((await api(`/api/chats/${chat}/messages`, { token: c })).status, 404);
+  // editor: held messages; approve one
+  const mod = (await api("/api/mod/chats", { token: editor })).data;
+  const held = mod.held.filter((m) => m.chat_id === chat);
+  assert.equal(held.length, 2);
+  await api(`/api/mod/chats/message/${held[0].id}`, { method: "POST", token: editor, body: { action: "approve" } });
+  assert.equal((await api(`/api/chats/${chat}/messages`, { token: b })).data.messages.length, 2);
+  assert.equal((await api("/api/mod/chats", { token: a })).status, 403);   // members cannot see it
+  // report: the editor sees that chat
+  await api(`/api/chats/${chat}/report`, { method: "POST", token: b, body: { reason: "spam" } });
+  assert.ok((await api("/api/mod/chats", { token: editor })).data.reports.some((r) => r.chat_id === chat && r.messages.length >= 2));
+  // block: nobody can write
+  await api(`/api/chats/${chat}/block`, { method: "POST", token: b, body: { on: true } });
+  assert.equal((await api(`/api/chats/${chat}/messages`, { method: "POST", token: a, body: { text: "hello?" } })).status, 403);
+  await api(`/api/chats/${chat}/block`, { method: "POST", token: b, body: { on: false } });
+  assert.equal((await api(`/api/chats/${chat}/messages`, { method: "POST", token: a, body: { text: "hello again" } })).status, 201);
+});
