@@ -1,0 +1,81 @@
+[
+ {
+  "visit": "first",
+  "first_post_s": 1.34,
+  "requests": 22,
+  "kB": 720,
+  "kB_by_host": {
+   "images.unsplash.com": 266,
+   "putheamak.github.io": 170,
+   "cdn.bsky.app": 114,
+   "fonts.gstatic.com": 89,
+   "embed.bsky.app": 67,
+   "khmerasian-api.putheamak.workers.dev": 11,
+   "public.api.bsky.app": 2,
+   "fonts.googleapis.com": 1
+  },
+  "layout_jumps_cls": 0.042,
+  "frozen_ms": 400,
+  "freezes": 2,
+  "posts_drawn": 15,
+  "page_elements": 1316,
+  "biggest_jumps": [
+   {
+    "v": 0.042,
+    "t": 12411,
+    "src": [
+     "DIV.actw in ARTICLE.post.up 767\u21920",
+     "DIV.tags in ARTICLE.post.up 738\u21920",
+     "ARTICLE.post in ARTICLE.post 829\u21920"
+    ]
+   }
+  ],
+  "facebook_boxes": [],
+  "scrollY": 3000
+ },
+ {
+  "visit": "return",
+  "first_post_s": 1.01,
+  "requests": 22,
+  "kB": 4,
+  "kB_by_host": {
+   "khmerasian-api.putheamak.workers.dev": 2,
+   "embed.bsky.app": 1,
+   "putheamak.github.io": 1,
+   "fonts.googleapis.com": 0,
+   "fonts.gstatic.com": 0,
+   "images.unsplash.com": 0,
+   "public.api.bsky.app": 0,
+   "cdn.bsky.app": 0
+  },
+  "layout_jumps_cls": 0,
+  "frozen_ms": 404,
+  "freezes": 2,
+  "posts_drawn": 15,
+  "page_elements": 1316,
+  "biggest_jumps": [],
+  "facebook_boxes": [],
+  "scrollY": 3000
+ },
+ {
+  "visit": "no-scroll",
+  "first_post_s": 1.01,
+  "requests": 14,
+  "kB": 12,
+  "kB_by_host": {
+   "khmerasian-api.putheamak.workers.dev": 11,
+   "putheamak.github.io": 1,
+   "fonts.googleapis.com": 0,
+   "fonts.gstatic.com": 0,
+   "images.unsplash.com": 0
+  },
+  "layout_jumps_cls": 0,
+  "frozen_ms": 396,
+  "freezes": 2,
+  "posts_drawn": 15,
+  "page_elements": 1316,
+  "biggest_jumps": [],
+  "facebook_boxes": [],
+  "scrollY": 0
+ }
+]
