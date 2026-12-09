@@ -363,3 +363,8 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
 - Editor's decision wins (Mak, 9 Dec 22:49, ADB Siem Reap road story "is considerable"): a story Mak corrected by hand
   (⋯ → ✏️, server story_edits / state "edited") is NEVER removed by the outlet-count rules (2 real outlets / weak
   sources). The skip list, ⚠️ sensitive and the 14-day archive still apply. To drop it: ⋯ → hide.
+- Old stories stay (Mak, 9 Dec 22:56): stories published before `radar: weak_rule_since` (9 Dec 23:00 Cambodia) keep
+  the old count and stay on the site even with weak sources. The 2-real-outlets rule applies to stories from 10 Dec on.
+  Mak reviews the progress on 10 Dec.
+- Reprints (Mak's word «បោះផ្សាយឡើងវិញ», 9 Dec 22:56): weak sources are shown under a story with a small
+  «បោះផ្សាយឡើងវិញ / Reprint» tag and are NOT counted in "N independent outlets" (radar.json refs `weak: true`).

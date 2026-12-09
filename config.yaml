@@ -20,6 +20,7 @@ radar:
   # BOTH a strong outlet (state media in `official_outlets`, these sources, or `trusted_single`) AND a critical subject.
   # Labelled «ប្រភពតែមួយ / Single source» on the site; Mak is alerted on Telegram; at most max_per_day a day;
   # the label goes when a second real outlet reports it. Border/military/land (⚠️) stays off the website as always.
+  weak_rule_since: "2026-12-09T16:00:00+00:00"   # stories published before this keep the old outlet count (Mak, 9 Dec 22:56)
   critical_single:
     enabled: true
     max_per_day: 2

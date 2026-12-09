@@ -473,7 +473,9 @@ def publish(data: dict, cfg: dict) -> dict:
                 if o.get(f) and not n.get(f):
                     n[f] = o[f]
         elif (real_outlets(o.get("refs") or [], cfg) < (1 if o.get("critical") else rc.get("min_outlets_site", 2))
-              and not ({o["key"], *(o.get("merged") or [])} & kept)):   # Mak's hand-corrected story stays (9 Dec 22:49)
+              and not ({o["key"], *(o.get("merged") or [])} & kept)   # Mak's hand-corrected story stays (9 Dec 22:49)
+              # stories already on the site before the weak-source rule keep the old count (Mak, 9 Dec 22:56: keep them)
+              and not ((o.get("published") or o.get("first") or "9") < rc.get("weak_rule_since", "") and len(o.get("refs") or []) >= rc.get("min_outlets_site", 2))):
             pass                                     # Mak, 5 Dec: every story on the site needs 2+ independent outlets
         elif skip_reason(" ".join([o.get("title") or "", o.get("title_en") or ""] + [r["title"] for r in o["refs"]]), cfg):
             pass                                     # a story our rules now exclude (e.g. party politics) leaves the site
@@ -528,6 +530,12 @@ def publish(data: dict, cfg: dict) -> dict:
         if not was and s["key"] in old_keys:
             was = next((o.get("published") for o in old if s["key"] in (o.get("merged") or [])), None)
         s["published"] = was or (s.get("published") if s["key"] in old_keys else None) or data["updated"]
+    for s in stories:                                # reprints / weak sources: shown, labelled «បោះផ្សាយឡើងវិញ», not counted
+        for r in s["refs"]:
+            if is_weak(r["source"], r["link"], cfg):
+                r["weak"] = True
+            else:
+                r.pop("weak", None)
     site = {"updated": data["updated"], "stories": stories,
             "new": sum(1 for s in stories if s["published"] == data["updated"])}
     write_json(path, site)
