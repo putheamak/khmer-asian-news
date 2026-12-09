@@ -132,6 +132,18 @@ def source_text(refs: list[dict]) -> str:
     return "\n".join(f"{r.get('source', '')} {r.get('title', '')} {r.get('summary', '')}" for r in refs)
 
 
+# Country and nationality words are background, never a made-up name: outlets write "US", the AI "United States"
+# (9 Dec: two good stories were lost to that). The checker AI still judges whether the country is right.
+_PLACES = set("""united states america american britain british kingdom england english uk europe european union
+australia australian new zealand canada canadian japan japanese korea korean south north china chinese taiwan taiwanese
+hong kong india indian pakistan bangladesh sri lanka nepal singapore singaporean malaysia malaysian indonesia indonesian
+thailand thai vietnam vietnamese philippines philippine filipino cambodia cambodian khmer laos lao myanmar burmese brunei
+timor-leste east timor mongolia russia russian ukraine ukrainian germany german france french italy italian spain spanish
+netherlands dutch switzerland swiss sweden norway denmark finland ireland belgium poland turkey turkish iran israel saudi
+arabia arab emirates uae qatar oman kuwait egypt africa african nigeria kenya brazil mexico argentina asia asian pacific
+asia-pacific middle east gulf asean southeast""".split())
+
+
 def code_check(brief: dict, refs: list[dict], names: list[dict] | None = None, countries: list[str] | None = None) -> list[str]:
     """Problems a program can find for sure: numbers and English names that are not in the sources."""
     src = source_text(refs)
@@ -148,7 +160,7 @@ def code_check(brief: dict, refs: list[dict], names: list[dict] | None = None, c
     english_only = refs and all(_latin(f"{r.get('title', '')} {r.get('summary', '')}") for r in refs)
     if english_only:
         low = (src + " " + gloss).lower()
-        allowed = _COMMON | _MONTHS | {c.lower() for c in countries or []}
+        allowed = _COMMON | _MONTHS | _PLACES | {c.lower() for c in countries or []}
         en = re.sub(r"\([^()]*\)", " ", brief.get("brief_en", ""))   # background in brackets: the AI checker judges it (9 Dec)
         for sent in re.split(r"(?<=[.!?:;—–\"“”(])\s*|\n", en):
             words = re.findall(r"[A-Za-z][A-Za-z'’\-]*", sent)

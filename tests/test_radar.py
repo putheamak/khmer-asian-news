@@ -591,3 +591,12 @@ def test_background_in_brackets_not_flagged_9dec():
     assert code_check(ok, refs) == []
     bad = dict(ok, brief_en="GIC and LIC will lead it, Temasek said.")
     assert any("Temasek" in p for p in code_check(bad, refs))
+
+
+def test_country_names_are_not_made_up_names_9dec():
+    from khmerasian.brief import code_check
+    refs = [{"source": "Reuters", "title": "Vietnam seeks US trade deal"}]
+    b = {"title_km": "", "title_en": "", "brief_km": "", "brief_en": "Vietnam wants a trade deal with the United States."}
+    assert code_check(b, refs) == []
+    b["brief_en"] = "Vietnam wants a trade deal with the United States, Goldman said."
+    assert any("Goldman" in p for p in code_check(b, refs))
