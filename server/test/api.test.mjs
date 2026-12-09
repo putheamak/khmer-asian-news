@@ -449,3 +449,57 @@ test("Pages (9 Dec): follow Bang Sport Daily and the radar like a person; counts
   await api("/api/pages/bsd/follow", { method: "POST", token: a, body: { on: false } });
   assert.equal((await api("/api/pages")).data.pages.bsd, before.bsd);
 });
+
+test("Create a Page (Part 1): request waits for the editor, approval brings the badge, then follow", async () => {
+  const editor = await signIn(1001, "Mak");
+  const owner = await signIn(890000 + run, "Sokha");
+  const h = "kampotpepper" + run;
+  const form = { name_km: "ម្រេចកំពត", name_en: "Kampot Pepper Co-op", handle: "@" + h, kind: "business", site: "https://www.facebook.com/kampotpepper", about: "Farmers' co-operative in Kampot" };
+  assert.equal((await api("/api/me/pages", { method: "POST", body: form })).status, 401);                       // sign in first
+  assert.equal((await api("/api/me/pages", { method: "POST", token: owner, body: { ...form, site: "kampot.com" } })).status, 400);
+  assert.equal((await api("/api/me/pages", { method: "POST", token: owner, body: { ...form, handle: "khmerasian_news" } })).status, 409);
+  assert.equal((await api("/api/me/pages", { method: "POST", token: owner, body: { ...form, about: "call 012 345 678" } })).status, 400);
+  assert.equal((await api("/api/me/pages", { method: "POST", token: owner, body: { ...form, logo: "u1/0123456789abcdef0123.jpg" } })).status, 400);
+  const c = await api("/api/me/pages", { method: "POST", token: owner, body: form });
+  assert.equal(c.status, 201, JSON.stringify(c.data));
+  assert.equal(c.data.page.status, "pending"); assert.equal(c.data.page.handle, h);
+  const slug = c.data.page.slug, id = c.data.page.id;
+  assert.equal((await api("/api/me/pages", { method: "POST", token: owner, body: form })).status, 409);         // handle taken
+  // waiting: not visible, cannot be followed
+  assert.ok(!(slug in (await api("/api/pages")).data.pages));
+  assert.equal((await api(`/api/pages/${slug}/follow`, { method: "POST", token: editor, body: { on: true } })).status, 404);
+  assert.equal((await api("/api/me/pages", { token: owner })).data.pages[0].status, "pending");
+  // only the editor sees and decides
+  assert.equal((await api("/api/mod/pages", { token: owner })).status, 403);
+  assert.ok((await api("/api/mod/pages", { token: editor })).data.pages.some((p) => p.id === id && p.status === "pending"));
+  // at most 3 Pages per person
+  for (let i = 2; i <= 3; i++) assert.equal((await api("/api/me/pages", { method: "POST", token: owner, body: { ...form, handle: h + "x" + i } })).status, 201);
+  assert.equal((await api("/api/me/pages", { method: "POST", token: owner, body: { ...form, handle: h + "x4" } })).status, 429);
+  // approve (kind corrected to organisation): live, public, badge, owner told
+  const ok = await api(`/api/mod/pages/${id}`, { method: "POST", token: editor, body: { action: "approve", kind: "organisation" } });
+  assert.equal(ok.status, 200);
+  const pub = (await api("/api/pages")).data;
+  assert.equal(pub.pages[slug], 0);
+  const info = pub.info.find((p) => p.slug === slug);
+  assert.equal(info.kind, "organisation"); assert.equal(info.name_en, "Kampot Pepper Co-op"); assert.equal(info.owner, undefined);
+  assert.ok((await api("/api/notifications", { token: owner })).data.notes.some((n) => n.kind === "page_ok"));
+  const f = await api(`/api/pages/${slug}/follow`, { method: "POST", token: editor, body: { on: true } });
+  assert.equal(f.data.followers, 1);
+  // decline another with a reason; the owner can withdraw it
+  const other = (await api("/api/me/pages", { token: owner })).data.pages.find((p) => p.handle === h + "x2");
+  await api(`/api/mod/pages/${other.id}`, { method: "POST", token: editor, body: { action: "decline", why: "Please use the official Facebook page" } });
+  const mine = (await api("/api/me/pages", { token: owner })).data.pages;
+  assert.equal(mine.find((p) => p.id === other.id).status, "declined");
+  assert.equal(mine.find((p) => p.id === other.id).why, "Please use the official Facebook page");
+  assert.equal((await api(`/api/me/pages/${other.id}`, { method: "DELETE", token: owner })).status, 200);
+  assert.equal((await api(`/api/me/pages/${id}`, { method: "DELETE", token: owner })).status, 404);           // a live Page is not withdrawn
+  // person badges: journalist only now; organisations create a Page
+  assert.equal((await api("/api/me/badge", { method: "POST", token: owner, body: { kind: "business", about: "We are a business in Kampot" } })).status, 400);
+  // the owner deletes their account: the live Page stays (the editor holds it)
+  assert.equal((await api("/api/me", { method: "DELETE", token: owner, body: { confirm: "DELETE" } })).status, 200);
+  assert.ok((await api("/api/pages")).data.info.some((p) => p.slug === slug));
+  assert.ok((await api("/api/mod/pages", { token: editor })).data.pages.some((p) => p.id === id && p.owner === null));
+  // remove: gone from the public list
+  await api(`/api/mod/pages/${id}`, { method: "POST", token: editor, body: { action: "remove", why: "test" } });
+  assert.ok(!(slug in (await api("/api/pages")).data.pages));
+});

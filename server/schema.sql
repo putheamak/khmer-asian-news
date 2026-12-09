@@ -268,3 +268,24 @@ CREATE TABLE IF NOT EXISTS page_follows (
   PRIMARY KEY (user_id, page)
 );
 CREATE INDEX IF NOT EXISTS page_follows_page ON page_follows (page);
+
+-- Pages of organisations, created by a signed-in member (Mak, 9 Dec: "Create a Page" Part 1).
+-- Not visible until the editor approves; the badge comes with approval. One person owns at most 3 Pages.
+-- owner NULL = the owner deleted their account and the editor holds the Page (nothing lost).
+CREATE TABLE IF NOT EXISTS pages (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  owner      INTEGER,
+  name_km    TEXT NOT NULL,
+  name_en    TEXT NOT NULL DEFAULT '',
+  handle     TEXT NOT NULL UNIQUE,   -- @handle, lower case
+  kind       TEXT NOT NULL,          -- journalist (news outlet), official, business, organisation = the badge
+  logo       TEXT,                   -- uploads.key of the logo (R2)
+  site       TEXT NOT NULL,          -- website or official Facebook page
+  about      TEXT NOT NULL DEFAULT '',
+  status     TEXT NOT NULL,          -- pending, live, declined, removed
+  why        TEXT,                   -- the editor's reason when declined/removed
+  created    INTEGER NOT NULL,
+  decided    INTEGER
+);
+CREATE INDEX IF NOT EXISTS pages_status ON pages (status, created);
+CREATE INDEX IF NOT EXISTS pages_owner ON pages (owner);

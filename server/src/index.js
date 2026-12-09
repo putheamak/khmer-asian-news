@@ -131,7 +131,10 @@ async function route(req, env) {
   if (!me) throw fail("please sign in", 401);
   if (me.banned) throw fail("this account cannot post", 403);
   if (m === "GET" && p === "/api/feed") return followingFeed(url, env, me);
-  if (m === "POST" && (mm = p.match(/^\/api\/pages\/([a-z]{2,20})\/follow$/))) return followPage(req, env, me, mm[1]);
+  if (m === "POST" && (mm = p.match(/^\/api\/pages\/([a-z0-9]{2,20})\/follow$/))) return followPage(req, env, me, mm[1]);
+  if (m === "GET" && p === "/api/me/pages") return myPages(env, me);
+  if (m === "POST" && p === "/api/me/pages") return createPage(req, env, me);
+  if (m === "DELETE" && (mm = p.match(/^\/api\/me\/pages\/(\d+)$/))) return withdrawPage(env, me, +mm[1]);
   if (m === "GET" && p === "/api/notifications") return listNotes(env, me);
   if (m === "POST" && p === "/api/chat/accept") { await env.DB.prepare("INSERT OR IGNORE INTO chat_ok (user_id, created) VALUES (?, ?)").bind(me.id, now()).run(); return json({ ok: true }); }
   if (m === "GET" && p === "/api/chats") return listChats(env, me);
@@ -162,6 +165,8 @@ async function route(req, env) {
   if (m === "GET" && (mm = p.match(/^\/api\/mod\/users\/(\d+)$/))) return modUser(env, +mm[1]);
   if (m === "POST" && (mm = p.match(/^\/api\/mod\/users\/(\d+)$/))) return modUserAction(req, env, me, +mm[1]);
   if (m === "GET" && p === "/api/mod/badges") return modBadges(env);
+  if (m === "GET" && p === "/api/mod/pages") return modPages(env);
+  if (m === "POST" && (mm = p.match(/^\/api\/mod\/pages\/(\d+)$/))) return modPageAction(req, env, me, +mm[1]);
   if (m === "POST" && (mm = p.match(/^\/api\/mod\/(\d+)$/))) return moderate(req, env, +mm[1], me);
   if (m === "POST" && (mm = p.match(/^\/api\/mod\/comments\/(\d+)$/))) return moderateComment(req, env, +mm[1]);
   throw fail("not found", 404);
@@ -694,7 +699,7 @@ async function deleteMe(req, env, me) {
   if (b.confirm !== "DELETE") throw fail("confirm with DELETE");
   const db = env.DB, uid = me.id;
   if (env.MEDIA) {
-    const files = await db.prepare("SELECT key FROM uploads WHERE user_id = ?").bind(uid).all();
+    const files = await db.prepare("SELECT key FROM uploads WHERE user_id = ? AND key NOT IN (SELECT logo FROM pages WHERE logo IS NOT NULL AND status IN ('live', 'removed'))").bind(uid).all();
     for (const f of files.results) await env.MEDIA.delete(f.key).catch(() => {});
   }
   const posts = "SELECT id FROM posts WHERE user_id = ?1";
@@ -705,7 +710,9 @@ async function deleteMe(req, env, me) {
     db.prepare(`DELETE FROM likes WHERE who = ?1 OR story IN (SELECT 'u' || id FROM posts WHERE user_id = ?2)`).bind("u" + uid, uid),
     db.prepare("DELETE FROM comment_reports WHERE user_id = ?1 OR comment_id IN (SELECT id FROM comments WHERE user_id = ?1)").bind(uid),
     db.prepare("DELETE FROM comments WHERE user_id = ?1 OR story IN (SELECT 'u' || id FROM posts WHERE user_id = ?1)").bind(uid),
-    db.prepare("DELETE FROM uploads WHERE user_id = ?").bind(uid),
+    db.prepare("DELETE FROM pages WHERE owner = ? AND status IN ('pending', 'declined')").bind(uid),
+    db.prepare("UPDATE pages SET owner = NULL WHERE owner = ?").bind(uid),            // live Pages: the editor holds them (Part 2: another admin)
+    db.prepare("DELETE FROM uploads WHERE user_id = ? AND key NOT IN (SELECT logo FROM pages WHERE logo IS NOT NULL)").bind(uid),
     db.prepare("DELETE FROM posts WHERE user_id = ?").bind(uid),
     db.prepare("DELETE FROM profiles WHERE user_id = ?").bind(uid),
     db.prepare("DELETE FROM consents WHERE user_id = ?").bind(uid),
@@ -735,6 +742,7 @@ async function requestBadge(req, env, me) {
   const b = await req.json().catch(() => ({}));
   const kind = String(b.kind || ""), about = String(b.about || "").trim().slice(0, 500), proof = String(b.proof || "").trim().slice(0, 300);
   if (!BADGE_KINDS.includes(kind)) throw fail("choose what kind of account this is");
+  if (kind !== "journalist") throw fail("government, business and organisation badges come with a Page: create a Page instead");
   if (about.length < 10) throw fail("say in a sentence who you are");
   if (proof && !/^https:\/\/\S+$/.test(proof)) throw fail("the proof must be a https:// link");
   const open = await env.DB.prepare("SELECT 1 FROM badge_requests WHERE user_id = ? AND status = 'pending'").bind(me.id).first();
@@ -833,6 +841,7 @@ export async function editorAlerts(env, time = Date.now(), send = tgSend) {
       (SELECT COUNT(*) FROM comments WHERE status = 'pending' AND created > ?1) AS comments,
       (SELECT COUNT(*) FROM reports WHERE created > ?1) AS reports,
       (SELECT COUNT(*) FROM badge_requests WHERE status = 'pending' AND created > ?1) AS badges,
+      (SELECT COUNT(*) FROM pages WHERE status = 'pending' AND created > ?1) AS pages,
       (SELECT COUNT(*) FROM chat_reports WHERE created > ?1) AS chatrep,
       (SELECT COUNT(*) FROM messages WHERE status = 'held' AND created > ?1) AS held,
       (SELECT COUNT(*) FROM posts WHERE status = 'pending') AS waiting`).bind(last).first();
@@ -841,6 +850,7 @@ export async function editorAlerts(env, time = Date.now(), send = tgSend) {
   if (n.comments) lines.push(`💬 ${n.comments} new comment(s) waiting`);
   if (n.reports) lines.push(`⚑ ${n.reports} new report(s) from readers`);
   if (n.badges) lines.push(`🛡 ${n.badges} new verified-badge request(s)`);
+  if (n.pages) lines.push(`🏢 ${n.pages} new Page request(s) to approve`);
   if (n.chatrep) lines.push(`🚩 ${n.chatrep} chat report(s)`);
   if (n.held) lines.push(`✉️ ${n.held} chat message(s) held (phone number / money words)`);
   const evening = new Date(time).getUTCHours() === 14;
@@ -1044,19 +1054,98 @@ async function serveCard(req, env, id) {
 
 // ---------- Pages (9 Dec, Mak): accounts of organisations; for now the site's own ----------
 export const PAGES = ["bsd", "radar"];   // Bang Sport Daily, the radar (names and details are on the site)
+// Members' Pages ("Create a Page" Part 1, Mak 9 Dec): slug "p<id>"; visible only once the editor approves (status live).
+const PAGE_MAX = 3;                  // one person owns at most 3 Pages (pending + live)
+const PAGE_KINDS = ["journalist", "official", "business", "organisation"];   // = the badge the Page gets
+const RESERVED = ["khmerasian", "khmer_asian", "radar", "bangsportdaily", "bsd", "admin", "editor", "mak", "support", "official"];
+const pageSlug = (id) => "p" + id;
+const pageOut = (r, full = false) => {
+  const o = { slug: pageSlug(r.id), id: r.id, name_km: r.name_km, name_en: r.name_en || "", handle: r.handle, kind: r.kind,
+    logo: r.logo ? `/m/${r.logo}` : null, site: r.site, about: r.about || "", created: r.created };
+  if (full) Object.assign(o, { status: r.status, why: r.why || null, decided: r.decided || null, owner: r.owner ?? null });
+  return o;
+};
+async function livePage(env, slug) {
+  const m = /^p(\d{1,9})$/.exec(slug);
+  return m ? env.DB.prepare("SELECT * FROM pages WHERE id = ? AND status = 'live'").bind(+m[1]).first() : null;
+}
 async function pageCounts(env) {
   const r = await env.DB.prepare("SELECT page, COUNT(*) AS n FROM page_follows f JOIN users u ON u.id = f.user_id WHERE u.banned = 0 GROUP BY page").all();
-  const out = Object.fromEntries(PAGES.map((k) => [k, 0]));
+  const live = await env.DB.prepare("SELECT * FROM pages WHERE status = 'live' ORDER BY id").all();
+  const out = Object.fromEntries([...PAGES, ...live.results.map((x) => pageSlug(x.id))].map((k) => [k, 0]));
   for (const x of r.results) if (x.page in out) out[x.page] = x.n;
-  return json({ pages: out });
+  return json({ pages: out, info: live.results.map((x) => pageOut(x)) });
 }
 async function followPage(req, env, me, page) {
-  if (!PAGES.includes(page)) throw fail("not found", 404);
+  if (!PAGES.includes(page) && !(await livePage(env, page))) throw fail("not found", 404);
   const { on } = await req.json().catch(() => ({}));
   if (on === false) await env.DB.prepare("DELETE FROM page_follows WHERE user_id = ? AND page = ?").bind(me.id, page).run();
   else await env.DB.prepare("INSERT OR IGNORE INTO page_follows (user_id, page, created) VALUES (?, ?, ?)").bind(me.id, page, now()).run();
   const c = await env.DB.prepare("SELECT COUNT(*) AS n FROM page_follows WHERE page = ?").bind(page).first();
   return json({ following: on !== false, followers: c.n });
+}
+async function myPages(env, me) {
+  const { results } = await env.DB.prepare("SELECT * FROM pages WHERE owner = ? AND status != 'removed' ORDER BY created DESC").bind(me.id).all();
+  return json({ pages: results.map((r) => pageOut(r, true)), max: PAGE_MAX });
+}
+// Create a Page: one short form; waits for the editor (Telegram alert at :47), not visible until approved.
+async function createPage(req, env, me) {
+  if (!me.adult) throw fail("posting is for people aged 18 or older", 428);
+  const b = await req.json().catch(() => ({}));
+  const clean = (v, n) => String(v || "").replace(/\s+/g, " ").trim().slice(0, n);
+  const name_km = clean(b.name_km, 60), name_en = clean(b.name_en, 60), about = clean(b.about, 160);
+  const handle = clean(b.handle, 40).replace(/^@/, "").toLowerCase(), kind = String(b.kind || ""), site = clean(b.site, 300);
+  if ([...name_km].length < 2) throw fail("write the Page's name in Khmer");
+  if (!/^[a-z0-9_.]{3,30}$/.test(handle) || /^[._]|[._]$/.test(handle)) throw fail("@handle: 3–30 letters a–z, numbers, _ or .");
+  if (RESERVED.some((w) => handle.replace(/[._]/g, "").includes(w.replace(/_/g, "")))) throw fail("this @handle is reserved", 409);
+  if (!PAGE_KINDS.includes(kind)) throw fail("choose what kind of organisation this is");
+  if (!/^https:\/\/[^\s/]+\.[^\s]+$/.test(site)) throw fail("give the website or official Facebook page (https://…)");
+  if (URL_IN_TEXT.test(about) || PHONE.test(about)) throw fail("no links or phone numbers in “about”");
+  const db = env.DB;
+  const n = await db.prepare("SELECT COUNT(*) AS n FROM pages WHERE owner = ? AND status IN ('pending', 'live')").bind(me.id).first();
+  if (n.n >= PAGE_MAX) throw fail(`one person can own at most ${PAGE_MAX} Pages`, 429);
+  if (await db.prepare("SELECT 1 FROM pages WHERE handle = ?").bind(handle).first()) throw fail("this @handle is taken", 409);
+  let logo = null;
+  if (b.logo) {
+    const up = await db.prepare("SELECT key, type FROM uploads WHERE key = ? AND user_id = ? AND post_id IS NULL").bind(String(b.logo), me.id).first();
+    if (!up || up.type !== "image") throw fail("the logo must be a photo you uploaded");
+    logo = up.key;
+    await db.prepare("UPDATE uploads SET post_id = 0 WHERE key = ?").bind(logo).run();   // 0 = a Page logo (cannot be reused in a post)
+  }
+  const r = await db.prepare(`INSERT INTO pages (owner, name_km, name_en, handle, kind, logo, site, about, status, created)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?) RETURNING *`).bind(me.id, name_km, name_en, handle, kind, logo, site, about, now()).first();
+  return json({ page: pageOut(r, true) }, 201);
+}
+// The owner withdraws a request that is still waiting
+async function withdrawPage(env, me, id) {
+  const r = await env.DB.prepare("DELETE FROM pages WHERE id = ? AND owner = ? AND status IN ('pending', 'declined')").bind(id, me.id).run();
+  if (!r.meta.changes) throw fail("not found", 404);
+  return json({ ok: true });
+}
+async function modPages(env) {
+  const { results } = await env.DB.prepare(`SELECT pg.*, u.name AS owner_name, u.username AS owner_username, u.photo AS owner_photo
+      FROM pages pg LEFT JOIN users u ON u.id = pg.owner WHERE pg.status IN ('pending', 'live') ORDER BY pg.status = 'live', pg.created ASC LIMIT 200`).all();
+  return json({ pages: results.map((r) => ({ ...pageOut(r, true), owner_name: r.owner_name, owner_username: r.owner_username, owner_photo: r.owner_photo })) });
+}
+// Editor: approve (the badge comes with approval; the kind may be corrected), decline (with a reason), remove a live Page
+async function modPageAction(req, env, me, id) {
+  const db = env.DB, b = await req.json().catch(() => ({}));
+  const pg = await db.prepare("SELECT * FROM pages WHERE id = ?").bind(id).first();
+  if (!pg) throw fail("not found", 404);
+  const a = String(b.action || ""), why = String(b.why || "").trim().slice(0, 300) || null;
+  if (a === "approve") {
+    const kind = PAGE_KINDS.includes(b.kind) ? b.kind : pg.kind;
+    await db.prepare("UPDATE pages SET status = 'live', kind = ?, why = NULL, decided = ? WHERE id = ?").bind(kind, now(), id).run();
+    // Badges (agreed 9 Dec): government/business/organisation badges are for Pages; an owner's old one moves to the Page
+    if (pg.owner) await db.prepare("DELETE FROM badges WHERE user_id = ? AND kind IN ('official', 'business', 'organisation')").bind(pg.owner).run();
+    await notify(env, pg.owner, "page_ok", null, null, pg.name_km);
+  } else if (a === "decline" || a === "remove") {
+    await db.prepare("UPDATE pages SET status = ?, why = ?, decided = ? WHERE id = ?").bind(a === "decline" ? "declined" : "removed", why, now(), id).run();
+    if (a === "remove") await db.prepare("DELETE FROM page_follows WHERE page = ?").bind(pageSlug(id)).run();
+    await notify(env, pg.owner, a === "decline" ? "page_no" : "page_removed", null, null, pg.name_km + (why ? " — " + why : ""));
+  } else throw fail("action: approve, decline or remove");
+  if (pg.owner) await logMod(env, me.id, "page_" + a, pg.owner, null, pg.handle);
+  return modPages(env);
 }
 
 // ---------- follow and the bell (8 Dec) ----------

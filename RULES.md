@@ -313,3 +313,17 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
 - Badges (agreed 9 Dec): people keep person-type badges (✔ អ្នកសារព័ត៌មាន); «ស្ថាប័នរដ្ឋ», «អាជីវកម្ម», «អង្គការ» are for
   Pages. Accounts that already have one keep it until they create a Page (then it moves to the Page). Apply when
   "Create a Page" (account → «បង្កើតទំព័រ» → editor approval) is built.
+
+## Create a Page — Part 1 (built 9 Dec 21:50, Mak's approved flow of 21:17)
+- Account «គណនីខ្ញុំ» → «បង្កើតទំព័រ» → one form: name Khmer (+ English), @handle (a–z 0–9 _ ., 3–30, unique; names
+  of our own Pages reserved), type (ស្ថាប័នសារព័ត៌មាន / ស្ថាប័នរដ្ឋ / អាជីវកម្ម / អង្គការ = the badge), logo (optional,
+  own upload, 512 px), website or official Facebook page (https), one line "about" (no links/phone numbers).
+- A request is NOT visible until the editor approves (Moderation → «សំណើទំព័រ»: choose/correct the badge, approve,
+  decline with a reason, remove a live Page). Telegram alert «🏢 new Page request(s)» at :47. Owner gets a bell note.
+- One person owns at most 3 Pages (waiting + live). The owner may withdraw a waiting/declined request.
+- Badges: the person's badge request now offers only ✔ អ្នកសារព័ត៌មាន; government/business/organisation badges come
+  only with a Page. On approval, an owner's old ស្ថាប័នរដ្ឋ/អាជីវកម្ម/អង្គការ badge moves to the Page (removed from the person).
+- Owner deletes their account: waiting requests are deleted; live Pages stay, held by the editor (owner empty), logo kept.
+- Page slugs are p<id>; the site reads members' Pages from /api/pages (info) — nothing hard-coded. Followable like bsd/radar.
+- Not yet (Part 2): more admins by @handle, «Post as: Me / Page», handover to an admin. Pages cannot post, comment or chat yet.
+- New Khmer wording for this feature was written by Claude — Mak to check it (change only the Khmer, his words).

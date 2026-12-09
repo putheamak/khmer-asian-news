@@ -72,7 +72,7 @@ button{font:inherit;color:inherit}
 .fcount{margin:6px 0}
 .pgn{border:0;background:none;padding:0;font:inherit;color:inherit;font-weight:700;cursor:pointer}.pgn:hover{text-decoration:underline}
 .pgchip{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:0 7px;font-size:12px;font-weight:600;color:var(--mute);vertical-align:middle;margin-left:6px}
-.prof .pgav{width:72px;height:72px;flex:none}.pgsite{display:inline-flex;gap:4px;align-items:center;font-size:14px}.flink{border:0;background:none;color:var(--ink);font:inherit;padding:0;cursor:pointer}.flink:hover{text-decoration:underline}
+.prof .pgav{width:72px;height:72px;flex:none}.pgav.pgini{display:inline-flex;align-items:center;justify-content:center;border-radius:16px;background:var(--soft);color:var(--mute);font-weight:700;font-size:30px}img.pgav{border-radius:16px;object-fit:cover;background:var(--soft)}.pgav.sm{width:44px;height:44px;font-size:20px;border-radius:12px;flex:none}.pgav.sm svg{width:20px;height:20px}.pgrow{display:flex;gap:12px;align-items:center;padding:10px 16px;min-width:0}.pgmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}.pgmain small{color:var(--mute)}.pgmain small.warn{color:#c62828}.pgreq{display:block}.pgreq .pgrow{padding:0 0 8px}.pgreq .cin{margin:8px 0}.pglogo{display:flex;gap:12px;align-items:center}.pglogo .pgav{width:56px;height:56px}.pglogo label{cursor:pointer}.pgsite{display:inline-flex;gap:4px;align-items:center;font-size:14px}.flink{border:0;background:none;color:var(--ink);font:inherit;padding:0;cursor:pointer}.flink:hover{text-decoration:underline}
 .ftabs{display:flex;gap:6px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}.ftabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}.ftabs button[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
 .frow{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line)}.frow .sp{flex:1}.frow .pbtn{padding:6px 14px}
 .nm:hover b{text-decoration:underline}.cm .avb{border:0;background:none;padding:0;cursor:pointer}.linkb{border:0;background:none;color:#d81e3c;cursor:pointer;font:inherit;padding:0}
@@ -838,8 +838,8 @@ async function loadNotes(){try{if(ME){NOTES=await api("/api/notifications")}else
 async function loadFollowing(){if(!ME){FPOSTS=[];return}try{FPOSTS=(await api("/api/feed?following=1")).posts||[]}catch(e){FPOSTS=[]}}
 function paintBell(){document.querySelectorAll(".bell:not(.chatb) i").forEach(i=>{const n=(NOTES.unread||0)+pageUnread();i.textContent=n>99?"99+":n;i.hidden=!n})}
 function bellHTML(){const n=(NOTES.unread||0)+pageUnread();return `<button class="bell" data-a="bell" aria-label="${esc(t("bell"))}">${svg("bell")}<i ${n?"":"hidden"}>${n>99?"99+":n||""}</i></button>`}
-const NOTEW={chat_expiring:"nChatExp",follow:"nFollow",like:"nLike",repost:"nRepost",comment:"nComment",reply:"nReply",approved:"nApproved",removed:"nRemoved",badge_ok:"nBadgeOk",badge_no:"nBadgeNo"};
-const NOTEI={chat_expiring:"chat",follow:"user",like:"like",repost:"rp",comment:"reply",reply:"reply",approved:"mod",removed:"ban",badge_ok:"mod",badge_no:"ban",announce:"bell"};
+const NOTEW={chat_expiring:"nChatExp",follow:"nFollow",like:"nLike",repost:"nRepost",comment:"nComment",reply:"nReply",approved:"nApproved",removed:"nRemoved",badge_ok:"nBadgeOk",badge_no:"nBadgeNo",page_ok:"nPageOk",page_no:"nPageNo",page_removed:"nPageRm"};
+const NOTEI={chat_expiring:"chat",follow:"user",like:"like",repost:"rp",comment:"reply",reply:"reply",approved:"mod",removed:"ban",badge_ok:"mod",badge_no:"ban",page_ok:"news",page_no:"ban",page_removed:"ban",announce:"bell"};
 function notesHTML(){const all=[...(NOTES.announcements||[]),...(NOTES.notes||[]),...pageNotes()].sort((a,b)=>b.created-a.created);
  const write=ME&&ME.editor?(!ANNOPEN?`<div class="annbar"><button class="pbtn ghost" data-a="annopen">${ic("edit")}${esc(t("annWrite"))}</button><span class="muted small">${esc(t("annOnly"))}</span></div>`:`<form class="annw" id="annForm"><b>${ic("bell")}${esc(t("annWrite"))}</b><textarea id="annKm" rows="2" placeholder="ខ្មែរ"></textarea><textarea id="annEn" rows="2" placeholder="English"></textarea><input id="annLink" placeholder="https://… (${esc(t("optional"))})"><div class="annbtns"><button class="pbtn" type="submit">${esc(t("annSend"))}</button><button class="pbtn ghost" type="button" data-a="annclose">${esc(t("cancel"))}</button></div></form>`):"";
  if(!all.length)return write+`<p class="empty">${esc(t(ME?"nNone":"nSignIn"))}</p>`;
@@ -849,7 +849,7 @@ function notesHTML(){const all=[...(NOTES.announcements||[]),...(NOTES.notes||[]
   const a=n.actor;const who=a?`<button class="nm" data-prof="${a.id}"><b>${esc(a.name)}</b></button>`:`<b>${esc(t("editorName"))}</b>`;
   const up=n.story&&/^u\d+$/.test(n.story)&&[...UPOSTS,...FPOSTS,...((PROF&&PROF.posts)||[])].find(x=>"u"+x.id===n.story);if(up)upAP(up);
   const open=up?` data-open="${n.story}"`:n.story&&POSTS.find(x=>x.id===n.story)?` data-open="${esc(n.story)}"`:"";
-  return `<div class="note${n.seen?"":" new"}"${open}><span class="nic">${svg(NOTEI[n.kind]||"bell")}</span><div>${a?avatar(a).replace('class="uav"','class="uav sm"'):""}<p>${who} ${esc(t(NOTEW[n.kind]||"nOther"))}${n.kind==="badge_ok"&&n.text&&BKINDS[n.text]?" · "+esc(BKINDS[n.text][lang]):""}</p>
+  return `<div class="note${n.seen?"":" new"}"${open}><span class="nic">${svg(NOTEI[n.kind]||"bell")}</span><div>${a?avatar(a).replace('class="uav"','class="uav sm"'):""}<p>${who} ${esc(t(NOTEW[n.kind]||"nOther"))}${n.kind==="badge_ok"&&n.text&&BKINDS.includes(n.text)?" · "+esc(t("bdg_"+n.text)):""}</p>
    ${n.kind==="chat_expiring"?`<p class="muted">${esc(t("nChatExpDay"))} ${esc(n.text||"")}</p>`:n.text&&n.kind!=="badge_ok"?`<p class="muted">“${esc(n.text)}”</p>`:""}<span class="muted small">${esc(ago(n.created*1000))}</span></div></div>`}).join("")}
 async function openBell(){view="notes";thread=null;topicF=null;await loadNotes();render();scrollTo(0,0);
  if(pageUnread()){setPbSeen(Math.floor(Date.now()/1000));paintBell()}    // Pages' new posts: seen once the bell is opened
@@ -866,21 +866,90 @@ function pagePosts(slug){return POSTS.filter(p=>p.acc===slug&&(!p.lang||p.lang==
 function pageNotes(){if(!ME||!FOLLOWP.size)return [];const seen=pbSeen(),since=Date.now()/1000-3*86400;
  return POSTS.filter(p=>FOLLOWP.has(p.acc)&&p.ts&&p.ts>since).sort((a,b)=>b.ts-a.ts).slice(0,15).map(p=>({kind:"page",created:p.ts,seen:p.ts<=seen,post:p}))}
 const pageUnread=()=>pageNotes().filter(n=>!n.seen).length;
-async function loadPageCounts(){try{PGC=(await api("/api/pages")).pages||{}}catch(e){}}
+async function loadPageCounts(){try{const r=await api("/api/pages");PGC=r.pages||{};mergePages(r.info)}catch(e){}}
 function pageFollowBtn(slug){if(!ME)return `<button class="pbtn" data-a="signin">${esc(t("fol"))}</button>`;const f=FOLLOWP.has(slug);
  return `<button class="pbtn${f?" ghost":""}" data-pfollow="${slug}" aria-pressed="${f}">${esc(t(f?"folIng":"fol"))}</button>`}
 async function togglePageFollow(slug){if(!ME){openComposer("signin");return}const on=!FOLLOWP.has(slug);on?FOLLOWP.add(slug):FOLLOWP.delete(slug);
  if(on&&!pbSeen())setPbSeen(Math.floor(Date.now()/1000));PGC[slug]=Math.max(0,(PGC[slug]||0)+(on?1:-1));render();paintBell();
  try{const r=await api(`/api/pages/${slug}/follow`,{method:"POST",body:{on}});PGC[slug]=r.followers;render();toast(t(on?"folDone":"folUndone"))}
  catch(e){on?FOLLOWP.delete(slug):FOLLOWP.add(slug);render();toast(e.message||"!")}}
-function openPage(slug){if(!PAGEINFO[slug])return;pageId=slug;view="page";thread=null;topicF=null;render();scrollTo(0,0);loadPageCounts().then(()=>{if(view==="page")render()})}
+async function openPage(slug){if(!PAGEINFO[slug])await loadPageCounts();if(!PAGEINFO[slug])return;pageId=slug;view="page";thread=null;topicF=null;render();scrollTo(0,0);loadPageCounts().then(()=>{if(view==="page")render()})}
 function pageHTML(){const slug=pageId,a=ACC[slug],pi=PAGEINFO[slug];if(!a||!pi)return `<p class="empty">${esc(t("none"))}</p>`;
  const ps=pagePosts(slug);
- const head=`<div class="prof"><svg class="pgav"><use href="#${a.i}"/></svg><div><h2>${esc(a[lang])}<span class="pgchip">${esc(t("pgLabel"))}</span> ${pi.badge?vbadge({badge:pi.badge}):""}</h2><span class="muted">${esc(a.h)}</span>
+ const head=`<div class="prof">${pgAv(a)}<div><h2>${esc(a[lang])}<span class="pgchip">${esc(t("pgLabel"))}</span> ${pi.badge?vbadge({badge:pi.badge}):""}</h2><span class="muted">${esc(a.h)}</span>
   <p class="bio">${esc(pi[lang])}</p>${pi.site?`<a class="pgsite" href="${esc(pi.site)}" target="_blank" rel="noopener">${esc(t("pgSite"))}: ${esc(pi.site.replace(/^https?:\/\//,""))} ↗</a>`:""}
   <p class="fcount"><b>${PGC[slug]||0}</b> ${esc(t("folers"))} · <b>${ps.length}</b> ${esc(t("pgPosts"))}</p>
   <div class="pacts">${pageFollowBtn(slug)}</div>${pi.own?`<p class="muted small">${esc(t("pgOwn"))}</p>`:""}${ME?"":`<p class="muted small">${esc(t("pgSignFol"))}</p>`}</div></div>`;
  return head+(ps.length?ps.slice(0,40).map(postHTML).join(""):`<p class="empty">${esc(t("pgNone"))}</p>`)}
+
+// ---- Members' Pages: "Create a Page" Part 1 (Mak, 9 Dec): account → «បង្កើតទំព័រ» → editor approval → live ----
+Object.assign(T.km,{pgCreate:"បង្កើតទំព័រ",pgMine:"ទំព័ររបស់ខ្ញុំ",pgIntro:"ទំព័រគឺសម្រាប់ស្ថាប័នដែលអ្នកតំណាង៖ ស្ថាប័នសារព័ត៌មាន ស្ថាប័នរដ្ឋ អាជីវកម្ម ឬអង្គការ។ និពន្ធនាយកពិនិត្យមុន ទើបទំព័របង្ហាញជាសាធារណៈ ហើយសញ្ញាផ្ទៀងផ្ទាត់មកជាមួយការអនុម័ត។",
+ pgNameKm:"ឈ្មោះទំព័រ (ខ្មែរ)",pgNameEn:"ឈ្មោះទំព័រ (អង់គ្លេស)",pgHandle:"@ឈ្មោះសម្គាល់ (a–z, 0–9, _ .)",pgKind:"ប្រភេទ",pk_journalist:"ស្ថាប័នសារព័ត៌មាន",pk_official:"ស្ថាប័នរដ្ឋ",pk_business:"អាជីវកម្ម",pk_organisation:"អង្គការ",
+ pgLogo:"ឡូហ្គោ (មិនចាំបាច់)",pgLogoAdd:"ដាក់ឡូហ្គោ",pgSiteL:"គេហទំព័រ ឬទំព័រ Facebook ផ្លូវការ",pgAboutL:"អំពីទំព័រ (មួយបន្ទាត់)",pgRule:"ម្នាក់អាចមានទំព័រច្រើនបំផុត ៣។ កុំបង្កើតទំព័រសម្រាប់ស្ថាប័នដែលអ្នកមិនតំណាង។ ទំព័រមិនបង្ហាញរហូតដល់និពន្ធនាយកអនុម័ត។",
+ pgSend:"ផ្ញើទៅនិពន្ធនាយក",pgSent:"បានផ្ញើហើយ៖ ទំព័ររង់ចាំការអនុម័តពីនិពន្ធនាយក",pgSt_pending:"រង់ចាំការអនុម័ត",pgSt_live:"ដំណើរការ",pgSt_declined:"មិនបានអនុម័ត",pgWithdraw:"ដកសំណើវិញ",pgFull:"អ្នកមានទំព័រ ៣ ហើយ",pgOpen:"បើកទំព័រ",
+ pgNeed:"សូមបំពេញឈ្មោះខ្មែរ @ឈ្មោះសម្គាល់ ប្រភេទ និងគេហទំព័រ",mPages:"សំណើទំព័រ",mPgLive:"ទំព័រដែលដំណើរការ",mPgApprove:"អនុម័ត",mPgDecline:"បដិសេធ",mPgRemove:"ដកចេញ",mPgRemAsk:"ចុចម្តងទៀតដើម្បីដកចេញ",mPgWhy:"មូលហេតុ (អ្នកបង្កើតនឹងឃើញ)",
+ mPgBy:"បង្កើតដោយ",mPgHeld:"និពន្ធនាយកកាន់កាប់",nPageOk:"បានអនុម័តទំព័ររបស់អ្នក",nPageNo:"មិនបានអនុម័តទំព័ររបស់អ្នកទេ",nPageRm:"បានដកទំព័ររបស់អ្នកចេញ",
+ bdgOrg:"ស្ថាប័នរដ្ឋ អាជីវកម្ម ឬអង្គការ៖ សូមបង្កើតទំព័រជំនួសវិញ។ សញ្ញាផ្ទៀងផ្ទាត់មកជាមួយការអនុម័តទំព័រ។"});
+Object.assign(T.en,{pgCreate:"Create a Page",pgMine:"My Pages",pgIntro:"A Page is for an organisation you represent: a news outlet, government body, business or organisation. The editor checks it before it goes public, and the verified badge comes with approval.",
+ pgNameKm:"Page name (Khmer)",pgNameEn:"Page name (English)",pgHandle:"@handle (a–z, 0–9, _ .)",pgKind:"Type",pk_journalist:"News outlet",pk_official:"Government",pk_business:"Business",pk_organisation:"Organisation",
+ pgLogo:"Logo (optional)",pgLogoAdd:"Add logo",pgSiteL:"Website or official Facebook page",pgAboutL:"About (one line)",pgRule:"One person can own at most 3 Pages. Do not create a Page for an organisation you do not represent. The Page is hidden until the editor approves it.",
+ pgSend:"Send to the editor",pgSent:"Sent: your Page is waiting for the editor's approval",pgSt_pending:"Waiting for approval",pgSt_live:"Live",pgSt_declined:"Not approved",pgWithdraw:"Withdraw",pgFull:"You already have 3 Pages",pgOpen:"Open Page",
+ pgNeed:"Fill in the Khmer name, @handle, type and website",mPages:"Page requests",mPgLive:"Live Pages",mPgApprove:"Approve",mPgDecline:"Decline",mPgRemove:"Remove",mPgRemAsk:"Tap again to remove",mPgWhy:"Reason (the creator will see it)",
+ mPgBy:"Created by",mPgHeld:"Held by the editor",nPageOk:"Your Page was approved",nPageNo:"Your Page was not approved",nPageRm:"Your Page was removed",
+ bdgOrg:"Government, business or organisation: create a Page instead. The verified badge comes with the Page's approval."});
+const PKINDS=["journalist","official","business","organisation"];
+let MYPAGES=null,MPAGES=null;const MPGK={};
+function mergePages(info){(info||[]).forEach(p=>{ACC[p.slug]={km:p.name_km,en:p.name_en||p.name_km,h:"@"+p.handle,logo:p.logo?API+p.logo:null,user:1};PAGEINFO[p.slug]={badge:p.kind,site:p.site,km:p.about,en:p.about}})}
+function pgAv(a,sm){const c="pgav"+(sm?" sm":"");if(a.i)return `<svg class="${c}"><use href="#${a.i}"/></svg>`;
+ return a.logo?`<img class="${c}" src="${esc(a.logo)}" alt="" loading="lazy">`:`<span class="${c} pgini" aria-hidden="true">${esc([...(a[lang]||a.km||"?")][0])}</span>`}
+const pgAcc=p=>({km:p.name_km,en:p.name_en||p.name_km,logo:p.logo?(/^blob:|^https?:/.test(p.logo)?p.logo:API+p.logo):null});
+async function loadMyPages(){if(!ME)return;try{MYPAGES=(await api("/api/me/pages")).pages||[]}catch(e){MYPAGES=MYPAGES||[]}}
+async function loadModPages(){try{MPAGES=(await api("/api/mod/pages")).pages||[]}catch(e){MPAGES=[]}}
+function myPagesHTML(){if(!MYPAGES||!MYPAGES.length)return "";
+ return `<div class="wsec">${esc(t("pgMine"))} (${MYPAGES.length}/3)</div>`+MYPAGES.map(p=>{const st=p.status==="live"?"ok":p.status==="declined"?"ban":"pending";
+  return `<div class="pgrow">${pgAv(pgAcc(p),1)}<div class="pgmain"><b>${esc(lang==="en"&&p.name_en?p.name_en:p.name_km)}</b> <span class="mst ${st}">${esc(t("pgSt_"+p.status))}</span><small>@${esc(p.handle)} · ${esc(t("pk_"+p.kind))}</small>${p.why?`<small class="warn">${esc(p.why)}</small>`:""}</div>
+   ${p.status==="live"?`<button class="pbtn ghost" data-page="${p.slug}">${esc(t("pgOpen"))}</button>`:`<button class="pbtn ghost" data-a="pgwd" data-id="${p.id}">${esc(t("pgWithdraw"))}</button>`}</div>`}).join("")}
+function pgKeep(){if(!CMP||CMP.kind!=="page")return;const v=id=>(document.getElementById(id)||{}).value;const f=CMP.f;
+ [["km","pgNk"],["en","pgNe"],["handle","pgH"],["site","pgS"],["about","pgA"]].forEach(([k,id])=>{const x=v(id);if(x!=null)f[k]=x})}
+function pageDlg(){const c=CMP,f=c.f,L=c.logo;const inp=(id,lbl,val,max,ph,type)=>`<label class="lbl" for="${id}">${esc(t(lbl))}</label><input id="${id}" class="cin" maxlength="${max}"${type?` type="${type}"`:""}${ph?` placeholder="${esc(ph)}"`:""} value="${esc(val||"")}">`;
+ return dlg(t("pgCreate"),`<p class="muted small">${esc(t("pgIntro"))}</p>
+  ${inp("pgNk","pgNameKm",f.km,60)}${inp("pgNe","pgNameEn",f.en,60)}${inp("pgH","pgHandle",f.handle,31,"@",null)}
+  <p class="lbl">${esc(t("pgKind"))}</p><div class="ctop">${PKINDS.map(k=>`<button class="tchip" data-a="pgkind" data-k="${k}" aria-pressed="${c.pk===k}">${esc(t("pk_"+k))}</button>`).join("")}</div>
+  <p class="lbl">${esc(t("pgLogo"))}</p><div class="pglogo">${L&&L.preview?`<img class="pgav" src="${esc(L.preview)}" alt="">`:`<span class="pgav pgini">${ic("image")}</span>`}
+   <label class="pbtn ghost">${ic("camera")}${esc(L&&L.busy?t("pUploading")+" "+(L.pct||0)+"%":t("pgLogoAdd"))}<input id="pgFile" type="file" accept="image/jpeg,image/png,image/webp" hidden></label></div>
+  ${inp("pgS","pgSiteL",f.site,300,"https://","url")}${inp("pgA","pgAboutL",f.about,160)}
+  <p class="muted small">${esc(t("pgRule"))}</p>
+  <div class="cfoot"><button class="pbtn ghost" data-a="cclose">${esc(t("close"))}</button><button class="pbtn" data-a="pgsend"${c.busy||(L&&L.busy)?" disabled":""}>${esc(t("pgSend"))}</button></div>`)}
+async function pgLogoPicked(file){if(!file||!CMP||CMP.kind!=="page")return;pgKeep();let blob;try{blob=await shrinkImage(file,512)}catch(e){toast(t("pBadFile"));return}
+ const preview=URL.createObjectURL(blob);CMP.logo={busy:true,pct:0,preview};drawComposer();
+ try{const r=TEST?{key:"test"}:await sendFile(blob,"image/jpeg",pct=>{if(CMP&&CMP.logo){CMP.logo.pct=pct}});if(!CMP||!CMP.logo)return;pgKeep();Object.assign(CMP.logo,{busy:false,key:r.key});drawComposer()}
+ catch(e){if(CMP){pgKeep();CMP.logo=null}drawComposer();toast(e.status===503?t("pNoStorage"):e.message||t("cFail"))}}
+async function pgSend(){pgKeep();const f=CMP.f;if([...(f.km||"").trim()].length<2||!(f.handle||"").trim()||!CMP.pk||!(f.site||"").trim()){toast(t("pgNeed"));return}
+ CMP.busy=true;drawComposer();
+ try{await api("/api/me/pages",{method:"POST",body:{name_km:f.km.trim(),name_en:(f.en||"").trim(),handle:f.handle.trim(),kind:CMP.pk,site:f.site.trim(),about:(f.about||"").trim(),logo:CMP.logo&&CMP.logo.key||null}});
+  CMP=null;drawComposer();toast(t("pgSent"));await loadMyPages();render()}
+ catch(e){if(!CMP)return;CMP.busy=false;if(e.status===428)return needAdult();drawComposer();toast(e.message||t("cFail"))}}
+function modPagesHTML(){if(!MPAGES)return `<p class="empty">…</p>`;const pend=MPAGES.filter(p=>p.status==="pending"),live=MPAGES.filter(p=>p.status==="live");
+ const card=p=>{const k=MPGK[p.id]||p.kind;return `<div class="suask pgreq"><div class="pgrow">${pgAv(pgAcc(p),1)}<div class="pgmain"><b>${esc(p.name_km)}</b>${p.name_en?` · ${esc(p.name_en)}`:""}<small>@${esc(p.handle)} · ${esc(t("pk_"+p.kind))} · ${esc(ymd(p.created))}</small>
+   ${p.about?`<small>${esc(p.about)}</small>`:""}<a href="${esc(p.site)}" target="_blank" rel="noopener nofollow">${esc(p.site)} ↗</a>
+   <small>${esc(t("mPgBy"))}: ${p.owner?`<button class="flink" data-mu="${p.owner}">${esc(p.owner_name||"#"+p.owner)}${p.owner_username?" @"+esc(p.owner_username):""}</button>`:esc(t("mPgHeld"))}</small></div></div>
+  ${p.status==="pending"?`<div class="ctop"><span class="muted small">${esc(t("mVerify"))}:</span>${PKINDS.map(x=>`<button class="tchip" data-a="mpgk" data-id="${p.id}" data-k="${x}" aria-pressed="${k===x}">✔ ${esc(t("bdg_"+x))}</button>`).join("")}</div>`:""}
+  <input id="pgWhy${p.id}" class="cin" maxlength="300" placeholder="${esc(t("mPgWhy"))}">
+  <div class="pacts">${p.status==="pending"?`<button class="pbtn" data-a="mpg" data-act="approve" data-id="${p.id}">✔ ${esc(t("mPgApprove"))} · ${esc(t("bdg_"+k))}</button><button class="pbtn ghost" data-a="mpg" data-act="decline" data-id="${p.id}">${esc(t("mPgDecline"))}</button>`
+   :`<button class="pbtn ghost" data-page="${p.slug}">${esc(t("pgOpen"))}</button><button class="pbtn ghost danger" data-a="mpg" data-act="remove" data-id="${p.id}">${ic("ban")}${esc(t("mPgRemove"))}</button>`}</div></div>`};
+ return (pend.length?pend.map(card).join(""):`<p class="empty">${esc(t("mNone"))}</p>`)+(live.length?`<div class="wsec">${esc(t("mPgLive"))} (${live.length})</div>`+live.map(card).join(""):"")}
+async function modPageAct(el){const id=+el.dataset.id,act=el.dataset.act;
+ if(act==="remove"&&!el.dataset.sure){el.dataset.sure="1";el.textContent=t("mPgRemAsk");setTimeout(()=>{if(el.isConnected){delete el.dataset.sure;el.innerHTML=ic("ban")+esc(t("mPgRemove"))}},6000);return}
+ const why=((document.getElementById("pgWhy"+id)||{}).value||"").trim();el.disabled=true;
+ try{MPAGES=(await api("/api/mod/pages/"+id,{method:"POST",body:{action:act,kind:MPGK[id],why}})).pages||[];await loadPageCounts();render();toast("✓")}catch(e){el.disabled=false;toast(e.message)}}
+document.addEventListener("change",e=>{if(e.target.id==="pgFile"){const f=e.target.files&&e.target.files[0];e.target.value="";pgLogoPicked(f)}});
+document.addEventListener("click",async e=>{const el=e.target.closest("[data-a]");if(!el)return;const a=el.dataset.a;
+ if(a==="pgnew"){e.stopImmediatePropagation();if(MYPAGES&&MYPAGES.filter(p=>p.status!=="declined").length>=3){toast(t("pgFull"));return}CMP={kind:"page",f:{},pk:null,logo:null};drawComposer();return}
+ if(a==="pgkind"){e.stopImmediatePropagation();pgKeep();CMP.pk=el.dataset.k;drawComposer();return}
+ if(a==="pgsend"){e.stopImmediatePropagation();pgSend();return}
+ if(a==="pgwd"){e.stopImmediatePropagation();try{await api("/api/me/pages/"+el.dataset.id,{method:"DELETE"});await loadMyPages();render()}catch(err){toast(err.message)}return}
+ if(a==="mpgk"){e.stopImmediatePropagation();MPGK[el.dataset.id]=el.dataset.k;render();return}
+ if(a==="mpg"){e.stopImmediatePropagation();modPageAct(el);return}},true);
 
 async function toggleFollow(uid){if(!ME)return;const on=!FOLLOW.has(uid);on?FOLLOW.add(uid):FOLLOW.delete(uid);
  if(PROF&&PROF.user&&PROF.user.id===uid){PROF.user.i_follow=on;PROF.user.followers=Math.max(0,(PROF.user.followers||0)+(on?1:-1))}render();
@@ -928,8 +997,8 @@ function modChatsHTML(){if(!MCHATS)return `<p class="empty">…</p>`;const h=MCH
 async function loadModChats(){try{MCHATS=await api("/api/mod/chats")}catch(e){MCHATS={held:[],reports:[]}}}
 async function loadMe(){try{ME=(await api("/api/me")).user}catch(e){ME=null}FOLLOW=new Set((ME&&ME.following)||[]);FOLLOWP=new Set((ME&&ME.following_pages)||[]);setTimeout(paintBell,0);if(!ME&&!TEST&&SESSION){SESSION=null;try{localStorage.removeItem("kan_session")}catch(e){}}}
 async function loadFeed(){try{UPOSTS=(await api("/api/feed")).posts||[]}catch(e){UPOSTS=[]}}
-async function loadMod(){if(!(ME&&ME.editor))return;try{const r=await api("/api/mod");MODQ=r.posts||[];MODC=r.comments||[]}catch(e){MODQ=[];MODC=[]}}
-async function loadProfile(id){try{PROF=await api("/api/users/"+id)}catch(e){PROF={user:null,posts:[]}}if(ME&&PROF.user&&PROF.user.id===ME.id)syncReposts(PROF.reposts)}
+async function loadMod(){if(!(ME&&ME.editor))return;loadModPages();try{const r=await api("/api/mod");MODQ=r.posts||[];MODC=r.comments||[]}catch(e){MODQ=[];MODC=[]}}
+async function loadProfile(id){try{PROF=await api("/api/users/"+id)}catch(e){PROF={user:null,posts:[]}}if(ME&&PROF.user&&PROF.user.id===ME.id){syncReposts(PROF.reposts);await loadMyPages()}}
 // the server knows which stories this reader reposted: the green Repost button follows it on every phone/computer
 function syncReposts(list){const on=new Set((list||[]).map(r=>r.story));for(const k in mine)if(mine[k].rp&&!on.has(k))mine[k].rp=false;on.forEach(k=>{mine[k]=mine[k]||{};mine[k].rp=true});save()}
 async function loadMyReposts(){if(!ME)return;try{const r=await api("/api/users/"+ME.id);syncReposts(r.reposts);if(view==="profile"&&profileId===ME.id)PROF=r}catch(e){}}
@@ -1066,8 +1135,8 @@ function profileHTML(){if(!PROF)return `<p class="empty">…</p>`;const u=PROF.u
  const head=`<div class="prof">${avatar(u).replace('class="uav"','class="uav big"')}<div><h2>${esc(u.name)} ${vbadge(u)}</h2>${u.username?`<span class="muted">@${esc(u.username)}</span>`:""}
   ${u.bio?`<p class="bio">${esc(u.bio)}</p>`:""}<p class="fcount"><button class="flink" data-flist="followers"><b>${u.followers||0}</b> ${esc(t("folers"))}</button> · <button class="flink" data-flist="following"><b>${u.following||0}</b> ${esc(t("folings"))}</button></p>
   ${self?"":`<div class="pacts">${followBtn(u.id,true)}${ME&&u.i_follow&&u.follows_me?`<button class="pbtn ghost" data-a="chatwith" data-id="${u.id}">${ic("chat")}${esc(t("chMsg"))}</button>`:""}</div>`}<p class="muted small">${u.trusted?esc(t("pTrusted")):esc(t("pNewMember"))}${jd?` · ${esc(t("joined"))} ${esc(jd)}`:""}</p>
-  ${self?`<div class="pacts"><button class="pbtn ghost" data-a="suedit">${ic("edit")}${esc(t("suEdit"))}</button>${u.badge?"":`<button class="pbtn ghost" data-a="bdgask">${ic("mod")}${esc(t("bdgAsk"))}</button>`}<button class="pbtn ghost" data-a="logout">${esc(t("pSignOut"))}</button><button class="pbtn ghost danger" data-a="delacct">${ic("trash")}${esc(t("delAcct"))}</button></div>`:""}</div></div>
-  ${self&&!ME.setup?`<div class="suask"><span>${esc(t("suNeed"))}</span><button class="pbtn" data-a="suedit">${esc(t("suTitle"))}</button></div>`:""}`;
+  ${self?`<div class="pacts"><button class="pbtn ghost" data-a="suedit">${ic("edit")}${esc(t("suEdit"))}</button><button class="pbtn ghost" data-a="pgnew">${ic("news")}${esc(t("pgCreate"))}</button>${u.badge?"":`<button class="pbtn ghost" data-a="bdgask">${ic("mod")}${esc(t("bdgAsk"))}</button>`}<button class="pbtn ghost" data-a="logout">${esc(t("pSignOut"))}</button><button class="pbtn ghost danger" data-a="delacct">${ic("trash")}${esc(t("delAcct"))}</button></div>`:""}</div></div>
+  ${self&&!ME.setup?`<div class="suask"><span>${esc(t("suNeed"))}</span><button class="pbtn" data-a="suedit">${esc(t("suTitle"))}</button></div>`:""}${self?myPagesHTML():""}`;
  if(tab==="followers"||tab==="following"){const L=PROF[tab];const sub=`<div class="ftabs"><button data-flist="followers" aria-pressed="${tab==="followers"}">${esc(t("folers"))} ${u.followers||0}</button><button data-flist="following" aria-pressed="${tab==="following"}">${esc(t("folings"))} ${u.following||0}</button><button data-ptab="posts">${esc(t("pPosts"))}</button></div>`;
   return head+sub+(!L?`<p class="empty">…</p>`:L.length?L.map(x=>`<div class="frow"><button class="avb" data-prof="${x.id}">${avatar(x)}</button><button class="nm" data-prof="${x.id}"><b>${esc(x.name)}</b>${x.username?` <span class="muted">@${esc(x.username)}</span>`:""}</button>${vbadge(x)}<span class="sp"></span>${followBtn(x.id,true)}</div>`).join(""):`<p class="empty">${esc(t(tab==="followers"?"folNoOne":"folNoOne2"))}</p>`)}
  if(tab==="posts")return head+(PROF.posts.length?PROF.posts.map(p=>upHTML(p)).join(""):`<p class="empty">${esc(t("pNoPosts"))}</p>`);
@@ -1109,7 +1178,8 @@ async function storyAction(key,body,msg){const p=POSTS.find(x=>x.key===key);try{
  if(p)patchTop(p);toast(msg||"✓");return true}catch(err){toast(err.message);return false}}
 function dlg(title,body){return `<div class="cbg" data-a="cclose"></div><div class="cmp" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="chead"><button class="x" data-a="cclose" aria-label="Close">✕</button><b>${esc(title)}</b></div><div class="cbody">${body}</div></div>`}
 function badgeDlg(){const c=CMP;return dlg(t("bdgAsk"),`<p class="muted small">${esc(t("bdgNote"))}</p><p class="lbl">${esc(t("bdgKind"))}</p>
-  <div class="ctop">${BKINDS.map(k=>`<button class="tchip" data-a="bdgkind" data-k="${k}" aria-pressed="${c.bk===k}">${esc(t("bdg_"+k))}</button>`).join("")}</div>
+  <div class="ctop">${["journalist"].map(k=>`<button class="tchip" data-a="bdgkind" data-k="${k}" aria-pressed="${c.bk===k}">${esc(t("bdg_"+k))}</button>`).join("")}</div>
+  <p class="muted small">${esc(t("bdgOrg"))} <button class="flink" data-a="pgnew"><b>${esc(t("pgCreate"))} ›</b></button></p>
   <label class="lbl" for="bAbout">${esc(t("bdgAbout"))}</label><textarea id="bAbout" class="cin" rows="3" maxlength="500">${esc(c.about||"")}</textarea>
   <label class="lbl" for="bProof">${esc(t("bdgProof"))}</label><input id="bProof" class="cin" type="url" placeholder="https://" value="${esc(c.proof||"")}">
   <div class="cfoot"><button class="pbtn ghost" data-a="cclose">${esc(t("close"))}</button><button class="pbtn" data-a="bdgsend"${c.busy||!c.bk?" disabled":""}>${esc(t("bdgSend"))}</button></div>`)}
@@ -1119,7 +1189,7 @@ function adultDlg(){return dlg(t("adultNeed"),`<p class="muted">${esc(t("adultH"
   <div class="cfoot"><button class="pbtn ghost" data-a="cclose">${esc(t("close"))}</button><button class="pbtn" data-a="adultgo">${esc(t("adultOk"))}</button></div>`)}
 // 18+ (Mak, 7 Dec): posting/commenting needs the confirmation; members from before confirm once, then carry on
 function needAdult(){CMP={kind:"adult",next:CMP&&CMP.kind!=="adult"?Object.assign(CMP,{busy:false}):null};drawComposer()}
-function composerHTML(){if(!CMP)return "";const k=CMP.kind;if(k==="setup")return setupHTML();if(k==="sedit")return seditHTML();if(k==="badge")return badgeDlg();if(k==="delacct")return delDlg();if(k==="adult")return adultDlg();const plat=CMP.link?platformOf(CMP.link):null;
+function composerHTML(){if(!CMP)return "";const k=CMP.kind;if(k==="setup")return setupHTML();if(k==="sedit")return seditHTML();if(k==="badge")return badgeDlg();if(k==="page")return pageDlg();if(k==="delacct")return delDlg();if(k==="adult")return adultDlg();const plat=CMP.link?platformOf(CMP.link):null;
  const signin=!ME?`<div class="signin"><p><b>${esc(t("pSignH"))}</b></p><p class="muted">${esc(t("pSignP"))}</p>
   ${TEST?`<button class="pbtn" data-a="testsign">${esc(t("pTestSign"))}</button><p class="muted small">${esc(t("pTestNote"))}</p>`:`<div id="tgLogin"></div>`}
   <button class="pbtn ghost" disabled>${ic("phone")}${esc(t("pSms"))}</button></div>`:"";
@@ -1149,8 +1219,8 @@ function insertAtCursor(txt){const ta=document.getElementById("cTxt");if(!ta)ret
  const before=ta.value.slice(0,a),pre=before&&!/\s$/.test(before)?" ":"";ta.value=before+pre+txt+ta.value.slice(b);const c=(before+pre+txt).length;
  ta.focus();ta.setSelectionRange(c,c);CMP.text=ta.value;const l=document.getElementById("cLen");if(l)l.textContent=CMP.text.length+"/1000"}
 // photos: made smaller (longest side 1600 px) and re-saved, which also removes location data; videos: 50 MB, 3 min
-async function shrinkImage(file){const url=URL.createObjectURL(file);try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
- const k=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement("canvas");c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);
+async function shrinkImage(file,max=1600){const url=URL.createObjectURL(file);try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+ const k=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement("canvas");c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);
  c.getContext("2d").drawImage(img,0,0,c.width,c.height);return await new Promise(ok=>c.toBlob(ok,"image/jpeg",0.85))}finally{URL.revokeObjectURL(url)}}
 function videoSecs(file){return new Promise(ok=>{const v=document.createElement("video");v.preload="metadata";v.onloadedmetadata=()=>{ok(v.duration);URL.revokeObjectURL(v.src)};v.onerror=()=>ok(0);v.src=URL.createObjectURL(file)})}
 function sendFile(blob,type,onpct){return new Promise((ok,no)=>{const x=new XMLHttpRequest();x.open("POST",API+"/api/upload");x.setRequestHeader("Content-Type",type);
@@ -1209,7 +1279,7 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],
  if(d.a==="adultgo"){e.stopImmediatePropagation();if(!(document.getElementById("aOk")||{}).checked){toast(t("adultNeed"));return}
   try{await api("/api/me/adult",{method:"POST",body:{adult:true}});ME.adult=true;const next=CMP.next;CMP=next||null;drawComposer()}catch(err){toast(err.message)}return}
  // --- editor: members page
- if(d.mtab){e.stopImmediatePropagation();MTAB=d.mtab;MUSER=null;if(MTAB==="members")loadMembers().then(render);if(MTAB==="badges")loadBadges().then(render);if(MTAB==="chats")loadModChats().then(render);render();scrollTo(0,0);return}
+ if(d.mtab){e.stopImmediatePropagation();MTAB=d.mtab;MUSER=null;if(MTAB==="members")loadMembers().then(render);if(MTAB==="badges")loadBadges().then(render);if(MTAB==="pages")loadModPages().then(render);if(MTAB==="chats")loadModChats().then(render);render();scrollTo(0,0);return}
  if(d.mf!==undefined&&d.mf!==null&&el.classList.contains("mfchip")){e.stopImmediatePropagation();MF=d.mf;await loadMembers();drawMembers();return}
  if(d.mu){e.stopImmediatePropagation();await openMember(+d.mu);return}
  if(d.a==="mback"){e.stopImmediatePropagation();MUSER=null;render();return}
@@ -1257,7 +1327,7 @@ let delArm=null;function confirmDel(id){if(delArm===id){delArm=null;return true}
 async function refreshAll(){await Promise.all([loadFeed(),loadMod()]);if(view==="profile"&&profileId)await loadProfile(profileId);render()}
 function shareIn(){const s=new URLSearchParams(location.search);if(!s.has("share"))return;const all=[s.get("url"),s.get("text"),s.get("title")].filter(Boolean).join(" ");
  const m=all.match(/https?:\/\/\S+/);history.replaceState(null,"",location.pathname);openComposer("phos",m?m[0]:"",m?all.replace(m[0],"").trim():all)}
-async function initPosts(quiet){await loadMe();await Promise.all([loadFeed(),loadMod(),loadFlags(),loadCounts(),loadMyReposts(),loadNotes(),loadFollowing(),loadChats()]);if(!quiet){render();shareIn()}}
+async function initPosts(quiet){await loadMe();await Promise.all([loadFeed(),loadMod(),loadFlags(),loadCounts(),loadMyReposts(),loadNotes(),loadFollowing(),loadChats(),loadPageCounts()]);if(!quiet){render();shareIn()}}
 let BOOTING=false,BOOTED=false,NEWP=null,NEWR=null;
 function takeRadar(j){RADAR=j;const have=new Set(POSTS.map(p=>p.id));POSTS=POSTS.concat(radarPosts(j).filter(p=>!have.has(p.id)));paintBell()}
 // New stories / posts while reading: a "↑ New posts" button at the top (like Bluesky) instead of moving the page
@@ -1370,13 +1440,13 @@ function render2(){
  else{
   const own=view==="profile"&&ME&&profileId===ME.id;
   const title=topicF?TOP[topicF][lang]:view==="page"&&ACC[pageId]?ACC[pageId][lang]:own?t("myPage"):view==="notes"?t("bell"):view==="chats"||view==="chat"?t("chatT"):t(view);
-  const tabs=view==="page"?"":view==="profile"?(PROF&&PROF.user?`<button data-ptab="posts" aria-pressed="${ptab()==="posts"}">${esc(t("tabPosts"))} ${PROF.posts.length}</button><button data-ptab="reposts" aria-pressed="${ptab()==="reposts"}">${ic("rp")}${esc(t("rpTitle"))} ${(PROF.reposts||[]).length}</button>`:""):view==="mod"?[["queue","mQueue",MODQ.length],["members","mMembers",0],["badges","mBadges",(MBADGES||[]).length],["chats","mChats",MCHATS?(MCHATS.held||[]).length+(MCHATS.reports||[]).length:0]].map(([k,l,n])=>`<button data-mtab="${k}" aria-pressed="${MTAB===k}">${esc(t(l))}${n?` (${n})`:""}</button>`).join(""):view==="watch"||view==="notes"||view==="chats"||view==="chat"?"":view==="feeds"?Object.keys(TOP).map(k=>`<button data-topic="${k}" aria-pressed="${topicF===k}">${esc(TOP[k][lang])}</button>`).join("")
+  const tabs=view==="page"?"":view==="profile"?(PROF&&PROF.user?`<button data-ptab="posts" aria-pressed="${ptab()==="posts"}">${esc(t("tabPosts"))} ${PROF.posts.length}</button><button data-ptab="reposts" aria-pressed="${ptab()==="reposts"}">${ic("rp")}${esc(t("rpTitle"))} ${(PROF.reposts||[]).length}</button>`:""):view==="mod"?[["queue","mQueue",MODQ.length],["members","mMembers",0],["badges","mBadges",(MBADGES||[]).length],["pages","mPages",(MPAGES||[]).filter(p=>p.status==="pending").length],["chats","mChats",MCHATS?(MCHATS.held||[]).length+(MCHATS.reports||[]).length:0]].map(([k,l,n])=>`<button data-mtab="${k}" aria-pressed="${MTAB===k}">${esc(t(l))}${n?` (${n})`:""}</button>`).join(""):view==="watch"||view==="notes"||view==="chats"||view==="chat"?"":view==="feeds"?Object.keys(TOP).map(k=>`<button data-topic="${k}" aria-pressed="${topicF===k}">${esc(TOP[k][lang])}</button>`).join("")
    :`<button data-feed="foryou" aria-pressed="${feed==="foryou"}">${esc(t("foryou"))}</button><button data-feed="latest" aria-pressed="${feed==="latest"}">${esc(t("latest"))}</button>${ME?`<button data-feed="following" aria-pressed="${feed==="following"}">${esc(t("folFeed"))}</button>`:""}<button data-a="mypage" aria-pressed="false">${ic("user")}${esc(t("myPage"))}</button>`;
   const ps=view==="mod"||view==="watch"||view==="page"||view==="profile"||view==="notes"||view==="chats"||view==="chat"?[]:list();
   col.innerHTML=`<div class="top"><div class="toph">${topicF?`<button class="back" data-a="clear" aria-label="Back">${svg("back")}</button>`:`<svg class="mark" style="width:32px;height:32px"><use href="#logo"/></svg>`}<h1>${esc(title)}</h1>
    <div class="lang mlang" role="group" aria-label="Language" style="margin:0 0 0 auto;display:"><button data-lang="km" aria-pressed="${lang==="km"}">ខ្មែរ</button><button data-lang="en" aria-pressed="${lang==="en"}">EN</button></div>
    <span class="preview">${esc(t("preview"))}</span>${chatIconHTML()}${bellHTML()}</div><div class="fwrap"><button class="farr l" data-fs="-1" aria-label="‹" tabindex="-1" hidden>‹</button><div class="feeds" role="group">${tabs}</div><button class="farr r" data-fs="1" aria-label="›" tabindex="-1" hidden>›</button></div></div>
-   ${view==="chats"?chatsHTML():view==="chat"?chatHTML():view==="notes"?notesHTML():view==="watch"?(wLastState=wState(),watchHTML()):view==="profile"?profileHTML():view==="page"?pageHTML():view==="mod"&&MUSER?memberHTML():view==="mod"&&MTAB==="members"?membersHTML():view==="mod"&&MTAB==="badges"?badgesHTML():view==="mod"&&MTAB==="chats"?modChatsHTML():view==="mod"?(flagsHTML()+(MODQ.length?`<div class="wsec">${esc(t("pModPosts"))} (${MODQ.length})</div>`+MODQ.map(p=>upHTML(p,"mod")).join(""):"")+modHTML()||`<p class="empty">${esc(t("modNone"))}</p>`):feedHTML(ps)}`}
+   ${view==="chats"?chatsHTML():view==="chat"?chatHTML():view==="notes"?notesHTML():view==="watch"?(wLastState=wState(),watchHTML()):view==="profile"?profileHTML():view==="page"?pageHTML():view==="mod"&&MUSER?memberHTML():view==="mod"&&MTAB==="members"?membersHTML():view==="mod"&&MTAB==="badges"?badgesHTML():view==="mod"&&MTAB==="pages"?modPagesHTML():view==="mod"&&MTAB==="chats"?modChatsHTML():view==="mod"?(flagsHTML()+(MODQ.length?`<div class="wsec">${esc(t("pModPosts"))} (${MODQ.length})</div>`+MODQ.map(p=>upHTML(p,"mod")).join(""):"")+modHTML()||`<p class="empty">${esc(t("modNone"))}</p>`):feedHTML(ps)}`}
  document.getElementById("flinks").innerHTML=footLinks();fArrows(true);
  if(!thread){col.insertAdjacentHTML("beforeend",`<nav class="mfoot flinks" aria-label="Site">${footLinks()}</nav>`)}
  {const tr=POSTS.filter(p=>(!p.lang||p.lang===lang)&&p.acc!=="news"&&p.hrs<=48).sort((a,b)=>trendScore(b)-trendScore(a));
