@@ -32,12 +32,13 @@ jobs:
       - run: pip install playwright && python -m playwright install --with-deps chromium
       - run: |
           if [ "${{ inputs.redo }}" = "true" ]; then rm -rf docs/cards; fi
+          python tools/sport_embeds.py || true     # Facebook share links in sport stories -> real post address (9 Dec)
           python tools/cards.py
       - name: Save
         run: |
           git config user.name  "khmerasian-bot"
           git config user.email "khmerasian-bot@users.noreply.github.com"
-          git add docs/cards
+          git add docs/cards docs/sport.json
           git diff --cached --quiet || git commit -m "Share cards"
           for i in 1 2 3; do
             git pull --rebase --autostash && git push && break
