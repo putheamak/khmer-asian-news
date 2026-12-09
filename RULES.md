@@ -284,4 +284,5 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
 - Sport story pictures (Mak, 9 Dec 16:21): a photo from a club's official Facebook page is never copied onto the site
   (MEDIA_POLICY); put the official post's link in docs/sport.json `embed:` and the story shows that post embedded
   (Facebook/Telegram/YouTube) instead of `photo`. Svay Rieng Hanoi story: Hanoi skyline replaced by Morodok Techo
-  Stadium (article's own CC BY-SA photo) until Mak sends the official post link.
+  Stadium photo, then (16:27) the club's official post facebook.com/pkrsvrofficial/posts/… embedded. Facebook "share/p/…"
+  links are turned into the real post address by tools/sport_embeds.py in the "Share cards" job.
