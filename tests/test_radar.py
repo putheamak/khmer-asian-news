@@ -628,3 +628,16 @@ def test_hollywood_first_and_archive_classics_9dec(monkeypatch):
     got = watch.archive_classics(cfg, [])
     assert got[0]["id"] == "his_girl_friday_1940" and got[0]["host"] == "archive" and got[0]["audio"] == "en"
     assert watch.archive_classics(cfg, ["his_girl_friday_1940"]) == []   # each classic shown once
+
+
+def test_archive_full_film_only_9dec(monkeypatch):
+    import io
+    import json as _j
+    from khmerasian import watch
+    docs = {"response": {"docs": [
+        {"identifier": "safety-last-1923-silent-film-noir-comedy-short", "title": "Safety Last!", "downloads": 99},
+        {"identifier": "safety_last_clip", "title": "Safety Last! (1923)", "downloads": 50, "runtime": "0:12:00"},
+        {"identifier": "SafetyLast1923", "title": "Safety Last!", "downloads": 9, "runtime": "1:13:05"}]}}
+    monkeypatch.setattr("urllib.request.urlopen", lambda *a, **k: io.BytesIO(_j.dumps(docs).encode()))
+    got = watch.archive_classics({"watch": {"classics": [{"title": "Safety Last!", "year": 1923}]}}, [])
+    assert got[0]["id"] == "SafetyLast1923"

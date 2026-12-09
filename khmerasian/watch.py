@@ -291,6 +291,18 @@ def candidates(cfg: dict) -> list[dict]:
     return out
 
 
+def minutes(rt) -> float:
+    """Archive runtime ("1:13:05", "73 min", "01:13:05") in minutes; unknown -> 999 (kept: many copies have none)."""
+    rt = str(rt[0] if isinstance(rt, list) and rt else rt or "").strip()
+    if not rt:
+        return 999
+    if re.fullmatch(r"\d+:\d{1,2}(:\d{1,2}(\.\d+)?)?", rt):
+        parts = [float(x) for x in rt.split(":")]
+        return parts[0] * 60 + parts[1] + (parts[2] / 60 if len(parts) > 2 else 0) if len(parts) == 3 else parts[0] + parts[1] / 60
+    m = re.search(r"(\d+)\s*min", rt)
+    return float(m.group(1)) if m else 999
+
+
 def archive_classics(cfg: dict, shown: list[str]) -> list[dict]:
     """Hollywood classics (Mak, 9 Dec): public-domain films from the Internet Archive's Feature Films collection,
     found by title + year (the most-watched copy). Played in the Archive's own player; each film shown once."""
@@ -302,8 +314,8 @@ def archive_classics(cfg: dict, shown: list[str]) -> list[dict]:
         q = (f'title:("{c["title"]}") AND year:{c["year"]} AND mediatype:movies '
              f'AND collection:(feature_films OR moviesandfilms OR silent_films OR film_noir) AND NOT title:(trailer)')
         url = "https://archive.org/advancedsearch.php?" + urllib.parse.urlencode(
-            [("q", q), ("fl[]", "identifier"), ("fl[]", "title"), ("fl[]", "downloads"), ("sort[]", "downloads desc"),
-             ("rows", "5"), ("output", "json")])
+            [("q", q), ("fl[]", "identifier"), ("fl[]", "title"), ("fl[]", "downloads"), ("fl[]", "runtime"), ("sort[]", "downloads desc"),
+             ("rows", "10"), ("output", "json")])
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "khmerasian-watch"}), timeout=25) as r:
                 docs = json.loads(r.read()).get("response", {}).get("docs") or []
@@ -311,7 +323,9 @@ def archive_classics(cfg: dict, shown: list[str]) -> list[dict]:
             log.warning("Archive search failed for %s: %s", c["title"], e)
             continue
         norm = lambda t: re.sub(r"[^a-z0-9]", "", t.lower())  # noqa: E731
-        docs = [d for d in docs if norm(c["title"]) in norm(str(d.get("title", "")))]
+        docs = [d for d in docs if norm(c["title"]) in norm(str(d.get("title", "")))
+                and not re.search(r"short|clip|trailer|excerpt|scene|preview|sample", f'{d["identifier"]} {d.get("title", "")}', re.I)
+                and minutes(d.get("runtime")) >= 40]          # the full film only (9 Dec: a "comedy-short" copy was picked)
         if not docs:
             log.info("Archive: no copy of %s (%s)", c["title"], c["year"])
             continue

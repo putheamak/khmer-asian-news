@@ -280,3 +280,4 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
   (Warner Bros. Entertainment + Warner Bros. Classics, "Full Movie" titles, Cambodia region check) → Hollywood
   classics from the Internet Archive (`watch: classics:` list, 1950 or earlier, public domain; played in archive.org's
   player, each once) → Korean Classic Film. Classics have English audio and NO Khmer subtitles (Archive player).
+- Classics: only the full film (no 'short/clip/trailer/excerpt' copies, runtime ≥ 40 min when listed) (9 Dec).
