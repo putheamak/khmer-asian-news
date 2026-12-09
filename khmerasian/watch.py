@@ -244,7 +244,8 @@ def series_picks(cfg: dict, state: dict) -> list[dict]:
                    "country": s.get("country", ""), "khmer_made": s.get("khmer_made", False), "total": s.get("total"),
                    "complete": bool(s.get("total") and len(run) >= s["total"]), "episodes": eps,
                    "link": f"https://www.youtube.com/watch?v={eps[0]['id']}", "published": s.get("latest")})
-    ok.sort(key=lambda c: (not c["khmer_made"], _age(c)))
+    first = {ch["name"] for ch in wc.get("channels") or [] if ch.get("first")}
+    ok.sort(key=lambda c: (not c["khmer_made"], c["channel"] not in first, _age(c)))   # KOOL first (Mak, 9 Dec)
     picked, seen = [], set()
     for c in ok:                                         # one series per channel first
         if len(picked) < n and c["channel"] not in seen:
@@ -257,7 +258,7 @@ def series_picks(cfg: dict, state: dict) -> list[dict]:
 
 
 KINDS = {"series": "📺 Series", "film": "🎬 Movie night", "trailer": "🍿 Now in cinemas (trailers)"}
-FIELDS = ("id", "title", "link", "channel", "country", "kind", "khmer_made", "published", "total", "complete", "episodes")
+FIELDS = ("id", "title", "link", "channel", "country", "kind", "khmer_made", "published", "total", "complete", "episodes", "audio")
 
 
 def candidates(cfg: dict) -> list[dict]:
@@ -316,6 +317,9 @@ def run(cfg: dict, send: bool = True) -> dict:
         previous = old.get("previous")
     else:
         previous = {k: old.get(k) for k in ("date", "picks")} if old.get("picks") else None
+    audio = {ch["name"]: ch.get("audio", "") for ch in wc.get("channels") or []}
+    for p in picks:                                  # the language people hear: not Khmer -> Khmer subtitles on (9 Dec)
+        p["audio"] = audio.get(p["channel"], "")
     shown = (shown + [p["id"] for p in picks if p["kind"] == "film" and p["id"] not in shown])[-500:]
     data = {"date": today, "opens": wc.get("opens", "19:00"), "updated": datetime.now(timezone.utc).isoformat(timespec="minutes"),
             "picks": [{k: p.get(k) for k in FIELDS} for p in picks], "previous": previous, "shown": shown}

@@ -409,21 +409,24 @@ watch:
   # Only OFFICIAL channels of rights holders. Check sources shows each channel's real name: check it is the official one.
   channels:
     # --- Series ---
-    - {name: "Hang Meas Khmer Drama", handle: "HangMeasKhmerDramaOfficial", kind: series, country: kh, khmer_made: true}   # official (Mak, 3 Dec 2026); no YouTube upload since 4 Aug 2026
-    - {name: "TVB Cambodia",          handle: "TVB_Cambodia", kind: series, country: hk}   # Hong Kong series dubbed in Khmer (Anywhere Ltd)
-    - {name: "KBS World TV",          handle: "KBSWorldTV", kind: series, country: kr, require: "EP\\.?\\s*\\d|Episode|Drama Special|\\[Full\\]"}
-    - {name: "KOOL Drama (Khmer Dub)", handle: "", channel_id: "UCMSSQLLqGTMn2ymnLtZbyyg", kind: series, country: cn}   # Chinese dramas dubbed in Khmer; added by Mak 7 Dec 2026
-    - {name: "KUKAN Channel",          handle: "", channel_id: "UCVm75cj78njo38Izz_suQQA", kind: series, country: cn}   # sister channel of KOOL; added by Mak 7 Dec 2026
+    # audio: the language people hear (km = Khmer, incl. Khmer dub). Not Khmer -> the player asks YouTube for Khmer
+    # subtitles (cc_lang_pref=km; YouTube's own Khmer track or auto-translate when it has one) (Mak, 9 Dec).
+    # first: true -> its series come first among the picks (KOOL, Mak 9 Dec; Khmer-made series still lead).
+    - {name: "KOOL Drama (Khmer Dub)", handle: "", channel_id: "UCMSSQLLqGTMn2ymnLtZbyyg", kind: series, country: cn, audio: km, first: true}   # Chinese dramas dubbed in Khmer; added by Mak 7 Dec 2026; first (9 Dec)
+    - {name: "Hang Meas Khmer Drama", handle: "HangMeasKhmerDramaOfficial", kind: series, country: kh, khmer_made: true, audio: km}   # official (Mak, 3 Dec 2026); no YouTube upload since 4 Aug 2026
+    - {name: "TVB Cambodia",          handle: "TVB_Cambodia", kind: series, country: hk, audio: km}   # Hong Kong series dubbed in Khmer (Anywhere Ltd)
+    - {name: "KBS World TV",          handle: "KBSWorldTV", kind: series, country: kr, audio: ko, require: "EP\\.?\\s*\\d|Episode|Drama Special|\\[Full\\]"}
+    - {name: "KUKAN Channel",          handle: "", channel_id: "UCVm75cj78njo38Izz_suQQA", kind: series, country: cn, audio: zh, enabled: false}   # Chinese audio: off (Mak, 9 Dec)
     - {name: "iQIYI",                 handle: "", kind: series, country: cn, enabled: false}   # @iQIYI is not iQIYI ("Jie Wan"): official link needed
     - {name: "WeTV English",          handle: "WeTVEnglish", kind: series, country: cn, require: "EP\\.?\\s*\\d|Episode|Full", enabled: false}   # blocked in Cambodia (Mak, 3 Dec 2026)
     - {name: "Youku",                 handle: "YoukuDrama", kind: series, country: cn, enabled: false}   # 1 upload, last Feb 2026: inactive
     # Removed 3 Dec 2026: "PNN Drama" (UC17iQ…) was renamed "Drama Vibe", no longer PNN.
     # --- Movie night (full films, free and licensed) ---
-    - {name: "Korean Classic Film (Korean Film Archive)", handle: "KoreanFilm", kind: film, country: kr}
-    - {name: "FilmRise Movies",       handle: "FilmRiseMovies", kind: film, country: us, require: "Full Movie|Full Film", enabled: false}   # blocked in Cambodia (Mak, 3 Dec 2026)
+    - {name: "Korean Classic Film (Korean Film Archive)", handle: "KoreanFilm", kind: film, country: kr, audio: ko}
+    - {name: "FilmRise Movies",       handle: "FilmRiseMovies", kind: film, country: us, audio: en, require: "Full Movie|Full Film", enabled: false}   # blocked in Cambodia (Mak, 3 Dec 2026)
     # --- Now in cinemas (official trailers) ---
-    - {name: "Sony Pictures",         handle: "SonyPictures", kind: trailer, country: us, require: "trailer|teaser"}
-    - {name: "Warner Bros. Pictures", handle: "warnerbros", kind: trailer, country: us, require: "trailer|teaser"}
-    - {name: "Universal Pictures",    handle: "UniversalPictures", kind: trailer, country: us, require: "trailer|teaser"}
-    - {name: "Paramount Pictures",    handle: "ParamountPictures", kind: trailer, country: us, require: "trailer|teaser"}
-    - {name: "Marvel Entertainment",  handle: "marvel", kind: trailer, country: us, require: "trailer|teaser"}
+    - {name: "Sony Pictures",         handle: "SonyPictures", kind: trailer, country: us, audio: en, require: "trailer|teaser"}
+    - {name: "Warner Bros. Pictures", handle: "warnerbros", kind: trailer, country: us, audio: en, require: "trailer|teaser"}
+    - {name: "Universal Pictures",    handle: "UniversalPictures", kind: trailer, country: us, audio: en, require: "trailer|teaser"}
+    - {name: "Paramount Pictures",    handle: "ParamountPictures", kind: trailer, country: us, audio: en, require: "trailer|teaser"}
+    - {name: "Marvel Entertainment",  handle: "marvel", kind: trailer, country: us, audio: en, require: "trailer|teaser"}

@@ -259,3 +259,14 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
   alarms ("United States" when outlets wrote "US") — country/nationality words are now allowed as background.
   Watch the next runs: if the tips keep cutting stories below target, tell Mak (quality vs number of stories).
 - Share link endings for reader posts moved from ?v=j… to ?v=k… (9 Dec) so Facebook drops its old copy of the original preview.
+
+## Watch tonight (Mak, 9 Dec 15:42)
+- KOOL ដ្រាម៉ា (Khmer Dub) first: its series lead the picks (`first: true`; Khmer-made series still come before it).
+- KUKAN Channel OFF (Chinese audio). Watch is for shows a Cambodian viewer can follow.
+- Each channel has `audio:` (km = Khmer incl. Khmer dub). Not Khmer (English films/trailers, Korean) -> the player asks
+  YouTube for Khmer subtitles (cc_load_policy=1&cc_lang_pref=km&hl=km). YouTube shows them only when the video has a
+  Khmer track or can auto-translate; the badge says «អក្សររត់ខ្មែរ (CC)», never a promise.
+- Page design: cinema look (dark), «ជម្រើសពិសេសយប់នេះ» big pick on top (first pick = KOOL when it has one), then
+  rows of covers: បន្តមើល (episode saved in the reader's browser), រឿងភាគនិយាយខ្មែរ, រឿងភាគបរទេស, film, trailers,
+  ពីយប់មិញ. Tap a cover -> it becomes the big player. Before 19:00: countdown + last night's picks.
+- Badges: «និយាយខ្មែរ», «អក្សររត់ខ្មែរ (CC)», «ផលិតកម្មខ្មែរ», «EP 1–n».
