@@ -276,3 +276,7 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
   Subtitles → Auto-translate → Khmer. (2) "Tiger Cubs" could not play: Episode 2 was a YouTube Premiere scheduled for
   15 Dec. A scheduled Premiere / live video is NOT released: the series stops before it (page check
   LIVE_STREAM_OFFLINE/isUpcoming + API liveBroadcastContent=upcoming, also for stored episodes).
+- Movie night = Hollywood first (Mak, 9 Dec 16:07). Order (`rank`): Warner Bros. official free full films
+  (Warner Bros. Entertainment + Warner Bros. Classics, "Full Movie" titles, Cambodia region check) → Hollywood
+  classics from the Internet Archive (`watch: classics:` list, 1950 or earlier, public domain; played in archive.org's
+  player, each once) → Korean Classic Film. Classics have English audio and NO Khmer subtitles (Archive player).

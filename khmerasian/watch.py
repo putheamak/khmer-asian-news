@@ -52,7 +52,7 @@ def choose(cands: list[dict], n: int, skip_words: list[str], hide: list[str] | N
     hidden = {video_id(h) or h for h in hide or []}
     ok = [c for c in cands if c.get("id") and c["id"] not in hidden and "/shorts/" not in c["link"]
           and not hits(skip_words, c["title"])]
-    ok.sort(key=lambda c: (not c["khmer_made"], not c["episode"], _age(c)))
+    ok.sort(key=lambda c: (not c["khmer_made"], not c["episode"], c.get("rank", 5), _age(c)))   # rank: Hollywood first (9 Dec)
     newest, shows = [], set()
     for c in ok:                                    # newest episode of each series only
         k = series(c["title"])
@@ -264,7 +264,7 @@ def series_picks(cfg: dict, state: dict, bad: set | None = None) -> list[dict]:
 
 
 KINDS = {"series": "📺 Series", "film": "🎬 Movie night", "trailer": "🍿 Now in cinemas (trailers)"}
-FIELDS = ("id", "title", "link", "channel", "country", "kind", "khmer_made", "published", "total", "complete", "episodes", "audio")
+FIELDS = ("id", "title", "link", "channel", "country", "kind", "khmer_made", "published", "total", "complete", "episodes", "audio", "host")
 
 
 def candidates(cfg: dict) -> list[dict]:
@@ -277,7 +277,7 @@ def candidates(cfg: dict) -> list[dict]:
         age = ch.get("max_age_hours") or (wc.get("max_age_hours", 336) if kind != "film" else 24 * 365 * 10)
         need = re.compile(ch["require"], re.I) if ch.get("require") else None
         items = fetch_youtube(ch, age)
-        if kind == "series" and ch.get("api_pages", wc.get("api_pages", 4)):
+        if (kind == "series" and ch.get("api_pages", wc.get("api_pages", 4))) or (kind == "film" and ch.get("api_pages")):
             seen_links = {i["link"] for i in items}
             items += [i for i in api_uploads(youtube_channel_id(ch), ch.get("api_pages", wc.get("api_pages", 4)))
                       if i["link"] not in seen_links]
@@ -286,7 +286,41 @@ def candidates(cfg: dict) -> list[dict]:
                 continue
             out.append({"id": video_id(it["link"]), "title": it["title"], "link": it["link"], "channel": ch["name"],
                         "country": ch.get("country", ""), "kind": kind, "khmer_made": bool(ch.get("khmer_made")),
-                        "episode": kind != "series" or bool(EPISODE.search(it["title"])), "published": it.get("published")})
+                        "episode": kind != "series" or bool(EPISODE.search(it["title"])), "published": it.get("published"),
+                        "rank": ch.get("rank", 5)})
+    return out
+
+
+def archive_classics(cfg: dict, shown: list[str]) -> list[dict]:
+    """Hollywood classics (Mak, 9 Dec): public-domain films from the Internet Archive's Feature Films collection,
+    found by title + year (the most-watched copy). Played in the Archive's own player; each film shown once."""
+    import urllib.parse
+    import urllib.request
+    wc = cfg.get("watch") or {}
+    out = []
+    for c in wc.get("classics") or []:
+        q = (f'title:("{c["title"]}") AND year:{c["year"]} AND mediatype:movies '
+             f'AND collection:(feature_films OR moviesandfilms OR silent_films OR film_noir) AND NOT title:(trailer)')
+        url = "https://archive.org/advancedsearch.php?" + urllib.parse.urlencode(
+            [("q", q), ("fl[]", "identifier"), ("fl[]", "title"), ("fl[]", "downloads"), ("sort[]", "downloads desc"),
+             ("rows", "5"), ("output", "json")])
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "khmerasian-watch"}), timeout=25) as r:
+                docs = json.loads(r.read()).get("response", {}).get("docs") or []
+        except Exception as e:  # noqa: BLE001
+            log.warning("Archive search failed for %s: %s", c["title"], e)
+            continue
+        norm = lambda t: re.sub(r"[^a-z0-9]", "", t.lower())  # noqa: E731
+        docs = [d for d in docs if norm(c["title"]) in norm(str(d.get("title", "")))]
+        if not docs:
+            log.info("Archive: no copy of %s (%s)", c["title"], c["year"])
+            continue
+        ident = docs[0]["identifier"]
+        if ident in shown:
+            continue
+        out.append({"id": ident, "title": f'{c["title"]} ({c["year"]})', "link": f"https://archive.org/details/{ident}",
+                    "channel": "Internet Archive · Hollywood classic", "country": "us", "kind": "film", "khmer_made": False,
+                    "episode": True, "published": None, "rank": wc.get("classics_rank", 1), "host": "archive", "audio": "en"})
     return out
 
 
@@ -316,6 +350,8 @@ def run(cfg: dict, send: bool = True) -> dict:
         pool = [c for c in cands if c["kind"] == kind]
         if wc.get("check_playable", True):
             pool = [c for c in pool if c["id"] not in hide and playable_here(c["id"])] if len(pool) <= 60 else pool
+        if kind == "film":                     # Hollywood classics from the Internet Archive (not YouTube: no YouTube checks)
+            pool += [c for c in archive_classics(cfg, shown) if c["id"] not in hide]
         if kind == "film":                     # a film is shown once, then never again
             pool = [c for c in pool if c["id"] not in shown or c["id"] in {p["id"] for p in old.get("picks") or []
                                                                            if old.get("date") == today}]
@@ -326,7 +362,7 @@ def run(cfg: dict, send: bool = True) -> dict:
         previous = {k: old.get(k) for k in ("date", "picks")} if old.get("picks") else None
     audio = {ch["name"]: ch.get("audio", "") for ch in wc.get("channels") or []}
     for p in picks:                                  # the language people hear: not Khmer -> Khmer subtitles on (9 Dec)
-        p["audio"] = audio.get(p["channel"], "")
+        p["audio"] = p.get("audio") or audio.get(p["channel"], "")
     shown = (shown + [p["id"] for p in picks if p["kind"] == "film" and p["id"] not in shown])[-500:]
     data = {"date": today, "opens": wc.get("opens", "19:00"), "updated": datetime.now(timezone.utc).isoformat(timespec="minutes"),
             "picks": [{k: p.get(k) for k in FIELDS} for p in picks], "previous": previous, "shown": shown}

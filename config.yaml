@@ -407,6 +407,32 @@ watch:
   # kind: series (episodes) · film (one full movie a night) · trailer (official trailers of films now in cinemas)
   # require: a pattern the title must contain (keeps clips and shorts out). country: kh, kr, cn, hk, us.
   # Only OFFICIAL channels of rights holders. Check sources shows each channel's real name: check it is the official one.
+  # Hollywood classics (Mak, 9 Dec): public-domain films from the Internet Archive's Feature Films collection, played
+  # in the Archive's own player (archive.org/embed). Only films from 1950 or earlier: public domain in the US and also
+  # outside a 75-year term. Each is shown once. The radar finds the Archive copy by title + year (most-watched copy).
+  classics_rank: 1
+  classics:
+    - {title: "The Kid", year: 1921}
+    - {title: "Safety Last!", year: 1923}
+    - {title: "Sherlock Jr.", year: 1924}
+    - {title: "The Gold Rush", year: 1925}
+    - {title: "The Phantom of the Opera", year: 1925}
+    - {title: "The General", year: 1926}
+    - {title: "Steamboat Bill, Jr.", year: 1928}
+    - {title: "My Man Godfrey", year: 1936}
+    - {title: "Nothing Sacred", year: 1937}
+    - {title: "A Star Is Born", year: 1937}
+    - {title: "The Little Princess", year: 1939}
+    - {title: "Gulliver's Travels", year: 1939}
+    - {title: "His Girl Friday", year: 1940}
+    - {title: "Meet John Doe", year: 1941}
+    - {title: "Penny Serenade", year: 1941}
+    - {title: "Detour", year: 1945}
+    - {title: "Scarlet Street", year: 1945}
+    - {title: "The Stranger", year: 1946}
+    - {title: "Angel and the Badman", year: 1947}
+    - {title: "D.O.A.", year: 1949}
+    - {title: "Father's Little Dividend", year: 1950}
   channels:
     # --- Series ---
     # audio: the language people hear (km = Khmer, incl. Khmer dub). Not Khmer -> the player asks YouTube for Khmer
@@ -421,8 +447,12 @@ watch:
     - {name: "WeTV English",          handle: "WeTVEnglish", kind: series, country: cn, require: "EP\\.?\\s*\\d|Episode|Full", enabled: false}   # blocked in Cambodia (Mak, 3 Dec 2026)
     - {name: "Youku",                 handle: "YoukuDrama", kind: series, country: cn, enabled: false}   # 1 upload, last Feb 2026: inactive
     # Removed 3 Dec 2026: "PNN Drama" (UC17iQ…) was renamed "Drama Vibe", no longer PNN.
-    # --- Movie night (full films, free and licensed) ---
-    - {name: "Korean Classic Film (Korean Film Archive)", handle: "KoreanFilm", kind: film, country: kr, audio: ko}
+    # --- Movie night (full films, free and licensed) --- rank: lower = chosen first (Hollywood first, Mak 9 Dec)
+    # Warner Bros. put free full films on its official channels since 2025 (US-first: films blocked in Cambodia are
+    # skipped by the region check). api_pages: read older uploads too (with the YOUTUBE_API_KEY secret).
+    - {name: "Warner Bros. Entertainment", handle: "WarnerBrosEntertainment", kind: film, country: us, audio: en, rank: 0, api_pages: 4, require: "Full Movie|Full Film|FULL MOVIE"}
+    - {name: "Warner Bros. Classics",      handle: "WarnerBrosClassics", kind: film, country: us, audio: en, rank: 0, api_pages: 4, require: "Full Movie|Full Film|FULL MOVIE"}
+    - {name: "Korean Classic Film (Korean Film Archive)", handle: "KoreanFilm", kind: film, country: kr, audio: ko, rank: 2}
     - {name: "FilmRise Movies",       handle: "FilmRiseMovies", kind: film, country: us, audio: en, require: "Full Movie|Full Film", enabled: false}   # blocked in Cambodia (Mak, 3 Dec 2026)
     # --- Now in cinemas (official trailers) ---
     - {name: "Sony Pictures",         handle: "SonyPictures", kind: trailer, country: us, audio: en, require: "trailer|teaser"}

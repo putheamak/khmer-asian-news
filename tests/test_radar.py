@@ -611,3 +611,20 @@ def test_watch_series_stops_at_unreleased_episode_9dec(monkeypatch):
     assert len(watch.series_picks(cfg, state)[0]["episodes"]) == 13
     assert watch.series_picks(cfg, state, {"v2"}) == []          # EP2 is a Premiere next week: not shown
     assert len(watch.series_picks(cfg, state, {"v9"})[0]["episodes"]) == 8
+
+
+def test_hollywood_first_and_archive_classics_9dec(monkeypatch):
+    import io
+    import json as _j
+    from khmerasian import watch
+    films = [{"id": "kor1", "title": "Korean film", "link": "https://youtu.be/kor1", "channel": "KFA", "kind": "film",
+              "khmer_made": False, "episode": True, "published": "2026-12-08T00:00:00Z", "rank": 2},
+             {"id": "ia1", "title": "His Girl Friday (1940)", "link": "https://archive.org/details/ia1", "channel": "IA",
+              "kind": "film", "khmer_made": False, "episode": True, "published": None, "rank": 1, "host": "archive"}]
+    assert watch.choose(films, 1, [])[0]["id"] == "ia1"            # Hollywood classic before the Korean film
+    docs = {"response": {"docs": [{"identifier": "his_girl_friday_1940", "title": "His Girl Friday", "downloads": 9}]}}
+    monkeypatch.setattr("urllib.request.urlopen", lambda *a, **k: io.BytesIO(_j.dumps(docs).encode()))
+    cfg = {"watch": {"classics": [{"title": "His Girl Friday", "year": 1940}]}}
+    got = watch.archive_classics(cfg, [])
+    assert got[0]["id"] == "his_girl_friday_1940" and got[0]["host"] == "archive" and got[0]["audio"] == "en"
+    assert watch.archive_classics(cfg, ["his_girl_friday_1940"]) == []   # each classic shown once
