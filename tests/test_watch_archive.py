@@ -69,3 +69,18 @@ def test_weak_sources_do_not_count():
     assert real_outlets([ref("JournalArta", "https://journalarta.com/a"), ref("Wisevoter", "https://wisevoter.com/b")], cfg) == 0
     assert real_outlets([ref("The Straits Times", "https://straitstimes.com/a"), ref("Magzter", "https://magzter.com/b")], cfg) == 1
     assert real_outlets([ref("The Straits Times", "https://straitstimes.com/a"), ref("CNA", "https://cna.asia/b")], cfg) == 2
+
+
+def test_critical_single_source_needs_strong_outlet_and_critical_subject():
+    from khmerasian.radar import is_critical
+    cfg = {"radar": {"critical_single": {"enabled": True, "sources": ["reuters"], "keywords": ["flood", "scam", "ទឹកជំនន់"]},
+                     "trusted_single": ["CNA"]}, "official_outlets": ["tvk"], "owners": {"tvk": ["tvk"]}}
+    st = lambda title: {"title": title, "sensitive": False, "refs": [{"title": title}]}
+    lead = lambda src, link: {"source": src, "link": link}
+    assert is_critical(st("Flash flood warning for Kampot"), lead("Reuters", "https://reuters.com/x"), cfg)
+    assert is_critical(st("ការព្រមានពីទឹកជំនន់"), lead("TVK", "https://tvk.gov.kh/x"), cfg)          # state media
+    assert not is_critical(st("Flash flood warning for Kampot"), lead("Small Blog", "https://blog.example/x"), cfg)  # weak outlet
+    assert not is_critical(st("New mall opens in Phnom Penh"), lead("Reuters", "https://reuters.com/x"), cfg)   # not critical
+    assert not is_critical({**st("Flood near the border"), "sensitive": True}, lead("Reuters", "https://reuters.com/x"), cfg)
+    cfg["radar"]["critical_single"]["enabled"] = False
+    assert not is_critical(st("Flash flood warning"), lead("Reuters", "https://reuters.com/x"), cfg)

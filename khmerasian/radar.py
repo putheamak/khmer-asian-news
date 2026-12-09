@@ -80,6 +80,20 @@ def real_outlets(refs: list[dict], cfg: dict) -> int:
                 if r.get("origin") != "tip" and not is_weak(r["source"], r["link"], cfg)})
 
 
+def is_critical(s: dict, lead: dict, cfg: dict) -> bool:
+    """Critical story with ONE real outlet (Mak, 9 Dec 22:40): allowed only if the outlet is strong (state media,
+    official government site, wire agency, trusted regional outlet) AND the story is something readers need now
+    (scam warning, disaster/severe weather, health alert, official rule or price change that affects people)."""
+    cc = (cfg.get("radar") or {}).get("critical_single") or {}
+    if not cc.get("enabled") or s["sensitive"]:
+        return False
+    src = f"{lead.get('source') or ''} {lead.get('link') or ''}".lower()
+    official = any(outlet_key(lead.get("source"), lead.get("link"), cfg) == f"owner:{o}" for o in cfg.get("official_outlets") or [])
+    strong = official or any(w.lower() in src for w in (cc.get("sources") or []) + ((cfg.get("radar") or {}).get("trusted_single") or []))
+    text = " ".join([s["title"]] + [r.get("title", "") + " " + (r.get("summary") or "") for r in s["refs"]]).lower()
+    return strong and any(k.lower() in text for k in cc.get("keywords") or [])
+
+
 # ---------- grouping ----------
 class _Weights:
     """How much each headline word says about WHICH story it is: rare words (names, numbers) weigh a lot,
@@ -185,7 +199,7 @@ def rank(cfg: dict, items: list[dict], prev: dict | None = None) -> dict:
         if rc.get("require_topic", True) and not it["topics"]:
             continue
         kept.append(it)
-    stories, tips_only, singles = [], [], []
+    stories, tips_only, singles, critical = [], [], [], []
     trusted = [t.lower() for t in rc.get("trusted_single") or []]
     for g in group(kept, cfg):
         it, n = g["lead"], len(g["outlets"])
@@ -213,11 +227,14 @@ def rank(cfg: dict, items: list[dict], prev: dict | None = None) -> dict:
               and any(t in (it.get("source") or "").lower() for t in trusted)):
             s["single"] = True                          # one major regional outlet: a candidate for Asia / Western
             singles.append(s)
+        if (n == 1 and not g["tips"] and age_h <= rc.get("new_max_age_hours", 24) and is_critical(s, it, cfg)):
+            critical.append({**s, "critical": True})
     stories.sort(key=lambda s: -s["heat"])
     lists = {lang: pick(stories, lang, cfg) for lang in rc.get("languages", ["km", "en"])}
     return {"updated": now.isoformat(timespec="seconds"), "lists": lists,
             "tips": sorted(tips_only, key=lambda s: -s["heat"])[:5],
             "singles": sorted(singles, key=lambda s: -s["heat"])[: rc.get("singles_pool", 80)],
+            "critical": sorted(critical, key=lambda s: -s["heat"])[:20],
             "all": [{"key": s["key"], "outlets": s["outlets"]} for s in stories],
             # every story with 2+ outlets, hottest first: the website chooses its NEW stories from all of them, not only
             # from the digest's short lists (Mak, 6 Dec: those lists were full of stories already on the site, so a run
@@ -394,6 +411,21 @@ def publish(data: dict, cfg: dict) -> dict:
     # same fact checks and show "1 outlet".
     from .dedupe import fill_from_singles
     chosen += fill_from_singles(chosen, data.get("singles") or [], old, known_links, cfg)
+    # Critical news with ONE strong real outlet (Mak, 9 Dec 22:40): at most `max_per_day`, labelled "single source"
+    cc = rc.get("critical_single") or {}
+    if cc.get("enabled"):
+        day = (datetime.fromisoformat(data["updated"]) + timedelta(hours=7)).date().isoformat()   # Cambodia day
+        used = sum(1 for o in old if o.get("critical") and (datetime.fromisoformat(o.get("first") or o["latest"]) + timedelta(hours=7)).date().isoformat() == day)
+        have = {c["key"] for c in chosen} | {r["link"] for c in chosen for r in c["refs"]}
+        for c in data.get("critical") or []:
+            if used >= cc.get("max_per_day", 2):
+                break
+            if c["key"] in known_keys or c["key"] in have or any(r["link"] in known_links or r["link"] in have for r in c["refs"]):
+                continue
+            if (c.get("latest") or "") < newest_ok or (c["sensitive"] and not rc.get("publish_sensitive", False)):
+                continue
+            chosen.append({**c, "region": region(c, cfg), "_known": False})
+            used += 1
     for s in chosen:
         lang = s["lang"]
         if True:
@@ -408,7 +440,8 @@ def publish(data: dict, cfg: dict) -> dict:
                         "topics": s["topics"], "countries": s["countries"], "official": s.get("official", False),
                         "latest": s["latest"], "first": s["latest"], "refs": refs[:8],
                         # one photo per story: an original post we may embed (photos.py: Telegram photo > YouTube > Telegram video)
-                        "media": pick_embed(s["media"]), "region": s["region"], **({"single": True} if s.get("single") else {})})
+                        "media": pick_embed(s["media"]), "region": s["region"], **({"single": True} if s.get("single") else {}),
+                        **({"critical": True} if s.get("critical") else {})})
     for s in out:
         s["outlets"] = len(s["refs"])                # the number readers can count in the list
         s["global"] = not (set(s["countries"]) & sea)
@@ -424,6 +457,10 @@ def publish(data: dict, cfg: dict) -> dict:
             have = {outlet_key(r["source"], r["link"], cfg) for r in n["refs"]}
             n["refs"] += [r for r in o["refs"] if outlet_key(r["source"], r["link"], cfg) not in have][: max(0, 8 - len(n["refs"]))]
             n["outlets"] = len(n["refs"])
+            if o.get("critical") and real_outlets(n["refs"], cfg) < 2:
+                n["critical"] = True                 # still one real outlet: keeps its "single source" label
+            elif real_outlets(n["refs"], cfg) >= 2:
+                n.pop("critical", None)              # a second real outlet joined: a normal story now
             n["first"] = min(o.get("first") or o["latest"], n.get("first") or n["latest"])
             if k != o["key"]:                        # the story keeps its first key (and its comments, likes)
                 merged.pop(k)
@@ -434,7 +471,7 @@ def publish(data: dict, cfg: dict) -> dict:
             for f in ("merged", "updated", "photo", "photo_words", "photo_tried"):
                 if o.get(f) and not n.get(f):
                     n[f] = o[f]
-        elif real_outlets(o.get("refs") or [], cfg) < rc.get("min_outlets_site", 2):
+        elif real_outlets(o.get("refs") or [], cfg) < (1 if o.get("critical") else rc.get("min_outlets_site", 2)):
             pass                                     # Mak, 5 Dec: every story on the site needs 2+ independent outlets
         elif skip_reason(" ".join([o.get("title") or "", o.get("title_en") or ""] + [r["title"] for r in o["refs"]]), cfg):
             pass                                     # a story our rules now exclude (e.g. party politics) leaves the site
@@ -469,6 +506,9 @@ def publish(data: dict, cfg: dict) -> dict:
     if dropped:
         report.append(f"🚫 Not published (no checked summary): {len(dropped)}")
     stories = dedupe(stories, cfg, outlet_key, report)  # the same news twice → one story (AI decides close cases)
+    new_crit = [s for s in stories if s.get("critical") and s["key"] not in known_keys]
+    for s in new_crit:                               # Mak checks every single-source story (⋯ → edit / hide)
+        report.insert(0, f"⚠️ SINGLE-SOURCE critical story is live — please check: {s.get('title_en') or s['title']} ({s['refs'][0]['source']})")
     for s in stories:                                # a story seen again keeps its embed choice up to date
         if s.get("media"):
             s.pop("photo", None)

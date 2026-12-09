@@ -16,6 +16,19 @@ radar:
   trusted_single: [CNA, Straits Times, The Business Times, Bangkok Post, Jakarta Post, VnExpress, Inquirer,
                    The Star, Antara, Nikkei, Laotian Times, Borneo Bulletin, Rappler, Nation Thailand, Edge Singapore]
   min_outlets: 2            # a story needs at least 2 INDEPENDENT outlets (see `owners`)
+  # Critical news with ONE real outlet (Mak, 9 Dec 22:40). First check is always 2 real outlets; this exception needs
+  # BOTH a strong outlet (state media in `official_outlets`, these sources, or `trusted_single`) AND a critical subject.
+  # Labelled «ប្រភពតែមួយ / Single source» on the site; Mak is alerted on Telegram; at most max_per_day a day;
+  # the label goes when a second real outlet reports it. Border/military/land (⚠️) stays off the website as always.
+  critical_single:
+    enabled: true
+    max_per_day: 2
+    sources: [reuters, afp, "agence france-presse", "associated press", apnews, ".gov.kh", mfaic, "ministry of"]
+    keywords: [scam, fraud warning, warning, alert, flood, flash flood, storm, typhoon, tropical depression, earthquake,
+               tsunami, landslide, heatwave, drought, evacuat, outbreak, dengue, cholera, bird flu, h5n1, mpox, recall,
+               contaminated, visa, e-visa, work permit, tax, customs duty, fuel price, electricity price, power cut,
+               ឆបោក, បោកប្រាស់, ព្រមាន, ប្រុងប្រយ័ត្ន, ទឹកជំនន់, ព្យុះ, រញ្ជួយដី, រាំងស្ងួត, ជំងឺ, គ្រុនឈាម, ផ្តាសាយបក្សី,
+               ទិដ្ឋាការ, លិខិតអនុញ្ញាតការងារ, ពន្ធ, តម្លៃប្រេង, តម្លៃអគ្គិសនី, ដាច់ចរន្ត]
   max_age_hours: 48         # older stories have gone quiet
   tip_max_age_days: 3       # Facebook tips older than this are ignored
   require_topic: true       # only stories that match one of our 5 topics

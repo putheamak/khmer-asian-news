@@ -351,4 +351,12 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
   sites, very small local sites) may show as extra links but NEVER count toward "at least 2 independent outlets".
   First check for every story = 2 REAL outlets. On 9 Dec this removed 4 of 92 stories (ADB road, Maybank ASEAN-6,
   ASEAN declarations, flying car Bali) at the next run.
-- Mak's idea (waiting for his OK on the design): a CRITICAL story may go live with 1 real outlet — see handover.
+- Critical news with ONE real outlet (Mak agreed 9 Dec 22:40; config `radar: critical_single`). All must be true:
+  1. the one outlet is strong: state media (TVK, AKP), an official government/ministry site, a wire agency (Reuters,
+     AFP, AP) or a `trusted_single` regional outlet (CNA, Straits Times, Bangkok Post…);
+  2. the subject is critical for readers now: scam warning, disaster/severe weather, health alert, official rule or
+     price change that affects people (visa, work permit, tax, fuel/electricity price, power cuts…);
+  3. labelled «ប្រភពតែមួយ / Single source» on the site (badge + sentence above the source);
+  4. Mak is told at once: first line of the run's Telegram report «⚠️ SINGLE-SOURCE critical story is live»;
+  5. at most 2 a day. When a second real outlet reports it, it joins the story and the label goes.
+  Border/military/land (⚠️) stays off the website even if critical. Same AI summary checks as every story.
