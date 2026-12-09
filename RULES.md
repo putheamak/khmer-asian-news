@@ -270,3 +270,9 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
   rows of covers: បន្តមើល (episode saved in the reader's browser), រឿងភាគនិយាយខ្មែរ, រឿងភាគបរទេស, film, trailers,
   ពីយប់មិញ. Tap a cover -> it becomes the big player. Before 19:00: countdown + last night's picks.
 - Badges: «និយាយខ្មែរ», «អក្សររត់ខ្មែរ (CC)», «ផលិតកម្មខ្មែរ», «EP 1–n».
+- 9 Dec 16:02 fixes (Mak): (1) English films still showed English subtitles — cc_lang_pref only works with a real
+  Khmer track. Now the page also asks YouTube's player to AUTO-TRANSLATE subtitles into Khmer (postMessage
+  setOption captions track + translationLanguage km; unofficial, may be ignored) and shows a visible tip: ⚙ →
+  Subtitles → Auto-translate → Khmer. (2) "Tiger Cubs" could not play: Episode 2 was a YouTube Premiere scheduled for
+  15 Dec. A scheduled Premiere / live video is NOT released: the series stops before it (page check
+  LIVE_STREAM_OFFLINE/isUpcoming + API liveBroadcastContent=upcoming, also for stored episodes).

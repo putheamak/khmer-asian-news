@@ -600,3 +600,14 @@ def test_country_names_are_not_made_up_names_9dec():
     assert code_check(b, refs) == []
     b["brief_en"] = "Vietnam wants a trade deal with the United States, Goldman said."
     assert any("Goldman" in p for p in code_check(b, refs))
+
+
+def test_watch_series_stops_at_unreleased_episode_9dec(monkeypatch):
+    from khmerasian import watch
+    monkeypatch.setattr(watch, "playable_here", lambda vid: True)
+    eps = {str(i): {"id": f"v{i}", "title": f"Tiger Cubs EP{i}"} for i in range(1, 14)}
+    state = {"TVB|tiger": {"channel": "TVB Cambodia", "title": "Tiger Cubs", "episodes": eps, "khmer_made": False}}
+    cfg = {"watch": {"min_episodes": 3, "channels": [{"name": "TVB Cambodia"}]}}
+    assert len(watch.series_picks(cfg, state)[0]["episodes"]) == 13
+    assert watch.series_picks(cfg, state, {"v2"}) == []          # EP2 is a Premiere next week: not shown
+    assert len(watch.series_picks(cfg, state, {"v9"})[0]["episodes"]) == 8

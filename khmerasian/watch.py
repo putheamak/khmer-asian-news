@@ -152,7 +152,8 @@ def playable_here(vid: str) -> bool:
         status = m.group(1) if m else "none"
         age = "confirm your age" in page or '"ytAgeRestricted"' in page or '"isFamilySafe":false' in page
         bot_wall = "not a bot" in page  # YouTube asks cloud servers to sign in: no real answer, keep the video
-        if age or '"playableInEmbed":false' in page or status in ("ERROR", "UNPLAYABLE") \
+        premiere = status == "LIVE_STREAM_OFFLINE" or '"isUpcoming":true' in page   # scheduled Premiere (Tiger Cubs EP2, 9 Dec)
+        if age or premiere or '"playableInEmbed":false' in page or status in ("ERROR", "UNPLAYABLE") \
                 or (status == "LOGIN_REQUIRED" and not bot_wall):
             ok = False
         log.info("Playable %s: status=%s age=%s bot_wall=%s ok=%s", vid, status, age, bot_wall, ok)
@@ -173,7 +174,7 @@ def blocked_in(region: str, ids: list[str]) -> set[str]:
         return out
     ids = [i for i in dict.fromkeys(ids) if i]
     for n in range(0, len(ids), 50):
-        q = {"part": "contentDetails,status", "id": ",".join(ids[n:n + 50]), "key": key}
+        q = {"part": "contentDetails,status,snippet", "id": ",".join(ids[n:n + 50]), "key": key}
         try:
             with urllib.request.urlopen("https://www.googleapis.com/youtube/v3/videos?" + urllib.parse.urlencode(q), timeout=25) as r:
                 d = json.loads(r.read())
@@ -184,7 +185,8 @@ def blocked_in(region: str, ids: list[str]) -> set[str]:
             rr = (v.get("contentDetails") or {}).get("regionRestriction") or {}
             if (rr.get("allowed") is not None and region not in rr["allowed"]) or region in (rr.get("blocked") or []) \
                     or (v.get("status") or {}).get("embeddable") is False \
-                    or ((v.get("contentDetails") or {}).get("contentRating") or {}).get("ytRating") == "ytAgeRestricted":
+                    or ((v.get("contentDetails") or {}).get("contentRating") or {}).get("ytRating") == "ytAgeRestricted" \
+                    or (v.get("snippet") or {}).get("liveBroadcastContent") in ("upcoming", "live"):   # not out yet (Premiere)
                 out.add(v["id"])
     return out
 
@@ -220,7 +222,7 @@ def track_series(cfg: dict, items: list[dict]) -> dict:
     return state
 
 
-def series_picks(cfg: dict, state: dict) -> list[dict]:
+def series_picks(cfg: dict, state: dict, bad: set | None = None) -> list[dict]:
     """RULE (Mak, 3 Dec 2026): a series is shown only with its episodes IN ORDER from Episode 1, and only when at
     least `min_episodes` are available with no gap. Otherwise it is not played."""
     wc = cfg.get("watch") or {}
@@ -232,6 +234,10 @@ def series_picks(cfg: dict, state: dict) -> list[dict]:
         if s["channel"] not in active:              # channel switched off (e.g. blocked in Cambodia)
             continue
         run = in_order(s["episodes"])
+        for i, n in enumerate(run):                      # blocked / not out yet (Premiere) per YouTube API: stop there
+            if s["episodes"][str(n)]["id"] in (bad or set()):
+                run = run[:i]
+                break
         if wc.get("check_playable", True) and run and len(run) >= need:
             for i, n in enumerate(run):                  # in order from Episode 1: stop at the first that cannot play
                 if not playable_here(s["episodes"][str(n)]["id"]):
@@ -304,7 +310,8 @@ def run(cfg: dict, send: bool = True) -> dict:
     state = track_series(cfg, [c for c in cands if c["kind"] == "series"])
     for kind, n in (wc.get("sections") or {"series": 3, "film": 1, "trailer": 3}).items():
         if kind == "series":
-            picks += series_picks(cfg, state)
+            ep_ids = [e["id"] for st in state.values() for e in st["episodes"].values()]
+            picks += series_picks(cfg, state, blocked_in(wc.get("region", "KH"), ep_ids))
             continue
         pool = [c for c in cands if c["kind"] == kind]
         if wc.get("check_playable", True):
