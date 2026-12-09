@@ -226,3 +226,19 @@ When Mak gives a new rule, add it here (with the date) in the same session.
   and at once when you come back to the tab.
 - Profiles (8 Dec 23:01): the follower / following counts open lists of those members (each with Follow); every
   member name and picture (posts, comments, chat, lists) opens that member's page; profile buttons all the same style.
+
+## How the AI writes summaries (Mak, 9 Dec 10:53) — Mak edits by hand meanwhile
+1. No repeating: every sentence brings something new. Never restate the headline, never a sentence about which outlet
+   "reported/published" it (the outlets are listed under the story), never the filler "no direct link to Cambodia
+   reported yet" (that forced last sentence is gone). Mention Cambodia only when the sources give a real link.
+2. Key takeaways in plain Khmer: turn hard phrases into their meaning (like Google's "key takeaways"); natural Khmer
+   of Cambodian news media, never word-for-word translation.
+3. Who is who: a company/fund/organisation readers may not know gets, in brackets, what it is and its home country,
+   e.g. GIC (Singapore's state investment fund), LIC (India's state life-insurance company), Oyo (Indian hotel company).
+4. Explain group names and acronyms, e.g. ASEAN-6 = the six largest ASEAN economies (Indonesia, Thailand, Singapore,
+   Vietnam, Philippines, Malaysia).
+- Background in brackets may come from the AI's general knowledge only when certain; the fact check flags it if wrong
+  or unsure. The news itself still comes only from the outlets. The fact check also rejects repeats and filler.
+- Applies to new summaries from the 14:47 run on 9 Dec. Published summaries are NOT rewritten automatically this
+  time (Mak: "for next time"; he edits them by hand; cost to be managed later).
+

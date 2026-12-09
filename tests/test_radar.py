@@ -581,3 +581,13 @@ def test_cambodian_outlets_make_cambodian_story_9dec():
     assert region(s, CFG) == "cambodia"
     s["refs"] = [{"source": "Reuters", "title": "x"}, {"source": "Bloomberg", "title": "y"}]
     assert region(s, CFG) == "western"
+
+
+def test_background_in_brackets_not_flagged_9dec():
+    from khmerasian.brief import code_check
+    refs = [{"source": "Reuters", "title": "GIC, LIC set to lead anchor investment in SoftBank-backed Oyo parent's IPO"}]
+    ok = {"title_km": "", "title_en": "", "brief_km": "",
+          "brief_en": "GIC (Singapore's state investment fund) and LIC (India's state life-insurance company) will lead it."}
+    assert code_check(ok, refs) == []
+    bad = dict(ok, brief_en="GIC and LIC will lead it, Temasek said.")
+    assert any("Temasek" in p for p in code_check(bad, refs))

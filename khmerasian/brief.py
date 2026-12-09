@@ -33,16 +33,29 @@ Write ONLY from this text. Do not add any fact, name, number, date or quote that
 disagree, say so. No opinions, no advice, no party politics. Write numbers with digits exactly as the outlets do
 (do not round, convert or add up numbers). Keep the STRENGTH of the outlets' words: never make news sound worse or
 better than they wrote it (for example "turmoil" or "difficulties" is not "crisis", "fall" is not "collapse").
-Write so that an ordinary Cambodian reader understands it at once: say in plain words what any acronym, agency or
-programme is (only from the text given; if the text does not say what it is, describe it simply or leave it out).
+Write so that an ordinary Cambodian reader understands it at once (Mak, 9 Dec 2026):
+- EVERY SENTENCE BRINGS SOMETHING NEW: a fact, a number, who or where, or a plain explanation. Never repeat the
+  headline in other words, never say the same thing twice, never spend a sentence on which outlet "reported" or
+  "published" it (the outlets are listed under the story). Never add a filler sentence such as "no direct link to
+  Cambodia has been reported yet". Mention Cambodia or the region only when the text gives a real link.
+- Think "key takeaways": what should the reader remember? Turn hard phrases into plain meaning. For example, not
+  "Chinese companies use an estimated 60% of Southeast Asia's computing power" word for word, but "an industry
+  estimate says firms from China use about 60% of the AI computing capacity in Southeast Asian data centres".
+- PLAIN KHMER: short, natural sentences in the Khmer of Cambodian news media; never a word-for-word translation
+  of English. If an English phrase has no clear Khmer word, explain its meaning instead.
+- WHO IS WHO: the first time a company, fund, bank or organisation that ordinary Cambodians may not know appears,
+  say in brackets what it is and which country it comes from, e.g. "GIC (Singapore's state investment fund)",
+  "LIC (India's state life-insurance company)". Explain every acronym and group name the same way, e.g.
+  "ASEAN-6 (the six largest economies in ASEAN: Indonesia, Thailand, Singapore, Vietnam, the Philippines and
+  Malaysia)". This background may come from your general knowledge ONLY when it is certain and well known; if you
+  are not sure, leave it out. Background goes in the brackets only; the news itself comes only from the text.
 
 Return JSON with exactly these keys:
 - "title_km": a clear Khmer headline (natural, standard Khmer used by Cambodian news media)
 - "title_en": a clear English headline
-- "brief_km": 3 to 5 short sentences in Khmer: what happened, who, where, when (only if given)
+- "brief_km": 3 to 5 short sentences in Khmer: what happened, who (and where they are from), where, when (only if
+  given), and why it matters; each sentence a new point
 - "brief_en": the same in English
-The LAST sentence of each brief says what this means for people in Cambodia or Southeast Asia. If the text gives
-no real link to Cambodia or the region, say honestly that there is no direct link reported yet. Do not invent one.
 {names}{fix}
 Outlets:
 {items}
@@ -59,9 +72,16 @@ List every problem:
 - a word stronger or weaker than the sources use, in English or in Khmer (for example "crisis" / វិបត្តិ for
   "turmoil", "collapse" for "fall"), or a Khmer word that does not match the TERMS list, if given;
 - opinion, advice or party politics.
-- a summary an ordinary reader cannot understand (an unexplained acronym or programme, a vague sentence).
-A final sentence saying there is "no direct link reported yet" to Cambodia or Southeast Asia is allowed.
-A final sentence about what the story means for Cambodia or the region is allowed only if the sources support it.
+- a summary an ordinary reader cannot understand (an unexplained acronym, group name or programme, a vague
+  sentence, Khmer that reads like a word-for-word translation of English);
+- a company, fund or organisation ordinary Cambodians may not know, named without saying in brackets what it is and
+  which country it comes from;
+- a sentence that repeats the headline or another sentence, says only which outlet reported or published it, or is
+  filler (such as "no direct link to Cambodia has been reported yet").
+Background in brackets (what a company or organisation is and where it comes from, what an acronym or group name
+means) may come from general knowledge: accept it when it is correct and well known; list it as a problem if it is
+wrong or you are not sure. Everything outside the brackets must be in the sources.
+A sentence about what the story means for Cambodia or the region is allowed only if the sources support it.
 
 Return JSON: {{"ok": true or false, "problems": ["...", "..."]}}  (ok is true only when there are no problems)
 {names}
@@ -128,7 +148,7 @@ def code_check(brief: dict, refs: list[dict], names: list[dict] | None = None, c
     if english_only:
         low = (src + " " + gloss).lower()
         allowed = _COMMON | _MONTHS | {c.lower() for c in countries or []}
-        en = brief.get("brief_en", "")
+        en = re.sub(r"\([^()]*\)", " ", brief.get("brief_en", ""))   # background in brackets: the AI checker judges it (9 Dec)
         for sent in re.split(r"(?<=[.!?:;—–\"“”(])\s*|\n", en):
             words = re.findall(r"[A-Za-z][A-Za-z'’\-]*", sent)
             for w in words[1:]:                      # the first word of a sentence is capitalised anyway
