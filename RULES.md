@@ -240,3 +240,10 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
 - 9 Dec 11:05: Claude rewrote the 5 summaries of the 06:47 run by these tips (chips, GIC/LIC/Oyo, judges,
   Oman–Singapore, Maybank; marked `rewrite` in docs/radar.json) for Mak to check, Khmer first. The Singapore deposit-
   rates story was not rewritten: it leaves the site at 14:47 (financial tips).
+
+## Khmer wording: «យើងខ្ញុំ» (Mak, 9 Dec 12:23)
+- When the site speaks about itself, write «យើងខ្ញុំ», never «យើង» — on every page, menu, button and message.
+  The only «យើង» kept: «តើមានន័យយ៉ាងណាសម្រាប់យើង?» on radar stories, where "us" means all Cambodians incl. the reader.
+- Privacy page items «សារ (ការជជែកឯកជន)» and «ខ្លឹមសារពីភាគីទីបី» are now Mak's wording (English unchanged).
+- Note: tools/pages.py is OLDER than the live docs/*.html pages (it lacks messages, age check etc.). Edit the
+  docs/*.html pages directly; do not run tools/pages.py or the newer pages are lost.
