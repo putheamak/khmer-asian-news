@@ -258,3 +258,13 @@ CREATE TABLE IF NOT EXISTS chat_ok (
   user_id    INTEGER PRIMARY KEY,           -- accepted the chat rules
   created    INTEGER NOT NULL
 );
+
+-- Pages (9 Dec, Mak): organisations' accounts. For now only the site's own: Bang Sport Daily ('bsd') and the radar
+-- ('radar'); names and details live on the site. Readers follow a Page like a person.
+CREATE TABLE IF NOT EXISTS page_follows (
+  user_id    INTEGER NOT NULL,
+  page       TEXT NOT NULL,
+  created    INTEGER NOT NULL,
+  PRIMARY KEY (user_id, page)
+);
+CREATE INDEX IF NOT EXISTS page_follows_page ON page_follows (page);

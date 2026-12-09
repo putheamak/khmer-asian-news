@@ -97,6 +97,7 @@ async function route(req, env) {
   if (m === "GET" && p === "/api/announcements") return announcements(env);
   if (m === "GET" && p === "/api/story-flags") return storyFlags(env);
   if (m === "GET" && p === "/api/counts") return counts(env);
+  if (m === "GET" && p === "/api/pages") return pageCounts(env);
   let mm;
   if (m === "GET" && (mm = p.match(/^\/api\/users\/(\d+)$/))) return profile(req, env, +mm[1]);
   if (m === "GET" && (mm = p.match(/^\/api\/users\/(\d+)\/(followers|following)$/))) return followList(env, +mm[1], mm[2]);
@@ -104,7 +105,8 @@ async function route(req, env) {
   if (m === "GET" && p === "/api/me") {
     if (!me) return json({ user: null });
     const f = await env.DB.prepare("SELECT followee FROM follows WHERE follower = ?").bind(me.id).all();
-    return json({ user: { ...publicUser(me, env, true), following: f.results.map((r) => r.followee) } });
+    const pf = await env.DB.prepare("SELECT page FROM page_follows WHERE user_id = ?").bind(me.id).all();
+    return json({ user: { ...publicUser(me, env, true), following: f.results.map((r) => r.followee), following_pages: pf.results.map((r) => r.page) } });
   }
   if (m === "POST" && p === "/api/logout") return logout(req, env);
   if (m === "POST" && p === "/api/fix-links") return json(await fixFbLinks(env));
@@ -129,6 +131,7 @@ async function route(req, env) {
   if (!me) throw fail("please sign in", 401);
   if (me.banned) throw fail("this account cannot post", 403);
   if (m === "GET" && p === "/api/feed") return followingFeed(url, env, me);
+  if (m === "POST" && (mm = p.match(/^\/api\/pages\/([a-z]{2,20})\/follow$/))) return followPage(req, env, me, mm[1]);
   if (m === "GET" && p === "/api/notifications") return listNotes(env, me);
   if (m === "POST" && p === "/api/chat/accept") { await env.DB.prepare("INSERT OR IGNORE INTO chat_ok (user_id, created) VALUES (?, ?)").bind(me.id, now()).run(); return json({ ok: true }); }
   if (m === "GET" && p === "/api/chats") return listChats(env, me);
@@ -710,6 +713,7 @@ async function deleteMe(req, env, me) {
     db.prepare("DELETE FROM badge_requests WHERE user_id = ?").bind(uid),
     db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(uid),
     db.prepare("DELETE FROM follows WHERE follower = ?1 OR followee = ?1").bind(uid),
+    db.prepare("DELETE FROM page_follows WHERE user_id = ?1").bind(uid),
     db.prepare("DELETE FROM notes WHERE user_id = ?1 OR actor_id = ?1").bind(uid),
     db.prepare("DELETE FROM ann_seen WHERE user_id = ?").bind(uid),
     db.prepare("DELETE FROM messages WHERE chat_id IN (SELECT id FROM chats WHERE a = ?1 OR b = ?1)").bind(uid),
@@ -1037,6 +1041,23 @@ async function serveCard(req, env, id) {
     "Cache-Control": "public, max-age=86400", "Access-Control-Allow-Origin": "*", "X-Content-Type-Options": "nosniff" } });
 }
 
+
+// ---------- Pages (9 Dec, Mak): accounts of organisations; for now the site's own ----------
+export const PAGES = ["bsd", "radar"];   // Bang Sport Daily, the radar (names and details are on the site)
+async function pageCounts(env) {
+  const r = await env.DB.prepare("SELECT page, COUNT(*) AS n FROM page_follows f JOIN users u ON u.id = f.user_id WHERE u.banned = 0 GROUP BY page").all();
+  const out = Object.fromEntries(PAGES.map((k) => [k, 0]));
+  for (const x of r.results) if (x.page in out) out[x.page] = x.n;
+  return json({ pages: out });
+}
+async function followPage(req, env, me, page) {
+  if (!PAGES.includes(page)) throw fail("not found", 404);
+  const { on } = await req.json().catch(() => ({}));
+  if (on === false) await env.DB.prepare("DELETE FROM page_follows WHERE user_id = ? AND page = ?").bind(me.id, page).run();
+  else await env.DB.prepare("INSERT OR IGNORE INTO page_follows (user_id, page, created) VALUES (?, ?, ?)").bind(me.id, page, now()).run();
+  const c = await env.DB.prepare("SELECT COUNT(*) AS n FROM page_follows WHERE page = ?").bind(page).first();
+  return json({ following: on !== false, followers: c.n });
+}
 
 // ---------- follow and the bell (8 Dec) ----------
 async function follow(req, env, me, id) {

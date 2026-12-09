@@ -293,3 +293,14 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
 - The line «រ៉ាដារកឃើញរឿងនេះដោយស្វ័យប្រវត្តិ (គ្មាន AI)…» is removed from stories and from the top of ព័ត៌មានថ្មីៗ
   (it read as "no AI" next to the «សង្ខេបដោយ AI» label). How the radar and AI work stays explained in the Editorial
   policy; the AI label on each summary stays.
+
+## Accounts and Pages (Mak, 9 Dec 18:12)
+- People have an ACCOUNT; organisations have a PAGE («ទំព័រ» / Page). For now only the site's own Pages: Bang Sport
+  Daily (badge ✔ អ្នកសារព័ត៌មាន, website bangsportdaily.com) and the radar «រ៉ាដាដំណឹងថ្មីៗ» (a Khmer-Asian News Page).
+- A Page: name + «ទំព័រ» label + badge, @handle, about, website, follower count, Follow button, its stories. Tap the
+  name on any story to open it. Readers follow a Page like a person (server table page_follows, /api/pages,
+  POST /api/pages/<slug>/follow); followed Pages' stories appear in «តាមដាន» and new ones ring the bell
+  («ការផុសថ្មីពី …», last 3 days; seen when the bell is opened; kept in the reader's browser).
+- Never create Pages for outlets the radar quotes (Khmer Times, Fresh News…): that would look as if they publish here.
+  Outside organisations get a Page only on request, through the verified-badge flow, approved by Mak — and ideally
+  after the Ministry of Information registration.

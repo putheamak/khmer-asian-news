@@ -434,3 +434,18 @@ test("chat: mutual follow only, rules first, block, report, held money/phone wor
   await api(`/api/chats/${chat}/block`, { method: "POST", token: b, body: { on: false } });
   assert.equal((await api(`/api/chats/${chat}/messages`, { method: "POST", token: a, body: { text: "hello again" } })).status, 201);
 });
+
+test("Pages (9 Dec): follow Bang Sport Daily and the radar like a person; counts are public", async () => {
+  const a = await signIn(880000 + run, "Vanna");
+  const before = (await api("/api/pages")).data.pages;
+  assert.ok("bsd" in before && "radar" in before);
+  const f = await api("/api/pages/bsd/follow", { method: "POST", token: a, body: { on: true } });
+  assert.equal(f.data.following, true);
+  assert.equal(f.data.followers, before.bsd + 1);
+  assert.deepEqual((await api("/api/me", { token: a })).data.user.following_pages, ["bsd"]);
+  assert.equal((await api("/api/pages")).data.pages.bsd, before.bsd + 1);
+  assert.equal((await api("/api/pages/nope/follow", { method: "POST", token: a, body: { on: true } })).status, 404);
+  assert.equal((await api("/api/pages/bsd/follow", { method: "POST", body: { on: true } })).status, 401);   // sign in first
+  await api("/api/pages/bsd/follow", { method: "POST", token: a, body: { on: false } });
+  assert.equal((await api("/api/pages")).data.pages.bsd, before.bsd);
+});
