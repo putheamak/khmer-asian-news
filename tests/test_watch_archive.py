@@ -40,3 +40,23 @@ def test_dead_copy_is_skipped_for_the_next_playable_one(monkeypatch):
     got = watch.archive_classics(cfg, [], playable=lambda i: i != "MyMovie_20190318")
     assert got[0]["id"] == "SherlockJr1924"
     assert watch.archive_classics(cfg, [], playable=lambda i: False) == []
+
+
+def test_lighter_thinking_for_writing_and_checking(monkeypatch):
+    import json
+    from khmerasian import brief
+    sent = []
+    class R:
+        def __init__(self, b): self.b = b
+        def __enter__(self): return self
+        def __exit__(self, *a): pass
+        def read(self): return json.dumps({"candidates": [{"content": {"parts": [{"text": json.dumps({"ok": True, "problems": []})}]}}]}).encode()
+    monkeypatch.setattr("urllib.request.urlopen", lambda req, timeout=60: (sent.append(json.loads(req.data)), R(req))[1])
+    brief.set_thinking({"thinking": {"write": "medium", "check": "medium"}})
+    brief.ai_check("gemini-3.6-flash", "k", "items", {"title_km": "a", "title_en": "b", "brief_km": "c", "brief_en": "d"}, "")
+    assert sent[-1]["generationConfig"]["thinkingConfig"] == {"thinkingLevel": "medium"}
+    brief.ai_check("gemini-2.5-flash", "k", "items", {"title_km": "a", "title_en": "b", "brief_km": "c", "brief_en": "d"}, "")
+    assert sent[-1]["generationConfig"]["thinkingConfig"] == {"thinkingBudget": 2048}
+    brief.set_thinking({})
+    brief.ai_check("gemini-3.6-flash", "k", "items", {"title_km": "a", "title_en": "b", "brief_km": "c", "brief_en": "d"}, "")
+    assert "thinkingConfig" not in sent[-1]["generationConfig"]

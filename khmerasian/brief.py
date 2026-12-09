@@ -175,12 +175,14 @@ def code_check(brief: dict, refs: list[dict], names: list[dict] | None = None, c
     return list(dict.fromkeys(problems))
 
 
-def _post(model: str, key: str, prompt: str, task: str = "write", light: bool = False) -> dict:
+def _post(model: str, key: str, prompt: str, task: str = "write", light: bool = False, level: str | None = None) -> dict:
     """One Gemini call (JSON answer). light=True: little "thinking" (Mak, 4 Dec 2026) for simple jobs such as
     choosing a photo or spotting repeats; writing and fact-checking keep full thinking. Tokens are counted per task."""
     gen = {"temperature": 0.1, "responseMimeType": "application/json"}
     if light:
         gen["thinkingConfig"] = {"thinkingLevel": LIGHT_LEVEL} if model.startswith("gemini-3") else {"thinkingBudget": 0}
+    elif level:                                      # writing / checking (Mak, 9 Dec 22:10): lighter thinking, same quality rules
+        gen["thinkingConfig"] = {"thinkingLevel": level} if model.startswith("gemini-3") else {"thinkingBudget": BUDGET_25.get(level, 2048)}
     body = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": gen}
 
     def send(b: dict) -> dict:
@@ -210,6 +212,17 @@ def _post(model: str, key: str, prompt: str, task: str = "write", light: bool = 
 
 
 LIGHT_LEVEL = "low"
+# Thinking for writing and fact-checking summaries: config `brief: thinking:` (Mak, 9 Dec 22:10: lighter thinking to save
+# money, quality still a must; the code check, AI fact check and one rewrite stay; Mak corrects by hand after it goes live).
+THINK = {"write": None, "check": None}           # None = the model's normal (full) thinking
+BUDGET_25 = {"low": 512, "medium": 2048, "high": 8192}   # the same levels for the 2.5 fallback model (thinking tokens)
+
+
+def set_thinking(bc: dict) -> None:
+    t = bc.get("thinking") or {}
+    for k in THINK:
+        v = t.get(k)
+        THINK[k] = v if v in ("low", "medium", "high") else None
 
 
 # Gemini use in this run (every call goes through _post): calls and tokens, priced with config `brief: price_*`
@@ -259,7 +272,7 @@ def save_usage(cfg: dict, stories_published: int, report: list | None = None) ->
 
 
 def _call(model: str, key: str, prompt: str) -> dict | None:
-    out = _post(model, key, prompt)
+    out = _post(model, key, prompt, level=THINK["write"])
     if not all(isinstance(out.get(k), str) and out[k].strip() for k in ("title_km", "title_en", "brief_km", "brief_en")):
         return None
     return out
@@ -267,7 +280,7 @@ def _call(model: str, key: str, prompt: str) -> dict | None:
 
 def ai_check(model: str, key: str, items: str, brief: dict, names: str) -> list[str]:
     summary = "\n".join(f"{k}: {brief[k]}" for k in ("title_km", "title_en", "brief_km", "brief_en"))
-    out = _post(model, key, CHECK.format(items=items, summary=summary, names=names), task="check")
+    out = _post(model, key, CHECK.format(items=items, summary=summary, names=names), task="check", level=THINK["check"])
     probs = [str(p) for p in (out.get("problems") or []) if str(p).strip()]
     if out.get("ok") is not True and not probs:
         probs = ["the checker did not confirm the summary"]
@@ -295,6 +308,7 @@ def recheck(stories: list[dict], cfg: dict, report: list) -> int:
     """Check summaries made under older rules again; a summary that fails is removed and written again."""
     key = os.environ.get("GEMINI_API_KEY")
     bc = cfg.get("brief") or {}
+    set_thinking(bc)
     if not key:
         return 0
     nb = names_block(cfg.get("names") or []) + terms_block(cfg.get("terms") or [])
@@ -325,6 +339,7 @@ def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> in
     """Write and check summaries. `report` (if given) gets one line per story tried: for the editor's Telegram."""
     key = os.environ.get("GEMINI_API_KEY")
     bc = cfg.get("brief") or {}
+    set_thinking(bc)
     if not key or bc.get("enabled", True) is False:
         return 0
     models = [bc.get("model", "gemini-3.6-flash")] + list(bc.get("fallback_models", ["gemini-2.5-flash"]))

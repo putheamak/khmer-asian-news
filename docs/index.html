@@ -1396,7 +1396,7 @@ function list(){_love=null;let ps=POSTS.slice().filter(p=>!p.lang||p.lang===lang
  if(view==="talk")ps=ps.filter(p=>p.acc==="radar");
  if(view==="saved")ps=ps.filter(p=>on(p,"bm"));
  if(topicF)ps=ps.filter(p=>p.topic===topicF||(p.topics||[]).includes(topicF));
- if(q){const s=q.toLowerCase();ps=ps.filter(p=>{const st=p.key&&FLAGS[p.key]==="edited"?storyText(p):{};return (p.km.s+" "+p.en.s+" "+(st.tkm||"")+" "+(st.km||"")+" "+(st.ten||"")+" "+(st.en||"")+" "+(p.km.h||"")+" "+(p.en.h||"")+" "+(p.refs||[]).map(x=>x.source+" "+x.title).join(" ")).toLowerCase().includes(s)})}
+ if(q){const s=q.toLowerCase();ps=ps.filter(p=>{const st=p.key&&FLAGS[p.key]==="edited"?storyText(p):{};return (p.km.s+" "+p.en.s+" "+(p.km.b||"")+" "+(p.en.b||"")+" "+(st.tkm||"")+" "+(st.km||"")+" "+(st.ten||"")+" "+(st.en||"")+" "+(p.km.h||"")+" "+(p.en.h||"")+" "+(p.refs||[]).map(x=>x.source+" "+x.title).join(" ")).toLowerCase().includes(s)})}
  return ps}
 
 /* Topic tabs on a computer: ‹ › arrows, mouse wheel and drag move the row left-right (phones swipe as before) */

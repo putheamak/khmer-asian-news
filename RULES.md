@@ -333,3 +333,15 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
 - "Hollywood classic could not be played": a classic is picked only if the Archive copy really plays —
   `archive_playable()` checks archive.org/metadata: not dark/restricted, and a browser video file (MP4/h.264/WebM/Ogg)
   of at least 40 minutes. A dead copy is skipped for the next most-watched copy; if none plays, the film is not shown.
+
+## Cost, search, wording (Mak, 9 Dec 22:10)
+- AI summaries: LIGHTER thinking for writing and fact-checking (config `brief: thinking: {write: medium, check: medium}`),
+  but quality is still a must: code check + AI fact check + one rewrite stay exactly as before, and Mak corrects by hand
+  (⋯ → ✏️) after a story is live. Watch passed/failed and cost in ai-usage for a few days; if quality drops, tell Mak
+  and go back to full thinking (remove the line).
+- Gemini 3.6 Flash introductory price ends 31 Dec 2026 ($0.75/$3.75 → $1.50/$7.50 per 1M tokens): Mak wants to discuss
+  and act BEFORE January (the $1/day limit, own key, Bang Sport Daily's few cents). Raise it with Mak by ~20 Dec.
+- Search looks in each story's headline AND text (Khmer + English), incl. Bang Sport Daily briefs (Shopee Cup etc.).
+  Mak wants Khmer-Asian News and Bang Sport Daily linked to each other (collaboration).
+- Privacy and Terms Khmer wording: DONE by Mak (9 Dec afternoon). No open wording items there.
+- Brand name / domain / logo: Mak decides within 1–2 days (from 9 Dec).

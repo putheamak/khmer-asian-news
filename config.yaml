@@ -34,6 +34,10 @@ brief:
   # Prices per 1M tokens: Gemini 3.6 Flash introductory price until 31 Dec 2026 ($1.50 / $7.50 after).
   price_in: 0.75
   price_out: 3.75
+  # Thinking (Mak, 9 Dec 22:10): lighter thinking for writing and checking to save money; quality is still a must —
+  # every summary still passes the code check + AI fact check (one rewrite), and Mak corrects by hand after it is live.
+  # medium = about half the thinking of the normal setting. Back to full: remove these two lines. Watch passed/failed in ai-usage.
+  thinking: {write: medium, check: medium}
   daily_budget_usd: 1.00    # no new summaries after this (stories without a checked summary are not published)
   max_per_topic: 2          # variety
   max_per_country: 2
