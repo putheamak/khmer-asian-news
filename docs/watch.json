@@ -1,7 +1,7 @@
 {
  "date": "2026-12-09",
  "opens": "19:00",
- "updated": "2026-12-09T11:48+00:00",
+ "updated": "2026-12-09T14:54+00:00",
  "picks": [
   {
    "id": "6rAzlP1a2wA",
@@ -120,9 +120,9 @@
    "host": null
   },
   {
-   "id": "MyMovie_20190318",
-   "title": "Sherlock Jr. (1924)",
-   "link": "https://archive.org/details/MyMovie_20190318",
+   "id": "safety-last-final_202506",
+   "title": "Safety Last! (1923)",
+   "link": "https://archive.org/details/safety-last-final_202506",
    "channel": "Internet Archive · Hollywood classic",
    "country": "us",
    "kind": "film",
@@ -135,6 +135,21 @@
    "host": "archive"
   },
   {
+   "id": "lbnbHkpQRPw",
+   "title": "Sonic the Hedgehog 4 | Official Trailer (2027 movie)",
+   "link": "https://www.youtube.com/watch?v=lbnbHkpQRPw",
+   "channel": "Paramount Pictures",
+   "country": "us",
+   "kind": "trailer",
+   "khmer_made": false,
+   "published": "2026-12-09T14:00:04+00:00",
+   "total": null,
+   "complete": null,
+   "episodes": null,
+   "audio": "en",
+   "host": null
+  },
+  {
    "id": "DC8LYmFn3TY",
    "title": "THE SPIRAL | Official Trailer",
    "link": "https://www.youtube.com/watch?v=DC8LYmFn3TY",
@@ -143,21 +158,6 @@
    "kind": "trailer",
    "khmer_made": false,
    "published": "2026-12-08T19:12:52+00:00",
-   "total": null,
-   "complete": null,
-   "episodes": null,
-   "audio": "en",
-   "host": null
-  },
-  {
-   "id": "nhTSJebefIs",
-   "title": "Sonic the Hedgehog 4 | Trailer Tomorrow (2027 movie)",
-   "link": "https://www.youtube.com/watch?v=nhTSJebefIs",
-   "channel": "Paramount Pictures",
-   "country": "us",
-   "kind": "trailer",
-   "khmer_made": false,
-   "published": "2026-12-08T14:00:01+00:00",
    "total": null,
    "complete": null,
    "episodes": null,
@@ -411,6 +411,7 @@
   "turner_video_8",
   "safety-last-1923-silent-film-noir-comedy-short",
   "silent-safety-last",
-  "MyMovie_20190318"
+  "MyMovie_20190318",
+  "safety-last-final_202506"
  ]
 }
