@@ -88,6 +88,19 @@ def _og(page_html: str, name: str) -> str:
     return html.unescape(m.group(1)).strip() if m else ""
 
 
+COUNTS = re.compile(r"\b(views?|reactions?|shares?|comments?|likes?|plays?)\b", re.I)
+
+
+def clean_who(title: str) -> str:
+    """Facebook titles look like "638K views · 13K reactions | <words> | <page>": keep the page name only."""
+    parts = [x.strip() for x in title.split("|")]
+    had_counts = any(COUNTS.search(x) for x in parts)
+    parts = [x for x in parts if x and not COUNTS.search(x)]
+    if not parts or (had_counts and len(parts) < 2):
+        return ""                                       # only counts and the post's own words: no name to show
+    return parts[-1]
+
+
 def original_words(link: str, platform: str) -> tuple[str, str]:
     """(words of the shared post, who posted it) — read from the original, words only, never its photo (9 Dec)."""
     try:
@@ -101,7 +114,7 @@ def original_words(link: str, platform: str) -> tuple[str, str]:
             a = post.get("author") or {}
             return (post.get("record") or {}).get("text", ""), (a.get("displayName") or a.get("handle") or "")
         pg = _get(link)
-        return _og(pg, "og:description") or _og(pg, "description"), _og(pg, "og:title")
+        return _og(pg, "og:description") or _og(pg, "description"), clean_who(_og(pg, "og:title"))
     except Exception as e:  # noqa: BLE001
         print("original not read:", link, e)
         return "", ""
