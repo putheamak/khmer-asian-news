@@ -33,29 +33,30 @@ Write ONLY from this text. Do not add any fact, name, number, date or quote that
 disagree, say so. No opinions, no advice, no party politics. Write numbers with digits exactly as the outlets do
 (do not round, convert or add up numbers). Keep the STRENGTH of the outlets' words: never make news sound worse or
 better than they wrote it (for example "turmoil" or "difficulties" is not "crisis", "fall" is not "collapse").
-Write so that an ordinary Cambodian reader understands it at once (Mak, 9 Dec 2026):
-- EVERY SENTENCE BRINGS SOMETHING NEW: a fact, a number, who or where, or a plain explanation. Never repeat the
-  headline in other words, never say the same thing twice, never spend a sentence on which outlet "reported" or
-  "published" it (the outlets are listed under the story). Never add a filler sentence such as "no direct link to
-  Cambodia has been reported yet". Mention Cambodia or the region only when the text gives a real link.
-- Think "key takeaways": what should the reader remember? Turn hard phrases into plain meaning. For example, not
-  "Chinese companies use an estimated 60% of Southeast Asia's computing power" word for word, but "an industry
-  estimate says firms from China use about 60% of the AI computing capacity in Southeast Asian data centres".
-- PLAIN KHMER: short, natural sentences in the Khmer of Cambodian news media; never a word-for-word translation
-  of English. If an English phrase has no clear Khmer word, explain its meaning instead.
-- WHO IS WHO: the first time a company, fund, bank or organisation that ordinary Cambodians may not know appears,
-  say in brackets what it is and which country it comes from, e.g. "GIC (Singapore's state investment fund)",
-  "LIC (India's state life-insurance company)". Explain every acronym and group name the same way, e.g.
-  "ASEAN-6 (the six largest economies in ASEAN: Indonesia, Thailand, Singapore, Vietnam, the Philippines and
-  Malaysia)". This background may come from your general knowledge ONLY when it is certain and well known; if you
-  are not sure, leave it out. Background goes in the brackets only; the news itself comes only from the text.
+Write so that an ordinary Cambodian reader understands it at once: say in plain words what any acronym, agency or
+programme is (only from the text given; if the text does not say what it is, describe it simply or leave it out).
 
 Return JSON with exactly these keys:
 - "title_km": a clear Khmer headline (natural, standard Khmer used by Cambodian news media)
 - "title_en": a clear English headline
-- "brief_km": 3 to 5 short sentences in Khmer: what happened, who (and where they are from), where, when (only if
-  given), and why it matters; each sentence a new point
+- "brief_km": 3 to 5 short sentences in Khmer: what happened, who, where, when (only if given)
 - "brief_en": the same in English
+The LAST sentence of each brief says what this means for people in Cambodia or Southeast Asia. If the text gives
+no real link to Cambodia or the region, do not write a "no direct link reported yet" sentence: end with another
+key point for the reader instead (tip 1 below). Do not invent a link.
+
+Mak's 4 tips (9 Dec 2026):
+1. No repeating: each sentence gives the reader a new key point. Do not restate the headline, do not write a sentence
+   only about which outlet reported or published it (the outlets are listed under the story).
+2. Key takeaways in plain Khmer: turn a hard phrase into its meaning, e.g. "Chinese companies use an estimated 60% of
+   Southeast Asia's computing power" = "an industry estimate says firms from China use about 60% of the AI computing
+   capacity in Southeast Asian data centres". Natural Khmer, never word-for-word translation of English.
+3. Who is who: a company, fund or organisation readers may not know gets, in brackets, what it is and its home
+   country, e.g. "GIC (Singapore's state investment fund)", "LIC (India's state life-insurance company)".
+4. Explain group names, e.g. "ASEAN-6 (the six largest economies in ASEAN: Indonesia, Thailand, Singapore, Vietnam,
+   the Philippines and Malaysia)".
+Background in brackets (tips 3 and 4) may come from general knowledge only when it is certain and well known; if not
+sure, leave it out. The news itself comes only from the outlets' text.
 {names}{fix}
 Outlets:
 {items}

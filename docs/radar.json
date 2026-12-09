@@ -70,11 +70,11 @@
       "media": [],
       "region": "asia",
       "global": false,
-      "title_km": "វិធានការថ្មីរបស់សហរដ្ឋអាមេរិកតម្រូវឱ្យមានអាជ្ញាបណ្ណសម្រាប់បន្ទះឈីប AI មកកាន់អាស៊ីអាគ្នេយ៍",
-      "title_en": "New U.S. Rules Require Licenses for AI Chips to Southeast Asia",
-      "brief_km": "វិធានការថ្មីរបស់សហរដ្ឋអាមេរិកតម្រូវឱ្យមានអាជ្ញាបណ្ណសម្រាប់ការនាំចេញបន្ទះឈីបបញ្ញាសិប្បនិម្មិត (AI) មកកាន់តំបន់អាស៊ីអាគ្នេយ៍។ បទប្បញ្ញត្តិថ្មីនេះត្រូវបានចាត់ទុកជាការព្រមានសម្រាប់ក្រុមហ៊ុន Nvidia ដែលមនុស្សភាគច្រើនបានមើលរំលង។ ជាមួយគ្នានេះ ក្រុមហ៊ុនចិនត្រូវបានប៉ាន់ប្រមាណថាប្រើប្រាស់ 60% នៃសមត្ថភាពគណនារបស់តំបន់អាស៊ីអាគ្នេយ៍។ សម្រាប់ប្រជាជននៅតំបន់អាស៊ីអាគ្នេយ៍ នេះមានន័យថាតំបន់នឹងប្រឈមមុខនឹងបទប្បញ្ញត្តិអាជ្ញាបណ្ណថ្មីពីសហរដ្ឋអាមេរិកលើការនាំចូលបន្ទះឈីប AI។",
-      "brief_en": "New U.S. rules require licenses for exporting artificial intelligence (AI) chips to Southeast Asia. This new chip rule comes as a warning for Nvidia that most people missed. Chinese firms use an estimated 60% of Southeast Asia's compute capacity. For people in Southeast Asia, this means the region now faces new U.S. licensing requirements for AI chip imports.",
-      "ai": "gemini-3.6-flash",
+      "title_km": "អាមេរិកតម្រូវឱ្យមានអាជ្ញាបណ្ណ ទើបអាចយកបន្ទះឈីប AI មកអាស៊ីអាគ្នេយ៍បាន",
+      "title_en": "U.S. Now Requires Licences for AI Chips Going to Southeast Asia",
+      "brief_km": "ច្បាប់នាំចេញថ្មីរបស់សហរដ្ឋអាមេរិក ដែលចេញនៅថ្ងៃទី 19 ខែវិច្ឆិកា តម្រូវឱ្យមានអាជ្ញាបណ្ណ ទើបអាចបញ្ជូនបន្ទះឈីប AI កម្រិតខ្ពស់មកអាស៊ីអាគ្នេយ៍បាន។ មជ្ឈមណ្ឌលទិន្នន័យ (data centre) នៅក្រៅសហរដ្ឋអាមេរិក មានពេល 90 ថ្ងៃ ដើម្បីសុំអាជ្ញាបណ្ណ ឬឈប់ជួលប្រព័ន្ធ AI កំពូលរបស់ Nvidia ក្នុងបរិមាណច្រើន (លើសពីប្រហែល 3 ទូ) ឱ្យក្រុមហ៊ុនចិន។ រឿងនេះប៉ះពាល់ដល់តំបន់យើង ព្រោះតាមការប៉ាន់ស្មានក្នុងវិស័យនេះ ក្រុមហ៊ុនមកពីប្រទេសចិន កំពុងប្រើប្រហែល 60% នៃសមត្ថភាពកុំព្យូទ័រសម្រាប់ដំណើរការ AI ដែលមាននៅក្នុងមជ្ឈមណ្ឌលទិន្នន័យនានានៅអាស៊ីអាគ្នេយ៍។ ដូច្នេះ Nvidia (ក្រុមហ៊ុនអាមេរិកដែលនាំមុខគេលើពិភពលោកក្នុងការផលិតបន្ទះឈីប AI) អាចបាត់បង់អតិថិជនច្រើនជាងអ្វីដែលតួលេខលក់របស់ខ្លួននៅប្រទេសចិនបង្ហាញ។",
+      "brief_en": "A new U.S. export rule issued on 19 November requires a licence to send advanced AI chips to Southeast Asia. Data centres outside the U.S. have 90 days to get a licence or stop renting large amounts of Nvidia's top AI systems (more than about three racks) to Chinese companies. This hits the region because, by an industry estimate, firms from China use about 60% of the AI computing capacity in Southeast Asian data centres. Nvidia (the U.S. company that leads the world in AI chips) could therefore lose more demand than its sales in China alone show.",
+      "ai": "claude-opus-5-5",
       "checked": true,
       "check_v": 2,
       "photo_tried": 5,
@@ -92,7 +92,8 @@
         "words": "computer microchip board",
         "v": 5
       },
-      "published": "2026-12-08T23:48:53+00:00"
+      "published": "2026-12-08T23:48:53+00:00",
+      "rewrite": "2026-12-09 Mak's 4 tips"
     },
     {
       "key": "78751daed4",
@@ -295,11 +296,11 @@
       "media": [],
       "region": "western",
       "global": true,
-      "title_km": "GIC និង LIC ត្រៀមដឹកនាំការវិនិយោគធំក្នុង IPO របស់ក្រុមហ៊ុនមេ Oyo ដែលគាំទ្រដោយ SoftBank",
-      "title_en": "GIC and LIC Set to Lead Anchor Investment in SoftBank-Backed Oyo Parent's IPO",
-      "brief_km": "យោងតាមប្រភពព័ត៌មាន GIC និង LIC ត្រូវបានកំណត់ថានឹងដឹកនាំការវិនិយោគធំនៅក្នុងការបោះផ្សាយលក់ភាគហ៊ុនជាសាធារណៈលើកដំបូង (IPO) របស់ក្រុមហ៊ុនមេ Oyo ដែលទទួលបានការគាំទ្រពី SoftBank។ បណ្តាញសារព័ត៌មានបានរាយការណ៍រឿងនេះដោយផ្អែកលើព័ត៌មានទទួលបានពីប្រភពផ្សេងៗ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ណាមួយមកកាន់ប្រទេសកម្ពុជា ឬតំបន់នៅឡើយទេ។",
-      "brief_en": "According to sources, GIC and LIC are set to lead the anchor investment in the initial public offering (IPO) of SoftBank-backed Oyo's parent company. News outlets reported this development based on information provided by sources. There is no direct link to Cambodia or the region reported yet.",
-      "ai": "gemini-3.6-flash",
+      "title_km": "GIC របស់សិង្ហបុរី និង LIC របស់ឥណ្ឌា ត្រៀមដឹកនាំការវិនិយោគមុនគេ ក្នុងការលក់ភាគហ៊ុនរបស់ក្រុមហ៊ុនមេ Oyo",
+      "title_en": "Singapore's GIC and India's LIC Set to Lead Early Investment in Oyo Parent's Share Sale",
+      "brief_km": "GIC (មូលនិធិវិនិយោគរបស់រដ្ឋាភិបាលសិង្ហបុរី) និង LIC (ក្រុមហ៊ុនធានារ៉ាប់រងអាយុជីវិតរបស់រដ្ឋឥណ្ឌា) ត្រៀមដឹកនាំការវិនិយោគជា «វិនិយោគិនគោល» ក្នុងការបោះផ្សាយលក់ភាគហ៊ុនជាសាធារណៈលើកដំបូង (IPO) របស់ក្រុមហ៊ុនមេនៃ Oyo (ក្រុមហ៊ុនសណ្ឋាគារ និងកក់បន្ទប់តាមអនឡាញរបស់ឥណ្ឌា)។ វិនិយោគិនគោល គឺជាវិនិយោគិនធំៗ ដែលព្រមទិញភាគហ៊ុនមុនពេលបើកលក់ជូនសាធារណជន ដែលជួយឱ្យអ្នកទិញផ្សេងទៀតមានទំនុកចិត្ត។ Oyo ទទួលបានការគាំទ្រពី SoftBank (ក្រុមវិនិយោគរបស់ជប៉ុន)។ ព័ត៌មាននេះមកពីប្រភពដែលមិនបញ្ចេញឈ្មោះ ហើយមិនទាន់មានការបញ្ជាក់ជាផ្លូវការនៅឡើយទេ។",
+      "brief_en": "GIC (Singapore's state investment fund) and LIC (India's state-owned life-insurance company) are set to lead the anchor investment in the stock-market listing (IPO) of the parent company of Oyo (an Indian hotel and room-booking company). Anchor investors are large investors who agree to buy shares before the sale opens to the public, which helps give other buyers confidence. Oyo is backed by SoftBank (a Japanese investment group). The news comes from unnamed sources and has not yet been officially confirmed.",
+      "ai": "claude-opus-5-5",
       "checked": true,
       "check_v": 2,
       "photo_tried": 5,
@@ -317,7 +318,8 @@
         "words": "hotel lobby desk",
         "v": 5
       },
-      "published": "2026-12-08T23:48:53+00:00"
+      "published": "2026-12-08T23:48:53+00:00",
+      "rewrite": "2026-12-09 Mak's 4 tips"
     },
     {
       "key": "d0aee698f4",
@@ -352,11 +354,11 @@
       "media": [],
       "region": "western",
       "global": true,
-      "title_km": "ឧត្តមក្រុមប្រឹក្សានៃអង្គចៅក្រម ដាក់ទណ្ឌកម្មលើចៅក្រម ១៧ រូប និងព្រះរាជអាជ្ញា ៨ រូប",
-      "title_en": "Supreme Council of Magistracy disciplines 17 judges and eight prosecutors",
-      "brief_km": "ឧត្តមក្រុមប្រឹក្សានៃអង្គចៅក្រម ឬក្រុមប្រឹក្សាអង្គចៅក្រម បានដាក់ទណ្ឌកម្មលើចៅក្រមចំនួន ១៧ រូប និងព្រះរាជអាជ្ញាចំនួន ៨ រូប។ សារព័ត៌មានបានរាយការណ៍ពីវិធានការវិន័យលើចៅក្រម ១៧ រូប និងព្រះរាជអាជ្ញា ៨ រូបនេះ។ ព័ត៌មានលម្អិតបន្ថែមអំពីមូលហេតុនៃការដាក់ទណ្ឌកម្មមិនត្រូវបានបញ្ជាក់នៅក្នុងរបាយការណ៍នោះទេ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់នៅឡើយទេសម្រាប់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍។",
-      "brief_en": "The Supreme Council of Magistracy, also described as the Judicial council, has disciplined 17 judges and eight prosecutors. News outlets reported the disciplinary actions and sanctions taken against these legal officials. The reports provided no further details regarding the exact reasons for the actions. There is no direct link reported yet regarding what this means for people in Cambodia or Southeast Asia.",
-      "ai": "gemini-3.6-flash",
+      "title_km": "ឧត្តមក្រុមប្រឹក្សានៃអង្គចៅក្រម ដាក់វិន័យលើចៅក្រម ១៧ រូប និងព្រះរាជអាជ្ញា ៨ រូប",
+      "title_en": "Cambodia's Supreme Council of Magistracy Disciplines 17 Judges and Eight Prosecutors",
+      "brief_km": "ឧត្តមក្រុមប្រឹក្សានៃអង្គចៅក្រម (ស្ថាប័នដែលត្រួតពិនិត្យ និងដាក់វិន័យលើចៅក្រម និងព្រះរាជអាជ្ញានៅកម្ពុជា) បានចាត់វិធានការវិន័យលើចៅក្រម ១៧ រូប និងព្រះរាជអាជ្ញា ៨ រូប។ ចៅក្រម ជាអ្នកកាត់សេចក្តីរឿងក្តី ចំណែកព្រះរាជអាជ្ញា ជាអ្នកចោទប្រកាន់ និងបញ្ជូនរឿងក្តីទៅតុលាការ។ ចំណងជើងព័ត៌មាន មិនទាន់បញ្ជាក់ពីឈ្មោះមន្ត្រីទាំងនោះ កំហុសដែលពួកគេបានប្រព្រឹត្ត ឬប្រភេទវិធានការវិន័យដែលពួកគេទទួលនៅឡើយទេ។",
+      "brief_en": "Cambodia's Supreme Council of Magistracy (the body that oversees the country's judges and prosecutors, including their discipline) has taken disciplinary action against 17 judges and eight prosecutors. Judges decide court cases, while prosecutors bring cases to court. The headlines do not yet say who the officials are, what they did wrong or what penalties they received.",
+      "ai": "claude-opus-5-5",
       "checked": true,
       "check_v": 2,
       "photo_tried": 5,
@@ -374,7 +376,8 @@
         "words": "courtroom gavel",
         "v": 5
       },
-      "published": "2026-12-08T23:48:53+00:00"
+      "published": "2026-12-08T23:48:53+00:00",
+      "rewrite": "2026-12-09 Mak's 4 tips"
     },
     {
       "key": "89ac9c289e",
@@ -410,16 +413,17 @@
       "media": [],
       "region": "asia",
       "global": false,
-      "title_km": "អូម៉ង់ និងសិង្ហបុរី ព្រមព្រៀងលើកកម្ពស់ទំនាក់ទំនងឌីព្លូម៉ាទិក ដល់កម្រិតឯកអគ្គរដ្ឋទូតស្នាក់នៅអចិន្ត្រៃយ៍",
-      "title_en": "Oman and Singapore Agree to Upgrade Diplomatic Ties to Resident Ambassador Level",
-      "brief_km": "ប្រទេសអូម៉ង់ និងប្រទេសសិង្ហបុរី បានព្រមព្រៀងគ្នាលើកកម្ពស់តំណាងឌីព្លូម៉ាទិករវាងគ្នានឹងគ្នា។ ប្រទេសទាំងពីរ នឹងដំឡើងកម្រិតទំនាក់ទំនងឌីព្លូម៉ាទិករបស់ខ្លួន ទៅជាកម្រិតឯកអគ្គរដ្ឋទូតស្នាក់នៅអចិន្ត្រៃយ៍។ ការណ៍នេះធ្វើឡើងនៅពេលដែលប្រទេសទាំងពីរ ឈានទៅពង្រឹងតំណាងទ្វេភាគីរបស់ខ្លួន។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ណាមួយមកកាន់ប្រទេសកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
-      "brief_en": "Oman and Singapore have agreed to upgrade their mutual diplomatic representation. The two countries will elevate their diplomatic ties to the resident ambassador level. This comes as both nations move to enhance their bilateral diplomatic relations. There is no direct link to Cambodia or Southeast Asia reported yet.",
-      "ai": "gemini-3.6-flash",
+      "title_km": "អូម៉ង់ និងសិង្ហបុរី ព្រមព្រៀងដាក់ឯកអគ្គរដ្ឋទូតប្រចាំនៅប្រទេសគ្នាទៅវិញទៅមក",
+      "title_en": "Oman and Singapore Agree to Station Ambassadors in Each Other's Countries",
+      "brief_km": "អូម៉ង់ (ប្រទេសមួយនៅមជ្ឈិមបូព៌ា លើឧបទ្វីបអារ៉ាប់) និងសិង្ហបុរី បានព្រមព្រៀងលើកកម្រិតតំណាងការទូតរបស់ខ្លួន ឡើងដល់កម្រិតឯកអគ្គរដ្ឋទូតប្រចាំនៅក្នុងប្រទេស។ មានន័យថា ប្រទេសនីមួយៗនឹងមានឯកអគ្គរដ្ឋទូតរស់នៅ និងធ្វើការផ្ទាល់នៅក្នុងប្រទេសម្ខាងទៀត ជំនួសឱ្យការទទួលបន្ទុកពីប្រទេសផ្សេង។ ជាធម្មតា ការមានឯកអគ្គរដ្ឋទូតប្រចាំនៅនឹងកន្លែង ជួយឱ្យប្រទេសទាំងពីរងាយស្រួលសហការគ្នាលើពាណិជ្ជកម្ម ការវិនិយោគ និងការធ្វើដំណើរទៅមក។",
+      "brief_en": "Oman (a country in the Middle East, on the Arabian Peninsula) and Singapore have agreed to upgrade their diplomatic representation to resident ambassador level. This means each country will have an ambassador living and working in the other country, instead of covering it from somewhere else. Having an ambassador on the spot usually makes it easier for two countries to work together on trade, investment and visits.",
+      "ai": "claude-opus-5-5",
       "checked": true,
       "check_v": 2,
       "photo_tried": 5,
       "photo_words": "none",
-      "published": "2026-12-08T23:48:53+00:00"
+      "published": "2026-12-08T23:48:53+00:00",
+      "rewrite": "2026-12-09 Mak's 4 tips"
     },
     {
       "key": "45f24ba5d9",
@@ -565,11 +569,11 @@
       "media": [],
       "region": "asia",
       "global": false,
-      "title_km": "ធនាគារ Maybank មើលឃើញថា កំណើនអាស៊ាន-6 នឹងថយចុះមកត្រឹម 5% នៅឆ្នាំ 2027",
-      "title_en": "Maybank Sees ASEAN-6 Growth Easing to 5% by 2027",
-      "brief_km": "ធនាគារ Maybank មើលឃើញថា កំណើនសេដ្ឋកិច្ចរបស់អាស៊ាន-6 នឹងថយចុះមកត្រឹម 5% នៅឆ្នាំ 2027។ សារព័ត៌មាន JournalArta បានឱ្យដឹងថា ការថយចុះនេះកើតឡើងនៅពេលដែលការចំណាយលើ AI មានការត្រជាក់ចុះ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់មកកាន់ប្រទេសកម្ពុជានៅឡើយទេ។",
-      "brief_en": "Maybank projects that growth in ASEAN-6 will ease to 5% by 2027. JournalArta reported that this slowdown comes as spending on AI cools down. There is no direct link to Cambodia reported yet.",
-      "ai": "gemini-3.6-flash",
+      "title_km": "ធនាគារ Maybank ព្យាករថា កំណើនសេដ្ឋកិច្ចប្រទេសធំៗទាំង 6 ក្នុងអាស៊ាន នឹងថយមកត្រឹម 5% នៅឆ្នាំ 2027",
+      "title_en": "Maybank Expects Growth in ASEAN's Six Biggest Economies to Ease to 5% in 2027",
+      "brief_km": "ធនាគារ Maybank (ធនាគារធំជាងគេបំផុតរបស់ម៉ាឡេស៊ី) ព្យាករថា កំណើនសេដ្ឋកិច្ចរបស់ប្រទេសអាស៊ាន-6 នឹងថយមកត្រឹម 5% នៅឆ្នាំ 2027។ អាស៊ាន-6 សំដៅលើប្រទេសទាំង 6 ដែលមានសេដ្ឋកិច្ចធំជាងគេក្នុងអាស៊ាន គឺ ឥណ្ឌូណេស៊ី ថៃ សិង្ហបុរី វៀតណាម ហ្វីលីពីន និងម៉ាឡេស៊ី។ ធនាគារនេះភ្ជាប់ការថយកំណើននេះ ទៅនឹងការចំណាយលើបញ្ញាសិប្បនិម្មិត (AI) ដែលកំពុងថយចុះ។ កម្ពុជាមិនស្ថិតក្នុងចំណោមប្រទេសទាំង 6 នេះទេ ដូច្នេះការព្យាករនេះ មិនគ្របដណ្តប់លើកម្ពុជាដោយផ្ទាល់ឡើយ។",
+      "brief_en": "Maybank (Malaysia's largest bank) expects economic growth in the ASEAN-6 to ease to 5% in 2027. ASEAN-6 means the six largest economies in ASEAN: Indonesia, Thailand, Singapore, Vietnam, the Philippines and Malaysia. The bank links the slower growth to cooling spending on artificial intelligence (AI). Cambodia is not one of the six, so this forecast does not cover Cambodia directly.",
+      "ai": "claude-opus-5-5",
       "checked": true,
       "check_v": 2,
       "photo_tried": 5,
@@ -587,7 +591,8 @@
         "words": "economic growth chart",
         "v": 5
       },
-      "published": "2026-12-08T23:48:53+00:00"
+      "published": "2026-12-08T23:48:53+00:00",
+      "rewrite": "2026-12-09 Mak's 4 tips"
     },
     {
       "key": "f5debcc4b5",
