@@ -258,3 +258,4 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
 - 9 Dec 14:47 run (first with the 4 tips): 4 of 8 stories published; the stricter check rejected 5. Two were false
   alarms ("United States" when outlets wrote "US") — country/nationality words are now allowed as background.
   Watch the next runs: if the tips keep cutting stories below target, tell Mak (quality vs number of stories).
+- Share link endings for reader posts moved from ?v=j… to ?v=k… (9 Dec) so Facebook drops its old copy of the original preview.
