@@ -342,13 +342,18 @@ test("reader post share card: the writer uploads it, Facebook gets it, others ca
   assert.equal((await api("/api/feed")).data.posts.find((p) => p.id === id).card, null);   // edited: card made again
 });
 
-test("a shared Facebook post: preview apps are sent to the original (its own photo/video)", async () => {
+test("a shared Telegram/Facebook/Bluesky post: preview apps get OUR card page, not the original (Mak, 9 Dec)", async () => {
   const editor = await signIn(1001, "Mak");
   const r = await api("/api/posts", { method: "POST", token: editor, body: { kind: "phos", link: "https://t.me/freshnewsasia/310739", text: "Worth reading" } });
   const id = r.data.post.id;
   if (r.data.post.status !== "public") await api(`/api/mod/${id}`, { method: "POST", token: editor, body: { action: "approve" } });
   const bot = await fetch(`${BASE}/s/u${id}`, { headers: { "User-Agent": "facebookexternalhit/1.1" }, redirect: "manual" });
-  assert.equal(bot.status, 301); assert.equal(bot.headers.get("location"), "https://t.me/freshnewsasia/310739");
+  assert.equal(bot.status, 200);                                     // no more 301 to the original's own preview
+  const html = await bot.text();
+  assert.match(html, /<meta property="og:url" content="[^"]*\/s\/u\d+/);        // the shared link stays ours
+  assert.match(html, /og:image" content="https:\/\/putheamak\.github\.io\/khmer-asian-news\/cards\//);   // our card template
+  assert.match(html, /og:title" content="Worth reading — Mak"/);
+  assert.doesNotMatch(html, /og:image" content="https:\/\/(t\.me|cdn|scontent)/);   // never the original's photo
   const person = await fetch(`${BASE}/s/u${id}`, { headers: { "User-Agent": "Mozilla/5.0" }, redirect: "manual" });
   assert.equal(person.headers.get("location"), `https://putheamak.github.io/khmer-asian-news/#u${id}`);   // people still come to us
 });

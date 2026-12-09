@@ -17,6 +17,7 @@ import json
 import pathlib
 import os
 import sys
+import urllib.parse
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -60,7 +61,7 @@ h1{font-weight:700;font-size:FSpx;line-height:1.55;display:-webkit-box;-webkit-l
 </body></html>"""
 
 
-def page(title: str, topic: str | None, lang: str = "km") -> str:
+def page(title: str, topic: str | None, lang: str = "km", src: str = "") -> str:
     name, colour, en = TOP.get(topic or "", ("", "#0a2f9e", ""))
     name = en if lang == "en" else name
     bg = ("linear-gradient(135deg,#7c2d12,#c2410c 55%,#ea580c)" if topic == "sport"
@@ -70,7 +71,40 @@ def page(title: str, topic: str | None, lang: str = "km") -> str:
     pill = f'<span class="pill">{html.escape(name)}</span>' if name else ""
     return (PAGE.replace("BG", bg).replace("PC", colour).replace("FS", str(fs)).replace("LINES", str(lines))
             .replace("LOGO", LOGO).replace("PILL", pill).replace("TITLE", html.escape(title))
-            .replace("ព័ត៌មានអំពីអាស៊ីអាគ្នេយ៍ តាមរយៈទស្សនៈវិស័យខ្មែរ", html.escape(WORDS[lang]["tag"])))
+            .replace("ព័ត៌មានអំពីអាស៊ីអាគ្នេយ៍ តាមរយៈទស្សនៈវិស័យខ្មែរ", html.escape(src or WORDS[lang]["tag"])))
+
+
+PLAT = {"facebook": "Facebook", "tiktok": "TikTok", "instagram": "Instagram", "telegram": "Telegram", "bluesky": "Bluesky"}
+
+
+def _get(url: str, ua: str = "facebookexternalhit/1.1") -> str:
+    req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept-Language": "en"})
+    return urllib.request.urlopen(req, timeout=15).read(600_000).decode("utf-8", "replace")
+
+
+def _og(page_html: str, name: str) -> str:
+    m = re.search(r'<meta[^>]+(?:property|name)=["\']' + name + r'["\'][^>]+content=["\']([^"\']*)', page_html, re.I) or \
+        re.search(r'<meta[^>]+content=["\']([^"\']*)["\'][^>]+(?:property|name)=["\']' + name + r'["\']', page_html, re.I)
+    return html.unescape(m.group(1)).strip() if m else ""
+
+
+def original_words(link: str, platform: str) -> tuple[str, str]:
+    """(words of the shared post, who posted it) — read from the original, words only, never its photo (9 Dec)."""
+    try:
+        if platform == "bluesky":
+            m = re.search(r"bsky\.app/profile/([^/]+)/post/(\w+)", link)
+            did = m.group(1)
+            if not did.startswith("did:"):
+                did = json.loads(_get("https://public.api.bsky.app/xrpc/com.atproto.identity.resolveHandle?handle=" + did))["did"]
+            uri = f"at://{did}/app.bsky.feed.post/{m.group(2)}"
+            post = json.loads(_get("https://public.api.bsky.app/xrpc/app.bsky.feed.getPosts?uris=" + urllib.parse.quote(uri, safe="")))["posts"][0]
+            a = post.get("author") or {}
+            return (post.get("record") or {}).get("text", ""), (a.get("displayName") or a.get("handle") or "")
+        pg = _get(link)
+        return _og(pg, "og:description") or _og(pg, "description"), _og(pg, "og:title")
+    except Exception as e:  # noqa: BLE001
+        print("original not read:", link, e)
+        return "", ""
 
 
 PHOTO = """<!doctype html><html><head><meta charset="utf-8">
@@ -193,8 +227,25 @@ def wanted() -> dict[str, tuple[str, str | None, dict | None, str]]:
         add(sid, sid, b["km"]["t"], b["en"]["t"], b["topic"], None)
         meta[sid] = b
     # Readers' posts (PREVIEW RULES in RULES.md): a video gets its frame with ▶, a words-only post gets a words card.
-    # Photos, YouTube and shared Facebook/Telegram/TikTok/Instagram posts use their own picture (post server).
+    # Uploaded photos and YouTube use their own picture (post server). Shared Facebook/Telegram/TikTok/Instagram/Bluesky
+    # posts (Mak, 9 Dec): our words card with the post's words and "from <platform> · <who>" (never the original's photo).
+    posts_meta = {}
     for p in reader_posts():
+        link, plat = p.get("link") or "", p.get("platform") or ""
+        if "bsky.app/profile/" in link:
+            plat = "bluesky"
+        if link and plat in PLAT and not p.get("media"):
+            mine = re.sub(r"(^|\s)#[^\s#]+", " ", p.get("text") or "").strip()
+            words, who = original_words(link, plat)
+            words = re.sub(r"https?://\S+", "", words).strip()
+            title = mine or words or (p.get("user") or {}).get("name", "")
+            src = {"km": f"ចែករំលែកពី {PLAT[plat]}", "en": f"Shared from {PLAT[plat]}"}
+            if who:
+                src = {k: f"{v} · {who[:40]}" for k, v in src.items()}
+            for lang, cid in (("km", f"u{p['id']}"), ("en", f"u{p['id']}.en")):
+                out[cid] = (title, p.get("topic"), {"from": src[lang]}, lang)
+            posts_meta[f"u{p['id']}"] = {"t": title[:300], "d": (words if mine else "")[:300], "km": src["km"], "en": src["en"]}
+            continue
         m, social = p.get("media"), p.get("link") and (p.get("platform") in ("facebook", "tiktok", "instagram", "telegram", "youtube") or "bsky.app/profile/" in (p.get("link") or ""))
         cid = f"u{p['id']}"
         if m and m.get("type") == "video":
@@ -203,6 +254,7 @@ def wanted() -> dict[str, tuple[str, str | None, dict | None, str]]:
         elif not m and not social:
             words = re.sub(r"(^|\s)#[^\s#]+", " ", p.get("text") or "").strip() or (p.get("user") or {}).get("name", "")
             out[cid] = (words, p.get("topic"), None, "km")
+    (OUT / "posts.json").write_text(json.dumps(posts_meta, ensure_ascii=False, indent=0), encoding="utf-8")
     (OUT / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=0), encoding="utf-8")
     out["site"] = (WORDS["km"]["site"], None, None, "km")
     out["site.en"] = (WORDS["en"]["site"], None, None, "en")
@@ -221,7 +273,7 @@ def main() -> int:
         idx = json.loads(idx_file.read_text(encoding="utf-8"))
     except (FileNotFoundError, ValueError):
         idx = {}
-    sig = {k: f"{DESIGN}|{t}|{(ph or {}).get('src', '')}" for k, (t, _, ph, _l) in want.items()}
+    sig = {k: f"{DESIGN}|{t}|{(ph or {}).get('src', '')}{(ph or {}).get('from', '')}" for k, (t, _, ph, _l) in want.items()}
     todo = {k: v for k, v in want.items() if not (OUT / f"{k}.jpg").exists() or idx.get(k) != sig[k]}
     print(f"cards: {len(want)} wanted, {len(todo)} to make")
     if not todo:
@@ -241,7 +293,11 @@ def main() -> int:
                     sig.pop(k, None)                       # try again next run
                 continue
             try:
-                pg.set_content(photo_page(title, topic, ph, lang) if ph else page(title, topic, lang), wait_until="networkidle", timeout=30000)
+                if ph and ph.get("from"):                   # shared social post: words card with "from <platform>"
+                    pg.set_content(page(title, topic, lang, ph["from"]), wait_until="networkidle", timeout=30000)
+                    ph = None
+                else:
+                    pg.set_content(photo_page(title, topic, ph, lang) if ph else page(title, topic, lang), wait_until="networkidle", timeout=30000)
                 if ph and not pg.evaluate("(()=>{const i=document.querySelector('img.ph');return i.complete&&i.naturalWidth>0})()"):
                     pg.set_content(page(title, topic, lang), wait_until="networkidle")      # photo would not load: text card
             except Exception as e:  # noqa: BLE001
