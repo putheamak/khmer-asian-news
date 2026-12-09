@@ -304,3 +304,6 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
 - Never create Pages for outlets the radar quotes (Khmer Times, Fresh News…): that would look as if they publish here.
   Outside organisations get a Page only on request, through the verified-badge flow, approved by Mak — and ideally
   after the Ministry of Information registration.
+- One headline everywhere (Mak, 9 Dec 20:41): when the editor corrects a story (⋯ → ✏️), the corrected headline is
+  used everywhere it shows — the story, the bell («ការផុសថ្មីពី…»), «កំពុងពេញនិយម», search, share cards and share
+  links (function ttl() / storyText() on the site; cards.py and the post server read the same edits).

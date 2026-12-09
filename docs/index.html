@@ -843,7 +843,7 @@ const NOTEI={chat_expiring:"chat",follow:"user",like:"like",repost:"rp",comment:
 function notesHTML(){const all=[...(NOTES.announcements||[]),...(NOTES.notes||[]),...pageNotes()].sort((a,b)=>b.created-a.created);
  const write=ME&&ME.editor?(!ANNOPEN?`<div class="annbar"><button class="pbtn ghost" data-a="annopen">${ic("edit")}${esc(t("annWrite"))}</button><span class="muted small">${esc(t("annOnly"))}</span></div>`:`<form class="annw" id="annForm"><b>${ic("bell")}${esc(t("annWrite"))}</b><textarea id="annKm" rows="2" placeholder="ខ្មែរ"></textarea><textarea id="annEn" rows="2" placeholder="English"></textarea><input id="annLink" placeholder="https://… (${esc(t("optional"))})"><div class="annbtns"><button class="pbtn" type="submit">${esc(t("annSend"))}</button><button class="pbtn ghost" type="button" data-a="annclose">${esc(t("cancel"))}</button></div></form>`):"";
  if(!all.length)return write+`<p class="empty">${esc(t(ME?"nNone":"nSignIn"))}</p>`;
- return write+all.map(n=>{if(n.kind==="page"){const p=n.post,a=ACC[p.acc],L=p[lang]||p.km;return `<div class="note${n.seen?"":" new"}"><span class="nic"><svg style="width:28px;height:28px"><use href="#${a.i}"/></svg></span><div><b>${esc(t("pgNew"))} ${esc(a[lang])}</b> <span class="muted">· ${esc(ago(p.ts*1000))}</span><br><button class="flink" data-open="${esc(p.id)}">${esc(L.s||"")}</button></div></div>`}
+ return write+all.map(n=>{if(n.kind==="page"){const p=n.post,a=ACC[p.acc],L=p[lang]||p.km;return `<div class="note${n.seen?"":" new"}"><span class="nic"><svg style="width:28px;height:28px"><use href="#${a.i}"/></svg></span><div><b>${esc(t("pgNew"))} ${esc(a[lang])}</b> <span class="muted">· ${esc(ago(p.ts*1000))}</span><br><button class="flink" data-open="${esc(p.id)}">${esc(ttl(p))}</button></div></div>`}
   if(n.kind==="announce")return `<div class="note ann${n.seen?"":" new"}"><span class="nic">${svg("bell")}</span><div><b>${esc(t("annT"))}</b> <span class="muted">· ${esc(ago(n.created*1000))}</span>
    <p>${esc(lang==="en"&&n.text_en?n.text_en:n.text_km)}</p>${n.link?`<a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(t("pOpen"))} ↗</a>`:""}${ME&&ME.editor?` <button class="linkb" data-anndel="${n.id}">${esc(t("cDelete"))}</button>`:""}</div></div>`;
   const a=n.actor;const who=a?`<button class="nm" data-prof="${a.id}"><b>${esc(a.name)}</b></button>`:`<b>${esc(t("editorName"))}</b>`;
@@ -1102,6 +1102,8 @@ function seditHTML(){const c=CMP;const f=(id,lbl,v,rows)=>`<label class="lbl" fo
   <div class="cbody"><p class="muted small">${esc(t("rEditNote"))}</p>
    ${f("sTkm","ចំណងជើង (ខ្មែរ)",c.tkm,0)}${f("sKm","សេចក្តីសង្ខេប (ខ្មែរ)",c.km,7)}${f("sTen","Title (English)",c.ten,0)}${f("sEn","Summary (English)",c.en,6)}
    <div class="cfoot"><button class="pbtn ghost" data-a="cclose">${esc(t("close"))}</button><button class="pbtn" data-a="ssave"${c.busy?" disabled":""}>${esc(t("suSave"))}</button></div></div></div>`}
+// The headline readers see everywhere (bell, Trending, search): the editor's correction when there is one (Mak, 9 Dec)
+function ttl(p){const E=p.key&&FLAGS[p.key]==="edited"&&EDITS[p.key];const L=p[lang]||p.km||{};return (E&&(E["t"+lang]||E.tkm))||L.h||L.s||""}
 function storyText(p){const E=FLAGS[p.key]==="edited"&&EDITS[p.key]||{};return {tkm:E.tkm||p.km.s||"",km:E.km||p.km.b||"",ten:E.ten||p.en.s||"",en:E.en||p.en.b||""}}
 async function storyAction(key,body,msg){const p=POSTS.find(x=>x.key===key);try{await api("/api/stories/"+encodeURIComponent(key)+"/check",{method:"POST",body});await loadFlags(true);
  if(p)patchTop(p);toast(msg||"✓");return true}catch(err){toast(err.message);return false}}
@@ -1324,7 +1326,7 @@ function list(){_love=null;let ps=POSTS.slice().filter(p=>!p.lang||p.lang===lang
  if(view==="talk")ps=ps.filter(p=>p.acc==="radar");
  if(view==="saved")ps=ps.filter(p=>on(p,"bm"));
  if(topicF)ps=ps.filter(p=>p.topic===topicF||(p.topics||[]).includes(topicF));
- if(q){const s=q.toLowerCase();ps=ps.filter(p=>(p.km.s+" "+p.en.s+" "+(p.km.h||"")+" "+(p.en.h||"")+" "+(p.refs||[]).map(x=>x.source+" "+x.title).join(" ")).toLowerCase().includes(s))}
+ if(q){const s=q.toLowerCase();ps=ps.filter(p=>{const st=p.key&&FLAGS[p.key]==="edited"?storyText(p):{};return (p.km.s+" "+p.en.s+" "+(st.tkm||"")+" "+(st.km||"")+" "+(st.ten||"")+" "+(st.en||"")+" "+(p.km.h||"")+" "+(p.en.h||"")+" "+(p.refs||[]).map(x=>x.source+" "+x.title).join(" ")).toLowerCase().includes(s)})}
  return ps}
 
 /* Topic tabs on a computer: ‹ › arrows, mouse wheel and drag move the row left-right (phones swipe as before) */
@@ -1378,7 +1380,7 @@ function render2(){
  document.getElementById("flinks").innerHTML=footLinks();fArrows(true);
  if(!thread){col.insertAdjacentHTML("beforeend",`<nav class="mfoot flinks" aria-label="Site">${footLinks()}</nav>`)}
  {const tr=POSTS.filter(p=>(!p.lang||p.lang===lang)&&p.acc!=="news"&&p.hrs<=48).sort((a,b)=>trendScore(b)-trendScore(a));
-  document.getElementById("trend").innerHTML=tr.slice(0,trendAll?10:5).map((p,i)=>`<li data-open="${p.id}">${esc((p[lang].h||p[lang].s))}<small>${i+1} · ${p.n} ${esc(t("outlets"))} · ${esc(p.ts?ago(p.ts*1000):p.hrs+t("h"))}</small></li>`).join("")
+  document.getElementById("trend").innerHTML=tr.slice(0,trendAll?10:5).map((p,i)=>`<li data-open="${p.id}">${esc(ttl(p))}<small>${i+1} · ${p.n} ${esc(t("outlets"))} · ${esc(p.ts?ago(p.ts*1000):p.hrs+t("h"))}</small></li>`).join("")
    +(tr.length>5?`<li class="tmore"><button data-a="trmore">${esc(t(trendAll?"less5":"more5"))}</button></li>`:"")}
  document.getElementById("feedList").innerHTML=Object.entries(TOP).map(([k,v])=>`<button class="fd" data-topic="${k}"><i style="background:${v.c}">${esc(v.en[0])}</i><span>${esc(v[lang])}<small>${POSTS.filter(p=>p.topic===k&&!(p.key&&FLAGS[p.key]==="removed")).length+UPOSTS.filter(p=>p.topic===k&&p.status!=="pending").length} ${lang==="km"?"ប៉ុស្តិ៍":"posts"}</small></span></button>`).join("");
 }
