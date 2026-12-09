@@ -625,9 +625,9 @@ def test_hollywood_first_and_archive_classics_9dec(monkeypatch):
     docs = {"response": {"docs": [{"identifier": "his_girl_friday_1940", "title": "His Girl Friday", "downloads": 9}]}}
     monkeypatch.setattr("urllib.request.urlopen", lambda *a, **k: io.BytesIO(_j.dumps(docs).encode()))
     cfg = {"watch": {"classics": [{"title": "His Girl Friday", "year": 1940}]}}
-    got = watch.archive_classics(cfg, [])
+    got = watch.archive_classics(cfg, [], playable=lambda i: True)
     assert got[0]["id"] == "his_girl_friday_1940" and got[0]["host"] == "archive" and got[0]["audio"] == "en"
-    assert watch.archive_classics(cfg, ["his_girl_friday_1940"]) == []   # each classic shown once
+    assert watch.archive_classics(cfg, ["his_girl_friday_1940"], playable=lambda i: True) == []   # each classic shown once
 
 
 def test_archive_full_film_only_9dec(monkeypatch):
@@ -639,5 +639,5 @@ def test_archive_full_film_only_9dec(monkeypatch):
         {"identifier": "safety_last_clip", "title": "Safety Last! (1923)", "downloads": 50, "runtime": "0:12:00"},
         {"identifier": "SafetyLast1923", "title": "Safety Last!", "downloads": 9, "runtime": "1:13:05"}]}}
     monkeypatch.setattr("urllib.request.urlopen", lambda *a, **k: io.BytesIO(_j.dumps(docs).encode()))
-    got = watch.archive_classics({"watch": {"classics": [{"title": "Safety Last!", "year": 1923}]}}, [])
+    got = watch.archive_classics({"watch": {"classics": [{"title": "Safety Last!", "year": 1923}]}}, [], playable=lambda i: True)
     assert got[0]["id"] == "SafetyLast1923"

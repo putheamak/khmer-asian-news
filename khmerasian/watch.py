@@ -303,7 +303,34 @@ def minutes(rt) -> float:
     return float(m.group(1)) if m else 999
 
 
-def archive_classics(cfg: dict, shown: list[str]) -> list[dict]:
+def archive_playable(ident: str, fetch=None) -> bool:
+    """The Archive's own player can play this copy (Mak, 9 Dec 21:51: "Hollywood classic could not be played"):
+    the item is open (not dark / restricted / removed) and has a browser video file (MP4 / h.264 / WebM) of real length."""
+    import urllib.request
+    if fetch is None:
+        def fetch(u):
+            with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "khmerasian-watch"}), timeout=25) as r:
+                return json.loads(r.read())
+    try:
+        m = fetch(f"https://archive.org/metadata/{ident}")
+    except Exception as e:  # noqa: BLE001
+        log.warning("Archive: cannot check %s: %s", ident, e)
+        return False
+    md = m.get("metadata") or {}
+    if not m or m.get("is_dark") or m.get("is_restricted") or str(md.get("access-restricted-item", "")).lower() == "true":
+        return False
+    for f in m.get("files") or []:
+        name, fmt = str(f.get("name", "")), str(f.get("format", ""))
+        if re.search(r"\.(mp4|webm|ogv)$", name, re.I) and re.search(r"mpeg4|h\.264|webm|ogg video", fmt, re.I):
+            try:
+                if float(f.get("length") or 0) >= 40 * 60 or (not f.get("length") and int(f.get("size") or 0) > 100_000_000):
+                    return True
+            except ValueError:
+                continue
+    return False
+
+
+def archive_classics(cfg: dict, shown: list[str], playable=archive_playable) -> list[dict]:
     """Hollywood classics (Mak, 9 Dec): public-domain films from the Internet Archive's Feature Films collection,
     found by title + year (the most-watched copy). Played in the Archive's own player; each film shown once."""
     import urllib.parse
@@ -329,8 +356,9 @@ def archive_classics(cfg: dict, shown: list[str]) -> list[dict]:
         if not docs:
             log.info("Archive: no copy of %s (%s)", c["title"], c["year"])
             continue
-        ident = docs[0]["identifier"]
-        if ident in shown:
+        ident = next((d["identifier"] for d in docs if d["identifier"] not in shown and playable(d["identifier"])), None)
+        if not ident:                                   # no copy the player can play: skip the film, never show a dead player
+            log.info("Archive: no playable copy of %s (%s)", c["title"], c["year"])
             continue
         out.append({"id": ident, "title": f'{c["title"]} ({c["year"]})', "link": f"https://archive.org/details/{ident}",
                     "channel": "Internet Archive · Hollywood classic", "country": "us", "kind": "film", "khmer_made": False,

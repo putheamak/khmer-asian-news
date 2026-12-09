@@ -327,3 +327,9 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
 - Page slugs are p<id>; the site reads members' Pages from /api/pages (info) — nothing hard-coded. Followable like bsd/radar.
 - Not yet (Part 2): more admins by @handle, «Post as: Me / Page», handover to an admin. Pages cannot post, comment or chat yet.
 - New Khmer wording for this feature was written by Claude — Mak to check it (change only the Khmer, his words).
+
+## Watch tonight checks (Mak, 9 Dec 21:51)
+- Khmer subtitles on English films: Mak confirmed they WORK on his phone (auto-translate request). Keep it.
+- "Hollywood classic could not be played": a classic is picked only if the Archive copy really plays —
+  `archive_playable()` checks archive.org/metadata: not dark/restricted, and a browser video file (MP4/h.264/WebM/Ogg)
+  of at least 40 minutes. A dead copy is skipped for the next most-watched copy; if none plays, the film is not shown.
