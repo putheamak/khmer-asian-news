@@ -281,3 +281,7 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
   classics from the Internet Archive (`watch: classics:` list, 1950 or earlier, public domain; played in archive.org's
   player, each once) → Korean Classic Film. Classics have English audio and NO Khmer subtitles (Archive player).
 - Classics: only the full film (no 'short/clip/trailer/excerpt' copies, runtime ≥ 40 min when listed) (9 Dec).
+- Sport story pictures (Mak, 9 Dec 16:21): a photo from a club's official Facebook page is never copied onto the site
+  (MEDIA_POLICY); put the official post's link in docs/sport.json `embed:` and the story shows that post embedded
+  (Facebook/Telegram/YouTube) instead of `photo`. Svay Rieng Hanoi story: Hanoi skyline replaced by Morodok Techo
+  Stadium (article's own CC BY-SA photo) until Mak sends the official post link.
