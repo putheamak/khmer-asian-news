@@ -124,7 +124,16 @@ topics:
 # ---------------------------------------------------------------------------------------------
 # The 11 Southeast Asian countries (+ ASEAN as a whole). Words anywhere in the headline or summary.
 countries:
-  cambodia:    {label: "Cambodia",    en: [cambodia, cambodian, phnom penh, siem reap, sihanoukville, battambang, kampot], km: [កម្ពុជា, ខ្មែរ, ភ្នំពេញ, សៀមរាប, ព្រះសីហនុ, បាត់ដំបង, កំពត]}
+  # 9 Dec: all provinces added ("Pursat village declared mine-free" was read as an Indian story). Khmer names that are
+  # also everyday words are left out: កណ្តាល (middle), កែប (inside កែប្រែ), ព្រះវិហារ (temple).
+  cambodia:    {label: "Cambodia",    en: [cambodia, cambodian, phnom penh, siem reap, sihanoukville, battambang, kampot,
+                                           banteay meanchey, kampong cham, kampong chhnang, kampong speu, kampong thom,
+                                           kandal, kep, koh kong, kratie, mondulkiri, oddar meanchey, pailin, preah vihear,
+                                           prey veng, pursat, ratanakiri, stung treng, svay rieng, takeo, tbong khmum],
+                                      km: [កម្ពុជា, ខ្មែរ, ភ្នំពេញ, សៀមរាប, ព្រះសីហនុ, បាត់ដំបង, កំពត, បន្ទាយមានជ័យ,
+                                           កំពង់ចាម, កំពង់ឆ្នាំង, កំពង់ស្ពឺ, កំពង់ធំ, កោះកុង, ក្រចេះ, មណ្ឌលគិរី,
+                                           ឧត្តរមានជ័យ, ប៉ៃលិន, ព្រៃវែង, ពោធិ៍សាត់, រតនគិរី, ស្ទឹងត្រែង, ស្វាយរៀង,
+                                           តាកែវ, ត្បូងឃ្មុំ]}
   thailand:    {label: "Thailand",    en: [thailand, thai, bangkok, phuket, chiang mai], km: [ថៃ, បាងកក, ភូកេត]}
   vietnam:     {label: "Vietnam",     en: [vietnam, vietnamese, hanoi, ho chi minh, saigon, da nang], km: [វៀតណាម, ហាណូយ, ហូជីមិញ]}
   laos:        {label: "Laos",        en: [laos, lao, vientiane, luang prabang], km: [ឡាវ, វៀងចន្ទន៍]}
@@ -143,6 +152,10 @@ regions:
   asia_words: [asia, asian, asean, china, chinese, beijing, shanghai, japan, japanese, tokyo, korea, korean, seoul,
                india, indian, taiwan, taipei, hong kong, macau, nepal, bangladesh, pakistan, sri lanka, mongolia,
                bhutan, maldives, central asia, kazakhstan, uzbekistan, mekong, south china sea]
+  # 9 Dec: a story whose headlines name no country but come mostly from Cambodian outlets is a Cambodian story
+  # (Khmer Times + Phnom Penh Post on Cambodia's Supreme Council of Magistracy was counted as "western").
+  cambodian_outlets: [fresh-news, khmer-times, phnom-penh-post, agence-kampuchea-presse, cambodianess, rasmei-kampuchea,
+                      kampuchea-thmey, koh-santepheap, thmey-thmey, sabay, bayon-group, cbs-group, hang-meas, tvk, pnn]
 
 # Repeated stories (dedupe.py): candidates above `ask_above` go to Gemini, above `merge_above` merge at once.
 dedupe:
@@ -214,13 +227,15 @@ skip:
   betting:
     words: [betting, casino, casinos, lottery, jackpot, gambling, ភ្នាល់, កាស៊ីណូ, ល្បែង, ឆ្នោតផ្គងរង្វាន់]
     unless: []
-  outside_region:             # e.g. Indian stories that only mention "Singapore Airlines"
+  outside_region:             # e.g. Indian stories that only mention "Singapore Airlines" (Cambodia's own words, provinces included, always keep a story)
     words: [india, indian, rupee, crore, lakh, mumbai, delhi, bollywood, andaman, nicobar]
     unless: [cambodia, cambodian, asean, vietnam, thailand, laos, myanmar, malaysia, indonesia, philippines, brunei, timor,
              កម្ពុជា, អាស៊ាន]
   financial_tips:
     words: [stock tips, buy now, price prediction, price target, to the moon, crypto, bitcoin, forex signal, meme coin,
-            គ្រីបតូ, ប៊ីតខញ]
+            គ្រីបតូ, ប៊ីតខញ,
+            # 9 Dec: bank-product rate lists ("Best Fixed Deposit Rates in Singapore") are shopping tips, not news
+            fixed deposit rate, best savings account, best credit card, best interest rate, best rates, best deposit]
     unless: []
 
 # Not dropped, but marked ⚠️ in the digest: write these only with care, facts and official sources.

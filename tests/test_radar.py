@@ -559,3 +559,25 @@ def test_evening_run_takes_up_to_five(monkeypatch):
     assert dedupe.per_run(rc) == 8
     Fake.hour_utc = 23          # 06:47 Cambodia
     assert dedupe.per_run(rc) == 8
+
+
+def test_cambodian_province_keeps_story_9dec():
+    # "India-backed" must not hide a Cambodian story about Pursat
+    assert skip_reason("India-backed project declares Pursat village mine-free", CFG) is None
+    assert skip_reason("Cases plateauing in parts of India but Omicron still surges", CFG) == "outside_region"
+
+
+def test_bank_rate_lists_are_tips_9dec():
+    assert skip_reason("Best Fixed Deposit Rates in Singapore [December 2026]: Up to 2.35% p.a.", CFG) == "financial_tips"
+    assert skip_reason("Maybank Sees ASEAN-6 Growth Easing to 5% by 2027", CFG) is None
+
+
+def test_cambodian_outlets_make_cambodian_story_9dec():
+    from khmerasian.dedupe import region
+    s = {"countries": [], "lang": "en", "title_en": "Supreme Council of Magistracy disciplines 17 judges",
+         "refs": [{"source": "Khmer Times", "title": "Judicial council sanctions 17 judges"},
+                  {"source": "The Star", "title": "Supreme Council of Magistracy disciplines 17 judges"},
+                  {"source": "Phnom Penh Post", "title": "Supreme Council of Magistracy disciplines 17 judges"}]}
+    assert region(s, CFG) == "cambodia"
+    s["refs"] = [{"source": "Reuters", "title": "x"}, {"source": "Bloomberg", "title": "y"}]
+    assert region(s, CFG) == "western"

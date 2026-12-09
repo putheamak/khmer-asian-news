@@ -40,7 +40,11 @@ def tag(it: dict, cfg: dict) -> dict:
 
 def skip_reason(title: str, cfg: dict) -> str | None:
     for name, spec in (cfg.get("skip") or {}).items():
-        if hits(spec.get("words", []), title) and not hits(spec.get("unless", []), title):
+        unless = spec.get("unless", [])
+        if name == "outside_region":                 # a Cambodian place in the headline always keeps it (9 Dec)
+            kh = (cfg.get("countries") or {}).get("cambodia") or {}
+            unless = list(unless) + (kh.get("en") or []) + (kh.get("km") or [])
+        if hits(spec.get("words", []), title) and not hits(unless, title):
             return name
     return None
 

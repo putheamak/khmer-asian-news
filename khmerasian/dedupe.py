@@ -57,7 +57,23 @@ def region(s: dict, cfg: dict) -> str:
                  for w in (v.get("en") or []) + (v.get("km") or [])]
     if countries or hits(rc.get("asia_words") or [], text) or hits(sea_words, text):   # any headline naming Asia
         return "asia"
+    if cambodian_refs(s, cfg) * 2 >= len(s.get("refs") or []) > 0:   # no country named, mostly Cambodian outlets (9 Dec)
+        return "cambodia"
     return "western"
+
+
+def cambodian_refs(s: dict, cfg: dict) -> int:
+    """How many of a story's headlines come from the Cambodian outlets listed in `regions: cambodian_outlets`."""
+    owners = cfg.get("owners") or {}
+    names = [n.lower() for g in (cfg.get("regions") or {}).get("cambodian_outlets") or [] for n in owners.get(g, [])]
+    n = 0
+    for r in s.get("refs") or []:
+        src = (r.get("source") or "").lower()
+        link = (r.get("link") or "").lower()
+        host = link.split("/")[2] if "//" in link else ""
+        if any(x in src or (host and x in host) for x in names):
+            n += 1
+    return n
 
 
 def per_run(rc: dict) -> int:
