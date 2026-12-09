@@ -247,3 +247,9 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
 - Privacy page items «សារ (ការជជែកឯកជន)» and «ខ្លឹមសារពីភាគីទីបី» are now Mak's wording; English updated to match (Mak, 12:31). Terms page: no change needed.
 - Note: tools/pages.py is OLDER than the live docs/*.html pages (it lacks messages, age check etc.). Edit the
   docs/*.html pages directly; do not run tools/pages.py or the newer pages are lost.
+
+## Screens (Mak, 9 Dec 12:51)
+- The site must fit every phone and tablet, portrait and landscape. The right column (search, ថ្មីៗ list) stays fixed
+  (sticky) beside the feed and never runs off the screen. Tablets 1101–1239px wide get narrower side columns.
+- Before pushing a layout change, check these widths in a real browser (no sideways scrolling, nothing cut off):
+  360, 390, 430, 780 (phone landscape), 768, 820, 1024, 1112, 1138, 1180, 1194, 1280, 1366, 1440.

@@ -29,7 +29,7 @@ a{color:var(--blue);text-decoration:none}
 button{font:inherit;color:inherit}
 .app{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px) minmax(0,1fr);gap:0}
 .nav{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:flex-end;padding:18px 20px}
-.navin{width:230px;display:grid;gap:4px}
+.navin{width:min(230px,100%);display:grid;gap:4px}
 .brand{display:flex;align-items:center;gap:10px;padding:6px 10px 18px}
 .mark{width:42px;height:42px;border-radius:50%;flex:none}
 .brand b{font-family:Moul,serif;font-weight:400;font-size:18px;color:var(--blue);line-height:1.2}
@@ -194,8 +194,9 @@ html,body{overscroll-behavior-y:contain}
 .share{display:none;gap:8px;flex-wrap:wrap;padding:8px 0 10px}.act span{min-width:2.2em;text-align:left;white-space:nowrap}.act.sh.on{color:var(--blue)}
 .share.open{display:flex}
 .share a,.share button{border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer;min-height:40px;font-size:14px}
-.right{padding:14px 20px;position:sticky;top:0;height:100vh;overflow:auto}
-.rin{width:300px;display:grid;gap:16px}
+.right{padding:14px 20px;position:sticky;top:0;height:100vh;overflow-y:auto;overflow-x:hidden;min-width:0}
+.rin{width:100%;max-width:300px;display:grid;gap:16px;min-width:0}
+.rbox,.trend li{min-width:0;overflow-wrap:break-word}
 .search{display:flex;align-items:center;gap:8px;border-radius:999px;background:var(--soft);padding:0 14px}
 .search svg{width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:2}
 .search input{border:0;background:none;font:16px "Kantumruy Pro",sans-serif;color:var(--ink);padding:11px 0;width:100%;outline:none}
@@ -294,6 +295,8 @@ body.noscroll{overflow:hidden}
 .toast.on{opacity:1}
 .bottom{display:none}
 :focus-visible{outline:3px solid var(--goldl);outline-offset:2px}
+/* 9 Dec: tablets 1101-1239px wide (iPad/Android landscape): side columns shrink so the right column fits on screen */
+@media(min-width:1101px) and (max-width:1239px){.app{grid-template-columns:minmax(190px,1fr) minmax(0,600px) minmax(270px,1fr)}.nav{padding:18px 12px}.right{padding:14px 14px}}
 @media(max-width:1100px){.right{display:none}.app{grid-template-columns:minmax(0,1fr) minmax(0,600px) minmax(0,.4fr)}}
 @media(max-width:860px){.app{grid-template-columns:76px minmax(0,1fr)}.nav{align-items:center;padding:14px 8px}.navin{width:auto}.ni span,.brand b,.cta,.lang{display:none}.brand{padding:6px 0 14px}}
 @media(max-width:600px){.app{grid-template-columns:minmax(0,1fr)}.nav{display:none}.col{border:0}
