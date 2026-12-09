@@ -307,3 +307,9 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
 - One headline everywhere (Mak, 9 Dec 20:41): when the editor corrects a story (⋯ → ✏️), the corrected headline is
   used everywhere it shows — the story, the bell («ការផុសថ្មីពី…»), «កំពុងពេញនិយម», search, share cards and share
   links (function ttl() / storyText() on the site; cards.py and the post server read the same edits).
+- Account wording (Mak, 9 Dec 21:08): «ទំព័រ» now means only an organisation's Page. A person's own: «គណនីខ្ញុំ»
+  (was ទំព័រខ្ញុំ), «កែប្រវត្តិរូប» (was កែទំព័រ), and «ប្រវត្តិរូប» in setup/profile wording (រៀបចំប្រវត្តិរូបរបស់អ្នក,
+  រក្សាទុកប្រវត្តិរូប, ប្រវត្តិរូបអ្នកប្រើ…). Also Privacy and Terms. English unchanged.
+- Badges (agreed 9 Dec): people keep person-type badges (✔ អ្នកសារព័ត៌មាន); «ស្ថាប័នរដ្ឋ», «អាជីវកម្ម», «អង្គការ» are for
+  Pages. Accounts that already have one keep it until they create a Page (then it moves to the Page). Apply when
+  "Create a Page" (account → «បង្កើតទំព័រ» → editor approval) is built.
