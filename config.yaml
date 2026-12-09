@@ -403,6 +403,7 @@ watch:
   skip_words: [18+, sexy, ស៊ិចស៊ី, trailer, teaser, preview, ឈុតខ្លី, highlight, highlights, reaction, behind the scenes, recap]
   hide:                  # paste a YouTube link here to keep a video off the site
     - https://www.youtube.com/watch?v=ERY8FmeK8mI   # KOFA film: would not play for Mak (3 Dec)
+    - turner_video_8                                 # Archive copy of Chaplin's The Kid: version not certain (9 Dec)
   region: KH             # with the YOUTUBE_API_KEY secret, videos blocked in this country are skipped
   # kind: series (episodes) · film (one full movie a night) · trailer (official trailers of films now in cinemas)
   # require: a pattern the title must contain (keeps clips and shorts out). country: kh, kr, cn, hk, us.
@@ -411,11 +412,11 @@ watch:
   # in the Archive's own player (archive.org/embed). Only films from 1950 or earlier: public domain in the US and also
   # outside a 75-year term. Each is shown once. The radar finds the Archive copy by title + year (most-watched copy).
   classics_rank: 1
+  # No Chaplin films (9 Dec): his re-released versions (The Kid 1971, The Gold Rush 1942) are still under copyright and
+  # Archive copies are often those; only the untouched originals are free.
   classics:
-    - {title: "The Kid", year: 1921}
     - {title: "Safety Last!", year: 1923}
     - {title: "Sherlock Jr.", year: 1924}
-    - {title: "The Gold Rush", year: 1925}
     - {title: "The Phantom of the Opera", year: 1925}
     - {title: "The General", year: 1926}
     - {title: "Steamboat Bill, Jr.", year: 1928}
