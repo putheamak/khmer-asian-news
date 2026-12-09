@@ -445,6 +445,7 @@ def publish(data: dict, cfg: dict) -> dict:
     for s in out:
         s["outlets"] = len(s["refs"])                # the number readers can count in the list
         s["global"] = not (set(s["countries"]) & sea)
+    kept = editor_kept(cfg)                          # stories Mak corrected by hand (⋯ → ✏️): his decision, they stay
     keep_days = rc.get("archive_days", 14)
     cutoff = (datetime.fromisoformat(data["updated"]) - timedelta(days=keep_days)).isoformat()
     links = {r["link"]: s["key"] for s in out for r in s["refs"]}
@@ -471,7 +472,8 @@ def publish(data: dict, cfg: dict) -> dict:
             for f in ("merged", "updated", "photo", "photo_words", "photo_tried"):
                 if o.get(f) and not n.get(f):
                     n[f] = o[f]
-        elif real_outlets(o.get("refs") or [], cfg) < (1 if o.get("critical") else rc.get("min_outlets_site", 2)):
+        elif (real_outlets(o.get("refs") or [], cfg) < (1 if o.get("critical") else rc.get("min_outlets_site", 2))
+              and not ({o["key"], *(o.get("merged") or [])} & kept)):   # Mak's hand-corrected story stays (9 Dec 22:49)
             pass                                     # Mak, 5 Dec: every story on the site needs 2+ independent outlets
         elif skip_reason(" ".join([o.get("title") or "", o.get("title_en") or ""] + [r["title"] for r in o["refs"]]), cfg):
             pass                                     # a story our rules now exclude (e.g. party politics) leaves the site
@@ -530,6 +532,25 @@ def publish(data: dict, cfg: dict) -> dict:
             "new": sum(1 for s in stories if s["published"] == data["updated"])}
     write_json(path, site)
     return {**site, "report": report}
+
+
+def editor_kept(cfg: dict) -> set:
+    """Keys of stories the editor corrected by hand (Mak, 9 Dec 22:49: the ADB Siem Reap road story "is considerable").
+    A hand-corrected story is the editor's own decision: the outlet-count rules never take it off the site
+    (the skip list, ⚠️ and the 14-day archive still apply). Empty if the post server cannot be reached."""
+    import urllib.request
+    api = (cfg.get("radar") or {}).get("posts_api")
+    if not api:
+        return set()
+    try:
+        req = urllib.request.Request(api.rstrip("/") + "/api/story-flags",
+                                     headers={"User-Agent": "Mozilla/5.0 (khmerasian radar)", "Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            d = json.loads(r.read())
+        return {f["key"] for f in d.get("flags") or [] if f.get("state") == "edited"} | set((d.get("edits") or {}).keys())
+    except Exception as e:  # noqa: BLE001
+        log.warning("Could not read the editor's edits: %s", e)
+        return set()
 
 
 def flagged(cfg: dict) -> list[dict]:

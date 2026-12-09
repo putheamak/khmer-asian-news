@@ -360,3 +360,6 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
   4. Mak is told at once: first line of the run's Telegram report «⚠️ SINGLE-SOURCE critical story is live»;
   5. at most 2 a day. When a second real outlet reports it, it joins the story and the label goes.
   Border/military/land (⚠️) stays off the website even if critical. Same AI summary checks as every story.
+- Editor's decision wins (Mak, 9 Dec 22:49, ADB Siem Reap road story "is considerable"): a story Mak corrected by hand
+  (⋯ → ✏️, server story_edits / state "edited") is NEVER removed by the outlet-count rules (2 real outlets / weak
+  sources). The skip list, ⚠️ sensitive and the 14-day archive still apply. To drop it: ⋯ → hide.
