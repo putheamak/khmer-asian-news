@@ -67,6 +67,19 @@ def outlet_key(source: str, link: str, cfg: dict) -> str:
     return re.sub(r"^https?://(www\.)?|/+$|\s+[–-]\s+.*$", "", name)
 
 
+def is_weak(source: str, link: str, cfg: dict) -> bool:
+    """A weak source (Mak, 9 Dec 22:35): apps, aggregators, press-release reprints, statistics/blog and very small sites.
+    Shown as an extra link under a story, but NEVER counted toward the 'at least 2 real outlets' rule."""
+    text = f"{source or ''} {link or ''}".lower()
+    return any(w.lower() in text for w in cfg.get("weak_sources") or [])
+
+
+def real_outlets(refs: list[dict], cfg: dict) -> int:
+    """Independent REAL outlets among a story's links (weak sources and Facebook tips do not count)."""
+    return len({outlet_key(r["source"], r["link"], cfg) for r in refs
+                if r.get("origin") != "tip" and not is_weak(r["source"], r["link"], cfg)})
+
+
 # ---------- grouping ----------
 class _Weights:
     """How much each headline word says about WHICH story it is: rare words (names, numbers) weigh a lot,
@@ -127,7 +140,7 @@ def group(items: list[dict], cfg: dict) -> list[dict]:
             g["tips"] += 1
         else:
             k = outlet_key(it["source"], it["link"], cfg)
-            if k not in g["outlets"]:
+            if k not in g["outlets"] and not is_weak(it["source"], it["link"], cfg):   # weak sources never count
                 g["outlets"].add(k)
         if not any(r["link"] == it["link"] for r in g["refs"]):
             g["refs"].append({"source": it["source"], "link": it["link"], "title": it["title"], "origin": it["origin"],
@@ -421,7 +434,7 @@ def publish(data: dict, cfg: dict) -> dict:
             for f in ("merged", "updated", "photo", "photo_words", "photo_tried"):
                 if o.get(f) and not n.get(f):
                     n[f] = o[f]
-        elif len(o.get("refs") or []) < rc.get("min_outlets_site", 2):
+        elif real_outlets(o.get("refs") or [], cfg) < rc.get("min_outlets_site", 2):
             pass                                     # Mak, 5 Dec: every story on the site needs 2+ independent outlets
         elif skip_reason(" ".join([o.get("title") or "", o.get("title_en") or ""] + [r["title"] for r in o["refs"]]), cfg):
             pass                                     # a story our rules now exclude (e.g. party politics) leaves the site

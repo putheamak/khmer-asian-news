@@ -345,3 +345,10 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
   Mak wants Khmer-Asian News and Bang Sport Daily linked to each other (collaboration).
 - Privacy and Terms Khmer wording: DONE by Mak (9 Dec afternoon). No open wording items there.
 - Brand name / domain / logo: Mak decides within 1–2 days (from 9 Dec).
+
+## Real outlets only (Mak, 9 Dec 22:35 — quality first)
+- Weak sources (config `weak_sources`: finance apps, aggregators/reposters, press-release reprints, statistics/blog
+  sites, very small local sites) may show as extra links but NEVER count toward "at least 2 independent outlets".
+  First check for every story = 2 REAL outlets. On 9 Dec this removed 4 of 92 stories (ADB road, Maybank ASEAN-6,
+  ASEAN declarations, flying car Bali) at the next run.
+- Mak's idea (waiting for his OK on the design): a CRITICAL story may go live with 1 real outlet — see handover.

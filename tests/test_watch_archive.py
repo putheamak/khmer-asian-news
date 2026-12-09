@@ -60,3 +60,12 @@ def test_lighter_thinking_for_writing_and_checking(monkeypatch):
     brief.set_thinking({})
     brief.ai_check("gemini-3.6-flash", "k", "items", {"title_km": "a", "title_en": "b", "brief_km": "c", "brief_en": "d"}, "")
     assert "thinkingConfig" not in sent[-1]["generationConfig"]
+
+
+def test_weak_sources_do_not_count():
+    from khmerasian.radar import real_outlets
+    cfg = {"weak_sources": ["wisevoter", "journalarta", "magzter"], "owners": {}}
+    ref = lambda s, l: {"source": s, "link": l, "title": "x"}
+    assert real_outlets([ref("JournalArta", "https://journalarta.com/a"), ref("Wisevoter", "https://wisevoter.com/b")], cfg) == 0
+    assert real_outlets([ref("The Straits Times", "https://straitstimes.com/a"), ref("Magzter", "https://magzter.com/b")], cfg) == 1
+    assert real_outlets([ref("The Straits Times", "https://straitstimes.com/a"), ref("CNA", "https://cna.asia/b")], cfg) == 2

@@ -247,6 +247,39 @@ sensitive: [war, fighters, mercenary, mercenaries, ukraine, សង្គ្រ�
             eviction, ជម្លោះ, ប៉ះទង្គិច, បទឈប់បាញ់, ទាហាន, យោធា, កងទ័ព, អធិបតេយ្យភាព, គ្រាប់មីន, ដីធ្លី, បណ្តេញចេញ,
             weapon, weapons, invasion, invade, អាវុធ, ឈ្លានពាន, ការពារជាតិ]
 
+# Weak sources (Mak, 9 Dec 22:35: quality first): they may show as extra links under a story but NEVER count toward
+# the "at least 2 real outlets" rule. Words found in the outlet name or website. Add more when you spot them.
+weak_sources:
+  # investing / finance apps and price sites
+  - beansprout
+  - syfe
+  - tikr
+  - tradingview
+  - biggo
+  # sites that only collect or repost other outlets' news
+  - inshorts
+  - newswav
+  - yahoo
+  - magzter
+  - msn.com
+  # press-release reprints
+  - menafn
+  - markets.businessinsider
+  - social news xyz
+  - socialnews.xyz
+  - prnewswire
+  - globenewswire
+  - einpresswire
+  # statistics / blog-style sites
+  - wisevoter
+  - journalarta
+  # very small local sites
+  - suaragarut
+  - limapagi
+  - peradaban.id
+  - bsinews
+  - cwibc
+  - demokratis
 # State media (names from `owners`). A story they cover gets 🏛 in the digest: a reference for official facts,
 # useful for ⚠️ stories. It does NOT raise a story's ranking, so the radar does not follow one source's agenda.
 official_outlets: [tvk, agence-kampuchea-presse]
