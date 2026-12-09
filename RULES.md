@@ -286,3 +286,10 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
   (Facebook/Telegram/YouTube) instead of `photo`. Svay Rieng Hanoi story: Hanoi skyline replaced by Morodok Techo
   Stadium photo, then (16:27) the club's official post facebook.com/pkrsvrofficial/posts/… embedded. Facebook "share/p/…"
   links are turned into the real post address by tools/sport_embeds.py in the "Share cards" job.
+
+## Names on the site (Mak, 9 Dec 16:47)
+- Menu/page «ប្រធានបទថ្មីៗ» → «ព័ត៌មានថ្មីៗ»; the radar account «រ៉ាដាប្រធានបទថ្មីៗ» → «រ៉ាដាដំណឹងថ្មីៗ» (Khmer only;
+  English unchanged). Also in Editorial policy and Sitemap.
+- The line «រ៉ាដារកឃើញរឿងនេះដោយស្វ័យប្រវត្តិ (គ្មាន AI)…» is removed from stories and from the top of ព័ត៌មានថ្មីៗ
+  (it read as "no AI" next to the «សង្ខេបដោយ AI» label). How the radar and AI work stays explained in the Editorial
+  policy; the AI label on each summary stays.

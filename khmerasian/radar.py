@@ -343,7 +343,7 @@ def merge_languages(stories: list[dict], cfg: dict) -> list[dict]:
 
 
 def publish(data: dict, cfg: dict) -> dict:
-    """docs/radar.json: the talking points shown on the website (ប្រធានបទថ្មីៗ). Only what the site needs.
+    """docs/radar.json: the talking points shown on the website (ព័ត៌មានថ្មីៗ). Only what the site needs.
     ⚠️ sensitive stories (border, military, land…) stay off the site unless `radar: publish_sensitive: true`."""
     from .dedupe import dedupe, pick_by_quota, region
     rc = cfg.get("radar") or {}
