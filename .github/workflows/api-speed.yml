@@ -17,6 +17,8 @@ jobs:
           node-version: "22"
       - name: Where the database lives
         working-directory: server
-        run: npm ci --no-audit --no-fund >/dev/null && npx wrangler d1 info khmerasian || true
+        run: |
+          npm ci --no-audit --no-fund >/dev/null
+          npx wrangler d1 list --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const d=JSON.parse(s).find(x=>x.name==="khmerasian");console.log(JSON.stringify(d,null,1))})' || true
       - name: Request times
         run: python3 tools/api_speed.py
