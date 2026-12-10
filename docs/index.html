@@ -82,6 +82,7 @@ button{font:inherit;color:inherit}
 .ic{width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-right:.35em;flex:none;display:inline-block}
 .fab .ic,.newpost .ic{margin:0}.fab .ic{width:26px;height:26px;stroke-width:2.2}
 .feeds{display:flex;overflow-x:auto;scrollbar-width:none}
+html,body{overflow-x:clip}   /* nothing (e.g. a too-wide embed) may push the page sideways on phones (10 Dec) */
 .feeds::-webkit-scrollbar{display:none}.fwrap{position:relative}
 .farr{position:absolute;top:0;bottom:0;z-index:3;width:44px;border:0;cursor:pointer;font-size:26px;line-height:1;color:var(--ink);padding:0}
 .farr.l{left:0;background:linear-gradient(90deg,var(--bg) 55%,transparent);text-align:left;padding-left:6px}
@@ -91,6 +92,10 @@ button{font:inherit;color:inherit}
 .feeds button{flex:none;border:0;background:none;padding:12px 16px;cursor:pointer;color:var(--mute);font-weight:600;position:relative;min-height:48px}
 .feeds button[aria-pressed=true]{color:var(--ink)}
 .feeds button[aria-pressed=true]::after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:3px;border-radius:3px;background:var(--blue)}
+/* Phones (Mak, 10 Dec): all tabs fit the screen width — no hidden tab off the right edge */
+@media(max-width:600px){.feeds button{flex:1 1 0;min-width:0;padding:12px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+ .feeds button[aria-pressed=true]::after{left:10%;right:10%}.feeds button svg{display:none}}
+@media(max-width:380px){.feeds button{font-size:14px;padding:12px 2px}}
 .post{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px 16px 6px;border-bottom:1px solid var(--line);cursor:pointer}
 .post:hover{background:color-mix(in srgb,var(--soft) 55%,transparent)}
 .av{width:44px;height:44px;border-radius:50%;flex:none}
@@ -1056,7 +1061,10 @@ function fbEmbed(el,link){const vid=/\/videos?\/|\/reel\/|fb\.watch|\/watch/.tes
  // zoom (not transform): the browser shrinks the height too, so nothing is hidden or cut
  el.innerHTML=`<div class="fbs" style="width:${w}px${k<1?`;zoom:${k.toFixed(4)}`:""}">${tag}</div>`;
  const fail=()=>{if(el.querySelector("iframe"))return;el.classList.remove("scaled");el.style.height="";el.innerHTML=`<a class="eload" href="${esc(link)}" rel="noopener nofollow ugc" target="_blank">↗ ${esc(t("pOpenOn"))} Facebook</a>`};
- fbSDK().then(F=>{F.XFBML.parse(el,()=>{el.style.minHeight=""});setTimeout(fail,12000)}).catch(fail)}
+ // Phones (10 Dec): if Facebook draws its box wider than our space, shrink it to fit (never past the screen edge)
+ const fit=()=>{const f=el.querySelector("iframe"),b=el.firstElementChild;if(!f||!b)return;const fw=f.getBoundingClientRect().width,room=el.clientWidth-2;
+  if(fw>room+2){b.style.zoom=String((+(b.style.zoom||1))*room/fw);el.classList.add("scaled")}};
+ fbSDK().then(F=>{F.XFBML.parse(el,()=>{el.style.minHeight="";fit();setTimeout(fit,1500)});setTimeout(fail,12000)}).catch(fail)}
 let FBW=innerWidth;addEventListener("resize",()=>{clearTimeout(FBW.t);FBW.t=setTimeout(()=>{if(Math.abs(innerWidth-FBW)<40)return;FBW=innerWidth;
  document.querySelectorAll(".fbx.on[data-link]").forEach(el=>{if(Math.abs(el.clientWidth-2-(+el.dataset.fw||0))>30)fbEmbed(el,el.dataset.link)})},400)});
 // cards that open by themselves: loaded when they come within ~1 screen of view

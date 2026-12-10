@@ -255,6 +255,9 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
   (sticky) beside the feed and never runs off the screen. Tablets 1101–1239px wide get narrower side columns.
 - Before pushing a layout change, check these widths in a real browser (no sideways scrolling, nothing cut off):
   360, 390, 430, 780 (phone landscape), 768, 820, 1024, 1112, 1138, 1180, 1194, 1280, 1366, 1440.
+- Phones (Mak, 10 Dec 15:19): check SIGNED IN too (4 tabs + chat + bell + editor's 6th button), in Khmer and English,
+  with a Khmer font installed (fonts-noto-core) — the signed-out check missed «គណនីខ្ញុំ» running off the edge.
+  On phones the tabs share the width (no hidden tab), html/body overflow-x:clip, Facebook boxes shrink to fit.
 - 9 Dec 14:47 run (first with the 4 tips): 4 of 8 stories published; the stricter check rejected 5. Two were false
   alarms ("United States" when outlets wrote "US") — country/nationality words are now allowed as background.
   Watch the next runs: if the tips keep cutting stories below target, tell Mak (quality vs number of stories).
