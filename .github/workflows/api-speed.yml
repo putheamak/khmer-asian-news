@@ -1,0 +1,22 @@
+name: Server speed (read only)
+
+# Times the post server's reader requests and shows where the database lives. Changes nothing.
+on:
+  workflow_dispatch:
+
+jobs:
+  speed:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Where the database lives
+        working-directory: server
+        run: npm ci --no-audit --no-fund >/dev/null && npx wrangler d1 info khmerasian || true
+      - name: Request times
+        run: python3 tools/api_speed.py
