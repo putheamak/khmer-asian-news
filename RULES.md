@@ -368,3 +368,19 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
   Mak reviews the progress on 10 Dec.
 - Reprints (Mak's word «បោះផ្សាយឡើងវិញ», 9 Dec 22:56): weak sources are shown under a story with a small
   «បោះផ្សាយឡើងវិញ / Reprint» tag and are NOT counted in "N independent outlets" (radar.json refs `weak: true`).
+
+## Speed — like Facebook / Bluesky (Mak, 10 Dec 11:08)
+- Opening the site: the phone keeps the last feed, account, counts (localStorage `kan_snap`, only for the same
+  signed-in session; cleared on sign-out) and a copy of the site + stories files (service worker `sw.js`). The page
+  is drawn from these at once; fresh data replaces them quietly. The feed is redrawn ONLY if something changed (a
+  redraw reloads Facebook posts); otherwise counts are patched in place. New stories at the top come in by
+  themselves in the first seconds, later behind "↑ New posts". A new site version switches in once (no loops).
+- All server requests at start go out at the same time (not "me" first).
+- Posting: the server waits at most 3 s for Facebook to turn a share link into the post's address, then saves the
+  post and finishes in the background (plus the hourly repair); share cards are made in the background. The new
+  post is shown at once on the page; the feed refreshes quietly behind it.
+- "My account" opens at once from what the phone already has, then refreshes; the Pages list loads at the same time.
+- Server runs next to its database (Cloudflare Smart Placement), so the many database steps of one request are fast.
+- Facebook's player starts loading as soon as the feed has a Facebook post.
+- Measured (local, every server request slowed 0.7 s): open again 2.3 s → 0.08 s; first open 2.4 → 1.6 s;
+  new post shown 1.5 → 0.8 s; My account 1.5 → 0.04 s. Checks: "Server speed (read only)" and "Site speed (read only)".

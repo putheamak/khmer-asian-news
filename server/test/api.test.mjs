@@ -503,3 +503,14 @@ test("Create a Page (Part 1): request waits for the editor, approval brings the 
   await api(`/api/mod/pages/${id}`, { method: "POST", token: editor, body: { action: "remove", why: "test" } });
   assert.ok(!(slug in (await api("/api/pages")).data.pages));
 });
+
+test("posting a Facebook share link never keeps the reader waiting (speed, 10 Dec)", async () => {
+  const tok = await signIn(660000 + run, "Dara");
+  await api("/api/me/adult", { method: "POST", token: tok, body: { adult: true } });
+  const t0 = Date.now();
+  const r = await api("/api/posts", { method: "POST", token: tok, body: { kind: "phos", link: "https://www.facebook.com/share/p/1VDnJK6QJM/", text: "", topic: "economy" } });
+  const ms = Date.now() - t0;
+  assert.ok([201, 200].includes(r.status), JSON.stringify(r.data));
+  assert.ok(ms < 4500, `took ${ms} ms`);
+  assert.ok(r.data.post && r.data.post.id);
+});

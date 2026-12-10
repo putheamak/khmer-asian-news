@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://khmerasian-api.putheamak.workers.dev" crossorigin>
+<link rel="dns-prefetch" href="https://connect.facebook.net"><link rel="dns-prefetch" href="https://www.facebook.com"><link rel="dns-prefetch" href="https://telegram.org">
 <meta name="robots" content="noindex, nofollow">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a2f9e">
 <title>Khmer-Asian News</title>
@@ -866,7 +868,7 @@ function pagePosts(slug){return POSTS.filter(p=>p.acc===slug&&(!p.lang||p.lang==
 function pageNotes(){if(!ME||!FOLLOWP.size)return [];const seen=pbSeen(),since=Date.now()/1000-3*86400;
  return POSTS.filter(p=>FOLLOWP.has(p.acc)&&p.ts&&p.ts>since).sort((a,b)=>b.ts-a.ts).slice(0,15).map(p=>({kind:"page",created:p.ts,seen:p.ts<=seen,post:p}))}
 const pageUnread=()=>pageNotes().filter(n=>!n.seen).length;
-async function loadPageCounts(){try{const r=await api("/api/pages");PGC=r.pages||{};mergePages(r.info)}catch(e){}}
+let PGI=[];async function loadPageCounts(){try{const r=await api("/api/pages");PGC=r.pages||{};PGI=r.info||[];mergePages(r.info)}catch(e){}}
 function pageFollowBtn(slug){if(!ME)return `<button class="pbtn" data-a="signin">${esc(t("fol"))}</button>`;const f=FOLLOWP.has(slug);
  return `<button class="pbtn${f?" ghost":""}" data-pfollow="${slug}" aria-pressed="${f}">${esc(t(f?"folIng":"fol"))}</button>`}
 async function togglePageFollow(slug){if(!ME){openComposer("signin");return}const on=!FOLLOWP.has(slug);on?FOLLOWP.add(slug):FOLLOWP.delete(slug);
@@ -996,14 +998,14 @@ function modChatsHTML(){if(!MCHATS)return `<p class="empty">…</p>`;const h=MCH
    <div class="mmsgs">${(x.messages||[]).map(m=>`<p><b>${esc(m.name)}:</b> ${linkify(m.text)} <span class="muted small">${esc(ago(m.created*1000))}${m.status!=="sent"?" · "+esc(m.status):""}</span></p>`).join("")}</div></div>
    <div class="annbtns"><button class="pbtn ghost" data-mchat="report:${x.id}:done">${esc(t("mChatDone"))}</button>${(x.people||[]).map(p=>`<button class="pbtn ghost" data-mu="${p.id}">${esc(p.name)}</button>`).join("")}</div></div>`).join(""):"")}
 async function loadModChats(){try{MCHATS=await api("/api/mod/chats")}catch(e){MCHATS={held:[],reports:[]}}}
-async function loadMe(){try{ME=(await api("/api/me")).user}catch(e){ME=null}FOLLOW=new Set((ME&&ME.following)||[]);FOLLOWP=new Set((ME&&ME.following_pages)||[]);setTimeout(paintBell,0);if(!ME&&!TEST&&SESSION){SESSION=null;try{localStorage.removeItem("kan_session")}catch(e){}}}
+async function loadMe(){try{ME=(await api("/api/me")).user}catch(e){ME=null}FOLLOW=new Set((ME&&ME.following)||[]);FOLLOWP=new Set((ME&&ME.following_pages)||[]);setTimeout(paintBell,0);if(!ME&&!TEST&&SESSION){SESSION=null;try{localStorage.removeItem("kan_session");localStorage.removeItem("kan_snap")}catch(e){}}}
 async function loadFeed(){try{UPOSTS=(await api("/api/feed")).posts||[]}catch(e){UPOSTS=[]}}
 async function loadMod(){if(!(ME&&ME.editor))return;loadModPages();try{const r=await api("/api/mod");MODQ=r.posts||[];MODC=r.comments||[]}catch(e){MODQ=[];MODC=[]}}
-async function loadProfile(id){try{PROF=await api("/api/users/"+id)}catch(e){PROF={user:null,posts:[]}}if(ME&&PROF.user&&PROF.user.id===ME.id){syncReposts(PROF.reposts);await loadMyPages()}}
+async function loadProfile(id){const mine=ME&&String(id)===String(ME.id);const pg=mine?loadMyPages():null;let r;try{r=await api("/api/users/"+id)}catch(e){r=PROFC[id]||{user:null,posts:[]}}if(r.user)PROFC[id]=r;if(String(profileId)===String(id))PROF=r;if(mine&&r.user){syncReposts(r.reposts);await pg;saveSnap()}}
 // the server knows which stories this reader reposted: the green Repost button follows it on every phone/computer
 function syncReposts(list){const on=new Set((list||[]).map(r=>r.story));for(const k in mine)if(mine[k].rp&&!on.has(k))mine[k].rp=false;on.forEach(k=>{mine[k]=mine[k]||{};mine[k].rp=true});save()}
-async function loadMyReposts(){if(!ME)return;try{const r=await api("/api/users/"+ME.id);syncReposts(r.reposts);if(view==="profile"&&profileId===ME.id)PROF=r}catch(e){}}
-function goMyPage(){profileId=ME.id;view="profile";thread=null;topicF=null;PTAB=null;PROF=null;render();scrollTo(0,0);loadProfile(ME.id).then(render)}
+async function loadMyReposts(){if(!ME)return;try{const r=await api("/api/users/"+ME.id);PROFC[ME.id]=r;syncReposts(r.reposts);if(view==="profile"&&String(profileId)===String(ME.id))PROF=r}catch(e){}}
+function goMyPage(){profileId=ME.id;view="profile";thread=null;topicF=null;PTAB=null;PROF=PROFC[ME.id]||null;render();scrollTo(0,0);loadProfile(ME.id).then(()=>{if(view==="profile"&&String(profileId)===String(ME.id))render()})}
 // set up once, right after the first sign-in; what the reader was doing (writing a post) comes back afterwards
 function askSetup(){if(!ME||ME.setup||(CMP&&CMP.kind==="setup"))return;const next=CMP&&CMP.kind!=="signin"?CMP:null;CMP={kind:"setup",next,name:ME.name||"",bio:""};drawComposer()}
 window.kanTgAuth=async u=>{try{const r=await fetch(API+"/api/auth/telegram",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(u)});const d=await r.json();if(!r.ok)throw new Error(d.error);
@@ -1248,10 +1250,12 @@ async function sendPost(){const link=((document.getElementById("cLink")||{}).val
  const kind=link&&platformOf(link)!=="web"?"phos":(CMP.editId?CMP.kind:"post");CMP.kind=kind;CMP.text=text;CMP.link=link;
  CMP.busy=true;drawComposer();
  try{const ed=CMP.editId;const r=await api(ed?"/api/posts/"+ed:"/api/posts",{method:ed?"PATCH":"POST",body:{kind,link:link||null,text:text.trim(),topic:CMP.topic,...(m&&m.key&&!ed?{media_key:m.key}:{})}});
-  CMP=null;drawComposer();toast(r.post.status==="public"?t(ed?"pSaved":"pDone"):t("pHeld"));await loadFeed();
-  if(r.post.status!=="public"&&ME){profileId=ME.id;view="profile";thread=null;await loadProfile(ME.id)}
-  else if(ME&&view==="profile"&&String(profileId)===String(ME.id))await loadProfile(ME.id);   // on My page: the new post shows at once (Mak, 8 Dec)
-  render()}
+  CMP=null;drawComposer();toast(r.post.status==="public"?t(ed?"pSaved":"pDone"):t("pHeld"));
+  // Speed (Mak, 10 Dec): put the new/edited post in place now, then refresh quietly (no waiting on the server)
+  const np=r.post,put=a=>{const i=a.findIndex(x=>String(x.id)===String(np.id));if(i>=0)a[i]={...a[i],...np};else if(!ed)a.unshift(np)};
+  if(np.status==="public")put(UPOSTS);const mp=PROFC[ME&&ME.id];if(mp&&mp.posts)put(mp.posts);
+  if(np.status!=="public"&&ME){profileId=ME.id;view="profile";thread=null;PROF=PROFC[ME.id]||PROF}
+  render();Promise.all([loadFeed(),ME?loadProfile(ME.id):null]).then(()=>{saveSnap();if(!CMP&&(view==="profile"||scrollY<80))render()})}
  catch(e){CMP.busy=false;if(e.status===428)return needAdult();drawComposer();toast(e.status===429?t("pLimit"):e.message||t("cFail"))}}
 document.addEventListener("input",e=>{if(!CMP)return;if(e.target.id==="suName")CMP.name=e.target.value;if(e.target.id==="suBio")CMP.bio=e.target.value;if(e.target.id==="cTxt"){CMP.text=e.target.value;const l=document.getElementById("cLen");if(l)l.textContent=CMP.text.length+"/1000"}
  if(e.target.id==="cLink"){CMP.link=e.target.value;const p=platformOf(CMP.link.trim());document.querySelectorAll(".plats .pbadge").forEach((b,i)=>b.classList.toggle("on",["facebook","telegram","tiktok","instagram","youtube","bluesky"][i]===p))}});
@@ -1275,7 +1279,7 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],
   try{await api("/api/me/badge",{method:"POST",body:{kind:CMP.bk,about,proof}});CMP=null;drawComposer();toast(t("bdgSent"))}catch(err){CMP.busy=false;drawComposer();toast(err.message)}return}
  if(d.a==="delacct"){e.stopImmediatePropagation();CMP={kind:"delacct"};drawComposer();return}
  if(d.a==="delgo"){e.stopImmediatePropagation();const v=((document.getElementById("dConf")||{}).value||"").trim();if(v!=="លុប"&&v.toUpperCase()!=="DELETE"){toast(t("delType"));return}
-  CMP.busy=true;drawComposer();try{await api("/api/me",{method:"DELETE",body:{confirm:"DELETE"}});CMP=null;drawComposer();ME=null;SESSION=null;try{localStorage.removeItem("kan_session")}catch(x){}
+  CMP.busy=true;drawComposer();try{await api("/api/me",{method:"DELETE",body:{confirm:"DELETE"}});CMP=null;drawComposer();ME=null;SESSION=null;try{localStorage.removeItem("kan_session");localStorage.removeItem("kan_snap")}catch(x){}
    UPOSTS=UPOSTS.filter(p=>!(p.user&&PROF&&PROF.user&&p.user.id===PROF.user.id));view="home";PROF=null;render();scrollTo(0,0);toast(t("delDone"))}catch(err){CMP.busy=false;drawComposer();toast(err.message)}return}
  if(d.a==="adultgo"){e.stopImmediatePropagation();if(!(document.getElementById("aOk")||{}).checked){toast(t("adultNeed"));return}
   try{await api("/api/me/adult",{method:"POST",body:{adult:true}});ME.adult=true;const next=CMP.next;CMP=next||null;drawComposer()}catch(err){toast(err.message)}return}
@@ -1314,7 +1318,7 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],
  if(d.a==="pcopy"){e.stopImmediatePropagation();const u=shareURL("u"+d.id);try{navigator.clipboard.writeText(u).then(()=>toast(t("copied")))}catch(x){toast(u)}closeMenus();return}
  if(d.a==="testsign"){const r=await api("/api/auth/test",{method:"POST",body:{name:lang==="km"?"អ្នកសាកល្បង":"Test reader"}});ME=r.user;if(CMP&&CMP.kind==="signin")CMP=null;drawComposer();if(!ME.setup)askSetup();else if(AFTER_SIGN==="mypage"){AFTER_SIGN=null;goMyPage();return}render();return}
  if(d.a==="signin"){e.stopImmediatePropagation();openComposer("signin");return}
- if(d.a==="logout"){await api("/api/logout",{method:"POST"}).catch(()=>{});SESSION=null;ME=null;try{localStorage.removeItem("kan_session")}catch(err){}view="home";render();return}
+ if(d.a==="logout"){await api("/api/logout",{method:"POST"}).catch(()=>{});SESSION=null;ME=null;try{localStorage.removeItem("kan_session");localStorage.removeItem("kan_snap")}catch(err){}view="home";render();return}
  if(d.a==="embed"){e.stopImmediatePropagation();loadEmbed(el,d.id);return}
  if(d.htag){e.stopImmediatePropagation();q="#"+d.htag;const qi=document.getElementById("q");if(qi)qi.value=q;view="home";feed="latest";thread=null;topicF=null;render();scrollTo(0,0);return}
  if(d.page){e.stopImmediatePropagation();openPage(d.page);return}
@@ -1328,16 +1332,17 @@ let delArm=null;function confirmDel(id){if(delArm===id){delArm=null;return true}
 async function refreshAll(){await Promise.all([loadFeed(),loadMod()]);if(view==="profile"&&profileId)await loadProfile(profileId);render()}
 function shareIn(){const s=new URLSearchParams(location.search);if(!s.has("share"))return;const all=[s.get("url"),s.get("text"),s.get("title")].filter(Boolean).join(" ");
  const m=all.match(/https?:\/\/\S+/);history.replaceState(null,"",location.pathname);openComposer("phos",m?m[0]:"",m?all.replace(m[0],"").trim():all)}
-async function initPosts(quiet){await loadMe();await Promise.all([loadFeed(),loadMod(),loadFlags(),loadCounts(),loadMyReposts(),loadNotes(),loadFollowing(),loadChats(),loadPageCounts()]);if(!quiet){render();shareIn()}}
+async function initPosts(quiet){await Promise.all([loadMe().then(()=>Promise.all([loadMod(),loadMyReposts(),loadNotes(),loadFollowing(),loadChats()])),loadFeed(),loadFlags(),loadCounts(),loadPageCounts()]);saveSnap();if(!quiet){render();shareIn()}}
 let BOOTING=false,BOOTED=false,NEWP=null,NEWR=null;
 function takeRadar(j){RADAR=j;const have=new Set(POSTS.map(p=>p.id));POSTS=POSTS.concat(radarPosts(j).filter(p=>!have.has(p.id)));paintBell()}
 // New stories / posts while reading: a "↑ New posts" button at the top (like Bluesky) instead of moving the page
 async function checkNew(){if(document.hidden||BOOTING||thread||!(view==="home"||view==="talk"||view==="feeds"))return;let n=0;
  try{const r=await api("/api/feed");const have=new Set(UPOSTS.map(p=>p.id));const fresh=(r.posts||[]).filter(p=>!have.has(p.id)&&!(ME&&p.user&&p.user.id===ME.id));if(fresh.length){NEWP=r.posts;n+=fresh.length}}catch(e){}
- try{const j=await (await fetch("radar.json",{cache:"no-cache"})).json();if(j&&j.updated!==(RADAR&&RADAR.updated)){const have=new Set(POSTS.map(p=>p.id));const k=radarPosts(j).filter(p=>!have.has(p.id)).length;if(k){NEWR=j;n+=k}}}catch(e){}
- if(n)newPill(n)}
+ try{const j=await (await fetch("radar.json?net=1",{cache:"no-cache"})).json();if(j&&j.updated!==(RADAR&&RADAR.updated)){const have=new Set(POSTS.map(p=>p.id));const k=radarPosts(j).filter(p=>!have.has(p.id)).length;if(k){NEWR=j;n+=k}}}catch(e){}
+ if(n){if(freshAtTop()&&performance.now()<15000){showNew();return}newPill(n)}}
 function newPill(n){let b=document.getElementById("newpill");if(!b){document.body.insertAdjacentHTML("beforeend",`<button id="newpill" class="newpill" data-a="shownew"></button>`);b=document.getElementById("newpill")}
  b.textContent="↑ "+t("newPosts");b.classList.add("on")}
+function freshAtTop(){return !BOOTING&&!thread&&!CMP&&scrollY<80&&(view==="home"||view==="talk"||view==="feeds")}
 function showNew(){if(NEWP){UPOSTS=NEWP;NEWP=null}if(NEWR){takeRadar(NEWR);NEWR=null}const b=document.getElementById("newpill");if(b)b.classList.remove("on");PAGEKEY="";render();scrollTo({top:0,behavior:"smooth"})}
 
 let RADAR=null;const EMB={};let FLAGS={},REPD={},EDITS={},EDITING=null;try{REPD=JSON.parse(localStorage.getItem("kan_srep")||"{}")}catch(e){}
@@ -1539,20 +1544,42 @@ document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim(
 {const h=decodeURIComponent(location.hash.slice(1));if(h&&POSTS.some(x=>x.id===h))thread=h}
 // Start-up (Mak, 6 Dec: "not smooth"): grey placeholder cards first, then the feed is drawn ONCE when the stories and
 // readers' posts are in (or after 4 s). Before, the page was drawn 4 times and every embed loaded again each time.
-BOOTING=!thread;render();
+// Speed (Mak, 10 Dec: "load like Facebook, Bluesky"): the last feed, account and counts are kept on the phone and
+// shown at once next time; fresh data replaces them quietly. Only the account that saved it can use it (same session).
+const PROFC={},SNAPK="kan_snap";
+function saveSnap(){if(TEST)return;try{localStorage.setItem(SNAPK,JSON.stringify({v:1,t:Date.now(),s:SESSION||"",me:ME,up:UPOSTS.slice(0,60),fp:FPOSTS.slice(0,40),
+ cn:COUNTS,fl:FLAGS._list||[],ed:EDITS,pgc:PGC,pgi:PGI,my:ME&&PROFC[ME.id]?{...PROFC[ME.id],posts:(PROFC[ME.id].posts||[]).slice(0,30)}:null}))}catch(e){try{localStorage.removeItem(SNAPK)}catch(x){}}}
+function useSnap(){if(TEST)return false;try{const d=JSON.parse(localStorage.getItem(SNAPK)||"null");if(!d||d.v!==1||d.s!==(SESSION||"")||Date.now()-d.t>7*864e5)return false;
+ ME=d.me||null;FOLLOW=new Set((ME&&ME.following)||[]);FOLLOWP=new Set((ME&&ME.following_pages)||[]);UPOSTS=d.up||[];FPOSTS=d.fp||[];if(d.cn)COUNTS=d.cn;
+ FLAGS={};for(const f of d.fl||[])if(f.state)FLAGS[f.key]=f.state;FLAGS._list=d.fl||[];EDITS=d.ed||{};PGC=d.pgc||{};PGI=d.pgi||[];mergePages(PGI);if(ME&&d.my)PROFC[ME.id]=d.my;return true}catch(e){return false}}
+// what is on screen (to redraw only when something really changed; redrawing reloads the Facebook posts)
+function screenSig(){return JSON.stringify([ME&&[ME.id,ME.name,ME.photo,ME.setup],UPOSTS.map(p=>[p.id,p.link,p.text,p.status,p.edited]),FPOSTS.map(p=>p.id),RADAR&&RADAR.updated,POSTS.length,Object.keys(EDITS).length])}
+const SNAP=useSnap();let SIG0="";
+BOOTING=!thread&&!SNAP;render();
 if(LIVE&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 const radarIn=fetch("radar.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.stories)&&j.stories.length)takeRadar(j)}).catch(()=>{});
 const sportIn=fetch("sport.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j){const have=new Set(POSTS.map(p=>p.id));POSTS=POSTS.concat(bsdPosts(j).filter(p=>!have.has(p.id)))}paintBell()}).catch(()=>{});
 const postsIn=initPosts(true);
-Promise.race([Promise.all([radarIn,postsIn,sportIn]),new Promise(r=>setTimeout(r,4000))]).then(()=>{BOOTING=false;
- {const h=decodeURIComponent(location.hash.slice(1));if(h&&POSTS.some(x=>x.id===h))thread=h}render();shareIn();
- Promise.all([radarIn,postsIn,sportIn]).then(()=>{if(!BOOTED)return;if(scrollY<80&&!CMP)render();else newPill(true)});BOOTED=true});
+// with a snapshot the feed is drawn as soon as the stories file is in (it comes from the phone's copy: instant)
+Promise.race([Promise.all(SNAP?[radarIn,sportIn]:[radarIn,postsIn,sportIn]),new Promise(r=>setTimeout(r,SNAP?1200:4000))]).then(()=>{BOOTING=false;
+ {const h=decodeURIComponent(location.hash.slice(1));if(h&&POSTS.some(x=>x.id===h))thread=h}render();shareIn();SIG0=screenSig();
+ // Facebook's player starts loading now if the feed has Facebook posts (saves 1–2 s when the first one comes into view)
+ if(UPOSTS.some(p=>/facebook\.com|fb\.watch/.test(p.link||"")))(window.requestIdleCallback||setTimeout)(()=>fbSDK().catch(()=>{}));
+ Promise.all([radarIn,postsIn,sportIn]).then(()=>{if(!BOOTED)return;if(screenSig()===SIG0){patchAllActs();POSTS.forEach(p=>{if(p.key)patchTop(p)});paintBell();return}
+  if(scrollY<80&&!CMP&&!thread)render();else newPill(true)});BOOTED=true});
 // App-like (Mak, 7 Dec: "no refresh button"): quiet sync every minute and when the reader comes back to the tab —
 // counts and story edits update in place, new posts/stories wait behind the "↑ New posts" button, and a new version
 // of the site is switched in when the reader returns to the tab (same page and scroll position).
 setInterval(()=>{if(!document.hidden&&!BOOTING&&ME){loadChats();loadNotes()}},20000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ME&&!BOOTING){loadChats();loadNotes();if(thread){CMQUIET=Date.now();liveComments()}}});
-async function syncQuiet(){if(document.hidden||BOOTING)return;await Promise.all([loadCounts(),loadFlags(true),loadNotes(),loadChats()]);patchAllActs();POSTS.forEach(p=>{if(p.key)patchTop(p)});checkNew();checkVersion()}
+async function syncQuiet(){if(document.hidden||BOOTING)return;await Promise.all([loadCounts(),loadFlags(true),loadNotes(),loadChats()]);patchAllActs();POSTS.forEach(p=>{if(p.key)patchTop(p)});checkNew();checkVersion();saveSnap()}
+// the service worker found newer stories / a newer site than the copy shown: take them in (at the top) or show "↑ New posts"
+if(LIVE&&"serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",e=>{const d=e.data||{};
+ if(d.type==="fresh"&&/radar\.json|sport\.json/.test(d.url||"")){if(BOOTED)checkNew();else setTimeout(checkNew,1500)}
+ if(d.type==="fresh"&&/index\.html|\/$/.test(d.url||"")){NEWVER=true;let last=0;try{last=+sessionStorage.getItem("kan_upd")||0}catch(x){}
+  if(Date.now()-last>60000&&(!BOOTED||performance.now()<5000&&scrollY<80&&!CMP)){try{sessionStorage.setItem("kan_upd",String(Date.now()))}catch(x){}updateNow()}}
+ if(d.type==="fresh"&&/watch\.json/.test(d.url||""))fetch("watch.json?net=1",{cache:"no-cache"}).then(r=>r.json()).then(j=>{if(j&&j.picks){W=j;if(view==="watch")render()}}).catch(()=>{})});
+if(LIVE&&"serviceWorker" in navigator)try{navigator.serviceWorker.startMessages()}catch(e){}
 let VER=null,NEWVER=false;
 async function checkVersion(){try{const r=await fetch(location.pathname.replace(/[^/]*$/,"")+"index.html",{method:"HEAD",cache:"no-cache"});
  const v=r.headers.get("etag")||r.headers.get("last-modified");if(!v)return;if(VER===null)VER=v;else if(v!==VER)NEWVER=true}catch(e){}}

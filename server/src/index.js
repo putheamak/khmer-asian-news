@@ -50,12 +50,12 @@ export default {
     ctx.waitUntil(editorAlerts(env, event.scheduledTime).catch((e) => console.log("alerts", e)));
     if (new Date(event.scheduledTime).getUTCHours() === 2) ctx.waitUntil(chatRetention(env, event.scheduledTime).catch((e) => console.log("chat retention", e)));  // share links not resolved yet: retry hourly
   },
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const origin = req.headers.get("Origin") || "";
     const cors = corsHeaders(origin, env);
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     try {
-      const res = await route(req, env);
+      const res = await route(req, env, ctx);
       for (const [k, v] of Object.entries(cors)) res.headers.set(k, v);
       return res;
     } catch (e) {
@@ -82,7 +82,7 @@ const json = (data, status = 200, headers = {}) =>
 const fail = (message, status = 400) => Object.assign(new Error(message), { status });
 const now = () => Math.floor(Date.now() / 1000);
 
-async function route(req, env) {
+async function route(req, env, ctx = { waitUntil: (p) => p }) {
   let mm0;
   const url = new URL(req.url);
   const p = url.pathname.replace(/\/+$/, "");
@@ -142,7 +142,7 @@ async function route(req, env) {
   if ((mm = p.match(/^\/api\/chats\/(\d+)\/(messages|read|block|report)$/))) return chatAction(req, env, me, +mm[1], mm[2], url);
   if (m === "POST" && p === "/api/notifications/seen") return seenNotes(env, me);
   if (m === "POST" && (mm = p.match(/^\/api\/follow\/(\d+)$/))) return follow(req, env, me, +mm[1]);
-  if (m === "POST" && p === "/api/posts") return createPost(req, env, me);
+  if (m === "POST" && p === "/api/posts") return createPost(req, env, me, ctx);
   if (m === "POST" && p === "/api/upload") return upload(req, env, me);
   if (m === "POST" && (mm = p.match(/^\/api\/posts\/(\d+)\/card$/))) return saveCard(req, env, me, +mm[1]);
   if (m === "POST" && p === "/api/comments") return createComment(req, env, me);
@@ -150,7 +150,7 @@ async function route(req, env) {
   if (m === "DELETE" && (mm = p.match(/^\/api\/comments\/(\d+)$/))) return deleteComment(env, me, +mm[1]);
   if (m === "POST" && (mm = p.match(/^\/api\/comments\/(\d+)\/report$/))) return reportComment(env, me, +mm[1]);
   if (m === "DELETE" && (mm = p.match(/^\/api\/posts\/(\d+)$/))) return deletePost(env, me, +mm[1]);
-  if (m === "PATCH" && (mm = p.match(/^\/api\/posts\/(\d+)$/))) return editPost(req, env, me, +mm[1]);
+  if (m === "PATCH" && (mm = p.match(/^\/api\/posts\/(\d+)$/))) return editPost(req, env, me, +mm[1], ctx);
   if (m === "POST" && (mm = p.match(/^\/api\/posts\/(\d+)\/report$/))) return report(env, me, +mm[1]);
   if (!isEditor(me, env)) throw fail("editors only", 403);
   if (m === "GET" && p === "/api/mod") return modQueue(env);
@@ -283,12 +283,15 @@ export function holdReason(post, trusted) {
   return null;
 }
 
-async function createPost(req, env, me) {
+async function createPost(req, env, me, ctx = { waitUntil: (p) => p }) {
   const body = await req.json().catch(() => ({}));
   const kind = body.kind === "phos" ? "phos" : "post";
   const text = String(body.text || "").trim().slice(0, MAX_TEXT);
   let link = String(body.link || "").trim() || null;
-  if (link && isFbShare(link)) link = await resolveFb(link);
+  // Speed (Mak, 10 Dec: posting took minutes): one quick try, at most 3 s; if Facebook is slow the post goes up at
+  // once and the real address is found in the background (then hourly), never keeping the reader waiting.
+  const shared = link && isFbShare(link) ? link : null;
+  if (shared) link = await Promise.race([resolveFb(link, fetch, 1), new Promise((r) => setTimeout(() => r(shared), 3000))]);
   const topic = TOPICS.includes(body.topic) ? body.topic : null;
   const platform = link ? platformOf(link) : null;
   if (link && !platform) throw fail("the link is not valid");
@@ -308,8 +311,11 @@ async function createPost(req, env, me) {
   const r = await db.prepare(`INSERT INTO posts (user_id, kind, text, link, platform, topic, status, held_why, created)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(me.id, kind, text, link, platform, topic, why ? "pending" : "public", why, now()).run();
   if (media) await db.prepare("UPDATE uploads SET post_id = ? WHERE key = ?").bind(r.meta.last_row_id, media.key).run();
-  const post = await getPost(env, r.meta.last_row_id);
-  if (post && post.status === "public") await cardsSoon(env);
+  const id = r.meta.last_row_id;
+  if (shared && isFbShare(link)) ctx.waitUntil(resolveFb(shared, fetch, 3).then((real) => real !== shared &&
+    env.DB.prepare("UPDATE posts SET link = ? WHERE id = ? AND link = ?").bind(real, id, shared).run()).catch(() => {}));
+  const post = await getPost(env, id);
+  if (post && post.status === "public") ctx.waitUntil(cardsSoon(env));     // share card made in the background
   return json({ post }, 201);
 }
 
@@ -366,14 +372,14 @@ async function profile(req, env, id) {
 
 // The writer (or an editor) can change the text, link or topic. The same review rules apply again:
 // a changed post with a link, phone number or political words waits for review.
-async function editPost(req, env, me, id) {
+async function editPost(req, env, me, id, ctx = { waitUntil: (p) => p }) {
   const old = await env.DB.prepare("SELECT user_id, kind, status FROM posts WHERE id = ?").bind(id).first();
   if (!old || old.status === "removed") throw fail("not found", 404);
   if (old.user_id !== me.id && !isEditor(me, env)) throw fail("not your post", 403);
   const body = await req.json().catch(() => ({}));
   const text = String(body.text || "").trim().slice(0, MAX_TEXT);
   let link = String(body.link || "").trim() || null;
-  if (link && isFbShare(link)) link = await resolveFb(link);
+  if (link && isFbShare(link)) { const sh = link; link = await Promise.race([resolveFb(link, fetch, 1), new Promise((r) => setTimeout(() => r(sh), 3000))]); }
   const topic = TOPICS.includes(body.topic) ? body.topic : null;
   const platform = link ? platformOf(link) : null;
   if (link && !platform) throw fail("the link is not valid");
@@ -386,7 +392,7 @@ async function editPost(req, env, me, id) {
   await env.DB.prepare("INSERT INTO post_edits (post_id, edited) VALUES (?, ?) ON CONFLICT(post_id) DO UPDATE SET edited = excluded.edited").bind(id, now()).run();
   await env.DB.prepare("DELETE FROM post_cards WHERE post_id = ?").bind(id).run();      // text changed: the card is made again
   const edited = await getPost(env, id);
-  if (edited && edited.status === "public") await cardsSoon(env);
+  if (edited && edited.status === "public") ctx.waitUntil(cardsSoon(env));
   return json({ post: edited });
 }
 

@@ -4,6 +4,11 @@ name = "khmerasian-api"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
 
+# Speed (Mak, 10 Dec): run the server next to its database, so the several database steps of one request
+# do not each travel across the world. Readers still reach Cloudflare's nearest point.
+[placement]
+mode = "smart"
+
 [vars]
 ALLOWED_ORIGINS = "https://putheamak.github.io,http://localhost:8000"
 EDITOR_TG_IDS = ""          # filled by the deploy workflow from the EDITOR_TG_IDS secret
