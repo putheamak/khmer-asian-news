@@ -4,6 +4,8 @@ name: Site speed (read only)
 # freezes, and which parts jump. Changes nothing.
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "13 2 * * 1"   # every Monday 09:13 Cambodia: speed budget check (fails = e-mail to the owner)
 
 jobs:
   speed:

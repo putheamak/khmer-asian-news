@@ -50,3 +50,15 @@ with sync_playwright() as p:
     b.close()
 print(json.dumps(res, indent=1))
 Path("shots").mkdir(exist_ok=True); Path("shots/speed.json").write_text(json.dumps(res, indent=1))
+
+# Speed budget (Mak, 10 Dec: "faster, consistently, for the future"). Over budget = the check fails, GitHub e-mails
+# the owner, and the next session must fix it before new features. Change the numbers only with Mak's OK.
+BUDGET = {"first": {"first_post_s": 2.0, "layout_jumps_cls": 0.1}, "return": {"first_post_s": 1.0, "layout_jumps_cls": 0.1}}
+over = []
+for r in res:
+    for k, lim in BUDGET.get(r["visit"], {}).items():
+        v = r.get(k)
+        if v is None or v > lim:
+            over.append(f'{r["visit"]} visit: {k} = {v} (budget {lim})')
+print("SPEED BUDGET:", "OK" if not over else "OVER — " + "; ".join(over))
+sys.exit(1 if over else 0)

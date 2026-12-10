@@ -3,6 +3,8 @@ name: Server speed (read only)
 # Times the post server's reader requests and shows where the database lives. Changes nothing.
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 2 * * 1"   # every Monday 09:17 Cambodia
 
 jobs:
   speed:

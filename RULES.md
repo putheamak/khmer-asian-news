@@ -384,3 +384,23 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
 - Facebook's player starts loading as soon as the feed has a Facebook post.
 - Measured (local, every server request slowed 0.7 s): open again 2.3 s → 0.08 s; first open 2.4 → 1.6 s;
   new post shown 1.5 → 0.8 s; My account 1.5 → 0.04 s. Checks: "Server speed (read only)" and "Site speed (read only)".
+
+## Speed rule — always faster, never slower (Mak, 10 Dec 12:17, for launch in January and after)
+Mak: "better but not what I expected — make a rule to enhance the site speed more, consistently, for the future".
+1. Speed is a feature. Every change must keep the site as fast or make it faster. A new feature that makes it
+   slower is not finished. Measure before and after with "Site speed (read only)" and "Server speed (read only)".
+2. Budget (phone on 4G, checked every Monday 09:13 by the scheduled speed check; over budget = it fails and GitHub
+   e-mails Mak): first visit, first post on screen ≤ 2.0 s; return visit ≤ 1.0 s; layout jumps (CLS) ≤ 0.1.
+   Targets inside the site: My account ≤ 0.5 s, own new post on screen ≤ 1 s, no empty boxes (loading shine).
+   If over budget: fix speed FIRST, before new features. Change the numbers only with Mak's OK.
+3. Never wait on someone else's server before showing our own content (Facebook, Telegram, GitHub, AI): show ours
+   first, finish theirs in the background. Facebook/Telegram/YouTube embeds load ~2 screens before they are seen
+   and show a shine, never an empty box.
+4. Draw once: redraw the feed only when something changed (redraws reload embeds). Keep the phone's copy
+   (snapshot + service worker) and update quietly. All start-up requests in parallel.
+5. Before the January launch (to do, in this order, with Mak's OK where it costs money):
+   a. a copy of the database in Asia (D1 read replication) or move it to Asia — the database is in the US today;
+   b. the site on its own domain through Cloudflare (Asian servers), when the brand name is chosen;
+   c. smaller first download (index.html 260 kB, radar.json 480 kB): send only the first stories at start, the rest
+      when the reader scrolls;
+   d. test on Mak's phone (vivo, 4G) with a screen video like the one of 10 Dec, before and after.
