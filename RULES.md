@@ -384,6 +384,14 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
   The "what this means for Cambodia/SEA" last sentence: Mak said follow what was agreed on 10 Dec around 23:00 —
   that talk is not in the repo or the handovers; Claude asked Mak to restate it (11 Dec). Do not change the
   sentence rule until it is written here.
+- The 10 Dec evening chat is lost (gone from Mak's chat list too) and no code from it reached the repo (no commits
+  between 10 Dec 15:26 and 11 Dec 11:42 except the bots). Mak recalls (11 Dec 12:35): Create a Page Part 1 + Part 2
+  (admin management, on request); editor's corrections must update shared cards (built 7/9 Dec); weekly speed check
+  (built: Monday 09:13). Part 2 is NOT built yet. Lesson: write every agreed rule into RULES.md during the chat,
+  not only at the end, so a lost chat loses nothing.
+- 11 Dec 06:47 run: 12 summaries tried, 2 published, 10 failed after the rewrite; 3 of the 10 began with code-check
+  false alarms (IMF, World Bank, MME), fixed 11 Dec 12:02. Gemini bills every call, failed ones too (no refund for
+  failing our check): ≈ $0.28 of the morning's $0.34 went on summaries that were not published.
 
 ## Speed — like Facebook / Bluesky (Mak, 10 Dec 11:08)
 - Opening the site: the phone keeps the last feed, account, counts (localStorage `kan_snap`, only for the same
