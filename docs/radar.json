@@ -1,51 +1,91 @@
 {
-  "updated": "2026-12-11T11:48:44+00:00",
+  "updated": "2026-12-11T23:48:55+00:00",
   "stories": [
     {
-      "key": "d875f9e800",
+      "key": "eb68d8f5db",
       "lang": "en",
-      "title": "2026 ASEAN-China GBA Economic Cooperation (Qianhai) Forum Held in Shenzhen, China",
-      "outlets": 2,
+      "title": "Dems slam Anutin for 'evasive' answers over floods, pollution",
+      "outlets": 1,
+      "topics": [
+        "people"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-11T23:20:00+00:00",
+      "first": "2026-12-11T23:20:00+00:00",
+      "refs": [
+        {
+          "source": "Bangkok Post – Thailand",
+          "title": "Dems slam Anutin for 'evasive' answers over floods, pollution",
+          "link": "https://www.bangkokpost.com/thailand/politics/3370910/dems-slam-anutin-for-evasive-answers-over-floods-pollution",
+          "snip": "The Democrat Party has criticised Prime Minister Anutin Charnvirakul and Deputy Prime Minister Songsak Thongsri for failing to answer questions about the government's handling of major floods and toxic pollution during…"
+        }
+      ],
+      "media": [],
+      "region": "western",
+      "single": true,
+      "critical": true,
+      "global": true,
+      "title_km": "គណបក្សប្រជាធិបតេយ្យរិះគន់នាយករដ្ឋមន្ត្រីថៃ Anutin ជុំវិញចម្លើយលើបញ្ហាទឹកជំនន់ និងការបំពុលបរិស្ថាន",
+      "title_en": "Democrat Party Criticises Thai PM Anutin over Answers on Floods and Pollution",
+      "brief_km": "គណបក្សប្រជាធិបតេយ្យនៅប្រទេសថៃ បានធ្វើការរិះគន់នាយករដ្ឋមន្ត្រី Anutin Charnvirakul និងឧបនាយករដ្ឋមន្ត្រី Songsak Thongsri ក្នុងអំឡុងពេលដេញដោលញត្តិមិនទំនុកចិត្ត។ គណបក្សនេះបានរិះគន់ថា ថ្នាក់ដឹកនាំទាំងពីរមិនបានឆ្លើយតបនឹងសំណួរជុំវិញការដោះស្រាយរបស់រដ្ឋាភិបាលលើបញ្ហាទឹកជំនន់ធំៗ និងការបំពុលបរិស្ថានពុលនោះទេ។ ក្រុមអ្នករិះគន់បានចោទប្រកាន់ថ្នាក់ដឹកនាំទាំងនោះថា បានផ្តល់ចម្លើយក្នុងលក្ខណៈគេចវេះពីសំណួរនៅក្នុងសភា។",
+      "brief_en": "Thailand's Democrat Party has criticised Prime Minister Anutin Charnvirakul and Deputy Prime Minister Songsak Thongsri during a no-confidence debate. The party stated that the two leaders failed to answer questions regarding the government's handling of major floods and toxic pollution. Opponents accused the ministers of giving evasive answers during the parliamentary debate.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_tried": 5,
+      "published": "2026-12-11T23:48:55+00:00"
+    },
+    {
+      "key": "08c26e5308",
+      "lang": "en",
+      "title": "Shehbaz Sharif Promotes Pakistan-Singapore Trade",
+      "outlets": 3,
       "topics": [
         "economy"
       ],
       "countries": [
-        "asean"
+        "singapore"
       ],
       "official": false,
-      "latest": "2026-12-11T11:42:39+00:00",
-      "first": "2026-12-11T11:42:39+00:00",
+      "latest": "2026-12-11T21:28:03+00:00",
+      "first": "2026-12-11T21:28:03+00:00",
       "refs": [
         {
-          "source": "StreetInsider",
-          "title": "2026 ASEAN-China GBA Economic Cooperation (Qianhai) Forum Held in Shenzhen, China",
-          "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOTWsyclJkNlAtb21rVG9KRFEtZ2NBajMzS05JYzd2QWs3bnlBNGthd2MzdllxX1ZzdGR6UVRZRlV1bHVseGdDdnBRMkhEUFJJeHBjYmIyZGlQSTljUWpWYkRmVGlULTZlbWlCYUo2Ml9ZQ0RReEFzeGFoUkhIN2YtSjBhcGFyc0M1TXpWdlZPOVdlVldhanVEV1lxVTdPT3NKVml2SkJvNHNfb0RSbEtCOTVYTkQ2Z1lsVUJVNjRielZZbnRkQzBrY2V1RmZoSjRaXzVNVmRFaTZHNEVaLU5j?oc=5"
+          "source": "The Daily CPEC",
+          "title": "Shehbaz Sharif Promotes Pakistan-Singapore Trade",
+          "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9kd0ZpdkJlRG1LOGdWd0tGX3pVS1BwMzBxcmpJNmRQYjhGT1NlRmhCUWo3Rm5WT19qcFNaeVBFc3pGVEVyUG43c0VMRm5WRTJtM1BkWVhYb205WDdXSWxFTTAyNmpodDlCSTZzd09vdzNHS09URUxoWm1LS1NXNGc?oc=5"
         },
         {
-          "source": "巴士的報",
-          "title": "Financial Secretary Highlights Stronger Hong Kong‑ASEAN Ties for Economic Growth at ASEAN‑China GBA Economic Cooperation (Qianhai) Forum",
-          "link": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxOWEg4UVpxV2tYRGVlUWVETHc5NHhCVURIc1VCYzBIbURuMjEwbzBvbnBiUGJ4UW13bDNlMU9qYTJpWW94MEx5QWxvejNSSzZpLWRSbG4yM0N2Z2VFQ3ZkenZnaUgtVkdSd2F3SnJBdHJKRnFaWTAxS05VcXhONDNTVTJlNnNseERlTzdDVEtRaTAxMms4WWl0MU1PVnRiMTdYUV8yRUdOdUVaQ0RWRzE0aHFJS21MbTJ6bHZiLW9TY0lqTU5BYU9DYU5VRkdrQmNtZnVBQkxlVWc1MVQ3V0RfTjJGODB6bURXdUxnbUtvUTRRZVFpZjB1cTJ3U3JMYmRISWRNWXNYSmc5X2pTTWpYUjZOOG1adkcyMWU0XzYwQnAwT2VDeUtQT3dn?oc=5"
+          "source": "Minute Mirror",
+          "title": "PM Shehbaz seeks stronger Pakistan-Singapore trade ties",
+          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNeTlsUUFXU3BmQWF0THF3VkJRWUpvTk51UXd5bWRNVE9ZektRYlFVWFJSNHZXTFh0RXBVTHl6aldlQzJmR0gzc25VNE12X3FwaURZQVg4dW9SOExmd21ub0tDZVcxRmY4VEhCcnhOQXc1WXpkdUVUWVU3UDhJbExBY0lTQ3R6aU5rdWNJZENEd3JNamNHZGc?oc=5"
+        },
+        {
+          "source": "Pkrevenue.com",
+          "title": "PM Shehbaz orders resolution of trade issues ahead of Pakistan-Singapore Business Forum",
+          "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE02eHpaTWxIM1ltYzdBYnhqa0lhQmxab3FITHhxcHZEam1wRlJiWU9YM0F6Tk5CajlNa2M4QnNnR0xvMjg3WjdRTnNwbDdoVW9WWmwyWDlrcldqUlBsTTRtVnR0VFRxRjZ5OEVsX05GM19mNEVoTHVCZA?oc=5"
         }
       ],
       "media": [],
       "region": "asia",
       "global": false,
-      "title_km": "វេទិកាសហប្រតិបត្តិការសេដ្ឋកិច្ច អាស៊ាន-ចិន GBA (តំបន់ឆ្នេរសមុទ្រធំ) ឆ្នាំ២០២៦ ប្រព្រឹត្តទៅនៅទីក្រុង Shenzhen",
-      "title_en": "2026 ASEAN-China GBA (Greater Bay Area) Economic Cooperation Forum Held in Shenzhen as Hong Kong Emphasizes Regional Ties",
-      "brief_km": "វេទិកាសហប្រតិបត្តិការសេដ្ឋកិច្ច អាស៊ាន-ចិន GBA (Greater Bay Area ឬតំបន់ឆ្នេរសមុទ្រធំ) (Qianhai) ឆ្នាំ២០២៦ ត្រូវបានរៀបចំឡើងនៅទីក្រុង Shenzhen ប្រទេសចិន។ នៅក្នុងព្រឹត្តិការណ៍នេះ រដ្ឋមន្ត្រីហិរញ្ញវត្ថុហុងកុង បានលើកឡើងពីការពង្រឹងទំនាក់ទំនងរវាងហុងកុង និងអាស៊ាន ដើម្បីជំរុញកំណើនសេដ្ឋកិច្ច។ ដោយសារកម្ពុជាជាសមាជិកអាស៊ាន ការពង្រឹងកិច្ចសហប្រតិបត្តិការសេដ្ឋកិច្ចរវាងអាស៊ាន និងតំបន់ឆ្នេរសមុទ្រធំចិន អាចបង្កើតឱកាសពាណិជ្ជកម្ម និងការវិនិយោគបន្ថែមទៀតដល់តំបន់។",
-      "brief_en": "The 2026 ASEAN-China GBA (Greater Bay Area) Economic Cooperation (Qianhai) Forum was held in Shenzhen, China. During the event, Hong Kong's Financial Secretary emphasized strengthening ties between Hong Kong and ASEAN to support economic growth. As Cambodia is an ASEAN member, deeper economic cooperation between the regional bloc and China's Greater Bay Area may expand trade and investment opportunities in the region.",
+      "title_km": "នាយករដ្ឋមន្ត្រីប៉ាគីស្ថាន បញ្ជាឱ្យដោះស្រាយបញ្ហាពាណិជ្ជកម្ម ដើម្បីពង្រឹងទំនាក់ទំនងជាមួយសិង្ហបុរី",
+      "title_en": "Pakistani PM Orders Resolution of Trade Issues to Strengthen Ties with Singapore",
+      "brief_km": "នាយករដ្ឋមន្ត្រីប៉ាគីស្ថាន Shehbaz Sharif បានបញ្ជាឱ្យដោះស្រាយបញ្ហាប្រឈមផ្នែកពាណិជ្ជកម្ម មុនពេលវេទិការធុរកិច្ចប៉ាគីស្ថាន-សិង្ហបុរី ចាប់ផ្តើម។ លោកបានស្វែងរក និងជំរុញឱ្យមានទំនាក់ទំនងពាណិជ្ជកម្មកាន់តែរឹងមាំរវាងប៉ាគីស្ថាន និងសិង្ហបុរី។ ដោយសារសិង្ហបុរីជាសមាជិកអាស៊ាន ការពង្រឹងពាណិជ្ជកម្មរវាងប៉ាគីស្ថាន និងសិង្ហបុរី អាចជួយភ្ជាប់ទំនាក់ទំនងសេដ្ឋកិច្ចរវាងតំបន់អាស៊ីខាងត្បូង និងអាស៊ីអាគ្នេយ៍។",
+      "brief_en": "Pakistani Prime Minister Shehbaz Sharif has ordered the resolution of trade issues ahead of the Pakistan-Singapore Business Forum. He seeks and promotes stronger trade ties between Pakistan and Singapore. As Singapore is an ASEAN member state, stronger trade ties between Pakistan and Singapore can help connect economic links between South Asia and Southeast Asia.",
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
       "photo_tried": 5,
       "photo_words": "none",
-      "published": "2026-12-11T11:48:44+00:00"
+      "published": "2026-12-11T23:48:55+00:00"
     },
     {
       "key": "316c86ce44",
       "lang": "km",
-      "title": "កម្ពុជា-ឡាវ ប្ដេជ្ញាបន្តពង្រឹង និងពង្រីកកិច្ចសហប្រតិបត្តិការលើវិស័យពាណិជ្ជកម្ម និងថាមពលឱ្យកាន់តែស៊ីជម្រៅថែមទៀត",
-      "outlets": 4,
+      "title": "រដ្ឋមន្ត្រីក្រសួងឧស្សាហកម្ម និងពាណិជ្ជកម្មឡាវ ប្ដេជ្ញាបន្តពង្រឹង និងពង្រីកទំនាក់ទំនង និងកិច្ចសហប្រតិបត្តិការលើវិស័យពាណិជ្ជកម្ម និងថាមពលឱ្យកាន់តែស៊ីជម្រៅថែមទៀត",
+      "outlets": 5,
       "topics": [
         "economy"
       ],
@@ -54,14 +94,14 @@
         "laos"
       ],
       "official": false,
-      "latest": "2026-12-11T10:23:00+00:00",
+      "latest": "2026-12-11T15:32:55+00:00",
       "first": "2026-12-11T10:23:00+00:00",
       "refs": [
         {
-          "source": "Fresh News",
-          "title": "កម្ពុជា-ឡាវ ប្ដេជ្ញាបន្តពង្រឹង និងពង្រីកកិច្ចសហប្រតិបត្តិការលើវិស័យពាណិជ្ជកម្ម និងថាមពលឱ្យកាន់តែស៊ីជម្រៅថែមទៀត",
-          "link": "https://t.me/freshnewsasia/312453",
-          "snip": "Join Channel & Reel CoolApp"
+          "source": "Post Khmer",
+          "title": "រដ្ឋមន្ត្រីក្រសួងឧស្សាហកម្ម និងពាណិជ្ជកម្មឡាវ ប្ដេជ្ញាបន្តពង្រឹង និងពង្រីកទំនាក់ទំនង និងកិច្ចសហប្រតិបត្តិការលើវិស័យពាណិជ្ជកម្ម និងថាមពលឱ្យកាន់តែស៊ីជម្រៅថែមទៀត",
+          "link": "https://t.me/khmerpost/55445",
+          "snip": "នាព្រឹកថ្ងៃទី១១ ខែធ្នូ ឆ្នាំ២០២៦, សម្ដេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត នាយករដ្ឋមន្ត្រីនៃព្រះរាជាណាចក្រកម្ពុជា បានអនុញ្ញាតឱ្យ ឯកឧត្តម Malaithong Kommasith រដ្ឋមន្ត្រីក្រសួងឧស្សាហកម្ម និងពាណិជ្ជកម្ម…"
         },
         {
           "source": "CNC",
@@ -69,28 +109,37 @@
           "link": "https://t.me/cnc_hotnews/130810"
         },
         {
-          "source": "Kampuchea Thmey",
-          "title": "ឡាវប្តេជ្ញាពង្រឹងកិច្ចសហប្រតិបត្តិការពាណិជ្ជកម្ម និងថាមពលជាមួយកម្ពុជាឱ្យកាន់តែស៊ីជម្រៅ",
-          "link": "https://www.kampucheathmey.com/local-news/1227821",
-          "snip": "ការប្តេជ្ញាចិត្តនេះត្រូវបានបង្ហាញក្នុងជំនួបរវាងសម្តេចធិបតី ហ៊ុន ម៉ាណែត និងរដ្ឋមន្ត្រីក្រសួងឧស្សាហកម្ម និងពាណិជ្ជកម្មឡាវ The post ឡាវប្តេជ្ញាពង្រឹងកិច្ចសហប្រតិបត្តិការពាណិជ្ជកម្ម និងថាមពលជាមួយកម្ពុជាឱ្យកាន់តែស៊ីជម្រៅ…"
-        },
-        {
           "source": "DAP News",
           "title": "ឡាវ ប្ដេជ្ញាបន្តពង្រីកទំនាក់ទំនង និងកិច្ចប្រតិបត្តិការ លើវិស័យពាណិជ្ជកម្ម និងថាមពល ឱ្យកាន់តែស៊ីជម្រៅ",
           "link": "https://dap-news.com/national/2026/12/11/653848/",
           "snip": "ភ្នំពេញ ៖ នៅថ្ងៃទី១១ ខែធ្នូ ឆ្នាំ២០២៦ ក្នុងជំនួបពិភាក្សាការងារជាមួយ សម្ដេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត នាយករដ្ឋមន្ត្រីនៃកម្ពុជា លោក Malaithong Kommasith រដ្ឋមន្ត្រីក្រសួងឧស្សាហកម្ម និងពាណិជ្ជកម្មឡាវ banប្ដេជ្ញាបន្តពង្រឹង…"
+        },
+        {
+          "source": "Fresh News",
+          "title": "កម្ពុជា-ឡាវ ប្ដេជ្ញាបន្តពង្រឹង និងពង្រីកកិច្ចសហប្រតិបត្តិការលើវិស័យពាណិជ្ជកម្ម និងថាមពលឱ្យកាន់តែស៊ីជម្រៅថែមទៀត",
+          "link": "https://t.me/freshnewsasia/312453",
+          "snip": "Join Channel & Reel CoolApp"
+        },
+        {
+          "source": "Kampuchea Thmey",
+          "title": "ឡាវប្តេជ្ញាពង្រឹងកិច្ចសហប្រតិបត្តិការពាណិជ្ជកម្ម និងថាមពលជាមួយកម្ពុជាឱ្យកាន់តែស៊ីជម្រៅ",
+          "link": "https://www.kampucheathmey.com/local-news/1227821",
+          "snip": "ការប្តេជ្ញាចិត្តនេះត្រូវបានបង្ហាញក្នុងជំនួបរវាងសម្តេចធិបតី ហ៊ុន ម៉ាណែត និងរដ្ឋមន្ត្រីក្រសួងឧស្សាហកម្ម និងពាណិជ្ជកម្មឡាវ The post ឡាវប្តេជ្ញាពង្រឹងកិច្ចសហប្រតិបត្តិការពាណិជ្ជកម្ម និងថាមពលជាមួយកម្ពុជាឱ្យកាន់តែស៊ីជម្រៅ…"
         }
       ],
       "media": [
         {
           "type": "photo",
-          "link": "https://t.me/freshnewsasia/312453",
-          "source": "Fresh News",
-          "published": "2026-12-11T10:23:00+00:00"
+          "link": "https://t.me/khmerpost/55445",
+          "source": "Post Khmer",
+          "published": "2026-12-11T15:32:55+00:00"
         }
       ],
       "region": "cambodia",
       "global": false,
+      "merged": [
+        "dc46cc7375"
+      ],
       "title_km": "កម្ពុជា និងឡាវ ប្ដេជ្ញាពង្រឹងកិច្ចសហប្រតិបត្តិការពាណិជ្ជកម្ម និងថាមពលឱ្យកាន់តែស៊ីជម្រៅ",
       "title_en": "Cambodia and Laos Pledge to Further Deepen Trade and Energy Cooperation",
       "brief_km": "នៅថ្ងៃទី១១ ខែធ្នូ ឆ្នាំ២០២៦ សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត នាយករដ្ឋមន្ត្រីនៃកម្ពុជា បានជួបពិភាក្សាការងារជាមួយលោក Malaithong Kommasith រដ្ឋមន្ត្រីក្រសួងឧស្សាហកម្ម និងពាណិជ្ជកម្មឡាវ នៅរាជធានីភ្នំពេញ។ ក្នុងជំនួបនោះ លោករដ្ឋមន្ត្រីឡាវ បានជម្រាបជូនអំពីការប្ដេជ្ញាចិត្តក្នុងការបន្តពង្រឹង និងពង្រីកទំនាក់ទំនង ព្រមទាំងកិច្ចសហប្រតិបត្តិការជាមួយកម្ពុជា។ ភាគីទាំងពីរបានផ្ដោតលើការធ្វើឱ្យកិច្ចសហប្រតិបត្តិការលើវិស័យពាណិជ្ជកម្ម និងថាមពលកាន់តែស៊ីជម្រៅបន្ថែមទៀត។ ដោយសារកម្ពុជា និងឡាវ គឺជាសមាជិកអាស៊ាន ការពង្រីកកិច្ចសហប្រតិបត្តិការទ្វេភាគីនេះ អាចជួយសម្រួលដល់ការភ្ជាប់ទំនាក់ទំនងពាណិជ្ជកម្ម និងថាមពលនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
@@ -99,6 +148,285 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-11T11:48:44+00:00"
+    },
+    {
+      "key": "d8e8f6f47d",
+      "lang": "km",
+      "title": "ក្រុមហ៊ុនអូស្ត្រាលីមានចំណាប់អារម្មណ៍ក្នុងការស្វែងរកឱកាសវិនិយោគនៅកម្ពុជា",
+      "outlets": 3,
+      "topics": [
+        "invest"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "official": false,
+      "latest": "2026-12-11T15:32:55+00:00",
+      "first": "2026-12-11T15:32:55+00:00",
+      "refs": [
+        {
+          "source": "Post Khmer",
+          "title": "ក្រុមហ៊ុនអូស្ត្រាលីមានចំណាប់អារម្មណ៍ក្នុងការស្វែងរកឱកាសវិនិយោគនៅកម្ពុជា",
+          "link": "https://t.me/khmerpost/55446",
+          "snip": "នាព្រឹកថ្ងៃទី១១ ខែធ្នូ ឆ្នាំ២០២៦, សម្ដេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត នាយករដ្ឋមន្ត្រីនៃព្រះរាជាណាចក្រកម្ពុជា បានអនុញ្ញាតឱ្យ ឯកឧត្តម Derek Yip ឯកអគ្គរដ្ឋទូតអូស្ត្រាលីប្រចាំកម្ពុជា និងលោកស្រី Alison Morley…"
+        },
+        {
+          "source": "Kampuchea Thmey",
+          "title": "ក្រុមហ៊ុន Rio Tinto របស់អូស្ត្រាលី សម្លឹងរកឱកាសវិនិយោគលើវិស័យរ៉ែនៅកម្ពុជា",
+          "link": "https://www.kampucheathmey.com/local-news/1227930",
+          "snip": "ក្រុមហ៊ុន Rio Tinto ដែលជាក្រុមហ៊ុនធនធានរ៉ែដ៏ធំមួយរបស់អូស្ត្រាលី បង្ហាញចំណាប់អារម្មណ៍ក្នុងការស្វែងរកឱកាសវិនិយោគលើវិស័យរ៉ែនៅកម្ពុជា The post ក្រុមហ៊ុន Rio Tinto របស់អូស្ត្រាលី សម្លឹងរកឱកាសវិនិយោគលើវិស័យរ៉ែនៅកម្ពុជា…"
+        },
+        {
+          "source": "CNC",
+          "title": "ក្រុមហ៊ុនអូស្ត្រាលីជម្រាបសម្តេចធិបតី ថា “មានចំណាប់អារម្មណ៍ក្នុងការស្វែងរកឱកាសវិនិយោគនៅកម្ពុជា”",
+          "link": "https://t.me/cnc_hotnews/130812"
+        }
+      ],
+      "media": [
+        {
+          "type": "photo",
+          "link": "https://t.me/khmerpost/55446",
+          "source": "Post Khmer",
+          "published": "2026-12-11T15:32:55+00:00"
+        }
+      ],
+      "region": "cambodia",
+      "global": false,
+      "title_km": "ក្រុមហ៊ុន Rio Tinto របស់អូស្ត្រាលី ចាប់អារម្មណ៍ស្វែងរកឱកាសវិនិយោគលើវិស័យរ៉ែនៅកម្ពុជា",
+      "title_en": "Australian Firm Rio Tinto Expresses Interest in Mining Investment Opportunities in Cambodia",
+      "brief_km": "នាព្រឹកថ្ងៃទី១១ ខែធ្នូ ឆ្នាំ២០២៦ សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត បានអនុញ្ញាតឱ្យលោក Derek Yip ឯកអគ្គរដ្ឋទូតអូស្ត្រាលីប្រចាំកម្ពុជា ចូលជួបសម្តែងការគួរសម និងពិភាក្សាការងារ។ ជំនួបនេះក៏មានការចូលរួមពីលោកស្រី Alison Morley នាយិកាផ្នែករុករកប្រចាំតំបន់អូស្ត្រាឡាស៊ី-ប៉ាស៊ីហ្វិក នៃក្រុមហ៊ុន Rio Tinto (ក្រុមហ៊ុនធនធានរ៉ែដ៏ធំរបស់អូស្ត្រាលី) ផងដែរ។ នៅក្នុងឱកាសនោះ ក្រុមហ៊ុនបានបង្ហាញចំណាប់អារម្មណ៍ក្នុងការស្វែងរកឱកាសវិនិយោគលើវិស័យរ៉ែនៅកម្ពុជា។",
+      "brief_en": "On the morning of December 11, 2026, Samdech Moha Borvor Thipadei Hun Manet received Derek Yip, the Australian Ambassador to Cambodia, for a courtesy call. The meeting was also attended by Alison Morley, Regional Exploration Director for Australasia-Pacific at Rio Tinto (a major Australian mineral resources company). During the call, the company expressed interest in seeking investment opportunities in Cambodia's mining sector.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-11T23:48:55+00:00"
+    },
+    {
+      "key": "814171b3ca",
+      "lang": "km",
+      "title": "លោកទេសរដ្ឋមន្ត្រី គន់ គីម អញ្ជើញដឹកនាំកិច្ចប្រជុំវាយតម្លៃផលប៉ះពាល់ និងចុះពិនិត្យស្ថានភាពខ្វះខាតទឹកលើផលិតកម្មដំណាំស្រូវ នៅខេត្តបាត់ដំបង និងខេត្តបន្ទាយមានជ័យ",
+      "outlets": 2,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "official": true,
+      "latest": "2026-12-11T14:31:09+00:00",
+      "first": "2026-12-11T14:31:09+00:00",
+      "refs": [
+        {
+          "source": "Fresh News",
+          "title": "លោកទេសរដ្ឋមន្ត្រី គន់ គីម អញ្ជើញដឹកនាំកិច្ចប្រជុំវាយតម្លៃផលប៉ះពាល់ និងចុះពិនិត្យស្ថានភាពខ្វះខាតទឹកលើផលិតកម្មដំណាំស្រូវ នៅខេត្តបាត់ដំបង និងខេត្តបន្ទាយមានជ័យ",
+          "link": "https://t.me/freshnewsasia/312468",
+          "snip": "Join Channel & Reel CoolApp"
+        },
+        {
+          "source": "TVK",
+          "title": "ឯកឧត្តមកិត្តិសង្គហបណ្ឌិត គន់ គីម ដឹកនាំកិច្ចប្រជុំបន្ទាន់ និងចុះពិនិត្យស្ថានភាពខ្វះខាតទឹកស្រោចស្រពដំណាំស្រូវ នៅខេត្តបាត់ដំបង និងបន្ទាយមានជ័យ",
+          "link": "https://t.me/TVKCambodia/143531",
+          "snip": "អានអត្ថបទពេញ 🔗 JOIN TVK﻿"
+        }
+      ],
+      "media": [
+        {
+          "type": "photo",
+          "link": "https://t.me/freshnewsasia/312468",
+          "source": "Fresh News",
+          "published": "2026-12-11T14:31:09+00:00"
+        }
+      ],
+      "region": "cambodia",
+      "global": false,
+      "title_km": "លោកទេសរដ្ឋមន្ត្រី គន់ គីម ចុះពិនិត្យស្ថានភាពខ្វះខាតទឹកស្រោចស្រពដំណាំស្រូវ នៅខេត្តបាត់ដំបង និងបន្ទាយមានជ័យ",
+      "title_en": "Senior Minister Kun Kim Inspects Water Shortages for Rice Crops in Battambang and Banteay Meanchey",
+      "brief_km": "លោកទេសរដ្ឋមន្ត្រី គន់ គីម បានដឹកនាំកិច្ចប្រជុំបន្ទាន់មួយ ដើម្បីវាយតម្លៃផលប៉ះពាល់នៃការខ្វះខាតទឹកលើផលិតកម្មដំណាំស្រូវ។ លោកបានចុះពិនិត្យស្ថានភាពខ្វះខាតទឹកស្រោចស្រពដំណាំស្រូវ នៅក្នុងខេត្តបាត់ដំបង។ លោកក៏បានចុះពិនិត្យស្ថានភាពខ្វះខាតទឹកនេះ នៅក្នុងខេត្តបន្ទាយមានជ័យផងដែរ។",
+      "brief_en": "Senior Minister Kun Kim led an urgent meeting to assess the impact of water shortages on rice crop production. He inspected the shortage of irrigation water for rice fields in Battambang province. He also inspected the water shortage situation in Banteay Meanchey province.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-11T23:48:55+00:00"
+    },
+    {
+      "key": "bd0f2be5eb",
+      "lang": "en",
+      "title": "Angkor Resources Corp. (TSXV:ANK) advances Block VIII drilling tender after Cambodian ministry approval",
+      "outlets": 3,
+      "topics": [
+        "travel"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "official": false,
+      "latest": "2026-12-11T12:33:00+00:00",
+      "first": "2026-12-11T12:33:00+00:00",
+      "refs": [
+        {
+          "source": "kalkine.ca",
+          "title": "Angkor Resources Corp. (TSXV:ANK) advances Block VIII drilling tender after Cambodian ministry approval",
+          "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPdG9TMnhpYmRDRjFjcGJ5bEFWUkFCVDZjdXRhSnpwbzVpdEg3SGJzcnNsQndSQnRkMFdheHZ6NncyV2t5WE56Qy12Wm5CSUduLVFXUVF2aEQ3TFVydVFla1lKSGVFLWhDZVBEbU4wOEM1d0o5cTcwSEVqLVRMNWJwdS1DcVpDNmtsQkpXTGFEdHQwVFQ5bmVHYnhSSGc1LW50bmtuQWdyTlRrMlAwZ1g5UUZ3M0VrRUlsbnFCeDJqaEJxeEI1QmR6YlBR?oc=5"
+        },
+        {
+          "source": "Offshore Technology",
+          "title": "Cambodia approves Angkor Resources’ Block VIII drilling tender",
+          "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNSVpoUEJVNUVaczVHNlpFNDN1ZVlCNTU5SVlYSTlzdG9vUURpWGF5LWJCQ1g0cmRUYTF2Y0ZzbUtULWVaWkhCZFhYNU5aTDl5VmYzX0VrSVZXRmlnZUJ2X1JGS2E2elliYXR5VHB4dEFxMlFoN094V2dWSW1kZlBNQ19iaUcxMFRvMkt2TWs0NA?oc=5"
+        },
+        {
+          "source": "TipRanks",
+          "title": "Angkor Resources’ Block VIII Drilling Tender Approved in Cambodia",
+          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNVEViYlBwbThWX3RkWkV2WTNKd2xNY1d0blFKVTBKRWd4bTVURHdPOWJnaW9EdG5udzhoYWhhSDVlUW9JNHBPZHo1Snk4QVBNWkQ2Sl95aWNKbzV2dnV6ZXVlUUNWcktpcUYyRmxTaksxSjFqUUh4dS1PYTlZVnl4YmtvQklkYmpPTVlSZnVIa0JzSnFXejlvNTE5NEs2UDFOendDNklUdmhCdlIxM21EcWVLYUFTa3M?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "cambodia",
+      "global": false,
+      "title_km": "កម្ពុជាអនុម័តលើការដេញថ្លៃខួងរុករកនៅតំបន់ Block VIII របស់ក្រុមហ៊ុន Angkor Resources",
+      "title_en": "Cambodia Approves Angkor Resources' Block VIII Drilling Tender",
+      "brief_km": "ក្រុមហ៊ុន Angkor Resources Corp. (ក្រុមហ៊ុនរុករករបស់ប្រទេសកាណាដា) បានបន្តជំរុញដំណើរការដេញថ្លៃសម្រាប់ការខួងរុករកនៅតំបន់ Block VIII នៅក្នុងប្រទេសកម្ពុជា។ ការបោះជំហានទៅមុខនេះបានធ្វើឡើងបន្ទាប់ពីទទួលបានការអនុម័តផ្លូវការពីក្រសួងមួយរបស់កម្ពុជា។ ក្រុមហ៊ុននេះត្រូវបានចុះបញ្ជីជួញដូរភាគហ៊ុនក្រោមនិមិត្តសញ្ញា TSXV:ANK។",
+      "brief_en": "Angkor Resources Corp. (a Canadian exploration company) has advanced the drilling tender process for its Block VIII project in Cambodia. The move follows official approval granted by a Cambodian ministry. The company trades under the stock ticker TSXV:ANK.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_tried": 5,
+      "photo_words": "oil drilling rig",
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1578356058390-f58c575337a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8b2lsJTIwZHJpbGxpbmclMjByaWd8ZW58MXwwfHx8MTc5NzAzMzI2MXww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/oil-rig-guADzpF9pDI?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Zach Theo",
+        "author_page": "https://unsplash.com/@zacharytheodore?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "oil rig",
+        "kind": "topic",
+        "words": "oil drilling rig",
+        "v": 5
+      },
+      "published": "2026-12-11T23:48:55+00:00"
+    },
+    {
+      "key": "ba338a58dd",
+      "lang": "en",
+      "title": "China's cabinet calls for early action to keep growth stable next year",
+      "outlets": 1,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-11T12:00:37+00:00",
+      "first": "2026-12-11T12:00:37+00:00",
+      "refs": [
+        {
+          "source": "CNA Asia",
+          "title": "China's cabinet calls for early action to keep growth stable next year",
+          "link": "https://www.channelnewsasia.com/east-asia/china-cabinet-policy-support-economic-growth-6710556",
+          "snip": "Authorities should also stay alert to new developments in the economic environment and \"maintain a clear understanding of the risks and challenges facing the economy\", China's cabinet says."
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "single": true,
+      "critical": true,
+      "global": true,
+      "title_km": "គណៈរដ្ឋមន្ត្រីចិនអំពាវនាវឱ្យចាត់វិធានការជាមុនដើម្បីរក្សាស្ថិរភាពកំណើនសេដ្ឋកិច្ចនៅឆ្នាំមុខ",
+      "title_en": "China's cabinet calls for early action to maintain stable growth next year",
+      "brief_km": "គណៈរដ្ឋមន្ត្រីចិនបានអំពាវនាវឱ្យមានសកម្មភាពជាមុន ដើម្បីរក្សាស្ថិរភាពកំណើនសេដ្ឋកិច្ចរបស់ប្រទេសនៅឆ្នាំមុខ។ ស្ថាប័ននេះបានជំរុញឱ្យអាជ្ញាធរបន្តប្រុងប្រយ័ត្នចំពោះការវិវត្តថ្មីៗនៅក្នុងបរិស្ថានសេដ្ឋកិច្ច។ លើសពីនេះ គណៈរដ្ឋមន្ត្រីបានបញ្ជាក់ថា អាជ្ញាធរត្រូវតែរក្សាការយល់ដឹងឱ្យបានច្បាស់លាស់អំពីហានិភ័យ និងបញ្ហាប្រឈមនានាដែលសេដ្ឋកិច្ចកំពុងជួបប្រទះ។ ដោយសារប្រទេសចិនជាដៃគូពាណិជ្ជកម្មដ៏សំខាន់របស់អាស៊ាន ស្ថិរភាពសេដ្ឋកិច្ចរបស់ចិនអាចប៉ះពាល់ដល់ពាណិជ្ជកម្ម និងការវិនិយោគនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
+      "brief_en": "China's cabinet has called for early action to keep the country's economic growth stable next year. It urged authorities to stay alert to new developments in the economic environment. Furthermore, the cabinet stated that officials must maintain a clear understanding of the risks and challenges facing the economy. As China is a major trading partner for ASEAN, its economic stability can affect trade and investment across Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_tried": 5,
+      "photo_words": "none",
+      "published": "2026-12-11T23:48:55+00:00"
+    },
+    {
+      "key": "d875f9e800",
+      "lang": "en",
+      "title": "2026 ASEAN-China GBA Economic Cooperation (Qianhai) Forum Held in Shenzhen, China",
+      "outlets": 3,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "asean"
+      ],
+      "official": false,
+      "latest": "2026-12-11T11:47:32+00:00",
+      "first": "2026-12-11T11:42:39+00:00",
+      "refs": [
+        {
+          "source": "The Manila Times",
+          "title": "2026 ASEAN-China GBA Economic Cooperation (Qianhai) Forum Held in Shenzhen, China",
+          "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPOEFmZXBBdm84YlVlc2RuUGhHTHBmeWduWlQxSTBkazZqYXZXVHQtdUZJc3JnLW1YLXVRZ1dxdnRaeW1Kbl9jU19LRHh0SVVpYjVlVTNtMDgxMzVCWHBiTUh0NHVsamxleTloWXJNRkxzXzVrRjhKM0VuOUdaZE9HcmtYRm01Rk1IcmFxMGtOWGhWTk90RHdLR0F1c052RDdDUnU3cW56MTk4RkdsRktONzFhZXFtclFMc0tTbnFlZEtfQ0xTU1BuTERvOC1oc3JKZFJfcEFJUDVNOWdDMmstYmUxNHZWT0HSAewBQVVfeXFMTkVNdVpVLTRHS0paOTZNZzctRmZLSlFoMmtiNlI3NGdCZnEwYm5xQ2Z5OExTR0dFUlBkcGJCS1pQZWtOUVlWU3pkN25sUVRpRHl1eFpnNVlMYVlOTGNCYWY1UURwS2pHb1J3VzNpb2NWMEZrOC1WMVpCV1VQdFlUUTkwaU9GTjE3R2dxazl6ek1xUXNYamdLNFBGMzhNTVdWam42VDFocDBiMmFxdmNfdXBVbXowb3J0S0VlVjZVd2ZMLVZQME42ZE5MYmszMzY4QWc1aEpaTHBzZEpnc1J2XzdRVWtEb0dGRnNEN24?oc=5"
+        },
+        {
+          "source": "巴士的報",
+          "title": "Financial Secretary Highlights Stronger Hong Kong‑ASEAN Ties for Economic Growth at ASEAN‑China GBA Economic Cooperation (Qianhai) Forum",
+          "link": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxOWEg4UVpxV2tYRGVlUWVETHc5NHhCVURIc1VCYzBIbURuMjEwbzBvbnBiUGJ4UW13bDNlMU9qYTJpWW94MEx5QWxvejNSSzZpLWRSbG4yM0N2Z2VFQ3ZkenZnaUgtVkdSd2F3SnJBdHJKRnFaWTAxS05VcXhONDNTVTJlNnNseERlTzdDVEtRaTAxMms4WWl0MU1PVnRiMTdYUV8yRUdOdUVaQ0RWRzE0aHFJS21MbTJ6bHZiLW9TY0lqTU5BYU9DYU5VRkdrQmNtZnVBQkxlVWc1MVQ3V0RfTjJGODB6bURXdUxnbUtvUTRRZVFpZjB1cTJ3U3JMYmRISWRNWXNYSmc5X2pTTWpYUjZOOG1adkcyMWU0XzYwQnAwT2VDeUtQT3dn?oc=5"
+        },
+        {
+          "source": "StreetInsider",
+          "title": "2026 ASEAN-China GBA Economic Cooperation (Qianhai) Forum Held in Shenzhen, China",
+          "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOTWsyclJkNlAtb21rVG9KRFEtZ2NBajMzS05JYzd2QWs3bnlBNGthd2MzdllxX1ZzdGR6UVRZRlV1bHVseGdDdnBRMkhEUFJJeHBjYmIyZGlQSTljUWpWYkRmVGlULTZlbWlCYUo2Ml9ZQ0RReEFzeGFoUkhIN2YtSjBhcGFyc0M1TXpWdlZPOVdlVldhanVEV1lxVTdPT3NKVml2SkJvNHNfb0RSbEtCOTVYTkQ2Z1lsVUJVNjRielZZbnRkQzBrY2V1RmZoSjRaXzVNVmRFaTZHNEVaLU5j?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "photo_words": "none",
+      "photo_tried": 5,
+      "title_km": "វេទិកាសហប្រតិបត្តិការសេដ្ឋកិច្ច អាស៊ាន-ចិន GBA (តំបន់ឆ្នេរសមុទ្រធំ) ឆ្នាំ២០២៦ ប្រព្រឹត្តទៅនៅទីក្រុង Shenzhen",
+      "title_en": "2026 ASEAN-China GBA (Greater Bay Area) Economic Cooperation Forum Held in Shenzhen as Hong Kong Emphasizes Regional Ties",
+      "brief_km": "វេទិកាសហប្រតិបត្តិការសេដ្ឋកិច្ច អាស៊ាន-ចិន GBA (Greater Bay Area ឬតំបន់ឆ្នេរសមុទ្រធំ) (Qianhai) ឆ្នាំ២០២៦ ត្រូវបានរៀបចំឡើងនៅទីក្រុង Shenzhen ប្រទេសចិន។ នៅក្នុងព្រឹត្តិការណ៍នេះ រដ្ឋមន្ត្រីហិរញ្ញវត្ថុហុងកុង បានលើកឡើងពីការពង្រឹងទំនាក់ទំនងរវាងហុងកុង និងអាស៊ាន ដើម្បីជំរុញកំណើនសេដ្ឋកិច្ច។ ដោយសារកម្ពុជាជាសមាជិកអាស៊ាន ការពង្រឹងកិច្ចសហប្រតិបត្តិការសេដ្ឋកិច្ចរវាងអាស៊ាន និងតំបន់ឆ្នេរសមុទ្រធំចិន អាចបង្កើតឱកាសពាណិជ្ជកម្ម និងការវិនិយោគបន្ថែមទៀតដល់តំបន់។",
+      "brief_en": "The 2026 ASEAN-China GBA (Greater Bay Area) Economic Cooperation (Qianhai) Forum was held in Shenzhen, China. During the event, Hong Kong's Financial Secretary emphasized strengthening ties between Hong Kong and ASEAN to support economic growth. As Cambodia is an ASEAN member, deeper economic cooperation between the regional bloc and China's Greater Bay Area may expand trade and investment opportunities in the region.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-11T11:48:44+00:00"
+    },
+    {
+      "key": "4825831fdc",
+      "lang": "en",
+      "title": "Sun Group opens Rixos Phu Quoc Vietnam, bringing the brand’s luxury all-inclusive resort model to Hon Thom Island",
+      "outlets": 2,
+      "topics": [
+        "travel"
+      ],
+      "countries": [
+        "vietnam",
+        "asean"
+      ],
+      "official": false,
+      "latest": "2026-12-11T09:27:38+00:00",
+      "first": "2026-12-11T09:27:38+00:00",
+      "refs": [
+        {
+          "source": "Vietnam+ (VietnamPlus)",
+          "title": "Sun Group opens Rixos Phu Quoc Vietnam, bringing the brand’s luxury all-inclusive resort model to Hon Thom Island",
+          "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOTnVBRVNEcnc3ak5KSzNmWWhEdE5jMEY4Y21mdVhwb0htZTVGWEFUaFNpR2pGbGdHbXp0bWk0enVCNXQ0cjVOMlk5cl81SGdfSGNkNUhmMUtkTV9zLV9FaDBTV29LU0UzcnhMRXlRNzU3TWg5dFNvMjN0UHFTQkYxdDJIR3Zyak1mNS1aNW9wU3VTeTlpY0tNSXVRckQ2bnB6aTl1NTEwNG1YT0VnSmw4VG1HRkpEZG11WkFMTm4yN1czaHRoc1hKZFA4TFAwcDhfbFVLRW0xRExfWFpEMGhNQ3c5ZnVwZDA?oc=5"
+        },
+        {
+          "source": "VnExpress International",
+          "title": "Sun Group opens Rixos Phu Quoc Vietnam, bringing luxury all-inclusive model to Southeast Asia",
+          "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQcmRLR1VUQWhjejZsLWswYUpNMUNJblZJY0tPQkFfdmhibGdReHo2ZDBRUmEycnlZLUpYS1lWQnZIUU45aDlNWnVQVjRpYk9xOTFqa2YwVjdoSmYxY1l2MWRJLXVXdEF0M1dlRWRRRmxDbEdsZW84SFRiQm5heV85TEVGSXVld0daMHozRHByajJtUHVyM2V3N2d3UzNQOWFiN2pvU0U3eTAwNFJZcVc5em02b29WYVlyaEJvSmxXbGxvVm1ObC1oTmNla1VOckV5c0tZNFh3LW8?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "title_km": "ក្រុមហ៊ុន Sun Group បើកសម្ពោធរមណីយដ្ឋាន Rixos Phu Quoc នៅប្រទេសវៀតណាម",
+      "title_en": "Sun Group Opens Rixos Phu Quoc Resort in Vietnam",
+      "brief_km": "ក្រុមហ៊ុន Sun Group (ក្រុមហ៊ុនអចលនទ្រព្យ និងទេសចរណ៍របស់វៀតណាម) បានបើកសម្ពោធរមណីយដ្ឋាន Rixos Phu Quoc Vietnam នៅលើកោះ Hon Thom។ ការបើកនេះបាននាំយកម៉ូដែលរមណីយដ្ឋានបែបប្រណិត (luxury all-inclusive) របស់ម៉ាកសញ្ញា Rixos មកកាន់ប្រទេសវៀតណាម។ គម្រោងនេះក៏បាននាំយកម៉ូដែលរមណីយដ្ឋានសម្រាកលំហែកាយបែបប្រណិតនេះមកកាន់តំបន់អាស៊ីអាគ្នេយ៍ផងដែរ។",
+      "brief_en": "Sun Group (a Vietnamese real estate and tourism company) has opened Rixos Phu Quoc Vietnam on Hon Thom Island. The opening introduces the Rixos brand's luxury all-inclusive resort model to Vietnam. The launch brings this luxury all-inclusive hospitality model to Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_tried": 5,
+      "photo_words": "none",
+      "published": "2026-12-11T23:48:55+00:00"
     },
     {
       "key": "7221f531c5",
@@ -338,17 +666,81 @@
       "published": "2026-12-11T07:50:43+00:00"
     },
     {
+      "key": "19bfa4c0c5",
+      "lang": "en",
+      "title": "Singapore Changi Airport says 1.7 million passengers data stolen",
+      "outlets": 4,
+      "topics": [
+        "economy",
+        "invest"
+      ],
+      "countries": [
+        "singapore"
+      ],
+      "official": false,
+      "latest": "2026-12-11T01:43:00+00:00",
+      "first": "2026-12-11T01:43:00+00:00",
+      "refs": [
+        {
+          "source": "The Star",
+          "title": "Singapore Changi Airport says 1.7 million passengers data stolen",
+          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQMzVrUkhXYm9qSWtXbmZRNjZpRGNoRkY1NER3RHp3NldxX2VyT2JSS1dVX0Jva2VSUjFBNkhfbklRVm51SGMtdFJWMVY3aU5nRWhxTFRaWklaSTVrME44OGp0NEw0TWlKbV92Rm5FUUxRQV84WHFvd0xQbjZwZHdvX2dNRzd5OTAzMlRRR1JkR3dCNzlvRTUwRm1GVXhTX0dRTllmQktPbE1zZ2FFOUJFWF9UcFhvN0pyb3QtUGVseEVlQQ?oc=5"
+        },
+        {
+          "source": "101 WIXX",
+          "title": "Singapore’s Changi Airport investigates breach of 1.7 million passengers’ data",
+          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPcEpGZHNvSEhtMXhpMGFZNkV0WmRZMk5Gc3M3dGZYNVFRVmIzcE01SUFzam9vRkdUTjJUTXFTYjA3ejhVbE9EYjBhUWVNS2pndjlZa19uMFk2djduZXZRUXRlbGVEMVRtUE5fcDBUMHpMZjlxY0UtS0IyNXYxTXVwY2ozZHVPRkV4WURZczRTd2JYbXJFLUZTY2lKQ2NVN3E1d2FPcHBWOTRRdnIxT0QwWFl3?oc=5"
+        },
+        {
+          "source": "Free Malaysia Today",
+          "title": "Singapore’s Changi Airport investigates breach of 1.7 million passengers’ data",
+          "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQS3JxU0o0TlY0dktQZTZrZS0zSTI0ODFyTkhPajZtOU80QkUxV1NJZXg0d0lBQlQ1R3JMOE8tcVlkaVlmcy1ndW1mRUtiN3lHZnhkbTlTalRaSmxvTUJMTGxYeEE5NmRnbkdaM1Fpb2draVZ2SC1kX2J1TlJBN2U5b2E2eVlBZlpfc0pHY2ZCTDBqMDRUVzM3VTZKRm40NE9lcFg0eFhiTk0ydGtsanNjUWp1OVloN1ZCbXI2cndMa011Z1ZzbDhiOU01WW1SM1p2ZkZPczBpNnA?oc=5"
+        },
+        {
+          "source": "Aaj English TV",
+          "title": "Singapore Changi Airport investigates data breach affecting 1.7 million passengers",
+          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQSXkxcXhQdWlLTWtGYl9nZnNmSnNpM21oR25KWmNqMWZLMnhQSEN4VWdKb19LYWtQanRGbjE2S0poVXR2bXZCRTBHanJoUU1vRHBNWjA1QzdvX1N1N3Qzc0ZhcVpmLVlLTkF2bngyRWprcldOdS1BeGwwbFBXdkdIVDRERFhTcTQ3V3hITXNHTTlDWThsZkU1MVNlSTVQa2ZKWExFY0VWdzROY3BuNm9LMUZ0eUg3LXB0c09Z0gFTQVVfeXFMUHMxZ3BmNWRLSVJrcGc3RUdsTTlSOUpCVXlXc1g5elVlZHF6VVNPb0dteVlFUzBEcTNSRGxjSU51SVJ4T2tXV0N1VEZ2Sm13UXRTa3M?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "title_km": "ព្រលានយន្តហោះ Changi នៃប្រទេសសិង្ហបុរី ស៊ើបអង្កេតលើការលេចធ្លាយទិន្នន័យអ្នកដំណើរ ១,៧ លាននាក់",
+      "title_en": "Singapore's Changi Airport investigates data breach affecting 1.7 million passengers",
+      "brief_km": "ព្រលានយន្តហោះ Changi នៃប្រទេសសិង្ហបុរី កំពុងធ្វើការស៊ើបអង្កេតលើករណីការលេចធ្លាយទិន្នន័យ។ អាជ្ញាធរព្រលានយន្តហោះបានឱ្យដឹងថា ទិន្នន័យរបស់អ្នកដំណើរចំនួន ១,៧ លាននាក់ត្រូវបានចោរលួចយកទៅ។ ប្រទេសសិង្ហបុរីជាសមាជិកអាស៊ាន ដូច្នេះការលេចធ្លាយទិន្នន័យនេះអាចប៉ះពាល់ដល់អ្នកដំណើរមកពីកម្ពុជា និងក្នុងតំបន់អាស៊ីអាគ្នេយ៍ដែលប្រើប្រាស់ព្រលានយន្តហោះនេះ។",
+      "brief_en": "Singapore's Changi Airport is investigating a security data breach. The airport stated that data belonging to 1.7 million passengers was stolen in the incident. Singapore is an ASEAN member, so this data breach may affect air travelers from Cambodia and across Southeast Asia who use the airport.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_tried": 5,
+      "photo_words": "airport lounge laptop",
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1784551127944-17cbd22066ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8N3x8YWlycG9ydCUyMGxvdW5nZSUyMGxhcHRvcHxlbnwxfDB8fHwxNzk3MDMzMjUwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/an-airport-waiting-area-with-large-windows-and-reflections-K2NZM2QzMUM?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Howen",
+        "author_page": "https://unsplash.com/@oweni?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "An airport waiting area with large windows and reflections",
+        "kind": "topic",
+        "words": "airport lounge laptop",
+        "v": 5
+      },
+      "published": "2026-12-11T23:48:55+00:00"
+    },
+    {
       "key": "5be17b321a",
       "lang": "en",
       "title": "Shopee parent Sea to build $1.2b AI data center on Jurong Island",
-      "outlets": 2,
+      "outlets": 6,
       "topics": [
         "invest",
         "economy"
       ],
       "countries": [],
       "official": false,
-      "latest": "2026-12-11T00:21:19+00:00",
+      "latest": "2026-12-11T10:36:45+00:00",
       "first": "2026-12-11T00:21:19+00:00",
       "refs": [
         {
@@ -361,20 +753,31 @@
           "title": "Sea to build $1.2 billion AI data centre on Jurong Island",
           "link": "https://www.straitstimes.com/business/sea-to-build-1-2-billion-ai-data-centre-on-jurong-island",
           "snip": "This is the first time the technology company will design and develop its own data centre."
+        },
+        {
+          "source": "TNGlobal",
+          "title": "Sea to invest $930M in 40MW AI data center in Singapore",
+          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPdkVmeUhFaXpSS0Uza25DOXYwZHBZRkNsN1JOSHNFRS1RaloyRW9BcHBTWkFoU3hxVjVtTGZEdHVzakNVc0JDd1FUckR3VlBDLVdjZmlkZ2UyWFF5bzZRU1RmYXFMbHdBY0pwa19lQXVpaWtmRHVZOHpjekJMX1RhZDVKNGozcFQ4bzlPc1ljalZmcFF3?oc=5"
+        },
+        {
+          "source": "ad-hoc-news.de",
+          "title": "Sea Limited stock: Sea commits over 1.2 billion Singapore dollars to AI data center",
+          "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNSFpHQy04S01yWFJqWkw1RklVYzlQbEtKbkltaGVrNngyN25IeG1sUFhWTTB4c2pPU3k4ZzZvZkFneUVTaEl3WXg2MmM1eEtpaURvLUhhd250NExzaEtJUldUUVBlQUdlbjBBb19tNmo5VnZVMTFtcWF0Wl9HWmZITElwNzFSY3ZFQXh1SmFPMmkzcTZWY2xNLXhyZnV6aEgwelhmb1FFNmFheHlQVGg3a0Q4ekNEN01PUEkzR29BVGtLejhsQlc4bzc0X2tlQVZGZW8zc0E0OGVmQU9LdFE?oc=5"
+        },
+        {
+          "source": "Reuters",
+          "title": "Singapore's Sea Limited commits over $900 million to build data center",
+          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQYll4UUh5eVB4N1NuajAtMkxDZVpRektyeExzN29VRFdiaks0azg0bUhwMWg4T1ZXaUpVSnJiY1RlUFFzUGFXY0o0Y1NaRE1YblozLW1ieGtTd1VvTVlvSVoyTFNwLWJxOF9Rblg0T3ZmUENxNXNCMnlGV0RzMWpBUnBLcTVILS02Z0NQa0wzanRZMXVselNscXg1NWcxU1ctTjBYRlYxUmNScWEtTE9SZkZnbUtoS2tySHc?oc=5"
+        },
+        {
+          "source": "Moomoo",
+          "title": "Sea Plans to Launch Singapore AI Data Center in 2029",
+          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQbklTbUczUGpnT29BLXJ1dUQ1RTJSTy1TNVhnMnVNTDhvMUVFQXhkVmF5NXB1ZVJPZnZKaEJ0eEhfOXR4R2JVSlloU3lJRENyUG04WGwydm5VbG1BdEk1eFROUThHSlRxX1FXcVZhRGRlTUVPV3hZRVBmamlzamppRVRLcnM4MTZKY0pyOUxEUEVYZ2RnV2JQWExjSjU?oc=5"
         }
       ],
       "media": [],
       "region": "western",
       "global": true,
-      "title_km": "ក្រុមហ៊ុន Sea ដែលជាក្រុមហ៊ុនមេរបស់ Shopee នឹងសាងសង់មជ្ឈមណ្ឌលទិន្នន័យ AI តម្លៃ ១,២ ពាន់លានដុល្លារ នៅសិង្ហបុរី",
-      "title_en": "Shopee Parent Sea to Build $1.2 Billion AI Data Centre in Singapore",
-      "brief_km": "ក្រុមហ៊ុន Sea (ក្រុមហ៊ុនសិង្ហបុរី និងជាក្រុមហ៊ុនមេរបស់ប្រព័ន្ធពាណិជ្ជកម្មអេឡិចត្រូនិច Shopee) គ្រោងនឹងសាងសង់មជ្ឈមណ្ឌលទិន្នន័យបញ្ញាសិប្បនិម្មិត (AI) តម្លៃ ១,២ ពាន់លានដុល្លារ នៅលើកោះ Jurong ក្នុងប្រទេសសិង្ហបុរី។ នេះគឺជាលើកដំបូងបង្អស់ដែលក្រុមហ៊ុនបច្ចេកវិទ្យាមួយនេះ នឹងរចនា និងអភិវឌ្ឍមជ្ឈមណ្ឌលទិន្នន័យផ្ទាល់ខ្លួនរបស់ខ្លួន។ ដោយសារសិង្ហបុរីជាសមាជិកអាស៊ាន ការវិនិយោគលើហេដ្ឋារចនាសម្ព័ន្ធបច្ចេកវិទ្យាធំៗបែបនេះ អាចជួយពង្រឹងសមត្ថភាពឌីជីថលនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
-      "brief_en": "Sea (Singapore's technology firm and parent company of e-commerce platform Shopee) plans to build a $1.2 billion AI data centre on Jurong Island in Singapore. This is the first time the technology company will design and develop its own data centre. As Singapore is an ASEAN member, major technology investments in the country can support the digital infrastructure across Southeast Asia.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_tried": 5,
-      "photo_words": "data center servers",
       "photo": {
         "src": "https://images.unsplash.com/photo-1506399558188-acca6f8cbf41?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8ZGF0YSUyMGNlbnRlciUyMHNlcnZlcnN8ZW58MXwwfHx8MTc5NjM5ODg3NHww&ixlib=rb-4.1.0&q=80&w=1080",
         "page": "https://unsplash.com/photos/server-racks-in-data-center-klWUhr-wPJ8?utm_source=khmer_asian_news&utm_medium=referral",
@@ -388,7 +791,20 @@
         "words": "data center servers",
         "v": 5
       },
-      "published": "2026-12-11T11:48:44+00:00"
+      "photo_words": "data center servers",
+      "photo_tried": 5,
+      "title_km": "ក្រុមហ៊ុន Sea ដែលជាក្រុមហ៊ុនមេរបស់ Shopee នឹងសាងសង់មជ្ឈមណ្ឌលទិន្នន័យ AI តម្លៃ ១,២ ពាន់លានដុល្លារ នៅសិង្ហបុរី",
+      "title_en": "Shopee Parent Sea to Build $1.2 Billion AI Data Centre in Singapore",
+      "brief_km": "ក្រុមហ៊ុន Sea (ក្រុមហ៊ុនសិង្ហបុរី និងជាក្រុមហ៊ុនមេរបស់ប្រព័ន្ធពាណិជ្ជកម្មអេឡិចត្រូនិច Shopee) គ្រោងនឹងសាងសង់មជ្ឈមណ្ឌលទិន្នន័យបញ្ញាសិប្បនិម្មិត (AI) តម្លៃ ១,២ ពាន់លានដុល្លារ នៅលើកោះ Jurong ក្នុងប្រទេសសិង្ហបុរី។ នេះគឺជាលើកដំបូងបង្អស់ដែលក្រុមហ៊ុនបច្ចេកវិទ្យាមួយនេះ នឹងរចនា និងអភិវឌ្ឍមជ្ឈមណ្ឌលទិន្នន័យផ្ទាល់ខ្លួនរបស់ខ្លួន។ ដោយសារសិង្ហបុរីជាសមាជិកអាស៊ាន ការវិនិយោគលើហេដ្ឋារចនាសម្ព័ន្ធបច្ចេកវិទ្យាធំៗបែបនេះ អាចជួយពង្រឹងសមត្ថភាពឌីជីថលនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
+      "brief_en": "Sea (Singapore's technology firm and parent company of e-commerce platform Shopee) plans to build a $1.2 billion AI data centre on Jurong Island in Singapore. This is the first time the technology company will design and develop its own data centre. As Singapore is an ASEAN member, major technology investments in the country can support the digital infrastructure across Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-11T11:48:44+00:00",
+      "merged": [
+        "cebbb5bca9"
+      ],
+      "updated": "2026-12-11T10:36:45+00:00"
     },
     {
       "key": "d7b213e207",
@@ -6233,5 +6649,5 @@
       "photo_tried": 5
     }
   ],
-  "new": 3
+  "new": 8
 }
