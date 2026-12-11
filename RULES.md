@@ -249,6 +249,10 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
 - Topic photo label: «រូបតំណាង (មិនមែនរូបព្រឹត្តិការណ៍)»; the Policy page quotes it as «រូបតំណាង» too (Mak, 23:33).
 - Save buttons (Mak, 11 Dec 23:33): "Save" = «រក្សាទុក» (general, e.g. story edit box); "Save my profile" =
   «រក្សាទុកប្រវត្តិរូប» (a person's profile); "Save my page" = «រក្សាទុកក្នុងទំព័រ» (an organisation's Page only).
+- Profile (Mak, 11 Dec 23:48): Bluesky/X-style header — blue cover band, large photo overlapping it, ONE main button
+  "Edit profile" «កែប្រវត្តិរូប», and a "⋯" menu with Create a Page, Request a verified badge, Sign out and (below a
+  line, red) Delete my account. Other people's profiles: Follow (+ Message) in the same place. English tab "My account"
+  = «គណនីខ្ញុំ»; English "Edit profile" = «កែប្រវត្តិរូប»; "1 follower" singular in English.
 - WARNING: tools/pages.py is OUT OF DATE for about/privacy/terms/policy (Mak's finished wording lives in the HTML).
   Never regenerate those pages with it; edit docs/*.html directly (11 Dec: regenerating would have undone Mak's text).
 
