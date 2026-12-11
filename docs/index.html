@@ -220,7 +220,18 @@ html,body{overscroll-behavior-y:contain}
 .rbox h3{margin:0 0 10px;font-size:17px}
 .trend{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .trend li{cursor:pointer;font-size:15px;line-height:1.4}
-.trend small{display:block;color:var(--mute);font-size:13px}.tmore button{border:0;background:none;color:var(--blue);font:inherit;font-weight:600;padding:0;cursor:pointer}
+.trend small{display:block;color:var(--mute);font-size:13px}
+.trend{gap:2px;margin:0 -8px}
+.trend li:not(.tmore){position:relative;padding:9px 30px 9px 10px;border-radius:12px;transition:background-color .15s ease,transform .1s ease;-webkit-tap-highlight-color:transparent}
+.trend li:not(.tmore)::after{content:"";position:absolute;right:12px;top:50%;width:7px;height:7px;border-right:2px solid var(--mute);border-top:2px solid var(--mute);transform:translateY(-50%) rotate(45deg);opacity:.45;transition:opacity .15s ease,right .15s ease,border-color .15s ease}
+.trend li:not(.tmore):active{background:var(--soft);transform:scale(.985)}
+.trend li:not(.tmore):focus-visible{outline:2px solid var(--brand,#0b2e9c);outline-offset:1px}
+@media (hover:hover) and (pointer:fine){
+ .trend li:not(.tmore):hover{background:var(--soft)}
+ .trend li:not(.tmore):hover::after{opacity:1;right:9px;border-color:var(--brand,#0b2e9c)}
+ .trend li:not(.tmore):hover>span{color:var(--brand,#0b2e9c)}
+}
+.trend .tmore{padding:6px 10px 0}.tmore button{border:0;background:none;color:var(--blue);font:inherit;font-weight:600;padding:0;cursor:pointer}
 .fd{display:flex;align-items:center;gap:10px;padding:6px 0;border:0;background:none;width:100%;text-align:left;cursor:pointer;min-height:44px}
 .fd i{width:34px;height:34px;border-radius:9px;flex:none;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700}
 .fd span{font-size:15px;line-height:1.3}.fd small{display:block;color:var(--mute);font-size:13px}
@@ -700,7 +711,8 @@ let W=null;const playing=new Set();
   if(pv===cur)return;stop();if(!pv)return;cur=pv;
   tm=setTimeout(()=>{if(cur!==pv)return;pv.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${pv.dataset.v}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3&start=30" title="" tabindex="-1" allow="autoplay; encrypted-media"></iframe>`;
    pv.querySelector("iframe").addEventListener("load",()=>setTimeout(()=>{if(cur===pv)pv.classList.add("go")},700))},600)});
- document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(".wplay"))stop()},true);
+ document.getElementById("trend").addEventListener("keydown",e=>{const li=e.target.closest&&e.target.closest("li[data-open]");if(li&&(e.key==="Enter"||e.key===" ")){e.preventDefault();li.click()}});
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(".wplay"))stop()},true);
 })();
 
 function khNow(){const d=new Date(Date.now()+7*36e5);return {day:d.toISOString().slice(0,10),min:d.getUTCHours()*60+d.getUTCMinutes()}}
@@ -1492,7 +1504,7 @@ function render2(){
  document.getElementById("flinks").innerHTML=footLinks();fArrows(true);
  if(!thread){col.insertAdjacentHTML("beforeend",`<nav class="mfoot flinks" aria-label="Site">${footLinks()}</nav>`)}
  {const tr=POSTS.filter(p=>(!p.lang||p.lang===lang)&&p.acc!=="news"&&p.hrs<=48).sort((a,b)=>trendScore(b)-trendScore(a));
-  document.getElementById("trend").innerHTML=tr.slice(0,trendAll?10:5).map((p,i)=>`<li data-open="${p.id}">${esc(ttl(p))}<small>${i+1} · ${p.n} ${esc(t("outlets"))} · ${esc(p.ts?ago(p.ts*1000):p.hrs+t("h"))}</small></li>`).join("")
+  document.getElementById("trend").innerHTML=tr.slice(0,trendAll?10:5).map((p,i)=>`<li data-open="${p.id}" tabindex="0" role="link"><span>${esc(ttl(p))}</span><small>${i+1} · ${p.n} ${esc(t("outlets"))} · ${esc(p.ts?ago(p.ts*1000):p.hrs+t("h"))}</small></li>`).join("")
    +(tr.length>5?`<li class="tmore"><button data-a="trmore">${esc(t(trendAll?"less5":"more5"))}</button></li>`:"")}
  document.getElementById("feedList").innerHTML=Object.entries(TOP).map(([k,v])=>`<button class="fd" data-topic="${k}"><i style="background:${v.c}">${esc(v.en[0])}</i><span>${esc(v[lang])}<small>${POSTS.filter(p=>p.topic===k&&!(p.key&&FLAGS[p.key]==="removed")).length+UPOSTS.filter(p=>p.topic===k&&p.status!=="pending").length} ${lang==="km"?"ប៉ុស្តិ៍":"posts"}</small></span></button>`).join("");
 }

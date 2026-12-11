@@ -253,6 +253,9 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
   "Edit profile" «កែប្រវត្តិរូប», and a "⋯" menu with Create a Page, Request a verified badge, Sign out and (below a
   line, red) Delete my account. Other people's profiles: Follow (+ Message) in the same place. English tab "My account"
   = «គណនីខ្ញុំ»; English "Edit profile" = «កែប្រវត្តិរូប»; "1 follower" singular in English.
+- Trending box «កំពុងពេញនិយម» (Mak, 12 Dec 00:01): each story is a soft rounded row with a small ">" arrow. Computers:
+  hover = grey background, blue title, arrow turns blue. Touch screens: tap = grey flash (no hover). No underline
+  (it cuts Khmer letters below the line). Keyboard: Tab + Enter opens a story.
 - WARNING: tools/pages.py is OUT OF DATE for about/privacy/terms/policy (Mak's finished wording lives in the HTML).
   Never regenerate those pages with it; edit docs/*.html directly (11 Dec: regenerating would have undone Mak's text).
 
