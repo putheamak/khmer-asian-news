@@ -641,3 +641,18 @@ def test_archive_full_film_only_9dec(monkeypatch):
     monkeypatch.setattr("urllib.request.urlopen", lambda *a, **k: io.BytesIO(_j.dumps(docs).encode()))
     got = watch.archive_classics({"watch": {"classics": [{"title": "Safety Last!", "year": 1923}]}}, [], playable=lambda i: True)
     assert got[0]["id"] == "SafetyLast1923"
+
+
+def test_code_check_false_alarms_11_dec():
+    """11 Dec: spelled-out short forms, numbers in background brackets, Khmer decimal comma, ordinals."""
+    from khmerasian.brief import code_check
+    R = lambda t: [{"source": "Reuters", "title": t, "summary": ""}]
+    g = dict(title_km="ក", title_en="X", brief_km="ក។")
+    assert code_check(dict(g, brief_en="Cambodia's Ministry of Mines and Energy (MME) signed it."), R("MME signs deal")) == []
+    assert code_check(dict(g, brief_en="The Federal Reserve held rates."), R("Fed holds rates")) == []
+    assert code_check(dict(g, brief_en="The US Department of Agriculture acts."), R("USDA expands exports")) == []
+    assert code_check(dict(g, brief_en="It cut.", brief_km="AMRO (ASEAN+3) កាត់។"), R("AMRO cuts forecast")) == []
+    assert code_check(dict(g, brief_en="It came 8th."), R("Bank ranked eighth")) == []
+    assert code_check(dict(g, brief_en="Claim.", brief_km="៧,៥ ពាន់លាន។"), R("$7.5 billion claim")) == []
+    assert code_check(dict(g, brief_en="It said Goldman Sachs agreed."), R("Thailand raises fees")) != []
+    assert code_check(dict(g, brief_en="Up 25%."), R("Exports up 20%")) == ["number 25 is not in the sources"]

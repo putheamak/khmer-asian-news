@@ -108,9 +108,14 @@ _COMMON = {"the", "a", "an", "this", "that", "these", "it", "its", "in", "on", "
            "national", "royal", "kingdom", "international", "university", "province", "city", "district"}
 
 
+_WORDS.update({"sixth": "6", "seventh": "7", "eighth": "8", "ninth": "9", "tenth": "10"})   # 11 Dec: The Banker "eighth"
+_KM_DECIMAL = re.compile(r"([០-៩]+),([០-៩]{1,2})(?![០-៩])")   # Khmer decimal comma: ៧,៥ = 7.5 (11 Dec: read as 75)
+
+
 def numbers(text: str) -> set[str]:
-    """Numbers in a text, normalised (Khmer digits → 0-9, '1,200' → '1200', '3.0' → '3')."""
+    """Numbers in a text, normalised (Khmer digits → 0-9, '1,200' → '1200', '3.0' → '3', '៧,៥' → '7.5')."""
     out = set()
+    text = _KM_DECIMAL.sub(r"\1.\2", text)
     for m in _NUM.findall(text.translate(_KM_DIGITS)):
         n = m.replace(",", "")
         if n.count(".") > 1:            # 1.200.000 (dots as thousands) → 1200000
@@ -144,6 +149,35 @@ arabia arab emirates uae qatar oman kuwait egypt africa african nigeria kenya br
 asia-pacific middle east gulf asean southeast""".split())
 
 
+# Well-known bodies the outlets often write only as a short form (11 Dec: "Fed", "WB" were spelled out and rejected).
+_SHORT = {"fed": "federal reserve", "wb": "world bank", "imf": "international monetary fund", "adb": "asian development bank",
+          "un": "united nations", "who": "world health organization", "wto": "world trade organization",
+          "amro": "asean+3 macroeconomic research office", "ecb": "european central bank"}
+_SMALL = {"of", "and", "the", "for", "&", "on", "de"}
+
+
+def _spelled_out(src: str) -> str:
+    """Words that are the spelled-out form of a short form the outlets used (MME → Ministry of Mines and Energy).
+    Tip 3/4 asks the writer to explain short forms, so the spelled-out words are background, not a made-up name."""
+    out = []
+    for ab in set(re.findall(r"\b[A-Z][A-Za-z&+]{1,7}\b", src)):
+        if sum(c.isupper() for c in ab) >= 2 or ab.lower() in _SHORT:
+            out.append(_SHORT.get(ab.lower(), ""))
+    return " ".join(out)
+
+
+def _acronym_words(text: str, src: str) -> set[str]:
+    """Capitalised words in `text` whose run of initials is a short form found in the sources."""
+    abbr = {a.upper() for a in re.findall(r"\b[A-Z][A-Z&]{1,7}\b", src)}
+    ok = set()
+    for run in re.findall(r"(?:[A-Z][a-z]+(?:\s+(?:of|and|the|for|&)\s+|\s+))+[A-Z][a-z]+", text):
+        words = run.split()
+        initials = "".join(w[0] for w in words if w.lower() not in _SMALL).upper()
+        if initials in abbr or (len(initials) >= 2 and any(a.endswith(initials) for a in abbr)):   # USDA → Department of Agriculture
+            ok |= {w.lower() for w in words}
+    return ok
+
+
 def code_check(brief: dict, refs: list[dict], names: list[dict] | None = None, countries: list[str] | None = None) -> list[str]:
     """Problems a program can find for sure: numbers and English names that are not in the sources."""
     src = source_text(refs)
@@ -151,7 +185,10 @@ def code_check(brief: dict, refs: list[dict], names: list[dict] | None = None, c
     gloss = " ".join(f"{n.get('en', '')} {n.get('km', '')}" for n in names or [])
     have |= numbers(gloss)
     problems = []
-    summary = " ".join(brief.get(k, "") for k in ("title_km", "title_en", "brief_km", "brief_en"))
+    # Background in brackets (what a body is, ASEAN+3, "the six largest economies") is judged by the AI checker,
+    # in both languages; the code checks numbers in the news itself (11 Dec: AMRO "+3" was rejected).
+    summary = " ".join(re.sub(r"\([^()]*\)", " ", brief.get(k, ""))
+                       for k in ("title_km", "title_en", "brief_km", "brief_en"))
     for n in sorted(numbers(summary) - have):
         # a number the outlets wrote another way (e.g. "1.2 million" for 1,200,000) also fails: better safe
         problems.append(f"number {n} is not in the sources")
@@ -159,9 +196,9 @@ def code_check(brief: dict, refs: list[dict], names: list[dict] | None = None, c
     # spelled in Khmer there (the checker AI covers those). Headlines are in Title Case, so only the brief is checked.
     english_only = refs and all(_latin(f"{r.get('title', '')} {r.get('summary', '')}") for r in refs)
     if english_only:
-        low = (src + " " + gloss).lower()
-        allowed = _COMMON | _MONTHS | _PLACES | {c.lower() for c in countries or []}
+        low = (src + " " + gloss + " " + _spelled_out(src)).lower()
         en = re.sub(r"\([^()]*\)", " ", brief.get("brief_en", ""))   # background in brackets: the AI checker judges it (9 Dec)
+        allowed = _COMMON | _MONTHS | _PLACES | {c.lower() for c in countries or []} | _acronym_words(en, src)
         for sent in re.split(r"(?<=[.!?:;—–\"“”(])\s*|\n", en):
             words = re.findall(r"[A-Za-z][A-Za-z'’\-]*", sent)
             for w in words[1:]:                      # the first word of a sentence is capitalised anyway

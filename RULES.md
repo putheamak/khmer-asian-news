@@ -372,6 +372,14 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
 - Reprints (Mak's word «បោះផ្សាយឡើងវិញ», 9 Dec 22:56): weak sources are shown under a story with a small
   «បោះផ្សាយឡើងវិញ / Reprint» tag and are NOT counted in "N independent outlets" (radar.json refs `weak: true`).
 
+## AI summary failures (11 Dec, checked from the run logs 9–11 Dec)
+- 9–11 Dec: 25 summaries published, 38 lost (42 failed even after the rewrite). Top reasons on the final try: the
+  required "what this means for Cambodia/SEA" sentence added meaning the outlets did not give (≈20), padding that
+  repeats the headline to reach 3 sentences (≈12), missing who-is-who brackets (≈10). Proposals put to Mak.
+- Fixed false alarms of the code check (11 Dec): spelled-out short forms the outlets used (MME → Ministry of Mines
+  and Energy, Fed, WB, IMF, USDA, AMRO) are allowed; numbers inside background brackets (ASEAN+3) are left to the AI
+  checker; Khmer decimal comma ៧,៥ = 7.5; ordinals (eighth = 8). Made-up names and numbers are still caught.
+
 ## Speed — like Facebook / Bluesky (Mak, 10 Dec 11:08)
 - Opening the site: the phone keeps the last feed, account, counts (localStorage `kan_snap`, only for the same
   signed-in session; cleared on sign-out) and a copy of the site + stories files (service worker `sw.js`). The page
