@@ -246,8 +246,11 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
 ## Khmer wording changes by Mak (11 Dec 23:20) — Khmer only, English unchanged
 - Story edit box button: «រក្សាទុក» (key `edSave`; the profile set-up keeps «រក្សាទុកប្រវត្តិរូប»).
 - AI label under summaries: «ការសង្ខេបដោយ AI អាចមានកំហុសឆ្គង សូមផ្ទៀងផ្ទាត់ជាមួយចំណងជើងប្រភពខាងក្រោម».
-- Topic photo label: «រូបតំណាង (មិនមែនរូបព្រឹត្តិការណ៍)». The Policy page still quotes the old label name
-  «រូបភាពបង្ហាញប្រធានបទ» (Mak's own Policy text) — asked Mak whether to update it.
+- Topic photo label: «រូបតំណាង (មិនមែនរូបព្រឹត្តិការណ៍)»; the Policy page quotes it as «រូបតំណាង» too (Mak, 23:33).
+- Save buttons (Mak, 11 Dec 23:33): "Save" = «រក្សាទុក» (general, e.g. story edit box); "Save my profile" =
+  «រក្សាទុកប្រវត្តិរូប» (a person's profile); "Save my page" = «រក្សាទុកក្នុងទំព័រ» (an organisation's Page only).
+- WARNING: tools/pages.py is OUT OF DATE for about/privacy/terms/policy (Mak's finished wording lives in the HTML).
+  Never regenerate those pages with it; edit docs/*.html directly (11 Dec: regenerating would have undone Mak's text).
 
 ## Khmer wording: «យើងខ្ញុំ» (Mak, 9 Dec 12:23)
 - When the site speaks about itself, write «យើងខ្ញុំ», never «យើង» — on every page, menu, button and message.
