@@ -256,6 +256,9 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
 - Trending box «កំពុងពេញនិយម» (Mak, 12 Dec 00:01): each story is a soft rounded row with a small ">" arrow. Computers:
   hover = grey background, blue title, arrow turns blue. Touch screens: tap = grey flash (no hover). No underline
   (it cuts Khmer letters below the line). Keyboard: Tab + Enter opens a story.
+- Trending on phones/tablets (Mak, 12 Dec 00:04): screens ≤1100px (no right column) get «កំពុងពេញនិយម» as a row of
+  swipe cards at the top of «សម្រាប់អ្នក» only (not Latest/Following/topics/search results), up to 8 stories, same
+  order as the right-hand box (trendList()). Hidden on computers. Phones have no search box yet — not built.
 - WARNING: tools/pages.py is OUT OF DATE for about/privacy/terms/policy (Mak's finished wording lives in the HTML).
   Never regenerate those pages with it; edit docs/*.html directly (11 Dec: regenerating would have undone Mak's text).
 
