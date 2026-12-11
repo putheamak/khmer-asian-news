@@ -259,6 +259,11 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
 - Trending on phones/tablets (Mak, 12 Dec 00:04): screens ≤1100px (no right column) get «កំពុងពេញនិយម» as a row of
   swipe cards at the top of «សម្រាប់អ្នក» only (not Latest/Following/topics/search results), up to 8 stories, same
   order as the right-hand box (trendList()). Hidden on computers. Phones have no search box yet — not built.
+- Badge (Mak, 12 Dec 00:09): «កំណែសាកល្បង» = "Trial version" in English (not "Preview"; Preview = «ផ្ទាំង»).
+- Search icon (Mak, 12 Dec): beside the message and bell icons on every screen. Phones/tablets: opens a search bar
+  over the header (back arrow closes and clears it; results filter as you type). Computers: jumps to the
+  right-column search box. Phones ≤480px: smaller round icons and the language switch shows only the OTHER language
+  (EN or ខ្មែរ) so the page title fits in full.
 - WARNING: tools/pages.py is OUT OF DATE for about/privacy/terms/policy (Mak's finished wording lives in the HTML).
   Never regenerate those pages with it; edit docs/*.html directly (11 Dec: regenerating would have undone Mak's text).
 
