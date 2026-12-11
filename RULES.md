@@ -379,6 +379,11 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
 - Fixed false alarms of the code check (11 Dec): spelled-out short forms the outlets used (MME → Ministry of Mines
   and Energy, Fed, WB, IMF, USDA, AMRO) are allowed; numbers inside background brackets (ASEAN+3) are left to the AI
   checker; Khmer decimal comma ៧,៥ = 7.5; ordinals (eighth = 8). Made-up names and numbers are still caught.
+- Mak's answers (11 Dec 12:20): KEEP 3–5 sentences. KEEP medium thinking and watch cost + passes for 1 more day (to
+  12 Dec): full thinking costs much more for the same quality; his worry is the lower NUMBER of published stories.
+  The "what this means for Cambodia/SEA" last sentence: Mak said follow what was agreed on 10 Dec around 23:00 —
+  that talk is not in the repo or the handovers; Claude asked Mak to restate it (11 Dec). Do not change the
+  sentence rule until it is written here.
 
 ## Speed — like Facebook / Bluesky (Mak, 10 Dec 11:08)
 - Opening the site: the phone keeps the last feed, account, counts (localStorage `kan_snap`, only for the same
