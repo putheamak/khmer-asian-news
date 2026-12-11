@@ -240,6 +240,9 @@ html,body{overscroll-behavior-y:contain}
 .msin .back{flex:none}
 @media(min-width:1101px){.msrch{display:none}}
 @media(max-width:480px){.toph .bell{width:34px;height:34px;margin-left:0}.toph .bell svg{width:19px;height:19px}.toph{gap:6px}.toph .mlang button{padding-left:10px;padding-right:10px}.toph .mlang button[aria-pressed="true"]{display:none}.toph .mlang button[aria-pressed="false"]{border-radius:999px}}
+.rsearch{display:none;margin-bottom:14px}
+.rsearch.open{display:flex;animation:rsIn .15s ease}
+@keyframes rsIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .mtrend{display:none}
 @media(max-width:1100px){
  .mtrend{display:block;padding:12px 0 14px;border-bottom:1px solid var(--line)}
@@ -433,7 +436,7 @@ body.noscroll{overflow:hidden}
  </div></nav>
  <main class="col" id="col"></main>
  <aside class="right"><div class="rin">
-  <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" data-tp="search"></label>
+  <label class="search rsearch" id="rsearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" data-tp="search"></label>
   <section class="rbox"><h3 data-t="trending"></h3><ul class="trend" id="trend"></ul></section>
   <section class="rbox"><h3 data-t="feedsH"></h3><div id="feedList"></div></section>
   <nav class="flinks" id="flinks" aria-label="Site"></nav>
@@ -1399,7 +1402,7 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],
  if(d.a==="signin"){e.stopImmediatePropagation();openComposer("signin");return}
  if(d.a==="logout"){await api("/api/logout",{method:"POST"}).catch(()=>{});SESSION=null;ME=null;try{localStorage.removeItem("kan_session");localStorage.removeItem("kan_snap")}catch(err){}view="home";render();return}
  if(d.a==="embed"){e.stopImmediatePropagation();loadEmbed(el,d.id);return}
- if(d.htag){e.stopImmediatePropagation();q="#"+d.htag;const qi=document.getElementById("q");if(qi)qi.value=q;view="home";feed="latest";thread=null;topicF=null;render();scrollTo(0,0);return}
+ if(d.htag){e.stopImmediatePropagation();q="#"+d.htag;const qi=document.getElementById("q");if(qi)qi.value=q;{const rs=document.getElementById("rsearch");if(rs)rs.classList.add("open")}view="home";feed="latest";thread=null;topicF=null;render();scrollTo(0,0);return}
  if(d.page){e.stopImmediatePropagation();openPage(d.page);return}
  if(d.pfollow){e.stopImmediatePropagation();togglePageFollow(d.pfollow);return}
  if(d.prof){e.stopImmediatePropagation();profileId=+d.prof;view="profile";thread=null;PROF=null;PTAB=null;render();await loadProfile(profileId);render();scrollTo(0,0);return}
@@ -1555,7 +1558,10 @@ document.addEventListener("click",e=>{
  if(el.tagName==="A")return;
  const d=el.dataset;
  if(d.a==="srch"){e.stopImmediatePropagation();const qi=document.getElementById("q");
-  if(qi&&qi.offsetParent){qi.focus();qi.select();return}
+  const rs=document.getElementById("rsearch"),right=document.querySelector("aside.right");
+  if(qi&&rs&&right&&getComputedStyle(right).display!=="none"){   // computers: show the right-column box only when asked (Mak, 12 Dec)
+   const open=!rs.classList.contains("open")||document.activeElement!==qi;
+   if(open){rs.classList.add("open");qi.focus();qi.select()}else if(!qi.value){rs.classList.remove("open")}return}
   SRCH=!SRCH;if(!SRCH&&q){q="";if(qi)qi.value=""}drawSearchBar();render();if(SRCH){const s=document.getElementById("sq");if(s)s.focus()}return}
  if(d.a==="srchx"){e.stopImmediatePropagation();SRCH=false;drawSearchBar();if(q){q="";const qi=document.getElementById("q");if(qi)qi.value=""}render();return}
  if(d.lang){lang=d.lang;save();render();return}
@@ -1632,6 +1638,8 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-a=sclose]
  setTimeout(()=>{if(h)h.innerHTML="";document.body.classList.remove("noscroll")},el.dataset.a==="sgo"?50:0)},true);
 document.addEventListener("keydown",e=>{const h=document.getElementById("srcHost");if(e.key==="Escape"&&h&&h.innerHTML){h.innerHTML="";document.body.classList.remove("noscroll")}});
 document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim();if(thread)thread=null;render()});
+document.getElementById("q").addEventListener("blur",e=>{if(!e.target.value.trim())setTimeout(()=>{const rs=document.getElementById("rsearch");if(rs&&document.activeElement!==e.target)rs.classList.remove("open")},150)});
+document.getElementById("q").addEventListener("keydown",e=>{if(e.key==="Escape"){e.target.value="";if(q){q="";render()}e.target.blur();document.getElementById("rsearch").classList.remove("open")}});
 {const h=decodeURIComponent(location.hash.slice(1));if(h&&POSTS.some(x=>x.id===h))thread=h}
 // Start-up (Mak, 6 Dec: "not smooth"): grey placeholder cards first, then the feed is drawn ONCE when the stories and
 // readers' posts are in (or after 4 s). Before, the page was drawn 4 times and every embed loaded again each time.
