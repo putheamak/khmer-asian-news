@@ -416,6 +416,14 @@ Cost logic ("cutting failures is the only way to cut the waste" — Gemini bills
 Review: Mak checks results from the 11 Dec 14:47 run until Sunday 13 Dec, then we align again. Measure per day
 in data/ai_usage.json: published ÷ tried (11 Dec morning: 2 of 12 = 17%) and $ per published story (10 Dec $0.085;
 6–8 Dec about $0.02).
+Fallback agreed by Mak (11 Dec 13:32), decided at the Sunday 13 Dec review:
+11. If the trial still costs more per published story than 6–8 Dec (about $0.02) AND quality is lower, go BACK to
+    the 6–8 Dec way: writer/checker wording of commit 9f33b6b (brief.py PROMPT and CHECK, before Mak's 4 tips of
+    9 Dec) and full thinking (remove `thinking:` in config.yaml, commit a9397e7). Keep the 11 Dec code-check
+    false-alarm fixes and the no-paid-retry logic (they change no rule, only stop waste). Ask Mak before switching.
+12. Then improve step by step after reading what Gemini's summaries get wrong. Option Mak raised: Claude finalises
+    each summary and Mak edits on the site afterwards (as on 9 Dec 11:05) — to discuss on Sunday (it uses Mak's
+    Claude limit).
 
 ## Speed — like Facebook / Bluesky (Mak, 10 Dec 11:08)
 - Opening the site: the phone keeps the last feed, account, counts (localStorage `kan_snap`, only for the same
