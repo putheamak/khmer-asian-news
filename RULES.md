@@ -393,6 +393,30 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
   false alarms (IMF, World Bank, MME), fixed 11 Dec 12:02. Gemini bills every call, failed ones too (no refund for
   failing our check): ≈ $0.28 of the morning's $0.34 went on summaries that were not published.
 
+## "What this means" sentence + cutting failed summaries (Mak, 11 Dec 13:07 — trial until Sunday 13 Dec)
+Agreed rules (PROMPT and CHECK in brief.py):
+1. The last sentence says what the news means for Cambodia / Southeast Asia ONLY with a real link: the outlets say
+   it, or a well-known certain fact links it (Cambodia uses the US dollar widely → a US Federal Reserve rate rise can
+   make dollar loans here dearer; Cambodia is an ASEAN member → an ASEAN rule applies to it). Use "can/may", never
+   predict ("will…").
+2. Global news gets that sentence only when it strongly affects the world economy or people in the region.
+3. Never empty sentences: "this highlights / reflects / marks a milestone / underlines / shows the importance of…".
+   No real link → end with another key point from the outlets.
+4. Still 3–5 sentences (Mak, 11 Dec): short sentences, each a DIFFERENT fact from the outlets; never pad by
+   repeating the headline.
+5. Khmer dates, months and number words in Khmer (ថ្ងៃទី៧ ខែធ្នូ, ៧,៥ ពាន់លានដុល្លារ); no English word left untranslated
+   except names and short forms; official names exactly as in `names:`.
+6. Region quota unchanged: Cambodia 40%, Asia incl. Southeast Asia 40%, Western 20%.
+Cost logic ("cutting failures is the only way to cut the waste" — Gemini bills every call, failed ones too):
+7. First try: the code check AND the AI fact check both run, so the one rewrite fixes ALL problems at once.
+8. The rewrite EDITS the first version (keeps what was right, changes only what the checker named, adds nothing).
+9. A story that failed is NOT paid for again with the same outlets (data/ai_failed.json, kept 3 days). It gets one
+   more try only when a new outlet reports it, or when the writing rules change (`PROMPT_V` in brief.py, now 3).
+10. Medium thinking stays (Mak, 11 Dec): his view is that full thinking costs much more for the same quality.
+Review: Mak checks results from the 11 Dec 14:47 run until Sunday 13 Dec, then we align again. Measure per day
+in data/ai_usage.json: published ÷ tried (11 Dec morning: 2 of 12 = 17%) and $ per published story (10 Dec $0.085;
+6–8 Dec about $0.02).
+
 ## Speed — like Facebook / Bluesky (Mak, 10 Dec 11:08)
 - Opening the site: the phone keeps the last feed, account, counts (localStorage `kan_snap`, only for the same
   signed-in session; cleared on sign-out) and a copy of the site + stories files (service worker `sw.js`). The page

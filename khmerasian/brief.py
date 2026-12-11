@@ -23,6 +23,8 @@ import os
 import re
 import urllib.error
 import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 from .common import log
 
@@ -41,9 +43,20 @@ Return JSON with exactly these keys:
 - "title_en": a clear English headline
 - "brief_km": 3 to 5 short sentences in Khmer: what happened, who, where, when (only if given)
 - "brief_en": the same in English
-The LAST sentence of each brief says what this means for people in Cambodia or Southeast Asia. If the text gives
-no real link to Cambodia or the region, do not write a "no direct link reported yet" sentence: end with another
-key point for the reader instead (tip 1 below). Do not invent a link.
+"What this means" (Mak, 11 Dec 2026): the LAST sentence says what the news means for people in Cambodia or Southeast
+Asia ONLY when there is a real link, and only one of these two kinds:
+  a) the outlets say it; or
+  b) a well-known, certain fact links it, e.g. "Cambodia uses the US dollar widely, so a US Federal Reserve rate rise
+     can make dollar loans in Cambodia more expensive", or "Cambodia is an ASEAN member, so the new ASEAN rule
+     applies to it". Write the fact plainly and use "can/may": never predict ("will…").
+Global news gets this sentence only when it strongly affects the world economy or people in the region.
+NEVER write empty sentences such as "this highlights…", "this reflects…", "this marks a milestone…", "this
+underlines…", "this shows the importance of…", and never a "no direct link reported yet" sentence. If there is no
+real link, end with another key point from the outlets instead (tip 1 below).
+Length: 3 to 5 SHORT sentences. When the outlets give few details, each sentence still gives a DIFFERENT fact from
+them (who, what, where, when, how much, what happens next as reported); background in brackets helps the reader.
+Khmer: write dates, months and number words in Khmer (ថ្ងៃទី៧ ខែធ្នូ, ៧,៥ ពាន់លានដុល្លារ, ៩១៩ លានដុល្លារ); leave no English
+word untranslated except names and short forms. Use official names exactly as in NAMES.
 
 Mak's 4 tips (9 Dec 2026):
 1. No repeating: each sentence gives the reader a new key point. Do not restate the headline, do not write a sentence
@@ -82,7 +95,10 @@ List every problem:
 Background in brackets (what a company or organisation is and where it comes from, what an acronym or group name
 means) may come from general knowledge: accept it when it is correct and well known; list it as a problem if it is
 wrong or you are not sure. Everything outside the brackets must be in the sources.
-A sentence about what the story means for Cambodia or the region is allowed only if the sources support it.
+A sentence about what the story means for Cambodia or the region is allowed when the sources support it, OR when it
+states a well-known, certain fact as the link (e.g. Cambodia uses the US dollar widely; Cambodia is an ASEAN member)
+worded with "can/may". List it as a problem when it predicts ("will…"), is an empty phrase ("this highlights /
+reflects / marks / underlines…"), or the link is not certain.
 
 Return JSON: {{"ok": true or false, "problems": ["...", "..."]}}  (ok is true only when there are no problems)
 {names}
@@ -338,6 +354,29 @@ def names_block(names: list[dict]) -> str:
     return f"\nNAMES: when one of these people or bodies is in the story, write the name exactly like this (Khmer = English):\n{lines}\n"
 
 
+PROMPT_V = 3   # bump when the writing rules change: stories that failed under older rules get one more chance (11 Dec)
+FAILED = Path(__file__).resolve().parent.parent / "data" / "ai_failed.json"
+
+
+def today() -> str:
+    return datetime.now(timezone(timedelta(hours=7))).strftime("%Y-%m-%d")
+
+
+def _load_failed() -> dict:
+    try:
+        d = json.loads(FAILED.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {}
+    return {k: v for k, v in d.items() if v.get("day", "") >= (datetime.now() - timedelta(days=3)).strftime("%Y-%m-%d")}
+
+
+def _save_failed(d: dict) -> None:
+    try:
+        FAILED.write_text(json.dumps(d, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
+    except Exception as e:  # noqa: BLE001
+        log.warning("Could not save %s: %s", FAILED, e)
+
+
 CHECK_V = 2    # bump when the check rules change: published summaries are checked again (4 Dec: word strength, TERMS)
 
 
@@ -386,9 +425,13 @@ def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> in
                  for phrase in (v.get("en") or []) + [v.get("label", "")] for w in str(phrase).split()]
     done = 0
     report = report if report is not None else []
+    failed = _load_failed()
     for s in stories:
         if s.get("brief_km") or s.get("ai_failed", 0) >= 2 or done >= bc.get("max_per_run", 20):
             continue
+        f = failed.get(s["key"])
+        if f and f.get("v") == PROMPT_V and len(s["refs"]) <= f.get("refs", 0):
+            continue                                 # failed before with the same outlets: do not pay again (11 Dec)
         if usage_today(cfg)["usd"] >= bc.get("daily_budget_usd", 1.0):
             if not any("budget" in x for x in report):
                 report.append(f"💰 Daily AI budget (${bc.get('daily_budget_usd', 1.0):.2f}) reached: no more summaries today")
@@ -413,17 +456,22 @@ def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> in
                 break
             out = {k: out[k].strip() for k in ("title_km", "title_en", "brief_km", "brief_en")}
             probs = code_check(out, s["refs"], names, countries)
-            if not probs:
+            if not probs or attempt == 1:
+                # 11 Dec: on the first try the AI check runs even when the code check failed, so the one rewrite
+                # fixes ALL problems at once (before, it fixed a name and then failed on something new)
                 try:
-                    probs = ai_check(model_used, key, items, out, nb)
+                    probs = probs + ai_check(model_used, key, items, out, nb)
                 except Exception as e:  # noqa: BLE001  (no check = no publish)
-                    probs = [f"the fact check could not run ({e.__class__.__name__})"]
+                    probs = probs + [f"the fact check could not run ({e.__class__.__name__})"]
             if not probs:
                 result = (out, model_used, attempt)
                 break
             log.info("Summary check failed (try %d) for %s: %s", attempt, s["key"], "; ".join(probs))
-            fix = ("\nA first version had these problems. Write it again WITHOUT them; leave a detail out if the "
-                   "sources do not support it:\n" + "\n".join(f"- {p}" for p in probs[:8]) + "\n")
+            first = "\n".join(f"{k}: {out[k]}" for k in ("title_km", "title_en", "brief_km", "brief_en"))
+            fix = ("\nYour first version is below, with the fact checker's problems. EDIT it: keep every sentence that "
+                   "was right, change only what the problems name, and leave a detail out if the sources do not "
+                   "support it. Do not add anything new.\nProblems:\n" + "\n".join(f"- {p}" for p in probs[:8]) +
+                   "\nFirst version:\n" + first + "\n")
         if result:
             out, model_used, attempt = result
             s.update(out, ai=model_used, checked=True, check_v=CHECK_V)
@@ -432,7 +480,10 @@ def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> in
             report.append(f"✅ {title}" + (" (rewritten once)" if attempt == 2 else ""))
         else:
             s["ai_failed"] = s.get("ai_failed", 0) + 1
+            if out:
+                failed[s["key"]] = {"refs": len(s["refs"]), "v": PROMPT_V, "day": today()}
             why = probs[0] if out and probs else "the AI did not answer"
             report.append(f"❌ {title} — headline only: {why}")
+    _save_failed(failed)
     log.info("AI summaries written and checked: %d", done)
     return done

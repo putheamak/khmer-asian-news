@@ -333,8 +333,9 @@ def test_code_check_numbers_and_names():
     assert code_check(dict(good, brief_km="កើន ៣០%។"), refs) == ["number 30 is not in the sources"]
 
 
-def test_failed_check_rewrites_once_then_headline_only(monkeypatch):
+def test_failed_check_rewrites_once_then_headline_only(monkeypatch, tmp_path):
     import khmerasian.brief as B
+    monkeypatch.setattr(B, "FAILED", tmp_path / "ai_failed.json")
     calls = {"n": 0}
     def fake(model, key, prompt):
         calls["n"] += 1
@@ -347,7 +348,11 @@ def test_failed_check_rewrites_once_then_headline_only(monkeypatch):
     assert B.add_briefs([s], {}, report) == 0
     assert calls["n"] == 2 and "brief_en" not in s and s["ai_failed"] == 1      # one rewrite, then headline only
     assert report[0].startswith("❌") and "99" in report[0]
-    # the checker AI can also stop it, and a story that failed twice is not tried again
+    # 11 Dec: same outlets again = not paid for again (no AI call)
+    calls["n"] = 0
+    assert B.add_briefs([s], {}, report) == 0 and calls["n"] == 0 and s["ai_failed"] == 1
+    # a new outlet gives it one more try; the checker AI can also stop it, and a story that failed twice is not tried again
+    s["refs"].append({"source": "Fresh News", "title": "Rice exports rise 20%"})
     monkeypatch.setattr(B, "_call", lambda *a: {"title_km": "ក", "title_en": "Rice", "brief_km": "ខ។", "brief_en": "Exports rose 20%."})
     monkeypatch.setattr(B, "ai_check", lambda *a: ["cause not in sources"])
     B.add_briefs([s], {}, report)
@@ -656,3 +661,20 @@ def test_code_check_false_alarms_11_dec():
     assert code_check(dict(g, brief_en="Claim.", brief_km="៧,៥ ពាន់លាន។"), R("$7.5 billion claim")) == []
     assert code_check(dict(g, brief_en="It said Goldman Sachs agreed."), R("Thailand raises fees")) != []
     assert code_check(dict(g, brief_en="Up 25%."), R("Exports up 20%")) == ["number 25 is not in the sources"]
+
+
+def test_rewrite_edits_first_version_and_gets_all_problems(monkeypatch, tmp_path):
+    """11 Dec: the first try gets the code check AND the AI check; the rewrite sees the first version to edit."""
+    import khmerasian.brief as B
+    monkeypatch.setattr(B, "FAILED", tmp_path / "f.json")
+    prompts, checks = [], []
+    def fake(model, key, prompt):
+        prompts.append(prompt)
+        return {"title_km": "ក", "title_en": "Rice", "brief_km": "ខ។", "brief_en": "Exports rose 99%." if len(prompts) == 1 else "Exports rose 20%."}
+    monkeypatch.setattr(B, "_call", fake)
+    monkeypatch.setattr(B, "ai_check", lambda *a: checks.append(1) or (["this highlights… is empty"] if len(checks) == 1 else []))
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    s = {"key": "c", "title": "Rice exports rise 20%", "refs": [{"source": "KT", "title": "Rice exports rise 20%"}]}
+    assert B.add_briefs([s], {}, []) == 1
+    assert "number 99" in prompts[1] and "this highlights" in prompts[1] and "First version:" in prompts[1]
+    assert "Exports rose 99%." in prompts[1] and "never predict" in prompts[0]
