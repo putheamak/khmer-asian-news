@@ -243,6 +243,12 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
   Oman–Singapore, Maybank; marked `rewrite` in docs/radar.json) for Mak to check, Khmer first. The Singapore deposit-
   rates story was not rewritten: it leaves the site at 14:47 (financial tips).
 
+## Khmer wording changes by Mak (11 Dec 23:20) — Khmer only, English unchanged
+- Story edit box button: «រក្សាទុក» (key `edSave`; the profile set-up keeps «រក្សាទុកប្រវត្តិរូប»).
+- AI label under summaries: «ការសង្ខេបដោយ AI អាចមានកំហុសឆ្គង សូមផ្ទៀងផ្ទាត់ជាមួយចំណងជើងប្រភពខាងក្រោម».
+- Topic photo label: «រូបតំណាង (មិនមែនរូបព្រឹត្តិការណ៍)». The Policy page still quotes the old label name
+  «រូបភាពបង្ហាញប្រធានបទ» (Mak's own Policy text) — asked Mak whether to update it.
+
 ## Khmer wording: «យើងខ្ញុំ» (Mak, 9 Dec 12:23)
 - When the site speaks about itself, write «យើងខ្ញុំ», never «យើង» — on every page, menu, button and message.
   The only «យើង» kept: «តើមានន័យយ៉ាងណាសម្រាប់យើង?» on radar stories, where "us" means all Cambodians incl. the reader.
