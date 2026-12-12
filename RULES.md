@@ -451,6 +451,8 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
   Order: a new order every day (Cambodia date), the same for everyone all day, better videos more often near the top.
 - Bayon grid (Mak, 12 Dec 20:31, measured): «វីដេអូខ្លី» and «ឯកសារ» use the same grid on screens ≥700px — 3 per
   row, 12px gap, edges in line with the chips (at 1384px: cards 181px, edges 409–975). Live streams are left out.
+- Bayon name and icon (Mak, 12 Dec 20:35): Khmer menu/page name «បណ្ណាល័យបាយ័ន» (English stays "Bayon"). Icon = our own
+  line drawing of a Bayon face tower (stepped tiers, smiling face), drawn by hand in code — not a photo, not AI-made.
 - YouTube answers GitHub's servers with "503" on most feed requests and a "not a bot" wall on the playability check
   (the Watch page has the same problem). Bayon retries the feed; the real fix is the free YOUTUBE_API_KEY secret
   (Google Cloud → enable "YouTube Data API v3" → API key → GitHub secret YOUTUBE_API_KEY): it also gives length,
