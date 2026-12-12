@@ -603,3 +603,5 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   `html{scrollbar-gutter:stable}` keeps the place for the scrollbar on every page. Measure on a new page.
 - «សម្រាប់អ្នក» order (explained 12 Dec): score = outlets×0.6 (max 8) + topics you read + our own story 2 + official
   0.5 − 1 point per 4 hours of age. So a 7-outlet story 6h old sits above a 1-outlet story 2h old. «ថ្មីបំផុត» = time only.
+- Taprom (Mak, 12 Dec 21:41): "Taprom" is the site's domain; the compass logo belongs to it. Tomorrow (13 Dec): move
+  the site to the Taprom domain and finish the remaining design tasks. Also 13 Dec: the AI summary trial review.
