@@ -1808,8 +1808,11 @@ function screenSig(){return JSON.stringify([ME&&[ME.id,ME.name,ME.photo,ME.setup
 const SNAP=useSnap();let SIG0="";
 BOOTING=!thread&&!SNAP;render();
 if(LIVE&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-const radarIn=fetch("radar.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.stories)&&j.stories.length)takeRadar(j)}).catch(()=>{});
-const sportIn=fetch("sport.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j){const have=new Set(POSTS.map(p=>p.id));POSTS=POSTS.concat(bsdPosts(j).filter(p=>!have.has(p.id)))}paintBell()}).catch(()=>{});
+// 12 Dec: a file that arrives after the first drawing (slow network) is drawn too — before, the Bang Sport Daily
+// briefs showed on one refresh and not on the next; the page is redrawn only when the reader is at the top
+const lateDraw=()=>{if(BOOTED&&!thread&&!CMP&&scrollY<80&&["home","talk","feeds","page"].includes(view))render()};
+const radarIn=fetch("radar.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.stories)&&j.stories.length){const n=POSTS.length;takeRadar(j);if(POSTS.length>n)lateDraw()}}).catch(()=>{});
+const sportIn=fetch("sport.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j){const have=new Set(POSTS.map(p=>p.id));const add=bsdPosts(j).filter(p=>!have.has(p.id));POSTS=POSTS.concat(add);if(add.length)lateDraw()}paintBell()}).catch(()=>{});
 const postsIn=initPosts(true);
 // with a snapshot the feed is drawn as soon as the stories file is in (it comes from the phone's copy: instant)
 Promise.race([Promise.all(SNAP?[radarIn,sportIn]:[radarIn,postsIn,sportIn]),new Promise(r=>setTimeout(r,SNAP?1200:4000))]).then(()=>{BOOTING=false;

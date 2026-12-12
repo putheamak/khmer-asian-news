@@ -130,6 +130,12 @@ When Mak gives a new rule, add it here (with the date) in the same session.
   docs/sport.json, shown by the "Bang Sport Daily" account with "សង្ខេបដោយ AI ពីអត្ថបទ Bang Sport Daily", the
   article's own credited photo and a "read the full article" link. Mak can correct it with ⋯ → ✏️. The radar still
   never picks up sport. Topic counts include readers' posts.
+- Stories written by Claude (asked 12 Dec 18:41): (1) Bang Sport Daily briefs in docs/sport.json (Svay Rieng–Hanoi,
+  Crown–Svay), shown by the Bang Sport Daily account, label «សង្ខេបដោយ AI ពីអត្ថបទ Bang Sport Daily», topic #កីឡា; kept
+  until removed from the file. (2) Radar summaries rewritten by Claude on 9 Dec (ai = claude-… in docs/radar.json:
+  Oman–Singapore, judges, Maybank), same AI label as Gemini's; they stay 14 days like all radar stories (archive_days).
+  12 Dec fix: a file that arrived after the first drawing (slow network) was never drawn → they showed on one
+  refresh and not the next; now the page redraws (only when the reader is at the top).
 - App-like, no refresh button (7 Dec): the reader's own changes show at once everywhere (e.g. a new name on all their
   posts); every minute and on returning to the tab the site quietly syncs counts and story edits in place, new
   posts/stories come via "↑ ប៉ុស្តិ៍ថ្មី"; pull down at the top refreshes without reloading; a newly published
