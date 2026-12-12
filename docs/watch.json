@@ -1,7 +1,7 @@
 {
- "date": "2026-12-11",
+ "date": "2026-12-12",
  "opens": "19:00",
- "updated": "2026-12-11T11:49+00:00",
+ "updated": "2026-12-12T04:27+00:00",
  "picks": [
   {
    "id": "6rAzlP1a2wA",
@@ -140,9 +140,9 @@
    "host": null
   },
   {
-   "id": "TheGeneral_201312",
+   "id": "TheGeneral720p1926",
    "title": "The General (1926)",
-   "link": "https://archive.org/details/TheGeneral_201312",
+   "link": "https://archive.org/details/TheGeneral720p1926",
    "channel": "Internet Archive · Hollywood classic",
    "country": "us",
    "kind": "film",
@@ -201,7 +201,7 @@
   }
  ],
  "previous": {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "picks": [
    {
     "id": "6rAzlP1a2wA",
@@ -211,7 +211,7 @@
     "country": "hk",
     "kind": "series",
     "khmer_made": false,
-    "published": "2026-12-10T11:40:10+00:00",
+    "published": "2026-12-11T11:40:06+00:00",
     "total": 30,
     "complete": false,
     "episodes": [
@@ -324,15 +324,25 @@
       "n": 22,
       "id": "YbjGfMSL8HM",
       "title": "[ENG SUB] បងស្រីធំប្រឡូកពិភពគុន (Apple Colada) 22/30 | រឿងភាគហុងកុងនិយាយភាសាខ្មែរ #TVBCambodiaDrama"
+     },
+     {
+      "n": 23,
+      "id": "f7aqguBCMPs",
+      "title": "[ENG SUB] បងស្រីធំប្រឡូកពិភពគុន (Apple Colada) 23/30 | រឿងភាគហុងកុងនិយាយភាសាខ្មែរ #TVBCambodiaDrama"
+     },
+     {
+      "n": 24,
+      "id": "k5Apod7uTPI",
+      "title": "[ENG SUB] បងស្រីធំប្រឡូកពិភពគុន (Apple Colada) 24/30 | រឿងភាគហុងកុងនិយាយភាសាខ្មែរ #TVBCambodiaDrama"
      }
     ],
     "audio": "km",
     "host": null
    },
    {
-    "id": "ThePhantomOfTheOpera_364",
-    "title": "The Phantom of the Opera (1925)",
-    "link": "https://archive.org/details/ThePhantomOfTheOpera_364",
+    "id": "TheGeneral_201312",
+    "title": "The General (1926)",
+    "link": "https://archive.org/details/TheGeneral_201312",
     "channel": "Internet Archive · Hollywood classic",
     "country": "us",
     "kind": "film",
@@ -345,6 +355,36 @@
     "host": "archive"
    },
    {
+    "id": "tJqhOtUIucM",
+    "title": "The Emperor Returns | Marvel Rivals Season 12 Trailer | Marvel Rivals",
+    "link": "https://www.youtube.com/watch?v=tJqhOtUIucM",
+    "channel": "Marvel Entertainment",
+    "country": "us",
+    "kind": "trailer",
+    "khmer_made": false,
+    "published": "2026-12-11T03:02:19+00:00",
+    "total": null,
+    "complete": null,
+    "episodes": null,
+    "audio": "en",
+    "host": null
+   },
+   {
+    "id": "M34P44nuRRc",
+    "title": "How To Train Your Dragon 2 | Official Trailer",
+    "link": "https://www.youtube.com/watch?v=M34P44nuRRc",
+    "channel": "Universal Pictures",
+    "country": "us",
+    "kind": "trailer",
+    "khmer_made": false,
+    "published": "2026-12-10T16:02:15+00:00",
+    "total": null,
+    "complete": null,
+    "episodes": null,
+    "audio": "en",
+    "host": null
+   },
+   {
     "id": "lbnbHkpQRPw",
     "title": "Sonic the Hedgehog 4 | Official Trailer (2027 movie)",
     "link": "https://www.youtube.com/watch?v=lbnbHkpQRPw",
@@ -353,36 +393,6 @@
     "kind": "trailer",
     "khmer_made": false,
     "published": "2026-12-09T14:00:04+00:00",
-    "total": null,
-    "complete": null,
-    "episodes": null,
-    "audio": "en",
-    "host": null
-   },
-   {
-    "id": "DC8LYmFn3TY",
-    "title": "THE SPIRAL | Official Trailer",
-    "link": "https://www.youtube.com/watch?v=DC8LYmFn3TY",
-    "channel": "Warner Bros. Pictures",
-    "country": "us",
-    "kind": "trailer",
-    "khmer_made": false,
-    "published": "2026-12-08T19:12:52+00:00",
-    "total": null,
-    "complete": null,
-    "episodes": null,
-    "audio": "en",
-    "host": null
-   },
-   {
-    "id": "pDFKv81BxFU",
-    "title": "Spider-Man: Beyond the Spider-Verse - Official Trailer",
-    "link": "https://www.youtube.com/watch?v=pDFKv81BxFU",
-    "channel": "Sony Pictures",
-    "country": "us",
-    "kind": "trailer",
-    "khmer_made": false,
-    "published": "2026-12-07T08:01:15+00:00",
     "total": null,
     "complete": null,
     "episodes": null,
@@ -411,6 +421,7 @@
   "the-phantom-of-the-opera-1925_202505",
   "silent-the-phantom-of-the-opera",
   "The_General_Buster_Keaton",
-  "TheGeneral_201312"
+  "TheGeneral_201312",
+  "TheGeneral720p1926"
  ]
 }
