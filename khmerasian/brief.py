@@ -43,6 +43,10 @@ Return JSON with exactly these keys:
 - "title_en": a clear English headline
 - "brief_km": 3 to 5 short sentences in Khmer: what happened, who, where, when (only if given)
 - "brief_en": the same in English
+- "photo_words": 2 or 3 plain English words to search a free stock-photo library for ONE neutral photo of the
+  story's TOPIC (not the event): no names of people, companies or brands, no violence, no flags (e.g. "rice field
+  harvest", "airport plane", "bank building"). Answer "none" if the story is about a specific culture, tradition,
+  ceremony, religion or people (a stock photo from another country would misrepresent it).
 "What this means" (Mak, 11 Dec 2026): the LAST sentence says what the news means for people in Cambodia or Southeast
 Asia ONLY when there is a real link, and only one of these two kinds:
   a) the outlets say it; or
@@ -459,6 +463,7 @@ def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> in
                     break
             if not out:
                 break
+            pw = str(out.get("photo_words") or "").strip().lower()   # photo search words from the same call (12 Dec)
             out = {k: out[k].strip() for k in ("title_km", "title_en", "brief_km", "brief_en")}
             probs = code_check(out, s["refs"], names, countries)
             if not probs or attempt == 1:
@@ -481,6 +486,10 @@ def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> in
             out, model_used, attempt = result
             s.update(out, ai=model_used, checked=True, check_v=CHECK_V)
             s.pop("ai_failed", None)
+            w = re.sub(r"[^a-z ]", "", pw)[:40].strip()
+            from .photos import BAD_WORDS
+            if w == "none" or (w and not BAD_WORDS.search(w)):     # saves the photo step's own word call (Mak, 12 Dec)
+                s.setdefault("photo_words", w)
             done += 1
             report.append(f"✅ {title}" + (" (rewritten once)" if attempt == 2 else ""))
         else:

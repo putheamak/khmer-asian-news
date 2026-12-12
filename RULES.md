@@ -433,6 +433,9 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
 - Ranking (12 Dec): knowledge does not go stale — age costs at most 1 point; Khmer videos +1 (Khmer-first site);
   trusted (A) +2; then views per day. On the site: at most 100 per channel and 40 per channel+topic; 600 in all.
   News broadcasts («កម្មវិធីព័ត៌មាន…») are never in Bayon, even inside a chosen playlist (skip_words).
+- Bayon layout (Mak, 12 Dec 18:28): screens ≥700px show Shorts as a grid (3 per row on a PC) instead of one tall
+  player; phones keep the swipe player. On a mouse computer the chip rows wrap (a mouse cannot swipe them).
+  Order: a new order every day (Cambodia date), the same for everyone all day, better videos more often near the top.
 - YouTube answers GitHub's servers with "503" on most feed requests and a "not a bot" wall on the playability check
   (the Watch page has the same problem). Bayon retries the feed; the real fix is the free YOUTUBE_API_KEY secret
   (Google Cloud → enable "YouTube Data API v3" → API key → GitHub secret YOUTUBE_API_KEY): it also gives length,
@@ -530,7 +533,8 @@ $0.035 per published story). Two more false alarms fixed: a spelled-out short fo
 ("China Greater Bay Area" = GBA) and an official name with a plain word before it or its short form in brackets
 («អង្គការ យូណេស្កូ (UNESCO)» = «យូណេស្កូ»). Headline repeats (padding to 3 sentences) left for the Sunday review.
 Photos cost about 3% of Gemini spend (12 Dec): Mak wants photo cost cut 20–30% per summary without losing unique
-photos — Claude proposed the writer giving the photo search words in the same call (to confirm with Mak).
+photos — built 12 Dec 18:28 (Mak: go ahead): the writer gives the photo search words (or "none") in the same call,
+  so the photo step's own word call is skipped (about half the photo calls). The fit check stays; photos stay unique.
 Fallback agreed by Mak (11 Dec 13:32), decided at the Sunday 13 Dec review:
 11. If the trial still costs more per published story than 6–8 Dec (about $0.02) AND quality is lower, go BACK to
     the 6–8 Dec way: writer/checker wording of commit 9f33b6b (brief.py PROMPT and CHECK, before Mak's 4 tips of
