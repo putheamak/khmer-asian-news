@@ -141,6 +141,45 @@ def api_details(ids: list[str]) -> dict:
     return out
 
 
+def fetch_feed(cid: str, tries: int = 4) -> bytes:
+    """The channel's video list. With the YOUTUBE_API_KEY secret: YouTube's API (reliable, 50 newest). Without it:
+    the free feed, tried again a few times — YouTube often answers cloud servers with '503' (12 Dec)."""
+    if os.environ.get("YOUTUBE_API_KEY"):
+        try:
+            return api_feed(cid)
+        except Exception as e:  # noqa: BLE001
+            log.warning("Bayon API list failed for %s: %s — trying the free feed", cid, e)
+    import time
+    last = None
+    for i in range(tries):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}",
+                                                                 headers={"User-Agent": UA}), timeout=25).read()
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep((3, 8, 20, 30)[min(i, 3)])
+    raise last
+
+
+def api_feed(cid: str) -> bytes:
+    """The 50 newest uploads through the YouTube Data API, written as a feed so one reader handles both."""
+    import urllib.parse
+    from xml.sax.saxutils import escape
+    q = {"part": "snippet", "maxResults": 50, "playlistId": "UU" + cid[2:], "key": os.environ["YOUTUBE_API_KEY"]}
+    d = json.loads(urllib.request.urlopen("https://www.googleapis.com/youtube/v3/playlistItems?" + urllib.parse.urlencode(q), timeout=25).read())
+    entries = []
+    for it in d.get("items") or []:
+        sn = it.get("snippet") or {}
+        vid = (sn.get("resourceId") or {}).get("videoId")
+        if not vid or sn.get("title") in ("Private video", "Deleted video"):
+            continue
+        entries.append(f'<entry><yt:videoId>{vid}</yt:videoId><title>{escape(sn.get("title", ""))}</title>'
+                       f'<link rel="alternate" href="https://www.youtube.com/watch?v={vid}"/><published>{sn.get("publishedAt", "")}</published>'
+                       f'<media:group><media:description>{escape(sn.get("description", "")[:600])}</media:description></media:group></entry>')
+    return ('<?xml version="1.0" encoding="UTF-8"?><feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" '
+            'xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">' + "".join(entries) + "</feed>").encode()
+
+
 def score(v: dict, now: datetime) -> float:
     """Ranking: trusted channels first, then how much people watch it per day, then how new it is."""
     try:
@@ -178,8 +217,7 @@ def run(cfg_all: dict, fetch=None, playable=None, short=None) -> dict:
             continue
         chans[name] = cid
         try:
-            raw = fetch(cid) if fetch else urllib.request.urlopen(urllib.request.Request(
-                f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}", headers={"User-Agent": UA}), timeout=25).read()
+            raw = (fetch or fetch_feed)(cid)
         except Exception as e:  # noqa: BLE001
             log.warning("Bayon feed failed %s: %s", name, e)
             continue
