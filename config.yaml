@@ -522,7 +522,7 @@ bayon:
   library_max: 1500      # videos kept in data/bayon.json (knowledge does not expire)
   channels:
     # --- starting list proposed by Claude (12 Dec) — Mak to confirm A/B ---
-    - {name: "RFI ខេមរភាសា / RFI Khmer", handle: "@RFIKhmer", tier: A, lang: km, topic: science}
+    - {name: "RFI ខេមរភាសា / RFI Khmer", handle: "@RFI_Km", tier: A, lang: km, topic: science, only_topic_words: true}   # mostly daily news: only videos whose titles match a knowledge topic
     - {name: "VOA Khmer", handle: "@VOAKhmer", tier: A, lang: km, topic: economy, disabled: true}   # 12 Dec: this @handle is an old account (news from 2011): find the right one
     - {name: "NASA", handle: "@NASA", tier: A, lang: en, topic: space}
     - {name: "European Space Agency", handle: "@EuropeanSpaceAgency", tier: A, lang: en, topic: space}
@@ -539,11 +539,14 @@ bayon:
     - {name: "Your Perspective", handle: "@yourperspectivekh", tier: B, lang: km, topic: space}
     - {name: "កំពូលមនុស្ស", handle: "@thegreatpeople.official", tier: B, lang: km, topic: history}
     - {name: "VANNY Reading", handle: "@bunvannytc", tier: B, lang: km, topic: history}
+    # --- added by Mak 12 Dec 16:06 ---
+    - {name: "Business Cambodia", handle: "@business-cambodia", tier: B, lang: km, topic: economy}   # entrepreneurship + history; says it reposts others' videos: check each
+    - {name: "បុរាណកាល", handle: "@បុរាណកាល", tier: B, lang: km, topic: history}   # Khmer history
   topic_words:
     space: [space, planet, nasa, moon, mars, galaxy, star, universe, earth, asteroid, telescope, ភពផែនដី, ភពក្រៅ, ភពព្រះ, អវកាស, ព្រះច័ន្ទ, ព្រះអង្គារ, ចក្រវាល, ផ្កាយ, ព្រះអាទិត្យ, គ្រាប់ផ្កាយ]   # not «ភព» alone: it is inside «ពិភពលោក»
     science: [science, physics, chemistry, biology, brain, body, ocean, climate, វិទ្យាសាស្ត្រ, រូបវិទ្យា, គីមី, ជីវវិទ្យា, ខួរក្បាល, រាងកាយ, មហាសមុទ្រ, អាកាសធាតុ]
     history: [history, ancient, empire, war, angkor, khmer empire, king, biography, founder, ប្រវត្តិ, ប្រវត្តិសាស្ត្រ, បុរាណ, អាណាចក្រ, អង្គរ, សង្គ្រាម, ព្រះមហាក្សត្រ, ជីវប្រវត្តិ, ស្ថាបនិក, មហាសេដ្ឋី, ជានរណា]
-    economy: [economy, economic, gdp, trade, market, inflation, investment, bank, សេដ្ឋកិច្ច, ពាណិជ្ជកម្ម, ទីផ្សារ, អតិផរណា, វិនិយោគ, ធនាគារ]
+    economy: [economy, economic, gdp, trade, market, inflation, investment, bank, business, entrepreneur, startup, សេដ្ឋកិច្ច, ពាណិជ្ជកម្ម, ទីផ្សារ, អតិផរណា, វិនិយោគ, ធនាគារ, សហគ្រិន, អាជីវកម្ម, ជំនួញ, ការរកស៊ី]
     tech: [technology, ai, artificial intelligence, robot, drone, chip, computer, internet, smartphone, បច្ចេកវិទ្យា, បញ្ញាសិប្បនិម្មិត, រ៉ូបូត, ដ្រូន, កុំព្យូទ័រ]
     discovery: [discovery, discovered, invention, explorer, mystery of, nature, wildlife, animal, ការរកឃើញ, រកឃើញ, ការច្នៃប្រឌិត, ធម្មជាតិ, សត្វ]
     sport: [science of sport, sport history, olympic history, athlete training, កីឡា]
@@ -551,4 +554,5 @@ bayon:
     ខ្មោច, ហោរាសាស្ត្រ, រាសី, ឆ្នោត, ទស្សន៍ទាយ, ទ្រឹស្តីឃុបឃិត, 18+, sexy, ស៊ិចស៊ី]
   ai_made_words: [ai generated, ai-generated, made with ai, created with ai, "#aiart", "#aianimation", ai animation, sora ai, midjourney]
   sport_news_words: [highlights, full match, live, vs, score, goal, ប្រកួត, ផ្ទាល់]
+  news_words: [ការផ្សាយកម្មវិធីព័ត៌មាន, ព័ត៌មានពេលរាត្រី, ព័ត៌មានប្រចាំថ្ងៃ, គណបក្ស, សមាជិកបក្ស, បោះឆ្នោត, live, ផ្សាយផ្ទាល់, news]   # only_topic_words channels
   hide: []               # video ids to keep off Bayon

@@ -68,3 +68,13 @@ def test_run_writes_library_and_site(tmp_path, monkeypatch):
     out2 = bayon.run(c, fetch=lambda cid: feeds[cid], playable=lambda v: (_ for _ in ()).throw(AssertionError("checked again")) if v != "nasa0000002" else False)
     assert sorted(v["id"] for v in out2["videos"]) == sorted(ids)
     assert json.loads((tmp_path / "bayon.json").read_text())["videos"]
+
+
+def test_news_channel_gives_only_knowledge():
+    """RFI Khmer (12 Dec): only videos whose titles match a knowledge topic; never its news programmes or politics."""
+    c = cfg()
+    ch = {"name": "RFI", "tier": "A", "lang": "km", "topic": "science", "only_topic_words": True}
+    vids = bayon.parse_channel(ch, feed({"id": "rfi00000001", "title": "តើពិតជាអាចមានមនុស្សក្រៅភពមែនឬ? អវកាស"},
+                                        {"id": "rfi00000002", "title": "ការផ្សាយកម្មវិធីព័ត៌មានប្រចាំថ្ងៃរបស់វិទ្យុបារាំងអន្តរជាតិ RFI"},
+                                        {"id": "rfi00000003", "title": "លោក ហ៊ុន សែន ណែនាំសមាជិកបក្ស"}), c)
+    assert [v["id"] for v in vids] == ["rfi00000001"]

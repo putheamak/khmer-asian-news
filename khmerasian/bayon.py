@@ -88,7 +88,10 @@ def parse_channel(ch: dict, raw: bytes | str, cfg: dict) -> list[dict]:
             views = int((e.get("media_statistics") or {}).get("views") or 0)
         except (TypeError, ValueError):
             views = 0
-        topic = topic_of(f"{title} {desc[:300]}", cfg.get("topic_words", {}), ch.get("topic"))
+        # only_topic_words: a news channel (RFI Khmer) gives only videos whose own words match a knowledge topic
+        topic = topic_of(f"{title} {desc[:300]}", cfg.get("topic_words", {}), None if ch.get("only_topic_words") else ch.get("topic"))
+        if ch.get("only_topic_words") and any(has_word(title.lower(), w) for w in cfg.get("news_words", [])):
+            continue
         why = skip_reason(title, desc, cfg, topic)
         if why:
             log.info("Bayon skip %s (%s): %s", vid, why, title[:60])
@@ -252,7 +255,9 @@ def run(cfg_all: dict, fetch=None, playable=None, short=None) -> dict:
         if not ch or ch.get("disabled"):                      # a channel taken off the list leaves Bayon with its videos
             lib.pop(v["id"], None)
             continue
-        v["topic"] = topic_of(f"{v.get('title', '')} {v.get('desc', '')[:300]}", cfg.get("topic_words", {}), ch.get("topic")) or v.get("topic")
+        v["topic"] = topic_of(f"{v.get('title', '')} {v.get('desc', '')[:300]}", cfg.get("topic_words", {}), None if ch.get("only_topic_words") else ch.get("topic"))
+        if not v["topic"]:
+            lib.pop(v["id"], None)
     # library size: keep the best ones (knowledge does not expire)
     cap = int(cfg.get("library_max", 1500))
     for v in lib.values():
