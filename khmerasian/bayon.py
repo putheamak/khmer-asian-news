@@ -245,6 +245,14 @@ def run(cfg_all: dict, fetch=None, playable=None, short=None) -> dict:
         v.update(secs=d["secs"], views=max(v.get("views", 0), d["views"]))
         if v.get("short") is None:
             v["short"] = d["secs"] <= 180
+    # topics are worked out again on every run, so a better word list re-sorts the whole library (12 Dec)
+    chcfg = {c["name"]: c for c in cfg.get("channels", [])}
+    for v in list(lib.values()):
+        ch = chcfg.get(v.get("channel"))
+        if not ch or ch.get("off"):                      # a channel taken off the list leaves Bayon with its videos
+            lib.pop(v["id"], None)
+            continue
+        v["topic"] = topic_of(f"{v.get('title', '')} {v.get('desc', '')[:300]}", cfg.get("topic_words", {}), ch.get("topic")) or v.get("topic")
     # library size: keep the best ones (knowledge does not expire)
     cap = int(cfg.get("library_max", 1500))
     for v in lib.values():
