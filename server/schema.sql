@@ -313,3 +313,18 @@ CREATE TABLE IF NOT EXISTS comment_pages (
   comment_id INTEGER PRIMARY KEY,
   page_id    INTEGER NOT NULL
 );
+
+-- Page traffic light (Mak, 12 Dec): the Page carries responsibility for its posts. Green goes live, Yellow waits for
+-- another owner/admin of the same Page, Red is frozen for the editor. Each Page post the editor removes is a strike;
+-- 3 strikes in 30 days pause the Page until the editor resumes it.
+CREATE TABLE IF NOT EXISTS page_strikes (
+  page_id    INTEGER NOT NULL,
+  post_id    INTEGER NOT NULL,
+  created    INTEGER NOT NULL,
+  PRIMARY KEY (page_id, post_id)
+);
+CREATE TABLE IF NOT EXISTS page_freeze (
+  page_id    INTEGER PRIMARY KEY,
+  why        TEXT,
+  created    INTEGER NOT NULL
+);

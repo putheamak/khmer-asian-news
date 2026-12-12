@@ -373,6 +373,24 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
 - Database: new tables page_admins, post_pages, comment_pages (no column changes). Test: server test 20.
 - New Khmer wording written by Claude — Mak to check (change only the Khmer, his words).
 
+## Page traffic light — shared responsibility (Mak, 12 Dec 14:34; replaces "new member's Page post waits for the editor")
+- The editor cannot approve hundreds of Page posts a day. A Page carries responsibility for its posts; the system
+  checks every post and comment made as a Page (free word rules in server/src/index.js: RED_WORDS, YELLOW_WORDS,
+  POLITICAL, phone numbers, links — tune the lists there; AI checks can come later if Mak wants to pay for them):
+  - 🟢 GREEN — nothing risky found → live at once, whatever the writer's own trust.
+  - 🟡 YELLOW — political words, phone number, money-transfer/account words, drug/weapon words, a link to a website
+    other than the Page's own (shared Telegram/YouTube/TikTok/Facebook/Instagram/Bluesky posts are fine), or a
+    photo/video from a writer who is not trusted yet → waits for ANOTHER owner/admin of the same Page (bell
+    «បានផុសអ្វីមួយ ដែលរង់ចាំអ្នកពិនិត្យ», account → «ទំព័ររបស់ខ្ញុំ» → «ពិនិត្យ (n)» → «បង្ហាញ» / «លុប»). Nobody
+    approves their own post. A Page run by one person sends Yellow to the editor's queue.
+  - 🔴 RED — gambling/betting, scam promises, adult content, threats/hate → frozen at once for the editor; the owner
+    is told on the bell.
+- Strikes: every Page post the editor removes is a warning («ការព្រមាន n/3», owner told). 3 warnings in 30 days pause
+  the Page automatically (it cannot post or comment; owner told); the editor resumes it in Moderation → Pages
+  («បើកវិញ», warnings cleared).
+- People posting as themselves keep the old rules (new members' posts wait for the editor until trusted).
+- Khmer wording for this was written by Claude — Mak to check. Server test 21.
+
 ## Bayon «បាយ័ន» — video library of knowledge (agreed 12 Dec 13:38; build right after Create a Page Part 2)
 - A Reels/Shorts/TikTok-style page of knowledge videos: science, earth & space, history, economy, discoveries,
   technology & AI, drones, robots, sport knowledge — Khmer and English, about Cambodia and the world. Menu item

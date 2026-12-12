@@ -18,6 +18,77 @@ const POLITICAL = ["គណបក្ស", "បក្សប្រឆាំង", "�
 const PHONE = /(?:\+?855|\b0)[\s.-]?\d{2}[\s.-]?\d{3}[\s.-]?\d{3,4}\b|\b\d{3}[\s.-]?\d{3}[\s.-]?\d{3,4}\b/;
 const URL_IN_TEXT = /https?:\/\/|www\.|t\.me\/|\b[a-z0-9-]+\.(?:com|net|org|kh|me|ly|io|xyz)\b/i;
 
+// ---------- Page traffic light (Mak, 12 Dec) ----------
+// RED = clearly against the community rules → frozen at once for the editor. YELLOW = needs a second look → waits for
+// another owner/admin of the same Page (or the editor when one person runs the Page). Everything else is GREEN → live.
+// Free word rules for now (no AI cost); edit these lists to tune them.
+export const RED_WORDS = [
+  // gambling and betting (never on the site)
+  "casino", "betting", "sportsbook", "slot game", "online slot", "baccarat", "ភ្នាល់", "កាស៊ីណូ", "ល្បែងស៊ីសង", "បាការ៉ា",
+  // scam promises
+  "guaranteed profit", "double your money", "100% profit", "risk-free investment", "ចំណេញធានា", "ចំណេញ ១០០%", "លុយកើនទ្វេដង",
+  // adult content
+  "porn", "xxx", "sex video", "nude", "អាសអាភាស", "វីដេអូសិច",
+  // threats and hate
+  "i will kill", "kill them all", "សម្លាប់ចោល",
+];
+const YELLOW_WORDS = [
+  // money transfers and accounts
+  "transfer money", "send money", "account number", "aba pay", "aba:", "acleda:", "wing money", "ផ្ទេរប្រាក់", "ផ្ញើលុយ", "លេខគណនី",
+  // drugs, weapons, crime
+  "drug", "meth", "yaba", "weapon", "gun", "ថ្នាំញៀន", "គ្រឿងញៀន", "អាវុធ", "កាំភ្លើង",
+];
+const host = (u) => { try { return new URL(u).hostname.replace(/^(www|m|mobile|web)\./, ""); } catch { return ""; } };
+export function pageLight(post, page) {
+  const t = (post.text || "").toLowerCase();
+  const red = RED_WORDS.find((w) => t.includes(w));
+  if (red) return { light: "red", why: `red: "${red}"` };
+  if (POLITICAL.some((w) => t.includes(w))) return { light: "yellow", why: "political words" };
+  const y = YELLOW_WORDS.find((w) => t.includes(w));
+  if (y) return { light: "yellow", why: `"${y}"` };
+  if (PHONE.test(post.text || "")) return { light: "yellow", why: "phone number" };
+  // links: the Page's own website and shared posts from social networks are fine; other websites get a second look
+  const own = host(page.site);
+  const other = (u) => { const h = host(u); return h && h !== own && !h.endsWith("." + own); };
+  if (post.link && post.platform === "web" && other(post.link)) return { light: "yellow", why: "link to another website" };
+  const inText = (post.text || "").match(/https?:\/\/\S+/g) || [];
+  if (inText.some((u) => other(u) && !platformOf(u)?.match(/^(telegram|youtube|tiktok|facebook|instagram|bluesky)$/))) return { light: "yellow", why: "link to another website" };
+  return { light: "green", why: null };
+}
+async function pageTeam(env, pageId) {
+  const pg = await env.DB.prepare("SELECT owner FROM pages WHERE id = ?").bind(pageId).first();
+  const a = await env.DB.prepare("SELECT COUNT(*) AS n FROM page_admins WHERE page_id = ?").bind(pageId).first();
+  return (pg && pg.owner ? 1 : 0) + a.n;
+}
+// held_why for a Page post: "page check: …" (another admin of the Page decides), "yellow: …" (the editor, when one
+// person runs the Page) or "red: …" (the editor)
+async function pageHold(env, post, page) {
+  const l = pageLight(post, page);
+  if (l.light === "green") return null;
+  if (l.light === "red") return l.why;
+  return ((await pageTeam(env, page.id)) > 1 ? "page check: " : "yellow: ") + l.why;
+}
+// the editor removed a post made as a Page: a strike; the 3rd within 30 days pauses the Page (owner told)
+const STRIKES_TO_PAUSE = 3, STRIKE_DAYS = 30;
+async function pageStrike(env, postId) {
+  const pp = await env.DB.prepare("SELECT pp.page_id, pg.owner, pg.name_km FROM post_pages pp JOIN pages pg ON pg.id = pp.page_id WHERE pp.post_id = ?").bind(postId).first();
+  if (!pp) return;
+  await env.DB.prepare("INSERT OR IGNORE INTO page_strikes (page_id, post_id, created) VALUES (?, ?, ?)").bind(pp.page_id, postId, now()).run();
+  const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM page_strikes WHERE page_id = ? AND created > ?").bind(pp.page_id, now() - STRIKE_DAYS * DAY).first();
+  if (n.n >= STRIKES_TO_PAUSE) {
+    const ins = await env.DB.prepare("INSERT OR IGNORE INTO page_freeze (page_id, why, created) VALUES (?, ?, ?)").bind(pp.page_id, `${n.n} posts removed in ${STRIKE_DAYS} days`, now()).run();
+    if (ins.meta.changes && pp.owner) await notify(env, pp.owner, "page_paused", null, null, pp.name_km);
+  } else if (pp.owner) await notify(env, pp.owner, "page_strike", null, null, `${pp.name_km} · ${n.n}/${STRIKES_TO_PAUSE}`);
+}
+// tell the other owner/admins of the Page that a post waits for their check
+async function pageTeamNote(env, page, writer, story) {
+  const ids = [page.owner, ...(await env.DB.prepare("SELECT user_id FROM page_admins WHERE page_id = ?").bind(page.id).all()).results.map((r) => r.user_id)];
+  for (const u of new Set(ids)) if (u && u !== writer) await notify(env, u, "page_check", writer, story, page.name_km);
+}
+async function pageFrozen(env, pageId) {
+  return env.DB.prepare("SELECT why FROM page_freeze WHERE page_id = ?").bind(pageId).first();
+}
+
 // Cloudflare's timers (wrangler.toml [triggers]) start the scheduled jobs on GitHub, because GitHub's own timer
 // is often late or skips runs (Mak, 5 Dec 2026). The jobs skip themselves if they already ran recently.
 // Cloudflare's free plan allows only 5 timers per account (Bang Sport Daily uses some), so ONE hourly timer (:47) is used.
@@ -138,6 +209,8 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   if (m === "POST" && (mm = p.match(/^\/api\/me\/pages\/(\d+)\/admins$/))) return addPageAdmin(req, env, me, +mm[1]);
   if (m === "DELETE" && (mm = p.match(/^\/api\/me\/pages\/(\d+)\/admins\/(\d+)$/))) return removePageAdmin(env, me, +mm[1], +mm[2]);
   if (m === "POST" && (mm = p.match(/^\/api\/me\/pages\/(\d+)\/handover$/))) return handOver(req, env, me, +mm[1]);
+  if (m === "GET" && (mm = p.match(/^\/api\/me\/pages\/(\d+)\/queue$/))) return pageQueue(env, me, +mm[1]);
+  if (m === "POST" && (mm = p.match(/^\/api\/me\/pages\/(\d+)\/queue\/(posts|comments)\/(\d+)$/))) return pageQueueAction(req, env, me, +mm[1], mm[2], +mm[3]);
   if (m === "GET" && p === "/api/notifications") return listNotes(env, me);
   if (m === "POST" && p === "/api/chat/accept") { await env.DB.prepare("INSERT OR IGNORE INTO chat_ok (user_id, created) VALUES (?, ?)").bind(me.id, now()).run(); return json({ ok: true }); }
   if (m === "GET" && p === "/api/chats") return listChats(env, me);
@@ -303,6 +376,7 @@ async function createPost(req, env, me, ctx = { waitUntil: (p) => p }) {
   const db = env.DB;
   const asPage = body.as_page ? await pageRole(env, me, Number(body.as_page)) : null;      // Part 2: «Post as»
   if (body.as_page && !asPage) throw fail("you cannot post as this Page", 403);
+  if (asPage && await pageFrozen(env, asPage.page.id)) throw fail("this Page is paused by the editor; it cannot post for now", 423);
   const media = body.media_key ? await db.prepare("SELECT * FROM uploads WHERE key = ? AND user_id = ? AND post_id IS NULL")
     .bind(String(body.media_key), me.id).first() : null;
   if (body.media_key && !media) throw fail("the photo or video was not found, add it again");
@@ -313,11 +387,20 @@ async function createPost(req, env, me, ctx = { waitUntil: (p) => p }) {
   let why = isEditor(me, env) ? null : holdReason({ kind, text, link, platform }, trusted);
   // a photo/video from a reader who is not trusted yet waits for the editor (we host it, so we check it first)
   if (!why && media && !trusted) why = `new member's ${media.type}: editor checks it first`;
+  // a Page carries responsibility for its posts (Mak, 12 Dec): the traffic light decides, not the person's trust
+  if (asPage && !isEditor(me, env)) {
+    why = await pageHold(env, { text, link, platform }, asPage.page);
+    if (!why && media && !trusted) why = ((await pageTeam(env, asPage.page.id)) > 1 ? "page check: " : "yellow: ") + `new member's ${media.type}`;   // we host it: a second look
+  }
   const r = await db.prepare(`INSERT INTO posts (user_id, kind, text, link, platform, topic, status, held_why, created)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(me.id, kind, text, link, platform, topic, why ? "pending" : "public", why, now()).run();
   if (media) await db.prepare("UPDATE uploads SET post_id = ? WHERE key = ?").bind(r.meta.last_row_id, media.key).run();
   const id = r.meta.last_row_id;
-  if (asPage) await db.prepare("INSERT INTO post_pages (post_id, page_id, user_id) VALUES (?, ?, ?)").bind(id, asPage.page.id, me.id).run();
+  if (asPage) {
+    await db.prepare("INSERT INTO post_pages (post_id, page_id, user_id) VALUES (?, ?, ?)").bind(id, asPage.page.id, me.id).run();
+    if (why && why.startsWith("red:") && asPage.page.owner) await notify(env, asPage.page.owner, "page_red", null, "u" + id, asPage.page.name_km);
+    if (why && why.startsWith("page check:")) await pageTeamNote(env, asPage.page, me.id, "u" + id);
+  }
   if (shared && isFbShare(link)) ctx.waitUntil(resolveFb(shared, fetch, 3).then((real) => real !== shared &&
     env.DB.prepare("UPDATE posts SET link = ? WHERE id = ? AND link = ?").bind(real, id, shared).run()).catch(() => {}));
   const post = await getPost(env, id);
@@ -401,8 +484,9 @@ async function editPost(req, env, me, id, ctx = { waitUntil: (p) => p }) {
   if (link && !platform) throw fail("the link is not valid");
   if (old.kind === "phos" && !link) throw fail("ផុស needs a link to a post");
   if (old.kind === "post" && !text) throw fail("write something first");
-  const why = isEditor(me, env) ? null : holdReason({ kind: old.kind, text, link, platform }, !!me.trusted);
-  const status = why ? "pending" : old.status === "pending" && !isEditor(me, env) ? "pending" : "public";
+  const ppg = await env.DB.prepare("SELECT pg.* FROM post_pages pp JOIN pages pg ON pg.id = pp.page_id WHERE pp.post_id = ?").bind(id).first();
+  const why = isEditor(me, env) ? null : ppg ? await pageHold(env, { text, link, platform }, ppg) : holdReason({ kind: old.kind, text, link, platform }, !!me.trusted);
+  const status = why ? "pending" : old.status === "pending" && !isEditor(me, env) && !ppg ? "pending" : "public";
   await env.DB.prepare("UPDATE posts SET text = ?, link = ?, platform = ?, topic = ?, status = ?, held_why = ? WHERE id = ?")
     .bind(text, link, platform, topic, status, why || (status === "pending" ? "edited, waits for review" : null), id).run();
   await env.DB.prepare("INSERT INTO post_edits (post_id, edited) VALUES (?, ?) ON CONFLICT(post_id) DO UPDATE SET edited = excluded.edited").bind(id, now()).run();
@@ -674,6 +758,7 @@ async function createComment(req, env, me) {
   const db = env.DB;
   const asPage = b.as_page ? await pageRole(env, me, Number(b.as_page)) : null;          // Part 2: comment as a Page
   if (b.as_page && !asPage) throw fail("you cannot comment as this Page", 403);
+  if (asPage && await pageFrozen(env, asPage.page.id)) throw fail("this Page is paused by the editor; it cannot comment for now", 423);
   const day = await db.prepare("SELECT COUNT(*) AS n FROM comments WHERE user_id = ? AND created > ?").bind(me.id, now() - DAY).first();
   if (day.n >= COMMENTS_PER_DAY && !isEditor(me, env)) throw fail(`limit: ${COMMENTS_PER_DAY} comments a day`, 429);
   let parent = b.parent ? Number(b.parent) : null, replyTo = null;
@@ -682,7 +767,7 @@ async function createComment(req, env, me) {
     if (!pc || pc.story !== story) parent = null;
     else { replyTo = pc.user_id; if (pc.parent) parent = pc.parent; }
   }
-  const why = isEditor(me, env) ? null : commentHold(text);
+  const why = isEditor(me, env) ? null : asPage ? await pageHold(env, { text }, asPage.page) : commentHold(text);
   const r = await db.prepare("INSERT INTO comments (story, parent, user_id, text, status, held_why, created) VALUES (?, ?, ?, ?, ?, ?, ?)")
     .bind(story, parent, me.id, text, why ? "pending" : "public", why, now()).run();
   if (asPage) await db.prepare("INSERT INTO comment_pages (comment_id, page_id) VALUES (?, ?)").bind(r.meta.last_row_id, asPage.page.id).run();
@@ -913,10 +998,10 @@ export async function editorAlerts(env, time = Date.now(), send = tgSend) {
 
 // ---------- moderation (editors) ----------
 async function modQueue(env) {
-  const { results } = await env.DB.prepare(`${POST_SQL} WHERE p.status = 'pending' AND u.banned = 0 ORDER BY p.created ASC LIMIT 200`).all();
+  const { results } = await env.DB.prepare(`${POST_SQL} WHERE p.status = 'pending' AND u.banned = 0 AND IFNULL(p.held_why, '') NOT LIKE 'page check:%' ORDER BY p.created ASC LIMIT 200`).all();
   const reps = await env.DB.prepare(`SELECT post_id, COUNT(*) AS n FROM reports GROUP BY post_id`).all();
   const n = Object.fromEntries(reps.results.map((r) => [r.post_id, r.n]));
-  const cm = await env.DB.prepare(`${COMMENT_SQL} WHERE c.status = 'pending' AND u.banned = 0 ORDER BY c.created ASC LIMIT 200`).all();
+  const cm = await env.DB.prepare(`${COMMENT_SQL} WHERE c.status = 'pending' AND u.banned = 0 AND IFNULL(c.held_why, '') NOT LIKE 'page check:%' ORDER BY c.created ASC LIMIT 200`).all();
   return json({ posts: results.map((r) => ({ ...shape(r, env), reports: n[r.id] || 0 })),
     comments: cm.results.map((r) => ({ ...cshape(r, null), held_why: r.held_why })) });
 }
@@ -939,6 +1024,7 @@ async function moderate(req, env, id, me) {
   } else if (action === "remove") {
     await db.prepare("UPDATE posts SET status = 'removed' WHERE id = ?").bind(id).run();
     await notify(env, p.user_id, "removed", null, "u" + id, null);
+    await pageStrike(env, id);
   } else if (action === "ban") {
     await db.prepare("UPDATE posts SET status = 'removed' WHERE user_id = ?").bind(p.user_id).run();
     await db.prepare("UPDATE users SET banned = 1, trusted = 0 WHERE id = ?").bind(p.user_id).run();
@@ -1134,8 +1220,13 @@ async function myPages(env, me) {
   const adm = (await db.prepare(`SELECT pg.* FROM page_admins a JOIN pages pg ON pg.id = a.page_id WHERE a.user_id = ? AND pg.status = 'live'
       AND IFNULL(pg.owner, 0) != ? ORDER BY pg.name_km`).bind(me.id, me.id).all()).results;
   const out = [];
-  for (const r of own) out.push({ ...pageOut(r, true), role: "owner", admins: r.status === "live" ? await pageAdmins(env, r.id) : [] });
-  for (const r of adm) out.push({ ...pageOut(r), status: "live", role: "admin" });
+  const extra = async (r) => r.status !== "live" ? {} : {
+    to_check: (await db.prepare(`SELECT (SELECT COUNT(*) FROM posts p JOIN post_pages pp ON pp.post_id = p.id WHERE pp.page_id = ?1 AND p.status = 'pending' AND p.held_why LIKE 'page check:%')
+      + (SELECT COUNT(*) FROM comments c JOIN comment_pages cp ON cp.comment_id = c.id WHERE cp.page_id = ?1 AND c.status = 'pending' AND c.held_why LIKE 'page check:%') AS n`).bind(r.id).first()).n,
+    paused: !!(await pageFrozen(env, r.id)),
+    strikes: (await db.prepare("SELECT COUNT(*) AS n FROM page_strikes WHERE page_id = ? AND created > ?").bind(r.id, now() - STRIKE_DAYS * DAY).first()).n };
+  for (const r of own) out.push({ ...pageOut(r, true), role: "owner", admins: r.status === "live" ? await pageAdmins(env, r.id) : [], ...(await extra(r)) });
+  for (const r of adm) out.push({ ...pageOut(r), status: "live", role: "admin", ...(await extra(r)) });
   return json({ pages: out, max: PAGE_MAX, max_admins: ADMIN_MAX });
 }
 // ---------- Create a Page Part 2 (Mak, 12 Dec): admins, «Post as», handover ----------
@@ -1158,6 +1249,31 @@ async function canManagePost(env, me, postId, authorId) {
   if (authorId === me.id || isEditor(me, env)) return true;
   const pp = await env.DB.prepare("SELECT page_id FROM post_pages WHERE post_id = ?").bind(postId).first();
   return !!(pp && await pageRole(env, me, pp.page_id));
+}
+// the Page's own check list: Yellow posts and comments that wait for another owner/admin of the Page
+async function pageQueue(env, me, id) {
+  const r = await pageRole(env, me, id);
+  if (!r) throw fail("not your Page", 403);
+  const posts = (await env.DB.prepare(`${POST_SQL} WHERE p.status = 'pending' AND pp.page_id = ? AND p.held_why LIKE 'page check:%' ORDER BY p.created ASC LIMIT 100`).bind(id).all()).results;
+  const cms = (await env.DB.prepare(`${COMMENT_SQL} WHERE c.status = 'pending' AND cp.page_id = ? AND c.held_why LIKE 'page check:%' ORDER BY c.created ASC LIMIT 100`).bind(id).all()).results;
+  return json({ posts: posts.map((x) => ({ ...shape(x, env), mine: x.uid === me.id })), comments: cms.map((x) => ({ ...cshape(x, me), held_why: x.held_why })) });
+}
+async function pageQueueAction(req, env, me, id, what, itemId) {
+  const r = await pageRole(env, me, id);
+  if (!r) throw fail("not your Page", 403);
+  const { action } = await req.json().catch(() => ({}));
+  if (!["approve", "remove"].includes(action)) throw fail("action: approve or remove");
+  const db = env.DB;
+  const row = what === "posts"
+    ? await db.prepare("SELECT p.user_id, p.held_why FROM posts p JOIN post_pages pp ON pp.post_id = p.id WHERE p.id = ? AND pp.page_id = ? AND p.status = 'pending'").bind(itemId, id).first()
+    : await db.prepare("SELECT c.user_id, c.held_why FROM comments c JOIN comment_pages cp ON cp.comment_id = c.id WHERE c.id = ? AND cp.page_id = ? AND c.status = 'pending'").bind(itemId, id).first();
+  if (!row || !String(row.held_why || "").startsWith("page check:")) throw fail("not found", 404);
+  if (row.user_id === me.id && action === "approve") throw fail("another admin of the Page checks your post", 403);
+  const table = what === "posts" ? "posts" : "comments";
+  await db.prepare(`UPDATE ${table} SET status = ?, held_why = NULL WHERE id = ?`).bind(action === "approve" ? "public" : "removed", itemId).run();
+  if (what === "posts" && action === "approve") await cardsSoon(env);
+  await logMod(env, me.id, `page_${what}_${action}`, row.user_id, what === "posts" ? itemId : null, r.page.handle).catch(() => {});
+  return pageQueue(env, me, id);
 }
 // owner: add an admin by @username (they hear it on the bell and can leave at any time)
 async function addPageAdmin(req, env, me, id) {
@@ -1245,7 +1361,8 @@ async function modPages(env) {
       FROM pages pg LEFT JOIN users u ON u.id = pg.owner WHERE pg.status IN ('pending', 'live') ORDER BY pg.status = 'live', pg.created ASC LIMIT 200`).all();
   const out = [];
   for (const r of results) out.push({ ...pageOut(r, true), owner_name: r.owner_name, owner_username: r.owner_username, owner_photo: r.owner_photo,
-    admins: r.status === "live" ? await pageAdmins(env, r.id) : [] });
+    admins: r.status === "live" ? await pageAdmins(env, r.id) : [], paused: !!(await pageFrozen(env, r.id)),
+    strikes: (await env.DB.prepare("SELECT COUNT(*) AS n FROM page_strikes WHERE page_id = ? AND created > ?").bind(r.id, now() - STRIKE_DAYS * DAY).first()).n });
   return json({ pages: out });
 }
 // Editor: approve (the badge comes with approval; the kind may be corrected), decline (with a reason), remove a live Page
@@ -1264,10 +1381,13 @@ async function modPageAction(req, env, me, id) {
     await db.prepare("UPDATE pages SET status = ?, why = ?, decided = ? WHERE id = ?").bind(a === "decline" ? "declined" : "removed", why, now(), id).run();
     if (a === "remove") await db.prepare("DELETE FROM page_follows WHERE page = ?").bind(pageSlug(id)).run();
     await notify(env, pg.owner, a === "decline" ? "page_no" : "page_removed", null, null, pg.name_km + (why ? " — " + why : ""));
+  } else if (a === "resume") {                        // the editor lets a paused Page post again (strikes cleared)
+    await db.batch([db.prepare("DELETE FROM page_freeze WHERE page_id = ?").bind(id), db.prepare("DELETE FROM page_strikes WHERE page_id = ?").bind(id)]);
+    await notify(env, pg.owner, "page_resumed", null, null, pg.name_km);
   } else if (a === "owner") {                         // Part 2: give a Page with no owner to one of its admins
     if (pg.status !== "live" || pg.owner) throw fail("only a live Page with no owner");
     await giveOwner(env, null, pg, Number(b.user_id), null);
-  } else throw fail("action: approve, decline, remove or owner");
+  } else throw fail("action: approve, decline, remove, resume or owner");
   if (pg.owner) await logMod(env, me.id, "page_" + a, pg.owner, null, pg.handle);
   return modPages(env);
 }

@@ -531,9 +531,7 @@ test("Create a Page Part 2 (12 Dec): admins, post as the Page, edit by admins, h
   assert.equal(pst.status, 201, JSON.stringify(pst.data));
   assert.equal(pst.data.post.page.slug, slug); assert.equal(pst.data.post.page.name_en, "Angkor Coffee");
   const pid = pst.data.post.id;
-  assert.equal(pst.data.post.status, "pending");                       // a new member's post still waits for the editor
-  assert.ok(!(await api(`/api/feed?page=${slug}`)).data.posts.some((p) => p.id === pid));
-  await api(`/api/mod/${pid}`, { method: "POST", token: editor, body: { action: "approve" } });
+  assert.equal(pst.data.post.status, "public");                        // traffic light (12 Dec): a green Page post is live at once
   // it shows on the Page's feed, not on the admin's own profile; followers of the Page get it in Following
   assert.ok((await api(`/api/feed?page=${slug}`)).data.posts.some((p) => p.id === pid));
   assert.ok(!(await api(`/api/users/${admId}`)).data.posts.some((p) => p.id === pid));
@@ -544,7 +542,7 @@ test("Create a Page Part 2 (12 Dec): admins, post as the Page, edit by admins, h
   assert.equal((await api(`/api/posts/${pid}`, { method: "PATCH", token: other, body: { text: "x" } })).status, 403);
   const ed = await api(`/api/posts/${pid}`, { method: "PATCH", token: owner, body: { text: "New Mondulkiri roast — this week only" } });
   assert.equal(ed.status, 200);
-  if (ed.data.post.status === "pending") await api(`/api/mod/${pid}`, { method: "POST", token: editor, body: { action: "approve" } });   // a new member's edit is checked again
+  assert.equal(ed.data.post.status, "public");
   // comment as the Page
   const cm = await api("/api/comments", { method: "POST", token: owner, body: { story: "u" + pid, text: "Thank you all!", as_page: id } });
   assert.equal(cm.status, 201, JSON.stringify(cm.data)); assert.equal(cm.data.comment.page.slug, slug);
@@ -568,6 +566,48 @@ test("Create a Page Part 2 (12 Dec): admins, post as the Page, edit by admins, h
   assert.ok((await api("/api/mod/pages", { token: editor })).data.pages.find((p) => p.id === id));
   await api(`/api/mod/pages/${id}`, { method: "POST", token: editor, body: { action: "remove", why: "test" } });
   assert.ok(!(await api("/api/feed")).data.posts.some((p) => p.id === pid));
+});
+
+test("Page traffic light (12 Dec): green live, yellow to another admin of the Page, red frozen, 3 strikes pause", async () => {
+  const editor = await signIn(1001, "Mak");
+  const owner = await signIn(940000 + run, "Bopha");
+  const adm = await signIn(950000 + run, "Kosal");
+  const c = await api("/api/me/pages", { method: "POST", token: owner, body: { name_km: "ផ្សារថ្មី", name_en: "Phsar Thmei Shop", handle: "phsarthmei" + run, kind: "business", site: "https://phsarthmei.example.com", about: "Shop" } });
+  const id = c.data.page.id;
+  await api(`/api/mod/pages/${id}`, { method: "POST", token: editor, body: { action: "approve" } });
+  // one person runs the Page: yellow goes to the editor
+  const y1 = await api("/api/posts", { method: "POST", token: owner, body: { text: "Order now, call 012 345 678", as_page: id } });
+  assert.equal(y1.data.post.status, "pending"); assert.match(y1.data.post.held_why, /^yellow: phone/);
+  assert.ok((await api("/api/mod", { token: editor })).data.posts.some((p) => p.id === y1.data.post.id));
+  await api(`/api/me/pages/${id}/admins`, { method: "POST", token: owner, body: { username: "u" + (950000 + run) } });
+  // green: live at once (own website link is fine)
+  const g = await api("/api/posts", { method: "POST", token: adm, body: { text: "New shirts in stock https://phsarthmei.example.com/new", as_page: id } });
+  assert.equal(g.data.post.status, "public", JSON.stringify(g.data));
+  // yellow with a team: waits for ANOTHER admin of the Page, not the editor
+  const y2 = await api("/api/posts", { method: "POST", token: adm, body: { text: "Pay by transfer money to our account", as_page: id } });
+  assert.equal(y2.data.post.status, "pending"); assert.match(y2.data.post.held_why, /^page check:/);
+  assert.ok(!(await api("/api/mod", { token: editor })).data.posts.some((p) => p.id === y2.data.post.id), "not in the editor's queue");
+  assert.ok((await api("/api/notifications", { token: owner })).data.notes.some((n) => n.kind === "page_check"));
+  const mine = (await api("/api/me/pages", { token: owner })).data.pages.find((p) => p.id === id);
+  assert.equal(mine.to_check, 1);
+  assert.equal((await api(`/api/me/pages/${id}/queue/posts/${y2.data.post.id}`, { method: "POST", token: adm, body: { action: "approve" } })).status, 403);   // not your own
+  const q = await api(`/api/me/pages/${id}/queue/posts/${y2.data.post.id}`, { method: "POST", token: owner, body: { action: "approve" } });
+  assert.equal(q.status, 200); assert.equal(q.data.posts.length, 0);
+  assert.ok((await api(`/api/feed?page=p${id}`)).data.posts.some((p) => p.id === y2.data.post.id));
+  // red: frozen for the editor, owner told; editor removals are strikes; the 3rd pauses the Page
+  const reds = [];
+  for (let i = 0; i < 3; i++) {
+    const r = await api("/api/posts", { method: "POST", token: adm, body: { text: `Best online casino bonus ${i}`, as_page: id } });
+    assert.equal(r.data.post.status, "pending"); assert.match(r.data.post.held_why, /^red:/); reds.push(r.data.post.id);
+  }
+  assert.ok((await api("/api/notifications", { token: owner })).data.notes.some((n) => n.kind === "page_red"));
+  for (const pid of reds) await api(`/api/mod/${pid}`, { method: "POST", token: editor, body: { action: "remove" } });
+  assert.equal((await api("/api/posts", { method: "POST", token: owner, body: { text: "Hello", as_page: id } })).status, 423);
+  assert.ok((await api("/api/notifications", { token: owner })).data.notes.some((n) => n.kind === "page_paused"));
+  const mp = (await api("/api/mod/pages", { token: editor })).data.pages.find((p) => p.id === id);
+  assert.equal(mp.paused, true); assert.equal(mp.strikes, 3);
+  await api(`/api/mod/pages/${id}`, { method: "POST", token: editor, body: { action: "resume" } });
+  assert.equal((await api("/api/posts", { method: "POST", token: owner, body: { text: "We are back", as_page: id } })).data.post.status, "public");
 });
 
 test("posting a Facebook share link never keeps the reader waiting (speed, 10 Dec)", async () => {
