@@ -28,7 +28,7 @@ from .text import is_khmer
 log = logging.getLogger("khmerasian.bayon")
 OUT = ROOT / "docs" / "bayon.json"
 STATE = ROOT / "data" / "bayon.json"
-TOPICS = ("science", "space", "history", "economy", "tech", "discovery", "sport")
+TOPICS = ("science", "space", "history", "economy", "tech", "discovery", "health", "sport")
 
 
 def _now() -> datetime:
@@ -205,7 +205,9 @@ def score(v: dict, now: datetime) -> float:
     except Exception:  # noqa: BLE001
         age_days = 30.0
     per_day = (v.get("views") or 0) / age_days
-    return round((2.0 if v.get("tier") == "A" else 0.0) + math.log10(1 + per_day) - age_days / 365, 3)
+    # knowledge does not go stale (12 Dec): age costs at most 1 point; Khmer first on a Khmer-first site
+    return round((2.0 if v.get("tier") == "A" else 0.0) + (1.0 if v.get("lang") == "km" else 0.0)
+                 + math.log10(1 + per_day) - min(age_days, 730) / 730, 3)
 
 
 def load_state() -> dict:
@@ -242,9 +244,15 @@ def run(cfg_all: dict, fetch=None, playable=None, short=None) -> dict:
         # playlists the editor chose (Mak, 12 Dec: RFI Khmer's science series): every video of them is in, as tier A
         found_pl = []
         for pl in ch.get("playlists", []) if os.environ.get("YOUTUBE_API_KEY") else []:
-            pid = re.search(r"list=([\w-]+)", pl).group(1) if "list=" in pl else pl
+            pl = pl if isinstance(pl, dict) else {"id": pl}          # {id: PL…, topic: health} sets the playlist's topic
+            pid = re.search(r"list=([\w-]+)", pl["id"]).group(1) if "list=" in pl["id"] else pl["id"]
             try:
-                found_pl += parse_channel(dict(ch, channel_id=cid, only_topic_words=False, topics=None, tier="A"), api_feed(cid, 4, pid), cfg)
+                got = parse_channel(dict(ch, channel_id=cid, only_topic_words=False, topics=None, tier="A",
+                                         topic=pl.get("topic", ch.get("topic"))), api_feed(cid, 4, pid), cfg)
+                for v in got:
+                    if pl.get("topic"):
+                        v["topic"], v["pl_topic"] = pl["topic"], pl["topic"]
+                found_pl += got
             except Exception as e:  # noqa: BLE001
                 log.warning("Bayon playlist failed %s %s: %s", name, pid, e)
         for v in parse_channel(dict(ch, channel_id=cid), raw, cfg) + found_pl:
@@ -253,6 +261,8 @@ def run(cfg_all: dict, fetch=None, playable=None, short=None) -> dict:
                 old["views"] = max(old.get("views", 0), v["views"])
                 if v["tier"] == "A":
                     old["tier"], old["playlist"] = "A", True
+                if v.get("pl_topic"):
+                    old["pl_topic"] = old["topic"] = v["pl_topic"]
                 continue
             if v["tier"] == "A" and ch.get("tier") != "A":
                 v["playlist"] = True
@@ -283,6 +293,9 @@ def run(cfg_all: dict, fetch=None, playable=None, short=None) -> dict:
             lib.pop(v["id"], None)
             continue
         v["tier"] = "A" if v.get("playlist") else ch.get("tier", "B")      # a channel moved A↔B moves its videos too
+        if v.get("pl_topic"):
+            v["topic"] = v["pl_topic"]
+            continue
         if v.get("playlist"):
             v["topic"] = topic_of(f"{v.get('title', '')} {v.get('desc', '')[:300]}", cfg.get("topic_words", {}), ch.get("topic"))
             continue
@@ -300,7 +313,15 @@ def run(cfg_all: dict, fetch=None, playable=None, short=None) -> dict:
         state["videos"] = lib = {v["id"]: v for v in keep}
     STATE.parent.mkdir(exist_ok=True)
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
-    show = sorted(lib.values(), key=lambda v: v["score"], reverse=True)[: int(cfg.get("site_max", 500))]
+    # best first, at most `per_channel` from one channel so no channel fills the page
+    show, per = [], {}
+    for v in sorted(lib.values(), key=lambda v: v["score"], reverse=True):
+        if per.get(v["channel"], 0) >= int(cfg.get("per_channel", 60)):
+            continue
+        per[v["channel"]] = per.get(v["channel"], 0) + 1
+        show.append(v)
+        if len(show) >= int(cfg.get("site_max", 500)):
+            break
     fields = ("id", "title", "desc", "channel", "handle", "tier", "lang", "topic", "published", "views", "short", "secs", "score")
     out = {"updated": now.isoformat(timespec="seconds"), "videos": [{k: v.get(k) for k in fields if v.get(k) is not None} for v in show]}
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

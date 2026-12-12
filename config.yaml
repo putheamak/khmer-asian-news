@@ -518,7 +518,8 @@ watch:
 # Mak: mark each channel A or B, add or remove channels, or set `disabled: true`. Wrong @handles show in the log
 # (python -m khmerasian bayon --check). topic = the channel's usual topic (titles can change it).
 bayon:
-  site_max: 500          # videos in docs/bayon.json (best first)
+  site_max: 600          # videos in docs/bayon.json (best first)
+  per_channel: 60        # at most this many from one channel on the site
   library_max: 1500      # videos kept in data/bayon.json (knowledge does not expire)
   channels:
     # --- starting list proposed by Claude (12 Dec) — Mak to confirm A/B ---
@@ -532,6 +533,7 @@ bayon:
       api_pages: 4
       playlists:             # RFI's knowledge playlists (Mak): every video in them goes live (tier A)
         - PL1ie9jay6H_Cj21DOY3D3N7JR1Vd6MWmA   # sent by Mak 12 Dec 17:17
+        - {id: PL1ie9jay6H_D1oAaKzGZt4xMHb0Cf8T7D, topic: health}   # health series, sent by Mak 12 Dec 17:18
     - {name: "VOA Khmer", handle: "@VOAKhmer", tier: A, lang: km, topic: economy, disabled: true}   # 12 Dec: this @handle is an old account (news from 2011): find the right one
     - {name: "NASA", handle: "@NASA", tier: A, lang: en, topic: space}
     - {name: "European Space Agency", handle: "@EuropeanSpaceAgency", tier: A, lang: en, topic: space}
@@ -558,6 +560,7 @@ bayon:
     economy: [economy, economic, gdp, trade, market, inflation, investment, bank, business, entrepreneur, startup, សេដ្ឋកិច្ច, ពាណិជ្ជកម្ម, ទីផ្សារ, អតិផរណា, វិនិយោគ, ធនាគារ, សហគ្រិន, អាជីវកម្ម, ជំនួញ, ការរកស៊ី]
     tech: [technology, ai, artificial intelligence, robot, drone, chip, computer, internet, smartphone, បច្ចេកវិទ្យា, បញ្ញាសិប្បនិម្មិត, រ៉ូបូត, ដ្រូន, កុំព្យូទ័រ]
     discovery: [discovery, discovered, invention, explorer, mystery of, nature, wildlife, animal, ការរកឃើញ, រកឃើញ, ការច្នៃប្រឌិត, ធម្មជាតិ, សត្វ]
+    health: [health, disease, medicine, vaccine, nutrition, sleep, heart, cancer, សុខភាព, ជំងឺ, ថ្នាំ, វ៉ាក់សាំង, អាហារូបត្ថម្ភ, បេះដូង, មហារីក, គេង]
     sport: [science of sport, sport history, olympic history, athlete training, កីឡា]
   skip_words: [conspiracy, illuminati, flat earth, chemtrail, ghost, haunted, horoscope, zodiac, lottery, prediction number,
     ខ្មោច, ហោរាសាស្ត្រ, រាសី, ឆ្នោត, ទស្សន៍ទាយ, ទ្រឹស្តីឃុបឃិត, 18+, sexy, ស៊ិចស៊ី]
