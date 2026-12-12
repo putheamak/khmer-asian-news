@@ -81,7 +81,9 @@ descriptions from news outlets). The summary may only say what the sources say.
 List every problem:
 - a fact, name, number, date, place, cause or quote in the summary that is not in the sources;
 - a number or date that differs from the sources;
-- a person, title or organisation named wrongly (official forms: see NAMES, if given);
+- a person, title or organisation named wrongly (official forms: see NAMES, if given). The official form with a
+  plain word before it (អង្គការ, ក្រុមហ៊ុន, ធនាគារ…) or its English short form in brackets, e.g. «អង្គការ យូណេស្កូ
+  (UNESCO)», IS the official form: not a problem;
 - the Khmer and English versions saying different things;
 - a word stronger or weaker than the sources use, in English or in Khmer (for example "crisis" / វិបត្តិ for
   "turmoil", "collapse" for "fall"), or a Khmer word that does not match the TERMS list, if given;
@@ -188,9 +190,12 @@ def _acronym_words(text: str, src: str) -> set[str]:
     ok = set()
     for run in re.findall(r"(?:[A-Z][a-z]+(?:\s+(?:of|and|the|for|&)\s+|\s+))+[A-Z][a-z]+", text):
         words = run.split()
-        initials = "".join(w[0] for w in words if w.lower() not in _SMALL).upper()
-        if initials in abbr or (len(initials) >= 2 and any(a.endswith(initials) for a in abbr)):   # USDA → Department of Agriculture
-            ok |= {w.lower() for w in words}
+        for i in range(len(words)):              # "China Greater Bay Area": the spelled-out part may start later (12 Dec)
+            part = words[i:]
+            initials = "".join(w[0] for w in part if w.lower() not in _SMALL).upper()
+            if len(initials) >= 2 and (initials in abbr or any(a.endswith(initials) for a in abbr)):   # USDA → Department of Agriculture
+                ok |= {w.lower() for w in part}
+                break
     return ok
 
 

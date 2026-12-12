@@ -525,6 +525,12 @@ Cost logic ("cutting failures is the only way to cut the waste" — Gemini bills
 Review: Mak checks results from the 11 Dec 14:47 run until Sunday 13 Dec, then we align again. Measure per day
 in data/ai_usage.json: published ÷ tried (11 Dec morning: 2 of 12 = 17%) and $ per published story (10 Dec $0.085;
 6–8 Dec about $0.02).
+12 Dec 18:06 (Mak: "#1 go ahead" = keep cutting failed summaries): 12 Dec so far 15 published, 5 failed (75%,
+$0.035 per published story). Two more false alarms fixed: a spelled-out short form after another word
+("China Greater Bay Area" = GBA) and an official name with a plain word before it or its short form in brackets
+(«អង្គការ យូណេស្កូ (UNESCO)» = «យូណេស្កូ»). Headline repeats (padding to 3 sentences) left for the Sunday review.
+Photos cost about 3% of Gemini spend (12 Dec): Mak wants photo cost cut 20–30% per summary without losing unique
+photos — Claude proposed the writer giving the photo search words in the same call (to confirm with Mak).
 Fallback agreed by Mak (11 Dec 13:32), decided at the Sunday 13 Dec review:
 11. If the trial still costs more per published story than 6–8 Dec (about $0.02) AND quality is lower, go BACK to
     the 6–8 Dec way: writer/checker wording of commit 9f33b6b (brief.py PROMPT and CHECK, before Mak's 4 tips of

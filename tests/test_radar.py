@@ -678,3 +678,10 @@ def test_rewrite_edits_first_version_and_gets_all_problems(monkeypatch, tmp_path
     assert B.add_briefs([s], {}, []) == 1
     assert "number 99" in prompts[1] and "this highlights" in prompts[1] and "First version:" in prompts[1]
     assert "Exports rose 99%." in prompts[1] and "never predict" in prompts[0]
+
+
+def test_spelled_out_after_another_word_12_dec():
+    from khmerasian.brief import code_check
+    R = lambda t: [{"source": "Reuters", "title": t, "summary": ""}]
+    g = dict(title_km="ក", title_en="X", brief_km="ក។")
+    assert code_check(dict(g, brief_en="The ASEAN-China Greater Bay Area forum met."), R("ASEAN-China GBA forum held in Shenzhen")) == []
