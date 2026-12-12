@@ -413,6 +413,15 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
 - Starting channels (Claude's proposal, Mak to confirm A/B in config.yaml): A = RFI Khmer, VOA Khmer, NASA, ESA,
   Kurzgesagt, TED-Ed, DW Documentary, National Geographic, CNA Insider, Veritasium; B = the six Khmer creators Mak sent.
 - Khmer wording for Bayon written by Claude — Mak to check.
+- First fill (12 Dec 16:00): 15 of 16 channels found; 205 videos (117 A live incl. 42 Shorts, 88 B waiting).
+  Open items: RFI Khmer's @handle "@RFIKhmer" is wrong (Mak to send the channel link); VOA Khmer "@VOAKhmer" is an
+  old account with 2011 news → `disabled: true` (YAML: never use `off:` as a key, it reads as false); few
+  technology/AI videos (add channels). B channels seen: Your Perspective = aliens/paranormal; IMAGINE IF = Cambodia–
+  Thailand border/boycott and war analysis (sensitive); VANNY Reading = self-help, not knowledge — Mak decides.
+- YouTube answers GitHub's servers with "503" on most feed requests and a "not a bot" wall on the playability check
+  (the Watch page has the same problem). Bayon retries the feed; the real fix is the free YOUTUBE_API_KEY secret
+  (Google Cloud → enable "YouTube Data API v3" → API key → GitHub secret YOUTUBE_API_KEY): it also gives length,
+  kids' flag and embeddable, and helps Watch tonight.
 - Before launch: a short message to each Khmer creator ("we feature your videos with credit"); later a "Bayon partner"
   badge. Order agreed: 1) Mak picks 10–20 channels A/B (Claude proposes a starting list), 2) build, 3) run 1–2 weeks.
 
