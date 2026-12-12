@@ -136,6 +136,13 @@ When Mak gives a new rule, add it here (with the date) in the same session.
   Oman–Singapore, judges, Maybank), same AI label as Gemini's; they stay 14 days like all radar stories (archive_days).
   12 Dec fix: a file that arrived after the first drawing (slow network) was never drawn → they showed on one
   refresh and not the next; now the page redraws (only when the reader is at the top).
+- Editorial account «Khmer-Asian News» (Mak, 12 Dec 19:01): the 3 hand-written explainers of 3 Dec (tourism 52%,
+  Aon $1bn data-centre insurance, Khmer wedding on UNESCO list), written by Claude as examples and built into
+  index.html, were TAKEN OFF (not editor-checked, no AI label, in the site's own name before Ministry registration).
+  Text kept in archive/editorial-2026-12-03.txt (not on the website). The account stays for later: AFTER the
+  Ministry registration, rare (1–2 a week) "what it means for Cambodia" editorials by Mak — written by him, or
+  drafted by Claude and checked by him, with a clear byline («និពន្ធដោយ Mak» / «ព្រាងដោយ AI ពិនិត្យដោយនិពន្ធនាយក»).
+  The radar stays the main channel (3 runs a day); Bang Sport Daily briefs stay as they are.
 - App-like, no refresh button (7 Dec): the reader's own changes show at once everywhere (e.g. a new name on all their
   posts); every minute and on returning to the tab the site quietly syncs counts and story edits in place, new
   posts/stories come via "↑ ប៉ុស្តិ៍ថ្មី"; pull down at the top refreshes without reloading; a newly published
