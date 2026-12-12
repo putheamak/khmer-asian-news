@@ -522,7 +522,7 @@ bayon:
   library_max: 1500      # videos kept in data/bayon.json (knowledge does not expire)
   channels:
     # --- starting list proposed by Claude (12 Dec) — Mak to confirm A/B ---
-    - {name: "RFI ខេមរភាសា / RFI Khmer", handle: "@RFI_Km", tier: A, lang: km, topic: science, only_topic_words: true}   # mostly daily news: only videos whose titles match a knowledge topic
+    - {name: "RFI ខេមរភាសា / RFI Khmer", handle: "@RFI_Km", tier: A, lang: km, topic: science, only_topic_words: true, api_pages: 4}   # mostly daily news: only videos whose titles match a knowledge topic
     - {name: "VOA Khmer", handle: "@VOAKhmer", tier: A, lang: km, topic: economy, disabled: true}   # 12 Dec: this @handle is an old account (news from 2011): find the right one
     - {name: "NASA", handle: "@NASA", tier: A, lang: en, topic: space}
     - {name: "European Space Agency", handle: "@EuropeanSpaceAgency", tier: A, lang: en, topic: space}

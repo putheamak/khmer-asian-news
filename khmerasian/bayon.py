@@ -144,12 +144,12 @@ def api_details(ids: list[str]) -> dict:
     return out
 
 
-def fetch_feed(cid: str, tries: int = 4) -> bytes:
+def fetch_feed(cid: str, tries: int = 4, pages: int = 1) -> bytes:
     """The channel's video list. With the YOUTUBE_API_KEY secret: YouTube's API (reliable, 50 newest). Without it:
     the free feed, tried again a few times — YouTube often answers cloud servers with '503' (12 Dec)."""
     if os.environ.get("YOUTUBE_API_KEY"):
         try:
-            return api_feed(cid)
+            return api_feed(cid, pages)
         except Exception as e:  # noqa: BLE001
             log.warning("Bayon API list failed for %s: %s — trying the free feed", cid, e)
     import time
@@ -164,14 +164,22 @@ def fetch_feed(cid: str, tries: int = 4) -> bytes:
     raise last
 
 
-def api_feed(cid: str) -> bytes:
-    """The 50 newest uploads through the YouTube Data API, written as a feed so one reader handles both."""
+def api_feed(cid: str, pages: int = 1) -> bytes:
+    """The newest uploads (50 per page) through the YouTube Data API, written as a feed so one reader handles both."""
     import urllib.parse
     from xml.sax.saxutils import escape
-    q = {"part": "snippet", "maxResults": 50, "playlistId": "UU" + cid[2:], "key": os.environ["YOUTUBE_API_KEY"]}
-    d = json.loads(urllib.request.urlopen("https://www.googleapis.com/youtube/v3/playlistItems?" + urllib.parse.urlencode(q), timeout=25).read())
+    items, token = [], ""
+    for _ in range(max(1, pages)):
+        q = {"part": "snippet", "maxResults": 50, "playlistId": "UU" + cid[2:], "key": os.environ["YOUTUBE_API_KEY"]}
+        if token:
+            q["pageToken"] = token
+        d = json.loads(urllib.request.urlopen("https://www.googleapis.com/youtube/v3/playlistItems?" + urllib.parse.urlencode(q), timeout=25).read())
+        items += d.get("items") or []
+        token = d.get("nextPageToken")
+        if not token:
+            break
     entries = []
-    for it in d.get("items") or []:
+    for it in items:
         sn = it.get("snippet") or {}
         vid = (sn.get("resourceId") or {}).get("videoId")
         if not vid or sn.get("title") in ("Private video", "Deleted video"):
@@ -220,7 +228,7 @@ def run(cfg_all: dict, fetch=None, playable=None, short=None) -> dict:
             continue
         chans[name] = cid
         try:
-            raw = (fetch or fetch_feed)(cid)
+            raw = fetch(cid) if fetch else fetch_feed(cid, pages=int(ch.get("api_pages", 1)))
         except Exception as e:  # noqa: BLE001
             log.warning("Bayon feed failed %s: %s", name, e)
             continue

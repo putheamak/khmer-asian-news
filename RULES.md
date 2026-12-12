@@ -418,6 +418,10 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
   old account with 2011 news → `disabled: true` (YAML: never use `off:` as a key, it reads as false); few
   technology/AI videos (add channels). B channels seen: Your Perspective = aliens/paranormal; IMAGINE IF = Cambodia–
   Thailand border/boycott and war analysis (sensitive); VANNY Reading = self-help, not knowledge — Mak decides.
+- 12 Dec 16:06 (Mak): RFI Khmer = @RFI_Km (tier A, `only_topic_words`: only titles matching a knowledge topic, never its
+  news programmes/politics — `news_words`; with the API key it reads its last 200 uploads, `api_pages: 4`);
+  Business Cambodia @business-cambodia (B: entrepreneurship + history; its channel says it reposts others' videos —
+  check each); បុរាណកាល @បុរាណកាល (B: Khmer history). 237 videos after this run.
 - YouTube answers GitHub's servers with "503" on most feed requests and a "not a bot" wall on the playability check
   (the Watch page has the same problem). Bayon retries the feed; the real fix is the free YOUTUBE_API_KEY secret
   (Google Cloud → enable "YouTube Data API v3" → API key → GitHub secret YOUTUBE_API_KEY): it also gives length,
