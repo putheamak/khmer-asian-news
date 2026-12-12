@@ -286,7 +286,9 @@ html,body{overscroll-behavior-y:contain}
 /* Bayon on wide screens (Mak, 12 Dec): Shorts as a grid instead of one tall player; topic chips wrap (a mouse
    cannot swipe them sideways). Phones keep the swipe player and the sliding chips. */
 @media(min-width:700px){
- .bys{height:auto;overflow:visible;scroll-snap-type:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:18px 12px;padding:10px 16px}
+ .bys,.byg{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px;padding:10px 16px}   /* same lines on both pages (Mak, 12 Dec) */
+ .bys{height:auto;overflow:visible;scroll-snap-type:none;display:grid}
+ .byc .byt{font-size:14.5px}
  .bysl{height:auto;padding:0;align-items:stretch;gap:6px}
  .bysl .byfr{flex:none;width:100%;aspect-ratio:9/16;border-radius:12px}
  .bysl .byinfo{max-width:none}

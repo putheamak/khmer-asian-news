@@ -449,6 +449,8 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
 - Bayon layout (Mak, 12 Dec 18:28): screens ≥700px show Shorts as a grid (3 per row on a PC) instead of one tall
   player; phones keep the swipe player. On a mouse computer the chip rows wrap (a mouse cannot swipe them).
   Order: a new order every day (Cambodia date), the same for everyone all day, better videos more often near the top.
+- Bayon grid (Mak, 12 Dec 20:31, measured): «វីដេអូខ្លី» and «ឯកសារ» use the same grid on screens ≥700px — 3 per
+  row, 12px gap, edges in line with the chips (at 1384px: cards 181px, edges 409–975). Live streams are left out.
 - YouTube answers GitHub's servers with "503" on most feed requests and a "not a bot" wall on the playability check
   (the Watch page has the same problem). Bayon retries the feed; the real fix is the free YOUTUBE_API_KEY secret
   (Google Cloud → enable "YouTube Data API v3" → API key → GitHub secret YOUTUBE_API_KEY): it also gives length,
