@@ -605,3 +605,5 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   0.5 − 1 point per 4 hours of age. So a 7-outlet story 6h old sits above a 1-outlet story 2h old. «ថ្មីបំផុត» = time only.
 - Taprom (Mak, 12 Dec 21:41): "Taprom" is the site's domain; the compass logo belongs to it. Tomorrow (13 Dec): move
   the site to the Taprom domain and finish the remaining design tasks. Also 13 Dec: the AI summary trial review.
+- Feed order for members' and Pages' posts (Mak, 12 Dec 22:12): saved for 13 Dec — see HANDOVER-2026-12-12.md item 4.
+  Explain the order to readers in plain words (tab line + About page), never publish exact point numbers.
