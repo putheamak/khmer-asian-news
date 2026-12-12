@@ -35,6 +35,6 @@ jobs:
           git add data/bayon.json docs/bayon.json
           git diff --cached --quiet || git commit -m "Bayon videos"
           for i in 1 2 3; do
-            git pull --rebase --autostash && git push && break
+            git pull --rebase -X theirs --autostash && git push && break   # a radar run in between: keep THIS run's Bayon files
             sleep 10
           done
