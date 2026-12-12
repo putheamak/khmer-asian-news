@@ -522,7 +522,15 @@ bayon:
   library_max: 1500      # videos kept in data/bayon.json (knowledge does not expire)
   channels:
     # --- starting list proposed by Claude (12 Dec) — Mak to confirm A/B ---
-    - {name: "RFI ខេមរភាសា / RFI Khmer", handle: "@RFI_Km", tier: A, lang: km, topic: science, only_topic_words: true, api_pages: 4}   # mostly daily news: only videos whose titles match a knowledge topic
+    - name: "RFI ខេមរភាសា / RFI Khmer"
+      handle: "@RFI_Km"
+      tier: B                # mostly daily news: its new videos that match space/science wait for the editor
+      lang: km
+      topic: science
+      only_topic_words: true
+      topics: [space, science]
+      api_pages: 4
+      playlists: []          # Mak: paste RFI's science playlist links here (…youtube.com/playlist?list=PL…): those go live (tier A)
     - {name: "VOA Khmer", handle: "@VOAKhmer", tier: A, lang: km, topic: economy, disabled: true}   # 12 Dec: this @handle is an old account (news from 2011): find the right one
     - {name: "NASA", handle: "@NASA", tier: A, lang: en, topic: space}
     - {name: "European Space Agency", handle: "@EuropeanSpaceAgency", tier: A, lang: en, topic: space}
@@ -554,5 +562,5 @@ bayon:
     ខ្មោច, ហោរាសាស្ត្រ, រាសី, ឆ្នោត, ទស្សន៍ទាយ, ទ្រឹស្តីឃុបឃិត, 18+, sexy, ស៊ិចស៊ី]
   ai_made_words: [ai generated, ai-generated, made with ai, created with ai, "#aiart", "#aianimation", ai animation, sora ai, midjourney]
   sport_news_words: [highlights, full match, live, vs, score, goal, ប្រកួត, ផ្ទាល់]
-  news_words: [ការផ្សាយកម្មវិធីព័ត៌មាន, ព័ត៌មានពេលរាត្រី, ព័ត៌មានប្រចាំថ្ងៃ, គណបក្ស, សមាជិកបក្ស, បោះឆ្នោត, live, ផ្សាយផ្ទាល់, news]   # only_topic_words channels
+  news_words: [ការផ្សាយកម្មវិធីព័ត៌មាន, ព័ត៌មានពេលរាត្រី, ព័ត៌មានប្រចាំថ្ងៃ, គណបក្ស, សមាជិកបក្ស, បោះឆ្នោត, live, ផ្សាយផ្ទាល់, news, ប្រធានាធិបតី, នាយករដ្ឋមន្ត្រី, រដ្ឋមន្ត្រី, រដ្ឋាភិបាល, ក្រសួង, ធនាគារជាតិ, ប៉ូលិស, តុលាការ, យោធា, កងទ័ព, ព្រំដែន]   # only_topic_words channels
   hide: []               # video ids to keep off Bayon

@@ -78,3 +78,18 @@ def test_news_channel_gives_only_knowledge():
                                         {"id": "rfi00000002", "title": "ការផ្សាយកម្មវិធីព័ត៌មានប្រចាំថ្ងៃរបស់វិទ្យុបារាំងអន្តរជាតិ RFI"},
                                         {"id": "rfi00000003", "title": "លោក ហ៊ុន សែន ណែនាំសមាជិកបក្ស"}), c)
     assert [v["id"] for v in vids] == ["rfi00000001"]
+
+
+def test_playlist_videos_are_tier_a(tmp_path, monkeypatch):
+    """A playlist the editor chose (RFI's science series): all its videos go live even though the channel is tier B."""
+    monkeypatch.setattr(bayon, "OUT", tmp_path / "o.json")
+    monkeypatch.setattr(bayon, "STATE", tmp_path / "s.json")
+    monkeypatch.setenv("YOUTUBE_API_KEY", "x")
+    monkeypatch.setattr(bayon, "api_details", lambda ids: {})
+    pl = feed({"id": "plist000001", "title": "ការកកើតភពផែនដី"}, {"id": "plist000002", "title": "អាថ៌កំបាំងនៃពណ៌ឥន្ទធនូ"})
+    monkeypatch.setattr(bayon, "api_feed", lambda cid, pages=1, playlist=None: pl if playlist else feed({"id": "news0000001", "title": "ប្រធានាធិបតី ថ្លែងពីសង្គ្រាម"}))
+    c = {"bayon": dict(cfg(), channels=[{"name": "RFI", "channel_id": "UCzzzzzzzzzzzzzzzzzzzzzz", "tier": "B", "lang": "km", "topic": "science",
+                                         "only_topic_words": True, "topics": ["space", "science"], "playlists": ["https://www.youtube.com/playlist?list=PLabc"]}])}
+    out = bayon.run(c, playable=lambda v: True, short=lambda v: False)
+    got = {v["id"]: v for v in out["videos"]}
+    assert set(got) == {"plist000001", "plist000002"} and all(v["tier"] == "A" for v in got.values())

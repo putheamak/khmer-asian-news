@@ -422,6 +422,11 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
   news programmes/politics — `news_words`; with the API key it reads its last 200 uploads, `api_pages: 4`);
   Business Cambodia @business-cambodia (B: entrepreneurship + history; its channel says it reposts others' videos —
   check each); បុរាណកាល @បុរាណកាល (B: Khmer history). 237 videos after this run.
+- YOUTUBE_API_KEY added by Mak 12 Dec 16:45 (Google Cloud project "Default Gemini Project", key restricted to YouTube
+  Data API v3; no charge, free daily quota). First API run: 835 videos in the library, 500 on the site, 160 Shorts.
+- RFI Khmer (12 Dec 17:10): its uploads are almost all news, so it is tier B with only space/science titles; its
+  knowledge series comes from PLAYLISTS Mak chooses (`playlists:` in config.yaml → those videos are tier A, live).
+  A channel moved between A and B moves its videos too.
 - YouTube answers GitHub's servers with "503" on most feed requests and a "not a bot" wall on the playability check
   (the Watch page has the same problem). Bayon retries the feed; the real fix is the free YOUTUBE_API_KEY secret
   (Google Cloud → enable "YouTube Data API v3" → API key → GitHub secret YOUTUBE_API_KEY): it also gives length,

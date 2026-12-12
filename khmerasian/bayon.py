@@ -54,6 +54,12 @@ def topic_of(text: str, keywords: dict, default: str | None) -> str | None:
     return best or default
 
 
+def words_for(ch: dict, cfg: dict) -> dict:
+    """The topic words a channel may match: all of them, or only its `topics:` (RFI Khmer: space and science)."""
+    w = cfg.get("topic_words", {})
+    return {k: v for k, v in w.items() if k in ch["topics"]} if ch.get("topics") else w
+
+
 def skip_reason(title: str, desc: str, cfg: dict, topic: str | None) -> str | None:
     """Why a video stays out of Bayon (None = it may go in)."""
     t = f"{title}\n{desc}".lower()
@@ -89,7 +95,7 @@ def parse_channel(ch: dict, raw: bytes | str, cfg: dict) -> list[dict]:
         except (TypeError, ValueError):
             views = 0
         # only_topic_words: a news channel (RFI Khmer) gives only videos whose own words match a knowledge topic
-        topic = topic_of(f"{title} {desc[:300]}", cfg.get("topic_words", {}), None if ch.get("only_topic_words") else ch.get("topic"))
+        topic = topic_of(f"{title} {desc[:300]}", words_for(ch, cfg), None if ch.get("only_topic_words") else ch.get("topic"))
         if ch.get("only_topic_words") and any(has_word(title.lower(), w) for w in cfg.get("news_words", [])):
             continue
         why = skip_reason(title, desc, cfg, topic)
@@ -164,13 +170,14 @@ def fetch_feed(cid: str, tries: int = 4, pages: int = 1) -> bytes:
     raise last
 
 
-def api_feed(cid: str, pages: int = 1) -> bytes:
-    """The newest uploads (50 per page) through the YouTube Data API, written as a feed so one reader handles both."""
+def api_feed(cid: str, pages: int = 1, playlist: str | None = None) -> bytes:
+    """The newest uploads (50 per page) — or a playlist's videos — through the YouTube Data API, written as a feed
+    so one reader handles both."""
     import urllib.parse
     from xml.sax.saxutils import escape
     items, token = [], ""
     for _ in range(max(1, pages)):
-        q = {"part": "snippet", "maxResults": 50, "playlistId": "UU" + cid[2:], "key": os.environ["YOUTUBE_API_KEY"]}
+        q = {"part": "snippet", "maxResults": 50, "playlistId": playlist or "UU" + cid[2:], "key": os.environ["YOUTUBE_API_KEY"]}
         if token:
             q["pageToken"] = token
         d = json.loads(urllib.request.urlopen("https://www.googleapis.com/youtube/v3/playlistItems?" + urllib.parse.urlencode(q), timeout=25).read())
@@ -232,11 +239,23 @@ def run(cfg_all: dict, fetch=None, playable=None, short=None) -> dict:
         except Exception as e:  # noqa: BLE001
             log.warning("Bayon feed failed %s: %s", name, e)
             continue
-        for v in parse_channel(dict(ch, channel_id=cid), raw, cfg):
+        # playlists the editor chose (Mak, 12 Dec: RFI Khmer's science series): every video of them is in, as tier A
+        found_pl = []
+        for pl in ch.get("playlists", []) if os.environ.get("YOUTUBE_API_KEY") else []:
+            pid = re.search(r"list=([\w-]+)", pl).group(1) if "list=" in pl else pl
+            try:
+                found_pl += parse_channel(dict(ch, channel_id=cid, only_topic_words=False, topics=None, tier="A"), api_feed(cid, 4, pid), cfg)
+            except Exception as e:  # noqa: BLE001
+                log.warning("Bayon playlist failed %s %s: %s", name, pid, e)
+        for v in parse_channel(dict(ch, channel_id=cid), raw, cfg) + found_pl:
             old = lib.get(v["id"])
-            if old:                                   # known video: refresh views only
+            if old:                                   # known video: refresh views only (a playlist video becomes tier A)
                 old["views"] = max(old.get("views", 0), v["views"])
+                if v["tier"] == "A":
+                    old["tier"], old["playlist"] = "A", True
                 continue
+            if v["tier"] == "A" and ch.get("tier") != "A":
+                v["playlist"] = True
             if v["id"] in cfg.get("hide", []) or not playable(v["id"]):
                 log.info("Bayon not playable/hidden %s", v["id"])
                 continue
@@ -263,7 +282,13 @@ def run(cfg_all: dict, fetch=None, playable=None, short=None) -> dict:
         if not ch or ch.get("disabled"):                      # a channel taken off the list leaves Bayon with its videos
             lib.pop(v["id"], None)
             continue
-        v["topic"] = topic_of(f"{v.get('title', '')} {v.get('desc', '')[:300]}", cfg.get("topic_words", {}), None if ch.get("only_topic_words") else ch.get("topic"))
+        v["tier"] = "A" if v.get("playlist") else ch.get("tier", "B")      # a channel moved A↔B moves its videos too
+        if v.get("playlist"):
+            v["topic"] = topic_of(f"{v.get('title', '')} {v.get('desc', '')[:300]}", cfg.get("topic_words", {}), ch.get("topic"))
+            continue
+        v["topic"] = topic_of(f"{v.get('title', '')} {v.get('desc', '')[:300]}", words_for(ch, cfg), None if ch.get("only_topic_words") else ch.get("topic"))
+        if ch.get("only_topic_words") and any(has_word(v.get("title", "").lower(), w) for w in cfg.get("news_words", [])):
+            v["topic"] = None
         if not v["topic"]:
             lib.pop(v["id"], None)
     # library size: keep the best ones (knowledge does not expire)
