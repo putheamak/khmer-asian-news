@@ -69,6 +69,13 @@ jobs:
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}   # topic photos (optional)
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}             # topic photos, backup (optional)
         run: python -m khmerasian radar
+      - name: Bayon videos (knowledge library, 12 Dec)
+        if: steps.recent.outputs.skip != 'true'
+        continue-on-error: true          # never holds up the news
+        timeout-minutes: 10
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}   # optional: length, kids' flag
+        run: python -m khmerasian bayon
       - name: Share cards (big previews on Facebook, Telegram…)
         if: steps.recent.outputs.skip != 'true'
         continue-on-error: true
@@ -81,6 +88,7 @@ jobs:
           git config user.name  "khmerasian-bot"
           git config user.email "khmerasian-bot@users.noreply.github.com"
           git add data/ docs/radar.json docs/ai-usage.json
+          if [ -f docs/bayon.json ]; then git add docs/bayon.json; fi
           if [ -d docs/cards ]; then git add -A docs/cards; fi
           git diff --cached --quiet || git commit -m "Talking points radar"
           for i in 1 2 3; do

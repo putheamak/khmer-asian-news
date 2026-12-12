@@ -610,6 +610,18 @@ test("Page traffic light (12 Dec): green live, yellow to another admin of the Pa
   assert.equal((await api("/api/posts", { method: "POST", token: owner, body: { text: "We are back", as_page: id } })).data.post.status, "public");
 });
 
+test("Bayon (12 Dec): only the editor shows/hides library videos; everyone reads the decisions", async () => {
+  const editor = await signIn(1001, "Mak");
+  const reader = await signIn(960000 + run, "Nita");
+  assert.equal((await api("/api/bayon/abcdefghijk", { method: "POST", token: reader, body: { action: "show" } })).status, 403);
+  assert.equal((await api("/api/bayon/abcdefghijk", { method: "POST", token: editor, body: { action: "show" } })).status, 200);
+  await api("/api/bayon/zyxwvutsrqp", { method: "POST", token: editor, body: { action: "hide" } });
+  const d = (await api("/api/bayon")).data;
+  assert.ok(d.show.includes("abcdefghijk")); assert.ok(d.hide.includes("zyxwvutsrqp"));
+  await api("/api/bayon/abcdefghijk", { method: "POST", token: editor, body: { action: "clear" } });
+  assert.ok(!(await api("/api/bayon")).data.show.includes("abcdefghijk"));
+});
+
 test("posting a Facebook share link never keeps the reader waiting (speed, 10 Dec)", async () => {
   const tok = await signIn(660000 + run, "Dara");
   await api("/api/me/adult", { method: "POST", token: tok, body: { adult: true } });

@@ -1,0 +1,233 @@
+"""Bayon «បាយ័ន» — the video library of knowledge (Mak, 12 Dec 2026).
+
+Knowledge videos (science, earth & space, history, economy, technology & AI, discoveries, sport knowledge) in Khmer
+and English, from a list of YouTube channels the editor chose (config.yaml `bayon:`). Rules (RULES.md "Bayon"):
+  * YouTube's own player only: never downloaded or re-hosted; credit + link to the channel; skipped if the owner
+    blocked embedding, if it is age-restricted, or removed.
+  * Tier A channels (broadcasters, science bodies) go live; tier B (creators) wait for the editor's tap.
+  * Left out: conspiracy/pseudoscience, other people's AI-made videos, sport news (sport KNOWLEDGE only), kids' videos.
+  * No Gemini: the creators' own titles and descriptions.
+Writes docs/bayon.json (what the site shows) and keeps the library in data/bayon.json (knowledge does not expire).
+"""
+from __future__ import annotations
+
+import json
+import logging
+import math
+import os
+import re
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+import feedparser
+
+from .collect import youtube_channel_id, UA
+from .common import ROOT
+from .text import is_khmer
+
+log = logging.getLogger("khmerasian.bayon")
+OUT = ROOT / "docs" / "bayon.json"
+STATE = ROOT / "data" / "bayon.json"
+TOPICS = ("science", "space", "history", "economy", "tech", "discovery", "sport")
+
+
+def _now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def has_word(text: str, w: str) -> bool:
+    """English words match whole words only ('ai' is not in 'said'); Khmer has no spaces, so it matches inside text."""
+    w = str(w).lower()
+    if w.isascii():
+        return re.search(rf"(?<![a-z0-9]){re.escape(w)}(?![a-z0-9])", text) is not None
+    return w in text
+
+
+def topic_of(text: str, keywords: dict, default: str | None) -> str | None:
+    """The topic with the most keywords in the title/description (Khmer or English); else the channel's topic."""
+    t = text.lower()
+    best, hits = None, 0
+    for topic, words in keywords.items():
+        n = sum(1 for w in words if has_word(t, w))
+        if n > hits:
+            best, hits = topic, n
+    return best or default
+
+
+def skip_reason(title: str, desc: str, cfg: dict, topic: str | None) -> str | None:
+    """Why a video stays out of Bayon (None = it may go in)."""
+    t = f"{title}\n{desc}".lower()
+    for w in cfg.get("skip_words", []):
+        if has_word(t, w):
+            return f"skip word '{w}'"
+    for w in cfg.get("ai_made_words", []):
+        if has_word(t, w):
+            return f"AI-made '{w}'"
+    if topic == "sport":
+        for w in cfg.get("sport_news_words", []):
+            if has_word(title.lower(), w):
+                return f"sport news '{w}'"
+    return None
+
+
+def parse_channel(ch: dict, raw: bytes | str, cfg: dict) -> list[dict]:
+    """One channel's public feed → Bayon videos (newest 15 that YouTube's feed gives)."""
+    p = feedparser.parse(raw)
+    out = []
+    for e in p.entries:
+        vid = e.get("yt_videoid") or (re.search(r"v=([\w-]{11})", e.get("link", "")) or [None, None])[1]
+        if not vid:
+            continue
+        title = (e.get("title") or "").strip()
+        desc = re.sub(r"\s+", " ", e.get("summary") or e.get("media_description") or "").strip()
+        try:
+            pub = datetime.fromisoformat(e.get("published", "").replace("Z", "+00:00"))
+        except Exception:  # noqa: BLE001
+            pub = _now()
+        try:
+            views = int((e.get("media_statistics") or {}).get("views") or 0)
+        except (TypeError, ValueError):
+            views = 0
+        topic = topic_of(f"{title} {desc[:300]}", cfg.get("topic_words", {}), ch.get("topic"))
+        why = skip_reason(title, desc, cfg, topic)
+        if why:
+            log.info("Bayon skip %s (%s): %s", vid, why, title[:60])
+            continue
+        if not topic:
+            continue
+        lang = "km" if is_khmer(title) else ch.get("lang", "en")
+        out.append({"id": vid, "title": title[:200], "desc": desc[:220], "channel": ch["name"], "handle": ch.get("handle", ""),
+                    "tier": ch.get("tier", "B"), "lang": lang, "topic": topic, "published": pub.isoformat(timespec="seconds"),
+                    "views": views})
+    return out
+
+
+def is_short(vid: str) -> bool | None:
+    """YouTube answers /shorts/<id> only for Shorts (other videos are redirected to /watch). None = could not tell."""
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *a, **k):  # noqa: D401
+            return None
+    try:
+        op = urllib.request.build_opener(NoRedirect)
+        r = op.open(urllib.request.Request(f"https://www.youtube.com/shorts/{vid}", method="HEAD", headers={"User-Agent": UA}), timeout=15)
+        return r.status == 200
+    except urllib.error.HTTPError as e:
+        return False if e.code in (301, 302, 303, 307, 308) else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def api_details(ids: list[str]) -> dict:
+    """Length, kids' flag and embeddable from the YouTube Data API — only if the YOUTUBE_API_KEY secret is set."""
+    key = os.environ.get("YOUTUBE_API_KEY")
+    if not key or not ids:
+        return {}
+    out = {}
+    for i in range(0, len(ids), 50):
+        url = ("https://www.googleapis.com/youtube/v3/videos?part=contentDetails,status,statistics&id="
+               + ",".join(ids[i:i + 50]) + "&key=" + key)
+        try:
+            d = json.loads(urllib.request.urlopen(url, timeout=25).read())
+        except Exception as e:  # noqa: BLE001
+            log.warning("YouTube API failed: %s", e)
+            return out
+        for it in d.get("items", []):
+            dur = it.get("contentDetails", {}).get("duration", "")
+            m = re.match(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", dur)
+            secs = sum(int(x or 0) * k for x, k in zip(m.groups(), (86400, 3600, 60, 1))) if m else 0
+            st = it.get("status", {})
+            out[it["id"]] = {"secs": secs, "kids": bool(st.get("madeForKids")), "embed": st.get("embeddable", True),
+                             "views": int(it.get("statistics", {}).get("viewCount") or 0)}
+    return out
+
+
+def score(v: dict, now: datetime) -> float:
+    """Ranking: trusted channels first, then how much people watch it per day, then how new it is."""
+    try:
+        age_days = max(1.0, (now - datetime.fromisoformat(v["published"])).total_seconds() / 86400)
+    except Exception:  # noqa: BLE001
+        age_days = 30.0
+    per_day = (v.get("views") or 0) / age_days
+    return round((2.0 if v.get("tier") == "A" else 0.0) + math.log10(1 + per_day) - age_days / 365, 3)
+
+
+def load_state() -> dict:
+    try:
+        return json.loads(STATE.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {"videos": {}, "channels": {}}
+
+
+def run(cfg_all: dict, fetch=None, playable=None, short=None) -> dict:
+    """Read every channel, keep the good videos in the library, and write docs/bayon.json."""
+    from .watch import playable_here
+    cfg = cfg_all.get("bayon") or {}
+    playable = playable or playable_here
+    short = short or is_short
+    state = load_state()
+    lib, chans = state.setdefault("videos", {}), state.setdefault("channels", {})
+    now = _now()
+    found = 0
+    for ch in cfg.get("channels", []):
+        if ch.get("off"):
+            continue
+        name = ch["name"]
+        cid = ch.get("channel_id") or chans.get(name) or youtube_channel_id(ch)
+        if not cid:
+            log.warning("Bayon: channel not found: %s (%s) — check its @handle", name, ch.get("handle"))
+            continue
+        chans[name] = cid
+        try:
+            raw = fetch(cid) if fetch else urllib.request.urlopen(urllib.request.Request(
+                f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}", headers={"User-Agent": UA}), timeout=25).read()
+        except Exception as e:  # noqa: BLE001
+            log.warning("Bayon feed failed %s: %s", name, e)
+            continue
+        for v in parse_channel(dict(ch, channel_id=cid), raw, cfg):
+            old = lib.get(v["id"])
+            if old:                                   # known video: refresh views only
+                old["views"] = max(old.get("views", 0), v["views"])
+                continue
+            if v["id"] in cfg.get("hide", []) or not playable(v["id"]):
+                log.info("Bayon not playable/hidden %s", v["id"])
+                continue
+            v["short"] = short(v["id"])
+            v["added"] = now.isoformat(timespec="seconds")
+            lib[v["id"]] = v
+            found += 1
+    # optional: the YouTube API adds length / kids' flag / embeddable for new videos
+    new_ids = [k for k, v in lib.items() if "secs" not in v][:200]
+    for vid, d in api_details(new_ids).items():
+        v = lib.get(vid)
+        if not v:
+            continue
+        if d["kids"] or not d["embed"]:
+            lib.pop(vid, None)
+            continue
+        v.update(secs=d["secs"], views=max(v.get("views", 0), d["views"]))
+        if v.get("short") is None:
+            v["short"] = d["secs"] <= 180
+    # library size: keep the best ones (knowledge does not expire)
+    cap = int(cfg.get("library_max", 1500))
+    for v in lib.values():
+        v["score"] = score(v, now)
+    if len(lib) > cap:
+        keep = sorted(lib.values(), key=lambda v: v["score"], reverse=True)[:cap]
+        state["videos"] = lib = {v["id"]: v for v in keep}
+    STATE.parent.mkdir(exist_ok=True)
+    STATE.write_text(json.dumps(state, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
+    show = sorted(lib.values(), key=lambda v: v["score"], reverse=True)[: int(cfg.get("site_max", 500))]
+    fields = ("id", "title", "desc", "channel", "handle", "tier", "lang", "topic", "published", "views", "short", "secs", "score")
+    out = {"updated": now.isoformat(timespec="seconds"), "videos": [{k: v.get(k) for k in fields if v.get(k) is not None} for v in show]}
+    OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    log.info("Bayon: %d new videos, %d in the library, %d on the site", found, len(lib), len(show))
+    return out
+
+
+def check(cfg_all: dict) -> str:
+    """Which channels resolve (for the editor: wrong @handles show here)."""
+    lines = []
+    for ch in (cfg_all.get("bayon") or {}).get("channels", []):
+        cid = ch.get("channel_id") or youtube_channel_id(ch)
+        lines.append(f"{'✅' if cid else '❌'} {ch['tier']} {ch['name']} {ch.get('handle', '')} → {cid or 'NOT FOUND'}")
+    return "\n".join(lines)

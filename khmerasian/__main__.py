@@ -38,6 +38,8 @@ def main() -> None:
     fc.add_argument("--probe", action="store_true")
     w = sub.add_parser("watch")
     w.add_argument("--no-send", action="store_true")
+    b = sub.add_parser("bayon")
+    b.add_argument("--check", action="store_true", help="only show which channels are found")
     t = sub.add_parser("tip")
     t.add_argument("--link", required=True)
     t.add_argument("--headline", required=True)
@@ -54,6 +56,9 @@ def main() -> None:
     elif a.cmd == "watch":
         from .watch import run as watch_run
         watch_run(load_config(), send=not a.no_send)
+    elif a.cmd == "bayon":
+        from . import bayon
+        print(bayon.check(load_config())) if a.check else bayon.run(load_config())
     elif a.cmd == "tip":
         add_tip(a.link, a.headline, a.note, a.page)
 

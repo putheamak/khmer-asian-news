@@ -512,3 +512,43 @@ watch:
     - {name: "Universal Pictures",    handle: "UniversalPictures", kind: trailer, country: us, audio: en, require: "trailer|teaser"}
     - {name: "Paramount Pictures",    handle: "ParamountPictures", kind: trailer, country: us, audio: en, require: "trailer|teaser"}
     - {name: "Marvel Entertainment",  handle: "marvel", kind: trailer, country: us, audio: en, require: "trailer|teaser"}
+
+# ---------- Bayon «បាយ័ន» — video library of knowledge (Mak, 12 Dec 2026; RULES.md "Bayon") ----------
+# Tier A = trusted broadcasters/science bodies (videos go live); tier B = creators (each video waits for the editor).
+# Mak: mark each channel A or B, add or remove channels, or set `off: true`. Wrong @handles show in the log
+# (python -m khmerasian bayon --check). topic = the channel's usual topic (titles can change it).
+bayon:
+  site_max: 500          # videos in docs/bayon.json (best first)
+  library_max: 1500      # videos kept in data/bayon.json (knowledge does not expire)
+  channels:
+    # --- starting list proposed by Claude (12 Dec) — Mak to confirm A/B ---
+    - {name: "RFI ខេមរភាសា / RFI Khmer", handle: "@RFIKhmer", tier: A, lang: km, topic: science}
+    - {name: "VOA Khmer", handle: "@VOAKhmer", tier: A, lang: km, topic: economy}
+    - {name: "NASA", handle: "@NASA", tier: A, lang: en, topic: space}
+    - {name: "European Space Agency", handle: "@EuropeanSpaceAgency", tier: A, lang: en, topic: space}
+    - {name: "Kurzgesagt", handle: "@kurzgesagt", tier: A, lang: en, topic: science}
+    - {name: "TED-Ed", handle: "@TEDEd", tier: A, lang: en, topic: science}
+    - {name: "DW Documentary", handle: "@DWDocumentary", tier: A, lang: en, topic: discovery}
+    - {name: "National Geographic", handle: "@NatGeo", tier: A, lang: en, topic: discovery}
+    - {name: "CNA Insider", handle: "@CNAInsider", tier: A, lang: en, topic: economy}
+    - {name: "Veritasium", handle: "@veritasium", tier: A, lang: en, topic: science}
+    # --- Khmer creators Mak sent (12 Dec): tier B, every video checked by the editor ---
+    - {name: "IMAGINE IF", handle: "@ImagineIfshows", tier: B, lang: km, topic: science}
+    - {name: "Share Knowledge", handle: "@ShareKnowledgewithUs", tier: B, lang: km, topic: discovery}
+    - {name: "K Space Life", handle: "@KSpacelifeX", tier: B, lang: km, topic: space}
+    - {name: "Your Perspective", handle: "@yourperspectivekh", tier: B, lang: km, topic: space}
+    - {name: "កំពូលមនុស្ស", handle: "@thegreatpeople.official", tier: B, lang: km, topic: history}
+    - {name: "VANNY Reading", handle: "@bunvannytc", tier: B, lang: km, topic: history}
+  topic_words:
+    space: [space, planet, nasa, moon, mars, galaxy, star, universe, earth, asteroid, ផែនដី, ភព, អវកាស, ព្រះច័ន្ទ, ព្រះអង្គារ, ចក្រវាល, ផ្កាយ, ព្រះអាទិត្យ]
+    science: [science, physics, chemistry, biology, brain, body, ocean, climate, វិទ្យាសាស្ត្រ, រូបវិទ្យា, គីមី, ជីវវិទ្យា, ខួរក្បាល, រាងកាយ, មហាសមុទ្រ, អាកាសធាតុ]
+    history: [history, ancient, empire, war, angkor, khmer empire, king, ប្រវត្តិ, ប្រវត្តិសាស្ត្រ, បុរាណ, អាណាចក្រ, អង្គរ, សង្គ្រាម, ព្រះមហាក្សត្រ, ជីវប្រវត្តិ]
+    economy: [economy, economic, gdp, trade, market, inflation, investment, bank, សេដ្ឋកិច្ច, ពាណិជ្ជកម្ម, ទីផ្សារ, អតិផរណា, វិនិយោគ, ធនាគារ]
+    tech: [technology, ai, artificial intelligence, robot, drone, chip, computer, internet, smartphone, បច្ចេកវិទ្យា, បញ្ញាសិប្បនិម្មិត, រ៉ូបូត, ដ្រូន, កុំព្យូទ័រ]
+    discovery: [discovery, discovered, invention, explorer, mystery of, nature, wildlife, animal, ការរកឃើញ, រកឃើញ, ការច្នៃប្រឌិត, ធម្មជាតិ, សត្វ]
+    sport: [science of sport, sport history, olympic history, athlete training, កីឡា]
+  skip_words: [conspiracy, illuminati, flat earth, chemtrail, ghost, haunted, horoscope, zodiac, lottery, prediction number,
+    ខ្មោច, ហោរាសាស្ត្រ, រាសី, ឆ្នោត, ទស្សន៍ទាយ, ទ្រឹស្តីឃុបឃិត, 18+, sexy, ស៊ិចស៊ី]
+  ai_made_words: [ai generated, ai-generated, made with ai, created with ai, "#aiart", "#aianimation", ai animation, sora ai, midjourney]
+  sport_news_words: [highlights, full match, live, vs, score, goal, ប្រកួត, ផ្ទាល់]
+  hide: []               # video ids to keep off Bayon

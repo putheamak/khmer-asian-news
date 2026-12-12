@@ -328,3 +328,11 @@ CREATE TABLE IF NOT EXISTS page_freeze (
   why        TEXT,
   created    INTEGER NOT NULL
 );
+
+-- Bayon (12 Dec): the editor's decisions on videos — show (a tier-B video goes live) or hide (any video comes off)
+CREATE TABLE IF NOT EXISTS bayon (
+  vid        TEXT PRIMARY KEY,           -- YouTube video id
+  action     TEXT NOT NULL,              -- show | hide
+  by_user    INTEGER,
+  created    INTEGER NOT NULL
+);

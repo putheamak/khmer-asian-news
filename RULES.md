@@ -403,6 +403,16 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
 - Collection: each channel's free YouTube feed checked on the radar runs + YouTube's free API for length/embeddable/
   kids/views. Short videos in the swipe player; long documentaries as cards. No Gemini (creators' own titles).
 - Speed: a video shows its picture first and loads the player only when watched.
+- Built 12 Dec: khmerasian/bayon.py (config.yaml `bayon:` = channels A/B, topic words, skip/AI-made/sport-news words,
+  hide list), runs with every radar run (step "Bayon videos", never holds up the news) and on demand
+  (Actions → "Bayon now", which also lists channels found ✅/❌). Library: data/bayon.json (up to 1,500, best kept);
+  site: docs/bayon.json (best 500). Site menu «បាយ័ន» (6th icon on phones): «វីដេអូខ្លី» swipe player (9:16, plays on
+  tap, stops when swiped away) and «ឯកសារ» grid; topic chips (វិទ្យាសាស្ត្រ, ផែនដី និងអវកាស, ប្រវត្តិសាស្ត្រ,
+  សេដ្ឋកិច្ច, បច្ចេកវិទ្យា និង AI, ការរកឃើញ, ចំណេះដឹងកីឡា) and ខ្មែរ/English. Editor: «ពិនិត្យ (n)» with «បង្ហាញ» /
+  «លាក់» (stored on the post server, /api/bayon); «លាក់» also takes any A video off. Credit «វីដេអូរបស់ <channel> ↗».
+- Starting channels (Claude's proposal, Mak to confirm A/B in config.yaml): A = RFI Khmer, VOA Khmer, NASA, ESA,
+  Kurzgesagt, TED-Ed, DW Documentary, National Geographic, CNA Insider, Veritasium; B = the six Khmer creators Mak sent.
+- Khmer wording for Bayon written by Claude — Mak to check.
 - Before launch: a short message to each Khmer creator ("we feature your videos with credit"); later a "Bayon partner"
   badge. Order agreed: 1) Mak picks 10–20 channels A/B (Claude proposes a starting list), 2) build, 3) run 1–2 weeks.
 

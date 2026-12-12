@@ -169,6 +169,7 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   if (m === "GET" && p === "/api/story-flags") return storyFlags(env);
   if (m === "GET" && p === "/api/counts") return counts(env);
   if (m === "GET" && p === "/api/pages") return pageCounts(env);
+  if (m === "GET" && p === "/api/bayon") return bayonList(env);
   let mm;
   if (m === "GET" && (mm = p.match(/^\/api\/users\/(\d+)$/))) return profile(req, env, +mm[1]);
   if (m === "GET" && (mm = p.match(/^\/api\/users\/(\d+)\/(followers|following)$/))) return followList(env, +mm[1], mm[2]);
@@ -242,6 +243,7 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   if (m === "POST" && (mm = p.match(/^\/api\/mod\/users\/(\d+)$/))) return modUserAction(req, env, me, +mm[1]);
   if (m === "GET" && p === "/api/mod/badges") return modBadges(env);
   if (m === "GET" && p === "/api/mod/pages") return modPages(env);
+  if (m === "POST" && (mm = p.match(/^\/api\/bayon\/([\w-]{11})$/))) return bayonAction(req, env, me, mm[1]);
   if (m === "POST" && (mm = p.match(/^\/api\/mod\/pages\/(\d+)$/))) return modPageAction(req, env, me, +mm[1]);
   if (m === "POST" && (mm = p.match(/^\/api\/mod\/(\d+)$/))) return moderate(req, env, +mm[1], me);
   if (m === "POST" && (mm = p.match(/^\/api\/mod\/comments\/(\d+)$/))) return moderateComment(req, env, +mm[1]);
@@ -1390,6 +1392,23 @@ async function modPageAction(req, env, me, id) {
   } else throw fail("action: approve, decline, remove, resume or owner");
   if (pg.owner) await logMod(env, me.id, "page_" + a, pg.owner, null, pg.handle);
   return modPages(env);
+}
+
+// ---------- Bayon (12 Dec): the editor's show/hide decisions on library videos ----------
+async function bayonList(env) {
+  const { results } = await env.DB.prepare("SELECT vid, action FROM bayon").all();
+  return json({ show: results.filter((r) => r.action === "show").map((r) => r.vid), hide: results.filter((r) => r.action === "hide").map((r) => r.vid) },
+    200, { "Cache-Control": "max-age=30" });
+}
+async function bayonAction(req, env, me, vid) {
+  const { action } = await req.json().catch(() => ({}));
+  if (action === "clear") await env.DB.prepare("DELETE FROM bayon WHERE vid = ?").bind(vid).run();
+  else if (action === "show" || action === "hide")
+    await env.DB.prepare("INSERT INTO bayon (vid, action, by_user, created) VALUES (?, ?, ?, ?) ON CONFLICT(vid) DO UPDATE SET action = excluded.action, by_user = excluded.by_user, created = excluded.created")
+      .bind(vid, action, me.id, now()).run();
+  else throw fail("action: show, hide or clear");
+  await logMod(env, me.id, "bayon_" + action, me.id, null, vid).catch(() => {});
+  return bayonList(env);
 }
 
 // ---------- follow and the bell (8 Dec) ----------
