@@ -515,7 +515,7 @@ watch:
 
 # ---------- Bayon «បាយ័ន» — video library of knowledge (Mak, 12 Dec 2026; RULES.md "Bayon") ----------
 # Tier A = trusted broadcasters/science bodies (videos go live); tier B = creators (each video waits for the editor).
-# Mak: mark each channel A or B, add or remove channels, or set `off: true`. Wrong @handles show in the log
+# Mak: mark each channel A or B, add or remove channels, or set `disabled: true`. Wrong @handles show in the log
 # (python -m khmerasian bayon --check). topic = the channel's usual topic (titles can change it).
 bayon:
   site_max: 500          # videos in docs/bayon.json (best first)
@@ -523,7 +523,7 @@ bayon:
   channels:
     # --- starting list proposed by Claude (12 Dec) — Mak to confirm A/B ---
     - {name: "RFI ខេមរភាសា / RFI Khmer", handle: "@RFIKhmer", tier: A, lang: km, topic: science}
-    - {name: "VOA Khmer", handle: "@VOAKhmer", tier: A, lang: km, topic: economy, off: true}   # 12 Dec: this @handle is an old account (news from 2011): find the right one
+    - {name: "VOA Khmer", handle: "@VOAKhmer", tier: A, lang: km, topic: economy, disabled: true}   # 12 Dec: this @handle is an old account (news from 2011): find the right one
     - {name: "NASA", handle: "@NASA", tier: A, lang: en, topic: space}
     - {name: "European Space Agency", handle: "@EuropeanSpaceAgency", tier: A, lang: en, topic: space}
     - {name: "Kurzgesagt", handle: "@kurzgesagt", tier: A, lang: en, topic: science}

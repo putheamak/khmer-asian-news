@@ -208,7 +208,7 @@ def run(cfg_all: dict, fetch=None, playable=None, short=None) -> dict:
     now = _now()
     found = 0
     for ch in cfg.get("channels", []):
-        if ch.get("off"):
+        if ch.get("disabled"):
             continue
         name = ch["name"]
         cid = ch.get("channel_id") or chans.get(name) or youtube_channel_id(ch)
@@ -249,7 +249,7 @@ def run(cfg_all: dict, fetch=None, playable=None, short=None) -> dict:
     chcfg = {c["name"]: c for c in cfg.get("channels", [])}
     for v in list(lib.values()):
         ch = chcfg.get(v.get("channel"))
-        if not ch or ch.get("off"):                      # a channel taken off the list leaves Bayon with its videos
+        if not ch or ch.get("disabled"):                      # a channel taken off the list leaves Bayon with its videos
             lib.pop(v["id"], None)
             continue
         v["topic"] = topic_of(f"{v.get('title', '')} {v.get('desc', '')[:300]}", cfg.get("topic_words", {}), ch.get("topic")) or v.get("topic")
