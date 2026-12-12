@@ -292,6 +292,9 @@ def run(cfg_all: dict, fetch=None, playable=None, short=None) -> dict:
         if not ch or ch.get("disabled"):                      # a channel taken off the list leaves Bayon with its videos
             lib.pop(v["id"], None)
             continue
+        if skip_reason(v.get("title", ""), v.get("desc", ""), cfg, v.get("topic")):   # a word added to the skip lists
+            lib.pop(v["id"], None)                                                    # also clears old videos
+            continue
         v["tier"] = "A" if v.get("playlist") else ch.get("tier", "B")      # a channel moved A↔B moves its videos too
         if v.get("pl_topic"):
             v["topic"] = v["pl_topic"]
@@ -314,11 +317,14 @@ def run(cfg_all: dict, fetch=None, playable=None, short=None) -> dict:
     STATE.parent.mkdir(exist_ok=True)
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
     # best first, at most `per_channel` from one channel so no channel fills the page
-    show, per = [], {}
+    # and at most `per_channel_topic` per channel and topic (RFI's health series gets room next to its science)
+    show, per, pert = [], {}, {}
     for v in sorted(lib.values(), key=lambda v: v["score"], reverse=True):
-        if per.get(v["channel"], 0) >= int(cfg.get("per_channel", 60)):
+        k = (v["channel"], v.get("topic"))
+        if per.get(v["channel"], 0) >= int(cfg.get("per_channel", 100)) or pert.get(k, 0) >= int(cfg.get("per_channel_topic", 40)):
             continue
         per[v["channel"]] = per.get(v["channel"], 0) + 1
+        pert[k] = pert.get(k, 0) + 1
         show.append(v)
         if len(show) >= int(cfg.get("site_max", 500)):
             break

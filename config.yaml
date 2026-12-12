@@ -519,7 +519,8 @@ watch:
 # (python -m khmerasian bayon --check). topic = the channel's usual topic (titles can change it).
 bayon:
   site_max: 600          # videos in docs/bayon.json (best first)
-  per_channel: 60        # at most this many from one channel on the site
+  per_channel: 100       # at most this many from one channel on the site
+  per_channel_topic: 40  # …and this many per channel and topic
   library_max: 1500      # videos kept in data/bayon.json (knowledge does not expire)
   channels:
     # --- starting list proposed by Claude (12 Dec) — Mak to confirm A/B ---
@@ -563,7 +564,8 @@ bayon:
     health: [health, disease, medicine, vaccine, nutrition, sleep, heart, cancer, សុខភាព, ជំងឺ, ថ្នាំ, វ៉ាក់សាំង, អាហារូបត្ថម្ភ, បេះដូង, មហារីក, គេង]
     sport: [science of sport, sport history, olympic history, athlete training, កីឡា]
   skip_words: [conspiracy, illuminati, flat earth, chemtrail, ghost, haunted, horoscope, zodiac, lottery, prediction number,
-    ខ្មោច, ហោរាសាស្ត្រ, រាសី, ឆ្នោត, ទស្សន៍ទាយ, ទ្រឹស្តីឃុបឃិត, 18+, sexy, ស៊ិចស៊ី]
+    ខ្មោច, ហោរាសាស្ត្រ, រាសី, ឆ្នោត, ទស្សន៍ទាយ, ទ្រឹស្តីឃុបឃិត, 18+, sexy, ស៊ិចស៊ី,
+    កម្មវិធីព័ត៌មាន, ការផ្សាយកម្មវិធីព័ត៌មាន, ព័ត៌មានពេលរាត្រី, ព័ត៌មានប្រចាំថ្ងៃ]   # news broadcasts are never in Bayon (12 Dec)
   ai_made_words: [ai generated, ai-generated, made with ai, created with ai, "#aiart", "#aianimation", ai animation, sora ai, midjourney]
   sport_news_words: [highlights, full match, live, vs, score, goal, ប្រកួត, ផ្ទាល់]
   news_words: [ការផ្សាយកម្មវិធីព័ត៌មាន, ព័ត៌មានពេលរាត្រី, ព័ត៌មានប្រចាំថ្ងៃ, គណបក្ស, សមាជិកបក្ស, បោះឆ្នោត, live, ផ្សាយផ្ទាល់, news, ប្រធានាធិបតី, នាយករដ្ឋមន្ត្រី, រដ្ឋមន្ត្រី, រដ្ឋាភិបាល, ក្រសួង, ធនាគារជាតិ, ប៉ូលិស, តុលាការ, យោធា, កងទ័ព, ព្រំដែន]   # only_topic_words channels

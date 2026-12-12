@@ -431,7 +431,8 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
   PL1ie9jay6H_D1oAaKzGZt4xMHb0Cf8T7D (health → new topic «សុខភាព / Health»). A playlist can set its topic:
   `{id: PL…, topic: health}`.
 - Ranking (12 Dec): knowledge does not go stale — age costs at most 1 point; Khmer videos +1 (Khmer-first site);
-  trusted (A) +2; then views per day. At most 60 videos per channel on the site (`per_channel`); 600 on the site.
+  trusted (A) +2; then views per day. On the site: at most 100 per channel and 40 per channel+topic; 600 in all.
+  News broadcasts («កម្មវិធីព័ត៌មាន…») are never in Bayon, even inside a chosen playlist (skip_words).
 - YouTube answers GitHub's servers with "503" on most feed requests and a "not a bot" wall on the playability check
   (the Watch page has the same problem). Bayon retries the feed; the real fix is the free YOUTUBE_API_KEY secret
   (Google Cloud → enable "YouTube Data API v3" → API key → GitHub secret YOUTUBE_API_KEY): it also gives length,
