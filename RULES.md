@@ -596,3 +596,10 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
    c. smaller first download (index.html 260 kB, radar.json 480 kB): send only the first stories at start, the rest
       when the reader scrolls;
    d. test on Mak's phone (vivo, 4G) with a screen video like the one of 10 Dec, before and after.
+- Site logo (Mak, 12 Dec 21:03): the compass picture Mak gave ("taprom-app-icon-hd.png") is the site logo — left
+  menu, page headers, the Khmer-Asian News account, browser tab (logo-32.png) and phone app icon (icon-192/512.png).
+  Mak's own file; resized only, never redrawn or changed by AI. The old blue house logo is in git history.
+- All pages line up (Mak, 12 Dec 21:03): a short page (e.g. «បានរក្សាទុក») has no scrollbar and the layout jumped 7px;
+  `html{scrollbar-gutter:stable}` keeps the place for the scrollbar on every page. Measure on a new page.
+- «សម្រាប់អ្នក» order (explained 12 Dec): score = outlets×0.6 (max 8) + topics you read + our own story 2 + official
+  0.5 − 1 point per 4 hours of age. So a 7-outlet story 6h old sits above a 1-outlet story 2h old. «ថ្មីបំផុត» = time only.
