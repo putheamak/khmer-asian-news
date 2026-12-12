@@ -504,6 +504,72 @@ test("Create a Page (Part 1): request waits for the editor, approval brings the 
   assert.ok(!(slug in (await api("/api/pages")).data.pages));
 });
 
+test("Create a Page Part 2 (12 Dec): admins, post as the Page, edit by admins, handover, owner leaves", async () => {
+  const editor = await signIn(1001, "Mak");
+  const owner = await signIn(910000 + run, "Vanna");
+  const adm = await signIn(920000 + run, "Chenda");
+  const other = await signIn(930000 + run, "Rith");
+  const h = "angkorcoffee" + run;
+  const c = await api("/api/me/pages", { method: "POST", token: owner, body: { name_km: "កាហ្វេអង្គរ", name_en: "Angkor Coffee", handle: h, kind: "business", site: "https://angkorcoffee.example.com", about: "Coffee roaster in Siem Reap" } });
+  const id = c.data.page.id, slug = c.data.page.slug;
+  // not live yet: no admins, no posting as it
+  assert.equal((await api(`/api/me/pages/${id}/admins`, { method: "POST", token: owner, body: { username: "u" + (920000 + run) } })).status, 403);
+  await api(`/api/mod/pages/${id}`, { method: "POST", token: editor, body: { action: "approve" } });
+  // only the owner adds admins, by @username; the admin hears it on the bell
+  assert.equal((await api(`/api/me/pages/${id}/admins`, { method: "POST", token: other, body: { username: "u" + (920000 + run) } })).status, 403);
+  assert.equal((await api(`/api/me/pages/${id}/admins`, { method: "POST", token: owner, body: { username: "@nobody_here_" + run } })).status, 404);
+  const a = await api(`/api/me/pages/${id}/admins`, { method: "POST", token: owner, body: { username: "@U" + (920000 + run) } });
+  assert.equal(a.status, 200, JSON.stringify(a.data)); assert.equal(a.data.admins.length, 1);
+  const admId = a.data.admins[0].id;
+  assert.ok((await api("/api/notifications", { token: adm })).data.notes.some((n) => n.kind === "page_admin"));
+  const am = (await api("/api/me/pages", { token: adm })).data.pages.find((p) => p.id === id);
+  assert.equal(am.role, "admin"); assert.equal(am.admins, undefined);
+  assert.equal((await api("/api/me/pages", { token: owner })).data.pages.find((p) => p.id === id).admins.length, 1);
+  // «Post as»: an admin posts as the Page; strangers cannot
+  assert.equal((await api("/api/posts", { method: "POST", token: other, body: { text: "Fresh beans", as_page: id } })).status, 403);
+  const pst = await api("/api/posts", { method: "POST", token: adm, body: { text: "New Mondulkiri roast this week", as_page: id } });
+  assert.equal(pst.status, 201, JSON.stringify(pst.data));
+  assert.equal(pst.data.post.page.slug, slug); assert.equal(pst.data.post.page.name_en, "Angkor Coffee");
+  const pid = pst.data.post.id;
+  assert.equal(pst.data.post.status, "pending");                       // a new member's post still waits for the editor
+  assert.ok(!(await api(`/api/feed?page=${slug}`)).data.posts.some((p) => p.id === pid));
+  await api(`/api/mod/${pid}`, { method: "POST", token: editor, body: { action: "approve" } });
+  // it shows on the Page's feed, not on the admin's own profile; followers of the Page get it in Following
+  assert.ok((await api(`/api/feed?page=${slug}`)).data.posts.some((p) => p.id === pid));
+  assert.ok(!(await api(`/api/users/${admId}`)).data.posts.some((p) => p.id === pid));
+  await api(`/api/pages/${slug}/follow`, { method: "POST", token: other, body: { on: true } });
+  const fol = await api("/api/feed?following=1", { token: other });
+  assert.ok(fol.data.posts.some((p) => p.id === pid), "Page post in Following");
+  // the owner (another admin of the Page) may edit it; a stranger may not
+  assert.equal((await api(`/api/posts/${pid}`, { method: "PATCH", token: other, body: { text: "x" } })).status, 403);
+  const ed = await api(`/api/posts/${pid}`, { method: "PATCH", token: owner, body: { text: "New Mondulkiri roast — this week only" } });
+  assert.equal(ed.status, 200);
+  if (ed.data.post.status === "pending") await api(`/api/mod/${pid}`, { method: "POST", token: editor, body: { action: "approve" } });   // a new member's edit is checked again
+  // comment as the Page
+  const cm = await api("/api/comments", { method: "POST", token: owner, body: { story: "u" + pid, text: "Thank you all!", as_page: id } });
+  assert.equal(cm.status, 201, JSON.stringify(cm.data)); assert.equal(cm.data.comment.page.slug, slug);
+  // handover: only to an admin, with confirmation; the old owner stays as an admin
+  assert.equal((await api(`/api/me/pages/${id}/handover`, { method: "POST", token: owner, body: { user_id: admId } })).status, 400);
+  const ho = await api(`/api/me/pages/${id}/handover`, { method: "POST", token: owner, body: { user_id: admId, confirm: true } });
+  assert.equal(ho.status, 200, JSON.stringify(ho.data));
+  assert.equal((await api("/api/me/pages", { token: adm })).data.pages.find((p) => p.id === id).role, "owner");
+  assert.equal((await api("/api/me/pages", { token: owner })).data.pages.find((p) => p.id === id).role, "admin");
+  assert.ok((await api("/api/notifications", { token: adm })).data.notes.some((n) => n.kind === "page_owner"));
+  // the old owner (now admin) leaves
+  const oldOwnerId = (await api("/api/me", { token: owner })).data.user.id;
+  assert.equal((await api(`/api/me/pages/${id}/admins/${oldOwnerId}`, { method: "DELETE", token: owner })).status, 200);
+  assert.ok(!(await api("/api/me/pages", { token: owner })).data.pages.some((p) => p.id === id));
+  // the new owner adds Rith, then deletes their account: Rith (longest-serving admin) becomes owner; the Page post stays
+  await api(`/api/me/pages/${id}/admins`, { method: "POST", token: adm, body: { username: "u" + (930000 + run) } });
+  assert.equal((await api("/api/me", { method: "DELETE", token: adm, body: { confirm: "DELETE" } })).status, 200);
+  assert.equal((await api("/api/me/pages", { token: other })).data.pages.find((p) => p.id === id).role, "owner");
+  assert.ok((await api(`/api/feed?page=${slug}`)).data.posts.some((p) => p.id === pid), "Page post kept after its writer left");
+  // the editor sees the admins; a removed Page hides its posts
+  assert.ok((await api("/api/mod/pages", { token: editor })).data.pages.find((p) => p.id === id));
+  await api(`/api/mod/pages/${id}`, { method: "POST", token: editor, body: { action: "remove", why: "test" } });
+  assert.ok(!(await api("/api/feed")).data.posts.some((p) => p.id === pid));
+});
+
 test("posting a Facebook share link never keeps the reader waiting (speed, 10 Dec)", async () => {
   const tok = await signIn(660000 + run, "Dara");
   await api("/api/me/adult", { method: "POST", token: tok, body: { adult: true } });

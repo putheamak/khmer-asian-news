@@ -243,6 +243,15 @@ html,body{overscroll-behavior-y:contain}
 .rsearch{display:none;margin-bottom:14px}
 .rsearch.open{display:flex;animation:rsIn .15s ease}
 @keyframes rsIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.aspick{display:flex;gap:8px;align-items:center;margin:6px 0}
+.aspick select{width:auto;max-width:100%;padding:6px 10px;min-height:36px;font-size:14px}
+.crow .aspick{margin:0 auto 0 8px}
+.pgrole{font-size:12px;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.pgbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pgrow:has(.pgbtns){flex-wrap:wrap}
+@media(max-width:560px){.pgrow .pgbtns{flex-basis:100%;justify-content:flex-start;padding-left:52px}}
+.pgadd{display:flex;gap:8px;align-items:center;margin:8px 0}
+.pgadd .cin{flex:1;margin:0}
 .mtrend{display:none}
 @media(max-width:1100px){
  .mtrend{display:block;padding:12px 0 14px;border-bottom:1px solid var(--line)}
@@ -662,8 +671,8 @@ async function loadCounts(){try{const c=await api("/api/counts");COUNTS={likes:c
 function ago(at){const m=Math.max(0,Math.round((Date.now()-at)/60000));return m<1?t("now"):m<60?m+t("m"):m<1440?Math.round(m/60)+t("h"):new Date(at).toLocaleDateString(lang==="km"?"km-KH":"en-GB",{day:"numeric",month:"short"})}
 function ini(u){const n=(u&&u.name)||t("someone");if(u&&u.photo)return `<img class="ini" src="${esc(u.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
  return `<span class="ini" style="background:${COLORS[((u&&u.id)||0)%COLORS.length]}" aria-hidden="true">${esc([...n][0]||"?")}</span>`}
-function cmHTML(c,isRep,mod){const held=c.status==="pending";
- return `<div class="cm${isRep?" rep":""}">${c.user&&c.user.id?`<button class="avb" data-prof="${c.user.id}">${ini(c.user)}</button>`:ini(c.user)}<div><div class="meta">${c.user&&c.user.id?`<button class="nm" data-prof="${c.user.id}"><b>${esc(c.user.name||t("someone"))}</b></button>`:`<b>${esc(t("someone"))}</b>`}${vbadge(c.user)}<span>· ${esc(ago(c.created*1000))}</span>${held?`<span class="held">${esc(t("cHeld"))}</span>`:""}</div>
+function cmHTML(c,isRep,mod){const held=c.status==="pending",pg=c.page;
+ return `<div class="cm${isRep?" rep":""}">${pg?`<button class="avb" data-page="${pg.slug}">${pgAv(pgOf(pg),1)}</button>`:c.user&&c.user.id?`<button class="avb" data-prof="${c.user.id}">${ini(c.user)}</button>`:ini(c.user)}<div><div class="meta">${pg?`<button class="nm" data-page="${pg.slug}"><b>${esc(lang==="en"&&pg.name_en?pg.name_en:pg.name_km)}</b></button>${vbadge({badge:pg.kind})}${ME&&ME.editor?`<span class="muted small">· ${esc(c.user&&c.user.name||"")}</span>`:""}`:c.user&&c.user.id?`<button class="nm" data-prof="${c.user.id}"><b>${esc(c.user.name||t("someone"))}</b></button>`:`<b>${esc(t("someone"))}</b>`}${pg?"":vbadge(c.user)}<span>· ${esc(ago(c.created*1000))}</span>${held?`<span class="held">${esc(t("cHeld"))}</span>`:""}</div>
  <p>${esc(c.text)}</p><div class="ca">${!mod&&ME&&!held?`<button data-c="reply" data-cid="${c.id}">${esc(t("cReply"))}</button>`:""}
  ${ME&&!c.mine&&!mod?`<button data-c="report" data-cid="${c.id}">${esc(t("cReport"))}</button>`:""}
  ${ME&&(c.mine||ME.editor)&&!mod?`<button data-c="del" data-cid="${c.id}">${esc(t("cDelete"))}</button>`:""}
@@ -674,7 +683,7 @@ function tg(pid){
  const vs=CM[pid]||[];const tops=vs.filter(c=>!c.parent);const rp=replyTo&&vs.find(c=>c.id==replyTo);
  const comp=ME?`<div class="comp">${rp?`<div class="replying">${esc(t("cReplyTo"))} ${esc((rp.user&&rp.user.name)||t("someone"))} <button data-c="unreply" aria-label="Cancel">×</button></div>`:""}
    <textarea id="cText" maxlength="1000" aria-label="${esc(t("cPh"))}" placeholder="${esc(t("cPh"))}"></textarea>
-   <div class="crow"><small id="cLen">0/1000</small><button class="post-btn" data-c="post" data-pid="${esc(pid)}" ${cmBusy?"disabled":""}>${esc(t("cPost"))}</button></div></div>`
+   <div class="crow"><small id="cLen">0/1000</small>${asPick("cmAs",CMAS,"cmtAs")}<button class="post-btn" data-c="post" data-pid="${esc(pid)}" ${cmBusy?"disabled":""}>${esc(t("cPost"))}</button></div></div>`
   :`<div class="comp"><p class="dnote">${esc(t("cSign"))}</p><button class="pbtn" data-a="signin" style="justify-self:start">${esc(t("cSignB"))}</button></div>`;
  const body=!CM[pid]?`<p class="dnote">${esc(t("cLoad"))}</p>`:vs.err?`<p class="dnote">${esc(t("cSlow"))}</p>`:!tops.length?`<p class="dnote">${esc(t("cFirst"))}</p>`
   :tops.map(c=>cmHTML(c,false)+vs.filter(r=>r.parent===c.id).map(r=>cmHTML(r,true)).join("")).join("");
@@ -907,8 +916,8 @@ async function loadNotes(){try{if(ME){NOTES=await api("/api/notifications")}else
 async function loadFollowing(){if(!ME){FPOSTS=[];return}try{FPOSTS=(await api("/api/feed?following=1")).posts||[]}catch(e){FPOSTS=[]}}
 function paintBell(){document.querySelectorAll(".bell:not(.chatb) i").forEach(i=>{const n=(NOTES.unread||0)+pageUnread();i.textContent=n>99?"99+":n;i.hidden=!n})}
 function bellHTML(){const n=(NOTES.unread||0)+pageUnread();return `<button class="bell" data-a="bell" aria-label="${esc(t("bell"))}">${svg("bell")}<i ${n?"":"hidden"}>${n>99?"99+":n||""}</i></button>`}
-const NOTEW={chat_expiring:"nChatExp",follow:"nFollow",like:"nLike",repost:"nRepost",comment:"nComment",reply:"nReply",approved:"nApproved",removed:"nRemoved",badge_ok:"nBadgeOk",badge_no:"nBadgeNo",page_ok:"nPageOk",page_no:"nPageNo",page_removed:"nPageRm"};
-const NOTEI={chat_expiring:"chat",follow:"user",like:"like",repost:"rp",comment:"reply",reply:"reply",approved:"mod",removed:"ban",badge_ok:"mod",badge_no:"ban",page_ok:"news",page_no:"ban",page_removed:"ban",announce:"bell"};
+const NOTEW={chat_expiring:"nChatExp",follow:"nFollow",like:"nLike",repost:"nRepost",comment:"nComment",reply:"nReply",approved:"nApproved",removed:"nRemoved",badge_ok:"nBadgeOk",badge_no:"nBadgeNo",page_ok:"nPageOk",page_no:"nPageNo",page_removed:"nPageRm",page_admin:"nPageAdmin",page_owner:"nPageOwner"};
+const NOTEI={chat_expiring:"chat",follow:"user",like:"like",repost:"rp",comment:"reply",reply:"reply",approved:"mod",removed:"ban",badge_ok:"mod",badge_no:"ban",page_ok:"news",page_no:"ban",page_removed:"ban",page_admin:"news",page_owner:"news",announce:"bell"};
 function notesHTML(){const all=[...(NOTES.announcements||[]),...(NOTES.notes||[]),...pageNotes()].sort((a,b)=>b.created-a.created);
  const write=ME&&ME.editor?(!ANNOPEN?`<div class="annbar"><button class="pbtn ghost" data-a="annopen">${ic("edit")}${esc(t("annWrite"))}</button><span class="muted small">${esc(t("annOnly"))}</span></div>`:`<form class="annw" id="annForm"><b>${ic("bell")}${esc(t("annWrite"))}</b><textarea id="annKm" rows="2" placeholder="ខ្មែរ"></textarea><textarea id="annEn" rows="2" placeholder="English"></textarea><input id="annLink" placeholder="https://… (${esc(t("optional"))})"><div class="annbtns"><button class="pbtn" type="submit">${esc(t("annSend"))}</button><button class="pbtn ghost" type="button" data-a="annclose">${esc(t("cancel"))}</button></div></form>`):"";
  if(!all.length)return write+`<p class="empty">${esc(t(ME?"nNone":"nSignIn"))}</p>`;
@@ -942,15 +951,37 @@ async function togglePageFollow(slug){if(!ME){openComposer("signin");return}cons
  if(on&&!pbSeen())setPbSeen(Math.floor(Date.now()/1000));PGC[slug]=Math.max(0,(PGC[slug]||0)+(on?1:-1));render();paintBell();
  try{const r=await api(`/api/pages/${slug}/follow`,{method:"POST",body:{on}});PGC[slug]=r.followers;render();toast(t(on?"folDone":"folUndone"))}
  catch(e){on?FOLLOWP.delete(slug):FOLLOWP.add(slug);render();toast(e.message||"!")}}
-async function openPage(slug){if(!PAGEINFO[slug])await loadPageCounts();if(!PAGEINFO[slug])return;pageId=slug;view="page";thread=null;topicF=null;render();scrollTo(0,0);loadPageCounts().then(()=>{if(view==="page")render()})}
+async function openPage(slug){if(!PAGEINFO[slug])await loadPageCounts();if(!PAGEINFO[slug])return;pageId=slug;view="page";thread=null;topicF=null;render();scrollTo(0,0);loadPageCounts().then(()=>{if(view==="page")render()});
+ if(/^p\d+$/.test(slug))api("/api/feed?page="+slug).then(r=>{PGPOSTS[slug]=r.posts||[];if(view==="page"&&pageId===slug)render()}).catch(()=>{})}
+const PGPOSTS={};   // members' Pages: posts made as the Page (Part 2)
 function pageHTML(){const slug=pageId,a=ACC[slug],pi=PAGEINFO[slug];if(!a||!pi)return `<p class="empty">${esc(t("none"))}</p>`;
  const ps=pagePosts(slug);
  const head=`<div class="prof">${pgAv(a)}<div><h2>${esc(a[lang])}<span class="pgchip">${esc(t("pgLabel"))}</span> ${pi.badge?vbadge({badge:pi.badge}):""}</h2><span class="muted">${esc(a.h)}</span>
   <p class="bio">${esc(pi[lang])}</p>${pi.site?`<a class="pgsite" href="${esc(pi.site)}" target="_blank" rel="noopener">${esc(t("pgSite"))}: ${esc(pi.site.replace(/^https?:\/\//,""))} ↗</a>`:""}
-  <p class="fcount"><b>${PGC[slug]||0}</b> ${esc(t("folers"))} · <b>${ps.length}</b> ${esc(t("pgPosts"))}</p>
+  <p class="fcount"><b>${PGC[slug]||0}</b> ${esc(t("folers"))} · <b>${ps.length+(PGPOSTS[slug]||[]).length}</b> ${esc(t("pgPosts"))}</p>
   <div class="pacts">${pageFollowBtn(slug)}</div>${pi.own?`<p class="muted small">${esc(t("pgOwn"))}</p>`:""}${ME?"":`<p class="muted small">${esc(t("pgSignFol"))}</p>`}</div></div>`;
- return head+(ps.length?ps.slice(0,40).map(postHTML).join(""):`<p class="empty">${esc(t("pgNone"))}</p>`)}
+ const up=PGPOSTS[slug]||[];
+ return head+(ps.length||up.length?[...up.map(p=>({ts:p.created,h:()=>upHTML(p)})),...ps.slice(0,40).map(p=>({ts:p.ts||0,h:()=>postHTML(p)}))].sort((a,b)=>b.ts-a.ts).map(x=>x.h()).join(""):`<p class="empty">${esc(t("pgNone"))}</p>`)}
 
+// ---- "Create a Page" Part 2 (Mak, 12 Dec): admins, «Post as», handover. Khmer wording by Claude — Mak to check.
+Object.assign(T.km,{postAs:"ផុសជា",cmtAs:"បញ្ចេញមតិជា",asMe:"ខ្ញុំ",pgManage:"គ្រប់គ្រង",pgRole_owner:"ម្ចាស់",pgRole_admin:"អ្នកគ្រប់គ្រង",pgAdmins:"អ្នកគ្រប់គ្រងទំព័រ",pgAddAdmin:"បន្ថែម",pgAdminPh:"@ឈ្មោះអ្នកប្រើ",pgAdminNote:"អ្នកគ្រប់គ្រងអាចផុស និងបញ្ចេញមតិក្នុងនាមទំព័រ។ មានតែម្ចាស់ទេ ដែលអាចបន្ថែម ឬដកអ្នកគ្រប់គ្រង និងប្រគល់ទំព័រ។ យ៉ាងច្រើន ៥ នាក់។",pgRemoveAdmin:"ដកចេញ",pgNoAdmins:"មិនទាន់មានអ្នកគ្រប់គ្រងទេ",pgLeave:"ចាកចេញពីទំព័រ",pgAgain:"ចុចម្តងទៀត ដើម្បីបញ្ជាក់",pgHand:"ប្រគល់ទំព័រ",pgHandNote:"ប្រគល់ភាពជាម្ចាស់ទៅអ្នកគ្រប់គ្រងម្នាក់។ អ្នកនៅតែជាអ្នកគ្រប់គ្រង។",pgHandBtn:"ប្រគល់",pgHandPick:"ជ្រើសអ្នកគ្រប់គ្រង",nPageAdmin:"បានបន្ថែមអ្នកជាអ្នកគ្រប់គ្រងទំព័រ",nPageOwner:"អ្នកឥឡូវជាម្ចាស់ទំព័រ",mPgAdmins:"អ្នកគ្រប់គ្រង",mPgGive:"ប្រគល់ទៅ",pgBy:"ផុសដោយ"});
+Object.assign(T.en,{postAs:"Post as",cmtAs:"Comment as",asMe:"Me",pgManage:"Manage",pgRole_owner:"Owner",pgRole_admin:"Admin",pgAdmins:"Page admins",pgAddAdmin:"Add",pgAdminPh:"@username",pgAdminNote:"Admins can post and comment as the Page. Only the owner adds or removes admins and hands the Page over. At most 5.",pgRemoveAdmin:"Remove",pgNoAdmins:"No admins yet",pgLeave:"Leave Page",pgAgain:"Tap again to confirm",pgHand:"Hand over the Page",pgHandNote:"Give ownership to one of the admins. You stay on as an admin.",pgHandBtn:"Hand over",pgHandPick:"Choose an admin",nPageAdmin:"added you as an admin of a Page",nPageOwner:"You are now the owner of the Page",mPgAdmins:"Admins",mPgGive:"Give to",pgBy:"posted by"});
+// the live Pages this person may post as (owner or admin)
+let CMAS="";   // «Comment as»: "" = me, or a Page id (kept while the page is open)
+document.addEventListener("change",e=>{if(e.target.id==="cmAs")CMAS=e.target.value;if(e.target.id==="cAs"&&CMP)CMP.asPage=e.target.value});
+const asPages=()=>(MYPAGES||[]).filter(p=>p.status==="live");
+function asPick(id,sel,lbl){const ps=asPages();if(!ps.length)return "";
+ return `<label class="aspick"><span class="muted small">${esc(t(lbl))}</span><select id="${id}" class="cin">${[`<option value="">${esc(t("asMe"))} · ${esc(ME.name||"")}</option>`,...ps.map(p=>`<option value="${p.id}"${String(sel||"")===String(p.id)?" selected":""}>${esc(lang==="en"&&p.name_en?p.name_en:p.name_km)} (@${esc(p.handle)})</option>`)].join("")}</select></label>`}
+// a post or comment made as a Page: the Page is shown, not the person
+const pgOf=pg=>({km:pg.name_km,en:pg.name_en||pg.name_km,h:"@"+pg.handle,logo:pg.logo?API+pg.logo:null});
+function pgManageDlg(){const c=CMP,p=(MYPAGES||[]).find(x=>x.id===c.id);if(!p)return "";const ad=p.admins||[];
+ return dlg(t("pgManage")+" · "+(lang==="en"&&p.name_en?p.name_en:p.name_km),`<p class="muted small">${esc(t("pgAdminNote"))}</p>
+  <div class="wsec">${esc(t("pgAdmins"))} (${ad.length}/5)</div>
+  ${ad.length?ad.map(u=>`<div class="pgrow">${avatar(u).replace('class="uav"','class="uav sm"')}<div class="pgmain"><b>${esc(u.name||"")}</b>${u.username?`<small>@${esc(u.username)}</small>`:""}</div><button class="pbtn ghost" data-a="pgadel" data-id="${p.id}" data-u="${u.id}">${esc(t("pgRemoveAdmin"))}</button></div>`).join(""):`<p class="muted small">${esc(t("pgNoAdmins"))}</p>`}
+  ${ad.length<5?`<div class="pgadd"><input id="pgAU" class="cin" maxlength="40" autocomplete="off" placeholder="${esc(t("pgAdminPh"))}"><button class="pbtn" data-a="pgaadd" data-id="${p.id}"${c.busy?" disabled":""}>${esc(t("pgAddAdmin"))}</button></div>`:""}
+  ${ad.length?`<div class="wsec">${esc(t("pgHand"))}</div><p class="muted small">${esc(t("pgHandNote"))}</p>
+   <div class="pgadd"><select id="pgHU" class="cin"><option value="">${esc(t("pgHandPick"))}</option>${ad.map(u=>`<option value="${u.id}">${esc(u.name||"")}${u.username?" @"+esc(u.username):""}</option>`).join("")}</select><button class="pbtn ghost danger" data-a="pghand" data-id="${p.id}">${esc(t("pgHandBtn"))}</button></div>`:""}
+  <div class="cfoot"><span></span><button class="pbtn ghost" data-a="cclose">${esc(t("close"))}</button></div>`)}
 // ---- Members' Pages: "Create a Page" Part 1 (Mak, 9 Dec): account → «បង្កើតទំព័រ» → editor approval → live ----
 Object.assign(T.km,{reprint:"បោះផ្សាយឡើងវិញ",critTxt:"ព័ត៌មានសំខាន់នេះ មានប្រភពពិតតែមួយ (ប្រភពរឹងមាំ)។ និពន្ធនាយកកំពុងពិនិត្យ។ ចុចលើប្រភព ដើម្បីអានអត្ថបទដើម៖",crit:"ប្រភពតែមួយ",critT:"ព័ត៌មានសំខាន់ដែលមានប្រភពពិតតែមួយ (ប្រភពរឹងមាំ) — និពន្ធនាយកកំពុងពិនិត្យ"});Object.assign(T.en,{reprint:"Reprint",critTxt:"Important news from one strong real outlet so far; the editor is checking it. Tap the source to read the original:",crit:"Single source",critT:"Important news from one strong real outlet — the editor is checking it"});
 Object.assign(T.km,{pgCreate:"បង្កើតទំព័រ",pgMine:"ទំព័ររបស់ខ្ញុំ",pgIntro:"ទំព័រគឺសម្រាប់ស្ថាប័នដែលអ្នកតំណាង៖ ស្ថាប័នសារព័ត៌មាន ស្ថាប័នរដ្ឋ អាជីវកម្ម ឬអង្គការ។ និពន្ធនាយកពិនិត្យមុន ទើបទំព័របង្ហាញជាសាធារណៈ ហើយសញ្ញាផ្ទៀងផ្ទាត់មកជាមួយការអនុម័ត។",
@@ -975,10 +1006,10 @@ function pgAv(a,sm){const c="pgav"+(sm?" sm":"");if(a.i)return `<svg class="${c}
 const pgAcc=p=>({km:p.name_km,en:p.name_en||p.name_km,logo:p.logo?(/^blob:|^https?:/.test(p.logo)?p.logo:API+p.logo):null});
 async function loadMyPages(){if(!ME)return;try{MYPAGES=(await api("/api/me/pages")).pages||[]}catch(e){MYPAGES=MYPAGES||[]}}
 async function loadModPages(){try{MPAGES=(await api("/api/mod/pages")).pages||[]}catch(e){MPAGES=[]}}
-function myPagesHTML(){if(!MYPAGES||!MYPAGES.length)return "";
- return `<div class="wsec">${esc(t("pgMine"))} (${MYPAGES.length}/3)</div>`+MYPAGES.map(p=>{const st=p.status==="live"?"ok":p.status==="declined"?"ban":"pending";
-  return `<div class="pgrow">${pgAv(pgAcc(p),1)}<div class="pgmain"><b>${esc(lang==="en"&&p.name_en?p.name_en:p.name_km)}</b> <span class="mst ${st}">${esc(t("pgSt_"+p.status))}</span><small>@${esc(p.handle)} · ${esc(t("pk_"+p.kind))}</small>${p.why?`<small class="warn">${esc(p.why)}</small>`:""}</div>
-   ${p.status==="live"?`<button class="pbtn ghost" data-page="${p.slug}">${esc(t("pgOpen"))}</button>`:`<button class="pbtn ghost" data-a="pgwd" data-id="${p.id}">${esc(t("pgWithdraw"))}</button>`}</div>`}).join("")}
+function myPagesHTML(){if(!MYPAGES||!MYPAGES.length)return "";const own=MYPAGES.filter(p=>p.role!=="admin").length;
+ return `<div class="wsec">${esc(t("pgMine"))} (${own}/3)</div>`+MYPAGES.map(p=>{const st=p.status==="live"?"ok":p.status==="declined"?"ban":"pending";
+  return `<div class="pgrow">${pgAv(pgAcc(p),1)}<div class="pgmain"><b>${esc(lang==="en"&&p.name_en?p.name_en:p.name_km)}</b> <span class="mst ${st}">${esc(t("pgSt_"+p.status))}</span>${p.status==="live"?` <span class="pgrole">${esc(t("pgRole_"+(p.role||"owner")))}</span>`:""}<small>@${esc(p.handle)} · ${esc(t("pk_"+p.kind))}</small>${p.why?`<small class="warn">${esc(p.why)}</small>`:""}</div>
+   <div class="pgbtns">${p.status==="live"?`<button class="pbtn ghost" data-page="${p.slug}">${esc(t("pgOpen"))}</button>${p.role==="admin"?`<button class="pbtn ghost" data-a="pgleave" data-id="${p.id}">${esc(t("pgLeave"))}</button>`:`<button class="pbtn ghost" data-a="pgman" data-id="${p.id}">${esc(t("pgManage"))}</button>`}`:`<button class="pbtn ghost" data-a="pgwd" data-id="${p.id}">${esc(t("pgWithdraw"))}</button>`}</div></div>`}).join("")}
 function pgKeep(){if(!CMP||CMP.kind!=="page")return;const v=id=>(document.getElementById(id)||{}).value;const f=CMP.f;
  [["km","pgNk"],["en","pgNe"],["handle","pgH"],["site","pgS"],["about","pgA"]].forEach(([k,id])=>{const x=v(id);if(x!=null)f[k]=x})}
 function pageDlg(){const c=CMP,f=c.f,L=c.logo;const inp=(id,lbl,val,max,ph,type)=>`<label class="lbl" for="${id}">${esc(t(lbl))}</label><input id="${id}" class="cin" maxlength="${max}"${type?` type="${type}"`:""}${ph?` placeholder="${esc(ph)}"`:""} value="${esc(val||"")}">`;
@@ -1002,7 +1033,9 @@ async function pgSend(){pgKeep();const f=CMP.f;if([...(f.km||"").trim()].length<
 function modPagesHTML(){if(!MPAGES)return `<p class="empty">…</p>`;const pend=MPAGES.filter(p=>p.status==="pending"),live=MPAGES.filter(p=>p.status==="live");
  const card=p=>{const k=MPGK[p.id]||p.kind;return `<div class="suask pgreq"><div class="pgrow">${pgAv(pgAcc(p),1)}<div class="pgmain"><b>${esc(p.name_km)}</b>${p.name_en?` · ${esc(p.name_en)}`:""}<small>@${esc(p.handle)} · ${esc(t("pk_"+p.kind))} · ${esc(ymd(p.created))}</small>
    ${p.about?`<small>${esc(p.about)}</small>`:""}<a href="${esc(p.site)}" target="_blank" rel="noopener nofollow">${esc(p.site)} ↗</a>
-   <small>${esc(t("mPgBy"))}: ${p.owner?`<button class="flink" data-mu="${p.owner}">${esc(p.owner_name||"#"+p.owner)}${p.owner_username?" @"+esc(p.owner_username):""}</button>`:esc(t("mPgHeld"))}</small></div></div>
+   <small>${esc(t("mPgBy"))}: ${p.owner?`<button class="flink" data-mu="${p.owner}">${esc(p.owner_name||"#"+p.owner)}${p.owner_username?" @"+esc(p.owner_username):""}</button>`:esc(t("mPgHeld"))}</small>
+   ${(p.admins||[]).length?`<small>${esc(t("mPgAdmins"))}: ${p.admins.map(u=>`<button class="flink" data-mu="${u.id}">${esc(u.name||"")}${u.username?" @"+esc(u.username):""}</button>`).join(", ")}</small>`:""}
+   ${!p.owner&&p.status==="live"&&(p.admins||[]).length?`<div class="pgadd"><select id="mpgO${p.id}" class="cin">${p.admins.map(u=>`<option value="${u.id}">${esc(u.name||"")}</option>`).join("")}</select><button class="pbtn ghost" data-a="mpgown" data-id="${p.id}">${esc(t("mPgGive"))}</button></div>`:""}</div></div>
   ${p.status==="pending"?`<div class="ctop"><span class="muted small">${esc(t("mVerify"))}:</span>${PKINDS.map(x=>`<button class="tchip" data-a="mpgk" data-id="${p.id}" data-k="${x}" aria-pressed="${k===x}">✔ ${esc(t("bdg_"+x))}</button>`).join("")}</div>`:""}
   <input id="pgWhy${p.id}" class="cin" maxlength="300" placeholder="${esc(t("mPgWhy"))}">
   <div class="pacts">${p.status==="pending"?`<button class="pbtn" data-a="mpg" data-act="approve" data-id="${p.id}">✔ ${esc(t("mPgApprove"))} · ${esc(t("bdg_"+k))}</button><button class="pbtn ghost" data-a="mpg" data-act="decline" data-id="${p.id}">${esc(t("mPgDecline"))}</button>`
@@ -1014,11 +1047,21 @@ async function modPageAct(el){const id=+el.dataset.id,act=el.dataset.act;
  try{MPAGES=(await api("/api/mod/pages/"+id,{method:"POST",body:{action:act,kind:MPGK[id],why}})).pages||[];await loadPageCounts();render();toast("✓")}catch(e){el.disabled=false;toast(e.message)}}
 document.addEventListener("change",e=>{if(e.target.id==="pgFile"){const f=e.target.files&&e.target.files[0];e.target.value="";pgLogoPicked(f)}});
 document.addEventListener("click",async e=>{const el=e.target.closest("[data-a]");if(!el)return;const a=el.dataset.a;
- if(a==="pgnew"){e.stopImmediatePropagation();if(MYPAGES&&MYPAGES.filter(p=>p.status!=="declined").length>=3){toast(t("pgFull"));return}CMP={kind:"page",f:{},pk:null,logo:null};drawComposer();return}
+ if(a==="pgnew"){e.stopImmediatePropagation();if(MYPAGES&&MYPAGES.filter(p=>p.status!=="declined"&&p.role!=="admin").length>=3){toast(t("pgFull"));return}CMP={kind:"page",f:{},pk:null,logo:null};drawComposer();return}
  if(a==="pgkind"){e.stopImmediatePropagation();pgKeep();CMP.pk=el.dataset.k;drawComposer();return}
  if(a==="pgsend"){e.stopImmediatePropagation();pgSend();return}
  if(a==="pgwd"){e.stopImmediatePropagation();try{await api("/api/me/pages/"+el.dataset.id,{method:"DELETE"});await loadMyPages();render()}catch(err){toast(err.message)}return}
- if(a==="mpgk"){e.stopImmediatePropagation();MPGK[el.dataset.id]=el.dataset.k;render();return}
+  if(a==="pgman"){e.stopImmediatePropagation();CMP={kind:"pgman",id:+el.dataset.id};drawComposer();return}
+  if(a==="pgaadd"){e.stopImmediatePropagation();const u=(document.getElementById("pgAU")||{}).value||"";if(!u.trim())return;CMP.busy=true;
+   try{await api(`/api/me/pages/${el.dataset.id}/admins`,{method:"POST",body:{username:u.trim()}});await loadMyPages();CMP.busy=false;drawComposer();toast("✓")}catch(err){CMP.busy=false;drawComposer();toast(err.message)}return}
+  if(a==="pgadel"||a==="pgleave"){e.stopImmediatePropagation();if(!el.dataset.sure){el.dataset.sure="1";el.textContent=t("pgAgain");setTimeout(()=>{if(el.isConnected){delete el.dataset.sure;el.textContent=t(a==="pgleave"?"pgLeave":"pgRemoveAdmin")}},4000);return}
+   const uid=a==="pgleave"?ME.id:+el.dataset.u;try{await api(`/api/me/pages/${el.dataset.id}/admins/${uid}`,{method:"DELETE"});await loadMyPages();if(CMP&&CMP.kind==="pgman")drawComposer();render()}catch(err){toast(err.message)}return}
+  if(a==="pghand"){e.stopImmediatePropagation();const to=+((document.getElementById("pgHU")||{}).value||0);if(!to){toast(t("pgHandPick"));return}
+   if(!el.dataset.sure){el.dataset.sure="1";el.textContent=t("pgAgain");setTimeout(()=>{if(el.isConnected){delete el.dataset.sure;el.textContent=t("pgHandBtn")}},4000);return}
+   try{await api(`/api/me/pages/${el.dataset.id}/handover`,{method:"POST",body:{user_id:to,confirm:true}});await loadMyPages();CMP=null;drawComposer();render();toast("✓")}catch(err){toast(err.message)}return}
+  if(a==="mpgown"){e.stopImmediatePropagation();const to=+((document.getElementById("mpgO"+el.dataset.id)||{}).value||0);if(!to)return;
+   try{await api(`/api/mod/pages/${el.dataset.id}`,{method:"POST",body:{action:"owner",user_id:to}});await loadModPages();render()}catch(err){toast(err.message)}return}
+  if(a==="mpgk"){e.stopImmediatePropagation();MPGK[el.dataset.id]=el.dataset.k;render();return}
  if(a==="mpg"){e.stopImmediatePropagation();modPageAct(el);return}},true);
 
 async function toggleFollow(uid){if(!ME)return;const on=!FOLLOW.has(uid);on?FOLLOW.add(uid):FOLLOW.delete(uid);
@@ -1076,7 +1119,8 @@ function modChatsHTML(){if(!MCHATS)return `<p class="empty">…</p>`;const h=MCH
 async function loadModChats(){try{MCHATS=await api("/api/mod/chats")}catch(e){MCHATS={held:[],reports:[]}}}
 async function loadMe(){try{ME=(await api("/api/me")).user}catch(e){ME=null}FOLLOW=new Set((ME&&ME.following)||[]);FOLLOWP=new Set((ME&&ME.following_pages)||[]);setTimeout(paintBell,0);if(!ME&&!TEST&&SESSION){SESSION=null;try{localStorage.removeItem("kan_session");localStorage.removeItem("kan_snap")}catch(e){}}}
 async function loadFeed(){try{UPOSTS=(await api("/api/feed")).posts||[]}catch(e){UPOSTS=[]}}
-async function loadMod(){if(!(ME&&ME.editor))return;loadModPages();try{const r=await api("/api/mod");MODQ=r.posts||[];MODC=r.comments||[]}catch(e){MODQ=[];MODC=[]}}
+async function loadMod(){if(ME&&MYPAGES===null)loadMyPages();   // «Post as» needs my Pages (Part 2)
+ if(!(ME&&ME.editor))return;loadModPages();try{const r=await api("/api/mod");MODQ=r.posts||[];MODC=r.comments||[]}catch(e){MODQ=[];MODC=[]}}
 async function loadProfile(id){const mine=ME&&String(id)===String(ME.id);const pg=mine?loadMyPages():null;let r;try{r=await api("/api/users/"+id)}catch(e){r=PROFC[id]||{user:null,posts:[]}}if(r.user)PROFC[id]=r;if(String(profileId)===String(id))PROF=r;if(mine&&r.user){syncReposts(r.reposts);await pg;saveSnap()}}
 // the server knows which stories this reader reposted: the green Repost button follows it on every phone/computer
 function syncReposts(list){const on=new Set((list||[]).map(r=>r.story));for(const k in mine)if(mine[k].rp&&!on.has(k))mine[k].rp=false;on.forEach(k=>{mine[k]=mine[k]||{};mine[k].rp=true});save()}
@@ -1199,12 +1243,15 @@ function mediaURL(u){return /^https?:/.test(u)?u:API+u}
 function mediaHTML(m){const u=esc(mediaURL(m.url));return m.type==="video"
  ?`<div class="umedia"><video src="${u}" controls playsinline preload="metadata"></video></div>`
  :`<div class="umedia"><img src="${u}" alt="" loading="lazy" decoding="async"></div>`}
-function upHTML(p,mode){const u=p.user||{};const pend=p.status==="pending";const own=ME&&u.id===ME.id;
+function upHTML(p,mode){const u=p.user||{};const pend=p.status==="pending";const pg=p.page;
+ const own=ME&&(u.id===ME.id||(pg&&asPages().some(x=>x.id===pg.id)));
  const when=ago(p.created*1000);const tg=p.topic&&TOP[p.topic]?`<button class="tag" data-topic="${p.topic}">#${esc(TOP[p.topic][lang].replace(/\s+/g,""))}</button>`:"";
  const label=p.kind==="phos"?`<span class="phos">${esc(t("pPhosL"))}</span>`:"";
  const modBtns=mode==="mod"?`<div class="mbtns"><span class="why">${esc(t("pWhy"))}: ${esc(p.held_why||"")}${p.reports?` · ${p.reports} ${esc(t("reports"))}`:""}</span><button class="ok" data-pm="approve" data-id="${p.id}">${esc(t("cApprove"))}</button><button data-pm="remove" data-id="${p.id}">${esc(t("cRemove"))}</button><button class="ban" data-pm="ban" data-id="${p.id}">${esc(t("pBan"))}</button></div>`:"";
- return `<article class="post up${pend?" pend":""}"><button class="avb" data-prof="${u.id}" aria-label="${esc(u.name||"")}">${avatar(u)}</button><div>
-  <div class="meta"><button class="nm" data-prof="${u.id}"><b>${esc(u.name||t("someone"))}</b></button>${vbadge(u)}${u.username?`<span>@${esc(u.username)}</span>`:""}${u.trusted?`<span class="tick" title="${esc(t("pTrusted"))}">✓</span>`:""}${mode!=="mod"?followBtn(u.id):""}<span>· ${esc(when)}</span>${p.edited?`<span class="muted">· ${esc(t("pEdited"))}</span>`:""}${label}
+ const who=pg?`<button class="nm" data-page="${pg.slug}"><b>${esc(lang==="en"&&pg.name_en?pg.name_en:pg.name_km)}</b></button>${vbadge({badge:pg.kind})}<span>@${esc(pg.handle)}</span>${ME&&(ME.editor||mode==="mod")?`<span class="muted small">· ${esc(t("pgBy"))} ${esc(u.name||"")}</span>`:""}`
+  :`<button class="nm" data-prof="${u.id}"><b>${esc(u.name||t("someone"))}</b></button>${vbadge(u)}${u.username?`<span>@${esc(u.username)}</span>`:""}${u.trusted?`<span class="tick" title="${esc(t("pTrusted"))}">✓</span>`:""}${mode!=="mod"?followBtn(u.id):""}`;
+ return `<article class="post up${pend?" pend":""}">${pg?`<button class="avb" data-page="${pg.slug}" aria-label="${esc(pg.name_km)}">${pgAv(pgOf(pg))}</button>`:`<button class="avb" data-prof="${u.id}" aria-label="${esc(u.name||"")}">${avatar(u)}</button>`}<div>
+  <div class="meta">${who}<span>· ${esc(when)}</span>${p.edited?`<span class="muted">· ${esc(t("pEdited"))}</span>`:""}${label}
    ${mode!=="mod"?`<span class="pmw"><button class="pmb" data-a="pmenu" data-id="${p.id}" aria-haspopup="menu" aria-expanded="false" aria-label="${esc(t("pMore"))}">⋯</button><div class="pmenu" role="menu" hidden>
     ${own||(ME&&ME.editor)?`<button role="menuitem" data-a="pedit" data-id="${p.id}">${ic("edit")}${esc(t("pEdit"))}</button><button role="menuitem" class="danger" data-pdel="${p.id}">${ic("trash")}${esc(t("cDelete"))}</button>`:""}
     <button role="menuitem" data-a="pcopy" data-id="${p.id}">${ic("link")}${esc(t("copy"))}</button>
@@ -1274,7 +1321,7 @@ function adultDlg(){return dlg(t("adultNeed"),`<p class="muted">${esc(t("adultH"
   <div class="cfoot"><button class="pbtn ghost" data-a="cclose">${esc(t("close"))}</button><button class="pbtn" data-a="adultgo">${esc(t("adultOk"))}</button></div>`)}
 // 18+ (Mak, 7 Dec): posting/commenting needs the confirmation; members from before confirm once, then carry on
 function needAdult(){CMP={kind:"adult",next:CMP&&CMP.kind!=="adult"?Object.assign(CMP,{busy:false}):null};drawComposer()}
-function composerHTML(){if(!CMP)return "";const k=CMP.kind;if(k==="setup")return setupHTML();if(k==="sedit")return seditHTML();if(k==="badge")return badgeDlg();if(k==="page")return pageDlg();if(k==="delacct")return delDlg();if(k==="adult")return adultDlg();const plat=CMP.link?platformOf(CMP.link):null;
+function composerHTML(){if(!CMP)return "";const k=CMP.kind;if(k==="setup")return setupHTML();if(k==="sedit")return seditHTML();if(k==="badge")return badgeDlg();if(k==="page")return pageDlg();if(k==="pgman")return pgManageDlg();if(k==="delacct")return delDlg();if(k==="adult")return adultDlg();const plat=CMP.link?platformOf(CMP.link):null;
  const signin=!ME?`<div class="signin"><p><b>${esc(t("pSignH"))}</b></p><p class="muted">${esc(t("pSignP"))}</p>
   ${TEST?`<button class="pbtn" data-a="testsign">${esc(t("pTestSign"))}</button><p class="muted small">${esc(t("pTestNote"))}</p>`:`<div id="tgLogin"></div>`}
   <button class="pbtn ghost" disabled>${ic("phone")}${esc(t("pSms"))}</button></div>`:"";
@@ -1293,6 +1340,7 @@ function composerHTML(){if(!CMP)return "";const k=CMP.kind;if(k==="setup")return
    <div class="ctools"><button class="tool" data-a="pickfile"${m||CMP.link?" disabled":""}>${ic("image")}${esc(t("pImport"))}</button><button class="tool" data-a="addhash">＃ ${esc(t("pAddHash"))}</button>
     <button class="tool" data-a="showlink"${m?" disabled":""}>${ic("link")}${esc(t("pAddLink"))}</button><input id="cFile" type="file" accept="image/jpeg,image/png,image/webp,image/heic,video/mp4,video/webm,video/quicktime" hidden></div>
    <div class="ctop">${Object.keys(TOP).map(x=>`<button class="tchip" data-ct="${x}" aria-pressed="${CMP.topic===x}">${esc(TOP[x][lang])}</button>`).join("")}</div>
+   ${CMP.editId?"":asPick("cAs",CMP.asPage,"postAs")}
    <p class="muted small">${esc(ME.trusted||ME.editor?t("pRuleT"):t("pRuleNew"))} <a href="terms.html" target="_blank">${esc(t("fTerms"))}</a></p>
    ${TEST?`<p class="muted small">${ic("flask")}${esc(t("pTestNote"))}</p>`:""}
    <div class="cfoot"><span id="cLen" class="muted small">${(CMP.text||"").length}/1000</span><button class="pbtn" data-a="csend"${CMP.busy||(m&&m.busy)?" disabled":""}>${esc(t("pSend"))}</button></div></div>`}</div>`}
@@ -1331,7 +1379,7 @@ async function sendPost(){const link=((document.getElementById("cLink")||{}).val
  if(!text.trim()&&!link&&!(m&&m.key)){toast(t("pEmpty"));return}
  const kind=link&&platformOf(link)!=="web"?"phos":(CMP.editId?CMP.kind:"post");CMP.kind=kind;CMP.text=text;CMP.link=link;
  CMP.busy=true;drawComposer();
- try{const ed=CMP.editId;const r=await api(ed?"/api/posts/"+ed:"/api/posts",{method:ed?"PATCH":"POST",body:{kind,link:link||null,text:text.trim(),topic:CMP.topic,...(m&&m.key&&!ed?{media_key:m.key}:{})}});
+ try{const ed=CMP.editId;const r=await api(ed?"/api/posts/"+ed:"/api/posts",{method:ed?"PATCH":"POST",body:{kind,link:link||null,text:text.trim(),topic:CMP.topic,...(m&&m.key&&!ed?{media_key:m.key}:{}),...(!ed&&CMP.asPage?{as_page:+CMP.asPage}:{})}});
   CMP=null;drawComposer();toast(r.post.status==="public"?t(ed?"pSaved":"pDone"):t("pHeld"));
   // Speed (Mak, 10 Dec): put the new/edited post in place now, then refresh quietly (no waiting on the server)
   const np=r.post,put=a=>{const i=a.findIndex(x=>String(x.id)===String(np.id));if(i>=0)a[i]={...a[i],...np};else if(!ed)a.unshift(np)};
@@ -1459,7 +1507,7 @@ function feedHTML(ps){if(BOOTING)return skeletonHTML();const key=[view,feed,topi
   return all.length?all.slice(0,PAGE).join("")+(MORE.length?`<div id="more" class="more" aria-hidden="true">${skeletonHTML(1)}</div>`:""):`<p class="empty">${esc(t("folNone"))}</p>`}
  // a story the editor hid is gone for readers; the editor still sees it (marked) and can undo it from "⋯"
  let items=ps.filter(p=>!(p.key&&FLAGS[p.key]==="removed"&&!(ME&&ME.editor))).map(p=>({ts:p.ts||Date.now()/1000-p.hrs*3600,score:forYou(p),h:postHTML(p)}));
- if(view==="home"||view==="feeds"){let up=UPOSTS.slice();if(topicF)up=up.filter(p=>p.topic===topicF);if(q){const s=q.toLowerCase();up=up.filter(p=>((p.text||"")+" "+((p.user||{}).name||"")).toLowerCase().includes(s))}
+ if(view==="home"||view==="feeds"){let up=UPOSTS.slice();if(topicF)up=up.filter(p=>p.topic===topicF);if(q){const s=q.toLowerCase();up=up.filter(p=>((p.text||"")+" "+(p.page?p.page.name_km+" "+(p.page.name_en||"")+" @"+p.page.handle:((p.user||{}).name||""))).toLowerCase().includes(s))}
   items=items.concat(up.map(p=>({ts:p.created,score:forYouUser(p),h:upHTML(p)})))}
  if(view==="saved")items=items.concat(UPOSTS.filter(p=>on({id:"u"+p.id},"bm")).map(p=>({ts:p.created,score:0,h:upHTML(p)})));
  if(view==="talk"&&RADAR&&!q)items.unshift({h:`<p class="wnote">${esc(t("rUpd"))} ${esc(ago(Date.parse(RADAR.updated)))}</p>`});
@@ -1527,7 +1575,7 @@ function render2(){
  if(!document.getElementById("fab"))document.body.insertAdjacentHTML("beforeend",`<button class="fab" id="fab" data-a="newpost" aria-label="${esc(t("pNewPost"))}">${ic("write")}</button>`);document.getElementById("fab").setAttribute("aria-label",t("pNewPost"));
  const col=document.getElementById("col");
  if(thread&&UPM[thread]){const a=UPM[thread];
-  col.innerHTML=`<div class="top"><div class="toph"><button class="back" data-a="back" aria-label="Back">${svg("back")}</button><h1>${esc((a.up.user||{}).name||t("someone"))}</h1></div></div><div class="thread">${upHTML(a.up)}${tg(thread)}</div>`}
+  col.innerHTML=`<div class="top"><div class="toph"><button class="back" data-a="back" aria-label="Back">${svg("back")}</button><h1>${esc(a.up.page?(lang==="en"&&a.up.page.name_en?a.up.page.name_en:a.up.page.name_km):(a.up.user||{}).name||t("someone"))}</h1></div></div><div class="thread">${upHTML(a.up)}${tg(thread)}</div>`}
  else if(thread){const p=POSTS.find(x=>x.id===thread);
   col.innerHTML=`<div class="top"><div class="toph"><button class="back" data-a="back" aria-label="Back">${svg("back")}</button><h1>${esc(ACC[p.acc][lang])}</h1><span class="preview">${esc(t("preview"))}</span></div></div>${threadHTML(p)}`}
  else{
@@ -1615,7 +1663,7 @@ async function comment(a,cid,pid){
   focusC=true;redrawDisc();return}
  try{
   if(a==="post"){const text=draft.trim();if(!text||cmBusy)return;cmBusy=true;redrawDisc();
-   const r=await api("/api/comments",{method:"POST",body:{story:pid,parent:replyTo||null,text}});
+   const r=await api("/api/comments",{method:"POST",body:{story:pid,parent:replyTo||null,text,...(CMAS?{as_page:+CMAS}:{})}});
    (CM[pid]=CM[pid]||[]).push(r.comment);draft="";replyTo=null;cmBusy=false;
    if(r.comment.status!=="public")toast(t("cHeldMe"));else COUNTS.comments[pid]=(COUNTS.comments[pid]||0)+1;
    redrawDisc();patchActs(pid);return}

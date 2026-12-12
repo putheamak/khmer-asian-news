@@ -289,3 +289,27 @@ CREATE TABLE IF NOT EXISTS pages (
 );
 CREATE INDEX IF NOT EXISTS pages_status ON pages (status, created);
 CREATE INDEX IF NOT EXISTS pages_owner ON pages (owner);
+
+-- Create a Page Part 2 (Mak, 12 Dec): admins, «Post as: Me / Page», handover. New tables only (no column changes).
+-- The owner stays in pages.owner; admins (at most 5) can post and comment as the Page; only the owner adds/removes
+-- admins and hands the Page over. An admin can leave. If the owner deletes their account, the longest-serving admin
+-- becomes the owner; with no admin, the editor holds the Page (Part 1).
+CREATE TABLE IF NOT EXISTS page_admins (
+  page_id    INTEGER NOT NULL,
+  user_id    INTEGER NOT NULL,
+  added_by   INTEGER,
+  created    INTEGER NOT NULL,
+  PRIMARY KEY (page_id, user_id)
+);
+CREATE INDEX IF NOT EXISTS page_admins_user ON page_admins (user_id);
+-- a post made as a Page (posts.user_id = the person who wrote it, for the editor; readers see only the Page)
+CREATE TABLE IF NOT EXISTS post_pages (
+  post_id    INTEGER PRIMARY KEY,
+  page_id    INTEGER NOT NULL,
+  user_id    INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS post_pages_page ON post_pages (page_id);
+CREATE TABLE IF NOT EXISTS comment_pages (
+  comment_id INTEGER PRIMARY KEY,
+  page_id    INTEGER NOT NULL
+);

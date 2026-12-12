@@ -353,8 +353,40 @@ The usual writing rules stay exactly as before; these 4 tips are added on top (P
   only with a Page. On approval, an owner's old ស្ថាប័នរដ្ឋ/អាជីវកម្ម/អង្គការ badge moves to the Page (removed from the person).
 - Owner deletes their account: waiting requests are deleted; live Pages stay, held by the editor (owner empty), logo kept.
 - Page slugs are p<id>; the site reads members' Pages from /api/pages (info) — nothing hard-coded. Followable like bsd/radar.
-- Not yet (Part 2): more admins by @handle, «Post as: Me / Page», handover to an admin. Pages cannot post, comment or chat yet.
+- Part 2 built 12 Dec (see below).
 - New Khmer wording for this feature was written by Claude — Mak to check it (change only the Khmer, his words).
+
+## Create a Page — Part 2 (built 12 Dec, agreed scope of 9 Dec)
+- Admins: the owner adds up to 5 admins by their @username (member must have confirmed 18+); the admin hears it on the
+  bell («បានបន្ថែមអ្នកជាអ្នកគ្រប់គ្រងទំព័រ»). Only the owner adds/removes admins; an admin can leave («ចាកចេញពីទំព័រ»).
+  Account → «ទំព័ររបស់ខ្ញុំ» → «គ្រប់គ្រង» (owner) / «ចាកចេញពីទំព័រ» (admin). The 3-Page limit counts owned Pages only.
+- «Post as» («ផុសជា» / «បញ្ចេញមតិជា»): owners and admins choose Me or a live Page when posting or commenting. Readers
+  see only the Page (name, logo, badge, @handle) — in the feed, the story header, search, share previews and the bell.
+  The editor still sees who wrote it («ផុសដោយ …»). The writer's own review rules still apply (a new member's post as a
+  Page waits for the editor). A Page's posts show on the Page, in Following for its followers, and never on the
+  admin's own profile. Any owner/admin of the Page may edit or delete its posts and comments.
+- Handover: the owner gives the Page to one of its admins (tap twice to confirm); the old owner stays on as an admin.
+  The new owner must have fewer than 3 Pages.
+- Owner deletes their account: the longest-serving admin becomes owner (bell «អ្នកឥឡូវជាម្ចាស់ទំព័រ») and the Page's
+  posts stay; with no admin the editor holds the Page (Part 1) and can give it to an admin later (Moderation → Pages).
+- A removed Page hides its posts and comments. Pages still cannot chat (messages stay person-to-person).
+- Database: new tables page_admins, post_pages, comment_pages (no column changes). Test: server test 20.
+- New Khmer wording written by Claude — Mak to check (change only the Khmer, his words).
+
+## Bayon «បាយ័ន» — video library of knowledge (agreed 12 Dec 13:38; build right after Create a Page Part 2)
+- A Reels/Shorts/TikTok-style page of knowledge videos: science, earth & space, history, economy, discoveries,
+  technology & AI, drones, robots, sport knowledge — Khmer and English, about Cambodia and the world. Menu item
+  «បាយ័ន / Bayon» below «ព័ត៌មានតាមប្រធានបទ».
+- Sources: YouTube first (embedded player only, never downloaded or re-hosted; credit + link to the channel; videos
+  whose owner blocked embedding are skipped). TikTok/Facebook Reels only by hand with a link.
+- Channel list in two tiers chosen by Mak: A (broadcasters, science bodies) go live automatically; B (Khmer creators)
+  wait in Mak's review list (one tap). Left out: conspiracy/pseudoscience, children's channels, and other people's
+  AI-made videos (agreed). Sport: knowledge only (science/history of sport); sport news links to bangsportdaily.com.
+- Collection: each channel's free YouTube feed checked on the radar runs + YouTube's free API for length/embeddable/
+  kids/views. Short videos in the swipe player; long documentaries as cards. No Gemini (creators' own titles).
+- Speed: a video shows its picture first and loads the player only when watched.
+- Before launch: a short message to each Khmer creator ("we feature your videos with credit"); later a "Bayon partner"
+  badge. Order agreed: 1) Mak picks 10–20 channels A/B (Claude proposes a starting list), 2) build, 3) run 1–2 weeks.
 
 ## Watch tonight checks (Mak, 9 Dec 21:51)
 - Khmer subtitles on English films: Mak confirmed they WORK on his phone (auto-translate request). Keep it.

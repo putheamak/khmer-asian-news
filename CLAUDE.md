@@ -1,7 +1,7 @@
 # Khmer-Asian News — notes for Claude
 
 - **Start of every session: read `RULES.md` (Mak's rules) and the newest `HANDOVER-*.md` before doing anything.**
-  Newest: `HANDOVER-2026-12-11.md` (AI summary trial until 13 Dec; Create a Page Part 2 planned 12 Dec).
+  Newest: `HANDOVER-2026-12-11.md` (AI summary trial until 13 Dec; Part 2 built 12 Dec; next: Bayon).
   Add every new rule Mak gives to `RULES.md` in the same session. Never undo a rule without asking Mak.
   Follow the "Lessons of 5 Dec 2026" in RULES.md: stories live on time, new looks new, no excuses, prove before
   saying "published".

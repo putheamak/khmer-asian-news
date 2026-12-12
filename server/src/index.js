@@ -135,6 +135,9 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   if (m === "GET" && p === "/api/me/pages") return myPages(env, me);
   if (m === "POST" && p === "/api/me/pages") return createPage(req, env, me);
   if (m === "DELETE" && (mm = p.match(/^\/api\/me\/pages\/(\d+)$/))) return withdrawPage(env, me, +mm[1]);
+  if (m === "POST" && (mm = p.match(/^\/api\/me\/pages\/(\d+)\/admins$/))) return addPageAdmin(req, env, me, +mm[1]);
+  if (m === "DELETE" && (mm = p.match(/^\/api\/me\/pages\/(\d+)\/admins\/(\d+)$/))) return removePageAdmin(env, me, +mm[1], +mm[2]);
+  if (m === "POST" && (mm = p.match(/^\/api\/me\/pages\/(\d+)\/handover$/))) return handOver(req, env, me, +mm[1]);
   if (m === "GET" && p === "/api/notifications") return listNotes(env, me);
   if (m === "POST" && p === "/api/chat/accept") { await env.DB.prepare("INSERT OR IGNORE INTO chat_ok (user_id, created) VALUES (?, ?)").bind(me.id, now()).run(); return json({ ok: true }); }
   if (m === "GET" && p === "/api/chats") return listChats(env, me);
@@ -298,6 +301,8 @@ async function createPost(req, env, me, ctx = { waitUntil: (p) => p }) {
   if (kind === "phos" && !link) throw fail("ផុស needs a link to a post");
   if (!me.adult) throw fail("please confirm you are 18 or older", 428);
   const db = env.DB;
+  const asPage = body.as_page ? await pageRole(env, me, Number(body.as_page)) : null;      // Part 2: «Post as»
+  if (body.as_page && !asPage) throw fail("you cannot post as this Page", 403);
   const media = body.media_key ? await db.prepare("SELECT * FROM uploads WHERE key = ? AND user_id = ? AND post_id IS NULL")
     .bind(String(body.media_key), me.id).first() : null;
   if (body.media_key && !media) throw fail("the photo or video was not found, add it again");
@@ -312,6 +317,7 @@ async function createPost(req, env, me, ctx = { waitUntil: (p) => p }) {
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(me.id, kind, text, link, platform, topic, why ? "pending" : "public", why, now()).run();
   if (media) await db.prepare("UPDATE uploads SET post_id = ? WHERE key = ?").bind(r.meta.last_row_id, media.key).run();
   const id = r.meta.last_row_id;
+  if (asPage) await db.prepare("INSERT INTO post_pages (post_id, page_id, user_id) VALUES (?, ?, ?)").bind(id, asPage.page.id, me.id).run();
   if (shared && isFbShare(link)) ctx.waitUntil(resolveFb(shared, fetch, 3).then((real) => real !== shared &&
     env.DB.prepare("UPDATE posts SET link = ? WHERE id = ? AND link = ?").bind(real, id, shared).run()).catch(() => {}));
   const post = await getPost(env, id);
@@ -323,16 +329,24 @@ async function createPost(req, env, me, ctx = { waitUntil: (p) => p }) {
 const CARD_SINCE = 1796648100;   // 7 Dec 19:56: cards drawn by pages still open with the old code are not used
 const CARD_DESIGN = "2";         // the page sends ?d=2; older open pages (words over the picture) are refused
 const POST_SQL = `SELECT p.id, p.kind, p.text, p.link, p.platform, p.topic, p.status, p.held_why, p.created, e.edited,
-  u.id AS uid, u.name, u.username, u.photo, u.trusted, u.tg_id, up.key AS media_key, up.type AS media_type, bd.kind AS badge, CASE WHEN pc.v >= ${CARD_SINCE} THEN pc.v END AS card
+  u.id AS uid, u.name, u.username, u.photo, u.trusted, u.tg_id, up.key AS media_key, up.type AS media_type, bd.kind AS badge, CASE WHEN pc.v >= ${CARD_SINCE} THEN pc.v END AS card,
+  pp.page_id AS pg_id, pg.name_km AS pg_km, pg.name_en AS pg_en, pg.handle AS pg_handle, pg.logo AS pg_logo, pg.kind AS pg_kind
   FROM posts p JOIN users u ON u.id = p.user_id
   LEFT JOIN post_edits e ON e.post_id = p.id LEFT JOIN uploads up ON up.post_id = p.id LEFT JOIN badges bd ON bd.user_id = u.id
-  LEFT JOIN post_cards pc ON pc.post_id = p.id`;
+  LEFT JOIN post_cards pc ON pc.post_id = p.id
+  LEFT JOIN post_pages pp ON pp.post_id = p.id LEFT JOIN pages pg ON pg.id = pp.page_id`;
+// Part 2: a post made as a Page shows only while the Page is live
+const PAGE_OK = "(pp.page_id IS NULL OR pg.status = 'live')";
 function shape(r, env) {
   return { id: r.id, kind: r.kind, text: r.text, link: r.link, platform: r.platform, topic: r.topic, status: r.status,
     held_why: r.held_why, created: r.created, edited: r.edited || null, card: r.card || null,
     media: r.media_key ? { url: `/m/${r.media_key}`, type: r.media_type } : null,
-    user: { id: r.uid, name: r.name, username: r.username, photo: r.photo, trusted: !!r.trusted || isEditor(r, env), badge: r.badge || null } };
+    user: { id: r.uid, name: r.name, username: r.username, photo: r.photo, trusted: !!r.trusted || isEditor(r, env), badge: r.badge || null },
+    page: pageMini(r) };
 }
+// the Page a post or comment was made as (Part 2), in the same form as /api/pages info
+const pageMini = (r) => r.pg_id && r.pg_km ? { slug: "p" + r.pg_id, id: r.pg_id, name_km: r.pg_km, name_en: r.pg_en || "", handle: r.pg_handle,
+  kind: r.pg_kind, logo: r.pg_logo ? `/m/${r.pg_logo}` : null } : null;
 async function getPost(env, id) {
   const r = await env.DB.prepare(`${POST_SQL} WHERE p.id = ?`).bind(id).first();
   return r ? shape(r, env) : null;
@@ -341,9 +355,11 @@ async function getPost(env, id) {
 async function feed(url, env) {
   const before = Number(url.searchParams.get("before")) || now() + 1;
   const topic = url.searchParams.get("topic");
-  const q = topic && TOPICS.includes(topic)
-    ? env.DB.prepare(`${POST_SQL} WHERE p.status = 'public' AND u.banned = 0 AND p.created < ? AND p.topic = ? ORDER BY p.created DESC LIMIT 50`).bind(before, topic)
-    : env.DB.prepare(`${POST_SQL} WHERE p.status = 'public' AND u.banned = 0 AND p.created < ? ORDER BY p.created DESC LIMIT 50`).bind(before);
+  const pm = /^p(\d{1,9})$/.exec(url.searchParams.get("page") || "");
+  const q = pm ? env.DB.prepare(`${POST_SQL} WHERE p.status = 'public' AND p.created < ? AND pp.page_id = ? AND pg.status = 'live' ORDER BY p.created DESC LIMIT 50`).bind(before, +pm[1])
+    : topic && TOPICS.includes(topic)
+    ? env.DB.prepare(`${POST_SQL} WHERE p.status = 'public' AND u.banned = 0 AND ${PAGE_OK} AND p.created < ? AND p.topic = ? ORDER BY p.created DESC LIMIT 50`).bind(before, topic)
+    : env.DB.prepare(`${POST_SQL} WHERE p.status = 'public' AND u.banned = 0 AND ${PAGE_OK} AND p.created < ? ORDER BY p.created DESC LIMIT 50`).bind(before);
   const { results } = await q.all();
   return json({ posts: results.map((r) => shape(r, env)) });
 }
@@ -353,12 +369,12 @@ async function profile(req, env, id) {
   if (!u || u.banned) throw fail("not found", 404);
   const me = await currentUser(req, env);
   const own = me && (me.id === id || isEditor(me, env));
-  const { results } = await env.DB.prepare(`${POST_SQL} WHERE p.user_id = ? AND ${own ? "p.status != 'removed'" : "p.status = 'public'"}
+  const { results } = await env.DB.prepare(`${POST_SQL} WHERE p.user_id = ? AND pp.page_id IS NULL AND ${own ? "p.status != 'removed'" : "p.status = 'public'"}
       ORDER BY p.created DESC LIMIT 100`).bind(id).all();
   const rp = await env.DB.prepare("SELECT story, created FROM reposts WHERE user_id = ? ORDER BY created DESC LIMIT 100").bind(id).all();
   // reposted reader posts come with the post itself, so they show even when they are no longer in the home feed
   const ids = rp.results.map((r) => /^u(\d+)$/.exec(r.story)).filter(Boolean).map((x) => +x[1]);
-  const rposts = ids.length ? (await env.DB.prepare(`${POST_SQL} WHERE p.status = 'public' AND u.banned = 0 AND p.id IN (${ids.map(() => "?").join(",")})`)
+  const rposts = ids.length ? (await env.DB.prepare(`${POST_SQL} WHERE p.status = 'public' AND u.banned = 0 AND ${PAGE_OK} AND p.id IN (${ids.map(() => "?").join(",")})`)
     .bind(...ids).all()).results.map((r) => shape(r, env)) : [];
   const fc = await env.DB.prepare(`SELECT (SELECT COUNT(*) FROM follows f JOIN users x ON x.id = f.follower WHERE f.followee = ?1 AND x.banned = 0) AS followers,
       (SELECT COUNT(*) FROM follows f JOIN users x ON x.id = f.followee WHERE f.follower = ?1 AND x.banned = 0) AS following,
@@ -375,7 +391,7 @@ async function profile(req, env, id) {
 async function editPost(req, env, me, id, ctx = { waitUntil: (p) => p }) {
   const old = await env.DB.prepare("SELECT user_id, kind, status FROM posts WHERE id = ?").bind(id).first();
   if (!old || old.status === "removed") throw fail("not found", 404);
-  if (old.user_id !== me.id && !isEditor(me, env)) throw fail("not your post", 403);
+  if (!(await canManagePost(env, me, id, old.user_id))) throw fail("not your post", 403);
   const body = await req.json().catch(() => ({}));
   const text = String(body.text || "").trim().slice(0, MAX_TEXT);
   let link = String(body.link || "").trim() || null;
@@ -399,7 +415,7 @@ async function editPost(req, env, me, id, ctx = { waitUntil: (p) => p }) {
 async function deletePost(env, me, id) {
   const p = await env.DB.prepare("SELECT user_id FROM posts WHERE id = ?").bind(id).first();
   if (!p) throw fail("not found", 404);
-  if (p.user_id !== me.id && !isEditor(me, env)) throw fail("not your post", 403);
+  if (!(await canManagePost(env, me, id, p.user_id))) throw fail("not your post", 403);
   await env.DB.prepare("UPDATE posts SET status = 'removed' WHERE id = ?").bind(id).run();
   return json({ ok: true });
 }
@@ -627,10 +643,14 @@ async function counts(env) {
 // ---------- comments ----------
 const COMMENTS_PER_DAY = 40;
 const COMMENT_SQL = `SELECT c.id, c.story, c.parent, c.text, c.status, c.held_why, c.created, c.user_id,
-  u.name, u.username, u.photo, bd.kind AS badge FROM comments c JOIN users u ON u.id = c.user_id LEFT JOIN badges bd ON bd.user_id = u.id`;
+  u.name, u.username, u.photo, bd.kind AS badge,
+  cp.page_id AS pg_id, pg.name_km AS pg_km, pg.name_en AS pg_en, pg.handle AS pg_handle, pg.logo AS pg_logo, pg.kind AS pg_kind, pg.status AS pg_status
+  FROM comments c JOIN users u ON u.id = c.user_id LEFT JOIN badges bd ON bd.user_id = u.id
+  LEFT JOIN comment_pages cp ON cp.comment_id = c.id LEFT JOIN pages pg ON pg.id = cp.page_id`;
 const cshape = (r, me) => ({ id: r.id, story: r.story, parent: r.parent, text: r.text, status: r.status, created: r.created,
   held_why: me && me.id === r.user_id ? r.held_why : undefined, mine: !!me && me.id === r.user_id,
-  user: { id: r.user_id, name: r.name, username: r.username, photo: r.photo, badge: r.badge || null } });
+  user: { id: r.user_id, name: r.name, username: r.username, photo: r.photo, badge: r.badge || null },
+  page: r.pg_status === "live" ? pageMini(r) : null });
 export function commentHold(text) {
   const t = text.toLowerCase();
   if (POLITICAL.some((w) => t.includes(w))) return "political words";
@@ -641,7 +661,7 @@ export function commentHold(text) {
 async function listComments(url, env, me) {
   const story = String(url.searchParams.get("story") || "").slice(0, 48);
   if (!story) throw fail("story?");
-  const { results } = await env.DB.prepare(`${COMMENT_SQL} WHERE c.story = ? AND u.banned = 0 AND (c.status = 'public' OR (c.status = 'pending' AND c.user_id = ?))
+  const { results } = await env.DB.prepare(`${COMMENT_SQL} WHERE c.story = ? AND u.banned = 0 AND (cp.page_id IS NULL OR pg.status = 'live') AND (c.status = 'public' OR (c.status = 'pending' AND c.user_id = ?))
       ORDER BY c.created ASC LIMIT 300`).bind(story, me ? me.id : -1).all();
   return json({ comments: results.map((r) => cshape(r, me)) });
 }
@@ -652,6 +672,8 @@ async function createComment(req, env, me) {
   if (!/^[\w-]{1,48}$/.test(story) || !text) throw fail("write something first");
   if (!me.adult) throw fail("please confirm you are 18 or older", 428);
   const db = env.DB;
+  const asPage = b.as_page ? await pageRole(env, me, Number(b.as_page)) : null;          // Part 2: comment as a Page
+  if (b.as_page && !asPage) throw fail("you cannot comment as this Page", 403);
   const day = await db.prepare("SELECT COUNT(*) AS n FROM comments WHERE user_id = ? AND created > ?").bind(me.id, now() - DAY).first();
   if (day.n >= COMMENTS_PER_DAY && !isEditor(me, env)) throw fail(`limit: ${COMMENTS_PER_DAY} comments a day`, 429);
   let parent = b.parent ? Number(b.parent) : null, replyTo = null;
@@ -663,20 +685,22 @@ async function createComment(req, env, me) {
   const why = isEditor(me, env) ? null : commentHold(text);
   const r = await db.prepare("INSERT INTO comments (story, parent, user_id, text, status, held_why, created) VALUES (?, ?, ?, ?, ?, ?, ?)")
     .bind(story, parent, me.id, text, why ? "pending" : "public", why, now()).run();
+  if (asPage) await db.prepare("INSERT INTO comment_pages (comment_id, page_id) VALUES (?, ?)").bind(r.meta.last_row_id, asPage.page.id).run();
   const c = await db.prepare(`${COMMENT_SQL} WHERE c.id = ?`).bind(r.meta.last_row_id).first();
   if (!why) {
-    const snip = text.slice(0, 120);
+    // as a Page: the bell names the Page, not the admin who wrote it (Part 2)
+    const snip = (asPage ? asPage.page.name_km + ": " : "") + text.slice(0, 120), actor = asPage ? null : me.id;
     const pa = parent ? { user_id: replyTo } : null;
-    if (pa && pa.user_id) await notify(env, pa.user_id, "reply", me.id, story, snip);
+    if (pa && pa.user_id && pa.user_id !== me.id) await notify(env, pa.user_id, "reply", actor, story, snip);
     const owner = await storyOwner(env, story);
-    if (owner && (!pa || owner !== pa.user_id)) await notify(env, owner, "comment", me.id, story, snip);
+    if (owner && owner !== me.id && (!pa || owner !== pa.user_id)) await notify(env, owner, "comment", actor, story, snip);
   }
   return json({ comment: cshape(c, me) }, 201);
 }
 async function deleteComment(env, me, id) {
-  const c = await env.DB.prepare("SELECT user_id FROM comments WHERE id = ?").bind(id).first();
+  const c = await env.DB.prepare("SELECT c.user_id, cp.page_id FROM comments c LEFT JOIN comment_pages cp ON cp.comment_id = c.id WHERE c.id = ?").bind(id).first();
   if (!c) throw fail("not found", 404);
-  if (c.user_id !== me.id && !isEditor(me, env)) throw fail("not yours", 403);
+  if (c.user_id !== me.id && !isEditor(me, env) && !(c.page_id && await pageRole(env, me, c.page_id))) throw fail("not yours", 403);
   await env.DB.prepare("UPDATE comments SET status = 'removed' WHERE id = ?").bind(id).run();
   return json({ ok: true });
 }
@@ -709,7 +733,18 @@ async function deleteMe(req, env, me) {
     for (const f of files.results) await env.MEDIA.delete(f.key).catch(() => {});
   }
   const posts = "SELECT id FROM posts WHERE user_id = ?1";
+  const heirs = (await db.prepare(`SELECT pg.id, pg.name_km, (SELECT a.user_id FROM page_admins a WHERE a.page_id = pg.id AND a.user_id != ?1
+      ORDER BY a.created, a.user_id LIMIT 1) AS heir FROM pages pg WHERE pg.owner = ?1 AND pg.status = 'live'`).bind(uid).all()).results.filter((x) => x.heir);
   await db.batch([
+    // Part 2 (12 Dec): each live Page with an admin passes to the longest-serving admin (else the editor holds it)
+    ...heirs.map((h) => db.prepare("UPDATE pages SET owner = ? WHERE id = ?").bind(h.heir, h.id)),
+    db.prepare("DELETE FROM page_admins WHERE user_id = ?1 OR EXISTS (SELECT 1 FROM pages pg WHERE pg.id = page_admins.page_id AND pg.owner = page_admins.user_id)").bind(uid),
+    // posts this person made as a Page that still has an owner stay on the Page (moved to the owner's name)
+    db.prepare(`UPDATE posts SET user_id = (SELECT pg.owner FROM post_pages pp JOIN pages pg ON pg.id = pp.page_id WHERE pp.post_id = posts.id)
+        WHERE user_id = ?1 AND id IN (SELECT pp.post_id FROM post_pages pp JOIN pages pg ON pg.id = pp.page_id WHERE pg.owner IS NOT NULL AND pg.owner != ?1)`).bind(uid),
+    db.prepare("UPDATE post_pages SET user_id = (SELECT owner FROM pages WHERE id = post_pages.page_id) WHERE user_id = ?1 AND page_id IN (SELECT id FROM pages WHERE owner IS NOT NULL AND owner != ?1)").bind(uid),
+    db.prepare(`DELETE FROM post_pages WHERE post_id IN (${posts})`).bind(uid),
+    db.prepare("DELETE FROM comment_pages WHERE comment_id IN (SELECT id FROM comments WHERE user_id = ?1)").bind(uid),
     db.prepare(`DELETE FROM reports WHERE post_id IN (${posts}) OR user_id = ?1`).bind(uid),
     db.prepare(`DELETE FROM post_edits WHERE post_id IN (${posts})`).bind(uid),
     db.prepare(`DELETE FROM reposts WHERE user_id = ?1 OR story IN (SELECT 'u' || id FROM posts WHERE user_id = ?1)`).bind(uid),
@@ -717,7 +752,7 @@ async function deleteMe(req, env, me) {
     db.prepare("DELETE FROM comment_reports WHERE user_id = ?1 OR comment_id IN (SELECT id FROM comments WHERE user_id = ?1)").bind(uid),
     db.prepare("DELETE FROM comments WHERE user_id = ?1 OR story IN (SELECT 'u' || id FROM posts WHERE user_id = ?1)").bind(uid),
     db.prepare("DELETE FROM pages WHERE owner = ? AND status IN ('pending', 'declined')").bind(uid),
-    db.prepare("UPDATE pages SET owner = NULL WHERE owner = ?").bind(uid),            // live Pages: the editor holds them (Part 2: another admin)
+    db.prepare("UPDATE pages SET owner = NULL WHERE owner = ?").bind(uid),            // live Pages with no admin: the editor holds them
     db.prepare("DELETE FROM uploads WHERE user_id = ? AND key NOT IN (SELECT logo FROM pages WHERE logo IS NOT NULL)").bind(uid),
     db.prepare("DELETE FROM posts WHERE user_id = ?").bind(uid),
     db.prepare("DELETE FROM profiles WHERE user_id = ?").bind(uid),
@@ -738,6 +773,7 @@ async function deleteMe(req, env, me) {
       : db.prepare("DELETE FROM users WHERE id = ?").bind(uid),
     db.prepare("DELETE FROM mod_notes WHERE user_id = ? AND ? = 0").bind(uid, me.banned ? 1 : 0),
   ]);
+  for (const h of heirs) await notify(env, h.heir, "page_owner", null, null, h.name_km);
   return json({ ok: true });
 }
 
@@ -976,9 +1012,11 @@ async function shareInfo(req, env, id, en) {
     info.desc = clip(a.d || b.d || "", 220);
     info.image = (await cardURL(site, cardId + sfx)) || (await cardURL(site, cardId)) || info.image;
   } else if ((mm = id.match(/^u(\d{1,12})$/))) {
-    const row = await env.DB.prepare(`SELECT p.id, p.text, p.link, p.platform, u.name, (SELECT key FROM uploads WHERE post_id = p.id AND type = 'image' LIMIT 1) AS img,
+    // a post made as a Page carries the Page's name, never the admin's (Part 2)
+    const row = await env.DB.prepare(`SELECT p.id, p.text, p.link, p.platform, COALESCE(pg.name_km, u.name) AS name, (SELECT key FROM uploads WHERE post_id = p.id AND type = 'image' LIMIT 1) AS img,
       (SELECT v FROM post_cards WHERE post_id = p.id AND v >= ${CARD_SINCE}) AS card
-      FROM posts p JOIN users u ON u.id = p.user_id WHERE p.id = ? AND p.status = 'public' AND u.banned = 0`).bind(+mm[1]).first();
+      FROM posts p JOIN users u ON u.id = p.user_id LEFT JOIN post_pages pp ON pp.post_id = p.id LEFT JOIN pages pg ON pg.id = pp.page_id
+      WHERE p.id = ? AND p.status = 'public' AND u.banned = 0 AND (pp.page_id IS NULL OR pg.status = 'live')`).bind(+mm[1]).first();
     let pc;
     if (row) {
       const text = clip(row.text, 300);
@@ -1091,8 +1129,82 @@ async function followPage(req, env, me, page) {
   return json({ following: on !== false, followers: c.n });
 }
 async function myPages(env, me) {
-  const { results } = await env.DB.prepare("SELECT * FROM pages WHERE owner = ? AND status != 'removed' ORDER BY created DESC").bind(me.id).all();
-  return json({ pages: results.map((r) => pageOut(r, true)), max: PAGE_MAX });
+  const db = env.DB;
+  const own = (await db.prepare("SELECT * FROM pages WHERE owner = ? AND status != 'removed' ORDER BY created DESC").bind(me.id).all()).results;
+  const adm = (await db.prepare(`SELECT pg.* FROM page_admins a JOIN pages pg ON pg.id = a.page_id WHERE a.user_id = ? AND pg.status = 'live'
+      AND IFNULL(pg.owner, 0) != ? ORDER BY pg.name_km`).bind(me.id, me.id).all()).results;
+  const out = [];
+  for (const r of own) out.push({ ...pageOut(r, true), role: "owner", admins: r.status === "live" ? await pageAdmins(env, r.id) : [] });
+  for (const r of adm) out.push({ ...pageOut(r), status: "live", role: "admin" });
+  return json({ pages: out, max: PAGE_MAX, max_admins: ADMIN_MAX });
+}
+// ---------- Create a Page Part 2 (Mak, 12 Dec): admins, «Post as», handover ----------
+const ADMIN_MAX = 5;                 // admins besides the owner
+async function pageAdmins(env, id) {
+  return (await env.DB.prepare(`SELECT u.id, u.name, u.username, u.photo, a.created FROM page_admins a JOIN users u ON u.id = a.user_id
+      WHERE a.page_id = ? AND u.banned = 0 ORDER BY a.created, u.id`).bind(id).all()).results;
+}
+// the person's role on a live Page: owner or admin (the editor counts as owner of an ownerless Page); null = none
+async function pageRole(env, me, id) {
+  if (!me || !id) return null;
+  const page = await env.DB.prepare("SELECT * FROM pages WHERE id = ? AND status = 'live'").bind(id).first();
+  if (!page) return null;
+  if (page.owner === me.id) return { page, role: "owner" };
+  if (!page.owner && isEditor(me, env)) return { page, role: "owner" };
+  const a = await env.DB.prepare("SELECT 1 FROM page_admins WHERE page_id = ? AND user_id = ?").bind(id, me.id).first();
+  return a ? { page, role: "admin" } : null;
+}
+async function canManagePost(env, me, postId, authorId) {
+  if (authorId === me.id || isEditor(me, env)) return true;
+  const pp = await env.DB.prepare("SELECT page_id FROM post_pages WHERE post_id = ?").bind(postId).first();
+  return !!(pp && await pageRole(env, me, pp.page_id));
+}
+// owner: add an admin by @username (they hear it on the bell and can leave at any time)
+async function addPageAdmin(req, env, me, id) {
+  const r = await pageRole(env, me, id);
+  if (!r || r.role !== "owner") throw fail("only the Page's owner can add admins", 403);
+  const b = await req.json().catch(() => ({}));
+  const uname = String(b.username || "").trim().replace(/^@/, "").toLowerCase();
+  if (!uname) throw fail("write the person's @username");
+  const u = await env.DB.prepare("SELECT u.id, u.banned, c.adult FROM users u LEFT JOIN consents c ON c.user_id = u.id WHERE LOWER(u.username) = ?").bind(uname).first();
+  if (!u || u.banned) throw fail("no member with this @username", 404);
+  if (u.id === r.page.owner) throw fail("this is the Page's owner");
+  if (!u.adult) throw fail("this member has not confirmed they are 18 or older yet");
+  const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM page_admins WHERE page_id = ?").bind(id).first();
+  if (n.n >= ADMIN_MAX) throw fail(`a Page can have at most ${ADMIN_MAX} admins`, 429);
+  const ins = await env.DB.prepare("INSERT OR IGNORE INTO page_admins (page_id, user_id, added_by, created) VALUES (?, ?, ?, ?)").bind(id, u.id, me.id, now()).run();
+  if (ins.meta.changes) await notify(env, u.id, "page_admin", me.id, null, r.page.name_km);
+  return json({ admins: await pageAdmins(env, id) });
+}
+// owner removes an admin, or an admin leaves the Page
+async function removePageAdmin(env, me, id, uid) {
+  const r = await pageRole(env, me, id);
+  if (!r || (r.role !== "owner" && uid !== me.id)) throw fail("only the Page's owner can remove admins", 403);
+  await env.DB.prepare("DELETE FROM page_admins WHERE page_id = ? AND user_id = ?").bind(id, uid).run();
+  return json({ admins: r.role === "owner" ? await pageAdmins(env, id) : [] });
+}
+// owner hands the Page to one of its admins; the old owner stays on as an admin
+async function handOver(req, env, me, id) {
+  const r = await pageRole(env, me, id);
+  if (!r || r.role !== "owner") throw fail("only the Page's owner can hand it over", 403);
+  const b = await req.json().catch(() => ({}));
+  const to = Number(b.user_id);
+  if (b.confirm !== true) throw fail("confirm the handover");
+  return giveOwner(env, me, r.page, to, me.id);
+}
+async function giveOwner(env, me, page, to, oldOwner) {
+  const db = env.DB;
+  if (!(await db.prepare("SELECT 1 FROM page_admins WHERE page_id = ? AND user_id = ?").bind(page.id, to).first())) throw fail("choose one of the Page's admins");
+  const n = await db.prepare("SELECT COUNT(*) AS n FROM pages WHERE owner = ? AND status IN ('pending', 'live')").bind(to).first();
+  if (n.n >= PAGE_MAX) throw fail(`this person already owns ${PAGE_MAX} Pages`, 429);
+  await db.batch([
+    db.prepare("UPDATE pages SET owner = ? WHERE id = ?").bind(to, page.id),
+    db.prepare("DELETE FROM page_admins WHERE page_id = ? AND user_id = ?").bind(page.id, to),
+    ...(oldOwner ? [db.prepare("INSERT OR IGNORE INTO page_admins (page_id, user_id, added_by, created) VALUES (?, ?, ?, ?)").bind(page.id, oldOwner, to, now())] : []),
+  ]);
+  await notify(env, to, "page_owner", oldOwner || null, null, page.name_km);
+  if (me) await logMod(env, me.id, "page_owner", to, null, page.handle).catch(() => {});
+  return json({ ok: true });
 }
 // Create a Page: one short form; waits for the editor (Telegram alert at :47), not visible until approved.
 async function createPage(req, env, me) {
@@ -1131,7 +1243,10 @@ async function withdrawPage(env, me, id) {
 async function modPages(env) {
   const { results } = await env.DB.prepare(`SELECT pg.*, u.name AS owner_name, u.username AS owner_username, u.photo AS owner_photo
       FROM pages pg LEFT JOIN users u ON u.id = pg.owner WHERE pg.status IN ('pending', 'live') ORDER BY pg.status = 'live', pg.created ASC LIMIT 200`).all();
-  return json({ pages: results.map((r) => ({ ...pageOut(r, true), owner_name: r.owner_name, owner_username: r.owner_username, owner_photo: r.owner_photo })) });
+  const out = [];
+  for (const r of results) out.push({ ...pageOut(r, true), owner_name: r.owner_name, owner_username: r.owner_username, owner_photo: r.owner_photo,
+    admins: r.status === "live" ? await pageAdmins(env, r.id) : [] });
+  return json({ pages: out });
 }
 // Editor: approve (the badge comes with approval; the kind may be corrected), decline (with a reason), remove a live Page
 async function modPageAction(req, env, me, id) {
@@ -1149,7 +1264,10 @@ async function modPageAction(req, env, me, id) {
     await db.prepare("UPDATE pages SET status = ?, why = ?, decided = ? WHERE id = ?").bind(a === "decline" ? "declined" : "removed", why, now(), id).run();
     if (a === "remove") await db.prepare("DELETE FROM page_follows WHERE page = ?").bind(pageSlug(id)).run();
     await notify(env, pg.owner, a === "decline" ? "page_no" : "page_removed", null, null, pg.name_km + (why ? " — " + why : ""));
-  } else throw fail("action: approve, decline or remove");
+  } else if (a === "owner") {                         // Part 2: give a Page with no owner to one of its admins
+    if (pg.status !== "live" || pg.owner) throw fail("only a live Page with no owner");
+    await giveOwner(env, null, pg, Number(b.user_id), null);
+  } else throw fail("action: approve, decline, remove or owner");
   if (pg.owner) await logMod(env, me.id, "page_" + a, pg.owner, null, pg.handle);
   return modPages(env);
 }
@@ -1179,8 +1297,10 @@ async function followList(env, id, which) {
 }
 async function followingFeed(url, env, me) {
   const before = Number(url.searchParams.get("before")) || now() + 1;
-  const { results } = await env.DB.prepare(`${POST_SQL} WHERE p.status = 'public' AND u.banned = 0 AND p.created < ?
-      AND p.user_id IN (SELECT followee FROM follows WHERE follower = ?) ORDER BY p.created DESC LIMIT 50`).bind(before, me.id).all();
+  const { results } = await env.DB.prepare(`${POST_SQL} WHERE p.status = 'public' AND u.banned = 0 AND p.created < ?1
+      AND ((pp.page_id IS NULL AND p.user_id IN (SELECT followee FROM follows WHERE follower = ?2))
+        OR (pg.status = 'live' AND 'p' || pp.page_id IN (SELECT page FROM page_follows WHERE user_id = ?2)))
+      ORDER BY p.created DESC LIMIT 50`).bind(before, me.id).all();
   return json({ posts: results.map((r) => shape(r, env)) });
 }
 
