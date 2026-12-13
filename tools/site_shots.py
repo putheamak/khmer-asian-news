@@ -67,6 +67,32 @@ with sync_playwright() as p:
                 bsd.first.scroll_into_view_if_needed(); pg.wait_for_timeout(1500); pg.screenshot(path=str(out / f"{tag}-sport.png"))
         report.append({"view": tag, "errors": errs})
         ctx.close()
+    # Bayon full-screen player (13 Dec): one Short and one documentary on phone portrait/landscape, tablet, computer.
+    # ONLY=bayon runs just this part.
+    import urllib.request
+    by = json.loads(urllib.request.urlopen(SITE + "bayon.json").read()).get("videos", [])
+    picks = [v for v in [next((v for v in by if v.get("short") and v.get("tier") == "A"), None),
+                         next((v for v in by if not v.get("short") and v.get("tier") == "A"), None)] if v]
+    if not os.environ.get("ONLY") or "bayon" in os.environ["ONLY"]:
+        for tag, w, h, mob in [("phone412", 412, 915, True), ("phone-landscape", 915, 412, True), ("tablet820", 820, 1180, True),
+                               ("tablet-landscape", 1180, 820, True), ("desktop", 1366, 900, False)]:
+            for v in picks:
+                kind = "short" if v.get("short") else "doc"
+                ctx = browsers["std"].new_context(viewport={"width": w, "height": h}, is_mobile=mob, has_touch=mob, locale="km-KH")
+                pg = ctx.new_page(); errs = []
+                pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
+                pg.goto(SITE + "?shot=1#by-" + v["id"], wait_until="networkidle")
+                try:
+                    pg.wait_for_selector("#byx iframe", timeout=20000); pg.wait_for_timeout(8000)
+                    fr = pg.locator("#byx .byxsl[data-i='0'] iframe").bounding_box()
+                    acts = pg.locator("#byx .byxsl[data-i='0'] .acts").bounding_box()
+                    report.append({"view": "bayon-" + tag, "kind": kind, "video": [round(fr["width"]), round(fr["height"])],
+                                   "screen_used_pct": round(100 * fr["width"] * fr["height"] / (w * h)),
+                                   "buttons_on_screen": acts["y"] + acts["height"] <= h + 1 and acts["x"] + acts["width"] <= w + 1,
+                                   "buttons": pg.locator("#byx .byxsl[data-i='0'] .act").count(), "errors": errs})
+                except Exception as e:
+                    report.append({"view": "bayon-" + tag, "kind": kind, "failed": str(e)[:200], "errors": errs})
+                pg.screenshot(path=str(out / f"bayon-{tag}-{kind}.png")); ctx.close()
     for x in browsers.values():
         x.close()
 print(json.dumps(report, ensure_ascii=False, indent=1))
