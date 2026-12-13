@@ -120,7 +120,7 @@ a.eload{display:block;text-align:center;text-decoration:none}
 @keyframes fbshine{from{background-position:100% 0,0 0}to{background-position:-150% 0,0 0}}
 @media (prefers-reduced-motion:reduce){.fbx:not(.ready){animation:none}}.fbx.scaled{padding:8px 1px}.fbs{flex:none;max-width:none}.fbs>.fb-post,.fbs>.fb-video{display:block}.fbx .fbwait{align-self:center;color:#65676b;font-size:14px}.fbx .fb-post,.fbx .fb-video,.fbx>span,.fbx iframe{max-width:100%}
 .fbx a.eload{width:100%}
-.fbx.fv:not(.ready):not([style*=min-height]){min-height:0;aspect-ratio:16/9}.fbx.fr:not(.ready):not([style*=min-height]){min-height:0;aspect-ratio:9/16;max-height:80vh}
+.fbx.fr:not(.ready):not([style*=min-height]){min-height:0;aspect-ratio:9/16}   /* a Facebook reel is always 9:16 at full width (live: 384×683, 506×900) */
 .fbx.sx-tiktok:not(.ready){min-height:min(620px,calc((100vw - 40px) * 16 / 9 + 16px))}.fbx.sx-instagram:not(.ready){min-height:560px}.fbx.sx-telegram:not(.ready){min-height:260px}.fbx.sx-x:not(.ready){min-height:300px}.fbx.sx-threads:not(.ready){min-height:560px}
 .sxs{display:flex;justify-content:center;width:100%}.sxs iframe{border:0;display:block;background:transparent;border-radius:10px}
 .sx-tiktok iframe{width:min(100%,340px);aspect-ratio:9/16;height:auto;background:#000}
@@ -1357,7 +1357,7 @@ function fbSDK(){return FBP||(FBP=new Promise((ok,no)=>{if(window.FB)return ok(w
 function fbEmbed(el,link){const vid=/\/videos?\/|\/reel\/|fb\.watch|\/watch/.test(link),reel=/\/reel\//.test(link);
  const MIN=vid?220:350,avail=Math.max(200,el.clientWidth-2);let w=Math.min(avail,reel?560:vid?750:500),k=1;if(w<MIN){k=w/MIN;w=MIN}
  const H=fbHeights()[link];   // the height this post had last time on this phone: keep exactly that space (no jump)
- el.removeAttribute("data-auto");el.classList.remove("ready");el.style.minHeight=(H||el.offsetHeight)+"px";el.classList.add("on");el.dataset.link=link;el.dataset.fw=String(avail);el.classList.toggle("scaled",k<1);el.style.height="";
+ el.removeAttribute("data-auto");el.classList.remove("ready");el.style.minHeight=(H||(reel?Math.round(w*k*16/9)+16:el.offsetHeight))+"px";el.classList.add("on");el.dataset.link=link;el.dataset.fw=String(avail);el.classList.toggle("scaled",k<1);el.style.height="";
  // 13 Dec (Mak: videos must fill the card like photos): Facebook's "video with caption" ignores our width (~285 px);
  // without the caption it fills the card, wide or tall. The reader's own words stay above it.
  const tag=vid?`<div class="fb-video" data-href="${esc(link)}" data-width="${w}" data-show-text="false" data-allowfullscreen="true" data-autoplay="false"></div>`
@@ -1487,7 +1487,9 @@ function loadTg(el){if(!el.dataset.tg)return;const sc=document.createElement("sc
 // start only when they come near the screen (~300 px); photo/text posts still start ~2 screens early.
 const AUTOV="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;AUTOV.unobserve(x.target);
  if(x.target.dataset.auto)loadEmbed(x.target,x.target.dataset.auto)}),{rootMargin:"300px 0px"}):null;
-const isVidBox=x=>x.classList.contains("fv")||x.classList.contains("fr")||x.classList.contains("sx-tiktok")||x.classList.contains("sx-instagram")&&/\/reels?\//.test(x.dataset.link||"");
+// only players whose size is known in advance load late (reels 9:16, TikTok 9:16): a Facebook /videos/ link may be wide
+// or tall, so it keeps loading early, off-screen, where its size change cannot move what the reader sees (CLS 0.515)
+const isVidBox=x=>x.classList.contains("fr")||x.classList.contains("sx-tiktok");
 function watchAuto(){document.querySelectorAll("[data-auto]:not([data-obs]),[data-ytl]:not([data-obs]),.tgembed[data-tg]:not([data-obs])").forEach(x=>{x.setAttribute("data-obs","1");if(AUTOV&&x.dataset.auto&&isVidBox(x))AUTOV.observe(x);else if(AUTO)AUTO.observe(x);else if(x.dataset.auto)loadEmbed(x,x.dataset.auto);else if(x.dataset.ytl)loadYtl(x);else loadTg(x)});
  const more=document.getElementById("more");if(more&&!more.dataset.obs){more.dataset.obs="1";if(MOREOBS)MOREOBS.observe(more)}
  document.querySelectorAll("[data-fixfb]:not([data-obs])").forEach(x=>{x.setAttribute("data-obs","1");fixFbCard(x,x.dataset.fixfb)})}

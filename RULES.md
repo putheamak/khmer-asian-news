@@ -713,3 +713,6 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Speed lesson (13 Dec, live check after the change above: page busy ~6 s, Facebook downloaded ~3.7 MB of video in
   advance): VIDEO players (Facebook videos/reels, TikTok, Instagram reels) start only ~300 px before they reach the
   screen; photo/text posts keep starting ~2 screens early.
+  Correction the same evening (live CLS 0.515): only players whose SIZE is known in advance may load late — Facebook
+  reels (always 9:16 at full width, space reserved exactly incl. padding) and TikTok (9:16). Facebook /videos/ links
+  can be wide or tall, so they keep loading early, off-screen. Local scroll test: CLS 0.002 (phone).
