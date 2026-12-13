@@ -81,7 +81,7 @@ with sync_playwright() as p:
                 ctx = browsers["std"].new_context(viewport={"width": w, "height": h}, is_mobile=mob, has_touch=mob, locale="km-KH")
                 pg = ctx.new_page(); errs = []
                 pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
-                pg.goto(SITE + "?shot=1#by-" + v["id"], wait_until="networkidle")
+                pg.goto(SITE + "?shot=1#by-" + v["id"], wait_until="load")
                 try:
                     pg.wait_for_selector("#byx iframe", timeout=20000); pg.wait_for_timeout(8000)
                     fr = pg.locator("#byx .byxsl[data-i='0'] iframe").bounding_box()
