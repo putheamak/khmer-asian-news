@@ -9,8 +9,10 @@ process.stdin.on("data", (d) => (s += d)).on("end", async () => {
       const h = (await res.text()).slice(0, 600000);
       const g = (p) => { const m = h.match(new RegExp(`<meta[^>]+property=["']${p}["'][^>]+content=["']([^"']+)`, "i")); return m ? m[1] : ""; };
       const inPage = h.match(/facebook\.com\\?\/(reel|[\w.]+\\?\/videos)\\?\/\d+/);
+      const vidNo = h.match(/"video_id"\s*:\s*"(\d{6,})"/) || h.match(/\\?\/videos\\?\/(\d{6,})/) || h.match(/\\?\/reel\\?\/(\d{6,})/) || h.match(/[?&]v=(\d{6,})/);
+      const ogImg = g("og:image") ? "yes" : "no", tw = h.match(/<meta[^>]+name=["']twitter:player["'][^>]+content=["']([^"']+)/i);
       console.log(r.id, mask(r.link), "| HTTP", res.status, "| og:type", g("og:type") || "-", "| og:url", mask(g("og:url")) || "-",
-        "| og:video", g("og:video") || g("og:video:url") || g("og:video:secure_url") ? "yes" : "no", "| reel/video link in page:", inPage ? mask(inPage[0]) : "no");
+        "| og:video", g("og:video") || g("og:video:url") || g("og:video:secure_url") ? "yes" : "no", "| reel/video link in page:", inPage ? mask(inPage[0]) : "no", "| video number found:", vidNo ? "yes (" + String(vidNo[1]).length + " digits)" : "no", "| twitter:player:", tw ? mask(tw[1]) : "no", "| og:image:", ogImg);
     } catch (e) { console.log(r.id, "error", e.message); }
   }
 });
