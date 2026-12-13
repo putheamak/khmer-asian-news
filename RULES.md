@@ -643,3 +643,11 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - iPhone: Apple lets no website into the share menu by itself. share.html now gives (a) Copy link → «បិទភ្ជាប់» and
   (b) a one-time Apple Shortcuts recipe ("Show in Share Sheet" → URL Encode → URL <site>?share=1&url=… → Open URLs).
   Not tested on a real iPhone (Mak has Android only) — ask an iPhone user to try it before launch.
+- Facebook posts load smoothly (Mak's phone video, 13 Dec 14:04 — the Steven Bartlett post): seen frame by frame, the
+  box was EMPTY ~4 s (the shine stopped as soon as Facebook inserted its still-blank frame), then Facebook drew it
+  narrow and ~0.5 s later wide and taller (a jump). Now: (1) the shine + "Facebook …" stay until the post is really
+  drawn (class "ready"), stronger in dark mode; (2) the post fades in only once Facebook's frame has reached its final
+  width and kept its size 350 ms (at most 3.5 s); (3) each post's drawn height is remembered on the phone (localStorage
+  kan_fbh, newest 300) and used as its space next time; (4) the page warms up the connection to Facebook at start
+  (preconnect connect.facebook.net / www.facebook.com / static.xx.fbcdn.net). Facebook's own loading time on 4G
+  (~2–4 s) stays: it is Facebook's server, not ours — the reader now sees "loading", never an empty or jumping box.
