@@ -725,3 +725,11 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   video posts and reports visible + size.
 - ⛶ takes the video's TRUE shape from how its player is drawn in the feed (live 13 Dec: RFI's /reel/ link holds a wide
   video and got a tall frame — small video at the top). Wide → 84% of a computer screen; tall → full height.
+- ⛶ = the SAME player fills the screen (Mak, 14 Dec 00:23: our ⛶ opened a SECOND copy that waited for ▶ while the post's
+  player kept playing with sound). Now the post's own player box is lifted over the page and scaled to the screen —
+  never moved or reloaded, so playback and sound continue; where allowed (computers, Android) it also takes the whole
+  screen and turns wide videos sideways. Back / Esc / ‹ puts it back in the post at the same place on the page. The
+  separate black viewer is only a fallback for a player not drawn yet. Facebook's own ⛶ inside its player stays.
+- Radar 13 Dec 18:47 published 0 stories: 3 new stories found, all 3 AI summaries failed the check twice (one fair:
+  Khmer "will sign" vs English "expected to sign"; one wrong: «វិមានសេតវិមាន» IS the White House; two for background
+  sentences not in the sources). Added official Khmer names for the White House, UN, EU, World Bank, IMF, ADB, WTO.

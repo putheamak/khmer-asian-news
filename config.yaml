@@ -100,6 +100,15 @@ names:
   - {km: "ទីភ្នាក់ងារសារព័ត៌មានកម្ពុជា", en: "Agence Kampuchea Presse (AKP)"}
   - {km: "យូណេស្កូ", en: "UNESCO"}
   - {km: "អាស៊ាន", en: "ASEAN"}
+  # 14 Dec: foreign bodies often in the news — the checker rejected «វិមានសេតវិមាន» (the correct Khmer for the White House)
+  # because nothing told it the official form (Khmer forms by Claude; Mak to check)
+  - {km: "វិមានសេតវិមាន", en: "White House"}
+  - {km: "អង្គការសហប្រជាជាតិ", en: "United Nations (UN)"}
+  - {km: "សហភាពអឺរ៉ុប", en: "European Union (EU)"}
+  - {km: "ធនាគារពិភពលោក", en: "World Bank"}
+  - {km: "មូលនិធិរូបិយវត្ថុអន្តរជាតិ", en: "International Monetary Fund (IMF)"}
+  - {km: "ធនាគារអភិវឌ្ឍន៍អាស៊ី", en: "Asian Development Bank (ADB)"}
+  - {km: "អង្គការពាណិជ្ជកម្មពិភពលោក", en: "World Trade Organization (WTO)"}
 
 topics:
   economy:

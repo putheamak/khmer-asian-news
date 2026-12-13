@@ -77,8 +77,8 @@ with sync_playwright() as p:
             for i in range(n):
                 try:
                     b = pg.locator(".efs").nth(i); b.scroll_into_view_if_needed(); b.click(); pg.wait_for_timeout(6000)
-                    m = pg.evaluate("""()=>{const f=document.querySelector('#vxfr iframe');if(!f)return null;const r=f.getBoundingClientRect();
-                      return {w:Math.round(r.width),h:Math.round(r.height),visible:getComputedStyle(f).opacity==='1',app:f.title}}""")
+                    m = pg.evaluate("""()=>{const b=document.querySelector('.fbx.vfs');const f=b?b.querySelector('iframe'):document.querySelector('#vxfr iframe');if(!f)return null;const r=f.getBoundingClientRect();
+                      return {same_player:!!b,w:Math.round(r.width),h:Math.round(r.height),on_top:document.elementFromPoint(innerWidth/2,innerHeight/2)===f,app:f.title||'facebook'}}""")
                     if m: m["screen_used_pct"] = round(100 * m["w"] * m["h"] / (w * h))
                     report.append({"view": "fullscreen-" + tag, "post": i, "player": m, "errors": errs})
                     pg.screenshot(path=str(out / f"fullscreen-{tag}-{i}.png"))

@@ -457,6 +457,12 @@ body.byxon .toast{bottom:auto;top:max(64px,calc(env(safe-area-inset-top) + 56px)
 .ttl.on{opacity:1;pointer-events:auto}.ttl iframe{width:min(100%,340px);aspect-ratio:9/16;height:auto;border:0;border-radius:10px;background:#000}
 .ttb:not(:has(img:not([hidden]))){background:radial-gradient(120% 80% at 30% 20%,#25F4EE33,transparent 60%),radial-gradient(120% 80% at 80% 90%,#FE2C5533,transparent 60%),#111}
 .ttb:not(:has(img:not([hidden]))) .ttcap{top:auto;font-size:15px;-webkit-line-clamp:6;background:none}
+.fbx.vfs{position:fixed!important;inset:0;z-index:30;margin:0!important;padding:0!important;border-radius:0;background:#000!important;animation:none!important;
+ display:flex;align-items:center;justify-content:center;min-height:0!important;height:100dvh!important;width:100vw!important;max-height:none!important;aspect-ratio:auto!important}
+.fbx.vfs::after{content:none!important}.fbx.vfs .ttb{display:none}.fbx.vfs .ttl{position:static;opacity:1;pointer-events:auto}
+.fbx.vfs>.fbs,.fbx.vfs>.ttl{transform-origin:center center;flex:none}
+.vfsx{position:fixed;z-index:31;top:max(10px,env(safe-area-inset-top));left:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(40,46,70,.8);box-shadow:0 0 0 1px rgba(255,255,255,.2);color:#fff;display:grid;place-items:center;cursor:pointer}
+.vfsx svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .byxfs{position:fixed;z-index:3;top:max(10px,env(safe-area-inset-top));right:10px;height:44px;padding:0 14px;border-radius:22px;border:0;background:rgba(40,46,70,.72);box-shadow:0 0 0 1px rgba(255,255,255,.18);color:#fff;font:inherit;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:6px}
 .byx.vx .byxfr{background:#000}.byx.vx .byxb{text-align:center}.ehost{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pbadge{color:#fff;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;opacity:.45}.pbadge.on,.ehead .pbadge{opacity:1}
@@ -1113,7 +1119,8 @@ function byxDisc(id){byxDiscClose();const x=document.getElementById("byx");if(!x
  LIVEFOR=thread;CMQUIET=Date.now();liveComments()}
 function byxDiscClose(){const d=document.getElementById("byxd");if(d)d.remove();if(thread&&/^by-/.test(thread)){thread=null;replyTo=null;draft="";clearTimeout(CMLIVE);LIVEFOR=null}}
 function byxOpenId(vid){const v=(BY||[]).find(x=>x.id===vid&&byLive(x));if(!v)return false;const same=byDaily(BY.filter(byLive).filter(x=>!!x.short===!!v.short&&x.id!==vid));byxOpen([v].concat(same).slice(0,60),0);return true}
-addEventListener("popstate",()=>{if(document.getElementById("byx")){byxClose(true);NAVSKIP=true}});let NAVSKIP=false;
+addEventListener("popstate",()=>{if(document.getElementById("byx")){byxClose(true);NAVSKIP=true}
+ const v=document.querySelector(".fbx.vfs");if(v){vfsClose(v,true);NAVSKIP=true}});let NAVSKIP=false;
 document.addEventListener("keydown",e=>{if(!document.getElementById("byx"))return;const box=document.getElementById("byxs");
  if(e.key==="Escape"){if(document.getElementById("byxd"))byxDiscClose();else byxClose();e.preventDefault();return}
  if(document.activeElement&&/TEXTAREA|INPUT/.test(document.activeElement.tagName))return;
@@ -1468,11 +1475,43 @@ function ttLoad(el,auto){const b=el.querySelector(".ttb");if(!b||el.querySelecto
  const L=el.querySelector(".ttl"),f=L.querySelector("iframe");const show=()=>{L.classList.add("on");b.style.visibility="hidden"};
  f.addEventListener("load",()=>setTimeout(show,300));setTimeout(show,8000)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a=vfull],[data-a=vxdev],[data-a=ttplay]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
- if(b.dataset.a==="vfull"){   // the video's TRUE shape = how its player is drawn in the feed (a Facebook /reel/ link can be wide)
+ if(b.dataset.a==="vfull"){if(vfsOpen(b))return;   // the SAME player grows to the whole screen (14 Dec)
+  // fallback (player not drawn yet): a new player in the black viewer, with the video's real shape if known
   const c=b.closest(".ecard"),f=c&&c.querySelector(".fbx iframe,.ttl iframe,.sxs iframe"),r=f&&f.getBoundingClientRect();
   vxOpen(b.dataset.l,b.dataset.p,r&&r.width>50&&r.height>50?(r.height>r.width*1.05?"tall":"wide"):null)}
  else if(b.dataset.a==="vxdev")vxDevice();
  else{const el=b.closest(".fbx");if(el){TTOBS.unobserve(el);ttLoad(el,true)}}});
+
+/* ⛶ = the SAME player fills the screen (Mak, 14 Dec 00:23: our button opened a SECOND copy that waited for ▶ while
+   the first kept playing with sound). Now the post's own player box is lifted over the whole page and scaled up — the
+   frame is never moved or reloaded, so whatever plays keeps playing. Where the browser allows it (computers, Android)
+   it also takes the whole screen and turns wide videos sideways. Back / Esc / ‹ puts it back in the post. */
+function vfsOpen(btn){const c=btn.closest(".ecard"),box=c&&c.querySelector(".fbx");if(!box)return false;
+ if(box.querySelector(".ttb")&&!box.querySelector(".ttl")){TTOBS.unobserve(box);ttLoad(box,false)}   // TikTok not loaded yet
+ const wrap=box.querySelector(".ttl")||box.querySelector(".fbs");if(!wrap||!wrap.querySelector("iframe"))return false;
+ document.querySelectorAll(".fbx.vfs").forEach(x=>vfsClose(x,true));
+ const ph=document.createElement("div");ph.className="vfsph";ph.style.height=box.offsetHeight+"px";box.before(ph);   // keeps the page still
+ box.classList.add("vfs");document.body.classList.add("noscroll","byxon");
+ box.insertAdjacentHTML("beforeend",`<button class="vfsx" data-a="vfsclose" aria-label="${lang==="km"?"ត្រឡប់ក្រោយ":"Back"}">${svg("back")}</button>`);
+ vfsFit(box);try{history.pushState({vfs:1},"")}catch(e){}
+ const rq=box.requestFullscreen||box.webkitRequestFullscreen;
+ if(rq)Promise.resolve(rq.call(box)).then(()=>{vfsFit(box);const f=wrap.querySelector("iframe"),r=f&&f.getBoundingClientRect();
+  if(r&&r.width>r.height&&screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").then(()=>setTimeout(()=>vfsFit(box),300)).catch(()=>{})}).catch(()=>{});
+ return true}
+function vfsFit(box){const wrap=box.querySelector(".ttl")||box.querySelector(".fbs");if(!wrap)return;wrap.style.transform="none";
+ const r=wrap.getBoundingClientRect(),W=box.clientWidth||innerWidth,H=box.clientHeight||innerHeight;if(!r.width||!r.height)return;
+ wrap.style.transform=`scale(${Math.min(W/r.width,H/r.height).toFixed(4)})`}
+function vfsClose(box,quiet){if(!box||!box.classList.contains("vfs"))return;box.classList.remove("vfs");
+ const wrap=box.querySelector(".ttl")||box.querySelector(".fbs");if(wrap)wrap.style.transform="";
+ const x=box.querySelector(".vfsx");if(x)x.remove();const ph=box.previousElementSibling;if(ph&&ph.classList.contains("vfsph"))ph.remove();
+ if(!document.querySelector(".fbx.vfs")&&!document.getElementById("byx"))document.body.classList.remove("noscroll","byxon");
+ try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
+ if(!quiet&&history.state&&history.state.vfs)try{history.back()}catch(e){}}
+addEventListener("resize",()=>{const b=document.querySelector(".fbx.vfs");if(b)vfsFit(b)});
+document.addEventListener("fullscreenchange",()=>{const b=document.querySelector(".fbx.vfs");if(!b)return;
+ if(document.fullscreenElement)vfsFit(b);else vfsClose(b)});   // Esc / the phone's own gesture leaves full screen → back in the post
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const b=document.querySelector(".fbx.vfs");if(b){vfsClose(b);e.preventDefault()}}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a=vfsclose]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();vfsClose(b.closest(".fbx"))},true);
 // heights of Facebook posts drawn on this phone (newest 300), so the space is right before Facebook answers
 function fbHeights(link,h){let m={};try{m=JSON.parse(localStorage.getItem("kan_fbh")||"{}")}catch(e){}
  if(link===undefined)return m;m[link]=Math.round(h);const k=Object.keys(m);if(k.length>300)delete m[k[0]];try{localStorage.setItem("kan_fbh",JSON.stringify(m))}catch(e){}return m}
