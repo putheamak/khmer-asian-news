@@ -1430,7 +1430,9 @@ function vxOpen(l,plat){if(isShortL(l)){toast(t("pLoading"));return}byxClose(tru
   <div class="byxb"><a class="small" href="${esc(l)}" rel="noopener nofollow ugc" target="_blank" style="color:var(--blue)">${esc(t("pOpen"))} ↗</a></div></section></div></div>`);
  document.body.classList.add("noscroll","byxon");try{history.pushState({byx:1},"")}catch(e){}
  const fr=document.getElementById("vxfr"),src=vxSrc(l,plat,fr.getBoundingClientRect().width);
- if(src)fr.innerHTML=`<iframe src="${esc(src)}" title="${esc((PLAT[plat]||PLAT.web)[0])}" scrolling="no" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`}
+ if(src){fr.innerHTML=`<iframe src="${esc(src)}" title="${esc((PLAT[plat]||PLAT.web)[0])}" scrolling="no" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  // 13 Dec 23:40 (Mak: "Full screen not working at all"): the frame must be marked loaded, or it stays invisible
+  const f=fr.querySelector("iframe");f.addEventListener("load",()=>f.classList.add("ld"));setTimeout(()=>f.classList.add("ld"),4000)}}
 function vxDevice(){const x=document.getElementById("byx");if(!x)return;const rq=x.requestFullscreen||x.webkitRequestFullscreen;
  if(!rq){toast(lang==="km"?"ទូរស័ព្ទនេះមិនអនុញ្ញាតទេ — វីដេអូបានពេញអេក្រង់ហើយ":"This phone does not allow it — the video already fills the screen");return}
  Promise.resolve(rq.call(x)).then(()=>{const wide=x.querySelector(".byxsl.wide");if(wide&&screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").catch(()=>{})}).catch(()=>{})}

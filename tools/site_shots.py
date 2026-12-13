@@ -67,6 +67,25 @@ with sync_playwright() as p:
                 bsd.first.scroll_into_view_if_needed(); pg.wait_for_timeout(1500); pg.screenshot(path=str(out / f"{tag}-sport.png"))
         report.append({"view": tag, "errors": errs})
         ctx.close()
+    # ⛶ full screen on real video posts (13 Dec 23:40: the player was invisible — check it is SEEN). ONLY=fullscreen
+    if not os.environ.get("ONLY") or "fullscreen" in os.environ["ONLY"]:
+        for tag, w, h, mob in [("phone412", 412, 915, True), ("desktop", 1366, 900, False)]:
+            ctx = browsers["std"].new_context(viewport={"width": w, "height": h}, is_mobile=mob, has_touch=mob, locale="km-KH")
+            pg = ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
+            pg.goto(SITE + "?shot=1", wait_until="load"); pg.wait_for_timeout(6000)
+            n = min(pg.locator(".efs").count(), 3)
+            for i in range(n):
+                try:
+                    b = pg.locator(".efs").nth(i); b.scroll_into_view_if_needed(); b.click(); pg.wait_for_timeout(6000)
+                    m = pg.evaluate("""()=>{const f=document.querySelector('#vxfr iframe');if(!f)return null;const r=f.getBoundingClientRect();
+                      return {w:Math.round(r.width),h:Math.round(r.height),visible:getComputedStyle(f).opacity==='1',app:f.title}}""")
+                    if m: m["screen_used_pct"] = round(100 * m["w"] * m["h"] / (w * h))
+                    report.append({"view": "fullscreen-" + tag, "post": i, "player": m, "errors": errs})
+                    pg.screenshot(path=str(out / f"fullscreen-{tag}-{i}.png"))
+                    pg.go_back(); pg.wait_for_timeout(800)
+                except Exception as e:
+                    report.append({"view": "fullscreen-" + tag, "post": i, "failed": str(e)[:200]})
+            ctx.close()
     # Bayon full-screen player (13 Dec): one Short and one documentary on phone portrait/landscape, tablet, computer.
     # ONLY=bayon runs just this part.
     import urllib.request

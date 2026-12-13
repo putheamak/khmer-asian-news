@@ -719,3 +719,7 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   Second correction (live CLS 0.382): a Facebook /reel/ link can hold a WIDE video, so no Facebook video shape is
   certain — ALL Facebook videos load early (off-screen) again; only TikTok (always 9:16) loads late. Cost accepted:
   Facebook's player downloads some video in advance.
+- Bug of 13 Dec 23:40 (Mak: "Full screen not working at all" — a black screen): the Bayon rule "frame invisible until
+  loaded" also hid the ⛶ player, which was never marked loaded. Fixed (marked on load, at most 4 s). Lesson: a check
+  must prove the video is SEEN (opacity), not only its size — "Site screenshots" ONLY=fullscreen now presses ⛶ on real
+  video posts and reports visible + size.
