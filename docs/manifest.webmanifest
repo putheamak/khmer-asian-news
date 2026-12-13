@@ -21,12 +21,13 @@
   }
  ],
  "share_target": {
-  "action": "./?share=1",
+  "action": "./",
   "method": "GET",
   "params": {
    "title": "title",
    "text": "text",
    "url": "url"
   }
- }
+ },
+ "id": "./"
 }

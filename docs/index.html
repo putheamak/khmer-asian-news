@@ -1613,7 +1613,9 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],
 },true);
 let delArm=null;function confirmDel(id){if(delArm===id){delArm=null;return true}delArm=id;toast(t("pDelAgain"));setTimeout(()=>{if(delArm===id)delArm=null},4000);return false}
 async function refreshAll(){await Promise.all([loadFeed(),loadMod()]);if(view==="profile"&&profileId)await loadProfile(profileId);render()}
-function shareIn(){const s=new URLSearchParams(location.search);if(!s.has("share"))return;const all=[s.get("url"),s.get("text"),s.get("title")].filter(Boolean).join(" ");
+// A shared link arrives as ?url= / ?text= / ?title= (Android share menu = the manifest's share_target, like a form:
+// it REPLACES the action's own query, so "?share=1" never arrives — fixed 13 Dec) or as ?share=1&url= (the bookmark).
+function shareIn(){const s=new URLSearchParams(location.search);if(!["share","url","text","title"].some(k=>s.has(k)))return;const all=[s.get("url"),s.get("text"),s.get("url")?"":s.get("title")].filter(Boolean).join(" ");   // a page title is not the reader's words
  const m=all.match(/https?:\/\/\S+/);history.replaceState(null,"",location.pathname);openComposer("phos",m?m[0]:"",m?all.replace(m[0],"").trim():all)}
 async function initPosts(quiet){await Promise.all([loadMe().then(()=>Promise.all([loadMod(),loadMyReposts(),loadNotes(),loadFollowing(),loadChats()])),loadFeed(),loadFlags(),loadCounts(),loadPageCounts()]);saveSnap();if(!quiet){render();shareIn()}}
 let BOOTING=false,BOOTED=false,NEWP=null,NEWR=null;

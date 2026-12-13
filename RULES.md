@@ -634,3 +634,12 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - The bookmark is built from share.html's own address, so it follows the site to the Taprom domain — but readers who
   saved the OLD bookmark must drag it again after the move (say so on the move day).
 - Khmer wording for both features written by Claude — Mak to check (change only the Khmer).
+- Android share fixed (Mak, 13 Dec 13:41: "sharing through the phone did not work"): Android/Chrome sends a share like a
+  form, which REPLACES the action's own "?share=1", so the site never saw it. Now the manifest action is "./" (id "./")
+  and the site opens the post box whenever ?url= / ?text= / ?title= arrive (tested: Facebook app link in text, Chrome
+  link in url, Telegram text + link, the bookmark). A page title is dropped when a link comes separately (not the
+  reader's words). Phones that installed the app before this must uninstall + install again (Chrome → ⋮ → Install app;
+  "Create shortcut" never appears in the share menu).
+- iPhone: Apple lets no website into the share menu by itself. share.html now gives (a) Copy link → «បិទភ្ជាប់» and
+  (b) a one-time Apple Shortcuts recipe ("Show in Share Sheet" → URL Encode → URL <site>?share=1&url=… → Open URLs).
+  Not tested on a real iPhone (Mak has Android only) — ask an iPhone user to try it before launch.
