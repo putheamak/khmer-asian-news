@@ -31,5 +31,10 @@ jobs:
           echo "Link shapes of the latest 10 posts (letters/numbers of 5+ masked as #):"
           npx wrangler d1 execute khmerasian --remote --json --command "SELECT id, platform, link FROM posts ORDER BY id DESC LIMIT 10" \
             | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{for(const r of JSON.parse(s)[0].results)console.log(r.id,r.platform,String(r.link||"").replace(/[A-Za-z0-9_-]{5,}/g,m=>/^(watch|share|posts|videos|reel|reels|shorts|photo|photos|story|permalink|youtube|facebook|youtu|mobile|groups|fbid)$/i.test(m)?m:"#"))})'
+          TT=$(npx wrangler d1 execute khmerasian --remote --json --command "SELECT link FROM posts WHERE platform='tiktok' AND link LIKE '%/video/%' ORDER BY id DESC LIMIT 1" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const r=JSON.parse(s)[0].results[0];process.stdout.write(r?r.link:"")})')
+          if [ -n "$TT" ]; then
+            echo "TikTok picture via our server: $(curl -s "https://khmerasian-api.putheamak.workers.dev/api/tt?url=$(node -e 'process.stdout.write(encodeURIComponent(process.argv[1]))' "$TT")" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const j=JSON.parse(s);console.log("code",j.code,"| picture",!!j.thumb,"| title",!!j.title,j.error||"")}catch(e){console.log("not json:",s.slice(0,80))}})')"
+            echo "TikTok oEmbed asked from GitHub: HTTP $(curl -s -o /tmp/tt.json -w '%{http_code}' "https://www.tiktok.com/oembed?url=$TT") picture: $(grep -c thumbnail_url /tmp/tt.json)"
+          fi
           echo "Editor id length: $(printf '%s' '${{ secrets.EDITOR_TG_IDS }}' | wc -c)"
           echo "Editor id set: $([ -n '${{ secrets.EDITOR_TG_IDS }}' ] && echo yes || echo NO)"

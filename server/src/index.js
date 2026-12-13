@@ -678,9 +678,10 @@ export async function tiktokInfo(link, ctx = { waitUntil: (p) => p }, fetcher = 
   const cache = typeof caches !== "undefined" ? caches.default : null;
   const hit = cache && (await cache.match(key));
   if (hit) return new Response(hit.body, hit);          // a copy: cached answers cannot take the CORS headers
-  const o = await fetcher("https://www.tiktok.com/oembed?url=" + encodeURIComponent(link), { headers: { "User-Agent": FB_UAS[0] } })
-    .then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const body = { thumb: (o && /^https:\/\//.test(o.thumbnail_url || "") && o.thumbnail_url) || null, title: String((o && o.title) || "").slice(0, 300),
+  let code = 0;
+  const o = await fetcher("https://www.tiktok.com/oembed?url=" + encodeURIComponent(link), { headers: { "User-Agent": FB_UAS[0], Accept: "application/json" } })
+    .then((r) => { code = r.status || 0; return r.ok ? r.json() : null; }).catch(() => { code = -1; return null; });
+  const body = { code, thumb: (o && /^https:\/\//.test(o.thumbnail_url || "") && o.thumbnail_url) || null, title: String((o && o.title) || "").slice(0, 300),
     author: String((o && o.author_name) || "").slice(0, 80) };
   const res = json(body, 200, { "Cache-Control": `public, max-age=${body.thumb ? 21600 : 600}` });
   if (cache) ctx.waitUntil(cache.put(key, res.clone()));
