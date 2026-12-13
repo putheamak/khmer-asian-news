@@ -876,6 +876,9 @@ function platformOf(link){let u;try{u=new URL(link)}catch(e){return null}if(!/^h
  if((h==="x.com"||h==="twitter.com")&&/\/status(es)?\/\d+/.test(u.pathname))return "x";if((h==="threads.net"||h==="threads.com")&&/^\/@[\w.]+\/post\/[\w-]+/.test(u.pathname))return "threads";
  if(h==="whatsapp.com"&&/^\/channel\/\w+/.test(u.pathname))return "whatsapp";return "web"}
 // short "share" links (no post number yet): the server turns them into the real address (13 Dec)
+// while the server repairs it, the box already has the space of that app's player (13 Dec: a 120 px box that became a
+// 620 px TikTok player pushed the page down — layout jump 0.21 on the live speed check)
+const shortCls=l=>/tiktok\.com/.test(l)?"sx sx-tiktok":/instagr(am\.com|\.am)/.test(l)?"sx sx-instagram":/facebook\.com\/share\/r\//.test(l)?"fr":/facebook\.com\/share\/v\//.test(l)?"fv":/facebook\.com|fb\.me/.test(l)?"fp":"";
 const isShortL=l=>/^https?:\/\/((www\.|m\.|web\.)?facebook\.com\/share\/|fb\.me\/|(vt|vm)\.tiktok\.com\/|(www\.|m\.)?tiktok\.com\/t\/|(www\.)?instagram\.com\/share\/|instagr\.am\/|t\.co\/)/.test(l||"");
 const PLAT={telegram:["Telegram","#229ED9"],youtube:["YouTube","#FF0033"],tiktok:["TikTok","#111"],facebook:["Facebook","#1877F2"],instagram:["Instagram","#C13584"],bluesky:["Bluesky","#1185FE"],x:["X","#000"],threads:["Threads","#000"],whatsapp:["WhatsApp","#1DA851"],web:["Web","#5b6378"]};
 // test mode: a pretend account and posts kept in this browser, so the editor can try everything before the server is live
@@ -1441,7 +1444,7 @@ function embedCard(p){if(!p.link)return "";let plat=p.platform||"web";if(plat===
  if(pl)return `<div class="ecard yt"><div class="ytl" data-ytl="${esc(pl)}"><button class="ythumb ypl" data-a="theatre" data-l="${esc(pl)}" aria-label="▶ ${esc(t("pTap"))} · YouTube ${esc(t("pPlaylist"))}"><span class="ybig" aria-hidden="true">▶</span><span class="ylogo">YouTube · ${ic("list")}${esc(t("pPlaylist"))}</span></button></div></div>`;
  if(yt)return `<div class="ecard yt" id="ec-${p.id}"><button class="ythumb" data-a="theatre" data-v="${esc(yt)}" aria-label="▶ ${esc(t("pTap"))} · YouTube"><img src="https://i.ytimg.com/vi/${esc(yt)}/hqdefault.jpg" alt="" loading="lazy"><span class="ybig" aria-hidden="true">▶</span><span class="ylogo">YouTube</span></button></div>`;
  return `<div class="ecard" id="ec-${p.id}"><div class="ehead"><span class="pbadge" style="background:${col}">${esc(nm)}</span><span class="ehost">${esc(host)}</span><a href="${esc(p.link)}" rel="noopener nofollow ugc" target="_blank">${esc(t("pOpen"))} ↗</a></div>
-  ${plat==="bluesky"?`<div class="bskx" data-bsky="${esc(p.link)}"><span class="fbwait">${esc(t("pLoading"))}</span></div>`:isShortL(p.link)&&/^\d+$/.test(String(p.id))?`<div class="fbx" data-fixfb="${p.id}"><span class="fbwait">${esc(t("pLoading"))}</span></div>`
+  ${plat==="bluesky"?`<div class="bskx" data-bsky="${esc(p.link)}"><span class="fbwait">${esc(t("pLoading"))}</span></div>`:isShortL(p.link)&&/^\d+$/.test(String(p.id))?`<div class="fbx ${shortCls(p.link)}" data-fixfb="${p.id}"><span class="fbwait">${esc(t("pLoading"))}</span></div>`
    :SX[plat]&&sxSrc(p.link,plat)?`<div class="fbx sx sx-${plat}" data-auto="${p.id}"${fbHeights()[p.link]?` style="min-height:${fbHeights()[p.link]}px"`:""}><span class="fbwait">${esc(t("pLoading"))}</span></div>`
    :canEmbed&&plat==="facebook"?`<div class="fbx ${/\/reel\//.test(p.link)?"fr":/\/videos?\/|fb\.watch|\/watch/.test(p.link)?"fv":"fp"}" data-auto="${p.id}"${fbHeights()[p.link]?` style="min-height:${fbHeights()[p.link]}px"`:""}><span class="fbwait">${esc(t("pLoading"))}</span></div>`
    :canEmbed?`<button class="eload" data-a="embed" data-id="${p.id}">▶ ${esc(t("pTap"))} · ${esc(nm)}</button>`

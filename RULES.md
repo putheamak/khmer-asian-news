@@ -665,3 +665,6 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   picture + ▶ (fastest); Bluesky as before.
 - Measured 13 Dec with slow fake apps: no empty box, no jump after a post appears, the vt.tiktok.com link repaired
   and played; real apps can only be checked on a phone / with "Site screenshots".
+- Lesson (13 Dec, live speed check failed: layout jumps 0.211 > 0.1): a post whose short link is still being repaired
+  must already have the space of its app's player (shortCls: TikTok/Instagram/Facebook reel/video/post). A 120 px box
+  that became a 620 px TikTok player pushed the page down. Reproduced locally 0.226 → 0 after the fix.
