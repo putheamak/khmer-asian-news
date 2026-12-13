@@ -1,6 +1,167 @@
 {
-  "updated": "2026-12-12T23:48:47+00:00",
+  "updated": "2026-12-13T07:48:48+00:00",
   "stories": [
+    {
+      "key": "53307bf1e3",
+      "lang": "en",
+      "title": "Trump to dine with Xi, meet Erdogan, sign Vietnam trade deal at G20",
+      "outlets": 3,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "vietnam"
+      ],
+      "official": false,
+      "latest": "2026-12-13T07:08:15+00:00",
+      "first": "2026-12-13T07:08:15+00:00",
+      "refs": [
+        {
+          "source": "Inquirer – Global Nation",
+          "title": "Trump to dine with Xi, meet Erdogan, sign Vietnam trade deal at G20",
+          "link": "https://globalnation.inquirer.net/352524/trump-to-dine-with-xi-meet-erdogan-sign-vietnam-trade-deal-at-g20",
+          "snip": "WASHINGTON, United States — President Donald Trump is expected to sign a trade deal with Vietnam, have a private dinner with Chinese President Xi Jinping and meet with Turkish President Recep Tayyip Erdogan when the…"
+        },
+        {
+          "source": "VnExpress – Business",
+          "title": "US to sign trade deal with Vietnam next week",
+          "link": "https://e.vnexpress.net/news/business/economy/us-to-sign-trade-deal-with-vietnam-next-week-5155579.html",
+          "snip": "U.S. President Donald ⁠Trump ⁠will sign a trade agreement with Vietnam during next ⁠week's G20 leaders' summit, U.S. officials said on Saturday."
+        },
+        {
+          "source": "Straits Times – Asia",
+          "title": "Trump to sign trade deal with Vietnam during G-20 summit, White House says",
+          "link": "https://www.straitstimes.com/asia/se-asia/trump-to-sign-trade-deal-with-vietnam-during-g20-summit-white-house-says",
+          "snip": "US negotiators are making progress on a similar deal with India, US officials said."
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "title_km": "លោក Trump នឹងចុះហត្ថលេខាលើកិច្ចព្រមព្រៀងពាណិជ្ជកម្មជាមួយវៀតណាម ក្នុងកិច្ចប្រជុំកំពូល G20",
+      "title_en": "Trump to sign trade deal with Vietnam at G20 summit",
+      "brief_km": "ប្រធានាធិបតីអាមេរិក Donald Trump ត្រូវបានរំពឹងថានឹងចុះហត្ថលេខាលើកិច្ចព្រមព្រៀងពាណិជ្ជកម្មជាមួយប្រទេសវៀតណាម នៅក្នុងកិច្ចប្រជុំកំពូល G20 នាពេលខាងមុខ នៅរមណីយដ្ឋានវាយកូនហ្គោលរបស់លោកក្នុងតំបន់ Miami។ ក្នុងអំឡុងកិច្ចប្រជុំកំពូលនោះ លោក Trump ក៏ត្រូវបានរំពឹងថានឹងមានអាហារពេលល្ងាចឯកជនជាមួយប្រធានាធិបតីចិន Xi Jinping និងជួបពិភាក្សាជាមួយប្រធានាធិបតីទួរគី Recep Tayyip Erdogan ផងដែរ។ មន្ត្រីអាមេរិកបានឱ្យដឹងកាលពីថ្ងៃសៅរ៍ថា អ្នកចរចាអាមេរិកក៏កំពុងសម្រេចបានការរីកចម្រើនលើកិច្ចព្រមព្រៀងស្រដៀងគ្នានេះជាមួយប្រទេសឥណ្ឌាផងដែរ។",
+      "brief_en": "US President Donald Trump is expected to sign a trade agreement with Vietnam during the upcoming G20 summit at his Miami-area golf resort. During the summit, Trump is also expected to have a private dinner with Chinese President Xi Jinping and meet with Turkish President Recep Tayyip Erdogan. US officials stated on Saturday that American negotiators are also making progress on a similar deal with India.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "none",
+      "photo_tried": 5,
+      "published": "2026-12-13T07:48:48+00:00"
+    },
+    {
+      "key": "e5a51b18e3",
+      "lang": "en",
+      "title": "ANA suspends member services after cyberattack attempt, flights unaffected",
+      "outlets": 2,
+      "topics": [
+        "travel"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-13T05:11:00+00:00",
+      "first": "2026-12-13T05:11:00+00:00",
+      "refs": [
+        {
+          "source": "Bangkok Post – Business",
+          "title": "ANA suspends member services after cyberattack attempt, flights unaffected",
+          "link": "https://www.bangkokpost.com/business/general/3371670/ana-suspends-member-services-after-cyberattack-attempt-flights-unaffected",
+          "snip": "All Nippon Airways said on Sunday it suspended its member services including online reservations after detecting an attempt to gain unauthorised access to its computer system, but its flight operations were unaffected."
+        },
+        {
+          "source": "Straits Times – Asia",
+          "title": "All Nippon Airways suspends member services after cyberattack attempt, flights unaffected",
+          "link": "https://www.straitstimes.com/asia/east-asia/all-nippon-airways-suspends-member-services-after-cyberattack-attempt-flights-unaffected",
+          "snip": "The ANA Mileage Club website disruption began on the morning of Dec 12."
+        }
+      ],
+      "media": [],
+      "region": "western",
+      "global": true,
+      "title_km": "ក្រុមហ៊ុន All Nippon Airways ផ្អាកសេវាកម្មសមាជិក បន្ទាប់ពីមានការព្យាយាមវាយប្រហារតាមប្រព័ន្ធអ៊ីនធឺណិត",
+      "title_en": "All Nippon Airways Suspends Member Services After Cyberattack Attempt",
+      "brief_km": "ក្រុមហ៊ុន All Nippon Airways (ក្រុមហ៊ុនអាកាសចរណ៍របស់ប្រទេសជប៉ុន) បានផ្អាកសេវាកម្មសមាជិករបស់ខ្លួន រួមទាំងការកក់សំបុត្រតាមប្រព័ន្ធអនឡាញ បន្ទាប់ពីបានរកឃើញការព្យាយាមចូលប្រើប្រាស់ប្រព័ន្ធកុំព្យូទ័ររបស់ខ្លួនដោយគ្មានការអនុញ្ញាត។ ការរំខានដល់គេហទំព័រ ANA Mileage Club នេះ បានចាប់ផ្តើមនៅព្រឹកថ្ងៃទី១២ ខែធ្នូ។ ក្រុមហ៊ុនអាកាសចរណ៍នេះបានបញ្ជាក់ថា ប្រតិបត្តិការជើងហោះហើររបស់ខ្លួនមិនបានរងផលប៉ះពាល់នោះទេ។",
+      "brief_en": "All Nippon Airways (a Japanese airline) suspended its member services, including online reservations, after detecting an attempt to gain unauthorized access to its computer system. The disruption to the airline's ANA Mileage Club website began on the morning of Dec 12. Despite the service suspension, ANA stated that its flight operations remained unaffected.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "airport plane",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1628354215124-dd0ab72828ac?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8N3x8YWlycG9ydCUyMHBsYW5lfGVufDF8MHx8fDE3OTcxNDgzODh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/white-and-blue-airplane-on-airport-during-daytime-pRQCTeQTDwE?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Chris Leipelt",
+        "author_page": "https://unsplash.com/@cleipelt?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "white and blue airplane on airport during daytime",
+        "kind": "topic",
+        "words": "airport plane",
+        "v": 5
+      },
+      "published": "2026-12-13T07:48:48+00:00"
+    },
+    {
+      "key": "c3276c330e",
+      "lang": "en",
+      "title": "Morocco, ASEAN Agree on Roadmap to Boost Trade and Investment",
+      "outlets": 3,
+      "topics": [
+        "economy",
+        "invest"
+      ],
+      "countries": [
+        "asean"
+      ],
+      "official": false,
+      "latest": "2026-12-12T23:55:29+00:00",
+      "first": "2026-12-12T23:55:29+00:00",
+      "refs": [
+        {
+          "source": "Barlaman Today",
+          "title": "Morocco, ASEAN Agree on Roadmap to Boost Trade and Investment",
+          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQY0FzUk5QZk1oOTB3c0lNQzF5TE10QnBaRnhZZlRjMXRXZzlxb05KT1VHMGtheUxTdndvdTNxLU5Yd1JZTTQ3SnBUaElQRDJ3SFQ2M0lpV2RISWlxTTZhMmViUF91SzRFLUgyN3dneklSSDZ2SW9tbkpxbVhlR2k1OFdpUTZYSUs1ZTc3ZEE4Y3VLZ1prSzZ1ZDE1akZGZlk?oc=5"
+        },
+        {
+          "source": "Wisevoter",
+          "title": "Morocco and ASEAN Agree on Roadmap for Priority Economic Cooperation Areas",
+          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQQlFRZ1h0YmMweEF1QmRYU1hRNTFGZEZoY0lubjZxS2JXWktSa0pnZ2d5cFk1Zm4zUEJEc0JsRFZmM2ZnMkU4Mk45WWp4QUpmcnluMjl4eEhMRl9icWIxdWQtLUpQbXo5ekxpRElleTV4ajNuSmRxQmQ5RkhMaW0ycEdONDlrSWdE?oc=5",
+          "weak": true
+        },
+        {
+          "source": "Morocco World News",
+          "title": "Morocco, ASEAN Agree on Roadmap to Strengthen Economic Cooperation",
+          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPekdWUEFpSjBMYU9EU0pPYlkyZldzR3YyMWVOdTB3dG1nMnZ5LThYYVE3ZXRpU1E4YlRmWmFEYlJKcTg0UWM1cjhXbWpVampWYjlLNUpiNTNYbmJUSEVyeWdsdlZPMFVQcUdjSVQwZmRKbW44RkZsUmFyUXVwNUlSdTlTbHhkbGoyM0VyUDFXOXVHamRmcEx6RWp3anpBRGJnYUs1ZEVYSUtQQzdaOWk2QnY0X1k?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "title_km": "ប្រទេសម៉ារ៉ុក និងអាស៊ាន ព្រមព្រៀងលើផែនទីបង្ហាញផ្លូវដើម្បីពង្រឹងកិច្ចសហប្រតិបត្តិការសេដ្ឋកិច្ច",
+      "title_en": "Morocco and ASEAN agree on roadmap to boost economic cooperation",
+      "brief_km": "ប្រទេសម៉ារ៉ុក និងអាស៊ាន បានព្រមព្រៀងគ្នាលើផែនទីបង្ហាញផ្លូវមួយ ដើម្បីពង្រឹងកិច្ចសហប្រតិបត្តិការសេដ្ឋកិច្ច។ កិច្ចព្រមព្រៀងនេះ ផ្តោតលើវិស័យអាទិភាព ក្នុងគោលបំណងរុញច្រានការធ្វើពាណិជ្ជកម្ម និងការវិនិយោគ រវាងប្រទេសម៉ារ៉ុក និងតំបន់អាស៊ីអាគ្នេយ៍។ ដោយសារកម្ពុជាជាសមាជិកអាស៊ាន ផែនទីបង្ហាញផ្លូវថ្នាក់តំបន់នេះ អាចជួយបើកឱកាសពាណិជ្ជកម្ម និងការវិនិយោគបន្ថែមទៀត សម្រាប់កម្ពុជាជាមួយប្រទេសម៉ារ៉ុក។",
+      "brief_en": "Morocco and ASEAN have agreed on a roadmap to strengthen economic cooperation. The agreement targets priority areas to boost trade and investment between Morocco and the regional bloc. As Cambodia is an ASEAN member, this regional roadmap may help expand trade and investment opportunities between Cambodia and Morocco.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "cargo port ship",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1562892302-97faedd66f1c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Nnx8Y2FyZ28lMjBwb3J0JTIwc2hpcHxlbnwxfDB8fHwxNzk3MTQ4Mzg0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/aerial-view-photo-of-freight-containers-Zuxxq0iHkN4?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Olga Subach",
+        "author_page": "https://unsplash.com/@create4eyes?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "aerial view photo of freight containers",
+        "kind": "topic",
+        "words": "cargo port ship",
+        "v": 5
+      },
+      "published": "2026-12-13T07:48:48+00:00"
+    },
     {
       "key": "b523d641a8",
       "lang": "en",
@@ -31,15 +192,6 @@
       "media": [],
       "region": "asia",
       "global": false,
-      "title_km": "ប្រទេសហ្វីលីពីនត្រូវបានព្យាករថានឹងបន្តជាអ្នកនាំចូលអង្ករធំជាងគេលើពិភពលោក",
-      "title_en": "Philippines Projected to Remain World's Top Rice Importer",
-      "brief_km": "ប្រទេសហ្វីលីពីនត្រូវបានរំពឹងថានឹងបន្តរក្សាតំណែងជាអ្នកនាំចូលអង្ករធំជាងគេនៅលើពិភពលោក។ ការទិញអង្ករពីបរទេសរបស់ប្រទេសនេះត្រូវបានព្យាករថានឹងឈានដល់ ៦ លានតោនក្នុងឆ្នាំ២០២៦ និងឆ្នាំ២០២៧។ ការព្យាករទាំងនេះត្រូវបានរាយការណ៍ដោយសេវាកម្មកសិកម្មបរទេសនៃក្រសួងកសិកម្មសហរដ្ឋអាមេរិក (USDA)។",
-      "brief_en": "The Philippines is projected to maintain its standing as the world's leading rice importer. Overseas rice purchases by the country are expected to reach 6 million metric tons in 2026 and 2027. These projections were reported by the Foreign Agricultural Service of the US Department of Agriculture (USDA).",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "rice field harvest",
-      "photo_tried": 5,
       "photo": {
         "src": "https://images.unsplash.com/photo-1728895604559-a4e16081504e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8cmljZSUyMGZpZWxkJTIwaGFydmVzdHxlbnwxfDB8fHwxNzk3MTE5NjE2fDA&ixlib=rb-4.1.0&q=80&w=1080",
         "page": "https://unsplash.com/photos/golden-rice-stalks-in-green-field-wnIeCBJfUYM?utm_source=khmer_asian_news&utm_medium=referral",
@@ -53,13 +205,22 @@
         "words": "rice field harvest",
         "v": 5
       },
+      "photo_words": "rice field harvest",
+      "photo_tried": 5,
+      "title_km": "ប្រទេសហ្វីលីពីនត្រូវបានព្យាករថានឹងបន្តជាអ្នកនាំចូលអង្ករធំជាងគេលើពិភពលោក",
+      "title_en": "Philippines Projected to Remain World's Top Rice Importer",
+      "brief_km": "ប្រទេសហ្វីលីពីនត្រូវបានរំពឹងថានឹងបន្តរក្សាតំណែងជាអ្នកនាំចូលអង្ករធំជាងគេនៅលើពិភពលោក។ ការទិញអង្ករពីបរទេសរបស់ប្រទេសនេះត្រូវបានព្យាករថានឹងឈានដល់ ៦ លានតោនក្នុងឆ្នាំ២០២៦ និងឆ្នាំ២០២៧។ ការព្យាករទាំងនេះត្រូវបានរាយការណ៍ដោយសេវាកម្មកសិកម្មបរទេសនៃក្រសួងកសិកម្មសហរដ្ឋអាមេរិក (USDA)។",
+      "brief_en": "The Philippines is projected to maintain its standing as the world's leading rice importer. Overseas rice purchases by the country are expected to reach 6 million metric tons in 2026 and 2027. These projections were reported by the Foreign Agricultural Service of the US Department of Agriculture (USDA).",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
       "published": "2026-12-12T23:48:47+00:00"
     },
     {
       "key": "b45aef0260",
       "lang": "en",
-      "title": "FIA tracks down suspect wanted in Rs 1.8 mln Cambodia work visa scam",
-      "outlets": 3,
+      "title": "FIA arrests visa fraudster",
+      "outlets": 4,
       "topics": [
         "travel",
         "useful"
@@ -68,13 +229,13 @@
         "cambodia"
       ],
       "official": false,
-      "latest": "2026-12-12T17:54:02+00:00",
+      "latest": "2026-12-12T19:00:00+00:00",
       "first": "2026-12-12T17:54:02+00:00",
       "refs": [
         {
-          "source": "| Associated Press Of Pakistan",
-          "title": "FIA tracks down suspect wanted in Rs 1.8 mln Cambodia work visa scam",
-          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNYVlYa0tqOUhYQ2Z1RHFUVmNFS2NuTUo0aE5NQUtoZEd0T0JwaWRrUHFjOGpVYTN5S1E3U0N0cEZxS3RBVWJVTElxdW1yUVJlOVBvd0pfa1pZdDBJbmdQSXhsdFl1YWJMV1djS210S0dUTjV5MEZHd29ERkhOWVl3dHd0MHBkcmVFdEpGaFl0QTk3bDk0aWdpdl8xNzlCaHk0ZzlF?oc=5"
+          "source": "The News Pakistan",
+          "title": "FIA arrests visa fraudster",
+          "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB3Qy1FTmhpUUtSekhmb1Uzb0dqNHIyQXZIUWdUd2hITzE3VWpEWkVOQW9xdFA1TXAwcDBrTUtUdmhjMTlGdzdSYkRGY3VuZzhRblFfaEs5TncycDNhZVlrcXJoMTFXVHJHaXJFTmtraG0?oc=5"
         },
         {
           "source": "UrduPoint",
@@ -85,20 +246,19 @@
           "source": "Aaj English TV",
           "title": "FIA Rawalpindi | Cambodia Work Visa Fraud | Islamabad Arrest - Aaj News",
           "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZGstMnBkbFhWaUQxR3NmbUd2Ty1tSU1rQkN2MXlsMG9fcEU3dU5ERzdLaGw5REZfRFlPaXo0U0lfX1ZDZ19VWmtiR0F4Q3NGMHZJOTVYZS1MSzIyLUhJVmVFcVlxZFNUaUdRdElmTHNBa01NQTlHTlFSaGlSd3h2U2hOeDlXVG5PQmlZSzFjTXdOSlY4OGN2dEczN1luV3d1LUJuRWVn0gFTQVVfeXFMTVdXTnpCOHVJY3RMdFpwbkR3ZmRldGxhWlRQZV9mQm82OHl1SU43U3Z4Z0VLWHpGSFU1d0lUZWYtbDdYN0VhbGhNVXVOOFQ2UTZ1cTg?oc=5"
+        },
+        {
+          "source": "| Associated Press Of Pakistan",
+          "title": "FIA tracks down suspect wanted in Rs 1.8 mln Cambodia work visa scam",
+          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNYVlYa0tqOUhYQ2Z1RHFUVmNFS2NuTUo0aE5NQUtoZEd0T0JwaWRrUHFjOGpVYTN5S1E3U0N0cEZxS3RBVWJVTElxdW1yUVJlOVBvd0pfa1pZdDBJbmdQSXhsdFl1YWJMV1djS210S0dUTjV5MEZHd29ERkhOWVl3dHd0MHBkcmVFdEpGaFl0QTk3bDk0aWdpdl8xNzlCaHk0ZzlF?oc=5"
         }
       ],
       "media": [],
       "region": "cambodia",
       "global": false,
-      "title_km": "អាជ្ញាធរប៉ាគីស្ថាន FIA ចាប់ខ្លួនជនសង្ស័យម្នាក់ពាក់ព័ន្ធនឹងការឆបោកទិដ្ឋាការការងារមកកម្ពុជាតម្លៃ ១,៨ លានរូពី",
-      "title_en": "Pakistan's FIA Arrests Suspect in Rs 1.8 Million Cambodia Work Visa Scam",
-      "brief_km": "ទីភ្នាក់ងារស៊ើបអង្កេតសហព័ន្ធ (FIA) របស់ប្រទេសប៉ាគីស្ថាន ប្រចាំតំបន់ Rawalpindi បានចាប់ខ្លួនជនសង្ស័យម្នាក់នៅក្នុងទីក្រុង Islamabad។ ជនសង្ស័យរូបនេះ ត្រូវបានគេស្វែងរកពាក់ព័ន្ធនឹងការឆបោកទិដ្ឋាការការងារទៅប្រទេសកម្ពុជា ដែលមានទឹកប្រាក់ចំនួន ១,៨ លានរូពី។ ប្រតិបត្តិការនេះ ត្រូវបានធ្វើឡើងបន្ទាប់ពីអាជ្ញាធរបានតាមដាន និងស្វែងរកឃើញជនសង្ស័យដែលពាក់ព័ន្ធនឹងករណីឆបោកនេះ។",
-      "brief_en": "Pakistan's Federal Investigation Agency (FIA) in Rawalpindi has arrested a suspect in Islamabad. The suspect was wanted for an alleged Rs 1.8 million scam involving Cambodia work visas. Authorities conducted the arrest after tracking down the individual linked to the visa fraud.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "passport visa document",
-      "photo_tried": 5,
+      "merged": [
+        "63d26c00d9"
+      ],
       "photo": {
         "src": "https://images.unsplash.com/photo-1655722725332-9925c96dd627?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8cGFzc3BvcnQlMjB2aXNhJTIwZG9jdW1lbnR8ZW58MXwwfHx8MTc5NzExOTYxNHww&ixlib=rb-4.1.0&q=80&w=1080",
         "page": "https://unsplash.com/photos/passport-with-many-travel-stamps-LPdaW746WAw?utm_source=khmer_asian_news&utm_medium=referral",
@@ -112,7 +272,69 @@
         "words": "passport visa document",
         "v": 5
       },
+      "photo_words": "passport visa document",
+      "photo_tried": 5,
+      "title_km": "អាជ្ញាធរប៉ាគីស្ថាន FIA ចាប់ខ្លួនជនសង្ស័យម្នាក់ពាក់ព័ន្ធនឹងការឆបោកទិដ្ឋាការការងារមកកម្ពុជាតម្លៃ ១,៨ លានរូពី",
+      "title_en": "Pakistan's FIA Arrests Suspect in Rs 1.8 Million Cambodia Work Visa Scam",
+      "brief_km": "ទីភ្នាក់ងារស៊ើបអង្កេតសហព័ន្ធ (FIA) របស់ប្រទេសប៉ាគីស្ថាន ប្រចាំតំបន់ Rawalpindi បានចាប់ខ្លួនជនសង្ស័យម្នាក់នៅក្នុងទីក្រុង Islamabad។ ជនសង្ស័យរូបនេះ ត្រូវបានគេស្វែងរកពាក់ព័ន្ធនឹងការឆបោកទិដ្ឋាការការងារទៅប្រទេសកម្ពុជា ដែលមានទឹកប្រាក់ចំនួន ១,៨ លានរូពី។ ប្រតិបត្តិការនេះ ត្រូវបានធ្វើឡើងបន្ទាប់ពីអាជ្ញាធរបានតាមដាន និងស្វែងរកឃើញជនសង្ស័យដែលពាក់ព័ន្ធនឹងករណីឆបោកនេះ។",
+      "brief_en": "Pakistan's Federal Investigation Agency (FIA) in Rawalpindi has arrested a suspect in Islamabad. The suspect was wanted for an alleged Rs 1.8 million scam involving Cambodia work visas. Authorities conducted the arrest after tracking down the individual linked to the visa fraud.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
       "published": "2026-12-12T23:48:47+00:00"
+    },
+    {
+      "key": "8cf23e24e0",
+      "lang": "en",
+      "title": "Palm Oil Prices Firm in Indonesia, 12 Dec 2026",
+      "outlets": 2,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "indonesia"
+      ],
+      "official": false,
+      "latest": "2026-12-12T18:12:33+00:00",
+      "first": "2026-12-12T18:12:33+00:00",
+      "refs": [
+        {
+          "source": "CMB News",
+          "title": "Palm Oil Prices Firm in Indonesia, 12 Dec 2026",
+          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOdXdvMnN2eHRsS09rc2FNQ1cyUGNFMmtpN05ZNUExTW1IUlk3ZDRQOS1ZejNIMDNKY2dOcGFFMU9yb0F3MnFYbUxzdkJSRS1jYTVsbDd0QjFSc0FnQWxwM2FqeElpWTlHcmNhM1dobWx5U1hNX19HU2ttQ3ZsM29XNmZCak10aXpLZFYzVG56MEIyaG15VXVxLVo2WWU?oc=5"
+        },
+        {
+          "source": "УкрАгроКонсалт",
+          "title": "Indonesia’s palm oil exports could decline by 20% in 2026/27",
+          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPczdHWXN0dlBiUkk0VnVxVUZYT3BVaEpDeTZvekVfVWVYOW5iOW9GZ2pvNEdYWmFBb0lvU2FjZ1Z0Z2VPZGtlUjk5U1BjZXpYcVZ6c3BfUHhKWV9lanA5WHVEaEZMY3A0ZF9uNjd5TjlEcFZEa25YV0J1a0J1M01hLVRYZFg0NUFORHZfUy1vbXFMZkJmdWRDcURn?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "title_km": "តម្លៃប្រេងដូងនៅឥណ្ឌូណេស៊ីបន្តរឹងមាំ ខណៈការនាំចេញអាចធ្លាក់ចុះ ២០%",
+      "title_en": "Indonesia Palm Oil Prices Firm as Exports Could Decline by 20%",
+      "brief_km": "តម្លៃប្រេងដូងនៅប្រទេសឥណ្ឌូណេស៊ីបានបន្តរឹងមាំ នៅថ្ងៃទី១២ ខែធ្នូ ឆ្នាំ២០២៦។ ទន្ទឹមនឹងនេះ ការនាំចេញប្រេងដូងរបស់ប្រទេសនេះត្រូវបានព្យាករថាអាចមានការធ្លាក់ចុះ ២០% នៅក្នុងឆ្នាំ២០២៦/២៧។ ប្រទេសឥណ្ឌូណេស៊ីគឺជាសមាជិកអាស៊ាន ដូច្នេះការប្រែប្រួលនៃការនាំចេញកសិផលនេះអាចប៉ះពាល់ដល់ទីផ្សារប្រេងឆានិងពាណិជ្ជកម្មនៅអាស៊ីអាគ្នេយ៍។",
+      "brief_en": "Palm oil prices in Indonesia remained firm on 12 December 2026. Meanwhile, reports indicate that Indonesia's palm oil exports could decline by 20% in 2026/27. Indonesia is an ASEAN member, so changes in its agricultural exports can affect cooking oil markets and trade in Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "palm oil plantation",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1781453642131-831ca8f70536?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NXx8cGFsbSUyMG9pbCUyMHBsYW50YXRpb258ZW58MXwwfHx8MTc5NzE0ODM4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-dense-palm-oil-plantation-with-green-undergrowth-Qc3vrdPE9Ac?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Kawê Rodrigues",
+        "author_page": "https://unsplash.com/@kawerodriguess?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "A dense palm oil plantation with green undergrowth",
+        "kind": "topic",
+        "words": "palm oil plantation",
+        "v": 5
+      },
+      "published": "2026-12-13T07:48:48+00:00"
     },
     {
       "key": "674e25511f",
@@ -167,6 +389,47 @@
         "v": 5
       },
       "published": "2026-12-12T23:48:47+00:00"
+    },
+    {
+      "key": "88e5b71584",
+      "lang": "en",
+      "title": "Kim Long Motor exports 600 electric city buses to Myanmar",
+      "outlets": 2,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "myanmar",
+        "vietnam"
+      ],
+      "official": false,
+      "latest": "2026-12-12T10:43:43+00:00",
+      "first": "2026-12-12T10:43:43+00:00",
+      "refs": [
+        {
+          "source": "VOV.VN",
+          "title": "Kim Long Motor exports 600 electric city buses to Myanmar",
+          "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQS3dnWnBHbjZtTzNBeHNJTjdvck9zbWlqRklJNHlEWnJ1dEVBRGxsVHQyRmhmU3k3YkJmOTRxejlyYnN4QzJIaWROMkZQOC0wbHZfWWZwZUFndmRDX2FLZDhWRUdlNHgyWUFpNHJOTVRLTThSd1hIRlA3c1FPYWxmRjNjTXFCQVoxSlhhdXJ3MnZsYVZTa1BiTmRrUm9lV1h2S1BLYURmTG5xZ3M?oc=5"
+        },
+        {
+          "source": "Vietnam.vn",
+          "title": "Vietnam exports its first 600 electric buses of a Vietnamese brand to Myanmar.",
+          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOS1lFd2VYOWlyQW45QURHUEtpYVRRdDh5RzI0TlNveV95VkNDSVpfWWhUREJEWGdQU3VOLVcyNDNuTUZnMUUwaHRzRDRuMm9jNi01OHJpdDdiVjdqY3JHUVVPcHVLSHktTzNYNnFQUGVzTXh0b2kyYlI1ZDJ2RjVfdEI3aDZFVU1iWllBWnRmaVhGMklpV0E?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "title_km": "វៀតណាមនាំចេញរថយន្តក្រុងអគ្គិសនី Kim Long Motor ចំនួន ៦០០ គ្រឿងទៅកាន់ប្រទេសមីយ៉ាន់ម៉ា",
+      "title_en": "Vietnam exports 600 Kim Long Motor electric buses to Myanmar",
+      "brief_km": "ក្រុមហ៊ុន Kim Long Motor (ក្រុមហ៊ុនផលិតយានយន្តរបស់ប្រទេសវៀតណាម) បាននាំចេញរថយន្តក្រុងអគ្គិសនីសម្រាប់ទីក្រុងចំនួន ៦០០ គ្រឿងទៅកាន់ប្រទេសមីយ៉ាន់ម៉ា។ ការដឹកជញ្ជូននេះ គឺជាលើកដំបូងនៃការនាំចេញរថយន្តក្រុងអគ្គិសនីម៉ាករបស់វៀតណាមចំនួន ៦០០ គ្រឿងទៅកាន់ទីផ្សារប្រទេសមីយ៉ាន់ម៉ា។ ដោយសារវៀតណាម និងមីយ៉ាន់ម៉ា ជាប្រទេសសមាជិកអាស៊ាន ការពង្រីកពាណិជ្ជកម្មយានយន្តអគ្គិសនីរវាងបណ្តាប្រទេសក្នុងតំបន់ អាចជួយគាំទ្រដល់ការប្រើប្រាស់ការដឹកជញ្ជូនសាធារណៈបៃតងនៅអាស៊ីអាគ្នេយ៍។",
+      "brief_en": "Kim Long Motor (a vehicle manufacturer from Vietnam) has exported 600 electric city buses to Myanmar. The shipment is the first batch of 600 electric buses under a Vietnamese brand exported to the Myanmar market. Because Vietnam and Myanmar are both ASEAN members, expanding electric vehicle trade between member countries can support the adoption of clean public transportation across Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "none",
+      "photo_tried": 5,
+      "published": "2026-12-13T07:48:48+00:00"
     },
     {
       "key": "4e54cb763b",
@@ -225,15 +488,75 @@
       "published": "2026-12-12T11:51:17+00:00"
     },
     {
+      "key": "08c26e5308",
+      "lang": "en",
+      "title": "Over 20 Pakistani companies set to travel to Singapore for business forum on December 17",
+      "outlets": 5,
+      "topics": [
+        "travel"
+      ],
+      "countries": [
+        "singapore"
+      ],
+      "official": false,
+      "latest": "2026-12-12T08:01:53+00:00",
+      "first": "2026-12-11T21:28:03+00:00",
+      "refs": [
+        {
+          "source": "Profit by Pakistan Today",
+          "title": "Over 20 Pakistani companies set to travel to Singapore for business forum on December 17",
+          "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPYXFUN1l5ZXM2em9OYWpQTF9Oa01JRE93YjJ3R3luLUlOWUhqdnVSbXpJTzRxSkJHZ3RaYlh3dk5fNWpJT3p6UHRaZXB5NU1tMVBzWGhJYTBsTTdYZkVlWE5ZUWJ4bVBYOEJrTmp2eWZ5MXpfVzlpblJrZkVJNlozV0lpNjB5YTFzWDRrTlhsVDN0MTBtMlo0RmNKM01TeU9jTmRtLWxESl9XVnI5VVBpM3BqeHVzOU5Pa3ZjZWtKa0l0SmtNZzR2V2duQ3JKTC04?oc=5"
+        },
+        {
+          "source": "Investify",
+          "title": "Over 20 Pakistani companies set to travel to Singapore for business forum on December 17",
+          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQbnlVbTJOMVpkN2RuTW9FYTByU2o2YkEyZGN1NzRidU5NeXl3U2gzT0pGVlFwbFMzVnhLVFJ5cVczZmxRU3E1Z1c5MXNUbUQ4SjJvZEVhd29SU1hiMml1eklPaTFCQzZBTmRmeXkzcHJLeHp6T3BwemZOeml0Q0l6QmF3VWZpLXlLMXN0eHl3UlBhbG81b0RWcEhQNEdlSDhuYktjZHhhY3FUd3B2eVN4ZnNhMVdMZDFVN194dXFzLTFiN1BnRFg2VVNhNA?oc=5"
+        },
+        {
+          "source": "The Daily CPEC",
+          "title": "Shehbaz Sharif Promotes Pakistan-Singapore Trade",
+          "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9kd0ZpdkJlRG1LOGdWd0tGX3pVS1BwMzBxcmpJNmRQYjhGT1NlRmhCUWo3Rm5WT19qcFNaeVBFc3pGVEVyUG43c0VMRm5WRTJtM1BkWVhYb205WDdXSWxFTTAyNmpodDlCSTZzd09vdzNHS09URUxoWm1LS1NXNGc?oc=5"
+        },
+        {
+          "source": "Minute Mirror",
+          "title": "PM Shehbaz seeks stronger Pakistan-Singapore trade ties",
+          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNeTlsUUFXU3BmQWF0THF3VkJRWUpvTk51UXd5bWRNVE9ZektRYlFVWFJSNHZXTFh0RXBVTHl6aldlQzJmR0gzc25VNE12X3FwaURZQVg4dW9SOExmd21ub0tDZVcxRmY4VEhCcnhOQXc1WXpkdUVUWVU3UDhJbExBY0lTQ3R6aU5rdWNJZENEd3JNamNHZGc?oc=5"
+        },
+        {
+          "source": "Pkrevenue.com",
+          "title": "PM Shehbaz orders resolution of trade issues ahead of Pakistan-Singapore Business Forum",
+          "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE02eHpaTWxIM1ltYzdBYnhqa0lhQmxab3FITHhxcHZEam1wRlJiWU9YM0F6Tk5CajlNa2M4QnNnR0xvMjg3WjdRTnNwbDdoVW9WWmwyWDlrcldqUlBsTTRtVnR0VFRxRjZ5OEVsX05GM19mNEVoTHVCZA?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "merged": [
+        "680139d26d"
+      ],
+      "updated": "2026-12-12T08:01:53+00:00",
+      "photo_words": "none",
+      "photo_tried": 5,
+      "title_km": "នាយករដ្ឋមន្ត្រីប៉ាគីស្ថាន បញ្ជាឱ្យដោះស្រាយបញ្ហាពាណិជ្ជកម្ម ដើម្បីពង្រឹងទំនាក់ទំនងជាមួយសិង្ហបុរី",
+      "title_en": "Pakistani PM Orders Resolution of Trade Issues to Strengthen Ties with Singapore",
+      "brief_km": "នាយករដ្ឋមន្ត្រីប៉ាគីស្ថាន Shehbaz Sharif បានបញ្ជាឱ្យដោះស្រាយបញ្ហាប្រឈមផ្នែកពាណិជ្ជកម្ម មុនពេលវេទិការធុរកិច្ចប៉ាគីស្ថាន-សិង្ហបុរី ចាប់ផ្តើម។ លោកបានស្វែងរក និងជំរុញឱ្យមានទំនាក់ទំនងពាណិជ្ជកម្មកាន់តែរឹងមាំរវាងប៉ាគីស្ថាន និងសិង្ហបុរី។ ដោយសារសិង្ហបុរីជាសមាជិកអាស៊ាន ការពង្រឹងពាណិជ្ជកម្មរវាងប៉ាគីស្ថាន និងសិង្ហបុរី អាចជួយភ្ជាប់ទំនាក់ទំនងសេដ្ឋកិច្ចរវាងតំបន់អាស៊ីខាងត្បូង និងអាស៊ីអាគ្នេយ៍។",
+      "brief_en": "Pakistani Prime Minister Shehbaz Sharif has ordered the resolution of trade issues ahead of the Pakistan-Singapore Business Forum. He seeks and promotes stronger trade ties between Pakistan and Singapore. As Singapore is an ASEAN member state, stronger trade ties between Pakistan and Singapore can help connect economic links between South Asia and Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-11T23:48:55+00:00"
+    },
+    {
       "key": "917d70055c",
       "lang": "en",
       "title": "YSEALI Summit tackles regional security",
-      "outlets": 2,
+      "outlets": 3,
       "topics": [
         "economy"
       ],
       "countries": [
-        "asean"
+        "asean",
+        "philippines"
       ],
       "official": false,
       "latest": "2026-12-12T08:00:42+00:00",
@@ -248,20 +571,16 @@
           "source": "Daily Guardian",
           "title": "YSEALI Summit 2026: Young ASEAN leaders tackle maritime security",
           "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQVXJMdnNOcldNQlpDV25DUUVwRTFJOUhGdHZXLVhnRlEzUlNtWTMzOUh6R0NQY1cwdENPNC1sclFrN3V6OS1nQ3ctcTB4MGVucEhpUXRPU2FoQW1Ed2Y4TDlZa1laYlROSGdNd05lNVVuN21uMVkySUh3eHNUakdNX1ZrMzVnOUJQRzVubVg2eHBmNXRxbkxWaHA5UVRZbGtkMWpZ?oc=5"
+        },
+        {
+          "source": "Manila Bulletin",
+          "title": "US, ASEAN bring together 98 young leaders in Manila for regional security summit",
+          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOdHNWN3BEUHRhdTNvU2tqVUprRTNpRkxJbzhmdFVKMThLa0xsYncyb2FveWlpcHA5cHVMVlBzdERkVWh2LTd6WnJ4NWVQdEtaX1Rud2dFNDlUQlp3d1FvSDhFbVFXLVdDQmViYlhwWjhtSm1rREJhQ1F4N0s3V3d5YXVVbFQ1bzFxb3NNYmdYLWV2d0ljbXJWSGtRWnFNdF9tb2ZPTHVWMlFrZ0tW?oc=5"
         }
       ],
       "media": [],
       "region": "asia",
       "global": false,
-      "title_km": "មេដឹកនាំវ័យក្មេងអាស៊ានដោះស្រាយបញ្ហាសន្តិសុខសមុទ្រក្នុងកិច្ចប្រជុំកំពូល YSEALI ឆ្នាំ២០២៦",
-      "title_en": "Young ASEAN Leaders Tackle Maritime Security at YSEALI Summit 2026",
-      "brief_km": "កិច្ចប្រជុំកំពូល YSEALI (កម្មវិធីគំនិតផ្តួចផ្តើមសម្រាប់មេដឹកនាំវ័យក្មេងអាស៊ីអាគ្នេយ៍) ឆ្នាំ២០២៦ បានប្រមូលផ្តុំមេដឹកនាំវ័យក្មេង ដើម្បីដោះស្រាយបញ្ហាសន្តិសុខក្នុងតំបន់។ អ្នកចូលរួមបានផ្តោតការពិភាក្សាជាពិសេសលើបញ្ហាប្រឈមទាក់ទងនឹងសន្តិសុខសមុទ្រ។ កម្ពុជាគឺជាសមាជិកអាស៊ាន ដូច្នេះការពិភាក្សាស្តីពីសន្តិសុខសមុទ្រក្នុងតំបន់អាចមានឥទ្ធិពលលើសន្តិសុខ និងស្ថិរភាពរបស់កម្ពុជាផងដែរ។",
-      "brief_en": "The YSEALI (Young Southeast Asian Leaders Initiative) Summit 2026 convened young leaders to address regional security issues. Participants specifically focused on challenges related to maritime security. Cambodia is an ASEAN member, so discussions on regional maritime security can affect the country's own security and stability.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "conference meeting room",
-      "photo_tried": 5,
       "photo": {
         "src": "https://images.unsplash.com/photo-1431540015161-0bf868a2d407?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8Y29uZmVyZW5jZSUyMG1lZXRpbmclMjByb29tfGVufDF8MHx8fDE3OTcxMTk2MDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
         "page": "https://unsplash.com/photos/oval-brown-wooden-conference-table-and-chairs-inside-conference-room-GWe0dlVD9e0?utm_source=khmer_asian_news&utm_medium=referral",
@@ -275,6 +594,15 @@
         "words": "conference meeting room",
         "v": 5
       },
+      "photo_words": "conference meeting room",
+      "photo_tried": 5,
+      "title_km": "មេដឹកនាំវ័យក្មេងអាស៊ានដោះស្រាយបញ្ហាសន្តិសុខសមុទ្រក្នុងកិច្ចប្រជុំកំពូល YSEALI ឆ្នាំ២០២៦",
+      "title_en": "Young ASEAN Leaders Tackle Maritime Security at YSEALI Summit 2026",
+      "brief_km": "កិច្ចប្រជុំកំពូល YSEALI (កម្មវិធីគំនិតផ្តួចផ្តើមសម្រាប់មេដឹកនាំវ័យក្មេងអាស៊ីអាគ្នេយ៍) ឆ្នាំ២០២៦ បានប្រមូលផ្តុំមេដឹកនាំវ័យក្មេង ដើម្បីដោះស្រាយបញ្ហាសន្តិសុខក្នុងតំបន់។ អ្នកចូលរួមបានផ្តោតការពិភាក្សាជាពិសេសលើបញ្ហាប្រឈមទាក់ទងនឹងសន្តិសុខសមុទ្រ។ កម្ពុជាគឺជាសមាជិកអាស៊ាន ដូច្នេះការពិភាក្សាស្តីពីសន្តិសុខសមុទ្រក្នុងតំបន់អាចមានឥទ្ធិពលលើសន្តិសុខ និងស្ថិរភាពរបស់កម្ពុជាផងដែរ។",
+      "brief_en": "The YSEALI (Young Southeast Asian Leaders Initiative) Summit 2026 convened young leaders to address regional security issues. Participants specifically focused on challenges related to maritime security. Cambodia is an ASEAN member, so discussions on regional maritime security can affect the country's own security and stability.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
       "published": "2026-12-12T23:48:47+00:00"
     },
     {
@@ -337,16 +665,16 @@
           "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOSzEyck1GYm10ZEh5Y1EtbEJYYWZ2dFVCQ0l1US1jcEZzOXlSeUxhUWJGTkJxeUh0RG56dFR0ZjItdUJhd1BZcjc4VGwtQURkWW1NTFRQMDVSVWVvMUFva3V2VldoWUhOcXFhSERFajRLWnJueDdLTEFCTDM4aDNJajZFMXBDdXNhLVFNQ0VPaVJpZUg5bHdNVXhqbmNwSlNBZmlwblAxeTNYTTk0UjB2blpMWVFhUWJBenBKY3NudmcwQ0p6ZWo1VjJLUmhEQVVxRGVJLXFuVlJ6QQ?oc=5"
         },
         {
-          "source": "Khmer Times",
-          "title": "Techo International Airport win the World’s Most Beautiful Airport award at the Prix Versailles Ceremony at UNESCO",
-          "link": "https://t.me/khmertimesbreakingnews/100440",
-          "snip": "December 12, 2026 Techo International Airport has won the 2026 Prix Versailles, earning the title of the Most Beautiful Airport in the World. Backed by UNESCO, the international architecture and design award was…"
-        },
-        {
           "source": "Phnom Penh Post",
           "title": "Great news for Cambodia! Techo International Airport has been named the World’s Most Beautiful Airport, winning the 2026 Prix Versailles Grand Prize at UNESCO headquarters in Paris.",
           "link": "https://t.me/thephnompenhpost/35247",
           "snip": "A milestone for Cambodia, showcasing Khmer architecture and Cambodian talent to the world."
+        },
+        {
+          "source": "Khmer Times",
+          "title": "Techo International Airport win the World’s Most Beautiful Airport award at the Prix Versailles Ceremony at UNESCO",
+          "link": "https://t.me/khmertimesbreakingnews/100440",
+          "snip": "December 12, 2026 Techo International Airport has won the 2026 Prix Versailles, earning the title of the Most Beautiful Airport in the World. Backed by UNESCO, the international architecture and design award was…"
         },
         {
           "source": "BTV",
@@ -374,9 +702,9 @@
       "media": [
         {
           "type": "photo",
-          "link": "https://t.me/khmertimesbreakingnews/100440",
-          "source": "Khmer Times",
-          "published": "2026-12-12T03:59:54+00:00"
+          "link": "https://t.me/thephnompenhpost/35247",
+          "source": "Phnom Penh Post",
+          "published": "2026-12-12T03:03:03+00:00"
         }
       ],
       "region": "cambodia",
@@ -790,65 +1118,6 @@
       "check_v": 2,
       "photo_tried": 5,
       "published": "2026-12-11T23:48:55+00:00"
-    },
-    {
-      "key": "08c26e5308",
-      "lang": "en",
-      "title": "Shehbaz Sharif Promotes Pakistan-Singapore Trade",
-      "outlets": 5,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "singapore"
-      ],
-      "official": false,
-      "latest": "2026-12-12T08:01:53+00:00",
-      "first": "2026-12-11T21:28:03+00:00",
-      "refs": [
-        {
-          "source": "The Daily CPEC",
-          "title": "Shehbaz Sharif Promotes Pakistan-Singapore Trade",
-          "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9kd0ZpdkJlRG1LOGdWd0tGX3pVS1BwMzBxcmpJNmRQYjhGT1NlRmhCUWo3Rm5WT19qcFNaeVBFc3pGVEVyUG43c0VMRm5WRTJtM1BkWVhYb205WDdXSWxFTTAyNmpodDlCSTZzd09vdzNHS09URUxoWm1LS1NXNGc?oc=5"
-        },
-        {
-          "source": "Minute Mirror",
-          "title": "PM Shehbaz seeks stronger Pakistan-Singapore trade ties",
-          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNeTlsUUFXU3BmQWF0THF3VkJRWUpvTk51UXd5bWRNVE9ZektRYlFVWFJSNHZXTFh0RXBVTHl6aldlQzJmR0gzc25VNE12X3FwaURZQVg4dW9SOExmd21ub0tDZVcxRmY4VEhCcnhOQXc1WXpkdUVUWVU3UDhJbExBY0lTQ3R6aU5rdWNJZENEd3JNamNHZGc?oc=5"
-        },
-        {
-          "source": "Pkrevenue.com",
-          "title": "PM Shehbaz orders resolution of trade issues ahead of Pakistan-Singapore Business Forum",
-          "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE02eHpaTWxIM1ltYzdBYnhqa0lhQmxab3FITHhxcHZEam1wRlJiWU9YM0F6Tk5CajlNa2M4QnNnR0xvMjg3WjdRTnNwbDdoVW9WWmwyWDlrcldqUlBsTTRtVnR0VFRxRjZ5OEVsX05GM19mNEVoTHVCZA?oc=5"
-        },
-        {
-          "source": "Profit by Pakistan Today",
-          "title": "Over 20 Pakistani companies set to travel to Singapore for business forum on December 17",
-          "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPYXFUN1l5ZXM2em9OYWpQTF9Oa01JRE93YjJ3R3luLUlOWUhqdnVSbXpJTzRxSkJHZ3RaYlh3dk5fNWpJT3p6UHRaZXB5NU1tMVBzWGhJYTBsTTdYZkVlWE5ZUWJ4bVBYOEJrTmp2eWZ5MXpfVzlpblJrZkVJNlozV0lpNjB5YTFzWDRrTlhsVDN0MTBtMlo0RmNKM01TeU9jTmRtLWxESl9XVnI5VVBpM3BqeHVzOU5Pa3ZjZWtKa0l0SmtNZzR2V2duQ3JKTC04?oc=5"
-        },
-        {
-          "source": "Investify",
-          "title": "Over 20 Pakistani companies set to travel to Singapore for business forum on December 17",
-          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQbnlVbTJOMVpkN2RuTW9FYTByU2o2YkEyZGN1NzRidU5NeXl3U2gzT0pGVlFwbFMzVnhLVFJ5cVczZmxRU3E1Z1c5MXNUbUQ4SjJvZEVhd29SU1hiMml1eklPaTFCQzZBTmRmeXkzcHJLeHp6T3BwemZOeml0Q0l6QmF3VWZpLXlLMXN0eHl3UlBhbG81b0RWcEhQNEdlSDhuYktjZHhhY3FUd3B2eVN4ZnNhMVdMZDFVN194dXFzLTFiN1BnRFg2VVNhNA?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "title_km": "នាយករដ្ឋមន្ត្រីប៉ាគីស្ថាន បញ្ជាឱ្យដោះស្រាយបញ្ហាពាណិជ្ជកម្ម ដើម្បីពង្រឹងទំនាក់ទំនងជាមួយសិង្ហបុរី",
-      "title_en": "Pakistani PM Orders Resolution of Trade Issues to Strengthen Ties with Singapore",
-      "brief_km": "នាយករដ្ឋមន្ត្រីប៉ាគីស្ថាន Shehbaz Sharif បានបញ្ជាឱ្យដោះស្រាយបញ្ហាប្រឈមផ្នែកពាណិជ្ជកម្ម មុនពេលវេទិការធុរកិច្ចប៉ាគីស្ថាន-សិង្ហបុរី ចាប់ផ្តើម។ លោកបានស្វែងរក និងជំរុញឱ្យមានទំនាក់ទំនងពាណិជ្ជកម្មកាន់តែរឹងមាំរវាងប៉ាគីស្ថាន និងសិង្ហបុរី។ ដោយសារសិង្ហបុរីជាសមាជិកអាស៊ាន ការពង្រឹងពាណិជ្ជកម្មរវាងប៉ាគីស្ថាន និងសិង្ហបុរី អាចជួយភ្ជាប់ទំនាក់ទំនងសេដ្ឋកិច្ចរវាងតំបន់អាស៊ីខាងត្បូង និងអាស៊ីអាគ្នេយ៍។",
-      "brief_en": "Pakistani Prime Minister Shehbaz Sharif has ordered the resolution of trade issues ahead of the Pakistan-Singapore Business Forum. He seeks and promotes stronger trade ties between Pakistan and Singapore. As Singapore is an ASEAN member state, stronger trade ties between Pakistan and Singapore can help connect economic links between South Asia and Southeast Asia.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_tried": 5,
-      "photo_words": "none",
-      "published": "2026-12-11T23:48:55+00:00",
-      "merged": [
-        "680139d26d"
-      ],
-      "updated": "2026-12-12T08:01:53+00:00"
     },
     {
       "key": "316c86ce44",
@@ -7400,5 +7669,5 @@
       "photo_tried": 5
     }
   ],
-  "new": 6
+  "new": 5
 }
