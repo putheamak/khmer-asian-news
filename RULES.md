@@ -651,3 +651,17 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   kan_fbh, newest 300) and used as its space next time; (4) the page warms up the connection to Facebook at start
   (preconnect connect.facebook.net / www.facebook.com / static.xx.fbcdn.net). Facebook's own loading time on 4G
   (~2–4 s) stays: it is Facebook's server, not ours — the reader now sees "loading", never an empty or jumping box.
+- Every social app the same way as Facebook (Mak, 13 Dec 14:23 — a TikTok post showed only "▶ tap to view"):
+  (1) Short share links are turned into the real post address by the post server — Facebook share/fb.me (as before),
+  TikTok vt./vm.tiktok.com and tiktok.com/t/, Instagram /share/ and instagr.am, X t.co — when posting (≤3 s, then in the
+  background), on the page's request (fix-link: the reader sees the shine meanwhile) and hourly; the post's platform
+  is stored again (t.co → x). Test: server/test/fb.test.mjs. (2) TikTok, Instagram, Telegram, X and Threads posts open
+  BY THEMSELVES near the screen with the same loading as Facebook: shine until loaded and sized (apps report their
+  height by message), then fade in; height remembered on the phone (kan_fbh). Frames = each app's official embed:
+  TikTok Embed Player (player/v1, fixed 9:16, never jumps), Instagram /embed/captioned/, Telegram ?embed=1 (dark in
+  dark mode), X platform.twitter.com/embed/Tweet.html (dnt), Threads /embed. (3) New platforms X (x.com/twitter.com
+  status), Threads and WhatsApp channels (whatsapp.com/channel/…) are social posts, not "websites" (no Yellow hold,
+  our words share card). WhatsApp has no public embed: its card says "Open on WhatsApp". YouTube keeps its own
+  picture + ▶ (fastest); Bluesky as before.
+- Measured 13 Dec with slow fake apps: no empty box, no jump after a post appears, the vt.tiktok.com link repaired
+  and played; real apps can only be checked on a phone / with "Site screenshots".

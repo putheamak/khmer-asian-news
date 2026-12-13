@@ -120,6 +120,13 @@ a.eload{display:block;text-align:center;text-decoration:none}
 @keyframes fbshine{from{background-position:100% 0,0 0}to{background-position:-150% 0,0 0}}
 @media (prefers-reduced-motion:reduce){.fbx:not(.ready){animation:none}}.fbx.scaled{padding:8px 1px}.fbs{flex:none;max-width:none}.fbs>.fb-post,.fbs>.fb-video{display:block}.fbx .fbwait{align-self:center;color:#65676b;font-size:14px}.fbx .fb-post,.fbx .fb-video,.fbx>span,.fbx iframe{max-width:100%}
 .fbx a.eload{width:100%}
+.fbx.sx-tiktok:not(.ready){min-height:min(620px,calc((100vw - 40px) * 16 / 9 + 16px))}.fbx.sx-instagram:not(.ready){min-height:560px}.fbx.sx-telegram:not(.ready){min-height:260px}.fbx.sx-x:not(.ready){min-height:300px}.fbx.sx-threads:not(.ready){min-height:560px}
+.sxs{display:flex;justify-content:center;width:100%}.sxs iframe{border:0;display:block;background:transparent;border-radius:10px}
+.sx-tiktok iframe{width:min(100%,340px);aspect-ratio:9/16;height:auto;background:#000}
+.sx-instagram iframe{width:min(100%,400px);height:540px;background:#fff}
+.sx-telegram iframe{width:100%;max-width:540px;height:240px}
+.sx-x iframe{width:min(100%,550px);height:280px}
+.sx-threads iframe{width:min(100%,500px);height:560px}
 .txtw{position:relative}.txtw textarea{padding-right:46px}.hashin{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--bg,#fff);font-weight:800;font-size:16px;color:var(--brand,#0b2e9c);cursor:pointer}
 .ctools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}.ctools .tool{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;min-height:40px;border-radius:999px;border:1.5px solid var(--brand,#0b2e9c);background:transparent;color:var(--brand,#0b2e9c);font:inherit;font-weight:600;cursor:pointer}
 .ctools .tool:disabled{opacity:.4;cursor:default}.hsug{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
@@ -865,8 +872,12 @@ const nowS=()=>Math.floor(Date.now()/1000);
 function platformOf(link){let u;try{u=new URL(link)}catch(e){return null}if(!/^https?:$/.test(u.protocol))return null;
  const h=u.hostname.replace(/^(www|m|mobile|web)\./,"");
  if(h==="t.me"&&/^\/(s\/)?\w+\/\d+/.test(u.pathname))return "telegram";if(h==="youtu.be"||h.endsWith("youtube.com"))return "youtube";
- if(h.endsWith("tiktok.com"))return "tiktok";if(h.endsWith("facebook.com")||h==="fb.watch")return "facebook";if(h.endsWith("instagram.com"))return "instagram";if(h==="bsky.app"&&/^\/profile\/[^/]+\/post\/\w+/.test(u.pathname))return "bluesky";return "web"}
-const PLAT={telegram:["Telegram","#229ED9"],youtube:["YouTube","#FF0033"],tiktok:["TikTok","#111"],facebook:["Facebook","#1877F2"],instagram:["Instagram","#C13584"],bluesky:["Bluesky","#1185FE"],web:["Web","#5b6378"]};
+ if(h.endsWith("tiktok.com"))return "tiktok";if(h.endsWith("facebook.com")||h==="fb.watch")return "facebook";if(h.endsWith("instagram.com"))return "instagram";if(h==="bsky.app"&&/^\/profile\/[^/]+\/post\/\w+/.test(u.pathname))return "bluesky";
+ if((h==="x.com"||h==="twitter.com")&&/\/status(es)?\/\d+/.test(u.pathname))return "x";if((h==="threads.net"||h==="threads.com")&&/^\/@[\w.]+\/post\/[\w-]+/.test(u.pathname))return "threads";
+ if(h==="whatsapp.com"&&/^\/channel\/\w+/.test(u.pathname))return "whatsapp";return "web"}
+// short "share" links (no post number yet): the server turns them into the real address (13 Dec)
+const isShortL=l=>/^https?:\/\/((www\.|m\.|web\.)?facebook\.com\/share\/|fb\.me\/|(vt|vm)\.tiktok\.com\/|(www\.|m\.)?tiktok\.com\/t\/|(www\.)?instagram\.com\/share\/|instagr\.am\/|t\.co\/)/.test(l||"");
+const PLAT={telegram:["Telegram","#229ED9"],youtube:["YouTube","#FF0033"],tiktok:["TikTok","#111"],facebook:["Facebook","#1877F2"],instagram:["Instagram","#C13584"],bluesky:["Bluesky","#1185FE"],x:["X","#000"],threads:["Threads","#000"],whatsapp:["WhatsApp","#1DA851"],web:["Web","#5b6378"]};
 // test mode: a pretend account and posts kept in this browser, so the editor can try everything before the server is live
 async function testApi(path,o){const users=lsGet("kan_t_users",{}),posts=lsGet("kan_t_posts",[]);const uid=lsGet("kan_t_me",null);
  const me=uid?users[uid]:null;const sh=p=>({...p,user:users[p.uid]});
@@ -1307,8 +1318,9 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-a=theatre
  if(el.dataset.a==="theatre")theatre(el.dataset.v,el.dataset.l);else theatreClose()},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")theatreClose()});
 function findUP(id){return [...UPOSTS,...MODQ,...((PROF&&PROF.posts)||[]),...((PROF&&PROF.reposted_posts)||[]),...Object.values(EMB)].find(x=>String(x.id)===String(id))}
-function loadEmbed(el,id){const p=findUP(id);if(!p)return;const box=document.getElementById("ec-"+p.id);if(!box)return;const plat=p.platform||platformOf(p.link);
+function loadEmbed(el,id){const p=findUP(id);if(!p)return;const box=document.getElementById("ec-"+p.id);if(!box)return;const plat=platformOf(p.link)||p.platform;
  if(plat==="facebook")return fbEmbed(el,p.link);
+ if(SX[plat]&&sxSrc(p.link,plat))return sxEmbed(el,p.link,plat);
  const fr=embedFrame(p.link,plat);if(!fr)return;el.outerHTML=`<div class="ebox">${fr}</div>`;
  box.querySelectorAll(".tgembed[data-tg]").forEach(x=>{const sc=document.createElement("script");sc.async=true;sc.src="https://telegram.org/js/telegram-widget.js?22";sc.setAttribute("data-telegram-post",x.dataset.tg);sc.setAttribute("data-width","100%");sc.setAttribute("data-userpic","false");x.appendChild(sc);x.removeAttribute("data-tg")})}
 // Facebook (Mak, 6 Dec): opens by itself when it scrolls near (no tap), at its real size — Facebook's own embed code
@@ -1344,6 +1356,36 @@ function fbEmbed(el,link){const vid=/\/videos?\/|\/reel\/|fb\.watch|\/watch/.tes
     reveal();const h=el.offsetHeight;if(h>150)fbHeights(link,h)},350)});ro.observe(f);
   setTimeout(reveal,3500);setTimeout(()=>ro.disconnect(),15000)};
  fbSDK().then(F=>{F.XFBML.parse(el,()=>{fit();watchSize();setTimeout(fit,1500)});setTimeout(fail,12000)}).catch(fail)}
+
+/* Every other app opens by itself like Facebook (Mak, 13 Dec: "TikTok, Telegram, Instagram, X … the same process").
+   Each app's own official embed page in a frame, loaded ~2 screens early. The shine stays until the frame has loaded
+   AND reached its size (apps tell their height by message), then it fades in; each post's height is remembered on
+   this phone, so the space is right next time. TikTok uses TikTok's Embed Player: a fixed 9:16 frame (never jumps). */
+const SX={tiktok:1,instagram:1,telegram:1,x:1,threads:1};
+function sxSrc(link,plat){let m;const dark=matchMedia("(prefers-color-scheme: dark)").matches;
+ if(plat==="tiktok"&&(m=link.match(/\/(?:video|photo|v)\/(\d+)/)))return `https://www.tiktok.com/player/v1/${m[1]}?description=1&music_info=1&rel=0&closed_caption=1`;
+ if(plat==="instagram"&&(m=link.match(/instagram\.com\/(?:[\w.]+\/)?(p|reels?|tv)\/([\w-]+)/)))return `https://www.instagram.com/${m[1]==="reels"?"reel":m[1]}/${m[2]}/embed/captioned/`;
+ if(plat==="telegram"&&(m=link.match(/t\.me\/(?:s\/)?(\w+\/\d+)/)))return `https://t.me/${m[1]}?embed=1&userpic=false${dark?"&dark=1":""}`;
+ if(plat==="x"&&(m=link.match(/\/status(?:es)?\/(\d+)/)))return `https://platform.twitter.com/embed/Tweet.html?id=${m[1]}&theme=${dark?"dark":"light"}&dnt=true&lang=${lang==="km"?"en":"en"}`;
+ if(plat==="threads"&&(m=link.match(/threads\.(?:net|com)\/(@[\w.]+)\/post\/([\w-]+)/)))return `https://www.threads.com/${m[1]}/post/${m[2]}/embed`;
+ return null}
+const SXT=new Map();   // frame → its box state
+function sxEmbed(el,link,plat){const src=sxSrc(link,plat);if(!src)return;const H=fbHeights()[link];
+ el.removeAttribute("data-auto");el.classList.remove("ready");el.classList.add("on");el.dataset.link=link;el.style.minHeight=(H||el.offsetHeight)+"px";
+ el.innerHTML=`<div class="fbs sxs"><iframe src="${esc(src)}" title="${esc((PLAT[plat]||PLAT.web)[0])}" scrolling="no" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+ const f=el.querySelector("iframe"),st={el,link,plat,shown:false,loaded:false,sized:plat==="tiktok"||plat==="threads",t:null};SXT.set(f,st);
+ const reveal=()=>{if(st.shown)return;st.shown=true;el.style.minHeight="";el.classList.add("ready");requestAnimationFrame(()=>{const h=el.offsetHeight;if(h>120)fbHeights(link,h)})};
+ st.reveal=reveal;st.arm=()=>{clearTimeout(st.t);if(st.loaded&&st.sized)st.t=setTimeout(reveal,350)};
+ f.addEventListener("load",()=>{st.loaded=true;st.arm();setTimeout(()=>{st.sized=true;st.arm()},2500)});   // an app that never tells its height: shown 2.5 s after loading
+ setTimeout(reveal,9000)}   // never a shine forever
+// apps tell the page their height: Telegram {event:"resize"}, Instagram {type:"MEASURE"}, X "twttr.private.resize"
+addEventListener("message",e=>{let f=null;for(const k of SXT.keys()){if(!k.isConnected){SXT.delete(k);continue}if(k.contentWindow===e.source){f=k;break}}if(!f)return;
+ let d=e.data,h=0;if(typeof d==="string"){try{d=JSON.parse(d)}catch(err){return}}if(!d||typeof d!=="object")return;
+ if(d.event==="resize"&&d.height)h=+d.height;
+ else if(d.type==="MEASURE"&&d.details&&d.details.height)h=+d.details.height;
+ else if(d["twttr.embed"]&&d["twttr.embed"].method==="twttr.private.resize"&&d["twttr.embed"].params&&d["twttr.embed"].params[0])h=+d["twttr.embed"].params[0].height;
+ if(!(h>40&&h<5000))return;const st=SXT.get(f);f.style.height=Math.ceil(h)+"px";st.sized=true;
+ if(st.shown){const hh=st.el.offsetHeight;if(hh>120)fbHeights(st.link,hh)}else st.arm()});
 // heights of Facebook posts drawn on this phone (newest 300), so the space is right before Facebook answers
 function fbHeights(link,h){let m={};try{m=JSON.parse(localStorage.getItem("kan_fbh")||"{}")}catch(e){}
  if(link===undefined)return m;m[link]=Math.round(h);const k=Object.keys(m);if(k.length>300)delete m[k[0]];try{localStorage.setItem("kan_fbh",JSON.stringify(m))}catch(e){}return m}
@@ -1367,10 +1409,11 @@ const FIXING={};
 async function fixFbCard(el,id){const waits=[0,4000,10000,25000];let real=null;
  for(const w of waits){if(w)await new Promise(r=>setTimeout(r,w));
   try{if(!FIXING[id])FIXING[id]=api(`/api/posts/${id}/fix-link`,{method:"POST"}).finally(()=>setTimeout(()=>delete FIXING[id],0));const r=await FIXING[id];
-   if(r&&r.post&&!/facebook\.com\/share\/|fb\.me\//.test(r.post.link)){real=r.post.link;break}}catch(e){}}
+   if(r&&r.post&&!isShortL(r.post.link)){real=r.post.link;break}}catch(e){}}
  const p=findUP(id);if(real){if(p)p.link=real;[...UPOSTS,...((PROF&&PROF.posts)||[])].forEach(x=>{if(String(x.id)===String(id))x.link=real});
-  el.removeAttribute("data-fixfb");if(el.isConnected)fbEmbed(el,real);return}
- if(el.isConnected){const link=p?p.link:"";el.outerHTML=`<a class="eload" href="${esc(link)}" rel="noopener nofollow ugc" target="_blank">↗ ${esc(t("pOpenOn"))} Facebook</a>`}}
+  el.removeAttribute("data-fixfb");const rp=platformOf(real);if(p)p.platform=rp;
+  if(el.isConnected){if(rp==="facebook")fbEmbed(el,real);else if(SX[rp]&&sxSrc(real,rp)){el.className="fbx sx sx-"+rp;sxEmbed(el,real,rp)}else el.outerHTML=`<a class="eload" href="${esc(real)}" rel="noopener nofollow ugc" target="_blank">↗ ${esc(t("pOpenOn"))} ${esc((PLAT[rp]||PLAT.web)[0])}</a>`}return}
+ if(el.isConnected){const link=p?p.link:"",nm=(PLAT[platformOf(link)]||PLAT.web)[0];el.outerHTML=`<a class="eload" href="${esc(link)}" rel="noopener nofollow ugc" target="_blank">↗ ${esc(t("pOpenOn"))} ${esc(nm)}</a>`}}
 new MutationObserver(()=>{clearTimeout(watchAuto.t);watchAuto.t=setTimeout(watchAuto,60)}).observe(document.documentElement,{childList:true,subtree:true});
 
 /* Bluesky posts (8 Dec): Bluesky's own embed opens by itself near the screen, at its real height */
@@ -1391,14 +1434,15 @@ function embedFrame(link,plat){let m;
  if(plat==="telegram")return `<div class="tgembed" data-tg="${esc(link.replace(/^https?:\/\/t\.me\/(s\/)?/,""))}"></div>`;
  return null}
 function embedCard(p){if(!p.link)return "";let plat=p.platform||"web";if(plat==="web")plat=platformOf(p.link)||"web";const [nm,col]=PLAT[plat];let host="";try{host=new URL(p.link).hostname.replace(/^www\./,"")}catch(e){}
- const canEmbed=plat!=="web"&&!(plat==="facebook"&&!fbEmbeddable(p.link));
+ const canEmbed=plat!=="web"&&!/^(whatsapp|x|threads)$/.test(plat)&&!(plat==="facebook"&&!fbEmbeddable(p.link));   // WhatsApp has no embed: "Open on WhatsApp"
  const yt=plat==="youtube"&&ytId(p.link);
  const pl=plat==="youtube"&&!yt&&ytList(p.link);
  // playlist (Mak, 6 Dec): YouTube's own player opens by itself near the screen (picture + title shown), plays on ▶
  if(pl)return `<div class="ecard yt"><div class="ytl" data-ytl="${esc(pl)}"><button class="ythumb ypl" data-a="theatre" data-l="${esc(pl)}" aria-label="▶ ${esc(t("pTap"))} · YouTube ${esc(t("pPlaylist"))}"><span class="ybig" aria-hidden="true">▶</span><span class="ylogo">YouTube · ${ic("list")}${esc(t("pPlaylist"))}</span></button></div></div>`;
  if(yt)return `<div class="ecard yt" id="ec-${p.id}"><button class="ythumb" data-a="theatre" data-v="${esc(yt)}" aria-label="▶ ${esc(t("pTap"))} · YouTube"><img src="https://i.ytimg.com/vi/${esc(yt)}/hqdefault.jpg" alt="" loading="lazy"><span class="ybig" aria-hidden="true">▶</span><span class="ylogo">YouTube</span></button></div>`;
  return `<div class="ecard" id="ec-${p.id}"><div class="ehead"><span class="pbadge" style="background:${col}">${esc(nm)}</span><span class="ehost">${esc(host)}</span><a href="${esc(p.link)}" rel="noopener nofollow ugc" target="_blank">${esc(t("pOpen"))} ↗</a></div>
-  ${plat==="bluesky"?`<div class="bskx" data-bsky="${esc(p.link)}"><span class="fbwait">${esc(t("pLoading"))}</span></div>`:plat==="facebook"&&!canEmbed&&/facebook\.com\/share\/|fb\.me\//.test(p.link)&&/^\d+$/.test(String(p.id))?`<div class="fbx" data-fixfb="${p.id}"><span class="fbwait">${esc(t("pLoading"))}</span></div>`
+  ${plat==="bluesky"?`<div class="bskx" data-bsky="${esc(p.link)}"><span class="fbwait">${esc(t("pLoading"))}</span></div>`:isShortL(p.link)&&/^\d+$/.test(String(p.id))?`<div class="fbx" data-fixfb="${p.id}"><span class="fbwait">${esc(t("pLoading"))}</span></div>`
+   :SX[plat]&&sxSrc(p.link,plat)?`<div class="fbx sx sx-${plat}" data-auto="${p.id}"${fbHeights()[p.link]?` style="min-height:${fbHeights()[p.link]}px"`:""}><span class="fbwait">${esc(t("pLoading"))}</span></div>`
    :canEmbed&&plat==="facebook"?`<div class="fbx ${/\/reel\//.test(p.link)?"fr":/\/videos?\/|fb\.watch|\/watch/.test(p.link)?"fv":"fp"}" data-auto="${p.id}"${fbHeights()[p.link]?` style="min-height:${fbHeights()[p.link]}px"`:""}><span class="fbwait">${esc(t("pLoading"))}</span></div>`
    :canEmbed?`<button class="eload" data-a="embed" data-id="${p.id}">▶ ${esc(t("pTap"))} · ${esc(nm)}</button>`
    :plat!=="web"?`<a class="eload" href="${esc(p.link)}" rel="noopener nofollow ugc" target="_blank">↗ ${esc(t("pOpenOn"))} ${esc(nm)}</a>`:""}</div>`}
@@ -1509,7 +1553,7 @@ function composerHTML(){if(!CMP)return "";const k=CMP.kind;if(k==="setup")return
      <button class="x cmx" data-a="mediarm" aria-label="${esc(t("pRemoveFile"))}">✕</button></div>`:""}
    ${showLink?`<label class="lbl" for="cLink">${esc(t("pLinkL"))}</label><div class="pgadd"><input id="cLink" class="cin" type="url" inputmode="url" placeholder="https://" value="${esc(CMP.link||"")}">${navigator.clipboard&&navigator.clipboard.readText?`<button type="button" class="pbtn ghost" data-a="cpaste">${ic("link")}${esc(t("pPaste"))}</button>`:""}</div>
     <a class="muted small" href="share.html" target="_blank" rel="noopener">${esc(t("pHowFb"))} ↗</a>
-    <div class="plats">${["facebook","telegram","tiktok","instagram","youtube","bluesky"].map(x=>`<span class="pbadge${plat===x?" on":""}" style="background:${PLAT[x][1]}">${PLAT[x][0]}</span>`).join("")}</div>
+    <div class="plats">${["facebook","telegram","tiktok","instagram","youtube","bluesky","x","threads"].map(x=>`<span class="pbadge${plat===x?" on":""}" style="background:${PLAT[x][1]}">${PLAT[x][0]}</span>`).join("")}</div>
     ${plat==="web"?`<p class="muted small">${esc(t("pWebNote"))}</p>`:""}`:""}
    <div class="ctools"><button class="tool" data-a="pickfile"${m||CMP.link?" disabled":""}>${ic("image")}${esc(t("pImport"))}</button><button class="tool" data-a="addhash">＃ ${esc(t("pAddHash"))}</button>
     <button class="tool" data-a="showlink"${m?" disabled":""}>${ic("link")}${esc(t("pAddLink"))}</button><input id="cFile" type="file" accept="image/jpeg,image/png,image/webp,image/heic,video/mp4,video/webm,video/quicktime" hidden></div>
@@ -1562,7 +1606,7 @@ async function sendPost(){const link=((document.getElementById("cLink")||{}).val
   render();Promise.all([loadFeed(),ME?loadProfile(ME.id):null]).then(()=>{saveSnap();if(!CMP&&(view==="profile"||scrollY<80))render()})}
  catch(e){CMP.busy=false;if(e.status===428)return needAdult();drawComposer();toast(e.status===429?t("pLimit"):e.message||t("cFail"))}}
 document.addEventListener("input",e=>{if(!CMP)return;if(e.target.id==="suName")CMP.name=e.target.value;if(e.target.id==="suBio")CMP.bio=e.target.value;if(e.target.id==="cTxt"){CMP.text=e.target.value;const l=document.getElementById("cLen");if(l)l.textContent=CMP.text.length+"/1000"}
- if(e.target.id==="cLink"){CMP.link=e.target.value;const p=platformOf(CMP.link.trim());document.querySelectorAll(".plats .pbadge").forEach((b,i)=>b.classList.toggle("on",["facebook","telegram","tiktok","instagram","youtube","bluesky"][i]===p))}});
+ if(e.target.id==="cLink"){CMP.link=e.target.value;const p=platformOf(CMP.link.trim());document.querySelectorAll(".plats .pbadge").forEach((b,i)=>b.classList.toggle("on",["facebook","telegram","tiktok","instagram","youtube","bluesky","x","threads"][i]===p))}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&CMP){CMP=null;drawComposer()}});
 document.addEventListener("change",e=>{if(e.target.id==="cFile"){const f=e.target.files&&e.target.files[0];e.target.value="";pickedFile(f)}});
 document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],[data-ck],[data-ct],[data-page],[data-pfollow],[data-prof],[data-pdel],[data-prep],[data-pm],[data-sc],[data-ptab],[data-flist],[data-htag],[data-mtab],[data-mf],[data-mu],[data-mua]");if(el&&el.tagName==="A"&&!el.dataset.a)return;if(!el)return;const d=el.dataset;

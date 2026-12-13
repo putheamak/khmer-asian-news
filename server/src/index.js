@@ -52,7 +52,7 @@ export function pageLight(post, page) {
   const other = (u) => { const h = host(u); return h && h !== own && !h.endsWith("." + own); };
   if (post.link && post.platform === "web" && other(post.link)) return { light: "yellow", why: "link to another website" };
   const inText = (post.text || "").match(/https?:\/\/\S+/g) || [];
-  if (inText.some((u) => other(u) && !platformOf(u)?.match(/^(telegram|youtube|tiktok|facebook|instagram|bluesky)$/))) return { light: "yellow", why: "link to another website" };
+  if (inText.some((u) => other(u) && !platformOf(u)?.match(/^(telegram|youtube|tiktok|facebook|instagram|bluesky|x|threads|whatsapp)$/))) return { light: "yellow", why: "link to another website" };
   return { light: "green", why: null };
 }
 async function pageTeam(env, pageId) {
@@ -347,6 +347,10 @@ export function platformOf(link) {
   if (h.endsWith("facebook.com") || h === "fb.watch") return "facebook";
   if (h.endsWith("instagram.com")) return "instagram";
   if (h === "bsky.app" && /^\/profile\/[^/]+\/post\/[\w]+/.test(u.pathname)) return "bluesky";   // Bluesky post (8 Dec)
+  // 13 Dec (Mak: "every social media the same as Facebook"): X posts, Threads posts, WhatsApp channels
+  if ((h === "x.com" || h === "twitter.com") && /\/status(es)?\/\d+/.test(u.pathname)) return "x";
+  if ((h === "threads.net" || h === "threads.com") && /^\/@[\w.]+\/post\/[\w-]+/.test(u.pathname)) return "threads";
+  if (h === "whatsapp.com" && /^\/channel\/\w+/.test(u.pathname)) return "whatsapp";
   return "web";
 }
 
@@ -368,8 +372,8 @@ async function createPost(req, env, me, ctx = { waitUntil: (p) => p }) {
   let link = String(body.link || "").trim() || null;
   // Speed (Mak, 10 Dec: posting took minutes): one quick try, at most 3 s; if Facebook is slow the post goes up at
   // once and the real address is found in the background (then hourly), never keeping the reader waiting.
-  const shared = link && isFbShare(link) ? link : null;
-  if (shared) link = await Promise.race([resolveFb(link, fetch, 1), new Promise((r) => setTimeout(() => r(shared), 3000))]);
+  const shared = link && isShortLink(link) ? link : null;
+  if (shared) link = await Promise.race([resolveLink(link, fetch, 1), new Promise((r) => setTimeout(() => r(shared), 3000))]);
   const topic = TOPICS.includes(body.topic) ? body.topic : null;
   const platform = link ? platformOf(link) : null;
   if (link && !platform) throw fail("the link is not valid");
@@ -403,8 +407,8 @@ async function createPost(req, env, me, ctx = { waitUntil: (p) => p }) {
     if (why && why.startsWith("red:") && asPage.page.owner) await notify(env, asPage.page.owner, "page_red", null, "u" + id, asPage.page.name_km);
     if (why && why.startsWith("page check:")) await pageTeamNote(env, asPage.page, me.id, "u" + id);
   }
-  if (shared && isFbShare(link)) ctx.waitUntil(resolveFb(shared, fetch, 3).then((real) => real !== shared &&
-    env.DB.prepare("UPDATE posts SET link = ? WHERE id = ? AND link = ?").bind(real, id, shared).run()).catch(() => {}));
+  if (shared && isShortLink(link)) ctx.waitUntil(resolveLink(shared, fetch, 3).then((real) => real !== shared &&
+    env.DB.prepare("UPDATE posts SET link = ?, platform = ? WHERE id = ? AND link = ?").bind(real, platformOf(real) || "web", id, shared).run()).catch(() => {}));
   const post = await getPost(env, id);
   if (post && post.status === "public") ctx.waitUntil(cardsSoon(env));     // share card made in the background
   return json({ post }, 201);
@@ -480,7 +484,7 @@ async function editPost(req, env, me, id, ctx = { waitUntil: (p) => p }) {
   const body = await req.json().catch(() => ({}));
   const text = String(body.text || "").trim().slice(0, MAX_TEXT);
   let link = String(body.link || "").trim() || null;
-  if (link && isFbShare(link)) { const sh = link; link = await Promise.race([resolveFb(link, fetch, 1), new Promise((r) => setTimeout(() => r(sh), 3000))]); }
+  if (link && isShortLink(link)) { const sh = link; link = await Promise.race([resolveLink(link, fetch, 1), new Promise((r) => setTimeout(() => r(sh), 3000))]); }
   const topic = TOPICS.includes(body.topic) ? body.topic : null;
   const platform = link ? platformOf(link) : null;
   if (link && !platform) throw fail("the link is not valid");
@@ -616,6 +620,52 @@ export async function facebookAddress(link, fetcher = fetch) {
   return link;
 }
 
+// Short "share" links of the other apps (13 Dec, Mak: a TikTok vt.tiktok.com link showed only "tap to view"):
+// TikTok vt./vm.tiktok.com and tiktok.com/t/, Instagram /share/ and instagr.am, X t.co. Like Facebook's share links
+// they hold no post number, so the server follows them to the real address (posting, then hourly, then on request).
+const SHORT = /^https?:\/\/((vt|vm)\.tiktok\.com\/|(www\.|m\.)?tiktok\.com\/t\/|(www\.)?instagram\.com\/share\/|instagr\.am\/|t\.co\/)/;
+export const isShortLink = (l) => isFbShare(l) || SHORT.test(String(l || ""));
+function realOf(u) {                      // the real post address, cleaned of tracking, or null
+  let x; try { x = new URL(u); } catch { return null; }
+  const h = x.hostname.replace(/^(www|m)\./, "");
+  let m;
+  if (h.endsWith("tiktok.com")) {
+    if ((m = x.pathname.match(/^\/(@[\w.-]+)\/(video|photo)\/(\d+)/))) return `https://www.tiktok.com/${m[1]}/${m[2]}/${m[3]}`;
+    if ((m = x.pathname.match(/^\/v\/(\d+)/))) return `https://www.tiktok.com/@tiktok/video/${m[1]}`;
+    return null;
+  }
+  if (h.endsWith("instagram.com")) return (m = x.pathname.match(/^\/(?:[\w.]+\/)?(p|reel|reels|tv)\/([\w-]+)/)) ? `https://www.instagram.com/${m[1] === "reels" ? "reel" : m[1]}/${m[2]}/` : null;
+  if (SHORT.test(u) || isFbShare(u)) return null;
+  return x.toString();                     // t.co → wherever it points (X post, YouTube, a website…)
+}
+export async function followShort(link, fetcher = fetch) {
+  let u = link;
+  for (let i = 0; i < 5; i++) {
+    let r;
+    try { r = await fetcher(u, { redirect: "manual", headers: { "User-Agent": FB_UAS[0], "Accept-Language": "en" } }); } catch { break; }
+    const loc = r.headers.get("location");
+    if (loc) { u = new URL(loc, u).toString(); const real = realOf(u); if (real) return real; continue; }
+    if (r.status === 200) {               // some apps answer with a page: take its own address (og:url / canonical)
+      const html = (await r.text()).slice(0, 300000);
+      const m = html.match(/<meta[^>]+property=["']og:url["'][^>]+content=["']([^"']+)/i) || html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)/i);
+      const real = m && realOf(m[1].replace(/&amp;/g, "&"));
+      if (real) return real;
+    }
+    break;
+  }
+  return link;
+}
+export async function resolveLink(link, fetcher = fetch, tries = 3, pause = 1200) {
+  if (isFbShare(link)) return resolveFb(link, fetcher, tries, pause);
+  if (!SHORT.test(link)) return link;
+  for (let i = 0; i < tries; i++) {
+    const real = await followShort(link, fetcher);
+    if (real !== link) return real;
+    if (i < tries - 1) await new Promise((r) => setTimeout(r, pause * (i + 1)));
+  }
+  return link;
+}
+
 // ---------- reader photos / videos ("Import files", 6 Dec) ----------
 // One file per post (site rule: one photo per post). Photos are made smaller and stripped of location data in the
 // browser before upload. Stored in R2; served from /m/<key>. Without R2 (not enabled yet) uploads say so.
@@ -674,9 +724,9 @@ export async function resolveFb(link, fetcher = fetch, tries = 3, pause = 1200) 
 async function fixOneLink(env, id) {
   const r = await env.DB.prepare(`${POST_SQL} WHERE p.id = ? AND p.status = 'public' AND u.banned = 0`).bind(id).first();
   if (!r) throw fail("not found", 404);
-  if (isFbShare(r.link)) {
-    const real = await resolveFb(r.link, fetch, 2);
-    if (real !== r.link) { await env.DB.prepare("UPDATE posts SET link = ? WHERE id = ?").bind(real, id).run(); r.link = real; }
+  if (isShortLink(r.link)) {
+    const real = await resolveLink(r.link, fetch, 2);
+    if (real !== r.link) { await env.DB.prepare("UPDATE posts SET link = ?, platform = ? WHERE id = ?").bind(real, platformOf(real) || "web", id).run(); r.link = real; r.platform = platformOf(real) || "web"; }
   }
   return json({ post: shape(r, env) });
 }
@@ -684,11 +734,13 @@ async function fixOneLink(env, id) {
 // Posts saved with a Facebook share link: try again to find the real address (hourly, and on request).
 export async function fixFbLinks(env, fetcher = fetch) {
   const { results } = await env.DB.prepare(
-    "SELECT id, link FROM posts WHERE link LIKE '%facebook.com/share/%' OR link LIKE '%fb.me/%' ORDER BY id DESC LIMIT 10").all();
+    `SELECT id, link FROM posts WHERE link LIKE '%facebook.com/share/%' OR link LIKE '%fb.me/%' OR link LIKE '%vt.tiktok.com/%'
+      OR link LIKE '%vm.tiktok.com/%' OR link LIKE '%tiktok.com/t/%' OR link LIKE '%instagram.com/share/%' OR link LIKE '%instagr.am/%'
+      OR link LIKE '%://t.co/%' ORDER BY id DESC LIMIT 10`).all();
   let fixed = 0;
   for (const r of results) {
-    const real = await facebookAddress(r.link, fetcher);
-    if (real !== r.link) { await env.DB.prepare("UPDATE posts SET link = ? WHERE id = ?").bind(real, r.id).run(); fixed++; }
+    const real = isFbShare(r.link) ? await facebookAddress(r.link, fetcher) : await followShort(r.link, fetcher);
+    if (real !== r.link) { await env.DB.prepare("UPDATE posts SET link = ?, platform = ? WHERE id = ?").bind(real, platformOf(real) || "web", r.id).run(); fixed++; }
   }
   return { checked: results.length, fixed };
 }
@@ -1123,7 +1175,7 @@ async function shareInfo(req, env, id, en) {
       // Mak (7 Dec): the preview is the post's own photo or video, with no words over it.
       const yt = String(row.link || "").match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
       if (row.img) info.image = new URL(req.url).origin + "/m/" + row.img;                       // uploaded photo as it is
-      else if (row.link && /^(facebook|tiktok|instagram|telegram|bluesky)$/.test(platformOf(row.link) || "")) {
+      else if (row.link && /^(facebook|tiktok|instagram|telegram|bluesky|x|threads|whatsapp)$/.test(platformOf(row.link) || "")) {
         // Mak (9 Dec): a shared Facebook/Telegram/TikTok/Instagram/Bluesky post gets OUR card ("Share cards" job:
         // the post's words + "from <platform> · <who>"), not the original's preview (Bluesky's was a bare box).
         const pm = ((await siteJSON(site, "cards/posts.json")) || {})["u" + row.id];

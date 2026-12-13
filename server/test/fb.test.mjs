@@ -70,3 +70,23 @@ test("chat retention: bell reminder 2 weeks before, deleted after 6 months", asy
   assert.equal(r.deleted, 1); assert.equal(msgs.length, 2);
   assert.equal((await chatRetention(env, Date.now())).warned, 0);   // told once, not every day
 });
+
+// 13 Dec (Mak): TikTok / Instagram / t.co short links are followed to the real post, like Facebook's share links
+test("short links of other apps are turned into the real post address", async () => {
+  const { resolveLink, isShortLink, platformOf } = await import("../src/index.js");
+  const hops = {
+    "https://vt.tiktok.com/ZSabc12/": "https://www.tiktok.com/@nvidia/video/7451234567890123456?_r=1&u_code=x",
+    "https://www.instagram.com/share/reel/BAxyz/": "https://www.instagram.com/reel/DCabc_12/?igsh=zz",
+    "https://t.co/AbC123": "https://x.com/nvidia/status/1867000000000000000",
+  };
+  const fetcher = async (u) => { const loc = hops[u]; return { status: loc ? 301 : 404, headers: { get: (k) => (k === "location" ? loc : null) }, text: async () => "" }; };
+  assert.ok(isShortLink("https://vt.tiktok.com/ZSabc12/") && isShortLink("https://t.co/AbC123") && !isShortLink("https://www.tiktok.com/@a/video/1"));
+  assert.equal(await resolveLink("https://vt.tiktok.com/ZSabc12/", fetcher, 1), "https://www.tiktok.com/@nvidia/video/7451234567890123456");
+  assert.equal(await resolveLink("https://www.instagram.com/share/reel/BAxyz/", fetcher, 1), "https://www.instagram.com/reel/DCabc_12/");
+  const x = await resolveLink("https://t.co/AbC123", fetcher, 1);
+  assert.equal(x, "https://x.com/nvidia/status/1867000000000000000");
+  assert.equal(platformOf(x), "x");
+  assert.equal(platformOf("https://www.threads.com/@zuck/post/DCx1y2"), "threads");
+  assert.equal(platformOf("https://whatsapp.com/channel/0029VaAbc"), "whatsapp");
+  assert.equal(await resolveLink("https://vt.tiktok.com/unknown/", fetcher, 1), "https://vt.tiktok.com/unknown/");   // not found: kept, tried again later
+});
