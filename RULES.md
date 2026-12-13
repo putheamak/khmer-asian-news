@@ -685,3 +685,10 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   first, then our /api/tt; the picture loads with no referrer. Without a picture the card shows a TikTok-style
   background, ▶ and "@author · caption" taken from the text of TikTok's embed code. The live screenshot job runs in a
   data-centre, so whether readers' phones get the picture can only be seen on a real phone.
+- Facebook POST that holds a video (Mak, 13 Dec 16:37 — Honey Hoeun's "Airport architecture" post: a tall video at the
+  left of a wide white frame). Checked on Facebook itself (tools/fb_video_probe.mjs in the read-only Posts check):
+  Facebook's page says og:type "video.other" for such posts, but its VIDEO player refuses /posts/ addresses (posts 21,
+  26: not playable) and the page gives no video number; reel/videos links play (posts 20, 22, 24). So the post layout
+  is Facebook's and cannot be changed by us. Fix: when a reader posts (or edits to) a Facebook /posts/ link that
+  Facebook marks as video, the site shows a 12-second tip: copy the video's own link (tap the video → Share → Copy
+  link) and edit the post. Video links show centred on black with «⛶ ពេញអេក្រង់».

@@ -674,7 +674,7 @@ const shareURL=id=>{if(!API)return location.origin+location.pathname+"#"+id;id=S
  const st=!up&&POSTS.find(x=>x.id===id);if(st&&st.km){const T=storyText(st),w=lang==="en"?T.ten:T.tkm;let h=0;for(const c of w)h=(h*31+c.charCodeAt(0))|0;v=(h>>>0).toString(36)}
  return API+"/s/"+encodeURIComponent(id.replace(/^sbsd-/,"bsd-"))+"?"+(lang==="en"?"l=en&":"")+"v="+v};   // ?v= is a fresh link for Facebook when the card changes   // /s/<id>: big preview card on Facebook, Telegram… (7 Dec)
 const url=p=>shareURL(p.id);
-function toast(m){const el=document.getElementById("toast");el.textContent=m;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),1800)}
+function toast(m,ms){const el=document.getElementById("toast");el.textContent=m;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),ms||1800)}
 function acts(p,o){const nc=ccount(p.id),nl=lcount(p.id),nr=COUNTS.reposts&&COUNTS.reposts[p.id]||0,lk=on(p,"like"),bm=on(p,"bm"),rp=on(p,"rp"),so=shareFor===p.id;
  return `<div class="actw" data-aw="${esc(p.id)}"><div class="acts">
  <button class="act" data-a="reply" data-id="${p.id}" aria-label="${esc(t("reply"))}">${svg("reply")}<span>${nc?nc+" ":""}${esc(t("reply"))}</span></button>
@@ -1039,8 +1039,8 @@ Object.assign(T.en,{postAs:"Post as",cmtAs:"Comment as",asMe:"Me",pgManage:"Mana
 // ---- Bayon «បាយ័ន» (Mak, 12 Dec): video library of knowledge — YouTube's own player, loaded only when watched ----
 // Khmer wording by Claude — Mak to check
 // "Share from anywhere" (Mak, 13 Dec) — Khmer wording by Claude, Mak to check
-Object.assign(T.km,{pFull:"ពេញអេក្រង់",pFullDev:"ពេញអេក្រង់ទូរស័ព្ទ",fShare:"ផុសពីគ្រប់ទីកន្លែង",pPaste:"បិទភ្ជាប់",pHowFb:"របៀបផុសពី Facebook ដោយផ្ទាល់ (ប៊ូតុង «+ ផុសទៅ ខ្មែរ-អាស៊ី»)",pPasteNone:"មិនទាន់មានតំណបានចម្លងនៅឡើយទេ — សូមចុច «ចម្លងតំណ» នៅលើ Facebook សិន"});
-Object.assign(T.en,{pFull:"Full screen",pFullDev:"Whole screen",fShare:"Share from anywhere",pPaste:"Paste",pHowFb:"How to share straight from Facebook (the \"+ Share to Khmer-Asian\" button)",pPasteNone:"No link copied yet — tap \"Copy link\" on Facebook first"});
+Object.assign(T.km,{pFbVid:"គន្លឹះ៖ ការផុស Facebook នេះមានវីដេអូ។ ដើម្បីឱ្យវីដេអូបង្ហាញធំ នៅកណ្តាល និងមានប៊ូតុងពេញអេក្រង់ សូមចម្លងតំណរបស់វីដេអូផ្ទាល់៖ នៅលើ Facebook ចុចលើវីដេអូ → ចែករំលែក → ចម្លងតំណ រួចកែការផុសរបស់អ្នក (⋯ → កែ)។",pFull:"ពេញអេក្រង់",pFullDev:"ពេញអេក្រង់ទូរស័ព្ទ",fShare:"ផុសពីគ្រប់ទីកន្លែង",pPaste:"បិទភ្ជាប់",pHowFb:"របៀបផុសពី Facebook ដោយផ្ទាល់ (ប៊ូតុង «+ ផុសទៅ ខ្មែរ-អាស៊ី»)",pPasteNone:"មិនទាន់មានតំណបានចម្លងនៅឡើយទេ — សូមចុច «ចម្លងតំណ» នៅលើ Facebook សិន"});
+Object.assign(T.en,{pFbVid:"Tip: this Facebook post holds a video. For a big, centred video with a full-screen button, copy the video's own link: on Facebook tap the video → Share → Copy link, then edit your post (⋯ → Edit).",pFull:"Full screen",pFullDev:"Whole screen",fShare:"Share from anywhere",pPaste:"Paste",pHowFb:"How to share straight from Facebook (the \"+ Share to Khmer-Asian\" button)",pPasteNone:"No link copied yet — tap \"Copy link\" on Facebook first"});
 Object.assign(T.km,{bayon:"បណ្ណាល័យបាយ័ន",byTag:"បណ្ណាល័យចំណេះដឹង អំពីខ្មែរ និងពិភពលោក",byShorts:"វីដេអូខ្លី",byDocs:"ឯកសារ",byAll:"ទាំងអស់",byKm:"ខ្មែរ",byEn:"English",bt_science:"វិទ្យាសាស្ត្រ",bt_space:"ផែនដី និងអវកាស",bt_history:"ប្រវត្តិសាស្ត្រ",bt_economy:"សេដ្ឋកិច្ច",bt_tech:"បច្ចេកវិទ្យា និង AI",bt_discovery:"ការរកឃើញ",bt_health:"សុខភាព",bt_sport:"ចំណេះដឹងកីឡា",byReview:"ពិនិត្យ",byShow:"បង្ហាញ",byHide:"លាក់",byNone:"មិនទាន់មានវីដេអូនៅឡើយទេ។ វីដេអូថ្មីៗមកដល់ក្រោយការរត់រ៉ាដាលើកក្រោយ។",byOn:"មើលនៅ YouTube",byViews:"ការមើល",byCredit:"វីដេអូរបស់",byReviewNote:"វីដេអូពីឆានែលកម្រិត B រង់ចាំការពិនិត្យ។ «បង្ហាញ» = ដាក់លើបាយ័ន · «លាក់» = មិនដាក់។"});
 Object.assign(T.en,{bayon:"Bayon",byTag:"A library of knowledge about Khmer and the world",byShorts:"Shorts",byDocs:"Documentaries",byAll:"All",byKm:"Khmer",byEn:"English",bt_science:"Science",bt_space:"Earth & space",bt_history:"History",bt_economy:"Economy",bt_tech:"Technology & AI",bt_discovery:"Discoveries",bt_health:"Health",bt_sport:"Sport knowledge",byReview:"Review",byShow:"Show",byHide:"Hide",byNone:"No videos yet. New videos arrive after the next radar run.",byOn:"Watch on YouTube",byViews:"views",byCredit:"Video by",byReviewNote:"Videos from tier-B channels wait for a check. Show = put on Bayon · Hide = keep off."});
 const BYTOP=["science","space","history","economy","tech","discovery","health","sport"];
@@ -1666,6 +1666,7 @@ async function sendPost(){const link=((document.getElementById("cLink")||{}).val
  CMP.busy=true;drawComposer();
  try{const ed=CMP.editId;const r=await api(ed?"/api/posts/"+ed:"/api/posts",{method:ed?"PATCH":"POST",body:{kind,link:link||null,text:text.trim(),topic:CMP.topic,...(m&&m.key&&!ed?{media_key:m.key}:{}),...(!ed&&CMP.asPage?{as_page:+CMP.asPage}:{})}});
   CMP=null;drawComposer();toast(r.post.status==="public"?t(ed?"pSaved":"pDone"):t("pHeld"));
+  if(r.hint==="fb_video_post")setTimeout(()=>toast(t("pFbVid"),12000),1900);   // a Facebook post that holds a video (13 Dec)
   // Speed (Mak, 10 Dec): put the new/edited post in place now, then refresh quietly (no waiting on the server)
   const np=r.post,put=a=>{const i=a.findIndex(x=>String(x.id)===String(np.id));if(i>=0)a[i]={...a[i],...np};else if(!ed)a.unshift(np)};
   if(np.status==="public")put(UPOSTS);const mp=PROFC[ME&&ME.id];if(mp&&mp.posts)put(mp.posts);

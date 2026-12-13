@@ -112,3 +112,11 @@ test("TikTok without a picture: @author + caption from the embed code", async ()
   assert.equal(d.author, "blockybeyond");
   assert.equal(d.title, "Learn AI before it learns you #ai");
 });
+
+test("a Facebook post that holds a video is recognised (og:type video)", async () => {
+  const { fbIsVideo } = await import("../src/index.js");
+  const page = (t) => async () => ({ text: async () => `<html><head><meta property="og:type" content="${t}"></head></html>` });
+  assert.equal(await fbIsVideo("https://www.facebook.com/x/posts/pfbid0a/", page("video.other")), true);
+  assert.equal(await fbIsVideo("https://www.facebook.com/x/posts/pfbid0a/", page("article")), false);
+  assert.equal(await fbIsVideo("https://www.facebook.com/x/posts/pfbid0a/", async () => { throw new Error("x"); }), false);
+});

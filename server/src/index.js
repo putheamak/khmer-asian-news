@@ -412,7 +412,8 @@ async function createPost(req, env, me, ctx = { waitUntil: (p) => p }) {
     env.DB.prepare("UPDATE posts SET link = ?, platform = ? WHERE id = ? AND link = ?").bind(real, platformOf(real) || "web", id, shared).run()).catch(() => {}));
   const post = await getPost(env, id);
   if (post && post.status === "public") ctx.waitUntil(cardsSoon(env));     // share card made in the background
-  return json({ post }, 201);
+  const hint = await videoHint(link, platform);
+  return json(hint ? { post, hint } : { post }, 201);
 }
 
 // Readers' post cards made before this time had words over the picture; Mak (7 Dec 19:11): picture only -> made again
@@ -500,7 +501,8 @@ async function editPost(req, env, me, id, ctx = { waitUntil: (p) => p }) {
   await env.DB.prepare("DELETE FROM post_cards WHERE post_id = ?").bind(id).run();      // text changed: the card is made again
   const edited = await getPost(env, id);
   if (edited && edited.status === "public") ctx.waitUntil(cardsSoon(env));
-  return json({ post: edited });
+  const hint = link !== old.link ? await videoHint(link, platform) : null;
+  return json(hint ? { post: edited, hint } : { post: edited });
 }
 
 async function deletePost(env, me, id) {
@@ -656,6 +658,24 @@ export async function followShort(link, fetcher = fetch) {
   }
   return link;
 }
+// A Facebook POST that holds a video (13 Dec, Mak: Honey Hoeun's post showed a tall video at the left of a wide white
+// frame). Facebook's video player refuses /posts/ addresses (checked: only reel/videos links play), so the reader is
+// told how to share the video's own link instead. Facebook's page says og:type "video.other" for such posts.
+export async function fbIsVideo(link, fetcher = fetch) {
+  try {
+    const r = await fetcher(link, { headers: { "User-Agent": FB_UAS[1], "Accept-Language": "en" } });
+    const h = (await r.text()).slice(0, 300000);
+    const m = h.match(/<meta[^>]+property=["']og:type["'][^>]+content=["']([^"']+)/i);
+    return !!(m && /^video/.test(m[1]));
+  } catch { return false; }
+}
+const FB_POST_ADDR = /facebook\.com\/(?:[^/]+\/posts\/|permalink\.php|story\.php|groups\/[^/]+\/(?:posts|permalink)\/)/;
+async function videoHint(link, platform) {
+  if (platform !== "facebook" || !FB_POST_ADDR.test(link || "")) return null;
+  const v = await Promise.race([fbIsVideo(link), new Promise((r) => setTimeout(() => r(false), 2500))]);
+  return v ? "fb_video_post" : null;
+}
+
 export async function resolveLink(link, fetcher = fetch, tries = 3, pause = 1200) {
   if (isFbShare(link)) return resolveFb(link, fetcher, tries, pause);
   if (!SHORT.test(link)) return link;
