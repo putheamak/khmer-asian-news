@@ -710,3 +710,6 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   previous page at its scroll position; full-screen players and the post box close first; switching tabs/topics on
   the same page is not a new page. On Home: first Back = top + refresh («កំពុងផ្ទុកថ្មី…»), a second Back within 4 s
   leaves (like Facebook). The page's own ← button does the same as the phone's Back.
+- Speed lesson (13 Dec, live check after the change above: page busy ~6 s, Facebook downloaded ~3.7 MB of video in
+  advance): VIDEO players (Facebook videos/reels, TikTok, Instagram reels) start only ~300 px before they reach the
+  screen; photo/text posts keep starting ~2 screens early.

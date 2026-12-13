@@ -1483,7 +1483,12 @@ function loadYtl(el){const l=el.dataset.ytl;if(!l)return;el.removeAttribute("dat
 function loadTg(el){if(!el.dataset.tg)return;const sc=document.createElement("script");sc.async=true;sc.src="https://telegram.org/js/telegram-widget.js?22";sc.setAttribute("data-telegram-post",el.dataset.tg);
  sc.setAttribute("data-width","100%");sc.setAttribute("data-userpic","false");el.appendChild(sc);el.removeAttribute("data-tg");
  const done=()=>{if(el.querySelector("iframe")&&el.querySelector("iframe").offsetHeight>60){el.classList.add("on");return true}};let n=0;const iv=setInterval(()=>{if(done()||++n>40)clearInterval(iv)},250)}
-function watchAuto(){document.querySelectorAll("[data-auto]:not([data-obs]),[data-ytl]:not([data-obs]),.tgembed[data-tg]:not([data-obs])").forEach(x=>{x.setAttribute("data-obs","1");if(AUTO)AUTO.observe(x);else if(x.dataset.auto)loadEmbed(x,x.dataset.auto);else if(x.dataset.ytl)loadYtl(x);else loadTg(x)});
+// 13 Dec (live check: Facebook's video player downloads the video in advance — ~3.7 MB, page busy ~6 s): VIDEO players
+// start only when they come near the screen (~300 px); photo/text posts still start ~2 screens early.
+const AUTOV="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;AUTOV.unobserve(x.target);
+ if(x.target.dataset.auto)loadEmbed(x.target,x.target.dataset.auto)}),{rootMargin:"300px 0px"}):null;
+const isVidBox=x=>x.classList.contains("fv")||x.classList.contains("fr")||x.classList.contains("sx-tiktok")||x.classList.contains("sx-instagram")&&/\/reels?\//.test(x.dataset.link||"");
+function watchAuto(){document.querySelectorAll("[data-auto]:not([data-obs]),[data-ytl]:not([data-obs]),.tgembed[data-tg]:not([data-obs])").forEach(x=>{x.setAttribute("data-obs","1");if(AUTOV&&x.dataset.auto&&isVidBox(x))AUTOV.observe(x);else if(AUTO)AUTO.observe(x);else if(x.dataset.auto)loadEmbed(x,x.dataset.auto);else if(x.dataset.ytl)loadYtl(x);else loadTg(x)});
  const more=document.getElementById("more");if(more&&!more.dataset.obs){more.dataset.obs="1";if(MOREOBS)MOREOBS.observe(more)}
  document.querySelectorAll("[data-fixfb]:not([data-obs])").forEach(x=>{x.setAttribute("data-obs","1");fixFbCard(x,x.dataset.fixfb)})}
 // a Facebook "share" link not yet turned into the post's real address (Facebook refused the first try): ask the
