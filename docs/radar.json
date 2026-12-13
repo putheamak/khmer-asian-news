@@ -1,6 +1,231 @@
 {
-  "updated": "2026-12-13T11:48:49+00:00",
+  "updated": "2026-12-13T23:48:42+00:00",
   "stories": [
+    {
+      "key": "764e6ac9b1",
+      "lang": "en",
+      "title": "Go tell it on the mountain",
+      "outlets": 1,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "thailand"
+      ],
+      "official": false,
+      "latest": "2026-12-13T23:03:00+00:00",
+      "first": "2026-12-13T23:03:00+00:00",
+      "refs": [
+        {
+          "source": "Bangkok Post – Business",
+          "title": "Go tell it on the mountain",
+          "link": "https://www.bangkokpost.com/business/general/3372080/go-tell-it-on-the-mountain",
+          "snip": "In the mountainous area near the Thai-Laotian border, years of monoculture farming and deforestation have damaged local ecosystems, increasing the risks of soil erosion, landslides and water shortages. A local…"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "single": true,
+      "critical": true,
+      "global": false,
+      "title_km": "អ្នកជំនួញក្នុងស្រុកម្នាក់ជំរុញការដាំកាហ្វេដើម្បីស្តារប្រព័ន្ធអេកូឡូស៊ីនៅជិតព្រំដែនថៃ-ឡាវ",
+      "title_en": "Local Entrepreneur Promotes Coffee Farming to Restore Ecosystems Near Thai-Laos Border",
+      "brief_km": "នៅតំបន់ភ្នំជិតព្រំដែនថៃ-ឡាវ ការធ្វើកសិកម្មដាំដំណាំទោល និងការកាប់បំផ្លាញព្រៃឈើជាច្រើនឆ្នាំ បានធ្វើឱ្យប៉ះពាល់ដល់ប្រព័ន្ធអេកូឡូស៊ីក្នុងស្រុក។ ការខូចខាតបរិស្ថាននេះបានបង្កើនហានិភ័យនៃការច្រោះដី ការបាក់ដី និងការខ្វះខាតទឹក។ ដើម្បីដោះស្រាយបញ្ហានេះ អ្នកជំនួញក្នុងស្រុកម្នាក់កំពុងជំរុញការដាំកាហ្វេអាល់រ៉ាប៊ីកា (Arabica) ដើម្បីជួយស្តារព្រៃជម្រកទឹកឡើងវិញ។",
+      "brief_en": "In the mountainous area near the Thai-Laotian border, years of monoculture farming and deforestation have damaged local ecosystems. This environmental damage has increased the risks of soil erosion, landslides, and water shortages. In response, a local entrepreneur is promoting Arabica coffee farming to help restore watershed forests.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "coffee plantation mountain",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1788552182741-50fb590fdf43?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Nnx8Y29mZmVlJTIwcGxhbnRhdGlvbiUyMG1vdW50YWlufGVufDF8MHx8fDE3OTcyMDU5NDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/coffee-branches-on-green-mountain-hillside-7kqsSGBMpuY?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Hector Ivan Valencia Muñoz",
+        "author_page": "https://unsplash.com/@hivam?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "Coffee branches with red and green berries against a backdrop of rolling green hills",
+        "kind": "topic",
+        "words": "coffee plantation mountain",
+        "v": 5
+      },
+      "published": "2026-12-13T23:48:42+00:00"
+    },
+    {
+      "key": "9b86f4fa79",
+      "lang": "en",
+      "title": "Vietnam to cut tariffs on US industrial goods to zero, US trade chief says",
+      "outlets": 3,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "vietnam"
+      ],
+      "official": false,
+      "latest": "2026-12-13T22:25:00+00:00",
+      "first": "2026-12-13T22:25:00+00:00",
+      "refs": [
+        {
+          "source": "Straits Times – Asia",
+          "title": "Vietnam to cut tariffs on US industrial goods to zero, US trade chief says",
+          "link": "https://www.straitstimes.com/asia/se-asia/vietnam-to-cut-tariffs-on-us-industrial-goods-to-zero-us-trade-chief-says",
+          "snip": "This comes after Vietnam announced the construction of a Trump Tower in Hanoi."
+        },
+        {
+          "source": "CEO Magazyn",
+          "title": "Vietnam to remove tariffs on US industrial goods under G20 deal",
+          "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1VVHpzemF1T0VWa2dEM0pOME5lTzJpcmVfbzhCRTZYRERBWlRzZDF5dXNERVRGczNVWmpmWDByWEhvcVJYTjVSb0lZdkh2eVZBS3ZtazZrRzlJT29sNVhvRURTY3dVY3d6ZlVpZl93?oc=5"
+        },
+        {
+          "source": "Yahoo Finance Singapore",
+          "title": "Vietnam to cut tariffs on US industrial goods to zero, US trade chief says",
+          "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQQkU5eEZpOVJheHBqS1B6NnlLQjl2V3VNNm96bGJBQVBQdlFOenZYWXJuN2w4RTJYN3p3c09PY0pGbTFfT19ISDhGMER2dFF5N1dmbHgwMEtZN1RlZGd6QXlzR3FKRmM4eS1jUEp0WWFJeVFqMXJfSWNkX3BOQ0tHZ0ZsNmxVTno3cFE?oc=5",
+          "weak": true
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "title_km": "វៀតណាមនឹងលុបបំបាត់ពន្ធលើទំនិញឧស្សាហកម្មអាមេរិកមកត្រឹមសូន្យ",
+      "title_en": "Vietnam to Remove Tariffs on US Industrial Goods to Zero",
+      "brief_km": "វៀតណាមនឹងកាត់បន្ថយពន្ធលើទំនិញឧស្សាហកម្មរបស់សហរដ្ឋអាមេរិកមកត្រឹមសូន្យ នេះបើយោងតាមប្រធានពាណិជ្ជកម្មសហរដ្ឋអាមេរិក។ ការលុបបំបាត់ពន្ធនេះត្រូវបានធ្វើឡើងនៅក្រោមសេចក្តីព្រមព្រៀង G20 (ក្រុមប្រទេសដែលមានសេដ្ឋកិច្ចរីកចម្រើនធំៗទាំង២០)។ ចំណាត់ការនេះកើតឡើងបន្ទាប់ពីប្រទេសវៀតណាមបានប្រកាសពីការសាងសង់អគារ Trump Tower នៅក្នុងទីក្រុងហាណូយ។",
+      "brief_en": "Vietnam will cut tariffs on US industrial goods to zero, according to the US trade chief. The tariff removal is being carried out under a G20 deal. This comes after Vietnam announced the construction of a Trump Tower in Hanoi.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "cargo container ship",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1605745341112-85968b19335b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8Y2FyZ28lMjBjb250YWluZXIlMjBzaGlwfGVufDF8MHx8fDE3OTY2Nzc2MTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/blue-and-red-cargo-ship-on-sea-during-daytime-jOqJbvo1P9g?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Ian Taylor",
+        "author_page": "https://unsplash.com/@carrier_lost?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "blue and red cargo ship on sea during daytime",
+        "kind": "topic",
+        "words": "cargo container ship",
+        "v": 5
+      },
+      "published": "2026-12-13T23:48:42+00:00"
+    },
+    {
+      "key": "11d31bec38",
+      "lang": "en",
+      "title": "CATL inaugurates 6.9 GWh battery plant in Indonesia",
+      "outlets": 2,
+      "topics": [
+        "invest",
+        "useful"
+      ],
+      "countries": [
+        "indonesia"
+      ],
+      "official": false,
+      "latest": "2026-12-13T22:22:44+00:00",
+      "first": "2026-12-13T22:22:44+00:00",
+      "refs": [
+        {
+          "source": "pv magazine Australia",
+          "title": "CATL inaugurates 6.9 GWh battery plant in Indonesia",
+          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOUmwxcDVHU19kVno4dkFHcEVzNk5oek81R3Jmby1iWndLbm0tZlVZMFRBUkxqVjM0d09DOUtYQWRVTkhGeVFkYTN3YTZsaGZaY1NVSU8tSDQ0MTVMa3ZBMUxsS0lJV2p3eERISGR5dWg4NnZxR29BM3pValJkbmUzbklBeE1sRDhoMk9sM0ZvdnVFamZweU8zaElfSGJOVEE5OFdZ?oc=5"
+        },
+        {
+          "source": "The Star",
+          "title": "Indonesia’s President Prabowo opens CATL’s first S-E Asian battery cell plant",
+          "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPMDZ0MUdOTWs3VGdWc1IxYWVtTWUwNERWTU9YSlE2OGliWldha0Jvay1lbUhqcWl4cEZWOThkYzkta0prRGU3X3pnQk1qUm9HSXJvLXVmWkk3SmJpak5QZmNnRl9ocEpnRDdiTzd1bWlvdUhVeHhlYW1EWjBxUmpRR1kwTTdqM29NMnBjcHZjLTFQamtudThrUmdsbmpWTjNyUmJsdWNlZzcxWlpMV2ZGX2d1Z0pBdk1IUWszemN1T0IxMEVNMk9fVkFMdFduc190d19FTQ?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "title_km": "ប្រធានាធិបតីឥណ្ឌូណេស៊ី លោក Prabowo បើកសម្ពោធរោងចក្រអាគុយ ៦,៩ GWh ដំបូងរបស់ CATL នៅអាស៊ីអាគ្នេយ៍",
+      "title_en": "Indonesia’s President Prabowo Opens CATL’s First 6.9 GWh Battery Plant in Southeast Asia",
+      "brief_km": "ប្រធានាធិបតីឥណ្ឌូណេស៊ី លោក Prabowo បានបើកសម្ពោធរោងចក្រផលិតក្រឡាអាគុយដំបូងបង្អស់របស់ក្រុមហ៊ុន CATL (ក្រុមហ៊ុនផលិតអាគុយរបស់ចិន) នៅតំបន់អាស៊ីអាគ្នេយ៍។ រោងចក្រដែលស្ថិតនៅក្នុងប្រទេសឥណ្ឌូណេស៊ីមួយនេះ មានសមត្ថភាពផលិត ៦,៩ GWh។ ដោយសារប្រទេសឥណ្ឌូណេស៊ីជាសមាជិកអាស៊ាន ការបង្កើតរោងចក្រនេះអាចជួយពង្រីកសមត្ថភាពផលិតអាគុយនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
+      "brief_en": "Indonesian President Prabowo has officially opened CATL's (a Chinese battery manufacturer) first battery cell plant in Southeast Asia. Located in Indonesia, the new facility has a production capacity of 6.9 GWh. As Indonesia is a member of ASEAN, this plant may expand battery production capacity within the Southeast Asian region.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "battery factory production",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1742899273038-67ff67477663?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OHx8YmF0dGVyeSUyMGZhY3RvcnklMjBwcm9kdWN0aW9ufGVufDF8MHx8fDE3OTcyMDU5Mzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/rows-of-batteries-with-red-and-blue-terminals-CH7kRmyBQ4I?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Vanya Smythe",
+        "author_page": "https://unsplash.com/@nosmoke?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "Rows of batteries with red and blue terminals",
+        "kind": "topic",
+        "words": "battery factory production",
+        "v": 5
+      },
+      "published": "2026-12-13T23:48:42+00:00"
+    },
+    {
+      "key": "53307bf1e3",
+      "lang": "en",
+      "title": "Trump To Sign Vietnam Trade Deal At Miami G20 Summit As US Advances India Talks: Report",
+      "outlets": 5,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "vietnam"
+      ],
+      "official": false,
+      "latest": "2026-12-13T10:28:35+00:00",
+      "first": "2026-12-13T07:08:15+00:00",
+      "refs": [
+        {
+          "source": "Forbes Middle East",
+          "title": "Trump To Sign Vietnam Trade Deal At Miami G20 Summit As US Advances India Talks: Report",
+          "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNS1hyUlZic0hROXdKWnRCek5yVUhQaGZwV2FIQmRaS3Q0R0xMdjBMc0EzZTJHV1BFQ0Rjc1dxRFkwWUQ2SXVlOXNZeFpVV2IwMW92R2t4SHhQeERmUUtIUFpaV2lYUEZmYkx3NUVnS0VYekJVVndwaWphZ3NTM3Q2Z0pQcUpGbHoza2dDUDQyZnB1b3BIUjFKc2VvRTh0NHRVcE5xM0cwNXh2MkRrNmlQczhMLUxrd2x6YThMbUgtRlI5dmM?oc=5"
+        },
+        {
+          "source": "VnExpress International",
+          "title": "US to sign trade deal with Vietnam next week",
+          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNV1dyRl95aUpiV3Y4Nlpzb18wbVdGcUhubmJKLXItUG40WnFfeFp5UVVuOHRNQ2J4dkt2akFKeU5wWkE2alpGNi10cnNCM2E5SkZialJNSGp5bFlPWTFZZlhidHhEYW0xZm1NcTFCSEhpQ0N6endiUUNNM2Jma0U4alpUS3JoYjdNRkVyQjdQaERteDhWZTV2MkpPNXJtOEh0NHpCMTV3?oc=5"
+        },
+        {
+          "source": "Theinvestor",
+          "title": "President Trump expected to sign Vietnam trade deal during G20 summit: White House",
+          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQaHV0QVNNNHlwWDMycS1fVzlLQ29rSEdzTVlQT1JPM0I1cUsyaUtiN01rU1ZmZUc1YmlQbV9ZUUsySlFmdEM4dy05S2doY1hWcWR0Z3h4anBmUHktdm9DZDRfa0Y5aXAzSnYyNE5EbXpMalg3S2d1TXJDOEdZbmtoMGtkV25MVldjV1NmcFFhZjNqQWNHM2xRdHM3QS1XRC1BWXpkMkZjbWZBNmRZcFJHRGVGemloV2c?oc=5"
+        },
+        {
+          "source": "Straits Times – Asia",
+          "title": "Trump to sign trade deal with Vietnam during G-20 summit, White House says",
+          "link": "https://www.straitstimes.com/asia/se-asia/trump-to-sign-trade-deal-with-vietnam-during-g20-summit-white-house-says",
+          "snip": "US negotiators are making progress on a similar deal with India, US officials said."
+        },
+        {
+          "source": "Inquirer – Global Nation",
+          "title": "Trump to dine with Xi, meet Erdogan, sign Vietnam trade deal at G20",
+          "link": "https://globalnation.inquirer.net/352524/trump-to-dine-with-xi-meet-erdogan-sign-vietnam-trade-deal-at-g20",
+          "snip": "WASHINGTON, United States — President Donald Trump is expected to sign a trade deal with Vietnam, have a private dinner with Chinese President Xi Jinping and meet with Turkish President Recep Tayyip Erdogan when the…"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "merged": [
+        "5a8194c1b5"
+      ],
+      "photo_words": "none",
+      "photo_tried": 5,
+      "title_km": "លោក Trump នឹងចុះហត្ថលេខាលើកិច្ចព្រមព្រៀងពាណិជ្ជកម្មជាមួយវៀតណាម ក្នុងកិច្ចប្រជុំកំពូល G20",
+      "title_en": "Trump to sign trade deal with Vietnam at G20 summit",
+      "brief_km": "ប្រធានាធិបតីអាមេរិក Donald Trump ត្រូវបានរំពឹងថានឹងចុះហត្ថលេខាលើកិច្ចព្រមព្រៀងពាណិជ្ជកម្មជាមួយប្រទេសវៀតណាម នៅក្នុងកិច្ចប្រជុំកំពូល G20 នាពេលខាងមុខ នៅរមណីយដ្ឋានវាយកូនហ្គោលរបស់លោកក្នុងតំបន់ Miami។ ក្នុងអំឡុងកិច្ចប្រជុំកំពូលនោះ លោក Trump ក៏ត្រូវបានរំពឹងថានឹងមានអាហារពេលល្ងាចឯកជនជាមួយប្រធានាធិបតីចិន Xi Jinping និងជួបពិភាក្សាជាមួយប្រធានាធិបតីទួរគី Recep Tayyip Erdogan ផងដែរ។ មន្ត្រីអាមេរិកបានឱ្យដឹងកាលពីថ្ងៃសៅរ៍ថា អ្នកចរចាអាមេរិកក៏កំពុងសម្រេចបានការរីកចម្រើនលើកិច្ចព្រមព្រៀងស្រដៀងគ្នានេះជាមួយប្រទេសឥណ្ឌាផងដែរ។",
+      "brief_en": "US President Donald Trump is expected to sign a trade agreement with Vietnam during the upcoming G20 summit at his Miami-area golf resort. During the summit, Trump is also expected to have a private dinner with Chinese President Xi Jinping and meet with Turkish President Recep Tayyip Erdogan. US officials stated on Saturday that American negotiators are also making progress on a similar deal with India.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-13T07:48:48+00:00"
+    },
     {
       "key": "b523d641a8",
       "lang": "en",
@@ -92,7 +317,7 @@
         {
           "source": "Aaj English TV",
           "title": "FIA Rawalpindi | Cambodia Work Visa Fraud | Islamabad Arrest - Aaj News",
-          "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9DR01iQ01kVktFemdWZDVWZGlWczd1YzVHakc1SFhFaTg5UmV1aGJsd2N1R05FQWpOakF5T19ucFBtU1NVbGxPNURtMWnSAVNBVV95cUxNV1dOekI4dUljdEx0WnBuRHdmZGV0bGFaVFBlX2ZCbzY4eXVJTjdTdnhnRUtYekZIVTV3SVRlZi1sN1g3RWFsaE1VdU44VDZRNnVxOA?oc=5"
+          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZGstMnBkbFhWaUQxR3NmbUd2Ty1tSU1rQkN2MXlsMG9fcEU3dU5ERzdLaGw5REZfRFlPaXo0U0lfX1ZDZ19VWmtiR0F4Q3NGMHZJOTVYZS1MSzIyLUhJVmVFcVlxZFNUaUdRdElmTHNBa01NQTlHTlFSaGlSd3h2U2hOeDlXVG5PQmlZSzFjTXdOSlY4OGN2dEczN1luV3d1LUJuRWVn0gFTQVVfeXFMTVdXTnpCOHVJY3RMdFpwbkR3ZmRldGxhWlRQZV9mQm82OHl1SU43U3Z4Z0VLWHpGSFU1d0lUZWYtbDdYN0VhbGhNVXVOOFQ2UTZ1cTg?oc=5"
         },
         {
           "source": "| Associated Press Of Pakistan",
@@ -132,52 +357,56 @@
       "published": "2026-12-12T23:48:47+00:00"
     },
     {
-      "key": "53307bf1e3",
+      "key": "2478da462e",
       "lang": "en",
-      "title": "Trump to dine with Xi, meet Erdogan, sign Vietnam trade deal at G20",
-      "outlets": 3,
+      "title": "Early passengers praise fast, comfortable ECRL as analysts see economic boost for Terengganu",
+      "outlets": 2,
       "topics": [
         "economy"
       ],
-      "countries": [
-        "vietnam"
-      ],
+      "countries": [],
       "official": false,
-      "latest": "2026-12-13T07:08:15+00:00",
-      "first": "2026-12-13T07:08:15+00:00",
+      "latest": "2026-12-13T07:38:00+00:00",
+      "first": "2026-12-13T07:38:00+00:00",
       "refs": [
         {
-          "source": "Inquirer – Global Nation",
-          "title": "Trump to dine with Xi, meet Erdogan, sign Vietnam trade deal at G20",
-          "link": "https://globalnation.inquirer.net/352524/trump-to-dine-with-xi-meet-erdogan-sign-vietnam-trade-deal-at-g20",
-          "snip": "WASHINGTON, United States — President Donald Trump is expected to sign a trade deal with Vietnam, have a private dinner with Chinese President Xi Jinping and meet with Turkish President Recep Tayyip Erdogan when the…"
-        },
-        {
-          "source": "VnExpress – Business",
-          "title": "US to sign trade deal with Vietnam next week",
-          "link": "https://e.vnexpress.net/news/business/economy/us-to-sign-trade-deal-with-vietnam-next-week-5155579.html",
-          "snip": "U.S. President Donald ⁠Trump ⁠will sign a trade agreement with Vietnam during next ⁠week's G20 leaders' summit, U.S. officials said on Saturday."
-        },
-        {
           "source": "Straits Times – Asia",
-          "title": "Trump to sign trade deal with Vietnam during G-20 summit, White House says",
-          "link": "https://www.straitstimes.com/asia/se-asia/trump-to-sign-trade-deal-with-vietnam-during-g20-summit-white-house-says",
-          "snip": "US negotiators are making progress on a similar deal with India, US officials said."
+          "title": "Early passengers praise fast, comfortable ECRL as analysts see economic boost for Terengganu",
+          "link": "https://www.straitstimes.com/asia/se-asia/early-passengers-praise-fast-comfortable-ecrl-as-analysts-see-economic-boost-for-terengganu",
+          "snip": "Academics say the six ECRL stations in Terengganu could improve daily life and regional commerce."
+        },
+        {
+          "source": "The Star",
+          "title": "Early passengers praise fast, comfortable ECRL as analysts see economic boost for Terengganu",
+          "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPYTMwaEFYU3BKOE1pUXhmd1NSaDFmY01pSmtVNGNhT1ZEQjFtMjBScUR1U3d4UWw3elJJR2dfVjZxaDdvNi15T2pUaENkUWJoOXhqTTRNaTlrQzBjMlRMRG5wdTdLQ2MxWVZpNUFINHpCUnRmdURBNWVEbTZQTkNDeDlXaUtidnJ4UktrX1FQSE8yMkFzSlpaeW8zNjJIVkpJVlN4UTlOSWxCMEtWNm43WTYyaklrSmtkZ1kwUFd2Qmp4NTVzajdfYVBFeTc4VDBicnQzcTY5YlE?oc=5"
         }
       ],
       "media": [],
-      "region": "asia",
-      "global": false,
-      "photo_words": "none",
-      "photo_tried": 5,
-      "title_km": "លោក Trump នឹងចុះហត្ថលេខាលើកិច្ចព្រមព្រៀងពាណិជ្ជកម្មជាមួយវៀតណាម ក្នុងកិច្ចប្រជុំកំពូល G20",
-      "title_en": "Trump to sign trade deal with Vietnam at G20 summit",
-      "brief_km": "ប្រធានាធិបតីអាមេរិក Donald Trump ត្រូវបានរំពឹងថានឹងចុះហត្ថលេខាលើកិច្ចព្រមព្រៀងពាណិជ្ជកម្មជាមួយប្រទេសវៀតណាម នៅក្នុងកិច្ចប្រជុំកំពូល G20 នាពេលខាងមុខ នៅរមណីយដ្ឋានវាយកូនហ្គោលរបស់លោកក្នុងតំបន់ Miami។ ក្នុងអំឡុងកិច្ចប្រជុំកំពូលនោះ លោក Trump ក៏ត្រូវបានរំពឹងថានឹងមានអាហារពេលល្ងាចឯកជនជាមួយប្រធានាធិបតីចិន Xi Jinping និងជួបពិភាក្សាជាមួយប្រធានាធិបតីទួរគី Recep Tayyip Erdogan ផងដែរ។ មន្ត្រីអាមេរិកបានឱ្យដឹងកាលពីថ្ងៃសៅរ៍ថា អ្នកចរចាអាមេរិកក៏កំពុងសម្រេចបានការរីកចម្រើនលើកិច្ចព្រមព្រៀងស្រដៀងគ្នានេះជាមួយប្រទេសឥណ្ឌាផងដែរ។",
-      "brief_en": "US President Donald Trump is expected to sign a trade agreement with Vietnam during the upcoming G20 summit at his Miami-area golf resort. During the summit, Trump is also expected to have a private dinner with Chinese President Xi Jinping and meet with Turkish President Recep Tayyip Erdogan. US officials stated on Saturday that American negotiators are also making progress on a similar deal with India.",
+      "region": "western",
+      "global": true,
+      "title_km": "អ្នកដំណើរដំបូងៗសរសើរ ECRL ថាឆាប់រហ័ស និងមានផាសុកភាព ខណៈអ្នកវិភាគមើលឃើញការលើកស្ទួយសេដ្ឋកិច្ចនៅ Terengganu",
+      "title_en": "Early passengers praise fast, comfortable ECRL as analysts see economic boost for Terengganu",
+      "brief_km": "អ្នកដំណើរដំបូងៗបានសរសើរខ្សែរថភ្លើង East Coast Rail Link (ECRL) ថាមានល្បឿនលឿន និងមានផាសុកភាព។ ក្រុមអ្នកវិភាគមើលឃើញថា ខ្សែរថភ្លើងនេះនឹងផ្តល់ការលើកស្ទួយសេដ្ឋកិច្ចដល់តំបន់ Terengganu។ ក្រុមអ្នកសិក្សាស្រាវជ្រាវបានលើកឡើងថា ស្ថានីយ ECRL ចំនួន ៦ នៅក្នុងតំបន់ Terengganu អាចកែលម្អជីវភាពរស់នៅប្រចាំថ្ងៃ និងពាណិជ្ជកម្មក្នុងតំបន់។",
+      "brief_en": "Early passengers have praised the East Coast Rail Link (ECRL) for being fast and comfortable. Analysts see the rail project as an economic boost for Terengganu. Academics say that the six ECRL stations in Terengganu could improve daily life and regional commerce.",
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "published": "2026-12-13T07:48:48+00:00"
+      "photo_words": "passenger train",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1426086800127-2601510ca027?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8cGFzc2VuZ2VyJTIwdHJhaW58ZW58MXwwfHx8MTc5NzIwNTkzM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/white-train-with-the-distance-of-mountain-during-daytime-R1Zb58LmwIY?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Josh Nezon",
+        "author_page": "https://unsplash.com/@jnezon?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "white train with the distance of mountain during daytime",
+        "kind": "topic",
+        "words": "passenger train",
+        "v": 5
+      },
+      "published": "2026-12-13T23:48:42+00:00"
     },
     {
       "key": "e5a51b18e3",
@@ -422,8 +651,8 @@
         },
         {
           "source": "Vietnam.vn",
-          "title": "Vietnam exports its first 600 electric buses of a Vietnamese brand to Myanmar.",
-          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOS1lFd2VYOWlyQW45QURHUEtpYVRRdDh5RzI0TlNveV95VkNDSVpfWWhUREJEWGdQU3VOLVcyNDNuTUZnMUUwaHRzRDRuMm9jNi01OHJpdDdiVjdqY3JHUVVPcHVLSHktTzNYNnFQUGVzTXh0b2kyYlI1ZDJ2RjVfdEI3aDZFVU1iWllBWnRmaVhGMklpV0E?oc=5"
+          "title": "Vietnamese company exports batch of 600 electric buses to Myanmar.",
+          "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNMkhGYmlSQWttU2Ryc3cxWFpiR3dxeUt4MlVMTUNtRklxYTBJbDJDSWtDQmxLTmJWbjRaWnRMeVJ4V3FGZFVIQXp4bkJHSjJISUQ2QzF0VGNob0xtcFhfMnNxaFdCZFRxcUFhV3dPdVltV09OV1IzY0E5cjljYjFoX2l2Uk1ldEhobElnZmFuOA?oc=5"
         }
       ],
       "media": [],
@@ -7677,5 +7906,5 @@
       "photo_tried": 5
     }
   ],
-  "new": 0
+  "new": 4
 }
