@@ -692,3 +692,21 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   is Facebook's and cannot be changed by us. Fix: when a reader posts (or edits to) a Facebook /posts/ link that
   Facebook marks as video, the site shows a 12-second tip: copy the video's own link (tap the video → Share → Copy
   link) and edit the post. Video links show centred on black with «⛶ ពេញអេក្រង់».
+
+## 13 Dec evening (Mak's phone video 22:07 + screenshots)
+- ONE style for videos (Mak: "video posts must fit like posts with a photo"): Facebook videos/reels use Facebook's video
+  player WITHOUT its caption — with the caption Facebook ignores our width (~285 px of 380); without it the video fills
+  the card, wide or tall (tested 362/364 px). The reader's own words stay above. This changes the 6 Dec "full caption
+  visible" for VIDEO links only (posts with photos/text keep Facebook's caption) — told Mak; easy to undo.
+  Loading space = the video's shape (16:9, reels 9:16) so nothing jumps.
+- TikTok (Mak: "I thought it was the picture of the story"): TikTok gives websites no picture any more, but its own
+  player shows the cover — so the player now loads by itself when a TikTok post is at least half on screen (only the
+  ones a reader looks at; tap before that = play at once). The light card shows until the player has loaded.
+- Bayon full screen: YouTube's picture stays under the player until it has loaded (was 3–4 s of black); title moved
+  out (YouTube shows it) → one line credit + buttons, so the video is as big as the screen's shape allows (Shorts =
+  full width = 82% of an upright phone; filling 100% would cut the video's sides).
+- Phone tabs never squeeze (cut names «វិនិយោ…»): a long tab row swipes; home's 3 tabs still share the width.
+- The phone's Back button (Mak: "it closed the app"): every move between pages is kept in history — Back returns to the
+  previous page at its scroll position; full-screen players and the post box close first; switching tabs/topics on
+  the same page is not a new page. On Home: first Back = top + refresh («កំពុងផ្ទុកថ្មី…»), a second Back within 4 s
+  leaves (like Facebook). The page's own ← button does the same as the phone's Back.

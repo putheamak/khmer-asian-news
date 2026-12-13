@@ -96,9 +96,9 @@ html,body{overflow-x:clip}   /* nothing (e.g. a too-wide embed) may push the pag
 .feeds button[aria-pressed=true]{color:var(--ink)}
 .feeds button[aria-pressed=true]::after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:3px;border-radius:3px;background:var(--blue)}
 /* Phones (Mak, 10 Dec): all tabs fit the screen width — no hidden tab off the right edge */
-@media(max-width:600px){.feeds button{flex:1 1 0;min-width:0;padding:12px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+@media(max-width:600px){.feeds button{flex:1 0 auto;padding:12px 12px;white-space:nowrap;font-size:15px}   /* 13 Dec: no squeezed «វិនិយោ…» — the row swipes */
  .feeds button[aria-pressed=true]::after{left:10%;right:10%}.feeds button svg{display:none}}
-@media(max-width:380px){.feeds button{font-size:14px;padding:12px 2px}}
+@media(max-width:380px){.feeds button{font-size:14px;padding:12px 10px}}
 .post{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px 16px 6px;border-bottom:1px solid var(--line);cursor:pointer}
 .post:hover{background:color-mix(in srgb,var(--soft) 55%,transparent)}
 .av{width:44px;height:44px;border-radius:50%;flex:none}
@@ -120,6 +120,7 @@ a.eload{display:block;text-align:center;text-decoration:none}
 @keyframes fbshine{from{background-position:100% 0,0 0}to{background-position:-150% 0,0 0}}
 @media (prefers-reduced-motion:reduce){.fbx:not(.ready){animation:none}}.fbx.scaled{padding:8px 1px}.fbs{flex:none;max-width:none}.fbs>.fb-post,.fbs>.fb-video{display:block}.fbx .fbwait{align-self:center;color:#65676b;font-size:14px}.fbx .fb-post,.fbx .fb-video,.fbx>span,.fbx iframe{max-width:100%}
 .fbx a.eload{width:100%}
+.fbx.fv:not(.ready):not([style*=min-height]){min-height:0;aspect-ratio:16/9}.fbx.fr:not(.ready):not([style*=min-height]){min-height:0;aspect-ratio:9/16;max-height:80vh}
 .fbx.sx-tiktok:not(.ready){min-height:min(620px,calc((100vw - 40px) * 16 / 9 + 16px))}.fbx.sx-instagram:not(.ready){min-height:560px}.fbx.sx-telegram:not(.ready){min-height:260px}.fbx.sx-x:not(.ready){min-height:300px}.fbx.sx-threads:not(.ready){min-height:560px}
 .sxs{display:flex;justify-content:center;width:100%}.sxs iframe{border:0;display:block;background:transparent;border-radius:10px}
 .sx-tiktok iframe{width:min(100%,340px);aspect-ratio:9/16;height:auto;background:#000}
@@ -318,20 +319,22 @@ html,body{overscroll-behavior-y:contain}
 .byx{position:fixed;inset:0;z-index:15;background:#000;color:#eef0fa;--ink:#eef0fa;--mute:#b4bbd6;--line:#2b3150;--blue:#8fa8ff;--soft:#1a1f33;--bg:#000}
 .byxs{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
 .byxs::-webkit-scrollbar{display:none}
-.byxsl{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;box-sizing:border-box;padding:max(6px,env(safe-area-inset-top)) 0 max(4px,env(safe-area-inset-bottom))}
+.byxsl{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;box-sizing:border-box;padding:env(safe-area-inset-top) 0 max(2px,env(safe-area-inset-bottom))}
 .byxv{flex:1;min-height:0;width:100%;container-type:size;display:flex;align-items:center;justify-content:center}
 .byxfr{position:relative;background:#111;overflow:hidden;border-radius:10px}
 .tall .byxfr{width:min(100cqw,calc(100cqh * 9 / 16));height:min(100cqh,calc(100cqw * 16 / 9))}
 .wide .byxfr{width:min(100cqw,calc(100cqh * 16 / 9));height:min(100cqh,calc(100cqw * 9 / 16))}
 .byxfr .byplay{all:unset;cursor:pointer;display:block;width:100%;height:100%;position:relative}
 .byxfr img{width:100%;height:100%;object-fit:cover;display:block}
-.byxfr iframe{width:100%;height:100%;border:0;display:block}
-.byxb{width:min(100%,600px);box-sizing:border-box;padding:8px 12px 0;display:grid;gap:2px}
+.byxfr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;transition:opacity .25s}
+.byxfr iframe:not(.ld){opacity:0}   /* YouTube's picture stays until the player has loaded (13 Dec: 3–4 s of black) */
+.byxm{display:flex;gap:6px;align-items:baseline;min-width:0;white-space:nowrap;overflow:hidden}.byxm .bycr{overflow:hidden;text-overflow:ellipsis}
+.byxb{width:min(100%,600px);box-sizing:border-box;padding:4px 10px 0;display:grid;gap:0}
 .byxb .byt{font-size:15px;-webkit-line-clamp:2}
 .byxb .bycr{color:var(--mute)}
 .byx .actw{margin-top:2px}
 .byx .acts{display:flex;justify-content:space-between;max-width:none;margin:0;gap:2px}
-.byx .act{flex:1 1 0;min-width:0;flex-direction:column;gap:3px;padding:6px 2px;min-height:52px;border-radius:10px;color:var(--ink);font-size:12.5px}
+.byx .act{flex:1 1 0;min-width:0;flex-direction:column;gap:2px;padding:4px 2px;min-height:48px;border-radius:10px;color:var(--ink);font-size:12.5px}
 .byx .act span{min-width:0;max-width:100%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .byx .act svg{width:22px;height:22px;flex:none}
 .byx .act.like.on{color:var(--red)}
@@ -450,6 +453,8 @@ body.byxon .toast{bottom:auto;top:max(64px,calc(env(safe-area-inset-top) + 56px)
 .ttb .ttp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:26px;display:grid;place-items:center;box-shadow:0 0 0 2px rgba(255,255,255,.75)}
 .ttb .ttcap{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;color:#fff;font-size:13.5px;line-height:1.45;background:linear-gradient(transparent,rgba(0,0,0,.75));display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-align:left}
 .ttb .ttcap:empty{display:none}
+.ttl{position:absolute;left:0;right:0;top:8px;display:flex;justify-content:center;opacity:0;transition:opacity .3s;pointer-events:none}
+.ttl.on{opacity:1;pointer-events:auto}.ttl iframe{width:min(100%,340px);aspect-ratio:9/16;height:auto;border:0;border-radius:10px;background:#000}
 .ttb:not(:has(img:not([hidden]))){background:radial-gradient(120% 80% at 30% 20%,#25F4EE33,transparent 60%),radial-gradient(120% 80% at 80% 90%,#FE2C5533,transparent 60%),#111}
 .ttb:not(:has(img:not([hidden]))) .ttcap{top:auto;font-size:15px;-webkit-line-clamp:6;background:none}
 .byxfs{position:fixed;z-index:3;top:max(10px,env(safe-area-inset-top));right:10px;height:44px;padding:0 14px;border-radius:22px;border:0;background:rgba(40,46,70,.72);box-shadow:0 0 0 1px rgba(255,255,255,.18);color:#fff;font:inherit;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:6px}
@@ -1046,7 +1051,7 @@ Object.assign(T.en,{bayon:"Bayon",byTag:"A library of knowledge about Khmer and 
 const BYTOP=["science","space","history","economy","tech","discovery","health","sport"];
 let BY=null,BYD={show:[],hide:[]},BYMODE=null,BYT="",BYL="",BYREV=false,BYLOAD=null,BYLIST=[];
 function loadBayon(){if(BYLOAD)return BYLOAD;BYLOAD=Promise.all([fetch("bayon.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{videos:[]}).catch(()=>({videos:[]})),
-  API&&!TEST?api("/api/bayon").catch(()=>null):null]).then(([j,d])=>{BY=j.videos||[];if(d)BYD=d;BYLOAD=null;if((view==="bayon"||view==="saved")&&!thread)render()});return BYLOAD}
+  API&&!TEST?api("/api/bayon").catch(()=>null):null]).then(([j,d])=>{BY=j.videos||[];if(d)BYD={...d,show:d.show||[],hide:d.hide||[]};BYLOAD=null;if((view==="bayon"||view==="saved")&&!thread)render()});return BYLOAD}
 const byLive=v=>!BYD.hide.includes(v.id)&&(v.tier==="A"||BYD.show.includes(v.id));
 const byWait=v=>v.tier!=="A"&&!BYD.show.includes(v.id)&&!BYD.hide.includes(v.id);
 const byThumb=v=>`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
@@ -1086,7 +1091,7 @@ let BYX=null,BYXOBS=null,BYXAT=-1;
 const byPost=v=>({id:"by-"+v.id});
 function byxSlide(v,i){return `<section class="byxsl ${v.short?"tall":"wide"}" data-i="${i}" data-vid="${v.id}">
  <div class="byxv"><div class="byxfr"><button class="byplay" data-a="byxplay" data-i="${i}" aria-label="${esc(v.title)}"><img src="${byThumb(v)}" alt="" ${Math.abs(i-BYXAT)>2?'loading="lazy"':""} decoding="async"><span class="bypi">▶</span></button></div></div>
- <div class="byxb"><p class="byt">${esc(v.title)}</p>${byCredit(v)}<span class="muted small">${esc(t("bt_"+v.topic))} · ${byViews(v.views)} ${esc(t("byViews"))}</span>${acts(byPost(v),{noRp:1})}</div></section>`}
+ <div class="byxb"><div class="byxm">${byCredit(v)}<span class="muted small">· ${esc(t("bt_"+v.topic))}</span></div>${acts(byPost(v),{noRp:1})}</div></section>`}
 function byxOpen(list,start){if(!list||!list.length)return;byxClose(true);BYX=list.slice();BYXAT=Math.max(0,start|0);
  document.body.insertAdjacentHTML("beforeend",`<div class="byx" id="byx" role="dialog" aria-modal="true" aria-label="${esc(t("bayon"))}">
   <button class="byxc" data-a="byxclose" aria-label="${lang==="km"?"ត្រឡប់ក្រោយ":"Back"}">${svg("back")}</button><span class="byxn" id="byxn"></span>
@@ -1098,7 +1103,8 @@ function byxOpen(list,start){if(!list||!list.length)return;byxClose(true);BYX=li
  box.querySelectorAll(".byxsl").forEach(el=>BYXOBS.observe(el));byxPlay(BYXAT);box.focus&&box.setAttribute("tabindex","-1");box.focus&&box.focus({preventScroll:true})}
 function byxPlay(i){const box=document.getElementById("byxs");if(!box||!BYX||!BYX[i])return;BYXAT=i;
  box.querySelectorAll(".byxfr iframe").forEach(f=>{const sl=f.closest(".byxsl"),j=+sl.dataset.i;if(j!==i){const o=BYX[j];f.parentElement.innerHTML=`<button class="byplay" data-a="byxplay" data-i="${j}" aria-label="${esc(o.title)}"><img src="${byThumb(o)}" alt=""><span class="bypi">▶</span></button>`}});
- const fr=box.querySelector(`.byxsl[data-i="${i}"] .byxfr`);if(fr&&!fr.querySelector("iframe"))fr.innerHTML=byIframe(BYX[i]);
+ const fr=box.querySelector(`.byxsl[data-i="${i}"] .byxfr`);if(fr&&!fr.querySelector("iframe")){fr.insertAdjacentHTML("beforeend",byIframe(BYX[i]));
+  const f=fr.querySelector("iframe");if(f){f.addEventListener("load",()=>setTimeout(()=>f.classList.add("ld"),250));setTimeout(()=>f.classList.add("ld"),6000)}}
  const n=document.getElementById("byxn");if(n)n.textContent=(i+1)+" / "+BYX.length}
 function byxClose(quiet){const el=document.getElementById("byx");try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}if(BYXOBS){BYXOBS.disconnect();BYXOBS=null}byxDiscClose();
  if(el){el.remove();document.body.classList.remove("noscroll","byxon");if(!quiet&&history.state&&history.state.byx)try{history.back()}catch(e){}}BYX=null}
@@ -1107,7 +1113,7 @@ function byxDisc(id){byxDiscClose();const x=document.getElementById("byx");if(!x
  LIVEFOR=thread;CMQUIET=Date.now();liveComments()}
 function byxDiscClose(){const d=document.getElementById("byxd");if(d)d.remove();if(thread&&/^by-/.test(thread)){thread=null;replyTo=null;draft="";clearTimeout(CMLIVE);LIVEFOR=null}}
 function byxOpenId(vid){const v=(BY||[]).find(x=>x.id===vid&&byLive(x));if(!v)return false;const same=byDaily(BY.filter(byLive).filter(x=>!!x.short===!!v.short&&x.id!==vid));byxOpen([v].concat(same).slice(0,60),0);return true}
-addEventListener("popstate",()=>{if(document.getElementById("byx"))byxClose(true)});
+addEventListener("popstate",()=>{if(document.getElementById("byx")){byxClose(true);NAVSKIP=true}});let NAVSKIP=false;
 document.addEventListener("keydown",e=>{if(!document.getElementById("byx"))return;const box=document.getElementById("byxs");
  if(e.key==="Escape"){if(document.getElementById("byxd"))byxDiscClose();else byxClose();e.preventDefault();return}
  if(document.activeElement&&/TEXTAREA|INPUT/.test(document.activeElement.tagName))return;
@@ -1349,10 +1355,12 @@ function fbSDK(){return FBP||(FBP=new Promise((ok,no)=>{if(window.FB)return ok(w
 // shrunk to fit, so it is never cut off and stays centred (Mak, 6 Dec). Reels stay upright (at most 380 wide).
 // Turning a tablet/phone sideways re-fits it.
 function fbEmbed(el,link){const vid=/\/videos?\/|\/reel\/|fb\.watch|\/watch/.test(link),reel=/\/reel\//.test(link);
- const MIN=vid?220:350,avail=Math.max(200,el.clientWidth-2);let w=Math.min(avail,reel?380:vid?640:500),k=1;if(w<MIN){k=w/MIN;w=MIN}
+ const MIN=vid?220:350,avail=Math.max(200,el.clientWidth-2);let w=Math.min(avail,reel?560:vid?750:500),k=1;if(w<MIN){k=w/MIN;w=MIN}
  const H=fbHeights()[link];   // the height this post had last time on this phone: keep exactly that space (no jump)
  el.removeAttribute("data-auto");el.classList.remove("ready");el.style.minHeight=(H||el.offsetHeight)+"px";el.classList.add("on");el.dataset.link=link;el.dataset.fw=String(avail);el.classList.toggle("scaled",k<1);el.style.height="";
- const tag=vid?`<div class="fb-video" data-href="${esc(link)}" data-width="${w}" data-show-text="true" data-allowfullscreen="true" data-autoplay="false"></div>`
+ // 13 Dec (Mak: videos must fill the card like photos): Facebook's "video with caption" ignores our width (~285 px);
+ // without the caption it fills the card, wide or tall. The reader's own words stay above it.
+ const tag=vid?`<div class="fb-video" data-href="${esc(link)}" data-width="${w}" data-show-text="false" data-allowfullscreen="true" data-autoplay="false"></div>`
   :`<div class="fb-post" data-href="${esc(link)}" data-width="${w}" data-show-text="true"></div>`;
  // zoom (not transform): the browser shrinks the height too, so nothing is hidden or cut
  el.innerHTML=`<div class="fbs" style="width:${w}px${k<1?`;zoom:${k.toFixed(4)}`:""}">${tag}</div>`;
@@ -1447,11 +1455,20 @@ function ttFill(el,l){el.removeAttribute("data-auto");el.classList.add("on");con
   const img=el.querySelector(".ttb img"),cap=el.querySelector(".ttcap");if(!img)return done();
   if(cap&&d.title)cap.textContent=(d.author?"@"+d.author+" · ":"")+d.title;
   if(d.thumb){img.onload=()=>{img.hidden=false;done()};img.onerror=done;img.src=d.thumb}else done()});
- setTimeout(done,6000)}
+ setTimeout(done,6000);TTOBS.observe(el)}
+/* 13 Dec (Mak's video: "I thought it was the picture of the story"): TikTok gives no picture to websites any more, but
+   its own player shows the video's cover. So the player loads by itself once the post is at least half on screen (not
+   earlier — only the TikTok posts a reader actually looks at), fades in over the light card, and plays on tap. */
+const ttFrame=(id,auto)=>`<iframe src="https://www.tiktok.com/player/v1/${id}?autoplay=${auto?1:0}&description=1&music_info=1&rel=0&fullscreen_button=1" title="TikTok" scrolling="no" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+const TTOBS=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;TTOBS.unobserve(e.target);ttLoad(e.target,false)}),{threshold:.5});
+function ttLoad(el,auto){const b=el.querySelector(".ttb");if(!b||el.querySelector(".ttl"))return;const id=ttId(b.dataset.l);if(!id)return;
+ el.style.position="relative";b.insertAdjacentHTML("afterend",`<div class="ttl">${ttFrame(id,auto)}</div>`);
+ const L=el.querySelector(".ttl"),f=L.querySelector("iframe");const show=()=>{L.classList.add("on");b.style.visibility="hidden"};
+ f.addEventListener("load",()=>setTimeout(show,300));setTimeout(show,8000)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a=vfull],[data-a=vxdev],[data-a=ttplay]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
  if(b.dataset.a==="vfull")vxOpen(b.dataset.l,b.dataset.p);
  else if(b.dataset.a==="vxdev")vxDevice();
- else{const id=ttId(b.dataset.l);if(id)b.outerHTML=`<div class="sxs"><iframe src="https://www.tiktok.com/player/v1/${id}?autoplay=1&description=1&music_info=1&rel=0&fullscreen_button=1" title="TikTok" scrolling="no" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`}});
+ else{const el=b.closest(".fbx");if(el){TTOBS.unobserve(el);ttLoad(el,true)}}});
 // heights of Facebook posts drawn on this phone (newest 300), so the space is right before Facebook answers
 function fbHeights(link,h){let m={};try{m=JSON.parse(localStorage.getItem("kan_fbh")||"{}")}catch(e){}
  if(link===undefined)return m;m[link]=Math.round(h);const k=Object.keys(m);if(k.length>300)delete m[k[0]];try{localStorage.setItem("kan_fbh",JSON.stringify(m))}catch(e){}return m}
@@ -1846,7 +1863,8 @@ document.addEventListener("wheel",e=>{const f=e.target.closest&&e.target.closest
  document.addEventListener("mouseup",()=>{setTimeout(()=>{moved=false},0);f=null});
  document.addEventListener("click",e=>{if(moved&&e.target.closest&&e.target.closest(".feeds")){e.stopPropagation();e.preventDefault()}},true)})();
 let LIVEFOR=null;
-function render(){document.body.dataset.view=thread&&!/^by-/.test(thread)?"thread":view;if(thread!==LIVEFOR){LIVEFOR=thread;CMQUIET=Date.now();if(thread)liveComments();else clearTimeout(CMLIVE)}
+function render(){renderMain();navSync()}
+function renderMain(){document.body.dataset.view=thread&&!/^by-/.test(thread)?"thread":view;if(thread!==LIVEFOR){LIVEFOR=thread;CMQUIET=Date.now();if(thread)liveComments();else clearTimeout(CMLIVE)}
  const ta0=document.getElementById("cText");const hadF=ta0&&document.activeElement===ta0;const sel=ta0?[ta0.selectionStart,ta0.selectionEnd]:null;
  render2();
  if(!LIVE)document.querySelectorAll(".tgembed[data-tg]").forEach(el=>el.setAttribute("data-obs","1"));   // test mode: no Telegram
@@ -1905,7 +1923,8 @@ document.addEventListener("click",e=>{
  if(d.view){view=d.view;thread=null;topicF=null;if(view==="bayon")loadBayon();render();scrollTo(0,0);if(view==="mod"){MUSER=null;Promise.all([loadMod(),loadFlags(),loadBadges(),MTAB==="members"?loadMembers():null]).then(render)}return}
  if(d.feed){feed=d.feed;if(feed==="following")loadFollowing().then(render);render();return}
  if(d.topic){topicF=d.topic;view=view==="feeds"?"feeds":"feeds";thread=null;render();scrollTo(0,0);return}
- if(d.a==="back"){thread=null;replyTo=null;draft="";render();return}
+ if(d.a==="back"){if(history.state&&history.state.nav&&!history.state.root&&history.length>2){history.back();return}   // same as the phone's Back (13 Dec)
+  thread=null;replyTo=null;draft="";render();return}
  if(d.a==="clear"){topicF=null;render();return}
  if(d.a==="reply"){if(thread!==d.id){draft="";replyTo=null}thread=d.id;focusC=true;render();const el=document.getElementById("disc");if(el)el.scrollIntoView({block:"start"});return}
  if(d.c){comment(d.c,d.cid,d.pid);return}
@@ -1990,6 +2009,34 @@ function useSnap(){if(TEST)return false;try{const d=JSON.parse(localStorage.getI
  FLAGS={};for(const f of d.fl||[])if(f.state)FLAGS[f.key]=f.state;FLAGS._list=d.fl||[];EDITS=d.ed||{};PGC=d.pgc||{};PGI=d.pgi||[];mergePages(PGI);if(ME&&d.my)PROFC[ME.id]=d.my;return true}catch(e){return false}}
 // what is on screen (to redraw only when something really changed; redrawing reloads the Facebook posts)
 function screenSig(){return JSON.stringify([ME&&[ME.id,ME.name,ME.photo,ME.setup],UPOSTS.map(p=>[p.id,p.link,p.text,p.status,p.edited]),FPOSTS.map(p=>p.id),RADAR&&RADAR.updated,POSTS.length,Object.keys(EDITS).length])}
+/* The phone's Back button (Mak, 13 Dec: "it closed the app"). Every move between pages is kept in the browser's history:
+   Back returns to the previous page at the same scroll position. On Home, the first Back goes to the top and refreshes
+   (like Facebook); a second Back right after leaves the site. The full-screen players keep their own Back (closing). */
+const navNow=()=>({view,feed,topicF,thread:thread&&!/^by-/.test(thread)?thread:null,profileId,pageId,chat:typeof CHATID!=="undefined"?CHATID:null});
+let NAVLAST=null,NAVPOP=false,NAVHOME=0;
+function navSync(){if(NAVPOP||BOOTING&&!NAVLAST)return;const n=navNow(),k=JSON.stringify(n);
+ if(!NAVLAST){NAVLAST=k;try{history.replaceState({nav:n,root:1,y:0},"");history.pushState({nav:n,y:0},"")}catch(e){}return}
+ if(k===NAVLAST)return;
+ const was=JSON.parse(NAVLAST),tab=was.view===n.view&&!was.thread&&!n.thread&&was.profileId===n.profileId&&was.pageId===n.pageId;
+ try{const cur=history.state||{};
+  if(tab)history.replaceState({...cur,nav:n},"");   // switching tabs / topics on the same page is not a new page (like Facebook)
+  else{history.replaceState({...cur,y:scrollY},"");history.pushState({nav:n,y:0},"")}}catch(e){}NAVLAST=k}
+function navApply(n){view=n.view;feed=n.feed;topicF=n.topicF;thread=n.thread;profileId=n.profileId;pageId=n.pageId;if(typeof CHATID!=="undefined")CHATID=n.chat;
+ if(view==="profile"&&profileId&&typeof loadProfile==="function")loadProfile(profileId).then(()=>{if(view==="profile")render()}).catch(()=>{})}
+addEventListener("popstate",e=>{
+ if(NAVSKIP){NAVSKIP=false;return}                    // Back closed a full-screen player
+ if(CMP){CMP=null;drawComposer();try{history.pushState({nav:navNow(),y:scrollY},"")}catch(err){}return}   // Back closes the post box first
+ const st=e.state;
+ if(!st||st.root){                                   // Back on Home: top + refresh; a second Back within 4 s leaves
+  const home=navNow();
+  if(view==="home"&&!thread&&scrollY<40&&Date.now()-NAVHOME<4000){history.back();return}
+  if(view!=="home"||thread){view="home";thread=null;profileId=null;pageId=null}
+  NAVPOP=true;render();NAVPOP=false;scrollTo({top:0,behavior:"smooth"});NAVHOME=Date.now();
+  toast(lang==="km"?"កំពុងផ្ទុកថ្មី…":"Refreshing…");refreshAll().catch(()=>{});
+  try{history.pushState({nav:navNow(),y:0},"")}catch(err){}NAVLAST=JSON.stringify(navNow());return}
+ if(!st.nav)return;
+ NAVPOP=true;navApply(st.nav);render();NAVPOP=false;NAVLAST=JSON.stringify(navNow());
+ requestAnimationFrame(()=>scrollTo(0,st.y||0))});
 const SNAP=useSnap();let SIG0="";
 BOOTING=!thread&&!SNAP;render();
 if(LIVE&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
