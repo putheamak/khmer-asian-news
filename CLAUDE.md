@@ -1,7 +1,7 @@
 # Khmer-Asian News — notes for Claude
 
 - **Start of every session: read `RULES.md` (Mak's rules) and the newest `HANDOVER-*.md` before doing anything.**
-  Newest: `HANDOVER-2026-12-13.md` (Bayon player + share-from-anywhere done; Taprom domain waits for Mak to buy taprom.com), then the open list in `HANDOVER-2026-12-12.md`.
+  Newest: `HANDOVER-2026-12-14.md` (first: ⛶ on Facebook videos still fails for Mak; speed margin; Taprom domain), then `HANDOVER-2026-12-13.md` / `HANDOVER-2026-12-12.md`.
   Add every new rule Mak gives to `RULES.md` in the same session. Never undo a rule without asking Mak.
   Follow the "Lessons of 5 Dec 2026" in RULES.md: stories live on time, new looks new, no excuses, prove before
   saying "published".

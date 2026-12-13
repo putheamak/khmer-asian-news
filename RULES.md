@@ -733,3 +733,5 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Radar 13 Dec 18:47 published 0 stories: 3 new stories found, all 3 AI summaries failed the check twice (one fair:
   Khmer "will sign" vs English "expected to sign"; one wrong: «វិមានសេតវិមាន» IS the White House; two for background
   sentences not in the sources). Added official Khmer names for the White House, UN, EU, World Bank, IMF, ADB, WTO.
+- 14 Dec 00:47 (Mak): ⛶ on Facebook videos still not working for him (TikTok OK) although the live check passes —
+  first job of the next session (HANDOVER-2026-12-14.md). Speed margin (return visit first post vs 1.0 s) next.
