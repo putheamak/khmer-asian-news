@@ -723,3 +723,5 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   loaded" also hid the ⛶ player, which was never marked loaded. Fixed (marked on load, at most 4 s). Lesson: a check
   must prove the video is SEEN (opacity), not only its size — "Site screenshots" ONLY=fullscreen now presses ⛶ on real
   video posts and reports visible + size.
+- ⛶ takes the video's TRUE shape from how its player is drawn in the feed (live 13 Dec: RFI's /reel/ link holds a wide
+  video and got a tall frame — small video at the top). Wide → 84% of a computer screen; tall → full height.

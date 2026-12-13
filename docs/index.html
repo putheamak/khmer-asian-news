@@ -1422,7 +1422,7 @@ function vxSrc(l,plat,w){let m;
  if(plat==="tiktok"&&(m=ttId(l)))return `https://www.tiktok.com/player/v1/${m}?autoplay=1&description=1&music_info=1&rel=0&fullscreen_button=1`;
  if(plat==="instagram"&&(m=l.match(/instagram\.com\/(?:[\w.]+\/)?(?:reels?|tv)\/([\w-]+)/)))return `https://www.instagram.com/reel/${m[1]}/embed/`;
  return null}
-function vxOpen(l,plat){if(isShortL(l)){toast(t("pLoading"));return}byxClose(true);const tall=vxTall(l,plat);
+function vxOpen(l,plat,shape){if(isShortL(l)){toast(t("pLoading"));return}byxClose(true);const tall=shape?shape==="tall":vxTall(l,plat);
  document.body.insertAdjacentHTML("beforeend",`<div class="byx vx" id="byx" role="dialog" aria-modal="true" aria-label="${esc(t("pFull"))}">
   <button class="byxc" data-a="byxclose" aria-label="${lang==="km"?"ត្រឡប់ក្រោយ":"Back"}">${svg("back")}</button>
   <button class="byxfs" data-a="vxdev">⛶ ${esc(t("pFullDev"))}</button>
@@ -1468,7 +1468,9 @@ function ttLoad(el,auto){const b=el.querySelector(".ttb");if(!b||el.querySelecto
  const L=el.querySelector(".ttl"),f=L.querySelector("iframe");const show=()=>{L.classList.add("on");b.style.visibility="hidden"};
  f.addEventListener("load",()=>setTimeout(show,300));setTimeout(show,8000)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a=vfull],[data-a=vxdev],[data-a=ttplay]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
- if(b.dataset.a==="vfull")vxOpen(b.dataset.l,b.dataset.p);
+ if(b.dataset.a==="vfull"){   // the video's TRUE shape = how its player is drawn in the feed (a Facebook /reel/ link can be wide)
+  const c=b.closest(".ecard"),f=c&&c.querySelector(".fbx iframe,.ttl iframe,.sxs iframe"),r=f&&f.getBoundingClientRect();
+  vxOpen(b.dataset.l,b.dataset.p,r&&r.width>50&&r.height>50?(r.height>r.width*1.05?"tall":"wide"):null)}
  else if(b.dataset.a==="vxdev")vxDevice();
  else{const el=b.closest(".fbx");if(el){TTOBS.unobserve(el);ttLoad(el,true)}}});
 // heights of Facebook posts drawn on this phone (newest 300), so the space is right before Facebook answers
