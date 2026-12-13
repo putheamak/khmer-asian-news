@@ -450,6 +450,8 @@ body.byxon .toast{bottom:auto;top:max(64px,calc(env(safe-area-inset-top) + 56px)
 .ttb .ttp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:26px;display:grid;place-items:center;box-shadow:0 0 0 2px rgba(255,255,255,.75)}
 .ttb .ttcap{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;color:#fff;font-size:13.5px;line-height:1.45;background:linear-gradient(transparent,rgba(0,0,0,.75));display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-align:left}
 .ttb .ttcap:empty{display:none}
+.ttb:not(:has(img:not([hidden]))){background:radial-gradient(120% 80% at 30% 20%,#25F4EE33,transparent 60%),radial-gradient(120% 80% at 80% 90%,#FE2C5533,transparent 60%),#111}
+.ttb:not(:has(img:not([hidden]))) .ttcap{top:auto;font-size:15px;-webkit-line-clamp:6;background:none}
 .byxfs{position:fixed;z-index:3;top:max(10px,env(safe-area-inset-top));right:10px;height:44px;padding:0 14px;border-radius:22px;border:0;background:rgba(40,46,70,.72);box-shadow:0 0 0 1px rgba(255,255,255,.18);color:#fff;font:inherit;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:6px}
 .byx.vx .byxfr{background:#000}.byx.vx .byxb{text-align:center}.ehost{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pbadge{color:#fff;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;opacity:.45}.pbadge.on,.ehead .pbadge{opacity:1}
@@ -1427,11 +1429,21 @@ function vxDevice(){const x=document.getElementById("byx");if(!x)return;const rq
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement){try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}}});
 // TikTok picture + ▶ (Option B)
 const ttId=l=>{const m=String(l||"").match(/tiktok\.com\/@[\w.-]+\/(?:video|photo)\/(\d{8,25})/);return m?m[1]:null};
-function ttFacade(l){return `<button class="ttb" data-a="ttplay" data-l="${esc(l)}" aria-label="▶ TikTok"><img alt="" hidden decoding="async"><span class="ttp" aria-hidden="true">▶</span><span class="ttcap"></span></button>`}
+function ttFacade(l){return `<button class="ttb" data-a="ttplay" data-l="${esc(l)}" aria-label="▶ TikTok"><img alt="" hidden decoding="async" referrerpolicy="no-referrer"><span class="ttp" aria-hidden="true">▶</span><span class="ttcap"></span></button>`}
 const TTI={};
+// TikTok's oEmbed gives data-centres no picture (13 Dec, Posts check: only the embed code). The reader's own browser asks
+// TikTok first (TikTok allows it: CORS *), then our server; without a picture the card still shows @author + caption,
+// read from the text inside TikTok's own embed code.
+function ttText(html){try{const d=new DOMParser().parseFromString(String(html||""),"text/html"),sec=d.querySelector("blockquote section")||d.body;
+ const a=sec.querySelector("a[title^='@'],a[href*='/@']"),au=a?a.textContent.trim().replace(/^@/,""):"";if(a)a.remove();
+ sec.querySelectorAll("a[href*='/music/']").forEach(x=>x.remove());return {author:au,title:sec.textContent.replace(/\s+/g," ").trim().slice(0,220)}}catch(e){return {author:"",title:""}}}
+async function ttInfo(l){const own=await fetch("https://www.tiktok.com/oembed?url="+encodeURIComponent(l)).then(r=>r.ok?r.json():null).catch(()=>null);
+ if(own&&own.thumbnail_url)return {thumb:own.thumbnail_url,title:own.title||"",author:own.author_name||""};
+ const srv=await fetch(API+"/api/tt?url="+encodeURIComponent(l)).then(r=>r.ok?r.json():{}).catch(()=>({}));
+ const tx=ttText(own&&own.html);return {thumb:srv.thumb||null,title:srv.title||(own&&own.title)||tx.title,author:srv.author||(own&&own.author_name)||tx.author}}
 function ttFill(el,l){el.removeAttribute("data-auto");el.classList.add("on");const b=el.querySelector(".ttb");if(!b){el.innerHTML=ttFacade(l)}
  const done=()=>el.classList.add("ready");
- (TTI[l]=TTI[l]||fetch(API+"/api/tt?url="+encodeURIComponent(l.split("?")[0])).then(r=>r.ok?r.json():{}).catch(()=>({}))).then(d=>{
+ (TTI[l]=TTI[l]||ttInfo(l.split("?")[0])).then(d=>{
   const img=el.querySelector(".ttb img"),cap=el.querySelector(".ttcap");if(!img)return done();
   if(cap&&d.title)cap.textContent=(d.author?"@"+d.author+" · ":"")+d.title;
   if(d.thumb){img.onload=()=>{img.hidden=false;done()};img.onerror=done;img.src=d.thumb}else done()});

@@ -681,6 +681,13 @@ export async function tiktokInfo(link, ctx = { waitUntil: (p) => p }, fetcher = 
   let code = 0;
   const o = await fetcher("https://www.tiktok.com/oembed?url=" + encodeURIComponent(link), { headers: { "User-Agent": FB_UAS[0], Accept: "application/json" } })
     .then((r) => { code = r.status || 0; return r.ok ? r.json() : null; }).catch(() => { code = -1; return null; });
+  // TikTok often answers servers with only its embed code: take @author + caption from the code's own text
+  const sec = String((o && o.html) || "").match(/<section>([\s\S]*?)<\/section>/);
+  const txt = sec ? sec[1].replace(/<a[^>]*href="[^"]*\/music\/[\s\S]*?<\/a>/g, "").replace(/<a[^>]*title="@[^"]*"[^>]*>[\s\S]*?<\/a>/, "").replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "&").replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim() : "";
+  const au = sec && (sec[1].match(/title="@([\w.-]+)"/) || [])[1];
+  if (o && !o.title && txt) o.title = txt;
+  if (o && !o.author_name && au) o.author_name = au;
   const body = { code, thumb: (o && /^https:\/\//.test(o.thumbnail_url || "") && o.thumbnail_url) || null, title: String((o && o.title) || "").slice(0, 300),
     author: String((o && o.author_name) || "").slice(0, 80) };
   const res = json(body, 200, { "Cache-Control": `public, max-age=${body.thumb ? 21600 : 600}` });

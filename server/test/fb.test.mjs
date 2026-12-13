@@ -102,3 +102,13 @@ test("TikTok picture + title come from TikTok's oEmbed (Option B, 13 Dec)", asyn
   assert.ok(asked.startsWith("https://www.tiktok.com/oembed?url=https%3A%2F%2Fwww.tiktok.com%2F%40blockybeyond%2Fvideo%2F7451234567890123456"));
   await assert.rejects(() => tiktokInfo("https://evil.example/x", undefined, fetcher));
 });
+
+test("TikTok without a picture: @author + caption from the embed code", async () => {
+  const { tiktokInfo } = await import("../src/index.js");
+  const html = '<blockquote class="tiktok-embed" cite="x" data-video-id="1"><section><a target="_blank" title="@blockybeyond" href="https://www.tiktok.com/@blockybeyond">@blockybeyond</a> Learn AI before it learns you <a title="ai" href="https://www.tiktok.com/tag/ai">#ai</a> <a target="_blank" title="♬ original sound" href="https://www.tiktok.com/music/x-1">♬ original sound</a></section></blockquote>';
+  const fetcher = async () => ({ ok: true, status: 200, json: async () => ({ version: "1.0", type: "video", html }) });
+  const d = await (await tiktokInfo("https://www.tiktok.com/@blockybeyond/video/7451234567890123456", undefined, fetcher)).json();
+  assert.equal(d.thumb, null);
+  assert.equal(d.author, "blockybeyond");
+  assert.equal(d.title, "Learn AI before it learns you #ai");
+});

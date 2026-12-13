@@ -680,3 +680,8 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   Facebook's own embedded player ignores data-allowfullscreen (no ⛶ inside it) — that is why we add ours.
 - What is drawn INSIDE an app's frame (e.g. how Facebook crops a link picture, or a blank strip next to a photo in a
   Facebook photo post) is that app's own layout; we cannot move it. We control the box, its centring and full screen.
+- TikTok picture (13 Dec, Posts check): TikTok's oEmbed answers data-centres (Cloudflare, GitHub) with only its embed
+  code — no picture, no title. TikTok allows web pages to ask it directly (CORS *), so the READER'S browser asks TikTok
+  first, then our /api/tt; the picture loads with no referrer. Without a picture the card shows a TikTok-style
+  background, ▶ and "@author · caption" taken from the text of TikTok's embed code. The live screenshot job runs in a
+  data-centre, so whether readers' phones get the picture can only be seen on a real phone.
