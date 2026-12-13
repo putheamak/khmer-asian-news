@@ -441,7 +441,17 @@ body.byxon .toast{bottom:auto;top:max(64px,calc(env(safe-area-inset-top) + 56px)
 .tick{color:#fff;background:var(--blue);border-radius:50%;width:16px;height:16px;display:inline-grid;place-items:center;font-size:11px}
 .phos{background:var(--soft);border-radius:999px;padding:0 8px;font-size:12px}.held{font-size:13px;color:#9a5b00;margin:4px 0}
 .ecard{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:8px 0}.ehead{display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:13px}
-.ehead a{margin-left:auto;font-weight:600}.ehost{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ehead a{margin-left:auto;font-weight:600}
+.ehead .efs{all:unset;cursor:pointer;margin-left:auto;font-weight:600;color:var(--blue);padding:2px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;font-size:12.5px}
+.ehead .efs+a{margin-left:4px}
+/* TikTok (Option B, Mak 13 Dec): TikTok's own picture + ▶, the player only after a tap — same 9:16 box, never jumps */
+.ttb{all:unset;cursor:pointer;display:block;position:relative;width:min(100%,340px);aspect-ratio:9/16;margin:0 auto;background:#000;border-radius:10px;overflow:hidden}
+.ttb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ttb .ttp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:26px;display:grid;place-items:center;box-shadow:0 0 0 2px rgba(255,255,255,.75)}
+.ttb .ttcap{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;color:#fff;font-size:13.5px;line-height:1.45;background:linear-gradient(transparent,rgba(0,0,0,.75));display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-align:left}
+.ttb .ttcap:empty{display:none}
+.byxfs{position:fixed;z-index:3;top:max(10px,env(safe-area-inset-top));right:10px;height:44px;padding:0 14px;border-radius:22px;border:0;background:rgba(40,46,70,.72);box-shadow:0 0 0 1px rgba(255,255,255,.18);color:#fff;font:inherit;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.byx.vx .byxfr{background:#000}.byx.vx .byxb{text-align:center}.ehost{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pbadge{color:#fff;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;opacity:.45}.pbadge.on,.ehead .pbadge{opacity:1}
 .eload{width:100%;border:0;border-top:1px solid var(--line);background:var(--soft);padding:14px;cursor:pointer;font-weight:600}
 .ebox{border-top:1px solid var(--line)}.emf{display:block;width:100%;border:0}.emf.v{aspect-ratio:16/9}.emf.t{height:640px}.emf.f{height:560px;background:#fff}
@@ -1027,8 +1037,8 @@ Object.assign(T.en,{postAs:"Post as",cmtAs:"Comment as",asMe:"Me",pgManage:"Mana
 // ---- Bayon «បាយ័ន» (Mak, 12 Dec): video library of knowledge — YouTube's own player, loaded only when watched ----
 // Khmer wording by Claude — Mak to check
 // "Share from anywhere" (Mak, 13 Dec) — Khmer wording by Claude, Mak to check
-Object.assign(T.km,{fShare:"ផុសពីគ្រប់ទីកន្លែង",pPaste:"បិទភ្ជាប់",pHowFb:"របៀបផុសពី Facebook ដោយផ្ទាល់ (ប៊ូតុង «+ ផុសទៅ ខ្មែរ-អាស៊ី»)",pPasteNone:"មិនទាន់មានតំណបានចម្លងនៅឡើយទេ — សូមចុច «ចម្លងតំណ» នៅលើ Facebook សិន"});
-Object.assign(T.en,{fShare:"Share from anywhere",pPaste:"Paste",pHowFb:"How to share straight from Facebook (the \"+ Share to Khmer-Asian\" button)",pPasteNone:"No link copied yet — tap \"Copy link\" on Facebook first"});
+Object.assign(T.km,{pFull:"ពេញអេក្រង់",pFullDev:"ពេញអេក្រង់ទូរស័ព្ទ",fShare:"ផុសពីគ្រប់ទីកន្លែង",pPaste:"បិទភ្ជាប់",pHowFb:"របៀបផុសពី Facebook ដោយផ្ទាល់ (ប៊ូតុង «+ ផុសទៅ ខ្មែរ-អាស៊ី»)",pPasteNone:"មិនទាន់មានតំណបានចម្លងនៅឡើយទេ — សូមចុច «ចម្លងតំណ» នៅលើ Facebook សិន"});
+Object.assign(T.en,{pFull:"Full screen",pFullDev:"Whole screen",fShare:"Share from anywhere",pPaste:"Paste",pHowFb:"How to share straight from Facebook (the \"+ Share to Khmer-Asian\" button)",pPasteNone:"No link copied yet — tap \"Copy link\" on Facebook first"});
 Object.assign(T.km,{bayon:"បណ្ណាល័យបាយ័ន",byTag:"បណ្ណាល័យចំណេះដឹង អំពីខ្មែរ និងពិភពលោក",byShorts:"វីដេអូខ្លី",byDocs:"ឯកសារ",byAll:"ទាំងអស់",byKm:"ខ្មែរ",byEn:"English",bt_science:"វិទ្យាសាស្ត្រ",bt_space:"ផែនដី និងអវកាស",bt_history:"ប្រវត្តិសាស្ត្រ",bt_economy:"សេដ្ឋកិច្ច",bt_tech:"បច្ចេកវិទ្យា និង AI",bt_discovery:"ការរកឃើញ",bt_health:"សុខភាព",bt_sport:"ចំណេះដឹងកីឡា",byReview:"ពិនិត្យ",byShow:"បង្ហាញ",byHide:"លាក់",byNone:"មិនទាន់មានវីដេអូនៅឡើយទេ។ វីដេអូថ្មីៗមកដល់ក្រោយការរត់រ៉ាដាលើកក្រោយ។",byOn:"មើលនៅ YouTube",byViews:"ការមើល",byCredit:"វីដេអូរបស់",byReviewNote:"វីដេអូពីឆានែលកម្រិត B រង់ចាំការពិនិត្យ។ «បង្ហាញ» = ដាក់លើបាយ័ន · «លាក់» = មិនដាក់។"});
 Object.assign(T.en,{bayon:"Bayon",byTag:"A library of knowledge about Khmer and the world",byShorts:"Shorts",byDocs:"Documentaries",byAll:"All",byKm:"Khmer",byEn:"English",bt_science:"Science",bt_space:"Earth & space",bt_history:"History",bt_economy:"Economy",bt_tech:"Technology & AI",bt_discovery:"Discoveries",bt_health:"Health",bt_sport:"Sport knowledge",byReview:"Review",byShow:"Show",byHide:"Hide",byNone:"No videos yet. New videos arrive after the next radar run.",byOn:"Watch on YouTube",byViews:"views",byCredit:"Video by",byReviewNote:"Videos from tier-B channels wait for a check. Show = put on Bayon · Hide = keep off."});
 const BYTOP=["science","space","history","economy","tech","discovery","health","sport"];
@@ -1088,7 +1098,7 @@ function byxPlay(i){const box=document.getElementById("byxs");if(!box||!BYX||!BY
  box.querySelectorAll(".byxfr iframe").forEach(f=>{const sl=f.closest(".byxsl"),j=+sl.dataset.i;if(j!==i){const o=BYX[j];f.parentElement.innerHTML=`<button class="byplay" data-a="byxplay" data-i="${j}" aria-label="${esc(o.title)}"><img src="${byThumb(o)}" alt=""><span class="bypi">▶</span></button>`}});
  const fr=box.querySelector(`.byxsl[data-i="${i}"] .byxfr`);if(fr&&!fr.querySelector("iframe"))fr.innerHTML=byIframe(BYX[i]);
  const n=document.getElementById("byxn");if(n)n.textContent=(i+1)+" / "+BYX.length}
-function byxClose(quiet){const el=document.getElementById("byx");if(BYXOBS){BYXOBS.disconnect();BYXOBS=null}byxDiscClose();
+function byxClose(quiet){const el=document.getElementById("byx");try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}if(BYXOBS){BYXOBS.disconnect();BYXOBS=null}byxDiscClose();
  if(el){el.remove();document.body.classList.remove("noscroll","byxon");if(!quiet&&history.state&&history.state.byx)try{history.back()}catch(e){}}BYX=null}
 function byxDisc(id){byxDiscClose();const x=document.getElementById("byx");if(!x)return;thread=id;draft="";replyTo=null;
  x.insertAdjacentHTML("beforeend",`<div class="byxd" id="byxd" role="dialog" aria-label="${esc(t("reply"))}"><div class="byxdh"><b>${esc(t("reply"))}</b><button data-a="byxdclose" aria-label="Close">×</button></div>${tg(id)}</div>`);
@@ -1323,6 +1333,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")theatreClose()});
 function findUP(id){return [...UPOSTS,...MODQ,...((PROF&&PROF.posts)||[]),...((PROF&&PROF.reposted_posts)||[]),...Object.values(EMB)].find(x=>String(x.id)===String(id))}
 function loadEmbed(el,id){const p=findUP(id);if(!p)return;const box=document.getElementById("ec-"+p.id);if(!box)return;const plat=platformOf(p.link)||p.platform;
  if(plat==="facebook")return fbEmbed(el,p.link);
+ if(plat==="tiktok"&&ttId(p.link))return ttFill(el,p.link);
  if(SX[plat]&&sxSrc(p.link,plat))return sxEmbed(el,p.link,plat);
  const fr=embedFrame(p.link,plat);if(!fr)return;el.outerHTML=`<div class="ebox">${fr}</div>`;
  box.querySelectorAll(".tgembed[data-tg]").forEach(x=>{const sc=document.createElement("script");sc.async=true;sc.src="https://telegram.org/js/telegram-widget.js?22";sc.setAttribute("data-telegram-post",x.dataset.tg);sc.setAttribute("data-width","100%");sc.setAttribute("data-userpic","false");x.appendChild(sc);x.removeAttribute("data-tg")})}
@@ -1389,6 +1400,46 @@ addEventListener("message",e=>{let f=null;for(const k of SXT.keys()){if(!k.isCon
  else if(d["twttr.embed"]&&d["twttr.embed"].method==="twttr.private.resize"&&d["twttr.embed"].params&&d["twttr.embed"].params[0])h=+d["twttr.embed"].params[0].height;
  if(!(h>40&&h<5000))return;const st=SXT.get(f);f.style.height=Math.ceil(h)+"px";st.sized=true;
  if(st.shown){const hh=st.el.offsetHeight;if(hh>120)fbHeights(st.link,hh)}else st.arm()});
+
+/* Video posts from other apps (Mak, 13 Dec): a ⛶ "Full screen" button on every video post (Facebook videos/reels,
+   TikTok, Instagram reels; YouTube already opens in its theatre). It opens the same black full-screen player as Bayon:
+   the video as big as the screen allows (wide 16:9 or tall 9:16), Back/Esc closes, and «ពេញអេក្រង់ទូរស័ព្ទ» asks the
+   phone for the whole screen (and turns wide videos sideways where the phone allows). */
+const isVid=(l,plat)=>plat==="facebook"?/\/reels?\/|\/videos?\/|fb\.watch|\/watch|\/share\/[rv]\//.test(l):plat==="tiktok"?/\/video\/\d+|vt\.tiktok|vm\.tiktok|tiktok\.com\/t\//.test(l):plat==="instagram"?/\/(reels?|tv)\/|\/share\/reel\//.test(l):false;
+const vxTall=(l,plat)=>plat==="tiktok"||plat==="instagram"||/\/reels?\/|\/share\/r\//.test(l);
+function vxSrc(l,plat,w){let m;
+ if(plat==="facebook")return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(l)}&show_text=false&autoplay=true&allowfullscreen=true&width=${Math.max(220,Math.round(w))}`;
+ if(plat==="tiktok"&&(m=ttId(l)))return `https://www.tiktok.com/player/v1/${m}?autoplay=1&description=1&music_info=1&rel=0&fullscreen_button=1`;
+ if(plat==="instagram"&&(m=l.match(/instagram\.com\/(?:[\w.]+\/)?(?:reels?|tv)\/([\w-]+)/)))return `https://www.instagram.com/reel/${m[1]}/embed/`;
+ return null}
+function vxOpen(l,plat){if(isShortL(l)){toast(t("pLoading"));return}byxClose(true);const tall=vxTall(l,plat);
+ document.body.insertAdjacentHTML("beforeend",`<div class="byx vx" id="byx" role="dialog" aria-modal="true" aria-label="${esc(t("pFull"))}">
+  <button class="byxc" data-a="byxclose" aria-label="${lang==="km"?"ត្រឡប់ក្រោយ":"Back"}">${svg("back")}</button>
+  <button class="byxfs" data-a="vxdev">⛶ ${esc(t("pFullDev"))}</button>
+  <div class="byxs" id="byxs"><section class="byxsl ${tall?"tall":"wide"}"><div class="byxv"><div class="byxfr" id="vxfr"></div></div>
+  <div class="byxb"><a class="small" href="${esc(l)}" rel="noopener nofollow ugc" target="_blank" style="color:var(--blue)">${esc(t("pOpen"))} ↗</a></div></section></div></div>`);
+ document.body.classList.add("noscroll","byxon");try{history.pushState({byx:1},"")}catch(e){}
+ const fr=document.getElementById("vxfr"),src=vxSrc(l,plat,fr.getBoundingClientRect().width);
+ if(src)fr.innerHTML=`<iframe src="${esc(src)}" title="${esc((PLAT[plat]||PLAT.web)[0])}" scrolling="no" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`}
+function vxDevice(){const x=document.getElementById("byx");if(!x)return;const rq=x.requestFullscreen||x.webkitRequestFullscreen;
+ if(!rq){toast(lang==="km"?"ទូរស័ព្ទនេះមិនអនុញ្ញាតទេ — វីដេអូបានពេញអេក្រង់ហើយ":"This phone does not allow it — the video already fills the screen");return}
+ Promise.resolve(rq.call(x)).then(()=>{const wide=x.querySelector(".byxsl.wide");if(wide&&screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").catch(()=>{})}).catch(()=>{})}
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement){try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}}});
+// TikTok picture + ▶ (Option B)
+const ttId=l=>{const m=String(l||"").match(/tiktok\.com\/@[\w.-]+\/(?:video|photo)\/(\d{8,25})/);return m?m[1]:null};
+function ttFacade(l){return `<button class="ttb" data-a="ttplay" data-l="${esc(l)}" aria-label="▶ TikTok"><img alt="" hidden decoding="async"><span class="ttp" aria-hidden="true">▶</span><span class="ttcap"></span></button>`}
+const TTI={};
+function ttFill(el,l){el.removeAttribute("data-auto");el.classList.add("on");const b=el.querySelector(".ttb");if(!b){el.innerHTML=ttFacade(l)}
+ const done=()=>el.classList.add("ready");
+ (TTI[l]=TTI[l]||fetch(API+"/api/tt?url="+encodeURIComponent(l.split("?")[0])).then(r=>r.ok?r.json():{}).catch(()=>({}))).then(d=>{
+  const img=el.querySelector(".ttb img"),cap=el.querySelector(".ttcap");if(!img)return done();
+  if(cap&&d.title)cap.textContent=(d.author?"@"+d.author+" · ":"")+d.title;
+  if(d.thumb){img.onload=()=>{img.hidden=false;done()};img.onerror=done;img.src=d.thumb}else done()});
+ setTimeout(done,6000)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a=vfull],[data-a=vxdev],[data-a=ttplay]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+ if(b.dataset.a==="vfull")vxOpen(b.dataset.l,b.dataset.p);
+ else if(b.dataset.a==="vxdev")vxDevice();
+ else{const id=ttId(b.dataset.l);if(id)b.outerHTML=`<div class="sxs"><iframe src="https://www.tiktok.com/player/v1/${id}?autoplay=1&description=1&music_info=1&rel=0&fullscreen_button=1" title="TikTok" scrolling="no" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`}});
 // heights of Facebook posts drawn on this phone (newest 300), so the space is right before Facebook answers
 function fbHeights(link,h){let m={};try{m=JSON.parse(localStorage.getItem("kan_fbh")||"{}")}catch(e){}
  if(link===undefined)return m;m[link]=Math.round(h);const k=Object.keys(m);if(k.length>300)delete m[k[0]];try{localStorage.setItem("kan_fbh",JSON.stringify(m))}catch(e){}return m}
@@ -1415,7 +1466,7 @@ async function fixFbCard(el,id){const waits=[0,4000,10000,25000];let real=null;
    if(r&&r.post&&!isShortL(r.post.link)){real=r.post.link;break}}catch(e){}}
  const p=findUP(id);if(real){if(p)p.link=real;[...UPOSTS,...((PROF&&PROF.posts)||[])].forEach(x=>{if(String(x.id)===String(id))x.link=real});
   el.removeAttribute("data-fixfb");const rp=platformOf(real);if(p)p.platform=rp;
-  if(el.isConnected){if(rp==="facebook")fbEmbed(el,real);else if(SX[rp]&&sxSrc(real,rp)){el.className="fbx sx sx-"+rp;sxEmbed(el,real,rp)}else el.outerHTML=`<a class="eload" href="${esc(real)}" rel="noopener nofollow ugc" target="_blank">↗ ${esc(t("pOpenOn"))} ${esc((PLAT[rp]||PLAT.web)[0])}</a>`}return}
+  if(el.isConnected){if(rp==="facebook")fbEmbed(el,real);else if(rp==="tiktok"&&ttId(real)){el.className="fbx sx sx-tiktok";el.innerHTML=ttFacade(real);ttFill(el,real)}else if(SX[rp]&&sxSrc(real,rp)){el.className="fbx sx sx-"+rp;sxEmbed(el,real,rp)}else el.outerHTML=`<a class="eload" href="${esc(real)}" rel="noopener nofollow ugc" target="_blank">↗ ${esc(t("pOpenOn"))} ${esc((PLAT[rp]||PLAT.web)[0])}</a>`}return}
  if(el.isConnected){const link=p?p.link:"",nm=(PLAT[platformOf(link)]||PLAT.web)[0];el.outerHTML=`<a class="eload" href="${esc(link)}" rel="noopener nofollow ugc" target="_blank">↗ ${esc(t("pOpenOn"))} ${esc(nm)}</a>`}}
 new MutationObserver(()=>{clearTimeout(watchAuto.t);watchAuto.t=setTimeout(watchAuto,60)}).observe(document.documentElement,{childList:true,subtree:true});
 
@@ -1443,8 +1494,9 @@ function embedCard(p){if(!p.link)return "";let plat=p.platform||"web";if(plat===
  // playlist (Mak, 6 Dec): YouTube's own player opens by itself near the screen (picture + title shown), plays on ▶
  if(pl)return `<div class="ecard yt"><div class="ytl" data-ytl="${esc(pl)}"><button class="ythumb ypl" data-a="theatre" data-l="${esc(pl)}" aria-label="▶ ${esc(t("pTap"))} · YouTube ${esc(t("pPlaylist"))}"><span class="ybig" aria-hidden="true">▶</span><span class="ylogo">YouTube · ${ic("list")}${esc(t("pPlaylist"))}</span></button></div></div>`;
  if(yt)return `<div class="ecard yt" id="ec-${p.id}"><button class="ythumb" data-a="theatre" data-v="${esc(yt)}" aria-label="▶ ${esc(t("pTap"))} · YouTube"><img src="https://i.ytimg.com/vi/${esc(yt)}/hqdefault.jpg" alt="" loading="lazy"><span class="ybig" aria-hidden="true">▶</span><span class="ylogo">YouTube</span></button></div>`;
- return `<div class="ecard" id="ec-${p.id}"><div class="ehead"><span class="pbadge" style="background:${col}">${esc(nm)}</span><span class="ehost">${esc(host)}</span><a href="${esc(p.link)}" rel="noopener nofollow ugc" target="_blank">${esc(t("pOpen"))} ↗</a></div>
+ return `<div class="ecard" id="ec-${p.id}"><div class="ehead"><span class="pbadge" style="background:${col}">${esc(nm)}</span><span class="ehost">${esc(host)}</span>${isVid(p.link,plat)?`<button class="efs" data-a="vfull" data-l="${esc(p.link)}" data-p="${plat}" aria-label="${esc(t("pFull"))}">⛶ ${esc(t("pFull"))}</button>`:""}<a href="${esc(p.link)}" rel="noopener nofollow ugc" target="_blank">${esc(t("pOpen"))} ↗</a></div>
   ${plat==="bluesky"?`<div class="bskx" data-bsky="${esc(p.link)}"><span class="fbwait">${esc(t("pLoading"))}</span></div>`:isShortL(p.link)&&/^\d+$/.test(String(p.id))?`<div class="fbx ${shortCls(p.link)}" data-fixfb="${p.id}"><span class="fbwait">${esc(t("pLoading"))}</span></div>`
+   :plat==="tiktok"&&ttId(p.link)?`<div class="fbx sx sx-tiktok" data-auto="${p.id}">${ttFacade(p.link)}</div>`
    :SX[plat]&&sxSrc(p.link,plat)?`<div class="fbx sx sx-${plat}" data-auto="${p.id}"${fbHeights()[p.link]?` style="min-height:${fbHeights()[p.link]}px"`:""}><span class="fbwait">${esc(t("pLoading"))}</span></div>`
    :canEmbed&&plat==="facebook"?`<div class="fbx ${/\/reel\//.test(p.link)?"fr":/\/videos?\/|fb\.watch|\/watch/.test(p.link)?"fv":"fp"}" data-auto="${p.id}"${fbHeights()[p.link]?` style="min-height:${fbHeights()[p.link]}px"`:""}><span class="fbwait">${esc(t("pLoading"))}</span></div>`
    :canEmbed?`<button class="eload" data-a="embed" data-id="${p.id}">▶ ${esc(t("pTap"))} · ${esc(nm)}</button>`

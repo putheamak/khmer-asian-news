@@ -668,3 +668,15 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Lesson (13 Dec, live speed check failed: layout jumps 0.211 > 0.1): a post whose short link is still being repaired
   must already have the space of its app's player (shortCls: TikTok/Instagram/Facebook reel/video/post). A 120 px box
   that became a 620 px TikTok player pushed the page down. Reproduced locally 0.226 → 0 after the fix.
+- TikTok = Option B (Mak, 13 Dec 16:01): TikTok posts show TikTok's own picture (+ "@author · title") with ▶; the heavy
+  TikTok player (~1.7 MB, page busy ~4 s) loads only after a tap, in the same 9:16 box (no jump). Picture + title from
+  TikTok's official oEmbed via GET /api/tt?url= (post server, cached 6 h); the picture stays on TikTok's servers, like
+  YouTube's own picture (MEDIA_POLICY: never re-hosted).
+- Full screen for every video post (Mak, 13 Dec): a «⛶ ពេញអេក្រង់» button in the card header of Facebook videos/reels
+  (incl. share/v, share/r), TikTok and Instagram reels (YouTube already opens in its theatre). It opens the Bayon-style
+  black player, the video as big as the screen allows (measured: tall videos 82% of an upright phone, Facebook video
+  68% of a sideways phone, 88% of a computer screen), Back/Esc closes; «ពេញអេក្រង់ទូរស័ព្ទ» asks the phone for the whole
+  screen and turns wide videos sideways where the phone allows (Android; iPhone keeps the in-page full screen).
+  Facebook's own embedded player ignores data-allowfullscreen (no ⛶ inside it) — that is why we add ours.
+- What is drawn INSIDE an app's frame (e.g. how Facebook crops a link picture, or a blank strip next to a photo in a
+  Facebook photo post) is that app's own layout; we cannot move it. We control the box, its centring and full screen.

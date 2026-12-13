@@ -90,3 +90,15 @@ test("short links of other apps are turned into the real post address", async ()
   assert.equal(platformOf("https://whatsapp.com/channel/0029VaAbc"), "whatsapp");
   assert.equal(await resolveLink("https://vt.tiktok.com/unknown/", fetcher, 1), "https://vt.tiktok.com/unknown/");   // not found: kept, tried again later
 });
+
+test("TikTok picture + title come from TikTok's oEmbed (Option B, 13 Dec)", async () => {
+  const { tiktokInfo } = await import("../src/index.js");
+  let asked = "";
+  const fetcher = async (u) => { asked = u; return { ok: true, json: async () => ({ thumbnail_url: "https://p16-sign.tiktokcdn-us.com/a.jpeg", title: "Learn AI", author_name: "blockybeyond" }) }; };
+  const r = await tiktokInfo("https://www.tiktok.com/@blockybeyond/video/7451234567890123456?_r=1", undefined, fetcher);
+  const d = await r.json();
+  assert.equal(d.thumb, "https://p16-sign.tiktokcdn-us.com/a.jpeg");
+  assert.equal(d.author, "blockybeyond");
+  assert.ok(asked.startsWith("https://www.tiktok.com/oembed?url=https%3A%2F%2Fwww.tiktok.com%2F%40blockybeyond%2Fvideo%2F7451234567890123456"));
+  await assert.rejects(() => tiktokInfo("https://evil.example/x", undefined, fetcher));
+});

@@ -168,6 +168,7 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   if (m === "GET" && p === "/api/announcements") return announcements(env);
   if (m === "GET" && p === "/api/story-flags") return storyFlags(env);
   if (m === "GET" && p === "/api/counts") return counts(env);
+  if (m === "GET" && p === "/api/tt") return tiktokInfo(url.searchParams.get("url"), ctx);   // TikTok picture + title (13 Dec)
   if (m === "GET" && p === "/api/pages") return pageCounts(env);
   if (m === "GET" && p === "/api/bayon") return bayonList(env);
   let mm;
@@ -664,6 +665,26 @@ export async function resolveLink(link, fetcher = fetch, tries = 3, pause = 1200
     if (i < tries - 1) await new Promise((r) => setTimeout(r, pause * (i + 1)));
   }
   return link;
+}
+
+// TikTok posts show TikTok's own picture + ▶ and load the heavy player only on tap (Mak, 13 Dec: "Option B").
+// The picture comes from TikTok's official oEmbed and stays on TikTok's servers (like YouTube's own picture);
+// answers are kept 6 hours in Cloudflare's cache (TikTok's picture addresses expire after a while).
+export const TT_VIDEO = /^https:\/\/www\.tiktok\.com\/@[\w.-]+\/(video|photo)\/\d{8,25}$/;
+export async function tiktokInfo(link, ctx = { waitUntil: (p) => p }, fetcher = fetch) {
+  link = String(link || "").split("?")[0];
+  if (!TT_VIDEO.test(link)) throw fail("not a TikTok video address");
+  const key = new Request("https://cache.khmerasian/tt/" + link.split("/").pop());
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  const hit = cache && (await cache.match(key));
+  if (hit) return new Response(hit.body, hit);          // a copy: cached answers cannot take the CORS headers
+  const o = await fetcher("https://www.tiktok.com/oembed?url=" + encodeURIComponent(link), { headers: { "User-Agent": FB_UAS[0] } })
+    .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const body = { thumb: (o && /^https:\/\//.test(o.thumbnail_url || "") && o.thumbnail_url) || null, title: String((o && o.title) || "").slice(0, 300),
+    author: String((o && o.author_name) || "").slice(0, 80) };
+  const res = json(body, 200, { "Cache-Control": `public, max-age=${body.thumb ? 21600 : 600}` });
+  if (cache) ctx.waitUntil(cache.put(key, res.clone()));
+  return res;
 }
 
 // ---------- reader photos / videos ("Import files", 6 Dec) ----------
