@@ -266,10 +266,13 @@ html,body{overscroll-behavior-y:contain}
 .byrow .tchip{flex:none}
 .bysep{flex:none;width:1px;background:var(--line);margin:4px 2px}
 .byrev{color:#8a5a00}
-.bys{height:min(76vh,760px);overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;margin-top:6px}
-.bys::-webkit-scrollbar{display:none}
-.bysl{height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;gap:8px;padding:4px 16px 12px;box-sizing:border-box}
-.bysl .byfr{flex:1;min-height:0;aspect-ratio:9/16;max-width:100%;background:#000;border-radius:16px;overflow:hidden;position:relative}
+/* Bayon browse (Mak, 13 Dec): covers in a grid on every screen (2 per row on phones, 3 from 700px); tapping one opens
+   the full-screen player below — one video per screen like Reels/TikTok. */
+.bys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;padding:10px 12px;margin-top:2px}
+.bysl{display:grid;gap:4px;align-content:start}
+.bysl .byfr{width:100%;aspect-ratio:9/16;background:#000;border-radius:12px;overflow:hidden;position:relative}
+.bysl .byt{font-size:14px}
+@media(max-width:699px){.bysl .bypi{width:46px;height:46px;font-size:18px}.byg{grid-template-columns:1fr;gap:16px}}
 .byfr .byplay{all:unset;cursor:pointer;display:block;width:100%;height:100%;position:relative}
 .byfr img{width:100%;height:100%;object-fit:cover;display:block}
 .byfr iframe{width:100%;height:100%;border:0;display:block}
@@ -289,12 +292,58 @@ html,body{overscroll-behavior-y:contain}
    cannot swipe them sideways). Phones keep the swipe player and the sliding chips. */
 @media(min-width:700px){
  .bys,.byg{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px;padding:10px 16px}   /* same lines on both pages (Mak, 12 Dec) */
- .bys{height:auto;overflow:visible;scroll-snap-type:none;display:grid}
  .byc .byt{font-size:14.5px}
- .bysl{height:auto;padding:0;align-items:stretch;gap:6px}
- .bysl .byfr{flex:none;width:100%;aspect-ratio:9/16;border-radius:12px}
- .bysl .byinfo{max-width:none}
  .bysl .bypi{width:52px;height:52px;font-size:20px}
+}
+.bysv{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;align-items:start}
+.bysv>.byplay{all:unset;cursor:pointer;position:relative;display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}
+.bysv>.byplay img{width:100%;height:100%;object-fit:cover;display:block}.bysv .bypi{width:36px;height:36px;font-size:14px}
+.bysv .byt{font-size:15px}
+/* Full-screen player (Mak, 13 Dec): one video per screen, portrait and landscape, swipe up/down for the next one.
+   The video is as big as the screen allows (container units keep 9:16 / 16:9 exact); below it the title, credit and
+   the post buttons. Short landscape screens (phones turned sideways) put the text and buttons beside the video. */
+.byx{position:fixed;inset:0;z-index:15;background:#000;color:#eef0fa;--ink:#eef0fa;--mute:#b4bbd6;--line:#2b3150;--blue:#8fa8ff;--soft:#1a1f33;--bg:#000}
+.byxs{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.byxs::-webkit-scrollbar{display:none}
+.byxsl{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;box-sizing:border-box;padding:max(6px,env(safe-area-inset-top)) 0 max(4px,env(safe-area-inset-bottom))}
+.byxv{flex:1;min-height:0;width:100%;container-type:size;display:flex;align-items:center;justify-content:center}
+.byxfr{position:relative;background:#111;overflow:hidden;border-radius:10px}
+.tall .byxfr{width:min(100cqw,calc(100cqh * 9 / 16));height:min(100cqh,calc(100cqw * 16 / 9))}
+.wide .byxfr{width:min(100cqw,calc(100cqh * 16 / 9));height:min(100cqh,calc(100cqw * 9 / 16))}
+.byxfr .byplay{all:unset;cursor:pointer;display:block;width:100%;height:100%;position:relative}
+.byxfr img{width:100%;height:100%;object-fit:cover;display:block}
+.byxfr iframe{width:100%;height:100%;border:0;display:block}
+.byxb{width:min(100%,600px);box-sizing:border-box;padding:8px 12px 0;display:grid;gap:2px}
+.byxb .byt{font-size:15px;-webkit-line-clamp:2}
+.byxb .bycr{color:var(--mute)}
+.byx .actw{margin-top:2px}
+.byx .acts{display:flex;justify-content:space-between;max-width:none;margin:0;gap:2px}
+.byx .act{flex:1 1 0;min-width:0;flex-direction:column;gap:3px;padding:6px 2px;min-height:52px;border-radius:10px;color:var(--ink);font-size:12.5px}
+.byx .act span{min-width:0;max-width:100%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.byx .act svg{width:22px;height:22px;flex:none}
+.byx .act.like.on{color:var(--red)}
+.byx .share{justify-content:center}
+.byx .share a,.byx .share button{color:var(--ink)}
+.byxc{position:fixed;z-index:3;top:max(10px,env(safe-area-inset-top));left:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;cursor:pointer}
+body.byxon .toast{bottom:auto;top:max(64px,calc(env(safe-area-inset-top) + 56px))}
+.byxc svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.byxc,.byxn{background:rgba(40,46,70,.72);box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.byxn{position:fixed;z-index:3;top:max(16px,env(safe-area-inset-top));right:14px;font-size:13px;color:#cfd4ea;background:rgba(0,0,0,.55);padding:3px 10px;border-radius:999px}
+.byxd{position:fixed;z-index:4;left:0;right:0;bottom:0;max-height:72dvh;overflow:auto;background:#12162a;border-radius:16px 16px 0 0;padding:4px 14px max(14px,env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+.byxdh{position:sticky;top:0;background:#12162a;display:flex;justify-content:space-between;align-items:center;padding:10px 0 6px;z-index:1}
+.byxdh button{all:unset;cursor:pointer;font-size:26px;line-height:1;padding:0 6px}
+.byxd .disc{margin:0;padding:0;border:0}
+.byxd textarea{background:#0b0e1c;color:var(--ink)}
+@media(min-width:760px){.byxd{left:50%;right:auto;width:600px;transform:translateX(-50%)}}
+@media(orientation:landscape) and (max-height:600px){
+ .byxsl{flex-direction:row;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left))}
+ .byxv{height:100%}
+ .byxb{width:min(330px,40vw);height:100%;overflow:auto;align-content:center;padding:10px}
+ .wide .byxb{width:min(200px,26vw);padding:56px 6px 10px}          /* documentaries: the video gets most of the screen */
+ .wide .byxb .byt{font-size:13.5px;-webkit-line-clamp:3}
+ .wide .byx .acts,.byx .wide .acts{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+ .byx .act{min-height:46px;font-size:11.5px}
+ .byxd{max-height:100dvh;left:auto;right:0;width:min(420px,60vw);transform:none;border-radius:16px 0 0 16px}
 }
 @media(hover:hover) and (pointer:fine){.byrow{flex-wrap:wrap;overflow:visible}.bysep{display:none}}
 .mtrend{display:none}
@@ -441,7 +490,7 @@ body.noscroll{overflow:hidden}
 .rrefs a:hover{border-color:var(--blue)}.rrefs b{color:var(--blue)}.post.rdr{cursor:default}
 .pill{border:1px solid var(--blue);color:var(--blue);border-radius:999px;padding:0 8px;font-size:12px;font-weight:700}
 .kbadge{background:#13a36b;color:#fff;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
-.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:95}
 .toast.on{opacity:1}
 .bottom{display:none}
 :focus-visible{outline:3px solid var(--goldl);outline-offset:2px}
@@ -601,16 +650,17 @@ const shareURL=id=>{if(!API)return location.origin+location.pathname+"#"+id;id=S
  return API+"/s/"+encodeURIComponent(id.replace(/^sbsd-/,"bsd-"))+"?"+(lang==="en"?"l=en&":"")+"v="+v};   // ?v= is a fresh link for Facebook when the card changes   // /s/<id>: big preview card on Facebook, Telegram… (7 Dec)
 const url=p=>shareURL(p.id);
 function toast(m){const el=document.getElementById("toast");el.textContent=m;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),1800)}
-function acts(p){const nc=ccount(p.id),nl=lcount(p.id),nr=COUNTS.reposts&&COUNTS.reposts[p.id]||0,lk=on(p,"like"),bm=on(p,"bm"),rp=on(p,"rp"),so=shareFor===p.id;
+function acts(p,o){const nc=ccount(p.id),nl=lcount(p.id),nr=COUNTS.reposts&&COUNTS.reposts[p.id]||0,lk=on(p,"like"),bm=on(p,"bm"),rp=on(p,"rp"),so=shareFor===p.id;
  return `<div class="actw" data-aw="${esc(p.id)}"><div class="acts">
  <button class="act" data-a="reply" data-id="${p.id}" aria-label="${esc(t("reply"))}">${svg("reply")}<span>${nc?nc+" ":""}${esc(t("reply"))}</span></button>
- <button class="act rpb${rp?" on":""}" data-a="rpost" data-id="${p.id}" aria-pressed="${rp}" aria-label="${esc(t("repost"))}">${svg("rp")}<span>${nr?nr+" ":""}${esc(t(rp?"reposted":"repost"))}</span></button>
+ ${o&&o.noRp?"":`<button class="act rpb${rp?" on":""}" data-a="rpost" data-id="${p.id}" aria-pressed="${rp}" aria-label="${esc(t("repost"))}">${svg("rp")}<span>${nr?nr+" ":""}${esc(t(rp?"reposted":"repost"))}</span></button>`}
  <button class="act like${lk?" on":""}" data-a="like" data-id="${p.id}" aria-pressed="${lk}" aria-label="${esc(t("like"))}">${svg("like")}<span>${nl?nl+" ":""}${esc(t("like"))}</span></button>
  <button class="act bm${bm?" on":""}" data-a="bm" data-id="${p.id}" aria-pressed="${bm}" aria-label="${esc(t("save"))}">${svg("bm")}<span>${esc(t(bm?"saved1":"save"))}</span></button>
  <button class="act sh${so?" on":""}" data-a="share" data-id="${p.id}" aria-expanded="${so}" aria-label="${esc(t("share"))}">${svg("share")}<span>${esc(t("share"))}</span></button></div>
  <div class="share${so?" open":""}"><a href="https://t.me/share/url?url=${encodeURIComponent(url(p))}" target="_blank" rel="noopener">Telegram</a><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url(p))}" target="_blank" rel="noopener">Facebook</a><button data-a="copy" data-id="${p.id}">${esc(t("copy"))}</button>${navigator.share?`<button data-a="nshare" data-id="${p.id}">${esc(t("moreShare"))}</button>`:""}</div></div>`}
 function patchAllActs(){new Set([...document.querySelectorAll(".actw")].map(el=>el.dataset.aw)).forEach(patchActs)}
-function patchActs(id){const p=POSTS.find(x=>x.id===id)||UPM[id];if(!p)return;document.querySelectorAll(".actw").forEach(el=>{if(el.dataset.aw===id)el.outerHTML=acts(p)})}
+// Bayon videos (13 Dec) use the same buttons with id "by-<YouTube id>": Discuss, Like, Save, Share (no Repost)
+function patchActs(id){const by=/^by-/.test(id),p=by?{id}:POSTS.find(x=>x.id===id)||UPM[id];if(!p)return;document.querySelectorAll(".actw").forEach(el=>{if(el.dataset.aw===id)el.outerHTML=acts(p,by?{noRp:1}:0)})}
 function head(p){const a=ACC[p.acc];return `<div class="meta">${PAGEINFO[p.acc]?`<button class="pgn" data-page="${p.acc}">${esc(a[lang])}</button>`:`<b>${esc(a[lang])}</b>`}<span>${a.h}</span><span>· ${p.ts?esc(ago(p.ts*1000)):p.hrs+esc(t("h"))}</span>${p.acc==="radar"?(p.crit?`<span class="badge crit" title="${esc(t("critT"))}">${ic("warn")}${esc(t("crit"))}</span>`:`<span class="badge">${p.n} ${esc(t("outlets"))}</span>`):""}${p.fresh?`<span class="newb">${ic("spark")}${esc(t("justAdded"))}</span>`:""}${(p.acc==="radar"||p.acc==="bsd")&&p.key?radarMenu(p):""}</div>`}
 // "⋯" on a radar story (Mak, 6 Dec): the editor can correct the title/summary by hand, undo it, or hide the story
 function radarMenu(p){const ed=ME&&ME.editor,edited=FLAGS[p.key]==="edited";
@@ -796,7 +846,7 @@ function watchHTML(){const st=wState();
  return h+`<p class="wnote">${esc(t("wTap"))} · ${esc(t("wNote"))}</p></div>`}
 let wLastState=null;
 setInterval(()=>{if(view!=="watch"||thread)return;const st=wState();if(st!==wLastState&&!playing.size){render();return}const el=document.getElementById("wLeft");if(el)el.textContent=left()},30000);
-function footLinks(){return [["about.html","fAbout"],["policy.html","fPolicy"],["privacy.html","fPrivacy"],["terms.html","fTerms"],["about.html#contact","fContact"],["sitemap.html","fMap"]].map(([h,k])=>`<a href="${h}">${esc(t(k))}</a>`).join("")+`<span style="color:var(--mute)">© 2026</span>`}
+function footLinks(){return [["about.html","fAbout"],["policy.html","fPolicy"],["privacy.html","fPrivacy"],["terms.html","fTerms"],["about.html#contact","fContact"],["share.html","fShare"],["sitemap.html","fMap"]].map(([h,k])=>`<a href="${h}">${esc(t(k))}</a>`).join("")+`<span style="color:var(--mute)">© 2026</span>`}
 // ===== Reader posts: Post button, ផុស (share from social networks), profiles, moderation =====
 const API="https://khmerasian-api.putheamak.workers.dev";      // post server address after deploy, e.g. "https://khmerasian-api.NAME.workers.dev". Empty = test mode (this browser only)
 const TG_BOT="KhmerAsianLoginBot";   // Telegram sign-in bot username (without @), e.g. "KhmerAsianBot"
@@ -956,12 +1006,15 @@ Object.assign(T.km,{postAs:"ផុសជា",cmtAs:"បញ្ចេញមតិ�
 Object.assign(T.en,{postAs:"Post as",cmtAs:"Comment as",asMe:"Me",pgManage:"Manage",pgRole_owner:"Owner",pgRole_admin:"Admin",pgAdmins:"Page admins",pgAddAdmin:"Add",pgAdminPh:"@username",pgAdminNote:"Admins can post and comment as the Page. Only the owner adds or removes admins and hands the Page over. At most 5.",pgRemoveAdmin:"Remove",pgNoAdmins:"No admins yet",pgLeave:"Leave Page",pgAgain:"Tap again to confirm",pgHand:"Hand over the Page",pgHandNote:"Give ownership to one of the admins. You stay on as an admin.",pgHandBtn:"Hand over",pgHandPick:"Choose an admin",nPageAdmin:"added you as an admin of a Page",nPageOwner:"You are now the owner of the Page",mPgAdmins:"Admins",mPgGive:"Give to",pgBy:"posted by"});
 // ---- Bayon «បាយ័ន» (Mak, 12 Dec): video library of knowledge — YouTube's own player, loaded only when watched ----
 // Khmer wording by Claude — Mak to check
+// "Share from anywhere" (Mak, 13 Dec) — Khmer wording by Claude, Mak to check
+Object.assign(T.km,{fShare:"ផុសពីគ្រប់ទីកន្លែង",pPaste:"បិទភ្ជាប់",pHowFb:"របៀបផុសពី Facebook ដោយផ្ទាល់ (ប៊ូតុង «+ ផុសទៅ ខ្មែរ-អាស៊ី»)",pPasteNone:"មិនទាន់មានតំណបានចម្លងនៅឡើយទេ — សូមចុច «ចម្លងតំណ» នៅលើ Facebook សិន"});
+Object.assign(T.en,{fShare:"Share from anywhere",pPaste:"Paste",pHowFb:"How to share straight from Facebook (the \"+ Share to Khmer-Asian\" button)",pPasteNone:"No link copied yet — tap \"Copy link\" on Facebook first"});
 Object.assign(T.km,{bayon:"បណ្ណាល័យបាយ័ន",byTag:"បណ្ណាល័យចំណេះដឹង អំពីខ្មែរ និងពិភពលោក",byShorts:"វីដេអូខ្លី",byDocs:"ឯកសារ",byAll:"ទាំងអស់",byKm:"ខ្មែរ",byEn:"English",bt_science:"វិទ្យាសាស្ត្រ",bt_space:"ផែនដី និងអវកាស",bt_history:"ប្រវត្តិសាស្ត្រ",bt_economy:"សេដ្ឋកិច្ច",bt_tech:"បច្ចេកវិទ្យា និង AI",bt_discovery:"ការរកឃើញ",bt_health:"សុខភាព",bt_sport:"ចំណេះដឹងកីឡា",byReview:"ពិនិត្យ",byShow:"បង្ហាញ",byHide:"លាក់",byNone:"មិនទាន់មានវីដេអូនៅឡើយទេ។ វីដេអូថ្មីៗមកដល់ក្រោយការរត់រ៉ាដាលើកក្រោយ។",byOn:"មើលនៅ YouTube",byViews:"ការមើល",byCredit:"វីដេអូរបស់",byReviewNote:"វីដេអូពីឆានែលកម្រិត B រង់ចាំការពិនិត្យ។ «បង្ហាញ» = ដាក់លើបាយ័ន · «លាក់» = មិនដាក់។"});
 Object.assign(T.en,{bayon:"Bayon",byTag:"A library of knowledge about Khmer and the world",byShorts:"Shorts",byDocs:"Documentaries",byAll:"All",byKm:"Khmer",byEn:"English",bt_science:"Science",bt_space:"Earth & space",bt_history:"History",bt_economy:"Economy",bt_tech:"Technology & AI",bt_discovery:"Discoveries",bt_health:"Health",bt_sport:"Sport knowledge",byReview:"Review",byShow:"Show",byHide:"Hide",byNone:"No videos yet. New videos arrive after the next radar run.",byOn:"Watch on YouTube",byViews:"views",byCredit:"Video by",byReviewNote:"Videos from tier-B channels wait for a check. Show = put on Bayon · Hide = keep off."});
 const BYTOP=["science","space","history","economy","tech","discovery","health","sport"];
-let BY=null,BYD={show:[],hide:[]},BYMODE=null,BYT="",BYL="",BYREV=false,BYLOAD=null;
+let BY=null,BYD={show:[],hide:[]},BYMODE=null,BYT="",BYL="",BYREV=false,BYLOAD=null,BYLIST=[];
 function loadBayon(){if(BYLOAD)return BYLOAD;BYLOAD=Promise.all([fetch("bayon.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{videos:[]}).catch(()=>({videos:[]})),
-  API&&!TEST?api("/api/bayon").catch(()=>null):null]).then(([j,d])=>{BY=j.videos||[];if(d)BYD=d;BYLOAD=null;if(view==="bayon")render()});return BYLOAD}
+  API&&!TEST?api("/api/bayon").catch(()=>null):null]).then(([j,d])=>{BY=j.videos||[];if(d)BYD=d;BYLOAD=null;if((view==="bayon"||view==="saved")&&!thread)render()});return BYLOAD}
 const byLive=v=>!BYD.hide.includes(v.id)&&(v.tier==="A"||BYD.show.includes(v.id));
 const byWait=v=>v.tier!=="A"&&!BYD.show.includes(v.id)&&!BYD.hide.includes(v.id);
 const byThumb=v=>`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
@@ -984,17 +1037,65 @@ function bayonHTML(){if(!BY){loadBayon();return `<div class="byv"><p class="empt
   <div class="byrow">${chip("shorts",t("byShorts"),mode==="shorts"&&!BYREV,"data-bymode")}${chip("docs",t("byDocs"),mode==="docs"&&!BYREV,"data-bymode")}<span class="bysep"></span>${chip("",t("byAll"),!BYL,"data-bylang")}${chip("km",t("byKm"),BYL==="km","data-bylang")}${chip("en",t("byEn"),BYL==="en","data-bylang")}${rev.length?`<span class="bysep"></span><button class="tchip byrev" data-a="byrev" aria-pressed="${BYREV}">${ic("warn")}${esc(t("byReview"))} (${rev.length})</button>`:""}</div>
   <div class="byrow">${chip("",t("byAll"),!BYT,"data-bytop")}${BYTOP.map(k=>chip(k,t("bt_"+k),BYT===k,"data-bytop")).join("")}</div>
   ${BYREV?`<p class="muted small">${esc(t("byReviewNote"))}</p>`:""}</div>`;
- const list=mode==="shorts"&&!BYREV?shorts:BYREV?vs:docs;
+ const list=mode==="shorts"&&!BYREV?shorts:BYREV?vs:docs;BYLIST=(mode==="shorts"&&!BYREV?list.slice(0,60):list.slice(0,80));
  if(!list.length)return `<div class="byv">${head}<p class="empty">${esc(t("byNone"))}</p></div>`;
  if(mode==="shorts"&&!BYREV)return `<div class="byv">${head}<div class="bys" id="bys">${list.slice(0,60).map(v=>`<section class="bysl" data-vid="${v.id}">
-   <div class="byfr"><button class="byplay" data-a="byplay" data-vid="${v.id}" aria-label="${esc(v.title)}"><img src="${byThumb(v)}" alt="" loading="lazy" decoding="async"><span class="bypi">▶</span></button></div>
+   <div class="byfr"><button class="byplay" data-a="byopen" data-vid="${v.id}" aria-label="${esc(v.title)}"><img src="${byThumb(v)}" alt="" loading="lazy" decoding="async"><span class="bypi">▶</span></button></div>
    <div class="byinfo"><p class="byt">${esc(v.title)}</p>${byCredit(v)}<span class="muted small">${esc(t("bt_"+v.topic))} · ${byViews(v.views)} ${esc(t("byViews"))}</span>${byEdBtns(v)}</div></section>`).join("")}</div></div>`;
  return `<div class="byv">${head}<div class="byg">${list.slice(0,80).map(v=>`<article class="byc" data-vid="${v.id}">
-   <div class="byfr wide"><button class="byplay" data-a="byplay" data-vid="${v.id}" aria-label="${esc(v.title)}"><img src="${byThumb(v)}" alt="" loading="lazy" decoding="async"><span class="bypi">▶</span>${v.secs?`<span class="bylen">${byLen(v.secs)}</span>`:""}</button></div>
+   <div class="byfr wide"><button class="byplay" data-a="byopen" data-vid="${v.id}" aria-label="${esc(v.title)}"><img src="${byThumb(v)}" alt="" loading="lazy" decoding="async"><span class="bypi">▶</span>${v.secs?`<span class="bylen">${byLen(v.secs)}</span>`:""}</button></div>
    <p class="byt">${esc(v.title)}</p>${byCredit(v)}<span class="muted small">${esc(t("bt_"+v.topic))} · ${byViews(v.views)} ${esc(t("byViews"))}${v.tier!=="A"?" · B":""}</span>${byEdBtns(v)}</article>`).join("")}</div></div>`}
+
+/* Full-screen player (Mak, 13 Dec): "1 screen of 1 video" in portrait and landscape, like Facebook Reels / TikTok.
+   Tapping a cover opens it; swipe (or wheel / arrow keys) for the next one. Only the video on screen plays — the others
+   are pictures (saves readers' data). Under each video: Discuss · Like · Save · Share (same buttons as posts, id by-<vid>).
+   The phone's Back button closes it. A shared link #by-<vid> opens the player at that video. */
+let BYX=null,BYXOBS=null,BYXAT=-1;
+const byPost=v=>({id:"by-"+v.id});
+function byxSlide(v,i){return `<section class="byxsl ${v.short?"tall":"wide"}" data-i="${i}" data-vid="${v.id}">
+ <div class="byxv"><div class="byxfr"><button class="byplay" data-a="byxplay" data-i="${i}" aria-label="${esc(v.title)}"><img src="${byThumb(v)}" alt="" ${Math.abs(i-BYXAT)>2?'loading="lazy"':""} decoding="async"><span class="bypi">▶</span></button></div></div>
+ <div class="byxb"><p class="byt">${esc(v.title)}</p>${byCredit(v)}<span class="muted small">${esc(t("bt_"+v.topic))} · ${byViews(v.views)} ${esc(t("byViews"))}</span>${acts(byPost(v),{noRp:1})}</div></section>`}
+function byxOpen(list,start){if(!list||!list.length)return;byxClose(true);BYX=list.slice();BYXAT=Math.max(0,start|0);
+ document.body.insertAdjacentHTML("beforeend",`<div class="byx" id="byx" role="dialog" aria-modal="true" aria-label="${esc(t("bayon"))}">
+  <button class="byxc" data-a="byxclose" aria-label="${lang==="km"?"ត្រឡប់ក្រោយ":"Back"}">${svg("back")}</button><span class="byxn" id="byxn"></span>
+  <div class="byxs" id="byxs">${BYX.map(byxSlide).join("")}</div></div>`);
+ document.body.classList.add("noscroll","byxon");
+ const box=document.getElementById("byxs");box.scrollTop=BYXAT*box.clientHeight;
+ try{history.pushState({byx:1},"")}catch(e){}
+ BYXOBS=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>=.6)byxPlay(+e.target.dataset.i)})},{root:box,threshold:[.6]});
+ box.querySelectorAll(".byxsl").forEach(el=>BYXOBS.observe(el));byxPlay(BYXAT);box.focus&&box.setAttribute("tabindex","-1");box.focus&&box.focus({preventScroll:true})}
+function byxPlay(i){const box=document.getElementById("byxs");if(!box||!BYX||!BYX[i])return;BYXAT=i;
+ box.querySelectorAll(".byxfr iframe").forEach(f=>{const sl=f.closest(".byxsl"),j=+sl.dataset.i;if(j!==i){const o=BYX[j];f.parentElement.innerHTML=`<button class="byplay" data-a="byxplay" data-i="${j}" aria-label="${esc(o.title)}"><img src="${byThumb(o)}" alt=""><span class="bypi">▶</span></button>`}});
+ const fr=box.querySelector(`.byxsl[data-i="${i}"] .byxfr`);if(fr&&!fr.querySelector("iframe"))fr.innerHTML=byIframe(BYX[i]);
+ const n=document.getElementById("byxn");if(n)n.textContent=(i+1)+" / "+BYX.length}
+function byxClose(quiet){const el=document.getElementById("byx");if(BYXOBS){BYXOBS.disconnect();BYXOBS=null}byxDiscClose();
+ if(el){el.remove();document.body.classList.remove("noscroll","byxon");if(!quiet&&history.state&&history.state.byx)try{history.back()}catch(e){}}BYX=null}
+function byxDisc(id){byxDiscClose();const x=document.getElementById("byx");if(!x)return;thread=id;draft="";replyTo=null;
+ x.insertAdjacentHTML("beforeend",`<div class="byxd" id="byxd" role="dialog" aria-label="${esc(t("reply"))}"><div class="byxdh"><b>${esc(t("reply"))}</b><button data-a="byxdclose" aria-label="Close">×</button></div>${tg(id)}</div>`);
+ LIVEFOR=thread;CMQUIET=Date.now();liveComments()}
+function byxDiscClose(){const d=document.getElementById("byxd");if(d)d.remove();if(thread&&/^by-/.test(thread)){thread=null;replyTo=null;draft="";clearTimeout(CMLIVE);LIVEFOR=null}}
+function byxOpenId(vid){const v=(BY||[]).find(x=>x.id===vid&&byLive(x));if(!v)return false;const same=byDaily(BY.filter(byLive).filter(x=>!!x.short===!!v.short&&x.id!==vid));byxOpen([v].concat(same).slice(0,60),0);return true}
+addEventListener("popstate",()=>{if(document.getElementById("byx"))byxClose(true)});
+document.addEventListener("keydown",e=>{if(!document.getElementById("byx"))return;const box=document.getElementById("byxs");
+ if(e.key==="Escape"){if(document.getElementById("byxd"))byxDiscClose();else byxClose();e.preventDefault();return}
+ if(document.activeElement&&/TEXTAREA|INPUT/.test(document.activeElement.tagName))return;
+ if(e.key==="ArrowDown"||e.key==="PageDown"||e.key==="ArrowUp"||e.key==="PageUp"){e.preventDefault();const d=/Down/.test(e.key)?1:-1;box.scrollTo({top:Math.max(0,BYXAT+d)*box.clientHeight,behavior:"smooth"})}});
+// saved videos show in «បានរក្សាទុក» as small cards that open the player
+function bySavedItems(){const ids=Object.keys(mine).filter(k=>/^by-/.test(k)&&mine[k].bm);if(!ids.length)return [];if(!BY){loadBayon();return []}
+ return ids.map(k=>BY.find(v=>v.id===k.slice(3))).filter(Boolean).map(v=>({ts:0,score:0,h:`<article class="post bysv"><button class="byplay" data-a="byopen1" data-vid="${v.id}" aria-label="${esc(v.title)}"><img src="${byThumb(v)}" alt="" loading="lazy" decoding="async"><span class="bypi">▶</span></button><div><p class="byt">${esc(v.title)}</p>${byCredit(v)}<span class="muted small">${esc(t("bayon"))} · ${esc(t("bt_"+v.topic))}</span>${acts(byPost(v),{noRp:1})}</div></article>`}))}
+// Paste button next to the link box (13 Dec): on phones, Facebook's "Copy link" then one tap here
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a=cpaste]");if(!b)return;e.stopImmediatePropagation();
+ navigator.clipboard.readText().then(x=>{const m=String(x||"").match(/https?:\/\/\S+/),f=document.getElementById("cLink");
+  if(!m||!f){toast(t("pPasteNone"));return}f.value=m[0];f.dispatchEvent(new Event("input",{bubbles:true}))}).catch(()=>toast(t("pPasteNone")))});
 // play only what is tapped; a Short that scrolls away goes back to its picture (stops the video, saves data)
-document.addEventListener("click",async e=>{const el=e.target.closest("[data-a=byplay],[data-a=byset],[data-a=byrev],[data-bymode],[data-bylang],[data-bytop]");if(!el)return;e.stopImmediatePropagation();
+document.addEventListener("click",async e=>{const el=e.target.closest("[data-a=byplay],[data-a=byopen],[data-a=byopen1],[data-a=byxplay],[data-a=byxclose],[data-a=byxdclose],.byx [data-a=reply],[data-a=byset],[data-a=byrev],[data-bymode],[data-bylang],[data-bytop]");if(!el)return;e.stopImmediatePropagation();
  const d=el.dataset;
+ if(d.a==="byopen"){const i=BYLIST.findIndex(v=>v.id===d.vid);byxOpen(BYLIST,Math.max(0,i));return}
+ if(d.a==="byopen1"){if(!byxOpenId(d.vid))toast(t("byNone"));return}
+ if(d.a==="byxplay"){const box=document.getElementById("byxs"),i=+d.i;if(box&&i!==BYXAT)box.scrollTo({top:i*box.clientHeight});byxPlay(i);return}
+ if(d.a==="byxclose"){byxClose();return}
+ if(d.a==="byxdclose"){byxDiscClose();return}
+ if(d.a==="reply"){byxDisc(d.id);return}
  if(d.a==="byplay"){const v=(BY||[]).find(x=>x.id===d.vid);if(!v)return;document.querySelectorAll(".byfr iframe").forEach(f=>{const fr=f.closest(".byfr"),o=(BY||[]).find(x=>x.id===fr.parentElement.dataset.vid);if(o)fr.innerHTML=`<button class="byplay" data-a="byplay" data-vid="${o.id}" aria-label="${esc(o.title)}"><img src="${byThumb(o)}" alt=""><span class="bypi">▶</span></button>`});el.parentElement.innerHTML=byIframe(v);return}
  if(d.a==="byset"){try{BYD=await api("/api/bayon/"+d.vid,{method:"POST",body:{action:d.act}});render()}catch(err){toast(err.message)}return}
  if(d.a==="byrev"){BYREV=!BYREV;render();return}
@@ -1385,7 +1486,8 @@ function composerHTML(){if(!CMP)return "";const k=CMP.kind;if(k==="setup")return
    ${CMP.hashOpen?`<div class="hsug" role="listbox" aria-label="${esc(t("pAddHash"))}">${hashSuggest().map(h=>`<button class="tchip" data-a="hashpick" data-h="${esc(h)}">#${esc(h)}</button>`).join("")}<span class="muted small">${esc(t("pHashTip"))}</span></div>`:""}
    ${m?`<div class="cmedia">${m.busy?`<div class="cup">${ic("clock")}${esc(t("pUploading"))} ${m.pct||0}%</div>`:m.type==="video"?`<video src="${esc(m.preview)}" muted playsinline controls></video>`:`<img src="${esc(m.preview)}" alt="">`}
      <button class="x cmx" data-a="mediarm" aria-label="${esc(t("pRemoveFile"))}">✕</button></div>`:""}
-   ${showLink?`<label class="lbl" for="cLink">${esc(t("pLinkL"))}</label><input id="cLink" class="cin" type="url" inputmode="url" placeholder="https://" value="${esc(CMP.link||"")}">
+   ${showLink?`<label class="lbl" for="cLink">${esc(t("pLinkL"))}</label><div class="pgadd"><input id="cLink" class="cin" type="url" inputmode="url" placeholder="https://" value="${esc(CMP.link||"")}">${navigator.clipboard&&navigator.clipboard.readText?`<button type="button" class="pbtn ghost" data-a="cpaste">${ic("link")}${esc(t("pPaste"))}</button>`:""}</div>
+    <a class="muted small" href="share.html" target="_blank" rel="noopener">${esc(t("pHowFb"))} ↗</a>
     <div class="plats">${["facebook","telegram","tiktok","instagram","youtube","bluesky"].map(x=>`<span class="pbadge${plat===x?" on":""}" style="background:${PLAT[x][1]}">${PLAT[x][0]}</span>`).join("")}</div>
     ${plat==="web"?`<p class="muted small">${esc(t("pWebNote"))}</p>`:""}`:""}
    <div class="ctools"><button class="tool" data-a="pickfile"${m||CMP.link?" disabled":""}>${ic("image")}${esc(t("pImport"))}</button><button class="tool" data-a="addhash">＃ ${esc(t("pAddHash"))}</button>
@@ -1561,6 +1663,7 @@ function feedHTML(ps){if(BOOTING)return skeletonHTML();const key=[view,feed,topi
  if(view==="home"||view==="feeds"){let up=UPOSTS.slice();if(topicF)up=up.filter(p=>p.topic===topicF);if(q){const s=q.toLowerCase();up=up.filter(p=>((p.text||"")+" "+(p.page?p.page.name_km+" "+(p.page.name_en||"")+" @"+p.page.handle:((p.user||{}).name||""))).toLowerCase().includes(s))}
   items=items.concat(up.map(p=>({ts:p.created,score:forYouUser(p),h:upHTML(p)})))}
  if(view==="saved")items=items.concat(UPOSTS.filter(p=>on({id:"u"+p.id},"bm")).map(p=>({ts:p.created,score:0,h:upHTML(p)})));
+ if(view==="saved")items=items.concat(bySavedItems());
  if(view==="talk"&&RADAR&&!q)items.unshift({h:`<p class="wnote">${esc(t("rUpd"))} ${esc(ago(Date.parse(RADAR.updated)))}</p>`});
  const head0=view==="talk"&&RADAR&&!q?items.shift():null;
  if(view!=="saved")items.sort(feed==="latest"?(a,b)=>b.ts-a.ts:(a,b)=>b.score-a.score);
@@ -1608,7 +1711,7 @@ document.addEventListener("wheel",e=>{const f=e.target.closest&&e.target.closest
  document.addEventListener("mouseup",()=>{setTimeout(()=>{moved=false},0);f=null});
  document.addEventListener("click",e=>{if(moved&&e.target.closest&&e.target.closest(".feeds")){e.stopPropagation();e.preventDefault()}},true)})();
 let LIVEFOR=null;
-function render(){document.body.dataset.view=thread?"thread":view;if(thread!==LIVEFOR){LIVEFOR=thread;CMQUIET=Date.now();if(thread)liveComments();else clearTimeout(CMLIVE)}
+function render(){document.body.dataset.view=thread&&!/^by-/.test(thread)?"thread":view;if(thread!==LIVEFOR){LIVEFOR=thread;CMQUIET=Date.now();if(thread)liveComments();else clearTimeout(CMLIVE)}
  const ta0=document.getElementById("cText");const hadF=ta0&&document.activeElement===ta0;const sel=ta0?[ta0.selectionStart,ta0.selectionEnd]:null;
  render2();
  if(!LIVE)document.querySelectorAll(".tgembed[data-tg]").forEach(el=>el.setAttribute("data-obs","1"));   // test mode: no Telegram
@@ -1627,7 +1730,7 @@ function render2(){
  const col=document.getElementById("col");
  if(thread&&UPM[thread]){const a=UPM[thread];
   col.innerHTML=`<div class="top"><div class="toph"><button class="back" data-a="back" aria-label="Back">${svg("back")}</button><h1>${esc(a.up.page?(lang==="en"&&a.up.page.name_en?a.up.page.name_en:a.up.page.name_km):(a.up.user||{}).name||t("someone"))}</h1></div></div><div class="thread">${upHTML(a.up)}${tg(thread)}</div>`}
- else if(thread){const p=POSTS.find(x=>x.id===thread);
+ else if(thread&&!/^by-/.test(thread)){const p=POSTS.find(x=>x.id===thread);
   col.innerHTML=`<div class="top"><div class="toph"><button class="back" data-a="back" aria-label="Back">${svg("back")}</button><h1>${esc(ACC[p.acc][lang])}</h1><span class="preview">${esc(t("preview"))}</span></div></div>${threadHTML(p)}`}
  else{
   const own=view==="profile"&&ME&&profileId===ME.id;
@@ -1763,7 +1866,8 @@ const sportIn=fetch("sport.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null)
 const postsIn=initPosts(true);
 // with a snapshot the feed is drawn as soon as the stories file is in (it comes from the phone's copy: instant)
 Promise.race([Promise.all(SNAP?[radarIn,sportIn]:[radarIn,postsIn,sportIn]),new Promise(r=>setTimeout(r,SNAP?1200:4000))]).then(()=>{BOOTING=false;
- {const h=decodeURIComponent(location.hash.slice(1));if(h&&POSTS.some(x=>x.id===h))thread=h}render();shareIn();SIG0=screenSig();
+ {const h=decodeURIComponent(location.hash.slice(1));if(h&&POSTS.some(x=>x.id===h))thread=h;
+  else if(/^by-[\w-]{11}$/.test(h)){view="bayon";loadBayon().then(()=>{history.replaceState(null,"",location.pathname+location.search);byxOpenId(h.slice(3))})}}render();shareIn();SIG0=screenSig();
  // Facebook's player starts loading now if the feed has Facebook posts (saves 1–2 s when the first one comes into view)
  if(UPOSTS.some(p=>/facebook\.com|fb\.watch/.test(p.link||"")))(window.requestIdleCallback||setTimeout)(()=>fbSDK().catch(()=>{}));
  Promise.all([radarIn,postsIn,sportIn]).then(()=>{if(!BOOTED)return;if(screenSig()===SIG0){patchAllActs();POSTS.forEach(p=>{if(p.key)patchTop(p)});paintBell();return}

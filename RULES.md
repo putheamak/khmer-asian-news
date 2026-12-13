@@ -607,3 +607,30 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   the site to the Taprom domain and finish the remaining design tasks. Also 13 Dec: the AI summary trial review.
 - Feed order for members' and Pages' posts (Mak, 12 Dec 22:12): saved for 13 Dec — see HANDOVER-2026-12-12.md item 4.
   Explain the order to readers in plain words (tab line + About page), never publish exact point numbers.
+
+## Bayon full screen — one video per screen (Mak, 13 Dec 12:30)
+- Mak (phone + tablet): the videos were too small to watch. Now Bayon shows covers in a grid (2 per row on phones,
+  1 documentary per row on phones, 3 per row from 700px) and TAPPING A COVER OPENS THE FULL-SCREEN PLAYER: one video per
+  screen like Facebook Reels / TikTok, black background, swipe up/down (mouse wheel / ↑ ↓ keys on computers) for the
+  next one; only the video on screen plays. Portrait and landscape: Shorts 9:16 and documentaries 16:9 are as big as the
+  screen allows (measured: Shorts 82% of a 390×844 phone; documentaries ~68% of a sideways phone, with the title and
+  buttons in a narrow column beside them; YouTube's own full-screen button still gives 100%).
+- Under each video: ពិភាក្សា Discuss · ចូលចិត្ត Like · រក្សាទុក Save · ចែករំលែក Share (Mak's list: no Repost) — the same
+  buttons as posts, stored on the post server under id "by-<YouTube id>". Discuss opens a sheet over the video (same
+  comments, sign-in, live updates). Saved videos show in «បានរក្សាទុក» and open the player. The phone's Back button
+  and Esc close the player. Share links /s/by-<id>: preview = YouTube's own picture of the video (preview rule 3) with our
+  title + credit; tapping the link opens the player at that video.
+- YouTube may show its own ads before some videos (e.g. an ABA Bank ad on an RFI video, 12 Dec). They are YouTube's,
+  inside YouTube's player; we cannot remove them and we earn nothing from them.
+
+## Share from anywhere — "+ ផុសទៅ ខ្មែរ-អាស៊ី" (Mak, 13 Dec 12:30, like Flipboard's "+ Flip it")
+- Page share.html («ផុសពីគ្រប់ទីកន្លែង», footer + sitemap): (1) computers: a bookmark button to drag to the bookmarks bar;
+  on a Facebook post (or any page) one click opens our post box with the link filled in (on Facebook's home feed it asks
+  for the post link); only the link is sent, never the page title. (2) Android: install the site as an app, then
+  Facebook → Share → More/Share via → ខ្មែរ-អាស៊ី (manifest share_target, built earlier). (3) iPhone/iPad: Copy link →
+  New post → Add link → «បិទភ្ជាប់» (new Paste button next to the link box; a how-to link sits under it).
+- Honest limits (told to Mak): Facebook does not let any website add itself to Facebook's own "Share to" row; Apple does
+  not let websites into the iPhone share menu (only a real App Store app could). A Chrome extension is possible later.
+- The bookmark is built from share.html's own address, so it follows the site to the Taprom domain — but readers who
+  saved the OLD bookmark must drag it again after the move (say so on the move day).
+- Khmer wording for both features written by Claude — Mak to check (change only the Khmer).

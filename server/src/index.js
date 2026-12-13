@@ -1099,6 +1099,15 @@ async function shareInfo(req, env, id, en) {
     info.title = clip(a.t || b.t, 150);
     info.desc = clip(a.d || b.d || "", 220);
     info.image = (await cardURL(site, cardId + sfx)) || (await cardURL(site, cardId)) || info.image;
+  } else if ((mm = id.match(/^by-([\w-]{11})$/))) {
+    // a Bayon video (Mak, 13 Dec): YouTube's own picture of the video (preview rule 3), our title + credit
+    const by = await siteJSON(site, "bayon.json");
+    const v = by && (by.videos || []).find(x => x.id === mm[1]);
+    if (v) {
+      info.title = clip(v.title, 150);
+      info.desc = clip(en ? `Video by ${v.channel} · Bayon, a library of knowledge on Khmer-Asian News` : `វីដេអូរបស់ ${v.channel} · បណ្ណាល័យបាយ័ន លើ ខ្មែរ-អាស៊ី`, 220);
+      info.image = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+    }
   } else if ((mm = id.match(/^u(\d{1,12})$/))) {
     // a post made as a Page carries the Page's name, never the admin's (Part 2)
     const row = await env.DB.prepare(`SELECT p.id, p.text, p.link, p.platform, COALESCE(pg.name_km, u.name) AS name, (SELECT key FROM uploads WHERE post_id = p.id AND type = 'image' LIMIT 1) AS img,
