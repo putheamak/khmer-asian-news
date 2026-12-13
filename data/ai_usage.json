@@ -305,27 +305,27 @@
     }
   },
   "2026-12-13": {
-    "calls": 70,
-    "in": 99948,
-    "out": 92781,
-    "usd": 0.4229,
+    "calls": 82,
+    "in": 119659,
+    "out": 114759,
+    "usd": 0.5201,
     "stories": 12,
-    "runs": 2,
+    "runs": 3,
     "passed": 12,
-    "failed": 5,
+    "failed": 8,
     "rewritten": 7,
     "rechecked_rewritten": 0,
-    "fact_checks": 29,
+    "fact_checks": 35,
     "tasks": {
       "write": {
-        "calls": 29,
-        "in": 53410,
-        "out": 51801
+        "calls": 35,
+        "in": 64539,
+        "out": 64707
       },
       "check": {
-        "calls": 29,
-        "in": 42237,
-        "out": 35376
+        "calls": 35,
+        "in": 50819,
+        "out": 44448
       },
       "repeats": {
         "calls": 2,
