@@ -1489,7 +1489,9 @@ const AUTOV="IntersectionObserver" in window?new IntersectionObserver(es=>es.for
  if(x.target.dataset.auto)loadEmbed(x.target,x.target.dataset.auto)}),{rootMargin:"300px 0px"}):null;
 // only players whose size is known in advance load late (reels 9:16, TikTok 9:16): a Facebook /videos/ link may be wide
 // or tall, so it keeps loading early, off-screen, where its size change cannot move what the reader sees (CLS 0.515)
-const isVidBox=x=>x.classList.contains("fr")||x.classList.contains("sx-tiktok");
+// (live, 13 Dec: a Facebook /reel/ link can hold a WIDE video — CLS 0.382 — so Facebook's shape is never certain:
+// all Facebook videos load early again; only TikTok, always 9:16, loads late)
+const isVidBox=x=>x.classList.contains("sx-tiktok");
 function watchAuto(){document.querySelectorAll("[data-auto]:not([data-obs]),[data-ytl]:not([data-obs]),.tgembed[data-tg]:not([data-obs])").forEach(x=>{x.setAttribute("data-obs","1");if(AUTOV&&x.dataset.auto&&isVidBox(x))AUTOV.observe(x);else if(AUTO)AUTO.observe(x);else if(x.dataset.auto)loadEmbed(x,x.dataset.auto);else if(x.dataset.ytl)loadYtl(x);else loadTg(x)});
  const more=document.getElementById("more");if(more&&!more.dataset.obs){more.dataset.obs="1";if(MOREOBS)MOREOBS.observe(more)}
  document.querySelectorAll("[data-fixfb]:not([data-obs])").forEach(x=>{x.setAttribute("data-obs","1");fixFbCard(x,x.dataset.fixfb)})}

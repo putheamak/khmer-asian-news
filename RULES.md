@@ -716,3 +716,6 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   Correction the same evening (live CLS 0.515): only players whose SIZE is known in advance may load late — Facebook
   reels (always 9:16 at full width, space reserved exactly incl. padding) and TikTok (9:16). Facebook /videos/ links
   can be wide or tall, so they keep loading early, off-screen. Local scroll test: CLS 0.002 (phone).
+  Second correction (live CLS 0.382): a Facebook /reel/ link can hold a WIDE video, so no Facebook video shape is
+  certain — ALL Facebook videos load early (off-screen) again; only TikTok (always 9:16) loads late. Cost accepted:
+  Facebook's player downloads some video in advance.
