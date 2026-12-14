@@ -16,12 +16,13 @@ permissions:
   contents: write
 
 concurrency:
-  group: khmerasian
+  group: trips              # its own queue: never delays the radar
   cancel-in-progress: false
 
 jobs:
   trips:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

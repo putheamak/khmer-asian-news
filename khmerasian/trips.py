@@ -190,7 +190,7 @@ def overpass_query(line: list, radius: int) -> str:
     if len(pts) > 400:
         pts = pts[:: math.ceil(len(pts) / 400)] + [pts[-1]]
     ar = f"around:{radius}," + ",".join(f"{la:.4f},{lo:.4f}" for la, lo in pts)
-    return f"""[out:json][timeout:180];
+    return f"""[out:json][timeout:120];
 (
  nwr({ar})[amenity~"^(fuel|cafe|restaurant|fast_food|food_court|marketplace)$"];
  nwr({ar})[tourism~"^(hotel|guest_house|hostel|motel|chalet|attraction|viewpoint|museum|artwork|theme_park|zoo|camp_site|picnic_site)$"];
@@ -205,10 +205,10 @@ out center tags;"""
 def overpass(q: str, post=requests.post) -> list:
     last = None
     for url in OVERPASS:
-        for wait in (0, 20):
+        for wait in (0, 15):
             time.sleep(wait)
             try:
-                r = post(url, data={"data": q}, headers=UA, timeout=240)
+                r = post(url, data={"data": q}, headers=UA, timeout=150)
                 if r.status_code == 200:
                     return r.json().get("elements", [])
                 last = f"{url} HTTP {r.status_code}"

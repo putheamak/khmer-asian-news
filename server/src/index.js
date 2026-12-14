@@ -175,7 +175,20 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   let mm;
   if (m === "GET" && (mm = p.match(/^\/api\/users\/(\d+)$/))) return profile(req, env, +mm[1]);
   if (m === "GET" && (mm = p.match(/^\/api\/users\/(\d+)\/(followers|following)$/))) return followList(env, +mm[1], mm[2]);
+  if (m === "GET" && p === "/api/trips/marks") {                // Trips (14 Dec): which places the editor checked ✓ or hid
+    const r = await env.DB.prepare("SELECT place, state FROM trip_marks").all();
+    return json({ marks: Object.fromEntries(r.results.map((x) => [x.place, x.state])) }, 200, { "Cache-Control": "max-age=30" });
+  }
   const me = await currentUser(req, env);
+  if (m === "POST" && (mm = p.match(/^\/api\/trips\/marks\/([\w-]{1,60})$/))) {
+    if (!isEditor(me, env)) throw fail("editors only", 403);
+    const { state } = await req.json().catch(() => ({}));
+    if (!["ok", "hide", "clear"].includes(state)) throw fail("state: ok, hide or clear");
+    if (state === "clear") await env.DB.prepare("DELETE FROM trip_marks WHERE place = ?").bind(mm[1]).run();
+    else await env.DB.prepare("INSERT INTO trip_marks (place, state, updated) VALUES (?, ?, ?) ON CONFLICT(place) DO UPDATE SET state = excluded.state, updated = excluded.updated")
+      .bind(mm[1], state, now()).run();
+    return json({ ok: true });
+  }
   if (m === "GET" && p === "/api/me") {
     if (!me) return json({ user: null });
     const f = await env.DB.prepare("SELECT followee FROM follows WHERE follower = ?").bind(me.id).all();

@@ -793,3 +793,21 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   the player as before (never an empty card). The card's shape is remembered per phone (no jump next time).
   TikTok unchanged (TikTok gives websites no picture; its player loads when the post is half on screen).
 - Khmer wording of «ចុច ត្រឡប់ក្រោយ ម្ដងទៀត ដើម្បីចាកចេញ»: Mak will say.
+
+## 14 Dec evening — Trips «ផែនការដំណើរ» (Mak: two kinds of search; route with check points; "build the holistic process")
+- Two kinds of search: 🔍 offers «ស្វែងរកក្នុងគេហទំព័រ» (keyword search, as before) and «ផែនការដំណើរ» (opens Trips).
+  Trips is also in the left menu on computers; the phone's bottom bar stays at 6 buttons.
+- Process: Mak edits trips.yaml (routes: start → stops → destination; his own places under "add"; route videos under
+  "videos") → workflow "Trips" (weekly Monday 03:23 + whenever trips.yaml changes; own queue, never delays the radar)
+  draws the road (OSRM on OpenStreetMap roads) and collects places within 2 km from OpenStreetMap (fuel, café, food,
+  stay, community homestay, market, places to see, shops, leisure), spread along the road (best 3 of each kind per
+  20 km), → docs/trips.json (list) + docs/trips/<id>.json (one route, loaded only when opened).
+- Quality: nothing invented. OpenStreetMap places show «មិនទាន់ពិនិត្យ» until the editor taps «✓ ពិនិត្យរួច» on the site
+  (or «លាក់» to hide; «ដកវិញ» to undo) — stored on the server (trip_marks). Mak's own places show as checked. Every
+  route shows the OpenStreetMap credit and "check before you travel".
+- Each place: Google Maps link, YouTube and TikTok search links (videos already on the internet), opening hours if
+  known. The map (Leaflet + OpenStreetMap tiles) loads only on a route page.
+- Next steps (agreed approach): Mak checks places on the main routes; add community homestays / Pages of local
+  businesses as checkpoints; THEN the AI trip assistant in Khmer — it may only choose from checked places.
+- First 7 routes (town centres, Mak may move them): Phnom Penh → Siem Reap, → Kampot → Kep, → Sihanoukville,
+  → Battambang, → Kratie, → Mondulkiri; Siem Reap → Preah Vihear Temple.

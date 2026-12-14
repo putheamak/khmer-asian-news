@@ -336,3 +336,10 @@ CREATE TABLE IF NOT EXISTS bayon (
   by_user    INTEGER,
   created    INTEGER NOT NULL
 );
+
+-- Trips (14 Dec 2026): the editor's check of places along the routes — 'ok' (✓ checked) or 'hide'
+CREATE TABLE IF NOT EXISTS trip_marks (
+  place TEXT PRIMARY KEY,
+  state TEXT NOT NULL,
+  updated INTEGER NOT NULL
+);
