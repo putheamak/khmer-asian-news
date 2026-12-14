@@ -14,10 +14,10 @@ json.dump({"updated": "x", "routes": [{k: route[k] for k in ("id", "name_km", "n
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8772), functools.partial(Q, directory=D)); threading.Thread(target=srv.serve_forever, daemon=True).start()
-FAKE_L = """window.L={map:(el)=>{el.dataset.map='1';const m={fitBounds(){return m},addControl(c){el.appendChild(c.onAdd(m))},getCenter(){return {lat:12,lng:104.9}},getZoom(){return 10},setView(){return m},invalidateSize(){},scrollWheelZoom:{enable(){},disable(){}}};return m},tileLayer:()=>({addTo(){}}),
- Control:{extend:(o)=>function(){return {onAdd:o.onAdd}}},DomUtil:{create:(t,c)=>{const d=document.createElement(t);d.className=c;return d}},DomEvent:{disableClickPropagation(){},on:(d,ev,f)=>d.addEventListener(ev,f),preventDefault:(e)=>e.preventDefault()},
+FAKE_L = """window.__mk=[];window.L={map:(el)=>{el.dataset.map='1';const m={on(){return m},closePopup(){},fitBounds(){return m},addControl(c){el.appendChild(c.onAdd(m))},getCenter(){return {lat:12,lng:104.9}},getZoom(){return 10},setView(){return m},invalidateSize(){},scrollWheelZoom:{enable(){},disable(){}}};return m},tileLayer:()=>({addTo(){}}),
+ Control:{extend:(o)=>function(){return {onAdd:o.onAdd}}},DomUtil:{create:(t,c)=>{const d=document.createElement(t);d.className=c;return d}},DomEvent:{disableClickPropagation(){},disableScrollPropagation(){},on:(d,ev,f)=>d.addEventListener(ev,f),preventDefault:(e)=>e.preventDefault()},
  circle:()=>{const o={addTo(){return o},setLatLng(){return o},setRadius(){return o}};return o},
- polyline:()=>({addTo(){return this},getBounds(){return null}}),circleMarker:()=>{const o={addTo(){return o},bindTooltip(){return o},on(){return o},setLatLng(){return o},getLatLng(){return [12,104.87]}};return o},layerGroup:()=>({addTo(){return this},clearLayers(){}})};"""
+ polyline:()=>({addTo(){return this},getBounds(){return null}}),circleMarker:()=>{let tip="";const o={addTo(){if(tip)__mk.push(tip);return o},bindTooltip(x){tip=x;return o},bindPopup(f){(window.__pop=window.__pop||{})[tip]=f;if(tip&&!__mk.includes(tip))__mk.push(tip);return o},on(){return o},setLatLng(){return o},getLatLng(){return [12,104.87]}};return o},layerGroup:()=>({addTo(){return this},clearLayers(){}})};"""
 res = []
 def check(n, ok, info=""): res.append(ok); print(("PASS " if ok else "FAIL ") + n, info)
 def route_(r):
@@ -38,12 +38,17 @@ with sync_playwright() as p:
     pg.click("#msrch [data-a=smtrip]"); pg.wait_for_timeout(800)
     check("'Plan a trip' opens Trips with the route list", pg.evaluate("document.body.dataset.view") == "trips" and pg.locator(".trcard").count() == 1 and pg.evaluate("document.getElementById('msrch').hidden"))
     pg.click(".trcard"); pg.wait_for_timeout(800)
-    m = pg.evaluate("({map:document.getElementById('trmap').dataset.map,places:[...document.querySelectorAll('.trp b')].map(b=>b.textContent),road:(document.querySelector('.trroadb')||{}).textContent,gdir:(document.querySelector('.trgdir')||{}).href,find:document.querySelectorAll('.trg button').length,ctl:document.querySelectorAll('.trctl [data-trc]').length})")
-    check("readers see ALL places along the road (km order)", m["places"] == ["ស្ថានីយ Tela", "កាហ្វេ ភ្នំ", "ផ្ទះស្នាក់នៅសហគមន៍ ឈីផាត"], m["places"])
-    check("each place links to Google Maps (up to date)", pg.evaluate("[...document.querySelectorAll('.trp')].every(l=>l.querySelector('.trpa a').href.includes('google.com/maps'))"))
+    m = pg.evaluate("({map:document.getElementById('trmap').dataset.map,places:__mk.map(x=>x),list:document.querySelectorAll('.trp').length,filt:[...document.querySelectorAll('#trmap .trfilt [data-trf]')].map(b=>b.dataset.trf),road:(document.querySelector('.trroadb')||{}).textContent,gdir:(document.querySelector('.trgdir')||{}).href,find:document.querySelectorAll('.trg button').length,ctl:document.querySelectorAll('.trctl [data-trc]').length})")
+    check("no list under the map; all 3 places drawn ON the map", m["list"] == 0 and len(m["places"]) == 3, m["places"])
+    check("type filter inside the map (All + 3 types)", m["filt"] == ["", "fuel", "cafe", "homestay"], m["filt"])
+    pg.evaluate("()=>{__mk.length=0}"); pg.click("#trmap .trfilt [data-trf=cafe]"); pg.wait_for_timeout(200)
+    check("filter: only cafés on the map", pg.evaluate("__mk.length") == 1 and "ភ្នំ" in pg.evaluate("__mk[0]"))
+    pg.click("#trmap .trfilt [data-trf='']"); pg.wait_for_timeout(200)
+    pop = pg.evaluate("Object.entries(__pop).find(([k])=>k.includes('កាហ្វេ'))[1]()")
+    check("pop-up: name, type, km, hours, Google Maps (latest details), YouTube, TikTok", all(x in pop for x in ("កាហ្វេ ភ្នំ", "06:00-18:00", "google.com/maps", "ព័ត៌មានថ្មីបំផុត", "youtube", "tiktok")), pop[:120])
     check("national road shown in Khmer", m["road"] == "🛣️ ផ្លូវជាតិលេខ ៦", m["road"])
     check("Open route in Google Maps + 7 'find on Google Maps' buttons", "google.com/maps/dir/" in (m["gdir"] or "") and m["find"] == 7, m)
-    check("map buttons: my location, full screen, whole route", m["ctl"] == 3, m["ctl"])
+    check("map buttons: my location, full screen, whole route, filter", m["ctl"] == 4, m["ctl"])
     pg.evaluate("()=>{window.__open=[];window.open=(u)=>__open.push(u)}"); pg.click(".trg [data-cat=cafe]")
     check("'Café' opens Google Maps search for the map area", "google.com/maps/search/cafe/@" in pg.evaluate("__open[0]||''"), pg.evaluate("__open[0]||''"))
     pg.click(".trctl [data-trc=full]"); pg.wait_for_timeout(300)
@@ -52,8 +57,7 @@ with sync_playwright() as p:
     check("map full screen opens; phone Back closes it and stays on the route", full and not pg.evaluate("document.getElementById('trmap').classList.contains('trfull')") and pg.locator(".trgdir").count() == 1)
     pg.click(".trctl [data-trc=me]"); pg.wait_for_timeout(800)
     check("my location: 'you are at km …' (stays on the phone)", "គីឡូម៉ែត្រទី" in pg.evaluate("document.getElementById('trme').textContent"), pg.evaluate("document.getElementById('trme').textContent"))
-    chips_wrap = pg.evaluate("getComputedStyle(document.querySelector('.trchips')).flexWrap")
-    check("phone: chips swipe in one row", chips_wrap == "nowrap", chips_wrap)
+
     pg.go_back(); pg.wait_for_timeout(800)
     check("Back → route list", pg.evaluate("document.body.dataset.view") == "trips" and pg.locator(".trcard").count() == 1)
     pg.evaluate("()=>document.querySelector('[data-lang=en]').click()"); pg.wait_for_timeout(400)

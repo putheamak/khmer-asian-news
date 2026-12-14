@@ -139,7 +139,19 @@ with sync_playwright() as p:
                 cards = pg.locator(".trcard").count(); pg.screenshot(path=str(out / f"trips-{tag}-list.png"))
                 pg.locator(".trcard").nth(1 if cards > 1 else 0).click()
                 pg.wait_for_selector(".trgdir", timeout=15000); pg.wait_for_timeout(5000)
-                report.append({"view": "trips-" + tag, "routes": cards, "places_readers_see": pg.locator(".trp").count(),
+                dots = pg.locator("#trmap path.leaflet-interactive").count()
+                filt = pg.locator("#trmap .trfilt [data-trf]").count()
+                pg.screenshot(path=str(out / f"trips-{tag}-route.png"))
+                pop = None
+                try:   # tap a place dot (not the road line) and read the pop-up
+                    for i in range(dots - 1, 0, -1):
+                        pg.locator("#trmap path.leaflet-interactive").nth(i).click(force=True); pg.wait_for_timeout(600)
+                        if pg.locator(".trpop").count():
+                            pop = {"name": pg.locator(".trpop b").first.text_content(), "google": "google.com/maps" in (pg.locator(".trpop .trpg").get_attribute("href") or "")}
+                            pg.screenshot(path=str(out / f"trips-{tag}-popup.png")); break
+                except Exception as e:
+                    pop = {"failed": str(e)[:120]}
+                report.append({"view": "trips-" + tag, "routes": cards, "list_under_map": pg.locator(".trp").count(), "dots_on_map": dots, "filter_buttons": filt, "popup": pop,
                                "map_tiles": pg.locator("#trmap img.leaflet-tile").count(), "map_buttons": pg.locator(".trctl [data-trc]").count(),
                                "road": pg.locator(".trroadb").first.text_content() if pg.locator(".trroadb").count() else None,
                                "chips_wrap": pg.evaluate("(document.querySelector('.trchips')&&getComputedStyle(document.querySelector('.trchips')).flexWrap)||null"),

@@ -834,3 +834,8 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - 14 Dec 21:05 (Mak, replaces point 5): readers SEE ALL OpenStreetMap places of every type along the road again (map
   dots + list by km, counts on the route cards); each place links to «📍 Google Maps» for up-to-date details. «✓ បានពិនិត្យ»
   marks the editor's checked places (bigger dots); places the editor hides stay hidden from readers.
+- 14 Dec 21:33 (Mak): NO list under the map — every place stays ON the map (dots). The type filter is INSIDE the map:
+  4th button (funnel) under my location / full screen / whole route opens a panel «ប្រភេទកន្លែង»: All + each type with
+  its count; tap types to show/hide their dots (several at once). Tapping a dot opens a pop-up in the map: name, type,
+  km, opening hours, ✓ checked / not yet checked, «📍 Google Maps · ព័ត៌មានថ្មីបំផុត» (up-to-date details), YouTube,
+  TikTok; the editor's ✓ / hide / undo are in the pop-up. The map is taller (up to 68% of the screen).

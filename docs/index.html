@@ -457,7 +457,18 @@ body.byxon .toast{bottom:auto;top:max(64px,calc(env(safe-area-inset-top) + 56px)
 .trcard{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 10px;background:light-dark(#fff,rgba(255,255,255,.03))}
 .trcard:hover{border-color:#d81e3c}.trcard b{display:block;font-size:17px;margin-bottom:4px}.trmeta{color:var(--mute);font-size:13.5px}
 .trcounts{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:8px;font-size:13px}.trcounts i{font-style:normal;white-space:nowrap}
-.trhead h2{margin:4px 0 2px;font-size:20px}.trhead .trmeta{display:block}.trmap{height:min(46vh,340px);border-radius:14px;overflow:hidden;margin:12px 0;background:light-dark(#eef1f4,#1c1f24);display:grid;place-items:center;color:var(--mute);z-index:0;position:relative}
+.trhead h2{margin:4px 0 2px;font-size:20px}.trhead .trmeta{display:block}
+.trips .trmap{height:min(68vh,560px)}
+.trfilt{background:var(--bg);color:var(--fg,inherit);border-radius:10px;box-shadow:0 1px 6px rgba(0,0,0,.25);padding:6px;display:flex;flex-direction:column;gap:3px;max-height:calc(min(68vh,560px) - 220px);overflow-y:auto;min-width:150px;clear:both}
+.trmap.trfull .trfilt{max-height:calc(100dvh - 240px)}
+.trfilt[hidden]{display:none}
+.trfilt button{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:8px;font-size:13px;line-height:1.3;border-left:4px solid var(--c,#999)}
+.trfilt button span{width:18px;text-align:center}.trfilt button i{font-style:normal;margin-left:auto;color:var(--mute);font-size:12px;padding-left:8px}
+.trfilt button[aria-pressed=true]{background:light-dark(#fde8eb,#3a1d22);font-weight:700}
+.trctl a[aria-expanded=true]{background:#fde8eb}
+.trpop b{display:block;font-size:15px;line-height:1.35}.trpop small{display:block;color:var(--mute)}.trpop .trpm{margin-top:4px}
+.trpg{display:block;margin:8px 0 4px;padding:8px 10px;border-radius:10px;background:#1a73e8;color:#fff!important;text-align:center;font-weight:700;text-decoration:none}
+.trpop .trpa{margin-top:4px}.trpop .tred{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}.trpop .tred button{border:1px solid #ccc;background:#fff;border-radius:8px;padding:3px 9px;cursor:pointer;font:inherit;font-size:13px}.trmap{height:min(46vh,340px);border-radius:14px;overflow:hidden;margin:12px 0;background:light-dark(#eef1f4,#1c1f24);display:grid;place-items:center;color:var(--mute);z-index:0;position:relative}
 .trchips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:2;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .trchips.trg{position:static}
 @media (hover:hover) and (pointer:fine){.trchips{flex-wrap:wrap;overflow:visible}}   /* computers: chips wrap onto lines (a mouse cannot swipe) */
@@ -1116,12 +1127,12 @@ const trHours=h=>{const m=Math.round((h||0)*60);return m<60?m+" min":Math.floor(
 Object.assign(T.km,{trRoad:"ផ្លូវជាតិលេខ {n}",trRoadX:"ផ្លូវ {n}",trExp:"ផ្លូវល្បឿនលឿន {n}",trGmapsRoute:"បើកផ្លូវនេះក្នុង Google Maps",trFindH:"ស្វែងរកក្នុងតំបន់ផែនទីខាងលើ តាម Google Maps (ព័ត៌មានថ្មីបំផុត)",
  trOurs:"កន្លែងដែលយើងខ្ញុំបានពិនិត្យ",trOursNone:"កន្លែងដែលក្រុមការងារយើងខ្ញុំបានពិនិត្យ នឹងបង្ហាញនៅទីនេះ។ សម្រាប់ពេលនេះ សូមស្វែងរកតាម Google Maps ខាងលើ។",
  trEdH:"សម្រាប់អ្នកកែសម្រួល៖ កន្លែងពី OpenStreetMap ដែលត្រូវពិនិត្យ (អ្នកអានមិនឃើញទេ)",trMe:"ទីតាំងរបស់ខ្ញុំ",trFull:"ពេញអេក្រង់",trFit:"មើលផ្លូវទាំងមូល",
- trAt:"អ្នកនៅគីឡូម៉ែត្រទី {km} នៃផ្លូវនេះ",trOffR:"អ្នកនៅឆ្ងាយពីផ្លូវនេះ {d} គ.ម",trLocNo:"មិនអាចរកទីតាំងបានទេ — សូមអនុញ្ញាតឱ្យប្រើទីតាំង",trLocPriv:"ទីតាំងរបស់អ្នកនៅតែលើទូរស័ព្ទរបស់អ្នក មិនផ្ញើទៅណាទេ។",
+ trAt:"អ្នកនៅគីឡូម៉ែត្រទី {km} នៃផ្លូវនេះ",trFilt:"ប្រភេទកន្លែង",trUpToDate:"ព័ត៌មានថ្មីបំផុត",trOffR:"អ្នកនៅឆ្ងាយពីផ្លូវនេះ {d} គ.ម",trLocNo:"មិនអាចរកទីតាំងបានទេ — សូមអនុញ្ញាតឱ្យប្រើទីតាំង",trLocPriv:"ទីតាំងរបស់អ្នកនៅតែលើទូរស័ព្ទរបស់អ្នក មិនផ្ញើទៅណាទេ។",
  trCredit:"ផែនទី និងកន្លែង៖ © អ្នករួមចំណែក OpenStreetMap (ODbL)។ ព័ត៌មានអាចមិនទាន់សម័យ — ចុច «📍 Google Maps» ដើម្បីមើលព័ត៌មានថ្មីបំផុត (ម៉ោងបើក រូបភាព មតិ)។ «✓ បានពិនិត្យ» = ពិនិត្យដោយក្រុមការងារយើងខ្ញុំ។"});
 Object.assign(T.en,{trRoad:"National Road {n}",trRoadX:"Road {n}",trExp:"Expressway {n}",trGmapsRoute:"Open this route in Google Maps",trFindH:"Find in the map area above on Google Maps (most up to date)",
  trOurs:"Places we have checked",trOursNone:"Places our team has checked will show here. For now, please search with Google Maps above.",
  trEdH:"Editor: places from OpenStreetMap to check (readers don't see these)",trMe:"My location",trFull:"Full screen",trFit:"Whole route",
- trAt:"You are at km {km} of this route",trOffR:"You are {d} km from this route",trLocNo:"Location not available — please allow location",trLocPriv:"Your location stays on your phone; it is not sent anywhere.",
+ trAt:"You are at km {km} of this route",trFilt:"Types of places",trUpToDate:"latest details",trOffR:"You are {d} km from this route",trLocNo:"Location not available — please allow location",trLocPriv:"Your location stays on your phone; it is not sent anywhere.",
  trCredit:"Map and places: © OpenStreetMap contributors (ODbL). Details may be out of date — tap “📍 Google Maps” for the latest (opening hours, photos, reviews). “✓ Checked” = checked by our team."});
 const TRG={fuel:"gas station",cafe:"cafe",food:"restaurant",stay:"hotel",homestay:"homestay",market:"market",sight:"tourist attraction",shop:"supermarket",leisure:"park"};
 const knum=x=>lang==="km"?String(x).replace(/\d/g,d=>"០១២៣៤៥៦៧៨៩"[d]):String(x);
@@ -1162,13 +1173,30 @@ function routeHTML(){const r=TROUTE[TRIP];
   <a class="trgdir" href="${trGmapsDir(r)}" target="_blank" rel="noopener">🧭 ${esc(t("trGmapsRoute"))}</a>
   <div class="trfind"><h3 class="trh3">${esc(t("trFindH"))}</h3><div class="trchips trg">${["fuel","cafe","food","stay","homestay","market","sight"].map(c=>`<button data-a="trgo" data-cat="${c}">${TRE[c]} ${esc(t("tc_"+c))}</button>`).join("")}</div></div>
   ${vids?`<div class="trvids"><h3>${esc(t("trRouteVideos"))}</h3>${vids}</div>`:""}
-  ${trChipsHTML(r)}<div id="trlistw">${trListHTML(r)}</div><p class="trcredit">${esc(t("trCredit"))}</p></div>`}
+  <p class="trcredit">${esc(t("trCredit"))}</p></div>`}
 let LFP=null;
 function leaflet(){return LFP||(LFP=new Promise((ok,no)=>{const c=document.createElement("link");c.rel="stylesheet";c.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";document.head.appendChild(c);
  const j=document.createElement("script");j.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";j.onload=()=>ok(window.L);j.onerror=()=>{LFP=null;no()};document.head.appendChild(j)}))}
 const TRBTN={me:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>',
  full:'<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
- fit:'<svg viewBox="0 0 24 24"><path d="M5 19c3-1 4-5 7-7s5-1 7-7"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/></svg>'};
+ fit:'<svg viewBox="0 0 24 24"><path d="M5 19c3-1 4-5 7-7s5-1 7-7"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/></svg>',
+ filt:'<svg viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg>'};
+/* Mak, 14 Dec 21:33: no list under the map — every place stays ON the map. The type filter is inside the map (4th
+   button, under my location / full screen / whole route). Tapping a dot opens a pop-up in the map with the place and a
+   «📍 Google Maps» link for up-to-date details (hours, photos, reviews). The editor's ✓ / hide are in the pop-up. */
+let TRSEL=new Set();                                       // chosen types; empty = all
+const trShown=p=>trVis(p)&&(!TRSEL.size||TRSEL.has(p.cat));
+function trFiltHTML(){const r=TROUTE[TRIP];if(!r)return "";const pool=r.places.filter(trVis),n=c=>pool.filter(p=>p.cat===c).length;
+ return `<button data-trf="" aria-pressed="${!TRSEL.size}">${esc(t("trAll"))} <i>${knum(pool.length)}</i></button>`+TRCATS.filter(c=>n(c)).map(c=>`<button data-trf="${c}" aria-pressed="${TRSEL.has(c)}" style="--c:${TRC[c]}"><span>${TRE[c]}</span>${esc(t("tc_"+c))} <i>${knum(n(c))}</i></button>`).join("")}
+function trPopHTML(pl){const st=pl.mine?"ok":trMark(pl.id),nm=trName(pl),q=encodeURIComponent(nm+" "+(pl.name_en&&pl.name_km?pl.name_en:"")+" Cambodia");
+ const g=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(nm)}%20${pl.lat},${pl.lon}`;
+ return `<div class="trpop" data-pid="${esc(pl.id)}"><b>${TRE[pl.cat]} ${esc(nm)}</b>${pl.name_en&&pl.name_km&&lang==="km"?`<small>${esc(pl.name_en)}</small>`:""}
+  <div class="trpm"><span>${esc(t("tc_"+pl.cat))}</span><span>${knum(Math.round(pl.km))} ${esc(t("trKm"))}</span>${pl.hours?`<span>🕘 ${esc(pl.hours)}</span>`:""}</div>
+  <div class="trpm">${st==="ok"?`<span class="trok">✓ ${esc(t("trChecked"))}</span>`:st==="hide"?`<span class="trno">${esc(t("trHidden"))}</span>`:`<span class="trno">${esc(t("trNotChecked"))}</span>`}</div>
+  ${pl.note_km||pl.note_en?`<p class="trnote">${esc(lang==="en"?pl.note_en||pl.note_km:pl.note_km||pl.note_en)}</p>`:""}
+  <a class="trpg" href="${g}" target="_blank" rel="noopener">📍 Google Maps · ${esc(t("trUpToDate"))}</a>
+  <div class="trpa"><a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">▶ YouTube</a><a href="https://www.tiktok.com/search?q=${q}" target="_blank" rel="noopener">▶ TikTok</a>${(pl.videos||[]).map(v=>`<a href="${esc(v)}" target="_blank" rel="noopener">▶</a>`).join("")}</div>
+  ${trEd()&&!pl.mine?`<div class="tred">${st!=="ok"?`<button data-trm="ok">${esc(t("trCheck"))}</button>`:""}${st!=="hide"?`<button data-trm="hide">${esc(t("trHide"))}</button>`:""}${st?`<button data-trm="clear">${esc(t("trClear"))}</button>`:""}</div>`:""}</div>`}
 function drawTripMap(){const el=document.getElementById("trmap");if(!el||el.dataset.done)return;const r=TROUTE[el.dataset.trip];if(!r)return;el.dataset.done="1";
  leaflet().then(L=>{if(!el.isConnected)return;el.innerHTML="";
   // phones: two-finger pinch zoom + one-finger pan (Leaflet default); computers: mouse wheel zooms only in full screen
@@ -1177,14 +1205,29 @@ function drawTripMap(){const el=document.getElementById("trmap");if(!el||el.data
   const line=L.polyline(r.line,{color:"#d81e3c",weight:5,opacity:.85}).addTo(m);m.fitBounds(line.getBounds(),{padding:[16,16]});
   r.points.forEach((p,i)=>L.circleMarker([p.lat,p.lon],{radius:8,color:"#fff",weight:3,fillColor:i?"#111":"#d81e3c",fillOpacity:1}).addTo(m).bindTooltip(trName(p)));
   const C=L.Control.extend({options:{position:"topright"},onAdd(){const d=L.DomUtil.create("div","leaflet-bar trctl");
-   d.innerHTML=[["me","trMe"],["full","trFull"],["fit","trFit"]].map(([k,l])=>`<a href="#" role="button" data-trc="${k}" title="${esc(t(l))}" aria-label="${esc(t(l))}">${TRBTN[k]}</a>`).join("");
+   d.innerHTML=[["me","trMe"],["full","trFull"],["fit","trFit"],["filt","trFilt"]].map(([k,l])=>`<a href="#" role="button" data-trc="${k}" title="${esc(t(l))}" aria-label="${esc(t(l))}"${k==="filt"?` aria-expanded="true"`:""}>${TRBTN[k]}</a>`).join("");
    L.DomEvent.disableClickPropagation(d);L.DomEvent.on(d,"click",e=>{L.DomEvent.preventDefault(e);const b=e.target.closest("[data-trc]");if(!b)return;
-    if(b.dataset.trc==="fit")m.fitBounds(line.getBounds(),{padding:[16,16]});else if(b.dataset.trc==="full")trFull();else trLocate()});return d}});
+    if(b.dataset.trc==="fit")m.fitBounds(line.getBounds(),{padding:[16,16]});else if(b.dataset.trc==="full")trFull();
+    else if(b.dataset.trc==="filt"){const f=el.querySelector(".trfilt"),open=f.hidden;f.hidden=!open;b.setAttribute("aria-expanded",String(open))}else trLocate()});return d}});
   m.addControl(new C());
+  // the type filter, inside the map under the buttons
+  const F=L.Control.extend({options:{position:"topright"},onAdd(){const d=L.DomUtil.create("div","trfilt");d.setAttribute("role","group");d.setAttribute("aria-label",t("trFilt"));
+   d.innerHTML=trFiltHTML();
+   L.DomEvent.disableClickPropagation(d);L.DomEvent.disableScrollPropagation(d);
+   L.DomEvent.on(d,"click",e=>{const b=e.target.closest("[data-trf]");if(!b)return;const c=b.dataset.trf;
+    if(!c)TRSEL.clear();else if(TRSEL.has(c))TRSEL.delete(c);else TRSEL.add(c);d.innerHTML=trFiltHTML();trMapPlaces()});return d}});
+  m.addControl(new F());
+  {const fb=el.querySelector("[data-trc=filt]"),f=el.querySelector(".trfilt");if(fb&&f)fb.setAttribute("aria-expanded",String(!f.hidden))}
+  // pop-up buttons (✓ / hide for the editor) — Leaflet keeps clicks inside the pop-up, so they are handled here
+  m.on("popupopen",ev=>{const box=ev.popup.getElement&&ev.popup.getElement();if(!box)return;box.querySelectorAll("[data-trm]").forEach(b=>b.addEventListener("click",()=>{
+   const id=b.closest(".trpop").dataset.pid,st=b.dataset.trm;
+   api("/api/trips/marks/"+encodeURIComponent(id),{method:"POST",body:JSON.stringify({state:st})}).then(()=>{if(st==="clear")delete TRMARKS[id];else TRMARKS[id]=st;
+    m.closePopup();trMapPlaces();const f=el.querySelector(".trfilt");if(f)f.innerHTML=trFiltHTML();toast(st==="ok"?t("trCheck"):st==="hide"?t("trHidden"):t("trClear"))}).catch(err=>toast(String(err.message||err)))}))});
   const lay=L.layerGroup().addTo(m);TRMAP={m,lay,L,line,me:null,acc:null,watch:null};trMapPlaces()}).catch(()=>{el.innerHTML=""})}
 function trMapPlaces(){if(!TRMAP||!TROUTE[TRIP])return;const {lay,L}=TRMAP;lay.clearLayers();
- TROUTE[TRIP].places.filter(p=>(!TRCAT||p.cat===TRCAT)&&trVis(p)).forEach(p=>L.circleMarker([p.lat,p.lon],{radius:p.mine||trMark(p.id)==="ok"?7:5,color:"#fff",weight:1.5,fillColor:TRC[p.cat],fillOpacity:.95})
-  .addTo(lay).bindTooltip(TRE[p.cat]+" "+trName(p)).on("click",()=>{const li=document.querySelector(`.trp[data-pid="${CSS.escape(p.id)}"]`);if(li){li.scrollIntoView({behavior:"smooth",block:"center"});li.classList.add("trflash");setTimeout(()=>li.classList.remove("trflash"),1500)}}))}
+ TROUTE[TRIP].places.filter(p=>trShown(p)||trEd()&&trMark(p.id)==="hide"&&(!TRSEL.size||TRSEL.has(p.cat))).forEach(p=>{const big=p.mine||trMark(p.id)==="ok",hid=trMark(p.id)==="hide";
+  L.circleMarker([p.lat,p.lon],{radius:big?8:6,color:"#fff",weight:1.5,fillColor:TRC[p.cat],fillOpacity:hid?.35:.95})
+  .addTo(lay).bindTooltip(TRE[p.cat]+" "+trName(p)).bindPopup(()=>trPopHTML(p),{maxWidth:260,autoPanPaddingTopLeft:[10,60]})})}
 // ⛶ for the map: in the page (like Bayon); Back / Esc / the button close it
 function trFull(force){const el=document.getElementById("trmap");if(!el||!TRMAP)return;const on=force===undefined?!el.classList.contains("trfull"):force;
  if(on===el.classList.contains("trfull"))return;
@@ -2185,7 +2228,7 @@ document.addEventListener("click",e=>{
  if(d.a==="smtrip"){e.stopImmediatePropagation();if(SRCH){SRCH=false;drawSearchBar()}if(q){q="";const qi=document.getElementById("q");if(qi)qi.value=""}
   {const rs=document.getElementById("rsearch");if(rs)rs.classList.remove("open")}view="trips";thread=null;topicF=null;TRIP=null;loadTrips();render();scrollTo(0,0);return}
  if(d.a==="smsite"){e.stopImmediatePropagation();const s=document.getElementById("sq")||document.getElementById("q");if(s)s.focus();return}
- if(d.a==="trip"){trStopLocate();TRIP=d.trip;TRCAT="";TRMAP=null;loadRoute(TRIP).then(()=>{render();scrollTo(0,0)});return}
+ if(d.a==="trip"){trStopLocate();TRIP=d.trip;TRCAT="";TRSEL=new Set();TRMAP=null;loadRoute(TRIP).then(()=>{render();scrollTo(0,0)});return}
  if(d.a==="trcat"){TRCAT=d.cat||"";const y=scrollY;const l=document.getElementById("trlistw"),r=TROUTE[TRIP];
   if(l&&r){l.innerHTML=trListHTML(r);document.querySelectorAll(".trchips:not(.trg) button").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.cat||"")===TRCAT)));trMapPlaces();scrollTo(0,y)}return}
  if(d.a==="trgo"){const term=TRG[d.cat]||d.cat;let c,z=12;if(TRMAP){const k=TRMAP.m.getCenter();c=[k.lat,k.lng];z=Math.max(11,Math.min(16,Math.round(TRMAP.m.getZoom())))}
