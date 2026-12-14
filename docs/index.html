@@ -1378,7 +1378,9 @@ function fbCard(el,link){el.removeAttribute("data-auto");el.classList.remove("re
   if(!d||!d.thumb){fbEmbed(el,link);return}          // no picture: the player as before, never an empty card
   if(d.w&&d.h){const nr=`${d.w}/${d.h}`;b.style.aspectRatio=nr;b.classList.toggle("tall",d.w<d.h*.9);fbShape(link,nr)}
   const cap=b.querySelector(".ttcap");if(cap&&d.title)cap.textContent=d.title;
-  const img=b.querySelector("img");img.onload=()=>{img.hidden=false;el.classList.add("ready")};img.onerror=()=>{if(el.querySelector(".fbc"))fbEmbed(el,link)};img.src=d.thumb});
+  const img=b.querySelector("img");img.onload=()=>{img.hidden=false;el.classList.add("ready");
+   if(!(d.w&&d.h)&&img.naturalWidth&&img.naturalHeight){const nr=`${img.naturalWidth}/${img.naturalHeight}`;if(nr!==b.style.aspectRatio.replace(/\s/g,"")){   // shape from the picture itself
+    b.style.aspectRatio=nr;b.classList.toggle("tall",img.naturalWidth<img.naturalHeight*.9)}fbShape(link,nr)}};img.onerror=()=>{if(el.querySelector(".fbc"))fbEmbed(el,link)};img.src=d.thumb});
  setTimeout(()=>el.classList.add("ready"),6000)}
 function fbPlay(el){const b=el.querySelector(".fbc");if(!b)return false;const link=b.dataset.l,R=b.getBoundingClientRect(),w=Math.round(R.width),h=Math.round(R.height);
  el.innerHTML=`<div class="fbs" style="width:${w}px"><iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(link)}&show_text=false&autoplay=true&allowfullscreen=true&width=${Math.max(220,w)}&height=${h}" width="${w}" height="${h}" style="border:0;display:block;width:${w}px;height:${h}px;border-radius:10px;background:#000" scrolling="no" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen" allowfullscreen title="Facebook"></iframe></div>`;

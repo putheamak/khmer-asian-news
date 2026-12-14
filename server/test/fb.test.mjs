@@ -123,7 +123,7 @@ test("a Facebook post that holds a video is recognised (og:type video)", async (
 
 test("Facebook video card (14 Dec): the video's own picture + title from the preview tags, nothing else", async () => {
   const { facebookVideoInfo, FB_VIDEO } = await import("../src/index.js");
-  const page = `<meta property="og:title" content="Jensen Huang on AI chips &amp; Asia | Facebook" /><meta property="og:image" content="https://scontent.fpnh1-1.fna.fbcdn.net/v/t15/1.jpg?a=1&amp;oe=ABC" />
+  const page = `<meta property="og:title" content="313K views · 3.9K reactions | Jensen Huang on AI chips &amp; Asia | Facebook" /><meta property="og:image" content="https://scontent.fpnh1-1.fna.fbcdn.net/v/t15/1.jpg?a=1&amp;oe=ABC" />
     <meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta property="og:description" content="Nvidia boss speaks">`;
   const f = async (u, o) => o.headers["User-Agent"].startsWith("facebookexternalhit") ? res(200, {}, page) : res(302, { location: "https://www.facebook.com/login/" });
   const r = await (await facebookVideoInfo("https://www.facebook.com/nvidia/videos/123456789/", undefined, f)).json();

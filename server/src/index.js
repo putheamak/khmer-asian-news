@@ -734,7 +734,7 @@ export function ogTags(html) {
 export async function facebookVideoInfo(link, ctx = { waitUntil: (p) => p }, fetcher = fetch) {
   link = String(link || "");
   if (!FB_VIDEO.test(link)) throw fail("not a Facebook video address");
-  const key = new Request("https://cache.khmerasian/fb/" + encodeURIComponent(link).slice(0, 900));
+  const key = new Request("https://cache.khmerasian/fb2/" + encodeURIComponent(link).slice(0, 900));
   const cache = typeof caches !== "undefined" ? caches.default : null;
   const hit = cache && (await cache.match(key));
   if (hit) return new Response(hit.body, hit);
@@ -748,7 +748,9 @@ export async function facebookVideoInfo(link, ctx = { waitUntil: (p) => p }, fet
   }
   const img = o["og:image"] || "";
   const thumb = /^https:\/\/[^/]*(fbcdn\.net|facebook\.com)\//.test(img) ? img : null;   // only Facebook's own picture servers
-  const title = String(o["og:title"] || "").replace(/\s*\|\s*Facebook\s*$/i, "").slice(0, 300);
+  // "313K views · 3.9K reactions | Elon Musk says…" → "Elon Musk says…" (Facebook puts counts in front)
+  const title = String(o["og:title"] || "").replace(/\s*\|\s*Facebook\s*$/i, "")
+    .replace(/^(?:[\d.,]+\s*[KMB]?\s*(?:views?|reactions?|shares?|comments?|likes?)\s*·?\s*)+\|\s*/i, "").slice(0, 300);
   const body = { code, thumb, w: +o["og:image:width"] || null, h: +o["og:image:height"] || null, title: /^(facebook|log in|log into facebook)/i.test(title) ? "" : title,
     desc: String(o["og:description"] || "").slice(0, 300) };
   const res = json(body, 200, { "Cache-Control": `public, max-age=${thumb ? 21600 : 600}` });
