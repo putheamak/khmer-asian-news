@@ -2192,7 +2192,7 @@ function render2(){
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
  const items=["home","talk","watch","feeds","bayon","trips","saved"].concat(owner||(ME&&ME.editor)?["mod"]:[]);
  const nav=items.map(k=>`<button class="ni" data-view="${k}" aria-current="${view===k&&!thread}">${svg(k)}<span>${esc(t(k))}</span></button>`).join("");
- document.getElementById("navItems").innerHTML=nav+`<button class="newpost" data-a="newpost" aria-label="${esc(t("pNewPost"))}">${ic("write")}<span>${esc(t("pNewPost"))}</span></button>`;document.getElementById("bottom").innerHTML=nav.replace(/<button class="ni" data-view="trips"[\s\S]*?<\/button>/,"");
+ document.getElementById("navItems").innerHTML=nav+`<button class="newpost" data-a="newpost" aria-label="${esc(t("pNewPost"))}">${ic("write")}<span>${esc(t("pNewPost"))}</span></button>`;document.getElementById("bottom").innerHTML=nav;   // 14 Dec 23:30 (Mak): Trips also in the phone's bottom bar (7 buttons)
  if(!document.getElementById("fab"))document.body.insertAdjacentHTML("beforeend",`<button class="fab" id="fab" data-a="newpost" aria-label="${esc(t("pNewPost"))}">${ic("write")}</button>`);document.getElementById("fab").setAttribute("aria-label",t("pNewPost"));
  const col=document.getElementById("col");
  if(thread&&UPM[thread]){const a=UPM[thread];

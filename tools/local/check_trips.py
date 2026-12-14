@@ -30,7 +30,7 @@ with sync_playwright() as p:
     pg = ctx.new_page()
     errs = []; pg.on("pageerror", lambda e: errs.append(str(e)[:200])); pg.route("**/*", route_)
     pg.goto("http://127.0.0.1:8772/index.html", wait_until="load"); pg.wait_for_timeout(2500)
-    check("phone bottom bar unchanged (no 7th button)", pg.evaluate("document.querySelectorAll('#bottom .ni').length") == 6)
+    check("phone bottom bar has Trips (7 buttons)", pg.evaluate("document.querySelectorAll('#bottom .ni').length") == 7 and pg.evaluate("!!document.querySelector('#bottom [data-view=trips]')"))
     check("computer menu has Trips", pg.evaluate("!!document.querySelector('#navItems [data-view=trips]')"))
     pg.click(".top [data-a=srch]"); pg.wait_for_timeout(300)
     m = pg.evaluate("[...document.querySelectorAll('#msrch .smode button')].map(b=>b.textContent.trim())")

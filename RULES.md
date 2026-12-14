@@ -839,3 +839,5 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   its count; tap types to show/hide their dots (several at once). Tapping a dot opens a pop-up in the map: name, type,
   km, opening hours, ✓ checked / not yet checked, «📍 Google Maps · ព័ត៌មានថ្មីបំផុត» (up-to-date details), YouTube,
   TikTok; the editor's ✓ / hide / undo are in the pop-up. The map is taller (up to 68% of the screen).
+- 14 Dec 23:30 (Mak): Trips ALSO has a button in the phone's bottom bar (7 buttons, 51 px each at 360 px; replaces the
+  earlier "phone bar stays at 6"). It is still reachable through 🔍 → «ផែនការដំណើរ».
