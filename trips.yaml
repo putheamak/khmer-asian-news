@@ -15,6 +15,7 @@ radius_m: 2000        # how far from the road a place may be
 bucket_km: 20         # per stretch of road, keep the best few of each kind
 per_bucket: 3         # ... this many (places to see: double)
 max_places: 350       # per route
+start_skip_km: 8      # no suggestions in the first km (still inside the start city); the destination town is kept
 
 routes:
   - id: pp-siemreap

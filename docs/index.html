@@ -454,7 +454,7 @@ body.byxon .toast{bottom:auto;top:max(64px,calc(env(safe-area-inset-top) + 56px)
 .ttb .ttcap{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;color:#fff;font-size:13.5px;line-height:1.45;background:linear-gradient(transparent,rgba(0,0,0,.75));display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-align:left}
 .ttb .ttcap:empty{display:none}
 .trips{padding:12px 14px 24px}.trintro{color:var(--mute);margin:4px 0 14px;line-height:1.6}
-.trcard{all:unset;cursor:pointer;display:block;border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 10px;background:light-dark(#fff,rgba(255,255,255,.03))}
+.trcard{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 10px;background:light-dark(#fff,rgba(255,255,255,.03))}
 .trcard:hover{border-color:#d81e3c}.trcard b{display:block;font-size:17px;margin-bottom:4px}.trmeta{color:var(--mute);font-size:13.5px}
 .trcounts{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:8px;font-size:13px}.trcounts i{font-style:normal;white-space:nowrap}
 .trhead h2{margin:4px 0 2px;font-size:20px}.trmap{height:min(46vh,340px);border-radius:14px;overflow:hidden;margin:12px 0;background:light-dark(#eef1f4,#1c1f24);display:grid;place-items:center;color:var(--mute);z-index:0;position:relative}
@@ -1108,7 +1108,7 @@ function tripsHTML(){
  if(TRIP)return routeHTML();
  const rs=TRIPS.routes||[];
  return `<div class="trips"><p class="trintro">${esc(t("trIntro"))}</p>${rs.length?rs.map(r=>`<button class="trcard" data-a="trip" data-trip="${esc(r.id)}">
-  <b>${esc(trName(r))}</b><span class="trmeta">${r.km} ${esc(t("trKm"))} · ~${esc(trHours(r.hours))}</span>
+  <b>${esc(trName(r))}</b><span class="trmeta">${r.km} ${esc(t("trKm"))}</span>
   <span class="trcounts">${TRCATS.filter(c=>(r.counts||{})[c]).map(c=>`<i title="${esc(t("tc_"+c))}">${TRE[c]} ${r.counts[c]}</i>`).join("")}</span></button>`).join(""):`<p class="empty">${esc(t("trNone"))}</p>`}
   <p class="trcredit">${esc(t("trCredit"))}</p></div>`}
 function trMark(id){return TRMARKS[id]||""}
@@ -1125,7 +1125,7 @@ function routeHTML(){const r=TROUTE[TRIP];
  if(!r){loadRoute(TRIP).then(j=>{if(view==="trips"&&TRIP&&j)render()});return skeletonHTML(2)}
  const ps=r.places.filter(p=>!TRCAT||p.cat===TRCAT),n=c=>r.places.filter(p=>p.cat===c&&(trMark(p.id)!=="hide"||ME&&ME.editor)).length;
  const vids=(r.videos||[]).map(v=>`<a class="trvid" href="${esc(v)}" target="_blank" rel="noopener">▶ ${esc(v.replace(/^https?:\/\/(www\.)?/,"").slice(0,40))}</a>`).join("");
- return `<div class="trips"><div class="trhead"><h2>${esc(trName(r))}</h2><span class="trmeta">${r.km} ${esc(t("trKm"))} · ~${esc(trHours(r.hours))} · ${r.points.map(p=>esc(trName(p))).join(" → ")}</span></div>
+ return `<div class="trips"><div class="trhead"><h2>${esc(trName(r))}</h2><span class="trmeta">${r.km} ${esc(t("trKm"))} · ${r.points.map(p=>esc(trName(p))).join(" → ")}</span></div>
   <div class="trmap" id="trmap" data-trip="${esc(r.id)}"><span>${esc(t("trLoading"))}</span></div>
   ${vids?`<div class="trvids"><h3>${esc(t("trRouteVideos"))}</h3>${vids}</div>`:""}
   <div class="trchips" role="group" aria-label="${esc(t("trPlaces"))}"><button data-a="trcat" data-cat="" aria-pressed="${!TRCAT}">${esc(t("trAll"))}</button>${TRCATS.filter(c=>n(c)).map(c=>`<button data-a="trcat" data-cat="${c}" aria-pressed="${TRCAT===c}">${TRE[c]} ${esc(t("tc_"+c))} ${n(c)}</button>`).join("")}</div>

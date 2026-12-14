@@ -811,3 +811,7 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   businesses as checkpoints; THEN the AI trip assistant in Khmer — it may only choose from checked places.
 - First 7 routes (town centres, Mak may move them): Phnom Penh → Siem Reap, → Kampot → Kep, → Sihanoukville,
   → Battambang, → Kratie, → Mondulkiri; Siem Reap → Preah Vihear Temple.
+- First live run (14 Dec ~20:00): all 7 routes, 94–238 places each. Shown: distance only — the free routing service's
+  travel times were far too short for Cambodian roads (2 h 18 for Phnom Penh → Kep), so no time is shown rather than
+  a wrong one. No suggestions in the first 8 km (still inside the start city; start_skip_km), the destination kept.
+- OpenStreetMap has almost no community homestays on these roads (0–3 per route): Mak adds them under "add".

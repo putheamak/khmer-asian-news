@@ -232,6 +232,8 @@ def build_route(rt: dict, cfg: dict, get=requests.get, post=requests.post) -> di
         if pl and pl["id"] not in seen:
             seen.add(pl["id"])
             cands.append(pl)
+    skip = float(cfg.get("start_skip_km", 8))         # still inside the start city: travellers want stops ON the way
+    cands = [c for c in cands if c["km"] >= skip]
     places = pick(cands, float(cfg.get("bucket_km", 20)), int(cfg.get("per_bucket", 3)), int(cfg.get("max_places", 350)))
     for i, a in enumerate(rt.get("add") or []):        # Mak's own places: always shown, already checked
         km, off = along(line, (a["lat"], a["lon"]))
