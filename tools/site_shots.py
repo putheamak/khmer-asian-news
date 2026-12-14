@@ -125,6 +125,27 @@ with sync_playwright() as p:
                 except Exception as e:
                     report.append({"view": "bayon-" + tag, "kind": kind, "failed": str(e)[:200], "errors": errs})
                 pg.screenshot(path=str(out / f"bayon-{tag}-{kind}.png")); ctx.close()
+    # Trips «ផែនការដំណើរ» (14 Dec): 🔍 → "Plan a trip" → route list → first route (map + places). ONLY=trips
+    if not os.environ.get("ONLY") or "trips" in os.environ["ONLY"]:
+        for tag, w, h, mob in [("phone412", 412, 915, True), ("desktop", 1366, 900, False)]:
+            ctx = browsers["std"].new_context(viewport={"width": w, "height": h}, is_mobile=mob, has_touch=mob, locale="km-KH")
+            pg = ctx.new_page(); errs = []
+            pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
+            pg.goto(SITE + "?shot=1", wait_until="load"); pg.wait_for_timeout(4000)
+            try:
+                pg.click(".top [data-a=srch]"); pg.wait_for_timeout(600)
+                pg.screenshot(path=str(out / f"trips-{tag}-search.png"))
+                pg.click("[data-a=smtrip] >> visible=true"); pg.wait_for_selector(".trcard", timeout=15000); pg.wait_for_timeout(800)
+                cards = pg.locator(".trcard").count(); pg.screenshot(path=str(out / f"trips-{tag}-list.png"))
+                pg.locator(".trcard").nth(1 if cards > 1 else 0).click()
+                pg.wait_for_selector(".trp", timeout=15000); pg.wait_for_timeout(5000)
+                report.append({"view": "trips-" + tag, "routes": cards, "places": pg.locator(".trp").count(),
+                               "map_tiles": pg.locator("#trmap img.leaflet-tile").count(), "errors": errs})
+                pg.screenshot(path=str(out / f"trips-{tag}-route.png"))
+            except Exception as e:
+                report.append({"view": "trips-" + tag, "failed": str(e)[:200], "errors": errs})
+                pg.screenshot(path=str(out / f"trips-{tag}-failed.png"))
+            ctx.close()
     for x in browsers.values():
         x.close()
 print(json.dumps(report, ensure_ascii=False, indent=1))
