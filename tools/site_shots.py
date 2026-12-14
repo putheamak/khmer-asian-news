@@ -138,7 +138,7 @@ with sync_playwright() as p:
                 pg.click("[data-a=smtrip] >> visible=true"); pg.wait_for_selector(".trcard", timeout=15000); pg.wait_for_timeout(800)
                 cards = pg.locator(".trcard").count(); pg.screenshot(path=str(out / f"trips-{tag}-list.png"))
                 pg.locator(".trcard").nth(1 if cards > 1 else 0).click()
-                pg.wait_for_selector(".trp", timeout=15000); pg.wait_for_timeout(5000)
+                pg.wait_for_selector(".trgdir", timeout=15000); pg.wait_for_timeout(5000)
                 report.append({"view": "trips-" + tag, "routes": cards, "places_readers_see": pg.locator(".trp").count(),
                                "map_tiles": pg.locator("#trmap img.leaflet-tile").count(), "map_buttons": pg.locator(".trctl [data-trc]").count(),
                                "road": pg.locator(".trroadb").first.text_content() if pg.locator(".trroadb").count() else None,

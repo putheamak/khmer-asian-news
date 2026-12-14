@@ -457,7 +457,7 @@ body.byxon .toast{bottom:auto;top:max(64px,calc(env(safe-area-inset-top) + 56px)
 .trcard{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 10px;background:light-dark(#fff,rgba(255,255,255,.03))}
 .trcard:hover{border-color:#d81e3c}.trcard b{display:block;font-size:17px;margin-bottom:4px}.trmeta{color:var(--mute);font-size:13.5px}
 .trcounts{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:8px;font-size:13px}.trcounts i{font-style:normal;white-space:nowrap}
-.trhead h2{margin:4px 0 2px;font-size:20px}.trmap{height:min(46vh,340px);border-radius:14px;overflow:hidden;margin:12px 0;background:light-dark(#eef1f4,#1c1f24);display:grid;place-items:center;color:var(--mute);z-index:0;position:relative}
+.trhead h2{margin:4px 0 2px;font-size:20px}.trhead .trmeta{display:block}.trmap{height:min(46vh,340px);border-radius:14px;overflow:hidden;margin:12px 0;background:light-dark(#eef1f4,#1c1f24);display:grid;place-items:center;color:var(--mute);z-index:0;position:relative}
 .trchips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:2;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .trchips.trg{position:static}
 @media (hover:hover) and (pointer:fine){.trchips{flex-wrap:wrap;overflow:visible}}   /* computers: chips wrap onto lines (a mouse cannot swipe) */
@@ -1125,7 +1125,8 @@ Object.assign(T.en,{trRoad:"National Road {n}",trRoadX:"Road {n}",trExp:"Express
  trCredit:"Map: © OpenStreetMap contributors (ODbL). “Checked” places were checked by our team — please confirm opening hours before you travel."});
 const TRG={fuel:"gas station",cafe:"cafe",food:"restaurant",stay:"hotel",homestay:"homestay",market:"market",sight:"tourist attraction",shop:"supermarket",leisure:"park"};
 const knum=x=>lang==="km"?String(x).replace(/\d/g,d=>"០១២៣៤៥៦៧៨៩"[d]):String(x);
-const trRoads=r=>(r.roads||[]).map(n=>/^\d/.test(n)?t("trRoad").replace("{n}",knum(n)):/^E\d/.test(n)?t("trExp").replace("{n}",n):t("trRoadX").replace("{n}",n)).join(" · ");
+const trRoads=r=>{const R=r.roads||[],nr=R.filter(n=>/^\d/.test(n)),ex=R.filter(n=>/^E\d/.test(n)),ot=R.filter(n=>!/^\d/.test(n)&&!/^E\d/.test(n));   // «ផ្លូវជាតិលេខ ២ · ៣ · ៣៣»
+ return [nr.length?t("trRoad").replace("{n}",nr.map(knum).join(" · ")):"",...ex.map(n=>t("trExp").replace("{n}",n)),...ot.map(n=>t("trRoadX").replace("{n}",n))].filter(Boolean).join(" · ")};
 const trVis=p=>p.mine||trMark(p.id)==="ok";                 // readers see only places the editor checked (Mak, 14 Dec)
 const trEd=()=>!!(ME&&ME.editor);
 function tripsHTML(){
