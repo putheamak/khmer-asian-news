@@ -85,3 +85,21 @@ def test_busy_service_is_tried_again_and_khmer_names_go_to_khmer(tmp_path, monke
     import json
     r = json.loads((tmp_path / "trips" / "t2.json").read_text(encoding="utf-8"))
     assert r["places"][0]["name_km"] == "បាយសាច់ជ្រូក" and r["places"][0]["name_en"] == ""
+
+
+def test_road_numbers():
+    rt = {"legs": [{"steps": [{"distance": 500, "ref": ""}, {"distance": 90000, "ref": "NR6;AH1"}, {"distance": 3000, "ref": "61"},
+                              {"distance": 40000, "ref": "6A"}, {"distance": 70000, "ref": "6"}]}]}
+    assert T.road_numbers(rt) == ["6", "6A"]
+
+
+def test_busy_service_keeps_last_places_with_new_road(tmp_path, monkeypatch):
+    monkeypatch.setattr(T.time, "sleep", lambda s: None)
+    cfg = {"routes": [{"id": "t3", "name_km": "ក", "name_en": "A", "roads": ["6"], "points": [{"lat": 11.55, "lon": 104.92}, {"lat": 12.40, "lon": 104.80}]}]}
+    (tmp_path / "trips.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
+    (tmp_path / "trips").mkdir()
+    old = {"places": [{"id": "n7", "cat": "cafe", "name_en": "Old Cafe", "km": 40, "off": 10, "lat": 11.9, "lon": 104.88}]}
+    (tmp_path / "trips" / "t3.json").write_text(__import__("json").dumps(old), encoding="utf-8")
+    geo = {"routes": [{"distance": 95000, "duration": 7200, "geometry": {"coordinates": [[b, a] for a, b in LINE]}, "legs": []}]}
+    res = T.run(tmp_path / "trips.yaml", tmp_path, get=lambda *a, **k: R(geo), post=lambda *a, **k: R({}, 429))
+    assert "last run" in res["report"][0] and res["routes"][0]["roads"] == ["6"] and res["routes"][0]["counts"]["cafe"] == 1

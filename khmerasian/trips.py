@@ -179,11 +179,32 @@ def place_of(el: dict, line: list, radius: float) -> dict | None:
 def road(points: list, get=requests.get) -> dict:
     """The driving line through the points (OSRM on OpenStreetMap roads)."""
     coords = ";".join(f"{p['lon']},{p['lat']}" for p in points)
-    r = get(OSRM + coords, params={"overview": "full", "geometries": "geojson"}, headers=UA, timeout=60)
+    r = get(OSRM + coords, params={"overview": "full", "geometries": "geojson", "steps": "true"}, headers=UA, timeout=60)
     r.raise_for_status()
     rt = r.json()["routes"][0]
     return {"line": [(c[1], c[0]) for c in rt["geometry"]["coordinates"]], "km": round(rt["distance"] / 1000),
-            "hours": round(rt["duration"] / 3600, 1)}
+            "hours": round(rt["duration"] / 3600, 1), "roads": road_numbers(rt)}
+
+
+def road_numbers(rt: dict, share: float = 0.08) -> list:
+    """The main road numbers of a route (Mak, 14 Dec: show «ផ្លូវជាតិលេខ ៦»): OpenStreetMap 'ref' of each step, kept
+    when it carries at least `share` of the distance, in driving order. "NR6", "6", "N6" → "6"; others (e.g. "E1") as is."""
+    dist, first, total, i = {}, {}, 0.0, 0
+    for leg in rt.get("legs") or []:
+        for st in leg.get("steps") or []:
+            d = float(st.get("distance") or 0)
+            total += d
+            for ref in re.split(r"[;,]", str(st.get("ref") or "")):
+                ref = ref.strip().upper()
+                if not ref:
+                    continue
+                m = re.fullmatch(r"(?:NR|N|RN|NH|ROAD|RD)?\s*\.?\s*(\d{1,3}[A-Z]?)", ref)
+                k = m.group(1) if m else ref
+                dist[k] = dist.get(k, 0) + d
+                first.setdefault(k, i)
+                i += 1
+    keep = [k for k, d in dist.items() if total and d / total >= share and not k.startswith("AH")]
+    return sorted(keep, key=lambda k: first[k])
 
 
 def overpass_query(line: list, radius: int) -> str:
@@ -221,20 +242,30 @@ def overpass(q: str, post=requests.post) -> list:
 
 # ---------- one route / all routes ----------
 
-def build_route(rt: dict, cfg: dict, get=requests.get, post=requests.post) -> dict:
+def build_route(rt: dict, cfg: dict, get=requests.get, post=requests.post, prev: dict | None = None) -> dict:
     rd = road(rt["points"], get)
     full = rd["line"]
     line = simplify(full, 0.0008)
     radius = int(cfg.get("radius_m", 2000))
-    seen, cands = set(), []
-    for el in overpass(overpass_query(full, radius), post):
-        pl = place_of(el, line, radius)
-        if pl and pl["id"] not in seen:
-            seen.add(pl["id"])
-            cands.append(pl)
-    skip = float(cfg.get("start_skip_km", 8))         # still inside the start city: travellers want stops ON the way
-    cands = [c for c in cands if c["km"] >= skip]
-    places = pick(cands, float(cfg.get("bucket_km", 20)), int(cfg.get("per_bucket", 3)), int(cfg.get("max_places", 350)))
+    seen, cands, note = set(), [], ""
+    try:
+        els = overpass(overpass_query(full, radius), post)
+    except Exception:                                  # noqa: BLE001 — busy free service: keep last run's places
+        if not prev or not prev.get("places"):
+            raise
+        els, note = None, "places from the last run"
+    if els is None:
+        places = [p for p in prev["places"] if not p.get("mine")]
+        cands = places
+    else:
+        for el in els:
+            pl = place_of(el, line, radius)
+            if pl and pl["id"] not in seen:
+                seen.add(pl["id"])
+                cands.append(pl)
+        skip = float(cfg.get("start_skip_km", 8))     # still inside the start city: travellers want stops ON the way
+        cands = [c for c in cands if c["km"] >= skip]
+        places = pick(cands, float(cfg.get("bucket_km", 20)), int(cfg.get("per_bucket", 3)), int(cfg.get("max_places", 350)))
     for i, a in enumerate(rt.get("add") or []):        # Mak's own places: always shown, already checked
         km, off = along(line, (a["lat"], a["lon"]))
         places.append({"id": f"m-{rt['id']}-{i}", "cat": a.get("cat", "sight"), "name_km": a.get("name_km", ""),
@@ -242,9 +273,10 @@ def build_route(rt: dict, cfg: dict, get=requests.get, post=requests.post) -> di
                        "mine": True, **{k: a[k] for k in ("hours", "phone", "web", "note_km", "note_en", "videos") if a.get(k)}})
     places.sort(key=lambda x: x["km"])
     counts = {c: sum(1 for p in places if p["cat"] == c) for c in CATS}
+    roads = [str(x) for x in (rt.get("roads") or rd["roads"])]      # trips.yaml "roads" wins over the map's numbers
     return {"id": rt["id"], "name_km": rt["name_km"], "name_en": rt["name_en"], "points": rt["points"], "km": rd["km"],
-            "hours": rd["hours"], "line": [[round(a, 5), round(b, 5)] for a, b in line], "places": places,
-            "counts": counts, "videos": rt.get("videos") or [], "found": len(cands)}
+            "hours": rd["hours"], "roads": roads, "line": [[round(a, 5), round(b, 5)] for a, b in line], "places": places,
+            "counts": counts, "videos": rt.get("videos") or [], "found": len(cands), "note": note}
 
 
 def run(cfg_path: Path = ROOT / "trips.yaml", docs: Path = DOCS, get=requests.get, post=requests.post) -> dict:
@@ -267,7 +299,12 @@ def run(cfg_path: Path = ROOT / "trips.yaml", docs: Path = DOCS, get=requests.ge
             time.sleep(90 if live else 0)
         for rt in todo:
             try:
-                done[rt["id"]] = build_route(rt, cfg, get, post)
+                prev = None
+                try:
+                    prev = json.loads((out_dir / f"{rt['id']}.json").read_text(encoding="utf-8"))
+                except Exception:                      # noqa: BLE001 — first run of this route
+                    pass
+                done[rt["id"]] = build_route(rt, cfg, get, post, prev)
             except Exception as e:                     # noqa: BLE001
                 if rnd:
                     done[rt["id"]] = e
@@ -277,10 +314,11 @@ def run(cfg_path: Path = ROOT / "trips.yaml", docs: Path = DOCS, get=requests.ge
             r = done.get(rt["id"])
             if r is None or isinstance(r, Exception):
                 raise r or RuntimeError("not built")
-            (out_dir / f"{r['id']}.json").write_text(json.dumps({k: v for k, v in r.items() if k != "found"},
+            (out_dir / f"{r['id']}.json").write_text(json.dumps({k: v for k, v in r.items() if k not in ("found", "note")},
                                                                 ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-            report.append(f"✅ {rt['name_en']}: {r['km']} km, {len(r['places'])} places (of {r['found']} found)")
-            index.append({k: r[k] for k in ("id", "name_km", "name_en", "km", "hours", "counts")} | {"points": r["points"]})
+            report.append(f"✅ {rt['name_en']}: {r['km']} km, roads {', '.join(r['roads']) or '-'}, {len(r['places'])} places"
+                          + (f" ({r['note']})" if r["note"] else f" (of {r['found']} found)"))
+            index.append({k: r[k] for k in ("id", "name_km", "name_en", "km", "hours", "counts", "roads")} | {"points": r["points"]})
         except Exception as e:                         # noqa: BLE001 — keep the last good copy of this route
             report.append(f"⚠️ {rt['name_en']}: {e} — kept the previous version")
             if rt["id"] in old:
