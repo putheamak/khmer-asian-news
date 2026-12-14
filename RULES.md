@@ -762,7 +762,7 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Where they were last time: the place (page, story, scroll) is saved every time the reader leaves the site/app; if
   the phone reloads the page (app closed in the background, update), the reader comes back there within 30 minutes.
   Opening fresh after that (or a share link) starts at Home as before.
-- Local tests: /home/claude scripts back_test.py and vfs_resize.py logic (same steps as the live check).
+- Local tests: tools/local/check_back.py and check_fullscreen.py (see tools/local/README.md).
 
 ## Speed — lighter start (Mak, 14 Dec 15:00: "still just over budget — can we go lighter?")
 - radar.json had grown to 704 kB (+~65 kB a day: every story stays live) and the page read ALL of it before the first
