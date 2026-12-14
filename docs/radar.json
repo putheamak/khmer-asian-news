@@ -1,57 +1,309 @@
 {
-  "updated": "2026-12-14T07:48:49+00:00",
+  "updated": "2026-12-14T11:50:40+00:00",
   "stories": [
     {
-      "key": "a384ae3885",
-      "lang": "en",
-      "title": "PM Wong meets Finnish President Alexander Stubb ahead of G20 summit in Florida, Singapore News",
+      "key": "1a9516a8e2",
+      "lang": "km",
+      "title": "សម្ដេចធិបតីមិនឱ្យមានការពង្រីកផ្លូវបន្ថែមនៅក្រុងបាវិតនៃគម្រោងផ្លូវល្បឿនលឿនភ្នំពេញ-បាវិតនោះទេ",
       "outlets": 4,
       "topics": [
-        "invest",
-        "economy",
-        "useful"
+        "economy"
       ],
       "countries": [
-        "singapore"
+        "cambodia"
       ],
       "official": false,
-      "latest": "2026-12-14T07:22:18+00:00",
-      "first": "2026-12-14T07:22:18+00:00",
+      "latest": "2026-12-14T09:35:21+00:00",
+      "first": "2026-12-14T09:35:21+00:00",
       "refs": [
         {
-          "source": "AsiaOne",
-          "title": "PM Wong meets Finnish President Alexander Stubb ahead of G20 summit in Florida, Singapore News",
-          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPRTZVV0ZpRmN4Z21yakpxdDJIbGxQY3Y3NGhweTZsczhhN1BvTU5FY0FwY2l6MHRranZjQmdKb2gyUHVfMlQ3bkN2T1ZVQzZiZE9HRUVPSkJONTZILWRaV3VFek95SUdTYklEWHBUZks3MlZGTVBoYnV6UmFxU3MyVkR5Z3lUaW1yYlJYSU5B?oc=5"
+          "source": "BTV",
+          "title": "សម្ដេចធិបតីមិនឱ្យមានការពង្រីកផ្លូវបន្ថែមនៅក្រុងបាវិតនៃគម្រោងផ្លូវល្បឿនលឿនភ្នំពេញ-បាវិតនោះទេ",
+          "link": "https://www.youtube.com/watch?v=VkZdcIBZlv8"
         },
         {
-          "source": "联合早报",
-          "title": "PM Wong meets Finnish President Alexander Stubb, discusses trade and AI",
-          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOSkhzVUJIcm1nQzVnaWFzeEsyU2ZmUFhQaDdWVjdrYkxsQlNVYmlmNEZCbm1wWEE2LUhzMS1LaGFZTl9ES0xMOTZRdGltMDVmdmhGNUV0bnVSd21VQzFuQ21MOFhRWkJhMUZMZ3BHRkZydm8yTXFhNDYyR1J1UkFtbkhXWEhQYjEtRHFyUnc2Y0RoOHBnN2FHZEdNQmVxVWpERlBidnlKVlc5cEh0U1NXbFFraFU?oc=5"
+          "source": "CNC",
+          "title": "វីដេអូ៖ សម្ដេចធិបតី ហ៊ុន ម៉ាណែត សម្រេចរក្សាស្ថានភាពដដែលនៅកំណាត់ផ្លូវជាតិលេខ១ នៅក្រុងបាវិត ហើយផ្លូវល្បឿនលឿនភ្នំពេញ-បាវិត នឹងរត់ជួបផ្លូវជាតិលេខ១នៅត្រង់ចំណុចដែលមិនស្ថិតក្នុងតំបន់នៃក្រុងបាវិតតាមសំណូមពររបស",
+          "link": "https://t.me/cnc_hotnews/130933"
         },
         {
-          "source": "The Star",
-          "title": "Singapore PM Wong to attend G20 summit in Miami",
-          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPZmVWWkNMX3RLZEViT1B1bTFQZmVBWWFOUHdvbHpRb1JKSGxyNUlhellMZ0kyX3NHTkpUczRhUGRweDdRT0xSYW1OVDNMcGs2NllHOTJtMUFvOUhKa045Y0xfUlFwRC1QT1Y0dzJ5Y19HNmJFNHc1WXlGQUNySjF4YW96aWVxT1N6bUF2WjJMcUlHdURpcWNrUFRFcE5aelpDUmNHLWozbkhQYWlTdWIw?oc=5"
+          "source": "Kampuchea Thmey",
+          "title": "រាជរដ្ឋាភិបាលសម្រេចឲ្យរក្សាស្ថានភាពកំណាត់ផ្លូវ​ជាតិលេខ១ ក្នុងតំបន់ក្រុងបាវិត ឲ្យនៅដដែលតាមសំណូមពរពលរដ្ឋ",
+          "link": "https://t.me/kampucheathmeytv/22310",
+          "snip": "😀 Telegram ​| 🎥 TikTok | 🎞 YouTube"
         },
         {
-          "source": "The Straits Times",
-          "title": "PM Wong to attend G20 summit in Miami",
-          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNbGVJeVd6blFwbFFpZ0dlVjNDSlJBWTVkYjRiVDVWT2NtWlJ2MFMtcVlmM0ZlcWZnQ2Fwa1QxQUwzRUpBMUNqaWE3OGJ6ekZOdGlONWNjUEpuR3JQODVMcEdJTk4yMUxzX1lYZWZzdXVRQ0JQekZ6cDFvOTVIc1BSRElxUE1Hd0JYbWlJdXh3?oc=5"
+          "source": "Vayo FM",
+          "title": "ដើម្បីបញ្ចៀសផលប៉ះពាល់!សម្តេចធិបតីសម្រេច​មិនពង្រីកផ្លូវបន្ថែមនៅកំណាត់ផ្លូវជាតិលេខ១ក្នុងក្រុងបាវិតនៅតំបន់ដែលពលរដ្ឋស្នើសុំនោះទេ",
+          "link": "https://t.me/vayofm/67347",
+          "snip": "សម្តេចធិបតី ហ៊ុន ម៉ាណែត នាយករដ្ឋមន្រ្តីកម្ពុជាបានបង្ហោះជាសំណេរនៅលើហ្វេសប៊ុកផ្លូវការរបស់សម្តេចនាព្រឹកថ្ងៃទី ១៤ ខែធ្នូ ឆ្នាំ២០២៦ថា បន្ទាប់ពីបានចុះពិនិត្យមើលស្ថានភាពជាក់ស្តែង និង ជួបជាមួយប្រជាពលរដ្ឋនៅក្រុងបាវិត…"
+        }
+      ],
+      "media": [
+        {
+          "type": "photo",
+          "link": "https://t.me/vayofm/67347",
+          "source": "Vayo FM",
+          "published": "2026-12-14T04:03:38+00:00"
+        }
+      ],
+      "region": "cambodia",
+      "global": false,
+      "bg_km": "បាវិត គឺជាក្រុងព្រំដែនមួយដែលស្ថិតនៅក្នុងខេត្តស្វាយរៀង ទិសខាងកើតនៃប្រទេសកម្ពុជា។",
+      "bg_en": "Bavet is a border city located in Svay Rieng province in eastern Cambodia.",
+      "title_km": "រាជរដ្ឋាភិបាលសម្រេចមិនពង្រីកកំណាត់ផ្លូវជាតិលេខ១ ក្នុងក្រុងបាវិត ដើម្បីបញ្ចៀសផលប៉ះពាល់ដល់ពលរដ្ឋ",
+      "title_en": "Government Decides Against Expanding National Road 1 Section in Bavet City to Avoid Local Impact",
+      "brief_km": "សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត បានសម្រេចរក្សាស្ថានភាពដើម និងមិនឱ្យមានការពង្រីកកំណាត់ផ្លូវជាតិលេខ១ ក្នុងក្រុងបាវិតឡើយ តាមសំណូមពររបស់ប្រជាពលរដ្ឋ។ បាវិត គឺជាក្រុងព្រំដែនមួយដែលស្ថិតនៅក្នុងខេត្តស្វាយរៀង ទិសខាងកើតនៃប្រទេសកម្ពុជា។ ការសម្រេចនេះធ្វើឡើងដើម្បីបញ្ចៀសផលប៉ះពាល់ បន្ទាប់ពីនាយករដ្ឋមន្ត្រីបានចុះពិនិត្យផ្ទាល់ ជួបជាមួយពលរដ្ឋ និងពិភាក្សាជាមួយក្រសួងជំនាញ និងថ្នាក់ដឹកនាំខេត្តស្វាយរៀង។ ផ្អែកតាមសំណេរលើទំព័រហ្វេសប៊ុកផ្លូវការនាព្រឹកថ្ងៃទី១៤ ខែធ្នូ ឆ្នាំ២០២៦ ផ្លូវល្បឿនលឿនភ្នំពេញ-បាវិត នឹងត្រូវរត់ទៅជួបផ្លូវជាតិលេខ១ នៅត្រង់ចំណុចក្រៅតំបន់ក្រុងបាវិតវិញ។",
+      "brief_en": "Samdech Moha Borvor Thipadei Hun Manet has decided to maintain the current status of the National Road 1 section in Bavet city without further expansion, responding to requests from local citizens. Bavet is a border city located in Svay Rieng province in eastern Cambodia. The decision was made to avoid impacts after the prime minister conducted an inspection, met with residents, and held discussions with relevant ministries and provincial leaders. According to his official Facebook post on the morning of 14 December 2026, the Phnom Penh-Bavet Expressway will instead meet National Road 1 at a location outside Bavet city.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "expressway road construction",
+      "published": "2026-12-14T11:50:40+00:00"
+    },
+    {
+      "key": "b523d641a8",
+      "lang": "en",
+      "title": "Philippines projected to remain world’s top rice importer through 2027",
+      "outlets": 4,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "philippines"
+      ],
+      "official": false,
+      "latest": "2026-12-14T09:26:06+00:00",
+      "first": "2026-12-12T21:10:13+00:00",
+      "refs": [
+        {
+          "source": "The Filipino Times",
+          "title": "Philippines projected to remain world’s top rice importer through 2027",
+          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOMHNOSHpXYWJDT1NyTXpuWkF0TGlrRjN4TDlKd0xsMGN1SGRrNmJMbm00RWNheGVLWnR2cHJKcXkwd1p2RGNEUF9BZTFRUFNjU0pZNE9oQzFjVlVOUEVDaG12cHVRdnp1TWdBZ2JkZElLVjY3TjlkVzl5Y2RrYjhPWmJkUlVqRFBfalBKeTVjc19pQ3dGUWtKX3RRZXRNb3FxWVNZZ1A1d1BoM0N2TGFYTkpkc1hUYTBVSUZB?oc=5"
+        },
+        {
+          "source": "GMA Network",
+          "title": "PH seen remaining world's top rice importer in 2026, 2027 — USDA",
+          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNdVZsazktQ25MakYtVEhBR0VGclUzdEJzaWprWnRFeTg2a1ZsUHFobmFHdFNkZVdtV01tOWZNdS1hcHFGTndpYTJrOENqMGNkOU5MSmJ3YjdiMjJ5bDBOekhERGhsemFwUERYeUVsZUVhQWpkcTZnZHNkNHIxQVB1aGI1RHRETzlpVUFHRXJldzJkZTFzc0E2aFoyR0VMRTIwdVkyS2JUeGdzS1JVQXEwM2xfdVYwTE1kaHRkNGdtZ9IBxAFBVV95cUxPU2EycDhPenNJMXlJVkhwU3ZCemFTR3N2RVdaUzdTY0FOZFJUR3FtV3k5NkIzUzRCS1dNcHctaUhFb3VJUFNBcGdwQUM2MktGMjl6WTJCcGlwVjBGYnl3NEQtR25zTExfNnRLS0RFNVZBN00yT2w2M1J4UFgzcEdfQWxrVlltMndTQkdYUXZidTlOZU5yWmtXclF4WUlPMlhKaG9UeGhkTmhIdmZhTF8xMDdrbV8yZG1DQjdsRTVPUFdtSWtv?oc=5"
+        },
+        {
+          "source": "Borneo Bulletin",
+          "title": "Philippines set to remain world’s top rice importer",
+          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNb1Fja3dVSEV2OFdaZkpnY3I3dFhyZ3dfNUo0SjdoYXNaV0ZWanI3V0ZvLUE1MmxTemttZElUQk9JZDN1UXZFRzFVOE1oWDhsWGF2N3lTck9xUThQQm5LdF9IZ2xKeFBjWEVJNnp6VjA2X3JiblhvSmQ5c05IelREbW5YeV82LV9u?oc=5"
+        },
+        {
+          "source": "Inquirer – Business",
+          "title": "PH poised to stay as world’s top rice importer",
+          "link": "https://business.inquirer.net/626025/ph-poised-to-stay-as-worlds-top-rice-importer",
+          "snip": "MANILA, Philippines — The Philippines is poised to maintain its standing as the world’s leading rice importer, with overseas purchases projected to reach 6 million metric tons (MT) in 2026 and 2027, according to the US…"
         }
       ],
       "media": [],
       "region": "asia",
       "global": false,
-      "title_km": "នាយករដ្ឋមន្ត្រីសិង្ហបុរី លោក Wong ជួបប្រធានាធិបតីហ្វាំងឡង់ មុនកិច្ចប្រជុំកំពូល G20 នៅ Miami",
-      "title_en": "Singapore PM Wong Meets Finnish President Stubb Ahead of G20 Summit in Miami",
-      "brief_km": "នាយករដ្ឋមន្ត្រីសិង្ហបុរី លោក Wong នឹងចូលរួមកិច្ចប្រជុំកំពូល G20 នៅទីក្រុង Miami រដ្ឋ Florida។ មុនពេលកិច្ចប្រជុំកំពូលចាប់ផ្តើម លោកនាយករដ្ឋមន្ត្រី Wong បានជួបពិភាក្សាជាមួយប្រធានាធិបតីហ្វាំងឡង់ លោក Alexander Stubb។ នៅក្នុងជំនួបនោះ ថ្នាក់ដឹកនាំទាំងពីរបានពិភាក្សាអំពីកិច្ចសហប្រតិបត្តិការលើវិស័យពាណិជ្ជកម្ម និងបញ្ញាសិប្បនិម្មិត (AI)។ សិង្ហបុរីគឺជាប្រទេសសមាជិក អាស៊ាន ដូច្នេះការចូលរួមក្នុងជំនួបអន្តរជាតិនេះអាចជួយនាំយកផលប្រយោជន៍សេដ្ឋកិច្ចតំបន់អាស៊ីអាគ្នេយ៍ទៅកាន់ឆាកពិភពលោក។",
-      "brief_en": "Singapore Prime Minister Wong is attending the G20 summit in Miami, Florida. Ahead of the summit, PM Wong met with Finnish President Alexander Stubb. During their meeting, the two leaders discussed cooperation in trade and artificial intelligence (AI). Singapore is an ASEAN member, so its participation in global summits can bring Southeast Asian economic interests to international discussions.",
+      "merged": [
+        "16610f9db4",
+        "7e2b7ae3cb"
+      ],
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1728895604559-a4e16081504e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8cmljZSUyMGZpZWxkJTIwaGFydmVzdHxlbnwxfDB8fHwxNzk3MTE5NjE2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/golden-rice-stalks-in-green-field-wnIeCBJfUYM?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Declan Sun",
+        "author_page": "https://unsplash.com/@declansun?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "Golden rice stalks growing in a lush green field under soft sunlight",
+        "kind": "topic",
+        "words": "rice field harvest",
+        "v": 5
+      },
+      "photo_words": "rice field harvest",
+      "photo_tried": 5,
+      "title_km": "ប្រទេសហ្វីលីពីនត្រូវបានព្យាករថានឹងបន្តជាអ្នកនាំចូលអង្ករធំជាងគេលើពិភពលោក",
+      "title_en": "Philippines Projected to Remain World's Top Rice Importer",
+      "brief_km": "ប្រទេសហ្វីលីពីនត្រូវបានរំពឹងថានឹងបន្តរក្សាតំណែងជាអ្នកនាំចូលអង្ករធំជាងគេនៅលើពិភពលោក។ ការទិញអង្ករពីបរទេសរបស់ប្រទេសនេះត្រូវបានព្យាករថានឹងឈានដល់ ៦ លានតោនក្នុងឆ្នាំ២០២៦ និងឆ្នាំ២០២៧។ ការព្យាករទាំងនេះត្រូវបានរាយការណ៍ដោយសេវាកម្មកសិកម្មបរទេសនៃក្រសួងកសិកម្មសហរដ្ឋអាមេរិក (USDA)។",
+      "brief_en": "The Philippines is projected to maintain its standing as the world's leading rice importer. Overseas rice purchases by the country are expected to reach 6 million metric tons in 2026 and 2027. These projections were reported by the Foreign Agricultural Service of the US Department of Agriculture (USDA).",
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "photo_words": "diplomatic meeting table",
+      "published": "2026-12-12T23:48:47+00:00"
+    },
+    {
+      "key": "9b86f4fa79",
+      "lang": "en",
+      "title": "US-Vietnam Trade Deal Finalized: Vietnam Zeroes Out Tariffs on Industrial Goods in Exchange for 20% US Cap",
+      "outlets": 7,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "vietnam"
+      ],
+      "official": false,
+      "latest": "2026-12-14T08:35:00+00:00",
+      "first": "2026-12-13T22:25:00+00:00",
+      "refs": [
+        {
+          "source": "BigGo Finance",
+          "title": "US-Vietnam Trade Deal Finalized: Vietnam Zeroes Out Tariffs on Industrial Goods in Exchange for 20% US Cap",
+          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB4ZFBMQXAwY1hsbDFYNE13R0dCWTdmUnBNMkZCc3lUejhRS1V2NGhCc09Tb3ZVTmtOWEZxQ3FlQTh1dW5uRTltNjJLUEx5VkVQeElhamY0U01JZEcyTWN5d1FFMHlmbmt5enhGVkZYckVXT3RZQnc?oc=5",
+          "weak": true
+        },
+        {
+          "source": "Bangkok Post – Business",
+          "title": "Vietnam to cut tariffs on US industrial goods to zero, US trade chief says",
+          "link": "https://www.bangkokpost.com/business/general/3372224/vietnam-to-cut-tariffs-on-us-industrial-goods-to-zero-us-trade-chief-says",
+          "snip": "DORAL, ​Florida - Vietnam will cut tariffs on all US industrial goods ​to zero and remove duties ‌on almost all agricultural goods as part of a trade agreement to be signed by the two countries at the G20 summit this…"
+        },
+        {
+          "source": "Reuters",
+          "title": "Vietnam to cut tariffs on US industrial goods to zero, US trade chief says",
+          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNY3Fra2lfZkx4YU5Ub3JwNUIwSDhMXzhFR1dTYkc5cC1tWnBQWUkzcHFxclcyVUt5azhTTXdOdGpJQkpPMXBTLTFiak5HYmlTM1lmanZkSGhaMkxuZHJEaFBHZEUxMTB2bG1PdGJha3YtZ0FVQ2NjSnFYQVdxclFXSG9yMTN3M19UNTdncFV6RzVwUVhEOWZaWnl4WXBqbEZ6MmRHODlsNmFhblFoaUVudDk3WGExd1lrdGRR?oc=5"
+        },
+        {
+          "source": "CEO Magazyn",
+          "title": "Vietnam to remove tariffs on US industrial goods under G20 deal",
+          "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1VVHpzemF1T0VWa2dEM0pOME5lTzJpcmVfbzhCRTZYRERBWlRzZDF5dXNERVRGczNVWmpmWDByWEhvcVJYTjVSb0lZdkh2eVZBS3ZtazZrRzlJT29sNVhvRURTY3dVY3d6ZlVpZl93?oc=5"
+        },
+        {
+          "source": "Digg",
+          "title": "Vietnam to zero out tariffs on US industrial goods, Greer says—but what will the US charge?",
+          "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1oZHZlN2dTZXBTVzllclhVZGE4cDBpekF2RFRVWVJzWkxlcXpFRG5pNzI5WnhFNm5KR2RuRHRlMjByYkVZX3J4cWZDMzM3YU41ZVE?oc=5"
+        },
+        {
+          "source": "Straits Times – Asia",
+          "title": "Vietnam to cut tariffs on US industrial goods to zero, US trade chief says",
+          "link": "https://www.straitstimes.com/asia/se-asia/vietnam-to-cut-tariffs-on-us-industrial-goods-to-zero-us-trade-chief-says",
+          "snip": "This comes after Vietnam announced the construction of a Trump Tower in Hanoi."
+        },
+        {
+          "source": "Yahoo Finance Singapore",
+          "title": "Vietnam to cut tariffs on US industrial goods to zero, US trade chief says",
+          "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQQkU5eEZpOVJheHBqS1B6NnlLQjl2V3VNNm96bGJBQVBQdlFOenZYWXJuN2w4RTJYN3p3c09PY0pGbTFfT19ISDhGMER2dFF5N1dmbHgwMEtZN1RlZGd6QXlzR3FKRmM4eS1jUEp0WWFJeVFqMXJfSWNkX3BOQ0tHZ0ZsNmxVTno3cFE?oc=5",
+          "weak": true
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "merged": [
+        "50cf0e15f2"
+      ],
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1605745341112-85968b19335b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8Y2FyZ28lMjBjb250YWluZXIlMjBzaGlwfGVufDF8MHx8fDE3OTY2Nzc2MTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/blue-and-red-cargo-ship-on-sea-during-daytime-jOqJbvo1P9g?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Ian Taylor",
+        "author_page": "https://unsplash.com/@carrier_lost?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "blue and red cargo ship on sea during daytime",
+        "kind": "topic",
+        "words": "cargo container ship",
+        "v": 5
+      },
+      "photo_words": "cargo container ship",
       "photo_tried": 5,
-      "published": "2026-12-14T07:48:49+00:00"
+      "title_km": "វៀតណាមនឹងលុបបំបាត់ពន្ធលើទំនិញឧស្សាហកម្មអាមេរិកមកត្រឹមសូន្យ",
+      "title_en": "Vietnam to Remove Tariffs on US Industrial Goods to Zero",
+      "brief_km": "វៀតណាមនឹងកាត់បន្ថយពន្ធលើទំនិញឧស្សាហកម្មរបស់សហរដ្ឋអាមេរិកមកត្រឹមសូន្យ នេះបើយោងតាមប្រធានពាណិជ្ជកម្មសហរដ្ឋអាមេរិក។ ការលុបបំបាត់ពន្ធនេះត្រូវបានធ្វើឡើងនៅក្រោមសេចក្តីព្រមព្រៀង G20 (ក្រុមប្រទេសដែលមានសេដ្ឋកិច្ចរីកចម្រើនធំៗទាំង២០)។ ចំណាត់ការនេះកើតឡើងបន្ទាប់ពីប្រទេសវៀតណាមបានប្រកាសពីការសាងសង់អគារ Trump Tower នៅក្នុងទីក្រុងហាណូយ។",
+      "brief_en": "Vietnam will cut tariffs on US industrial goods to zero, according to the US trade chief. The tariff removal is being carried out under a G20 deal. This comes after Vietnam announced the construction of a Trump Tower in Hanoi.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-13T23:48:42+00:00"
+    },
+    {
+      "key": "443f9f6a4c",
+      "lang": "en",
+      "title": "Vietnam announces Boeing deals, approval of Trump Tower ahead of US trade agreement",
+      "outlets": 3,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "vietnam",
+        "asean"
+      ],
+      "official": false,
+      "latest": "2026-12-14T08:25:00+00:00",
+      "first": "2026-12-14T08:25:00+00:00",
+      "refs": [
+        {
+          "source": "Bangkok Post – Business",
+          "title": "Vietnam announces Boeing deals, approval of Trump Tower ahead of US trade agreement",
+          "link": "https://www.bangkokpost.com/business/general/3372250/vietnam-announces-boeing-deals-approval-of-trump-tower-ahead-of-us-trade-agreement",
+          "snip": "HANOI - Vietnam's government announced on Monday multibillion-dollar deals involving Boeing planes and the approval of a $900 million Trump Tower in Hanoi, as the Southeast Asian nation completed talks with Washington…"
+        },
+        {
+          "source": "CNA Asia",
+          "title": "Vietnam announces Boeing deals, approval of Trump Tower ahead of US trade agreement",
+          "link": "https://www.channelnewsasia.com/asia/vietnam-boeing-airline-deals-trump-tower-6714371",
+          "snip": "The Boeing deals include an order by Sun PhuQuoc Airways for up to 20 jets with a list price of US$19.5 billion and a US$3.3 billion agreement by Vietnam Airlines to lease 19 aircraft."
+        },
+        {
+          "source": "Straits Times – Asia",
+          "title": "Vietnam announces Boeing deals, approval of Trump Tower ahead of US trade pact",
+          "link": "https://www.straitstimes.com/asia/se-asia/vietnam-announces-boeing-deals-approval-of-trump-tower-ahead-of-us-trade-agreement",
+          "snip": "It is one of three Trump-branded projects in the works in Vietnam."
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "bg_km": "Boeing គឺជាក្រុមហ៊ុនអាមេរិកដ៏ធំមួយដែលរចនា និងផលិតយន្តហោះពាណិជ្ជកម្ម។",
+      "bg_en": "Boeing is a major American company that designs and manufactures commercial airplanes.",
+      "title_km": "វៀតណាមប្រកាសកិច្ចព្រមព្រៀងទិញយន្តហោះ Boeing និងការអនុម័តគម្រោង Trump Tower មុនកិច្ចព្រមព្រៀងពាណិជ្ជកម្មអាមេរិក",
+      "title_en": "Vietnam announces Boeing deals and Trump Tower approval ahead of US trade agreement",
+      "brief_km": "វៀតណាមបានប្រកាសពីកិច្ចព្រមព្រៀងទិញយន្តហោះ Boeing តម្លៃរាប់ពាន់លានដុល្លារ និងបានអនុម័តគម្រោង Trump Tower តម្លៃ ៩០០ លានដុល្លារអាមេរិកនៅទីក្រុងហាណូយ កាលពីថ្ងៃចន្ទ។ Boeing គឺជាក្រុមហ៊ុនអាមេរិកដ៏ធំមួយដែលរចនា និងផលិតយន្តហោះពាណិជ្ជកម្ម។ ការប្រកាសនេះបានធ្វើឡើងនៅពេលដែលប្រទេសនៅអាស៊ីអាគ្នេយ៍មួយនេះបានបញ្ចប់ការចរចាជាមួយទីក្រុងវ៉ាស៊ីនតោនលើកិច្ចព្រមព្រៀងពាណិជ្ជកម្ម។ កិច្ចព្រមព្រៀងយន្តហោះរួមមានការបញ្ជាទិញយន្តហោះរហូតដល់ ២០ គ្រឿងក្នុងតម្លៃ ១៩,៥ ពាន់លានដុល្លារអាមេរិកដោយក្រុមហ៊ុន Sun PhuQuoc Airways (ក្រុមហ៊ុនអាកាសចរណ៍របស់វៀតណាម) និងកិច្ចព្រមព្រៀងជួលយន្តហោះ ១៩ គ្រឿងតម្លៃ ៣,៣ ពាន់លានដុល្លារអាមេរិកដោយក្រុមហ៊ុន Vietnam Airlines។ គម្រោងនៅទីក្រុងហាណូយនេះ គឺជាគម្រោងមួយក្នុងចំណោមគម្រោងម៉ាក Trump ទាំងបីដែលកំពុងដំណើរការនៅក្នុងប្រទេសវៀតណាម។",
+      "brief_en": "Vietnam announced multibillion-dollar deals involving Boeing planes and approved a $900 million Trump Tower in Hanoi on Monday. Boeing is a major American company that designs and manufactures commercial airplanes. The announcement came as the Southeast Asian nation completed talks with Washington on a trade agreement. The Boeing deals include an order by Sun PhuQuoc Airways (a Vietnamese airline) for up to 20 jets valued at $19.5 billion and a $3.3 billion lease agreement for 19 aircraft by Vietnam Airlines. The Hanoi project is one of three Trump-branded projects currently in the works in Vietnam.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "none",
+      "photo_tried": 5,
+      "published": "2026-12-14T11:50:40+00:00"
+    },
+    {
+      "key": "7e92c6b696",
+      "lang": "en",
+      "title": "Finmo Gets MAS In-Principle Nod for Capital Markets Licence to Offer FX Hedging",
+      "outlets": 2,
+      "topics": [
+        "invest"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-14T08:08:44+00:00",
+      "first": "2026-12-14T08:08:44+00:00",
+      "refs": [
+        {
+          "source": "Fintech Singapore",
+          "title": "Finmo Gets MAS In-Principle Nod for Capital Markets Licence to Offer FX Hedging",
+          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPdUkyNzA5VmotdVNkQUhqWGVmeTMzSnF0SlZ0cGk5SExaWm12ZTdZMkR0dFFoeWdkU3JCU09qbHZCVExUa0N2N2tLMUtoRGE1aWE4ZGdPNjV4SDVHNWtLWmN4X0pwVEhkcVZtc25qb1hjMUhiV3Bqcmg2Y2d3RkhnaWVyMHlieDBW?oc=5"
+        },
+        {
+          "source": "PR Newswire Asia",
+          "title": "Finmo Capital Pte. Ltd. receives MAS in-principle approval for Capital Markets Services licence, as it prepares to bring FX hedging and investments into its Treasury Operating System - PR Newswire…",
+          "link": "https://news.google.com/rss/articles/CBMizgJBVV95cUxOMWpkWjl2NDN0djNtT0JFQW9aSGVfOTlQVDZ4R1hxNUc3NFNhQlh0d3JQdmo3ZGF5NFczVUN5RXB4U29RUzVESHhqM0N0MmJwUWE2YzFxVnBUZk9QdmN6Y2ZpVnFVR3RsRnhSNXU1UlUzeUJDalN2UFBhcERuV3NCakd4RHh2OVhaZTBQS1FrcFVkYnJ1QWFCalpFcWV0RDJFUmJkamREMmhSMXM2ZF9sX3R2NUVnbmhWcy1RTEhYaVdQMzFWRWtreDBXOHpUbTJvMW5tcDdYLUtuRnVBSlYtN19ieVozNXFTaXVQQWRMVThUejQ0c2d1LW43Sk1iQ0M2QXJCcFZtRjl4UVBLSXRHTHBCTnR4SExqVENZS2tFZnNNUHVBYWZncUVSWXBUQmtyZzlhbHBtaWtha2N4c0xLTS04bXN0MmRfOEdEY2FB?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "western",
+      "global": true,
+      "bg_km": "អាជ្ញាធររូបិយវត្ថុសិង្ហបុរី គឺជាធនាគារកណ្តាល និងជាអាជ្ញាធរគ្រប់គ្រងវិស័យហិរញ្ញវត្ថុនៃប្រទេសសិង្ហបុរី។",
+      "bg_en": "The Monetary Authority of Singapore is Singapore's central bank and financial regulatory authority.",
+      "title_km": "ក្រុមហ៊ុន Finmo ទទួលបានការយល់ព្រមជាគោលការណ៍សម្រាប់អាជ្ញាប័ណ្ណសេវាកម្មទីផ្សារដើមទុននៅសិង្ហបុរី",
+      "title_en": "Finmo Receives In-Principle Approval for Singapore Capital Markets Licence",
+      "brief_km": "ក្រុមហ៊ុន Finmo Capital Pte. Ltd. (ក្រុមហ៊ុនបច្ចេកវិទ្យាហិរញ្ញវត្ថុរបស់សិង្ហបុរី) ទទួលបានការយល់ព្រមជាគោលការណ៍សម្រាប់អាជ្ញាប័ណ្ណសេវាកម្មទីផ្សារដើមទុនពីអាជ្ញាធររូបិយវត្ថុសិង្ហបុរី។ អាជ្ញាធររូបិយវត្ថុសិង្ហបុរី គឺជាធនាគារកណ្តាល និងជាអាជ្ញាធរគ្រប់គ្រងវិស័យហិរញ្ញវត្ថុនៃប្រទេសសិង្ហបុរី។ ការយល់ព្រមនេះអនុញ្ញាតឱ្យក្រុមហ៊ុនរៀបចំផ្តល់សេវាការពារហានិភ័យអត្រាប្តូរប្រាក់បរទេស និងការវិនិយោគ។ ក្រុមហ៊ុន Finmo គ្រោងនឹងបញ្ចូលសេវាកម្មថ្មីទាំងនេះទៅក្នុងប្រព័ន្ធប្រតិបត្តិការរតនាគាររបស់ខ្លួន។",
+      "brief_en": "Finmo Capital Pte. The Monetary Authority of Singapore is Singapore's central bank and financial regulatory authority. Ltd. (a Singapore fintech company) has obtained in-principle approval for a Capital Markets Services licence from the Monetary Authority of Singapore. The approval allows the company to prepare to offer foreign exchange hedging and investment products. Finmo plans to integrate these new capabilities directly into its Treasury Operating System.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "none",
+      "photo_tried": 5,
+      "published": "2026-12-14T11:50:40+00:00"
     },
     {
       "key": "4ed1a77b50",
@@ -162,82 +414,6 @@
       "check_v": 2,
       "photo_words": "none",
       "published": "2026-12-14T07:48:49+00:00"
-    },
-    {
-      "key": "9b86f4fa79",
-      "lang": "en",
-      "title": "Vietnam to cut tariffs on US industrial goods to zero, US trade chief says",
-      "outlets": 6,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "vietnam"
-      ],
-      "official": false,
-      "latest": "2026-12-14T06:56:00+00:00",
-      "first": "2026-12-13T22:25:00+00:00",
-      "refs": [
-        {
-          "source": "Bangkok Post – Business",
-          "title": "Vietnam to cut tariffs on US industrial goods to zero, US trade chief says",
-          "link": "https://www.bangkokpost.com/business/general/3372224/vietnam-to-cut-tariffs-on-us-industrial-goods-to-zero-us-trade-chief-says",
-          "snip": "DORAL, ​Florida - Vietnam will cut tariffs on all US industrial goods ​to zero and remove duties ‌on almost all agricultural goods as part of a trade agreement to be signed by the two countries at the G20 summit this…"
-        },
-        {
-          "source": "Reuters",
-          "title": "Vietnam to cut tariffs on US industrial goods to zero, US trade chief says",
-          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNY3Fra2lfZkx4YU5Ub3JwNUIwSDhMXzhFR1dTYkc5cC1tWnBQWUkzcHFxclcyVUt5azhTTXdOdGpJQkpPMXBTLTFiak5HYmlTM1lmanZkSGhaMkxuZHJEaFBHZEUxMTB2bG1PdGJha3YtZ0FVQ2NjSnFYQVdxclFXSG9yMTN3M19UNTdncFV6RzVwUVhEOWZaWnl4WXBqbEZ6MmRHODlsNmFhblFoaUVudDk3WGExd1lrdGRR?oc=5"
-        },
-        {
-          "source": "CEO Magazyn",
-          "title": "Vietnam to remove tariffs on US industrial goods under G20 deal",
-          "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1VVHpzemF1T0VWa2dEM0pOME5lTzJpcmVfbzhCRTZYRERBWlRzZDF5dXNERVRGczNVWmpmWDByWEhvcVJYTjVSb0lZdkh2eVZBS3ZtazZrRzlJT29sNVhvRURTY3dVY3d6ZlVpZl93?oc=5"
-        },
-        {
-          "source": "Digg",
-          "title": "Vietnam to zero out tariffs on US industrial goods, Greer says—but what will the US charge?",
-          "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1oZHZlN2dTZXBTVzllclhVZGE4cDBpekF2RFRVWVJzWkxlcXpFRG5pNzI5WnhFNm5KR2RuRHRlMjByYkVZX3J4cWZDMzM3YU41ZVE?oc=5"
-        },
-        {
-          "source": "Straits Times – Asia",
-          "title": "Vietnam to cut tariffs on US industrial goods to zero, US trade chief says",
-          "link": "https://www.straitstimes.com/asia/se-asia/vietnam-to-cut-tariffs-on-us-industrial-goods-to-zero-us-trade-chief-says",
-          "snip": "This comes after Vietnam announced the construction of a Trump Tower in Hanoi."
-        },
-        {
-          "source": "Yahoo Finance Singapore",
-          "title": "Vietnam to cut tariffs on US industrial goods to zero, US trade chief says",
-          "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQQkU5eEZpOVJheHBqS1B6NnlLQjl2V3VNNm96bGJBQVBQdlFOenZYWXJuN2w4RTJYN3p3c09PY0pGbTFfT19ISDhGMER2dFF5N1dmbHgwMEtZN1RlZGd6QXlzR3FKRmM4eS1jUEp0WWFJeVFqMXJfSWNkX3BOQ0tHZ0ZsNmxVTno3cFE?oc=5",
-          "weak": true
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1605745341112-85968b19335b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8Y2FyZ28lMjBjb250YWluZXIlMjBzaGlwfGVufDF8MHx8fDE3OTY2Nzc2MTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/blue-and-red-cargo-ship-on-sea-during-daytime-jOqJbvo1P9g?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Ian Taylor",
-        "author_page": "https://unsplash.com/@carrier_lost?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "blue and red cargo ship on sea during daytime",
-        "kind": "topic",
-        "words": "cargo container ship",
-        "v": 5
-      },
-      "photo_words": "cargo container ship",
-      "photo_tried": 5,
-      "title_km": "វៀតណាមនឹងលុបបំបាត់ពន្ធលើទំនិញឧស្សាហកម្មអាមេរិកមកត្រឹមសូន្យ",
-      "title_en": "Vietnam to Remove Tariffs on US Industrial Goods to Zero",
-      "brief_km": "វៀតណាមនឹងកាត់បន្ថយពន្ធលើទំនិញឧស្សាហកម្មរបស់សហរដ្ឋអាមេរិកមកត្រឹមសូន្យ នេះបើយោងតាមប្រធានពាណិជ្ជកម្មសហរដ្ឋអាមេរិក។ ការលុបបំបាត់ពន្ធនេះត្រូវបានធ្វើឡើងនៅក្រោមសេចក្តីព្រមព្រៀង G20 (ក្រុមប្រទេសដែលមានសេដ្ឋកិច្ចរីកចម្រើនធំៗទាំង២០)។ ចំណាត់ការនេះកើតឡើងបន្ទាប់ពីប្រទេសវៀតណាមបានប្រកាសពីការសាងសង់អគារ Trump Tower នៅក្នុងទីក្រុងហាណូយ។",
-      "brief_en": "Vietnam will cut tariffs on US industrial goods to zero, according to the US trade chief. The tariff removal is being carried out under a G20 deal. This comes after Vietnam announced the construction of a Trump Tower in Hanoi.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-13T23:48:42+00:00"
     },
     {
       "key": "5e65e17030",
@@ -374,6 +550,85 @@
       "published": "2026-12-14T07:48:49+00:00"
     },
     {
+      "key": "53307bf1e3",
+      "lang": "en",
+      "title": "Trump set to sign trade deal with Vietnam during G20 summit",
+      "outlets": 8,
+      "topics": [
+        "economy",
+        "travel"
+      ],
+      "countries": [
+        "vietnam"
+      ],
+      "official": false,
+      "latest": "2026-12-14T00:24:40+00:00",
+      "first": "2026-12-13T07:08:15+00:00",
+      "refs": [
+        {
+          "source": "The Star",
+          "title": "Trump set to sign trade deal with Vietnam during G20 summit",
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQbUx3YVFaaXBLdGFJWEVlaFVmeWtoRmNHQ1Bob21LVFA5NHNVMEpidmpqM1BJWlRpcXNOaGFZT1pqLXZNcEY0bUdBd0VKbjNDTm90UUt4M1FZWi1kOVdkRmF6d2VGTnVXMjRlSHZCd2s0dlNDME9leWZucE5UckxMcVhTVFlTeGxPX2hBS2xzR2lqN1dONlg1a2tEM21RZDRMUWJhMjdWYmYxc3JVeTlfSkZSV2Z2cEc2REdrbQ?oc=5"
+        },
+        {
+          "source": "Yahoo Finance",
+          "title": "Trump to sign Vietnam trade deal at his own Doral resort — one week after Hanoi unveiled a $919M Trump Tower",
+          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQakVoeDFqSWZlRDY3OVg0alYweFVYYWVPd2Vrb0dwbWkxZzVWdHZheGlLZHRjNlp3MEpvLXhFVXFZTTU1REtwc1d2Y3V6U0JGUVViV29qSTcwNkxQZGFuVWhuZjNZaVZCMkxtNExPRXNaYTZFVjZGU2Zjd0JqUTQwYzVmcVlGTVdLR3JsMm1md1hjanF6VVA1TTVR?oc=5",
+          "weak": true
+        },
+        {
+          "source": "Forbes Middle East",
+          "title": "Trump To Sign Vietnam Trade Deal At Miami G20 Summit As US Advances India Talks: Report",
+          "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPazRicnM5N3FvbGpnOFlXaHdxOE5hN0d1V1NBb2F2dUh6cWNUckZtUTRzYnZ1TDJoNFlwNUlPS1lkTHBPR0c2anRlVVlQRkQ4dk5DcWxKZy1xUHpoN084dWxaRGN6Zk9hOGtyeXFZdG0zckFrN0piZ0pLSE1OWHFIZzNhZDNFZElKVzNXTEo4TjFmblZoMmNjVm8ycGdtb3pkeHhFbjVyTG1LSGxBSzRTN3BLMXpJeEZYWDRCb3gwSHlrZjFZQkR0Zg?oc=5"
+        },
+        {
+          "source": "VnExpress – Business",
+          "title": "US to sign trade deal with Vietnam next week",
+          "link": "https://e.vnexpress.net/news/business/economy/us-to-sign-trade-deal-with-vietnam-next-week-5155579.html",
+          "snip": "U.S. President Donald ⁠Trump ⁠will sign a trade agreement with Vietnam during next ⁠week's G20 leaders' summit, U.S. officials said on Saturday."
+        },
+        {
+          "source": "NST Online",
+          "title": "Trump to sign trade deal with Vietnam during G20 summit: White House",
+          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNOTVjQm5RWEVkZUZ2UGJPb1poM3Q5RVdGTmhBcGZlRWxONlBTUjlpMHlYejFxOTVEYTg0bkNhN1hMSHEzcGdXSVJuX1AzcjlMNzg3M2NfcGNqOGVmSjIzaDA2OVllN0FLdjlNc25TZ190RHZfeFhYWWZmUEtFWkg2UVlDbDJ6MXBBQXBJQU9UUTlDMkJ0SkFWZTJ5OV96bW5Xal9XOHhPYVVBNERRSXRVb9IBtgFBVV95cUxQY21DcHp1OTNPRW9DVFFEZUFId3EtNk9EaHJqSXFpcWRDWERUNTR6NFB4ZVFFUmg0X0cyZXJHYXpfa0NqbHowNnRXWU4xRDFJUi1tN3lRR09nLWZEcVhfaWd4RGg3SWtqWTl6WGQ2YjhWWlkweFFfU2ttZTJ2V0h2cEl4V05uNVNhTnJSTmtLTDJFYWxBUE1JT3BVVXJVNTMwTW9ZdXp2Z0gtM3JyR1YwdHZ4YmNNdw?oc=5"
+        },
+        {
+          "source": "Theinvestor",
+          "title": "President Trump expected to sign Vietnam trade deal during G20 summit: White House",
+          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQaHV0QVNNNHlwWDMycS1fVzlLQ29rSEdzTVlQT1JPM0I1cUsyaUtiN01rU1ZmZUc1YmlQbV9ZUUsySlFmdEM4dy05S2doY1hWcWR0Z3h4anBmUHktdm9DZDRfa0Y5aXAzSnYyNE5EbXpMalg3S2d1TXJDOEdZbmtoMGtkV25MVldjV1NmcFFhZjNqQWNHM2xRdHM3QS1XRC1BWXpkMkZjbWZBNmRZcFJHRGVGemloV2c?oc=5"
+        },
+        {
+          "source": "Straits Times – Asia",
+          "title": "Trump to sign trade deal with Vietnam during G-20 summit, White House says",
+          "link": "https://www.straitstimes.com/asia/se-asia/trump-to-sign-trade-deal-with-vietnam-during-g20-summit-white-house-says",
+          "snip": "US negotiators are making progress on a similar deal with India, US officials said."
+        },
+        {
+          "source": "Inquirer – Global Nation",
+          "title": "Trump to dine with Xi, meet Erdogan, sign Vietnam trade deal at G20",
+          "link": "https://globalnation.inquirer.net/352524/trump-to-dine-with-xi-meet-erdogan-sign-vietnam-trade-deal-at-g20",
+          "snip": "WASHINGTON, United States — President Donald Trump is expected to sign a trade deal with Vietnam, have a private dinner with Chinese President Xi Jinping and meet with Turkish President Recep Tayyip Erdogan when the…"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "merged": [
+        "5a8194c1b5",
+        "d99cbda44c"
+      ],
+      "photo_words": "none",
+      "photo_tried": 5,
+      "title_km": "លោក Trump នឹងចុះហត្ថលេខាលើកិច្ចព្រមព្រៀងពាណិជ្ជកម្មជាមួយវៀតណាម ក្នុងកិច្ចប្រជុំកំពូល G20",
+      "title_en": "Trump to sign trade deal with Vietnam at G20 summit",
+      "brief_km": "ប្រធានាធិបតីអាមេរិក Donald Trump ត្រូវបានរំពឹងថានឹងចុះហត្ថលេខាលើកិច្ចព្រមព្រៀងពាណិជ្ជកម្មជាមួយប្រទេសវៀតណាម នៅក្នុងកិច្ចប្រជុំកំពូល G20 នាពេលខាងមុខ នៅរមណីយដ្ឋានវាយកូនហ្គោលរបស់លោកក្នុងតំបន់ Miami។ ក្នុងអំឡុងកិច្ចប្រជុំកំពូលនោះ លោក Trump ក៏ត្រូវបានរំពឹងថានឹងមានអាហារពេលល្ងាចឯកជនជាមួយប្រធានាធិបតីចិន Xi Jinping និងជួបពិភាក្សាជាមួយប្រធានាធិបតីទួរគី Recep Tayyip Erdogan ផងដែរ។ មន្ត្រីអាមេរិកបានឱ្យដឹងកាលពីថ្ងៃសៅរ៍ថា អ្នកចរចាអាមេរិកក៏កំពុងសម្រេចបានការរីកចម្រើនលើកិច្ចព្រមព្រៀងស្រដៀងគ្នានេះជាមួយប្រទេសឥណ្ឌាផងដែរ។",
+      "brief_en": "US President Donald Trump is expected to sign a trade agreement with Vietnam during the upcoming G20 summit at his Miami-area golf resort. During the summit, Trump is also expected to have a private dinner with Chinese President Xi Jinping and meet with Turkish President Recep Tayyip Erdogan. US officials stated on Saturday that American negotiators are also making progress on a similar deal with India.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-13T07:48:48+00:00"
+    },
+    {
       "key": "764e6ac9b1",
       "lang": "en",
       "title": "Go tell it on the mountain",
@@ -479,131 +734,59 @@
       "published": "2026-12-13T23:48:42+00:00"
     },
     {
-      "key": "53307bf1e3",
+      "key": "a384ae3885",
       "lang": "en",
-      "title": "Trump To Sign Vietnam Trade Deal At Miami G20 Summit As US Advances India Talks: Report",
-      "outlets": 6,
+      "title": "Singapore PM Wong to attend G20 summit in Miami",
+      "outlets": 4,
       "topics": [
-        "economy"
+        "useful",
+        "economy",
+        "invest"
       ],
       "countries": [
-        "vietnam"
+        "singapore"
       ],
       "official": false,
-      "latest": "2026-12-13T10:28:35+00:00",
-      "first": "2026-12-13T07:08:15+00:00",
+      "latest": "2026-12-13T11:27:00+00:00",
+      "first": "2026-12-13T11:27:00+00:00",
       "refs": [
         {
-          "source": "Forbes Middle East",
-          "title": "Trump To Sign Vietnam Trade Deal At Miami G20 Summit As US Advances India Talks: Report",
-          "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPazRicnM5N3FvbGpnOFlXaHdxOE5hN0d1V1NBb2F2dUh6cWNUckZtUTRzYnZ1TDJoNFlwNUlPS1lkTHBPR0c2anRlVVlQRkQ4dk5DcWxKZy1xUHpoN084dWxaRGN6Zk9hOGtyeXFZdG0zckFrN0piZ0pLSE1OWHFIZzNhZDNFZElKVzNXTEo4TjFmblZoMmNjVm8ycGdtb3pkeHhFbjVyTG1LSGxBSzRTN3BLMXpJeEZYWDRCb3gwSHlrZjFZQkR0Zg?oc=5"
+          "source": "The Star",
+          "title": "Singapore PM Wong to attend G20 summit in Miami",
+          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPZmVWWkNMX3RLZEViT1B1bTFQZmVBWWFOUHdvbHpRb1JKSGxyNUlhellMZ0kyX3NHTkpUczRhUGRweDdRT0xSYW1OVDNMcGs2NllHOTJtMUFvOUhKa045Y0xfUlFwRC1QT1Y0dzJ5Y19HNmJFNHc1WXlGQUNySjF4YW96aWVxT1N6bUF2WjJMcUlHdURpcWNrUFRFcE5aelpDUmNHLWozbkhQYWlTdWIw?oc=5"
         },
         {
-          "source": "NST Online",
-          "title": "Trump to sign trade deal with Vietnam during G20 summit: White House",
-          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNOTVjQm5RWEVkZUZ2UGJPb1poM3Q5RVdGTmhBcGZlRWxONlBTUjlpMHlYejFxOTVEYTg0bkNhN1hMSHEzcGdXSVJuX1AzcjlMNzg3M2NfcGNqOGVmSjIzaDA2OVllN0FLdjlNc25TZ190RHZfeFhYWWZmUEtFWkg2UVlDbDJ6MXBBQXBJQU9UUTlDMkJ0SkFWZTJ5OV96bW5Xal9XOHhPYVVBNERRSXRVb9IBtgFBVV95cUxQY21DcHp1OTNPRW9DVFFEZUFId3EtNk9EaHJqSXFpcWRDWERUNTR6NFB4ZVFFUmg0X0cyZXJHYXpfa0NqbHowNnRXWU4xRDFJUi1tN3lRR09nLWZEcVhfaWd4RGg3SWtqWTl6WGQ2YjhWWlkweFFfU2ttZTJ2V0h2cEl4V05uNVNhTnJSTmtLTDJFYWxBUE1JT3BVVXJVNTMwTW9ZdXp2Z0gtM3JyR1YwdHZ4YmNNdw?oc=5"
+          "source": "AsiaOne",
+          "title": "PM Wong on 4-day visit to Miami for G20 Summit , Singapore News",
+          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNX3pPLWRiRlNBMndwM2lTWGNtblpHSlRDWEZDU3FWY3Q3blpMQWNabkZ4V2dVY2hjZWFDcmFBRUJyTVhVa3NDYi1XNkZXcndjbW5HcmRDRzdUTmNrcXl6eDViTEJIbVEtbXJlT1p0d1poWUY2VVkwMjZyRTI0UVNhcGpJcw?oc=5"
         },
         {
-          "source": "VnExpress International",
-          "title": "US to sign trade deal with Vietnam next week",
-          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNV1dyRl95aUpiV3Y4Nlpzb18wbVdGcUhubmJKLXItUG40WnFfeFp5UVVuOHRNQ2J4dkt2akFKeU5wWkE2alpGNi10cnNCM2E5SkZialJNSGp5bFlPWTFZZlhidHhEYW0xZm1NcTFCSEhpQ0N6endiUUNNM2Jma0U4alpUS3JoYjdNRkVyQjdQaERteDhWZTV2MkpPNXJtOEh0NHpCMTV3?oc=5"
+          "source": "The Straits Times",
+          "title": "PM Wong to attend G20 summit in Miami",
+          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNbGVJeVd6blFwbFFpZ0dlVjNDSlJBWTVkYjRiVDVWT2NtWlJ2MFMtcVlmM0ZlcWZnQ2Fwa1QxQUwzRUpBMUNqaWE3OGJ6ekZOdGlONWNjUEpuR3JQODVMcEdJTk4yMUxzX1lYZWZzdXVRQ0JQekZ6cDFvOTVIc1BSRElxUE1Hd0JYbWlJdXh3?oc=5"
         },
         {
-          "source": "Theinvestor",
-          "title": "President Trump expected to sign Vietnam trade deal during G20 summit: White House",
-          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQaHV0QVNNNHlwWDMycS1fVzlLQ29rSEdzTVlQT1JPM0I1cUsyaUtiN01rU1ZmZUc1YmlQbV9ZUUsySlFmdEM4dy05S2doY1hWcWR0Z3h4anBmUHktdm9DZDRfa0Y5aXAzSnYyNE5EbXpMalg3S2d1TXJDOEdZbmtoMGtkV25MVldjV1NmcFFhZjNqQWNHM2xRdHM3QS1XRC1BWXpkMkZjbWZBNmRZcFJHRGVGemloV2c?oc=5"
-        },
-        {
-          "source": "Straits Times – Asia",
-          "title": "Trump to sign trade deal with Vietnam during G-20 summit, White House says",
-          "link": "https://www.straitstimes.com/asia/se-asia/trump-to-sign-trade-deal-with-vietnam-during-g20-summit-white-house-says",
-          "snip": "US negotiators are making progress on a similar deal with India, US officials said."
-        },
-        {
-          "source": "Inquirer – Global Nation",
-          "title": "Trump to dine with Xi, meet Erdogan, sign Vietnam trade deal at G20",
-          "link": "https://globalnation.inquirer.net/352524/trump-to-dine-with-xi-meet-erdogan-sign-vietnam-trade-deal-at-g20",
-          "snip": "WASHINGTON, United States — President Donald Trump is expected to sign a trade deal with Vietnam, have a private dinner with Chinese President Xi Jinping and meet with Turkish President Recep Tayyip Erdogan when the…"
+          "source": "联合早报",
+          "title": "PM Wong meets Finnish President Alexander Stubb, discusses trade and AI",
+          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOSkhzVUJIcm1nQzVnaWFzeEsyU2ZmUFhQaDdWVjdrYkxsQlNVYmlmNEZCbm1wWEE2LUhzMS1LaGFZTl9ES0xMOTZRdGltMDVmdmhGNUV0bnVSd21VQzFuQ21MOFhRWkJhMUZMZ3BHRkZydm8yTXFhNDYyR1J1UkFtbkhXWEhQYjEtRHFyUnc2Y0RoOHBnN2FHZEdNQmVxVWpERlBidnlKVlc5cEh0U1NXbFFraFU?oc=5"
         }
       ],
       "media": [],
       "region": "asia",
       "global": false,
       "merged": [
-        "5a8194c1b5"
+        "52a3f27211"
       ],
-      "photo_words": "none",
+      "photo_words": "diplomatic meeting table",
       "photo_tried": 5,
-      "title_km": "លោក Trump នឹងចុះហត្ថលេខាលើកិច្ចព្រមព្រៀងពាណិជ្ជកម្មជាមួយវៀតណាម ក្នុងកិច្ចប្រជុំកំពូល G20",
-      "title_en": "Trump to sign trade deal with Vietnam at G20 summit",
-      "brief_km": "ប្រធានាធិបតីអាមេរិក Donald Trump ត្រូវបានរំពឹងថានឹងចុះហត្ថលេខាលើកិច្ចព្រមព្រៀងពាណិជ្ជកម្មជាមួយប្រទេសវៀតណាម នៅក្នុងកិច្ចប្រជុំកំពូល G20 នាពេលខាងមុខ នៅរមណីយដ្ឋានវាយកូនហ្គោលរបស់លោកក្នុងតំបន់ Miami។ ក្នុងអំឡុងកិច្ចប្រជុំកំពូលនោះ លោក Trump ក៏ត្រូវបានរំពឹងថានឹងមានអាហារពេលល្ងាចឯកជនជាមួយប្រធានាធិបតីចិន Xi Jinping និងជួបពិភាក្សាជាមួយប្រធានាធិបតីទួរគី Recep Tayyip Erdogan ផងដែរ។ មន្ត្រីអាមេរិកបានឱ្យដឹងកាលពីថ្ងៃសៅរ៍ថា អ្នកចរចាអាមេរិកក៏កំពុងសម្រេចបានការរីកចម្រើនលើកិច្ចព្រមព្រៀងស្រដៀងគ្នានេះជាមួយប្រទេសឥណ្ឌាផងដែរ។",
-      "brief_en": "US President Donald Trump is expected to sign a trade agreement with Vietnam during the upcoming G20 summit at his Miami-area golf resort. During the summit, Trump is also expected to have a private dinner with Chinese President Xi Jinping and meet with Turkish President Recep Tayyip Erdogan. US officials stated on Saturday that American negotiators are also making progress on a similar deal with India.",
+      "title_km": "នាយករដ្ឋមន្ត្រីសិង្ហបុរី លោក Wong ជួបប្រធានាធិបតីហ្វាំងឡង់ មុនកិច្ចប្រជុំកំពូល G20 នៅ Miami",
+      "title_en": "Singapore PM Wong Meets Finnish President Stubb Ahead of G20 Summit in Miami",
+      "brief_km": "នាយករដ្ឋមន្ត្រីសិង្ហបុរី លោក Wong នឹងចូលរួមកិច្ចប្រជុំកំពូល G20 នៅទីក្រុង Miami រដ្ឋ Florida។ មុនពេលកិច្ចប្រជុំកំពូលចាប់ផ្តើម លោកនាយករដ្ឋមន្ត្រី Wong បានជួបពិភាក្សាជាមួយប្រធានាធិបតីហ្វាំងឡង់ លោក Alexander Stubb។ នៅក្នុងជំនួបនោះ ថ្នាក់ដឹកនាំទាំងពីរបានពិភាក្សាអំពីកិច្ចសហប្រតិបត្តិការលើវិស័យពាណិជ្ជកម្ម និងបញ្ញាសិប្បនិម្មិត (AI)។ សិង្ហបុរីគឺជាប្រទេសសមាជិក អាស៊ាន ដូច្នេះការចូលរួមក្នុងជំនួបអន្តរជាតិនេះអាចជួយនាំយកផលប្រយោជន៍សេដ្ឋកិច្ចតំបន់អាស៊ីអាគ្នេយ៍ទៅកាន់ឆាកពិភពលោក។",
+      "brief_en": "Singapore Prime Minister Wong is attending the G20 summit in Miami, Florida. Ahead of the summit, PM Wong met with Finnish President Alexander Stubb. During their meeting, the two leaders discussed cooperation in trade and artificial intelligence (AI). Singapore is an ASEAN member, so its participation in global summits can bring Southeast Asian economic interests to international discussions.",
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "published": "2026-12-13T07:48:48+00:00"
-    },
-    {
-      "key": "b523d641a8",
-      "lang": "en",
-      "title": "PH seen remaining world's top rice importer in 2026, 2027 — USDA",
-      "outlets": 3,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "philippines"
-      ],
-      "official": false,
-      "latest": "2026-12-13T08:34:08+00:00",
-      "first": "2026-12-12T21:10:13+00:00",
-      "refs": [
-        {
-          "source": "GMA Network",
-          "title": "PH seen remaining world's top rice importer in 2026, 2027 — USDA",
-          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNdVZsazktQ25MakYtVEhBR0VGclUzdEJzaWprWnRFeTg2a1ZsUHFobmFHdFNkZVdtV01tOWZNdS1hcHFGTndpYTJrOENqMGNkOU5MSmJ3YjdiMjJ5bDBOekhERGhsemFwUERYeUVsZUVhQWpkcTZnZHNkNHIxQVB1aGI1RHRETzlpVUFHRXJldzJkZTFzc0E2aFoyR0VMRTIwdVkyS2JUeGdzS1JVQXEwM2xfdVYwTE1kaHRkNGdtZ9IBxAFBVV95cUxPU2EycDhPenNJMXlJVkhwU3ZCemFTR3N2RVdaUzdTY0FOZFJUR3FtV3k5NkIzUzRCS1dNcHctaUhFb3VJUFNBcGdwQUM2MktGMjl6WTJCcGlwVjBGYnl3NEQtR25zTExfNnRLS0RFNVZBN00yT2w2M1J4UFgzcEdfQWxrVlltMndTQkdYUXZidTlOZU5yWmtXclF4WUlPMlhKaG9UeGhkTmhIdmZhTF8xMDdrbV8yZG1DQjdsRTVPUFdtSWtv?oc=5"
-        },
-        {
-          "source": "Borneo Bulletin",
-          "title": "Philippines set to remain world’s top rice importer",
-          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNb1Fja3dVSEV2OFdaZkpnY3I3dFhyZ3dfNUo0SjdoYXNaV0ZWanI3V0ZvLUE1MmxTemttZElUQk9JZDN1UXZFRzFVOE1oWDhsWGF2N3lTck9xUThQQm5LdF9IZ2xKeFBjWEVJNnp6VjA2X3JiblhvSmQ5c05IelREbW5YeV82LV9u?oc=5"
-        },
-        {
-          "source": "Inquirer – Business",
-          "title": "PH poised to stay as world’s top rice importer",
-          "link": "https://business.inquirer.net/626025/ph-poised-to-stay-as-worlds-top-rice-importer",
-          "snip": "MANILA, Philippines — The Philippines is poised to maintain its standing as the world’s leading rice importer, with overseas purchases projected to reach 6 million metric tons (MT) in 2026 and 2027, according to the US…"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "merged": [
-        "7e2b7ae3cb"
-      ],
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1728895604559-a4e16081504e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8cmljZSUyMGZpZWxkJTIwaGFydmVzdHxlbnwxfDB8fHwxNzk3MTE5NjE2fDA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/golden-rice-stalks-in-green-field-wnIeCBJfUYM?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Declan Sun",
-        "author_page": "https://unsplash.com/@declansun?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "Golden rice stalks growing in a lush green field under soft sunlight",
-        "kind": "topic",
-        "words": "rice field harvest",
-        "v": 5
-      },
-      "photo_words": "rice field harvest",
-      "photo_tried": 5,
-      "title_km": "ប្រទេសហ្វីលីពីនត្រូវបានព្យាករថានឹងបន្តជាអ្នកនាំចូលអង្ករធំជាងគេលើពិភពលោក",
-      "title_en": "Philippines Projected to Remain World's Top Rice Importer",
-      "brief_km": "ប្រទេសហ្វីលីពីនត្រូវបានរំពឹងថានឹងបន្តរក្សាតំណែងជាអ្នកនាំចូលអង្ករធំជាងគេនៅលើពិភពលោក។ ការទិញអង្ករពីបរទេសរបស់ប្រទេសនេះត្រូវបានព្យាករថានឹងឈានដល់ ៦ លានតោនក្នុងឆ្នាំ២០២៦ និងឆ្នាំ២០២៧។ ការព្យាករទាំងនេះត្រូវបានរាយការណ៍ដោយសេវាកម្មកសិកម្មបរទេសនៃក្រសួងកសិកម្មសហរដ្ឋអាមេរិក (USDA)។",
-      "brief_en": "The Philippines is projected to maintain its standing as the world's leading rice importer. Overseas rice purchases by the country are expected to reach 6 million metric tons in 2026 and 2027. These projections were reported by the Foreign Agricultural Service of the US Department of Agriculture (USDA).",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-12T23:48:47+00:00"
+      "published": "2026-12-14T07:48:49+00:00"
     },
     {
       "key": "b45aef0260",
@@ -701,15 +884,6 @@
       "media": [],
       "region": "western",
       "global": true,
-      "title_km": "អ្នកដំណើរដំបូងៗសរសើរ ECRL ថាឆាប់រហ័ស និងមានផាសុកភាព ខណៈអ្នកវិភាគមើលឃើញការលើកស្ទួយសេដ្ឋកិច្ចនៅ Terengganu",
-      "title_en": "Early passengers praise fast, comfortable ECRL as analysts see economic boost for Terengganu",
-      "brief_km": "អ្នកដំណើរដំបូងៗបានសរសើរខ្សែរថភ្លើង East Coast Rail Link (ECRL) ថាមានល្បឿនលឿន និងមានផាសុកភាព។ ក្រុមអ្នកវិភាគមើលឃើញថា ខ្សែរថភ្លើងនេះនឹងផ្តល់ការលើកស្ទួយសេដ្ឋកិច្ចដល់តំបន់ Terengganu។ ក្រុមអ្នកសិក្សាស្រាវជ្រាវបានលើកឡើងថា ស្ថានីយ ECRL ចំនួន ៦ នៅក្នុងតំបន់ Terengganu អាចកែលម្អជីវភាពរស់នៅប្រចាំថ្ងៃ និងពាណិជ្ជកម្មក្នុងតំបន់។",
-      "brief_en": "Early passengers have praised the East Coast Rail Link (ECRL) for being fast and comfortable. Analysts see the rail project as an economic boost for Terengganu. Academics say that the six ECRL stations in Terengganu could improve daily life and regional commerce.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "passenger train",
-      "photo_tried": 5,
       "photo": {
         "src": "https://images.unsplash.com/photo-1426086800127-2601510ca027?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8cGFzc2VuZ2VyJTIwdHJhaW58ZW58MXwwfHx8MTc5NzIwNTkzM3ww&ixlib=rb-4.1.0&q=80&w=1080",
         "page": "https://unsplash.com/photos/white-train-with-the-distance-of-mountain-during-daytime-R1Zb58LmwIY?utm_source=khmer_asian_news&utm_medium=referral",
@@ -723,6 +897,15 @@
         "words": "passenger train",
         "v": 5
       },
+      "photo_words": "passenger train",
+      "photo_tried": 5,
+      "title_km": "អ្នកដំណើរដំបូងៗសរសើរ ECRL ថាឆាប់រហ័ស និងមានផាសុកភាព ខណៈអ្នកវិភាគមើលឃើញការលើកស្ទួយសេដ្ឋកិច្ចនៅ Terengganu",
+      "title_en": "Early passengers praise fast, comfortable ECRL as analysts see economic boost for Terengganu",
+      "brief_km": "អ្នកដំណើរដំបូងៗបានសរសើរខ្សែរថភ្លើង East Coast Rail Link (ECRL) ថាមានល្បឿនលឿន និងមានផាសុកភាព។ ក្រុមអ្នកវិភាគមើលឃើញថា ខ្សែរថភ្លើងនេះនឹងផ្តល់ការលើកស្ទួយសេដ្ឋកិច្ចដល់តំបន់ Terengganu។ ក្រុមអ្នកសិក្សាស្រាវជ្រាវបានលើកឡើងថា ស្ថានីយ ECRL ចំនួន ៦ នៅក្នុងតំបន់ Terengganu អាចកែលម្អជីវភាពរស់នៅប្រចាំថ្ងៃ និងពាណិជ្ជកម្មក្នុងតំបន់។",
+      "brief_en": "Early passengers have praised the East Coast Rail Link (ECRL) for being fast and comfortable. Analysts see the rail project as an economic boost for Terengganu. Academics say that the six ECRL stations in Terengganu could improve daily life and regional commerce.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
       "published": "2026-12-13T23:48:42+00:00"
     },
     {
@@ -8223,5 +8406,5 @@
       "photo_tried": 5
     }
   ],
-  "new": 6
+  "new": 3
 }
