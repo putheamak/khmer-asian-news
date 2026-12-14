@@ -746,3 +746,20 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Lesson: the live check never resized the window, so it passed. "Site screenshots" ONLY=fullscreen now also turns the
   phone sideways while ⛶ is open and checks the SAME frame is still there with ‹ (after_turn). Local test:
   same frame + ‹ after turning sideways, back in the post, no refresh (phone and computer).
+
+## 14 Dec afternoon (Mak's two screen videos of 14:29 + message 15:00)
+- ⛶ works like Bayon: the post's own player is lifted over the page and fitted to the screen, INSIDE the page only.
+  No automatic phone full screen and no automatic turning sideways any more (both broke on turning: player reloaded
+  small / paused, then the page restarted). The reader turns the phone if they want; the video follows. Facebook's own
+  ⛶ inside its player still gives the phone's full screen.
+- Back = the previous page exactly as it was, for the whole site (Mak: "go to where they were, not refresh the whole
+  site; Back applied all at once"). Leaving a page keeps it hidden (last 3 pages, box #col renamed, never moved, so
+  players are not reloaded); Back shows it again at the same scroll position. Changing language/account forgets them.
+  Back closes every pop-up first: post box, Bayon, ⛶, YouTube theatre, source card, ⋯ menus.
+  On Home: first Back goes to the top (NO refresh — replaces the 13 Dec "top + refresh"); at the top it says
+  «ចុច ត្រឡប់ក្រោយ ម្ដងទៀត ដើម្បីចាកចេញ» and a second Back within 4 s leaves. New posts still come in by themselves
+  / behind "↑ New posts".
+- Where they were last time: the place (page, story, scroll) is saved every time the reader leaves the site/app; if
+  the phone reloads the page (app closed in the background, update), the reader comes back there within 30 minutes.
+  Opening fresh after that (or a share link) starts at Home as before.
+- Local tests: /home/claude scripts back_test.py and vfs_resize.py logic (same steps as the live check).

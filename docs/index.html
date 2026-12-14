@@ -1494,9 +1494,9 @@ function vfsOpen(btn){const c=btn.closest(".ecard"),box=c&&c.querySelector(".fbx
  box.classList.add("vfs");document.body.classList.add("noscroll","byxon");
  box.insertAdjacentHTML("beforeend",`<button class="vfsx" data-a="vfsclose" aria-label="${lang==="km"?"ត្រឡប់ក្រោយ":"Back"}">${svg("back")}</button>`);
  vfsFit(box);try{history.pushState({vfs:1},"")}catch(e){}
- const rq=box.requestFullscreen||box.webkitRequestFullscreen;
- if(rq)Promise.resolve(rq.call(box)).then(()=>{vfsFit(box);const f=wrap.querySelector("iframe"),r=f&&f.getBoundingClientRect();
-  if(r&&r.width>r.height&&screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").then(()=>setTimeout(()=>vfsFit(box),300)).catch(()=>{})}).catch(()=>{});
+ // 14 Dec (Mak's videos: errors once the phone/screen turned, then the page restarted): like Bayon, ⛶ opens IN the page
+ // only — no automatic phone full screen, no automatic turning. The reader turns the phone if they want; the video
+ // follows (vfsFit on resize). Facebook's own ⛶ inside its player still gives the phone's full screen.
  return true}
 function vfsFit(box){const wrap=box.querySelector(".ttl")||box.querySelector(".fbs");if(!wrap)return;wrap.style.transform="none";
  const r=wrap.getBoundingClientRect(),W=box.clientWidth||innerWidth,H=box.clientHeight||innerHeight;if(!r.width||!r.height)return;
@@ -1920,7 +1920,27 @@ document.addEventListener("wheel",e=>{const f=e.target.closest&&e.target.closest
  document.addEventListener("click",e=>{if(moved&&e.target.closest&&e.target.closest(".feeds")){e.stopPropagation();e.preventDefault()}},true)})();
 let LIVEFOR=null;
 function render(){renderMain();navSync()}
-function renderMain(){document.body.dataset.view=thread&&!/^by-/.test(thread)?"thread":view;if(thread!==LIVEFOR){LIVEFOR=thread;CMQUIET=Date.now();if(thread)liveComments();else clearTimeout(CMLIVE)}
+/* Back = the previous page EXACTLY as it was (Mak, 14 Dec: "go to where they were, not refresh the whole site").
+   Moving to another page does not destroy the page we leave: its box (#col) is hidden and kept (last 3 pages), a new
+   box is drawn in front of it. Nothing is moved in the page, so Facebook/TikTok/YouTube players are not reloaded.
+   Back shows the kept box again at the same scroll position. Changing language / account forgets the kept pages. */
+let KEEP=[];
+function keepStash(){if(NAVPOP||!NAVLAST||BOOTING)return;const n=navNow(),k=JSON.stringify(n);if(k===NAVLAST)return;
+ const was=JSON.parse(NAVLAST);if(was.view===n.view&&!was.thread&&!n.thread&&was.profileId===n.profileId&&was.pageId===n.pageId)return;   // a tab switch, same page
+ const old=document.getElementById("col");if(!old||!old.firstElementChild)return;
+ KEEP=KEEP.filter(e=>{if(e.k===NAVLAST){e.el.remove();return false}return true});
+ const y=scrollY;old.removeAttribute("id");old.style.display="none";const fresh=document.createElement("main");fresh.className="col";fresh.id="col";old.before(fresh);
+ KEEP.push({k:NAVLAST,y,el:old,lang,me:ME?ME.id:""});while(KEEP.length>3)KEEP.shift().el.remove()}
+function keepRestore(nav){const k=JSON.stringify(nav),i=KEEP.map(e=>e.k).lastIndexOf(k);if(i<0)return false;const e=KEEP.splice(i,1)[0];
+ if(e.lang!==lang||e.me!==(ME?ME.id:"")||!e.el.isConnected){e.el.remove();return false}
+ const cur=document.getElementById("col");if(cur)cur.remove();e.el.id="col";e.el.style.display="";
+ view=nav.view;feed=nav.feed;topicF=nav.topicF;thread=nav.thread;profileId=nav.profileId;pageId=nav.pageId;if(typeof CHATID!=="undefined")CHATID=nav.chat;
+ document.body.dataset.view=thread&&!/^by-/.test(thread)?"thread":view;if(thread!==LIVEFOR){LIVEFOR=thread;CMQUIET=Date.now();if(thread)liveComments();else clearTimeout(CMLIVE)}
+ document.querySelectorAll(".ni[data-view]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.view===view&&!thread)));
+ NAVLAST=k;scrollTo(0,e.y);requestAnimationFrame(()=>scrollTo(0,e.y));
+ try{patchAllActs();POSTS.forEach(p=>{if(p.key)patchTop(p)});paintBell()}catch(x){}return true}
+function keepForget(){KEEP.forEach(e=>e.el.remove());KEEP=[]}
+function renderMain(){keepStash();if(KEEP.length&&KEEP.some(e=>e.lang!==lang||e.me!==(ME?ME.id:"")))keepForget();document.body.dataset.view=thread&&!/^by-/.test(thread)?"thread":view;if(thread!==LIVEFOR){LIVEFOR=thread;CMQUIET=Date.now();if(thread)liveComments();else clearTimeout(CMLIVE)}
  const ta0=document.getElementById("cText");const hadF=ta0&&document.activeElement===ta0;const sel=ta0?[ta0.selectionStart,ta0.selectionEnd]:null;
  render2();
  if(!LIVE)document.querySelectorAll(".tgembed[data-tg]").forEach(el=>el.setAttribute("data-obs","1"));   // test mode: no Telegram
@@ -2081,16 +2101,22 @@ function navApply(n){view=n.view;feed=n.feed;topicF=n.topicF;thread=n.thread;pro
  if(view==="profile"&&profileId&&typeof loadProfile==="function")loadProfile(profileId).then(()=>{if(view==="profile")render()}).catch(()=>{})}
 addEventListener("popstate",e=>{
  if(NAVSKIP){NAVSKIP=false;return}                    // Back closed a full-screen player
- if(CMP){CMP=null;drawComposer();try{history.pushState({nav:navNow(),y:scrollY},"")}catch(err){}return}   // Back closes the post box first
+ const stay=()=>{try{history.pushState({nav:navNow(),y:scrollY},"")}catch(err){}};
+ if(CMP){CMP=null;drawComposer();stay();return}   // Back closes the post box first
+ // 14 Dec: Back closes every pop-up first (one rule for the whole site): theatre, source card, ⋯ menus
+ {const th=document.getElementById("theatre");if(th&&!th.hidden){theatreClose();stay();return}}
+ {const h=document.getElementById("srcHost");if(h&&h.innerHTML){h.innerHTML="";document.body.classList.remove("noscroll");stay();return}}
+ {const m=[...document.querySelectorAll(".pmenu:not([hidden])")].filter(x=>x.offsetParent);if(m.length){m.forEach(x=>{x.hidden=true;const b=x.parentElement&&x.parentElement.querySelector("[aria-expanded=true]");if(b)b.setAttribute("aria-expanded","false")});stay();return}}
  const st=e.state;
- if(!st||st.root){                                   // Back on Home: top + refresh; a second Back within 4 s leaves
-  const home=navNow();
-  if(view==="home"&&!thread&&scrollY<40&&Date.now()-NAVHOME<4000){history.back();return}
-  if(view!=="home"||thread){view="home";thread=null;profileId=null;pageId=null}
-  NAVPOP=true;render();NAVPOP=false;scrollTo({top:0,behavior:"smooth"});NAVHOME=Date.now();
-  toast(lang==="km"?"កំពុងផ្ទុកថ្មី…":"Refreshing…");refreshAll().catch(()=>{});
-  try{history.pushState({nav:navNow(),y:0},"")}catch(err){}NAVLAST=JSON.stringify(navNow());return}
+ if(!st||st.root){   // Back on Home (14 Dec, Mak: no refresh): first Back goes to the top, a second Back within 4 s leaves
+  if(view!=="home"||thread||topicF){const home={...navNow(),view:"home",thread:null,profileId:null,pageId:null,topicF:null};
+   if(!keepRestore(home)){view="home";thread=null;profileId=null;pageId=null;topicF=null;NAVPOP=true;render();NAVPOP=false;scrollTo(0,0)}
+   try{history.pushState({nav:navNow(),y:0},"")}catch(err){}NAVLAST=JSON.stringify(navNow());return}
+  if(scrollY<40&&Date.now()-NAVHOME<4000){history.back();return}
+  if(scrollY>=40)scrollTo({top:0,behavior:"smooth"});else toast(lang==="km"?"ចុច ត្រឡប់ក្រោយ ម្ដងទៀត ដើម្បីចាកចេញ":"Press Back again to leave");
+  NAVHOME=Date.now();try{history.pushState({nav:navNow(),y:0},"")}catch(err){}NAVLAST=JSON.stringify(navNow());return}
  if(!st.nav)return;
+ if(keepRestore(st.nav))return;   // the previous page as it was — no redraw
  NAVPOP=true;navApply(st.nav);render();NAVPOP=false;NAVLAST=JSON.stringify(navNow());
  requestAnimationFrame(()=>scrollTo(0,st.y||0))});
 const SNAP=useSnap();let SIG0="";
@@ -2126,15 +2152,21 @@ if(LIVE&&"serviceWorker" in navigator)try{navigator.serviceWorker.startMessages(
 let VER=null,NEWVER=false;
 async function checkVersion(){try{const r=await fetch(location.pathname.replace(/[^/]*$/,"")+"index.html",{method:"HEAD",cache:"no-cache"});
  const v=r.headers.get("etag")||r.headers.get("last-modified");if(!v)return;if(VER===null)VER=v;else if(v!==VER)NEWVER=true}catch(e){}}
-function saveSpot(){try{sessionStorage.setItem("kan_spot",JSON.stringify({view,feed,topicF,y:scrollY,t:Date.now()}))}catch(e){}}
+function saveSpot(){try{sessionStorage.setItem("kan_spot",JSON.stringify({view,feed,topicF,thread:thread&&!/^by-/.test(thread)?thread:null,profileId,pageId,y:scrollY,t:Date.now()}))}catch(e){}}
 function updateNow(){saveSpot();location.reload()}
 setInterval(syncQuiet,60000);
-document.addEventListener("visibilitychange",()=>{if(document.hidden){if(NEWVER&&!CMP)saveSpot();return}
+// 14 Dec (Mak: readers come back to where they were): the place is saved every time the reader leaves the site/app;
+// if the phone reloads the page (app closed in the background, update), the reader returns there within 30 minutes.
+addEventListener("pagehide",()=>{if(!BOOTING)saveSpot()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(!CMP&&!BOOTING)saveSpot();return}
  if(NEWVER&&!CMP)return updateNow();syncQuiet()});
 checkVersion();
-// back on the same page and place after an automatic update
+// back on the same page and place after a reload (update, or the phone closed the page in the background) — 30 min
 try{const sp=JSON.parse(sessionStorage.getItem("kan_spot")||"null");sessionStorage.removeItem("kan_spot");
- if(sp&&Date.now()-sp.t<120000){Promise.all([radarIn,postsIn,sportIn]).then(()=>{view=sp.view||view;feed=sp.feed||feed;topicF=sp.topicF||null;BOOTING=false;render();setTimeout(()=>scrollTo(0,sp.y||0),60)})}}catch(e){}
+ if(sp&&Date.now()-sp.t<1800000&&!location.hash&&!/[?&](share|url|text)=/.test(location.search)){Promise.all([radarIn,postsIn,sportIn]).then(()=>{
+  view=sp.view||view;feed=sp.feed||feed;topicF=sp.topicF||null;if(sp.thread&&POSTS.some(x=>x.id===sp.thread)||sp.thread&&UPM[sp.thread])thread=sp.thread;
+  profileId=sp.profileId||null;pageId=sp.pageId||null;if(view==="profile"&&profileId&&typeof loadProfile==="function")loadProfile(profileId).then(()=>{if(view==="profile")render()}).catch(()=>{});
+  BOOTING=false;render();const go=()=>scrollTo(0,sp.y||0);setTimeout(go,60);setTimeout(go,600)})}}catch(e){}
 // pull down at the top to refresh (like Bluesky / Facebook): new posts come in, the page is not reloaded
 (()=>{let y0=null,pulled=0;const ind=document.createElement("div");ind.className="ptr";ind.textContent="↻";document.body.appendChild(ind);
  addEventListener("touchstart",e=>{y0=scrollY<=0&&!CMP&&e.touches.length===1?e.touches[0].clientY:null;pulled=0},{passive:true});
