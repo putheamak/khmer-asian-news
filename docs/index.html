@@ -1113,7 +1113,7 @@ function byxPlay(i){const box=document.getElementById("byxs");if(!box||!BYX||!BY
   const f=fr.querySelector("iframe");if(f){f.addEventListener("load",()=>setTimeout(()=>f.classList.add("ld"),250));setTimeout(()=>f.classList.add("ld"),6000)}}
  const n=document.getElementById("byxn");if(n)n.textContent=(i+1)+" / "+BYX.length}
 function byxClose(quiet){const el=document.getElementById("byx");try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}if(BYXOBS){BYXOBS.disconnect();BYXOBS=null}byxDiscClose();
- if(el){el.remove();document.body.classList.remove("noscroll","byxon");if(!quiet&&history.state&&history.state.byx)try{history.back()}catch(e){}}BYX=null}
+ if(el){el.remove();document.body.classList.remove("noscroll","byxon");if(!quiet&&history.state&&history.state.byx)try{NAVSKIP=true;history.back()}catch(e){}}BYX=null}
 function byxDisc(id){byxDiscClose();const x=document.getElementById("byx");if(!x)return;thread=id;draft="";replyTo=null;
  x.insertAdjacentHTML("beforeend",`<div class="byxd" id="byxd" role="dialog" aria-label="${esc(t("reply"))}"><div class="byxdh"><b>${esc(t("reply"))}</b><button data-a="byxdclose" aria-label="Close">×</button></div>${tg(id)}</div>`);
  LIVEFOR=thread;CMQUIET=Date.now();liveComments()}
@@ -1505,8 +1505,10 @@ function vfsClose(box,quiet){if(!box||!box.classList.contains("vfs"))return;box.
  const wrap=box.querySelector(".ttl")||box.querySelector(".fbs");if(wrap)wrap.style.transform="";
  const x=box.querySelector(".vfsx");if(x)x.remove();const ph=box.previousElementSibling;if(ph&&ph.classList.contains("vfsph"))ph.remove();
  if(!document.querySelector(".fbx.vfs")&&!document.getElementById("byx"))document.body.classList.remove("noscroll","byxon");
+ try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(e){}
  try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
- if(!quiet&&history.state&&history.state.vfs)try{history.back()}catch(e){}}
+ if(!quiet&&history.state&&history.state.vfs)try{NAVSKIP=true;history.back()}catch(e){}
+ setTimeout(()=>dispatchEvent(new Event("resize")),600)}   // re-check post sizes for the screen we came back to
 addEventListener("resize",()=>{const b=document.querySelector(".fbx.vfs");if(b)vfsFit(b)});
 document.addEventListener("fullscreenchange",()=>{const b=document.querySelector(".fbx.vfs");if(!b)return;
  if(document.fullscreenElement)vfsFit(b);else vfsClose(b)});   // Esc / the phone's own gesture leaves full screen → back in the post
@@ -1515,7 +1517,9 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a=vfsclose
 // heights of Facebook posts drawn on this phone (newest 300), so the space is right before Facebook answers
 function fbHeights(link,h){let m={};try{m=JSON.parse(localStorage.getItem("kan_fbh")||"{}")}catch(e){}
  if(link===undefined)return m;m[link]=Math.round(h);const k=Object.keys(m);if(k.length>300)delete m[k[0]];try{localStorage.setItem("kan_fbh",JSON.stringify(m))}catch(e){}return m}
-let FBW=innerWidth;addEventListener("resize",()=>{clearTimeout(FBW.t);FBW.t=setTimeout(()=>{if(Math.abs(innerWidth-FBW)<40)return;FBW=innerWidth;
+// 14 Dec: never while ⛶ is open — turning the phone sideways / full screen resizes the window, and re-drawing here
+// threw away the full-screen player (video stopped, ‹ gone). FBW is left unchanged, so after ⛶ closes the check runs again.
+let FBW=innerWidth;addEventListener("resize",()=>{clearTimeout(FBW.t);FBW.t=setTimeout(()=>{if(document.querySelector(".fbx.vfs"))return;if(Math.abs(innerWidth-FBW)<40)return;FBW=innerWidth;
  document.querySelectorAll(".fbx.on[data-link]").forEach(el=>{if(Math.abs(el.clientWidth-2-(+el.dataset.fw||0))>30)fbEmbed(el,el.dataset.link)})},400)});
 // cards that open by themselves: loaded when they come within ~1 screen of view
 // Speed (Mak, 6 Dec): embeds load only when they come near the screen (not all 50+ at once), and keep their space

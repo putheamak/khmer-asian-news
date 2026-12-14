@@ -735,3 +735,14 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   sentences not in the sources). Added official Khmer names for the White House, UN, EU, World Bank, IMF, ADB, WTO.
 - 14 Dec 00:47 (Mak): ⛶ on Facebook videos still not working for him (TikTok OK) although the live check passes —
   first job of the next session (HANDOVER-2026-12-14.md). Speed margin (return visit first post vs 1.0 s) next.
+
+## 14 Dec — ⛶ on Facebook videos fixed (found in code; reproduced locally)
+- Cause 1: the "Facebook post fits the new screen width" re-draw (resize handler) also hit the ⛶ player. Turning the
+  phone sideways (or any resize ≥40 px) ~0.4 s after ⛶ threw the player away and loaded a new one: video stopped, ‹ gone,
+  new player too big for the screen. TikTok was never in that list — that is why TikTok worked. Now: no re-draw while ⛶
+  is open; after ⛶ closes the sizes are checked again for the screen we came back to; closing also unlocks the rotation.
+- Cause 2: closing ⛶ (‹, Esc, the phone's own gesture) or Bayon calls Back; that Back was then read as "Back on Home"
+  → jump to top + refresh, reloading every Facebook post. Now marked as "Back closed a player" (NAVSKIP).
+- Lesson: the live check never resized the window, so it passed. "Site screenshots" ONLY=fullscreen now also turns the
+  phone sideways while ⛶ is open and checks the SAME frame is still there with ‹ (after_turn). Local test:
+  same frame + ‹ after turning sideways, back in the post, no refresh (phone and computer).

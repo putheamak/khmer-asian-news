@@ -80,6 +80,17 @@ with sync_playwright() as p:
                     m = pg.evaluate("""()=>{const b=document.querySelector('.fbx.vfs');const f=b?b.querySelector('iframe'):document.querySelector('#vxfr iframe');if(!f)return null;const r=f.getBoundingClientRect();
                       return {same_player:!!b,w:Math.round(r.width),h:Math.round(r.height),on_top:document.elementFromPoint(innerWidth/2,innerHeight/2)===f,app:f.title||'facebook'}}""")
                     if m: m["screen_used_pct"] = round(100 * m["w"] * m["h"] / (w * h))
+                    # 14 Dec: turning the phone sideways must keep the SAME player (a resize used to re-draw it: video
+                    # stopped, ‹ gone). Mark the frame, rotate (phone) / grow (computer), check it is still the same one.
+                    if m and m.get("same_player") and mob:
+                        pg.evaluate("()=>{const f=document.querySelector('.fbx.vfs iframe');if(f)f.dataset.mark='orig'}")
+                        try:
+                            pg.set_viewport_size({"width": h, "height": w}); pg.wait_for_timeout(1500)
+                            m["after_turn"] = pg.evaluate("""()=>{const b=document.querySelector('.fbx.vfs'),f=b&&b.querySelector('iframe');
+                              return {still_full:!!b,same_frame:!!(f&&f.dataset.mark==='orig'),back_button:!!(b&&b.querySelector('.vfsx'))}}""")
+                            pg.set_viewport_size({"width": w, "height": h}); pg.wait_for_timeout(800)
+                        except Exception as e:
+                            m["after_turn"] = {"failed": str(e)[:120]}
                     report.append({"view": "fullscreen-" + tag, "post": i, "player": m, "errors": errs})
                     pg.screenshot(path=str(out / f"fullscreen-{tag}-{i}.png"))
                     pg.go_back(); pg.wait_for_timeout(800)
