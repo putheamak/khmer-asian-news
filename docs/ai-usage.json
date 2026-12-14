@@ -344,32 +344,32 @@
       }
     },
     "2026-12-14": {
-      "calls": 22,
-      "in": 33881,
-      "out": 27945,
-      "usd": 0.1302,
-      "stories": 4,
-      "runs": 1,
-      "passed": 4,
-      "failed": 2,
-      "rewritten": 1,
+      "calls": 55,
+      "in": 91291,
+      "out": 81504,
+      "usd": 0.3741,
+      "stories": 10,
+      "runs": 2,
+      "passed": 10,
+      "failed": 5,
+      "rewritten": 4,
       "rechecked_rewritten": 0,
-      "fact_checks": 9,
+      "fact_checks": 24,
       "tasks": {
         "write": {
-          "calls": 9,
-          "in": 18037,
-          "out": 14953
+          "calls": 24,
+          "in": 48944,
+          "out": 44035
         },
         "check": {
-          "calls": 9,
-          "in": 14812,
-          "out": 11640
+          "calls": 24,
+          "in": 40542,
+          "out": 34910
         },
         "photo": {
-          "calls": 4,
-          "in": 1032,
-          "out": 1352
+          "calls": 7,
+          "in": 1805,
+          "out": 2559
         }
       }
     }

@@ -1,54 +1,63 @@
-# Khmer-Asian News · talking points (2026-12-13T23:48:42+00:00 UTC)
+# Khmer-Asian News · talking points (2026-12-14T07:48:49+00:00 UTC)
 
 Stories several independent outlets are covering now. Khmer first, then English.
 
 ## Khmer
 
-1. **សារសម្តេចមហាបវរធិបតី និង លោកជំទាវបណ្ឌិត «រៀនឱ្យចេះ រៀនឱ្យចប់ និងបន្តអភិវឌ្ឍ​សមត្ថភាពឥតឈប់ឈរ» ត្រូវបានផ្សព្វផ្សាយជូននិស្សិតអាហារូបករណ៍ «ទេពកោសល្យ​ឌីជីថលតេជោ»** (2 outlets · useful · cambodia · 🏛 state media)
-   - [Fresh News](https://t.me/freshnewsasia/312811)
-   - [TVK](https://t.me/TVKCambodia/143603)
-   - [TVK website](https://www.tvk.gov.kh/news/235785)
-   - 📷 photo to embed (credit Fresh News): https://t.me/freshnewsasia/312811
-   - 📷 photo to embed (credit TVK): https://t.me/TVKCambodia/143603
-2. **Khmer heritage takes flight as Techo International Airport wins world’s top design honour** (2 outlets · economy, travel, people · —)
-   - [Khmer Times](https://news.google.com/rss/articles/CBMixwFBVV95cUxNbWQ0a1ZpYk5paFBHMGJqeVhia2ZSVllwaXFvM0Z2N1JPWUhrc2NaOWYtekwxNHJYOFFxeGdMT01sNnFxMDhwVndtYVVMaUhxME5uQlpkSk1HakxLczFRZmtfdFpwSWUyOTBMdkNRc1VULUwxMVlxc0hXdDlCcW1Ocmp4TkcwRV9DUzRxVnYtblVQQ3VQNWJ4ejJuUTlnRmdjbWk3ZW5aa3ZUeFdpNjRNSEJTbXVFTzVYRkIzQkMtekhUaldTN2ZN?oc=5)
-   - [Kiripost](https://news.google.com/rss/articles/CBMi0gFBVV95cUxOLWVQOE1LaS1aek9BQkFNU0wtTk9Pcy02Sjc1b2laWDgwY3lKM0xoMDJfaHd4MVM2ZFlOQVFCMDF5OGJSRTJ4Ylp0TDBfRzBWYm1pdnktcHE4T1BfWGFrYUpQMGo1Zk96bDd0aUcwVmFfVi1HRWtkak16Qk9DbHJrX3BzZ0haNUloZ0I4X25CZmpGSEY3clJWaGRPWEpocktqaHFKMkVtLWJhMGIzajFmZzNKbUZfcW9zNmlUb2tFaVEyU0xNWWVSN1pkMThHUWFPbkE?oc=5)
-3. **ការផ្ទុះជាបន្តបន្ទាប់នៅរោងចក្រផលិតសម្ភារៈការពារជាតិស៊ែប៊ី បណ្ដាលឱ្យមនុស្ស ១១ នាក់ស្លាប់ និងជាង ១,៦០០ នាក់រងរបួស** (2 outlets · economy · — · ⚠️ sensitive)
-   - [DAP News](https://dap-news.com/international/2026/12/13/654166/)
-   - [Vayo FM](https://t.me/vayofm/67325)
-   - 📷 photo to embed (credit Vayo FM): https://t.me/vayofm/67325
-4. **ក្រសួងបរិស្ថាន ឱ្យពលរដ្ឋប្រយ័ត្នចំពោះគុណភាពខ្យល់ក្នុងរដូវប្រាំង តាមដានសុខភាព ទោះខ្យល់បច្ចុប្បន្នស្ថិតក្នុងកម្រិត «ល្អ» ក៏ដោយ** (2 outlets · people · —)
-   - [Kampuchea Thmey](https://www.kampucheathmey.com/local-news/1228274)
-   - [CNC](https://t.me/cnc_hotnews/130878)
-   - 📷 photo to embed (credit CNC): https://t.me/cnc_hotnews/130878
+1. **ក្រសួងវប្បធម៌ និងអាជ្ញាធរជាតិអប្សរា រៀបចំពិធីបុណ្យរំលឹកគុណអង្គរលើកទី៦ ដើម្បីឧទ្ទិសគុណបុព្វការីជន និងអ្នកជំនាញអភិរក្ស** (3 outlets · travel, people · cambodia · 🏛 state media)
+   - [TVK](https://t.me/TVKCambodia/143648)
+   - [DAP News](https://dap-news.com/national/2026/12/14/654319/)
+   - [Post Khmer](https://t.me/khmerpost/55475)
+   - [TVK](https://t.me/TVKCambodia/143636)
+   - [TVK website](https://www.tvk.gov.kh/news/235880)
+   - [TVK](https://t.me/TVKCambodia/143634)
+   - 🎬 video to embed (credit TVK): https://t.me/TVKCambodia/143648
+   - 📷 photo to embed (credit TVK): https://t.me/TVKCambodia/143636
+   - 🎬 video to embed (credit TVK): https://t.me/TVKCambodia/143634
+   - 🎬 video to embed (credit Post Khmer): https://t.me/khmerpost/55475
+2. **សម្ដេចតេជោ និងសម្ដេចធិបតី ផ្ញើសារអបអរសាទរខួបលើកទី៣៤ តំបន់​រមណីយ​ដ្ឋាន​អង្គរ​ត្រូវ​បាន​បញ្ចូល​ក្នុង​បញ្ជីបេតិកភណ្ឌពិភពលោក https://www.btv.com.kh/article/119791** (3 outlets · travel, people · cambodia)
+   - [BTV](https://t.me/btvnewscambodia/355796)
+   - [DAP News](https://dap-news.com/national/2026/12/14/654288/)
+   - [Post Khmer](https://t.me/khmerpost/55484)
+   - 📷 photo to embed (credit BTV): https://t.me/btvnewscambodia/355796
+   - 📷 photo to embed (credit Post Khmer): https://t.me/khmerpost/55484
+3. **រាជរដ្ឋាភិបាលសម្រេចឲ្យរក្សាស្ថានភាពកំណាត់ផ្លូវ​ជាតិលេខ១ ក្នុងតំបន់ក្រុងបាវិត ឲ្យនៅដដែលតាមសំណូមពរពលរដ្ឋ** (2 outlets · economy · —)
+   - [Kampuchea Thmey](https://t.me/kampucheathmeytv/22310)
+   - [Thmey Thmey](https://t.me/thmeythmeymedia/96368)
+   - 🎬 video to embed (credit Kampuchea Thmey): https://t.me/kampucheathmeytv/22310
+   - 📷 photo to embed (credit Thmey Thmey): https://t.me/thmeythmeymedia/96368
 
 ## English
 
-5. **Trump To Sign Vietnam Trade Deal At Miami G20 Summit As US Advances India Talks: Report** (4 outlets · economy · vietnam)
-   - [Forbes Middle East](https://news.google.com/rss/articles/CBMiwwFBVV95cUxNS1hyUlZic0hROXdKWnRCek5yVUhQaGZwV2FIQmRaS3Q0R0xMdjBMc0EzZTJHV1BFQ0Rjc1dxRFkwWUQ2SXVlOXNZeFpVV2IwMW92R2t4SHhQeERmUUtIUFpaV2lYUEZmYkx3NUVnS0VYekJVVndwaWphZ3NTM3Q2Z0pQcUpGbHoza2dDUDQyZnB1b3BIUjFKc2VvRTh0NHRVcE5xM0cwNXh2MkRrNmlQczhMLUxrd2x6YThMbUgtRlI5dmM?oc=5)
-   - [VnExpress International](https://news.google.com/rss/articles/CBMipgFBVV95cUxNV1dyRl95aUpiV3Y4Nlpzb18wbVdGcUhubmJKLXItUG40WnFfeFp5UVVuOHRNQ2J4dkt2akFKeU5wWkE2alpGNi10cnNCM2E5SkZialJNSGp5bFlPWTFZZlhidHhEYW0xZm1NcTFCSEhpQ0N6endiUUNNM2Jma0U4alpUS3JoYjdNRkVyQjdQaERteDhWZTV2MkpPNXJtOEh0NHpCMTV3?oc=5)
-   - [Theinvestor](https://news.google.com/rss/articles/CBMitwFBVV95cUxQaHV0QVNNNHlwWDMycS1fVzlLQ29rSEdzTVlQT1JPM0I1cUsyaUtiN01rU1ZmZUc1YmlQbV9ZUUsySlFmdEM4dy05S2doY1hWcWR0Z3h4anBmUHktdm9DZDRfa0Y5aXAzSnYyNE5EbXpMalg3S2d1TXJDOEdZbmtoMGtkV25MVldjV1NmcFFhZjNqQWNHM2xRdHM3QS1XRC1BWXpkMkZjbWZBNmRZcFJHRGVGemloV2c?oc=5)
-   - [Straits Times – Asia](https://www.straitstimes.com/asia/se-asia/trump-to-sign-trade-deal-with-vietnam-during-g20-summit-white-house-says)
-   - [VnExpress – Business](https://e.vnexpress.net/news/business/economy/us-to-sign-trade-deal-with-vietnam-next-week-5155579.html)
-6. **FIA Arrests Proclaimed Offender in Bahrain Visa Fraud Case** (3 outlets · travel, useful · cambodia)
+4. **Vietnam to cut tariffs on US industrial goods to zero, US trade chief says** (4 outlets · economy · vietnam)
+   - [Bangkok Post – Business](https://www.bangkokpost.com/business/general/3372224/vietnam-to-cut-tariffs-on-us-industrial-goods-to-zero-us-trade-chief-says)
+   - [Reuters](https://news.google.com/rss/articles/CBMiuwFBVV95cUxNY3Fra2lfZkx4YU5Ub3JwNUIwSDhMXzhFR1dTYkc5cC1tWnBQWUkzcHFxclcyVUt5azhTTXdOdGpJQkpPMXBTLTFiak5HYmlTM1lmanZkSGhaMkxuZHJEaFBHZEUxMTB2bG1PdGJha3YtZ0FVQ2NjSnFYQVdxclFXSG9yMTN3M19UNTdncFV6RzVwUVhEOWZaWnl4WXBqbEZ6MmRHODlsNmFhblFoaUVudDk3WGExd1lrdGRR?oc=5)
+   - [CEO Magazyn](https://news.google.com/rss/articles/CBMibkFVX3lxTE1VVHpzemF1T0VWa2dEM0pOME5lTzJpcmVfbzhCRTZYRERBWlRzZDF5dXNERVRGczNVWmpmWDByWEhvcVJYTjVSb0lZdkh2eVZBS3ZtazZrRzlJT29sNVhvRURTY3dVY3d6ZlVpZl93?oc=5)
+   - [Digg](https://news.google.com/rss/articles/CBMiUkFVX3lxTE1oZHZlN2dTZXBTVzllclhVZGE4cDBpekF2RFRVWVJzWkxlcXpFRG5pNzI5WnhFNm5KR2RuRHRlMjByYkVZX3J4cWZDMzM3YU41ZVE?oc=5)
+5. **PM Wong meets Finnish President Alexander Stubb ahead of G20 summit in Florida, Singapore News** (4 outlets · invest, economy, useful · singapore)
+   - [AsiaOne](https://news.google.com/rss/articles/CBMijgFBVV95cUxPRTZVV0ZpRmN4Z21yakpxdDJIbGxQY3Y3NGhweTZsczhhN1BvTU5FY0FwY2l6MHRranZjQmdKb2gyUHVfMlQ3bkN2T1ZVQzZiZE9HRUVPSkJONTZILWRaV3VFek95SUdTYklEWHBUZks3MlZGTVBoYnV6UmFxU3MyVkR5Z3lUaW1yYlJYSU5B?oc=5)
+   - [联合早报](https://news.google.com/rss/articles/CBMitAFBVV95cUxOSkhzVUJIcm1nQzVnaWFzeEsyU2ZmUFhQaDdWVjdrYkxsQlNVYmlmNEZCbm1wWEE2LUhzMS1LaGFZTl9ES0xMOTZRdGltMDVmdmhGNUV0bnVSd21VQzFuQ21MOFhRWkJhMUZMZ3BHRkZydm8yTXFhNDYyR1J1UkFtbkhXWEhQYjEtRHFyUnc2Y0RoOHBnN2FHZEdNQmVxVWpERlBidnlKVlc5cEh0U1NXbFFraFU?oc=5)
+   - [The Star](https://news.google.com/rss/articles/CBMirwFBVV95cUxPZmVWWkNMX3RLZEViT1B1bTFQZmVBWWFOUHdvbHpRb1JKSGxyNUlhellMZ0kyX3NHTkpUczRhUGRweDdRT0xSYW1OVDNMcGs2NllHOTJtMUFvOUhKa045Y0xfUlFwRC1QT1Y0dzJ5Y19HNmJFNHc1WXlGQUNySjF4YW96aWVxT1N6bUF2WjJMcUlHdURpcWNrUFRFcE5aelpDUmNHLWozbkhQYWlTdWIw?oc=5)
+   - [The Straits Times](https://news.google.com/rss/articles/CBMijgFBVV95cUxNbGVJeVd6blFwbFFpZ0dlVjNDSlJBWTVkYjRiVDVWT2NtWlJ2MFMtcVlmM0ZlcWZnQ2Fwa1QxQUwzRUpBMUNqaWE3OGJ6ekZOdGlONWNjUEpuR3JQODVMcEdJTk4yMUxzX1lYZWZzdXVRQ0JQekZ6cDFvOTVIc1BSRElxUE1Hd0JYbWlJdXh3?oc=5)
+   - [AsiaOne](https://news.google.com/rss/articles/CBMigwFBVV95cUxNX3pPLWRiRlNBMndwM2lTWGNtblpHSlRDWEZDU3FWY3Q3blpMQWNabkZ4V2dVY2hjZWFDcmFBRUJyTVhVa3NDYi1XNkZXcndjbW5HcmRDRzdUTmNrcXl6eDViTEJIbVEtbXJlT1p0d1poWUY2VVkwMjZyRTI0UVNhcGpJcw?oc=5)
+6. **Sun PhuQuoc Airways orders up to 20 Boeing 777-9s for its resort in the sky concept** (4 outlets · travel, invest, economy · vietnam)
+   - [Aviacionline](https://news.google.com/rss/articles/CBMiiwJBVV95cUxONGZ3Rk5zUW5PYVFzQWNqWFd2RXFfdDJ2dWdfVUZzMzlhNHRtYTlpZjB6RVlOMjFuOWJyMGgtMDh2Z3hlSXRtWF9hUHZNU1ZvaE0wSzY3WGpRTjlJSXRuZU5xWFVYNkF5V25NMW1pZ0VfNU1sZHd1WktlQ2RId3I5SXE2WUZmeTV4NnROUm5SR19XRzYwcnpWUFVncFczOTNWZEpSQVZpSTdESVRaVDFzdDZPZWRZNnpwT1pxTXlXWVN5ME5lX01MSFJnSzAtbm43a0NqTmVZMjdueWlkbnZJcTZOMEFaeC1mekJKbE5jdjFUWEtGa2RDNEFqUWRjZ3Nwc2hCSFNveXNldnc?oc=5)
+   - [Boeing](https://news.google.com/rss/articles/CBMi5wFBVV95cUxQdjlnRlI5Sm1kdlEzTUFub3VOOVZaaFVGZ1Y0UWNMMEtFQkJodTVhaEdGNERxLUJRT3BLMG5NVTI3LUNsS3gtQ2RONTJBbFVEbmdVUER3Ylk4Z01kM3VLN21tRUxoTVdxTkhFWjlGRm12dnZ3UG1jUGJYR1hDY3pScGNBZWZlNU9jSWdMVTdGTlVaeENHeldtU1NaS2lZX0Z0RTFpbkpjR1VHUVVNTE0teEdiYjdTRm45WnBWV1RIQmRRUnIwSGhBdWVJRW85MjhhNlU3S0MxWjd2MEdyTXJMVE9JTXpaMmM?oc=5)
+   - [Financial Times](https://news.google.com/rss/articles/CBMimAFBVV95cUxPZzZHWmVrWWkyYTJ5d3lVY2RWVHlaaE5SanQtamtmT3RwZ3JXY3c4Tk1PdWFyM2xHVHlqekZsa25PMWRnaEcyWGpYdy1XU2R1LTJ5RjZLLTdrTXB6bkx3eTdhMVRQVEhoZU4zSkUydzJmQjFsY1psR0ViVlNEbTRxQnRIOEdlT0FoSGZlY0phUk9kSVlXSElrQg?oc=5)
+   - [CNA Business](https://www.channelnewsasia.com/world/boeing-signs-deal-vietnamese-carriers-6713581)
+   - [CNA Business](https://www.channelnewsasia.com/business/boeing-says-vietnams-sun-phuquoc-airways-orders-up-20-777-9-jets-6713571)
+7. **Southeast Asia Markets Roundup: Singapore Rises as Thailand and Malaysia Lead Regional Losses** (2 outlets · invest, economy · thailand, malaysia, singapore, asean)
+   - [Business Upturn](https://news.google.com/rss/articles/CBMi1wFBVV95cUxPa0I2YThPclFKcDB0NTlmNTdVZXlxcjlYSE1IWFVVc01Cdk92YW5LRU9TVDg5TG15Ti15V0o0SF92VGJNbVB3dHM5SkZ3aEpsSFdjVmM2TlN1UjhqT1FyU2x5YTMyeHNuQmdJQkxiMnBadlZYTEx4TXNJYmNyZ0x4RjBlMDVpU3V1eU5xcy1rUld1aDlmMWlublkycVFSVWs3andMbUhnbmRPYmlXQ1hvc08xNjFZRzdRVkpiYWJlMFFzYnJISVFPSkxablZJVFpyTVlIbjBoQQ?oc=5)
+   - [NST Online](https://news.google.com/rss/articles/CBMikAFBVV95cUxOZGtlX0d5ZUZjNVZGS0hwcWFxYlk5NUd6UF9heDk3Q0haWW1tNTJrNGVJX214N2k2U3dDU1VkeVJvQU1LVmhzZUtuMXpFRTk0TDhyaFpsdEh0N2Zyc0UtaHgyODdJS0lYNkt6LXhIajVRTTRCdlIybElHclQ1eHk5WDFpQ25sMi1TdUpaUUs0cVrSAZYBQVVfeXFMUGxQWUZpOEpnTmhfRkJQT0VYY0JFSE9OekZSVVVndlV4bk1fenpSTENlT0w2U05yeWFHTlNvXzJJX2tmRDRQSkFUeXJYQ1UxN0dIMlF6WFhBQUdtWnYyaEJyaFRSMjlqVzd0X2o2M1Uxa1IyWlBhSEJ2VzlKaGlYaXpVa0YxNVFHcTNUc29NMjh2WHhOZlFB?oc=5)
+8. **FIA Arrests Proclaimed Offender in Bahrain Visa Fraud Case** (3 outlets · travel, useful · cambodia)
    - [UrduPoint](https://news.google.com/rss/articles/CBMijAFBVV95cUxQcFBfVEFpNHFMWkNXWXVFX1BvWWVCdE9oWTk4ZHZiQXppMndjdTVpSEtrYWwwbEJadzFVVng2T1czTmt6OHhYcVJkY01kMWZhSlVhWjRLNS1ycXh6eEFUSWM1dTNJVFBCSFB2X09MVVE2V3E0UDFkNlVQN0ZYQW04eUc5V1ZvVXdQWWlNUg?oc=5)
    - [The News Pakistan](https://news.google.com/rss/articles/CBMicEFVX3lxTFB3Qy1FTmhpUUtSekhmb1Uzb0dqNHIyQXZIUWdUd2hITzE3VWpEWkVOQW9xdFA1TXAwcDBrTUtUdmhjMTlGdzdSYkRGY3VuZzhRblFfaEs5TncycDNhZVlrcXJoMTFXVHJHaXJFTmtraG0?oc=5)
-   - [Aaj English TV](https://news.google.com/rss/articles/CBMipgFBVV95cUxQZGstMnBkbFhWaUQxR3NmbUd2Ty1tSU1rQkN2MXlsMG9fcEU3dU5ERzdLaGw5REZfRFlPaXo0U0lfX1ZDZ19VWmtiR0F4Q3NGMHZJOTVYZS1MSzIyLUhJVmVFcVlxZFNUaUdRdElmTHNBa01NQTlHTlFSaGlSd3h2U2hOeDlXVG5PQmlZSzFjTXdOSlY4OGN2dEczN1luV3d1LUJuRWVn0gFTQVVfeXFMTVdXTnpCOHVJY3RMdFpwbkR3ZmRldGxhWlRQZV9mQm82OHl1SU43U3Z4Z0VLWHpGSFU1d0lUZWYtbDdYN0VhbGhNVXVOOFQ2UTZ1cTg?oc=5)
+   - [Aaj English TV](https://news.google.com/rss/articles/CBMiTEFVX3lxTE9DR01iQ01kVktFemdWZDVWZGlWczd1YzVHakc1SFhFaTg5UmV1aGJsd2N1R05FQWpOakF5T19ucFBtU1NVbGxPNURtMWnSAVNBVV95cUxNV1dOekI4dUljdEx0WnBuRHdmZGV0bGFaVFBlX2ZCbzY4eXVJTjdTdnhnRUtYekZIVTV3SVRlZi1sN1g3RWFsaE1VdU44VDZRNnVxOA?oc=5)
    - [UrduPoint](https://news.google.com/rss/articles/CBMimgFBVV95cUxNYjlXTDFhWEVnWXlrczl1Qllzak9yRG5DdjR0Z3BGMU5sMWlSWlRrMHNzN2FFQmZJSzh5YmVxQkVPakNGSlRYTlNucms1VVVSSElvckt3clliYTVXUDJXeUMyMk96Z3V6VWNxS0lUMG9UT3pURWxveGxsMmJtMnUtbkhibWxqVmQtSWdSUnNNUDQ2X2dUVDgtMjl3?oc=5)
-7. **Malaysia’s China-backed US$18 billion East Coast Rail Link takes maiden trip** (3 outlets · travel, economy, invest · malaysia)
-   - [South China Morning Post](https://news.google.com/rss/articles/CBMi0gFBVV95cUxQbVlqUkhLaEhTNmIwemRKOU1sTFVjbUVBWEF6OHNXNGIyY0d4VDlfLTF4TFpPMGhfTjN5QXRnZlF1ejZnX2NrTzNVNG9IQ2xnRlJFRm8xZG1XWjZrUTlIRDdSRUVRSFNNZUEyei1SeXR6WEpjNTBnVUp1N2RtdXBjcTdQVUtvMWIxYS0xd050TTQ2TmF0U0VIMDBrbHF3c2tUeW9yRzhqNTAzeGpCQVZaWjFQNkJ4X0t5dzh0Q3ZSTV9LQkdEbUt0ZFpwQi1DNXRheGfSAdIBQVVfeXFMTkpveTJQQnhTbUJTR3VPcm4wc1YyTThKMmlyeHktX0VqUFRYTTMyWGZrSkFXOWVLVDBkN2NMS3YwMktfM1BRVmg3Mm8tMmJ1RGVoei1QTWgtSDM1b1g3NllWNDZiMTRxQll4eUk1aW1fRnhHZ1hFaFZYWmJ6UWFGNmhnNWtNdTVENUF0cG1iNEVxMnpJd1BZTWZ0aVZ4VXVRNUkzQ213QmVYMmx6d1FCeGRCUG1RT01NV1JtQkVKeXBTX0wwQmI2eW1QNE1rdWRZaDl3?oc=5)
-   - [The Jakarta Post](https://news.google.com/rss/articles/CBMivAFBVV95cUxPUE1TUmFVTTMzaVpoUU8telNmWlFaaXR2aTEyYWp5U2RGeTlOanByMHJxREZvUnBkSVNsMjI5d3JJRDVZZEYyZWlGNFJRUmxUaHNhWXlhRHRDcU53UE5LbWtIcDZhcU10UjVYTTg4WkZFcEZRc2Fic05EcXhpckJFblQwT3ItLTdmdDdSU3VMbTdlSHRSNjMxcHpFelJaRWI2RGc0Vms1elphQTZPdnctUW5wcF9ZUzY0NmMwag?oc=5)
-   - [The China-Global South Project](https://news.google.com/rss/articles/CBMikwFBVV95cUxOaU02dU83UGhsOWpYT3hPaGJqTkRyampYUktwd1JFZ21TNXRwRzNNMV9xWUNiM2UzMFdTNEJkRG1NcTJycG1WNVFib2pZVXJtaGJMWDdzLUVNRVI0RXdqYkFXOHhEUUhJTU90M2hvMlhXT19uSldZdms5eWhZcVF5Y1hnbDFDU3k1N2dRSWlBNzJ0Yjg?oc=5)
-8. **Culinary showcase in Phnom Penh celebrates UNESCO-listed Chinese gastronomy** (2 outlets · economy, travel · cambodia)
-   - [Khmer Times](https://news.google.com/rss/articles/CBMitgFBVV95cUxOQndCWVVtS1Z5QjFtVlZudmNzaWI5dkUxRkp0c1djLVJ4NlgyazhveEdxbGMxVEdPbWJiT1djUW90U1BBRXpXckFFeFJGWUFDOFh5ZjlDeDBfdTFSeXkxdHZWZ210d2kzQU5BVHZYREdWRmduRDdyY3BpTmNLUTc5WHFoVWgybVhwZERYU3psNkN5cmt4SGNwNWdnLXF2QTRvSFV4WFpSQ1VVOFJwbVJsRTE3SXN6UQ?oc=5)
-   - [Global Times](https://news.google.com/rss/articles/CBMiYkFVX3lxTFB6WE1ITXRURlBxZ1JsZWhSTUxmbXA5b24tZlN6cUwtUkNXNmdvTUI1dmtrN05nbVAwMUVnME1tTmJTbmJRMzZoS0xkQXc1Rm8tRVVZOEFmYXBudTNuY085RVhn?oc=5)
-9. **‘Cambodia will not perish’: Hun Sen rebukes Anutin over repeated border closure remarks** (2 outlets · useful, economy · cambodia)
-   - [The Star](https://news.google.com/rss/articles/CBMi4AFBVV95cUxQX0N1TUhKVTZlLW9TV28zbjNDd3pyWVJzVGlBaVNoQzdjVTVjeUcwcnhleUZXUGpOczk0cWFPSDVQY21PdEhEUUEzUGNOZ0Vub3l3WmV3NV9FQVVWSjMtTEoxeXJzZXpTbXJhYVdyeWNyXzFwdHdURnVFLU9CWUxXMWpZZTdoMDNSc2l0Y3VTak1YZnd0ZmxUdXlEaXFoejZ0a0Nua1lUUDFTR2UtZVNYelNaQjV1VFd2dnFDM0p6MDJjcXVRSnl2elJCLXZIamNKS1NoUERacnRlS3dQeDY5UA?oc=5)
-   - [Phnom Penh Post](https://news.google.com/rss/articles/CBMivAFBVV95cUxPcXVNZHhYek5HMWpPQldKSmhVWjhkYTVRV29IMTJfUkdpZ2JucW1yQUJhQmxscTJ6VXU5dElwdE5UVkdtS2pVdjh1UVo3VHRwTmV0b2tyMUo5UmVIRThFZkVhYmp2SVFvTXNSVFBoYXYxcHROLV9QVXZERWJVbTVoNWx6dEVXQTdTczJtelpUM0UxLU5jX29CMksyNDlsXzRnNUF0am94NDVIU1J0QmJkVzBwa3gxUk5aUjBUTQ?oc=5)
-10. **CATL inaugurates 6.9 GWh battery plant in Indonesia** (2 outlets · invest, useful · indonesia)
-   - [pv magazine Australia](https://news.google.com/rss/articles/CBMiowFBVV95cUxOUmwxcDVHU19kVno4dkFHcEVzNk5oek81R3Jmby1iWndLbm0tZlVZMFRBUkxqVjM0d09DOUtYQWRVTkhGeVFkYTN3YTZsaGZaY1NVSU8tSDQ0MTVMa3ZBMUxsS0lJV2p3eERISGR5dWg4NnZxR29BM3pValJkbmUzbklBeE1sRDhoMk9sM0ZvdnVFamZweU8zaElfSGJOVEE5OFdZ?oc=5)
-   - [The Star](https://news.google.com/rss/articles/CBMi1AFBVV95cUxPMDZ0MUdOTWs3VGdWc1IxYWVtTWUwNERWTU9YSlE2OGliWldha0Jvay1lbUhqcWl4cEZWOThkYzkta0prRGU3X3pnQk1qUm9HSXJvLXVmWkk3SmJpak5QZmNnRl9ocEpnRDdiTzd1bWlvdUhVeHhlYW1EWjBxUmpRR1kwTTdqM29NMnBjcHZjLTFQamtudThrUmdsbmpWTjNyUmJsdWNlZzcxWlpMV2ZGX2d1Z0pBdk1IUWszemN1T0IxMEVNMk9fVkFMdFduc190d19FTQ?oc=5)
-11. **Singapore PM Wong to attend G20 summit in Miami** (2 outlets · useful, economy · singapore)
-   - [The Star](https://news.google.com/rss/articles/CBMirwFBVV95cUxPZmVWWkNMX3RLZEViT1B1bTFQZmVBWWFOUHdvbHpRb1JKSGxyNUlhellMZ0kyX3NHTkpUczRhUGRweDdRT0xSYW1OVDNMcGs2NllHOTJtMUFvOUhKa045Y0xfUlFwRC1QT1Y0dzJ5Y19HNmJFNHc1WXlGQUNySjF4YW96aWVxT1N6bUF2WjJMcUlHdURpcWNrUFRFcE5aelpDUmNHLWozbkhQYWlTdWIw?oc=5)
-   - [AsiaOne](https://news.google.com/rss/articles/CBMigwFBVV95cUxNX3pPLWRiRlNBMndwM2lTWGNtblpHSlRDWEZDU3FWY3Q3blpMQWNabkZ4V2dVY2hjZWFDcmFBRUJyTVhVa3NDYi1XNkZXcndjbW5HcmRDRzdUTmNrcXl6eDViTEJIbVEtbXJlT1p0d1poWUY2VVkwMjZyRTI0UVNhcGpJcw?oc=5)
+9. **Sokha: At least 19 Cambodians serving as mercenaries in Russia** (2 outlets · economy · cambodia · ⚠️ sensitive)
+   - [Phnom Penh Post](https://news.google.com/rss/articles/CBMingFBVV95cUxPcHpkaTJWNzJRVHMzdGQxdGc5NXdOVkFaM0MwRFUtVDV4VEEyMmMxdGdvSG1JM1p2aEhqQ092Nm1ucnlNQ1BrbFBMS1pFVWhna3RFcmZObTYwQ0hhSmJRMXhEQkpHUG9uMmlMd3RQbHowU3ZpRE9FS3hlTm1KVThEQTBxVlAwVkZnRkx1bjZodW90NkRKZGZXS2tvU0hyZw?oc=5)
+   - [Khmer Times](https://news.google.com/rss/articles/CBMitwFBVV95cUxOWWR0VGRnSVVhTDNFWDdLX2RDei12MWY2SFA3UVlUeTZLZGxLNy1pWkl5WUNWdkdDNWVOV1lURUVidTZWdE83dUludkZ1MHRQenJQX3ZvRDZoN3ViVmRZVHo5dWp3SzVna0NZMFFOZlkyVnBUOTNKQnVQZS12c0VjVEt2eWVFM2ZpS1l3Y3NCSzJMc0t6YXdUYVhtc2VYYm9YTkRWbHdINUFnbGR0cUJJX3dJMThXaDQ?oc=5)
+10. **China, Cambodia step up joint anti-fraud efforts** (2 outlets · useful · cambodia)
+   - [Myanmar International TV](https://news.google.com/rss/articles/CBMiggFBVV95cUxNcjBkT2swV2tKc1BZZnh3Vk05OGtkYXJ1VFk5REpvY0VYS2JmYXZRY0pqQTNxZFdOeXNyNTJ4V3JNUVY5WU5ZZVVGRE5oeS1iOXRDTElQemFwcmhMcUNvcFY0eV9rZjFSLTlyMmpzSlRzRjc3Y1lHNHh2QnVPRnAycDZB?oc=5)
+   - [The Star](https://news.google.com/rss/articles/CBMi4AFBVV95cUxPWng1T1c0bHFudmlGQUtKTkl5VlNSOUNCUlpxVHhhdUtjRlhaS2Z0N2FYRmpFZ0hia05HVEpOTEZybExNNVBWS1h2b0l0LUZIN2czc0RaMk1vLUhZeU1ackw1ZlZlQlFaRHRzLXFVTC1oQnE0QUc4OGJHcTd0eXphb2pYWlcxb0NkS29zanRMTm5oRWVJd0FmTEtiWE5tSnhyMlVoNGtsS1g0bDRMMVgyamJBUGN0M0JidzAtU3pqTlpUWHRic2h4YXlWak1NM1pXSFE4eHdXRTBFWF9tdjVYNA?oc=5)
 
