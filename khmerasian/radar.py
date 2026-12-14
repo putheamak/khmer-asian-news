@@ -539,7 +539,28 @@ def publish(data: dict, cfg: dict) -> dict:
     site = {"updated": data["updated"], "stories": stories,
             "new": sum(1 for s in stories if s["published"] == data["updated"])}
     write_json(path, site)
+    write_site_parts(site, path.parent, int(rc.get("site_first", 40)))
     return {**site, "report": report}
+
+
+SITE_DROP = ("photo_words", "photo_tried", "check_v")   # used by the radar only, never by the page
+
+
+def write_site_parts(site: dict, docs: Path, first: int = 40) -> None:
+    """Speed (Mak, 14 Dec: "go lighter"): radar.json grows every day (704 kB on 14 Dec) and the page read ALL of it
+    before the first post, and again every minute to look for new stories. The page now reads:
+    - radar-new.json: the newest `first` stories (by publish time), compact — drawn at once, checked every minute;
+    - radar-old.json: all older stories — loaded quietly after the first posts are on screen, or at once when a
+      reader needs them (end of the feed, search, a topic, Saved, the radar tab, a link to an old story).
+    radar.json stays complete for the post server, share cards and reports."""
+    st = sorted(site.get("stories") or [], key=lambda o: o.get("published") or o.get("first") or o.get("latest") or "", reverse=True)
+    slim = [{k: v for k, v in o.items() if k not in SITE_DROP} for o in st]
+    head = {k: v for k, v in site.items() if k != "stories"}
+    for name, part in (("radar-new.json", {**head, "stories": slim[:first], "older": len(slim) - first if len(slim) > first else 0}),
+                       ("radar-old.json", {"updated": site.get("updated"), "stories": slim[first:]})):
+        tmp = docs / (name + ".tmp")
+        tmp.write_text(json.dumps(part, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        tmp.replace(docs / name)
 
 
 def editor_kept(cfg: dict) -> set:

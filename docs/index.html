@@ -742,7 +742,9 @@ let CM={},COUNTS={likes:{},comments:{},reposts:{}},cmBusy=false,MODC=[];
 const ccount=id=>CM[id]&&!CM[id].err?CM[id].filter(c=>c.status==="public").length:(COUNTS.comments[id]||0);
 const lcount=id=>COUNTS.likes[id]||0;
 async function loadCounts(){try{const c=await api("/api/counts");COUNTS={likes:c.likes||{},comments:c.comments||{},reposts:c.reposts||{}}}catch(e){}}
-function ago(at){const m=Math.max(0,Math.round((Date.now()-at)/60000));return m<1?t("now"):m<60?m+t("m"):m<1440?Math.round(m/60)+t("h"):new Date(at).toLocaleDateString(lang==="km"?"km-KH":"en-GB",{day:"numeric",month:"short"})}
+const AGOF={};   // 14 Dec: one date formatter per language (making one per post cost ~50 ms on a phone)
+function ago(at){const m=Math.max(0,Math.round((Date.now()-at)/60000));if(m<1)return t("now");if(m<60)return m+t("m");if(m<1440)return Math.round(m/60)+t("h");
+ const f=AGOF[lang]||(AGOF[lang]=new Intl.DateTimeFormat(lang==="km"?"km-KH":"en-GB",{day:"numeric",month:"short"}));return f.format(new Date(at))}
 function ini(u){const n=(u&&u.name)||t("someone");if(u&&u.photo)return `<img class="ini" src="${esc(u.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
  return `<span class="ini" style="background:${COLORS[((u&&u.id)||0)%COLORS.length]}" aria-hidden="true">${esc([...n][0]||"?")}</span>`}
 function cmHTML(c,isRep,mod){const held=c.status==="pending",pg=c.page;
@@ -1829,7 +1831,7 @@ function takeRadar(j){RADAR=j;const have=new Set(POSTS.map(p=>p.id));POSTS=POSTS
 // New stories / posts while reading: a "↑ New posts" button at the top (like Bluesky) instead of moving the page
 async function checkNew(){if(document.hidden||BOOTING||thread||!(view==="home"||view==="talk"||view==="feeds"))return;let n=0;
  try{const r=await api("/api/feed");const have=new Set(UPOSTS.map(p=>p.id));const fresh=(r.posts||[]).filter(p=>!have.has(p.id)&&!(ME&&p.user&&p.user.id===ME.id));if(fresh.length){NEWP=r.posts;n+=fresh.length}}catch(e){}
- try{const j=await (await fetch("radar.json?net=1",{cache:"no-cache"})).json();if(j&&j.updated!==(RADAR&&RADAR.updated)){const have=new Set(POSTS.map(p=>p.id));const k=radarPosts(j).filter(p=>!have.has(p.id)).length;if(k){NEWR=j;n+=k}}}catch(e){}
+ try{const j=await (await fetch("radar-new.json?net=1",{cache:"no-cache"})).json();if(j&&j.updated!==(RADAR&&RADAR.updated)){const have=new Set(POSTS.map(p=>p.id));const k=radarPosts(j).filter(p=>!have.has(p.id)).length;if(k){NEWR=j;n+=k}}}catch(e){}
  if(n){if(freshAtTop()&&performance.now()<15000){showNew();return}newPill(n)}}
 function newPill(n){let b=document.getElementById("newpill");if(!b){document.body.insertAdjacentHTML("beforeend",`<button id="newpill" class="newpill" data-a="shownew"></button>`);b=document.getElementById("newpill")}
  b.textContent="↑ "+t("newPosts");b.classList.add("on")}
@@ -1859,17 +1861,31 @@ function bsdPosts(j){const now=Date.now();return (j.stories||[]).map(r=>{const t
 function radarPosts(j){const now=Date.now();return j.stories.map(r=>({id:"r"+r.key,key:r.key,orig:r.title,acc:"radar",lang:r.brief_km&&r.brief_en?null:r.lang,ai:!!r.ai,crit:!!r.critical,topic:(r.topics||[]).find(k=>TOP[k])||"economy",topics:r.topics||[],
   hrs:Math.max(0,Math.round((now-Date.parse(r.published||r.first||r.latest||j.updated))/36e5)),ts:Date.parse(r.published||r.first||r.latest||j.updated)/1000,fresh:r.published===j.updated&&now-Date.parse(j.updated)<12*36e5,upd:r.updated?Date.parse(r.updated)/1000:0,n:r.refs.filter(x=>!x.weak).length||r.refs.length,c:{like:0,rp:0,bm:0},
   photo:(r.media||[])[0]?(r.media[0].link||r.media[0]):null,pic:r.photo||null,km:{s:r.title_km||r.title,b:r.brief_km||""},en:{s:r.title_en||r.title,b:r.brief_en||""},src:r.refs.map(x=>[x.source,x.link]),refs:r.refs,official:!!r.official}))}
-let PAGE=15,PAGEKEY="",MORE=[];
+let PAGE=6,PAGEKEY="",MORE=[];   // 14 Dec: 6 posts before the first paint (was 15), the next ones right after it
+/* Older radar stories (14 Dec, speed: "go lighter"): the page starts with radar-new.json (newest 40 stories). The older
+   ones (radar-old.json) are fetched only when needed: when the reader has scrolled through most of the feed, or at once
+   for search, a topic, Saved, the radar tab, a profile/Page, or a link to an old story. */
+let OLDP=null,OLDDONE=false;
+const oldWaiting=()=>!OLDDONE&&!!(RADAR&&RADAR.older);
+function loadOld(){return OLDP||(OLDP=fetch("radar-old.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{OLDDONE=true;
+ if(!j||!Array.isArray(j.stories))return [];const have=new Set(POSTS.map(p=>p.id));const add=radarPosts(j).filter(p=>!have.has(p.id));POSTS=POSTS.concat(add);_love=null;return add}).catch(()=>{OLDDONE=true;return []}))}
+// the older stories go at the END of the feed being read (they are older), in the feed's own order — nothing is redrawn
+function oldIntoFeed(add){if(!add.length||view==="saved")return;const ids=new Set(add.map(p=>p.id));
+ let ps=list().filter(p=>ids.has(p.id)&&!(p.key&&FLAGS[p.key]==="removed"&&!(ME&&ME.editor))&&!document.querySelector(`#col article[data-open="${p.id}"]`));
+ ps.sort(feed==="latest"?(a,b)=>(b.ts||0)-(a.ts||0):(a,b)=>forYou(b)-forYou(a));MORE.push(...ps.map(p=>()=>postHTML(p)))}
+const H=f=>typeof f==="function"?f():f;
 const MOREOBS=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)showMore()}),{rootMargin:"2500px 0px"}):null;
-function showMore(){const el=document.getElementById("more");if(!el||!MORE.length)return;const next=MORE.splice(0,15);PAGE+=next.length;
- el.insertAdjacentHTML("beforebegin",next.join(""));if(!MORE.length)el.remove();else{MOREOBS&&MOREOBS.unobserve(el);el.dataset.obs="";watchAuto()}}
-function feedHTML(ps){if(BOOTING)return skeletonHTML();const key=[view,feed,topicF,q,lang].join("|");if(key!==PAGEKEY){PAGEKEY=key;PAGE=15}
+function showMore(){const el=document.getElementById("more");if(!el)return;
+ if(MORE.length<15&&oldWaiting()&&!(view==="home"&&feed==="following")){const k=PAGEKEY;loadOld().then(add=>{if(PAGEKEY!==k)return;oldIntoFeed(add);if(!MORE.length){const m=document.getElementById("more");if(m)m.remove()}})}
+ if(!MORE.length)return;const next=MORE.splice(0,15);PAGE+=next.length;
+ el.insertAdjacentHTML("beforebegin",next.map(H).join(""));if(!MORE.length&&!oldWaiting())el.remove();else{MOREOBS&&MOREOBS.unobserve(el);el.dataset.obs="";watchAuto()}}
+function feedHTML(ps){if(BOOTING)return skeletonHTML();const key=[view,feed,topicF,q,lang].join("|");if(key!==PAGEKEY){PAGEKEY=key;PAGE=6}
  if(view==="home"&&feed==="following"&&!topicF&&!q){const all=[...FPOSTS.map(p=>({ts:p.created,h:()=>upHTML(p)})),...[...FOLLOWP].flatMap(pagePosts).map(p=>({ts:p.ts||0,h:()=>postHTML(p)}))].sort((a,b)=>b.ts-a.ts).map(x=>x.h());MORE=all.slice(PAGE);
   return all.length?all.slice(0,PAGE).join("")+(MORE.length?`<div id="more" class="more" aria-hidden="true">${skeletonHTML(1)}</div>`:""):`<p class="empty">${esc(t("folNone"))}</p>`}
  // a story the editor hid is gone for readers; the editor still sees it (marked) and can undo it from "⋯"
- let items=ps.filter(p=>!(p.key&&FLAGS[p.key]==="removed"&&!(ME&&ME.editor))).map(p=>({ts:p.ts||Date.now()/1000-p.hrs*3600,score:forYou(p),h:postHTML(p)}));
+ let items=ps.filter(p=>!(p.key&&FLAGS[p.key]==="removed"&&!(ME&&ME.editor))).map(p=>({ts:p.ts||Date.now()/1000-p.hrs*3600,score:forYou(p),h:()=>postHTML(p)}));   // HTML made only for posts shown (14 Dec)
  if(view==="home"||view==="feeds"){let up=UPOSTS.slice();if(topicF)up=up.filter(p=>p.topic===topicF);if(q){const s=q.toLowerCase();up=up.filter(p=>((p.text||"")+" "+(p.page?p.page.name_km+" "+(p.page.name_en||"")+" @"+p.page.handle:((p.user||{}).name||""))).toLowerCase().includes(s))}
-  items=items.concat(up.map(p=>({ts:p.created,score:forYouUser(p),h:upHTML(p)})))}
+  items=items.concat(up.map(p=>({ts:p.created,score:forYouUser(p),h:()=>upHTML(p)})))}
  if(view==="saved")items=items.concat(UPOSTS.filter(p=>on({id:"u"+p.id},"bm")).map(p=>({ts:p.created,score:0,h:upHTML(p)})));
  if(view==="saved")items=items.concat(bySavedItems());
  if(view==="talk"&&RADAR&&!q)items.unshift({h:`<p class="wnote">${esc(t("rUpd"))} ${esc(ago(Date.parse(RADAR.updated)))}</p>`});
@@ -1878,7 +1894,7 @@ function feedHTML(ps){if(BOOTING)return skeletonHTML();const key=[view,feed,topi
  if(head0)items.unshift(head0);
  const all=items.map(x=>x.h);MORE=all.slice(PAGE);
  const mt=view==="home"&&feed==="foryou"&&!q&&!topicF?mtrendHTML():"";
- return all.length?mt+all.slice(0,PAGE).join("")+(MORE.length?`<div id="more" class="more" aria-hidden="true">${skeletonHTML(1)}</div>`:""):`<p class="empty">${esc(view==="saved"?t("savedNone"):q?t("noResult"):t("none"))}</p>`}
+ return all.length?mt+all.slice(0,PAGE).map(H).join("")+(MORE.length||oldWaiting()&&view!=="saved"?`<div id="more" class="more" aria-hidden="true">${skeletonHTML(1)}</div>`:""):`<p class="empty">${esc(view==="saved"?t("savedNone"):q?t("noResult"):t("none"))}</p>`}
 // For you: what matters more comes first: our own stories, stories many outlets cover, the topics you like or save,
 // and newer before older. Latest: simply newest first.
 function skeletonHTML(n=4){return Array.from({length:n},(_,i)=>`<div class="skel" aria-hidden="true"><i class="sa"></i><div><i class="sl" style="width:${40+i*7%30}%"></i><i class="sl"></i><i class="sl" style="width:85%"></i><i class="sb"></i></div></div>`).join("")}
@@ -1940,7 +1956,8 @@ function keepRestore(nav){const k=JSON.stringify(nav),i=KEEP.map(e=>e.k).lastInd
  NAVLAST=k;scrollTo(0,e.y);requestAnimationFrame(()=>scrollTo(0,e.y));
  try{patchAllActs();POSTS.forEach(p=>{if(p.key)patchTop(p)});paintBell()}catch(x){}return true}
 function keepForget(){KEEP.forEach(e=>e.el.remove());KEEP=[]}
-function renderMain(){keepStash();if(KEEP.length&&KEEP.some(e=>e.lang!==lang||e.me!==(ME?ME.id:"")))keepForget();document.body.dataset.view=thread&&!/^by-/.test(thread)?"thread":view;if(thread!==LIVEFOR){LIVEFOR=thread;CMQUIET=Date.now();if(thread)liveComments();else clearTimeout(CMLIVE)}
+function renderMain(){keepStash();
+ if(oldWaiting()&&!BOOTING&&(view==="talk"||view==="saved"||view==="page"||view==="profile"||topicF||q)){const v=JSON.stringify([view,topicF,q]);loadOld().then(add=>{if(add.length&&JSON.stringify([view,topicF,q])===v&&!thread)render()})}if(KEEP.length&&KEEP.some(e=>e.lang!==lang||e.me!==(ME?ME.id:"")))keepForget();document.body.dataset.view=thread&&!/^by-/.test(thread)?"thread":view;if(thread!==LIVEFOR){LIVEFOR=thread;CMQUIET=Date.now();if(thread)liveComments();else clearTimeout(CMLIVE)}
  const ta0=document.getElementById("cText");const hadF=ta0&&document.activeElement===ta0;const sel=ta0?[ta0.selectionStart,ta0.selectionEnd]:null;
  render2();
  if(!LIVE)document.querySelectorAll(".tgembed[data-tg]").forEach(el=>el.setAttribute("data-obs","1"));   // test mode: no Telegram
@@ -2125,12 +2142,13 @@ if(LIVE&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").
 // 12 Dec: a file that arrives after the first drawing (slow network) is drawn too — before, the Bang Sport Daily
 // briefs showed on one refresh and not on the next; the page is redrawn only when the reader is at the top
 const lateDraw=()=>{if(BOOTED&&!thread&&!CMP&&scrollY<80&&["home","talk","feeds","page"].includes(view))render()};
-const radarIn=fetch("radar.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.stories)&&j.stories.length){const n=POSTS.length;takeRadar(j);if(POSTS.length>n)lateDraw()}}).catch(()=>{});
+const radarIn=fetch("radar-new.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.stories)&&j.stories.length){const n=POSTS.length;takeRadar(j);if(POSTS.length>n)lateDraw()}}).catch(()=>{});
 const sportIn=fetch("sport.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j){const have=new Set(POSTS.map(p=>p.id));const add=bsdPosts(j).filter(p=>!have.has(p.id));POSTS=POSTS.concat(add);if(add.length)lateDraw()}paintBell()}).catch(()=>{});
 const postsIn=initPosts(true);
 // with a snapshot the feed is drawn as soon as the stories file is in (it comes from the phone's copy: instant)
 Promise.race([Promise.all(SNAP?[radarIn,sportIn]:[radarIn,postsIn,sportIn]),new Promise(r=>setTimeout(r,SNAP?1200:4000))]).then(()=>{BOOTING=false;
  {const h=decodeURIComponent(location.hash.slice(1));if(h&&POSTS.some(x=>x.id===h))thread=h;
+  else if(/^r/.test(h)&&oldWaiting())loadOld().then(()=>{if(POSTS.some(x=>x.id===h)){thread=h;render()}});
   else if(/^by-[\w-]{11}$/.test(h)){view="bayon";loadBayon().then(()=>{history.replaceState(null,"",location.pathname+location.search);byxOpenId(h.slice(3))})}}render();shareIn();SIG0=screenSig();
  // Facebook's player starts loading now if the feed has Facebook posts (saves 1–2 s when the first one comes into view)
  if(UPOSTS.some(p=>/facebook\.com|fb\.watch/.test(p.link||"")))(window.requestIdleCallback||setTimeout)(()=>fbSDK().catch(()=>{}));
@@ -2144,7 +2162,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ME&&!BOOT
 async function syncQuiet(){if(document.hidden||BOOTING)return;await Promise.all([loadCounts(),loadFlags(true),loadNotes(),loadChats()]);patchAllActs();POSTS.forEach(p=>{if(p.key)patchTop(p)});checkNew();checkVersion();saveSnap()}
 // the service worker found newer stories / a newer site than the copy shown: take them in (at the top) or show "↑ New posts"
 if(LIVE&&"serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",e=>{const d=e.data||{};
- if(d.type==="fresh"&&/radar\.json|sport\.json/.test(d.url||"")){if(BOOTED)checkNew();else setTimeout(checkNew,1500)}
+ if(d.type==="fresh"&&/radar(-new)?\.json|sport\.json/.test(d.url||"")){if(BOOTED)checkNew();else setTimeout(checkNew,1500)}
  if(d.type==="fresh"&&/index\.html|\/$/.test(d.url||"")){NEWVER=true;let last=0;try{last=+sessionStorage.getItem("kan_upd")||0}catch(x){}
   if(Date.now()-last>60000&&(!BOOTED||performance.now()<5000&&scrollY<80&&!CMP)){try{sessionStorage.setItem("kan_upd",String(Date.now()))}catch(x){}updateNow()}}
  if(d.type==="fresh"&&/watch\.json/.test(d.url||""))fetch("watch.json?net=1",{cache:"no-cache"}).then(r=>r.json()).then(j=>{if(j&&j.picks){W=j;if(view==="watch")render()}}).catch(()=>{})});
@@ -2165,6 +2183,7 @@ checkVersion();
 try{const sp=JSON.parse(sessionStorage.getItem("kan_spot")||"null");sessionStorage.removeItem("kan_spot");
  if(sp&&Date.now()-sp.t<1800000&&!location.hash&&!/[?&](share|url|text)=/.test(location.search)){Promise.all([radarIn,postsIn,sportIn]).then(()=>{
   view=sp.view||view;feed=sp.feed||feed;topicF=sp.topicF||null;if(sp.thread&&POSTS.some(x=>x.id===sp.thread)||sp.thread&&UPM[sp.thread])thread=sp.thread;
+  else if(sp.thread&&oldWaiting())loadOld().then(()=>{if(POSTS.some(x=>x.id===sp.thread)){thread=sp.thread;render();scrollTo(0,0)}});
   profileId=sp.profileId||null;pageId=sp.pageId||null;if(view==="profile"&&profileId&&typeof loadProfile==="function")loadProfile(profileId).then(()=>{if(view==="profile")render()}).catch(()=>{});
   BOOTING=false;render();const go=()=>scrollTo(0,sp.y||0);setTimeout(go,60);setTimeout(go,600)})}}catch(e){}
 // pull down at the top to refresh (like Bluesky / Facebook): new posts come in, the page is not reloaded

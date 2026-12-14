@@ -763,3 +763,17 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   the phone reloads the page (app closed in the background, update), the reader comes back there within 30 minutes.
   Opening fresh after that (or a share link) starts at Home as before.
 - Local tests: /home/claude scripts back_test.py and vfs_resize.py logic (same steps as the live check).
+
+## Speed — lighter start (Mak, 14 Dec 15:00: "still just over budget — can we go lighter?")
+- radar.json had grown to 704 kB (+~65 kB a day: every story stays live) and the page read ALL of it before the first
+  post, and again EVERY MINUTE to look for new stories. Now the radar also writes (radar.py write_site_parts):
+  radar-new.json = newest 40 stories, compact (163 kB, 46 kB over the network) — drawn at once, checked every minute;
+  radar-old.json = all older ones — fetched only when needed (reader near the end of the feed, search, a topic, Saved,
+  the radar tab, a profile/Page, a link to an old story). radar.json stays complete (post server, share cards, reports).
+  Setting: config.yaml radar.site_first (default 40). Service worker cache kan-v2.
+- The first paint draws 6 posts (was 15); the next ones are added right after it, far below the screen.
+  The HTML of a post is made only when it is shown (it was made for every post on each drawing).
+- Measured locally (4x slower CPU, 150 ms latency): return visit first post 0.74 → ~0.5 s; first visit 2.06 → 1.25 s.
+- Still heavy, not changed (Mak's choice): Facebook/TikTok players download video in advance (first visit ~6.7 MB,
+  phone busy ~5 s). Lighter option offered: video posts as tap-to-play cards. Also possible later: move the page's
+  340 kB code into its own file so phones keep it compiled (~0.3 s less on a slow phone).

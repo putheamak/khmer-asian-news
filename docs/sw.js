@@ -3,8 +3,8 @@
 // background every time. If it is newer, the page is told ("fresh") and takes the new stories in (or shows
 // "↑ New posts"); a newer site version is switched in. Nothing else is cached: posts, sign-in and the post
 // server always go to the network. "?net=1" = always the network (used by the page's own checks).
-const CACHE = "kan-v1";
-const DATA = /\/(radar|sport|watch)\.json$/;
+const CACHE = "kan-v2";   // v2 (14 Dec): the page reads radar-new.json / radar-old.json instead of the big radar.json
+const DATA = /\/(radar|radar-new|radar-old|sport|watch)\.json$/;
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil((async () => {
@@ -12,7 +12,7 @@ self.addEventListener("activate", (e) => e.waitUntil((async () => {
   await self.clients.claim();
   // keep a first copy at once, so the very next visit opens instantly
   const c = await caches.open(CACHE), base = scopePath();
-  await Promise.all(["index.html", "radar.json", "sport.json", "watch.json"].map(async (f) => {
+  await Promise.all(["index.html", "radar-new.json", "sport.json", "watch.json"].map(async (f) => {
     if (await c.match(base + f)) return;
     try { const r = await fetch(base + f, { cache: "no-cache" }); if (r.ok) await c.put(base + f, r); } catch (err) { /* next visit */ }
   }));

@@ -1,0 +1,5 @@
+Local checks (run in a session sandbox, no internet needed): `python3 tools/local/<name>.py docs`
+- back_test.py — phone Back: previous page as it was, same place, Home Back no refresh, return to last place
+- vfs_resize.py — ⛶ keeps the SAME player when the phone turns; closing puts it back, no refresh
+- old_test.py — every radar story appears once when scrolling (radar-new + radar-old)
+- boot_profile.py / cpu_profile.py — time to first post and where the phone's time goes (4x slower CPU)
