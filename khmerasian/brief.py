@@ -47,6 +47,14 @@ Return JSON with exactly these keys:
   story's TOPIC (not the event): no names of people, companies or brands, no violence, no flags (e.g. "rice field
   harvest", "airport plane", "bank building"). Answer "none" if the story is about a specific culture, tradition,
   ceremony, religion or people (a stock photo from another country would misrepresent it).
+- "background_km" and "background_en" (Mak, 14 Dec, option A): ONE short sentence (at most 25 English words) of
+  general, well-known, certain background that helps an ordinary reader understand the story — what a group, body,
+  event or place in the story is, e.g. "The G20 is the group of the world's 20 largest economies." /
+  «G20 គឺជាក្រុមនៃសេដ្ឋកិច្ចធំៗទាំង ២០ របស់ពិភពលោក។». It is general knowledge, NOT news: nothing about what happened in
+  this story, what anyone said or did now, no opinion, no prediction, no number or date unless it is part of a name or
+  you are certain. Write "" for both when the story needs no background or you are not completely sure.
+  It is checked separately; do NOT repeat it in brief_km / brief_en. When you give it, brief_km / brief_en have 3 or 4
+  sentences (the site puts the background sentence after their first sentence: 5 sentences at most).
 "What this means" (Mak, 11 Dec 2026): the LAST sentence says what the news means for people in Cambodia or Southeast
 Asia ONLY when there is a real link, and only one of these two kinds:
   a) the outlets say it; or
@@ -98,6 +106,11 @@ List every problem:
   which country it comes from;
 - a sentence that repeats the headline or another sentence, says only which outlet reported or published it, or is
   filler (such as "no direct link to Cambodia has been reported yet").
+BACKGROUND (only if the summary has background_km / background_en lines): ONE sentence of general knowledge that need
+NOT be in the sources. Judge it on its own and STRICTLY. Start each problem with it with "BACKGROUND:". It is a
+problem when it is wrong, not certain, not well known, says anything about this event or what someone did or said in
+it, gives opinion or a prediction, has a number or date you cannot confirm, repeats another sentence, or the Khmer
+and English say different things. If you are not sure it is right, it is a problem.
 Background in brackets (what a company or organisation is and where it comes from, what an acronym or group name
 means) may come from general knowledge: accept it when it is correct and well known; list it as a problem if it is
 wrong or you are not sure. Everything outside the brackets must be in the sources.
@@ -341,7 +354,7 @@ def _call(model: str, key: str, prompt: str) -> dict | None:
 
 
 def ai_check(model: str, key: str, items: str, brief: dict, names: str) -> list[str]:
-    summary = "\n".join(f"{k}: {brief[k]}" for k in ("title_km", "title_en", "brief_km", "brief_en"))
+    summary = "\n".join(f"{k}: {brief[k]}" for k in ("title_km", "title_en", "brief_km", "brief_en", "background_km", "background_en") if brief.get(k))
     out = _post(model, key, CHECK.format(items=items, summary=summary, names=names), task="check", level=THINK["check"])
     probs = [str(p) for p in (out.get("problems") or []) if str(p).strip()]
     if out.get("ok") is not True and not probs:
@@ -363,7 +376,40 @@ def names_block(names: list[dict]) -> str:
     return f"\nNAMES: when one of these people or bodies is in the story, write the name exactly like this (Khmer = English):\n{lines}\n"
 
 
-PROMPT_V = 3   # bump when the writing rules change: stories that failed under older rules get one more chance (11 Dec)
+_SENT_EN = re.compile(r"(?<=[.!?])\s+")
+_SENT_KM = re.compile(r"(?<=[។!?])\s*")
+
+
+def background_ok(bg_km: str, bg_en: str) -> bool:
+    """Code guards for the one background sentence (14 Dec): both languages, one sentence each, short."""
+    bg_km, bg_en = (bg_km or "").strip(), (bg_en or "").strip()
+    if not bg_km or not bg_en:
+        return False
+    if len(bg_en.split()) > 30 or len(bg_km) > 260:
+        return False
+    return len([x for x in _SENT_EN.split(bg_en) if x.strip()]) == 1 and len([x for x in _SENT_KM.split(bg_km) if x.strip()]) == 1
+
+
+def with_background(text: str, bg: str, km: bool) -> str:
+    """The background sentence goes after the summary's first sentence."""
+    parts = [x for x in (_SENT_KM if km else _SENT_EN).split(text.strip()) if x.strip()]
+    if not bg or not parts:
+        return text
+    return " ".join([parts[0].strip(), bg.strip(), *(x.strip() for x in parts[1:])]).strip()
+
+
+def without_background(s: dict) -> dict:
+    """The checked parts of a published summary: the background sentence is taken out again (for re-checks)."""
+    b = {k: s[k] for k in ("title_km", "title_en", "brief_km", "brief_en")}
+    for lang in ("km", "en"):
+        bg = s.get(f"bg_{lang}")
+        if bg:
+            b[f"brief_{lang}"] = re.sub(r"\s{2,}", " ", b[f"brief_{lang}"].replace(bg, "")).strip()
+            b[f"background_{lang}"] = bg
+    return b
+
+
+PROMPT_V = 4   # 4 (14 Dec): one background sentence allowed — stories that failed over it get one more chance; bump when the writing rules change: stories that failed under older rules get one more chance (11 Dec)
 FAILED = Path(__file__).resolve().parent.parent / "data" / "ai_failed.json"
 
 
@@ -404,7 +450,7 @@ def recheck(stories: list[dict], cfg: dict, report: list) -> int:
         if usage_today(cfg)["usd"] >= bc.get("daily_budget_usd", 1.0):
             break
         items = "\n".join(f"- {r['source']}: {r['title']}" + (f" | {r.get('snip')}" if r.get("snip") else "") for r in s["refs"])
-        brief = {k: s[k] for k in ("title_km", "title_en", "brief_km", "brief_en")}
+        brief = without_background(s)
         try:
             probs = code_check(brief, s["refs"], cfg.get("names") or []) or ai_check(s.get("ai") or bc.get("model", "gemini-3.6-flash"), key, items, brief, nb)
         except Exception as e:  # noqa: BLE001
@@ -412,7 +458,7 @@ def recheck(stories: list[dict], cfg: dict, report: list) -> int:
             continue
         n += 1
         if probs:
-            for k in ("title_km", "title_en", "brief_km", "brief_en", "ai", "checked"):
+            for k in ("title_km", "title_en", "brief_km", "brief_en", "ai", "checked", "bg_km", "bg_en"):
                 s.pop(k, None)
             report.append(f"♻️ Re-checked, written again: {(brief['title_en'])[:60]} — {probs[0][:90]}")
         else:
@@ -464,7 +510,10 @@ def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> in
             if not out:
                 break
             pw = str(out.get("photo_words") or "").strip().lower()   # photo search words from the same call (12 Dec)
+            bg = {k: str(out.get(k) or "").strip() for k in ("background_km", "background_en")}
             out = {k: out[k].strip() for k in ("title_km", "title_en", "brief_km", "brief_en")}
+            if background_ok(bg["background_km"], bg["background_en"]):
+                out.update(bg)                       # checked by the AI checker on its own (code checks: news only)
             probs = code_check(out, s["refs"], names, countries)
             if not probs or attempt == 1:
                 # 11 Dec: on the first try the AI check runs even when the code check failed, so the one rewrite
@@ -473,17 +522,29 @@ def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> in
                     probs = probs + ai_check(model_used, key, items, out, nb)
                 except Exception as e:  # noqa: BLE001  (no check = no publish)
                     probs = probs + [f"the fact check could not run ({e.__class__.__name__})"]
+            if probs and all(p.strip().upper().startswith("BACKGROUND") for p in probs):
+                # only the background sentence failed: drop it, the checked news is published (no paid rewrite)
+                log.info("Background sentence dropped for %s: %s", s["key"], "; ".join(probs))
+                out.pop("background_km", None); out.pop("background_en", None)
+                probs = []
             if not probs:
                 result = (out, model_used, attempt)
                 break
             log.info("Summary check failed (try %d) for %s: %s", attempt, s["key"], "; ".join(probs))
-            first = "\n".join(f"{k}: {out[k]}" for k in ("title_km", "title_en", "brief_km", "brief_en"))
+            first = "\n".join(f"{k}: {out[k]}" for k in ("title_km", "title_en", "brief_km", "brief_en", "background_km", "background_en") if out.get(k))
             fix = ("\nYour first version is below, with the fact checker's problems. EDIT it: keep every sentence that "
                    "was right, change only what the problems name, and leave a detail out if the sources do not "
                    "support it. Do not add anything new.\nProblems:\n" + "\n".join(f"- {p}" for p in probs[:8]) +
                    "\nFirst version:\n" + first + "\n")
         if result:
             out, model_used, attempt = result
+            bgk, bge = out.pop("background_km", ""), out.pop("background_en", "")
+            if bgk and bge:                          # the one background sentence, after the first sentence (14 Dec)
+                out["brief_km"] = with_background(out["brief_km"], bgk, True)
+                out["brief_en"] = with_background(out["brief_en"], bge, False)
+                s.update(bg_km=bgk, bg_en=bge)
+            else:
+                s.pop("bg_km", None); s.pop("bg_en", None)
             s.update(out, ai=model_used, checked=True, check_v=CHECK_V)
             s.pop("ai_failed", None)
             w = re.sub(r"[^a-z ]", "", pw)[:40].strip()
@@ -491,7 +552,7 @@ def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> in
             if w == "none" or (w and not BAD_WORDS.search(w)):     # saves the photo step's own word call (Mak, 12 Dec)
                 s.setdefault("photo_words", w)
             done += 1
-            report.append(f"✅ {title}" + (" (rewritten once)" if attempt == 2 else ""))
+            report.append(f"✅ {title}" + (" (rewritten once)" if attempt == 2 else "") + (" (+1 background sentence)" if bgk and bge else ""))
         else:
             s["ai_failed"] = s.get("ai_failed", 0) + 1
             if out:

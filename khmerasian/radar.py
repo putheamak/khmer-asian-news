@@ -543,7 +543,7 @@ def publish(data: dict, cfg: dict) -> dict:
     return {**site, "report": report}
 
 
-SITE_DROP = ("photo_words", "photo_tried", "check_v")   # used by the radar only, never by the page
+SITE_DROP = ("photo_words", "photo_tried", "check_v", "bg_km", "bg_en")   # used by the radar only, never by the page
 
 
 def write_site_parts(site: dict, docs: Path, first: int = 40) -> None:

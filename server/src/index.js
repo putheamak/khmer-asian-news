@@ -169,6 +169,7 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   if (m === "GET" && p === "/api/story-flags") return storyFlags(env);
   if (m === "GET" && p === "/api/counts") return counts(env);
   if (m === "GET" && p === "/api/tt") return tiktokInfo(url.searchParams.get("url"), ctx);   // TikTok picture + title (13 Dec)
+  if (m === "GET" && p === "/api/fb") return facebookVideoInfo(url.searchParams.get("url"), ctx);   // Facebook video picture + title (14 Dec)
   if (m === "GET" && p === "/api/pages") return pageCounts(env);
   if (m === "GET" && p === "/api/bayon") return bayonList(env);
   let mm;
@@ -711,6 +712,46 @@ export async function tiktokInfo(link, ctx = { waitUntil: (p) => p }, fetcher = 
   const body = { code, thumb: (o && /^https:\/\//.test(o.thumbnail_url || "") && o.thumbnail_url) || null, title: String((o && o.title) || "").slice(0, 300),
     author: String((o && o.author_name) || "").slice(0, 80) };
   const res = json(body, 200, { "Cache-Control": `public, max-age=${body.thumb ? 21600 : 600}` });
+  if (cache) ctx.waitUntil(cache.put(key, res.clone()));
+  return res;
+}
+
+// Facebook videos as light cards (Mak, 14 Dec: "lighter package — the tap-to-play card must show a view of the story",
+// e.g. a Jensen Huang video). The video's own preview picture and title are the ones Facebook gives link-preview apps
+// (og:image / og:title — what Telegram shows for the same link). The picture stays on Facebook's servers: nothing is
+// copied or re-hosted. Answers are kept 6 hours (Facebook's picture addresses expire after a while).
+export const FB_VIDEO = /^https:\/\/(www\.|m\.|web\.)?facebook\.com\/([^?#]+\/videos?\/|reel\/|watch\/?\?v=|watch\?v=)|^https:\/\/fb\.watch\//;
+const unent = (x) => String(x || "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#039;|&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+  .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d));
+export function ogTags(html) {
+  const o = {};
+  for (const m of String(html).matchAll(/<meta\s+[^>]*>/gi)) {
+    const t = m[0], k = (t.match(/(?:property|name)=["']([^"']+)["']/i) || [])[1], v = (t.match(/content=["']([^"']*)["']/i) || [])[1];
+    if (k && v != null && !(k in o)) o[k.toLowerCase()] = unent(v);
+  }
+  return o;
+}
+export async function facebookVideoInfo(link, ctx = { waitUntil: (p) => p }, fetcher = fetch) {
+  link = String(link || "");
+  if (!FB_VIDEO.test(link)) throw fail("not a Facebook video address");
+  const key = new Request("https://cache.khmerasian/fb/" + encodeURIComponent(link).slice(0, 900));
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  const hit = cache && (await cache.match(key));
+  if (hit) return new Response(hit.body, hit);
+  let o = {}, code = 0;
+  for (const ua of [FB_UAS[1], FB_UAS[0]]) {            // Facebook's own preview reader first, then a browser
+    try {
+      const r = await fetcher(link, { headers: { "User-Agent": ua, "Accept-Language": "en" } });
+      code = r.status || 0;
+      if (r.status === 200) { o = ogTags((await r.text()).slice(0, 400000)); if (o["og:image"]) break; }
+    } catch { code = -1; }
+  }
+  const img = o["og:image"] || "";
+  const thumb = /^https:\/\/[^/]*(fbcdn\.net|facebook\.com)\//.test(img) ? img : null;   // only Facebook's own picture servers
+  const title = String(o["og:title"] || "").replace(/\s*\|\s*Facebook\s*$/i, "").slice(0, 300);
+  const body = { code, thumb, w: +o["og:image:width"] || null, h: +o["og:image:height"] || null, title: /^(facebook|log in|log into facebook)/i.test(title) ? "" : title,
+    desc: String(o["og:description"] || "").slice(0, 300) };
+  const res = json(body, 200, { "Cache-Control": `public, max-age=${thumb ? 21600 : 600}` });
   if (cache) ctx.waitUntil(cache.put(key, res.clone()));
   return res;
 }

@@ -777,3 +777,19 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Still heavy, not changed (Mak's choice): Facebook/TikTok players download video in advance (first visit ~6.7 MB,
   phone busy ~5 s). Lighter option offered: video posts as tap-to-play cards. Also possible later: move the page's
   340 kB code into its own file so phones keep it compiled (~0.3 s less on a slow phone).
+
+## 14 Dec 16:36 — Mak's choices
+- Radar checker: OPTION A, quality still a must. The writer may add ONE short background sentence (general,
+  well-known, certain: what a group/body/event is, e.g. «G20 គឺជាក្រុមនៃសេដ្ឋកិច្ចធំៗទាំង ២០ របស់ពិភពលោក។»), in its own
+  fields (background_km/en). Code guards: both languages, one sentence each, ≤30 English words. The news sentences keep
+  every strict check (code + AI). The AI checker judges the background on its own, strictly ("BACKGROUND:" problems):
+  if ONLY the background fails, it is dropped and the checked news is published (no paid rewrite). On the site it
+  sits after the first sentence (5 sentences at most); stored also as bg_km/bg_en so re-checks see news and background
+  apart. Report line says "(+1 background sentence)". PROMPT_V 4: stories that failed over this get one more chance.
+- Lighter package, video posts: a Facebook video shared by a reader is a light card — the video's OWN picture + title
+  (Facebook's link-preview picture via /api/fb; stays on Facebook's servers, nothing copied) with ▶ and a small "f".
+  Nothing of Facebook loads until the tap; then Facebook's video player (plugins/video.php, no Facebook script) takes
+  the card's exact place and size and plays. ⛶ on a card starts the player and lifts it. No picture from Facebook →
+  the player as before (never an empty card). The card's shape is remembered per phone (no jump next time).
+  TikTok unchanged (TikTok gives websites no picture; its player loads when the post is half on screen).
+- Khmer wording of «ចុច ត្រឡប់ក្រោយ ម្ដងទៀត ដើម្បីចាកចេញ»: Mak will say.

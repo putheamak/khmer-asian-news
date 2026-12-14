@@ -120,3 +120,23 @@ test("a Facebook post that holds a video is recognised (og:type video)", async (
   assert.equal(await fbIsVideo("https://www.facebook.com/x/posts/pfbid0a/", page("article")), false);
   assert.equal(await fbIsVideo("https://www.facebook.com/x/posts/pfbid0a/", async () => { throw new Error("x"); }), false);
 });
+
+test("Facebook video card (14 Dec): the video's own picture + title from the preview tags, nothing else", async () => {
+  const { facebookVideoInfo, FB_VIDEO } = await import("../src/index.js");
+  const page = `<meta property="og:title" content="Jensen Huang on AI chips &amp; Asia | Facebook" /><meta property="og:image" content="https://scontent.fpnh1-1.fna.fbcdn.net/v/t15/1.jpg?a=1&amp;oe=ABC" />
+    <meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta property="og:description" content="Nvidia boss speaks">`;
+  const f = async (u, o) => o.headers["User-Agent"].startsWith("facebookexternalhit") ? res(200, {}, page) : res(302, { location: "https://www.facebook.com/login/" });
+  const r = await (await facebookVideoInfo("https://www.facebook.com/nvidia/videos/123456789/", undefined, f)).json();
+  assert.equal(r.thumb, "https://scontent.fpnh1-1.fna.fbcdn.net/v/t15/1.jpg?a=1&oe=ABC");
+  assert.equal(r.title, "Jensen Huang on AI chips & Asia");
+  assert.equal(r.w, 1280); assert.equal(r.h, 720);
+  assert.ok(FB_VIDEO.test("https://www.facebook.com/reel/987654321") && FB_VIDEO.test("https://www.facebook.com/watch/?v=123"));
+  assert.ok(!FB_VIDEO.test("https://www.facebook.com/KhmerTimes/posts/pfbid0xyz"));
+});
+
+test("Facebook video card: login page / a picture from elsewhere gives no picture (the page then loads the player)", async () => {
+  const { facebookVideoInfo } = await import("../src/index.js");
+  const f = async () => res(200, {}, '<meta property="og:title" content="Log into Facebook"><meta property="og:image" content="https://evil.example/x.jpg">');
+  const r = await (await facebookVideoInfo("https://www.facebook.com/reel/1", undefined, f)).json();
+  assert.equal(r.thumb, null); assert.equal(r.title, "");
+});

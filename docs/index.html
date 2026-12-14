@@ -453,6 +453,9 @@ body.byxon .toast{bottom:auto;top:max(64px,calc(env(safe-area-inset-top) + 56px)
 .ttb .ttp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:26px;display:grid;place-items:center;box-shadow:0 0 0 2px rgba(255,255,255,.75)}
 .ttb .ttcap{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;color:#fff;font-size:13.5px;line-height:1.45;background:linear-gradient(transparent,rgba(0,0,0,.75));display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-align:left}
 .ttb .ttcap:empty{display:none}
+.ttb.fbc{width:100%;aspect-ratio:16/9}.ttb.fbc.tall{width:min(100%,340px)}.ttb.fbc img{object-fit:cover}
+.ttb.fbc .fbt{position:absolute;top:8px;left:8px;background:#1877F2;color:#fff;font:700 12px/1 system-ui,sans-serif;padding:4px 7px;border-radius:6px}
+.fbx.fbcd{padding:8px 10px}.fbx.fbcd .fbs{margin:0 auto}
 .ttl{position:absolute;left:0;right:0;top:8px;display:flex;justify-content:center;opacity:0;transition:opacity .3s;pointer-events:none}
 .ttl.on{opacity:1;pointer-events:auto}.ttl iframe{width:min(100%,340px);aspect-ratio:9/16;height:auto;border:0;border-radius:10px;background:#000}
 .ttb:not(:has(img:not([hidden]))){background:radial-gradient(120% 80% at 30% 20%,#25F4EE33,transparent 60%),radial-gradient(120% 80% at 80% 90%,#FE2C5533,transparent 60%),#111}
@@ -1349,7 +1352,7 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-a=theatre
 document.addEventListener("keydown",e=>{if(e.key==="Escape")theatreClose()});
 function findUP(id){return [...UPOSTS,...MODQ,...((PROF&&PROF.posts)||[]),...((PROF&&PROF.reposted_posts)||[]),...Object.values(EMB)].find(x=>String(x.id)===String(id))}
 function loadEmbed(el,id){const p=findUP(id);if(!p)return;const box=document.getElementById("ec-"+p.id);if(!box)return;const plat=platformOf(p.link)||p.platform;
- if(plat==="facebook")return fbEmbed(el,p.link);
+ if(plat==="facebook")return fbVid(p.link)?fbCard(el,p.link):fbEmbed(el,p.link);
  if(plat==="tiktok"&&ttId(p.link))return ttFill(el,p.link);
  if(SX[plat]&&sxSrc(p.link,plat))return sxEmbed(el,p.link,plat);
  const fr=embedFrame(p.link,plat);if(!fr)return;el.outerHTML=`<div class="ebox">${fr}</div>`;
@@ -1360,6 +1363,26 @@ let FBP=null;
 function fbSDK(){return FBP||(FBP=new Promise((ok,no)=>{if(window.FB)return ok(window.FB);if(!document.getElementById("fb-root")){const r=document.createElement("div");r.id="fb-root";document.body.prepend(r)}
  window.fbAsyncInit=()=>{FB.init({xfbml:false,version:"v21.0"});ok(FB)};const sc=document.createElement("script");sc.async=true;sc.defer=true;sc.crossOrigin="anonymous";
  sc.src=`https://connect.facebook.net/${lang==="km"?"km_KH":"en_US"}/sdk.js`;sc.onerror=()=>{FBP=null;no()};document.head.appendChild(sc)}))}
+/* Facebook videos = light cards (Mak, 14 Dec: "lighter package; the tap-to-play card must show a view of the story").
+   The card shows the video's own picture and title (Facebook's link-preview picture, via our server /api/fb — it stays
+   on Facebook's servers) with ▶. Nothing of Facebook loads until the tap; then Facebook's video player takes the
+   card's exact place and size (no jump, no Facebook script) and plays. No picture from Facebook → the player as before. */
+const fbVid=l=>/\/videos?\/|\/reel\/|fb\.watch\/|\/watch\/?\?v=/.test(String(l||""));
+const FBI={};
+function fbInfo(l){return FBI[l]||(FBI[l]=fetch(API+"/api/fb?url="+encodeURIComponent(l)).then(r=>r.ok?r.json():{}).catch(()=>({})))}
+function fbShape(l,v){try{const m=JSON.parse(localStorage.getItem("kan_fbr")||"{}");if(v===undefined)return m[l];m[l]=v;const k=Object.keys(m);if(k.length>300)delete m[k[0]];localStorage.setItem("kan_fbr",JSON.stringify(m))}catch(e){}}
+function fbCard(el,link){el.removeAttribute("data-auto");el.classList.remove("ready");el.classList.add("on","fbcd");el.style.minHeight="";
+ const r=fbShape(link)||(/\/reel\//.test(link)?"9/16":"16/9"),tall=(+r.split("/")[0])<(+r.split("/")[1])*.9;
+ el.innerHTML=`<button class="ttb fbc${tall?" tall":""}" style="aspect-ratio:${r}" data-a="fbplay" data-l="${esc(link)}" aria-label="▶ Facebook"><img alt="" hidden decoding="async" referrerpolicy="no-referrer"><span class="fbt" aria-hidden="true">f</span><span class="ttp" aria-hidden="true">▶</span><span class="ttcap"></span></button>`;
+ fbInfo(link).then(d=>{const b=el.querySelector(".fbc");if(!b||!el.isConnected)return;
+  if(!d||!d.thumb){fbEmbed(el,link);return}          // no picture: the player as before, never an empty card
+  if(d.w&&d.h){const nr=`${d.w}/${d.h}`;b.style.aspectRatio=nr;b.classList.toggle("tall",d.w<d.h*.9);fbShape(link,nr)}
+  const cap=b.querySelector(".ttcap");if(cap&&d.title)cap.textContent=d.title;
+  const img=b.querySelector("img");img.onload=()=>{img.hidden=false;el.classList.add("ready")};img.onerror=()=>{if(el.querySelector(".fbc"))fbEmbed(el,link)};img.src=d.thumb});
+ setTimeout(()=>el.classList.add("ready"),6000)}
+function fbPlay(el){const b=el.querySelector(".fbc");if(!b)return false;const link=b.dataset.l,R=b.getBoundingClientRect(),w=Math.round(R.width),h=Math.round(R.height);
+ el.innerHTML=`<div class="fbs" style="width:${w}px"><iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(link)}&show_text=false&autoplay=true&allowfullscreen=true&width=${Math.max(220,w)}&height=${h}" width="${w}" height="${h}" style="border:0;display:block;width:${w}px;height:${h}px;border-radius:10px;background:#000" scrolling="no" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen" allowfullscreen title="Facebook"></iframe></div>`;
+ el.classList.add("ready");return true}
 // Facebook will not draw a post narrower than 350 px. On small phones (320–349 px wide) the post is drawn at 350 and
 // shrunk to fit, so it is never cut off and stays centred (Mak, 6 Dec). Reels stay upright (at most 380 wide).
 // Turning a tablet/phone sideways re-fits it.
@@ -1476,12 +1499,13 @@ function ttLoad(el,auto){const b=el.querySelector(".ttb");if(!b||el.querySelecto
  el.style.position="relative";b.insertAdjacentHTML("afterend",`<div class="ttl">${ttFrame(id,auto)}</div>`);
  const L=el.querySelector(".ttl"),f=L.querySelector("iframe");const show=()=>{L.classList.add("on");b.style.visibility="hidden"};
  f.addEventListener("load",()=>setTimeout(show,300));setTimeout(show,8000)}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-a=vfull],[data-a=vxdev],[data-a=ttplay]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a=vfull],[data-a=vxdev],[data-a=ttplay],[data-a=fbplay]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
  if(b.dataset.a==="vfull"){if(vfsOpen(b))return;   // the SAME player grows to the whole screen (14 Dec)
   // fallback (player not drawn yet): a new player in the black viewer, with the video's real shape if known
   const c=b.closest(".ecard"),f=c&&c.querySelector(".fbx iframe,.ttl iframe,.sxs iframe"),r=f&&f.getBoundingClientRect();
   vxOpen(b.dataset.l,b.dataset.p,r&&r.width>50&&r.height>50?(r.height>r.width*1.05?"tall":"wide"):null)}
  else if(b.dataset.a==="vxdev")vxDevice();
+ else if(b.dataset.a==="fbplay"){const el=b.closest(".fbx");if(el)fbPlay(el)}
  else{const el=b.closest(".fbx");if(el){TTOBS.unobserve(el);ttLoad(el,true)}}});
 
 /* ⛶ = the SAME player fills the screen (Mak, 14 Dec 00:23: our button opened a SECOND copy that waited for ▶ while
@@ -1489,7 +1513,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a=vfull],[
    frame is never moved or reloaded, so whatever plays keeps playing. Where the browser allows it (computers, Android)
    it also takes the whole screen and turns wide videos sideways. Back / Esc / ‹ puts it back in the post. */
 function vfsOpen(btn){const c=btn.closest(".ecard"),box=c&&c.querySelector(".fbx");if(!box)return false;
- if(box.querySelector(".ttb")&&!box.querySelector(".ttl")){TTOBS.unobserve(box);ttLoad(box,false)}   // TikTok not loaded yet
+ if(box.querySelector(".fbc"))fbPlay(box);   // Facebook card: the player takes its place first (14 Dec)
+ else if(box.querySelector(".ttb")&&!box.querySelector(".ttl")){TTOBS.unobserve(box);ttLoad(box,false)}   // TikTok not loaded yet
  const wrap=box.querySelector(".ttl")||box.querySelector(".fbs");if(!wrap||!wrap.querySelector("iframe"))return false;
  document.querySelectorAll(".fbx.vfs").forEach(x=>vfsClose(x,true));
  const ph=document.createElement("div");ph.className="vfsph";ph.style.height=box.offsetHeight+"px";box.before(ph);   // keeps the page still
@@ -1553,7 +1578,7 @@ async function fixFbCard(el,id){const waits=[0,4000,10000,25000];let real=null;
    if(r&&r.post&&!isShortL(r.post.link)){real=r.post.link;break}}catch(e){}}
  const p=findUP(id);if(real){if(p)p.link=real;[...UPOSTS,...((PROF&&PROF.posts)||[])].forEach(x=>{if(String(x.id)===String(id))x.link=real});
   el.removeAttribute("data-fixfb");const rp=platformOf(real);if(p)p.platform=rp;
-  if(el.isConnected){if(rp==="facebook")fbEmbed(el,real);else if(rp==="tiktok"&&ttId(real)){el.className="fbx sx sx-tiktok";el.innerHTML=ttFacade(real);ttFill(el,real)}else if(SX[rp]&&sxSrc(real,rp)){el.className="fbx sx sx-"+rp;sxEmbed(el,real,rp)}else el.outerHTML=`<a class="eload" href="${esc(real)}" rel="noopener nofollow ugc" target="_blank">↗ ${esc(t("pOpenOn"))} ${esc((PLAT[rp]||PLAT.web)[0])}</a>`}return}
+  if(el.isConnected){if(rp==="facebook")(fbVid(real)?fbCard:fbEmbed)(el,real);else if(rp==="tiktok"&&ttId(real)){el.className="fbx sx sx-tiktok";el.innerHTML=ttFacade(real);ttFill(el,real)}else if(SX[rp]&&sxSrc(real,rp)){el.className="fbx sx sx-"+rp;sxEmbed(el,real,rp)}else el.outerHTML=`<a class="eload" href="${esc(real)}" rel="noopener nofollow ugc" target="_blank">↗ ${esc(t("pOpenOn"))} ${esc((PLAT[rp]||PLAT.web)[0])}</a>`}return}
  if(el.isConnected){const link=p?p.link:"",nm=(PLAT[platformOf(link)]||PLAT.web)[0];el.outerHTML=`<a class="eload" href="${esc(link)}" rel="noopener nofollow ugc" target="_blank">↗ ${esc(t("pOpenOn"))} ${esc(nm)}</a>`}}
 new MutationObserver(()=>{clearTimeout(watchAuto.t);watchAuto.t=setTimeout(watchAuto,60)}).observe(document.documentElement,{childList:true,subtree:true});
 
