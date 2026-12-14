@@ -26,16 +26,19 @@ jobs:
           python-version: "3.12"
       - run: pip install playwright && python -m playwright install --with-deps chromium
       - run: python tools/site_speed.py
-      - run: python tools/site_shots.py
+      - run: python tools/site_shots.py   # 14 Dec: runs even when the speed budget fails
+        if: ${{ !cancelled() }}
         env:
           ONLY: ${{ inputs.only }}
           MAX: ${{ inputs.max || '3' }}
       - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
         with:
           name: site-shots
           path: shots/
           retention-days: 3
       - name: Keep the screenshots on the site-shots branch (overwritten each time)
+        if: ${{ !cancelled() }}
         run: |
           cd shots && git init -q -b site-shots && git add -A
           git -c user.name="site check" -c user.email="actions@github.com" commit -qm "Site screenshots"
