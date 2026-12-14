@@ -459,6 +459,8 @@ body.byxon .toast{bottom:auto;top:max(64px,calc(env(safe-area-inset-top) + 56px)
 .trcounts{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:8px;font-size:13px}.trcounts i{font-style:normal;white-space:nowrap}
 .trhead h2{margin:4px 0 2px;font-size:20px}.trhead .trmeta{display:block}
 .trips .trmap{height:min(68vh,560px)}
+.trmap.leaflet-container,.trmap .leaflet-popup-content,.trfilt,.trfilt button,.trctl{font-family:inherit!important;letter-spacing:normal}   /* Khmer needs the site's font (Leaflet uses Helvetica) */
+.trmap .leaflet-popup-content{font-size:14px;line-height:1.5;margin:12px 14px}.trfilt button{font-family:inherit}
 .trfilt{background:var(--bg);color:var(--fg,inherit);border-radius:10px;box-shadow:0 1px 6px rgba(0,0,0,.25);padding:6px;display:flex;flex-direction:column;gap:3px;max-height:calc(min(68vh,560px) - 220px);overflow-y:auto;min-width:150px;clear:both}
 .trmap.trfull .trfilt{max-height:calc(100dvh - 240px)}
 .trfilt[hidden]{display:none}
