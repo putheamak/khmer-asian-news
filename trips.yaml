@@ -1,0 +1,82 @@
+# Trips — «ផែនការដំណើរ» (Mak, 14 Dec 2026). The routes readers can open on the site.
+# Mak edits this file: start / end (and optional stops on the way) as map points. The "Trips" workflow then
+#  - draws the road line (OSRM, OpenStreetMap roads) and
+#  - collects places along it from OpenStreetMap (free; © OpenStreetMap contributors, ODbL):
+#    fuel, café, food, hotels/guesthouses, community homestays, markets, places to see, shops, leisure.
+# Every collected place shows "not yet checked" until the editor taps ✓ on the site (or hides it).
+# The AI never invents places: a later AI trip assistant may only choose from these places.
+#
+#   add:    places of your own (e.g. a community homestay not on the map yet) — shown as checked
+#   videos: YouTube / TikTok / Facebook video links about the route (shown as tap-to-play)
+#
+# Points are town centres to start with — move them if you want a different start/end.
+
+radius_m: 2000        # how far from the road a place may be
+bucket_km: 20         # per stretch of road, keep the best few of each kind
+per_bucket: 3         # ... this many (places to see: double)
+max_places: 350       # per route
+
+routes:
+  - id: pp-siemreap
+    name_km: ភ្នំពេញ → សៀមរាប
+    name_en: Phnom Penh → Siem Reap
+    points:
+      - {name_km: ភ្នំពេញ, name_en: Phnom Penh, lat: 11.5564, lon: 104.9282}
+      - {name_km: សៀមរាប, name_en: Siem Reap, lat: 13.3546, lon: 103.8550}
+    add: []
+    videos: []
+
+  - id: pp-kampot-kep
+    name_km: ភ្នំពេញ → កំពត → កែប
+    name_en: Phnom Penh → Kampot → Kep
+    points:
+      - {name_km: ភ្នំពេញ, name_en: Phnom Penh, lat: 11.5564, lon: 104.9282}
+      - {name_km: កំពត, name_en: Kampot, lat: 10.6104, lon: 104.1815}
+      - {name_km: កែប, name_en: Kep, lat: 10.4833, lon: 104.3167}
+    add: []
+    videos: []
+
+  - id: pp-sihanoukville
+    name_km: ភ្នំពេញ → ក្រុងព្រះសីហនុ
+    name_en: Phnom Penh → Sihanoukville
+    points:
+      - {name_km: ភ្នំពេញ, name_en: Phnom Penh, lat: 11.5564, lon: 104.9282}
+      - {name_km: ក្រុងព្រះសីហនុ, name_en: Sihanoukville, lat: 10.6273, lon: 103.5225}
+    add: []
+    videos: []
+
+  - id: pp-battambang
+    name_km: ភ្នំពេញ → បាត់ដំបង
+    name_en: Phnom Penh → Battambang
+    points:
+      - {name_km: ភ្នំពេញ, name_en: Phnom Penh, lat: 11.5564, lon: 104.9282}
+      - {name_km: បាត់ដំបង, name_en: Battambang, lat: 13.1027, lon: 103.1982}
+    add: []
+    videos: []
+
+  - id: pp-kratie
+    name_km: ភ្នំពេញ → ក្រចេះ
+    name_en: Phnom Penh → Kratie
+    points:
+      - {name_km: ភ្នំពេញ, name_en: Phnom Penh, lat: 11.5564, lon: 104.9282}
+      - {name_km: ក្រចេះ, name_en: Kratie, lat: 12.4881, lon: 106.0188}
+    add: []
+    videos: []
+
+  - id: pp-mondulkiri
+    name_km: ភ្នំពេញ → មណ្ឌលគិរី (សែនមនោរម្យ)
+    name_en: Phnom Penh → Mondulkiri (Sen Monorom)
+    points:
+      - {name_km: ភ្នំពេញ, name_en: Phnom Penh, lat: 11.5564, lon: 104.9282}
+      - {name_km: សែនមនោរម្យ, name_en: Sen Monorom, lat: 12.4558, lon: 107.1881}
+    add: []
+    videos: []
+
+  - id: siemreap-preahvihear
+    name_km: សៀមរាប → ប្រាសាទព្រះវិហារ
+    name_en: Siem Reap → Preah Vihear Temple
+    points:
+      - {name_km: សៀមរាប, name_en: Siem Reap, lat: 13.3546, lon: 103.8550}
+      - {name_km: ប្រាសាទព្រះវិហារ, name_en: Preah Vihear Temple, lat: 14.3910, lon: 104.6801}
+    add: []
+    videos: []
