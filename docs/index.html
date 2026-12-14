@@ -1221,7 +1221,8 @@ function drawTripMap(){const el=document.getElementById("trmap");if(!el||el.data
   m.addControl(new F());
   {const fb=el.querySelector("[data-trc=filt]"),f=el.querySelector(".trfilt");if(fb&&f)fb.setAttribute("aria-expanded",String(!f.hidden))}
   // pop-up buttons (✓ / hide for the editor) — Leaflet keeps clicks inside the pop-up, so they are handled here
-  m.on("popupopen",ev=>{const box=ev.popup.getElement&&ev.popup.getElement();if(!box)return;box.querySelectorAll("[data-trm]").forEach(b=>b.addEventListener("click",()=>{
+  m.on("popupopen",ev=>{if(el.clientWidth<560){const f=el.querySelector(".trfilt"),fb=el.querySelector("[data-trc=filt]");if(f&&!f.hidden){f.hidden=true;if(fb)fb.setAttribute("aria-expanded","false")}}   // phones: the pop-up gets the room
+   const box=ev.popup.getElement&&ev.popup.getElement();if(!box)return;box.querySelectorAll("[data-trm]").forEach(b=>b.addEventListener("click",()=>{
    const id=b.closest(".trpop").dataset.pid,st=b.dataset.trm;
    api("/api/trips/marks/"+encodeURIComponent(id),{method:"POST",body:JSON.stringify({state:st})}).then(()=>{if(st==="clear")delete TRMARKS[id];else TRMARKS[id]=st;
     m.closePopup();trMapPlaces();const f=el.querySelector(".trfilt");if(f)f.innerHTML=trFiltHTML();toast(st==="ok"?t("trCheck"):st==="hide"?t("trHidden"):t("trClear"))}).catch(err=>toast(String(err.message||err)))}))});
