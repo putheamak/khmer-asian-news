@@ -204,6 +204,7 @@ def road_numbers(rt: dict, share: float = 0.08) -> list:
                 first.setdefault(k, i)
                 i += 1
     keep = [k for k, d in dist.items() if total and d / total >= share and not k.startswith("AH")]
+    keep = sorted(keep, key=lambda k: -dist[k])[:4]     # the main roads only (at most 4), in driving order
     return sorted(keep, key=lambda k: first[k])
 
 
@@ -250,6 +251,8 @@ def build_route(rt: dict, cfg: dict, get=requests.get, post=requests.post, prev:
     seen, cands, note = set(), [], ""
     try:
         els = overpass(overpass_query(full, radius), post)
+        if not els and prev and prev.get("places"):  # an empty answer from a busy service is not "no places"
+            raise RuntimeError("empty answer")
     except Exception:                                  # noqa: BLE001 — busy free service: keep last run's places
         if not prev or not prev.get("places"):
             raise

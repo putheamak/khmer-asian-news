@@ -103,3 +103,15 @@ def test_busy_service_keeps_last_places_with_new_road(tmp_path, monkeypatch):
     geo = {"routes": [{"distance": 95000, "duration": 7200, "geometry": {"coordinates": [[b, a] for a, b in LINE]}, "legs": []}]}
     res = T.run(tmp_path / "trips.yaml", tmp_path, get=lambda *a, **k: R(geo), post=lambda *a, **k: R({}, 429))
     assert "last run" in res["report"][0] and res["routes"][0]["roads"] == ["6"] and res["routes"][0]["counts"]["cafe"] == 1
+
+
+def test_empty_answer_keeps_last_places(tmp_path, monkeypatch):
+    monkeypatch.setattr(T.time, "sleep", lambda s: None)
+    cfg = {"routes": [{"id": "t4", "name_km": "ក", "name_en": "A", "points": [{"lat": 11.55, "lon": 104.92}, {"lat": 12.40, "lon": 104.80}]}]}
+    (tmp_path / "trips.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
+    (tmp_path / "trips").mkdir()
+    old = {"places": [{"id": "n8", "cat": "fuel", "name_en": "Tela", "km": 40, "off": 10, "lat": 11.9, "lon": 104.88}]}
+    (tmp_path / "trips" / "t4.json").write_text(__import__("json").dumps(old), encoding="utf-8")
+    geo = {"routes": [{"distance": 95000, "duration": 7200, "geometry": {"coordinates": [[b, a] for a, b in LINE]}, "legs": []}]}
+    res = T.run(tmp_path / "trips.yaml", tmp_path, get=lambda *a, **k: R(geo), post=lambda *a, **k: R({"elements": []}))
+    assert res["routes"][0]["counts"]["fuel"] == 1 and "last run" in res["report"][0]

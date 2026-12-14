@@ -1113,19 +1113,19 @@ function loadTrips(){return TRIPSP||(TRIPSP=Promise.all([fetch("trips.json",{cac
 function loadRoute(id){return TROUTE[id]?Promise.resolve(TROUTE[id]):fetch("trips/"+encodeURIComponent(id)+".json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j)TROUTE[id]=j;return j}).catch(()=>null)}
 const trName=o=>lang==="en"?(o.name_en||o.name_km):(o.name_km||o.name_en);
 const trHours=h=>{const m=Math.round((h||0)*60);return m<60?m+" min":Math.floor(m/60)+" "+t("trH")+(m%60?" "+(m%60):"")};
-Object.assign(T.km,{trRoad:"ផ្លូវជាតិលេខ {n}",trRoadX:"ផ្លូវ {n}",trGmapsRoute:"បើកផ្លូវនេះក្នុង Google Maps",trFindH:"ស្វែងរកក្នុងតំបន់ផែនទីខាងលើ តាម Google Maps (ព័ត៌មានថ្មីបំផុត)",
+Object.assign(T.km,{trRoad:"ផ្លូវជាតិលេខ {n}",trRoadX:"ផ្លូវ {n}",trExp:"ផ្លូវល្បឿនលឿន {n}",trGmapsRoute:"បើកផ្លូវនេះក្នុង Google Maps",trFindH:"ស្វែងរកក្នុងតំបន់ផែនទីខាងលើ តាម Google Maps (ព័ត៌មានថ្មីបំផុត)",
  trOurs:"កន្លែងដែលយើងខ្ញុំបានពិនិត្យ",trOursNone:"កន្លែងដែលក្រុមការងារយើងខ្ញុំបានពិនិត្យ នឹងបង្ហាញនៅទីនេះ។ សម្រាប់ពេលនេះ សូមស្វែងរកតាម Google Maps ខាងលើ។",
  trEdH:"សម្រាប់អ្នកកែសម្រួល៖ កន្លែងពី OpenStreetMap ដែលត្រូវពិនិត្យ (អ្នកអានមិនឃើញទេ)",trMe:"ទីតាំងរបស់ខ្ញុំ",trFull:"ពេញអេក្រង់",trFit:"មើលផ្លូវទាំងមូល",
  trAt:"អ្នកនៅគីឡូម៉ែត្រទី {km} នៃផ្លូវនេះ",trOffR:"អ្នកនៅឆ្ងាយពីផ្លូវនេះ {d} គ.ម",trLocNo:"មិនអាចរកទីតាំងបានទេ — សូមអនុញ្ញាតឱ្យប្រើទីតាំង",trLocPriv:"ទីតាំងរបស់អ្នកនៅតែលើទូរស័ព្ទរបស់អ្នក មិនផ្ញើទៅណាទេ។",
  trCredit:"ផែនទី៖ © អ្នករួមចំណែក OpenStreetMap (ODbL)។ កន្លែងដែល «បានពិនិត្យ» ពិនិត្យដោយក្រុមការងារយើងខ្ញុំ — សូមពិនិត្យម៉ោងបើកម្ដងទៀតមុនធ្វើដំណើរ។"});
-Object.assign(T.en,{trRoad:"National Road {n}",trRoadX:"Road {n}",trGmapsRoute:"Open this route in Google Maps",trFindH:"Find in the map area above on Google Maps (most up to date)",
+Object.assign(T.en,{trRoad:"National Road {n}",trRoadX:"Road {n}",trExp:"Expressway {n}",trGmapsRoute:"Open this route in Google Maps",trFindH:"Find in the map area above on Google Maps (most up to date)",
  trOurs:"Places we have checked",trOursNone:"Places our team has checked will show here. For now, please search with Google Maps above.",
  trEdH:"Editor: places from OpenStreetMap to check (readers don't see these)",trMe:"My location",trFull:"Full screen",trFit:"Whole route",
  trAt:"You are at km {km} of this route",trOffR:"You are {d} km from this route",trLocNo:"Location not available — please allow location",trLocPriv:"Your location stays on your phone; it is not sent anywhere.",
  trCredit:"Map: © OpenStreetMap contributors (ODbL). “Checked” places were checked by our team — please confirm opening hours before you travel."});
 const TRG={fuel:"gas station",cafe:"cafe",food:"restaurant",stay:"hotel",homestay:"homestay",market:"market",sight:"tourist attraction",shop:"supermarket",leisure:"park"};
 const knum=x=>lang==="km"?String(x).replace(/\d/g,d=>"០១២៣៤៥៦៧៨៩"[d]):String(x);
-const trRoads=r=>(r.roads||[]).map(n=>/^\d/.test(n)?t("trRoad").replace("{n}",knum(n)):t("trRoadX").replace("{n}",n)).join(" · ");
+const trRoads=r=>(r.roads||[]).map(n=>/^\d/.test(n)?t("trRoad").replace("{n}",knum(n)):/^E\d/.test(n)?t("trExp").replace("{n}",n):t("trRoadX").replace("{n}",n)).join(" · ");
 const trVis=p=>p.mine||trMark(p.id)==="ok";                 // readers see only places the editor checked (Mak, 14 Dec)
 const trEd=()=>!!(ME&&ME.editor);
 function tripsHTML(){
