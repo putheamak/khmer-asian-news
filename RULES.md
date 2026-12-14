@@ -828,6 +828,9 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
    is NOT merged. Instead (free, always up to date): «បើកផ្លូវនេះក្នុង Google Maps» (directions with the route's points)
    and «ស្វែងរកក្នុងតំបន់ផែនទីខាងលើ តាម Google Maps» buttons (fuel, café, food, stay, homestay, market, places to see)
    that search Google Maps in the area the reader is looking at (or near them after «ទីតាំងរបស់ខ្ញុំ»).
-5. The OpenStreetMap list is hidden from readers: readers see ONLY places the editor checked ✓ (and Mak's own "add"
+5. [CHANGED 21:05, see below] The OpenStreetMap list was hidden from readers (only ✓ places) — no longer.
    places), on the map and in the list. The editor sees "places to check" below, with ✓ / hide.
 - Trips workflow: if the free places service is busy, a route keeps its last places but gets the new road line/numbers.
+- 14 Dec 21:05 (Mak, replaces point 5): readers SEE ALL OpenStreetMap places of every type along the road again (map
+  dots + list by km, counts on the route cards); each place links to «📍 Google Maps» for up-to-date details. «✓ បានពិនិត្យ»
+  marks the editor's checked places (bigger dots); places the editor hides stay hidden from readers.

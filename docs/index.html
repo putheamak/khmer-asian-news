@@ -1117,17 +1117,17 @@ Object.assign(T.km,{trRoad:"ផ្លូវជាតិលេខ {n}",trRoadX:"�
  trOurs:"កន្លែងដែលយើងខ្ញុំបានពិនិត្យ",trOursNone:"កន្លែងដែលក្រុមការងារយើងខ្ញុំបានពិនិត្យ នឹងបង្ហាញនៅទីនេះ។ សម្រាប់ពេលនេះ សូមស្វែងរកតាម Google Maps ខាងលើ។",
  trEdH:"សម្រាប់អ្នកកែសម្រួល៖ កន្លែងពី OpenStreetMap ដែលត្រូវពិនិត្យ (អ្នកអានមិនឃើញទេ)",trMe:"ទីតាំងរបស់ខ្ញុំ",trFull:"ពេញអេក្រង់",trFit:"មើលផ្លូវទាំងមូល",
  trAt:"អ្នកនៅគីឡូម៉ែត្រទី {km} នៃផ្លូវនេះ",trOffR:"អ្នកនៅឆ្ងាយពីផ្លូវនេះ {d} គ.ម",trLocNo:"មិនអាចរកទីតាំងបានទេ — សូមអនុញ្ញាតឱ្យប្រើទីតាំង",trLocPriv:"ទីតាំងរបស់អ្នកនៅតែលើទូរស័ព្ទរបស់អ្នក មិនផ្ញើទៅណាទេ។",
- trCredit:"ផែនទី៖ © អ្នករួមចំណែក OpenStreetMap (ODbL)។ កន្លែងដែល «បានពិនិត្យ» ពិនិត្យដោយក្រុមការងារយើងខ្ញុំ — សូមពិនិត្យម៉ោងបើកម្ដងទៀតមុនធ្វើដំណើរ។"});
+ trCredit:"ផែនទី និងកន្លែង៖ © អ្នករួមចំណែក OpenStreetMap (ODbL)។ ព័ត៌មានអាចមិនទាន់សម័យ — ចុច «📍 Google Maps» ដើម្បីមើលព័ត៌មានថ្មីបំផុត (ម៉ោងបើក រូបភាព មតិ)។ «✓ បានពិនិត្យ» = ពិនិត្យដោយក្រុមការងារយើងខ្ញុំ។"});
 Object.assign(T.en,{trRoad:"National Road {n}",trRoadX:"Road {n}",trExp:"Expressway {n}",trGmapsRoute:"Open this route in Google Maps",trFindH:"Find in the map area above on Google Maps (most up to date)",
  trOurs:"Places we have checked",trOursNone:"Places our team has checked will show here. For now, please search with Google Maps above.",
  trEdH:"Editor: places from OpenStreetMap to check (readers don't see these)",trMe:"My location",trFull:"Full screen",trFit:"Whole route",
  trAt:"You are at km {km} of this route",trOffR:"You are {d} km from this route",trLocNo:"Location not available — please allow location",trLocPriv:"Your location stays on your phone; it is not sent anywhere.",
- trCredit:"Map: © OpenStreetMap contributors (ODbL). “Checked” places were checked by our team — please confirm opening hours before you travel."});
+ trCredit:"Map and places: © OpenStreetMap contributors (ODbL). Details may be out of date — tap “📍 Google Maps” for the latest (opening hours, photos, reviews). “✓ Checked” = checked by our team."});
 const TRG={fuel:"gas station",cafe:"cafe",food:"restaurant",stay:"hotel",homestay:"homestay",market:"market",sight:"tourist attraction",shop:"supermarket",leisure:"park"};
 const knum=x=>lang==="km"?String(x).replace(/\d/g,d=>"០១២៣៤៥៦៧៨៩"[d]):String(x);
 const trRoads=r=>{const R=r.roads||[],nr=R.filter(n=>/^\d/.test(n)),ex=R.filter(n=>/^E\d/.test(n)),ot=R.filter(n=>!/^\d/.test(n)&&!/^E\d/.test(n));   // «ផ្លូវជាតិលេខ ២ · ៣ · ៣៣»
  return [nr.length?t("trRoad").replace("{n}",nr.map(knum).join(" · ")):"",...ex.map(n=>t("trExp").replace("{n}",n)),...ot.map(n=>t("trRoadX").replace("{n}",n))].filter(Boolean).join(" · ")};
-const trVis=p=>p.mine||trMark(p.id)==="ok";                 // readers see only places the editor checked (Mak, 14 Dec)
+const trVis=p=>p.mine||trMark(p.id)!=="hide";               // readers see every place along the road except hidden ones (Mak, 14 Dec 21:05)
 const trEd=()=>!!(ME&&ME.editor);
 function tripsHTML(){
  if(!TRIPS){loadTrips();return skeletonHTML(2)}
@@ -1135,7 +1135,7 @@ function tripsHTML(){
  const rs=TRIPS.routes||[];
  return `<div class="trips"><p class="trintro">${esc(t("trIntro"))}</p>${rs.length?rs.map(r=>`<button class="trcard" data-a="trip" data-trip="${esc(r.id)}">
   <b>${esc(trName(r))}</b><span class="trmeta">${knum(r.km)} ${esc(t("trKm"))}${trRoads(r)?` · <span class="trroad">${esc(trRoads(r))}</span>`:""}</span>
-  ${trEd()?`<span class="trcounts">${TRCATS.filter(c=>(r.counts||{})[c]).map(c=>`<i title="${esc(t("tc_"+c))}">${TRE[c]} ${r.counts[c]}</i>`).join("")}</span>`:""}</button>`).join(""):`<p class="empty">${esc(t("trNone"))}</p>`}
+  <span class="trcounts">${TRCATS.filter(c=>(r.counts||{})[c]).map(c=>`<i title="${esc(t("tc_"+c))}">${TRE[c]} ${r.counts[c]}</i>`).join("")}</span></button>`).join(""):`<p class="empty">${esc(t("trNone"))}</p>`}
   <p class="trcredit">${esc(t("trCredit"))}</p></div>`}
 function trMark(id){return TRMARKS[id]||""}
 function trPlaceHTML(pl){const st=pl.mine?"ok":trMark(pl.id),ed=trEd();if(st==="hide"&&!ed)return "";
@@ -1149,12 +1149,9 @@ function trPlaceHTML(pl){const st=pl.mine?"ok":trMark(pl.id),ed=trEd();if(st==="
   ${ed&&!pl.mine?`<span class="tred">${st!=="ok"?`<button data-a="trmark" data-st="ok">${esc(t("trCheck"))}</button>`:""}${st!=="hide"?`<button data-a="trmark" data-st="hide">${esc(t("trHide"))}</button>`:""}${st?`<button data-a="trmark" data-st="clear">${esc(t("trClear"))}</button>`:""}</span>`:""}</div></div></li>`}
 function trGmapsDir(r){const P=r.points,f=p=>`${p.lat},${p.lon}`;
  return `https://www.google.com/maps/dir/?api=1&origin=${f(P[0])}&destination=${f(P[P.length-1])}${P.length>2?"&waypoints="+encodeURIComponent(P.slice(1,-1).map(f).join("|")):""}&travelmode=driving`}
-function trListHTML(r){const ours=r.places.filter(p=>trVis(p)&&(!TRCAT||p.cat===TRCAT));
- let h=`<h3 class="trh3">✓ ${esc(t("trOurs"))}</h3>`+(ours.length?`<ol class="trlist">${ours.map(trPlaceHTML).join("")}</ol>`:`<p class="trnone">${esc(t("trOursNone"))}</p>`);
- if(trEd()){const rest=r.places.filter(p=>!p.mine&&trMark(p.id)!=="ok"&&(!TRCAT||p.cat===TRCAT));
-  h+=`<h3 class="trh3 tred3">${esc(t("trEdH"))} · ${rest.length}</h3><ol class="trlist">${rest.map(trPlaceHTML).join("")}</ol>`}
- return h}
-function trChipsHTML(r){const pool=r.places.filter(p=>trEd()?trMark(p.id)!=="hide"||true:trVis(p)),n=c=>pool.filter(p=>p.cat===c).length;
+function trListHTML(r){const ps=r.places.filter(p=>(trEd()||trVis(p))&&(!TRCAT||p.cat===TRCAT));   // the editor also sees hidden ones (faded)
+ return `<h3 class="trh3">${esc(t("trPlaces"))} · ${knum(ps.filter(trVis).length)}</h3><ol class="trlist">${ps.map(trPlaceHTML).join("")}</ol>`}
+function trChipsHTML(r){const pool=r.places.filter(trVis),n=c=>pool.filter(p=>p.cat===c).length;
  const cs=TRCATS.filter(c=>n(c));if(!cs.length)return "";
  return `<div class="trchips" role="group" aria-label="${esc(t("trPlaces"))}"><button data-a="trcat" data-cat="" aria-pressed="${!TRCAT}">${esc(t("trAll"))}</button>${cs.map(c=>`<button data-a="trcat" data-cat="${c}" aria-pressed="${TRCAT===c}">${TRE[c]} ${esc(t("tc_"+c))} ${n(c)}</button>`).join("")}</div>`}
 function routeHTML(){const r=TROUTE[TRIP];
@@ -1186,7 +1183,7 @@ function drawTripMap(){const el=document.getElementById("trmap");if(!el||el.data
   m.addControl(new C());
   const lay=L.layerGroup().addTo(m);TRMAP={m,lay,L,line,me:null,acc:null,watch:null};trMapPlaces()}).catch(()=>{el.innerHTML=""})}
 function trMapPlaces(){if(!TRMAP||!TROUTE[TRIP])return;const {lay,L}=TRMAP;lay.clearLayers();
- TROUTE[TRIP].places.filter(p=>(!TRCAT||p.cat===TRCAT)&&(trEd()?trMark(p.id)!=="hide":trVis(p))).forEach(p=>L.circleMarker([p.lat,p.lon],{radius:trVis(p)?7:5,color:"#fff",weight:1.5,fillColor:TRC[p.cat],fillOpacity:.95})
+ TROUTE[TRIP].places.filter(p=>(!TRCAT||p.cat===TRCAT)&&trVis(p)).forEach(p=>L.circleMarker([p.lat,p.lon],{radius:p.mine||trMark(p.id)==="ok"?7:5,color:"#fff",weight:1.5,fillColor:TRC[p.cat],fillOpacity:.95})
   .addTo(lay).bindTooltip(TRE[p.cat]+" "+trName(p)).on("click",()=>{const li=document.querySelector(`.trp[data-pid="${CSS.escape(p.id)}"]`);if(li){li.scrollIntoView({behavior:"smooth",block:"center"});li.classList.add("trflash");setTimeout(()=>li.classList.remove("trflash"),1500)}}))}
 // ⛶ for the map: in the page (like Bayon); Back / Esc / the button close it
 function trFull(force){const el=document.getElementById("trmap");if(!el||!TRMAP)return;const on=force===undefined?!el.classList.contains("trfull"):force;
