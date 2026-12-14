@@ -251,8 +251,8 @@ def build_route(rt: dict, cfg: dict, get=requests.get, post=requests.post, prev:
     seen, cands, note = set(), [], ""
     try:
         els = overpass(overpass_query(full, radius), post)
-        if not els and prev and prev.get("places"):  # an empty answer from a busy service is not "no places"
-            raise RuntimeError("empty answer")
+        if not els:                                    # a real road always has places: empty = busy service
+            raise RuntimeError("empty answer from the places service")
     except Exception:                                  # noqa: BLE001 — busy free service: keep last run's places
         if not prev or not prev.get("places"):
             raise
