@@ -72,6 +72,8 @@ with sync_playwright() as p:
         for tag, w, h, mob in [("phone412", 412, 915, True), ("desktop", 1366, 900, False)]:
             ctx = browsers["std"].new_context(viewport={"width": w, "height": h}, is_mobile=mob, has_touch=mob, locale="km-KH")
             pg = ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
+            # phone: in-page full screen (as on iPhone), because a browser in real full screen cannot be turned sideways here
+            if mob: pg.add_init_script("Element.prototype.requestFullscreen=undefined;Element.prototype.webkitRequestFullscreen=undefined")
             pg.goto(SITE + "?shot=1", wait_until="load"); pg.wait_for_timeout(6000)
             n = min(pg.locator(".efs").count(), 3)
             for i in range(n):
