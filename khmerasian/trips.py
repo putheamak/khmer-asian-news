@@ -155,6 +155,8 @@ def place_of(el: dict, line: list, radius: float) -> dict | None:
         km_name = name
     if not en and name and not re.search(r"[ក-៿]", name):
         en = name
+    if en and re.search(r"[ក-៿]", en):     # a Khmer name in the English field belongs in the Khmer one
+        km_name, en = km_name or en, ""
     brand = tags.get("brand") or tags.get("operator") or ""
     if not (km_name or en):
         if cat != "fuel" or not brand:
@@ -252,10 +254,27 @@ def run(cfg_path: Path = ROOT / "trips.yaml", docs: Path = DOCS, get=requests.ge
         old = {r["id"]: r for r in json.loads((docs / "trips.json").read_text(encoding="utf-8")).get("routes", [])}
     except Exception:                                  # noqa: BLE001 — first run
         pass
-    index, report = [], []
+    index, report, done = [], [], {}
+    live = get is requests.get
+    todo = list(cfg.get("routes") or [])
+    for rnd in (0, 1):                                 # a second try for routes the busy free service refused
+        if rnd:
+            todo = [rt for rt in todo if rt["id"] not in done]
+            if not todo:
+                break
+            time.sleep(90 if live else 0)
+        for rt in todo:
+            try:
+                done[rt["id"]] = build_route(rt, cfg, get, post)
+            except Exception as e:                     # noqa: BLE001
+                if rnd:
+                    done[rt["id"]] = e
+            time.sleep(20 if live else 0)              # be gentle with the free services
     for rt in cfg.get("routes") or []:
         try:
-            r = build_route(rt, cfg, get, post)
+            r = done.get(rt["id"])
+            if r is None or isinstance(r, Exception):
+                raise r or RuntimeError("not built")
             (out_dir / f"{r['id']}.json").write_text(json.dumps({k: v for k, v in r.items() if k != "found"},
                                                                 ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
             report.append(f"✅ {rt['name_en']}: {r['km']} km, {len(r['places'])} places (of {r['found']} found)")
@@ -264,7 +283,6 @@ def run(cfg_path: Path = ROOT / "trips.yaml", docs: Path = DOCS, get=requests.ge
             report.append(f"⚠️ {rt['name_en']}: {e} — kept the previous version")
             if rt["id"] in old:
                 index.append(old[rt["id"]])
-        time.sleep(2)                                  # be gentle with the free services
     data = {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "credit": "© OpenStreetMap contributors (ODbL)", "routes": index}
     (docs / "trips.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

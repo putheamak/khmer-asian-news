@@ -67,3 +67,21 @@ def test_real_config_is_valid():
     assert len(ids) == len(set(ids)) >= 5
     for r in cfg["routes"]:
         assert len(r["points"]) >= 2 and r["name_km"] and r["name_en"]
+
+
+def test_busy_service_is_tried_again_and_khmer_names_go_to_khmer(tmp_path, monkeypatch):
+    cfg = {"routes": [{"id": "t2", "name_km": "ក", "name_en": "A", "points": [{"lat": 11.55, "lon": 104.92}, {"lat": 12.40, "lon": 104.80}]}]}
+    (tmp_path / "trips.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
+    geo = {"routes": [{"distance": 95000, "duration": 7200, "geometry": {"coordinates": [[b, a] for a, b in LINE]}}]}
+    calls = []
+    def post(*a, **k):
+        calls.append(1)
+        if len(calls) <= 6:                              # every mirror busy on the first round
+            return R({}, 429)
+        return R({"elements": [{"type": "node", "id": 9, "lat": 12.1, "lon": 104.851, "tags": {"amenity": "restaurant", "name:en": "បាយសាច់ជ្រូក"}}]})
+    monkeypatch.setattr(T.time, "sleep", lambda s: None)
+    res = T.run(tmp_path / "trips.yaml", tmp_path, get=lambda *a, **k: R(geo), post=post)
+    assert res["report"][0].startswith("✅")
+    import json
+    r = json.loads((tmp_path / "trips" / "t2.json").read_text(encoding="utf-8"))
+    assert r["places"][0]["name_km"] == "បាយសាច់ជ្រូក" and r["places"][0]["name_en"] == ""
