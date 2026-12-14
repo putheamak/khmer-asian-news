@@ -458,7 +458,17 @@ body.byxon .toast{bottom:auto;top:max(64px,calc(env(safe-area-inset-top) + 56px)
 .trcard:hover{border-color:#d81e3c}.trcard b{display:block;font-size:17px;margin-bottom:4px}.trmeta{color:var(--mute);font-size:13.5px}
 .trcounts{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:8px;font-size:13px}.trcounts i{font-style:normal;white-space:nowrap}
 .trhead h2{margin:4px 0 2px;font-size:20px}.trmap{height:min(46vh,340px);border-radius:14px;overflow:hidden;margin:12px 0;background:light-dark(#eef1f4,#1c1f24);display:grid;place-items:center;color:var(--mute);z-index:0;position:relative}
-.trchips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:2}
+.trchips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:2;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.trchips.trg{position:static}
+@media (hover:hover) and (pointer:fine){.trchips{flex-wrap:wrap;overflow:visible}}   /* computers: chips wrap onto lines (a mouse cannot swipe) */
+@media (hover:none){.trchips{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:24px}}
+.trroadb{display:inline-block;margin:2px 0 4px;padding:3px 10px;border-radius:8px;background:#15803d;color:#fff;font-weight:700;font-size:14px}.trroad{color:#15803d;font-weight:600}
+.trmapw{position:relative}.trmap.trfull{position:fixed!important;inset:0;height:100dvh!important;width:100vw;border-radius:0;margin:0;z-index:90}
+.trctl a{width:40px!important;height:40px!important;display:grid!important;place-items:center;background:#fff;color:#111}.trctl svg{width:22px;height:22px;fill:none;stroke:#111;stroke-width:2;stroke-linecap:round}
+.leaflet-touch .leaflet-control-zoom a{width:40px;height:40px;line-height:40px;font-size:22px}
+.trme{margin:-4px 0 10px;padding:8px 12px;border-radius:10px;background:light-dark(#eff6ff,#172036);font-size:13.5px;line-height:1.5}
+.trgdir{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 12px;padding:11px 14px;border-radius:12px;background:#1a73e8;color:#fff!important;font-weight:700;text-decoration:none}
+.trfind{margin:0 0 8px}.trh3{font-size:15px;margin:14px 0 8px}.tred3{color:#b45309}.trnone{color:var(--mute);line-height:1.6;margin:0 0 8px}
 .trchips button{flex:none;border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:6px 11px;font:inherit;font-size:13.5px;cursor:pointer}
 .trchips button[aria-pressed=true]{background:#d81e3c;border-color:#d81e3c;color:#fff}
 .trlist{list-style:none;margin:0;padding:0}.trp{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -1103,45 +1113,103 @@ function loadTrips(){return TRIPSP||(TRIPSP=Promise.all([fetch("trips.json",{cac
 function loadRoute(id){return TROUTE[id]?Promise.resolve(TROUTE[id]):fetch("trips/"+encodeURIComponent(id)+".json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j)TROUTE[id]=j;return j}).catch(()=>null)}
 const trName=o=>lang==="en"?(o.name_en||o.name_km):(o.name_km||o.name_en);
 const trHours=h=>{const m=Math.round((h||0)*60);return m<60?m+" min":Math.floor(m/60)+" "+t("trH")+(m%60?" "+(m%60):"")};
+Object.assign(T.km,{trRoad:"ផ្លូវជាតិលេខ {n}",trRoadX:"ផ្លូវ {n}",trGmapsRoute:"បើកផ្លូវនេះក្នុង Google Maps",trFindH:"ស្វែងរកក្នុងតំបន់ផែនទីខាងលើ តាម Google Maps (ព័ត៌មានថ្មីបំផុត)",
+ trOurs:"កន្លែងដែលយើងខ្ញុំបានពិនិត្យ",trOursNone:"កន្លែងដែលក្រុមការងារយើងខ្ញុំបានពិនិត្យ នឹងបង្ហាញនៅទីនេះ។ សម្រាប់ពេលនេះ សូមស្វែងរកតាម Google Maps ខាងលើ។",
+ trEdH:"សម្រាប់អ្នកកែសម្រួល៖ កន្លែងពី OpenStreetMap ដែលត្រូវពិនិត្យ (អ្នកអានមិនឃើញទេ)",trMe:"ទីតាំងរបស់ខ្ញុំ",trFull:"ពេញអេក្រង់",trFit:"មើលផ្លូវទាំងមូល",
+ trAt:"អ្នកនៅគីឡូម៉ែត្រទី {km} នៃផ្លូវនេះ",trOffR:"អ្នកនៅឆ្ងាយពីផ្លូវនេះ {d} គ.ម",trLocNo:"មិនអាចរកទីតាំងបានទេ — សូមអនុញ្ញាតឱ្យប្រើទីតាំង",trLocPriv:"ទីតាំងរបស់អ្នកនៅតែលើទូរស័ព្ទរបស់អ្នក មិនផ្ញើទៅណាទេ។",
+ trCredit:"ផែនទី៖ © អ្នករួមចំណែក OpenStreetMap (ODbL)។ កន្លែងដែល «បានពិនិត្យ» ពិនិត្យដោយក្រុមការងារយើងខ្ញុំ — សូមពិនិត្យម៉ោងបើកម្ដងទៀតមុនធ្វើដំណើរ។"});
+Object.assign(T.en,{trRoad:"National Road {n}",trRoadX:"Road {n}",trGmapsRoute:"Open this route in Google Maps",trFindH:"Find in the map area above on Google Maps (most up to date)",
+ trOurs:"Places we have checked",trOursNone:"Places our team has checked will show here. For now, please search with Google Maps above.",
+ trEdH:"Editor: places from OpenStreetMap to check (readers don't see these)",trMe:"My location",trFull:"Full screen",trFit:"Whole route",
+ trAt:"You are at km {km} of this route",trOffR:"You are {d} km from this route",trLocNo:"Location not available — please allow location",trLocPriv:"Your location stays on your phone; it is not sent anywhere.",
+ trCredit:"Map: © OpenStreetMap contributors (ODbL). “Checked” places were checked by our team — please confirm opening hours before you travel."});
+const TRG={fuel:"gas station",cafe:"cafe",food:"restaurant",stay:"hotel",homestay:"homestay",market:"market",sight:"tourist attraction",shop:"supermarket",leisure:"park"};
+const knum=x=>lang==="km"?String(x).replace(/\d/g,d=>"០១២៣៤៥៦៧៨៩"[d]):String(x);
+const trRoads=r=>(r.roads||[]).map(n=>/^\d/.test(n)?t("trRoad").replace("{n}",knum(n)):t("trRoadX").replace("{n}",n)).join(" · ");
+const trVis=p=>p.mine||trMark(p.id)==="ok";                 // readers see only places the editor checked (Mak, 14 Dec)
+const trEd=()=>!!(ME&&ME.editor);
 function tripsHTML(){
  if(!TRIPS){loadTrips();return skeletonHTML(2)}
  if(TRIP)return routeHTML();
  const rs=TRIPS.routes||[];
  return `<div class="trips"><p class="trintro">${esc(t("trIntro"))}</p>${rs.length?rs.map(r=>`<button class="trcard" data-a="trip" data-trip="${esc(r.id)}">
-  <b>${esc(trName(r))}</b><span class="trmeta">${r.km} ${esc(t("trKm"))}</span>
-  <span class="trcounts">${TRCATS.filter(c=>(r.counts||{})[c]).map(c=>`<i title="${esc(t("tc_"+c))}">${TRE[c]} ${r.counts[c]}</i>`).join("")}</span></button>`).join(""):`<p class="empty">${esc(t("trNone"))}</p>`}
+  <b>${esc(trName(r))}</b><span class="trmeta">${knum(r.km)} ${esc(t("trKm"))}${trRoads(r)?` · <span class="trroad">${esc(trRoads(r))}</span>`:""}</span>
+  ${trEd()?`<span class="trcounts">${TRCATS.filter(c=>(r.counts||{})[c]).map(c=>`<i title="${esc(t("tc_"+c))}">${TRE[c]} ${r.counts[c]}</i>`).join("")}</span>`:""}</button>`).join(""):`<p class="empty">${esc(t("trNone"))}</p>`}
   <p class="trcredit">${esc(t("trCredit"))}</p></div>`}
 function trMark(id){return TRMARKS[id]||""}
-function trPlaceHTML(pl){const st=pl.mine?"ok":trMark(pl.id),ed=ME&&ME.editor;if(st==="hide"&&!ed)return "";
- const nm=trName(pl),q=encodeURIComponent(nm+" "+(pl.name_en&&pl.name_km?pl.name_en:"")+" Cambodia"),maps=`https://www.google.com/maps/search/?api=1&query=${pl.lat},${pl.lon}`;
+function trPlaceHTML(pl){const st=pl.mine?"ok":trMark(pl.id),ed=trEd();if(st==="hide"&&!ed)return "";
+ const nm=trName(pl),q=encodeURIComponent(nm+" "+(pl.name_en&&pl.name_km?pl.name_en:"")+" Cambodia"),maps=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(nm)}%20${pl.lat},${pl.lon}`;
  const vids=(pl.videos||[]).map(v=>`<a href="${esc(v)}" target="_blank" rel="noopener">▶</a>`).join("");
- return `<li class="trp${st==="hide"?" trhid":""}" data-pid="${esc(pl.id)}" style="--c:${TRC[pl.cat]}"><span class="trkm">${Math.round(pl.km)}<small>${esc(t("trKm"))}</small></span>
+ return `<li class="trp${st==="hide"?" trhid":""}" data-pid="${esc(pl.id)}" style="--c:${TRC[pl.cat]}"><span class="trkm">${knum(Math.round(pl.km))}<small>${esc(t("trKm"))}</small></span>
   <div class="trpb"><div class="trpn"><span class="tre">${TRE[pl.cat]}</span><b>${esc(nm)}</b></div>
   <div class="trpm"><span>${esc(t("tc_"+pl.cat))}</span>${pl.hours?`<span>🕘 ${esc(pl.hours)}</span>`:""}${st==="ok"?`<span class="trok">✓ ${esc(t("trChecked"))}</span>`:st==="hide"?`<span class="trno">${esc(t("trHidden"))}</span>`:`<span class="trno">${esc(t("trNotChecked"))}</span>`}</div>
   ${pl.note_km||pl.note_en?`<p class="trnote">${esc(lang==="en"?pl.note_en||pl.note_km:pl.note_km||pl.note_en)}</p>`:""}
-  <div class="trpa"><a href="${maps}" target="_blank" rel="noopener">📍 ${esc(t("trMaps"))}</a><a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">▶ YouTube</a><a href="https://www.tiktok.com/search?q=${q}" target="_blank" rel="noopener">▶ TikTok</a>${vids}
+  <div class="trpa"><a href="${maps}" target="_blank" rel="noopener">📍 Google Maps</a><a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">▶ YouTube</a><a href="https://www.tiktok.com/search?q=${q}" target="_blank" rel="noopener">▶ TikTok</a>${vids}
   ${ed&&!pl.mine?`<span class="tred">${st!=="ok"?`<button data-a="trmark" data-st="ok">${esc(t("trCheck"))}</button>`:""}${st!=="hide"?`<button data-a="trmark" data-st="hide">${esc(t("trHide"))}</button>`:""}${st?`<button data-a="trmark" data-st="clear">${esc(t("trClear"))}</button>`:""}</span>`:""}</div></div></li>`}
+function trGmapsDir(r){const P=r.points,f=p=>`${p.lat},${p.lon}`;
+ return `https://www.google.com/maps/dir/?api=1&origin=${f(P[0])}&destination=${f(P[P.length-1])}${P.length>2?"&waypoints="+encodeURIComponent(P.slice(1,-1).map(f).join("|")):""}&travelmode=driving`}
+function trListHTML(r){const ours=r.places.filter(p=>trVis(p)&&(!TRCAT||p.cat===TRCAT));
+ let h=`<h3 class="trh3">✓ ${esc(t("trOurs"))}</h3>`+(ours.length?`<ol class="trlist">${ours.map(trPlaceHTML).join("")}</ol>`:`<p class="trnone">${esc(t("trOursNone"))}</p>`);
+ if(trEd()){const rest=r.places.filter(p=>!p.mine&&trMark(p.id)!=="ok"&&(!TRCAT||p.cat===TRCAT));
+  h+=`<h3 class="trh3 tred3">${esc(t("trEdH"))} · ${rest.length}</h3><ol class="trlist">${rest.map(trPlaceHTML).join("")}</ol>`}
+ return h}
+function trChipsHTML(r){const pool=r.places.filter(p=>trEd()?trMark(p.id)!=="hide"||true:trVis(p)),n=c=>pool.filter(p=>p.cat===c).length;
+ const cs=TRCATS.filter(c=>n(c));if(!cs.length)return "";
+ return `<div class="trchips" role="group" aria-label="${esc(t("trPlaces"))}"><button data-a="trcat" data-cat="" aria-pressed="${!TRCAT}">${esc(t("trAll"))}</button>${cs.map(c=>`<button data-a="trcat" data-cat="${c}" aria-pressed="${TRCAT===c}">${TRE[c]} ${esc(t("tc_"+c))} ${n(c)}</button>`).join("")}</div>`}
 function routeHTML(){const r=TROUTE[TRIP];
  if(!r){loadRoute(TRIP).then(j=>{if(view==="trips"&&TRIP&&j)render()});return skeletonHTML(2)}
- const ps=r.places.filter(p=>!TRCAT||p.cat===TRCAT),n=c=>r.places.filter(p=>p.cat===c&&(trMark(p.id)!=="hide"||ME&&ME.editor)).length;
  const vids=(r.videos||[]).map(v=>`<a class="trvid" href="${esc(v)}" target="_blank" rel="noopener">▶ ${esc(v.replace(/^https?:\/\/(www\.)?/,"").slice(0,40))}</a>`).join("");
- return `<div class="trips"><div class="trhead"><h2>${esc(trName(r))}</h2><span class="trmeta">${r.km} ${esc(t("trKm"))} · ${r.points.map(p=>esc(trName(p))).join(" → ")}</span></div>
-  <div class="trmap" id="trmap" data-trip="${esc(r.id)}"><span>${esc(t("trLoading"))}</span></div>
+ return `<div class="trips"><div class="trhead"><h2>${esc(trName(r))}</h2>${trRoads(r)?`<div class="trroadb">🛣️ ${esc(trRoads(r))}</div>`:""}<span class="trmeta">${knum(r.km)} ${esc(t("trKm"))} · ${r.points.map(p=>esc(trName(p))).join(" → ")}</span></div>
+  <div class="trmapw"><div class="trmap" id="trmap" data-trip="${esc(r.id)}"><span>${esc(t("trLoading"))}</span></div></div><div class="trme" id="trme" hidden></div>
+  <a class="trgdir" href="${trGmapsDir(r)}" target="_blank" rel="noopener">🧭 ${esc(t("trGmapsRoute"))}</a>
+  <div class="trfind"><h3 class="trh3">${esc(t("trFindH"))}</h3><div class="trchips trg">${["fuel","cafe","food","stay","homestay","market","sight"].map(c=>`<button data-a="trgo" data-cat="${c}">${TRE[c]} ${esc(t("tc_"+c))}</button>`).join("")}</div></div>
   ${vids?`<div class="trvids"><h3>${esc(t("trRouteVideos"))}</h3>${vids}</div>`:""}
-  <div class="trchips" role="group" aria-label="${esc(t("trPlaces"))}"><button data-a="trcat" data-cat="" aria-pressed="${!TRCAT}">${esc(t("trAll"))}</button>${TRCATS.filter(c=>n(c)).map(c=>`<button data-a="trcat" data-cat="${c}" aria-pressed="${TRCAT===c}">${TRE[c]} ${esc(t("tc_"+c))} ${n(c)}</button>`).join("")}</div>
-  <ol class="trlist" aria-label="${esc(t("trFrom"))}">${ps.map(trPlaceHTML).join("")}</ol><p class="trcredit">${esc(t("trCredit"))}</p></div>`}
+  ${trChipsHTML(r)}<div id="trlistw">${trListHTML(r)}</div><p class="trcredit">${esc(t("trCredit"))}</p></div>`}
 let LFP=null;
 function leaflet(){return LFP||(LFP=new Promise((ok,no)=>{const c=document.createElement("link");c.rel="stylesheet";c.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";document.head.appendChild(c);
  const j=document.createElement("script");j.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";j.onload=()=>ok(window.L);j.onerror=()=>{LFP=null;no()};document.head.appendChild(j)}))}
+const TRBTN={me:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>',
+ full:'<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+ fit:'<svg viewBox="0 0 24 24"><path d="M5 19c3-1 4-5 7-7s5-1 7-7"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/></svg>'};
 function drawTripMap(){const el=document.getElementById("trmap");if(!el||el.dataset.done)return;const r=TROUTE[el.dataset.trip];if(!r)return;el.dataset.done="1";
- leaflet().then(L=>{if(!el.isConnected)return;el.innerHTML="";const m=L.map(el,{scrollWheelZoom:false,tap:true});
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(m);
+ leaflet().then(L=>{if(!el.isConnected)return;el.innerHTML="";
+  // phones: two-finger pinch zoom + one-finger pan (Leaflet default); computers: mouse wheel zooms only in full screen
+  const m=L.map(el,{scrollWheelZoom:false,tap:true,touchZoom:true,doubleClickZoom:true,zoomSnap:.5});
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(m);
   const line=L.polyline(r.line,{color:"#d81e3c",weight:5,opacity:.85}).addTo(m);m.fitBounds(line.getBounds(),{padding:[16,16]});
   r.points.forEach((p,i)=>L.circleMarker([p.lat,p.lon],{radius:8,color:"#fff",weight:3,fillColor:i?"#111":"#d81e3c",fillOpacity:1}).addTo(m).bindTooltip(trName(p)));
-  const lay=L.layerGroup().addTo(m);TRMAP={m,lay,L};trMapPlaces()}).catch(()=>{el.innerHTML=""})}
+  const C=L.Control.extend({options:{position:"topright"},onAdd(){const d=L.DomUtil.create("div","leaflet-bar trctl");
+   d.innerHTML=[["me","trMe"],["full","trFull"],["fit","trFit"]].map(([k,l])=>`<a href="#" role="button" data-trc="${k}" title="${esc(t(l))}" aria-label="${esc(t(l))}">${TRBTN[k]}</a>`).join("");
+   L.DomEvent.disableClickPropagation(d);L.DomEvent.on(d,"click",e=>{L.DomEvent.preventDefault(e);const b=e.target.closest("[data-trc]");if(!b)return;
+    if(b.dataset.trc==="fit")m.fitBounds(line.getBounds(),{padding:[16,16]});else if(b.dataset.trc==="full")trFull();else trLocate()});return d}});
+  m.addControl(new C());
+  const lay=L.layerGroup().addTo(m);TRMAP={m,lay,L,line,me:null,acc:null,watch:null};trMapPlaces()}).catch(()=>{el.innerHTML=""})}
 function trMapPlaces(){if(!TRMAP||!TROUTE[TRIP])return;const {lay,L}=TRMAP;lay.clearLayers();
- TROUTE[TRIP].places.filter(p=>(!TRCAT||p.cat===TRCAT)&&(trMark(p.id)!=="hide")).forEach(p=>L.circleMarker([p.lat,p.lon],{radius:5,color:"#fff",weight:1.5,fillColor:TRC[p.cat],fillOpacity:.95})
+ TROUTE[TRIP].places.filter(p=>(!TRCAT||p.cat===TRCAT)&&(trEd()?trMark(p.id)!=="hide":trVis(p))).forEach(p=>L.circleMarker([p.lat,p.lon],{radius:trVis(p)?7:5,color:"#fff",weight:1.5,fillColor:TRC[p.cat],fillOpacity:.95})
   .addTo(lay).bindTooltip(TRE[p.cat]+" "+trName(p)).on("click",()=>{const li=document.querySelector(`.trp[data-pid="${CSS.escape(p.id)}"]`);if(li){li.scrollIntoView({behavior:"smooth",block:"center"});li.classList.add("trflash");setTimeout(()=>li.classList.remove("trflash"),1500)}}))}
+// ⛶ for the map: in the page (like Bayon); Back / Esc / the button close it
+function trFull(force){const el=document.getElementById("trmap");if(!el||!TRMAP)return;const on=force===undefined?!el.classList.contains("trfull"):force;
+ if(on===el.classList.contains("trfull"))return;
+ if(on){el.classList.add("trfull");document.body.classList.add("noscroll");TRMAP.m.scrollWheelZoom.enable();try{history.pushState({trfull:1},"")}catch(e){}}
+ else{el.classList.remove("trfull");document.body.classList.remove("noscroll");TRMAP.m.scrollWheelZoom.disable();if(force===undefined&&history.state&&history.state.trfull)try{NAVSKIP=true;history.back()}catch(e){}}
+ setTimeout(()=>TRMAP&&TRMAP.m.invalidateSize(),60)}
+addEventListener("keydown",e=>{if(e.key==="Escape"&&document.querySelector(".trmap.trfull"))trFull()});
+// where am I on this route? (the location stays on the phone)
+function trAlong(line,p){let cum=0,best=[1e12,0];const kx=111320*Math.cos(p[0]*Math.PI/180),ky=110540;
+ for(let i=0;i<line.length-1;i++){const a=line[i],b=line[i+1],ax=a[1]*kx,ay=a[0]*ky,bx=b[1]*kx,by=b[0]*ky,px=p[1]*kx,py=p[0]*ky,vx=bx-ax,vy=by-ay,s2=vx*vx+vy*vy;
+  const t0=s2?Math.max(0,Math.min(1,((px-ax)*vx+(py-ay)*vy)/s2)):0,d=Math.hypot(px-(ax+t0*vx),py-(ay+t0*vy)),seg=Math.sqrt(s2);if(d<best[0])best=[d,cum+t0*seg];cum+=seg}
+ return {km:best[1]/1000,off:best[0]/1000}}
+function trLocate(){if(!TRMAP)return;const T_=TRMAP;if(!navigator.geolocation){toast(t("trLocNo"));return}
+ if(T_.me){T_.m.setView(T_.me.getLatLng(),Math.max(T_.m.getZoom(),14));return}
+ T_.watch=navigator.geolocation.watchPosition(pos=>{const ll=[pos.coords.latitude,pos.coords.longitude],first=!T_.me;
+   if(first){T_.acc=T_.L.circle(ll,{radius:pos.coords.accuracy,color:"#2563eb",weight:1,fillOpacity:.12}).addTo(T_.m);
+    T_.me=T_.L.circleMarker(ll,{radius:8,color:"#fff",weight:3,fillColor:"#2563eb",fillOpacity:1}).addTo(T_.m).bindTooltip(t("trMe"))}
+   else{T_.me.setLatLng(ll);T_.acc.setLatLng(ll).setRadius(pos.coords.accuracy)}
+   const a=trAlong(TROUTE[TRIP].line,ll),box=document.getElementById("trme");
+   if(box){box.hidden=false;box.textContent="📍 "+(a.off<3?t("trAt").replace("{km}",knum(Math.round(a.km))):t("trOffR").replace("{d}",knum(Math.round(a.off))))+" · "+t("trLocPriv")}
+   if(first)T_.m.setView(ll,a.off<3?13:Math.min(T_.m.getZoom(),10))},
+  ()=>{toast(t("trLocNo"))},{enableHighAccuracy:true,maximumAge:15000,timeout:20000})}
+function trStopLocate(){if(TRMAP&&TRMAP.watch!=null){navigator.geolocation.clearWatch(TRMAP.watch);TRMAP.watch=null}}
 let BY=null,BYD={show:[],hide:[]},BYMODE=null,BYT="",BYL="",BYREV=false,BYLOAD=null,BYLIST=[];
 function loadBayon(){if(BYLOAD)return BYLOAD;BYLOAD=Promise.all([fetch("bayon.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{videos:[]}).catch(()=>({videos:[]})),
   API&&!TEST?api("/api/bayon").catch(()=>null):null]).then(([j,d])=>{BY=j.videos||[];if(d)BYD={...d,show:d.show||[],hide:d.hide||[]};BYLOAD=null;if((view==="bayon"||view==="saved")&&!thread)render()});return BYLOAD}
@@ -2065,7 +2133,7 @@ function keepRestore(nav){const k=JSON.stringify(nav),i=KEEP.map(e=>e.k).lastInd
  NAVLAST=k;scrollTo(0,e.y);requestAnimationFrame(()=>scrollTo(0,e.y));
  try{patchAllActs();POSTS.forEach(p=>{if(p.key)patchTop(p)});paintBell()}catch(x){}return true}
 function keepForget(){KEEP.forEach(e=>e.el.remove());KEEP=[]}
-function renderMain(){keepStash();
+function renderMain(){keepStash();if(!(view==="trips"&&TRIP)&&typeof trStopLocate==="function")trStopLocate();
  if(oldWaiting()&&!BOOTING&&(view==="talk"||view==="saved"||view==="page"||view==="profile"||topicF||q)){const v=JSON.stringify([view,topicF,q]);loadOld().then(add=>{if(add.length&&JSON.stringify([view,topicF,q])===v&&!thread)render()})}if(KEEP.length&&KEEP.some(e=>e.lang!==lang||e.me!==(ME?ME.id:"")))keepForget();document.body.dataset.view=thread&&!/^by-/.test(thread)?"thread":view;if(thread!==LIVEFOR){LIVEFOR=thread;CMQUIET=Date.now();if(thread)liveComments();else clearTimeout(CMLIVE)}
  const ta0=document.getElementById("cText");const hadF=ta0&&document.activeElement===ta0;const sel=ta0?[ta0.selectionStart,ta0.selectionEnd]:null;
  render2();
@@ -2119,12 +2187,15 @@ document.addEventListener("click",e=>{
  if(d.a==="smtrip"){e.stopImmediatePropagation();if(SRCH){SRCH=false;drawSearchBar()}if(q){q="";const qi=document.getElementById("q");if(qi)qi.value=""}
   {const rs=document.getElementById("rsearch");if(rs)rs.classList.remove("open")}view="trips";thread=null;topicF=null;TRIP=null;loadTrips();render();scrollTo(0,0);return}
  if(d.a==="smsite"){e.stopImmediatePropagation();const s=document.getElementById("sq")||document.getElementById("q");if(s)s.focus();return}
- if(d.a==="trip"){TRIP=d.trip;TRCAT="";TRMAP=null;loadRoute(TRIP).then(()=>{render();scrollTo(0,0)});return}
- if(d.a==="trcat"){TRCAT=d.cat||"";const y=scrollY;const l=document.querySelector(".trlist"),r=TROUTE[TRIP];
-  if(l&&r){l.innerHTML=r.places.filter(p=>!TRCAT||p.cat===TRCAT).map(trPlaceHTML).join("");document.querySelectorAll(".trchips button").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.cat||"")===TRCAT)));trMapPlaces();scrollTo(0,y)}return}
+ if(d.a==="trip"){trStopLocate();TRIP=d.trip;TRCAT="";TRMAP=null;loadRoute(TRIP).then(()=>{render();scrollTo(0,0)});return}
+ if(d.a==="trcat"){TRCAT=d.cat||"";const y=scrollY;const l=document.getElementById("trlistw"),r=TROUTE[TRIP];
+  if(l&&r){l.innerHTML=trListHTML(r);document.querySelectorAll(".trchips:not(.trg) button").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.cat||"")===TRCAT)));trMapPlaces();scrollTo(0,y)}return}
+ if(d.a==="trgo"){const term=TRG[d.cat]||d.cat;let c,z=12;if(TRMAP){const k=TRMAP.m.getCenter();c=[k.lat,k.lng];z=Math.max(11,Math.min(16,Math.round(TRMAP.m.getZoom())))}
+  else{const r=TROUTE[TRIP],P=r&&r.line;c=P?P[Math.floor(P.length/2)]:[12.5,104.9];z=9}
+  window.open(`https://www.google.com/maps/search/${encodeURIComponent(term)}/@${c[0].toFixed(5)},${c[1].toFixed(5)},${z}z`,"_blank","noopener");return}
  if(d.a==="trmark"){const li=e.target.closest(".trp"),id=li&&li.dataset.pid,st=d.st;if(!id)return;
   api("/api/trips/marks/"+encodeURIComponent(id),{method:"POST",body:JSON.stringify({state:st})}).then(()=>{if(st==="clear")delete TRMARKS[id];else TRMARKS[id]=st;
-   const r=TROUTE[TRIP],pl=r&&r.places.find(p=>p.id===id);if(pl){li.outerHTML=trPlaceHTML(pl)||"";trMapPlaces()}}).catch(err=>toast(String(err.message||err)));return}
+   const r=TROUTE[TRIP],w=document.getElementById("trlistw");if(r&&w){const y=scrollY;w.innerHTML=trListHTML(r);trMapPlaces();scrollTo(0,y)}}).catch(err=>toast(String(err.message||err)));return}
  if(d.a==="srch"){e.stopImmediatePropagation();const qi=document.getElementById("q");
   const rs=document.getElementById("rsearch"),right=document.querySelector("aside.right");
   if(qi&&rs&&right&&getComputedStyle(right).display!=="none"){   // computers: show the right-column box only when asked (Mak, 12 Dec)
@@ -2239,6 +2310,7 @@ function navApply(n){view=n.view;feed=n.feed;topicF=n.topicF;thread=n.thread;pro
 addEventListener("popstate",e=>{
  if(NAVSKIP){NAVSKIP=false;return}                    // Back closed a full-screen player
  const stay=()=>{try{history.pushState({nav:navNow(),y:scrollY},"")}catch(err){}};
+ if(document.querySelector(".trmap.trfull")){trFull(false);return}   // Trips map full screen (its own history step)
  if(CMP){CMP=null;drawComposer();stay();return}   // Back closes the post box first
  // 14 Dec: Back closes every pop-up first (one rule for the whole site): theatre, source card, ⋯ menus
  {const th=document.getElementById("theatre");if(th&&!th.hidden){theatreClose();stay();return}}

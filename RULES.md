@@ -815,3 +815,19 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   travel times were far too short for Cambodian roads (2 h 18 for Phnom Penh → Kep), so no time is shown rather than
   a wrong one. No suggestions in the first 8 km (still inside the start city; start_skip_km), the destination kept.
 - OpenStreetMap has almost no community homestays on these roads (0–3 per route): Mak adds them under "add".
+
+## 14 Dec 20:24 — Trips step 1 finished (Mak's 5 points)
+1. Map buttons (top right, 40 px for fingers): «ទីតាំងរបស់ខ្ញុំ» live location (blue dot + accuracy; "you are at km X of
+   this route" / "N km from this route"; the location stays on the phone, never sent), «ពេញអេក្រង់» (in-page like Bayon;
+   Back / Esc / the button close it; mouse-wheel zoom only in full screen), «មើលផ្លូវទាំងមូល». +/− zoom; phones: pinch to
+   zoom, one finger to move.
+2. National road numbers under the route name («ផ្លូវជាតិលេខ ៦», Khmer digits in Khmer), from the map's road numbers
+   (OSRM steps 'ref', ≥8% of the distance); trips.yaml "roads:" overrides.
+3. Chips: on computers they wrap onto lines (a mouse cannot swipe); on phones one swipeable row with a fade at the edge.
+4. Google: Google's place data may not be copied/stored or shown on a non-Google map (terms) and costs per lookup, so it
+   is NOT merged. Instead (free, always up to date): «បើកផ្លូវនេះក្នុង Google Maps» (directions with the route's points)
+   and «ស្វែងរកក្នុងតំបន់ផែនទីខាងលើ តាម Google Maps» buttons (fuel, café, food, stay, homestay, market, places to see)
+   that search Google Maps in the area the reader is looking at (or near them after «ទីតាំងរបស់ខ្ញុំ»).
+5. The OpenStreetMap list is hidden from readers: readers see ONLY places the editor checked ✓ (and Mak's own "add"
+   places), on the map and in the list. The editor sees "places to check" below, with ✓ / hide.
+- Trips workflow: if the free places service is busy, a route keeps its last places but gets the new road line/numbers.

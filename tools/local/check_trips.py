@@ -8,14 +8,16 @@ pl = [{"id": "n1", "cat": "fuel", "name_km": "ស្ថានីយ Tela", "name
       {"id": "m-t-0", "cat": "homestay", "name_km": "ផ្ទះស្នាក់នៅសហគមន៍ ឈីផាត", "name_en": "Chi Phat Homestay", "lat": 12.3, "lon": 104.82, "km": 85, "off": 50, "mine": True}]
 route = {"id": "t", "name_km": "ភ្នំពេញ → សៀមរាប", "name_en": "Phnom Penh → Siem Reap", "km": 314, "hours": 5.6,
          "points": [{"name_km": "ភ្នំពេញ", "name_en": "Phnom Penh", "lat": 11.55, "lon": 104.92}, {"name_km": "សៀមរាប", "name_en": "Siem Reap", "lat": 13.35, "lon": 103.85}],
-         "line": [[11.55, 104.92], [12.4, 104.8], [13.35, 103.85]], "places": pl, "counts": {"fuel": 1, "cafe": 1, "homestay": 1}, "videos": []}
+         "line": [[11.55, 104.92], [12.4, 104.8], [13.35, 103.85]], "places": pl, "roads": ["6"], "counts": {"fuel": 1, "cafe": 1, "homestay": 1}, "videos": []}
 json.dump(route, open(D + "/trips/t.json", "w"), ensure_ascii=False)
 json.dump({"updated": "x", "routes": [{k: route[k] for k in ("id", "name_km", "name_en", "km", "hours", "counts", "points")}]}, open(D + "/trips.json", "w"), ensure_ascii=False)
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8772), functools.partial(Q, directory=D)); threading.Thread(target=srv.serve_forever, daemon=True).start()
-FAKE_L = """window.L={map:(el)=>{el.dataset.map='1';const m={fitBounds(){return m}};return m},tileLayer:()=>({addTo(){}}),
- polyline:()=>({addTo(){return this},getBounds(){return null}}),circleMarker:()=>{const o={addTo(){return o},bindTooltip(){return o},on(){return o}};return o},layerGroup:()=>({addTo(){return this},clearLayers(){}})};"""
+FAKE_L = """window.L={map:(el)=>{el.dataset.map='1';const m={fitBounds(){return m},addControl(c){el.appendChild(c.onAdd(m))},getCenter(){return {lat:12,lng:104.9}},getZoom(){return 10},setView(){return m},invalidateSize(){},scrollWheelZoom:{enable(){},disable(){}}};return m},tileLayer:()=>({addTo(){}}),
+ Control:{extend:(o)=>function(){return {onAdd:o.onAdd}}},DomUtil:{create:(t,c)=>{const d=document.createElement(t);d.className=c;return d}},DomEvent:{disableClickPropagation(){},on:(d,ev,f)=>d.addEventListener(ev,f),preventDefault:(e)=>e.preventDefault()},
+ circle:()=>{const o={addTo(){return o},setLatLng(){return o},setRadius(){return o}};return o},
+ polyline:()=>({addTo(){return this},getBounds(){return null}}),circleMarker:()=>{const o={addTo(){return o},bindTooltip(){return o},on(){return o},setLatLng(){return o},getLatLng(){return [12,104.87]}};return o},layerGroup:()=>({addTo(){return this},clearLayers(){}})};"""
 res = []
 def check(n, ok, info=""): res.append(ok); print(("PASS " if ok else "FAIL ") + n, info)
 def route_(r):
@@ -24,7 +26,8 @@ def route_(r):
     if "leaflet" in u: return r.fulfill(status=200, content_type="text/css", body="")
     return r.continue_() if u.startswith("http://127.0.0.1") else r.abort()
 with sync_playwright() as p:
-    b = p.chromium.launch(); pg = b.new_page(viewport={"width": 412, "height": 915}, is_mobile=True, has_touch=True)
+    b = p.chromium.launch(); ctx = b.new_context(viewport={"width": 412, "height": 915}, is_mobile=True, has_touch=True, geolocation={"latitude": 12.0, "longitude": 104.87}, permissions=["geolocation"])
+    pg = ctx.new_page()
     errs = []; pg.on("pageerror", lambda e: errs.append(str(e)[:200])); pg.route("**/*", route_)
     pg.goto("http://127.0.0.1:8772/index.html", wait_until="load"); pg.wait_for_timeout(2500)
     check("phone bottom bar unchanged (no 7th button)", pg.evaluate("document.querySelectorAll('#bottom .ni').length") == 6)
@@ -35,12 +38,21 @@ with sync_playwright() as p:
     pg.click("#msrch [data-a=smtrip]"); pg.wait_for_timeout(800)
     check("'Plan a trip' opens Trips with the route list", pg.evaluate("document.body.dataset.view") == "trips" and pg.locator(".trcard").count() == 1 and pg.evaluate("document.getElementById('msrch').hidden"))
     pg.click(".trcard"); pg.wait_for_timeout(800)
-    m = pg.evaluate("({map:document.getElementById('trmap').dataset.map,places:[...document.querySelectorAll('.trp')].map(l=>l.querySelector('.trkm').firstChild.textContent+' '+l.querySelector('b').textContent),chips:document.querySelectorAll('.trchips button').length,labels:[...document.querySelectorAll('.trpm .trok,.trpm .trno')].map(x=>x.textContent)})")
-    check("route page: map + places in km order + chips", m["map"] == "1" and m["places"][0].startswith("30 ") and len(m["places"]) == 3 and m["chips"] == 4, m)
-    check("OSM places 'not yet checked', Mak's own place checked", m["labels"] == ["មិនទាន់ពិនិត្យ", "មិនទាន់ពិនិត្យ", "✓ បានពិនិត្យ"], m["labels"])
-    check("each place: Maps + YouTube + TikTok links", pg.evaluate("document.querySelectorAll('.trp')[0].querySelectorAll('.trpa a').length") == 3)
-    pg.click(".trchips [data-cat=cafe]"); pg.wait_for_timeout(300)
-    check("chip filters to cafés", pg.evaluate("[...document.querySelectorAll('.trp b')].map(b=>b.textContent)") == ["កាហ្វេ ភ្នំ"])
+    m = pg.evaluate("({map:document.getElementById('trmap').dataset.map,places:[...document.querySelectorAll('.trp b')].map(b=>b.textContent),road:(document.querySelector('.trroadb')||{}).textContent,gdir:(document.querySelector('.trgdir')||{}).href,find:document.querySelectorAll('.trg button').length,ctl:document.querySelectorAll('.trctl [data-trc]').length})")
+    check("readers see ONLY checked places (OSM list hidden)", m["places"] == ["ផ្ទះស្នាក់នៅសហគមន៍ ឈីផាត"], m["places"])
+    check("national road shown in Khmer", m["road"] == "🛣️ ផ្លូវជាតិលេខ ៦", m["road"])
+    check("Open route in Google Maps + 7 'find on Google Maps' buttons", "google.com/maps/dir/" in (m["gdir"] or "") and m["find"] == 7, m)
+    check("map buttons: my location, full screen, whole route", m["ctl"] == 3, m["ctl"])
+    pg.evaluate("()=>{window.__open=[];window.open=(u)=>__open.push(u)}"); pg.click(".trg [data-cat=cafe]")
+    check("'Café' opens Google Maps search for the map area", "google.com/maps/search/cafe/@" in pg.evaluate("__open[0]||''"), pg.evaluate("__open[0]||''"))
+    pg.click(".trctl [data-trc=full]"); pg.wait_for_timeout(300)
+    full = pg.evaluate("document.getElementById('trmap').classList.contains('trfull')")
+    pg.go_back(); pg.wait_for_timeout(500)
+    check("map full screen opens; phone Back closes it and stays on the route", full and not pg.evaluate("document.getElementById('trmap').classList.contains('trfull')") and pg.locator(".trgdir").count() == 1)
+    pg.click(".trctl [data-trc=me]"); pg.wait_for_timeout(800)
+    check("my location: 'you are at km …' (stays on the phone)", "គីឡូម៉ែត្រទី" in pg.evaluate("document.getElementById('trme').textContent"), pg.evaluate("document.getElementById('trme').textContent"))
+    chips_wrap = pg.evaluate("getComputedStyle(document.querySelector('.trchips')).flexWrap")
+    check("phone: chips swipe in one row", chips_wrap == "nowrap", chips_wrap)
     pg.go_back(); pg.wait_for_timeout(800)
     check("Back → route list", pg.evaluate("document.body.dataset.view") == "trips" and pg.locator(".trcard").count() == 1)
     pg.evaluate("()=>document.querySelector('[data-lang=en]').click()"); pg.wait_for_timeout(400)

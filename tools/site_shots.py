@@ -139,8 +139,11 @@ with sync_playwright() as p:
                 cards = pg.locator(".trcard").count(); pg.screenshot(path=str(out / f"trips-{tag}-list.png"))
                 pg.locator(".trcard").nth(1 if cards > 1 else 0).click()
                 pg.wait_for_selector(".trp", timeout=15000); pg.wait_for_timeout(5000)
-                report.append({"view": "trips-" + tag, "routes": cards, "places": pg.locator(".trp").count(),
-                               "map_tiles": pg.locator("#trmap img.leaflet-tile").count(), "errors": errs})
+                report.append({"view": "trips-" + tag, "routes": cards, "places_readers_see": pg.locator(".trp").count(),
+                               "map_tiles": pg.locator("#trmap img.leaflet-tile").count(), "map_buttons": pg.locator(".trctl [data-trc]").count(),
+                               "road": pg.locator(".trroadb").first.text_content() if pg.locator(".trroadb").count() else None,
+                               "chips_wrap": pg.evaluate("(document.querySelector('.trchips')&&getComputedStyle(document.querySelector('.trchips')).flexWrap)||null"),
+                               "errors": errs})
                 pg.screenshot(path=str(out / f"trips-{tag}-route.png"))
             except Exception as e:
                 report.append({"view": "trips-" + tag, "failed": str(e)[:200], "errors": errs})
