@@ -314,12 +314,12 @@ test("share links: preview cards for Facebook/Telegram, people go straight to th
   assert.match(page, new RegExp(`og:url" content="[^"]*/s/u${id}\\?`));
   const person = await fetch(`${BASE}/s/u${id}`, { headers: { "User-Agent": "Mozilla/5.0 (Linux; Android 14)" }, redirect: "manual" });
   assert.equal(person.status, 302);
-  assert.equal(person.headers.get("location"), `https://putheamak.github.io/khmer-asian-news/#u${id}`);
+  assert.equal(person.headers.get("location"), `https://taprom.com/#u${id}`);
   const enp = await fetch(`${BASE}/s/u${id}?l=en`, { headers: { "User-Agent": "Mozilla/5.0" }, redirect: "manual" });
-  assert.equal(enp.headers.get("location"), `https://putheamak.github.io/khmer-asian-news/?lang=en#u${id}`);   // English link opens the English site
+  assert.equal(enp.headers.get("location"), `https://taprom.com/?lang=en#u${id}`);   // English link opens the English site
   assert.match(await (await fetch(`${BASE}/s/x?l=en`, { headers: { "User-Agent": "facebookexternalhit/1.1" } })).text(), /og:locale" content="en_US"/);
   const bsd = await fetch(`${BASE}/s/bsd-20261206-crown-svay`, { headers: { "User-Agent": "Mozilla/5.0" }, redirect: "manual" });
-  assert.equal(bsd.headers.get("location"), "https://putheamak.github.io/khmer-asian-news/#sbsd-20261206-crown-svay");
+  assert.equal(bsd.headers.get("location"), "https://taprom.com/#sbsd-20261206-crown-svay");
   const tg = await (await fetch(`${BASE}/s/nothing-here`, { headers: { "User-Agent": "TelegramBot (like TwitterBot)" } })).text();
   assert.match(tg, /og:title" content="ខ្មែរ-អាស៊ី · Khmer-Asian News"/);   // unknown id: the site's own card
 });
@@ -355,7 +355,7 @@ test("a shared Telegram/Facebook/Bluesky post: preview apps get OUR card page, n
   assert.match(html, /og:title" content="Worth reading — Mak"/);
   assert.doesNotMatch(html, /og:image" content="https:\/\/(t\.me|cdn|scontent)/);   // never the original's photo
   const person = await fetch(`${BASE}/s/u${id}`, { headers: { "User-Agent": "Mozilla/5.0" }, redirect: "manual" });
-  assert.equal(person.headers.get("location"), `https://putheamak.github.io/khmer-asian-news/#u${id}`);   // people still come to us
+  assert.equal(person.headers.get("location"), `https://taprom.com/#u${id}`);   // people still come to us
 });
 
 test("follow, following feed, and the bell", async () => {
