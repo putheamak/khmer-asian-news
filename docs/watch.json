@@ -1,7 +1,7 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "opens": "19:00",
- "updated": "2026-12-14T11:51+00:00",
+ "updated": "2026-12-15T08:55+00:00",
  "picks": [
   {
    "id": "miGgK9oTJYM",
@@ -90,9 +90,9 @@
    "host": null
   },
   {
-   "id": "a-star-is-born-1937",
-   "title": "A Star Is Born (1937)",
-   "link": "https://archive.org/details/a-star-is-born-1937",
+   "id": "TheLittlePrincess1939",
+   "title": "The Little Princess (1939)",
+   "link": "https://archive.org/details/TheLittlePrincess1939",
    "channel": "Internet Archive · Hollywood classic",
    "country": "us",
    "kind": "film",
@@ -105,14 +105,14 @@
    "host": "archive"
   },
   {
-   "id": "tJqhOtUIucM",
-   "title": "The Emperor Returns | Marvel Rivals Season 12 Trailer | Marvel Rivals",
-   "link": "https://www.youtube.com/watch?v=tJqhOtUIucM",
-   "channel": "Marvel Entertainment",
+   "id": "xzusELQ8lJU",
+   "title": "The Lord of the Rings: The Hunt for Gollum | Official Teaser Trailer",
+   "link": "https://www.youtube.com/watch?v=xzusELQ8lJU",
+   "channel": "Warner Bros. Pictures",
    "country": "us",
    "kind": "trailer",
    "khmer_made": false,
-   "published": "2026-12-11T03:02:19+00:00",
+   "published": "2026-12-14T17:00:32+00:00",
    "total": null,
    "complete": null,
    "episodes": null,
@@ -151,7 +151,7 @@
   }
  ],
  "previous": {
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "picks": [
    {
     "id": "miGgK9oTJYM",
@@ -240,9 +240,9 @@
     "host": null
    },
    {
-    "id": "steamboat-bill-jr.-1928_202505",
-    "title": "Steamboat Bill, Jr. (1928)",
-    "link": "https://archive.org/details/steamboat-bill-jr.-1928_202505",
+    "id": "a-star-is-born-1937",
+    "title": "A Star Is Born (1937)",
+    "link": "https://archive.org/details/a-star-is-born-1937",
     "channel": "Internet Archive · Hollywood classic",
     "country": "us",
     "kind": "film",
@@ -336,6 +336,7 @@
   "nothing-sacred-1937_202402",
   "AStarIsBorn",
   "AStarIsBorn1937FullHDMovie",
-  "a-star-is-born-1937"
+  "a-star-is-born-1937",
+  "TheLittlePrincess1939"
  ]
 }
