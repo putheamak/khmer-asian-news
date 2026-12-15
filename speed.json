@@ -1,0 +1,92 @@
+[
+ {
+  "visit": "first",
+  "first_post_s": 1.53,
+  "requests": 24,
+  "kB": 715,
+  "kB_by_host": {
+   "images.unsplash.com": 298,
+   "taprom.com": 179,
+   "fonts.gstatic.com": 89,
+   "connect.facebook.net": 86,
+   "scontent-dfw5-1.xx.fbcdn.net": 27,
+   "khmerasian-api.putheamak.workers.dev": 25,
+   "static.cloudflareinsights.com": 10,
+   "fonts.googleapis.com": 1
+  },
+  "layout_jumps_cls": 0,
+  "frozen_ms": 404,
+  "freezes": 3,
+  "posts_drawn": 6,
+  "page_elements": 783,
+  "biggest_jumps": [],
+  "facebook_boxes": [
+   {
+    "min": "",
+    "h": 211,
+    "ifr": 0,
+    "y": 3451
+   }
+  ],
+  "scrollY": 3000
+ },
+ {
+  "visit": "return",
+  "first_post_s": 0.59,
+  "requests": 21,
+  "kB": 7,
+  "kB_by_host": {
+   "khmerasian-api.putheamak.workers.dev": 6,
+   "taprom.com": 1,
+   "fonts.googleapis.com": 0,
+   "fonts.gstatic.com": 0,
+   "images.unsplash.com": 0,
+   "connect.facebook.net": 0,
+   "scontent-dfw5-1.xx.fbcdn.net": 0
+  },
+  "layout_jumps_cls": 0,
+  "frozen_ms": 389,
+  "freezes": 3,
+  "posts_drawn": 6,
+  "page_elements": 782,
+  "biggest_jumps": [],
+  "facebook_boxes": [
+   {
+    "min": "",
+    "h": 211,
+    "ifr": 0,
+    "y": 3451
+   }
+  ],
+  "scrollY": 3000
+ },
+ {
+  "visit": "no-scroll",
+  "first_post_s": 0.61,
+  "requests": 19,
+  "kB": 25,
+  "kB_by_host": {
+   "khmerasian-api.putheamak.workers.dev": 25,
+   "taprom.com": 1,
+   "fonts.googleapis.com": 0,
+   "fonts.gstatic.com": 0,
+   "images.unsplash.com": 0,
+   "connect.facebook.net": 0
+  },
+  "layout_jumps_cls": 0,
+  "frozen_ms": 381,
+  "freezes": 3,
+  "posts_drawn": 6,
+  "page_elements": 778,
+  "biggest_jumps": [],
+  "facebook_boxes": [
+   {
+    "min": "",
+    "h": 647,
+    "ifr": 0,
+    "y": 3451
+   }
+  ],
+  "scrollY": 0
+ }
+]
