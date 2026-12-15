@@ -841,3 +841,14 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   TikTok; the editor's ✓ / hide / undo are in the pop-up. The map is taller (up to 68% of the screen).
 - 14 Dec 23:30 (Mak): Trips ALSO has a button in the phone's bottom bar (7 buttons, 51 px each at 360 px; replaces the
   earlier "phone bar stays at 6"). It is still reachable through 🔍 → «ផែនការដំណើរ».
+
+## 15 Dec — Taprom live: https://taprom.com
+- taprom.com bought at Namecheap (next domains: buy directly on Cloudflare); nameservers moura/noor.ns.cloudflare.com;
+  Cloudflare Free plan; AI training crawlers: Mak's choice in Cloudflare.
+- The site (docs/) is published to Cloudflare Pages project "taprom" by workflow "Site to Cloudflare Pages" on every
+  change to docs/; custom domains taprom.com + www.taprom.com. GitHub Pages still publishes the old address, whose pages
+  send readers to the same page on https://taprom.com (www. too).
+- Share links (/s/…), share cards, sitemap.xml, og:image and live checks use https://taprom.com/. The post server allows
+  taprom.com, www, taprom.pages.dev and (during the move) the old address.
+- Telegram sign-in: Mak sets @BotFather /setdomain → taprom.com. Readers sign in once again on taprom.com; the installed
+  app opens taprom.com — reinstalling once from taprom.com gives the cleanest app.
