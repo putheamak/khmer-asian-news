@@ -857,3 +857,5 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   not open taprom.com (ERR_FAILED). Now the page is fetched at "/", redirects are stored as the final page only
   (sw.js clean()), cache kan-v3. Local check: tools/local/check_sw_redirect.py (fails before the fix, passes after).
 - www.taprom.com: needs its own Custom domain in the Pages project (had no DNS record at 11:55).
+- 15 Dec 12:20: www.taprom.com Active too. Live check: old address → https://taprom.com/about, www.taprom.com/policy.html →
+  https://taprom.com/policy, taprom.com shows posts; speed first 1.53 s / return 0.59 s, CLS 0. Move finished.
