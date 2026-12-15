@@ -859,3 +859,7 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - www.taprom.com: needs its own Custom domain in the Pages project (had no DNS record at 11:55).
 - 15 Dec 12:20: www.taprom.com Active too. Live check: old address → https://taprom.com/about, www.taprom.com/policy.html →
   https://taprom.com/policy, taprom.com shows posts; speed first 1.53 s / return 0.59 s, CLS 0. Move finished.
+- 15 Dec 15:40 — FIXED: robot commits (radar, share cards, Trips, Watch, Bayon) did not reach taprom.com since the move
+  (a GITHUB_TOKEN commit never starts another job; GitHub Pages had its own route). "Site to Cloudflare Pages" now also
+  runs after each of those jobs (publishes only if docs/ changed) + a daily 05:17 safety publish. Lesson: after any
+  hosting change, prove a ROBOT update reaches the live site, not only a hand push.

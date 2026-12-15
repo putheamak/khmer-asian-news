@@ -3,10 +3,18 @@ name: Site to Cloudflare Pages (taprom.com)
 # Taprom (Mak, 15 Dec 2026): the site (docs/) is published to the Cloudflare Pages project "taprom", served on
 # taprom.com. Runs on every change to docs/ (radar runs, Trips, code) and on demand.
 # Needs the CLOUDFLARE_API_TOKEN secret to include "Account · Cloudflare Pages · Edit" (added 15 Dec).
+# 15 Dec 15:40 FIX: commits made by robot jobs (GITHUB_TOKEN) never start another job, so radar / share cards / Trips /
+# Watch / Bayon updates did not reach taprom.com (GitHub Pages publishes them by its own route, Cloudflare does not).
+# Now: also after each of those jobs finishes — published only if it changed docs/ — plus a daily safety publish.
 on:
   push:
     branches: [main]
     paths: ["docs/**", ".github/workflows/cloudflare-pages.yml"]
+  workflow_run:
+    workflows: ["Talking points radar", "Share cards", "Trips (routes + places along the way)", "Watch tonight", "Bayon now"]
+    types: [completed]
+  schedule:
+    - cron: "17 22 * * *"     # 05:17 Cambodia, daily safety publish
   workflow_dispatch:
 
 concurrency:
@@ -22,10 +30,23 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main                    # the newest site, including the robot's own commit
+          fetch-depth: 50
+      - name: Did that job change the site?
+        id: chk
+        run: |
+          if [ "${{ github.event_name }}" != "workflow_run" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          last=$(git log -1 --format=%ct -- docs); start=$(date -d "${{ github.event.workflow_run.run_started_at }}" +%s)
+          echo "last site change $(date -d @$last -u +%FT%TZ), job started ${{ github.event.workflow_run.run_started_at }}"
+          if [ "$last" -ge "$start" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; else echo "go=false" >> "$GITHUB_OUTPUT"; echo "no site change: nothing to publish"; fi
       - uses: actions/setup-node@v4
+        if: steps.chk.outputs.go == 'true'
         with:
           node-version: "20"
       - name: Make sure the Pages project exists
+        if: steps.chk.outputs.go == 'true'
         run: npx --yes wrangler@3 pages project create taprom --production-branch main || echo "project already there"
       - name: Publish docs/
+        if: steps.chk.outputs.go == 'true'
         run: npx --yes wrangler@3 pages deploy docs --project-name taprom --branch main --commit-dirty=true
