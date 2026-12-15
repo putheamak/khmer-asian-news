@@ -1,0 +1,16 @@
+name: Domain check (read only)
+# Taprom (15 Dec): what the internet sees for taprom.com — nameservers, addresses, HTTPS answer. Changes nothing.
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for d in taprom.com www.taprom.com; do
+            echo "== $d"; echo "NS (Google): $(dig +short NS taprom.com @8.8.8.8 | tr '\n' ' ')"
+            echo "A  (Google): $(dig +short A $d @8.8.8.8 | tr '\n' ' ')   A (Cloudflare 1.1.1.1): $(dig +short A $d @1.1.1.1 | tr '\n' ' ')   A (runner): $(dig +short A $d | tr '\n' ' ')"
+            curl -sS -o /dev/null -w "HTTPS: %{http_code} → %{redirect_url} (ssl verify %{ssl_verify_result})\n" --max-time 20 "https://$d/" || echo "HTTPS failed"
+            curl -sS -o /dev/null -w "HTTP:  %{http_code} → %{redirect_url}\n" --max-time 20 "http://$d/" || echo "HTTP failed"
+          done
+          echo "== taprom.pages.dev"; curl -sS -o /dev/null -w "HTTPS: %{http_code}\n" --max-time 20 https://taprom.pages.dev/ || true
+          echo "== old address"; curl -sS -o /dev/null -w "HTTPS: %{http_code}\n" --max-time 20 https://putheamak.github.io/khmer-asian-news/ || true
