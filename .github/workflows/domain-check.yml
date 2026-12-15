@@ -7,6 +7,9 @@ jobs:
     steps:
       - run: |
           for d in taprom.com www.taprom.com; do echo "== $d A: $(dig +short A $d @1.1.1.1 | tr '\n' ' ')"; done
+          for u in https://taprom.com https://putheamak.github.io/khmer-asian-news; do
+            echo "RADAR $u: $(curl -s -A 'Mozilla/5.0' "$u/radar-new.json?x=$RANDOM" | python3 -c 'import json,sys;d=json.load(sys.stdin);s=d["stories"];print("updated",d.get("updated"),"| newest",len(s),"stories,",sum(1 for x in s if x.get("brief_km")),"with AI summary")')"
+          done
           for ua in "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131 Mobile Safari/537.36" \
                     "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)" "TelegramBot (like TwitterBot)" \
                     "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" "Mozilla/5.0 (compatible; bingbot/2.0)" \
