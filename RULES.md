@@ -863,3 +863,16 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   (a GITHUB_TOKEN commit never starts another job; GitHub Pages had its own route). "Site to Cloudflare Pages" now also
   runs after each of those jobs (publishes only if docs/ changed) + a daily 05:17 safety publish. Lesson: after any
   hosting change, prove a ROBOT update reaches the live site, not only a hand push.
+
+## 15 Dec 21:22 (Mak) — tab count, taprom.com on shares, Tiger Cubs, Bayon swipe
+- Browser tab shows "(N) Khmer-Asian News" like "(1) Facebook": N = AI summaries published by the LATEST radar run, while
+  the reader has not seen that run (seen = Home feed open 10 s, or one of them opened). Background: radar-new.json checked
+  every 5 min. Installed app: number on the icon where the phone supports it (setAppBadge).
+- Share links show taprom.com: the post server also answers https://taprom.com/s/* (Worker route on the taprom.com
+  zone); the page builds share links on taprom.com (old workers.dev/s/ links still work).
+- Every share card carries "taprom.com": words card (under the name), photo card and video card (brand pill top left).
+  cards.py DESIGN "taprom-1" redraws all cards.
+- Watch tonight: config watch.pin — pinned series get ONE MORE slot on top of the usual 3, shown from Episode 1 as soon as
+  it is out, still only in order. First pin: TVB Cambodia "Tiger Cubs" (បេសកកម្មក្រុមខ្លាហោះ, 13 episodes from 15 Dec).
+- Bayon (and Trips) chip rows: on screens narrower than 700 px they always swipe left-right (some Android phones report a
+  mouse-like pointer and got the wrapped computer layout); wider screens with a mouse wrap them.

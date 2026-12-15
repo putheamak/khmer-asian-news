@@ -229,29 +229,42 @@ def series_picks(cfg: dict, state: dict, bad: set | None = None) -> list[dict]:
     need, n = wc.get("min_episodes", 3), (wc.get("sections") or {}).get("series", 3)
     hidden = {video_id(h) or h for h in wc.get("hide") or []}
     active = {ch["name"] for ch in wc.get("channels") or [] if ch.get("enabled", True) is not False}
+    pins = wc.get("pin") or []                       # Mak, 15 Dec: pinned series get ONE MORE slot (e.g. TVB Tiger Cubs)
+
+    def pin_of(key: str, s: dict) -> dict | None:
+        text = f"{key} {s.get('title', '')} " + " ".join(e.get("title", "") for e in s["episodes"].values())
+        for p in pins:
+            if p.get("channel", s["channel"]) == s["channel"] and re.search(p["words"], text, re.I):
+                return p
+        return None
+
     ok = []
     for key, s in state.items():
         if s["channel"] not in active:              # channel switched off (e.g. blocked in Cambodia)
             continue
+        pin = pin_of(key, s)
+        need_s = int(pin.get("min_episodes", 1)) if pin else need   # a pinned series shows from Episode 1, still in order
         run = in_order(s["episodes"])
         for i, n in enumerate(run):                      # blocked / not out yet (Premiere) per YouTube API: stop there
             if s["episodes"][str(n)]["id"] in (bad or set()):
                 run = run[:i]
                 break
-        if wc.get("check_playable", True) and run and len(run) >= need:
+        if wc.get("check_playable", True) and run and len(run) >= need_s:
             for i, n in enumerate(run):                  # in order from Episode 1: stop at the first that cannot play
                 if not playable_here(s["episodes"][str(n)]["id"]):
                     run = run[:i]
                     break
-        if len(run) < need or s["episodes"]["1"]["id"] in hidden:
+        if len(run) < need_s or "1" not in s["episodes"] or s["episodes"]["1"]["id"] in hidden:
             continue
         eps = [{"n": i, "id": s["episodes"][str(i)]["id"], "title": s["episodes"][str(i)]["title"]} for i in run]
         ok.append({"kind": "series", "id": eps[0]["id"], "title": s["title"] or eps[0]["title"], "channel": s["channel"],
                    "country": s.get("country", ""), "khmer_made": s.get("khmer_made", False), "total": s.get("total"),
                    "complete": bool(s.get("total") and len(run) >= s["total"]), "episodes": eps,
-                   "link": f"https://www.youtube.com/watch?v={eps[0]['id']}", "published": s.get("latest")})
+                   "link": f"https://www.youtube.com/watch?v={eps[0]['id']}", "published": s.get("latest"), "pinned": bool(pin)})
     first = {ch["name"] for ch in wc.get("channels") or [] if ch.get("first")}
     ok.sort(key=lambda c: (not c["khmer_made"], c["channel"] not in first, _age(c)))   # KOOL first (Mak, 9 Dec)
+    pinned = [c for c in ok if c.get("pinned")]          # pinned series first, ON TOP of the usual `n`
+    ok = [c for c in ok if not c.get("pinned")]
     picked, seen = [], set()
     for c in ok:                                         # one series per channel first
         if len(picked) < n and c["channel"] not in seen:
@@ -260,7 +273,7 @@ def series_picks(cfg: dict, state: dict, bad: set | None = None) -> list[dict]:
     for c in ok:
         if len(picked) < n and c not in picked:
             picked.append(c)
-    return picked
+    return pinned + picked
 
 
 KINDS = {"series": "📺 Series", "film": "🎬 Movie night", "trailer": "🍿 Now in cinemas (trailers)"}

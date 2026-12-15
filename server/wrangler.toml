@@ -3,6 +3,10 @@
 name = "khmerasian-api"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
+workers_dev = true
+# 15 Dec (Mak): share links show taprom.com, not workers.dev — taprom.com/s/* is answered by this server (the rest of
+# taprom.com is the site on Cloudflare Pages). The old workers.dev/s/ links keep working.
+routes = [{ pattern = "taprom.com/s/*", zone_name = "taprom.com" }]
 
 # Speed (Mak, 10 Dec): run the server next to its database, so the several database steps of one request
 # do not each travel across the world. Readers still reach Cloudflare's nearest point.

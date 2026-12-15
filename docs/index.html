@@ -361,7 +361,11 @@ body.byxon .toast{bottom:auto;top:max(64px,calc(env(safe-area-inset-top) + 56px)
  .byx .act{min-height:46px;font-size:11.5px}
  .byxd{max-height:100dvh;left:auto;right:0;width:min(420px,60vw);transform:none;border-radius:16px 0 0 16px}
 }
-@media(hover:hover) and (pointer:fine){.byrow{flex-wrap:wrap;overflow:visible}.bysep{display:none}}
+/* 15 Dec (Mak): on phones the chip rows SWIPE left-right — decided by screen width, not by "mouse" (some Android phones
+   say they have a fine pointer and got the wrapped computer layout); wider screens with a mouse wrap them onto lines */
+@media(hover:hover) and (pointer:fine) and (min-width:700px){.byrow{flex-wrap:wrap;overflow:visible}.bysep{display:none}}
+@media(max-width:699px){.byrow{flex-wrap:nowrap!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+ -webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:28px}}
 .mtrend{display:none}
 @media(max-width:1100px){
  .mtrend{display:block;padding:12px 0 14px;border-bottom:1px solid var(--line)}
@@ -473,8 +477,8 @@ body.byxon .toast{bottom:auto;top:max(64px,calc(env(safe-area-inset-top) + 56px)
 .trpop .trpa{margin-top:4px}.trpop .tred{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}.trpop .tred button{border:1px solid #ccc;background:#fff;border-radius:8px;padding:3px 9px;cursor:pointer;font:inherit;font-size:13px}.trmap{height:min(46vh,340px);border-radius:14px;overflow:hidden;margin:12px 0;background:light-dark(#eef1f4,#1c1f24);display:grid;place-items:center;color:var(--mute);z-index:0;position:relative}
 .trchips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:2;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .trchips.trg{position:static}
-@media (hover:hover) and (pointer:fine){.trchips{flex-wrap:wrap;overflow:visible}}   /* computers: chips wrap onto lines (a mouse cannot swipe) */
-@media (hover:none){.trchips{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:24px}}
+@media (hover:hover) and (pointer:fine) and (min-width:700px){.trchips{flex-wrap:wrap;overflow:visible}}   /* computers: chips wrap onto lines (a mouse cannot swipe); phones always swipe */
+@media (max-width:699px){.trchips{flex-wrap:nowrap!important;overflow-x:auto!important;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:24px}}
 .trroadb{display:inline-block;margin:2px 0 4px;padding:3px 10px;border-radius:8px;background:#15803d;color:#fff;font-weight:700;font-size:14px}.trroad{color:#15803d;font-weight:600}
 .trmapw{position:relative}.trmap.trfull{position:fixed!important;inset:0;height:100dvh!important;width:100vw;border-radius:0;margin:0;z-index:90}
 .trctl a{width:40px!important;height:40px!important;display:grid!important;place-items:center;background:#fff;color:#111}.trctl svg{width:22px;height:22px;fill:none;stroke:#111;stroke-width:2;stroke-linecap:round}
@@ -728,7 +732,7 @@ const on=(p,k)=>!!(mine[p.id]&&mine[p.id][k]);
 const shareURL=id=>{if(!API)return location.origin+location.pathname+"#"+id;id=String(id);let v="4";
  const up=/^u\d+$/.test(id)&&[...UPOSTS,...((PROF&&PROF.posts)||[])].find(x=>"u"+x.id===id);if(up)v="k"+(up.edited||up.created||0);
  const st=!up&&POSTS.find(x=>x.id===id);if(st&&st.km){const T=storyText(st),w=lang==="en"?T.ten:T.tkm;let h=0;for(const c of w)h=(h*31+c.charCodeAt(0))|0;v=(h>>>0).toString(36)}
- return API+"/s/"+encodeURIComponent(id.replace(/^sbsd-/,"bsd-"))+"?"+(lang==="en"?"l=en&":"")+"v="+v};   // ?v= is a fresh link for Facebook when the card changes   // /s/<id>: big preview card on Facebook, Telegram… (7 Dec)
+ return SHAREBASE+"/s/"+encodeURIComponent(id.replace(/^sbsd-/,"bsd-"))+"?"+(lang==="en"?"l=en&":"")+"v="+v};   // ?v= is a fresh link for Facebook when the card changes   // /s/<id>: big preview card on Facebook, Telegram… (7 Dec)
 const url=p=>shareURL(p.id);
 function toast(m,ms){const el=document.getElementById("toast");el.textContent=m;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),ms||1800)}
 function acts(p,o){const nc=ccount(p.id),nl=lcount(p.id),nr=COUNTS.reposts&&COUNTS.reposts[p.id]||0,lk=on(p,"like"),bm=on(p,"bm"),rp=on(p,"rp"),so=shareFor===p.id;
@@ -931,7 +935,8 @@ let wLastState=null;
 setInterval(()=>{if(view!=="watch"||thread)return;const st=wState();if(st!==wLastState&&!playing.size){render();return}const el=document.getElementById("wLeft");if(el)el.textContent=left()},30000);
 function footLinks(){return [["about.html","fAbout"],["policy.html","fPolicy"],["privacy.html","fPrivacy"],["terms.html","fTerms"],["about.html#contact","fContact"],["share.html","fShare"],["sitemap.html","fMap"]].map(([h,k])=>`<a href="${h}">${esc(t(k))}</a>`).join("")+`<span style="color:var(--mute)">© 2026</span>`}
 // ===== Reader posts: Post button, ផុស (share from social networks), profiles, moderation =====
-const API="https://khmerasian-api.putheamak.workers.dev";      // post server address after deploy, e.g. "https://khmerasian-api.NAME.workers.dev". Empty = test mode (this browser only)
+const API="https://khmerasian-api.putheamak.workers.dev";
+const SHAREBASE=/(^|\.)taprom\.com$/.test(location.hostname)?"https://taprom.com":API;   // 15 Dec: share links show taprom.com      // post server address after deploy, e.g. "https://khmerasian-api.NAME.workers.dev". Empty = test mode (this browser only)
 const TG_BOT="KhmerAsianLoginBot";   // Telegram sign-in bot username (without @), e.g. "KhmerAsianBot"
 const TEST=!API;
 let ME=null,SESSION=null,UPOSTS=[],MODQ=[],PROF=null,profileId=null,CMP=null,PTAB=null,AFTER_SIGN=null;
@@ -2048,7 +2053,21 @@ function shareIn(){const s=new URLSearchParams(location.search);if(!["share","ur
  const m=all.match(/https?:\/\/\S+/);history.replaceState(null,"",location.pathname);openComposer("phos",m?m[0]:"",m?all.replace(m[0],"").trim():all)}
 async function initPosts(quiet){await Promise.all([loadMe().then(()=>Promise.all([loadMod(),loadMyReposts(),loadNotes(),loadFollowing(),loadChats()])),loadFeed(),loadFlags(),loadCounts(),loadPageCounts()]);saveSnap();if(!quiet){render();shareIn()}}
 let BOOTING=false,BOOTED=false,NEWP=null,NEWR=null;
-function takeRadar(j){RADAR=j;const have=new Set(POSTS.map(p=>p.id));POSTS=POSTS.concat(radarPosts(j).filter(p=>!have.has(p.id)));paintBell()}
+function takeRadar(j){RADAR=j;const have=new Set(POSTS.map(p=>p.id));POSTS=POSTS.concat(radarPosts(j).filter(p=>!have.has(p.id)));paintBell();runCount(j)}
+/* "(3) Khmer-Asian News" in the browser tab (Mak, 15 Dec — like "(1) Facebook"): how many AI summaries the LATEST radar
+   run published, while the reader has not seen that run yet. Seen = Home feed open for 10 s, or one of them opened.
+   In the background the small stories file is checked every 5 minutes, so a new run raises the number by itself.
+   An installed app also gets the number on its icon where the phone supports it. */
+const TITLE0=document.title;let RUNNEW={at:"",ids:[]},SEENT=null;
+function runCount(j){if(!j||!Array.isArray(j.stories))return;const ids=j.stories.filter(r=>r.published===j.updated&&r.ai&&r.brief_km).map(r=>"r"+r.key);RUNNEW={at:j.updated||"",ids};paintRunCount()}
+function runSeen(){try{return localStorage.getItem("kan_seenrun")||""}catch(e){return ""}}
+function paintRunCount(){const n=RUNNEW.ids.length&&RUNNEW.at&&runSeen()!==RUNNEW.at?RUNNEW.ids.length:0;
+ document.title=n?`(${n}) ${TITLE0}`:TITLE0;
+ try{if(n&&navigator.setAppBadge)navigator.setAppBadge(n).catch(()=>{});else if(!n&&navigator.clearAppBadge)navigator.clearAppBadge().catch(()=>{})}catch(e){}
+ clearTimeout(SEENT);if(n&&!document.hidden&&view==="home"&&!thread)SEENT=setTimeout(markRunSeen,10000)}
+function markRunSeen(){if(!RUNNEW.at)return;try{localStorage.setItem("kan_seenrun",RUNNEW.at)}catch(e){}paintRunCount()}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)clearTimeout(SEENT);else paintRunCount()});
+setInterval(()=>{if(!document.hidden)return;fetch("radar-new.json?bg=1",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.updated&&j.updated!==RUNNEW.at)runCount(j)}).catch(()=>{})},300000);
 // New stories / posts while reading: a "↑ New posts" button at the top (like Bluesky) instead of moving the page
 async function checkNew(){if(document.hidden||BOOTING||thread||!(view==="home"||view==="talk"||view==="feeds"))return;let n=0;
  try{const r=await api("/api/feed");const have=new Set(UPOSTS.map(p=>p.id));const fresh=(r.posts||[]).filter(p=>!have.has(p.id)&&!(ME&&p.user&&p.user.id===ME.id));if(fresh.length){NEWP=r.posts;n+=fresh.length}}catch(e){}
@@ -2177,7 +2196,7 @@ function keepRestore(nav){const k=JSON.stringify(nav),i=KEEP.map(e=>e.k).lastInd
  NAVLAST=k;scrollTo(0,e.y);requestAnimationFrame(()=>scrollTo(0,e.y));
  try{patchAllActs();POSTS.forEach(p=>{if(p.key)patchTop(p)});paintBell()}catch(x){}return true}
 function keepForget(){KEEP.forEach(e=>e.el.remove());KEEP=[]}
-function renderMain(){keepStash();if(!(view==="trips"&&TRIP)&&typeof trStopLocate==="function")trStopLocate();
+function renderMain(){keepStash();if(typeof paintRunCount==="function"){if(thread&&RUNNEW.ids.includes(thread))markRunSeen();else paintRunCount()}if(!(view==="trips"&&TRIP)&&typeof trStopLocate==="function")trStopLocate();
  if(oldWaiting()&&!BOOTING&&(view==="talk"||view==="saved"||view==="page"||view==="profile"||topicF||q)){const v=JSON.stringify([view,topicF,q]);loadOld().then(add=>{if(add.length&&JSON.stringify([view,topicF,q])===v&&!thread)render()})}if(KEEP.length&&KEEP.some(e=>e.lang!==lang||e.me!==(ME?ME.id:"")))keepForget();document.body.dataset.view=thread&&!/^by-/.test(thread)?"thread":view;if(thread!==LIVEFOR){LIVEFOR=thread;CMQUIET=Date.now();if(thread)liveComments();else clearTimeout(CMLIVE)}
  const ta0=document.getElementById("cText");const hadF=ta0&&document.activeElement===ta0;const sel=ta0?[ta0.selectionStart,ta0.selectionEnd]:null;
  render2();

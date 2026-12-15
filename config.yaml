@@ -457,6 +457,10 @@ watch:
   # RULE (Mak, 3 Dec 2026): a series is shown only with its episodes IN ORDER from Episode 1, with at least
   # `min_episodes` available and no gap. If not, it is not played. Readers start at Episode 1 and press Next.
   min_episodes: 3
+  # Pinned series (Mak, 15 Dec): ONE MORE slot on top of `sections.series`, shown from Episode 1 as soon as it is out
+  # (still only in order; new episodes join as they premiere). Remove the line when the series is over.
+  pin:
+    - {channel: "TVB Cambodia", words: "Tiger Cubs|បេសកកម្មក្រុមខ្លាហោះ", min_episodes: 1}   # TVB Hong Kong series, 13 episodes from 15 Dec 2026
   api_pages: 4           # with the YOUTUBE_API_KEY secret: read up to 4 × 50 older uploads to find Episode 1
   forget_days: 90        # a series not updated for 90 days is dropped
   max_age_hours: 336     # 14 days for series episodes and trailers (films: any age, each shown only once)
