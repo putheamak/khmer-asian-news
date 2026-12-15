@@ -102,7 +102,7 @@ with sync_playwright() as p:
     # Bayon full-screen player (13 Dec): one Short and one documentary on phone portrait/landscape, tablet, computer.
     # ONLY=bayon runs just this part.
     import urllib.request
-    by = json.loads(urllib.request.urlopen(SITE + "bayon.json").read()).get("videos", [])
+    by = json.loads(urllib.request.urlopen(urllib.request.Request(SITE + "bayon.json", headers={"User-Agent": "Mozilla/5.0 KhmerAsianNews-SiteCheck"})).read()).get("videos", [])   # Cloudflare refuses "Python-urllib"
     picks = [v for v in [next((v for v in by if v.get("short") and v.get("tier") == "A"), None),
                          next((v for v in by if not v.get("short") and v.get("tier") == "A"), None)] if v]
     if not os.environ.get("ONLY") or "bayon" in os.environ["ONLY"]:
