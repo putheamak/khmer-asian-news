@@ -876,3 +876,6 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   it is out, still only in order. First pin: TVB Cambodia "Tiger Cubs" (បេសកកម្មក្រុមខ្លាហោះ, 13 episodes from 15 Dec).
 - Bayon (and Trips) chip rows: on screens narrower than 700 px they always swipe left-right (some Android phones report a
   mouse-like pointer and got the wrapped computer layout); wider screens with a mouse wrap them.
+- 15 Dec 22:00: route taprom.com/s/* → khmerasian-api added by Mak in Cloudflare (taprom.com → Workers Routes); it is NOT in
+  wrangler.toml (the deploy key may not manage taprom.com routes). Share links are built on https://taprom.com/s/…;
+  Facebook/Telegram previews get taprom.com link + card; people are sent to taprom.com/#<story>.
