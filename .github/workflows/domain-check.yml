@@ -18,3 +18,9 @@ jobs:
               printf "%-4s %-28s %s\n" "$(curl -s -o /dev/null -w '%{http_code}' -A "$ua" --max-time 20 "https://taprom.com/$path")" "/$path" "${ua:0:40}"
             done
           done
+          # SHARECHECK (15 Dec): a share link on taprom.com must be answered by the post server (preview tags), not the site
+          for ua in "facebookexternalhit/1.1" "TelegramBot (like TwitterBot)" "Mozilla/5.0 (Linux; Android 14) Mobile"; do
+            curl -s -A "$ua" --max-time 20 -D /tmp/h -o /tmp/b "https://taprom.com/s/rf15786aaaf"
+            echo "SHARE [${ua:0:20}] $(head -1 /tmp/h | tr -d '\r') | location: $(grep -i '^location:' /tmp/h | tr -d '\r' | cut -c11-90) | og:url: $(grep -o 'og:url" content="[^"]*' /tmp/b | cut -c19-) | og:image: $(grep -o 'og:image" content="[^"]*' /tmp/b | cut -c21-)"
+          done
+
