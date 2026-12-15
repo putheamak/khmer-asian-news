@@ -5,7 +5,7 @@ import json, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-SITE = sys.argv[1] if len(sys.argv) > 1 else "https://putheamak.github.io/khmer-asian-news/"
+SITE = sys.argv[1] if len(sys.argv) > 1 else "https://taprom.com/"
 # Screen density stays 1: headless Chromium draws Facebook's iframe at 1/density on emulated 2x/3x screens
 # (seen 6 Dec even where the site shrinks nothing); real phones are not affected.
 # (name, width, height, mobile, density, colour mode, browser): "forcedark" = the browser darkens pages itself,

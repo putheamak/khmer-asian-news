@@ -5,7 +5,7 @@ import json, sys, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-SITE = sys.argv[1] if len(sys.argv) > 1 else "https://putheamak.github.io/khmer-asian-news/"
+SITE = sys.argv[1] if len(sys.argv) > 1 else "https://taprom.com/"
 OBS = """window.__cls=0;window.__long=0;window.__longN=0;window.__shifts=[];
 const __name=n=>{if(!n||!n.closest)return String(n&&n.nodeName);const a=n.closest('article,.skel,.top,.feeds,#col,header,nav');return (n.nodeName+'.'+(n.className&&n.className.baseVal===undefined?String(n.className).split(' ')[0]:''))+' in '+(a?(a.nodeName+'.'+String(a.className).split(' ').slice(0,2).join('.')):'-')};
 new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput){window.__cls+=e.value;window.__shifts.push({v:+e.value.toFixed(3),t:Math.round(e.startTime),src:(e.sources||[]).slice(0,3).map(x=>__name(x.node)+' '+Math.round(x.previousRect.y)+'→'+Math.round(x.currentRect.y))})}}).observe({type:'layout-shift',buffered:true});

@@ -1121,7 +1121,7 @@ async function tgSend(env, chat, text) {
   return !!(r && r.ok);
 }
 export async function editorAlerts(env, time = Date.now(), send = tgSend) {
-  const db = env.DB, t = Math.floor(time / 1000), site = env.SITE_URL || "https://putheamak.github.io/khmer-asian-news/";
+  const db = env.DB, t = Math.floor(time / 1000), site = env.SITE_URL || "https://taprom.com/";
   const last = Number((await db.prepare("SELECT v FROM meta WHERE k = 'alert_last'").first() || {}).v || t - 3600);
   const n = await db.prepare(`SELECT (SELECT COUNT(*) FROM posts WHERE status = 'pending' AND created > ?1) AS posts,
       (SELECT COUNT(*) FROM comments WHERE status = 'pending' AND created > ?1) AS comments,
@@ -1194,7 +1194,7 @@ async function moderate(req, env, id, me) {
 
 
 // ---------- share links (7 Dec): /s/<id> gives Facebook, Telegram, X… a big preview card; people go to the story ----------
-const SITE_DEFAULT = "https://putheamak.github.io/khmer-asian-news/";
+const SITE_DEFAULT = "https://taprom.com/";
 const BOT = /facebookexternalhit|facebot|meta-externalagent|twitterbot|telegrambot|slackbot|linkedinbot|discordbot|whatsapp|skypeuripreview|pinterest|redditbot|googlebot|bingbot|applebot|embedly|iframely|vkshare|viber|zalo|kakaotalk|line\/|mastodon|bluesky|cardyb|preview/i;
 const clip = (t, n) => { t = String(t || "").replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t; };
 const hx = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

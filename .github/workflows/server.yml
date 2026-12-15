@@ -5,7 +5,7 @@ name: Post server (deploy)
 #   CLOUDFLARE_API_TOKEN   Cloudflare > My Profile > API Tokens > Create Token > "Edit Cloudflare Workers" template,
 #                          then add permission Account > D1 > Edit
 #   CLOUDFLARE_ACCOUNT_ID  Cloudflare dashboard > Workers & Pages (right side, "Account ID")
-#   LOGIN_BOT_TOKEN        the sign-in bot's token from @BotFather (then /setdomain → putheamak.github.io)
+#   LOGIN_BOT_TOKEN        the sign-in bot's token from @BotFather (then /setdomain → taprom.com)
 #   EDITOR_TG_IDS          your Telegram user id (ask @userinfobot); several ids: comma separated
 #   GH_DISPATCH_TOKEN      (optional) fine-grained GitHub token, this repository only, permission Actions: Read and write.
 #                          Cloudflare's timers use it to start the radar and Watch jobs on time.

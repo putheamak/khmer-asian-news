@@ -13,7 +13,7 @@ mode = "smart"
 ALLOWED_ORIGINS = "https://taprom.com,https://www.taprom.com,https://taprom.pages.dev,https://putheamak.github.io,http://localhost:8000"   # 15 Dec: taprom.com (old address kept during the move)
 EDITOR_TG_IDS = ""          # filled by the deploy workflow from the EDITOR_TG_IDS secret
 TRUST_AFTER = "3"
-SITE = "https://putheamak.github.io/khmer-asian-news/"   # share links (/s/<id>) send people here
+SITE = "https://taprom.com/"   # share links (/s/<id>) send people here
 
 [[d1_databases]]
 binding = "DB"

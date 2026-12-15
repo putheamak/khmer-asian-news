@@ -23,7 +23,7 @@ from datetime import datetime, timedelta, timezone
 from .common import DATA, log, read_json, write_json
 
 CACHE = DATA / "photos_cache.json"
-UA = "KhmerAsianNews/1.0 (https://putheamak.github.io/khmer-asian-news/; free news site)"
+UA = "KhmerAsianNews/1.0 (https://taprom.com/; free news site)"
 FREE = ("cc by", "cc-by", "cc0", "public domain", "pd")
 NOT_PLACE = re.compile(r"\b(flag|map|logo|coat of arms|seal|emblem|insect|spider|beetle|moth|butterfly|snake|nude|naked|"
                        r"portrait|diagram|chart|document|stamp|coin|banknote|grave|tomb|cemetery|funeral|weapon|gun|tank|"
