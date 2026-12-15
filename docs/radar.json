@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15T07:48:53+00:00",
+  "updated": "2026-12-15T11:48:55+00:00",
   "stories": [
     {
       "key": "45d3d38e1b",
@@ -31,17 +31,6 @@
       "media": [],
       "region": "asia",
       "global": false,
-      "bg_km": "ក្រុមហ៊ុនអាកាសចរណ៍ Singapore Airlines គឺជាក្រុមហ៊ុនអាកាសចរណ៍ជាតិរបស់ប្រទេសសិង្ហបុរី។",
-      "bg_en": "Singapore Airlines is the national flag carrier airline of Singapore.",
-      "title_km": "ក្រុមហ៊ុនអាកាសចរណ៍ Singapore Airlines ពន្យារពេលលុបចោលជើងហោះហើរទៅមកឌូបៃ រហូតដល់ខែមីនា ឆ្នាំ២០២៧",
-      "title_en": "Singapore Airlines Extends Dubai Flight Cancellations Until March 2027",
-      "brief_km": "ក្រុមហ៊ុនអាកាសចរណ៍ Singapore Airlines បានពន្យារពេលលុបចោលជើងហោះហើររវាងប្រទេសសិង្ហបុរី និងទីក្រុងឌូបៃ រហូតដល់ថ្ងៃទី២៧ ខែមីនា ឆ្នាំ២០២៧។ ក្រុមហ៊ុនអាកាសចរណ៍ Singapore Airlines គឺជាក្រុមហ៊ុនអាកាសចរណ៍ជាតិរបស់ប្រទេសសិង្ហបុរី។ ការលុបចោលនេះប៉ះពាល់ដល់ជើងហោះហើរ SQ494 ពីសិង្ហបុរីទៅឌូបៃ និងជើងហោះហើរ SQ495 ពីឌូបៃមកសិង្ហបុរី។ ក្រុមហ៊ុនអាកាសចរណ៍នេះបានធ្វើការសម្រេចចិត្តបែបនេះ ដោយសារតែស្ថានការណ៍ភូមិសាស្ត្រនយោបាយនៅមជ្ឈិមបូព៌ា។",
-      "brief_en": "Singapore Airlines has extended the cancellation of its flights between Singapore and Dubai until March 27, 2027. Singapore Airlines is the national flag carrier airline of Singapore. The cancellations affect flight SQ494 from Singapore to Dubai and flight SQ495 from Dubai to Singapore. The airline made this decision due to the geopolitical situation in the Middle East.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "airport airplane terminal",
-      "photo_tried": 5,
       "photo": {
         "src": "https://images.unsplash.com/photo-1758531491352-7887c1fe45b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8YWlycG9ydCUyMGFpcnBsYW5lJTIwdGVybWluYWx8ZW58MXwwfHx8MTc5NzMyMTQyNHww&ixlib=rb-4.1.0&q=80&w=1080",
         "page": "https://unsplash.com/photos/airplane-at-airport-gate-viewed-through-window-GsVO12cQrzA?utm_source=khmer_asian_news&utm_medium=referral",
@@ -55,7 +44,123 @@
         "words": "airport airplane terminal",
         "v": 5
       },
+      "photo_words": "airport airplane terminal",
+      "photo_tried": 5,
+      "title_km": "ក្រុមហ៊ុនអាកាសចរណ៍ Singapore Airlines ពន្យារពេលលុបចោលជើងហោះហើរទៅមកឌូបៃ រហូតដល់ខែមីនា ឆ្នាំ២០២៧",
+      "title_en": "Singapore Airlines Extends Dubai Flight Cancellations Until March 2027",
+      "brief_km": "ក្រុមហ៊ុនអាកាសចរណ៍ Singapore Airlines បានពន្យារពេលលុបចោលជើងហោះហើររវាងប្រទេសសិង្ហបុរី និងទីក្រុងឌូបៃ រហូតដល់ថ្ងៃទី២៧ ខែមីនា ឆ្នាំ២០២៧។ ក្រុមហ៊ុនអាកាសចរណ៍ Singapore Airlines គឺជាក្រុមហ៊ុនអាកាសចរណ៍ជាតិរបស់ប្រទេសសិង្ហបុរី។ ការលុបចោលនេះប៉ះពាល់ដល់ជើងហោះហើរ SQ494 ពីសិង្ហបុរីទៅឌូបៃ និងជើងហោះហើរ SQ495 ពីឌូបៃមកសិង្ហបុរី។ ក្រុមហ៊ុនអាកាសចរណ៍នេះបានធ្វើការសម្រេចចិត្តបែបនេះ ដោយសារតែស្ថានការណ៍ភូមិសាស្ត្រនយោបាយនៅមជ្ឈិមបូព៌ា។",
+      "brief_en": "Singapore Airlines has extended the cancellation of its flights between Singapore and Dubai until March 27, 2027. Singapore Airlines is the national flag carrier airline of Singapore. The cancellations affect flight SQ494 from Singapore to Dubai and flight SQ495 from Dubai to Singapore. The airline made this decision due to the geopolitical situation in the Middle East.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
       "published": "2026-12-15T07:48:53+00:00"
+    },
+    {
+      "key": "f15786aaaf",
+      "lang": "km",
+      "title": "រដ្ឋមន្ត្រីកិច្ចការនារី អញ្ជើញសម្ពោធដាក់ឱ្យដំណើរការជាផ្លូវការ «ថ្នាលអភិវឌ្ឍសហគ្រិនភាពស្ត្រីក្នុងតំបន់មេគង្គ-ឡានឆាង» ដើម្បីរួមគ្នាតភ្ជាប់ចំណេះដឹង និងបណ្តាញការធ្វើអាជីវកម្មរបស់សហគ្រិនស្ត្រី",
+      "outlets": 2,
+      "topics": [
+        "people"
+      ],
+      "countries": [
+        "cambodia",
+        "vietnam",
+        "laos",
+        "myanmar"
+      ],
+      "official": true,
+      "latest": "2026-12-15T11:16:57+00:00",
+      "first": "2026-12-15T11:16:57+00:00",
+      "refs": [
+        {
+          "source": "CNC",
+          "title": "រដ្ឋមន្ត្រីកិច្ចការនារី អញ្ជើញសម្ពោធដាក់ឱ្យដំណើរការជាផ្លូវការ «ថ្នាលអភិវឌ្ឍសហគ្រិនភាពស្ត្រីក្នុងតំបន់មេគង្គ-ឡានឆាង» ដើម្បីរួមគ្នាតភ្ជាប់ចំណេះដឹង និងបណ្តាញការធ្វើអាជីវកម្មរបស់សហគ្រិនស្ត្រី",
+          "link": "https://t.me/cnc_hotnews/131065"
+        },
+        {
+          "source": "TVK",
+          "title": "កម្ពុជាសម្ពោធដាក់ឱ្យដំណើរការជាផ្លូវការ «ថ្នាលអភិវឌ្ឍសហគ្រិនភាពស្ត្រីក្នុងតំបន់មេគង្គ-ឡានឆាង»",
+          "link": "https://t.me/TVKCambodia/143744",
+          "snip": "អានអត្ថបទពេញ 🔗 JOIN TVK ﻿"
+        }
+      ],
+      "media": [
+        {
+          "type": "photo",
+          "link": "https://t.me/cnc_hotnews/131065",
+          "source": "CNC",
+          "published": "2026-12-15T11:16:57+00:00"
+        }
+      ],
+      "region": "cambodia",
+      "global": false,
+      "bg_km": "កិច្ចសហប្រតិបត្តិការមេគង្គ-ឡានឆាង គឺជាក្របខ័ណ្ឌតំបន់ដែលរួមមានប្រទេសចិន និងប្រទេសនៅអាស៊ីអាគ្នេយ៍ចំនួនប្រាំតាមដងទន្លេមេគង្គ។",
+      "bg_en": "The Lancang-Mekong Cooperation is a regional framework involving China and five Southeast Asian nations along the Mekong River.",
+      "title_km": "កម្ពុជាសម្ពោធដាក់ឱ្យដំណើរការជាផ្លូវការនូវ «ថ្នាលអភិវឌ្ឍសហគ្រិនភាពស្ត្រីក្នុងតំបន់មេគង្គ-ឡានឆាង»",
+      "title_en": "Cambodia Officially Launches Mekong-Lancang Women's Entrepreneurship Development Platform",
+      "brief_km": "រដ្ឋមន្ត្រីកិច្ចការនារី បានអញ្ជើញជាអធិបតីក្នុងពិធីសម្ពោធដាក់ឱ្យដំណើរការជាផ្លូវការនូវថ្នាលតំបន់ថ្មីមួយ ដើម្បីគាំទ្រដល់សហគ្រិនស្ត្រី។ កិច្ចសហប្រតិបត្តិការមេគង្គ-ឡានឆាង គឺជាក្របខ័ណ្ឌតំបន់ដែលរួមមានប្រទេសចិន និងប្រទេសនៅអាស៊ីអាគ្នេយ៍ចំនួនប្រាំតាមដងទន្លេមេគង្គ។ ថ្នាលនេះមានគោលបំណងរួមគ្នាតភ្ជាប់ចំណេះដឹង និងបណ្តាញការធ្វើអាជីវកម្មរបស់សហគ្រិនស្ត្រី។ ដោយសារកម្ពុជាស្ថិតនៅក្នុងតំបន់មេគង្គ សហគ្រិនស្ត្រីនៅក្នុងប្រទេសអាចទទួលបានអត្ថប្រយោជន៍ពីការផ្លាស់ប្តូរចំណេះដឹង និងបណ្តាញពាណិជ្ជកម្មតាមរយៈថ្នាលតំបន់នេះ។",
+      "brief_en": "The Minister of Women's Affairs presided over the official launching ceremony of a new regional platform to support women entrepreneurs. The Lancang-Mekong Cooperation is a regional framework involving China and five Southeast Asian nations along the Mekong River. The platform aims to jointly connect knowledge and business networks of women entrepreneurs. As Cambodia is located in the Mekong region, local women entrepreneurs can benefit from shared knowledge and business connections through this regional initiative.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "business network meeting",
+      "published": "2026-12-15T11:48:55+00:00"
+    },
+    {
+      "key": "188f627a0e",
+      "lang": "km",
+      "title": "អបអរសាទរកម្ពុជា ដែលថ្នាល verify.gov.kh ឈ្នះពានរង្វាន់សេវាសាធារណៈអង្គការសហប្រជាជាតិ ឆ្នាំ២០២៦។",
+      "outlets": 3,
+      "topics": [
+        "people"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "official": true,
+      "latest": "2026-12-15T11:07:48+00:00",
+      "first": "2026-12-15T11:07:48+00:00",
+      "refs": [
+        {
+          "source": "Post Khmer",
+          "title": "អបអរសាទរកម្ពុជា ដែលថ្នាល verify.gov.kh ឈ្នះពានរង្វាន់សេវាសាធារណៈអង្គការសហប្រជាជាតិ ឆ្នាំ២០២៦។",
+          "link": "https://t.me/khmerpost/55600",
+          "snip": "ថ្នាល verify.gov.kh គឺជាស្នាដៃនវានុវត្តន៍ដ៏លេចធ្លោមួយដែលត្រូវបានស្រាវជ្រាវ និងអភិវឌ្ឍឡើងដោយកូនខ្មែរ ក្នុងគោលដៅពង្រឹងទំនុកចិត្ត ភាពត្រឹមត្រូវ និងប្រសិទ្ធភាពខ្ពស់លើការផ្តល់សេវាសាធារណៈតាមប្រព័ន្ធឌីជីថល។…"
+        },
+        {
+          "source": "TVK",
+          "title": "អបអរសាទរកម្ពុជា ដែលថ្នាល verify.gov.kh ឈ្នះពានរង្វាន់សេវាសាធារណៈអង្គការសហប្រជាជាតិ ឆ្នាំ២០២៦។",
+          "link": "https://t.me/TVKCambodia/143750",
+          "snip": "ថ្នាល verify.gov.kh គឺជាស្នាដៃនវានុវត្តន៍ដ៏លេចធ្លោមួយដែលត្រូវបានស្រាវជ្រាវ និងអភិវឌ្ឍឡើងដោយកូនខ្មែរ ក្នុងគោលដៅពង្រឹងទំនុកចិត្ត ភាពត្រឹមត្រូវ និងប្រសិទ្ធភាពខ្ពស់លើការផ្តល់សេវាសាធារណៈតាមប្រព័ន្ធឌីជីថល។…"
+        },
+        {
+          "source": "BTV",
+          "title": "អបអរសាទរកម្ពុជា ដែលថ្នាល verify.gov.kh ឈ្នះពានរង្វាន់សេវាសាធារណៈអង្គការសហប្រជាជាតិ ឆ្នាំ២០២៦។",
+          "link": "https://www.youtube.com/watch?v=gwEuxySBvAM"
+        }
+      ],
+      "media": [
+        {
+          "type": "video",
+          "link": "https://www.youtube.com/watch?v=gwEuxySBvAM",
+          "source": "BTV",
+          "published": "2026-12-15T10:47:26+00:00"
+        }
+      ],
+      "region": "cambodia",
+      "global": false,
+      "bg_km": "ពានរង្វាន់សេវាសាធារណៈអង្គការសហប្រជាជាតិ ទទួលស្គាល់នវានុវត្តន៍ និងភាពឆ្នើមក្នុងការផ្តល់សេវាសាធារណៈនៅទូទាំងពិភពលោក។",
+      "bg_en": "The United Nations Public Service Award recognizes innovation and excellence in public service delivery globally.",
+      "title_km": "ថ្នាល verify.gov.kh របស់កម្ពុជា ឈ្នះពានរង្វាន់សេវាសាធារណៈអង្គការសហប្រជាជាតិ ឆ្នាំ២០២៦",
+      "title_en": "Cambodia's verify.gov.kh Wins 2026 UN Public Service Award",
+      "brief_km": "ថ្នាល verify.gov.kh របស់កម្ពុជា បានឈ្នះពានរង្វាន់សេវាសាធារណៈអង្គការសហប្រជាជាតិ ឆ្នាំ២០២៦។ ពានរង្វាន់សេវាសាធារណៈអង្គការសហប្រជាជាតិ ទទួលស្គាល់នវានុវត្តន៍ និងភាពឆ្នើមក្នុងការផ្តល់សេវាសាធារណៈនៅទូទាំងពិភពលោក។ ថ្នាលឌីជីថលនេះ ត្រូវបានស្រាវជ្រាវ និងអភិវឌ្ឍឡើងដោយកូនខ្មែរ ដើម្បីពង្រឹងការផ្តល់សេវាសាធារណៈតាមប្រព័ន្ធឌីជីថល។ ការបង្កើតថ្នាលនេះ មានគោលដៅពង្រឹងទំនុកចិត្ត ភាពត្រឹមត្រូវ និងប្រសិទ្ធភាពខ្ពស់លើការផ្តល់សេវាសាធារណៈ។ លោកស្រី Doreen Bogdan-Martin អគ្គលេខាធិការនៃសហភាពទូរគមនាគមន៍អន្តរជាតិ (ITU) ក៏បានថ្លែងសារអបអរសាទរចំពោះសមិទ្ធផលនេះផងដែរ។",
+      "brief_en": "Cambodia's verify.gov.kh platform has won the 2026 United Nations Public Service Award. The United Nations Public Service Award recognizes innovation and excellence in public service delivery globally. The digital platform was researched and developed by Cambodians to improve digital public services. It aims to strengthen trust, accuracy, and high efficiency in delivering public services. Doreen Bogdan-Martin, Secretary-General of the International Telecommunication Union (ITU), also delivered remarks regarding the achievement.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "digital document verification",
+      "published": "2026-12-15T11:48:55+00:00"
     },
     {
       "key": "1f7878da2b",
@@ -96,6 +201,151 @@
       "photo_words": "none",
       "photo_tried": 5,
       "published": "2026-12-15T07:48:53+00:00"
+    },
+    {
+      "key": "2ccac5b324",
+      "lang": "en",
+      "title": "AWS and Singapore EDB Sign MOU for Additional 100MW Data Centre Capacity",
+      "outlets": 8,
+      "topics": [
+        "invest"
+      ],
+      "countries": [
+        "singapore"
+      ],
+      "official": false,
+      "latest": "2026-12-15T08:32:54+00:00",
+      "first": "2026-12-14T20:03:45+00:00",
+      "refs": [
+        {
+          "source": "INDiplomacy",
+          "title": "AWS and Singapore EDB Sign MOU for Additional 100MW Data Centre Capacity",
+          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOLXZHeUJYUE1WRkhpTHlqUnpOU1cxb2dISll3NmNMa09NclItM2FXUUFuUUY0VlRScDZJYTctNnVhR2dzdkZxZ3hiT3JzZW9JSDl4YjE2d2lXcHJJMGFTQVVFYXdsZ092ZnhzTzdGczZnVExRYXRhcHpBZGYxUUZOaEN6dVpzcjNGbVB3bUlaYzZITHg4aE5kVVFfZlZrSENVUU5QbU13ZlYzNG1h?oc=5"
+        },
+        {
+          "source": "CEO Insights Asia",
+          "title": "AWS, Singapore EDB Propose 100 MW Data Centre Capacity Expansion",
+          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQYXNhblYtNUp4VGwyM3h1ZUROc3FVWlJTbkhyRFQxeEQ3UktPRmswWkw3VEZUQWwyV2wxbVVqWUEwbDNSa0NGblNBQ2NrQk04SnJmRWZNMVI4Vm51MzhLYXhOcm0talU0UWhWLWFaNS1MalRkOENPZ2U0VlRGaE9DaGVhUmJhOGtpWGRfaklMb0poajRxZ3hkV1lRTGYxMFJoQ1JiZFpNUnAwVGN0Um9Pb2U5TFZHY0k?oc=5"
+        },
+        {
+          "source": "www.tokenpost.com",
+          "title": "AWS and Singapore’s EDB Sign MOU for Proposed 100MW of Data Center Capacity",
+          "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5CZ0ZOSjFvVkxUZi1uSncwel9FVjZEek1JUkw2dTRYYTJGYzJ3X2pTeE4tY09OU0pwRlNsV2ROYlQwRG9FZkVrd2phNXYxVFYyVGU5Y19MVW4?oc=5"
+        },
+        {
+          "source": "ET Datacenters",
+          "title": "AWS and EDB propose 100 MW data center allocation in Singapore",
+          "link": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxNc1dLVVFCek5Rbl9CRmdIYTJRUGxtSmE2SVRTRjE5XzBMV3RMbzNfZWRvRnlORTNIbjVoSkEwMWxzVTdfNDc1YlRaTDU0MVhuVEgtR2VJQ25aY3Y4Zks3aVpGNnFmTE50UkpHLWRSem9RSDd6NWpMTkhFYnBQZUZDaG9rREhuMDJGaFJJTTFIZUFnc1ZiUDFIaEtHUGJ3Y0F5TndIeWdVeWtnZDB6ZmVQMWxDMjdwX3QtWW5iM2dwa2k0RnRwYXczTlRzbEZOTEdWLWZLWFhYUnNSMVc5aFhxbTlWbDMyeENtMnU0WEtyUE9UVFFtbmlJVkJVY3dLVDdlYWh4bkVwcmVOZHhSTTZPMHMzeUVSN1E5RkRsY1RReWFXcXhTOVJESdIB8gFBVV95cUxQSTNsQjE3dVhNd3h6cnVTNGs2UmlqbzZ3bmlsUThTMk1hZUNmNFE2REUtai1sSUNRU2lsakNBb1JhbUM0X3U1aTJnaHFVTlRXY0p3MDNSaWJDVGpDVlJZVGV2TlkySnlGbmtfb3g1ZkQ3NE5qU3V4ZTI4NlVTbWF5dkZuRFNmZzU0V0wxRmkyS1ZRaEJhNG5IMEdSZ0lxdVkxZzlndEN6d1NfODdBcXJvRGRBemd2aWNmbFQyOVRpUW9mcVQ0VEZ5M2NlRzdhM2I2SDRfWWRmZEQ0dFdBaGJnanM1QkJxek9pR0tZYk1wamZWQQ?oc=5"
+        },
+        {
+          "source": "Data Centre Magazine",
+          "title": "AWS Secures 100MW Data Centre Capacity in Singapore",
+          "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNWC0wSG5kaktNM1B2RWFRU2Yxd05RaFVVTVlhblM5ak9vamptQVQxNHZTc0JKYmtqYkU0MDhPdkNmbVp3OEZQUGt6ajJPYTU4Rlo1VG02bjJheXJ1b2NTcUE2a3lvSzBELWFqYVFuSnBYdTUyejlOMGVrS2NJZnJTRzRaRUZRUEZQd3pyeVE2cDFTZXJMUFJKY0VneHJzZkVZa3N2MnA3TQ?oc=5"
+        },
+        {
+          "source": "The Straits Times",
+          "title": "Amazon Web Services looks to add 100MW of data centre capacity in Singapore",
+          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOSlVDZThqRFlpQ2tLYkk3aS1xWFhPTXVrZVh1eE9xMVB4QWlOdS1CYkZsYVdPZjFBMDdDbXVaOHNNVUpIck5tc3dDc1JnZk1yQmRYbkxObGRjSHlKQzNBR19Db3JDenJJUGxJWi1nRmhhNVBFX0JTT0dqVS1DRi1rU19Mb1J1WVFYN0Z5TDFkX1dXYjRpdWU3bzNQMmJNdw?oc=5"
+        },
+        {
+          "source": "W.Media",
+          "title": "AWS and EDB agree on proposed 100 MW data center allocation in Singapore",
+          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQdmozWXVUOHJldzF5UmNKUmhiU2ZrOFlqSlJNdE1nVkxlaFpFVm1LcG9Tel9hM054TGpfbFQ5bC1sWnpZOWo2TWlCVzR1RFdwZWppS1FzQXlOM3lRbUFSMEEwcFZwZWlIR2cxLXdUTTVHeGR4UnJHTGhzZUM2NEhwa3Jsa1JfX1JSRmNJZEtMcFM4bVU?oc=5"
+        },
+        {
+          "source": "The Malaysian Reserve",
+          "title": "AWS and EDB sign Memorandum of Understanding on proposed 100MW of new data centre capacity in Singapore",
+          "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPcHI2Yjlvd2daNDN2Ni1pSnZ2SlA5eEljVURfajMtYlJmTkNiMklPTFhtY1UyOFRmUjZtR01id0JnVk0tMTUwNDVYSDUzcVZaT2hFbU5EcHM5UGpnQ09vV0R3ZVVyTXNGYWl1aHE3Vi05SHZDcGxGdjRrZ1A4ZFNzeUNnODUtMTBta1R6R3BCbUpKUmNXQkZWM2RqV1JRbzRzcjBPNEI5ZnFHSjBvXzgxenZ6UTRJQnBFMUl2WWp3eHpOOXJUejFvUWs1TU1jOU1uTDRhbnY5NHdVMldhNXhPVw?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "merged": [
+        "21b67ec398",
+        "a95c1dbc78",
+        "d00c999637"
+      ],
+      "updated": "2026-12-15T02:06:39+00:00",
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1594915440248-1e419eba6611?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8N3x8ZGF0YSUyMGNlbnRlciUyMHNlcnZlcnxlbnwxfDB8fHwxNzk3MjkyNjg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/fiber-optic-cables-in-network-switch-eVWWr6nmDf8?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Kirill Sh",
+        "author_page": "https://unsplash.com/@kirill2020?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "Fiber optic cables connected to a network switch in a server rack",
+        "kind": "topic",
+        "words": "data center server",
+        "v": 5
+      },
+      "photo_words": "data center server",
+      "photo_tried": 5,
+      "title_km": "AWS និង EDB របស់សិង្ហបុរី ចុះ MOU លើគម្រោងសមត្ថភាពមជ្ឈមណ្ឌលទិន្នន័យ ១០០ មេហ្គាវ៉ាត់",
+      "title_en": "AWS and Singapore's EDB Sign MOU for Proposed 100MW Data Centre Capacity",
+      "brief_km": "ក្រុមហ៊ុន Amazon Web Services (AWS ដែលជាក្រុមហ៊ុនសេវាកម្មក្លោដរបស់អាមេរិក) និងក្រុមប្រឹក្សាអភិវឌ្ឍន៍សេដ្ឋកិច្ចសិង្ហបុរី (EDB) បានចុះហត្ថលេខាលើអនុស្សរណៈនៃការយោគយល់គ្នា។ មជ្ឈមណ្ឌលទិន្នន័យ គឺជាទីតាំងដែលផ្ទុកប្រព័ន្ធកុំព្យូទ័រ និងហេដ្ឋារចនាសម្ព័ន្ធសម្រាប់រក្សាទុក និងដំណើរការទិន្នន័យឌីជីថល។ កិច្ចព្រមព្រៀងនេះស្នើឡើងនូវការបែងចែកសមត្ថភាពមជ្ឈមណ្ឌលទិន្នន័យថ្មីចំនួន ១០០ មេហ្គាវ៉ាត់ នៅក្នុងប្រទេសសិង្ហបុរី។ គម្រោងនេះអនុញ្ញាតឱ្យ AWS ពង្រីកសមត្ថភាពមជ្ឈមណ្ឌលទិន្នន័យរបស់ខ្លួនបន្ថែមទៀតនៅក្នុងប្រទេសដែនកោះមួយនេះ។ ប្រទេសសិង្ហបុរីគឺជាសមាជិកអាស៊ាន ដូច្នេះការកើនឡើងសមត្ថភាពមជ្ឈមណ្ឌលទិន្នន័យនេះ អាចជួយគាំទ្រដល់សេវាឌីជីថលនៅទូទាំងតំបន់អាស៊ីអាគ្នេយ៍។",
+      "brief_en": "Amazon Web Services (AWS, a US cloud computing company) and Singapore's Economic Development Board (EDB) have signed a Memorandum of Understanding. Data centres are facilities that house computer systems and infrastructure to store and process digital data. The agreement proposes allocating 100 megawatts of new data centre capacity in Singapore. The move allows AWS to expand its data centre infrastructure in the island nation. Singapore is a member of ASEAN, so increased data centre capacity in the country may support digital services across Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-14T23:51:09+00:00"
+    },
+    {
+      "key": "fecf1c3558",
+      "lang": "en",
+      "title": "ASEAN and China Launch Three Joint Green Vehicle Deliverables at Automotive Dialogue in Jakarta",
+      "outlets": 2,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "indonesia",
+        "asean"
+      ],
+      "official": false,
+      "latest": "2026-12-15T08:32:54+00:00",
+      "first": "2026-12-15T08:32:54+00:00",
+      "refs": [
+        {
+          "source": "INDiplomacy",
+          "title": "ASEAN and China Launch Three Joint Green Vehicle Deliverables at Automotive Dialogue in Jakarta",
+          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOcnRDREI0a21yMDNHaEo3RGhBNjdzUHkyYkZ0SXNsRHRRc01KTWlhejl0ZVlQWXBEWkJ3V1NrWk4teE05a0dMSFhPWU1vcVRQVHlzcFQwNEF1elozelRvUGxyS0JKVzJlR3RNOHdnaVdNaXRFbGdQVTZDRndhWVpTc3k3Rkh0N2RBQWNESEZTZTR1RVRGd2JOcHYyYUNGM0VNWVFueFloUnMyLVhSaVBrMWUtX2REOVVPT011TTdzVXp4VUNzMzU4dHE1VQ?oc=5"
+        },
+        {
+          "source": "ASEAN Main Portal",
+          "title": "Three Joint Deliverables launched under ASEAN-China Green Vehicle Initiative at 8th Automotive Dialogue",
+          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQZGItVjRJZ2ZMUUpsb2pZaHEzUElEWU5RdmJJU2dXX1RZRWVfQkUxUUkyVmVhZ3FEcXp1bFktejlGbU50VWdfa2c2WlVRQk5zbzZWcS1EbnZ4alNDUm5MZk1BY1RKajIyeFhuZG55VWZJTFVQSnkyV2YwZkVOcEJFLXI1c0xXRnZ2bnVMMnlUVmx2RVY2V2lSYmsyWk10QTZZaGNQSGJheFQ4a1ZBTmNJYVNjMVR5MnEzVjFOZHVkSQ?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "bg_km": "អាស៊ាន គឺជាអង្គការក្នុងតំបន់នៃប្រទេសចំនួន ១០ នៅអាស៊ីអាគ្នេយ៍ ដែលលើកកម្ពស់កិច្ចសហប្រតិបត្តិការសេដ្ឋកិច្ច និងនយោបាយរវាងរដ្ឋសមាជិក។",
+      "bg_en": "ASEAN is a regional organization of ten Southeast Asian nations that promotes economic and political cooperation among its members.",
+      "title_km": "អាស៊ាន និងចិន ចាប់ផ្ដើមលទ្ធផលរួមគ្នាចំនួន ៣ នៃយានយន្តបៃតងនៅទីក្រុងហ្សាការតា",
+      "title_en": "ASEAN and China Launch Three Joint Green Vehicle Deliverables in Jakarta",
+      "brief_km": "អាស៊ាន និងចិនបានដាក់ឱ្យប្រើប្រាស់នូវលទ្ធផលរួមគ្នាចំនួន ៣ ក្រោមគំនិតផ្តួចផ្តើមយានយន្តបៃតង អាស៊ាន-ចិន។ អាស៊ាន គឺជាអង្គការក្នុងតំបន់នៃប្រទេសចំនួន ១០ នៅអាស៊ីអាគ្នេយ៍ ដែលលើកកម្ពស់កិច្ចសហប្រតិបត្តិការសេដ្ឋកិច្ច និងនយោបាយរវាងរដ្ឋសមាជិក។ ការប្រកាសនេះត្រូវបានធ្វើឡើងនៅក្នុងកិច្ចសន្ទនាយានយន្តលើកទី ៨ ដែលបានរៀបចំឡើងនៅក្នុងទីក្រុងហ្សាការតា។ ដោយសារកម្ពុជាជាសមាជិកអាស៊ាន គំនិតផ្តួចផ្តើមក្នុងតំបន់នេះអាចមានឥទ្ធិពលលើគោលនយោបាយ ឬការអភិវឌ្ឍយានយន្តបៃតងនៅក្នុងប្រទេសកម្ពុជា។",
+      "brief_en": "ASEAN and China have launched three joint deliverables under the ASEAN-China Green Vehicle Initiative. ASEAN is a regional organization of ten Southeast Asian nations that promotes economic and political cooperation among its members. The announcement was made during the 8th Automotive Dialogue held in Jakarta. As Cambodia is an ASEAN member, this regional initiative can affect green vehicle policies or development in Cambodia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "electric car charging",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1639302610362-4c86747e8680?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NXx8ZWxlY3RyaWMlMjBjYXIlMjBjaGFyZ2luZ3xlbnwxfDB8fHwxNzk3MzM1NjEyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/an-electric-car-plugged-in-to-a-charging-station-mfqj3ZSs_h0?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Eren Goldman",
+        "author_page": "https://unsplash.com/@erengoldman?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "an electric car plugged in to a charging station",
+        "kind": "topic",
+        "words": "electric car charging",
+        "v": 5
+      },
+      "published": "2026-12-15T11:48:55+00:00"
     },
     {
       "key": "03f65ebc3f",
@@ -272,17 +522,6 @@
       "media": [],
       "region": "asia",
       "global": false,
-      "bg_km": "អាជ្ញាធររូបិយវត្ថុសិង្ហបុរី គឺជាធនាគារកណ្តាល និងជាអាជ្ញាធរគ្រប់គ្រងវិស័យហិរញ្ញវត្ថុរបស់ប្រទេសសិង្ហបុរី។",
-      "bg_en": "The Monetary Authority of Singapore is the central bank and financial regulatory authority of Singapore.",
-      "title_km": "អ្នកសេដ្ឋកិច្ចតម្លើងការព្យាករណ៍កំណើនសេដ្ឋកិច្ចសិង្ហបុរីនៅក្នុងការស្ទង់មតិរបស់ធនាគារកណ្តាល",
-      "title_en": "Economists Raise Singapore Growth Forecasts in Central Bank Survey",
-      "brief_km": "យោងតាមការស្ទង់មតិមួយរបស់អាជ្ញាធររូបិយវត្ថុសិង្ហបុរី អ្នកសេដ្ឋកិច្ចបានដំឡើងការព្យាករណ៍កំណើនសេដ្ឋកិច្ចពេញមួយឆ្នាំ ២០២៦ របស់ប្រទេសសិង្ហបុរីទៅ ៦% បន្ទាប់ពីទទួលបានទិន្នន័យត្រីមាសទី ៣។ អាជ្ញាធររូបិយវត្ថុសិង្ហបុរី គឺជាធនាគារកណ្តាល និងជាអាជ្ញាធរគ្រប់គ្រងវិស័យហិរញ្ញវត្ថុរបស់ប្រទេសសិង្ហបុរី។ ការស្ទង់មតិនេះបានបង្ហាញថា ការព្យាករណ៍កំណើនសម្រាប់ឆ្នាំ ២០២៧ ត្រូវបានដំឡើងពី ៣,១% ទៅ ៣,៨%។ អ្នកសេដ្ឋកិច្ចក៏បានកាត់បន្ថយការព្យាករណ៍អំពីអតិផរណាសម្រាប់ប្រទេសសិង្ហបុរីផងដែរ។ ទោះជាយ៉ាងណា ក្រុមអ្នកសេដ្ឋកិច្ចបានចង្អុលបង្ហាញថា ការផ្ទុះឡើងនៃពពុះបច្ចេកវិទ្យាបញ្ញាសិប្បនិម្មិតគឺជាហានិភ័យចម្បងមួយ។",
-      "brief_en": "Economists raised Singapore's full-year 2026 growth forecast to 6% following third-quarter data, according to a Monetary Authority of Singapore survey. The Monetary Authority of Singapore is the central bank and financial regulatory authority of Singapore. The survey showed that the 2027 growth forecast was raised from 3.1% to 3.8%. Economists also lowered their inflation projections for Singapore. However, economists flagged a potential burst in the artificial intelligence bubble as a key risk.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "singapore city skyline",
-      "photo_tried": 5,
       "photo": {
         "src": "https://images.unsplash.com/photo-1768117173988-5ebfdde4fdd3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8M3x8c2luZ2Fwb3JlJTIwY2l0eSUyMHNreWxpbmV8ZW58MXwwfHx8MTc5NzMyMTQxNHww&ixlib=rb-4.1.0&q=80&w=1080",
         "page": "https://unsplash.com/photos/merlion-statue-with-singapore-skyline-and-blue-sky-XutfMpjHEqY?utm_source=khmer_asian_news&utm_medium=referral",
@@ -296,6 +535,15 @@
         "words": "singapore city skyline",
         "v": 5
       },
+      "photo_words": "singapore city skyline",
+      "photo_tried": 5,
+      "title_km": "អ្នកសេដ្ឋកិច្ចតម្លើងការព្យាករណ៍កំណើនសេដ្ឋកិច្ចសិង្ហបុរីនៅក្នុងការស្ទង់មតិរបស់ធនាគារកណ្តាល",
+      "title_en": "Economists Raise Singapore Growth Forecasts in Central Bank Survey",
+      "brief_km": "យោងតាមការស្ទង់មតិមួយរបស់អាជ្ញាធររូបិយវត្ថុសិង្ហបុរី អ្នកសេដ្ឋកិច្ចបានដំឡើងការព្យាករណ៍កំណើនសេដ្ឋកិច្ចពេញមួយឆ្នាំ ២០២៦ របស់ប្រទេសសិង្ហបុរីទៅ ៦% បន្ទាប់ពីទទួលបានទិន្នន័យត្រីមាសទី ៣។ អាជ្ញាធររូបិយវត្ថុសិង្ហបុរី គឺជាធនាគារកណ្តាល និងជាអាជ្ញាធរគ្រប់គ្រងវិស័យហិរញ្ញវត្ថុរបស់ប្រទេសសិង្ហបុរី។ ការស្ទង់មតិនេះបានបង្ហាញថា ការព្យាករណ៍កំណើនសម្រាប់ឆ្នាំ ២០២៧ ត្រូវបានដំឡើងពី ៣,១% ទៅ ៣,៨%។ អ្នកសេដ្ឋកិច្ចក៏បានកាត់បន្ថយការព្យាករណ៍អំពីអតិផរណាសម្រាប់ប្រទេសសិង្ហបុរីផងដែរ។ ទោះជាយ៉ាងណា ក្រុមអ្នកសេដ្ឋកិច្ចបានចង្អុលបង្ហាញថា ការផ្ទុះឡើងនៃពពុះបច្ចេកវិទ្យាបញ្ញាសិប្បនិម្មិតគឺជាហានិភ័យចម្បងមួយ។",
+      "brief_en": "Economists raised Singapore's full-year 2026 growth forecast to 6% following third-quarter data, according to a Monetary Authority of Singapore survey. The Monetary Authority of Singapore is the central bank and financial regulatory authority of Singapore. The survey showed that the 2027 growth forecast was raised from 3.1% to 3.8%. Economists also lowered their inflation projections for Singapore. However, economists flagged a potential burst in the artificial intelligence bubble as a key risk.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
       "published": "2026-12-15T07:48:53+00:00"
     },
     {
@@ -595,19 +843,13 @@
         "vietnam"
       ],
       "official": false,
-      "latest": "2026-12-15T07:05:00+00:00",
+      "latest": "2026-12-15T11:30:09+00:00",
       "first": "2026-12-13T07:08:15+00:00",
       "refs": [
         {
           "source": "Digg",
           "title": "Vietnam to zero out tariffs on US industrial goods, Greer says—but what will the US charge?",
           "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1oZHZlN2dTZXBTVzllclhVZGE4cDBpekF2RFRVWVJzWkxlcXpFRG5pNzI5WnhFNm5KR2RuRHRlMjByYkVZX3J4cWZDMzM3YU41ZVE?oc=5"
-        },
-        {
-          "source": "BigGo Finance",
-          "title": "US-Vietnam Trade Deal Finalized: Vietnam Zeroes Out Tariffs on Industrial Goods in Exchange for 20% US Cap",
-          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB4ZFBMQXAwY1hsbDFYNE13R0dCWTdmUnBNMkZCc3lUejhRS1V2NGhCc09Tb3ZVTmtOWEZxQ3FlQTh1dW5uRTltNjJLUEx5VkVQeElhamY0U01JZEcyTWN5d1FFMHlmbmt5enhGVkZYckVXT3RZQnc?oc=5",
-          "weak": true
         },
         {
           "source": "CEO Magazyn",
@@ -618,6 +860,12 @@
           "source": "Reuters",
           "title": "Vietnam to cut tariffs on US industrial goods to zero, US trade chief says",
           "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNY3Fra2lfZkx4YU5Ub3JwNUIwSDhMXzhFR1dTYkc5cC1tWnBQWUkzcHFxclcyVUt5azhTTXdOdGpJQkpPMXBTLTFiak5HYmlTM1lmanZkSGhaMkxuZHJEaFBHZEUxMTB2bG1PdGJha3YtZ0FVQ2NjSnFYQVdxclFXSG9yMTN3M19UNTdncFV6RzVwUVhEOWZaWnl4WXBqbEZ6MmRHODlsNmFhblFoaUVudDk3WGExd1lrdGRR?oc=5"
+        },
+        {
+          "source": "BigGo Finance",
+          "title": "US-Vietnam Trade Deal Finalized: Vietnam Zeroes Out Tariffs on Industrial Goods in Exchange for 20% US Cap",
+          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB4ZFBMQXAwY1hsbDFYNE13R0dCWTdmUnBNMkZCc3lUejhRS1V2NGhCc09Tb3ZVTmtOWEZxQ3FlQTh1dW5uRTltNjJLUEx5VkVQeElhamY0U01JZEcyTWN5d1FFMHlmbmt5enhGVkZYckVXT3RZQnc?oc=5",
+          "weak": true
         },
         {
           "source": "Manufacturing.net",
@@ -649,10 +897,13 @@
       "merged": [
         "443f9f6a4c",
         "5a8194c1b5",
+        "82c9a34472",
         "9b86f4fa79",
+        "d1b08297b5",
         "d99cbda44c",
         "f1c79c4d15"
       ],
+      "updated": "2026-12-15T11:30:09+00:00",
       "photo": {
         "src": "https://images.unsplash.com/photo-1605745341112-85968b19335b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8Y2FyZ28lMjBjb250YWluZXIlMjBzaGlwfGVufDF8MHx8fDE3OTY2Nzc2MTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
         "page": "https://unsplash.com/photos/blue-and-red-cargo-ship-on-sea-during-daytime-jOqJbvo1P9g?utm_source=khmer_asian_news&utm_medium=referral",
@@ -675,96 +926,7 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "published": "2026-12-13T07:48:48+00:00",
-      "updated": "2026-12-15T07:05:00+00:00"
-    },
-    {
-      "key": "2ccac5b324",
-      "lang": "en",
-      "title": "AWS, Singapore EDB Propose 100 MW Data Centre Capacity Expansion",
-      "outlets": 8,
-      "topics": [
-        "invest"
-      ],
-      "countries": [
-        "singapore"
-      ],
-      "official": false,
-      "latest": "2026-12-15T02:06:39+00:00",
-      "first": "2026-12-14T20:03:45+00:00",
-      "refs": [
-        {
-          "source": "CEO Insights Asia",
-          "title": "AWS, Singapore EDB Propose 100 MW Data Centre Capacity Expansion",
-          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQYXNhblYtNUp4VGwyM3h1ZUROc3FVWlJTbkhyRFQxeEQ3UktPRmswWkw3VEZUQWwyV2wxbVVqWUEwbDNSa0NGblNBQ2NrQk04SnJmRWZNMVI4Vm51MzhLYXhOcm0talU0UWhWLWFaNS1MalRkOENPZ2U0VlRGaE9DaGVhUmJhOGtpWGRfaklMb0poajRxZ3hkV1lRTGYxMFJoQ1JiZFpNUnAwVGN0Um9Pb2U5TFZHY0k?oc=5"
-        },
-        {
-          "source": "www.tokenpost.com",
-          "title": "AWS and Singapore’s EDB Sign MOU for Proposed 100MW of Data Center Capacity",
-          "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5CZ0ZOSjFvVkxUZi1uSncwel9FVjZEek1JUkw2dTRYYTJGYzJ3X2pTeE4tY09OU0pwRlNsV2ROYlQwRG9FZkVrd2phNXYxVFYyVGU5Y19MVW4?oc=5"
-        },
-        {
-          "source": "Data Centre Magazine",
-          "title": "AWS Secures 100MW Data Centre Capacity in Singapore",
-          "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNWC0wSG5kaktNM1B2RWFRU2Yxd05RaFVVTVlhblM5ak9vamptQVQxNHZTc0JKYmtqYkU0MDhPdkNmbVp3OEZQUGt6ajJPYTU4Rlo1VG02bjJheXJ1b2NTcUE2a3lvSzBELWFqYVFuSnBYdTUyejlOMGVrS2NJZnJTRzRaRUZRUEZQd3pyeVE2cDFTZXJMUFJKY0VneHJzZkVZa3N2MnA3TQ?oc=5"
-        },
-        {
-          "source": "The Straits Times",
-          "title": "Amazon Web Services looks to add 100MW of data centre capacity in Singapore",
-          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOSlVDZThqRFlpQ2tLYkk3aS1xWFhPTXVrZVh1eE9xMVB4QWlOdS1CYkZsYVdPZjFBMDdDbXVaOHNNVUpIck5tc3dDc1JnZk1yQmRYbkxObGRjSHlKQzNBR19Db3JDenJJUGxJWi1nRmhhNVBFX0JTT0dqVS1DRi1rU19Mb1J1WVFYN0Z5TDFkX1dXYjRpdWU3bzNQMmJNdw?oc=5"
-        },
-        {
-          "source": "ET Datacenters",
-          "title": "AWS and EDB propose 100 MW data center allocation in Singapore",
-          "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQd3BCS3hFUElROHAzOGRxZ3ZyQWdxenV4UGI0OFNhQnNRWXRtLXB2bkZ3M3hIVmlDOWdrV3N0dXF4SzI4MFpzUEZKdGRYODVyX2ZXQUV3WnR6WTh1U3JqNEo0VWVxZXkzRjVOVllqNWp2cExJcVpvSExUYktnTWdLU0ctd2o0NGhycDNFbTg2QnFSelhQLXVobk5VRU9VQVRRdmliM2x3NTJLMWtuRzVUck9GcTF2TTl4ODZ1eUhjUTV3eDRXWjBOc0w4VlJVMGRUaXJvRFBPLUhtc3ktQkVYRlh4aHJfUThJMm90MtIB8gFBVV95cUxQSTNsQjE3dVhNd3h6cnVTNGs2UmlqbzZ3bmlsUThTMk1hZUNmNFE2REUtai1sSUNRU2lsakNBb1JhbUM0X3U1aTJnaHFVTlRXY0p3MDNSaWJDVGpDVlJZVGV2TlkySnlGbmtfb3g1ZkQ3NE5qU3V4ZTI4NlVTbWF5dkZuRFNmZzU0V0wxRmkyS1ZRaEJhNG5IMEdSZ0lxdVkxZzlndEN6d1NfODdBcXJvRGRBemd2aWNmbFQyOVRpUW9mcVQ0VEZ5M2NlRzdhM2I2SDRfWWRmZEQ0dFdBaGJnanM1QkJxek9pR0tZYk1wamZWQQ?oc=5"
-        },
-        {
-          "source": "W.Media",
-          "title": "AWS and EDB agree on proposed 100 MW data center allocation in Singapore",
-          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQdmozWXVUOHJldzF5UmNKUmhiU2ZrOFlqSlJNdE1nVkxlaFpFVm1LcG9Tel9hM054TGpfbFQ5bC1sWnpZOWo2TWlCVzR1RFdwZWppS1FzQXlOM3lRbUFSMEEwcFZwZWlIR2cxLXdUTTVHeGR4UnJHTGhzZUM2NEhwa3Jsa1JfX1JSRmNJZEtMcFM4bVU?oc=5"
-        },
-        {
-          "source": "The Malaysian Reserve",
-          "title": "AWS and EDB sign Memorandum of Understanding on proposed 100MW of new data centre capacity in Singapore",
-          "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPcHI2Yjlvd2daNDN2Ni1pSnZ2SlA5eEljVURfajMtYlJmTkNiMklPTFhtY1UyOFRmUjZtR01id0JnVk0tMTUwNDVYSDUzcVZaT2hFbU5EcHM5UGpnQ09vV0R3ZVVyTXNGYWl1aHE3Vi05SHZDcGxGdjRrZ1A4ZFNzeUNnODUtMTBta1R6R3BCbUpKUmNXQkZWM2RqV1JRbzRzcjBPNEI5ZnFHSjBvXzgxenZ6UTRJQnBFMUl2WWp3eHpOOXJUejFvUWs1TU1jOU1uTDRhbnY5NHdVMldhNXhPVw?oc=5"
-        },
-        {
-          "source": "TNGlobal",
-          "title": "Singapore's EDB, Amazon Web Services plans 100 MW data center",
-          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOYjhpT2EtTE5rM3FRY2pmMVhzbTVLMkZzTU9sN3lOZ0pfSExjWGJTdFlwTTNoUVdKTDhtY0lkUXhtVFdnMlBRTV9hRHFTNEkzRXhuQmwzR1cyMGYyQ0c4VTVfOXBhSHFXSHN6OG9wOVY0cTNWVzBFTDE0VGdOcjdjT1pZWDJEM1E1cWdZM18wSUFhTTMxV205N1o3WQ?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "merged": [
-        "a95c1dbc78",
-        "d00c999637"
-      ],
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1594915440248-1e419eba6611?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8N3x8ZGF0YSUyMGNlbnRlciUyMHNlcnZlcnxlbnwxfDB8fHwxNzk3MjkyNjg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/fiber-optic-cables-in-network-switch-eVWWr6nmDf8?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Kirill Sh",
-        "author_page": "https://unsplash.com/@kirill2020?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "Fiber optic cables connected to a network switch in a server rack",
-        "kind": "topic",
-        "words": "data center server",
-        "v": 5
-      },
-      "photo_words": "data center server",
-      "photo_tried": 5,
-      "title_km": "AWS និង EDB របស់សិង្ហបុរី ចុះ MOU លើគម្រោងសមត្ថភាពមជ្ឈមណ្ឌលទិន្នន័យ ១០០ មេហ្គាវ៉ាត់",
-      "title_en": "AWS and Singapore's EDB Sign MOU for Proposed 100MW Data Centre Capacity",
-      "brief_km": "ក្រុមហ៊ុន Amazon Web Services (AWS ដែលជាក្រុមហ៊ុនសេវាកម្មក្លោដរបស់អាមេរិក) និងក្រុមប្រឹក្សាអភិវឌ្ឍន៍សេដ្ឋកិច្ចសិង្ហបុរី (EDB) បានចុះហត្ថលេខាលើអនុស្សរណៈនៃការយោគយល់គ្នា។ មជ្ឈមណ្ឌលទិន្នន័យ គឺជាទីតាំងដែលផ្ទុកប្រព័ន្ធកុំព្យូទ័រ និងហេដ្ឋារចនាសម្ព័ន្ធសម្រាប់រក្សាទុក និងដំណើរការទិន្នន័យឌីជីថល។ កិច្ចព្រមព្រៀងនេះស្នើឡើងនូវការបែងចែកសមត្ថភាពមជ្ឈមណ្ឌលទិន្នន័យថ្មីចំនួន ១០០ មេហ្គាវ៉ាត់ នៅក្នុងប្រទេសសិង្ហបុរី។ គម្រោងនេះអនុញ្ញាតឱ្យ AWS ពង្រីកសមត្ថភាពមជ្ឈមណ្ឌលទិន្នន័យរបស់ខ្លួនបន្ថែមទៀតនៅក្នុងប្រទេសដែនកោះមួយនេះ។ ប្រទេសសិង្ហបុរីគឺជាសមាជិកអាស៊ាន ដូច្នេះការកើនឡើងសមត្ថភាពមជ្ឈមណ្ឌលទិន្នន័យនេះ អាចជួយគាំទ្រដល់សេវាឌីជីថលនៅទូទាំងតំបន់អាស៊ីអាគ្នេយ៍។",
-      "brief_en": "Amazon Web Services (AWS, a US cloud computing company) and Singapore's Economic Development Board (EDB) have signed a Memorandum of Understanding. Data centres are facilities that house computer systems and infrastructure to store and process digital data. The agreement proposes allocating 100 megawatts of new data centre capacity in Singapore. The move allows AWS to expand its data centre infrastructure in the island nation. Singapore is a member of ASEAN, so increased data centre capacity in the country may support digital services across Southeast Asia.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-14T23:51:09+00:00",
-      "updated": "2026-12-15T02:06:39+00:00"
+      "published": "2026-12-13T07:48:48+00:00"
     },
     {
       "key": "5e65e17030",
@@ -9156,5 +9318,5 @@
       "photo_tried": 5
     }
   ],
-  "new": 6
+  "new": 3
 }
