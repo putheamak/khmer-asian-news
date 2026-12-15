@@ -852,3 +852,8 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   taprom.com, www, taprom.pages.dev and (during the move) the old address.
 - Telegram sign-in: Mak sets @BotFather /setdomain → taprom.com. Readers sign in once again on taprom.com; the installed
   app opens taprom.com — reinstalling once from taprom.com gives the cleanest app.
+- 15 Dec 12:00 — FIXED a move-day break: Cloudflare Pages sends /index.html on to "/" (GitHub did not). The service
+  worker saved that redirect, and a browser refuses a saved redirect as the page → the 2nd visit / installed app could
+  not open taprom.com (ERR_FAILED). Now the page is fetched at "/", redirects are stored as the final page only
+  (sw.js clean()), cache kan-v3. Local check: tools/local/check_sw_redirect.py (fails before the fix, passes after).
+- www.taprom.com: needs its own Custom domain in the Pages project (had no DNS record at 11:55).

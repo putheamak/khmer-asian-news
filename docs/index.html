@@ -2404,7 +2404,7 @@ if(LIVE&&"serviceWorker" in navigator)navigator.serviceWorker.addEventListener("
  if(d.type==="fresh"&&/watch\.json/.test(d.url||""))fetch("watch.json?net=1",{cache:"no-cache"}).then(r=>r.json()).then(j=>{if(j&&j.picks){W=j;if(view==="watch")render()}}).catch(()=>{})});
 if(LIVE&&"serviceWorker" in navigator)try{navigator.serviceWorker.startMessages()}catch(e){}
 let VER=null,NEWVER=false;
-async function checkVersion(){try{const r=await fetch(location.pathname.replace(/[^/]*$/,"")+"index.html",{method:"HEAD",cache:"no-cache"});
+async function checkVersion(){try{const r=await fetch(location.pathname.replace(/[^/]*$/,""),{method:"HEAD",cache:"no-cache"});
  const v=r.headers.get("etag")||r.headers.get("last-modified");if(!v)return;if(VER===null)VER=v;else if(v!==VER)NEWVER=true}catch(e){}}
 function saveSpot(){try{sessionStorage.setItem("kan_spot",JSON.stringify({view,feed,topicF,thread:thread&&!/^by-/.test(thread)?thread:null,profileId,pageId,y:scrollY,t:Date.now()}))}catch(e){}}
 function updateNow(){saveSpot();location.reload()}
