@@ -161,6 +161,17 @@ with sync_playwright() as p:
                 report.append({"view": "trips-" + tag, "failed": str(e)[:200], "errors": errs})
                 pg.screenshot(path=str(out / f"trips-{tag}-failed.png"))
             ctx.close()
+    # Taprom (15 Dec): the old address and www. must land on the same page at https://taprom.com
+    if not os.environ.get("ONLY") or "taprom" in os.environ["ONLY"] or "trips" in os.environ["ONLY"]:
+        ctx = browsers["std"].new_context(viewport={"width": 412, "height": 915}, is_mobile=True)
+        pg = ctx.new_page(); res = {}
+        for src in ("https://putheamak.github.io/khmer-asian-news/about.html", "https://www.taprom.com/policy.html", "https://taprom.com/"):
+            try:
+                pg.goto(src, wait_until="load"); pg.wait_for_timeout(2500)
+                res[src] = {"landed": pg.url, "posts": pg.locator("article.post").count() if pg.url.rstrip("/").endswith("taprom.com") else None}
+            except Exception as e:
+                res[src] = {"failed": str(e)[:120]}
+        report.append({"view": "taprom-addresses", **res}); ctx.close()
     for x in browsers.values():
         x.close()
 print(json.dumps(report, ensure_ascii=False, indent=1))
