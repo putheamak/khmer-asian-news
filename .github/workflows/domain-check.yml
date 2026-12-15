@@ -1,16 +1,17 @@
 name: Domain check (read only)
-# Taprom (15 Dec): what the internet sees for taprom.com — nameservers, addresses, HTTPS answer. Changes nothing.
+# Taprom (15 Dec): what the internet sees for taprom.com — addresses, HTTPS, and which visitors Cloudflare lets in.
 on: workflow_dispatch
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for d in taprom.com www.taprom.com; do
-            echo "== $d"; echo "NS (Google): $(dig +short NS taprom.com @8.8.8.8 | tr '\n' ' ')"
-            echo "A  (Google): $(dig +short A $d @8.8.8.8 | tr '\n' ' ')   A (Cloudflare 1.1.1.1): $(dig +short A $d @1.1.1.1 | tr '\n' ' ')   A (runner): $(dig +short A $d | tr '\n' ' ')"
-            curl -sS -o /dev/null -w "HTTPS: %{http_code} → %{redirect_url} (ssl verify %{ssl_verify_result})\n" --max-time 20 "https://$d/" || echo "HTTPS failed"
-            curl -sS -o /dev/null -w "HTTP:  %{http_code} → %{redirect_url}\n" --max-time 20 "http://$d/" || echo "HTTP failed"
+          for d in taprom.com www.taprom.com; do echo "== $d A: $(dig +short A $d @1.1.1.1 | tr '\n' ' ')"; done
+          for ua in "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131 Mobile Safari/537.36" \
+                    "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)" "TelegramBot (like TwitterBot)" \
+                    "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" "Mozilla/5.0 (compatible; bingbot/2.0)" \
+                    "Twitterbot/1.0" "Python-urllib/3.12" "curl/8.5"; do
+            for path in "" "s/test" "cards/site.jpg" "bayon.json" "radar-new.json"; do
+              printf "%-4s %-28s %s\n" "$(curl -s -o /dev/null -w '%{http_code}' -A "$ua" --max-time 20 "https://taprom.com/$path")" "/$path" "${ua:0:40}"
+            done
           done
-          echo "== taprom.pages.dev"; curl -sS -o /dev/null -w "HTTPS: %{http_code}\n" --max-time 20 https://taprom.pages.dev/ || true
-          echo "== old address"; curl -sS -o /dev/null -w "HTTPS: %{http_code}\n" --max-time 20 https://putheamak.github.io/khmer-asian-news/ || true
