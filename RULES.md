@@ -941,3 +941,18 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Khmer wording added (Mak may correct): «ចែករំលែកវីដេអូ», «កំពុងរៀបចំវីដេអូ…», «វីដេអូរួចរាល់ — ចុចម្តងទៀត»,
   «បានទាញយកវីដេអូ — បង្ហោះវានៅ Facebook, TikTok…», «មិនអាចចែករំលែកវីដេអូបានទេ».
 - Server tests: the two share-link tests still expected the old github.io card address → now taprom.com (15 Dec move).
+
+## 16 Dec 15:59 (Mak, video from Facebook's browser) — links straight to the post, sign-in brings readers back, stay signed in
+- Opening a shared link must go STRAIGHT to the post: no Home on the way (Mak saw Home for a moment, then the post, in
+  Facebook's browser). The grey loading cards stay until the linked post is ready (linkWait); Home only if it is not
+  found within 8 s. Tested: before = Home with 6 posts, then the post; now = loading cards, then the post.
+- After signing in (or signing up) the reader comes BACK to the post they were reading, to discuss it. The place is kept
+  when the sign-in box opens (15 min). Inside Facebook/Messenger/Instagram/TikTok/LINE/Zalo browsers Telegram's window
+  cannot answer the page, so there sign-in uses Telegram's redirect (taprom.com/?tgback=1&…) and finishes on the site.
+  The first profile set-up no longer jumps to the reader's own page — they stay on the post (own page only when they
+  signed in from «គណនីខ្ញុំ»).
+- Readers STAY signed in (Mak: "it left by itself"). Cause: any failed check (weak connection, phone waking up offline,
+  slow server) deleted the saved sign-in. Now it is forgotten ONLY when the server says it is no longer valid; otherwise
+  it is kept and checked again in 15 s. A sign-in in use renews itself: 60 days from the LAST visit (like Facebook).
+  Not a security problem: the sign-in is a random key kept only on that phone; «ចាកចេញ» (sign out) and deleting the
+  account still end it at once, and the editor's ban ends all of a reader's sign-ins.

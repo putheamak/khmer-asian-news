@@ -342,7 +342,13 @@ async function currentUser(req, env) {
   return env.DB.prepare(`SELECT u.*, pr.bio, pr.updated AS setup_at, bd.kind AS badge, cs.adult FROM sessions s JOIN users u ON u.id = s.user_id
       LEFT JOIN profiles pr ON pr.user_id = u.id LEFT JOIN badges bd ON bd.user_id = u.id LEFT JOIN consents cs ON cs.user_id = u.id
       WHERE s.token = ? AND s.expires > ?`)
-    .bind(token, now()).first();
+    .bind(token, now()).first().then(async (u) => {
+      // 16 Dec (Mak: "it left by itself"): a sign-in that is being used renews itself — 60 days from the last visit,
+      // like Facebook. Written at most once a day per sign-in (cheap).
+      if (u) await env.DB.prepare("UPDATE sessions SET expires = ? WHERE token = ? AND expires < ?")
+        .bind(now() + SESSION_DAYS * DAY, token, now() + (SESSION_DAYS - 1) * DAY).run().catch(() => {});
+      return u;
+    });
 }
 
 async function logout(req, env) {

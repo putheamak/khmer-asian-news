@@ -1535,7 +1535,14 @@ function modChatsHTML(){if(!MCHATS)return `<p class="empty">…</p>`;const h=MCH
    <div class="mmsgs">${(x.messages||[]).map(m=>`<p><b>${esc(m.name)}:</b> ${linkify(m.text)} <span class="muted small">${esc(ago(m.created*1000))}${m.status!=="sent"?" · "+esc(m.status):""}</span></p>`).join("")}</div></div>
    <div class="annbtns"><button class="pbtn ghost" data-mchat="report:${x.id}:done">${esc(t("mChatDone"))}</button>${(x.people||[]).map(p=>`<button class="pbtn ghost" data-mu="${p.id}">${esc(p.name)}</button>`).join("")}</div></div>`).join(""):"")}
 async function loadModChats(){try{MCHATS=await api("/api/mod/chats")}catch(e){MCHATS={held:[],reports:[]}}}
-async function loadMe(){try{ME=(await api("/api/me")).user}catch(e){ME=null}FOLLOW=new Set((ME&&ME.following)||[]);FOLLOWP=new Set((ME&&ME.following_pages)||[]);setTimeout(paintBell,0);if(!ME&&!TEST&&SESSION){SESSION=null;try{localStorage.removeItem("kan_session");localStorage.removeItem("kan_snap")}catch(e){}}}
+/* 16 Dec (Mak: readers were signed out "by itself"): the sign-in is forgotten ONLY when the server says it is no longer
+   valid ({user:null} or 401). A weak connection, the phone waking up offline or a slow server keeps the reader signed
+   in (what the phone knew stays) and the check is tried again in 15 s. */
+let MERETRY=null;
+async function loadMe(){let gone=false;try{const u=(await api("/api/me")).user;ME=u||null;gone=!u}catch(e){if(e&&(e.status===401||e.status===403))gone=true,ME=null;
+  else if(SESSION&&!TEST){clearTimeout(MERETRY);MERETRY=setTimeout(()=>loadMe().then(()=>{if(ME){patchAllActs();render()}}),15000)}}
+ FOLLOW=new Set((ME&&ME.following)||[]);FOLLOWP=new Set((ME&&ME.following_pages)||[]);setTimeout(paintBell,0);
+ if(gone&&!TEST&&SESSION){SESSION=null;try{localStorage.removeItem("kan_session");localStorage.removeItem("kan_snap")}catch(e){}}}
 async function loadFeed(){try{UPOSTS=(await api("/api/feed")).posts||[]}catch(e){UPOSTS=[]}}
 async function loadMod(){if(ME&&MYPAGES===null)loadMyPages();   // «Post as» needs my Pages (Part 2)
  if(!(ME&&ME.editor))return;loadModPages();try{const r=await api("/api/mod");MODQ=r.posts||[];MODC=r.comments||[]}catch(e){MODQ=[];MODC=[]}}
@@ -1546,9 +1553,24 @@ async function loadMyReposts(){if(!ME)return;try{const r=await api("/api/users/"
 function goMyPage(){profileId=ME.id;view="profile";thread=null;topicF=null;PTAB=null;PROF=PROFC[ME.id]||null;render();scrollTo(0,0);loadProfile(ME.id).then(()=>{if(view==="profile"&&String(profileId)===String(ME.id))render()})}
 // set up once, right after the first sign-in; what the reader was doing (writing a post) comes back afterwards
 function askSetup(){if(!ME||ME.setup||(CMP&&CMP.kind==="setup"))return;const next=CMP&&CMP.kind!=="signin"?CMP:null;CMP={kind:"setup",next,name:ME.name||"",bio:""};drawComposer()}
+/* 16 Dec 15:59 (Mak: after signing in, readers landed on Home and lost the post they wanted to discuss): the place is
+   remembered when the sign-in box opens and the reader is brought back to it after signing in (15 min). Inside the
+   Facebook/Messenger/Instagram/TikTok… browsers Telegram's window cannot answer the page, so there Telegram sends the
+   reader back to taprom.com/?tgback=1&… and the sign-in finishes on the site. */
+const INAPP=/FBAN|FBAV|FB_IAB|FBLC|FBIOS|Messenger|Instagram|Line\/|TikTok|musical_ly|Bytedance|Zalo|KAKAOTALK|; wv\)/i.test(navigator.userAgent||"");
+function signBackSave(){try{localStorage.setItem("kan_signback",JSON.stringify({view,thread:thread&&!/^by-/.test(thread)?thread:null,profileId,pageId,y:scrollY,t:Date.now()}))}catch(e){}}
+function signBack(){let sb=null;try{sb=JSON.parse(localStorage.getItem("kan_signback")||"null");localStorage.removeItem("kan_signback")}catch(e){}
+ if(!sb||Date.now()-sb.t>900000)return false;
+ if(sb.thread){if(thread===sb.thread)return false;if(/^u\d{1,12}$/.test(sb.thread)){openUPost(sb.thread);return true}
+  if(POSTS.some(x=>x.id===sb.thread)){view=sb.view||view;thread=sb.thread;render();scrollTo(0,0);return true}return false}
+ if(sb.view&&sb.view!==view&&["home","talk","feeds","saved","bayon","watch","trips"].includes(sb.view)){view=sb.view;render();scrollTo(0,sb.y||0);return true}
+ return false}
+function tgBackIn(){const qs=new URLSearchParams(location.search);if(!qs.get("tgback"))return;
+ const u={};["id","first_name","last_name","username","photo_url","auth_date","hash"].forEach(k=>{if(qs.get(k)!==null)u[k]=qs.get(k)});
+ history.replaceState(null,"",location.pathname+(location.hash||""));if(u.id&&u.hash)window.kanTgAuth(u)}
 window.kanTgAuth=async u=>{try{const r=await fetch(API+"/api/auth/telegram",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(u)});const d=await r.json();if(!r.ok)throw new Error(d.error);
  SESSION=d.token;localStorage.setItem("kan_session",SESSION);ME=d.user;await loadMod();if(CMP){CMP.need=false;if(CMP.kind==="signin")CMP=null;drawComposer()}toast(t("pSignedIn"));loadMyReposts().then(()=>patchAllActs());
- if(!ME.setup)askSetup();else if(AFTER_SIGN==="mypage"){AFTER_SIGN=null;goMyPage();return}render()}catch(e){toast(t("pSignFail"))}};
+ const moved=AFTER_SIGN==="mypage"?false:signBack();if(!ME.setup)askSetup();else if(AFTER_SIGN==="mypage"){AFTER_SIGN=null;goMyPage();return}if(!moved)render()}catch(e){toast(t("pSignFail"))}};
 const BKINDS=["journalist","official","business","organisation"];
 function vbadge(u){return u&&u.badge?`<span class="vbadge" title="${esc(t("bdgVer"))}">✔ ${esc(t("bdg_"+u.badge))}</span>`:""}
 function avatar(u){if(u&&u.photo)return `<img class="uav" src="${esc(u.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
@@ -1838,9 +1860,13 @@ document.addEventListener("click",e=>{if(e.target.closest(".pmw"))return;if(docu
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenus()});
 /* A shared link to a reader's post (16 Dec, Mak: the Messi link opened Home): wait for the readers' posts; a post older
    than the 50 newest is fetched on its own. Then the post opens, like any story link. */
+// 16 Dec 15:59 (Mak's video: Home showed for a moment, then the post): while the linked post is fetched the grey
+// loading cards stay (BOOTING), so the reader goes straight to the post. Not found within 8 s → Home.
+function linkWait(job){BOOTING=true;const stop=setTimeout(()=>{if(BOOTING){BOOTING=false;render()}},8000);
+ return job.finally(()=>{clearTimeout(stop);if(BOOTING){BOOTING=false;render();scrollTo(0,0)}})}
 async function openUPost(h){try{await postsIn}catch(e){}let p=UPOSTS.find(x=>"u"+x.id===h);
  if(!p){try{p=(await api("/api/posts/"+h.slice(1))).post}catch(e){p=null}if(p&&!UPOSTS.some(x=>x.id===p.id))UPOSTS.push(p)}
- if(!p)return;upAP(p);thread=h;render();scrollTo(0,0)}
+ if(!p)return;upAP(p);thread=h;BOOTING=false;render();scrollTo(0,0)}
 const UPM={};   // reader posts as action targets: id "u<number>" (comments, likes, saves, share link)
 function upAP(p){const id="u"+p.id;return UPM[id]=Object.assign(UPM[id]||{},{id,acc:"user",up:p,km:{s:p.text||"",h:p.text||""},en:{s:p.text||"",h:p.text||""}})}
 // #hashtags in reader posts (Khmer or Latin letters): tap one to see every post with it (Mak, 6 Dec)
@@ -1901,7 +1927,9 @@ async function saveSetup(){const n=(document.getElementById("suName")||{}).value
  if([...n.trim()].length<2){toast(t("suShort"));return}const ad=ME.adult||!!(document.getElementById("suAdult")||{}).checked;if(!ad){toast(t("adultNeed"));return}
  CMP.busy=true;CMP.name=n;CMP.bio=b;CMP.adult=true;drawComposer();
  try{const r=await api("/api/me",{method:"PATCH",body:{name:n.trim(),bio:b.trim(),adult:true}});ME=r.user;syncMe();const next=CMP.next,first=!CMP.edit;CMP=next||null;drawComposer();toast(t("suDone"));
-  AFTER_SIGN=null;if(!next&&first)return goMyPage();if(view==="profile"&&profileId===ME.id){await loadProfile(ME.id)}render()}
+  // 16 Dec (Mak): after the first set-up the reader STAYS on the post they were reading (to discuss it); their own
+  // page opens only if they signed in from «គណនីខ្ញុំ»
+  const wantMy=AFTER_SIGN==="mypage";AFTER_SIGN=null;if(!next&&first&&wantMy)return goMyPage();if(view==="profile"&&profileId===ME.id){await loadProfile(ME.id)}render()}
  catch(e){CMP.busy=false;drawComposer();toast(e.message||t("cFail"))}}
 const u0name=u=>(u&&u.name)||t("someone");
 function seditHTML(){const c=CMP;const f=(id,lbl,v,rows)=>`<label class="lbl" for="${id}">${esc(lbl)}</label>${rows?`<textarea id="${id}" class="cin" rows="${rows}">${esc(v)}</textarea>`:`<input id="${id}" class="cin" value="${esc(v)}">`}`;
@@ -1980,7 +2008,8 @@ function editComposer(p){CMP={kind:p.kind||"post",link:p.link||"",text:p.text||"
 function drawComposer(){let host=document.getElementById("cmpHost");if(!host){host=document.createElement("div");host.id="cmpHost";document.body.appendChild(host)}
  host.innerHTML=composerHTML();document.body.classList.toggle("noscroll",!!CMP);
  if(CMP&&!ME&&!TEST&&TG_BOT){const box=document.getElementById("tgLogin");const sc=document.createElement("script");sc.async=true;sc.src="https://telegram.org/js/telegram-widget.js?22";
-  sc.setAttribute("data-telegram-login",TG_BOT);sc.setAttribute("data-size","large");sc.setAttribute("data-radius","12");sc.setAttribute("data-onauth","kanTgAuth(user)");sc.setAttribute("data-request-access","write");box.appendChild(sc)}
+  signBackSave();sc.setAttribute("data-telegram-login",TG_BOT);sc.setAttribute("data-size","large");sc.setAttribute("data-radius","12");
+  if(INAPP)sc.setAttribute("data-auth-url",location.origin+location.pathname+"?tgback=1");else sc.setAttribute("data-onauth","kanTgAuth(user)");sc.setAttribute("data-request-access","write");box.appendChild(sc)}
  const f=document.getElementById(CMP&&CMP.kind==="setup"?"suName":CMP&&CMP.showLink&&!CMP.link?"cLink":"cTxt");if(f&&!(CMP.kind==="setup"&&matchMedia("(pointer:coarse)").matches))f.focus()}
 async function sendPost(){const link=((document.getElementById("cLink")||{}).value||"").trim();const text=(document.getElementById("cTxt")||{}).value||"";
  if(link&&!platformOf(link)){toast(t("pBadLink"));return}const m=CMP.media;if(m&&m.busy)return;
@@ -2426,9 +2455,9 @@ const postsIn=initPosts(true);
 // with a snapshot the feed is drawn as soon as the stories file is in (it comes from the phone's copy: instant)
 Promise.race([Promise.all(SNAP?[radarIn,sportIn]:[radarIn,postsIn,sportIn]),new Promise(r=>setTimeout(r,SNAP?1200:4000))]).then(()=>{BOOTING=false;
  {const h=decodeURIComponent(location.hash.slice(1));if(h&&POSTS.some(x=>x.id===h))thread=h;
-  else if(/^r/.test(h)&&oldWaiting())loadOld().then(()=>{if(POSTS.some(x=>x.id===h)){thread=h;render()}});
-  else if(/^u\d{1,12}$/.test(h))openUPost(h);
-  else if(/^by-[\w-]{11}$/.test(h)){view="bayon";loadBayon().then(()=>{history.replaceState(null,"",location.pathname+location.search);byxOpenId(h.slice(3))})}}render();shareIn();SIG0=screenSig();
+  else if(/^r/.test(h)&&oldWaiting())linkWait(loadOld().then(()=>{if(POSTS.some(x=>x.id===h)){thread=h;BOOTING=false;render();scrollTo(0,0)}}));
+  else if(/^u\d{1,12}$/.test(h))linkWait(openUPost(h));
+  else if(/^by-[\w-]{11}$/.test(h)){view="bayon";loadBayon().then(()=>{history.replaceState(null,"",location.pathname+location.search);byxOpenId(h.slice(3))})}}render();shareIn();SIG0=screenSig();tgBackIn();
  // Facebook's player starts loading now if the feed has Facebook posts (saves 1–2 s when the first one comes into view)
  if(UPOSTS.some(p=>/facebook\.com|fb\.watch/.test(p.link||"")))(window.requestIdleCallback||setTimeout)(()=>fbSDK().catch(()=>{}));
  Promise.all([radarIn,postsIn,sportIn]).then(()=>{if(!BOOTED)return;if(screenSig()===SIG0){patchAllActs();POSTS.forEach(p=>{if(p.key)patchTop(p)});paintBell();return}
