@@ -922,3 +922,22 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Bayon channels from Mak: Tifo Football by The Athletic = @Tifo (A, sport knowledge; highlights/live/"vs" still
   skipped); Boston Dynamics stays A; The Diary Of A CEO @TheDiaryOfACEO (B — long interviews where some guests make
   health/money claims; Mak may move it to A).
+
+## 16 Dec 15:01 (Mak) — app updates, share links open the post, sharing like Facebook/TikTok
+- Installed app on computer/tablet (Mak: did not update without F5; the phone did): a new site version is now switched in
+  by itself when the reader is idle 30 s (not writing, not typing, no video playing, not full screen) or when the
+  window gets focus again; the new page is put in the app's copy FIRST, then the app reloads at the same place.
+- Share links must open THE POST, never Home (Mak: the Messi link went to Home). Cause: at start-up the link's
+  "#u<number>" was checked before the readers' posts were in, and only the 50 newest are loaded. Now the site waits for
+  them and fetches an older post on its own (GET /api/posts/<id>, public posts only). Same for every shared post.
+- RULE (Mak): a video uploaded on the site is shared out AS A VIDEO. Share → «▶ ចែករំលែកវីដេអូ» gives the video file
+  itself to the phone's/computer's share menu (Facebook, TikTok, Telegram… post it as their own video); where a browser
+  cannot share files, the video is downloaded to post by hand. The /s/ link page also carries og:video (apps that play a
+  video link show it as a video; Facebook does not play other sites' video links — it shows the picture).
+- RULE (Mak) — REPLACES the 9 Dec rule for these posts: a post that shows someone's Facebook/TikTok/Instagram/YouTube/X/
+  Telegram/Bluesky/Threads post is shared OUT (Facebook, Telegram, phone share menu) with THAT post's own link, so the app
+  shows its own video/photo "the same as Facebook, TikTok… do it". «ចម្លងតំណ» (copy link) still gives our taprom.com
+  link with our card. Photo/words posts and AI summaries keep our card.
+- Khmer wording added (Mak may correct): «ចែករំលែកវីដេអូ», «កំពុងរៀបចំវីដេអូ…», «វីដេអូរួចរាល់ — ចុចម្តងទៀត»,
+  «បានទាញយកវីដេអូ — បង្ហោះវានៅ Facebook, TikTok…», «មិនអាចចែករំលែកវីដេអូបានទេ».
+- Server tests: the two share-link tests still expected the old github.io card address → now taprom.com (15 Dec move).

@@ -310,7 +310,7 @@ test("share links: preview cards for Facebook/Telegram, people go straight to th
   assert.equal(fb.status, 200);
   const page = await fb.text();
   assert.match(page, /<meta property="og:title" content="Phnom Penh night market opens on the riverside &lt;b&gt; — Mak"/);
-  assert.match(page, /og:image" content="https:\/\/putheamak\.github\.io\/khmer-asian-news\/cards\/site\.jpg"/);
+  assert.match(page, /og:image" content="https:\/\/taprom\.com\/cards\/site\.jpg"/);
   assert.match(page, new RegExp(`og:url" content="[^"]*/s/u${id}\\?`));
   const person = await fetch(`${BASE}/s/u${id}`, { headers: { "User-Agent": "Mozilla/5.0 (Linux; Android 14)" }, redirect: "manual" });
   assert.equal(person.status, 302);
@@ -351,7 +351,7 @@ test("a shared Telegram/Facebook/Bluesky post: preview apps get OUR card page, n
   assert.equal(bot.status, 200);                                     // no more 301 to the original's own preview
   const html = await bot.text();
   assert.match(html, /<meta property="og:url" content="[^"]*\/s\/u\d+/);        // the shared link stays ours
-  assert.match(html, /og:image" content="https:\/\/putheamak\.github\.io\/khmer-asian-news\/cards\//);   // our card template
+  assert.match(html, /og:image" content="https:\/\/taprom\.com\/cards\//);   // our card template
   assert.match(html, /og:title" content="Worth reading — Mak"/);
   assert.doesNotMatch(html, /og:image" content="https:\/\/(t\.me|cdn|scontent)/);   // never the original's photo
   const person = await fetch(`${BASE}/s/u${id}`, { headers: { "User-Agent": "Mozilla/5.0" }, redirect: "manual" });
@@ -631,4 +631,27 @@ test("posting a Facebook share link never keeps the reader waiting (speed, 10 De
   assert.ok([201, 200].includes(r.status), JSON.stringify(r.data));
   assert.ok(ms < 4500, `took ${ms} ms`);
   assert.ok(r.data.post && r.data.post.id);
+});
+
+test("16 Dec: a shared link to an older post opens it (GET /api/posts/:id); an uploaded video is offered as a video", async (t) => {
+  const ed = await signIn(1001, "Mak");
+  const post = (await api("/api/posts", { method: "POST", token: ed, body: { text: "Old post " + run } })).data.post;
+  const one = await api(`/api/posts/${post.id}`);
+  assert.equal(one.status, 200); assert.equal(one.data.post.id, post.id); assert.equal(one.data.post.text, "Old post " + run);
+  assert.equal((await api(`/api/posts/99999999`)).status, 404);
+  const rd = await api(`/api/posts/${post.id}`, { method: "DELETE", token: ed });
+  assert.ok(rd.status < 300);
+  assert.equal((await api(`/api/posts/${post.id}`)).status, 404);                 // removed posts are not shown
+  const health = await (await fetch(`${BASE}/api/health`)).json();
+  if (!health.media) return t.skip("file storage (R2) not connected here");
+  const mp4 = new Uint8Array(4096); mp4.set([0, 0, 0, 0x18, 0x66, 0x74, 0x79, 0x70, 0x6d, 0x70, 0x34, 0x32], 0);
+  const upr = await fetch(`${BASE}/api/upload`, { method: "POST", headers: { Authorization: `Bearer ${ed}`, "Content-Type": "video/mp4" }, body: mp4 });
+  if (!upr.ok) return t.skip("test video refused by the upload check: " + upr.status);
+  const u = await upr.json();
+  const vp = (await api("/api/posts", { method: "POST", token: ed, body: { text: "My video " + run, media_key: u.key } })).data.post;
+  const page = await (await fetch(`${BASE}/s/u${vp.id}`, { headers: { "User-Agent": "facebookexternalhit/1.1" } })).text();
+  assert.match(page, /og:type" content="video\.other"/);
+  assert.match(page, new RegExp(`og:video" content="[^"]*/m/${u.key.replace(/[./]/g, "\\$&")}"`));
+  const human = await fetch(`${BASE}/s/u${vp.id}`, { redirect: "manual" });
+  assert.equal(human.status, 302); assert.match(human.headers.get("location"), new RegExp(`#u${vp.id}$`));   // people go to the post itself
 });

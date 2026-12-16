@@ -165,6 +165,7 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   if (m === "POST" && p === "/api/auth/telegram") return signInTelegram(req, env);
   if (m === "POST" && p === "/api/auth/sms") throw fail("SMS sign-in is not available yet; please sign in with Telegram", 501);
   if (m === "GET" && p === "/api/feed" && !url.searchParams.get("following")) return feed(url, env);
+  if (m === "GET" && (mm0 = p.match(/^\/api\/posts\/(\d{1,12})$/))) return onePost(env, +mm0[1]);   // a shared link to an older post (16 Dec)
   if (m === "GET" && p === "/api/announcements") return announcements(env);
   if (m === "GET" && p === "/api/story-flags") return storyFlags(env);
   if (m === "GET" && p === "/api/counts") return counts(env);
@@ -467,6 +468,14 @@ async function feed(url, env) {
     : env.DB.prepare(`${POST_SQL} WHERE p.status = 'public' AND u.banned = 0 AND ${PAGE_OK} AND p.created < ? ORDER BY p.created DESC LIMIT 50`).bind(before);
   const { results } = await q.all();
   return json({ posts: results.map((r) => shape(r, env)) });
+}
+
+// One public post by its number (16 Dec, Mak: a shared link opened Home instead of the post — older posts are not in
+// the 50 newest of /api/feed). Same rules as the feed: public, not banned, Page live.
+async function onePost(env, id) {
+  const r = await env.DB.prepare(`${POST_SQL} WHERE p.id = ? AND p.status = 'public' AND u.banned = 0 AND ${PAGE_OK}`).bind(id).first();
+  if (!r) throw fail("not found", 404);
+  return json({ post: shape(r, env) });
 }
 
 async function profile(req, env, id) {
@@ -1267,7 +1276,7 @@ async function shareInfo(req, env, id, en) {
     }
   } else if ((mm = id.match(/^u(\d{1,12})$/))) {
     // a post made as a Page carries the Page's name, never the admin's (Part 2)
-    const row = await env.DB.prepare(`SELECT p.id, p.text, p.link, p.platform, COALESCE(pg.name_km, u.name) AS name, (SELECT key FROM uploads WHERE post_id = p.id AND type = 'image' LIMIT 1) AS img,
+    const row = await env.DB.prepare(`SELECT p.id, p.text, p.link, p.platform, COALESCE(pg.name_km, u.name) AS name, (SELECT key FROM uploads WHERE post_id = p.id AND type = 'image' LIMIT 1) AS img, (SELECT key FROM uploads WHERE post_id = p.id AND type = 'video' LIMIT 1) AS vid,
       (SELECT v FROM post_cards WHERE post_id = p.id AND v >= ${CARD_SINCE}) AS card
       FROM posts p JOIN users u ON u.id = p.user_id LEFT JOIN post_pages pp ON pp.post_id = p.id LEFT JOIN pages pg ON pg.id = pp.page_id
       WHERE p.id = ? AND p.status = 'public' AND u.banned = 0 AND (pp.page_id IS NULL OR pg.status = 'live')`).bind(+mm[1]).first();
@@ -1279,6 +1288,8 @@ async function shareInfo(req, env, id, en) {
       if (text) info.title = clip(text, 110) + ` — ${row.name}`;
       // Mak (7 Dec): the preview is the post's own photo or video, with no words over it.
       const yt = String(row.link || "").match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
+      // 16 Dec (Mak): a video uploaded on the site is offered AS A VIDEO to apps that play a video link (og:video)
+      if (row.vid) info.video = new URL(req.url).origin + "/m/" + row.vid;
       if (row.img) info.image = new URL(req.url).origin + "/m/" + row.img;                       // uploaded photo as it is
       else if (row.link && /^(facebook|tiktok|instagram|telegram|bluesky|x|threads|whatsapp)$/.test(platformOf(row.link) || "")) {
         // Mak (9 Dec): a shared Facebook/Telegram/TikTok/Instagram/Bluesky post gets OUR card ("Share cards" job:
@@ -1315,7 +1326,7 @@ async function sharePage(req, env, id) {
   const self = u0.origin + "/s/" + encodeURIComponent(id) + "?" + (en ? "l=en&" : "") + (vq ? "v=" + encodeURIComponent(vq.slice(0, 20)) : "");   // ?v= keeps a new card from Facebook's old copy
   const page = `<!doctype html><html lang="${en ? "en" : "km"}"><head><meta charset="utf-8"><title>${hx(i.title)}</title>
 <meta name="description" content="${hx(i.desc)}">
-<meta property="og:type" content="article"><meta property="og:site_name" content="ខ្មែរ-អាស៊ី · Khmer-Asian News">
+<meta property="og:type" content="${i.video ? "video.other" : "article"}">${i.video ? `<meta property="og:video" content="${hx(i.video)}"><meta property="og:video:secure_url" content="${hx(i.video)}"><meta property="og:video:type" content="${/\.webm$/.test(i.video) ? "video/webm" : "video/mp4"}"><meta property="og:video:width" content="720"><meta property="og:video:height" content="1280">` : ""}<meta property="og:site_name" content="ខ្មែរ-អាស៊ី · Khmer-Asian News">
 <meta property="og:locale" content="${en ? "en_US" : "km_KH"}"><meta property="og:url" content="${hx(self)}">
 <meta property="og:title" content="${hx(i.title)}"><meta property="og:description" content="${hx(i.desc)}">
 <meta property="og:image" content="${hx(i.image)}">${i.image.includes("/cards/")||i.card?'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">':""}
