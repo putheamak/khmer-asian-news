@@ -908,3 +908,5 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   Lesson: after adding channels, compare Khmer / topic counts on the site before and after.
 - Tifo Football: @TifoFootball_ not found — left in config as `disabled: true` until the right @handle is known.
   Sport knowledge on the site comes from the Olympics (B): readers see them only after Mak taps «បង្ហាញ» in «ពិនិត្យ».
+- 16 Dec 12:30 — lighter Bayon file: docs/bayon.json no longer carries each video's description (the page never shows
+  it; the library keeps it for topics). 422 kB → 196 kB (44 kB over the network) — lighter than before today (332 kB).

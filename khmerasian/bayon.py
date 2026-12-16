@@ -351,7 +351,8 @@ def run(cfg_all: dict, fetch=None, playable=None, short=None) -> dict:
             show.append(v)
             n += 1
     show.sort(key=lambda v: v["score"], reverse=True)
-    fields = ("id", "title", "desc", "channel", "handle", "tier", "lang", "topic", "published", "views", "short", "secs", "score")
+    # no "desc" on the site (16 Dec): the page never shows it — it stays in the library for topics (−~90 kB)
+    fields = ("id", "title", "channel", "handle", "tier", "lang", "topic", "published", "views", "short", "secs", "score")
     out = {"updated": now.isoformat(timespec="seconds"), "videos": [{k: v.get(k) for k in fields if v.get(k) is not None} for v in show]}
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     log.info("Bayon: %d new videos, %d in the library, %d on the site", found, len(lib), len(show))
