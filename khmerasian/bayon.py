@@ -311,23 +311,37 @@ def run(cfg_all: dict, fetch=None, playable=None, short=None) -> dict:
     cap = int(cfg.get("library_max", 1500))
     for v in lib.values():
         v["score"] = score(v, now)
-    if len(lib) > cap:
-        keep = sorted(lib.values(), key=lambda v: v["score"], reverse=True)[:cap]
+    # 16 Dec: B videos (Khmer creators, waiting for/approved by the editor) have their OWN room, so new English A
+    # channels can never push them out of the library or the site (Khmer-first)
+    cap_b = int(cfg.get("library_max_b", 800))
+    a_all = [v for v in lib.values() if v.get("tier") == "A"]
+    b_all = [v for v in lib.values() if v.get("tier") != "A"]
+    if len(a_all) > cap or len(b_all) > cap_b:
+        keep = (sorted(a_all, key=lambda v: v["score"], reverse=True)[:cap]
+                + sorted(b_all, key=lambda v: v["score"], reverse=True)[:cap_b])
         state["videos"] = lib = {v["id"]: v for v in keep}
     STATE.parent.mkdir(exist_ok=True)
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
     # best first, at most `per_channel` from one channel so no channel fills the page
     # and at most `per_channel_topic` per channel and topic (RFI's health series gets room next to its science)
+    # B videos first, up to `site_max_b`; A videos fill the rest up to `site_max` (16 Dec: same total, Khmer kept)
     show, per, pert = [], {}, {}
-    for v in sorted(lib.values(), key=lambda v: v["score"], reverse=True):
-        k = (v["channel"], v.get("topic"))
-        if per.get(v["channel"], 0) >= int(cfg.get("per_channel", 100)) or pert.get(k, 0) >= int(cfg.get("per_channel_topic", 40)):
-            continue
-        per[v["channel"]] = per.get(v["channel"], 0) + 1
-        pert[k] = pert.get(k, 0) + 1
-        show.append(v)
-        if len(show) >= int(cfg.get("site_max", 500)):
-            break
+    site_max, site_max_b = int(cfg.get("site_max", 500)), int(cfg.get("site_max_b", 250))
+    ranked = sorted(lib.values(), key=lambda v: v["score"], reverse=True)
+    for group, limit in (([v for v in ranked if v.get("tier") != "A"], site_max_b),
+                         ([v for v in ranked if v.get("tier") == "A"], site_max)):
+        n = 0
+        for v in group:
+            if n >= limit or len(show) >= site_max:
+                break
+            k = (v["channel"], v.get("topic"))
+            if per.get(v["channel"], 0) >= int(cfg.get("per_channel", 100)) or pert.get(k, 0) >= int(cfg.get("per_channel_topic", 40)):
+                continue
+            per[v["channel"]] = per.get(v["channel"], 0) + 1
+            pert[k] = pert.get(k, 0) + 1
+            show.append(v)
+            n += 1
+    show.sort(key=lambda v: v["score"], reverse=True)
     fields = ("id", "title", "desc", "channel", "handle", "tier", "lang", "topic", "published", "views", "short", "secs", "score")
     out = {"updated": now.isoformat(timespec="seconds"), "videos": [{k: v.get(k) for k in fields if v.get(k) is not None} for v in show]}
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

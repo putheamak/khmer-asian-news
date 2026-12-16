@@ -894,3 +894,10 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   Topic words: more tech words incl. plurals (robots, drones…: English words match whole words only); sport words
   stay specific (never "explained"/"history of" alone — they would pull science videos into Sport).
 - Trips: ON HOLD until Mak has checked the places on the main routes.
+- 16 Dec 12:00 — FIXED right after the first run with the new channels: the new English A videos ranked higher and pushed
+  Khmer B videos off the site (Khmer 210 → 79; history 94 → 32). Now B videos have their own room: `site_max_b: 250`
+  inside the same `site_max: 600` (page stays as light), and `library_max_b: 800` apart from `library_max: 1500` (A).
+  Result on the same library: 600 on the site, Khmer 256, tech 61, history 122. Test: test_b_videos_keep_their_room.
+  Lesson: after adding channels, compare Khmer / topic counts on the site before and after.
+- Tifo Football: @TifoFootball_ not found — left in config as `disabled: true` until the right @handle is known.
+  So far sport knowledge has 0 videos on the site: the Olympics' (B) sport-knowledge videos wait in «ពិនិត្យ».

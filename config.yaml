@@ -534,7 +534,9 @@ bayon:
   site_max: 600          # videos in docs/bayon.json (best first)
   per_channel: 100       # at most this many from one channel on the site
   per_channel_topic: 40  # …and this many per channel and topic
-  library_max: 1500      # videos kept in data/bayon.json (knowledge does not expire)
+  library_max: 1500      # A videos kept in data/bayon.json (knowledge does not expire)
+  library_max_b: 800     # B videos kept apart (16 Dec): new A channels never push Khmer creators out
+  site_max_b: 250        # room for B videos on the site, inside site_max (16 Dec: Khmer-first)
   channels:
     # --- starting list proposed by Claude (12 Dec) — Mak to confirm A/B ---
     - name: "RFI ខេមរភាសា / RFI Khmer"
@@ -577,7 +579,7 @@ bayon:
     - {name: "Google DeepMind", handle: "@googledeepmind", tier: B, lang: en, topic: tech}        # AI lab; some videos show AI-made video → editor checks each
     - {name: "DJI", handle: "@DJI", tier: B, lang: en, topic: tech}                               # drones; many product adverts → editor checks each
     - {name: "Olympics", handle: "@Olympics", tier: B, lang: en, topic: sport, topics: [sport]}   # sport knowledge only: highlights/live/"vs" are skipped (sport news = Bang Sport Daily)
-    - {name: "Tifo Football", handle: "@TifoFootball_", tier: B, lang: en, topic: sport, topics: [sport]}   # football explained (tactics, history, money)
+    - {name: "Tifo Football", handle: "@TifoFootball_", tier: B, lang: en, topic: sport, topics: [sport], disabled: true}   # 16 Dec: @handle not found   # football explained (tactics, history, money)
   topic_words:
     space: [space, planet, nasa, moon, mars, galaxy, star, universe, earth, asteroid, telescope, ភពផែនដី, ភពក្រៅ, ភពព្រះ, អវកាស, ព្រះច័ន្ទ, ព្រះអង្គារ, ចក្រវាល, ផ្កាយ, ព្រះអាទិត្យ, គ្រាប់ផ្កាយ]   # not «ភព» alone: it is inside «ពិភពលោក»
     science: [science, physics, chemistry, biology, brain, body, ocean, climate, វិទ្យាសាស្ត្រ, រូបវិទ្យា, គីមី, ជីវវិទ្យា, ខួរក្បាល, រាងកាយ, មហាសមុទ្រ, អាកាសធាតុ]
