@@ -932,7 +932,7 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   them and fetches an older post on its own (GET /api/posts/<id>, public posts only). Same for every shared post.
 - RULE (Mak): a video uploaded on the site is shared out AS A VIDEO. Share → «▶ ចែករំលែកវីដេអូ» gives the video file
   itself to the phone's/computer's share menu (Facebook, TikTok, Telegram… post it as their own video); where a browser
-  cannot share files, the video is downloaded to post by hand. The /s/ link page also carries og:video (apps that play a
+  cannot share files — and on computers, whose share panel has no Facebook/TikTok — the video is downloaded to post by hand. The /s/ link page also carries og:video (apps that play a
   video link show it as a video; Facebook does not play other sites' video links — it shows the picture).
 - RULE (Mak) — REPLACES the 9 Dec rule for these posts: a post that shows someone's Facebook/TikTok/Instagram/YouTube/X/
   Telegram/Bluesky/Threads post is shared OUT (Facebook, Telegram, phone share menu) with THAT post's own link, so the app

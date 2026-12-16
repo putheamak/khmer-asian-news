@@ -747,7 +747,8 @@ function vPrep(id){const a=UPM[id],m=a&&a.up&&a.up.media;if(!m||m.type!=="video"
   return new File([b],`khmer-asian-${id}.${ext}`,{type:b.type||"video/mp4"})}).catch(e=>{delete VBLOB[id];throw e});VBLOB[id].catch(()=>{});return VBLOB[id]}
 async function vShare(id){const a=UPM[id];if(!a)return;let f;const ready=VBLOB[id]&&VBLOB[id].done;if(!VBLOB[id])toast(t("vPrep"));
  try{f=await vPrep(id);VBLOB[id].done=true}catch(e){toast(t("vFail"));return}
- if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:(a.up.text?a.up.text+"\n":"")+shareURL(id)});return}
+ // phones/tablets: the share menu (Facebook, TikTok apps); computers: download (their share panel has no Facebook/TikTok)
+ if(matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:(a.up.text?a.up.text+"\n":"")+shareURL(id)});return}
   catch(e){if(e&&e.name==="AbortError")return;if(e&&e.name==="NotAllowedError"&&!ready){toast(t("vAgain"));return}}}
  const o=URL.createObjectURL(f),l=document.createElement("a");l.href=o;l.download=f.name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(o),60000);toast(t("vSaved"))}
 function acts(p,o){const nc=ccount(p.id),nl=lcount(p.id),nr=COUNTS.reposts&&COUNTS.reposts[p.id]||0,lk=on(p,"like"),bm=on(p,"bm"),rp=on(p,"rp"),so=shareFor===p.id;
