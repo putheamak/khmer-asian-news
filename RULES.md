@@ -1021,3 +1021,12 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Khmer wording by Claude (Mak to check): «+ បន្ថែម», «ឈ្មោះប្រធានបទថ្មី ឧ. កសិ-ពាណិជ្ជកម្ម», «បង្កើត»,
   «បានបង្កើតប្រធានបទថ្មី», «ប្រធានបទនេះមានរួចហើយ — បានជ្រើសរើសវា», «សូមសរសេរឈ្មោះប្រធានបទ».
 - tools/local/check_back.py: scrolls a «ពិភាក្សា» button into view first (long stories left none on screen).
+
+## 16 Dec 20:43 (Mak) — installed app did not update by itself (5 minutes)
+- Causes: (1) his app's copy was older than the 16:05 auto-update; (2) "idle 30 s" never happens while reading/scrolling;
+  (3) the old check (page's ETag) took the NEW version as "current" when the page opened from the app's old copy.
+- Now: the "Site to Cloudflare Pages" job stamps index.html (`const BUILD="__BUILD__"` → hash of the page) and writes
+  docs/version.json. The app compares them every 20 s–1 min, on focus and when it comes back. A newer version shows
+  «🔄 មានកំណែថ្មី — ចុចដើម្បីធ្វើបច្ចុប្បន្នភាព» at the top (tap = update now, reader stays in the same place) and still
+  switches in by itself when idle 30 s or when the window gets focus. Never edit the `const BUILD="__BUILD__"` line by hand.
+- The window title of an installed app (from manifest.webmanifest) is refreshed by Chrome itself, usually within a day.

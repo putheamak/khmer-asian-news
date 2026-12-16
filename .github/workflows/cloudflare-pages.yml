@@ -47,6 +47,12 @@ jobs:
       - name: Make sure the Pages project exists
         if: steps.chk.outputs.go == 'true'
         run: npx --yes wrangler@3 pages project create taprom --production-branch main || echo "project already there"
+      - name: Stamp the page with its version (the installed app compares it with version.json — Mak, 16 Dec)
+        if: steps.chk.outputs.go == 'true'
+        run: |
+          H=$(git hash-object docs/index.html | cut -c1-12)
+          sed -i "s/const BUILD=\"__BUILD__\"/const BUILD=\"$H\"/" docs/index.html
+          grep -q "const BUILD=\"$H\"" docs/index.html && echo "{\"v\":\"$H\"}" > docs/version.json && echo "version $H"
       - name: Publish docs/
         if: steps.chk.outputs.go == 'true'
         run: npx --yes wrangler@3 pages deploy docs --project-name taprom --branch main --commit-dirty=true
