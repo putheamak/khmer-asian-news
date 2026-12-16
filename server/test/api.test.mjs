@@ -622,19 +622,52 @@ test("Page traffic light (12 Dec): green live, yellow to another admin of the Pa
   assert.equal(q.status, 200); assert.equal(q.data.posts.length, 0);
   assert.ok((await api(`/api/feed?page=p${id}`)).data.posts.some((p) => p.id === y2.data.post.id));
   // red: frozen for the editor, owner told; editor removals are strikes; the 3rd pauses the Page
+  // 16 Dec: 2 RED posts within 7 days pause the Page at once (the editor gets a Telegram message for each)
   const reds = [];
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 2; i++) {
     const r = await api("/api/posts", { method: "POST", token: adm, body: { text: `Best online casino bonus ${i}`, as_page: id } });
     assert.equal(r.data.post.status, "pending"); assert.match(r.data.post.held_why, /^red:/); reds.push(r.data.post.id);
   }
   assert.ok((await api("/api/notifications", { token: owner })).data.notes.some((n) => n.kind === "page_red"));
-  for (const pid of reds) await api(`/api/mod/${pid}`, { method: "POST", token: editor, body: { action: "remove" } });
   assert.equal((await api("/api/posts", { method: "POST", token: owner, body: { text: "Hello", as_page: id } })).status, 423);
   assert.ok((await api("/api/notifications", { token: owner })).data.notes.some((n) => n.kind === "page_paused"));
+  for (const pid of reds) await api(`/api/mod/${pid}`, { method: "POST", token: editor, body: { action: "remove" } });
   const mp = (await api("/api/mod/pages", { token: editor })).data.pages.find((p) => p.id === id);
-  assert.equal(mp.paused, true); assert.equal(mp.strikes, 3);
+  assert.equal(mp.paused, true); assert.equal(mp.strikes, 2);
   await api(`/api/mod/pages/${id}`, { method: "POST", token: editor, body: { action: "resume" } });
   assert.equal((await api("/api/posts", { method: "POST", token: owner, body: { text: "We are back", as_page: id } })).data.post.status, "public");
+});
+
+test("16 Dec (audit #5): editing a held Page post never publishes it; risky edits are held; whole words", async () => {
+  const editor = await signIn(1001, "Mak");
+  const owner = await signIn(960000 + run, "Sreyleak");
+  const adm = await signIn(970000 + run, "Vichet");
+  const c = await api("/api/me/pages", { method: "POST", token: owner, body: { name_km: "ហាងកាហ្វេ", name_en: "Cafe Shop", handle: "cafeshop" + run, kind: "business", site: "https://cafeshop.example.com", about: "Cafe" } });
+  const id = c.data.page.id;
+  await api(`/api/mod/pages/${id}`, { method: "POST", token: editor, body: { action: "approve" } });
+  await api(`/api/me/pages/${id}/admins`, { method: "POST", token: owner, body: { username: "u" + (970000 + run) } });
+  const edit = (pid, text, token = adm) => api(`/api/posts/${pid}`, { method: "PATCH", token, body: { text } });
+  // whole words: "begun", "method", "drugstore" are fine (green)
+  const g = await api("/api/posts", { method: "POST", token: adm, body: { text: "Our new brewing method has begun, near the drugstore", as_page: id } });
+  assert.equal(g.data.post.status, "public", JSON.stringify(g.data));
+  // YELLOW waiting for another admin: an edit to clean words keeps it waiting, in the same queue
+  const y = (await api("/api/posts", { method: "POST", token: adm, body: { text: "Pay by transfer money to our account", as_page: id } })).data.post;
+  assert.match(y.held_why, /^page check:/);
+  let e = await edit(y.id, "Fresh coffee today");
+  assert.equal(e.data.post.status, "pending"); assert.match(e.data.post.held_why, /^page check:/);
+  // RED frozen: an edit to clean words keeps it frozen for the editor
+  const r = (await api("/api/posts", { method: "POST", token: adm, body: { text: "Best online casino bonus", as_page: id } })).data.post;
+  e = await edit(r.id, "Fresh coffee today");
+  assert.equal(e.data.post.status, "pending"); assert.match(e.data.post.held_why, /^red:/);
+  // a live post edited to RED is frozen (the 2nd red in 7 days: the Page is paused)
+  e = await edit(g.data.post.id, "Join our online casino tonight");
+  assert.equal(e.data.post.status, "pending"); assert.match(e.data.post.held_why, /^red:/);
+  assert.equal((await api("/api/posts", { method: "POST", token: owner, body: { text: "Hello", as_page: id } })).status, 423);
+  assert.equal((await edit(y.id, "Hello again", owner)).status, 423);               // a paused Page cannot edit either
+  // the editor's own edit goes live
+  await api(`/api/mod/pages/${id}`, { method: "POST", token: editor, body: { action: "resume" } });
+  e = await edit(y.id, "Fresh coffee today", editor);
+  assert.equal(e.data.post.status, "public");
 });
 
 test("Bayon (12 Dec): only the editor shows/hides library videos; everyone reads the decisions", async () => {

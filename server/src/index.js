@@ -38,13 +38,17 @@ const YELLOW_WORDS = [
   // drugs, weapons, crime
   "drug", "meth", "yaba", "weapon", "gun", "ថ្នាំញៀន", "គ្រឿងញៀន", "អាវុធ", "កាំភ្លើង",
 ];
+// 16 Dec (audit): WHOLE words for English ("gun" not in "begun", "meth" not in "method"); Khmer has no spaces → as written
+const wordHit = (t, w) => /[\u1780-\u17FF]/.test(w) ? t.includes(w)
+  : new RegExp("(?<![a-z0-9])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![a-z0-9])").test(t);
+const anyWord = (t, list) => list.find((w) => wordHit(t, w));
 const host = (u) => { try { return new URL(u).hostname.replace(/^(www|m|mobile|web)\./, ""); } catch { return ""; } };
 export function pageLight(post, page) {
   const t = (post.text || "").toLowerCase();
-  const red = RED_WORDS.find((w) => t.includes(w));
+  const red = anyWord(t, RED_WORDS);
   if (red) return { light: "red", why: `red: "${red}"` };
   if (POLITICAL.some((w) => t.includes(w))) return { light: "yellow", why: "political words" };
-  const y = YELLOW_WORDS.find((w) => t.includes(w));
+  const y = anyWord(t, YELLOW_WORDS);
   if (y) return { light: "yellow", why: `"${y}"` };
   if (PHONE.test(post.text || "")) return { light: "yellow", why: "phone number" };
   // links: the Page's own website and shared posts from social networks are fine; other websites get a second look
@@ -79,6 +83,27 @@ async function pageStrike(env, postId) {
     const ins = await env.DB.prepare("INSERT OR IGNORE INTO page_freeze (page_id, why, created) VALUES (?, ?, ?)").bind(pp.page_id, `${n.n} posts removed in ${STRIKE_DAYS} days`, now()).run();
     if (ins.meta.changes && pp.owner) await notify(env, pp.owner, "page_paused", null, null, pp.name_km);
   } else if (pp.owner) await notify(env, pp.owner, "page_strike", null, null, `${pp.name_km} · ${n.n}/${STRIKES_TO_PAUSE}`);
+}
+/* 🔴 RED (16 Dec, Mak: Red = the account/Page is in trouble): the editor gets a Telegram message AT ONCE; a Page with
+   2 RED posts within 7 days is paused automatically (cannot post or comment) until the editor looks. Banning stays the
+   editor's decision (Moderation → Pages / Members): a word list can be wrong. */
+const RED_TO_PAUSE = 2, RED_DAYS = 7;
+async function pageRed(env, page, postId, why) {
+  if (page.owner) await notify(env, page.owner, "page_red", null, "u" + postId, page.name_km);
+  const n = await env.DB.prepare(`SELECT COUNT(*) AS n FROM posts p JOIN post_pages pp ON pp.post_id = p.id
+      WHERE pp.page_id = ? AND p.held_why LIKE 'red:%' AND p.created > ?`).bind(page.id, now() - RED_DAYS * DAY).first();
+  let paused = false;
+  if (n.n >= RED_TO_PAUSE) {
+    const ins = await env.DB.prepare("INSERT OR IGNORE INTO page_freeze (page_id, why, created) VALUES (?, ?, ?)")
+      .bind(page.id, `${n.n} red posts in ${RED_DAYS} days`, now()).run();
+    paused = !!(ins.meta && ins.meta.changes);
+    if (paused && page.owner) await notify(env, page.owner, "page_paused", null, null, page.name_km);
+  }
+  const site = env.SITE_URL || "https://taprom.com/";
+  const text = `Khmer-Asian News — 🔴 RED post frozen\nPage: ${page.name_km} (@${page.handle || page.id})\nWhy: ${why}\n` +
+    (paused ? `⏸ The Page is now PAUSED (${n.n} red posts in ${RED_DAYS} days). Resume or ban it in Moderation → Pages.\n` : "") +
+    `Open: ${site}#mod`;
+  for (const chat of String(env.EDITOR_TG_IDS || "").split(",").map((x) => x.trim()).filter(Boolean)) await tgSend(env, chat, text).catch(() => false);
 }
 // tell the other owner/admins of the Page that a post waits for their check
 async function pageTeamNote(env, page, writer, story) {
@@ -379,7 +404,7 @@ export function platformOf(link) {
 export function holdReason(post, trusted) {
   if (!trusted) return "new member";
   const t = post.text.toLowerCase();
-  if (POLITICAL.some((w) => t.includes(w))) return "political words";
+  if (anyWord(t, POLITICAL)) return "political words";
   if (PHONE.test(post.text)) return "phone number";
   if (URL_IN_TEXT.test(post.text)) return "link in text";
   if (post.kind === "post" && post.link) return "link";
@@ -426,7 +451,7 @@ async function createPost(req, env, me, ctx = { waitUntil: (p) => p }) {
   const id = r.meta.last_row_id;
   if (asPage) {
     await db.prepare("INSERT INTO post_pages (post_id, page_id, user_id) VALUES (?, ?, ?)").bind(id, asPage.page.id, me.id).run();
-    if (why && why.startsWith("red:") && asPage.page.owner) await notify(env, asPage.page.owner, "page_red", null, "u" + id, asPage.page.name_km);
+    if (why && why.startsWith("red:")) await pageRed(env, asPage.page, id, why);
     if (why && why.startsWith("page check:")) await pageTeamNote(env, asPage.page, me.id, "u" + id);
   }
   if (shared && isShortLink(link)) ctx.waitUntil(resolveLink(shared, fetch, 3).then((real) => real !== shared &&
@@ -509,7 +534,7 @@ async function profile(req, env, id) {
 // The writer (or an editor) can change the text, link or topic. The same review rules apply again:
 // a changed post with a link, phone number or political words waits for review.
 async function editPost(req, env, me, id, ctx = { waitUntil: (p) => p }) {
-  const old = await env.DB.prepare("SELECT user_id, kind, status FROM posts WHERE id = ?").bind(id).first();
+  const old = await env.DB.prepare("SELECT user_id, kind, status, link, held_why FROM posts WHERE id = ?").bind(id).first();
   if (!old || old.status === "removed") throw fail("not found", 404);
   if (!(await canManagePost(env, me, id, old.user_id))) throw fail("not your post", 403);
   const body = await req.json().catch(() => ({}));
@@ -522,10 +547,24 @@ async function editPost(req, env, me, id, ctx = { waitUntil: (p) => p }) {
   if (old.kind === "phos" && !link) throw fail("ផុស needs a link to a post");
   if (old.kind === "post" && !text) throw fail("write something first");
   const ppg = await env.DB.prepare("SELECT pg.* FROM post_pages pp JOIN pages pg ON pg.id = pp.page_id WHERE pp.post_id = ?").bind(id).first();
-  const why = isEditor(me, env) ? null : ppg ? await pageHold(env, { text, link, platform }, ppg) : holdReason({ kind: old.kind, text, link, platform }, !!me.trusted);
-  const status = why ? "pending" : old.status === "pending" && !isEditor(me, env) && !ppg ? "pending" : "public";
+  const editor = isEditor(me, env);
+  if (ppg && !editor && await pageFrozen(env, ppg.id)) throw fail("this Page is paused by the editor; it cannot edit for now", 423);
+  const why = editor ? null : ppg ? await pageHold(env, { text, link, platform }, ppg) : holdReason({ kind: old.kind, text, link, platform }, !!me.trusted);
+  /* 16 Dec (audit #5, Mak): editing NEVER publishes a held post. A post frozen RED, waiting for another admin (YELLOW)
+     or hidden by reader reports stays held, in the same queue; only a new RED (worse) replaces the old reason. A live
+     post that the edit makes YELLOW/RED is held. Only the editor's own edits go live at once. */
+  let status, heldWhy;
+  if (editor) { status = "public"; heldWhy = null; }
+  else if (old.status === "pending") {
+    status = "pending";
+    heldWhy = why && why.startsWith("red:") ? why : old.held_why || why || "edited, waits for review";
+  } else { status = why ? "pending" : "public"; heldWhy = why; }
   await env.DB.prepare("UPDATE posts SET text = ?, link = ?, platform = ?, topic = ?, status = ?, held_why = ? WHERE id = ?")
-    .bind(text, link, platform, topic, status, why || (status === "pending" ? "edited, waits for review" : null), id).run();
+    .bind(text, link, platform, topic, status, heldWhy, id).run();
+  if (ppg && !editor && heldWhy !== old.held_why) {
+    if (heldWhy && heldWhy.startsWith("red:")) await pageRed(env, ppg, id, heldWhy);
+    else if (heldWhy && heldWhy.startsWith("page check:")) await pageTeamNote(env, ppg, me.id, "u" + id);
+  }
   await env.DB.prepare("INSERT INTO post_edits (post_id, edited) VALUES (?, ?) ON CONFLICT(post_id) DO UPDATE SET edited = excluded.edited").bind(id, now()).run();
   await env.DB.prepare("DELETE FROM post_cards WHERE post_id = ?").bind(id).run();      // text changed: the card is made again
   const edited = await getPost(env, id);
@@ -931,7 +970,7 @@ const cshape = (r, me) => ({ id: r.id, story: r.story, parent: r.parent, text: r
   page: r.pg_status === "live" ? pageMini(r) : null });
 export function commentHold(text) {
   const t = text.toLowerCase();
-  if (POLITICAL.some((w) => t.includes(w))) return "political words";
+  if (anyWord(t, POLITICAL)) return "political words";
   if (PHONE.test(text)) return "phone number";
   if (URL_IN_TEXT.test(text)) return "link";
   return null;

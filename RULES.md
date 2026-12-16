@@ -988,3 +988,17 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   a single source; a story whose references are ALL on blocked sites is not published; readable references are listed
   first. Tests: tests/test_critical_16dec.py.
 - Already-live stories were NOT removed (editorial decision for Mak).
+
+## 16 Dec 19:15 (Mak) — Page traffic light: editing, whole words, RED alerts and auto-pause (audit #5)
+- Mak remembers the colours as Green (OK) / Blue (consider to improve) / Red (ban account/Page). Built on 12 Dec as
+  🟢 GREEN / 🟡 YELLOW (another admin of the Page checks) / 🔴 RED (frozen for the editor). Names kept until Mak decides.
+- FIX: editing NEVER publishes a held post (before: a Page post frozen RED, waiting YELLOW or hidden by reports went
+  live when edited to clean words). It stays held in the same queue; only a new RED replaces the old reason. A live post
+  edited into YELLOW/RED is held (team told / editor told). Only the editor's own edits go live at once. A paused Page
+  cannot edit either.
+- RED, stricter (Mak: Red = the Page/account is in trouble): the editor gets a Telegram message AT ONCE for every RED post;
+  2 RED posts within 7 days PAUSE the Page automatically (cannot post, comment or edit; owner told) until the editor
+  resumes it. BANNING stays the editor's decision (Moderation → Pages / Members) — a word list can be wrong.
+- Word lists (RED_WORDS, YELLOW_WORDS, POLITICAL; also personal posts and comments) match WHOLE English words:
+  "begun", "method", "drugstore", "something" no longer trigger "gun", "meth", "drug". Khmer words match as written.
+- Tests: server "16 Dec (audit #5)…" and the 12 Dec traffic light test (now 2 reds pause).
