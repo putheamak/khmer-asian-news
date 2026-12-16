@@ -956,3 +956,8 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   it is kept and checked again in 15 s. A sign-in in use renews itself: 60 days from the LAST visit (like Facebook).
   Not a security problem: the sign-in is a random key kept only on that phone; «ចាកចេញ» (sign out) and deleting the
   account still end it at once, and the editor's ban ends all of a reader's sign-ins.
+- 16 Dec 16:39 (Mak's 2nd video, Facebook Lite: after «Log in as…» the page came back on HOME): the post to return to now
+  travels IN the address Telegram sends the reader back to (taprom.com/?tgback=1&back=u23&…), because Facebook's browser
+  may not keep the site's memory between the two pages. Read before start-up → the address becomes #u23 and the post
+  opens like a shared link (loading cards, no Home). «កំពុងចូលគណនី…» shows while the sign-in finishes; an app update
+  waits until it is done. Tested with the site's memory wiped: loading cards → the post, signed in.
