@@ -36,7 +36,7 @@ test("posting: Facebook refuses the first try and answers the next — the real 
 test("editor alerts: message when something new waits; nothing when quiet; evening summary", async () => {
   const { editorAlerts } = await import("../src/index.js");
   const rows = { alert_last: null };
-  const counts = { posts: 2, comments: 0, reports: 1, badges: 0, waiting: 3 };
+  const counts = { posts: 2, comments: 0, reports: 1, sreports: 2, badges: 0, waiting: 3 };
   const stmt = (sql) => ({ first: async () => sql.includes("FROM meta") ? (rows.alert_last ? { v: rows.alert_last } : null)
       : sql.includes("COUNT(*) FROM users WHERE created") ? { members: 4, posts: 9, removed: 1, comments: 5, reports: 1, waiting: 3 } : counts,
     run: async () => { if (sql.includes("INSERT INTO meta")) rows.alert_last = "x"; } });
@@ -46,7 +46,8 @@ test("editor alerts: message when something new waits; nothing when quiet; eveni
   const env = { DB: db, EDITOR_TG_IDS: "1001", SITE_URL: "https://site/" };
   let r = await editorAlerts(env, Date.UTC(2026, 11, 7, 3, 47), send);
   assert.equal(r.sent, 1); assert.match(sent[0][1], /2 new post\(s\) waiting/); assert.match(sent[0][1], /1 new report/);
-  Object.assign(counts, { posts: 0, reports: 0 });
+  assert.match(sent[0][1], /2 "report a mistake" on AI summaries/);                // 16 Dec: summary reports reach Mak
+  Object.assign(counts, { posts: 0, reports: 0, sreports: 0 });
   r = await editorAlerts(env, Date.UTC(2026, 11, 7, 4, 47), send);
   assert.equal(r.sent, 0);                                                   // quiet hour: no message
   r = await editorAlerts(env, Date.UTC(2026, 11, 7, 14, 47), send);

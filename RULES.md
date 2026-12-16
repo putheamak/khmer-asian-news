@@ -961,3 +961,14 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   may not keep the site's memory between the two pages. Read before start-up → the address becomes #u23 and the post
   opens like a shared link (loading cards, no Home). «កំពុងចូលគណនី…» shows while the sign-in finishes; an app update
   waits until it is done. Tested with the site's memory wiped: loading cards → the post, signed in.
+
+## 16 Dec 18:06 (Mak) — "report a mistake" on AI summaries (audit #1)
+- Mak's 2 accounts (P Garuda Mak, Oudom Puthireach) are editors (their Telegram IDs are in EDITOR_TG_IDS): their reports
+  are fine. The loophole was the counting: one person counted twice (once signed out, once signed in).
+- Now: a summary is hidden automatically only when 2 DIFFERENT signed-in members (not banned) report it, or at once when
+  an editor reports it. Reports made signed out are kept and counted for the editor but never hide a summary by
+  themselves. Banned accounts cannot report (or like) — refused by the server even if they sign in again.
+- Telegram alert to the editors is a MUST: an immediate message when a summary is hidden (with the link to the story),
+  and "report a mistake" counts in the hourly and the evening alerts.
+- Tests: server "16 Dec: a summary is hidden only by 2 different signed-in members or an editor; banned cannot report";
+  fb.test editor alerts include summary reports.

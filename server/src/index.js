@@ -558,16 +558,35 @@ async function readerId(req, env, me) {
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("kan-story:" + (env.REPORT_SALT || "khmerasian") + ":" + ip));
   return "h" + [...new Uint8Array(d)].slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
+/* "Report a mistake" on an AI summary (16 Dec, Mak + audit):
+   - banned accounts cannot report;
+   - a summary is hidden automatically only by 2 DIFFERENT signed-in members (not banned), or at once by an editor.
+     Reports made signed out are kept and sent to the editor but never hide a summary by themselves (one person could
+     count twice: once signed out, once signed in);
+   - the editor gets a Telegram message at once when a summary is hidden; every report is in the hourly alert. */
 async function storyReport(req, env, me, story) {
+  if (me && me.banned) throw fail("this account cannot report", 403);
   const who = await readerId(req, env, me);
   const db = env.DB;
   const day = await db.prepare("SELECT COUNT(*) AS n FROM story_reports WHERE who = ? AND created > ?").bind(who, now() - DAY).first();
   if (day.n >= 20) throw fail("too many reports today", 429);
-  await db.prepare("INSERT OR IGNORE INTO story_reports (story, who, created) VALUES (?, ?, ?)").bind(story, who, now()).run();
-  const r = await db.prepare("SELECT COUNT(*) AS n FROM story_reports WHERE story = ?").bind(story).first();
+  const ins = await db.prepare("INSERT OR IGNORE INTO story_reports (story, who, created) VALUES (?, ?, ?)").bind(story, who, now()).run();
+  const members = await db.prepare(`SELECT COUNT(DISTINCT r.who) AS n FROM story_reports r JOIN users u ON 'u' || u.id = r.who
+      WHERE r.story = ? AND u.banned = 0`).bind(story).first();
   const f = await db.prepare("SELECT state FROM story_flags WHERE story = ?").bind(story).first();
-  if (r.n >= STORY_REPORTS_TO_HIDE && (!f || f.state === "ok" || f.state === "edited"))
+  const editor = isEditor(me, env);
+  if ((editor || members.n >= STORY_REPORTS_TO_HIDE) && (!f || f.state === "ok" || f.state === "edited")) {
     await db.prepare("INSERT INTO story_flags (story, state, updated) VALUES (?, 'hidden', ?) ON CONFLICT(story) DO UPDATE SET state = 'hidden', updated = excluded.updated").bind(story, now()).run();
+    if (ins.meta && ins.meta.changes) {
+      const site = env.SITE_URL || "https://taprom.com/";
+      const text = `Khmer-Asian News — AI summary hidden
+⚑ "Report a mistake": ${editor ? "an editor reported it" : members.n + " members reported it"}.
+` +
+        `Check it, then show it again or correct it (⋯ → edit):
+${site}#r${story}`;
+      for (const chat of String(env.EDITOR_TG_IDS || "").split(",").map((x) => x.trim()).filter(Boolean)) await tgSend(env, chat, text).catch(() => false);
+    }
+  }
   return json({ ok: true });
 }
 async function storyFlags(env) {
@@ -879,6 +898,7 @@ async function repost(req, env, me, story) {
 
 // ---------- likes and counts ----------
 async function like(req, env, me, story) {
+  if (me && me.banned) throw fail("this account cannot like", 403);       // 16 Dec (audit)
   const { on } = await req.json().catch(() => ({}));
   const who = await readerId(req, env, me);
   if (on === false) await env.DB.prepare("DELETE FROM likes WHERE story = ? AND who = ?").bind(story, who).run();
@@ -1141,6 +1161,7 @@ export async function editorAlerts(env, time = Date.now(), send = tgSend) {
   const n = await db.prepare(`SELECT (SELECT COUNT(*) FROM posts WHERE status = 'pending' AND created > ?1) AS posts,
       (SELECT COUNT(*) FROM comments WHERE status = 'pending' AND created > ?1) AS comments,
       (SELECT COUNT(*) FROM reports WHERE created > ?1) AS reports,
+      (SELECT COUNT(*) FROM story_reports WHERE created > ?1) AS sreports,
       (SELECT COUNT(*) FROM badge_requests WHERE status = 'pending' AND created > ?1) AS badges,
       (SELECT COUNT(*) FROM pages WHERE status = 'pending' AND created > ?1) AS pages,
       (SELECT COUNT(*) FROM chat_reports WHERE created > ?1) AS chatrep,
@@ -1150,6 +1171,7 @@ export async function editorAlerts(env, time = Date.now(), send = tgSend) {
   if (n.posts) lines.push(`⏳ ${n.posts} new post(s) waiting for you`);
   if (n.comments) lines.push(`💬 ${n.comments} new comment(s) waiting`);
   if (n.reports) lines.push(`⚑ ${n.reports} new report(s) from readers`);
+  if (n.sreports) lines.push(`⚠️ ${n.sreports} "report a mistake" on AI summaries`);
   if (n.badges) lines.push(`🛡 ${n.badges} new verified-badge request(s)`);
   if (n.pages) lines.push(`🏢 ${n.pages} new Page request(s) to approve`);
   if (n.chatrep) lines.push(`🚩 ${n.chatrep} chat report(s)`);
@@ -1160,8 +1182,9 @@ export async function editorAlerts(env, time = Date.now(), send = tgSend) {
   if (evening) {
     const d = await db.prepare(`SELECT (SELECT COUNT(*) FROM users WHERE created > ?1) AS members, (SELECT COUNT(*) FROM posts WHERE created > ?1) AS posts,
         (SELECT COUNT(*) FROM posts WHERE status = 'removed' AND created > ?1) AS removed, (SELECT COUNT(*) FROM comments WHERE created > ?1) AS comments,
-        (SELECT COUNT(*) FROM reports WHERE created > ?1) AS reports, (SELECT COUNT(*) FROM posts WHERE status = 'pending') AS waiting`).bind(t - 86400).first();
-    text = `Khmer-Asian News — today\n👥 ${d.members} new member(s) · 📝 ${d.posts} post(s) · 💬 ${d.comments} comment(s)\n⚑ ${d.reports} report(s) · 🗑 ${d.removed} removed\n⏳ ${d.waiting} post(s) waiting for you`
+        (SELECT COUNT(*) FROM reports WHERE created > ?1) AS reports, (SELECT COUNT(*) FROM story_reports WHERE created > ?1) AS sreports,
+        (SELECT COUNT(*) FROM posts WHERE status = 'pending') AS waiting`).bind(t - 86400).first();
+    text = `Khmer-Asian News — today\n👥 ${d.members} new member(s) · 📝 ${d.posts} post(s) · 💬 ${d.comments} comment(s)\n⚑ ${d.reports} report(s) · ⚠️ ${d.sreports} AI-summary report(s) · 🗑 ${d.removed} removed\n⏳ ${d.waiting} post(s) waiting for you`
       + (lines.length ? `\n\nNew since the last alert:\n${lines.join("\n")}` : "") + `\nOpen: ${site}#mod`;
   }
   let sent = 0;

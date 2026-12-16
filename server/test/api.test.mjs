@@ -123,6 +123,33 @@ test("reports of a wrong AI summary hide it until the editor checks it", async (
   assert.equal((await api(`/api/stories/${key}/report`, { method: "POST" })).status, 200);           // no sign-in needed
 });
 
+test("16 Dec: a summary is hidden only by 2 different signed-in members or an editor; banned cannot report", async () => {
+  const ed = await signIn(1001, "Mak");
+  const a = await signIn(740000 + run, "Dara"), b = await signIn(750000 + run, "Bopha");
+  const flag = async (k) => (await api("/api/story-flags")).data.flags.find((x) => x.key === k) || {};
+  // the same person signed out + signed in = still one member: not hidden
+  const k1 = "sx" + run;
+  await api(`/api/stories/${k1}/report`, { method: "POST" });
+  await api(`/api/stories/${k1}/report`, { method: "POST", token: a });
+  assert.notEqual((await flag(k1)).state, "hidden");
+  await api(`/api/stories/${k1}/report`, { method: "POST", token: b });          // a second member: hidden
+  assert.equal((await flag(k1)).state, "hidden");
+  // signed-out reports alone never hide
+  const k2 = "sy" + run;
+  for (let i = 0; i < 3; i++) await api(`/api/stories/${k2}/report`, { method: "POST" });
+  assert.notEqual((await flag(k2)).state, "hidden");
+  // the editor's report hides at once
+  const k3 = "sz" + run;
+  await api(`/api/stories/${k3}/report`, { method: "POST", token: ed });
+  assert.equal((await flag(k3)).state, "hidden");
+  // a banned member can neither report nor like
+  const me = (await api("/api/me", { token: b })).data.user;
+  assert.equal((await api(`/api/mod/users/${me.id}`, { method: "POST", token: ed, body: { action: "ban" } })).status, 200);
+  const b2 = await signIn(750000 + run, "Bopha", false);                          // signs in again after the ban
+  assert.equal((await api(`/api/stories/sw${run}/report`, { method: "POST", token: b2 })).status, 403);
+  assert.equal((await api(`/api/likes/sw${run}`, { method: "POST", token: b2, body: { on: true } })).status, 403);
+});
+
 test("comments, likes, counts and the editor's corrected summary", async () => {
   const editor = await signIn(1001, "Mak");
   const a = await signIn(720000 + run, "Sophea"), b = await signIn(730000 + run, "Rith");
