@@ -1008,3 +1008,16 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   cards (cards.py DESIGN "taprom-3", all cards redrawn), installed-app name (short name «តាព្រហ្ម»), link previews
   (og:site_name/title, /s/ pages) and the news account name «តាព្រហ្ម ខ្មែរ-អាស៊ី». English stays "Khmer-Asian News".
 - Sentences that mention «ខ្មែរ-អាស៊ី» (e.g. "leaving ខ្មែរ-អាស៊ី…", about/privacy/terms pages) were NOT changed — Mak decides.
+
+## 16 Dec 20:19 (Mak) — members add topics «+ បន្ថែម» (e.g. Agro-business)
+- In the post box, after the topic chips: «+ បន្ថែម» → a name box → «បង្កើត». The new topic is selected at once and
+  appears in «ព័ត៌មានតាមប្រធានបទ» (Topic feeds) like the built-in topics. Mak chose: ANY signed-in member, live at once.
+- Safety: name 2–30 letters, no links/long numbers/@; refused if it has RED, YELLOW or political words (whole words);
+  2 new topics per member a day (editor unlimited); the same name (any case) reuses the existing topic; built-in names
+  cannot be added again. The editor can hide/show/rename a topic: POST /api/mod/topics/x<id> {action: hide|show|rename}
+  (no button yet — ask Claude, or add one to Moderation later). Hidden topics disappear and cannot be used.
+- Shown: the 10 most-used new topics in the post box and 12 in Topic feeds/tabs (most posts first); any other topic is
+  reached by typing its name in «+ បន្ថែម». Server table topics_custom (schema.sql); posts use topic "x<id>".
+- Khmer wording by Claude (Mak to check): «+ បន្ថែម», «ឈ្មោះប្រធានបទថ្មី ឧ. កសិ-ពាណិជ្ជកម្ម», «បង្កើត»,
+  «បានបង្កើតប្រធានបទថ្មី», «ប្រធានបទនេះមានរួចហើយ — បានជ្រើសរើសវា», «សូមសរសេរឈ្មោះប្រធានបទ».
+- tools/local/check_back.py: scrolls a «ពិភាក្សា» button into view first (long stories left none on screen).

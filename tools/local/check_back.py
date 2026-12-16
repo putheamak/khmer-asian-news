@@ -20,6 +20,8 @@ with sync_playwright() as p:
     pg.goto("http://127.0.0.1:8766/index.html", wait_until="load"); pg.wait_for_timeout(5000)
     n = pg.locator("#col [data-a=reply]").count(); check("feed has stories", n > 5, n)
     pg.evaluate("()=>{document.getElementById('col').dataset.mark='feed';scrollTo(0,1800)}"); pg.wait_for_timeout(300)
+    # 16 Dec: long stories can leave no «ពិភាក្សា» button on screen at 1800 — bring the next one into view first
+    pg.evaluate("""()=>{const bs=[...document.querySelectorAll('#col [data-a=reply]')];if(!bs.some(x=>{const r=x.getBoundingClientRect();return r.top>0&&r.top<innerHeight})){const b=bs.find(x=>x.getBoundingClientRect().top>0);if(b)b.scrollIntoView({block:"center"})}}"""); pg.wait_for_timeout(300)
     y0 = pg.evaluate("scrollY")
     # open a story that is on screen
     pg.evaluate("""()=>{const bs=[...document.querySelectorAll('#col [data-a=reply]')];const b=bs.find(x=>{const r=x.getBoundingClientRect();return r.top>0&&r.top<innerHeight});b.click()}""")

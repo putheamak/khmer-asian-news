@@ -348,7 +348,7 @@ test("share links: preview cards for Facebook/Telegram, people go straight to th
   const bsd = await fetch(`${BASE}/s/bsd-20261206-crown-svay`, { headers: { "User-Agent": "Mozilla/5.0" }, redirect: "manual" });
   assert.equal(bsd.headers.get("location"), "https://taprom.com/#sbsd-20261206-crown-svay");
   const tg = await (await fetch(`${BASE}/s/nothing-here`, { headers: { "User-Agent": "TelegramBot (like TwitterBot)" } })).text();
-  assert.match(tg, /og:title" content="ខ្មែរ-អាស៊ី · Khmer-Asian News"/);   // unknown id: the site's own card
+  assert.match(tg, /og:title" content="តាព្រហ្ម ខ្មែរ-អាស៊ី · Khmer-Asian News"/);   // unknown id: the site's own card
 });
 
 test("reader post share card: the writer uploads it, Facebook gets it, others cannot replace it", async () => {
@@ -714,4 +714,30 @@ test("16 Dec: a shared link to an older post opens it (GET /api/posts/:id); an u
   assert.match(page, new RegExp(`og:video" content="[^"]*/m/${u.key.replace(/[./]/g, "\\$&")}"`));
   const human = await fetch(`${BASE}/s/u${vp.id}`, { redirect: "manual" });
   assert.equal(human.status, 302); assert.match(human.headers.get("location"), new RegExp(`#u${vp.id}$`));   // people go to the post itself
+});
+
+test("16 Dec 20:19: members add topics (Agro-business) — live at once, checked, 2 a day, editor hides", async () => {
+  const ed = await signIn(1001, "Mak");
+  const a = await signIn(980000 + run, "Chanthy");
+  assert.equal((await api("/api/topics", { method: "POST", body: { name: "Agro" } })).status, 401);          // sign in first
+  const name = "Agro-business " + run;
+  const t1 = await api("/api/topics", { method: "POST", token: a, body: { name } });
+  assert.equal(t1.status, 201, JSON.stringify(t1.data)); const id = t1.data.topic.id; assert.match(id, /^x\d+$/);
+  const again = await api("/api/topics", { method: "POST", token: a, body: { name: name.toUpperCase() } });
+  assert.equal(again.data.topic.id, id); assert.equal(again.data.existed, true);                              // same name = same topic
+  assert.equal((await api("/api/topics", { method: "POST", token: a, body: { name: "Online casino tips" } })).status, 400);
+  assert.equal((await api("/api/topics", { method: "POST", token: a, body: { name: "សេដ្ឋកិច្ច" } })).status, 409);
+  assert.equal((await api("/api/topics", { method: "POST", token: a, body: { name: "Rice farming " + run } })).status, 201);
+  assert.equal((await api("/api/topics", { method: "POST", token: a, body: { name: "Fish farming " + run } })).status, 429);   // 2 a day
+  // a post can use it; the topic feed shows it; the list counts it
+  const p = await api("/api/posts", { method: "POST", token: ed, body: { text: "Cashew prices up in Kampong Thom", topic: id } });
+  assert.equal(p.data.post.topic, id);
+  assert.ok((await api(`/api/feed?topic=${id}`)).data.posts.some((x) => x.id === p.data.post.id));
+  assert.equal((await api("/api/topics")).data.topics.find((x) => x.id === id).posts, 1);
+  // the editor hides it: gone from the list and no longer usable
+  assert.equal((await api(`/api/mod/topics/${id}`, { method: "POST", token: a, body: { action: "hide" } })).status, 403);
+  assert.equal((await api(`/api/mod/topics/${id}`, { method: "POST", token: ed, body: { action: "hide" } })).status, 200);
+  assert.ok(!(await api("/api/topics")).data.topics.some((x) => x.id === id));
+  const p2 = await api("/api/posts", { method: "POST", token: ed, body: { text: "Another one", topic: id } });
+  assert.equal(p2.data.post.topic, null);
 });

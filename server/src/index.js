@@ -11,6 +11,53 @@ const MAX_TEXT = 1000;
 const POSTS_PER_DAY = 10;
 const REPORTS_TO_HIDE = 3;
 const TOPICS = ["economy", "invest", "travel", "useful", "people", "sport"];   // sport: readers' posts only (6 Dec)
+// + topics members add (16 Dec): "x<id>" from topics_custom, while not hidden
+async function topicOk(env, t) {
+  if (!t) return false;
+  if (TOPICS.includes(t)) return true;
+  const m = /^x(\d{1,9})$/.exec(String(t));
+  return !!(m && await env.DB.prepare("SELECT 1 FROM topics_custom WHERE id = ? AND hidden = 0").bind(+m[1]).first());
+}
+const BUILTIN_TOPIC_NAMES = ["សេដ្ឋកិច្ច", "economy", "វិនិយោគ និងពាណិជ្ជកម្ម", "invest & trade", "ទេសចរណ៍", "travel sea", "travel",
+  "ការងារ និងព័ត៌មានមានប្រយោជន៍", "working abroad & useful", "មនុស្ស និងវប្បធម៌", "people & culture", "កីឡា", "sport"];
+async function listTopics(env) {
+  const { results } = await env.DB.prepare(`SELECT t.id, t.name, (SELECT COUNT(*) FROM posts p WHERE p.topic = 'x' || t.id AND p.status = 'public') AS n
+      FROM topics_custom t WHERE t.hidden = 0 ORDER BY n DESC, t.id ASC LIMIT 100`).all();
+  return json({ topics: results.map((r) => ({ id: "x" + r.id, name: r.name, posts: r.n })) }, 200, { "Cache-Control": "max-age=30" });
+}
+async function addTopic(req, env, me) {
+  const b = await req.json().catch(() => ({}));
+  const name = String(b.name || "").replace(/^#+/, "").replace(/\s+/g, " ").trim();
+  const len = [...name].length;
+  if (len < 2 || len > 30) throw fail("a topic name needs 2–30 letters");
+  const low = name.toLowerCase();
+  if (/https?:|www\.|\d{6,}|[<>@]/.test(low)) throw fail("a topic name cannot have links, numbers or @");
+  if (anyWord(low, RED_WORDS) || anyWord(low, POLITICAL) || anyWord(low, YELLOW_WORDS)) throw fail("this topic name is not allowed", 400);
+  if (BUILTIN_TOPIC_NAMES.includes(low)) throw fail("this topic already exists — pick it from the list", 409);
+  const db = env.DB;
+  const had = await db.prepare("SELECT id, name, hidden FROM topics_custom WHERE name_low = ?").bind(low).first();
+  if (had) {
+    if (had.hidden) throw fail("this topic is not available", 410);
+    return json({ topic: { id: "x" + had.id, name: had.name }, existed: true });
+  }
+  if (!isEditor(me, env)) {
+    const d = await db.prepare("SELECT COUNT(*) AS n FROM topics_custom WHERE creator = ? AND created > ?").bind(me.id, now() - DAY).first();
+    if (d.n >= 2) throw fail("limit: 2 new topics a day", 429);
+  }
+  const r = await db.prepare("INSERT INTO topics_custom (name, name_low, creator, created) VALUES (?, ?, ?, ?)").bind(name, low, me.id, now()).run();
+  return json({ topic: { id: "x" + r.meta.last_row_id, name } }, 201);
+}
+async function modTopic(req, env, id) {
+  const b = await req.json().catch(() => ({}));
+  const db = env.DB;
+  if (b.action === "hide" || b.action === "show") await db.prepare("UPDATE topics_custom SET hidden = ? WHERE id = ?").bind(b.action === "hide" ? 1 : 0, id).run();
+  else if (b.action === "rename") {
+    const name = String(b.name || "").replace(/\s+/g, " ").trim();
+    if ([...name].length < 2 || [...name].length > 30) throw fail("a topic name needs 2–30 letters");
+    await db.prepare("UPDATE topics_custom SET name = ?, name_low = ? WHERE id = ?").bind(name, name.toLowerCase(), id).run();
+  } else throw fail("unknown action");
+  return json({ ok: true });
+}
 
 // Held for review even from trusted members (same spirit as the comment rules on the site).
 const POLITICAL = ["គណបក្ស", "បក្សប្រឆាំង", "បោះឆ្នោត", "បេក្ខជន", "បាតុកម្ម", "យុទ្ធនាការឃោសនា",
@@ -190,6 +237,7 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   if (m === "POST" && p === "/api/auth/telegram") return signInTelegram(req, env);
   if (m === "POST" && p === "/api/auth/sms") throw fail("SMS sign-in is not available yet; please sign in with Telegram", 501);
   if (m === "GET" && p === "/api/feed" && !url.searchParams.get("following")) return feed(url, env);
+  if (m === "GET" && p === "/api/topics") return listTopics(env);
   if (m === "GET" && (mm0 = p.match(/^\/api\/posts\/(\d{1,12})$/))) return onePost(env, +mm0[1]);   // a shared link to an older post (16 Dec)
   if (m === "GET" && p === "/api/announcements") return announcements(env);
   if (m === "GET" && p === "/api/story-flags") return storyFlags(env);
@@ -244,6 +292,8 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   if (!me) throw fail("please sign in", 401);
   if (me.banned) throw fail("this account cannot post", 403);
   if (m === "GET" && p === "/api/feed") return followingFeed(url, env, me);
+  if (m === "POST" && p === "/api/topics") return addTopic(req, env, me);
+  if (m === "POST" && (mm = p.match(/^\/api\/mod\/topics\/x?(\d{1,9})$/))) { if (!isEditor(me, env)) throw fail("editors only", 403); return modTopic(req, env, +mm[1]); }
   if (m === "POST" && (mm = p.match(/^\/api\/pages\/([a-z0-9]{2,20})\/follow$/))) return followPage(req, env, me, mm[1]);
   if (m === "GET" && p === "/api/me/pages") return myPages(env, me);
   if (m === "POST" && p === "/api/me/pages") return createPage(req, env, me);
@@ -421,7 +471,7 @@ async function createPost(req, env, me, ctx = { waitUntil: (p) => p }) {
   // once and the real address is found in the background (then hourly), never keeping the reader waiting.
   const shared = link && isShortLink(link) ? link : null;
   if (shared) link = await Promise.race([resolveLink(link, fetch, 1), new Promise((r) => setTimeout(() => r(shared), 3000))]);
-  const topic = TOPICS.includes(body.topic) ? body.topic : null;
+  const topic = (await topicOk(env, body.topic)) ? body.topic : null;
   const platform = link ? platformOf(link) : null;
   if (link && !platform) throw fail("the link is not valid");
   if (kind === "phos" && !link) throw fail("ផុស needs a link to a post");
@@ -494,7 +544,7 @@ async function feed(url, env) {
   const topic = url.searchParams.get("topic");
   const pm = /^p(\d{1,9})$/.exec(url.searchParams.get("page") || "");
   const q = pm ? env.DB.prepare(`${POST_SQL} WHERE p.status = 'public' AND p.created < ? AND pp.page_id = ? AND pg.status = 'live' ORDER BY p.created DESC LIMIT 50`).bind(before, +pm[1])
-    : topic && TOPICS.includes(topic)
+    : topic && (TOPICS.includes(topic) || /^x\d{1,9}$/.test(topic))
     ? env.DB.prepare(`${POST_SQL} WHERE p.status = 'public' AND u.banned = 0 AND ${PAGE_OK} AND p.created < ? AND p.topic = ? ORDER BY p.created DESC LIMIT 50`).bind(before, topic)
     : env.DB.prepare(`${POST_SQL} WHERE p.status = 'public' AND u.banned = 0 AND ${PAGE_OK} AND p.created < ? ORDER BY p.created DESC LIMIT 50`).bind(before);
   const { results } = await q.all();
@@ -541,7 +591,7 @@ async function editPost(req, env, me, id, ctx = { waitUntil: (p) => p }) {
   const text = String(body.text || "").trim().slice(0, MAX_TEXT);
   let link = String(body.link || "").trim() || null;
   if (link && isShortLink(link)) { const sh = link; link = await Promise.race([resolveLink(link, fetch, 1), new Promise((r) => setTimeout(() => r(sh), 3000))]); }
-  const topic = TOPICS.includes(body.topic) ? body.topic : null;
+  const topic = (await topicOk(env, body.topic)) ? body.topic : null;
   const platform = link ? platformOf(link) : null;
   if (link && !platform) throw fail("the link is not valid");
   if (old.kind === "phos" && !link) throw fail("ផុស needs a link to a post");

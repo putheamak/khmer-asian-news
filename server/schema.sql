@@ -343,3 +343,14 @@ CREATE TABLE IF NOT EXISTS trip_marks (
   state TEXT NOT NULL,
   updated INTEGER NOT NULL
 );
+
+-- Topics added by members from the post box (Mak, 16 Dec 20:19: "add more", e.g. Agro-business). Live at once; the
+-- name passes the word checks; 2 new topics per member a day; the editor can rename or hide. Posts use topic "x<id>".
+CREATE TABLE IF NOT EXISTS topics_custom (
+  id       INTEGER PRIMARY KEY AUTOINCREMENT,
+  name     TEXT NOT NULL,
+  name_low TEXT NOT NULL UNIQUE,
+  creator  INTEGER,
+  created  INTEGER NOT NULL,
+  hidden   INTEGER NOT NULL DEFAULT 0
+);
