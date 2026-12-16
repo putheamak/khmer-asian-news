@@ -16,6 +16,12 @@ radar:
   trusted_single: [CNA, Straits Times, The Business Times, Bangkok Post, Jakarta Post, VnExpress, Inquirer,
                    The Star, Antara, Nikkei, Laotian Times, Borneo Bulletin, Rappler, Nation Thailand, Edge Singapore]
   min_outlets: 2            # a story needs at least 2 INDEPENDENT outlets (see `owners`)
+  # Sites readers in Cambodia cannot open (Mak, 16 Dec: Thai news sites are blocked in Cambodia — two summaries had
+  # Bangkok Post links nobody here could read). Such an outlet can never be a single source, and a story whose
+  # references are ALL on these sites is not published; readable references are listed first.
+  blocked_in_cambodia: [bangkokpost.com, nationthailand.com, thaipbsworld.com, thaipbs.or.th, khaosodenglish.com,
+                        khaosod.co.th, thairath.co.th, matichon.co.th, thaiger.com, pattayamail.com, mgronline.com,
+                        prachatai.com, thestandard.co, ".th"]
   # Critical news with ONE real outlet (Mak, 9 Dec 22:40). First check is always 2 real outlets; this exception needs
   # BOTH a strong outlet (state media in `official_outlets`, these sources, or `trusted_single`) AND a critical subject.
   # Labelled «ប្រភពតែមួយ / Single source» on the site; Mak is alerted on Telegram; at most max_per_day a day;
@@ -25,11 +31,20 @@ radar:
     enabled: true
     max_per_day: 2
     sources: [reuters, afp, "agence france-presse", "associated press", apnews, ".gov.kh", mfaic, "ministry of"]
-    keywords: [scam, fraud warning, warning, alert, flood, flash flood, storm, typhoon, tropical depression, earthquake,
-               tsunami, landslide, heatwave, drought, evacuat, outbreak, dengue, cholera, bird flu, h5n1, mpox, recall,
-               contaminated, visa, e-visa, work permit, tax, customs duty, fuel price, electricity price, power cut,
-               ឆបោក, បោកប្រាស់, ព្រមាន, ប្រុងប្រយ័ត្ន, ទឹកជំនន់, ព្យុះ, រញ្ជួយដី, រាំងស្ងួត, ជំងឺ, គ្រុនឈាម, ផ្តាសាយបក្សី,
-               ទិដ្ឋាការ, លិខិតអនុញ្ញាតការងារ, ពន្ធ, តម្លៃប្រេង, តម្លៃអគ្គិសនី, ដាច់ចរន្ត]
+    # 16 Dec (Mak + audit): WHOLE words only ("visa" no longer matches "Visayas" or the card company Visa); "x*" = a word
+    # starting with x. Checked in the story's own headline + the lead outlet's description only. Generic words ("tax",
+    # "warning", "alert", "visa") let ordinary business news through (15 single-source stories, most not urgent).
+    keywords: [scam, scams, scammer*, fraud warning, phishing, fake job*, fake website*,
+               flood warning, flash flood*, floods hit, flood-hit, flood victims, storm warning, typhoon*, tropical storm,
+               tropical depression, earthquake*, tsunami*, landslide*, heatwave*, heat wave, drought*, evacuat*,
+               outbreak*, dengue, cholera, bird flu, h5n1, mpox, food poisoning, product recall, recalled, contaminat*,
+               travel advisory, travel warning,
+               ឆបោក, បោកប្រាស់, ព្រមាន, ប្រុងប្រយ័ត្ន, ទឹកជំនន់, ព្យុះ, រញ្ជួយដី, រាំងស្ងួត, គ្រុនឈាម, ផ្តាសាយបក្សី]
+    # official rule / price changes count only when the story is about CAMBODIA (16 Dec: a tax proposed in the
+    # Philippines is not urgent for readers here)
+    keywords_cambodia: [visa-free, visa rule*, visa fee*, e-visa, work permit*, entry rule*, fuel price*, petrol price*,
+               electricity price*, electricity tariff*, power cut*, power outage*, water cut*, new tax, tax hike*,
+               tax increase*, minimum wage, ទិដ្ឋាការ, លិខិតអនុញ្ញាតការងារ, ពន្ធថ្មី, តម្លៃប្រេង, តម្លៃអគ្គិសនី, ដាច់ចរន្ត]
   max_age_hours: 48         # older stories have gone quiet
   tip_max_age_days: 3       # Facebook tips older than this are ignored
   require_topic: true       # only stories that match one of our 5 topics
@@ -241,7 +256,9 @@ skip:
             # 6 Dec: party politics abroad slipped through ("DAP's Nga backs Anwar for second term")
             election, re-election, reelection, by-election, snap poll, second term, third term, coalition government,
             dap's, dap leader, umno, pkr, pakatan, barisan nasional, perikatan, pdi-p, pdip, golkar, gerindra,
-            pheu thai, bhumjaithai, people's party, people's action party, workers' party, ការបោះឆ្នោត, អាណត្តិទីពីរ]
+            pheu thai, bhumjaithai, people's party, people's action party, workers' party, ការបោះឆ្នោត, អាណត្តិទីពីរ,
+            # 16 Dec (audit): "Democrat Party criticises Thai PM…" went live
+            democrat party, democrats, no-confidence, censure debate, criticises pm, criticizes pm, opposition leader]
     unless: []
   crime:
     words: [murder, killed, shot dead, stabbed, rape, robbery, arrested, arrest, drug, drugs, accident, crash, corpse,

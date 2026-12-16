@@ -972,3 +972,19 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   and "report a mistake" counts in the hourly and the evening alerts.
 - Tests: server "16 Dec: a summary is hidden only by 2 different signed-in members or an editor; banned cannot report";
   fb.test editor alerts include summary reports.
+
+## 16 Dec 18:21 (Mak) — single-source exception made stricter (audit #2)
+- Found: 15 single-source stories live, all through the 9 Dec "critical" exception; most not urgent (IPOs, a battery
+  plant, company tax charges, a Thai party-politics story). Causes: generic keywords ("tax", "warning", "alert",
+  "visa"), matching inside words ("visa" in "Visayas"), checking every outlet's description, the politics list missing
+  "Democrat Party", and the 2-a-day limit counted by the outlet's time.
+- Now (config `critical_single`): WHOLE-word keywords ("x*" = word start; Khmer as written), in the story's own headline
+  + the lead outlet's description only. `keywords` = scams, disasters/severe weather, health alerts, recalls (any
+  country). `keywords_cambodia` = visa/work permit/entry rules, fuel/electricity prices, power/water cuts, new tax/tax
+  hike, minimum wage — ONLY when the story is about Cambodia. Never party politics. 2 a day, counted by the day WE
+  published (Cambodia time). Replay on the 15: only 2 would pass (Cambodia–Korea scam cooperation; flood food aid).
+- RULE (Mak): sources must be readable in Cambodia. Thai news sites are blocked here (`radar.blocked_in_cambodia`:
+  Bangkok Post, Nation Thailand, Thai PBS, Khaosod, Thairath, Matichon, Thaiger, any .th…). Such an outlet can never be
+  a single source; a story whose references are ALL on blocked sites is not published; readable references are listed
+  first. Tests: tests/test_critical_16dec.py.
+- Already-live stories were NOT removed (editorial decision for Mak).

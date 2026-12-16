@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import re
+from urllib.parse import urlparse
 from datetime import datetime, timedelta, timezone
 
 from .common import DATA, log, read_json, short_hash, write_json
@@ -80,18 +81,50 @@ def real_outlets(refs: list[dict], cfg: dict) -> int:
                 if r.get("origin") != "tip" and not is_weak(r["source"], r["link"], cfg)})
 
 
+KHMER = re.compile(r"[\u1780-\u17FF]")
+
+
+def has_word(text: str, words) -> bool:
+    """16 Dec (audit): English words match WHOLE words ("visa" not in "Visayas"); "x*" = a word starting with x.
+    Khmer has no spaces between words, so Khmer words match as written."""
+    for w in words or []:
+        w = str(w).lower().strip()
+        if not w:
+            continue
+        if KHMER.search(w):
+            if w in text:
+                return True
+        elif re.search(r"(?<![\w])" + re.escape(w.rstrip("*")) + ("" if w.endswith("*") else r"(?![\w])"), text):
+            return True
+    return False
+
+
+def blocked_here(link: str, cfg: dict) -> bool:
+    """A site readers in Cambodia cannot open (Mak, 16 Dec: Thai news sites)."""
+    host = (urlparse(link or "").hostname or "").lower()
+    return bool(host) and any(host == b.lstrip(".") or host.endswith("." + b.lstrip(".")) or (b.startswith(".") and host.endswith(b))
+                              for b in ((cfg.get("radar") or {}).get("blocked_in_cambodia") or []))
+
+
 def is_critical(s: dict, lead: dict, cfg: dict) -> bool:
     """Critical story with ONE real outlet (Mak, 9 Dec 22:40): allowed only if the outlet is strong (state media,
     official government site, wire agency, trusted regional outlet) AND the story is something readers need now
-    (scam warning, disaster/severe weather, health alert, official rule or price change that affects people)."""
+    (scam warning, disaster/severe weather, health alert, official rule or price change that affects people).
+    16 Dec (Mak + audit, stricter): whole-word keywords in the story's own headline + the lead outlet's description
+    only; never party politics; the one outlet must be readable in Cambodia."""
     cc = (cfg.get("radar") or {}).get("critical_single") or {}
     if not cc.get("enabled") or s["sensitive"]:
+        return False
+    if blocked_here(lead.get("link"), cfg):
         return False
     src = f"{lead.get('source') or ''} {lead.get('link') or ''}".lower()
     official = any(outlet_key(lead.get("source"), lead.get("link"), cfg) == f"owner:{o}" for o in cfg.get("official_outlets") or [])
     strong = official or any(w.lower() in src for w in (cc.get("sources") or []) + ((cfg.get("radar") or {}).get("trusted_single") or []))
-    text = " ".join([s["title"]] + [r.get("title", "") + " " + (r.get("summary") or "") for r in s["refs"]]).lower()
-    return strong and any(k.lower() in text for k in cc.get("keywords") or [])
+    text = " ".join([s["title"], lead.get("title") or "", lead.get("summary") or ""]).lower()
+    if has_word(text, ((cfg.get("skip") or {}).get("party_politics") or {}).get("words") or []):
+        return False
+    cambodia = "cambodia" in [str(c).lower() for c in s.get("countries") or []] or "cambodia" in text or "កម្ពុជា" in text
+    return strong and (has_word(text, cc.get("keywords") or []) or (cambodia and has_word(text, cc.get("keywords_cambodia") or [])))
 
 
 # ---------- grouping ----------
@@ -415,7 +448,8 @@ def publish(data: dict, cfg: dict) -> dict:
     cc = rc.get("critical_single") or {}
     if cc.get("enabled"):
         day = (datetime.fromisoformat(data["updated"]) + timedelta(hours=7)).date().isoformat()   # Cambodia day
-        used = sum(1 for o in old if o.get("critical") and (datetime.fromisoformat(o.get("first") or o["latest"]) + timedelta(hours=7)).date().isoformat() == day)
+        # counted by the day WE published it, Cambodia time (16 Dec audit: the outlet's own time let 3 through on 12 and 15 Dec)
+        used = sum(1 for o in old if o.get("critical") and (datetime.fromisoformat(o.get("published") or o.get("first") or o["latest"]) + timedelta(hours=7)).date().isoformat() == day)
         have = {c["key"] for c in chosen} | {r["link"] for c in chosen for r in c["refs"]}
         for c in data.get("critical") or []:
             if used >= cc.get("max_per_day", 2):
@@ -436,6 +470,11 @@ def publish(data: dict, cfg: dict) -> dict:
                     continue
                 seen.add(k)
                 refs.append({"source": r["source"], "title": r["title"], "link": r["link"], "summary": r.get("summary", "")})
+            # 16 Dec (Mak): references readers in Cambodia can open come first; none readable → not published
+            refs.sort(key=lambda r: blocked_here(r["link"], cfg))
+            if refs and all(blocked_here(r["link"], cfg) for r in refs) and not s.get("_known"):
+                log.info("not published (all sources blocked in Cambodia): %s", s["title"][:80])
+                continue
             out.append({"key": s["key"], "lang": lang, "title": s["title"], "outlets": s["outlets"],
                         "topics": s["topics"], "countries": s["countries"], "official": s.get("official", False),
                         "latest": s["latest"], "first": s["latest"], "refs": refs[:8],
