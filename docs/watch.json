@@ -1,7 +1,7 @@
 {
  "date": "2026-12-16",
  "opens": "19:00",
- "updated": "2026-12-16T05:20+00:00",
+ "updated": "2026-12-16T06:02+00:00",
  "picks": [
   {
    "id": "Ef_9VeUbp8E",
@@ -11,7 +11,7 @@
    "country": "hk",
    "kind": "series",
    "khmer_made": false,
-   "published": "2026-12-15T12:00:07+00:00",
+   "published": "2026-12-15T12:00:07Z",
    "total": 13,
    "complete": false,
    "episodes": [
@@ -116,9 +116,9 @@
    "host": null
   },
   {
-   "id": "turner_video_82645",
-   "title": "Gulliver's Travels (1939)",
-   "link": "https://archive.org/details/turner_video_82645",
+   "id": "his_girl_friday",
+   "title": "His Girl Friday (1940)",
+   "link": "https://archive.org/details/his_girl_friday",
    "channel": "Internet Archive · Hollywood classic",
    "country": "us",
    "kind": "film",
@@ -129,51 +129,6 @@
    "episodes": null,
    "audio": "en",
    "host": "archive"
-  },
-  {
-   "id": "xzusELQ8lJU",
-   "title": "The Lord of the Rings: The Hunt for Gollum | Official Teaser Trailer",
-   "link": "https://www.youtube.com/watch?v=xzusELQ8lJU",
-   "channel": "Warner Bros. Pictures",
-   "country": "us",
-   "kind": "trailer",
-   "khmer_made": false,
-   "published": "2026-12-14T17:00:32+00:00",
-   "total": null,
-   "complete": null,
-   "episodes": null,
-   "audio": "en",
-   "host": null
-  },
-  {
-   "id": "M34P44nuRRc",
-   "title": "How To Train Your Dragon 2 | Official Trailer",
-   "link": "https://www.youtube.com/watch?v=M34P44nuRRc",
-   "channel": "Universal Pictures",
-   "country": "us",
-   "kind": "trailer",
-   "khmer_made": false,
-   "published": "2026-12-10T16:02:15+00:00",
-   "total": null,
-   "complete": null,
-   "episodes": null,
-   "audio": "en",
-   "host": null
-  },
-  {
-   "id": "lbnbHkpQRPw",
-   "title": "Sonic the Hedgehog 4 | Official Trailer (2027 movie)",
-   "link": "https://www.youtube.com/watch?v=lbnbHkpQRPw",
-   "channel": "Paramount Pictures",
-   "country": "us",
-   "kind": "trailer",
-   "khmer_made": false,
-   "published": "2026-12-09T14:00:04+00:00",
-   "total": null,
-   "complete": null,
-   "episodes": null,
-   "audio": "en",
-   "host": null
   }
  ],
  "previous": {
@@ -396,6 +351,7 @@
   "GulliversTravels720p_652",
   "GulliversTravels720p1939",
   "gullivers-travels-1939_202312",
-  "turner_video_82645"
+  "turner_video_82645",
+  "his_girl_friday"
  ]
 }
