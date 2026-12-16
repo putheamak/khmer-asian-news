@@ -1002,3 +1002,9 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Word lists (RED_WORDS, YELLOW_WORDS, POLITICAL; also personal posts and comments) match WHOLE English words:
   "begun", "method", "drugstore", "something" no longer trigger "gun", "meth", "drug". Khmer words match as written.
 - Tests: server "16 Dec (audit #5)…" and the 12 Dec traffic light test (now 2 reds pause).
+
+## 16 Dec 20:19 (Mak) — brand lockup «តាព្រហ្ម» over «ខ្មែរ-អាស៊ី»
+- The brand mark is «តាព្រហ្ម» (large, Moul) with «ខ្មែរ-អាស៊ី» (small) below, as in Mak's picture: site header, share
+  cards (cards.py DESIGN "taprom-3", all cards redrawn), installed-app name (short name «តាព្រហ្ម»), link previews
+  (og:site_name/title, /s/ pages) and the news account name «តាព្រហ្ម ខ្មែរ-អាស៊ី». English stays "Khmer-Asian News".
+- Sentences that mention «ខ្មែរ-អាស៊ី» (e.g. "leaving ខ្មែរ-អាស៊ី…", about/privacy/terms pages) were NOT changed — Mak decides.

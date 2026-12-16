@@ -23,7 +23,7 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 OUT = DOCS / "cards"
-DESIGN = "taprom-2"   # 16 Dec: one template for all cards (same brand pill + Taprom logo, no slogan) — a new value redraws all cards
+DESIGN = "taprom-3"   # 16 Dec 20:19: brand lockup តាព្រហ្ម / ខ្មែរ-អាស៊ី — was "taprom-2"   # 16 Dec: one template for all cards (same brand pill + Taprom logo, no slogan) — a new value redraws all cards
 
 API = os.environ.get("CARDS_API", "https://khmerasian-api.putheamak.workers.dev")
 TOP = {"economy": ("សេដ្ឋកិច្ច", "#0a2f9e", "Economy"), "invest": ("វិនិយោគ និងពាណិជ្ជកម្ម", "#13a36b", "Invest & trade"),
@@ -61,9 +61,12 @@ TOPHTML
 # 16 Dec (Mak): ONE template for every card — the same brand pill top left (Taprom logo · ខ្មែរ-អាស៊ី | taprom.com)
 TOPCSS = (".top{position:absolute;left:40px;top:34px;display:flex;align-items:center;gap:12px;background:rgba(10,47,158,.92);"
           "padding:8px 20px 8px 8px;border-radius:999px;color:#fff;font-family:'Kantumruy Pro',sans-serif}"
-          ".top .logo{width:48px;height:48px;border-radius:12px;display:block}.brand{font-family:Moul,serif;font-size:24px;line-height:1.3}"
+          ".top .logo{width:48px;height:48px;border-radius:12px;display:block}.brand{display:flex;flex-direction:column;align-items:center;line-height:1}"
+          ".brand b{font-family:Moul,serif;font-weight:400;font-size:24px;line-height:1.4}.brand i{font-style:normal;font-weight:700;font-size:15px;margin-top:-2px}"
           ".dom{font-size:21px;font-weight:700;padding-left:14px;margin-left:2px;border-left:2px solid rgba(255,255,255,.55);letter-spacing:.3px}")
-TOPHTML = '<div class="top">LOGO<span class="brand">ខ្មែរ-អាស៊ី</span><span class="dom">taprom.com</span></div>'
+# 16 Dec 20:19 (Mak): brand lockup «តាព្រហ្ម» over «ខ្មែរ-អាស៊ី», as in his picture
+TOPHTML = ('<div class="top">LOGO<span class="brand"><b>តាព្រហ្ម</b><i>ខ្មែរ-អាស៊ី</i></span>'
+           '<span class="dom">taprom.com</span></div>')
 
 
 def page(title: str, topic: str | None, lang: str = "km", src: str = "") -> str:
