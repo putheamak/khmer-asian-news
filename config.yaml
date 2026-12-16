@@ -567,15 +567,26 @@ bayon:
     # --- added by Mak 12 Dec 16:06 ---
     - {name: "Business Cambodia", handle: "@business-cambodia", tier: B, lang: km, topic: economy}   # entrepreneurship + history; says it reposts others' videos: check each
     - {name: "បុរាណកាល", handle: "@បុរាណកាល", tier: B, lang: km, topic: history}   # Khmer history
+    # --- Bayon additions proposed by Claude (16 Dec): technology & AI, robots, drones, sport knowledge — Mak may move A/B ---
+    - {name: "Computerphile", handle: "@Computerphile", tier: A, lang: en, topic: tech}          # computer science explained (University of Nottingham)
+    - {name: "IBM Technology", handle: "@IBMTechnology", tier: A, lang: en, topic: tech}          # AI, cloud, quantum explained
+    - {name: "IEEE Spectrum", handle: "@IEEESpectrum", tier: A, lang: en, topic: tech}            # engineers' society: robots, drones, chips
+    - {name: "Real Engineering", handle: "@RealEngineering", tier: A, lang: en, topic: tech}      # how machines and big projects work
+    - {name: "Boston Dynamics", handle: "@BostonDynamics", tier: A, lang: en, topic: tech}        # real robots (company channel)
+    - {name: "Two Minute Papers", handle: "@TwoMinutePapers", tier: B, lang: en, topic: tech}     # AI research; often shows AI-made clips → editor checks each
+    - {name: "Google DeepMind", handle: "@googledeepmind", tier: B, lang: en, topic: tech}        # AI lab; some videos show AI-made video → editor checks each
+    - {name: "DJI", handle: "@DJI", tier: B, lang: en, topic: tech}                               # drones; many product adverts → editor checks each
+    - {name: "Olympics", handle: "@Olympics", tier: B, lang: en, topic: sport, topics: [sport]}   # sport knowledge only: highlights/live/"vs" are skipped (sport news = Bang Sport Daily)
+    - {name: "Tifo Football", handle: "@TifoFootball_", tier: B, lang: en, topic: sport, topics: [sport]}   # football explained (tactics, history, money)
   topic_words:
     space: [space, planet, nasa, moon, mars, galaxy, star, universe, earth, asteroid, telescope, ភពផែនដី, ភពក្រៅ, ភពព្រះ, អវកាស, ព្រះច័ន្ទ, ព្រះអង្គារ, ចក្រវាល, ផ្កាយ, ព្រះអាទិត្យ, គ្រាប់ផ្កាយ]   # not «ភព» alone: it is inside «ពិភពលោក»
     science: [science, physics, chemistry, biology, brain, body, ocean, climate, វិទ្យាសាស្ត្រ, រូបវិទ្យា, គីមី, ជីវវិទ្យា, ខួរក្បាល, រាងកាយ, មហាសមុទ្រ, អាកាសធាតុ]
     history: [history, ancient, empire, war, angkor, khmer empire, king, biography, founder, ប្រវត្តិ, ប្រវត្តិសាស្ត្រ, បុរាណ, អាណាចក្រ, អង្គរ, សង្គ្រាម, ព្រះមហាក្សត្រ, ជីវប្រវត្តិ, ស្ថាបនិក, មហាសេដ្ឋី, ជានរណា]
     economy: [economy, economic, gdp, trade, market, inflation, investment, bank, business, entrepreneur, startup, សេដ្ឋកិច្ច, ពាណិជ្ជកម្ម, ទីផ្សារ, អតិផរណា, វិនិយោគ, ធនាគារ, សហគ្រិន, អាជីវកម្ម, ជំនួញ, ការរកស៊ី]
-    tech: [technology, ai, artificial intelligence, robot, drone, chip, computer, internet, smartphone, បច្ចេកវិទ្យា, បញ្ញាសិប្បនិម្មិត, រ៉ូបូត, ដ្រូន, កុំព្យូទ័រ]
+    tech: [technology, ai, a.i., artificial intelligence, machine learning, deep learning, neural network, chatgpt, robot, robots, robotics, humanoid, drone, drones, chip, chips, semiconductor, computer, computers, quantum computer, internet, smartphone, engineering, electric vehicle, បច្ចេកវិទ្យា, បញ្ញាសិប្បនិម្មិត, រ៉ូបូត, ដ្រូន, កុំព្យូទ័រ]
     discovery: [discovery, discovered, invention, explorer, mystery of, nature, wildlife, animal, ការរកឃើញ, រកឃើញ, ការច្នៃប្រឌិត, ធម្មជាតិ, សត្វ]
     health: [health, disease, medicine, vaccine, nutrition, sleep, heart, cancer, សុខភាព, ជំងឺ, ថ្នាំ, វ៉ាក់សាំង, អាហារូបត្ថម្ភ, បេះដូង, មហារីក, គេង]
-    sport: [science of sport, sport history, olympic history, athlete training, កីឡា]
+    sport: [science of sport, sports science, sport history, olympic history, olympic games history, athlete training, biomechanics, football tactics, history of football, history of the olympics, កីឡា, ប្រវត្តិកីឡា]
   skip_words: [conspiracy, illuminati, flat earth, chemtrail, ghost, haunted, horoscope, zodiac, lottery, prediction number,
     ខ្មោច, ហោរាសាស្ត្រ, រាសី, ឆ្នោត, ទស្សន៍ទាយ, ទ្រឹស្តីឃុបឃិត, 18+, sexy, ស៊ិចស៊ី,
     កម្មវិធីព័ត៌មាន, ការផ្សាយកម្មវិធីព័ត៌មាន, ព័ត៌មានពេលរាត្រី, ព័ត៌មានប្រចាំថ្ងៃ,   # news broadcasts are never in Bayon (12 Dec)

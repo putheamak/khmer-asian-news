@@ -879,3 +879,18 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - 15 Dec 22:00: route taprom.com/s/* → khmerasian-api added by Mak in Cloudflare (taprom.com → Workers Routes); it is NOT in
   wrangler.toml (the deploy key may not manage taprom.com routes). Share links are built on https://taprom.com/s/…;
   Facebook/Telegram previews get taprom.com link + card; people are sent to taprom.com/#<story>.
+
+## 16 Dec (Mak, 11:31) — Back message, Part 2, Bayon additions, Trips on hold
+- «ចុច ត្រឡប់ក្រោយ ម្ដងទៀត ដើម្បីចាកចេញ»: Mak approved the wording as it is. It is a short message (toast, 4 s), not a
+  button: on Home, at the top, after one Back. All toasts may now use the full screen width (minus 16 px each side), so
+  Khmer stays on one line instead of breaking inside a word (it broke «ម្ដង|ទៀត» at half width).
+- "Create a Page" Part 2 was already BUILT on 12 Dec (see "Create a Page — Part 2"); the 14/15 Dec handovers listed it as
+  open by mistake. Lesson: before calling something "to do", check RULES.md for "built".
+- Bayon additions (Claude's proposal, Mak may move A/B in config.yaml): technology & AI, robots, drones and sport
+  knowledge were nearly empty (tech 10 of 600, sport 0). A: Computerphile, IBM Technology, IEEE Spectrum, Real
+  Engineering, Boston Dynamics. B (editor checks each): Two Minute Papers and Google DeepMind (may show AI-made clips —
+  the "no other people's AI-made videos" rule), DJI (drones; product adverts), Olympics and Tifo Football (sport
+  knowledge only, `topics: [sport]`; highlights / live / "vs" skipped — sport news stays with Bang Sport Daily).
+  Topic words: more tech words incl. plurals (robots, drones…: English words match whole words only); sport words
+  stay specific (never "explained"/"history of" alone — they would pull science videos into Sport).
+- Trips: ON HOLD until Mak has checked the places on the main routes.
