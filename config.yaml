@@ -534,9 +534,10 @@ bayon:
   site_max: 600          # videos in docs/bayon.json (best first)
   per_channel: 100       # at most this many from one channel on the site
   per_channel_topic: 40  # …and this many per channel and topic
-  library_max: 1500      # A videos kept in data/bayon.json (knowledge does not expire)
-  library_max_b: 800     # B videos kept apart (16 Dec): new A channels never push Khmer creators out
-  site_max_b: 250        # room for B videos on the site, inside site_max (16 Dec: Khmer-first)
+  library_max: 1500      # non-Khmer videos kept in data/bayon.json (knowledge does not expire)
+  library_max_km: 900    # Khmer videos kept apart (16 Dec): new English channels never push Khmer videos out
+  site_max_km: 300       # room for Khmer videos (any tier) on the site, inside site_max (16 Dec: Khmer-first)
+  topic_min: 20          # best N of each topic (per language) come first, so no topic chip is empty (16 Dec)
   channels:
     # --- starting list proposed by Claude (12 Dec) — Mak to confirm A/B ---
     - name: "RFI ខេមរភាសា / RFI Khmer"

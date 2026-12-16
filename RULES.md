@@ -897,7 +897,14 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - 16 Dec 12:00 — FIXED right after the first run with the new channels: the new English A videos ranked higher and pushed
   Khmer B videos off the site (Khmer 210 → 79; history 94 → 32). Now B videos have their own room: `site_max_b: 250`
   inside the same `site_max: 600` (page stays as light), and `library_max_b: 800` apart from `library_max: 1500` (A).
-  Result on the same library: 600 on the site, Khmer 256, tech 61, history 122. Test: test_b_videos_keep_their_room.
+  [REPLACED 12:15, see next line]
+- 16 Dec 12:15 — the B room was then taken by the new ENGLISH B channels (DJI, Olympics, Two Minute Papers) and RFI
+  Khmer's playlist videos (tier A) fell to 5. Khmer-first is about LANGUAGE, not tier: Khmer videos of any tier have
+  their own room — `site_max_km: 300` inside `site_max: 600`, library `library_max_km: 900` apart from `library_max:
+  1500`. And every topic gets its best `topic_min: 20` per language first, so no chip is empty (sport, tech).
+  Result on the same library: 600 = Khmer 300 + English 300; science 122, history 120, space 113, economy 69, health 56,
+  tech 53, discovery 47, sport 20 (before today: tech 10, sport 0, Khmer 210). Tests: test_b_videos_keep_their_room,
+  test_every_topic_gets_room.
   Lesson: after adding channels, compare Khmer / topic counts on the site before and after.
 - Tifo Football: @TifoFootball_ not found — left in config as `disabled: true` until the right @handle is known.
-  So far sport knowledge has 0 videos on the site: the Olympics' (B) sport-knowledge videos wait in «ពិនិត្យ».
+  Sport knowledge on the site comes from the Olympics (B): readers see them only after Mak taps «បង្ហាញ» in «ពិនិត្យ».

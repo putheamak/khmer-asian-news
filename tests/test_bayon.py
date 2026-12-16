@@ -96,11 +96,11 @@ def test_playlist_videos_are_tier_a(tmp_path, monkeypatch):
 
 
 def test_b_videos_keep_their_room(tmp_path, monkeypatch):
-    """16 Dec: many strong English A videos must never push the Khmer B videos off the site (or out of the library)."""
+    """16 Dec: many strong English videos must never push Khmer videos off the site (or out of the library)."""
     monkeypatch.setattr(bayon, "OUT", tmp_path / "bayon.json")
     monkeypatch.setattr(bayon, "STATE", tmp_path / "state.json")
     monkeypatch.delenv("YOUTUBE_API_KEY", raising=False)
-    c = {"bayon": dict(cfg(), site_max=5, site_max_b=2, library_max=6, library_max_b=3, per_channel=100, per_channel_topic=100,
+    c = {"bayon": dict(cfg(), site_max=5, site_max_km=2, library_max=6, library_max_km=3, per_channel=100, per_channel_topic=100,
                        channels=[{"name": "A", "channel_id": "UCaaaaaaaaaaaaaaaaaaaaaa", "tier": "A", "lang": "en", "topic": "space"},
                                  {"name": "K", "channel_id": "UCkkkkkkkkkkkkkkkkkkkkkk", "tier": "B", "lang": "km", "topic": "space"}])}
     feeds = {"UCaaaaaaaaaaaaaaaaaaaaaa": feed(*[{"id": f"aaaaaaaaa{i:02d}", "title": "Galaxy telescope", "views": "900000"} for i in range(10)]),
@@ -110,3 +110,17 @@ def test_b_videos_keep_their_room(tmp_path, monkeypatch):
     assert len(tiers) == 5 and tiers.count("B") == 2 and tiers.count("A") == 3
     lib = json.loads((tmp_path / "state.json").read_text())["videos"]
     assert sum(1 for v in lib.values() if v["tier"] == "B") == 3 and sum(1 for v in lib.values() if v["tier"] == "A") == 6
+
+
+def test_every_topic_gets_room(tmp_path, monkeypatch):
+    """16 Dec: a topic with weaker videos (sport knowledge) still gets its best `topic_min` on the site."""
+    monkeypatch.setattr(bayon, "OUT", tmp_path / "bayon.json")
+    monkeypatch.setattr(bayon, "STATE", tmp_path / "state.json")
+    monkeypatch.delenv("YOUTUBE_API_KEY", raising=False)
+    c = {"bayon": dict(cfg(), site_max=4, site_max_km=0, topic_min=1, per_channel=100, per_channel_topic=100,
+                       channels=[{"name": "S", "channel_id": "UCssssssssssssssssssssss", "tier": "A", "lang": "en", "topic": "space", "topics": ["space"]},
+                                 {"name": "O", "channel_id": "UCoooooooooooooooooooooo", "tier": "B", "lang": "en", "topic": "sport", "topics": ["sport"]}])}
+    feeds = {"UCssssssssssssssssssssss": feed(*[{"id": f"sssssssss{i:02d}", "title": "Galaxy telescope", "views": "900000"} for i in range(6)]),
+             "UCoooooooooooooooooooooo": feed({"id": "ooooooooo01", "title": "The science of sport: why sprinters lean", "views": "5"})}
+    out = bayon.run(c, fetch=lambda cid: feeds[cid], playable=lambda v: True, short=lambda v: False)
+    assert len(out["videos"]) == 4 and any(v["topic"] == "sport" for v in out["videos"])

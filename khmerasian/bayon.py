@@ -311,11 +311,11 @@ def run(cfg_all: dict, fetch=None, playable=None, short=None) -> dict:
     cap = int(cfg.get("library_max", 1500))
     for v in lib.values():
         v["score"] = score(v, now)
-    # 16 Dec: B videos (Khmer creators, waiting for/approved by the editor) have their OWN room, so new English A
-    # channels can never push them out of the library or the site (Khmer-first)
-    cap_b = int(cfg.get("library_max_b", 800))
-    a_all = [v for v in lib.values() if v.get("tier") == "A"]
-    b_all = [v for v in lib.values() if v.get("tier") != "A"]
+    # 16 Dec: Khmer videos (any tier) have their OWN room, so new English channels can never push them out of the
+    # library or the site (Khmer-first site)
+    cap_b = int(cfg.get("library_max_km", 900))
+    a_all = [v for v in lib.values() if v.get("lang") != "km"]
+    b_all = [v for v in lib.values() if v.get("lang") == "km"]
     if len(a_all) > cap or len(b_all) > cap_b:
         keep = (sorted(a_all, key=lambda v: v["score"], reverse=True)[:cap]
                 + sorted(b_all, key=lambda v: v["score"], reverse=True)[:cap_b])
@@ -324,12 +324,21 @@ def run(cfg_all: dict, fetch=None, playable=None, short=None) -> dict:
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
     # best first, at most `per_channel` from one channel so no channel fills the page
     # and at most `per_channel_topic` per channel and topic (RFI's health series gets room next to its science)
-    # B videos first, up to `site_max_b`; A videos fill the rest up to `site_max` (16 Dec: same total, Khmer kept)
+    # Khmer videos first, up to `site_max_km`; the others fill the rest up to `site_max` (16 Dec: same total, Khmer kept)
     show, per, pert = [], {}, {}
-    site_max, site_max_b = int(cfg.get("site_max", 500)), int(cfg.get("site_max_b", 250))
+    site_max, site_max_km = int(cfg.get("site_max", 500)), int(cfg.get("site_max_km", 300))
     ranked = sorted(lib.values(), key=lambda v: v["score"], reverse=True)
-    for group, limit in (([v for v in ranked if v.get("tier") != "A"], site_max_b),
-                         ([v for v in ranked if v.get("tier") == "A"], site_max)):
+    def topics_first(vids: list[dict]) -> list[dict]:
+        """Every topic gets its best `topic_min` first, so no Bayon chip goes empty (16 Dec: sport, tech), then the rest."""
+        first, seen = [], {}
+        for v in vids:
+            if seen.get(v.get("topic"), 0) < int(cfg.get("topic_min", 20)):
+                seen[v.get("topic")] = seen.get(v.get("topic"), 0) + 1
+                first.append(v)
+        ids = {v["id"] for v in first}
+        return first + [v for v in vids if v["id"] not in ids]
+    for group, limit in ((topics_first([v for v in ranked if v.get("lang") == "km"]), site_max_km),
+                         (topics_first([v for v in ranked if v.get("lang") != "km"]), site_max)):
         n = 0
         for v in group:
             if n >= limit or len(show) >= site_max:
