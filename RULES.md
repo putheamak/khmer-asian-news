@@ -910,3 +910,15 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   Sport knowledge on the site comes from the Olympics (B): readers see them only after Mak taps «បង្ហាញ» in «ពិនិត្យ».
 - 16 Dec 12:30 — lighter Bayon file: docs/bayon.json no longer carries each video's description (the page never shows
   it; the library keeps it for topics). 422 kB → 196 kB (44 kB over the network) — lighter than before today (332 kB).
+
+## 16 Dec 12:37 (Mak) — one card template, Taprom logo, wording, 3 Bayon channels
+- Share cards: ONE template for every card (words, photo, video): the same brand pill top left = up-to-date Taprom
+  compass "TR" logo (docs/icon-192.png, embedded) · «ខ្មែរ-អាស៊ី» | taprom.com; topic pill; red line at the bottom.
+  The words card's slogan «ព័ត៌មានអំពីអាស៊ីអាគ្នេយ៍ តាមរយៈទស្សនៈវិស័យខ្មែរ» is REMOVED (Mak). The old house drawing
+  is no longer on any card. cards.py DESIGN "taprom-2" redraws all cards. (Code: the logo is filled in LAST — its
+  data contains "PC", "FS", "BG".)
+- Wording (Khmer only; English unchanged): «កំពុងពេញនិយម» → «ដំណឹងថ្មីៗពេញនិយម»; AI note → «ការសង្ខេបដោយ AI
+  អាចមានកំហុសឆ្គង សូមផ្ទៀងផ្ទាត់ជាមួយប្រភពខាងក្រោម».
+- Bayon channels from Mak: Tifo Football by The Athletic = @Tifo (A, sport knowledge; highlights/live/"vs" still
+  skipped); Boston Dynamics stays A; The Diary Of A CEO @TheDiaryOfACEO (B — long interviews where some guests make
+  health/money claims; Mak may move it to A).

@@ -580,7 +580,8 @@ bayon:
     - {name: "Google DeepMind", handle: "@googledeepmind", tier: B, lang: en, topic: tech}        # AI lab; some videos show AI-made video → editor checks each
     - {name: "DJI", handle: "@DJI", tier: B, lang: en, topic: tech}                               # drones; many product adverts → editor checks each
     - {name: "Olympics", handle: "@Olympics", tier: B, lang: en, topic: sport, topics: [sport]}   # sport knowledge only: highlights/live/"vs" are skipped (sport news = Bang Sport Daily)
-    - {name: "Tifo Football", handle: "@TifoFootball_", tier: B, lang: en, topic: sport, topics: [sport], disabled: true}   # 16 Dec: @handle not found   # football explained (tactics, history, money)
+    - {name: "Tifo Football", handle: "@Tifo", tier: A, lang: en, topic: sport, topics: [sport]}   # Mak 16 Dec 12:37: Tifo Football by The Athletic — tactics, history, football explained (highlights/live/"vs" still skipped)
+    - {name: "The Diary Of A CEO", handle: "@TheDiaryOfACEO", tier: B, lang: en, topic: economy}   # Mak 16 Dec 12:37: business interviews; B because some guests make health/money claims → editor checks each
   topic_words:
     space: [space, planet, nasa, moon, mars, galaxy, star, universe, earth, asteroid, telescope, ភពផែនដី, ភពក្រៅ, ភពព្រះ, អវកាស, ព្រះច័ន្ទ, ព្រះអង្គារ, ចក្រវាល, ផ្កាយ, ព្រះអាទិត្យ, គ្រាប់ផ្កាយ]   # not «ភព» alone: it is inside «ពិភពលោក»
     science: [science, physics, chemistry, biology, brain, body, ocean, climate, វិទ្យាសាស្ត្រ, រូបវិទ្យា, គីមី, ជីវវិទ្យា, ខួរក្បាល, រាងកាយ, មហាសមុទ្រ, អាកាសធាតុ]
