@@ -1,7 +1,7 @@
 {
  "date": "2026-12-17",
  "opens": "19:00",
- "updated": "2026-12-17T10:10+00:00",
+ "updated": "2026-12-17T11:56+00:00",
  "picks": [
   {
    "id": "Ef_9VeUbp8E",
@@ -477,9 +477,9 @@
    "host": null
   },
   {
-   "id": "penny_serenade",
-   "title": "Penny Serenade (1941)",
-   "link": "https://archive.org/details/penny_serenade",
+   "id": "meet_john_doe_ipod",
+   "title": "Meet John Doe (1941)",
+   "link": "https://archive.org/details/meet_john_doe_ipod",
    "channel": "Internet Archive · Hollywood classic",
    "country": "us",
    "kind": "film",
@@ -778,6 +778,8 @@
   "classic:His Girl Friday (1940)",
   "meet_john_doe",
   "penny_serenade",
-  "classic:Penny Serenade (1941)"
+  "classic:Penny Serenade (1941)",
+  "meet_john_doe_ipod",
+  "classic:Meet John Doe (1941)"
  ]
 }
