@@ -47,16 +47,29 @@ async function addTopic(req, env, me) {
   const r = await db.prepare("INSERT INTO topics_custom (name, name_low, creator, created) VALUES (?, ?, ?, ?)").bind(name, low, me.id, now()).run();
   return json({ topic: { id: "x" + r.meta.last_row_id, name } }, 201);
 }
+// Editors only (17 Dec, Mak: a Moderation button to hide or rename member topics). Mak's 2 accounts are the editors.
+async function modTopicList(env) {
+  const { results } = await env.DB.prepare(`SELECT t.id, t.name, t.hidden, t.created, t.creator, u.name AS by_name, u.username AS by_username,
+      (SELECT COUNT(*) FROM posts p WHERE p.topic = 'x' || t.id AND p.status = 'public') AS n
+      FROM topics_custom t LEFT JOIN users u ON u.id = t.creator ORDER BY t.hidden ASC, n DESC, t.id DESC LIMIT 500`).all();
+  return json({ topics: results.map((r) => ({ id: "x" + r.id, name: r.name, hidden: !!r.hidden, created: r.created, posts: r.n,
+    by: r.creator ? { id: r.creator, name: r.by_name || "", username: r.by_username || null } : null })) });
+}
 async function modTopic(req, env, id) {
   const b = await req.json().catch(() => ({}));
   const db = env.DB;
+  if (!(await db.prepare("SELECT 1 FROM topics_custom WHERE id = ?").bind(id).first())) throw fail("not found", 404);
   if (b.action === "hide" || b.action === "show") await db.prepare("UPDATE topics_custom SET hidden = ? WHERE id = ?").bind(b.action === "hide" ? 1 : 0, id).run();
   else if (b.action === "rename") {
-    const name = String(b.name || "").replace(/\s+/g, " ").trim();
+    const name = String(b.name || "").replace(/^#+/, "").replace(/\s+/g, " ").trim(), low = name.toLowerCase();
     if ([...name].length < 2 || [...name].length > 30) throw fail("a topic name needs 2–30 letters");
-    await db.prepare("UPDATE topics_custom SET name = ?, name_low = ? WHERE id = ?").bind(name, name.toLowerCase(), id).run();
+    if (/https?:|www\.|\d{6,}|[<>@]/.test(low)) throw fail("a topic name cannot have links, numbers or @");
+    if (BUILTIN_TOPIC_NAMES.includes(low)) throw fail("this name is a built-in topic", 409);
+    const same = await db.prepare("SELECT id FROM topics_custom WHERE name_low = ? AND id != ?").bind(low, id).first();
+    if (same) throw fail("another topic already has this name", 409);
+    await db.prepare("UPDATE topics_custom SET name = ?, name_low = ? WHERE id = ?").bind(name, low, id).run();
   } else throw fail("unknown action");
-  return json({ ok: true });
+  return modTopicList(env);
 }
 
 // Held for review even from trusted members (same spirit as the comment rules on the site).
@@ -334,6 +347,7 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   if (m === "POST" && (mm = p.match(/^\/api\/mod\/users\/(\d+)$/))) return modUserAction(req, env, me, +mm[1]);
   if (m === "GET" && p === "/api/mod/badges") return modBadges(env);
   if (m === "GET" && p === "/api/mod/pages") return modPages(env);
+  if (m === "GET" && p === "/api/mod/topics") return modTopicList(env);
   if (m === "POST" && (mm = p.match(/^\/api\/bayon\/([\w-]{11})$/))) return bayonAction(req, env, me, mm[1]);
   if (m === "POST" && (mm = p.match(/^\/api\/mod\/pages\/(\d+)$/))) return modPageAction(req, env, me, +mm[1]);
   if (m === "POST" && (mm = p.match(/^\/api\/mod\/(\d+)$/))) return moderate(req, env, +mm[1], me);
@@ -1406,7 +1420,7 @@ async function shareInfo(req, env, id, en) {
     const v = by && (by.videos || []).find(x => x.id === mm[1]);
     if (v) {
       info.title = clip(v.title, 150);
-      info.desc = clip(en ? `Video by ${v.channel} · Bayon, a library of knowledge on Khmer-Asian News` : `វីដេអូរបស់ ${v.channel} · បណ្ណាល័យបាយ័ន លើ ខ្មែរ-អាស៊ី`, 220);
+      info.desc = clip(en ? `Video by ${v.channel} · Bayon, a library of knowledge on Khmer-Asian News` : `វីដេអូរបស់ ${v.channel} · បណ្ណាល័យបាយ័ន លើ តាព្រហ្ម ខ្មែរ-អាស៊ី`, 220);
       info.image = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
     }
   } else if ((mm = id.match(/^u(\d{1,12})$/))) {

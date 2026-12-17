@@ -773,3 +773,28 @@ test("17 Dec (audit #3): posts beyond the newest 50 — older pages, topic, sear
   assert.ok((await api(`/api/feed?q=mak&topic=economy`)).data.posts.length > 0);
   assert.equal((await api(`/api/feed?q=${encodeURIComponent("%_%" + tag)}`)).data.posts.length, 0);
 });
+
+test("17 Dec: Moderation → Topics — editors only: list (hidden too), rename, hide, show", async () => {
+  const ed = await signIn(1001, "Mak");
+  const m = await signIn(720000 + run, "Vanna");
+  const made = (await api("/api/topics", { method: "POST", token: m, body: { name: "Mod topic " + run } })).data.topic;
+  assert.equal((await api("/api/mod/topics", { token: m })).status, 403);                              // members cannot
+  assert.equal((await api(`/api/mod/topics/${made.id}`, { method: "POST", token: m, body: { action: "hide" } })).status, 403);
+  let list = (await api("/api/mod/topics", { token: ed })).data.topics;
+  const row = list.find((t) => t.id === made.id);
+  assert.equal(row.by.name, "Vanna"); assert.equal(row.hidden, false);
+  // rename: checked like a new name; a clash with another topic or a built-in name is refused
+  const other = (await api("/api/topics", { method: "POST", token: ed, body: { name: "Other topic " + run } })).data.topic;
+  assert.equal((await api(`/api/mod/topics/${made.id}`, { method: "POST", token: ed, body: { action: "rename", name: "other TOPIC " + run } })).status, 409);
+  assert.equal((await api(`/api/mod/topics/${made.id}`, { method: "POST", token: ed, body: { action: "rename", name: "economy" } })).status, 409);
+  list = (await api(`/api/mod/topics/${made.id}`, { method: "POST", token: ed, body: { action: "rename", name: "Renamed topic " + run } })).data.topics;
+  assert.equal(list.find((t) => t.id === made.id).name, "Renamed topic " + run);
+  // hide: gone from the public list and cannot be used; still in the editor's list; show brings it back
+  list = (await api(`/api/mod/topics/${made.id}`, { method: "POST", token: ed, body: { action: "hide" } })).data.topics;
+  assert.equal(list.find((t) => t.id === made.id).hidden, true);
+  assert.ok(!(await api("/api/topics")).data.topics.some((t) => t.id === made.id));
+  await api(`/api/mod/topics/${made.id}`, { method: "POST", token: ed, body: { action: "show" } });
+  assert.ok((await api("/api/topics")).data.topics.some((t) => t.id === made.id));
+  assert.equal((await api(`/api/mod/topics/x999999`, { method: "POST", token: ed, body: { action: "hide" } })).status, 404);
+  assert.ok(other.id);
+});

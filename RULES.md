@@ -1044,3 +1044,18 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   563 → 552 ms = noise). Reader cards carry `data-u="<id>"`.
 - Checks: server test "17 Dec (audit #3)…"; `tools/local/check_reader_paging.py docs` (local server, phone size).
 - Not paged yet (still the newest 50/100): the Following tab, a Page's feed, a member's own page (100). Say if needed.
+
+## 17 Dec 15:08 (Mak) — answers to the 16 Dec questions
+- Single-source: hide ONLY the 2 Bangkok Post stories (85544c80d6 excise tax on supplements, 764e6ac9b1 coffee farming
+  near the Thai-Laos border) — done with the new editor tool "Hide or show a radar story (editor)" (story-hide.yml,
+  keys + hide/show). The other 11 stay live.
+- Traffic light: keep 🟡 YELLOW (not Blue).
+- Brand in sentences: «តាព្រហ្ម ខ្មែរ-អាស៊ី» everywhere the site names itself in Khmer — sentences, page titles, the
+  About/Privacy/Terms/Policy/Sitemap/AI-usage/Share pages, the bookmark button «+ ផុសទៅ តាព្រហ្ម ខ្មែរ-អាស៊ី», Bayon link
+  previews. The header lockup (big «តាព្រហ្ម», small «ខ្មែរ-អាស៊ី») and English wording stay as they are.
+- Khmer wording of 16 Dec (topics «+ បន្ថែម», «🔄 មានកំណែថ្មី…», video sharing, «កំពុងចូលគណនី…»): approved by Mak.
+- Facebook Lite sign-in test: Mak will report after testing.
+- Moderation → «ប្រធានបទសមាជិក» (Member topics), EDITORS ONLY (Mak's 2 accounts in EDITOR_TG_IDS; members and Page
+  admins never see it): every member topic, hidden ones too, with posts count, date and who added it; rename (same checks
+  as a new name; refused if another topic or a built-in topic has the name), hide, show again. Server GET /api/mod/topics.
+  Checks: server test "17 Dec: Moderation → Topics…", tools/local/check_mod_topics.py.
