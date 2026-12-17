@@ -24,3 +24,9 @@ jobs:
             echo "SHARE [${ua:0:20}] $(head -1 /tmp/h | tr -d '\r') | location: $(grep -i '^location:' /tmp/h | tr -d '\r' | cut -c11-90) | og:url: $(grep -o 'og:url" content="[^"]*' /tmp/b | cut -c19-) | og:image: $(grep -o 'og:image" content="[^"]*' /tmp/b | cut -c21-)"
           done
 
+          # APICHECK (17 Dec, audit #4): taprom.com/api/* and /m/* must be answered by the post server (JSON), not the site
+          for path in "api/feed" "api/topics" "api/story-flags"; do
+            curl -s -A "Mozilla/5.0" --max-time 20 -D /tmp/h -o /tmp/b "https://taprom.com/$path"
+            echo "API /$path $(head -1 /tmp/h | tr -d '\r') | $(grep -i '^content-type:' /tmp/h | tr -d '\r') | $(head -c 60 /tmp/b | tr -d '\n')"
+          done
+          echo "MEDIA /m/x $(curl -s -o /dev/null -w '%{http_code} %{content_type}' --max-time 20 https://taprom.com/m/nothing-here.jpg) (a 404 from the post server is right; the site's 404 page is not)"
