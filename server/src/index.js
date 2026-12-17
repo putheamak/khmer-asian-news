@@ -539,16 +539,33 @@ async function getPost(env, id) {
   return r ? shape(r, env) : null;
 }
 
+// Audit #3 (17 Dec): posts older than the newest 50 were never seen. The site now asks for the next 50 when the reader
+// scrolls to the end: ?before=<created>&bid=<id> (the last post it has; the id keeps posts of the same second), and
+// ?topic=, ?q= (search words / #hashtag, in the text or the writer's / Page's name) work for older posts too.
+// `more` says whether older posts are left.
+const FEED_N = 50;
 async function feed(url, env) {
   const before = Number(url.searchParams.get("before")) || now() + 1;
+  const bid = Number(url.searchParams.get("bid")) || 0;
+  const at = bid ? "(p.created < ? OR (p.created = ? AND p.id < ?))" : "p.created < ?";
+  const atv = bid ? [before, before, bid] : [before];
   const topic = url.searchParams.get("topic");
+  const words = String(url.searchParams.get("q") || "").trim().slice(0, 60);
   const pm = /^p(\d{1,9})$/.exec(url.searchParams.get("page") || "");
-  const q = pm ? env.DB.prepare(`${POST_SQL} WHERE p.status = 'public' AND p.created < ? AND pp.page_id = ? AND pg.status = 'live' ORDER BY p.created DESC LIMIT 50`).bind(before, +pm[1])
-    : topic && (TOPICS.includes(topic) || /^x\d{1,9}$/.test(topic))
-    ? env.DB.prepare(`${POST_SQL} WHERE p.status = 'public' AND u.banned = 0 AND ${PAGE_OK} AND p.created < ? AND p.topic = ? ORDER BY p.created DESC LIMIT 50`).bind(before, topic)
-    : env.DB.prepare(`${POST_SQL} WHERE p.status = 'public' AND u.banned = 0 AND ${PAGE_OK} AND p.created < ? ORDER BY p.created DESC LIMIT 50`).bind(before);
-  const { results } = await q.all();
-  return json({ posts: results.map((r) => shape(r, env)) });
+  const where = [], args = [];
+  if (pm) { where.push("pp.page_id = ?", "pg.status = 'live'"); args.push(+pm[1]); }
+  else where.push("u.banned = 0", PAGE_OK);
+  if (!pm && topic && (TOPICS.includes(topic) || /^x\d{1,9}$/.test(topic))) { where.push("p.topic = ?"); args.push(topic); }
+  if (words) {
+    const like = "%" + words.toLowerCase().replace(/[\\%_]/g, (c) => "\\" + c) + "%";
+    where.push(`(LOWER(p.text) LIKE ?1x ESCAPE '\\' OR (pp.page_id IS NULL AND LOWER(u.name) LIKE ?1x ESCAPE '\\')
+      OR (pp.page_id IS NOT NULL AND LOWER(COALESCE(pg.name_km,'') || ' ' || COALESCE(pg.name_en,'') || ' @' || COALESCE(pg.handle,'')) LIKE ?1x ESCAPE '\\'))`
+      .replace(/\?1x/g, "?"));
+    args.push(like, like, like);
+  }
+  const { results } = await env.DB.prepare(`${POST_SQL} WHERE p.status = 'public' AND ${at} AND ${where.join(" AND ")}
+      ORDER BY p.created DESC, p.id DESC LIMIT ${FEED_N + 1}`).bind(...atv, ...args).all();
+  return json({ posts: results.slice(0, FEED_N).map((r) => shape(r, env)), more: results.length > FEED_N });
 }
 
 // One public post by its number (16 Dec, Mak: a shared link opened Home instead of the post — older posts are not in

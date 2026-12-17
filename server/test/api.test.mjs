@@ -741,3 +741,35 @@ test("16 Dec 20:19: members add topics (Agro-business) — live at once, checked
   const p2 = await api("/api/posts", { method: "POST", token: ed, body: { text: "Another one", topic: id } });
   assert.equal(p2.data.post.topic, null);
 });
+
+test("17 Dec (audit #3): posts beyond the newest 50 — older pages, topic, search and #hashtag", async () => {
+  const editor = await signIn(1001, "Mak");
+  const tag = "pg" + run;                       // words only this test uses
+  const ids = [];
+  for (let i = 0; i < 62; i++) {
+    const text = `Paging ${tag} post ${i}` + (i % 10 === 0 ? ` #tag${tag}` : "");
+    const r = await api("/api/posts", { method: "POST", token: editor, body: { text, topic: i % 2 ? "economy" : "tourism" } });
+    assert.equal(r.status, 201, JSON.stringify(r.data)); ids.push(r.data.post.id);
+  }
+  // walk the whole search with before + bid: every post exactly once, newest first, even posts of the same second
+  const seen = []; let cur = "", more = true, pages = 0;
+  while (more && pages < 10) {
+    const r = (await api(`/api/feed?q=${encodeURIComponent(tag)}${cur}`)).data;
+    seen.push(...r.posts.map((p) => p.id)); more = r.more; pages++;
+    const last = r.posts[r.posts.length - 1]; if (last) cur = `&before=${last.created}&bid=${last.id}`;
+  }
+  assert.equal(pages, 2);
+  assert.deepEqual(seen, ids.slice().reverse());
+  // first page of the plain feed says more posts are left
+  const home = (await api("/api/feed")).data;
+  assert.equal(home.posts.length, 50); assert.equal(home.more, true);
+  // topic + words: 31 economy posts, all found
+  const eco = (await api(`/api/feed?topic=economy&q=${tag}`)).data;
+  assert.equal(eco.posts.length, 31); assert.equal(eco.more, false);
+  // #hashtag: posts 0,10,…,60 = 7, including the oldest (post 0)
+  const ht = (await api(`/api/feed?q=${encodeURIComponent("#tag" + tag)}`)).data;
+  assert.equal(ht.posts.length, 7); assert.ok(ht.posts.some((p) => p.id === ids[0]));
+  // the writer's name is searched too; % and _ are plain letters, not wildcards
+  assert.ok((await api(`/api/feed?q=mak&topic=economy`)).data.posts.length > 0);
+  assert.equal((await api(`/api/feed?q=${encodeURIComponent("%_%" + tag)}`)).data.posts.length, 0);
+});

@@ -989,7 +989,8 @@ async function testApi(path,o){const users=lsGet("kan_t_users",{}),posts=lsGet("
  if(path==="/api/me")return {user:me};
  if(path==="/api/auth/test"){const id=String(Object.keys(users).length+1);users[id]={id:+id,name:o.body.name,username:null,photo:null,trusted:true,editor:true,approved:0,setup:false,bio:"",joined:nowS()};lsSet("kan_t_users",users);lsSet("kan_t_me",id);return {token:"test",user:users[id]}}
  if(path==="/api/logout"){lsSet("kan_t_me",null);return {ok:true}}
- if(path==="/api/feed")return {posts:posts.filter(p=>p.status==="public").map(sh).reverse()};
+ if(path==="/api/feed")return {posts:posts.filter(p=>p.status==="public").map(sh).reverse(),more:false};
+ if(/^\/api\/feed\?before=/.test(path))return {posts:[],more:false};
  {const mo=path.match(/^\/api\/posts\/(\d+)$/);if(mo&&!(o&&o.method)){const p=posts.find(x=>x.id==+mo[1]&&x.status==="public");if(!p)throw Object.assign(new Error("not found"),{status:404});return {post:sh(p)}}}
  const cms=lsGet("kan_t_cm",[]),lks=lsGet("kan_t_likes",{});
  if(path==="/api/counts"){const c={};cms.forEach(x=>{if(x.status==="public")c[x.story]=(c[x.story]||0)+1});const l={};for(const k in lks)l[k.split("|")[0]]=(l[k.split("|")[0]]||0)+1;return {likes:l,comments:c}}
@@ -1553,7 +1554,7 @@ async function loadMe(){let gone=false;try{const u=(await api("/api/me")).user;M
   else if(SESSION&&!TEST){clearTimeout(MERETRY);MERETRY=setTimeout(()=>loadMe().then(()=>{if(ME){patchAllActs();render()}}),15000)}}
  FOLLOW=new Set((ME&&ME.following)||[]);FOLLOWP=new Set((ME&&ME.following_pages)||[]);setTimeout(paintBell,0);
  if(gone&&!TEST&&SESSION){SESSION=null;try{localStorage.removeItem("kan_session");localStorage.removeItem("kan_snap")}catch(e){}}}
-async function loadFeed(){try{UPOSTS=(await api("/api/feed")).posts||[]}catch(e){UPOSTS=[]}}
+async function loadFeed(){try{takeFeed(await api("/api/feed"))}catch(e){UPOSTS=[];UCUR=null}}
 async function loadMod(){if(ME&&MYPAGES===null)loadMyPages();   // «Post as» needs my Pages (Part 2)
  if(!(ME&&ME.editor))return;loadModPages();try{const r=await api("/api/mod");MODQ=r.posts||[];MODC=r.comments||[]}catch(e){MODQ=[];MODC=[]}}
 async function loadProfile(id){const mine=ME&&String(id)===String(ME.id);const pg=mine?loadMyPages():null;let r;try{r=await api("/api/users/"+id)}catch(e){r=PROFC[id]||{user:null,posts:[]}}if(r.user)PROFC[id]=r;if(String(profileId)===String(id))PROF=r;if(mine&&r.user){syncReposts(r.reposts);await pg;saveSnap()}}
@@ -1900,7 +1901,7 @@ function upHTML(p,mode){const u=p.user||{};const pend=p.status==="pending";const
  const modBtns=mode==="mod"?`<div class="mbtns"><span class="why">${esc(t("pWhy"))}: ${esc(p.held_why||"")}${p.reports?` · ${p.reports} ${esc(t("reports"))}`:""}</span><button class="ok" data-pm="approve" data-id="${p.id}">${esc(t("cApprove"))}</button><button data-pm="remove" data-id="${p.id}">${esc(t("cRemove"))}</button><button class="ban" data-pm="ban" data-id="${p.id}">${esc(t("pBan"))}</button></div>`:"";
  const who=pg?`<button class="nm" data-page="${pg.slug}"><b>${esc(lang==="en"&&pg.name_en?pg.name_en:pg.name_km)}</b></button>${vbadge({badge:pg.kind})}<span>@${esc(pg.handle)}</span>${ME&&(ME.editor||mode==="mod")?`<span class="muted small">· ${esc(t("pgBy"))} ${esc(u.name||"")}</span>`:""}`
   :`<button class="nm" data-prof="${u.id}"><b>${esc(u.name||t("someone"))}</b></button>${vbadge(u)}${u.username?`<span>@${esc(u.username)}</span>`:""}${u.trusted?`<span class="tick" title="${esc(t("pTrusted"))}">✓</span>`:""}${mode!=="mod"?followBtn(u.id):""}`;
- return `<article class="post up${pend?" pend":""}">${pg?`<button class="avb" data-page="${pg.slug}" aria-label="${esc(pg.name_km)}">${pgAv(pgOf(pg))}</button>`:`<button class="avb" data-prof="${u.id}" aria-label="${esc(u.name||"")}">${avatar(u)}</button>`}<div>
+ return `<article class="post up${pend?" pend":""}" data-u="${p.id}">${pg?`<button class="avb" data-page="${pg.slug}" aria-label="${esc(pg.name_km)}">${pgAv(pgOf(pg))}</button>`:`<button class="avb" data-prof="${u.id}" aria-label="${esc(u.name||"")}">${avatar(u)}</button>`}<div>
   <div class="meta">${who}<span>· ${esc(when)}</span>${p.edited?`<span class="muted">· ${esc(t("pEdited"))}</span>`:""}${label}
    ${mode!=="mod"?`<span class="pmw"><button class="pmb" data-a="pmenu" data-id="${p.id}" aria-haspopup="menu" aria-expanded="false" aria-label="${esc(t("pMore"))}">⋯</button><div class="pmenu" role="menu" hidden>
     ${own||(ME&&ME.editor)?`<button role="menuitem" data-a="pedit" data-id="${p.id}">${ic("edit")}${esc(t("pEdit"))}</button><button role="menuitem" class="danger" data-pdel="${p.id}">${ic("trash")}${esc(t("cDelete"))}</button>`:""}
@@ -2144,13 +2145,13 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)clearTimeou
 setInterval(()=>{if(!document.hidden)return;fetch("radar-new.json?bg=1",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.updated&&j.updated!==RUNNEW.at)runCount(j)}).catch(()=>{})},300000);
 // New stories / posts while reading: a "↑ New posts" button at the top (like Bluesky) instead of moving the page
 async function checkNew(){if(document.hidden||BOOTING||thread||!(view==="home"||view==="talk"||view==="feeds"))return;let n=0;
- try{const r=await api("/api/feed");const have=new Set(UPOSTS.map(p=>p.id));const fresh=(r.posts||[]).filter(p=>!have.has(p.id)&&!(ME&&p.user&&p.user.id===ME.id));if(fresh.length){NEWP=r.posts;n+=fresh.length}}catch(e){}
+ try{const r=await api("/api/feed");const have=new Set(UPOSTS.map(p=>p.id));const fresh=(r.posts||[]).filter(p=>!have.has(p.id)&&!(ME&&p.user&&p.user.id===ME.id));if(fresh.length){NEWP=r;n+=fresh.length}}catch(e){}
  try{const j=await (await fetch("radar-new.json?net=1",{cache:"no-cache"})).json();if(j&&j.updated!==(RADAR&&RADAR.updated)){const have=new Set(POSTS.map(p=>p.id));const k=radarPosts(j).filter(p=>!have.has(p.id)).length;if(k){NEWR=j;n+=k}}}catch(e){}
  if(n){if(freshAtTop()&&performance.now()<15000){showNew();return}newPill(n)}}
 function newPill(n){let b=document.getElementById("newpill");if(!b){document.body.insertAdjacentHTML("beforeend",`<button id="newpill" class="newpill" data-a="shownew"></button>`);b=document.getElementById("newpill")}
  b.textContent="↑ "+t("newPosts");b.classList.add("on")}
 function freshAtTop(){return !BOOTING&&!thread&&!CMP&&scrollY<80&&(view==="home"||view==="talk"||view==="feeds")}
-function showNew(){if(NEWP){UPOSTS=NEWP;NEWP=null}if(NEWR){takeRadar(NEWR);NEWR=null}const b=document.getElementById("newpill");if(b)b.classList.remove("on");PAGEKEY="";render();scrollTo({top:0,behavior:"smooth"})}
+function showNew(){if(NEWP){takeFeed(NEWP);NEWP=null}if(NEWR){takeRadar(NEWR);NEWR=null}const b=document.getElementById("newpill");if(b)b.classList.remove("on");PAGEKEY="";render();scrollTo({top:0,behavior:"smooth"})}
 
 let RADAR=null;const EMB={};let FLAGS={},REPD={},EDITS={},EDITING=null;try{REPD=JSON.parse(localStorage.getItem("kan_srep")||"{}")}catch(e){}
 async function loadFlags(fresh){try{const j=await api("/api/story-flags"+(fresh?"?t="+Date.now():""));FLAGS={};for(const f of j.flags||[])if(f.state)FLAGS[f.key]=f.state;FLAGS._list=j.flags||[];EDITS=j.edits||{}}catch(e){}}
@@ -2183,6 +2184,36 @@ let OLDP=null,OLDDONE=false;
 const oldWaiting=()=>!OLDDONE&&!!(RADAR&&RADAR.older);
 function loadOld(){return OLDP||(OLDP=fetch("radar-old.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{OLDDONE=true;
  if(!j||!Array.isArray(j.stories))return [];const have=new Set(POSTS.map(p=>p.id));const add=radarPosts(j).filter(p=>!have.has(p.id));POSTS=POSTS.concat(add);_love=null;return add}).catch(()=>{OLDDONE=true;return []}))}
+/* Readers' posts beyond the newest 50 (audit #3, 17 Dec): /api/feed gives 50 at a time. UCUR = [created,id] of the
+   oldest post of the unbroken run from the newest (null = not loaded yet; [0,0] = all loaded). For a topic, a search or
+   a #hashtag, UX[key].cur goes further back for that filter only. A post shows only when everything newer than it (in
+   that view) is loaded too, so the feed never has gaps. The next 50 are fetched when the reader nears the end, and at
+   once for a topic/search/#hashtag. */
+let UCUR=null,UX={},UBUSY=null;
+const upos=p=>[p.created||0,p.id||0],uOlder=(a,b)=>a[0]<b[0]||(a[0]===b[0]&&a[1]<b[1]);
+const uTopicOk=tp=>!tp||/^(economy|invest|travel|useful|people|sport|x\d{1,9})$/.test(tp);
+const uKey=()=>(topicF||"")+"|"+(q||"");
+function uFloor(){if(!UCUR)return null;const k=UX[uKey()];return k&&uOlder(k.cur,UCUR)?k.cur:UCUR}
+function uWaiting(){if(!UCUR||!(view==="home"||view==="feeds")||(view==="home"&&feed==="following"&&!topicF&&!q)||!uTopicOk(topicF))return false;
+ const f=uFloor();return !(f[0]===0&&f[1]===0)}
+function takeFeed(r){const fresh=(r&&r.posts)||[],more=r&&r.more!=null?!!r.more:fresh.length>=50,last=fresh[fresh.length-1];
+ if(!more){UPOSTS=fresh;UCUR=[0,0];UX={};return}
+ if(UCUR&&last&&!uOlder(upos(last),UCUR)){const have=new Set(fresh.map(p=>p.id)),lp=upos(last);UPOSTS=fresh.concat(UPOSTS.filter(p=>!have.has(p.id)&&uOlder(upos(p),lp)));return}
+ UPOSTS=fresh;UCUR=last?upos(last):[0,0];UX={}}
+function loadU(){if(!uWaiting())return Promise.resolve([]);const key=uKey();if(UBUSY&&UBUSY.key===key)return UBUSY.p;
+ const f=uFloor(),tf=topicF,qq=q,base=UCUR,ps=new URLSearchParams({before:f[0],bid:f[1]});if(tf)ps.set("topic",tf);if(qq)ps.set("q",qq.slice(0,60));
+ const p=api("/api/feed?"+ps).then(r=>{const got=(r&&r.posts)||[],more=r&&r.more!=null?!!r.more:got.length>=50;
+  const have=new Set(UPOSTS.map(x=>x.id)),add=got.filter(x=>!have.has(x.id));UPOSTS=UPOSTS.concat(add);
+  const cur=more&&got.length?upos(got[got.length-1]):[0,0];
+  if(base!==UCUR)return [];                                   // the feed was loaded again meanwhile: start over
+  if(!tf&&!qq)UCUR=cur;else UX[key]={cur};return add}).catch(()=>[]).finally(()=>{if(UBUSY&&UBUSY.p===p)UBUSY=null});
+ UBUSY={key,p};return p}
+// readers' older posts go at the END of the feed being read, like the radar's older stories
+function uIntoFeed(add){if(!add.length)return;const sh=new Set(upList().map(p=>p.id));
+ const ps=add.filter(p=>sh.has(p.id)&&!document.querySelector(`#col article[data-u="${p.id}"]`));
+ ps.sort(feed==="latest"?(a,b)=>b.created-a.created||b.id-a.id:(a,b)=>forYouUser(b)-forYouUser(a));MORE.push(...ps.map(p=>()=>upHTML(p)))}
+function upList(){const f=uFloor();let up=f?UPOSTS.filter(p=>!uOlder(upos(p),f)):UPOSTS.slice();if(topicF)up=up.filter(p=>p.topic===topicF);
+ if(q){const s=q.toLowerCase();up=up.filter(p=>((p.text||"")+" "+(p.page?p.page.name_km+" "+(p.page.name_en||"")+" @"+p.page.handle:((p.user||{}).name||""))).toLowerCase().includes(s))}return up}
 // the older stories go at the END of the feed being read (they are older), in the feed's own order — nothing is redrawn
 function oldIntoFeed(add){if(!add.length||view==="saved")return;const ids=new Set(add.map(p=>p.id));
  let ps=list().filter(p=>ids.has(p.id)&&!(p.key&&FLAGS[p.key]==="removed"&&!(ME&&ME.editor))&&!document.querySelector(`#col article[data-open="${p.id}"]`));
@@ -2190,15 +2221,17 @@ function oldIntoFeed(add){if(!add.length||view==="saved")return;const ids=new Se
 const H=f=>typeof f==="function"?f():f;
 const MOREOBS=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)showMore()}),{rootMargin:"2500px 0px"}):null;
 function showMore(){const el=document.getElementById("more");if(!el)return;
+ if(MORE.length<15&&uWaiting()){const k=PAGEKEY;loadU().then(add=>{if(PAGEKEY!==k)return;uIntoFeed(add);
+  const m=document.getElementById("more");if(!m)return;if(MORE.length)showMore();else if(!uWaiting()&&!oldWaiting())m.remove();else if(add.length===0&&uWaiting())loadU().then(a=>{if(PAGEKEY===k){uIntoFeed(a);if(MORE.length)showMore()}})})}
  if(MORE.length<15&&oldWaiting()&&!(view==="home"&&feed==="following")){const k=PAGEKEY;loadOld().then(add=>{if(PAGEKEY!==k)return;oldIntoFeed(add);if(!MORE.length){const m=document.getElementById("more");if(m)m.remove()}})}
  if(!MORE.length)return;const next=MORE.splice(0,15);PAGE+=next.length;
- el.insertAdjacentHTML("beforebegin",next.map(H).join(""));if(!MORE.length&&!oldWaiting())el.remove();else{MOREOBS&&MOREOBS.unobserve(el);el.dataset.obs="";watchAuto()}}
+ el.insertAdjacentHTML("beforebegin",next.map(H).join(""));if(!MORE.length&&!oldWaiting()&&!uWaiting())el.remove();else{MOREOBS&&MOREOBS.unobserve(el);el.dataset.obs="";watchAuto()}}
 function feedHTML(ps){if(BOOTING)return skeletonHTML();const key=[view,feed,topicF,q,lang].join("|");if(key!==PAGEKEY){PAGEKEY=key;PAGE=6}
  if(view==="home"&&feed==="following"&&!topicF&&!q){const all=[...FPOSTS.map(p=>({ts:p.created,h:()=>upHTML(p)})),...[...FOLLOWP].flatMap(pagePosts).map(p=>({ts:p.ts||0,h:()=>postHTML(p)}))].sort((a,b)=>b.ts-a.ts).map(x=>x.h());MORE=all.slice(PAGE);
   return all.length?all.slice(0,PAGE).join("")+(MORE.length?`<div id="more" class="more" aria-hidden="true">${skeletonHTML(1)}</div>`:""):`<p class="empty">${esc(t("folNone"))}</p>`}
  // a story the editor hid is gone for readers; the editor still sees it (marked) and can undo it from "⋯"
  let items=ps.filter(p=>!(p.key&&FLAGS[p.key]==="removed"&&!(ME&&ME.editor))).map(p=>({ts:p.ts||Date.now()/1000-p.hrs*3600,score:forYou(p),h:()=>postHTML(p)}));   // HTML made only for posts shown (14 Dec)
- if(view==="home"||view==="feeds"){let up=UPOSTS.slice();if(topicF)up=up.filter(p=>p.topic===topicF);if(q){const s=q.toLowerCase();up=up.filter(p=>((p.text||"")+" "+(p.page?p.page.name_km+" "+(p.page.name_en||"")+" @"+p.page.handle:((p.user||{}).name||""))).toLowerCase().includes(s))}
+ if(view==="home"||view==="feeds"){const up=upList();
   items=items.concat(up.map(p=>({ts:p.created,score:forYouUser(p),h:()=>upHTML(p)})))}
  if(view==="saved")items=items.concat(UPOSTS.filter(p=>on({id:"u"+p.id},"bm")).map(p=>({ts:p.created,score:0,h:upHTML(p)})));
  if(view==="saved")items=items.concat(bySavedItems());
@@ -2208,7 +2241,8 @@ function feedHTML(ps){if(BOOTING)return skeletonHTML();const key=[view,feed,topi
  if(head0)items.unshift(head0);
  const all=items.map(x=>x.h);MORE=all.slice(PAGE);
  const mt=view==="home"&&feed==="foryou"&&!q&&!topicF?mtrendHTML():"";
- return all.length?mt+all.slice(0,PAGE).map(H).join("")+(MORE.length||oldWaiting()&&view!=="saved"?`<div id="more" class="more" aria-hidden="true">${skeletonHTML(1)}</div>`:""):`<p class="empty">${esc(view==="saved"?t("savedNone"):q?t("noResult"):t("none"))}</p>`}
+ const moreEl=`<div id="more" class="more" aria-hidden="true">${skeletonHTML(1)}</div>`;if(!all.length&&uWaiting())return moreEl;
+ return all.length?mt+all.slice(0,PAGE).map(H).join("")+(MORE.length||(oldWaiting()||uWaiting())&&view!=="saved"?`<div id="more" class="more" aria-hidden="true">${skeletonHTML(1)}</div>`:""):`<p class="empty">${esc(view==="saved"?t("savedNone"):q?t("noResult"):t("none"))}</p>`}
 // For you: what matters more comes first: our own stories, stories many outlets cover, the topics you like or save,
 // and newer before older. Latest: simply newest first.
 function skeletonHTML(n=4){return Array.from({length:n},(_,i)=>`<div class="skel" aria-hidden="true"><i class="sa"></i><div><i class="sl" style="width:${40+i*7%30}%"></i><i class="sl"></i><i class="sl" style="width:85%"></i><i class="sb"></i></div></div>`).join("")}
@@ -2271,7 +2305,7 @@ function keepRestore(nav){const k=JSON.stringify(nav),i=KEEP.map(e=>e.k).lastInd
  try{patchAllActs();POSTS.forEach(p=>{if(p.key)patchTop(p)});paintBell()}catch(x){}return true}
 function keepForget(){KEEP.forEach(e=>e.el.remove());KEEP=[]}
 function renderMain(){keepStash();if(typeof paintRunCount==="function"){if(thread&&RUNNEW.ids.includes(thread))markRunSeen();else paintRunCount()}if(!(view==="trips"&&TRIP)&&typeof trStopLocate==="function")trStopLocate();
- if(oldWaiting()&&!BOOTING&&(view==="talk"||view==="saved"||view==="page"||view==="profile"||topicF||q)){const v=JSON.stringify([view,topicF,q]);loadOld().then(add=>{if(add.length&&JSON.stringify([view,topicF,q])===v&&!thread)render()})}if(KEEP.length&&KEEP.some(e=>e.lang!==lang||e.me!==(ME?ME.id:"")))keepForget();document.body.dataset.view=thread&&!/^by-/.test(thread)?"thread":view;if(thread!==LIVEFOR){LIVEFOR=thread;CMQUIET=Date.now();if(thread)liveComments();else clearTimeout(CMLIVE)}
+ if(!BOOTING&&!thread&&(topicF||q)&&uWaiting()&&upList().length<20){const v=view+uKey();loadU().then(add=>{if(add.length&&view+uKey()===v&&!thread)render()})}if(oldWaiting()&&!BOOTING&&(view==="talk"||view==="saved"||view==="page"||view==="profile"||topicF||q)){const v=JSON.stringify([view,topicF,q]);loadOld().then(add=>{if(add.length&&JSON.stringify([view,topicF,q])===v&&!thread)render()})}if(KEEP.length&&KEEP.some(e=>e.lang!==lang||e.me!==(ME?ME.id:"")))keepForget();document.body.dataset.view=thread&&!/^by-/.test(thread)?"thread":view;if(thread!==LIVEFOR){LIVEFOR=thread;CMQUIET=Date.now();if(thread)liveComments();else clearTimeout(CMLIVE)}
  const ta0=document.getElementById("cText");const hadF=ta0&&document.activeElement===ta0;const sel=ta0?[ta0.selectionStart,ta0.selectionEnd]:null;
  render2();
  if(!LIVE)document.querySelectorAll(".tgembed[data-tg]").forEach(el=>el.setAttribute("data-obs","1"));   // test mode: no Telegram
@@ -2427,7 +2461,7 @@ const PROFC={},SNAPK="kan_snap";
 function saveSnap(){if(TEST)return;try{localStorage.setItem(SNAPK,JSON.stringify({v:1,t:Date.now(),s:SESSION||"",me:ME,up:UPOSTS.slice(0,60),fp:FPOSTS.slice(0,40),
  cn:COUNTS,fl:FLAGS._list||[],ed:EDITS,pgc:PGC,pgi:PGI,my:ME&&PROFC[ME.id]?{...PROFC[ME.id],posts:(PROFC[ME.id].posts||[]).slice(0,30)}:null}))}catch(e){try{localStorage.removeItem(SNAPK)}catch(x){}}}
 function useSnap(){if(TEST)return false;try{const d=JSON.parse(localStorage.getItem(SNAPK)||"null");if(!d||d.v!==1||d.s!==(SESSION||"")||Date.now()-d.t>7*864e5)return false;
- ME=d.me||null;FOLLOW=new Set((ME&&ME.following)||[]);FOLLOWP=new Set((ME&&ME.following_pages)||[]);UPOSTS=d.up||[];FPOSTS=d.fp||[];if(d.cn)COUNTS=d.cn;
+ ME=d.me||null;FOLLOW=new Set((ME&&ME.following)||[]);FOLLOWP=new Set((ME&&ME.following_pages)||[]);UPOSTS=d.up||[];UCUR=null;FPOSTS=d.fp||[];if(d.cn)COUNTS=d.cn;
  FLAGS={};for(const f of d.fl||[])if(f.state)FLAGS[f.key]=f.state;FLAGS._list=d.fl||[];EDITS=d.ed||{};PGC=d.pgc||{};PGI=d.pgi||[];mergePages(PGI);if(ME&&d.my)PROFC[ME.id]=d.my;return true}catch(e){return false}}
 // what is on screen (to redraw only when something really changed; redrawing reloads the Facebook posts)
 function screenSig(){return JSON.stringify([ME&&[ME.id,ME.name,ME.photo,ME.setup],UPOSTS.map(p=>[p.id,p.link,p.text,p.status,p.edited]),FPOSTS.map(p=>p.id),RADAR&&RADAR.updated,POSTS.length,Object.keys(EDITS).length])}

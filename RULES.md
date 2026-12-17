@@ -1030,3 +1030,17 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   «🔄 មានកំណែថ្មី — ចុចដើម្បីធ្វើបច្ចុប្បន្នភាព» at the top (tap = update now, reader stays in the same place) and still
   switches in by itself when idle 30 s or when the window gets focus. Never edit the `const BUILD="__BUILD__"` line by hand.
 - The window title of an installed app (from manifest.webmanifest) is refreshed by Chrome itself, usually within a day.
+
+## 17 Dec — readers' posts beyond the newest 50 (audit #3)
+- Found: the server gave only the newest 50 readers' posts and the site loaded them once, so older posts never showed in
+  Home, Latest, a topic, search or a #hashtag (yesterday's site on 78 posts: Home 50 of 78, topic 25 of 31, an old post
+  not found by search).
+- Now: /api/feed pages by `before=<created>&bid=<id>` (the id keeps posts of the same second; order created, id) and says
+  `more`. `topic=` and `q=` (words or #hashtag, in the text or the writer's / Page's name; % and _ are plain letters)
+  work for older posts too. The site asks for the next 50 when the reader nears the end of the feed (like the radar's
+  older stories) and at once for a topic/search/#hashtag when fewer than 20 are on hand. A post shows only when every
+  newer post of that view is loaded, so the feed has no gaps; «↑ ថ្មី» and refreshes keep the pages already loaded.
+- Start-up is unchanged: one /api/feed request, the same 50 posts (measured 5×: first open 1351 → 1367 ms, return
+  563 → 552 ms = noise). Reader cards carry `data-u="<id>"`.
+- Checks: server test "17 Dec (audit #3)…"; `tools/local/check_reader_paging.py docs` (local server, phone size).
+- Not paged yet (still the newest 50/100): the Following tab, a Page's feed, a member's own page (100). Say if needed.
