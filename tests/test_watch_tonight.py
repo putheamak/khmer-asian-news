@@ -68,3 +68,10 @@ def test_rotation_after_four_nights():
 def test_classic_film_shown_once_whatever_the_copy():
     cfg = {"watch": {"classics": [{"title": "His Girl Friday", "year": 1940}]}}
     assert W.archive_classics(cfg, ["classic:His Girl Friday (1940)"], playable=lambda i: True) == []   # no Archive search at all
+
+
+def test_a_second_run_the_same_day_keeps_tonights_picks():
+    W.REL.clear(); W.TONIGHT.clear()
+    cfg = {"watch": dict(CFG["watch"], sections={"series": 1})}
+    st = {"a": ser("Hang Meas", "Picked", 9, khmer=True, nights=["2026-12-17"]), "b": ser("Hang Meas", "Fresh", 9, khmer=True)}
+    assert W.series_picks(cfg, st, set(), "2026-12-17")[0]["title"] == "Picked"

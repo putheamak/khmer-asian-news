@@ -1086,7 +1086,7 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - FIX: only ONE regular series was picked instead of 3 (the slot count `n` was overwritten by the episode loops).
 - TVB Cambodia's playlists (its series pages) are read (config `playlists: true`, newest 25), so whole series are found
   even when Episode 1 is months old.
-- RULE (rotation): a regular series stays at most 4 nights in a row (`rotate_days`), then rests 7 days (`rest_days`) and
+- RULE (rotation): reruns and backups on the same day keep the same picks (17 Dec: a 2nd run picked other series). A regular series stays at most 4 nights in a row (`rotate_days`), then rests 7 days (`rest_days`) and
   another series takes its place — Khmer-made first, KOOL, Khmer audio, the one shown fewest nights first. A series shown
   last night keeps its place until it rests. Pinned series (Tiger Cubs) are not rotated; remove the pin when it ends.
   Seeded from git history: Apple Colada 5–12 Dec, «ស្រមោលក្បត់» 12–16 Dec (5 nights → rests until 23 Dec).

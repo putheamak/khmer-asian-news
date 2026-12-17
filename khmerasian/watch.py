@@ -364,7 +364,8 @@ def series_picks(cfg: dict, state: dict, bad: set | None = None, today: str | No
     # resting series last (rotation, 17 Dec); then Khmer-made, KOOL first (9 Dec), Khmer audio (17 Dec), newest
     nights = {k: len(v.get("nights") or []) for k, v in state.items()}     # fewer nights shown first: every series gets a turn
     yday = (datetime.fromisoformat(today) - timedelta(days=1)).date().isoformat()
-    going = {k for k, v in state.items() if yday in (v.get("nights") or [])}   # shown last night: keeps its place until it rests
+    # shown last night (or already picked today by an earlier run: reruns and backups keep the same picks) keeps its place
+    going = {k for k, v in state.items() if {yday, today} & set(v.get("nights") or [])}
     ok.sort(key=lambda c: (c["resting"], c["key"] not in going, not c["khmer_made"], c["channel"] not in first, audio.get(c["channel"]) != "km",
                            nights.get(c["key"], 0), _age(c)))
     pinned = [c for c in ok if c.get("pinned")]          # pinned series first, ON TOP of the usual `n`
