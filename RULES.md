@@ -1059,3 +1059,11 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   admins never see it): every member topic, hidden ones too, with posts count, date and who added it; rename (same checks
   as a new name; refused if another topic or a built-in topic has the name), hide, show again. Server GET /api/mod/topics.
   Checks: server test "17 Dec: Moderation → Topics…", tools/local/check_mod_topics.py.
+
+## 17 Dec — audit #4: post server on taprom.com (waiting for Mak's Cloudflare step)
+- Plan: taprom.com/api/* and taprom.com/m/* answered by the post server (Workers Routes, added by Mak like taprom.com/s/*
+  on 15 Dec), then the site on taprom.com talks to its own address instead of khmerasian-api…workers.dev: one connection
+  for the phone instead of two (faster first open on 4G) and no workers.dev address for networks that block it.
+  workers.dev stays working for github.io, old pages and tools.
+- Proof before switching: "Domain check (read only)" → lines "API /api/feed …" must show content-type application/json
+  (17 Dec: still the site page, text/html — routes not added yet). Only then change `const API` in docs/index.html.
