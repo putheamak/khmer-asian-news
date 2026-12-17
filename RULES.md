@@ -1099,3 +1099,6 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   today's top; the rest follow a daily order where the score counts less than before (it was squared, so the same
   strong videos won every day). When a topic chip is chosen there is no topic of the day. Few Khmer Shorts exist in
   tier A yet, so the Shorts top is mostly English until more Khmer Shorts are added.
+- FIX (17 Dec, found in today's run): a Hollywood classic is shown ONCE PER FILM. It was "once per Archive copy", so the
+  next copy of the same film came back (Gulliver's Travels / The Little Princess 15–16 Dec, His Girl Friday 16–17 Dec).
+  Now remembered as "classic:<title (year)>" in watch.json `shown`; the 10 films already shown were added from history.

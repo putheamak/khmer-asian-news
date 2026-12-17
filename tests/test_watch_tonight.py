@@ -63,3 +63,8 @@ def test_rotation_after_four_nights():
     assert W.rest_until(four[1:], 4, 7) == ""                                          # 3 nights: not yet
     st2 = {"keep": ser("Hang Meas", "Keep", 9, khmer=True, nights=["2026-12-15", "2026-12-16"]), "other": ser("Hang Meas", "Other", 9, khmer=True)}
     assert W.series_picks(cfg, st2, set(), "2026-12-17")[0]["title"] == "Keep"          # night 3: keeps its place
+
+
+def test_classic_film_shown_once_whatever_the_copy():
+    cfg = {"watch": {"classics": [{"title": "His Girl Friday", "year": 1940}]}}
+    assert W.archive_classics(cfg, ["classic:His Girl Friday (1940)"], playable=lambda i: True) == []   # no Archive search at all

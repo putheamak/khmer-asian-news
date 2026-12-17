@@ -468,6 +468,8 @@ def archive_classics(cfg: dict, shown: list[str], playable=archive_playable) -> 
     wc = cfg.get("watch") or {}
     out = []
     for c in wc.get("classics") or []:
+        if f'classic:{c["title"]} ({c["year"]})' in shown:   # 17 Dec: once per FILM, not once per Archive copy
+            continue
         q = (f'title:("{c["title"]}") AND year:{c["year"]} AND mediatype:movies '
              f'AND collection:(feature_films OR moviesandfilms OR silent_films OR film_noir) AND NOT title:(trailer)')
         url = "https://archive.org/advancedsearch.php?" + urllib.parse.urlencode(
@@ -538,7 +540,10 @@ def run(cfg: dict, send: bool = True) -> dict:
     audio = {ch["name"]: ch.get("audio", "") for ch in wc.get("channels") or []}
     for p in picks:                                  # the language people hear: not Khmer -> Khmer subtitles on (9 Dec)
         p["audio"] = p.get("audio") or audio.get(p["channel"], "")
-    shown = (shown + [p["id"] for p in picks if p["kind"] == "film" and p["id"] not in shown])[-500:]
+    shown = (shown + [p["id"] for p in picks if p["kind"] == "film" and p["id"] not in shown])
+    # 17 Dec: a classic is remembered by its FILM name too ("classic:His Girl Friday (1940)"): before, the next Archive copy
+    # of the same film came back the next night (Gulliver's Travels, The Little Princess, His Girl Friday 15–17 Dec)
+    shown = (shown + [f"classic:{p['title']}" for p in picks if p.get("host") == "archive" and f"classic:{p['title']}" not in shown])[-500:]
     data = {"date": today, "opens": wc.get("opens", "19:00"), "updated": datetime.now(timezone.utc).isoformat(timespec="minutes"),
             "picks": [{k: p.get(k) for k in FIELDS} for p in picks], "previous": previous, "shown": shown}
     if picks or not old.get("picks"):
