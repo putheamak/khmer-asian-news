@@ -134,6 +134,48 @@ def api_uploads(cid: str, pages: int) -> list[dict]:
     return out
 
 
+def api_playlists(cid: str, most: int = 25, pages: int = 2) -> list[dict]:
+    """Every video of the channel's newest `most` playlists (YouTube Data API). TVB Cambodia keeps each series in a
+    playlist (its YouTube series page), so a whole series is found even when Episode 1 is months old (Mak, 17 Dec)."""
+    import os
+    import urllib.parse
+    import urllib.request
+    key = os.environ.get("YOUTUBE_API_KEY")
+    if not key or not cid:
+        return []
+
+    def get(path: str, q: dict) -> dict:
+        with urllib.request.urlopen(f"https://www.googleapis.com/youtube/v3/{path}?" + urllib.parse.urlencode(dict(q, key=key)), timeout=25) as r:
+            return json.loads(r.read())
+    try:
+        lists = get("playlists", {"part": "snippet,contentDetails", "channelId": cid, "maxResults": min(most, 50)}).get("items") or []
+    except Exception as e:  # noqa: BLE001
+        log.warning("YouTube playlists failed for %s: %s", cid, e)
+        return []
+    out = []
+    for pl in lists[:most]:
+        if ((pl.get("contentDetails") or {}).get("itemCount") or 0) < 3:
+            continue
+        token = ""
+        for _ in range(pages):
+            try:
+                d = get("playlistItems", {"part": "snippet,contentDetails", "playlistId": pl["id"], "maxResults": 50, **({"pageToken": token} if token else {})})
+            except Exception as e:  # noqa: BLE001
+                log.warning("YouTube playlist %s failed: %s", pl["id"], e)
+                break
+            for it in d.get("items") or []:
+                sn = it.get("snippet") or {}
+                vid = (sn.get("resourceId") or {}).get("videoId")
+                if vid and sn.get("title") not in ("Private video", "Deleted video"):
+                    out.append({"title": sn.get("title", ""), "link": f"https://www.youtube.com/watch?v={vid}",
+                                "published": (it.get("contentDetails") or {}).get("videoPublishedAt") or sn.get("publishedAt")})
+            token = d.get("nextPageToken")
+            if not token:
+                break
+    log.info("YouTube playlists %s: %d playlists, %d videos", cid, len(lists), len(out))
+    return out
+
+
 _PLAY: dict[str, bool] = {}
 
 
@@ -163,8 +205,21 @@ def playable_here(vid: str) -> bool:
     return ok
 
 
-def blocked_in(region: str, ids: list[str]) -> set[str]:
-    """Videos that cannot play in `region` (YouTube Data API; only with the YOUTUBE_API_KEY secret)."""
+REL: dict[str, str] = {}       # video id -> when it is/was out (UTC ISO): Premiere start, else upload time (17 Dec)
+TONIGHT: set[str] = set()      # Premieres that start by tonight's opening (19:00): shown tonight (Mak, 17 Dec)
+
+
+def tonight_opens(cfg: dict, now: datetime | None = None) -> str:
+    """Tonight's opening time (config watch.opens, Cambodia time) as UTC ISO, for comparing with Premiere times."""
+    now = now or datetime.now(KH)
+    hh, mm = (int(x) for x in str((cfg.get("watch") or {}).get("opens", "19:00")).split(":"))
+    return now.astimezone(KH).replace(hour=hh, minute=mm, second=0, microsecond=0).astimezone(timezone.utc).isoformat()
+
+
+def blocked_in(region: str, ids: list[str], until: str | None = None) -> set[str]:
+    """Videos that cannot play in `region` (YouTube Data API; only with the YOUTUBE_API_KEY secret).
+    17 Dec (Mak: "if it is coming tonight, build up-to-date series"): a scheduled or running Premiere that starts no later
+    than `until` (tonight's opening) is NOT blocked — it is tonight's new episode (TONIGHT). Later Premieres still are."""
     import os
     import urllib.parse
     import urllib.request
@@ -174,7 +229,7 @@ def blocked_in(region: str, ids: list[str]) -> set[str]:
         return out
     ids = [i for i in dict.fromkeys(ids) if i]
     for n in range(0, len(ids), 50):
-        q = {"part": "contentDetails,status,snippet", "id": ",".join(ids[n:n + 50]), "key": key}
+        q = {"part": "contentDetails,status,snippet,liveStreamingDetails", "id": ",".join(ids[n:n + 50]), "key": key}
         try:
             with urllib.request.urlopen("https://www.googleapis.com/youtube/v3/videos?" + urllib.parse.urlencode(q), timeout=25) as r:
                 d = json.loads(r.read())
@@ -182,13 +237,45 @@ def blocked_in(region: str, ids: list[str]) -> set[str]:
             log.warning("YouTube API region check failed: %s", e)
             return out
         for v in d.get("items") or []:
+            sn, lsd = v.get("snippet") or {}, v.get("liveStreamingDetails") or {}
+            start = lsd.get("actualStartTime") or lsd.get("scheduledStartTime") or sn.get("publishedAt")
+            if start:
+                REL[v["id"]] = start
+            if sn.get("liveBroadcastContent") in ("upcoming", "live") and until and start and _utc(start) <= _utc(until):
+                TONIGHT.add(v["id"])
             rr = (v.get("contentDetails") or {}).get("regionRestriction") or {}
             if (rr.get("allowed") is not None and region not in rr["allowed"]) or region in (rr.get("blocked") or []) \
                     or (v.get("status") or {}).get("embeddable") is False \
                     or ((v.get("contentDetails") or {}).get("contentRating") or {}).get("ytRating") == "ytAgeRestricted" \
-                    or (v.get("snippet") or {}).get("liveBroadcastContent") in ("upcoming", "live"):   # not out yet (Premiere)
+                    or (sn.get("liveBroadcastContent") in ("upcoming", "live") and v["id"] not in TONIGHT):   # not out by tonight
                 out.add(v["id"])
     return out
+
+
+def _utc(iso: str) -> datetime:
+    return datetime.fromisoformat(str(iso).replace("Z", "+00:00")).astimezone(timezone.utc)
+
+
+def _kh_day(iso: str | None) -> str:
+    try:
+        return _utc(iso).astimezone(KH).date().isoformat()
+    except (TypeError, ValueError):
+        return ""
+
+
+def rest_until(nights: list[str], rotate_days: int, rest_days: int) -> str:
+    """Rotation (Mak, 17 Dec: «ស្រមោលក្បត់» stayed 5 nights): a series shown `rotate_days` nights in a row rests for
+    `rest_days` days after its last night, so another series gets the place. '' = not resting."""
+    days = sorted({d for d in nights or [] if d})
+    if not days or rotate_days <= 0:
+        return ""
+    run = 1
+    for a, b in zip(reversed(days[:-1]), reversed(days[1:])):
+        if (datetime.fromisoformat(b) - datetime.fromisoformat(a)).days == 1:
+            run += 1
+        else:
+            break
+    return (datetime.fromisoformat(days[-1]) + timedelta(days=rest_days)).date().isoformat() if run >= rotate_days else ""
 
 
 def track_series(cfg: dict, items: list[dict]) -> dict:
@@ -222,14 +309,19 @@ def track_series(cfg: dict, items: list[dict]) -> dict:
     return state
 
 
-def series_picks(cfg: dict, state: dict, bad: set | None = None) -> list[dict]:
+def series_picks(cfg: dict, state: dict, bad: set | None = None, today: str | None = None) -> list[dict]:
     """RULE (Mak, 3 Dec 2026): a series is shown only with its episodes IN ORDER from Episode 1, and only when at
     least `min_episodes` are available with no gap. Otherwise it is not played."""
     wc = cfg.get("watch") or {}
-    need, n = wc.get("min_episodes", 3), (wc.get("sections") or {}).get("series", 3)
+    # 17 Dec: the slot count was called `n` and the episode loops below reused `n`, so after the last series checked
+    # (often a 1-episode clip) only ONE regular series was picked instead of 3. Now `slots`.
+    need, slots = wc.get("min_episodes", 3), (wc.get("sections") or {}).get("series", 3)
     hidden = {video_id(h) or h for h in wc.get("hide") or []}
     active = {ch["name"] for ch in wc.get("channels") or [] if ch.get("enabled", True) is not False}
     pins = wc.get("pin") or []                       # Mak, 15 Dec: pinned series get ONE MORE slot (e.g. TVB Tiger Cubs)
+    today = today or datetime.now(KH).date().isoformat()
+    audio = {ch["name"]: ch.get("audio", "") for ch in wc.get("channels") or []}
+    rot, rest = int(wc.get("rotate_days", 4)), int(wc.get("rest_days", 7))
 
     def pin_of(key: str, s: dict) -> dict | None:
         text = f"{key} {s.get('title', '')} " + " ".join(e.get("title", "") for e in s["episodes"].values())
@@ -251,33 +343,54 @@ def series_picks(cfg: dict, state: dict, bad: set | None = None) -> list[dict]:
                 break
         if wc.get("check_playable", True) and run and len(run) >= need_s:
             for i, n in enumerate(run):                  # in order from Episode 1: stop at the first that cannot play
-                if not playable_here(s["episodes"][str(n)]["id"]):
+                vid = s["episodes"][str(n)]["id"]
+                if vid not in TONIGHT and not playable_here(vid):   # tonight's Premiere: out by 19:00 (17 Dec)
                     run = run[:i]
                     break
         if len(run) < need_s or "1" not in s["episodes"] or s["episodes"]["1"]["id"] in hidden:
             continue
         eps = [{"n": i, "id": s["episodes"][str(i)]["id"], "title": s["episodes"][str(i)]["title"]} for i in run]
+        rel = {e["n"]: REL.get(e["id"]) or s["episodes"][str(e["n"])].get("published") for e in eps}
+        # the big pick opens at TONIGHT's new episode (Mak, 17 Dec: "today shall be 05/13"); readers can go back
+        start = next((n for n in run if _kh_day(rel[n]) == today), 1)
+        newest = max((r for r in rel.values() if r), default=None, key=lambda r: _utc(r))
+        resting = "" if pin else rest_until(s.get("nights") or [], rot, rest)
         ok.append({"kind": "series", "id": eps[0]["id"], "title": s["title"] or eps[0]["title"], "channel": s["channel"],
                    "country": s.get("country", ""), "khmer_made": s.get("khmer_made", False), "total": s.get("total"),
-                   "complete": bool(s.get("total") and len(run) >= s["total"]), "episodes": eps,
-                   "link": f"https://www.youtube.com/watch?v={eps[0]['id']}", "published": s.get("latest"), "pinned": bool(pin)})
+                   "complete": bool(s.get("total") and len(run) >= s["total"]), "episodes": eps, "start": start,
+                   "link": f"https://www.youtube.com/watch?v={eps[start - 1]['id']}", "published": newest or s.get("latest"),
+                   "pinned": bool(pin), "key": key, "resting": bool(resting and resting > today)})
     first = {ch["name"] for ch in wc.get("channels") or [] if ch.get("first")}
-    ok.sort(key=lambda c: (not c["khmer_made"], c["channel"] not in first, _age(c)))   # KOOL first (Mak, 9 Dec)
+    # resting series last (rotation, 17 Dec); then Khmer-made, KOOL first (9 Dec), Khmer audio (17 Dec), newest
+    nights = {k: len(v.get("nights") or []) for k, v in state.items()}     # fewer nights shown first: every series gets a turn
+    yday = (datetime.fromisoformat(today) - timedelta(days=1)).date().isoformat()
+    going = {k for k, v in state.items() if yday in (v.get("nights") or [])}   # shown last night: keeps its place until it rests
+    ok.sort(key=lambda c: (c["resting"], c["key"] not in going, not c["khmer_made"], c["channel"] not in first, audio.get(c["channel"]) != "km",
+                           nights.get(c["key"], 0), _age(c)))
     pinned = [c for c in ok if c.get("pinned")]          # pinned series first, ON TOP of the usual `n`
     ok = [c for c in ok if not c.get("pinned")]
     picked, seen = [], set()
     for c in ok:                                         # one series per channel first
-        if len(picked) < n and c["channel"] not in seen:
+        if len(picked) < slots and c["channel"] not in seen:
             picked.append(c)
             seen.add(c["channel"])
     for c in ok:
-        if len(picked) < n and c not in picked:
+        if len(picked) < slots and c not in picked:
             picked.append(c)
     return pinned + picked
 
 
 KINDS = {"series": "📺 Series", "film": "🎬 Movie night", "trailer": "🍿 Now in cinemas (trailers)"}
-FIELDS = ("id", "title", "link", "channel", "country", "kind", "khmer_made", "published", "total", "complete", "episodes", "audio", "host")
+FIELDS = ("id", "title", "link", "channel", "country", "kind", "khmer_made", "published", "total", "complete", "episodes", "start", "audio", "host")
+
+
+def remember_nights(state: dict, picks: list[dict], today: str) -> None:
+    """Note tonight for every series picked (rotation, 17 Dec). Several runs a day count as one night."""
+    for p in picks:
+        s = state.get(p.get("key") or "")
+        if s is not None and today not in (s.get("nights") or []):
+            s["nights"] = sorted(set(s.get("nights") or []) | {today})[-30:]
+    STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 def candidates(cfg: dict) -> list[dict]:
@@ -293,6 +406,10 @@ def candidates(cfg: dict) -> list[dict]:
         if (kind == "series" and ch.get("api_pages", wc.get("api_pages", 4))) or (kind == "film" and ch.get("api_pages")):
             seen_links = {i["link"] for i in items}
             items += [i for i in api_uploads(youtube_channel_id(ch), ch.get("api_pages", wc.get("api_pages", 4)))
+                      if i["link"] not in seen_links]
+        if kind == "series" and ch.get("playlists"):    # the channel's series pages (TVB, 17 Dec)
+            seen_links = {i["link"] for i in items}
+            items += [i for i in api_playlists(youtube_channel_id(ch), int(ch.get("playlists_max", 25)))
                       if i["link"] not in seen_links]
         for it in items:
             if need and not need.search(it["title"]):
@@ -390,7 +507,8 @@ def run(cfg: dict, send: bool = True) -> dict:
     shown = list(old.get("shown") or [])
     cands = candidates(cfg)
     hide = list(wc.get("hide") or [])
-    bad = blocked_in(wc.get("region", "KH"), [c["id"] for c in cands])
+    until = tonight_opens(cfg)
+    bad = blocked_in(wc.get("region", "KH"), [c["id"] for c in cands], until)
     if bad:
         log.info("Watch tonight: %d videos blocked in %s or not embeddable, skipped", len(bad), wc.get("region", "KH"))
         cands = [c for c in cands if c["id"] not in bad]
@@ -400,7 +518,9 @@ def run(cfg: dict, send: bool = True) -> dict:
     for kind, n in (wc.get("sections") or {"series": 3, "film": 1, "trailer": 3}).items():
         if kind == "series":
             ep_ids = [e["id"] for st in state.values() for e in st["episodes"].values()]
-            picks += series_picks(cfg, state, blocked_in(wc.get("region", "KH"), ep_ids))
+            sp = series_picks(cfg, state, blocked_in(wc.get("region", "KH"), ep_ids, until), today)
+            remember_nights(state, sp, today)
+            picks += sp
             continue
         pool = [c for c in cands if c["kind"] == kind]
         if wc.get("check_playable", True):

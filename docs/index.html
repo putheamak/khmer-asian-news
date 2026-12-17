@@ -906,7 +906,9 @@ function wState(){if(!W)return "none";const k=khNow();if(W.date===k.day&&k.min>=
 function left(){const m=Math.max(0,opensMin()-khNow().min);return lang==="km"?`${Math.floor(m/60)} ម៉ោង ${m%60} នាទី`:`${Math.floor(m/60)}h ${m%60}m`}
 const FLAG={kh:"🇰🇭",kr:"🇰🇷",cn:"🇨🇳",hk:"🇭🇰",us:"🇺🇸",th:"🇹🇭",jp:"🇯🇵"};
 function wGroups(ps){return [["series","wSeries"],["film","wFilm"],["trailer","wTrailer"]].map(([k,lbl])=>{const g=ps.filter(p=>(p.kind||"series")===k);return g.length?`<div class="wsec">${ic({wSeries:"watch",wFilm:"film",wTrailer:"ticket"}[lbl])}${esc(t(lbl))}</div>`+g.map(wCard).join(""):""}).join("")}
-function prog(p){try{const v=+localStorage.getItem("kan_ep_"+p.id);return v>=1&&v<=p.episodes.length?v:1}catch(e){return 1}}
+// 17 Dec (Mak: "today shall be 05/13"): a series opens at TONIGHT's new episode (p.start, from the radar), unless the
+// reader has already gone further tonight; the episode buttons still go back to Episode 1.
+function prog(p){const n=p.episodes.length,st=p.start>=1&&p.start<=n?p.start:1;try{const v=+localStorage.getItem("kan_ep_"+p.id);return v>=st&&v<=n?v:st}catch(e){return st}}
 function setProg(p,n){try{localStorage.setItem("kan_ep_"+p.id,String(n))}catch(e){}}
 function allPicks(){return W?[...(W.picks||[]),...((W.previous&&W.previous.picks)||[])]:[]}
 function wCard(p){const id=esc(p.id);const when=p.published?ago(Date.parse(p.published)):"";
@@ -1135,8 +1137,8 @@ Object.assign(T.en,{postAs:"Post as",cmtAs:"Comment as",asMe:"Me",pgManage:"Mana
 // "Share from anywhere" (Mak, 13 Dec) — Khmer wording by Claude, Mak to check
 Object.assign(T.km,{pFbVid:"គន្លឹះ៖ ការផុស Facebook នេះមានវីដេអូ។ ដើម្បីឱ្យវីដេអូបង្ហាញធំ នៅកណ្តាល និងមានប៊ូតុងពេញអេក្រង់ សូមចម្លងតំណរបស់វីដេអូផ្ទាល់៖ នៅលើ Facebook ចុចលើវីដេអូ → ចែករំលែក → ចម្លងតំណ រួចកែការផុសរបស់អ្នក (⋯ → កែ)។",pFull:"ពេញអេក្រង់",pFullDev:"ពេញអេក្រង់ទូរស័ព្ទ",fShare:"ផុសពីគ្រប់ទីកន្លែង",pPaste:"បិទភ្ជាប់",pHowFb:"របៀបផុសពី Facebook ដោយផ្ទាល់ (ប៊ូតុង «+ ផុសទៅ តាព្រហ្ម ខ្មែរ-អាស៊ី»)",pPasteNone:"មិនទាន់មានតំណបានចម្លងនៅឡើយទេ — សូមចុច «ចម្លងតំណ» នៅលើ Facebook សិន"});
 Object.assign(T.en,{pFbVid:"Tip: this Facebook post holds a video. For a big, centred video with a full-screen button, copy the video's own link: on Facebook tap the video → Share → Copy link, then edit your post (⋯ → Edit).",pFull:"Full screen",pFullDev:"Whole screen",fShare:"Share from anywhere",pPaste:"Paste",pHowFb:"How to share straight from Facebook (the \"+ Share to Khmer-Asian\" button)",pPasteNone:"No link copied yet — tap \"Copy link\" on Facebook first"});
-Object.assign(T.km,{bayon:"បណ្ណាល័យបាយ័ន",byTag:"បណ្ណាល័យចំណេះដឹង អំពីខ្មែរ និងពិភពលោក",byShorts:"វីដេអូខ្លី",byDocs:"ឯកសារ",byAll:"ទាំងអស់",byKm:"ខ្មែរ",byEn:"English",bt_science:"វិទ្យាសាស្ត្រ",bt_space:"ផែនដី និងអវកាស",bt_history:"ប្រវត្តិសាស្ត្រ",bt_economy:"សេដ្ឋកិច្ច",bt_tech:"បច្ចេកវិទ្យា និង AI",bt_discovery:"ការរកឃើញ",bt_health:"សុខភាព",bt_sport:"ចំណេះដឹងកីឡា",byReview:"ពិនិត្យ",byShow:"បង្ហាញ",byHide:"លាក់",byNone:"មិនទាន់មានវីដេអូនៅឡើយទេ។ វីដេអូថ្មីៗមកដល់ក្រោយការរត់រ៉ាដាលើកក្រោយ។",byOn:"មើលនៅ YouTube",byViews:"ការមើល",byCredit:"វីដេអូរបស់",byReviewNote:"វីដេអូពីឆានែលកម្រិត B រង់ចាំការពិនិត្យ។ «បង្ហាញ» = ដាក់លើបាយ័ន · «លាក់» = មិនដាក់។"});
-Object.assign(T.en,{bayon:"Bayon",byTag:"A library of knowledge about Khmer and the world",byShorts:"Shorts",byDocs:"Documentaries",byAll:"All",byKm:"Khmer",byEn:"English",bt_science:"Science",bt_space:"Earth & space",bt_history:"History",bt_economy:"Economy",bt_tech:"Technology & AI",bt_discovery:"Discoveries",bt_health:"Health",bt_sport:"Sport knowledge",byReview:"Review",byShow:"Show",byHide:"Hide",byNone:"No videos yet. New videos arrive after the next radar run.",byOn:"Watch on YouTube",byViews:"views",byCredit:"Video by",byReviewNote:"Videos from tier-B channels wait for a check. Show = put on Bayon · Hide = keep off."});
+Object.assign(T.km,{byToday:"ប្រធានបទថ្ងៃនេះ",bayon:"បណ្ណាល័យបាយ័ន",byTag:"បណ្ណាល័យចំណេះដឹង អំពីខ្មែរ និងពិភពលោក",byShorts:"វីដេអូខ្លី",byDocs:"ឯកសារ",byAll:"ទាំងអស់",byKm:"ខ្មែរ",byEn:"English",bt_science:"វិទ្យាសាស្ត្រ",bt_space:"ផែនដី និងអវកាស",bt_history:"ប្រវត្តិសាស្ត្រ",bt_economy:"សេដ្ឋកិច្ច",bt_tech:"បច្ចេកវិទ្យា និង AI",bt_discovery:"ការរកឃើញ",bt_health:"សុខភាព",bt_sport:"ចំណេះដឹងកីឡា",byReview:"ពិនិត្យ",byShow:"បង្ហាញ",byHide:"លាក់",byNone:"មិនទាន់មានវីដេអូនៅឡើយទេ។ វីដេអូថ្មីៗមកដល់ក្រោយការរត់រ៉ាដាលើកក្រោយ។",byOn:"មើលនៅ YouTube",byViews:"ការមើល",byCredit:"វីដេអូរបស់",byReviewNote:"វីដេអូពីឆានែលកម្រិត B រង់ចាំការពិនិត្យ។ «បង្ហាញ» = ដាក់លើបាយ័ន · «លាក់» = មិនដាក់។"});
+Object.assign(T.en,{byToday:"Today's topic",bayon:"Bayon",byTag:"A library of knowledge about Khmer and the world",byShorts:"Shorts",byDocs:"Documentaries",byAll:"All",byKm:"Khmer",byEn:"English",bt_science:"Science",bt_space:"Earth & space",bt_history:"History",bt_economy:"Economy",bt_tech:"Technology & AI",bt_discovery:"Discoveries",bt_health:"Health",bt_sport:"Sport knowledge",byReview:"Review",byShow:"Show",byHide:"Hide",byNone:"No videos yet. New videos arrive after the next radar run.",byOn:"Watch on YouTube",byViews:"views",byCredit:"Video by",byReviewNote:"Videos from tier-B channels wait for a check. Show = put on Bayon · Hide = keep off."});
 const BYTOP=["science","space","history","economy","tech","discovery","health","sport"];
 /* ===== Trips «ផែនការដំណើរ» (Mak, 14 Dec 2026) =====
    A road line from the start to the destination with suggested check points along the way (fuel, café, food,
@@ -1303,17 +1305,34 @@ function byCredit(v){return `<a class="bycr" href="https://www.youtube.com/${v.h
 function byEdBtns(v){return ME&&ME.editor?`<div class="byed">${byWait(v)||BYD.hide.includes(v.id)?`<button class="pbtn" data-a="byset" data-act="show" data-vid="${v.id}">✔ ${esc(t("byShow"))}</button>`:""}${BYD.hide.includes(v.id)?"":`<button class="pbtn ghost" data-a="byset" data-act="hide" data-vid="${v.id}">${esc(t("byHide"))}</button>`}</div>`:""}
 // a new order every day (Mak, 12 Dec): the same for everyone all day, better videos still more often near the top
 function byHash(t){let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return ((h>>>0)+1)/4294967297}
-function byDaily(list){const day=new Date(Date.now()+7*3600e3).toISOString().slice(0,10);
- return list.map(v=>({v,k:-Math.log(byHash(v.id+day))/Math.pow(Math.max(0.3,1+(v.score||0)),2)})).sort((a,b)=>a.k-b.k).map(x=>x.v)}
+/* 17 Dec (Mak: "renew the suggested videos on top every day, not the same video on top"): before, the score was squared,
+   so the same strong videos (e.g. one Tifo Football Short) won the top every day. Now:
+   - a TOPIC OF THE DAY, picked at random by the Cambodia date (the same for everyone all day);
+   - the top BYTOPN videos come from that topic, Khmer and English taking turns, in Shorts and in Documentaries;
+   - none of yesterday's top videos can be in today's top; the rest follow in a softer daily order (score not squared). */
+const BYTOPN=8,byDay=d=>new Date(Date.now()+7*3600e3-d*864e5).toISOString().slice(0,10);
+function byOrder(list,day){return list.map(v=>({v,k:-Math.log(byHash(v.id+day))/Math.max(0.3,1+(v.score||0))})).sort((a,b)=>a.k-b.k).map(x=>x.v)}
+// topics take turns in a mixed order, one per day: never the same topic two days running, every topic gets its day
+function byTopicOf(list,day){const ts=[...new Set(list.map(v=>v.topic).filter(Boolean))].sort((a,b)=>byHash(a+"|bayon")-byHash(b+"|bayon"));
+ return ts.length?ts[Math.floor(Date.parse(day)/864e5)%ts.length]:""}
+function byTopOf(list,day,tp,avoid){const ord=byOrder(list,day).filter(v=>!avoid.has(v.id));
+ const take=pool=>{const km=pool.filter(v=>v.lang==="km"),en=pool.filter(v=>v.lang!=="km"),out=[];let k=byHash("lang|"+day)<.5;
+  while(out.length<BYTOPN&&(km.length||en.length)){const a=k?km:en,b=k?en:km;out.push((a.length?a:b).shift());k=!k}return out};
+ const out=take(tp?ord.filter(v=>v.topic===tp):ord),ids=new Set(out.map(v=>v.id));   // the day's topic first, Khmer/English in turn
+ return out.length<BYTOPN?out.concat(take(ord.filter(v=>!ids.has(v.id))).slice(0,BYTOPN-out.length)):out}
+function byDaily(list,tp,tpY){const day=byDay(0),y=new Set(byTopOf(list,byDay(1),tpY,new Set()).map(v=>v.id)),top=byTopOf(list,day,tp,y),ids=new Set(top.map(v=>v.id));
+ return top.concat(byOrder(list,day).filter(v=>!ids.has(v.id)))}
 function bayonHTML(){if(!BY){loadBayon();return `<div class="byv"><p class="empty">…</p></div>`}
  const rev=ME&&ME.editor?BY.filter(byWait):[];if(BYREV&&!rev.length)BYREV=false;
- let vs=BYREV?rev:BY.filter(byLive);if(BYT)vs=vs.filter(v=>v.topic===BYT);if(BYL)vs=vs.filter(v=>v.lang===BYL);if(!BYREV)vs=byDaily(vs);
- const shorts=vs.filter(v=>v.short),docs=vs.filter(v=>!v.short);
+ let vs=BYREV?rev:BY.filter(byLive);if(BYT)vs=vs.filter(v=>v.topic===BYT);if(BYL)vs=vs.filter(v=>v.lang===BYL);
+ const live=BY.filter(byLive),tpD=BYT?"":byTopicOf(live,byDay(0)),tpY=BYT?"":byTopicOf(live,byDay(1));
+ const shorts=BYREV?vs.filter(v=>v.short):byDaily(vs.filter(v=>v.short),tpD,tpY),docs=BYREV?vs.filter(v=>!v.short):byDaily(vs.filter(v=>!v.short),tpD,tpY);
  const mode=BYREV?"docs":BYMODE||(BY.filter(byLive).filter(v=>v.short).length>=3?"shorts":"docs");
  const chip=(k,lbl,on,data)=>`<button class="tchip" ${data}="${k}" aria-pressed="${on}">${esc(lbl)}</button>`;
  const head=`<div class="byhead"><p class="muted small">${esc(t("byTag"))}</p>
   <div class="byrow">${chip("shorts",t("byShorts"),mode==="shorts"&&!BYREV,"data-bymode")}${chip("docs",t("byDocs"),mode==="docs"&&!BYREV,"data-bymode")}<span class="bysep"></span>${chip("",t("byAll"),!BYL,"data-bylang")}${chip("km",t("byKm"),BYL==="km","data-bylang")}${chip("en",t("byEn"),BYL==="en","data-bylang")}${rev.length?`<span class="bysep"></span><button class="tchip byrev" data-a="byrev" aria-pressed="${BYREV}">${ic("warn")}${esc(t("byReview"))} (${rev.length})</button>`:""}</div>
   <div class="byrow">${chip("",t("byAll"),!BYT,"data-bytop")}${BYTOP.map(k=>chip(k,t("bt_"+k),BYT===k,"data-bytop")).join("")}</div>
+  ${tpD&&!BYREV?`<p class="muted small">✨ ${esc(t("byToday"))}៖ <b>${esc(t("bt_"+tpD))}</b></p>`:""}
   ${BYREV?`<p class="muted small">${esc(t("byReviewNote"))}</p>`:""}</div>`;
  const list=mode==="shorts"&&!BYREV?shorts:BYREV?vs:docs;BYLIST=(mode==="shorts"&&!BYREV?list.slice(0,60):list.slice(0,80));
  if(!list.length)return `<div class="byv">${head}<p class="empty">${esc(t("byNone"))}</p></div>`;

@@ -1075,3 +1075,27 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   313 posts) — several scrolls waited on the same download and each queued its posts. Now a download's posts are queued
   once (same guard for the radar's older stories). check_reader_paging.py now passes with 314 posts.
   Lesson: test paging with several hundred posts, not just over 50.
+
+## 17 Dec 16:41 (Mak) — Watch tonight follows TVB's YouTube page; series rotate; Bayon renews its top every day
+- RULE: Watch tonight is UP TO DATE with the channels' YouTube pages. An episode that PREMIERES by tonight's opening (19:00)
+  is tonight's new episode (YouTube API: scheduled/actual start of the Premiere). The big pick opens AT TONIGHT'S NEW
+  EPISODE (e.g. 17 Dec: Tiger Cubs 05/13; the same every day), unless the reader already went further tonight; the episode
+  buttons still go back to Episode 1. A Premiere after 19:00 waits for the next night. Still only in order from Episode 1.
+  Why it was stuck on 1–2: at 18:48 on 16 Dec Episode 3 was mid-Premiere and Episode 4 not started, so "not out yet" cut
+  the series at 2, and the 19:47 backup skipped because the slot had run.
+- FIX: only ONE regular series was picked instead of 3 (the slot count `n` was overwritten by the episode loops).
+- TVB Cambodia's playlists (its series pages) are read (config `playlists: true`, newest 25), so whole series are found
+  even when Episode 1 is months old.
+- RULE (rotation): a regular series stays at most 4 nights in a row (`rotate_days`), then rests 7 days (`rest_days`) and
+  another series takes its place — Khmer-made first, KOOL, Khmer audio, the one shown fewest nights first. A series shown
+  last night keeps its place until it rests. Pinned series (Tiger Cubs) are not rotated; remove the pin when it ends.
+  Seeded from git history: Apple Colada 5–12 Dec, «ស្រមោលក្បត់» 12–16 Dec (5 nights → rests until 23 Dec).
+  Tonight (simulated): Tiger Cubs (pinned) · «កញ្ញាម្ទេសខ្មាំង» (Hang Meas) · KOOL «ចាញ់ស្នេហ៍មេបញ្ជាការ» · TVB
+  «ជម្លោះរាជវង្សឆេង» (Succession War). Tests: tests/test_watch_tonight.py.
+- RULE (Bayon, Mak — "renew the suggested videos on top every day, either Shorts or Documentary, Khmer and English; never
+  the same video staying on top"): a TOPIC OF THE DAY (topics take turns, never the same two days running, the same for
+  everyone all day; shown as «✨ ប្រធានបទថ្ងៃនេះ៖ …»); the top 8 of Shorts and of Documentaries come from that topic,
+  Khmer and English taking turns, topped up from other topics when it has fewer; none of yesterday's top 8 can be in
+  today's top; the rest follow a daily order where the score counts less than before (it was squared, so the same
+  strong videos won every day). When a topic chip is chosen there is no topic of the day. Few Khmer Shorts exist in
+  tier A yet, so the Shorts top is mostly English until more Khmer Shorts are added.
