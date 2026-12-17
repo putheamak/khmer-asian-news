@@ -908,8 +908,11 @@ const FLAG={kh:"🇰🇭",kr:"🇰🇷",cn:"🇨🇳",hk:"🇭🇰",us:"🇺🇸
 function wGroups(ps){return [["series","wSeries"],["film","wFilm"],["trailer","wTrailer"]].map(([k,lbl])=>{const g=ps.filter(p=>(p.kind||"series")===k);return g.length?`<div class="wsec">${ic({wSeries:"watch",wFilm:"film",wTrailer:"ticket"}[lbl])}${esc(t(lbl))}</div>`+g.map(wCard).join(""):""}).join("")}
 // 17 Dec (Mak: "today shall be 05/13"): a series opens at TONIGHT's new episode (p.start, from the radar), unless the
 // reader has already gone further tonight; the episode buttons still go back to Episode 1.
-function prog(p){const n=p.episodes.length,st=p.start>=1&&p.start<=n?p.start:1;try{const v=+localStorage.getItem("kan_ep_"+p.id);return v>=st&&v<=n?v:st}catch(e){return st}}
-function setProg(p,n){try{localStorage.setItem("kan_ep_"+p.id,String(n))}catch(e){}}
+// 17 Dec 20:33 fix (Mak: "episodes 1–4 could not play"): an episode the reader picks TONIGHT always wins; tonight's new
+// episode only replaces a place saved on an earlier night (before, tapping 1–4 jumped back to 5).
+function prog(p){const n=p.episodes.length,st=p.start>=1&&p.start<=n?p.start:1;try{const v=+localStorage.getItem("kan_ep_"+p.id),d=localStorage.getItem("kan_epd_"+p.id);
+ return v>=1&&v<=n&&(d===khNow().day||v>=st)?v:st}catch(e){return st}}
+function setProg(p,n){try{localStorage.setItem("kan_ep_"+p.id,String(n));localStorage.setItem("kan_epd_"+p.id,khNow().day)}catch(e){}}
 function allPicks(){return W?[...(W.picks||[]),...((W.previous&&W.previous.picks)||[])]:[]}
 function wCard(p){const id=esc(p.id);const when=p.published?ago(Date.parse(p.published)):"";
  const ser=Array.isArray(p.episodes)&&p.episodes.length;const cur=ser?prog(p):0;const ep=ser?p.episodes[cur-1]:null;const vid=esc(ser?ep.id:p.id);
@@ -949,7 +952,10 @@ function watchHTML(){const st=wState();
  if(st==="none")return `<div class="wv"><p class="empty">${esc(t("wNone"))}</p><p class="wnote">${esc(t("wNote"))}</p></div>`;
  const open=st==="open",last=W.date===khNow().day?W.previous:W;
  const main=open?(W.picks||[]):((last&&last.picks)||[]);
- const pool=[...main,...(open&&W.previous&&W.previous.picks||[])];
+ // 17 Dec: a series in tonight's picks is not shown again from last night (Tiger Cubs was in "Continue watching" twice:
+ // tonight's EP 5 and last night's old copy with Episodes 1–2 only)
+ const prevP=(open&&W.previous&&W.previous.picks||[]).filter(p=>!main.some(m=>m.id===p.id||m.title===p.title));
+ const pool=[...main,...prevP];
  if(!pool.some(p=>p.id===wSel))wSel=null;
  const hero=pool.find(p=>p.id===wSel)||main[0];
  let h=`<div class="wv">`;
@@ -957,7 +963,7 @@ function watchHTML(){const st=wState();
  if(hero)h+=`<div class="whead">${ic("moon")}${esc(t(open?"wBig":"wLast"))}</div><div class="whero">${wCard(hero)}</div>${aud(hero)==="km"||hero.host==="archive"?"":`<p class="wtip">💬 ${esc(t("wSubTip"))}</p>`}`;
  const cont=pool.filter(p=>Array.isArray(p.episodes)&&p.episodes.length&&hasProg(p));
  h+=wRow(t("wCont"),"",cont);
- h+=wRows(main,open&&W.previous&&W.previous.picks&&W.previous.picks.length?wRow(t("wFromLast"),"moon",W.previous.picks):"");
+ h+=wRows(main,open&&prevP.length?wRow(t("wFromLast"),"moon",prevP):"");
  return h+`<p class="wnote">${esc(t("wTap"))} · ${esc(t("wNote"))}</p></div>`}
 let wLastState=null;
 setInterval(()=>{if(view!=="watch"||thread)return;const st=wState();if(st!==wLastState&&!playing.size){render();return}const el=document.getElementById("wLeft");if(el)el.textContent=left()},30000);

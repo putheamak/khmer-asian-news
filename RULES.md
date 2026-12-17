@@ -1102,3 +1102,9 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - FIX (17 Dec, found in today's run): a Hollywood classic is shown ONCE PER FILM. It was "once per Archive copy", so the
   next copy of the same film came back (Gulliver's Travels / The Little Princess 15–16 Dec, His Girl Friday 16–17 Dec).
   Now remembered as "classic:<title (year)>" in watch.json `shown`; the 10 films already shown were added from history.
+- FIX (17 Dec 20:33, Mak's video): Episodes 1–4 of Tiger Cubs could not be chosen — every tap jumped back to 5 (tonight's
+  start forced over the reader's own choice). Now an episode the reader picks TONIGHT always wins (saved with the date,
+  `kan_epd_<id>`); tonight's new episode only replaces a place saved on an earlier night.
+  And Tiger Cubs showed TWICE in «បន្តមើល»: tonight's pick + last night's copy (Episodes 1–2). A series in tonight's
+  picks is now left out of last night's list (Continue row and "from last night" row).
+  Lesson: test going BACK to earlier episodes, not only the episode the page opens on.
