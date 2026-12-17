@@ -75,3 +75,16 @@ def test_a_second_run_the_same_day_keeps_tonights_picks():
     cfg = {"watch": dict(CFG["watch"], sections={"series": 1})}
     st = {"a": ser("Hang Meas", "Picked", 9, khmer=True, nights=["2026-12-17"]), "b": ser("Hang Meas", "Fresh", 9, khmer=True)}
     assert W.series_picks(cfg, st, set(), "2026-12-17")[0]["title"] == "Picked"
+
+
+def test_a_rerun_keeps_tonights_classic(monkeypatch):
+    class R:
+        def __init__(self, *a, **k): pass
+        def read(self): return W.json.dumps({"response": {"docs": [{"identifier": "copy2", "title": "Penny Serenade", "runtime": "120 min"}]}}).encode()
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+    monkeypatch.setattr("urllib.request.urlopen", R)
+    cfg = {"watch": {"classics": [{"title": "Penny Serenade", "year": 1941}]}}
+    shown = ["copy1", "classic:Penny Serenade (1941)"]
+    assert W.archive_classics(cfg, shown, playable=lambda i: True) == []
+    assert W.archive_classics(cfg, shown, playable=lambda i: True, keep={"Penny Serenade (1941)"})[0]["id"] == "copy2"

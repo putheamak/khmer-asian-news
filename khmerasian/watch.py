@@ -461,7 +461,7 @@ def archive_playable(ident: str, fetch=None) -> bool:
     return False
 
 
-def archive_classics(cfg: dict, shown: list[str], playable=archive_playable) -> list[dict]:
+def archive_classics(cfg: dict, shown: list[str], playable=archive_playable, keep: set | None = None) -> list[dict]:
     """Hollywood classics (Mak, 9 Dec): public-domain films from the Internet Archive's Feature Films collection,
     found by title + year (the most-watched copy). Played in the Archive's own player; each film shown once."""
     import urllib.parse
@@ -469,7 +469,7 @@ def archive_classics(cfg: dict, shown: list[str], playable=archive_playable) -> 
     wc = cfg.get("watch") or {}
     out = []
     for c in wc.get("classics") or []:
-        if f'classic:{c["title"]} ({c["year"]})' in shown:   # 17 Dec: once per FILM, not once per Archive copy
+        if f'classic:{c["title"]} ({c["year"]})' in shown and f'{c["title"]} ({c["year"]})' not in (keep or set()):   # once per FILM (17 Dec)
             continue
         q = (f'title:("{c["title"]}") AND year:{c["year"]} AND mediatype:movies '
              f'AND collection:(feature_films OR moviesandfilms OR silent_films OR film_noir) AND NOT title:(trailer)')
@@ -529,7 +529,8 @@ def run(cfg: dict, send: bool = True) -> dict:
         if wc.get("check_playable", True):
             pool = [c for c in pool if c["id"] not in hide and playable_here(c["id"])] if len(pool) <= 60 else pool
         if kind == "film":                     # Hollywood classics from the Internet Archive (not YouTube: no YouTube checks)
-            pool += [c for c in archive_classics(cfg, shown) if c["id"] not in hide]
+            tonight = {p["title"] for p in old.get("picks") or [] if old.get("date") == today and p.get("host") == "archive"}
+            pool += [c for c in archive_classics(cfg, shown, keep=tonight) if c["id"] not in hide]   # a rerun keeps tonight's film
         if kind == "film":                     # a film is shown once, then never again
             pool = [c for c in pool if c["id"] not in shown or c["id"] in {p["id"] for p in old.get("picks") or []
                                                                            if old.get("date") == today}]
