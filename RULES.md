@@ -1067,3 +1067,11 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   workers.dev stays working for github.io, old pages and tools.
 - Proof before switching: "Domain check (read only)" → lines "API /api/feed …" must show content-type application/json
   (17 Dec: still the site page, text/html — routes not added yet). Only then change `const API` in docs/index.html.
+- 17 Dec 15:29: Mak added the routes (taprom.com/s/*, /api/*, /m/* → khmerasian-api). Domain check: /api/feed, /api/topics,
+  /api/story-flags = application/json from the post server; /m/ = the server's 404. Switched: on taprom.com `API` =
+  the site's own address; elsewhere (local checks, previews) workers.dev. The preconnect to workers.dev is removed.
+  Rehearsed locally as https://taprom.com: every request to taprom.com only, posting 201, Moderation, scrolling.
+- FIX found in that rehearsal (audit #3 code of this morning): with many posts, Latest showed posts twice (418 cards,
+  313 posts) — several scrolls waited on the same download and each queued its posts. Now a download's posts are queued
+  once (same guard for the radar's older stories). check_reader_paging.py now passes with 314 posts.
+  Lesson: test paging with several hundred posts, not just over 50.

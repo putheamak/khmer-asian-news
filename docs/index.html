@@ -3,7 +3,7 @@
 <head><script>/* Taprom (15 Dec): the old address and www. go to https://taprom.com — same page */(function(h){if(h==="putheamak.github.io"||h==="www.taprom.com"){location.replace("https://taprom.com/"+location.pathname.replace(/^\/khmer-asian-news\/?/,"").replace(/^\//,"")+location.search+location.hash)}})(location.hostname)</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://khmerasian-api.putheamak.workers.dev" crossorigin>
+
 <link rel="dns-prefetch" href="https://connect.facebook.net"><link rel="dns-prefetch" href="https://www.facebook.com"><link rel="dns-prefetch" href="https://telegram.org">
 <meta name="robots" content="noindex, nofollow">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a2f9e">
@@ -961,7 +961,10 @@ let wLastState=null;
 setInterval(()=>{if(view!=="watch"||thread)return;const st=wState();if(st!==wLastState&&!playing.size){render();return}const el=document.getElementById("wLeft");if(el)el.textContent=left()},30000);
 function footLinks(){return [["about.html","fAbout"],["policy.html","fPolicy"],["privacy.html","fPrivacy"],["terms.html","fTerms"],["about.html#contact","fContact"],["share.html","fShare"],["sitemap.html","fMap"]].map(([h,k])=>`<a href="${h}">${esc(t(k))}</a>`).join("")+`<span style="color:var(--mute)">© 2026</span>`}
 // ===== Reader posts: Post button, ផុស (share from social networks), profiles, moderation =====
-const API="https://khmerasian-api.putheamak.workers.dev";
+// Audit #4 (17 Dec): on taprom.com the post server answers at the site's own address (Workers Routes taprom.com/api/*,
+// /m/*, /s/* → khmerasian-api, added by Mak): one connection instead of two, and no workers.dev for networks that block it.
+// Anywhere else (local checks, previews) the workers.dev address as before.
+const API=location.hostname==="taprom.com"?location.origin:"https://khmerasian-api.putheamak.workers.dev";
 const SHAREBASE=/(^|\.)taprom\.com$/.test(location.hostname)?"https://taprom.com":API;   // 15 Dec: share links show taprom.com (route taprom.com/s/* → post server, added by Mak in Cloudflare)      // post server address after deploy, e.g. "https://khmerasian-api.NAME.workers.dev". Empty = test mode (this browser only)
 const TG_BOT="KhmerAsianLoginBot";   // Telegram sign-in bot username (without @), e.g. "KhmerAsianBot"
 const TEST=!API;
@@ -2226,13 +2229,14 @@ function loadU(){if(!uWaiting())return Promise.resolve([]);const key=uKey();if(U
   if(!tf&&!qq)UCUR=cur;else UX[key]={cur};return add}).catch(()=>[]).finally(()=>{if(UBUSY&&UBUSY.p===p)UBUSY=null});
  UBUSY={key,p};return p}
 // readers' older posts go at the END of the feed being read, like the radar's older stories
-function uIntoFeed(add){if(!add.length)return;const sh=new Set(upList().map(p=>p.id));
+// 17 Dec: several scrolls wait on the SAME download; its posts are queued once only (before: 105 shown twice)
+function uIntoFeed(add){if(!add.length||add.used)return;add.used=1;const sh=new Set(upList().map(p=>p.id));
  const ps=add.filter(p=>sh.has(p.id)&&!document.querySelector(`#col article[data-u="${p.id}"]`));
  ps.sort(feed==="latest"?(a,b)=>b.created-a.created||b.id-a.id:(a,b)=>forYouUser(b)-forYouUser(a));MORE.push(...ps.map(p=>()=>upHTML(p)))}
 function upList(){const f=uFloor();let up=f?UPOSTS.filter(p=>!uOlder(upos(p),f)):UPOSTS.slice();if(topicF)up=up.filter(p=>p.topic===topicF);
  if(q){const s=q.toLowerCase();up=up.filter(p=>((p.text||"")+" "+(p.page?p.page.name_km+" "+(p.page.name_en||"")+" @"+p.page.handle:((p.user||{}).name||""))).toLowerCase().includes(s))}return up}
 // the older stories go at the END of the feed being read (they are older), in the feed's own order — nothing is redrawn
-function oldIntoFeed(add){if(!add.length||view==="saved")return;const ids=new Set(add.map(p=>p.id));
+function oldIntoFeed(add){if(!add.length||add.used||view==="saved")return;add.used=1;const ids=new Set(add.map(p=>p.id));
  let ps=list().filter(p=>ids.has(p.id)&&!(p.key&&FLAGS[p.key]==="removed"&&!(ME&&ME.editor))&&!document.querySelector(`#col article[data-open="${p.id}"]`));
  ps.sort(feed==="latest"?(a,b)=>(b.ts||0)-(a.ts||0):(a,b)=>forYou(b)-forYou(a));MORE.push(...ps.map(p=>()=>postHTML(p)))}
 const H=f=>typeof f==="function"?f():f;
