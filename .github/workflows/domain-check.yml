@@ -30,3 +30,4 @@ jobs:
             echo "API /$path $(head -1 /tmp/h | tr -d '\r') | $(grep -i '^content-type:' /tmp/h | tr -d '\r') | $(head -c 60 /tmp/b | tr -d '\n')"
           done
           echo "MEDIA /m/x $(curl -s -o /dev/null -w '%{http_code} %{content_type}' --max-time 20 https://taprom.com/m/nothing-here.jpg) (a 404 from the post server is right; the site's 404 page is not)"
+          echo "SITEAPI $(curl -s --max-time 20 "https://taprom.com/?x=$RANDOM" | grep -c 'location.hostname==="taprom.com"?location.origin') (1 = the page on taprom.com uses its own address for the post server)"
