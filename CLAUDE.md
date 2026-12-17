@@ -1,7 +1,7 @@
 # Khmer-Asian News — notes for Claude
 
 - **Start of every session: read `RULES.md` (Mak's rules) and the newest `HANDOVER-*.md` before doing anything.**
-  Newest: `HANDOVER-2026-12-16.md` (Saturday: audit #3 "posts beyond the newest 50"; open questions for Mak), then `HANDOVER-2026-12-15.md`.
+  Newest: `HANDOVER-2026-12-16.md` (incl. evening: brand «តាព្រហ្ម», member topics, app version stamp; next: audit #3 "posts beyond the newest 50"; open questions for Mak), then `HANDOVER-2026-12-15.md`.
   Add every new rule Mak gives to `RULES.md` in the same session. Never undo a rule without asking Mak.
   Follow the "Lessons of 5 Dec 2026" in RULES.md: stories live on time, new looks new, no excuses, prove before
   saying "published".
