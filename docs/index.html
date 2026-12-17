@@ -119,7 +119,7 @@ a.eload{display:block;text-align:center;text-decoration:none}
 .fbx.ready .fbs{opacity:1;transition:opacity .25s}
 .fbx:has(.eload)::after,.fbx:has(.eload){animation:none;background:none}.fbx:has(.eload)::after{content:none}
 @keyframes fbshine{from{background-position:100% 0,0 0}to{background-position:-150% 0,0 0}}
-@media (prefers-reduced-motion:reduce){.fbx:not(.ready){animation:none}}.fbx.scaled{padding:8px 1px}.fbs{flex:none;max-width:none}.fbs>.fb-post,.fbs>.fb-video{display:block}.fbx .fbwait{align-self:center;color:#65676b;font-size:14px}.fbx .fb-post,.fbx .fb-video,.fbx>span,.fbx iframe{max-width:100%}
+@media (prefers-reduced-motion:reduce){.fbx:not(.ready){animation:none}}.fbx.scaled{padding:8px 1px}.fbs{flex:none;max-width:none}.lvmore{display:block;margin:8px auto 4px;padding:9px 16px;border-radius:999px;background:#1877f2;color:#fff!important;font-weight:700;text-align:center;width:max-content;max-width:100%;text-decoration:none}.fbs>.fb-post,.fbs>.fb-video{display:block}.fbx .fbwait{align-self:center;color:#65676b;font-size:14px}.fbx .fb-post,.fbx .fb-video,.fbx>span,.fbx iframe{max-width:100%}
 .fbx a.eload{width:100%}
 .fbx.fr:not(.ready):not([style*=min-height]){min-height:0;aspect-ratio:9/16}   /* a Facebook reel is always 9:16 at full width (live: 384×683, 506×900) */
 .fbx.sx-tiktok:not(.ready){min-height:min(620px,calc((100vw - 40px) * 16 / 9 + 16px))}.fbx.sx-instagram:not(.ready){min-height:560px}.fbx.sx-telegram:not(.ready){min-height:260px}.fbx.sx-x:not(.ready){min-height:300px}.fbx.sx-threads:not(.ready){min-height:560px}
@@ -934,6 +934,26 @@ function kmSubs(f){let n=0;const send=(func,args)=>{try{f.contentWindow.postMess
   send("loadModule",["captions"]);send("setOption",["captions","track",{languageCode:"en",translationLanguage:{languageCode:"km",languageName:"Khmer"}}]);
   if(++n<8)setTimeout(go,1500)};go()}
 document.addEventListener("load",e=>{const f=e.target;if(f&&f.tagName==="IFRAME"&&f.dataset.cc&&!f.dataset.ccDone){f.dataset.ccDone=1;kmSubs(f)}},true);
+/* LEAVE-GUARD (17 Dec, Mak: «មើលច្រើនទៀត» in a Facebook post showed "www.facebook.com refused to connect"): links inside an
+   embedded post (Facebook "See more", a page name…) open the FULL page inside our frame, and Facebook / Instagram / X …
+   do not allow their full pages inside other sites. When an embed frame loads again right after the reader tapped inside
+   it, the reader is leaving the embed: the post is put back in its frame and the full post opens at once in a new tab
+   (the Facebook app on phones). If the phone blocks the new tab, a «អានបន្ត…» button opens it instead. */
+const LEAVE_RX=/^https:\/\/([a-z0-9-]+\.)*(facebook\.com|instagram\.com|threads\.(net|com)|tiktok\.com|twitter\.com|x\.com|t\.me|telegram\.org|linkedin\.com)\//;
+let LEAVEIN={f:null,t:0};
+window.addEventListener("blur",()=>setTimeout(()=>{const a=document.activeElement;if(a&&a.tagName==="IFRAME")LEAVEIN={f:a,t:Date.now()}},0));
+function leaveLink(f){try{const u=new URL(f.src),h=u.searchParams.get("href");if(h&&/^https?:/.test(h))return h}catch(e){}
+ const c=f.closest("[data-href]");if(c)return c.dataset.href;const a=f.closest("article,.post,.emb,.fbx")&&f.closest("article,.post,.emb,.fbx").querySelector('a[target="_blank"][href^="http"]');return a?a.href:f.src}
+function leaveName(u){const h=(u.match(/^https?:\/\/([^/]+)/)||[])[1]||"";return /facebook|fb\./.test(h)?"Facebook":/instagram/.test(h)?"Instagram":/threads/.test(h)?"Threads":/tiktok/.test(h)?"TikTok":/twitter|x\.com/.test(h)?"X":/t\.me|telegram/.test(h)?"Telegram":/linkedin/.test(h)?"LinkedIn":h}
+document.addEventListener("load",e=>{const f=e.target;if(!f||f.tagName!=="IFRAME"||!LEAVE_RX.test(f.src||""))return;
+ if(!f.dataset.lv){f.dataset.lv="1";return}                       // the embed itself
+ if(f.dataset.lvBack){delete f.dataset.lvBack;return}             // our own "put back"
+ if(document.activeElement!==f&&(LEAVEIN.f!==f||Date.now()-LEAVEIN.t>15000))return;   // not after a tap inside it
+ const url=leaveLink(f);f.dataset.lvBack="1";f.src=f.src;         // put the post back where it was
+ let w=null;try{w=window.open(url,"_blank");if(w)w.opener=null}catch(err){}
+ if(!w){const box=f.parentElement;if(box&&!box.querySelector(".lvmore")){const b=document.createElement("a");b.className="lvmore";b.href=url;b.target="_blank";b.rel="noopener";
+  b.textContent=(lang==="en"?"Read more on ":"អានបន្តលើ ")+leaveName(url)+" ↗";box.appendChild(b)}}},true);
+
 const aud=p=>p.audio||(/Khmer|TVB Cambodia|KOOL|Hang Meas/i.test(p.channel||"")?"km":"");
 function badges(p){const n=Array.isArray(p.episodes)?p.episodes.length:0;
  if(p.host==="archive")return `<span class="wb cc">${esc(t("wClassic"))}</span><span class="wb ep">English</span>`;

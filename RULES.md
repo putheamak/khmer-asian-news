@@ -1108,3 +1108,12 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   And Tiger Cubs showed TWICE in «បន្តមើល»: tonight's pick + last night's copy (Episodes 1–2). A series in tonight's
   picks is now left out of last night's list (Continue row and "from last night" row).
   Lesson: test going BACK to earlier episodes, not only the episode the page opens on.
+
+## 17 Dec 21:32 (Mak) — «មើលច្រើនទៀត» in an embedded post must open right away
+- Found: tapping "See more" (or any link) inside an embedded Facebook post opened the full Facebook page INSIDE our frame,
+  and Facebook refuses that ("www.facebook.com refused to connect"). Instagram, Threads, X, TikTok, Telegram, LinkedIn
+  refuse the same way.
+- RULE / fix (LEAVE-GUARD in docs/index.html): when an embed frame of those sites loads again right after the reader
+  tapped inside it, the post is put back in its frame and the full post opens at once in a new tab (the Facebook app on
+  phones). If the phone blocks the new tab, a blue «អានបន្តលើ Facebook ↗» / "Read more on Facebook ↗" button appears.
+  Players (YouTube, Archive) are not touched. Tested with a stand-in "Facebook" that refuses framing (/tmp test, 17 Dec).
