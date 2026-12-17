@@ -1,0 +1,48 @@
+name: Hide or show a radar story (editor)
+
+# Editor tool (17 Dec): the same as "⋯ → hide" / "show" on the site, for one or more radar stories by key
+# (the key is in radar.json; the story link is taprom.com/#r<key>). Hidden = state 'removed' in story_flags.
+on:
+  workflow_dispatch:
+    inputs:
+      keys:
+        description: "Story keys, separated by spaces (e.g. 85544c80d6 764e6ac9b1)"
+        required: true
+      action:
+        description: "hide or show"
+        required: true
+        default: hide
+
+jobs:
+  flag:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      KEYS: ${{ inputs.keys }}
+      ACTION: ${{ inputs.action }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci --no-audit --no-fund
+      - name: Set the stories' state
+        run: |
+          case "$ACTION" in hide) STATE=removed;; show) STATE=ok;; *) echo "action must be hide or show"; exit 1;; esac
+          LIST=""
+          for k in $KEYS; do
+            case "$k" in ''|*[!0-9a-f]*) echo "not a story key: $k"; exit 1;; esac
+            LIST="$LIST${LIST:+,}'$k'"
+          done
+          [ -n "$LIST" ] || { echo "no keys"; exit 1; }
+          ID=$(npx wrangler d1 list --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{process.stdout.write(JSON.parse(s).find(x=>x.name==="khmerasian").uuid)})')
+          sed -i "s/DATABASE_ID/$ID/" wrangler.toml
+          NOW=$(date +%s)
+          for k in $KEYS; do
+            npx wrangler d1 execute khmerasian --remote --command "INSERT INTO story_flags (story, state, updated) VALUES ('$k', '$STATE', $NOW) ON CONFLICT(story) DO UPDATE SET state = excluded.state, updated = excluded.updated"
+          done
+          npx wrangler d1 execute khmerasian --remote --command "SELECT story, state, updated FROM story_flags WHERE story IN ($LIST)"
