@@ -310,7 +310,8 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   if (m === "POST" && (mm = p.match(/^\/api\/pages\/([a-z0-9]{2,20})\/follow$/))) return followPage(req, env, me, mm[1]);
   if (m === "GET" && p === "/api/me/pages") return myPages(env, me);
   if (m === "POST" && p === "/api/me/pages") return createPage(req, env, me);
-  if (m === "DELETE" && (mm = p.match(/^\/api\/me\/pages\/(\d+)$/))) return withdrawPage(env, me, +mm[1]);
+  if (m === "DELETE" && (mm = p.match(/^\/api\/me\/pages\/(\d+)$/))) return withdrawPage(env, me, +mm[1], url);
+  if (m === "PATCH" && (mm = p.match(/^\/api\/me\/pages\/(\d+)$/))) return editPage(req, env, me, +mm[1]);
   if (m === "POST" && (mm = p.match(/^\/api\/me\/pages\/(\d+)\/admins$/))) return addPageAdmin(req, env, me, +mm[1]);
   if (m === "DELETE" && (mm = p.match(/^\/api\/me\/pages\/(\d+)\/admins\/(\d+)$/))) return removePageAdmin(env, me, +mm[1], +mm[2]);
   if (m === "POST" && (mm = p.match(/^\/api\/me\/pages\/(\d+)\/handover$/))) return handOver(req, env, me, +mm[1]);
@@ -1683,10 +1684,50 @@ async function createPage(req, env, me) {
   return json({ page: pageOut(r, true) }, 201);
 }
 // The owner withdraws a request that is still waiting
-async function withdrawPage(env, me, id) {
-  const r = await env.DB.prepare("DELETE FROM pages WHERE id = ? AND owner = ? AND status IN ('pending', 'declined')").bind(id, me.id).run();
-  if (!r.meta.changes) throw fail("not found", 404);
+async function withdrawPage(env, me, id, url) {
+  const db = env.DB;
+  const r = await db.prepare("DELETE FROM pages WHERE id = ? AND owner = ? AND status IN ('pending', 'declined')").bind(id, me.id).run();
+  if (r.meta.changes) return json({ ok: true });
+  // 18 Dec (Mak: "Delete page" like "Edit profile"): the OWNER deletes a live Page — it leaves the site at once (its posts
+  // with it, as when the editor removes a Page), followers are cleared. Confirm with ?confirm=<handle>.
+  const pg = await db.prepare("SELECT * FROM pages WHERE id = ? AND owner = ? AND status = 'live'").bind(id, me.id).first();
+  if (!pg) throw fail("not found", 404);
+  if ((url && url.searchParams.get("confirm")) !== pg.handle) throw fail("confirm with the Page's @handle");
+  await db.batch([db.prepare("UPDATE pages SET status = 'removed', why = 'deleted by the owner', decided = ? WHERE id = ?").bind(now(), id),
+    db.prepare("DELETE FROM page_follows WHERE page = ?").bind(pageSlug(id)), db.prepare("DELETE FROM page_admins WHERE page_id = ?").bind(id)]);
+  await logMod(env, me.id, "page_deleted_by_owner", me.id, null, pg.handle);
   return json({ ok: true });
+}
+// 18 Dec (Mak: "Edit page"): the owner or an admin of a live Page — or the owner of a request still waiting — changes the
+// Khmer/English name, about, website, logo and a written-in type. The @handle and the editor-approved type (badge) stay.
+// A live Page that changes its name is written in the moderation log, so the editor sees it.
+async function editPage(req, env, me, id) {
+  const db = env.DB, b = await req.json().catch(() => ({}));
+  const role = await pageRole(env, me, id);
+  const pg = role ? role.page : await db.prepare("SELECT *, (SELECT label FROM page_types t WHERE t.page_id = pages.id) AS type_label FROM pages WHERE id = ? AND owner = ? AND status IN ('pending', 'declined')").bind(id, me.id).first();
+  if (!pg) throw fail("not found", 404);
+  const clean = (v, n) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, n);
+  const name_km = b.name_km !== undefined ? clean(b.name_km, 60) : pg.name_km, name_en = b.name_en !== undefined ? clean(b.name_en, 60) : pg.name_en;
+  const about = b.about !== undefined ? clean(b.about, 160) : pg.about, site = b.site !== undefined ? clean(b.site, 300) : pg.site;
+  if ([...name_km].length < 2) throw fail("write the Page's name in Khmer");
+  if (!/^https:\/\/[^\s/]+\.[^\s]+$/.test(site)) throw fail("give the website or official Facebook page (https://…)");
+  if (URL_IN_TEXT.test(about || "") || PHONE.test(about || "")) throw fail("no links or phone numbers in “about”");
+  let logo = pg.logo;
+  if (b.logo && b.logo !== pg.logo) {
+    const up = await db.prepare("SELECT key, type FROM uploads WHERE key = ? AND user_id = ? AND post_id IS NULL").bind(String(b.logo), me.id).first();
+    if (!up || up.type !== "image") throw fail("the logo must be a photo you uploaded");
+    logo = up.key;
+    await db.prepare("UPDATE uploads SET post_id = 0 WHERE key = ?").bind(logo).run();
+  }
+  await db.prepare("UPDATE pages SET name_km = ?, name_en = ?, about = ?, site = ?, logo = ? WHERE id = ?").bind(name_km, name_en || "", about || "", site, logo, id).run();
+  if (pg.type_label && b.kind_label !== undefined) {
+    const label = clean(b.kind_label, 30);
+    if ([...label].length < 2 || URL_IN_TEXT.test(label) || /[<>@]|\d{6,}/.test(label)) throw fail("write the type in 2–30 letters, no links");
+    await db.prepare("UPDATE page_types SET label = ? WHERE page_id = ?").bind(label, id).run();
+  }
+  if (pg.status === "live" && (name_km !== pg.name_km || (name_en || "") !== (pg.name_en || ""))) await logMod(env, me.id, "page_renamed", pg.owner || me.id, null, `${pg.handle}: ${pg.name_km} → ${name_km}`);
+  const r = await db.prepare("SELECT *, (SELECT label FROM page_types t WHERE t.page_id = pages.id) AS type_label FROM pages WHERE id = ?").bind(id).first();
+  return json({ page: pageOut(r, true) });
 }
 async function modPages(env) {
   const { results } = await env.DB.prepare(`SELECT pg.*, (SELECT label FROM page_types t WHERE t.page_id = pg.id) AS type_label, u.name AS owner_name, u.username AS owner_username, u.photo AS owner_photo

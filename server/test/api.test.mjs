@@ -519,7 +519,7 @@ test("Create a Page (Part 1): request waits for the editor, approval brings the 
   assert.equal(mine.find((p) => p.id === other.id).status, "declined");
   assert.equal(mine.find((p) => p.id === other.id).why, "Please use the official Facebook page");
   assert.equal((await api(`/api/me/pages/${other.id}`, { method: "DELETE", token: owner })).status, 200);
-  assert.equal((await api(`/api/me/pages/${id}`, { method: "DELETE", token: owner })).status, 404);           // a live Page is not withdrawn
+  assert.equal((await api(`/api/me/pages/${id}`, { method: "DELETE", token: owner })).status, 400);           // a live Page: Delete needs ?confirm=@handle (18 Dec)
   // person badges: journalist only now; organisations create a Page
   assert.equal((await api("/api/me/badge", { method: "POST", token: owner, body: { kind: "business", about: "We are a business in Kampot" } })).status, 400);
   // the owner deletes their account: the live Page stays (the editor holds it)
@@ -813,4 +813,25 @@ test("18 Dec: Create a Page — '+ Add more' type: written type kept, Organisati
   assert.equal((await api("/api/mod/pages", { token: ed })).data.pages.find((p) => p.id === r.data.page.id).type_label, "ក្លឹបកីឡា");
   await api(`/api/mod/pages/${r.data.page.id}`, { method: "POST", token: ed, body: { action: "approve" } });
   assert.equal((await api("/api/pages")).data.info.find((p) => p.id === r.data.page.id).type_label, "ក្លឹបកីឡា");
+});
+
+test("18 Dec: Edit Page (owner and admins) and Delete Page (owner only, confirm with @handle)", async () => {
+  const ed = await signIn(1001, "Mak");
+  const owner = await signIn(940000 + run, "Rotha");
+  const other = await signIn(941000 + run, "Nary");
+  const h = "edpg" + run;
+  const pg = (await api("/api/me/pages", { method: "POST", token: owner, body: { name_km: "ទំព័រសាក", handle: h, kind: "business", site: "https://example.com" } })).data.page;
+  // a waiting request can be edited by its owner
+  assert.equal((await api(`/api/me/pages/${pg.id}`, { method: "PATCH", token: owner, body: { about: "Waiting" } })).status, 200);
+  await api(`/api/mod/pages/${pg.id}`, { method: "POST", token: ed, body: { action: "approve" } });
+  assert.equal((await api(`/api/me/pages/${pg.id}`, { method: "PATCH", token: other, body: { name_km: "ចាប់យក" } })).status, 404);   // not theirs
+  const r = await api(`/api/me/pages/${pg.id}`, { method: "PATCH", token: owner, body: { name_km: "ទំព័រថ្មី", about: "New about", site: "https://example.org", handle: "stolen", kind: "media" } });
+  assert.equal(r.status, 200); assert.equal(r.data.page.name_km, "ទំព័រថ្មី"); assert.equal(r.data.page.handle, h); assert.equal(r.data.page.kind, "business");
+  assert.equal((await api(`/api/me/pages/${pg.id}`, { method: "PATCH", token: owner, body: { about: "call https://spam.example" } })).status, 400);
+  assert.equal((await api("/api/pages")).data.info.find((p) => p.id === pg.id).name_km, "ទំព័រថ្មី");
+  // delete: only the owner, and only with the @handle
+  assert.equal((await api(`/api/me/pages/${pg.id}?confirm=${h}`, { method: "DELETE", token: other })).status, 404);
+  assert.equal((await api(`/api/me/pages/${pg.id}`, { method: "DELETE", token: owner })).status, 400);
+  assert.equal((await api(`/api/me/pages/${pg.id}?confirm=${h}`, { method: "DELETE", token: owner })).status, 200);
+  assert.ok(!(await api("/api/pages")).data.info.some((p) => p.id === pg.id));
 });

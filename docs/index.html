@@ -78,7 +78,9 @@ button{font:inherit;color:inherit}
 .fcount{margin:6px 0}
 .pgn{border:0;background:none;padding:0;font:inherit;color:inherit;font-weight:700;cursor:pointer}.pgn:hover{text-decoration:underline}
 .rpt{display:inline-block;font-size:11.5px;font-weight:600;padding:0 6px;border-radius:6px;background:var(--soft);color:var(--mute);margin-left:4px;vertical-align:1px}.badge.crit{background:#fff4dc;color:#9a6700;display:inline-flex;gap:3px;align-items:center}.badge.crit svg{width:13px;height:13px}.pgchip{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:0 7px;font-size:12px;font-weight:600;color:var(--mute);vertical-align:middle;margin-left:6px}
-.prof .pgav{width:72px;height:72px;flex:none}.pgav.pgini{display:inline-flex;align-items:center;justify-content:center;border-radius:16px;background:var(--soft);color:var(--mute);font-weight:700;font-size:30px}img.pgav{border-radius:16px;object-fit:cover;background:var(--soft)}.pgav.sm{width:44px;height:44px;font-size:20px;border-radius:12px;flex:none}.pgav.sm svg{width:20px;height:20px}.pgrow{display:flex;gap:12px;align-items:center;padding:10px 16px;min-width:0}.pgmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}.pgmain small{color:var(--mute)}.pgmain small.warn{color:#c62828}.pgreq{display:block}.pgreq .pgrow{padding:0 0 8px}.pgreq .cin{margin:8px 0}.pglogo{display:flex;gap:12px;align-items:center}.pglogo .pgav{width:56px;height:56px}.pglogo label{cursor:pointer}.pgsite{display:inline-flex;gap:4px;align-items:center;font-size:14px}.flink{border:0;background:none;color:var(--ink);font:inherit;padding:0;cursor:pointer}.flink:hover{text-decoration:underline}
+/* 18 Dec (Mak: an uploaded Page logo filled the whole post in red): every Page logo has a size everywhere — 44px
+   like a person's photo — and never its own picture size; the Page header (.prof) and small spots change it */
+.pgdanger{margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}.pgav{width:44px;height:44px;border-radius:12px;object-fit:cover;flex:none;overflow:hidden}.prof .pgav{width:72px;height:72px;flex:none}.pgav.pgini{display:inline-flex;align-items:center;justify-content:center;border-radius:16px;background:var(--soft);color:var(--mute);font-weight:700;font-size:30px}img.pgav{border-radius:16px;object-fit:cover;background:var(--soft)}.pgav.sm{width:44px;height:44px;font-size:20px;border-radius:12px;flex:none}.pgav.sm svg{width:20px;height:20px}.pgrow{display:flex;gap:12px;align-items:center;padding:10px 16px;min-width:0}.pgmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}.pgmain small{color:var(--mute)}.pgmain small.warn{color:#c62828}.pgreq{display:block}.pgreq .pgrow{padding:0 0 8px}.pgreq .cin{margin:8px 0}.pglogo{display:flex;gap:12px;align-items:center}.pglogo .pgav{width:56px;height:56px}.pglogo label{cursor:pointer}.pgsite{display:inline-flex;gap:4px;align-items:center;font-size:14px}.flink{border:0;background:none;color:var(--ink);font:inherit;padding:0;cursor:pointer}.flink:hover{text-decoration:underline}
 .ftabs{display:flex;gap:6px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}.ftabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}.ftabs button[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
 .frow{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line)}.frow .sp{flex:1}.frow .pbtn{padding:6px 14px}
 .nm:hover b{text-decoration:underline}.cm .avb{border:0;background:none;padding:0;cursor:pointer}.linkb{border:0;background:none;color:#d81e3c;cursor:pointer;font:inherit;padding:0}
@@ -1151,15 +1153,17 @@ async function togglePageFollow(slug){if(!ME){openComposer("signin");return}cons
  if(on&&!pbSeen())setPbSeen(Math.floor(Date.now()/1000));PGC[slug]=Math.max(0,(PGC[slug]||0)+(on?1:-1));render();paintBell();
  try{const r=await api(`/api/pages/${slug}/follow`,{method:"POST",body:{on}});PGC[slug]=r.followers;render();toast(t(on?"folDone":"folUndone"))}
  catch(e){on?FOLLOWP.delete(slug):FOLLOWP.add(slug);render();toast(e.message||"!")}}
-async function openPage(slug){if(!PAGEINFO[slug])await loadPageCounts();if(!PAGEINFO[slug])return;pageId=slug;view="page";thread=null;topicF=null;render();scrollTo(0,0);loadPageCounts().then(()=>{if(view==="page")render()});
+async function openPage(slug){if(ME&&!MYPAGES)loadMyPages().then(()=>{if(view==="page")render()});if(!PAGEINFO[slug])await loadPageCounts();if(!PAGEINFO[slug])return;pageId=slug;view="page";thread=null;topicF=null;render();scrollTo(0,0);loadPageCounts().then(()=>{if(view==="page")render()});
  if(/^p\d+$/.test(slug))api("/api/feed?page="+slug).then(r=>{PGPOSTS[slug]=r.posts||[];if(view==="page"&&pageId===slug)render()}).catch(()=>{})}
 const PGPOSTS={};   // members' Pages: posts made as the Page (Part 2)
+// 18 Dec: the signed-in person's own Page (owner or admin) for this slug → «កែទំព័រ» on the Page, like «កែប្រវត្តិរូប»
+const pgMineOf=slug=>ME&&MYPAGES?MYPAGES.find(p=>p.slug===slug&&p.status==="live"):null;
 function pageHTML(){const slug=pageId,a=ACC[slug],pi=PAGEINFO[slug];if(!a||!pi)return `<p class="empty">${esc(t("none"))}</p>`;
  const ps=pagePosts(slug);
  const head=`<div class="prof">${pgAv(a)}<div><h2>${esc(a[lang])}<span class="pgchip">${esc(t("pgLabel"))}</span> ${pi.badge?vbadge({badge:pi.badge}):""}</h2><span class="muted">${esc(a.h)}</span>
   <p class="bio">${esc(pi[lang])}</p>${pi.site?`<a class="pgsite" href="${esc(pi.site)}" target="_blank" rel="noopener">${esc(t("pgSite"))}: ${esc(pi.site.replace(/^https?:\/\//,""))} ↗</a>`:""}
   <p class="fcount"><b>${PGC[slug]||0}</b> ${esc(t("folers"))} · <b>${ps.length+(PGPOSTS[slug]||[]).length}</b> ${esc(t("pgPosts"))}</p>
-  <div class="pacts">${pageFollowBtn(slug)}</div>${pi.own?`<p class="muted small">${esc(t("pgOwn"))}</p>`:""}${ME?"":`<p class="muted small">${esc(t("pgSignFol"))}</p>`}</div></div>`;
+  <div class="pacts">${pageFollowBtn(slug)}${pgMineOf(slug)?`<button class="pbtn ghost" data-a="pgedit" data-id="${pgMineOf(slug).id}">${ic("edit")}${esc(t("pgEdit"))}</button>`:""}</div>${pi.own?`<p class="muted small">${esc(t("pgOwn"))}</p>`:""}${ME?"":`<p class="muted small">${esc(t("pgSignFol"))}</p>`}</div></div>`;
  const up=PGPOSTS[slug]||[];
  return head+(ps.length||up.length?[...up.map(p=>({ts:p.created,h:()=>upHTML(p)})),...ps.slice(0,40).map(p=>({ts:p.ts||0,h:()=>postHTML(p)}))].sort((a,b)=>b.ts-a.ts).map(x=>x.h()).join(""):`<p class="empty">${esc(t("pgNone"))}</p>`)}
 
@@ -1466,14 +1470,14 @@ function pgManageDlg(){const c=CMP,p=(MYPAGES||[]).find(x=>x.id===c.id);if(!p)re
 // ---- Members' Pages: "Create a Page" Part 1 (Mak, 9 Dec): account → «បង្កើតទំព័រ» → editor approval → live ----
 Object.assign(T.km,{reprint:"បោះផ្សាយឡើងវិញ",critTxt:"ព័ត៌មានសំខាន់នេះ មានប្រភពពិតតែមួយ (ប្រភពរឹងមាំ)។ និពន្ធនាយកកំពុងពិនិត្យ។ ចុចលើប្រភព ដើម្បីអានអត្ថបទដើម៖",crit:"ប្រភពតែមួយ",critT:"ព័ត៌មានសំខាន់ដែលមានប្រភពពិតតែមួយ (ប្រភពរឹងមាំ) — និពន្ធនាយកកំពុងពិនិត្យ"});Object.assign(T.en,{reprint:"Reprint",critTxt:"Important news from one strong real outlet so far; the editor is checking it. Tap the source to read the original:",crit:"Single source",critT:"Important news from one strong real outlet — the editor is checking it"});
 Object.assign(T.km,{pgCreate:"បង្កើតទំព័រ",pgMine:"ទំព័ររបស់ខ្ញុំ",pgIntro:"ទំព័រគឺសម្រាប់ស្ថាប័នដែលអ្នកតំណាង៖ ស្ថាប័នសារព័ត៌មាន ស្ថាប័នរដ្ឋ អាជីវកម្ម ឬអង្គការ។ និពន្ធនាយកពិនិត្យមុន ទើបទំព័របង្ហាញជាសាធារណៈ ហើយសញ្ញាផ្ទៀងផ្ទាត់មកជាមួយការអនុម័ត។",
- pgNameKm:"ឈ្មោះទំព័រ (ខ្មែរ)",pgNameEn:"ឈ្មោះទំព័រ (អង់គ្លេស)",pgHandle:"@ឈ្មោះសម្គាល់ (a–z, 0–9, _ .)",pgKind:"ប្រភេទ",pk_more:"+ បន្ថែម",pk_moreph:"សរសេរប្រភេទ ឧ. ក្លឹបកីឡា",pk_moreNeed:"សូមសរសេរប្រភេទ (២–៣០ អក្សរ)",pk_moreNote:"ទំព័រប្រភេទនេះ ទទួលបានសញ្ញាផ្ទៀងផ្ទាត់ជា «អង្គការ»។",pk_journalist:"ស្ថាប័នសារព័ត៌មាន",pk_official:"ស្ថាប័នរដ្ឋ",pk_business:"អាជីវកម្ម",pk_organisation:"អង្គការ",
+ pgNameKm:"ឈ្មោះទំព័រ (ខ្មែរ)",pgNameEn:"ឈ្មោះទំព័រ (អង់គ្លេស)",pgHandle:"@ឈ្មោះសម្គាល់ (a–z, 0–9, _ .)",pgKind:"ប្រភេទ",pgEdit:"កែទំព័រ",pgSave:"រក្សាទុក",pgSaved:"✓ បានរក្សាទុក",pgHandleFix:"@ឈ្មោះសម្គាល់ មិនអាចប្តូរបានទេ",pgKindFix:"កំណត់ដោយនិពន្ធនាយក",pgDel:"លុបទំព័រ",pgDelAgain:"ចុចម្ដងទៀត ដើម្បីលុបទំព័រ",pgDelNote:"ការលុបទំព័រ នឹងដកទំព័រ និងការផុសរបស់ទំព័រចេញពីគេហទំព័រ ហើយមិនអាចយកមកវិញបានទេ។",pgDeleted:"✓ បានលុបទំព័រ",pk_more:"+ បន្ថែម",pk_moreph:"សរសេរប្រភេទ ឧ. ក្លឹបកីឡា",pk_moreNeed:"សូមសរសេរប្រភេទ (២–៣០ អក្សរ)",pk_moreNote:"ទំព័រប្រភេទនេះ ទទួលបានសញ្ញាផ្ទៀងផ្ទាត់ជា «អង្គការ»។",pk_journalist:"ស្ថាប័នសារព័ត៌មាន",pk_official:"ស្ថាប័នរដ្ឋ",pk_business:"អាជីវកម្ម",pk_organisation:"អង្គការ",
  pgLogo:"ឡូហ្គោ (មិនចាំបាច់)",pgLogoAdd:"ដាក់ឡូហ្គោ",pgSiteL:"គេហទំព័រ ឬទំព័រ Facebook ផ្លូវការ",pgAboutL:"អំពីទំព័រ (មួយបន្ទាត់)",pgRule:"ម្នាក់អាចមានទំព័រច្រើនបំផុត ៣។ កុំបង្កើតទំព័រសម្រាប់ស្ថាប័នដែលអ្នកមិនតំណាង។ ទំព័រមិនបង្ហាញរហូតដល់និពន្ធនាយកអនុម័ត។",
  pgSend:"ផ្ញើទៅនិពន្ធនាយក",pgSent:"បានផ្ញើហើយ៖ ទំព័ររង់ចាំការអនុម័តពីនិពន្ធនាយក",pgSt_pending:"រង់ចាំការអនុម័ត",pgSt_live:"ដំណើរការ",pgSt_declined:"មិនបានអនុម័ត",pgWithdraw:"ដកសំណើវិញ",pgFull:"អ្នកមានទំព័រ ៣ ហើយ",pgOpen:"បើកទំព័រ",
  pgNeed:"សូមបំពេញឈ្មោះខ្មែរ @ឈ្មោះសម្គាល់ ប្រភេទ និងគេហទំព័រ",mPages:"សំណើទំព័រ",mPgLive:"ទំព័រដែលដំណើរការ",mPgApprove:"អនុម័ត",mPgDecline:"បដិសេធ",mPgRemove:"ដកចេញ",mPgRemAsk:"ចុចម្តងទៀតដើម្បីដកចេញ",mPgWhy:"មូលហេតុ (អ្នកបង្កើតនឹងឃើញ)",
  mPgBy:"បង្កើតដោយ",mPgHeld:"និពន្ធនាយកកាន់កាប់",nPageOk:"បានអនុម័តទំព័ររបស់អ្នក",nPageNo:"មិនបានអនុម័តទំព័ររបស់អ្នកទេ",nPageRm:"បានដកទំព័ររបស់អ្នកចេញ",
  bdgOrg:"ស្ថាប័នរដ្ឋ អាជីវកម្ម ឬអង្គការ៖ សូមបង្កើតទំព័រជំនួសវិញ។ សញ្ញាផ្ទៀងផ្ទាត់មកជាមួយការអនុម័តទំព័រ។"});
 Object.assign(T.en,{pgCreate:"Create a Page",pgMine:"My Pages",pgIntro:"A Page is for an organisation you represent: a news outlet, government body, business or organisation. The editor checks it before it goes public, and the verified badge comes with approval.",
- pgNameKm:"Page name (Khmer)",pgNameEn:"Page name (English)",pgHandle:"@handle (a–z, 0–9, _ .)",pgKind:"Type",pk_more:"+ Add more",pk_moreph:"Write the type, e.g. Sports club",pk_moreNeed:"Write the type (2–30 letters)",pk_moreNote:"A Page of this type gets the Organisation badge.",pk_journalist:"News outlet",pk_official:"Government",pk_business:"Business",pk_organisation:"Organisation",
+ pgNameKm:"Page name (Khmer)",pgNameEn:"Page name (English)",pgHandle:"@handle (a–z, 0–9, _ .)",pgKind:"Type",pgEdit:"Edit Page",pgSave:"Save",pgSaved:"✓ Saved",pgHandleFix:"the @handle cannot be changed",pgKindFix:"set by the editor",pgDel:"Delete Page",pgDelAgain:"Tap again to delete the Page",pgDelNote:"Deleting removes the Page and its posts from the site. It cannot be undone.",pgDeleted:"✓ Page deleted",pk_more:"+ Add more",pk_moreph:"Write the type, e.g. Sports club",pk_moreNeed:"Write the type (2–30 letters)",pk_moreNote:"A Page of this type gets the Organisation badge.",pk_journalist:"News outlet",pk_official:"Government",pk_business:"Business",pk_organisation:"Organisation",
  pgLogo:"Logo (optional)",pgLogoAdd:"Add logo",pgSiteL:"Website or official Facebook page",pgAboutL:"About (one line)",pgRule:"One person can own at most 3 Pages. Do not create a Page for an organisation you do not represent. The Page is hidden until the editor approves it.",
  pgSend:"Send to the editor",pgSent:"Sent: your Page is waiting for the editor's approval",pgSt_pending:"Waiting for approval",pgSt_live:"Live",pgSt_declined:"Not approved",pgWithdraw:"Withdraw",pgFull:"You already have 3 Pages",pgOpen:"Open Page",
  pgNeed:"Fill in the Khmer name, @handle, type and website",mPages:"Page requests",mPgLive:"Live Pages",mPgApprove:"Approve",mPgDecline:"Decline",mPgRemove:"Remove",mPgRemAsk:"Tap again to remove",mPgWhy:"Reason (the creator will see it)",
@@ -1490,24 +1494,31 @@ async function loadModPages(){try{MPAGES=(await api("/api/mod/pages")).pages||[]
 function myPagesHTML(){if(!MYPAGES||!MYPAGES.length)return "";const own=MYPAGES.filter(p=>p.role!=="admin").length;
  return `<div class="wsec">${esc(t("pgMine"))} (${own}/3)</div>`+MYPAGES.map(p=>{const st=p.status==="live"?"ok":p.status==="declined"?"ban":"pending";
   return `<div class="pgrow">${pgAv(pgAcc(p),1)}<div class="pgmain"><b>${esc(lang==="en"&&p.name_en?p.name_en:p.name_km)}</b> <span class="mst ${st}">${esc(t("pgSt_"+p.status))}</span>${p.status==="live"?` <span class="pgrole">${esc(t("pgRole_"+(p.role||"owner")))}</span>`:""}${p.paused?` <span class="mst ban">${esc(t("pgPaused"))}</span>`:""}${p.strikes?` <span class="mst pending">${esc(t("pgStrikes"))} ${p.strikes}/3</span>`:""}<small>@${esc(p.handle)} · ${esc(p.type_label||t("pk_"+p.kind))}</small>${p.why?`<small class="warn">${esc(p.why)}</small>`:""}</div>
-   <div class="pgbtns">${p.status==="live"?`${p.to_check?`<button class="pbtn" data-a="pgq" data-id="${p.id}">${ic("warn")}${esc(t("pgCheck"))} (${p.to_check})</button>`:""}<button class="pbtn ghost" data-page="${p.slug}">${esc(t("pgOpen"))}</button>${p.role==="admin"?`<button class="pbtn ghost" data-a="pgleave" data-id="${p.id}">${esc(t("pgLeave"))}</button>`:`<button class="pbtn ghost" data-a="pgman" data-id="${p.id}">${esc(t("pgManage"))}</button>`}`:`<button class="pbtn ghost" data-a="pgwd" data-id="${p.id}">${esc(t("pgWithdraw"))}</button>`}</div></div>`}).join("")}
+   <div class="pgbtns">${p.status==="live"?`${p.to_check?`<button class="pbtn" data-a="pgq" data-id="${p.id}">${ic("warn")}${esc(t("pgCheck"))} (${p.to_check})</button>`:""}<button class="pbtn ghost" data-page="${p.slug}">${esc(t("pgOpen"))}</button><button class="pbtn ghost" data-a="pgedit" data-id="${p.id}">${ic("edit")}${esc(t("pgEdit"))}</button>${p.role==="admin"?`<button class="pbtn ghost" data-a="pgleave" data-id="${p.id}">${esc(t("pgLeave"))}</button>`:`<button class="pbtn ghost" data-a="pgman" data-id="${p.id}">${esc(t("pgManage"))}</button>`}`:`<button class="pbtn ghost" data-a="pgedit" data-id="${p.id}">${ic("edit")}${esc(t("pgEdit"))}</button><button class="pbtn ghost" data-a="pgwd" data-id="${p.id}">${esc(t("pgWithdraw"))}</button>`}</div></div>`}).join("")}
 function pgKeep(){if(!CMP||CMP.kind!=="page")return;const v=id=>(document.getElementById(id)||{}).value;const f=CMP.f;
  [["km","pgNk"],["en","pgNe"],["handle","pgH"],["site","pgS"],["about","pgA"],["type","pgT"]].forEach(([k,id])=>{const x=v(id);if(x!=null)f[k]=x})}
-function pageDlg(){const c=CMP,f=c.f,L=c.logo;const inp=(id,lbl,val,max,ph,type)=>`<label class="lbl" for="${id}">${esc(t(lbl))}</label><input id="${id}" class="cin" maxlength="${max}"${type?` type="${type}"`:""}${ph?` placeholder="${esc(ph)}"`:""} value="${esc(val||"")}">`;
- return dlg(t("pgCreate"),`<p class="muted small">${esc(t("pgIntro"))}</p>
-  ${inp("pgNk","pgNameKm",f.km,60)}${inp("pgNe","pgNameEn",f.en,60)}${inp("pgH","pgHandle",f.handle,31,"@",null)}
-  <p class="lbl">${esc(t("pgKind"))}</p><div class="ctop">${PKINDS.map(k=>`<button class="tchip" data-a="pgkind" data-k="${k}" aria-pressed="${c.pk===k}">${esc(t("pk_"+k))}</button>`).join("")}<button class="tchip" data-a="pgkind" data-k="other" aria-pressed="${c.pk==="other"}">${esc(t("pk_more"))}</button></div>
+function pageDlg(){const c=CMP,f=c.f,L=c.logo,ed=!!c.edit;const inp=(id,lbl,val,max,ph,type)=>`<label class="lbl" for="${id}">${esc(t(lbl))}</label><input id="${id}" class="cin" maxlength="${max}"${type?` type="${type}"`:""}${ph?` placeholder="${esc(ph)}"`:""} value="${esc(val||"")}">`;
+ return dlg(t(ed?"pgEdit":"pgCreate"),`${ed?"":`<p class="muted small">${esc(t("pgIntro"))}</p>`}
+  ${inp("pgNk","pgNameKm",f.km,60)}${inp("pgNe","pgNameEn",f.en,60)}${ed?`<p class="lbl">${esc(t("pgHandle"))}</p><p class="muted">@${esc(f.handle)} · <small>${esc(t("pgHandleFix"))}</small></p>`:inp("pgH","pgHandle",f.handle,31,"@",null)}
+  ${ed&&c.pk!=="other"?`<p class="lbl">${esc(t("pgKind"))}</p><p class="muted">${esc(t("pk_"+c.pk))} · <small>${esc(t("pgKindFix"))}</small></p>`:ed?`<p class="lbl">${esc(t("pgKind"))}</p>`:`<p class="lbl">${esc(t("pgKind"))}</p><div class="ctop">${PKINDS.map(k=>`<button class="tchip" data-a="pgkind" data-k="${k}" aria-pressed="${c.pk===k}">${esc(t("pk_"+k))}</button>`).join("")}<button class="tchip" data-a="pgkind" data-k="other" aria-pressed="${c.pk==="other"}">${esc(t("pk_more"))}</button></div>`}
   ${c.pk==="other"?`<input id="pgT" class="cin" maxlength="30" value="${esc(c.f.type||"")}" placeholder="${esc(t("pk_moreph"))}" aria-label="${esc(t("pgKind"))}"><p class="muted small">${esc(t("pk_moreNote"))}</p>`:""}
   <p class="lbl">${esc(t("pgLogo"))}</p><div class="pglogo">${L&&L.preview?`<img class="pgav" src="${esc(L.preview)}" alt="">`:`<span class="pgav pgini">${ic("image")}</span>`}
    <label class="pbtn ghost">${ic("camera")}${esc(L&&L.busy?t("pUploading")+" "+(L.pct||0)+"%":t("pgLogoAdd"))}<input id="pgFile" type="file" accept="image/jpeg,image/png,image/webp" hidden></label></div>
   ${inp("pgS","pgSiteL",f.site,300,"https://","url")}${inp("pgA","pgAboutL",f.about,160)}
-  <p class="muted small">${esc(t("pgRule"))}</p>
-  <div class="cfoot"><button class="pbtn ghost" data-a="cclose">${esc(t("close"))}</button><button class="pbtn" data-a="pgsend"${c.busy||(L&&L.busy)?" disabled":""}>${esc(t("pgSend"))}</button></div>`)}
+  ${ed?"":`<p class="muted small">${esc(t("pgRule"))}</p>`}
+  <div class="cfoot"><button class="pbtn ghost" data-a="cclose">${esc(t("close"))}</button><button class="pbtn" data-a="pgsend"${c.busy||(L&&L.busy)?" disabled":""}>${esc(t(ed?"pgSave":"pgSend"))}</button></div>
+  ${ed&&c.own&&c.status==="live"?`<div class="pgdanger"><p class="muted small">${esc(t("pgDelNote"))}</p><button class="pbtn ghost danger" data-a="pgdel" data-id="${c.edit}">${ic("trash")}${esc(t(c.delSure?"pgDelAgain":"pgDel"))}</button></div>`:""}`)}
 async function pgLogoPicked(file){if(!file||!CMP||CMP.kind!=="page")return;pgKeep();let blob;try{blob=await shrinkImage(file,512)}catch(e){toast(t("pBadFile"));return}
  const preview=URL.createObjectURL(blob);CMP.logo={busy:true,pct:0,preview};drawComposer();
  try{const r=TEST?{key:"test"}:await sendFile(blob,"image/jpeg",pct=>{if(CMP&&CMP.logo){CMP.logo.pct=pct}});if(!CMP||!CMP.logo)return;pgKeep();Object.assign(CMP.logo,{busy:false,key:r.key});drawComposer()}
  catch(e){if(CMP){pgKeep();CMP.logo=null}drawComposer();toast(e.status===503?t("pNoStorage"):e.message||t("cFail"))}}
-async function pgSend(){pgKeep();const f=CMP.f;if([...(f.km||"").trim()].length<2||!(f.handle||"").trim()||!CMP.pk||!(f.site||"").trim()){toast(t("pgNeed"));return}
+async function pgSend(){pgKeep();const f=CMP.f;if(CMP.edit){if([...(f.km||"").trim()].length<2||!(f.site||"").trim()){toast(t("pgNeed"));return}
+  if(CMP.pk==="other"&&[...(f.type||"").trim()].length<2){toast(t("pk_moreNeed"));return}
+  CMP.busy=true;drawComposer();
+  try{const b={name_km:f.km.trim(),name_en:(f.en||"").trim(),site:f.site.trim(),about:(f.about||"").trim()};if(CMP.logo&&CMP.logo.key)b.logo=CMP.logo.key;if(CMP.pk==="other")b.kind_label=(f.type||"").trim();
+   await api("/api/me/pages/"+CMP.edit,{method:"PATCH",body:b});CMP=null;drawComposer();toast(t("pgSaved"));await loadMyPages();await loadPageCounts().catch(()=>{});render()}
+  catch(e){if(CMP){CMP.busy=false;drawComposer()}toast(e.message||t("cFail"))}return}
+ if([...(f.km||"").trim()].length<2||!(f.handle||"").trim()||!CMP.pk||!(f.site||"").trim()){toast(t("pgNeed"));return}
  if(CMP.pk==="other"&&[...(f.type||"").trim()].length<2){toast(t("pk_moreNeed"));document.getElementById("pgT")&&document.getElementById("pgT").focus();return}
  CMP.busy=true;drawComposer();
  try{await api("/api/me/pages",{method:"POST",body:{name_km:f.km.trim(),name_en:(f.en||"").trim(),handle:f.handle.trim(),kind:CMP.pk,kind_label:CMP.pk==="other"?(f.type||"").trim():"",site:f.site.trim(),about:(f.about||"").trim(),logo:CMP.logo&&CMP.logo.key||null}});
@@ -1548,6 +1559,13 @@ async function modPageAct(el){const id=+el.dataset.id,act=el.dataset.act;
  try{MPAGES=(await api("/api/mod/pages/"+id,{method:"POST",body:{action:act,kind:MPGK[id],why}})).pages||[];await loadPageCounts();render();toast("✓")}catch(e){el.disabled=false;toast(e.message)}}
 document.addEventListener("change",e=>{if(e.target.id==="pgFile"){const f=e.target.files&&e.target.files[0];e.target.value="";pgLogoPicked(f)}});
 document.addEventListener("click",async e=>{const el=e.target.closest("[data-a]");if(!el)return;const a=el.dataset.a;
+ if(a==="pgedit"){e.stopImmediatePropagation();if(!MYPAGES)await loadMyPages();const p=(MYPAGES||[]).find(x=>String(x.id)===el.dataset.id);if(!p){toast(t("cFail"));return}
+  CMP={kind:"page",edit:p.id,own:p.role!=="admin",status:p.status,f:{km:p.name_km,en:p.name_en||"",handle:p.handle,site:p.site||"",about:p.about||"",type:p.type_label||""},
+   pk:p.type_label?"other":p.kind,logo:p.logo?{preview:pgAcc(p).logo}:null};drawComposer();return}
+ if(a==="pgdel"){e.stopImmediatePropagation();if(!CMP||!CMP.edit)return;if(!CMP.delSure){pgKeep();CMP.delSure=true;drawComposer();return}
+  const id=CMP.edit,h=CMP.f.handle;CMP.busy=true;drawComposer();
+  try{await api("/api/me/pages/"+id+"?confirm="+encodeURIComponent(h),{method:"DELETE"});CMP=null;drawComposer();toast(t("pgDeleted"));await loadMyPages();await loadPageCounts().catch(()=>{});
+   if(view==="page"&&pageId==="p"+id){view="home";pageId=null}render()}catch(err){if(CMP){CMP.busy=false;drawComposer()}toast(err.message||t("cFail"))}return}
  if(a==="pgnew"){e.stopImmediatePropagation();if(MYPAGES&&MYPAGES.filter(p=>p.status!=="declined"&&p.role!=="admin").length>=3){toast(t("pgFull"));return}CMP={kind:"page",f:{},pk:null,logo:null};drawComposer();return}
  if(a==="pgkind"){e.stopImmediatePropagation();pgKeep();CMP.pk=el.dataset.k;drawComposer();return}
  if(a==="pgsend"){e.stopImmediatePropagation();pgSend();return}
@@ -2365,7 +2383,7 @@ function render(){renderMain();navSync()}
    box is drawn in front of it. Nothing is moved in the page, so Facebook/TikTok/YouTube players are not reloaded.
    Back shows the kept box again at the same scroll position. Changing language / account forgets the kept pages. */
 let KEEP=[];
-function keepStash(){wStop();if(NAVPOP||!NAVLAST||BOOTING)return;const n=navNow(),k=JSON.stringify(n);if(k===NAVLAST)return;
+function keepStash(){wStop();if(NEWVER&&!CMP&&!draft&&!BOOTING)setTimeout(()=>{if(NEWVER&&!CMP&&!draft)updateNow()},60);if(NAVPOP||!NAVLAST||BOOTING)return;const n=navNow(),k=JSON.stringify(n);if(k===NAVLAST)return;
  const was=JSON.parse(NAVLAST);if(was.view===n.view&&!was.thread&&!n.thread&&was.profileId===n.profileId&&was.pageId===n.pageId&&(was.trip||null)===(n.trip||null))return;   // a tab switch, same page
  const old=document.getElementById("col");if(!old||!old.firstElementChild)return;
  KEEP=KEEP.filter(e=>{if(e.k===NAVLAST){e.el.remove();return false}return true});
@@ -2610,7 +2628,7 @@ if(LIVE&&"serviceWorker" in navigator)navigator.serviceWorker.addEventListener("
   if(Date.now()-last>60000&&(!BOOTED||performance.now()<5000&&scrollY<80&&!CMP)){try{sessionStorage.setItem("kan_upd",String(Date.now()))}catch(x){}updateNow()}}
  if(d.type==="fresh"&&/watch\.json/.test(d.url||""))fetch("watch.json?net=1",{cache:"no-cache"}).then(r=>r.json()).then(j=>{if(j&&j.picks){W=j;if(view==="watch")render()}}).catch(()=>{})});
 if(LIVE&&"serviceWorker" in navigator)try{navigator.serviceWorker.startMessages()}catch(e){}
-let VER=null,NEWVER=false;
+var VER=null,NEWVER=false;   // var (18 Dec): read by keepStash while the page is still starting
 /* 16 Dec 20:43 (Mak: the installed app on the computer did not update after 5 minutes): each publish stamps this page
    with its own version (BUILD, set by the "Site to Cloudflare Pages" job) and writes version.json. The app compares them
    every minute and when the window comes back; a newer version shows «🔄 មានកំណែថ្មី» at the top (tap = update now)
@@ -2618,7 +2636,7 @@ let VER=null,NEWVER=false;
    the app's old copy took the NEW version as "current" and never noticed it was old.) */
 const BUILD="__BUILD__";
 async function checkBuild(){if(!/^[0-9a-f]{7,40}$/.test(BUILD))return;try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json();
- if(j&&j.v&&j.v!==BUILD){NEWVER=true;showUpd()}}catch(e){}}
+ if(j&&j.v&&j.v!==BUILD){NEWVER=true;showUpd();if(performance.now()<8000&&!CMP&&!draft)updateNow()}}catch(e){}}   // 18 Dec: found while opening → switch at once
 function showUpd(){if(document.getElementById("updPill"))return;const b=document.createElement("button");b.id="updPill";b.type="button";b.textContent=t("updNew");
  b.onclick=()=>{b.disabled=true;updateNow()};document.body.appendChild(b)}
 async function checkVersion(){try{const r=await fetch(location.pathname.replace(/[^/]*$/,""),{method:"HEAD",cache:"no-cache"});
@@ -2634,9 +2652,12 @@ async function updateNow(){if(TGBACK&&!TGBACK.bad&&!ME)return;   /* a sign-in co
 let LASTACT=Date.now();["pointerdown","keydown","wheel","touchstart","scroll"].forEach(ev=>addEventListener(ev,()=>{LASTACT=Date.now()},{passive:true,capture:true}));
 function quietNow(){const a=document.activeElement;if(CMP||draft||a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a&&a.isContentEditable)return false;
  if([...document.querySelectorAll("video,audio")].some(v=>!v.paused&&!v.ended))return false;if(document.querySelector("iframe:fullscreen,:fullscreen"))return false;
- return Date.now()-LASTACT>30000}
+ return Date.now()-LASTACT>15000}   // 18 Dec: 15 s (was 30 s)
 setInterval(()=>{if(!NEWVER){if(!document.hidden){checkVersion();checkBuild()}return}showUpd();if(!document.hidden&&quietNow())updateNow()},20000);
-checkBuild();document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!NEWVER)checkBuild()});
+/* 18 Dec (Mak: "the update on the web app is still pending"): a reader who keeps scrolling was never idle, so a new
+   version waited. Now it is also switched in when the app comes back to the front (phones too) and when the reader
+   moves to another page of the site (keepStash) — the reader lands on that page, nothing is lost. */
+checkBuild();document.addEventListener("visibilitychange",()=>{if(document.hidden)return;if(NEWVER){if(!CMP&&!draft)updateNow()}else checkBuild()});
 addEventListener("focus",()=>{if(NEWVER&&!CMP&&!draft)updateNow();else{checkVersion();checkBuild()}});
 setInterval(syncQuiet,60000);
 // 14 Dec (Mak: readers come back to where they were): the place is saved every time the reader leaves the site/app;

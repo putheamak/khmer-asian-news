@@ -1130,3 +1130,21 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   was hidden. Now: a player is drawn only right after ▶; an episode number only chooses the episode (it switches the video
   only if that card is already playing); the hover preview is off; leaving Watch (any other page) or hiding the browser
   tab stops the video; coming back shows the ▶ button again. Check: tools/local/check_watch_noautoplay.py (phone + computer).
+
+## 18 Dec 19:14 (Mak) — Page logo, Edit/Delete Page, the installed app keeps up to date
+- FIX + RULE (logo): an uploaded Page logo filled the whole post in red. The logo had a size only inside the Page header
+  (`.prof .pgav`); in the feed it showed at its own picture size (e.g. 400×400). RULE: a Page logo is always 44×44 (rounded
+  square) like a person's photo, everywhere, whatever picture is uploaded; the post background stays plain. Checked with a
+  red 400×400 logo at phone size.
+- Edit Page / Delete Page (Mak: "like «កែប្រវត្តិរូប» on the Account"): «កែទំព័រ» on the owner's/admin's own Page and in
+  My Pages. Name (Khmer/English), about, website, logo and a written-in type can change; the @handle and the type the editor
+  approved (badge) cannot. A live Page renamed is written in the moderation log for the editor. «លុបទំព័រ» (owner only,
+  inside Edit): first tap asks «ចុចម្ដងទៀត ដើម្បីលុបទំព័រ», the second removes the Page and its posts from the site
+  (server needs ?confirm=@handle). Server: PATCH /api/me/pages/<id>; DELETE /api/me/pages/<id>?confirm=<handle>.
+- RULE (installed app): a new version reaches the app without the reader doing anything special. Found: the switch waited
+  for 30 s of idleness, so a reader who keeps scrolling stayed on the old version («🔄» "pending"). Now it switches
+  (1) at once when the app opens and a newer version exists, (2) when the reader moves to another page of the site — they
+  land on that page, (3) when the app comes back to the front (phones too), (4) after 15 s idle, or (5) on tapping «🔄».
+  The live site was checked: "/" and version.json give the same version, Cloudflare does not cache the page.
+  Lesson (18 Dec): a variable read by code that runs while the page starts must exist before it (NEWVER → var); the
+  test with the offline copy on caught a start-up crash before it was published.
