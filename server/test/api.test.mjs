@@ -798,3 +798,19 @@ test("17 Dec: Moderation → Topics — editors only: list (hidden too), rename,
   assert.equal((await api(`/api/mod/topics/x999999`, { method: "POST", token: ed, body: { action: "hide" } })).status, 404);
   assert.ok(other.id);
 });
+
+test("18 Dec: Create a Page — '+ Add more' type: written type kept, Organisation badge", async () => {
+  const ed = await signIn(1001, "Mak");
+  const owner = await signIn(910000 + run, "Dara");
+  const base = { name_km: "ក្លឹបបាល់ទាត់ភ្នំពេញ", handle: "@pp_fc" + run, site: "https://www.facebook.com/ppfc", about: "Football club" };
+  assert.equal((await api("/api/me/pages", { method: "POST", token: owner, body: { ...base, kind: "other" } })).status, 400);              // type missing
+  assert.equal((await api("/api/me/pages", { method: "POST", token: owner, body: { ...base, kind: "other", kind_label: "https://x.com" } })).status, 400);
+  const r = await api("/api/me/pages", { method: "POST", token: owner, body: { ...base, kind: "other", kind_label: "ក្លឹបកីឡា" } });
+  assert.equal(r.status, 201, JSON.stringify(r.data));
+  assert.equal(r.data.page.kind, "organisation"); assert.equal(r.data.page.type_label, "ក្លឹបកីឡា");
+  const mine = (await api("/api/me/pages", { token: owner })).data.pages.find((p) => p.id === r.data.page.id);
+  assert.equal(mine.type_label, "ក្លឹបកីឡា");
+  assert.equal((await api("/api/mod/pages", { token: ed })).data.pages.find((p) => p.id === r.data.page.id).type_label, "ក្លឹបកីឡា");
+  await api(`/api/mod/pages/${r.data.page.id}`, { method: "POST", token: ed, body: { action: "approve" } });
+  assert.equal((await api("/api/pages")).data.info.find((p) => p.id === r.data.page.id).type_label, "ក្លឹបកីឡា");
+});

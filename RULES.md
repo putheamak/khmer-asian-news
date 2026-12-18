@@ -1117,3 +1117,16 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   tapped inside it, the post is put back in its frame and the full post opens at once in a new tab (the Facebook app on
   phones). If the phone blocks the new tab, a blue «អានបន្តលើ Facebook ↗» / "Read more on Facebook ↗" button appears.
   Players (YouTube, Archive) are not touched. Tested with a stand-in "Facebook" that refuses framing (/tmp test, 17 Dec).
+
+## 18 Dec 12:06 (Mak) — Page type "+ Add more"; Watch tonight never plays by itself
+- Create a Page → «ប្រភេទ»: a fifth chip «+ បន្ថែម» / "+ Add more" opens a box where the creator writes the type
+  (2–30 letters, no links), e.g. «ក្លឹបកីឡា». The Page gets the Organisation badge (pages.kind = organisation) and the
+  written type is kept in the new table page_types and shown instead of «អង្គការ» (My Pages, Moderation → Pages).
+  Server test "18 Dec: Create a Page — '+ Add more' type…".
+- RULE (Watch tonight): NOTHING PLAYS until someone presses ▶. Found: (1) the big pick remembered "this series is playing",
+  so every redraw (back to the tab, another pick and back) created the player again with autoplay; tapping an episode
+  number also started the video; (2) on computers a muted preview played when the mouse rested on a card; (3) leaving
+  Watch kept the page alive (hidden, for a fast Back) and the video kept playing; nothing stopped it when the browser tab
+  was hidden. Now: a player is drawn only right after ▶; an episode number only chooses the episode (it switches the video
+  only if that card is already playing); the hover preview is off; leaving Watch (any other page) or hiding the browser
+  tab stops the video; coming back shows the ▶ button again. Check: tools/local/check_watch_noautoplay.py (phone + computer).

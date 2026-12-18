@@ -1519,17 +1519,17 @@ const RESERVED = ["khmerasian", "khmer_asian", "radar", "bangsportdaily", "bsd",
 const pageSlug = (id) => "p" + id;
 const pageOut = (r, full = false) => {
   const o = { slug: pageSlug(r.id), id: r.id, name_km: r.name_km, name_en: r.name_en || "", handle: r.handle, kind: r.kind,
-    logo: r.logo ? `/m/${r.logo}` : null, site: r.site, about: r.about || "", created: r.created };
+    logo: r.logo ? `/m/${r.logo}` : null, site: r.site, about: r.about || "", created: r.created, type_label: r.type_label || null };
   if (full) Object.assign(o, { status: r.status, why: r.why || null, decided: r.decided || null, owner: r.owner ?? null });
   return o;
 };
 async function livePage(env, slug) {
   const m = /^p(\d{1,9})$/.exec(slug);
-  return m ? env.DB.prepare("SELECT * FROM pages WHERE id = ? AND status = 'live'").bind(+m[1]).first() : null;
+  return m ? env.DB.prepare("SELECT *, (SELECT label FROM page_types t WHERE t.page_id = pages.id) AS type_label FROM pages WHERE id = ? AND status = 'live'").bind(+m[1]).first() : null;
 }
 async function pageCounts(env) {
   const r = await env.DB.prepare("SELECT page, COUNT(*) AS n FROM page_follows f JOIN users u ON u.id = f.user_id WHERE u.banned = 0 GROUP BY page").all();
-  const live = await env.DB.prepare("SELECT * FROM pages WHERE status = 'live' ORDER BY id").all();
+  const live = await env.DB.prepare("SELECT *, (SELECT label FROM page_types t WHERE t.page_id = pages.id) AS type_label FROM pages WHERE status = 'live' ORDER BY id").all();
   const out = Object.fromEntries([...PAGES, ...live.results.map((x) => pageSlug(x.id))].map((k) => [k, 0]));
   for (const x of r.results) if (x.page in out) out[x.page] = x.n;
   return json({ pages: out, info: live.results.map((x) => pageOut(x)) });
@@ -1544,8 +1544,8 @@ async function followPage(req, env, me, page) {
 }
 async function myPages(env, me) {
   const db = env.DB;
-  const own = (await db.prepare("SELECT * FROM pages WHERE owner = ? AND status != 'removed' ORDER BY created DESC").bind(me.id).all()).results;
-  const adm = (await db.prepare(`SELECT pg.* FROM page_admins a JOIN pages pg ON pg.id = a.page_id WHERE a.user_id = ? AND pg.status = 'live'
+  const own = (await db.prepare("SELECT *, (SELECT label FROM page_types t WHERE t.page_id = pages.id) AS type_label FROM pages WHERE owner = ? AND status != 'removed' ORDER BY created DESC").bind(me.id).all()).results;
+  const adm = (await db.prepare(`SELECT pg.*, (SELECT label FROM page_types t WHERE t.page_id = pg.id) AS type_label FROM page_admins a JOIN pages pg ON pg.id = a.page_id WHERE a.user_id = ? AND pg.status = 'live'
       AND IFNULL(pg.owner, 0) != ? ORDER BY pg.name_km`).bind(me.id, me.id).all()).results;
   const out = [];
   const extra = async (r) => r.status !== "live" ? {} : {
@@ -1566,7 +1566,7 @@ async function pageAdmins(env, id) {
 // the person's role on a live Page: owner or admin (the editor counts as owner of an ownerless Page); null = none
 async function pageRole(env, me, id) {
   if (!me || !id) return null;
-  const page = await env.DB.prepare("SELECT * FROM pages WHERE id = ? AND status = 'live'").bind(id).first();
+  const page = await env.DB.prepare("SELECT *, (SELECT label FROM page_types t WHERE t.page_id = pages.id) AS type_label FROM pages WHERE id = ? AND status = 'live'").bind(id).first();
   if (!page) return null;
   if (page.owner === me.id) return { page, role: "owner" };
   if (!page.owner && isEditor(me, env)) return { page, role: "owner" };
@@ -1660,7 +1660,10 @@ async function createPage(req, env, me) {
   if ([...name_km].length < 2) throw fail("write the Page's name in Khmer");
   if (!/^[a-z0-9_.]{3,30}$/.test(handle) || /^[._]|[._]$/.test(handle)) throw fail("@handle: 3–30 letters a–z, numbers, _ or .");
   if (RESERVED.some((w) => handle.replace(/[._]/g, "").includes(w.replace(/_/g, "")))) throw fail("this @handle is reserved", 409);
-  if (!PAGE_KINDS.includes(kind)) throw fail("choose what kind of organisation this is");
+  // 18 Dec: "other" = a type the creator writes in; the Page gets the Organisation badge
+  const label = kind === "other" ? clean(b.kind_label, 30) : "";
+  if (kind === "other" && ([...label].length < 2 || URL_IN_TEXT.test(label) || /[<>@]|\d{6,}/.test(label))) throw fail("write the type in 2–30 letters, no links");
+  if (!PAGE_KINDS.includes(kind) && kind !== "other") throw fail("choose what kind of organisation this is");
   if (!/^https:\/\/[^\s/]+\.[^\s]+$/.test(site)) throw fail("give the website or official Facebook page (https://…)");
   if (URL_IN_TEXT.test(about) || PHONE.test(about)) throw fail("no links or phone numbers in “about”");
   const db = env.DB;
@@ -1675,7 +1678,8 @@ async function createPage(req, env, me) {
     await db.prepare("UPDATE uploads SET post_id = 0 WHERE key = ?").bind(logo).run();   // 0 = a Page logo (cannot be reused in a post)
   }
   const r = await db.prepare(`INSERT INTO pages (owner, name_km, name_en, handle, kind, logo, site, about, status, created)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?) RETURNING *`).bind(me.id, name_km, name_en, handle, kind, logo, site, about, now()).first();
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?) RETURNING *`).bind(me.id, name_km, name_en, handle, kind === "other" ? "organisation" : kind, logo, site, about, now()).first();
+  if (label) { await db.prepare("INSERT OR REPLACE INTO page_types (page_id, label) VALUES (?, ?)").bind(r.id, label).run(); r.type_label = label; }
   return json({ page: pageOut(r, true) }, 201);
 }
 // The owner withdraws a request that is still waiting
@@ -1685,7 +1689,7 @@ async function withdrawPage(env, me, id) {
   return json({ ok: true });
 }
 async function modPages(env) {
-  const { results } = await env.DB.prepare(`SELECT pg.*, u.name AS owner_name, u.username AS owner_username, u.photo AS owner_photo
+  const { results } = await env.DB.prepare(`SELECT pg.*, (SELECT label FROM page_types t WHERE t.page_id = pg.id) AS type_label, u.name AS owner_name, u.username AS owner_username, u.photo AS owner_photo
       FROM pages pg LEFT JOIN users u ON u.id = pg.owner WHERE pg.status IN ('pending', 'live') ORDER BY pg.status = 'live', pg.created ASC LIMIT 200`).all();
   const out = [];
   for (const r of results) out.push({ ...pageOut(r, true), owner_name: r.owner_name, owner_username: r.owner_username, owner_photo: r.owner_photo,

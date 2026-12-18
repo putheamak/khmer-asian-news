@@ -354,3 +354,10 @@ CREATE TABLE IF NOT EXISTS topics_custom (
   created  INTEGER NOT NULL,
   hidden   INTEGER NOT NULL DEFAULT 0
 );
+
+-- 18 Dec (Mak: "add more" in the Page type): a type the creator writes in («ក្លឹបកីឡា»…). The Page gets the Organisation
+-- badge (pages.kind = 'organisation'); the written type is shown on the Page.
+CREATE TABLE IF NOT EXISTS page_types (
+  page_id INTEGER PRIMARY KEY,
+  label   TEXT NOT NULL
+);
