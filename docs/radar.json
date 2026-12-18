@@ -1,6 +1,423 @@
 {
-  "updated": "2026-12-18T11:48:52+00:00",
+  "updated": "2026-12-18T23:48:54+00:00",
   "stories": [
+    {
+      "key": "1027d5f61c",
+      "lang": "en",
+      "title": "PH posted record BOP surplus in Nov",
+      "outlets": 2,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "philippines",
+        "malaysia"
+      ],
+      "official": false,
+      "latest": "2026-12-19T02:24:00+00:00",
+      "first": "2026-12-19T02:24:00+00:00",
+      "refs": [
+        {
+          "source": "Inquirer – Business",
+          "title": "PH posted record BOP surplus in Nov",
+          "link": "https://business.inquirer.net/627127/ph-posted-record-bop-surplus-in-nov",
+          "snip": "MANILA, Philippines — The Philippines posted its largest balance of payments (BOP) surplus on record in November, as positive global developments triggered a risk-on sentiment that drove inflows while the government…"
+        },
+        {
+          "source": "Malay Mail",
+          "title": "RM42b trade surplus, 75.4pc export growth: Malaysia posts blockbuster Nov figures",
+          "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNelItdzh1TzlaQi1VU1lyN2R6djlxM3NlS0drdVhhdWx6OWlBamhRZkhZSVJHd1JJNm1GSGhVQ3lQTVFoX1pPaHBNc21ha3NTTmcxRGdyOXhyUzQtTFJldzg5S0haWGVXQ2o1VnlFNEpSN0daSzFoMDE4WkEyQy03SzFsUl9XekVtXzVwSlRFekgtRzBLWXBZM09IcjNJb3YwU3Q4N0JIc3hUMlIxcnVRdXl2OFVXTm94emJVRFF6N2JOekxiVkRoNThDV01TQdIB0wFBVV95cUxPVU5FcllzSmZaVmRuZmRyYjBmdUZCbERKcmIyLVRxbXdwcFVqcW0tV0I4NTFYeDROZkdrbi1rU2lZbEg5WXVPQlRCTlBfUUpZS2lnZm9RNDVfTVRUbGxFMWpNdjBvUlJIOUlJOEVVRWZXVEpzQ01lX0RJTXRFd0NxOEZVRVZZRU9TdW1pUTc4MHNka3FDdFJtVHRndUoyUUp5NzMzcWFJWDI1dWxaQkZMb2hTQzA2TWg5V1dMa2Z0Um9TV2hHNVFCOUxCZDRGYURVWE5r?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "bg_km": "អតិរេកពាណិជ្ជកម្មកើតឡើងនៅពេលដែលប្រទេសមួយនាំចេញទំនិញ និងសេវាកម្មច្រើនជាងការនាំចូល។",
+      "bg_en": "A trade surplus occurs when a country exports more goods and services than it imports.",
+      "title_km": "ហ្វីលីពីន និងម៉ាឡេស៊ី រាយការណ៍ពីកំណើនអតិរេកសេដ្ឋកិច្ច និងពាណិជ្ជកម្មខ្លាំងក្នុងខែវិច្ឆិកា",
+      "title_en": "Philippines and Malaysia Report Strong Economic and Trade Surpluses in November",
+      "brief_km": "នៅក្នុងខែវិច្ឆិកា ប្រទេសហ្វីលីពីនបានកត់ត្រាអតិរេកជញ្ជីងទូទាត់ (BOP) ធំបំផុតមិនធ្លាប់មាននៅក្នុងប្រវត្តិសាស្ត្ររបស់ខ្លួន។ អតិរេកពាណិជ្ជកម្មកើតឡើងនៅពេលដែលប្រទេសមួយនាំចេញទំនិញ និងសេវាកម្មច្រើនជាងការនាំចូល។ ការកើនឡើងនេះកើតឡើងដោយសារការវិវត្តវិជ្ជមាននៅទូទាំងពិភពលោក ដែលបានទាក់ទាញលំហូរទុនវិនិយោគ ព្រមទាំងការរៃអង្គាសបំណុលជាប្រាក់ដុល្លាររបស់រដ្ឋាភិបាល។ ជាមួយគ្នានេះដែរ ប្រទេសម៉ាឡេស៊ីបានរាយការណ៍ពីអតិរេកពាណិជ្ជកម្មចំនួន ៤២ ពាន់លានរីងហ្គីត (RM42b) សម្រាប់ខែវិច្ឆិកា។ ការនាំចេញរបស់ប្រទេសម៉ាឡេស៊ីក៏បានកត់ត្រាកំណើនរហូតដល់ ៧៥,៤ ភាគរយផងដែរនៅក្នុងខែនោះ។",
+      "brief_en": "In November, the Philippines recorded its largest balance of payments (BOP) surplus on record. A trade surplus occurs when a country exports more goods and services than it imports. The surplus was driven by positive global developments that triggered capital inflows, alongside dollar-denominated debt raised by the government. Meanwhile, Malaysia reported a trade surplus of 42 billion ringgit (RM42b) for the same month. Malaysia's export growth also reached 75.4pc during November.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "container ship port",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1769144256181-698b8f807066?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MTJ8fGNvbnRhaW5lciUyMHNoaXAlMjBwb3J0fGVufDF8MHx8fDE3OTc0MDc3ODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/cargo-ship-loaded-with-colorful-containers-at-a-port-w8VfTO3TGs8?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Daniel Miksha",
+        "author_page": "https://unsplash.com/@danielmiksha?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "Cargo ship loaded with colorful containers at a port",
+        "kind": "topic",
+        "words": "container ship port",
+        "v": 5
+      },
+      "published": "2026-12-18T23:48:54+00:00"
+    },
+    {
+      "key": "5048aecde7",
+      "lang": "en",
+      "title": "Singapore leads southeast Asia in the chip-tool trade",
+      "outlets": 2,
+      "topics": [
+        "economy",
+        "invest"
+      ],
+      "countries": [
+        "singapore",
+        "asean",
+        "philippines"
+      ],
+      "official": false,
+      "latest": "2026-12-18T17:27:19+00:00",
+      "first": "2026-12-18T17:27:19+00:00",
+      "refs": [
+        {
+          "source": "ISI Markets",
+          "title": "Singapore leads southeast Asia in the chip-tool trade",
+          "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOLUM1bl82X3Qzdy1PeTh0dlNWcE1oSXd5VFdYRUFSc1JPRmkzdUR1TXctRzEyTnFCSXc4czZUMmJzSlZOVnJ1U2dfelhfNFJVNXo4bXJ5R3pldzdwYmdFOE1uWVJpX3QxVHZ5cU1IUkU4Nm84LVBNaGpZQ3NlckxaWmF2aktPZ1BsLVJyS19Haw?oc=5"
+        },
+        {
+          "source": "Business Upturn",
+          "title": "Southeast Asia Markets Roundup: Singapore Leads Losses as Manila Bucks Regional Trend",
+          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQQm11ODJTdllmX2Fnc0RlMl93dUNYaE5KSTVTWUhoU05qTTQ4WTdnb3NWanRxUUdHUUNpUFlaMzFxMjlqVkhlQXpBZXotTUJGMElPeWR3cGNEODRiV0hzcV9taHo4R0JaN2pxd2hyY0FNQkI3QndPaW5td0NZYWxVS3BYb01TZjRIc2JISmVfa1FMSTBobThNNl80M25hV0lQa1lCc1BNLWNNdG1DM2oyb09Rcl9NWXVqNjByeWE4YUxVbUdMQTczQkswNXQ?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "title_km": "ពាណិជ្ជកម្មឧបករណ៍បន្ទះឈីបនៅសិង្ហបុរី និងការបូកសរុបទីផ្សារអាស៊ីអាគ្នេយ៍",
+      "title_en": "Singapore Chip-Tool Trade and Southeast Asian Market Roundup",
+      "brief_km": "ប្រទេសសិង្ហបុរីទទួលបានតំណែងកំពូលនៅអាស៊ីអាគ្នេយ៍ លើការធ្វើពាណិជ្ជកម្មឧបករណ៍បន្ទះឈីប។ ក្នុងការបូកសរុបទីផ្សារនៅអាស៊ីអាគ្នេយ៍ ប្រទេសនេះបាននាំមុខគេលើការខាតបង់ក្នុងតំបន់។ ដោយឡែក ទីក្រុងម៉ានីលបានដើរផ្ទុយពីនិន្នាការទូទៅនៃទីផ្សារនៅក្នុងតំបន់។",
+      "brief_en": "Singapore holds the top position in Southeast Asia regarding trade in chip tools. In a regional roundup of Southeast Asian markets, the country led the losses. Meanwhile, Manila bucked the overall trend seen across the region's markets.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "none",
+      "photo_tried": 5,
+      "published": "2026-12-18T23:48:54+00:00"
+    },
+    {
+      "key": "5eac84fcec",
+      "lang": "en",
+      "title": "Dutch central bank projects 1.8 pct economic growth in 2026, driven by global AI investment",
+      "outlets": 2,
+      "topics": [
+        "economy",
+        "invest"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-18T17:12:00+00:00",
+      "first": "2026-12-18T17:12:00+00:00",
+      "refs": [
+        {
+          "source": "The Star",
+          "title": "Dutch central bank projects 1.8 pct economic growth in 2026, driven by global AI investment",
+          "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPZmRYbE45V1c5R1dsZlhTdm1XeEpHd3c3MDItbm00QnBCQmNSd1dOQUNtU05oY21heVI2WS1BU3ZjRVMxakttSmV1SkEwc3BkQUo2eTRObnJQeXk1Ni15WkRfYm1raHJBakNXeE5lckkxR1dzeUlRNTJnMmNhYzlGTGs2cmFZMFlSZW9UOVRYeEQ0RFdkSmhYTXVheVRtZFZJaVYwSzlaZVJYRkdIVTVfT0tJckVqcXJDUlZPMGR4STZ6YnpqOGdYSW10N3ppeTNmVkRJSQ?oc=5"
+        },
+        {
+          "source": "CNA Business",
+          "title": "AI boom fuels stronger Dutch economic growth, central bank says",
+          "link": "https://www.channelnewsasia.com/business/ai-boom-fuels-stronger-dutch-economic-growth-central-bank-says-6725436"
+        }
+      ],
+      "media": [],
+      "region": "western",
+      "global": true,
+      "bg_km": "ធនាគារកណ្តាល គឺជាស្ថាប័នហិរញ្ញវត្ថុដែលទទួលបន្ទុកគ្រប់គ្រងរូបិយប័ណ្ណ បរិមាណប្រាក់ និងនយោបាយរូបិយវត្ថុរបស់ប្រទេសមួយ។",
+      "bg_en": "A central bank is a financial institution responsible for managing a country's currency, money supply, and monetary policy.",
+      "title_km": "ធនាគារកណ្តាលហូឡង់ព្យាករណ៍ថាកំណើនសេដ្ឋកិច្ចនឹងសម្រេចបាន ១,៨ ភាគរយនៅឆ្នាំ២០២៦ ដោយសារការវិនិយោគលើ AI",
+      "title_en": "Dutch Central Bank Projects 1.8 Pct Growth in 2026 Driven by AI Investment",
+      "brief_km": "ធនាគារកណ្តាលហូឡង់បានឱ្យដឹងថា ការកើនឡើងនៃបច្ចេកវិទ្យាបញ្ញាសិប្បនិម្មិត (AI) កំពុងជំរុញឱ្យមានកំណើនសេដ្ឋកិច្ចកាន់តែខ្លាំងនៅក្នុងប្រទេសហូឡង់។ ធនាគារកណ្តាល គឺជាស្ថាប័នហិរញ្ញវត្ថុដែលទទួលបន្ទុកគ្រប់គ្រងរូបិយប័ណ្ណ បរិមាណប្រាក់ និងនយោបាយរូបិយវត្ថុរបស់ប្រទេសមួយ។ ធនាគារកណ្តាលនេះបានព្យាករណ៍ថា សេដ្ឋកិច្ចរបស់ប្រទេសហូឡង់នឹងមានកំណើន ១,៨ ភាគរយនៅក្នុងឆ្នាំ២០២៦។ ការវិនិយោគលើវិស័យ AI នៅទូទាំងពិភពលោក គឺជាកត្តាដើរតួជំរុញដល់ការរីកចម្រើននៃសេដ្ឋកិច្ចនេះ។",
+      "brief_en": "The Dutch central bank reported that stronger economic growth in the Netherlands is being fueled by an artificial intelligence (AI) boom. A central bank is a financial institution responsible for managing a country's currency, money supply, and monetary policy. The central bank projects the country's economic growth to reach 1.8 pct in 2026. Global investment in AI is driving this projected economic expansion.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "none",
+      "photo_tried": 5,
+      "published": "2026-12-18T23:48:54+00:00"
+    },
+    {
+      "key": "e5f5cfc79e",
+      "lang": "km",
+      "title": "សម្ដេចធិបតី ហ៊ុន ម៉ាណែត និងលោក ជំទាវ អញ្ជើញចូលរួមពិធីបុណ្យសមុទ្រលើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ នៅខេត្តព្រះសីហនុ",
+      "outlets": 5,
+      "topics": [
+        "travel"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "official": true,
+      "latest": "2026-12-18T15:58:44+00:00",
+      "first": "2026-12-18T10:03:48+00:00",
+      "refs": [
+        {
+          "source": "BTV",
+          "title": "សម្ដេចធិបតី ហ៊ុន ម៉ាណែត និងលោក ជំទាវ អញ្ជើញចូលរួមពិធីបុណ្យសមុទ្រលើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ នៅខេត្តព្រះសីហនុ",
+          "link": "https://t.me/btvnewscambodia/356878"
+        },
+        {
+          "source": "TVK",
+          "title": "ផ្សាយផ្ទាល់ ៖ អបអរសាទរព្រឹត្តិការណ៍បុណ្យសមុទ្រលើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ នៅខេត្តព្រះសីហនុ",
+          "link": "https://www.youtube.com/watch?v=BFqANq9SpmE"
+        },
+        {
+          "source": "Fresh News",
+          "title": "អត្ថបទសំខាន់ៗរបស់ សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត ឱកាសសម្តេចអញ្ជើញបើកពិធីបុណ្យ​សមុទ្រលើកទី១២ នៅខេត្តព្រះសីហនុ នាល្ងាចថ្ងៃទី១៨ ខែធ្នូ ឆ្នាំ២០២៦ រួមមាន៖",
+          "link": "https://t.me/freshnewsasia/313735",
+          "snip": "១៖ សម្តេចបវរធិបតី ហ៊ុន ម៉ាណែត គាំទ្រ និងជម្រុញឱ្យគ្រប់បណ្ដាខេត្ត បង្កើតព្រឹត្តិការណ៍អម ឬរូបសំណាកនានា ដើម្បីទាក់ទាញអ្នកទេសចរណ៍ Article: https://fna.asia/2a1928d"
+        },
+        {
+          "source": "CNC",
+          "title": "🔴 ផ្សាយផ្ទាល់ពិសេស៖ សម្តេចធិបតី ហ៊ុន ម៉ាណែត អញ្ជើញជាអធិបតី ពិធីបើកព្រឹត្តិការណ៍បុណ្យសមុទ្រ លើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ នៅខេត្តព្រះសីហនុ",
+          "link": "https://t.me/cnc_hotnews/131332"
+        },
+        {
+          "source": "Post Khmer",
+          "title": "ខេត្តព្រះសីហនុ ត្រៀមខ្លួនរួចរាល់ ដើម្បីស្វាគមន៍ភ្ញៀវទេសចរជាតិ និងអន្តរជាតិមកកំសាន្តក្នុងឱកាសបុណ្យសមុទ្រលើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ ចាប់ពីថ្ងៃទី១៨ ដល់ថ្ងៃទី២០ ខែធ្នូ ឆ្នាំ២០២៦ នាពេលខាងមុខនេះ!",
+          "link": "https://t.me/khmerpost/55744",
+          "snip": "សូមចុចលីងខាងក្រោម៖ ➡️ គេហទំព័រ: https://khmerpostasia.com/"
+        }
+      ],
+      "media": [
+        {
+          "type": "photo",
+          "link": "https://t.me/btvnewscambodia/356878",
+          "source": "BTV",
+          "published": "2026-12-18T15:58:44+00:00"
+        }
+      ],
+      "region": "cambodia",
+      "global": false,
+      "merged": [
+        "ab000ac860"
+      ],
+      "photo_words": "beach ocean sea",
+      "title_km": "សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត អញ្ជើញបើកព្រឹត្តិការណ៍បុណ្យសមុទ្រលើកទី១២ នៅខេត្តព្រះសីហនុ",
+      "title_en": "Samdech Moha Borvor Thipadei Hun Manet Opens 12th Sea Festival in Preah Sihanouk Province",
+      "brief_km": "នាល្ងាចថ្ងៃទី១៨ ខែធ្នូ ឆ្នាំ២០២៦ សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត បានអញ្ជើញជាអធិបតីក្នុងពិធីបើកព្រឹត្តិការណ៍បុណ្យសមុទ្រលើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ នៅខេត្តព្រះសីហនុ។ កម្ពុជារៀបចំពិធីបុណ្យសមុទ្រដើម្បីលើកកម្ពស់ទេសចរណ៍នៅតាមបណ្តាខេត្តឆ្នេរសមុទ្ររបស់ខ្លួន។ ព្រឹត្តិការណ៍នេះប្រព្រឹត្តទៅចាប់ពីថ្ងៃទី១៨ ដល់ថ្ងៃទី២០ ខែធ្នូ ឆ្នាំ២០២៦។ ខេត្តព្រះសីហនុបានត្រៀមខ្លួនរួចរាល់ ដើម្បីស្វាគមន៍ភ្ញៀវទេសចរជាតិ និងអន្តរជាតិ ដែលមកកម្សាន្តក្នុងឱកាសបុណ្យសមុទ្រនេះ។",
+      "brief_en": "On the evening of December 18, 2026, Samdech Moha Borvor Thipadei Hun Manet presided over the opening ceremony of the 12th Sea Festival (4th round) in Preah Sihanouk province. Cambodia holds the Sea Festival to promote tourism across its coastal provinces. The event takes place from December 18 to 20, 2026. Preah Sihanouk province prepared to welcome national and international tourists for the festival.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-18T11:48:52+00:00"
+    },
+    {
+      "key": "29542da53a",
+      "lang": "km",
+      "title": "រដ្ឋមន្ដ្រីការងារ៖ពលករទេសន្តរប្រវេសន៍ជា“កម្លាំងចលករនិងវីរបុរសរបស់​គ្រួសារ សង្គម និងប្រទេសជាតិ”",
+      "outlets": 3,
+      "topics": [
+        "useful"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "official": true,
+      "latest": "2026-12-18T15:12:57+00:00",
+      "first": "2026-12-18T15:12:57+00:00",
+      "refs": [
+        {
+          "source": "Vayo FM",
+          "title": "រដ្ឋមន្ដ្រីការងារ៖ពលករទេសន្តរប្រវេសន៍ជា“កម្លាំងចលករនិងវីរបុរសរបស់​គ្រួសារ សង្គម និងប្រទេសជាតិ”",
+          "link": "https://t.me/vayofm/67548",
+          "snip": "ដោយចាត់ទុកពលករទេសន្តរប្រវេសន៍ជា “កម្លាំងចលករ និងវីរបុរសរបស់គ្រួសារ សង្គម និងប្រទេសជាតិ” ដែលបានលះបង់ការរស់នៅជួបជុំគ្រួសារ ដើម្បីរកប្រាក់ចំណូលលើកកម្ពស់ជីវភាពគ្រួសារ…"
+        },
+        {
+          "source": "DAP News",
+          "title": "រដ្ឋមន្ត្រី​ ហេង សួរ ៖ ពលករទេសន្តរប្រវេសន៍ជា «កម្លាំងចលករ និងវីរបុរសរបស់គ្រួសារ សង្គម និងប្រទេសជាតិ» ដែលរាជរដ្ឋាភិបាលបន្តការពារសិទ្ធិ អត្ថប្រយោជន៍ និងសេចក្តីថ្លៃថ្នូរ",
+          "link": "https://dap-news.com/national/2026/12/18/655613/",
+          "snip": "ភ្នំពេញ៖ ដោយចាត់ទុកពលករទេសន្តរប្រវេសន៍ជា «កម្លាំងចលករ និង វីរបុរសរបស់គ្រួសារ សង្គម និងប្រទេសជាតិ» ដែលបានលះបង់ការរស់នៅ ជួបជុំគ្រួសារ ដើម្បីរកប្រាក់ចំណូលលើកកម្ពស់ជីវភាពគ្រួសារ…"
+        },
+        {
+          "source": "TVK website",
+          "title": "ឯកឧត្តម ហេង សួរ៖ ពលករទេសន្តរប្រវេសន៍ជា «កម្លាំងចលករ និងវីរបុរសរបស់គ្រួសារ សង្គម និងប្រទេសជាតិ» ដែលរាជរដ្ឋាភិបាលបន្តការពារសិទ្ធិ អត្ថប្រយោជន៍ និងសេចក្តីថ្លៃថ្នូរ",
+          "link": "https://www.tvk.gov.kh/news/237943",
+          "snip": "(ភ្នំពេញ)៖ ដោយចាត់ទុកពលករទេសន្តរប្រវេសន៍ជា «កម្លាំងចលករ និងវីរបុរសរបស់គ្រួសារ សង្គម និងប្រទេសជាតិ» ដែលបានលះបង់ការរស់នៅជួបជុំគ្រួសារ ដើម្បីរកប្រាក់ចំណូលលើកកម្ពស់ជីវភាពគ្រួសារ…"
+        }
+      ],
+      "media": [
+        {
+          "type": "photo",
+          "link": "https://t.me/vayofm/67548",
+          "source": "Vayo FM",
+          "published": "2026-12-18T15:12:57+00:00"
+        }
+      ],
+      "region": "cambodia",
+      "global": false,
+      "title_km": "រដ្ឋមន្ត្រីក្រសួងការងារចាត់ទុកពលករទេសន្តរប្រវេសន៍ជាកម្លាំងចលករ និងជាវីរបុរសរបស់ជាតិ",
+      "title_en": "Labour Minister Calls Migrant Workers Driving Force and National Heroes",
+      "brief_km": "រដ្ឋមន្ត្រីក្រសួងការងារ និងបណ្តុះបណ្តាលវិជ្ជាជីវៈ លោក ហេង សួរ បានថ្លែងនៅរាជធានីភ្នំពេញថា ពលករទេសន្តរប្រវេសន៍គឺជា «កម្លាំងចលករ និងវីរបុរសរបស់គ្រួសារ សង្គម និងប្រទេសជាតិ»។ លោកបានលើកឡើងថា ពលករទាំងនោះបានលះបង់ការរស់នៅជួបជុំគ្រួសារ ដើម្បីរកប្រាក់ចំណូលមកលើកកម្ពស់ជីវភាពគ្រួសារ។ រាជរដ្ឋាភិបាលកម្ពុជាបានបន្តប្តេជ្ញាចិត្តខ្ពស់ក្នុងការការពារសិទ្ធិ អត្ថប្រយោជន៍ សេចក្តីថ្លៃថ្នូរ និងសុខុមាលភាពរបស់ពួកគេ។ លើសពីនេះ រាជរដ្ឋាភិបាលក៏ជំរុញឱ្យមានការទទួលស្គាល់ការចូលរួមរបស់ពលករទេសន្តរប្រវេសន៍ផងដែរ។",
+      "brief_en": "Minister of Labour and Vocational Training Heng Sour stated in Phnom Penh that migrant workers are the driving force and heroes of their families, society, and the nation. He noted that these workers sacrifice living together with their families to earn income and improve their family livelihoods. The Royal Government of Cambodia has reaffirmed its high commitment to protecting their rights, benefits, dignity, and well-being. The government is also continuing to promote greater recognition of migrant workers.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "factory worker",
+      "published": "2026-12-18T23:48:54+00:00"
+    },
+    {
+      "key": "6cfedaec05",
+      "lang": "en",
+      "title": "Malaysia’s Inflation Held Steady In November",
+      "outlets": 6,
+      "topics": [
+        "economy",
+        "people"
+      ],
+      "countries": [
+        "malaysia"
+      ],
+      "official": false,
+      "latest": "2026-12-18T13:52:13+00:00",
+      "first": "2026-12-18T06:55:00+00:00",
+      "refs": [
+        {
+          "source": "Finimize",
+          "title": "Malaysia’s Inflation Held Steady In November",
+          "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBRSXpXRTR1OVFnSGRFS3BndFJZVW1VZUhXb3BfRGVqN2Y1X1RRNGd5YkpHSWdwN0EtOHJfd3JNLTM4TTktVjlxSkIwMkE5WHJYX3ktQmJtTmh1Wmc0d01ZRlM2V3RhX0w3VjcwRFF3U1E0MUNaeXpiVl9aNTE?oc=5"
+        },
+        {
+          "source": "Newswav",
+          "title": "Malaysia’s inflation holds steady at 1.9 pct despite rising food, utility costs",
+          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPZDY4dWJHSm1sVkhmRXVuQWxWTEJQOGQta001SjNlMHVzTFMtRUNKUnZOQjhtV21XZktaMTVPUnc5ZWhyYlhaY0wxMGxVWjFucWswNXdJOXE4SHlrVGhVTGx2RUYxWnIxRDVtVGdZT3hEWXVqRmtJQUt1eENvck56cm5XWHpGV2dYVEtEUGk5bzNtS2ZwbDU5REtRc0hCUmV6NzNUSkdZZjhkTk9ZYTZ2M0ZrNHVoeHM?oc=5",
+          "weak": true
+        },
+        {
+          "source": "BusinessToday Malaysia",
+          "title": "Inflation Holds Steady At 1.9% In November As Transport Cost Eases, DOSM",
+          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNMHdzSUFjSzg3V3VXZjk1aVdndE9Kck9GcXFraElUanBldGhFWVpGdVIyVi1aRW9FaVZPSmJKTzJpY2tHSHpsazI3QWdCUGtGVERaMXN5OE1JbXBvd3BtbHVvNFMzWU5hSkpSNFprLUtndFhVajcyX0VCWmduRGdxYTByeF9wLVMydmp4cHA0bHpFSGJXOF9RRzRqczJjNUp1YzduV2NudDFUbmwzVmN5cVpYeVF4dw?oc=5"
+        },
+        {
+          "source": "BigGo Finance",
+          "title": "Malaysia Inflation Holds at 1.9% in November, Undershooting 2% Forecast",
+          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9yTGZTRndOUjBSaXlWSGt2WFJzNWVmMWFPQ3NFdDMxazhoRFA4bkthek0yX2NJY2lJS1dOTVNrZm13dWZYWGZuYUpqQ05zRUhwY1dFdVlrLXViMjZjOW1BNTh5T0p5VU5qSV84ck9qdjVKLWZWU2c?oc=5",
+          "weak": true
+        },
+        {
+          "source": "Free Malaysia Today",
+          "title": "Inflation holds steady at 1.9% in November",
+          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQXzRZMVBaUGR4UVV1NHh6b0o1bGdmd1NOQ3hjMFZLR1k1M1dXc3Q1dXdvMC12S0pua1U4M3c5M2cwQlNUbUo2LXhOUnhUN2p5UC1pMGdXWmdrNC0yd2ZzTFVNUnV3OXZYby1uZDZ5ckY5MmRQc3VNNkdQQ0lQb3NPWVM3NHhLM3FOZ2xEbm5QM1ZMbmlJVjBMcElobXFfekZXd2R2Mw?oc=5"
+        },
+        {
+          "source": "NST Online",
+          "title": "Malaysia's November inflation steady despite rising electricity costs",
+          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxONDA2Nnk5UWRNaWdJbm45cmIyNHdUSVRPNGhWcHhLSEFWWHBlVG5iY01MWFlVeXhLcUhRN0hjc0J0YVBHRW90bFF6VWpXREE5ekNhMWpjcHVWY0trU1lKYnFkWURkOXJ3dFRMZE9TMmVkSFJpZWhVVDRPQW5XRFI5WERtWlduNlZBZ2xSd0xjdHhvelYtd0tiRVQ1cnRpMDdYWHF6RDdzTUtFZ3hvM1VtaFI4MmZHZldDQWfSAb8BQVVfeXFMUG5xS01JWHk1a0JDQVdMdzI5c3VaTGx0WEdKWUxaUmxsY19NZFMweG1RMndQUF9xczlPZEp2aUJ1TFdYaWRZV2xaV21YVjdjQTJlQ0ZnQU83cDBkMHpvS1NYVE5uYUJVelFtT29jZS10eGc2TFlJSFpmWFMzeWFEMXNEMEJfTzNvLU1fMjF5WDZqOVFyR19rOU9PNmU1U1RENE9ybFFZRlduOUV5TFJzMnhGSkVjNExUWXJ6TTlYTkE?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "merged": [
+        "1ee5a5cfbd"
+      ],
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8c3VwZXJtYXJrZXQlMjBzdG9yZSUyMHNoZWx2ZXN8ZW58MXwwfHx8MTc5NzU4MDYxNHww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/fresh-fruit-on-grocery-store-shelves-stpjHJGqZyw?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Gemma C",
+        "author_page": "https://unsplash.com/@_gemmajade?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "Shelves of fresh oranges, apples, lemons, and limes in a grocery store",
+        "kind": "topic",
+        "words": "supermarket store shelves",
+        "v": 5
+      },
+      "photo_words": "supermarket store shelves",
+      "photo_tried": 5,
+      "title_km": "អត្រាអតិផរណារបស់ម៉ាឡេស៊ី រក្សាស្ថិរភាពត្រឹម ១,៩% ក្នុងខែវិច្ឆិកា",
+      "title_en": "Malaysia's Inflation Holds Steady at 1.9% in November",
+      "brief_km": "អត្រាអតិផរណារបស់ប្រទេសម៉ាឡេស៊ី បានរក្សាស្ថិរភាពនៅត្រឹម ១,៩% ក្នុងខែវិច្ឆិកា នេះបើយោងតាម DOSM (នាយកដ្ឋានស្ថិតិនៃប្រទេសម៉ាឡេស៊ី)។ អតិផរណា វាស់វែងអំពីអត្រានៃការកើនឡើងថ្លៃទំនិញ និងសេវាកម្មតាមពេលវេលា។ តួលេខនេះគឺទាបជាងការព្យាករណ៍ដែលថាមានចំនួន ២%។ អតិផរណានៅតែរក្សាស្ថិរភាព បើទោះបីជាថ្លៃអាហារ ឧបករណ៍ប្រើប្រាស់ និងអគ្គិសនីបានកើនឡើងក៏ដោយ។ ជាមួយគ្នានេះ ការថយចុះនៃថ្លៃដឹកជញ្ជូនបានជួយទប់ទល់នឹងការកើនឡើងថ្លៃទំនិញទាំងនោះ។",
+      "brief_en": "Malaysia's inflation rate held steady at 1.9% in November, according to DOSM (Department of Statistics Malaysia). Inflation measures the rate at which the prices of goods and services increase over time. The figure came in below the forecasted 2%. Inflation remained stable despite increases in food, utility, and electricity costs. Meanwhile, easing transport costs helped balance out those price increases.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-18T07:48:53+00:00"
+    },
+    {
+      "key": "c7528186c0",
+      "lang": "en",
+      "title": "Canada, Singapore sign economic partnership framework to deepen ties",
+      "outlets": 8,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "singapore"
+      ],
+      "official": false,
+      "latest": "2026-12-18T12:39:32+00:00",
+      "first": "2026-12-17T23:16:13+00:00",
+      "refs": [
+        {
+          "source": "Fibre2Fashion",
+          "title": "Canada, Singapore sign economic partnership framework to deepen ties",
+          "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPd2d1QTh5b0ZXMXA4a2hrWEQ5MEJ5aVE4dGNfOUdnS1QzNnIzNUk1V1RQZHNHV29pRlMwaFBqU0xyZkFsS3l1MGlmMzlKam9OWXZDRkpubjdHZkp5ci14TG4zRkg3MkFtcEZuaWFtN1BpYUFMSGxISWxPSWRXcXpleWg0ZlRtMzhzU2tKN0NkZ1ZpaFJwOGl3bUhtd3FDRHowQVQtWEtHY0c1d2VFQmxUcHMxeGlDUVJ3V2hNSFJZME5RY1p2X0VuN2ZWQklWQ1U1LVFDZg?oc=5"
+        },
+        {
+          "source": "Social News XYZ",
+          "title": "Canada, Singapore sign economic framework",
+          "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOM2lrTTdxX2xMUW9WdU9YQzNQZGczOWZzV2M0TXhzRUltZVJRc1F5bnlEVHA0T0NhS09jVFBYOGlib2tpNWlaSEJTZlozVHROblNtdDJFWHFjY3E4NzBNSHJvWm9GbC1ybVFJbkxuYmwxRmxLcUtmc2w3cWxoSVZ1REJ2MWJyZ9IBhgFBVV95cUxOM2lrTTdxX2xMUW9WdU9YQzNQZGczOWZzV2M0TXhzRUltZVJRc1F5bnlEVHA0T0NhS09jVFBYOGlib2tpNWlaSEJTZlozVHROblNtdDJFWHFjY3E4NzBNSHJvWm9GbC1ybVFJbkxuYmwxRmxLcUtmc2w3cWxoSVZ1REJ2MWJyZw?oc=5",
+          "weak": true
+        },
+        {
+          "source": "CEO Insights Asia",
+          "title": "Canada, Singapore Sign Economic Framework to Deepen Trade Ties",
+          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxORXQzYTBaeS1fWHFPUWh3eVNfMVhVS0tZY0lTXzJvUUVoNUVnd0Fzc2tlNEt6OC11NGNLdmVhbUhQOUl2OVA1SGJaRzNQVmZjdXA1Z19jNGMzZi0yaU1sSHB3ZHVWMmxRcTRISlJoaUZFaFpDYXdwc0U0c0JrNlhxTkh3Z0tWanlFUzE0ZjF2RElHeFdfd0sxdXFsd0YwUUx5YTVOWkxzZGZmOUlrX0dIVThIUWY?oc=5"
+        },
+        {
+          "source": "Anadolu Ajansı",
+          "title": "Canada, Singapore launch economic partnership framework to expand trade",
+          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQcVM1MFdWQ1N5S1dDakEybEVNZGVVNTVFSUU3UG5hdUZERkZxcUxoTGxRMHZlQXNhNWZOYWJmN1BzLWg1SGRONl84Z3lobGRnN3JaQldyS3duZXQ2OUJDMERsbTlCZ2xNS0VydElGekcxeVJ5S0pIZHBRbTJrSldBUnF3TzVqamhkclEzWXIwWGoyMjBYQTZKRTkyRnc2dEs4UGRBajRkVDBoSDRZLURrVDJqNklVbm8?oc=5"
+        },
+        {
+          "source": "Finimize",
+          "title": "Canada And Singapore Deepen Ties On Trade, Energy, And Taxes",
+          "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPb0lNRUdQWGZmQmRkOUZycjg0eEtNVzZuMkR0ellBaThpNjlyZTZ6d3dsT1ZyanNmTEJpWEhrVXNyRGN5elJMbENkME9DcHlxdFZUY3lLd0N5TW9ZV0w4SWFYY2daS0Fwd1JIa3FXZnR5ejVtcHhhVzlnM3FmaTdKQ1gtTVRyTkNQWEstSnd6UDg?oc=5"
+        },
+        {
+          "source": "Prime Minister of Canada",
+          "title": "Prime Minister Carney launches Economic Partnership Framework with Singapore to expand trade and strengthen economic security",
+          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOOHFjbDc5NWtqZkVYcHFVNGw2ZjR5aFVuQ2Q4UlB3d0hHeldDdXoyR29BU3VnU0t0MnV1RTFiXzl1QjRCbEF2aEViMUt6SXgzOXppZmNIVlExTXpScWtKZnJMRnN3b2pfN3VxRjVYVlM3cXNqQ2h5eVlqMWhsVks0YW1lMUhHTTZtRWllS1JleE5TdkZBOVJQRVBTTmNyX3ZjR2Q4X3B6SGRxVE92WFV0YVZKODBGZw?oc=5"
+        },
+        {
+          "source": "www.pm.gc.ca",
+          "title": "Prime Minister Carney launches Economic Partnership Framework with Singapore to expand trade and strengthen economic security",
+          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNUWZqUGxXNWwwaFljTkhSNlo3VmFvQm1lYUJTbVV5QTA2eGV1dXhHTWZyYVVpTXA0NHB6ZVRrT0Y0R3VMV1YzdnNxWWItUWxsZ3RzeXBRRmU3ejNCVzFWX1hXa05tdkVsOXVIVm55bUUwYjVVNHV3UC1ZTE5xR2thaFdDNmVQeWc1clJIczV5ZEhaTWkyalRKTTR0bndrcjZKNDRydzRLRjFpam1mUk1YVkxad09Ddw?oc=5"
+        },
+        {
+          "source": "INDiplomacy",
+          "title": "Singapore and Canada Establish Economic Partnership Framework During PM Wong’s Visit to Ottawa",
+          "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOczdXV3FiUGhPNnRBc2lobTdmdnpKTHltb0FZSkpsRXJBeWx6cFAwbkVDNUh4Rm91OXEyNGVPQmkteTNUZy1kVXRLeXMxa05vN09pSllzNldkRmdqeGNqUEVobGsxVm9PT2p2S0s0eHZlNUdxaDJnTS0xbEhDc29GUFdWTk5jbmdQUTNHa3RUaVJDZ1ptZXBuTTFFYWc0MmFYTC0zVkNpT2tOd2RneHJCcDRMY0VxTzNVT0dVWWhDMFRNUE5MWjVOaA?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "merged": [
+        "1e23231178",
+        "3081e098e6",
+        "78909d7c43"
+      ],
+      "updated": "2026-12-18T02:28:12+00:00",
+      "photo_words": "none",
+      "photo_tried": 5,
+      "title_km": "កាណាដា និងសិង្ហបុរី ចុះហត្ថលេខាលើក្របខ័ណ្ឌដៃគូសេដ្ឋកិច្ចមាន ៦ សសរស្ដម្ភ",
+      "title_en": "Canada and Singapore Sign Six-Pillar Economic Partnership Framework",
+      "brief_km": "ប្រទេសកាណាដា និងប្រទេសសិង្ហបុរី បានប្រកាសដាក់ឱ្យប្រើប្រាស់នូវក្របខ័ណ្ឌដៃគូសេដ្ឋកិច្ចដែលមាន ៦ សសរស្ដម្ភ ដើម្បីពង្រីកពាណិជ្ជកម្ម និងពង្រឹងសន្តិសុខសេដ្ឋកិច្ច។ សិង្ហបុរីគឺជាប្រទេសសមាជិកនៃ អាស៊ាន ដែលស្ថិតនៅតំបន់អាស៊ីអាគ្នេយ៍។ កិច្ចព្រមព្រៀងនេះត្រូវបានបង្កើតឡើងនៅក្នុងកំឡុងដំណើរទស្សនកិច្ចរបស់នាយករដ្ឋមន្ត្រីសិង្ហបុរី Wong ទៅកាន់ក្រុង Ottawa ដើម្បីជួបជជែកជាមួយនាយករដ្ឋមន្ត្រីកាណាដា Carney។ ក្របខ័ណ្ឌនេះផ្តោតលើការរឹតចំណងទាក់ទងទ្វេភាគីលើវិស័យសំខាន់ៗ រួមមានពាណិជ្ជកម្ម ថាមពល និងពន្ធដារ។",
+      "brief_en": "Canada and Singapore have launched a six-pillar Economic Partnership Framework to expand trade and strengthen economic security. Singapore is a member state of ASEAN located in Southeast Asia. The agreement was established during Singapore Prime Minister Wong's visit to Ottawa to meet with Canadian Prime Minister Carney. The framework focuses on deepening bilateral ties across key sectors, including trade, energy, and taxes.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-18T07:48:53+00:00"
+    },
     {
       "key": "f85c1c41af",
       "lang": "en",
@@ -22,6 +439,27 @@
           "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNblRWaE5tMkJpMnNhUkdkZEo1VVdISEx6M0dtdHV2aUxMdk13T285QXd2OTNjOFhyUVFubUhSV3BNMWs0UzEyX3hMeEN6U3NaclpFcmRpVDdtT1BSaEhfQ28zMWc0dmV4RGpkYWVmQ2s4d0QwRVhMODVpYnh0THdDclhZQnl3MkJnN2pIQndicmZjeGo4NnNfVklEUmloQTlSQUMwa21ZSy1EUk54eFZvcVQ5LTI?oc=5"
         },
         {
+          "source": "AsiaOne.com",
+          "title": "Malaysia's November exports rise 75.4% on year, largest monthly gain in decades",
+          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNN3V3TGxTaHlVTFdLd09WU1ltNDFqWEZCaXZTUzdxT2c2cU9jelk1VG96Zm1TbEFrNkZKM3F6bGZjTXZBLV9aUVNvYjdoOW5Qcm1yQUF1SGtyeS1LdGs3bWFzc3dpYmZKMTRNQnBVRnJad2JtbGpaQ0hrbk1GSy1GU3lmd19uX0VIT19OOHktNl8xWXhDX25nVGZZRWFoZDlWeW5zYg?oc=5"
+        },
+        {
+          "source": "Reuters",
+          "title": "Malaysia's November exports rise 75.4% on year, largest monthly gain in decades",
+          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPOU1icXdrSFF1MjB5eUthOHZxZ2oyTDl0dk56aDR3LTcxMzgxcGF4NUgxZlFtaG0tYVoyMEZabEhodDhtTGFKV0ZGSEtXcXRENU5VeXJiYXlsdmhEYktQa1M2TklrRVZkRm1ESmlkSXEtbmNuY0JLX290aUtucXB1OEszSGVPSXBHT24tVHMzeVE3UmNHRGhkemNpSUFUTDIxRDF1M3JfNGl1emhPb01mQ0IzbTVLM2kwenc?oc=5"
+        },
+        {
+          "source": "www.marketscreener.com",
+          "title": "Malaysia's November exports rise 75.4% on year, largest monthly gain in decades",
+          "link": "https://news.google.com/rss/articles/CBMizAJBVV95cUxNald0elc4cTEwSE92VVgtUmdCaTdaR2xYR3F1WndPbjZXRW50UTdTRi1TZEdjR0pRUlVRa29RYXlwUkxlZEJnNkx2aTJzSEpBVW5zbTZJR3JZOWswbEkxTVJHcURjVzNtcHhyb3VJSlg2X05aQkN5S1lFYm1QZnJpeGtuREl2T3hBRmdMeHRRR2FmdHpwSWdST1pjZkRSbldmWWtyNEpIUkxlNG4wVjlSTXczYk9hSlRTeVlnanZnNklZRXBzS2l0eFcxdXRiM3ZLSFNZYlR2SzJTTG9qN0NxbC1MMDh3Q3VkSTV1RlVfQzl3ajREVjQ2T21PcVhMSmxnNU85UmF1Qk1IZUpoLWk0bWFqSjRhaG1aSWcxNTk2Wk11V2duc25YZUtGRUdaTHl2WVhrTjN6ZlpQMGRUVnh1SlRVVmR4aklXNzhndQ?oc=5"
+        },
+        {
+          "source": "TradingView",
+          "title": "Malaysia's November exports rise 75.4% on year, largest monthly gain in decades",
+          "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQT25jdHJKY3hWd3dKcHg1WVdvTTE3T0J5Y3A1WXE3blR5M1dqRUtTZW9qTWI4SXNyWWViYUZfSHI5aUNNbjV6TTAtVS12N1lvS21PcVNHcTVDT0s0S0xFRXdZM1k2RGVxT1VtTDhsd1RJTVA5eVJpYThsc2J1UHVldWh0Z0t4VmEyQTNUR05neFZDRE5CQlFhR3NVQ1BxdXY3Tml1UE1jVENwSml5MjBra3ZkOEtoN3dHV2VyZ09qODZfREtIRGNBQzdtTDJLRWRRQ3VYLXFZVEExUFJtNVN0Xw?oc=5",
+          "weak": true
+        },
+        {
           "source": "AsiaOne",
           "title": "Malaysia's November exports rise 75.4% on year, largest monthly gain in decades",
           "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNN3V3TGxTaHlVTFdLd09WU1ltNDFqWEZCaXZTUzdxT2c2cU9jelk1VG96Zm1TbEFrNkZKM3F6bGZjTXZBLV9aUVNvYjdoOW5Qcm1yQUF1SGtyeS1LdGs3bWFzc3dpYmZKMTRNQnBVRnJad2JtbGpaQ0hrbk1GSy1GU3lmd19uX0VIT19OOHktNl8xWXhDX25nVGZZRWFoZDlWeW5zYg?oc=5"
@@ -32,30 +470,9 @@
           "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPNWF3bXFwSURnd2VVNEw5UlFFQmxycnNvV1BmM05IZDQwSjhjN1pEY3p3aTVvSHJtM1V3Z0loYUNuclBsejVETnhCd1lRWVk0ajRmaXZSY1BzT2pFRUFIMi10aU1saDc3bGpZMGwtZnFhMXduS1FoUGhfWnF5UEl5ZHFYVklxb3AwcHZFUkVlR2RvLWxybk5RUWRvSjRaaEVM?oc=5"
         },
         {
-          "source": "Reuters",
-          "title": "Malaysia's November exports rise 75.4% on year, largest monthly gain in decades",
-          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPOU1icXdrSFF1MjB5eUthOHZxZ2oyTDl0dk56aDR3LTcxMzgxcGF4NUgxZlFtaG0tYVoyMEZabEhodDhtTGFKV0ZGSEtXcXRENU5VeXJiYXlsdmhEYktQa1M2TklrRVZkRm1ESmlkSXEtbmNuY0JLX290aUtucXB1OEszSGVPSXBHT24tVHMzeVE3UmNHRGhkemNpSUFUTDIxRDF1M3JfNGl1emhPb01mQ0IzbTVLM2kwenc?oc=5"
-        },
-        {
           "source": "CNA",
           "title": "Malaysia's November exports rise 75.4% on year, largest monthly gain in decades",
           "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQcF9kbFNHSmY3SW05Uk1QLXFXOWdiczluSHJTZks3Rk9tSV91SFAxR1VhTF85bG9TUmVhRW85WXZvdVo0Y3ZNVElxN2FTTlo5aUtsVnRGOHp5aGN6WVZPc08xY1R0ODJYeWRRbExvYlR3Y0w0ZTRXSkRaMzMxczBUSXJ5UUxuVk1pY0llUDZFdjRaV2hGTDVrYUlWZHRMY0o3YWJIOFdaTThaTHVoV0FKNmt2X0QybGptcnJqZ1Bn?oc=5"
-        },
-        {
-          "source": "TradingView",
-          "title": "Malaysia's November exports rise 75.4% on year, largest monthly gain in decades",
-          "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQT25jdHJKY3hWd3dKcHg1WVdvTTE3T0J5Y3A1WXE3blR5M1dqRUtTZW9qTWI4SXNyWWViYUZfSHI5aUNNbjV6TTAtVS12N1lvS21PcVNHcTVDT0s0S0xFRXdZM1k2RGVxT1VtTDhsd1RJTVA5eVJpYThsc2J1UHVldWh0Z0t4VmEyQTNUR05neFZDRE5CQlFhR3NVQ1BxdXY3Tml1UE1jVENwSml5MjBra3ZkOEtoN3dHV2VyZ09qODZfREtIRGNBQzdtTDJLRWRRQ3VYLXFZVEExUFJtNVN0Xw?oc=5",
-          "weak": true
-        },
-        {
-          "source": "TNGlobal",
-          "title": "Malaysia's November exports surge 75.4 pct on AI-driven E&E demand",
-          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOLVlmeDRLNlNVUGlBeElmTnd0YWVlLXBsQzJHOVUydFdRQ1UxMVptYmZKUlJBai1EZGYxRHEwWGpBOTZEbGM0MHhkU2Zvd3pQOGVUMnJSdXd2N0JQWWk3cTNvbTdkc21Eb2FoQ2lLclhVY0puSkJiUFdvM0FiSmxyd3Q1Q1pLM2Z6WVFJSl9sTUlnMmp1U1phVXZyQmpBdm16UEE?oc=5"
-        },
-        {
-          "source": "The Star",
-          "title": "Malaysia records 75% surge in exports in November",
-          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNbDRqUWQzN3dUcHd3WVVQbVFncFV5SkxaanF6cmhCQWwtekZpbEczZmVvaGxUckF1aUsyMEh3a1g4dU1uMDNEVFNQUFFoRUsxM25Hc2JOZnEybWd1bUNKWkR6TnNwc3FYVFFfX2dlZFdDeTZZcldJbEM0WGcyc1dEZWhzXzRYR2poc0d0UF9sb0llWGxZWTBfdVNOb1hjM19lUVZ0elFhTzdMSlJfSGc?oc=5"
         }
       ],
       "media": [],
@@ -92,10 +509,61 @@
       "published": "2026-12-18T07:48:53+00:00"
     },
     {
+      "key": "01bba80c19",
+      "lang": "km",
+      "title": "ឯកឧត្តម ឆៃ ស៊ីណារិទ្ធ៖ តុលាការនឹងបើកសវនាការសំណុំរឿងទ្រព្យសម្បត្តិពាក់ព័ន្ធ Online Scam តម្លៃរាប់ពាន់លានដុល្លារ នៅដើមឆ្នាំ២០២៧",
+      "outlets": 1,
+      "topics": [
+        "economy",
+        "useful"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "official": true,
+      "latest": "2026-12-18T10:57:25+00:00",
+      "first": "2026-12-18T10:57:25+00:00",
+      "refs": [
+        {
+          "source": "TVK website",
+          "title": "ឯកឧត្តម ឆៃ ស៊ីណារិទ្ធ៖ តុលាការនឹងបើកសវនាការសំណុំរឿងទ្រព្យសម្បត្តិពាក់ព័ន្ធ Online Scam តម្លៃរាប់ពាន់លានដុល្លារ នៅដើមឆ្នាំ២០២៧",
+          "link": "https://www.tvk.gov.kh/news/237962",
+          "snip": "ភ្នំពេញ៖ ឯកឧត្តម ឆៃ ស៊ីណារិទ្ធ ទេសរដ្ឋមន្ត្រីទទួលបន្ទុកបេសកកម្មពិសេស និងជាអនុប្រធានប្រចាំការនៃគណៈកម្មការចំពោះកិច្ចប្រយុទ្ធប្រឆាំងការឆបោកតាមប្រព័ន្ធបច្ចេកវិទ្យា (គ.ប.ឆ.ប.)…"
+        }
+      ],
+      "media": [],
+      "region": "cambodia",
+      "critical": true,
+      "global": false,
+      "title_km": "តុលាការនឹងបើកសវនាការលើសំណុំរឿងទ្រព្យសម្បត្តិពាក់ព័ន្ធការឆបោកតាមប្រព័ន្ធបច្ចេកវិទ្យាតម្លៃរាប់ពាន់លានដុល្លារនៅដើមឆ្នាំ២០២៧",
+      "title_en": "Courts to Hear Major Online Scam Asset Cases Worth Billions in Early 2027",
+      "brief_km": "ឯកឧត្តម ឆៃ ស៊ីណារិទ្ធ ទេសរដ្ឋមន្ត្រីទទួលបន្ទុកបេសកកម្មពិសេស និងជាអនុប្រធានប្រចាំការនៃគណៈកម្មការចំពោះកិច្ចប្រយុទ្ធប្រឆាំងការឆបោកតាមប្រព័ន្ធបច្ចេកវិទ្យា បានថ្លែងថា តុលាការនឹងបើកសវនាការជំនុំជម្រះលើសំណុំរឿងទ្រព្យសម្បត្តិពាក់ព័ន្ធការឆបោកតាមប្រព័ន្ធបច្ចេកវិទ្យាធំៗនៅខែមករា ឆ្នាំ២០២៧។ សំណុំរឿងទាំងនេះពាក់ព័ន្ធនឹងទ្រព្យសម្បត្តិដែលមានតម្លៃរាប់ពាន់លានដុល្លារ ជាប់ទាក់ទងនឹងសកម្មភាពឆបោកតាមប្រព័ន្ធបច្ចេកវិទ្យា។ ការប្រកាសនេះត្រូវបានធ្វើឡើងនៅរាជធានីភ្នំពេញ ពាក់ព័ន្ធនឹងសវនាការតុលាការដែលបានគ្រោងទុក។",
+      "brief_en": "His Excellency Chhai Sinarith, Senior Minister in charge of Special Missions and Standing Vice-Chairman of the Ad-hoc Commission for Countering Technology Fraud, announced that courts will hold trials for major online scam asset cases in January 2027. The cases involve assets worth billions of dollars related to online scam operations. The announcement was made in Phnom Penh concerning the scheduled judicial proceedings.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "court building",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1453945619913-79ec89a82c51?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8Y291cnQlMjBidWlsZGluZ3xlbnwxfDB8fHwxNzk3NjM4MjY2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/gray-pillars-Vq__yk6faOI?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Claire Anderson",
+        "author_page": "https://unsplash.com/@claireandy?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "gray pillars",
+        "kind": "topic",
+        "words": "court building",
+        "v": 5
+      },
+      "published": "2026-12-18T23:48:54+00:00"
+    },
+    {
       "key": "700bcd8dee",
       "lang": "en",
       "title": "ASEAN Opens Trade and Economic Center in Hong Kong",
-      "outlets": 7,
+      "outlets": 8,
       "topics": [
         "economy"
       ],
@@ -103,13 +571,18 @@
         "asean"
       ],
       "official": false,
-      "latest": "2026-12-18T10:42:54+00:00",
+      "latest": "2026-12-18T22:00:15+00:00",
       "first": "2026-12-17T21:51:45+00:00",
       "refs": [
         {
           "source": "The Diplomatic Insight",
           "title": "ASEAN Opens Trade and Economic Center in Hong Kong",
           "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNWllVM2U5TjM5dUoxbngySXN0ZElZTGpQWUhhN3NKc1lCTXN5ZTUtMjJQTmF0TVpDVVFTU3ptTmhHU3pZRjFWUThyal9UX0VNOWt6SjZSTUVYUzVLek00S1poMV9KQm15UnFQOTNRcmxMTWZjQUEwNnRmYi02RXh5N29ZWQ?oc=5"
+        },
+        {
+          "source": "China Daily Global Edition",
+          "title": "ASEAN Hong Kong Economic and Trade Center opens in Hong Kong",
+          "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOSm9SOHQyOVpVMXpRSVhYLW1oTElwakpnLVlSaFUtaW9XdFo2RXFkcER5N0s3ZkRWaVdjNC0xTHh1dE80eUpTUTFFTjlyV2l1d1d1MzdfV2V0azFWLWE3VFFLS2VMNVFFcmhXRjQ5U3Y5YmI1Sl80WWhCZDdRREhwNjN3?oc=5"
         },
         {
           "source": "BusinessToday Malaysia",
@@ -146,6 +619,7 @@
       "region": "asia",
       "global": false,
       "merged": [
+        "4d37ab4184",
         "72ec1807ad"
       ],
       "photo_words": "none",
@@ -157,7 +631,8 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "published": "2026-12-17T23:48:50+00:00"
+      "published": "2026-12-17T23:48:50+00:00",
+      "updated": "2026-12-18T22:00:15+00:00"
     },
     {
       "key": "b186975a32",
@@ -215,199 +690,27 @@
       "published": "2026-12-18T07:48:53+00:00"
     },
     {
-      "key": "c7528186c0",
-      "lang": "en",
-      "title": "Canada, Singapore sign economic framework",
-      "outlets": 8,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "singapore"
-      ],
-      "official": false,
-      "latest": "2026-12-18T10:08:18+00:00",
-      "first": "2026-12-17T23:16:13+00:00",
-      "refs": [
-        {
-          "source": "Social News XYZ",
-          "title": "Canada, Singapore sign economic framework",
-          "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOM2lrTTdxX2xMUW9WdU9YQzNQZGczOWZzV2M0TXhzRUltZVJRc1F5bnlEVHA0T0NhS09jVFBYOGlib2tpNWlaSEJTZlozVHROblNtdDJFWHFjY3E4NzBNSHJvWm9GbC1ybVFJbkxuYmwxRmxLcUtmc2w3cWxoSVZ1REJ2MWJyZ9IBhgFBVV95cUxOM2lrTTdxX2xMUW9WdU9YQzNQZGczOWZzV2M0TXhzRUltZVJRc1F5bnlEVHA0T0NhS09jVFBYOGlib2tpNWlaSEJTZlozVHROblNtdDJFWHFjY3E4NzBNSHJvWm9GbC1ybVFJbkxuYmwxRmxLcUtmc2w3cWxoSVZ1REJ2MWJyZw?oc=5",
-          "weak": true
-        },
-        {
-          "source": "CEO Insights Asia",
-          "title": "Canada, Singapore Sign Economic Framework to Deepen Trade Ties",
-          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxORXQzYTBaeS1fWHFPUWh3eVNfMVhVS0tZY0lTXzJvUUVoNUVnd0Fzc2tlNEt6OC11NGNLdmVhbUhQOUl2OVA1SGJaRzNQVmZjdXA1Z19jNGMzZi0yaU1sSHB3ZHVWMmxRcTRISlJoaUZFaFpDYXdwc0U0c0JrNlhxTkh3Z0tWanlFUzE0ZjF2RElHeFdfd0sxdXFsd0YwUUx5YTVOWkxzZGZmOUlrX0dIVThIUWY?oc=5"
-        },
-        {
-          "source": "Anadolu Ajansı",
-          "title": "Canada, Singapore launch economic partnership framework to expand trade",
-          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQcVM1MFdWQ1N5S1dDakEybEVNZGVVNTVFSUU3UG5hdUZERkZxcUxoTGxRMHZlQXNhNWZOYWJmN1BzLWg1SGRONl84Z3lobGRnN3JaQldyS3duZXQ2OUJDMERsbTlCZ2xNS0VydElGekcxeVJ5S0pIZHBRbTJrSldBUnF3TzVqamhkclEzWXIwWGoyMjBYQTZKRTkyRnc2dEs4UGRBajRkVDBoSDRZLURrVDJqNklVbm8?oc=5"
-        },
-        {
-          "source": "Finimize",
-          "title": "Canada And Singapore Deepen Ties On Trade, Energy, And Taxes",
-          "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPb0lNRUdQWGZmQmRkOUZycjg0eEtNVzZuMkR0ellBaThpNjlyZTZ6d3dsT1ZyanNmTEJpWEhrVXNyRGN5elJMbENkME9DcHlxdFZUY3lLd0N5TW9ZV0w4SWFYY2daS0Fwd1JIa3FXZnR5ejVtcHhhVzlnM3FmaTdKQ1gtTVRyTkNQWEstSnd6UDg?oc=5"
-        },
-        {
-          "source": "RED FM Canada",
-          "title": "Canada and Singapore Sign Economic Partnership Framework to Strengthen Trade Ties",
-          "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPMEJSbEFON194N2NoRXA2ZC1KdFhjOG16U2ZCWHp2eTZzSklhSUhOSmpabWVGVjJUT09KRUczSU9jREJ4NURJNWgtYnR0Y05hM2RVakR5V0RjaVFsc3Nhb1ozTkxOY1dmS2liSXNqbElVTVYwQmxOMzZBcXZsZHd3SE42YVFfalNRc2M3NENzMkpoQ0xITUhzX1VBQUItb2pEU2JJUFdZN2xRbEdXSzN6QTRrc3BVWDB5REtsbDJYQU1IYWkwYzZB?oc=5"
-        },
-        {
-          "source": "Prime Minister of Canada",
-          "title": "Prime Minister Carney launches Economic Partnership Framework with Singapore to expand trade and strengthen economic security",
-          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOOHFjbDc5NWtqZkVYcHFVNGw2ZjR5aFVuQ2Q4UlB3d0hHeldDdXoyR29BU3VnU0t0MnV1RTFiXzl1QjRCbEF2aEViMUt6SXgzOXppZmNIVlExTXpScWtKZnJMRnN3b2pfN3VxRjVYVlM3cXNqQ2h5eVlqMWhsVks0YW1lMUhHTTZtRWllS1JleE5TdkZBOVJQRVBTTmNyX3ZjR2Q4X3B6SGRxVE92WFV0YVZKODBGZw?oc=5"
-        },
-        {
-          "source": "www.pm.gc.ca",
-          "title": "Prime Minister Carney launches Economic Partnership Framework with Singapore to expand trade and strengthen economic security",
-          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNUWZqUGxXNWwwaFljTkhSNlo3VmFvQm1lYUJTbVV5QTA2eGV1dXhHTWZyYVVpTXA0NHB6ZVRrT0Y0R3VMV1YzdnNxWWItUWxsZ3RzeXBRRmU3ejNCVzFWX1hXa05tdkVsOXVIVm55bUUwYjVVNHV3UC1ZTE5xR2thaFdDNmVQeWc1clJIczV5ZEhaTWkyalRKTTR0bndrcjZKNDRydzRLRjFpam1mUk1YVkxad09Ddw?oc=5"
-        },
-        {
-          "source": "INDiplomacy",
-          "title": "Singapore and Canada Establish Economic Partnership Framework During PM Wong’s Visit to Ottawa",
-          "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOczdXV3FiUGhPNnRBc2lobTdmdnpKTHltb0FZSkpsRXJBeWx6cFAwbkVDNUh4Rm91OXEyNGVPQmkteTNUZy1kVXRLeXMxa05vN09pSllzNldkRmdqeGNqUEVobGsxVm9PT2p2S0s0eHZlNUdxaDJnTS0xbEhDc29GUFdWTk5jbmdQUTNHa3RUaVJDZ1ptZXBuTTFFYWc0MmFYTC0zVkNpT2tOd2RneHJCcDRMY0VxTzNVT0dVWWhDMFRNUE5MWjVOaA?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "merged": [
-        "1e23231178",
-        "78909d7c43"
-      ],
-      "updated": "2026-12-18T02:28:12+00:00",
-      "photo_words": "none",
-      "photo_tried": 5,
-      "title_km": "កាណាដា និងសិង្ហបុរី ចុះហត្ថលេខាលើក្របខ័ណ្ឌដៃគូសេដ្ឋកិច្ចមាន ៦ សសរស្ដម្ភ",
-      "title_en": "Canada and Singapore Sign Six-Pillar Economic Partnership Framework",
-      "brief_km": "ប្រទេសកាណាដា និងប្រទេសសិង្ហបុរី បានប្រកាសដាក់ឱ្យប្រើប្រាស់នូវក្របខ័ណ្ឌដៃគូសេដ្ឋកិច្ចដែលមាន ៦ សសរស្ដម្ភ ដើម្បីពង្រីកពាណិជ្ជកម្ម និងពង្រឹងសន្តិសុខសេដ្ឋកិច្ច។ សិង្ហបុរីគឺជាប្រទេសសមាជិកនៃ អាស៊ាន ដែលស្ថិតនៅតំបន់អាស៊ីអាគ្នេយ៍។ កិច្ចព្រមព្រៀងនេះត្រូវបានបង្កើតឡើងនៅក្នុងកំឡុងដំណើរទស្សនកិច្ចរបស់នាយករដ្ឋមន្ត្រីសិង្ហបុរី Wong ទៅកាន់ក្រុង Ottawa ដើម្បីជួបជជែកជាមួយនាយករដ្ឋមន្ត្រីកាណាដា Carney។ ក្របខ័ណ្ឌនេះផ្តោតលើការរឹតចំណងទាក់ទងទ្វេភាគីលើវិស័យសំខាន់ៗ រួមមានពាណិជ្ជកម្ម ថាមពល និងពន្ធដារ។",
-      "brief_en": "Canada and Singapore have launched a six-pillar Economic Partnership Framework to expand trade and strengthen economic security. Singapore is a member state of ASEAN located in Southeast Asia. The agreement was established during Singapore Prime Minister Wong's visit to Ottawa to meet with Canadian Prime Minister Carney. The framework focuses on deepening bilateral ties across key sectors, including trade, energy, and taxes.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-18T07:48:53+00:00"
-    },
-    {
-      "key": "e5f5cfc79e",
-      "lang": "km",
-      "title": "🔴 ផ្សាយផ្ទាល់ពិសេស៖ សម្តេចធិបតី ហ៊ុន ម៉ាណែត អញ្ជើញជាអធិបតី ពិធីបើកព្រឹត្តិការណ៍បុណ្យសមុទ្រ លើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ នៅខេត្តព្រះសីហនុ",
-      "outlets": 4,
-      "topics": [
-        "travel"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "official": true,
-      "latest": "2026-12-18T10:03:48+00:00",
-      "first": "2026-12-18T10:03:48+00:00",
-      "refs": [
-        {
-          "source": "CNC",
-          "title": "🔴 ផ្សាយផ្ទាល់ពិសេស៖ សម្តេចធិបតី ហ៊ុន ម៉ាណែត អញ្ជើញជាអធិបតី ពិធីបើកព្រឹត្តិការណ៍បុណ្យសមុទ្រ លើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ នៅខេត្តព្រះសីហនុ",
-          "link": "https://t.me/cnc_hotnews/131332"
-        },
-        {
-          "source": "Fresh News",
-          "title": "ទូរទស្សន៍ Fresh News ផ្សាយផ្ទាល់៖ សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត អញ្ជើញ​ជាអធិបតីបើកពិធីបុណ្យសមុទ្រលើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ ដែលរៀបចំឡើងនៅខេត្ត​ព្រះសីហនុ នាល្ងាចថ្ងៃទី១៨ ខែធ្នូ ឆ្នាំ២០២៦",
-          "link": "https://t.me/freshnewsasia/313625"
-        },
-        {
-          "source": "TVK",
-          "title": "ផ្សាយផ្ទាល់ ៖ អបអរសាទរព្រឹត្តិការណ៍បុណ្យសមុទ្រលើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ នៅខេត្តព្រះសីហនុ",
-          "link": "https://www.youtube.com/watch?v=BFqANq9SpmE"
-        },
-        {
-          "source": "Post Khmer",
-          "title": "ខេត្តព្រះសីហនុ ត្រៀមខ្លួនរួចរាល់ ដើម្បីស្វាគមន៍ភ្ញៀវទេសចរជាតិ និងអន្តរជាតិមកកំសាន្តក្នុងឱកាសបុណ្យសមុទ្រលើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ ចាប់ពីថ្ងៃទី១៨ ដល់ថ្ងៃទី២០ ខែធ្នូ ឆ្នាំ២០២៦ នាពេលខាងមុខនេះ!",
-          "link": "https://t.me/khmerpost/55744",
-          "snip": "សូមចុចលីងខាងក្រោម៖ ➡️ គេហទំព័រ: https://khmerpostasia.com/"
-        }
-      ],
-      "media": [
-        {
-          "type": "video",
-          "link": "https://www.youtube.com/watch?v=BFqANq9SpmE",
-          "source": "TVK",
-          "published": "2026-12-18T04:08:25+00:00"
-        }
-      ],
-      "region": "cambodia",
-      "global": false,
-      "bg_km": "កម្ពុជារៀបចំពិធីបុណ្យសមុទ្រដើម្បីលើកកម្ពស់ទេសចរណ៍នៅតាមបណ្តាខេត្តឆ្នេរសមុទ្ររបស់ខ្លួន។",
-      "bg_en": "Cambodia holds the Sea Festival to promote tourism across its coastal provinces.",
-      "title_km": "សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត អញ្ជើញបើកព្រឹត្តិការណ៍បុណ្យសមុទ្រលើកទី១២ នៅខេត្តព្រះសីហនុ",
-      "title_en": "Samdech Moha Borvor Thipadei Hun Manet Opens 12th Sea Festival in Preah Sihanouk Province",
-      "brief_km": "នាល្ងាចថ្ងៃទី១៨ ខែធ្នូ ឆ្នាំ២០២៦ សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត បានអញ្ជើញជាអធិបតីក្នុងពិធីបើកព្រឹត្តិការណ៍បុណ្យសមុទ្រលើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ នៅខេត្តព្រះសីហនុ។ កម្ពុជារៀបចំពិធីបុណ្យសមុទ្រដើម្បីលើកកម្ពស់ទេសចរណ៍នៅតាមបណ្តាខេត្តឆ្នេរសមុទ្ររបស់ខ្លួន។ ព្រឹត្តិការណ៍នេះប្រព្រឹត្តទៅចាប់ពីថ្ងៃទី១៨ ដល់ថ្ងៃទី២០ ខែធ្នូ ឆ្នាំ២០២៦។ ខេត្តព្រះសីហនុបានត្រៀមខ្លួនរួចរាល់ ដើម្បីស្វាគមន៍ភ្ញៀវទេសចរជាតិ និងអន្តរជាតិ ដែលមកកម្សាន្តក្នុងឱកាសបុណ្យសមុទ្រនេះ។",
-      "brief_en": "On the evening of December 18, 2026, Samdech Moha Borvor Thipadei Hun Manet presided over the opening ceremony of the 12th Sea Festival (4th round) in Preah Sihanouk province. Cambodia holds the Sea Festival to promote tourism across its coastal provinces. The event takes place from December 18 to 20, 2026. Preah Sihanouk province prepared to welcome national and international tourists for the festival.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "beach ocean sea",
-      "published": "2026-12-18T11:48:52+00:00"
-    },
-    {
-      "key": "aa33dc065a",
-      "lang": "en",
-      "title": "Central Asian startups chase Southeast Asia pilots, eye February 2027 Malaysia launch",
-      "outlets": 2,
-      "topics": [
-        "invest"
-      ],
-      "countries": [
-        "malaysia",
-        "asean"
-      ],
-      "official": false,
-      "latest": "2026-12-18T09:46:25+00:00",
-      "first": "2026-12-18T09:46:25+00:00",
-      "refs": [
-        {
-          "source": "Dealroom",
-          "title": "Central Asian startups chase Southeast Asia pilots, eye February 2027 Malaysia launch",
-          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPbWlGQjQ3el85RHBBZDdPRTR2cktnOHBNUnBJanJJMXUyOTY2N1NDb29ydVVCYzVOTURCbDRfZVVPNVJwN1QzRGU3Z3FoZUo3UjA1RE9iZUxQOFQ5VW5ieEJrM2pobWduN2NoRWJQTU1WVjNhVWFpX05XMlBoU25PQkJuVEs0VmdKeXlORlVOOFVFOGhXNXRPbXFVTWFaS19La1ZrYWlHOW10SlEzR1dlckNoN3lXYmNsWmc?oc=5"
-        },
-        {
-          "source": "TNGlobal",
-          "title": "Central Asian startups seek Southeast Asian pilots, partners, target Malaysia rollout in February 2027",
-          "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOTGVZQnl1TVRzNW40X1NWOTkyYjBsVWNLVnM5a0dlbk9lSWNFckFONkItVFl0UUx5SkFra1NvT0E5MElFZk1zd1g3RUdpN0FWRWxEaXhWTXRoMnJqNkVzWTk0cFNja0NPcmd0bVM3eGtCQVZkWG93eWJobkVzeFpYcVRMTFRydmYwTW11a0JTMDJGQ0JzOE9IVlZKU1djOTk0MU9EVHhQYmlEQ04wendYYkV2WTZMLUIxUHNqdFRmVklycUJvaHRkb2ZsR2FOS2RUX2c?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "title_km": "ក្រុមហ៊ុនបង្កើតថ្មីនៅអាស៊ីកណ្តាល ស្វែងរកគម្រោងសាកល្បង និងដៃគូនៅអាស៊ីអាគ្នេយ៍",
-      "title_en": "Central Asian Startups Seek Pilots and Partners in Southeast Asia",
-      "brief_km": "ក្រុមហ៊ុនបង្កើតថ្មីនៅតំបន់អាស៊ីកណ្តាល កំពុងស្វែងរកគម្រោងសាកល្បងនៅតំបន់អាស៊ីអាគ្នេយ៍។ ក្រុមហ៊ុនទាំងនោះ ក៏កំពុងស្វែងរកដៃគូសហការនៅក្នុងតំបន់ផងដែរ។ ពួកគេមានគោលដៅបើកដំណើរការនៅប្រទេសម៉ាឡេស៊ី នៅខែកុម្ភៈ ឆ្នាំ២០២៧។",
-      "brief_en": "Startups from Central Asia are seeking pilot projects in Southeast Asia. The companies are also looking for business partners across the region. They are targeting a launch in Malaysia in February 2027.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "none",
-      "photo_tried": 5,
-      "published": "2026-12-18T11:48:52+00:00"
-    },
-    {
       "key": "55e3832638",
       "lang": "en",
-      "title": "Pakistan and Singapore agree to expand trade and economic cooperation",
-      "outlets": 6,
+      "title": "Pakistan, Singapore Vow to Expand Trade, Investment and ASEAN Cooperation",
+      "outlets": 7,
       "topics": [
         "economy",
-        "invest",
-        "people"
+        "invest"
       ],
       "countries": [
         "singapore",
         "asean"
       ],
       "official": false,
-      "latest": "2026-12-18T07:37:03+00:00",
+      "latest": "2026-12-18T09:48:55+00:00",
       "first": "2026-12-17T19:07:42+00:00",
       "refs": [
+        {
+          "source": "Aik News",
+          "title": "Pakistan, Singapore Vow to Expand Trade, Investment and ASEAN Cooperation",
+          "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1UYlFPT0JSY2dPX2xWa0xHNXNmYkxoV2V1VWVmWXgzZGFCTVUxOFFlNXY0MnZBZGhxbjRtVXVSdU1fMGxnMy04YUZfVnNrQ01N?oc=5"
+        },
         {
           "source": "Daily Times",
           "title": "Pakistan and Singapore agree to expand trade and economic cooperation",
@@ -443,7 +746,8 @@
       "region": "asia",
       "global": false,
       "merged": [
-        "2ac3984f5d"
+        "2ac3984f5d",
+        "33507ba5e3"
       ],
       "photo_words": "none",
       "photo_tried": 5,
@@ -457,75 +761,45 @@
       "published": "2026-12-17T23:48:50+00:00"
     },
     {
-      "key": "6cfedaec05",
+      "key": "aa33dc065a",
       "lang": "en",
-      "title": "Malaysia Inflation Holds at 1.9% in November, Undershooting 2% Forecast",
-      "outlets": 5,
+      "title": "Central Asian startups chase Southeast Asia pilots, eye February 2027 Malaysia launch",
+      "outlets": 2,
       "topics": [
-        "economy",
-        "people"
+        "invest"
       ],
       "countries": [
-        "malaysia"
+        "malaysia",
+        "asean"
       ],
       "official": false,
-      "latest": "2026-12-18T06:55:00+00:00",
-      "first": "2026-12-18T06:55:00+00:00",
+      "latest": "2026-12-18T09:46:25+00:00",
+      "first": "2026-12-18T09:46:25+00:00",
       "refs": [
         {
-          "source": "BigGo Finance",
-          "title": "Malaysia Inflation Holds at 1.9% in November, Undershooting 2% Forecast",
-          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9yTGZTRndOUjBSaXlWSGt2WFJzNWVmMWFPQ3NFdDMxazhoRFA4bkthek0yX2NJY2lJS1dOTVNrZm13dWZYWGZuYUpqQ05zRUhwY1dFdVlrLXViMjZjOW1BNTh5T0p5VU5qSV84ck9qdjVKLWZWU2c?oc=5",
-          "weak": true
+          "source": "Dealroom",
+          "title": "Central Asian startups chase Southeast Asia pilots, eye February 2027 Malaysia launch",
+          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPbWlGQjQ3el85RHBBZDdPRTR2cktnOHBNUnBJanJJMXUyOTY2N1NDb29ydVVCYzVOTURCbDRfZVVPNVJwN1QzRGU3Z3FoZUo3UjA1RE9iZUxQOFQ5VW5ieEJrM2pobWduN2NoRWJQTU1WVjNhVWFpX05XMlBoU25PQkJuVEs0VmdKeXlORlVOOFVFOGhXNXRPbXFVTWFaS19La1ZrYWlHOW10SlEzR1dlckNoN3lXYmNsWmc?oc=5"
         },
         {
-          "source": "Free Malaysia Today",
-          "title": "Inflation holds steady at 1.9% in November",
-          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQXzRZMVBaUGR4UVV1NHh6b0o1bGdmd1NOQ3hjMFZLR1k1M1dXc3Q1dXdvMC12S0pua1U4M3c5M2cwQlNUbUo2LXhOUnhUN2p5UC1pMGdXWmdrNC0yd2ZzTFVNUnV3OXZYby1uZDZ5ckY5MmRQc3VNNkdQQ0lQb3NPWVM3NHhLM3FOZ2xEbm5QM1ZMbmlJVjBMcElobXFfekZXd2R2Mw?oc=5"
-        },
-        {
-          "source": "Newswav",
-          "title": "Malaysia’s inflation holds steady at 1.9 pct despite rising food, utility costs",
-          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPZDY4dWJHSm1sVkhmRXVuQWxWTEJQOGQta001SjNlMHVzTFMtRUNKUnZOQjhtV21XZktaMTVPUnc5ZWhyYlhaY0wxMGxVWjFucWswNXdJOXE4SHlrVGhVTGx2RUYxWnIxRDVtVGdZT3hEWXVqRmtJQUt1eENvck56cm5XWHpGV2dYVEtEUGk5bzNtS2ZwbDU5REtRc0hCUmV6NzNUSkdZZjhkTk9ZYTZ2M0ZrNHVoeHM?oc=5",
-          "weak": true
-        },
-        {
-          "source": "NST Online",
-          "title": "Malaysia's November inflation steady despite rising electricity costs",
-          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxONDA2Nnk5UWRNaWdJbm45cmIyNHdUSVRPNGhWcHhLSEFWWHBlVG5iY01MWFlVeXhLcUhRN0hjc0J0YVBHRW90bFF6VWpXREE5ekNhMWpjcHVWY0trU1lKYnFkWURkOXJ3dFRMZE9TMmVkSFJpZWhVVDRPQW5XRFI5WERtWlduNlZBZ2xSd0xjdHhvelYtd0tiRVQ1cnRpMDdYWHF6RDdzTUtFZ3hvM1VtaFI4MmZHZldDQWfSAb8BQVVfeXFMUG5xS01JWHk1a0JDQVdMdzI5c3VaTGx0WEdKWUxaUmxsY19NZFMweG1RMndQUF9xczlPZEp2aUJ1TFdYaWRZV2xaV21YVjdjQTJlQ0ZnQU83cDBkMHpvS1NYVE5uYUJVelFtT29jZS10eGc2TFlJSFpmWFMzeWFEMXNEMEJfTzNvLU1fMjF5WDZqOVFyR19rOU9PNmU1U1RENE9ybFFZRlduOUV5TFJzMnhGSkVjNExUWXJ6TTlYTkE?oc=5"
-        },
-        {
-          "source": "BusinessToday Malaysia",
-          "title": "Inflation Holds Steady At 1.9% In November As Transport Cost Eases, DOSM",
-          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNMHdzSUFjSzg3V3VXZjk1aVdndE9Kck9GcXFraElUanBldGhFWVpGdVIyVi1aRW9FaVZPSmJKTzJpY2tHSHpsazI3QWdCUGtGVERaMXN5OE1JbXBvd3BtbHVvNFMzWU5hSkpSNFprLUtndFhVajcyX0VCWmduRGdxYTByeF9wLVMydmp4cHA0bHpFSGJXOF9RRzRqczJjNUp1YzduV2NudDFUbmwzVmN5cVpYeVF4dw?oc=5"
+          "source": "TNGlobal",
+          "title": "Central Asian startups seek Southeast Asian pilots, partners, target Malaysia rollout in February 2027",
+          "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOTGVZQnl1TVRzNW40X1NWOTkyYjBsVWNLVnM5a0dlbk9lSWNFckFONkItVFl0UUx5SkFra1NvT0E5MElFZk1zd1g3RUdpN0FWRWxEaXhWTXRoMnJqNkVzWTk0cFNja0NPcmd0bVM3eGtCQVZkWG93eWJobkVzeFpYcVRMTFRydmYwTW11a0JTMDJGQ0JzOE9IVlZKU1djOTk0MU9EVHhQYmlEQ04wendYYkV2WTZMLUIxUHNqdFRmVklycUJvaHRkb2ZsR2FOS2RUX2c?oc=5"
         }
       ],
       "media": [],
       "region": "asia",
       "global": false,
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8c3VwZXJtYXJrZXQlMjBzdG9yZSUyMHNoZWx2ZXN8ZW58MXwwfHx8MTc5NzU4MDYxNHww&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/fresh-fruit-on-grocery-store-shelves-stpjHJGqZyw?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Gemma C",
-        "author_page": "https://unsplash.com/@_gemmajade?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "Shelves of fresh oranges, apples, lemons, and limes in a grocery store",
-        "kind": "topic",
-        "words": "supermarket store shelves",
-        "v": 5
-      },
-      "photo_words": "supermarket store shelves",
+      "photo_words": "none",
       "photo_tried": 5,
-      "title_km": "អត្រាអតិផរណារបស់ម៉ាឡេស៊ី រក្សាស្ថិរភាពត្រឹម ១,៩% ក្នុងខែវិច្ឆិកា",
-      "title_en": "Malaysia's Inflation Holds Steady at 1.9% in November",
-      "brief_km": "អត្រាអតិផរណារបស់ប្រទេសម៉ាឡេស៊ី បានរក្សាស្ថិរភាពនៅត្រឹម ១,៩% ក្នុងខែវិច្ឆិកា នេះបើយោងតាម DOSM (នាយកដ្ឋានស្ថិតិនៃប្រទេសម៉ាឡេស៊ី)។ អតិផរណា វាស់វែងអំពីអត្រានៃការកើនឡើងថ្លៃទំនិញ និងសេវាកម្មតាមពេលវេលា។ តួលេខនេះគឺទាបជាងការព្យាករណ៍ដែលថាមានចំនួន ២%។ អតិផរណានៅតែរក្សាស្ថិរភាព បើទោះបីជាថ្លៃអាហារ ឧបករណ៍ប្រើប្រាស់ និងអគ្គិសនីបានកើនឡើងក៏ដោយ។ ជាមួយគ្នានេះ ការថយចុះនៃថ្លៃដឹកជញ្ជូនបានជួយទប់ទល់នឹងការកើនឡើងថ្លៃទំនិញទាំងនោះ។",
-      "brief_en": "Malaysia's inflation rate held steady at 1.9% in November, according to DOSM (Department of Statistics Malaysia). Inflation measures the rate at which the prices of goods and services increase over time. The figure came in below the forecasted 2%. Inflation remained stable despite increases in food, utility, and electricity costs. Meanwhile, easing transport costs helped balance out those price increases.",
+      "title_km": "ក្រុមហ៊ុនបង្កើតថ្មីនៅអាស៊ីកណ្តាល ស្វែងរកគម្រោងសាកល្បង និងដៃគូនៅអាស៊ីអាគ្នេយ៍",
+      "title_en": "Central Asian Startups Seek Pilots and Partners in Southeast Asia",
+      "brief_km": "ក្រុមហ៊ុនបង្កើតថ្មីនៅតំបន់អាស៊ីកណ្តាល កំពុងស្វែងរកគម្រោងសាកល្បងនៅតំបន់អាស៊ីអាគ្នេយ៍។ ក្រុមហ៊ុនទាំងនោះ ក៏កំពុងស្វែងរកដៃគូសហការនៅក្នុងតំបន់ផងដែរ។ ពួកគេមានគោលដៅបើកដំណើរការនៅប្រទេសម៉ាឡេស៊ី នៅខែកុម្ភៈ ឆ្នាំ២០២៧។",
+      "brief_en": "Startups from Central Asia are seeking pilot projects in Southeast Asia. The companies are also looking for business partners across the region. They are targeting a launch in Malaysia in February 2027.",
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "published": "2026-12-18T07:48:53+00:00"
+      "published": "2026-12-18T11:48:52+00:00"
     },
     {
       "key": "77a905e270",
@@ -536,8 +810,7 @@
         "economy"
       ],
       "countries": [
-        "philippines",
-        "indonesia"
+        "philippines"
       ],
       "official": false,
       "latest": "2026-12-18T05:32:00+00:00",
@@ -554,6 +827,16 @@
           "title": "Bank of Japan raises rates to 31-year high, signals more hikes",
           "link": "https://www.straitstimes.com/business/bank-of-japan-to-raise-rates-to-31-year-high-signal-more-hikes",
           "snip": "The move aligns the BOJ with other major central banks eyeing tighter monetary policy."
+        },
+        {
+          "source": "WSJ",
+          "title": "Philippine Central Bank Raises Rates for Fifth Time This Year",
+          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNNmZzc3RxLV8tVVk1OFZQcFNPcWhnbXNmcFVQZ1JKaVVxbEZMSFEyWTlfWTBSTHhsQmJ3ZXZQanFtbWxOaUZoZFp1REM3OWh6Znhka0hYYVlIdzNHeWROYm1rWHRnaHVpd29CRjNPS2tzQk10V3ZSbVk0d045TjlqMElWTTRVU1ZaNXlMV09UUDF4RWxSX25oQlZkOWhKSjdsWnRDdkNZSmFROFo2S3IyVlctZXBENUU?oc=5"
+        },
+        {
+          "source": "Reuters",
+          "title": "Philippine central bank raises key interest rate by 25 basis points",
+          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNUmlRa2hJWTFJekdZNVNjVlRKeElTZGcwODAwY1FxcmRDUGJqSGZJano3aHRMOERlV19wTzdqYVg0VjZoVGVMUm9Vc0RpenlFNGhEdDFoOUlWczFwR0NCSHdYMHRHRzdaZmxiNGVUZ1ZybXJBbVVFbl9GbnFCb0cwNS1QVWc2UUY5dHdEMjNiclF4dGlROTZJYXEtajh2VDJuM0pybzFQR0lFRDBMWTRfMDA1WndJbVE?oc=5"
         },
         {
           "source": "BusinessToday Malaysia",
@@ -575,22 +858,13 @@
           "source": "The Malaysian Reserve",
           "title": "Indonesia raises rate, signals more hikes to boost rupiah",
           "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOTV9HWks4c2xVRzFxUm84WVlVTTB0c3g2Y0FCcjA5WFpGMkktRktmVjRJWVNScDFxWUVGN2d6aFJ3d2d0U0M3Q3NVYWdVV3Izd3ZhZTdYM3BQeW1ubVFNSXBTMTR6NGhvb1YtaVNRejJnYWgwMVlmaFozb2lsUnMzTFpZbzVKZ3FDWldfVUhVNTZZdGM0UUQ1cFNNM0ZhaHdSdUE?oc=5"
-        },
-        {
-          "source": "CNA Business",
-          "title": "BOJ raises interest rates to 31-year high",
-          "link": "https://www.channelnewsasia.com/business/boj-raises-interest-rates-31-year-high-6724681"
-        },
-        {
-          "source": "Financial Times",
-          "title": "Indonesia raises interest rates for fifth time this year",
-          "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOclRZMmJvTktUUkpmSHEzRWFtZ3Rzb0JnMTVzbXNraTlDYUkwaWZIX29Vc3pZWW5PbVk2Q0w2Xy16Z3N5WERiNldRSHVhUFg4TFVkOXZtZHFZY2dNcjNhT2c0TFQxZGh0WklMWG0yeVN6U2tGeDBfN0pTMlh2a0RUejRHeXo?oc=5"
         }
       ],
       "media": [],
       "region": "asia",
       "global": false,
       "merged": [
+        "4bf253a143",
         "ac3660be65",
         "fa14e03f67"
       ],
@@ -703,6 +977,102 @@
       "published": "2026-12-16T07:49:09+00:00"
     },
     {
+      "key": "7a45b33a59",
+      "lang": "km",
+      "title": "Three detained in Phnom Penh, as 24 Vietnamese deported over online scams, other offences",
+      "outlets": 1,
+      "topics": [
+        "useful"
+      ],
+      "countries": [
+        "cambodia",
+        "vietnam"
+      ],
+      "official": false,
+      "latest": "2026-12-18T03:21:00+00:00",
+      "first": "2026-12-18T03:21:00+00:00",
+      "refs": [
+        {
+          "source": "The Star",
+          "title": "Three detained in Phnom Penh, as 24 Vietnamese deported over online scams, other offences",
+          "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNZW93UFFiT2NNdGk3a3BuZ0dnTVNmVmdGQ2VwbnhHODZDUEVuUjR5QTFBeGhQdm5vUHhOaGo5d0x3X3ozSXgzX2tPQlctN2hNRl83cTdiQ29TNEhnWUNzTk1oU3AwNWNCdGJFWkRsYjFQRVh5SzlBVm9aeTR2aGFfNXFaUHZld01QUVRTMDA3VXVfUm5UMEpFd1RmNmNLZU1zVExoT1NpdjBlUjdXUDdhbEsyekpRZWp1UzRMakkzZFp6R0xQaTg4VUllbzVNRzRUa1BNQmY0aF9tQTB2aGMzV3RhU1Q?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "cambodia",
+      "critical": true,
+      "global": false,
+      "title_km": "មនុស្ស ៣ នាក់ត្រូវបានឃាត់ខ្លួននៅភ្នំពេញ ខណៈជនជាតិវៀតណាម ២៤ នាក់ត្រូវបានបណ្តេញចេញពីបទឆបោកតាមអនឡាញ",
+      "title_en": "Three Detained in Phnom Penh as 24 Vietnamese Deported Over Online Scams",
+      "brief_km": "អាជ្ញាធរបានឃាត់ខ្លួនមនុស្សចំនួន ៣ នាក់នៅក្នុងរាជធានីភ្នំពេញ។ ជាមួយគ្នានេះ ជនជាតិវៀតណាមចំនួន ២៤ នាក់ត្រូវបានបណ្តេញចេញពីប្រទេសកម្ពុជា ពាក់ព័ន្ធនឹងការឆបោកតាមអនឡាញ។ ការបណ្តេញចេញនេះក៏ត្រូវបានធ្វើឡើងដោយសារតែបទល្មើសផ្សេងៗទៀតផងដែរ។",
+      "brief_en": "Authorities have detained three people in Phnom Penh. Meanwhile, 24 Vietnamese nationals were deported from Cambodia over their involvement in online scams. The deportations were also carried out due to other offences.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "none",
+      "photo_tried": 5,
+      "published": "2026-12-18T23:48:54+00:00"
+    },
+    {
+      "key": "9eae58b506",
+      "lang": "en",
+      "title": "China’s pan-Asian railway vision takes shape with Mekong River bridge deal",
+      "outlets": 2,
+      "topics": [
+        "economy",
+        "people"
+      ],
+      "countries": [
+        "thailand",
+        "laos",
+        "singapore"
+      ],
+      "official": false,
+      "latest": "2026-12-18T02:35:00+00:00",
+      "first": "2026-12-18T02:35:00+00:00",
+      "refs": [
+        {
+          "source": "South China Morning Post",
+          "title": "China’s pan-Asian railway vision takes shape with Mekong River bridge deal",
+          "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQRkwzd3g2cVNGbVR5ZlRDMDUxVlhaYlRNNkktcW8tV3RsZmRQb1dpU0p3S3BtRWc1WEtuM25oZV9YNVhNTXZPUVZLamFrelIydlBMWHNrNDd1cGV0Z3RxNTJjQmg0bjVlcWhuVHNCWTFUUTR0YjV4NWRvX0NYeko5dGxqQ09ScXZUS3Foa0FNelFjaXh6VHl5YTgwNjNzU0R6Nl9GRGJKcUZyc2htYkJxMElRWklWNkFUMHBzdDczdWdNLXVnazEw0gHHAUFVX3lxTE9EQW0zUDhhaDhDbkh3RjdjeFdwM2czbXpZdUhBY2NuVnhCUjBYTTRQZ3F2VEFLdzhvZTRGY0lRRTFDUDV5WnhlU1Z1eENpbkQ4d1docmJmZHc4OXMtWUNLMERTdGJVemJ6YWRYaVZ3NzJ5SV9wTXBWSWVvcFJhRWVvU1pEOGVTaVgtUXNHN3gxa0lJUmFQMHJ4Z1FMZTVNTnZmYlBqZWVUcF9ScHBmMl9CMkZoaFNIR3JyUW4wTkdpRjlsNmhiZjA?oc=5"
+        },
+        {
+          "source": "Bangkok Post – Business",
+          "title": "China’s pan-Asian railway vision takes shape with Mekong River bridge deal",
+          "link": "https://www.bangkokpost.com/business/general/3374669/chinas-panasian-railway-vision-takes-shape-with-mekong-river-bridge-deal",
+          "snip": "China, Laos and Thailand have agreed to finish construction of a railway bridge over the Mekong River by 2030, marking a major step forward in efforts to build a vast cross-regional rail network stretching from…"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "bg_km": "ទន្លេមេគង្គគឺជាទន្លេឆ្លងដែនដ៏សំខាន់មួយនៅអាស៊ីអាគ្នេយ៍ដែលហូរកាត់ប្រទេសនានារួមមាន ឡាវ និងថៃ។",
+      "bg_en": "The Mekong River is a major transboundary river in Southeast Asia that flows through countries including Laos and Thailand.",
+      "title_km": "ចិន ឡាវ និងថៃ ព្រមព្រៀងគ្នាបញ្ចប់ការសាងសង់ស្ពានរថភ្លើងឆ្លងទន្លេមេគង្គត្រឹមឆ្នាំ២០៣០",
+      "title_en": "China, Laos and Thailand Agree to Complete Mekong Railway Bridge by 2030",
+      "brief_km": "ប្រទេសចិន ឡាវ និងថៃ បានព្រមព្រៀងគ្នាបញ្ចប់ការសាងសង់ស្ពានរថភ្លើងឆ្លងកាត់ទន្លេមេគង្គត្រឹមឆ្នាំ២០៣០។ ទន្លេមេគង្គគឺជាទន្លេឆ្លងដែនដ៏សំខាន់មួយនៅអាស៊ីអាគ្នេយ៍ដែលហូរកាត់ប្រទេសនានារួមមាន ឡាវ និងថៃ។ កិច្ចព្រមព្រៀងនេះគឺជាជំហានឆ្ពោះទៅមុខដ៏សំខាន់មួយ ក្នុងការខិតខំប្រឹងប្រែងសាងសង់បណ្តាញផ្លូវរថភ្លើងឆ្លងតំបន់ដ៏ធំមួយ។ បណ្តាញផ្លូវរថភ្លើងនេះត្រូវបានរៀបចំផែនការដើម្បីលាតសន្ធឹងចាប់ពីភាគនិរតីនៃប្រទេសចិន រហូតដល់ប្រទេសសិង្ហបុរី។",
+      "brief_en": "China, Laos, and Thailand have agreed to complete the construction of a railway bridge across the Mekong River by 2030. The Mekong River is a major transboundary river in Southeast Asia that flows through countries including Laos and Thailand. The agreement represents a major step forward in efforts to build a vast cross-regional rail network. The planned rail network is designed to stretch from southwest China to Singapore.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "railway bridge",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1706720865938-ddf1dcc4c069?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8cmFpbHdheSUyMGJyaWRnZXxlbnwxfDB8fHwxNzk3NjM4MjU1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-train-traveling-over-a-bridge-over-a-body-of-water-orabm0wRUB4?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Vizag Explore",
+        "author_page": "https://unsplash.com/@vizagexplore?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "a train traveling over a bridge over a body of water",
+        "kind": "topic",
+        "words": "railway bridge",
+        "v": 5
+      },
+      "published": "2026-12-18T23:48:54+00:00"
+    },
+    {
       "key": "01e860967c",
       "lang": "en",
       "title": "November inflation seen at 2.0%, ringgit opens higher",
@@ -787,30 +1157,19 @@
           "weak": true
         },
         {
-          "source": "Free Malaysia Today",
-          "title": "Japan’s core inflation accelerated to 2.6% in November",
-          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPaHdzdy0wNUZidkVWZk15MEFqSzlYWlFQLVJPcGkyM3ZMdUh1YmRIVFpCemc5LXh6RXhWcFNGVWNCaW5tLWR4Mlg1TWthOGZzdnI4ejFCcncyY1NoOG92TWRvdk50WGtESjZjNzY5aEl1ZlFKMWc1RkZpQkhaUWZIRzVlUG9Kck9iZ0U2U2lDdlBMTlVmMHh2UDRwZU0tVEp4R1M1ekJWeWJBb2x2N3VkcjRMM0xQUlE?oc=5"
-        },
-        {
           "source": "The Star",
           "title": "Japan's core consumer inflation jumps in November",
           "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOOTIyTFVCa2FqMUtCaG5KN0dVMFZRMDQ4ZVozQThfS3pRVWQ1N25ST3BCcjdhMG1vY2xwTWlBTjBpcVpTRC05TlhqMVV0LTZMMW1tallpR1dXaFpIdVVSYXFjYm1LN2RFS2JyMFl1RnVVams5TkpPUXptZkF4eHFoXzlodmswSW41SGpTZkJZNW55Q1dvOTNPMjYtd1VHdlY1TEJEMkxsdUtYY1FaYzA1cFF3?oc=5"
+        },
+        {
+          "source": "Free Malaysia Today",
+          "title": "Japan’s core inflation accelerated to 2.6% in November",
+          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPaHdzdy0wNUZidkVWZk15MEFqSzlYWlFQLVJPcGkyM3ZMdUh1YmRIVFpCemc5LXh6RXhWcFNGVWNCaW5tLWR4Mlg1TWthOGZzdnI4ejFCcncyY1NoOG92TWRvdk50WGtESjZjNzY5aEl1ZlFKMWc1RkZpQkhaUWZIRzVlUG9Kck9iZ0U2U2lDdlBMTlVmMHh2UDRwZU0tVEp4R1M1ekJWeWJBb2x2N3VkcjRMM0xQUlE?oc=5"
         }
       ],
       "media": [],
       "region": "asia",
       "global": true,
-      "bg_km": "ធនាគារកណ្តាលជប៉ុន (Bank of Japan) គឺជាធនាគារកណ្តាលរបស់ប្រទេសជប៉ុន។",
-      "bg_en": "The Bank of Japan is the central bank of Japan.",
-      "title_km": "អតិផរណាប្រើប្រាស់ស្នូលរបស់ជប៉ុនកើនឡើងដល់ ២,៦% ក្នុងខែវិច្ឆិកា",
-      "title_en": "Japan's core consumer inflation rises to 2.6% in November",
-      "brief_km": "អតិផរណាប្រើប្រាស់ស្នូលរបស់ប្រទេសជប៉ុនបានកើនឡើងលឿនដល់ ២,៦% ក្នុងខែវិច្ឆិកា។ ធនាគារកណ្តាលជប៉ុន (Bank of Japan) គឺជាធនាគារកណ្តាលរបស់ប្រទេសជប៉ុន។ ការចេញផ្សាយទិន្នន័យនេះបានធ្វើឡើងនៅមុនចំណាត់ការរបស់ធនាគារកណ្តាលជប៉ុន (Bank of Japan)។ ធនាគារកណ្តាលនេះត្រូវបានគេរំពឹងទុកយ៉ាងទូលំទូលាយថា នឹងដំឡើងអត្រាការប្រាក់។",
-      "brief_en": "Japan's core consumer inflation accelerated to 2.6% in November. The Bank of Japan is the central bank of Japan. The release of this data comes ahead of action by the Bank of Japan. The central bank is widely anticipated to raise interest rates.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "japanese yen money",
-      "photo_tried": 5,
       "photo": {
         "src": "https://images.unsplash.com/photo-1639572655008-7dfbc3b64d30?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Nnx8amFwYW5lc2UlMjB5ZW4lMjBtb25leXxlbnwxfDB8fHwxNzk3NTk0OTU1fDA&ixlib=rb-4.1.0&q=80&w=1080",
         "page": "https://unsplash.com/photos/a-close-up-of-a-japanese-bank-note-e9o9FCteAPQ?utm_source=khmer_asian_news&utm_medium=referral",
@@ -824,6 +1183,15 @@
         "words": "japanese yen money",
         "v": 5
       },
+      "photo_words": "japanese yen money",
+      "photo_tried": 5,
+      "title_km": "អតិផរណាប្រើប្រាស់ស្នូលរបស់ជប៉ុនកើនឡើងដល់ ២,៦% ក្នុងខែវិច្ឆិកា",
+      "title_en": "Japan's core consumer inflation rises to 2.6% in November",
+      "brief_km": "អតិផរណាប្រើប្រាស់ស្នូលរបស់ប្រទេសជប៉ុនបានកើនឡើងលឿនដល់ ២,៦% ក្នុងខែវិច្ឆិកា។ ធនាគារកណ្តាលជប៉ុន (Bank of Japan) គឺជាធនាគារកណ្តាលរបស់ប្រទេសជប៉ុន។ ការចេញផ្សាយទិន្នន័យនេះបានធ្វើឡើងនៅមុនចំណាត់ការរបស់ធនាគារកណ្តាលជប៉ុន (Bank of Japan)។ ធនាគារកណ្តាលនេះត្រូវបានគេរំពឹងទុកយ៉ាងទូលំទូលាយថា នឹងដំឡើងអត្រាការប្រាក់។",
+      "brief_en": "Japan's core consumer inflation accelerated to 2.6% in November. The Bank of Japan is the central bank of Japan. The release of this data comes ahead of action by the Bank of Japan. The central bank is widely anticipated to raise interest rates.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
       "published": "2026-12-18T11:48:52+00:00"
     },
     {
@@ -1153,7 +1521,7 @@
       "first": "2026-12-17T05:44:18+00:00",
       "refs": [
         {
-          "source": "Bloomberg.com",
+          "source": "Bloomberg",
           "title": "Southeast Asia Stocks Set for Bear Market on Chip Curbs, Dollar",
           "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPWkliakJJWFZXWFlBeFhRUkt5U0ZsSjlVVmRmeEw1QzZVdlBhWW43OHMyamdWNFdQNkxhcnJwMXNnVjFmYkZWMC14Q0VpV2pzb18yTTEycW13aXYtb1ZIQVFDWW1yWk9zMmI4RzFDZE5oMXc2eG9Zc085S1d3dHFnVXNLOTZYVDlXNEQ2Z2pIYU5rMFB5S2VlcUI2TkhubGJjdjhWSUI0YWRPUlMwVXBmRlB1Yw?oc=5"
         },
@@ -1161,6 +1529,11 @@
           "source": "KLSE Screener",
           "title": "Southeast Asian stocks set for bear market on chip curbs, dollar",
           "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQM0VsQWJOc3pFb0swVlJ1U1l0RThtMlVtMURuMDktYnQ2WlFaR3JJQ3JtcEc0bFZFWnhXU09QWFFVN3hQaVpmcWh1ekMtUUctd21qYkUtZ3FfMzNEaXZ5N1EzQXRQNmw3bGhtN0cyQXF6ZVZZTEEzT3doVDZNSzZmRGFRUnNKLVZLblhCNWpOa1dqaTFHTGZjQk1lc0RsZjI1aHJodzhla0JhYllWNmpiSjRxOA?oc=5"
+        },
+        {
+          "source": "Bloomberg.com",
+          "title": "Southeast Asia Stocks Set for Bear Market on Chip Curbs, Dollar",
+          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPWkliakJJWFZXWFlBeFhRUkt5U0ZsSjlVVmRmeEw1QzZVdlBhWW43OHMyamdWNFdQNkxhcnJwMXNnVjFmYkZWMC14Q0VpV2pzb18yTTEycW13aXYtb1ZIQVFDWW1yWk9zMmI4RzFDZE5oMXc2eG9Zc085S1d3dHFnVXNLOTZYVDlXNEQ2Z2pIYU5rMFB5S2VlcUI2TkhubGJjdjhWSUI0YWRPUlMwVXBmRlB1Yw?oc=5"
         },
         {
           "source": "NAI500",
@@ -1171,11 +1544,6 @@
           "source": "联合早报",
           "title": "ASEAN stocks on brink of bear market as stronger US dollar and chip export curbs take toll",
           "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPa0dHbVdSa0ZmQVgweHVlUzN6X1JEQjBHVmxoRHEzaUhLaW00UnRRQzFUdDk3aHVnZEE0MmVrRGNxRW9pVnk5NXF2bl9XRkZYLVlvMHN4MkU3VUxTTUVabGtvT24zTll2SHU5eWMwbWQ5cm5fdTdJcmI2ekVxT0dlNGJkemh2VzlhZFFKQVdLUWZvbkQ5SFZ6RUswcUlFcmRVTW00SzYyQjBJbE45Y0FxdXIwbkZGSXRhUVRtel8tbWFaZw?oc=5"
-        },
-        {
-          "source": "Bloomberg",
-          "title": "Southeast Asia Stocks Set for Bear Market on Chip Curbs, Dollar",
-          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPWkliakJJWFZXWFlBeFhRUkt5U0ZsSjlVVmRmeEw1QzZVdlBhWW43OHMyamdWNFdQNkxhcnJwMXNnVjFmYkZWMC14Q0VpV2pzb18yTTEycW13aXYtb1ZIQVFDWW1yWk9zMmI4RzFDZE5oMXc2eG9Zc085S1d3dHFnVXNLOTZYVDlXNEQ2Z2pIYU5rMFB5S2VlcUI2TkhubGJjdjhWSUI0YWRPUlMwVXBmRlB1Yw?oc=5"
         }
       ],
       "media": [],
@@ -1210,10 +1578,10 @@
       "published": "2026-12-17T07:48:44+00:00"
     },
     {
-      "key": "931e437c16",
+      "key": "271c6aa2b6",
       "lang": "en",
       "title": "Indonesia central bank hikes key interest rate anew to support rupiah",
-      "outlets": 7,
+      "outlets": 8,
       "topics": [
         "economy"
       ],
@@ -1222,7 +1590,7 @@
       ],
       "official": false,
       "latest": "2026-12-17T08:22:10+00:00",
-      "first": "2026-12-17T08:22:10+00:00",
+      "first": "2026-12-16T10:56:24+00:00",
       "refs": [
         {
           "source": "ICIS",
@@ -1260,6 +1628,11 @@
           "title": "Indonesia central bank hikes rates again to support rupiah",
           "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQT2lzVkhxZzdMdVI5Wm5FSGpJSFR4RDh4MjZPWVZJdFJsLWU0SUZraXBHS0FGRzRUSUF1ZDBuU3haLW5oWGU5UEZIMXdzNzd6NkZWWE9ESHA2RW1RZjJHejdzenJWOTNBNHRicE1lWlhreUViVlBqUnpralVWU3RaRXRCQUtDdUM2ck1xbHVGWDd6aXRnVDJ3Z0hjZmxQZGMt?oc=5",
           "weak": true
+        },
+        {
+          "source": "Bellingham Herald",
+          "title": "Indonesia central bank surprises with rate hike to defend 'too cheap' rupiah",
+          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPYnU0VzFiTVVwVWlWRVlZc0UxUUE5Y0tpRm93Rmo0SjVwZWZqeEpkVFRoejJUeHdTaFFKZjVIV0plNHpYYXpNVWx6SjVjN2cxMGtLdmg4RDE4RERVVkZjVWFsNWdrb2lpR1RZMy00QUFMRFFLVWkxNVZyNkU3UUdDWHJ5b0JfVGFa?oc=5"
         }
       ],
       "media": [],
@@ -1274,7 +1647,11 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "published": "2026-12-16T11:48:53+00:00"
+      "published": "2026-12-16T11:48:53+00:00",
+      "merged": [
+        "931e437c16"
+      ],
+      "updated": "2026-12-17T08:22:10+00:00"
     },
     {
       "key": "7b35915711",
@@ -1463,10 +1840,10 @@
       "published": "2026-12-17T07:48:44+00:00"
     },
     {
-      "key": "eb16c977a1",
+      "key": "6af9cc3db8",
       "lang": "en",
       "title": "Singapore to open first High Commission in Canada in 2027, says PM Wong",
-      "outlets": 3,
+      "outlets": 8,
       "topics": [
         "invest"
       ],
@@ -1475,7 +1852,7 @@
       ],
       "official": false,
       "latest": "2026-12-17T04:00:00+00:00",
-      "first": "2026-12-17T04:00:00+00:00",
+      "first": "2026-12-16T11:21:59+00:00",
       "refs": [
         {
           "source": "Yahoo",
@@ -1492,6 +1869,31 @@
           "source": "Toronto Star",
           "title": "Singapore to open high commission in Ottawa, says country’s prime minister",
           "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPei1aWV8xUG5yZlI4WkxPbW9tUlRBcjhnekhPVl9id2IxQlJfNE5RQ284SWlBaUJxZGpRbEc3UU9GcnQ5OVlxLW1TWGk2OWMtTlBpb1d4dmhHZVNjTnlrc0ZfUGo3YUhvRXRDMkx0bFRNYTdfUlVsci1oaEUxNEtqdHN6ZlR6b0haeEZkZHBabm8tWFpNU2FpOGNNanJQZE54dkVhRl9lV2w2cHFTX0VTUDRneEZGcTY4Snd6ZV9TZnAzSUQ5SWtFb3BhWGZ2Ny1oc0hsSVJWVmgwQ0MwajdPZnMwNkhndFZRQ0JsUFlUUQ?oc=5"
+        },
+        {
+          "source": "National Newswatch",
+          "title": "Singapore's prime minister expected to talk trade during visit to Canada",
+          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQVHFGeDVQV0ZhRnNROHluX3Q2YnFaVjdwWGJNa296eHZ3NWhTR2RyLXVIVnNoRl9VSTl5bzR0cUFNb3o5MnM3QTJRSTlGTTliU01Ya3NreUZCTjRidDhhaFl6NHVsUTdhZlFRbERHRmI3MURraXkyS0Y4R3pvNm4xbllHR0JJbmF4TXRCZ1JRcm9mX3QxVndkUzM0UDN1WElTTzNmQXloYVRzdTgwbjB1RDR3?oc=5"
+        },
+        {
+          "source": "Winnipeg Sun",
+          "title": "Singapore's prime minister expected to talk trade, autonomy during visit to Canada",
+          "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxQdjc5aUxFekFqSzh6U3ZhRmV0MDhFVFFyMGZvVV9GaUxaUFlXYnhMajdKQ3NYSDQ1dE96bmNwOWRhRjFrTnRidi1FRk5oWmpianFzY1B6WkVidnprcW51ZGtNY3Z6TTRtTGFwTTFoalZNSmN4WXI5MDRnMnJiWVJHTTNqMFcwNWpINXBNeVZBVmpjZFVzdFVKbVFKYkx2aHpTcmIxZnZMemlhc2t2VFkwYmw0eTRBTDZMczN2Vm9QVXQxWXp6VS1rTkdJMTR2dXVoQ0ZRYW1IWjVNTkxKb1ROVENZU09zN2ZUdlp3Z3BHZGRJYzI3aFFndXFSaTlsWEk5RFE?oc=5"
+        },
+        {
+          "source": "The Lethbridge Herald",
+          "title": "Singapore’s prime minister expected to talk trade, autonomy during visit to Canada",
+          "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNR1MyRTN4UlRwaGRmMERoS0JNUjRkanRGWFVsYTlUZFd0dDYwR291UG5JazlVQ1hBLTZFcVpfSWhzNmI3TXItRFpHbW5teXVKWmsxSUlvbmkxbW5YNTlKMU1IdkRscXViak1wTVo3blJxMzRJYnYtc1JHdlpxeXV0NTE0SURRTkxiX29jR1B6Q3htaFpMYUw2WERNWHU2QWdGcl83Sl9RWHhKbG9mT3k0VU5KVVZRckRuQlEyN21TN3hEaHFqQ1l4MXBCTi1DWndJTEhhOFVlOA?oc=5"
+        },
+        {
+          "source": "Castanet",
+          "title": "Singapore's prime minister expected to talk trade during visit to Canada",
+          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPb2k1NkhnVHBfaDBtYjJlMUZrZ3ZZLXFiMkE4cTV4TnlCTEZ5bjZzUHo2dXFRUWtDY0lRSVg0S0tUNVFGcUE1cWV6TEJGaUI5OEpTRmdtR1pOdmZWanBrZlFPNEgyN2tfWFZNWkRMNXVuM0J6bk1lWTdKVnZKUHFmSXFSR2gtaVo0M2JCWDhxbjY2SU1ic2hhUHRlcEFqLWxPM3RXRlFmb3NIWTdpT0ZhQlZkb1FVdw?oc=5"
+        },
+        {
+          "source": "Vernon Matters",
+          "title": "Singapore’s prime minister expected to talk trade, autonomy during visit to Canada",
+          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQNnUtWlZkUklFSG16MUtoSElaQ0FBYUN2WXhscmk0Rmo4eGxnc2ZENVM3dUgxWHFhUDIxZlNfNUlkQnNlZE1fT1hTQmJvU0N1TVBQREVNUWppVU84NmJheWNuMk1Hb3MwVXJERXUxUlRGM2lZdG5CR3lsUjNwYThySnd4YmxQOE1Bc2NGbzNsOHF3V19JUFlnRU9rekdabW5Xcy1IdXhONmFLMFF1?oc=5"
         }
       ],
       "media": [],
@@ -1508,7 +1910,13 @@
       "check_v": 2,
       "photo_words": "none",
       "photo_tried": 5,
-      "published": "2026-12-16T11:48:53+00:00"
+      "published": "2026-12-16T11:48:53+00:00",
+      "merged": [
+        "09ac5b708c",
+        "eb16c977a1",
+        "f8897a2c7c"
+      ],
+      "updated": "2026-12-17T21:29:08+00:00"
     },
     {
       "key": "efaacd67a3",
@@ -1674,82 +2082,6 @@
       "published": "2026-12-16T23:48:56+00:00"
     },
     {
-      "key": "6af9cc3db8",
-      "lang": "en",
-      "title": "Singapore's prime minister expected to talk trade during visit to Canada",
-      "outlets": 8,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "singapore"
-      ],
-      "official": false,
-      "latest": "2026-12-16T23:00:50+00:00",
-      "first": "2026-12-16T11:21:59+00:00",
-      "refs": [
-        {
-          "source": "National Newswatch",
-          "title": "Singapore's prime minister expected to talk trade during visit to Canada",
-          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQVHFGeDVQV0ZhRnNROHluX3Q2YnFaVjdwWGJNa296eHZ3NWhTR2RyLXVIVnNoRl9VSTl5bzR0cUFNb3o5MnM3QTJRSTlGTTliU01Ya3NreUZCTjRidDhhaFl6NHVsUTdhZlFRbERHRmI3MURraXkyS0Y4R3pvNm4xbllHR0JJbmF4TXRCZ1JRcm9mX3QxVndkUzM0UDN1WElTTzNmQXloYVRzdTgwbjB1RDR3?oc=5"
-        },
-        {
-          "source": "Winnipeg Sun",
-          "title": "Singapore's prime minister expected to talk trade, autonomy during visit to Canada",
-          "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxQdjc5aUxFekFqSzh6U3ZhRmV0MDhFVFFyMGZvVV9GaUxaUFlXYnhMajdKQ3NYSDQ1dE96bmNwOWRhRjFrTnRidi1FRk5oWmpianFzY1B6WkVidnprcW51ZGtNY3Z6TTRtTGFwTTFoalZNSmN4WXI5MDRnMnJiWVJHTTNqMFcwNWpINXBNeVZBVmpjZFVzdFVKbVFKYkx2aHpTcmIxZnZMemlhc2t2VFkwYmw0eTRBTDZMczN2Vm9QVXQxWXp6VS1rTkdJMTR2dXVoQ0ZRYW1IWjVNTkxKb1ROVENZU09zN2ZUdlp3Z3BHZGRJYzI3aFFndXFSaTlsWEk5RFE?oc=5"
-        },
-        {
-          "source": "The Lethbridge Herald",
-          "title": "Singapore’s prime minister expected to talk trade, autonomy during visit to Canada",
-          "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNR1MyRTN4UlRwaGRmMERoS0JNUjRkanRGWFVsYTlUZFd0dDYwR291UG5JazlVQ1hBLTZFcVpfSWhzNmI3TXItRFpHbW5teXVKWmsxSUlvbmkxbW5YNTlKMU1IdkRscXViak1wTVo3blJxMzRJYnYtc1JHdlpxeXV0NTE0SURRTkxiX29jR1B6Q3htaFpMYUw2WERNWHU2QWdGcl83Sl9RWHhKbG9mT3k0VU5KVVZRckRuQlEyN21TN3hEaHFqQ1l4MXBCTi1DWndJTEhhOFVlOA?oc=5"
-        },
-        {
-          "source": "Castanet",
-          "title": "Singapore's prime minister expected to talk trade during visit to Canada",
-          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPb2k1NkhnVHBfaDBtYjJlMUZrZ3ZZLXFiMkE4cTV4TnlCTEZ5bjZzUHo2dXFRUWtDY0lRSVg0S0tUNVFGcUE1cWV6TEJGaUI5OEpTRmdtR1pOdmZWanBrZlFPNEgyN2tfWFZNWkRMNXVuM0J6bk1lWTdKVnZKUHFmSXFSR2gtaVo0M2JCWDhxbjY2SU1ic2hhUHRlcEFqLWxPM3RXRlFmb3NIWTdpT0ZhQlZkb1FVdw?oc=5"
-        },
-        {
-          "source": "Vernon Matters",
-          "title": "Singapore’s prime minister expected to talk trade, autonomy during visit to Canada",
-          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQNnUtWlZkUklFSG16MUtoSElaQ0FBYUN2WXhscmk0Rmo4eGxnc2ZENVM3dUgxWHFhUDIxZlNfNUlkQnNlZE1fT1hTQmJvU0N1TVBQREVNUWppVU84NmJheWNuMk1Hb3MwVXJERXUxUlRGM2lZdG5CR3lsUjNwYThySnd4YmxQOE1Bc2NGbzNsOHF3V19JUFlnRU9rekdabW5Xcy1IdXhONmFLMFF1?oc=5"
-        },
-        {
-          "source": "CTV News",
-          "title": "Singapore's prime minister expected to talk trade during visit to Canada",
-          "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxPUURVY3JfZXZJWjhGeDhhTFRwTUtPamRyZXkzT2xVTWN5dXlscTB4UFRwcFVJT1ZrRmZTM2hETHI3RllnblN3SUR4cWJIbk9ncGJMUkxBbWdlZWxGTTRnRWVFVmtfeXFjOG9pNk5CQ2duVWtwM3BvNU1GXzhUSlZSVWtTQ3ZkMmlydFEyQTRNUEpBRW5hQUlNSzljZWNfOUJxX1MxWmVIVkg1akh1WG14d05CXzNwOUdZTUpWdERSSU0zS0k1Y1pkaGNBMFpKRVZXaU1xMG1QNmJoTzJybl84ZldHMndqU213MHUwX1B0T2tPcGMwVTdFSkc5QmVzUTdkRERhZVRrbzNOZEVSNGxZ?oc=5"
-        },
-        {
-          "source": "The Spec",
-          "title": "Singapore’s prime minister expected to talk trade during visit to Canada",
-          "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNOUhxaTdldDN6VzVNRjBIeFZFOFlta1FFbGtFLThycUI1YXZ3QllrTUFHRnp1LUhOWWRHaEpsbGlXM1ZRTUNuMTd2UzR5WFVlZUpyUDVLZjcwSGRZYTg5Nm16TkZ6Zk5BQkRneGgwZlJmWGRzeUZQRllFS0c5Z3o2U05yQktOdndrYmdJX1A2WTN1YVNwZXE2ZXRBbGFIdlZNV1Eya1RXdHQ5cGdfZjRlZjl6ZWVlQmV1VTVzbWhSV2FTUUJ2Wm5oNDUyRWJ6MG9aS2hVYjVReG14SGY0Z1E5Nnc0blh1NjFrOVVqTmxlQQ?oc=5"
-        },
-        {
-          "source": "battlefordsNOW",
-          "title": "Singapore’s prime minister expected to talk trade, autonomy during visit to Canada",
-          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOZm9HbEtxT1JrMlU1c3VjV21WRllqejBMWVdlb0NqRGgzVzBsMW5ZVlZhbldMeFBVTXNOVzZwRnloR2tvRzNubmxQNDU5cXBFc2ppWS1IMGJxV3lBdkZlc094WDh6Y3pKR09mdTRWZFpwOFgtS0dMbklmeFVKUmRzZ0I1LWZ3M3NjdVpHeW9lQ2dTd3RUUjctUkRaQU95c1FsWS05TnNvclR3bG02NnpV?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "merged": [
-        "09ac5b708c",
-        "eb16c977a1",
-        "f8897a2c7c"
-      ],
-      "updated": "2026-12-17T21:29:08+00:00",
-      "photo_words": "none",
-      "photo_tried": 5,
-      "title_km": "នាយករដ្ឋមន្ត្រីសិង្ហបុរីត្រូវបានរំពឹងថានឹងពិភាក្សាអំពីពាណិជ្ជកម្មក្នុងអំឡុងទស្សនកិច្ចនៅកាណាដា",
-      "title_en": "Singapore Prime Minister Expected to Discuss Trade During Canada Visit",
-      "brief_km": "នាយករដ្ឋមន្ត្រីនៃប្រទេសសិង្ហបុរីត្រូវបានរំពឹងថានឹងធ្វើទស្សនកិច្ចទៅកាន់ប្រទេសកាណាដា។ សិង្ហបុរីគឺជាប្រទេសកោះ និងជាមជ្ឈមណ្ឌលពាណិជ្ជកម្មដ៏សំខាន់មួយនៅអាស៊ីអាគ្នេយ៍។ ការពិភាក្សាអំពីពាណិជ្ជកម្មត្រូវបានរំពឹងថានឹងក្លាយជាប្រធានបទសំខាន់ក្នុងអំឡុងដំណើរទស្សនកិច្ចនេះ។ ប្រទេសសិង្ហបុរីគឺជាសមាជិកអាស៊ាន ដូច្នេះការកសាងទំនាក់ទំនងពាណិជ្ជកម្មអន្តរជាតិរបស់ខ្លួនអាចមានឥទ្ធិពលលើកិច្ចសហប្រតិបត្តិការសេដ្ឋកិច្ចក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
-      "brief_en": "The prime minister of Singapore is expected to pay a visit to Canada. Singapore is a sovereign island country and major trade hub in Southeast Asia. Trade discussions are expected to be a major topic during the upcoming visit. Singapore is a member of ASEAN, so its international trade engagements may affect economic cooperation across Southeast Asia.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-16T11:48:53+00:00"
-    },
-    {
       "key": "db4842576d",
       "lang": "en",
       "title": "Trip.com forecast: Q1 2027 travel in Asia set to boom",
@@ -1887,80 +2219,6 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-16T23:48:56+00:00"
-    },
-    {
-      "key": "271c6aa2b6",
-      "lang": "en",
-      "title": "Indonesia central bank surprises with rate hike to defend 'too cheap' rupiah",
-      "outlets": 8,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "indonesia"
-      ],
-      "official": false,
-      "latest": "2026-12-16T20:27:06+00:00",
-      "first": "2026-12-16T10:56:24+00:00",
-      "refs": [
-        {
-          "source": "Bellingham Herald",
-          "title": "Indonesia central bank surprises with rate hike to defend 'too cheap' rupiah",
-          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPYnU0VzFiTVVwVWlWRVlZc0UxUUE5Y0tpRm93Rmo0SjVwZWZqeEpkVFRoejJUeHdTaFFKZjVIV0plNHpYYXpNVWx6SjVjN2cxMGtLdmg4RDE4RERVVkZjVWFsNWdrb2lpR1RZMy00QUFMRFFLVWkxNVZyNkU3UUdDWHJ5b0JfVGFa?oc=5"
-        },
-        {
-          "source": "The Star",
-          "title": "Indonesia central bank surprises with rate hike to defend 'too cheap' rupiah",
-          "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQdExHS2JvQXJJbkpQUW1BZGZqZVpyQXplX3Z2VHNRWjVWRzIxbndnOE5EM0dESmdsdUo1cmczSFlNNi1laE1MM3hYWDBuZ2p6OHpTVEdHY29BNVJLRTRxZUVZbEI4dXRwUGVxN3Qzb054VXpYVkFzNW12NFI0RzZSU0I4bTBGRldQS1UwTThpalhDYnhQUmlJdTI4d3l0SXJBSjNrbUFmQW8yYkc5OXhZMDF3WVdrR2RKN1NsbmJhNzRTNnc1aWVJeTloX1YxZVFqT0dYY1htVXQ?oc=5"
-        },
-        {
-          "source": "Reuters",
-          "title": "Indonesia central bank surprises with rate hike to defend 'too cheap' rupiah",
-          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPNUl2UWYtQVdHVG9DWGxWMC1HVl94OG0wenpiVWNjT1JzX3c3Wi1ROXhKWHFITmZIcWwxbFRIVjhldG93OENNeWdfWUpWaVZOeWIwLWhBZWVlekZQVE10T1JEV3lmdWN2VjNpTGxEWnd4cF9fNTZabFpLUkNHUDkxSVptcEZhY1NQQUZYOWo5QXdSeXRoTWg1VlJqRTAxR2dIZnZNRU52a0d3RGhRLTlv?oc=5"
-        },
-        {
-          "source": "The Straits Times",
-          "title": "Indonesia central bank surprises with rate hike to defend ‘too cheap’ rupiah",
-          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNeHdpZVpBam02UWlHbjRTUDVGbDhOM0F4Y0hYRjViVWtsLUtHd25qSFc2RnhZLS1QY01LWERNUGE0dkVJQkZsWkk0MDlkcW9TTXZ5Ui1XdUJPRFF3X3RfZGRjSWtvMmQzNFZVMklZWDlFSE5rVUY3c05vb19pN19GaE9YRlNySjl1bnZGNGVCRnliSzNZTF9tRTI4UTNoeEFZRVBBejduZnZMd25jRl8xbVBn?oc=5"
-        },
-        {
-          "source": "KLSE Screener",
-          "title": "Indonesia central bank surprises with rate hike to defend 'too cheap' rupiah",
-          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOQUtpVkVpNTRiaFhCdUNUSXU1bEt5SnFSUkNTczAtUXA1NTd5TWdTMG9CbkY5bENFclBkWE9pRGtJR2Q1ZElTQmZYQjRzbW9tR2xQbUdIbTV5S2ZxQW5qUUlCNnVOMk5uQ0R4U29QdVZ5U1RjcU5iUDZsaWNxcWpxVEZ3YkFNalZzUUJ5dHEwWklaajhreDMtVUN0QlV4d2g3RVJEZDFNeW85Yl84MXhoZWFMM2h5SGxIOTdZUzYzdWt1Zw?oc=5"
-        },
-        {
-          "source": "DZRH",
-          "title": "Indonesia central bank surprises with rate hike to defend 'too cheap' rupiah",
-          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPbFdTVzg5VDlBM2g4UTdtTTJRVmVUVDFQUUtENUlHbzlaODNRRm9vM05aTTE0aG03azBxaUtDeUs4VllfTDNfdlh0b283dVJfTHRtSVR5OElUMVo1RGVxSElkQjFsakF4RWVXa0MzVnZCLTRwN2FIcW9KMmlQY1g5cDN4dkxQU1RtTWJwMkhYb1lWaVNRekNKUm5iSElKT0M1emU4SkJR?oc=5"
-        },
-        {
-          "source": "Mena FN",
-          "title": "Indonesia Central Bank Hikes Rates Again To Defend Rupiah",
-          "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOTkRmTmU2dlRvX0pjb1VVYkUtRWpEcGxFOHIzTlJFSFdFNTFsbmJwVVlmTG56X1N4UTlpRGlsR01hdXhJZTY4czEydmEwYlYxTHc4Vm9ZN3dDOExvN29ZcjNvX0RPWk9DRnVxZFZva3F5aV9JTzZTYUw5TzZCTmJ1c1hkUE5oQWY4WlM3YWFMVTc?oc=5"
-        },
-        {
-          "source": "联合早报",
-          "title": "Indonesia’s central bank raises rates for second straight month to shore up weakening rupiah",
-          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPQTZTNEpOc2hOb1FxNm11MVh4Zk9NN3plN0ZLZXF3V3ktRTZWRmxfU25pbllreUxwM09rRHluOEFZZGtYUzBqYVZ5UVdLTzRhc2RJZ01NYVdGcVRMY1l0emlGZGpUMEFMenlRWWo3RXhHRHhRWjZsbmdpcUpwbTBNLW1RMkVYQnBRS3BlVnpDc3hzQmJWUmdZM205X3E0QlVMdFBnYUxUTDdDQmpnNW4xOG5GZm5KUGgxUjUw?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "merged": [
-        "931e437c16"
-      ],
-      "updated": "2026-12-17T08:22:10+00:00",
-      "photo_words": "none",
-      "photo_tried": 5,
-      "title_km": "ធនាគារកណ្តាលឥណ្ឌូណេស៊ីដំឡើងអត្រាការប្រាក់យ៉ាងភ្ញាក់ផ្អើលដើម្បីការពារតម្លៃប្រាក់រូពៀ",
-      "title_en": "Indonesia Central Bank Unexpectedly Raises Benchmark Rate to Defend Rupiah",
-      "brief_km": "ធនាគារកណ្តាលឥណ្ឌូណេស៊ីបានដំឡើងអត្រាការប្រាក់គោលយ៉ាងភ្ញាក់ផ្អើល ដើម្បីការពារប្រាក់រូពៀដែលកំពុងចុះខ្សោយ។ ធនាគារ Bank Indonesia គឺជាធនាគារកណ្តាលរបស់ប្រទេសឥណ្ឌូណេស៊ី ដែលមានតួនាទីថែរក្សាស្ថិរភាពរូបិយវត្ថុ និងគ្រប់គ្រងនយោបាយរូបិយវត្ថុ។ ការសម្រេចចិត្តនេះគឺជាខែទី ២ ជាប់ៗគ្នាដែលធនាគារកណ្តាលបានដំឡើងអត្រាការប្រាក់ ដើម្បីទប់ទល់នឹងការធ្លាក់ចុះនៃរូបិយវត្ថុជាតិ។ ធនាគារកណ្តាលបានដំឡើងអត្រាការប្រាក់គោលសរុបចំនួន ១៥០ basis points ចាប់តាំងពីខែឧសភាមក។ ដោយសារឥណ្ឌូណេស៊ីជាសមាជិកអាស៊ាន ការផ្លាស់ប្តូរនយោបាយរូបិយវត្ថុរបស់ធនាគារកណ្តាលនេះអាចប៉ះពាល់ដល់ស្ថិរភាពរូបិយវត្ថុនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
-      "brief_en": "Indonesia's central bank unexpectedly raised its benchmark interest rate to defend the weakening rupiah. Bank Indonesia is the central bank of Indonesia, responsible for maintaining currency stability and managing monetary policy. The decision marks the second straight month of rate hikes aimed at supporting the national currency. The central bank has raised its benchmark rate by 150 basis points since May. As Indonesia is an ASEAN member, shifts in its central bank policy can impact currency stability across Southeast Asia.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-16T11:48:53+00:00"
     },
     {
       "key": "6f5d0d69b0",
@@ -10505,288 +10763,7 @@
       "photo_tried": 5,
       "photo_words": "none",
       "published": "2026-12-05T15:41:26+00:00"
-    },
-    {
-      "key": "f824ba0d8f",
-      "lang": "km",
-      "title": "ARDB ចូលរួមជំរុញការស្រាវជ្រាវ ដើម្បីគាំទ្រការធ្វើបរិវត្តកម្ម សេដ្ឋកិច្ចប្រកបដោយផលិតភាព បរិយាប័ន្ន ភាពធន់ និងចីរភាព”",
-      "outlets": 2,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "cambodia",
-        "asean"
-      ],
-      "official": true,
-      "latest": "2026-12-04T12:47:52+00:00",
-      "first": "2026-12-04T12:47:52+00:00",
-      "refs": [
-        {
-          "source": "DAP News",
-          "title": "ARDB ចូលរួមជំរុញការស្រាវជ្រាវ ដើម្បីគាំទ្រការធ្វើបរិវត្តកម្ម សេដ្ឋកិច្ចប្រកបដោយផលិតភាព បរិយាប័ន្ន ភាពធន់ និងចីរភាព”",
-          "link": "https://dap-news.com/national/2026/12/04/651714/",
-          "snip": "សៀមរាប៖ នាថ្ងៃទី៤ ខែវិច្ឆិកា ឆ្នាំ២០២៦, សន្និសីទស្តីពីការស្រាវជ្រាវ និងអភិវឌ្ឍន៍សេដ្ឋកិច្ចអាស៊ីអាគ្នេយ៍លើកទី៤ (SAERD 2026) ដែលប្រព្រឹត្តទៅចាប់ពីថ្ងៃទី២ ដល់ថ្ងៃទី៤ ខែធ្នូ ឆ្នាំ២០២៦ គឺជាវេទិកាប្រមូលផ្តុំអ្នកស្រាវជ្រាវ…"
-        },
-        {
-          "source": "TVK website",
-          "title": "ឯកឧត្ដមបណ្ឌិត កៅ ថាច “ការស្រាវជ្រាវទៅកាន់ការអភិវឌ្ឍ៖ ARDB ចូលរួមជំរុញការស្រាវជ្រាវ ដើម្បីគាំទ្រការធ្វើបរិវត្តកម្មសេដ្ឋកិច្ចប្រកបដោយផលិតភាព បរិយាប័ន្ន ភាពធន់ និងចីរភាព”",
-          "link": "https://www.tvk.gov.kh/%e1%9e%af%e1%9e%80%e1%9e%a7%e1%9e%8f%e1%9f%92%e1%9e%8a%e1%9e%98%e1%9e%94%e1%9e%8e%e1%9f%92%e1%9e%8c%e1%9e%b7%e1%9e%8f-%e1%9e%80%e1%9f%85-%e1%9e%90%e1%9e%b6%e1%9e%85-%e1%9e%80%e1%9e%b6/",
-          "snip": "ខេត្តសៀមរាប៖ នាថ្ងៃទី៤ ខែវិច្ឆិកា ឆ្នាំ២០២៦, សន្និសីទស្តីពីការស្រាវជ្រាវ និងអភិវឌ្ឍន៍សេដ្ឋកិច្ចអាស៊ីអាគ្នេយ៍លើកទី៤ (SAERD 2026) ដែលប្រព្រឹត្តទៅចាប់ពីថ្ងៃទី២ ដល់ថ្ងៃទី៤ ខែធ្នូ ឆ្នាំ២០២៦…"
-        }
-      ],
-      "media": [],
-      "region": "cambodia",
-      "global": false,
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1558008258-3256797b43f3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8M3x8ZWNvbm9taWMlMjByZXNlYXJjaCUyMGNvbmZlcmVuY2V8ZW58MXwwfHx8MTc5NjQwMDQ2NHww&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/audience-in-a-conference-EVgsAbL51Rk?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Stem List",
-        "author_page": "https://unsplash.com/@stemlist?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "audience in a conference",
-        "kind": "topic",
-        "words": "economic research conference",
-        "v": 5
-      },
-      "photo_words": "economic research conference",
-      "title_km": "ARDB ចូលរួមជំរុញការស្រាវជ្រាវដើម្បីគាំទ្រការធ្វើបរិវត្តកម្មសេដ្ឋកិច្ចក្នុងសន្និសីទ SAERD 2026 នៅខេត្តសៀមរាប",
-      "title_en": "ARDB Promotes Research to Support Economic Transformation at SAERD 2026 Conference in Siem Reap",
-      "brief_km": "នាថ្ងៃទី៤ ខែវិច្ឆិកា ឆ្នាំ២០២៦ ព័ត៌មានបានឲ្យដឹងថា សន្និសីទស្តីពីការស្រាវជ្រាវ និងអភិវឌ្ឍន៍សេដ្ឋកិច្ចអាស៊ីអាគ្នេយ៍លើកទី៤ (SAERD 2026) នឹងប្រព្រឹត្តទៅចាប់ពីថ្ងៃទី២ ដល់ថ្ងៃទី៤ ខែធ្នូ ឆ្នាំ២០២៦ នៅខេត្តសៀមរាប។ ឯកឧត្ដមបណ្ឌិត កៅ ថាច បានគូសបញ្ជាក់ថា ARDB ចូលរួមជំរុញការស្រាវជ្រាវ ដើម្បីគាំទ្រការធ្វើបរិវត្តកម្មសេដ្ឋកិច្ចប្រកបដោយផលិតភាព បរិយាប័ន្ន ភាពធន់ និងចីរភាព។ វេទិកានេះប្រមូលផ្តុំអ្នកស្រាវជ្រាវ អ្នកជំនាញ អ្នករៀបចំគោលនយោបាយ ព្រមទាំងអ្នកអនុវត្តជាតិ និងអន្តរជាតិ ដើម្បីផ្លាស់ប្តូរចំណេះដឹង។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ចំពោះប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
-      "brief_en": "On November 4, 2026, reports highlighted the 4th Southeast Asian Economic Research and Development Conference (SAERD 2026), taking place from December 2 to December 4, 2026, in Siem Reap. Excellency Dr. Kao Thach stated that ARDB joins in promoting research to support economic transformation with productivity, inclusiveness, resilience, and sustainability. The forum brings together national and international researchers, experts, policymakers, and practitioners to exchange knowledge. There is no direct link to the daily lives of people in Cambodia or Southeast Asia reported yet.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-04T15:25:59+00:00"
-    },
-    {
-      "key": "245c76695c",
-      "lang": "en",
-      "title": "Andaman and Nicobar plan maritime tourism links with ASEAN nations",
-      "outlets": 8,
-      "topics": [
-        "travel"
-      ],
-      "countries": [
-        "asean"
-      ],
-      "official": false,
-      "latest": "2026-12-04T12:42:38+00:00",
-      "first": "2026-12-03T08:28:47+00:00",
-      "refs": [
-        {
-          "source": "The News Mill",
-          "title": "Andaman and Nicobar plan maritime tourism links with ASEAN nations",
-          "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPVW16RDNIakxNMlNnQmpBQlhtQXcwZUoteEJNOWt6TjRIa24zNHZRNG03Y01uNXUwaEU4aHI1S2NFY21ONW1iYnJkOTV1V3B0SlZZOVAteS1JbkJZZXdRbXhXbktVM0hidVBqUEtaU2dHMTg0TnJBQ2VadTlBOEcxc01BSHEyRjJRclpSVWc0eFpwY013OWh4cVZzY2FoMzJT?oc=5"
-        },
-        {
-          "source": "ANI News",
-          "title": "Andaman and Nicobar Islands to explore maritime tourism circuits with ASEAN nations",
-          "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxPQmZmNVpjMmhobVBJUnNDUWF3RFVNVzFKZHJ0NUFOVWowOXZ0U2Q2YVhhWXZPdV9CdnFDc1lBVUJtVnhiQVFCUWdPWVYyUmQ1QXY5cU5UWnFrT1JOM1hlb3BhaDhFQXZaSF9MbElwNXRYTzd0bHhLWFl4ZUlralkzbExlVzhKZzFDUTVneEZYaDVTTC05M2RDbnczajhmM3lVVW8wTFRWNGlYSmlDS0RkSW93MXdDODhZSlI5QlVaXzZYdGllYlM2VE5Zb1NqZlNSSFRGMzdYNDgtUFVfQ0E1VlRJdERGSU1XTV95Q1FoaGNXclpqa0xGRnBoLU83SmVoTGFFclo4NUw?oc=5"
-        },
-        {
-          "source": "Inshorts",
-          "title": "A&N LG pitches India-ASEAN maritime tourism circuit",
-          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQUmVDTkZyMkU3YzFSNWluTnNpQ3I5WjdTUWhIY2YzM2E1ZVBYWGs5bkJHRUU1N0JsbE50cnJjY1BETjhSMWNaZVR3SWNLZk1nc3VfR0RRczBKdXdZMHhQTFUtWk9EOUpSZmU0WE83b1czZWljSk5MV0tyckhTN0VaRkFQRTZ5UUlFZ3pOSG5VdDZSdjhtZ0l0YjN3?oc=5",
-          "weak": true
-        },
-        {
-          "source": "India's News.Net",
-          "title": "Andaman and Nicobar Islands to explore maritime tourism circuits with ASEAN nations",
-          "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNaXVMSm5neVg2a3R4X3d6Q2Q0Qkd2NXc3aTNGQVlVa0tXdFVqZEVFWE1OS3FqWlZ2R19rN1A1bVAzZlNtXzljODBpMy1GUmZOYnVWeDk3TVNEYUQtY2lhSVJONHQwTWlTaF9BRFdTcW1mVjh4RFBuMnhnV3JycVBLYXlNUVNaQTMwQVJmT3ZmaW1zWGNNRGREaWlyRFZULXdxVUExaWlfLUUwMGt0SHdfQV9FcWN1VUtraXVDVXJlbjFhUFE?oc=5"
-        },
-        {
-          "source": "ANDAMAN SHEEKHA",
-          "title": "Andaman and Nicobar Islands Seek Stronger Maritime Tourism Ties with ASEAN Nations",
-          "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9wc3J3NnRPdFhQMXZQd25DNXB0WkJKcmxvQUdGaTlxcV9vb3FhNktYWHhtZHhJX2dtYlduRHpCNDFjdW5rdWRUVmFR?oc=5"
-        },
-        {
-          "source": "https://www.indiagazette.com/",
-          "title": "Andaman and Nicobar Islands to explore maritime tourism circuits with ASEAN nations",
-          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQUjZUdXppQVlqOEdVY0ZDX3czem80dXdHVTBrbFI1ZTRFMlZWcElwV3lTU1RZRlVBV3EtYmxnWWFpZGpJLTcwYW1PeVBvdkRPbWpZTDR2MV84ZHJUelFLdnBDaXpxeUVqMzRhWTNrSkIzajd2TWRoSnpzU0Z6VU9CWE9HLTdVZWM2bHlIQjBENzlXek95TXh1MkpKd3NmM3ZPRjVCcmJjT19QOUxSd0JpbmpfX0hNWWg2Yl9HRzlsczFzdkZhYWc?oc=5"
-        },
-        {
-          "source": "Malaysia Sun",
-          "title": "Andaman and Nicobar Islands to explore maritime tourism circuits with ASEAN nations",
-          "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPNFhsZzVHYVZyZ2s5a0xsSW5SOTY1a0ZwNEQ0T3lQbElNWDQ5c2NHMGM0S3BVekx3SHJqZFJpTTJBbEd5RWZWTDB6YzVTcW5aMmVJYVZ3NHJPamFKTF9tS1Y2dk9jaTdPbnBDbGFuQ2lVMlBGZk80b3p2a04wOVcwd2M0MVVhTVdDS2lFTFZQUG4xY3laLVZ6Xy1kOEhVSWpvd19hRFdLejZGY3R4MTdZY0w4dENvdHQ1Q0hWTFR0UzNzRFk?oc=5"
-        },
-        {
-          "source": "www.malaysiasun.com",
-          "title": "Andaman and Nicobar Islands to explore maritime tourism circuits with ASEAN nations, including Phuket and Langkawi",
-          "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPWEVBWmFFcXMtbFB3UElOWkFtY2JXTzFTckdQUXVvRHowZUZzcTJ4ZWl0TWlUazNwQWYwNWFJRV9DRDUxczFCaVpHSmNZellQVkFjZUh1SkRjU1FVcl9nVnhWb1Y2VXotaDRfNG1pU1daTGZvQ0lQNkpzUWxEbXU0OWhhNVZSRDA5NlJ1T0lvOU5FYkdEdnFxQXhmTjhOalgxRi1sR3BYN3c2bWNwNG1XY3FaYnJ0aG1yQ2lGRmduMHhXTjdwWkJzYjA4SU5hdDE3QWQwM0oxRVhub3drUVNrai1xZWtMQlBneWhB?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "merged": [
-        "5a2c18699b",
-        "8becc7aa3f"
-      ],
-      "updated": "2026-12-04T12:42:38+00:00",
-      "photo_words": "none",
-      "photo_tried": 5,
-      "title_km": "កិច្ចប្រជុំទេសចរណ៍ផ្លូវទឹកអាស៊ាន-ឥណ្ឌាលើកដំបូងបានបើកធ្វើឡើងនៅប្រជុំកោះអង់ដាម៉ាន់",
-      "title_en": "First ASEAN-India Maritime Tourism Conference Opens in Andaman",
-      "brief_km": "ប្រជុំកោះអង់ដាម៉ាន់កំពុងធ្វើជាម្ចាស់ផ្ទះរៀបចំកិច្ចប្រជុំទេសចរណ៍ផ្លូវទឹកអាស៊ាន-ឥណ្ឌា លើកដំបូង។ កិច្ចប្រជុំរវាងអាស៊ាន និងឥណ្ឌានេះ ត្រូវបានប្រកាសបើកជាផ្លូវការហើយ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ចំពោះប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
-      "brief_en": "Andaman is hosting the first ASEAN-India Maritime Tourism Conference. The conference involving ASEAN and India has officially opened. There is no direct link reported yet regarding how this impacts people in Cambodia or Southeast Asia.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-04T05:32:47+00:00"
-    },
-    {
-      "key": "bced0ea8b3",
-      "lang": "en",
-      "title": "Cambodia’s economic turmoil takes a toll on regional commerce",
-      "outlets": 4,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "official": false,
-      "latest": "2026-12-04T12:11:22+00:00",
-      "first": "2026-12-04T12:11:22+00:00",
-      "refs": [
-        {
-          "source": "Magzter",
-          "title": "Cambodia’s economic turmoil takes a toll on regional commerce",
-          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNdElUdFlQTTFXSVlUR01qVmh4QThmYXJKYkxmYUdXb0RrLVA3QU1OYmpCNnFzc3FwTW9MOXhiNFFVai1ZQmpyOWlib0RzTHFORXdncllQODg1OEV3NUZqQjJ5dWRVc2pHd1Zad3JZODg4WUpxbTY5Z2Y5N0o2UDY5a2JnS3hhRDlTeDhvN1pDWGhpSzlOVjVOY3kzNklTMExnNlotUHdmR0xMeHBDWFNYMEJxb3JmYkx4TE9MRQ?oc=5",
-          "weak": true
-        },
-        {
-          "source": "Asia News Network",
-          "title": "From 7-Eleven exits to factory closures: How Cambodia’s economic turmoil affects regional commerce",
-          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQSXhhVVFFamtCbXVuWm1BOEd5QXkzV215YjZrZ3drVXRGMzBEMVQ4b1JTMUIwVnN3YlhzaGg0X0NpMHdDeWpkcmRLSEhrSHI0WmVjcEVHUG1RVGJWYUx4Z21SVVZNWVhUZEs0VVdNa1N3MHFmSnhOQWxrOUNkaEdsOF94Y2V1SmlsdXRDUk9DdXFiV2xxTURHZE9KME1OTDBVY29TdGZxVFhXclJFdEFYQlEwTE9kQmVlTk5PN2JaRQ?oc=5"
-        },
-        {
-          "source": "The Star",
-          "title": "From 7-Eleven exits to factory closures: How Cambodia’s economic turmoil affects regional commerce",
-          "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQNWRKNVR1Q082ZnJfWXl3TjhZR280QlVvT3NKNjdNdjZXUXdxenZ2YTFOWG1vamN3SHNoN3RZR3ItMmdnT215a1N4cmhqVS1FVFJ5dFVjSDhpU2JEc2V6UVlkbzNnSE1zenRZTlQ4RWFZRnM1dm43OW1sc1gyVGVmb2V5RXRLM0hucXYxMEZyQ2RaWnNPNGlJQjFxMDZtblZmYUlmdFhOYy1NVDZPckdhM0R0WG9sYTNTTE5hZ3NCNzZOeTZuU0F6WEI0dXQyRWhHMWc5dnA1ejFIYWR5QlNXa1hSNzJodzFVUkJ4Y3NHSmM?oc=5"
-        },
-        {
-          "source": "The Straits Times",
-          "title": "From 7-Eleven exits to factory closures: How Cambodia’s economic turmoil affects regional commerce",
-          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNa0swamRla2xGNzIzaVRtSkhET05ISm0zbHViRE52SmtUcmxlNkZtcHJ2UU9kS05uS093YzhaZm82YW5WcDZNUzJ0U0RWRDB2a0VFTFV6SEliOTZ6MFpPUGY3VXRWVE5PZmZ6VGVJUzRheEdWNkdGOTNnNzlfN2FScmF5N2JlamNRZWY2R0NwRTlRMHFmTFBIdnZFanRDdlZBWGtTZ3lfRnRDQmdiM0Zn?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "cambodia",
-      "global": false,
-      "title_km": "ផលលំបាកសេដ្ឋកិច្ចរបស់កម្ពុជាប៉ះពាល់ដល់ពាណិជ្ជកម្មក្នុងតំបន់ តាមរយៈការចាកចេញរបស់ 7-Eleven និងការបិទរោងចក្រ",
-      "title_en": "Cambodia's Economic Turmoil Affects Regional Commerce Through 7-Eleven Exits and Factory Closures",
-      "brief_km": "សារព័ត៌មាននានាបានរាយការណ៍ថា ផលលំបាកសេដ្ឋកិច្ចនៅកម្ពុជាកំពុងជះឥទ្ធិពលដល់ពាណិជ្ជកម្មក្នុងតំបន់។ ព្រឹត្តិការណ៍ទាំងនេះរួមមានចាប់ពីការចាកចេញរបស់ហាង 7-Eleven រហូតដល់ការបិទទ្វាររោងចក្រ។ ស្ថាប័នព័ត៌មានទាំងនោះបានរៀបរាប់អំពីរបៀបដែលផលលំបាកសេដ្ឋកិច្ចរបស់កម្ពុជាប៉ះពាល់ដល់ពាណិជ្ជកម្មក្នុងតំបន់។ មិនទាន់មានការរាយការណ៍អំពីការភ្ជាប់ទំនាក់ទំនងផ្ទាល់ចំពោះប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅក្នុងប្រភពទាំងនេះនៅឡើយទេ។",
-      "brief_en": "News outlets reported that Cambodia's economic turmoil is affecting regional commerce. The situation includes events ranging from 7-Eleven exits to factory closures. The outlets highlighted how Cambodia's economic turmoil impacts commercial activities in the region. There is no direct link to specific impacts on people in Cambodia or Southeast Asia reported yet in the provided text.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-04T15:25:59+00:00",
-      "photo_words": "factory closure",
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1498811008858-d95a730b2ffc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8ZmFjdG9yeSUyMGNsb3N1cmV8ZW58MXwwfHx8MTc5NjQ0MzMyNHww&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/sorry-were-closed-signage-hanged-on-glass-door-C8jNJslQM3A?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Tim Mossholder",
-        "author_page": "https://unsplash.com/@timmossholder?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "Sorry we're closed signage hanged on glass door",
-        "kind": "topic",
-        "words": "factory closure",
-        "v": 5
-      }
-    },
-    {
-      "key": "87bafe60e1",
-      "lang": "en",
-      "title": "MAS issues statement on cybersecurity incidents at Azalea Investment Management and UOB Kay Hian",
-      "outlets": 8,
-      "topics": [
-        "invest"
-      ],
-      "countries": [],
-      "official": false,
-      "latest": "2026-12-04T12:00:47+00:00",
-      "first": "2026-12-04T02:54:40+00:00",
-      "refs": [
-        {
-          "source": "FX News Group",
-          "title": "MAS issues statement on cybersecurity incidents at Azalea Investment Management and UOB Kay Hian",
-          "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQak41Zi1qSnNBejRkVUFNQWg2UEdnRENQUWk1TFFlMHF5YU1ZNnptWHNVY2dZaVFfQ29yMzlaT1NuNlJlVnN6a1B6aXZVeHNrY0hyOHJRNmxqQnhSYVZQU1llbUdmLUl6b3g0cEFYaFlkY0RMX0hLWk0wMnljWWFqTG5aOXlpSWJJRHotZU4xYTItNFhJRzNNOVk4ZEpONTdpbWVfdHlwSnB5R0V2cVdzc182WWx2YXlOdGNNVldrZ2x0V1ZWSGh5U0ZRSjZGU1YzaDktMlJueEhaVjg?oc=5"
-        },
-        {
-          "source": "Fintech Singapore",
-          "title": "MAS Raises Cyber Alert After Breaches at Azalea and UOB Kay Hian",
-          "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOUlJVaU9EckF6SWNGWUh5ck9ieFVNU3F3c2N5TzdiczVWdEFtOEEyQkhPaEhTaTVONUVhQkc0TEpWTkdRWG9DUWxZM2NQemh4a1Ryeml2cW01WjBuWnBXSHhkNlE4V3FvTktDUkZ5LWJwMEhneDZ3MzEwMlYwd240YVluYXhUWFB1eUE?oc=5"
-        },
-        {
-          "source": "CNA",
-          "title": "About 85,000 people may have been affected by a data breach at UOB Kay Hian. Azalea Investment Management was also hit by a cyber incident.",
-          "link": "https://t.me/cnalatest/23445",
-          "snip": "MAS says customers' assets remain safe, but urges vigilance against scams: https://cna.asia/4AjCYcj"
-        },
-        {
-          "source": "联合早报",
-          "title": "Azalea Investment Management hit by cybersecurity incident; about 87,000 users’ data affected",
-          "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNODFCUzl1TjRzMGV5Vk96V1NUY011aEVuZTQzX0tYUXgtcEp2YTY4UFRaUVFwQU1Rbmt4RFFrTHVxM3hSak02ZnFRY3k0MDhqRlVESFVqNFJET2IyYUNfekxqQjJOZElCRTg4VjRrTm1mLUVqU0Y3WG1RY3FwLVRzUy1HbHdxbFdNNFVpS2ZzMFZKazhOV3lmNzdmdTl5LUpiY05LbERScDBMMDRyejh3Uy1kVGllZk9YM3ZWMnZBQUVXcVlWOFI5a3NqZVB5RzFENDg5OFBDNUNoTXBhYUlhTjJucGhNV3o5ZjFV?oc=5"
-        },
-        {
-          "source": "The Business Times",
-          "title": "Azalea Investment Management hit by cybersecurity incident, about 87,000 users' data affected",
-          "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOMGJ1YVdvMjZTalFjc2lkOTlXZkx6cEc2REt1cDhmeno3Vk9LbHp6c2lHUkYyTmx0U2hIbzh6RGYwX0ZYbUFMNlFhSFhWTE10UndLT1VjbnZKX193UnJPcGVrYVlGVUlSSXE5XzBINWN0NUdmREZLcVJXdl9udF9qcjgxNGNxX1dsYTRTaThja2RsdzJSdGJFdjdEU1BpbnFtcGkzenlkU3dqNEhwQkw1M3gyUmVSSnRocVJUd29ZaXRMSTZvenBQdGhR?oc=5"
-        },
-        {
-          "source": "The Straits Times",
-          "title": "About 172,000 users affected by separate data breaches at Azalea Investment Management, UOB Kay Hian",
-          "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQa2gwcGoycW1uSkw2eG9VTVp4NG9iWEJITk5jUzM5TEhNMlJGSFZYZk9zb0ZULW5uQXI3bTVCM2NZajRXc1FCbnpmV1h1Ym9qUElVRTZ3WUNZOWRlQzNCenlVLVZUaTdQVUQ1bk1kYkMxcEpnZEE3T0JDQXY0XzY3QUFhSUxMdU5TZno4aGluNWhIeEJoWm5fRFVOb3JBeS03ZUFFbEFTcUpSQ21iNGI2aWYydWVHNURvWExLd0lYMnYwbzZ1MFVvSw?oc=5"
-        },
-        {
-          "source": "TradingView",
-          "title": "Singapore MAS: Temasek's Azalea and UOB Kay Hian Assets Remain Safe After Cyber Incident",
-          "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNS3JuV0xXNTEwcGpqaVY0SWJ2VHlvUWVURENEX3hSU2JncnlOU25GVlRVY1RhWGRwaGlTNFR4Qy0xdHExN0dEYy1LYjBCdDJTOXFUTmNxWHRmMkFlclFwOHM3dmVzMnduMjF1QWExVmNjMXp5RFZtSnJFWWN1azZPMmxZb01MbGEyTGhwLURhaU9kYktSYkZDRi0ycW9ZMGF5bktpaXhyd0R6TEJCd1A0VlVvRGRGcklESVBNNUV0OElFTm1rUEktQWVOZml0cENqTUloNUVWRXJiek92b3dvXy1lN00?oc=5",
-          "weak": true
-        },
-        {
-          "source": "AsiaOne.com",
-          "title": "UOB Kay Hian, Azalea cyberattacks: Financial sector put on heightened alert, says MAS, Singapore News",
-          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPWTJ3T2VtQkNTT3lHYWZIeXVRTmhRLUp5RDdPeHFxNk5VWnFsVG9mNHp5cDk5MWFaM2ZpMTE2WFR3N2hnbzlsb3BiQ243Ulp6cFJBNDBtUWg0R1R4V0VkOXdra0tUU2E0Zkt5OXhiaWdtMUJpVVA1eE1qVVFIeXY3TnRZcnEzWEV5RnVlRExUSElOMUhyM2hPMk1PRUpSZzc3eDVF?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "western",
-      "global": true,
-      "merged": [
-        "96ebcf85f5"
-      ],
-      "updated": "2026-12-04T12:00:47+00:00",
-      "title_km": "MAS ដំឡើងការប្រុងប្រយ័ត្នផ្នែកសាយប័រ បន្ទាប់ពីមានការលេចធ្លាយទិន្នន័យនៅ UOB Kay Hian និង Azalea Investment Management",
-      "title_en": "MAS Raises Cyber Alert After Data Breaches at UOB Kay Hian and Azalea Investment Management",
-      "brief_km": "ក្រុមហ៊ុន UOB Kay Hian និង Azalea Investment Management នៅប្រទេសសិង្ហបុរី ត្រូវបានរងផលប៉ះពាល់ដោយសារឧប្បត្តិហេតុសាយប័រ និងការលេចធ្លាយទិន្នន័យដាច់ដោយឡែកពីគ្នា។ ការលេចធ្លាយទិន្នន័យនៅ UOB Kay Hian អាចប៉ះពាល់ដល់អតិថិជនប្រមាណ 85,000 នាក់ ខណៈអ្នកប្រើប្រាស់ប្រមាណ 87,000 នាក់ត្រូវបានប៉ះពាល់នៅ Azalea Investment Management ដែលធ្វើឱ្យចំនួនអ្នកប្រើប្រាស់សរុបមានប្រមាណ 172,000 នាក់។ MAS បានដាក់វិស័យហិរញ្ញវត្ថុឱ្យស្ថិតក្នុងការប្រុងប្រយ័ត្នខ្ពស់ ដោយបញ្ជាក់ថាទ្រព្យសកម្មរបស់អតិថិជននៅតែមានសុវត្ថិភាព ប៉ុន្តែបានတိုက်တွန်းឱ្យមានការប្រុងប្រយ័ត្នប្រឆាំងនឹងការឆបោក។ មិនទាន់មានសេចក្តីរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ជាមួយកម្ពុជា ឬតំបន់នៅឡើយទេ។",
-      "brief_en": "UOB Kay Hian and Azalea Investment Management in Singapore were hit by separate cybersecurity incidents and data breaches. The data breach at UOB Kay Hian may have affected about 85,000 clients, while about 87,000 users were affected at Azalea Investment Management, affecting about 172,000 users in total. MAS placed the financial sector on heightened cyber alert and stated that customers' assets remain safe, while urging vigilance against scams. There is no direct link to Cambodia or the region reported yet.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-04T06:34:10+00:00",
-      "photo_tried": 5,
-      "photo_words": "cyber security lock",
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1614064641938-3bbee52942c7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8Y3liZXIlMjBzZWN1cml0eSUyMGxvY2t8ZW58MXwwfHx8MTc5NjUyNjUyMnww&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/red-padlock-on-black-computer-keyboard-mT7lXZPjk7U?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "FlyD",
-        "author_page": "https://unsplash.com/@flyd2069?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "red padlock on black computer keyboard",
-        "kind": "topic",
-        "words": "cyber security lock",
-        "v": 5
-      }
     }
   ],
-  "new": 3
+  "new": 7
 }
