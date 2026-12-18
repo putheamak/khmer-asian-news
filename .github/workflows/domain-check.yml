@@ -31,3 +31,8 @@ jobs:
           done
           echo "MEDIA /m/x $(curl -s -o /dev/null -w '%{http_code} %{content_type}' --max-time 20 https://taprom.com/m/nothing-here.jpg) (a 404 from the post server is right; the site's 404 page is not)"
           echo "SITEAPI $(curl -s --max-time 20 "https://taprom.com/?x=$RANDOM" | grep -c 'location.hostname==="taprom.com"?location.origin') (1 = the page on taprom.com uses its own address for the post server)"
+          # UPDCHECK (18 Dec, Mak: the installed app stays on an old version): which version does each address give?
+          for u in "https://taprom.com/" "https://taprom.com/?a=$RANDOM" "https://taprom.com/index.html" "https://taprom.com/version.json" "https://taprom.com/sw.js" "https://taprom.com/manifest.webmanifest"; do
+            curl -s -A "Mozilla/5.0" -H "Cache-Control: no-cache" --max-time 20 -D /tmp/h -o /tmp/b "$u"
+            echo "UPD $u | $(head -1 /tmp/h | tr -d '\r') | $(grep -iE '^(cf-cache-status|cache-control|age|location):' /tmp/h | tr -d '\r' | tr '\n' ' ') | build: $(grep -o 'const BUILD="[^"]*"' /tmp/b | head -1) $(grep -o '"v":"[^"]*"' /tmp/b | head -1)"
+          done
