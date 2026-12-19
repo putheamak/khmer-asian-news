@@ -21,7 +21,9 @@ with sync_playwright() as p:
         pg.on("pageerror", lambda e: errs.append(str(e)[:160]))
         def route(r):
             u = r.request.url
-            if "/api/fb?" in u: return r.fulfill(content_type="application/json", body=json.dumps({"thumb": "http://localhost:8000/icon-192.png", "w": 1280, "h": 720, "title": "t"}))
+            if "/api/fb?" in u: return r.fulfill(content_type="application/json", body=json.dumps({"thumb": "http://localhost:8000/slowthumb.png", "w": 720, "h": 1280, "title": "t"}))
+            if u.endswith("/slowthumb.png"):   # a phone network: the picture comes 0.4 s later, never from the cache
+                import time as _t; _t.sleep(.4); return r.fulfill(path=DOCS + "/icon-192.png", content_type="image/png", headers={"Cache-Control": "no-store"})
             if u.endswith("/clip.mp4"): return r.fulfill(path="/tmp/clip.mp4", content_type="video/mp4")
             if u.startswith(LIVE): return r.fulfill(response=r.fetch(url=LOCAL + u[len(LIVE):]))
             if u.startswith("http://localhost:8000"): return r.continue_()
@@ -50,13 +52,27 @@ with sync_playwright() as p:
         chk("uploaded video playing", pg.evaluate("()=>!document.getElementById('tv').paused"))
         pg.evaluate("()=>scrollBy(0,3000)"); pg.wait_for_timeout(1200)
         chk("scrolled away → paused", pg.evaluate("()=>document.getElementById('tv').paused"))
-        # a Facebook player (simple frame) scrolled away → back to its picture with ▶
-        pg.evaluate("""()=>{const a=document.querySelector('#col article');a.insertAdjacentHTML('beforeend','<div class="fbx" id="tfb"><button class="ttb fbc" data-a="fbplay" data-l="https://www.facebook.com/watch/?v=1" style="width:300px;height:170px;display:block"></button></div>');
-          scrollTo(0,a.getBoundingClientRect().top+scrollY-60)}"""); pg.wait_for_timeout(400)
-        pg.evaluate("()=>fbPlay?0:0") if False else None
+        # a real Facebook post of the feed (card from /api/fb), played, then scrolled away
+        pg.evaluate("()=>document.querySelector('.ni[data-view=home]').click()"); pg.wait_for_timeout(800)
+        pg.evaluate("()=>document.querySelector('[data-feed=latest]').click()"); pg.wait_for_timeout(1500)
+        for _ in range(30):
+            if pg.evaluate("()=>!!document.querySelector('.fbx .fbc img:not([hidden])')"): break
+            pg.evaluate("()=>scrollBy(0,700)"); pg.wait_for_timeout(400)
+        pg.evaluate("()=>{const c=document.querySelector('.fbx .fbc');c.closest('.fbx').id='tfb';const b=c.closest('.fbx');scrollTo(0,b.getBoundingClientRect().top+scrollY-120)}"); pg.wait_for_timeout(500)
         pg.click("#tfb .fbc"); pg.wait_for_timeout(800)
         clip = pg.evaluate("()=>{const s=document.querySelector('#tfb .fbs'),f=s&&s.querySelector('iframe');if(!f)return null;const a=s.getBoundingClientRect(),c=f.getBoundingClientRect();return {box:[a.width,a.height],frame:[c.width,c.height],overflow:getComputedStyle(s).overflow,bg:getComputedStyle(s).backgroundColor}}")
         chk("Facebook frame 1 px bigger inside a clipped black box", bool(clip) and clip["frame"][0] == clip["box"][0] + 2 and clip["overflow"] == "hidden" and clip["bg"] == "rgb(0, 0, 0)", clip)
+        # scroll DOWN until the player is mostly above the screen, recording every frame from before the scroll (20 Dec)
+        before = pg.evaluate("()=>({h:document.getElementById('tfb').offsetHeight})")
+        res = pg.evaluate("""()=>new Promise(r=>{const b=document.getElementById('tfb'),n=b.closest('article').nextElementSibling;let k=0,blank=0,hs=new Set(),tops=[];
+          (function f(){if(k===3)scrollTo(0,b.getBoundingClientRect().bottom+scrollY-90);
+            hs.add(b.offsetHeight);if(k>3)tops.push(Math.round(n.getBoundingClientRect().top));
+            const c=b.querySelector('.fbc'),im=c&&c.querySelector('img'),fr=b.querySelector('iframe');
+            const seen=fr||(c&&im&&!im.hidden&&im.complete&&parseFloat(getComputedStyle(c).opacity)>.9&&parseFloat(getComputedStyle(b).opacity)>.9&&(!b.querySelector('.fbs')||true));
+            if(!seen)blank++;if(++k<120)requestAnimationFrame(f);else r({blank,heights:[...hs],moved:Math.max(...tops)-Math.min(...tops),stopped:!b.querySelector('iframe')})})()})""")
+        moves, blank = res["moved"], res["blank"]
+        after = pg.evaluate("()=>{const b=document.getElementById('tfb');return {h:b.offsetHeight,card:!!b.querySelector('.fbc'),frame:!!b.querySelector('iframe')}}")
+        chk("scrolling down: the stop does not move or flicker (no shake)", moves <= 1 and blank == 0 and len(res["heights"]) == 1 and res["stopped"], f"{res}")
         pg.evaluate("()=>scrollBy(0,3000)"); pg.wait_for_timeout(1200)
         chk("Facebook scrolled away → stopped, picture with ▶ again", pg.evaluate("()=>!!document.querySelector('#tfb .fbc')&&!document.querySelector('#tfb iframe')"))
         chk("page errors", not errs, errs)

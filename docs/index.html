@@ -1735,9 +1735,10 @@ function fbCard(el,link){el.removeAttribute("data-auto");el.classList.remove("re
 /* 19 Dec (Mak: a thin white line at the edge of videos, sometimes across, sometimes down): the browser rounds the frame to
    part of a pixel and Facebook's own light page shows through at the edge. The frame is now drawn 1 px bigger on every
    side inside a black box with rounded corners that cuts the extra off — no line, in the post and in full screen. */
-function fbPlay(el){const b=el.querySelector(".fbc");if(!b)return false;const link=b.dataset.l,R=b.getBoundingClientRect(),w=Math.round(R.width),h=Math.round(R.height);
- el.dataset.fl=link;
- el.innerHTML=`<div class="fbs fbclip" style="width:${w}px;height:${h}px"><iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(link)}&show_text=false&autoplay=true&allowfullscreen=true&width=${Math.max(220,w+2)}&height=${h+2}" width="${w+2}" height="${h+2}" style="border:0;display:block;width:${w+2}px;height:${h+2}px;margin:-1px;background:#000" scrolling="no" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen" allowfullscreen title="Facebook"></iframe></div>`;
+function fbPlay(el){const b=el.querySelector(".fbc");if(!b)return false;if(el.querySelector(".fbs"))return true;const link=b.dataset.l,R=b.getBoundingClientRect(),w=Math.round(R.width),h=Math.round(R.height);
+ // 20 Dec: the picture card STAYS (hidden) under the player, so stopping shows the very same loaded picture again in one step
+ el.dataset.fl=link;b.style.display="none";
+ el.insertAdjacentHTML("beforeend",`<div class="fbs fbclip" style="width:${w}px;height:${h}px"><iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(link)}&show_text=false&autoplay=true&allowfullscreen=true&width=${Math.max(220,w+2)}&height=${h+2}" width="${w+2}" height="${h+2}" style="border:0;display:block;width:${w+2}px;height:${h+2}px;margin:-1px;background:#000" scrolling="no" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen" allowfullscreen title="Facebook"></iframe></div>`);
  el.classList.add("ready");return true}
 // Facebook will not draw a post narrower than 350 px. On small phones (320–349 px wide) the post is drawn at 350 and
 // shrunk to fit, so it is never cut off and stays centred (Mak, 6 Dec). Reels stay upright (at most 380 wide).
@@ -1868,8 +1869,13 @@ function pauseOut(x){try{
  if(/archive\.org\/embed/.test(src)){wStop();return}   // a Watch-tonight film cannot be paused from outside: stopped
  if(/tiktok\.com\/player\/v1/.test(src)){f.contentWindow.postMessage({"x-tiktok-player":true,type:"pause",value:null},"*");return}
  const fb=f.closest(".fbx");if(fb&&fb.__fbp){fb.__fbp.pause();return}
- if(fb&&fb.dataset.fl&&/plugins\/video\.php/.test(src)){PLAYIO.unobserve(f);fbCard(fb,fb.dataset.fl);return}
+ if(fb&&fb.dataset.fl&&/plugins\/video\.php/.test(src)){PLAYIO.unobserve(f);fbBack(fb);return}
 }catch(e){}}
+/* 20 Dec (Mak's video: stopping while scrolling DOWN made the page "shake"): the stopped Facebook player went back through
+   fbCard, which rebuilt the card from nothing — a moment of another height (and black) just above the screen, so
+   everything below jumped. Now the very same picture card is put back, in the same size box, in one step: no movement. */
+function fbBack(fb){const c=fb.querySelector(".fbc"),p=fb.querySelector(".fbs");if(!c){fbCard(fb,fb.dataset.fl);return}
+ c.style.display="";if(p)p.remove();fb.classList.add("ready")}
 function watchPlayers(){document.querySelectorAll(".umedia video,iframe.emf.v,.fbx .fbs iframe,.fbx .ttl iframe,.wplay.on iframe").forEach(f=>{if(!f.dataset.pw){f.dataset.pw=1;PLAYIO.observe(f)}})}
 document.addEventListener("play",e=>{if(e.target.tagName==="VIDEO"){watchPlayers();document.querySelectorAll(".umedia video").forEach(v=>{if(v!==e.target&&!v.paused)v.pause()})}},true);
 let PWRAF=0;   // checked at most once per frame (speed rule)

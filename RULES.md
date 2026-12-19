@@ -1170,3 +1170,7 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   videos and stops players, puts in waiting new posts and goes to the top (before, Home kept the hashtag). Pressed again at
   the top of Home it fetches the newest (a new version switches in) and says «ទាន់សម័យហើយ».
 - Checks: tools/local/check_context_players.py (phone 412 + tablet 800). Start-up unchanged (1372 → 1342 ms, 524 → 523 ms).
+- FIX (20 Dec, Mak's video: scrolling DOWN past a playing Facebook video, the page "shook" when it stopped): the stop
+  rebuilt the picture card from nothing, which on a phone briefly had another height just above the screen, so the page
+  jumped. RULE: a Facebook video's picture card stays in the page, hidden under the player, while it plays; stopping
+  removes the player and shows the same card again in one step — same height, already loaded, nothing moves.
