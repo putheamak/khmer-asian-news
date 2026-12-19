@@ -16,8 +16,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install playwright pillow && python -m playwright install --with-deps chromium
-      - run: python tools/player_lab.py
+      - run: pip install playwright pillow && python -m playwright install --with-deps chromium chrome
+      - run: python tools/player_lab2.py
       - name: Keep the pictures on the lab-shots branch (overwritten each time)
         if: ${{ !cancelled() }}
         run: |
