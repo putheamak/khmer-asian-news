@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width'><body style='margin:0;background:#0f1730'>
+<button id=go style='font-size:22px;margin:10px'>▶</button><div id=box style='width:380px;margin:10px'></div><div style='height:3000px'></div>
+<div id=fb-root></div><script>window.R={log:[]};window.fbAsyncInit=function(){FB.init({xfbml:false,version:'v19.0'});
+FB.Event.subscribe('xfbml.ready',function(m){if(m.type==='video'){window.PL=m.instance;R.ready=true;
+ ['startedPlaying','paused','finishedPlaying','error'].forEach(function(ev){PL.subscribe(ev,function(){R.log.push(ev)})});}})};
+function load(l){document.getElementById('box').innerHTML='<div class="fb-video" data-href="'+l+'" data-width="380" data-allowfullscreen="true"></div>';FB.XFBML.parse(document.getElementById('box'))}
+document.getElementById('go').onclick=function(){PL.play();PL.unmute()};
+</script><script async defer src='https://connect.facebook.net/en_US/sdk.js'></script>
