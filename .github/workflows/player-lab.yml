@@ -1,0 +1,26 @@
+name: Player lab (read only)
+
+# 19 Dec: real Facebook video players in a real browser (white edge line, filling a bigger box, sound after a tap).
+# Saves pictures and numbers on the lab-shots branch. Changes nothing on the site.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright pillow && python -m playwright install --with-deps chromium
+      - run: python tools/player_lab.py
+      - name: Keep the pictures on the lab-shots branch (overwritten each time)
+        if: ${{ !cancelled() }}
+        run: |
+          cd lab && git init -q -b lab-shots && git add -A
+          git -c user.name="player lab" -c user.email="actions@github.com" commit -qm "Player lab"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" lab-shots
