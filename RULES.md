@@ -1148,3 +1148,25 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   The live site was checked: "/" and version.json give the same version, Cloudflare does not cache the page.
   Lesson (18 Dec): a variable read by code that runs while the page starts must exist before it (NEWVER → var); the
   test with the offline copy on caught a start-up crash before it was published.
+
+## 19 Dec 23:25 (Mak) — STANDARD for videos and for "where am I" on phones and tablets
+- RULE (video edges): no white line at any edge of a video box. Cause: the browser rounds the frame to part of a pixel and
+  Facebook's own light page shows through. Every Facebook player is drawn 1 px bigger on every side inside a black box
+  with rounded corners that cuts the extra off (`.fbclip`; the frame's max-width is lifted so the right edge is covered
+  too), in the post and in full screen.
+- RULE (full screen fills the screen): an ordinary (not reel) Facebook video is 16:9 inside a card shaped like the post's
+  picture; in full screen the 16:9 video itself is fitted to the screen and Facebook's black bands are cut off. Reels and
+  tall videos are fitted whole. (A Facebook player cannot be measured from outside; checked by sizes, not on Facebook.)
+- RULE (sound): after a tap on ▶ the video plays WITH sound where the platform allows it — YouTube (posts, Watch tonight)
+  and our own uploaded videos do. Facebook's simple player starts muted by Facebook's own rule for videos that start
+  themselves; its JavaScript player accepted "unmute" but would not start from our tap in the lab (Player lab, 19 Dec,
+  real Chrome), so Facebook stays as it is (one tap on Facebook's speaker) — no extra loading.
+- RULE (scroll away = pause, like Facebook): a playing video that goes less than a third on screen is paused — our own
+  videos and YouTube/TikTok by their player's pause; a Facebook video and a Watch-tonight film (cannot be paused from
+  outside) go back to their picture with ▶. Not while a video is in full screen. Starting one of our videos pauses the others.
+- RULE (where am I): a hashtag, search words or a topic always show (1) in the title at the top (e.g. "#SvayRieng") and
+  (2) in a bar above the results «ការផុសដែលមានស្លាកនេះ» with «✕ ទំព័រដើម». Tapping a hashtag never opens the keyboard.
+- RULE (Home = fresh start): the Home button always clears hashtag/search/topic and an open post, closes full-screen
+  videos and stops players, puts in waiting new posts and goes to the top (before, Home kept the hashtag). Pressed again at
+  the top of Home it fetches the newest (a new version switches in) and says «ទាន់សម័យហើយ».
+- Checks: tools/local/check_context_players.py (phone 412 + tablet 800). Start-up unchanged (1372 → 1342 ms, 524 → 523 ms).

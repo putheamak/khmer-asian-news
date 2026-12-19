@@ -144,6 +144,7 @@ a.eload{display:block;text-align:center;text-decoration:none}
 .skel .sa{width:44px;height:44px;border-radius:50%}.skel .sl{height:12px;margin:4px 0 10px;width:70%}.skel .sb{height:180px;border-radius:14px;margin-top:6px}
 @keyframes shim{0%{background-position:100% 50%}100%{background-position:0 50%}}@media(prefers-reduced-motion:reduce){.skel i{animation:none}}
 .more .skel{border:0}.tgembed[data-tg],.tgembed:not(.on){min-height:240px}.tgembed.on{min-height:0}
+.ctxbar{display:flex;align-items:center;gap:10px;margin:8px 12px 4px;padding:10px 12px;border:1px solid var(--blue);border-radius:14px;background:light-dark(#eef3ff,#16233f)}.ctxi{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font-weight:800}.ctxi svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2}.ctxt{flex:1;min-width:0;display:flex;flex-direction:column}.ctxt b{overflow-wrap:anywhere;color:var(--blue);font-size:1.05em}.ctxt small{color:var(--mute)}.ctxbar .pbtn{flex:none;white-space:nowrap}
 .newpill{position:fixed;left:50%;top:72px;transform:translate(-50%,-20px);opacity:0;pointer-events:none;z-index:8;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:9px 18px;font:inherit;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.25);transition:all .25s}
 .newpill.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .ytl{position:relative;width:100%;aspect-ratio:16/9;background:#000}.ytl>.ythumb{position:absolute;inset:0;width:100%;height:100%;padding:0}.ytl iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
@@ -506,7 +507,7 @@ body.byxon .toast{bottom:auto;top:max(64px,calc(env(safe-area-inset-top) + 56px)
 aside .smode{display:none}aside .rsearch.open+.smode{display:flex;margin:-6px 0 14px}
 .ttb.fbc{width:100%;aspect-ratio:16/9}.ttb.fbc.tall{width:min(100%,340px)}.ttb.fbc img{object-fit:cover}
 .ttb.fbc .fbt{position:absolute;top:8px;left:8px;background:#1877F2;color:#fff;font:700 12px/1 system-ui,sans-serif;padding:4px 7px;border-radius:6px}
-.fbx.fbcd{padding:8px 10px}.fbx.fbcd .fbs{margin:0 auto}
+.fbx.fbcd{padding:8px 10px}.fbx.fbcd .fbs{margin:0 auto}.fbclip{overflow:hidden;border-radius:10px;background:#000;isolation:isolate}.fbclip>iframe{max-width:none!important;max-height:none!important}.fbx.vfs{background:#000;overflow:hidden!important}.fbx.vfs .fbclip{border-radius:0}
 .ttl{position:absolute;left:0;right:0;top:8px;display:flex;justify-content:center;opacity:0;transition:opacity .3s;pointer-events:none}
 .ttl.on{opacity:1;pointer-events:auto}.ttl iframe{width:min(100%,340px);aspect-ratio:9/16;height:auto;border:0;border-radius:10px;background:#000}
 .ttb:not(:has(img:not([hidden]))){background:radial-gradient(120% 80% at 30% 20%,#25F4EE33,transparent 60%),radial-gradient(120% 80% at 80% 90%,#FE2C5533,transparent 60%),#111}
@@ -660,7 +661,7 @@ mQueue:"រង់ចាំពិនិត្យ",mMembers:"សមាជិក",m
 mPosts:"ការផុស",mPend:"រង់ចាំ",mRem:"បានលុប",mRep:"របាយការណ៍",mCm:"មតិ",mJoined:"ចូលរួម",mMembersN:"សមាជិក",mNewToday:"ថ្មីថ្ងៃនេះ",
 mTrust:"ទុកចិត្ត",mUntrust:"ដកការទុកចិត្ត",mBan:"ហាមឃាត់",mUnban:"លើកការហាមឃាត់",mVerify:"ផ្ទៀងផ្ទាត់ជា",mUnverify:"ដកសញ្ញា",mDecline:"បដិសេធ",mNote:"កំណត់ចំណាំឯកជន (មានតែនិពន្ធនាយកឃើញ)",mAddNote:"បន្ថែមកំណត់ចំណាំ",
 mNotes:"កំណត់ចំណាំ",mLog:"ប្រវត្តិសកម្មភាព",mComments:"មតិយោបល់ចុងក្រោយ",mBack:"សមាជិកទាំងអស់",mNoAdult:"មិនទាន់បញ្ជាក់ ១៨+",mAdult:"បានបញ្ជាក់ ១៨+",mNone:"មិនមានទេ",mBanAsk:"ហាមឃាត់សមាជិកនេះ? ការផុសដែលរង់ចាំនឹងត្រូវលុប ហើយគេនឹងត្រូវចេញពីគណនី។",
-st_public:"បង្ហាញ",st_pending:"រង់ចាំ",st_removed:"បានលុប",upToDate:"ទាន់សម័យហើយ",bsdRead:"អានអត្ថបទពេញនៅ Bang Sport Daily",bsdAI:"សង្ខេបដោយ AI ពីអត្ថបទ Bang Sport Daily",rRevert:"ត្រឡប់ទៅអត្ថបទដើម",rHide:"លាក់រឿងនេះ",rEditT:"កែសម្រួលរឿងនេះ",rEditNote:"អត្ថបទរបស់អ្នកជំនួសអត្ថបទ AI ហើយរ៉ាដាលើកក្រោយមិនសរសេរជាន់ទេ។ ទុកប្រអប់ទទេ = ប្រើអត្ថបទដើម។",rSaved:"បានរក្សាទុក",rReverted:"បានត្រឡប់ទៅអត្ថបទដើម",rHidden:"បានលាក់រឿងនេះ",rUnhide:"បង្ហាញរឿងនេះវិញ",rUnhidden:"រឿងនេះបង្ហាញវិញហើយ",rHiddenEd:"បានលាក់ពីអ្នកអាន (មានតែអ្នកឃើញ)",newPosts:"ប៉ុស្តិ៍ថ្មី",pImport:"បញ្ចូលរូប/វីដេអូ",pAddHash:"បន្ថែម #",pAddLink:"ភ្ជាប់តំណ",pHashTip:"ឬវាយពាក្យរបស់អ្នកក្រោយ #",pUploading:"កំពុងបញ្ចូល",pRemoveFile:"ដកឯកសារចេញ",pVidBig:"វីដេអូធំពេក (អតិបរមា 50 MB)",pVidLong:"វីដេអូវែងពេក (អតិបរមា 3 នាទី)",pBadFile:"មិនអាចបើករូបនេះបានទេ",pNoStorage:"ការបញ្ចូលរូប/វីដេអូ មិនទាន់រួចរាល់នៅឡើយទេ",pLoading:"កំពុងបើក Facebook…",pPlaylist:"បញ្ជីវីដេអូ",
+st_public:"បង្ហាញ",st_pending:"រង់ចាំ",st_removed:"បានលុប",upToDate:"ទាន់សម័យហើយ",ctxTag:"ការផុសដែលមានស្លាកនេះ",ctxWords:"លទ្ធផលស្វែងរក",ctxTopic:"ព័ត៌មានតាមប្រធានបទនេះ",ctxHome:"ទំព័រដើម",bsdRead:"អានអត្ថបទពេញនៅ Bang Sport Daily",bsdAI:"សង្ខេបដោយ AI ពីអត្ថបទ Bang Sport Daily",rRevert:"ត្រឡប់ទៅអត្ថបទដើម",rHide:"លាក់រឿងនេះ",rEditT:"កែសម្រួលរឿងនេះ",rEditNote:"អត្ថបទរបស់អ្នកជំនួសអត្ថបទ AI ហើយរ៉ាដាលើកក្រោយមិនសរសេរជាន់ទេ។ ទុកប្រអប់ទទេ = ប្រើអត្ថបទដើម។",rSaved:"បានរក្សាទុក",rReverted:"បានត្រឡប់ទៅអត្ថបទដើម",rHidden:"បានលាក់រឿងនេះ",rUnhide:"បង្ហាញរឿងនេះវិញ",rUnhidden:"រឿងនេះបង្ហាញវិញហើយ",rHiddenEd:"បានលាក់ពីអ្នកអាន (មានតែអ្នកឃើញ)",newPosts:"ប៉ុស្តិ៍ថ្មី",pImport:"បញ្ចូលរូប/វីដេអូ",pAddHash:"បន្ថែម #",pAddLink:"ភ្ជាប់តំណ",pHashTip:"ឬវាយពាក្យរបស់អ្នកក្រោយ #",pUploading:"កំពុងបញ្ចូល",pRemoveFile:"ដកឯកសារចេញ",pVidBig:"វីដេអូធំពេក (អតិបរមា 50 MB)",pVidLong:"វីដេអូវែងពេក (អតិបរមា 3 នាទី)",pBadFile:"មិនអាចបើករូបនេះបានទេ",pNoStorage:"ការបញ្ចូលរូប/វីដេអូ មិនទាន់រួចរាល់នៅឡើយទេ",pLoading:"កំពុងបើក Facebook…",pPlaylist:"បញ្ជីវីដេអូ",
   pSignH:"ចូលគណនី ដើម្បីផុស",pSignP:"ចូលដោយប្រើ Telegram។ គណនី Telegram ភ្ជាប់នឹងលេខទូរស័ព្ទរបស់អ្នករួចហើយ ហើយយើងខ្ញុំមិនឃើញលេខទូរស័ព្ទរបស់អ្នកទេ។",
   pTestSign:"ចូលជាអ្នកសាកល្បង",pTestNote:"របៀបសាកល្បង៖ ការផុសរក្សាទុកតែក្នុងកម្មវិធីរុករកនេះប៉ុណ្ណោះ (ម៉ាស៊ីនមេមិនទាន់ដំណើរការ)",pSms:"លេខទូរស័ព្ទ + លេខកូដ SMS (ឆាប់ៗនេះ)",
   pPost:"ផុស",pWrite:"សរសេរ",pPhos:"ផុសពីបណ្តាញសង្គម",pNewPost:"សរសេរ",pEdit:"កែសម្រួល",pEdited:"បានកែ",pSaved:"បានរក្សាទុកការកែ",pMore:"ជម្រើសផ្សេងទៀត",pNewPhos:"ផុសពីបណ្តាញសង្គម",
@@ -690,7 +691,7 @@ mQueue:"Waiting",mMembers:"Members",mBadges:"Badge requests",mSearch:"Search nam
 mPosts:"posts",mPend:"waiting",mRem:"removed",mRep:"reports",mCm:"comments",mJoined:"Joined",mMembersN:"members",mNewToday:"new today",
 mTrust:"Trust",mUntrust:"Untrust",mBan:"Ban",mUnban:"Unban",mVerify:"Verify as",mUnverify:"Remove badge",mDecline:"Decline",mNote:"Private note (only editors see it)",mAddNote:"Add note",
 mNotes:"Notes",mLog:"Action log",mComments:"Latest comments",mBack:"All members",mNoAdult:"18+ not confirmed",mAdult:"18+ confirmed",mNone:"None",mBanAsk:"Ban this member? Waiting posts are removed and they are signed out.",
-st_public:"shown",st_pending:"waiting",st_removed:"removed",upToDate:"You're up to date",bsdRead:"Read the full article on Bang Sport Daily",bsdAI:"AI summary of the Bang Sport Daily article",rRevert:"Back to the original text",rHide:"Hide this story",rEditT:"Edit this story",rEditNote:"Your text replaces the AI text and the next radar run will not overwrite it. Leave a box empty to keep the original.",rSaved:"Saved",rReverted:"Original text restored",rHidden:"Story hidden",rUnhide:"Show this story again",rUnhidden:"Story is shown again",rHiddenEd:"Hidden from readers (only you see it)",newPosts:"New posts",pImport:"Import files",pAddHash:"Add #",pAddLink:"Add link",pHashTip:"or type your own word after #",pUploading:"Uploading",pRemoveFile:"Remove file",pVidBig:"Video too big (50 MB at most)",pVidLong:"Video too long (3 minutes at most)",pBadFile:"This photo could not be opened",pNoStorage:"Importing photos/videos is not ready yet",pLoading:"Opening Facebook…",pPlaylist:"playlist",
+st_public:"shown",st_pending:"waiting",st_removed:"removed",upToDate:"You're up to date",ctxTag:"Posts with this hashtag",ctxWords:"Search results",ctxTopic:"Posts on this topic",ctxHome:"Home",bsdRead:"Read the full article on Bang Sport Daily",bsdAI:"AI summary of the Bang Sport Daily article",rRevert:"Back to the original text",rHide:"Hide this story",rEditT:"Edit this story",rEditNote:"Your text replaces the AI text and the next radar run will not overwrite it. Leave a box empty to keep the original.",rSaved:"Saved",rReverted:"Original text restored",rHidden:"Story hidden",rUnhide:"Show this story again",rUnhidden:"Story is shown again",rHiddenEd:"Hidden from readers (only you see it)",newPosts:"New posts",pImport:"Import files",pAddHash:"Add #",pAddLink:"Add link",pHashTip:"or type your own word after #",pUploading:"Uploading",pRemoveFile:"Remove file",pVidBig:"Video too big (50 MB at most)",pVidLong:"Video too long (3 minutes at most)",pBadFile:"This photo could not be opened",pNoStorage:"Importing photos/videos is not ready yet",pLoading:"Opening Facebook…",pPlaylist:"playlist",
   pSignH:"Sign in to post",pSignP:"Sign in with Telegram. Your Telegram account is already tied to your phone number, and we never see your number.",
   pTestSign:"Sign in as a tester",pTestNote:"Test mode: posts are saved in this browser only (the server is not live yet)",pSms:"Phone number + SMS code (coming soon)",
   pPost:"Post",pWrite:"Write",pPhos:"ផុស from social",pNewPost:"New post",pEdit:"Edit",pEdited:"edited",pSaved:"Changes saved",pMore:"More options",pNewPhos:"ផុស from social",
@@ -930,7 +931,7 @@ function wCard(p){const id=esc(p.id);const when=p.published?ago(Date.parse(p.pub
  const ia=p.host==="archive";   // Hollywood classic from the Internet Archive (9 Dec)
  const inner=ia?(PLAYNOW===p.id?`<iframe src="https://archive.org/embed/${vid}?autoplay=1" title="${esc(p.title)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`
   :`<img class="wthumb" src="https://archive.org/services/img/${vid}" alt="" loading="lazy" decoding="async"><button class="wbtn" data-a="play" data-id="${id}" aria-label="${esc(t("wPlay"))}: ${esc(p.title)}"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button><div class="wt">${esc(p.title)}</div>`)
- :PLAYNOW===p.id?`<iframe src="https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&rel=0&playsinline=1&fs=1${aud(p)==="km"?"":"&cc_load_policy=1&cc_lang_pref=km&hl=km&enablejsapi=1"}"${aud(p)==="km"?"":' data-cc="1"'} title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen playsinline></iframe>`
+ :PLAYNOW===p.id?`<iframe src="https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&rel=0&playsinline=1&fs=1&enablejsapi=1${aud(p)==="km"?"":"&cc_load_policy=1&cc_lang_pref=km&hl=km&enablejsapi=1"}"${aud(p)==="km"?"":' data-cc="1"'} title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen playsinline></iframe>`
   :`<img class="wthumb" src="https://i.ytimg.com/vi/${vid}/hqdefault.jpg" alt="" loading="lazy" decoding="async"><div class="wprev" data-v="${vid}" aria-hidden="true"></div><button class="wbtn" data-a="play" data-id="${id}" aria-label="${esc(t("wPlay"))}: ${esc(p.title)}"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button><div class="wt">${label}${esc(p.title)}</div>`;
  const eps=ser?`<div class="eps" role="group" aria-label="${esc(t("wAvail").replace("{n}",p.episodes.length))}">${p.episodes.map(e=>`<button data-a="ep" data-s="${id}" data-n="${e.n}" aria-current="${e.n===cur}">${e.n}</button>`).join("")}${cur<p.episodes.length?`<button class="nx" data-a="ep" data-s="${id}" data-n="${cur+1}">${esc(t("wNext"))}</button>`:""}</div><div class="wmeta"><span>${esc(t("wAvail").replace("{n}",p.episodes.length))}</span>${p.complete?`<span class="kbadge" style="background:#0a2f9e">${esc(t("wDone"))}</span>`:""}</div>`:"";
  return `<article class="wcard" id="wc-${id}"><div class="wplay${PLAYNOW===p.id?" on":""}" id="wp-${id}">${inner}</div>${eps}<div class="wmeta"><b>${esc(p.title)}</b><span>${FLAG[p.country]||""} ${esc(p.channel)}</span>${p.kind==="trailer"?`<span>· ${esc(t("wCinema"))}</span>`:""}${p.khmer_made?`<span class="kbadge">${esc(t("wKhmer"))}</span>`:""}${badges(p)}${when?`<span>· ${esc(when)}</span>`:""}<a href="${ser?"https://www.youtube.com/watch?v="+vid:esc(p.link)}" rel="noopener" target="_blank">${esc(t(ia?"wOnIA":"wOnYT"))} ↗</a></div></article>`}
@@ -1731,8 +1732,12 @@ function fbCard(el,link){el.removeAttribute("data-auto");el.classList.remove("re
    if(!(d.w&&d.h)&&img.naturalWidth&&img.naturalHeight){const nr=`${img.naturalWidth}/${img.naturalHeight}`;if(nr!==b.style.aspectRatio.replace(/\s/g,"")){   // shape from the picture itself
     b.style.aspectRatio=nr;b.classList.toggle("tall",img.naturalWidth<img.naturalHeight*.9)}fbShape(link,nr)}};img.onerror=()=>{if(el.querySelector(".fbc"))fbEmbed(el,link)};img.src=d.thumb});
  setTimeout(()=>el.classList.add("ready"),6000)}
+/* 19 Dec (Mak: a thin white line at the edge of videos, sometimes across, sometimes down): the browser rounds the frame to
+   part of a pixel and Facebook's own light page shows through at the edge. The frame is now drawn 1 px bigger on every
+   side inside a black box with rounded corners that cuts the extra off — no line, in the post and in full screen. */
 function fbPlay(el){const b=el.querySelector(".fbc");if(!b)return false;const link=b.dataset.l,R=b.getBoundingClientRect(),w=Math.round(R.width),h=Math.round(R.height);
- el.innerHTML=`<div class="fbs" style="width:${w}px"><iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(link)}&show_text=false&autoplay=true&allowfullscreen=true&width=${Math.max(220,w)}&height=${h}" width="${w}" height="${h}" style="border:0;display:block;width:${w}px;height:${h}px;border-radius:10px;background:#000" scrolling="no" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen" allowfullscreen title="Facebook"></iframe></div>`;
+ el.dataset.fl=link;
+ el.innerHTML=`<div class="fbs fbclip" style="width:${w}px;height:${h}px"><iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(link)}&show_text=false&autoplay=true&allowfullscreen=true&width=${Math.max(220,w+2)}&height=${h+2}" width="${w+2}" height="${h+2}" style="border:0;display:block;width:${w+2}px;height:${h+2}px;margin:-1px;background:#000" scrolling="no" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen" allowfullscreen title="Facebook"></iframe></div>`;
  el.classList.add("ready");return true}
 // Facebook will not draw a post narrower than 350 px. On small phones (320–349 px wide) the post is drawn at 350 and
 // shrunk to fit, so it is never cut off and stays centred (Mak, 6 Dec). Reels stay upright (at most 380 wide).
@@ -1850,6 +1855,25 @@ function ttLoad(el,auto){const b=el.querySelector(".ttb");if(!b||el.querySelecto
  el.style.position="relative";b.insertAdjacentHTML("afterend",`<div class="ttl">${ttFrame(id,auto)}</div>`);
  const L=el.querySelector(".ttl"),f=L.querySelector("iframe");const show=()=>{L.classList.add("on");b.style.visibility="hidden"};
  f.addEventListener("load",()=>setTimeout(show,300));setTimeout(show,8000)}
+/* PLAYWATCH (19 Dec, Mak: "like Facebook, a playing video stops once you scroll away from it"): every player that a reader
+   started is watched; when less than a third of it is on screen it is paused — our own videos, YouTube (posts, Watch
+   tonight) and TikTok by their player's pause; a Facebook video by Facebook's player when it is the JavaScript player,
+   otherwise it goes back to its picture with ▶ (Facebook's simple frame cannot be paused from outside). Not while a
+   video is in full screen. */
+const PLAYIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio<.34&&!document.querySelector(".fbx.vfs")&&!document.getElementById("byx"))pauseOut(e.target)}),{threshold:[0,.34]});
+function pauseOut(x){try{
+ if(x.tagName==="VIDEO"){if(!x.paused)x.pause();return}
+ const f=x.tagName==="IFRAME"?x:x.querySelector("iframe");if(!f)return;const src=f.src||"";
+ if(/youtube(-nocookie)?\.com\/embed/.test(src)){f.contentWindow.postMessage(JSON.stringify({event:"command",func:"pauseVideo",args:[]}),"*");return}
+ if(/archive\.org\/embed/.test(src)){wStop();return}   // a Watch-tonight film cannot be paused from outside: stopped
+ if(/tiktok\.com\/player\/v1/.test(src)){f.contentWindow.postMessage({"x-tiktok-player":true,type:"pause",value:null},"*");return}
+ const fb=f.closest(".fbx");if(fb&&fb.__fbp){fb.__fbp.pause();return}
+ if(fb&&fb.dataset.fl&&/plugins\/video\.php/.test(src)){PLAYIO.unobserve(f);fbCard(fb,fb.dataset.fl);return}
+}catch(e){}}
+function watchPlayers(){document.querySelectorAll(".umedia video,iframe.emf.v,.fbx .fbs iframe,.fbx .ttl iframe,.wplay.on iframe").forEach(f=>{if(!f.dataset.pw){f.dataset.pw=1;PLAYIO.observe(f)}})}
+document.addEventListener("play",e=>{if(e.target.tagName==="VIDEO"){watchPlayers();document.querySelectorAll(".umedia video").forEach(v=>{if(v!==e.target&&!v.paused)v.pause()})}},true);
+let PWRAF=0;   // checked at most once per frame (speed rule)
+new MutationObserver(()=>{if(PWRAF)return;PWRAF=requestAnimationFrame(()=>{PWRAF=0;watchPlayers()})}).observe(document.documentElement,{childList:true,subtree:true});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a=vfull],[data-a=vxdev],[data-a=ttplay],[data-a=fbplay]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
  if(b.dataset.a==="vfull"){if(vfsOpen(b))return;   // the SAME player grows to the whole screen (14 Dec)
   // fallback (player not drawn yet): a new player in the black viewer, with the video's real shape if known
@@ -1878,7 +1902,12 @@ function vfsOpen(btn){const c=btn.closest(".ecard"),box=c&&c.querySelector(".fbx
  return true}
 function vfsFit(box){const wrap=box.querySelector(".ttl")||box.querySelector(".fbs");if(!wrap)return;wrap.style.transform="none";
  const r=wrap.getBoundingClientRect(),W=box.clientWidth||innerWidth,H=box.clientHeight||innerHeight;if(!r.width||!r.height)return;
- wrap.style.transform=`scale(${Math.min(W/r.width,H/r.height).toFixed(4)})`}
+ // 19 Dec (Mak: "some videos do not fill the wide screen"): an ordinary (not reel) Facebook video sits as 16:9 inside a card
+ // shaped like the post's picture; Facebook fills the rest with black bands. In full screen the 16:9 video itself is fitted
+ // to the screen and the bands are cut off (box overflow hidden). Reels / tall videos are fitted whole as before.
+ let vw=r.width,vh=r.height;const fbw=wrap.classList.contains("fbs"),reel=/\/reels?\/|\/share\/r\//.test(box.dataset.fl||"");
+ if(fbw&&!reel&&vw/vh<16/9-.05&&vw/vh>.9)vh=vw*9/16;
+ wrap.style.transform=`scale(${Math.min(W/vw,H/vh).toFixed(4)})`}
 function vfsClose(box,quiet){if(!box||!box.classList.contains("vfs"))return;box.classList.remove("vfs");
  const wrap=box.querySelector(".ttl")||box.querySelector(".fbs");if(wrap)wrap.style.transform="";
  const x=box.querySelector(".vfsx");if(x)x.remove();const ph=box.previousElementSibling;if(ph&&ph.classList.contains("vfsph"))ph.remove();
@@ -1944,7 +1973,7 @@ addEventListener("message",e=>{if(e.origin!=="https://embed.bsky.app"||!e.data||
 const BSKO="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){BSKO.unobserve(x.target);loadBsky(x.target)}}),{rootMargin:"500px 0px"}):null;
 new MutationObserver(()=>document.querySelectorAll(".bskx[data-bsky]:not([data-obs])").forEach(x=>{x.setAttribute("data-obs","1");if(BSKO)BSKO.observe(x);else loadBsky(x)})).observe(document.documentElement,{childList:true,subtree:true});
 function embedFrame(link,plat){let m;
- if(plat==="youtube"&&(m=link.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)))return `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&playsinline=1&fs=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen playsinline class="emf v"></iframe>`;
+ if(plat==="youtube"&&(m=link.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)))return `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&playsinline=1&fs=1&enablejsapi=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen playsinline class="emf v"></iframe>`;
  if(plat==="tiktok"&&(m=link.match(/video\/(\d+)/)))return `<iframe src="https://www.tiktok.com/embed/v2/${m[1]}" allow="encrypted-media; fullscreen" allowfullscreen class="emf t"></iframe>`;
  if(plat==="instagram"&&(m=link.match(/instagram\.com\/(?:[\w.]+\/)?(p|reel|tv)\/([\w-]+)/)))return `<iframe src="https://www.instagram.com/${m[1]}/${m[2]}/embed" class="emf t" scrolling="no"></iframe>`;
  if(plat==="facebook")return `<iframe src="https://www.facebook.com/plugins/${/\/videos?\/|fb\.watch|\/reel\//.test(link)?"video":"post"}.php?href=${encodeURIComponent(link)}&show_text=true&width=500" class="emf f" scrolling="no" allow="encrypted-media; fullscreen" allowfullscreen></iframe>`;
@@ -2205,7 +2234,7 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],
  if(d.a==="signin"){e.stopImmediatePropagation();openComposer("signin");return}
  if(d.a==="logout"){await api("/api/logout",{method:"POST"}).catch(()=>{});SESSION=null;ME=null;try{localStorage.removeItem("kan_session");localStorage.removeItem("kan_snap")}catch(err){}view="home";render();return}
  if(d.a==="embed"){e.stopImmediatePropagation();loadEmbed(el,d.id);return}
- if(d.htag){e.stopImmediatePropagation();q="#"+d.htag;const qi=document.getElementById("q");if(qi)qi.value=q;{const rs=document.getElementById("rsearch");if(rs)rs.classList.add("open")}view="home";feed="latest";thread=null;topicF=null;render();scrollTo(0,0);return}
+ if(d.htag){e.stopImmediatePropagation();q="#"+d.htag;const qi=document.getElementById("q");if(qi)qi.value=q;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();{const rs=document.getElementById("rsearch");if(rs)rs.classList.add("open")}view="home";feed="latest";thread=null;topicF=null;render();scrollTo(0,0);return}
  if(d.page){e.stopImmediatePropagation();openPage(d.page);return}
  if(d.pfollow){e.stopImmediatePropagation();togglePageFollow(d.pfollow);return}
  if(d.prof){e.stopImmediatePropagation();profileId=+d.prof;view="profile";thread=null;PROF=null;PTAB=null;render();await loadProfile(profileId);render();scrollTo(0,0);return}
@@ -2241,6 +2270,22 @@ async function checkNew(){if(document.hidden||BOOTING||thread||!(view==="home"||
  try{const r=await api("/api/feed");const have=new Set(UPOSTS.map(p=>p.id));const fresh=(r.posts||[]).filter(p=>!have.has(p.id)&&!(ME&&p.user&&p.user.id===ME.id));if(fresh.length){NEWP=r;n+=fresh.length}}catch(e){}
  try{const j=await (await fetch("radar-new.json?net=1",{cache:"no-cache"})).json();if(j&&j.updated!==(RADAR&&RADAR.updated)){const have=new Set(POSTS.map(p=>p.id));const k=radarPosts(j).filter(p=>!have.has(p.id)).length;if(k){NEWR=j;n+=k}}}catch(e){}
  if(n){if(freshAtTop()&&performance.now()<15000){showNew();return}newPill(n)}}
+/* 19 Dec (Mak's tablet video: after tapping a hashtag the feed looked like Home with fewer posts — on phones and tablets
+   nothing said a hashtag was chosen, Home kept the hashtag, and opening Search brought up the keyboard over half the
+   screen). Now a hashtag, search words or a topic show (1) in the title at the top, (2) in this bar above the results with
+   «✕ ត្រឡប់ទៅទំព័រដើម», and the Home button always clears them (homeFresh). */
+function ctxBarHTML(){const what=q?(q[0]==="#"?q:"«"+q+"»"):(TOP[topicF]||{})[lang]||"";
+ return `<div class="ctxbar" role="status"><span class="ctxi">${q&&q[0]==="#"?"#":q?svg("search"):"☰"}</span><span class="ctxt"><b>${esc(what)}</b><small>${esc(t(q&&q[0]==="#"?"ctxTag":q?"ctxWords":"ctxTopic"))}</small></span><button class="pbtn ghost" data-a="ctxx">✕ ${esc(t("ctxHome"))}</button></div>`}
+function clearCtx(){q="";topicF=null;const qi=document.getElementById("q");if(qi)qi.value="";const sq=document.getElementById("sq");if(sq)sq.value="";
+ if(typeof SRCH!=="undefined"&&SRCH){SRCH=false;drawSearchBar()}const rs=document.getElementById("rsearch");if(rs)rs.classList.remove("open");if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}
+/* Home = a fresh start (Mak, 19 Dec: "Home was not as forceful as refreshing the app"): it closes full-screen videos and
+   stops players, clears hashtag/search/topic and any open post, puts in waiting new posts, goes to the top; pressed
+   again at the top of Home it fetches the newest (a new version of the site switches in) and says «ទាន់សម័យហើយ». */
+async function homeFresh(){const again=view==="home"&&!thread&&!q&&!topicF&&scrollY<80;
+ try{document.querySelectorAll(".fbx.vfs").forEach(x=>vfsClose(x,true));if(document.getElementById("byx"))byxClose(true)}catch(e){}
+ wStop();clearCtx();view="home";thread=null;
+ if(NEWP||NEWR){showNew()}else{render();scrollTo(0,0)}
+ if(again){if(NEWVER)return updateNow();await syncQuiet();if(NEWP||NEWR)showNew();else toast(t("upToDate"))}}
 function newPill(n){let b=document.getElementById("newpill");if(!b){document.body.insertAdjacentHTML("beforeend",`<button id="newpill" class="newpill" data-a="shownew"></button>`);b=document.getElementById("newpill")}
  b.textContent="↑ "+t("newPosts");b.classList.add("on")}
 function freshAtTop(){return !BOOTING&&!thread&&!CMP&&scrollY<80&&(view==="home"||view==="talk"||view==="feeds")}
@@ -2334,7 +2379,7 @@ function feedHTML(ps){if(BOOTING)return skeletonHTML();const key=[view,feed,topi
  if(view!=="saved")items.sort(feed==="latest"?(a,b)=>b.ts-a.ts:(a,b)=>b.score-a.score);
  if(head0)items.unshift(head0);
  const all=items.map(x=>x.h);MORE=all.slice(PAGE);
- const mt=view==="home"&&feed==="foryou"&&!q&&!topicF?mtrendHTML():"";
+ const mt=(view==="home"||view==="feeds")&&(q||topicF)?ctxBarHTML():view==="home"&&feed==="foryou"&&!q&&!topicF?mtrendHTML():"";
  const moreEl=`<div id="more" class="more" aria-hidden="true">${skeletonHTML(1)}</div>`;if(!all.length&&uWaiting())return moreEl;
  return all.length?mt+all.slice(0,PAGE).map(H).join("")+(MORE.length||(oldWaiting()||uWaiting())&&view!=="saved"?`<div id="more" class="more" aria-hidden="true">${skeletonHTML(1)}</div>`:""):`<p class="empty">${esc(view==="saved"?t("savedNone"):q?t("noResult"):t("none"))}</p>`}
 // For you: what matters more comes first: our own stories, stories many outlets cover, the topics you like or save,
@@ -2422,7 +2467,7 @@ function render2(){
   col.innerHTML=`<div class="top"><div class="toph"><button class="back" data-a="back" aria-label="Back">${svg("back")}</button><h1>${esc(ACC[p.acc][lang])}</h1><span class="preview">${esc(t("preview"))}</span></div></div>${threadHTML(p)}`}
  else{
   const own=view==="profile"&&ME&&profileId===ME.id;
-  const title=topicF?TOP[topicF][lang]:view==="page"&&ACC[pageId]?ACC[pageId][lang]:own?t("myPage"):view==="notes"?t("bell"):view==="chats"||view==="chat"?t("chatT"):t(view);
+  const title=q&&(view==="home"||view==="feeds")&&!thread?(q[0]==="#"?q:"🔍 "+q):topicF?TOP[topicF][lang]:view==="page"&&ACC[pageId]?ACC[pageId][lang]:own?t("myPage"):view==="notes"?t("bell"):view==="chats"||view==="chat"?t("chatT"):t(view);
   const tabs=view==="page"||view==="bayon"||view==="trips"?"":view==="profile"?(PROF&&PROF.user?`<button data-ptab="posts" aria-pressed="${ptab()==="posts"}">${esc(t("tabPosts"))} ${PROF.posts.length}</button><button data-ptab="reposts" aria-pressed="${ptab()==="reposts"}">${ic("rp")}${esc(t("rpTitle"))} ${(PROF.reposts||[]).length}</button>`:""):view==="mod"?[["queue","mQueue",MODQ.length],["members","mMembers",0],["badges","mBadges",(MBADGES||[]).length],["pages","mPages",(MPAGES||[]).filter(p=>p.status==="pending").length],["topics","mTopics",0],["chats","mChats",MCHATS?(MCHATS.held||[]).length+(MCHATS.reports||[]).length:0]].map(([k,l,n])=>`<button data-mtab="${k}" aria-pressed="${MTAB===k}">${esc(t(l))}${n?` (${n})`:""}</button>`).join(""):view==="watch"||view==="notes"||view==="chats"||view==="chat"?"":view==="feeds"?Object.keys(TOP).filter(k=>topShown(k,12)||k===topicF).map(k=>`<button data-topic="${k}" aria-pressed="${topicF===k}">${esc(TOP[k][lang])}</button>`).join("")
    :`<button data-feed="foryou" aria-pressed="${feed==="foryou"}">${esc(t("foryou"))}</button><button data-feed="latest" aria-pressed="${feed==="latest"}">${esc(t("latest"))}</button>${ME?`<button data-feed="following" aria-pressed="${feed==="following"}">${esc(t("folFeed"))}</button>`:""}<button data-a="mypage" aria-pressed="false">${ic("user")}${esc(t("myPage"))}</button>`;
   const ps=view==="mod"||view==="watch"||view==="bayon"||view==="trips"||view==="page"||view==="profile"||view==="notes"||view==="chats"||view==="chat"?[]:list();
@@ -2467,9 +2512,11 @@ document.addEventListener("click",e=>{
    const open=!rs.classList.contains("open")||document.activeElement!==qi;
    if(open){rs.classList.add("open");qi.focus();qi.select()}else if(!qi.value){rs.classList.remove("open")}return}
   SRCH=!SRCH;if(!SRCH&&q){q="";if(qi)qi.value=""}drawSearchBar();render();if(SRCH){const s=document.getElementById("sq");if(s)s.focus()}return}
+ if(d.a==="ctxx"){e.stopImmediatePropagation();homeFresh();return}
  if(d.a==="srchx"){e.stopImmediatePropagation();SRCH=false;drawSearchBar();if(q){q="";const qi=document.getElementById("q");if(qi)qi.value=""}render();return}
  if(d.lang){lang=d.lang;save();render();return}
- if(d.view){view=d.view;thread=null;topicF=null;if(view==="trips"){TRIP=null;loadTrips()}if(view==="bayon")loadBayon();render();scrollTo(0,0);if(view==="mod"){MUSER=null;Promise.all([loadMod(),loadFlags(),loadBadges(),MTAB==="members"?loadMembers():null]).then(render)}return}
+ if(d.view==="home"){homeFresh();return}
+ if(d.view){view=d.view;thread=null;topicF=null;clearCtx();if(view==="trips"){TRIP=null;loadTrips()}if(view==="bayon")loadBayon();render();scrollTo(0,0);if(view==="mod"){MUSER=null;Promise.all([loadMod(),loadFlags(),loadBadges(),MTAB==="members"?loadMembers():null]).then(render)}return}
  if(d.feed){feed=d.feed;if(feed==="following")loadFollowing().then(render);render();return}
  if(d.topic){topicF=d.topic;view=view==="feeds"?"feeds":"feeds";thread=null;render();scrollTo(0,0);return}
  if(d.a==="back"){if(history.state&&history.state.nav&&!history.state.root&&history.length>2){history.back();return}   // same as the phone's Back (13 Dec)
