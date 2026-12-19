@@ -1,57 +1,61 @@
-# Khmer-Asian News · talking points (2026-12-19T07:48:50+00:00 UTC)
+# Khmer-Asian News · talking points (2026-12-19T11:49:01+00:00 UTC)
 
 Stories several independent outlets are covering now. Khmer first, then English.
 
 ## Khmer
 
-1. **គម្រោងរបស់ស្វីស ចូលរួមពង្រឹងប្រព័ន្ធជាតិ និងលើកកម្ពស់ការងារ សម្រាប់យុវជនកម្ពុជា** (2 outlets · people · cambodia)
-   - [Kampuchea Thmey](https://www.kampucheathmey.com/local-news/1231585)
-   - [DAP News](https://dap-news.com/national/2026/12/19/655741/)
-2. **World’s Most Beautiful Bays Club backs Cambodia’s coastal tourism drive** (2 outlets · travel · cambodia)
+1. **រដ្ឋបាលរាជធានីភ្នំពេញ ស្នើសុំយោគយល់ និងការចូលរួមពីប្រជាពលរដ្ឋ ចំពោះគម្រោងផ្លូវ​សម្រាប់​ជិះកង់​ និងកង់​អគ្គីសនី​នៅតាមបណ្ដោយចិញ្ចើមមហាវិថីមួយចំនួន** (3 outlets · invest · cambodia · 🏛 state media)
+   - [Fresh News](https://t.me/freshnewsasia/313787)
+   - [TVK](https://t.me/TVKCambodia/144101)
+   - [DAP News](https://dap-news.com/national/2026/12/19/655787/)
+   - [TVK website](https://www.tvk.gov.kh/news/238092)
+   - 📷 photo to embed (credit Fresh News): https://t.me/freshnewsasia/313787
+   - 📷 photo to embed (credit TVK): https://t.me/TVKCambodia/144101
+2. **ការសម្ដែងម៉ូតូទឹក និង Fly Board អបអរសាទរព្រឹត្តិការណ៍បុណ្យសមុទ្រ លើកទី១២ ជុំទី៤ នៅខេត្តព្រះសីហនុ ក្រោមអធិបតីភាពឯកឧត្តម វ៉ាហេង ដាវុធ រដ្ឋលេខាធិការ តំណាងឯកឧត្តម ហួត ហាក់ រដ្ឋមន្ដ្រីក្រសួងទេសចរណ៍ និងឯកឧត** (2 outlets · travel · cambodia · 🏛 state media)
+   - [BTV](https://t.me/btvnewscambodia/357026)
+   - [TVK](https://www.youtube.com/watch?v=BFqANq9SpmE)
+   - 🎬 video to embed (credit BTV): https://t.me/btvnewscambodia/357026
+   - 🎬 video to embed (credit TVK): https://www.youtube.com/watch?v=BFqANq9SpmE
+3. **World’s Most Beautiful Bays Club backs Cambodia’s coastal tourism drive** (2 outlets · travel · cambodia)
    - [Khmer Times](https://news.google.com/rss/articles/CBMirgFBVV95cUxPb3FoVUpOc3lOMGx6Y0tJd0JFWkJhOWR2UUdINVJha2ttczRIWC1LVnZzTWROYVhzZ3RlYVBxR3BVdW9CY2F1YjhkQl81ZUQwSVdnT0RVLWJ6UVFEWkdtM0ZKckZyQVFfOHA2cE44ME90LUl4blg1Zk84MjNiQl9NNXVkTG1wMWRkNUFaNlJDLUE0X2c1QVo1Z21zQmJtLUVobElVUHJZX3pEYS1helE?oc=5)
    - [ក្រសួងព័ត៌មាន](https://news.google.com/rss/articles/CBMiWkFVX3lxTE9mYndqYTRSRHVwclJTUEZ5bU1OajhtVzRTeUNsVElwNndxT1ZPV3JQSjljZjYyeTZ4c3dxVnIybk1OcDl5MXZwQTJyUEhGbFJIY0k0Rk8wNUVLQQ?oc=5)
-3. **រដ្ឋមន្ដ្រីការងារ៖ពលករទេសន្តរប្រវេសន៍ជា“កម្លាំងចលករនិងវីរបុរសរបស់​គ្រួសារ សង្គម និងប្រទេសជាតិ”** (2 outlets · useful · cambodia · 🏛 state media)
-   - [Vayo FM](https://t.me/vayofm/67548)
-   - [TVK website](https://www.tvk.gov.kh/news/237943)
-   - 📷 photo to embed (credit Vayo FM): https://t.me/vayofm/67548
+4. **អាមេរិករំលងការអនុម័តពីសភាដើម្បីលក់អាវុធតម្លៃ៦ពាន់លានដុល្លារទៅឱ្យអ៊ីស្រាអែល** (2 outlets · economy · — · ⚠️ sensitive)
+   - [Vayo FM](https://t.me/vayofm/67570)
+   - [Kampuchea Thmey](https://www.kampucheathmey.com/global-news/1231663)
+   - 📷 photo to embed (credit Vayo FM): https://t.me/vayofm/67570
+5. **ក្រសួងបរិស្ថាន និងក្រសួងសុខាភិបាល ហាមប្រជាពលរដ្ឋយកទឹកនៅរណ្ដៅទេទឹកពុះយកទៅផឹក ឬយកទៅចម្អិនអាហារ** (2 outlets · people · —)
+   - [BTV](https://t.me/btvnewscambodia/357021)
+   - [Thmey Thmey](https://t.me/thmeythmeymedia/96699)
+   - 📷 photo to embed (credit BTV): https://t.me/btvnewscambodia/357021
+   - 📷 photo to embed (credit Thmey Thmey): https://t.me/thmeythmeymedia/96699
 
 ## English
 
-4. **Singapore, Canada Partnership Strengthens AI and Quantum Cooperation** (6 outlets · invest, economy · singapore)
-   - [OpenGov Asia](https://news.google.com/rss/articles/CBMilwFBVV95cUxOdmNGcmpwZkhFeG9EWm05ajhtT3BtSnhhd3Q0OWF6al8xQjdDWEFZR1g0dWVMbkdIdkNRZEpNZ1RuWTlPU09LMDFaTGg0RS1qSkNXN1hGU1ZaeXh0MlhKZFlMVnl4NnN3djR2enhFMXkyeUlrb2hjVm9uamFQVFR5QkVQZWh5R2hYMW1aR0VCcEtnbzRkTXk0?oc=5)
-   - [Moomoo](https://news.google.com/rss/articles/CBMivwFBVV95cUxPenZFSjl1alFHeTdELWFpOHBXVjJWN2lrV2pUN0V0dWRwN3ZxbGVhWHBFc2JXR2tyaTZ3OXB5VXVwempzb19RV3hudFhrSExUcTVKVERNUUxFc21rMVU1NXBLaEgySVN6cW9NSzBuV0RSOU1ndzhYZmVibXNjNTNoel9HaVl6OW1xYXczcWV0dWZ4YnJZSGVBMzNaMlVNem05YUJwSjYwMi1PYi1kX05jOS1aMy1MNV9sNmVvekNSVQ?oc=5)
-   - [marketscreener.com](https://news.google.com/rss/articles/CBMi0gFBVV95cUxNZUxUdGpsOGs5Nmp6eW9tSERFWTN0NEthbC1qYnk3OGQ2ZDB3SDVsSWdmLWcyV05qV0JBQjRhNUY3eUtGVFd1Wk9sWVVNd01CZE00cG1Vc0Z3M0ZxZXAtSVUwY1JyWDRIOUY2eVNaYTZpZlVoaTNTSEFUM1g1T0Z4TzlJdFlGZGhFdDgwdFNaMUZxY3FReUtIRWVwOGc5RDVsMFhROWVIQy16dk9pWG5OcUtsQi1DQW1md25meWU2U1FTX1dDWVBQTXRHWXhGRGVYa1E?oc=5)
+6. **Canada, Singapore sign economic partnership framework to deepen ties** (7 outlets · economy · singapore)
+   - [Fibre2Fashion](https://news.google.com/rss/articles/CBMi1AFBVV95cUxPd2d1QTh5b0ZXMXA4a2hrWEQ5MEJ5aVE4dGNfOUdnS1QzNnIzNUk1V1RQZHNHV29pRlMwaFBqU0xyZkFsS3l1MGlmMzlKam9OWXZDRkpubjdHZkp5ci14TG4zRkg3MkFtcEZuaWFtN1BpYUFMSGxISWxPSWRXcXpleWg0ZlRtMzhzU2tKN0NkZ1ZpaFJwOGl3bUhtd3FDRHowQVQtWEtHY0c1d2VFQmxUcHMxeGlDUVJ3V2hNSFJZME5RY1p2X0VuN2ZWQklWQ1U1LVFDZg?oc=5)
+   - [Social News XYZ](https://news.google.com/rss/articles/CBMihgFBVV95cUxOM2lrTTdxX2xMUW9WdU9YQzNQZGczOWZzV2M0TXhzRUltZVJRc1F5bnlEVHA0T0NhS09jVFBYOGlib2tpNWlaSEJTZlozVHROblNtdDJFWHFjY3E4NzBNSHJvWm9GbC1ybVFJbkxuYmwxRmxLcUtmc2w3cWxoSVZ1REJ2MWJyZ9IBhgFBVV95cUxOM2lrTTdxX2xMUW9WdU9YQzNQZGczOWZzV2M0TXhzRUltZVJRc1F5bnlEVHA0T0NhS09jVFBYOGlib2tpNWlaSEJTZlozVHROblNtdDJFWHFjY3E4NzBNSHJvWm9GbC1ybVFJbkxuYmwxRmxLcUtmc2w3cWxoSVZ1REJ2MWJyZw?oc=5)
+   - [CEO Insights Asia](https://news.google.com/rss/articles/CBMitAFBVV95cUxORXQzYTBaeS1fWHFPUWh3eVNfMVhVS0tZY0lTXzJvUUVoNUVnd0Fzc2tlNEt6OC11NGNLdmVhbUhQOUl2OVA1SGJaRzNQVmZjdXA1Z19jNGMzZi0yaU1sSHB3ZHVWMmxRcTRISlJoaUZFaFpDYXdwc0U0c0JrNlhxTkh3Z0tWanlFUzE0ZjF2RElHeFdfd0sxdXFsd0YwUUx5YTVOWkxzZGZmOUlrX0dIVThIUWY?oc=5)
+   - [Anadolu Ajansı](https://news.google.com/rss/articles/CBMitwFBVV95cUxQcVM1MFdWQ1N5S1dDakEybEVNZGVVNTVFSUU3UG5hdUZERkZxcUxoTGxRMHZlQXNhNWZOYWJmN1BzLWg1SGRONl84Z3lobGRnN3JaQldyS3duZXQ2OUJDMERsbTlCZ2xNS0VydElGekcxeVJ5S0pIZHBRbTJrSldBUnF3TzVqamhkclEzWXIwWGoyMjBYQTZKRTkyRnc2dEs4UGRBajRkVDBoSDRZLURrVDJqNklVbm8?oc=5)
+   - [Finimize](https://news.google.com/rss/articles/CBMikAFBVV95cUxPb0lNRUdQWGZmQmRkOUZycjg0eEtNVzZuMkR0ellBaThpNjlyZTZ6d3dsT1ZyanNmTEJpWEhrVXNyRGN5elJMbENkME9DcHlxdFZUY3lLd0N5TW9ZV0w4SWFYY2daS0Fwd1JIa3FXZnR5ejVtcHhhVzlnM3FmaTdKQ1gtTVRyTkNQWEstSnd6UDg?oc=5)
    - [RED FM Canada](https://news.google.com/rss/articles/CBMixwFBVV95cUxPMEJSbEFON194N2NoRXA2ZC1KdFhjOG16U2ZCWHp2eTZzSklhSUhOSmpabWVGVjJUT09KRUczSU9jREJ4NURJNWgtYnR0Y05hM2RVakR5V0RjaVFsc3Nhb1ozTkxOY1dmS2liSXNqbElVTVYwQmxOMzZBcXZsZHd3SE42YVFfalNRc2M3NENzMkpoQ0xITUhzX1VBQUItb2pEU2JJUFdZN2xRbEdXSzN6QTRrc3BVWDB5REtsbDJYQU1IYWkwYzZB?oc=5)
-   - [Prime Minister of Canada](https://news.google.com/rss/articles/CBMitgFBVV95cUxOOHFjbDc5NWtqZkVYcHFVNGw2ZjR5aFVuQ2Q4UlB3d0hHeldDdXoyR29BU3VnU0t0MnV1RTFiXzl1QjRCbEF2aEViMUt6SXgzOXppZmNIVlExTXpScWtKZnJMRnN3b2pfN3VxRjVYVlM3cXNqQ2h5eVlqMWhsVks0YW1lMUhHTTZtRWllS1JleE5TdkZBOVJQRVBTTmNyX3ZjR2Q4X3B6SGRxVE92WFV0YVZKODBGZw?oc=5)
-   - [www.pm.gc.ca](https://news.google.com/rss/articles/CBMitgFBVV95cUxNUWZqUGxXNWwwaFljTkhSNlo3VmFvQm1lYUJTbVV5QTA2eGV1dXhHTWZyYVVpTXA0NHB6ZVRrT0Y0R3VMV1YzdnNxWWItUWxsZ3RzeXBRRmU3ejNCVzFWX1hXa05tdkVsOXVIVm55bUUwYjVVNHV3UC1ZTE5xR2thaFdDNmVQeWc1clJIczV5ZEhaTWkyalRKTTR0bndrcjZKNDRydzRLRjFpam1mUk1YVkxad09Ddw?oc=5)
-5. **Exclusive | Co-founder of new Asean-linked Hong Kong trade centre embroiled in US fraud case** (4 outlets · economy, useful · asean)
-   - [South China Morning Post](https://news.google.com/rss/articles/CBMi6wFBVV95cUxNZnl6UW16OTBYeVp1RXNFcDZJX0VtZjFLcnhIYy1zUjBPMVNKalp1TWozYVFQN2lYRllwSUFYUlh0LVdacVB6VE81VmNGVmxDMkI0VnR0WUg3bjUtblBWbVlOb2hia2gxajBINTJPRWh6Q1FMU2tXaHE2ZFFlZ0VGRnZvbHlUSVE5SHBTNmRHaTlBT0RRQXhIZlR3Z08tTXZQRFhZSkpPRGd2U1FIY0JZeWFnMnI3VzNTcEFQYklxdEx1OURhaXplQlNmOWJFSEU5YV9kdFVkNFNOc0s4NnFGalNMYy1IQmJLcGtZ0gHrAUFVX3lxTE5lbEtZbmlsRUl4M1VEdkl5SzRkaURoekZjYzlnNEpXQjRMRnVpX2Ftd01pcVVDZnhWdEY0ZURqb3dJWTNRRXloV1ZPU1kwc0lNZmV0RWRJN1YzOEtRbXQ0TE1QdzdSVWhCdXFQNUFCSlo5MG5mNGR6cVhpRFdLRWhDaDBLaVVKay1SSWpZSy1xb3pLdnBFbEt5S01DTkVXdlNGNFZ1SlVVanJoS1o4ZXZsa3B5TDFrYTU5bXQwY2RnVU9IbE5WcW1QMUtTQ3IySHZoalgzYjBvZkRqSUxDRnpsSzFDa043bVcxYzg?oc=5)
-   - [Dimsum Daily](https://news.google.com/rss/articles/CBMikgFBVV95cUxOUVV4ZDFxWG1IbWI4a1NzWXN1QUM5VXBnQ0Z1NVZrNTlrTEFmUGVJbFlUNlItTldzeDdoMEJLdkphMEF4bDRBRTQ4M2Mzam1POU5uUXNIOHVSZjRYTEd0TWVZMDYwY0pPSFZpSGZSaEcxU2J4MGpKNHJOV25PN01IcjlKQVRVYlJWcWtucjNuaWR4QQ?oc=5)
-   - [香港電台新聞網](https://news.google.com/rss/articles/CBMib0FVX3lxTFB5U2JKa05JZlQ4SWlaRDRnSjhfREtrXzNQdWJ1alpuTG5NS0k3UHN6cDYzcDB6cTNzUE9LVG1hWkdyallyMW9NLTVjY3RzODN0NFl5WmFzNS1ocUhmN2w0OGV2QjFyckp4anRuMDcxcw?oc=5)
-   - [ASEAN Main Portal](https://news.google.com/rss/articles/CBMi4wFBVV95cUxPWE9DX3Vua0ZyQ2MwRzI2bUU1VlFVUWc3TlMzd216TFFFQVI0R1ZQTGNBendmQ3VITDNnS1JoRThwTGJwTzR6MjJSbWEyd0pWYjRncFdzS3cwaFhHdjNrZUtDQ2Qwb2FfYmc5YmRiaGJUX2Z6SUFEeVdwMzFUUm03Y3U3amw2aUZmdUR0VkE5U2dGeEYtb3RkT3MtZ3lMc3pNbGFQMUZmSHpfWmFpcmRaUnVqa2JLOF85aWN5V211aUJFeEp4aVlhbktyQWszQV9ERXdmWVZ4dnRPU3lXVnVpX3Zfdw?oc=5)
-   - [South China Morning Post](https://news.google.com/rss/articles/CBMi1wFBVV95cUxNMFRCbGRrdnBsYnhURGtJZGN4T3g4ZlBzWlBkOV9hNFZSbkpHcjRUbjZCYlh4ZzFkMk0tT0RSRXN4TTlJdTRyRGhTcnhXVWw5ZU5sRXdwdmVEb05fZVhHU3dsem9tM1ZTREdvWGlQZmFMdmJzdmdlRnZDWXlWRHFEVl9FRlp3UWhVVkZiYmlvakszYWc4d1pXN3FSM2pCZG9pdDJMbmoxQUxmb1BsemtYcHRPN0ttdy1XekZnMC1BeWtLdUFWUXFaNU5ROWFmbVJBa0VocHBXWdIB1wFBVV95cUxOUjBwVnVRclRTV3dqS3FjSWpUZGZpSzlXZEFOYkJTZWFxMVR0X0NRSnNMc2dLMFZoWWt5WGlpeExFUVZRWkZyb2xRYXJMTU12LWtiVThTX2dZM1F4U0JBejFCYXlIeW1wYTl3Z2NjOXRYV1VMYTdOQzY1RHhTMVhyUGp0OE1YWGl2bkp6dzNIZG5NVUh6TGpsdW5YTkFsclozWHZrUm5zaFo5VURWYi1ycmFwaHJGazN6OFVOeVM3SGtsXzNzaDFNQXhDZzNGV2NUU24xMnVKVQ?oc=5)
-6. **Malaysia’s November exports rise 75.4% on year, largest monthly gain in decades** (5 outlets · economy · malaysia)
-   - [The Straits Times](https://news.google.com/rss/articles/CBMitAFBVV95cUxNblRWaE5tMkJpMnNhUkdkZEo1VVdISEx6M0dtdHV2aUxMdk13T285QXd2OTNjOFhyUVFubUhSV3BNMWs0UzEyX3hMeEN6U3NaclpFcmRpVDdtT1BSaEhfQ28zMWc0dmV4RGpkYWVmQ2s4d0QwRVhMODVpYnh0THdDclhZQnl3MkJnN2pIQndicmZjeGo4NnNfVklEUmloQTlSQUMwa21ZSy1EUk54eFZvcVQ5LTI?oc=5)
-   - [AsiaOne.com](https://news.google.com/rss/articles/CBMipAFBVV95cUxNN3V3TGxTaHlVTFdLd09WU1ltNDFqWEZCaXZTUzdxT2c2cU9jelk1VG96Zm1TbEFrNkZKM3F6bGZjTXZBLV9aUVNvYjdoOW5Qcm1yQUF1SGtyeS1LdGs3bWFzc3dpYmZKMTRNQnBVRnJad2JtbGpaQ0hrbk1GSy1GU3lmd19uX0VIT19OOHktNl8xWXhDX25nVGZZRWFoZDlWeW5zYg?oc=5)
-   - [Reuters](https://news.google.com/rss/articles/CBMiugFBVV95cUxPOU1icXdrSFF1MjB5eUthOHZxZ2oyTDl0dk56aDR3LTcxMzgxcGF4NUgxZlFtaG0tYVoyMEZabEhodDhtTGFKV0ZGSEtXcXRENU5VeXJiYXlsdmhEYktQa1M2TklrRVZkRm1ESmlkSXEtbmNuY0JLX290aUtucXB1OEszSGVPSXBHT24tVHMzeVE3UmNHRGhkemNpSUFUTDIxRDF1M3JfNGl1emhPb01mQ0IzbTVLM2kwenc?oc=5)
-   - [www.marketscreener.com](https://news.google.com/rss/articles/CBMizAJBVV95cUxNald0elc4cTEwSE92VVgtUmdCaTdaR2xYR3F1WndPbjZXRW50UTdTRi1TZEdjR0pRUlVRa29RYXlwUkxlZEJnNkx2aTJzSEpBVW5zbTZJR3JZOWswbEkxTVJHcURjVzNtcHhyb3VJSlg2X05aQkN5S1lFYm1QZnJpeGtuREl2T3hBRmdMeHRRR2FmdHpwSWdST1pjZkRSbldmWWtyNEpIUkxlNG4wVjlSTXczYk9hSlRTeVlnanZnNklZRXBzS2l0eFcxdXRiM3ZLSFNZYlR2SzJTTG9qN0NxbC1MMDh3Q3VkSTV1RlVfQzl3ajREVjQ2T21PcVhMSmxnNU85UmF1Qk1IZUpoLWk0bWFqSjRhaG1aSWcxNTk2Wk11V2duc25YZUtGRUdaTHl2WVhrTjN6ZlpQMGRUVnh1SlRVVmR4aklXNzhndQ?oc=5)
-   - [CNA](https://news.google.com/rss/articles/CBMikAFBVV95cUxNbzNiQmpfY2hHM2MwTzdKdU9JckZ2WFpXZnZ4LUZkalBWUGNXSXdXV3FvMmRDS0l4OHUyX2t3ZlZibnhFTmFaZmVranBQZS1lNnA1aUdaTUd3SDgyUlY4LXJpTkYxMjdvSlpva09mRlpnODhOTnJuSG1PUGNRdEJQNjFZZDZ6U2F3ZExNUnZLZ24?oc=5)
-   - [TradingView](https://news.google.com/rss/articles/CBMi4AFBVV95cUxQT25jdHJKY3hWd3dKcHg1WVdvTTE3T0J5Y3A1WXE3blR5M1dqRUtTZW9qTWI4SXNyWWViYUZfSHI5aUNNbjV6TTAtVS12N1lvS21PcVNHcTVDT0s0S0xFRXdZM1k2RGVxT1VtTDhsd1RJTVA5eVJpYThsc2J1UHVldWh0Z0t4VmEyQTNUR05neFZDRE5CQlFhR3NVQ1BxdXY3Tml1UE1jVENwSml5MjBra3ZkOEtoN3dHV2VyZ09qODZfREtIRGNBQzdtTDJLRWRRQ3VYLXFZVEExUFJtNVN0Xw?oc=5)
-7. **US sanctions Cambodian and Lao firms linked to Southeast Asian scam centres** (2 outlets · useful · cambodia, laos, asean)
+7. **Pakistan, Singapore Vow to Expand Trade, Investment and ASEAN Cooperation** (4 outlets · economy, invest · singapore, asean)
+   - [Aik News](https://news.google.com/rss/articles/CBMiUEFVX3lxTE1UYlFPT0JSY2dPX2xWa0xHNXNmYkxoV2V1VWVmWXgzZGFCTVUxOFFlNXY0MnZBZGhxbjRtVXVSdU1fMGxnMy04YUZfVnNrQ01N?oc=5)
+   - [Daily Times](https://news.google.com/rss/articles/CBMipwFBVV95cUxQbHNwajlyU2p4aEtuNGZldGt1WmlPTDRvckRWekFrX2xLUGZ2Ny1YVjk2eWlKNG5OMTdCRWh1RXVpVVBmOEU2bnhzQ0ZGNDNXcWxTa25nN3Q4bXU5RU1XZE5OMF9Qa2JpRnVkeThoOHdkTlpEdjM0dF82S3Vpa1pUcWJvVmZEemVmZzEzMnlfNExsNnZWaTFVZjd5aUp0aWRGcWhBVGFxQQ?oc=5)
+   - [24 News HD](https://news.google.com/rss/articles/CBMipgFBVV95cUxOZU52a3I3dTFCY2gycWlnV2NhT1hJdlFHQWZiMzBkV2hFTlRVMzN5T19RLUFMaU5tbWZrdXRhVklPYllrX0V1d2ZkMXI2Vy12TnlIS2JCelhJTkYyMHFjeGRPNVJKNHZKVzg4bHhHek9lY1l4bThtQ1NtdC1kS0NMZkhXTVBGa2toQ2NySDdWTDRRYjlGX09LTktHXzR2bHFwZzlaSG9R?oc=5)
+   - [Abb Takk News](https://news.google.com/rss/articles/CBMimAFBVV95cUxQa043WEdQOXFfMEprNV95aENCLWpUcHBZVDR4dUNRT3VUbGVIZGxMTGhKeVk4U05abGhfSjgyZVhTUGZYYmppTGdrMVRmRUQxSkE0eEFBWUdMT0ZkNEFHTzNOTlUzekgzUTYwMFI5UTdDRVU0NkhsOHloNFo2ZV8zZ0ZGeEEzbUFnVnFzbDVXdFpUazdDWXhYWA?oc=5)
+8. **US sanctions Cambodian and Lao firms linked to Southeast Asian scam centres** (2 outlets · useful · cambodia, laos, asean)
    - [Khaosod English](https://news.google.com/rss/articles/CBMixgFBVV95cUxQN1FYRHN5blNwR09zWkwwem8yMVRRQWxqcURyd2NBRm9rSFF4ZTc0R3ZOdVNoQmo5V293UTlkWW5FRmZpUHpjTGNGYk56U1FBSWxqdmhFT0tFRWZOeWNOdGNiMFdtTC1XQ0IxSURBWHRpTTZabWdmcHpYZ3lyUDl1T3ZDWjNBdk9aT2hldFc4N0t4UW9Md0Q5NERUQXhNdWI0N3pLWE5TeVBxdk13Ny1TcGZocXpuQ3NVWkJuMmtOMFZvMmI1R3fSAcsBQVVfeXFMTllicWFQSE0tU1owS0loSGFOQXZZR1RTTVlBb3FRTUlacmt4cHFmazJWVjl5RnVNQzh3cmlqY1NFa2xlS0xyd0JFbWlONGczQVF1MzRuTjVYbmJDYXh6WVNraUt6OFBTMmZtSklYZi1mVFh6ZHd3VVB0MjlkQ0RfRjBnc0JlaG1nTm5nSkppcWZDM0pCcUJTLVhaTGR2MTlvZ25keElDeTFoVTVudWVRc05BMW4xckw1X3dqbGZDRHg1cXZfVHEzNTVtUFU?oc=5)
    - [Nation Thailand](https://news.google.com/rss/articles/CBMiYkFVX3lxTE1FdHFRbTRvN1V4OEhjdl8yaXVmRk96bloxYUZYVGJYOEs4clM1QWFrODN0Umo2c3ZkYVhPVjh2U2tSekxCRnNPaG9rOW03ZWFkbnBVSThlUVpRUmZlbW9QSEl3?oc=5)
-8. **Central Asian startups chase Southeast Asia pilots, eye February 2027 Malaysia launch** (2 outlets · invest · malaysia, asean)
-   - [Dealroom](https://news.google.com/rss/articles/CBMiugFBVV95cUxPbWlGQjQ3el85RHBBZDdPRTR2cktnOHBNUnBJanJJMXUyOTY2N1NDb29ydVVCYzVOTURCbDRfZVVPNVJwN1QzRGU3Z3FoZUo3UjA1RE9iZUxQOFQ5VW5ieEJrM2pobWduN2NoRWJQTU1WVjNhVWFpX05XMlBoU25PQkJuVEs0VmdKeXlORlVOOFVFOGhXNXRPbXFVTWFaS19La1ZrYWlHOW10SlEzR1dlckNoN3lXYmNsWmc?oc=5)
-   - [TNGlobal](https://news.google.com/rss/articles/CBMi0gFBVV95cUxOTGVZQnl1TVRzNW40X1NWOTkyYjBsVWNLVnM5a0dlbk9lSWNFckFONkItVFl0UUx5SkFra1NvT0E5MElFZk1zd1g3RUdpN0FWRWxEaXhWTXRoMnJqNkVzWTk0cFNja0NPcmd0bVM3eGtCQVZkWG93eWJobkVzeFpYcVRMTFRydmYwTW11a0JTMDJGQ0JzOE9IVlZKU1djOTk0MU9EVHhQYmlEQ04wendYYkV2WTZMLUIxUHNqdFRmVklycUJvaHRkb2ZsR2FOS2RUX2c?oc=5)
-9. **World’s Most Beautiful Bays Club backs Cambodia’s coastal tourism drive** (2 outlets · travel · cambodia)
-   - [Khmer Times](https://t.me/khmertimesbreakingnews/100819)
-   - [គណបក្សប្រជាជនកម្ពុជា](https://news.google.com/rss/articles/CBMiUkFVX3lxTE52RU5kUDQ2ZVg4TnNkUjNOdDZ1XzJSVXR0R29BRjdOQmpYc280Y2U4SnIxSTM0dXVKYjg5SlpESVVnZF9tV3hqU1hleVBsalpScFE?oc=5)
-   - 📷 photo to embed (credit Khmer Times): https://t.me/khmertimesbreakingnews/100819
-10. **SAMDECH TECHO BACKS INTERNATIONAL EVENTS TO SHOWCASE CAMBODIA’S COASTAL AND TOURISM POTENTIAL** (2 outlets · travel, economy · cambodia)
-   - [BTV](https://t.me/BTVNEWSGlobal/10059)
-   - [គណបក្សប្រជាជនកម្ពុជា](https://news.google.com/rss/articles/CBMiUkFVX3lxTFBKSFhZRS14eUZsVHhZN1JONTJ0eERzeHVqMTE5dE9YY0NxV2tUUVM5aXBkX2Rqb1V3MmdPMGZoVHVOUzI5R0ZZVFZCcWZBVFgtUkE?oc=5)
-   - 🎬 video to embed (credit BTV): https://t.me/BTVNEWSGlobal/10059
-11. **ILO calls for stronger protection of Myanmar migrant workers’ rights on International Migrants Day** (2 outlets · useful · myanmar)
+9. **ILO calls for stronger protection of Myanmar migrant workers’ rights on International Migrants Day** (2 outlets · useful · myanmar)
    - [The Online Citizen](https://news.google.com/rss/articles/CBMi2gFBVV95cUxPSHZtNnRPaVlaLWUyeHBMQVFCUE5wRm1XS2x0VlhGVjNKYlN6UGhHeFp3UXRMQndZajhUNF9WdGJvZ0dsYXNFNEFzbEE4N0dQNktXcjRpWXV3X0gzaUhlUTY1UHotQjFmdjBsTVVNbVJrMnczc1pQY2RvYVFPMDBCUlFkdTVxNDhPUUJ6UGNUdlg0UkhaUGlFMGNGbFVSMTRNWGVHZy05QVA0UW9qOGk4YS1PSlM3QXlPMEZVVWY1RUk5NG92MmhHSjVodmdsa3B6TU1BQjVBS0JPdw?oc=5)
    - [International Labour Organization](https://news.google.com/rss/articles/CBMiuAFBVV95cUxNMzNfSE5sRVlEdk5NSHRWMjlpU3l0SHRoX3lrUzFiMEJBSVlUN094SEdHUXJmWHhUM3ZLczAxWG5UbDhiSU4xOXQ3VDFyTDVmZ0RxdmMxM3dSWTJfZDBiNHNTWnBkYzRYSzg0NEY1WkxtYkhoZHZWYUNyV2pMR3JRWlZ1d0dhQ2ZEaTN1YWlpUEFPNm9ReGRxZ3I1UjZRXzM2VEtnM05CREJfeF9JX1V1aUJiMEFPRUZE?oc=5)
+10. **MAS, FinDev Canada ink MoU to mobilize capital for climate investments in APAC** (2 outlets · invest, people · —)
+   - [TNGlobal](https://news.google.com/rss/articles/CBMiswFBVV95cUxPOURfVHBQMVlLdzBVcW1fWnRtQnhUdHRUdjhSWmJiYVpzT3hXUU1XTmNXX2tqTTZFZ2ZwbXFSZXRUU2VtYzdST1NfMk1RMThhOHd0anByZFVkRmZELVV4OXNjbU9vNTJtY3pUNW9uTWgxVkQ3bGgzVU9FdEl2RkVZbm1zU2NKWUV3TkFsX0JUNnMwNDlDUl80RHpKZmwwTGRnTVV3XzRBbkhWQlJna1BicnA5bw?oc=5)
+   - [Fintech Singapore](https://news.google.com/rss/articles/CBMiiAFBVV95cUxOdUwyNFlEMXc4ZkE4X01yZWJsVEpUUGRxZGxYYTRMeGNVRDNCRXlSMmhDd2wyZlRjdmttZ3RZY2JQY09Wdzd6UWxtOWh0MXR5Z21tSjhQR2NDbTFBTDhsaXJyOGZlN3UyOGJhMFp6Vkswd01PZE1yQ3BRN094OHpFcUVqTU5XblRw?oc=5)
+11. **Sembcorp Plans S2.5 Billion Power Investment and Signs Deal With Micron** (2 outlets · invest · —)
+   - [Asia Business Outlook](https://news.google.com/rss/articles/CBMixgFBVV95cUxQdlJ5SDVIbFhBZFNuV08za0VMMVI0cjhEZEJ6X0ZZTThqbEdNUkwydjVGaEg1VUhPUTBRYl9pSTdhNFF6THZETTVBRzd1TWQ2a3VzcUdnUmFMVFZSOEVrTmctY0tuaW5uS09kX3IwSGxrdG1OaXhPVWkwSlA4T3RxcWF6aUliNXpyNk5vVXl4Mmw4UDdyQnE0MlBQUHVQX09xNTJ5NmlEVHhnak9rNXFCNUlCVF95Zkh5bV9UMmR1Mk9NMF9uemc?oc=5)
+   - [The Business Times](https://news.google.com/rss/articles/CBMixAFBVV95cUxPT1hpUV9jWmZFc2RROFNBMW1rZkFHOUg1VHZHb3dhLXlyXzdCM1NjMm85Qm1seGlrUlpTamd1TU56MzVXbmtZWnpDdEFsV25fY19CM0dhaDUxN1ZvRFRKYjhCQngtdFBjQ0JTZ1BSU24wS3FfaFJEQnRHaXpxNTJ2MFNZUThMLTVkbktVMWxYaU5pMTd2NXJtMmtMRXlRbGJLeU5tZ3lBbktiWEhjTTM0dG9YdGp3UDN3R1p6R0JMdklqRjB0?oc=5)
+12. **US curbs on chip access put banner year for Thai stocks at risk** (2 outlets · travel, invest · thailand)
+   - [The Edge Singapore](https://news.google.com/rss/articles/CBMinAFBVV95cUxQRHNnTV9jV0VNZnFXa3ZJUjRuRnpDZjdfSEh6U0JGVnRQYkFxOEZ6WENRbVlwdlo2cFdmbWxQZDlXMUNmR3JaRW9QR1JubVBLVXU3UVBlM3pnN2tkT2QxSUN3b25EMGxnaWRlX3JtOGhpVDc2ZGNUZzVzd2w5SXYtMVkwVG9HWVI5UUN3NUtnSDk0dk83NWtlTHhWQjg?oc=5)
+   - [Bloomberg](https://news.google.com/rss/articles/CBMitAFBVV95cUxNOW5BU3dmT0VRU1RZT016SlhyTTUzZHNwOVF0OHQycTh3ZHRsYXV1QlJ1ci1nbWp6eEZJSDYwcmRrUDF5STM4Y1FXRUxyaVZXcVJzRjBieklHOUZfdVF2S0ZmWEFUdGV5ZVkxRWo1eVdYNDg3VEZIa3NmNVNhZjE2SDRXcVptSGh5eEZPOG5EY0NFdlU5am1raldtTG5KY0FPZVlpS05NZFhjeV9rdEtlVzVBWnQ?oc=5)
 

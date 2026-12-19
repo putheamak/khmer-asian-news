@@ -1,6 +1,184 @@
 {
-  "updated": "2026-12-19T07:48:50+00:00",
+  "updated": "2026-12-19T11:49:01+00:00",
   "stories": [
+    {
+      "key": "e5f5cfc79e",
+      "lang": "km",
+      "title": "ការសម្ដែងម៉ូតូទឹក និង Fly Board អបអរសាទរព្រឹត្តិការណ៍បុណ្យសមុទ្រ លើកទី១២ ជុំទី៤ នៅខេត្តព្រះសីហនុ ក្រោមអធិបតីភាពឯកឧត្តម វ៉ាហេង ដាវុធ រដ្ឋលេខាធិការ តំណាងឯកឧត្តម ហួត ហាក់ រដ្ឋមន្ដ្រីក្រសួងទេសចរណ៍ និងឯកឧត",
+      "outlets": 7,
+      "topics": [
+        "travel"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "official": true,
+      "latest": "2026-12-19T10:02:45+00:00",
+      "first": "2026-12-18T10:03:48+00:00",
+      "refs": [
+        {
+          "source": "BTV",
+          "title": "ការសម្ដែងម៉ូតូទឹក និង Fly Board អបអរសាទរព្រឹត្តិការណ៍បុណ្យសមុទ្រ លើកទី១២ ជុំទី៤ នៅខេត្តព្រះសីហនុ ក្រោមអធិបតីភាពឯកឧត្តម វ៉ាហេង ដាវុធ រដ្ឋលេខាធិការ តំណាងឯកឧត្តម ហួត ហាក់ រដ្ឋមន្ដ្រីក្រសួងទេសចរណ៍ និងឯកឧត",
+          "link": "https://t.me/btvnewscambodia/357026",
+          "snip": "Website | Facebook | Telegram | TikTok"
+        },
+        {
+          "source": "TVK",
+          "title": "ផ្សាយផ្ទាល់ ៖ អបអរសាទរព្រឹត្តិការណ៍បុណ្យសមុទ្រលើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ នៅខេត្តព្រះសីហនុ",
+          "link": "https://www.youtube.com/watch?v=BFqANq9SpmE"
+        },
+        {
+          "source": "Fresh News",
+          "title": "អត្ថបទសំខាន់ៗរបស់ សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត ឱកាសសម្តេចអញ្ជើញបើកពិធីបុណ្យ​សមុទ្រលើកទី១២ នៅខេត្តព្រះសីហនុ នាល្ងាចថ្ងៃទី១៨ ខែធ្នូ ឆ្នាំ២០២៦ រួមមាន៖",
+          "link": "https://t.me/freshnewsasia/313735",
+          "snip": "១៖ សម្តេចបវរធិបតី ហ៊ុន ម៉ាណែត គាំទ្រ និងជម្រុញឱ្យគ្រប់បណ្ដាខេត្ត បង្កើតព្រឹត្តិការណ៍អម ឬរូបសំណាកនានា ដើម្បីទាក់ទាញអ្នកទេសចរណ៍ Article: https://fna.asia/2a1928d"
+        },
+        {
+          "source": "CNC",
+          "title": "🔴 ផ្សាយផ្ទាល់ពិសេស៖ សម្តេចធិបតី ហ៊ុន ម៉ាណែត អញ្ជើញជាអធិបតី ពិធីបើកព្រឹត្តិការណ៍បុណ្យសមុទ្រ លើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ នៅខេត្តព្រះសីហនុ",
+          "link": "https://t.me/cnc_hotnews/131332"
+        },
+        {
+          "source": "Post Khmer",
+          "title": "ខេត្តព្រះសីហនុ ត្រៀមខ្លួនរួចរាល់ ដើម្បីស្វាគមន៍ភ្ញៀវទេសចរជាតិ និងអន្តរជាតិមកកំសាន្តក្នុងឱកាសបុណ្យសមុទ្រលើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ ចាប់ពីថ្ងៃទី១៨ ដល់ថ្ងៃទី២០ ខែធ្នូ ឆ្នាំ២០២៦ នាពេលខាងមុខនេះ!",
+          "link": "https://t.me/khmerpost/55744",
+          "snip": "សូមចុចលីងខាងក្រោម៖ ➡️ គេហទំព័រ: https://khmerpostasia.com/"
+        },
+        {
+          "source": "The Star",
+          "title": "Cambodia kicks off 12th Sea Festival to boost coastal tourism",
+          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOQS1ZV3Y1Q1h6TUp0WlNzN3VYb1ZSckQtZEJwYm9lNGItNGJUdDVGTjF6OHl2b0RfMGlSeVZjU1U5WEd1YzhnRGU3THM1Q1R4ZUM4WVE4Y2UtbjVYcGc5dWo5VW5Ga0F2YXU1NXhqeURQWUZERHQ4Ym9XakJEbGtZVW1KdjFhOVlBT1VkMWxkZkEwdzl1TkdCOXlqOHZzcGJsbG80bzVRYXZ5c056SFF0bGlQbm1vZjF0S0pjU0dzV3hGdw?oc=5"
+        },
+        {
+          "source": "Travel And Tour World",
+          "title": "Cambodia’s 12th Sea Festival Opens in Sihanoukville to Promote Coastal Tourism Growth",
+          "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNc2RBM1VtNi01OEYwSUtDUG00bWFaNFh6bXVrSjR1MXA4a1NMYXlMN2Jkck5YNzk3UDJMMTlYOXQwTjdoOEotMzZpSnh6RGNrT1M0bGY0bng0Q0ZPRm1wODZwdnkzek9UZkJ1VHo5VHR5ZHJwWVB1LTRUbExxaHBkcnZzeEN4UGk4R1Rzb3ZkTXc0RXVYTDBzWVJteTYzdEQ2RjZGQ3dfR3VlOUVNSVh2Rk5ZSVkxWERWZ3hDLTJBdEY0YVg5STcwajFycTdYUQ?oc=5"
+        }
+      ],
+      "media": [
+        {
+          "type": "video",
+          "link": "https://www.youtube.com/watch?v=BFqANq9SpmE",
+          "source": "TVK",
+          "published": "2026-12-18T14:44:52+00:00"
+        }
+      ],
+      "region": "cambodia",
+      "global": false,
+      "merged": [
+        "32da6da3e7",
+        "5f55bd0794",
+        "ab000ac860"
+      ],
+      "updated": "2026-12-19T04:30:58+00:00",
+      "photo_words": "beach ocean sea",
+      "title_km": "សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត អញ្ជើញបើកព្រឹត្តិការណ៍បុណ្យសមុទ្រលើកទី១២ នៅខេត្តព្រះសីហនុ",
+      "title_en": "Samdech Moha Borvor Thipadei Hun Manet Opens 12th Sea Festival in Preah Sihanouk Province",
+      "brief_km": "នាល្ងាចថ្ងៃទី១៨ ខែធ្នូ ឆ្នាំ២០២៦ សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត បានអញ្ជើញជាអធិបតីក្នុងពិធីបើកព្រឹត្តិការណ៍បុណ្យសមុទ្រលើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ នៅខេត្តព្រះសីហនុ។ កម្ពុជារៀបចំពិធីបុណ្យសមុទ្រដើម្បីលើកកម្ពស់ទេសចរណ៍នៅតាមបណ្តាខេត្តឆ្នេរសមុទ្ររបស់ខ្លួន។ ព្រឹត្តិការណ៍នេះប្រព្រឹត្តទៅចាប់ពីថ្ងៃទី១៨ ដល់ថ្ងៃទី២០ ខែធ្នូ ឆ្នាំ២០២៦។ ខេត្តព្រះសីហនុបានត្រៀមខ្លួនរួចរាល់ ដើម្បីស្វាគមន៍ភ្ញៀវទេសចរជាតិ និងអន្តរជាតិ ដែលមកកម្សាន្តក្នុងឱកាសបុណ្យសមុទ្រនេះ។",
+      "brief_en": "On the evening of December 18, 2026, Samdech Moha Borvor Thipadei Hun Manet presided over the opening ceremony of the 12th Sea Festival (4th round) in Preah Sihanouk province. Cambodia holds the Sea Festival to promote tourism across its coastal provinces. The event takes place from December 18 to 20, 2026. Preah Sihanouk province prepared to welcome national and international tourists for the festival.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-18T11:48:52+00:00"
+    },
+    {
+      "key": "f0f8bb9d42",
+      "lang": "km",
+      "title": "រដ្ឋបាលរាជធានីភ្នំពេញ ស្នើសុំយោគយល់ និងការចូលរួមពីប្រជាពលរដ្ឋ ចំពោះគម្រោងផ្លូវ​សម្រាប់​ជិះកង់​ និងកង់​អគ្គីសនី​នៅតាមបណ្ដោយចិញ្ចើមមហាវិថីមួយចំនួន",
+      "outlets": 3,
+      "topics": [
+        "invest"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "official": true,
+      "latest": "2026-12-19T09:19:03+00:00",
+      "first": "2026-12-19T09:19:03+00:00",
+      "refs": [
+        {
+          "source": "Fresh News",
+          "title": "រដ្ឋបាលរាជធានីភ្នំពេញ ស្នើសុំយោគយល់ និងការចូលរួមពីប្រជាពលរដ្ឋ ចំពោះគម្រោងផ្លូវ​សម្រាប់​ជិះកង់​ និងកង់​អគ្គីសនី​នៅតាមបណ្ដោយចិញ្ចើមមហាវិថីមួយចំនួន",
+          "link": "https://t.me/freshnewsasia/313787",
+          "snip": "Join Channel & Reel CoolApp"
+        },
+        {
+          "source": "TVK",
+          "title": "រដ្ឋបាលរាជធានីភ្នំពេញស្នើសុំឱ្យយោគយល់និងមានការចូលរួមពីប្រជាពលរដ្ឋចំពោះគម្រោងផ្លូវ​សម្រាប់​ជិះកង់​និងកង់​អគ្គីសនី​នៅតាមបណ្ដោយចិញ្ចើមមហាវិថីមួយចំនួន",
+          "link": "https://t.me/TVKCambodia/144101",
+          "snip": "អានអត្ថបទពេញ 🔗 JOIN TVK"
+        },
+        {
+          "source": "DAP News",
+          "title": "រដ្ឋបាលរាជធានីភ្នំពេញ​ សុំការយោគយល់ និងចូលរួមពីប្រជាពលរដ្ឋ ​ចំពោះគម្រោងផ្លូវ​​ជិះកង់ ​និងកង់​អគ្គីសនី ​នៅតាមចិញ្ចើមមហាវិថី",
+          "link": "https://dap-news.com/national/2026/12/19/655787/",
+          "snip": "ភ្នំពេញ ៖ ប៉ុន្មាន​ថ្ងៃ​ចុងក្រោយ​នេះ​ រដ្ឋបាលរាជធានីភ្នំពេញ សង្កេត​ឃើញ​មាន​ការ​វែកញែក ​អំពី​តម្រាយផ្លូវ​សម្រាប់​ជិះកង់​ ឬកង់​អគ្គីសនី​ ដែល​រដ្ឋបាលរាជធានីភ្នំពេញ​កំពុង​រៀបចំ​ ដោយក្នុង​នោះ​មាន​មតិយោបល់​សាទរ​ លើក​ទឹកចិត្ត​…"
+        }
+      ],
+      "media": [
+        {
+          "type": "photo",
+          "link": "https://t.me/freshnewsasia/313787",
+          "source": "Fresh News",
+          "published": "2026-12-19T09:19:03+00:00"
+        }
+      ],
+      "region": "cambodia",
+      "global": false,
+      "bg_km": "ភ្នំពេញ គឺជា រាជធានី និង ជា ទីក្រុង ធំ បំផុត នៃ ប្រទេស កម្ពុជា។",
+      "bg_en": "Phnom Penh is the capital and largest city of Cambodia.",
+      "title_km": "រដ្ឋបាលរាជធានីភ្នំពេញ ស្នើសុំការយោគយល់ពីប្រជាពលរដ្ឋ ចំពោះគម្រោងផ្លូវជិះកង់តាមចិញ្ចើមមហាវិថី",
+      "title_en": "Phnom Penh Capital Administration Requests Public Understanding Over Boulevard Bicycle Lane Project",
+      "brief_km": "រដ្ឋបាលរាជធានីភ្នំពេញ បានស្នើសុំការយោគយល់ និងការចូលរួមពីប្រជាពលរដ្ឋ ចំពោះគម្រោងរៀបចំផ្លូវសម្រាប់ជិះកង់ និងកង់អគ្គិសនី នៅតាមបណ្តោយចិញ្ចើមមហាវិថីមួយចំនួន។ ភ្នំពេញ គឺជា រាជធានី និង ជា ទីក្រុង ធំ បំផុត នៃ ប្រទេស កម្ពុជា។ ការស្នើសុំនេះធ្វើឡើងបន្ទាប់ពីរដ្ឋបាលរាជធានីភ្នំពេញ សង្កេតឃើញមានការពិភាក្សា និងវែកញែកក្នុងចំណោមសាធារណជននាពេលថ្មីៗនេះ អំពីតម្រាយផ្លូវជិះកង់ដែលកំពុងរៀបចំ។ អាជ្ញាធរបានឱ្យដឹងថា មានមតិខ្លះបានសម្តែងការសាទរ និងលើកទឹកចិត្ត ខណៈប្រជាពលរដ្ឋមួយចំនួនទៀតក៏បានបញ្ចេញមតិយោបល់ផ្សេងៗផងដែរ។",
+      "brief_en": "The Phnom Penh Capital Administration has requested public understanding and cooperation regarding a project to construct paths for bicycles and electric bicycles along the sidewalks of several boulevards. Phnom Penh is the capital and largest city of Cambodia. The request comes after the administration observed recent public debate surrounding the alignment of the planned bicycle paths. Authorities noted that while some citizens expressed support and positive encouragement, others voiced different opinions.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "city bicycle path",
+      "published": "2026-12-19T11:49:01+00:00"
+    },
+    {
+      "key": "c8eb63c15e",
+      "lang": "en",
+      "title": "ADB upbeat about Vietnam’s economic growth prospects in 2027",
+      "outlets": 2,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "vietnam"
+      ],
+      "official": false,
+      "latest": "2026-12-19T07:45:00+00:00",
+      "first": "2026-12-19T07:45:00+00:00",
+      "refs": [
+        {
+          "source": "Báo VietNamNet",
+          "title": "ADB upbeat about Vietnam’s economic growth prospects in 2027",
+          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQY1NHSmdNa0FrYVNTbEZCTG1ycUh6M3dIZ25QeEpqdjhiRXZLQXhqUzBIdnRkZGVjNGRPdnJvYmwwV0hZTF9zVDRhenJjY3BzWG8yT2FDMHJtbTE5bFJsb3JDX2c0Tm5pZ3V5UTRzLWJKLTJfeGJXVXUzUEZjTjB4TXBfbEY1dVE4cEtDZ0hQLXhYdWdhSk9UMF91ak9aOXM?oc=5"
+        },
+        {
+          "source": "Vietnam.vn",
+          "title": "ADB gives a positive assessment of Vietnam's economic growth prospects.",
+          "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOVURTWXVyeWVFTTRKdzBjUkxNeWVHWURhd2gyNWxVZWtfZG9UV1ExUVR3YXhVMDFqMDdjR01ROG5neDFmbHgzbmF3ZDhRQVlqZ1FxUk5tMXdkOTFadlRVR0V6Nl9pMkpSSGtqS2tvZW5aX1AzcnZlRVVEYnVPMnJOck1IUC1peDIybGlyeko0THE?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "bg_km": "ធនាគារអភិវឌ្ឍន៍អាស៊ី គឺជាគ្រឹះស្ថានហិរញ្ញវត្ថុតំបន់ដែលគាំទ្រដល់ការអភិវឌ្ឍសេដ្ឋកិច្ចនៅក្នុងតំបន់អាស៊ី។",
+      "bg_en": "The Asian Development Bank is a regional financial institution that supports economic development in Asia.",
+      "title_km": "ធនាគារអភិវឌ្ឍន៍អាស៊ី វាយតម្លៃវិជ្ជមានលើលទ្ធភាពកំណើនសេដ្ឋកិច្ចរបស់វៀតណាម",
+      "title_en": "ADB Gives Positive Assessment of Vietnam's Economic Growth Prospects",
+      "brief_km": "ធនាគារអភិវឌ្ឍន៍អាស៊ី បានផ្ដល់ការវាយតម្លៃវិជ្ជមានចំពោះលទ្ធភាពកំណើនសេដ្ឋកិច្ចរបស់ប្រទេសវៀតណាម។ ធនាគារអភិវឌ្ឍន៍អាស៊ី គឺជាគ្រឹះស្ថានហិរញ្ញវត្ថុតំបន់ដែលគាំទ្រដល់ការអភិវឌ្ឍសេដ្ឋកិច្ចនៅក្នុងតំបន់អាស៊ី។ ស្ថាប័ននេះមានទស្សនវិស័យវិជ្ជមានចំពោះការរំពឹងទុកនៃកំណើនសេដ្ឋកិច្ចរបស់ប្រទេសនេះសម្រាប់ឆ្នាំ ២០២៧។ ប្រទេសវៀតណាម គឺជាសមាជិកអាស៊ាន ដូច្នេះកំណើនសេដ្ឋកិច្ចរបស់ប្រទេសនេះ អាចជះឥទ្ធិពលដល់សកម្មភាពសេដ្ឋកិច្ច និងពាណិជ្ជកម្មនៅតំបន់អាស៊ីអាគ្នេយ៍។",
+      "brief_en": "The Asian Development Bank (ADB) has given a positive assessment of Vietnam's economic growth prospects. The Asian Development Bank is a regional financial institution that supports economic development in Asia. The institution is upbeat regarding the country's economic growth outlook for 2027. Vietnam is an ASEAN member, so its economic growth can affect economic activity and trade in Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "none",
+      "photo_tried": 5,
+      "published": "2026-12-19T11:49:01+00:00"
+    },
     {
       "key": "1027d5f61c",
       "lang": "en",
@@ -141,84 +319,6 @@
       "published": "2026-12-18T23:48:54+00:00"
     },
     {
-      "key": "e5f5cfc79e",
-      "lang": "km",
-      "title": "សម្ដេចធិបតី ហ៊ុន ម៉ាណែត និងលោក ជំទាវ អញ្ជើញចូលរួមពិធីបុណ្យសមុទ្រលើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ នៅខេត្តព្រះសីហនុ",
-      "outlets": 7,
-      "topics": [
-        "travel"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "official": true,
-      "latest": "2026-12-19T04:30:58+00:00",
-      "first": "2026-12-18T10:03:48+00:00",
-      "refs": [
-        {
-          "source": "BTV",
-          "title": "សម្ដេចធិបតី ហ៊ុន ម៉ាណែត និងលោក ជំទាវ អញ្ជើញចូលរួមពិធីបុណ្យសមុទ្រលើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ នៅខេត្តព្រះសីហនុ",
-          "link": "https://t.me/btvnewscambodia/356878"
-        },
-        {
-          "source": "TVK",
-          "title": "ផ្សាយផ្ទាល់ ៖ អបអរសាទរព្រឹត្តិការណ៍បុណ្យសមុទ្រលើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ នៅខេត្តព្រះសីហនុ",
-          "link": "https://www.youtube.com/watch?v=BFqANq9SpmE"
-        },
-        {
-          "source": "Fresh News",
-          "title": "អត្ថបទសំខាន់ៗរបស់ សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត ឱកាសសម្តេចអញ្ជើញបើកពិធីបុណ្យ​សមុទ្រលើកទី១២ នៅខេត្តព្រះសីហនុ នាល្ងាចថ្ងៃទី១៨ ខែធ្នូ ឆ្នាំ២០២៦ រួមមាន៖",
-          "link": "https://t.me/freshnewsasia/313735",
-          "snip": "១៖ សម្តេចបវរធិបតី ហ៊ុន ម៉ាណែត គាំទ្រ និងជម្រុញឱ្យគ្រប់បណ្ដាខេត្ត បង្កើតព្រឹត្តិការណ៍អម ឬរូបសំណាកនានា ដើម្បីទាក់ទាញអ្នកទេសចរណ៍ Article: https://fna.asia/2a1928d"
-        },
-        {
-          "source": "CNC",
-          "title": "🔴 ផ្សាយផ្ទាល់ពិសេស៖ សម្តេចធិបតី ហ៊ុន ម៉ាណែត អញ្ជើញជាអធិបតី ពិធីបើកព្រឹត្តិការណ៍បុណ្យសមុទ្រ លើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ នៅខេត្តព្រះសីហនុ",
-          "link": "https://t.me/cnc_hotnews/131332"
-        },
-        {
-          "source": "Post Khmer",
-          "title": "ខេត្តព្រះសីហនុ ត្រៀមខ្លួនរួចរាល់ ដើម្បីស្វាគមន៍ភ្ញៀវទេសចរជាតិ និងអន្តរជាតិមកកំសាន្តក្នុងឱកាសបុណ្យសមុទ្រលើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ ចាប់ពីថ្ងៃទី១៨ ដល់ថ្ងៃទី២០ ខែធ្នូ ឆ្នាំ២០២៦ នាពេលខាងមុខនេះ!",
-          "link": "https://t.me/khmerpost/55744",
-          "snip": "សូមចុចលីងខាងក្រោម៖ ➡️ គេហទំព័រ: https://khmerpostasia.com/"
-        },
-        {
-          "source": "The Star",
-          "title": "Cambodia kicks off 12th Sea Festival to boost coastal tourism",
-          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOQS1ZV3Y1Q1h6TUp0WlNzN3VYb1ZSckQtZEJwYm9lNGItNGJUdDVGTjF6OHl2b0RfMGlSeVZjU1U5WEd1YzhnRGU3THM1Q1R4ZUM4WVE4Y2UtbjVYcGc5dWo5VW5Ga0F2YXU1NXhqeURQWUZERHQ4Ym9XakJEbGtZVW1KdjFhOVlBT1VkMWxkZkEwdzl1TkdCOXlqOHZzcGJsbG80bzVRYXZ5c056SFF0bGlQbm1vZjF0S0pjU0dzV3hGdw?oc=5"
-        },
-        {
-          "source": "Travel And Tour World",
-          "title": "Cambodia’s 12th Sea Festival Opens in Sihanoukville to Promote Coastal Tourism Growth",
-          "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNc2RBM1VtNi01OEYwSUtDUG00bWFaNFh6bXVrSjR1MXA4a1NMYXlMN2Jkck5YNzk3UDJMMTlYOXQwTjdoOEotMzZpSnh6RGNrT1M0bGY0bng0Q0ZPRm1wODZwdnkzek9UZkJ1VHo5VHR5ZHJwWVB1LTRUbExxaHBkcnZzeEN4UGk4R1Rzb3ZkTXc0RXVYTDBzWVJteTYzdEQ2RjZGQ3dfR3VlOUVNSVh2Rk5ZSVkxWERWZ3hDLTJBdEY0YVg5STcwajFycTdYUQ?oc=5"
-        }
-      ],
-      "media": [
-        {
-          "type": "photo",
-          "link": "https://t.me/btvnewscambodia/356878",
-          "source": "BTV",
-          "published": "2026-12-18T15:58:44+00:00"
-        }
-      ],
-      "region": "cambodia",
-      "global": false,
-      "merged": [
-        "32da6da3e7",
-        "ab000ac860"
-      ],
-      "photo_words": "beach ocean sea",
-      "title_km": "សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត អញ្ជើញបើកព្រឹត្តិការណ៍បុណ្យសមុទ្រលើកទី១២ នៅខេត្តព្រះសីហនុ",
-      "title_en": "Samdech Moha Borvor Thipadei Hun Manet Opens 12th Sea Festival in Preah Sihanouk Province",
-      "brief_km": "នាល្ងាចថ្ងៃទី១៨ ខែធ្នូ ឆ្នាំ២០២៦ សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត បានអញ្ជើញជាអធិបតីក្នុងពិធីបើកព្រឹត្តិការណ៍បុណ្យសមុទ្រលើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ នៅខេត្តព្រះសីហនុ។ កម្ពុជារៀបចំពិធីបុណ្យសមុទ្រដើម្បីលើកកម្ពស់ទេសចរណ៍នៅតាមបណ្តាខេត្តឆ្នេរសមុទ្ររបស់ខ្លួន។ ព្រឹត្តិការណ៍នេះប្រព្រឹត្តទៅចាប់ពីថ្ងៃទី១៨ ដល់ថ្ងៃទី២០ ខែធ្នូ ឆ្នាំ២០២៦។ ខេត្តព្រះសីហនុបានត្រៀមខ្លួនរួចរាល់ ដើម្បីស្វាគមន៍ភ្ញៀវទេសចរជាតិ និងអន្តរជាតិ ដែលមកកម្សាន្តក្នុងឱកាសបុណ្យសមុទ្រនេះ។",
-      "brief_en": "On the evening of December 18, 2026, Samdech Moha Borvor Thipadei Hun Manet presided over the opening ceremony of the 12th Sea Festival (4th round) in Preah Sihanouk province. Cambodia holds the Sea Festival to promote tourism across its coastal provinces. The event takes place from December 18 to 20, 2026. Preah Sihanouk province prepared to welcome national and international tourists for the festival.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-18T11:48:52+00:00",
-      "updated": "2026-12-19T04:30:58+00:00"
-    },
-    {
       "key": "29542da53a",
       "lang": "km",
       "title": "រដ្ឋមន្ដ្រីការងារ៖ពលករទេសន្តរប្រវេសន៍ជា“កម្លាំងចលករនិងវីរបុរសរបស់​គ្រួសារ សង្គម និងប្រទេសជាតិ”",
@@ -317,8 +417,12 @@
       "media": [],
       "region": "asia",
       "global": false,
-      "bg_km": "មូលនិធិរូបិយវត្ថុអន្តរជាតិ (IMF) គឺជាអង្គការអន្តរជាតិដែលតាមដានសេដ្ឋកិច្ច និងស្ថិរភាពហិរញ្ញវត្ថុនៅតាមបណ្តាប្រទេសជាសមាជិក។",
-      "bg_en": "The International Monetary Fund (IMF) is a global organisation that monitors economies and financial stability across member countries.",
+      "merged": [
+        "cd6a3d9d5e"
+      ],
+      "updated": "2026-12-18T15:15:00+00:00",
+      "photo_words": "none",
+      "photo_tried": 5,
       "title_km": "IMF ថា សេដ្ឋកិច្ចម៉ាឡេស៊ីនៅតែមានភាពធន់ និងត្រូវបានរំពឹងថានឹងកើនឡើង 4.6% នៅឆ្នាំ 2027",
       "title_en": "IMF Says Malaysia's Economy Remains Resilient, Set to Grow 4.6% in 2027",
       "brief_km": "មូលនិធិរូបិយវត្ថុអន្តរជាតិ (IMF) បានឱ្យដឹងថា សេដ្ឋកិច្ចរបស់ប្រទេសម៉ាឡេស៊ីនៅតែមានភាពធន់។ មូលនិធិរូបិយវត្ថុអន្តរជាតិ (IMF) គឺជាអង្គការអន្តរជាតិដែលតាមដានសេដ្ឋកិច្ច និងស្ថិរភាពហិរញ្ញវត្ថុនៅតាមបណ្តាប្រទេសជាសមាជិក។ តាមការបញ្ជាក់របស់ IMF សេដ្ឋកិច្ចរបស់ប្រទេសនេះត្រូវបានព្យាករថានឹងកើនឡើង 4.6% (ឬ 4.6 pct) នៅឆ្នាំ 2027។ ប្រទេសកម្ពុជា និងម៉ាឡេស៊ី គឺជាសមាជិកអាស៊ាន ដូច្នេះកំណើនសេដ្ឋកិច្ចរបស់ម៉ាឡេស៊ីអាចជួយគាំទ្រដល់សកម្មភាពពាណិជ្ជកម្ម និងសេដ្ឋកិច្ចនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
@@ -326,12 +430,6 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "photo_words": "none",
-      "merged": [
-        "cd6a3d9d5e"
-      ],
-      "updated": "2026-12-18T15:15:00+00:00",
-      "photo_tried": 5,
       "published": "2026-12-19T07:48:50+00:00"
     },
     {
@@ -430,7 +528,7 @@
         "singapore"
       ],
       "official": false,
-      "latest": "2026-12-19T03:47:13+00:00",
+      "latest": "2026-12-18T12:39:32+00:00",
       "first": "2026-12-17T23:16:13+00:00",
       "refs": [
         {
@@ -460,9 +558,9 @@
           "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPb0lNRUdQWGZmQmRkOUZycjg0eEtNVzZuMkR0ellBaThpNjlyZTZ6d3dsT1ZyanNmTEJpWEhrVXNyRGN5elJMbENkME9DcHlxdFZUY3lLd0N5TW9ZV0w4SWFYY2daS0Fwd1JIa3FXZnR5ejVtcHhhVzlnM3FmaTdKQ1gtTVRyTkNQWEstSnd6UDg?oc=5"
         },
         {
-          "source": "INDiplomacy",
-          "title": "Singapore and Canada Establish Economic Partnership Framework During PM Wong’s Visit to Ottawa",
-          "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOczdXV3FiUGhPNnRBc2lobTdmdnpKTHltb0FZSkpsRXJBeWx6cFAwbkVDNUh4Rm91OXEyNGVPQmkteTNUZy1kVXRLeXMxa05vN09pSllzNldkRmdqeGNqUEVobGsxVm9PT2p2S0s0eHZlNUdxaDJnTS0xbEhDc29GUFdWTk5jbmdQUTNHa3RUaVJDZ1ptZXBuTTFFYWc0MmFYTC0zVkNpT2tOd2RneHJCcDRMY0VxTzNVT0dVWWhDMFRNUE5MWjVOaA?oc=5"
+          "source": "RED FM Canada",
+          "title": "Canada and Singapore Sign Economic Partnership Framework to Strengthen Trade Ties",
+          "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPMEJSbEFON194N2NoRXA2ZC1KdFhjOG16U2ZCWHp2eTZzSklhSUhOSmpabWVGVjJUT09KRUczSU9jREJ4NURJNWgtYnR0Y05hM2RVakR5V0RjaVFsc3Nhb1ozTkxOY1dmS2liSXNqbElVTVYwQmxOMzZBcXZsZHd3SE42YVFfalNRc2M3NENzMkpoQ0xITUhzX1VBQUItb2pEU2JJUFdZN2xRbEdXSzN6QTRrc3BVWDB5REtsbDJYQU1IYWkwYzZB?oc=5"
         },
         {
           "source": "Prime Minister of Canada",
@@ -525,8 +623,8 @@
       "media": [],
       "region": "asia",
       "global": false,
-      "bg_km": "អង្គការពលកម្មអន្តរជាតិ គឺជាទីភ្នាក់ងាររបស់អង្គការសហប្រជាជាតិដែលកំណត់ស្តង់ដារពលកម្មអន្តរជាតិ។",
-      "bg_en": "The International Labour Organization is a United Nations agency that sets international labour standards.",
+      "photo_words": "none",
+      "photo_tried": 5,
       "title_km": "ILO អំពាវនាវឱ្យមានការការពារកាន់តែរឹងមាំចំពោះសិទ្ធិពលករចំណាកស្រុកមីយ៉ាន់ម៉ា",
       "title_en": "ILO Calls for Stronger Protection of Myanmar Migrant Workers' Rights",
       "brief_km": "អង្គការពលកម្មអន្តរជាតិ (ILO) បានអំពាវនាវឱ្យមានការការពារសិទ្ធិរបស់ពលករចំណាកស្រុកមីយ៉ាន់ម៉ាឱ្យបានកាន់តែរឹងមាំ។ អង្គការពលកម្មអន្តរជាតិ គឺជាទីភ្នាក់ងាររបស់អង្គការសហប្រជាជាតិដែលកំណត់ស្តង់ដារពលកម្មអន្តរជាតិ។ ការអំពាវនាវនេះត្រូវបានធ្វើឡើងនៅក្នុងទិវាពលករចំណាកស្រុកអន្តរជាតិ។ ប្រទេសមីយ៉ាន់ម៉ាគឺជាសមាជិកអាស៊ាន ដូច្នេះបញ្ហាសិទ្ធិពលករចំណាកស្រុករបស់ប្រទេសនេះអាចប៉ះពាល់ដល់គោលនយោបាយពលកម្មនៅអាស៊ីអាគ្នេយ៍។",
@@ -534,8 +632,6 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "photo_words": "none",
-      "photo_tried": 5,
       "published": "2026-12-19T07:48:50+00:00"
     },
     {
@@ -843,14 +939,14 @@
           "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOZU52a3I3dTFCY2gycWlnV2NhT1hJdlFHQWZiMzBkV2hFTlRVMzN5T19RLUFMaU5tbWZrdXRhVklPYllrX0V1d2ZkMXI2Vy12TnlIS2JCelhJTkYyMHFjeGRPNVJKNHZKVzg4bHhHek9lY1l4bThtQ1NtdC1kS0NMZkhXTVBGa2toQ2NySDdWTDRRYjlGX09LTktHXzR2bHFwZzlaSG9R?oc=5"
         },
         {
-          "source": "Aaj TV",
-          "title": "Pakistan Singapore Relations | Trade | Investment | Economic Cooperation - Aaj News",
-          "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE51RnowZktnMzdfUEgzbmxEMzlLOGM2UkxNRUhsdXRheVRnNnhqRkl0SDlZRFc4bWJsZWdJSXlfZVFXVTRfYy02TDZmSW7SAUxBVV95cUxOdUZ6MGZLZzM3X1BIM25sRDM5SzhjNlJMTUVIbHV0YXlUZzZ4akZJdEg5WURXOG1ibGVnSUl5X2VRV1U0X2MtNkw2Zklu?oc=5"
-        },
-        {
           "source": "Abb Takk News",
           "title": "Pakistan, Singapore agree to boost trade, investment and ASEAN connectivity",
           "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQa043WEdQOXFfMEprNV95aENCLWpUcHBZVDR4dUNRT3VUbGVIZGxMTGhKeVk4U05abGhfSjgyZVhTUGZYYmppTGdrMVRmRUQxSkE0eEFBWUdMT0ZkNEFHTzNOTlUzekgzUTYwMFI5UTdDRVU0NkhsOHloNFo2ZV8zZ0ZGeEEzbUFnVnFzbDVXdFpUazdDWXhYWA?oc=5"
+        },
+        {
+          "source": "Aaj TV",
+          "title": "Pakistan Singapore Relations | Trade | Investment | Economic Cooperation - Aaj News",
+          "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE51RnowZktnMzdfUEgzbmxEMzlLOGM2UkxNRUhsdXRheVRnNnhqRkl0SDlZRFc4bWJsZWdJSXlfZVFXVTRfYy02TDZmSW7SAUxBVV95cUxOdUZ6MGZLZzM3X1BIM25sRDM5SzhjNlJMTUVIbHV0YXlUZzZ4akZJdEg5WURXOG1ibGVnSUl5X2VRV1U0X2MtNkw2Zklu?oc=5"
         },
         {
           "source": "The Nation (Pakistan )",
@@ -10431,62 +10527,6 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-05T03:58:46+00:00"
-    },
-    {
-      "key": "976c8bb082",
-      "lang": "en",
-      "title": "New Asia Forum Closes Inaugural Edition with Investor Interest Across a US$194 Billion Project Pipeline",
-      "outlets": 5,
-      "topics": [
-        "invest"
-      ],
-      "countries": [
-        "indonesia"
-      ],
-      "official": false,
-      "latest": "2026-12-05T10:04:18+00:00",
-      "first": "2026-12-05T10:04:18+00:00",
-      "refs": [
-        {
-          "source": "Malay Mail",
-          "title": "New Asia Forum Closes Inaugural Edition with Investor Interest Across a US$194 Billion Project Pipeline",
-          "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxNekhJRE9QMWltcE14dkc1ZUZxbmVFeTFQNjJrak8yVGJmX0IxWndqdE14QjBnV05DVmUzZXJVYjY1YzZmQTU5N0ctVEZyMGRvWFBDU1BnT3BQRG15b1lGaldQX2hBWDJoYTBIaFZ3akJWd3puNUpNVmdmc0NYNk9YMTB3bU5MTVU5N2o5ODJWWlh1OUh3cDRLVWtPMktKLVE0WnQ3d09lTkc5S2c3TVpNaVp0UlJMaEpnYWVUT2J0elpuUHVHcmM5U3Vfc3hrSXBNZmdObFppVnFXMV93bWZOamF2UHkyeW1FdXN4dTg3dmYzdVhsdFNWZWk1dDhBcGRVc2Q5VlNn0gGGAkFVX3lxTE16SElET1AxaW1wTXh2RzVlRnFuZUV5MVA2MmtqTzJUYmZfQjFad2p0TXhCMGdXTkNWZTNlclViNjVjNmZBNTk3Ry1URnIwZG9YUENTUGdPcFBEbXlvWUZqV1BfaEFYMmhhMEhoVndqQlZ3em41Sk1WZ2ZzQ1g2T1gxMHdtTkxNVTk3ajk4MlZaWHU5SHdwNEtVa08yS0otUTRadDd3T2VORzlLZzdNWk1pWnRSUkxoSmdhZVRPYnR6Wm5QdUdyYzlTdV9zeGtJcE1mZ05sWmlWcVcxX3dtZk5qYXZQeTJ5bUV1c3h1ODd2ZjN1WGx0U1ZlaTV0OEFwZFVzZDlWU2c?oc=5"
-        },
-        {
-          "source": "Laotian Times",
-          "title": "New Asia Forum Closes Inaugural Edition with Investor Interest Across a US$194 Billion Project Pipeline",
-          "link": "https://laotiantimes.com/2026/12/05/new-asia-forum-closes-inaugural-edition-with-investor-interest-across-a-us194-billion-project-pipeline/",
-          "snip": "Delegates representing around US$70 trillion in assets came from more than 80 countries NUSA DUA, BALI, INDONESIA – Media OutReach Newswire – 5 December 2026 – New Asia Forum closed its inaugural edition today,…"
-        },
-        {
-          "source": "InvestorTrust",
-          "title": "New Asia Forum Draws $194 Billion in Investment Interest and Over 30 MoUs",
-          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNcUVVNUF1aHhfNklPNGdnUU5KSzJORjVGYjNvU21ydnNTSmI1dlhHX2lmMGw3OXRxRFEwOXljcHI0ejRPcC1VQXFTOG5BMUdNS0hINzVTN1hqbDA3T2xVX3Jzb1p5T1pTZkJYVURUUHVDeUU1RTNMMWZLRnQ3dEVmWV9XSXZVMUdLUkNsQkd2YlAwTWVQSmpsNDl6QkFZY28zNTd1M3piMmJLU2kzYWNDNDN6MWtibFV6WW03MGtrZG81b3pmQTYzbTVxdGk?oc=5"
-        },
-        {
-          "source": "Business Post Nigeria",
-          "title": "New Asia Forum Closes Inaugural Edition with Investor Interest Across a US$194 Billion Project Pipeline",
-          "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOTXFYUTlKTko2ME9TVWp2NHFlSDNCNzZyTnBRZ1VWQzVfZUJGQ29EX2pzTnBHRktDYlc4dmtsZmtnZEtaMVcwUUVaUnpZaExlVWhJSmstYWZFSms4X2lYUlp4ZTlKSG9nejFxcHdadlRvZnNXa21QRXU1TF9uY1FUNEcwanJhWnhfclNNQmlOdGNBdUtEM0txckszYVRNTlowa0owa1ZFSXFXTTJpbko1RHFCbXFKRHdwaXBJSUQxSjNaNC01bzQ5dU94WUVwR01yaHNmRlJVeVJyZw?oc=5"
-        },
-        {
-          "source": "iHarare News",
-          "title": "New Asia Forum Closes Inaugural Edition with Investor Interest Across a US$194 Billion Project Pipeline",
-          "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNbzE4MWRUUTd0TnMzb2psVDdEejdWVGV1ZFlIelFGVloyMFM2aHp1WWc2UUlkdkViQ1prZTNpUjA5T203S0JKWGpLYkMwREVZUEtqOF9yc2NieFFpQjM0MVFXZkRqb2w2VkJPXzZVajgtZjNRbEQzdWtvX1JBdV9Kd2NaOUpkVnZOQk02Rzk3UjhvOUpZQmZjTDZEcklTek4tYVRXa3liVkV5eEJocE9rMmR4LURnOFBwb0RQaXYwMk5faGpuUXVoVDNGR1dEZHRSenhmUkNhZng5eVVkNUU5aE9FQ1hFLXRuVHNtRA?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "photo_words": "none",
-      "photo_tried": 5,
-      "title_km": "វេទិកាអាស៊ីថ្មី បានបញ្ចប់ព្រឹត្តិការណ៍លើកដំបូង ដោយទាក់ទាញការចាប់អារម្មណ៍វិនិយោគចំនួន US$194 Billion និង MoUs លើសពី 30",
-      "title_en": "New Asia Forum Concludes Inaugural Edition Attracting US$194 Billion Investment Interest and Over 30 MoUs",
-      "brief_km": "ព្រឹត្តិការណ៍លើកដំបូងនៃវេទិកាអាស៊ីថ្មី (New Asia Forum) បានបញ្ចប់ ដោយទទួលបានការចាប់អារម្មណ៍ពីវិនិយោគិនលើបណ្តាញគម្រោងដែលមានតម្លៃ US$194 Billion។ បណ្តាញព័ត៌មានបានរាយការណ៍ថា វេទិកានេះបានទាក់ទាញការចាប់អារម្មណ៍វិនិយោគចំនួន $194 Billion និងការចុះអនុស្សរណៈនៃការយោគយល់គ្នា (MoUs) លើសពី 30។ មិនទាន់មានសេចក្តីរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ណាមួយមកកាន់ប្រទេសកម្ពុជា ឬតំបន់អាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
-      "brief_en": "The inaugural edition of the New Asia Forum has concluded with investor interest across a US$194 Billion project pipeline. News outlets reported that the forum drew $194 Billion in investment interest and over 30 MoUs. There is no direct link to Cambodia or Southeast Asia reported yet.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-05T15:41:26+00:00"
     }
   ],
   "new": 2
