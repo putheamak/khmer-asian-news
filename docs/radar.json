@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T23:48:54+00:00",
+  "updated": "2026-12-19T07:48:50+00:00",
   "stories": [
     {
       "key": "1027d5f61c",
@@ -129,8 +129,8 @@
       "media": [],
       "region": "western",
       "global": true,
-      "bg_km": "ធនាគារកណ្តាល គឺជាស្ថាប័នហិរញ្ញវត្ថុដែលទទួលបន្ទុកគ្រប់គ្រងរូបិយប័ណ្ណ បរិមាណប្រាក់ និងនយោបាយរូបិយវត្ថុរបស់ប្រទេសមួយ។",
-      "bg_en": "A central bank is a financial institution responsible for managing a country's currency, money supply, and monetary policy.",
+      "photo_words": "none",
+      "photo_tried": 5,
       "title_km": "ធនាគារកណ្តាលហូឡង់ព្យាករណ៍ថាកំណើនសេដ្ឋកិច្ចនឹងសម្រេចបាន ១,៨ ភាគរយនៅឆ្នាំ២០២៦ ដោយសារការវិនិយោគលើ AI",
       "title_en": "Dutch Central Bank Projects 1.8 Pct Growth in 2026 Driven by AI Investment",
       "brief_km": "ធនាគារកណ្តាលហូឡង់បានឱ្យដឹងថា ការកើនឡើងនៃបច្ចេកវិទ្យាបញ្ញាសិប្បនិម្មិត (AI) កំពុងជំរុញឱ្យមានកំណើនសេដ្ឋកិច្ចកាន់តែខ្លាំងនៅក្នុងប្រទេសហូឡង់។ ធនាគារកណ្តាល គឺជាស្ថាប័នហិរញ្ញវត្ថុដែលទទួលបន្ទុកគ្រប់គ្រងរូបិយប័ណ្ណ បរិមាណប្រាក់ និងនយោបាយរូបិយវត្ថុរបស់ប្រទេសមួយ។ ធនាគារកណ្តាលនេះបានព្យាករណ៍ថា សេដ្ឋកិច្ចរបស់ប្រទេសហូឡង់នឹងមានកំណើន ១,៨ ភាគរយនៅក្នុងឆ្នាំ២០២៦។ ការវិនិយោគលើវិស័យ AI នៅទូទាំងពិភពលោក គឺជាកត្តាដើរតួជំរុញដល់ការរីកចម្រើននៃសេដ្ឋកិច្ចនេះ។",
@@ -138,15 +138,13 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "photo_words": "none",
-      "photo_tried": 5,
       "published": "2026-12-18T23:48:54+00:00"
     },
     {
       "key": "e5f5cfc79e",
       "lang": "km",
       "title": "សម្ដេចធិបតី ហ៊ុន ម៉ាណែត និងលោក ជំទាវ អញ្ជើញចូលរួមពិធីបុណ្យសមុទ្រលើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ នៅខេត្តព្រះសីហនុ",
-      "outlets": 5,
+      "outlets": 7,
       "topics": [
         "travel"
       ],
@@ -154,7 +152,7 @@
         "cambodia"
       ],
       "official": true,
-      "latest": "2026-12-18T15:58:44+00:00",
+      "latest": "2026-12-19T04:30:58+00:00",
       "first": "2026-12-18T10:03:48+00:00",
       "refs": [
         {
@@ -183,6 +181,16 @@
           "title": "ខេត្តព្រះសីហនុ ត្រៀមខ្លួនរួចរាល់ ដើម្បីស្វាគមន៍ភ្ញៀវទេសចរជាតិ និងអន្តរជាតិមកកំសាន្តក្នុងឱកាសបុណ្យសមុទ្រលើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ ចាប់ពីថ្ងៃទី១៨ ដល់ថ្ងៃទី២០ ខែធ្នូ ឆ្នាំ២០២៦ នាពេលខាងមុខនេះ!",
           "link": "https://t.me/khmerpost/55744",
           "snip": "សូមចុចលីងខាងក្រោម៖ ➡️ គេហទំព័រ: https://khmerpostasia.com/"
+        },
+        {
+          "source": "The Star",
+          "title": "Cambodia kicks off 12th Sea Festival to boost coastal tourism",
+          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOQS1ZV3Y1Q1h6TUp0WlNzN3VYb1ZSckQtZEJwYm9lNGItNGJUdDVGTjF6OHl2b0RfMGlSeVZjU1U5WEd1YzhnRGU3THM1Q1R4ZUM4WVE4Y2UtbjVYcGc5dWo5VW5Ga0F2YXU1NXhqeURQWUZERHQ4Ym9XakJEbGtZVW1KdjFhOVlBT1VkMWxkZkEwdzl1TkdCOXlqOHZzcGJsbG80bzVRYXZ5c056SFF0bGlQbm1vZjF0S0pjU0dzV3hGdw?oc=5"
+        },
+        {
+          "source": "Travel And Tour World",
+          "title": "Cambodia’s 12th Sea Festival Opens in Sihanoukville to Promote Coastal Tourism Growth",
+          "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNc2RBM1VtNi01OEYwSUtDUG00bWFaNFh6bXVrSjR1MXA4a1NMYXlMN2Jkck5YNzk3UDJMMTlYOXQwTjdoOEotMzZpSnh6RGNrT1M0bGY0bng0Q0ZPRm1wODZwdnkzek9UZkJ1VHo5VHR5ZHJwWVB1LTRUbExxaHBkcnZzeEN4UGk4R1Rzb3ZkTXc0RXVYTDBzWVJteTYzdEQ2RjZGQ3dfR3VlOUVNSVh2Rk5ZSVkxWERWZ3hDLTJBdEY0YVg5STcwajFycTdYUQ?oc=5"
         }
       ],
       "media": [
@@ -196,6 +204,7 @@
       "region": "cambodia",
       "global": false,
       "merged": [
+        "32da6da3e7",
         "ab000ac860"
       ],
       "photo_words": "beach ocean sea",
@@ -206,7 +215,8 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "published": "2026-12-18T11:48:52+00:00"
+      "published": "2026-12-18T11:48:52+00:00",
+      "updated": "2026-12-19T04:30:58+00:00"
     },
     {
       "key": "29542da53a",
@@ -230,16 +240,16 @@
           "snip": "ដោយចាត់ទុកពលករទេសន្តរប្រវេសន៍ជា “កម្លាំងចលករ និងវីរបុរសរបស់គ្រួសារ សង្គម និងប្រទេសជាតិ” ដែលបានលះបង់ការរស់នៅជួបជុំគ្រួសារ ដើម្បីរកប្រាក់ចំណូលលើកកម្ពស់ជីវភាពគ្រួសារ…"
         },
         {
-          "source": "DAP News",
-          "title": "រដ្ឋមន្ត្រី​ ហេង សួរ ៖ ពលករទេសន្តរប្រវេសន៍ជា «កម្លាំងចលករ និងវីរបុរសរបស់គ្រួសារ សង្គម និងប្រទេសជាតិ» ដែលរាជរដ្ឋាភិបាលបន្តការពារសិទ្ធិ អត្ថប្រយោជន៍ និងសេចក្តីថ្លៃថ្នូរ",
-          "link": "https://dap-news.com/national/2026/12/18/655613/",
-          "snip": "ភ្នំពេញ៖ ដោយចាត់ទុកពលករទេសន្តរប្រវេសន៍ជា «កម្លាំងចលករ និង វីរបុរសរបស់គ្រួសារ សង្គម និងប្រទេសជាតិ» ដែលបានលះបង់ការរស់នៅ ជួបជុំគ្រួសារ ដើម្បីរកប្រាក់ចំណូលលើកកម្ពស់ជីវភាពគ្រួសារ…"
-        },
-        {
           "source": "TVK website",
           "title": "ឯកឧត្តម ហេង សួរ៖ ពលករទេសន្តរប្រវេសន៍ជា «កម្លាំងចលករ និងវីរបុរសរបស់គ្រួសារ សង្គម និងប្រទេសជាតិ» ដែលរាជរដ្ឋាភិបាលបន្តការពារសិទ្ធិ អត្ថប្រយោជន៍ និងសេចក្តីថ្លៃថ្នូរ",
           "link": "https://www.tvk.gov.kh/news/237943",
           "snip": "(ភ្នំពេញ)៖ ដោយចាត់ទុកពលករទេសន្តរប្រវេសន៍ជា «កម្លាំងចលករ និងវីរបុរសរបស់គ្រួសារ សង្គម និងប្រទេសជាតិ» ដែលបានលះបង់ការរស់នៅជួបជុំគ្រួសារ ដើម្បីរកប្រាក់ចំណូលលើកកម្ពស់ជីវភាពគ្រួសារ…"
+        },
+        {
+          "source": "DAP News",
+          "title": "រដ្ឋមន្ត្រី​ ហេង សួរ ៖ ពលករទេសន្តរប្រវេសន៍ជា «កម្លាំងចលករ និងវីរបុរសរបស់គ្រួសារ សង្គម និងប្រទេសជាតិ» ដែលរាជរដ្ឋាភិបាលបន្តការពារសិទ្ធិ អត្ថប្រយោជន៍ និងសេចក្តីថ្លៃថ្នូរ",
+          "link": "https://dap-news.com/national/2026/12/18/655613/",
+          "snip": "ភ្នំពេញ៖ ដោយចាត់ទុកពលករទេសន្តរប្រវេសន៍ជា «កម្លាំងចលករ និង វីរបុរសរបស់គ្រួសារ សង្គម និងប្រទេសជាតិ» ដែលបានលះបង់ការរស់នៅ ជួបជុំគ្រួសារ ដើម្បីរកប្រាក់ចំណូលលើកកម្ពស់ជីវភាពគ្រួសារ…"
         }
       ],
       "media": [
@@ -252,6 +262,7 @@
       ],
       "region": "cambodia",
       "global": false,
+      "photo_words": "factory worker",
       "title_km": "រដ្ឋមន្ត្រីក្រសួងការងារចាត់ទុកពលករទេសន្តរប្រវេសន៍ជាកម្លាំងចលករ និងជាវីរបុរសរបស់ជាតិ",
       "title_en": "Labour Minister Calls Migrant Workers Driving Force and National Heroes",
       "brief_km": "រដ្ឋមន្ត្រីក្រសួងការងារ និងបណ្តុះបណ្តាលវិជ្ជាជីវៈ លោក ហេង សួរ បានថ្លែងនៅរាជធានីភ្នំពេញថា ពលករទេសន្តរប្រវេសន៍គឺជា «កម្លាំងចលករ និងវីរបុរសរបស់គ្រួសារ សង្គម និងប្រទេសជាតិ»។ លោកបានលើកឡើងថា ពលករទាំងនោះបានលះបង់ការរស់នៅជួបជុំគ្រួសារ ដើម្បីរកប្រាក់ចំណូលមកលើកកម្ពស់ជីវភាពគ្រួសារ។ រាជរដ្ឋាភិបាលកម្ពុជាបានបន្តប្តេជ្ញាចិត្តខ្ពស់ក្នុងការការពារសិទ្ធិ អត្ថប្រយោជន៍ សេចក្តីថ្លៃថ្នូរ និងសុខុមាលភាពរបស់ពួកគេ។ លើសពីនេះ រាជរដ្ឋាភិបាលក៏ជំរុញឱ្យមានការទទួលស្គាល់ការចូលរួមរបស់ពលករទេសន្តរប្រវេសន៍ផងដែរ។",
@@ -259,14 +270,75 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "photo_words": "factory worker",
       "published": "2026-12-18T23:48:54+00:00"
+    },
+    {
+      "key": "de57ec3ef6",
+      "lang": "en",
+      "title": "Malaysia's economy remains resilient, set to grow 4.6% in 2027 - IMF",
+      "outlets": 5,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "malaysia"
+      ],
+      "official": false,
+      "latest": "2026-12-18T15:15:00+00:00",
+      "first": "2026-12-18T14:31:03+00:00",
+      "refs": [
+        {
+          "source": "KLSE Screener",
+          "title": "Malaysia's economy remains resilient, set to grow 4.6% in 2027 - IMF",
+          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNZ0phbXZMa3Q5U0dsTjFVZFpfaTZrYW10LWNURmhaZFRqNkFZaWp0eGM3U1o4UnRXc0FoN3l0d0Z4OXNjTXc5VU1yWG1rZ25ZUjJmdnQ0REtQem9KODVrdzgta05DbVRjOExmTHBTTjgwREc1bTR1dGJucFhTTHhpRFlXTkRTQm1ncFN3bkxVT3FneFU2R2tVeGUtQWZNNXQyQ3Zmb0tfNTlIVlZJNWpPSjFidWM?oc=5"
+        },
+        {
+          "source": "The Star",
+          "title": "Malaysia's economy remains resilient, set to grow 4.6% in 2027 - IMF",
+          "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOT2RCbTlpdjdKVHg3aE9DT3hINWFEUG83V0pFM2o3MmIzUkl0aGpLanlLTFVZZ2FjZWRZOVdPZ04zekJGNmZiNEVxSUtnS0RLeDVwQ1hWcUZOS0ZmWVNXTmFOMzlQMThhU1NXaG9kQ0xaTzV3MUFkSzRjeDBpcDdkeml3VGNjWk1RODNKWjB5TFg0ZlQzR09EN0w1bWxiVzJpZzB1MGg5UE03RERlWlItQmxPanVxTkxKYXN3dEZFTk1DS1g3VVBn?oc=5"
+        },
+        {
+          "source": "Newswav",
+          "title": "Malaysia’s economy remains resilient, set to grow 4.6 pct in 2027",
+          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOUG9ZTlZySXFNTEkzUkNidjRWZ3E1bFI1WnRvYmt4UVRqQ3l6YmlNNWxCUUwzbTh5d2ZfU2JUamVlbFViQW03OTMtbVp3eE5oWmU5YlM1ejFaMUY3SmctRGg1U3hMbVdnUFAxMFF3eVlQLTR5TkJTVW9iYm8xeXduZVk4T2xITC1kc3NGUGJBZTUzNXI5ZTlkYlJhbDZGalVQRFhwVmdfVFg?oc=5",
+          "weak": true
+        },
+        {
+          "source": "Free Malaysia Today",
+          "title": "IMF projects slower growth rate of 4.6% in 2027",
+          "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQNG9BR1h6RTR2ZnY2VkU3VDRnMkhIamtmQmJPVXkyekw4OGRMYVVlRjl6aDFGU3FENWctOHluZFpWdmFPRHRtaUNTSWxDQjRIRms4T2hTWFlFWGNPRExycFMxVUhJX3BUZVRVR2xTWnNna1ZsYk0wY1R0UndmVjF0Z0s5V3B5eU1vTEJNWWhuWjlTQUU4UzVXZDNwdTh4NDQxY212YTBqcDgzREk?oc=5"
+        },
+        {
+          "source": "The Edge Malaysia",
+          "title": "IMF raises Malaysia’s 2026 GDP growth forecast to 5.4% but expects slower 2027 expansion",
+          "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBLWG5SdUdMZjJXUmR3Y1c0dXBCMU1PQ2JGekR1RjZlQkRudlRqckxBeUxoeWx3QlNWZ3dsRmhJVEpCTk9ELWhJV0NkalhhQWpz?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "bg_km": "មូលនិធិរូបិយវត្ថុអន្តរជាតិ (IMF) គឺជាអង្គការអន្តរជាតិដែលតាមដានសេដ្ឋកិច្ច និងស្ថិរភាពហិរញ្ញវត្ថុនៅតាមបណ្តាប្រទេសជាសមាជិក។",
+      "bg_en": "The International Monetary Fund (IMF) is a global organisation that monitors economies and financial stability across member countries.",
+      "title_km": "IMF ថា សេដ្ឋកិច្ចម៉ាឡេស៊ីនៅតែមានភាពធន់ និងត្រូវបានរំពឹងថានឹងកើនឡើង 4.6% នៅឆ្នាំ 2027",
+      "title_en": "IMF Says Malaysia's Economy Remains Resilient, Set to Grow 4.6% in 2027",
+      "brief_km": "មូលនិធិរូបិយវត្ថុអន្តរជាតិ (IMF) បានឱ្យដឹងថា សេដ្ឋកិច្ចរបស់ប្រទេសម៉ាឡេស៊ីនៅតែមានភាពធន់។ មូលនិធិរូបិយវត្ថុអន្តរជាតិ (IMF) គឺជាអង្គការអន្តរជាតិដែលតាមដានសេដ្ឋកិច្ច និងស្ថិរភាពហិរញ្ញវត្ថុនៅតាមបណ្តាប្រទេសជាសមាជិក។ តាមការបញ្ជាក់របស់ IMF សេដ្ឋកិច្ចរបស់ប្រទេសនេះត្រូវបានព្យាករថានឹងកើនឡើង 4.6% (ឬ 4.6 pct) នៅឆ្នាំ 2027។ ប្រទេសកម្ពុជា និងម៉ាឡេស៊ី គឺជាសមាជិកអាស៊ាន ដូច្នេះកំណើនសេដ្ឋកិច្ចរបស់ម៉ាឡេស៊ីអាចជួយគាំទ្រដល់សកម្មភាពពាណិជ្ជកម្ម និងសេដ្ឋកិច្ចនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
+      "brief_en": "The International Monetary Fund (IMF) stated that Malaysia's economy remains resilient. The International Monetary Fund (IMF) is a global organisation that monitors economies and financial stability across member countries. According to the IMF, the Malaysian economy is set to grow by 4.6% (or 4.6 pct) in 2027. Cambodia and Malaysia are both ASEAN members, so economic growth in Malaysia may support trade and economic activity in Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "none",
+      "merged": [
+        "cd6a3d9d5e"
+      ],
+      "updated": "2026-12-18T15:15:00+00:00",
+      "photo_tried": 5,
+      "published": "2026-12-19T07:48:50+00:00"
     },
     {
       "key": "6cfedaec05",
       "lang": "en",
       "title": "Malaysia’s Inflation Held Steady In November",
-      "outlets": 6,
+      "outlets": 7,
       "topics": [
         "economy",
         "people"
@@ -275,7 +347,7 @@
         "malaysia"
       ],
       "official": false,
-      "latest": "2026-12-18T13:52:13+00:00",
+      "latest": "2026-12-18T13:38:47+00:00",
       "first": "2026-12-18T06:55:00+00:00",
       "refs": [
         {
@@ -284,10 +356,25 @@
           "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBRSXpXRTR1OVFnSGRFS3BndFJZVW1VZUhXb3BfRGVqN2Y1X1RRNGd5YkpHSWdwN0EtOHJfd3JNLTM4TTktVjlxSkIwMkE5WHJYX3ktQmJtTmh1Wmc0d01ZRlM2V3RhX0w3VjcwRFF3U1E0MUNaeXpiVl9aNTE?oc=5"
         },
         {
+          "source": "Free Malaysia Today",
+          "title": "Inflation holds steady at 1.9% in November",
+          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQXzRZMVBaUGR4UVV1NHh6b0o1bGdmd1NOQ3hjMFZLR1k1M1dXc3Q1dXdvMC12S0pua1U4M3c5M2cwQlNUbUo2LXhOUnhUN2p5UC1pMGdXWmdrNC0yd2ZzTFVNUnV3OXZYby1uZDZ5ckY5MmRQc3VNNkdQQ0lQb3NPWVM3NHhLM3FOZ2xEbm5QM1ZMbmlJVjBMcElobXFfekZXd2R2Mw?oc=5"
+        },
+        {
           "source": "Newswav",
           "title": "Malaysia’s inflation holds steady at 1.9 pct despite rising food, utility costs",
           "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPZDY4dWJHSm1sVkhmRXVuQWxWTEJQOGQta001SjNlMHVzTFMtRUNKUnZOQjhtV21XZktaMTVPUnc5ZWhyYlhaY0wxMGxVWjFucWswNXdJOXE4SHlrVGhVTGx2RUYxWnIxRDVtVGdZT3hEWXVqRmtJQUt1eENvck56cm5XWHpGV2dYVEtEUGk5bzNtS2ZwbDU5REtRc0hCUmV6NzNUSkdZZjhkTk9ZYTZ2M0ZrNHVoeHM?oc=5",
           "weak": true
+        },
+        {
+          "source": "NST Online",
+          "title": "Malaysia's November inflation steady despite rising electricity costs",
+          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxONDA2Nnk5UWRNaWdJbm45cmIyNHdUSVRPNGhWcHhLSEFWWHBlVG5iY01MWFlVeXhLcUhRN0hjc0J0YVBHRW90bFF6VWpXREE5ekNhMWpjcHVWY0trU1lKYnFkWURkOXJ3dFRMZE9TMmVkSFJpZWhVVDRPQW5XRFI5WERtWlduNlZBZ2xSd0xjdHhvelYtd0tiRVQ1cnRpMDdYWHF6RDdzTUtFZ3hvM1VtaFI4MmZHZldDQWfSAb8BQVVfeXFMUG5xS01JWHk1a0JDQVdMdzI5c3VaTGx0WEdKWUxaUmxsY19NZFMweG1RMndQUF9xczlPZEp2aUJ1TFdYaWRZV2xaV21YVjdjQTJlQ0ZnQU83cDBkMHpvS1NYVE5uYUJVelFtT29jZS10eGc2TFlJSFpmWFMzeWFEMXNEMEJfTzNvLU1fMjF5WDZqOVFyR19rOU9PNmU1U1RENE9ybFFZRlduOUV5TFJzMnhGSkVjNExUWXJ6TTlYTkE?oc=5"
+        },
+        {
+          "source": "KLSE Screener",
+          "title": "Malaysia's November inflation steady despite rising electricity costs",
+          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNcUtSdW43YU1LRC1wSFZwU0g0ZUlpWWRzaEpiVmVVWWMwdjBudnlFOVd5YnM1U3dNZnRlMU9PVHpTZVJlV3N6N0FDVm5fOGV4MElGU0FBaWM2Y3VoVkctMUo4ekhGR1hPRi04WGhwMnlhazQ1aGZqa2t0RkQxMXJaV2U5X3NMc1dJeXoxdWU3TjNHT3poWmYwTElVUnFENjQ4NUJXLXNVZmQ3ek03VGZUTkRBU2NNVTBYYzA4?oc=5"
         },
         {
           "source": "BusinessToday Malaysia",
@@ -299,16 +386,6 @@
           "title": "Malaysia Inflation Holds at 1.9% in November, Undershooting 2% Forecast",
           "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9yTGZTRndOUjBSaXlWSGt2WFJzNWVmMWFPQ3NFdDMxazhoRFA4bkthek0yX2NJY2lJS1dOTVNrZm13dWZYWGZuYUpqQ05zRUhwY1dFdVlrLXViMjZjOW1BNTh5T0p5VU5qSV84ck9qdjVKLWZWU2c?oc=5",
           "weak": true
-        },
-        {
-          "source": "Free Malaysia Today",
-          "title": "Inflation holds steady at 1.9% in November",
-          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQXzRZMVBaUGR4UVV1NHh6b0o1bGdmd1NOQ3hjMFZLR1k1M1dXc3Q1dXdvMC12S0pua1U4M3c5M2cwQlNUbUo2LXhOUnhUN2p5UC1pMGdXWmdrNC0yd2ZzTFVNUnV3OXZYby1uZDZ5ckY5MmRQc3VNNkdQQ0lQb3NPWVM3NHhLM3FOZ2xEbm5QM1ZMbmlJVjBMcElobXFfekZXd2R2Mw?oc=5"
-        },
-        {
-          "source": "NST Online",
-          "title": "Malaysia's November inflation steady despite rising electricity costs",
-          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxONDA2Nnk5UWRNaWdJbm45cmIyNHdUSVRPNGhWcHhLSEFWWHBlVG5iY01MWFlVeXhLcUhRN0hjc0J0YVBHRW90bFF6VWpXREE5ekNhMWpjcHVWY0trU1lKYnFkWURkOXJ3dFRMZE9TMmVkSFJpZWhVVDRPQW5XRFI5WERtWlduNlZBZ2xSd0xjdHhvelYtd0tiRVQ1cnRpMDdYWHF6RDdzTUtFZ3hvM1VtaFI4MmZHZldDQWfSAb8BQVVfeXFMUG5xS01JWHk1a0JDQVdMdzI5c3VaTGx0WEdKWUxaUmxsY19NZFMweG1RMndQUF9xczlPZEp2aUJ1TFdYaWRZV2xaV21YVjdjQTJlQ0ZnQU83cDBkMHpvS1NYVE5uYUJVelFtT29jZS10eGc2TFlJSFpmWFMzeWFEMXNEMEJfTzNvLU1fMjF5WDZqOVFyR19rOU9PNmU1U1RENE9ybFFZRlduOUV5TFJzMnhGSkVjNExUWXJ6TTlYTkE?oc=5"
         }
       ],
       "media": [],
@@ -353,7 +430,7 @@
         "singapore"
       ],
       "official": false,
-      "latest": "2026-12-18T12:39:32+00:00",
+      "latest": "2026-12-19T03:47:13+00:00",
       "first": "2026-12-17T23:16:13+00:00",
       "refs": [
         {
@@ -383,6 +460,11 @@
           "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPb0lNRUdQWGZmQmRkOUZycjg0eEtNVzZuMkR0ellBaThpNjlyZTZ6d3dsT1ZyanNmTEJpWEhrVXNyRGN5elJMbENkME9DcHlxdFZUY3lLd0N5TW9ZV0w4SWFYY2daS0Fwd1JIa3FXZnR5ejVtcHhhVzlnM3FmaTdKQ1gtTVRyTkNQWEstSnd6UDg?oc=5"
         },
         {
+          "source": "INDiplomacy",
+          "title": "Singapore and Canada Establish Economic Partnership Framework During PM Wong’s Visit to Ottawa",
+          "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOczdXV3FiUGhPNnRBc2lobTdmdnpKTHltb0FZSkpsRXJBeWx6cFAwbkVDNUh4Rm91OXEyNGVPQmkteTNUZy1kVXRLeXMxa05vN09pSllzNldkRmdqeGNqUEVobGsxVm9PT2p2S0s0eHZlNUdxaDJnTS0xbEhDc29GUFdWTk5jbmdQUTNHa3RUaVJDZ1ptZXBuTTFFYWc0MmFYTC0zVkNpT2tOd2RneHJCcDRMY0VxTzNVT0dVWWhDMFRNUE5MWjVOaA?oc=5"
+        },
+        {
           "source": "Prime Minister of Canada",
           "title": "Prime Minister Carney launches Economic Partnership Framework with Singapore to expand trade and strengthen economic security",
           "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOOHFjbDc5NWtqZkVYcHFVNGw2ZjR5aFVuQ2Q4UlB3d0hHeldDdXoyR29BU3VnU0t0MnV1RTFiXzl1QjRCbEF2aEViMUt6SXgzOXppZmNIVlExTXpScWtKZnJMRnN3b2pfN3VxRjVYVlM3cXNqQ2h5eVlqMWhsVks0YW1lMUhHTTZtRWllS1JleE5TdkZBOVJQRVBTTmNyX3ZjR2Q4X3B6SGRxVE92WFV0YVZKODBGZw?oc=5"
@@ -391,11 +473,6 @@
           "source": "www.pm.gc.ca",
           "title": "Prime Minister Carney launches Economic Partnership Framework with Singapore to expand trade and strengthen economic security",
           "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNUWZqUGxXNWwwaFljTkhSNlo3VmFvQm1lYUJTbVV5QTA2eGV1dXhHTWZyYVVpTXA0NHB6ZVRrT0Y0R3VMV1YzdnNxWWItUWxsZ3RzeXBRRmU3ejNCVzFWX1hXa05tdkVsOXVIVm55bUUwYjVVNHV3UC1ZTE5xR2thaFdDNmVQeWc1clJIczV5ZEhaTWkyalRKTTR0bndrcjZKNDRydzRLRjFpam1mUk1YVkxad09Ddw?oc=5"
-        },
-        {
-          "source": "INDiplomacy",
-          "title": "Singapore and Canada Establish Economic Partnership Framework During PM Wong’s Visit to Ottawa",
-          "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOczdXV3FiUGhPNnRBc2lobTdmdnpKTHltb0FZSkpsRXJBeWx6cFAwbkVDNUh4Rm91OXEyNGVPQmkteTNUZy1kVXRLeXMxa05vN09pSllzNldkRmdqeGNqUEVobGsxVm9PT2p2S0s0eHZlNUdxaDJnTS0xbEhDc29GUFdWTk5jbmdQUTNHa3RUaVJDZ1ptZXBuTTFFYWc0MmFYTC0zVkNpT2tOd2RneHJCcDRMY0VxTzNVT0dVWWhDMFRNUE5MWjVOaA?oc=5"
         }
       ],
       "media": [],
@@ -404,9 +481,10 @@
       "merged": [
         "1e23231178",
         "3081e098e6",
-        "78909d7c43"
+        "78909d7c43",
+        "f64fc0b129"
       ],
-      "updated": "2026-12-18T02:28:12+00:00",
+      "updated": "2026-12-19T03:47:13+00:00",
       "photo_words": "none",
       "photo_tried": 5,
       "title_km": "កាណាដា និងសិង្ហបុរី ចុះហត្ថលេខាលើក្របខ័ណ្ឌដៃគូសេដ្ឋកិច្ចមាន ៦ សសរស្ដម្ភ",
@@ -417,6 +495,48 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-18T07:48:53+00:00"
+    },
+    {
+      "key": "e4546e1f83",
+      "lang": "en",
+      "title": "ILO calls for stronger protection of Myanmar migrant workers’ rights on International Migrants Day",
+      "outlets": 2,
+      "topics": [
+        "useful"
+      ],
+      "countries": [
+        "myanmar"
+      ],
+      "official": false,
+      "latest": "2026-12-18T11:23:14+00:00",
+      "first": "2026-12-18T11:23:14+00:00",
+      "refs": [
+        {
+          "source": "The Online Citizen",
+          "title": "ILO calls for stronger protection of Myanmar migrant workers’ rights on International Migrants Day",
+          "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPSHZtNnRPaVlaLWUyeHBMQVFCUE5wRm1XS2x0VlhGVjNKYlN6UGhHeFp3UXRMQndZajhUNF9WdGJvZ0dsYXNFNEFzbEE4N0dQNktXcjRpWXV3X0gzaUhlUTY1UHotQjFmdjBsTVVNbVJrMnczc1pQY2RvYVFPMDBCUlFkdTVxNDhPUUJ6UGNUdlg0UkhaUGlFMGNGbFVSMTRNWGVHZy05QVA0UW9qOGk4YS1PSlM3QXlPMEZVVWY1RUk5NG92MmhHSjVodmdsa3B6TU1BQjVBS0JPdw?oc=5"
+        },
+        {
+          "source": "International Labour Organization",
+          "title": "ILO calls for stronger protection of Myanmar migrant workers’ rights on International Migrants Day",
+          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNMzNfSE5sRVlEdk5NSHRWMjlpU3l0SHRoX3lrUzFiMEJBSVlUN094SEdHUXJmWHhUM3ZLczAxWG5UbDhiSU4xOXQ3VDFyTDVmZ0RxdmMxM3dSWTJfZDBiNHNTWnBkYzRYSzg0NEY1WkxtYkhoZHZWYUNyV2pMR3JRWlZ1d0dhQ2ZEaTN1YWlpUEFPNm9ReGRxZ3I1UjZRXzM2VEtnM05CREJfeF9JX1V1aUJiMEFPRUZE?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "bg_km": "អង្គការពលកម្មអន្តរជាតិ គឺជាទីភ្នាក់ងាររបស់អង្គការសហប្រជាជាតិដែលកំណត់ស្តង់ដារពលកម្មអន្តរជាតិ។",
+      "bg_en": "The International Labour Organization is a United Nations agency that sets international labour standards.",
+      "title_km": "ILO អំពាវនាវឱ្យមានការការពារកាន់តែរឹងមាំចំពោះសិទ្ធិពលករចំណាកស្រុកមីយ៉ាន់ម៉ា",
+      "title_en": "ILO Calls for Stronger Protection of Myanmar Migrant Workers' Rights",
+      "brief_km": "អង្គការពលកម្មអន្តរជាតិ (ILO) បានអំពាវនាវឱ្យមានការការពារសិទ្ធិរបស់ពលករចំណាកស្រុកមីយ៉ាន់ម៉ាឱ្យបានកាន់តែរឹងមាំ។ អង្គការពលកម្មអន្តរជាតិ គឺជាទីភ្នាក់ងាររបស់អង្គការសហប្រជាជាតិដែលកំណត់ស្តង់ដារពលកម្មអន្តរជាតិ។ ការអំពាវនាវនេះត្រូវបានធ្វើឡើងនៅក្នុងទិវាពលករចំណាកស្រុកអន្តរជាតិ។ ប្រទេសមីយ៉ាន់ម៉ាគឺជាសមាជិកអាស៊ាន ដូច្នេះបញ្ហាសិទ្ធិពលករចំណាកស្រុករបស់ប្រទេសនេះអាចប៉ះពាល់ដល់គោលនយោបាយពលកម្មនៅអាស៊ីអាគ្នេយ៍។",
+      "brief_en": "The International Labour Organization (ILO) has called for stronger protection of the rights of Myanmar migrant workers. The International Labour Organization is a United Nations agency that sets international labour standards. The call was made on International Migrants Day. Myanmar is an ASEAN member, so issues regarding its migrant workers can affect labour policies across Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "none",
+      "photo_tried": 5,
+      "published": "2026-12-19T07:48:50+00:00"
     },
     {
       "key": "f85c1c41af",
@@ -454,6 +574,11 @@
           "link": "https://news.google.com/rss/articles/CBMizAJBVV95cUxNald0elc4cTEwSE92VVgtUmdCaTdaR2xYR3F1WndPbjZXRW50UTdTRi1TZEdjR0pRUlVRa29RYXlwUkxlZEJnNkx2aTJzSEpBVW5zbTZJR3JZOWswbEkxTVJHcURjVzNtcHhyb3VJSlg2X05aQkN5S1lFYm1QZnJpeGtuREl2T3hBRmdMeHRRR2FmdHpwSWdST1pjZkRSbldmWWtyNEpIUkxlNG4wVjlSTXczYk9hSlRTeVlnanZnNklZRXBzS2l0eFcxdXRiM3ZLSFNZYlR2SzJTTG9qN0NxbC1MMDh3Q3VkSTV1RlVfQzl3ajREVjQ2T21PcVhMSmxnNU85UmF1Qk1IZUpoLWk0bWFqSjRhaG1aSWcxNTk2Wk11V2duc25YZUtGRUdaTHl2WVhrTjN6ZlpQMGRUVnh1SlRVVmR4aklXNzhndQ?oc=5"
         },
         {
+          "source": "CNA",
+          "title": "Malaysia's November exports rise 75.4% on year, largest monthly gain in decades",
+          "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNbzNiQmpfY2hHM2MwTzdKdU9JckZ2WFpXZnZ4LUZkalBWUGNXSXdXV3FvMmRDS0l4OHUyX2t3ZlZibnhFTmFaZmVranBQZS1lNnA1aUdaTUd3SDgyUlY4LXJpTkYxMjdvSlpva09mRlpnODhOTnJuSG1PUGNRdEJQNjFZZDZ6U2F3ZExNUnZLZ24?oc=5"
+        },
+        {
           "source": "TradingView",
           "title": "Malaysia's November exports rise 75.4% on year, largest monthly gain in decades",
           "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQT25jdHJKY3hWd3dKcHg1WVdvTTE3T0J5Y3A1WXE3blR5M1dqRUtTZW9qTWI4SXNyWWViYUZfSHI5aUNNbjV6TTAtVS12N1lvS21PcVNHcTVDT0s0S0xFRXdZM1k2RGVxT1VtTDhsd1RJTVA5eVJpYThsc2J1UHVldWh0Z0t4VmEyQTNUR05neFZDRE5CQlFhR3NVQ1BxdXY3Tml1UE1jVENwSml5MjBra3ZkOEtoN3dHV2VyZ09qODZfREtIRGNBQzdtTDJLRWRRQ3VYLXFZVEExUFJtNVN0Xw?oc=5",
@@ -468,11 +593,6 @@
           "source": "Nikkei Asia",
           "title": "Malaysia's November exports rise 75.4%, largest gain in decades",
           "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPNWF3bXFwSURnd2VVNEw5UlFFQmxycnNvV1BmM05IZDQwSjhjN1pEY3p3aTVvSHJtM1V3Z0loYUNuclBsejVETnhCd1lRWVk0ajRmaXZSY1BzT2pFRUFIMi10aU1saDc3bGpZMGwtZnFhMXduS1FoUGhfWnF5UEl5ZHFYVklxb3AwcHZFUkVlR2RvLWxybk5RUWRvSjRaaEVM?oc=5"
-        },
-        {
-          "source": "CNA",
-          "title": "Malaysia's November exports rise 75.4% on year, largest monthly gain in decades",
-          "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQcF9kbFNHSmY3SW05Uk1QLXFXOWdiczluSHJTZks3Rk9tSV91SFAxR1VhTF85bG9TUmVhRW85WXZvdVo0Y3ZNVElxN2FTTlo5aUtsVnRGOHp5aGN6WVZPc08xY1R0ODJYeWRRbExvYlR3Y0w0ZTRXSkRaMzMxczBUSXJ5UUxuVk1pY0llUDZFdjRaV2hGTDVrYUlWZHRMY0o3YWJIOFdaTThaTHVoV0FKNmt2X0QybGptcnJqZ1Bn?oc=5"
         }
       ],
       "media": [],
@@ -481,6 +601,7 @@
       "merged": [
         "394944c886",
         "6f54165088",
+        "b060be537f",
         "d8741cec70"
       ],
       "updated": "2026-12-18T10:31:00+00:00",
@@ -571,7 +692,7 @@
         "asean"
       ],
       "official": false,
-      "latest": "2026-12-18T22:00:15+00:00",
+      "latest": "2026-12-18T10:42:54+00:00",
       "first": "2026-12-17T21:51:45+00:00",
       "refs": [
         {
@@ -622,6 +743,7 @@
         "4d37ab4184",
         "72ec1807ad"
       ],
+      "updated": "2026-12-18T22:00:15+00:00",
       "photo_words": "none",
       "photo_tried": 5,
       "title_km": "មជ្ឈមណ្ឌលសេដ្ឋកិច្ច និងពាណិជ្ជកម្មអាស៊ាន-ហុងកុង ត្រូវបានបើកសម្ពោធនៅហុងកុង",
@@ -631,8 +753,7 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "published": "2026-12-17T23:48:50+00:00",
-      "updated": "2026-12-18T22:00:15+00:00"
+      "published": "2026-12-17T23:48:50+00:00"
     },
     {
       "key": "b186975a32",
@@ -722,14 +843,14 @@
           "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOZU52a3I3dTFCY2gycWlnV2NhT1hJdlFHQWZiMzBkV2hFTlRVMzN5T19RLUFMaU5tbWZrdXRhVklPYllrX0V1d2ZkMXI2Vy12TnlIS2JCelhJTkYyMHFjeGRPNVJKNHZKVzg4bHhHek9lY1l4bThtQ1NtdC1kS0NMZkhXTVBGa2toQ2NySDdWTDRRYjlGX09LTktHXzR2bHFwZzlaSG9R?oc=5"
         },
         {
-          "source": "Abb Takk News",
-          "title": "Pakistan, Singapore agree to boost trade, investment and ASEAN connectivity",
-          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQa043WEdQOXFfMEprNV95aENCLWpUcHBZVDR4dUNRT3VUbGVIZGxMTGhKeVk4U05abGhfSjgyZVhTUGZYYmppTGdrMVRmRUQxSkE0eEFBWUdMT0ZkNEFHTzNOTlUzekgzUTYwMFI5UTdDRVU0NkhsOHloNFo2ZV8zZ0ZGeEEzbUFnVnFzbDVXdFpUazdDWXhYWA?oc=5"
-        },
-        {
           "source": "Aaj TV",
           "title": "Pakistan Singapore Relations | Trade | Investment | Economic Cooperation - Aaj News",
           "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE51RnowZktnMzdfUEgzbmxEMzlLOGM2UkxNRUhsdXRheVRnNnhqRkl0SDlZRFc4bWJsZWdJSXlfZVFXVTRfYy02TDZmSW7SAUxBVV95cUxOdUZ6MGZLZzM3X1BIM25sRDM5SzhjNlJMTUVIbHV0YXlUZzZ4akZJdEg5WURXOG1ibGVnSUl5X2VRV1U0X2MtNkw2Zklu?oc=5"
+        },
+        {
+          "source": "Abb Takk News",
+          "title": "Pakistan, Singapore agree to boost trade, investment and ASEAN connectivity",
+          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQa043WEdQOXFfMEprNV95aENCLWpUcHBZVDR4dUNRT3VUbGVIZGxMTGhKeVk4U05abGhfSjgyZVhTUGZYYmppTGdrMVRmRUQxSkE0eEFBWUdMT0ZkNEFHTzNOTlUzekgzUTYwMFI5UTdDRVU0NkhsOHloNFo2ZV8zZ0ZGeEEzbUFnVnFzbDVXdFpUazdDWXhYWA?oc=5"
         },
         {
           "source": "The Nation (Pakistan )",
@@ -1157,14 +1278,14 @@
           "weak": true
         },
         {
-          "source": "The Star",
-          "title": "Japan's core consumer inflation jumps in November",
-          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOOTIyTFVCa2FqMUtCaG5KN0dVMFZRMDQ4ZVozQThfS3pRVWQ1N25ST3BCcjdhMG1vY2xwTWlBTjBpcVpTRC05TlhqMVV0LTZMMW1tallpR1dXaFpIdVVSYXFjYm1LN2RFS2JyMFl1RnVVams5TkpPUXptZkF4eHFoXzlodmswSW41SGpTZkJZNW55Q1dvOTNPMjYtd1VHdlY1TEJEMkxsdUtYY1FaYzA1cFF3?oc=5"
-        },
-        {
           "source": "Free Malaysia Today",
           "title": "Japan’s core inflation accelerated to 2.6% in November",
           "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPaHdzdy0wNUZidkVWZk15MEFqSzlYWlFQLVJPcGkyM3ZMdUh1YmRIVFpCemc5LXh6RXhWcFNGVWNCaW5tLWR4Mlg1TWthOGZzdnI4ejFCcncyY1NoOG92TWRvdk50WGtESjZjNzY5aEl1ZlFKMWc1RkZpQkhaUWZIRzVlUG9Kck9iZ0U2U2lDdlBMTlVmMHh2UDRwZU0tVEp4R1M1ekJWeWJBb2x2N3VkcjRMM0xQUlE?oc=5"
+        },
+        {
+          "source": "The Star",
+          "title": "Japan's core consumer inflation jumps in November",
+          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOOTIyTFVCa2FqMUtCaG5KN0dVMFZRMDQ4ZVozQThfS3pRVWQ1N25ST3BCcjdhMG1vY2xwTWlBTjBpcVpTRC05TlhqMVV0LTZMMW1tallpR1dXaFpIdVVSYXFjYm1LN2RFS2JyMFl1RnVVams5TkpPUXptZkF4eHFoXzlodmswSW41SGpTZkJZNW55Q1dvOTNPMjYtd1VHdlY1TEJEMkxsdUtYY1FaYzA1cFF3?oc=5"
         }
       ],
       "media": [],
@@ -10366,404 +10487,7 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-05T15:41:26+00:00"
-    },
-    {
-      "key": "0311314836",
-      "lang": "en",
-      "title": "Petronas and Sembcorp agree to trade LNG cargoes",
-      "outlets": 3,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "malaysia",
-        "singapore"
-      ],
-      "official": false,
-      "latest": "2026-12-05T07:02:27+00:00",
-      "first": "2026-12-05T07:02:27+00:00",
-      "refs": [
-        {
-          "source": "Upstream Online",
-          "title": "Petronas and Sembcorp agree to trade LNG cargoes",
-          "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPR2Rhc3dLOUpMYVkxV2t1VWtnSzV0MEREdGFQYkxzNk9VMHlqUk1vMk9XZjFBS0ptd2RlU284RHcya1dFcmxDSVNYdVhSTnppQ2lCTm4xNE1iN1FWTVFMQ2s2ZElISk9ab2NmeEdHOGR0WWNTLXN0ZVpKN3NaVmhQNVAyMHhXa1FOMzVOZENVTDZXY3J2bGxEYVZUR0xSaXhmUzh5bUpWMHhSWDA?oc=5"
-        },
-        {
-          "source": "The Straits Times",
-          "title": "Sembcorp unit enters agreement with Malaysia’s Petronas to trade LNG",
-          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPU1pkR19uR1BYRk5hSXVILVE2N1N5WWw5X2NOMk1Lc0FZdXNwZVNlalV4UXRVOXNxQTlnSHRGWlhQNW1tSS1CSk9FMGhMTUNEY3Q3NW5fbTVzN3h1RmRwY1V5NklSNlpfY2RmaWVCT00xMTlpWXU4NkR2cDJiWURzM0t6a01jWmlidGE5NWJQSW1vRmxvQVg0anFtRmxvSHNMWlNncVRURHg?oc=5"
-        },
-        {
-          "source": "The Business Times",
-          "title": "Sembcorp unit enters agreement with Malaysia’s Petronas to trade LNG",
-          "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOQklqM2MycTlPVmNQLW5oUXJrdl9BRHU5aDl5Y290eGxfdS1DdnVJOEl0Y0tZZWVWTVN4WlhXbG5jaERKZ29jSUs4RkdLQnlXelJBUm9HUEFhVjBaMzJGZVhDMWM4RWZpUTViVHJ2RFZSQlNDZjg2RGd2N1RVWDFWYXhEN3ZLOS0wMGJ2UVIxUWlRMlF5dWlQV2VpcDJzV0UtZEl4R0ZoT2N5YW1zNm1kSDJCaXdPZ1lzQXQ3aHJjTTExZ28zdlFfTA?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "photo_words": "none",
-      "photo_tried": 5,
-      "title_km": "ក្រុមហ៊ុនបុត្រសម្ព័ន្ធ Sembcorp និងក្រុមហ៊ុន Petronas របស់ម៉ាឡេស៊ី ព្រមព្រៀងគ្នាក្នុងការជួញដូរទំនិញ LNG",
-      "title_en": "Sembcorp Unit and Malaysia's Petronas Agree to Trade LNG Cargoes",
-      "brief_km": "ក្រុមហ៊ុនបុត្រសម្ព័ន្ធមួយរបស់ Sembcorp បានចុះកិច្ចព្រមព្រៀងជាមួយក្រុមហ៊ុន Petronas របស់ប្រទេសម៉ាឡេស៊ី ដើម្បីជួញដូរទំនិញឧស្ម័នធម្មជាតិរាវ (LNG)។ ការព្រមព្រៀងនេះ គឺធ្វើឡើងដើម្បីធ្វើពាណិជ្ជកម្មទំនិញ LNG រវាងភាគីទាំងពីរ។ មិនទាន់មានសេចក្តីរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់សម្រាប់ប្រជាជននៅកម្ពុជា ឬតំបន់អាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
-      "brief_en": "A unit of Sembcorp has entered into an agreement with Malaysia's Petronas to trade liquefied natural gas (LNG) cargoes. The agreement allows the entities to trade LNG cargoes together. No direct link to people in Cambodia or Southeast Asia has been reported yet.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-06T03:05:45+00:00"
-    },
-    {
-      "key": "44f3c3c3da",
-      "lang": "km",
-      "title": "គយ ប្រកាសផ្អាកជាបណ្ដោះអាសន្ន ការអនុញ្ញាតឱ្យក្រុមហ៊ុនថ្មី ទទួលសិទ្ធិនាំចូលមុខទំនិញសាច់បង្កក។",
-      "outlets": 4,
-      "topics": [
-        "economy",
-        "invest"
-      ],
-      "countries": [],
-      "official": false,
-      "latest": "2026-12-05T06:48:04+00:00",
-      "first": "2026-12-04T12:07:03+00:00",
-      "refs": [
-        {
-          "source": "CNC",
-          "title": "គយ ប្រកាសផ្អាកជាបណ្ដោះអាសន្ន ការអនុញ្ញាតឱ្យក្រុមហ៊ុនថ្មី ទទួលសិទ្ធិនាំចូលមុខទំនិញសាច់បង្កក។",
-          "link": "https://t.me/cnc_hotnews/130336",
-          "snip": "ការផ្អាកនេះដោយហេតុថាចំនួនក្រុមហ៊ុនដែលបានស្នើសុំ និងទទួលបានគុណវុឌ្ឍនាំចូលសាច់បង្កកមានការកើនឡើងជាបន្តបន្ទាប់ ក្រុមការងារវាយតម្លៃ ក្រុមហ៊ុនមានគុណវុឌ្ឍនាំចូលសាច់បង្កកបាននិងកំពុងចាប់ផ្តើមដំណើរការពិនិត្យ…"
-        },
-        {
-          "source": "Fresh News",
-          "title": "រដ្ឋប្រកាសផ្អាកជាបណ្ដោះអាសន្ន ការអនុញ្ញាតឱ្យក្រុមហ៊ុនថ្មី ទទួលសិទ្ធិនាំចូលមុខទំនិញសាច់បង្កក",
-          "link": "https://t.me/freshnewsasia/311147",
-          "snip": "Join Channel & Reel CoolApp"
-        },
-        {
-          "source": "Vayo FM",
-          "title": "គយនិងក្រសួងកសិកម្មប្រកាសផ្អាកទទួលពាក្យនិងការផ្តល់គុណវុឌ្ឍនាំចូលមុខទំនិញសាច់បង្កកជាបណ្តោះអាសន្នចាប់ពីថ្ងៃទី៣ ខែធ្នូ ឆ្នាំ២០២៦នេះតទៅ",
-          "link": "https://t.me/vayofm/66984"
-        },
-        {
-          "source": "TVK website",
-          "title": "សមាគមអ្នកចិញ្ចឹមសត្វកម្ពុជា គាំទ្រយ៉ាងពេញទំហឹងចំពោះវិធានការផ្អាកជាបណ្តោះអាសន្ននូវការផ្តល់គុណវុឌ្ឍិនាំចូលសាច់បង្កក",
-          "link": "https://www.tvk.gov.kh/%e1%9e%9f%e1%9e%98%e1%9e%b6%e1%9e%82%e1%9e%98%e1%9e%a2%e1%9f%92%e1%9e%93%e1%9e%80%e1%9e%85%e1%9e%b7%e1%9e%89%e1%9f%92%e1%9e%85%e1%9e%b9%e1%9e%98%e1%9e%9f%e1%9e%8f%e1%9f%92%e1%9e%9c%e1%9e%80%e1%9e%98-2/",
-          "snip": "សមាគមអ្នកចិញ្ចឹមសត្វកម្ពុជា គាំទ្រយ៉ាងពេញទំហឹងចំពោះសេចក្តីជូនដំណឹងរបស់ក្រុមការងារវាយតម្លៃក្រុមហ៊ុនមានគុណវុឌ្ឍិនាំចូលសាច់បង្កក ស្តីពីការផ្អាកជាបណ្តោះអាសន្ននូវការទទួលពាក្យ និងការផ្តល់គុណវុឌ្ឍិនាំចូលសាច់បង្កក…"
-        }
-      ],
-      "media": [
-        {
-          "type": "photo",
-          "link": "https://t.me/cnc_hotnews/130336",
-          "source": "CNC",
-          "published": "2026-12-04T12:07:03+00:00"
-        }
-      ],
-      "region": "cambodia",
-      "global": true,
-      "title_km": "អាជ្ញាធរគយ និង ក្រសួងកសិកម្ម រុក្ខាប្រមាញ់ និងនេសាទ ប្រកាសផ្អាកជាបណ្តោះអាសន្ននូវការផ្តល់សិទ្ធិនាំចូលសាច់បង្កកដល់ក្រុមហ៊ុនថ្មី",
-      "title_en": "Customs and Ministry of Agriculture, Forestry and Fisheries Temporarily Suspend Qualification for New Frozen Meat Importers",
-      "brief_km": "អាជ្ញាធរគយ និង ក្រសួងកសិកម្ម រុក្ខាប្រមាញ់ និងនេសាទ បានប្រកាសផ្អាកជាបណ្តោះអាសន្ននូវការទទួលពាក្យ និងការផ្តល់គុណវុឌ្ឍនាំចូលមុខទំនិញសាច់បង្កកដល់ក្រុមហ៊ុនថ្មី ចាប់ពីថ្ងៃទី៣ ខែធ្នូ ឆ្នាំ២០២៦ តទៅ។ ការផ្អាកនេះធ្វើឡើងដោយសារចំនួនក្រុមហ៊ុនដែលបានស្នើសុំ និងទទួលបានគុណវុឌ្ឍនាំចូលសាច់បង្កកមានការកើនឡើងជាបន្តបន្ទាប់។ ក្រុមការងារវាយតម្លៃបាននិងកំពុងចាប់ផ្តើមដំណើរការពិនិត្យ និងវាយតម្លៃឡើងវិញនូវអនុលោមភាព តម្រូវការប្រើប្រាស់ និងធានាតុល្យភាពរវាងការនាំចូលនិងការផ្គត់ផ្គង់ពីផលិតករ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនង ឬផលប៉ះពាល់ដោយផ្ទាល់ចំពោះប្រជាជននៅកម្ពុជា ឬក្នុងតំបន់អាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
-      "brief_en": "Customs and the Ministry of Agriculture, Forestry and Fisheries have announced a temporary suspension of receiving applications and granting qualifications for new companies to import frozen meat products starting from December 3, 2026. The suspension is due to a continuous increase in the number of companies applying for and receiving qualifications to import frozen meat. An evaluation team has begun reviewing and re-evaluating compliance, usage demand, and ensuring a balance between imports and supply from producers. There is no direct link or impact on people in Cambodia or Southeast Asia reported yet.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-04T15:25:59+00:00",
-      "merged": [
-        "73c7a2bdc0"
-      ],
-      "updated": "2026-12-05T06:48:04+00:00"
-    },
-    {
-      "key": "7c57e7e05f",
-      "lang": "en",
-      "title": "Metfone Launches 5G FWA Internet Service, Offering a New Connection Option for Cambodian Households",
-      "outlets": 3,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "official": false,
-      "latest": "2026-12-05T04:44:19+00:00",
-      "first": "2026-12-05T04:44:19+00:00",
-      "refs": [
-        {
-          "source": "Phnom Penh Post",
-          "title": "Metfone Launches 5G FWA Internet Service, Offering a New Connection Option for Cambodian Households",
-          "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPN3p3T0ZDREtTU1ZoWXR4eGpHQXZIVzkwSGs0aTZDSmxIbkthbnk1N0xvS05GU0k0UWs2MWNrYjdBZ3phSlkxcGZoRnVFMF9DZ09CTld4T2RKRzJGMEpHZEU5SF82VHlSRGVROTZVYVJhMkYxS3FvbW1uWjlsSHBiZVRVenNuWE52QnVnUGoyeW5lOWh0NVdOQ1BiVF93TWViZGJSTEZUTWE1MFhPV05FZ25XeGZEVXFNRG1aeGJVWDgyTHVjZ2FOdFZuVmQtNW8?oc=5"
-        },
-        {
-          "source": "Khmer Times",
-          "title": "Metfone launches 5G FWA internet service, offering a new connection option for Cambodian households",
-          "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQeDhkSkVuLVZTQ1hHdG5zaldzNUU5SGxET1hlTWRaTTFZZC0yS3kwczFYMU1ueXd2Q08zOGctN0VzanR6eVNsc3NHNTZGX3hZaDFKMXp5TDFxMlRjRExsejg5cmlzRzMzQ1ItZmw0UmtSMFFqeFF2Unc2N2ZjRVdLbWxzTWFWRHFWWF9GMmpnWTBXcjVKMUg4NEp3YVlvTTZtZnVEYXZGUFA1Q1h4R1l5SWphRkp6TXllWklnWExSNWN0b0Q0UmhkQ1RrX2tWWkl5ZFRKMA?oc=5"
-        },
-        {
-          "source": "Kiripost",
-          "title": "Metfone Launches 5G FWA Internet Service, Offering a New Connection Option for Cambodian Households",
-          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPQndkaG81RE1DX1JtZmdsc1JqT1pQOHZ0bTZaLTdLQU1zMzVFbVI1WXk4S0I2OWlnTG5qRjlKQXVKYndkWjU4TUxiSE1CSmVOeHNSN3kxTTBCdDV1aFg0V0NwZ1RXT3BaMVNsQWhYMVJ5am0zMWMyMGtoWVVSOTJvMjRSYS0wYmFXT0xMTl9SWVpKdHdlaGlvdnlJRzB5TVNKdmJVYkhidl9HZ2tZbS1zQmp0ZTYtRFozd3hscDNST0thVnZjSlE?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "cambodia",
-      "global": false,
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1606904825846-647eb07f5be2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8aG9tZSUyMHJvdXRlciUyMGludGVybmV0fGVufDF8MHx8fDE3OTY1MjY1MjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/white-router-on-white-table-hXVVNB6Qctg?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Compare Fibre",
-        "author_page": "https://unsplash.com/@comparefibre?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "white router on white table",
-        "kind": "topic",
-        "words": "home router internet",
-        "v": 5
-      },
-      "photo_words": "home router internet",
-      "photo_tried": 5,
-      "title_km": "ក្រុមហ៊ុន Metfone បើកសម្ពោធសេវាអ៊ីនធឺណិត 5G FWA ដោយផ្តល់ជម្រើសតភ្ជាប់ថ្មីសម្រាប់គ្រួសារកម្ពុជា",
-      "title_en": "Metfone Launches 5G FWA Internet Service, Offering New Connection Option for Cambodian Households",
-      "brief_km": "ក្រុមហ៊ុន Metfone បានបើកសម្ពោធសេវាអ៊ីនធឺណិត 5G FWA។ សេវាកម្មនេះផ្តល់ជូននូវជម្រើសនៃការតភ្ជាប់ថ្មីសម្រាប់គ្រួសារនៅក្នុងប្រទេសកម្ពុជា។ សម្រាប់ប្រជាជននៅកម្ពុជា នេះផ្តល់នូវជម្រើសថ្មីបន្ថែមទៀតសម្រាប់ការភ្ជាប់អ៊ីនធឺណិតតាមផ្ទះ។",
-      "brief_en": "Metfone has launched its 5G FWA internet service. The service offers a new connection option for Cambodian households. For people in Cambodia, this provides a new choice for household internet connection.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-06T03:05:45+00:00"
-    },
-    {
-      "key": "c013166755",
-      "lang": "en",
-      "title": "Singapore, HK police, FBI and DBS Bank seize US$22.3m linked to investment-related scam in joint operation",
-      "outlets": 4,
-      "topics": [
-        "invest",
-        "useful"
-      ],
-      "countries": [
-        "singapore"
-      ],
-      "official": false,
-      "latest": "2026-12-05T04:23:43+00:00",
-      "first": "2026-12-05T04:23:43+00:00",
-      "refs": [
-        {
-          "source": "Malay Mail",
-          "title": "Singapore, HK police, FBI and DBS Bank seize US$22.3m linked to investment-related scam in joint operation",
-          "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPdGw0dkIxMnNwSWc5SVEzR3FkYVFLMXpXZ0hHd3lzanc4Ynp1dXh1WWEzZ05Tc3QzRkVib1NrVnhvZDh4U0JoWDJPLXRfV1ZoQnRLbFBUSDlac1Fsb2RWaXpOV1pLVmdnQUk2NXY4YW5XR2VPaWFMWDBLVzFZLWJweEYtM2ZBRVhxcjltNmN4MWFMYTl0alprakhaRWhQMkZzeVVTSWlUTThBalNfMXpRV2hhUFhrSzVRaVgzR295N2JrWTdnUkVfbnJDQnpMNXJ2NHItc2dFQWxtOHFTMWVTX204dmpGWnpKdk16Qm14YldMQXfSAfgBQVVfeXFMT2Z2bjhXV254QWdYTU1vUVBCQmxuNmJVdlo4T193RnYwczViMVlleW4xSlNUMmdTMF94UTdxUzg2U0dHcmI3NGRTYnNVdUdwODROQlJaRFZhTUJUb3FGWWNYY0V6M0NvcUN0VHZTbzhDOG1WMEFnMG9BdkdFMVRmMllmWnVaeTY0WUp5aTF6TlNkY1JuRjhmOGc5UXRKY3JxRVA2LUlybGx4MTNtOEp3YkloOVZsVFdNcFhKRHBPYlllbm8yU3k3TzhIN2xWOG9uVFJaSHl3LWxkd0ZTWTV2VlNIM1JCNHhGZm1DbjlWYmRtSGtSRW9Qa3A?oc=5"
-        },
-        {
-          "source": "AsiaOne.com",
-          "title": "Singapore, HK police, FBI and DBS Bank seize $28.9m linked to investment-related scam in joint operation",
-          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOYjRWUGE0bmh4TzQtdlZMWjRwa2FkY0RoTVh5eWNqR3d2eHRDRlIwTF83Z01YRzdsOE1zRktFczR5UUo2X09PN2VOb25ET1pCdWEwNnI1c2dJd0xJWlp6clVSMTFuMWdvNUlVeE9KcHQ0TXdnRGx2RzhYSzg4Nl9fcElsM1djVjFlektCYWNzQVdrUHM?oc=5"
-        },
-        {
-          "source": "The Star",
-          "title": "US$22.3mil in investment-related scam proceeds seized in Singapore",
-          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPT3htcmVWSkdRUEpTdkk3ZGZFTzN2YU8ta2NFS2FVWlQ5N2NselpVaWdWOGQwU1F5WXZkVWV3VHZHZEJEZl9zdFdXOHlSQWVOVXRxZi1NYndTX2ZVQTJtZUdVUG5xcGsxNEZWNGNzcmpEYjZJT0drOXdLZzc2U3VmcVcyRGRrTGlRS3hLWldjVldiYjBFN3hfR3pEQVZHa19GRFBrOWRIMFlhYUdRcVVnczc1SnMtVGJNVkVmUjJGVkhIaXVtTEE?oc=5"
-        },
-        {
-          "source": "Yahoo News Singapore",
-          "title": "$29 million in investment-related scam proceeds seized in Singapore",
-          "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQY0Fic194MWl0MWNaWWNraHVsYWlOenVDRUpHeFluS1hZQmVoeHBlb0tGVUx5ckhIN1dxTTRpTVh0dlVnTklUSFd1VXFsOXl4Z0YtVzJQRzA4LXhzWXktQzFBaEZGRjF4NWI0TzI4a0dtT0ptUnBHX0VIbEY0aWxEag?oc=5",
-          "weak": true
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "photo_tried": 5,
-      "title_km": "ប្រតិបត្តិការរួមគ្នាដកហូតប្រាក់រាប់លានដុល្លារពាក់ព័ន្ធនឹងការឆបោកការវិនិយោគនៅសិង្ហបុរី",
-      "title_en": "Joint Operation Seizes Millions Linked to Investment Scam in Singapore",
-      "brief_km": "អាជ្ញាធរប៉ូលីសសិង្ហបុរី ប៉ូលីស HK ភ្នាក់ងារ FBI និងធនាគារ DBS Bank បានរួមគ្នាដកហូតប្រាក់ចំណូលដែលពាក់ព័ន្ធនឹងការឆបោកលើការវិនិយោគនៅក្នុងប្រតិបត្តិការរួមគ្នាមួយ។ ប្រាក់ទាំងនោះត្រូវបានដកហូតនៅក្នុងប្រទេសសិង្ហបុរី។ បណ្តាញព័ត៌មានមានការខុសប្លែកគ្នាចំពោះទំហំទឹកប្រាក់ដែលត្រូវបានដកហូត ដោយខ្លះរាយការណ៍ថា US$22.3m ឬ US$22.3mil ហើយប្រភពផ្សេងទៀតរាយការណ៍ថា $28.9m និង $29 million។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ជាមួយកម្ពុជា ឬតំបន់នៅឡើយទេ។",
-      "brief_en": "Singapore police, HK police, the FBI, and DBS Bank seized proceeds linked to an investment-related scam in a joint operation. The funds were seized in Singapore. Outlets disagreed on the exact amount seized, reporting figures of US$22.3m, US$22.3mil, $28.9m, and $29 million. There is no direct link to Cambodia or the region reported yet.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-06T03:05:45+00:00"
-    },
-    {
-      "key": "9544afb1ff",
-      "lang": "km",
-      "title": "កម្ពុជា និងអង្គភាព HRDK ប្ដេជ្ញាពង្រីកកិច្ចសហប្រតិបត្តិការ ឱ្យលើសពីការគ្រប់គ្រង ពលករទេសន្តរប្រវេសន៍",
-      "outlets": 2,
-      "topics": [
-        "useful"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "official": true,
-      "latest": "2026-12-05T02:31:56+00:00",
-      "first": "2026-12-05T02:31:56+00:00",
-      "refs": [
-        {
-          "source": "DAP News",
-          "title": "កម្ពុជា និងអង្គភាព HRDK ប្ដេជ្ញាពង្រីកកិច្ចសហប្រតិបត្តិការ ឱ្យលើសពីការគ្រប់គ្រង ពលករទេសន្តរប្រវេសន៍",
-          "link": "https://dap-news.com/national/2026/12/05/651775/",
-          "snip": "ភ្នំពេញ ៖ រាជរដ្ឋាភិបាលកម្ពុជា និងអង្គភាពអភិវឌ្ឍន៍ធនធានមនុស្ស នៃសាធារណរដ្ឋកូរ៉េ (HRDK) បានប្ដេជ្ញាពង្រីកកិច្ចសហប្រតិបត្តិការឱ្យលើសពីប្រព័ន្ធបញ្ជូនពលករ ទៅធ្វើការនៅប្រទេសកូរ៉េ (EPS) និងការគ្រប់គ្រងពលករទេសន្តរប្រវេសន៍…"
-        },
-        {
-          "source": "TVK website",
-          "title": "កម្ពុជា និងអង្គភាព HRDK ប្ដេជ្ញាពង្រីកកិច្ចសហប្រតិបត្តិការឱ្យលើសពីការគ្រប់គ្រងពលករទេសន្តរប្រវេសន៍",
-          "link": "https://www.tvk.gov.kh/%e1%9e%80%e1%9e%98%e1%9f%92%e1%9e%96%e1%9e%bb%e1%9e%87%e1%9e%b6-%e1%9e%93%e1%9e%b7%e1%9e%84%e1%9e%a2%e1%9e%84%e1%9f%92%e1%9e%82%e1%9e%97%e1%9e%b6%e1%9e%96-hrdk-%e1%9e%94%e1%9f%92%e1%9e%8a%e1%9f%81/",
-          "snip": "(ភ្នំពេញ)៖ រាជរដ្ឋាភិបាលកម្ពុជា និងអង្គភាពអភិវឌ្ឍន៍ធនធានមនុស្សនៃសាធារណរដ្ឋកូរ៉េ (HRDK) បានប្ដេជ្ញាពង្រីកកិច្ចសហប្រតិបត្តិការឱ្យលើសពីប្រព័ន្ធបញ្ជូនពលករទៅធ្វើការនៅប្រទេសកូរ៉េ (EPS) និងការគ្រប់គ្រងពលករទេសន្តរប្រវេសន៍…"
-        }
-      ],
-      "media": [],
-      "region": "cambodia",
-      "global": false,
-      "title_km": "កម្ពុជា និងអង្គភាព HRDK ប្ដេជ្ញាពង្រីកកិច្ចសហប្រតិបត្តិការឱ្យលើសពីការគ្រប់គ្រងពលករទេសន្តរប្រវេសន៍",
-      "title_en": "Cambodia and HRDK Commit to Expanding Cooperation Beyond Migrant Worker Management",
-      "brief_km": "រាជរដ្ឋាភិបាលកម្ពុជា និងអង្គភាពអភិវឌ្ឍន៍ធនធានមនុស្សនៃសាធារណរដ្ឋកូរ៉េ (HRDK) បានប្ដេជ្ញាពង្រីកកិច្ចសហប្រតិបត្តិការជាមួយគ្នានៅភ្នំពេញ។ កិច្ចសហប្រតិបត្តិការនេះ នឹងធ្វើឡើងឱ្យលើសពីប្រព័ន្ធបញ្ជូនពលករទៅធ្វើការនៅប្រទេសកូរ៉េ (EPS) និងការគ្រប់គ្រងពលករទេសន្តរប្រវេសន៍។ ការប្ដេជ្ញានេះ បានបន្ថែមនូវការយកចិត្តទុកដាក់លើកកម្ពស់ដល់បងប្អូនអតីតពលករកម្ពុជានៅពេលពួកគាត់ត្រឡប់មកវិញ។ សម្រាប់ប្រជាជននៅកម្ពុជា កិច្ចសហប្រតិបត្តិការនេះមានគោលបំណងបង្កើនការយកចិត្តទុកដាក់ដល់អតីតពលករកម្ពុជាដែលត្រឡប់មកពីប្រទេសកូរ៉េវិញ។",
-      "brief_en": "The Royal Government of Cambodia and the Human Resources Development Service of the Republic of Korea (HRDK) have committed in Phnom Penh to expanding their cooperation. The expansion aims to go beyond the Employment Permit System (EPS) and general migrant worker management. The commitment adds a focus on supporting and promoting former Cambodian workers upon their return. For people in Cambodia, this means returning Cambodian workers from South Korea are set to receive increased attention and support.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-05T03:58:46+00:00",
-      "photo_words": "none",
-      "photo_tried": 5
-    },
-    {
-      "key": "dc950e6302",
-      "lang": "en",
-      "title": "Singapore unlikely to import Indonesian electricity at 27-cent price tag",
-      "outlets": 8,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "singapore",
-        "indonesia"
-      ],
-      "official": false,
-      "latest": "2026-12-05T02:17:52+00:00",
-      "first": "2026-12-03T10:50:45+00:00",
-      "refs": [
-        {
-          "source": "The Jakarta Post",
-          "title": "Singapore unlikely to import Indonesian electricity at 27-cent price tag",
-          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQYmxNN3E0WU00NDN5aFhLRWcwQmdnaTFSWE9ZWk9fVnJqM3J1Wk9xVFRmaGo5eTdwOU9ORF96REJsbFZJaUxrVUcwZjZUMnRVNjlDQnhuYl9wcmdnS2w0NVdnTk41MHlBSG9kQkZIb3hQOTJWbl9oWkN6MkMydmt5TFRqSlc1eGM1c0N1UWJ5WjVES0N4a2FkUUVjSm1oZTVOWG5iRVVaekR0bXRJZGI0Wmg0Yk9LSEFwdTc0eUI2WHI?oc=5"
-        },
-        {
-          "source": "The Business Times",
-          "title": "Singapore unlikely to import electricity from Indonesia at proposed price of US$0.27/kWh: METI",
-          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOMXd1Wlg5NUJJR0dnZUpNc0s2SHM5MTdBWXRCdjJjcFFMSFJlNEYwYURCWnBoamRUOWgyb0hfd0dXMnpXRlo5LU9BY1lPaDhXQXRVNUNEc3RnMW1NRzRYMV9UZmI2WkZKQU1kelpFOXhELVlzRWp3Snd0eFkzaTFIX1F2RjV5R3d5UVJzUFRfcUhGWW1FYlRVTzVPRUVYZ2VBZDBBenVvSzFfQTJfX3BrRDhJQ1lDUjFBNmhfRw?oc=5"
-        },
-        {
-          "source": "The Straits Times",
-          "title": "Singapore unlikely to import Indonesian electricity at 27 US cents/kWh: METI",
-          "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOTHJNUy1FbzJzNWlMU01OcmJMMlFndE1KcHBtRHJ3MTJzQ0RRTG1FcFVsb0NQY1Btb0JGRlB5QU53NXVnOHhzbWhidzBhelBqa0ZDQ3N2OHFHWFVneU9XUzRiNGZuQ25MbUhRVmFwNkc4THlnREZqaUkwa19Kb3ppWGlMb1haRmlWX2pRT0xDekxCOEJ3YWtXY2dkYzZtSFhkUjBEdUdVak9LTXJjN0lvOFdRczN3MzNTTXRUNUJjU0VYNVAxa2l2SUxlNjVpZVNJTGM2Xw?oc=5"
-        },
-        {
-          "source": "CNA Asia",
-          "title": "Singapore unlikely to import electricity from Indonesia at proposed 27 US cents per kWh: METI",
-          "link": "https://www.channelnewsasia.com/singapore/meti-indonesia-electricity-energy-import-bahlil-27-cents-kwh-6604956",
-          "snip": "The ministry says the proposed price excludes the cost of transmitting electricity to consumers in Singapore, making it significantly more expensive than comparable local electricity prices."
-        },
-        {
-          "source": "联合早报",
-          "title": "Singapore unlikely to import Indonesian green electricity at quoted price; consumers unlikely to accept 50-70% premium: MTI",
-          "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQQzdXd1FBVEYwc1NpQmtsV29fWXhVZW0yT2VzRVJTUlRKeVhqRkxpbndNblh0U1U3TWRXNWtpRWhOWmtCRWs2ay1nS2w4aWIwUEQ2S3E1cUZYcThRcjFMeU1JalpNcWhvcDNBd3RRVDZyMl9pM0NXUGVIQ1FsUHp5UV85M0lmaF9tM0pmMkYzT3JSUTAyYXc4Y3J6OEJRZ1E3bGdVLU9VRVlTbU03S19MRndKYTNRUFNNVjZucWJZUmxIVXpPOFVzaGN5cWxBUQ?oc=5"
-        },
-        {
-          "source": "Mothership",
-          "title": "'We will not import electricity at all costs': METI responds to Indonesia energy minister's proposed S$0.35/kWh price for green electricity exports",
-          "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5CY25fZnYyTjVVSllvbi1ZcWlmTFVaRjJ6RzVlaFdRaThickpFVV9aSldfbVFGblExNHRLTnl5UVNOMFFVdmwtVTVWX0RwUmxzYTlLRHdLWlhHRzAyUjFLT3hiem0xUXY4VDU3dTJTLTA3Zw?oc=5"
-        },
-        {
-          "source": "Indonesia Business Post",
-          "title": "Indonesia proposes US$0.27 per kWh for electricity exports to Singapore",
-          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQZHFzZUJPMHJwQzZhRVFBT0RZdzB6VmV6ZWMzQ1BhdFBmc0xrQ211NWRUbFhfYjBNOHR6UjAxdmFKVzJZUVJvRGhJb28wcFFXdXhXNzJNUjloZTNFMWgtTFlSOWpsNVFtZHRfdFQ5Vzhyd1VrdzZQTkJNRnkzSktFSV94eWpadVl0c2htenF2XzIzNkk3eGdwSWk3UllpX251b241dkFvTHBnZ2dMTGJ5b0lYdDNIajlKU3FSZ3dYcUl6OGplSkpvUFc4aw?oc=5"
-        },
-        {
-          "source": "BusinessToday Malaysia",
-          "title": "Indonesia Proposes Higher Green Electricity Tariff Of US$0.27 kWh From Singapore",
-          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPMURKTmtST3JaaE5nOWJvaFVYaFBMWEpabEJpTnJ5Q1Z1bnlkZnZvcjU4MzV3Y3IxUXdEcHJ1cEtQWm1JMERZdlhXeEhrejNBMjQ4Tm1neUhmazVNVHVMSk5mcFRZdmFIeFRtOXI4eHZMcVV6Z3E0SVF6Zzl6TlpXS3doSU9XVDVMTGNjV3IteXQ1eHdLQmpyejhGN2ItdVE1RFBkX0YxWDI4LWEydlYwSjVEVUVFakFseFVITnk5eFhDQQ?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "merged": [
-        "00ed4818fc",
-        "77bb880950",
-        "df8892a919"
-      ],
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1768839727824-28d6f0dcd1d1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8c29sYXIlMjBwb3dlciUyMGdyaWR8ZW58MXwwfHx8MTc5NjM2NjE4M3ww&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/solar-panels-in-a-field-under-a-cloudy-sky-PRJDZIHKNzU?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Sasun Bughdaryan",
-        "author_page": "https://unsplash.com/@sasun1990?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "Solar panels in a field under a cloudy sky",
-        "kind": "topic",
-        "words": "solar power grid",
-        "v": 5
-      },
-      "photo_words": "solar power grid",
-      "title_km": "ឥណ្ឌូណេស៊ីស្នើតម្លៃ ០.២៧ ដុល្លារអាមេរិក ក្នុងមួយគីឡូវ៉ាត់ម៉ោង សម្រាប់ការនាំចេញអគ្គិសនីបៃតងទៅសិង្ហបុរី",
-      "title_en": "Indonesia Proposes Price of US$0.27 per kWh for Green Electricity Exports to Singapore",
-      "brief_km": "រដ្ឋមន្ត្រីថាមពលឥណ្ឌូណេស៊ី Bahlil បានស្នើឡើងនូវតម្លៃ ០.២៧ ដុល្លារអាមេរិក ក្នុងមួយគីឡូវ៉ាត់ម៉ោង សម្រាប់ការនាំចេញអគ្គិសនីបៃតងទៅកាន់ប្រទេសសិង្ហបុរី។ ប្រភពព័ត៌មានបានរាយការណ៍ថា តម្លៃដែលបានស្នើឡើងសម្រាប់ការនាំចេញថាមពលពន្លឺព្រះអាទិត្យនេះ គឺ ២៧ សេនអាមេរិក ឬ ០.៣៥ ដុល្លារសិង្ហបុរី ក្នុងមួយគីឡូវ៉ាត់ម៉ោង ដែលត្រូវបានពិពណ៌នាថាជាតម្លៃខ្ពស់។ រដ្ឋមន្ត្រីរូបនេះបានថ្លែងថា «កុំបញ្ជាមកលើប្រទេសរបស់ខ្ញុំ» ពាក់ព័ន្ធនឹងសំណើនេះ។ បច្ចុប្បន្ន មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់សម្រាប់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
-      "brief_en": "Indonesia's Energy Minister Bahlil has proposed a price of US$0.27 per kWh for green electricity exports to Singapore. Reports describe the proposed tariff on solar power exports as a higher price tag of 27 US cents or S$0.35 per kWh. The minister stated \"don't dictate to my country\" regarding the energy export proposal. Currently, there is no direct link reported yet regarding what this means for people in Cambodia or Southeast Asia.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-03T11:10:40+00:00"
-    },
-    {
-      "key": "d5b5158f10",
-      "lang": "en",
-      "title": "The CPI in November cooled sharply to 3.14%, creating a positive foundation for controlling inflation in 2026 and 2027.",
-      "outlets": 4,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "philippines"
-      ],
-      "official": false,
-      "latest": "2026-12-05T01:56:59+00:00",
-      "first": "2026-12-05T01:56:59+00:00",
-      "refs": [
-        {
-          "source": "Vietnam.vn",
-          "title": "The CPI in November cooled sharply to 3.14%, creating a positive foundation for controlling inflation in 2026 and 2027.",
-          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxONmh6WVVWOWU5N0tnRDZHRjhYcXFKQi1QMGdNWjN1S3c1ZkNlcEExcGtVWHd2T1NDVFRPSnJZRjFHMTBhN2hqTXpBSld2c2JTOEJIVEpKOWZHMXBnU21CTThPNWdad0RJZTdGYzczVXFWRnpDZkpUSm41SE9qTkF5a3hBMHZPQkRZXzhMbjFLb2w5NmYxWkZvTUdXZkZ0UjRYU2toN21VQ2FxMExjUXZ4WFpFaXRMdzR3RUE?oc=5"
-        },
-        {
-          "source": "GMA Network",
-          "title": "Inflation eases to 7.4% in November 2026",
-          "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPRWhzUlpLRG5KNXlKMnVKT05fLUZvZE9lNVdKaEVlbzBMbm5hLWt3T2ZlbkRIYTk5eG55bm80a1YxSWc3T1NXTC1FOFdKZF9Wb2JLUmVVN0tTTlN2Y2Nva2FyU1NsSUY5Skx2SWpZemR1bDFrVUdESlVzQllNdWZxajhaUWtqdEFSaGJFNWxmX2JNTy03WmNMelluMU5FNTdGTnZqd3F0RdIBpwFBVV95cUxPRWhzUlpLRG5KNXlKMnVKT05fLUZvZE9lNVdKaEVlbzBMbm5hLWt3T2ZlbkRIYTk5eG55bm80a1YxSWc3T1NXTC1FOFdKZF9Wb2JLUmVVN0tTTlN2Y2Nva2FyU1NsSUY5Skx2SWpZemR1bDFrVUdESlVzQllNdWZxajhaUWtqdEFSaGJFNWxmX2JNTy03WmNMelluMU5FNTdGTnZqd3F0RQ?oc=5"
-        },
-        {
-          "source": "Rappler",
-          "title": "Inflation slightly eases to 7.4% in November 2026",
-          "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1lN0dkbWtjR3JFRGYwb1AzRTJFVGNmNXp6c0ZGeFpUTVB0V2tfOFZURTQtdWZGcENwakYtcHFVdjFXRDh2UEt3OEpsSkp1aWpnOFNSNlpLTEVQWUc4dW0zUHBJZFRtR19MREdEQVh1YlBXWWZHZnctNVBNeHg5TUU?oc=5"
-        },
-        {
-          "source": "Facebook",
-          "title": "BREAKING: The Philippines’ inflation rate slows to 7.4% in November 2026 after two consecutive months of increases. However, it remains well above the government’s target range of 2% to 4%.",
-          "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOcHBHZnVMWndqRGg1dWMtT2lZMkFpbHVCQXFISVJTVlFPNzZnMjl4LV8zTkdHYmFHc2NDTUlwLWpCSEFMeU1uYWJyYnQ2bHpSMGlXdExRX2hlVldrOWsxVTdfY1hoSlhqcFhEM0RiUWRNZ1R3OVhDTmtZLXd1MTByaEo4cnlKcjFmUTNDOWdycWh2eDBRVnNVT1gxZkdyTHRnM2VUVWROVmhSUHpYamN3UUJUdU10V0xmdVdlLUp6bVN6TzdsdjJ4R252Sm5FLV9DUG0zZ2EzY0xZN2s?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "title_km": "របាយការណ៍បង្ហាញពីការថយចុះនៃអត្រាអតិផរណានៅខែវិច្ឆិកា ឆ្នាំ 2026",
-      "title_en": "Reports Show Inflation Rates Easing in November 2026",
-      "brief_km": "នៅក្នុងខែវិច្ឆិកា ឆ្នាំ 2026 អត្រាអតិផរណារបស់ប្រទេសហ្វីលីពីនបានថយចុះមកត្រឹម 7.4% បន្ទាប់ពីមានការកើនឡើងពីរខែជាប់ៗគ្នា ប៉ុន្តែវានៅតែខ្ពស់ជាងជួរគោលដៅពី 2% ទៅ 4% របស់រដ្ឋាភិបាល។ ទោះជាយ៉ាងណាក៏ដោយ ប្រភពព័ត៌មានបានរាយការណ៍តួលេខមិនដូចគ្នាទេ ដោយ Vietnam.vn បានចែងថា សន្ទស្សន៍តម្លៃទំនិញប្រើប្រាស់ (CPI) ក្នុងខែវិច្ឆិកាបានចុះត្រជាក់យ៉ាងខ្លាំងមកត្រឹម 3.14% ដែលបង្កើតជាមូលដ្ឋានវិជ្ជមានសម្រាប់ការគ្រប់គ្រងអតិផរណានៅឆ្នាំ 2026 និង 2027។ ចំណែកឯ GMA Network និង Rappler បានរាយការណ៍ថា អតិផរណាបានថយចុះ ឬថយចុះបន្តិចមកត្រឹម 7.4% ក្នុងខែវិច្ឆិកា ឆ្នាំ 2026។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់មកកាន់ប្រទេសកម្ពុជានៅឡើយទេ។",
-      "brief_en": "In November 2026, inflation in the Philippines slowed to 7.4% after two consecutive months of increases, remaining well above the government's target range of 2% to 4%. However, news outlets report differing numbers, as Vietnam.vn states the CPI in November cooled sharply to 3.14%, creating a positive foundation for controlling inflation in 2026 and 2027. Meanwhile, GMA Network and Rappler report that inflation eased or slightly eased to 7.4% in November 2026. There is no direct link to Cambodia reported yet.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_tried": 5,
-      "photo_words": "none",
-      "published": "2026-12-05T15:41:26+00:00"
     }
   ],
-  "new": 7
+  "new": 2
 }
