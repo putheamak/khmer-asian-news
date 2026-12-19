@@ -11,8 +11,10 @@ feed = json.load(urllib.request.urlopen(urllib.request.Request("https://taprom.c
 links = []
 for p in feed.get("posts", []):
     for u in [p.get("link") or ""] + re.findall(r"https?://\S+", p.get("text") or ""):
-        if re.search(r"facebook\.com/.*(/videos?/|/reel/|/watch|/share/[rv]/)|fb\.watch", u) and u not in links:
+        if re.search(r"facebook\.com/(.*/)?(videos?/|reels?/|watch|share/[rv]/)|fb\.watch", u) and u not in links:
             links.append(u)
+print("posts in the feed:", len(feed.get("posts", [])), "| platforms:", sorted({p.get("platform") or "-" for p in feed.get("posts", [])}))
+print("facebook links:", [p.get("link") for p in feed.get("posts", []) if "facebook" in (p.get("link") or "")][:8])
 links = links[:3]
 print("Facebook video links from the site:", links)
 
