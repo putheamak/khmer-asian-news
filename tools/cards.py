@@ -214,20 +214,29 @@ def builtin_stories() -> dict:
     return out
 
 
+READERS_COMPLETE = True   # False when the post server could not be read to the end → no reader card is deleted this run
+
+
 def reader_posts() -> list[dict]:
-    """Readers' public posts (from the post server)."""
-    posts, before = [], ""
-    for _ in range(10):
+    """Readers' public posts (from the post server), ALL of them (20 Dec, audit B2: it stopped at 500, and a read error
+    used to delete every reader's card)."""
+    global READERS_COMPLETE
+    posts, before, bid = [], "", ""
+    for _ in range(200):
         try:
-            req = urllib.request.Request(API + "/api/feed" + (f"?before={before}" if before else ""), headers={"User-Agent": "khmerasian-cards"})
-            page = json.loads(urllib.request.urlopen(req, timeout=25).read()).get("posts") or []
+            q = f"?before={before}&bid={bid}" if before else ""
+            req = urllib.request.Request(API + "/api/feed" + q, headers={"User-Agent": "khmerasian-cards"})
+            j = json.loads(urllib.request.urlopen(req, timeout=25).read())
+            page = j.get("posts") or []
         except Exception as e:  # noqa: BLE001
-            print("feed not read:", e)
-            break
+            print("feed not read — keeping every reader card this run:", e)
+            READERS_COMPLETE = False
+            return posts
         posts += page
-        if len(page) < 50:
-            break
-        before = page[-1]["created"]
+        if not page or not j.get("more", len(page) >= 50):
+            return posts
+        before, bid = page[-1]["created"], page[-1]["id"]
+    READERS_COMPLETE = False
     return posts
 
 
@@ -286,6 +295,11 @@ def wanted() -> dict[str, tuple[str, str | None, dict | None, str]]:
         elif not m and not social:
             words = re.sub(r"(^|\s)#[^\s#]+", " ", p.get("text") or "").strip() or (p.get("user") or {}).get("name", "")
             out[cid] = (words, p.get("topic"), None, "km")
+    if not READERS_COMPLETE:                           # keep what we had for posts not read this time
+        try:
+            posts_meta = {**json.loads((OUT / "posts.json").read_text(encoding="utf-8")), **posts_meta}
+        except (FileNotFoundError, ValueError):
+            pass
     (OUT / "posts.json").write_text(json.dumps(posts_meta, ensure_ascii=False, indent=0), encoding="utf-8")
     (OUT / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=0), encoding="utf-8")
     out["site"] = (WORDS["km"]["site"], None, None, "km")
@@ -297,8 +311,8 @@ def main() -> int:
     from playwright.sync_api import sync_playwright
     OUT.mkdir(exist_ok=True)
     want = wanted()
-    for f in OUT.glob("*.jpg"):                       # stories that left the site
-        if f.stem not in want:
+    for f in OUT.glob("*.jpg"):                       # stories that left the site (and deleted readers' posts — 20 Dec)
+        if f.stem not in want and not (f.stem.startswith("u") and not READERS_COMPLETE):
             f.unlink()
     idx_file = OUT / "index.json"                      # what each card shows; a changed headline/photo = new card
     try:

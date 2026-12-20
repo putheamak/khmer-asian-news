@@ -835,3 +835,56 @@ test("18 Dec: Edit Page (owner and admins) and Delete Page (owner only, confirm 
   assert.equal((await api(`/api/me/pages/${pg.id}?confirm=${h}`, { method: "DELETE", token: owner })).status, 200);
   assert.ok(!(await api("/api/pages")).data.info.some((p) => p.id === pg.id));
 });
+
+test("20 Dec (audit #7): share links inside LINE / Zalo / KakaoTalk / Viber open the story; their robots get the card", async () => {
+  const people = [
+    "Mozilla/5.0 (Linux; Android 13; SM-A135F Build/TP1A.220624.014; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/120.0.6099.230 Mobile Safari/537.36 Line/13.20.1/IAB",
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 17_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Safari Line/13.21.0",
+    "Mozilla/5.0 (Linux; Android 12; vivo 1906; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/119.0 Mobile Safari/537.36 Zalo android/12100727 ZaloTheme/light ZaloLanguage/vi",
+    "Mozilla/5.0 (Linux; Android 14; SM-S911N; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/120.0 Mobile Safari/537.36;KAKAOTALK 2410430",
+    "Mozilla/5.0 (Linux; Android 11; Redmi Note 8; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/118.0 Mobile Safari/537.36 Viber/21.5.0.4",
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 17_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 [FBAN/FBIOS;FBAV/445.0]",
+  ];
+  for (const ua of people) {
+    const r = await fetch(`${BASE}/s/x`, { headers: { "User-Agent": ua }, redirect: "manual" });
+    assert.equal(r.status, 302, ua);
+  }
+  const robots = ["facebookexternalhit/1.1;line-poker/1.0", "kakaotalk-scrap/1.0; +https://devtalk.kakao.com/", "Viber", "Zalo", "WhatsApp/2.24.1 A",
+    "TelegramBot (like TwitterBot)"];
+  for (const ua of robots) {
+    const r = await fetch(`${BASE}/s/x`, { headers: { "User-Agent": ua }, redirect: "manual" });
+    assert.equal(r.status, 200, ua);
+    const page = await r.text();
+    assert.match(page, /og:title/);
+    assert.match(page, /<script>location\.replace\("https:\/\/[^"<]+#x"\)<\/script>/);   // a person who lands here is sent on
+  }
+});
+
+test("20 Dec (audit #8): a waiting or not-posted photo is served only with a fresh signature; public after approval", async (t) => {
+  const health = await (await fetch(`${BASE}/api/health`)).json();
+  if (!health.media) return t.skip("file storage (R2) not connected here");
+  const png = Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg=="), (c) => c.charCodeAt(0));
+  const up = async (token) => (await fetch(`${BASE}/api/upload`, { method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "image/png" }, body: png })).json();
+  const newbie = await signIn(830000 + run, "Waiting");
+  const loose = await up(newbie);                                       // uploaded, never posted
+  assert.match(loose.url, /\?s=\d+\.[a-f0-9]{24}$/);
+  assert.equal((await fetch(`${BASE}/m/${loose.key}`)).status, 404);
+  assert.equal((await fetch(`${BASE}${loose.url}`)).status, 200);      // the writer's own preview
+  assert.equal((await fetch(`${BASE}${loose.url.replace(/.$/, (c) => (c === "0" ? "1" : "0"))}`)).status, 404);   // forged
+  assert.equal((await fetch(`${BASE}/m/${loose.key}?s=1.${"0".repeat(24)}`)).status, 404);                       // old hour
+  const u = await up(newbie);
+  const p = (await api("/api/posts", { method: "POST", token: newbie, body: { text: "waits", media_key: u.key } })).data.post;
+  assert.equal(p.status, "pending"); assert.match(p.media.url, /\?s=/);
+  assert.equal((await fetch(`${BASE}/m/${u.key}`)).status, 404);        // nobody else, before the editor
+  const ed = await signIn(1001, "Mak");
+  const q = (await api("/api/mod", { token: ed })).data.posts.find((x) => x.id === p.id);
+  assert.equal((await fetch(`${BASE}${q.media.url}`)).status, 200);    // the editor sees it in the queue
+  const own = (await api(`/api/users/${p.user.id}`, { token: newbie })).data.posts.find((x) => x.id === p.id);
+  assert.equal((await fetch(`${BASE}${own.media.url}`)).status, 200);  // the writer on their own page
+  const pub = (await api(`/api/users/${p.user.id}`)).data.posts.find((x) => x.id === p.id);
+  assert.equal(pub, undefined);                                         // others do not even see the post
+  assert.equal((await api(`/api/mod/${p.id}`, { method: "POST", token: ed, body: { action: "approve" } })).status, 200);
+  const now = (await api(`/api/posts/${p.id}`)).data.post;
+  assert.equal(now.media.url, `/m/${u.key}`);
+  assert.equal((await fetch(`${BASE}/m/${u.key}`)).status, 200);        // public: everyone, no signature
+});

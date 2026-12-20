@@ -1198,3 +1198,34 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - RULE (letter): the letter in a topic's box is the first letter of the topic's name IN THE READER'S LANGUAGE — Khmer
   letter on the Khmer site (ស វ ទ ក ម ក), English on the English site (E I T W P S). A member's topic has one name
   only (as the member wrote it), so it keeps that name's letter in both languages.
+
+## 20 Dec (Mak: "check the Taprom audit") — audit items #6–#10 fixed (#1–#5 were done 16–17 Dec)
+- #6 (A5) Links with #…: «Open: taprom.com/#mod» in the Telegram alerts opens MODERATION for an editor (was Home; anyone
+  else stays on Home and the address is cleaned). A #… link opened in a tab where the site is already open now opens the
+  item (was: only the address changed); it is not taken as the phone's Back, and Back then returns to where the reader
+  was. One function `hashGo` serves start-up and the `hashchange` event. Check: tools/local/check_hash_links.py.
+- #7 (A6) Share links inside LINE, Zalo, KakaoTalk, Viber open the story. Those apps put their name in BOTH their
+  preview robot and their in-app browser; the name now counts as a robot only without a phone browser's signature
+  (AppleWebKit … Mobile). Safety net: the robot page itself sends a person on (script) and has a big «បើកអានរឿងនេះ» /
+  "Open the story" button (robots do not run scripts). Server test "audit #7".
+- #8 (A7) A photo/video that is not public (waiting for the editor or a Page's admins, or uploaded and never posted) is
+  served ONLY with a signature that lasts 1–2 hours, given only in replies to people who may see the post (writer, editor
+  queue, member detail, the Page's check list). Without it: 404 — so nobody can use our storage as free hosting before
+  review. Public posts and Page logos (post_id 0) are open to all as before. Files never posted are deleted after 24 h
+  (daily at 09:47 with the chat clean-up). Server test "audit #8".
+- #9 (A8) Word filters: English words are matched as WHOLE words everywhere (Page traffic light's political words and
+  chat money words were still "inside words"): "selection", "Protestant", "something", "method", "begun", "drugstore",
+  "abandoned", "Kaba" pass. List changes: "candidate" → "election candidate"/"party candidate" (a job candidate is fine),
+  "candlelight" → "candlelight party" (a dinner is fine), chat "aba"/"acleda" → "aba pay", "aba:", "acleda:" ("my ABA
+  Bank branch" is fine). Still held (Mak may tune): loan, prize, profit, OTP, deposit in chats; "casino" anywhere = RED
+  (also "casino dealer"). Test: server/test/words.test.mjs (`node --test test/words.test.mjs`).
+- #10 (A9) Deleted posts / accounts: deleting a post, the editor removing it, a ban, deleting a Page or an account now
+  starts "Share cards" at once, so the card picture and words leave taprom.com within minutes (was: at the next new post).
+  The cards job reads ALL readers' posts (was 500 at most) and, if the post server cannot be read, deletes NO reader card
+  that run (audit B2: it used to delete them all). Still: old cards stay in the public git history — moving readers'
+  cards out of git (R2, like /c/) is the full fix; Mak to decide. Videos: the place where a video was filmed (ISO 6709
+  text in the moov box: ©xyz, com.apple.quicktime.location) is set to zeros in the browser before upload — same size,
+  the video is untouched (tested on Android-style and iPhone-style files).
+- Not done from the audit (need Mak's choice): B1 Cloudflare free-plan limits (pulse call, caching, $5 plan), B4 the
+  Facebook crawler name used by the server, A12 Telegram "allow messages", A13 privacy page wording (Khmer is Mak's),
+  B5–B8 small items.

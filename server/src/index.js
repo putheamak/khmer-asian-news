@@ -80,7 +80,8 @@ async function modTopic(req, env, id) {
 
 // Held for review even from trusted members (same spirit as the comment rules on the site).
 const POLITICAL = ["គណបក្ស", "បក្សប្រឆាំង", "បោះឆ្នោត", "បេក្ខជន", "បាតុកម្ម", "យុទ្ធនាការឃោសនា",
-  "cpp", "candlelight", "opposition party", "election", "candidate", "protest", "ruling party", "political party"];
+  "cpp", "candlelight party", "opposition party", "election", "elections", "election candidate", "party candidate", "protest", "protests",
+  "ruling party", "political party"];   // 20 Dec (audit #9): not "candidate" (a job) nor "candlelight" (a dinner) alone
 const PHONE = /(?:\+?855|\b0)[\s.-]?\d{2}[\s.-]?\d{3}[\s.-]?\d{3,4}\b|\b\d{3}[\s.-]?\d{3}[\s.-]?\d{3,4}\b/;
 const URL_IN_TEXT = /https?:\/\/|www\.|t\.me\/|\b[a-z0-9-]+\.(?:com|net|org|kh|me|ly|io|xyz)\b/i;
 
@@ -113,7 +114,7 @@ export function pageLight(post, page) {
   const t = (post.text || "").toLowerCase();
   const red = anyWord(t, RED_WORDS);
   if (red) return { light: "red", why: `red: "${red}"` };
-  if (POLITICAL.some((w) => t.includes(w))) return { light: "yellow", why: "political words" };
+  if (anyWord(t, POLITICAL)) return { light: "yellow", why: "political words" };   // 20 Dec: whole words ("selection", "Protestant" are fine)
   const y = anyWord(t, YELLOW_WORDS);
   if (y) return { light: "yellow", why: `"${y}"` };
   if (PHONE.test(post.text || "")) return { light: "yellow", why: "phone number" };
@@ -210,7 +211,8 @@ export default {
     ctx.waitUntil(startJob(event.scheduledTime, env));
     ctx.waitUntil(fixFbLinks(env).catch((e) => console.log("fb links", e)));
     ctx.waitUntil(editorAlerts(env, event.scheduledTime).catch((e) => console.log("alerts", e)));
-    if (new Date(event.scheduledTime).getUTCHours() === 2) ctx.waitUntil(chatRetention(env, event.scheduledTime).catch((e) => console.log("chat retention", e)));  // share links not resolved yet: retry hourly
+    if (new Date(event.scheduledTime).getUTCHours() === 2) ctx.waitUntil(chatRetention(env, event.scheduledTime).catch((e) => console.log("chat retention", e)));
+    if (new Date(event.scheduledTime).getUTCHours() === 2) ctx.waitUntil(uploadsCleanup(env).catch((e) => console.log("uploads cleanup", e)));  // share links not resolved yet: retry hourly
   },
   async fetch(req, env, ctx) {
     const origin = req.headers.get("Origin") || "";
@@ -555,9 +557,23 @@ function shape(r, env) {
 // the Page a post or comment was made as (Part 2), in the same form as /api/pages info
 const pageMini = (r) => r.pg_id && r.pg_km ? { slug: "p" + r.pg_id, id: r.pg_id, name_km: r.pg_km, name_en: r.pg_en || "", handle: r.pg_handle,
   kind: r.pg_kind, logo: r.pg_logo ? `/m/${r.pg_logo}` : null } : null;
+// 20 Dec (audit #8): a photo/video that is not public yet (waiting for the editor or a Page's admins, or uploaded but not
+// posted) is served only with a signature that lasts 1–2 hours. Only people who may see the post get it in the server's
+// replies (writer, editor, the Page's team), and a copied address stops working soon — no free hosting outside review.
+const SIG_HOUR = 3600;
+async function mediaSig(env, key, h) {
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode("media|" + (env.TELEGRAM_BOT_TOKEN || "dev")), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(key + "|" + h)));
+  return [...sig.slice(0, 12)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+async function signedMediaURL(env, key) { const h = Math.floor(now() / SIG_HOUR); return `/m/${key}?s=${h}.${await mediaSig(env, key, h)}`; }
+async function signPending(env, posts) {
+  for (const p of posts) if (p && p.media && p.status !== "public") p.media.url = await signedMediaURL(env, p.media.url.slice(3));
+  return posts;
+}
 async function getPost(env, id) {
   const r = await env.DB.prepare(`${POST_SQL} WHERE p.id = ?`).bind(id).first();
-  return r ? shape(r, env) : null;
+  return r ? (await signPending(env, [shape(r, env)]))[0] : null;
 }
 
 // Audit #3 (17 Dec): posts older than the newest 50 were never seen. The site now asks for the next 50 when the reader
@@ -614,7 +630,7 @@ async function profile(req, env, id) {
       (SELECT 1 FROM follows WHERE follower = ?2 AND followee = ?1) AS mine,
       (SELECT 1 FROM follows WHERE follower = ?1 AND followee = ?2) AS back`).bind(id, me ? me.id : -1).first();
   const out = { user: { ...publicUser(u, env, !!me && me.id === id), followers: fc.followers, following: fc.following, i_follow: !!fc.mine, follows_me: !!fc.back },
-    posts: results.map((r) => shape(r, env)), reposts: rp.results, reposted_posts: rposts };
+    posts: await signPending(env, results.map((r) => shape(r, env))), reposts: rp.results, reposted_posts: rposts };
   if (!(me && me.id === id)) for (const k of ["editor", "approved", "setup"]) delete out.user[k];
   return json(out);
 }
@@ -666,6 +682,7 @@ async function deletePost(env, me, id) {
   if (!p) throw fail("not found", 404);
   if (!(await canManagePost(env, me, id, p.user_id))) throw fail("not your post", 403);
   await env.DB.prepare("UPDATE posts SET status = 'removed' WHERE id = ?").bind(id).run();
+  await cardsSoon(env);   // 20 Dec (audit #10): its share card leaves the site now, not at the next new post
   return json({ ok: true });
 }
 
@@ -955,19 +972,35 @@ async function upload(req, env, me) {
   if (!obj || obj.size > MEDIA_MAX[t[0]]) { if (obj) await env.MEDIA.delete(key); throw fail("file too big", 413); }
   await env.DB.prepare("INSERT INTO uploads (key, user_id, type, bytes, created) VALUES (?, ?, ?, ?, ?)")
     .bind(key, me.id, t[0], obj.size, now()).run();
-  return json({ key, type: t[0], url: `/m/${key}` }, 201);
+  return json({ key, type: t[0], url: await signedMediaURL(env, key) }, 201);
+}
+// 20 Dec (audit #8): files uploaded but never posted (no post, not a Page logo) are deleted after 24 hours, daily at 09:47
+async function uploadsCleanup(env) {
+  const { results } = await env.DB.prepare("SELECT key FROM uploads WHERE post_id IS NULL AND created < ? LIMIT 500").bind(now() - DAY).all();
+  for (const r of results) {
+    if (env.MEDIA) await env.MEDIA.delete(r.key);
+    await env.DB.prepare("DELETE FROM uploads WHERE key = ? AND post_id IS NULL").bind(r.key).run();
+  }
+  return results.length;
 }
 async function serveMedia(req, env, key) {
   if (!env.MEDIA || !/^u\d+\/[a-f0-9]{20}\.(jpg|png|webp|mp4|webm|mov)$/.test(key)) return new Response("not found", { status: 404 });
-  const row = await env.DB.prepare(`SELECT p.status FROM uploads up LEFT JOIN posts p ON p.id = up.post_id WHERE up.key = ?`).bind(key).first();
+  const row = await env.DB.prepare(`SELECT up.post_id, p.status FROM uploads up LEFT JOIN posts p ON p.id = up.post_id WHERE up.key = ?`).bind(key).first();
   if (!row || row.status === "removed") return new Response("not found", { status: 404 });
+  // public post, or a Page logo (post_id 0) → for everyone; anything else (waiting / not posted) → only with a fresh signature
+  const open = row.status === "public" || row.post_id === 0;
+  if (!open) {
+    const m = /^(\d{1,9})\.([a-f0-9]{24})$/.exec(new URL(req.url).searchParams.get("s") || "");
+    const h = Math.floor(now() / SIG_HOUR);
+    if (!m || !(+m[1] === h || +m[1] === h - 1) || m[2] !== await mediaSig(env, key, +m[1])) return new Response("not found", { status: 404 });
+  }
   const range = req.headers.get("range");
   const obj = await env.MEDIA.get(key, range ? { range: req.headers } : {});
   if (!obj) return new Response("not found", { status: 404 });
   const h = new Headers({ "Accept-Ranges": "bytes", "Cache-Control": "public, max-age=31536000, immutable",
     "Access-Control-Allow-Origin": "*", "X-Content-Type-Options": "nosniff" });
   obj.writeHttpMetadata(h);
-  h.set("Cache-Control", "public, max-age=31536000, immutable");
+  h.set("Cache-Control", open ? "public, max-age=31536000, immutable" : "private, max-age=3600");
   if (range && obj.range) {
     const off = obj.range.offset || 0, len = obj.range.length ?? obj.size - off;
     h.set("Content-Range", `bytes ${off}-${off + len - 1}/${obj.size}`); h.set("Content-Length", String(len));
@@ -1180,6 +1213,7 @@ async function deleteMe(req, env, me) {
     db.prepare("DELETE FROM mod_notes WHERE user_id = ? AND ? = 0").bind(uid, me.banned ? 1 : 0),
   ]);
   for (const h of heirs) await notify(env, h.heir, "page_owner", null, null, h.name_km);
+  await cardsSoon(env);   // 20 Dec (audit #10): their share cards leave the site now
   return json({ ok: true });
 }
 
@@ -1237,7 +1271,7 @@ async function modUser(env, id) {
   const log = await db.prepare("SELECT action, post_id, detail, created FROM mod_log WHERE user_id = ? ORDER BY created DESC LIMIT 30").bind(id).all();
   const badgeReq = await db.prepare("SELECT id, kind, about, proof, status, created FROM badge_requests WHERE user_id = ? ORDER BY created DESC LIMIT 1").bind(id).first();
   return json({ user: { ...publicUser(u, env), banned: !!u.banned, approved: u.approved, adult: !!u.adult, setup: u.setup_at != null },
-    posts: posts.results.map((r) => ({ ...shape(r, env), reports: rn[r.id] || 0 })), comments: comments.results.map((r) => ({ ...cshape(r, null), held_why: r.held_why })),
+    posts: await signPending(env, posts.results.map((r) => ({ ...shape(r, env), reports: rn[r.id] || 0 }))), comments: comments.results.map((r) => ({ ...cshape(r, null), held_why: r.held_why })),
     notes: notes.results, log: log.results, badge_request: badgeReq || null });
 }
 async function modUserAction(req, env, me, id) {
@@ -1326,7 +1360,7 @@ async function modQueue(env) {
   const reps = await env.DB.prepare(`SELECT post_id, COUNT(*) AS n FROM reports GROUP BY post_id`).all();
   const n = Object.fromEntries(reps.results.map((r) => [r.post_id, r.n]));
   const cm = await env.DB.prepare(`${COMMENT_SQL} WHERE c.status = 'pending' AND u.banned = 0 AND IFNULL(c.held_why, '') NOT LIKE 'page check:%' ORDER BY c.created ASC LIMIT 200`).all();
-  return json({ posts: results.map((r) => ({ ...shape(r, env), reports: n[r.id] || 0 })),
+  return json({ posts: await signPending(env, results.map((r) => ({ ...shape(r, env), reports: n[r.id] || 0 }))),
     comments: cm.results.map((r) => ({ ...cshape(r, null), held_why: r.held_why })) });
 }
 
@@ -1349,10 +1383,12 @@ async function moderate(req, env, id, me) {
     await db.prepare("UPDATE posts SET status = 'removed' WHERE id = ?").bind(id).run();
     await notify(env, p.user_id, "removed", null, "u" + id, null);
     await pageStrike(env, id);
+    await cardsSoon(env);
   } else if (action === "ban") {
     await db.prepare("UPDATE posts SET status = 'removed' WHERE user_id = ?").bind(p.user_id).run();
     await db.prepare("UPDATE users SET banned = 1, trusted = 0 WHERE id = ?").bind(p.user_id).run();
     await db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(p.user_id).run();
+    await cardsSoon(env);
   } else throw fail("action must be approve, remove or ban");
   return json({ ok: true });
 }
@@ -1360,7 +1396,13 @@ async function moderate(req, env, id, me) {
 
 // ---------- share links (7 Dec): /s/<id> gives Facebook, Telegram, X… a big preview card; people go to the story ----------
 const SITE_DEFAULT = "https://taprom.com/";
-const BOT = /facebookexternalhit|facebot|meta-externalagent|twitterbot|telegrambot|slackbot|linkedinbot|discordbot|whatsapp|skypeuripreview|pinterest|redditbot|googlebot|bingbot|applebot|embedly|iframely|vkshare|viber|zalo|kakaotalk|line\/|mastodon|bluesky|cardyb|preview/i;
+const CRAWLER = /facebookexternalhit|facebot|meta-externalagent|twitterbot|telegrambot|slackbot|linkedinbot|discordbot|whatsapp|skypeuripreview|pinterest|redditbot|googlebot|bingbot|applebot|embedly|iframely|vkshare|mastodon|bluesky|cardyb|kakaotalk-scrap|preview/i;
+// 20 Dec (audit #7): LINE, Zalo, KakaoTalk and Viber put their name in BOTH their link-preview robot and their in-app
+// browser. Their name counts as a robot only without a phone browser's signature (AppleWebKit … Mobile), so people
+// reading inside these apps are sent to the story like everyone else (before: a bare page with a raw link).
+const APP_WORDS = /viber|zalo|kakaotalk|line\//i;
+const isBot = (ua) => CRAWLER.test(ua) || (APP_WORDS.test(ua) && !/AppleWebKit\/[\d.]+.*Mobile/i.test(ua));
+const BOT = { test: isBot };
 const clip = (t, n) => { t = String(t || "").replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t; };
 const hx = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -1488,7 +1530,8 @@ async function sharePage(req, env, id) {
 <meta property="og:image" content="${hx(i.image)}">${i.image.includes("/cards/")||i.card?'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">':""}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${hx(i.title)}">
 <meta name="twitter:description" content="${hx(i.desc)}"><meta name="twitter:image" content="${hx(i.image)}">
-<link rel="canonical" href="${hx(self)}"></head><body><h1>${hx(i.title)}</h1><p>${hx(i.desc)}</p><p><a href="${hx(target)}">${hx(target)}</a></p></body></html>`;
+<link rel="canonical" href="${hx(self)}"><script>location.replace(${JSON.stringify(target).replace(/</g, "\\u003c")})</script></head><body style="font:18px system-ui,sans-serif;max-width:560px;margin:40px auto;padding:0 16px"><h1>${hx(i.title)}</h1><p>${hx(i.desc)}</p>
+<p><a href="${hx(target)}" style="display:inline-block;background:#0a2f9e;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none">${en ? "Open the story" : "បើកអានរឿងនេះ"}</a></p></body></html>`;   // 20 Dec: a person who still lands here is sent on (robots do not run scripts)
   return new Response(req.method === "HEAD" ? null : page, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" } });
 }
 
@@ -1591,7 +1634,7 @@ async function pageQueue(env, me, id) {
   if (!r) throw fail("not your Page", 403);
   const posts = (await env.DB.prepare(`${POST_SQL} WHERE p.status = 'pending' AND pp.page_id = ? AND p.held_why LIKE 'page check:%' ORDER BY p.created ASC LIMIT 100`).bind(id).all()).results;
   const cms = (await env.DB.prepare(`${COMMENT_SQL} WHERE c.status = 'pending' AND cp.page_id = ? AND c.held_why LIKE 'page check:%' ORDER BY c.created ASC LIMIT 100`).bind(id).all()).results;
-  return json({ posts: posts.map((x) => ({ ...shape(x, env), mine: x.uid === me.id })), comments: cms.map((x) => ({ ...cshape(x, me), held_why: x.held_why })) });
+  return json({ posts: await signPending(env, posts.map((x) => ({ ...shape(x, env), mine: x.uid === me.id }))), comments: cms.map((x) => ({ ...cshape(x, me), held_why: x.held_why })) });
 }
 async function pageQueueAction(req, env, me, id, what, itemId) {
   const r = await pageRole(env, me, id);
@@ -1702,6 +1745,7 @@ async function withdrawPage(env, me, id, url) {
   await db.batch([db.prepare("UPDATE pages SET status = 'removed', why = 'deleted by the owner', decided = ? WHERE id = ?").bind(now(), id),
     db.prepare("DELETE FROM page_follows WHERE page = ?").bind(pageSlug(id)), db.prepare("DELETE FROM page_admins WHERE page_id = ?").bind(id)]);
   await logMod(env, me.id, "page_deleted_by_owner", me.id, null, pg.handle);
+  await cardsSoon(env);
   return json({ ok: true });
 }
 // 18 Dec (Mak: "Edit page"): the owner or an admin of a live Page — or the owner of a request still waiting — changes the
@@ -1877,12 +1921,12 @@ async function seenNotes(env, me) {
 const CHAT_KEEP = 180 * DAY;            // messages are kept 6 months at most
 const CHAT_WARN = 14 * DAY;             // members are told in the bell 2 weeks before
 const MONEY = ["ផ្ទេរលុយ", "ផ្ទេរប្រាក់", "ខ្ចីលុយ", "កម្ចី", "បង់ប្រាក់", "ឈ្នះរង្វាន់", "លេខគណនី", "គណនីធនាគារ", "វិនិយោគ", "ចំណេញ",
-  "aba", "acleda", "wing bank", "western union", "usdt", "crypto", "bitcoin", "loan", "deposit", "send money", "transfer money",
+  "aba pay", "aba:", "acleda:", "wing bank", "western union", "usdt", "crypto", "bitcoin", "loan", "deposit", "send money", "transfer money",
   "bank account", "account number", "otp", "prize", "investment", "profit"];
 export function chatHoldReason(text) {
   const t = text.toLowerCase();
   if (PHONE.test(text)) return "phone number";
-  if (MONEY.some((w) => t.includes(w))) return "money words";
+  if (anyWord(t, MONEY)) return "money words";   // 20 Dec (audit #9): whole words — "ABA Bank", "abandoned", "Kaba" are fine
   return null;
 }
 const pair = (x, y) => (x < y ? [x, y] : [y, x]);
