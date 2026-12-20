@@ -45,7 +45,17 @@ with sync_playwright() as p:
     en = read(); built = [x for x in en if x["k"] in BUILTIN]
     chk("English site: English letters in the built-in topics' boxes", all(LAT.match(x["l"]) for x in built), [x["l"] for x in built])
     chk("same numbers in English", {x["k"]: x["n"] for x in en} == got)
+    # 20 Dec: members' topics in the reader's language (name translated automatically / set by the editor)
+    names = {x["id"]: x for x in srv["topics"]}
+    lab = pg.evaluate("()=>Object.fromEntries([...document.querySelectorAll('#feedList .fd')].map(b=>[b.dataset.topic,b.querySelector('span').childNodes[0].textContent.trim()]))")
+    mem = [x for x in en if x["k"] in names and names[x["k"]]["name_en"] != names[x["k"]]["name_km"]]
+    chk("English site: members' topics show their English name and letter", bool(mem) and all(lab[x["k"]] == names[x["k"]]["name_en"] and LAT.match(x["l"]) for x in mem),
+        [(lab[x["k"]], x["l"]) for x in mem])
     pg.click(".lang [data-lang=km]"); pg.wait_for_timeout(500)
+    km = read(); labk = pg.evaluate("()=>Object.fromEntries([...document.querySelectorAll('#feedList .fd')].map(b=>[b.dataset.topic,b.querySelector('span').childNodes[0].textContent.trim()]))")
+    memk = [x for x in km if x["k"] in names and names[x["k"]]["name_en"] != names[x["k"]]["name_km"]]
+    chk("Khmer site: members' topics show their Khmer name and letter", all(labk[x["k"]] == names[x["k"]]["name_km"] and KM.match(x["l"]) for x in memk),
+        [(labk[x["k"]], x["l"]) for x in memk])
     # open every topic (loads everything) → the numbers must not change
     for k in list(got):
         pg.evaluate(f"()=>document.querySelector('#feedList [data-topic={k}]').click()"); pg.wait_for_timeout(1200)

@@ -56,6 +56,12 @@ jobs:
         run: |
           if [ -n "$GH_DISPATCH_TOKEN" ]; then printf '%s' "$GH_DISPATCH_TOKEN" | npx wrangler secret put GH_DISPATCH_TOKEN
           else echo "GH_DISPATCH_TOKEN not set: Cloudflare timers cannot start jobs yet"; fi
+      - name: Set the Gemini key for translating members' topic names (20 Dec; same key as the radar, optional)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -n "$GEMINI_API_KEY" ]; then printf '%s' "$GEMINI_API_KEY" | npx wrangler secret put GEMINI_API_KEY
+          else echo "GEMINI_API_KEY not set: member topics stay in the language they were written in"; fi
       - name: Show the server address
         run: |
           grep -o 'https://[a-z0-9.-]*workers.dev' deploy.log | head -1 | tee -a "$GITHUB_STEP_SUMMARY"

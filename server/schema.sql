@@ -361,3 +361,14 @@ CREATE TABLE IF NOT EXISTS page_types (
   page_id INTEGER PRIMARY KEY,
   label   TEXT NOT NULL
 );
+
+-- 20 Dec (Mak): a member's topic is shown in the reader's language — Khmer on the Khmer site, English on the English
+-- site. The name the member wrote is kept in topics_custom; the other language is translated automatically (Gemini)
+-- and the editor can correct both in Moderation → Member topics. by = 'ai' or 'editor' (the editor's names win).
+CREATE TABLE IF NOT EXISTS topic_names (
+  topic_id INTEGER PRIMARY KEY,
+  name_km  TEXT NOT NULL,
+  name_en  TEXT NOT NULL,
+  by       TEXT NOT NULL DEFAULT 'ai',
+  updated  INTEGER NOT NULL
+);

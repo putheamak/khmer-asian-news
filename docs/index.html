@@ -706,11 +706,11 @@ const TOP={economy:{km:"សេដ្ឋកិច្ច",en:"Economy",c:"#0a2f9e"
    post box chips and «ព័ត៌មានតាមប្រធានបទ» like the built-in ones. Id "x<number>", one name (as the member wrote it). */
 const TPAL=["#6d28d9","#0f766e","#be185d","#4d7c0f","#1d4ed8","#a16207","#0e7490","#9f1239"];
 // the server lists them most-used first; r = that place (post box shows 10, topic list 12; others by typing the name)
-function takeTopics(list,keep){(list||[]).forEach((x,i)=>{if(!/^x\d+$/.test(x.id||""))return;TOP[x.id]={km:x.name,en:x.name,c:TPAL[+x.id.slice(1)%TPAL.length],custom:1,r:keep?-1:i}})}
+function takeTopics(list,keep){(list||[]).forEach((x,i)=>{if(!/^x\d+$/.test(x.id||""))return;TOP[x.id]={km:x.name_km||x.name,en:x.name_en||x.name,c:TPAL[+x.id.slice(1)%TPAL.length],custom:1,r:keep?-1:i}})}
 const topShown=(k,max)=>!TOP[k].custom||TOP[k].r<max
 /* 20 Dec (Mak): the letter in a topic's box follows the language — Khmer letter on the Khmer site, English letter on
    the English site (it was always the English one for built-in topics, and Khmer for members' topics). A member's
-   topic has one name only, so it keeps that name's first letter in both languages. */
+   topic has a Khmer and an English name too (translated automatically, the editor can correct them), 20 Dec. */
 const topLetter=v=>([...(v[lang]||v.km||"?").replace(/^[^\p{L}]+/u,"")][0]||"?").toUpperCase()
 /* 20 Dec (Mak: the numbers were too low until each topic was opened): count EVERY story and post of a topic at once —
    radar stories not loaded yet come from radar-new.json `older_topics` (their keys by topic), readers' posts from the
@@ -1549,9 +1549,9 @@ function modPagesHTML(){if(!MPAGES)return `<p class="empty">…</p>`;const pend=
    :`<button class="pbtn ghost" data-page="${p.slug}">${esc(t("pgOpen"))}</button><button class="pbtn ghost danger" data-a="mpg" data-act="remove" data-id="${p.id}">${ic("ban")}${esc(t("mPgRemove"))}</button>`}</div></div>`};
  return (pend.length?pend.map(card).join(""):`<p class="empty">${esc(t("mNone"))}</p>`)+(live.length?`<div class="wsec">${esc(t("mPgLive"))} (${live.length})</div>`+live.map(card).join(""):"")}
 /* Moderation → member topics (17 Dec, Mak): editors only — rename, hide, show again. Hidden topics leave the site at once. */
-Object.assign(T.km,{mTopics:"ប្រធានបទសមាជិក",mtPosts:"ការផុស",mtBy:"បង្កើតដោយ",mtHidden:"បានលាក់",mtHide:"លាក់",mtShow:"បង្ហាញវិញ",mtRename:"ប្តូរឈ្មោះ",mtSave:"រក្សាទុក",
+Object.assign(T.km,{mTopics:"ប្រធានបទសមាជិក",mtPosts:"ការផុស",mtBy:"បង្កើតដោយ",mtHidden:"បានលាក់",mtHide:"លាក់",mtShow:"បង្ហាញវិញ",mtRename:"ប្តូរឈ្មោះ",mtSave:"រក្សាទុក",mtKm:"ឈ្មោះខ្មែរ",mtEn:"ឈ្មោះអង់គ្លេស",mtNames:"រក្សាទុកឈ្មោះទាំងពីរ",mtByAI:"បកប្រែដោយ AI",mtByEd:"កែដោយនិពន្ធនាយក",mtNoTr:"មិនទាន់បកប្រែ",mtRetr:"បកប្រែម្ដងទៀត",
  mtNone:"មិនទាន់មានប្រធានបទដែលសមាជិកបន្ថែមនៅឡើយទេ",mtNote:"មានតែនិពន្ធនាយកប៉ុណ្ណោះដែលឃើញផ្នែកនេះ។ ប្រធានបទដែលបានលាក់ នឹងបាត់ពីគេហទំព័រ ហើយមិនអាចប្រើបានទៀតទេ។"});
-Object.assign(T.en,{mTopics:"Member topics",mtPosts:"posts",mtBy:"Added by",mtHidden:"Hidden",mtHide:"Hide",mtShow:"Show again",mtRename:"Rename",mtSave:"Save",
+Object.assign(T.en,{mTopics:"Member topics",mtPosts:"posts",mtBy:"Added by",mtHidden:"Hidden",mtHide:"Hide",mtShow:"Show again",mtRename:"Rename",mtSave:"Save",mtKm:"Khmer name",mtEn:"English name",mtNames:"Save both names",mtByAI:"Translated by AI",mtByEd:"Set by the editor",mtNoTr:"Not translated yet",mtRetr:"Translate again",
  mtNone:"No topics added by members yet",mtNote:"Only editors see this. A hidden topic disappears from the site and cannot be used."});
 let MTOPICS=null;
 async function loadModTopics(){try{MTOPICS=(await api("/api/mod/topics")).topics||[]}catch(e){MTOPICS=MTOPICS||[]}}
@@ -1559,11 +1559,14 @@ function modTopicsHTML(){if(!MTOPICS)return `<p class="empty">…</p>`;
  return `<p class="wnote">${esc(t("mtNote"))}</p>`+(MTOPICS.length?MTOPICS.map(x=>`<div class="suask"><div class="pgmain"><b>#${esc(x.name)}</b>${x.hidden?` <span class="mst ban">${esc(t("mtHidden"))}</span>`:""}
   <small>${x.posts} ${esc(t("mtPosts"))} · ${esc(ymd(x.created))}${x.by?` · ${esc(t("mtBy"))}: <button class="flink" data-mu="${x.by.id}">${esc(x.by.name)}${x.by.username?" @"+esc(x.by.username):""}</button>`:""}</small></div>
   <div class="pgadd"><input id="mtN${x.id}" class="cin" maxlength="30" value="${esc(x.name)}" aria-label="${esc(t("mtRename"))}"><button class="pbtn ghost" data-a="mtop" data-act="rename" data-id="${x.id}">${esc(t("mtSave"))}</button></div>
+  <div class="pgadd"><input id="mtK${x.id}" class="cin" maxlength="40" value="${esc(x.name_km||x.name)}" aria-label="${esc(t("mtKm"))}" placeholder="${esc(t("mtKm"))}"><input id="mtE${x.id}" class="cin" maxlength="40" value="${esc(x.name_en||x.name)}" aria-label="${esc(t("mtEn"))}" placeholder="${esc(t("mtEn"))}"><button class="pbtn ghost" data-a="mtop" data-act="names" data-id="${x.id}">${esc(t("mtNames"))}</button></div>
+  <small>${esc(t(x.names_by==="editor"?"mtByEd":x.names_by==="ai"?"mtByAI":"mtNoTr"))} · <button class="flink" data-a="mtop" data-act="retranslate" data-id="${x.id}">${esc(t("mtRetr"))}</button></small>
   <div class="pacts">${x.hidden?`<button class="pbtn" data-a="mtop" data-act="show" data-id="${x.id}">${esc(t("mtShow"))}</button>`:`<button class="pbtn ghost danger" data-a="mtop" data-act="hide" data-id="${x.id}">${ic("ban")}${esc(t("mtHide"))}</button>`}</div></div>`).join(""):`<p class="empty">${esc(t("mtNone"))}</p>`)}
 document.addEventListener("click",async e=>{const el=e.target.closest('[data-a="mtop"]');if(!el)return;e.stopImmediatePropagation();
  const id=el.dataset.id,act=el.dataset.act,body={action:act};if(act==="rename"){body.name=((document.getElementById("mtN"+id)||{}).value||"").trim();const cur=(MTOPICS||[]).find(x=>x.id===id);if(!body.name||cur&&cur.name===body.name)return}
+ if(act==="names"){body.name_km=((document.getElementById("mtK"+id)||{}).value||"").trim();body.name_en=((document.getElementById("mtE"+id)||{}).value||"").trim();if(!body.name_km||!body.name_en)return}
  el.disabled=true;try{MTOPICS=(await api("/api/mod/topics/"+id,{method:"POST",body})).topics||[];
-  const x=MTOPICS.find(y=>y.id===id);if(act==="hide")delete TOP[id];else if(x){if(TOP[id])TOP[id].km=TOP[id].en=x.name;else takeTopics([x],true)}
+  const x=MTOPICS.find(y=>y.id===id);if(act==="hide")delete TOP[id];else if(x){if(TOP[id]){TOP[id].km=x.name_km||x.name;TOP[id].en=x.name_en||x.name}else takeTopics([x],true)}
   render();toast("✓")}catch(err){el.disabled=false;toast(err.message)}},true);
 async function modPageAct(el){const id=+el.dataset.id,act=el.dataset.act;
  if(act==="remove"&&!el.dataset.sure){el.dataset.sure="1";el.textContent=t("mPgRemAsk");setTimeout(()=>{if(el.isConnected){delete el.dataset.sure;el.innerHTML=ic("ban")+esc(t("mPgRemove"))}},6000);return}
@@ -2259,7 +2262,7 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],
  if(d.a==="addtopic"){e.stopImmediatePropagation();CMP.text=(document.getElementById("cTxt")||{}).value??CMP.text;CMP.addT=!CMP.addT;drawComposer();const x=document.getElementById("cTopicNew");if(x)x.focus();return}
  if(d.a==="topicnew"){e.stopImmediatePropagation();const name=((document.getElementById("cTopicNew")||{}).value||"").trim();if([...name].length<2){toast(t("tShort"));return}
   CMP.text=(document.getElementById("cTxt")||{}).value??CMP.text;CMP.tBusy=true;drawComposer();
-  try{const r=await api("/api/topics",{method:"POST",body:{name}});takeTopics([{id:r.topic.id,name:r.topic.name}],true);CMP.topic=r.topic.id;CMP.addT=false;toast(t(r.existed?"tExisted":"tAdded"))}
+  try{const r=await api("/api/topics",{method:"POST",body:{name}});takeTopics([{id:r.topic.id,name:r.topic.name,name_km:r.topic.name_km,name_en:r.topic.name_en}],true);CMP.topic=r.topic.id;CMP.addT=false;toast(t(r.existed?"tExisted":"tAdded"))}
   catch(err){toast(err.message||t("cFail"))}CMP.tBusy=false;drawComposer();return}
  if(d.a==="csend"){sendPost();return}
  if(d.a==="pmenu"){e.stopImmediatePropagation();const m=el.nextElementSibling;const open=m&&m.hidden;closeMenus();if(m&&open){m.hidden=false;el.setAttribute("aria-expanded","true")}return}

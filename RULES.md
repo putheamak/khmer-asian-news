@@ -1229,3 +1229,16 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Not done from the audit (need Mak's choice): B1 Cloudflare free-plan limits (pulse call, caching, $5 plan), B4 the
   Facebook crawler name used by the server, A12 Telegram "allow messages", A13 privacy page wording (Khmer is Mak's),
   B5–B8 small items.
+
+## 20 Dec 12:54 (Mak) — member topics in both languages; answers on the audit
+- RULE: a member's topic is shown in the reader's language like the built-in ones — the name the member wrote, plus the
+  other language TRANSLATED AUTOMATICALLY (Gemini, light thinking, a few tokens per topic; same key as the radar, passed
+  to the post server by the deploy). Table topic_names (name_km, name_en, by ai/editor). New topics are translated right
+  after they are added; the hourly timer translates any still missing. The editor can write both names in Moderation →
+  «ប្រធានបទសមាជិក» («ឈ្មោះខ្មែរ», «ឈ្មោះអង់គ្លេស», «រក្សាទុកឈ្មោះទាំងពីរ»); the editor's names always win, «បកប្រែម្ដងទៀត»
+  goes back to the automatic one. Renaming a topic translates the new name. The box letter follows (e.g. អប់រំ → Education, E).
+  Server test "member topics in both languages" (stand-in Gemini: GEMINI_BASE in .dev.vars, FAKE_GEMINI=1).
+- Mak OK (20 Dec): the Khmer wording «បើកអានរឿងនេះ»; chat money words stay as they are (loan, prize, profit, OTP held;
+  "casino" = RED everywhere).
+- RULE (Mak, 20 Dec): stay on Cloudflare's FREE plan until the site earns money — no paid plan. Save server calls instead
+  when needed (audit B1 ideas: one "pulse" call, caching counts, likes only for real ids).

@@ -21,17 +21,59 @@ async function topicOk(env, t) {
 const BUILTIN_TOPIC_NAMES = ["សេដ្ឋកិច្ច", "economy", "វិនិយោគ និងពាណិជ្ជកម្ម", "invest & trade", "ទេសចរណ៍", "travel sea", "travel",
   "ការងារ និងព័ត៌មានមានប្រយោជន៍", "working abroad & useful", "មនុស្ស និងវប្បធម៌", "people & culture", "កីឡា", "sport"];
 async function listTopics(env) {
-  const { results } = await env.DB.prepare(`SELECT t.id, t.name, (SELECT COUNT(*) FROM posts p WHERE p.topic = 'x' || t.id AND p.status = 'public') AS n
-      FROM topics_custom t WHERE t.hidden = 0 ORDER BY n DESC, t.id ASC LIMIT 100`).all();
+  const { results } = await env.DB.prepare(`SELECT t.id, t.name, nm.name_km, nm.name_en, (SELECT COUNT(*) FROM posts p WHERE p.topic = 'x' || t.id AND p.status = 'public') AS n
+      FROM topics_custom t LEFT JOIN topic_names nm ON nm.topic_id = t.id WHERE t.hidden = 0 ORDER BY n DESC, t.id ASC LIMIT 100`).all();
   // 20 Dec (Mak: «ព័ត៌មានតាមប្រធានបទ» showed too few until each topic was opened): public readers' posts per topic, every
   // topic (built-in too), counted by the feed's own rules (public, writer not banned, Page live) — not only the loaded 50
   const c = await env.DB.prepare(`SELECT p.topic, COUNT(*) AS n FROM posts p JOIN users u ON u.id = p.user_id
       LEFT JOIN post_pages pp ON pp.post_id = p.id LEFT JOIN pages pg ON pg.id = pp.page_id
       WHERE p.status = 'public' AND u.banned = 0 AND ${PAGE_OK} GROUP BY p.topic`).all();
-  return json({ topics: results.map((r) => ({ id: "x" + r.id, name: r.name, posts: r.n })),
+  return json({ topics: results.map((r) => ({ id: "x" + r.id, name: r.name, ...topicNames(r), posts: r.n })),
     counts: Object.fromEntries(c.results.filter((r) => r.topic).map((r) => [r.topic, r.n])) }, 200, { "Cache-Control": "max-age=30" });
 }
-async function addTopic(req, env, me) {
+// 20 Dec (Mak: member topics "translated from Khmer to English and vice versa automatically"): until a translation
+// exists, both languages show the name as the member wrote it
+const KHMER_RX = /[\u1780-\u17FF]/;
+const topicNames = (r) => ({ name_km: r.name_km || r.name, name_en: r.name_en || r.name });
+async function translateTopic(env, id, name, force = false) {
+  if (!env.GEMINI_API_KEY) return null;
+  const had = await env.DB.prepare("SELECT by FROM topic_names WHERE topic_id = ?").bind(id).first();
+  if (had && (had.by === "editor" || !force)) return null;          // the editor's names are never overwritten
+  const km = KHMER_RX.test(name);
+  const prompt = `You name news topics for a Khmer-English news site in Cambodia. Translate this topic name ${km ? "from Khmer into English" : "into Khmer"}.
+Keep it short (1–4 words) like a section name, plain everyday ${km ? "English, Title Case" : "Khmer"}, same meaning, no quotes, no explanation.
+Topic name: ${name}
+Answer as JSON: {"name": "<the translation>"}`;
+  const models = [env.GEMINI_MODEL || "gemini-3.6-flash", "gemini-2.5-flash"];
+  for (const model of models) {
+    try {
+      const gen = { temperature: 0.1, responseMimeType: "application/json",
+        thinkingConfig: model.startsWith("gemini-3") ? { thinkingLevel: "low" } : { thinkingBudget: 0 } };
+      const r = await fetch(`${env.GEMINI_BASE || "https://generativelanguage.googleapis.com"}/v1beta/models/${model}:generateContent`, { method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: gen }) });
+      if (!r.ok) continue;
+      const d = await r.json();
+      const txt = d?.candidates?.[0]?.content?.parts?.map((x) => x.text || "").join("") || "";
+      let out = String(JSON.parse(txt).name || "").replace(/^#+/, "").replace(/\s+/g, " ").trim();
+      if ([...out].length < 2 || [...out].length > 40 || /[<>@]|https?:/.test(out) || KHMER_RX.test(out) === km) continue;
+      const [nkm, nen] = km ? [name, out] : [out, name];
+      await env.DB.prepare(`INSERT INTO topic_names (topic_id, name_km, name_en, by, updated) VALUES (?, ?, ?, 'ai', ?)
+        ON CONFLICT(topic_id) DO UPDATE SET name_km = excluded.name_km, name_en = excluded.name_en, by = 'ai', updated = excluded.updated
+        WHERE topic_names.by = 'ai'`).bind(id, nkm, nen, now()).run();
+      return { name_km: nkm, name_en: nen };
+    } catch (e) { console.log("topic translation", model, e); }
+  }
+  return null;
+}
+// hourly: topics that have no translation yet (created while Gemini was busy, or before 20 Dec)
+async function translateMissing(env) {
+  if (!env.GEMINI_API_KEY) return;
+  const { results } = await env.DB.prepare(`SELECT t.id, t.name FROM topics_custom t LEFT JOIN topic_names nm ON nm.topic_id = t.id
+      WHERE nm.topic_id IS NULL AND t.hidden = 0 ORDER BY t.id LIMIT 10`).all();
+  for (const r of results) await translateTopic(env, r.id, r.name);
+}
+async function addTopic(req, env, me, ctx) {
   const b = await req.json().catch(() => ({}));
   const name = String(b.name || "").replace(/^#+/, "").replace(/\s+/g, " ").trim();
   const len = [...name].length;
@@ -44,24 +86,29 @@ async function addTopic(req, env, me) {
   const had = await db.prepare("SELECT id, name, hidden FROM topics_custom WHERE name_low = ?").bind(low).first();
   if (had) {
     if (had.hidden) throw fail("this topic is not available", 410);
-    return json({ topic: { id: "x" + had.id, name: had.name }, existed: true });
+    const nm = await db.prepare("SELECT name_km, name_en FROM topic_names WHERE topic_id = ?").bind(had.id).first();
+    return json({ topic: { id: "x" + had.id, name: had.name, ...topicNames({ ...(nm || {}), name: had.name }) }, existed: true });
   }
   if (!isEditor(me, env)) {
     const d = await db.prepare("SELECT COUNT(*) AS n FROM topics_custom WHERE creator = ? AND created > ?").bind(me.id, now() - DAY).first();
     if (d.n >= 2) throw fail("limit: 2 new topics a day", 429);
   }
   const r = await db.prepare("INSERT INTO topics_custom (name, name_low, creator, created) VALUES (?, ?, ?, ?)").bind(name, low, me.id, now()).run();
-  return json({ topic: { id: "x" + r.meta.last_row_id, name } }, 201);
+  const tid = r.meta.last_row_id;
+  if (ctx && env.GEMINI_API_KEY) ctx.waitUntil(translateTopic(env, tid, name).catch(() => {}));   // the other language, in the background
+  return json({ topic: { id: "x" + tid, name, name_km: name, name_en: name } }, 201);
 }
 // Editors only (17 Dec, Mak: a Moderation button to hide or rename member topics). Mak's 2 accounts are the editors.
 async function modTopicList(env) {
   const { results } = await env.DB.prepare(`SELECT t.id, t.name, t.hidden, t.created, t.creator, u.name AS by_name, u.username AS by_username,
+      nm.name_km, nm.name_en, nm.by AS names_by,
       (SELECT COUNT(*) FROM posts p WHERE p.topic = 'x' || t.id AND p.status = 'public') AS n
-      FROM topics_custom t LEFT JOIN users u ON u.id = t.creator ORDER BY t.hidden ASC, n DESC, t.id DESC LIMIT 500`).all();
-  return json({ topics: results.map((r) => ({ id: "x" + r.id, name: r.name, hidden: !!r.hidden, created: r.created, posts: r.n,
+      FROM topics_custom t LEFT JOIN users u ON u.id = t.creator LEFT JOIN topic_names nm ON nm.topic_id = t.id
+      ORDER BY t.hidden ASC, n DESC, t.id DESC LIMIT 500`).all();
+  return json({ topics: results.map((r) => ({ id: "x" + r.id, name: r.name, ...topicNames(r), names_by: r.names_by || null, hidden: !!r.hidden, created: r.created, posts: r.n,
     by: r.creator ? { id: r.creator, name: r.by_name || "", username: r.by_username || null } : null })) });
 }
-async function modTopic(req, env, id) {
+async function modTopic(req, env, id, ctx) {
   const b = await req.json().catch(() => ({}));
   const db = env.DB;
   if (!(await db.prepare("SELECT 1 FROM topics_custom WHERE id = ?").bind(id).first())) throw fail("not found", 404);
@@ -74,6 +121,21 @@ async function modTopic(req, env, id) {
     const same = await db.prepare("SELECT id FROM topics_custom WHERE name_low = ? AND id != ?").bind(low, id).first();
     if (same) throw fail("another topic already has this name", 409);
     await db.prepare("UPDATE topics_custom SET name = ?, name_low = ? WHERE id = ?").bind(name, low, id).run();
+    await db.prepare("DELETE FROM topic_names WHERE topic_id = ? AND by = 'ai'").bind(id).run();   // translate the new name
+    await translateTopic(env, id, name).catch(() => {});
+  } else if (b.action === "names") {          // 20 Dec: the editor writes the Khmer and English names (they win over AI)
+    const clean = (v) => String(v || "").replace(/^#+/, "").replace(/\s+/g, " ").trim();
+    const km = clean(b.name_km), en = clean(b.name_en);
+    for (const v of [km, en]) {
+      if ([...v].length < 2 || [...v].length > 40) throw fail("each name needs 2–40 letters");
+      if (/https?:|www\.|[<>@]/.test(v.toLowerCase())) throw fail("a topic name cannot have links or @");
+    }
+    await db.prepare(`INSERT INTO topic_names (topic_id, name_km, name_en, by, updated) VALUES (?, ?, ?, 'editor', ?)
+      ON CONFLICT(topic_id) DO UPDATE SET name_km = excluded.name_km, name_en = excluded.name_en, by = 'editor', updated = excluded.updated`).bind(id, km, en, now()).run();
+  } else if (b.action === "retranslate") {    // back to the automatic translation
+    await db.prepare("DELETE FROM topic_names WHERE topic_id = ?").bind(id).run();
+    const t = await db.prepare("SELECT name FROM topics_custom WHERE id = ?").bind(id).first();
+    await translateTopic(env, id, t.name).catch(() => {});
   } else throw fail("unknown action");
   return modTopicList(env);
 }
@@ -211,6 +273,7 @@ export default {
     ctx.waitUntil(startJob(event.scheduledTime, env));
     ctx.waitUntil(fixFbLinks(env).catch((e) => console.log("fb links", e)));
     ctx.waitUntil(editorAlerts(env, event.scheduledTime).catch((e) => console.log("alerts", e)));
+    ctx.waitUntil(translateMissing(env).catch((e) => console.log("topic names", e)));   // 20 Dec: member topics in both languages
     if (new Date(event.scheduledTime).getUTCHours() === 2) ctx.waitUntil(chatRetention(env, event.scheduledTime).catch((e) => console.log("chat retention", e)));
     if (new Date(event.scheduledTime).getUTCHours() === 2) ctx.waitUntil(uploadsCleanup(env).catch((e) => console.log("uploads cleanup", e)));  // share links not resolved yet: retry hourly
   },
@@ -313,7 +376,7 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   if (!me) throw fail("please sign in", 401);
   if (me.banned) throw fail("this account cannot post", 403);
   if (m === "GET" && p === "/api/feed") return followingFeed(url, env, me);
-  if (m === "POST" && p === "/api/topics") return addTopic(req, env, me);
+  if (m === "POST" && p === "/api/topics") return addTopic(req, env, me, ctx);
   if (m === "POST" && (mm = p.match(/^\/api\/mod\/topics\/x?(\d{1,9})$/))) { if (!isEditor(me, env)) throw fail("editors only", 403); return modTopic(req, env, +mm[1]); }
   if (m === "POST" && (mm = p.match(/^\/api\/pages\/([a-z0-9]{2,20})\/follow$/))) return followPage(req, env, me, mm[1]);
   if (m === "GET" && p === "/api/me/pages") return myPages(env, me);
