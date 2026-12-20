@@ -1700,7 +1700,9 @@ function theatreClose(){const h=document.getElementById("theatre");if(!h)return;
 document.addEventListener("click",e=>{const el=e.target.closest("[data-a=theatre],[data-a=thclose]");if(!el)return;e.preventDefault();e.stopImmediatePropagation();
  if(el.dataset.a==="theatre")theatre(el.dataset.v,el.dataset.l);else theatreClose()},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")theatreClose()});
-function findUP(id){return [...UPOSTS,...MODQ,...((PROF&&PROF.posts)||[]),...((PROF&&PROF.reposted_posts)||[]),...Object.values(EMB)].find(x=>String(x.id)===String(id))}
+// 20 Dec: also a Page's own feed (PGPOSTS) and the Following tab (FPOSTS) — a Facebook post there that was not also in
+// Home's loaded posts was never found, so it stayed a grey «កំពុងបើក Facebook…» box (Mak's 18 Dec screenshots)
+function findUP(id){return [...UPOSTS,...FPOSTS,...Object.values(PGPOSTS).flat(),...MODQ,...((PROF&&PROF.posts)||[]),...((PROF&&PROF.reposted_posts)||[]),...Object.values(EMB)].find(x=>String(x.id)===String(id))}
 function loadEmbed(el,id){const p=findUP(id);if(!p)return;const box=document.getElementById("ec-"+p.id);if(!box)return;const plat=platformOf(p.link)||p.platform;
  if(plat==="facebook")return fbVid(p.link)?fbCard(el,p.link):fbEmbed(el,p.link);
  if(plat==="tiktok"&&ttId(p.link))return ttFill(el,p.link);
@@ -2234,7 +2236,7 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],
   catch(err){toast(err.message||t("cFail"))}CMP.tBusy=false;drawComposer();return}
  if(d.a==="csend"){sendPost();return}
  if(d.a==="pmenu"){e.stopImmediatePropagation();const m=el.nextElementSibling;const open=m&&m.hidden;closeMenus();if(m&&open){m.hidden=false;el.setAttribute("aria-expanded","true")}return}
- if(d.a==="pedit"){e.stopImmediatePropagation();closeMenus();const p=[...UPOSTS,...MODQ,...((PROF&&PROF.posts)||[])].find(x=>x.id===+d.id);if(p)editComposer(p);return}
+ if(d.a==="pedit"){e.stopImmediatePropagation();closeMenus();const p=findUP(d.id);if(p)editComposer(p);return}
  if(d.a==="pcopy"){e.stopImmediatePropagation();const u=shareURL("u"+d.id);try{navigator.clipboard.writeText(u).then(()=>toast(t("copied")))}catch(x){toast(u)}closeMenus();return}
  if(d.a==="testsign"){const r=await api("/api/auth/test",{method:"POST",body:{name:lang==="km"?"អ្នកសាកល្បង":"Test reader"}});ME=r.user;if(CMP&&CMP.kind==="signin")CMP=null;drawComposer();if(!ME.setup)askSetup();else if(AFTER_SIGN==="mypage"){AFTER_SIGN=null;goMyPage();return}render();return}
  if(d.a==="signin"){e.stopImmediatePropagation();openComposer("signin");return}

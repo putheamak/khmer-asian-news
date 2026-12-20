@@ -2,4 +2,5 @@ Local checks (run in a session sandbox, no internet needed): `python3 tools/loca
 - check_back.py — phone Back: previous page as it was, same place, Home Back no refresh, return to last place
 - check_fullscreen.py — ⛶ keeps the SAME player when the phone turns; closing puts it back, no refresh
 - check_old_stories.py — every radar story appears once when scrolling (radar-new + radar-old)
+- check_page_embeds.py — a Facebook post in a Page's feed opens even when it is not among Home's loaded posts (20 Dec)
 - boot_profile.py / cpu_profile.py — time to first post and where the phone's time goes (4x slower CPU)

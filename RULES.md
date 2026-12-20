@@ -1174,3 +1174,15 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   rebuilt the picture card from nothing, which on a phone briefly had another height just above the screen, so the page
   jumped. RULE: a Facebook video's picture card stays in the page, hidden under the player, while it plays; stopping
   removes the player and shows the same card again in one step — same height, already loaded, nothing moves.
+
+## 20 Dec 11:48 (Mak) — answers to the 20 Dec handover; grey Facebook box on a Page fixed
+- Mak: items 1–3 "ok with me": his phone tests passed (no shake, wide Facebook full screen, Facebook Lite sign-in);
+  Facebook videos keep starting muted (one tap on Facebook's speaker); the Following tab / a Page's feed (newest 50) and a
+  member's page (newest 100) stay as they are, not paged.
+- FIX (Mak's 18 Dec screenshots: a Facebook post on a Page view stayed a grey «កំពុងបើក Facebook…» box, the same post was
+  fine on Home). Cause: the embed loader (`findUP`) looked the post up only in Home's loaded posts, moderation and member
+  pages — not in a Page's own feed (PGPOSTS) nor the Following tab (FPOSTS). A Page post that was also among Home's loaded
+  posts worked; an older one was never found, so its box never loaded (any time of day, not only late at night). Now both
+  lists are searched; ⋯ → Edit on such a post uses the same lookup (it did nothing before).
+  RULE: every list of posts the site shows must be searchable by the embed loader — a new feed/list is added to `findUP`.
+- Check: tools/local/check_page_embeds.py (Page post pushed out of Home's newest 50; old code FAIL, fixed code PASS).
