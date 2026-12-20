@@ -315,9 +315,12 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   const p = url.pathname.replace(/\/+$/, "");
   const m = req.method;
   if (m === "GET" && p === "/api/health") return json({ ok: true, media: !!env.MEDIA });
+  // 20 Dec: readers' share cards (under /m/ so taprom.com's Workers route already reaches them)
+  if ((m === "GET" || m === "HEAD") && (mm0 = p.match(/^\/m\/rc\/(u\d{1,9}(?:\.en)?)\.jpg$/))) return serveReaderCard(req, env, mm0[1]);
   if ((m === "GET" || m === "HEAD") && p.startsWith("/m/")) return serveMedia(req, env, p.slice(3));
   if ((m === "GET" || m === "HEAD") && p.startsWith("/s/")) return sharePage(req, env, decodeURIComponent(p.slice(3)));
   if ((m === "GET" || m === "HEAD") && (mm0 = p.match(/^\/c\/(\d{1,12})\.jpg$/))) return serveCard(req, env, +mm0[1]);
+  if (p === "/api/job/cards" || p.startsWith("/api/job/cards/")) return jobCards(req, env, decodeURIComponent(p.slice("/api/job/cards/".length)));
   if (m === "POST" && p === "/api/auth/telegram") return signInTelegram(req, env);
   if (m === "POST" && p === "/api/auth/sms") throw fail("SMS sign-in is not available yet; please sign in with Telegram", 501);
   if (m === "GET" && p === "/api/feed" && !url.searchParams.get("following")) return feed(url, env);
@@ -1476,6 +1479,61 @@ async function siteJSON(site, file) {
   } catch { return null; }
 }
 // The card picture for a story, with ?v=<version> so Facebook fetches it again after the card changes.
+// ---------- readers' share cards in R2 (20 Dec, Mak: off GitHub once a post is deleted) ----------
+// The "Share cards" job signs its calls with HMAC(GH_DISPATCH_TOKEN, "cards-job") — a secret both sides already have.
+async function jobKeyOk(req, env) {
+  if (!env.GH_DISPATCH_TOKEN) return false;
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.GH_DISPATCH_TOKEN), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const want = [...new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode("cards-job")))].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return (req.headers.get("X-Job-Key") || "") === want;
+}
+const RCARD = /^u(\d{1,9})(\.en)?$/;
+async function jobCards(req, env, card) {
+  if (!(await jobKeyOk(req, env))) throw fail("not allowed", 403);
+  const db = env.DB;
+  if (req.method === "GET" && !card) {                       // what exists: card -> sig
+    const { results } = await db.prepare("SELECT card, sig FROM reader_cards").all();
+    return json({ cards: Object.fromEntries(results.map((r) => [r.card, r.sig])) });
+  }
+  const m = RCARD.exec(card || "");
+  if (!m) throw fail("bad card name");
+  if (req.method === "DELETE") {
+    if (env.MEDIA) await env.MEDIA.delete(`rcards/${card}.jpg`);
+    await db.prepare("DELETE FROM reader_cards WHERE card = ?").bind(card).run();
+    return json({ ok: true });
+  }
+  if (req.method === "PUT") {
+    if (!env.MEDIA) throw fail("storage is not ready", 503);
+    const u = new URL(req.url), sig = (u.searchParams.get("sig") || "").slice(0, 80);
+    const meta = u.searchParams.get("meta");
+    const buf = new Uint8Array(await req.arrayBuffer());
+    if (buf.length < 1000 || buf.length > 900000 || buf[0] !== 0xff || buf[1] !== 0xd8) throw fail("a JPEG card of 1–900 kB");
+    await env.MEDIA.put(`rcards/${card}.jpg`, buf, { httpMetadata: { contentType: "image/jpeg" } });
+    await db.prepare(`INSERT INTO reader_cards (card, post_id, sig, meta, v) VALUES (?, ?, ?, ?, ?)
+      ON CONFLICT(card) DO UPDATE SET sig = excluded.sig, meta = excluded.meta, v = excluded.v`).bind(card, +m[1], sig, meta ? meta.slice(0, 2000) : null, now()).run();
+    return json({ ok: true }, 201);
+  }
+  throw fail("not found", 404);
+}
+// only while the post is public (writer not banned, Page live) — a deleted post's card is refused at once
+async function serveReaderCard(req, env, card) {
+  const m = RCARD.exec(card || "");
+  const row = m && await env.DB.prepare(`SELECT 1 FROM reader_cards c JOIN posts p ON p.id = c.post_id JOIN users u ON u.id = p.user_id
+      LEFT JOIN post_pages pp ON pp.post_id = p.id LEFT JOIN pages pg ON pg.id = pp.page_id
+      WHERE c.card = ? AND p.status = 'public' AND u.banned = 0 AND (pp.page_id IS NULL OR pg.status = 'live')`).bind(card).first();
+  const obj = row && env.MEDIA ? await env.MEDIA.get(`rcards/${card}.jpg`) : null;
+  if (!obj) return new Response("not found", { status: 404 });
+  return new Response(req.method === "HEAD" ? null : obj.body, { headers: { "Content-Type": "image/jpeg", "Content-Length": String(obj.size),
+    "Cache-Control": "public, max-age=300", "Access-Control-Allow-Origin": "*", "X-Content-Type-Options": "nosniff" } });
+}
+async function readerCard(env, req, id, en) {
+  for (const card of en ? [`u${id}.en`, `u${id}`] : [`u${id}`]) {
+    const r = await env.DB.prepare("SELECT v, meta FROM reader_cards WHERE card = ?").bind(card).first();
+    if (r) return { url: `${new URL(req.url).origin}/m/rc/${card}.jpg?v=${r.v}`, meta: r.meta ? JSON.parse(r.meta) : null };
+  }
+  return null;
+}
+
 async function cardURL(site, id) {
   const idx = await siteJSON(site, "cards/index.json");
   const sig = idx && idx[id];
@@ -1555,17 +1613,16 @@ async function shareInfo(req, env, id, en) {
       else if (row.link && /^(facebook|tiktok|instagram|telegram|bluesky|x|threads|whatsapp)$/.test(platformOf(row.link) || "")) {
         // Mak (9 Dec): a shared Facebook/Telegram/TikTok/Instagram/Bluesky post gets OUR card ("Share cards" job:
         // the post's words + "from <platform> · <who>"), not the original's preview (Bluesky's was a bare box).
-        const pm = ((await siteJSON(site, "cards/posts.json")) || {})["u" + row.id];
+        const rc = await readerCard(env, req, row.id, en), pm = rc && rc.meta;   // 20 Dec: from R2, not the git repository
         if (pm) {
           info.title = clip((text || pm.t) + ` — ${row.name}`, 150);
           info.desc = clip(pm.d || (en ? pm.en : pm.km), 220);
         }
-        pc = (en && await cardURL(site, "u" + row.id + ".en")) || await cardURL(site, "u" + row.id);
-        if (pc) { info.image = pc; info.card = true; }
+        if (rc) { info.image = rc.url; info.card = true; }
         else cardsSoon(env);                                                                      // no card yet: make it now
       }
       else if (yt) info.image = `https://i.ytimg.com/vi/${yt[1]}/hqdefault.jpg`;                  // YouTube's own picture
-      else if ((pc = await cardURL(site, "u" + row.id))) { info.image = pc; info.card = true; }   // video frame / words card made by "Share cards"
+      else if ((pc = await readerCard(env, req, row.id, false))) { info.image = pc.url; info.card = true; }   // video frame / words card made by "Share cards" (R2)
       else if (row.card) { info.image = new URL(req.url).origin + `/c/${row.id}.jpg?v=${row.card}`; info.card = true; }   // video frame (or words-only post)
     }
   }

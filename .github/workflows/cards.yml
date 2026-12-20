@@ -30,7 +30,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install playwright && python -m playwright install --with-deps chromium
-      - run: |
+      - env:
+          CARDS_JOB_SECRET: ${{ secrets.GH_DISPATCH_TOKEN }}   # 20 Dec: readers' cards go to the post server, not git
+        run: |
           if [ "${{ inputs.redo }}" = "true" ]; then rm -rf docs/cards; fi
           python tools/sport_embeds.py || true     # Facebook share links in sport stories -> real post address (9 Dec)
           python tools/cards.py

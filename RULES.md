@@ -1242,3 +1242,13 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   "casino" = RED everywhere).
 - RULE (Mak, 20 Dec): stay on Cloudflare's FREE plan until the site earns money — no paid plan. Save server calls instead
   when needed (audit B1 ideas: one "pulse" call, caching counts, likes only for real ids).
+
+## 20 Dec 13:24 (Mak: "a deleted post's card has to be off GitHub — best fit for our limits") — readers' cards in R2
+- RULE: readers' share cards (u<id>.jpg / u<id>.en.jpg: words cards, video frames, shared social posts) and the words of
+  shared posts (old docs/cards/posts.json) are NEVER written into the git repository. The "Share cards" job (cards.yml and
+  the radar's card step) sends them to the post server: PUT /api/job/cards/<card>?sig=&meta= (R2 rcards/<card>.jpg + table
+  reader_cards; sig is a hash, no words). The job signs with HMAC(GH_DISPATCH_TOKEN, "cards-job") — no new secret.
+- Served at taprom.com/m/rc/<card>.jpg ONLY while the post is public (writer not banned, Page live): a deleted, removed
+  or banned post's card answers 404 at once; the next job run (started by the delete) deletes the file and row.
+- News cards (r…, bsd-…, site) stay in docs/cards as before. index.json holds no reader keys. Free plan: R2 10 GB free.
+- Check: local run of tools/cards.py with CARDS_API=http://localhost:8787 CARDS_JOB_SECRET=<GH_DISPATCH_TOKEN of .dev.vars>.

@@ -17,6 +17,8 @@ import json
 import pathlib
 import os
 import sys
+import tempfile
+from pathlib import Path
 import urllib.parse
 import urllib.request
 
@@ -214,6 +216,20 @@ def builtin_stories() -> dict:
     return out
 
 
+# 20 Dec (Mak: a deleted post's card must be off GitHub): readers' cards (u<id>.jpg, u<id>.en.jpg) and the words of shared
+# posts are sent to the post server (R2), never written into docs/ (the public git repository). The job signs its calls
+# with HMAC(GH_DISPATCH_TOKEN, "cards-job"); without that secret, readers' cards are skipped (never written to git).
+JOB_SECRET = os.environ.get("CARDS_JOB_SECRET", "")
+def job_key() -> str:
+    import hmac, hashlib
+    return hmac.new(JOB_SECRET.encode(), b"cards-job", hashlib.sha256).hexdigest()
+def job(method: str, path: str, data: bytes | None = None, ctype: str = "image/jpeg"):
+    req = urllib.request.Request(API + "/api/job/cards" + path, data=data, method=method,
+                                 headers={"X-Job-Key": job_key(), "User-Agent": "khmerasian-cards", "Content-Type": ctype})
+    return json.loads(urllib.request.urlopen(req, timeout=30).read() or b"{}")
+is_reader = lambda k: re.match(r"^u\d+(\.en)?$", k) is not None
+READER_META: dict = {}
+
 READERS_COMPLETE = True   # False when the post server could not be read to the end → no reader card is deleted this run
 
 
@@ -295,48 +311,85 @@ def wanted() -> dict[str, tuple[str, str | None, dict | None, str]]:
         elif not m and not social:
             words = re.sub(r"(^|\s)#[^\s#]+", " ", p.get("text") or "").strip() or (p.get("user") or {}).get("name", "")
             out[cid] = (words, p.get("topic"), None, "km")
-    if not READERS_COMPLETE:                           # keep what we had for posts not read this time
-        try:
-            posts_meta = {**json.loads((OUT / "posts.json").read_text(encoding="utf-8")), **posts_meta}
-        except (FileNotFoundError, ValueError):
-            pass
-    (OUT / "posts.json").write_text(json.dumps(posts_meta, ensure_ascii=False, indent=0), encoding="utf-8")
+    READER_META.update(posts_meta)                     # 20 Dec: goes to the post server with the card, not to docs/
+    (OUT / "posts.json").unlink(missing_ok=True)
     (OUT / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=0), encoding="utf-8")
     out["site"] = (WORDS["km"]["site"], None, None, "km")
     out["site.en"] = (WORDS["en"]["site"], None, None, "en")
     return out
 
 
+def send_reader(k: str, path: Path, rsig: dict) -> None:
+    """A reader's card goes to the post server (R2); nothing stays in docs/."""
+    if not is_reader(k):
+        return
+    try:
+        meta = READER_META.get(k.split(".")[0])
+        q = "?sig=" + urllib.parse.quote(rsig[k]) + ("&meta=" + urllib.parse.quote(json.dumps(meta, ensure_ascii=False)) if meta else "")
+        job("PUT", "/" + k + q, path.read_bytes())
+    except Exception as e:  # noqa: BLE001
+        print("reader card not sent", k, e)
+    finally:
+        path.unlink(missing_ok=True)
+
+
 def main() -> int:
     from playwright.sync_api import sync_playwright
     OUT.mkdir(exist_ok=True)
     want = wanted()
-    for f in OUT.glob("*.jpg"):                       # stories that left the site (and deleted readers' posts — 20 Dec)
-        if f.stem not in want and not (f.stem.startswith("u") and not READERS_COMPLETE):
+    for f in OUT.glob("*.jpg"):                       # stories that left the site; readers' cards never stay in docs/ (20 Dec)
+        if f.stem not in want or is_reader(f.stem):
             f.unlink()
+    readers = {k: v for k, v in want.items() if is_reader(k)}
+    want = {k: v for k, v in want.items() if not is_reader(k)}
     idx_file = OUT / "index.json"                      # what each card shows; a changed headline/photo = new card
     try:
         idx = json.loads(idx_file.read_text(encoding="utf-8"))
     except (FileNotFoundError, ValueError):
         idx = {}
+    idx = {k: v for k, v in idx.items() if not is_reader(k)}   # readers' words never in docs/cards/index.json (20 Dec)
     sig = {k: f"{DESIGN}|{t}|{(ph or {}).get('src', '')}{(ph or {}).get('from', '')}" for k, (t, _, ph, _l) in want.items()}
     todo = {k: v for k, v in want.items() if not (OUT / f"{k}.jpg").exists() or idx.get(k) != sig[k]}
-    print(f"cards: {len(want)} wanted, {len(todo)} to make")
-    if not todo:
+    # readers' cards: compare with what the post server has (sig = a hash, no words)
+    import hashlib
+    rsig = {k: hashlib.sha256(f"{DESIGN}|{t}|{(ph or {}).get('src', '')}{(ph or {}).get('from', '')}".encode()).hexdigest()[:40]
+            for k, (t, _, ph, _l) in readers.items()}
+    rtodo: dict = {}
+    if JOB_SECRET:
+        try:
+            have = job("GET", "").get("cards") or {}
+            rtodo = {k: v for k, v in readers.items() if have.get(k) != rsig[k]}
+            if READERS_COMPLETE:                       # posts no longer public (deleted, removed, banned): card deleted
+                for k in have:
+                    if k not in readers:
+                        job("DELETE", "/" + k)
+                        print("reader card deleted:", k)
+        except Exception as e:  # noqa: BLE001
+            print("post server cards not reachable — readers' cards wait for the next run:", e)
+            rtodo = {}
+    else:
+        print("CARDS_JOB_SECRET not set: readers' cards are not made (they are never written to git)")
+    print(f"cards: {len(want)} wanted, {len(todo)} to make; readers' cards {len(readers)}, {len(rtodo)} to send")
+    if not todo and not rtodo:
+        idx_file.write_text(json.dumps({k: idx[k] for k in want if k in idx}, ensure_ascii=False, indent=0), encoding="utf-8")
         return 0
+    TMP = Path(tempfile.mkdtemp())
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=1)
-        for k, (title, topic, ph, lang) in todo.items():
+        for k, (title, topic, ph, lang) in {**todo, **rtodo}.items():
+            dest = (TMP if k in rtodo else OUT) / f"{k}.jpg"
             if ph and ph.get("video"):                   # a reader's video: its own frame, no words (Mak, 7 Dec)
                 try:
                     pg.set_content(VIDEO.replace("SRC", html.escape(ph["src"])).replace("LOGO", LOGO), wait_until="load", timeout=60000)
                     pg.wait_for_function("[...document.querySelectorAll('video')].every(v=>v.readyState>=2)", timeout=60000)
                     pg.wait_for_timeout(500)
-                    pg.screenshot(path=str(OUT / f"{k}.jpg"), type="jpeg", quality=84)
+                    pg.screenshot(path=str(dest), type="jpeg", quality=84)
                 except Exception as e:  # noqa: BLE001
                     print("video card", k, e)
                     sig.pop(k, None)                       # try again next run
+                    continue
+                send_reader(k, dest, rsig)
                 continue
             try:
                 if ph and ph.get("from"):                   # shared social post: words card with "from <platform>"
@@ -350,7 +403,8 @@ def main() -> int:
                 print("card", k, e)
                 pg.set_content(page(title, topic, lang), wait_until="networkidle")
             pg.evaluate("document.fonts.ready")
-            pg.screenshot(path=str(OUT / f"{k}.jpg"), type="jpeg", quality=82)
+            pg.screenshot(path=str(dest), type="jpeg", quality=82)
+            send_reader(k, dest, rsig)
         b.close()
     idx_file.write_text(json.dumps({k: sig[k] for k in want if k in sig}, ensure_ascii=False, indent=0), encoding="utf-8")
     return 0

@@ -891,16 +891,18 @@ test("20 Dec (audit #8): a waiting or not-posted photo is served only with a fre
 
 test("20 Dec (Mak): member topics in both languages — translated automatically, the editor's names win", async (t) => {
   if (!process.env.FAKE_GEMINI) return t.skip("needs the stand-in Gemini (GEMINI_BASE in .dev.vars, FAKE_GEMINI=1)");
-  const mem = await signIn(840000 + run, "Topics");
+  const mem = await signIn(867000 + run, "Topics");
   const ed = await signIn(1001, "Mak");
   const wait = () => new Promise((r) => setTimeout(r, 1500));
-  const km = (await api("/api/topics", { method: "POST", token: mem, body: { name: "អប់រំ" } })).data.topic;
-  const en = (await api("/api/topics", { method: "POST", token: mem, body: { name: "Agro-business" } })).data.topic;
+  const kr = await api("/api/topics", { method: "POST", token: mem, body: { name: `អប់រំ ${run}` } });
+  assert.equal(kr.status, 201, JSON.stringify(kr.data));
+  const km = kr.data.topic;
+  const en = (await api("/api/topics", { method: "POST", token: mem, body: { name: `Fish farming ${run}` } })).data.topic;
   await wait();
   let list = (await api("/api/topics")).data.topics;
   let a = list.find((x) => x.id === km.id), b = list.find((x) => x.id === en.id);
-  assert.equal(a.name_km, "អប់រំ"); assert.equal(a.name_en, "Education");
-  assert.equal(b.name_km, "កសិពាណិជ្ជកម្ម"); assert.equal(b.name_en, "Agro-business");
+  assert.equal(a.name_km, `អប់រំ ${run}`); assert.equal(a.name_en, "Education");
+  assert.equal(b.name_km, "កសិពាណិជ្ជកម្ម"); assert.equal(b.name_en, `Fish farming ${run}`);
   const n = km.id.slice(1);
   assert.equal((await api(`/api/mod/topics/${n}`, { method: "POST", token: mem, body: { action: "names", name_km: "x", name_en: "y" } })).status, 403);
   const r = await api(`/api/mod/topics/${n}`, { method: "POST", token: ed, body: { action: "names", name_km: "ការអប់រំ", name_en: "Learning" } });

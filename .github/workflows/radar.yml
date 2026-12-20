@@ -79,6 +79,8 @@ jobs:
       - name: Share cards (big previews on Facebook, Telegram…)
         if: steps.recent.outputs.skip != 'true'
         continue-on-error: true
+        env:
+          CARDS_JOB_SECRET: ${{ secrets.GH_DISPATCH_TOKEN }}   # 20 Dec: readers' cards go to the post server, not git
         run: |
           pip install playwright && python -m playwright install --with-deps chromium
           python tools/cards.py

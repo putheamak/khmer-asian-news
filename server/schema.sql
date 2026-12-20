@@ -372,3 +372,15 @@ CREATE TABLE IF NOT EXISTS topic_names (
   by       TEXT NOT NULL DEFAULT 'ai',
   updated  INTEGER NOT NULL
 );
+
+-- 20 Dec (Mak: "it has to be off the GitHub once after deleted post"): readers' share cards live in R2 (rcards/<card>.jpg),
+-- not in the public git repository. Made by the "Share cards" job; served at /rc/<card>.jpg only while the post is public.
+-- sig = a hash of what the card shows (no words stored); meta = the words of a shared social post for the preview text.
+CREATE TABLE IF NOT EXISTS reader_cards (
+  card    TEXT PRIMARY KEY,
+  post_id INTEGER NOT NULL,
+  sig     TEXT NOT NULL,
+  meta    TEXT,
+  v       INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS reader_cards_post ON reader_cards (post_id);
