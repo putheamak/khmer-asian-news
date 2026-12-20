@@ -1263,4 +1263,5 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   facebookexternalhit for the light card; short share links resolved the same way). Options noted for later:
   A = Facebook's own embedded player (official, heavier), B = plain card with caption + ▶ (no picture). Meta oEmbed
   Read does not help: since Nov 2025 it no longer returns thumbnail_url (and needs App Review + business verification).
-  Privacy page: Mak reviews the Khmer draft (Claude doc) and comes back later.
+  Privacy page (20 Dec 15:43): Khmer = Mak's wording exactly, English = Claude's draft; live, "Updated 20 December 2026". Web
+  Analytics stays on (only people signed in to Mak's Cloudflare account can see its numbers).
