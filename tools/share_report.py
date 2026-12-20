@@ -63,6 +63,8 @@ def main() -> int:
         for en in ((False, True) if kind != "reader post" else (False,)):
             mark, what = look(sid, en)
             bad += mark == "❌"
+            if kind == "reader post":                    # 20 Dec: no reader's words in git — only what kind of preview
+                what = what.split(" · ")[0]
             rows.append(f"| {mark} | {kind} | {sid}{' (EN)' if en else ''} | {what.replace('|', '/')} |")
     out = ["# Share report", "", f"{len(rows)} links checked · {bad} not working", "",
            "| | Kind | Id | What Facebook gets |", "|---|---|---|---|"] + rows
