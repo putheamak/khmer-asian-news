@@ -1259,3 +1259,8 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   force-push to GitHub was stopped by the session's safety check. Mak has to ask for it explicitly ("force-push the cleaned
   history to main of putheamak/khmer-asian-news"). Redo the filter from a fresh full clone right before pushing (new
   commits since then must be kept); push with --force-with-lease when no workflow is running.
+- Mak (20 Dec 14:45): Facebook stays AS IT IS for now (option "C": the server reads the video's picture + title as
+  facebookexternalhit for the light card; short share links resolved the same way). Options noted for later:
+  A = Facebook's own embedded player (official, heavier), B = plain card with caption + ▶ (no picture). Meta oEmbed
+  Read does not help: since Nov 2025 it no longer returns thumbnail_url (and needs App Review + business verification).
+  Privacy page: Mak reviews the Khmer draft (Claude doc) and comes back later.
