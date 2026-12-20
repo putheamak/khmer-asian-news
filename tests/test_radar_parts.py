@@ -15,3 +15,14 @@ def test_parts(tmp_path):
     assert pub == sorted(pub, reverse=True)
     assert not any(k in s for s in new["stories"] for k in SITE_DROP)
     assert "\n" not in (tmp_path / "radar-new.json").read_text(encoding="utf-8")
+
+
+def test_older_topics(tmp_path):
+    """20 Dec (Mak): the topic list counts every story at once — radar-new.json names the older stories' keys by topic
+    (first built-in topic of the story, else economy, the page's own rule)."""
+    st = [{"key": f"k{i}", "published": f"2026-12-{10 + i:02d}T00:00", "topics": t}
+          for i, t in enumerate([["travel"], ["x", "people"], [], ["invest", "travel"], ["travel"]])]
+    write_site_parts({"updated": "u", "stories": st}, tmp_path, 2)
+    new = json.loads((tmp_path / "radar-new.json").read_text(encoding="utf-8"))
+    assert [s["key"] for s in new["stories"]] == ["k4", "k3"]
+    assert new["older_topics"] == {"economy": ["k2"], "people": ["k1"], "travel": ["k0"]}

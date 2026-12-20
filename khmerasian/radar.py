@@ -582,6 +582,7 @@ def publish(data: dict, cfg: dict) -> dict:
     return {**site, "report": report}
 
 
+SITE_TOPICS = ("economy", "invest", "travel", "useful", "people", "sport")   # = TOP in docs/index.html (built-in topics)
 SITE_DROP = ("photo_words", "photo_tried", "check_v", "bg_km", "bg_en")   # used by the radar only, never by the page
 
 
@@ -595,7 +596,14 @@ def write_site_parts(site: dict, docs: Path, first: int = 40) -> None:
     st = sorted(site.get("stories") or [], key=lambda o: o.get("published") or o.get("first") or o.get("latest") or "", reverse=True)
     slim = [{k: v for k, v in o.items() if k not in SITE_DROP} for o in st]
     head = {k: v for k, v in site.items() if k != "stories"}
-    for name, part in (("radar-new.json", {**head, "stories": slim[:first], "older": len(slim) - first if len(slim) > first else 0}),
+    # 20 Dec (Mak): «ព័ត៌មានតាមប្រធានបទ» must count every story at once, not only the newest `first` → the keys of the older
+    # stories by topic (the page's own rule: the first built-in topic of the story, else economy), a few kB
+    older_topics: dict = {}
+    for o in slim[first:]:
+        k = next((t for t in (o.get("topics") or []) if t in SITE_TOPICS), "economy")
+        older_topics.setdefault(k, []).append(o.get("key"))
+    for name, part in (("radar-new.json", {**head, "stories": slim[:first], "older": len(slim) - first if len(slim) > first else 0,
+                                           "older_topics": older_topics}),
                        ("radar-old.json", {"updated": site.get("updated"), "stories": slim[first:]})):
         tmp = docs / (name + ".tmp")
         tmp.write_text(json.dumps(part, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

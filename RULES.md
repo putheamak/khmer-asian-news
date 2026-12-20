@@ -1186,3 +1186,15 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   lists are searched; ⋯ → Edit on such a post uses the same lookup (it did nothing before).
   RULE: every list of posts the site shows must be searchable by the embed loader — a new feed/list is added to `findUP`.
 - Check: tools/local/check_page_embeds.py (Page post pushed out of Home's newest 50; old code FAIL, fixed code PASS).
+
+## 20 Dec 12:09 (Mak) — «ព័ត៌មានតាមប្រធានបទ»: full numbers at once; the letter follows the language
+- RULE (numbers): each topic shows ALL its stories and posts from the first look — not only what is loaded. Found: the
+  numbers counted only the newest 40 radar stories and the 50 newest reader posts, so they grew each time a topic was
+  opened (Mak's screenshots: Economy 97 → 108, Sport 8 → 17, Craft 0 → 1). Now: radar-new.json carries
+  `older_topics` (keys of the older stories by topic, ~2 kB; radar.py SITE_TOPICS = the page's built-in TOP) and
+  /api/topics returns `counts` (public readers' posts per topic, the feed's rules: not banned, Page live). Editor-hidden
+  stories are left out as before. Check: tools/local/check_topic_counts.py (numbers right at once and unchanged after
+  opening every topic); test tests/test_radar_parts.py::test_older_topics.
+- RULE (letter): the letter in a topic's box is the first letter of the topic's name IN THE READER'S LANGUAGE — Khmer
+  letter on the Khmer site (ស វ ទ ក ម ក), English on the English site (E I T W P S). A member's topic has one name
+  only (as the member wrote it), so it keeps that name's letter in both languages.

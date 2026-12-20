@@ -708,7 +708,18 @@ const TPAL=["#6d28d9","#0f766e","#be185d","#4d7c0f","#1d4ed8","#a16207","#0e7490
 // the server lists them most-used first; r = that place (post box shows 10, topic list 12; others by typing the name)
 function takeTopics(list,keep){(list||[]).forEach((x,i)=>{if(!/^x\d+$/.test(x.id||""))return;TOP[x.id]={km:x.name,en:x.name,c:TPAL[+x.id.slice(1)%TPAL.length],custom:1,r:keep?-1:i}})}
 const topShown=(k,max)=>!TOP[k].custom||TOP[k].r<max
-function loadTopics(){return fetch(API+"/api/topics").then(r=>r.ok?r.json():null).then(j=>{if(j){takeTopics(j.topics);if(!BOOTING&&!CMP)render()}}).catch(()=>{})}
+/* 20 Dec (Mak): the letter in a topic's box follows the language — Khmer letter on the Khmer site, English letter on
+   the English site (it was always the English one for built-in topics, and Khmer for members' topics). A member's
+   topic has one name only, so it keeps that name's first letter in both languages. */
+const topLetter=v=>([...(v[lang]||v.km||"?").replace(/^[^\p{L}]+/u,"")][0]||"?").toUpperCase()
+/* 20 Dec (Mak: the numbers were too low until each topic was opened): count EVERY story and post of a topic at once —
+   radar stories not loaded yet come from radar-new.json `older_topics` (their keys by topic), readers' posts from the
+   server's count of all public posts (/api/topics `counts`), whichever is higher than what is already loaded */
+let TCOUNT=null;
+function topicCount(k){const have=new Set(POSTS.map(p=>p.id));let n=POSTS.filter(p=>p.topic===k&&!(p.key&&FLAGS[p.key]==="removed")).length;
+ const ot=RADAR&&RADAR.older_topics&&RADAR.older_topics[k];if(ot)n+=ot.filter(x=>x&&!have.has("r"+x)&&FLAGS[x]!=="removed").length;
+ const u=UPOSTS.filter(p=>p.topic===k&&p.status!=="pending").length;return n+Math.max(u,(TCOUNT&&TCOUNT[k])||0)}
+function loadTopics(){return fetch(API+"/api/topics").then(r=>r.ok?r.json():null).then(j=>{if(j){takeTopics(j.topics);if(j.counts)TCOUNT=j.counts;if(!BOOTING&&!CMP)render()}}).catch(()=>{})}
 // Pages (Mak, 9 Dec): organisations have a Page (ទំព័រ), people have an account. For now the site's own Pages.
 const PAGEINFO={bsd:{badge:"journalist",site:"https://bangsportdaily.com",
   km:"ព័ត៌មានកីឡាពីគេហទំព័រ Bang Sport Daily។ សង្ខេបជាភាសាខ្មែរ និងអង់គ្លេស ដោយមានតំណទៅអត្ថបទពេញ។",
@@ -2490,7 +2501,7 @@ function render2(){
  {const tr=trendList();
   document.getElementById("trend").innerHTML=tr.slice(0,trendAll?10:5).map((p,i)=>`<li data-open="${p.id}" tabindex="0" role="link"><span>${esc(ttl(p))}</span><small>${i+1} · ${p.n} ${esc(t("outlets"))} · ${esc(p.ts?ago(p.ts*1000):p.hrs+t("h"))}</small></li>`).join("")
    +(tr.length>5?`<li class="tmore"><button data-a="trmore">${esc(t(trendAll?"less5":"more5"))}</button></li>`:"")}
- document.getElementById("feedList").innerHTML=Object.entries(TOP).filter(([k])=>topShown(k,12)).map(([k,v])=>`<button class="fd" data-topic="${k}"><i style="background:${v.c}">${esc(v.en[0])}</i><span>${esc(v[lang])}<small>${POSTS.filter(p=>p.topic===k&&!(p.key&&FLAGS[p.key]==="removed")).length+UPOSTS.filter(p=>p.topic===k&&p.status!=="pending").length} ${lang==="km"?"ប៉ុស្តិ៍":"posts"}</small></span></button>`).join("");
+ document.getElementById("feedList").innerHTML=Object.entries(TOP).filter(([k])=>topShown(k,12)).map(([k,v])=>`<button class="fd" data-topic="${k}"><i style="background:${v.c}">${esc(topLetter(v))}</i><span>${esc(v[lang])}<small>${topicCount(k)} ${lang==="km"?"ប៉ុស្តិ៍":"posts"}</small></span></button>`).join("");
 }
 document.addEventListener("submit",async e=>{if(e.target.id!=="chForm")return;e.preventDefault();const ta=document.getElementById("chText"),text=ta.value.trim();if(!text)return;
  ta.disabled=true;try{const r=await api("/api/chats/"+CHATID+"/messages",{method:"POST",body:{text}});CHAT.messages.push(r.message);CHATQUIET=Date.now();if(r.message.status==="held")toast(t("chHeldT"));const box=document.getElementById("msgs");if(box)box.innerHTML=msgsHTML();ta.value="";ta.disabled=false;ta.focus();scrollMsgs()}

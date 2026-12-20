@@ -23,7 +23,13 @@ const BUILTIN_TOPIC_NAMES = ["សេដ្ឋកិច្ច", "economy", "វ�
 async function listTopics(env) {
   const { results } = await env.DB.prepare(`SELECT t.id, t.name, (SELECT COUNT(*) FROM posts p WHERE p.topic = 'x' || t.id AND p.status = 'public') AS n
       FROM topics_custom t WHERE t.hidden = 0 ORDER BY n DESC, t.id ASC LIMIT 100`).all();
-  return json({ topics: results.map((r) => ({ id: "x" + r.id, name: r.name, posts: r.n })) }, 200, { "Cache-Control": "max-age=30" });
+  // 20 Dec (Mak: «ព័ត៌មានតាមប្រធានបទ» showed too few until each topic was opened): public readers' posts per topic, every
+  // topic (built-in too), counted by the feed's own rules (public, writer not banned, Page live) — not only the loaded 50
+  const c = await env.DB.prepare(`SELECT p.topic, COUNT(*) AS n FROM posts p JOIN users u ON u.id = p.user_id
+      LEFT JOIN post_pages pp ON pp.post_id = p.id LEFT JOIN pages pg ON pg.id = pp.page_id
+      WHERE p.status = 'public' AND u.banned = 0 AND ${PAGE_OK} GROUP BY p.topic`).all();
+  return json({ topics: results.map((r) => ({ id: "x" + r.id, name: r.name, posts: r.n })),
+    counts: Object.fromEntries(c.results.filter((r) => r.topic).map((r) => [r.topic, r.n])) }, 200, { "Cache-Control": "max-age=30" });
 }
 async function addTopic(req, env, me) {
   const b = await req.json().catch(() => ({}));
