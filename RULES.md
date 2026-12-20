@@ -1252,3 +1252,10 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   or banned post's card answers 404 at once; the next job run (started by the delete) deletes the file and row.
 - News cards (r…, bsd-…, site) stay in docs/cards as before. index.json holds no reader keys. Free plan: R2 10 GB free.
 - Check: local run of tools/cards.py with CARDS_API=http://localhost:8787 CARDS_JOB_SECRET=<GH_DISPATCH_TOKEN of .dev.vars>.
+- RULE (20 Dec): data/share-report.md shows for a reader's post only the KIND of preview (uploaded photo, our card…),
+  never the reader's words or name (tools/share_report.py).
+- History clean-up (20 Dec, Mak asked "do your best"): a rewritten history WITHOUT docs/cards/u*.jpg, posts.json, old
+  cards/index.json and old share-report.md was prepared (git filter-repo; same files as main, checked) but the
+  force-push to GitHub was stopped by the session's safety check. Mak has to ask for it explicitly ("force-push the cleaned
+  history to main of putheamak/khmer-asian-news"). Redo the filter from a fresh full clone right before pushing (new
+  commits since then must be kept); push with --force-with-lease when no workflow is running.
