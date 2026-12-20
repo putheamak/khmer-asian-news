@@ -1,17 +1,199 @@
 # Share report
 
-283 links checked · 0 not working
+495 links checked · 0 not working
 
 | | Kind | Id | What Facebook gets |
 |---|---|---|---|
+| ✅ | radar | r700bcd8dee | story card · មជ្ឈមណ្ឌលសេដ្ឋកិច្ច និងពាណិជ្ជកម្មអាស៊ាន-ហុងកុង ត្រូវបានបើកស |
+| ✅ | radar | r700bcd8dee (EN) | story card · ASEAN-Hong Kong Economic and Trade Centre Opens in Hong Kong |
+| ✅ | radar | r774692cd95 | story card · ហានិភ័យនៃគ្រោះរាំងស្ងួត និងការខ្វះខាតទឹកនៅវៀតណាមនៅតែមានកម្រិ |
+| ✅ | radar | r774692cd95 (EN) | story card · Drought and Water Shortage Risks Remain High in Vietnam Due  |
+| ✅ | radar | re5f5cfc79e | story card · សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត អញ្ជើញបើកព្រឹត្តិការណ៍បុណ្យសមុ |
+| ✅ | radar | re5f5cfc79e (EN) | story card · Samdech Moha Borvor Thipadei Hun Manet Opens 12th Sea Festiv |
+| ✅ | radar | rf0f8bb9d42 | story card · រដ្ឋបាលរាជធានីភ្នំពេញ ស្នើសុំការយោគយល់ពីប្រជាពលរដ្ឋ ចំពោះគម្ |
+| ✅ | radar | rf0f8bb9d42 (EN) | story card · Phnom Penh Capital Administration Requests Public Understand |
+| ✅ | radar | r44a2c3b4ed | story card · ប្រទេសហ្វ៊ីជីពន្យារពេលប្រកាសអាសន្នគ្រោះមហន្តរាយចំនួន ៣០ ថ្ងៃ |
+| ✅ | radar | r44a2c3b4ed (EN) | story card · Fiji extends state of disaster by 30 days due to drought |
+| ✅ | radar | rc8eb63c15e | story card · ធនាគារអភិវឌ្ឍន៍អាស៊ី វាយតម្លៃវិជ្ជមានលើលទ្ធភាពកំណើនសេដ្ឋកិច្ |
+| ✅ | radar | rc8eb63c15e (EN) | story card · ADB Gives Positive Assessment of Vietnam&#39;s Economic Grow |
+| ✅ | radar | r1027d5f61c | story card · ហ្វីលីពីន និងម៉ាឡេស៊ី រាយការណ៍ពីកំណើនអតិរេកសេដ្ឋកិច្ច និងពាណ |
+| ✅ | radar | r1027d5f61c (EN) | story card · Philippines and Malaysia Report Strong Economic and Trade Su |
+| ✅ | radar | r5048aecde7 | story card · ពាណិជ្ជកម្មឧបករណ៍បន្ទះឈីបនៅសិង្ហបុរី និងការបូកសរុបទីផ្សារអាស |
+| ✅ | radar | r5048aecde7 (EN) | story card · Singapore Chip-Tool Trade and Southeast Asian Market Roundup |
+| ✅ | radar | r5eac84fcec | story card · ធនាគារកណ្តាលហូឡង់ព្យាករណ៍ថាកំណើនសេដ្ឋកិច្ចនឹងសម្រេចបាន ១,៨ ភ |
+| ✅ | radar | r5eac84fcec (EN) | story card · Dutch Central Bank Projects 1.8 Pct Growth in 2026 Driven by |
+| ✅ | radar | r29542da53a | story card · រដ្ឋមន្ត្រីក្រសួងការងារចាត់ទុកពលករទេសន្តរប្រវេសន៍ជាកម្លាំងចល |
+| ✅ | radar | r29542da53a (EN) | story card · Labour Minister Calls Migrant Workers Driving Force and Nati |
+| ✅ | radar | rde57ec3ef6 | story card · IMF ថា សេដ្ឋកិច្ចម៉ាឡេស៊ីនៅតែមានភាពធន់ និងត្រូវបានរំពឹងថានឹង |
+| ✅ | radar | rde57ec3ef6 (EN) | story card · IMF Says Malaysia&#39;s Economy Remains Resilient, Set to Gr |
+| ✅ | radar | r6cfedaec05 | story card · អត្រាអតិផរណារបស់ម៉ាឡេស៊ី រក្សាស្ថិរភាពត្រឹម ១,៩% ក្នុងខែវិច្ |
+| ✅ | radar | r6cfedaec05 (EN) | story card · Malaysia&#39;s Inflation Holds Steady at 1.9% in November |
+| ✅ | radar | rc7528186c0 | story card · កាណាដា និងសិង្ហបុរី ចុះហត្ថលេខាលើក្របខ័ណ្ឌដៃគូសេដ្ឋកិច្ចមាន  |
+| ✅ | radar | rc7528186c0 (EN) | story card · Canada and Singapore Sign Six-Pillar Economic Partnership Fr |
+| ✅ | radar | r55e3832638 | story card · ប៉ាគីស្ថាន និងសិង្ហបុរី យល់ព្រមពង្រីកពាណិជ្ជកម្ម ការវិនិយោគ  |
+| ✅ | radar | r55e3832638 (EN) | story card · Pakistan and Singapore Agree to Boost Trade, Investment, and |
+| ✅ | radar | re4546e1f83 | story card · ILO អំពាវនាវឱ្យមានការការពារកាន់តែរឹងមាំចំពោះសិទ្ធិពលករចំណាកស |
+| ✅ | radar | re4546e1f83 (EN) | story card · ILO Calls for Stronger Protection of Myanmar Migrant Workers |
+| ✅ | radar | rf85c1c41af | story card · ការនាំចេញរបស់ម៉ាឡេស៊ីក្នុងខែវិច្ឆិកាកើនឡើង ៧៥,៤% ដែលជាការកើន |
+| ✅ | radar | rf85c1c41af (EN) | story card · Malaysia&#39;s November exports rise 75.4%, largest monthly  |
+| ✅ | radar | r01bba80c19 | story card · តុលាការនឹងបើកសវនាការលើសំណុំរឿងទ្រព្យសម្បត្តិពាក់ព័ន្ធការឆបោក |
+| ✅ | radar | r01bba80c19 (EN) | story card · Courts to Hear Major Online Scam Asset Cases Worth Billions  |
+| ✅ | radar | rb186975a32 | story card · ផ្សារភាគហ៊ុនហ្វីលីពីនកើនឡើង ហើយក្រុមធុរកិច្ចស្វាគមន៍ការផ្តន្ |
+| ✅ | radar | rb186975a32 (EN) | story card · Philippine Stocks Rise and Business Group Welcomes Convictio |
+| ✅ | radar | raa33dc065a | story card · ក្រុមហ៊ុនបង្កើតថ្មីនៅអាស៊ីកណ្តាល ស្វែងរកគម្រោងសាកល្បង និងដៃគ |
+| ✅ | radar | raa33dc065a (EN) | story card · Central Asian Startups Seek Pilots and Partners in Southeast |
+| ✅ | radar | r77a905e270 | story card · ធនាគារកណ្តាលហ្វីលីពីនដំឡើងអត្រាការប្រាក់គោលដល់ ៥,៧៥ ភាគរយ ក្ |
+| ✅ | radar | r77a905e270 (EN) | story card · Philippines Central Bank Raises Key Rate to 5.75% in Fifth S |
+| ✅ | radar | r46aaf73ff7 | story card · សហរដ្ឋអាមេរិកដាក់ទណ្ឌកម្មលើក្រុមហ៊ុនអ៊ីនធឺណិតឡាវ និងក្រុមហ៊ុ |
+| ✅ | radar | r46aaf73ff7 (EN) | story card · US sanctions Laos internet provider and five Cambodian secur |
+| ✅ | radar | r7a45b33a59 | story card · មនុស្ស ៣ នាក់ត្រូវបានឃាត់ខ្លួននៅភ្នំពេញ ខណៈជនជាតិវៀតណាម ២៤ ន |
+| ✅ | radar | r7a45b33a59 (EN) | story card · Three Detained in Phnom Penh as 24 Vietnamese Deported Over  |
+| ✅ | radar | r9eae58b506 | story card · ចិន ឡាវ និងថៃ ព្រមព្រៀងគ្នាបញ្ចប់ការសាងសង់ស្ពានរថភ្លើងឆ្លងទន |
+| ✅ | radar | r9eae58b506 (EN) | story card · China, Laos and Thailand Agree to Complete Mekong Railway Br |
+| ✅ | radar | r01e860967c | story card · ប្រាក់រីងហ្គីតម៉ាឡេស៊ីឡើងថ្លៃធៀបនឹងដុល្លារអាមេរិក មុនការចេញផ |
+| ✅ | radar | r01e860967c (EN) | story card · Malaysian Ringgit Edges Higher Against US Dollar Ahead of Ke |
+| ✅ | radar | rdb06045826 | story card · អតិផរណាប្រើប្រាស់ស្នូលរបស់ជប៉ុនកើនឡើងដល់ ២,៦% ក្នុងខែវិច្ឆិក |
+| ✅ | radar | rdb06045826 (EN) | story card · Japan&#39;s core consumer inflation rises to 2.6% in Novembe |
+| ✅ | radar | rf6b0cdb73b | story card · ក្រុមហ៊ុន AT&amp;T បង់ប្រាក់ ៥៩ លានដុល្លារអាមេរិកដើម្បីដោះស្ |
+| ✅ | radar | rf6b0cdb73b (EN) | story card · AT&amp;T Pays US$59 Million to Settle State Lawsuits Over Da |
+| ✅ | radar | rbe0b69d2d6 | story card · ទីផ្សារភាគហ៊ុនហក់ឡើង ខណៈ Nasdaq កើនឡើងប្រហែល ៤% ដោយសារភាគហ៊ុ |
+| ✅ | radar | rbe0b69d2d6 (EN) | story card · Stocks Surge as Nasdaq Jumps About 4% Powered by Tech Rally |
+| ✅ | radar | r3034e546f1 | story card · ធនាគារអភិវឌ្ឍន៍អាស៊ី តែងតាំងលោក Safdar Parvez ជាអគ្គនាយកប្រច |
+| ✅ | radar | r3034e546f1 (EN) | story card · ADB Appoints Safdar Parvez as Director General for Southeast |
+| ✅ | radar | r8cb19f0a31 | story card · ទំហំពាណិជ្ជកម្មអន្តរជាតិរបស់កម្ពុជាសម្រេចបាន ៧១ ពាន់លានដុល្ល |
+| ✅ | radar | r8cb19f0a31 (EN) | story card · Cambodia&#39;s International Trade Reaches $71 Billion in 11 |
+| ✅ | radar | ra73433d509 | story card · មនុស្ស ២៣៩ នាក់ រួមទាំងយុវជនអាយុ ១៦ ឆ្នាំម្នាក់ កំពុងរងការស៊ |
+| ✅ | radar | ra73433d509 (EN) | story card · 239 People Including 16-Year-Old Investigated Over S$3.3Mil  |
+| ✅ | radar | r855efc5044 | story card · កម្ពុជាឈរលំដាប់ទី៧ក្នុងចំណោមប្រទេសកំពុងអភិវឌ្ឍសម្រាប់ការនាំច |
+| ✅ | radar | r855efc5044 (EN) | story card · Cambodia Ranks 7th Among Developing Nations in Textile Expor |
+| ✅ | radar | r255229cbbd | story card · ភាគហ៊ុននៅអាស៊ីអាគ្នេយ៍ខិតជិតដល់ទីផ្សារធ្លាក់ចុះ ដោយសារប្រាក់ |
+| ✅ | radar | r255229cbbd (EN) | story card · Southeast Asian Stocks Near Bear Market Due to Strong US Dol |
+| ✅ | radar | r271c6aa2b6 | story card · ធនាគារកណ្តាលឥណ្ឌូណេស៊ីដំឡើងអត្រាការប្រាក់ម្តងទៀតដើម្បីការពារ |
+| ✅ | radar | r271c6aa2b6 (EN) | story card · Indonesia Central Bank Hikes Interest Rates Again to Defend  |
+| ✅ | radar | r7b35915711 | story card · ក្រុមហ៊ុន Samsung ដំឡើងទុនវិនិយោគដល់ ១៣៣ ពាន់លានដុល្លារ លើកា |
+| ✅ | radar | r7b35915711 (EN) | story card · Samsung to Spend Up to US$133 Billion to Expand US Chipmakin |
+| ✅ | radar | rff2d63bfac | story card · សហភាពអឺរ៉ុបផ្តល់សច្ចាប័នលើកិច្ចព្រមព្រៀងពាណិជ្ជកម្មជាមួយឥណ្ឌ |
+| ✅ | radar | rff2d63bfac (EN) | story card · EU Ratifies Indonesia Trade Deal as Details on US Tariff Cut |
+| ✅ | radar | r1a30824b25 | story card · ធនាគារនានារៀបចំខ្លួនទទួលយកការថយចុះនៃកំណើនមជ្ឈមណ្ឌលទិន្នន័យនៅ |
+| ✅ | radar | r1a30824b25 (EN) | story card · Bankers Brace for Slowdown in Southeast Asia Data Center Boo |
+| ✅ | radar | r6af9cc3db8 | story card · សិង្ហបុរីនឹងបើកស្ថានហៃខូមមីសសិនដំបូងនៅប្រទេសកាណាដានៅឆ្នាំ២០២ |
+| ✅ | radar | r6af9cc3db8 (EN) | story card · Singapore to Open First High Commission in Canada in 2027 |
+| ✅ | radar | refaacd67a3 | story card · ក្រុមហ៊ុន Vista Land ត្រូវបានទម្លាក់ចំណាត់ថ្នាក់ប័ណ្ណបំណុលទៅ |
+| ✅ | radar | refaacd67a3 (EN) | story card · Vista Land Bond Rating Slashed to Near-Default After Missed  |
+| ✅ | radar | ra42807040e | story card · ក្រុមហ៊ុន DITO Telecommunity ខកខានបង់ការប្រាក់កម្ចី ៧,៦ ពាន់ |
+| ✅ | radar | ra42807040e (EN) | story card · DITO Telecommunity Misses P7.6-Billion Loan Interest Payment |
+| ✅ | radar | r686b5313e2 | story card · ក្រុមហ៊ុន TSMC អះអាងពីការជ្រើសរើសទីតាំងសាងសង់រោងចក្រផលិត chi |
+| ✅ | radar | r686b5313e2 (EN) | story card · TSMC Confirms Site for New $22.6 Billion Chip Plant in Texas |
+| ✅ | radar | rdb4842576d | story card · ក្រុមហ៊ុន Trip.com ព្យាករណ៍ថាការធ្វើដំណើរកម្សាន្តនៅអាស៊ីនឹងក |
+| ✅ | radar | rdb4842576d (EN) | story card · Trip.com Forecasts Strong Boom in Asian Travel Demand for 20 |
+| ✅ | radar | r51983a31dc | story card · ឥណ្ឌូណេស៊ីជំរុញឱ្យអាស៊ានធ្វើកិច្ចសហប្រតិបត្តិការជាក់ស្តែងដើម |
+| ✅ | radar | r51983a31dc (EN) | story card · Indonesia Urges Concrete ASEAN Cooperation to Fight Online S |
+| ✅ | radar | rd84133c816 | story card · វៀតណាមធ្វើពិពិធកម្មទីផ្សារនាំចេញដើម្បីបង្កើនតម្លៃកសិផលសរីរាង |
+| ✅ | radar | rd84133c816 (EN) | story card · Vietnam Diversifies Export Markets to Boost Value of Organic |
+| ✅ | radar | r6f5d0d69b0 | story card · ការនាំចូលបន្លែ និងផ្លែឈើរបស់វៀតណាមពីអាមេរិក កើនលើស ១ ប៊ីលានដ |
+| ✅ | radar | r6f5d0d69b0 (EN) | story card · Vietnam’s Fruit and Vegetable Imports from US Top $1 Billion |
+| ✅ | radar | r53307bf1e3 | story card · លោក Trump នឹងចុះហត្ថលេខាលើកិច្ចព្រមព្រៀងពាណិជ្ជកម្មជាមួយវៀតណ |
+| ✅ | radar | r53307bf1e3 (EN) | story card · Trump to sign trade deal with Vietnam at G20 summit |
+| ✅ | radar | r0b3567f25d | story card · កម្ពុជា សិង្ហបុរី និងម៉ាឡេស៊ី បង្ហាញការព្យាករណ៍កំណើនសេដ្ឋកិច |
+| ✅ | radar | r0b3567f25d (EN) | story card · Cambodia, Singapore, and Malaysia Share Economic Growth Fore |
+| ✅ | radar | ra24ddf29fb | story card · តុលាការភ្នំពេញឃុំខ្លួនមនុស្ស ១៧ នាក់ និងបង្កកប្រាក់ជិត ៥០០,០ |
+| ✅ | radar | ra24ddf29fb (EN) | story card · Phnom Penh Court Detains 17 and Freezes Nearly US$500,000 Af |
+| ✅ | radar | rdc33bb2297 | story card · ឧបនាយករដ្ឋមន្ត្រីប្រចាំការ វង្សី វិស្សុត ដឹកនាំសិក្ខាសាលាពិគ |
+| ✅ | radar | rdc33bb2297 (EN) | story card · Permanent Deputy PM Vongsey Vissoth Leads Consultative Works |
+| ✅ | radar | r2ccac5b324 | story card · AWS និង EDB របស់សិង្ហបុរី ចុះ MOU លើគម្រោងសមត្ថភាពមជ្ឈមណ្ឌលទ |
+| ✅ | radar | r2ccac5b324 (EN) | story card · AWS and Singapore&#39;s EDB Sign MOU for Proposed 100MW Data |
+| ✅ | radar | rb52ea88d2c | story card · នាយកប្រតិបត្តិក្រុមហ៊ុន Nvidia លោក Jensen Huang ទទួលស្គាល់ពី |
+| ✅ | radar | rb52ea88d2c (EN) | story card · Nvidia CEO Jensen Huang Acknowledges Affairs with More Forei |
+| ✅ | radar | r7a81595583 | story card · ពិធីបួងសួងសុំសេចក្តីសុខ ត្រូវបានរៀបចំឡើងដើម្បីស្វាគមន៍បុណ្យស |
+| ✅ | radar | r7a81595583 (EN) | story card · Blessing Ceremony Held in Preah Sihanouk Ahead of 12th Sea F |
+| ✅ | radar | r0c871c8c96 | story card · ការនាំចេញកុំព្យូទ័ររបស់អាមេរិកទៅកាន់អាស៊ីអាគ្នេយ៍បានកើនឡើងយ៉ |
+| ✅ | radar | r0c871c8c96 (EN) | story card · US Computer Exports to Southeast Asia Surge Before Latest Cu |
+| ✅ | radar | r4d4429908b | story card · សិង្ហបុរី និងហូឡង់ ពង្រឹងកិច្ចសហប្រតិបត្តិការសន្តិសុខ ពាណិជ្ |
+| ✅ | radar | r4d4429908b (EN) | story card · Singapore and Netherlands to Deepen Security, Trade and Tech |
+| ✅ | radar | rf7dbef0a20 | story card · អង្គការមិនមែនរដ្ឋាភិបាលបើកសម្ពោធអគារចងចាំសហគមន៍សម្រាប់ជនរស់រ |
+| ✅ | radar | rf7dbef0a20 (EN) | story card · NGOs Open Community Memorial for Khmer Rouge Sexual Violence |
+| ✅ | radar | r858c281b04 | story card · ម្ចាស់ហាង Sari-sari នៅហ្វីលីពីនព្រមានពីការបិទទ្វារ ជុំវិញការ |
+| ✅ | radar | r858c281b04 (EN) | story card · Philippine Sari-Sari Store Owners Warn of Closures Over Prop |
+| ✅ | radar | r53138d40a6 | story card · ភាគហ៊ុនសហរដ្ឋអាមេរិកធ្លាក់ចុះដោយសារភាគហ៊ុនថាមពលទាញទម្លាក់ ទោ |
+| ✅ | radar | r53138d40a6 (EN) | story card · US stocks close lower as energy shares drag Wall St despite  |
+| ✅ | radar | r85544c80d6 | story card · គណៈរដ្ឋមន្ត្រីអនុម័តពន្ធអាករពិសេសលើភេសជ្ជៈអាហារបំប៉ន |
+| ✅ | radar | r85544c80d6 (EN) | story card · Cabinet Approves Excise Tax on Liquid Dietary Supplements |
+| ✅ | radar | rbcf23e8e6b | story card · នាយករដ្ឋមន្ត្រីសិង្ហបុរី ព្រមានក្រុម G20 មិនឱ្យបង្កើតរបាំងពា |
+| ✅ | radar | rbcf23e8e6b (EN) | story card · Singapore PM Warns G20 Against New Trade Barriers |
+| ✅ | radar | r04419d9a47 | story card · ក្រុមហ៊ុន Norwegian Cruise Line បើកលក់សំបុត្រនាវាកម្សាន្តសម្ |
+| ✅ | radar | r04419d9a47 (EN) | story card · Norwegian Cruise Line Opens Winter 2028–2029 Cruises for Sal |
+| ✅ | radar | r45d3d38e1b | story card · ក្រុមហ៊ុនអាកាសចរណ៍ Singapore Airlines ពន្យារពេលជើងហោះហើរទៅមក |
+| ✅ | radar | r45d3d38e1b (EN) | story card · Singapore Airlines Extends Dubai Flight Cancellations Until  |
+| ✅ | radar | rf15786aaaf | story card · កម្ពុជាសម្ពោធដាក់ឱ្យដំណើរការជាផ្លូវការនូវ «ថ្នាលអភិវឌ្ឍសហគ្រ |
+| ✅ | radar | rf15786aaaf (EN) | story card · Cambodia Officially Launches Mekong-Lancang Women&#39;s Entr |
+| ✅ | radar | r188f627a0e | story card · ថ្នាល verify.gov.kh របស់កម្ពុជា ឈ្នះពានរង្វាន់សេវាសាធារណៈអង្ |
+| ✅ | radar | r188f627a0e (EN) | story card · Cambodia&#39;s verify.gov.kh Wins 2026 UN Public Service Awa |
+| ✅ | radar | r1f7878da2b | story card · ប្រធានភ្នាក់ងារពន្ធដារហ្វីលីពីនចុះពិនិត្យការិយាល័យនៅកោះលូហ្ស |
+| ✅ | radar | r1f7878da2b (EN) | story card · Philippine Tax Chief Inspects Luzon Offices to Improve Taxpa |
+| ✅ | radar | rfecf1c3558 | story card · អាស៊ាន និងចិន ចាប់ផ្ដើមលទ្ធផលរួមគ្នាចំនួន ៣ នៃយានយន្តបៃតងនៅទ |
+| ✅ | radar | rfecf1c3558 (EN) | story card · ASEAN and China Launch Three Joint Green Vehicle Deliverable |
+| ✅ | radar | rfc51536b53 | story card · ក្រុមហ៊ុន Sun PhuQuoc Airways ចុះកិច្ចព្រមព្រៀង ១៩,៥ ពាន់លាន |
+| ✅ | radar | rfc51536b53 (EN) | story card · Sun PhuQuoc Airways Signs $19.5 Billion Deal with Boeing for |
+| ✅ | radar | r03f65ebc3f | story card · ប្រទេសថៃនឹងប្រមូលថ្លៃសេវាលើទេសចរបរទេស ទោះបីជាចំនួនភ្ញៀវមានកា |
+| ✅ | radar | r03f65ebc3f (EN) | story card · Thailand to Charge Foreign Tourists Entry Fee Despite Fallin |
+| ✅ | radar | rdd954f62c0 | story card · អ្នកសេដ្ឋកិច្ចតម្លើងការព្យាករណ៍កំណើនសេដ្ឋកិច្ចសិង្ហបុរីនៅក្ន |
+| ✅ | radar | rdd954f62c0 (EN) | story card · Economists Raise Singapore Growth Forecasts in Central Bank  |
+| ✅ | radar | rc433e68485 | story card · ពិធីដង្ហែព្រះពុទ្ធរូប ៩ ព្រះអង្គ ពីប្រាសាទអង្គរវត្តទៅប្រាសាទ |
+| ✅ | radar | rc433e68485 (EN) | story card · Procession of 9 Buddha Statues Held from Angkor Wat to Bayon |
+| ✅ | radar | r66508f5647 | story card · ធនាគារកណ្តាលអូស្ត្រាលីលក់មាសបម្រុងចំនួន ៣៦ តោនទទួលបានប្រាក់  |
+| ✅ | radar | r66508f5647 (EN) | story card · Australia Central Bank Sells 36 Metric Tons of Gold Reserves |
+| ✅ | radar | r6c0b6ff2bd | story card · ភ្នាក់ងារពន្ធដារហ្វីលីពីនផ្អាកការពិនិត្យបញ្ជីពន្ធជាបណ្តោះអាស |
+| ✅ | radar | r6c0b6ff2bd (EN) | story card · Philippines Tax Agency Temporarily Suspends Audits Until Mid |
+| ✅ | radar | ra384ae3885 | story card · នាយករដ្ឋមន្ត្រីសិង្ហបុរី លោក Wong ជួបប្រធានាធិបតីហ្វាំងឡង់ ម |
+| ✅ | radar | ra384ae3885 (EN) | story card · Singapore PM Wong Meets Finnish President Stubb Ahead of G20 |
+| ✅ | radar | r5e65e17030 | story card · ជប៉ុនអនុម័តការកាត់បន្ថយពន្ធលើអាហាររយៈពេល ២ ឆ្នាំ និងផ្តល់ជំន |
+| ✅ | radar | r5e65e17030 (EN) | story card · Japan Enacts 2-Year Food Tax Cut and Cash Aid |
+| ✅ | radar | r635c301423 | story card · ភាគហ៊ុននៅអាស៊ីកើនឡើងនៅដើមសប្តាហ៍ ដោយសារការស្ទុះឡើងនៃភាគហ៊ុនប |
+| ✅ | radar | r635c301423 (EN) | story card · Asian Stocks Rise at Start of Week Led by Tech Rally |
+| ✅ | radar | rf1560ac3d5 | story card · កោះហៃណានទាក់ទាញទេសចរអាស៊ីអាគ្នេយ៍ ខណៈតំបន់នេះបន្តទាក់ទាញការវ |
+| ✅ | radar | rf1560ac3d5 (EN) | story card · Hainan Gains Travel Interest While Southeast Asia Attracts M |
+| ✅ | radar | r9c18ceebf8 | story card · ក្រុមហ៊ុន Micron, Apple និង Visa កត់ត្រាការបង់ពន្ធបន្ថែមជិត  |
+| ✅ | radar | r9c18ceebf8 (EN) | story card · Micron, Apple and Visa Record Nearly US$12 Billion in Singap |
+| ✅ | radar | rd1e684511f | story card · MAS ដាក់ចេញនូវក្របខ័ណ្ឌផ្តល់ប្រឹក្សាកែសម្រួលថ្មីដើម្បីងាយស្រ |
+| ✅ | radar | rd1e684511f (EN) | story card · MAS Introduces Simplified Advisory Framework for Basic Insur |
+| ✅ | radar | r20966ccc7e | story card · សិស្ស និងគ្រូបង្រៀនប្រមាណ ៣,៣០០ នាក់នៅខេត្តកណ្តាល ត្រូវបានបំ |
+| ✅ | radar | r20966ccc7e (EN) | story card · Around 3,300 Students and Teachers Appointed as Information  |
+| ✅ | radar | r1a9516a8e2 | story card · រាជរដ្ឋាភិបាលសម្រេចមិនពង្រីកកំណាត់ផ្លូវជាតិលេខ១ ក្នុងក្រុងបា |
+| ✅ | radar | r1a9516a8e2 (EN) | story card · Government Decides Against Expanding National Road 1 Section |
 | ✅ | radar | rb523d641a8 | story card · ប្រទេសហ្វីលីពីនត្រូវបានព្យាករថានឹងបន្តជាអ្នកនាំចូលអង្ករធំជាង |
 | ✅ | radar | rb523d641a8 (EN) | story card · Philippines Projected to Remain World&#39;s Top Rice Importe |
+| ✅ | radar | r7e92c6b696 | story card · ក្រុមហ៊ុន Finmo ទទួលបានការយល់ព្រមជាគោលការណ៍សម្រាប់អាជ្ញាប័ណ្ |
+| ✅ | radar | r7e92c6b696 (EN) | story card · Finmo Receives In-Principle Approval for Singapore Capital M |
+| ✅ | radar | r4ed1a77b50 | story card · ពិធីបុណ្យរំលឹកគុណអង្គរលើកទី៦ ត្រូវបានប្រារព្ធធ្វើឡើងនៅមុខបរិ |
+| ✅ | radar | r4ed1a77b50 (EN) | story card · 6th Angkor Remembrance Festival Held in Front of Angkor Wat |
+| ✅ | radar | r70640ea045 | story card · ថ្នាក់ដឹកនាំកម្ពុជាអបអរសាទរខួបលើកទី៣៤ នៃការដាក់បញ្ចូលតំបន់រម |
+| ✅ | radar | r70640ea045 (EN) | story card · Cambodian Leaders Congratulate 34th Anniversary of Angkor In |
+| ✅ | radar | r2054696a8a | story card · ទីផ្សារអាស៊ីអាគ្នេយ៍បង្ហាញលទ្ធផលចម្រុះ ខណៈពាណិជ្ជកម្មម៉ាឡេស៊ |
+| ✅ | radar | r2054696a8a (EN) | story card · Southeast Asian Markets Mixed as Malaysia-Japan Trade Rises  |
+| ✅ | radar | reef4bc987e | story card · តម្លៃប្រេងងើបឡើងវិញពីកម្រិតទាបក្នុងរយៈពេល ៤ ខែ ដោយសារព្រួយបា |
+| ✅ | radar | reef4bc987e (EN) | story card · Oil Rebounds From Four-Month Lows on Fear of Houthi Attacks |
+| ✅ | radar | r764e6ac9b1 | story card · អ្នកជំនួញក្នុងស្រុកម្នាក់ជំរុញការដាំកាហ្វេដើម្បីស្តារប្រព័ន្ |
+| ✅ | radar | r764e6ac9b1 (EN) | story card · Local Entrepreneur Promotes Coffee Farming to Restore Ecosys |
+| ✅ | radar | r11d31bec38 | story card · ប្រធានាធិបតីឥណ្ឌូណេស៊ី លោក Prabowo បើកសម្ពោធរោងចក្រអាគុយ ៦,៩ |
+| ✅ | radar | r11d31bec38 (EN) | story card · Indonesia’s President Prabowo Opens CATL’s First 6.9 GWh Bat |
 | ✅ | radar | rb45aef0260 | story card · អាជ្ញាធរប៉ាគីស្ថាន FIA ចាប់ខ្លួនជនសង្ស័យម្នាក់ពាក់ព័ន្ធនឹងកា |
 | ✅ | radar | rb45aef0260 (EN) | story card · Pakistan&#39;s FIA Arrests Suspect in Rs 1.8 Million Cambodi |
+| ✅ | radar | r2478da462e | story card · អ្នកដំណើរដំបូងៗសរសើរ ECRL ថាឆាប់រហ័ស និងមានផាសុកភាព ខណៈអ្នកវ |
+| ✅ | radar | r2478da462e (EN) | story card · Early passengers praise fast, comfortable ECRL as analysts s |
+| ✅ | radar | re5a51b18e3 | story card · ក្រុមហ៊ុន All Nippon Airways ផ្អាកសេវាកម្មសមាជិក បន្ទាប់ពីមា |
+| ✅ | radar | re5a51b18e3 (EN) | story card · All Nippon Airways Suspends Member Services After Cyberattac |
+| ✅ | radar | rc3276c330e | story card · ប្រទេសម៉ារ៉ុក និងអាស៊ាន ព្រមព្រៀងលើផែនទីបង្ហាញផ្លូវដើម្បីពង្ |
+| ✅ | radar | rc3276c330e (EN) | story card · Morocco and ASEAN agree on roadmap to boost economic coopera |
+| ✅ | radar | r8cf23e24e0 | story card · តម្លៃប្រេងដូងនៅឥណ្ឌូណេស៊ីបន្តរឹងមាំ ខណៈការនាំចេញអាចធ្លាក់ចុះ |
+| ✅ | radar | r8cf23e24e0 (EN) | story card · Indonesia Palm Oil Prices Firm as Exports Could Decline by 2 |
 | ✅ | radar | r674e25511f | story card · ក្រុមហ៊ុនហ្វីលីពីន និងប្រទេសចិន ពង្រឹងទំនាក់ទំនងពាណិជ្ជកម្ម  |
 | ✅ | radar | r674e25511f (EN) | story card · Philippine Firms and China Deepen Trade and Economic Ties wi |
+| ✅ | radar | r88e5b71584 | story card · វៀតណាមនាំចេញរថយន្តក្រុងអគ្គិសនី Kim Long Motor ចំនួន ៦០០ គ្រ |
+| ✅ | radar | r88e5b71584 (EN) | story card · Vietnam exports 600 Kim Long Motor electric buses to Myanmar |
 | ✅ | radar | r4e54cb763b | story card · ប្រជាពលរដ្ឋកម្ពុជារក្សាភាពនឹងនរចំពោះព័ត៌មានក្លែងក្លាយក្នុងស្ |
 | ✅ | radar | r4e54cb763b (EN) | story card · Cambodian Citizens Remain Calm Amid Border Fake News |
+| ✅ | radar | r08c26e5308 | story card · នាយករដ្ឋមន្ត្រីប៉ាគីស្ថាន បញ្ជាឱ្យដោះស្រាយបញ្ហាពាណិជ្ជកម្ម ដ |
+| ✅ | radar | r08c26e5308 (EN) | story card · Pakistani PM Orders Resolution of Trade Issues to Strengthen |
 | ✅ | radar | r917d70055c | story card · មេដឹកនាំវ័យក្មេងអាស៊ានដោះស្រាយបញ្ហាសន្តិសុខសមុទ្រក្នុងកិច្ចប |
 | ✅ | radar | r917d70055c (EN) | story card · Young ASEAN Leaders Tackle Maritime Security at YSEALI Summi |
 | ✅ | radar | r8ce9fbe759 | story card · តុលាការឥណ្ឌូណេស៊ីបង្គាប់ឱ្យក្រុមហ៊ុនចំនួនពីរ បង់ប្រាក់ ២១៧,៣ |
@@ -26,14 +208,8 @@
 | ✅ | radar | rf1bf7661f2 (EN) | story card · Cambodia and South Korea Pledge to Strengthen Cooperation Ag |
 | ✅ | radar | r19bfa4c0c5 | story card · ព្រលានយន្តហោះ Changi នៃប្រទេសសិង្ហបុរី ស៊ើបអង្កេតលើការលេចធ្ល |
 | ✅ | radar | r19bfa4c0c5 (EN) | story card · Singapore&#39;s Changi Airport investigates data breach affe |
-| ✅ | radar | r04419d9a47 | story card · ក្រុមហ៊ុន Norwegian Cruise Line បើកលក់សំបុត្រនាវាកម្សាន្តសម្ |
-| ✅ | radar | r04419d9a47 (EN) | story card · Norwegian Cruise Line Opens Winter 2028–2029 Cruises for Sal |
 | ✅ | radar | rbd0f2be5eb | story card · កម្ពុជាអនុម័តលើការដេញថ្លៃខួងរុករកនៅតំបន់ Block VIII របស់ក្រុ |
 | ✅ | radar | rbd0f2be5eb (EN) | story card · Cambodia Approves Angkor Resources&#39; Block VIII Drilling  |
-| ✅ | radar | reb68d8f5db | story card · គណបក្សប្រជាធិបតេយ្យរិះគន់នាយករដ្ឋមន្ត្រីថៃ Anutin ជុំវិញចម្ល |
-| ✅ | radar | reb68d8f5db (EN) | story card · Democrat Party Criticises Thai PM Anutin over Answers on Flo |
-| ✅ | radar | r08c26e5308 | story card · នាយករដ្ឋមន្ត្រីប៉ាគីស្ថាន បញ្ជាឱ្យដោះស្រាយបញ្ហាពាណិជ្ជកម្ម ដ |
-| ✅ | radar | r08c26e5308 (EN) | story card · Pakistani PM Orders Resolution of Trade Issues to Strengthen |
 | ✅ | radar | r316c86ce44 | story card · កម្ពុជា និងឡាវ ប្ដេជ្ញាពង្រឹងកិច្ចសហប្រតិបត្តិការពាណិជ្ជកម្ម |
 | ✅ | radar | r316c86ce44 (EN) | story card · Cambodia and Laos Pledge to Further Deepen Trade and Energy  |
 | ✅ | radar | rd8e8f6f47d | story card · ក្រុមហ៊ុន Rio Tinto របស់អូស្ត្រាលី ចាប់អារម្មណ៍ស្វែងរកឱកាសវិ |
@@ -194,96 +370,132 @@
 | ✅ | radar | reb1b77196a (EN) | story card · Vietnam&#39;s Fruit and Vegetable Exports Exceed $9.34 Billi |
 | ✅ | radar | r3aef80a055 | story card · អតីតពលករ និងយុវជន ទទួលបានឱកាសការងារជាង ២ពាន់កន្លែង ពីក្រុមហ៊ |
 | ✅ | radar | r3aef80a055 (EN) | story card · Former Migrant Workers and Youth Receive Over 2 Thousand Job |
-| ✅ | radar | r2bc092eb4e | story card · ម៉ាឡេស៊ី និងសិង្ហបុរី ស្វែងរកយុទ្ធសាស្ត្ររួមគ្នាស្តីពីពន្ធគយ |
-| ✅ | radar | r2bc092eb4e (EN) | story card · Malaysia and Singapore Explore Joint Strategy on US Tariffs  |
-| ✅ | radar | r61edcb9799 | story card · ក្រុមហ៊ុនអាកាសចរណ៍ Singapore Airlines និង Malaysia Airlines  |
-| ✅ | radar | r61edcb9799 (EN) | story card · Singapore Airlines and Malaysia Airlines to Introduce Enhanc |
-| ✅ | radar | r837a65ad6f | story card · កម្ពុជាសម្ពោធផ្លូវការនូវមជ្ឈមណ្ឌលពិសេស HRCC ដើម្បីជួយដល់អតីត |
-| ✅ | radar | r837a65ad6f (EN) | story card · Cambodia Officially Launches HRCC Center to Assist Returning |
-| ✅ | radar | r976c8bb082 | story card · វេទិកាអាស៊ីថ្មី បានបញ្ចប់ព្រឹត្តិការណ៍លើកដំបូង ដោយទាក់ទាញការ |
-| ✅ | radar | r976c8bb082 (EN) | story card · New Asia Forum Concludes Inaugural Edition Attracting US$194 |
-| ✅ | radar | r0311314836 | story card · ក្រុមហ៊ុនបុត្រសម្ព័ន្ធ Sembcorp និងក្រុមហ៊ុន Petronas របស់ម៉ |
-| ✅ | radar | r0311314836 (EN) | story card · Sembcorp Unit and Malaysia&#39;s Petronas Agree to Trade LNG |
-| ✅ | radar | r44f3c3c3da | story card · អាជ្ញាធរគយ និង ក្រសួងកសិកម្ម រុក្ខាប្រមាញ់ និងនេសាទ ប្រកាសផ្ |
-| ✅ | radar | r44f3c3c3da (EN) | story card · Customs and Ministry of Agriculture, Forestry and Fisheries  |
-| ✅ | radar | r7c57e7e05f | story card · ក្រុមហ៊ុន Metfone បើកសម្ពោធសេវាអ៊ីនធឺណិត 5G FWA ដោយផ្តល់ជម្រ |
-| ✅ | radar | r7c57e7e05f (EN) | story card · Metfone Launches 5G FWA Internet Service, Offering New Conne |
-| ✅ | radar | rc013166755 | story card · ប្រតិបត្តិការរួមគ្នាដកហូតប្រាក់រាប់លានដុល្លារពាក់ព័ន្ធនឹងការ |
-| ✅ | radar | rc013166755 (EN) | story card · Joint Operation Seizes Millions Linked to Investment Scam in |
-| ✅ | radar | r9544afb1ff | story card · កម្ពុជា និងអង្គភាព HRDK ប្ដេជ្ញាពង្រីកកិច្ចសហប្រតិបត្តិការឱ្ |
-| ✅ | radar | r9544afb1ff (EN) | story card · Cambodia and HRDK Commit to Expanding Cooperation Beyond Mig |
-| ✅ | radar | rdc950e6302 | story card · ឥណ្ឌូណេស៊ីស្នើតម្លៃ ០.២៧ ដុល្លារអាមេរិក ក្នុងមួយគីឡូវ៉ាត់ម៉ោ |
-| ✅ | radar | rdc950e6302 (EN) | story card · Indonesia Proposes Price of US$0.27 per kWh for Green Electr |
-| ✅ | radar | rd5b5158f10 | story card · របាយការណ៍បង្ហាញពីការថយចុះនៃអត្រាអតិផរណានៅខែវិច្ឆិកា ឆ្នាំ 20 |
-| ✅ | radar | rd5b5158f10 (EN) | story card · Reports Show Inflation Rates Easing in November 2026 |
-| ✅ | radar | rf824ba0d8f | story card · ARDB ចូលរួមជំរុញការស្រាវជ្រាវដើម្បីគាំទ្រការធ្វើបរិវត្តកម្មស |
-| ✅ | radar | rf824ba0d8f (EN) | story card · ARDB Promotes Research to Support Economic Transformation at |
-| ✅ | radar | r245c76695c | story card · កិច្ចប្រជុំទេសចរណ៍ផ្លូវទឹកអាស៊ាន-ឥណ្ឌាលើកដំបូងបានបើកធ្វើឡើងន |
-| ✅ | radar | r245c76695c (EN) | story card · First ASEAN-India Maritime Tourism Conference Opens in Andam |
-| ✅ | radar | rbced0ea8b3 | story card · ផលលំបាកសេដ្ឋកិច្ចរបស់កម្ពុជាប៉ះពាល់ដល់ពាណិជ្ជកម្មក្នុងតំបន់  |
-| ✅ | radar | rbced0ea8b3 (EN) | story card · Cambodia&#39;s Economic Turmoil Affects Regional Commerce Th |
-| ✅ | radar | r87bafe60e1 | story card · MAS ដំឡើងការប្រុងប្រយ័ត្នផ្នែកសាយប័រ បន្ទាប់ពីមានការលេចធ្លាយ |
-| ✅ | radar | r87bafe60e1 (EN) | story card · MAS Raises Cyber Alert After Data Breaches at UOB Kay Hian a |
-| ✅ | radar | r6093c575a8 | story card · វិទ្យាស្ថានពហុបច្ចេកទេសព្រះកុសុមៈ សម្រេចការធ្វើតេស្ត RPL ជំហ |
-| ✅ | radar | r6093c575a8 (EN) | story card · Preah Kossomak Polytechnic Institute Completes Step 2 RPL Te |
-| ✅ | radar | r7e9656b98f | story card · កម្ពុជារៀបចំឯកសារសង្ក្រាន្ត និងម្ហូបអាហារខ្មែរ សម្រាប់ស្នើសុ |
-| ✅ | radar | r7e9656b98f (EN) | story card · Cambodia Prepares Sankranta and Khmer Cuisine Dossiers for U |
-| ✅ | radar | r80c624f9c8 | story card · នេប៉ាល់ធ្វើការផ្គូផ្គង DNA លើកដំបូងលើជនរងគ្រោះដោយទឹកជំនន់កាល |
-| ✅ | radar | r80c624f9c8 (EN) | story card · Nepal Makes First DNA Matches of August Flood Victims |
-| ✅ | radar | r6edb4801a3 | story card · សម្តេចតេជោ ហ៊ុន សែន ថ្លែងកោតសរសើររាជរដ្ឋាភិបាលកម្ពុជា និងក្រ |
-| ✅ | radar | r6edb4801a3 (EN) | story card · Samdech Techo Hun Sen Commends Royal Government of Cambodia  |
-| ✅ | radar | rdfe1b82f95 | story card · សម្តេចតេជោ ហ៊ុន សែន អញ្ជើញដឹកនាំកិច្ចប្រជុំព្រឹទ្ធសភាដើម្បីព |
-| ✅ | radar | rdfe1b82f95 (EN) | story card · Samdech Techo Hun Sen Leads Senate Meetings to Review Agenda |
-| ✅ | radar | r799a50154d | story card · ក្រុមហ៊ុន ARIDGE ធ្វើការហោះហើរលើកដំបូងនៅអាស៊ីអាគ្នេយ៍ក្នុងកោ |
-| ✅ | radar | r799a50154d (EN) | story card · ARIDGE Makes First Southeast Asian Flight in Bali and Signs  |
-| ✅ | radar | r13f06be711 | story card · វៀតណាម និងសិង្ហបុរី ប្តេជ្ញាពង្រឹងដៃគូយុទ្ធសាស្ត្រគ្រប់ជ្រុង |
-| ✅ | radar | r13f06be711 (EN) | story card · Vietnam and Singapore Pledge to Deepen Comprehensive Strateg |
-| ✅ | radar | r1f0de352b3 | story card · រដ្ឋមន្ត្រី ក្រសួងការងារ និងបណ្តុះបណ្តាលវិជ្ជាជីវៈ ជួបពិភាក្ |
-| ✅ | radar | r1f0de352b3 (EN) | story card · Minister of Ministry of Labour and Vocational Training Meets |
-| ✅ | radar | r0ff399d900 | story card · ធនាគារកណ្តាលឥណ្ឌូណេស៊ី បន្តស្ថិតក្នុងទីផ្សារដើម្បីរក្សាស្ថិរ |
-| ✅ | radar | r0ff399d900 (EN) | story card · Indonesia Central Bank Remains in Market to Stabilise Rupiah |
-| ✅ | radar | r032ee6f61d | story card · ក្រសួងការងារ និងបណ្តុះបណ្តាលវិជ្ជាជីវៈ៖ កម្មករ ១ពាន់នាក់នៅរោ |
-| ✅ | radar | r032ee6f61d (EN) | story card · Ministry of Labour and Vocational Training states 1 thousand |
-| ✅ | radar | r89493e8c46 | story card · ក្រុមហ៊ុនអាកាសចរណ៍ Delta ប្រកាសបើកជើងហោះហើរត្រង់ប្រចាំថ្ងៃ រ |
-| ✅ | radar | r89493e8c46 (EN) | story card · Delta Air Lines to Launch Daily Nonstop Seattle-Singapore Fl |
-| ✅ | radar | rd337d6e1c7 | story card · ប្រទេសនេប៉ាល់ប្រកាសថាមនុស្សរាប់ពាន់នាក់ដែលបាត់ខ្លួនក្នុងទឹកជ |
-| ✅ | radar | rd337d6e1c7 (EN) | story card · Nepal Declares Missing People from August Floods Dead |
-| ✅ | radar | r3dd420554c | story card · រដ្ឋមន្ត្រី ប៉េង ពោធិ៍នា អញ្ជើញចូលរួមកិច្ចប្រជុំរដ្ឋមន្ត្រីដ |
-| ✅ | radar | r3dd420554c (EN) | story card · Minister Peng Ponea Attends 32nd ASEAN Transport Ministers M |
-| ✅ | radar | r39b481665e | story card · កម្ពុជាធ្វើជាម្ចាស់ផ្ទះរៀបចំមហាសន្និបាតធុរជនចិនទៀជីវពិភពលោកល |
-| ✅ | radar | r39b481665e (EN) | story card · Cambodia Hosts 11th World Teochew Businessmen Convention and |
-| ✅ | radar | r75040ec8e1 | story card · កម្ពុជារឹបអូសនាវា ៣ គ្រឿងដែលដឹកទំនិញកូរ៉េខាងជើង |
-| ✅ | radar | r75040ec8e1 (EN) | story card · Cambodia Seizes 3 Vessels Carrying North Korean Cargo |
-| ✅ | radar | ra2ab52f01c | story card · គណៈប្រតិភូ និងវិនិយោគិនចិនធ្វើទស្សនកិច្ចសិក្សាអំពីសក្តានុពលវ |
-| ✅ | radar | ra2ab52f01c (EN) | story card · Chinese Delegation and Investors Conduct Study Visit on Inve |
-| ✅ | radar | r6cdf45ded7 | story card · ក្រុមហ៊ុនអាកាសចរណ៍ SAS និង Bangkok Airways ចុះកិច្ចព្រមព្រៀង |
-| ✅ | radar | r6cdf45ded7 (EN) | story card · SAS and Bangkok Airways Partner on Codeshare Flights to Thai |
-| ✅ | radar | rad4a02d6d3 | story card · ប្រទេសថៃរំលឹកឱ្យនិយោជក និងពលករចំណាកស្រុកបន្តអាជ្ញាប័ណ្ណធ្វើក |
-| ✅ | radar | rad4a02d6d3 (EN) | story card · Thailand Urges Employers and Migrant Workers to Renew Permit |
-| ✅ | radar | r6ec1cd1008 | story card · ADB អនុម័តប្រាក់កម្ចី $52.2 million ដើម្បីសាងសង់ និងលើកកម្ពស |
-| ✅ | radar | r6ec1cd1008 (EN) | story card · ADB Approves $52.2 Million Loan to Build and Upgrade Hospita |
-| ✅ | radar | r1c2dd91c0d | story card · អ្នកវិនិយោគដ៏ល្បីល្បាញ Warren Buffett ទទួលមរណភាពក្នុងជន្មាយុ |
-| ✅ | radar | r1c2dd91c0d (EN) | story card · Legendary Investor Warren Buffett Dies at Age 96 |
 | ✅ | Bang Sport Daily | bsd-20261208-svay-hanoi | story card · ធ្លាក់ចេញពីអាស៊ី តែនៅមានភារកិច្ចក្នុងពានអាស៊ាន៖ ហេតុអ្វីការប |
 | ✅ | Bang Sport Daily | bsd-20261208-svay-hanoi (EN) | story card · Out of Asia, still in ASEAN: why Thursday in Hanoi matters f |
 | ✅ | Bang Sport Daily | bsd-20261206-crown-svay | story card · ឆ្លងវគ្គនៅអាស៊ី តែលំបាកក្នុងលីគ៖ ហេតុអ្វីភ្នំពេញក្រោន និងព្រ |
 | ✅ | Bang Sport Daily | bsd-20261206-crown-svay (EN) | story card · Through in Asia, struggling at home: why Phnom Penh Crown an |
-| ✅ | reader post | u22 | video frame / words card · #ស្ងាត់របររកស៊ី — P Garuda Mak |
-| ✅ | reader post | u21 | video frame / words card · TOP 5 CHEAPEST PLACES TO LIVE IN THE WORLD IN 2027 Vietnam l |
-| ✅ | reader post | u20 | video frame / words card · #Worldbank #សេដ្ឋកិច្ចកម្ពុជា — P Garuda Mak |
-| ✅ | reader post | u19 | video frame / words card · ប្រភព RFI៖​ ធនាគារពិភពលោកបានព្យាករថា កំណើនសេដ្ឋកិច្ចកម្ពុជាន |
-| ✅ | reader post | u18 | video frame / words card · ប្រភព RFI៖ នៅថ្ងៃទី៩ ខែធ្នូ ឆ្នាំ២០២៦ លោកនាយករដ្ឋមន្រ្តី ហ៊ុ |
-| ✅ | reader post | u17 | video frame / words card · #ស្វាយចន្ទី #វិនិយោគនិងពាណិជ្ជកម្ម — P Garuda Mak |
-| ✅ | reader post | u16 | video frame / words card · #លុយដំបូងដាក់ស៊ុមទុក — P Garuda Mak |
-| ✅ | reader post | u15 | video frame / words card · #បច្ចេកវិទ្យា Super AI — P Garuda Mak |
-| ✅ | reader post | u14 | video frame / words card · #គុនខ្មែរ ពេជ្រ សម្បត្តិ — Oudom Puthireach |
-| ✅ | reader post | u13 | video frame / words card · ប្រភព CNC៖ កម្ពុជា អនុម័តលើគម្រោងវិនិយោគថាមពលខ្យល់ថ្មីមួយទៀត |
-| ✅ | reader post | u12 | video frame / words card · Declan Rice extent contract for becoming the highest-paid in |
-| ✅ | reader post | u11 | video frame / words card · OpenAI — P Garuda Mak |
-| ✅ | reader post | u10 | video frame / words card · CPL-Life Vs Svay Rieng #Sport #CPL #CambodiaFootball — Oudom |
-| ✅ | reader post | u9 | video frame / words card · The goat, Lionel Messi #Sport #football #Messi #Goat #bangsp |
-| ✅ | reader post | u8 | video frame / words card · គូរពិសេសយប់ល្ងាចនេះ នៅCPL — Oudom Puthireach |
-| ✅ | reader post | u7 | video frame / words card · ព្រួតដុតគ្នាក្នុងព្រឹទ្ធសភាអាមេរិក — P Garuda Mak |
-| ✅ | reader post | u4 | video frame / words card · លីគកំពូលកម្ពុជាអាចក្លាយជាលីគម៉ាឡេស៊ី ប្រសិនបើថ្នាក់លើលីគព្រម |
-| ✅ | reader post | u3 | video frame / words card · #កសិកម្ម — P Garuda Mak |
-| ✅ | reader post | u1 | YouTube picture · Oudom Puthireach · ខ្មែរ-អាស៊ី |
+| ✅ | reader post | u148 | uploaded photo · #Football #CPL — P Garuda Mak |
+| ✅ | reader post | u147 | uploaded photo · #HardWork — P Garuda Mak |
+| ✅ | reader post | u146 | uploaded photo · #AngkorWat #SiemReap #VisitCambodia — P Garuda Mak |
+| ✅ | reader post | u145 | uploaded photo · #Idea #JohnFKennedy — P Garuda Mak |
+| ✅ | reader post | u144 | uploaded photo · #SeaFestival #Sihanoukville #VisitCambodia — P Garuda Mak |
+| ✅ | reader post | u143 | uploaded photo · #TonlesapLake #AngkorWat #SiemReap #VisitCambodia — P Garuda |
+| ✅ | reader post | u142 | uploaded photo · #Football #CPL — P Garuda Mak |
+| ✅ | reader post | u141 | uploaded photo · #VisakhaFC #Football #CPL #Cambodia — P Garuda Mak |
+| ✅ | reader post | u140 | uploaded photo · #Sihanoukville #VisitCambodia — P Garuda Mak |
+| ✅ | reader post | u137 | uploaded photo · #អប់រំ ប្រភព ព្រះខ័ន៖ 🎥ឯកឧត្តម ខៀវ កាញារីទ្ធ៖ ជំនួសឲ្យការមើល |
+| ✅ | reader post | u136 | uploaded photo · #BookExibition #Reading #Cambodia — P Garuda Mak |
+| ✅ | reader post | u135 | uploaded photo · #CitySightseeing #AngkorWat #SiemReap #VisitCambodia — P Gar |
+| ✅ | reader post | u134 | uploaded photo · #Peace #SlowLife #Kampot #VisitCambodia — P Garuda Mak |
+| ✅ | reader post | u133 | uploaded photo · #Sunset #AngkorWat #SiemReap #VisitCambodia — P Garuda Mak |
+| ✅ | reader post | u132 | uploaded photo · #WalkStreet #Battambang #VisitCambodia — P Garuda Mak |
+| ✅ | reader post | u131 | uploaded photo · #SeaFestival #Sihanoukville #Cambodia — P Garuda Mak |
+| ✅ | reader post | u130 | uploaded photo · #VisakhaFC #Football #CPL #VisitCambodia #កីឡា — P Garuda Ma |
+| ✅ | reader post | u129 | uploaded photo · #WestMebon #AngkorWat #SiemReap #VisitCambodia — P Garuda Ma |
+| ✅ | reader post | u128 | uploaded photo · #PhnomPenh #VisitCambodia — P Garuda Mak |
+| ✅ | reader post | u127 | uploaded photo · Source KPT: First Direct Prague-Sihanoukville Flight to Arri |
+| ✅ | reader post | u126 | uploaded photo · #PrinceIsland #Sihanoukville #VisitCambodia — P Garuda Mak |
+| ✅ | reader post | u125 | uploaded photo · #SeaFestival #Sihanoukville #VisitCambodia — P Garuda Mak |
+| ✅ | reader post | u124 | uploaded photo · #SeaFestival #Sihanoukville #CoastalProvinces #VisitCambodia |
+| ✅ | reader post | u123 | uploaded photo · #SongTittle #OnceGettingOld #AngkorWat #SiemReap #VisitCambo |
+| ✅ | reader post | u122 | uploaded photo · #SeaFestival #Sihanoukville #CoastalProvinces #VisitCambodia |
+| ✅ | reader post | u121 | uploaded photo · #SeaFestival #Sihanoukville #CoastalProvinces #BeautifulBeac |
+| ✅ | reader post | u120 | uploaded photo · #BucketLisy #AngkorWat #SiemReap #VisitCambodia — P Garuda M |
+| ✅ | reader post | u119 | uploaded photo · #Sunset #AngkorWat #SiemReap #VisitCambodia Wow — P Garuda M |
+| ✅ | reader post | u116 | uploaded photo · #KohRong #KohKong #VisitCambodia — P Garuda Mak |
+| ✅ | reader post | u115 | uploaded photo · #Freestyles #AndrewHenderson #VisitCambodia #Football — P Ga |
+| ✅ | reader post | u114 | uploaded photo · #SmallBiz #SiemReaperTour #SiemReap #VisitCambodia — P Garud |
+| ✅ | reader post | u113 | uploaded photo · #ភ្នំល្អាង #CaveMountain #Kampot #VisitCambodia — P Garuda M |
+| ✅ | reader post | u112 | uploaded photo · #Bakheng #AngkorWat #SiemReap #VisitCambodia — P Garuda Mak |
+| ✅ | reader post | u111 | uploaded photo · #Beach #Sihanoukville #VisitCambodia — P Garuda Mak |
+| ✅ | reader post | u110 | uploaded photo · #Bayon #AngkorWat #SiemReap #VisitCambodia — P Garuda Mak |
+| ✅ | reader post | u108 | uploaded photo · #ក្លោងទ្វារឆ្នាំងដី #GateToAngkorThom #AngkorWat #SiemReap # |
+| ✅ | reader post | u106 | uploaded photo · #អវភិវឌ្ឍជំនាញ #ការងារ #អប់រំ — សកលភាវូបនីយកម្ម |
+| ✅ | reader post | u105 | uploaded photo · #Bayon #VisitCambodia #SiemReap #AngkorWat — P Garuda Mak |
+| ✅ | reader post | u104 | uploaded photo · #WalkStreet #PhnomPenh #VisitCambodia — P Garuda Mak |
+| ✅ | reader post | u103 | uploaded photo · #BoatTour #KampongPhluk #VisitCambodia #SiemReap #AngkorWat  |
+| ✅ | reader post | u102 | uploaded photo · #Itinerary #VisitCambodia #SiemReap #AngkorWat — P Garuda Ma |
+| ✅ | reader post | u101 | uploaded photo · #AngkorWat #VisitCambodia #SiemReap — P Garuda Mak |
+| ✅ | reader post | u99 | uploaded photo · #SunRise #AngkorWat #VisitCambodia #SiemReap — P Garuda Mak |
+| ✅ | reader post | u98 | uploaded photo · #BeatifulHazy #SunRise #PhnomPenh #Cambodia — P Garuda Mak |
+| ✅ | reader post | u97 | uploaded photo · #Kampot #Sihanoukville #PhnomPenh #VisitCambodia #SiemReap — |
+| ✅ | reader post | u96 | uploaded photo · #KohSdach #KohKong #VisitCambodia — P Garuda Mak |
+| ✅ | reader post | u95 | uploaded photo · #Rangking #Hotel #PhnomPenh #Cambodia — P Garuda Mak |
+| ✅ | reader post | u94 | uploaded photo · #VisitCambodia — P Garuda Mak |
+| ✅ | reader post | u93 | uploaded photo · #KunKhmer #PechSambath — P Garuda Mak |
+| ✅ | reader post | u92 | uploaded photo · #KohRong #Sihanoukville #VisitCambodia — P Garuda Mak |
+| ✅ | reader post | u91 | uploaded photo · #AngkorWat #SiemReap #VisitCambodia — P Garuda Mak |
+| ✅ | reader post | u90 | uploaded photo · #SiemReap #VisitCambodia — P Garuda Mak |
+| ✅ | reader post | u89 | uploaded photo · #ផ្ទះខ្មែរ #ទេសចរណ៍ក្នុងស្រុក #រចនាបថខ្មែរ #កម្ពុជា — សកលភាវ |
+| ✅ | reader post | u88 | uploaded photo · ប្រភព KNN News Cambodia៖ កម្ពុជា នឹងមានលទ្ធភាពចម្រាញ់ប្រេងកា |
+| ✅ | reader post | u87 | uploaded photo · #K1 #WORLDMAX2026 #YOKOHAMABUNTAI #KunKhmer #LornPanha #Japa |
+| ✅ | reader post | u86 | uploaded photo · #MichaelBlackson #DarionKo #TharothSam #KunKhmer #VisitCambo |
+| ✅ | reader post | u85 | uploaded photo · #Expartlife #RetireAbroad #Cambodia #ជនបរទេស #ស្រុកខ្មែរ — ស |
+| ✅ | reader post | u84 | uploaded photo · #CC-Times #DominicWilliams #BrittishAmbassador #TechoAirport |
+| ✅ | reader post | u82 | uploaded photo · #Village23 #RongSonloem #Sihanoukville #KohKong #VisitCambod |
+| ✅ | reader post | u80 | uploaded photo · #LawrenceWong #GameOfThrones #GeopoliticalRivalry Source: Th |
+| ✅ | reader post | u79 | uploaded photo · #MessageFromAFan #AngkorWat #SiemReap #Cambodia #Laoclassics |
+| ✅ | reader post | u78 | uploaded photo · #WhyAngkorWatFaceToTheWest #AngkorWat #SiemReap #Cambodia —  |
+| ✅ | reader post | u77 | uploaded photo · #លំបាកតែមិនដាច់ខ្យល់ #ស្រួលពេកដាច់ខ្យល់យ៉ាប់ទាំងអស់គ្នា — P  |
+| ✅ | reader post | u76 | uploaded photo · #ElephantMountain #KampongTrach #Kampot #VisitCambodia — P G |
+| ✅ | reader post | u75 | uploaded photo · #TechoAirport #SiemReap #Aviation #Cambodia — P Garuda Mak |
+| ✅ | reader post | u74 | uploaded photo · #AngkorWat #SiemReap #VisitCambodia — P Garuda Mak |
+| ✅ | reader post | u73 | uploaded photo · #SunRise #AngkorWat #SiemReap #VisitCambodia — P Garuda Mak |
+| ✅ | reader post | u72 | uploaded photo · #SandWhiteBeach #KohRong #Sihanoukville — P Garuda Mak |
+| ✅ | reader post | u71 | uploaded photo · #Cambodia #PlansUS$40Million #TourismRecovery #Budgetfor2027 |
+| ✅ | reader post | u70 | uploaded photo · #PeopleGartherToSeeSunset #KohPen #KampongCham #VisitCambodi |
+| ✅ | reader post | u69 | uploaded photo · #sunset #AngkorWat #SiemReap #VisitCambodia — P Garuda Mak |
+| ✅ | reader post | u68 | uploaded photo · #WomenDrivers #AngkorWat #SiemReap #VisitCambodia — P Garuda |
+| ✅ | reader post | u67 | uploaded photo · #KohHan #StungTreng #VisitCambodia — P Garuda Mak |
+| ✅ | reader post | u66 | uploaded photo · #Waterfall #MuontainSea #Mondulkiri #VisitCambodia — P Garud |
+| ✅ | reader post | u65 | uploaded photo · #Hospitality #SiemReap #VisitCambodia — P Garuda Mak |
+| ✅ | reader post | u64 | uploaded photo · #អំណត់តស៊ូ #ភាពក្រីក្រ #ការអប់រំ — P Garuda Mak |
+| ✅ | reader post | u63 | uploaded photo · #Mondulkiri #VisitCambodia — P Garuda Mak |
+| ✅ | reader post | u61 | uploaded photo · #MountainSea #Mondulkiri #VisitCambodia — P Garuda Mak |
+| ✅ | reader post | u60 | uploaded photo · #KohHan #Kratie #MekongRiver #VisitCambodia — P Garuda Mak |
+| ✅ | reader post | u57 | uploaded photo · #TadaWaterfall #Kampot #VisitCambodia — P Garuda Mak |
+| ✅ | reader post | u56 | uploaded photo · #ប្រាសាទមេបុណ្យ — P Garuda Mak |
+| ✅ | reader post | u55 | uploaded photo · #KohRong #VisitCambodia — P Garuda Mak |
+| ✅ | reader post | u54 | uploaded photo · #Cambodia #AngkorWat — P Garuda Mak |
+| ✅ | reader post | u53 | uploaded photo · #VisitCambodia — P Garuda Mak |
+| ✅ | reader post | u52 | uploaded photo · #VisitCambodia — P Garuda Mak |
+| ✅ | reader post | u49 | uploaded photo · #សេដ្ឋកិច្ច — សកលភាវូបនីយកម្ម |
+| ✅ | reader post | u48 | uploaded photo · #Persistence #Discipline — សកលភាវូបនីយកម្ម |
+| ✅ | reader post | u47 | uploaded photo · មីជាតិ — សកលភាវូបនីយកម្ម |
+| ✅ | reader post | u46 | uploaded photo · G20 Summit, speech of Mr. Wong, Singapore PM — សកលភាវូបនីយកម |
+| ✅ | reader post | u44 | uploaded photo · Living life for foreigners in Kampot, Cambodia — សកលភាវូបនីយ |
+| ✅ | reader post | u43 | uploaded photo · Angkor Wat pass — សកលភាវូបនីយកម្ម |
+| ✅ | reader post | u42 | uploaded photo · កម្តៅសីតុណ្ហភាពនៅកម្ពុជា — P Garuda Mak |
+| ✅ | reader post | u41 | uploaded photo · #សង្គមឈឺ — P Garuda Mak |
+| ✅ | reader post | u39 | uploaded photo · ទឹកធ្លាក់ស្រែអំពិល — P Garuda Mak |
+| ✅ | reader post | u38 | uploaded photo · 2026 G20 Summit — សកលភាវូបនីយកម្ម |
+| ✅ | reader post | u37 | uploaded photo · Get to know me, your Miss Earth Cambodia 2026! 🫶🏽 I am so ho |
+| ✅ | reader post | u36 | uploaded photo · #Cambodia #products — P Garuda Mak |
+| ✅ | reader post | u35 | uploaded photo · #Welcome — P Garuda Mak |
+| ✅ | reader post | u34 | uploaded photo · #innovation — P Garuda Mak |
+| ✅ | reader post | u30 | uploaded photo · #AI — P Garuda Mak |
+| ✅ | reader post | u29 | uploaded photo · ផ្ទុះរោងចក្រផលិតអាវុធ៖ អាជ្ញាធរបើកការស៊ើបអង្កេតដើម្បីកំណត់ថា |
+| ✅ | reader post | u28 | uploaded photo · China humanoid — P Garuda Mak |
+| ✅ | reader post | u27 | uploaded photo · #robot #humaniodarmy — សកលភាវូបនីយកម្ម |
+| ✅ | reader post | u25 | uploaded photo · #JensenHaung #AI — P Garuda Mak |
+| ✅ | reader post | u24 | uploaded photo · #StevenBarttlet #AI — សកលភាវូបនីយកម្ម |
+| ✅ | reader post | u23 | uploaded photo · #Asean — សកលភាវូបនីយកម្ម |
+| ✅ | reader post | u22 | uploaded photo · #ស្ងាត់របររកស៊ី — P Garuda Mak |
+| ✅ | reader post | u21 | uploaded photo · TOP 5 CHEAPEST PLACES TO LIVE IN THE WORLD IN 2027 Vietnam l |
+| ✅ | reader post | u20 | uploaded photo · #Worldbank #សេដ្ឋកិច្ចកម្ពុជា — P Garuda Mak |
+| ✅ | reader post | u19 | uploaded photo · ប្រភព RFI៖​ ធនាគារពិភពលោកបានព្យាករថា កំណើនសេដ្ឋកិច្ចកម្ពុជាន |
+| ✅ | reader post | u18 | uploaded photo · ប្រភព RFI៖ នៅថ្ងៃទី៩ ខែធ្នូ ឆ្នាំ២០២៦ លោកនាយករដ្ឋមន្រ្តី ហ៊ុ |
+| ✅ | reader post | u17 | uploaded photo · #ស្វាយចន្ទី #វិនិយោគនិងពាណិជ្ជកម្ម — P Garuda Mak |
+| ✅ | reader post | u16 | uploaded photo · #លុយដំបូងដាក់ស៊ុមទុក — P Garuda Mak |
+| ✅ | reader post | u15 | uploaded photo · #បច្ចេកវិទ្យា Super AI — P Garuda Mak |
+| ✅ | reader post | u14 | uploaded photo · #គុនខ្មែរ ពេជ្រ សម្បត្តិ — Oudom Puthireach |
+| ✅ | reader post | u13 | uploaded photo · ប្រភព CNC៖ កម្ពុជា អនុម័តលើគម្រោងវិនិយោគថាមពលខ្យល់ថ្មីមួយទៀត |
+| ✅ | reader post | u12 | uploaded photo · Declan Rice extent contract for becoming the highest-paid in |
+| ✅ | reader post | u11 | uploaded photo · OpenAI — P Garuda Mak |
+| ✅ | reader post | u10 | uploaded photo · CPL-Life Vs Svay Rieng #Sport #CPL #CambodiaFootball — Oudom |
+| ✅ | reader post | u9 | uploaded photo · The goat, Lionel Messi #Sport #football #Messi #Goat #bangsp |
+| ✅ | reader post | u8 | uploaded photo · គូរពិសេសយប់ល្ងាចនេះ នៅCPL — Oudom Puthireach |
+| ✅ | reader post | u7 | uploaded photo · ព្រួតដុតគ្នាក្នុងព្រឹទ្ធសភាអាមេរិក — P Garuda Mak |
+| ✅ | reader post | u4 | uploaded photo · លីគកំពូលកម្ពុជាអាចក្លាយជាលីគម៉ាឡេស៊ី ប្រសិនបើថ្នាក់លើលីគព្រម |
+| ✅ | reader post | u3 | uploaded photo · #កសិកម្ម — P Garuda Mak |
+| ✅ | reader post | u1 | YouTube picture · Oudom Puthireach · តាព្រហ្ម ខ្មែរ-អាស៊ី |
