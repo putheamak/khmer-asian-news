@@ -1294,3 +1294,12 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Photos: a deal's photo is public only while the deal is live (uploads.post_id = -deal id); waiting photos only signed.
 - Server: table deals, GET /api/deals (?which=live|mine|review), POST /api/deals, POST /api/deals/<id> {approve|remove|sold}.
   Tests: server test "deals test page"; tools/local/check_deals.py.
+
+## 21 Dec 23:14 (Mak) — deals on the app's front page, PRIVATE (editors only)
+- Home (For you) shows a «ការផ្តល់ជូនជិតអ្នក» strip under the trending strip — ONLY for editors (Mak's accounts) while the
+  deals test runs: up to 12 approved, unexpired deals from /api/deals (photo, «បើកឥឡូវ/បិទ», title, price, Khan), each
+  linking to taprom.com/deals/#d<id>, «មើលទាំងអស់ ›» to /deals/, a gold «ឯកជន · មានតែអ្នកឃើញ» tag. The left menu has
+  «ការផ្តល់ជូន» → /deals/ for editors only (not in the phone's bottom bar). Readers and members see nothing.
+  To open it to everyone later: remove the `ME.editor` checks in dealsStripHTML() and dealsNav (ask Mak first).
+  Note: the /deals/ page itself stays reachable by its link (sellers need it), not listed by Google.
+- Check: tools/local/check_deals_home.py (after check_deals.py).

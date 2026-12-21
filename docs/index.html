@@ -373,6 +373,18 @@ body.byxon .toast{bottom:auto;top:max(64px,calc(env(safe-area-inset-top) + 56px)
 @media(max-width:699px){.byrow{flex-wrap:nowrap!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
  -webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:28px}}
 .mtrend{display:none}
+.dls{padding:12px 0 14px;border-bottom:1px solid var(--line)}
+.dlh{display:flex;align-items:center;gap:4px 8px;margin:0 16px 10px;flex-wrap:wrap}.dlh h3{margin:0;font-size:16px;flex:1 1 auto;min-width:0;white-space:nowrap}.dlh .dlpriv{order:3}
+.dlh a{font-size:13px;font-weight:700;text-decoration:none;color:var(--blue)}
+.dlpriv{flex-basis:100%;max-width:max-content;font-size:11px;font-weight:700;background:var(--gold);color:#6b4e00;padding:2px 8px;border-radius:999px}
+.dlrow{display:flex;gap:10px;overflow-x:auto;padding:0 16px 2px;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}.dlrow::-webkit-scrollbar{display:none}
+.dlc{flex:0 0 168px;scroll-snap-align:start;display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;padding-bottom:10px}
+.dlc:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.dlp{position:relative;display:block;aspect-ratio:4/3;background:var(--blue2)}.dlp img{width:100%;height:100%;object-fit:cover;display:block}
+.dlo{position:absolute;top:6px;left:6px;font-size:11px;font-weight:700;background:#0d7a3e;color:#fff;padding:1px 8px;border-radius:999px}.dlo.off{background:#5b6378}
+.dlt{padding:6px 10px 0;font-size:14px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dlr{padding:0 10px;color:var(--red);font-size:15px}.dlc small{padding:0 10px;color:var(--mute);font-size:12px}
+.dle{margin:0;color:var(--mute);font-size:14px}
 @media(max-width:1100px){
  .mtrend{display:block;padding:12px 0 14px;border-bottom:1px solid var(--line)}
  .mtrend h3{display:flex;gap:6px;align-items:center;margin:0 16px 10px;font-size:16px}
@@ -2419,7 +2431,7 @@ function feedHTML(ps){if(BOOTING)return skeletonHTML();const key=[view,feed,topi
  if(view!=="saved")items.sort(feed==="latest"?(a,b)=>b.ts-a.ts:(a,b)=>b.score-a.score);
  if(head0)items.unshift(head0);
  const all=items.map(x=>x.h);MORE=all.slice(PAGE);
- const mt=(view==="home"||view==="feeds")&&(q||topicF)?ctxBarHTML():view==="home"&&feed==="foryou"&&!q&&!topicF?mtrendHTML():"";
+ const mt=(view==="home"||view==="feeds")&&(q||topicF)?ctxBarHTML():view==="home"&&feed==="foryou"&&!q&&!topicF?mtrendHTML()+dealsStripHTML():"";
  const moreEl=`<div id="more" class="more" aria-hidden="true">${skeletonHTML(1)}</div>`;if(!all.length&&uWaiting())return moreEl;
  return all.length?mt+all.slice(0,PAGE).map(H).join("")+(MORE.length||(oldWaiting()||uWaiting())&&view!=="saved"?`<div id="more" class="more" aria-hidden="true">${skeletonHTML(1)}</div>`:""):`<p class="empty">${esc(view==="saved"?t("savedNone"):q?t("noResult"):t("none"))}</p>`}
 // For you: what matters more comes first: our own stories, stories many outlets cover, the topics you like or save,
@@ -2431,6 +2443,21 @@ let _love=null;
 let trendAll=false;function trendScore(p){return Math.min(p.n||0,10)-(p.hrs||0)/8}
 function trendList(){return POSTS.filter(p=>(!p.lang||p.lang===lang)&&p.acc!=="news"&&p.hrs<=48&&!(p.key&&FLAGS[p.key]==="removed")).sort((a,b)=>trendScore(b)-trendScore(a))}
 // Phones and tablets (no right column, Mak 12 Dec): the trending stories as a row of cards to swipe, top of "For you"
+/* 21 Dec (Mak): DEALS on the front page — PRIVATE: only editors see it while it is tested with real sellers. The deals
+   come from the separate test page taprom.com/deals/ (approved, not expired). Remove the editor check to open it to all. */
+let DEALS=null,DEALSAT=0;
+function dealsStripHTML(){if(!(ME&&ME.editor))return "";
+ if(Date.now()-DEALSAT>300000){DEALSAT=Date.now();fetch(API+"/api/deals").then(r=>r.ok?r.json():null).then(j=>{if(!j)return;const had=DEALS;DEALS=(j.deals||[]).filter(d=>d.expires>Date.now()/1000);
+  if(JSON.stringify(had&&had.map(d=>d.id))!==JSON.stringify(DEALS.map(d=>d.id))&&view==="home"&&!thread)render()}).catch(()=>{})}
+ const km=lang==="km",ds=DEALS||[];
+ const kh=new Date(Date.now()+7*3600e3),nowM=kh.getUTCHours()*60+kh.getUTCMinutes();
+ const open=h=>{const m=String(h||"").match(/(\d{1,2})[:.](\d{2})\s*[-–—]\s*(\d{1,2})[:.](\d{2})/);if(!m)return null;const a=+m[1]*60+ +m[2],b=+m[3]*60+ +m[4];return a<=b?nowM>=a&&nowM<b:nowM>=a||nowM<b};
+ const cards=ds.slice(0,12).map(d=>{const o=open(d.hours);return `<a class="dlc" href="/deals/#d${d.id}">
+  <span class="dlp">${d.photo?`<img src="${esc(mediaURL(d.photo))}" alt="" loading="lazy">`:""}${o===null?"":`<span class="dlo${o?"":" off"}">${km?(o?"បើកឥឡូវ":"បិទ"):(o?"Open now":"Closed")}</span>`}</span>
+  <span class="dlt">${esc(d.title)}</span><b class="dlr">${esc(d.price)}</b><small>${esc(d.area)}</small></a>`}).join("");
+ return `<section class="dls" aria-label="${km?"ការផ្តល់ជូនជិតអ្នក":"Deals near you"}"><div class="dlh"><h3>${km?"ការផ្តល់ជូនជិតអ្នក":"Deals near you"}</h3>
+  <span class="dlpriv">${km?"ឯកជន · មានតែអ្នកឃើញ":"Private · only you see this"}</span><a href="/deals/">${km?"មើលទាំងអស់ ›":"See all ›"}</a></div>
+  <div class="dlrow">${cards||`<p class="dle">${km?"មិនទាន់មានការផ្តល់ជូនទេ។":"No deals yet."} <a href="/deals/">${km?"ផុសការផ្តល់ជូន ›":"Post a deal ›"}</a></p>`}</div></section>`}
 function mtrendHTML(){const tr=trendList().slice(0,8);if(tr.length<3)return "";
  return `<section class="mtrend" aria-label="${esc(t("trending"))}"><h3>${ic("spark")}${esc(t("trending"))}</h3><div class="mtrow">${tr.map((p,i)=>`<button class="mtc" data-open="${p.id}"><b class="mtn">${i+1}</b><span class="mtt">${esc(ttl(p))}</span><small>${p.n} ${esc(t("outlets"))} · ${esc(p.ts?ago(p.ts*1000):p.hrs+t("h"))}</small></button>`).join("")}</div></section>`}
 function forYou(p){const love=_love||(_love=topicLove());const age=p.ts?(Date.now()/1000-p.ts)/3600:p.hrs;
@@ -2499,7 +2526,8 @@ function render2(){
  try{paintRunCount()}catch(e){}   // 21 Dec: the tab title follows the language
  const items=["home","talk","watch","feeds","bayon","trips","saved"].concat(owner||(ME&&ME.editor)?["mod"]:[]);
  const nav=items.map(k=>`<button class="ni" data-view="${k}" aria-current="${view===k&&!thread}">${svg(k)}<span>${esc(t(k))}</span></button>`).join("");
- document.getElementById("navItems").innerHTML=nav+`<button class="newpost" data-a="newpost" aria-label="${esc(t("pNewPost"))}">${ic("write")}<span>${esc(t("pNewPost"))}</span></button>`;document.getElementById("bottom").innerHTML=nav;   // 14 Dec 23:30 (Mak): Trips also in the phone's bottom bar (7 buttons)
+ const dealsNav=ME&&ME.editor?`<a class="ni" href="/deals/" style="text-decoration:none;color:inherit"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg><span>${lang==="km"?"ការផ្តល់ជូន":"Deals"}</span></a>`:"";   // 21 Dec: private test, editors only
+ document.getElementById("navItems").innerHTML=nav+dealsNav+`<button class="newpost" data-a="newpost" aria-label="${esc(t("pNewPost"))}">${ic("write")}<span>${esc(t("pNewPost"))}</span></button>`;document.getElementById("bottom").innerHTML=nav;   // 14 Dec 23:30 (Mak): Trips also in the phone's bottom bar (7 buttons)
  if(!document.getElementById("fab"))document.body.insertAdjacentHTML("beforeend",`<button class="fab" id="fab" data-a="newpost" aria-label="${esc(t("pNewPost"))}">${ic("write")}</button>`);document.getElementById("fab").setAttribute("aria-label",t("pNewPost"));
  const col=document.getElementById("col");
  if(thread&&UPM[thread]){const a=UPM[thread];

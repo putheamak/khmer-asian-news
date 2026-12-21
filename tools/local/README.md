@@ -7,3 +7,4 @@ Local checks (run in a session sandbox, no internet needed): `python3 tools/loca
 - check_topic_counts.py — «ព័ត៌មានតាមប្រធានបទ» full numbers at once, letter follows the language (20 Dec)
 - check_hash_links.py — #mod opens Moderation for the editor; #… links in an open tab; Back after them (20 Dec)
 - check_deals.py — the separate deals test page: post, approve, buyer's Telegram order link (21 Dec)
+- check_deals_home.py — the private deals strip on Home: editors see it, readers do not (21 Dec)
