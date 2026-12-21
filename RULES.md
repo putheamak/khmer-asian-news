@@ -1265,3 +1265,11 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   Read does not help: since Nov 2025 it no longer returns thumbnail_url (and needs App Review + business verification).
   Privacy page (20 Dec 15:43): Khmer = Mak's wording exactly, English = Claude's draft; live, "Updated 20 December 2026". Web
   Analytics stays on (only people signed in to Mak's Cloudflare account can see its numbers).
+
+## 21 Dec 12:35 (Mak) — brand name: "Taprom · Khmer-Asian Media"
+- RULE: the browser tab follows the reader's language — English site "Taprom · Khmer-Asian Media", Khmer site
+  «តាព្រហ្ម ខ្មែរ-អាស៊ី» (with "(3) …" for a new radar run as before). Google, share previews (og:title, og:site_name on
+  the site and the share server) = "Taprom · Khmer-Asian Media". Installed app: name "Taprom · Khmer-Asian Media",
+  short_name "Taprom" (fits under the icon). Other pages' tabs end with "· តាព្រហ្ម ខ្មែរ-អាស៊ី · Taprom".
+- Not changed (ask Mak): "Khmer-Asian News" still inside page text — the editorial account's English name, the English
+  footer, the radar note, Bayon share text, the Telegram alerts to the editor.

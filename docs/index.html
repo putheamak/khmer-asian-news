@@ -7,9 +7,9 @@
 <link rel="dns-prefetch" href="https://connect.facebook.net"><link rel="dns-prefetch" href="https://www.facebook.com"><link rel="dns-prefetch" href="https://telegram.org">
 <meta name="robots" content="noindex, nofollow">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a2f9e">
-<title>Khmer-Asian News</title>
-<meta property="og:type" content="website"><meta property="og:site_name" content="តាព្រហ្ម ខ្មែរ-អាស៊ី · Khmer-Asian News">
-<meta property="og:title" content="តាព្រហ្ម ខ្មែរ-អាស៊ី · Khmer-Asian News"><meta property="og:description" content="ព័ត៌មានអាស៊ីអាគ្នេយ៍ ជាភាសាខ្មែរ — Southeast Asia news, Khmer first.">
+<title>Taprom · Khmer-Asian Media</title>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Taprom · Khmer-Asian Media">
+<meta property="og:title" content="Taprom · Khmer-Asian Media"><meta property="og:description" content="ព័ត៌មានអាស៊ីអាគ្នេយ៍ ជាភាសាខ្មែរ — Southeast Asia news, Khmer first.">
 <link rel="icon" type="image/png" href="logo-32.png"><link rel="apple-touch-icon" href="icon-192.png"><meta property="og:image" content="https://taprom.com/cards/site.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://connect.facebook.net" crossorigin><link rel="preconnect" href="https://www.facebook.com"><link rel="preconnect" href="https://static.xx.fbcdn.net" crossorigin>
@@ -2293,11 +2293,13 @@ function takeRadar(j){RADAR=j;const have=new Set(POSTS.map(p=>p.id));POSTS=POSTS
    run published, while the reader has not seen that run yet. Seen = Home feed open for 10 s, or one of them opened.
    In the background the small stories file is checked every 5 minutes, so a new run raises the number by itself.
    An installed app also gets the number on its icon where the phone supports it. */
-const TITLE0=document.title;let RUNNEW={at:"",ids:[]},SEENT=null;
+/* 21 Dec (Mak): the tab shows the brand in the reader's language — "Taprom · Khmer-Asian Media" on the English site,
+   «តាព្រហ្ម ខ្មែរ-អាស៊ី» on the Khmer site (Google, share previews and the installed app keep their fixed names). */
+const TITLE_EN="Taprom · Khmer-Asian Media",TITLE_KM="តាព្រហ្ម ខ្មែរ-អាស៊ី";let RUNNEW={at:"",ids:[]},SEENT=null;
 function runCount(j){if(!j||!Array.isArray(j.stories))return;const ids=j.stories.filter(r=>r.published===j.updated&&r.ai&&r.brief_km).map(r=>"r"+r.key);RUNNEW={at:j.updated||"",ids};paintRunCount()}
 function runSeen(){try{return localStorage.getItem("kan_seenrun")||""}catch(e){return ""}}
 function paintRunCount(){const n=RUNNEW.ids.length&&RUNNEW.at&&runSeen()!==RUNNEW.at?RUNNEW.ids.length:0;
- document.title=n?`(${n}) ${TITLE0}`:TITLE0;
+ {const T0=lang==="en"?TITLE_EN:TITLE_KM;document.title=n?`(${n}) ${T0}`:T0}
  try{if(n&&navigator.setAppBadge)navigator.setAppBadge(n).catch(()=>{});else if(!n&&navigator.clearAppBadge)navigator.clearAppBadge().catch(()=>{})}catch(e){}
  clearTimeout(SEENT);if(n&&!document.hidden&&view==="home"&&!thread)SEENT=setTimeout(markRunSeen,10000)}
 function markRunSeen(){if(!RUNNEW.at)return;try{localStorage.setItem("kan_seenrun",RUNNEW.at)}catch(e){}paintRunCount()}
@@ -2494,6 +2496,7 @@ function render2(){
  document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
  document.querySelectorAll("[data-tp]").forEach(el=>el.placeholder=t(el.dataset.tp));
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+ try{paintRunCount()}catch(e){}   // 21 Dec: the tab title follows the language
  const items=["home","talk","watch","feeds","bayon","trips","saved"].concat(owner||(ME&&ME.editor)?["mod"]:[]);
  const nav=items.map(k=>`<button class="ni" data-view="${k}" aria-current="${view===k&&!thread}">${svg(k)}<span>${esc(t(k))}</span></button>`).join("");
  document.getElementById("navItems").innerHTML=nav+`<button class="newpost" data-a="newpost" aria-label="${esc(t("pNewPost"))}">${ic("write")}<span>${esc(t("pNewPost"))}</span></button>`;document.getElementById("bottom").innerHTML=nav;   // 14 Dec 23:30 (Mak): Trips also in the phone's bottom bar (7 buttons)

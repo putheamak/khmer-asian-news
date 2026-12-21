@@ -1557,8 +1557,8 @@ async function shareInfo(req, env, id, en) {
   const site = env.SITE || SITE_DEFAULT;
   const sfx = en ? ".en" : "";
   const info = en
-    ? { title: "Khmer-Asian News", desc: "Southeast Asia news, Khmer first — what Cambodians are talking about, checked against many sources." }
-    : { title: "តាព្រហ្ម ខ្មែរ-អាស៊ី · Khmer-Asian News", desc: "ព័ត៌មានអាស៊ីអាគ្នេយ៍ ជាភាសាខ្មែរ — Southeast Asia news, Khmer first." };
+    ? { title: "Taprom · Khmer-Asian Media", desc: "Southeast Asia news, Khmer first — what Cambodians are talking about, checked against many sources." }
+    : { title: "តាព្រហ្ម ខ្មែរ-អាស៊ី · Taprom", desc: "ព័ត៌មានអាស៊ីអាគ្នេយ៍ ជាភាសាខ្មែរ — Southeast Asia news, Khmer first." };
   info.image = (await cardURL(site, "site" + sfx)) || site + "cards/site.jpg";
   info.site = site;
   let mm, story = null, cardId = null;
@@ -1644,7 +1644,7 @@ async function sharePage(req, env, id) {
   const self = u0.origin + "/s/" + encodeURIComponent(id) + "?" + (en ? "l=en&" : "") + (vq ? "v=" + encodeURIComponent(vq.slice(0, 20)) : "");   // ?v= keeps a new card from Facebook's old copy
   const page = `<!doctype html><html lang="${en ? "en" : "km"}"><head><meta charset="utf-8"><title>${hx(i.title)}</title>
 <meta name="description" content="${hx(i.desc)}">
-<meta property="og:type" content="${i.video ? "video.other" : "article"}">${i.video ? `<meta property="og:video" content="${hx(i.video)}"><meta property="og:video:secure_url" content="${hx(i.video)}"><meta property="og:video:type" content="${/\.webm$/.test(i.video) ? "video/webm" : "video/mp4"}"><meta property="og:video:width" content="720"><meta property="og:video:height" content="1280">` : ""}<meta property="og:site_name" content="តាព្រហ្ម ខ្មែរ-អាស៊ី · Khmer-Asian News">
+<meta property="og:type" content="${i.video ? "video.other" : "article"}">${i.video ? `<meta property="og:video" content="${hx(i.video)}"><meta property="og:video:secure_url" content="${hx(i.video)}"><meta property="og:video:type" content="${/\.webm$/.test(i.video) ? "video/webm" : "video/mp4"}"><meta property="og:video:width" content="720"><meta property="og:video:height" content="1280">` : ""}<meta property="og:site_name" content="Taprom · Khmer-Asian Media">
 <meta property="og:locale" content="${en ? "en_US" : "km_KH"}"><meta property="og:url" content="${hx(self)}">
 <meta property="og:title" content="${hx(i.title)}"><meta property="og:description" content="${hx(i.desc)}">
 <meta property="og:image" content="${hx(i.image)}">${i.image.includes("/cards/")||i.card?'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">':""}

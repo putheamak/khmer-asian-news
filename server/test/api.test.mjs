@@ -348,7 +348,7 @@ test("share links: preview cards for Facebook/Telegram, people go straight to th
   const bsd = await fetch(`${BASE}/s/bsd-20261206-crown-svay`, { headers: { "User-Agent": "Mozilla/5.0" }, redirect: "manual" });
   assert.equal(bsd.headers.get("location"), "https://taprom.com/#sbsd-20261206-crown-svay");
   const tg = await (await fetch(`${BASE}/s/nothing-here`, { headers: { "User-Agent": "TelegramBot (like TwitterBot)" } })).text();
-  assert.match(tg, /og:title" content="តាព្រហ្ម ខ្មែរ-អាស៊ី · Khmer-Asian News"/);   // unknown id: the site's own card
+  assert.match(tg, /og:title" content="តាព្រហ្ម ខ្មែរ-អាស៊ី · Taprom"/);   // unknown id: the site's own card
 });
 
 test("reader post share card: the writer uploads it, Facebook gets it, others cannot replace it", async () => {
