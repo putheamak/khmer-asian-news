@@ -1,11 +1,242 @@
 {
-  "updated": "2026-12-21T07:48:57+00:00",
+  "updated": "2026-12-21T11:49:16+00:00",
   "stories": [
+    {
+      "key": "bc51e3d124",
+      "lang": "en",
+      "title": "Weather agency seeds clouds hoping to limit floods, landslides",
+      "outlets": 3,
+      "topics": [
+        "people"
+      ],
+      "countries": [
+        "indonesia"
+      ],
+      "official": false,
+      "latest": "2026-12-21T09:23:23+00:00",
+      "first": "2026-12-21T09:23:23+00:00",
+      "refs": [
+        {
+          "source": "The Jakarta Post",
+          "title": "Weather agency seeds clouds hoping to limit floods, landslides",
+          "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxORDJrNG5JU0Y4XzhYYm1PRGJtSzg5bXNOMUVaVTNua0JkSzUwdWNuLXRkc3lKSk50Qmh4VzlSQmFTX1EyYkRSWjVzcDlzSXZDRnBkeWh4VGtXeW5vQThsWV9NZU1DWEhfWW1YTnlLR3Z5bUtkdXRzWkhlT0hnek9yc2ZMSTdfYkoyWDFMNG1yMjluTFh1U1dMNzdqVG5CYnRYb3FBUnVMQlN5RHRlOGR5dl90WXhuX3B2Z3BiQVZKU0Q4NlZvaGp6Y0F4NTJab1d2LWdiWlNUUzRnd1ZjTi0tbE5OeU1za1gzcmY3QVh2WQ?oc=5"
+        },
+        {
+          "source": "Straits Times – Asia",
+          "title": "Indonesia seeds clouds hoping to limit floods, landslides",
+          "link": "https://www.straitstimes.com/asia/se-asia/indonesia-seeds-clouds-hoping-to-limit-floods-landslides",
+          "snip": "About 20 civilian and five military aircraft were deployed to fly cloud seeding sorties over Aceh and over Greater Jakarta and East Java."
+        },
+        {
+          "source": "CNA Asia",
+          "title": "Indonesia seeds clouds hoping to limit floods, landslides",
+          "link": "https://www.channelnewsasia.com/asia/indonesia-seeds-clouds-limit-floods-landslides-6729336",
+          "snip": "Indonesia has deployed about 25 civilian and military aircraft to seed clouds in an effort to shift rainfall from land to sea and reduce the risk of flooding."
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "bg_km": "ការបង្កើនទឹកភ្លៀងសិប្បនិម្មិត គឺជាបច្ចេកទេសកែប្រែអាកាសធាតុដែលប្រើដើម្បីផ្លាស់ប្តូរការធ្លាក់ភ្លៀង។",
+      "bg_en": "Cloud seeding is a weather modification technique used to alter precipitation in the atmosphere.",
+      "title_km": "ឥណ្ឌូណេស៊ី ប្រើប្រាស់យន្តហោះបង្កើនទឹកភ្លៀងសិប្បនិម្មិតដើម្បីកាត់បន្ថយទឹកជំនន់ និងការបាក់ដី",
+      "title_en": "Indonesia Deploys Aircraft for Cloud Seeding to Limit Floods and Landslides",
+      "brief_km": "ឥណ្ឌូណេស៊ីបានដាក់ពង្រាយយន្តហោះស៊ីវិល និងយោធាដើម្បីបង្កើនទឹកភ្លៀងសិប្បនិម្មិត ក្នុងគោលបំណងកាត់បន្ថយហានិភ័យនៃទឹកជំនន់ និងការបាក់ដី។ ការបង្កើនទឹកភ្លៀងសិប្បនិម្មិត គឺជាបច្ចេកទេសកែប្រែអាកាសធាតុដែលប្រើដើម្បីផ្លាស់ប្តូរការធ្លាក់ភ្លៀង។ ប្រទេសនេះបានប្រើប្រាស់យន្តហោះប្រមាណ ២៥ គ្រឿង ដោយរួមមានយន្តហោះស៊ីវិលប្រមាណ ២០ គ្រឿង និងយន្តហោះយោធា ៥ គ្រឿង ដើម្បីបង្វែរការធ្លាក់ភ្លៀងពីដីគោកទៅកាន់សមុទ្រ។ ប្រតិបត្តិការបង្កើនទឹកភ្លៀងសិប្បនិម្មិតទាំងនេះ កំពុងត្រូវបានធ្វើឡើងនៅលើតំបន់ Aceh, Greater Jakarta និង East Java។",
+      "brief_en": "Indonesia has deployed civilian and military aircraft to seed clouds to reduce the risk of flooding and landslides. Cloud seeding is a weather modification technique used to alter precipitation in the atmosphere. The country deployed about 25 aircraft, including around 20 civilian and five military planes, to shift rainfall from land to sea. These cloud seeding sorties are being conducted over Aceh, Greater Jakarta, and East Java.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "airplane rain cloud",
+      "photo_tried": 5,
+      "published": "2026-12-21T11:49:16+00:00"
+    },
+    {
+      "key": "f467d9aa1e",
+      "lang": "en",
+      "title": "US Senate passes export-control legislation amid Nvidia concerns",
+      "outlets": 2,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-21T09:21:32+00:00",
+      "first": "2026-12-21T09:21:32+00:00",
+      "refs": [
+        {
+          "source": "CNA Business",
+          "title": "US Senate passes export-control legislation amid Nvidia concerns",
+          "link": "https://www.channelnewsasia.com/world/us-senate-passes-ai-chip-export-control-legislation-6728331"
+        },
+        {
+          "source": "The Jakarta Post",
+          "title": "US Senate passes export-control legislation amid Nvidia concerns",
+          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNcVhTalc1S045anUyM0daNldlU3hCNGROUWJqZUhLRG1mRUlyYTB2Z2VsOXl2XzVHVVM1NjdBOUo4Z1BfT0VoLWhEOUpzMmJCTkVIaWloVHJFYTh1Rk9HSkJFblcwUURvMXRNdGRGVlAzX1JZU0FFS3VVU2pTY0pRSVNXSzJDZENTbnZCelBWMTF3Ri1OamE4eUNvYTVadVJRbTJJdk9pNEJ1eTdhdDZlNVQ4Y1Radw?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "western",
+      "global": true,
+      "bg_km": "ព្រឹទ្ធសភាអាមេរិក គឺជាសភាជាន់ខ្ពស់នៃរដ្ឋសភាសហរដ្ឋអាមេរិក។",
+      "bg_en": "The US Senate is the upper chamber of the United States Congress.",
+      "title_km": "ព្រឹទ្ធសភាអាមេរិកអនុម័តច្បាប់ត្រួតពិនិត្យការនាំចេញ ចំពេលមានការបារម្ភពាក់ព័ន្ធនឹងក្រុមហ៊ុន Nvidia",
+      "title_en": "US Senate Passes Export-Control Legislation Amid Nvidia Concerns",
+      "brief_km": "ព្រឹទ្ធសភាអាមេរិកបានអនុម័តច្បាប់ថ្មីមួយ។ ព្រឹទ្ធសភាអាមេរិក គឺជាសភាជាន់ខ្ពស់នៃរដ្ឋសភាសហរដ្ឋអាមេរិក។ ច្បាប់នេះផ្តោតលើការត្រួតពិនិត្យការនាំចេញ។ ការអនុម័តនេះបានធ្វើឡើង ចំពេលមានការព្រួយបារម្ភពាក់ព័ន្ធនឹងក្រុមហ៊ុន Nvidia (ក្រុមហ៊ុនបច្ចេកវិទ្យារបស់អាមេរិក)។",
+      "brief_en": "The US Senate has passed new legislation. The US Senate is the upper chamber of the United States Congress. The measure focuses on export controls. The approval comes amid concerns regarding Nvidia (a US technology firm).",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "none",
+      "photo_tried": 5,
+      "published": "2026-12-21T11:49:16+00:00"
+    },
+    {
+      "key": "f5e563dbd0",
+      "lang": "en",
+      "title": "Metfone breaks ground on Data Centre to advance Cambodia’s digital economy",
+      "outlets": 8,
+      "topics": [
+        "economy",
+        "invest"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "official": false,
+      "latest": "2026-12-21T09:06:13+00:00",
+      "first": "2026-12-20T07:47:43+00:00",
+      "refs": [
+        {
+          "source": "Phnom Penh Post",
+          "title": "Metfone breaks ground on Data Centre to advance Cambodia’s digital economy",
+          "link": "https://t.me/thephnompenhpost/35348",
+          "snip": "Metfone held a groundbreaking ceremony for its new Data Centre, marking a new step in its strategy to develop technology infrastructure and expand its digital services ecosystem, helping meet Cambodia’s growing demand…"
+        },
+        {
+          "source": "Khmer Times",
+          "title": "Metfone breaks ground on over $60 million data centre in Kandal",
+          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPN0JfWjRsREV3WFVBWGlqekJaak9vLTlsWEVkSGdiWklZVG9xNDYxV25BQ0swS3hkZ3dBM3hTOU53elk1cGRVY21hVzVCR2kwVGpTNk1aLXF6TzV4dWlWOTAyU3EtVWh5T3RKTWFHMEtKZ2d2cV9JTXVlS09vaUxoamxmcjFpUDktQk1aRzVXQkZmNm8wMnVHb28wWXpBMFFZWnJ3MQ?oc=5"
+        },
+        {
+          "source": "Cambodianess",
+          "title": "Metfone Breaks Ground on Data Center to Advance Cambodia’s Digital Economy",
+          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPRWZiTHA3LVB6NzNkMmo2TVplMkxUTzZlT19idmR2VFBPYm04eFlZWHhxSmJlUTFMU0psZzc5OE9PV2tjRjBaWTNBcFgyZ29CVU4wd1VGMkZKd2VCa083WEh5WmVFZnVTSHZ4dXhLaF85TThjVTg4Sl9BQmRNUzlhcEd4eldUc25STU15djlBNl92d05DVFNjX1cyb0NaYTVGUmlyLUd1Z1Zjdw?oc=5"
+        },
+        {
+          "source": "Vietnam+ (VietnamPlus)",
+          "title": "Metfone breaks ground on data centre worth over 60 million USD",
+          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNZXNRYlYxelg1TUxzaDFFTUxQVXBNYkZUSm5pSXdoeVl6TXRlb1Q4ejBXMmZfMmI2RWpxV3FQMUhqVDZpMnZOMHQ0R1lWZkVld1lmemduN0pzb2pIRkdUVUZIVGlZak1rQ3FuRGlZcHJBeTlzendzR3doSjhTbkZkVHpxWGQtNGhVVjV5Z3MzdjRLNG9EU3FYcW5ZXzh1cTF5bi1tbk93?oc=5"
+        },
+        {
+          "source": "CNC",
+          "title": "មិត្តហ្វូន បើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យ ដើម្បីជំរុញសេដ្ឋកិច្ចឌីជីថលកម្ពុជា",
+          "link": "https://t.me/cnc_hotnews/131438"
+        },
+        {
+          "source": "TVK",
+          "title": "មិត្តហ្វូន បើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យដើម្បីជំរុញសេដ្ឋកិច្ចឌីជីថលកម្ពុជា",
+          "link": "https://t.me/TVKCambodia/144127"
+        },
+        {
+          "source": "Kampuchea Thmey",
+          "title": "មិត្តហ្វូន បើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យដើម្បីជំរុញសេដ្ឋកិច្ចឌីជីថលកម្ពុជា",
+          "link": "https://www.kampucheathmey.com/announcement/1231880",
+          "snip": "ព្រឹកថ្ងៃទី២០ ខែធ្នូ ឆ្នាំ២០២៦ មិត្តហ្វូនបានរៀបចំពិធីបើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យ The post មិត្តហ្វូន បើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យដើម្បីជំរុញសេដ្ឋកិច្ចឌីជីថលកម្ពុជា appeared first on Kampuchea Thmey Daily ."
+        },
+        {
+          "source": "DAP News",
+          "title": "មិត្តហ្វូន បើកការដ្ឋានសាងសង់ មជ្ឈមណ្ឌលទិន្នន័យ ដើម្បីជំរុញសេដ្ឋកិច្ចឌីជីថលកម្ពុជា",
+          "link": "https://dap-news.com/economic/2026/12/20/655925/",
+          "snip": "នាព្រឹកថ្ងៃទី២០ ខែធ្នូ ឆ្នាំ២០២៦ មិត្តហ្វូនបានរៀបចំពិធីបើកការដ្ឋាន សាងសង់មជ្ឈមណ្ឌលទិន្នន័យ (Data Center) របស់ខ្លួន ដែលជាជំហានថ្មីមួយទៀតក្នុងយុទ្ធសាស្ត្រ អភិវឌ្ឍហេដ្ឋារចនាសម្ព័ន្ធបច្ចេកវិទ្យា…"
+        }
+      ],
+      "media": [
+        {
+          "type": "photo",
+          "link": "https://t.me/thephnompenhpost/35348",
+          "source": "Phnom Penh Post",
+          "published": "2026-12-21T09:06:13+00:00"
+        }
+      ],
+      "region": "cambodia",
+      "global": false,
+      "merged": [
+        "1a23aba8fa",
+        "6f7b6e1aab",
+        "e7c2f7ca6f"
+      ],
+      "updated": "2026-12-21T04:54:36+00:00",
+      "photo_words": "data center server",
+      "photo_tried": 5,
+      "title_km": "មិត្តហ្វូន បើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យ ដើម្បីជំរុញសេដ្ឋកិច្ចឌីជីថលកម្ពុជា",
+      "title_en": "Metfone Breaks Ground on Data Center to Boost Cambodia's Digital Economy",
+      "brief_km": "នៅព្រឹកថ្ងៃទី២០ ខែធ្នូ ឆ្នាំ២០២៦ ក្រុមហ៊ុនទូរគមនាគមន៍ មិត្តហ្វូន បានរៀបចំពិធីបើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យថ្មីមួយ។ មជ្ឈមណ្ឌលទិន្នន័យ គឺជាទីតាំងដែលប្រើប្រាស់សម្រាប់រក្សាទុក គ្រប់គ្រង និងដំណើរការទិន្នន័យឌីជីថល និងប្រព័ន្ធកុំព្យូទ័រ។ ការសាងសង់មជ្ឈមណ្ឌលទិន្នន័យនេះ មានគោលបំណងចូលរួមជំរុញ និងគាំទ្រដល់ការអភិវឌ្ឍសេដ្ឋកិច្ចឌីជីថលនៅកម្ពុជា។ ការអភិវឌ្ឍហេដ្ឋារចនាសម្ព័ន្ធទិន្នន័យក្នុងស្រុក អាចជួយសម្រួលដល់ការផ្តល់សេវាឌីជីថល និងការរក្សាទុកទិន្នន័យសម្រាប់អាជីវកម្ម និងអ្នកប្រើប្រាស់នៅកម្ពុជា។",
+      "brief_en": "On the morning of 20 December 2026, telecommunications firm Metfone held a groundbreaking ceremony for a new data center. A data center is a facility used to store, manage, and process digital data and computer systems. The construction of the facility aims to help boost Cambodia's digital economy. Developing local data infrastructure can support digital services and data storage for businesses and users in Cambodia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-20T07:48:59+00:00"
+    },
+    {
+      "key": "62fb41a907",
+      "lang": "en",
+      "title": "China to replace over 20 airports in next decade to build regional hubs, unlock urban land",
+      "outlets": 2,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-21T08:47:00+00:00",
+      "first": "2026-12-21T08:47:00+00:00",
+      "refs": [
+        {
+          "source": "CNA Asia",
+          "title": "China to replace over 20 airports in next decade to build regional hubs, unlock urban land",
+          "link": "https://www.channelnewsasia.com/east-asia/china-replace-airport-regional-hubs-6728976",
+          "snip": "Larger airports allow Chinese cities to develop their economies by attracting more people from wider areas, according to analysts."
+        },
+        {
+          "source": "Bangkok Post – Business",
+          "title": "China to replace over 20 airports in next decade to build regional hubs, unlock urban land",
+          "link": "https://www.bangkokpost.com/business/general/3376281/china-to-replace-over-20-airports-in-next-decade-to-build-regional-hubs-unlock-urban-land",
+          "snip": "China is expanding or replacing at least 20 airports, according to data compiled by the South China Morning Post, in a move analysts say will unlock city land for commercial use and push civil aviation towards a series…"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": true,
+      "bg_km": "ប្រទេសចិនគឺជាទីផ្សារអាកាសចរណ៍ធំបំផុតមួយក្នុងពិភពលោក។",
+      "bg_en": "China is one of the world's largest civil aviation markets.",
+      "title_km": "ប្រទេសចិននឹងពង្រីក ឬផ្លាស់ប្តូរអាកាសយានដ្ឋានជាង ២០ ក្នុងរយៈពេលមួយទសវត្សរ៍ខាងមុខ",
+      "title_en": "China to Expand or Replace Over 20 Airports Over Next Decade",
+      "brief_km": "ប្រទេសចិនមានផែនការពង្រីក ឬផ្លាស់ប្តូរអាកាសយានដ្ឋានយ៉ាងហោចណាស់ ២០ ក្នុងរយៈពេលមួយទសវត្សរ៍ខាងមុខ។ ប្រទេសចិនគឺជាទីផ្សារអាកាសចរណ៍ធំបំផុតមួយក្នុងពិភពលោក។ អ្នកវិភាគនិយាយថា ការផ្លាស់ប្តូរនេះនឹងបើកផ្លូវឱ្យប្រើប្រាស់ដីក្រុងសម្រាប់ពាណិជ្ជកម្ម និងជួយទីក្រុងអភិវឌ្ឍសេដ្ឋកិច្ចដោយទាក់ទាញមនុស្សពីតំបន់កាន់តែទូលំទូលាយ។ ការរំកិលខ្លួនឆ្ពោះទៅរកមជ្ឈមណ្ឌលអាកាសចរណ៍ក្នុងតំបន់នេះ ធ្វើឡើងខណៈវិស័យអាកាសចរណ៍ស៊ីវិលកំពុងជួបការប្រកួតប្រជែងពីរថភ្លើងល្បឿនលឿន។",
+      "brief_en": "China plans to expand or replace at least 20 airports over the next decade, according to compiled data. China is one of the world's largest civil aviation markets. Analysts say the move will free up urban land for commercial use and allow cities to grow by attracting people from wider areas. The shift towards regional aviation hubs comes as civil aviation faces increasing competition from high-speed rail.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "airport terminal building",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1715268358642-fdab48114710?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8YWlycG9ydCUyMHRlcm1pbmFsJTIwYnVpbGRpbmd8ZW58MXwwfHx8MTc5Nzg1NDAyM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/an-aerial-view-of-an-airport-with-many-planes-9V1c_ghub40?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "David Syphers",
+        "author_page": "https://unsplash.com/@dsyphers?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "an aerial view of an airport with many planes",
+        "kind": "topic",
+        "words": "airport terminal building",
+        "v": 5
+      },
+      "published": "2026-12-21T11:49:16+00:00"
+    },
     {
       "key": "cc9f0a5f7e",
       "lang": "en",
-      "title": "Philippine central bank governor sees 2027 recovery, rate pause hinges on inflation",
-      "outlets": 2,
+      "title": "Philippines Central Bank Governor Says 2027 Will Bring \"Recovery After Bottoming Out\"; Rate-Hike Pause Hinges on Inflation",
+      "outlets": 4,
       "topics": [
         "economy"
       ],
@@ -13,13 +244,24 @@
         "philippines"
       ],
       "official": false,
-      "latest": "2026-12-21T07:24:14+00:00",
+      "latest": "2026-12-21T08:05:00+00:00",
       "first": "2026-12-21T07:24:14+00:00",
       "refs": [
+        {
+          "source": "BigGo Finance",
+          "title": "Philippines Central Bank Governor Says 2027 Will Bring \"Recovery After Bottoming Out\"; Rate-Hike Pause Hinges on Inflation",
+          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5nal9VcE9PUkZsbk83djhTTEQtdUhIa1NTb0UxblFzd3V1TkREazE5TGwwcGZPanVJaFBKZTNWMkZOY1hGMU9waEtGVGZnX2QwN2Z3WmVfd0ZQeG5pZVhvdkgxdEpsOWFSWi1wOEU2TGJKVXprdkE?oc=5",
+          "weak": true
+        },
         {
           "source": "CNA Business",
           "title": "Philippine central bank governor sees 2027 recovery, rate pause hinges on inflation",
           "link": "https://www.channelnewsasia.com/business/philippine-central-bank-governor-sees-2027-recovery-rate-pause-hinges-inflation-6729236"
+        },
+        {
+          "source": "marketscreener.com",
+          "title": "Philippines: the central bank governor says a rate pause is possible if inflation eases and supply shocks do not spread to other prices",
+          "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPa0xpNjJzR3c5WWtYWjFEWEdEWkNobzFVWFcxWVAtMUx2dFFqOTFSUTBwTUFRckp0NkZudkg3eDZjRVNHdWNyVWlhSXpyMHNZSUNDNWhSdVh0aGFtSjBNZFNoOXRrSk1VLV9JbDk5YjhnQ3BCS2JWd0ROWUQtWlVSM1Nrb05oS1FzcmkxT2JMNXRiYy00aEZGUXlxSmVlcklQSmJQRFFhaldTZHVzUWJMdnpKZW16Z0prbzNqVVBueHZzUlZVMEEzTDRjR2JDcFRIQVpmR2JYdjRYSkJYYzlpOHN4ejA2LUU?oc=5"
         },
         {
           "source": "Finimize",
@@ -30,8 +272,11 @@
       "media": [],
       "region": "asia",
       "global": false,
-      "bg_km": "Bangko Sentral ng Pilipinas គឺជាធនាគារកណ្តាលរបស់ប្រទេសហ្វីលីពីន។",
-      "bg_en": "Bangko Sentral ng Pilipinas is the central bank of the Philippines.",
+      "merged": [
+        "bdc26411b6"
+      ],
+      "photo_words": "none",
+      "photo_tried": 5,
       "title_km": "ទេសាភិបាលធនាគារកណ្តាលហ្វីលីពីនរំពឹងថា សេដ្ឋកិច្ចនឹងងើបឡើងវិញនៅឆ្នាំ២០២៧",
       "title_en": "Philippine Central Bank Governor Sees Economic Recovery By 2027",
       "brief_km": "អភិបាលធនាគារកណ្តាលនៃប្រទេសហ្វីលីពីនរំពឹងថានឹងមានការងើបឡើងវិញនៃសេដ្ឋកិច្ចនៅឆ្នាំ២០២៧។ Bangko Sentral ng Pilipinas គឺជាធនាគារកណ្តាលរបស់ប្រទេសហ្វីលីពីន។ ការផ្អាកការកែសម្រួលអត្រាការប្រាក់របស់ធនាគារកណ្តាល គឺអាស្រ័យលើស្ថានភាពនៃអតិផរណា។ ប្រទេសហ្វីលីពីនគឺជាសមាជិកអាស៊ាន ដូច្នេះការប្រែប្រួលអត្រាការប្រាក់ និងសេដ្ឋកិច្ចរបស់ប្រទេសនេះ អាចប៉ះពាល់ដល់ពាណិជ្ជកម្ម និងការវិនិយោគនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
@@ -39,8 +284,6 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "photo_words": "none",
-      "photo_tried": 5,
       "published": "2026-12-21T07:48:57+00:00"
     },
     {
@@ -115,17 +358,6 @@
       "media": [],
       "region": "western",
       "global": true,
-      "bg_km": "មជ្ឈិមបូព៌ាគឺជាតំបន់ផលិតប្រេងដ៏សំខាន់មួយនៅលើពិភពលោក ដែលផ្គត់ផ្គង់ថាមពលទៅកាន់ទីផ្សារទូទាំងសកលលោក។",
-      "bg_en": "The Middle East is a major global oil-producing region that supplies energy to markets worldwide.",
-      "title_km": "តម្លៃប្រេងហក់ឡើង ដោយសារការព្រួយបារម្ភពីការផ្គត់ផ្គង់ជុំវិញការវាយប្រហារនៅមជ្ឈិមបូព៌ា",
-      "title_en": "Oil prices rise amid supply worries from Middle East attacks",
-      "brief_km": "តម្លៃប្រេងនៅលើទីផ្សារពិភពលោកបានកើនឡើង បន្ទាប់ពីមានការវាយប្រហារនៅមជ្ឈិមបូព៌ា ដែលបង្កឱ្យមានការព្រួយបារម្ភអំពីការផ្គត់ផ្គង់។ មជ្ឈិមបូព៌ាគឺជាតំបន់ផលិតប្រេងដ៏សំខាន់មួយនៅលើពិភពលោក ដែលផ្គត់ផ្គង់ថាមពលទៅកាន់ទីផ្សារទូទាំងសកលលោក។ អ្នកវិភាគបានលើកឡើងថា បញ្ហាសំខាន់គឺភាពមិនប្រាកដប្រជាជុំវិញការដឹកជញ្ជូនប្រេងទៅកាន់ទីផ្សារពិភពលោក។ ដោយសារកម្ពុជានាំចូលប្រេងឥន្ធនៈ ការកើនឡើងតម្លៃប្រេងឆៅពិភពលោកអាចធ្វើឱ្យតម្លៃប្រេងឥន្ធនៈ និងការដឹកជញ្ជូននៅកម្ពុជាឡើងថ្លៃ។",
-      "brief_en": "Global oil prices have increased following attacks in the Middle East that raised concerns over supply disruptions. The Middle East is a major global oil-producing region that supplies energy to markets worldwide. Analysts stated that the main issue is uncertainty surrounding the movement of oil to global markets. As Cambodia imports fuel, rising global crude oil prices can increase fuel and transportation costs in Cambodia.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "oil refinery plant",
-      "photo_tried": 5,
       "photo": {
         "src": "https://images.unsplash.com/photo-1768564206500-5cddb1fea679?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8b2lsJTIwcmVmaW5lcnklMjBwbGFudHxlbnwxfDB8fHwxNzk3ODM5NjE4fDA&ixlib=rb-4.1.0&q=80&w=1080",
         "page": "https://unsplash.com/photos/industrial-refinery-with-smoking-stacks-under-a-cloudy-sky-0w3nOe1j29I?utm_source=khmer_asian_news&utm_medium=referral",
@@ -139,6 +371,15 @@
         "words": "oil refinery plant",
         "v": 5
       },
+      "photo_words": "oil refinery plant",
+      "photo_tried": 5,
+      "title_km": "តម្លៃប្រេងហក់ឡើង ដោយសារការព្រួយបារម្ភពីការផ្គត់ផ្គង់ជុំវិញការវាយប្រហារនៅមជ្ឈិមបូព៌ា",
+      "title_en": "Oil prices rise amid supply worries from Middle East attacks",
+      "brief_km": "តម្លៃប្រេងនៅលើទីផ្សារពិភពលោកបានកើនឡើង បន្ទាប់ពីមានការវាយប្រហារនៅមជ្ឈិមបូព៌ា ដែលបង្កឱ្យមានការព្រួយបារម្ភអំពីការផ្គត់ផ្គង់។ មជ្ឈិមបូព៌ាគឺជាតំបន់ផលិតប្រេងដ៏សំខាន់មួយនៅលើពិភពលោក ដែលផ្គត់ផ្គង់ថាមពលទៅកាន់ទីផ្សារទូទាំងសកលលោក។ អ្នកវិភាគបានលើកឡើងថា បញ្ហាសំខាន់គឺភាពមិនប្រាកដប្រជាជុំវិញការដឹកជញ្ជូនប្រេងទៅកាន់ទីផ្សារពិភពលោក។ ដោយសារកម្ពុជានាំចូលប្រេងឥន្ធនៈ ការកើនឡើងតម្លៃប្រេងឆៅពិភពលោកអាចធ្វើឱ្យតម្លៃប្រេងឥន្ធនៈ និងការដឹកជញ្ជូននៅកម្ពុជាឡើងថ្លៃ។",
+      "brief_en": "Global oil prices have increased following attacks in the Middle East that raised concerns over supply disruptions. The Middle East is a major global oil-producing region that supplies energy to markets worldwide. Analysts stated that the main issue is uncertainty surrounding the movement of oil to global markets. As Cambodia imports fuel, rising global crude oil prices can increase fuel and transportation costs in Cambodia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
       "published": "2026-12-21T07:48:57+00:00"
     },
     {
@@ -224,97 +465,6 @@
       "photo_words": "none",
       "photo_tried": 5,
       "published": "2026-12-20T23:49:02+00:00"
-    },
-    {
-      "key": "f5e563dbd0",
-      "lang": "en",
-      "title": "Metfone breaks ground on over $60 million data centre in Kandal",
-      "outlets": 8,
-      "topics": [
-        "invest",
-        "economy"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "official": false,
-      "latest": "2026-12-21T04:54:36+00:00",
-      "first": "2026-12-20T07:47:43+00:00",
-      "refs": [
-        {
-          "source": "Khmer Times",
-          "title": "Metfone breaks ground on over $60 million data centre in Kandal",
-          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPN0JfWjRsREV3WFVBWGlqekJaak9vLTlsWEVkSGdiWklZVG9xNDYxV25BQ0swS3hkZ3dBM3hTOU53elk1cGRVY21hVzVCR2kwVGpTNk1aLXF6TzV4dWlWOTAyU3EtVWh5T3RKTWFHMEtKZ2d2cV9JTXVlS09vaUxoamxmcjFpUDktQk1aRzVXQkZmNm8wMnVHb28wWXpBMFFZWnJ3MQ?oc=5"
-        },
-        {
-          "source": "Vietnam+ (VietnamPlus)",
-          "title": "Metfone breaks ground on data centre worth over 60 million USD",
-          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNZXNRYlYxelg1TUxzaDFFTUxQVXBNYkZUSm5pSXdoeVl6TXRlb1Q4ejBXMmZfMmI2RWpxV3FQMUhqVDZpMnZOMHQ0R1lWZkVld1lmemduN0pzb2pIRkdUVUZIVGlZak1rQ3FuRGlZcHJBeTlzendzR3doSjhTbkZkVHpxWGQtNGhVVjV5Z3MzdjRLNG9EU3FYcW5ZXzh1cTF5bi1tbk93?oc=5"
-        },
-        {
-          "source": "CNC",
-          "title": "មិត្តហ្វូន បើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យ ដើម្បីជំរុញសេដ្ឋកិច្ចឌីជីថលកម្ពុជា",
-          "link": "https://t.me/cnc_hotnews/131438"
-        },
-        {
-          "source": "TVK",
-          "title": "មិត្តហ្វូន បើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យដើម្បីជំរុញសេដ្ឋកិច្ចឌីជីថលកម្ពុជា",
-          "link": "https://t.me/TVKCambodia/144127"
-        },
-        {
-          "source": "Kampuchea Thmey",
-          "title": "មិត្តហ្វូន បើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យដើម្បីជំរុញសេដ្ឋកិច្ចឌីជីថលកម្ពុជា",
-          "link": "https://www.kampucheathmey.com/announcement/1231880",
-          "snip": "ព្រឹកថ្ងៃទី២០ ខែធ្នូ ឆ្នាំ២០២៦ មិត្តហ្វូនបានរៀបចំពិធីបើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យ The post មិត្តហ្វូន បើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យដើម្បីជំរុញសេដ្ឋកិច្ចឌីជីថលកម្ពុជា appeared first on Kampuchea Thmey Daily ."
-        },
-        {
-          "source": "DAP News",
-          "title": "មិត្តហ្វូន បើកការដ្ឋានសាងសង់ មជ្ឈមណ្ឌលទិន្នន័យ ដើម្បីជំរុញសេដ្ឋកិច្ចឌីជីថលកម្ពុជា",
-          "link": "https://dap-news.com/economic/2026/12/20/655925/",
-          "snip": "នាព្រឹកថ្ងៃទី២០ ខែធ្នូ ឆ្នាំ២០២៦ មិត្តហ្វូនបានរៀបចំពិធីបើកការដ្ឋាន សាងសង់មជ្ឈមណ្ឌលទិន្នន័យ (Data Center) របស់ខ្លួន ដែលជាជំហានថ្មីមួយទៀតក្នុងយុទ្ធសាស្ត្រ អភិវឌ្ឍហេដ្ឋារចនាសម្ព័ន្ធបច្ចេកវិទ្យា…"
-        },
-        {
-          "source": "Cambodianess",
-          "title": "Metfone Breaks Ground on Data Center to Advance Cambodia’s Digital Economy",
-          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPRWZiTHA3LVB6NzNkMmo2TVplMkxUTzZlT19idmR2VFBPYm04eFlZWHhxSmJlUTFMU0psZzc5OE9PV2tjRjBaWTNBcFgyZ29CVU4wd1VGMkZKd2VCa083WEh5WmVFZnVTSHZ4dXhLaF85TThjVTg4Sl9BQmRNUzlhcEd4eldUc25STU15djlBNl92d05DVFNjX1cyb0NaYTVGUmlyLUd1Z1Zjdw?oc=5"
-        },
-        {
-          "source": "TNGlobal",
-          "title": "Vietnam's Viettel breaks ground on $60M data center in Cambodia",
-          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOejJnek9TWUNaV0NfUGV3S2p2UHFRcVN1ZlRqOGUxRXlOeUUtajlUWnRaOVdnQVFwbkpHQ1VuRlppcTcyYnNvSFRuNXZ5V05YbnF5Nld5Yl9fdU5TWXJFeVRfRkNBYnZ3YmI1QUhidHlraHBjV1VhempYbzljZ1ExcWM2Z1E2Q0ZBR05BYlROVGJyTVd2aTl0emVfc2g4QQ?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "cambodia",
-      "global": false,
-      "merged": [
-        "1a23aba8fa",
-        "6f7b6e1aab"
-      ],
-      "photo_words": "data center server",
-      "title_km": "មិត្តហ្វូន បើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យ ដើម្បីជំរុញសេដ្ឋកិច្ចឌីជីថលកម្ពុជា",
-      "title_en": "Metfone Breaks Ground on Data Center to Boost Cambodia's Digital Economy",
-      "brief_km": "នៅព្រឹកថ្ងៃទី២០ ខែធ្នូ ឆ្នាំ២០២៦ ក្រុមហ៊ុនទូរគមនាគមន៍ មិត្តហ្វូន បានរៀបចំពិធីបើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យថ្មីមួយ។ មជ្ឈមណ្ឌលទិន្នន័យ គឺជាទីតាំងដែលប្រើប្រាស់សម្រាប់រក្សាទុក គ្រប់គ្រង និងដំណើរការទិន្នន័យឌីជីថល និងប្រព័ន្ធកុំព្យូទ័រ។ ការសាងសង់មជ្ឈមណ្ឌលទិន្នន័យនេះ មានគោលបំណងចូលរួមជំរុញ និងគាំទ្រដល់ការអភិវឌ្ឍសេដ្ឋកិច្ចឌីជីថលនៅកម្ពុជា។ ការអភិវឌ្ឍហេដ្ឋារចនាសម្ព័ន្ធទិន្នន័យក្នុងស្រុក អាចជួយសម្រួលដល់ការផ្តល់សេវាឌីជីថល និងការរក្សាទុកទិន្នន័យសម្រាប់អាជីវកម្ម និងអ្នកប្រើប្រាស់នៅកម្ពុជា។",
-      "brief_en": "On the morning of 20 December 2026, telecommunications firm Metfone held a groundbreaking ceremony for a new data center. A data center is a facility used to store, manage, and process digital data and computer systems. The construction of the facility aims to help boost Cambodia's digital economy. Developing local data infrastructure can support digital services and data storage for businesses and users in Cambodia.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-20T07:48:59+00:00",
-      "updated": "2026-12-21T04:54:36+00:00",
-      "photo_tried": 5,
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1682559736721-c2e77ff4c650?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NHx8ZGF0YSUyMGNlbnRlciUyMHNlcnZlcnxlbnwxfDB8fHwxNzk3MjkyNjg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/a-bunch-of-wires-that-are-connected-to-a-server-T-IN5o3kxyA?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Lightsaber Collection",
-        "author_page": "https://unsplash.com/@lightsabercollection?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "a bunch of wires that are connected to a server",
-        "kind": "topic",
-        "words": "data center server",
-        "v": 5
-      }
     },
     {
       "key": "db1f58d8ff",
@@ -906,6 +1056,7 @@
       ],
       "updated": "2026-12-19T18:37:00+00:00",
       "photo_words": "none",
+      "photo_tried": 5,
       "title_km": "សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត អញ្ជើញបើកព្រឹត្តិការណ៍បុណ្យសមុទ្រលើកទី១២ នៅខេត្តព្រះសីហនុ",
       "title_en": "Samdech Moha Borvor Thipadei Hun Manet Opens 12th Sea Festival in Preah Sihanouk Province",
       "brief_km": "នាល្ងាចថ្ងៃទី១៨ ខែធ្នូ ឆ្នាំ២០២៦ សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត បានអញ្ជើញជាអធិបតីក្នុងពិធីបើកព្រឹត្តិការណ៍បុណ្យសមុទ្រលើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ នៅខេត្តព្រះសីហនុ។ កម្ពុជារៀបចំពិធីបុណ្យសមុទ្រដើម្បីលើកកម្ពស់ទេសចរណ៍នៅតាមបណ្តាខេត្តឆ្នេរសមុទ្ររបស់ខ្លួន។ ព្រឹត្តិការណ៍នេះប្រព្រឹត្តទៅចាប់ពីថ្ងៃទី១៨ ដល់ថ្ងៃទី២០ ខែធ្នូ ឆ្នាំ២០២៦។ ខេត្តព្រះសីហនុបានត្រៀមខ្លួនរួចរាល់ ដើម្បីស្វាគមន៍ភ្ញៀវទេសចរជាតិ និងអន្តរជាតិ ដែលមកកម្សាន្តក្នុងឱកាសបុណ្យសមុទ្រនេះ។",
@@ -913,8 +1064,7 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "published": "2026-12-18T11:48:52+00:00",
-      "photo_tried": 5
+      "published": "2026-12-18T11:48:52+00:00"
     },
     {
       "key": "700bcd8dee",
@@ -10018,167 +10168,7 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-07T21:01:58+00:00"
-    },
-    {
-      "key": "18fab55f13",
-      "lang": "en",
-      "title": "China-built C909 jet set for first scheduled flights on Bali-Darwin route",
-      "outlets": 6,
-      "topics": [
-        "travel"
-      ],
-      "countries": [
-        "indonesia"
-      ],
-      "official": false,
-      "latest": "2026-12-07T09:36:19+00:00",
-      "first": "2026-12-04T23:27:00+00:00",
-      "refs": [
-        {
-          "source": "Straits Times – Asia",
-          "title": "China-built C909 jet set for first scheduled flights on Bali-Darwin route",
-          "link": "https://www.straitstimes.com/asia/australianz/china-built-c909-jet-set-for-first-scheduled-flights-on-bali-darwin-route",
-          "snip": "TransNusa plans five weekly Bali–Darwin flights from March 2027 with tickets for the route on sale."
-        },
-        {
-          "source": "The Jakarta Post",
-          "title": "TransNusa to pioneer China-built C909 scheduled flights to Australia",
-          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPNlREMTJ1SlpSQ0VDQ003ZHgyRmVxZWFEcEtQcDBLeGhqUFRIbmpTYS1NbmhmazdqWXdqbWg1ZUd0M2xycnlIV0ZQU0dNclFiRDBSd040SnB0UkJGZE1fVVZwYmFNcExxWFVxeDFxTzJSZHZHUDh1OWJ3aHB1OW10NlU3YkdvVGVtQTJORWFuUENVdWZiVXo5aUZaUGhKVDBaNHo4R0FjV0ZpSXRrLUNhZDZwWmVpVlFWcmFr?oc=5"
-        },
-        {
-          "source": "Wisevoter",
-          "title": "TransNusa to Launch Bali-Darwin Direct Flights",
-          "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQUVYwTm1PUUZJWHByajFrX1RJSjktNGNkdEU0RHp0Wkg3ZWdMa255YWZaYWVGUVhzME9xTWl4bEtKc0ltczBLTUswVjBHbV9YYVY0S0g0TmlwUE5oM3Job0l3ZFFZOE1kWHAtQk5HdmlXODVZeHJMbTVHN0VPd2pXV2lBMGNLVWc?oc=5",
-          "weak": true
-        },
-        {
-          "source": "Travel Daily Media",
-          "title": "TransNusa launches Bali-Darwin route",
-          "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBQZmNxMWkxalhfNUFXb2NueUg5ZkxMV1NIRXBYS3Z5alpEdDdDNTA1V3dEUy1xcEdvSW5IQWJzOWQ2bnU4SDQ1MmVMd2UyU3ROOHJia2tnVk1hck1zN1U3a2d5ZHRxMklUR0cwV1RLTmpDNkJOT2VFdjNR?oc=5"
-        },
-        {
-          "source": "JCN Newswire",
-          "title": "TransNusa Launches Bali-Darwin Route, Connecting Australia's Northern Territory to Indonesia and Southeast Asia",
-          "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNcW14S2xUR2x6YnNheWg3SUtBd3g1RF9Pc19IeEhHY3Q3bEJlMEVWR29wVThkSU1SUjBtQUcwRW5FM0hyb3BDSXF3Z3RkYXkycHdtSlduZG9ka2tnMHZZWmI5d1BjZTFLaTNpRkM2LVduS1g5QlEtNDRNMHlVbUpMWTZMT3VpeFlJS1VQLVhxQmIzVl8yUXFyNjRfY3RjNmRmMUgyUGhjcXhNVVYtdnZyT29idEliWTNPOUpRNXl3eVdKLXJoTzRMYVlxVU04Q2VCUjJObWNRZWZtTGJNbng4WmNHVnA?oc=5"
-        },
-        {
-          "source": "Bangkok Post – Business",
-          "title": "China-built C909 jet set for first scheduled flights to Australia",
-          "link": "https://www.bangkokpost.com/business/general/3367990/chinabuilt-c909-jet-set-for-first-scheduled-flights-to-australia",
-          "snip": "HONG ​KONG - ⁠Indonesian airline TransNusa will ​start scheduled flights using China's Comac C909 ​regional jet between Denpasar ‌in Bali and Australia's northern city of Darwin from March next year, in the first…"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "merged": [
-        "8f2cd84d75"
-      ],
-      "updated": "2026-12-07T09:36:19+00:00",
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1556388158-158ea5ccacbd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8YWlycGxhbmUlMjBydW53YXl8ZW58MXwwfHx8MTc5NjQ4NTQ4M3ww&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/commercial-airplane-landing-on-runway-UYiesSO4FiM?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Pascal Meier",
-        "author_page": "https://unsplash.com/@zhpix?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "commercial airplane landing on runway",
-        "kind": "topic",
-        "words": "airplane runway",
-        "v": 5
-      },
-      "photo_words": "airplane runway",
-      "photo_tried": 5,
-      "title_km": "ក្រុមហ៊ុន TransNusa បើកផ្លូវហោះហើរផ្ទាល់រវាងបាលី និងដាវីន តភ្ជាប់អូស្ត្រាលីជាមួយអាស៊ីអាគ្នេយ៍",
-      "title_en": "TransNusa Launches Direct Bali-Darwin Route Connecting Australia to Southeast Asia",
-      "brief_km": "ក្រុមហ៊ុនអាកាសចរណ៍ TransNusa បានប្រកាសបើកផ្លូវហោះហើរផ្ទាល់រវាងកោះបាលី ប្រទេសឥណ្ឌូណេស៊ី និងក្រុងដាវីន ប្រទេសអូស្ត្រាលី។ ខ្សែហោះហើរនេះភ្ជាប់ដែនដីភាគខាងជើងនៃប្រទេសអូស្ត្រាលី ទៅកាន់ប្រទេសឥណ្ឌូណេស៊ី និងតំបន់អាស៊ីអាគ្នេយ៍។ សារព័ត៌មានផ្សេងៗបានរាយការណ៍អំពីការចាប់ផ្តើមដំណើរការផ្លូវហោះហើរផ្ទាល់នេះ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់មកកាន់ប្រទេសកម្ពុជានៅឡើយទេ។",
-      "brief_en": "TransNusa has launched a direct flight route between Bali, Indonesia, and Darwin, Australia. The route connects Australia's Northern Territory to Indonesia and Southeast Asia. News outlets reported on the launch of this direct air service. There is no direct link to Cambodia reported yet.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-05T15:41:26+00:00"
-    },
-    {
-      "key": "c3f0dc5bac",
-      "lang": "en",
-      "title": "Standard Chartered restores Singapore mobile banking after two-day digital services suspension",
-      "outlets": 6,
-      "topics": [
-        "invest",
-        "economy"
-      ],
-      "countries": [
-        "singapore"
-      ],
-      "official": false,
-      "latest": "2026-12-07T07:55:33+00:00",
-      "first": "2026-12-05T11:29:00+00:00",
-      "refs": [
-        {
-          "source": "The Online Citizen",
-          "title": "Standard Chartered restores Singapore mobile banking after two-day digital services suspension",
-          "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOZWZ4UnZkRGdkV2Mwd0tydEJ4YWxleDR0RE9hN1F6S3FNcENZdC1jSzZvSktvOUpqQnFzNlM1R2xSMWhGZWZaUnp6RWl4ZUxZY25aRmNwS2gxMnVnbzFpS2NPQ2VPZXFXSFJpSUxzcEYyNDZINklHQ2laNGFUMU1jNUlNVnhCUnlxRXBWbDRSMVZmVXk5VGdabXN4QXRhMUJuaGVBRFM5WU1iS1ItMGpJTk56QUpYM2tTYmxJUXZ6RlJpMXFrdV9QRzVIT1F0TmlnaFlYM1Z3?oc=5"
-        },
-        {
-          "source": "Straits Times – Business",
-          "title": "Standard Chartered restores mobile banking services after major outage",
-          "link": "https://www.straitstimes.com/business/banking/standard-chartered-restores-mobile-banking-services-after-major-outage",
-          "snip": "The outage lasted more than 24 hours in some key markets."
-        },
-        {
-          "source": "AsiaOne.com",
-          "title": "Standard Chartered Singapore's digital banking services disruption continues into Dec 6, mobile banking app restored",
-          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNQVJoS210N19UQU1vYTJOVlcwd09hV3ZtNk1hYXBWQjJxRWlGYnk2aWdLb0huSVJtUnBoRC1PN0RZdUQzV01FUHJ1WWRud2VvV1lmWVlRLXVBUGpZQmEwdENQZFJkLThha0JJMVdNVE1KekpSZXFpUEpXS2t2QjgwMExZa1VjVEVhYjNzX3NEWjkyaTd1d01URzdCWTQ0b0E?oc=5"
-        },
-        {
-          "source": "The Business Times",
-          "title": "Standard Chartered Singapore's mobile service resumes but online banking remains unavailable",
-          "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOc0dkLVVhV05hNHVESi1odUxsMzVaWERfd3JBd3RwZWJSOXVBcTRBbHZDRXpHdllrV1AyemNCVWlra2x2TjA5RVpTQ3BoTC1aTXZ2MHJ5QW5ZWlRrQkVFbXlNNEp5R05PaVliS1k0OTh6bU54TnA5Y0JSMFBjcWxlUXlOV1d6YVQ1VmJ5WUFZX3BucWY3V2FTZjFZMldKYU15WHNGRGhkcWVLVGMtTVoyazI5Wkc0YUtIM3BrU1BzanlCalRpS3VYLXhaUU1rY2pKNm5Gcmx1OU5ONk5xd012YXQyLVlnUFFxVVE?oc=5"
-        },
-        {
-          "source": "CNA",
-          "title": "Standard Chartered Singapore's online and mobile banking services being progressively restored after disruption",
-          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPWWNlRFh5dTVJblN1ZEt4REY0OWxUa1Z5SFBEZmszeldRbDVjMk9zbG1KVmZ3LVM4N01vSHJncmFaS0thd0hXWWszQ29VVEhPZ1ZXeElKemUxaktMaW1OOG5DUjZ0akhQa3p1ZGxFZTltNGVtdFJ6RzI3aFM2ZVRNa284dHhTSHpQX1JadVUzX2hZcml4eVdHVGpXWDdUUlBqeVp1NEdEbGM?oc=5"
-        },
-        {
-          "source": "Yahoo News Singapore",
-          "title": "Standard Chartered Singapore’s mobile service resumes, but online banking remains unavailable",
-          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNUWZKVXh5RWdTZXdJSDFEZzc1VlJIUEVoRENjbmVmWUg4aE1Wdy1TaVBHakpRc0hta1dKdnVzQmpXVkZhSW1SXzluSllPU1BFVV8xQjZGYWhtQWZ2THRLV1o4c2xTNVlRMDVvTFhIbEZwWVp4aUFNSGZiZXczc2FyTHlCZ3JabW5kOTNr?oc=5",
-          "weak": true
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "merged": [
-        "77747b07b4",
-        "ae06ecbff3"
-      ],
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1526045612212-70caf35c14df?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8b25saW5lJTIwYmFua2luZyUyMHBob25lfGVufDF8MHx8fDE3OTY1NDM2MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/selective-focus-photography-of-person-using-smartphone-mw6Onwg4frY?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "freestocks",
-        "author_page": "https://unsplash.com/@freestocks?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "selective focus photography of person using smartphone",
-        "kind": "topic",
-        "words": "online banking phone",
-        "v": 5
-      },
-      "photo_words": "online banking phone",
-      "photo_tried": 5,
-      "title_km": "សេវាធនាគារតាមទូរស័ព្ទដៃរបស់ Standard Chartered Singapore បានដំណើរការឡើងវិញ ប៉ុន្តែសេវាធនាគារតាមអ៊ីនធឺណិតនៅតែមិនអាចប្រើប្រាស់បាន",
-      "title_en": "Standard Chartered Singapore's Mobile Service Resumes While Online Banking Remains Unavailable",
-      "brief_km": "សេវាធនាគារតាមទូរស័ព្ទដៃរបស់ Standard Chartered Singapore បានចាប់ផ្តើមដំណើរការឡើងវិញហើយ។ ទោះជាយ៉ាងណាក៏ដោយ សេវាធនាគារតាមប្រព័ន្ធអ៊ីនធឺណិតរបស់ធនាគារនេះនៅតែមិនទាន់អាចប្រើប្រាស់បាននៅឡើយទេ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ណាមួយមកកាន់ប្រទេសកម្ពុជា ឬតំបន់នៅឡើយទេ។",
-      "brief_en": "Standard Chartered Singapore's mobile banking service has resumed operations. However, the bank's online banking services remain unavailable. There is no direct link to Cambodia or the region reported yet in the text.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-06T07:48:44+00:00"
     }
   ],
-  "new": 4
+  "new": 3
 }

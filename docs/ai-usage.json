@@ -589,27 +589,27 @@
       }
     },
     "2026-12-21": {
-      "calls": 53,
-      "in": 87402,
-      "out": 72742,
-      "usd": 0.3383,
-      "stories": 9,
-      "runs": 2,
-      "passed": 9,
-      "failed": 4,
-      "rewritten": 4,
+      "calls": 75,
+      "in": 127082,
+      "out": 108095,
+      "usd": 0.5006,
+      "stories": 12,
+      "runs": 3,
+      "passed": 12,
+      "failed": 7,
+      "rewritten": 5,
       "rechecked_rewritten": 0,
-      "fact_checks": 21,
+      "fact_checks": 31,
       "tasks": {
         "write": {
-          "calls": 21,
-          "in": 46753,
-          "out": 41237
+          "calls": 31,
+          "in": 68843,
+          "out": 64512
         },
         "check": {
-          "calls": 21,
-          "in": 37043,
-          "out": 27340
+          "calls": 31,
+          "in": 54121,
+          "out": 38683
         },
         "repeats": {
           "calls": 2,
@@ -617,9 +617,9 @@
           "out": 24
         },
         "photo": {
-          "calls": 9,
-          "in": 2457,
-          "out": 4141
+          "calls": 11,
+          "in": 2969,
+          "out": 4876
         }
       }
     }
