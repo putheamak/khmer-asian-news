@@ -384,3 +384,24 @@ CREATE TABLE IF NOT EXISTS reader_cards (
   v       INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS reader_cards_post ON reader_cards (post_id);
+
+-- 21 Dec (Mak): DEALS TEST — a separate page (taprom.com/deals/), not part of the app yet. Small sellers post their own
+-- deal (their own photo); the editor approves; buyers order through Telegram (a chat with the seller's order-taker).
+CREATE TABLE IF NOT EXISTS deals (
+  id        INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id   INTEGER NOT NULL,
+  kind      TEXT NOT NULL DEFAULT 'street',   -- street | shop
+  title     TEXT NOT NULL,                    -- what is sold
+  price     TEXT NOT NULL,                    -- today's price as the seller writes it (៛ or $)
+  old_price TEXT,
+  area      TEXT NOT NULL,                    -- Khan (district) in Phnom Penh
+  place     TEXT NOT NULL,                    -- commune / landmark
+  hours     TEXT,
+  orders_tg TEXT,                             -- Telegram username of whoever takes orders (without @)
+  phone     TEXT,
+  photo     TEXT,                             -- uploads.key (uploads.post_id = -deal id)
+  status    TEXT NOT NULL DEFAULT 'pending',  -- pending | live | removed | sold
+  created   INTEGER NOT NULL,
+  expires   INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS deals_live ON deals (status, expires);

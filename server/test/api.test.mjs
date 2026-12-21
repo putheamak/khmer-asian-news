@@ -915,3 +915,31 @@ test("20 Dec (Mak): member topics in both languages — translated automatically
   assert.equal(a.name_en, "Education");                                   // back to the automatic translation
   assert.equal((await api(`/api/mod/topics/${n}`, { method: "POST", token: ed, body: { action: "names", name_km: "ok", name_en: "<b>" } })).status, 400);
 });
+
+test("21 Dec (Mak): deals test page — a seller posts, the editor approves, buyers see it; photo private until live", async (t) => {
+  const health = await (await fetch(`${BASE}/api/health`)).json();
+  if (!health.media) return t.skip("file storage (R2) not connected here");
+  const png = Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg=="), (c) => c.charCodeAt(0));
+  const seller = await signIn(871000 + run, "Seller");
+  const ed = await signIn(1001, "Mak");
+  const up = await (await fetch(`${BASE}/api/upload`, { method: "POST", headers: { Authorization: `Bearer ${seller}`, "Content-Type": "image/png" }, body: png })).json();
+  const base = { title: "នំបញ្ចុកសម្លខ្មែរ", price: "៛5,000", area: "ដូនពេញ", place: "ក្បែរផ្សារកណ្តាល", hours: "16:00–21:00", orders_tg: "@seller_test", media_key: up.key };
+  assert.equal((await api("/api/deals", { method: "POST", body: base })).status, 401);                      // sign in first
+  assert.equal((await api("/api/deals", { method: "POST", token: seller, body: { ...base, media_key: undefined } })).status, 400);   // own photo needed
+  assert.equal((await api("/api/deals", { method: "POST", token: seller, body: { ...base, orders_tg: "", phone: "" } })).status, 400);
+  assert.equal((await api("/api/deals", { method: "POST", token: seller, body: { ...base, title: "casino tonight" } })).status, 422);
+  const r = await api("/api/deals", { method: "POST", token: seller, body: base });
+  assert.equal(r.status, 201); const d = r.data.deal;
+  assert.equal(d.status, "pending"); assert.equal(d.orders_tg, "seller_test"); assert.match(d.photo, /\?s=/);
+  assert.equal((await fetch(`${BASE}/m/${up.key}`)).status, 404);                         // not public before approval
+  assert.equal((await api("/api/deals")).data.deals.some((x) => x.id === d.id), false);
+  assert.equal((await api(`/api/deals/${d.id}`, { method: "POST", token: seller, body: { action: "approve" } })).status, 403);
+  assert.ok((await api("/api/deals?which=review", { token: ed })).data.deals.some((x) => x.id === d.id));
+  assert.equal((await api(`/api/deals/${d.id}`, { method: "POST", token: ed, body: { action: "approve" } })).status, 200);
+  const live = (await api("/api/deals")).data.deals.find((x) => x.id === d.id);
+  assert.ok(live); assert.equal(live.photo, `/m/${up.key}`);
+  assert.equal((await fetch(`${BASE}/m/${up.key}`)).status, 200);                          // public while live
+  assert.equal((await api(`/api/deals/${d.id}`, { method: "POST", token: seller, body: { action: "sold" } })).status, 200);
+  assert.equal((await api("/api/deals")).data.deals.some((x) => x.id === d.id), false);
+  assert.equal((await fetch(`${BASE}/m/${up.key}`)).status, 404);
+});

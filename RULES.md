@@ -1279,3 +1279,18 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   days (config `archive_days`); a saved story shows in «បានរក្សាទុក» while it is on the site and leaves about two weeks
   after it was published; saving is kept only in the browser, not shared between devices. Change these lines if Saved
   is made permanent or synced later.
+
+## 21 Dec 21:42 (Mak) — DEALS TEST page (separate from the app)
+- taprom.com/deals/ — a SEPARATE test page, not linked from the Taprom app, noindex. Mak wants to learn and test with real
+  small retailers first. Small sellers (street sellers, small shops) post their own deal: their OWN photo (required;
+  re-saved in the browser so its location is removed), what they sell, today's price (+ normal price), Khan (district) of
+  Phnom Penh + place, hours, Telegram username of whoever takes orders and/or a phone number, shown for 1, 3 or 7 days.
+  Sign-in: the same Telegram sign-in as the site; 18+ confirm; max 5 deals a day; no links; RED words refused.
+- Every deal waits for the editor: Mak gets a Telegram alert (Open: taprom.com/deals/#review) and approves in
+  «រង់ចាំពិនិត្យ»; the seller gets a Telegram message when it is live. Seller can mark «លក់អស់» or «ដកចេញ».
+- Buyers: «កុម្ម៉ង់» opens a Telegram chat with the seller's order-taker with the order already written
+  («សួស្តី! ខ្ញុំចង់កុម្ម៉ង់ … ដែលឃើញនៅលើ តាព្រហ្ម។»), «ហៅ» calls, «ផ្លូវទៅ» opens Google Maps, «ចែករំលែក» shares #d<id>.
+  Filters: Khan and street/shop. «បើកឥឡូវ» from the hours (Cambodia time). Free for sellers.
+- Photos: a deal's photo is public only while the deal is live (uploads.post_id = -deal id); waiting photos only signed.
+- Server: table deals, GET /api/deals (?which=live|mine|review), POST /api/deals, POST /api/deals/<id> {approve|remove|sold}.
+  Tests: server test "deals test page"; tools/local/check_deals.py.

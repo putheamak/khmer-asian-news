@@ -341,6 +341,7 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
     return json({ marks: Object.fromEntries(r.results.map((x) => [x.place, x.state])) }, 200, { "Cache-Control": "max-age=30" });
   }
   const me = await currentUser(req, env);
+  if (m === "GET" && p === "/api/deals") return dealsList(url, env, me);   // 21 Dec: deals test page
   if (m === "POST" && (mm = p.match(/^\/api\/trips\/marks\/([\w-]{1,60})$/))) {
     if (!isEditor(me, env)) throw fail("editors only", 403);
     const { state } = await req.json().catch(() => ({}));
@@ -380,6 +381,8 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   if (me.banned) throw fail("this account cannot post", 403);
   if (m === "GET" && p === "/api/feed") return followingFeed(url, env, me);
   if (m === "POST" && p === "/api/topics") return addTopic(req, env, me, ctx);
+  if (m === "POST" && p === "/api/deals") return dealCreate(req, env, me);
+  if (m === "POST" && (mm = p.match(/^\/api\/deals\/(\d{1,9})$/))) return dealAction(req, env, me, +mm[1]);
   if (m === "POST" && (mm = p.match(/^\/api\/mod\/topics\/x?(\d{1,9})$/))) { if (!isEditor(me, env)) throw fail("editors only", 403); return modTopic(req, env, +mm[1]); }
   if (m === "POST" && (mm = p.match(/^\/api\/pages\/([a-z0-9]{2,20})\/follow$/))) return followPage(req, env, me, mm[1]);
   if (m === "GET" && p === "/api/me/pages") return myPages(env, me);
@@ -1049,12 +1052,89 @@ async function uploadsCleanup(env) {
   }
   return results.length;
 }
+
+// ---------- DEALS TEST (21 Dec, Mak): a separate test page taprom.com/deals/ — not part of the app yet ----------
+const DEAL_AREAS = ["ដូនពេញ", "៧មករា", "ចំការមន", "ទួលគោក", "មានជ័យ", "ឫស្សីកែវ", "សែនសុខ", "ពោធិ៍សែនជ័យ", "ជ្រោយចង្វារ",
+  "ព្រែកព្នៅ", "ច្បារអំពៅ", "បឹងកេងកង", "កំបូល", "ផ្សេងៗ"];
+const DEALS_PER_DAY = 5;
+const dealTxt = (v, n) => String(v ?? "").replace(/[\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
+async function dealOut(env, r, showPending) {
+  const photo = r.photo ? (r.status === "live" ? `/m/${r.photo}` : (showPending ? await signedMediaURL(env, r.photo) : null)) : null;
+  return { id: r.id, kind: r.kind, title: r.title, price: r.price, old_price: r.old_price, area: r.area, place: r.place, hours: r.hours,
+    orders_tg: r.orders_tg, phone: r.phone, photo, status: r.status, created: r.created, expires: r.expires,
+    seller: { id: r.user_id, name: r.name, username: r.username || null, photo: r.uphoto || null } };
+}
+const DEAL_SQL = `SELECT d.*, u.name, u.username, u.photo AS uphoto FROM deals d JOIN users u ON u.id = d.user_id`;
+async function dealsList(url, env, me) {
+  const ed = isEditor(me, env), which = url.searchParams.get("which") || "live";
+  let rows;
+  if (which === "review" && ed) rows = (await env.DB.prepare(`${DEAL_SQL} WHERE d.status = 'pending' ORDER BY d.id DESC LIMIT 100`).all()).results;
+  else if (which === "mine" && me) rows = (await env.DB.prepare(`${DEAL_SQL} WHERE d.user_id = ? ORDER BY d.id DESC LIMIT 50`).bind(me.id).all()).results;
+  else rows = (await env.DB.prepare(`${DEAL_SQL} WHERE d.status = 'live' AND d.expires > ? AND u.banned = 0 ORDER BY d.id DESC LIMIT 200`).bind(now()).all()).results;
+  const out = [];
+  for (const r of rows) out.push(await dealOut(env, r, ed || (me && r.user_id === me.id)));
+  return json({ deals: out, areas: DEAL_AREAS, editor: ed }, 200, { "Cache-Control": which === "live" ? "max-age=20" : "no-store" });
+}
+async function dealCreate(req, env, me) {
+  if (!me.adult) throw fail("please confirm you are 18 or older", 428);
+  const b = await req.json().catch(() => ({}));
+  const title = dealTxt(b.title, 80), price = dealTxt(b.price, 30), old = dealTxt(b.old_price, 30) || null;
+  const area = DEAL_AREAS.includes(b.area) ? b.area : null, place = dealTxt(b.place, 80), hours = dealTxt(b.hours, 40) || null;
+  const tg = dealTxt(b.orders_tg, 40).replace(/^@|^https?:\/\/t\.me\//i, "") || null, phone = dealTxt(b.phone, 20).replace(/[^\d+ ]/g, "") || null;
+  const kind = b.kind === "shop" ? "shop" : "street", days = [1, 3, 7].includes(+b.days) ? +b.days : 1;
+  if ([...title].length < 2) throw fail("write what you sell");
+  if (!price) throw fail("write today's price");
+  if (!area || [...place].length < 2) throw fail("choose the district and write the place");
+  if (tg && !/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(tg)) throw fail("the Telegram username is not valid (5–32 letters, numbers or _)");
+  if (!tg && !phone) throw fail("give a Telegram username or a phone number for orders");
+  if (/https?:|www\./i.test(title + place + (hours || ""))) throw fail("links are not allowed in a deal");
+  const red = pageLight({ text: `${title} ${place}` }, { site: "x" });
+  if (red.light === "red") throw fail("this cannot be posted here (" + red.why + ")", 422);
+  const db = env.DB;
+  const today = await db.prepare("SELECT COUNT(*) AS n FROM deals WHERE user_id = ? AND created > ?").bind(me.id, now() - DAY).first();
+  if (today.n >= DEALS_PER_DAY && !isEditor(me, env)) throw fail(`limit: ${DEALS_PER_DAY} deals a day`, 429);
+  const media = b.media_key ? await db.prepare("SELECT * FROM uploads WHERE key = ? AND user_id = ? AND post_id IS NULL AND type = 'image'")
+    .bind(String(b.media_key), me.id).first() : null;
+  if (b.media_key && !media) throw fail("the photo was not found, add it again");
+  if (!media) throw fail("add your own photo of what you sell");
+  const status = isEditor(me, env) ? "live" : "pending";
+  const r = await db.prepare(`INSERT INTO deals (user_id, kind, title, price, old_price, area, place, hours, orders_tg, phone, photo, status, created, expires)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(me.id, kind, title, price, old, area, place, hours, tg, phone, media.key, status, now(), now() + days * DAY).run();
+  const id = r.meta.last_row_id;
+  await db.prepare("UPDATE uploads SET post_id = ? WHERE key = ?").bind(-id, media.key).run();
+  if (status === "pending") {
+    const site = env.SITE_URL || "https://taprom.com/";
+    const text = `Taprom DEALS (test) — 🛒 a deal waits for you\n${title} · ${price}\n${area} · ${place}\nby ${me.name}${me.username ? " @" + me.username : ""}\nOpen: ${site}deals/#review`;
+    for (const chat of String(env.EDITOR_TG_IDS || "").split(",").map((x) => x.trim()).filter(Boolean)) await tgSend(env, chat, text).catch(() => false);
+  }
+  const row = await db.prepare(`${DEAL_SQL} WHERE d.id = ?`).bind(id).first();
+  return json({ deal: await dealOut(env, row, true) }, 201);
+}
+async function dealAction(req, env, me, id) {
+  const b = await req.json().catch(() => ({}));
+  const d = await env.DB.prepare("SELECT d.*, u.tg_id FROM deals d JOIN users u ON u.id = d.user_id WHERE d.id = ?").bind(id).first();
+  if (!d) throw fail("not found", 404);
+  const ed = isEditor(me, env), own = d.user_id === me.id;
+  const allowed = ed ? ["approve", "remove", "sold"] : own ? ["remove", "sold"] : [];
+  if (!allowed.includes(b.action)) throw fail("not allowed", 403);
+  const status = { approve: "live", remove: "removed", sold: "sold" }[b.action];
+  await env.DB.prepare("UPDATE deals SET status = ? WHERE id = ?").bind(status, id).run();
+  if (b.action === "approve" && d.tg_id) {
+    const site = env.SITE_URL || "https://taprom.com/";
+    await tgSend(env, d.tg_id, `តាព្រហ្ម — ការផ្តល់ជូនរបស់អ្នកបានបង្ហាញហើយ ✅\n${d.title} · ${d.price}\n${site}deals/#d${id}`).catch(() => false);
+  }
+  return json({ ok: true, status });
+}
 async function serveMedia(req, env, key) {
   if (!env.MEDIA || !/^u\d+\/[a-f0-9]{20}\.(jpg|png|webp|mp4|webm|mov)$/.test(key)) return new Response("not found", { status: 404 });
   const row = await env.DB.prepare(`SELECT up.post_id, p.status FROM uploads up LEFT JOIN posts p ON p.id = up.post_id WHERE up.key = ?`).bind(key).first();
   if (!row || row.status === "removed") return new Response("not found", { status: 404 });
   // public post, or a Page logo (post_id 0) → for everyone; anything else (waiting / not posted) → only with a fresh signature
-  const open = row.status === "public" || row.post_id === 0;
+  let open = row.status === "public" || row.post_id === 0;
+  if (!open && row.post_id < 0) {      // 21 Dec: a deal's photo — open while the deal is live
+    const d = await env.DB.prepare("SELECT status, expires FROM deals WHERE id = ?").bind(-row.post_id).first();
+    open = !!d && d.status === "live";
+  }
   if (!open) {
     const m = /^(\d{1,9})\.([a-f0-9]{24})$/.exec(new URL(req.url).searchParams.get("s") || "");
     const h = Math.floor(now() / SIG_HOUR);
