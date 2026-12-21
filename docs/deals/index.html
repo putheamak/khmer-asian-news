@@ -104,7 +104,7 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;pad
       <label>អ្វីដែលលក់ <input name="title" maxlength="80" required placeholder="ឧ. នំបញ្ចុកសម្លខ្មែរ"></label>
       <div class="two"><label>តម្លៃថ្ងៃនេះ <input name="price" maxlength="30" required placeholder="ឧ. ៛5,000"></label><label>តម្លៃធម្មតា <small>(បើមាន)</small><input name="old_price" maxlength="30" placeholder="ឧ. ៛6,000"></label></div>
       <label>ខណ្ឌ <select name="area" id="area" required></select></label>
-      <label>កន្លែង <input name="place" maxlength="80" required placeholder="ឧ. សង្កាត់ផ្សារថ្មី ក្បែរផ្សារកណ្តាល"></label>
+      <label>កន្លែង <small>សង្កាត់ និងចំណុចសម្គាល់ (ខណ្ឌបានជ្រើសខាងលើរួចហើយ)</small><input name="place" maxlength="80" required placeholder="ឧ. សង្កាត់ផ្សារថ្មី ក្បែរផ្សារកណ្តាល"></label>
       <label>ម៉ោងលក់ <input name="hours" maxlength="40" placeholder="ឧ. 16:00–21:00"></label>
       <label>Telegram អ្នកទទួលកុម្ម៉ង់ <small>ឈ្មោះអ្នកប្រើ មិនបាច់មាន @</small><input name="orders_tg" maxlength="40" placeholder="ឧ. bong_nom_banhchok"></label>
       <label>លេខទូរស័ព្ទ <small>(បើចង់ឲ្យគេហៅ)</small><input name="phone" maxlength="20" inputmode="tel" placeholder="ឧ. 012 345 678"></label>
@@ -162,7 +162,7 @@ function cardHTML(d){
    <div class="who"><div class="av">${d.seller.photo?`<img src="${esc(d.seller.photo)}" alt="">`:esc([...d.seller.name][0]||"?")}</div><div><b>${esc(d.seller.name)}</b><small>${ago(d.created)}</small></div></div>
    <h2>${esc(d.title)}</h2>
    <div class="price"><b>${esc(d.price)}</b>${d.old_price?`<s>${esc(d.old_price)}</s>`:""}${d.expires-d.created<=86400?`<span class="tag">ថ្ងៃនេះប៉ុណ្ណោះ</span>`:""}</div>
-   <div class="row">${I.pin}<span>${esc(d.place)} · ខណ្ឌ${esc(d.area)}</span></div>
+   <div class="row">${I.pin}<span>${esc(d.place)}${String(d.place).includes(d.area)?"":" · ខណ្ឌ"+esc(d.area)}</span></div>
    ${d.hours?`<div class="row">${I.clock}<span>${esc(d.hours)}</span></div>`:""}
   </div>
   ${mod?"":`<div class="acts">${order}${call}${map}${share}</div>`}${ctl}</article>`}
