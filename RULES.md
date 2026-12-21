@@ -1273,3 +1273,9 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   short_name "Taprom" (fits under the icon). Other pages' tabs end with "· តាព្រហ្ម ខ្មែរ-អាស៊ី · Taprom".
 - Not changed (ask Mak): "Khmer-Asian News" still inside page text — the editorial account's English name, the English
   footer, the radar note, Bayon share text, the Telegram alerts to the editor.
+
+## 21 Dec 21:35 (Mak) — saved stories: 14 days, written in Privacy and Terms
+- Privacy and Terms say (Khmer draft by Claude, for Mak to correct; English as below): radar stories stay on the site 14
+  days (config `archive_days`); a saved story shows in «បានរក្សាទុក» while it is on the site and leaves about two weeks
+  after it was published; saving is kept only in the browser, not shared between devices. Change these lines if Saved
+  is made permanent or synced later.
