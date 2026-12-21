@@ -14,7 +14,7 @@ jobs:
                     "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)" "TelegramBot (like TwitterBot)" \
                     "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" "Mozilla/5.0 (compatible; bingbot/2.0)" \
                     "Twitterbot/1.0" "Python-urllib/3.12" "curl/8.5"; do
-            for path in "" "s/test" "cards/site.jpg" "bayon.json" "radar-new.json"; do
+            for path in "" "s/test" "cards/site.jpg" "bayon.json" "radar-new.json" "deals/" "api/deals"; do   # deals: 21 Dec test page
               printf "%-4s %-28s %s\n" "$(curl -s -o /dev/null -w '%{http_code}' -A "$ua" --max-time 20 "https://taprom.com/$path")" "/$path" "${ua:0:40}"
             done
           done
