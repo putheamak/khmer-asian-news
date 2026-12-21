@@ -1,54 +1,46 @@
-# Khmer-Asian News · talking points (2026-12-20T23:49:02+00:00 UTC)
+# Khmer-Asian News · talking points (2026-12-21T07:48:57+00:00 UTC)
 
 Stories several independent outlets are covering now. Khmer first, then English.
 
 ## Khmer
 
-1. **មិត្តហ្វូន បើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យ ដើម្បីជំរុញសេដ្ឋកិច្ចឌីជីថលកម្ពុជា** (3 outlets · economy · cambodia, vietnam · 🏛 state media)
-   - [CNC](https://t.me/cnc_hotnews/131438)
-   - [TVK](https://t.me/TVKCambodia/144127)
-   - [Kampuchea Thmey](https://www.kampucheathmey.com/announcement/1231880)
-   - [TVK](https://t.me/TVKCambodia/144123)
-   - [TVK website](https://www.tvk.gov.kh/news/238287)
-   - 🎬 video to embed (credit TVK): https://t.me/TVKCambodia/144127
-   - 📷 photo to embed (credit TVK): https://t.me/TVKCambodia/144123
+1. **ក្រុមហ៊ុនអាកាសចរណ៍ Hainan Airlines បើកជើងហោះហើរមកកាន់កម្ពុជាឡើងវិញ ដើម្បីពង្រឹងការតភ្ជាប់ផ្លូវអាកាស និងជំរុញសេដ្ឋកិច្ចកម្ពុជា-ចិន** (2 outlets · economy, invest, travel · cambodia)
+   - [Fresh News](https://t.me/freshnewsasia/314017)
+   - [Kampuchea Thmey](https://www.kampucheathmey.com/business-economic/1232285)
+   - 📷 photo to embed (credit Fresh News): https://t.me/freshnewsasia/314017
+2. **តម្លៃប្រេងសាំង និងម៉ាស៊ូតបានចុះថ្លៃវិញបន្ដិច ដោយសាំងធម្មតាលក់៣ ៩០០រៀល/លីត្រ ចុះ១០០រៀល និងម៉ាស៊ូត៤ ៣០០រៀល/លីត្រ ចុះ២៥០រៀល។ នេះបើតាមសេចក្ដីជូនដំណឹងរបស់ក្រសួងពាណិជ្ជកម្ម។ សូមជម្រាបថា តម្លៃថ្មីនេះត្រូវអនុ** (2 outlets · economy · —)
+   - [Vayo FM](https://t.me/vayofm/67606)
+   - [CNC](https://t.me/cnc_hotnews/131485)
+   - 📷 photo to embed (credit Vayo FM): https://t.me/vayofm/67606
+   - 📷 photo to embed (credit CNC): https://t.me/cnc_hotnews/131485
 
 ## English
 
-2. **Vietnam showcases culture at 12th Sea Festival in Cambodia** (4 outlets · people, economy, travel · cambodia, vietnam)
-   - [Báo Cần Thơ](https://news.google.com/rss/articles/CBMiowFBVV95cUxQTVpWS1lqSkRvcE9zWFdUV1RrbkZKaVFuVThyMHh0ODZGYWQ2aENReURDV0Zaa044cjJySzE4QTZ6Ym13NmZsS2VUWE1BRTZybzY3ZHFmTzdzZDcyZFNKZVVlMTJHUjVjQWctNmplc0dQVFBINHFjMHgySEMxOG4wR0swcVVJcERJMVdzc1hLZHZuUFJfUHZIY0Q4S3czNEUtTVpr?oc=5)
-   - [Vietnam+ (VietnamPlus)](https://news.google.com/rss/articles/CBMioAFBVV95cUxPUVJSZ292XzhpNEpUdUNuZE5nbURmbkZmd2JjWXZZZjhyVWhGSmJEQ3Rac0h1REJNd3FQUDgyaUxLXzk1VTEyUE1RMDRwUXQ0dlVGZzhnbC1qTG5VM0FxUXZqNGxBSm1HVDdFQkFLNzhkWkFJam5HNGQ3OHRPcmhOckpyc29mSlZacUQ2ODRLaHhnNnFHQmZaWTVwWE0wbnQy?oc=5)
-   - [BTV](https://t.me/BTVNEWSGlobal/10075)
-   - [The Star](https://news.google.com/rss/articles/CBMiwgFBVV95cUxOQS1ZV3Y1Q1h6TUp0WlNzN3VYb1ZSckQtZEJwYm9lNGItNGJUdDVGTjF6OHl2b0RfMGlSeVZjU1U5WEd1YzhnRGU3THM1Q1R4ZUM4WVE4Y2UtbjVYcGc5dWo5VW5Ga0F2YXU1NXhqeURQWUZERHQ4Ym9XakJEbGtZVW1KdjFhOVlBT1VkMWxkZkEwdzl1TkdCOXlqOHZzcGJsbG80bzVRYXZ5c056SFF0bGlQbm1vZjF0S0pjU0dzV3hGdw?oc=5)
-   - 🎬 video to embed (credit BTV): https://t.me/BTVNEWSGlobal/10075
-3. **First-ever direct flight from Prague lands on Cambodia's coast** (4 outlets · travel · cambodia)
+3. **First-ever direct flight from Prague lands on Cambodia's coast** (5 outlets · travel · cambodia)
    - [The Star](https://news.google.com/rss/articles/CBMixgFBVV95cUxOVDdoOUpjOUNsQ1dUSTMyLTdlQmFHTkFfVWJISVp5WXlORXhSTkNSeEY2NmhuU1BoLThsUkVLODF6X2E1RWZ5bFY1Wm1EaG5aaS1UYlpVeUZnTnRfbHJqeXl5Wlp1TnFRLTFwZ0xucFR3UmZOSGZSTG9fYkVETmpUNnRRdVN6TnZndEMtSjdNRFFfZTVFVmNZUWlOeF90dHA4N0ZrSkdrM1pWWFBkZE9EMXhmemxCaHRqUWQxb3RqQUo1X3M3bkE?oc=5)
    - [Cambodgemag](https://news.google.com/rss/articles/CBMiugFBVV95cUxPdTRUT3V4Y1lGRzRLUVZTc3NoNVFqZ3FfbzZoWkhNR1VoczkwTkhqa0Z1TXlIXzFoOGZWNWVEZHRWZUZ1QXlyY2FwWUZETzR1UzVoRzltTmpvVzk2YkpNX1cySmtrVzZUaWxZQk80b2N4Y0ktWG9EdDhjR3oyRUlHZi1laExKSC1aNDBndkJSTDJWOTM2d19sNlJLU1pGNkVaU2k1c3FGVjZSUVRJVlJHRGZzejBLeWl0X2c?oc=5)
    - [Cambodianess](https://news.google.com/rss/articles/CBMilAFBVV95cUxQMjZvVDliQkw0R1ZHc1NheVZQTEJNckptOGlyOWx3YU1haDFmczU5OG5tWnZmeDgyeGo3V3pRX1RRTFVSTm9OQzBoWGtBaUZDREE5bHdjOEttTEJJbU5MM2hHRXlEazFoM0VIMUViTDJsOElIdmd3cEU3cVpiTXo4UE9wN3hMQlBYNVlTS3ZHODB4TEJ5?oc=5)
+   - [Kiripost](https://news.google.com/rss/articles/CBMiqAFBVV95cUxQelNvcmVXLWYyaE11cXhHdWlRUzVqZjN2N3ZPc21ZVk5TYkpWaVJOYWJDdnRJS0hTTU5YbTNkQkRMNnV1R3pTYUVranBmMWhXSGtHXzhNWDNMdXZNM0JabklQMENEY1BxaFpvcHE0QWRRcVFfdU5mX1hjYmRmSEFhZWhFdGdiUWVmR0MyVkZMZ2NGOU5aQWlzeUJKQ3BOVldsV0NCNEdjVHc?oc=5)
    - [www.nampa.org](https://news.google.com/rss/articles/CBMiS0FVX3lxTE43cTNvcS1WRXhOeFVjTnJDdnhObnlGanh3a2NVeHdFOW5jMU11NnBmNm1neU5IRGhkTkJIdU9STTlxaU5JZ3FMcjJjTQ?oc=5)
-4. **Metfone breaks ground on over $60 million data centre in Kandal** (3 outlets · invest, economy · cambodia)
-   - [Khmer Times](https://news.google.com/rss/articles/CBMipAFBVV95cUxPN0JfWjRsREV3WFVBWGlqekJaak9vLTlsWEVkSGdiWklZVG9xNDYxV25BQ0swS3hkZ3dBM3hTOU53elk1cGRVY21hVzVCR2kwVGpTNk1aLXF6TzV4dWlWOTAyU3EtVWh5T3RKTWFHMEtKZ2d2cV9JTXVlS09vaUxoamxmcjFpUDktQk1aRzVXQkZmNm8wMnVHb28wWXpBMFFZWnJ3MQ?oc=5)
+4. **ICYMI: President Ferdinand R. Marcos Jr. on Friday evening lauded the team behind the year-long Philippine hosting of the Association of Southeast Asian Nations (ASEAN), describing the country's…** (2 outlets · economy · philippines, asean)
+   - [Facebook](https://news.google.com/rss/articles/CBMi0AFBVV95cUxQOTBXRy01ZndRcWFHWHJDMHpleWtlTlpaalJ2QWlycG5sNzR4c0N2RnJvZERySWZ0UWJ5eThmUUdlU2lBYW80WUJMVzMyV2sxZlNvbkxUaXFuOTA1Q0g1OG9OTHlSaWVhQlJ4Z0MxNzhiTEVEa1U4SUl2NzYzOHhYQXZjT2dQeVQ0SGpqX01tamFleVVsa3J4NGp6Q1Njb3JVbWdVdF9kLXdkV3hDRDJWbktoaXlUSkZKSG13NjdLTmwzOXlMM3J3bndZWVN3Y3h6?oc=5)
+   - [Manila Bulletin](https://news.google.com/rss/articles/CBMipwFBVV95cUxOUlhmbUE0V2Z5b2Q4XzdQekMxRVJ3SkFfTEdoY1U0Z1B6QW5fc0tfMUJRUlQyc296am1zelFPUElzakhiZG5FZHhOOEZJQmpRaHRuWHgwVHVPTGFUZVI2c2pKeHViaDFNSnVfYkJFak5SZDNPYzFFVHF4ZzUzSlRBOW1NV1NPZE5Ldlp6R2tiME1tYzczdWtnejJURUx2M0hZSDZ0NFhlbw?oc=5)
+5. **‘His claim factually incorrect’: Anand Sharma on Piyush Goyal’s UPA-era trade deal remarks** (3 outlets · economy · —)
+   - [tennews.in](https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWXRYVXgzVGpPM2lOMzhHQXEzdE1nUXd3UG1IX2w4T1pGS3UwTkdFUW42eWlRT2g3R0FsMWZKX1RUQ0JCcXhpN21iV1puMjYxbERiVm1CZ3NhcG5oLXZtVWFqNDRpQUM3NGtFZnpFLUxGTW5iTndyNlNCMWVDT2ZtSzhzcDVOcVhQMWU4M0NCVWVjaEE4ZGF6aDlxTWt4UVp1Ym5OSXVSNUlDUQ?oc=5)
+   - [Outlook India](https://news.google.com/rss/articles/CBMiwwFBVV95cUxNVXJGUVlkMG5YdTNkdnhHTXN2Z0RCSGx0ZzNtS2QxT2FZRFRfc1ZKSUJaa2hiTXkyNzBHM01FV0E4NlhKQ005WmRObTEtRmhIZWxVZ1d1V0F6aHFmU1JRY2lqS1p2RzJwWXZzeEZFRmJhN3F3MDNIR3dYdFBKRUtsWnNXSVlzRHdUUmFBblBtMklBX0dRYnNXRmVqMmdLVDJBNWJ4TTdydnZGSlRCY1VwbzFPZ19od18wMjIzWGdUQ3JJOGvSAdABQVVfeXFMUDRjd0l4aFdKeTQyMm9pbUQtYUdKZXlJSDRDU0ZpdlBwM0pIaWE2RWkwSUxudTJsa2RRUE1vOGpSWFVRcXlKbk5Yc2M0TVBIcEZEVWR6dVJaaE8tRmpualE4RFNzS3dPN1RpZnZEQUstZzRrUHozR0NBWUU0R2tuWW1kOHoySEVRamgtTUFGQXN4YXE3NzJSWkdWN2RoVVRKOW9xX0dBSUhkdGE2cmFTNEl2VC1CYXVzd0l6clNES0VNVEVkc0dWaUNxSjhqUkQ5aQ?oc=5)
+   - [Malaysia Sun](https://news.google.com/rss/articles/CBMi1gFBVV95cUxQWm9jT2I4ZDBySFJkbjhWQmlzbFVOdkVpRmtIdlJnaXNhd3NjRloxOTJnS3JSLV9fcm1KRGV3NEoxZ0xQQ0Z2aHlXeUo2OThPZUJNbEdncE5NS2k4ME9DbzFTTTh4VHk1REFwMnJUUE4wR2taNncwcVY5SVYwOV83NzdTeEZjRmFsS1M4NFdoU0VJQnI5WTNqNndnVDVVY3BRc1dxdVc2SW5JVmlLSXpmcl9fa1ZxSHd3RC1XMHl3M25LMGh2TVdFZnZYN0t4ZjFaNm5kT1FR?oc=5)
+6. **Vietnam's Viettel breaks ground on $60M data center in Cambodia** (2 outlets · invest, economy · cambodia, vietnam)
+   - [TNGlobal](https://news.google.com/rss/articles/CBMingFBVV95cUxOejJnek9TWUNaV0NfUGV3S2p2UHFRcVN1ZlRqOGUxRXlOeUUtajlUWnRaOVdnQVFwbkpHQ1VuRlppcTcyYnNvSFRuNXZ5V05YbnF5Nld5Yl9fdU5TWXJFeVRfRkNBYnZ3YmI1QUhidHlraHBjV1VhempYbzljZ1ExcWM2Z1E2Q0ZBR05BYlROVGJyTVd2aTl0emVfc2g4QQ?oc=5)
    - [Cambodianess](https://news.google.com/rss/articles/CBMiqgFBVV95cUxPRWZiTHA3LVB6NzNkMmo2TVplMkxUTzZlT19idmR2VFBPYm04eFlZWHhxSmJlUTFMU0psZzc5OE9PV2tjRjBaWTNBcFgyZ29CVU4wd1VGMkZKd2VCa083WEh5WmVFZnVTSHZ4dXhLaF85TThjVTg4Sl9BQmRNUzlhcEd4eldUc25STU15djlBNl92d05DVFNjX1cyb0NaYTVGUmlyLUd1Z1Zjdw?oc=5)
-   - [Vietnam+ (VietnamPlus)](https://news.google.com/rss/articles/CBMipgFBVV95cUxNZXNRYlYxelg1TUxzaDFFTUxQVXBNYkZUSm5pSXdoeVl6TXRlb1Q4ejBXMmZfMmI2RWpxV3FQMUhqVDZpMnZOMHQ0R1lWZkVld1lmemduN0pzb2pIRkdUVUZIVGlZak1rQ3FuRGlZcHJBeTlzendzR3doSjhTbkZkVHpxWGQtNGhVVjV5Z3MzdjRLNG9EU3FYcW5ZXzh1cTF5bi1tbk93?oc=5)
-5. **Pakistan urged to pursue greater ASEAN market access to narrow trade deficit** (2 outlets · economy · asean)
-   - [Profit by Pakistan Today](https://news.google.com/rss/articles/CBMiwAFBVV95cUxOUlczUjhMUDNDNlBSbmozUUZSMUJyWUlkckJ0RkEzTHVhcUxjV2tFbWRCRlQ3QUdRUnBSbDJZOEktZzdYSjJBUEZWaTdudzFvYTYtT3Q5UjAyWldTcXlta0xBS2NYc1dCM1NmNE5GRDd0WEQ5NHJ6OS1jTGVwUGFMbV9LVDZCSTNnQTVJYlVkN0hDQy0zR2tSTlA4SllNNHhreTdsZU5odDNFbW1EYVluTHlpUzNQbkYwWUV4V1ZUMVc?oc=5)
-   - [Investify](https://news.google.com/rss/articles/CBMiuwFBVV95cUxQSmRNY2hTS2xpeDdlT3FmMTRSV2EyejhUeGpwT2hIcklqc0xaN3lOb2VVLWZ6MGZ3aUZVS3VVRUZKaWZtaC02Ulhta0ROb29EbWt0UHY1NjRFeVJ6SlpMRjNrekVuNVI5SUNQTXBhV01nODFON29kTTVOWFItSE9LdmxMdUV6LXhNYlRYYm9JVGhGTGtBcVdtNkJ2RS1tenBiSk9naEh5eWMxWm45MDdpVWlmcXhoNWJXcDdN?oc=5)
-6. **Canada and Singapore Strengthen Supply Chain Cooperation** (3 outlets · economy, invest · singapore)
-   - [cwibc.co.id](https://news.google.com/rss/articles/CBMickFVX3lxTFA5YlF4NUR3SHBWbVNPd1ZIbVA5cG9vd1RwYnhGdXNqZnE5b193T1hzUlB2LXdWa05hZThheF82Wk1nbW9wb24wdzNuSnNsYXdHMGktVll2aU1QNHU3cEpWNlFvQlFLaTJ0cUxTc2xFZlMzUQ?oc=5)
-   - [BeritaJejaring.co.id](https://news.google.com/rss/articles/CBMifkFVX3lxTE14VGF5SDdZNU5pcERfX2NLSE1nTFlhM0VWLTMzeHhFWVFiYm1mNVJRZzVZZFoyaGVmT1J0cEtqUU5vbTRGSVBwYW9IUkxLVmxyYVFOeTVRbkgycTRaZGFVMlRkWTVlMmhzX1hBY0VKeGg2TEZuVDFEV2UtVWstZw?oc=5)
-   - [Demokratis.co.id](https://news.google.com/rss/articles/CBMieEFVX3lxTE5Ib3Bqc0JnOEgxN0poaldQcmdLRW1sSnVXMnhBcHgwV2M5Q2dnZzNjektpdWQzWlJ2bnJaX1FLVl94RExrUlkyVml6enNUR1ZWZ19XU2N3VWdjV2cyZHJIRlJ6dGRha2FCaXJiUVIzYzZ3cVR1Tkg5Sg?oc=5)
-   - [Fibre2Fashion](https://news.google.com/rss/articles/CBMi1wFBVV95cUxQODBtS295SFl4Z0JZTDNXOFlKeEk0WDFOYUZraDZabU1GbWZ2b1ViNXhvREw5ZXA3MmdGdy1zdG4zeXkxcHJBZ05PWlN0NHY2OUhuS2h0X1BpcTdDaGxuY1I1WUx0VU1UZzhjTURvdno5eUVMRnVqOHRpLV9ObzJ5NDRFMWljQXB3aEdqcWhpOGhmdlNQZ1ZBZHlaYWlfeGdaS0RBZUF1UlNSWnZkMkpWVzhOUDFqM0V2VG4wNVFqTmJzTkptRHBPVVFjSG5TX3Q1aEhXdVNDdw?oc=5)
-   - [OpenGov Asia](https://news.google.com/rss/articles/CBMilwFBVV95cUxOdmNGcmpwZkhFeG9EWm05ajhtT3BtSnhhd3Q0OWF6al8xQjdDWEFZR1g0dWVMbkdIdkNRZEpNZ1RuWTlPU09LMDFaTGg0RS1qSkNXN1hGU1ZaeXh0MlhKZFlMVnl4NnN3djR2enhFMXkyeUlrb2hjVm9uamFQVFR5QkVQZWh5R2hYMW1aR0VCcEtnbzRkTXk0?oc=5)
-7. **Japanese Film Festival showcases 11 films** (2 outlets · invest, people · —)
-   - [Khmer Times](https://news.google.com/rss/articles/CBMiiAFBVV95cUxOTF9oeks5YXpiME9hZUs0bm1QdlBPNnRZV0tuQXJCVTJST2g0STRCdGlYWFdCU05qNmg3Y1U2Um1XSG9Oc1N6R0lOUFF6cTAxSkJGX19WTFlyVGhsNU9ReC1fTnNGRnVBWW44V2VQRVE1TkVZS04temJodHh2Y0RoV3AyX3htcjZz?oc=5)
-   - [Kiripost](https://news.google.com/rss/articles/CBMikwFBVV95cUxOMHNzNTN3TmlLcXdLSE03ZVpiYlM1Z09kdEx4UWwtMzkzSFMyZ3UtcVA2RnhTUXE3YTkxNFpVU2pYUDB3NXVGMl84YjRUOGx6STJGMmZ3YlJnRThCODY3bXpoc25FRlAzTXZiQTNXUEhYYUpPckZUeGlkcHh5Q3Q0NHdSdkcwNW8zMlBpTWg4SVJkQnc?oc=5)
-8. **Hainan expands visa-free access to 20 more countries** (2 outlets · travel · —)
-   - [Travel Daily News Asia-Pacific](https://news.google.com/rss/articles/CBMikgFBVV95cUxOYzNwbFJ1V1NMNFJxRVRBTUZFQWFJT3lQQWVpaXpBdlNvdXhWb052WW1LVERCcUhCYTJYbi03S2JJR2xCejhQcVZrTC1fVjhHU2lwaXNERE1zR1pVcnlabHNJdXJrVWhoQXFuRVlzVDYyTjNCLUNVR2FacGdkMUVYWGRHc2xUcUZBWWNPRHJhZmpCUQ?oc=5)
-   - [Laotian Times](https://laotiantimes.com/2026/12/19/hainan-expands-visa-free-access-adds-6-travel-facilitation-measures/)
-9. **Malaysian banks cap some digital payments amid rising cyber threats** (2 outlets · useful · malaysia)
-   - [The Jakarta Post](https://news.google.com/rss/articles/CBMiugFBVV95cUxQcFc3OEpib3ZUYUZvODlVSTRlcG0zTmVIWVhrc0pKYVltUnU3bzRMUkhMdV9vQ1Jaa3N6Uzg3MklzQ2dJUFB5N0VMSS1KNUMtNGRERTBHR3BrU29RQkUyTGlBZFFsajM3QUxvR1FldWxjMmV6ZTN6bjRpTzVYMm5feHU1Z1J5UW9PRzh5Ujc3M1V1VFRjWDBHdmtTUG9MaFR5UndGLW9RbkpWenhzU29iUEdYOGluMk1oZWc?oc=5)
-   - [CNA Asia](https://www.channelnewsasia.com/asia/malaysia-banks-duitnow-limit-digital-payment-cyberthreats-6726951)
-10. **El Nino keeps drought risks high in Vietnam** (2 outlets · people · vietnam)
-   - [DTiNews](https://news.google.com/rss/articles/CBMirgFBVV95cUxPRy0tT2wwNkdCdWlSbXNNNkh0d1hLeFpWWXRXeFZ4Ry1YM1dyenlsWXRnemFYaFMycmhxY1FwS2t1SzRibDloV3M5aTk1RXJ2dVdPTktfNWVXNUJLZXNtZ1k0czlHRHdsOUZyRE90WFJzSC1ydmFwQWtROU9XMHdCUFQ5Ny1qVlplYzR3MC1udXl2Nk5kU2YtWS1LaFdUT3BqamtBdDJXNUhDVUViYVE?oc=5)
-   - [Vietnam.vn](https://news.google.com/rss/articles/CBMijgFBVV95cUxPbHd4eTltejJKRUJSYmkwOXhnbWRYUzRPOUJ1dFNfZ3ExRHladmF0TkJ2Q18tMG5RUXhQQUVWLXQxWDB1cHdpZUxGaENlSlBBVXFKUWJQeW5NYlg3aW5wTV9pak5STEhPQWd2c3NPSHNGLWdZNGtmcG9Zb1JBWkJjcTBHZlhuN1d5NXhWcWVR?oc=5)
+7. **Metfone STARS Season 3 Celebrates Cambodian Dance Culture and Emerging Talent** (2 outlets · people · cambodia)
+   - [Phnom Penh Post](https://t.me/thephnompenhpost/35338)
+   - [Kiripost](https://news.google.com/rss/articles/CBMiqgFBVV95cUxNVjNyYS1OanRVT3RxcUpLTGtid29FUjVzeEpJQnZhMmhIRjYxQW5TOTVpQjNuQ0xnYnBqaHRZS1NEQUlDaGZqUlRoX2NmbFhNYm5ZLVNGNE9pQ0RqbFBzSmVwNG5UckJ1SkVwR2NydmhKUzd4UXNuMmlsUEZxVjY5N2R1aDcxdkh1cTdvbzdUblFHcEVSeXpRR25ZR0VlNWFVdjdZUWVpMnF6QQ?oc=5)
+   - [Phnom Penh Post](https://news.google.com/rss/articles/CBMipwFBVV95cUxOTm05TGtOSDZyblBvQkQxaTJkbmozbk5hcXhRbXVjMmIwenhVVkVnXzhJcHJzNEpaekZSYWJFZEE4R19pZERhV2FJamRWeEdlQzNrOHkzSDJJTDEwbTMwR1FKZEtFelZCVlY1NGNiVEtIcXplc21aeDNnVUFWM3lhZEZ0VnpXQmlIMDdjYXY2SEtiYVgwemtaSDVla0FiVTk3d25fdzB5aw?oc=5)
+   - 📷 photo to embed (credit Phnom Penh Post): https://t.me/thephnompenhpost/35338
+8. **MB opens representative office in Singapore, facilitating the flow of international capital into Vietnam.** (2 outlets · invest · vietnam, singapore)
+   - [Vietnam.vn](https://news.google.com/rss/articles/CBMitAFBVV95cUxPVVVfNi0zcURIeUZCVEpjNU5RR0hKQVRkSlpkODZFUzUtSEM1U05yRW9kY0lvbUJXX2lSaGpCSWoxQW0zMDZtS3FCaFdXd0VSengxU0VyOVZsb3NHdHJlNDg5Y25PX19DVEd5YVV1aHhhdnZ5QlROX1BUQ3REemlUS1dXcjZWWktYS01ZU21tdVRuRjBMRTY4NWluZDhsOGRxc2cyclNya2ZnRW5jeGZIU2JnTno?oc=5)
+   - [Laodong.vn](https://news.google.com/rss/articles/CBMi4AFBVV95cUxNUnI2V2ZEZERodDdhcDFESExaaHcwcHd6UDJ6MEhSeGZ3am96c2hYNmRrSGlJYjR3eW9DTDJ6YkxhazQwSjRtYXVCWlMxODc3R0tHNHJwaEJOb2xpSzE4cWlGWVVYUVlsNm9XWElMNGZyLXdRR3ZCa0g2N3NsaS03M3hfanhxVFM0RUpsQlZZemNrMnBsNnBnZ29FdUphNWNQZlFlR00xMlNTNGMtM1ByLUxnVk4yR0RuYmZhTURNZlY4dE0wZ0JXQ3ZZV1BzeEJwZjhQUVpOSUl0S2xqVDZ5eQ?oc=5)
+9. **Chinese Embassy: Visa-free visit to Hainan open to Filipinos** (2 outlets · travel · philippines)
+   - [Inquirer – Global Nation](https://globalnation.inquirer.net/353227/chinese-embassy-visa-free-visit-to-hainan-open-to-filipinos)
+   - [Eurasia Review](https://news.google.com/rss/articles/CBMihAFBVV95cUxPM0hPaWpwdzVPOWZ5T0lzdU1HcjRhUm9yR2J6bGlYbmpfRGcwRDY5RjhtVUl0RU9uR0oxVGIwaVlERlFneThTbk1BcVp5STRxZXRnbTdVM2NSMzhfTVY5bkFfU2VVY3ZnSGlNT0F3UkhhdHhhRzlNZEhzVlp2THQ2NFBESkw?oc=5)
 

@@ -1,82 +1,188 @@
 {
-  "updated": "2026-12-20T23:49:02+00:00",
+  "updated": "2026-12-21T07:48:57+00:00",
   "stories": [
     {
-      "key": "f5e563dbd0",
-      "lang": "km",
-      "title": "មិត្តហ្វូន បើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យ ដើម្បីជំរុញសេដ្ឋកិច្ចឌីជីថលកម្ពុជា",
-      "outlets": 7,
+      "key": "cc9f0a5f7e",
+      "lang": "en",
+      "title": "Philippine central bank governor sees 2027 recovery, rate pause hinges on inflation",
+      "outlets": 2,
       "topics": [
         "economy"
       ],
       "countries": [
-        "cambodia",
-        "vietnam"
+        "philippines"
       ],
-      "official": true,
-      "latest": "2026-12-20T19:51:30+00:00",
-      "first": "2026-12-20T07:47:43+00:00",
+      "official": false,
+      "latest": "2026-12-21T07:24:14+00:00",
+      "first": "2026-12-21T07:24:14+00:00",
       "refs": [
         {
-          "source": "CNC",
-          "title": "មិត្តហ្វូន បើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យ ដើម្បីជំរុញសេដ្ឋកិច្ចឌីជីថលកម្ពុជា",
-          "link": "https://t.me/cnc_hotnews/131438"
+          "source": "CNA Business",
+          "title": "Philippine central bank governor sees 2027 recovery, rate pause hinges on inflation",
+          "link": "https://www.channelnewsasia.com/business/philippine-central-bank-governor-sees-2027-recovery-rate-pause-hinges-inflation-6729236"
         },
         {
-          "source": "TVK",
-          "title": "មិត្តហ្វូន បើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យដើម្បីជំរុញសេដ្ឋកិច្ចឌីជីថលកម្ពុជា",
-          "link": "https://t.me/TVKCambodia/144127"
-        },
-        {
-          "source": "Kampuchea Thmey",
-          "title": "មិត្តហ្វូន បើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យដើម្បីជំរុញសេដ្ឋកិច្ចឌីជីថលកម្ពុជា",
-          "link": "https://www.kampucheathmey.com/announcement/1231880",
-          "snip": "ព្រឹកថ្ងៃទី២០ ខែធ្នូ ឆ្នាំ២០២៦ មិត្តហ្វូនបានរៀបចំពិធីបើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យ The post មិត្តហ្វូន បើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យដើម្បីជំរុញសេដ្ឋកិច្ចឌីជីថលកម្ពុជា appeared first on Kampuchea Thmey Daily ."
-        },
-        {
-          "source": "DAP News",
-          "title": "មិត្តហ្វូន បើកការដ្ឋានសាងសង់ មជ្ឈមណ្ឌលទិន្នន័យ ដើម្បីជំរុញសេដ្ឋកិច្ចឌីជីថលកម្ពុជា",
-          "link": "https://dap-news.com/economic/2026/12/20/655925/",
-          "snip": "នាព្រឹកថ្ងៃទី២០ ខែធ្នូ ឆ្នាំ២០២៦ មិត្តហ្វូនបានរៀបចំពិធីបើកការដ្ឋាន សាងសង់មជ្ឈមណ្ឌលទិន្នន័យ (Data Center) របស់ខ្លួន ដែលជាជំហានថ្មីមួយទៀតក្នុងយុទ្ធសាស្ត្រ អភិវឌ្ឍហេដ្ឋារចនាសម្ព័ន្ធបច្ចេកវិទ្យា…"
-        },
-        {
-          "source": "Khmer Times",
-          "title": "Metfone breaks ground on over $60 million data centre in Kandal",
-          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPN0JfWjRsREV3WFVBWGlqekJaak9vLTlsWEVkSGdiWklZVG9xNDYxV25BQ0swS3hkZ3dBM3hTOU53elk1cGRVY21hVzVCR2kwVGpTNk1aLXF6TzV4dWlWOTAyU3EtVWh5T3RKTWFHMEtKZ2d2cV9JTXVlS09vaUxoamxmcjFpUDktQk1aRzVXQkZmNm8wMnVHb28wWXpBMFFZWnJ3MQ?oc=5"
-        },
-        {
-          "source": "Cambodianess",
-          "title": "Metfone Breaks Ground on Data Center to Advance Cambodia’s Digital Economy",
-          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPRWZiTHA3LVB6NzNkMmo2TVplMkxUTzZlT19idmR2VFBPYm04eFlZWHhxSmJlUTFMU0psZzc5OE9PV2tjRjBaWTNBcFgyZ29CVU4wd1VGMkZKd2VCa083WEh5WmVFZnVTSHZ4dXhLaF85TThjVTg4Sl9BQmRNUzlhcEd4eldUc25STU15djlBNl92d05DVFNjX1cyb0NaYTVGUmlyLUd1Z1Zjdw?oc=5"
-        },
-        {
-          "source": "Vietnam+ (VietnamPlus)",
-          "title": "Metfone breaks ground on data centre worth over 60 million USD",
-          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNZXNRYlYxelg1TUxzaDFFTUxQVXBNYkZUSm5pSXdoeVl6TXRlb1Q4ejBXMmZfMmI2RWpxV3FQMUhqVDZpMnZOMHQ0R1lWZkVld1lmemduN0pzb2pIRkdUVUZIVGlZak1rQ3FuRGlZcHJBeTlzendzR3doSjhTbkZkVHpxWGQtNGhVVjV5Z3MzdjRLNG9EU3FYcW5ZXzh1cTF5bi1tbk93?oc=5"
+          "source": "Finimize",
+          "title": "Philippines Central Bank Sees A 2027 Rebound, With Inflation A Wild Card",
+          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQZ3FUQ29EbWFfdDJ6d283bExqMjVTSXVTN1B0ZVZRQmhMZ3FKR1p5MDJUS2Z2V3lyREtTdjhSQ1BvcVVFM0xhSWR0Y0xzQTZsamJzRmNnclF1cHlabllLWGdBSzRwdEg5bW1malQ2bXNkVGxzY2xQN1hEMExBRHNlWjZVYW41NHU1RWdxeFFJa0tyZmFMcWExVlZMSjVmUnNxUFE?oc=5"
         }
       ],
-      "media": [
-        {
-          "type": "photo",
-          "link": "https://t.me/TVKCambodia/144123",
-          "source": "TVK",
-          "published": "2026-12-20T06:33:03+00:00"
-        }
-      ],
-      "region": "cambodia",
+      "media": [],
+      "region": "asia",
       "global": false,
-      "photo_words": "data center server",
-      "title_km": "មិត្តហ្វូន បើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យ ដើម្បីជំរុញសេដ្ឋកិច្ចឌីជីថលកម្ពុជា",
-      "title_en": "Metfone Breaks Ground on Data Center to Boost Cambodia's Digital Economy",
-      "brief_km": "នៅព្រឹកថ្ងៃទី២០ ខែធ្នូ ឆ្នាំ២០២៦ ក្រុមហ៊ុនទូរគមនាគមន៍ មិត្តហ្វូន បានរៀបចំពិធីបើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យថ្មីមួយ។ មជ្ឈមណ្ឌលទិន្នន័យ គឺជាទីតាំងដែលប្រើប្រាស់សម្រាប់រក្សាទុក គ្រប់គ្រង និងដំណើរការទិន្នន័យឌីជីថល និងប្រព័ន្ធកុំព្យូទ័រ។ ការសាងសង់មជ្ឈមណ្ឌលទិន្នន័យនេះ មានគោលបំណងចូលរួមជំរុញ និងគាំទ្រដល់ការអភិវឌ្ឍសេដ្ឋកិច្ចឌីជីថលនៅកម្ពុជា។ ការអភិវឌ្ឍហេដ្ឋារចនាសម្ព័ន្ធទិន្នន័យក្នុងស្រុក អាចជួយសម្រួលដល់ការផ្តល់សេវាឌីជីថល និងការរក្សាទុកទិន្នន័យសម្រាប់អាជីវកម្ម និងអ្នកប្រើប្រាស់នៅកម្ពុជា។",
-      "brief_en": "On the morning of 20 December 2026, telecommunications firm Metfone held a groundbreaking ceremony for a new data center. A data center is a facility used to store, manage, and process digital data and computer systems. The construction of the facility aims to help boost Cambodia's digital economy. Developing local data infrastructure can support digital services and data storage for businesses and users in Cambodia.",
+      "bg_km": "Bangko Sentral ng Pilipinas គឺជាធនាគារកណ្តាលរបស់ប្រទេសហ្វីលីពីន។",
+      "bg_en": "Bangko Sentral ng Pilipinas is the central bank of the Philippines.",
+      "title_km": "ទេសាភិបាលធនាគារកណ្តាលហ្វីលីពីនរំពឹងថា សេដ្ឋកិច្ចនឹងងើបឡើងវិញនៅឆ្នាំ២០២៧",
+      "title_en": "Philippine Central Bank Governor Sees Economic Recovery By 2027",
+      "brief_km": "អភិបាលធនាគារកណ្តាលនៃប្រទេសហ្វីលីពីនរំពឹងថានឹងមានការងើបឡើងវិញនៃសេដ្ឋកិច្ចនៅឆ្នាំ២០២៧។ Bangko Sentral ng Pilipinas គឺជាធនាគារកណ្តាលរបស់ប្រទេសហ្វីលីពីន។ ការផ្អាកការកែសម្រួលអត្រាការប្រាក់របស់ធនាគារកណ្តាល គឺអាស្រ័យលើស្ថានភាពនៃអតិផរណា។ ប្រទេសហ្វីលីពីនគឺជាសមាជិកអាស៊ាន ដូច្នេះការប្រែប្រួលអត្រាការប្រាក់ និងសេដ្ឋកិច្ចរបស់ប្រទេសនេះ អាចប៉ះពាល់ដល់ពាណិជ្ជកម្ម និងការវិនិយោគនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
+      "brief_en": "The governor of the central bank of the Philippines expects an economic recovery by 2027. Bangko Sentral ng Pilipinas is the central bank of the Philippines. The central bank's decision on whether to pause interest rate adjustments hinges on inflation. The Philippines is an ASEAN member state, so its interest rate decisions and economic trends can affect regional trade and investment in Southeast Asia.",
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "published": "2026-12-20T07:48:59+00:00",
-      "merged": [
-        "1a23aba8fa"
-      ]
+      "photo_words": "none",
+      "photo_tried": 5,
+      "published": "2026-12-21T07:48:57+00:00"
+    },
+    {
+      "key": "162eeeaeb4",
+      "lang": "en",
+      "title": "Scam involving US$13m from Singapore company among highest value cases in region: Interpol",
+      "outlets": 1,
+      "topics": [
+        "useful"
+      ],
+      "countries": [
+        "singapore"
+      ],
+      "official": false,
+      "latest": "2026-12-21T07:00:00+00:00",
+      "first": "2026-12-21T07:00:00+00:00",
+      "refs": [
+        {
+          "source": "The Straits Times",
+          "title": "Scam involving US$13m from Singapore company among highest value cases in region: Interpol",
+          "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQSk90TEhfaC02YnF1aE9iRjFRcldHbjkxTngtb25KZWhZb2Ftc19jeXZsVmRIR0lyTzE0VnZVdmpfbEprUXRvUExwYklmSkFUVmFRT3lPaUtrZDVCWDdwT2ZFaEpaOXFGWGdsYWpvWFZZQkZjWExtYWtzMFAwNWNDWGt3RVNfc0pjRGZ5blBHUE9qRVo3QkNLQ05xUVhSRVk5NHU0LWZSSEhRRnJHd3pJSWR2TUhOTkdkWnFSWjlvWU1qbU9YYjZtLTBSMjI4UTdaY2VTeWRzOGZEc2RZc3dGMHpITHlkVmJTVEowTlZCQ0VrZjA?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "single": true,
+      "critical": true,
+      "global": false,
+      "bg_km": "អាំងតែប៉ូល (Interpol) គឺជាអង្គការនគរបាលអន្តរជាតិដែលសម្របសម្រួលកិច្ចសហប្រតិបត្តិការអនុវត្តច្បាប់នៅទូទាំងពិភពលោក។",
+      "bg_en": "Interpol is an international police organisation that facilitates global law enforcement cooperation.",
+      "title_km": "អាំងតែប៉ូល រាយការណ៍ពីករណីឆបោក ១៣ លានដុល្លារ លើក្រុមហ៊ុនសិង្ហបុរី ថាជាករណីធំបំផុតមួយក្នុងតំបន់",
+      "title_en": "Interpol Reports $13M Scam Involving Singapore Firm as One of Region's Highest",
+      "brief_km": "អង្គការអាំងតែប៉ូល បានរាយការណ៍ថា ករណីឆបោក ដែលមានទឹកប្រាក់ចំនួន ១៣ លានដុល្លារអាមេរិក បានកើតឡើងលើក្រុមហ៊ុនមួយនៅប្រទេសសិង្ហបុរី។ អាំងតែប៉ូល (Interpol) គឺជាអង្គការនគរបាលអន្តរជាតិដែលសម្របសម្រួលកិច្ចសហប្រតិបត្តិការអនុវត្តច្បាប់នៅទូទាំងពិភពលោក។ អង្គការនេះបានបញ្ជាក់ថា នេះគឺជាករណីឆបោកដែលមានតម្លៃខ្ពស់បំផុតមួយនៅក្នុងតំបន់។ ប្រទេសសិង្ហបុរី គឺជាសមាជិក អាស៊ាន ដូច្នេះករណីឆបោកហិរញ្ញវត្ថុធំៗបែបនេះ អាចជះឥទ្ធិពលដល់ទំនុកចិត្តផ្នែកអាជីវកម្មនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
+      "brief_en": "Interpol reported a scam involving 13 million US dollars that targeted a company in Singapore. Interpol is an international police organisation that facilitates global law enforcement cooperation. The organisation stated that this is among the highest value scam cases recorded in the region. Singapore is an ASEAN member, so large financial scams in the country can affect business confidence in Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "none",
+      "photo_tried": 5,
+      "published": "2026-12-21T07:48:57+00:00"
+    },
+    {
+      "key": "5391663776",
+      "lang": "en",
+      "title": "Oil prices up as Middle East attacks stoke supply uncertainty",
+      "outlets": 3,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-21T05:40:00+00:00",
+      "first": "2026-12-21T05:40:00+00:00",
+      "refs": [
+        {
+          "source": "Straits Times – Business",
+          "title": "Oil prices up as Middle East attacks stoke supply uncertainty",
+          "link": "https://www.straitstimes.com/business/oil-prices-up-as-middle-east-attacks-stoke-supply-uncertainty",
+          "snip": "Analysts said the issue is “uncertainty surrounding their movement to global markets”."
+        },
+        {
+          "source": "The Jakarta Post",
+          "title": "Oil prices rise on supply worries stoked by Middle East attacks",
+          "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPdkpTVVVHNEVZb0pWZVFfSlljR0VHR0xJLVNSaU1kdVRRSW8waHhVaGg1aExIMnBlQUk4SnRpVy1yd1YyQXZwVkZMQjhiTzN3UU0wSlo3d1lXVHhlYm01S3FYaS1FTG81ZkVlX1B1V1RudGlIbGdYcm1uNy1sbDZzUWNlUlZwUU55N3dlLUpoWWNzYmJVRUEwRjNDTkV3WS1EZFMxd2lUVzFBSW9Ic2hRbWVBZXM3SnFSaVlNbzJ4MUZGRURLc0gzUzlKdDFFU1dieVgzelBxU3ZJdE51eGlldU95OGZ0bVhzWHF4MnN3ZEI?oc=5"
+        },
+        {
+          "source": "CNA Business",
+          "title": "Oil prices rise on supply worries stoked by Middle East attacks",
+          "link": "https://www.channelnewsasia.com/business/oil-prices-rise-supply-worries-stoked-middle-east-attacks-6728671"
+        }
+      ],
+      "media": [],
+      "region": "western",
+      "global": true,
+      "bg_km": "មជ្ឈិមបូព៌ាគឺជាតំបន់ផលិតប្រេងដ៏សំខាន់មួយនៅលើពិភពលោក ដែលផ្គត់ផ្គង់ថាមពលទៅកាន់ទីផ្សារទូទាំងសកលលោក។",
+      "bg_en": "The Middle East is a major global oil-producing region that supplies energy to markets worldwide.",
+      "title_km": "តម្លៃប្រេងហក់ឡើង ដោយសារការព្រួយបារម្ភពីការផ្គត់ផ្គង់ជុំវិញការវាយប្រហារនៅមជ្ឈិមបូព៌ា",
+      "title_en": "Oil prices rise amid supply worries from Middle East attacks",
+      "brief_km": "តម្លៃប្រេងនៅលើទីផ្សារពិភពលោកបានកើនឡើង បន្ទាប់ពីមានការវាយប្រហារនៅមជ្ឈិមបូព៌ា ដែលបង្កឱ្យមានការព្រួយបារម្ភអំពីការផ្គត់ផ្គង់។ មជ្ឈិមបូព៌ាគឺជាតំបន់ផលិតប្រេងដ៏សំខាន់មួយនៅលើពិភពលោក ដែលផ្គត់ផ្គង់ថាមពលទៅកាន់ទីផ្សារទូទាំងសកលលោក។ អ្នកវិភាគបានលើកឡើងថា បញ្ហាសំខាន់គឺភាពមិនប្រាកដប្រជាជុំវិញការដឹកជញ្ជូនប្រេងទៅកាន់ទីផ្សារពិភពលោក។ ដោយសារកម្ពុជានាំចូលប្រេងឥន្ធនៈ ការកើនឡើងតម្លៃប្រេងឆៅពិភពលោកអាចធ្វើឱ្យតម្លៃប្រេងឥន្ធនៈ និងការដឹកជញ្ជូននៅកម្ពុជាឡើងថ្លៃ។",
+      "brief_en": "Global oil prices have increased following attacks in the Middle East that raised concerns over supply disruptions. The Middle East is a major global oil-producing region that supplies energy to markets worldwide. Analysts stated that the main issue is uncertainty surrounding the movement of oil to global markets. As Cambodia imports fuel, rising global crude oil prices can increase fuel and transportation costs in Cambodia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "oil refinery plant",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1768564206500-5cddb1fea679?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8b2lsJTIwcmVmaW5lcnklMjBwbGFudHxlbnwxfDB8fHwxNzk3ODM5NjE4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/industrial-refinery-with-smoking-stacks-under-a-cloudy-sky-0w3nOe1j29I?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Barnaby",
+        "author_page": "https://unsplash.com/@bfenton_photo?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "Industrial refinery with smoking stacks under a cloudy sky",
+        "kind": "topic",
+        "words": "oil refinery plant",
+        "v": 5
+      },
+      "published": "2026-12-21T07:48:57+00:00"
+    },
+    {
+      "key": "7776e470d9",
+      "lang": "en",
+      "title": "MB opens representative office in Singapore, facilitating the flow of international capital into Vietnam.",
+      "outlets": 2,
+      "topics": [
+        "invest"
+      ],
+      "countries": [
+        "vietnam",
+        "singapore"
+      ],
+      "official": false,
+      "latest": "2026-12-21T02:38:26+00:00",
+      "first": "2026-12-21T02:38:26+00:00",
+      "refs": [
+        {
+          "source": "Vietnam.vn",
+          "title": "MB opens representative office in Singapore, facilitating the flow of international capital into Vietnam.",
+          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVVVfNi0zcURIeUZCVEpjNU5RR0hKQVRkSlpkODZFUzUtSEM1U05yRW9kY0lvbUJXX2lSaGpCSWoxQW0zMDZtS3FCaFdXd0VSengxU0VyOVZsb3NHdHJlNDg5Y25PX19DVEd5YVV1aHhhdnZ5QlROX1BUQ3REemlUS1dXcjZWWktYS01ZU21tdVRuRjBMRTY4NWluZDhsOGRxc2cyclNya2ZnRW5jeGZIU2JnTno?oc=5"
+        },
+        {
+          "source": "Laodong.vn",
+          "title": "MB opens Representative Office in Singapore, unlocking international capital flows into Vietnam",
+          "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNUnI2V2ZEZERodDdhcDFESExaaHcwcHd6UDJ6MEhSeGZ3am96c2hYNmRrSGlJYjR3eW9DTDJ6YkxhazQwSjRtYXVCWlMxODc3R0tHNHJwaEJOb2xpSzE4cWlGWVVYUVlsNm9XWElMNGZyLXdRR3ZCa0g2N3NsaS03M3hfanhxVFM0RUpsQlZZemNrMnBsNnBnZ29FdUphNWNQZlFlR00xMlNTNGMtM1ByLUxnVk4yR0RuYmZhTURNZlY4dE0wZ0JXQ3ZZV1BzeEJwZjhQUVpOSUl0S2xqVDZ5eQ?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "bg_km": "សិង្ហបុរីគឺជាមជ្ឈមណ្ឌលហិរញ្ញវត្ថុដ៏សំខាន់មួយនៅអាស៊ីអាគ្នេយ៍។",
+      "bg_en": "Singapore is a major financial center in Southeast Asia.",
+      "title_km": "ធនាគារ MB របស់វៀតណាម បើកការិយាល័យតំណាងនៅសិង្ហបុរី",
+      "title_en": "Vietnam's MB Opens Representative Office in Singapore",
+      "brief_km": "ធនាគារ MB (ធនាគារមួយរបស់ប្រទេសវៀតណាម) បានបើកការិយាល័យតំណាងមួយនៅប្រទេសសិង្ហបុរី។ សិង្ហបុរីគឺជាមជ្ឈមណ្ឌលហិរញ្ញវត្ថុដ៏សំខាន់មួយនៅអាស៊ីអាគ្នេយ៍។ ការបង្កើតការិយាល័យនេះគឺដើម្បីសម្រួល និងបើកផ្លូវឱ្យលំហូរដើមទុនអន្តរជាតិចូលមកកាន់ប្រទេសវៀតណាម។ ប្រទេសវៀតណាម និងប្រទេសសិង្ហបុរី សុទ្ធតែជាសមាជិកអាស៊ាន ដូច្នេះទំនាក់ទំនងហិរញ្ញវត្ថុកាន់តែជិតស្និទ្ធអាចជួយគាំទ្រដល់ការវិនិយោគនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
+      "brief_en": "MB (a Vietnamese bank) has opened a representative office in Singapore. Singapore is a major financial center in Southeast Asia. The office was established to facilitate and unlock the flow of international capital into Vietnam. Vietnam and Singapore are both ASEAN members, so stronger financial connection between them can support investment in Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "none",
+      "photo_tried": 5,
+      "published": "2026-12-21T07:48:57+00:00"
     },
     {
       "key": "0c9b9dcdee",
@@ -120,10 +226,101 @@
       "published": "2026-12-20T23:49:02+00:00"
     },
     {
+      "key": "f5e563dbd0",
+      "lang": "en",
+      "title": "Metfone breaks ground on over $60 million data centre in Kandal",
+      "outlets": 8,
+      "topics": [
+        "invest",
+        "economy"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "official": false,
+      "latest": "2026-12-21T04:54:36+00:00",
+      "first": "2026-12-20T07:47:43+00:00",
+      "refs": [
+        {
+          "source": "Khmer Times",
+          "title": "Metfone breaks ground on over $60 million data centre in Kandal",
+          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPN0JfWjRsREV3WFVBWGlqekJaak9vLTlsWEVkSGdiWklZVG9xNDYxV25BQ0swS3hkZ3dBM3hTOU53elk1cGRVY21hVzVCR2kwVGpTNk1aLXF6TzV4dWlWOTAyU3EtVWh5T3RKTWFHMEtKZ2d2cV9JTXVlS09vaUxoamxmcjFpUDktQk1aRzVXQkZmNm8wMnVHb28wWXpBMFFZWnJ3MQ?oc=5"
+        },
+        {
+          "source": "Vietnam+ (VietnamPlus)",
+          "title": "Metfone breaks ground on data centre worth over 60 million USD",
+          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNZXNRYlYxelg1TUxzaDFFTUxQVXBNYkZUSm5pSXdoeVl6TXRlb1Q4ejBXMmZfMmI2RWpxV3FQMUhqVDZpMnZOMHQ0R1lWZkVld1lmemduN0pzb2pIRkdUVUZIVGlZak1rQ3FuRGlZcHJBeTlzendzR3doSjhTbkZkVHpxWGQtNGhVVjV5Z3MzdjRLNG9EU3FYcW5ZXzh1cTF5bi1tbk93?oc=5"
+        },
+        {
+          "source": "CNC",
+          "title": "មិត្តហ្វូន បើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យ ដើម្បីជំរុញសេដ្ឋកិច្ចឌីជីថលកម្ពុជា",
+          "link": "https://t.me/cnc_hotnews/131438"
+        },
+        {
+          "source": "TVK",
+          "title": "មិត្តហ្វូន បើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យដើម្បីជំរុញសេដ្ឋកិច្ចឌីជីថលកម្ពុជា",
+          "link": "https://t.me/TVKCambodia/144127"
+        },
+        {
+          "source": "Kampuchea Thmey",
+          "title": "មិត្តហ្វូន បើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យដើម្បីជំរុញសេដ្ឋកិច្ចឌីជីថលកម្ពុជា",
+          "link": "https://www.kampucheathmey.com/announcement/1231880",
+          "snip": "ព្រឹកថ្ងៃទី២០ ខែធ្នូ ឆ្នាំ២០២៦ មិត្តហ្វូនបានរៀបចំពិធីបើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យ The post មិត្តហ្វូន បើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យដើម្បីជំរុញសេដ្ឋកិច្ចឌីជីថលកម្ពុជា appeared first on Kampuchea Thmey Daily ."
+        },
+        {
+          "source": "DAP News",
+          "title": "មិត្តហ្វូន បើកការដ្ឋានសាងសង់ មជ្ឈមណ្ឌលទិន្នន័យ ដើម្បីជំរុញសេដ្ឋកិច្ចឌីជីថលកម្ពុជា",
+          "link": "https://dap-news.com/economic/2026/12/20/655925/",
+          "snip": "នាព្រឹកថ្ងៃទី២០ ខែធ្នូ ឆ្នាំ២០២៦ មិត្តហ្វូនបានរៀបចំពិធីបើកការដ្ឋាន សាងសង់មជ្ឈមណ្ឌលទិន្នន័យ (Data Center) របស់ខ្លួន ដែលជាជំហានថ្មីមួយទៀតក្នុងយុទ្ធសាស្ត្រ អភិវឌ្ឍហេដ្ឋារចនាសម្ព័ន្ធបច្ចេកវិទ្យា…"
+        },
+        {
+          "source": "Cambodianess",
+          "title": "Metfone Breaks Ground on Data Center to Advance Cambodia’s Digital Economy",
+          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPRWZiTHA3LVB6NzNkMmo2TVplMkxUTzZlT19idmR2VFBPYm04eFlZWHhxSmJlUTFMU0psZzc5OE9PV2tjRjBaWTNBcFgyZ29CVU4wd1VGMkZKd2VCa083WEh5WmVFZnVTSHZ4dXhLaF85TThjVTg4Sl9BQmRNUzlhcEd4eldUc25STU15djlBNl92d05DVFNjX1cyb0NaYTVGUmlyLUd1Z1Zjdw?oc=5"
+        },
+        {
+          "source": "TNGlobal",
+          "title": "Vietnam's Viettel breaks ground on $60M data center in Cambodia",
+          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOejJnek9TWUNaV0NfUGV3S2p2UHFRcVN1ZlRqOGUxRXlOeUUtajlUWnRaOVdnQVFwbkpHQ1VuRlppcTcyYnNvSFRuNXZ5V05YbnF5Nld5Yl9fdU5TWXJFeVRfRkNBYnZ3YmI1QUhidHlraHBjV1VhempYbzljZ1ExcWM2Z1E2Q0ZBR05BYlROVGJyTVd2aTl0emVfc2g4QQ?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "cambodia",
+      "global": false,
+      "merged": [
+        "1a23aba8fa",
+        "6f7b6e1aab"
+      ],
+      "photo_words": "data center server",
+      "title_km": "មិត្តហ្វូន បើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យ ដើម្បីជំរុញសេដ្ឋកិច្ចឌីជីថលកម្ពុជា",
+      "title_en": "Metfone Breaks Ground on Data Center to Boost Cambodia's Digital Economy",
+      "brief_km": "នៅព្រឹកថ្ងៃទី២០ ខែធ្នូ ឆ្នាំ២០២៦ ក្រុមហ៊ុនទូរគមនាគមន៍ មិត្តហ្វូន បានរៀបចំពិធីបើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យថ្មីមួយ។ មជ្ឈមណ្ឌលទិន្នន័យ គឺជាទីតាំងដែលប្រើប្រាស់សម្រាប់រក្សាទុក គ្រប់គ្រង និងដំណើរការទិន្នន័យឌីជីថល និងប្រព័ន្ធកុំព្យូទ័រ។ ការសាងសង់មជ្ឈមណ្ឌលទិន្នន័យនេះ មានគោលបំណងចូលរួមជំរុញ និងគាំទ្រដល់ការអភិវឌ្ឍសេដ្ឋកិច្ចឌីជីថលនៅកម្ពុជា។ ការអភិវឌ្ឍហេដ្ឋារចនាសម្ព័ន្ធទិន្នន័យក្នុងស្រុក អាចជួយសម្រួលដល់ការផ្តល់សេវាឌីជីថល និងការរក្សាទុកទិន្នន័យសម្រាប់អាជីវកម្ម និងអ្នកប្រើប្រាស់នៅកម្ពុជា។",
+      "brief_en": "On the morning of 20 December 2026, telecommunications firm Metfone held a groundbreaking ceremony for a new data center. A data center is a facility used to store, manage, and process digital data and computer systems. The construction of the facility aims to help boost Cambodia's digital economy. Developing local data infrastructure can support digital services and data storage for businesses and users in Cambodia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-20T07:48:59+00:00",
+      "updated": "2026-12-21T04:54:36+00:00",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1682559736721-c2e77ff4c650?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NHx8ZGF0YSUyMGNlbnRlciUyMHNlcnZlcnxlbnwxfDB8fHwxNzk3MjkyNjg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-bunch-of-wires-that-are-connected-to-a-server-T-IN5o3kxyA?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Lightsaber Collection",
+        "author_page": "https://unsplash.com/@lightsabercollection?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "a bunch of wires that are connected to a server",
+        "kind": "topic",
+        "words": "data center server",
+        "v": 5
+      }
+    },
+    {
       "key": "db1f58d8ff",
       "lang": "en",
       "title": "First-ever direct flight from Prague lands on Cambodia's coast",
-      "outlets": 4,
+      "outlets": 5,
       "topics": [
         "travel"
       ],
@@ -150,6 +347,11 @@
           "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMjZvVDliQkw0R1ZHc1NheVZQTEJNckptOGlyOWx3YU1haDFmczU5OG5tWnZmeDgyeGo3V3pRX1RRTFVSTm9OQzBoWGtBaUZDREE5bHdjOEttTEJJbU5MM2hHRXlEazFoM0VIMUViTDJsOElIdmd3cEU3cVpiTXo4UE9wN3hMQlBYNVlTS3ZHODB4TEJ5?oc=5"
         },
         {
+          "source": "Kiripost",
+          "title": "Sihanoukville to Prague Flight Marks Cambodia’s First Direct Route to Europe",
+          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQelNvcmVXLWYyaE11cXhHdWlRUzVqZjN2N3ZPc21ZVk5TYkpWaVJOYWJDdnRJS0hTTU5YbTNkQkRMNnV1R3pTYUVranBmMWhXSGtHXzhNWDNMdXZNM0JabklQMENEY1BxaFpvcHE0QWRRcVFfdU5mX1hjYmRmSEFhZWhFdGdiUWVmR0MyVkZMZ2NGOU5aQWlzeUJKQ3BOVldsV0NCNEdjVHc?oc=5"
+        },
+        {
           "source": "www.nampa.org",
           "title": "1st direct charter flight from Prague lands on Cambodia's coast",
           "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE43cTNvcS1WRXhOeFVjTnJDdnhObnlGanh3a2NVeHdFOW5jMU11NnBmNm1neU5IRGhkTkJIdU9STTlxaU5JZ3FMcjJjTQ?oc=5"
@@ -158,8 +360,8 @@
       "media": [],
       "region": "cambodia",
       "global": false,
-      "bg_km": "ទីក្រុងប្រាក គឺជា រាជធានី និងជាទីក្រុងធំបំផុតនៃសាធារណរដ្ឋឆែក នៅទ្វីបអឺរ៉ុប។",
-      "bg_en": "Prague is the capital and largest city of the Czech Republic in Europe.",
+      "photo_words": "none",
+      "photo_tried": 5,
       "title_km": "ជើងហោះហើរឆាតធ័រផ្ទាល់ដំបូងគេពីទីក្រុងប្រាក បានចុះចតនៅឆ្នេរសមុទ្រកម្ពុជា",
       "title_en": "First Direct Charter Flight from Prague Lands on Cambodia's Coast",
       "brief_km": "ជើងហោះហើរឆាតធ័រផ្ទាល់ដំបូងគេបង្អស់ចេញពីទីក្រុងប្រាក បានចុះចតនៅតំបន់ឆ្នេរសមុទ្រនៃក្រុងព្រះសីហនុ ប្រទេសកម្ពុជា។ ទីក្រុងប្រាក គឺជា រាជធានី និងជាទីក្រុងធំបំផុតនៃសាធារណរដ្ឋឆែក នៅទ្វីបអឺរ៉ុប។ នេះគឺជាជើងហោះហើរត្រង់ដំបូងគេបង្អស់ពីទ្វីបអឺរ៉ុប មកកាន់តំបន់ឆ្នេររបស់កម្ពុជា។ ប្រទេសកម្ពុជាបានស្វាគមន៍ការមកដល់នៃជើងហោះហើរឆាតធ័រផ្ទាល់មួយនេះ។ ការតភ្ជាប់ជើងហោះហើរផ្ទាល់ពីអឺរ៉ុប អាចសម្រួលដល់ការធ្វើដំណើរ និងជួយជំរុញវិស័យទេសចរណ៍មកកាន់តំបន់ឆ្នេរកម្ពុជា។",
@@ -167,8 +369,6 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "photo_words": "none",
-      "photo_tried": 5,
       "published": "2026-12-20T23:49:02+00:00"
     },
     {
@@ -200,15 +400,6 @@
       "media": [],
       "region": "asia",
       "global": false,
-      "title_km": "ម៉ាឡេស៊ីកត់ត្រាកំណើននាំចេញកម្រិតកំណត់ត្រាដោយសារការដឹកជញ្ជូនផលិតផលបច្ចេកវិទ្យា",
-      "title_en": "Malaysia Posts Record Export Growth Driven by Technology Shipments",
-      "brief_km": "ប្រទេសម៉ាឡេស៊ីបានកត់ត្រាកំណើននៃការនាំចេញក្នុងកម្រិតកំណត់ត្រាថ្មីមួយ។ ការកើនឡើងនៃការនាំចេញនេះត្រូវបានរុញច្រានយ៉ាងខ្លាំងដោយការដឹកជញ្ជូនផលិតផលបច្ចេកវិទ្យា។ ម៉ាឡេស៊ី គឺជាសមាជិកអាស៊ាន ដូច្នេះកំណើនពាណិជ្ជកម្មរឹងមាំនៅក្នុងប្រទេសនេះអាចជួយទ្រទ្រង់សកម្មភាពសេដ្ឋកិច្ចនៅអាស៊ីអាគ្នេយ៍។",
-      "brief_en": "Malaysia has recorded a record growth in its exports. The surge in export performance was driven by shipments of technology products. Malaysia is an ASEAN member, so strong trade growth in the country can support economic activity across Southeast Asia.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "container shipping port",
-      "photo_tried": 5,
       "photo": {
         "src": "https://images.unsplash.com/photo-1759272840538-ae4b07214c71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MTB8fGNvbnRhaW5lciUyMHNoaXBwaW5nJTIwcG9ydHxlbnwxfDB8fHwxNzk3ODEwNzc3fDA&ixlib=rb-4.1.0&q=80&w=1080",
         "page": "https://unsplash.com/photos/shipping-containers-stacked-at-a-busy-port-at-sunset-fT4SwA83jH4?utm_source=khmer_asian_news&utm_medium=referral",
@@ -222,6 +413,15 @@
         "words": "container shipping port",
         "v": 5
       },
+      "photo_words": "container shipping port",
+      "photo_tried": 5,
+      "title_km": "ម៉ាឡេស៊ីកត់ត្រាកំណើននាំចេញកម្រិតកំណត់ត្រាដោយសារការដឹកជញ្ជូនផលិតផលបច្ចេកវិទ្យា",
+      "title_en": "Malaysia Posts Record Export Growth Driven by Technology Shipments",
+      "brief_km": "ប្រទេសម៉ាឡេស៊ីបានកត់ត្រាកំណើននៃការនាំចេញក្នុងកម្រិតកំណត់ត្រាថ្មីមួយ។ ការកើនឡើងនៃការនាំចេញនេះត្រូវបានរុញច្រានយ៉ាងខ្លាំងដោយការដឹកជញ្ជូនផលិតផលបច្ចេកវិទ្យា។ ម៉ាឡេស៊ី គឺជាសមាជិកអាស៊ាន ដូច្នេះកំណើនពាណិជ្ជកម្មរឹងមាំនៅក្នុងប្រទេសនេះអាចជួយទ្រទ្រង់សកម្មភាពសេដ្ឋកិច្ចនៅអាស៊ីអាគ្នេយ៍។",
+      "brief_en": "Malaysia has recorded a record growth in its exports. The surge in export performance was driven by shipments of technology products. Malaysia is an ASEAN member, so strong trade growth in the country can support economic activity across Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
       "published": "2026-12-20T23:49:02+00:00"
     },
     {
@@ -440,8 +640,7 @@
       "title": "Canada and Singapore Strengthen Supply Chain Cooperation",
       "outlets": 8,
       "topics": [
-        "economy",
-        "invest"
+        "economy"
       ],
       "countries": [
         "singapore"
@@ -571,14 +770,76 @@
       "published": "2026-12-20T07:48:59+00:00"
     },
     {
+      "key": "94fe32c88f",
+      "lang": "en",
+      "title": "Malaysian banks cap digital transactions at nearly $2,400 as cyberthreats rise",
+      "outlets": 3,
+      "topics": [
+        "economy",
+        "useful"
+      ],
+      "countries": [
+        "malaysia"
+      ],
+      "official": false,
+      "latest": "2026-12-20T02:05:13+00:00",
+      "first": "2026-12-19T23:06:08+00:00",
+      "refs": [
+        {
+          "source": "VnExpress – Business",
+          "title": "Malaysian banks cap digital transactions at nearly $2,400 as cyberthreats rise",
+          "link": "https://e.vnexpress.net/news/business/companies/malaysian-banks-cap-digital-transactions-at-nearly-2-400-as-cyberthreats-rise-5158077.html",
+          "snip": "Malaysian banks and financial institutions have introduced a temporary RM10,000 (US$2,390) limit per transaction on selected digital payments in response to growing cybersecurity threats targeting the financial sector."
+        },
+        {
+          "source": "CNA Asia",
+          "title": "Malaysian banks impose temporary US$2,400 limit on some digital payment services amid rising cyberthreats",
+          "link": "https://www.channelnewsasia.com/asia/malaysia-banks-duitnow-limit-digital-payment-cyberthreats-6726951",
+          "snip": "The temporary limit applies to DuitNow Transfer, DuitNow QR and Instant Transfer via the Shared ATM Network across all banks and financial institutions."
+        },
+        {
+          "source": "The Jakarta Post",
+          "title": "Malaysian banks cap some digital payments amid rising cyber threats",
+          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQcFc3OEpib3ZUYUZvODlVSTRlcG0zTmVIWVhrc0pKYVltUnU3bzRMUkhMdV9vQ1Jaa3N6Uzg3MklzQ2dJUFB5N0VMSS1KNUMtNGRERTBHR3BrU29RQkUyTGlBZFFsajM3QUxvR1FldWxjMmV6ZTN6bjRpTzVYMm5feHU1Z1J5UW9PRzh5Ujc3M1V1VFRjWDBHdmtTUG9MaFR5UndGLW9RbkpWenhzU29iUEdYOGluMk1oZWc?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "merged": [
+        "27da7cc03d"
+      ],
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1599050751795-6cdaafbc2319?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8ZGlnaXRhbCUyMHBheW1lbnQlMjBwaG9uZXxlbnwxfDB8fHwxNzk3NzUzMjc2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/person-using-smartphone-for-contactless-payment-XH2JFgT4Abc?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "CardMapr.nl",
+        "author_page": "https://unsplash.com/@cardmapr?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "A person holding a smartphone over a card reader for contactless payment",
+        "kind": "topic",
+        "words": "digital payment phone",
+        "v": 5
+      },
+      "photo_words": "digital payment phone",
+      "photo_tried": 5,
+      "title_km": "ធនាគារនៅម៉ាឡេស៊ីកំណត់កម្រិតប្រតិបត្តិការឌីជីថលបណ្តោះអាសន្ន ខណៈការគំរាមកំហែងសាយប័រកើនឡើង",
+      "title_en": "Malaysian banks temporarily cap selected digital transactions amid rising cyberthreats",
+      "brief_km": "ធនាគារ និងគ្រឹះស្ថានហិរញ្ញវត្ថុនៅប្រទេសម៉ាឡេស៊ី បានដាក់ចេញនូវកម្រិតកំណត់បណ្តោះអាសន្នចំនួន RM10,000 (២ ៣៩០ ដុល្លារអាមេរិក) ក្នុងមួយប្រតិបត្តិការ លើការទូទាត់ឌីជីថលជ្រើសរើសមួយចំនួន។ ប្រព័ន្ធទូទាត់ឌីជីថលអនុញ្ញាតឱ្យអ្នកប្រើប្រាស់ផ្ទេរប្រាក់តាមអេឡិចត្រូនិចដោយប្រើឧបករណ៍ចល័ត ឬកុំព្យូទ័រ។ ការវិធានការនេះធ្វើឡើងដើម្បីឆ្លើយតបទៅនឹងការគំរាមកំហែងសុវត្ថិភាពសាយប័រដែលកំពុងកើនឡើង ដោយតម្រង់ទិសលើវិស័យហិរញ្ញវត្ថុ។ កម្រិតបណ្តោះអាសន្ននេះ អនុវត្តចំពោះ DuitNow Transfer, DuitNow QR និង Instant Transfer តាមរយៈ Shared ATM Network នៅគ្រប់ធនាគារ និងគ្រឹះស្ថានហិរញ្ញវត្ថុទាំងអស់។",
+      "brief_en": "Malaysian banks and financial institutions have introduced a temporary RM10,000 (US$2,390) limit per transaction on selected digital payments. Digital payment systems allow users to transfer money electronically using mobile devices or computers. The measure was introduced in response to growing cybersecurity threats targeting the financial sector. The temporary restriction applies to DuitNow Transfer, DuitNow QR and Instant Transfer via the Shared ATM Network across all banks and financial institutions.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-20T07:48:59+00:00"
+    },
+    {
       "key": "e5f5cfc79e",
       "lang": "en",
       "title": "Vietnam showcases culture at 12th Sea Festival in Cambodia",
       "outlets": 8,
       "topics": [
-        "people",
-        "economy",
-        "travel"
+        "people"
       ],
       "countries": [
         "cambodia",
@@ -632,14 +893,7 @@
           "snip": "សូមចុចលីងខាងក្រោម៖ ➡️ គេហទំព័រ: https://khmerpostasia.com/"
         }
       ],
-      "media": [
-        {
-          "type": "video",
-          "link": "https://t.me/BTVNEWSGlobal/10075",
-          "source": "BTV",
-          "published": "2026-12-19T04:30:58+00:00"
-        }
-      ],
+      "media": [],
       "region": "cambodia",
       "global": false,
       "merged": [
@@ -651,7 +905,7 @@
         "f78d7c9eda"
       ],
       "updated": "2026-12-19T18:37:00+00:00",
-      "photo_words": "beach ocean sea",
+      "photo_words": "none",
       "title_km": "សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត អញ្ជើញបើកព្រឹត្តិការណ៍បុណ្យសមុទ្រលើកទី១២ នៅខេត្តព្រះសីហនុ",
       "title_en": "Samdech Moha Borvor Thipadei Hun Manet Opens 12th Sea Festival in Preah Sihanouk Province",
       "brief_km": "នាល្ងាចថ្ងៃទី១៨ ខែធ្នូ ឆ្នាំ២០២៦ សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត បានអញ្ជើញជាអធិបតីក្នុងពិធីបើកព្រឹត្តិការណ៍បុណ្យសមុទ្រលើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ នៅខេត្តព្រះសីហនុ។ កម្ពុជារៀបចំពិធីបុណ្យសមុទ្រដើម្បីលើកកម្ពស់ទេសចរណ៍នៅតាមបណ្តាខេត្តឆ្នេរសមុទ្ររបស់ខ្លួន។ ព្រឹត្តិការណ៍នេះប្រព្រឹត្តទៅចាប់ពីថ្ងៃទី១៨ ដល់ថ្ងៃទី២០ ខែធ្នូ ឆ្នាំ២០២៦។ ខេត្តព្រះសីហនុបានត្រៀមខ្លួនរួចរាល់ ដើម្បីស្វាគមន៍ភ្ញៀវទេសចរជាតិ និងអន្តរជាតិ ដែលមកកម្សាន្តក្នុងឱកាសបុណ្យសមុទ្រនេះ។",
@@ -659,70 +913,8 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "published": "2026-12-18T11:48:52+00:00"
-    },
-    {
-      "key": "94fe32c88f",
-      "lang": "en",
-      "title": "Malaysian banks cap some digital payments amid rising cyber threats",
-      "outlets": 3,
-      "topics": [
-        "useful"
-      ],
-      "countries": [
-        "malaysia"
-      ],
-      "official": false,
-      "latest": "2026-12-19T23:06:08+00:00",
-      "first": "2026-12-19T23:06:08+00:00",
-      "refs": [
-        {
-          "source": "The Jakarta Post",
-          "title": "Malaysian banks cap some digital payments amid rising cyber threats",
-          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQcFc3OEpib3ZUYUZvODlVSTRlcG0zTmVIWVhrc0pKYVltUnU3bzRMUkhMdV9vQ1Jaa3N6Uzg3MklzQ2dJUFB5N0VMSS1KNUMtNGRERTBHR3BrU29RQkUyTGlBZFFsajM3QUxvR1FldWxjMmV6ZTN6bjRpTzVYMm5feHU1Z1J5UW9PRzh5Ujc3M1V1VFRjWDBHdmtTUG9MaFR5UndGLW9RbkpWenhzU29iUEdYOGluMk1oZWc?oc=5"
-        },
-        {
-          "source": "CNA Asia",
-          "title": "Malaysian banks impose temporary US$2,400 limit on some digital payment services amid rising cyberthreats",
-          "link": "https://www.channelnewsasia.com/asia/malaysia-banks-duitnow-limit-digital-payment-cyberthreats-6726951",
-          "snip": "The temporary limit applies to DuitNow Transfer, DuitNow QR and Instant Transfer via the Shared ATM Network across all banks and financial institutions."
-        },
-        {
-          "source": "VnExpress – Business",
-          "title": "Malaysian banks cap digital transactions at nearly $2,400 as cyberthreats rise",
-          "link": "https://e.vnexpress.net/news/business/companies/malaysian-banks-cap-digital-transactions-at-nearly-2-400-as-cyberthreats-rise-5158077.html",
-          "snip": "Malaysian banks and financial institutions have introduced a temporary RM10,000 (US$2,390) limit per transaction on selected digital payments in response to growing cybersecurity threats targeting the financial sector."
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "merged": [
-        "27da7cc03d"
-      ],
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1599050751795-6cdaafbc2319?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8ZGlnaXRhbCUyMHBheW1lbnQlMjBwaG9uZXxlbnwxfDB8fHwxNzk3NzUzMjc2fDA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/person-using-smartphone-for-contactless-payment-XH2JFgT4Abc?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "CardMapr.nl",
-        "author_page": "https://unsplash.com/@cardmapr?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "A person holding a smartphone over a card reader for contactless payment",
-        "kind": "topic",
-        "words": "digital payment phone",
-        "v": 5
-      },
-      "photo_words": "digital payment phone",
-      "photo_tried": 5,
-      "title_km": "ធនាគារនៅម៉ាឡេស៊ីកំណត់កម្រិតប្រតិបត្តិការឌីជីថលបណ្តោះអាសន្ន ខណៈការគំរាមកំហែងសាយប័រកើនឡើង",
-      "title_en": "Malaysian banks temporarily cap selected digital transactions amid rising cyberthreats",
-      "brief_km": "ធនាគារ និងគ្រឹះស្ថានហិរញ្ញវត្ថុនៅប្រទេសម៉ាឡេស៊ី បានដាក់ចេញនូវកម្រិតកំណត់បណ្តោះអាសន្នចំនួន RM10,000 (២ ៣៩០ ដុល្លារអាមេរិក) ក្នុងមួយប្រតិបត្តិការ លើការទូទាត់ឌីជីថលជ្រើសរើសមួយចំនួន។ ប្រព័ន្ធទូទាត់ឌីជីថលអនុញ្ញាតឱ្យអ្នកប្រើប្រាស់ផ្ទេរប្រាក់តាមអេឡិចត្រូនិចដោយប្រើឧបករណ៍ចល័ត ឬកុំព្យូទ័រ។ ការវិធានការនេះធ្វើឡើងដើម្បីឆ្លើយតបទៅនឹងការគំរាមកំហែងសុវត្ថិភាពសាយប័រដែលកំពុងកើនឡើង ដោយតម្រង់ទិសលើវិស័យហិរញ្ញវត្ថុ។ កម្រិតបណ្តោះអាសន្ននេះ អនុវត្តចំពោះ DuitNow Transfer, DuitNow QR និង Instant Transfer តាមរយៈ Shared ATM Network នៅគ្រប់ធនាគារ និងគ្រឹះស្ថានហិរញ្ញវត្ថុទាំងអស់។",
-      "brief_en": "Malaysian banks and financial institutions have introduced a temporary RM10,000 (US$2,390) limit per transaction on selected digital payments. Digital payment systems allow users to transfer money electronically using mobile devices or computers. The measure was introduced in response to growing cybersecurity threats targeting the financial sector. The temporary restriction applies to DuitNow Transfer, DuitNow QR and Instant Transfer via the Shared ATM Network across all banks and financial institutions.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-20T07:48:59+00:00"
+      "published": "2026-12-18T11:48:52+00:00",
+      "photo_tried": 5
     },
     {
       "key": "700bcd8dee",
@@ -9986,355 +10178,7 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-06T07:48:44+00:00"
-    },
-    {
-      "key": "0e2887df56",
-      "lang": "km",
-      "title": "លោកជំទាវបណ្ឌិត ពេជ ចន្ទមុន្នី ហ៊ុន ម៉ាណែត អញ្ជើញកាត់ខ្សែបូបើកពិព័រណ៍ «អាពាហ៍ពិពាហ៍ខ្មែរ» ដើម្បីអបអរសាទរការចុះបញ្ជី «អាពាហ៍ពិពាហ៍ខ្មែរ» ជាសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការយូណេស្កូ",
-      "outlets": 2,
-      "topics": [
-        "people"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "official": true,
-      "latest": "2026-12-07T07:31:12+00:00",
-      "first": "2026-12-07T07:31:12+00:00",
-      "refs": [
-        {
-          "source": "Fresh News",
-          "title": "លោកជំទាវបណ្ឌិត ពេជ ចន្ទមុន្នី ហ៊ុន ម៉ាណែត អញ្ជើញកាត់ខ្សែបូបើកពិព័រណ៍ «អាពាហ៍ពិពាហ៍ខ្មែរ» ដើម្បីអបអរសាទរការចុះបញ្ជី «អាពាហ៍ពិពាហ៍ខ្មែរ» ជាសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការយូណេស្កូ",
-          "link": "https://t.me/freshnewsasia/311604",
-          "snip": "Join Channel & Reel CoolApp"
-        },
-        {
-          "source": "TVK",
-          "title": "ពិធីអបអរសាទរ \" អាពាហ៍ពិពាហ៍ខ្មែរ \" ជាសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការយូណេស្កូ",
-          "link": "https://www.youtube.com/watch?v=MPrJFV6lv48"
-        }
-      ],
-      "media": [
-        {
-          "type": "photo",
-          "link": "https://t.me/freshnewsasia/311604",
-          "source": "Fresh News",
-          "published": "2026-12-07T07:31:12+00:00"
-        }
-      ],
-      "region": "cambodia",
-      "global": false,
-      "title_km": "លោកជំទាវបណ្ឌិត ពេជ ចន្ទមុន្នី ហ៊ុន ម៉ាណែត អញ្ជើញបើកពិព័រណ៍ «អាពាហ៍ពិពាហ៍ខ្មែរ» ដើម្បីអបអរសាទរការចុះបញ្ជីរបស់ យូណេស្កូ",
-      "title_en": "Lok Chumteav Dr. Pich Chanmony Hun Manet Opens 'Khmer Wedding' Exhibition to Celebrate UNESCO Listing",
-      "brief_km": "លោកជំទាវបណ្ឌិត ពេជ ចន្ទមុន្នី ហ៊ុន ម៉ាណែត បានអញ្ជើញកាត់ខ្សែបូបើកពិព័រណ៍ «អាពាហ៍ពិពាហ៍ខ្មែរ»។ ពិធីនេះត្រូវបានរៀបចំឡើងដើម្បីអបអរសាទរការចុះបញ្ជី «អាពាហ៍ពិពាហ៍ខ្មែរ» ជាសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់ យូណេស្កូ។ មិនទាន់មានការរាយការណ៍អំពីតំណភ្ជាប់ផ្ទាល់សម្រាប់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
-      "brief_en": "Lok Chumteav Dr. Pich Chanmony Hun Manet presided over the ribbon-cutting ceremony to open the 'Khmer Wedding' exhibition. The event was held to celebrate the listing of 'Khmer Wedding' as Intangible Cultural Heritage of Humanity by UNESCO. There is no direct link reported yet for people in Cambodia or Southeast Asia.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-07T07:48:50+00:00"
-    },
-    {
-      "key": "1342d4eda6",
-      "lang": "km",
-      "title": "លោកជំទាវបណ្ឌិត ពេជ ចន្ទមុន្នី ហ៊ុនម៉ាណែត អញ្ជើញជាអធិបតីក្នុងពិធីបើកសន្និសីទជាតិ ស្តីពី ស្ត្រីក្នុងភាពជាអ្នកដឹកនាំ និងអភិបាលកិច្ច ឆ្នាំ២០២៦",
-      "outlets": 2,
-      "topics": [
-        "people"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "official": true,
-      "latest": "2026-12-07T06:55:06+00:00",
-      "first": "2026-12-07T06:55:06+00:00",
-      "refs": [
-        {
-          "source": "Fresh News",
-          "title": "លោកជំទាវបណ្ឌិត ពេជ ចន្ទមុន្នី ហ៊ុនម៉ាណែត អញ្ជើញជាអធិបតីក្នុងពិធីបើកសន្និសីទជាតិ ស្តីពី ស្ត្រីក្នុងភាពជាអ្នកដឹកនាំ និងអភិបាលកិច្ច ឆ្នាំ២០២៦",
-          "link": "https://t.me/freshnewsasia/311597",
-          "snip": "Join Channel & Reel CoolApp"
-        },
-        {
-          "source": "TVK",
-          "title": "លោកជំទាវបណ្ឌិត ពេជ ចន្ទមុន្នី ហ៊ុនម៉ាណែត ស្រ្តីទី១នៃព្រះរាជាណាចក្រកម្ពុជា អញ្ជើញជាអធិបតីក្នុងពិធីបើកសន្និសីទជាតិ ស្តីពីស្ត្រីក្នុងភាពជាអ្នកដឹកនាំ និងអភិបាលកិច្ច ឆ្នាំ២០២៦ ក្រោមប្រធានបទ “អភិបាលកិច្ចមូល",
-          "link": "https://t.me/TVKCambodia/143138",
-          "snip": "មានប្រសាសន៍ចាប់ផ្តើមពិធី លោកជំទាវបណ្ឌិត បានថ្លែងកោតសរសើរ និងវាយតម្លៃខ្ពស់ចំពោះក្រសួងកិច្ចការនារី ក្រសួង-ស្ថាប័នពាក់ព័ន្ធ រួមទាំងដៃគូសហការទាំងអស់ ដែលបានខិតខំរៀបចំឱ្យសន្និសីទប្រកបទៅដោយចក្ខុវិស័យនេះឡើង…"
-        }
-      ],
-      "media": [
-        {
-          "type": "photo",
-          "link": "https://t.me/freshnewsasia/311597",
-          "source": "Fresh News",
-          "published": "2026-12-07T06:55:06+00:00"
-        }
-      ],
-      "region": "cambodia",
-      "global": false,
-      "title_km": "លោកជំទាវបណ្ឌិត ពេជ ចន្ទមុន្នី ហ៊ុនម៉ាណែត អញ្ជើញជាអធិបតីក្នុងពិធីបើកសន្និសីទជាតិ ស្តីពី ស្ត្រីក្នុងភាពជាអ្នកដឹកនាំ និងអភិបាលកិច្ច ឆ្នាំ២០២៦",
-      "title_en": "Lok Chumteav Dr. Pich Chanmony Hun Manet Presides Over National Conference on Women in Leadership and Governance 2026",
-      "brief_km": "លោកជំទាវបណ្ឌិត ពេជ ចន្ទមុន្នី ហ៊ុនម៉ាណែត ស្រ្តីទី១នៃព្រះរាជាណាចក្រកម្ពុជា បានអញ្ជើញជាអធិបតីក្នុងពិធីបើកសន្និសីទជាតិ ស្តីពី ស្ត្រីក្នុងភាពជាអ្នកដឹកនាំ និងអភិបាលកិច្ច ឆ្នាំ២០២៦។ ក្នុងឱកាសចាប់ផ្តើមពិធី លោកជំទាវបណ្ឌិត បានថ្លែងកោតសរសើរ និងវាយតម្លៃខ្ពស់ចំពោះក្រសួងកិច្ចការនារី ក្រសួង-ស្ថាប័នពាក់ព័ន្ធ រួមទាំងដៃគូសហការទាំងអស់ ដែលបានខិតខំរៀបចំសន្និសីទប្រកបដោយចក្ខុវិស័យនេះឡើង។ លោកជំទាវបណ្ឌិត បានគូសបញ្ជាក់ថា ព្រឹត្តិការណ៍នេះបង្ហាញយ៉ាងច្បាស់នូវឆន្ទៈសាមគ្គី ក្នុងការរួមគ្នាផ្តល់តម្លៃ និងឱកាសកាន់តែច្រើនដល់ស្ត្រី និងក្មេងស្រី។ សម្រាប់ប្រជាពលរដ្ឋនៅកម្ពុជា ការងារនេះឆ្លុះបញ្ចាំងពីការខិតខំផ្តល់តម្លៃ និងឱកាសកាន់តែច្រើនដល់ស្ត្រី និងក្មេងស្រីនៅក្នុងប្រទេស។",
-      "brief_en": "Lok Chumteav Dr. Pich Chanmony Hun Manet, First Lady of the Kingdom of Cambodia, presided over the opening ceremony of the National Conference on Women in Leadership and Governance 2026. Speaking at the start of the ceremony, she praised and highly valued the Ministry of Women's Affairs, relevant ministries and institutions, and all partners for organizing this visionary conference. She noted that the event clearly demonstrates solidarity to jointly give more value and opportunities to women and girls. For people in Cambodia, this initiative reflects efforts to provide greater value and opportunities for women and girls in the country.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-07T07:48:50+00:00"
-    },
-    {
-      "key": "41d1e4d234",
-      "lang": "en",
-      "title": "South Korean Battery Maker LG Energy Solution Shuts Down Global Production Following a Cyberattack",
-      "outlets": 4,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "official": false,
-      "latest": "2026-12-07T04:24:53+00:00",
-      "first": "2026-12-07T02:22:29+00:00",
-      "refs": [
-        {
-          "source": "Kiripost",
-          "title": "South Korean Battery Maker LG Energy Solution Shuts Down Global Production Following a Cyberattack",
-          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPRFZBb0xFZk1NOWNoOXdLZHYwU3JQMG15YzFUZTJsX3plRXVBR2RfSXBIeHZEbTdGX1dZSWFpMFRjSHZpdFdpdXZIU2VVV0NWMWowMlhMeFE2b2oxaGIwSEJIT0NkSDFKZldlckJCbTVjbEJYNjU3NGtJTkNLRGJCX1BUN2Q2Zksyc0hWY3p6eWtyYk8wempJY3JUOURmZnZtQ09fbk1VTUlKYW42STZ0ZVN6VDl5TksxNUNvampZRjh3M0VUNVE?oc=5"
-        },
-        {
-          "source": "Straits Times – Business",
-          "title": "South Korean battery maker LG Energy Solution’s partially resumes production after cyberattack",
-          "link": "https://www.straitstimes.com/business/battery-maker-lg-energy-solution-suspends-plants-globally-over-cyberattack",
-          "snip": "The company said it has set up an emergency response system and is focused on restoring normal ops."
-        },
-        {
-          "source": "CNA Business",
-          "title": "LG Energy Solution resumes operations at 13 of its 15 plants after cyberattack",
-          "link": "https://www.channelnewsasia.com/business/lg-energy-solution-resumes-operations-13-its-15-plants-after-cyberattack-6618821"
-        },
-        {
-          "source": "The Jakarta Post",
-          "title": "Battery maker LG Energy Solution suspends plants globally over cyberattack - Companies",
-          "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPVnV6RG9rSzVrT0dQekRZT0dVTGRQUUtmWEJIU0hBaHptdHc2TlIwYlprRVdETDdYN0xFYjYxMTZTa3hueVNWLVIxeElWOFJTZFktRDA2UWtadW16V3NIdjYwZm9FR0RMR3ltTy1MTnloS0lRMElrdXNqbUJrZ0ZXbXNSU1M0eUZhQXJnZlplRjBQaEN3N3Y1OXZKSHBCSFhjUVpDOGtHM3l3Z3lXMy1ZX0dWaWF4N2s2T25vNnc0bDRwazYzbHl6ZUVB?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": true,
-      "merged": [
-        "a9d085057a",
-        "f4f86d4ae3"
-      ],
-      "photo_words": "none",
-      "photo_tried": 5,
-      "title_km": "ការវាយប្រហារតាមសាយប័របានធ្វើឱ្យក្រុមហ៊ុន LG Energy Solution ផ្អាកដំណើរការរោងចក្រនៅទូទាំងពិភពលោក",
-      "title_en": "Cyberattack Forces Battery Maker LG Energy Solution to Suspend Plants Worldwide",
-      "brief_km": "ក្រុមហ៊ុនផលិតអាគុយ LG Energy Solution បានផ្អាកដំណើរការរោងចក្ររបស់ខ្លួននៅទូទាំងពិភពលោក បន្ទាប់ពីមានការវាយប្រហារតាមសាយប័រ។ ក្រុមហ៊ុន LG ផ្សេងទៀតក៏បានរាយការណ៍អំពីការជ្រៀតចូលប្រព័ន្ធផងដែរ។ ក្រុមហ៊ុននេះបាននិយាយថា ខ្លួនបានរៀបចំប្រព័ន្ធឆ្លើយតបបន្ទាន់ និងកំពុងផ្តោតលើការស្តារប្រតិបត្តិការធម្មតាឡើងវិញ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ណាមួយមកកាន់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
-      "brief_en": "Battery maker LG Energy Solution has suspended its plants worldwide following a cyberattack. Other LG firms have also reported network intrusions. The company stated that it has set up an emergency response system and is focused on restoring normal operations. There is no direct link to people in Cambodia or Southeast Asia reported yet.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-07T07:48:50+00:00"
-    },
-    {
-      "key": "d2becd6b31",
-      "lang": "en",
-      "title": "ASEAN must turn declarations into regional resilience | The Straits Times - newspaper",
-      "outlets": 2,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "asean"
-      ],
-      "official": false,
-      "latest": "2026-12-07T04:05:19+00:00",
-      "first": "2026-12-07T04:05:19+00:00",
-      "refs": [
-        {
-          "source": "Magzter",
-          "title": "ASEAN must turn declarations into regional resilience | The Straits Times - newspaper",
-          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQTUZqQmhLY0RDYUplWWpzTDdfQ3RmWXotMzhTeVRnRGZNeHlodEZIMU50aXhoUVpvYnV5Zmg1QTRZUFptdV9MZXFLamZUQ3gtWHAyYTZNQXN0aS13NmFBS2RBRTNVRzZROGRUd3hnMV9fMWJUQTI0NjdyVU1LQ2JnSWtUTVVCTWstTWM5OGROMGlJLUJaTEVUdVdvZDFOV2VWXy1Sa3l1NkxFdF9WeGlEXzFibw?oc=5",
-          "weak": true
-        },
-        {
-          "source": "The Straits Times",
-          "title": "ASEAN must turn declarations into regional resilience",
-          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNdGk4YmxDU00tYlEtRWJzcExIZTFkVTduNGxkVThGRnR6WWRIaDlLOXUtcHpqV2pzT0VqTlRiVzE2d1VSWkNkRDdtWklSTHlPeUJmblU2VnRxZUxJcTdaVFNBaFNGY0ZGTTYtX0I2SUJhMHMtMFRxV1BPblRudUhNNHpTYmlxNTcweUtzOXBlZWNiWE42?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "photo_words": "none",
-      "photo_tried": 5,
-      "title_km": "អាស៊ានត្រូវតែបង្វែរសេចក្តីប្រកាសទៅជាភាពធន់ក្នុងតំបន់",
-      "title_en": "ASEAN Must Turn Declarations into Regional Resilience",
-      "brief_km": "សារព័ត៌មាន The Straits Times បានរាយការណ៍ថា អាស៊ានត្រូវតែបង្វែរសេចក្តីប្រកាសរបស់ខ្លួនឱ្យទៅជាភាពធន់នៅក្នុងតំបន់។ ការចុះផ្សាយនេះបានសង្កត់ធ្ងន់លើការប្រែក្លាយសេចក្តីថ្លែងការណ៍ផ្លូវការទាំងឡាយឱ្យទៅជាការកសាងភាពធន់ពិតប្រាកដ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់សម្រាប់ប្រជាជននៅកម្ពុជា ឬព័ត៌មានលម្អិតបន្ថែមនៅក្នុងអត្ថបទដែលបានផ្តល់ជូននៅឡើយទេ។",
-      "brief_en": "The Straits Times reported that ASEAN must turn its declarations into regional resilience. The coverage emphasizes the need for the regional body to transform official statements into actual resilience. No direct link to people in Cambodia or detailed impact on the region is reported yet in the provided text.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-07T07:48:50+00:00"
-    },
-    {
-      "key": "3ab9c9873e",
-      "lang": "en",
-      "title": "Malaysian envoy pitches Clark as investment, tech hub",
-      "outlets": 2,
-      "topics": [
-        "invest"
-      ],
-      "countries": [
-        "malaysia",
-        "asean"
-      ],
-      "official": false,
-      "latest": "2026-12-07T03:35:49+00:00",
-      "first": "2026-12-07T03:35:49+00:00",
-      "refs": [
-        {
-          "source": "SunStar Publishing Inc.",
-          "title": "Malaysian envoy pitches Clark as investment, tech hub",
-          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOMHY1TlNjUGZJSUw1UUJ1M3BWZm5NalBZcmRvSTd4T2oyaFRNZ3ZZUDRvbTFjVGI5YTY4WVowZDc4WHYxUGw2aVMzV1RBbWxvTDZvd0Y1ZnF3MENrNG9RYkxGZnVoZWJLT2JnalhRd245MnZocldpTnFKbmxHVUlFU3hVb3oxTmxWbHRIRmZYYlgxYVVjRUJnVnozLVlCdUXSAZ8BQVVfeXFMTjB2NU5TY1BmSUlMNVFCdTNwVmZuTWpQWXJkb0k3eE9qMmhUTWd2WVA0b20xY1RiOWE2OFlaMGQ3OFh2MVBsNmlTM1dUQW1sb0w2b3dGNWZxdzBDazRvUWJMRmZ1aGViS09iZ2pYUXduOTJ2aHJXaU5xSm5sR1VJRVN4VW96MU5sVmx0SEZmWGJYMWFVY0VCZ1Z6My1ZQnVF?oc=5"
-        },
-        {
-          "source": "Punto! Central Luzon",
-          "title": "Malaysian envoy pitches Clark as ASEAN investment, tech hub",
-          "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNZ0l2Z3RORHQxd2o1Z2lKV0ZfWEE0QmVXV1FDSEtJR2NqbTNNN0F3SVNQSThObDNpend4Z1FuQ1NRTVRMbE54THBDOFBQQjJuVkl3VGY0RjdSVHMzN2dUSVU4eUhHdm45Q0ZGMmw1Z29FWDBPaTc0R2xHeGlsMlcxVmNmN3BaTGs?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "photo_words": "none",
-      "photo_tried": 5,
-      "title_km": "ប្រេសិតម៉ាឡេស៊ីជំរុញតំបន់ Clark ជាមជ្ឈមណ្ឌលវិនិយោគ និងបច្ចេកវិទ្យាអាស៊ាន",
-      "title_en": "Malaysian Envoy Pitches Clark as ASEAN Investment and Tech Hub",
-      "brief_km": "ប្រេសិតម៉ាឡេស៊ីបានជំរុញឱ្យតំបន់ Clark ក្លាយជាមជ្ឈមណ្ឌលវិនិយោគ និងបច្ចេកវិទ្យា។ សារព័ត៌មាន Punto! Central Luzon បានរាយការណ៍ថា ប្រេសិតរូបនេះបានបង្ហាញតំបន់ Clark ជាមជ្ឈមណ្ឌលវិនិយោគ និងបច្ចេកវិទ្យារបស់អាស៊ាន។ សារព័ត៌មាន SunStar Publishing Inc. ក៏បានរាយការណ៍អំពីការផ្សព្វផ្សាយពីទីតាំងវិនិយោគនេះផងដែរ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ចំពោះកម្ពុជានៅឡើយទេនៅក្នុងអត្ថបទនេះ។",
-      "brief_en": "A Malaysian envoy has pitched Clark as a hub for investment and technology. Punto! Central Luzon reported that the envoy specifically promoted Clark as an ASEAN investment and tech hub. SunStar Publishing Inc. also reported on the Malaysian envoy presenting Clark's investment potential. No direct link to Cambodia is reported yet in the text.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-07T07:48:50+00:00"
-    },
-    {
-      "key": "1b804cd129",
-      "lang": "en",
-      "title": "ASEAN, Gulf nations need early information sharing on energy disruptions, says Malaysian DPM",
-      "outlets": 2,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "malaysia",
-        "asean"
-      ],
-      "official": false,
-      "latest": "2026-12-07T02:52:42+00:00",
-      "first": "2026-12-07T02:52:42+00:00",
-      "refs": [
-        {
-          "source": "Asia News Network",
-          "title": "ASEAN, Gulf nations need early information sharing on energy disruptions, says Malaysian DPM",
-          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQd0xZa0prRG5KSV9yek1sejFSdTZnWUw2amNDY0tZS3FWVTVQaW9FZm0zUHk3elZTMzJ4LUVQRzlSOTNBdUJKcXRDVnZPVkNidnY0b1M0T0RQclg4SG5HY0NsaFRaaVlIUFRSdFJzSTZ3eUduWnJxa0VuSUJfLW9jbmh6bXJaeUNaOENOaThBZHZYUGgzZzZqU3g1NmxlVzJEN0FMOXBrenI5emt3SHN0MGdyN3RTNEE?oc=5"
-        },
-        {
-          "source": "The Star",
-          "title": "Asean, Gulf nations need early information sharing on energy disruptions, says Zahid",
-          "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOOWpjdGRHQlFQcHcwRzVsRUl2Rzd0RDlZVkpTYnFVWUFObmNtMzBYMG1sNG9pcnVvcGhsd1l5Tk5aVDdyNWpnVXhrVlRXSmo1a01EVHpMQ0wzWVJMNGJkdFZYbEs0QU5SeFE5eWxfY0FMdjVCNUdhbUFPY2ZnYm9McFFmQThqeXIzQ1JpR3JmT3pXQUNPSFRqTlViLVVjNFlmMUMwYzRlVEQwcEdjdWpfLUU2U0M1ZHowZVp3eGJB?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "title_km": "អាស៊ាន និងប្រទេសនៅតំបន់ឆកសមុទ្រ ត្រូវការការចែករំលែកព័ត៌មានឱ្យបានឆាប់អំពីការរំខានដល់ថាមពល នេះបើតាម DPM ម៉ាឡេស៊ី Zahid",
-      "title_en": "ASEAN and Gulf Nations Need Early Information Sharing on Energy Disruptions, Says Malaysian DPM Zahid",
-      "brief_km": "DPM ម៉ាឡេស៊ី Zahid បានថ្លែងថា អាស៊ាន និងប្រទេសនៅតំបន់ឆកសមុទ្រ ត្រូវការការចែករំលែកព័ត៌មានឱ្យបានឆាប់រហ័សអំពីការរំខានដល់ថាមពល។ ការថ្លែងនេះបានសង្កត់ធ្ងន់លើតម្រូវការប្រាស្រ័យទាក់ទងគ្នាជាមុនរវាងតំបន់ទាំងពីរពាក់ព័ន្ធនឹងបញ្ហាថាមពល។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ជាមួយកម្ពុជានៅឡើយទេ។",
-      "brief_en": "Malaysian DPM Zahid stated that ASEAN and Gulf nations need early information sharing on energy disruptions. The statement emphasizes the need for early communication between both regions regarding energy issues. There is no direct link to Cambodia reported yet.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_tried": 5,
-      "photo_words": "none",
-      "published": "2026-12-07T07:48:50+00:00"
-    },
-    {
-      "key": "a57e5ecd78",
-      "lang": "en",
-      "title": "Malaysia and Singapore finalise JS-SEZ master plan draft",
-      "outlets": 8,
-      "topics": [
-        "invest"
-      ],
-      "countries": [
-        "malaysia",
-        "singapore"
-      ],
-      "official": false,
-      "latest": "2026-12-07T02:20:49+00:00",
-      "first": "2026-12-06T03:38:01+00:00",
-      "refs": [
-        {
-          "source": "Citizens Journal",
-          "title": "Malaysia and Singapore finalise JS-SEZ master plan draft",
-          "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPeGJMZjNBTjRqcm5yb3ZQbUZxc2dLWDdPUmZDMUx4LTk5R0ExejhDUFlkeUpxaFRmM1oxT0RKMkFMYUNHYk9GTEliWlhENWlsU0xLYjRDVF8tMWRlakFIWEpwcGVmYi04MDNmRE9kNWU0ZnlNZUtpVHJYV2VzczFrM21rZ1g?oc=5"
-        },
-        {
-          "source": "BernamaBiz",
-          "title": "Malaysia, Singapore Agree On Final Draft Of JS-SEZ Master Plan -- Akmal Nasrullah",
-          "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBIWEs3MzAxNktfcEhuX3loV2lJOGpWR1V0X3FtbkJVUzVzaC10SnR5YldDYk8yUHdfV25jVWl1MFlXTG4wUjMwUlJxS3BHSXNNbzlPNA?oc=5"
-        },
-        {
-          "source": "联合早报",
-          "title": "Singapore and Malaysia agree on JS-SEZ blueprint, with joint launch expected early next year",
-          "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPOTd5bW9IT3ZoRG5GaGJSN3VLdXFQOXJKbk1LWlJTSS02TS1BNmN2dDFLZFdBeGIyVlRrTkR4YXdlOUhlWHVQVlZuSWY0eWlTXzQzMnRhY3J6bHlQYXFkM1YtbUdQNjNYUE5MdWdfT010SnA1ZjNhWmdSY2t2X3NtMjVqM3l2ai1LMUxPNGNoSU85bWFwVjJpN0lTODdWWTdzMVczaUhCRHg3YTRZRFFVSmpGc3BGc3BCVVM4SV9R?oc=5"
-        },
-        {
-          "source": "The Vibes",
-          "title": "Malaysia, Singapore agree on final JS-SEZ masterplan, launch set for early 2027",
-          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNblFJTFNxMzU3Y1diOVIzcTFMbE1oTXRpZkdsNXhGUGUyMnNPeTFlbG9LQVJYRDQ5M3ZHWDh5ckJUd2VfTmZfb3ZudkJOZWVDZ1VnNmJIT2pFejUyT1YxZk4ybkVJX2diUjBSMV8xZWtscTFYNmlyOGtoTWxZRzBTSkl6VW5KY05HeWhubXQxU3haVTh0REE1Z3YwcGtIMEtPbExTVW1LWjNESUVyYkgyUFJkVHNmMTY0d0U1VkZ1c3M?oc=5"
-        },
-        {
-          "source": "Malay Mail",
-          "title": "Malaysia and Singapore agree on final JS-SEZ master plan draft, eye early 2027 launch, Akmal Nasrullah says",
-          "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPaWVFbzNvYmRzT05HdS1IY0oteVZsR0R2ZTJDNG5Za2Zjb0JkQl8tLXp4ckFCNWljLWNQZXJackxxNk0tWERhRzhuOHFUMS1ZLXZBeklaOWs0dy03UFR5UWRVVE8wNURZbDVhTDBOaVZTX1F4dndlVDM0NzNoSmdaVHVzMmtUbzJOQk84RVpnYl9hOGZVT2NCSy12XzJLZ0NIa05iNXdSXzFsS1NUTWVEblR3Ul8zbTdzeGdVZ1FZZkstTTg0QzA0Rzl3NVk5aFk2TGU4TTcxMjFMYkNPWVc5OVp5RUNXTFMzWDhzbWlZMTVKVmJOTWfSAfsBQVVfeXFMUGlCRnRDRFE1ak9sVUZLcWhpUnF0Q3BFVmhiYjdqd2tOOFg0MmV4OEdIOFBtZXNvQXVWSDg2WThXN01pbWp3Y054YklzTzBXX0VCTnVhTldNbkdrTGptQ2ZyY19wenY4U2p1TEppRXJHVmJmUG1ObEpVdUZoRXl1M3ZsMDltUFkwQ0dOajlzTTdXN3gxM05lWTRHYWtlbjIyZVoyVnNQaTFzTGNrbmYzcXV0NmRTOGhKRnpBMWp2N0dEZ0xLbWVoVktUUHJ6X09RLXQzTkZZN2FHRmxkMlBDa0o1azY2Z0dJaFgyckJ1V05YOHhSY0xqb2JaNlk?oc=5"
-        },
-        {
-          "source": "Wisevoter",
-          "title": "Malaysia, Singapore Finalise JS-SEZ Master Plan",
-          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOSGpwWlB6bWxaLWdjcEMtdFVCSEtfODlSUHVSck9xVGN1RnFRcEZUMDUxbDVKTEFJRGtBQ1NnRkZ5QUdPeTB6NVBaeGJDOHJnLVVIdi1TejdDV3NvdGxMZUFjVjhjOUYtZk94WlZFYVQybHBFVFg1OE5YcG1rc0lTbkRuOUR4bDZ3QmRadGtn?oc=5",
-          "weak": true
-        },
-        {
-          "source": "The Star",
-          "title": "Malaysia, Singapore finalise JS-SEZ master plan, to step up investment drive in 2027",
-          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQckpXWVExcG9feDh0ZkVGcE8zVmY0ZjlJbjE2cXFudXBTaDRvNmlTbTN5aWtJUkVGRmNkOHNDYkZEVGU2M0N3VWpVS0JkbEtmMldsdlYtUTF5Q2thNm5WOC1lbzVYZGJTVWdHSzNwMHEtWnVmWG40bThRWF9fM2tENDQ3cXotQU5QSjBGYVdEc2lVcndIaEsyRmkyaE9URjVSdzZ3NjZCWGE5VHVGeEpyTHVkbGNkT2toZnkzR2tiUUxwem9QcmxOU0d2LUU?oc=5"
-        },
-        {
-          "source": "NST Online",
-          "title": "Malaysia, Singapore agree on final draft of JS-SEZ master plan – Akmal Nasrullah",
-          "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOMzhqdDhpcnBGOVBUM3R1UzY5TXh6cXAxa05pU094WHhtVmxzbmFKcXJyZzdiTGtTTTRJRUFEQ0Vpd3NTbW52U1EyUFlnaENIS3pyd0lnMFdYWEUwR281MkVyanV5OFduVU45b3ZWVEY1eno3QlJHY0IyU09RUnRzZE9EY2ZoTkdxMHVSRzZZaWpWenk2UGMtZUdLQVdLNkUyeXMyWmxKdGJQVG05Z09rWENCZms3VzJUclBiVmZXWTNQTlp2Sk0tb3JSSV9xMFVGa0hyYVpRSmbSAcsBQVVfeXFMUHJZdXd3Q1dhM1VIOFNxdElXVHR3SFB3MlBRUk5rTXRTQlJqM0o0S21hQk5Lb29JcVpZZzI5NVVpckxuNmRRV19KT3gtUFR0S1JiQWs1X3Z2LXNTU2Y0YTZnbUtsSU1YS2xibFBqOVAzLUxfNnUyLUoxNktvNlRtQVRTWHNRLXlqVVpzeU9fZUF1ME5WTDNpaE5wZ1BEYXpjT2dwdDQzWUdzaGpIU3JMMkFWTjlvNVlqU3JCblllMHZLUFBJV3VCbE1lTkk?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "merged": [
-        "07b351a500",
-        "4bd14b1b2a",
-        "7b13a16370",
-        "faa75b8812"
-      ],
-      "updated": "2026-12-07T04:18:44+00:00",
-      "photo_words": "none",
-      "photo_tried": 5,
-      "title_km": "ម៉ាឡេស៊ី និងសិង្ហបុរី សម្រេចបានព្រាងចុងក្រោយនៃផែនការមេ JS-SEZ",
-      "title_en": "Malaysia and Singapore Finalise Final Draft of JS-SEZ Master Plan",
-      "brief_km": "ប្រទេសម៉ាឡេស៊ី និងសិង្ហបុរី បានព្រមព្រៀងគ្នាលើព្រាងចុងក្រោយនៃផែនការមេ JS-SEZ យោងតាមការថ្លែងរបស់លោក Akmal Nasrullah។ ប្រទេសទាំងពីរមានគោលដៅបើកសម្ពោធគម្រោងនេះនៅដើមឆ្នាំ ២០២៧។ លើសពីនេះ ពួកគេក៏គ្រោងនឹងបង្កើនយុទ្ធនាការទាក់ទាញការវិនិយោគនៅឆ្នាំ ២០២៧ ផងដែរ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ជាមួយកម្ពុជានៅឡើយទេ។",
-      "brief_en": "Malaysia and Singapore have agreed on the final draft of the JS-SEZ master plan, according to Akmal Nasrullah. The two countries are aiming for an early 2027 launch. They also plan to step up their investment drive in 2027. There is no direct link to Cambodia reported yet.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-06T07:48:44+00:00"
     }
   ],
-  "new": 3
+  "new": 4
 }
