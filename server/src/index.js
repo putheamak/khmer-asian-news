@@ -1315,6 +1315,10 @@ async function orderBotHook(req, env, secret) {
   const editors = String(env.EDITOR_TG_IDS || "").split(",").map((x) => x.trim());
   if (u.message) {
     const m = u.message, chat = m.chat.id, from = String(m.from?.id || ""), text = String(m.text || "").trim();
+    if (m.migrate_to_chat_id && String(await botGet(env, "desk_chat")) === String(chat)) {   // group upgraded → new id (22 Dec)
+      await botSet(env, "desk_chat", m.migrate_to_chat_id);
+      return json({ ok: true });
+    }
     if (/^\/desk(@\w+)?$/.test(text) && m.chat.type !== "private") {           // connect this group as the order desk (editors only)
       if (!editors.includes(from)) {      // say why, instead of silence (22 Dec)
         await botCall(env, "sendMessage", { chat_id: chat, text: `⚠️ មានតែអ្នកកែសម្រួលប៉ុណ្ណោះដែលអាចភ្ជាប់ Order Desk បាន (Telegram ID ${from || "?"})។` });
