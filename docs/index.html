@@ -380,6 +380,13 @@ body.byxon .toast{bottom:auto;top:max(64px,calc(env(safe-area-inset-top) + 56px)
 .dlrow{display:flex;gap:10px;overflow-x:auto;padding:0 16px 2px;scroll-padding:0 16px;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}.dlrow::-webkit-scrollbar{display:none}
 .dlc{flex:0 0 168px;scroll-snap-align:start;display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;padding-bottom:10px}
 .dlc:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.skpriv{background:#fff5d6;color:#6b4e00;border-radius:10px;padding:8px 12px;margin:8px 0}.sktag[aria-pressed=true]{background:#6b4e00;color:#fff;border-color:#6b4e00}
+.skh{margin:18px 0 8px;font-size:17px}.skcv{display:block;width:100%;border:none;background:none;padding:0;text-align:inherit;color:inherit;cursor:pointer}
+.sknum{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.75);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px}
+.skl{list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:6px}.skl button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;padding:6px;cursor:pointer;font:inherit}
+.skl img{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex-shrink:0}.skl li.on button{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue2)}
+.skw{padding-left:20px}.skw li{margin:4px 0}
+.rytn{display:inline-flex;gap:4px;margin-top:6px;padding:3px 10px;border-radius:999px;background:#fde8ec;color:#b3132b;font-weight:600;text-decoration:none}
 .dlp{position:relative;display:block;flex-shrink:0;aspect-ratio:4/3;min-height:0;overflow:hidden;background:var(--blue2)}.dlp img,.dlp video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 /* 22 Dec (Mak): sideways rows can be moved on a computer: ‹ › buttons (mouse devices only; phones swipe) */
 .rsw{position:relative}.rsb{display:none}
@@ -826,7 +833,7 @@ function postHTML(p){const L=p[lang];
   <div class="quote"><a class="bsdlink" href="${esc(p.url)}" target="_blank" rel="noopener">${ic("news")}${esc(t("bsdRead"))} ↗</a></div>${acts(p)}</div></article>`;
  const body=p.acc==="news"?`<p class="txt">${esc(L.s)}</p>${tagRow(p)}${media(p)}`
   :`${rTop(p,L)}${tagRow(p)}${p.photo||p.pic?rPhoto(p):""}<div class="quote">${esc((p.crit?t("critTxt"):t("radarTxt").replace("{n}",p.n)))}${p.refs
-   ?`<ul class="rrefs">${p.refs.map((x,i)=>`<li><a href="${esc(x.link)}" rel="noopener nofollow" target="_blank" data-src="${esc(p.id)}" data-i="${i}"><b>${esc(x.source)}</b>${x.weak?` <span class="rpt">${esc(t("reprint"))}</span>`:""}${x.title?" — "+esc(x.title):""} ↗</a></li>`).join("")}</ul>${p.official?`<div class="small muted">${ic("bank")}${esc(t("rOfficial"))}</div>`:""}`
+   ?`<ul class="rrefs">${p.refs.map((x,i)=>`<li><a href="${esc(x.link)}" rel="noopener nofollow" target="_blank" data-src="${esc(p.id)}" data-i="${i}"><b>${esc(x.source)}</b>${x.weak?` <span class="rpt">${esc(t("reprint"))}</span>`:""}${x.title?" — "+esc(x.title):""} ↗</a></li>`).join("")}</ul>${p.official?`<div class="small muted">${ic("bank")}${esc(t("rOfficial"))}</div>`:""}${p.yt&&ME&&ME.editor?`<a class="rytn small" href="${esc(p.yt.link)}" target="_blank" rel="noopener">📺 ${esc(t("rOnYt"))} · ${esc(p.yt.source)}${p.yt.views?" · "+byViews(p.yt.views)+" "+esc(t("byViews")):""} ↗</a>`:""}`
    :`<div class="srcs">${p.src.map(s=>`<a href="${s[1]}" rel="noopener" target="_blank">${esc(s[0])} ↗</a>`).join("")}</div>`}</div>`;
  return `<article class="post" data-open="${p.id}"><svg class="av"><use href="#${ACC[p.acc].i}"/></svg><div>${head(p)}${body}${acts(p)}</div></article>`}
 function threadHTML(p){const L=p[lang],a=ACC[p.acc];
@@ -1203,6 +1210,8 @@ Object.assign(T.en,{postAs:"Post as",cmtAs:"Comment as",asMe:"Me",pgManage:"Mana
 Object.assign(T.km,{pFbVid:"គន្លឹះ៖ ការផុស Facebook នេះមានវីដេអូ។ ដើម្បីឱ្យវីដេអូបង្ហាញធំ នៅកណ្តាល និងមានប៊ូតុងពេញអេក្រង់ សូមចម្លងតំណរបស់វីដេអូផ្ទាល់៖ នៅលើ Facebook ចុចលើវីដេអូ → ចែករំលែក → ចម្លងតំណ រួចកែការផុសរបស់អ្នក (⋯ → កែ)។",pFull:"ពេញអេក្រង់",pFullDev:"ពេញអេក្រង់ទូរស័ព្ទ",fShare:"ផុសពីគ្រប់ទីកន្លែង",pPaste:"បិទភ្ជាប់",pHowFb:"របៀបផុសពី Facebook ដោយផ្ទាល់ (ប៊ូតុង «+ ផុសទៅ តាព្រហ្ម ខ្មែរ-អាស៊ី»)",pPasteNone:"មិនទាន់មានតំណបានចម្លងនៅឡើយទេ — សូមចុច «ចម្លងតំណ» នៅលើ Facebook សិន"});
 Object.assign(T.en,{pFbVid:"Tip: this Facebook post holds a video. For a big, centred video with a full-screen button, copy the video's own link: on Facebook tap the video → Share → Copy link, then edit your post (⋯ → Edit).",pFull:"Full screen",pFullDev:"Whole screen",fShare:"Share from anywhere",pPaste:"Paste",pHowFb:"How to share straight from Facebook (the \"+ Share to Khmer-Asian\" button)",pPasteNone:"No link copied yet — tap \"Copy link\" on Facebook first"});
 Object.assign(T.km,{byToday:"ប្រធានបទថ្ងៃនេះ",bayon:"បណ្ណាល័យបាយ័ន",byTag:"បណ្ណាល័យចំណេះដឹង អំពីខ្មែរ និងពិភពលោក",byShorts:"វីដេអូខ្លី",byDocs:"ឯកសារ",byAll:"ទាំងអស់",byKm:"ខ្មែរ",byEn:"English",bt_science:"វិទ្យាសាស្ត្រ",bt_space:"ផែនដី និងអវកាស",bt_history:"ប្រវត្តិសាស្ត្រ",bt_economy:"សេដ្ឋកិច្ច",bt_tech:"បច្ចេកវិទ្យា និង AI",bt_discovery:"ការរកឃើញ",bt_health:"សុខភាព",bt_sport:"ចំណេះដឹងកីឡា",byReview:"ពិនិត្យ",byShow:"បង្ហាញ",byHide:"លាក់",byNone:"មិនទាន់មានវីដេអូនៅឡើយទេ។ វីដេអូថ្មីៗមកដល់ក្រោយការរត់រ៉ាដាលើកក្រោយ។",byOn:"មើលនៅ YouTube",byViews:"ការមើល",byCredit:"វីដេអូរបស់",byReviewNote:"វីដេអូពីឆានែលកម្រិត B រង់ចាំការពិនិត្យ។ «បង្ហាញ» = ដាក់លើបាយ័ន · «លាក់» = មិនដាក់។"});
+Object.assign(T.km,{rOnYt:"មាននៅលើ YouTube",bt_skills:"ជំនាញ",skTitle:"ជំនាញ",skPriv:"ឯកជន — មានតែអ្នកកែសម្រួលប៉ុណ្ណោះដែលមើលឃើញ។ បង្ហាញជាសាធារណៈពេល Mak យល់ព្រម។",skCourses:"វគ្គសិក្សា",skLessons:"មេរៀន",skResume:"បន្តមើល មេរៀនទី",skStart:"ចាប់ផ្តើម",skVideos:"វីដេអូជំនាញ",skSuggest:"ការណែនាំថ្មី (រង់ចាំពិនិត្យ)",skFromSearch:"ពីការស្វែងរក",skFromPop:"កំពុងពេញនិយមនៅកម្ពុជា",skWatching:"អ្វីដែលមនុស្សនៅកម្ពុជាកំពុងមើល (មិនផ្សាយជាព័ត៌មាន)",skBack:"← វគ្គសិក្សាទាំងអស់",skNone:"មិនទាន់មានទេ។ វីដេអូមកដល់ក្រោយការរត់រ៉ាដាលើកក្រោយ។"});
+Object.assign(T.en,{rOnYt:"Also on YouTube",bt_skills:"Skills",skTitle:"Skills",skPriv:"Private — only editors see this. It goes public when Mak approves.",skCourses:"Courses",skLessons:"lessons",skResume:"Continue: lesson",skStart:"Start",skVideos:"Skill videos",skSuggest:"New suggestions (waiting for review)",skFromSearch:"from search",skFromPop:"popular in Cambodia",skWatching:"What people in Cambodia are watching (never published as news)",skBack:"← All courses",skNone:"Nothing yet. Videos arrive after the next radar run."});
 Object.assign(T.en,{byToday:"Today's topic",bayon:"Bayon",byTag:"A library of knowledge about Khmer and the world",byShorts:"Shorts",byDocs:"Documentaries",byAll:"All",byKm:"Khmer",byEn:"English",bt_science:"Science",bt_space:"Earth & space",bt_history:"History",bt_economy:"Economy",bt_tech:"Technology & AI",bt_discovery:"Discoveries",bt_health:"Health",bt_sport:"Sport knowledge",byReview:"Review",byShow:"Show",byHide:"Hide",byNone:"No videos yet. New videos arrive after the next radar run.",byOn:"Watch on YouTube",byViews:"views",byCredit:"Video by",byReviewNote:"Videos from tier-B channels wait for a check. Show = put on Bayon · Hide = keep off."});
 const BYTOP=["science","space","history","economy","tech","discovery","health","sport"];
 /* ===== Trips «ផែនការដំណើរ» (Mak, 14 Dec 2026) =====
@@ -1358,6 +1367,31 @@ function trLocate(){if(!TRMAP)return;const T_=TRMAP;if(!navigator.geolocation){t
   ()=>{toast(t("trLocNo"))},{enableHighAccuracy:true,maximumAge:15000,timeout:20000})}
 function trStopLocate(){if(TRMAP&&TRMAP.watch!=null){navigator.geolocation.clearWatch(TRMAP.watch);TRMAP.watch=null}}
 let BY=null,BYD={show:[],hide:[]},BYMODE=null,BYT="",BYL="",BYREV=false,BYLOAD=null,BYLIST=[];
+/* 22 Dec (Mak): «ជំនាញ / Skills» — PRIVATE first (editors only): courses (a teacher's lessons in order, «បន្តមើល» kept
+   in this browser), skill videos, suggestions from YouTube search and Cambodia's popular list, and what people watch. */
+let BYSK=false,SKD=null,SKC=null;
+function loadSkills(){if(SKD)return;SKD="…";fetch("bayon-skills.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{SKD=j||{};if(view==="bayon")render()})}
+const skKey=id=>"kan_course_"+id;
+function skAt(id){try{return +localStorage.getItem(skKey(id))||0}catch(e){return 0}}
+function skSet(id,i){try{localStorage.setItem(skKey(id),String(i))}catch(e){}}
+const skVid=(c,l)=>({id:l.id,title:l.title,channel:c.channel,handle:c.handle,topic:"skills",lang:c.lang,secs:l.secs,short:false,course:c.id});
+function skCard(v,extra){return `<article class="byc" data-vid="${v.id}"><div class="byfr wide"><button class="byplay" data-a="byopen" data-vid="${v.id}" aria-label="${esc(v.title)}"><img src="${byThumb(v)}" alt="" loading="lazy" decoding="async"><span class="bypi">▶</span>${v.secs?`<span class="bylen">${byLen(v.secs)}</span>`:""}</button></div>
+ <p class="byt">${esc(v.title)}</p>${byCredit(v)}<span class="muted small">${extra||""}${v.views?byViews(v.views)+" "+esc(t("byViews")):""}</span></article>`}
+function skillsHTML(){if(!SKD||SKD==="…"){loadSkills();return `<p class="empty">…</p>`}
+ const L=v=>!BYL||v.lang===BYL,cs=(SKD.courses||[]).filter(L);
+ if(SKC){const c=cs.find(x=>x.id===SKC)||(SKD.courses||[]).find(x=>x.id===SKC);if(!c){SKC=null;return skillsHTML()}
+  const at=skAt(c.id),vids=c.lessons.map(l=>skVid(c,l));BYLIST=vids;
+  return `<div class="skc"><button class="tchip" data-a="skback">${esc(t("skBack"))}</button><h3 class="skh">${esc(c.title)}</h3>${byCredit({channel:c.channel,handle:c.handle,id:c.lessons[0].id})}
+   <ol class="skl">${c.lessons.map((l,i)=>`<li${i===at?' class="on"':""}><button data-a="skplay" data-c="${esc(c.id)}" data-i="${i}"><img src="https://i.ytimg.com/vi/${l.id}/mqdefault.jpg" alt="" loading="lazy"><span><b>${esc(t("skLessons"))} ${knum(i+1)}</b> ${esc(l.title)}${l.secs?` <span class="muted small">${byLen(l.secs)}</span>`:""}</span></button></li>`).join("")}</ol></div>`}
+ const vs=(SKD.videos||[]).filter(L),sg=(SKD.suggest||[]).filter(L),w=(SKD.watching||{}).videos||[];BYLIST=vs.concat(sg);
+ const sec=(h,body)=>body?`<h3 class="skh">${h}</h3>${body}`:"";
+ const html=sec(esc(t("skCourses"))+` <span class="muted small">(${knum(cs.length)})</span>`,cs.length?`<div class="byg">${cs.map(c=>{const at=skAt(c.id),n=c.lessons.length,l=c.lessons[Math.min(at,n-1)];
+   return `<article class="byc"><button class="skcv" data-a="skopen" data-c="${esc(c.id)}"><div class="byfr wide"><img src="https://i.ytimg.com/vi/${l.id}/hqdefault.jpg" alt="" loading="lazy"><span class="sknum">${knum(n)} ${esc(t("skLessons"))}</span></div>
+    <p class="byt">${esc(c.title)}</p></button>${byCredit({channel:c.channel,handle:c.handle,id:l.id})}<button class="pbtn" data-a="skplay" data-c="${esc(c.id)}" data-i="${Math.min(at,n-1)}">▶ ${esc(at?t("skResume")+" "+knum(at+1)+"/"+knum(n):t("skStart"))}</button></article>`}).join("")}</div>`:"")
+  +sec(esc(t("skVideos")),vs.length?`<div class="byg">${vs.slice(0,60).map(v=>skCard(v)).join("")}</div>`:"")
+  +sec(esc(t("skSuggest")),sg.length?`<div class="byg">${sg.slice(0,60).map(v=>skCard(v,`${v.found==="search"?"🔎 "+esc(t("skFromSearch"))+(v.q?" «"+esc(v.q)+"»":""):"🔥 "+esc(t("skFromPop"))} · `)).join("")}</div>`:"")
+  +sec(esc(t("skWatching")),w.length?`<ol class="skw">${w.map(v=>`<li><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">${esc(v.title)}</a> <span class="muted small">${esc(v.channel)} · ${byViews(v.views)}</span></li>`).join("")}</ol>`:"");
+ return html||`<p class="empty">${esc(t("skNone"))}</p>`}
 function loadBayon(){if(BYLOAD)return BYLOAD;BYLOAD=Promise.all([fetch("bayon.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{videos:[]}).catch(()=>({videos:[]})),
   API&&!TEST?api("/api/bayon").catch(()=>null):null]).then(([j,d])=>{BY=j.videos||[];if(d)BYD={...d,show:d.show||[],hide:d.hide||[]};BYLOAD=null;if((view==="bayon"||view==="saved")&&!thread)render()});return BYLOAD}
 const byLive=v=>!BYD.hide.includes(v.id)&&(v.tier==="A"||BYD.show.includes(v.id));
@@ -1396,9 +1430,10 @@ function bayonHTML(){if(!BY){loadBayon();return `<div class="byv"><p class="empt
  const chip=(k,lbl,on,data)=>`<button class="tchip" ${data}="${k}" aria-pressed="${on}">${esc(lbl)}</button>`;
  const head=`<div class="byhead"><p class="muted small">${esc(t("byTag"))}</p>
   <div class="byrow">${chip("shorts",t("byShorts"),mode==="shorts"&&!BYREV,"data-bymode")}${chip("docs",t("byDocs"),mode==="docs"&&!BYREV,"data-bymode")}<span class="bysep"></span>${chip("",t("byAll"),!BYL,"data-bylang")}${chip("km",t("byKm"),BYL==="km","data-bylang")}${chip("en",t("byEn"),BYL==="en","data-bylang")}${rev.length?`<span class="bysep"></span><button class="tchip byrev" data-a="byrev" aria-pressed="${BYREV}">${ic("warn")}${esc(t("byReview"))} (${rev.length})</button>`:""}</div>
-  <div class="byrow">${chip("",t("byAll"),!BYT,"data-bytop")}${BYTOP.map(k=>chip(k,t("bt_"+k),BYT===k,"data-bytop")).join("")}</div>
-  ${tpD&&!BYREV?`<p class="muted small">✨ ${esc(t("byToday"))}៖ <b>${esc(t("bt_"+tpD))}</b></p>`:""}
+  <div class="byrow">${chip("",t("byAll"),!BYT&&!BYSK,"data-bytop")}${BYTOP.map(k=>chip(k,t("bt_"+k),BYT===k&&!BYSK,"data-bytop")).join("")}${ME&&ME.editor?`<button class="tchip sktag" data-a="bysk" aria-pressed="${BYSK}">🔒 ${esc(t("skTitle"))}</button>`:""}</div>
+  ${tpD&&!BYREV&&!BYSK?`<p class="muted small">✨ ${esc(t("byToday"))}៖ <b>${esc(t("bt_"+tpD))}</b></p>`:""}
   ${BYREV?`<p class="muted small">${esc(t("byReviewNote"))}</p>`:""}</div>`;
+ if(BYSK&&ME&&ME.editor)return `<div class="byv">${head}<p class="skpriv small">🔒 ${esc(t("skPriv"))}</p>${skillsHTML()}</div>`;
  const list=mode==="shorts"&&!BYREV?shorts:BYREV?vs:docs;BYLIST=(mode==="shorts"&&!BYREV?list.slice(0,60):list.slice(0,80));
  if(!list.length)return `<div class="byv">${head}<p class="empty">${esc(t("byNone"))}</p></div>`;
  if(mode==="shorts"&&!BYREV)return `<div class="byv">${head}<div class="bys" id="bys">${list.slice(0,60).map(v=>`<section class="bysl" data-vid="${v.id}">
@@ -1452,8 +1487,12 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a=cpaste]"
  navigator.clipboard.readText().then(x=>{const m=String(x||"").match(/https?:\/\/\S+/),f=document.getElementById("cLink");
   if(!m||!f){toast(t("pPasteNone"));return}f.value=m[0];f.dispatchEvent(new Event("input",{bubbles:true}))}).catch(()=>toast(t("pPasteNone")))});
 // play only what is tapped; a Short that scrolls away goes back to its picture (stops the video, saves data)
-document.addEventListener("click",async e=>{const el=e.target.closest("[data-a=byplay],[data-a=byopen],[data-a=byopen1],[data-a=byxplay],[data-a=byxclose],[data-a=byxdclose],.byx [data-a=reply],[data-a=byset],[data-a=byrev],[data-bymode],[data-bylang],[data-bytop]");if(!el)return;e.stopImmediatePropagation();
+document.addEventListener("click",async e=>{const el=e.target.closest("[data-a=bysk],[data-a=skopen],[data-a=skplay],[data-a=skback],[data-a=byplay],[data-a=byopen],[data-a=byopen1],[data-a=byxplay],[data-a=byxclose],[data-a=byxdclose],.byx [data-a=reply],[data-a=byset],[data-a=byrev],[data-bymode],[data-bylang],[data-bytop]");if(!el)return;e.stopImmediatePropagation();
  const d=el.dataset;
+ if(d.a==="bysk"){BYSK=!BYSK;SKC=null;BYREV=false;if(BYSK)loadSkills();render();return}
+ if(d.a==="skopen"){SKC=d.c;render();scrollTo(0,0);return}
+ if(d.a==="skback"){SKC=null;render();return}
+ if(d.a==="skplay"){const c=(SKD.courses||[]).find(x=>x.id===d.c);if(!c)return;const i=+d.i;skSet(c.id,i);byxOpen(c.lessons.map(l=>skVid(c,l)),i);return}
  if(d.a==="byopen"){const i=BYLIST.findIndex(v=>v.id===d.vid);byxOpen(BYLIST,Math.max(0,i));return}
  if(d.a==="byopen1"){if(!byxOpenId(d.vid))toast(t("byNone"));return}
  if(d.a==="byxplay"){const box=document.getElementById("byxs"),i=+d.i;if(box&&i!==BYXAT)box.scrollTo({top:i*box.clientHeight});byxPlay(i);return}
@@ -1465,7 +1504,7 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-a=b
  if(d.a==="byrev"){BYREV=!BYREV;render();return}
  if(d.bymode!==undefined){BYMODE=d.bymode;BYREV=false;render();scrollTo(0,0);return}
  if(d.bylang!==undefined){BYL=d.bylang;render();return}
- if(d.bytop!==undefined){BYT=d.bytop;render();return}},true);
+ if(d.bytop!==undefined){BYT=d.bytop;BYSK=false;render();return}},true);
 (()=>{if(!("IntersectionObserver" in window))return;const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.intersectionRatio<0.4){const fr=x.target.querySelector(".byfr");const f=fr&&fr.querySelector("iframe");const v=f&&(BY||[]).find(y=>y.id===x.target.dataset.vid);
   if(v)fr.innerHTML=`<button class="byplay" data-a="byplay" data-vid="${v.id}" aria-label="${esc(v.title)}"><img src="${byThumb(v)}" alt=""><span class="bypi">▶</span></button>`}}),{threshold:[0,0.4]});
  new MutationObserver(()=>document.querySelectorAll(".bysl:not([data-io])").forEach(el=>{el.dataset.io="1";io.observe(el)})).observe(document.body,{childList:true,subtree:true})})();
@@ -2368,7 +2407,7 @@ function bsdPosts(j){const now=Date.now();return (j.stories||[]).map(r=>{const t
  km:{s:r.title_km,b:r.brief_km},en:{s:r.title_en,b:r.brief_en},src:[["Bang Sport Daily",r.url]],refs:[{source:"Bang Sport Daily",link:r.url,title:r.title_en}]}})}
 function radarPosts(j){const now=Date.now();return j.stories.map(r=>({id:"r"+r.key,key:r.key,orig:r.title,acc:"radar",lang:r.brief_km&&r.brief_en?null:r.lang,ai:!!r.ai,crit:!!r.critical,topic:(r.topics||[]).find(k=>TOP[k])||"economy",topics:r.topics||[],
   hrs:Math.max(0,Math.round((now-Date.parse(r.published||r.first||r.latest||j.updated))/36e5)),ts:Date.parse(r.published||r.first||r.latest||j.updated)/1000,fresh:r.published===j.updated&&now-Date.parse(j.updated)<12*36e5,upd:r.updated?Date.parse(r.updated)/1000:0,n:r.refs.filter(x=>!x.weak).length||r.refs.length,c:{like:0,rp:0,bm:0},
-  photo:(r.media||[])[0]?(r.media[0].link||r.media[0]):null,pic:r.photo||null,km:{s:r.title_km||r.title,b:r.brief_km||""},en:{s:r.title_en||r.title,b:r.brief_en||""},src:r.refs.map(x=>[x.source,x.link]),refs:r.refs,official:!!r.official}))}
+  photo:(r.media||[])[0]?(r.media[0].link||r.media[0]):null,pic:r.photo||null,km:{s:r.title_km||r.title,b:r.brief_km||""},en:{s:r.title_en||r.title,b:r.brief_en||""},src:r.refs.map(x=>[x.source,x.link]),refs:r.refs,official:!!r.official,yt:r.yt||null}))}
 let PAGE=6,PAGEKEY="",MORE=[];   // 14 Dec: 6 posts before the first paint (was 15), the next ones right after it
 /* Older radar stories (14 Dec, speed: "go lighter"): the page starts with radar-new.json (newest 40 stories). The older
    ones (radar-old.json) are fetched only when needed: when the reader has scrolled through most of the feed, or at once
@@ -2538,7 +2577,8 @@ function render2(){
  const items=["home","talk","watch","feeds","bayon","trips","saved"].concat(owner||(ME&&ME.editor)?["mod"]:[]);
  const nav=items.map(k=>`<button class="ni" data-view="${k}" aria-current="${view===k&&!thread}">${svg(k)}<span>${esc(t(k))}</span></button>`).join("");
  const dealsNav=ME&&ME.editor?`<a class="ni" href="/deals/" style="text-decoration:none;color:inherit"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg><span>${lang==="km"?"ការផ្តល់ជូន":"Deals"}</span></a>`:"";   // 21 Dec: private test, editors only
- document.getElementById("navItems").innerHTML=nav+dealsNav+`<button class="newpost" data-a="newpost" aria-label="${esc(t("pNewPost"))}">${ic("write")}<span>${esc(t("pNewPost"))}</span></button>`;document.getElementById("bottom").innerHTML=nav;   // 14 Dec 23:30 (Mak): Trips also in the phone's bottom bar (7 buttons)
+ const askNav=ME&&ME.editor?`<a class="ni" href="/ask/" style="text-decoration:none;color:inherit"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5"/><path d="M12 16.5h.01"/></svg><span>${lang==="km"?"សួរតាព្រហ្ម":"Ask Taprom"} 🔒</span></a>`:"";   // 22 Dec (Mak): private AI desk
+ document.getElementById("navItems").innerHTML=nav+dealsNav+askNav+`<button class="newpost" data-a="newpost" aria-label="${esc(t("pNewPost"))}">${ic("write")}<span>${esc(t("pNewPost"))}</span></button>`;document.getElementById("bottom").innerHTML=nav;   // 14 Dec 23:30 (Mak): Trips also in the phone's bottom bar (7 buttons)
  if(!document.getElementById("fab"))document.body.insertAdjacentHTML("beforeend",`<button class="fab" id="fab" data-a="newpost" aria-label="${esc(t("pNewPost"))}">${ic("write")}</button>`);document.getElementById("fab").setAttribute("aria-label",t("pNewPost"));
  const col=document.getElementById("col");
  if(thread&&UPM[thread]){const a=UPM[thread];

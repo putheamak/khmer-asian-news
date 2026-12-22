@@ -198,8 +198,19 @@ def parse_youtube(channel: dict, raw: bytes | str, max_age_hours: int = 48) -> l
     feed = {"name": f"YouTube – {channel['name']}", "url": "", "lang": channel.get("lang", "km"),
             "topic": channel.get("topic")}
     items = parse_feed(feed, max_age_hours, raw=raw)
+    # 22 Dec (Mak): the feed also says how many people watched each video → «📺 មាននៅលើ YouTube» signal on the radar
+    views = {}
+    try:
+        for e in feedparser.parse(raw).entries:
+            try:
+                views[e.get("link", "")] = int((e.get("media_statistics") or {}).get("views") or 0)
+            except (TypeError, ValueError):
+                pass
+    except Exception:  # noqa: BLE001
+        pass
     for it in items:
-        it.update(source=channel.get("outlet") or channel["name"], origin="youtube", media="video", summary="")
+        it.update(source=channel.get("outlet") or channel["name"], origin="youtube", media="video", summary="",
+                  views=views.get(it.get("link", ""), 0))
     return items
 
 

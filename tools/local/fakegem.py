@@ -1,0 +1,35 @@
+"""Stand-in for Gemini and for the site's JSON files — LOCAL TESTS ONLY (port 8790).
+ - topic names: Khmer អប់រំ → Education, English → Khmer (20 Dec member topics)
+ - «សួរតាព្រហ្ម» (22 Dec): answers from source [1] when the question is about a visa; otherwise "not covered"
+ - GET /ask-library.json and /radar-new.json: small fixtures (server/.dev.vars: ASK_SITE=http://127.0.0.1:8790/)
+Run: python3 tools/local/fakegem.py &"""
+import http.server, json, re
+T = {"អប់រំ": "Education", "បដិសណ្ឋារកិច្ច និងការស្នាក់នៅ": "Hospitality & Stays", "Agro-business": "កសិពាណិជ្ជកម្ម"}
+LIB = {"updated": "2026-12-22T00:00:00+00:00", "docs": [
+    {"name": "General Department of Immigration", "url": "https://www.immigration.gov.kh/", "lang": "en", "kind": "official", "checked": "2026-12-22",
+     "chunks": ["Visa extension for foreigners: apply at the immigration office with your passport, visa extension form and photo. Ordinary visa extension and tourist visa extension procedures."]},
+    {"name": "Online Business Registration", "url": "https://registrationservices.gov.kh/", "lang": "en", "kind": "official", "checked": "2026-12-22",
+     "chunks": ["Register your business online through the single portal. Business registration with the Ministry of Commerce and tax registration."]}]}
+RADAR = {"stories": [{"key": "abc1234567", "title": "Rice exports rise", "title_en": "Rice exports rise", "brief_en": "Cambodia rice exports rose this year.", "published": "2026-12-22T00:00:00+00:00"}]}
+class H(http.server.BaseHTTPRequestHandler):
+    def log_message(self, *a): pass
+    def send(self, obj):
+        out = json.dumps(obj).encode()
+        self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers(); self.wfile.write(out)
+    def do_GET(self):
+        if self.path.startswith("/ask-library.json"): return self.send(LIB)
+        if self.path.startswith("/radar-new.json"): return self.send(RADAR)
+        self.send_response(404); self.end_headers()
+    def do_POST(self):
+        b = json.loads(self.rfile.read(int(self.headers["Content-Length"]))); p = b["contents"][0]["parts"][0]["text"]
+        if "Question: " in p:
+            q = p.split("Question: ")[1].split("\n")[0].lower()
+            if "visa" in q or "ទិដ្ឋាការ" in q:
+                ans = {"answer": "Apply at the immigration office with your passport and the extension form [1]. Rules can change: please confirm with the office.", "used": [1], "covered": True}
+            else:
+                ans = {"answer": "We do not have checked information about this yet.", "used": [], "covered": False}
+            return self.send({"candidates": [{"content": {"parts": [{"text": json.dumps(ans)}]}}]})
+        name = p.split("Topic name: ")[1].split("\n")[0]
+        tr = T.get(name) or ("Education" if re.search("[\u1780-\u17FF]", name) else "កសិពាណិជ្ជកម្ម")
+        self.send({"candidates": [{"content": {"parts": [{"text": json.dumps({"name": tr})}]}}]})
+http.server.ThreadingHTTPServer(("127.0.0.1", 8790), H).serve_forever()

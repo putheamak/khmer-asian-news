@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>សួរតាព្រហ្ម (សាកល្បង) · Taprom</title>
+<link rel="icon" href="/logo-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&display=swap" rel="stylesheet">
+<!-- 22 Dec 2026 (Mak): «សួរតាព្រហ្ម / Ask Taprom» — an information desk in Khmer and English. PRIVATE: editors only.
+     It answers only from the library (official pages, the editor's checked notes, Taprom's radar) and shows its sources. -->
+<style>
+:root{color-scheme:light;--soft:#f1f3f9;--ink:#0f1424;--mute:#5b6378;--line:#e4e7ef;--blue:#0a2f9e;--blue2:#e9eefc;--red:#d81e3c;--gold:#fff5d6;--green:#0d7a3e}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-family:"Kantumruy Pro",sans-serif;background:var(--soft);color:var(--ink);font-size:15px;line-height:1.6}
+a{color:var(--blue)}button,textarea{font-family:inherit;font-size:inherit}
+.wrap{max-width:680px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+header{background:#fff;border-bottom:1px solid var(--line);padding:12px 16px;position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-family:Moul,serif;color:var(--blue);font-size:18px;text-decoration:none}
+.test{white-space:nowrap;font-size:12px;font-weight:700;background:var(--gold);color:#6b4e00;padding:2px 10px;border-radius:999px}
+.sp{flex:1}
+h1{margin:8px 0 0;font-size:20px}.sub{margin:2px 0 0;color:var(--mute);font-size:13px}
+.btn{white-space:nowrap;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--blue);font-weight:700;cursor:pointer}
+.btn.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+main{flex:1;padding:12px;display:flex;flex-direction:column;gap:12px}
+.warn{background:var(--gold);color:#5a4100;border-radius:12px;padding:10px 12px;font-size:13px}
+.msg{max-width:92%;border-radius:16px;padding:10px 14px;white-space:pre-wrap;word-wrap:break-word}
+.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
+.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.bot.no{border-color:#f0c36b}
+.srcs{display:flex;flex-direction:column;gap:6px;margin-top:8px;white-space:normal}
+.src{display:block;font-size:13px;background:var(--blue2);border-radius:10px;padding:6px 10px;text-decoration:none;color:var(--blue)}
+.src small{display:block;color:var(--mute)}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-bottom:4px}
+.tag.ok{background:#e3f5ea;color:var(--green)}.tag.no{background:#fff1d6;color:#8a5a00}
+.ex{display:flex;flex-wrap:wrap;gap:8px}
+.ex button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px;color:var(--ink)}
+form{position:sticky;bottom:0;background:var(--soft);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;border-top:1px solid var(--line)}
+textarea{flex:1;min-height:48px;max-height:140px;resize:vertical;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff;color:var(--ink)}
+.log{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.log h2{margin:0 0 6px;font-size:16px}.log ol{margin:0;padding-left:20px}.log li{margin:4px 0}
+.dots::after{content:"…";animation:d 1s steps(3) infinite}@keyframes d{0%{content:"."}50%{content:".."}100%{content:"..."}}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="top"><a class="brand" href="/">តាព្រហ្ម</a><span class="test">ការសាកល្បង · ឯកជន</span><span class="sp"></span>
+    <button class="btn" type="button" id="logBtn" hidden>សំណួរដែលមិនទាន់ឆ្លើយ</button></div>
+  <h1>សួរតាព្រហ្ម · Ask Taprom</h1>
+  <p class="sub">ព័ត៌មានជាក់ស្តែងជាភាសាខ្មែរ និងអង់គ្លេស ពីគេហទំព័រផ្លូវការ — ទិដ្ឋាការ ឯកសារ ការចុះបញ្ជីអាជីវកម្ម…</p>
+</header>
+<main id="main" aria-live="polite">
+  <p class="warn" id="warn">🤖 ចម្លើយសរសេរដោយ AI ពីប្រភពផ្លូវការដែលបានរាយខាងក្រោមចម្លើយនីមួយៗ។ AI អាចខុសបាន ហើយច្បាប់អាចផ្លាស់ប្តូរ — សូមបញ្ជាក់ជាមួយការិយាល័យផ្លូវការជានិច្ច។ <b>កុំសរសេរព័ត៌មានផ្ទាល់ខ្លួន</b> (លេខលិខិតឆ្លងដែន លេខទូរស័ព្ទ…)៖ សំណួរត្រូវបានផ្ញើទៅ Google Gemini។<br><small>AI answers from the official sources listed under each answer. It can be wrong and rules change — always confirm with the office. Do not type personal details: questions are sent to Google Gemini.</small></p>
+  <div class="ex" id="ex">
+    <button type="button">តើខ្ញុំបន្តទិដ្ឋាការទេសចរដោយរបៀបណា?</button>
+    <button type="button">How do I extend my visa in Cambodia?</button>
+    <button type="button">How do I register a small business online?</button>
+  </div>
+  <div class="log" id="log" hidden></div>
+</main>
+<form id="f" autocomplete="off">
+  <textarea id="q" maxlength="500" placeholder="សរសេរសំណួររបស់អ្នក… / Ask your question…" aria-label="សំណួរ"></textarea>
+  <button class="btn pri" type="submit" id="send">សួរ</button>
+</form>
+</div>
+<script>
+"use strict";
+const API=location.hostname==="taprom.com"?location.origin:"https://khmerasian-api.putheamak.workers.dev";
+let SESSION=null;try{SESSION=localStorage.getItem("kan_session")}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KM=s=>String(s).replace(/\d/g,d=>"០១២៣៤៥៦៧៨៩"[d]);
+async function api(path,opt={}){const h={};if(opt.body)h["Content-Type"]="application/json";if(SESSION)h.Authorization="Bearer "+SESSION;
+ const r=await fetch(API+path,{method:opt.method||"GET",headers:h,body:opt.body?JSON.stringify(opt.body):undefined});const d=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(d.error||"error");e.status=r.status;throw e}return d}
+function add(cls,html){const d=document.createElement("div");d.className="msg "+cls;d.innerHTML=html;$("main").appendChild(d);d.scrollIntoView({block:"end",behavior:"smooth"});return d}
+function blocked(m){$("f").hidden=true;$("ex").hidden=true;add("bot no",m)}
+async function ask(q){q=q.trim();if(q.length<4)return;$("ex").hidden=true;add("me",esc(q));$("q").value="";$("send").disabled=true;
+ const wait=add("bot",`<span class="dots">កំពុងរកក្នុងប្រភពផ្លូវការ</span>`);
+ try{const r=await api("/api/ask",{method:"POST",body:{q}});
+  wait.className="msg bot"+(r.covered?"":" no");
+  wait.innerHTML=`<span class="tag ${r.covered?"ok":"no"}">${r.covered?"✓ ពីប្រភពផ្លូវការ":"មិនទាន់មានព័ត៌មានបានត្រួតពិនិត្យ"}</span><div>${esc(r.answer)}</div>`+
+   (r.sources.length?`<div class="srcs">${r.sources.map((s,i)=>`<a class="src" href="${esc(s.url)}" target="_blank" rel="noopener">[${i+1}] ${esc(s.name)} ↗<small>${s.kind==="note"?"ពិនិត្យដោយអ្នកកែសម្រួល":s.kind==="news"?"ព័ត៌មានរ៉ាដា តាព្រហ្ម":"គេហទំព័រផ្លូវការ"} · អានថ្ងៃ ${esc(KM(s.checked||"?"))}</small></a>`).join("")}</div>`:"");
+ }catch(e){wait.className="msg bot no";wait.textContent=e.status===403?"ទំព័រនេះនៅជាការសាកល្បងឯកជន — សម្រាប់អ្នកកែសម្រួលប៉ុណ្ណោះ។":e.status===401?"សូមចូលគណនីក្នុង តាព្រហ្ម ជាមុនសិន។":e.message}
+ $("send").disabled=false;$("q").focus()}
+$("f").onsubmit=e=>{e.preventDefault();ask($("q").value)};
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();ask($("q").value)}});
+$("ex").onclick=e=>{const b=e.target.closest("button");if(b)ask(b.textContent)};
+$("logBtn").onclick=async()=>{const box=$("log");if(!box.hidden){box.hidden=true;return}
+ try{const d=await api("/api/ask/log");const no=d.questions.filter(x=>!x.covered);
+  box.innerHTML=`<h2>សំណួរដែលមិនទាន់ឆ្លើយ (${KM(no.length)})</h2><p class="sub">ថ្ងៃនេះ ${KM(d.today)}/${KM(d.limit_day)} សំណួរ។ បន្ថែមទំព័រផ្លូវការ ឬចម្លើយដែលអ្នកបានពិនិត្យ ក្នុង config.yaml (ask:) ដើម្បីឆ្លើយសំណួរទាំងនេះ។</p>
+   <ol>${no.map(x=>`<li>${esc(x.q)} <small class="sub">${new Date(x.created*1000).toLocaleDateString("km-KH")}</small></li>`).join("")||"<li>គ្មាន</li>"}</ol>`;box.hidden=false}catch(e){}};
+(async()=>{if(!SESSION){blocked(`សូម <a href="/">ចូលគណនីក្នុង តាព្រហ្ម</a> ជាមុនសិន ហើយត្រឡប់មកវិញ។`);return}
+ try{const me=(await api("/api/me")).user;if(!me||!me.editor){blocked("ទំព័រនេះនៅជាការសាកល្បងឯកជន — សម្រាប់អ្នកកែសម្រួលប៉ុណ្ណោះ។");return}$("logBtn").hidden=false;$("q").focus()}
+ catch(e){blocked("មិនអាចភ្ជាប់បានទេ សូមព្យាយាមម្ដងទៀត។")}})();
+</script>
+</body>
+</html>

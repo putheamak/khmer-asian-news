@@ -27,6 +27,7 @@ from .text import is_khmer
 
 log = logging.getLogger("khmerasian.bayon")
 OUT = ROOT / "docs" / "bayon.json"
+SKILLS_OUT = ROOT / "docs" / "bayon-skills.json"   # 22 Dec (Mak): Skills, courses, suggestions — PRIVATE (editor) first
 STATE = ROOT / "data" / "bayon.json"
 TOPICS = ("science", "space", "history", "economy", "tech", "discovery", "health", "sport")
 
@@ -55,8 +56,11 @@ def topic_of(text: str, keywords: dict, default: str | None) -> str | None:
 
 
 def words_for(ch: dict, cfg: dict) -> dict:
-    """The topic words a channel may match: all of them, or only its `topics:` (RFI Khmer: space and science)."""
-    w = cfg.get("topic_words", {})
+    """The topic words a channel may match: all of them, or only its `topics:` (RFI Khmer: space and science).
+    The `skills_words` count only for channels whose `topics:` include skills (22 Dec), so the public library never moves."""
+    w = dict(cfg.get("topic_words", {}))
+    if "skills" in (ch.get("topics") or []):
+        w["skills"] = cfg.get("skills_words", [])
     return {k: v for k, v in w.items() if k in ch["topics"]} if ch.get("topics") else w
 
 
@@ -107,7 +111,7 @@ def parse_channel(ch: dict, raw: bytes | str, cfg: dict) -> list[dict]:
         lang = "km" if is_khmer(title) else ch.get("lang", "en")
         out.append({"id": vid, "title": title[:200], "desc": desc[:220], "channel": ch["name"], "handle": ch.get("handle", ""),
                     "tier": ch.get("tier", "B"), "lang": lang, "topic": topic, "published": pub.isoformat(timespec="seconds"),
-                    "views": views})
+                    "views": views, **({"priv": True} if ch.get("private") else {})})
     return out
 
 
@@ -145,8 +149,9 @@ def api_details(ids: list[str]) -> dict:
             m = re.match(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", dur)
             secs = sum(int(x or 0) * k for x, k in zip(m.groups(), (86400, 3600, 60, 1))) if m else 0
             st = it.get("status", {})
+            sta = it.get("statistics", {})
             out[it["id"]] = {"secs": secs, "kids": bool(st.get("madeForKids")), "embed": st.get("embeddable", True),
-                             "views": int(it.get("statistics", {}).get("viewCount") or 0)}
+                             "views": int(sta.get("viewCount") or 0), "likes": int(sta.get("likeCount") or 0)}
     return out
 
 
@@ -205,9 +210,94 @@ def score(v: dict, now: datetime) -> float:
     except Exception:  # noqa: BLE001
         age_days = 30.0
     per_day = (v.get("views") or 0) / age_days
+    # 22 Dec (Mak: "useful, not only popular"): viewers who press 👍 — up to +1 at 4 likes per 100 views
+    useful = min(1.0, (v["likes"] / v["views"]) / 0.04) if v.get("likes") and v.get("views") else 0.0
     # knowledge does not go stale (12 Dec): age costs at most 1 point; Khmer first on a Khmer-first site
     return round((2.0 if v.get("tier") == "A" else 0.0) + (1.0 if v.get("lang") == "km" else 0.0)
-                 + math.log10(1 + per_day) - min(age_days, 730) / 730, 3)
+                 + math.log10(1 + per_day) - min(age_days, 730) / 730 + useful, 3)
+
+
+def yt_api(path: str, **q) -> dict:
+    """One call to the YouTube Data API (key from the YOUTUBE_API_KEY secret)."""
+    import urllib.parse
+    q["key"] = os.environ["YOUTUBE_API_KEY"]
+    return json.loads(urllib.request.urlopen(f"https://www.googleapis.com/youtube/v3/{path}?" + urllib.parse.urlencode(q), timeout=25).read())
+
+
+def find_courses(ch: dict, cid: str, cfg: dict, api=None) -> list[dict]:
+    """22 Dec (Mak): a teacher's playlists that look like COURSES (lessons in order): the playlist ids the editor listed
+    (`course_playlists`), plus — with `courses: auto` — the channel's playlists whose title has a course word
+    (មេរៀន, ថ្នាក់ទី, lesson, course…) and at least 3 videos. 1 API unit per 50 playlists."""
+    api = api or yt_api
+    out = [{"id": p if isinstance(p, str) else p["id"], "title": None} for p in ch.get("course_playlists", [])]
+    if ch.get("courses") == "auto":
+        words = [w.lower() for w in cfg.get("course_words", [])]
+        token = ""
+        for _ in range(4):
+            d = api("playlists", part="snippet,contentDetails", channelId=cid, maxResults=50, **({"pageToken": token} if token else {}))
+            for it in d.get("items") or []:
+                t = (it.get("snippet") or {}).get("title", "")
+                n = int((it.get("contentDetails") or {}).get("itemCount") or 0)
+                if n >= 3 and any(has_word(t.lower(), w) for w in words) and not any(has_word(t.lower(), w) for w in cfg.get("news_words", [])):
+                    out.append({"id": it["id"], "title": t, "count": n})
+            token = d.get("nextPageToken")
+            if not token:
+                break
+    seen, uniq = set(), []
+    for c in out:
+        if c["id"] not in seen:
+            seen.add(c["id"])
+            uniq.append(c)
+    return uniq[: int(ch.get("courses_max", 20))]
+
+
+def search_skills(cfg: dict, api=None) -> list[dict]:
+    """22 Dec (Mak): a few YouTube searches a day for skill topics (100 API units each, so few) → suggestions that
+    wait for the editor. Only embeddable, safe-search videos of 4–60 minutes."""
+    api = api or yt_api
+    out = []
+    for q in cfg.get("skills_search", [])[: int(cfg.get("skills_search_max", 4))]:
+        q = q if isinstance(q, dict) else {"q": q}
+        try:
+            d = api("search", part="snippet", q=q["q"], type="video", maxResults=15, regionCode="KH", safeSearch="strict",
+                    videoEmbeddable="true", videoDuration="medium", relevanceLanguage=q.get("lang", "km"))
+        except Exception as e:  # noqa: BLE001
+            log.warning("Bayon skill search failed %s: %s", q["q"], e)
+            continue
+        for it in d.get("items") or []:
+            sn, vid = it.get("snippet") or {}, (it.get("id") or {}).get("videoId")
+            if vid:
+                out.append({"id": vid, "title": sn.get("title", "")[:200], "desc": sn.get("description", "")[:220],
+                            "channel": sn.get("channelTitle", ""), "handle": "", "cid": sn.get("channelId"),
+                            "published": sn.get("publishedAt", ""), "q": q["q"], "topic": q.get("topic", "skills")})
+    return out
+
+
+POPULAR_DROP = {"10", "17", "20", "23", "24", "25"}   # music, sport, games, comedy, entertainment, news & politics (radar rules)
+
+
+def popular_kh(cfg: dict, api=None) -> tuple[list[dict], list[dict]]:
+    """22 Dec (Mak): YouTube's most-watched videos in Cambodia (1 API unit). Videos that fit Bayon's topics become
+    suggestions for the editor; the rest is only a list of what people watch (never published as news). Music, sport,
+    games, entertainment and news & politics are dropped."""
+    api = api or yt_api
+    d = api("videos", part="snippet,statistics,contentDetails,status", chart="mostPopular", regionCode="KH", maxResults=50)
+    fit, watching = [], []
+    words = dict(cfg.get("topic_words", {}), skills=cfg.get("skills_words", []))
+    for it in d.get("items") or []:
+        sn, st = it.get("snippet") or {}, it.get("statistics") or {}
+        title, desc = sn.get("title", ""), sn.get("description", "")
+        if sn.get("categoryId") in POPULAR_DROP or skip_reason(title, desc, cfg, None):
+            continue
+        if any(has_word(title.lower(), w) for w in cfg.get("news_words", []) + cfg.get("sport_news_words", [])):
+            continue
+        v = {"id": it["id"], "title": title[:200], "channel": sn.get("channelTitle", ""), "views": int(st.get("viewCount") or 0)}
+        topic = topic_of(f"{title} {desc[:300]}", words, None)
+        if topic and (it.get("status") or {}).get("embeddable", True) and not (it.get("status") or {}).get("madeForKids"):
+            fit.append(dict(v, topic=topic, desc=desc[:220], handle="", published=sn.get("publishedAt", "")))
+        else:
+            watching.append(v)
+    return fit, watching
 
 
 def load_state() -> dict:
@@ -273,8 +363,60 @@ def run(cfg_all: dict, fetch=None, playable=None, short=None) -> dict:
             v["added"] = now.isoformat(timespec="seconds")
             lib[v["id"]] = v
             found += 1
-    # optional: the YouTube API adds length / kids' flag / embeddable for new videos
-    new_ids = [k for k, v in lib.items() if "secs" not in v][:200]
+    # 22 Dec (Mak): Skills — courses, daily skill searches, YouTube's popular list in Cambodia (PRIVATE first)
+    courses = state.setdefault("courses", {})
+    if os.environ.get("YOUTUBE_API_KEY"):
+        day, half = now.date().isoformat(), now.hour // 12
+        for ch in cfg.get("channels", []):
+            if ch.get("disabled") or not (ch.get("courses") or ch.get("course_playlists")) or not chans.get(ch["name"]):
+                continue
+            if state.get("courses_day", {}).get(ch["name"]) == day:      # once a day per channel is plenty
+                continue
+            try:
+                for c in find_courses(ch, chans[ch["name"]], cfg):
+                    got = parse_channel(dict(ch, only_topic_words=False, topics=None, topic="skills", private=True),
+                                        api_feed(chans[ch["name"]], 2, c["id"]), cfg)
+                    if len(got) < 3:
+                        continue
+                    old = courses.get(c["id"], {})
+                    courses[c["id"]] = {"id": c["id"], "title": c.get("title") or old.get("title") or got[0]["title"],
+                                        "channel": ch["name"], "handle": ch.get("handle", ""), "lang": got[0]["lang"],
+                                        "ids": [v["id"] for v in got]}
+                    for v in got:
+                        v.update(course=c["id"], pl_topic="skills", topic="skills", priv=True)
+                        if v["id"] not in lib:
+                            v["added"] = now.isoformat(timespec="seconds")
+                            lib[v["id"]] = v
+                            found += 1
+                        else:
+                            lib[v["id"]].update(course=c["id"], pl_topic="skills", topic="skills", priv=True)
+                state.setdefault("courses_day", {})[ch["name"]] = day
+            except Exception as e:  # noqa: BLE001
+                log.warning("Bayon courses failed %s: %s", ch["name"], e)
+        if state.get("searched") != day and cfg.get("skills_search"):
+            for v in search_skills(cfg):
+                if v["id"] in lib or v["id"] in cfg.get("hide", []) or skip_reason(v["title"], v["desc"], cfg, "skills"):
+                    continue
+                lang = "km" if is_khmer(v["title"]) else "en"
+                lib[v["id"]] = dict(v, tier="B", lang=lang, views=0, priv=True, found="search", pl_topic=v["topic"],
+                                    added=now.isoformat(timespec="seconds"))
+                found += 1
+            state["searched"] = day
+        if state.get("popular_at") != f"{day}/{half}":
+            try:
+                fit, watching = popular_kh(cfg)
+                for v in fit:
+                    if v["id"] in lib or v["id"] in cfg.get("hide", []):
+                        continue
+                    lib[v["id"]] = dict(v, tier="B", lang="km" if is_khmer(v["title"]) else "en", priv=True, found="popular",
+                                        pl_topic=v["topic"], added=now.isoformat(timespec="seconds"))
+                    found += 1
+                state["watching"] = {"at": now.isoformat(timespec="seconds"), "videos": watching[:30]}
+                state["popular_at"] = f"{day}/{half}"
+            except Exception as e:  # noqa: BLE001
+                log.warning("Bayon popular list failed: %s", e)
+    # optional: the YouTube API adds length / kids' flag / embeddable for new videos (22 Dec: and 👍 for older ones)
+    new_ids = ([k for k, v in lib.items() if "secs" not in v] + [k for k, v in lib.items() if "secs" in v and "likes" not in v])[:250]
     for vid, d in api_details(new_ids).items():
         v = lib.get(vid)
         if not v:
@@ -282,12 +424,19 @@ def run(cfg_all: dict, fetch=None, playable=None, short=None) -> dict:
         if d["kids"] or not d["embed"]:
             lib.pop(vid, None)
             continue
-        v.update(secs=d["secs"], views=max(v.get("views", 0), d["views"]))
+        v.update(secs=d["secs"], views=max(v.get("views", 0), d["views"]), likes=d.get("likes", 0))
         if v.get("short") is None:
             v["short"] = d["secs"] <= 180
     # topics are worked out again on every run, so a better word list re-sorts the whole library (12 Dec)
     chcfg = {c["name"]: c for c in cfg.get("channels", [])}
+    live_courses = {c for c, x in courses.items() if chcfg.get(x["channel"]) and not chcfg[x["channel"]].get("disabled")}
     for v in list(lib.values()):
+        if v.get("found") or v.get("course"):                 # 22 Dec: search / popular suggestions and course lessons
+            if v.get("course") and v["course"] not in live_courses:
+                lib.pop(v["id"], None)
+            elif skip_reason(v.get("title", ""), v.get("desc", ""), cfg, v.get("topic")):
+                lib.pop(v["id"], None)
+            continue
         ch = chcfg.get(v.get("channel"))
         if not ch or ch.get("disabled"):                      # a channel taken off the list leaves Bayon with its videos
             lib.pop(v["id"], None)
@@ -296,6 +445,10 @@ def run(cfg_all: dict, fetch=None, playable=None, short=None) -> dict:
             lib.pop(v["id"], None)                                                    # also clears old videos
             continue
         v["tier"] = "A" if v.get("playlist") else ch.get("tier", "B")      # a channel moved A↔B moves its videos too
+        if ch.get("private"):
+            v["priv"] = True
+        else:
+            v.pop("priv", None)
         if v.get("pl_topic"):
             v["topic"] = v["pl_topic"]
             continue
@@ -314,11 +467,15 @@ def run(cfg_all: dict, fetch=None, playable=None, short=None) -> dict:
     # 16 Dec: Khmer videos (any tier) have their OWN room, so new English channels can never push them out of the
     # library or the site (Khmer-first site)
     cap_b = int(cfg.get("library_max_km", 900))
-    a_all = [v for v in lib.values() if v.get("lang") != "km"]
-    b_all = [v for v in lib.values() if v.get("lang") == "km"]
-    if len(a_all) > cap or len(b_all) > cap_b:
+    a_all = [v for v in lib.values() if v.get("lang") != "km" and not v.get("priv")]
+    b_all = [v for v in lib.values() if v.get("lang") == "km" and not v.get("priv")]
+    p_all = [v for v in lib.values() if v.get("priv")]            # 22 Dec: private Skills have their own room
+    cap_p = int(cfg.get("skills_library_max", 2500))
+    if len(a_all) > cap or len(b_all) > cap_b or len(p_all) > cap_p:
+        keep_c = [v for v in p_all if v.get("course")]
         keep = (sorted(a_all, key=lambda v: v["score"], reverse=True)[:cap]
-                + sorted(b_all, key=lambda v: v["score"], reverse=True)[:cap_b])
+                + sorted(b_all, key=lambda v: v["score"], reverse=True)[:cap_b]
+                + keep_c + sorted([v for v in p_all if not v.get("course")], key=lambda v: v["score"], reverse=True)[:max(0, cap_p - len(keep_c))])
         state["videos"] = lib = {v["id"]: v for v in keep}
     STATE.parent.mkdir(exist_ok=True)
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
@@ -327,7 +484,7 @@ def run(cfg_all: dict, fetch=None, playable=None, short=None) -> dict:
     # Khmer videos first, up to `site_max_km`; the others fill the rest up to `site_max` (16 Dec: same total, Khmer kept)
     show, per, pert = [], {}, {}
     site_max, site_max_km = int(cfg.get("site_max", 500)), int(cfg.get("site_max_km", 300))
-    ranked = sorted(lib.values(), key=lambda v: v["score"], reverse=True)
+    ranked = sorted([v for v in lib.values() if not v.get("priv")], key=lambda v: v["score"], reverse=True)
     def topics_first(vids: list[dict]) -> list[dict]:
         """Every topic gets its best `topic_min` first, so no Bayon chip goes empty (16 Dec: sport, tech), then the rest."""
         first, seen = [], {}
@@ -355,8 +512,30 @@ def run(cfg_all: dict, fetch=None, playable=None, short=None) -> dict:
     fields = ("id", "title", "channel", "handle", "tier", "lang", "topic", "published", "views", "short", "secs", "score")
     out = {"updated": now.isoformat(timespec="seconds"), "videos": [{k: v.get(k) for k in fields if v.get(k) is not None} for v in show]}
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    write_skills(state, cfg, now, fields)
     log.info("Bayon: %d new videos, %d in the library, %d on the site", found, len(lib), len(show))
     return out
+
+
+def write_skills(state: dict, cfg: dict, now: datetime, fields: tuple) -> None:
+    """docs/bayon-skills.json — what the editor sees in Bayon's private «ជំនាញ» view (22 Dec): courses with their
+    lessons in order, skill videos, suggestions from YouTube searches and the popular list, and what Cambodia watches."""
+    lib = state.get("videos", {})
+    f = fields + ("found", "q", "course")
+    slim = lambda v: {k: v.get(k) for k in f if v.get(k) is not None}
+    courses = []
+    for c in state.get("courses", {}).values():
+        lessons = [lib[i] for i in c["ids"] if i in lib]
+        if len(lessons) >= 3:
+            courses.append({"id": c["id"], "title": c["title"], "channel": c["channel"], "handle": c["handle"], "lang": c["lang"],
+                            "lessons": [{k: v.get(k) for k in ("id", "title", "secs") if v.get(k) is not None} for v in lessons]})
+    courses.sort(key=lambda c: (c["lang"] != "km", -len(c["lessons"])))
+    priv = sorted([v for v in lib.values() if v.get("priv") and not v.get("course")], key=lambda v: v.get("score", 0), reverse=True)
+    out = {"updated": now.isoformat(timespec="seconds"), "courses": courses[: int(cfg.get("courses_site_max", 60))],
+           "videos": [slim(v) for v in priv if not v.get("found")][:300],
+           "suggest": [slim(v) for v in priv if v.get("found")][:150],
+           "watching": state.get("watching", {})}
+    SKILLS_OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 def check(cfg_all: dict) -> str:

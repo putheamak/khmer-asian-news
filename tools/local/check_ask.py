@@ -1,0 +1,56 @@
+"""22 Dec (Mak): «សួរតាព្រហ្ម» page (docs/ask/) — editors only. Needs the local post server + tools/local/fakegem.py
+(ASK_SITE=http://127.0.0.1:8790/ in server/.dev.vars). Run: python3 tools/local/check_ask.py docs"""
+import sys, threading, http.server, functools, json, hashlib, hmac, time, urllib.request
+from playwright.sync_api import sync_playwright
+DOCS = sys.argv[1]; LOCAL = "http://localhost:8787"; LIVE = "https://khmerasian-api.putheamak.workers.dev"
+def call(path, body=None, token=None):
+    h = {"Content-Type": "application/json"}
+    if token: h["Authorization"] = "Bearer " + token
+    return json.load(urllib.request.urlopen(urllib.request.Request(LOCAL + path, data=json.dumps(body).encode() if body is not None else None, headers=h, method="POST" if body is not None else "GET")))
+def sign(tg, name):
+    d = {"id": str(tg), "first_name": name, "username": "u" + str(tg), "auth_date": str(int(time.time()))}
+    chk = "\n".join(f"{k}={d[k]}" for k in sorted(d))
+    d["hash"] = hmac.new(hashlib.sha256(b"123456:TESTTOKEN").digest(), chk.encode(), hashlib.sha256).hexdigest()
+    return call("/api/auth/telegram", d)["token"]
+ed = sign(1001, "Mak"); reader = sign(897000 + int(time.time()) % 9999, "Reader")
+class Q(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8000), functools.partial(Q, directory=DOCS)); threading.Thread(target=srv.serve_forever, daemon=True).start()
+fails = []
+def chk(label, ok, extra=""):
+    print(("PASS " if ok else "FAIL ") + label + (f"  {extra}" if extra else "")); ok or fails.append(label)
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    def page(token, w=412):
+        ctx = b.new_context(viewport={"width": w, "height": 915}, is_mobile=True, has_touch=True); pg = ctx.new_page(); errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)[:160]))
+        def route(r):
+            u = r.request.url
+            if u.startswith(LIVE): return r.fulfill(response=r.fetch(url=LOCAL + u[len(LIVE):]))
+            if u.startswith("http://localhost:8000"): return r.continue_()
+            return r.abort()
+        pg.route("**/*", route)
+        if token: pg.add_init_script(f"try{{localStorage.setItem('kan_session',{json.dumps(token)})}}catch(e){{}}")
+        pg.goto("http://localhost:8000/ask/", wait_until="load"); pg.wait_for_timeout(1500)
+        return pg, errs
+    pn, e0 = page(None)
+    chk("signed out: asked to sign in, no question box", "ចូលគណនី" in pn.inner_text("main") and not pn.is_visible("#q"))
+    pr, e1 = page(reader)
+    chk("reader: private — no question box", "ឯកជន" in pr.inner_text("main") and not pr.is_visible("#q"))
+    pe, e2 = page(ed)
+    chk("editor: question box, examples, the AI and privacy warning", pe.is_visible("#q") and pe.locator("#ex button").count() == 3 and "ព័ត៌មានផ្ទាល់ខ្លួន" in pe.inner_text("#warn"))
+    pe.locator("#ex button").nth(1).click(); pe.wait_for_timeout(2500)
+    bot = pe.locator(".msg.bot").last.inner_text()
+    chk("visa question: answered from the official source, with its link and date", "✓" in bot and "[1]" in bot and "General Department of Immigration" in bot and "២០២៦" in bot, bot[:160])
+    chk("source opens the official page", pe.locator(".msg.bot .src").last.get_attribute("href") == "https://www.immigration.gov.kh/")
+    pe.fill("#q", "Which football team will win tonight?"); pe.keyboard.press("Enter"); pe.wait_for_timeout(2500)
+    bot = pe.locator(".msg.bot").last.inner_text()
+    chk("not covered: says so, no sources", "មិនទាន់មាន" in bot and pe.locator(".msg.bot").last.locator(".src").count() == 0, bot[:120])
+    pe.click("#logBtn"); pe.wait_for_timeout(1000)
+    chk("editor log lists the unanswered question", "football team" in pe.inner_text("#log"))
+    pe.screenshot(path="/tmp/ask.png", full_page=True)
+    chk("no sideways scroll at 412 px", pe.evaluate("document.documentElement.scrollWidth<=412"))
+    errs = e0 + e1 + e2
+    chk("no page errors", not errs, errs[:3])
+    b.close()
+print("ALL PASS" if not fails else f"{len(fails)} FAILED"); sys.exit(1 if fails else 0)

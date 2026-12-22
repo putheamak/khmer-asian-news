@@ -79,6 +79,7 @@ brief:
     regional: 3             # story covered across 3+ countries, or about ASEAN as a whole
     tip: 2                  # per Facebook tip about the same story
     cambodia: 1             # Khmer lens
+    youtube: 1              # 22 Dec: up to +1 when the TV channels' video of the story has ~100,000 views (second signal only)
 
 # ---------------------------------------------------------------------------------------------
 # The 5 topics. `en`/`km` are words in the HEADLINE that mark the topic. Add words freely.
@@ -606,6 +607,33 @@ bayon:
     - {name: "Olympics", handle: "@Olympics", tier: B, lang: en, topic: sport, topics: [sport]}   # sport knowledge only: highlights/live/"vs" are skipped (sport news = Bang Sport Daily)
     - {name: "Tifo Football", handle: "@Tifo", tier: A, lang: en, topic: sport, topics: [sport]}   # Mak 16 Dec 12:37: Tifo Football by The Athletic — tactics, history, football explained (highlights/live/"vs" still skipped)
     - {name: "The Diary Of A CEO", handle: "@TheDiaryOfACEO", tier: B, lang: en, topic: economy}   # Mak 16 Dec 12:37: business interviews; B because some guests make health/money claims → editor checks each
+    # --- 22 Dec (Mak): SKILLS — knowledge you can use (PRIVATE: only the editor sees them until Mak opens them) ---
+    # courses: auto = the channel's playlists whose title has a course word become courses (lessons in order)
+    - {name: "ក្រសួងអប់រំ យុវជន និងកីឡា / MoEYS", handle: "@moeyscambodia", tier: B, lang: km, topic: skills, topics: [skills],
+       only_topic_words: true, private: true, courses: auto, courses_max: 25}   # Mak 22 Dec: official Ministry channel (lessons, courses; also ceremonies → words decide)
+    - {name: "Khan Academy", handle: "@khanacademy", tier: A, lang: en, topic: skills, topics: [skills], private: true}
+    - {name: "freeCodeCamp.org", handle: "@freecodecamp", tier: A, lang: en, topic: skills, topics: [skills], private: true}
+    - {name: "GCFLearnFree.org", handle: "@gcflearnfree", tier: A, lang: en, topic: skills, topics: [skills], private: true}   # computer & phone basics
+    - {name: "BBC Learning English", handle: "@bbclearningenglish", tier: A, lang: en, topic: skills, topics: [skills], private: true}
+    - {name: "Kevin Stratvert", handle: "@KevinStratvert", tier: B, lang: en, topic: skills, topics: [skills], private: true}   # Excel, Word, Windows how-to
+  # 22 Dec (Mak): words that make a video a SKILL (only for channels with `topics: [skills]`, and for YouTube's popular list)
+  skills_words: [lesson, lessons, tutorial, course, how to, learn, learning, beginners, step by step, english, grammar, vocabulary,
+    excel, word, powerpoint, computer basics, coding, programming, python, javascript, web design, smartphone tips,
+    farming, agriculture, gardening, fish farming, chicken, repair, electrician, wiring, welding, sewing, cooking, recipe,
+    small business, accounting, bookkeeping, marketing, saving money, budget,
+    មេរៀន, រៀន, បង្រៀន, ជំនាញ, វគ្គសិក្សា, ថ្នាក់ទី, ភាសាអង់គ្លេស, វេយ្យាករណ៍, ពាក្យ, គណិតវិទ្យា, រូបវិទ្យា, គីមីវិទ្យា, ជីវវិទ្យា, អក្សរសាស្ត្រខ្មែរ,
+    កុំព្យូទ័រ, ការសរសេរកូដ, កសិកម្ម, ដាំដុះ, ចិញ្ចឹម, បច្ចេកទេស, ជួសជុល, អគ្គិសនី, ចម្អិន, ម្ហូប, អាជីវកម្មខ្នាតតូច, គណនេយ្យ, ទីផ្សារ, សន្សំ]
+  course_words: [មេរៀន, ថ្នាក់ទី, វគ្គ, បង្រៀន, គណិតវិទ្យា, ភាសា, រូបវិទ្យា, គីមី, ជីវវិទ្យា, អក្សរសាស្ត្រ, ប្រវត្តិវិទ្យា, ភូមិវិទ្យា, ជំនាញ,
+    lesson, course, grade, tutorial, class, learn, english, math, science]
+  courses_site_max: 60
+  skills_library_max: 2500
+  # a few YouTube searches a day (100 API units each; the free allowance is 10,000 a day) → suggestions for the editor
+  skills_search_max: 4
+  skills_search:
+    - {q: "មេរៀនភាសាអង់គ្លេស", lang: km}
+    - {q: "មេរៀន Excel ខ្មែរ", lang: km}
+    - {q: "បច្ចេកទេសកសិកម្ម", lang: km}
+    - {q: "រៀនកុំព្យូទ័រ ខ្មែរ", lang: km}
   topic_words:
     space: [space, planet, nasa, moon, mars, galaxy, star, universe, earth, asteroid, telescope, ភពផែនដី, ភពក្រៅ, ភពព្រះ, អវកាស, ព្រះច័ន្ទ, ព្រះអង្គារ, ចក្រវាល, ផ្កាយ, ព្រះអាទិត្យ, គ្រាប់ផ្កាយ]   # not «ភព» alone: it is inside «ពិភពលោក»
     science: [science, physics, chemistry, biology, brain, body, ocean, climate, វិទ្យាសាស្ត្រ, រូបវិទ្យា, គីមី, ជីវវិទ្យា, ខួរក្បាល, រាងកាយ, មហាសមុទ្រ, អាកាសធាតុ]
@@ -623,3 +651,20 @@ bayon:
   sport_news_words: [highlights, full match, live, vs, score, goal, ប្រកួត, ផ្ទាល់]
   news_words: [ការផ្សាយកម្មវិធីព័ត៌មាន, ព័ត៌មានពេលរាត្រី, ព័ត៌មានប្រចាំថ្ងៃ, គណបក្ស, សមាជិកបក្ស, បោះឆ្នោត, live, ផ្សាយផ្ទាល់, news, ប្រធានាធិបតី, នាយករដ្ឋមន្ត្រី, រដ្ឋមន្ត្រី, រដ្ឋាភិបាល, ក្រសួង, ធនាគារជាតិ, ប៉ូលិស, តុលាការ, យោធា, កងទ័ព, ព្រំដែន]   # only_topic_words channels
   hide: []               # video ids to keep off Bayon
+
+# ---------------------------------------------------------------------------------------------
+# 22 Dec 2026 (Mak): «សួរតាព្រហ្ម / Ask Taprom» — the AI information desk (PRIVATE: editors only first).
+# It answers ONLY from these pages (re-read every Monday by the "Ask library" workflow) and from the editor's notes.
+# Starting list proposed by Claude — official .gov.kh sites only. Mak: add, remove or confirm. A page that needs JavaScript
+# gives no text: the workflow log says so; then write the facts yourself as a note (below).
+ask:
+  sources:
+    - {name: "អគ្គនាយកដ្ឋានអន្តោប្រវេសន៍ / General Department of Immigration", url: "https://www.immigration.gov.kh/", lang: km}
+    - {name: "Cambodia e-Visa (Ministry of Foreign Affairs)", url: "https://www.evisa.gov.kh/", lang: en}
+    - {name: "Cambodia e-Arrival", url: "https://www.arrival.gov.kh/", lang: en}
+    - {name: "Online Business Registration (Single Portal)", url: "https://registrationservices.gov.kh/", lang: en}
+    - {name: "Ministry of Commerce — Business Registration", url: "https://www.businessregistration.moc.gov.kh/", lang: en}
+  # The editor's checked answers — used FIRST. Write only what you have checked, with the date. Example:
+  #   - {title: "Visa extension (checked by Mak)", lang: en, checked: 2026-12-22, url: "https://www.immigration.gov.kh/",
+  #      text: "…the steps, the office, what to bring…"}
+  notes: []

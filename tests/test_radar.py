@@ -685,3 +685,20 @@ def test_spelled_out_after_another_word_12_dec():
     R = lambda t: [{"source": "Reuters", "title": t, "summary": ""}]
     g = dict(title_km="ក", title_en="X", brief_km="ក។")
     assert code_check(dict(g, brief_en="The ASEAN-China Greater Bay Area forum met."), R("ASEAN-China GBA forum held in Shenzhen")) == []
+
+
+def test_youtube_views_are_read_and_give_a_small_second_signal():
+    """22 Dec (Mak): «📺 មាននៅលើ YouTube» — views from the TV channels' feed rank a story a bit higher; never counts as an outlet."""
+    xml = """<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015"
+    xmlns:media="http://search.yahoo.com/mrss/">
+    <entry><yt:videoId>abc123</yt:videoId><title>Cambodia rice exports rise sharply this year</title>
+    <link rel="alternate" href="https://www.youtube.com/watch?v=abc123"/><published>%s</published>
+    <media:group><media:community><media:statistics views="250000"/></media:community></media:group></entry></feed>""" % NOW.isoformat()
+    yt = parse_youtube({"name": "BTV News Global", "outlet": "BTV", "lang": "en"}, xml)
+    assert yt[0]["views"] == 250000
+    news = [item("Cambodia rice exports rise sharply this year, ministry says", "Khmer Times", "https://khmertimeskh.com/r1"),
+            item("Cambodia's rice exports rise sharply this year", "Phnom Penh Post", "https://phnompenhpost.com/r2")]
+    without = [s for s in rank(CFG, news)["lists"]["en"] if "rice" in s["title"].lower()][0]
+    with_yt = [s for s in rank(CFG, news + yt)["lists"]["en"] if "rice" in s["title"].lower()][0]
+    assert with_yt["youtube"]["views"] == 250000 and "abc123" in with_yt["youtube"]["link"]
+    assert with_yt["heat"] > without["heat"]

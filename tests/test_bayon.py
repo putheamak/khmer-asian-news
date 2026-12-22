@@ -1,9 +1,19 @@
 """Bayon (12 Dec): channel feed → videos, topics, filters, library and the site file."""
 import json
 
+import pytest
 import yaml
 
 from khmerasian import bayon
+
+
+@pytest.fixture(autouse=True)
+def _no_network_no_real_files(tmp_path, monkeypatch):
+    """22 Dec: the private Skills file goes to a temp folder, and the YouTube API is never called for real in tests."""
+    monkeypatch.setattr(bayon, "SKILLS_OUT", tmp_path / "skills.json")
+    def no_api(path, **q):
+        raise RuntimeError("no network in tests")
+    monkeypatch.setattr(bayon, "yt_api", no_api)
 
 FEED = """<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
@@ -124,3 +134,63 @@ def test_every_topic_gets_room(tmp_path, monkeypatch):
              "UCoooooooooooooooooooooo": feed({"id": "ooooooooo01", "title": "The science of sport: why sprinters lean", "views": "5"})}
     out = bayon.run(c, fetch=lambda cid: feeds[cid], playable=lambda v: True, short=lambda v: False)
     assert len(out["videos"]) == 4 and any(v["topic"] == "sport" for v in out["videos"])
+
+
+def test_skills_words_never_move_the_public_library():
+    """22 Dec (Mak): «ជំនាញ» words only count for skills channels — a NASA 'how to' video stays in space."""
+    c = cfg()
+    nasa = {"name": "NASA", "tier": "A", "lang": "en", "topic": "space"}
+    v = bayon.parse_channel(nasa, feed({"id": "nasa0000009", "title": "How to learn the planets of our solar system"}), c)
+    assert v[0]["topic"] == "space" and "priv" not in v[0]
+    moeys = {"name": "MoEYS", "tier": "B", "lang": "km", "topic": "skills", "topics": ["skills"], "only_topic_words": True, "private": True}
+    got = bayon.parse_channel(moeys, feed({"id": "moeys000001", "title": "មេរៀនគណិតវិទ្យា ថ្នាក់ទី៩ ភាគ១"},
+                                         {"id": "moeys000002", "title": "ពិធីបើកសន្និសីទប្រចាំឆ្នាំ របស់ក្រសួង"}), c)
+    assert [x["id"] for x in got] == ["moeys000001"] and got[0]["topic"] == "skills" and got[0]["priv"] is True
+
+
+def test_courses_searches_and_popular_are_private(tmp_path, monkeypatch):
+    """22 Dec (Mak): courses (lessons in order), daily skill searches and YouTube's popular list go ONLY to the private
+    docs/bayon-skills.json; the public docs/bayon.json does not change; music/news from the popular list are dropped."""
+    monkeypatch.setattr(bayon, "OUT", tmp_path / "o.json")
+    monkeypatch.setattr(bayon, "STATE", tmp_path / "s.json")
+    monkeypatch.setenv("YOUTUBE_API_KEY", "x")
+    monkeypatch.setattr(bayon, "api_details", lambda ids: {i: {"secs": 600, "kids": False, "embed": True, "views": 5000, "likes": 300} for i in ids})
+    calls = []
+    def api(path, **q):
+        calls.append(path)
+        if path == "playlists":
+            return {"items": [{"id": "PLcourse01", "snippet": {"title": "មេរៀនភាសាអង់គ្លេស ថ្នាក់ទី៧"}, "contentDetails": {"itemCount": 3}},
+                              {"id": "PLcerem01", "snippet": {"title": "ពិធីផ្សេងៗ"}, "contentDetails": {"itemCount": 30}}]}
+        if path == "search":
+            return {"items": [{"id": {"videoId": "srch0000001"}, "snippet": {"title": "រៀន Excel ពីដំបូង", "channelTitle": "Teacher", "publishedAt": "2026-12-01T00:00:00Z"}}]}
+        if path == "videos":
+            return {"items": [
+                {"id": "pop00000001", "snippet": {"title": "Learn English: 20 words for the market", "categoryId": "27"}, "statistics": {"viewCount": "90000"}, "status": {"embeddable": True}},
+                {"id": "pop00000002", "snippet": {"title": "New song 2026", "categoryId": "10"}, "statistics": {"viewCount": "900000"}},
+                {"id": "pop00000003", "snippet": {"title": "My day trip vlog", "categoryId": "22"}, "statistics": {"viewCount": "50000"}}]}
+        raise AssertionError(path)
+    monkeypatch.setattr(bayon, "yt_api", api)
+    lessons = feed({"id": "lesson00001", "title": "មេរៀនទី១"}, {"id": "lesson00002", "title": "មេរៀនទី២"}, {"id": "lesson00003", "title": "មេរៀនទី៣"})
+    monkeypatch.setattr(bayon, "api_feed", lambda cid, pages=1, playlist=None: lessons if playlist else feed({"id": "nasa0000001", "title": "Webb telescope galaxy"}))
+    c = {"bayon": dict(cfg(), channels=[
+        {"name": "NASA", "channel_id": "UCxxxxxxxxxxxxxxxxxxxxxx", "tier": "A", "lang": "en", "topic": "space"},
+        {"name": "MoEYS", "channel_id": "UCmmmmmmmmmmmmmmmmmmmmmm", "tier": "B", "lang": "km", "topic": "skills", "topics": ["skills"],
+         "only_topic_words": True, "private": True, "courses": "auto"}])}
+    out = bayon.run(c, playable=lambda v: True, short=lambda v: False)
+    assert [v["id"] for v in out["videos"]] == ["nasa0000001"]                 # the public file: unchanged
+    sk = json.loads((tmp_path / "skills.json").read_text())
+    assert [x["id"] for x in sk["courses"]] == ["PLcourse01"]                    # ceremonies are not a course
+    assert [l["id"] for l in sk["courses"][0]["lessons"]] == ["lesson00001", "lesson00002", "lesson00003"]   # in order
+    assert {v["id"] for v in sk["suggest"]} == {"srch0000001", "pop00000001"}
+    assert [v["id"] for v in sk["watching"]["videos"]] == ["pop00000003"]       # the music video is dropped entirely
+    # same day again: no second search / popular / courses call (API allowance)
+    n = len(calls)
+    bayon.run(c, playable=lambda v: True, short=lambda v: False)
+    assert len(calls) == n
+
+
+def test_likes_count_as_useful():
+    import datetime as dt
+    now = dt.datetime(2026, 12, 22, tzinfo=dt.timezone.utc)
+    base = {"tier": "A", "lang": "en", "views": 10000, "published": "2026-11-22T00:00:00+00:00"}
+    assert bayon.score(dict(base, likes=400), now) > bayon.score(dict(base, likes=10), now)

@@ -1347,3 +1347,30 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   to create a Page in Taprom. Unknown shop → back to all deals.
 - Server: table deal_page (deal_id → page_id); deals carry `shop`; GET /api/deals?shop=p…|s…
   Tests: server test "seller pages"; tools/local/check_shop.py.
+
+## 22 Dec 19:37 (Mak) — Bayon Skills + YouTube signals + «សួរតាព្រហ្ម», all PRIVATE first (editors only)
+- Radar «📺 មាននៅលើ YouTube»: the TV channels' YouTube feed gives view counts; the most-watched video of a story adds up
+  to +1 heat (config radar.weights.youtube, at ~100,000 views). Second signal only — the 2-real-outlets rule is unchanged.
+  The note on a story is shown to editors only for now.
+- Bayon «🔒 ជំនាញ / Skills» (editors only; data in docs/bayon-skills.json, never in the public docs/bayon.json):
+  * channels with `private: true` and `topics: [skills]` (MoEYS @moeyscambodia — Mak 22 Dec; Khan Academy, freeCodeCamp,
+    GCFLearnFree, BBC Learning English, Kevin Stratvert); `skills_words` count ONLY for those channels, so the public
+    library never moves; MoEYS only_topic_words (ceremonies/news out);
+  * COURSES: `courses: auto` = the channel's playlists with a course word (មេរៀន, ថ្នាក់ទី, lesson…) and ≥3 videos;
+    lessons in order; «បន្តមើល មេរៀនទី x» remembered in the reader's browser; read once a day per channel;
+  * a few YouTube searches a day (`skills_search`, max 4 → ≤400 of the 10,000 free units) → suggestions;
+  * YouTube's most-watched in Cambodia, twice a day (1 unit): videos that fit Bayon topics → suggestions; the rest is only
+    «what people watch» (never published as news); music, sport, games, comedy, entertainment, news & politics dropped;
+  * ranking adds usefulness: 👍 per view (up to +1 at 4 likes per 100 views).
+- «សួរតាព្រហ្ម / Ask Taprom» (taprom.com/ask/, editors only; menu link 🔒): NOT a trained model — Gemini answers ONLY
+  from the library: official pages in config `ask: sources` (re-read every Monday by the "Ask library" workflow →
+  docs/ask-library.json; a site that is down keeps last week's text), the editor's checked notes (`ask: notes`, used
+  first) and Taprom radar stories. Every answer shows its sources and the date read; not covered → says so and points to
+  the office; party politics, elections, crime, celebrities, betting, medical treatment refused. Readers are told not to
+  type personal details (questions go to Google Gemini; free tier may be used by Google to improve its products).
+  Limits: 20 questions a day per member, 300 a day in all (free Gemini allowance). Unanswered questions are listed for the
+  editor («សំណួរដែលមិនទាន់ឆ្លើយ») = which pages or notes to add. Live Google search grounding is NOT free on the Gemini
+  free tier — only with billing on (5,000 a month free, then paid); not used.
+  Before opening to everyone: Mak checks answers, and the Ministry of Information registration.
+- Checks: tests/test_bayon.py, tests/test_asklib.py, tests/test_radar.py (YouTube views); server test «សួរតាព្រហ្ម»;
+  tools/local/check_skills.py, check_ask.py; tools/local/fakegem.py = local stand-in for Gemini and the site files.

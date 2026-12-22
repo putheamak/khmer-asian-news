@@ -12,6 +12,7 @@ Every scan:
 from __future__ import annotations
 
 import json
+import math
 import re
 from urllib.parse import urlparse
 from datetime import datetime, timedelta, timezone
@@ -194,7 +195,7 @@ def group(items: list[dict], cfg: dict) -> list[dict]:
                               "summary": (it.get("summary") or "")[:300]})
         if it.get("media") and not any(m["link"] == it["link"] for m in g["media"]):
             g["media"].append({"type": it["media"], "link": it["link"], "source": it["source"],
-                               "published": it.get("published")})
+                               "published": it.get("published"), **({"views": it["views"]} if it.get("views") else {})})
         for t in it["topics"]:
             if t not in g["topics"]:
                 g["topics"].append(t)
@@ -216,6 +217,12 @@ def heat(n: int, growth: int, age_h: float, countries: list[str], tips: int, w: 
                  + (w.get("regional", 3) if len(real) >= 3 or "asean" in countries else 0)
                  + w.get("tip", 2) * tips
                  + (w.get("cambodia", 1) if "cambodia" in countries else 0), 2)
+
+
+def yt_bonus(yt: dict | None, w: dict) -> float:
+    """«📺 មាននៅលើ YouTube»: a story many Cambodians watch on the TV channels' YouTube ranks a bit higher."""
+    v = (yt or {}).get("views") or 0
+    return round(w.get("youtube", 1) * min(1.0, math.log10(1 + v) / 5), 2) if v else 0.0
 
 
 def rank(cfg: dict, items: list[dict], prev: dict | None = None) -> dict:
@@ -246,11 +253,16 @@ def rank(cfg: dict, items: list[dict], prev: dict | None = None) -> dict:
         if age_h > rc.get("max_age_hours", 48):
             continue
         growth = n - prev_n.get(key, n)
+        # 22 Dec (Mak): "Also on YouTube" — the most-watched TV video of this story; a SECOND signal only (a story still
+        # needs 2 real outlets): up to +`youtube` heat at 100,000 views
+        yt = max((m for m in g["media"] if "youtube.com" in (m.get("link") or "") or "youtu.be" in (m.get("link") or "")),
+                 key=lambda m: m.get("views") or 0, default=None)
         s = {"key": key, "title": it["title"], "lang": g["lang"], "outlets": n, "growth": growth, "tips": g["tips"],
              "topics": g["topics"], "countries": g["countries"], "sensitive": g["sensitive"],
-             "heat": heat(n, growth, age_h, g["countries"], g["tips"], w), "latest": g["latest"], "refs": one_per_outlet(g["refs"], cfg)[:12],
+             "heat": round(heat(n, growth, age_h, g["countries"], g["tips"], w) + yt_bonus(yt, w), 2), "latest": g["latest"], "refs": one_per_outlet(g["refs"], cfg)[:12],
              "media": sorted(g["media"], key=lambda m: m.get("published") or "", reverse=True)[:4],
-             "official": any(f"owner:{o}" in g["outlets"] for o in cfg.get("official_outlets") or [])}
+             "official": any(f"owner:{o}" in g["outlets"] for o in cfg.get("official_outlets") or []),
+             **({"youtube": {"link": yt["link"], "source": yt["source"], "views": yt.get("views", 0)}} if yt else {})}
         if n >= rc.get("min_outlets", 2):
             stories.append(s)
         elif g["tips"]:
@@ -480,7 +492,8 @@ def publish(data: dict, cfg: dict) -> dict:
                         "latest": s["latest"], "first": s["latest"], "refs": refs[:8],
                         # one photo per story: an original post we may embed (photos.py: Telegram photo > YouTube > Telegram video)
                         "media": pick_embed(s["media"]), "region": s["region"], **({"single": True} if s.get("single") else {}),
-                        **({"critical": True} if s.get("critical") else {})})
+                        **({"critical": True} if s.get("critical") else {}),
+                        **({"yt": s["youtube"]} if s.get("youtube") else {})})
     for s in out:
         s["outlets"] = len(s["refs"])                # the number readers can count in the list
         s["global"] = not (set(s["countries"]) & sea)

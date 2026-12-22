@@ -40,6 +40,7 @@ def main() -> None:
     w.add_argument("--no-send", action="store_true")
     b = sub.add_parser("bayon")
     b.add_argument("--check", action="store_true", help="only show which channels are found")
+    sub.add_parser("asklib", help="re-read the official pages of the «សួរតាព្រហ្ម» library")
     t = sub.add_parser("tip")
     t.add_argument("--link", required=True)
     t.add_argument("--headline", required=True)
@@ -59,6 +60,9 @@ def main() -> None:
     elif a.cmd == "bayon":
         from . import bayon
         print(bayon.check(load_config())) if a.check else bayon.run(load_config())
+    elif a.cmd == "asklib":
+        from . import asklib
+        asklib.run(load_config())
     elif a.cmd == "tip":
         add_tip(a.link, a.headline, a.note, a.page)
 

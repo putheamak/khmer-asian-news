@@ -450,3 +450,17 @@ CREATE INDEX IF NOT EXISTS orders_status ON orders (status, created);
 -- the order bot: settings (desk group chat id, webhook secret) and who has started the bot (so it may message them)
 CREATE TABLE IF NOT EXISTS bot_settings (k TEXT PRIMARY KEY, v TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS bot_users (tg_id TEXT PRIMARY KEY, role TEXT, started INTEGER NOT NULL);
+
+-- 22 Dec (Mak): «សួរតាព្រហ្ម» — the AI information desk (PRIVATE: editors only at first). One row per question:
+-- counts the daily limits, and the unanswered questions show the editor which official pages to add to the library.
+CREATE TABLE IF NOT EXISTS ask_log (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id    INTEGER NOT NULL,
+  q          TEXT NOT NULL,
+  lang       TEXT,
+  covered    INTEGER NOT NULL DEFAULT 0,
+  sources    TEXT,
+  created    INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS ask_log_user ON ask_log (user_id, created);
+CREATE INDEX IF NOT EXISTS ask_log_created ON ask_log (created);

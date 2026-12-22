@@ -343,6 +343,8 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   }
   const me = await currentUser(req, env);
   if (m === "GET" && p === "/api/deals") return dealsList(url, env, me);   // 21 Dec: deals test page
+  if (m === "POST" && p === "/api/ask") return askQuestion(req, env, me);          // 22 Dec: «សួរតាព្រហ្ម» (editors only first)
+  if (m === "GET" && p === "/api/ask/log") return askLog(env, me);
   if (m === "POST" && p === "/api/orders") return orderCreate(req, env, me);   // 22 Dec: buyers need no account
   if (m === "POST" && (mm = p.match(/^\/api\/orderbot\/([a-f0-9]{32})$/))) return orderBotHook(req, env, mm[1]);
   if (p === "/api/orders" || p.startsWith("/api/orders/") || p === "/api/orderbot/setup") {
@@ -2539,4 +2541,110 @@ export async function chatRetention(env, time = Date.now()) {
   const del = await db.prepare("DELETE FROM messages WHERE created <= ?").bind(t - CHAT_KEEP).run();
   await db.prepare("DELETE FROM chat_reports WHERE created <= ?").bind(t - CHAT_KEEP).run();
   return { warned: soon.length, deleted: del.meta.changes };
+}
+
+// ---------- «សួរតាព្រហ្ម / Ask Taprom» — an information desk in Khmer and English (Mak, 22 Dec 2026) ----------
+// Not a trained model: Gemini answers ONLY from a library — official pages the editor approved (docs/ask-library.json,
+// re-read every week by the "Ask library" workflow), checked answers the editor wrote, and Taprom's radar stories.
+// Every answer shows its sources and the date they were checked; when the library does not cover a question, it says
+// so and points to the official office — and the question is listed for the editor. PRIVATE: editors only for now.
+const ASK_PUBLIC = false;
+const ASK_PER_USER_DAY = 20, ASK_ALL_DAY = 300, ASK_TOP = 6;
+const ASK_STOP = new Set("the a an and or of to in on for is are was be do does i you my me we it this that what how when where which who can should with from at by as about if not".split(" "));
+let ASKLIB = null;
+function askTerms(text) {
+  const t = String(text || "").toLowerCase(), out = new Set();
+  for (const w of t.match(/[a-z0-9]{3,}/g) || []) if (!ASK_STOP.has(w)) { out.add(w); if (w.length >= 6) out.add(w.slice(0, 5) + "~"); }   // extend ≈ extension
+  for (const run of t.match(/[\u1780-\u17ff]+/g) || []) {            // Khmer has no spaces: 3-letter pieces
+    const ch = [...run];
+    for (let i = 0; i + 3 <= ch.length; i++) out.add(ch.slice(i, i + 3).join(""));
+  }
+  return out;
+}
+async function askLibrary(env) {
+  if (ASKLIB && Date.now() - ASKLIB.at < 10 * 60e3) return ASKLIB.chunks;
+  const site = env.ASK_SITE || env.SITE_URL || "https://taprom.com/";
+  const [lib, radar] = await Promise.all([siteJSON(site, "ask-library.json"), siteJSON(site, "radar-new.json")]);
+  const chunks = [];
+  for (const d of lib?.docs || [])
+    for (const c of d.chunks || []) chunks.push({ name: d.name, url: d.url, checked: d.checked, kind: d.kind || "official", text: c });
+  for (const r of radar?.stories || []) {
+    const text = [r.title_km, r.brief_km, r.title_en || r.title, r.brief_en].filter(Boolean).join("\n");
+    if (text) chunks.push({ name: "តាព្រហ្ម · Taprom radar", url: site + "s/" + r.key, checked: (r.published || r.latest || "").slice(0, 10), kind: "news", text });
+  }
+  for (const c of chunks) c.terms = askTerms(c.text + " " + c.name);
+  ASKLIB = { at: Date.now(), chunks };
+  return chunks;
+}
+function askPick(chunks, q) {
+  const qt = askTerms(q);
+  const scored = chunks.map((c) => {
+    let n = 0;
+    for (const w of qt) if (c.terms.has(w)) n++;
+    return { c, n: n * (c.kind === "note" ? 1.5 : c.kind === "news" ? 0.7 : 1) };    // the editor's checked answers first
+  }).filter((x) => x.n >= (qt.size <= 6 ? 2 : 3)).sort((a, b) => b.n - a.n);   // short questions: 2 shared words are enough
+  return scored.slice(0, ASK_TOP).map((x) => x.c);
+}
+async function askQuestion(req, env, me) {
+  if (!me) throw fail("sign in first", 401);
+  if (!ASK_PUBLIC && !isEditor(me, env)) throw fail("not open yet", 403);
+  const b = await req.json().catch(() => ({}));
+  const q = String(b.q || "").replace(/\s+/g, " ").trim();
+  if ([...q].length < 4 || [...q].length > 500) throw fail("please ask in 4 to 500 characters", 400);
+  const t0 = now() - 86400;
+  const mine = await env.DB.prepare("SELECT COUNT(*) AS n FROM ask_log WHERE user_id = ? AND created > ?").bind(me.id, t0).first();
+  if (!isEditor(me, env) && mine.n >= ASK_PER_USER_DAY) throw fail("you have asked 20 questions today — please come back tomorrow", 429);
+  const all = await env.DB.prepare("SELECT COUNT(*) AS n FROM ask_log WHERE created > ?").bind(t0).first();
+  if (all.n >= ASK_ALL_DAY) throw fail("the desk is busy today — please come back tomorrow", 429);
+  const km = KHMER_RX.test(q);
+  const picked = askPick(await askLibrary(env), q);
+  let answer = null, used = [], covered = false;
+  if (picked.length && env.GEMINI_API_KEY) {
+    const src = picked.map((c, i) => `[${i + 1}] ${c.name} (${c.url}, checked ${c.checked || "?"})\n${c.text.slice(0, 1800)}`).join("\n\n");
+    const prompt = `You are «សួរតាព្រហ្ម / Ask Taprom», a careful information desk for people in Cambodia (Khmer readers and foreigners).
+Answer ONLY from the numbered sources below. Do not use any other knowledge. Never guess fees, dates, documents or deadlines.
+If the sources do not answer the question, set "covered" to false and say briefly that you do not have checked information yet,
+and which official office or website (from the sources, if any) the person should ask.
+Do not answer questions about party politics, elections, crime cases, celebrities, betting or lottery, or medical treatment or doses:
+for those set "covered" to false and say this desk does not cover that topic.
+Write the answer in ${km ? "Khmer (plain, polite, everyday Khmer)" : "the language of the question"}, short (at most 8 sentences or a short list),
+and put the source number in brackets after each fact, like [1]. Remind the person that rules can change and to confirm with the office
+when the answer is about official procedures.
+
+Sources:
+${src}
+
+Question: ${q}
+
+Answer as JSON: {"answer": "<the answer>", "used": [<source numbers you used>], "covered": true|false}`;
+    for (const model of [env.GEMINI_MODEL || "gemini-3.6-flash", "gemini-2.5-flash"]) {
+      try {
+        const gen = { temperature: 0.1, responseMimeType: "application/json",
+          thinkingConfig: model.startsWith("gemini-3") ? { thinkingLevel: "low" } : { thinkingBudget: 0 } };
+        const r = await fetch(`${env.GEMINI_BASE || "https://generativelanguage.googleapis.com"}/v1beta/models/${model}:generateContent`, { method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: gen }) });
+        if (!r.ok) continue;
+        const d = await r.json();
+        const j = JSON.parse(d?.candidates?.[0]?.content?.parts?.map((x) => x.text || "").join("") || "{}");
+        answer = String(j.answer || "").trim().slice(0, 3000);
+        used = (Array.isArray(j.used) ? j.used : []).map(Number).filter((n) => n >= 1 && n <= picked.length);
+        covered = !!j.covered && used.length > 0;
+        if (answer) break;
+      } catch (e) { console.log("ask", model, e); }
+    }
+  }
+  if (!answer) answer = km ? "សូមអភ័យទោស យើងខ្ញុំមិនទាន់មានព័ត៌មានដែលបានត្រួតពិនិត្យសម្រាប់សំណួរនេះនៅឡើយទេ។ សូមសួរការិយាល័យផ្លូវការដែលពាក់ព័ន្ធ។ សំណួររបស់អ្នកត្រូវបានកត់ទុក ដើម្បីបន្ថែមព័ត៌មាន។"
+    : "Sorry — we do not have checked information for this question yet. Please ask the official office concerned. Your question has been noted so we can add it.";
+  const sources = (covered ? used : []).map((n) => picked[n - 1]).map((c) => ({ name: c.name, url: c.url, checked: c.checked, kind: c.kind }));
+  const seen = new Set(), uniq = sources.filter((x) => !seen.has(x.url) && seen.add(x.url));
+  await env.DB.prepare("INSERT INTO ask_log (user_id, q, lang, covered, sources, created) VALUES (?, ?, ?, ?, ?, ?)")
+    .bind(me.id, q, km ? "km" : "en", covered ? 1 : 0, JSON.stringify(uniq.map((x) => x.url)), now()).run();
+  return json({ answer, covered, sources: uniq, left: isEditor(me, env) ? null : ASK_PER_USER_DAY - mine.n - 1 });
+}
+async function askLog(env, me) {                         // the editor: recent questions, the unanswered ones first
+  if (!isEditor(me, env)) throw fail("editors only", 403);
+  const { results } = await env.DB.prepare("SELECT id, q, lang, covered, created FROM ask_log ORDER BY covered ASC, id DESC LIMIT 100").all();
+  const day = await env.DB.prepare("SELECT COUNT(*) AS n FROM ask_log WHERE created > ?").bind(now() - 86400).first();
+  return json({ questions: results, today: day.n, limit_day: ASK_ALL_DAY });
 }

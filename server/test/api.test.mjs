@@ -1022,3 +1022,24 @@ test("22 Dec (Mak): seller pages — a deal posted as my Page shows the Page's n
   const all = (await api("/api/deals")).data.deals;
   assert.equal(all.find((d) => d.id === a.data.deal.id).shop.slug, slug);
 });
+
+test("22 Dec (Mak): «សួរតាព្រហ្ម» — editors only for now; answers only from the library, with sources; unanswered questions are listed", async (t) => {
+  if (!process.env.FAKE_GEMINI) return t.skip("needs the stand-in Gemini (tools/local/fakegem.py) and ASK_SITE in .dev.vars");
+  const ed = await signIn(1001, "Mak"), reader = await signIn(876000 + run, "Reader");
+  assert.equal((await api("/api/ask", { method: "POST", body: { q: "How do I extend my visa?" } })).status, 401);
+  assert.equal((await api("/api/ask", { method: "POST", token: reader, body: { q: "How do I extend my visa?" } })).status, 403);   // private
+  assert.equal((await api("/api/ask", { method: "POST", token: ed, body: { q: "hi" } })).status, 400);
+  const a = await api("/api/ask", { method: "POST", token: ed, body: { q: "How do I extend my tourist visa in Cambodia? " + run } });
+  assert.equal(a.status, 200, JSON.stringify(a.data));
+  assert.equal(a.data.covered, true);
+  assert.match(a.data.answer, /\[1\]/);
+  assert.deepEqual(a.data.sources.map((s) => s.url), ["https://www.immigration.gov.kh/"]);
+  assert.equal(a.data.sources[0].checked, "2026-12-22");
+  const b = await api("/api/ask", { method: "POST", token: ed, body: { q: `Which football team will win tonight? ${run}` } });
+  assert.equal(b.status, 200); assert.equal(b.data.covered, false); assert.deepEqual(b.data.sources, []);
+  const log = await api("/api/ask/log", { token: ed });
+  assert.equal(log.status, 200);
+  const mine = log.data.questions.filter((x) => x.q.endsWith(String(run)));
+  assert.equal(mine.length, 2); assert.equal(mine[0].covered, 0);            // the unanswered one comes first
+  assert.equal((await api("/api/ask/log", { token: reader })).status, 403);
+});
