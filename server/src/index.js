@@ -1077,19 +1077,43 @@ async function dealOut(env, r, showPending) {
     orders_tg: r.orders_tg, phone: r.phone, photo, status: r.status, created: r.created, expires: r.expires,
     media_type: r.media_type || "image", link: r.link || null, lat: r.lat ?? null, lon: r.lon ?? null,
     price_num: r.price_num ?? null, currency: r.currency || null,
-    seller: { id: r.user_id, name: r.name, username: r.username || null, photo: r.uphoto || null } };
+    seller: { id: r.user_id, name: r.name, username: r.username || null, photo: r.uphoto || null }, shop: dealShop(r) };
 }
-const DEAL_SQL = `SELECT d.*, u.name, u.username, u.photo AS uphoto, x.media_type, x.link, x.lat, x.lon, x.price_num, x.currency
-  FROM deals d JOIN users u ON u.id = d.user_id LEFT JOIN deal_more x ON x.deal_id = d.id`;
+const DEAL_SQL = `SELECT d.*, u.name, u.username, u.photo AS uphoto, x.media_type, x.link, x.lat, x.lon, x.price_num, x.currency,
+    pg.id AS pg_id, pg.name_km AS pg_name, pg.name_en AS pg_name_en, pg.logo AS pg_logo, pg.handle AS pg_handle, pg.kind AS pg_kind
+  FROM deals d JOIN users u ON u.id = d.user_id LEFT JOIN deal_more x ON x.deal_id = d.id
+  LEFT JOIN deal_page dp ON dp.deal_id = d.id LEFT JOIN pages pg ON pg.id = dp.page_id AND pg.status = 'live'`;
+// 22 Dec (Mak): the shop a deal belongs to — the member's Page (name, logo) or, without a Page, the seller themself
+const dealShop = (r) => r.pg_id ? { type: "page", slug: "p" + r.pg_id, name: r.pg_name, name_en: r.pg_name_en || "", logo: r.pg_logo ? `/m/${r.pg_logo}` : null,
+  handle: r.pg_handle, kind: r.pg_kind } : { type: "seller", slug: "s" + r.user_id, name: r.name, logo: r.uphoto || null, handle: r.username || null };
 async function dealsList(url, env, me) {
   const ed = isEditor(me, env), which = url.searchParams.get("which") || "live";
   let rows;
   if (which === "review" && ed) rows = (await env.DB.prepare(`${DEAL_SQL} WHERE d.status = 'pending' ORDER BY d.id DESC LIMIT 100`).all()).results;
   else if (which === "mine" && me) rows = (await env.DB.prepare(`${DEAL_SQL} WHERE d.user_id = ? ORDER BY d.id DESC LIMIT 50`).bind(me.id).all()).results;
+  else if (url.searchParams.get("shop")) return dealShopList(url.searchParams.get("shop"), env, me, ed);
   else rows = (await env.DB.prepare(`${DEAL_SQL} WHERE d.status = 'live' AND d.expires > ? AND u.banned = 0 ORDER BY d.id DESC LIMIT 200`).bind(now()).all()).results;
   const out = [];
   for (const r of rows) out.push(await dealOut(env, r, ed || (me && r.user_id === me.id)));
   return json({ deals: out, areas: DEAL_AREAS, editor: ed, bot: await botGet(env, "bot_username"), delivery: DELIVERY }, 200, { "Cache-Control": which === "live" ? "max-age=20" : "no-store" });
+}
+// one shop: a Page (p<id>) or a seller without a Page (s<user id>) — its live deals, newest first
+async function dealShopList(slug, env, me, ed) {
+  let shop = null, rows = [];
+  const pm = /^p(\d{1,9})$/.exec(slug), sm = /^s(\d{1,12})$/.exec(slug);
+  if (pm) {
+    const pg = await livePage(env, slug); if (!pg) throw fail("this shop was not found", 404);
+    shop = { ...pageOut(pg), type: "page", name: pg.name_km };
+    rows = (await env.DB.prepare(`${DEAL_SQL} WHERE dp.page_id = ? AND d.status = 'live' AND d.expires > ? AND u.banned = 0 ORDER BY d.id DESC LIMIT 100`).bind(pg.id, now()).all()).results;
+  } else if (sm) {
+    const u = await env.DB.prepare("SELECT id, name, username, photo, banned, created FROM users WHERE id = ?").bind(+sm[1]).first();
+    if (!u || u.banned) throw fail("this shop was not found", 404);
+    shop = { type: "seller", slug, name: u.name, logo: u.photo || null, handle: u.username || null, since: u.created };
+    rows = (await env.DB.prepare(`${DEAL_SQL} WHERE d.user_id = ? AND dp.page_id IS NULL AND d.status = 'live' AND d.expires > ? ORDER BY d.id DESC LIMIT 100`).bind(u.id, now()).all()).results;
+  } else throw fail("this shop was not found", 404);
+  const out = [];
+  for (const r of rows) out.push(await dealOut(env, r, false));
+  return json({ shop, deals: out, areas: DEAL_AREAS, editor: ed, bot: await botGet(env, "bot_username"), delivery: DELIVERY }, 200, { "Cache-Control": "max-age=20" });
 }
 async function dealCreate(req, env, me) {
   if (!me.adult) throw fail("please confirm you are 18 or older", 428);
@@ -1124,6 +1148,13 @@ async function dealCreate(req, env, me) {
     .bind(String(b.media_key), me.id).first() : null;
   if (b.media_key && !media) throw fail("the photo was not found, add it again");
   if (!media) throw fail("add your own photo or video of what you sell");
+  let pageId = null;                                     // 22 Dec: post as my Page (owner or admin)
+  if (b.page) {
+    const pg = await livePage(env, String(b.page));
+    const mine = pg && (pg.owner === me.id || await db.prepare("SELECT 1 FROM page_admins WHERE page_id = ? AND user_id = ?").bind(pg.id, me.id).first());
+    if (!mine) throw fail("you can only post as a Page you run", 403);
+    pageId = pg.id;
+  }
   const status = isEditor(me, env) ? "live" : "pending";
   const r = await db.prepare(`INSERT INTO deals (user_id, kind, title, price, old_price, area, place, hours, orders_tg, phone, photo, status, created, expires)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(me.id, kind, title, price, old, area, place, hours, tg, phone, media.key, status, now(), now() + days * DAY).run();
@@ -1131,6 +1162,7 @@ async function dealCreate(req, env, me) {
   await db.prepare("UPDATE uploads SET post_id = ? WHERE key = ?").bind(-id, media.key).run();
   await db.prepare("INSERT INTO deal_more (deal_id, media_type, link, lat, lon, price_num, currency) VALUES (?, ?, ?, ?, ?, ?, ?)")
     .bind(id, media.type === "video" ? "video" : "image", link, lat, lon, priceNum, currency).run();
+  if (pageId) await db.prepare("INSERT INTO deal_page (deal_id, page_id) VALUES (?, ?)").bind(id, pageId).run();
   if (status === "pending") {
     const site = env.SITE_URL || "https://taprom.com/";
     const text = `Taprom DEALS (test) — 🛒 a deal waits for you\n${title} · ${price}\n${area} · ${place}\nby ${me.name}${me.username ? " @" + me.username : ""}\nOpen: ${site}deals/#review`;

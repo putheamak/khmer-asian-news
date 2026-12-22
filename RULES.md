@@ -1337,3 +1337,13 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   (phone: 45% of the screen, ≤ 360 px); one order → zoom on it. Check: tools/local/check_rows_desktop.py.
 - The Order Desk is for editors only (server answers 403 to anyone else). Buyers see only their own confirmation, and
   status messages in Telegram if they ordered inside Telegram; sellers see only their own orders, through the bot.
+
+## 22 Dec 16:05 (Mak) — seller pages (shops) on the deals test, reusing Pages
+- A member who runs a live Page (owner or admin) chooses «ផុសជា» = myself or the Page when posting a deal; the card then
+  shows the Page's name, logo and a «ទំព័រ» badge. Only a Page you run can be used (server checks owner/page_admins).
+- Tapping the shop name on a card opens the shop: taprom.com/deals/#shop=p<page id> (name, logo, @handle, about,
+  «បើកទំព័រក្នុង តាព្រហ្ម» → /s/p<id>, share the shop link, only that Page's live deals, ← back to all).
+  A seller without a Page has a shop too: #shop=s<user id> (their deals not made as a Page) and the form shows a tip
+  to create a Page in Taprom. Unknown shop → back to all deals.
+- Server: table deal_page (deal_id → page_id); deals carry `shop`; GET /api/deals?shop=p…|s…
+  Tests: server test "seller pages"; tools/local/check_shop.py.

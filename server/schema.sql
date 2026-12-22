@@ -417,6 +417,12 @@ CREATE TABLE IF NOT EXISTS deal_more (
   price_num  REAL,               -- today's price as a number, in `currency`
   currency   TEXT                -- KHR | USD
 );
+-- 22 Dec (Mak): a deal posted AS a member's Page (owner or admin) → the shop's name and logo; all its deals on one shop page
+CREATE TABLE IF NOT EXISTS deal_page (
+  deal_id    INTEGER PRIMARY KEY,
+  page_id    INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS deal_page_page ON deal_page (page_id);
 -- Orders: every order comes to ONE order desk first (a private Telegram group + the web desk), then goes to the seller.
 CREATE TABLE IF NOT EXISTS orders (
   id         INTEGER PRIMARY KEY AUTOINCREMENT,

@@ -991,3 +991,34 @@ test("22 Dec (Mak): deals step 2 — video or photo, link, exact place, 1–30 d
   const riel = (await api("/api/deals")).data;
   assert.deepEqual(riel.delivery, { USD: 1, KHR: 4000 });
 });
+
+test("22 Dec (Mak): seller pages — a deal posted as my Page shows the Page's name; each shop lists only its own deals", async (t) => {
+  const health = await (await fetch(`${BASE}/api/health`)).json();
+  if (!health.media) return t.skip("file storage (R2) not connected here");
+  const png = Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg=="), (c) => c.charCodeAt(0));
+  const owner = await signIn(873000 + run, "ShopOwner"), other = await signIn(874000 + run, "Other"), ed = await signIn(1001, "Mak");
+  await api("/api/me/adult", { method: "POST", token: owner, body: { adult: true } });
+  await api("/api/me/adult", { method: "POST", token: other, body: { adult: true } });
+  const c = await api("/api/me/pages", { method: "POST", token: owner, body: { name_km: `ហាងនំ ${run}`, name_en: "Cake shop", handle: "@cakeshop" + run, kind: "business",
+    site: "https://www.facebook.com/cakeshop", about: "Cakes in Toul Kork" } });
+  assert.equal(c.status, 201);
+  const slug = c.data.page.slug;
+  await api(`/api/mod/pages/${c.data.page.id}`, { method: "POST", token: ed, body: { action: "approve" } });
+  const up = async (tok) => (await (await fetch(`${BASE}/api/upload`, { method: "POST", headers: { Authorization: `Bearer ${tok}`, "Content-Type": "image/png" }, body: png })).json()).key;
+  const base = { price_num: 20000, currency: "KHR", area: "ទួលគោក", place: "ផ្សារទួលគោក", orders_tg: "cake_shop" };
+  assert.equal((await api("/api/deals", { method: "POST", token: other, body: { ...base, title: "នំខេក", media_key: await up(other), page: slug } })).status, 403);   // not my Page
+  const a = await api("/api/deals", { method: "POST", token: owner, body: { ...base, title: `នំខេកខួបកំណើត ${run}`, media_key: await up(owner), page: slug } });
+  assert.equal(a.status, 201); assert.equal(a.data.deal.shop.type, "page"); assert.equal(a.data.deal.shop.slug, slug); assert.equal(a.data.deal.shop.name, `ហាងនំ ${run}`);
+  const b = await api("/api/deals", { method: "POST", token: owner, body: { ...base, title: `នំបុ័ង ${run}`, media_key: await up(owner) } });       // as myself
+  assert.equal(b.data.deal.shop.type, "seller");
+  for (const d of [a.data.deal, b.data.deal]) await api(`/api/deals/${d.id}`, { method: "POST", token: ed, body: { action: "approve" } });
+  const sp = await api(`/api/deals?shop=${slug}`);
+  assert.equal(sp.status, 200); assert.equal(sp.data.shop.name, `ហាងនំ ${run}`); assert.equal(sp.data.shop.about, "Cakes in Toul Kork");
+  assert.deepEqual(sp.data.deals.map((d) => d.id), [a.data.deal.id]);                 // only the Page's deals
+  const ss = await api(`/api/deals?shop=${b.data.deal.shop.slug}`);
+  assert.equal(ss.data.shop.type, "seller"); assert.deepEqual(ss.data.deals.map((d) => d.id), [b.data.deal.id]);   // only deals not made as a Page
+  assert.equal((await api("/api/deals?shop=p999999999")).status, 404);
+  assert.equal((await api("/api/deals?shop=../x")).status, 404);
+  const all = (await api("/api/deals")).data.deals;
+  assert.equal(all.find((d) => d.id === a.data.deal.id).shop.slug, slug);
+});
