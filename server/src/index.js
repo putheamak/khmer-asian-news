@@ -1316,7 +1316,10 @@ async function orderBotHook(req, env, secret) {
   if (u.message) {
     const m = u.message, chat = m.chat.id, from = String(m.from?.id || ""), text = String(m.text || "").trim();
     if (/^\/desk(@\w+)?$/.test(text) && m.chat.type !== "private") {           // connect this group as the order desk (editors only)
-      if (!editors.includes(from)) return json({ ok: true });
+      if (!editors.includes(from)) {      // say why, instead of silence (22 Dec)
+        await botCall(env, "sendMessage", { chat_id: chat, text: `⚠️ មានតែអ្នកកែសម្រួលប៉ុណ្ណោះដែលអាចភ្ជាប់ Order Desk បាន (Telegram ID ${from || "?"})។` });
+        return json({ ok: true });
+      }
       await botSet(env, "desk_chat", chat);
       await botCall(env, "sendMessage", { chat_id: chat, text: "✅ ក្រុមនេះជា Order Desk ហើយ — ការកុម្ម៉ង់ថ្មីទាំងអស់នឹងមកទីនេះ។" });
       return json({ ok: true });
