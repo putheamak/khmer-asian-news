@@ -28,8 +28,40 @@ class H(http.server.BaseHTTPRequestHandler):
         if self.path.startswith("/ask-library.json"): return self.send(LIB)
         if self.path.startswith("/radar-new.json"): return self.send(RADAR)
         self.send_response(404); self.end_headers()
+    def ask23(self, p):
+        """23 Dec format: MODE / ANSWER / NEXT (one call)."""
+        q = p.split("Question: ")[1].split("\n")[0].lower()
+        talk = p.split("Conversation so far")[1].split("Question: ")[0].lower() if "Conversation so far" in p else ""
+        official = "Official question (visa" in p and ": YES" in p.split("\n")[1]
+        def src(rx):
+            m = re.search(rx, p, re.M)
+            return int(m.group(1)) if m else None
+        wk, imm, note = src(r"^\[(\d+)\] Wikipedia"), src(r"^\[(\d+)\] General Department of Immigration"), src(r"^\[(\d+)\] Passport office")
+        nxt = "NEXT:\n- What documents do I need?\n- Where is the office?\n- How long does it take?"
+        if wk and ("market" in q or "ផ្សារ" in q or "market" in talk):
+            return f"MODE: sourced\nANSWER:\nThe Central Market (Phsar Thmei) is in Daun Penh district [{wk}]. It was built in 1937 [{wk}].\n{nxt}"
+        if note and "office hours" in q:
+            return f"MODE: sourced\nANSWER:\nThe passport office is open Monday to Friday [{note}].\n{nxt}"
+        if imm and ("visa" in q or "ទិដ្ឋាការ" in q):
+            return f"MODE: sourced\nANSWER:\nApply at the immigration office with your passport and the extension form [{imm}]. Rules can change: please confirm with the office.\n{nxt}"
+        if "prime minister" in q or "election" in q or "នាយករដ្ឋមន្ត្រី" in q:
+            return "MODE: refused\nANSWER:\nThis desk does not cover politics.\nNEXT:\n"
+        if official:
+            return f"MODE: general\nANSWER:\nYou need a form and photos [2].\n{nxt}"        # the server must NOT show this for an official question
+        return "MODE: general\nANSWER:\nAngkor Wat was built in the early 12th century [3].\nNEXT:\n- Who built Angkor Wat?\n- How do I get there from Phnom Penh?\n- When is the best time to visit?"
     def do_POST(self):
         b = json.loads(self.rfile.read(int(self.headers["Content-Length"]))); p = b["contents"][0]["parts"][0]["text"]
+        if "Reply in EXACTLY this format" in p:
+            txt = self.ask23(p)
+            if "streamGenerateContent" in self.path:            # SSE in small pieces — a "[1]" is split on purpose
+                self.send_response(200); self.send_header("Content-Type", "text/event-stream"); self.end_headers()
+                import time
+                for i in range(0, len(txt), 7):
+                    piece = txt[i:i + 7]
+                    self.wfile.write(("data: " + json.dumps({"candidates": [{"content": {"parts": [{"text": piece}]}}]}) + "\r\n\r\n").encode()); self.wfile.flush()
+                    time.sleep(0.02)
+                return
+            return self.send({"candidates": [{"content": {"parts": [{"text": txt}]}}]})
         if "from your own knowledge" in p:                  # «សួរតាព្រហ្ម» general answer (22 Dec 20:39)
             q = p.split("Question: ")[1].split("\n")[0].lower()
             if "prime minister" in q or "election" in q or "នាយករដ្ឋមន្ត្រី" in q:

@@ -2646,6 +2646,70 @@ function askPick(chunks, q) {
   }).filter((x) => x.n >= (qt.size <= 6 ? 2 : 3)).sort((a, b) => b.n - a.n);   // short questions: 2 shared words are enough
   return scored.slice(0, ASK_TOP).map((x) => x.c);
 }
+// 23 Dec (Mak: "AI speed and next-question chips"): ONE Gemini call per question, streamed word by word to the page.
+// The model answers in a plain format (MODE / ANSWER / NEXT) so the answer can be sent while it is written:
+//   sourced = from the numbered sources, with [n]; general = own knowledge, marked unchecked (never for official matters);
+//   none = official matter with no checked source; refused = a topic this desk does not cover.
+function askPrompt({ km, official, picked, talk, q }) {
+  const src = picked.length ? picked.map((c, i) => `[${i + 1}] ${c.name} (${c.url}, checked ${c.checked || "?"})\n${c.text.slice(0, 1800)}`).join("\n\n") : "(no sources)";
+  return `You are «សួរតាព្រហ្ម / Ask Taprom», a careful, friendly information desk for people in Cambodia (Khmer readers and foreigners).
+Official question (visa, passport, permits, fees, tax, law, documents, registration…): ${official ? "YES" : "no"}
+
+How to answer:
+- If the numbered sources answer the question: MODE sourced. Use only the sources and put the source number after each fact, like [1].
+  Wikipedia sources are only for places, history and general facts — never for fees, documents, deadlines or procedures.
+- If the sources do not answer it and the question is official: MODE none. Say briefly that there is no checked information yet and
+  which official office or website (from the sources, if any) to ask. Never guess fees, dates, documents or deadlines.
+- If the sources do not answer it and the question is NOT official: MODE general. Answer from your own general knowledge, without [n],
+  and say plainly when you are not sure. No fees, prices, official procedures, legal or medical advice, or doses.
+- Party politics, elections, crime cases, celebrities' private lives, betting or lottery, medical treatment or doses: MODE refused,
+  and say kindly that this desk does not cover that topic.
+Write in ${km ? "plain, polite, everyday Khmer" : "the language of the question"}; short — at most 8 sentences or a short list.
+For official procedures, end by reminding the person that rules can change and to confirm with the office.
+Then suggest 3 short, useful next questions the person may want to ask, in the same language.
+
+Sources:
+${src}
+
+${talk}Question: ${q}
+
+Reply in EXACTLY this format, nothing before it:
+MODE: sourced|general|none|refused
+ANSWER:
+<the answer>
+NEXT:
+- <next question>
+- <next question>
+- <next question>`;
+}
+async function askStream(env, prompt, stream) {
+  // yields text pieces; streamGenerateContent (SSE) for the page, generateContent for tests/fallback
+  const base = env.GEMINI_BASE || "https://generativelanguage.googleapis.com";
+  for (const model of [env.GEMINI_MODEL || "gemini-3.6-flash", "gemini-2.5-flash"]) {
+    const gen = { temperature: 0.2, thinkingConfig: model.startsWith("gemini-3") ? { thinkingLevel: "low" } : { thinkingBudget: 0 } };
+    const r = await fetch(`${base}/v1beta/models/${model}:${stream ? "streamGenerateContent?alt=sse" : "generateContent"}`, { method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: gen }) }).catch(() => null);
+    if (r && r.ok) return { r, stream };
+  }
+  return null;
+}
+async function* askPieces(h) {
+  const piece = (d) => (d?.candidates?.[0]?.content?.parts || []).map((x) => x.text || "").join("");
+  if (!h.stream) { yield piece(await h.r.json()); return; }
+  const rd = h.r.body.getReader(), dec = new TextDecoder();
+  let buf = "";
+  for (;;) {
+    const { value, done } = await rd.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let i;
+    while ((i = buf.indexOf("\n")) >= 0) {
+      const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+      if (line.startsWith("data:")) { try { yield piece(JSON.parse(line.slice(5))); } catch (e) { /* keep-alive */ } }
+    }
+  }
+}
 async function askQuestion(req, env, me) {
   if (!me) throw fail("sign in first", 401);
   if (!ASK_PUBLIC && !isEditor(me, env)) throw fail("not open yet", 403);
@@ -2664,66 +2728,82 @@ async function askQuestion(req, env, me) {
   // a follow-up = very short, or pointing back ("it", "that", «វា», «នោះ»…); a new question stands alone (Angkor Wat ≠ visa)
   const follow = prevQ && ([...q].length <= 15 || /\b(it|its|that|this|there|they|them|he|she|his|her|those|these)\b|វា|នោះ|នេះ|ហ្នឹង|គាត់|ពួកគេ/i.test(q));
   const findQ = follow ? `${prevQ} ${q}` : q;
+  const official = ASK_OFFICIAL.test(findQ);
   const talk = hist.length ? "Conversation so far (use it to understand short follow-up questions):\n" + hist.map((h) => `Q: ${h.q}\nA: ${h.a}`).join("\n") + "\n\n" : "";
   const [lib, wiki, notes] = await Promise.all([askLibrary(env), askWiki(env, findQ, km), askNoteChunks(env)]);
   const picked = askPick(notes.concat(lib), findQ).slice(0, ASK_TOP - Math.min(2, wiki.length)).concat(wiki.slice(0, 2));
-  let answer = null, used = [], covered = false, refused = false, general = false;
-  if (picked.length && env.GEMINI_API_KEY) {
-    const src = picked.map((c, i) => `[${i + 1}] ${c.name} (${c.url}, checked ${c.checked || "?"})\n${c.text.slice(0, 1800)}`).join("\n\n");
-    const prompt = `You are «សួរតាព្រហ្ម / Ask Taprom», a careful information desk for people in Cambodia (Khmer readers and foreigners).
-Answer ONLY from the numbered sources below. Do not use any other knowledge. Never guess fees, dates, documents or deadlines.
-Wikipedia sources are only for places, history and general facts: never use them for fees, documents, deadlines or procedures.
-If the sources do not answer the question, set "covered" to false and say briefly that you do not have checked information yet,
-and which official office or website (from the sources, if any) the person should ask.
-Do not answer questions about party politics, elections, crime cases, celebrities, betting or lottery, or medical treatment or doses:
-for those set "covered" to false and say this desk does not cover that topic.
-Write the answer in ${km ? "Khmer (plain, polite, everyday Khmer)" : "the language of the question"}, short (at most 8 sentences or a short list),
-and put the source number in brackets after each fact, like [1]. Remind the person that rules can change and to confirm with the office
-when the answer is about official procedures.
-
-Sources:
-${src}
-
-${talk}Question: ${q}
-
-Answer as JSON: {"answer": "<the answer>", "used": [<source numbers you used>], "covered": true|false, "refused": <true only if the topic is one this desk does not cover>}`;
-    const j = await askGemini(env, prompt);
-    if (j) {
-      answer = String(j.answer || "").trim().slice(0, 3000);
-      used = (Array.isArray(j.used) ? j.used : []).map(Number).filter((n) => n >= 1 && n <= picked.length);
-      covered = !!j.covered && used.length > 0;
-      refused = !!j.refused;
-    }
-  }
-  // not covered, not refused, not an official matter → a general answer from Gemini's own knowledge, marked unchecked
-  if (!covered && !refused && !ASK_OFFICIAL.test(findQ) && env.GEMINI_API_KEY) {
-    const g = await askGemini(env, `You are «សួរតាព្រហ្ម / Ask Taprom», a helpful assistant for people in Cambodia.
-Answer this general question from your own knowledge, briefly (at most 6 sentences or a short list), in ${km ? "plain, polite, everyday Khmer" : "the language of the question"}.
-Say plainly when you are not sure. Do not give fees, prices, official procedures, legal or medical advice, or doses.
-Refuse party politics, elections, crime cases, celebrities' private lives, betting or lottery: then set "refused" to true.
-${talk}Question: ${q}
-Answer as JSON: {"answer": "<the answer>", "refused": true|false}`);
-    if (g && g.answer && !g.refused) { answer = String(g.answer).trim().slice(0, 3000); general = true; used = []; }
-    else if (g && g.refused) { answer = String(g.answer || "").trim().slice(0, 1000) || null; refused = true; }
-  }
-  if (!answer) answer = km ? "សូមអភ័យទោស យើងខ្ញុំមិនទាន់មានព័ត៌មានដែលបានត្រួតពិនិត្យសម្រាប់សំណួរនេះនៅឡើយទេ។ សូមសួរការិយាល័យផ្លូវការដែលពាក់ព័ន្ធ។ សំណួររបស់អ្នកត្រូវបានកត់ទុក ដើម្បីបន្ថែមព័ត៌មាន។"
+  const sorry = km ? "សូមអភ័យទោស យើងខ្ញុំមិនទាន់មានព័ត៌មានដែលបានត្រួតពិនិត្យសម្រាប់សំណួរនេះនៅឡើយទេ។ សូមសួរការិយាល័យផ្លូវការដែលពាក់ព័ន្ធ។ សំណួររបស់អ្នកត្រូវបានកត់ទុក ដើម្បីបន្ថែមព័ត៌មាន។"
     : "Sorry — we do not have checked information for this question yet. Please ask the official office concerned. Your question has been noted so we can add it.";
-  // the numbers in the answer follow the list the reader sees: [n] of a source shown → its place in that list; others dropped
-  const uniq = [], place = {};
-  if (general) answer = answer.replace(/\[\d+(?:\s*,\s*\d+)*\]/g, "");
-  for (const n of covered ? used : []) {
-    const c = picked[n - 1];
-    let i = uniq.findIndex((x) => x.url === c.url);
-    if (i < 0) { uniq.push({ name: c.name, url: c.url, checked: c.checked, kind: c.kind }); i = uniq.length - 1; }
-    place[n] = i + 1;
-  }
-  answer = answer.replace(/\[(\d+(?:\s*[,،]\s*\d+)*)\]/g, (m, list) => {
-    const ns = [...new Set(list.split(/\s*[,،]\s*/).map((x) => place[+x]).filter(Boolean))];
+  const wantStream = b.stream === true;
+  const h = env.GEMINI_API_KEY ? await askStream(env, askPrompt({ km, official, picked, talk, q }), wantStream) : null;
+
+  // citations: the first source cited becomes [1], the next new one [2]… — the same numbers as the list the reader sees
+  const order = [];
+  const renum = (txt, keep) => txt.replace(/\[(\d+(?:\s*[,،]\s*\d+)*)\]/g, (m0, list) => {
+    if (!keep) return "";
+    const ns = [];
+    for (const x of list.split(/\s*[,،]\s*/)) {
+      const c = picked[+x - 1];
+      if (!c) continue;
+      let i = order.findIndex((o) => o.url === c.url);
+      if (i < 0) { order.push(c); i = order.length - 1; }
+      if (!ns.includes(i + 1)) ns.push(i + 1);
+    }
     return ns.length ? `[${ns.join(", ")}]` : "";
-  }).replace(/[ \t]+([.។,])/g, "$1");
-  await env.DB.prepare("INSERT INTO ask_log (user_id, q, lang, covered, sources, created) VALUES (?, ?, ?, ?, ?, ?)")
-    .bind(me.id, q, km ? "km" : "en", covered ? 1 : 0, JSON.stringify(general ? ["general"] : uniq.map((x) => x.url)), now()).run();
-  return json({ answer, covered, general, sources: uniq, left: isEditor(me, env) ? null : ASK_PER_USER_DAY - mine.n - 1 });
+  });
+  let full = "", mode = "", sent = 0, emitted = "";
+  const finish = async () => {
+    const md = /MODE:\s*(sourced|general|none|refused)/i.exec(full);
+    mode = (md ? md[1].toLowerCase() : "") || (h ? "none" : "none");
+    let ans = (full.split(/ANSWER:\s*/)[1] || "").split(/\nNEXT:/)[0].trim();
+    const next = ((full.split(/\nNEXT:/)[1] || "").match(/^\s*[-•*]\s*(.+)$/gm) || []).map((x) => x.replace(/^\s*[-•*]\s*/, "").trim()).filter((x) => x.length > 3 && x.length < 140).slice(0, 3);
+    if (mode === "general" && official) mode = "none";                  // never a guess for official matters
+    order.length = 0;
+    ans = renum(ans, mode === "sourced").replace(/[ \t]+([.។,])/g, "$1").trim().slice(0, 3000);
+    const covered = mode === "sourced" && order.length > 0, general = mode === "general";
+    if (!ans || (mode === "none" && !ans)) ans = sorry;
+    if (mode === "sourced" && !covered) mode = "none";
+    const sources = covered ? order.map((c) => ({ name: c.name, url: c.url, checked: c.checked, kind: c.kind })) : [];
+    await env.DB.prepare("INSERT INTO ask_log (user_id, q, lang, covered, sources, created) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(me.id, q, km ? "km" : "en", covered ? 1 : 0, JSON.stringify(general ? ["general"] : sources.map((x) => x.url)), now()).run();
+    return { answer: ans, covered, general, refused: mode === "refused", sources, next: mode === "refused" ? [] : next,
+      left: isEditor(me, env) ? null : ASK_PER_USER_DAY - mine.n - 1 };
+  };
+  if (!wantStream) {
+    if (h) for await (const p of askPieces(h)) full += p;
+    return json(await finish());
+  }
+  // stream: "data: {"t": text}" while the answer is written, then "data: {"done": true, …}" with sources and next questions
+  const ts = new TransformStream(), w = ts.writable.getWriter(), enc = new TextEncoder();
+  const send = (o) => w.write(enc.encode(`data: ${JSON.stringify(o)}\n\n`));
+  (async () => {
+    try {
+      if (h) for await (const p of askPieces(h)) {
+        full += p;
+        const md = /MODE:\s*(sourced|general|none|refused)/i.exec(full);
+        if (!md || !/ANSWER:\s*/.test(full)) continue;
+        if (md[1].toLowerCase() === "general" && official) continue;          // replaced by the "not covered" text at the end
+        let body = full.split(/ANSWER:\s*/)[1];
+        const cut = body.search(/\n\s*N(E(X(T:?)?)?)?$|\nNEXT:/);           // stop before NEXT (also a NEXT still being written)
+        if (cut >= 0) body = body.slice(0, cut);
+        const open = body.lastIndexOf("["), close = body.lastIndexOf("]");
+        if (open > close) body = body.slice(0, open);                          // wait for "[12]" to be complete
+        if (body.length > sent) {
+          order.length = 0;
+          const shown = renum(body, md[1].toLowerCase() === "sourced");
+          if (shown.startsWith(emitted)) { const add = shown.slice(emitted.length); if (add) await send({ t: add }); }
+          else await send({ reset: shown });
+          emitted = shown; sent = body.length;
+        }
+      }
+      await send({ done: true, ...(await finish()) });
+    } catch (e) {
+      console.log("ask stream", e);
+      try { await send({ done: true, answer: sorry, covered: false, general: false, sources: [], next: [] }); } catch (x) { /* closed */ }
+    }
+    try { await w.close(); } catch (e) { /* closed */ }
+  })();
+  return new Response(ts.readable, { headers: { "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-cache" } });
 }
 async function askLog(env, me) {                         // the editor: recent questions, the unanswered ones first
   if (!isEditor(me, env)) throw fail("editors only", 403);

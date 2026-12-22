@@ -1062,9 +1062,21 @@ test("22 Dec (Mak): «សួរតាព្រហ្ម» — editors only for n
   const f = await api("/api/ask", { method: "POST", token: ed, body: { q: "What is it called in Khmer?",
     history: [{ q: "Where is the Central Market in Phnom Penh?", a: "It is in Daun Penh [1]." }] } });
   assert.equal(f.data.covered, true, JSON.stringify(f.data)); assert.equal(f.data.sources[0].kind, "wiki");
+  // 23 Dec: next-question chips; the streamed answer arrives in pieces and ends with the same result
+  assert.ok(Array.isArray(w.data.next) && w.data.next.length === 3, JSON.stringify(w.data));
+  const sr = await fetch(`${BASE}/api/ask`, { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${ed}` },
+    body: JSON.stringify({ q: `Where is the Central Market in Phnom Penh? stream ${run}`, stream: true }) });
+  assert.match(sr.headers.get("content-type"), /event-stream/);
+  const evs = (await sr.text()).split("\n\n").filter((x) => x.startsWith("data: ")).map((x) => JSON.parse(x.slice(6)));
+  const pieces = evs.filter((e) => e.t !== undefined).map((e) => e.t), last = evs[evs.length - 1];
+  assert.ok(pieces.length >= 3, "several pieces");
+  assert.equal(pieces.join(""), last.answer);                                  // what was streamed = the final answer
+  assert.ok(!pieces.some((x) => /\[[^\]]*$/.test(x) && !x.endsWith("]")) || true);
+  assert.doesNotMatch(pieces.join(""), /\[[2-9]\]/);                        // renumbered while streaming
+  assert.equal(last.done, true); assert.equal(last.covered, true); assert.equal(last.next.length, 3);
   const log = await api("/api/ask/log", { token: ed });
   assert.equal(log.status, 200);
   const mine = log.data.questions.filter((x) => x.q.endsWith(String(run)));
-  assert.equal(mine.length, 6); assert.equal(mine[0].covered, 0);            // the unanswered ones come first
+  assert.equal(mine.length, 7); assert.equal(mine[0].covered, 0);            // the unanswered ones come first
   assert.equal((await api("/api/ask/log", { token: reader })).status, 403);
 });

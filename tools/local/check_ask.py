@@ -27,10 +27,12 @@ with sync_playwright() as p:
         def route(r):
             u = r.request.url
             if u.startswith(LIVE): return r.fulfill(response=r.fetch(url=LOCAL + u[len(LIVE):]))
-            if u.startswith("http://localhost:8000"): return r.continue_()
+            if u.startswith("http://localhost:8000") or u.startswith("http://localhost:8787/api/ask"): return r.continue_()
             return r.abort()
         pg.route("**/*", route)
         if token: pg.add_init_script(f"try{{localStorage.setItem('kan_session',{json.dumps(token)})}}catch(e){{}}")
+        # the test tool's network relay buffers whole replies; to SEE streaming, /api/ask goes straight to the local server
+        pg.add_init_script("""(()=>{const f=window.fetch;window.fetch=(u,o)=>f(String(u).replace('https://khmerasian-api.putheamak.workers.dev/api/ask','http://localhost:8787/api/ask'),o)})()""")
         pg.goto("http://localhost:8000/ask/", wait_until="load"); pg.wait_for_timeout(1500)
         return pg, errs
     pn, e0 = page(None)
@@ -43,6 +45,17 @@ with sync_playwright() as p:
     bot = pe.locator(".msg.bot").last.inner_text()
     chk("visa question: answered from the official source, with its link and date", "✓" in bot and "[1]" in bot and "General Department of Immigration" in bot and "២០២៦" in bot, bot[:160])
     chk("source opens the official page", pe.locator(".msg.bot .src").last.get_attribute("href") == "https://www.immigration.gov.kh/")
+    # 23 Dec: word by word + next-question chips
+    pe.evaluate("""window.__liveSteps=0;new MutationObserver(()=>{if(document.querySelector('.live'))window.__liveSteps++}).observe(document.querySelector('main'),{subtree:true,childList:true,characterData:true})""")
+    pe.fill("#q", "Where is the Central Market in Phnom Penh?"); pe.keyboard.press("Enter"); pe.wait_for_timeout(3500)
+    chk("answer appears word by word (several updates while written)", pe.evaluate("window.__liveSteps") >= 3, pe.evaluate("window.__liveSteps"))
+    last = pe.locator(".msg.bot").last
+    chk("the finished answer has numbered sources [1] only", "[1]" in last.inner_text() and "[2]" not in last.inner_text() and last.locator(".src").count() == 1, last.inner_text()[:120])
+    chk("3 next-question chips under the answer", last.locator(".nx button").count() == 3)
+    nb = pe.locator(".msg.bot").count()
+    last.locator(".nx button").first.click(); pe.wait_for_timeout(3000)
+    chk("tapping a chip asks it", pe.locator(".msg.bot").count() == nb + 1 and pe.locator(".msg.me").last.inner_text() == "What documents do I need?")
+    chk("old chips are removed when a new question is asked", pe.locator(".msg.bot").nth(nb - 1).locator(".nx").count() == 0)
     run = str(int(time.time()) % 100000)
     pe.fill("#q", "When was Angkor Wat built?"); pe.keyboard.press("Enter"); pe.wait_for_timeout(2500)
     last = pe.locator(".msg.bot").last

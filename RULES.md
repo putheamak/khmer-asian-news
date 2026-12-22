@@ -1402,3 +1402,21 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   each answer. CONVERSATION MEMORY: the last 3 turns go with each question; a follow-up (very short, or "it/that/វា/នោះ…")
   is understood with the question before it; a new question stands alone.
 - Check: tools/local/check_nav_phsar.py.
+
+## 23 Dec (Mak 22 Dec 22:22: "go ahead with your recommendations … AI speed and next question chips")
+- «សួរតាព្រហ្ម» speed: ONE Gemini call per question (was up to two); the answer is STREAMED word by word to the page
+  (POST /api/ask with stream:true → text/event-stream: {t} pieces, then {done, answer, covered, general, sources, next}).
+  The model replies MODE (sourced | general | none | refused) / ANSWER / NEXT. Source numbers are renumbered while
+  streaming (first cited = [1]); a half-written "[1" waits. A "general" reply to an OFFICIAL question is never shown
+  (→ "not covered"). 3 suggested NEXT questions appear as chips under the answer; tapping one asks it.
+- Phone bottom bar for EVERYONE now has words under the icons (approved recommendation): readers = home «ទំព័រដើម»,
+  news «ព័ត៌មាន», watch «មើល», Bayon «បាយ័ន», saved «រក្សាទុក», «ច្រើនទៀត» (topic feeds, trips…). Editors = home, news,
+  watch, Bayon, «ផ្សារថ្មី», «សួរ», «ច្រើនទៀត». Supersedes 14 Dec 23:30 (Trips in the bar): Trips is under «ច្រើនទៀត».
+  The ✏️ button hides while «ច្រើនទៀត» is open.
+- Bayon icon: a big face tower (round top, eyes, nose, smile) so it is not mistaken for the Museum roof (Ask).
+- Phsar Thmei, order form and Order Desk pages follow the phone's light/dark like the app (primary buttons keep a fixed
+  dark blue so white text stays readable).
+- Radar stories: the outlet list is folded into «📰 ៦ ប្រភព ›» + the first outlet names; tap to open; open by itself on
+  the story's own page.
+- Checks: tools/local/check_ask.py (streaming + chips), check_nav_phsar.py (labels, More, dark pages, folded outlets),
+  check_trips.py (Trips under «ច្រើនទៀត»).

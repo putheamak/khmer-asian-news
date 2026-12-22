@@ -60,7 +60,20 @@ with sync_playwright() as p:
     chk("phone (editor): a «ច្រើនទៀត» item opens its page and the sheet closes", not pe.is_visible("#bmore") and pe.evaluate("document.querySelector('[data-view=saved][aria-current=true]')!==null"))
     pe.screenshot(path="/tmp/phone_bar.png")
     pr, e3 = page(reader, 390, 844, phone=True)
-    chk("phone (reader): bottom bar unchanged — 7 buttons, no Phsar/Ask/More", pr.evaluate("document.querySelectorAll('#bottom > .ni').length") == 7 and pr.locator("#bottom a[href='/deals/'], #bottom [data-a=bmore]").count() == 0)
+    # 23 Dec (Mak approved): readers get 5 labelled buttons + «ច្រើនទៀត» (topic feeds, trips); no Phsar/Ask yet
+    chk("phone (reader): 6 labelled buttons incl. «ច្រើនទៀត», no Phsar/Ask", pr.evaluate("document.querySelectorAll('#bottom > .ni').length") == 6 and pr.locator("#bottom a[href='/deals/']").count() == 0 and pr.locator("#bottom [data-a=bmore]").count() == 1)
+    labels = pr.evaluate("[...document.querySelectorAll('#bottom > .ni .bl')].map(e=>e.offsetWidth>0?e.innerText:'')")
+    chk("phone (reader): every button shows its word", len(labels) == 6 and all(labels), labels)
+    chk("phone (reader): no label cut (fits its button)", pr.evaluate("[...document.querySelectorAll('#bottom > .ni .bl')].every(e=>e.scrollWidth<=e.clientWidth+1)"))
+    pr.locator("#bottom [data-a=bmore]").click(); pr.wait_for_timeout(300)
+    chk("phone (reader): «ច្រើនទៀត» has topic feeds and trips", pr.locator("#bmore [data-view=feeds]").count() == 1 and pr.locator("#bmore [data-view=trips]").count() == 1)
+    pr.screenshot(path="/tmp/phone_reader.png")
+    # 23 Dec: radar outlet lists folded into «N ប្រភព ›»
+    pr.keyboard.press("Escape"); pr.evaluate("document.querySelector('#bottom [data-view=talk]').click()"); pr.wait_for_timeout(2500)
+    f = pr.locator("details.rfold").first
+    chk("radar story: outlets folded into «N ប្រភព ›», list hidden", f.count() == 1 and not f.locator(".rrefs").is_visible() and "ប្រភព" in f.locator("summary").inner_text(), f.locator("summary").inner_text() if f.count() else "")
+    f.locator("summary").click(); pr.wait_for_timeout(300)
+    chk("tap opens the outlet list", f.locator(".rrefs a").first.is_visible())
     # the Ask page: dark mode, the input stays visible with a short (keyboard) screen
     pa, e4 = page(ed, 800, 1280, url="http://localhost:8000/ask/", dark=True, phone=True)
     bg = pa.evaluate("getComputedStyle(document.querySelector('header')).backgroundColor")
@@ -74,7 +87,14 @@ with sync_playwright() as p:
     chk("Ask: a follow-up question is understood (conversation memory)", "✓" in pa.locator(".msg.bot").last.inner_text(), pa.locator(".msg.bot").last.inner_text()[:100])
     chk("Ask: the start of the newest answer is on screen", pa.evaluate("(()=>{const m=document.querySelector('main').getBoundingClientRect(),a=[...document.querySelectorAll('.msg.bot')].pop().getBoundingClientRect();return a.top>=m.top&&a.top<m.bottom-40})()"))
     pa.screenshot(path="/tmp/ask_dark.png")
-    errs = e1 + e2 + e3 + e4
+    # 23 Dec: Phsar Thmei, order form and Order Desk follow dark mode too
+    e5 = []
+    for path, sel in [("deals/", "header"), ("deals/desk.html", "header"), ("deals/order.html?d=1", "body")]:
+        pd, ee = page(ed, 412, 900, url="http://localhost:8000/" + path, dark=True, phone=True); e5 += ee
+        bg = pd.evaluate(f"getComputedStyle(document.querySelector('{sel}')).backgroundColor")
+        chk(f"{path} (dark mode): not white", bg != "rgb(255, 255, 255)", bg)
+        pd.screenshot(path=f"/tmp/dark_{path.split('/')[1].split('.')[0] or 'deals'}.png")
+    errs = e1 + e2 + e3 + e4 + e5
     chk("no page errors", not errs, errs[:3])
     b.close()
 print("ALL PASS" if not fails else f"{len(fails)} FAILED"); sys.exit(1 if fails else 0)

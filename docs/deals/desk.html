@@ -11,18 +11,18 @@
 <!-- 22 Dec 2026 (Mak): the ONE order terminal of the deals test — editors only. Every order lands here (and in the private
      Telegram desk group when the order bot is connected); the desk accepts, sends it to the seller, follows delivery. -->
 <style>
-:root{color-scheme:light;--soft:#f1f3f9;--ink:#0f1424;--mute:#5b6378;--line:#e4e7ef;--blue:#0a2f9e;--blue2:#e9eefc;--red:#d81e3c;--green:#0d7a3e;--gold:#fff5d6}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1226);--soft:light-dark(#f1f3f9,#161d38);--ink:light-dark(#0f1424,#eef0fa);--mute:light-dark(#5b6378,#9aa3c2);--line:light-dark(#e4e7ef,#232b4d);--blue:light-dark(#0a2f9e,#7d9bff);--blue2:light-dark(#e9eefc,#1b2556);--brand:#0a2f9e;--red:light-dark(#d81e3c,#ff6b81);--gold:light-dark(#fff5d6,#3a3115);--goldt:light-dark(#6b4e00,#f1d58a);--green:light-dark(#0d7a3e,#5fd394)}   /* 23 Dec (Mak approved): follows the phone's light/dark like the app */
 *{box-sizing:border-box}
 body{margin:0;font-family:"Kantumruy Pro",sans-serif;background:var(--soft);color:var(--ink);font-size:14px;line-height:1.5}
 a{color:var(--blue)}button,select{font-family:inherit;font-size:inherit}
-header{background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:1000}
+header{background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:1000}
 header b{font-size:18px}
-.test{font-size:12px;font-weight:700;background:var(--gold);color:#6b4e00;padding:2px 10px;border-radius:999px}
+.test{font-size:12px;font-weight:700;background:var(--gold);color:var(--goldt);padding:2px 10px;border-radius:999px}
 .sp{flex:1}
-.btn{min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--blue);font-weight:700;cursor:pointer;white-space:nowrap}
-.btn.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn{min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--blue);font-weight:700;cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--brand);color:#fff;border-color:var(--brand)}
 .btn.red{color:var(--red)}
-.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);font-size:13px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line);font-size:13px}
 .pill{padding:2px 10px;border-radius:999px;font-weight:700}
 .pill.on{background:#e3f5ea;color:var(--green)}.pill.off{background:#fde8ec;color:var(--red)}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px;padding:12px;max-width:1300px;margin:0 auto}
@@ -31,7 +31,7 @@ header b{font-size:18px}
 #map{height:min(calc(100vh - 150px),560px);min-height:300px;border-radius:14px;border:1px solid var(--line);position:sticky;top:118px}
 @media(max-width:860px){#map{height:min(45vh,360px);min-height:260px;position:static}}
 .list{display:flex;flex-direction:column;gap:10px}
-.o{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.o{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
 .o.hl{outline:3px solid var(--blue)}
 .o .h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 .o .h b{font-size:15px}.o .st{font-weight:700}
@@ -40,9 +40,9 @@ header b{font-size:18px}
 .o .acts{display:flex;gap:6px;flex-wrap:wrap}
 .o .m{color:var(--mute);font-size:13px}
 .tabs{display:flex;gap:6px}
-.tabs button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tabs button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
 .empty{text-align:center;color:var(--mute);padding:40px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;z-index:2000;max-width:90vw}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f1424;color:#fff;padding:10px 18px;border-radius:999px;z-index:2000;max-width:90vw}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 </style>
 </head>

@@ -47,6 +47,8 @@ main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12p
 textarea{flex:1;min-height:48px;max-height:140px;resize:none;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--bg);color:var(--ink)}
 .log{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px}
 .log h2{margin:0 0 6px;font-size:16px}.log ol{margin:0;padding-left:20px}.log li{margin:4px 0}
+.nx{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;white-space:normal}.nx button{border:1px solid var(--blue);background:var(--blue2);color:var(--blue);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;text-align:left}
+.live{white-space:pre-wrap}
 .dots::after{content:"…";animation:d 1s steps(3) infinite}@keyframes d{0%{content:"."}50%{content:".."}100%{content:"..."}}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 </style>
@@ -94,18 +96,38 @@ async function api(path,opt={}){const h={};if(opt.body)h["Content-Type"]="applic
  const r=await fetch(API+path,{method:opt.method||"GET",headers:h,body:opt.body?JSON.stringify(opt.body):undefined});const d=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(d.error||"error");e.status=r.status;throw e}return d}
 function add(cls,html){const d=document.createElement("div");d.className="msg "+cls;d.innerHTML=html;$("main").appendChild(d);requestAnimationFrame(()=>{$("main").scrollTop=$("main").scrollHeight});return d}
 function blocked(m){$("f").hidden=true;$("ex").hidden=true;add("bot no",m)}
-async function ask(q){q=q.trim();if(q.length<4)return;$("ex").hidden=true;add("me",esc(q));$("q").value="";$("send").disabled=true;
- const wait=add("bot",`<span class="dots">កំពុងរកក្នុងប្រភពផ្លូវការ</span>`);
- try{const r=await api("/api/ask",{method:"POST",body:{q,history:HIST.slice(-3)}});HIST.push({q,a:String(r.answer||"").slice(0,600)});
+// 23 Dec (Mak: "AI speed and next-question chips"): the answer appears word by word while it is written; then its
+// sources, and 3 suggested next questions to tap
+function paint(wait,r){
   const kindName=k=>k==="note"?"ពិនិត្យដោយអ្នកកែសម្រួល":k==="news"?"ព័ត៌មានរ៉ាដា តាព្រហ្ម":k==="wiki"?"Wikipedia":"គេហទំព័រផ្លូវការ";
   wait.className="msg bot"+(r.covered?"":r.general?" gen":" no");
   wait.innerHTML=`<span class="tag ${r.covered?"ok":r.general?"gen":"no"}">${r.covered?(r.sources.some(s=>s.kind==="note"||s.kind==="official")?"✓ ពីប្រភពដែលបានពិនិត្យ":"✓ មានប្រភព"):r.general?"⚠️ ចម្លើយទូទៅពី AI — មិនបានត្រួតពិនិត្យ":"មិនទាន់មានព័ត៌មានបានត្រួតពិនិត្យ"}</span><div>${esc(r.answer)}</div>`+
    (r.general?`<small class="gnote">ចម្លើយនេះមកពីចំណេះដឹងទូទៅរបស់ AI មិនមែនពីប្រភពដែលបានពិនិត្យទេ ហើយអាចខុស ឬហួសសម័យ។ សូមផ្ទៀងផ្ទាត់មុនប្រើ។</small>`:"")+
    (r.sources.length?`<div class="srcs">${r.sources.map((s,i)=>{const inner=`[${i+1}] ${esc(s.name)}${/^https?:/.test(s.url)?" ↗":""}<small>${kindName(s.kind)} · អានថ្ងៃ ${esc(KM(s.checked||"?"))}</small>`;
      return /^https?:/.test(s.url)?`<a class="src" href="${esc(s.url)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="src">${inner}</div>`}).join("")}</div>`:"");
-  const M=$("main");M.scrollTop+=wait.getBoundingClientRect().top-M.getBoundingClientRect().top-70;   // show the START of the answer
- }catch(e){wait.className="msg bot no";wait.textContent=e.status===403?"ទំព័រនេះនៅជាការសាកល្បងឯកជន — សម្រាប់អ្នកកែសម្រួលប៉ុណ្ណោះ។":e.status===401?"សូមចូលគណនីក្នុង តាព្រហ្ម ជាមុនសិន។":e.message}
+  if(r.next&&r.next.length)wait.insertAdjacentHTML("beforeend",`<div class="nx" role="group" aria-label="សំណួរបន្ទាប់">${r.next.map(x=>`<button type="button">${esc(x)}</button>`).join("")}</div>`);
+}
+async function ask(q){q=q.trim();if(q.length<4)return;$("ex").hidden=true;add("me",esc(q));$("q").value="";$("send").disabled=true;
+ document.querySelectorAll(".nx").forEach(x=>x.remove());
+ const wait=add("bot",`<span class="dots">កំពុងរកក្នុងប្រភព</span>`),M=$("main");
+ const top=()=>{M.scrollTop+=wait.getBoundingClientRect().top-M.getBoundingClientRect().top-70};
+ try{const h={"Content-Type":"application/json"};if(SESSION)h.Authorization="Bearer "+SESSION;
+  const res=await fetch(API+"/api/ask",{method:"POST",headers:h,body:JSON.stringify({q,history:HIST.slice(-3),stream:true})});
+  let r=null;
+  if(res.ok&&/event-stream/.test(res.headers.get("content-type")||"")){
+   const rd=res.body.getReader(),dec=new TextDecoder();let buf="",txt="",live=null;
+   for(;;){const {value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let k;
+    while((k=buf.indexOf("\n\n"))>=0){const ev=buf.slice(0,k);buf=buf.slice(k+2);if(!ev.startsWith("data: "))continue;let d;try{d=JSON.parse(ev.slice(6))}catch(e){continue}
+     if(d.done){r=d;continue}
+     txt=d.reset!==undefined?d.reset:txt+(d.t||"");
+     if(!live){wait.innerHTML=`<div class="live"></div>`;live=wait.firstChild;top()}
+     live.textContent=txt}}
+  }else{const d=await res.json().catch(()=>({}));if(!res.ok){const e=new Error(d.error||"error");e.status=res.status;throw e}r=d}
+  if(!r)throw new Error("—");
+  HIST.push({q,a:String(r.answer||"").slice(0,600)});paint(wait,r);top();
+ }catch(e){wait.className="msg bot no";wait.textContent=e.status===403?"ទំព័រនេះនៅជាការសាកល្បងឯកជន — សម្រាប់អ្នកកែសម្រួលប៉ុណ្ណោះ។":e.status===401?"សូមចូលគណនីក្នុង តាព្រហ្ម ជាមុនសិន។":e.status===429?e.message:"មិនអាចឆ្លើយបានទេ សូមព្យាយាមម្ដងទៀត។"}
  $("send").disabled=false;$("q").focus()}
+document.addEventListener("click",e=>{const b=e.target.closest(".nx button");if(b)ask(b.textContent)});
 $("f").onsubmit=e=>{e.preventDefault();ask($("q").value)};
 $("q").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();ask($("q").value)}});
 $("ex").onclick=e=>{const b=e.target.closest("button");if(b)ask(b.textContent)};
