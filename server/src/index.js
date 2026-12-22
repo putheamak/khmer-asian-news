@@ -273,7 +273,8 @@ export default {
     ctx.waitUntil(startJob(event.scheduledTime, env));
     ctx.waitUntil(fixFbLinks(env).catch((e) => console.log("fb links", e)));
     ctx.waitUntil(editorAlerts(env, event.scheduledTime).catch((e) => console.log("alerts", e)));
-    ctx.waitUntil(translateMissing(env).catch((e) => console.log("topic names", e)));   // 20 Dec: member topics in both languages
+    ctx.waitUntil(translateMissing(env).catch((e) => console.log("topic names", e)));
+    ctx.waitUntil(ordersEscalate(env).catch((e) => console.log("orders escalate", e)));   // 22 Dec   // 20 Dec: member topics in both languages
     if (new Date(event.scheduledTime).getUTCHours() === 2) ctx.waitUntil(chatRetention(env, event.scheduledTime).catch((e) => console.log("chat retention", e)));
     if (new Date(event.scheduledTime).getUTCHours() === 2) ctx.waitUntil(uploadsCleanup(env).catch((e) => console.log("uploads cleanup", e)));  // share links not resolved yet: retry hourly
   },
@@ -342,6 +343,18 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   }
   const me = await currentUser(req, env);
   if (m === "GET" && p === "/api/deals") return dealsList(url, env, me);   // 21 Dec: deals test page
+  if (m === "POST" && p === "/api/orders") return orderCreate(req, env, me);   // 22 Dec: buyers need no account
+  if (m === "POST" && (mm = p.match(/^\/api\/orderbot\/([a-f0-9]{32})$/))) return orderBotHook(req, env, mm[1]);
+  if (p === "/api/orders" || p.startsWith("/api/orders/") || p === "/api/orderbot/setup") {
+    if (!isEditor(me, env)) throw fail("editors only", 403);
+    if (m === "GET" && p === "/api/orders") return ordersList(url, env);
+    if (m === "POST" && p === "/api/orderbot/setup") return orderBotSetup(req, env);
+    if (m === "POST" && (mm = p.match(/^\/api\/orders\/(\d{1,9})$/))) {
+      const o = await orderRow(env, +mm[1]); if (!o) throw fail("not found", 404);
+      const b = await req.json().catch(() => ({}));
+      return json({ ok: true, ...(await orderSetStatus(env, o, String(b.action || ""), "editor")) });
+    }
+  }
   if (m === "POST" && (mm = p.match(/^\/api\/trips\/marks\/([\w-]{1,60})$/))) {
     if (!isEditor(me, env)) throw fail("editors only", 403);
     const { state } = await req.json().catch(() => ({}));
@@ -1062,9 +1075,12 @@ async function dealOut(env, r, showPending) {
   const photo = r.photo ? (r.status === "live" ? `/m/${r.photo}` : (showPending ? await signedMediaURL(env, r.photo) : null)) : null;
   return { id: r.id, kind: r.kind, title: r.title, price: r.price, old_price: r.old_price, area: r.area, place: r.place, hours: r.hours,
     orders_tg: r.orders_tg, phone: r.phone, photo, status: r.status, created: r.created, expires: r.expires,
+    media_type: r.media_type || "image", link: r.link || null, lat: r.lat ?? null, lon: r.lon ?? null,
+    price_num: r.price_num ?? null, currency: r.currency || null,
     seller: { id: r.user_id, name: r.name, username: r.username || null, photo: r.uphoto || null } };
 }
-const DEAL_SQL = `SELECT d.*, u.name, u.username, u.photo AS uphoto FROM deals d JOIN users u ON u.id = d.user_id`;
+const DEAL_SQL = `SELECT d.*, u.name, u.username, u.photo AS uphoto, x.media_type, x.link, x.lat, x.lon, x.price_num, x.currency
+  FROM deals d JOIN users u ON u.id = d.user_id LEFT JOIN deal_more x ON x.deal_id = d.id`;
 async function dealsList(url, env, me) {
   const ed = isEditor(me, env), which = url.searchParams.get("which") || "live";
   let rows;
@@ -1073,15 +1089,26 @@ async function dealsList(url, env, me) {
   else rows = (await env.DB.prepare(`${DEAL_SQL} WHERE d.status = 'live' AND d.expires > ? AND u.banned = 0 ORDER BY d.id DESC LIMIT 200`).bind(now()).all()).results;
   const out = [];
   for (const r of rows) out.push(await dealOut(env, r, ed || (me && r.user_id === me.id)));
-  return json({ deals: out, areas: DEAL_AREAS, editor: ed }, 200, { "Cache-Control": which === "live" ? "max-age=20" : "no-store" });
+  return json({ deals: out, areas: DEAL_AREAS, editor: ed, bot: await botGet(env, "bot_username"), delivery: DELIVERY }, 200, { "Cache-Control": which === "live" ? "max-age=20" : "no-store" });
 }
 async function dealCreate(req, env, me) {
   if (!me.adult) throw fail("please confirm you are 18 or older", 428);
   const b = await req.json().catch(() => ({}));
-  const title = dealTxt(b.title, 80), price = dealTxt(b.price, 30), old = dealTxt(b.old_price, 30) || null;
+  const fmtMoney = (n, c) => c === "USD" ? "$" + (+n).toLocaleString("en-US", { maximumFractionDigits: 2 }) : "៛" + Math.round(+n).toLocaleString("en-US");
+  const title = dealTxt(b.title, 80);
+  const price = b.price_num ? fmtMoney(b.price_num, b.currency === "USD" ? "USD" : "KHR") : dealTxt(b.price, 30);
+  const old = b.old_price_num ? fmtMoney(b.old_price_num, b.currency === "USD" ? "USD" : "KHR") : (dealTxt(b.old_price, 30) || null);
   const area = DEAL_AREAS.includes(b.area) ? b.area : null, place = dealTxt(b.place, 80), hours = dealTxt(b.hours, 40) || null;
   const tg = dealTxt(b.orders_tg, 40).replace(/^@|^https?:\/\/t\.me\//i, "") || null, phone = dealTxt(b.phone, 20).replace(/[^\d+ ]/g, "") || null;
-  const kind = b.kind === "shop" ? "shop" : "street", days = [1, 3, 7].includes(+b.days) ? +b.days : 1;
+  const kind = b.kind === "shop" ? "shop" : "street", days = Math.min(30, Math.max(1, Math.round(+b.days) || 1));   // 22 Dec: 1–30 days
+  // 22 Dec: optional link to the seller's own post; exact place; price as a number for order totals
+  let link = dealTxt(b.link, 300) || null;
+  if (link && !/^https:\/\/([a-z0-9-]+\.)*(facebook\.com|fb\.watch|fb\.me|tiktok\.com|instagram\.com|youtube\.com|youtu\.be|t\.me)\//i.test(link))
+    throw fail("the link must be a Facebook, TikTok, Instagram, YouTube or Telegram post (https://…)");
+  const lat = b.lat === "" || b.lat == null ? null : +b.lat, lon = b.lon === "" || b.lon == null ? null : +b.lon;
+  if ((lat !== null || lon !== null) && !(lat >= 9.5 && lat <= 15 && lon >= 102 && lon <= 108)) throw fail("the map location must be in Cambodia");
+  const currency = b.currency === "USD" ? "USD" : "KHR", priceNum = +b.price_num;
+  if (!(priceNum > 0 && priceNum <= (currency === "USD" ? 10000 : 40000000))) throw fail("write today's price as a number");
   if ([...title].length < 2) throw fail("write what you sell");
   if (!price) throw fail("write today's price");
   if (!area || [...place].length < 2) throw fail("choose the district and write the place");
@@ -1093,15 +1120,17 @@ async function dealCreate(req, env, me) {
   const db = env.DB;
   const today = await db.prepare("SELECT COUNT(*) AS n FROM deals WHERE user_id = ? AND created > ?").bind(me.id, now() - DAY).first();
   if (today.n >= DEALS_PER_DAY && !isEditor(me, env)) throw fail(`limit: ${DEALS_PER_DAY} deals a day`, 429);
-  const media = b.media_key ? await db.prepare("SELECT * FROM uploads WHERE key = ? AND user_id = ? AND post_id IS NULL AND type = 'image'")
+  const media = b.media_key ? await db.prepare("SELECT * FROM uploads WHERE key = ? AND user_id = ? AND post_id IS NULL")
     .bind(String(b.media_key), me.id).first() : null;
   if (b.media_key && !media) throw fail("the photo was not found, add it again");
-  if (!media) throw fail("add your own photo of what you sell");
+  if (!media) throw fail("add your own photo or video of what you sell");
   const status = isEditor(me, env) ? "live" : "pending";
   const r = await db.prepare(`INSERT INTO deals (user_id, kind, title, price, old_price, area, place, hours, orders_tg, phone, photo, status, created, expires)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(me.id, kind, title, price, old, area, place, hours, tg, phone, media.key, status, now(), now() + days * DAY).run();
   const id = r.meta.last_row_id;
   await db.prepare("UPDATE uploads SET post_id = ? WHERE key = ?").bind(-id, media.key).run();
+  await db.prepare("INSERT INTO deal_more (deal_id, media_type, link, lat, lon, price_num, currency) VALUES (?, ?, ?, ?, ?, ?, ?)")
+    .bind(id, media.type === "video" ? "video" : "image", link, lat, lon, priceNum, currency).run();
   if (status === "pending") {
     const site = env.SITE_URL || "https://taprom.com/";
     const text = `Taprom DEALS (test) — 🛒 a deal waits for you\n${title} · ${price}\n${area} · ${place}\nby ${me.name}${me.username ? " @" + me.username : ""}\nOpen: ${site}deals/#review`;
@@ -1124,6 +1153,221 @@ async function dealAction(req, env, me, id) {
     await tgSend(env, d.tg_id, `តាព្រហ្ម — ការផ្តល់ជូនរបស់អ្នកបានបង្ហាញហើយ ✅\n${d.title} · ${d.price}\n${site}deals/#d${id}`).catch(() => false);
   }
   return json({ ok: true, status });
+}
+
+// ---------- DEALS ORDERS (22 Dec, Mak): every order → ONE order desk (private Telegram group + web desk) → the seller ----------
+// The order bot is a separate Telegram bot (secret ORDER_BOT_TOKEN, Mak made it in BotFather). Without it, orders still
+// save and show on the web desk; the Telegram parts switch on by themselves once the secret exists.
+const DELIVERY = { USD: 1, KHR: 4000 };          // flat delivery: $1, or ៛4,000 (Mak: fixed ៛4,000 = $1)
+const ORDERS_PER_HOUR = 10;
+const money = (n, c) => c === "USD" ? "$" + (+n).toLocaleString("en-US", { maximumFractionDigits: 2 }) : "៛" + Math.round(+n).toLocaleString("en-US");
+async function botCall(env, method, body) {
+  if (!env.ORDER_BOT_TOKEN) return null;
+  try {
+    const r = await fetch(`https://api.telegram.org/bot${env.ORDER_BOT_TOKEN}/${method}`, { method: "POST",
+      headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    return await r.json();
+  } catch (e) { console.log("order bot", method, e); return null; }
+}
+const botGet = async (env, k) => (await env.DB.prepare("SELECT v FROM bot_settings WHERE k = ?").bind(k).first())?.v || null;
+const botSet = (env, k, v) => env.DB.prepare("INSERT INTO bot_settings (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v").bind(k, String(v)).run();
+// a Telegram Mini App's initData, checked with the order bot's token → the buyer's Telegram id
+async function webAppUser(env, initData) {
+  if (!initData || !env.ORDER_BOT_TOKEN) return null;
+  try {
+    const qs = new URLSearchParams(initData), hash = qs.get("hash"); qs.delete("hash");
+    const check = [...qs.entries()].map(([k, v]) => `${k}=${v}`).sort().join("\n");
+    const enc = new TextEncoder();
+    const k1 = await crypto.subtle.importKey("raw", enc.encode("WebAppData"), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    const secret = await crypto.subtle.sign("HMAC", k1, enc.encode(env.ORDER_BOT_TOKEN));
+    const k2 = await crypto.subtle.importKey("raw", secret, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    const sig = [...new Uint8Array(await crypto.subtle.sign("HMAC", k2, enc.encode(check)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+    if (sig !== hash || now() - +qs.get("auth_date") > DAY) return null;
+    return JSON.parse(qs.get("user") || "null");
+  } catch { return null; }
+}
+const ORDER_SQL = `SELECT o.*, d.title, d.price, d.orders_tg, d.phone AS seller_phone, d.user_id AS seller_id, d.area AS seller_area, d.place AS seller_place,
+    u.name AS seller_name, u.username AS seller_username, u.tg_id AS seller_tg
+  FROM orders o JOIN deals d ON d.id = o.deal_id JOIN users u ON u.id = d.user_id`;
+const STATUS_KM = { new: "🆕 ថ្មី", accepted: "✅ បានទទួល", sent: "📤 បានផ្ញើទៅអ្នកលក់", seller_ok: "👍 អ្នកលក់យល់ព្រម", seller_no: "⚠️ អ្នកលក់មិនអាច",
+  delivering: "🛵 កំពុងដឹក", done: "🎉 បានដល់", cancelled: "❌ បានបោះបង់" };
+function orderText(o, forSeller) {
+  const map = o.lat != null ? `\n📍 https://maps.google.com/?q=${o.lat},${o.lon}` : "";
+  return `🛒 ការកុម្ម៉ង់ #${o.id} · ${STATUS_KM[o.status] || o.status}\n${o.title} × ${o.qty}\n` +
+    `តម្លៃ ${money(o.unit, o.currency)} × ${o.qty} + ដឹក ${money(o.delivery, o.currency)}\nសរុបត្រូវបង់ (COD): ${money(o.total, o.currency)}\n` +
+    `អ្នកទទួល: ${o.name || "—"} · ${o.phone}\nខណ្ឌ${o.area || "—"} · ${o.address || "—"}${map}` +
+    (forSeller ? "" : `\nអ្នកលក់: ${o.seller_name}${o.orders_tg ? " @" + o.orders_tg : ""}${o.seller_phone ? " · " + o.seller_phone : ""}`);
+}
+function deskButtons(o, env) {
+  const site = env.SITE_URL || "https://taprom.com/";
+  const act = [];
+  if (o.status === "new") act.push({ text: "✅ ទទួល", callback_data: `o:${o.id}:accept` });
+  if (["new", "accepted", "seller_no"].includes(o.status)) act.push({ text: "📤 ផ្ញើទៅអ្នកលក់", callback_data: `o:${o.id}:send` });
+  if (["seller_ok", "accepted"].includes(o.status)) act.push({ text: "🛵 កំពុងដឹក", callback_data: `o:${o.id}:delivering` });
+  if (o.status === "delivering") act.push({ text: "🎉 បានដល់", callback_data: `o:${o.id}:done` });
+  const rows = [];
+  if (act.length) rows.push(act);
+  const second = [{ text: "🖥 Desk", url: `${site}deals/desk.html#o${o.id}` }];
+  if (o.lat != null) second.unshift({ text: "🗺 ផែនទី", url: `https://maps.google.com/?q=${o.lat},${o.lon}` });
+  if (!["done", "cancelled"].includes(o.status)) second.push({ text: "❌ បោះបង់", callback_data: `o:${o.id}:cancel` });
+  rows.push(second);
+  return { inline_keyboard: rows };
+}
+async function orderRow(env, id) { return env.DB.prepare(`${ORDER_SQL} WHERE o.id = ?`).bind(id).first(); }
+// tell the desk (group, else the editors) — new order or a status change
+async function orderToDesk(env, o, fresh) {
+  const desk = await botGet(env, "desk_chat");
+  if (desk && env.ORDER_BOT_TOKEN) {
+    const mid = await botGet(env, "desk_msg_" + o.id);
+    if (mid && !fresh) await botCall(env, "editMessageText", { chat_id: desk, message_id: +mid, text: orderText(o), reply_markup: deskButtons(o, env), disable_web_page_preview: true });
+    else {
+      const r = await botCall(env, "sendMessage", { chat_id: desk, text: orderText(o), reply_markup: deskButtons(o, env), disable_web_page_preview: true });
+      if (r && r.ok) await botSet(env, "desk_msg_" + o.id, r.result.message_id);
+    }
+    return;
+  }
+  if (fresh) for (const chat of String(env.EDITOR_TG_IDS || "").split(",").map((x) => x.trim()).filter(Boolean))
+    await tgSend(env, chat, orderText(o) + `\nDesk: ${env.SITE_URL || "https://taprom.com/"}deals/desk.html`).catch(() => false);
+}
+async function orderToBuyer(env, o, text) {
+  if (o.buyer_tg && env.ORDER_BOT_TOKEN) await botCall(env, "sendMessage", { chat_id: o.buyer_tg, text: `តាព្រហ្ម · ការកុម្ម៉ង់ #${o.id}\n${text}` });
+}
+// push to the seller: the bot can message a seller who has started it (t.me/<bot>?start=seller)
+async function orderToSeller(env, o) {
+  const started = o.seller_tg && await env.DB.prepare("SELECT 1 FROM bot_users WHERE tg_id = ?").bind(String(o.seller_tg)).first();
+  if (!started || !env.ORDER_BOT_TOKEN) return false;
+  const r = await botCall(env, "sendMessage", { chat_id: o.seller_tg, text: orderText(o, true) + "\n\nតើអ្នកអាចផ្គត់ផ្គង់បានទេ?",
+    reply_markup: { inline_keyboard: [[{ text: "✅ យល់ព្រម", callback_data: `s:${o.id}:ok` }, { text: "❌ មិនអាច", callback_data: `s:${o.id}:no` }]] } });
+  return !!(r && r.ok);
+}
+async function orderCreate(req, env, me) {
+  const b = await req.json().catch(() => ({}));
+  const d = await env.DB.prepare(`${DEAL_SQL} WHERE d.id = ?`).bind(+b.deal_id || 0).first();
+  if (!d || d.status !== "live" || d.expires <= now()) throw fail("this deal is no longer available", 410);
+  if (!(d.price_num > 0)) throw fail("this deal has no price to order", 409);
+  const qty = Math.round(+b.qty);
+  if (!(qty >= 1 && qty <= 10)) throw fail("quantity 1–10");
+  const phone = dealTxt(b.phone, 20).replace(/[^\d+]/g, "");
+  if (!/^(\+?855|0)\d{8,9}$/.test(phone)) throw fail("write a Cambodian phone number (e.g. 012 345 678)");
+  const name = dealTxt(b.name, 60) || null, area = DEAL_AREAS.includes(b.area) ? b.area : null, address = dealTxt(b.address, 160) || null;
+  const lat = b.lat === "" || b.lat == null ? null : +b.lat, lon = b.lon === "" || b.lon == null ? null : +b.lon;
+  if (lat !== null && !(lat >= 9.5 && lat <= 15 && lon >= 102 && lon <= 108)) throw fail("the location must be in Cambodia");
+  if (!address && lat === null) throw fail("write the address or use your location");
+  if (/https?:|www\./i.test(`${name} ${address}`)) throw fail("links are not allowed");
+  const tgUser = await webAppUser(env, req.headers.get("X-Telegram-Init") || "");
+  const ipd = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("kan-orders:" + (env.REPORT_SALT || "khmerasian") + ":" + (req.headers.get("CF-Connecting-IP") || "local")));
+  const ip = [...new Uint8Array(ipd)].slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
+  const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM orders WHERE ip_hash = ? AND created > ?").bind(ip, now() - 3600).first();
+  if (recent.n >= ORDERS_PER_HOUR) throw fail("too many orders — please wait a little", 429);
+  const cur = d.currency === "USD" ? "USD" : "KHR", unit = d.price_num, delivery = DELIVERY[cur], total = unit * qty + delivery;
+  const r = await env.DB.prepare(`INSERT INTO orders (deal_id, qty, phone, name, area, address, lat, lon, unit, currency, delivery, total, buyer_tg, buyer_user, ip_hash, status, created, updated)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', ?, ?)`).bind(d.id, qty, phone, name, area, address, lat, lon, unit, cur, delivery, total,
+      tgUser ? String(tgUser.id) : null, me ? me.id : null, ip, now(), now()).run();
+  const o = await orderRow(env, r.meta.last_row_id);
+  await orderToDesk(env, o, true);
+  await orderToBuyer(env, o, `បានទទួលការកុម្ម៉ង់របស់អ្នកហើយ ✅\n${o.title} × ${qty} · សរុប ${money(total, cur)} (បង់ពេលទទួល)\nយើងខ្ញុំនឹងទាក់ទងអ្នកឆាប់ៗ។`);
+  return json({ order: { id: o.id, total, currency: cur, delivery, unit, qty, status: o.status } }, 201);
+}
+async function orderSetStatus(env, o, action, by) {
+  const next = { accept: "accepted", send: "sent", delivering: "delivering", done: "done", cancel: "cancelled", seller_ok: "seller_ok", seller_no: "seller_no" }[action];
+  if (!next) throw fail("unknown action");
+  if (["done", "cancelled"].includes(o.status) && by !== "editor") throw fail("this order is closed", 409);
+  let sentToSeller = null;
+  if (action === "send") sentToSeller = await orderToSeller(env, { ...o, status: "sent" });
+  await env.DB.prepare("UPDATE orders SET status = ?, updated = ? WHERE id = ?").bind(next, now(), o.id).run();
+  const fresh = await orderRow(env, o.id);
+  await orderToDesk(env, fresh, false);
+  if (action === "send" && !sentToSeller) {
+    const desk = await botGet(env, "desk_chat");
+    const why = `⚠️ #${o.id}: មិនអាចផ្ញើទៅអ្នកលក់តាម bot បានទេ (អ្នកលក់មិនទាន់ចុច Start លើ bot)។ សូមទាក់ទងផ្ទាល់៖ ${o.orders_tg ? "@" + o.orders_tg : ""} ${o.seller_phone || ""}`;
+    if (desk) await botCall(env, "sendMessage", { chat_id: desk, text: why });
+  }
+  const buyerMsg = { seller_ok: "អ្នកលក់បានយល់ព្រម កំពុងរៀបចំ 👍", delivering: "កំពុងដឹកមកអ្នក 🛵", done: "បានដល់ហើយ សូមអរគុណ! 🎉",
+    cancelled: "សូមអភ័យទោស ការកុម្ម៉ង់នេះត្រូវបានបោះបង់។" }[next];
+  if (buyerMsg) await orderToBuyer(env, fresh, buyerMsg);
+  return { status: next, sent_to_seller: sentToSeller };
+}
+async function ordersList(url, env) {
+  const st = url.searchParams.get("status") || "open";
+  const where = st === "all" ? "1=1" : st === "open" ? "o.status NOT IN ('done','cancelled')" : "o.status = ?";
+  const q = env.DB.prepare(`${ORDER_SQL} WHERE ${where} ORDER BY o.id DESC LIMIT 300`);
+  const { results } = await (st !== "all" && st !== "open" ? q.bind(st) : q).all();
+  return json({ orders: results.map((o) => ({ ...o, ip_hash: undefined })), desk: !!(await botGet(env, "desk_chat")), bot: !!env.ORDER_BOT_TOKEN,
+    bot_username: await botGet(env, "bot_username") });
+}
+// the bot's webhook (set by the editor from the desk page: «ភ្ជាប់ bot»)
+async function orderBotSetup(req, env) {
+  if (!env.ORDER_BOT_TOKEN) throw fail("ORDER_BOT_TOKEN is not set on the server yet", 409);
+  let secret = await botGet(env, "webhook_secret");
+  if (!secret) { secret = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, "0")).join(""); await botSet(env, "webhook_secret", secret); }
+  const base = new URL(req.url).origin.includes("workers.dev") ? (env.SITE_URL || "https://taprom.com/").replace(/\/$/, "") : new URL(req.url).origin;
+  const r = await botCall(env, "setWebhook", { url: `${base}/api/orderbot/${secret}`, allowed_updates: ["message", "callback_query"], drop_pending_updates: true });
+  const me = await botCall(env, "getMe", {});
+  if (me && me.ok) await botSet(env, "bot_username", me.result.username);
+  await botCall(env, "setMyCommands", { commands: [{ command: "start", description: "ការផ្តល់ជូន / Deals" }, { command: "seller", description: "ខ្ញុំជាអ្នកលក់ / I am a seller" }] });
+  return json({ ok: !!(r && r.ok), webhook: r, bot: me && me.ok ? me.result.username : null });
+}
+async function orderBotHook(req, env, secret) {
+  const want = await botGet(env, "webhook_secret");
+  if (!want || secret !== want) return new Response("no", { status: 404 });
+  const u = await req.json().catch(() => ({}));
+  const site = (env.SITE_URL || "https://taprom.com/");
+  const editors = String(env.EDITOR_TG_IDS || "").split(",").map((x) => x.trim());
+  if (u.message) {
+    const m = u.message, chat = m.chat.id, from = String(m.from?.id || ""), text = String(m.text || "").trim();
+    if (/^\/desk(@\w+)?$/.test(text) && m.chat.type !== "private") {           // connect this group as the order desk (editors only)
+      if (!editors.includes(from)) return json({ ok: true });
+      await botSet(env, "desk_chat", chat);
+      await botCall(env, "sendMessage", { chat_id: chat, text: "✅ ក្រុមនេះជា Order Desk ហើយ — ការកុម្ម៉ង់ថ្មីទាំងអស់នឹងមកទីនេះ។" });
+      return json({ ok: true });
+    }
+    if (m.chat.type !== "private") return json({ ok: true });
+    await env.DB.prepare("INSERT INTO bot_users (tg_id, role, started) VALUES (?, ?, ?) ON CONFLICT(tg_id) DO NOTHING").bind(from, null, now()).run();
+    const arg = (text.match(/^\/start\s+(\S+)/) || [])[1] || "";
+    if (arg === "seller" || /^\/seller/.test(text)) {
+      await env.DB.prepare("UPDATE bot_users SET role = 'seller' WHERE tg_id = ?").bind(from).run();
+      await botCall(env, "sendMessage", { chat_id: chat, text: "✅ អ្នកបានភ្ជាប់ជាអ្នកលក់។ ការកុម្ម៉ង់ថ្មីសម្រាប់ការផ្តល់ជូនរបស់អ្នក នឹងមកទីនេះ ជាមួយប៊ូតុង «យល់ព្រម / មិនអាច»។\n(ប្រើគណនី Telegram ដូចពេលផុសការផ្តល់ជូន)" });
+      return json({ ok: true });
+    }
+    const dm = arg.match(/^d(\d{1,9})$/);
+    if (dm) {
+      const d = await env.DB.prepare(`${DEAL_SQL} WHERE d.id = ?`).bind(+dm[1]).first();
+      if (d && d.status === "live" && d.expires > now()) {
+        await botCall(env, "sendMessage", { chat_id: chat, text: `🛒 ${d.title} · ${d.price}\nខណ្ឌ${d.area} · ${d.place}\n\nចុចប៊ូតុងខាងក្រោម ដើម្បីកុម្ម៉ង់ (បង់ពេលទទួល)។`,
+          reply_markup: { inline_keyboard: [[{ text: "🛒 កុម្ម៉ង់", web_app: { url: `${site}deals/order.html?d=${d.id}` } }]] } });
+        return json({ ok: true });
+      }
+    }
+    await botCall(env, "sendMessage", { chat_id: chat, text: "សួស្តី! នេះជា bot កុម្ម៉ង់របស់ តាព្រហ្ម។ មើលការផ្តល់ជូនជិតអ្នក ហើយកុម្ម៉ង់ (បង់ពេលទទួល)៖",
+      reply_markup: { inline_keyboard: [[{ text: "🛍 ការផ្តល់ជូន", web_app: { url: `${site}deals/?tg=1` } }]] } });
+    return json({ ok: true });
+  }
+  if (u.callback_query) {
+    const c = u.callback_query, from = String(c.from?.id || ""), [kind, id, act] = String(c.data || "").split(":");
+    const o = await orderRow(env, +id);
+    let answer = "";
+    if (!o) answer = "រកមិនឃើញ";
+    else if (kind === "o") {                                     // desk buttons: only editors
+      if (!editors.includes(from)) answer = "សម្រាប់ Order Desk ប៉ុណ្ណោះ";
+      else { try { const r = await orderSetStatus(env, o, act, "editor"); answer = STATUS_KM[r.status] || "OK"; } catch (e) { answer = e.message; } }
+    } else if (kind === "s") {                                   // seller buttons: only that seller
+      if (String(o.seller_tg) !== from) answer = "មិនមែនការកុម្ម៉ង់របស់អ្នកទេ";
+      else {
+        await orderSetStatus(env, o, act === "ok" ? "seller_ok" : "seller_no", "seller");
+        answer = act === "ok" ? "អរគុណ! 👍" : "បានប្រាប់ Order Desk";
+        await botCall(env, "editMessageReplyMarkup", { chat_id: c.message.chat.id, message_id: c.message.message_id, reply_markup: { inline_keyboard: [] } });
+      }
+    }
+    await botCall(env, "answerCallbackQuery", { callback_query_id: c.id, text: answer.slice(0, 190) });
+    return json({ ok: true });
+  }
+  return json({ ok: true });
+}
+// hourly: an order sent to a seller with no answer for 20 minutes → remind the desk
+async function ordersEscalate(env) {
+  const { results } = await env.DB.prepare(`${ORDER_SQL} WHERE o.status = 'sent' AND o.updated < ? AND o.updated > ?`).bind(now() - 1200, now() - 2 * 3600).all();
+  const desk = await botGet(env, "desk_chat");
+  if (desk) for (const o of results) await botCall(env, "sendMessage", { chat_id: desk, text: `⏰ #${o.id}: អ្នកលក់មិនទាន់ឆ្លើយ (${o.seller_name}${o.orders_tg ? " @" + o.orders_tg : ""}${o.seller_phone ? " · " + o.seller_phone : ""})` });
 }
 async function serveMedia(req, env, key) {
   if (!env.MEDIA || !/^u\d+\/[a-f0-9]{20}\.(jpg|png|webp|mp4|webm|mov)$/.test(key)) return new Response("not found", { status: 404 });

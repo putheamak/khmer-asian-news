@@ -7,8 +7,10 @@
 <title>ការផ្តល់ជូនជិតអ្នក (សាកល្បង) · Taprom</title>
 <link rel="icon" href="/logo-32.png">
 <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&display=swap" rel="stylesheet">
-<!-- 21 Dec 2026 (Mak): DEALS TEST — a separate page, not linked from the Taprom app. Small sellers post their own deal
-     (own photo), the editor approves, buyers order through Telegram. Uses the same sign-in and post server. -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<!-- 21–22 Dec 2026 (Mak): DEALS TEST — a separate page, not linked from the app (editors see a private strip on Home).
+     Small sellers post their own deal (own photo OR video, optional link to their Facebook/TikTok post, exact place);
+     the editor approves; buyers order with the order form (order.html) → ONE order desk → the seller. -->
 <style>
 :root{color-scheme:light;--bg:#fff;--soft:#f1f3f9;--ink:#0f1424;--mute:#5b6378;--line:#e4e7ef;--blue:#0a2f9e;--blue2:#e9eefc;--red:#d81e3c;--gold:#fff5d6;--green:#0d7a3e}
 *{box-sizing:border-box}
@@ -16,7 +18,7 @@ body{margin:0;font-family:"Kantumruy Pro",sans-serif;background:var(--soft);colo
 a{color:var(--blue)}
 button,input,select{font-family:inherit;font-size:inherit}
 .wrap{max-width:560px;margin:0 auto;min-height:100vh;background:var(--soft)}
-header{background:#fff;border-bottom:1px solid var(--line);padding:12px 16px 10px;position:sticky;top:0;z-index:5}
+header{background:#fff;border-bottom:1px solid var(--line);padding:12px 16px 10px;position:sticky;top:0;z-index:500}
 .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .sh{display:none}@media (max-width:380px){.lg{display:none}.sh{display:inline}}
 .brand{font-family:Moul,serif;color:var(--blue);font-size:18px;text-decoration:none}
@@ -30,14 +32,14 @@ h1{margin:10px 0 2px;font-size:20px;line-height:1.4}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
 .chip{flex-shrink:0;min-height:36px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-.tabs{display:flex;gap:18px;padding-top:8px;font-weight:600;font-size:14px}
+.tabs{display:flex;gap:18px;padding-top:8px;font-weight:600;font-size:14px;align-items:center}
 .tabs button{border:none;background:none;padding:6px 0;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent}
 .tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--blue)}
 main{padding:12px;display:flex;flex-direction:column;gap:12px}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .ph{position:relative;background:var(--blue2);aspect-ratio:4/3}
-.ph img{width:100%;height:100%;object-fit:cover;display:block}
-.badge{position:absolute;top:10px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.ph img,.ph video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.badge{position:absolute;top:10px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;z-index:2}
 .b-l{left:10px;background:#fff;color:var(--ink)}
 .b-r{right:10px;background:var(--green);color:#fff}
 .b-r.closed{background:#5b6378}
@@ -54,25 +56,30 @@ main{padding:12px;display:flex;flex-direction:column;gap:12px}
 .tag{font-size:12px;font-weight:700;background:var(--gold);color:#6b4e00;padding:2px 8px;border-radius:999px}
 .row{display:flex;gap:8px;align-items:flex-start;font-size:14px}
 .row svg{flex-shrink:0;margin-top:3px}
+.src{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;text-decoration:none;color:var(--blue);background:var(--blue2);padding:4px 12px;border-radius:999px;align-self:flex-start}
 .acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-top:6px}
 .acts a,.acts button{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:var(--blue);font-size:12px;font-weight:600;border:none;background:none;cursor:pointer}
-.acts .order{background:#229ED9;color:#fff}
+.acts .order{background:var(--blue);color:#fff}
 .status{font-size:13px;font-weight:700;padding:8px 14px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .empty{text-align:center;color:var(--mute);padding:40px 16px}
 .note{font-size:12px;color:var(--mute);padding:0 4px}
-dialog{border:none;border-radius:16px;padding:0;width:min(520px,100vw - 24px);max-height:90vh}
+dialog{border:none;border-radius:16px;padding:0;width:min(520px,100vw - 24px);max-height:92vh}
 dialog::backdrop{background:rgba(15,20,36,.5)}
 form{padding:16px;display:flex;flex-direction:column;gap:12px}
 label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px}
 label small{font-weight:400;color:var(--mute)}
-input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff;color:var(--ink)}
+input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff;color:var(--ink);width:100%}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cur{display:grid;grid-template-columns:1fr 92px;gap:8px}
 .pick{display:flex;gap:8px;flex-wrap:wrap}
 .pick label{flex-direction:row;align-items:center;gap:6px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:6px 14px;min-height:40px}
-.prev{width:100%;aspect-ratio:4/3;border-radius:12px;background:var(--blue2);display:flex;align-items:center;justify-content:center;color:var(--mute);overflow:hidden;cursor:pointer;border:2px dashed #c9d2ea}
-.prev img{width:100%;height:100%;object-fit:cover}
-.err{color:var(--red);font-weight:600;font-size:14px;min-height:1em}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:20;max-width:90vw}
+.pick input{width:auto;min-height:auto}
+.prev{width:100%;aspect-ratio:4/3;border-radius:12px;background:var(--blue2);display:flex;align-items:center;justify-content:center;color:var(--mute);overflow:hidden;cursor:pointer;border:2px dashed #c9d2ea;text-align:center;padding:8px}
+.prev img,.prev video{width:100%;height:100%;object-fit:cover}
+.loc{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.minimap{height:200px;border-radius:12px;border:1px solid var(--line);display:none}
+.err{color:var(--red);font-weight:600;font-size:14px;min-height:1em;margin:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:2000;max-width:90vw}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 </style>
 </head>
@@ -86,78 +93,88 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;pad
     <span id="meBox"></span>
   </div>
   <h1>ការផ្តល់ជូនជិតអ្នក</h1>
-  <p class="sub">ការផ្តល់ជូនពីអ្នកលក់តូចៗ និងអ្នកលក់តាមផ្លូវក្នុងភ្នំពេញ។ កុម្ម៉ង់ផ្ទាល់តាម Telegram។ ឥតគិតថ្លៃសម្រាប់អ្នកលក់។</p>
+  <p class="sub">ការផ្តល់ជូនពីអ្នកលក់តូចៗ និងអ្នកលក់តាមផ្លូវក្នុងភ្នំពេញ។ កុម្ម៉ង់ បង់ពេលទទួល (ដឹក $1)។ ឥតគិតថ្លៃសម្រាប់អ្នកលក់។</p>
   <div class="tabs" id="tabs"></div>
   <div class="chips" id="chips"></div>
 </header>
 <main id="list"><p class="empty">កំពុងផ្ទុក…</p></main>
-<p class="note" style="padding:0 16px 24px">ការផ្តល់ជូនផុសដោយអ្នកលក់ផ្ទាល់ ហើយរូបថតជារបស់ពួកគេ។ យើងខ្ញុំពិនិត្យមុនបង្ហាញ ហើយការផ្តល់ជូនដែលហួសកំណត់នឹងបាត់ដោយស្វ័យប្រវត្តិ។ ឃើញការផ្តល់ជូនមិនពិត? សូមប្រាប់យើងខ្ញុំតាម Telegram។ នេះជាទំព័រសាកល្បង។</p>
+<p class="note" style="padding:0 16px 24px">ការផ្តល់ជូនផុសដោយអ្នកលក់ផ្ទាល់ ហើយរូបថត/វីដេអូជារបស់ពួកគេ។ យើងខ្ញុំពិនិត្យមុនបង្ហាញ ហើយការផ្តល់ជូនដែលហួសកំណត់នឹងបាត់ដោយស្វ័យប្រវត្តិ។ ការកុម្ម៉ង់ទាំងអស់ឆ្លងកាត់ Order Desk របស់យើងខ្ញុំ។ នេះជាទំព័រសាកល្បង។</p>
 </div>
 
 <dialog id="dlg">
-<form id="f" method="dialog">
+<form id="f" method="dialog" novalidate>
   <div style="display:flex;align-items:center;gap:8px"><b style="font-size:18px;flex:1">ផុសការផ្តល់ជូន</b><button type="button" class="btn sm" id="fx" aria-label="បិទ">✕</button></div>
   <div id="signBox"></div>
   <div id="fBody">
     <div style="display:flex;flex-direction:column;gap:12px">
       <div class="pick" role="radiogroup" aria-label="ប្រភេទ"><label><input type="radio" name="kind" value="street" checked> អ្នកលក់តាមផ្លូវ</label><label><input type="radio" name="kind" value="shop"> ហាងតូច</label></div>
-      <div><div class="prev" id="prev" role="button" tabindex="0" aria-label="ដាក់រូបថតរបស់អ្នក">📷 ដាក់រូបថតផ្ទាល់របស់អ្នក</div><input type="file" id="file" accept="image/*" hidden></div>
+      <div><div class="prev" id="prev" role="button" tabindex="0" aria-label="ដាក់រូបថត ឬវីដេអូរបស់អ្នក">📷 ដាក់រូបថត ឬវីដេអូផ្ទាល់របស់អ្នក<br><small>(វីដេអូ ៥០MB យ៉ាងច្រើន)</small></div><input type="file" id="file" accept="image/*,video/mp4,video/webm,video/quicktime" hidden></div>
+      <label>តំណភ្ជាប់ <small>(បើមាន) ការផុសរបស់អ្នកលើ Facebook, TikTok, Instagram ឬ YouTube</small><input name="link" type="url" maxlength="300" placeholder="https://www.facebook.com/…"></label>
       <label>អ្វីដែលលក់ <input name="title" maxlength="80" required placeholder="ឧ. នំបញ្ចុកសម្លខ្មែរ"></label>
-      <div class="two"><label>តម្លៃថ្ងៃនេះ <input name="price" maxlength="30" required placeholder="ឧ. ៛5,000"></label><label>តម្លៃធម្មតា <small>(បើមាន)</small><input name="old_price" maxlength="30" placeholder="ឧ. ៛6,000"></label></div>
+      <div class="two">
+        <label>តម្លៃថ្ងៃនេះ <span class="cur"><input name="price_num" inputmode="decimal" required placeholder="5000"><select name="currency" aria-label="រូបិយប័ណ្ណ"><option value="KHR">៛ រៀល</option><option value="USD">$ ដុល្លារ</option></select></span></label>
+        <label>តម្លៃធម្មតា <small>(បើមាន)</small><input name="old_price_num" inputmode="decimal" placeholder="6000"></label>
+      </div>
       <label>ខណ្ឌ <select name="area" id="area" required></select></label>
-      <label>កន្លែង <small>សង្កាត់ និងចំណុចសម្គាល់ (ខណ្ឌបានជ្រើសខាងលើរួចហើយ)</small><input name="place" maxlength="80" required placeholder="ឧ. សង្កាត់ផ្សារថ្មី ក្បែរផ្សារកណ្តាល"></label>
+      <label>កន្លែង / អាសយដ្ឋាន <small>សង្កាត់ និងចំណុចសម្គាល់ (ខណ្ឌបានជ្រើសខាងលើរួចហើយ)</small><input name="place" maxlength="80" required placeholder="ឧ. សង្កាត់ផ្សារថ្មី ក្បែរផ្សារកណ្តាល"></label>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <b style="font-size:14px">ទីតាំងពិតប្រាកដ <small style="font-weight:400;color:var(--mute)">(បើមាន) ឲ្យអ្នកដឹករកឃើញ</small></b>
+        <div class="loc"><button type="button" class="btn sm" id="myloc">📍 ប្រើទីតាំងរបស់ខ្ញុំ</button><input name="latlon" id="latlon" style="flex:1;min-width:160px" placeholder="LAT, LON ឧ. 11.5694, 104.9210" inputmode="decimal"></div>
+        <div class="minimap" id="minimap"></div>
+      </div>
       <label>ម៉ោងលក់ <input name="hours" maxlength="40" placeholder="ឧ. 16:00–21:00"></label>
-      <label>Telegram អ្នកទទួលកុម្ម៉ង់ <small>ឈ្មោះអ្នកប្រើ មិនបាច់មាន @</small><input name="orders_tg" maxlength="40" placeholder="ឧ. bong_nom_banhchok"></label>
-      <label>លេខទូរស័ព្ទ <small>(បើចង់ឲ្យគេហៅ)</small><input name="phone" maxlength="20" inputmode="tel" placeholder="ឧ. 012 345 678"></label>
-      <div class="pick" role="radiogroup" aria-label="រយៈពេល"><b style="width:100%;font-size:14px">បង្ហាញរយៈពេល</b><label><input type="radio" name="days" value="1" checked> ថ្ងៃនេះ</label><label><input type="radio" name="days" value="3"> ៣ ថ្ងៃ</label><label><input type="radio" name="days" value="7"> ៧ ថ្ងៃ</label></div>
+      <label>Telegram របស់អ្នកលក់ <small>សម្រាប់ Order Desk ទាក់ទងអ្នក (មិនបាច់មាន @)</small><input name="orders_tg" maxlength="40" placeholder="ឧ. bong_nom_banhchok"></label>
+      <label>លេខទូរស័ព្ទ <input name="phone" maxlength="20" inputmode="tel" placeholder="ឧ. 012 345 678"></label>
+      <label>បង្ហាញរយៈពេល <select name="days" id="days"></select></label>
       <label style="flex-direction:row;align-items:center;gap:8px;font-weight:400" id="adultRow"><input type="checkbox" id="adult" style="min-height:auto;width:20px;height:20px"> ខ្ញុំមានអាយុចាប់ពី ១៨ ឆ្នាំឡើង</label>
       <p class="err" id="err" role="alert"></p>
       <button class="btn pri" type="submit" id="send">ផ្ញើឲ្យពិនិត្យ</button>
-      <p class="note">យើងខ្ញុំពិនិត្យមុនបង្ហាញ ហើយផ្ញើសារប្រាប់អ្នកតាម Telegram ពេលការផ្តល់ជូនបង្ហាញហើយ។</p>
+      <p class="note" id="botNote">យើងខ្ញុំពិនិត្យមុនបង្ហាញ ហើយផ្ញើសារប្រាប់អ្នកតាម Telegram ពេលការផ្តល់ជូនបង្ហាញហើយ។</p>
     </div>
   </div>
 </form>
 </dialog>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
 <script>
 "use strict";
 const API=location.hostname==="taprom.com"?location.origin:"https://khmerasian-api.putheamak.workers.dev";
 const TG_BOT="KhmerAsianLoginBot";
-let SESSION=null,ME=null,EDITOR=false,AREAS=[],DEALS=[],TAB="live",AREA="",KIND="",PHOTO=null;
+let SESSION=null,ME=null,EDITOR=false,AREAS=[],DEALS=[],TAB="live",AREA="",KIND="",MEDIA=null,ORDERBOT=null;
 try{SESSION=localStorage.getItem("kan_session")}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const media=u=>u?(/^https?:/.test(u)?u:API+u):"";
-function toast(m){const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
+function toast(m){const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),3400)}
 async function api(path,opt={}){const h={};if(opt.body)h["Content-Type"]="application/json";if(SESSION)h.Authorization="Bearer "+SESSION;
  const r=await fetch(API+path,{method:opt.method||"GET",headers:h,body:opt.body?JSON.stringify(opt.body):undefined});const d=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(d.error||"error");e.status=r.status;throw e}return d}
 const KM=s=>String(s).replace(/\d/g,d=>"០១២៣៤៥៦៧៨៩"[d]);
 function ago(t){const m=Math.max(1,Math.round((Date.now()/1000-t)/60));return m<60?KM(m)+"នាទីមុន":m<1440?KM(Math.round(m/60))+"ម៉ោងមុន":KM(Math.round(m/1440))+"ថ្ងៃមុន"}
-// "16:00–21:00" → open now? (Cambodia time)
 function openNow(h){const m=String(h||"").match(/(\d{1,2})[:.](\d{2})\s*[-–—]\s*(\d{1,2})[:.](\d{2})/);if(!m)return null;
  const kh=new Date(Date.now()+7*3600e3),now=kh.getUTCHours()*60+kh.getUTCMinutes(),a=+m[1]*60+ +m[2],b=+m[3]*60+ +m[4];
  return {open:a<=b?now>=a&&now<b:now>=a||now<b,until:m[3].padStart(2,"0")+":"+m[4]}}
+const SRC=u=>/tiktok/i.test(u)?"TikTok":/instagram/i.test(u)?"Instagram":/youtu/i.test(u)?"YouTube":/t\.me/i.test(u)?"Telegram":"Facebook";
 const I={pin:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0a2f9e" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
  clock:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0a2f9e" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
- tg:'<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M21.5 4.3 2.9 11.5c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.5zM8.6 14.1l9.4-5.9c.4-.3.9-.1.5.2l-8 7.3-.3 3.4z"/></svg>',
- call:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0a2f9e" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+ cart:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h12l2-8H6"/></svg>',
+ tg:'<svg width="18" height="18" viewBox="0 0 24 24" fill="#229ED9" aria-hidden="true"><path d="M21.5 4.3 2.9 11.5c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.5zM8.6 14.1l9.4-5.9c.4-.3.9-.1.5.2l-8 7.3-.3 3.4z"/></svg>',
  map:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0a2f9e" stroke-width="2" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>',
- share:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0a2f9e" stroke-width="2" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 14v6h14v-6"/></svg>'};
+ share:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0a2f9e" stroke-width="2" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 14v6h14v-6"/></svg>',
+ ext:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M19 14v6H4V5h6"/></svg>'};
 const ST={pending:"⏳ រង់ចាំពិនិត្យ",live:"✅ កំពុងបង្ហាញ",removed:"🚫 បានដកចេញ",sold:"✔️ លក់អស់ហើយ"};
 function cardHTML(d){
  const o=openNow(d.hours),closedOld=d.expires<Date.now()/1000;
- const ordTxt=encodeURIComponent(`សួស្តី! ខ្ញុំចង់កុម្ម៉ង់ «${d.title}» (${d.price}) ដែលឃើញនៅលើ តាព្រហ្ម។`);
- const order=d.orders_tg?`<a class="order" href="https://t.me/${esc(d.orders_tg)}?text=${ordTxt}" target="_blank" rel="noopener">${I.tg}កុម្ម៉ង់</a>`:`<span></span>`;
- const call=d.phone?`<a href="tel:${esc(d.phone.replace(/\s/g,""))}">${I.call}ហៅ</a>`:`<span></span>`;
- const map=`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.place+" "+d.area+" ភ្នំពេញ")}" target="_blank" rel="noopener">${I.map}ផ្លូវទៅ</a>`;
+ const orderBtn=d.price_num?`<a class="order" href="order.html?d=${d.id}">${I.cart}កុម្ម៉ង់</a>`:`<span></span>`;
+ const tgBtn=ORDERBOT&&d.price_num?`<a href="https://t.me/${esc(ORDERBOT)}?start=d${d.id}" target="_blank" rel="noopener">${I.tg}Telegram</a>`:`<span></span>`;
+ const map=`<a href="${d.lat!=null?`https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lon}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.place+" "+d.area+" ភ្នំពេញ")}`}" target="_blank" rel="noopener">${I.map}ផ្លូវទៅ</a>`;
  const share=`<button type="button" data-share="${d.id}">${I.share}ចែករំលែក</button>`;
  const own=ME&&d.seller.id===ME.id,mod=TAB!=="live";
  const ctl=mod?`<div class="status"><span style="flex:1">${ST[d.status]||esc(d.status)}${closedOld&&d.status==="live"?" · ហួសកំណត់":""}</span>
    ${EDITOR&&d.status==="pending"?`<button class="btn sm pri" data-act="approve" data-id="${d.id}">អនុម័ត</button>`:""}
    ${(EDITOR||own)&&(d.status==="pending"||d.status==="live")?`<button class="btn sm" data-act="sold" data-id="${d.id}">លក់អស់</button><button class="btn sm" data-act="remove" data-id="${d.id}">ដកចេញ</button>`:""}</div>`:"";
+ const vis=d.photo?(d.media_type==="video"?`<video src="${esc(media(d.photo))}" controls playsinline preload="metadata" aria-label="${esc(d.title)}"></video>`:`<img src="${esc(media(d.photo))}" alt="${esc(d.title)}" loading="lazy">`):"";
  return `<article class="card" id="d${d.id}" aria-label="${esc(d.title)}">
-  <div class="ph">${d.photo?`<img src="${esc(media(d.photo))}" alt="${esc(d.title)}" loading="lazy">`:""}
-   <span class="badge b-l">${d.kind==="shop"?"ហាងតូច":"អ្នកលក់តាមផ្លូវ"}</span>
+  <div class="ph">${vis}<span class="badge b-l">${d.kind==="shop"?"ហាងតូច":"អ្នកលក់តាមផ្លូវ"}</span>
    ${o?`<span class="badge b-r${o.open?"":" closed"}">${o.open?"បើកឥឡូវ · ដល់ "+KM(o.until):"បិទឥឡូវ"}</span>`:""}</div>
   <div class="body">
    <div class="who"><div class="av">${d.seller.photo?`<img src="${esc(d.seller.photo)}" alt="">`:esc([...d.seller.name][0]||"?")}</div><div><b>${esc(d.seller.name)}</b><small>${ago(d.created)}</small></div></div>
@@ -165,11 +182,12 @@ function cardHTML(d){
    <div class="price"><b>${esc(d.price)}</b>${d.old_price?`<s>${esc(d.old_price)}</s>`:""}${d.expires-d.created<=86400?`<span class="tag">ថ្ងៃនេះប៉ុណ្ណោះ</span>`:""}</div>
    <div class="row">${I.pin}<span>${esc(d.place)}${String(d.place).includes(d.area)?"":" · ខណ្ឌ"+esc(d.area)}</span></div>
    ${d.hours?`<div class="row">${I.clock}<span>${esc(d.hours)}</span></div>`:""}
+   ${d.link?`<a class="src" href="${esc(d.link)}" target="_blank" rel="noopener">មើលលើ ${SRC(d.link)} ${I.ext}</a>`:""}
   </div>
-  ${mod?"":`<div class="acts">${order}${call}${map}${share}</div>`}${ctl}</article>`}
+  ${mod?"":`<div class="acts">${orderBtn}${tgBtn}${map}${share}</div>`}${ctl}</article>`}
 function draw(){
  $("tabs").innerHTML=[["live","ការផ្តល់ជូន"],ME?["mine","របស់ខ្ញុំ"]:null,EDITOR?["review","រង់ចាំពិនិត្យ"]:null].filter(Boolean)
-  .map(([k,n])=>`<button type="button" data-tab="${k}" aria-pressed="${TAB===k}">${n}</button>`).join("");
+  .map(([k,n])=>`<button type="button" data-tab="${k}" aria-pressed="${TAB===k}">${n}</button>`).join("")+(EDITOR?`<a href="desk.html" style="margin-left:auto;font-weight:700;text-decoration:none">Order Desk ›</a>`:"");
  $("chips").innerHTML=TAB!=="live"?"":[["","ភ្នំពេញទាំងមូល"],...AREAS.map(a=>[a,a])].map(([k,n])=>`<button type="button" class="chip" data-area="${esc(k)}" aria-pressed="${AREA===k}">${esc(n)}</button>`).join("")+
   [["","ទាំងអស់"],["street","តាមផ្លូវ"],["shop","ហាងតូច"]].map(([k,n])=>`<button type="button" class="chip" data-kind="${k}" aria-pressed="${KIND===k}" style="${k===""?"margin-left:8px":""}">${n}</button>`).join("");
  const now=Date.now()/1000;
@@ -177,7 +195,7 @@ function draw(){
  $("list").innerHTML=ds.length?ds.map(cardHTML).join(""):`<p class="empty">${TAB==="review"?"គ្មានការផ្តល់ជូនរង់ចាំពិនិត្យទេ។":TAB==="mine"?"អ្នកមិនទាន់ផុសការផ្តល់ជូនទេ។":"មិនទាន់មានការផ្តល់ជូននៅទីនេះទេ។ ធ្វើជាអ្នកលក់ដំបូងគេ!"}</p>`;
  $("meBox").innerHTML=`<button class="btn pri sm" id="post" type="button" aria-label="ផុសការផ្តល់ជូន">+ <span class="lg">ផុសការផ្តល់ជូន</span><span class="sh">ផុស</span></button>`;
  const h=location.hash.match(/^#d(\d+)$/);if(h){const el=$("d"+h[1]);if(el)el.scrollIntoView({block:"start"})}}
-async function load(){try{const d=await api("/api/deals?which="+TAB);DEALS=d.deals;AREAS=d.areas||AREAS;EDITOR=!!d.editor}catch(e){DEALS=[];toast("មិនអាចផ្ទុកបានទេ សូមព្យាយាមម្ដងទៀត")}draw()}
+async function load(){try{const d=await api("/api/deals?which="+TAB);DEALS=d.deals;AREAS=d.areas||AREAS;EDITOR=!!d.editor;ORDERBOT=d.bot||null}catch(e){DEALS=[];toast("មិនអាចផ្ទុកបានទេ សូមព្យាយាមម្ដងទៀត")}draw()}
 async function who(){if(!SESSION)return;try{ME=(await api("/api/me")).user}catch(e){ME=null}if(!ME){SESSION=null;try{localStorage.removeItem("kan_session")}catch(e){}}}
 document.addEventListener("click",async e=>{const b=e.target.closest("button,[data-share]");if(!b)return;
  if(b.dataset.tab){TAB=b.dataset.tab;history.replaceState(null,"",TAB==="review"?"#review":location.pathname);await load();return}
@@ -195,8 +213,10 @@ function signWidget(){const box=$("signBox");box.innerHTML=`<p style="margin:0 0
  else s.setAttribute("data-onauth","dealTgAuth(user)");box.appendChild(s)}
 window.dealTgAuth=async u=>{try{const r=await fetch(API+"/api/auth/telegram",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(u)});const d=await r.json();if(!r.ok)throw new Error(d.error);
  SESSION=d.token;localStorage.setItem("kan_session",SESSION);ME=d.user;toast("បានចូលហើយ");await load();if($("dlg").open)openForm()}catch(e){toast("ចូលមិនបានទេ សូមព្យាយាមម្ដងទៀត")}};
+$("days").innerHTML=Array.from({length:30},(_,i)=>`<option value="${i+1}">${i?KM(i+1)+" ថ្ងៃ":"ថ្ងៃនេះ (១ ថ្ងៃ)"}</option>`).join("");
 function openForm(){const dlg=$("dlg");$("err").textContent="";
  $("area").innerHTML=`<option value="">— ជ្រើសខណ្ឌ —</option>`+AREAS.map(a=>`<option>${esc(a)}</option>`).join("");
+ if(ORDERBOT)$("botNote").innerHTML=`យើងខ្ញុំពិនិត្យមុនបង្ហាញ។ ដើម្បីទទួលការកុម្ម៉ង់ក្នុង Telegram ផ្ទាល់ សូមចុច <a href="https://t.me/${esc(ORDERBOT)}?start=seller" target="_blank" rel="noopener">Start លើ @${esc(ORDERBOT)}</a>។`;
  if(!ME){signWidget();$("fBody").hidden=true}else{$("signBox").innerHTML=`<p style="margin:0">ផុសជា <b>${esc(ME.name)}</b></p>`;$("fBody").hidden=false;
   const f=$("f");if(!f.orders_tg.value&&ME.username)f.orders_tg.value=ME.username;$("adultRow").hidden=!!ME.adult}
  if(!dlg.open)dlg.showModal()}
@@ -204,19 +224,45 @@ $("fx").onclick=()=>$("dlg").close();
 $("prev").onclick=()=>$("file").click();$("prev").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("file").click()}};
 async function shrink(file,max=1600){const url=URL.createObjectURL(file);try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
  const k=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);
- c.getContext("2d").drawImage(img,0,0,c.width,c.height);return await new Promise(ok=>c.toBlob(ok,"image/jpeg",0.85))}finally{URL.revokeObjectURL(url)}}   // re-saved: the photo's location is removed
-$("file").onchange=async()=>{const f=$("file").files[0];if(!f)return;PHOTO=null;$("prev").textContent="កំពុងដាក់រូប…";
- try{const blob=await shrink(f);$("prev").innerHTML=`<img alt="" src="${URL.createObjectURL(blob)}">`;
-  const r=await fetch(API+"/api/upload",{method:"POST",headers:{"Content-Type":"image/jpeg",Authorization:"Bearer "+SESSION},body:blob});const d=await r.json();if(!r.ok)throw new Error(d.error);PHOTO=d.key}
- catch(e){$("prev").textContent="📷 ដាក់រូបថតផ្ទាល់របស់អ្នក";$("err").textContent="ដាក់រូបមិនបាន៖ "+e.message}};
+ c.getContext("2d").drawImage(img,0,0,c.width,c.height);return await new Promise(ok=>c.toBlob(ok,"image/jpeg",0.85))}finally{URL.revokeObjectURL(url)}}   // re-saved: a photo's location is removed
+/* a phone video carries the place where it was filmed (ISO 6709 text in the moov box) → zeros of the same length (20 Dec rule) */
+async function stripVideoLocation(file){try{let off=0,moov=null;const n=file.size;
+  for(let i=0;i<64&&off+8<=n;i++){const h=new DataView(await file.slice(off,off+16).arrayBuffer());let size=h.getUint32(0);
+   const type=String.fromCharCode(h.getUint8(4),h.getUint8(5),h.getUint8(6),h.getUint8(7));
+   if(size===1)size=Number(h.getBigUint64(8));else if(size===0)size=n-off;if(size<8)break;if(type==="moov"){moov=[off,off+size];break}off+=size}
+  if(!moov||moov[1]-moov[0]>32*1024*1024)return file;
+  const b=new Uint8Array(await file.slice(moov[0],moov[1]).arrayBuffer());let str="";for(let i=0;i<b.length;i+=32768)str+=String.fromCharCode.apply(null,b.subarray(i,i+32768));
+  const rx=/[+-]\d{2}(?:\.\d+)?[+-]\d{3}(?:\.\d+)?(?:[+-]\d+(?:\.\d+)?)?(?:CRS[^/]{0,40})?\//g;let m,hit=0;
+  while((m=rx.exec(str))){for(let j=0;j<m[0].length;j++){const c=m[0].charCodeAt(j);if(c>=48&&c<=57)b[m.index+j]=48}hit++}
+  return hit?new Blob([file.slice(0,moov[0]),b,file.slice(moov[1])],{type:file.type}):file}catch(e){return file}}
+$("file").onchange=async()=>{const f=$("file").files[0];if(!f)return;MEDIA=null;const isV=/^video\//.test(f.type);$("prev").textContent=isV?"កំពុងដាក់វីដេអូ…":"កំពុងដាក់រូប…";
+ try{if(isV&&f.size>50*1024*1024)throw new Error("វីដេអូធំពេក (៥០MB យ៉ាងច្រើន)");
+  const blob=isV?await stripVideoLocation(f):await shrink(f),type=isV?(f.type||"video/mp4"):"image/jpeg";
+  const u=URL.createObjectURL(blob);$("prev").innerHTML=isV?`<video src="${u}" muted playsinline controls></video>`:`<img alt="" src="${u}">`;
+  const r=await fetch(API+"/api/upload",{method:"POST",headers:{"Content-Type":type,Authorization:"Bearer "+SESSION},body:blob});const d=await r.json();if(!r.ok)throw new Error(d.error);MEDIA=d.key}
+ catch(e){$("prev").innerHTML="📷 ដាក់រូបថត ឬវីដេអូផ្ទាល់របស់អ្នក";$("err").textContent="ដាក់មិនបាន៖ "+e.message}};
+// exact place: "use my location", or LAT, LON typed / pasted (a Google Maps link works too)
+let MAP=null,PIN=null;
+function parseLatLon(v){const m=String(v||"").match(/(-?\d{1,2}\.\d{3,})\s*[, ]\s*(-?\d{2,3}\.\d{3,})/);return m?[+m[1],+m[2]]:null}
+function showPin(ll){const box=$("minimap");if(!ll||!window.L){box.style.display="none";return}box.style.display="block";
+ if(!MAP){MAP=L.map(box,{attributionControl:true}).setView(ll,16);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(MAP);
+  PIN=L.marker(ll,{draggable:true}).addTo(MAP);PIN.on("dragend",()=>{const p=PIN.getLatLng();$("latlon").value=p.lat.toFixed(6)+", "+p.lng.toFixed(6)})}
+ else{PIN.setLatLng(ll);MAP.setView(ll,16)}setTimeout(()=>MAP.invalidateSize(),50)}
+$("latlon").addEventListener("change",()=>showPin(parseLatLon($("latlon").value)));
+$("myloc").onclick=()=>{if(!navigator.geolocation){toast("ឧបករណ៍នេះមិនផ្តល់ទីតាំងទេ");return}$("myloc").disabled=true;
+ navigator.geolocation.getCurrentPosition(p=>{$("myloc").disabled=false;const ll=[+p.coords.latitude.toFixed(6),+p.coords.longitude.toFixed(6)];$("latlon").value=ll.join(", ");showPin(ll)},
+  ()=>{$("myloc").disabled=false;toast("មិនអាចយកទីតាំងបានទេ — សូមអនុញ្ញាតទីតាំង ឬវាយ LAT, LON")},{enableHighAccuracy:true,timeout:15000})};
 $("f").onsubmit=async e=>{e.preventDefault();const f=e.target,err=$("err");err.textContent="";
- if(!PHOTO){err.textContent="សូមដាក់រូបថតផ្ទាល់របស់អ្នក";return}
+ if(!MEDIA){err.textContent="សូមដាក់រូបថត ឬវីដេអូផ្ទាល់របស់អ្នក";return}
+ const num=v=>+String(v||"").replace(/[^\d.]/g,"");
+ if(!(num(f.price_num.value)>0)){err.textContent="សូមសរសេរតម្លៃថ្ងៃនេះជាលេខ";return}
+ const ll=f.latlon.value.trim()?parseLatLon(f.latlon.value):null;if(f.latlon.value.trim()&&!ll){err.textContent="ទីតាំងមិនត្រឹមត្រូវ — សរសេរ LAT, LON ឧ. 11.5694, 104.9210";return}
  if(!ME.adult){if(!$("adult").checked){err.textContent="សូមបញ្ជាក់ថាអ្នកមានអាយុចាប់ពី ១៨ ឆ្នាំ";return}try{await api("/api/me/adult",{method:"POST",body:{adult:true}});ME.adult=true}catch(x){err.textContent=x.message;return}}
- const body={kind:f.kind.value,title:f.title.value,price:f.price.value,old_price:f.old_price.value,area:f.area.value,place:f.place.value,hours:f.hours.value,
-  orders_tg:f.orders_tg.value,phone:f.phone.value,days:+f.days.value,media_key:PHOTO};
- $("send").disabled=true;try{await api("/api/deals",{method:"POST",body});$("dlg").close();f.reset();PHOTO=null;$("prev").textContent="📷 ដាក់រូបថតផ្ទាល់របស់អ្នក";
+ const body={kind:f.kind.value,title:f.title.value,price_num:num(f.price_num.value),old_price_num:num(f.old_price_num.value)||undefined,currency:f.currency.value,
+  area:f.area.value,place:f.place.value,hours:f.hours.value,orders_tg:f.orders_tg.value,phone:f.phone.value,days:+f.days.value,media_key:MEDIA,link:f.link.value.trim(),
+  lat:ll?ll[0]:"",lon:ll?ll[1]:""};
+ $("send").disabled=true;try{await api("/api/deals",{method:"POST",body});$("dlg").close();f.reset();MEDIA=null;$("prev").innerHTML="📷 ដាក់រូបថត ឬវីដេអូផ្ទាល់របស់អ្នក";showPin(null);
   toast("បានផ្ញើ! យើងខ្ញុំនឹងពិនិត្យ ហើយប្រាប់អ្នកតាម Telegram");TAB="mine";await load()}catch(x){err.textContent=x.message}finally{$("send").disabled=false}};
-// sign-in that came back from Telegram's page (in-app browsers)
 (async()=>{const qs=new URLSearchParams(location.search);if(qs.get("tgback")){const u={};["id","first_name","last_name","username","photo_url","auth_date","hash"].forEach(k=>{if(qs.get(k)!==null)u[k]=qs.get(k)});
   history.replaceState(null,"",location.pathname);await window.dealTgAuth(u)}
  await who();if(location.hash==="#review")TAB="review";await load()})();

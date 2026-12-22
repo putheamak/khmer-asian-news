@@ -405,3 +405,42 @@ CREATE TABLE IF NOT EXISTS deals (
   expires   INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS deals_live ON deals (status, expires);
+
+-- 22 Dec (Mak): DEALS TEST, step 2 — video or photo, an optional link to the seller's Facebook/TikTok post, the exact
+-- place (lat/lon), the price as a number for totals, and up to 30 days. Separate table (the deals table stays as it is).
+CREATE TABLE IF NOT EXISTS deal_more (
+  deal_id    INTEGER PRIMARY KEY,
+  media_type TEXT,               -- image | video
+  link       TEXT,               -- https link to the seller's own post (Facebook, TikTok, Instagram, YouTube, Telegram)
+  lat        REAL,
+  lon        REAL,
+  price_num  REAL,               -- today's price as a number, in `currency`
+  currency   TEXT                -- KHR | USD
+);
+-- Orders: every order comes to ONE order desk first (a private Telegram group + the web desk), then goes to the seller.
+CREATE TABLE IF NOT EXISTS orders (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  deal_id    INTEGER NOT NULL,
+  qty        INTEGER NOT NULL,
+  phone      TEXT NOT NULL,
+  name       TEXT,
+  area       TEXT,
+  address    TEXT,
+  lat        REAL,
+  lon        REAL,
+  unit       REAL NOT NULL,      -- price of one, in currency
+  currency   TEXT NOT NULL,      -- KHR | USD
+  delivery   REAL NOT NULL,      -- flat delivery: $1 or ៛4,000
+  total      REAL NOT NULL,      -- unit × qty + delivery (cash on delivery)
+  buyer_tg   TEXT,               -- Telegram id when ordered inside Telegram (for status messages)
+  buyer_user INTEGER,
+  ip_hash    TEXT,
+  status     TEXT NOT NULL DEFAULT 'new',   -- new | accepted | sent | seller_ok | seller_no | delivering | done | cancelled
+  note       TEXT,
+  created    INTEGER NOT NULL,
+  updated    INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS orders_status ON orders (status, created);
+-- the order bot: settings (desk group chat id, webhook secret) and who has started the bot (so it may message them)
+CREATE TABLE IF NOT EXISTS bot_settings (k TEXT PRIMARY KEY, v TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS bot_users (tg_id TEXT PRIMARY KEY, role TEXT, started INTEGER NOT NULL);

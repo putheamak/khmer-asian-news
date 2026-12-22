@@ -1303,3 +1303,27 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   To open it to everyone later: remove the `ME.editor` checks in dealsStripHTML() and dealsNav (ask Mak first).
   Note: the /deals/ page itself stays reachable by its link (sellers need it), not listed by Google.
 - Check: tools/local/check_deals_home.py (after check_deals.py).
+
+## 22 Dec 13:25 (Mak) — deals step 2: video, link, exact place, 1–30 days, ONE order desk
+- Deal form (docs/deals/): own photo OR video (video ≤ 50 MB; the filming place is blanked before upload, 20 Dec rule);
+  optional link to the seller's own Facebook / TikTok / Instagram / YouTube / Telegram post (https only, shown as
+  «មើលលើ …»); address AND/OR exact LAT, LON («ប្រើទីតាំងរបស់ខ្ញុំ», typed or pasted, map pin can be dragged; must be in
+  Cambodia); price is a NUMBER + currency (៛ or $) so totals can be counted; «រយៈពេល» 1–30 days.
+- Orders (Mak's choices): built INSIDE Taprom (Khmer Parcel's code is not in our repositories); a NEW Taprom order bot
+  (token = GitHub secret ORDER_BOT_TOKEN, never in chat); fixed rate ៛4,000 = $1; the desk is a PRIVATE Telegram group
+  + a web desk with a map.
+- Order form docs/deals/order.html (web, and Telegram Mini App via t.me/<bot>?start=d<id>): phone *, recipient name
+  (optional), Khan *, address and/or «ប្រើទីតាំងរបស់ខ្ញុំ» (LAT, LON on a map), «ចំនួន» 1–10 (was «ទំហំ»), COD kept,
+  Total = price × quantity + delivery $1 flat (៛4,000 when the price is in riel). Buyers need no account. 10 orders an
+  hour per connection. Phone used only for that delivery.
+- EVERY order goes to ONE terminal first (the desk): docs/deals/desk.html (editors only: map pins by status, call links,
+  accept → send to seller → seller OK / can't → delivering → done, cancel needs a second tap; refresh every 30 s) and,
+  once connected, the private Telegram group with the same buttons. The desk then passes the order to the seller:
+  by the bot if the seller pressed Start (t.me/<bot>?start=seller; seller answers ✅/❌ in Telegram), otherwise the desk
+  is told to call/message the seller directly. Buyers ordering inside Telegram get status messages. Orders "sent" with
+  no seller answer for 20 min get a reminder in the hourly job (free plan: one cron an hour).
+- Switching the bot on (Mak): BotFather → new bot → save token as GitHub secret ORDER_BOT_TOKEN → re-run "Server" deploy
+  → open taprom.com/deals/desk.html → «ភ្ជាប់ bot» → add the bot to the private group → send /desk in the group.
+- Server: tables deal_more, orders, bot_settings, bot_users; POST /api/orders; POST /api/orderbot/<secret> (webhook);
+  editors: GET /api/orders, POST /api/orders/<id> {action}, POST /api/orderbot/setup.
+  Tests: server test "deals step 2"; tools/local/check_deals.py (needs Leaflet from npm in /tmp/lf, see its top).

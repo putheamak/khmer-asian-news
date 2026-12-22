@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Order Desk · ការផ្តល់ជូន (សាកល្បង) · Taprom</title>
+<link rel="icon" href="/logo-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<!-- 22 Dec 2026 (Mak): the ONE order terminal of the deals test — editors only. Every order lands here (and in the private
+     Telegram desk group when the order bot is connected); the desk accepts, sends it to the seller, follows delivery. -->
+<style>
+:root{color-scheme:light;--soft:#f1f3f9;--ink:#0f1424;--mute:#5b6378;--line:#e4e7ef;--blue:#0a2f9e;--blue2:#e9eefc;--red:#d81e3c;--green:#0d7a3e;--gold:#fff5d6}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Kantumruy Pro",sans-serif;background:var(--soft);color:var(--ink);font-size:14px;line-height:1.5}
+a{color:var(--blue)}button,select{font-family:inherit;font-size:inherit}
+header{background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:1000}
+header b{font-size:18px}
+.test{font-size:12px;font-weight:700;background:var(--gold);color:#6b4e00;padding:2px 10px;border-radius:999px}
+.sp{flex:1}
+.btn{min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--blue);font-weight:700;cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn.red{color:var(--red)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);font-size:13px}
+.pill{padding:2px 10px;border-radius:999px;font-weight:700}
+.pill.on{background:#e3f5ea;color:var(--green)}.pill.off{background:#fde8ec;color:var(--red)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px;padding:12px;max-width:1300px;margin:0 auto}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+#map{height:calc(100vh - 160px);min-height:320px;border-radius:14px;border:1px solid var(--line);position:sticky;top:120px}
+@media(max-width:860px){#map{height:320px;position:static}}
+.list{display:flex;flex-direction:column;gap:10px}
+.o{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.o.hl{outline:3px solid var(--blue)}
+.o .h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.o .h b{font-size:15px}.o .st{font-weight:700}
+.o .t{margin-left:auto;color:var(--mute);font-size:12px}
+.o .tot{color:var(--red);font-weight:700}
+.o .acts{display:flex;gap:6px;flex-wrap:wrap}
+.o .m{color:var(--mute);font-size:13px}
+.tabs{display:flex;gap:6px}
+.tabs button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.empty{text-align:center;color:var(--mute);padding:40px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;z-index:2000;max-width:90vw}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><a href="./" aria-label="ត្រឡប់ទៅការផ្តល់ជូន">←</a><b>Order Desk</b><span class="test">ការសាកល្បង</span><span class="sp"></span>
+ <div class="tabs" id="tabs"><button class="btn" data-st="open" aria-pressed="true">កំពុងដំណើរការ</button><button class="btn" data-st="all" aria-pressed="false">ទាំងអស់</button></div>
+ <button class="btn" id="rf" type="button">↻</button></header>
+<div class="bar" id="bar">កំពុងផ្ទុក…</div>
+<div class="grid"><div id="map" role="region" aria-label="ផែនទីការកុម្ម៉ង់"></div><div class="list" id="list"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+"use strict";
+const API=location.hostname==="taprom.com"?location.origin:"https://khmerasian-api.putheamak.workers.dev";
+let SESSION=null;try{SESSION=localStorage.getItem("kan_session")}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KM=s=>String(s).replace(/\d/g,d=>"០១២៣៤៥៦៧៨៩"[d]);
+const money=(n,c)=>c==="USD"?"$"+(+n).toLocaleString("en-US",{maximumFractionDigits:2}):"៛"+Math.round(+n).toLocaleString("en-US");
+function toast(m){const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),3400)}
+async function api(path,opt={}){const h={};if(opt.body)h["Content-Type"]="application/json";if(SESSION)h.Authorization="Bearer "+SESSION;
+ const r=await fetch(API+path,{method:opt.method||"GET",headers:h,body:opt.body?JSON.stringify(opt.body):undefined});const d=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(d.error||"error");e.status=r.status;throw e}return d}
+const STK={new:"🆕 ថ្មី",accepted:"✅ បានទទួល",sent:"📤 ផ្ញើទៅអ្នកលក់",seller_ok:"👍 អ្នកលក់យល់ព្រម",seller_no:"⚠️ អ្នកលក់មិនអាច",delivering:"🛵 កំពុងដឹក",done:"🎉 បានដល់",cancelled:"❌ បោះបង់"};
+const COL={new:"#d81e3c",accepted:"#0a2f9e",sent:"#7a4cc2",seller_ok:"#0d7a3e",seller_no:"#c26a00",delivering:"#0a8fa8",done:"#5b6378",cancelled:"#9aa0ad"};
+const NEXT={new:[["accept","✅ ទទួល"]],accepted:[["send","📤 ផ្ញើទៅអ្នកលក់"]],sent:[["seller_ok","👍 អ្នកលក់ OK"],["seller_no","⚠️ អ្នកលក់មិនបាន"]],
+ seller_ok:[["delivering","🛵 កំពុងដឹក"]],seller_no:[["send","📤 ផ្ញើម្ដងទៀត"]],delivering:[["done","🎉 បានដល់"]]};
+let ST="open",ORDERS=[],MAP=null,LAYER=null,FIRST=true,SEEN=new Set();
+function ago(t){const m=Math.max(1,Math.round((Date.now()/1000-t)/60));return m<60?KM(m)+" នាទីមុន":m<1440?KM(Math.round(m/60))+" ម៉ោងមុន":KM(Math.round(m/1440))+" ថ្ងៃមុន"}
+function card(o){const gm=o.lat!=null?`https://www.google.com/maps/search/?api=1&query=${o.lat},${o.lon}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((o.address||"")+" "+(o.area||"")+" ភ្នំពេញ")}`;
+ const acts=(NEXT[o.status]||[]).map(([a,n])=>`<button class="btn pri" data-a="${a}" data-id="${o.id}">${n}</button>`).join("")+
+  (["done","cancelled"].includes(o.status)?"":`<button class="btn red" data-a="cancel" data-id="${o.id}">បោះបង់</button>`);
+ return `<article class="o" id="o${o.id}"><div class="h"><b>#${KM(o.id)}</b><span class="st" style="color:${COL[o.status]||"#000"}">${STK[o.status]||esc(o.status)}</span><span class="t">${ago(o.created)}</span></div>
+  <div><b>${esc(o.title)}</b> × ${KM(o.qty)} · <span class="tot">COD ${money(o.total,o.currency)}</span> <span class="m">(${money(o.unit,o.currency)} × ${o.qty} + ដឹក ${money(o.delivery,o.currency)})</span></div>
+  <div>👤 ${esc(o.name||"—")} · <a href="tel:${esc(o.phone)}">📞 ${esc(o.phone)}</a>${o.buyer_tg?" · Telegram ✓":""}</div>
+  <div>📍 ${esc([o.address,o.area?"ខណ្ឌ"+o.area:""].filter(Boolean).join(" · ")||"—")} ${o.lat!=null?`<span class="m">(${o.lat}, ${o.lon})</span>`:""} · <a href="${gm}" target="_blank" rel="noopener">ផែនទី ›</a></div>
+  <div class="m">អ្នកលក់៖ ${esc(o.seller_name)}${o.orders_tg?` · <a href="https://t.me/${esc(o.orders_tg)}" target="_blank" rel="noopener">@${esc(o.orders_tg)}</a>`:""}${o.seller_phone?` · <a href="tel:${esc(o.seller_phone)}">${esc(o.seller_phone)}</a>`:""} · ${esc(o.seller_place||"")}</div>
+  <div class="acts">${acts}</div></article>`}
+function pins(){if(!window.L)return;if(!MAP){MAP=L.map("map").setView([11.5564,104.9282],12);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(MAP)}
+ if(LAYER)LAYER.remove();LAYER=L.layerGroup().addTo(MAP);const pts=[];
+ ORDERS.filter(o=>o.lat!=null).forEach(o=>{const m=L.circleMarker([o.lat,o.lon],{radius:10,color:"#fff",weight:2,fillColor:COL[o.status]||"#000",fillOpacity:.95}).addTo(LAYER);
+  m.bindTooltip(`#${o.id} ${o.title} × ${o.qty}`);m.on("click",()=>{const el=$("o"+o.id);if(el){document.querySelectorAll(".o.hl").forEach(x=>x.classList.remove("hl"));el.classList.add("hl");el.scrollIntoView({behavior:"smooth",block:"center"})}});pts.push([o.lat,o.lon])});
+ if(pts.length&&FIRST){MAP.fitBounds(pts,{padding:[30,30],maxZoom:15});FIRST=false}}
+function bar(d){const link=d.bot_username?`<a href="https://t.me/${esc(d.bot_username)}" target="_blank" rel="noopener">@${esc(d.bot_username)}</a>`:"";
+ $("bar").innerHTML=`<span>Order bot</span><span class="pill ${d.bot?"on":"off"}">${d.bot?"មាន token":"មិនទាន់មាន ORDER_BOT_TOKEN"}</span> ${link}
+  <span>ក្រុម Desk</span><span class="pill ${d.desk?"on":"off"}">${d.desk?"បានភ្ជាប់":"មិនទាន់ភ្ជាប់"}</span>
+  ${d.bot?`<button class="btn" id="setup" type="button">ភ្ជាប់ bot</button>`:""}
+  ${d.bot&&!d.desk?`<span class="m">បន្ទាប់ពីចុច «ភ្ជាប់ bot»៖ បន្ថែម bot ទៅក្រុម Telegram ឯកជន ហើយផ្ញើ <b>/desk</b> ក្នុងក្រុមនោះ។</span>`:""}
+  ${d.bot_username?`<span class="m">តំណសម្រាប់អ្នកលក់៖ <a href="https://t.me/${esc(d.bot_username)}?start=seller" target="_blank" rel="noopener">t.me/${esc(d.bot_username)}?start=seller</a></span>`:""}
+  <span class="sp"></span><span>${KM(ORDERS.length)} ការកុម្ម៉ង់</span>`}
+async function load(){let d;try{d=await api("/api/orders?status="+ST)}catch(e){
+  $("bar").textContent=e.status===403||e.status===401?"ទំព័រនេះសម្រាប់អ្នកកែសម្រួលប៉ុណ្ណោះ — សូមចូលក្នុង តាព្រហ្ម ជាមុន។":"មិនអាចផ្ទុកបានទេ ("+e.message+")";$("list").innerHTML="";return}
+ const fresh=d.orders.filter(o=>o.status==="new"&&!SEEN.has(o.id));if(SEEN.size&&fresh.length){toast("🆕 ការកុម្ម៉ង់ថ្មី "+KM(fresh.length));try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
+ d.orders.forEach(o=>SEEN.add(o.id));ORDERS=d.orders;bar(d);
+ $("list").innerHTML=ORDERS.length?ORDERS.map(card).join(""):`<p class="empty">មិនទាន់មានការកុម្ម៉ង់ទេ។</p>`;pins();
+ document.title=(ORDERS.filter(o=>o.status==="new").length?"("+ORDERS.filter(o=>o.status==="new").length+") ":"")+"Order Desk · Taprom"}
+document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.st){ST=b.dataset.st;document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));FIRST=true;load();return}
+ if(b.id==="rf"){load();return}
+ if(b.id==="setup"){b.disabled=true;try{const r=await api("/api/orderbot/setup",{method:"POST",body:{}});toast(r.ok?"បានភ្ជាប់ bot @"+(r.bot||"")+" — ឥឡូវផ្ញើ /desk ក្នុងក្រុម":"ភ្ជាប់មិនបាន")}catch(x){toast(x.message)}b.disabled=false;load();return}
+ if(b.dataset.a){if(b.dataset.a==="cancel"&&!confirmCancel(b))return;b.disabled=true;
+  try{const r=await api("/api/orders/"+b.dataset.id,{method:"POST",body:{action:b.dataset.a}});
+   toast(b.dataset.a==="send"?(r.sent_to_seller?"បានផ្ញើទៅអ្នកលក់តាម bot":"អ្នកលក់មិនទាន់ Start bot — សូមទាក់ទងផ្ទាល់"):"រួចរាល់")}catch(x){toast(x.message)}load()}});
+// cancel needs a second tap (no browser pop-up)
+function confirmCancel(b){if(b.dataset.sure)return true;b.dataset.sure="1";b.textContent="ចុចម្ដងទៀតដើម្បីបោះបង់";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="បោះបង់"}},4000);return false}
+load();setInterval(()=>{if(!document.hidden)load()},30000);
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>កុម្ម៉ង់ · ការផ្តល់ជូន (សាកល្បង) · Taprom</title>
+<link rel="icon" href="/logo-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<!-- 22 Dec 2026 (Mak): the ORDER FORM of the deals test. Opens from a deal card («កុម្ម៉ង់») or inside Telegram from the
+     order bot (t.me/<bot>?start=d<id>). Every order goes to ONE order desk first. Total = price × quantity + $1 delivery
+     (៛4,000 when the price is in riel), cash on delivery (COD). -->
+<style>
+:root{color-scheme:light;--soft:#f1f3f9;--ink:#0f1424;--mute:#5b6378;--line:#e4e7ef;--blue:#0a2f9e;--blue2:#e9eefc;--red:#d81e3c;--green:#0d7a3e}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Kantumruy Pro",sans-serif;background:var(--soft);color:var(--ink);font-size:15px;line-height:1.55}
+a{color:var(--blue)}button,input,select{font-family:inherit;font-size:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:12px 12px 32px;display:flex;flex-direction:column;gap:12px}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.deal{display:flex;gap:12px;align-items:center}
+.deal .th{width:84px;height:84px;border-radius:12px;background:var(--blue2);overflow:hidden;flex-shrink:0}
+.deal .th img,.deal .th video{width:100%;height:100%;object-fit:cover}
+.deal b{display:block;font-size:16px;line-height:1.45}.deal .pr{color:var(--red);font-weight:700;font-size:18px}.deal small{color:var(--mute)}
+h2{margin:0;font-size:16px;display:flex;align-items:center;gap:8px}
+h2 .n{width:24px;height:24px;border-radius:7px;background:var(--blue);color:#fff;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:13px;color:var(--mute)}
+label small{font-weight:400}
+input,select{min-height:46px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#f7f8fb;color:var(--ink);width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:380px){.two{grid-template-columns:1fr}}
+.btn{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--blue);font-weight:700;cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--blue);color:#fff;border-color:var(--blue);min-height:52px;font-size:16px}
+.loc{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.minimap{height:220px;border-radius:12px;border:1px solid var(--line);display:none}
+.qty{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.qty button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer}
+.qty button[aria-pressed=true]{background:var(--blue2);border-color:var(--blue);color:var(--blue)}
+.cod{display:grid;grid-template-columns:1fr 110px;gap:8px}
+.cod input,.cod select{background:#eef0f5;color:var(--ink);font-weight:700}
+.sum{border-top:1px dashed var(--line);padding-top:10px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.sum div{display:flex;justify-content:space-between}
+.sum .tot{font-size:20px;font-weight:700;color:var(--ink)}.sum .tot b{color:var(--red)}
+.err{color:var(--red);font-weight:600;font-size:14px;min-height:1em;margin:0}
+.ok{text-align:center;padding:28px 16px}.ok b{font-size:20px}
+.note{font-size:12px;color:var(--mute);margin:0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><p class="note" style="text-align:center;padding:40px 0">កំពុងផ្ទុក…</p></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+"use strict";
+const API=location.hostname==="taprom.com"?location.origin:"https://khmerasian-api.putheamak.workers.dev";
+const TG=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp:null;   // opened inside Telegram
+if(TG){TG.ready();TG.expand()}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KM=s=>String(s).replace(/\d/g,d=>"០១២៣៤៥៦៧៨៩"[d]);
+const money=(n,c)=>c==="USD"?"$"+(+n).toLocaleString("en-US",{maximumFractionDigits:2}):"៛"+Math.round(+n).toLocaleString("en-US");
+let D=null,AREAS=[],DELIV={USD:1,KHR:4000},QTY=1,MAP=null,PIN=null;
+const id=+new URLSearchParams(location.search).get("d");
+function totals(){const c=D.currency==="USD"?"USD":"KHR",sub=D.price_num*QTY,del=DELIV[c];return {c,sub,del,tot:sub+del}}
+function paint(){const t=totals();
+ $("sum").innerHTML=`<div><span>${esc(D.price)} × ${KM(QTY)}</span><span>${money(t.sub,t.c)}</span></div><div><span>ថ្លៃដឹក (តម្លៃថេរ)</span><span>${money(t.del,t.c)}</span></div>
+  <div class="tot"><span>សរុប</span><b>${money(t.tot,t.c)}</b></div>`;
+ $("cod").value=money(t.tot,t.c).replace(/[៛$]/,"");$("codCur").value=t.c;
+ document.querySelectorAll(".qty button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.q===QTY))}
+function parseLatLon(v){const m=String(v||"").match(/(-?\d{1,2}\.\d{3,})\s*[, ]\s*(-?\d{2,3}\.\d{3,})/);return m?[+m[1],+m[2]]:null}
+function showPin(ll){const box=$("minimap");if(!ll||!window.L){box.style.display="none";return}box.style.display="block";
+ if(!MAP){MAP=L.map(box).setView(ll,17);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(MAP);
+  PIN=L.marker(ll,{draggable:true}).addTo(MAP);PIN.on("dragend",()=>{const p=PIN.getLatLng();$("latlon").value=p.lat.toFixed(6)+", "+p.lng.toFixed(6)})}
+ else{PIN.setLatLng(ll);MAP.setView(ll,17)}setTimeout(()=>MAP.invalidateSize(),50)}
+function form(){
+ const vis=D.photo?(D.media_type==="video"?`<video src="${esc(API+D.photo)}" muted playsinline preload="metadata"></video>`:`<img src="${esc(API+D.photo)}" alt="">`):"";
+ $("app").innerHTML=`
+ <div class="box"><div class="deal"><div class="th">${vis}</div><div><b>${esc(D.title)}</b><span class="pr">${esc(D.price)}</span><br><small>${esc(D.seller.name)} · ខណ្ឌ${esc(D.area)}</small></div></div></div>
+ <form class="box" id="f" novalidate>
+  <h2><span class="n">១</span>អ្នកទទួល</h2>
+  <label>លេខអ្នកទទួល · Phone *<input name="phone" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="012 345 678"></label>
+  <div class="two"><label>ឈ្មោះអ្នកទទួល · Name <small>(បើមាន)</small><input name="name" autocomplete="name" maxlength="60" placeholder="ឧ. ស្រីចិត្ត"></label>
+   <label>ខណ្ឌ · Khan *<select name="area" required><option value="">— ជ្រើសខណ្ឌ —</option>${AREAS.map(a=>`<option>${esc(a)}</option>`).join("")}</select></label></div>
+  <label>អាសយដ្ឋាន · Address <small>ផ្ទះលេខ ផ្លូវ ឬក្បែរអ្វី</small><input name="address" maxlength="160" placeholder="ឧ. ផ្ទះលេខ 12 ផ្លូវ 271 ក្បែរវត្ត…"></label>
+  <div class="loc"><button type="button" class="btn" id="myloc">📍 ប្រើទីតាំងរបស់ខ្ញុំ</button><input id="latlon" style="flex:1;min-width:170px" placeholder="ឬ LAT, LON ឧ. 11.5694, 104.9210" inputmode="decimal" aria-label="LAT, LON"></div>
+  <div class="minimap" id="minimap"></div>
+  <p class="note">សរសេរអាសយដ្ឋាន ឬប្រើទីតាំង (ឬទាំងពីរ) ដើម្បីឲ្យអ្នកដឹករកឃើញត្រឹមត្រូវ។ អាចអូសម្ជុលលើផែនទីបាន។</p>
+  <h2><span class="n">២</span>ចំនួន · Quantity</h2>
+  <div class="qty" role="group" aria-label="ចំនួន">${Array.from({length:10},(_,i)=>`<button type="button" data-q="${i+1}">${KM(i+1)}</button>`).join("")}</div>
+  <label>ប្រាក់ COD ប្រមូលពីអ្នកទទួល · Cash to collect<span class="cod"><input id="cod" readonly aria-readonly="true"><select id="codCur" disabled aria-label="រូបិយប័ណ្ណ"><option value="KHR">៛ រៀល</option><option value="USD">$ ដុល្លារ</option></select></span></label>
+  <div class="sum" id="sum"></div>
+  <p class="err" id="err" role="alert"></p>
+  <button class="btn pri" type="submit" id="send">កុម្ម៉ង់ · បង់ពេលទទួល</button>
+  <p class="note">ការកុម្ម៉ង់ទៅ Order Desk របស់ តាព្រហ្ម មុន ហើយយើងខ្ញុំទាក់ទងអ្នកលក់ និងអ្នកឆាប់ៗ។ លេខទូរស័ព្ទប្រើសម្រាប់ការដឹកនេះប៉ុណ្ណោះ។</p>
+ </form>`;
+ paint();
+ document.querySelector(".qty").onclick=e=>{const b=e.target.closest("[data-q]");if(b){QTY=+b.dataset.q;paint()}};
+ $("latlon").addEventListener("change",()=>showPin(parseLatLon($("latlon").value)));
+ $("myloc").onclick=()=>{if(!navigator.geolocation){$("err").textContent="ឧបករណ៍នេះមិនផ្តល់ទីតាំងទេ — សូមសរសេរអាសយដ្ឋាន";return}$("myloc").disabled=true;
+  navigator.geolocation.getCurrentPosition(p=>{$("myloc").disabled=false;const ll=[+p.coords.latitude.toFixed(6),+p.coords.longitude.toFixed(6)];$("latlon").value=ll.join(", ");showPin(ll);$("err").textContent=""},
+   ()=>{$("myloc").disabled=false;$("err").textContent="មិនអាចយកទីតាំងបានទេ — សូមអនុញ្ញាតទីតាំង ឬសរសេរអាសយដ្ឋាន"},{enableHighAccuracy:true,timeout:15000})};
+ $("f").onsubmit=async e=>{e.preventDefault();const f=e.target,err=$("err");err.textContent="";
+  const ll=$("latlon").value.trim()?parseLatLon($("latlon").value):null;
+  if($("latlon").value.trim()&&!ll){err.textContent="ទីតាំងមិនត្រឹមត្រូវ — ឧ. 11.5694, 104.9210";return}
+  if(!f.area.value){err.textContent="សូមជ្រើសខណ្ឌ";return}
+  if(!f.address.value.trim()&&!ll){err.textContent="សូមសរសេរអាសយដ្ឋាន ឬប្រើទីតាំងរបស់អ្នក";return}
+  $("send").disabled=true;
+  try{const h={"Content-Type":"application/json"};if(TG)h["X-Telegram-Init"]=TG.initData;
+   const r=await fetch(API+"/api/orders",{method:"POST",headers:h,body:JSON.stringify({deal_id:D.id,qty:QTY,phone:f.phone.value,name:f.name.value,area:f.area.value,address:f.address.value,lat:ll?ll[0]:"",lon:ll?ll[1]:""})});
+   const d=await r.json();if(!r.ok)throw new Error(d.error||"error");
+   $("app").innerHTML=`<div class="box ok" role="status"><b>✅ បានកុម្ម៉ង់ហើយ!</b><p>លេខកុម្ម៉ង់ #${KM(d.order.id)}<br>${esc(D.title)} × ${KM(d.order.qty)}<br>សរុបត្រូវបង់ពេលទទួល៖ <b>${money(d.order.total,d.order.currency)}</b></p>
+    <p class="note">Order Desk របស់ តាព្រហ្ម នឹងទាក់ទងអ្នកឆាប់ៗ${TG?" ហើយផ្ញើសារប្រាប់អ្នកក្នុង Telegram":""}។</p><p><a href="./">← ការផ្តល់ជូនផ្សេងទៀត</a></p></div>`;
+   if(TG)setTimeout(()=>TG.close(),4000)}
+  catch(x){err.textContent=x.message==="this deal is no longer available"?"ការផ្តល់ជូននេះលែងមានហើយ":x.message}finally{const s=$("send");if(s)s.disabled=false}}}
+(async()=>{try{const r=await fetch(API+"/api/deals");const j=await r.json();AREAS=j.areas||[];if(j.delivery)DELIV=j.delivery;D=(j.deals||[]).find(x=>x.id===id)}catch(e){}
+ if(!D||!D.price_num){$("app").innerHTML=`<div class="box ok"><b>ការផ្តល់ជូននេះលែងមានហើយ</b><p><a href="./">← មើលការផ្តល់ជូនផ្សេងទៀត</a></p></div>`;return}form()})();
+</script>
+</body>
+</html>

@@ -923,7 +923,10 @@ test("21 Dec (Mak): deals test page — a seller posts, the editor approves, buy
   const seller = await signIn(871000 + run, "Seller");
   const ed = await signIn(1001, "Mak");
   const up = await (await fetch(`${BASE}/api/upload`, { method: "POST", headers: { Authorization: `Bearer ${seller}`, "Content-Type": "image/png" }, body: png })).json();
-  const base = { title: "នំបញ្ចុកសម្លខ្មែរ", price: "៛5,000", area: "ដូនពេញ", place: "ក្បែរផ្សារកណ្តាល", hours: "16:00–21:00", orders_tg: "@seller_test", media_key: up.key };
+  const base = { title: "នំបញ្ចុកសម្លខ្មែរ", price_num: 5000, currency: "KHR", area: "ដូនពេញ", place: "ក្បែរផ្សារកណ្តាល", hours: "16:00–21:00", orders_tg: "@seller_test", media_key: up.key };
+  assert.equal((await api("/api/deals", { method: "POST", token: seller, body: { ...base, price_num: undefined, price: "៛5,000" } })).status, 400);   // 22 Dec: price as a number
+  assert.equal((await api("/api/deals", { method: "POST", token: seller, body: { ...base, link: "https://evil.example/x" } })).status, 400);
+  assert.equal((await api("/api/deals", { method: "POST", token: seller, body: { ...base, lat: 48.85, lon: 2.35 } })).status, 400);       // not in Cambodia
   assert.equal((await api("/api/deals", { method: "POST", body: base })).status, 401);                      // sign in first
   assert.equal((await api("/api/deals", { method: "POST", token: seller, body: { ...base, media_key: undefined } })).status, 400);   // own photo needed
   assert.equal((await api("/api/deals", { method: "POST", token: seller, body: { ...base, orders_tg: "", phone: "" } })).status, 400);
@@ -931,6 +934,7 @@ test("21 Dec (Mak): deals test page — a seller posts, the editor approves, buy
   const r = await api("/api/deals", { method: "POST", token: seller, body: base });
   assert.equal(r.status, 201); const d = r.data.deal;
   assert.equal(d.status, "pending"); assert.equal(d.orders_tg, "seller_test"); assert.match(d.photo, /\?s=/);
+  assert.equal(d.price, "៛5,000"); assert.equal(d.price_num, 5000); assert.equal(d.currency, "KHR"); assert.equal(d.lat, null);
   assert.equal((await fetch(`${BASE}/m/${up.key}`)).status, 404);                         // not public before approval
   assert.equal((await api("/api/deals")).data.deals.some((x) => x.id === d.id), false);
   assert.equal((await api(`/api/deals/${d.id}`, { method: "POST", token: seller, body: { action: "approve" } })).status, 403);
@@ -942,4 +946,48 @@ test("21 Dec (Mak): deals test page — a seller posts, the editor approves, buy
   assert.equal((await api(`/api/deals/${d.id}`, { method: "POST", token: seller, body: { action: "sold" } })).status, 200);
   assert.equal((await api("/api/deals")).data.deals.some((x) => x.id === d.id), false);
   assert.equal((await fetch(`${BASE}/m/${up.key}`)).status, 404);
+});
+
+test("22 Dec (Mak): deals step 2 — video or photo, link, exact place, 1–30 days; orders go to one desk with total = price × qty + delivery", async (t) => {
+  const health = await (await fetch(`${BASE}/api/health`)).json();
+  if (!health.media) return t.skip("file storage (R2) not connected here");
+  const png = Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg=="), (c) => c.charCodeAt(0));
+  const seller = await signIn(872000 + run, "Seller2");
+  const ed = await signIn(1001, "Mak");
+  const up = await (await fetch(`${BASE}/api/upload`, { method: "POST", headers: { Authorization: `Bearer ${seller}`, "Content-Type": "image/png" }, body: png })).json();
+  const r = await api("/api/deals", { method: "POST", token: seller, body: { title: `បាយសាច់ជ្រូក ${run}`, price_num: 2.5, old_price_num: 3, currency: "USD", area: "ចំការមន",
+    place: "ផ្លូវ 63", orders_tg: "seller_two", media_key: up.key, days: 45, link: "https://www.tiktok.com/@shop/video/123", lat: 11.5481, lon: 104.9283 } });
+  assert.equal(r.status, 201); const d = r.data.deal;
+  assert.equal(d.price, "$2.5"); assert.equal(d.old_price, "$3"); assert.equal(d.link, "https://www.tiktok.com/@shop/video/123");
+  assert.equal(d.lat, 11.5481); assert.equal(d.media_type, "image");
+  assert.ok(d.expires - d.created <= 30 * 86400 + 5 && d.expires - d.created >= 30 * 86400 - 5);   // 45 asked → 30 days at most
+  const order = (body) => api("/api/orders", { method: "POST", body: { deal_id: d.id, qty: 2, phone: "012 345 678", area: "ចំការមន", address: "ផ្ទះ 5", ...body } });
+  assert.equal((await order({})).status, 410);                                   // not approved yet → cannot order
+  await api(`/api/deals/${d.id}`, { method: "POST", token: ed, body: { action: "approve" } });
+  assert.equal((await order({ qty: 11 })).status, 400);
+  assert.equal((await order({ qty: 0 })).status, 400);
+  assert.equal((await order({ phone: "12345" })).status, 400);
+  assert.equal((await order({ address: "", lat: "" })).status, 400);             // address or location needed
+  assert.equal((await order({ lat: 13.7, lon: 100.5 })).status, 400);            // Bangkok
+  const o = await order({ qty: 3, name: "ស្រីចិត្ត", address: "", lat: 11.55, lon: 104.93 });
+  assert.equal(o.status, 201);
+  assert.equal(o.data.order.total, 2.5 * 3 + 1); assert.equal(o.data.order.currency, "USD"); assert.equal(o.data.order.delivery, 1);
+  assert.equal((await api("/api/orders")).status, 403);
+  assert.equal((await api("/api/orders", { token: seller })).status, 403);       // the desk is editors only
+  let list = (await api("/api/orders", { token: ed })).data;
+  const row = list.orders.find((x) => x.id === o.data.order.id);
+  assert.ok(row); assert.equal(row.status, "new"); assert.equal(row.qty, 3); assert.equal(row.ip_hash, undefined); assert.equal(row.name, "ស្រីចិត្ត");
+  assert.equal((await api(`/api/orders/${row.id}`, { method: "POST", token: seller, body: { action: "accept" } })).status, 403);
+  for (const [a, st] of [["accept", "accepted"], ["send", "sent"], ["seller_ok", "seller_ok"], ["delivering", "delivering"], ["done", "done"]]) {
+    const s = await api(`/api/orders/${row.id}`, { method: "POST", token: ed, body: { action: a } });
+    assert.equal(s.status, 200); assert.equal(s.data.status, st);
+  }
+  assert.equal((await api(`/api/orders/${row.id}`, { method: "POST", token: ed, body: { action: "fly" } })).status, 400);
+  list = (await api("/api/orders?status=open", { token: ed })).data;
+  assert.equal(list.orders.some((x) => x.id === row.id), false);                 // done → off the open list
+  assert.equal(list.bot, false);                                                  // no ORDER_BOT_TOKEN here
+  assert.equal((await api("/api/orderbot/setup", { method: "POST", token: ed, body: {} })).status, 409);
+  assert.equal((await api("/api/orderbot/" + "0".repeat(32), { method: "POST", body: { message: { chat: { id: 5, type: "private" }, text: "/start" } } })).status, 404);   // wrong secret
+  const riel = (await api("/api/deals")).data;
+  assert.deepEqual(riel.delivery, { USD: 1, KHR: 4000 });
 });
