@@ -11,6 +11,7 @@ from khmerasian import bayon
 def _no_network_no_real_files(tmp_path, monkeypatch):
     """22 Dec: the private Skills file goes to a temp folder, and the YouTube API is never called for real in tests."""
     monkeypatch.setattr(bayon, "SKILLS_OUT", tmp_path / "skills.json")
+    monkeypatch.setattr(bayon, "COURSES_OUT", tmp_path / "courses.json")
     def no_api(path, **q):
         raise RuntimeError("no network in tests")
     monkeypatch.setattr(bayon, "yt_api", no_api)
@@ -181,6 +182,8 @@ def test_courses_searches_and_popular_are_private(tmp_path, monkeypatch):
     sk = json.loads((tmp_path / "skills.json").read_text())
     assert [x["id"] for x in sk["courses"]] == ["PLcourse01"]                    # ceremonies are not a course
     assert [l["id"] for l in sk["courses"][0]["lessons"]] == ["lesson00001", "lesson00002", "lesson00003"]   # in order
+    pub = json.loads((tmp_path / "courses.json").read_text())                  # 22 Dec 20:25: courses public, nothing else
+    assert set(pub) == {"updated", "courses"} and pub["courses"] == sk["courses"]
     assert {v["id"] for v in sk["suggest"]} == {"srch0000001", "pop00000001"}
     assert [v["id"] for v in sk["watching"]["videos"]] == ["pop00000003"]       # the music video is dropped entirely
     # same day again: no second search / popular / courses call (API allowance)

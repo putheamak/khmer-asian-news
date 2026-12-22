@@ -17,6 +17,14 @@ class H(http.server.BaseHTTPRequestHandler):
         out = json.dumps(obj).encode()
         self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers(); self.wfile.write(out)
     def do_GET(self):
+        if "/w/api.php" in self.path:                       # Wikipedia stand-in (WIKI_BASE=http://127.0.0.1:8790/)
+            from urllib.parse import unquote
+            q = unquote(self.path).lower()
+            pages = {}
+            if "market" in q or "ផ្សារ" in q:
+                pages = {"1": {"title": "Central Market (Phnom Penh)", "fullurl": "https://en.wikipedia.org/wiki/Central_Market_(Phnom_Penh)",
+                               "extract": "The Central Market (Phsar Thmei) is a large market in Daun Penh district of Phnom Penh, built in 1937 in Art Deco style with a central dome."}}
+            return self.send({"query": {"pages": pages}} if pages else {})
         if self.path.startswith("/ask-library.json"): return self.send(LIB)
         if self.path.startswith("/radar-new.json"): return self.send(RADAR)
         self.send_response(404); self.end_headers()
@@ -24,7 +32,11 @@ class H(http.server.BaseHTTPRequestHandler):
         b = json.loads(self.rfile.read(int(self.headers["Content-Length"]))); p = b["contents"][0]["parts"][0]["text"]
         if "Question: " in p:
             q = p.split("Question: ")[1].split("\n")[0].lower()
-            if "visa" in q or "ទិដ្ឋាការ" in q:
+            m = re.search(r"^\[(\d+)\] Wikipedia", p, re.M)
+            if m and ("market" in q or "ផ្សារ" in q):
+                k = int(m.group(1))
+                ans = {"answer": f"The Central Market (Phsar Thmei) is in Daun Penh district [{k}].", "used": [k], "covered": True}
+            elif "visa" in q or "ទិដ្ឋាការ" in q:
                 ans = {"answer": "Apply at the immigration office with your passport and the extension form [1]. Rules can change: please confirm with the office.", "used": [1], "covered": True}
             else:
                 ans = {"answer": "We do not have checked information about this yet.", "used": [], "covered": False}

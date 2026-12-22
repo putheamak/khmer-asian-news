@@ -1037,9 +1037,14 @@ test("22 Dec (Mak): «សួរតាព្រហ្ម» — editors only for n
   assert.equal(a.data.sources[0].checked, "2026-12-22");
   const b = await api("/api/ask", { method: "POST", token: ed, body: { q: `Which football team will win tonight? ${run}` } });
   assert.equal(b.status, 200); assert.equal(b.data.covered, false); assert.deepEqual(b.data.sources, []);
+  // 22 Dec 20:25: Wikipedia for places; the [n] in the answer is the number of the source the reader sees
+  const w = await api("/api/ask", { method: "POST", token: ed, body: { q: `Where is the Central Market in Phnom Penh? ${run}` } });
+  assert.equal(w.data.covered, true, JSON.stringify(w.data));
+  assert.equal(w.data.sources.length, 1); assert.equal(w.data.sources[0].kind, "wiki");
+  assert.match(w.data.answer, /\[1\]/); assert.doesNotMatch(w.data.answer, /\[[2-9]\]/);
   const log = await api("/api/ask/log", { token: ed });
   assert.equal(log.status, 200);
   const mine = log.data.questions.filter((x) => x.q.endsWith(String(run)));
-  assert.equal(mine.length, 2); assert.equal(mine[0].covered, 0);            // the unanswered one comes first
+  assert.equal(mine.length, 3); assert.equal(mine[0].covered, 0);            // the unanswered one comes first
   assert.equal((await api("/api/ask/log", { token: reader })).status, 403);
 });

@@ -2576,6 +2576,28 @@ async function askLibrary(env) {
   ASKLIB = { at: Date.now(), chunks };
   return chunks;
 }
+// 22 Dec 20:25 (Mak: "7 out of 7 could not answer"): Wikipedia (free, no key) is looked up live for places and general
+// facts — never for fees, documents or deadlines (official pages and the editor's notes only).
+async function askWiki(env, q, km) {
+  const out = [], langs = km ? ["km", "en"] : ["en"];
+  const latin = (q.match(/[A-Za-z][A-Za-z0-9'-]+/g) || []).join(" ");
+  await Promise.all(langs.map(async (lg) => {
+    const term = lg === "en" && km ? latin : q;
+    if (!term || term.length < 3) return;
+    const base = env.WIKI_BASE ? `${env.WIKI_BASE}${lg}/w/api.php` : `https://${lg}.wikipedia.org/w/api.php`;
+    const u = `${base}?action=query&generator=search&gsrsearch=${encodeURIComponent(term)}&gsrlimit=2&prop=extracts%7Cinfo&inprop=url&explaintext=1&exchars=2500&format=json&origin=*`;
+    try {
+      const r = await fetch(u, { headers: { "User-Agent": "TapromAsk/1.0 (https://taprom.com)" }, cf: { cacheTtl: 3600, cacheEverything: true } });
+      if (!r.ok) return;
+      const d = await r.json();
+      for (const pg of Object.values(d?.query?.pages || {})) {
+        if (pg.extract && pg.extract.length > 80)
+          out.push({ name: `Wikipedia (${lg === "km" ? "ខ្មែរ" : "English"}) · ${pg.title}`, url: pg.fullurl, checked: new Date().toISOString().slice(0, 10), kind: "wiki", text: pg.extract });
+      }
+    } catch (e) { console.log("ask wiki", lg, e); }
+  }));
+  return out;
+}
 function askPick(chunks, q) {
   const qt = askTerms(q);
   const scored = chunks.map((c) => {
@@ -2597,12 +2619,14 @@ async function askQuestion(req, env, me) {
   const all = await env.DB.prepare("SELECT COUNT(*) AS n FROM ask_log WHERE created > ?").bind(t0).first();
   if (all.n >= ASK_ALL_DAY) throw fail("the desk is busy today — please come back tomorrow", 429);
   const km = KHMER_RX.test(q);
-  const picked = askPick(await askLibrary(env), q);
+  const [lib, wiki] = await Promise.all([askLibrary(env), askWiki(env, q, km)]);
+  const picked = askPick(lib, q).slice(0, ASK_TOP - Math.min(2, wiki.length)).concat(wiki.slice(0, 2));
   let answer = null, used = [], covered = false;
   if (picked.length && env.GEMINI_API_KEY) {
     const src = picked.map((c, i) => `[${i + 1}] ${c.name} (${c.url}, checked ${c.checked || "?"})\n${c.text.slice(0, 1800)}`).join("\n\n");
     const prompt = `You are «សួរតាព្រហ្ម / Ask Taprom», a careful information desk for people in Cambodia (Khmer readers and foreigners).
 Answer ONLY from the numbered sources below. Do not use any other knowledge. Never guess fees, dates, documents or deadlines.
+Wikipedia sources are only for places, history and general facts: never use them for fees, documents, deadlines or procedures.
 If the sources do not answer the question, set "covered" to false and say briefly that you do not have checked information yet,
 and which official office or website (from the sources, if any) the person should ask.
 Do not answer questions about party politics, elections, crime cases, celebrities, betting or lottery, or medical treatment or doses:
@@ -2636,8 +2660,18 @@ Answer as JSON: {"answer": "<the answer>", "used": [<source numbers you used>], 
   }
   if (!answer) answer = km ? "សូមអភ័យទោស យើងខ្ញុំមិនទាន់មានព័ត៌មានដែលបានត្រួតពិនិត្យសម្រាប់សំណួរនេះនៅឡើយទេ។ សូមសួរការិយាល័យផ្លូវការដែលពាក់ព័ន្ធ។ សំណួររបស់អ្នកត្រូវបានកត់ទុក ដើម្បីបន្ថែមព័ត៌មាន។"
     : "Sorry — we do not have checked information for this question yet. Please ask the official office concerned. Your question has been noted so we can add it.";
-  const sources = (covered ? used : []).map((n) => picked[n - 1]).map((c) => ({ name: c.name, url: c.url, checked: c.checked, kind: c.kind }));
-  const seen = new Set(), uniq = sources.filter((x) => !seen.has(x.url) && seen.add(x.url));
+  // the numbers in the answer follow the list the reader sees: [n] of a source shown → its place in that list; others dropped
+  const uniq = [], place = {};
+  for (const n of covered ? used : []) {
+    const c = picked[n - 1];
+    let i = uniq.findIndex((x) => x.url === c.url);
+    if (i < 0) { uniq.push({ name: c.name, url: c.url, checked: c.checked, kind: c.kind }); i = uniq.length - 1; }
+    place[n] = i + 1;
+  }
+  answer = answer.replace(/\[(\d+(?:\s*[,،]\s*\d+)*)\]/g, (m, list) => {
+    const ns = [...new Set(list.split(/\s*[,،]\s*/).map((x) => place[+x]).filter(Boolean))];
+    return ns.length ? `[${ns.join(", ")}]` : "";
+  }).replace(/[ \t]+([.។,])/g, "$1");
   await env.DB.prepare("INSERT INTO ask_log (user_id, q, lang, covered, sources, created) VALUES (?, ?, ?, ?, ?, ?)")
     .bind(me.id, q, km ? "km" : "en", covered ? 1 : 0, JSON.stringify(uniq.map((x) => x.url)), now()).run();
   return json({ answer, covered, sources: uniq, left: isEditor(me, env) ? null : ASK_PER_USER_DAY - mine.n - 1 });

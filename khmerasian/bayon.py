@@ -27,7 +27,8 @@ from .text import is_khmer
 
 log = logging.getLogger("khmerasian.bayon")
 OUT = ROOT / "docs" / "bayon.json"
-SKILLS_OUT = ROOT / "docs" / "bayon-skills.json"   # 22 Dec (Mak): Skills, courses, suggestions — PRIVATE (editor) first
+SKILLS_OUT = ROOT / "docs" / "bayon-skills.json"
+COURSES_OUT = ROOT / "docs" / "bayon-courses.json"   # 22 Dec 20:25: courses are PUBLIC (Mak)   # 22 Dec (Mak): Skills, courses, suggestions — PRIVATE (editor) first
 STATE = ROOT / "data" / "bayon.json"
 TOPICS = ("science", "space", "history", "economy", "tech", "discovery", "health", "sport")
 
@@ -536,6 +537,8 @@ def write_skills(state: dict, cfg: dict, now: datetime, fields: tuple) -> None:
            "suggest": [slim(v) for v in priv if v.get("found")][:150],
            "watching": state.get("watching", {})}
     SKILLS_OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # 22 Dec 20:25 (Mak: "go ahead with courses"): the COURSES are public — readers get only them, in their own file
+    COURSES_OUT.write_text(json.dumps({"updated": out["updated"], "courses": out["courses"]}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 def check(cfg_all: dict) -> str:

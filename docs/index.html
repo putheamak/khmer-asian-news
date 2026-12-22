@@ -1369,21 +1369,22 @@ function trStopLocate(){if(TRMAP&&TRMAP.watch!=null){navigator.geolocation.clear
 let BY=null,BYD={show:[],hide:[]},BYMODE=null,BYT="",BYL="",BYREV=false,BYLOAD=null,BYLIST=[];
 /* 22 Dec (Mak): «ជំនាញ / Skills» — PRIVATE first (editors only): courses (a teacher's lessons in order, «បន្តមើល» kept
    in this browser), skill videos, suggestions from YouTube search and Cambodia's popular list, and what people watch. */
-let BYSK=false,SKD=null,SKC=null;
+let BYSK=false,SKD=null,SKC=null,BYCR=false,CRD=null;   // 22 Dec 20:25 (Mak): COURSES public («📚 វគ្គសិក្សា» for everyone)
 function loadSkills(){if(SKD)return;SKD="…";fetch("bayon-skills.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{SKD=j||{};if(view==="bayon")render()})}
+function loadCourses(){if(CRD)return;CRD="…";fetch("bayon-courses.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{CRD=j||{};if(view==="bayon")render()})}
 const skKey=id=>"kan_course_"+id;
 function skAt(id){try{return +localStorage.getItem(skKey(id))||0}catch(e){return 0}}
 function skSet(id,i){try{localStorage.setItem(skKey(id),String(i))}catch(e){}}
 const skVid=(c,l)=>({id:l.id,title:l.title,channel:c.channel,handle:c.handle,topic:"skills",lang:c.lang,secs:l.secs,short:false,course:c.id});
 function skCard(v,extra){return `<article class="byc" data-vid="${v.id}"><div class="byfr wide"><button class="byplay" data-a="byopen" data-vid="${v.id}" aria-label="${esc(v.title)}"><img src="${byThumb(v)}" alt="" loading="lazy" decoding="async"><span class="bypi">▶</span>${v.secs?`<span class="bylen">${byLen(v.secs)}</span>`:""}</button></div>
  <p class="byt">${esc(v.title)}</p>${byCredit(v)}<span class="muted small">${extra||""}${v.views?byViews(v.views)+" "+esc(t("byViews")):""}</span></article>`}
-function skillsHTML(){if(!SKD||SKD==="…"){loadSkills();return `<p class="empty">…</p>`}
- const L=v=>!BYL||v.lang===BYL,cs=(SKD.courses||[]).filter(L);
- if(SKC){const c=cs.find(x=>x.id===SKC)||(SKD.courses||[]).find(x=>x.id===SKC);if(!c){SKC=null;return skillsHTML()}
+function skillsHTML(only){const D=only?CRD:SKD;if(!D||D==="…"){only?loadCourses():loadSkills();return `<p class="empty">…</p>`}
+ const L=v=>!BYL||v.lang===BYL,cs=(D.courses||[]).filter(L);
+ if(SKC){const c=cs.find(x=>x.id===SKC)||(D.courses||[]).find(x=>x.id===SKC);if(!c){SKC=null;return skillsHTML(only)}
   const at=skAt(c.id),vids=c.lessons.map(l=>skVid(c,l));BYLIST=vids;
   return `<div class="skc"><button class="tchip" data-a="skback">${esc(t("skBack"))}</button><h3 class="skh">${esc(c.title)}</h3>${byCredit({channel:c.channel,handle:c.handle,id:c.lessons[0].id})}
    <ol class="skl">${c.lessons.map((l,i)=>`<li${i===at?' class="on"':""}><button data-a="skplay" data-c="${esc(c.id)}" data-i="${i}"><img src="https://i.ytimg.com/vi/${l.id}/mqdefault.jpg" alt="" loading="lazy"><span><b>${esc(t("skLessons"))} ${knum(i+1)}</b> ${esc(l.title)}${l.secs?` <span class="muted small">${byLen(l.secs)}</span>`:""}</span></button></li>`).join("")}</ol></div>`}
- const vs=(SKD.videos||[]).filter(L),sg=(SKD.suggest||[]).filter(L),w=(SKD.watching||{}).videos||[];BYLIST=vs.concat(sg);
+ const vs=only?[]:(D.videos||[]).filter(L),sg=only?[]:(D.suggest||[]).filter(L),w=only?[]:(D.watching||{}).videos||[];BYLIST=vs.concat(sg);
  const sec=(h,body)=>body?`<h3 class="skh">${h}</h3>${body}`:"";
  const html=sec(esc(t("skCourses"))+` <span class="muted small">(${knum(cs.length)})</span>`,cs.length?`<div class="byg">${cs.map(c=>{const at=skAt(c.id),n=c.lessons.length,l=c.lessons[Math.min(at,n-1)];
    return `<article class="byc"><button class="skcv" data-a="skopen" data-c="${esc(c.id)}"><div class="byfr wide"><img src="https://i.ytimg.com/vi/${l.id}/hqdefault.jpg" alt="" loading="lazy"><span class="sknum">${knum(n)} ${esc(t("skLessons"))}</span></div>
@@ -1430,10 +1431,11 @@ function bayonHTML(){if(!BY){loadBayon();return `<div class="byv"><p class="empt
  const chip=(k,lbl,on,data)=>`<button class="tchip" ${data}="${k}" aria-pressed="${on}">${esc(lbl)}</button>`;
  const head=`<div class="byhead"><p class="muted small">${esc(t("byTag"))}</p>
   <div class="byrow">${chip("shorts",t("byShorts"),mode==="shorts"&&!BYREV,"data-bymode")}${chip("docs",t("byDocs"),mode==="docs"&&!BYREV,"data-bymode")}<span class="bysep"></span>${chip("",t("byAll"),!BYL,"data-bylang")}${chip("km",t("byKm"),BYL==="km","data-bylang")}${chip("en",t("byEn"),BYL==="en","data-bylang")}${rev.length?`<span class="bysep"></span><button class="tchip byrev" data-a="byrev" aria-pressed="${BYREV}">${ic("warn")}${esc(t("byReview"))} (${rev.length})</button>`:""}</div>
-  <div class="byrow">${chip("",t("byAll"),!BYT&&!BYSK,"data-bytop")}${BYTOP.map(k=>chip(k,t("bt_"+k),BYT===k&&!BYSK,"data-bytop")).join("")}${ME&&ME.editor?`<button class="tchip sktag" data-a="bysk" aria-pressed="${BYSK}">🔒 ${esc(t("skTitle"))}</button>`:""}</div>
-  ${tpD&&!BYREV&&!BYSK?`<p class="muted small">✨ ${esc(t("byToday"))}៖ <b>${esc(t("bt_"+tpD))}</b></p>`:""}
+  <div class="byrow">${chip("",t("byAll"),!BYT&&!BYSK&&!BYCR,"data-bytop")}${BYTOP.map(k=>chip(k,t("bt_"+k),BYT===k&&!BYSK&&!BYCR,"data-bytop")).join("")}<button class="tchip" data-a="bycr" aria-pressed="${BYCR}">📚 ${esc(t("skCourses"))}</button>${ME&&ME.editor?`<button class="tchip sktag" data-a="bysk" aria-pressed="${BYSK}">🔒 ${esc(t("skTitle"))}</button>`:""}</div>
+  ${tpD&&!BYREV&&!BYSK&&!BYCR?`<p class="muted small">✨ ${esc(t("byToday"))}៖ <b>${esc(t("bt_"+tpD))}</b></p>`:""}
   ${BYREV?`<p class="muted small">${esc(t("byReviewNote"))}</p>`:""}</div>`;
  if(BYSK&&ME&&ME.editor)return `<div class="byv">${head}<p class="skpriv small">🔒 ${esc(t("skPriv"))}</p>${skillsHTML()}</div>`;
+ if(BYCR)return `<div class="byv">${head}${skillsHTML(true)}</div>`;
  const list=mode==="shorts"&&!BYREV?shorts:BYREV?vs:docs;BYLIST=(mode==="shorts"&&!BYREV?list.slice(0,60):list.slice(0,80));
  if(!list.length)return `<div class="byv">${head}<p class="empty">${esc(t("byNone"))}</p></div>`;
  if(mode==="shorts"&&!BYREV)return `<div class="byv">${head}<div class="bys" id="bys">${list.slice(0,60).map(v=>`<section class="bysl" data-vid="${v.id}">
@@ -1487,12 +1489,13 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a=cpaste]"
  navigator.clipboard.readText().then(x=>{const m=String(x||"").match(/https?:\/\/\S+/),f=document.getElementById("cLink");
   if(!m||!f){toast(t("pPasteNone"));return}f.value=m[0];f.dispatchEvent(new Event("input",{bubbles:true}))}).catch(()=>toast(t("pPasteNone")))});
 // play only what is tapped; a Short that scrolls away goes back to its picture (stops the video, saves data)
-document.addEventListener("click",async e=>{const el=e.target.closest("[data-a=bysk],[data-a=skopen],[data-a=skplay],[data-a=skback],[data-a=byplay],[data-a=byopen],[data-a=byopen1],[data-a=byxplay],[data-a=byxclose],[data-a=byxdclose],.byx [data-a=reply],[data-a=byset],[data-a=byrev],[data-bymode],[data-bylang],[data-bytop]");if(!el)return;e.stopImmediatePropagation();
+document.addEventListener("click",async e=>{const el=e.target.closest("[data-a=bycr],[data-a=bysk],[data-a=skopen],[data-a=skplay],[data-a=skback],[data-a=byplay],[data-a=byopen],[data-a=byopen1],[data-a=byxplay],[data-a=byxclose],[data-a=byxdclose],.byx [data-a=reply],[data-a=byset],[data-a=byrev],[data-bymode],[data-bylang],[data-bytop]");if(!el)return;e.stopImmediatePropagation();
  const d=el.dataset;
- if(d.a==="bysk"){BYSK=!BYSK;SKC=null;BYREV=false;if(BYSK)loadSkills();render();return}
+ if(d.a==="bysk"){BYSK=!BYSK;BYCR=false;SKC=null;BYREV=false;if(BYSK)loadSkills();render();return}
+ if(d.a==="bycr"){BYCR=!BYCR;BYSK=false;SKC=null;BYREV=false;if(BYCR)loadCourses();render();return}
  if(d.a==="skopen"){SKC=d.c;render();scrollTo(0,0);return}
  if(d.a==="skback"){SKC=null;render();return}
- if(d.a==="skplay"){const c=(SKD.courses||[]).find(x=>x.id===d.c);if(!c)return;const i=+d.i;skSet(c.id,i);byxOpen(c.lessons.map(l=>skVid(c,l)),i);return}
+ if(d.a==="skplay"){const c=((BYCR?CRD:SKD)||{}).courses&&((BYCR?CRD:SKD).courses||[]).find(x=>x.id===d.c);if(!c)return;const i=+d.i;skSet(c.id,i);byxOpen(c.lessons.map(l=>skVid(c,l)),i);return}
  if(d.a==="byopen"){const i=BYLIST.findIndex(v=>v.id===d.vid);byxOpen(BYLIST,Math.max(0,i));return}
  if(d.a==="byopen1"){if(!byxOpenId(d.vid))toast(t("byNone"));return}
  if(d.a==="byxplay"){const box=document.getElementById("byxs"),i=+d.i;if(box&&i!==BYXAT)box.scrollTo({top:i*box.clientHeight});byxPlay(i);return}
@@ -1504,7 +1507,7 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-a=b
  if(d.a==="byrev"){BYREV=!BYREV;render();return}
  if(d.bymode!==undefined){BYMODE=d.bymode;BYREV=false;render();scrollTo(0,0);return}
  if(d.bylang!==undefined){BYL=d.bylang;render();return}
- if(d.bytop!==undefined){BYT=d.bytop;BYSK=false;render();return}},true);
+ if(d.bytop!==undefined){BYT=d.bytop;BYSK=false;BYCR=false;render();return}},true);
 (()=>{if(!("IntersectionObserver" in window))return;const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.intersectionRatio<0.4){const fr=x.target.querySelector(".byfr");const f=fr&&fr.querySelector("iframe");const v=f&&(BY||[]).find(y=>y.id===x.target.dataset.vid);
   if(v)fr.innerHTML=`<button class="byplay" data-a="byplay" data-vid="${v.id}" aria-label="${esc(v.title)}"><img src="${byThumb(v)}" alt=""><span class="bypi">▶</span></button>`}}),{threshold:[0,0.4]});
  new MutationObserver(()=>document.querySelectorAll(".bysl:not([data-io])").forEach(el=>{el.dataset.io="1";io.observe(el)})).observe(document.body,{childList:true,subtree:true})})();

@@ -91,7 +91,7 @@ jobs:
           git config user.email "khmerasian-bot@users.noreply.github.com"
           git add data/ docs/radar.json docs/radar-new.json docs/radar-old.json docs/ai-usage.json
           if [ -f docs/bayon.json ]; then git add docs/bayon.json; fi
-          if [ -f docs/bayon-skills.json ]; then git add docs/bayon-skills.json; fi
+          if [ -f docs/bayon-skills.json ]; then git add docs/bayon-skills.json docs/bayon-courses.json; fi
           if [ -d docs/cards ]; then git add -A docs/cards; fi
           git diff --cached --quiet || git commit -m "Talking points radar"
           for i in 1 2 3; do

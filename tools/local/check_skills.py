@@ -38,6 +38,7 @@ with sync_playwright() as p:
             u = r.request.url
             if u.startswith(LIVE): return r.fulfill(response=r.fetch(url=LOCAL + u[len(LIVE):]))
             if u.startswith("http://localhost:8000/bayon-skills.json"): return r.fulfill(body=json.dumps(SK), content_type="application/json")
+            if u.startswith("http://localhost:8000/bayon-courses.json"): return r.fulfill(body=json.dumps({"updated": SK["updated"], "courses": SK["courses"]}), content_type="application/json")
             if u.startswith("http://localhost:8000"): return r.continue_()
             return r.abort()
         pg.route("**/*", route)
@@ -47,6 +48,12 @@ with sync_playwright() as p:
         return pg, errs
     pr, e1 = page(reader)
     chk("reader: no «🔒 ជំនាញ» chip in Bayon", pr.locator("[data-a=bysk]").count() == 0)
+    chk("reader: public «📚 វគ្គសិក្សា» chip (22 Dec 20:25)", pr.locator("[data-a=bycr]").count() == 1)
+    pr.locator("[data-a=bycr]").click(); pr.wait_for_timeout(1000)
+    rt = pr.inner_text("body")
+    chk("reader: sees the course, but none of the private parts", "មេរៀនភាសាអង់គ្លេស ថ្នាក់ទី៧" in rt and "Excel for beginners" not in rt and "My day trip vlog" not in rt and pr.locator(".skpriv").count() == 0)
+    pr.locator("[data-a=skplay]").first.click(); pr.wait_for_timeout(800)
+    chk("reader: «ចាប់ផ្តើម» opens lesson 1 in the player", pr.locator("#byx").count() == 1)
     pe, e2 = page(ed)
     chip = pe.locator("[data-a=bysk]")
     chk("editor: «🔒 ជំនាញ» chip in Bayon", chip.count() == 1)

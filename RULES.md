@@ -1374,3 +1374,9 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   Before opening to everyone: Mak checks answers, and the Ministry of Information registration.
 - Checks: tests/test_bayon.py, tests/test_asklib.py, tests/test_radar.py (YouTube views); server test «សួរតាព្រហ្ម»;
   tools/local/check_skills.py, check_ask.py; tools/local/fakegem.py = local stand-in for Gemini and the site files.
+- 22 Dec 20:25 (Mak: "go ahead with courses"): Bayon COURSES are PUBLIC — «📚 វគ្គសិក្សា» chip for every reader, from
+  docs/bayon-courses.json (courses only). Skill videos, suggestions and «what people watch» stay private (🔒, editors).
+- 22 Dec 20:25 (Mak: "7 out of 7 could not answer"): «សួរតាព្រហ្ម» now also looks up Wikipedia (Khmer + English, free)
+  live for places, history and general facts — never for fees, documents, deadlines or procedures. The [n] in an answer
+  now always matches the numbered source list the reader sees (a bug showed [9] with one source). Official procedures
+  (visa…) still need readable official pages or the editor's checked notes (`ask: notes`).
