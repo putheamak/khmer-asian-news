@@ -25750,5 +25750,43 @@
         "title": "a group of people working in a factory"
       }
     ]
+  },
+  "unsplash:glass products cargo": {
+    "at": "2026-12-22T11:56:29.572262+00:00",
+    "photos": [
+      {
+        "src": "https://images.unsplash.com/photo-1672062519525-5c04bfaefea3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8Z2xhc3MlMjBwcm9kdWN0cyUyMGNhcmdvfGVufDF8MHx8fDE3OTc5NDA1ODl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-couple-of-brown-bottles-sitting-on-top-of-a-wooden-table-jan5QW1W2AM?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Denley Photography",
+        "author_page": "https://unsplash.com/@denleyphotography?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/jan5QW1W2AM/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8Z2xhc3MlMjBwcm9kdWN0cyUyMGNhcmdvfGVufDF8MHx8fDE3OTc5NDA1ODl8MA",
+        "title": "a couple of brown bottles sitting on top of a wooden table"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1714479124820-8aaa9c7722af?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8Z2xhc3MlMjBwcm9kdWN0cyUyMGNhcmdvfGVufDF8MHx8fDE3OTc5NDA1ODl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-bottle-of-deodorant-next-to-a-potted-plant-mY8Iyk7UYoE?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "GoGoNano",
+        "author_page": "https://unsplash.com/@gogonano?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/mY8Iyk7UYoE/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8Z2xhc3MlMjBwcm9kdWN0cyUyMGNhcmdvfGVufDF8MHx8fDE3OTc5NDA1ODl8MA",
+        "title": "a bottle of deodorant next to a potted plant"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1770968019204-6e9ed4ab6305?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8M3x8Z2xhc3MlMjBwcm9kdWN0cyUyMGNhcmdvfGVufDF8MHx8fDE3OTc5NDA1ODl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/glass-doors-reflecting-shops-and-the-ocean-_QfK0jMqPdk?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Korra 7",
+        "author_page": "https://unsplash.com/@cocokorra7?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/_QfK0jMqPdk/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8M3x8Z2xhc3MlMjBwcm9kdWN0cyUyMGNhcmdvfGVufDF8MHx8fDE3OTc5NDA1ODl8MA",
+        "title": "Glass doors reflecting shops and the ocean"
+      }
+    ]
   }
 }

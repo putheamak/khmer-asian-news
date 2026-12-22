@@ -1,247 +1,235 @@
-2026-12-22 07:48:18,872 INFO Google News – កម្ពុជា (Cambodia, Khmer)       80 items
-2026-12-22 07:48:19,192 INFO Google News – ខ្មែរ (Khmer)                   59 items
-2026-12-22 07:48:19,649 INFO Google News – Cambodia economy                54 items
-2026-12-22 07:48:20,029 INFO Google News – Cambodia investment             60 items
-2026-12-22 07:48:20,417 INFO Google News – Cambodia tourism                55 items
-2026-12-22 07:48:20,638 INFO Google News – Cambodian workers abroad         1 items
-2026-12-22 07:48:21,034 INFO Google News – Cambodia scams & payments       46 items
-2026-12-22 07:48:21,469 INFO Google News – Khmer Times business           100 items
-2026-12-22 07:48:21,790 INFO Google News – Phnom Penh Post business        21 items
-2026-12-22 07:48:22,038 INFO Google News – Kiripost / Cambodianess         28 items
-2026-12-22 07:48:22,423 INFO Google News – ASEAN economy                   52 items
-2026-12-22 07:48:23,024 INFO Google News – SEA countries economy           96 items
-2026-12-22 07:48:23,438 INFO Google News – Singapore business              70 items
-2026-12-22 07:48:23,842 INFO Google News – Southeast Asia investment       52 items
-2026-12-22 07:48:24,328 INFO Google News – The Star (Malaysia)             99 items
-2026-12-22 07:48:24,617 INFO Google News – Jakarta Post                    50 items
-2026-12-22 07:48:25,069 INFO Google News – Borneo Bulletin                 98 items
-2026-12-22 07:48:25,496 INFO Google News – Southeast Asia travel           60 items
-2026-12-22 07:48:25,795 INFO Google News – Mekong & climate                26 items
-2026-12-22 07:48:26,068 INFO Google News – Migrant workers in ASEAN         9 items
-2026-12-22 07:48:26,739 INFO Koh Santepheap                                 1 items
-2026-12-22 07:48:27,195 INFO Kampuchea Thmey                                8 items
-2026-12-22 07:48:29,061 INFO DAP News                                      10 items
-2026-12-22 07:48:29,203 INFO CNA Asia                                      20 items
-2026-12-22 07:48:29,257 INFO CNA Business                                  20 items
-2026-12-22 07:48:30,556 INFO VnExpress – Business                          16 items
-2026-12-22 07:48:31,894 INFO VnExpress – News                              17 items
-2026-12-22 07:48:33,266 INFO Bangkok Post – Business                       10 items
-2026-12-22 07:48:34,508 INFO Bangkok Post – Thailand                       10 items
-2026-12-22 07:48:35,864 INFO Rappler – Business                             5 items
-2026-12-22 07:48:36,836 INFO Inquirer – Business                           34 items
-2026-12-22 07:48:37,806 INFO Inquirer – Global Nation                      29 items
-2026-12-22 07:48:37,921 INFO Straits Times – Asia                          50 items
-2026-12-22 07:48:37,983 INFO Straits Times – Business                      21 items
-2026-12-22 07:48:38,612 INFO Antara                                        50 items
-2026-12-22 07:48:40,387 INFO TVK website                                   10 items
-2026-12-22 07:48:40,936 INFO Laotian Times                                 13 items
-2026-12-22 07:48:41,950 INFO Telegram – Fresh News                         17 items
-2026-12-22 07:48:42,929 INFO Telegram – Thmey Thmey                         9 items
-2026-12-22 07:48:44,364 INFO Telegram – Kampuchea Thmey                    20 items
-2026-12-22 07:48:45,299 INFO Telegram – Post Khmer                          7 items
-2026-12-22 07:48:46,420 INFO Telegram – CNC                                14 items
-2026-12-22 07:48:47,446 INFO Telegram – Khmer Times                        20 items
-2026-12-22 07:48:48,227 INFO Telegram – BTV News Cambodia                   6 items
-2026-12-22 07:48:49,302 INFO Telegram – BTV News Global                    18 items
-2026-12-22 07:48:50,438 INFO Telegram – Bayon TV                            8 items
-2026-12-22 07:48:51,328 INFO Telegram – Phnom Penh Post                    11 items
-2026-12-22 07:48:52,446 INFO Telegram – Vayo FM                             9 items
-2026-12-22 07:48:53,450 INFO Telegram – Hang Meas HDTV                     11 items
-2026-12-22 07:48:54,455 INFO Telegram – TVK                                20 items
-2026-12-22 07:48:55,408 INFO Telegram – CNA                                20 items
-2026-12-22 07:48:55,940 WARNING YouTube feed failed BTV News Cambodia: HTTP Error 503: Service Unavailable
-2026-12-22 07:48:56,085 WARNING YouTube feed failed Hang Meas Flash News: HTTP Error 503: Service Unavailable
-2026-12-22 07:48:56,171 WARNING YouTube feed failed Hang Meas HDTV: HTTP Error 503: Service Unavailable
-2026-12-22 07:48:56,579 WARNING YouTube feed failed TVK: HTTP Error 503: Service Unavailable
-2026-12-22 07:48:57,164 WARNING YouTube feed failed Bayon Television: HTTP Error 503: Service Unavailable
-2026-12-22 07:48:57,621 WARNING YouTube feed failed CNC: HTTP Error 503: Service Unavailable
-2026-12-22 07:48:58,139 WARNING YouTube feed failed CTN: HTTP Error 503: Service Unavailable
-2026-12-22 07:48:58,621 WARNING YouTube feed failed PNN: HTTP Error 503: Service Unavailable
-2026-12-22 07:48:59,400 WARNING YouTube feed failed CNA: HTTP Error 503: Service Unavailable
-2026-12-22 07:48:59,401 INFO Facebook tips                                  0 items
-2026-12-22 07:48:59,401 INFO Headlines collected: 1441
-2026-12-22 07:48:59,455 INFO Skipped (celebrity): Thai influencer, who threatened Cambodia with noise and sewage, faces criminal investigati
-2026-12-22 07:48:59,481 INFO Skipped (sport): Soft tennis chief serves up clean-sport call
-2026-12-22 07:48:59,550 INFO Skipped (crime): The Deputy Prime Minister of Cambodia visits and works at Drug Rehabilitation Center No. 4
-2026-12-22 07:48:59,554 INFO Skipped (party_politics): Candlelight Party Faces Uncertainty in Local Elections After Suspending Ties with Khmer Wi
-2026-12-22 07:48:59,556 INFO Skipped (crime): Crash on Attleboro highway involves 6 vehicles, several people injured
-2026-12-22 07:48:59,557 INFO Skipped (crime): Canton police officer placed on leave after arrest on breaking and entering, assault charg
-2026-12-22 07:48:59,569 INFO Skipped (betting): Massachusetts woman has the future in mind after hitting $1 million State Lottery prize
-2026-12-22 07:48:59,572 INFO Skipped (crime): Massachusetts State Police respond to Route 6 rollover crash that seriously injured 3 peop
-2026-12-22 07:48:59,586 INFO Skipped (crime): Pedestrian struck and killed by train in Providence headed to Boston
-2026-12-22 07:48:59,588 INFO Skipped (crime): ICE arrests Massachusetts ride share driver after release on low bail on Kidnapping, Assau
-2026-12-22 07:48:59,591 INFO Skipped (crime): 4 arrested after 41 rounds fired into residence with young children inside in Rhode Island
-2026-12-22 07:48:59,598 INFO Skipped (crime): Fall River Police Department commemorating one of their most memorable arrests for charity
-2026-12-22 07:48:59,604 INFO Skipped (betting): Massachusetts man has his plans laid out after winning 1.6 million playing $1 on State Lot
-2026-12-22 07:48:59,612 INFO Skipped (sport): Fall River soccer club becomes New England Champions, moving on to Nationals
-2026-12-22 07:48:59,613 INFO Skipped (crime): Fall River man held without bail after being accused of armed robbery of convenience store
-2026-12-22 07:48:59,619 INFO Skipped (sport): Fall River MMA fighter to take 3 fight win streak against UFC vet who has fought for title
-2026-12-22 07:48:59,621 INFO Skipped (crime): Two women killed in separate pedestrian collisions in Massachusetts
-2026-12-22 07:48:59,624 INFO Skipped (betting): Patrons, workers, will be able to breathe a little easier at Tiverton casino after legisla
-2026-12-22 07:48:59,626 INFO Skipped (betting): Lightning strikes twice for Massachusetts woman as she hits second big State Lottery prize
-2026-12-22 07:48:59,634 INFO Skipped (crime): Fall River man sentenced to prison after investigation into fatal drug overdose
-2026-12-22 07:48:59,635 INFO Skipped (crime): Massachusetts State Police make arrest after seizure of nearly 20 pounds of drugs
-2026-12-22 07:48:59,637 INFO Skipped (crime): Home ruled uninhabitable after multiple vehicles crash into building near Massachusetts, R
-2026-12-22 07:48:59,640 INFO Skipped (crime): 19-year-old killed in fiery crash on I-495 remembered as kindhearted, hardworking
-2026-12-22 07:48:59,642 INFO Skipped (betting): Massachusetts man to fulfill dream after hitting top prize in State Lottery instant game
-2026-12-22 07:48:59,725 INFO Skipped (crime): ‘Second Park Wang-yeol’ Cambodian Drug Kingpin Repatriated to South Korea...146 Transnatio
-2026-12-22 07:48:59,726 INFO Skipped (crime): Korea Repatriates 146 Transnational Crime Suspects, Including 'Cambodia Drug Lord'
-2026-12-22 07:48:59,732 INFO Skipped (crime): Drugs Supplied to South Korea Even From Prison... 146 Repatriated in One Month, Including 
-2026-12-22 07:48:59,790 INFO Skipped (crime): 16 S'poreans arrested in M'sia & Cambodia for drug trafficking after online job offers pro
-2026-12-22 07:48:59,806 INFO Skipped (financial_tips): Banks, not crypto, carried most of the money in INTERPOL’s $142M scam crackdown
-2026-12-22 07:48:59,818 INFO Skipped (financial_tips): Interpol operations: Nigerians among 5,700 pipo identified across countries for latest inv
-2026-12-22 07:48:59,823 INFO Skipped (crime): ‘Cambodia Drug Kingpin’ Repatriated to South Korea ... 146 Transnational Crime Suspects Es
-2026-12-22 07:48:59,825 INFO Skipped (crime): Preah Vihear Authorities Say Kuy Natives Arrested for Drug Abuse, Not Due to Land Dispute
-2026-12-22 07:48:59,833 INFO Skipped (financial_tips): Blue House to Repatriate Another Group of Overseas Fugitives... Crypto Tracing Team Also D
-2026-12-22 07:48:59,836 INFO Skipped (party_politics): Barisan Nasional Withdraws Support From Anwar Ibrahim Government
-2026-12-22 07:48:59,839 INFO Skipped (financial_tips): Operation HAECHI VII: 50 Crypto Wallets Frozen, But There Is More
-2026-12-22 07:48:59,853 INFO Skipped (outside_region): Pakistan and India clash over border killing
-2026-12-22 07:48:59,869 INFO Skipped (party_politics): French police arrest over 660 in pre-Christmas protests
-2026-12-22 07:48:59,871 INFO Skipped (crime): Nearly 29,000 arrested, over 8 tonnes of drugs seized in 11 months
-2026-12-22 07:48:59,875 INFO Skipped (sport): ‘Sports for All’ inspires young athletes in Preah Sihanouk province
-2026-12-22 07:48:59,879 INFO Skipped (party_politics): Malaysia’s Barisan Nasional pulls support for Anwar
-2026-12-22 07:48:59,883 INFO Skipped (sport): ‘Sports for All’ inspires young athletes in Preah Sihanouk province
-2026-12-22 07:48:59,899 INFO Skipped (crime): 41 arrested in Pailin casino raid
-2026-12-22 07:48:59,954 INFO Skipped (outside_region): India Coal Mine Disaster Puts Spotlight On Worker Safety
-2026-12-22 07:49:00,032 INFO Skipped (outside_region): India–EU Free Trade Deal Is A Political Triumph, But Export Hurdles Remain – Analysis
-2026-12-22 07:49:00,258 INFO Skipped (outside_region): Not India! These countries are the world's biggest gold buyers per person: Singapore, Iran
-2026-12-22 07:49:00,288 INFO Skipped (financial_tips): DOJ Shuts Down 48 Websites Linked to Crypto Ponzi Scheme
-2026-12-22 07:49:00,294 INFO Skipped (financial_tips): US Justice Department Shuts Down 48 Websites Tied to Alleged Crypto Ponzi Scheme, Stepping
-2026-12-22 07:49:00,338 INFO Skipped (crime): New drugs for Japan, generics for Southeast Asia: KOTRA maps K-pharma export strategy
-2026-12-22 07:49:00,455 INFO Skipped (outside_region): Indian boom fuels bright outlook for 2027
-2026-12-22 07:49:00,485 INFO Skipped (sport): Football: Nafuzi hopes to steady the ship as Terengganu brace for triple blows
-2026-12-22 07:49:00,499 INFO Skipped (party_politics): BGN chief Sudaryono emerges as potential candidate for agriculture minister - Politics
-2026-12-22 07:49:00,515 INFO Skipped (crime): 12 killed in separate truck crashes in South Papua, East Java
-2026-12-22 07:49:00,523 INFO Skipped (party_politics): Netanyahu calls for toppling Eisenkot government, as Tel Aviv protests again turn violent 
-2026-12-22 07:49:00,572 INFO Skipped (party_politics): Police arrest hundreds as anti-government protests erupt across France
-2026-12-22 07:49:00,610 INFO Skipped (sport): Indian football body owes USD5.61mn in dues, says chief
-2026-12-22 07:49:00,622 INFO Skipped (sport): Billie Eilish, Harry Styles among Coachella line-up as festival returns
-2026-12-22 07:49:00,627 INFO Skipped (sport): Jota double fires Liverpool into League Cup final
-2026-12-22 07:49:00,703 INFO Skipped (outside_region): What's driving India's next wave of outbound travel?
-2026-12-22 07:49:00,739 INFO Skipped (outside_region): Qantas to suspend flights from Australia to India for seven months in 2027
-2026-12-22 07:49:00,782 INFO Skipped (outside_region): Air India to Continue 1,200+ International Flights Monthly Through August 2026
-2026-12-22 07:49:00,845 INFO Skipped (sport): កីឡាករពី​តំបន់់​អាស៊ាន ៩ នាក់ ក្នុង​នោះ​មាន​កម្ពុជា ១ នាក់​ធ្លាប់​​លេង​នៅ​លីគបាល់ទាត់អាល្ល
-2026-12-22 07:49:00,880 INFO Skipped (outside_region): Families' patience wears thin as India coal mine rescue enters 10th day
-2026-12-22 07:49:00,887 INFO Skipped (party_politics): Malaysia’s UMNO rejects Anwar’s Cabinet appointments, reaffirms withdrawal from unity gove
-2026-12-22 07:49:00,893 INFO Skipped (party_politics): India's SpiceJet employees protest at airline's headquarters over unpaid salaries
-2026-12-22 07:49:00,895 INFO Skipped (outside_region): Families demand answers after deadly India mine blast
-2026-12-22 07:49:00,906 INFO Skipped (outside_region): Flooding stalls recovery of missing miners after India coal mine blast
-2026-12-22 07:49:00,943 INFO Skipped (sport): 'Snow Princess' Eileen Gu ranks as world’s fourth-highest-paid female athletes
-2026-12-22 07:49:00,959 INFO Skipped (celebrity): Singapore hawker reportedly loses $770 to fake food influencers
-2026-12-22 07:49:00,966 INFO Skipped (crime): HCMC police probe 700, seize 226 kg of drugs following Aplus Saigon bar raid
-2026-12-22 07:49:00,979 INFO Skipped (outside_region): Air India finds 66 of 75 plane parts missing, accuses staff of stealing safety-critical co
-2026-12-22 07:49:00,995 INFO Skipped (crime): Three Chinese nationals arrested at Vietnam airport over robbery in debt dispute
-2026-12-22 07:49:01,149 INFO Skipped (crime): Scores hurt, 7 killed as Bangladesh forces clash with ex-leader’s supporters
-2026-12-22 07:49:01,151 INFO Skipped (party_politics): Thousands rally in Israel’s biggest anti-Eisenkot protest yet
-2026-12-22 07:49:01,167 INFO Skipped (crime): Thai authorities arrest suspect tied to island trafficking camps
-2026-12-22 07:49:01,176 INFO Skipped (outside_region): Families’ patience wears thin as India coal mine rescue enters 10th day
-2026-12-22 07:49:01,185 INFO Skipped (party_politics): UMNO’s Khaled Nordin absent from Malaysia’s Cabinet swearing-in ceremony
-2026-12-22 07:49:01,203 INFO Skipped (party_politics): UMNO says no to all ministerial posts, calls on Malaysian PM Anwar to dissolve Parliament
-2026-12-22 07:49:01,205 INFO Skipped (party_politics): Forget hashtags: South Korea’s students protest with pen and paper
-2026-12-22 07:49:01,215 INFO Skipped (outside_region): Chair of India’s crisis-hit SpiceJet tells staff airline not shutting down, sources say
-2026-12-22 07:49:01,223 INFO Skipped (party_politics): Malaysian PM Anwar names UMNO’s Khaled Nordin as new DPM in Cabinet reshuffle; BN’s Zahid 
-2026-12-22 07:49:01,227 INFO Skipped (party_politics): Explainer-Is Malaysia headed for an early election?
-2026-12-22 07:49:01,228 INFO Skipped (outside_region): Families demand answers after deadly India mine blast
-2026-12-22 07:49:01,243 INFO Skipped (financial_tips): Crypto exchange Binance reports $3.9 billion profit in 2025
-2026-12-22 07:49:01,314 INFO Skipped (crime): Police arrest 164 KKB-linked individuals in Papua in 2026
-2026-12-22 07:49:01,341 INFO Skipped (crime): Indonesia's police chief vows action against officers in drug cases
-2026-12-22 07:49:01,423 INFO Skipped (crime): ក្រុមអង្គរក្សរបស់អ្នកឧកញ៉ា ឃុន សៀ ដែលប្រើហិង្សាទាំងកម្រោលលើអ្នកលក់សណ្តែកដី ផ្តើមចេញពីគ្រោះ
-2026-12-22 07:49:01,431 INFO Skipped (crime): ក្រុមអង្គរក្សរបស់អ្នកឧកញ៉ា ឃុន សៀ ដែលប្រើហិង្សាទាំងកម្រោលលើអ្នកលក់សណ្តែកដី ផ្តើមចេញពីគ្រោះ
-2026-12-22 07:49:01,437 INFO Skipped (crime): អង្គរក្សអ្នកឧកញ៉ា ឃុន សៀ ដែលប្រើហិង្សាទាំងកម្រោលលើអ្នកលក់សណ្តែកដី ធ្វើឲ្យមហាជនរិះគន់កក្រើក
-2026-12-22 07:49:01,453 INFO Skipped (party_politics): Cambodia’s Opposition Alliance Fractures as Candlelight Party Suspends Cooperation With Kh
-2026-12-22 07:49:01,469 INFO Skipped (party_politics): ព្រឹត្តិការណ៍អន្តរជាតិ៖ Eisenkot ប្តេជ្ញាមិនចុះញ៉មនឹងបាតុកម្មហិង្សា ខណៈលោក Netanyahu លុបឯក
-2026-12-22 07:49:01,474 INFO Skipped (sport): កីឡាករ​អាមេរិក Jonathan Campbell អត់​ទ្រាំ​សរសើរ​ក្លិបព្រះ​ខ័ន​រាជ​ស្វាយរៀងមិន​បាន ក្រោយ​ច
-2026-12-22 07:49:01,518 INFO Skipped (crime): ចាប់ខ្លួនស្ត្រីដែលបើករថយន្តបង្កគ្រោះថ្នាក់ចរាចរណ៍ បណ្តាលស្លាប់យុវជនម្នាក់នៅខេត្តបាត់ដំបង ក
-2026-12-22 07:49:01,522 INFO Skipped (party_politics): មន្ត្រីនគរបាលជាង ៤០ នាក់របួស ខណៈបាតុករ ៤៥ នាក់ត្រូវឃាត់ខ្លួន អំឡុងបាតុកម្មគាំទ្រលោក ណេតាន់
-2026-12-22 07:49:01,533 INFO Skipped (crime): វីដេអូ៖ របាយការណ៍ក្រសួងមហាផ្ទៃ ៖ រយៈពេល២០ថ្ងៃក្នុងខែធ្នូ ឆ្នាំ២០២៦ គ្រោះថ្នាក់ចរាចរណ៍ផ្លូវ
-2026-12-22 07:49:01,536 INFO Skipped (party_politics): វីដេអូ៖ មន្ត្រីនគរបាលជាង៤០នាក់របួស ខណៈបាតុករ៤៥នាក់ត្រូវឃាត់ខ្លួន អំឡុងពេលបាតុកម្មគាំទ្រលោក
-2026-12-22 07:49:01,547 INFO Skipped (crime): 104 killed in road accidents in 20 days
-2026-12-22 07:49:01,580 INFO Skipped (party_politics): បេក្ខជន ៣៨នាក់ ជាប់ជាសិស្សមន្ត្រីក្រមការ ហើយមានបេក្ខជនប្រឡងសិស្សមន្ត្រីជាន់ខ្ពស់ជាង ១០០នាក
-2026-12-22 07:49:01,688 INFO Skipped (sport): ផ្សាយផ្ទាល់ (Live) កម្មវិធីប្រដាល់គុនខ្មែរអន្ដរជាតិ AIRA SUPER STRENGTH KUN KHMER (20 ធ្នូ
-2026-12-22 07:49:01,750 INFO Skipped (party_politics): Police are investigating a suspected AI-generated image showing cyclists protesting along 
-2026-12-22 07:49:01,752 INFO Skipped (celebrity): A 54-year-old mall cleaner in China went viral for his resemblance to actor Hu Ge.
-2026-12-22 07:49:01,770 INFO Skipped (party_politics): Malaysia PM Anwar Ibrahim has named defence minister Khaled Nordin as his new deputy PM fo
-2026-12-22 07:49:01,778 INFO Skipped (party_politics): Malaysia PM Anwar Ibrahim has named defence minister Khaled Nordin as his new deputy PM fo
-2026-12-22 07:51:57,808 INFO Summary check failed (try 1) for fd7c593a87: The summary describes the fraud suspect as a "key suspect", but the sources do not state that the suspect was a "key" suspect.
-2026-12-22 07:52:39,159 INFO Summary check failed (try 1) for a04092bdb5: The summary states that both were 'discussions' and that they 'aimed to raise awareness', which is not in the sources ('The City of Fog' is not identified as a discussion, and the sources do not state the aims of either).
-2026-12-22 07:53:21,898 INFO Summary check failed (try 1) for a10297817d: The statement that changes in global central bank policies can affect interest rates and borrowing costs across Southeast Asia is not supported by the sources.
-2026-12-22 07:53:57,042 INFO Summary check failed (try 1) for d8a5c07494: The final sentence of the brief ("ប្រាក់ចំណូលទាំងនេះបានមកពីការនាំចេញផលិតផលកង់ និងដំឡូងមីទៅកាន់ទីផ្សារបរទេស។" / "These figures detail export revenues generated from Cambodian bicycles and cassava.") repeats the information from the previous sentences and is filler.
-2026-12-22 07:54:34,896 INFO Summary check failed (try 1) for 04c735865c: number 330000 is not in the sources
-2026-12-22 07:54:53,865 INFO Summary check failed (try 2) for 04c735865c: In title_en and brief_en, the phrase "33 ten-thousand dollars" / "33 ten-thousand US dollars" is a literal, unnatural translation of Khmer (33 ម៉ឺនដុល្លារ); it should be written as "$330,000" or "330,000 US dollars".
-2026-12-22 07:55:16,060 INFO Background sentence dropped for 091601b5a7: BACKGROUND: United Arab Emirates is translated incorrectly in Khmer as "សហរដ្ឋអាទិត្យអាល់អេមីរ៉ាត".
-2026-12-22 07:55:54,125 INFO Summary check failed (try 1) for 879af113d9: CNA938 is a radio station ordinary Cambodians may not know, named without stating in brackets what it is and which country it comes from (e.g. Singapore radio station CNA938).; The detail about protecting oneself (ការការពារខ្លួន) in brief_km is not in the sources, and causes the Khmer and English versions to differ.; The summary includes details about a detailed program examination and discussion highlighting ways to spot scams that are not stated in the source.
-2026-12-22 07:56:31,589 INFO Summary check failed (try 1) for 35679c1abb: The Khmer title includes "ឆាតធ័រ" (charter), but the English title omits "Charter".; "coastal destination" in the English summary is not in the sources, which only mention Preah Sihanouk.; The third sentence in the summary repeats the information already stated in the first sentence.
-2026-12-22 07:56:48,001 INFO AI summaries written and checked: 9
-2026-12-22 07:56:51,518 INFO Repeated stories merged: 2
-2026-12-22 07:57:20,357 WARNING Photo words failed (gemini-2.5-flash): HTTP Error 404: Not Found
-2026-12-22 07:57:20,385 INFO Place photos added: 4
-2026-12-22 07:57:21,069 INFO 
-🆕 7 new stories are live on the website now (marked 🆕, first in ថ្មីបំផុត)
+2026-12-22 11:48:41,549 INFO Google News – កម្ពុជា (Cambodia, Khmer)       85 items
+2026-12-22 11:48:41,881 INFO Google News – ខ្មែរ (Khmer)                   61 items
+2026-12-22 11:48:42,241 INFO Google News – Cambodia economy                53 items
+2026-12-22 11:48:42,587 INFO Google News – Cambodia investment             53 items
+2026-12-22 11:48:42,968 INFO Google News – Cambodia tourism                52 items
+2026-12-22 11:48:43,183 INFO Google News – Cambodian workers abroad         1 items
+2026-12-22 11:48:43,525 INFO Google News – Cambodia scams & payments       43 items
+2026-12-22 11:48:43,958 INFO Google News – Khmer Times business           100 items
+2026-12-22 11:48:44,174 INFO Google News – Phnom Penh Post business        25 items
+2026-12-22 11:48:44,377 INFO Google News – Kiripost / Cambodianess         29 items
+2026-12-22 11:48:44,712 INFO Google News – ASEAN economy                   52 items
+2026-12-22 11:48:45,214 INFO Google News – SEA countries economy           98 items
+2026-12-22 11:48:45,601 INFO Google News – Singapore business              72 items
+2026-12-22 11:48:45,959 INFO Google News – Southeast Asia investment       53 items
+2026-12-22 11:48:46,410 INFO Google News – The Star (Malaysia)             99 items
+2026-12-22 11:48:46,680 INFO Google News – Jakarta Post                    55 items
+2026-12-22 11:48:47,057 INFO Google News – Borneo Bulletin                 97 items
+2026-12-22 11:48:47,417 INFO Google News – Southeast Asia travel           59 items
+2026-12-22 11:48:47,645 INFO Google News – Mekong & climate                26 items
+2026-12-22 11:48:47,868 INFO Google News – Migrant workers in ASEAN         8 items
+2026-12-22 11:48:48,018 WARNING Feed unreadable Koh Santepheap: <unknown>:2:0: syntax error
+2026-12-22 11:48:48,486 INFO Kampuchea Thmey                                8 items
+2026-12-22 11:48:48,756 WARNING Feed unreadable DAP News: <unknown>:2:0: syntax error
+2026-12-22 11:48:48,863 INFO CNA Asia                                      20 items
+2026-12-22 11:48:48,925 INFO CNA Business                                  20 items
+2026-12-22 11:48:49,990 INFO VnExpress – Business                          18 items
+2026-12-22 11:48:50,861 INFO VnExpress – News                              19 items
+2026-12-22 11:48:52,237 INFO Bangkok Post – Business                       10 items
+2026-12-22 11:48:53,684 INFO Bangkok Post – Thailand                       10 items
+2026-12-22 11:48:54,014 WARNING Feed unreadable Rappler – Business: <unknown>:2:0: syntax error
+2026-12-22 11:48:54,663 INFO Inquirer – Business                           36 items
+2026-12-22 11:48:55,259 INFO Inquirer – Global Nation                      28 items
+2026-12-22 11:48:55,367 INFO Straits Times – Asia                          50 items
+2026-12-22 11:48:55,455 INFO Straits Times – Business                      26 items
+2026-12-22 11:51:10,660 WARNING Feed unreadable Antara: <urlopen error [Errno 110] Connection timed out>
+2026-12-22 11:51:12,633 INFO TVK website                                   10 items
+2026-12-22 11:51:13,299 INFO Laotian Times                                 13 items
+2026-12-22 11:51:14,191 INFO Telegram – Fresh News                          6 items
+2026-12-22 11:51:16,021 INFO Telegram – Thmey Thmey                        19 items
+2026-12-22 11:51:17,537 INFO Telegram – Kampuchea Thmey                    20 items
+2026-12-22 11:51:18,807 INFO Telegram – Post Khmer                          7 items
+2026-12-22 11:51:19,736 INFO Telegram – CNC                                 8 items
+2026-12-22 11:51:20,785 INFO Telegram – Khmer Times                        20 items
+2026-12-22 11:51:21,709 INFO Telegram – BTV News Cambodia                   8 items
+2026-12-22 11:51:22,829 INFO Telegram – BTV News Global                    20 items
+2026-12-22 11:51:24,237 INFO Telegram – Bayon TV                            8 items
+2026-12-22 11:51:25,189 INFO Telegram – Phnom Penh Post                    11 items
+2026-12-22 11:51:26,371 INFO Telegram – Vayo FM                            11 items
+2026-12-22 11:51:27,517 INFO Telegram – Hang Meas HDTV                     14 items
+2026-12-22 11:51:28,367 INFO Telegram – TVK                                 3 items
+2026-12-22 11:51:29,407 INFO Telegram – CNA                                20 items
+2026-12-22 11:51:30,055 INFO YouTube – BTV News Cambodia                   15 items
+2026-12-22 11:51:30,055 INFO YouTube – BTV News Cambodia                   15 items
+2026-12-22 11:51:30,301 INFO YouTube – Hang Meas Flash News                 8 items
+2026-12-22 11:51:30,301 INFO YouTube – Hang Meas Flash News                 8 items
+2026-12-22 11:51:30,544 INFO YouTube – Hang Meas HDTV                       2 items
+2026-12-22 11:51:30,544 INFO YouTube – Hang Meas HDTV                       2 items
+2026-12-22 11:51:31,062 INFO YouTube – TVK                                 15 items
+2026-12-22 11:51:31,062 INFO YouTube – TVK                                 15 items
+2026-12-22 11:51:31,688 INFO YouTube – Bayon Television                    14 items
+2026-12-22 11:51:31,688 INFO YouTube – Bayon Television                    14 items
+2026-12-22 11:51:32,292 INFO YouTube – CNC                                  5 items
+2026-12-22 11:51:32,292 INFO YouTube – CNC                                  5 items
+2026-12-22 11:51:33,023 INFO YouTube – CTN                                  1 items
+2026-12-22 11:51:33,023 INFO YouTube – CTN                                  1 items
+2026-12-22 11:51:33,640 INFO YouTube – PNN                                  0 items
+2026-12-22 11:51:33,640 INFO YouTube – PNN                                  0 items
+2026-12-22 11:51:34,296 INFO YouTube – CNA                                 15 items
+2026-12-22 11:51:34,296 INFO YouTube – CNA                                 15 items
+2026-12-22 11:51:34,297 INFO Facebook tips                                  0 items
+2026-12-22 11:51:34,297 INFO Headlines collected: 1461
+2026-12-22 11:51:34,346 INFO Skipped (celebrity): Thai influencer, who threatened Cambodia with noise and sewage, faces criminal investigati
+2026-12-22 11:51:34,353 INFO Skipped (sport): Soft tennis chief serves up clean-sport call
+2026-12-22 11:51:34,400 INFO Skipped (crime): The Deputy Prime Minister of Cambodia visits and works at Drug Rehabilitation Center No. 4
+2026-12-22 11:51:34,404 INFO Skipped (party_politics): Candlelight Party Faces Uncertainty in Local Elections After Suspending Ties with Khmer Wi
+2026-12-22 11:51:34,407 INFO Skipped (crime): Crash on Attleboro highway involves 6 vehicles, several people injured
+2026-12-22 11:51:34,409 INFO Skipped (crime): Young child rushed to hospital in Rhode Island after Fall River pedestrian crash
+2026-12-22 11:51:34,411 INFO Skipped (crime): Canton police officer placed on leave after arrest on breaking and entering, assault charg
+2026-12-22 11:51:34,417 INFO Skipped (crime): ICE arrests Massachusetts ride share driver after release on low bail on Kidnapping, Assau
+2026-12-22 11:51:34,418 INFO Skipped (betting): Massachusetts new first-time father hits grand State Lottery prize at perfect time
+2026-12-22 11:51:34,422 INFO Skipped (crime): Two women killed in separate pedestrian collisions in Massachusetts
+2026-12-22 11:51:34,423 INFO Skipped (betting): Massachusetts woman has the future in mind after hitting $1 million State Lottery prize
+2026-12-22 11:51:34,426 INFO Skipped (sport): Fall River soccer club becomes New England Champions, moving on to Nationals
+2026-12-22 11:51:34,432 INFO Skipped (crime): Pedestrian struck and killed by train in Providence headed to Boston
+2026-12-22 11:51:34,434 INFO Skipped (crime): 4 arrested after 41 rounds fired into residence with young children inside in Rhode Island
+2026-12-22 11:51:34,438 INFO Skipped (crime): Trial date set for former Fall River police officer who allegedly arranged to meet teen fo
+2026-12-22 11:51:34,441 INFO Skipped (crime): Massachusetts State Police make arrest after seizure of nearly 20 pounds of drugs
+2026-12-22 11:51:34,443 INFO Skipped (crime): Fall River Police Department commemorating one of their most memorable arrests for charity
+2026-12-22 11:51:34,446 INFO Skipped (betting): Massachusetts man has his plans laid out after winning 1.6 million playing $1 on State Lot
+2026-12-22 11:51:34,452 INFO Skipped (crime): Fall River man held without bail after being accused of armed robbery of convenience store
+2026-12-22 11:51:34,458 INFO Skipped (betting): Patrons, workers, will be able to breathe a little easier at Tiverton casino after legisla
+2026-12-22 11:51:34,459 INFO Skipped (betting): Lightning strikes twice for Massachusetts woman as she hits second big State Lottery prize
+2026-12-22 11:51:34,462 INFO Skipped (crime): Fall River man sentenced to prison after investigation into fatal drug overdose
+2026-12-22 11:51:34,463 INFO Skipped (crime): Home ruled uninhabitable after multiple vehicles crash into building near Massachusetts, R
+2026-12-22 11:51:34,466 INFO Skipped (crime): 19-year-old killed in fiery crash on I-495 remembered as kindhearted, hardworking
+2026-12-22 11:51:34,467 INFO Skipped (betting): Massachusetts man to fulfill dream after hitting top prize in State Lottery instant game
+2026-12-22 11:51:34,496 INFO Skipped (crime): Korea Repatriates 146 Transnational Crime Suspects, Including 'Cambodia Drug Lord'
+2026-12-22 11:51:34,518 INFO Skipped (crime): ‘Second Park Wang-yeol’ Cambodian Drug Kingpin Repatriated to South Korea...146 Transnatio
+2026-12-22 11:51:34,520 INFO Skipped (crime): Korea Repatriates 146 Transnational Crime Suspects, Including 'Cambodia Drug Lord'
+2026-12-22 11:51:34,524 INFO Skipped (crime): Drugs Supplied to South Korea Even From Prison... 146 Repatriated in One Month, Including 
+2026-12-22 11:51:34,566 INFO Skipped (financial_tips): Banks, not crypto, carried most of the money in INTERPOL’s $142M scam crackdown
+2026-12-22 11:51:34,579 INFO Skipped (financial_tips): Interpol operations: Nigerians among 5,700 pipo identified across countries for latest inv
+2026-12-22 11:51:34,589 INFO Skipped (party_politics): Barisan Nasional Withdraws Support From Anwar Ibrahim Government
+2026-12-22 11:51:34,602 INFO Skipped (outside_region): Pakistan and India clash over border killing
+2026-12-22 11:51:34,611 INFO Skipped (party_politics): French police arrest over 660 in pre-Christmas protests
+2026-12-22 11:51:34,612 INFO Skipped (crime): Nearly 29,000 arrested, over 8 tonnes of drugs seized in 11 months
+2026-12-22 11:51:34,615 INFO Skipped (sport): ‘Sports for All’ inspires young athletes in Preah Sihanouk province
+2026-12-22 11:51:34,618 INFO Skipped (party_politics): Malaysia’s Barisan Nasional pulls support for Anwar
+2026-12-22 11:51:34,619 INFO Skipped (sport): ‘Sports for All’ inspires young athletes in Preah Sihanouk province
+2026-12-22 11:51:34,630 INFO Skipped (crime): 41 arrested in Pailin casino raid
+2026-12-22 11:51:34,646 INFO Skipped (sport): Cambodia claims 68 medals at Asian Kickboxing champs; questions remain over judging
+2026-12-22 11:51:34,663 INFO Skipped (crime): Authorities Says Community Left Disputed Land, Denies Five Arrests
+2026-12-22 11:51:34,673 INFO Skipped (outside_region): India Coal Mine Disaster Puts Spotlight On Worker Safety
+2026-12-22 11:51:34,727 INFO Skipped (outside_region): India–EU Free Trade Deal Is A Political Triumph, But Export Hurdles Remain – Analysis
+2026-12-22 11:51:34,907 INFO Skipped (financial_tips): DOJ Shuts Down 48 Websites Linked to Crypto Ponzi Scheme
+2026-12-22 11:51:34,910 INFO Skipped (financial_tips): US Justice Department Shuts Down 48 Websites Tied to Alleged Crypto Ponzi Scheme, Stepping
+2026-12-22 11:51:34,939 INFO Skipped (crime): New drugs for Japan, generics for Southeast Asia: KOTRA maps K-pharma export strategy
+2026-12-22 11:51:34,942 INFO Skipped (party_politics): Malaysia PM says coalition government can still see out full term, after key partner threa
+2026-12-22 11:51:34,950 INFO Skipped (outside_region): Indian Rupee Rebounds From Record 96.96 Low in 2026
+2026-12-22 11:51:34,955 INFO Skipped (party_politics): Anwar to discuss political developments, Selangor MB replacement with PKR
+2026-12-22 11:51:35,030 INFO Skipped (outside_region): Indian boom fuels bright outlook for 2027
+2026-12-22 11:51:35,048 INFO Skipped (party_politics): BGN chief Sudaryono emerges as potential candidate for agriculture minister - Politics
+2026-12-22 11:51:35,053 INFO Skipped (crime): 12 killed in separate truck crashes in South Papua, East Java
+2026-12-22 11:51:35,104 INFO Skipped (outside_region): First victims of deadly Indian mine blast identified
+2026-12-22 11:51:35,107 INFO Skipped (party_politics): Bangladesh deploys security personnel after protest deaths
+2026-12-22 11:51:35,111 INFO Skipped (party_politics): Police arrest hundreds as anti-government protests erupt across France
+2026-12-22 11:51:35,141 INFO Skipped (sport): Indian football body owes USD5.61mn in dues, says chief
+2026-12-22 11:51:35,150 INFO Skipped (sport): Billie Eilish, Harry Styles among Coachella line-up as festival returns
+2026-12-22 11:51:35,153 INFO Skipped (sport): Jota double fires Liverpool into League Cup final
+2026-12-22 11:51:35,188 INFO Skipped (outside_region): What's driving India's next wave of outbound travel?
+2026-12-22 11:51:35,242 INFO Skipped (outside_region): Air India to Continue 1,200+ International Flights Monthly Through August 2026
+2026-12-22 11:51:35,277 INFO Skipped (crime): ថៃ កាត់ទោសប្រហារជីវិតឃាតករ ២នាក់ ដែលប្លន់សម្លាប់បងប្អូនបង្កើតជនជាតិរុស្ស៊ី
+2026-12-22 11:51:35,281 INFO Skipped (sport): លោក​ ស សុខា​ បន្ត​ជាប់​ជា​ប្រធាន​សហព័ន្ធ​កីឡាបាល់ទះកម្ពុជា​ អាណត្តិទី៧​ ឆ្នាំ​២០២៧​-២០៣១
+2026-12-22 11:51:35,299 INFO Skipped (outside_region): Mumbai's Dharavi slum redevelopment gets underway, but residents worry about relocating
+2026-12-22 11:51:35,307 INFO Skipped (outside_region): Families' patience wears thin as India coal mine rescue enters 10th day
+2026-12-22 11:51:35,316 INFO Skipped (outside_region): WhatsApp hit with India antitrust scrutiny over its blocking of rival AI agents
+2026-12-22 11:51:35,339 INFO Skipped (sport): 'Snow Princess' Eileen Gu ranks as world's fourth-highest-paid female athlete
+2026-12-22 11:51:35,350 INFO Skipped (celebrity): Singapore hawker reportedly loses $770 to fake food influencers
+2026-12-22 11:51:35,352 INFO Skipped (betting): Two South Koreans accused of killing boss in Vietnam after he boasted of big gambling win
+2026-12-22 11:51:35,358 INFO Skipped (crime): HCMC police probe 700, seize 226 kg of drugs following Aplus Saigon bar raid
+2026-12-22 11:51:35,365 INFO Skipped (outside_region): Air India finds 66 of 75 plane parts missing, accuses staff of stealing safety-critical co
+2026-12-22 11:51:35,389 INFO Skipped (crime): Two sentenced to death for Russian siblings, Thai family murders
+2026-12-22 11:51:35,478 INFO Skipped (crime): Scores hurt, 7 killed as Bangladesh forces clash with ex-leader’s supporters
+2026-12-22 11:51:35,483 INFO Skipped (outside_region): WhatsApp hit with India antitrust scrutiny over its blocking of rival AI agents
+2026-12-22 11:51:35,499 INFO Skipped (crime): Thai authorities arrest suspect tied to island trafficking camps
+2026-12-22 11:51:35,505 INFO Skipped (outside_region): Families’ patience wears thin as India coal mine rescue enters 10th day
+2026-12-22 11:51:35,511 INFO Skipped (party_politics): UMNO’s Khaled Nordin absent from Malaysia’s Cabinet swearing-in ceremony
+2026-12-22 11:51:35,523 INFO Skipped (party_politics): UMNO says no to all ministerial posts, calls on Malaysian PM Anwar to dissolve Parliament
+2026-12-22 11:51:35,525 INFO Skipped (party_politics): Forget hashtags: South Korea’s students protest with pen and paper
+2026-12-22 11:51:35,532 INFO Skipped (outside_region): Chair of India’s crisis-hit SpiceJet tells staff airline not shutting down, sources say
+2026-12-22 11:51:35,546 INFO Skipped (financial_tips): Crypto exchange Binance reports $3.9 billion profit in 2025
+2026-12-22 11:51:35,568 INFO Skipped (party_politics): បេក្ខជនសិស្សមន្រ្តីក្រមការ ៣៨នាក់ ជាប់ជាស្ថាពរ ខណៈសិស្សមន្ត្រីជាន់ខ្ពស់ ១០៨នាក់ បន្តទៅវគ្គ
+2026-12-22 11:51:35,619 INFO Skipped (party_politics): Cambodia’s Opposition Alliance Fractures as Candlelight Party Suspends Cooperation With Kh
+2026-12-22 11:51:35,626 INFO Skipped (party_politics): ពូកែមែន! បេក្ខជន សិស្ស មន្ត្រី ក្រមការ ៣៨នាក់ជាប់ ស្ថាពរ ក្នុង ចំណោមបេក្ខជនចូលប្រឡងជាង ១ម៉
+2026-12-22 11:51:35,634 INFO Skipped (sport): កីឡាករ​អាមេរិក Jonathan Campbell អត់​ទ្រាំ​សរសើរ​ក្លិបព្រះ​ខ័ន​រាជ​ស្វាយរៀងមិន​បាន ក្រោយ​ច
+2026-12-22 11:51:35,682 INFO Skipped (party_politics): សម្ដេចអគ្គមហាសេនាបតីតេជោ ហ៊ុន សែន ប្រធានព្រឹទ្ធសភានៃព្រះរាជាណាចក្រកម្ពុជា និងជាប្រធានគណបក្
+2026-12-22 11:51:35,699 INFO Skipped (party_politics): Malaysia’s Barisan Nasional pulls support for Anwar
+2026-12-22 11:51:35,717 INFO Skipped (party_politics): សម្ដេចអគ្គមហាសេនាបតីតេជោ ហ៊ុន សែន ប្រធានព្រឹទ្ធសភានៃព្រះរាជាណាចក្រកម្ពុជា និងជាប្រធានគណបក្
+2026-12-22 11:51:35,766 INFO Skipped (sport): Cambodia claims 68 medals at Asian Kickboxing champs; questions remain over judging
+2026-12-22 11:51:35,775 INFO Skipped (crime): ២០ថ្ងៃនៃខែធ្នូនេះ! គ្រោះថ្នាក់ចរាចរណ៍ឆក់យកជីវិតមនុស្សដល់ជាង១០០នាក់
+2026-12-22 11:51:35,806 INFO Skipped (party_politics): សម្ដេចអគ្គមហាសេនាបតីតេជោ ហ៊ុន សែន ប្រធានព្រឹទ្ធសភានៃព្រះរាជាណាចក្រកម្ពុជា និងជាប្រធានគណបក្
+2026-12-22 11:51:35,817 INFO Skipped (party_politics): Malaysia PM Anwar Ibrahim has named defence minister Khaled Nordin as his new deputy PM fo
+2026-12-22 11:51:35,823 INFO Skipped (party_politics): Malaysia PM Anwar Ibrahim has named defence minister Khaled Nordin as his new deputy PM fo
+2026-12-22 11:51:35,858 INFO Skipped (sport): រដ្ឋមន្ត្រីអប់រំវាយតម្លៃខ្ពស់ចំពោះប្រតិភូកីឡាកម្ពុជានាំសិទ្ធផលធំធេងជូនជាតិ | Flash News (2
+2026-12-22 11:51:35,878 INFO Skipped (sport): ព័ត៌មានកីឡា ថ្ងៃទី២១ ខែធ្នូ ឆ្នាំ២០២៦
+2026-12-22 11:51:35,903 INFO Skipped (crime): Taxi crashes into Tampines HDB block
+2026-12-22 11:51:35,904 INFO Skipped (crime): Ferry carrying 66 cars crashes into jetty in Malaysia
+2026-12-22 11:51:35,907 INFO Skipped (outside_region): Mumbai’s Dharavi slum redevelopment promises better homes but raises concerns over displac
+2026-12-22 11:51:35,912 INFO Skipped (party_politics): UMNO rejects Anwar’s Cabinet appointments
+2026-12-22 11:51:35,914 INFO Skipped (party_politics): UMNO rejects PM Anwar's Cabinet reshuffle, reaffirms withdrawal from unity government
+2026-12-22 11:54:10,772 INFO Summary check failed (try 1) for a8b838d061: The sentence mentioning that different outlets reported slightly different figures is meta-commentary about the news sources, which is not allowed.
+2026-12-22 11:55:17,656 INFO Summary check failed (try 1) for f89e08ad97: name 'Cambodia-based' is not in the sources; The Khmer title includes the number of suspects (46 នាក់), but the English title omits the number 46.; The sentence explaining the link to Cambodia ('The deportation directly involves Cambodia...') is an unnecessary framing/filler sentence.
+2026-12-22 11:55:46,636 INFO Summary check failed (try 2) for f89e08ad97: The English title specifies 'South Korean Drug and Fraud Suspects', but the Khmer title omits 'South Korean' (ជនជាតិកូរ៉េខាងត្បូង).; The organisation '뉴스1' (News1) is named without explaining in brackets in Khmer what it is (a news agency) and which country it comes from (South Korea), making it unintelligible to ordinary Cambodian readers.
+2026-12-22 11:56:07,046 INFO Summary check failed (try 1) for 03d6d31067: The second sentence in the summary ("A report indicated that the investigation focuses on unauthorized trading activities occurring across these institutions" / "របាយការណ៍មួយបានឱ្យដឹងថា ការស៊ើបអង្កេតនេះធ្វើឡើងពាក់ព័ន្ធនឹងសកម្មភាពជួញដូរដោយគ្មានការអនុញ្ញាតដែលបានកើតឡើងនៅតាមក្រុមហ៊ុនទាំងនោះ") repeats the information already stated in the first sentence.
+2026-12-22 11:56:26,930 INFO Summary check failed (try 2) for 03d6d31067: The English summary uses 'growing concern', but the sources only mention 'concern', and the Khmer version does not include 'growing'.
+2026-12-22 11:56:26,931 INFO AI summaries written and checked: 4
+2026-12-22 11:56:29,560 INFO Repeated stories merged: 1
+2026-12-22 11:56:32,689 INFO Place photos added: 0
+2026-12-22 11:56:33,081 INFO 
+🆕 3 new stories are live on the website now (marked 🆕, first in ថ្មីបំផុត)
 
 📰 KHMER-ASIAN NEWS · TALKING POINTS
 
 🇰🇭 ខ្មែរ (Khmer)
 
-1. កម្ពុជារកចំណូលបានជាង ៦៥២ លានដុល្លារ ពីការនាំចេញដំឡូងមី
-   2 outlet(s) · Economy · Cambodia · 🏛 state media confirms
-   Kampuchea Thmey, TVK, TVK website
-   🎬 https://t.me/kampucheathmeytv/22512 📷 https://t.me/TVKCambodia/144243
+1. ACU ឃាត់ខ្លួនអភិបាលរងក្រុងបាវិតម្នាក់ និងប្តី បញ្ជូនទៅតុលាការ ពាក់ព័ន្ធករណីជួលផ្ទះឲ្យជនជាតិចិនប្រព្រឹត្តបទល្មើសឆបោកតាមអនឡាញ
+   3 outlet(s) · Working abroad & useful to know · —
+   Kampuchea Thmey, BTV, Thmey Thmey
+   🎬 https://t.me/kampucheathmeytv/22524 📷 https://t.me/btvnewscambodia/357595
 
-2. ជប៉ុន ផ្តល់ជំនួយជាង៣៣ម៉ឺនដុល្លារ សម្រាប់ការសាងសង់ស្ពាន នៅខេត្តព្រៃវែង និងសាលារៀន នៅខេត្តក្រចេះ
-   2 outlet(s) · Economy · Cambodia · 🏛 state media confirms
-   TVK, Vayo FM, TVK website
-   📷 https://t.me/TVKCambodia/144245 📷 https://t.me/vayofm/67631
-
-3. Emirates Marks Industry Accolades, Brings Christmas Cheer to Travellers and Supports Schoolchildren in Cambodia
+2. Emirates Marks Industry Accolades, Brings Christmas Cheer to Travellers and Supports Schoolchildren in Cambodia
    2 outlet(s) · Travel SEA · Cambodia
    Kiripost, Khmer Times
 
 🇬🇧 English
 
-4. South Korea repatriates 146 suspects, including nine from Malaysia, in drug, scam crackdown
-   6 outlet(s) · Working abroad & useful to know · Invest & trade · Malaysia, Cambodia
-   Malay Mail, Newswav, 조선일보, 파이낸셜뉴스, Chosunbiz, 뉴스1, 아시아경제
+3. 46 South Korean Drug and Fraud Suspects Repatriated from Cambodia in Record-Breaking Mass Deportation
+   4 outlet(s) · Working abroad & useful to know · Invest & trade · Cambodia
+   SBS 뉴스, news.sbs.co.kr, Chosunbiz, 뉴스1
 
-5. Cambodia hosts first Lancang-Mekong traditional medicine conference
-   2 outlet(s) · People & positive · Cambodia, ASEAN
-   Khmer Times, The Star
-   📷 https://t.me/khmertimesbreakingnews/100993
+4. Glass exports hit record $1.5B in 11 months
+   4 outlet(s) · Economy · Vietnam
+   VnExpress – Business, Vietnam+ (VietnamPlus), DTiNews, VOV.VN
 
-6. Metfone breaks ground on Data Centre to advance Cambodia’s digital economy
-   4 outlet(s) · Economy · Invest & trade · Cambodia
-   Phnom Penh Post, Khmer Times, Cambodianess, Vietnam+ (VietnamPlus)
-   📷 https://t.me/thephnompenhpost/35348
+5. South Korea repatriates 146 suspects, including nine from Malaysia, in drug, scam crackdown
+   4 outlet(s) · Working abroad & useful to know · Invest & trade · Malaysia
+   Malay Mail, Newswav, 조선일보, 파이낸셜뉴스, 아시아경제
 
-7. Myanmar Sentences 18 Thais To 27 Years In Prison Over Scams
-   3 outlet(s), +1 since last scan · Working abroad & useful to know · Thailand, Myanmar
-   Cambodianess, Straits Times – Asia, CNA Asia
+6. ASEAN Secretary-General Highlights Economic Ties at ASEAN-Hong Kong Centre Opening
+   2 outlet(s) · Economy · ASEAN, Myanmar
+   INDiplomacy, Myanmar Digital News
 
-8. Nvidia AI Chip Diversion Probe Widens: Singapore Adds Three Companies to Investigation, Megaspeed Next Steps Expected Within Days
-   4 outlet(s) · Invest & trade · Singapore
-   BigGo Finance, KLSE Screener, Reuters, The Tech Buzz, The Business Times
+7. Cambodia targeting rural teacher shortages with incentives, reforms
+   2 outlet(s) · Invest & trade · Cambodia
+   The Star, Phnom Penh Post
 
 Full list with links: data/radar.md in the repository.
 
-🤖 AI summaries this run: 9 published after the checks, 5 kept headline-only
-⚠️ SINGLE-SOURCE critical story is live — please check: CNA938 Broadcast Focuses on Spotting Shell Investment Scams via Apps (CNA)
-✅ China calls new US chip export restrictions ‘egregious’ (+1 background sentence)
-✅ South Korea repatriates 146 suspects, including nine from Malaysia, in (rewritten once)
-✅ "The City of Fog" Highlights Plight of Migrant Workers in South Korea (rewritten once) (+1 background sentence)
-✅ Inflation, AI and debt will test central bankers' mettle in 2027 (rewritten once) (+1 background sentence)
-✅ កម្ពុជារកចំណូលបានជាង ៦៥២ លានដុល្លារ ពីការនាំចេញដំឡូងមី (rewritten once)
-❌ ជប៉ុន ផ្តល់ជំនួយជាង៣៣ម៉ឺនដុល្លារ សម្រាប់ការសាងសង់ស្ពាន នៅខេត្តព្រៃវែង  — headline only: In title_en and brief_en, the phrase "33 ten-thousand dollars" / "33 ten-thousand US dollars" is a literal, unnatural translation of Khmer (33 ម៉ឺនដុល្លារ); it should be written as "$330,000" or "330,000 US dollars".
-✅ Emirates SkyCargo scales global freighter network backed by expanding 
-✅ Myanmar Sentences 18 Thais To 27 Years In Prison Over Scams
-✅ CNA938 Rewind - When an app promises riches: Spotting shell investment (rewritten once)
-✅ First Direct Flight from Prague Brings More Than 300 Tourists and Crew (rewritten once)
-🚫 Not published (no checked summary): 1
-🔁 Repeat merged: «Cambodia Welcomes First Direct Charter Flight from Prague to» → «First Direct Charter Flight from Prague Lands on Cambodia's »
-🔁 Repeat merged: «US Lawmakers Pass Bill Tightening AI Chip Controls Aimed at » → «US Senate Passes Export-Control Legislation Amid Nvidia Conc»
+🤖 AI summaries this run: 4 published after the checks, 4 kept headline-only
+✅ ACU ឃាត់ខ្លួនអភិបាលរងក្រុងបាវិតម្នាក់ និងប្តី បញ្ជូនទៅតុលាការ ពាក់ព័ន្
+✅ ASEAN Secretary-General Highlights Economic Ties at ASEAN-Hong Kong Ce (+1 background sentence)
+✅ Glass exports hit record $1.5B in 11 months (rewritten once)
+✅ SCAM CRACKDOWN: CAMBODIA DEPORTS 46 SOUTH KOREANS AS ANTI-FRAUD OPERAT
+❌ 46 South Korean Drug and Fraud Suspects Repatriated from Cambodia in R — headline only: The English title specifies 'South Korean Drug and Fraud Suspects', but the Khmer title omits 'South Korean' (ជនជាតិកូរ៉េខាងត្បូង).
+❌ HK regulator, exchange probe unauthorised trades at 13 brokers: Report — headline only: The English summary uses 'growing concern', but the sources only mention 'concern', and the Khmer version does not include 'growing'.
+🚫 Not published (no checked summary): 2
+🔁 Repeat merged: «ASEAN-Hong Kong Economic and Trade Centre Opens» → «ASEAN-Hong Kong Economic and Trade Centre Opens in Hong Kong»
 
 ⚑ Reported by readers (hidden summaries wait for you in Review):
 - Local Entrepreneur Promotes Coffee Farming to Restore Ecosystems Near : 0 report(s), removed
 - Cabinet Approves Excise Tax on Liquid Dietary Supplements: 1 report(s), removed
 
-💰 Gemini this run: 42 calls, 72,450 in / 64,968 out tokens ≈ $0.298
-   Today (2026-12-22): 74 calls ≈ $0.54 · 14 summaries published · budget $1.00/day
-   By job: write 17 calls $0.176 · check 17 calls $0.108 · repeats 1 calls $0.001 · photo 7 calls $0.013
+💰 Gemini this run: 20 calls, 38,240 in / 34,694 out tokens ≈ $0.159
+   Today (2026-12-22): 94 calls ≈ $0.69 · 18 summaries published · budget $1.00/day
+   By job: write 9 calls $0.093 · check 9 calls $0.064 · repeats 1 calls $0.000 · photo 1 calls $0.001
