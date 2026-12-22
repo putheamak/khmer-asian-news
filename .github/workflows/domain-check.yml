@@ -31,6 +31,12 @@ jobs:
           done
           echo "MEDIA /m/x $(curl -s -o /dev/null -w '%{http_code} %{content_type}' --max-time 20 https://taprom.com/m/nothing-here.jpg) (a 404 from the post server is right; the site's 404 page is not)"
           echo "SITEAPI $(curl -s --max-time 20 "https://taprom.com/?x=$RANDOM" | grep -c 'location.hostname==="taprom.com"?location.origin') (1 = the page on taprom.com uses its own address for the post server)"
+          # DEALS2 (22 Dec): the order form, the desk and the server's order fields are live?
+          for f in deals/ deals/order.html deals/desk.html; do
+            echo "DEALS2 /$f $(curl -s -A 'Mozilla/5.0' --max-time 20 -o /tmp/b -w '%{http_code}' "https://taprom.com/$f?x=$RANDOM") sha=$(git hash-object /tmp/b | head -c 12)"
+          done
+          echo "DEALS2 api $(curl -s -A 'Mozilla/5.0' --max-time 20 https://taprom.com/api/deals | grep -o '"delivery":{[^}]*}')"
+          echo "DEALS2 orders-no-sign-in $(curl -s -o /dev/null -w '%{http_code}' -A 'Mozilla/5.0' --max-time 20 https://taprom.com/api/orders) (403 = desk is editors only)"
           # UPDCHECK (18 Dec, Mak: the installed app stays on an old version): which version does each address give?
           for u in "https://taprom.com/" "https://taprom.com/?a=$RANDOM" "https://taprom.com/index.html" "https://taprom.com/version.json" "https://taprom.com/sw.js" "https://taprom.com/manifest.webmanifest"; do
             curl -s -A "Mozilla/5.0" -H "Cache-Control: no-cache" --max-time 20 -D /tmp/h -o /tmp/b "$u"
