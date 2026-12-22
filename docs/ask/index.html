@@ -2,7 +2,7 @@
 <html lang="km">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex, nofollow">
 <title>សួរតាព្រហ្ម (សាកល្បង) · Taprom</title>
 <link rel="icon" href="/logo-32.png">
@@ -10,24 +10,27 @@
 <!-- 22 Dec 2026 (Mak): «សួរតាព្រហ្ម / Ask Taprom» — an information desk in Khmer and English. PRIVATE: editors only.
      It answers only from the library (official pages, the editor's checked notes, Taprom's radar) and shows its sources. -->
 <style>
-:root{color-scheme:light;--soft:#f1f3f9;--ink:#0f1424;--mute:#5b6378;--line:#e4e7ef;--blue:#0a2f9e;--blue2:#e9eefc;--red:#d81e3c;--gold:#fff5d6;--green:#0d7a3e}
+/* 22 Dec 21:52 (Mak's videos): follows the phone's light/dark like the app; the chat fits the screen above the keyboard */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1226);--soft:light-dark(#f1f3f9,#161d38);--ink:light-dark(#0f1424,#eef0fa);--mute:light-dark(#5b6378,#9aa3c2);--line:light-dark(#e4e7ef,#232b4d);--blue:light-dark(#0a2f9e,#7d9bff);--blue2:light-dark(#e9eefc,#1b2556);--red:#d81e3c;--gold:light-dark(#fff5d6,#3a3115);--goldt:light-dark(#5a4100,#f1d58a);--green:light-dark(#0d7a3e,#5fd394)}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;font-family:"Kantumruy Pro",sans-serif;background:var(--soft);color:var(--ink);font-size:15px;line-height:1.6}
+html,body{height:100%}
+body{margin:0;font-family:"Kantumruy Pro",sans-serif;background:var(--soft);color:var(--ink);font-size:15px;line-height:1.6;overflow:hidden}
 a{color:var(--blue)}button,textarea{font-family:inherit;font-size:inherit}
-.wrap{max-width:680px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
-header{background:#fff;border-bottom:1px solid var(--line);padding:12px 16px;position:sticky;top:0;z-index:5}
+.wrap{max-width:680px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column}
+header{background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;flex-shrink:0}
+.bk{font-size:20px;text-decoration:none;color:var(--blue);padding:4px 6px 4px 0}
 .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .brand{font-family:Moul,serif;color:var(--blue);font-size:18px;text-decoration:none}
 .test{white-space:nowrap;font-size:12px;font-weight:700;background:var(--gold);color:#6b4e00;padding:2px 10px;border-radius:999px}
 .sp{flex:1}
 h1{margin:8px 0 0;font-size:20px}.sub{margin:2px 0 0;color:var(--mute);font-size:13px}
-.btn{white-space:nowrap;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--blue);font-weight:700;cursor:pointer}
-.btn.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
-main{flex:1;padding:12px;display:flex;flex-direction:column;gap:12px}
-.warn{background:var(--gold);color:#5a4100;border-radius:12px;padding:10px 12px;font-size:13px}
+.btn{white-space:nowrap;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--blue);font-weight:700;cursor:pointer}
+.btn.pri{background:#0a2f9e;color:#fff;border-color:#0a2f9e}
+main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px;display:flex;flex-direction:column;gap:12px}
+.warn{background:var(--gold);color:var(--goldt);border-radius:12px;padding:10px 12px;font-size:13px}
 .msg{max-width:92%;border-radius:16px;padding:10px 14px;white-space:pre-wrap;word-wrap:break-word}
-.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
-.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.me{align-self:flex-end;background:#0a2f9e;color:#fff;border-bottom-right-radius:4px}
+.bot{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
 .bot.no{border-color:#f0c36b}
 .srcs{display:flex;flex-direction:column;gap:6px;margin-top:8px;white-space:normal}
 .src{display:block;font-size:13px;background:var(--blue2);border-radius:10px;padding:6px 10px;text-decoration:none;color:var(--blue)}
@@ -35,14 +38,14 @@ main{flex:1;padding:12px;display:flex;flex-direction:column;gap:12px}
 .tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-bottom:4px}
 .tag.ok{background:#e3f5ea;color:var(--green)}.tag.no{background:#fff1d6;color:#8a5a00}.tag.gen{background:#fde8ec;color:#b3132b}
 .bot.gen{border-color:#f3b4bf}.gnote{display:block;margin-top:8px;font-size:12px;color:var(--mute)}
-.nf{display:flex;flex-direction:column;gap:8px;margin-top:10px}.nf input,.nf textarea{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;background:#fff;color:var(--ink);width:100%}
-.nf textarea{min-height:140px}.nrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.nl{list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:6px}
+.nf{display:flex;flex-direction:column;gap:8px;margin-top:10px}.nf input,.nf textarea{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;background:var(--bg);color:var(--ink);width:100%}
+.nf textarea{min-height:140px;resize:vertical}.nrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.nl{list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:6px}
 .nl li{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;gap:8px;align-items:flex-start}.nl li div{flex:1}.mini{min-height:32px;padding:2px 10px;font-size:13px}
 .ex{display:flex;flex-wrap:wrap;gap:8px}
-.ex button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px;color:var(--ink)}
-form{position:sticky;bottom:0;background:var(--soft);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;border-top:1px solid var(--line)}
-textarea{flex:1;min-height:48px;max-height:140px;resize:vertical;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff;color:var(--ink)}
-.log{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.ex button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px;color:var(--ink)}
+#f{flex-shrink:0;background:var(--soft);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;border-top:1px solid var(--line)}
+textarea{flex:1;min-height:48px;max-height:140px;resize:none;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--bg);color:var(--ink)}
+.log{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px}
 .log h2{margin:0 0 6px;font-size:16px}.log ol{margin:0;padding-left:20px}.log li{margin:4px 0}
 .dots::after{content:"…";animation:d 1s steps(3) infinite}@keyframes d{0%{content:"."}50%{content:".."}100%{content:"..."}}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -51,10 +54,10 @@ textarea{flex:1;min-height:48px;max-height:140px;resize:vertical;border:1px soli
 <body>
 <div class="wrap">
 <header>
-  <div class="top"><a class="brand" href="/">តាព្រហ្ម</a><span class="test">ការសាកល្បង · ឯកជន</span><span class="sp"></span>
+  <div class="top"><a class="bk" href="/" aria-label="ត្រឡប់ទៅ តាព្រហ្ម">←</a><a class="brand" href="/">តាព្រហ្ម</a><span class="test">ការសាកល្បង · ឯកជន</span><span class="sp"></span>
     <button class="btn" type="button" id="logBtn" hidden>សំណួរដែលមិនទាន់ឆ្លើយ</button>
     <button class="btn" type="button" id="noteBtn" hidden>✍️ ចម្លើយដែលបានពិនិត្យ</button></div>
-  <h1>សួរតាព្រហ្ម · Ask Taprom</h1>
+  <h1 style="display:flex;align-items:center;gap:8px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--blue)"><path d="M12 1.8v3.2"/><path d="M9 8.5 12 5l3 3.5"/><path d="M4.5 12.5 8 8.5h8l3.5 4"/><path d="M3 12.5h18"/><path d="M3 12.5l-1.2-1.6M21 12.5l1.2-1.6"/><path d="M5.5 12.5V20M9.5 12.5V20M14.5 12.5V20M18.5 12.5V20"/><path d="M10.5 20v-3.5a1.5 1.5 0 0 1 3 0V20"/><path d="M3 20.5h18"/></svg>សួរតាព្រហ្ម · Ask Taprom</h1>
   <p class="sub">ព័ត៌មានជាក់ស្តែងជាភាសាខ្មែរ និងអង់គ្លេស ពីគេហទំព័រផ្លូវការ — ទិដ្ឋាការ ឯកសារ ការចុះបញ្ជីអាជីវកម្ម…</p>
 </header>
 <main id="main" aria-live="polite">
@@ -83,22 +86,24 @@ textarea{flex:1;min-height:48px;max-height:140px;resize:vertical;border:1px soli
 "use strict";
 const API=location.hostname==="taprom.com"?location.origin:"https://khmerasian-api.putheamak.workers.dev";
 let SESSION=null;try{SESSION=localStorage.getItem("kan_session")}catch(e){}
+const HIST=[];   // 22 Dec 21:52: the conversation so far (last 3 turns), so a follow-up like «ឈ្មោះអី?» is understood
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const KM=s=>String(s).replace(/\d/g,d=>"០១២៣៤៥៦៧៨៩"[d]);
 async function api(path,opt={}){const h={};if(opt.body)h["Content-Type"]="application/json";if(SESSION)h.Authorization="Bearer "+SESSION;
  const r=await fetch(API+path,{method:opt.method||"GET",headers:h,body:opt.body?JSON.stringify(opt.body):undefined});const d=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(d.error||"error");e.status=r.status;throw e}return d}
-function add(cls,html){const d=document.createElement("div");d.className="msg "+cls;d.innerHTML=html;$("main").appendChild(d);d.scrollIntoView({block:"end",behavior:"smooth"});return d}
+function add(cls,html){const d=document.createElement("div");d.className="msg "+cls;d.innerHTML=html;$("main").appendChild(d);requestAnimationFrame(()=>{$("main").scrollTop=$("main").scrollHeight});return d}
 function blocked(m){$("f").hidden=true;$("ex").hidden=true;add("bot no",m)}
 async function ask(q){q=q.trim();if(q.length<4)return;$("ex").hidden=true;add("me",esc(q));$("q").value="";$("send").disabled=true;
  const wait=add("bot",`<span class="dots">កំពុងរកក្នុងប្រភពផ្លូវការ</span>`);
- try{const r=await api("/api/ask",{method:"POST",body:{q}});
+ try{const r=await api("/api/ask",{method:"POST",body:{q,history:HIST.slice(-3)}});HIST.push({q,a:String(r.answer||"").slice(0,600)});
   const kindName=k=>k==="note"?"ពិនិត្យដោយអ្នកកែសម្រួល":k==="news"?"ព័ត៌មានរ៉ាដា តាព្រហ្ម":k==="wiki"?"Wikipedia":"គេហទំព័រផ្លូវការ";
   wait.className="msg bot"+(r.covered?"":r.general?" gen":" no");
   wait.innerHTML=`<span class="tag ${r.covered?"ok":r.general?"gen":"no"}">${r.covered?(r.sources.some(s=>s.kind==="note"||s.kind==="official")?"✓ ពីប្រភពដែលបានពិនិត្យ":"✓ មានប្រភព"):r.general?"⚠️ ចម្លើយទូទៅពី AI — មិនបានត្រួតពិនិត្យ":"មិនទាន់មានព័ត៌មានបានត្រួតពិនិត្យ"}</span><div>${esc(r.answer)}</div>`+
    (r.general?`<small class="gnote">ចម្លើយនេះមកពីចំណេះដឹងទូទៅរបស់ AI មិនមែនពីប្រភពដែលបានពិនិត្យទេ ហើយអាចខុស ឬហួសសម័យ។ សូមផ្ទៀងផ្ទាត់មុនប្រើ។</small>`:"")+
    (r.sources.length?`<div class="srcs">${r.sources.map((s,i)=>{const inner=`[${i+1}] ${esc(s.name)}${/^https?:/.test(s.url)?" ↗":""}<small>${kindName(s.kind)} · អានថ្ងៃ ${esc(KM(s.checked||"?"))}</small>`;
      return /^https?:/.test(s.url)?`<a class="src" href="${esc(s.url)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="src">${inner}</div>`}).join("")}</div>`:"");
+  const M=$("main");M.scrollTop+=wait.getBoundingClientRect().top-M.getBoundingClientRect().top-70;   // show the START of the answer
  }catch(e){wait.className="msg bot no";wait.textContent=e.status===403?"ទំព័រនេះនៅជាការសាកល្បងឯកជន — សម្រាប់អ្នកកែសម្រួលប៉ុណ្ណោះ។":e.status===401?"សូមចូលគណនីក្នុង តាព្រហ្ម ជាមុនសិន។":e.message}
  $("send").disabled=false;$("q").focus()}
 $("f").onsubmit=e=>{e.preventDefault();ask($("q").value)};

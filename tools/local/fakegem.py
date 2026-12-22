@@ -40,7 +40,8 @@ class H(http.server.BaseHTTPRequestHandler):
         if "Question: " in p:
             q = p.split("Question: ")[1].split("\n")[0].lower()
             m = re.search(r"^\[(\d+)\] Wikipedia", p, re.M)
-            if m and ("market" in q or "ផ្សារ" in q):
+            talk = p.split("Conversation so far")[1].lower() if "Conversation so far" in p else ""
+            if m and ("market" in q or "ផ្សារ" in q or "market" in talk):
                 k = int(m.group(1))
                 ans = {"answer": f"The Central Market (Phsar Thmei) is in Daun Penh district [{k}].", "used": [k], "covered": True}
             elif "office hours" in q and re.search(r"^\[(\d+)\] Passport office", p, re.M):

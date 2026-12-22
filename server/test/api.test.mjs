@@ -1058,6 +1058,10 @@ test("22 Dec (Mak): «សួរតាព្រហ្ម» — editors only for n
   assert.equal(w.data.covered, true, JSON.stringify(w.data));
   assert.equal(w.data.sources.length, 1); assert.equal(w.data.sources[0].kind, "wiki");
   assert.match(w.data.answer, /\[1\]/); assert.doesNotMatch(w.data.answer, /\[[2-9]\]/);
+  // 22 Dec 21:52: a short follow-up is understood with the question before it
+  const f = await api("/api/ask", { method: "POST", token: ed, body: { q: "What is it called in Khmer?",
+    history: [{ q: "Where is the Central Market in Phnom Penh?", a: "It is in Daun Penh [1]." }] } });
+  assert.equal(f.data.covered, true, JSON.stringify(f.data)); assert.equal(f.data.sources[0].kind, "wiki");
   const log = await api("/api/ask/log", { token: ed });
   assert.equal(log.status, 200);
   const mine = log.data.questions.filter((x) => x.q.endsWith(String(run)));

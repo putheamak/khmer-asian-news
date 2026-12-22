@@ -33,7 +33,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "Kantumruy Pro",system
 a{color:var(--blue);text-decoration:none}
 button{font:inherit;color:inherit}
 .app{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px) minmax(0,1fr);gap:0}
-.nav{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:flex-end;padding:18px 20px}
+.nav{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:flex-end;padding:18px 20px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}   /* 22 Dec (Mak): the menu scrolls on short screens */
 .navin{width:min(230px,100%);display:grid;gap:4px}
 .brand{display:flex;align-items:center;gap:10px;padding:6px 10px 18px}
 .mark{width:42px;height:42px;border-radius:0;flex:none}
@@ -381,7 +381,7 @@ body.byxon .toast{bottom:auto;top:max(64px,calc(env(safe-area-inset-top) + 56px)
 .dlc{flex:0 0 168px;scroll-snap-align:start;display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;padding-bottom:10px}
 .dlc:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .skpriv{background:#fff5d6;color:#6b4e00;border-radius:10px;padding:8px 12px;margin:8px 0}.sktag[aria-pressed=true]{background:#6b4e00;color:#fff;border-color:#6b4e00}
-.skh{margin:18px 0 8px;font-size:17px}.skcv{display:block;width:100%;border:none;background:none;padding:0;text-align:inherit;color:inherit;cursor:pointer}
+.skh{margin:18px 0 8px;padding:0 6px;font-size:17px}.skcv{display:block;width:100%;border:none;background:none;padding:0;text-align:inherit;color:inherit;cursor:pointer}
 .sknum{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.75);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px}
 .skl{list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:6px}.skl button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;padding:6px;cursor:pointer;font:inherit}
 .skl img{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex-shrink:0}.skl li.on button{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue2)}
@@ -614,6 +614,7 @@ body.noscroll{overflow:hidden}
 @media(max-width:600px){.app{grid-template-columns:minmax(0,1fr)}.nav{display:none}.col{border:0}
 .bottom{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);z-index:6;padding-bottom:env(safe-area-inset-bottom,0)}
 .bottom .ni{justify-content:center;padding:10px}.bottom .ni span{display:none}
+.bottom{position:fixed}.bmore{position:absolute;right:8px;bottom:calc(100% + 8px);background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.35);padding:6px;display:flex;flex-direction:column;min-width:210px}.bmore[hidden]{display:none}.bottom .bmore .ni{justify-content:flex-start;padding:10px 14px}.bottom .bmore .ni span{display:inline}
 .mlang{display:flex}.post{grid-template-columns:40px minmax(0,1fr)}.av{width:40px;height:40px}}
 @media(min-width:861px){.mlang{display:none}}
 /* phones and tablets (4 Dec 2026): wider reading column, photos and videos use the full screen width,
@@ -2500,9 +2501,12 @@ function dealsStripHTML(){if(!(ME&&ME.editor))return "";
  const cards=ds.slice(0,12).map(d=>{const o=open(d.hours);return `<a class="dlc" href="/deals/#d${d.id}">
   <span class="dlp">${d.photo?(d.media_type==="video"?`<video src="${esc(mediaURL(d.photo))}#t=0.1" muted playsinline preload="metadata" aria-hidden="true"></video>`:`<img src="${esc(mediaURL(d.photo))}" alt="" loading="lazy">`):""}${o===null?"":`<span class="dlo${o?"":" off"}">${km?(o?"បើកឥឡូវ":"បិទ"):(o?"Open now":"Closed")}</span>`}</span>
   <span class="dlt">${esc(d.title)}</span><b class="dlr">${esc(d.price)}</b><small>${esc(d.area)}</small></a>`}).join("");
- return `<section class="dls" aria-label="${km?"ការផ្តល់ជូនជិតអ្នក":"Deals near you"}"><div class="dlh"><h3>${km?"ការផ្តល់ជូនជិតអ្នក":"Deals near you"}</h3>
+ return `<section class="dls" aria-label="${km?"ផ្សារថ្មី · ការផ្តល់ជូនជិតអ្នក":"Phsar Thmei · deals near you"}"><div class="dlh"><h3>${km?"ផ្សារថ្មី · ការផ្តល់ជូនជិតអ្នក":"Phsar Thmei · deals near you"}</h3>
   <span class="dlpriv">${km?"ឯកជន · មានតែអ្នកឃើញ":"Private · only you see this"}</span><a href="/deals/">${km?"មើលទាំងអស់ ›":"See all ›"}</a></div>
   <div class="rsw">${cards?rsBtns(km):""}<div class="dlrow">${cards||`<p class="dle">${km?"មិនទាន់មានការផ្តល់ជូនទេ។":"No deals yet."} <a href="/deals/">${km?"ផុសការផ្តល់ជូន ›":"Post a deal ›"}</a></p>`}</div></div></section>`}
+document.addEventListener("click",e=>{const m=document.getElementById("bmore");if(!m)return;const b=e.target.closest&&e.target.closest("[data-a=bmore]");
+ if(b){e.preventDefault();e.stopImmediatePropagation();m.hidden=!m.hidden;b.setAttribute("aria-expanded",String(!m.hidden));return}
+ if(!m.hidden&&!e.target.closest("#bmore"))m.hidden=true;else if(e.target.closest("#bmore [data-view]"))setTimeout(()=>{m.hidden=true},0)},true);
 function rsBtns(km){return `<button type="button" class="rsb l" data-rs="-1" aria-label="${km?"ថយក្រោយ":"Scroll left"}" disabled>‹</button><button type="button" class="rsb r" data-rs="1" aria-label="${km?"បន្ទាប់":"Scroll right"}">›</button>`}
 function rsSync(w){const row=w&&w.querySelector(".dlrow,.mtrow");if(!row)return;const l=w.querySelector(".rsb.l"),r=w.querySelector(".rsb.r");if(!l||!r)return;
  l.disabled=row.scrollLeft<4;r.disabled=row.scrollLeft+row.clientWidth>=row.scrollWidth-4}
@@ -2577,11 +2581,22 @@ function render2(){
  document.querySelectorAll("[data-tp]").forEach(el=>el.placeholder=t(el.dataset.tp));
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
  try{paintRunCount()}catch(e){}   // 21 Dec: the tab title follows the language
+const ICO_PHSAR=`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v2"/><path d="M7.5 11a4.5 4.5 0 0 1 9 0"/><path d="M9.5 8.2h5M8.5 9.6h7"/><path d="M7.5 11v8h9v-8"/><path d="M7.5 13.5H4l-1.6 5.5h5.1"/><path d="M16.5 13.5H20l1.6 5.5h-5.1"/><path d="M11 19v-3h2v3"/><path d="M2 19.5h20"/></svg>`;   // 22 Dec (Mak): Phsar Thmei — the Central Market's dome and four wings
+const ICO_MUSEUM=`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1.8v3.2"/><path d="M9 8.5 12 5l3 3.5"/><path d="M4.5 12.5 8 8.5h8l3.5 4"/><path d="M3 12.5h18"/><path d="M3 12.5l-1.2-1.6M21 12.5l1.2-1.6"/><path d="M5.5 12.5V20M9.5 12.5V20M14.5 12.5V20M18.5 12.5V20"/><path d="M10.5 20v-3.5a1.5 1.5 0 0 1 3 0V20"/><path d="M3 20.5h18"/></svg>`;   // 22 Dec (Mak): Ask Taprom — the National Museum's Khmer roof and spire
  const items=["home","talk","watch","feeds","bayon","trips","saved"].concat(owner||(ME&&ME.editor)?["mod"]:[]);
  const nav=items.map(k=>`<button class="ni" data-view="${k}" aria-current="${view===k&&!thread}">${svg(k)}<span>${esc(t(k))}</span></button>`).join("");
- const dealsNav=ME&&ME.editor?`<a class="ni" href="/deals/" style="text-decoration:none;color:inherit"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg><span>${lang==="km"?"ការផ្តល់ជូន":"Deals"}</span></a>`:"";   // 21 Dec: private test, editors only
- const askNav=ME&&ME.editor?`<a class="ni" href="/ask/" style="text-decoration:none;color:inherit"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5"/><path d="M12 16.5h.01"/></svg><span>${lang==="km"?"សួរតាព្រហ្ម":"Ask Taprom"} 🔒</span></a>`:"";   // 22 Dec (Mak): private AI desk
- document.getElementById("navItems").innerHTML=nav+dealsNav+askNav+`<button class="newpost" data-a="newpost" aria-label="${esc(t("pNewPost"))}">${ic("write")}<span>${esc(t("pNewPost"))}</span></button>`;document.getElementById("bottom").innerHTML=nav;   // 14 Dec 23:30 (Mak): Trips also in the phone's bottom bar (7 buttons)
+ // 22 Dec 21:52 (Mak): «ការផ្តល់ជូន / Deals» → «ផ្សារថ្មី / Phsar Thmei» (Central Market icon); Ask Taprom → National Museum icon
+ const phsarL=lang==="km"?"ផ្សារថ្មី":"Phsar Thmei",askL=lang==="km"?"សួរតាព្រហ្ម":"Ask Taprom";
+ const dealsNav=ME&&ME.editor?`<a class="ni" href="/deals/" style="text-decoration:none;color:inherit" aria-label="${phsarL}">${ICO_PHSAR}<span>${phsarL}</span></a>`:"";   // 21 Dec: private test, editors only
+ const askNav=ME&&ME.editor?`<a class="ni" href="/ask/" style="text-decoration:none;color:inherit" aria-label="${askL}">${ICO_MUSEUM}<span>${askL} 🔒</span></a>`:"";   // 22 Dec (Mak): private AI desk
+ document.getElementById("navItems").innerHTML=nav+dealsNav+askNav+`<button class="newpost" data-a="newpost" aria-label="${esc(t("pNewPost"))}">${ic("write")}<span>${esc(t("pNewPost"))}</span></button>`;
+ // phone bottom bar: readers keep their 7 buttons; editors get Phsar Thmei and Ask there too (22 Dec 21:52, Mak), with the
+ // rest under «ច្រើនទៀត» so every button stays big enough to tap
+ if(ME&&ME.editor){const main=["home","talk","watch","bayon"],more=items.filter(k=>!main.includes(k));
+  document.getElementById("bottom").innerHTML=main.map(k=>`<button class="ni" data-view="${k}" aria-label="${esc(t(k))}" aria-current="${view===k&&!thread}">${svg(k)}<span>${esc(t(k))}</span></button>`).join("")+dealsNav+askNav.replace(" 🔒","")+
+   `<button class="ni" data-a="bmore" aria-label="${lang==="km"?"ច្រើនទៀត":"More"}" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>${lang==="km"?"ច្រើនទៀត":"More"}</span></button>`+
+   `<div class="bmore" id="bmore" hidden>${more.map(k=>`<button class="ni" data-view="${k}" aria-current="${view===k&&!thread}">${svg(k)}<span>${esc(t(k))}</span></button>`).join("")}</div>`}
+ else document.getElementById("bottom").innerHTML=nav;   // 14 Dec 23:30 (Mak): Trips also in the phone's bottom bar (7 buttons)
  if(!document.getElementById("fab"))document.body.insertAdjacentHTML("beforeend",`<button class="fab" id="fab" data-a="newpost" aria-label="${esc(t("pNewPost"))}">${ic("write")}</button>`);document.getElementById("fab").setAttribute("aria-label",t("pNewPost"));
  const col=document.getElementById("col");
  if(thread&&UPM[thread]){const a=UPM[thread];

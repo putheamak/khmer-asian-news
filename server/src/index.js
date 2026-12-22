@@ -2658,8 +2658,15 @@ async function askQuestion(req, env, me) {
   const all = await env.DB.prepare("SELECT COUNT(*) AS n FROM ask_log WHERE created > ?").bind(t0).first();
   if (all.n >= ASK_ALL_DAY) throw fail("the desk is busy today — please come back tomorrow", 429);
   const km = KHMER_RX.test(q);
-  const [lib, wiki, notes] = await Promise.all([askLibrary(env), askWiki(env, q, km), askNoteChunks(env)]);
-  const picked = askPick(notes.concat(lib), q).slice(0, ASK_TOP - Math.min(2, wiki.length)).concat(wiki.slice(0, 2));
+  // 22 Dec 21:52: the conversation so far (last 3 turns) — a short follow-up («ឈ្មោះអី?») is understood with the turn before it
+  const hist = (Array.isArray(b.history) ? b.history : []).slice(-3).map((h) => ({ q: String(h?.q || "").slice(0, 300), a: String(h?.a || "").slice(0, 600) })).filter((h) => h.q);
+  const prevQ = hist.length ? hist[hist.length - 1].q : "";
+  // a follow-up = very short, or pointing back ("it", "that", «វា», «នោះ»…); a new question stands alone (Angkor Wat ≠ visa)
+  const follow = prevQ && ([...q].length <= 15 || /\b(it|its|that|this|there|they|them|he|she|his|her|those|these)\b|វា|នោះ|នេះ|ហ្នឹង|គាត់|ពួកគេ/i.test(q));
+  const findQ = follow ? `${prevQ} ${q}` : q;
+  const talk = hist.length ? "Conversation so far (use it to understand short follow-up questions):\n" + hist.map((h) => `Q: ${h.q}\nA: ${h.a}`).join("\n") + "\n\n" : "";
+  const [lib, wiki, notes] = await Promise.all([askLibrary(env), askWiki(env, findQ, km), askNoteChunks(env)]);
+  const picked = askPick(notes.concat(lib), findQ).slice(0, ASK_TOP - Math.min(2, wiki.length)).concat(wiki.slice(0, 2));
   let answer = null, used = [], covered = false, refused = false, general = false;
   if (picked.length && env.GEMINI_API_KEY) {
     const src = picked.map((c, i) => `[${i + 1}] ${c.name} (${c.url}, checked ${c.checked || "?"})\n${c.text.slice(0, 1800)}`).join("\n\n");
@@ -2677,7 +2684,7 @@ when the answer is about official procedures.
 Sources:
 ${src}
 
-Question: ${q}
+${talk}Question: ${q}
 
 Answer as JSON: {"answer": "<the answer>", "used": [<source numbers you used>], "covered": true|false, "refused": <true only if the topic is one this desk does not cover>}`;
     const j = await askGemini(env, prompt);
@@ -2689,12 +2696,12 @@ Answer as JSON: {"answer": "<the answer>", "used": [<source numbers you used>], 
     }
   }
   // not covered, not refused, not an official matter → a general answer from Gemini's own knowledge, marked unchecked
-  if (!covered && !refused && !ASK_OFFICIAL.test(q) && env.GEMINI_API_KEY) {
+  if (!covered && !refused && !ASK_OFFICIAL.test(findQ) && env.GEMINI_API_KEY) {
     const g = await askGemini(env, `You are «សួរតាព្រហ្ម / Ask Taprom», a helpful assistant for people in Cambodia.
 Answer this general question from your own knowledge, briefly (at most 6 sentences or a short list), in ${km ? "plain, polite, everyday Khmer" : "the language of the question"}.
 Say plainly when you are not sure. Do not give fees, prices, official procedures, legal or medical advice, or doses.
 Refuse party politics, elections, crime cases, celebrities' private lives, betting or lottery: then set "refused" to true.
-Question: ${q}
+${talk}Question: ${q}
 Answer as JSON: {"answer": "<the answer>", "refused": true|false}`);
     if (g && g.answer && !g.refused) { answer = String(g.answer).trim().slice(0, 3000); general = true; used = []; }
     else if (g && g.refused) { answer = String(g.answer || "").trim().slice(0, 1000) || null; refused = true; }

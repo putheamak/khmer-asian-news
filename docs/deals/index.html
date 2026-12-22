@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>ការផ្តល់ជូនជិតអ្នក (សាកល្បង) · Taprom</title>
+<title>ផ្សារថ្មី · Phsar Thmei (សាកល្បង) · Taprom</title>
 <link rel="icon" href="/logo-32.png">
 <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -107,7 +107,7 @@ a.who{text-decoration:none;color:inherit;border-radius:10px}a.who:hover b{text-d
     <span class="sp"></span>
     <span id="meBox"></span>
   </div>
-  <h1>ការផ្តល់ជូនជិតអ្នក</h1>
+  <h1 style="display:flex;align-items:center;gap:8px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0a2f9e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v2"/><path d="M7.5 11a4.5 4.5 0 0 1 9 0"/><path d="M9.5 8.2h5M8.5 9.6h7"/><path d="M7.5 11v8h9v-8"/><path d="M7.5 13.5H4l-1.6 5.5h5.1"/><path d="M16.5 13.5H20l1.6 5.5h-5.1"/><path d="M11 19v-3h2v3"/><path d="M2 19.5h20"/></svg>ផ្សារថ្មី <small style="font-size:14px;color:var(--mute);font-weight:600">Phsar Thmei · ការផ្តល់ជូនជិតអ្នក</small></h1>
   <p class="sub">ការផ្តល់ជូនពីអ្នកលក់តូចៗ និងអ្នកលក់តាមផ្លូវក្នុងភ្នំពេញ។ កុម្ម៉ង់ បង់ពេលទទួល (ដឹក $1)។ ឥតគិតថ្លៃសម្រាប់អ្នកលក់។</p>
   <div class="tabs" id="tabs"></div>
   <div class="chw"><button type="button" class="rsb l" data-rs="-1" aria-label="ថយក្រោយ" disabled>‹</button><div class="chips" id="chips"></div><button type="button" class="rsb r" data-rs="1" aria-label="បន្ទាប់">›</button></div>
@@ -205,7 +205,7 @@ function cardHTML(d){
   </div>
   ${mod?"":`<div class="acts">${orderBtn}${tgBtn}${map}${share}</div>`}${ctl}</article>`}
 function shopHTML(){const sh=SHOPINFO;if(!sh)return "";const lg=sh.logo?media(sh.logo):"";
- return `<section class="shop" aria-label="ហាង ${esc(sh.name)}"><a class="back" href="#">← ការផ្តល់ជូនទាំងអស់</a>
+ return `<section class="shop" aria-label="ហាង ${esc(sh.name)}"><a class="back" href="#">← ផ្សារថ្មី · ការផ្តល់ជូនទាំងអស់</a>
   <div class="top2"><div class="lg2">${lg?`<img src="${esc(lg)}" alt="">`:esc([...sh.name][0]||"?")}</div>
    <div><h2>${esc(sh.name)}${sh.type==="page"?`<span class="pgb">ទំព័រ</span>`:""}</h2>
    <small>${sh.handle?"@"+esc(sh.handle)+" · ":""}${KM(DEALS.length)} ការផ្តល់ជូនកំពុងបង្ហាញ</small></div></div>

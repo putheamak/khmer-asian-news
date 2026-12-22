@@ -1389,3 +1389,16 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   * the editor writes CHECKED ANSWERS on the Ask page («✍️ ចម្លើយដែលបានពិនិត្យ», or ✍️ next to an unanswered
     question): title, answer, official link, date checked — stored in D1 (ask_notes), used FIRST, shown as
     «ពិនិត្យដោយអ្នកកែសម្រួល». Only what Mak has checked goes in.
+
+## 22 Dec 21:52 (Mak's 3 videos: phone, tablet portrait, tablet landscape)
+- The side menu SCROLLS (100dvh, overflow-y auto): on a short tablet screen the last item and the logo «តាព្រហ្ម» are never cut.
+- «ការផ្តល់ជូន / Deals» is now «ផ្សារថ្មី / Phsar Thmei» (menu, Home strip «ផ្សារថ្មី · ការផ្តល់ជូនជិតអ្នក», the
+  /deals/ pages) with a Central Market icon (dome + four wings). «សួរតាព្រហ្ម / Ask Taprom» has a National Museum icon
+  (Khmer roof + spire). Spelling "Phsar Thmei" (as on maps/signs) — Mak wrote "Phsar Themy"; change if he prefers.
+- Phone bottom bar: readers keep their 7 buttons. Editors: home, talking points, watch, Bayon, Phsar Thmei, Ask,
+  «ច្រើនទៀត» (topic feeds, trips, saved, moderation) — every button ≥ 44 px wide.
+- Ask page: follows the phone's light/dark like the app (was always white); back arrow to the app; the chat fits above
+  the keyboard (100dvh + interactive-widget=resizes-content; header and question box stay on screen); shows the START of
+  each answer. CONVERSATION MEMORY: the last 3 turns go with each question; a follow-up (very short, or "it/that/វា/នោះ…")
+  is understood with the question before it; a new question stands alone.
+- Check: tools/local/check_nav_phsar.py.
