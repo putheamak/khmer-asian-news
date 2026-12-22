@@ -45,8 +45,11 @@ def chunks(text: str, size: int = CHUNK) -> list[str]:
 
 
 def fetch(url: str) -> str:
+    """Some government sites send a cookie and redirect to themselves (evisa.gov.kh): keep cookies like a browser."""
+    import http.cookiejar
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "km,en;q=0.8"})
-    raw = urllib.request.urlopen(req, timeout=30).read()
+    raw = opener.open(req, timeout=30).read()
     return raw.decode("utf-8", "replace")
 
 
