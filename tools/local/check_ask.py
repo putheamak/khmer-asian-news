@@ -43,11 +43,24 @@ with sync_playwright() as p:
     bot = pe.locator(".msg.bot").last.inner_text()
     chk("visa question: answered from the official source, with its link and date", "✓" in bot and "[1]" in bot and "General Department of Immigration" in bot and "២០២៦" in bot, bot[:160])
     chk("source opens the official page", pe.locator(".msg.bot .src").last.get_attribute("href") == "https://www.immigration.gov.kh/")
-    pe.fill("#q", "Which football team will win tonight?"); pe.keyboard.press("Enter"); pe.wait_for_timeout(2500)
-    bot = pe.locator(".msg.bot").last.inner_text()
-    chk("not covered: says so, no sources", "មិនទាន់មាន" in bot and pe.locator(".msg.bot").last.locator(".src").count() == 0, bot[:120])
+    run = str(int(time.time()) % 100000)
+    pe.fill("#q", "When was Angkor Wat built?"); pe.keyboard.press("Enter"); pe.wait_for_timeout(2500)
+    last = pe.locator(".msg.bot").last
+    chk("general question: answered, marked «⚠️ … មិនបានត្រួតពិនិត្យ», no sources", "មិនបានត្រួតពិនិត្យ" in last.inner_text() and last.locator(".src").count() == 0 and "[3]" not in last.inner_text(), last.inner_text()[:120])
+    pe.fill("#q", f"Which passport documents do I need {run}?"); pe.keyboard.press("Enter"); pe.wait_for_timeout(2500)
+    last = pe.locator(".msg.bot").last
+    chk("official question without a checked source: not guessed", "មិនទាន់មាន" in last.inner_text() and "⚠️" not in last.inner_text(), last.inner_text()[:120])
     pe.click("#logBtn"); pe.wait_for_timeout(1000)
-    chk("editor log lists the unanswered question", "football team" in pe.inner_text("#log"))
+    chk("editor log lists the unanswered question", f"passport documents do I need {run}" in pe.inner_text("#log"))
+    pe.locator(f"#log [data-write*='{run}']").click(); pe.wait_for_timeout(800)
+    chk("✍️ opens the note form with the question as title", pe.is_visible("#nf") and run in pe.input_value("#nf input[name=title]"))
+    pe.fill("#nf input[name=title]", f"Passport office {run}")
+    pe.fill("#nf textarea[name=text]", "Passport office hours: Monday to Friday, 8:00–17:00 (checked by Mak).")
+    pe.click("#nf button[type=submit]"); pe.wait_for_timeout(1200)
+    chk("note saved and listed", "បានរក្សាទុក" in pe.inner_text("#nmsg") and f"Passport office {run}" in pe.inner_text("#nlist"))
+    pe.fill("#q", "What are the passport office hours?"); pe.keyboard.press("Enter"); pe.wait_for_timeout(2500)
+    last = pe.locator(".msg.bot").last
+    chk("the checked note answers first, shown as «ពិនិត្យដោយអ្នកកែសម្រួល»", "✓" in last.inner_text() and "ពិនិត្យដោយអ្នកកែសម្រួល" in last.inner_text(), last.inner_text()[:160])
     pe.screenshot(path="/tmp/ask.png", full_page=True)
     chk("no sideways scroll at 412 px", pe.evaluate("document.documentElement.scrollWidth<=412"))
     errs = e0 + e1 + e2

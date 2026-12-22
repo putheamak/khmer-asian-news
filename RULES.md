@@ -1380,3 +1380,12 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   live for places, history and general facts — never for fees, documents, deadlines or procedures. The [n] in an answer
   now always matches the numbered source list the reader sees (a bug showed [9] with one source). Official procedures
   (visa…) still need readable official pages or the editor's checked notes (`ask: notes`).
+- 22 Dec 20:39 (Mak: "go with your recommendations") «សួរតាព្រហ្ម»:
+  * official matters (visa, passport, permits, fees, tax, law, documents, registration, immigration, embassy, police…
+    Khmer and English words, ASK_OFFICIAL in server/src/index.js) are answered ONLY from checked sources — never guessed;
+  * other questions with no source get a GENERAL answer from Gemini's own knowledge, marked
+    «⚠️ ចម្លើយទូទៅពី AI — មិនបានត្រួតពិនិត្យ» with a "please confirm" line; no fees, procedures, legal or medical advice;
+    politics/elections/crime/celebrities/betting refused; they show as «ទូទៅ» in the editor's log;
+  * the editor writes CHECKED ANSWERS on the Ask page («✍️ ចម្លើយដែលបានពិនិត្យ», or ✍️ next to an unanswered
+    question): title, answer, official link, date checked — stored in D1 (ask_notes), used FIRST, shown as
+    «ពិនិត្យដោយអ្នកកែសម្រួល». Only what Mak has checked goes in.

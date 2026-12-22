@@ -30,12 +30,22 @@ class H(http.server.BaseHTTPRequestHandler):
         self.send_response(404); self.end_headers()
     def do_POST(self):
         b = json.loads(self.rfile.read(int(self.headers["Content-Length"]))); p = b["contents"][0]["parts"][0]["text"]
+        if "from your own knowledge" in p:                  # «សួរតាព្រហ្ម» general answer (22 Dec 20:39)
+            q = p.split("Question: ")[1].split("\n")[0].lower()
+            if "prime minister" in q or "election" in q or "នាយករដ្ឋមន្ត្រី" in q:
+                ans = {"answer": "This desk does not cover politics.", "refused": True}
+            else:
+                ans = {"answer": "Angkor Wat was built in the early 12th century [3].", "refused": False}
+            return self.send({"candidates": [{"content": {"parts": [{"text": json.dumps(ans)}]}}]})
         if "Question: " in p:
             q = p.split("Question: ")[1].split("\n")[0].lower()
             m = re.search(r"^\[(\d+)\] Wikipedia", p, re.M)
             if m and ("market" in q or "ផ្សារ" in q):
                 k = int(m.group(1))
                 ans = {"answer": f"The Central Market (Phsar Thmei) is in Daun Penh district [{k}].", "used": [k], "covered": True}
+            elif "office hours" in q and re.search(r"^\[(\d+)\] Passport office", p, re.M):
+                k = int(re.search(r"^\[(\d+)\] Passport office", p, re.M).group(1))
+                ans = {"answer": f"The passport office is open Monday to Friday [{k}].", "used": [k], "covered": True}
             elif "visa" in q or "ទិដ្ឋាការ" in q:
                 ans = {"answer": "Apply at the immigration office with your passport and the extension form [1]. Rules can change: please confirm with the office.", "used": [1], "covered": True}
             else:

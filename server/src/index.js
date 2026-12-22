@@ -345,6 +345,7 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   if (m === "GET" && p === "/api/deals") return dealsList(url, env, me);   // 21 Dec: deals test page
   if (m === "POST" && p === "/api/ask") return askQuestion(req, env, me);          // 22 Dec: «សួរតាព្រហ្ម» (editors only first)
   if (m === "GET" && p === "/api/ask/log") return askLog(env, me);
+  if (p === "/api/ask/notes" || /^\/api\/ask\/notes\/\d+$/.test(p)) return askNotes(req, env, me, m, +(p.split("/")[4] || 0));
   if (m === "POST" && p === "/api/orders") return orderCreate(req, env, me);   // 22 Dec: buyers need no account
   if (m === "POST" && (mm = p.match(/^\/api\/orderbot\/([a-f0-9]{32})$/))) return orderBotHook(req, env, mm[1]);
   if (p === "/api/orders" || p.startsWith("/api/orders/") || p === "/api/orderbot/setup") {
@@ -2598,6 +2599,44 @@ async function askWiki(env, q, km) {
   }));
   return out;
 }
+// 22 Dec 20:39 (Mak chose): official matters (visa, passport, fees, tax, law…) are answered ONLY from checked sources;
+// other questions without a source get a GENERAL AI answer, clearly marked «មិនបានត្រួតពិនិត្យ».
+const ASK_OFFICIAL = /visa|passport|permit|licen[cs]e|fee|fees|tax|law|legal|court|fine[sd]?\b|deadline|document|register|registration|immigration|embassy|ministry|police|insurance|nssf|ទិដ្ឋាការ|លិខិតឆ្លងដែន|ប៉ាស្ព័រ|ប៉ាស្ប៉័រ|ពន្ធ|ច្បាប់|ថ្លៃ|ឯកសារ|ចុះបញ្ជី|អាជ្ញាប័ណ្ណ|ប័ណ្ណ|អន្តោប្រវេសន៍|ស្ថានទូត|ពិន័យ|តុលាការ|ក្រសួង|ប៉ូលិស|ធានារ៉ាប់រង|បេឡាជាតិ/i;
+async function askGemini(env, prompt) {
+  for (const model of [env.GEMINI_MODEL || "gemini-3.6-flash", "gemini-2.5-flash"]) {
+    try {
+      const gen = { temperature: 0.2, responseMimeType: "application/json",
+        thinkingConfig: model.startsWith("gemini-3") ? { thinkingLevel: "low" } : { thinkingBudget: 0 } };
+      const r = await fetch(`${env.GEMINI_BASE || "https://generativelanguage.googleapis.com"}/v1beta/models/${model}:generateContent`, { method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: gen }) });
+      if (!r.ok) continue;
+      const d = await r.json();
+      return JSON.parse(d?.candidates?.[0]?.content?.parts?.map((x) => x.text || "").join("") || "{}");
+    } catch (e) { console.log("ask gemini", model, e); }
+  }
+  return null;
+}
+async function askNoteChunks(env) {
+  const { results } = await env.DB.prepare("SELECT id, title, text, url, checked FROM ask_notes ORDER BY id DESC LIMIT 300").all();
+  return results.map((n) => ({ name: n.title, url: n.url || `ask-note:${n.id}`, checked: n.checked, kind: "note", text: n.title + "\n" + n.text,
+    terms: askTerms(n.title + " " + n.text) }));
+}
+async function askNotes(req, env, me, m, id) {
+  if (!isEditor(me, env)) throw fail("editors only", 403);
+  if (m === "GET") return json({ notes: (await env.DB.prepare("SELECT * FROM ask_notes ORDER BY id DESC").all()).results });
+  if (m === "DELETE" && id) { await env.DB.prepare("DELETE FROM ask_notes WHERE id = ?").bind(id).run(); return json({ ok: true }); }
+  if (m !== "POST") throw fail("not found", 404);
+  const b = await req.json().catch(() => ({}));
+  const title = String(b.title || "").trim().slice(0, 200), text = String(b.text || "").trim().slice(0, 6000);
+  const url = String(b.url || "").trim().slice(0, 300), checked = /^\d{4}-\d{2}-\d{2}$/.test(b.checked || "") ? b.checked : new Date().toISOString().slice(0, 10);
+  if (title.length < 3 || text.length < 10) throw fail("write a title and the checked answer", 400);
+  if (url && !/^https:\/\/[^\s]+$/.test(url)) throw fail("the link must start with https://", 400);
+  const lang = KHMER_RX.test(title + text) ? "km" : "en";
+  if (id) await env.DB.prepare("UPDATE ask_notes SET title = ?, text = ?, lang = ?, url = ?, checked = ? WHERE id = ?").bind(title, text, lang, url || null, checked, id).run();
+  else await env.DB.prepare("INSERT INTO ask_notes (title, text, lang, url, checked, by_user, created) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(title, text, lang, url || null, checked, me.id, now()).run();
+  return json({ ok: true }, id ? 200 : 201);
+}
 function askPick(chunks, q) {
   const qt = askTerms(q);
   const scored = chunks.map((c) => {
@@ -2619,9 +2658,9 @@ async function askQuestion(req, env, me) {
   const all = await env.DB.prepare("SELECT COUNT(*) AS n FROM ask_log WHERE created > ?").bind(t0).first();
   if (all.n >= ASK_ALL_DAY) throw fail("the desk is busy today — please come back tomorrow", 429);
   const km = KHMER_RX.test(q);
-  const [lib, wiki] = await Promise.all([askLibrary(env), askWiki(env, q, km)]);
-  const picked = askPick(lib, q).slice(0, ASK_TOP - Math.min(2, wiki.length)).concat(wiki.slice(0, 2));
-  let answer = null, used = [], covered = false;
+  const [lib, wiki, notes] = await Promise.all([askLibrary(env), askWiki(env, q, km), askNoteChunks(env)]);
+  const picked = askPick(notes.concat(lib), q).slice(0, ASK_TOP - Math.min(2, wiki.length)).concat(wiki.slice(0, 2));
+  let answer = null, used = [], covered = false, refused = false, general = false;
   if (picked.length && env.GEMINI_API_KEY) {
     const src = picked.map((c, i) => `[${i + 1}] ${c.name} (${c.url}, checked ${c.checked || "?"})\n${c.text.slice(0, 1800)}`).join("\n\n");
     const prompt = `You are «សួរតាព្រហ្ម / Ask Taprom», a careful information desk for people in Cambodia (Khmer readers and foreigners).
@@ -2640,28 +2679,31 @@ ${src}
 
 Question: ${q}
 
-Answer as JSON: {"answer": "<the answer>", "used": [<source numbers you used>], "covered": true|false}`;
-    for (const model of [env.GEMINI_MODEL || "gemini-3.6-flash", "gemini-2.5-flash"]) {
-      try {
-        const gen = { temperature: 0.1, responseMimeType: "application/json",
-          thinkingConfig: model.startsWith("gemini-3") ? { thinkingLevel: "low" } : { thinkingBudget: 0 } };
-        const r = await fetch(`${env.GEMINI_BASE || "https://generativelanguage.googleapis.com"}/v1beta/models/${model}:generateContent`, { method: "POST",
-          headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: gen }) });
-        if (!r.ok) continue;
-        const d = await r.json();
-        const j = JSON.parse(d?.candidates?.[0]?.content?.parts?.map((x) => x.text || "").join("") || "{}");
-        answer = String(j.answer || "").trim().slice(0, 3000);
-        used = (Array.isArray(j.used) ? j.used : []).map(Number).filter((n) => n >= 1 && n <= picked.length);
-        covered = !!j.covered && used.length > 0;
-        if (answer) break;
-      } catch (e) { console.log("ask", model, e); }
+Answer as JSON: {"answer": "<the answer>", "used": [<source numbers you used>], "covered": true|false, "refused": <true only if the topic is one this desk does not cover>}`;
+    const j = await askGemini(env, prompt);
+    if (j) {
+      answer = String(j.answer || "").trim().slice(0, 3000);
+      used = (Array.isArray(j.used) ? j.used : []).map(Number).filter((n) => n >= 1 && n <= picked.length);
+      covered = !!j.covered && used.length > 0;
+      refused = !!j.refused;
     }
+  }
+  // not covered, not refused, not an official matter → a general answer from Gemini's own knowledge, marked unchecked
+  if (!covered && !refused && !ASK_OFFICIAL.test(q) && env.GEMINI_API_KEY) {
+    const g = await askGemini(env, `You are «សួរតាព្រហ្ម / Ask Taprom», a helpful assistant for people in Cambodia.
+Answer this general question from your own knowledge, briefly (at most 6 sentences or a short list), in ${km ? "plain, polite, everyday Khmer" : "the language of the question"}.
+Say plainly when you are not sure. Do not give fees, prices, official procedures, legal or medical advice, or doses.
+Refuse party politics, elections, crime cases, celebrities' private lives, betting or lottery: then set "refused" to true.
+Question: ${q}
+Answer as JSON: {"answer": "<the answer>", "refused": true|false}`);
+    if (g && g.answer && !g.refused) { answer = String(g.answer).trim().slice(0, 3000); general = true; used = []; }
+    else if (g && g.refused) { answer = String(g.answer || "").trim().slice(0, 1000) || null; refused = true; }
   }
   if (!answer) answer = km ? "សូមអភ័យទោស យើងខ្ញុំមិនទាន់មានព័ត៌មានដែលបានត្រួតពិនិត្យសម្រាប់សំណួរនេះនៅឡើយទេ។ សូមសួរការិយាល័យផ្លូវការដែលពាក់ព័ន្ធ។ សំណួររបស់អ្នកត្រូវបានកត់ទុក ដើម្បីបន្ថែមព័ត៌មាន។"
     : "Sorry — we do not have checked information for this question yet. Please ask the official office concerned. Your question has been noted so we can add it.";
   // the numbers in the answer follow the list the reader sees: [n] of a source shown → its place in that list; others dropped
   const uniq = [], place = {};
+  if (general) answer = answer.replace(/\[\d+(?:\s*,\s*\d+)*\]/g, "");
   for (const n of covered ? used : []) {
     const c = picked[n - 1];
     let i = uniq.findIndex((x) => x.url === c.url);
@@ -2673,12 +2715,12 @@ Answer as JSON: {"answer": "<the answer>", "used": [<source numbers you used>], 
     return ns.length ? `[${ns.join(", ")}]` : "";
   }).replace(/[ \t]+([.។,])/g, "$1");
   await env.DB.prepare("INSERT INTO ask_log (user_id, q, lang, covered, sources, created) VALUES (?, ?, ?, ?, ?, ?)")
-    .bind(me.id, q, km ? "km" : "en", covered ? 1 : 0, JSON.stringify(uniq.map((x) => x.url)), now()).run();
-  return json({ answer, covered, sources: uniq, left: isEditor(me, env) ? null : ASK_PER_USER_DAY - mine.n - 1 });
+    .bind(me.id, q, km ? "km" : "en", covered ? 1 : 0, JSON.stringify(general ? ["general"] : uniq.map((x) => x.url)), now()).run();
+  return json({ answer, covered, general, sources: uniq, left: isEditor(me, env) ? null : ASK_PER_USER_DAY - mine.n - 1 });
 }
 async function askLog(env, me) {                         // the editor: recent questions, the unanswered ones first
   if (!isEditor(me, env)) throw fail("editors only", 403);
-  const { results } = await env.DB.prepare("SELECT id, q, lang, covered, created FROM ask_log ORDER BY covered ASC, id DESC LIMIT 100").all();
+  const { results } = await env.DB.prepare("SELECT id, q, lang, covered, sources = '[\"general\"]' AS general, created FROM ask_log ORDER BY covered ASC, id DESC LIMIT 100").all();
   const day = await env.DB.prepare("SELECT COUNT(*) AS n FROM ask_log WHERE created > ?").bind(now() - 86400).first();
   return json({ questions: results, today: day.n, limit_day: ASK_ALL_DAY });
 }

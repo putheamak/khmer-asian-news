@@ -1035,8 +1035,24 @@ test("22 Dec (Mak): «សួរតាព្រហ្ម» — editors only for n
   assert.match(a.data.answer, /\[1\]/);
   assert.deepEqual(a.data.sources.map((s) => s.url), ["https://www.immigration.gov.kh/"]);
   assert.equal(a.data.sources[0].checked, "2026-12-22");
-  const b = await api("/api/ask", { method: "POST", token: ed, body: { q: `Which football team will win tonight? ${run}` } });
-  assert.equal(b.status, 200); assert.equal(b.data.covered, false); assert.deepEqual(b.data.sources, []);
+  const b = await api("/api/ask", { method: "POST", token: ed, body: { q: `Which passport documents do I need? ${run}` } });
+  assert.equal(b.status, 200); assert.equal(b.data.covered, false); assert.equal(b.data.general, false); assert.deepEqual(b.data.sources, []);   // official → never a guess
+  // 22 Dec 20:39: a general question with no source → a GENERAL answer, marked unchecked, no source numbers
+  const g = await api("/api/ask", { method: "POST", token: ed, body: { q: `When was Angkor Wat built? ${run}` } });
+  assert.equal(g.data.general, true); assert.equal(g.data.covered, false); assert.doesNotMatch(g.data.answer, /\[\d/);
+  const pol = await api("/api/ask", { method: "POST", token: ed, body: { q: `Who will win the next election? ${run}` } });
+  assert.equal(pol.data.general, false); assert.equal(pol.data.covered, false);
+  // the editor's checked note answers an official question first
+  assert.equal((await api("/api/ask/notes", { token: reader })).status, 403);
+  assert.equal((await api("/api/ask/notes", { method: "POST", token: ed, body: { title: "x", text: "y" } })).status, 400);
+  const n = await api("/api/ask/notes", { method: "POST", token: ed, body: { title: `Passport office ${run}`, text: "Passport office hours: Monday to Friday, 8:00–17:00 (checked by Mak).", checked: "2026-12-22" } });
+  assert.equal(n.status, 201);
+  const h = await api("/api/ask", { method: "POST", token: ed, body: { q: `What are the passport office hours? ${run}` } });
+  assert.equal(h.data.covered, true, JSON.stringify(h.data)); assert.equal(h.data.sources[0].kind, "note"); assert.match(h.data.answer, /\[1\]/);
+  const list = (await api("/api/ask/notes", { token: ed })).data.notes;
+  const mineNote = list.find((x) => x.title === `Passport office ${run}`);
+  assert.ok(mineNote);
+  assert.equal((await api(`/api/ask/notes/${mineNote.id}`, { method: "DELETE", token: ed })).status, 200);
   // 22 Dec 20:25: Wikipedia for places; the [n] in the answer is the number of the source the reader sees
   const w = await api("/api/ask", { method: "POST", token: ed, body: { q: `Where is the Central Market in Phnom Penh? ${run}` } });
   assert.equal(w.data.covered, true, JSON.stringify(w.data));
@@ -1045,6 +1061,6 @@ test("22 Dec (Mak): «សួរតាព្រហ្ម» — editors only for n
   const log = await api("/api/ask/log", { token: ed });
   assert.equal(log.status, 200);
   const mine = log.data.questions.filter((x) => x.q.endsWith(String(run)));
-  assert.equal(mine.length, 3); assert.equal(mine[0].covered, 0);            // the unanswered one comes first
+  assert.equal(mine.length, 6); assert.equal(mine[0].covered, 0);            // the unanswered ones come first
   assert.equal((await api("/api/ask/log", { token: reader })).status, 403);
 });

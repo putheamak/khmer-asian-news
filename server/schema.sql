@@ -464,3 +464,14 @@ CREATE TABLE IF NOT EXISTS ask_log (
 );
 CREATE INDEX IF NOT EXISTS ask_log_user ON ask_log (user_id, created);
 CREATE INDEX IF NOT EXISTS ask_log_created ON ask_log (created);
+-- 22 Dec 20:39 (Mak): the editor's CHECKED answers for «សួរតាព្រហ្ម», written on the Ask page; used first
+CREATE TABLE IF NOT EXISTS ask_notes (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  title      TEXT NOT NULL,
+  text       TEXT NOT NULL,
+  lang       TEXT,
+  url        TEXT,
+  checked    TEXT NOT NULL,
+  by_user    INTEGER,
+  created    INTEGER NOT NULL
+);
