@@ -1330,3 +1330,10 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - 22 Dec 14:27: Mak connected @TapromOrdersBot and the private group «Taprom Orders» as the Order Desk (/desk). The bot
   answers a non-editor's /desk with a warning, and follows the group if Telegram upgrades it (migrate_to_chat_id).
   If the desk group is ever changed or recreated: add the bot and send /desk again.
+- 22 Dec 15:30 (Mak): sideways rows (Home deals strip, trending strip, Khan chips on /deals/) get ‹ › buttons on
+  computers (mouse devices only; phones/tablets swipe); a button hides at its end. Every deal photo box is the same 4:3
+  size whatever the photo's shape (photo fills the box, absolutely placed — a tall photo must not stretch its card).
+  Video deals show their first frame on Home. Order Desk map fits the screen: at most the window height and 560 px
+  (phone: 45% of the screen, ≤ 360 px); one order → zoom on it. Check: tools/local/check_rows_desktop.py.
+- The Order Desk is for editors only (server answers 403 to anyone else). Buyers see only their own confirmation, and
+  status messages in Telegram if they ordered inside Telegram; sellers see only their own orders, through the bot.

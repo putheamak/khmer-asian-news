@@ -27,8 +27,9 @@ header b{font-size:18px}
 .pill.on{background:#e3f5ea;color:var(--green)}.pill.off{background:#fde8ec;color:var(--red)}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px;padding:12px;max-width:1300px;margin:0 auto}
 @media(max-width:860px){.grid{grid-template-columns:1fr}}
-#map{height:calc(100vh - 160px);min-height:320px;border-radius:14px;border:1px solid var(--line);position:sticky;top:120px}
-@media(max-width:860px){#map{height:320px;position:static}}
+/* 22 Dec (Mak): the map fits the screen — never taller than the window, at most 560 px */
+#map{height:min(calc(100vh - 150px),560px);min-height:300px;border-radius:14px;border:1px solid var(--line);position:sticky;top:118px}
+@media(max-width:860px){#map{height:min(45vh,360px);min-height:260px;position:static}}
 .list{display:flex;flex-direction:column;gap:10px}
 .o{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
 .o.hl{outline:3px solid var(--blue)}
@@ -83,7 +84,8 @@ function pins(){if(!window.L)return;if(!MAP){MAP=L.map("map").setView([11.5564,1
  if(LAYER)LAYER.remove();LAYER=L.layerGroup().addTo(MAP);const pts=[];
  ORDERS.filter(o=>o.lat!=null).forEach(o=>{const m=L.circleMarker([o.lat,o.lon],{radius:10,color:"#fff",weight:2,fillColor:COL[o.status]||"#000",fillOpacity:.95}).addTo(LAYER);
   m.bindTooltip(`#${o.id} ${o.title} × ${o.qty}`);m.on("click",()=>{const el=$("o"+o.id);if(el){document.querySelectorAll(".o.hl").forEach(x=>x.classList.remove("hl"));el.classList.add("hl");el.scrollIntoView({behavior:"smooth",block:"center"})}});pts.push([o.lat,o.lon])});
- if(pts.length&&FIRST){MAP.fitBounds(pts,{padding:[30,30],maxZoom:15});FIRST=false}}
+ if(pts.length&&FIRST){if(pts.length===1)MAP.setView(pts[0],15);else MAP.fitBounds(pts,{padding:[30,30],maxZoom:15});FIRST=false}}
+addEventListener("resize",()=>MAP&&MAP.invalidateSize());
 function bar(d){const link=d.bot_username?`<a href="https://t.me/${esc(d.bot_username)}" target="_blank" rel="noopener">@${esc(d.bot_username)}</a>`:"";
  $("bar").innerHTML=`<span>Order bot</span><span class="pill ${d.bot?"on":"off"}">${d.bot?"មាន token":"មិនទាន់មាន ORDER_BOT_TOKEN"}</span> ${link}
   <span>ក្រុម Desk</span><span class="pill ${d.desk?"on":"off"}">${d.desk?"បានភ្ជាប់":"មិនទាន់ភ្ជាប់"}</span>

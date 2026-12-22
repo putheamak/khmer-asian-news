@@ -37,8 +37,11 @@ h1{margin:10px 0 2px;font-size:20px;line-height:1.4}
 .tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--blue)}
 main{padding:12px;display:flex;flex-direction:column;gap:12px}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.ph{position:relative;background:var(--blue2);aspect-ratio:4/3}
-.ph img,.ph video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.ph{position:relative;background:var(--blue2);aspect-ratio:4/3;min-height:0;overflow:hidden}
+.ph img,.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.prev{position:relative}.prev img,.prev video{position:absolute;inset:0}
+.chw{position:relative}.rsb{display:none}
+@media (hover:hover) and (pointer:fine){.rsb{display:flex;position:absolute;top:calc(50% + 4px);transform:translateY(-50%);z-index:3;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.18);align-items:center;justify-content:center;font-size:18px;cursor:pointer;padding:0}.rsb.l{left:-4px}.rsb.r{right:-4px}.rsb[disabled]{opacity:0;pointer-events:none}}
 .badge{position:absolute;top:10px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;z-index:2}
 .b-l{left:10px;background:#fff;color:var(--ink)}
 .b-r{right:10px;background:var(--green);color:#fff}
@@ -95,7 +98,7 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;pad
   <h1>ការផ្តល់ជូនជិតអ្នក</h1>
   <p class="sub">ការផ្តល់ជូនពីអ្នកលក់តូចៗ និងអ្នកលក់តាមផ្លូវក្នុងភ្នំពេញ។ កុម្ម៉ង់ បង់ពេលទទួល (ដឹក $1)។ ឥតគិតថ្លៃសម្រាប់អ្នកលក់។</p>
   <div class="tabs" id="tabs"></div>
-  <div class="chips" id="chips"></div>
+  <div class="chw"><button type="button" class="rsb l" data-rs="-1" aria-label="ថយក្រោយ" disabled>‹</button><div class="chips" id="chips"></div><button type="button" class="rsb r" data-rs="1" aria-label="បន្ទាប់">›</button></div>
 </header>
 <main id="list"><p class="empty">កំពុងផ្ទុក…</p></main>
 <p class="note" style="padding:0 16px 24px">ការផ្តល់ជូនផុសដោយអ្នកលក់ផ្ទាល់ ហើយរូបថត/វីដេអូជារបស់ពួកគេ។ យើងខ្ញុំពិនិត្យមុនបង្ហាញ ហើយការផ្តល់ជូនដែលហួសកំណត់នឹងបាត់ដោយស្វ័យប្រវត្តិ។ ការកុម្ម៉ង់ទាំងអស់ឆ្លងកាត់ Order Desk របស់យើងខ្ញុំ។ នេះជាទំព័រសាកល្បង។</p>
@@ -194,10 +197,14 @@ function draw(){
  const ds=DEALS.filter(d=>TAB!=="live"||((!AREA||d.area===AREA)&&(!KIND||d.kind===KIND)&&d.expires>now));
  $("list").innerHTML=ds.length?ds.map(cardHTML).join(""):`<p class="empty">${TAB==="review"?"គ្មានការផ្តល់ជូនរង់ចាំពិនិត្យទេ។":TAB==="mine"?"អ្នកមិនទាន់ផុសការផ្តល់ជូនទេ។":"មិនទាន់មានការផ្តល់ជូននៅទីនេះទេ។ ធ្វើជាអ្នកលក់ដំបូងគេ!"}</p>`;
  $("meBox").innerHTML=`<button class="btn pri sm" id="post" type="button" aria-label="ផុសការផ្តល់ជូន">+ <span class="lg">ផុសការផ្តល់ជូន</span><span class="sh">ផុស</span></button>`;
+ rsSync();
  const h=location.hash.match(/^#d(\d+)$/);if(h){const el=$("d"+h[1]);if(el)el.scrollIntoView({block:"start"})}}
 async function load(){try{const d=await api("/api/deals?which="+TAB);DEALS=d.deals;AREAS=d.areas||AREAS;EDITOR=!!d.editor;ORDERBOT=d.bot||null}catch(e){DEALS=[];toast("មិនអាចផ្ទុកបានទេ សូមព្យាយាមម្ដងទៀត")}draw()}
 async function who(){if(!SESSION)return;try{ME=(await api("/api/me")).user}catch(e){ME=null}if(!ME){SESSION=null;try{localStorage.removeItem("kan_session")}catch(e){}}}
+function rsSync(){const c=$("chips"),w=c.parentNode;w.querySelector(".l").disabled=c.scrollLeft<4;w.querySelector(".r").disabled=c.scrollLeft+c.clientWidth>=c.scrollWidth-4}
+$("chips").addEventListener("scroll",rsSync);addEventListener("resize",rsSync);
 document.addEventListener("click",async e=>{const b=e.target.closest("button,[data-share]");if(!b)return;
+ if(b.dataset.rs){const c=$("chips");c.scrollBy({left:+b.dataset.rs*c.clientWidth*.7,behavior:"smooth"});return}
  if(b.dataset.tab){TAB=b.dataset.tab;history.replaceState(null,"",TAB==="review"?"#review":location.pathname);await load();return}
  if(b.dataset.area!==undefined){AREA=b.dataset.area;draw();return}
  if(b.dataset.kind!==undefined){KIND=b.dataset.kind;draw();return}
