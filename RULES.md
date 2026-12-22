@@ -1327,3 +1327,6 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Server: tables deal_more, orders, bot_settings, bot_users; POST /api/orders; POST /api/orderbot/<secret> (webhook);
   editors: GET /api/orders, POST /api/orders/<id> {action}, POST /api/orderbot/setup.
   Tests: server test "deals step 2"; tools/local/check_deals.py (needs Leaflet from npm in /tmp/lf, see its top).
+- 22 Dec 14:27: Mak connected @TapromOrdersBot and the private group «Taprom Orders» as the Order Desk (/desk). The bot
+  answers a non-editor's /desk with a warning, and follows the group if Telegram upgrades it (migrate_to_chat_id).
+  If the desk group is ever changed or recreated: add the bot and send /desk again.
