@@ -45,7 +45,7 @@ with sync_playwright() as p:
     chk("tablet: the logo «តាព្រហ្ម» is not cut at the top", pt.evaluate("document.querySelector('nav .brand').getBoundingClientRect().top>=0"))
     names = pt.inner_text("#navItems")
     chk("menu: «ផ្សារថ្មី» replaces «ការផ្តល់ជូន»", ("ផ្សារថ្មី" in names or "Phsar Thmei" in names) and "ការផ្តល់ជូន" not in names and "Deals" not in names, names[-80:])
-    chk("menu: new icons (Central Market dome, Museum roof)", pt.locator("#navItems a[href='/deals/'] svg path").count() == 8 and pt.locator("#navItems a[href='/ask/'] svg path").count() == 8)
+    chk("menu: new icons (Central Market dome, Museum roof)", pt.locator("#navItems a[href='/deals/'] svg path").count() == 9 and pt.locator("#navItems a[href='/ask/'] svg path").count() == 11)
     pt.screenshot(path="/tmp/tablet_menu.png")
     # phone, editor
     pe, e2 = page(ed, 390, 844, phone=True)
@@ -72,13 +72,19 @@ with sync_playwright() as p:
     pr.keyboard.press("Escape"); pr.evaluate("document.querySelector('#bottom [data-view=talk]').click()"); pr.wait_for_timeout(2500)
     f = pr.locator("details.rfold").first
     chk("radar story: outlets folded into «N ប្រភព ›», list hidden", f.count() == 1 and not f.locator(".rrefs").is_visible() and "ប្រភព" in f.locator("summary").inner_text(), f.locator("summary").inner_text() if f.count() else "")
+    url0 = pr.url
+    f.locator("summary").click(); pr.wait_for_timeout(500)
+    chk("tap opens the outlet list right there (Mak's video: it opened the story instead)", f.locator(".rrefs a").first.is_visible() and pr.evaluate("document.body.dataset.view") == "talk" and pr.url == url0)
+    h = pr.evaluate("document.querySelector('details.rfold>summary').getBoundingClientRect().height")
+    chk("the «N ប្រភព» row is big enough to tap (≥ 48 px)", h >= 48, h)
     f.locator("summary").click(); pr.wait_for_timeout(300)
-    chk("tap opens the outlet list", f.locator(".rrefs a").first.is_visible())
+    chk("tap again folds it", not f.locator(".rrefs").is_visible())
+    pr.screenshot(path="/tmp/rfold.png")
     # the Ask page: dark mode, the input stays visible with a short (keyboard) screen
     pa, e4 = page(ed, 800, 1280, url="http://localhost:8000/ask/", dark=True, phone=True)
     bg = pa.evaluate("getComputedStyle(document.querySelector('header')).backgroundColor")
     chk("Ask (dark mode): header is dark, not white", bg not in ("rgb(255, 255, 255)",), bg)
-    chk("Ask: back arrow to the app and the Museum icon", pa.locator("header a.bk[href='/']").count() == 1 and pa.locator("h1 svg path").count() == 8)
+    chk("Ask: back arrow to the app and the Museum icon", pa.locator("header a.bk[href='/']").count() == 1 and pa.locator("h1 svg path").count() == 11)
     pa.set_viewport_size({"width": 800, "height": 600}); pa.wait_for_timeout(300)        # keyboard open
     chk("Ask with the keyboard open: header and question box both on screen", pa.evaluate("document.querySelector('header').getBoundingClientRect().top>=0 && document.querySelector('#f').getBoundingClientRect().bottom<=innerHeight+1"))
     pa.locator("#ex button").nth(1).click(); pa.wait_for_timeout(2000)

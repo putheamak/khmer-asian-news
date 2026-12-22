@@ -1420,3 +1420,9 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   the story's own page.
 - Checks: tools/local/check_ask.py (streaming + chips), check_nav_phsar.py (labels, More, dark pages, folded outlets),
   check_trips.py (Trips under «ច្រើនទៀត»).
+- 23 Dec 23:28 (Mak's 2 videos + screenshot):
+  * tapping «📰 N ប្រភព ›» opens/closes the outlet list RIGHT THERE (it used to open the story's page, the card's click
+    caught it); the row is bigger (≥ 50 px, count as a badge).
+  * Icons (Mak: "represent the uniqueness"): Bayon = the ORIGINAL face-tower icon again (the 23 Dec change is undone);
+    Phsar Thmei = the Central Market's ribbed dome with lantern and two low wings; Ask Taprom = the National Museum's
+    central spire gable between two side gables. Three clearly different silhouettes (tall tower / dome / wide roof).
