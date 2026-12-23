@@ -38,6 +38,8 @@ def main() -> None:
     fc.add_argument("--probe", action="store_true")
     w = sub.add_parser("watch")
     w.add_argument("--no-send", action="store_true")
+    w.add_argument("--why", action="store_true", help="only print why each episode of the pinned series is shown or not")
+    w.add_argument("--probe", default="", help="only print which full films of these channels (@a,@b) can play in Cambodia")
     b = sub.add_parser("bayon")
     b.add_argument("--check", action="store_true", help="only show which channels are found")
     sub.add_parser("asklib", help="re-read the official pages of the «សួរតាព្រហ្ម» library")
@@ -59,7 +61,11 @@ def main() -> None:
         from .collect import feedcheck
         print(feedcheck(load_config(), a.probe))
     elif a.cmd == "watch":
-        from .watch import run as watch_run
+        from .watch import probe, why, run as watch_run
+        if a.why or a.probe:
+            print(why(load_config()) if a.why else "")
+            print(probe([h.strip() for h in a.probe.split(",") if h.strip()]) if a.probe else "")
+            return
         watch_run(load_config(), send=not a.no_send)
     elif a.cmd == "bayon":
         from . import bayon

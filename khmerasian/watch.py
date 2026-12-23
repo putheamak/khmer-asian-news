@@ -206,6 +206,7 @@ def playable_here(vid: str) -> bool:
 
 
 REL: dict[str, str] = {}       # video id -> when it is/was out (UTC ISO): Premiere start, else upload time (17 Dec)
+WHY: dict[str, str] = {}       # video id -> why it was refused (23 Dec: Tiger Cubs stopped at Ep 11 and no log said why)
 TONIGHT: set[str] = set()      # Premieres that start by tonight's opening (19:00): shown tonight (Mak, 17 Dec)
 
 
@@ -214,6 +215,90 @@ def tonight_opens(cfg: dict, now: datetime | None = None) -> str:
     now = now or datetime.now(KH)
     hh, mm = (int(x) for x in str((cfg.get("watch") or {}).get("opens", "19:00")).split(":"))
     return now.astimezone(KH).replace(hour=hh, minute=mm, second=0, microsecond=0).astimezone(timezone.utc).isoformat()
+
+
+def refused(v: dict, region: str, tonight: bool = False) -> str:
+    """Why a video (YouTube API item) cannot be shown here, in words; '' = it can."""
+    cd, st = v.get("contentDetails") or {}, v.get("status") or {}
+    rr = cd.get("regionRestriction") or {}
+    if (rr.get("allowed") is not None and region not in rr["allowed"]) or region in (rr.get("blocked") or []):
+        return f"blocked in {region} by its owner"
+    if st.get("embeddable") is False:
+        return "owner does not allow it on other websites"
+    if (cd.get("contentRating") or {}).get("ytRating") == "ytAgeRestricted":
+        return "age-restricted by YouTube"
+    if (v.get("snippet") or {}).get("liveBroadcastContent") in ("upcoming", "live") and not tonight:
+        return "Premiere after tonight's opening"
+    return ""
+
+
+def _api(path: str, q: dict) -> dict:
+    import os
+    import urllib.parse
+    import urllib.request
+    q = dict(q, key=os.environ.get("YOUTUBE_API_KEY", ""))
+    with urllib.request.urlopen(f"https://www.googleapis.com/youtube/v3/{path}?" + urllib.parse.urlencode(q), timeout=25) as r:
+        return json.loads(r.read())
+
+
+def seconds(iso: str) -> int:
+    m = re.fullmatch(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", iso or "")
+    return sum(int(x or 0) * k for x, k in zip(m.groups(), (86400, 3600, 60, 1))) if m else 0
+
+
+def why(cfg: dict) -> str:
+    """Every episode of the pinned series, as YouTube describes it now: shown or refused, and why. Changes nothing."""
+    state = json.loads(STATE.read_text(encoding="utf-8"))
+    out = []
+    for pin in (cfg.get("watch") or {}).get("pin") or []:
+        for key, s in state.items():
+            if s["channel"] != pin.get("channel") or not re.search(pin["words"], key + s.get("title", ""), re.I):
+                continue
+            eps = sorted((int(n), e["id"]) for n, e in s["episodes"].items())
+            got = {v["id"]: v for v in _api("videos", {"part": "snippet,status,contentDetails,liveStreamingDetails", "id": ",".join(i for _, i in eps)}).get("items") or []}
+            for n, i in eps:
+                v = got.get(i)
+                lsd = (v or {}).get("liveStreamingDetails") or {}
+                out.append(f"Ep {n} {i}: " + (f"{refused(v, 'KH') or 'OK'} | {v['snippet'].get('liveBroadcastContent')} | scheduled {lsd.get('scheduledStartTime')} "
+                           f"| started {lsd.get('actualStartTime')} | published {v['snippet'].get('publishedAt')} | {v['status'].get('privacyStatus')} "
+                           f"| embeddable {v['status'].get('embeddable')} | region {v['contentDetails'].get('regionRestriction')}" if v else "NOT RETURNED (private or deleted)"))
+    return "\n".join(out)
+
+
+def probe(handles: list[str], region: str = "KH", least: int = 60 * 60, pages: int = 6) -> str:
+    """Which full films (an hour or longer) of a channel can play on our site in `region`. Prints; changes nothing."""
+    out = []
+    for h in handles:
+        try:
+            ch = (_api("channels", {"part": "snippet,statistics,contentDetails", "forHandle": h}).get("items") or [None])[0]
+            if not ch:
+                out.append(f"## {h}: not found")
+                continue
+            ids, tok = [], ""
+            for _ in range(pages):
+                d = _api("playlistItems", {"part": "contentDetails", "maxResults": 50, "playlistId": ch["contentDetails"]["relatedPlaylists"]["uploads"], **({"pageToken": tok} if tok else {})})
+                ids += [x["contentDetails"]["videoId"] for x in d.get("items") or []]
+                tok = d.get("nextPageToken") or ""
+                if not tok:
+                    break
+            vids = []
+            for n in range(0, len(ids), 50):
+                vids += _api("videos", {"part": "snippet,status,contentDetails,statistics", "id": ",".join(ids[n:n + 50])}).get("items") or []
+        except Exception as e:  # noqa: BLE001
+            out.append(f"## {h}: failed ({e})")
+            continue
+        long = [v for v in vids if least <= seconds(v["contentDetails"].get("duration", "")) <= 4 * 3600]
+        good = [v for v in long if not refused(v, region)]
+        reasons: dict[str, int] = {}
+        for v in long:
+            if r := refused(v, region):
+                reasons[r] = reasons.get(r, 0) + 1
+        sn = ch["snippet"]
+        out.append(f"## {h} = {sn['title']} | {ch['id']} | country {sn.get('country')} | {ch['statistics'].get('subscriberCount')} subscribers | "
+                   f"{len(vids)} videos read, {len(long)} films, {len(good)} play in {region} | refused {reasons}\n   about: {' '.join(sn.get('description', '').split())[:260]}")
+        good.sort(key=lambda v: -int(v["statistics"].get("viewCount", 0)))
+        out += [f"   - {v['snippet']['publishedAt'][:10]} {seconds(v['contentDetails']['duration']) // 60}min {int(v['statistics'].get('viewCount', 0)):,} views | {v['snippet']['title'][:110]} | {v['id']}" for v in good[:8]]
+    return "\n".join(out)
 
 
 def blocked_in(region: str, ids: list[str], until: str | None = None) -> set[str]:
@@ -243,12 +328,10 @@ def blocked_in(region: str, ids: list[str], until: str | None = None) -> set[str
                 REL[v["id"]] = start
             if sn.get("liveBroadcastContent") in ("upcoming", "live") and until and start and _utc(start) <= _utc(until):
                 TONIGHT.add(v["id"])
-            rr = (v.get("contentDetails") or {}).get("regionRestriction") or {}
-            if (rr.get("allowed") is not None and region not in rr["allowed"]) or region in (rr.get("blocked") or []) \
-                    or (v.get("status") or {}).get("embeddable") is False \
-                    or ((v.get("contentDetails") or {}).get("contentRating") or {}).get("ytRating") == "ytAgeRestricted" \
-                    or (sn.get("liveBroadcastContent") in ("upcoming", "live") and v["id"] not in TONIGHT):   # not out by tonight
+            why = refused(v, region, v["id"] in TONIGHT)
+            if why:
                 out.add(v["id"])
+                WHY[v["id"]] = f"{why} (starts/out {start})"
     return out
 
 
