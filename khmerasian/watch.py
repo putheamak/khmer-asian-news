@@ -206,6 +206,7 @@ def playable_here(vid: str) -> bool:
 
 
 REL: dict[str, str] = {}       # video id -> when it is/was out (UTC ISO): Premiere start, else upload time (17 Dec)
+GONE: set[str] = set()         # stored videos YouTube no longer has (deleted or private)
 WHY: dict[str, str] = {}       # video id -> why it was refused (23 Dec: Tiger Cubs stopped at Ep 11 and no log said why)
 TONIGHT: set[str] = set()      # Premieres that start by tonight's opening (19:00): shown tonight (Mak, 17 Dec)
 
@@ -262,6 +263,13 @@ def why(cfg: dict) -> str:
                 out.append(f"Ep {n} {i}: " + (f"{refused(v, 'KH') or 'OK'} | {v['snippet'].get('liveBroadcastContent')} | scheduled {lsd.get('scheduledStartTime')} "
                            f"| started {lsd.get('actualStartTime')} | published {v['snippet'].get('publishedAt')} | {v['status'].get('privacyStatus')} "
                            f"| embeddable {v['status'].get('embeddable')} | region {v['contentDetails'].get('regionRestriction')}" if v else "NOT RETURNED (private or deleted)"))
+            ch = next((c for c in cfg["watch"]["channels"] if c["name"] == pin.get("channel")), {})
+            cid = youtube_channel_id(ch)
+            known = {i for _, i in eps}
+            for it in api_uploads(cid, 3) + api_playlists(cid, 25):
+                if re.search(pin["words"], it["title"], re.I) and video_id(it["link"]) not in known:
+                    known.add(video_id(it["link"]))
+                    out.append(f"  other upload: {it['published']} {it['link']} {it['title'][:120]}")
     return "\n".join(out)
 
 
@@ -270,7 +278,11 @@ def probe(handles: list[str], region: str = "KH", least: int = 60 * 60, pages: i
     out = []
     for h in handles:
         try:
-            ch = (_api("channels", {"part": "snippet,statistics,contentDetails", "forHandle": h}).get("items") or [None])[0]
+            by = {"forHandle": h} if h.startswith("@") else {"id": h}
+            if re.fullmatch(r"[\w-]{11}", h):              # a video: test the channel that posted it
+                it = _api("videos", {"part": "snippet", "id": h}).get("items") or []
+                by = {"id": it[0]["snippet"]["channelId"] if it else ""}
+            ch = (_api("channels", {"part": "snippet,statistics,contentDetails", **by}).get("items") or [None])[0]
             if not ch:
                 out.append(f"## {h}: not found")
                 continue
@@ -321,6 +333,10 @@ def blocked_in(region: str, ids: list[str], until: str | None = None) -> set[str
         except Exception as e:  # noqa: BLE001
             log.warning("YouTube API region check failed: %s", e)
             return out
+        gone = set(ids[n:n + 50]) - {v["id"] for v in d.get("items") or []}
+        GONE.update(gone)
+        out |= gone                                     # deleted or private: never offered to readers
+        WHY.update({g: "removed or made private on YouTube" for g in gone})
         for v in d.get("items") or []:
             sn, lsd = v.get("snippet") or {}, v.get("liveStreamingDetails") or {}
             start = lsd.get("actualStartTime") or lsd.get("scheduledStartTime") or sn.get("publishedAt")
@@ -390,6 +406,25 @@ def track_series(cfg: dict, items: list[dict]) -> dict:
     STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return state
+
+
+def replace_gone(state: dict, items: list[dict], gone: set[str]) -> list[str]:
+    """23 Dec (Tiger Cubs stuck at Ep 11 for 2 days): the first video found for an episode was kept for ever, so when the
+    channel removed Ep 12 and put it up again, the new upload was ignored. A removed video is now replaced by the channel's
+    current upload of the SAME series and episode. Returns what changed, for the log."""
+    done = []
+    for it in items:
+        ep, vid = episode_no(it["title"]), video_id(it["link"])
+        if not ep or not vid or vid in gone or "/shorts/" in it["link"]:
+            continue
+        s = state.get(f"{it['channel']}|{series(it['title'])}")
+        e = (s or {}).get("episodes", {}).get(str(ep[0]))
+        if e and e["id"] in gone:
+            done.append(f"{s['title']} Ep {ep[0]}: {e['id']} → {vid}")
+            s["episodes"][str(ep[0])] = {"id": vid, "title": it["title"], "published": it.get("published")}
+    if done:
+        STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return done
 
 
 def series_picks(cfg: dict, state: dict, bad: set | None = None, today: str | None = None) -> list[dict]:
@@ -604,7 +639,15 @@ def run(cfg: dict, send: bool = True) -> dict:
     for kind, n in (wc.get("sections") or {"series": 3, "film": 1, "trailer": 3}).items():
         if kind == "series":
             ep_ids = [e["id"] for st in state.values() for e in st["episodes"].values()]
-            sp = series_picks(cfg, state, blocked_in(wc.get("region", "KH"), ep_ids, until), today)
+            bad_eps = blocked_in(wc.get("region", "KH"), ep_ids, until)
+            for line in replace_gone(state, cands, GONE):
+                log.info("Watch tonight: re-uploaded %s", line)
+            sp = series_picks(cfg, state, bad_eps, today)
+            for p in sp:                                 # why a series stops before the episodes that exist (23 Dec)
+                eps, n = (state.get(p["key"]) or {}).get("episodes", {}), len(p["episodes"]) + 1
+                if str(n) in eps:
+                    p["stopped"] = f"Ep {n}: {WHY.get(eps[str(n)]['id'], 'does not play on our site')}"
+                    log.info("Watch tonight: %s stops at Ep %d — %s", p["title"], n - 1, p["stopped"])
             remember_nights(state, sp, today)
             picks += sp
             continue
@@ -641,6 +684,7 @@ def run(cfg: dict, send: bool = True) -> dict:
             ps = [p for p in picks if p["kind"] == kind]
             if ps:
                 lines += ["", label] + [f"• {p['title']}" + (f" (Ep 1–{len(p['episodes'])}{' of ' + str(p['total']) if p.get('total') else ''})" if p.get("episodes") else "")
+                                        + (f"\n  ⚠️ {p['stopped']}" if p.get("stopped") and p.get("pinned") else "")
                                         + f"\n  {p['channel']}{' · Khmer-made' if p['khmer_made'] else ''} · {p['link']}" for p in ps]
         lines += ["", "To hide a video: add its link to `watch: hide:` in config.yaml."]
         send_message("\n".join(lines))

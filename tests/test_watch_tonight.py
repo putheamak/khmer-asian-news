@@ -88,3 +88,22 @@ def test_a_rerun_keeps_tonights_classic(monkeypatch):
     shown = ["copy1", "classic:Penny Serenade (1941)"]
     assert W.archive_classics(cfg, shown, playable=lambda i: True) == []
     assert W.archive_classics(cfg, shown, playable=lambda i: True, keep={"Penny Serenade (1941)"})[0]["id"] == "copy2"
+
+
+def test_removed_episode_is_replaced_by_the_new_upload(tmp_path, monkeypatch):
+    """23 Dec: Tiger Cubs stuck at Ep 11 — Ep 12 was removed on YouTube and its first link was kept for ever."""
+    from khmerasian import watch
+    monkeypatch.setattr(watch, "STATE", tmp_path / "s.json")
+    t = "[ENG SUB] បេសកកម្មក្រុមខ្លាហោះ [{:02d}/13] Tiger Cubs | TVB Cambodia Drama"
+    key = "TVB Cambodia|" + watch.series(t.format(12))
+    state = {key: {"title": "Tiger Cubs", "episodes": {str(n): {"id": f"old{n:08d}", "title": t.format(n)} for n in (11, 12)}}}
+    item = lambda n, vid: {"channel": "TVB Cambodia", "title": t.format(n), "link": f"https://www.youtube.com/watch?v={vid}", "published": "2026-12-22"}  # noqa: E731
+    done = watch.replace_gone(state, [item(11, "newer000011"), item(12, "old00000012"), item(12, "new00000012")], {"old00000012"})
+    assert len(done) == 1 and state[key]["episodes"]["12"]["id"] == "new00000012"
+    assert state[key]["episodes"]["11"]["id"] == "old00000011"          # a video that still plays is never swapped
+
+
+def test_refused_reasons():
+    from khmerasian.watch import refused
+    assert refused({"contentDetails": {"regionRestriction": {"blocked": ["KH"]}}}, "KH").startswith("blocked")
+    assert refused({"status": {"embeddable": False}}, "KH") and not refused({"status": {"embeddable": True}}, "KH")
