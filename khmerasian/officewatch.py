@@ -61,6 +61,12 @@ def parse(page: str) -> list[dict]:
     return out
 
 
+def oldest(page: str) -> int | None:
+    """The oldest post number on a page, photo-only posts included: a page of photos must not end the reading."""
+    ids = [int(x.rsplit("/", 1)[-1]) for x in TG_POST.findall(page)]
+    return min(ids) if ids else None
+
+
 def _get(url: str) -> str:
     return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=25).read().decode("utf-8", "replace")
 
@@ -69,12 +75,12 @@ def read_channel(handle: str, last_id: int, get=None, max_pages: int = 6) -> lis
     """Every post newer than last_id (the preview shows about 20 a page; a busy channel needs several pages)."""
     get, posts, before = get or _get, {}, None
     for _ in range(max_pages):
-        got = parse(get(f"https://t.me/s/{handle}" + (f"?before={before}" if before else "")))
-        new = [p for p in got if p["id"] not in posts]
-        posts.update({p["id"]: p for p in new})
-        if not new or min(p["id"] for p in new) <= last_id:
+        page = get(f"https://t.me/s/{handle}" + (f"?before={before}" if before else ""))
+        posts.update({p["id"]: p for p in parse(page)})
+        low = oldest(page)
+        if low is None or low <= last_id or (before and low >= before):
             break
-        before = min(p["id"] for p in new)
+        before = low
     return sorted((p for p in posts.values() if p["id"] > last_id), key=lambda p: -p["id"])
 
 
@@ -92,14 +98,14 @@ def search(cfg_all: dict, get=None, pages: int = 150, wait: float = 1.0, start: 
         before, n, day, hits = start, 0, "", []
         for _ in range(pages):
             try:
-                got = parse(get(f"https://t.me/s/{ch['handle']}" + (f"?before={before}" if before else "")))
+                page = get(f"https://t.me/s/{ch['handle']}" + (f"?before={before}" if before else ""))
             except Exception as e:  # noqa: BLE001
                 out.append(f"stopped: {e}")
                 break
-            got = [p for p in got if not before or p["id"] < before]
-            if not got:
+            got, low = parse(page), oldest(page)
+            if low is None or (before and low >= before):
                 break
-            before, n, day = min(p["id"] for p in got), n + len(got), min(p["date"] for p in got)
+            before, n, day = low, n + len(got), min([p["date"] for p in got] + [day or "9999"])
             for p in got:
                 if kind := classify(p["text"], cfg):
                     hits.append((p["id"], f"- [{kind}] {p['date']} {p['link']}\n  {body_only(p['text'], cfg.get('footer') or [])[:2500]}"))

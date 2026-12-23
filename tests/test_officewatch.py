@@ -75,3 +75,10 @@ def test_daily_visit_reports_are_quiet_but_pauses_and_drafts_are_not():
     assert ow.classify(visit, W) is None
     assert ow.classify("សេចក្តីជូនដំណឹង ស្តីពីការផ្អាកការផ្តល់សេវាអត្តសញ្ញាណកម្ម រយៈពេល១ថ្ងៃ", W) == "pause"
     assert ow.classify("កិច្ចប្រជុំពិនិត្យសេចក្តីព្រាងអនុក្រឹត្យស្តីពីលិខិតឆ្លងដែនធម្មតា", W) == "rule"
+
+
+def test_a_page_of_photos_does_not_end_the_reading():
+    photo = '<div class="tgme_widget_message_wrap js"><div data-post="GDI_service_news/{}"></div></div>'
+    pages = {None: "".join(photo.format(i) for i in range(41, 61)), "41": post(40, FEE) + post(21, ACT)}
+    get = lambda u: pages.get(u.split("before=")[1] if "before=" in u else None, "")  # noqa: E731
+    assert [p["id"] for p in ow.read_channel("GDI_service_news", 20, get)] == [40, 21]
