@@ -185,6 +185,8 @@ def playable_here(vid: str) -> bool:
     import urllib.request
     if vid in _PLAY:
         return _PLAY[vid]
+    if vid in API_SAID:                                  # YouTube's own API already answered (removed, age, embedding, region)
+        return API_SAID[vid]
     ok = True
     try:
         req = urllib.request.Request(f"https://www.youtube.com/watch?v={vid}&hl=en",
@@ -206,6 +208,7 @@ def playable_here(vid: str) -> bool:
 
 
 REL: dict[str, str] = {}       # video id -> when it is/was out (UTC ISO): Premiere start, else upload time (17 Dec)
+API_SAID: dict[str, bool] = {}  # 23 Dec: hundreds of page checks a night ended in "429 Too Many Requests" and told us nothing
 GONE: set[str] = set()         # stored videos YouTube no longer has (deleted or private)
 WHY: dict[str, str] = {}       # video id -> why it was refused (23 Dec: Tiger Cubs stopped at Ep 11 and no log said why)
 TONIGHT: set[str] = set()      # Premieres that start by tonight's opening (19:00): shown tonight (Mak, 17 Dec)
@@ -345,6 +348,7 @@ def blocked_in(region: str, ids: list[str], until: str | None = None) -> set[str
             if sn.get("liveBroadcastContent") in ("upcoming", "live") and until and start and _utc(start) <= _utc(until):
                 TONIGHT.add(v["id"])
             why = refused(v, region, v["id"] in TONIGHT)
+            API_SAID[v["id"]] = not why
             if why:
                 out.add(v["id"])
                 WHY[v["id"]] = f"{why} (starts/out {start})"

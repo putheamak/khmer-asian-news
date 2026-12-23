@@ -1468,3 +1468,20 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   (watch.py `replace_gone`). A pinned series that stops before episodes that exist says why in the evening Telegram message.
 - "Watch check (read only)" workflow: why each episode is shown or not, and which full films of any channel can play in
   Cambodia (probe = @handles or a video id). Use it before adding a film channel.
+
+## 23 Dec 15:37 (Mak) — modern films, a private cinema programme, Tiger Cubs unpinned after tonight
+- RULE (films): the old Hollywood films are REPLACED by modern full films from the makers' own YouTube channels: Sastra Film
+  (Khmer), WeTV Movie (Tencent), Youku Movie. One new film every night, at random, never the same twice: first the 7
+  recommended to Mak (config `watch.cinema.featured`), then any film of the channels (about 160 on 23 Dec). Only films that
+  YouTube says can play in Cambodia on other websites; at least 7 days old; a name in English or Khmer. Left out: war
+  propaganda, adult content, short-drama compilations, themes about under-age girls (`cinema.skip`). Horror only Friday and
+  Saturday, marked 16+. Nobody has watched them all: hide one by adding its link to `watch: hide:`.
+- PRIVATE page taprom.com/cinema/ «រោងភាពយន្ត តាព្រហ្ម» (editors only; link on Watch tonight for editors only): 3 halls
+  (series / films / Khmer-made) from 19:00, start times follow the real lengths, tonight + tomorrow, «រំលឹកខ្ញុំ» puts the
+  show in the phone's calendar, trailers apart as "coming soon". What has started plays from the beginning until 19:00 the
+  next day. Nothing plays until ▶ (18 Dec rule). Series move one episode a night; a new episode always wins.
+  Made every evening with Watch tonight: khmerasian/cinema.py → docs/cinema.json. Test clock at the bottom of the page.
+  To open it to readers later (ask Mak): remove the `me.editor` check on the page and on the link (`wcine`).
+- Tiger Cubs: pin has `until: 2026-12-23`; from 24 Dec it is a regular series (rotation rules). RULE: give a pin an `until`.
+- FIX: the evening run asked YouTube's web pages hundreds of times ("429 Too Many Requests"); it now believes YouTube's API.
+- Checks: tests/test_cinema.py; tools/local/check_cinema.py; workflow "Watch check" (films = true lists the pool).

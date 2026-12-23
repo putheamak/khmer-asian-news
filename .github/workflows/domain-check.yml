@@ -32,7 +32,7 @@ jobs:
           echo "MEDIA /m/x $(curl -s -o /dev/null -w '%{http_code} %{content_type}' --max-time 20 https://taprom.com/m/nothing-here.jpg) (a 404 from the post server is right; the site's 404 page is not)"
           echo "SITEAPI $(curl -s --max-time 20 "https://taprom.com/?x=$RANDOM" | grep -c 'location.hostname==="taprom.com"?location.origin') (1 = the page on taprom.com uses its own address for the post server)"
           # DEALS2 (22 Dec): the order form, the desk and the server's order fields are live?
-          for f in deals/ deals/order.html deals/desk.html ask/ index.html; do
+          for f in deals/ deals/order.html deals/desk.html ask/ cinema/ index.html; do
             echo "DEALS2 /$f $(curl -s -A 'Mozilla/5.0' --max-time 20 -L -o /tmp/b -w '%{http_code} %{url_effective}' "https://taprom.com/$f?d=7") sha=$(git hash-object /tmp/b | head -c 12)"
           done
           echo "DEALS2 api $(curl -s -A 'Mozilla/5.0' --max-time 20 https://taprom.com/api/deals | grep -o '"delivery":{[^}]*}')"

@@ -420,17 +420,18 @@ body.byxon .toast{bottom:auto;top:max(64px,calc(env(safe-area-inset-top) + 56px)
 .empty{padding:40px 16px;text-align:center;color:var(--mute)}
 .wnote{padding:12px 16px;color:var(--mute);font-size:14px;border-bottom:1px solid var(--line)}
 /* Watch tonight, cinema look (Mak, 9 Dec): dark night colours, big pick on top, rows of covers like Netflix */
-.wv{--bg:#0b1020;--ink:#eef1ff;--mute:#a3acd0;--line:#1f2848;--soft:#151c36;background:var(--bg);color:var(--ink);padding-bottom:8px;min-height:60vh}
+.wv{color-scheme:dark;--bg:#0b1020;--ink:#eef1ff;--mute:#a3acd0;--line:#1f2848;--soft:#151c36;background:var(--bg);color:var(--ink);padding-bottom:8px;min-height:60vh}
 .wv .wcard{border-bottom:0}.wv a{color:#9db8ff}
 .whead{display:flex;align-items:center;gap:8px;padding:16px 16px 0;font-weight:700;font-size:15px;color:#ffd27a;letter-spacing:.2px}
 .whead svg{width:18px;height:18px}
 .wv .whero .wplay{border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.55)}
 .wv .whero .wmeta b{font-size:19px;color:var(--ink);flex-basis:100%}
+.wv .wcine{display:flex;align-items:center;gap:8px;min-height:48px;margin:12px 16px 0;padding:6px 14px;border:1px solid #5b4b1c;border-radius:12px;color:#ffd27a;text-decoration:none}.wcine span{margin-left:auto;font-size:20px}
 .wcount{margin:12px 16px 0;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#1a2a6c,#b21f3a);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .wcount b{font-size:17px}.wcount span{font-size:15px;opacity:.92}.wcount .big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;margin-left:auto}
 .wrow{padding:14px 0 2px}.wrow h3{margin:0 16px 8px;font-size:17px;display:flex;align-items:center;gap:8px}
 .wrow h3 small{font-weight:500;color:var(--mute);font-size:13px}
-.wscroll{display:flex;gap:10px;overflow-x:auto;padding:2px 16px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.wscroll{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;scrollbar-color:#38457a transparent;padding:2px 16px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .wtile{flex:0 0 min(62%,230px);scroll-snap-align:start;border:0;background:none;color:inherit;padding:0;text-align:left;cursor:pointer;font:inherit;min-width:0}
 .wtile .wc{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--soft)}
 .wtile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
@@ -1006,12 +1007,14 @@ document.addEventListener("load",e=>{const f=e.target;if(!f||f.tagName!=="IFRAME
 const aud=p=>p.audio||(/Khmer|TVB Cambodia|KOOL|Hang Meas/i.test(p.channel||"")?"km":"");
 function badges(p){const n=Array.isArray(p.episodes)?p.episodes.length:0;
  if(p.host==="archive")return `<span class="wb cc">${esc(t("wClassic"))}</span><span class="wb ep">English</span>`;
- return (aud(p)==="km"?`<span class="wb km">${esc(t("wAudKm"))}</span>`:`<span class="wb cc" title="${esc(t("wSubTip"))}">${esc(t("wSub"))}</span>`)+(n?`<span class="wb ep">EP 1–${n}</span>`:"")}
+ return (aud(p)==="km"?`<span class="wb km">${esc(t("wAudKm"))}</span>`:`<span class="wb cc" title="${esc(t("wSubTip"))}">${esc(t("wSub"))}</span>`)+(n?`<span class="wb ep">EP 1–${n}</span>`:"")+filmB(p)}
+// 23 Dec: modern films (cinema.py) say how long they are and, for horror and hard action, the age
+function filmB(p){return p.kind==="film"&&p.minutes?`<span class="wb ep">${lang==="km"?String(p.minutes).replace(/\d/g,d=>"០១២៣៤៥៦៧៨៩"[d])+" នាទី":p.minutes+" min"}</span>${p.age>=16?`<span class="wb kh">${lang==="km"?"១៦+":"16+"}</span>`:""}`:""}
 function hasProg(p){try{return localStorage.getItem("kan_ep_"+p.id)!=null}catch(e){return false}}
 function wTile(p){const ser=Array.isArray(p.episodes)&&p.episodes.length,cur=ser?prog(p):0,vid=esc(ser?p.episodes[cur-1].id:p.id);
  const pct=ser&&hasProg(p)?Math.round(cur/p.episodes.length*100):0;
  return `<button class="wtile" data-a="wsel" data-id="${esc(p.id)}" aria-current="${wSel===p.id}"><div class="wc"><img src="${p.host==="archive"?"https://archive.org/services/img/"+vid:"https://i.ytimg.com/vi/"+vid+"/mqdefault.jpg"}" alt="" loading="lazy" decoding="async">
- <div class="tb">${p.host==="archive"?`<span class="wb cc">${esc(t("wClassic"))}</span>`:aud(p)==="km"?`<span class="wb km">${esc(t("wAudKm"))}</span>`:`<span class="wb cc">CC ខ្មែរ</span>`}${p.khmer_made?`<span class="wb kh">${esc(t("wKhmer"))}</span>`:""}${ser?`<span class="wb ep">${pct?`EP ${cur}`:`EP 1–${p.episodes.length}`}</span>`:""}</div>
+ <div class="tb">${p.host==="archive"?`<span class="wb cc">${esc(t("wClassic"))}</span>`:aud(p)==="km"?`<span class="wb km">${esc(t("wAudKm"))}</span>`:`<span class="wb cc">CC ខ្មែរ</span>`}${p.khmer_made?`<span class="wb kh">${esc(t("wKhmer"))}</span>`:""}${ser?`<span class="wb ep">${pct?`EP ${cur}`:`EP 1–${p.episodes.length}`}</span>`:""}${filmB(p)}</div>
  ${pct?`<div class="pr"><i style="width:${pct}%"></i></div>`:""}</div><div class="tt">${esc(p.title)}</div><div class="tc">${FLAG[p.country]||""} ${esc(p.channel)}</div></button>`}
 function wRow(lbl,icon,items,note){return items.length?`<section class="wrow"><h3>${icon?ic(icon):""}${esc(lbl)}${note?` <small>${esc(note)}</small>`:""}</h3><div class="wscroll">${items.map(wTile).join("")}</div></section>`:""}
 function wRows(ps,extra){const by=k=>ps.filter(p=>(p.kind||"series")===k);const ser=by("series");
@@ -1028,6 +1031,8 @@ function watchHTML(){const st=wState();
  if(!pool.some(p=>p.id===wSel))wSel=null;
  const hero=pool.find(p=>p.id===wSel)||main[0];
  let h=`<div class="wv">`;
+ // 23 Dec (Mak): the cinema programme, PRIVATE — the link shows for editors only
+ if(ME&&ME.editor)h+=`<a class="wcine" href="/cinema/">🎬 <b>${lang==="km"?"រោងភាពយន្ត តាព្រហ្ម":"Taprom Cinema"}</b> 🔒<span aria-hidden="true">›</span></a>`;
  if(!open)h+=`<div class="wcount"><b>${ic("moon")}${esc(t(st==="wait"?"wOpensB":"wTonight"))}</b>${st==="wait"?`<span class="big" id="wLeft">${esc(left())}</span>`:`<span>${esc(t("wSoon"))}</span>`}</div>`;
  if(hero)h+=`<div class="whead">${ic("moon")}${esc(t(open?"wBig":"wLast"))}</div><div class="whero">${wCard(hero)}</div>${aud(hero)==="km"||hero.host==="archive"?"":`<p class="wtip">💬 ${esc(t("wSubTip"))}</p>`}`;
  const cont=pool.filter(p=>Array.isArray(p.episodes)&&p.episodes.length&&hasProg(p));

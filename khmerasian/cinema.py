@@ -133,11 +133,25 @@ def add_time(start: str, minutes: int, gap: int = 10) -> str:
     return f"{t // 60 % 24:02d}:{t % 60:02d}"
 
 
+def tonight_ep(p: dict, nights: list[str], today: str) -> int:
+    """Which episode a cinema shows tonight: the NEW one if it came out today; a finished pinned series its last one;
+    otherwise one further each night the series has been on (night 1 = Ep 1)."""
+    n = len(p["episodes"])
+    if (p.get("start") or 1) > 1:
+        return p["start"]
+    if p.get("pinned"):
+        return n
+    return min(max(1, len([d for d in nights or [] if d <= today])), n)
+
+
 def series_show(p: dict, lengths: dict[str, int], today: bool) -> dict:
-    """Tonight's episode of a series (the new one, else the next in order); tomorrow the episode is not known yet."""
-    ep = next((e for e in p["episodes"] if e["n"] == p.get("start")), p["episodes"][0])
-    return {**{k: p.get(k) for k in ("title", "channel", "country", "khmer_made", "audio")}, "kind": "series", "id": ep["id"], "series": p["id"],
-            "ep": ep["n"] if today else None, "eps": len(p["episodes"]), "total": p.get("total"), "minutes": lengths.get(ep["id"], 45), "age": 13, "genre": "series"}
+    n = p.get("cine_ep") or p.get("start") or 1
+    if not today:
+        n += 1
+    ep = next((e for e in p["episodes"] if e["n"] == n), None)
+    pic = ep or p["episodes"][-1]                                           # not out yet: "next episode", the last one's picture
+    return {**{k: p.get(k) for k in ("channel", "country", "khmer_made", "audio")}, "title": re.sub(r"\s*▶\s*", " ", p["title"]).strip(), "kind": "series", "id": pic["id"], "series": p["id"],
+            "ep": n if ep else None, "eps": len(p["episodes"]), "total": p.get("total"), "minutes": lengths.get(pic["id"], 45), "age": 13, "genre": "series"}
 
 
 def build_day(day: str, series: list[dict], featured: list[dict], films: list[dict], used: set[str], lengths: dict[str, int], opens: str, first: dict | None = None,
@@ -192,7 +206,8 @@ def run(cfg: dict, picks: list[dict], old_watch: dict, today: str) -> dict | Non
         old = {}
     days = {d["date"]: d for d in old.get("days") or []}
     shown = list(old.get("shown") or [])
-    featured, films = pool(cfg)
+    hidden = {W.video_id(h) or h for h in cfg["watch"].get("hide") or []}      # Mak's "hide this video" list
+    featured, films = ([f for f in fs if f["id"] not in hidden] for fs in pool(cfg))
     alive = {f["id"]: f for f in featured + films}
     # a rerun on the same evening keeps the same film
     tonight = alive.get((old.get("tonight") or {}).get("id")) if (old.get("tonight") or {}).get("date") == today else None
@@ -203,7 +218,13 @@ def run(cfg: dict, picks: list[dict], old_watch: dict, today: str) -> dict | Non
         ok = lambda fs: [f for f in fs if weekend or f["genre"] != "horror"]    # noqa: E731
         tonight = draw(ok(featured), gone, rnd) or draw(ok(films), gone, rnd) or draw(ok(films), set(), rnd)
     series = [p for p in picks if p["kind"] == "series" and p.get("episodes")]
-    ids = [next((e for e in p["episodes"] if e["n"] == p.get("start")), p["episodes"][0])["id"] for p in series]
+    try:
+        state = json.loads(W.STATE.read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        state = {}
+    for p in series:
+        p["cine_ep"] = tonight_ep(p, (state.get(p.get("key") or "") or {}).get("nights") or [], today)
+    ids = [e["id"] for p in series for e in p["episodes"] if e["n"] in (p["cine_ep"], p["cine_ep"] + 1, len(p["episodes"]))]
     try:
         lengths = {v["id"]: round(W.seconds(v["contentDetails"].get("duration", "")) / 60) for v in details(ids)}
     except Exception as e:  # noqa: BLE001

@@ -67,3 +67,10 @@ def test_random_but_every_channel_gets_nights():
     for i in range(20):
         f = C.draw(FILMS, used, random.Random(i)); used.add(f["id"]); seen.append(f["channel"])
     assert len(used) == 20 and {S, T, Y} == set(seen)
+
+
+def test_series_moves_one_episode_a_night():
+    p = {"title": "X", "id": "a", "start": 1, "channel": "c", "episodes": [{"n": n, "id": f"e{n}"} for n in range(1, 6)]}
+    assert C.tonight_ep(p, ["2026-12-21", "2026-12-22", "2026-12-23"], "2026-12-23") == 3
+    assert C.tonight_ep(dict(p, start=5), ["2026-12-23"], "2026-12-23") == 5 and C.tonight_ep(dict(p, pinned=True), [], "2026-12-23") == 5
+    assert C.series_show(dict(p, cine_ep=3), {}, False)["ep"] == 4 and C.series_show(dict(p, cine_ep=5), {}, False)["ep"] is None
