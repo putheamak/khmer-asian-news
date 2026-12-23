@@ -1445,3 +1445,12 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Ask has a checked passport answer (Khmer + English) in config `ask: notes`: office, GDI Online app, 1271 / 017 898 915,
   official channels. No fees, documents or provincial offices in it until GDI (1271) confirms them. Business and visa
   drafts wait for Mak's check.
+
+## 23 Dec 14:23 (Mak: "build first"; business registration checked) — Office watch
+- Once a day (after the day's first radar run) the "Office watch" job reads GDI's official Telegram channel
+  (t.me/GDI_service_news) and Google News for passport, visa and fee news, and sends Mak the links on Telegram, fees
+  first. It NEVER publishes and never changes Ask: Mak checks, then the answer is corrected. No Gemini, no cost.
+  Config `office_watch`; links kept in data/office_watch.md; tests/test_officewatch.py. "search = true" on the workflow
+  looks through old posts for fees and documents (prints only).
+- The Immigration department's Telegram channel is NOT used (Mak: not up to date, 257 followers).
+- Ask: business registration answers (Khmer + English) are checked by Mak and live (config `ask: notes`).

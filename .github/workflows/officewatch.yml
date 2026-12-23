@@ -1,0 +1,43 @@
+name: Office watch
+# 23 Dec 2026 (Mak): once a day, news of government offices about passports, visas, fees, documents, places or paused
+# services → links to the editor's Telegram. Never publishes. Starts after the first radar run of the day that finishes
+# (the radar is started by the Cloudflare timer); its own queue, so it can never hold up or cancel the news.
+on:
+  workflow_run:
+    workflows: ["Talking points radar"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      search:
+        description: "Only search old posts for fees and documents (true/false)"
+        required: false
+        default: "false"
+permissions:
+  contents: write
+concurrency: { group: officewatch, cancel-in-progress: false }
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - if: inputs.search == 'true'
+        run: python -m khmerasian officewatch --search
+      - if: inputs.search != 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m khmerasian officewatch ${{ github.event_name == 'workflow_run' && '--daily' || '' }}
+      - name: Save
+        if: inputs.search != 'true'
+        run: |
+          git config user.name "khmerasian-bot"; git config user.email "khmerasian-bot@users.noreply.github.com"
+          if [ -f data/office_watch.json ]; then git add data/office_watch.json data/office_watch.md; fi
+          git diff --cached --quiet && exit 0
+          git commit -m "Office watch"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q && exit 0; sleep 8; done
+          exit 1

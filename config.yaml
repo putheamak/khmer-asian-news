@@ -694,3 +694,57 @@ ask:
         Validity: 5 years for children aged 0-5; 10 years from age 6.
         Official news: news.gdi.gov.kh, Telegram t.me/GDI_service_news, Facebook facebook.com/gdi.gov.kh
         Fees, documents to bring and offices in the provinces: call 1271 before you travel, because these can change.
+    # 23 Dec 14:23: business registration checked by Mak
+    - title: "ការចុះបញ្ជីអាជីវកម្មតាមអនឡាញ៖ ឯកសារ ថ្លៃសេវា និងរយៈពេល"
+      lang: km
+      checked: 2026-12-23
+      url: "https://www.khmersme.gov.kh/en/laws-and-regulations/business-licenses/"
+      text: |
+        ចុះបញ្ជីតាមអនឡាញនៅ registrationservices.gov.kh ដោយប្រើគណនី CamDigiKey។
+        ជំហាន៖ ១) បង្កើតគណនី CamDigiKey ២) ចូលប្រព័ន្ធ ៣) បំពេញពាក្យស្នើសុំ និងភ្ជាប់ឯកសារ ៤) បង់ប្រាក់តាមអនឡាញ ៥) រង់ចាំការសម្រេច ៦) ទាញយកវិញ្ញាបនបត្រ។
+        ឯកសារ៖ អត្តសញ្ញាណប័ណ្ណ ឬលិខិតឆ្លងដែន, រូបថត ៤×៦ ផ្ទៃស (ថតក្នុងរយៈពេល ៣ ខែចុងក្រោយ), ភស្តុតាងអាសយដ្ឋានអាជីវកម្ម (ប្លង់ កិច្ចសន្យាជួល ឬវិក្កយបត្រទឹកភ្លើង)។ ក្រុមហ៊ុនត្រូវមានលក្ខន្តិកៈបន្ថែម។
+        ថ្លៃចុះបញ្ជីពាណិជ្ជកម្ម៖ កក់ឈ្មោះ ២៥,០០០ រៀល; សហគ្រាសឯកបុគ្គល ១៨០,០០០ រៀល; ក្រុមហ៊ុន ១,០១០,០០០ រៀល។
+        ថ្លៃចុះបញ្ជីពន្ធដារ៖ អ្នកជាប់ពន្ធតូច ២០,០០០ រៀល; មធ្យម ឬធំ ៤០០,០០០ រៀល។ ពន្ធប៉ាតង់ត្រូវបង់ដោយឡែក ជារៀងរាល់ឆ្នាំ។
+        រយៈពេល៖ ចុះបញ្ជីពាណិជ្ជកម្ម ៣ ថ្ងៃធ្វើការ; ពាណិជ្ជកម្ម ពន្ធដារ និងការងារ រួមគ្នា ប្រហែល ៨ ថ្ងៃធ្វើការ បើឯកសារគ្រប់គ្រាន់។
+        បើមានបុគ្គលិកចាប់ពី ១ នាក់៖ ប្រកាសបើកសហគ្រាសនៅក្រសួងការងារ (១២០,០០០ រៀល) និងចុះបញ្ជី ប.ស.ស. (ឥតគិតថ្លៃ) ក្នុងរយៈពេល ៣០ ថ្ងៃ។
+        បើពាក្យស្នើសុំត្រូវបានបដិសេធ ប្រាក់មិនបង្វិលជូនវិញទេ។
+        សាកសួរ៖ ១២៦៦ (ពាណិជ្ជកម្ម), ១២៧៧ (ពន្ធដារ), ១២៩៧ (ការងារ)។
+    - title: "How to register a business online in Cambodia: documents, fees, time"
+      lang: en
+      checked: 2026-12-23
+      url: "https://www.khmersme.gov.kh/en/laws-and-regulations/business-licenses/"
+      text: |
+        Register online at registrationservices.gov.kh with a CamDigiKey account.
+        Steps: 1) create a CamDigiKey account; 2) log in; 3) fill in the form and attach documents; 4) pay online; 5) wait for the decision; 6) download the certificates.
+        Documents: ID card or passport; 4x6 photo on a white background, taken in the last 3 months; proof of the business address (title deed, lease, or water/electricity bill). A company also needs its statutes.
+        Commercial registration fees: name reservation KHR 25,000; sole proprietorship KHR 180,000; company KHR 1,010,000.
+        Tax registration fees: small taxpayer KHR 20,000; medium or large KHR 400,000. Patent tax is separate and yearly.
+        Time: commercial registration 3 working days; commercial, tax and labour registration together about 8 working days if the file is complete.
+        With 1 or more workers: declare the opening of the enterprise to the Ministry of Labour (KHR 120,000) and register with NSSF (free), both within 30 days.
+        Fees are not refunded if the application is rejected.
+        Help: 1266 (commerce), 1277 (tax), 1297 (labour).
+
+# ---------------------------------------------------------------------------------------------
+# OFFICE WATCH (Mak, 23 Dec 2026): once a day, links to the editor's Telegram when an office posts about passports, visas,
+# fees, documents, places or paused services. Never published; Mak checks, then the Ask answers are corrected.
+# The Immigration Telegram channel is not used (Mak, 23 Dec: not kept up to date) — its news comes through `news`.
+office_watch:
+  enabled: true
+  max_items: 12
+  channels:
+    - {name: "GDI — អគ្គនាយកដ្ឋានអត្តសញ្ញាណកម្ម", handle: GDI_service_news}
+  # every GDI post ends with the same "follow us / ask free of charge" lines: what comes after these is not read
+  footer: ["ផេកអគ្គនាយកដ្ឋាន", "-join telegram", "join telegram", "សូមលោកអ្នកចូលគេហទំព័រ", "ដើម្បីសាកសួរព័ត៌មាន"]
+  about: [លិខិតឆ្លងដែន, លិខិតធ្វើដំណើរ, ប៉ាស្ព័រ, ទិដ្ឋាការ, passport, visa, អត្តសញ្ញាណបណ្ណ, អត្តសញ្ញាណប័ណ្ណ, សេវាអត្តសញ្ញាណកម្ម]
+  kinds:       # the first kind that matches is used
+    fee: [ថ្លៃសេវា, កម្រៃសេវា, តម្លៃសេវា, សេវារដ្ឋបាល, ដុល្លារ, ឥតគិតថ្លៃ, បង់ប្រាក់, បង់សេវា, service fee]
+    pause: [ផ្អាក, ឈប់សម្រាក, ម៉ោងធ្វើការ, ថ្ងៃសៅរ៍, បិទជាបណ្តោះអាសន្ន]
+    docs: [ឯកសារតម្រូវ, ឯកសារយោង, ឯកសារដែលត្រូវ, ភ្ជាប់មកជាមួយ, ត្រូវយក, លក្ខខណ្ឌ]
+    place: [ដាក់ឱ្យដំណើរការ, ទីតាំងផ្តល់សេវា, ប្តូរទីតាំង, ផ្លាស់ប្តូរទីតាំង, បើកសម្ពោធ]
+    rule: [សេចក្តីជូនដំណឹង, សេចក្តីជូនព័ត៌មាន, សេចក្តីប្រកាស, អនុក្រឹត្យ, ប្រកាសលេខ]
+  news:        # Google News, last 7 days; the headline must have one word of EACH group
+    - {q: "លិខិតឆ្លងដែន ថ្លៃសេវា", must: [[លិខិតឆ្លងដែន, ប៉ាស្ព័រ], [ថ្លៃ, តម្លៃ, កម្រៃ, ដុល្លារ, ផ្អាក, អនុក្រឹត្យ, ទីតាំង]]}
+    - {q: "ទិដ្ឋាការ កម្ពុជា", must: [[ទិដ្ឋាការ, វីសា], [ថ្លៃ, តម្លៃ, កម្រៃ, ពិន័យ, បន្ត, លើកលែង, កម្ពុជា]]}
+    - {q: "Cambodia passport fee", lang: en, edition: us, must: [[cambodia, cambodian], [passport], [fee, fees, price, cost, office, online, suspend]]}
+    - {q: "Cambodia visa extension fee", lang: en, edition: us, must: [[cambodia, cambodian], [visa, visas, overstay], [fee, fees, extension, extend, overstay, fine, exempt, rule, rules, free]]}
+  search: [ថ្លៃសេវា, កម្រៃសេវា, ដុល្លារ, សេវារដ្ឋបាល, ឯកសារតម្រូវ, ភ្ជាប់មកជាមួយ, ទីតាំងផ្តល់សេវា, ផ្អាក]

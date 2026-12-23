@@ -41,6 +41,9 @@ def main() -> None:
     b = sub.add_parser("bayon")
     b.add_argument("--check", action="store_true", help="only show which channels are found")
     sub.add_parser("asklib", help="re-read the official pages of the «សួរតាព្រហ្ម» library")
+    o = sub.add_parser("officewatch", help="passport / visa / fee news of government offices → the editor's Telegram")
+    o.add_argument("--daily", action="store_true", help="do nothing if it already ran today")
+    o.add_argument("--search", action="store_true", help="only print old posts about fees and documents")
     t = sub.add_parser("tip")
     t.add_argument("--link", required=True)
     t.add_argument("--headline", required=True)
@@ -63,6 +66,14 @@ def main() -> None:
     elif a.cmd == "asklib":
         from . import asklib
         asklib.run(load_config())
+    elif a.cmd == "officewatch":
+        from . import officewatch
+        if a.search:
+            print(officewatch.search(load_config()))
+        elif a.daily and officewatch.ran_today():
+            print("office watch already ran today")
+        else:
+            officewatch.run(load_config())
     elif a.cmd == "tip":
         add_tip(a.link, a.headline, a.note, a.page)
 

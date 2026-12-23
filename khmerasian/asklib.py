@@ -88,7 +88,7 @@ def run(cfg_all: dict, get=None) -> dict:
                 docs.append(old[s["url"]])                     # a site that is down this week keeps last week's text
     for n in cfg.get("notes", []):                              # the editor's checked answers
         docs.append({"name": n.get("title", "តាព្រហ្ម"), "url": n.get("url", ""), "lang": n.get("lang", "km"), "kind": "note",
-                     "checked": str(n.get("checked", today)), "chunks": chunks(n["text"]) or [n["text"]]})
+                     "checked": str(n.get("checked", today)), "chunks": chunks(n["text"], 1700) or [n["text"]]})
     out = {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "docs": docs}
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     log.info("Ask library: %d documents", len(docs))
