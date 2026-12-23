@@ -1502,3 +1502,11 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - 23 Dec 22:52 (Mak posted a /share/v/ link and was not warned: Facebook had not opened the short link on the first tries): the check now
   tries up to 4 times (twice if needed) and Post waits up to 9 s for it. In the feed the post's AUTHOR and the editor read the full sentence (`pFbNo`);
   readers read the short line «មិនអាចបង្ហាញនៅទីនេះបានទេ». A share link that never opens but is refused shows the same line, not "Open on Facebook".
+
+### 23 Dec 23:29 — LinkedIn posts open like Facebook posts (Mak: his LinkedIn book post showed only an empty "Web" card)
+- LinkedIn POSTS (`/posts/…`, `/feed/update/…`, phone/"Send" links `lnkd.in/p/…`) open with LinkedIn's official embed. `lnkd.in/p/` links are turned
+  into the real address, without LinkedIn's tracking (it names the person who shared). Other `lnkd.in/…` links are ordinary websites.
+- A LinkedIn PROFILE or company page is not a post: LinkedIn badge + "Open on LinkedIn". LinkedIn gives no embed for it.
+- LinkedIn never tells its height: `/api/li` reads the post's parts, `liSize` works the height out. Tall pictures show whole (LinkedIn cuts them at 400 px).
+- LinkedIn refuses (deleted, not public, embedding off) → the short line. A LinkedIn post counts as a social post in the Pages' traffic light.
+- Check: workflow "Facebook box probe", input `video` = linkedin (real LinkedIn, computer + phones); server/test/fb.test.mjs.
