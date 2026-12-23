@@ -1,11 +1,13 @@
 """Read-only: parts and heights of LinkedIn's official embed for several kinds of posts and widths."""
 import re, urllib.request
 from playwright.sync_api import sync_playwright
-IDS = ["share:7531974757882155008", "activity:6991428791713632258", "activity:6917025560997085185", "activity:7003355358018609152"]
+IDS = ["share:7531974757882155008", "activity:6991428791713632258", "activity:6917025560997085185", "activity:7003355358018609152", "ugcPost:6917025560997085185", "share:6917025560997085185"]
 B = "https://www.linkedin.com/embed/feed/update/urn:li:"
-for i in IDS:
+for i in IDS[:]:
+  try:
     r = urllib.request.urlopen(urllib.request.Request(B + i, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/140.0 Safari/537.36", "Accept-Language": "en"}), timeout=20); h = r.read().decode("utf8", "replace")
     a = h[h.find("<article"):h.find("</article>")]; print("RAW", i, r.status, len(h), "ids:", re.findall(r'data-test-id="([^"]+)"', a), "imgs", len(re.findall(r"<img", a)), "video", "<video" in a, "iframe", "<iframe" in a)
+  except Exception as e: print("RAW", i, e); IDS.remove(i)
 for i in ("activity:1000000000000000001",):
     try: r = urllib.request.urlopen(urllib.request.Request(B + i, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/140.0"}), timeout=20); h = r.read().decode(); print("GONE", r.status, "<article" in h, len(h))
     except Exception as e: print("GONE", e)
