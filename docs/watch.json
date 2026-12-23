@@ -1,7 +1,7 @@
 {
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "opens": "19:00",
- "updated": "2026-12-22T11:56+00:00",
+ "updated": "2026-12-23T08:50+00:00",
  "picks": [
   {
    "id": "Ef_9VeUbp8E",
@@ -83,7 +83,10 @@
    ],
    "start": 1,
    "audio": "km",
-   "host": null
+   "host": null,
+   "minutes": null,
+   "age": null,
+   "genre": null
   },
   {
    "id": "p9ZzIrU2DJo",
@@ -415,7 +418,10 @@
    ],
    "start": 1,
    "audio": "km",
-   "host": null
+   "host": null,
+   "minutes": null,
+   "age": null,
+   "genre": null
   },
   {
    "id": "9vii2sCDxhc",
@@ -472,7 +478,10 @@
    ],
    "start": 1,
    "audio": "km",
-   "host": null
+   "host": null,
+   "minutes": null,
+   "age": null,
+   "genre": null
   },
   {
    "id": "lC-cZ2X_gOI",
@@ -614,23 +623,48 @@
    ],
    "start": 1,
    "audio": "km",
-   "host": null
+   "host": null,
+   "minutes": null,
+   "age": null,
+   "genre": null
   },
   {
-   "id": "doa-1949",
-   "title": "D.O.A. (1949)",
-   "link": "https://archive.org/details/doa-1949",
-   "channel": "Internet Archive · Hollywood classic",
-   "country": "us",
+   "id": "ndUNCaNYbHY",
+   "title": "Hunt the Wicked",
+   "link": "https://www.youtube.com/watch?v=ndUNCaNYbHY",
+   "channel": "WeTV Movie (Tencent)",
+   "country": "cn",
    "kind": "film",
    "khmer_made": false,
-   "published": null,
+   "published": "2025-11-26T14:30:56Z",
+   "total": null,
+   "complete": null,
+   "episodes": null,
+   "start": null,
+   "audio": "zh",
+   "host": null,
+   "minutes": 103,
+   "age": 16,
+   "genre": "action"
+  },
+  {
+   "id": "yW3DHx51x-o",
+   "title": "THE LEGEND OF ZELDA - Official Movie Trailer | In Theatres April 30, 2027 (4K)",
+   "link": "https://www.youtube.com/watch?v=yW3DHx51x-o",
+   "channel": "Sony Pictures",
+   "country": "us",
+   "kind": "trailer",
+   "khmer_made": false,
+   "published": "2026-12-22T14:15:19+00:00",
    "total": null,
    "complete": null,
    "episodes": null,
    "start": null,
    "audio": "en",
-   "host": "archive"
+   "host": null,
+   "minutes": null,
+   "age": null,
+   "genre": null
   },
   {
    "id": "G13U9iQGa0g",
@@ -646,7 +680,10 @@
    "episodes": null,
    "start": null,
    "audio": "en",
-   "host": null
+   "host": null,
+   "minutes": null,
+   "age": null,
+   "genre": null
   },
   {
    "id": "SLiWA0DIMQw",
@@ -662,27 +699,14 @@
    "episodes": null,
    "start": null,
    "audio": "en",
-   "host": null
-  },
-  {
-   "id": "JekP9UleNaQ",
-   "title": "Mr. Irrelevant | Final Trailer (2026 Movie) - David Corenswet, Isabel May",
-   "link": "https://www.youtube.com/watch?v=JekP9UleNaQ",
-   "channel": "Paramount Pictures",
-   "country": "us",
-   "kind": "trailer",
-   "khmer_made": false,
-   "published": "2026-12-16T15:00:11+00:00",
-   "total": null,
-   "complete": null,
-   "episodes": null,
-   "start": null,
-   "audio": "en",
-   "host": null
+   "host": null,
+   "minutes": null,
+   "age": null,
+   "genre": null
   }
  ],
  "previous": {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "picks": [
    {
     "id": "Ef_9VeUbp8E",
@@ -692,9 +716,9 @@
     "country": "hk",
     "kind": "series",
     "khmer_made": false,
-    "published": "2026-12-20T11:00:06Z",
+    "published": "2026-12-21T11:00:08Z",
     "total": 13,
-    "complete": false,
+    "complete": true,
     "episodes": [
      {
       "n": 1,
@@ -750,6 +774,16 @@
       "n": 11,
       "id": "2xOBacTeg7Q",
       "title": "[ENG SUB] បេសកកម្មក្រុមខ្លាហោះ [11/13] Tiger Cubs | រឿងហុងកុងនិយាយភាសាខ្មែរ | TVB Cambodia Drama"
+     },
+     {
+      "n": 12,
+      "id": "2Ati6d1DdeQ",
+      "title": "[ENG SUB] បេសកកម្មក្រុមខ្លាហោះ [12/13] Tiger Cubs | រឿងភាគហុងកុងនិយាយភាសាខ្មែរ | TVB Cambodia Drama"
+     },
+     {
+      "n": 13,
+      "id": "qWWPaghCA8s",
+      "title": "[ENG SUB] បេសកកម្មក្រុមខ្លាហោះ [13/13] Tiger Cubs | រឿងភាគហុងកុងនិយាយភាសាខ្មែរ | TVB Cambodia Drama"
      }
     ],
     "start": 1,
@@ -1288,9 +1322,9 @@
     "host": null
    },
    {
-    "id": "angel_and_the_badman",
-    "title": "Angel and the Badman (1947)",
-    "link": "https://archive.org/details/angel_and_the_badman",
+    "id": "doa-1949",
+    "title": "D.O.A. (1949)",
+    "link": "https://archive.org/details/doa-1949",
     "channel": "Internet Archive · Hollywood classic",
     "country": "us",
     "kind": "film",
@@ -1302,6 +1336,22 @@
     "start": null,
     "audio": "en",
     "host": "archive"
+   },
+   {
+    "id": "G13U9iQGa0g",
+    "title": "The Exorcist: Martyrs | Official Trailer 2",
+    "link": "https://www.youtube.com/watch?v=G13U9iQGa0g",
+    "channel": "Universal Pictures",
+    "country": "us",
+    "kind": "trailer",
+    "khmer_made": false,
+    "published": "2026-12-21T16:00:21+00:00",
+    "total": null,
+    "complete": null,
+    "episodes": null,
+    "start": null,
+    "audio": "en",
+    "host": null
    },
    {
     "id": "SLiWA0DIMQw",
@@ -1409,6 +1459,7 @@
   "angel_and_the_badman",
   "classic:Angel and the Badman (1947)",
   "doa-1949",
-  "classic:D.O.A. (1949)"
+  "classic:D.O.A. (1949)",
+  "ndUNCaNYbHY"
  ]
 }
