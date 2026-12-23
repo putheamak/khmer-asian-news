@@ -979,7 +979,7 @@ export function linkedinId(l) {
 }
 export async function linkedinInfo(link, ctx = { waitUntil: (p) => p }, fetcher = fetch) {
   const id = linkedinId(link); if (!id) throw fail("not a LinkedIn post address");
-  const key = new Request(`https://cache.khmerasian/li1/${id[0]}/${id[1]}`), cache = typeof caches !== "undefined" ? caches.default : null;
+  const key = new Request(`https://cache.khmerasian/li2/${id[0]}/${id[1]}`), cache = typeof caches !== "undefined" ? caches.default : null;
   const hit = cache && (await cache.match(key)); if (hit) return new Response(hit.body, hit);
   let code = 0, h = "";
   try { const r = await fetcher(`https://www.linkedin.com/embed/feed/update/urn:li:${id[0]}:${id[1]}`, { headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36", "Accept-Language": "en" } });
@@ -989,7 +989,7 @@ export async function linkedinInfo(link, ctx = { waitUntil: (p) => p }, fetcher 
   const imgs = (a.match(/data-test-id="feed-images-content__list-item"/g) || []).length;
   const img = imgs === 1 ? unent((a.slice(a.indexOf("feed-images-content__list-item")).match(/data-delayed-url="(https:\/\/media\.licdn\.com\/[^"]+)"/) || [])[1] || "") : "";
   const kind = !a ? null : /data-test-id="feed-reshare-content"/.test(a) ? "reshare" : imgs ? "image" : /data-test-id="article-content"/.test(a) ? "article"
-    : /<video|<iframe|video|document|poll/i.test(a.replace(/<p[^>]*commentary"[\s\S]*?<\/p>/g, "")) ? "other" : "text";
+    : /<iframe/.test(a) ? "document" : /<video|video|document|poll/i.test(a.replace(/<p[^>]*commentary"[\s\S]*?<\/p>/g, "")) ? "other" : "text";
   const res = json({ code, gone: code === 404 || code === 410, ok: !!a, kind, words, imgs, img: img || null }, 200, { "Cache-Control": `public, max-age=${a ? 21600 : 600}` });
   if (cache) ctx.waitUntil(cache.put(key, res.clone()));
   return res;

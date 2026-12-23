@@ -1905,7 +1905,7 @@ function liTextH(s,w){if(!s)return 0;const d=document.createElement("div");d.sty
 function liSize(d,r,W){let w=Math.min(W,540),z=1;const narrow=()=>w<400,W0=w;
  if(d.kind==="image"&&d.imgs===1&&r&&400*r<w){w=Math.max(300,Math.round(400*r)+2);w=Math.min(w,W0);z=Math.min(W0/w,1.35)}
  const T=(d.words||[]).reduce((a,x,i)=>a+liTextH(x,w-34-(d.kind==="reshare"&&i===(d.words.length-1)?34:0)),0),bar=narrow()?78:44,top=77+(w<330?24:0);
- const art=(w-2)/1.91+72,med=d.kind==="image"?(d.imgs===1&&r?Math.min(400,(w-2)/r):400):d.kind==="article"?art:d.kind==="reshare"?480:d.kind==="text"?0:420;
+ const art=(w-2)/1.91+72,med=d.kind==="image"?(d.imgs===1&&r?Math.min(400,(w-2)/r):400):d.kind==="article"?art:d.kind==="reshare"?480:d.kind==="document"?325:d.kind==="text"?0:420;
  return {w,z,h:Math.ceil(top+T+4+med+60+bar+4)}}
 async function liEmbed(el,link){const src=sxSrc(link,"linkedin");if(!src)return;const H=fbHeights()[link];
  el.removeAttribute("data-auto");el.classList.remove("ready");el.classList.add("on");el.dataset.link=link;el.style.minHeight=(H||el.offsetHeight)+"px";el.innerHTML="";
