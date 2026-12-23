@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       search:
-        description: "Only search old posts for fees and documents (true/false)"
+        description: "Only read back through old posts for fees and documents (true/false)"
         required: false
         default: "false"
 permissions:

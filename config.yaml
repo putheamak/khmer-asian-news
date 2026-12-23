@@ -747,4 +747,3 @@ office_watch:
     - {q: "ទិដ្ឋាការ កម្ពុជា", must: [[ទិដ្ឋាការ, វីសា], [ថ្លៃ, តម្លៃ, កម្រៃ, ពិន័យ, បន្ត, លើកលែង, កម្ពុជា]]}
     - {q: "Cambodia passport fee", lang: en, edition: us, must: [[cambodia, cambodian], [passport], [fee, fees, price, cost, office, online, suspend]]}
     - {q: "Cambodia visa extension fee", lang: en, edition: us, must: [[cambodia, cambodian], [visa, visas, overstay], [fee, fees, extension, extend, overstay, fine, exempt, rule, rules, free]]}
-  search: [ថ្លៃសេវា, កម្រៃសេវា, ដុល្លារ, សេវារដ្ឋបាល, ឯកសារតម្រូវ, ភ្ជាប់មកជាមួយ, ទីតាំងផ្តល់សេវា, ផ្អាក]

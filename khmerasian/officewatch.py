@@ -7,7 +7,7 @@ links on Telegram, once a day at most. It NEVER publishes anything and never cha
 from __future__ import annotations
 
 import re
-import urllib.parse
+import time
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -23,7 +23,8 @@ LABEL = {"fee": "💵 ថ្លៃសេវា / Fees", "pause": "⛔ ផ្អ�
 
 def norm(text: str) -> str:
     """One spelling for the pairs Khmer writers mix: ផ្ដល់ / ផ្តល់, ឲ្យ / ឱ្យ; no invisible spaces."""
-    return re.sub("[\u200b-\u200d\ufeff]", "", text or "").replace("្ដ", "្ត").replace("ឲ្យ", "ឱ្យ").lower()
+    t = re.sub("[\u200b-\u200d\ufeff]", "", text or "").replace("្ដ", "្ត").replace("ឲ្យ", "ឱ្យ").lower()
+    return re.sub(r"(?<=[\u1780-\u17ff])\s+(?=[\u1780-\u17ff])", "", t)      # bold letters inside a word leave spaces
 
 
 def body_only(text: str, cuts: list[str]) -> str:
@@ -79,21 +80,28 @@ def headline(text: str) -> str:
     return t if len(t) <= 160 else t[:157] + "…"
 
 
-def search(cfg_all: dict, get=None) -> str:
-    """Look through OLD posts of the channels for the words in `search` (Telegram's own search box). Prints; sends nothing."""
+def search(cfg_all: dict, get=None, pages: int = 150, wait: float = 1.0) -> str:
+    """Go back through a channel's OLD posts (once, by hand) and print those that match. Sends and saves nothing.
+    Telegram's own search box does not work for Khmer (23 Dec: it returned the newest posts for every word)."""
     cfg, get, out = cfg_all.get("office_watch") or {}, get or _get, []
     for ch in cfg.get("channels") or []:
-        for q in cfg.get("search") or []:
+        before, n, day, hits = None, 0, "", []
+        for _ in range(pages):
             try:
-                got = parse(get(f"https://t.me/s/{ch['handle']}?q={urllib.parse.quote(q)}"))
+                got = parse(get(f"https://t.me/s/{ch['handle']}" + (f"?before={before}" if before else "")))
             except Exception as e:  # noqa: BLE001
-                out.append(f"## {q}: did not load ({e})")
-                continue
-            out.append(f"## {ch['name']} · {q}: {len(got)} posts")
-            for p in sorted(got, key=lambda p: -p["id"])[:6]:
-                b = body_only(p["text"], cfg.get("footer") or [])
-                at = max(0, b.find(norm(q)) - 200)
-                out.append(f"- {p['date']} {p['link']}\n  {re.sub(chr(10) + '+', ' / ', b[at:at + 700])}")
+                out.append(f"stopped: {e}")
+                break
+            got = [p for p in got if not before or p["id"] < before]
+            if not got:
+                break
+            before, n, day = min(p["id"] for p in got), n + len(got), min(p["date"] for p in got)
+            for p in got:
+                if kind := classify(p["text"], cfg):
+                    hits.append((p["id"], f"- [{kind}] {p['date']} {p['link']}\n  {body_only(p['text'], cfg.get('footer') or [])[:900]}"))
+            time.sleep(wait)
+        out.append(f"## {ch['name']}: {n} posts read, back to {day}; {len(hits)} match")
+        out += [h for _, h in sorted(hits, reverse=True)]
     return "\n".join(out)
 
 

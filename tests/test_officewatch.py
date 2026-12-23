@@ -62,3 +62,9 @@ def test_news_needs_the_subject_in_the_headline(tmp_path, monkeypatch):
     news = lambda f: [item("a", "Cambodia cuts passport fee"), item("b", "Cambodia rice exports rise")]  # noqa: E731
     got = ow.run(CFG, fake(30, set()), news, lambda t: True)
     assert [g["title"] for g in got] == ["Cambodia cuts passport fee"]
+
+
+def test_history_reads_back_and_words_broken_by_bold_still_match():
+    out = ow.search(CFG, fake(50, {3}), pages=9, wait=0)
+    assert "50 posts read" in out and "GDI_service_news/3" in out and "1 match" in out
+    assert ow.classify("កម្ រ ៃសេវា លិខិតឆ្លងដែន", W) == "fee"
