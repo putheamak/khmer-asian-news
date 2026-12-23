@@ -9,3 +9,4 @@ Local checks (run in a session sandbox, no internet needed): `python3 tools/loca
 - check_deals.py — the separate deals test page: post, approve, buyer's Telegram order link (21 Dec)
 - check_deals_home.py — the private deals strip on Home: editors see it, readers do not (21 Dec)
 - check_smooth_open.py — opening and redrawing: nothing loads twice, no giant Facebook box, removed videos, Telegram photos (23 Dec)
+- check_fb_warning.py — the post window warns about a Facebook video that cannot be shown (23 Dec)

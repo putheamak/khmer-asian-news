@@ -141,3 +141,13 @@ test("Facebook video card: login page / a picture from elsewhere gives no pictur
   const r = await (await facebookVideoInfo("https://www.facebook.com/reel/1", undefined, f)).json();
   assert.equal(r.thumb, null); assert.equal(r.title, "");
 });
+
+test("Post window's warning (23 Dec): a refused video is told; a phone link is opened first; an unopenable one is unknown, not refused", async () => {
+  const { facebookVideoInfo } = await import("../src/index.js");
+  const no = await (await facebookVideoInfo("https://www.facebook.com/reel/1", undefined, async () => res(400), true)).json();
+  assert.equal(no.code, 400); assert.equal(no.thumb, null);
+  const via = async (u) => u.includes("/share/r/") ? res(302, { location: "https://www.facebook.com/reel/987654321/" }) : res(400);
+  assert.equal((await (await facebookVideoInfo("https://www.facebook.com/share/r/abc123/", undefined, via, true)).json()).code, 400);
+  const unk = await (await facebookVideoInfo("https://www.facebook.com/share/r/abc123/", undefined, async () => res(400), true)).json();
+  assert.equal(unk.code, 0);
+});

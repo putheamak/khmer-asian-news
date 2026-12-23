@@ -331,7 +331,7 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   if (m === "GET" && p === "/api/story-flags") return storyFlags(env);
   if (m === "GET" && p === "/api/counts") return counts(env);
   if (m === "GET" && p === "/api/tt") return tiktokInfo(url.searchParams.get("url"), ctx);   // TikTok picture + title (13 Dec)
-  if (m === "GET" && p === "/api/fb") return facebookVideoInfo(url.searchParams.get("url"), ctx);   // Facebook video picture + title (14 Dec)
+  if (m === "GET" && p === "/api/fb") return facebookVideoInfo(url.searchParams.get("url"), ctx, fetch, url.searchParams.get("fresh") === "1");   // Facebook video picture + title (14 Dec)
   if (m === "GET" && p === "/api/pages") return pageCounts(env);
   if (m === "GET" && p === "/api/bayon") return bayonList(env);
   let mm;
@@ -1007,13 +1007,19 @@ export function ogTags(html) {
   }
   return o;
 }
-export async function facebookVideoInfo(link, ctx = { waitUntil: (p) => p }, fetcher = fetch) {
+// fresh (23 Dec, the post window's warning): a stored refusal is asked again, so a video just made Public passes at once;
+// phone links (/share/r/, /share/v/) are first opened to the real address; not openable = unknown (code 0), never a refusal.
+export async function facebookVideoInfo(link, ctx = { waitUntil: (p) => p }, fetcher = fetch, fresh = false) {
   link = String(link || "");
+  if (fresh && /^https:\/\/(www\.|m\.|web\.)?facebook\.com\/share\/[rv]\//.test(link)) {
+    link = await resolveFb(link, fetcher, 2, 600);
+    if (!FB_VIDEO.test(link)) return json({ code: 0, thumb: null }, 200, { "Cache-Control": "no-store" });
+  }
   if (!FB_VIDEO.test(link)) throw fail("not a Facebook video address");
   const key = new Request("https://cache.khmerasian/fb2/" + encodeURIComponent(link).slice(0, 900));
   const cache = typeof caches !== "undefined" ? caches.default : null;
   const hit = cache && (await cache.match(key));
-  if (hit) return new Response(hit.body, hit);
+  if (hit) { if (!fresh) return new Response(hit.body, hit); const b = await hit.clone().json().catch(() => ({})); if (b.thumb) return new Response(hit.body, hit); }
   let o = {}, code = 0;
   for (const ua of [FB_UAS[1], FB_UAS[0]]) {            // Facebook's own preview reader first, then a browser
     try {

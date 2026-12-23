@@ -1493,3 +1493,9 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - A post its app no longer gives = one short line («មិនអាចបង្ហាញនៅទីនេះបានទេ») with the link to the original; no black or empty box.
 - Telegram photos of radar stories load like every other app: shine with the name, remembered height, a link after 15 s if Telegram does not open.
 - Check: `python3 tools/local/check_smooth_open.py docs`; live: workflow "Facebook box probe (read only)".
+
+### 23 Dec 22:40 — Warn before posting a Facebook video that cannot be shown (Mak: yes, with his Khmer wording)
+- Oudom's reel of 23 Dec: Facebook itself refuses it to everyone who is not signed in (not public / embedding off / deleted). Not a Taprom fault.
+- The post window asks Facebook when a video link is pasted (`/api/fb?fresh=1`; also phone links /share/r/, /share/v/) and shows Mak's sentence (`pFbNo`).
+- Only a clear refusal (400/404/410) warns. No answer = no warning. Pressing Post again still posts: it is a warning, not a block.
+- Checks: tools/local/check_fb_warning.py; server/test/fb.test.mjs; live: workflow "Facebook box probe", input `video`.
