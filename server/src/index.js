@@ -1009,10 +1009,10 @@ export function ogTags(html) {
 }
 // fresh (23 Dec, the post window's warning): a stored refusal is asked again, so a video just made Public passes at once;
 // phone links (/share/r/, /share/v/) are first opened to the real address; not openable = unknown (code 0), never a refusal.
-export async function facebookVideoInfo(link, ctx = { waitUntil: (p) => p }, fetcher = fetch, fresh = false) {
+export async function facebookVideoInfo(link, ctx = { waitUntil: (p) => p }, fetcher = fetch, fresh = false, pause = 300) {
   link = String(link || "");
   if (fresh && /^https:\/\/(www\.|m\.|web\.)?facebook\.com\/share\/[rv]\//.test(link)) {
-    link = await resolveFb(link, fetcher, 2, 600);
+    link = await resolveFb(link, fetcher, 4, pause);   // Facebook often opens a phone link only on a later try (23 Dec: Mak was not warned)
     if (!FB_VIDEO.test(link)) return json({ code: 0, thumb: null }, 200, { "Cache-Control": "no-store" });
   }
   if (!FB_VIDEO.test(link)) throw fail("not a Facebook video address");

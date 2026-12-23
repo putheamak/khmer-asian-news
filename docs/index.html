@@ -1818,8 +1818,11 @@ function fbSaved(l,d){let m={};try{m=JSON.parse(localStorage.getItem("kan_fbi")|
 function fbInfo(l){if(FBI[l])return FBI[l];const s=fbSaved(l);if(s)return FBI[l]=Promise.resolve(s);
  return FBI[l]=fetch(API+"/api/fb?url="+encodeURIComponent(l)).then(r=>r.ok?r.json():{}).then(d=>{if(d&&d.thumb)fbSaved(l,d);return d}).catch(()=>({}))}
 // a post its app no longer gives (deleted, private, not opening here): one short line with the link, no black or empty box
+// 23 Dec 22:52 (Mak: "Where is the Khmer written?"): the post's author and the editor read the full sentence (what to do), readers the short line
+function goneText(el){const c=el.closest(".ecard"),p=c&&findUP(c.id.replace(/^ec-/,"")),own=p&&ME&&(ME.editor||(p.user&&p.user.id===ME.id));
+ return own&&p.link&&platformOf(p.link)==="facebook"&&(fbVid(p.link)||/\/share\/[rv]\//.test(p.link))?"⚠️ "+t("pFbNo"):lang==="km"?"មិនអាចបង្ហាញនៅទីនេះបានទេ":"Cannot be shown here"}
 function embedGone(el,link,nm){el.classList.add("on","ready","gone");el.classList.remove("scaled");el.style.minHeight="";el.style.height="";
- el.innerHTML=`<div class="nov"><span>${esc(lang==="km"?"មិនអាចបង្ហាញនៅទីនេះបានទេ":"Cannot be shown here")}</span>${el.closest(".ecard")?"":`<a href="${esc(link)}" rel="noopener nofollow ugc" target="_blank">${esc(t("pOpenOn"))} ${esc(nm)} ↗</a>`}</div>`;   // a card has "Open original" in its own top line
+ el.innerHTML=`<div class="nov"><span>${esc(goneText(el))}</span>${el.closest(".ecard")?"":`<a href="${esc(link)}" rel="noopener nofollow ugc" target="_blank">${esc(t("pOpenOn"))} ${esc(nm)} ↗</a>`}</div>`;   // a card has "Open original" in its own top line
  const fs=el.closest(".ecard")&&el.closest(".ecard").querySelector(".efs");if(fs)fs.remove()}
 function fbShape(l,v){try{const m=JSON.parse(localStorage.getItem("kan_fbr")||"{}");if(v===undefined)return m[l];m[l]=v;const k=Object.keys(m);if(k.length>300)delete m[k[0]];localStorage.setItem("kan_fbr",JSON.stringify(m))}catch(e){}}
 function fbCard(el,link){el.removeAttribute("data-auto");el.classList.remove("ready");el.classList.add("on","fbcd");el.style.minHeight="";
@@ -2074,6 +2077,7 @@ async function fixFbCard(el,id){const waits=[0,4000,10000,25000];let real=null;
  const p=findUP(id);if(real){if(p)p.link=real;[...UPOSTS,...((PROF&&PROF.posts)||[])].forEach(x=>{if(String(x.id)===String(id))x.link=real});
   el.removeAttribute("data-fixfb");const rp=platformOf(real);if(p)p.platform=rp;
   if(el.isConnected){if(rp==="facebook")(fbVid(real)?fbCard:fbEmbed)(el,real);else if(rp==="tiktok"&&ttId(real)){el.className="fbx sx sx-tiktok";el.innerHTML=ttFacade(real);ttFill(el,real)}else if(SX[rp]&&sxSrc(real,rp)){el.className="fbx sx sx-"+rp;sxEmbed(el,real,rp)}else el.outerHTML=`<a class="eload" href="${esc(real)}" rel="noopener nofollow ugc" target="_blank">↗ ${esc(t("pOpenOn"))} ${esc((PLAT[rp]||PLAT.web)[0])}</a>`}return}
+ if(p&&/facebook\.com\/share\/[rv]\//.test(p.link||"")&&await fbCheck(p.link)){if(el.isConnected){el.removeAttribute("data-fixfb");embedGone(el,p.link,"Facebook")}return}
  if(el.isConnected){const link=p?p.link:"",nm=(PLAT[platformOf(link)]||PLAT.web)[0];el.outerHTML=`<a class="eload" href="${esc(link)}" rel="noopener nofollow ugc" target="_blank">↗ ${esc(t("pOpenOn"))} ${esc(nm)}</a>`}}
 new MutationObserver(()=>{clearTimeout(watchAuto.t);watchAuto.t=setTimeout(watchAuto,60)}).observe(document.documentElement,{childList:true,subtree:true});
 
@@ -2289,15 +2293,16 @@ function drawComposer(){let host=document.getElementById("cmpHost");if(!host){ho
 const FBCHK={};let fbChkT=null;
 const fbMayVid=l=>platformOf(l)==="facebook"&&(fbVid(l)||/\/share\/[rv]\//.test(l));
 function fbCheck(l){if(!API||!fbMayVid(l))return Promise.resolve(false);const c=FBCHK[l];if(c&&Date.now()-c.t<15000)return c.p;
- const p=fetch(API+"/api/fb?fresh=1&url="+encodeURIComponent(l),{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(d=>!d.thumb&&[400,404,410].includes(d.code)).catch(()=>false);FBCHK[l]={p,t:Date.now()};return p}
+ const ask=()=>fetch(API+"/api/fb?fresh=1&url="+encodeURIComponent(l),{cache:"no-store"}).then(r=>r.ok?r.json():{});
+ const p=ask().then(d=>d.code===0?ask():d).then(d=>!d.thumb&&[400,404,410].includes(d.code)).catch(()=>false);FBCHK[l]={p,t:Date.now()};return p}
 function fbWarn(l,bad){if(!CMP||(CMP.link||"").trim()!==l)return;CMP.fbNo=bad?l:null;const b=document.getElementById("cFbNo");if(b)b.innerHTML=bad?`<p class="fbno">⚠️ ${esc(t("pFbNo"))}</p>`:""}
 function fbLinkTyped(now){clearTimeout(fbChkT);const l=(CMP&&CMP.link||"").trim();if(CMP&&CMP.fbNo&&CMP.fbNo!==l)fbWarn(l,false);if(!l||!fbMayVid(l))return;
  fbChkT=setTimeout(()=>fbCheck(l).then(bad=>fbWarn(l,bad)),now?0:500)}
 async function sendPost(){const link=((document.getElementById("cLink")||{}).value||"").trim();const text=(document.getElementById("cTxt")||{}).value||"";
  if(link&&!platformOf(link)){toast(t("pBadLink"));return}const m=CMP.media;if(m&&m.busy)return;
  if(!text.trim()&&!link&&!(m&&m.key)){toast(t("pEmpty"));return}
- if(link&&CMP.fbNo!==link&&fbMayVid(link)){CMP.text=text;CMP.link=link;CMP.busy=true;drawComposer();const c=CMP;   // not told yet: wait for Facebook's answer, 5 s at most
-  const bad=await Promise.race([fbCheck(link),new Promise(r=>setTimeout(()=>r(false),5000))]);if(CMP!==c)return;c.busy=false;if(bad){c.fbNo=link;drawComposer();const b=document.getElementById("cFbNo");if(b)b.scrollIntoView({block:"center"});return}}
+ if(link&&CMP.fbNo!==link&&fbMayVid(link)){CMP.text=text;CMP.link=link;CMP.busy=true;drawComposer();const c=CMP;   // not told yet: wait for Facebook's answer, 9 s at most
+  const bad=await Promise.race([fbCheck(link),new Promise(r=>setTimeout(()=>r(false),9000))]);if(CMP!==c)return;c.busy=false;if(bad){c.fbNo=link;drawComposer();const b=document.getElementById("cFbNo");if(b)b.scrollIntoView({block:"center"});return}}
  const kind=link&&platformOf(link)!=="web"?"phos":(CMP.editId?CMP.kind:"post");CMP.kind=kind;CMP.text=text;CMP.link=link;
  CMP.busy=true;drawComposer();
  try{const ed=CMP.editId;const r=await api(ed?"/api/posts/"+ed:"/api/posts",{method:ed?"PATCH":"POST",body:{kind,link:link||null,text:text.trim(),topic:CMP.topic,...(m&&m.key&&!ed?{media_key:m.key}:{}),...(!ed&&CMP.asPage?{as_page:+CMP.asPage}:{})}});
@@ -2638,6 +2643,7 @@ function fillCol(col,html){const old=[...col.childNodes],have=new Map();
    const live=o.matches("iframe,video")||o.querySelector("iframe,video");
    try{if(n.parentNode.moveBefore)n.parentNode.moveBefore(o,n);else if(!live)n.before(o);else continue;n.remove()}catch(e){}}
   old.forEach(x=>x.remove())}
+ col.querySelectorAll(".fbx.gone .nov span").forEach(x=>{const w=goneText(x);if(x.textContent!==w)x.textContent=w});   // signed in or out meanwhile
  // video cards whose picture is remembered are drawn before the first paint: no grey box at all
  col.querySelectorAll(".fbx[data-auto]:not([data-obs])").forEach(x=>{const p=findUP(x.dataset.auto);if(p&&p.link&&platformOf(p.link)==="facebook"&&fbVid(p.link)&&fbSaved(p.link)){x.setAttribute("data-obs","1");loadEmbed(x,x.dataset.auto)}})}
 function render2(){

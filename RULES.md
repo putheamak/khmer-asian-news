@@ -1499,3 +1499,6 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - The post window asks Facebook when a video link is pasted (`/api/fb?fresh=1`; also phone links /share/r/, /share/v/) and shows Mak's sentence (`pFbNo`).
 - Only a clear refusal (400/404/410) warns. No answer = no warning. Pressing Post again still posts: it is a warning, not a block.
 - Checks: tools/local/check_fb_warning.py; server/test/fb.test.mjs; live: workflow "Facebook box probe", input `video`.
+- 23 Dec 22:52 (Mak posted a /share/v/ link and was not warned: Facebook had not opened the short link on the first tries): the check now
+  tries up to 4 times (twice if needed) and Post waits up to 9 s for it. In the feed the post's AUTHOR and the editor read the full sentence (`pFbNo`);
+  readers read the short line «មិនអាចបង្ហាញនៅទីនេះបានទេ». A share link that never opens but is refused shows the same line, not "Open on Facebook".

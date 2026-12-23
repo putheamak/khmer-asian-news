@@ -148,6 +148,9 @@ test("Post window's warning (23 Dec): a refused video is told; a phone link is o
   assert.equal(no.code, 400); assert.equal(no.thumb, null);
   const via = async (u) => u.includes("/share/r/") ? res(302, { location: "https://www.facebook.com/reel/987654321/" }) : res(400);
   assert.equal((await (await facebookVideoInfo("https://www.facebook.com/share/r/abc123/", undefined, via, true)).json()).code, 400);
-  const unk = await (await facebookVideoInfo("https://www.facebook.com/share/r/abc123/", undefined, async () => res(400), true)).json();
+  const unk = await (await facebookVideoInfo("https://www.facebook.com/share/r/abc123/", undefined, async () => res(400), true, 1)).json();
   assert.equal(unk.code, 0);
+  let n = 0;   // Facebook opens the phone link only on the third try (each try asks as two readers)
+  const late = async (u) => u.includes("/share/") ? (++n > 4 ? res(302, { location: "https://www.facebook.com/reel/987654321/" }) : res(400)) : res(400);
+  assert.equal((await (await facebookVideoInfo("https://www.facebook.com/share/v/abc123/", undefined, late, true, 1)).json()).code, 400);
 });
