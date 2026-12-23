@@ -7,6 +7,10 @@ on:
         description: "Words of the posts to test, comma between (empty = first 8 Facebook posts that are not videos)"
         required: false
         default: ""
+      telegram:
+        description: "yes = follow the Telegram photo boxes instead"
+        required: false
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -19,7 +23,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install playwright && python -m playwright install --with-deps chromium
       - env: { WORDS: "${{ inputs.words }}" }
-        run: python tools/fb_height_probe.py "$WORDS"
+        run: if [ "${{ inputs.telegram }}" = "yes" ]; then python tools/tg_probe.py; else python tools/fb_height_probe.py "$WORDS"; fi
       - name: Pictures to the site-shots branch (overwritten each time)
         if: ${{ !cancelled() }}
         run: |
