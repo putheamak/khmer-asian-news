@@ -1,6 +1,390 @@
 {
-  "updated": "2026-12-22T23:49:12+00:00",
+  "updated": "2026-12-23T07:49:00+00:00",
   "stories": [
+    {
+      "key": "38776d66e1",
+      "lang": "en",
+      "title": "Australia warns backpackers to skip beach parties after Christmas chaos",
+      "outlets": 2,
+      "topics": [
+        "travel"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-23T15:41:03+00:00",
+      "first": "2026-12-23T15:41:03+00:00",
+      "refs": [
+        {
+          "source": "Inquirer – Global Nation",
+          "title": "Australia warns backpackers to skip beach parties after Christmas chaos",
+          "link": "https://globalnation.inquirer.net/353580/australia-warns-backpackers-to-skip-beach-parties-after-christmas-chaos",
+          "snip": "SYDNEY — Backpackers have been urged to skip traditional “Orphans’ Christmas” parties on Sydney’s beaches this year after huge gatherings that left mountains of garbage and broken glass. Travellers from across the world…"
+        },
+        {
+          "source": "Straits Times – Asia",
+          "title": "Australia warns backpackers to skip beach parties after Christmas chaos",
+          "link": "https://www.straitstimes.com/asia/australianz/australia-warns-backpackers-to-skip-beach-parties-after-christmas-chaos",
+          "snip": "The huge gatherings have left mountains of garbage and broken glass."
+        }
+      ],
+      "media": [],
+      "region": "western",
+      "global": true,
+      "title_km": "អូស្ត្រាលីព្រមានអ្នកទេសចរស្ពាយកាបូបឱ្យរំលងការជប់លៀងតាមឆ្នេរសមុទ្រ បន្ទាប់ពីមានការចោលសំរាមយ៉ាងច្រើនក្នុងបុណ្យគ្រីស្ទម៉ាស",
+      "title_en": "Australia warns backpackers to skip beach parties after Christmas garbage chaos",
+      "brief_km": "ប្រទេសអូស្ត្រាលីបានអំពាវនាវដល់អ្នកទេសចរស្ពាយកាបូបឱ្យរំលងការជួបជុំជប់លៀង «Orphans' Christmas» នៅតាមឆ្នេរសមុទ្រក្នុងក្រុងស៊ីដនីនៅឆ្នាំនេះ។ ការព្រមាននេះបានធ្វើឡើងបន្ទាប់ពីការជួបជុំដ៏ធំធេងបានបន្សល់ទុកនូវសំរាមយ៉ាងច្រើន និងអំបែងកែវបែក។ អ្នកធ្វើដំណើរមកពីជុំវិញពិភពលោកបានមកជួបជុំគ្នានៅលើឆ្នេរសមុទ្រនៃក្រុងនេះនៅបុណ្យគ្រីស្ទម៉ាសជាច្រើនឆ្នាំមកហើយ។",
+      "brief_en": "Australia has urged backpackers to skip traditional \"Orphans' Christmas\" parties on beaches in Sydney this year. The warning follows huge gatherings that left mountains of garbage and broken glass behind. Travellers from across the world have gathered on the city's beaches on Christmas for years.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "beach garbage waste",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1653959551549-5e2975ed9a87?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8M3x8YmVhY2glMjBnYXJiYWdlJTIwd2FzdGV8ZW58MXwwfHx8MTc5ODAxMjU2Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-beach-with-a-lot-of-trash-on-it-R06KuKfdztk?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Sebastian Latorre",
+        "author_page": "https://unsplash.com/@sebalatorre?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "a beach with a lot of trash on it",
+        "kind": "topic",
+        "words": "beach garbage waste",
+        "v": 5
+      },
+      "published": "2026-12-23T07:49:00+00:00"
+    },
+    {
+      "key": "7829d2e4d8",
+      "lang": "en",
+      "title": "Thai central bank keeps key interest rate unchanged",
+      "outlets": 3,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "thailand"
+      ],
+      "official": false,
+      "latest": "2026-12-23T07:26:55+00:00",
+      "first": "2026-12-23T07:26:55+00:00",
+      "refs": [
+        {
+          "source": "Reuters",
+          "title": "Thai central bank keeps key interest rate unchanged",
+          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPakhmdEFvNEdSNVJJZFFwdjRyQ2NLemN4R2NkSjVSY3doaW52Ri1Nalk5YzBSVHpXVDRxNUpuLXlocFhLallJa19HQWRpbU9NRldGbUdLckQ2ajM0RHVyR1hxY1RDbXh1V2JYaE52eG0tcmdFNXZKOGJuS1BnZlNuSlY5bHRCcEJIZVcwejNwSV9RaTlVajMzdlk3Uzd1OU9BYmc?oc=5"
+        },
+        {
+          "source": "The Star",
+          "title": "Thai central bank keeps key interest rate unchanged",
+          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPeXhWcHBQSXVaREd5THpCazZHQTlITGVUQlhoaHVhYWF3aGxFVUJmSEE4WHRfemNGTXNzOGdEMWRLVUlmTjBEMmluUmRXWURKSUM0YUg3M3Z6bDZidUxMd1pnejVfZkZuN0xsU0lQd1J1R3JZZ0c5WkVhZ1lQWU9wcWRuVXRXeXdoLVNMWk80Y1I2T3huQUs4OHNiWVJnZl9jNmNHeG9hODVfMlhTazNISA?oc=5"
+        },
+        {
+          "source": "CNA Business",
+          "title": "Thai central bank keeps key interest rate unchanged",
+          "link": "https://www.channelnewsasia.com/business/thai-central-bank-keeps-key-interest-rate-unchanged-6733701"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "bg_km": "ធនាគារកណ្តាល គឺជាស្ថាប័នជាតិដែលគ្រប់គ្រងរូបិយប័ណ្ណ បរិមាណប្រាក់ និងអត្រាការប្រាក់ផ្លូវការរបស់ប្រទេសមួយ។",
+      "bg_en": "A central bank is a national institution that manages a country's currency, money supply, and official interest rates.",
+      "title_km": "ធនាគារកណ្តាលថៃរក្សាអត្រាការប្រាក់គន្លឹះឱ្យនៅដដែល",
+      "title_en": "Thai central bank keeps key interest rate unchanged",
+      "brief_km": "ធនាគារកណ្តាលនៃប្រទេសថៃបានសម្រេចរក្សាអត្រាការប្រាក់គន្លឹះរបស់ខ្លួនឱ្យនៅដដែល។ ធនាគារកណ្តាល គឺជាស្ថាប័នជាតិដែលគ្រប់គ្រងរូបិយប័ណ្ណ បរិមាណប្រាក់ និងអត្រាការប្រាក់ផ្លូវការរបស់ប្រទេសមួយ។ ប្រទេសថៃគឺជាសមាជិកអាស៊ាន ដូច្នេះការសម្រេចចិត្តលើគោលនយោបាយរូបិយវត្ថុរបស់ប្រទេសនេះអាចប៉ះពាល់ដល់ពាណិជ្ជកម្ម និងសកម្មភាពសេដ្ឋកិច្ចនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
+      "brief_en": "The central bank of Thailand has decided to keep its key interest rate unchanged. A central bank is a national institution that manages a country's currency, money supply, and official interest rates. Thailand is an ASEAN member, so its monetary policy decisions can affect trade and economic activity in Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "none",
+      "photo_tried": 5,
+      "published": "2026-12-23T07:49:00+00:00"
+    },
+    {
+      "key": "b524e55f28",
+      "lang": "en",
+      "title": "Singapore Core Inflation Accelerates To 1.9% In November, Exceeding Forecasts",
+      "outlets": 5,
+      "topics": [
+        "economy",
+        "people"
+      ],
+      "countries": [
+        "singapore"
+      ],
+      "official": false,
+      "latest": "2026-12-23T06:27:25+00:00",
+      "first": "2026-12-23T06:27:25+00:00",
+      "refs": [
+        {
+          "source": "BusinessToday Malaysia",
+          "title": "Singapore Core Inflation Accelerates To 1.9% In November, Exceeding Forecasts",
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZmNaNl92REo1cjdkTDZNdjFnUjMxVldGSEo3VGNtV2FOSlBBU2VNRm9JWTR0UVkzdlRueVVvRVNBakk5ZUdSaWt5dWw1U3NLYWRkY1JJVENyYlI4X1NlQ0NMWGNLcV9ZdTIwUGRSX1FsaWk0eU5WYVJGSjRnZE5ZdHpvVVZMaC14S0VMREJVRTZoSFZ0TlJfYlJ3b01mdE9Jd1VkcDBTUDdXVkF6alYydmV5OFFGZnhJdjVETw?oc=5"
+        },
+        {
+          "source": "联合早报",
+          "title": "Singapore core inflation exceeds forecasts at 1.9% in November as food and services prices rise",
+          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQQXpVZXQtTEVBc3dkZlpwaHJpTkFoTGFxZms5Nnh5RXgtb1h5dkFaUjNIMFVxU2ZCSlcyeE95aWdNdUN0UnBZc0poYnQ1aDdIVU5NdW9xRVZ4V192YjhHQlRnc0pWajVQSWVqRDlaTWZTaktNSDl2dWwxdjd3Y1NNZjFTUm5xMTNQY05xclp1S2MtLS1tM0Z1QjRucjNobE9FRFBhLUgzSWpGUmFNdXVuNmRKRDVlS0hkWmNzVUJLaXJuVkRwbGJ2MGYtS04?oc=5"
+        },
+        {
+          "source": "Straits Times – Business",
+          "title": "Singapore’s core inflation rose to 1.9% in November",
+          "link": "https://www.straitstimes.com/business/economy/singapores-core-inflation-rose-to-1-9-in-november",
+          "snip": "Core inflation rose due to higher inflation for private transport, services and food."
+        },
+        {
+          "source": "The Star",
+          "title": "Singapore's core inflation rate rises to 1.9% in November, above forecast",
+          "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOamFHN3ItZTA3LVNURXA1cTA4ZC1QN25Wd3doUUVDekhrUVVheG1KTGl4QVlUb1VxQVNZcWl0Yk9xOUhBUmh3ZXNUVTFPQmR0d2Q4VEMtR0ZucVJOMFZ0cU5CVUhqeVkzU1FpdldFcTdhWUdKR0RuNHBzZzVONkFsdXJ0cUp4RnJuSHhEM1BpUENpcllDczdTTzE2QVJtUTdIcDI5WEpKRFptUGFwYm5id3NYbG03d3pTQ3NfOTV2U3hJeDlHcVp2VGlIS0RKQQ?oc=5"
+        },
+        {
+          "source": "CNA",
+          "title": "Singapore's core inflation rose to 1.9 per cent year on year in November, up from 1.5 per cent in October, driven mainly by higher services and food inflation.",
+          "link": "https://t.me/cnalatest/23650"
+        }
+      ],
+      "media": [
+        {
+          "type": "photo",
+          "link": "https://t.me/cnalatest/23650",
+          "source": "CNA",
+          "published": "2026-12-23T05:09:38+00:00"
+        }
+      ],
+      "region": "asia",
+      "global": false,
+      "bg_km": "អតិផរណាគឺជាអត្រានៃការកើនឡើងតម្លៃទំនិញ និងសេវាកម្មតាមពេលវេលា។",
+      "bg_en": "Inflation is the rate at which prices for goods and services rise over time.",
+      "title_km": "អតិផរណាស្នូលរបស់សិង្ហបុរីបានកើនឡើងដល់ ១,៩% ក្នុងខែវិច្ឆិកា",
+      "title_en": "Singapore's Core Inflation Rises to 1.9% in November",
+      "brief_km": "អតិផរណាស្នូលរបស់ប្រទេសសិង្ហបុរីបានកើនឡើងដល់ ១,៩% ធៀបនឹងឆ្នាំមុននៅក្នុងខែវិច្ឆិកា ដោយកើនឡើងពី ១,៥% ក្នុងខែតុលា។ អតិផរណាគឺជាអត្រានៃការកើនឡើងតម្លៃទំនិញ និងសេវាកម្មតាមពេលវេលា។ អត្រានេះបានកើនឡើងខ្ពស់ជាងការព្យាករណ៍ទុក។ ការកើនឡើងនេះត្រូវបានរុញច្រានជាសំខាន់ដោយសារអតិផរណាខ្ពស់លើផ្នែកសេវាកម្ម អាហារ និងការដឹកជញ្ជូនឯកជន។ ដោយសារសិង្ហបុរីជាសមាជិកអាស៊ាន ការប្រែប្រួលតម្លៃនៅក្នុងប្រទេសនេះអាចប៉ះពាល់ដល់ថ្លៃដើមពាណិជ្ជកម្ម និងសេវាកម្មនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
+      "brief_en": "Singapore's core inflation rose to 1.9% year on year in November, up from 1.5% in October. Inflation is the rate at which prices for goods and services rise over time. The rate exceeded previous forecasts. The increase was driven mainly by higher inflation for services, food, and private transport. As Singapore is an ASEAN member, price shifts in the country can affect regional trade and service costs within Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "supermarket shelf prices",
+      "published": "2026-12-23T07:49:00+00:00"
+    },
+    {
+      "key": "224e391ab8",
+      "lang": "en",
+      "title": "U.S. Embassy Brings Freedom 250 Founders Museum to Techo International Airport",
+      "outlets": 3,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "official": false,
+      "latest": "2026-12-23T06:24:30+00:00",
+      "first": "2026-12-23T06:24:30+00:00",
+      "refs": [
+        {
+          "source": "Kiripost",
+          "title": "U.S. Embassy Brings Freedom 250 Founders Museum to Techo International Airport",
+          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNNkpOcURBcWx1U0xvMV9abEZZRHFVOTNrR0lmNE9kM0dYcHpYeWFBS1M1RHVvTFFWby1aRUlzLUZWRVY0TzJqTnhkY3UwMEJ2VUxDN090SHJqZDQ0MU1nLVNmdW5KbjJUQjh6eWRMTlBLNWlkS3U1RVVhdmlFcjlSY2Q5UmVrTFpSdXJidnlxY1JSVHJpYkc5dUVOenRYQ052OU4w?oc=5"
+        },
+        {
+          "source": "Phnom Penh Post",
+          "title": "US Embassy Brings Freedom 250 Founders Museum to Techo International Airport",
+          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPRFNEd0x3X2tud0RJdzF0SzJ5cGlvekdFcnh6eVBYeTdSM0lSVmo5MkhjdGNEbkoxXy1WNUFNS1RBeVBTQ2tpaUhqZUR0WFFjcEdkclZLakZEVXdXbWlzQXJIM3l6dGVwbWh4RmR0UUNheGxyRFZObVUxVk5iTU55X0FNS0xib0VNTkllM005dkdjSDk3bzZmbE5ZdkQ0c1FvMFVVbnJB?oc=5"
+        },
+        {
+          "source": "BTV",
+          "title": "AMERICA AT 250: U.S. EMBASSY BRINGS FOUNDING HISTORY TO TECHO AIRPORT",
+          "link": "https://t.me/BTVNEWSGlobal/10118",
+          "snip": "December 22, 2026 - The U.S. Embassy in Cambodia on Tuesday inaugurated the “Freedom 250 Founders Museum” exhibition at Techo International Airport to mark the 250th anniversary of American independence. The 10-day…"
+        }
+      ],
+      "media": [
+        {
+          "type": "photo",
+          "link": "https://t.me/BTVNEWSGlobal/10118",
+          "source": "BTV",
+          "published": "2026-12-22T13:13:58+00:00"
+        }
+      ],
+      "region": "cambodia",
+      "global": false,
+      "title_km": "ស្ថានទូតអាមេរិកបើកពិព័រណ៍ «Freedom 250 Founders Museum» នៅអាកាសយានដ្ឋានអន្តរជាតិតេជោ",
+      "title_en": "U.S. Embassy Opens 'Freedom 250 Founders Museum' Exhibition at Techo International Airport",
+      "brief_km": "ស្ថានទូតសហរដ្ឋអាមេរិកប្រចាំកម្ពុជា បានសម្ពោធពិព័រណ៍ «Freedom 250 Founders Museum» នៅអាកាសយានដ្ឋានអន្តរជាតិតេជោ កាលពីថ្ងៃអង្គារ។ ព្រឹត្តិការណ៍នេះធ្វើឡើងដើម្បីប្រារព្ធខួបលើកទី ២៥០ នៃការប្រកាសឯករាជ្យរបស់អាមេរិក។ ពិព័រណ៍រយៈពេល ១០ ថ្ងៃនេះ ដំណើរការចាប់ពីថ្ងៃទី ២២ ដល់ថ្ងៃទី ៣១ ខែធ្នូ ដោយផ្តល់ឱកាសឱ្យអ្នកធ្វើដំណើរ និងសាធារណជនបានសិក្សាស្វែងយល់ពីប្រវត្តិសាស្ត្រនៃការកសាងប្រទេសអាមេរិក។",
+      "brief_en": "The U.S. Embassy in Cambodia inaugurated the 'Freedom 250 Founders Museum' exhibition at Techo International Airport on Tuesday. The event is held to mark the 250th anniversary of American independence. The 10-day exhibition runs from December 22 to 31, offering travelers and the public an opportunity to learn about American founding history.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "airport terminal",
+      "published": "2026-12-23T07:49:00+00:00"
+    },
+    {
+      "key": "a1e0cd46df",
+      "lang": "en",
+      "title": "APEC 2027: South African expert highly appreciates Vietnam's growth momentum and role as APEC host in 2027.",
+      "outlets": 3,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "vietnam"
+      ],
+      "official": false,
+      "latest": "2026-12-23T05:11:31+00:00",
+      "first": "2026-12-23T05:11:31+00:00",
+      "refs": [
+        {
+          "source": "Vietnam.vn",
+          "title": "APEC 2027: South African expert highly appreciates Vietnam's growth momentum and role as APEC host in 2027.",
+          "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOWGdYOTdodHN4d2xvMi1hSWxDbTZCYVRjMV80bTlUa0ZKcksyMTFHWGpNUWRQMklsV3Y3N1F4RFQyMXRmQ3JSbll3b1d3N09CZ0dZSWY4MlpWdWNuanRiNWNNWkp3NmtGdDZiYWZ5ajF3YVh2U2ZZWEJleGtkMldjOEUwZFFrZEdNNzk3dXJ3QUd1UlliUFlsWFI1OTdHYks5RzZaSnBFQXFxNDljLTNoMzMzQk5hRWd2QXM2QTVtY1VCUlhVbWVyYVFB?oc=5"
+        },
+        {
+          "source": "Thông tấn xã Việt Nam (TTXVN)",
+          "title": "APEC 2027: South African analyst praises Vietnam’s growth and APEC host role",
+          "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOOXJEdDRIbnZZU21ndlJTa3VCaEl3WnhDUDBBZXFWcmRVOTBKZWVGYXBidy1pRHBhd2hlTGxKb0dwVnVDSU4yRHlMMzdKeHljSzN5WTU1VXpFUURKLXNCUnZEdTVQU19MS1Y1b0ltaG9NUFRuN3ZuVVBudHNsUkpDT3ZicmF0TDJtdTNpSEF1azNjeVpfckd5ckNsTXlIal9XZWYtRWl6NHoyQXljYi11anpuM0psZ3hSbW1zZHZvTUZ2eXpFVElPNDFB?oc=5"
+        },
+        {
+          "source": "Vietnam+ (VietnamPlus)",
+          "title": "South African expert hails Vietnam’s growth momentum, APEC 2027 host role",
+          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQSmJLWUVTY0pjcU82c2hsN0l3aHM2akhPNzdhUDJPYXlIRWNMSUY5a1MzdFRHMEM3WXlKd196NlBkN1U4ak1tZnMwZkFnLVJIcm93WVpBMGlXNkpvLWYzQkJSMDJ6VWNneV8zS3F0UjZLcnBtM1R0Nm9aTDE0X2ZIamdGRWgzV2FCWmlXR09nblBEVGdmak9JVWtaUTFVRkFlYzBVSVVIX1A1WTlFck5RRWdB?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "bg_km": "APEC គឺជាវេទិកាសេដ្ឋកិច្ចតំបន់ដែលបង្កើតឡើងដើម្បីលើកកម្ពស់ពាណិជ្ជកម្មសេរី និងកិច្ចសហប្រតិបត្តិការសេដ្ឋកិច្ចនៅក្នុងតំបន់អាស៊ី-ប៉ាស៊ីហ្វិក។",
+      "bg_en": "APEC is a regional economic forum established to promote free trade and economic cooperation throughout the Asia-Pacific region.",
+      "title_km": "អ្នកជំនាញអាហ្វ្រិកខាងត្បូងកោតសរសើរសន្ទុះកំណើនរបស់វៀតណាម និងតួនាទីជាម្ចាស់ផ្ទះ APEC ឆ្នាំ ២០២៧",
+      "title_en": "South African Expert Praises Vietnam's Growth Momentum and APEC 2027 Host Role",
+      "brief_km": "អ្នកជំនាញម្នាក់មកពីអាហ្វ្រិកខាងត្បូងបានកោតសរសើរចំពោះសន្ទុះកំណើនសេដ្ឋកិច្ចរបស់ប្រទេសវៀតណាម។ APEC គឺជាវេទិកាសេដ្ឋកិច្ចតំបន់ដែលបង្កើតឡើងដើម្បីលើកកម្ពស់ពាណិជ្ជកម្មសេរី និងកិច្ចសហប្រតិបត្តិការសេដ្ឋកិច្ចនៅក្នុងតំបន់អាស៊ី-ប៉ាស៊ីហ្វិក។ អ្នកវិភាគរូបនេះក៏បានលើកឡើងពីតួនាទីរបស់ប្រទេសវៀតណាមជាម្ចាស់ផ្ទះនៃ APEC ឆ្នាំ ២០២៧ ផងដែរ។ វៀតណាមគឺជាប្រទេសសមាជិកអាស៊ាន ដូច្នេះការធ្វើជាម្ចាស់ផ្ទះ APEC ឆ្នាំ ២០២៧ អាចជួយលើកកម្ពស់តួនាទីរបស់តំបន់អាស៊ីអាគ្នេយ៍ក្នុងកិច្ចសហប្រតិបត្តិការពាណិជ្ជកម្មតំបន់។",
+      "brief_en": "A South African expert has praised Vietnam's economic growth momentum. APEC is a regional economic forum established to promote free trade and economic cooperation throughout the Asia-Pacific region. The analyst also highlighted Vietnam's upcoming role as host of APEC in 2027. Vietnam is an ASEAN member, so its hosting of APEC in 2027 may enhance Southeast Asia's profile in regional trade cooperation.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "none",
+      "photo_tried": 5,
+      "published": "2026-12-23T07:49:00+00:00"
+    },
+    {
+      "key": "9f1d48426f",
+      "lang": "en",
+      "title": "Singapore places banks on heightened alert as cyber hacks rise",
+      "outlets": 3,
+      "topics": [
+        "invest"
+      ],
+      "countries": [
+        "singapore"
+      ],
+      "official": false,
+      "latest": "2026-12-23T03:27:07+00:00",
+      "first": "2026-12-23T03:27:07+00:00",
+      "refs": [
+        {
+          "source": "The Edge Singapore",
+          "title": "Singapore places banks on heightened alert as cyber hacks rise",
+          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNcmtnTGNiMHc2WWtsWUh6Wk9URGJ0UWpxdzJIZU1aRjRhRVJmM2xlZk9PZmVCUFFLZWRERTdtODJ4aXR4Q0lubmtFTVNtOWRkN1hfSkx6QWhESGdrNEFralVWNjFGSTFnc2h5UmZldFhrYkV1SzZPalg5aWhnVlFiOVBzNzhWZTNnbF9NYzhWNXR1VU5qN1NIOEdEdnc2ZGVUV2hGbEFhaDdmMlpOcU8w?oc=5"
+        },
+        {
+          "source": "The Edge Malaysia",
+          "title": "Singapore puts banks on heightened alert as cyber hacks rise",
+          "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1Gd3ZGMERCbmVrNzg0SUJFcXB0NVJKTzJYYWZpUmlCUnZaMG9uNXpJSkdjendIVzRUVHE1T1ViRWFsVTZOYTJEVlhMOEZleDlj?oc=5"
+        },
+        {
+          "source": "The Economic Times",
+          "title": "Singapore puts banks on heightened cyber alert after global attacks",
+          "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPRDdhclpid0RUdWNMRG1SRjRVREpQOHZ3X25KdnpGdmsxMXJMUnlnRDJGd0V4RzYzWGJ5Z29PUDlfMU9CRkQ1VnJQU1NWUVc3bnBNMHVCNkE4azRCVUNKVHNsM2xOWWpmV0s3V2p4YmJmOVlIN2VuWjVHUHlaWlk3d3lNcllnYkZEX3huMVdfc1BLSTFtQUx1NWtEUVY4RWxvZlB4V1NsWF9BREdGdTNCMVl4dzY4OFg5WUpVTmlKc1d3cGpYdGtEMkZnUUhvZlNLeE5ISGhkbno4NUdLbHfSAeMBQVVfeXFMUDNtd0ctWkg4dVNDZm5ZY0ZHc3FsOHNhaEJMWHN2b25rT2ppUldtd293bWxrbXh2VFNFNkU5ZG1VajNhNTl0UUFfRFIxeVIwUGJRbGZ2dDVxR2xPY0NvaHI2SXQ4aExlbWo0UUFYQUtuSTctQktndW4wWF83RUtkTUpTNVhuV0dFOUZFeVcxOU9EREUyTURoODdQM2NuVjktRVA0ei14NVNmSF9oRVhWYndvdHpNcGl2Zi1vZ29Bdm9FNm5VMzlWejVxZWIxTVlja1FzWURhVjdYaDdpWUJ2elNOa0U?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "title_km": "សិង្ហបុរីដាក់ធនាគារឱ្យប្រុងប្រយ័ត្នខ្ពស់ ក្រោយមានការវាយប្រហារតាមប្រព័ន្ធបច្ចេកវិទ្យានៅទូទាំងពិភពលោក",
+      "title_en": "Singapore Puts Banks on Heightened Alert After Global Cyberattacks",
+      "brief_km": "ប្រទេសសិង្ហបុរីបានដាក់ធនាគារនានាឱ្យស្ថិតក្នុងស្ថានភាពប្រុងប្រយ័ត្នខ្ពស់ ដើម្បីទប់ទល់នឹងការគំរាមកំហែងផ្នែកសុវត្ថិភាពបច្ចេកវិទ្យា។ ការដាក់ឱ្យប្រុងប្រយ័ត្ននេះ បានធ្វើឡើងបន្ទាប់ពីមានការវាយប្រហារនៅទូទាំងពិភពលោកដែលតម្រង់ទិសដៅលើប្រព័ន្ធកុំព្យូទ័រ។ ដោយសារប្រទេសសិង្ហបុរីជាសមាជិកអាស៊ាន ហានិភ័យសុវត្ថិភាពបច្ចេកវិទ្យានៅក្នុងវិស័យធនាគាររបស់ប្រទេសនេះ អាចប៉ះពាល់ដល់សេវាហិរញ្ញវត្ថុនៅទូទាំងអាស៊ីអាគ្នេយ៍។",
+      "brief_en": "Singapore has placed banks on heightened alert to counter cybersecurity threats. The heightened alert follows a series of global attacks targeting computer systems. As Singapore is an ASEAN member, cybersecurity risks in its banking sector can affect financial services across Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "bank building",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1684679674829-fc7b436ec8e8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NHx8YmFuayUyMGJ1aWxkaW5nfGVufDF8MHx8fDE3OTc0OTQwNDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-bank-sign-lit-up-in-the-dark-UENYI2DL1RA?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "POURIA 🦋",
+        "author_page": "https://unsplash.com/@poeti8?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "a bank sign lit up in the dark",
+        "kind": "topic",
+        "words": "bank building",
+        "v": 5
+      },
+      "published": "2026-12-23T07:49:00+00:00"
+    },
+    {
+      "key": "f467d9aa1e",
+      "lang": "en",
+      "title": "China threatens ‘countermeasures’ over US chip curbs",
+      "outlets": 5,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-22T18:19:40+00:00",
+      "first": "2026-12-21T09:21:32+00:00",
+      "refs": [
+        {
+          "source": "Khmer Times",
+          "title": "China threatens ‘countermeasures’ over US chip curbs",
+          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPMnpUdFBYYm5hMWdMcXZhaTZWYUNlMHZ1SmEydVd2Q2t3WnMzTU9kNHhFWl9FWUx0TU5GX3ROa1UxT1BGcVQzclFjaXJzQkZyTG41c0hWcGNERHVuS2FvVW9wckphcnptd3FxcVZxUWJuMUJieHU5MHhnUVZwU3NlSGlUVkhKLWIzVFlVV0tDNEwxZ1Qy?oc=5"
+        },
+        {
+          "source": "Straits Times – Asia",
+          "title": "China threatens countermeasures over US chip export Bill as allies object",
+          "link": "https://www.straitstimes.com/asia/east-asia/china-calls-new-us-chip-export-restrictions-egregious",
+          "snip": "The package awaits Trump’s verdict, while the EU and Netherlands oppose its reach beyond US borders."
+        },
+        {
+          "source": "CNA",
+          "title": "US lawmakers have passed a major bill aimed at tightening export controls on semiconductor chips crucial to AI technology.",
+          "link": "https://t.me/cnalatest/23633",
+          "snip": "China vows to take “resolute measures” if the legislation becomes law. https://cna.asia/4DiYY9m"
+        },
+        {
+          "source": "Bangkok Post – Business",
+          "title": "US lawmakers pass chip export restrictions aimed at China",
+          "link": "https://www.bangkokpost.com/business/general/3376889/us-lawmakers-pass-chip-export-restrictions-aimed-at-china",
+          "snip": "WASHINGTON - US lawmakers unanimously passed a major bill on Monday aimed at tightening export controls on semiconductor chips crucial to AI technology, with Beijing vowing to take \"resolute measures\" if the legislation…"
+        },
+        {
+          "source": "The Jakarta Post",
+          "title": "US Senate passes export-control legislation amid Nvidia concerns",
+          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNcVhTalc1S045anUyM0daNldlU3hCNGROUWJqZUhLRG1mRUlyYTB2Z2VsOXl2XzVHVVM1NjdBOUo4Z1BfT0VoLWhEOUpzMmJCTkVIaWloVHJFYTh1Rk9HSkJFblcwUURvMXRNdGRGVlAzX1JZU0FFS3VVU2pTY0pRSVNXSzJDZENTbnZCelBWMTF3Ri1OamE4eUNvYTVadVJRbTJJdk9pNEJ1eTdhdDZlNVQ4Y1Radw?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": true,
+      "merged": [
+        "2843cace8c",
+        "7dc6f84825",
+        "aa5d218235"
+      ],
+      "updated": "2026-12-22T06:52:00+00:00",
+      "photo_words": "none",
+      "photo_tried": 5,
+      "title_km": "ព្រឹទ្ធសភាអាមេរិកអនុម័តច្បាប់ត្រួតពិនិត្យការនាំចេញ ចំពេលមានការបារម្ភពាក់ព័ន្ធនឹងក្រុមហ៊ុន Nvidia",
+      "title_en": "US Senate Passes Export-Control Legislation Amid Nvidia Concerns",
+      "brief_km": "ព្រឹទ្ធសភាអាមេរិកបានអនុម័តច្បាប់ថ្មីមួយ។ ព្រឹទ្ធសភាអាមេរិក គឺជាសភាជាន់ខ្ពស់នៃរដ្ឋសភាសហរដ្ឋអាមេរិក។ ច្បាប់នេះផ្តោតលើការត្រួតពិនិត្យការនាំចេញ។ ការអនុម័តនេះបានធ្វើឡើង ចំពេលមានការព្រួយបារម្ភពាក់ព័ន្ធនឹងក្រុមហ៊ុន Nvidia (ក្រុមហ៊ុនបច្ចេកវិទ្យារបស់អាមេរិក)។",
+      "brief_en": "The US Senate has passed new legislation. The US Senate is the upper chamber of the United States Congress. The measure focuses on export controls. The approval comes amid concerns regarding Nvidia (a US technology firm).",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-21T11:49:16+00:00"
+    },
     {
       "key": "bd4188fb3c",
       "lang": "km",
@@ -88,8 +472,7 @@
         {
           "source": "Phnom Penh Post",
           "title": "Scam-linked South Korean criminals deported from Cambodia",
-          "link": "https://t.me/thephnompenhpost/35363",
-          "snip": "Forty-six wanted South Korean nationals were returned to their home country on a charter flight last night, December 21, to face an array of charges."
+          "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQQU5PRFRybXR0Nmp5ZFUweEVTT0FfNUpnZTMtN2NnVGdWa1VYa3BNVDVMYnZKLTdnekVWYkJ1a19WSmoxcVhQaEF1alFLZ1l1MkRFSmtqVlJtYVFITXVnLVExTkxUQWcySFo5S1RIT2hqNDFmSjhKS0x4T0dHM1dXdDV6TEtLUnR4RkZucg?oc=5"
         },
         {
           "source": "Khmer Times",
@@ -99,10 +482,10 @@
       ],
       "media": [
         {
-          "type": "photo",
-          "link": "https://t.me/BTVNEWSGlobal/10109",
+          "type": "video",
+          "link": "https://t.me/BTVNEWSGlobal/10122",
           "source": "BTV",
-          "published": "2026-12-22T08:26:06+00:00"
+          "published": "2026-12-22T15:04:59+00:00"
         }
       ],
       "region": "cambodia",
@@ -254,6 +637,64 @@
       "published": "2026-12-21T23:48:56+00:00"
     },
     {
+      "key": "8c3d3d5108",
+      "lang": "en",
+      "title": "Sri Lanka to crack down on visa overstays, illegal tourism business",
+      "outlets": 3,
+      "topics": [
+        "travel"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-22T13:25:00+00:00",
+      "first": "2026-12-22T12:45:45+00:00",
+      "refs": [
+        {
+          "source": "The Star",
+          "title": "Sri Lanka to crack down on visa overstays, illegal tourism business",
+          "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNaUpCQW1rWmhUX2dfeWt6b0RzcWNJTHJlRlhucjJfS045MXk3aHk5YWM4NWNNR1VZSjBtd2lTWEZ3cDRkSm5pZHJpNTNtaVBtd2ktc2xLY21mWkgyM04yeUVlX1E1akFON2x6bTFTa0FVdUdyaTZNZWVZSGdISVBjTUpGM3pURnlKOTZJc1Y2ODJncXVFXzBnRG1LWGEzOTNLaUhZcWd1Nnk4dFRNMmVUNWszd1JOcWtQWDMwRWxwUUJ5MHQ5dGo0Xw?oc=5"
+        },
+        {
+          "source": "CNA Asia",
+          "title": "Sri Lanka to crack down on visa overstays, illegal tourism business",
+          "link": "https://www.channelnewsasia.com/asia/sri-lanka-tourism-crack-down-visa-overstays-cybercrime-6732106",
+          "snip": "The move is part of efforts to improve the sector, boost earnings and reduce cybercrime links, an official said on Tuesday (Dec 22)."
+        },
+        {
+          "source": "Straits Times – Asia",
+          "title": "Sri Lanka to crack down on visa overstays, illegal tourism business",
+          "link": "https://www.straitstimes.com/asia/sri-lanka-to-crack-down-on-visa-overstays-illegal-tourism-business",
+          "snip": "COLOMBO, Dec 22 - Sri Lanka plans to crack down on people who overstay their tourist visas or run illegal tourism businesses as part of efforts to improve the sector, boost earnings and reduce cybercrime links, an…"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": true,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1454496406107-dc34337da8d6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8dG91cmlzdCUyMHBhc3Nwb3J0JTIwY29udHJvbHxlbnwxfDB8fHwxNzk3OTgzNzcyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/passport-booklet-on-top-of-white-paper-gMJ3tFOLvnA?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Nicole Geri",
+        "author_page": "https://unsplash.com/@nicolegeri?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "passport booklet on top of white paper",
+        "kind": "topic",
+        "words": "tourist passport control",
+        "v": 5
+      },
+      "photo_words": "tourist passport control",
+      "photo_tried": 5,
+      "title_km": "ប្រទេសស្រីលង្កាគ្រោងបង្ក្រាបការស្នាក់នៅហួសទិដ្ឋាការ និងអាជីវកម្មទេសចរណ៍ខុសច្បាប់",
+      "title_en": "Sri Lanka to Crack Down on Visa Overstays and Illegal Tourism Businesses",
+      "brief_km": "មន្ត្រីម្នាក់បានថ្លែងនៅថ្ងៃអង្គារ ថ្ងៃទី២២ ខែធ្នូ ថា ប្រទេសស្រីលង្កាគ្រោងនឹងបង្ក្រាបលើអ្នកដែលស្នាក់នៅហួសកាលកំណត់នៃទិដ្ឋាការទេសចរណ៍ និងអ្នកបើកអាជីវកម្មទេសចរណ៍ខុសច្បាប់។ ប្រទេសស្រីលង្កា គឺជាប្រទេសកោះមួយស្ថិតនៅក្នុងតំបន់អាស៊ីខាងត្បូង។ អាជ្ញាធរមានគោលបំណងកែលម្អវិស័យទេសចរណ៍របស់ប្រទេស តាមរយៈវិធានការច្បាប់ទាំងនេះ។ វិធានការនេះក៏ត្រូវបានធ្វើឡើងដើម្បីបង្កើនចំណូលពីវិស័យទេសចរណ៍ផងដែរ។ បន្ថែមពីនេះ អាជ្ញាធរស្វែងរកការកាត់បន្ថយការផ្សារភ្ជាប់រវាងសកម្មភាពទេសចរណ៍ខុសច្បាប់ និងបទល្មើសតាមប្រព័ន្ធអ៊ីនធឺណិត។",
+      "brief_en": "Sri Lanka plans to crack down on people overstaying tourist visas and operating illegal tourism businesses, an official said on Tuesday, Dec 22. Sri Lanka is an island nation located in South Asia. The authorities aim to improve the country's tourism sector through these measures. The move is also intended to boost earnings from the tourism industry. Additionally, officials seek to reduce links between illegal tourism activities and cybercrime.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-22T23:49:12+00:00"
+    },
+    {
       "key": "cbd5f22913",
       "lang": "en",
       "title": "Singapore: MAS keeps policy on hold as AI boom underpins growth, says HSBC",
@@ -282,8 +723,8 @@
       "media": [],
       "region": "asia",
       "global": false,
-      "bg_km": "អាជ្ញាធររូបិយវត្ថុសិង្ហបុរី (MAS) គឺជាធនាគារកណ្តាល និងជាស្ថាប័នគ្រប់គ្រងវិស័យហិរញ្ញវត្ថុរបស់ប្រទេសសិង្ហបុរី។",
-      "bg_en": "The Monetary Authority of Singapore (MAS) is Singapore's central bank and financial regulatory authority.",
+      "photo_words": "none",
+      "photo_tried": 5,
       "title_km": "MAS រក្សាគោលនយោបាយរូបិយវត្ថុនៅដដែល ខណៈការកើនឡើងនៃ AI ជួយទ្រទ្រង់កំណើនសេដ្ឋកិច្ចសិង្ហបុរី",
       "title_en": "Singapore's MAS Keeps Monetary Policy on Hold as AI Boom Underpins Growth, HSBC Says",
       "brief_km": "អាជ្ញាធររូបិយវត្ថុសិង្ហបុរី (MAS) បានសម្រេចរក្សាគោលនយោបាយរូបិយវត្ថុរបស់ខ្លួនឱ្យនៅដដែល។ អាជ្ញាធររូបិយវត្ថុសិង្ហបុរី (MAS) គឺជាធនាគារកណ្តាល និងជាស្ថាប័នគ្រប់គ្រងវិស័យហិរញ្ញវត្ថុរបស់ប្រទេសសិង្ហបុរី។ ធនាគារ HSBC បានឱ្យដឹងថា ការកើនឡើងយ៉ាងឆាប់រហ័សនៃបច្ចេកវិទ្យាប្រាជ្ញាសិប្បនិម្មិត (AI) កំពុងជួយទ្រទ្រង់កំណើនសេដ្ឋកិច្ចរបស់ប្រទេសសិង្ហបុរី។ ដោយសារសិង្ហបុរីជាសមាជិកអាស៊ាន និងជាមជ្ឈមណ្ឌលហិរញ្ញវត្ថុក្នុងតំបន់ ស្ថិរភាពសេដ្ឋកិច្ចរបស់ប្រទេសនេះអាចជួយទ្រទ្រង់ដល់ការពាណិជ្ជកម្ម និងសកម្មភាពធុរកិច្ចនៅទូទាំងតំបន់អាស៊ីអាគ្នេយ៍។",
@@ -291,63 +732,6 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "photo_words": "none",
-      "photo_tried": 5,
-      "published": "2026-12-22T23:49:12+00:00"
-    },
-    {
-      "key": "8c3d3d5108",
-      "lang": "en",
-      "title": "Sri Lanka to crack down on visa overstays, illegal tourism business",
-      "outlets": 2,
-      "topics": [
-        "travel"
-      ],
-      "countries": [],
-      "official": false,
-      "latest": "2026-12-22T12:45:45+00:00",
-      "first": "2026-12-22T12:45:45+00:00",
-      "refs": [
-        {
-          "source": "CNA Asia",
-          "title": "Sri Lanka to crack down on visa overstays, illegal tourism business",
-          "link": "https://www.channelnewsasia.com/asia/sri-lanka-tourism-crack-down-visa-overstays-cybercrime-6732106",
-          "snip": "The move is part of efforts to improve the sector, boost earnings and reduce cybercrime links, an official said on Tuesday (Dec 22)."
-        },
-        {
-          "source": "Straits Times – Asia",
-          "title": "Sri Lanka to crack down on visa overstays, illegal tourism business",
-          "link": "https://www.straitstimes.com/asia/sri-lanka-to-crack-down-on-visa-overstays-illegal-tourism-business",
-          "snip": "COLOMBO, Dec 22 - Sri Lanka plans to crack down on people who overstay their tourist visas or run illegal tourism businesses as part of efforts to improve the sector, boost earnings and reduce cybercrime links, an…"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": true,
-      "bg_km": "ប្រទេសស្រីលង្កា គឺជាប្រទេសកោះមួយស្ថិតនៅក្នុងតំបន់អាស៊ីខាងត្បូង។",
-      "bg_en": "Sri Lanka is an island nation located in South Asia.",
-      "title_km": "ប្រទេសស្រីលង្កាគ្រោងបង្ក្រាបការស្នាក់នៅហួសទិដ្ឋាការ និងអាជីវកម្មទេសចរណ៍ខុសច្បាប់",
-      "title_en": "Sri Lanka to Crack Down on Visa Overstays and Illegal Tourism Businesses",
-      "brief_km": "មន្ត្រីម្នាក់បានថ្លែងនៅថ្ងៃអង្គារ ថ្ងៃទី២២ ខែធ្នូ ថា ប្រទេសស្រីលង្កាគ្រោងនឹងបង្ក្រាបលើអ្នកដែលស្នាក់នៅហួសកាលកំណត់នៃទិដ្ឋាការទេសចរណ៍ និងអ្នកបើកអាជីវកម្មទេសចរណ៍ខុសច្បាប់។ ប្រទេសស្រីលង្កា គឺជាប្រទេសកោះមួយស្ថិតនៅក្នុងតំបន់អាស៊ីខាងត្បូង។ អាជ្ញាធរមានគោលបំណងកែលម្អវិស័យទេសចរណ៍របស់ប្រទេស តាមរយៈវិធានការច្បាប់ទាំងនេះ។ វិធានការនេះក៏ត្រូវបានធ្វើឡើងដើម្បីបង្កើនចំណូលពីវិស័យទេសចរណ៍ផងដែរ។ បន្ថែមពីនេះ អាជ្ញាធរស្វែងរកការកាត់បន្ថយការផ្សារភ្ជាប់រវាងសកម្មភាពទេសចរណ៍ខុសច្បាប់ និងបទល្មើសតាមប្រព័ន្ធអ៊ីនធឺណិត។",
-      "brief_en": "Sri Lanka plans to crack down on people overstaying tourist visas and operating illegal tourism businesses, an official said on Tuesday, Dec 22. Sri Lanka is an island nation located in South Asia. The authorities aim to improve the country's tourism sector through these measures. The move is also intended to boost earnings from the tourism industry. Additionally, officials seek to reduce links between illegal tourism activities and cybercrime.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "tourist passport control",
-      "photo_tried": 5,
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1454496406107-dc34337da8d6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8dG91cmlzdCUyMHBhc3Nwb3J0JTIwY29udHJvbHxlbnwxfDB8fHwxNzk3OTgzNzcyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/passport-booklet-on-top-of-white-paper-gMJ3tFOLvnA?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Nicole Geri",
-        "author_page": "https://unsplash.com/@nicolegeri?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "passport booklet on top of white paper",
-        "kind": "topic",
-        "words": "tourist passport control",
-        "v": 5
-      },
       "published": "2026-12-22T23:49:12+00:00"
     },
     {
@@ -778,69 +1162,6 @@
       "published": "2026-12-22T07:48:59+00:00"
     },
     {
-      "key": "f467d9aa1e",
-      "lang": "en",
-      "title": "US lawmakers pass chip export restrictions aimed at China",
-      "outlets": 4,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "official": false,
-      "latest": "2026-12-22T06:45:00+00:00",
-      "first": "2026-12-21T09:21:32+00:00",
-      "refs": [
-        {
-          "source": "CNA",
-          "title": "US lawmakers have passed a major bill aimed at tightening export controls on semiconductor chips crucial to AI technology.",
-          "link": "https://t.me/cnalatest/23633",
-          "snip": "China vows to take “resolute measures” if the legislation becomes law. https://cna.asia/4DiYY9m"
-        },
-        {
-          "source": "Bangkok Post – Business",
-          "title": "US lawmakers pass chip export restrictions aimed at China",
-          "link": "https://www.bangkokpost.com/business/general/3376889/us-lawmakers-pass-chip-export-restrictions-aimed-at-china",
-          "snip": "WASHINGTON - US lawmakers unanimously passed a major bill on Monday aimed at tightening export controls on semiconductor chips crucial to AI technology, with Beijing vowing to take \"resolute measures\" if the legislation…"
-        },
-        {
-          "source": "The Jakarta Post",
-          "title": "US Senate passes export-control legislation amid Nvidia concerns",
-          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNcVhTalc1S045anUyM0daNldlU3hCNGROUWJqZUhLRG1mRUlyYTB2Z2VsOXl2XzVHVVM1NjdBOUo4Z1BfT0VoLWhEOUpzMmJCTkVIaWloVHJFYTh1Rk9HSkJFblcwUURvMXRNdGRGVlAzX1JZU0FFS3VVU2pTY0pRSVNXSzJDZENTbnZCelBWMTF3Ri1OamE4eUNvYTVadVJRbTJJdk9pNEJ1eTdhdDZlNVQ4Y1Radw?oc=5"
-        },
-        {
-          "source": "Straits Times – Asia",
-          "title": "China calls new US chip export restrictions ‘egregious’",
-          "link": "https://www.straitstimes.com/asia/east-asia/china-calls-new-us-chip-export-restrictions-egregious",
-          "snip": "Beijing vowed to take countermeasures."
-        }
-      ],
-      "media": [
-        {
-          "type": "photo",
-          "link": "https://t.me/cnalatest/23633",
-          "source": "CNA",
-          "published": "2026-12-22T00:12:24+00:00"
-        }
-      ],
-      "region": "asia",
-      "global": true,
-      "merged": [
-        "2843cace8c",
-        "7dc6f84825"
-      ],
-      "updated": "2026-12-22T06:52:00+00:00",
-      "photo_words": "none",
-      "photo_tried": 5,
-      "title_km": "ព្រឹទ្ធសភាអាមេរិកអនុម័តច្បាប់ត្រួតពិនិត្យការនាំចេញ ចំពេលមានការបារម្ភពាក់ព័ន្ធនឹងក្រុមហ៊ុន Nvidia",
-      "title_en": "US Senate Passes Export-Control Legislation Amid Nvidia Concerns",
-      "brief_km": "ព្រឹទ្ធសភាអាមេរិកបានអនុម័តច្បាប់ថ្មីមួយ។ ព្រឹទ្ធសភាអាមេរិក គឺជាសភាជាន់ខ្ពស់នៃរដ្ឋសភាសហរដ្ឋអាមេរិក។ ច្បាប់នេះផ្តោតលើការត្រួតពិនិត្យការនាំចេញ។ ការអនុម័តនេះបានធ្វើឡើង ចំពេលមានការព្រួយបារម្ភពាក់ព័ន្ធនឹងក្រុមហ៊ុន Nvidia (ក្រុមហ៊ុនបច្ចេកវិទ្យារបស់អាមេរិក)។",
-      "brief_en": "The US Senate has passed new legislation. The US Senate is the upper chamber of the United States Congress. The measure focuses on export controls. The approval comes amid concerns regarding Nvidia (a US technology firm).",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-21T11:49:16+00:00"
-    },
-    {
       "key": "a04092bdb5",
       "lang": "en",
       "title": "\"The City of Fog\" Highlights Plight of Migrant Workers in South Korea",
@@ -1104,7 +1425,7 @@
         {
           "source": "The Jakarta Post",
           "title": "Weather agency seeds clouds hoping to limit floods, landslides - Society",
-          "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxORDJrNG5JU0Y4XzhYYm1PRGJtSzg5bXNOMUVaVTNua0JkSzUwdWNuLXRkc3lKSk50Qmh4VzlSQmFTX1EyYkRSWjVzcDlzSXZDRnBkeWh4VGtXeW5vQThsWV9NZU1DWEhfWW1YTnlLR3Z5bUtkdXRzWkhlT0hnek9yc2ZMSTdfYkoyWDFMNG1yMjluTFh1U1dMNzdqVG5CYnRYb3FBUnVMQlN5RHRlOGR5dl90WXhuX3B2Z3BiQVZKU0Q4NlZvaGp6Y0F4NTJab1d2LWdiWlNUUzRnd1ZjTi0tbE5OeU1za1gzcmY3QVh2WQ?oc=5"
+          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQYkpkaDJ4My1mUVFhYWxHQS1VX3JYZlMwUl9CUlNFSEg5VVNTQzlVOS1PanY1S01MUlljUDdMQWpuUG9tZmFnY2pkOEdnUG9LNnZoc3U2eGJtZlE3Z0dGVGNsb2lnM1RJQnRmSmtkdlVqS2hpSUI2czdVa293dUw1QjJiNDFkb0diQ0h6bG1XZU9YeFU3NXkta0k5VkdUN0pTRXFIa19pVVlYOU9HNHUwelpCSQ?oc=5"
         },
         {
           "source": "Straits Times – Asia",
@@ -1196,12 +1517,10 @@
       "outlets": 3,
       "topics": [
         "economy",
-        "useful",
-        "people"
+        "useful"
       ],
       "countries": [
-        "thailand",
-        "myanmar"
+        "thailand"
       ],
       "official": false,
       "latest": "2026-12-21T18:12:36+00:00",
@@ -9233,482 +9552,7 @@
       "published": "2026-12-09T23:48:53+00:00",
       "photo_tried": 5,
       "photo_words": "none"
-    },
-    {
-      "key": "65698c78c0",
-      "lang": "en",
-      "title": "Fed expected to raise rates as inflation bites",
-      "outlets": 4,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "official": false,
-      "latest": "2026-12-09T07:45:00+00:00",
-      "first": "2026-12-06T21:03:57+00:00",
-      "refs": [
-        {
-          "source": "Borneo Bulletin",
-          "title": "Fed expected to raise rates as inflation bites",
-          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxORlU2VHNEUHFLaTREb3ZaUVhvZHZDUzYtd3FuVEpZZEN4cVExWE5yc19pN0RoVDBOQ0phNHhIUDg1d2dpdVVTdmM2RTdmUEdSN2hQbklNOWJqYUNoSWVWSHVtTEN3ZFFfQW5kUkxyTHc3ejczNTBmaGdMc2NXMWd3bl9sWQ?oc=5"
-        },
-        {
-          "source": "Straits Times – Business",
-          "title": "US Federal Reserve expected to raise rates as inflation bites",
-          "link": "https://www.straitstimes.com/business/us-federal-reserve-expected-to-raise-rates-as-inflation-bites",
-          "snip": "The central bank’s Federal Open Market Committee will begin a two-day meeting on Dec 8."
-        },
-        {
-          "source": "Bangkok Post – Business",
-          "title": "US Fed expected to raise rates in battle against sustained inflation",
-          "link": "https://www.bangkokpost.com/business/general/3369314/us-fed-expected-to-raise-rates-in-battle-against-sustained-inflation",
-          "snip": "WASHINGTON — United States Federal Reserve (Fed) policymakers will conclude a key interest-rate-setting meeting on Wednesday, with markets overwhelmingly expecting them to resume raising rates to battle stubbornly high…"
-        },
-        {
-          "source": "CNA Business",
-          "title": "US Fed expected to raise rates in battle against sustained inflation",
-          "link": "https://www.channelnewsasia.com/world/federal-reserve-expected-raise-rates-sustained-inflation-6647966",
-          "snip": "Stubborn inflation and strong growth put the Federal Reserve on track to raise US interest rates by 25 basis points on Wednesday."
-        }
-      ],
-      "media": [],
-      "region": "western",
-      "global": true,
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1631511258193-252ab3da6b8b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Nnx8Y2FsY3VsYXRvciUyMG1vbmV5JTIwZmluYW5jZXxlbnwxfDB8fHwxNzk2NjMwMDA3fDA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/a-calculator-pen-and-money-on-a-table-X4VwfPzy_2o?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Sasun Bughdaryan",
-        "author_page": "https://unsplash.com/@sasun1990?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "a calculator, pen, and money on a table",
-        "kind": "topic",
-        "words": "calculator money finance",
-        "v": 5
-      },
-      "photo_words": "calculator money finance",
-      "photo_tried": 5,
-      "title_km": "ធនាគារកណ្តាលអាមេរិក ត្រូវបានរំពឹងថានឹងដំឡើងអត្រាការប្រាក់ នៅពេលអតិផរណាកំពុងជះឥទ្ធិពល",
-      "title_en": "US Federal Reserve Expected to Raise Rates as Inflation Bites",
-      "brief_km": "ធនាគារកណ្តាលអាមេរិក ត្រូវបានរំពឹងថានឹងដំឡើងអត្រាការប្រាក់ នៅពេលដែលអតិផរណាកំពុងជះឥទ្ធិពល។ គណៈកម្មាធិការទីផ្សារចំហសហព័ន្ធរបស់ធនាគារកណ្តាលនេះ នឹងចាប់ផ្តើមការប្រជុំរយៈពេលពីរថ្ងៃនៅថ្ងៃទី ៨ ខែធ្នូ។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់ណាមួយមកកាន់កម្ពុជា ឬតំបន់អាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
-      "brief_en": "The US Federal Reserve is expected to raise interest rates as inflation bites. The central bank's Federal Open Market Committee will begin a two-day meeting on Dec 8. No direct link to Cambodia or Southeast Asia has been reported yet.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-07T07:48:50+00:00",
-      "merged": [
-        "2cb704e366"
-      ],
-      "updated": "2026-12-09T07:45:00+00:00"
-    },
-    {
-      "key": "9d9e3fc0e5",
-      "lang": "en",
-      "title": "What is Physical Gold Token, the newest DBS offering for Singapore customers?",
-      "outlets": 8,
-      "topics": [
-        "invest"
-      ],
-      "countries": [
-        "singapore"
-      ],
-      "official": false,
-      "latest": "2026-12-09T07:25:15+00:00",
-      "first": "2026-12-08T07:05:00+00:00",
-      "refs": [
-        {
-          "source": "Connected to India",
-          "title": "What is Physical Gold Token, the newest DBS offering for Singapore customers?",
-          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQeWQwa1VXREk4Y2ZGRE9pLWVuQzJwdXFvdlltRjhXR1hIc0ExS0x3WGhSeXJ1QVFMdFltb1hjZFFqbE1UX3JkRC1Ld0pKM1N5N2pGam1sRkRYbXdIdkFwbjZEUzU4bk1IUzNlRW9wUk5Oa3JFa2p2U1YyeDBHVDRiYkFSZ2JDM2NPbVMyZDdCaDZBV0h5SGdiUGtpb3didWZrSGxWTTZHMHpNZ09BR3c?oc=5"
-        },
-        {
-          "source": "Crypto Briefing",
-          "title": "DBS becomes first Singapore bank to offer tokenized physical gold",
-          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1CcVlGOXBCcHJGdU9zalRhckU3dzEyM0NuZDQ2MTl4SkxNYjYzRzFyREp3WlIwZU9naVg0WnhkZWI1elZib2MxZlEyMEo3THhUdHh3REt1Wm13bUJUOTdNV1ZZalBlUQ?oc=5"
-        },
-        {
-          "source": "AsiaOne.com",
-          "title": "DBS becomes Singapore's first bank to roll out tokenised physical gold, with investments starting from 1g",
-          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9OaFhjVng1ZmhRUks0ZG9DNExzVU9fWXVlMWJBUW05U3JWQWhDNnRDNTBTOEMtZlNvYm00SVZNUnZSUVpHYmpuYjJFcWhOakJPQTBibHlKRmllN29GNEFmN3Nnbld5cXkwTF9SRGpIczZPdWp2Tmc?oc=5"
-        },
-        {
-          "source": "CoinMarketCap",
-          "title": "DBS Launches Tokenized Physical Gold for Singapore Retail",
-          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQQUFPRTQ5eERjS0RPdm94c3lWSzNnM1d6Y3FQVjMyQXV6RGFGNnpoZEVPbjlDUHdMdUZ1SHhXMy1QcWVhQi1xZFRFWS1haXF2cU5EX1c2c3hjQVQ5dzljazA3N1BzNXhPWnhwRFdmZGpLbnpoUjhBTkFCLUs4LUkyTDFQSFpPbHNtcDRKeWpNNVhGNExiMjVBLWRJZw?oc=5"
-        },
-        {
-          "source": "PrimeXBT",
-          "title": "DBS Launches Tokenized Physical Gold for Singapore Retail Investors",
-          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOeWUtaXZWZGNPNEZqWjZES3JOWkpRaGZSbmJkYTM2Y1A1ci1qVzFlb2wzYk5jNHFoTEFRdDVWMmFTMm9LanNXQ3FsZnJHR0I1UjJPMUhlZmxWWlNTSGh4NXdrbmpoRlhXTkhaay1WcGIwUEllMVFCZVJ6R2NUSE9Rd1hTbFV1Q19reXE2c19XeXNxZDl4SDMwNG1B?oc=5"
-        },
-        {
-          "source": "Straits Times – Business",
-          "title": "DBS Bank launches tokenised physical gold in Singapore, starting from 1g",
-          "link": "https://www.straitstimes.com/business/dbs-bank-launches-tokenised-physical-gold-in-singapore-starting-from-1g",
-          "snip": "From Dec 8, DBS said that the Physical Gold Tokens can be bought and sold from a minimum of 1g."
-        },
-        {
-          "source": "Crypto News",
-          "title": "DBS launches tokenized physical gold for retail investors in Singapore",
-          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNcGs2dUk5NkVKRVFSTnpWNHAtZjMyT1FjQUNObjcyci1KTURGZWcwNVZKQko1OVJya1BIXzJkUHRObjBKenRiYVZyMjBhYXJGWDh0RGV5WmJwTUJfZWZfOGg1UnlYcWJYeEt2Wml0UEF6Z2Rjb1FvODk4OTMwNFJpa1hKSDdUVXpQZUtQeTVrLUd2eGlaWEE?oc=5"
-        },
-        {
-          "source": "The Business Times",
-          "title": "DBS launches tokenised physical gold in Singapore, starting from 1 gram",
-          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxONHFBN1BTbW5lWEFQeUVpUHNWb0hick5sMkNRMHZFU0Jxa3NpWGR2RGV0b2VOeEp0RWx5RTRab3pTN2RONkZwVWVEQVhGQW9GYnV5RzhKRDZNbHNDbUt1TDZxNTE2OXp4Ri1pWVBLVTF3QVI3MHh5T0VueHZPRjByTUwzQjRhMjBSTjhDU0wyMFViSXpSUXpSeVJISlNwR0lBWEtoOFpJcENUX25JamtOVlhXcw?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "merged": [
-        "207a7fe0c4",
-        "6f62ce1f6f"
-      ],
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1643656351603-39d13c8826d0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NXx8Z29sZCUyMGJhciUyMHNtYXJ0cGhvbmV8ZW58MXwwfHx8MTc5NjcxNjQxNHww&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/three-gold-bars-stacked-on-top-of-each-other-XHikIfxVZdY?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Scottsdale Mint",
-        "author_page": "https://unsplash.com/@scottsdalemint?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "three gold bars stacked on top of each other",
-        "kind": "topic",
-        "words": "gold bar smartphone",
-        "v": 5
-      },
-      "photo_words": "gold bar smartphone",
-      "photo_tried": 5,
-      "title_km": "ធនាគារ DBS ដាក់ឱ្យដំណើរការការជួញដូរមាសរូបវន្តបែបថូខិនដំបូងគេនៅសិង្ហបុរី",
-      "title_en": "DBS launches Singapore's first tokenised physical gold",
-      "brief_km": "ធនាគារ DBS បានចាប់ផ្តើមដាក់លក់មាសរូបវន្តបែបថូខិនដំបូងគេនៅសិង្ហបុរី សម្រាប់អ្នកវិនិយោគតាមរយៈកម្មវិធី Digibank app របស់ខ្លួន។ ចាប់ពីថ្ងៃ Dec 8 ថូខិនមាសរូបវន្តទាំងនេះ អាចទិញ និងលក់បានចាប់ពីទំហំអប្បបរមា 1g។ បរិមាណបន្ថែម គឺមានជាកម្រិតកើនឡើង 0.01g។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់សម្រាប់ប្រជាជននៅកម្ពុជា ឬក្នុងតំបន់នៅឡើយទេ។",
-      "brief_en": "DBS Bank has launched Singapore's first tokenised physical gold for investors via its Digibank app. From Dec 8, these Physical Gold Tokens can be bought and sold starting from a minimum of 1g. Additional amounts are available in increments of 0.01g. There is no direct link reported yet for people in Cambodia or the region.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-08T07:48:53+00:00"
-    },
-    {
-      "key": "78751daed4",
-      "lang": "en",
-      "title": "Vietnam Fast-Tracks $920 Million Trump Tower in Hanoi as Us Tariff Talks Continue",
-      "outlets": 8,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "vietnam"
-      ],
-      "official": false,
-      "latest": "2026-12-09T06:52:43+00:00",
-      "first": "2026-12-08T06:41:00+00:00",
-      "refs": [
-        {
-          "source": "Kiripost",
-          "title": "Vietnam Fast-Tracks $920 Million Trump Tower in Hanoi as Us Tariff Talks Continue",
-          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNMHdYRjRGUkwtLXdhRGNTWWhFdENHSy1VLTU4NldOR3J0WVA3aUNBQmMwalR5VkJ3Wm56QjRNM1pmUF9TWXNPQzZScWM0dFBELVF4STZ6T2FRS1hYYTZEMzc4bHZUdGhNSF9RbndJOHY1eEV1dTVGM2FVeEgyTEMtV2lWeEJUQ1ZKTmRybTh3YkhFQ0duQ0dSSlJwb2gtcXM4bnBuUU45UTJpdVlEVmMw?oc=5"
-        },
-        {
-          "source": "NBC News",
-          "title": "Vietnam fast-tracks $920 million Trump Tower in Hanoi as U.S. tariff talks continue",
-          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNeFRzQUp2S280WlV1SVN2UkRtNWFqaldhV21zYU9Cc2lKU1lPdmMxSWY4Q3c5ck93WEdTZ0l1NnRvcm1JZjFzTW1HWGR3QUVMajNOZzdrTnQ3U28zbzlKdHMxZGZqeWp3V2xSV2RKXzZuVTFWMDZoLTBNWmtCZjZjaEZhTzE2NTJaeklwRzd6LW94UEZWNk4wX1BZMFd1SWN6R2lwaWRzb2FPbDJUUk4teA?oc=5"
-        },
-        {
-          "source": "The Sun Chronicle",
-          "title": "Vietnam fast-tracks $920 million Trump Tower in Hanoi as US tariff talks continue",
-          "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxPUVpLUThXQ21vVl80ZGN5alpDYVo5MGNNbmRDY1BQZE1aNmZxd0tvbFlHdHhuaFVPNmxqdlJCLVI5YUlfcVNrR2tuUDlDS2dzSWRMQ0tGUHM0ejVidUl1NHhNZDFCV1ZFZnZDUF9SLTZRSVc5UHd6YTZEamh0T0pfSkxLV0VoZzZ4cEFwd0hCcnRteVBpdWJvMmJEZnlYWld2ZzhhcUxicmROeDJyaktrcFRZWFplNm1lR1E1WlNsY1hYdmdYbExLQXp0blp6ZldWWjRReVl3UGFwWFpyODIwYldxYjRJRVpiMGtFaGltMS0tT3RTZGhPc2F4X2dUMnEt?oc=5"
-        },
-        {
-          "source": "Audacy",
-          "title": "Vietnam fast-tracks $920 million Trump Tower in Hanoi as US tariff talks continue",
-          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNdE4wY1VMNExkdHlITExfcU4tYmVic2s0RUN3TGg2cTBKcUU3WU1UQWRlMmNfNG9KT3lIcXUtMUZzWndjaGJUTVhjeEdOdlFLdXhFNVZzYnRneVBCcll0X09ZV2hpS2JJZXdtUGoxNWJsNXVncE5GLUJiX0NYTVV3ZnhxQWRucnlhQWt0dEpBMTlNVzVxd3Bua1FMdXNLdVlON3VpSWpyZ2ZuTWl3ekhr?oc=5"
-        },
-        {
-          "source": "Scripps News",
-          "title": "Vietnam fast-tracks $920M Trump Tower in Hanoi as US tariff talks continue",
-          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPS294cWsxUEJsR3ZYdTF5MFlMdTZWUnFKZk92WG9pTkpsMFRCN2N5Yk9NYnZxb05TNWlxRXdqSWNaRVZEdEJSRDRmX1ZWNFgtRkNDMTRQdTVCQmtlRFdBRE9vYl9nTFRSX2RYd1RGTEg5R1BCTUtGLVZPZjVwWUkzVzBwYjhURXAwdHdjeklKeFhyTXhPWDFLRGI1UGJKeTZteERvMmlFSFV6am9Kc3BtcVp3?oc=5"
-        },
-        {
-          "source": "Forbes",
-          "title": "What To Know About Trump Tower Hanoi—And How It Relates To Tariffs",
-          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPOUY4TmhEd2FkNzZURmJzbEVNa3BfSlBEMHlBdTVMMDNqSmhVN0RKaVpGU1hTYlNoRkJKNGNodTY4bzc2LTl3bnBZdjlzQ05EeWhOcW5wVV9tNjBSY0luZENoRU4zaWZFNk1nYmFGRHAxZEMzZFdBYVFYRTN2Z0tkMER1OTZGVm9zbUE4V0FkclJILXlIaFc0MEhadzEtaG1xSFUxVHk1R2QwOGkwZHp6UDBGMFRydC1yR3Z4dzB0TFo?oc=5"
-        },
-        {
-          "source": "NOTUS",
-          "title": "Vietnam Fast-Tracks Trump Tower in Hanoi After U.S. Tariff Threat",
-          "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNUjU2X2VuMkRNRURFRDlpaW9Mb2c0WXZSZDBZVHFpamp5eFl2eHFGNEdQTUI4cHdRMUZ5Xzg0UVVqNjdVaGNRU1FFVzc0Z05oa1BLbm50eEZaY3NjeXVmdC1zNVVVdDl5VDB5S3VfTEVtem41NllMWTZnbFFqQUtxdWJXdTdROGZOYjREbFdLY19LcEdiVVQ4S0ZjUEtFY3RY?oc=5"
-        },
-        {
-          "source": "Stuff",
-          "title": "Vietnam fast-tracks US$920M Trump Tower in Hanoi as US tariff talks continue",
-          "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOaUI5cEVvX2pzNU1pblBZY0N2WVpZUW13VHphV2NsakwyNjlUaWxTOGtXaEFXVWxkRXBLZGdkQXBXYzFWamllRU5xOVhWR2RiNm1rcTAzOUJOSllkR1lkYUptNEJzNVhHSUt3OEdZVW9pOVRkeWJFWkZOLXY5b1IzcThLeThlSHQ2MHZPUW1XUEVOZU5TYzNwN1JUaGpmcjN5?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "merged": [
-        "8f24133d70",
-        "eb2e4ee024"
-      ],
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1758967458314-4bbbb2f3152d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8Y2l0eSUyMHNreXNjcmFwZXJ8ZW58MXwwfHx8MTc5NjcxNjQwOHww&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/dense-cityscape-with-tall-buildings-at-dusk-lfXq-zbF-RU?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "NIR HIMI",
-        "author_page": "https://unsplash.com/@nirhimi?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "Dense cityscape with tall buildings at dusk",
-        "kind": "topic",
-        "words": "city skyscraper",
-        "v": 5
-      },
-      "photo_words": "city skyscraper",
-      "photo_tried": 5,
-      "title_km": "វៀតណាមរៀបចំផែនការសាងសង់អាគារ Trump Tower តម្លៃ 919 លានដុល្លារ ក្នុងពេលចរចាពន្ធជាមួយសហរដ្ឋអាមេរិក",
-      "title_en": "Vietnam Plans $919 Million Trump Tower in Hanoi Amid U.S. Tariff Talks",
-      "brief_km": "ប្រទេសវៀតណាមបានបង្ហាញផែនការសាងសង់អាគារ Trump Tower កម្ពស់ 360 ម៉ែត្រ និងមាន 86 ជាន់ នៅទីក្រុងហាណូយ ក្នុងតម្លៃប៉ាន់ស្មាន 919 លានដុល្លារអាមេរិក (23.87 ទ្រីលានដុង, 700 លានផោន ឬ 15.9 ប៊ីលានរ៉ង់)។ គម្រោងនេះអាចធ្វើឱ្យអាគារនេះក្លាយជាអាគារខ្ពស់ជាងគេមួយនៅក្នុងទីក្រុង។ វៀតណាមបានជំរុញផែនការនេះក្នុងអំឡុងពេលចរចាពន្ធ ដើម្បីស្វែងរកលក្ខខណ្ឌពន្ធដ៏ប្រពៃ ក្នុងពេលមានការគំរាមកំហែងពន្ធ 35% ពីសហរដ្ឋអាមេរិក។ មិនទាន់មានការរាយការណ៍អំពីទំនាក់ទំនងផ្ទាល់សម្រាប់ប្រជាជននៅកម្ពុជា ឬអាស៊ីអាគ្នេយ៍នៅឡើយទេ។",
-      "brief_en": "Vietnam has unveiled plans to build an 86-story, 360-meter Trump Tower in Hanoi at an estimated cost of US$919 million (VND23.87 trillion, £700m, or R15.9bn). The project could potentially make it one of the city's tallest buildings. Vietnam is advancing this proposal during tariff talks to seek favorable terms amid a 35% U.S. tariff threat. There is no direct link to Cambodia or the region reported yet.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-08T07:48:53+00:00"
-    },
-    {
-      "key": "5a982e57d3",
-      "lang": "en",
-      "title": "Angkor Botanical Garden lights up for night-time visitors",
-      "outlets": 3,
-      "topics": [
-        "travel"
-      ],
-      "countries": [],
-      "official": false,
-      "latest": "2026-12-09T05:23:00+00:00",
-      "first": "2026-12-08T07:51:12+00:00",
-      "refs": [
-        {
-          "source": "The Star",
-          "title": "Angkor Botanical Garden lights up for night-time visitors",
-          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNaXQteTFJOWUtNlA2RVNLeTlJRHJDa3NNR3hkLU1xazNHQTkwRnR2VnFOeGpOVzZ3NnMxUjQ5ZVdPTnY0eHhzYWNVaFJSRzdvR2ZkS1pLdjhhRG9EMmoxN29aejVsYmxuaGM5QzdtdGtlVnItLTZwY1NaaDJsOFZFZ19WUlhHRTFzd0RiTWZHYXZ6ZFBtamE4b0g1VmRLZTBQNVpTbDI5YXdJTFVUQlFxQVdlVDNTbUVoWWRqSw?oc=5"
-        },
-        {
-          "source": "គណបក្សប្រជាជនកម្ពុជា",
-          "title": "APSARA National Authority Launches Night Lighting System at Angkor Botanical Garden to Boost Tourism",
-          "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFB3MmZaS0dfTVI2dElfMG9LWXV3SXNWVEtuc1l1bXJfNzhjUEdwQnIyRlAxUEp3OFBpLW1RQ3ZNNGI4cHpyV09SQzFEWmJnel8wS0E?oc=5"
-        },
-        {
-          "source": "Phnom Penh Post",
-          "title": "Angkor Botanical Garden lights up for night-time visitors",
-          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNRWxRS2xaV1hlbmpWTndZWldYR2VjVjctYmMyN2t5MWh5T2xTVmRHTHhVdjBaekZWcGZvaHhzNTFxa3BfWFJWQTF4a3F3MzNpOHg3aDQ1OTJWYk1aMVByZmFnaHkxY3RJX1hGVHRTS0h0QjRwSkRJSE5oYk9mOEFRdlA3QmtiTXhhMUEtSE11MkIxOTJMX2Z5cQ?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "western",
-      "global": true,
-      "merged": [
-        "a02ad3e392"
-      ],
-      "photo_words": "none",
-      "photo_tried": 5,
-      "title_km": "អាជ្ញាធរជាតិអប្សរាដាក់ឱ្យប្រើប្រាស់ប្រព័ន្ធភ្លើងបំភ្លឺនាពេលរាត្រីនៅសួនរុក្ខជាតិអង្គរ",
-      "title_en": "APSARA National Authority Launches Night Lighting System at Angkor Botanical Garden",
-      "brief_km": "អាជ្ញាធរជាតិអប្សរាបានសម្ពោធប្រព័ន្ធភ្លើងបំភ្លឺថ្មីជាផ្លូវការនៅសួនរុក្ខជាតិអង្គរ ក្នុងខេត្តសៀមរាប។ ប្រព័ន្ធនេះបានបើកឱ្យភ្ញៀវទេសចរចូលទស្សនានៅពេលងងឹត ចាប់ពីល្ងាចថ្ងៃទី ៧ ខែធ្នូ។ ការដាក់ឱ្យប្រើប្រាស់ភ្លើងបំភ្លឺនេះ គឺដើម្បីលើកកម្ពស់វិស័យទេសចរណ៍។ សម្រាប់ប្រជាជននៅកម្ពុជា ការណ៍នេះផ្តល់នូវកន្លែងទស្សនានាពេលរាត្រី និងជួយជំរុញវិស័យទេសចរណ៍នៅក្នុងតំបន់។",
-      "brief_en": "The APSARA National Authority has officially inaugurated a new lighting system at the Angkor Botanical Garden in Siem Reap. The new system opens the attraction to visitors after dark, starting from the evening of December 7. The initiative aims to boost tourism. For people in Cambodia, this provides a night-time attraction and helps promote tourism in the region.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-08T11:48:47+00:00"
-    },
-    {
-      "key": "01e5d601fc",
-      "lang": "en",
-      "title": "DBS CEO Tan Su Shan picks Hong Kong as top investment market for 2027",
-      "outlets": 2,
-      "topics": [
-        "invest"
-      ],
-      "countries": [
-        "singapore"
-      ],
-      "official": false,
-      "latest": "2026-12-09T04:11:12+00:00",
-      "first": "2026-12-09T04:11:12+00:00",
-      "refs": [
-        {
-          "source": "VnExpress – Business",
-          "title": "DBS CEO Tan Su Shan picks Hong Kong as top investment market for 2027",
-          "link": "https://e.vnexpress.net/news/business/companies/dbs-ceo-tan-su-shan-picks-hong-kong-as-top-investment-market-for-2027-5154074.html",
-          "snip": "Tan Su Shan, CEO of Singapore’s largest bank DBS, named Hong Kong as her preferred investment market if she had to choose just one for 2027."
-        },
-        {
-          "source": "Straits Times – Business",
-          "title": "DBS’ Tan Su Shan to investors: Stay invested, pick Hong Kong",
-          "link": "https://www.straitstimes.com/business/tan-su-shan-to-investors-stay-invested-pick-hong-kong",
-          "snip": "Tan said she would adopt a diversified strategy, with some assets in Asia and some in credit."
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1490318134124-34dadea1b8b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OHx8Y2l0eSUyMHNreXNjcmFwZXIlMjBmaW5hbmNlfGVufDF8MHx8fDE3OTY4MDI4OTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/aerial-view-of-city-with-skyscrapers-ULwzqOnPem0?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Kevin Rajaram",
-        "author_page": "https://unsplash.com/@kevinrajaram?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "aerial view of city with skyscrapers",
-        "kind": "topic",
-        "words": "city skyscraper finance",
-        "v": 5
-      },
-      "photo_words": "city skyscraper finance",
-      "photo_tried": 5,
-      "title_km": "អគ្គនាយិកាធនាគារ DBS លោកស្រី Tan Su Shan ជ្រើសរើសហុងកុងជាទីផ្សារវិនិយោគកំពូលសម្រាប់ឆ្នាំ២០២៧",
-      "title_en": "DBS CEO Tan Su Shan Picks Hong Kong as Top Investment Market for 2027",
-      "brief_km": "លោកស្រី Tan Su Shan អគ្គនាយិកានៃធនាគារ DBS (ធនាគារធំបំផុតរបស់ប្រទេសសិង្ហបុរី) បានជ្រើសរើសហុងកុងជាទីផ្សារវិនិយោគដែលលោកស្រីចូលចិត្តជាងគេសម្រាប់ឆ្នាំ២០២៧ ប្រសិនបើលោកស្រីត្រូវជ្រើសរើសតែមួយ។ លោកស្រីបានណែនាំដល់វិនិយោគិនឱ្យបន្តរក្សាការវិនិយោគ។ លោកស្រី Tan បានលើកឡើងថា លោកស្រីនឹងអនុវត្តយុទ្ធសាស្ត្រចម្រុះ។ វិធីសាស្ត្រនេះរួមមានការរក្សាទ្រព្យសកម្មមួយចំនួននៅអាស៊ី និងមួយចំនួនទៀតនៅក្នុងឥណទាន។",
-      "brief_en": "Tan Su Shan, chief executive officer of DBS (Singapore’s largest bank), named Hong Kong as her preferred investment market for 2027 if she had to choose just one. She advised investors to stay invested. Tan stated that she would adopt a diversified strategy. This approach includes keeping some assets in Asia and some in credit.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-09T07:48:43+00:00"
-    },
-    {
-      "key": "1ca86e0080",
-      "lang": "en",
-      "title": "Siem Reap ring road improvement on way, thanks to US$30mil ADB loan",
-      "outlets": 8,
-      "topics": [
-        "travel"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "official": false,
-      "latest": "2026-12-09T03:32:00+00:00",
-      "first": "2026-12-09T03:32:00+00:00",
-      "refs": [
-        {
-          "source": "The Star",
-          "title": "Siem Reap ring road improvement on way, thanks to US$30mil ADB loan",
-          "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNWG9RUWpab1ZOcmFQVnhHeDlJRjJjZEhYMUdVU1hfQlJPcWdULXh6NVd2Qno0cW1oSUJjeUhDMGNRQlM1UDdqMm0tVGJDQmtXVkpfNVBVdngycF8yU1FCdEl6a3Ytb1FIa1ZNNER2Ujhfbk0wY1NGVFpNTTZCLUUxT2NibGpjWlVlUWpCZUNMZE9TeWV5SVlqWk5IOWFDRVdlWW1hWlRJekxKeE1WNjhLcnNlT0lnOFFzME9uSUtGRlVqX2VkS3VZ?oc=5"
-        },
-        {
-          "source": "Phnom Penh Post",
-          "title": "Siem Reap ring road improvement on way, thanks to $30M ADB loan",
-          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxORVN4a2JoSWJtMHpEYkZZYURIZTFsZXBwMmJNcUNUa2RGZG44Z01YTlNmQVZ6aEZuWnlLdTFNU3U5TGoxNnotVEZOZmFmRnp2LWlLRHExRmdZYXdRMmpnS3RfVlBxdXduYlNYV1k5eEZ1VjVVcnp4aGN5RHJfc1RtVHlTVTNGTFEwcVl6Y0k2aGpiTGUxSWNaaVFZZkd2Zw?oc=5"
-        },
-        {
-          "source": "Asia News Network",
-          "title": "Siem Reap ring road improvement on way, thanks to $30M ADB loan",
-          "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPTnBsX1JyWUp0MWlKa2tCdmEyaVUwVUVUZ1p0czRucXl6MDFBU1lzX29pbUtvWmI0Slc3OG8tOGpUZTFOdENtdUIzVzJ5cVdOcDNKb2R1RC1HbENqZVhBOWhYZHBQY2QteEl6ZkEtNF9BUjFCSV9IMUVPeTRkd3RSLWZtY1ZMWW5yT1hsWE5ORXo?oc=5"
-        },
-        {
-          "source": "Cambodia Investment Review",
-          "title": "ADB Approves $30 Million Loan for Climate-Resilient Siem Reap Road",
-          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNSS1OU0ZKZ05JRkEzZW1DQ2VDYkZWdWk0bEd4MGVUUFhEaC1Jck9Qa19mbVZVNkFKenB4R01uT3JZRTIyMmRsb2ljRFYtQmRGb0RKdlRJQjc2UFJ3ZFRYeFZBQmN0b2NhTnhkTEwxeFY4ZUVvT3VKSXNScHI3ZnBBYzBPUk9falhGN1hxS0FKemxXYkd2d1MwMmFuN0ZZUnlMVkNpWlNjaENmTXh0N1Nhckg3N3c?oc=5"
-        },
-        {
-          "source": "Khmer Times",
-          "title": "ADB approves $30M loan for Siem Reap ring road",
-          "link": "https://t.me/khmertimesbreakingnews/100321",
-          "snip": "December 10, 2026 The Asian Development Bank (ADB) has approved a $30 million concessional loan to help Cambodia upgrade a key road corridor in Siem Reap province, improving resilience to floods, waterlogging and…"
-        },
-        {
-          "source": "Social News XYZ",
-          "title": "ADB backs $74 million climate-resilient road project in Cambodia’s Siem Reap province",
-          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNay1wMTBnWTBfVU5hVE1DR0RiNnVZQUpwZkVvQ3MxZ3VlR1R5ek1KU0x5a2daWXFRNDFSdFlYLW5TaW9teWpla2VKdTAxTlR6R2o2YTczalN3QVVGdVU1NF9oQUF4MWNKbkktWF9wQklQNHZENnpWYjhkTUN5Sl8zeGh0VkE5WFVOcW8wLVFCWm5xNUh3anZFeHRSSkp3Q2UtQlhKd1ZvODdQb1QxX01mQ04yUnd5dFUxdk04dDRDRdIBvwFBVV95cUxNay1wMTBnWTBfVU5hVE1DR0RiNnVZQUpwZkVvQ3MxZ3VlR1R5ek1KU0x5a2daWXFRNDFSdFlYLW5TaW9teWpla2VKdTAxTlR6R2o2YTczalN3QVVGdVU1NF9oQUF4MWNKbkktWF9wQklQNHZENnpWYjhkTUN5Sl8zeGh0VkE5WFVOcW8wLVFCWm5xNUh3anZFeHRSSkp3Q2UtQlhKd1ZvODdQb1QxX01mQ04yUnd5dFUxdk04dDRDRQ?oc=5",
-          "weak": true
-        },
-        {
-          "source": "Thmey Thmey",
-          "title": "ADB ឱ្យកម្ចីកម្ពុជា៣០លានដុល្លារ ដើម្បីកែលម្អផ្លូវក្រវាត់ក្រុងសៀមរាប ប្រវែងជាង៦០គីឡូម៉ែត្រ",
-          "link": "https://www.facebook.com/share/p/1VDnJK6QJM/",
-          "added_by": "editor"
-        },
-        {
-          "source": "MENAFN.com",
-          "title": "ADB Backs $74 Million Climate-Resilient Road Project In Cambodia's Siem Reap Province",
-          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxORUtyWWt4OFdfOVdxTDA3VlI5ME1OaHhZRG9uVGZMcTY1TzNKX3hKQ2ZkYTFQUk9ETDM2MFJvaWNnM3VpdDh4UzgwNWdjZ3FHcXdFc0gzYkpiUEhOSnFVTjNfdDFGdU9sUFR2VXNKbUMtYUt3UW5IWHVNR2ZvSjVCeDF3eWxGSEZSRnptSHFZYUdlWng0S2hGakQzSmc4Y2xTOFNaYWVnM1ppN2k2bTY4dUdCUQ?oc=5",
-          "weak": true
-        }
-      ],
-      "media": [],
-      "region": "cambodia",
-      "global": false,
-      "merged": [
-        "1990c15597",
-        "4ff4fc0214",
-        "650d4ea17e"
-      ],
-      "photo_words": "none",
-      "photo_tried": 5,
-      "title_km": "ធនាគារអភិវឌ្ឍន៍អាស៊ី គាំទ្រគម្រោងផ្លូវធន់នឹងអាកាសធាតុនៅខេត្តសៀមរាប",
-      "title_en": "ADB Supports Climate-Resilient Road Project in Siem Reap",
-      "brief_km": "ធនាគារអភិវឌ្ឍន៍អាស៊ី (ADB) កំពុងគាំទ្រគម្រោងផ្លូវធន់នឹងអាកាសធាតុនៅក្នុងខេត្តសៀមរាប ប្រទេសកម្ពុជា។ បណ្តាញព័ត៌មានបានរាយការណ៍ព័ត៌មានលម្អិតផ្នែកហិរញ្ញវត្ថុខុសៗគ្នាអំពីការអភិវឌ្ឍផ្លូវនេះ។ សារព័ត៌មាន Social News XYZ និង MENAFN.com បានបញ្ជាក់ថា គម្រោងផ្លូវធន់នឹងអាកាសធាតុនេះមានតម្លៃ $74 million។ ចំណែកឯសារព័ត៌មាន Cambodia Investment Review បានរាយការណ៍ថា ADB បានអនុម័តប្រាក់កម្ចីចំនួន $30 million សម្រាប់ផ្លូវនៅខេត្តសៀមរាប។",
-      "brief_en": "The Asian Development Bank (ADB) is supporting a climate-resilient road project in Cambodia's Siem Reap province. Outlets reported different financial details regarding the road development. Social News XYZ and MENAFN.com stated that the climate-resilient road project is valued at $74 million. Cambodia Investment Review reported that ADB approved a $30 million loan for the Siem Reap road.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-09T07:48:43+00:00"
-    },
-    {
-      "key": "7e7a5c2a19",
-      "lang": "en",
-      "title": "Australia’s Megaport says 20 servers accessed in cybersecurity incident",
-      "outlets": 2,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "official": false,
-      "latest": "2026-12-09T00:40:00+00:00",
-      "first": "2026-12-09T00:40:00+00:00",
-      "refs": [
-        {
-          "source": "Straits Times – Business",
-          "title": "Australia’s Megaport says 20 servers accessed in cybersecurity incident",
-          "link": "https://www.straitstimes.com/business/australias-megaport-says-20-servers-accessed-in-cybersecurity-incident",
-          "snip": "The latest incident follows a barrage of cyberattacks hitting major Australian companies."
-        },
-        {
-          "source": "CNA Business",
-          "title": "Australia's Megaport says 5 of 20 servers compromised in cybersecurity incident",
-          "link": "https://www.channelnewsasia.com/business/australias-megaport-says-5-20-servers-compromised-in-cybersecurity-incident-6642131"
-        }
-      ],
-      "media": [],
-      "region": "western",
-      "global": true,
-      "title_km": "ក្រុមហ៊ុន Megaport របស់អូស្ត្រាលី រាយការណ៍ពីឧប្បត្តិហេតុសន្តិសុខសាយប័រ ប៉ះពាល់ដល់ម៉ាស៊ីនបម្រើ",
-      "title_en": "Australia's Megaport Reports Cybersecurity Incident Involving Servers",
-      "brief_km": "ក្រុមហ៊ុន Megaport (ក្រុមហ៊ុនមួយរបស់ប្រទេសអូស្ត្រាលី) បានរាយការណ៍ថា ខ្លួនបានជួបប្រទះនូវឧប្បត្តិហេតុសន្តិសុខសាយប័រ។ នៅក្នុងព្រឹត្តិការណ៍នេះ ម៉ាស៊ីនបម្រើ (servers) ចំនួន 20 ត្រូវបានចូលប្រើប្រាស់ ដោយក្នុងនោះ 5 ក្នុងចំណោម 20 ត្រូវបានវាយប្រហារចូលទៅដល់។ ឧប្បត្តិហេតុចុងក្រោយនេះ បានកើតឡើងបន្ទាប់ពីមានការវាយប្រហារសាយប័រជាច្រើន លើក្រុមហ៊ុនធំៗនៅប្រទេសអូស្ត្រាលី។",
-      "brief_en": "Megaport (an Australian company) reported that it experienced a cybersecurity incident. In the incident, 20 servers were accessed, with 5 of the 20 servers being compromised. This latest incident follows a barrage of cyberattacks hitting major Australian companies.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_tried": 5,
-      "photo_words": "server rack security",
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1762163516269-3c143e04175c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8c2VydmVyJTIwcmFjayUyMHNlY3VyaXR5fGVufDF8MHx8fDE3OTY4MDI4OTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/server-rack-with-blinking-green-lights-VHmBX7FnXw0?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Domaintechnik",
-        "author_page": "https://unsplash.com/@fslfsl?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "Server rack with blinking green lights",
-        "kind": "topic",
-        "words": "server rack security",
-        "v": 5
-      },
-      "published": "2026-12-09T07:48:43+00:00"
     }
   ],
-  "new": 5
+  "new": 6
 }
