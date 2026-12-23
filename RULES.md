@@ -1454,3 +1454,9 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   looks through old posts for fees and documents (prints only).
 - The Immigration department's Telegram channel is NOT used (Mak: not up to date, 257 followers).
 - Ask: business registration answers (Khmer + English) are checked by Mak and live (config `ask: notes`).
+
+## 23 Dec 15:08 (Mak) — passport answer in Ask: fees, documents, two offices
+- Fees and documents as Mak gave them: normal $100, 7 days $150, 1 day $200, child $80; ID card, birth certificate,
+  residence book (សៀវភៅស្នាក់នៅ); the passport photo is taken at the office. Number of photos to bring: not known yet.
+  Replaces "no fees until 1271 confirms" (14:07). Offices from GDI's own posts: Preah Sihanouk open (1 Aug 2026), Koh Kong
+  closed (25 Jul 2026). A draft sub-decree on passports is being discussed (GDI, 21 Dec): re-check the fees when it is out.

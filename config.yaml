@@ -669,7 +669,7 @@ ask:
   #   - {title: "Visa extension (checked by Mak)", lang: en, checked: 2026-12-22, url: "https://www.immigration.gov.kh/",
   #      text: "…the steps, the office, what to bring…"}
   notes:
-    # 23 Dec 14:07: GDI's official channels checked by Mak (Google result, ticked); fees and documents left out until 1271 confirms
+    # 23 Dec 14:07: GDI's official channels checked by Mak (Google result, ticked); fees + documents given by Mak 15:08; offices from GDI Telegram posts 24816 and 25101
     - title: "លិខិតឆ្លងដែន (ប៉ាស្ព័រ) ខ្មែរ៖ ស្នើសុំនៅឯណា និងសាកសួរអ្នកណា"
       lang: km
       checked: 2026-12-23
@@ -681,7 +681,11 @@ ask:
         សាកសួរ (ឥតគិតថ្លៃ ចន្ទ–សុក្រ ម៉ោងធ្វើការ)៖ ១២៧១ ឬ ០១៧ ៨៩៨ ៩១៥។ អ៊ីម៉ែល៖ info@gdi.gov.kh
         សុពលភាព៖ ៥ ឆ្នាំ សម្រាប់កុមារអាយុ ០–៥ ឆ្នាំ; ១០ ឆ្នាំ សម្រាប់អាយុចាប់ពី ៦ ឆ្នាំ។
         ដំណឹងផ្លូវការ៖ news.gdi.gov.kh, Telegram t.me/GDI_service_news, Facebook facebook.com/gdi.gov.kh
-        ថ្លៃសេវា ឯកសារត្រូវយក និងទីតាំងតាមខេត្ត៖ សូមសួរលេខ ១២៧១ មុនធ្វើដំណើរ ព្រោះអាចមានការផ្លាស់ប្តូរ។
+        ថ្លៃសេវា៖ ធម្មតា ១០០ ដុល្លារ; ៧ ថ្ងៃ ១៥០ ដុល្លារ; ១ ថ្ងៃ ២០០ ដុល្លារ។ កុមារអាយុ ០–៥ ឆ្នាំ៖ ៨០ ដុល្លារ។
+        ឯកសារត្រូវយក៖ អត្តសញ្ញាណបណ្ណសញ្ជាតិខ្មែរ សំបុត្រកំណើត និងសៀវភៅស្នាក់នៅ។ រូបថតសម្រាប់លិខិតឆ្លងដែន ថតនៅទីស្នាក់ការ; សូមសួរ ១២៧១ ថាតើត្រូវយករូបថតទៅបន្ថែមឬទេ។
+        ខេត្តព្រះសីហនុ៖ សាខាថ្មីនៅផ្សារទំនើប Diamond Plaza KPS (បើកពីថ្ងៃទី ១ សីហា ២០២៦)។
+        ខេត្តកោះកុង៖ សាខាផ្អាកដំណើរការ ចាប់ពីថ្ងៃទី ២៥ កក្កដា ២០២៦ រហូតដល់មានដំណឹងថ្មី។
+        ថ្លៃសេវា និងទីតាំងអាចផ្លាស់ប្តូរ៖ សូមសួរ ១២៧១ មុនធ្វើដំណើរ។
     - title: "Cambodian passport: where to apply and who to ask"
       lang: en
       checked: 2026-12-23
@@ -693,7 +697,11 @@ ask:
         Questions (free, Monday to Friday, working hours): 1271 or 017 898 915. Email: info@gdi.gov.kh
         Validity: 5 years for children aged 0-5; 10 years from age 6.
         Official news: news.gdi.gov.kh, Telegram t.me/GDI_service_news, Facebook facebook.com/gdi.gov.kh
-        Fees, documents to bring and offices in the provinces: call 1271 before you travel, because these can change.
+        Fees: normal service USD 100; 7 days USD 150; 1 day USD 200. Children aged 0-5: USD 80.
+        Documents to bring: Khmer ID card, birth certificate and residence book. The passport photo is taken at the office; ask 1271 if you must also bring photos.
+        Preah Sihanouk: new branch at Diamond Plaza KPS mall (open since 1 August 2026).
+        Koh Kong: the branch is closed since 25 July 2026 until further notice.
+        Fees and offices can change: call 1271 before you travel.
     # 23 Dec 14:23: business registration checked by Mak
     - title: "ការចុះបញ្ជីអាជីវកម្មតាមអនឡាញ៖ ឯកសារ ថ្លៃសេវា និងរយៈពេល"
       lang: km
