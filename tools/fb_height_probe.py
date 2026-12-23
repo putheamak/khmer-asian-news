@@ -9,7 +9,7 @@ out = Path("shots"); out.mkdir(exist_ok=True)
 with sync_playwright() as p:
     b = p.chromium.launch(); ctx = b.new_context(viewport={"width": 1500, "height": 1900}, locale="km-KH"); pg = ctx.new_page()
     pg.goto("https://taprom.com/?shot=1", wait_until="load"); pg.wait_for_timeout(6000)
-    API = pg.evaluate("API"); posts, cur = [], ""
+    API = "https://taprom.com"; posts, cur = [], ""
     for _ in range(6):
         d = pg.evaluate("async u=>await (await fetch(u)).json()", API + "/api/feed" + cur); posts += d["posts"]
         if not d.get("more") or not d["posts"]: break
