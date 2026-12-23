@@ -95,7 +95,8 @@ List every problem:
 - a number or date that differs from the sources;
 - a person, title or organisation named wrongly (official forms: see NAMES, if given). The official form with a
   plain word before it (អង្គការ, ក្រុមហ៊ុន, ធនាគារ…) or its English short form in brackets, e.g. «អង្គការ យូណេស្កូ
-  (UNESCO)», IS the official form: not a problem;
+  (UNESCO)», IS the official form: not a problem. The full English name without its short form in brackets
+  ("European Union" for "European Union (EU)") is also correct: not a problem;
 - the Khmer and English versions saying different things;
 - a word stronger or weaker than the sources use, in English or in Khmer (for example "crisis" / វិបត្តិ for
   "turmoil", "collapse" for "fall"), or a Khmer word that does not match the TERMS list, if given;

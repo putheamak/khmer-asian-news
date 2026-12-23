@@ -40,6 +40,7 @@ radar:
                outbreak*, dengue, cholera, bird flu, h5n1, mpox, food poisoning, product recall, recalled, contaminat*,
                travel advisory, travel warning,
                ឆបោក, បោកប្រាស់, ព្រមាន, ប្រុងប្រយ័ត្ន, ទឹកជំនន់, ព្យុះ, រញ្ជួយដី, រាំងស្ងួត, គ្រុនឈាម, ផ្តាសាយបក្សី]
+    not_urgent: [reopen*, rebuil*]     # 23 Dec: the aftermath of a disaster ("flood-hit schools reopened") is not an alert
     # official rule / price changes count only when the story is about CAMBODIA (16 Dec: a tax proposed in the
     # Philippines is not urgent for readers here)
     keywords_cambodia: [visa-free, visa rule*, visa fee*, e-visa, work permit*, entry rule*, fuel price*, petrol price*,
@@ -183,7 +184,7 @@ countries:
   myanmar:     {label: "Myanmar",     en: [myanmar, burmese, yangon, naypyidaw], km: [មីយ៉ាន់ម៉ា, ភូមា]}
   malaysia:    {label: "Malaysia",    en: [malaysia, malaysian, kuala lumpur, penang, johor], km: [ម៉ាឡេស៊ី, កូឡាឡាំពួ]}
   singapore:   {label: "Singapore",   en: [singapore, singaporean], km: [សិង្ហបុរី]}
-  indonesia:   {label: "Indonesia",   en: [indonesia, indonesian, jakarta, bali], km: [ឥណ្ឌូណេស៊ី, ចាការតា, បាលី]}
+  indonesia:   {label: "Indonesia",   en: [indonesia, indonesian, jakarta, bali, sumatra, sulawesi, surabaya], km: [ឥណ្ឌូណេស៊ី, ចាការតា, បាលី, ស៊ូម៉ាត្រា]}
   philippines: {label: "Philippines", en: [philippines, philippine, filipino, manila], km: [ហ្វីលីពីន, ម៉ានីល]}
   brunei:      {label: "Brunei",      en: [brunei], km: [ប្រ៊ុយណេ]}
   timor_leste: {label: "Timor-Leste", en: [timor-leste, east timor, timorese, dili], km: [ទីម័រ]}

@@ -124,6 +124,8 @@ def is_critical(s: dict, lead: dict, cfg: dict) -> bool:
     text = " ".join([s["title"], lead.get("title") or "", lead.get("summary") or ""]).lower()
     if has_word(text, ((cfg.get("skip") or {}).get("party_politics") or {}).get("words") or []):
         return False
+    if has_word(text, cc.get("not_urgent") or []):       # 23 Dec: "flood-hit schools reopened" is not an alert
+        return False
     cambodia = "cambodia" in [str(c).lower() for c in s.get("countries") or []] or "cambodia" in text or "កម្ពុជា" in text
     return strong and (has_word(text, cc.get("keywords") or []) or (cambodia and has_word(text, cc.get("keywords_cambodia") or [])))
 

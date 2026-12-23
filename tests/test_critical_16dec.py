@@ -39,3 +39,10 @@ def test_real_urgent_news_still_passes():
     assert crit("Flash floods hit northern provinces, thousands evacuated", "CNA", "https://www.channelnewsasia.com/asia/2")
     assert crit("Cambodia raises fuel prices from Friday", "TVK website", "https://tvk.gov.kh/x", ["cambodia"])
     assert not crit("Vietnam raises fuel prices from Friday", "VnExpress", "https://e.vnexpress.net/x", ["vietnam"])
+
+
+def test_aftermath_is_not_an_alert():
+    """23 Dec: an Antara story about reopened schools went live as a single-source critical story."""
+    link = "https://en.antaranews.com/news/1"
+    assert not crit("Some 98 pct of Sumatra's flood-hit places of worship, schools reopened", "Antara", link)
+    assert crit("Thousands evacuated as flash floods hit Sumatra", "Antara", link)

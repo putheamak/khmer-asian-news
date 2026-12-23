@@ -19,6 +19,14 @@ from .common import ROOT
 log = logging.getLogger("khmerasian.asklib")
 OUT = ROOT / "docs" / "ask-library.json"
 CHUNK = 900
+# 23 Dec: evisa.gov.kh answered with a robot check ("I'm not a robot") and it was saved as an official page
+ROBOT = re.compile(r"i'?m not a robot|authentication challenge|verify (that )?you are (a )?human|checking your browser|"
+                   r"enable javascript and cookies", re.I)
+
+
+def robot_page(text: str) -> bool:
+    """A robot-check page instead of the real one: such pages are short, so a long page that mentions one is kept."""
+    return len(text) < 600 and bool(ROBOT.search(text.replace("\u2019", "'")))
 
 
 def page_text(raw: str) -> tuple[str, str]:
@@ -58,13 +66,16 @@ def run(cfg_all: dict, get=None) -> dict:
     get = get or fetch
     today = datetime.now(timezone.utc).date().isoformat()
     try:
-        old = {d["url"]: d for d in json.loads(OUT.read_text(encoding="utf-8")).get("docs", [])}
+        old = {d["url"]: d for d in json.loads(OUT.read_text(encoding="utf-8")).get("docs", [])
+               if not robot_page(" ".join(d.get("chunks") or []))}
     except Exception:  # noqa: BLE001
         old = {}
     docs = []
     for s in cfg.get("sources", []):
         try:
             title, text = page_text(get(s["url"]))
+            if robot_page(text):
+                raise ValueError("the site answered with a robot check, not its page")
             parts = chunks(text)[: int(s.get("max_chunks", 30))]
             if not parts:
                 raise ValueError("no readable text (the page may need JavaScript)")

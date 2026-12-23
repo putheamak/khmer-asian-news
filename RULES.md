@@ -1426,3 +1426,13 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   * Icons (Mak: "represent the uniqueness"): Bayon = the ORIGINAL face-tower icon again (the 23 Dec change is undone);
     Phsar Thmei = the Central Market's ribbed dome with lantern and two low wings; Ask Taprom = the National Museum's
     central spire gable between two side gables. Three clearly different silhouettes (tall tower / dome / wide roof).
+
+## 23 Dec 13:13 (Mak: "publish the three fixes", Phsar Thmei wording OK)
+- Ask library: a site that answers with a robot check ("I'm not a robot") is never saved as an official page, and an
+  earlier saved one is removed (evisa.gov.kh was in the library that way). A real earlier copy is still kept.
+- Single-source "critical" exception: the aftermath of a disaster is not an alert (config `critical_single.not_urgent`:
+  reopen*, rebuil*). Sumatra, Sulawesi, Surabaya count as Indonesia (Asia, not Western). Mak: the Sumatra story of
+  23 Dec that went live before this fix STAYS.
+- AI fact checker: a full English name without its short form ("European Union" for "European Union (EU)") is correct.
+- Phsar Thmei seller tip names the app's real button: «គណនីខ្ញុំ → បង្កើតទំព័រ».
+- Tests: tests/test_asklib.py, tests/test_critical_16dec.py.
