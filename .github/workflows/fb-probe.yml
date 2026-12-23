@@ -11,6 +11,10 @@ on:
         description: "yes = follow the Telegram photo boxes instead"
         required: false
         default: ""
+      video:
+        description: "Facebook video links, comma between: what the server and Facebook's player say"
+        required: false
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -22,8 +26,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install playwright && python -m playwright install --with-deps chromium
-      - env: { WORDS: "${{ inputs.words }}" }
-        run: if [ "${{ inputs.telegram }}" = "yes" ]; then python tools/tg_probe.py; else python tools/fb_height_probe.py "$WORDS" live; fi
+      - env: { VIDEO: "${{ inputs.video }}", WORDS: "${{ inputs.words }}" }
+        run: if [ -n "$VIDEO" ]; then python tools/fb_video_probe.py "$VIDEO"; elif [ "${{ inputs.telegram }}" = "yes" ]; then python tools/tg_probe.py; else python tools/fb_height_probe.py "$WORDS" live; fi
       - name: Pictures to the site-shots branch (overwritten each time)
         if: ${{ !cancelled() }}
         run: |
