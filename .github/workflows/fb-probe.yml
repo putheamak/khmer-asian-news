@@ -23,7 +23,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install playwright && python -m playwright install --with-deps chromium
       - env: { WORDS: "${{ inputs.words }}" }
-        run: if [ "${{ inputs.telegram }}" = "yes" ]; then python tools/tg_probe.py; else python tools/fb_height_probe.py "$WORDS"; fi
+        run: if [ "${{ inputs.telegram }}" = "yes" ]; then python tools/tg_probe.py; else python tools/fb_height_probe.py "$WORDS" live; fi
       - name: Pictures to the site-shots branch (overwritten each time)
         if: ${{ !cancelled() }}
         run: |

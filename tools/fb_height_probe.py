@@ -23,7 +23,7 @@ with sync_playwright() as p:
             i = pg.evaluate("async u=>{const t=performance.now();const r=await fetch(u);const d=await r.json();d.ms=Math.round(performance.now()-t);return d}", API + "/api/fb?url=" + urllib.parse.quote(x["link"], safe=""))
             print("VIDEO", x["id"], x["link"][:90], "| picture", bool(i.get("thumb")), i.get("w"), i.get("h"), "|", i["ms"], "ms |", str({k: v for k, v in i.items() if k not in ("thumb", "title")})[:120], flush=True)
     # each post is opened as it is, then with a cure tried in the page (a style rule from the first moment)
-    CURES = {"as it is": "", "width by rule": ".fbx.fp .fbs iframe{width:100%!important}.fbx.fp .fbs,.fbx.fp .fb-post,.fbx.fp .fb-post>span{width:100%!important;display:block}"}
+    CURES = {"as it is": ""} if "live" in sys.argv[2:] else {"as it is": "", "width by rule": ".fbx.fp .fbs iframe{width:100%!important}.fbx.fp .fbs,.fbx.fp .fb-post,.fbx.fp .fb-post>span{width:100%!important;display:block}"}
     for x in pick:
         l = x["link"]; print("\nPOST", x["id"], x["created"], l, "|", (x.get("text") or "")[:70].replace("\n", " "), flush=True)
         for W, H in ((1500, 1900), (390, 844)):

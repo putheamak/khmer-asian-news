@@ -123,7 +123,14 @@ a.eload{display:block;text-align:center;text-decoration:none}
 @keyframes fbshine{from{background-position:100% 0,0 0}to{background-position:-150% 0,0 0}}
 @media (prefers-reduced-motion:reduce){.fbx:not(.ready){animation:none}}.fbx.scaled{padding:8px 1px}.fbs{flex:none;max-width:none}.lvmore{display:block;margin:8px auto 4px;padding:9px 16px;border-radius:999px;background:#1877f2;color:#fff!important;font-weight:700;text-align:center;width:max-content;max-width:100%;text-decoration:none}.fbs>.fb-post,.fbs>.fb-video{display:block}.fbx .fbwait{align-self:center;color:#65676b;font-size:14px}.fbx .fb-post,.fbx .fb-video,.fbx>span,.fbx iframe{max-width:100%}
 .fbx a.eload{width:100%}
-.fbx.fr:not(.ready):not([style*=min-height]){min-height:0;aspect-ratio:9/16}   /* a Facebook reel is always 9:16 at full width (live: 384×683, 506×900) */
+/* 23 Dec 17:53 (Mak's video): the waiting box has the size of the picture card it becomes (at most 340 px wide, 9:16) */
+.fbx.fr:not(.on):not([style*=min-height]){min-height:calc(min(100vw - 40px,340px) * 16 / 9 + 16px)}
+/* 23 Dec: Facebook sometimes writes width:0 on its own frame; the text then wraps letter by letter and the post becomes a
+   blank box 7,000–9,000 px tall (measured live). The frame always keeps the width of our box. */
+.fbx.fp .fb-post,.fbx.fp .fb-post>span{display:block!important;width:100%!important}.fbx.fp .fbs iframe{width:100%!important}
+.fbx.fbcd:not(.ready) .fbc{opacity:0}
+.fbx.sx-telegram:not(.ready)::after{content:"Telegram …"}.fbx.sx-instagram:not(.ready)::after{content:"Instagram …"}.fbx.sx-x:not(.ready)::after{content:"X …"}.fbx.sx-threads:not(.ready)::after{content:"Threads …"}
+.nov{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;width:100%;padding:12px 14px;color:var(--mute);font-size:14px}.nov a{color:var(--blue);font-weight:700;min-height:44px;display:inline-flex;align-items:center}.fbx.gone{animation:none!important;background:none!important;min-height:0!important;padding:0}.fbx.gone::after{content:none!important}
 .fbx.sx-tiktok:not(.ready){min-height:min(620px,calc((100vw - 40px) * 16 / 9 + 16px))}.fbx.sx-instagram:not(.ready){min-height:560px}.fbx.sx-telegram:not(.ready){min-height:260px}.fbx.sx-x:not(.ready){min-height:300px}.fbx.sx-threads:not(.ready){min-height:560px}
 .sxs{display:flex;justify-content:center;width:100%}.sxs iframe{border:0;display:block;background:transparent;border-radius:10px}
 .sx-tiktok iframe{width:min(100%,340px);aspect-ratio:9/16;height:auto;background:#000}
@@ -822,7 +829,7 @@ function radarMenu(p){const ed=ME&&ME.editor,edited=FLAGS[p.key]==="edited";
   <button role="menuitem" data-a="rcopy" data-id="${esc(p.id)}">${ic("link")}${esc(t("copy"))}</button>
   ${p.ai&&!REPD[p.key]?`<button role="menuitem" data-a="srep" data-id="${esc(p.key)}">${ic("flag")}${esc(t("rRep"))}</button>`:""}</div></span>`}
 function tagRow(p){return `<div class="tags"><button class="tag" data-topic="${p.topic}">#${esc(TOP[p.topic][lang].replace(/\s+/g,""))}</button></div>`}
-function tgEmbed(post){return `<div class="tgembed" data-tg="${esc(post)}"></div>`}
+function tgEmbed(post){const l="https://t.me/"+post,H=fbHeights()[l];return `<div class="fbx sx sx-telegram" data-tgl="${esc(l)}"${H?` style="min-height:${H}px"`:""}></div>`}   // 23 Dec: shine + remembered height (was: empty pale box, 2 jumps)
 function src0(p){return p.media[0][0].replace(/^\S+\s/,"")}
 function media(p){if(!p.media||!p.media.length)return `<div class="card"><div class="ct"><b>${esc(p[lang].h)}</b><small>${esc(t("readThread"))}</small></div></div>`;if(LIVE)return `<div class="card">${tgEmbed(p.media[0][1].replace("https://t.me/",""))}<div class="ct"><b>${esc(p[lang].h)}</b><small>${esc(t("readThread"))}</small></div></div>`;return `<div class="card"><div class="weave" role="img" aria-label="${esc(t("embedT"))}"><div class="emb"><b>${esc(t("embedT"))} ${esc(src0(p))}</b>${esc(t("embedP"))}</div></div>
  <div class="ct"><b>${esc(p[lang].h)}</b><small>${esc(t("readThread"))}</small></div></div>`}
@@ -1802,19 +1809,32 @@ function fbSDK(){return FBP||(FBP=new Promise((ok,no)=>{if(window.FB)return ok(w
    card's exact place and size (no jump, no Facebook script) and plays. No picture from Facebook → the player as before. */
 const fbVid=l=>/\/videos?\/|\/reel\/|fb\.watch\/|\/watch\/?\?v=/.test(String(l||""));
 const FBI={};
-function fbInfo(l){return FBI[l]||(FBI[l]=fetch(API+"/api/fb?url="+encodeURIComponent(l)).then(r=>r.ok?r.json():{}).catch(()=>({})))}
+/* 23 Dec 17:53 (Mak's video: the same card went grey again at every opening): the picture's address, title and shape are
+   remembered on this device for 12 hours (newest 200), so the card is drawn at once, without asking the server. A picture
+   address Facebook has ended → asked once more. The picture itself stays on Facebook's servers. */
+function fbSaved(l,d){let m={};try{m=JSON.parse(localStorage.getItem("kan_fbi")||"{}")||{}}catch(e){}if(d===undefined){const x=m[l];return x&&Date.now()-x.t<432e5?x:null}
+ delete m[l];if(d)m[l]={thumb:d.thumb,w:d.w,h:d.h,title:d.title,t:Date.now()};const k=Object.keys(m);for(const o of k.slice(0,Math.max(0,k.length-200)))delete m[o];try{localStorage.setItem("kan_fbi",JSON.stringify(m))}catch(e){}}
+function fbInfo(l){if(FBI[l])return FBI[l];const s=fbSaved(l);if(s)return FBI[l]=Promise.resolve(s);
+ return FBI[l]=fetch(API+"/api/fb?url="+encodeURIComponent(l)).then(r=>r.ok?r.json():{}).then(d=>{if(d&&d.thumb)fbSaved(l,d);return d}).catch(()=>({}))}
+// a post its app no longer gives (deleted, private, not opening here): one short line with the link, no black or empty box
+function embedGone(el,link,nm){el.classList.add("on","ready","gone");el.classList.remove("scaled");el.style.minHeight="";el.style.height="";
+ el.innerHTML=`<div class="nov"><span>${esc(lang==="km"?"មិនអាចបង្ហាញនៅទីនេះបានទេ":"Cannot be shown here")}</span>${el.closest(".ecard")?"":`<a href="${esc(link)}" rel="noopener nofollow ugc" target="_blank">${esc(t("pOpenOn"))} ${esc(nm)} ↗</a>`}</div>`;   // a card has "Open original" in its own top line
+ const fs=el.closest(".ecard")&&el.closest(".ecard").querySelector(".efs");if(fs)fs.remove()}
 function fbShape(l,v){try{const m=JSON.parse(localStorage.getItem("kan_fbr")||"{}");if(v===undefined)return m[l];m[l]=v;const k=Object.keys(m);if(k.length>300)delete m[k[0]];localStorage.setItem("kan_fbr",JSON.stringify(m))}catch(e){}}
 function fbCard(el,link){el.removeAttribute("data-auto");el.classList.remove("ready");el.classList.add("on","fbcd");el.style.minHeight="";
  const r=fbShape(link)||(/\/reel\//.test(link)?"9/16":"16/9"),tall=(+r.split("/")[0])<(+r.split("/")[1])*.9;
  el.innerHTML=`<button class="ttb fbc${tall?" tall":""}" style="aspect-ratio:${r}" data-a="fbplay" data-l="${esc(link)}" aria-label="▶ Facebook"><img alt="" hidden decoding="async" referrerpolicy="no-referrer"><span class="fbt" aria-hidden="true">f</span><span class="ttp" aria-hidden="true">▶</span><span class="ttcap"></span></button>`;
  fbInfo(link).then(d=>{const b=el.querySelector(".fbc");if(!b||!el.isConnected)return;
+  if(d&&!d.thumb&&(d.code===400||d.code===404||d.code===410)){embedGone(el,link,"Facebook");return}   // 23 Dec: Facebook says the video is not there → no black box
   if(!d||!d.thumb){fbEmbed(el,link);return}          // no picture: the player as before, never an empty card
   if(d.w&&d.h){const nr=`${d.w}/${d.h}`;b.style.aspectRatio=nr;b.classList.toggle("tall",d.w<d.h*.9);fbShape(link,nr)}
   const cap=b.querySelector(".ttcap");if(cap&&d.title)cap.textContent=d.title;
   const img=b.querySelector("img");img.onload=()=>{img.hidden=false;el.classList.add("ready");
    if(!(d.w&&d.h)&&img.naturalWidth&&img.naturalHeight){const nr=`${img.naturalWidth}/${img.naturalHeight}`;if(nr!==b.style.aspectRatio.replace(/\s/g,"")){   // shape from the picture itself
-    b.style.aspectRatio=nr;b.classList.toggle("tall",img.naturalWidth<img.naturalHeight*.9)}fbShape(link,nr)}};img.onerror=()=>{if(el.querySelector(".fbc"))fbEmbed(el,link)};img.src=d.thumb});
- setTimeout(()=>el.classList.add("ready"),6000)}
+    b.style.aspectRatio=nr;b.classList.toggle("tall",img.naturalWidth<img.naturalHeight*.9)}fbShape(link,nr)}};img.onerror=()=>{if(!el.querySelector(".fbc"))return;
+    if(d.t&&!el.dataset.again){el.dataset.again="1";fbSaved(link,null);delete FBI[link];fbCard(el,link);return}   // remembered address ended: ask once more
+    fbEmbed(el,link)};img.src=d.thumb;if(img.complete&&img.naturalWidth)img.onload()});
+ setTimeout(()=>{if(el.querySelector(".fbc"))el.classList.add("ready")},15000)}   // 23 Dec: the shine stays until the picture is in (was 6 s: a dark empty card)
 /* 19 Dec (Mak: a thin white line at the edge of videos, sometimes across, sometimes down): the browser rounds the frame to
    part of a pixel and Facebook's own light page shows through at the edge. The frame is now drawn 1 px bigger on every
    side inside a black box with rounded corners that cuts the extra off — no line, in the post and in full screen. */
@@ -1843,7 +1863,8 @@ function fbEmbed(el,link){const vid=/\/videos?\/|\/reel\/|fb\.watch|\/watch/.tes
  // Facebook first draws its frame at a default size and resizes it a moment later: wait until the frame has kept the
  // same size for 350 ms (or 2.5 s at most), then show it — the reader never sees the narrow first drawing.
  let shown=false,settle=null;
- const reveal=()=>{if(shown)return;shown=true;fit();el.style.minHeight="";el.classList.add("ready");
+ const reveal=()=>{if(shown)return;shown=true;fit();const fh=el.querySelector("iframe");if(fh&&fh.offsetHeight*(+(el.firstElementChild.style.zoom||1))>HMAX){embedGone(el,link,"Facebook");return}
+  el.style.minHeight="";el.classList.add("ready");
   requestAnimationFrame(()=>{const h=el.offsetHeight;if(h>150)fbHeights(link,h)})};
  const watchSize=()=>{const f=el.querySelector("iframe");if(!f||!("ResizeObserver" in window)){setTimeout(reveal,600);return}
   const t0=Date.now(),EW=w*k;   // the width Facebook should end at; its first narrow drawing is never shown
@@ -1872,6 +1893,8 @@ function sxEmbed(el,link,plat){const src=sxSrc(link,plat);if(!src)return;const H
  const f=el.querySelector("iframe"),st={el,link,plat,shown:false,loaded:false,sized:plat==="tiktok"||plat==="threads",t:null};SXT.set(f,st);
  const reveal=()=>{if(st.shown)return;st.shown=true;el.style.minHeight="";el.classList.add("ready");requestAnimationFrame(()=>{const h=el.offsetHeight;if(h>120)fbHeights(link,h)})};
  st.reveal=reveal;st.arm=()=>{clearTimeout(st.t);if(st.loaded&&st.sized)st.t=setTimeout(reveal,350)};
+ // Telegram always tells its height: no height after 15 s = it did not open here → one short line with the link, no empty box
+ if(plat==="telegram"){f.addEventListener("load",()=>{st.loaded=true;st.arm()});setTimeout(()=>{if(st.shown||!el.contains(f))return;if(st.sized)reveal();else embedGone(el,link,"Telegram")},15000);return}
  f.addEventListener("load",()=>{st.loaded=true;st.arm();setTimeout(()=>{st.sized=true;st.arm()},2500)});   // an app that never tells its height: shown 2.5 s after loading
  setTimeout(reveal,9000)}   // never a shine forever
 // apps tell the page their height: Telegram {event:"resize"}, Instagram {type:"MEASURE"}, X "twttr.private.resize"
@@ -2011,8 +2034,10 @@ document.addEventListener("fullscreenchange",()=>{const b=document.querySelector
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const b=document.querySelector(".fbx.vfs");if(b){vfsClose(b);e.preventDefault()}}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a=vfsclose]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();vfsClose(b.closest(".fbx"))},true);
 // heights of Facebook posts drawn on this phone (newest 300), so the space is right before Facebook answers
-function fbHeights(link,h){let m={};try{m=JSON.parse(localStorage.getItem("kan_fbh")||"{}")}catch(e){}
- if(link===undefined)return m;m[link]=Math.round(h);const k=Object.keys(m);if(k.length>300)delete m[k[0]];try{localStorage.setItem("kan_fbh",JSON.stringify(m))}catch(e){}return m}
+// 23 Dec: a height above HMAX is a drawing fault, never a real post: not remembered, and old ones are forgotten
+const HMAX=3000;
+function fbHeights(link,h){let m={};try{m=JSON.parse(localStorage.getItem("kan_fbh")||"{}")||{}}catch(e){}for(const k in m)if(!(m[k]<=HMAX))delete m[k];
+ if(link===undefined||!(h<=HMAX))return m;m[link]=Math.round(h);const k=Object.keys(m);if(k.length>300)delete m[k[0]];try{localStorage.setItem("kan_fbh",JSON.stringify(m))}catch(e){}return m}
 // 14 Dec: never while ⛶ is open — turning the phone sideways / full screen resizes the window, and re-drawing here
 // threw away the full-screen player (video stopped, ‹ gone). FBW is left unchanged, so after ⛶ closes the check runs again.
 let FBW=innerWidth;addEventListener("resize",()=>{clearTimeout(FBW.t);FBW.t=setTimeout(()=>{if(document.querySelector(".fbx.vfs"))return;if(Math.abs(innerWidth-FBW)<40)return;FBW=innerWidth;
@@ -2020,7 +2045,7 @@ let FBW=innerWidth;addEventListener("resize",()=>{clearTimeout(FBW.t);FBW.t=setT
 // cards that open by themselves: loaded when they come within ~1 screen of view
 // Speed (Mak, 6 Dec): embeds load only when they come near the screen (not all 50+ at once), and keep their space
 const AUTO=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){AUTO.unobserve(x.target);
- if(x.target.dataset.auto)loadEmbed(x.target,x.target.dataset.auto);else if(x.target.dataset.ytl)loadYtl(x.target);else if(x.target.dataset.tg)loadTg(x.target)}}),{rootMargin:"1400px 0px"}):null;   // Speed (Mak, 10 Dec video): start ~2 screens early, so Facebook is ready when the reader gets there
+ if(x.target.dataset.auto)loadEmbed(x.target,x.target.dataset.auto);else if(x.target.dataset.ytl)loadYtl(x.target);else if(x.target.dataset.tgl)sxEmbed(x.target,x.target.dataset.tgl,"telegram");else if(x.target.dataset.tg)loadTg(x.target)}}),{rootMargin:"1400px 0px"}):null;   // Speed (Mak, 10 Dec video): start ~2 screens early, so Facebook is ready when the reader gets there
 function loadYtl(el){const l=el.dataset.ytl;if(!l)return;el.removeAttribute("data-ytl");
  el.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(l)}&rel=0&playsinline=1" title="YouTube ${esc(t("pPlaylist"))}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`}
 function loadTg(el){if(!el.dataset.tg)return;const sc=document.createElement("script");sc.async=true;sc.src="https://telegram.org/js/telegram-widget.js?22";sc.setAttribute("data-telegram-post",el.dataset.tg);
@@ -2035,7 +2060,7 @@ const AUTOV="IntersectionObserver" in window?new IntersectionObserver(es=>es.for
 // (live, 13 Dec: a Facebook /reel/ link can hold a WIDE video — CLS 0.382 — so Facebook's shape is never certain:
 // all Facebook videos load early again; only TikTok, always 9:16, loads late)
 const isVidBox=x=>x.classList.contains("sx-tiktok");
-function watchAuto(){document.querySelectorAll("[data-auto]:not([data-obs]),[data-ytl]:not([data-obs]),.tgembed[data-tg]:not([data-obs])").forEach(x=>{x.setAttribute("data-obs","1");if(AUTOV&&x.dataset.auto&&isVidBox(x))AUTOV.observe(x);else if(AUTO)AUTO.observe(x);else if(x.dataset.auto)loadEmbed(x,x.dataset.auto);else if(x.dataset.ytl)loadYtl(x);else loadTg(x)});
+function watchAuto(){document.querySelectorAll("[data-auto]:not([data-obs]),[data-ytl]:not([data-obs]),.tgembed[data-tg]:not([data-obs]),[data-tgl]:not([data-obs])").forEach(x=>{x.setAttribute("data-obs","1");if(AUTOV&&x.dataset.auto&&isVidBox(x))AUTOV.observe(x);else if(AUTO)AUTO.observe(x);else if(x.dataset.auto)loadEmbed(x,x.dataset.auto);else if(x.dataset.ytl)loadYtl(x);else if(x.dataset.tgl)sxEmbed(x,x.dataset.tgl,"telegram");else loadTg(x)});
  const more=document.getElementById("more");if(more&&!more.dataset.obs){more.dataset.obs="1";if(MOREOBS)MOREOBS.observe(more)}
  document.querySelectorAll("[data-fixfb]:not([data-obs])").forEach(x=>{x.setAttribute("data-obs","1");fixFbCard(x,x.dataset.fixfb)})}
 // a Facebook "share" link not yet turned into the post's real address (Facebook refused the first try): ask the
@@ -2500,9 +2525,9 @@ function trendList(){return POSTS.filter(p=>(!p.lang||p.lang===lang)&&p.acc!=="n
 // Phones and tablets (no right column, Mak 12 Dec): the trending stories as a row of cards to swipe, top of "For you"
 /* 21 Dec (Mak): DEALS on the front page — PRIVATE: only editors see it while it is tested with real sellers. The deals
    come from the separate test page taprom.com/deals/ (approved, not expired). Remove the editor check to open it to all. */
-let DEALS=null,DEALSAT=0;
+let DEALS=null,DEALSAT=0;try{DEALS=JSON.parse(localStorage.getItem("kan_deals")||"null");if(!Array.isArray(DEALS))DEALS=null;else DEALS=DEALS.filter(d=>d&&d.expires>Date.now()/1000)}catch(e){DEALS=null}   // 23 Dec: remembered, so the strip does not push the page down
 function dealsStripHTML(){if(!(ME&&ME.editor))return "";
- if(Date.now()-DEALSAT>300000){DEALSAT=Date.now();fetch(API+"/api/deals").then(r=>r.ok?r.json():null).then(j=>{if(!j)return;const had=DEALS;DEALS=(j.deals||[]).filter(d=>d.expires>Date.now()/1000);
+ if(Date.now()-DEALSAT>300000){DEALSAT=Date.now();fetch(API+"/api/deals").then(r=>r.ok?r.json():null).then(j=>{if(!j)return;const had=DEALS;DEALS=(j.deals||[]).filter(d=>d.expires>Date.now()/1000);try{localStorage.setItem("kan_deals",JSON.stringify(DEALS.slice(0,12)))}catch(e){}
   if(JSON.stringify(had&&had.map(d=>d.id))!==JSON.stringify(DEALS.map(d=>d.id))&&view==="home"&&!thread)render()}).catch(()=>{})}
  const km=lang==="km",ds=DEALS||[];
  const kh=new Date(Date.now()+7*3600e3),nowM=kh.getUTCHours()*60+kh.getUTCMinutes();
@@ -2580,10 +2605,28 @@ function renderMain(){keepStash();if(typeof paintRunCount==="function"){if(threa
  if(!BOOTING&&!thread&&(topicF||q)&&uWaiting()&&upList().length<20){const v=view+uKey();loadU().then(add=>{if(add.length&&view+uKey()===v&&!thread)render()})}if(oldWaiting()&&!BOOTING&&(view==="talk"||view==="saved"||view==="page"||view==="profile"||topicF||q)){const v=JSON.stringify([view,topicF,q]);loadOld().then(add=>{if(add.length&&JSON.stringify([view,topicF,q])===v&&!thread)render()})}if(KEEP.length&&KEEP.some(e=>e.lang!==lang||e.me!==(ME?ME.id:"")))keepForget();document.body.dataset.view=thread&&!/^by-/.test(thread)?"thread":view;if(thread!==LIVEFOR){LIVEFOR=thread;CMQUIET=Date.now();if(thread)liveComments();else clearTimeout(CMLIVE)}
  const ta0=document.getElementById("cText");const hadF=ta0&&document.activeElement===ta0;const sel=ta0?[ta0.selectionStart,ta0.selectionEnd]:null;
  render2();
- if(!LIVE)document.querySelectorAll(".tgembed[data-tg]").forEach(el=>el.setAttribute("data-obs","1"));   // test mode: no Telegram
+ if(!LIVE)document.querySelectorAll(".tgembed[data-tg],[data-tgl]").forEach(el=>el.setAttribute("data-obs","1"));   // test mode: no Telegram
  const ta=document.getElementById("cText");
  if(ta){ta.value=draft;document.getElementById("cLen").textContent=draft.length+"/1000";if(hadF||focusC){ta.focus();if(sel&&hadF)ta.setSelectionRange(sel[0],sel[1]);focusC=false}}
 }
+/* 23 Dec 17:53 (Mak's video: "the window opens is not smooth"): a redraw threw away every picture, video card and post
+   that had already loaded and loaded it again (grey → picture → grey → picture). Now the new page is drawn beside the old
+   one and everything already loaded is MOVED into it. Frames (Facebook, Telegram…) move without reloading only where the
+   browser has moveBefore (Chrome/Edge 133+, Firefox 144+); elsewhere frames load again as before, pictures never do. */
+const KEEPSEL=".ecard[id],[data-tgl],figure.pic,.umedia,.dlc,article .avb img";
+function keepKey(x){if(x.matches(".ecard")){const a=x.querySelector(".ehead a")||x.querySelector("[data-v]");return a?x.id+"|"+(a.getAttribute("href")||a.dataset.v):null}
+ if(x.dataset.tgl)return "tg|"+x.dataset.tgl;if(x.matches(".dlc"))return "d|"+x.getAttribute("href")+"|"+x.textContent;
+ const m=x.matches("img,video")?x:x.querySelector("img,video");return m?x.className+"|"+m.getAttribute("src")+"|"+x.textContent:null}
+function fillCol(col,html){const old=[...col.childNodes],have=new Map();
+ if(col.dataset.lang===lang&&!document.querySelector(".fbx.vfs"))col.querySelectorAll(KEEPSEL).forEach(x=>{const k=keepKey(x);if(k){if(!have.has(k))have.set(k,[]);have.get(k).push(x)}});
+ col.dataset.lang=lang;if(!have.size){col.innerHTML=html}
+ else{const tp=document.createElement("template");tp.innerHTML=html;const top=[...tp.content.children];col.append(tp.content);
+  for(const r of top)for(const n of [...(r.matches(KEEPSEL)?[r]:[]),...r.querySelectorAll(KEEPSEL)]){if(!n.isConnected)continue;const k=keepKey(n),o=k&&have.get(k)&&have.get(k).shift();if(!o||!o.isConnected)continue;
+   const live=o.matches("iframe,video")||o.querySelector("iframe,video");
+   try{if(n.parentNode.moveBefore)n.parentNode.moveBefore(o,n);else if(!live)n.before(o);else continue;n.remove()}catch(e){}}
+  old.forEach(x=>x.remove())}
+ // video cards whose picture is remembered are drawn before the first paint: no grey box at all
+ col.querySelectorAll(".fbx[data-auto]:not([data-obs])").forEach(x=>{const p=findUP(x.dataset.auto);if(p&&p.link&&platformOf(p.link)==="facebook"&&fbVid(p.link)&&fbSaved(p.link)){x.setAttribute("data-obs","1");loadEmbed(x,x.dataset.auto)}})}
 function render2(){
  document.documentElement.lang=lang;
  document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
@@ -2613,19 +2656,19 @@ const ICO_MUSEUM=`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="curren
  if(!document.getElementById("fab"))document.body.insertAdjacentHTML("beforeend",`<button class="fab" id="fab" data-a="newpost" aria-label="${esc(t("pNewPost"))}">${ic("write")}</button>`);document.getElementById("fab").setAttribute("aria-label",t("pNewPost"));
  const col=document.getElementById("col");
  if(thread&&UPM[thread]){const a=UPM[thread];
-  col.innerHTML=`<div class="top"><div class="toph"><button class="back" data-a="back" aria-label="Back">${svg("back")}</button><h1>${esc(a.up.page?(lang==="en"&&a.up.page.name_en?a.up.page.name_en:a.up.page.name_km):(a.up.user||{}).name||t("someone"))}</h1></div></div><div class="thread">${upHTML(a.up)}${tg(thread)}</div>`}
+  fillCol(col,`<div class="top"><div class="toph"><button class="back" data-a="back" aria-label="Back">${svg("back")}</button><h1>${esc(a.up.page?(lang==="en"&&a.up.page.name_en?a.up.page.name_en:a.up.page.name_km):(a.up.user||{}).name||t("someone"))}</h1></div></div><div class="thread">${upHTML(a.up)}${tg(thread)}</div>`)}
  else if(thread&&!/^by-/.test(thread)){const p=POSTS.find(x=>x.id===thread);
-  col.innerHTML=`<div class="top"><div class="toph"><button class="back" data-a="back" aria-label="Back">${svg("back")}</button><h1>${esc(ACC[p.acc][lang])}</h1><span class="preview">${esc(t("preview"))}</span></div></div>${threadHTML(p)}`}
+  fillCol(col,`<div class="top"><div class="toph"><button class="back" data-a="back" aria-label="Back">${svg("back")}</button><h1>${esc(ACC[p.acc][lang])}</h1><span class="preview">${esc(t("preview"))}</span></div></div>${threadHTML(p)}`)}
  else{
   const own=view==="profile"&&ME&&profileId===ME.id;
   const title=q&&(view==="home"||view==="feeds")&&!thread?(q[0]==="#"?q:"🔍 "+q):topicF?TOP[topicF][lang]:view==="page"&&ACC[pageId]?ACC[pageId][lang]:own?t("myPage"):view==="notes"?t("bell"):view==="chats"||view==="chat"?t("chatT"):t(view);
   const tabs=view==="page"||view==="bayon"||view==="trips"?"":view==="profile"?(PROF&&PROF.user?`<button data-ptab="posts" aria-pressed="${ptab()==="posts"}">${esc(t("tabPosts"))} ${PROF.posts.length}</button><button data-ptab="reposts" aria-pressed="${ptab()==="reposts"}">${ic("rp")}${esc(t("rpTitle"))} ${(PROF.reposts||[]).length}</button>`:""):view==="mod"?[["queue","mQueue",MODQ.length],["members","mMembers",0],["badges","mBadges",(MBADGES||[]).length],["pages","mPages",(MPAGES||[]).filter(p=>p.status==="pending").length],["topics","mTopics",0],["chats","mChats",MCHATS?(MCHATS.held||[]).length+(MCHATS.reports||[]).length:0]].map(([k,l,n])=>`<button data-mtab="${k}" aria-pressed="${MTAB===k}">${esc(t(l))}${n?` (${n})`:""}</button>`).join(""):view==="watch"||view==="notes"||view==="chats"||view==="chat"?"":view==="feeds"?Object.keys(TOP).filter(k=>topShown(k,12)||k===topicF).map(k=>`<button data-topic="${k}" aria-pressed="${topicF===k}">${esc(TOP[k][lang])}</button>`).join("")
    :`<button data-feed="foryou" aria-pressed="${feed==="foryou"}">${esc(t("foryou"))}</button><button data-feed="latest" aria-pressed="${feed==="latest"}">${esc(t("latest"))}</button>${ME?`<button data-feed="following" aria-pressed="${feed==="following"}">${esc(t("folFeed"))}</button>`:""}<button data-a="mypage" aria-pressed="false">${ic("user")}${esc(t("myPage"))}</button>`;
   const ps=view==="mod"||view==="watch"||view==="bayon"||view==="trips"||view==="page"||view==="profile"||view==="notes"||view==="chats"||view==="chat"?[]:list();
-  col.innerHTML=`<div class="top"><div class="toph">${topicF?`<button class="back" data-a="clear" aria-label="Back">${svg("back")}</button>`:`<svg class="mark" style="width:32px;height:32px"><use href="#logo"/></svg>`}<h1>${esc(title)}</h1>
+  fillCol(col,`<div class="top"><div class="toph">${topicF?`<button class="back" data-a="clear" aria-label="Back">${svg("back")}</button>`:`<svg class="mark" style="width:32px;height:32px"><use href="#logo"/></svg>`}<h1>${esc(title)}</h1>
    <div class="lang mlang" role="group" aria-label="Language" style="margin:0 0 0 auto;display:"><button data-lang="km" aria-pressed="${lang==="km"}">ខ្មែរ</button><button data-lang="en" aria-pressed="${lang==="en"}">EN</button></div>
    <span class="preview">${esc(t("preview"))}</span>${searchIconHTML()}${chatIconHTML()}${bellHTML()}</div><div class="fwrap"><button class="farr l" data-fs="-1" aria-label="‹" tabindex="-1" hidden>‹</button><div class="feeds" role="group">${tabs}</div><button class="farr r" data-fs="1" aria-label="›" tabindex="-1" hidden>›</button></div></div>
-   ${view==="chats"?chatsHTML():view==="chat"?chatHTML():view==="notes"?notesHTML():view==="watch"?(wLastState=wState(),watchHTML()):view==="bayon"?bayonHTML():view==="trips"?tripsHTML():view==="profile"?profileHTML():view==="page"?pageHTML():view==="mod"&&MUSER?memberHTML():view==="mod"&&MTAB==="members"?membersHTML():view==="mod"&&MTAB==="badges"?badgesHTML():view==="mod"&&MTAB==="pages"?modPagesHTML():view==="mod"&&MTAB==="topics"?modTopicsHTML():view==="mod"&&MTAB==="chats"?modChatsHTML():view==="mod"?(flagsHTML()+(MODQ.length?`<div class="wsec">${esc(t("pModPosts"))} (${MODQ.length})</div>`+MODQ.map(p=>upHTML(p,"mod")).join(""):"")+modHTML()||`<p class="empty">${esc(t("modNone"))}</p>`):feedHTML(ps)}`}
+   ${view==="chats"?chatsHTML():view==="chat"?chatHTML():view==="notes"?notesHTML():view==="watch"?(wLastState=wState(),watchHTML()):view==="bayon"?bayonHTML():view==="trips"?tripsHTML():view==="profile"?profileHTML():view==="page"?pageHTML():view==="mod"&&MUSER?memberHTML():view==="mod"&&MTAB==="members"?membersHTML():view==="mod"&&MTAB==="badges"?badgesHTML():view==="mod"&&MTAB==="pages"?modPagesHTML():view==="mod"&&MTAB==="topics"?modTopicsHTML():view==="mod"&&MTAB==="chats"?modChatsHTML():view==="mod"?(flagsHTML()+(MODQ.length?`<div class="wsec">${esc(t("pModPosts"))} (${MODQ.length})</div>`+MODQ.map(p=>upHTML(p,"mod")).join(""):"")+modHTML()||`<p class="empty">${esc(t("modNone"))}</p>`):feedHTML(ps)}`)}
  document.getElementById("flinks").innerHTML=footLinks();fArrows(true);
  {const sm=document.getElementById("smodeR");if(sm)sm.innerHTML=`<button data-a="smsite" aria-pressed="true">${svg("search")}${esc(t("srchSite"))}</button><button data-a="smtrip" aria-pressed="false">${svg("trips")}${esc(t("srchTrip"))}</button>`}
  if(view==="trips"&&TRIP)requestAnimationFrame(drawTripMap);

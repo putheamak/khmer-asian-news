@@ -1485,3 +1485,11 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Tiger Cubs: pin has `until: 2026-12-23`; from 24 Dec it is a regular series (rotation rules). RULE: give a pin an `until`.
 - FIX: the evening run asked YouTube's web pages hundreds of times ("429 Too Many Requests"); it now believes YouTube's API.
 - Checks: tests/test_cinema.py; tools/local/check_cinema.py; workflow "Watch check" (films = true lists the pool).
+
+### 23 Dec 17:53 — Opening must be smooth (Mak: "The window opens is not smooth. Please check, recommend, and fix it")
+- What has already loaded stays. A redraw MOVES loaded pictures, video cards and posts into the new page (`fillCol`, `KEEPSEL`); a card never goes back to grey.
+- Facebook's `width:0` fault made some posts blank boxes 7,000–9,000 px tall: our box always sets the frame's width; a height above 3,000 px is never remembered or shown.
+- Video cards remember the picture's address, title and shape on the device for 12 hours; the shine stays until the picture is in (no dark empty card).
+- A post its app no longer gives = one short line («មិនអាចបង្ហាញនៅទីនេះបានទេ») with the link to the original; no black or empty box.
+- Telegram photos of radar stories load like every other app: shine with the name, remembered height, a link after 15 s if Telegram does not open.
+- Check: `python3 tools/local/check_smooth_open.py docs`; live: workflow "Facebook box probe (read only)".
