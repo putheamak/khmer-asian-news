@@ -154,3 +154,18 @@ test("Post window's warning (23 Dec): a refused video is told; a phone link is o
   const late = async (u) => u.includes("/share/") ? (++n > 4 ? res(302, { location: "https://www.facebook.com/reel/987654321/" }) : res(400)) : res(400);
   assert.equal((await (await facebookVideoInfo("https://www.facebook.com/share/v/abc123/", undefined, late, true, 1)).json()).code, 400);
 });
+
+test("LinkedIn (23 Dec): post links known, phone link opened without tracking, profile is not a post, parts and 'gone' read", async () => {
+  const { linkedinId, linkedinInfo, resolveLink, isShortLink } = await import("../src/index.js");
+  const P = "https://www.linkedin.com/posts/mak-sithirith-26882140_30-years-water-share-7531974757882155008-D50D";
+  assert.deepEqual(linkedinId(P + "/?utm_source=x&rcm=AB"), ["share", "7531974757882155008"]);
+  assert.deepEqual(linkedinId("https://www.linkedin.com/feed/update/urn:li:activity:6991428791713632258/"), ["activity", "6991428791713632258"]);
+  assert.equal(linkedinId("https://www.linkedin.com/in/mak-sithirith-26882140/"), null);
+  assert.ok(isShortLink("https://lnkd.in/p/gQJ2p46b") && !isShortLink("https://lnkd.in/gTimeJHh"));
+  assert.equal(await resolveLink("https://lnkd.in/p/gQJ2p46b", async () => res(301, { location: P + "/?utm_source=x&rcm=AB" }), 1), P);
+  const page = '<article><p class="a" data-test-id="main-feed-activity-embed-card__commentary">30 years &amp; a <a href="x">book</a></p><ul data-test-id="feed-images-content"><li data-test-id="feed-images-content__list-item"><img data-delayed-url="https://media.licdn.com/a?e=1&amp;t=2"></li></ul></article>';
+  const d = await (await linkedinInfo(P, undefined, async () => res(200, {}, page))).json();
+  assert.equal(d.kind, "image"); assert.equal(d.imgs, 1); assert.equal(d.img, "https://media.licdn.com/a?e=1&t=2"); assert.deepEqual(d.words, ["30 years & a book"]);
+  assert.equal((await (await linkedinInfo(P, undefined, async () => res(404))).json()).gone, true);
+  assert.equal((await (await linkedinInfo(P, undefined, async () => res(999))).json()).gone, false);
+});

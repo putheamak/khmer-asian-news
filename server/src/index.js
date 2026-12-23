@@ -185,7 +185,7 @@ export function pageLight(post, page) {
   const other = (u) => { const h = host(u); return h && h !== own && !h.endsWith("." + own); };
   if (post.link && post.platform === "web" && other(post.link)) return { light: "yellow", why: "link to another website" };
   const inText = (post.text || "").match(/https?:\/\/\S+/g) || [];
-  if (inText.some((u) => other(u) && !platformOf(u)?.match(/^(telegram|youtube|tiktok|facebook|instagram|bluesky|x|threads|whatsapp)$/))) return { light: "yellow", why: "link to another website" };
+  if (inText.some((u) => other(u) && !platformOf(u)?.match(/^(telegram|youtube|tiktok|facebook|instagram|bluesky|x|threads|linkedin|whatsapp)$/))) return { light: "yellow", why: "link to another website" };
   return { light: "green", why: null };
 }
 async function pageTeam(env, pageId) {
@@ -330,6 +330,7 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   if (m === "GET" && p === "/api/announcements") return announcements(env);
   if (m === "GET" && p === "/api/story-flags") return storyFlags(env);
   if (m === "GET" && p === "/api/counts") return counts(env);
+  if (m === "GET" && p === "/api/li") return linkedinInfo(url.searchParams.get("url"), ctx);   // LinkedIn post: its parts, for the height (23 Dec)
   if (m === "GET" && p === "/api/tt") return tiktokInfo(url.searchParams.get("url"), ctx);   // TikTok picture + title (13 Dec)
   if (m === "GET" && p === "/api/fb") return facebookVideoInfo(url.searchParams.get("url"), ctx, fetch, url.searchParams.get("fresh") === "1");   // Facebook video picture + title (14 Dec)
   if (m === "GET" && p === "/api/pages") return pageCounts(env);
@@ -555,6 +556,7 @@ export function platformOf(link) {
   // 13 Dec (Mak: "every social media the same as Facebook"): X posts, Threads posts, WhatsApp channels
   if ((h === "x.com" || h === "twitter.com") && /\/status(es)?\/\d+/.test(u.pathname)) return "x";
   if ((h === "threads.net" || h === "threads.com") && /^\/@[\w.]+\/post\/[\w-]+/.test(u.pathname)) return "threads";
+  if (linkedinId(link)) return "linkedin";   // LinkedIn POSTS only (23 Dec); a profile or company page is a website link
   if (h === "whatsapp.com" && /^\/channel\/\w+/.test(u.pathname)) return "whatsapp";
   return "web";
 }
@@ -903,7 +905,7 @@ export async function facebookAddress(link, fetcher = fetch) {
 // Short "share" links of the other apps (13 Dec, Mak: a TikTok vt.tiktok.com link showed only "tap to view"):
 // TikTok vt./vm.tiktok.com and tiktok.com/t/, Instagram /share/ and instagr.am, X t.co. Like Facebook's share links
 // they hold no post number, so the server follows them to the real address (posting, then hourly, then on request).
-const SHORT = /^https?:\/\/((vt|vm)\.tiktok\.com\/|(www\.|m\.)?tiktok\.com\/t\/|(www\.)?instagram\.com\/share\/|instagr\.am\/|t\.co\/)/;
+const SHORT = /^https?:\/\/(lnkd\.in\/p\/|(vt|vm)\.tiktok\.com\/|(www\.|m\.)?tiktok\.com\/t\/|(www\.)?instagram\.com\/share\/|instagr\.am\/|t\.co\/)/;
 export const isShortLink = (l) => isFbShare(l) || SHORT.test(String(l || ""));
 function realOf(u) {                      // the real post address, cleaned of tracking, or null
   let x; try { x = new URL(u); } catch { return null; }
@@ -915,6 +917,10 @@ function realOf(u) {                      // the real post address, cleaned of t
     return null;
   }
   if (h.endsWith("instagram.com")) return (m = x.pathname.match(/^\/(?:[\w.]+\/)?(p|reel|reels|tv)\/([\w-]+)/)) ? `https://www.instagram.com/${m[1] === "reels" ? "reel" : m[1]}/${m[2]}/` : null;
+  if (h.endsWith("linkedin.com")) {        // 23 Dec: without LinkedIn's tracking (it names the person who shared)
+    const id = linkedinId(u); if (id) return x.pathname.startsWith("/posts/") ? `https://www.linkedin.com${x.pathname.replace(/\/$/, "")}` : `https://www.linkedin.com/feed/update/urn:li:${id[0]}:${id[1]}`;
+    if (/^\/(authwall|login|uas|checkpoint|signup)/.test(x.pathname)) return null;
+  }
   if (SHORT.test(u) || isFbShare(u)) return null;
   return x.toString();                     // t.co → wherever it points (X post, YouTube, a website…)
 }
@@ -962,6 +968,31 @@ export async function resolveLink(link, fetcher = fetch, tries = 3, pause = 1200
     if (i < tries - 1) await new Promise((r) => setTimeout(r, pause * (i + 1)));
   }
   return link;
+}
+
+// LinkedIn posts (23 Dec, Mak: a LinkedIn post showed only an empty "Web" card): shown with LinkedIn's official embed. It
+// never tells its height, so the page needs its parts: the words, the kind of media and the picture's address (only to
+// know its shape; pictures stay on LinkedIn). gone = LinkedIn itself says 404 (deleted, not public, embedding off).
+export function linkedinId(l) {
+  const m = String(l || "").match(/^https?:\/\/(?:[\w-]+\.)?linkedin\.com\/(?:posts\/[^?#]*?[-_]|feed\/update\/urn(?::|%3A)li(?::|%3A)|embed\/feed\/update\/urn(?::|%3A)li(?::|%3A))(activity|share|ugcPost)(?:-|:|%3A)(\d{15,22})/i);
+  return m && [/^ugc/i.test(m[1]) ? "ugcPost" : m[1].toLowerCase(), m[2]];
+}
+export async function linkedinInfo(link, ctx = { waitUntil: (p) => p }, fetcher = fetch) {
+  const id = linkedinId(link); if (!id) throw fail("not a LinkedIn post address");
+  const key = new Request(`https://cache.khmerasian/li1/${id[0]}/${id[1]}`), cache = typeof caches !== "undefined" ? caches.default : null;
+  const hit = cache && (await cache.match(key)); if (hit) return new Response(hit.body, hit);
+  let code = 0, h = "";
+  try { const r = await fetcher(`https://www.linkedin.com/embed/feed/update/urn:li:${id[0]}:${id[1]}`, { headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36", "Accept-Language": "en" } });
+    code = r.status || 0; if (code === 200) h = await r.text(); } catch { code = -1; }
+  const a = h.includes("<article") ? h.slice(h.indexOf("<article"), h.lastIndexOf("</article>")) : "";
+  const words = [...a.matchAll(/<p[^>]*data-test-id="[^"]*commentary"[^>]*>([\s\S]*?)<\/p>/g)].map((m) => unent(m[1].replace(/<br\s*\/?>/g, "\n").replace(/<[^>]+>/g, "")).slice(0, 4000));
+  const imgs = (a.match(/data-test-id="feed-images-content__list-item"/g) || []).length;
+  const img = imgs === 1 ? unent((a.slice(a.indexOf("feed-images-content__list-item")).match(/data-delayed-url="(https:\/\/media\.licdn\.com\/[^"]+)"/) || [])[1] || "") : "";
+  const kind = !a ? null : /data-test-id="feed-reshare-content"/.test(a) ? "reshare" : imgs ? "image" : /data-test-id="article-content"/.test(a) ? "article"
+    : /<video|<iframe|video|document|poll/i.test(a.replace(/<p[^>]*commentary"[\s\S]*?<\/p>/g, "")) ? "other" : "text";
+  const res = json({ code, gone: code === 404 || code === 410, ok: !!a, kind, words, imgs, img: img || null }, 200, { "Cache-Control": `public, max-age=${a ? 21600 : 600}` });
+  if (cache) ctx.waitUntil(cache.put(key, res.clone()));
+  return res;
 }
 
 // TikTok posts show TikTok's own picture + ▶ and load the heavy player only on tap (Mak, 13 Dec: "Option B").
@@ -1473,7 +1504,7 @@ export async function fixFbLinks(env, fetcher = fetch) {
   const { results } = await env.DB.prepare(
     `SELECT id, link FROM posts WHERE link LIKE '%facebook.com/share/%' OR link LIKE '%fb.me/%' OR link LIKE '%vt.tiktok.com/%'
       OR link LIKE '%vm.tiktok.com/%' OR link LIKE '%tiktok.com/t/%' OR link LIKE '%instagram.com/share/%' OR link LIKE '%instagr.am/%'
-      OR link LIKE '%://t.co/%' ORDER BY id DESC LIMIT 10`).all();
+      OR link LIKE '%://t.co/%' OR link LIKE '%lnkd.in/p/%' ORDER BY id DESC LIMIT 10`).all();
   let fixed = 0;
   for (const r of results) {
     const real = isFbShare(r.link) ? await facebookAddress(r.link, fetcher) : await followShort(r.link, fetcher);

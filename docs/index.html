@@ -129,9 +129,9 @@ a.eload{display:block;text-align:center;text-decoration:none}
    blank box 7,000–9,000 px tall (measured live). The frame always keeps the width of our box. */
 .fbx.fp .fb-post,.fbx.fp .fb-post>span{display:block!important;width:100%!important}.fbx.fp .fbs iframe{width:100%!important}
 .fbx.fbcd:not(.ready) .fbc{opacity:0}
-.fbx.sx-telegram:not(.ready)::after{content:"Telegram …"}.fbx.sx-instagram:not(.ready)::after{content:"Instagram …"}.fbx.sx-x:not(.ready)::after{content:"X …"}.fbx.sx-threads:not(.ready)::after{content:"Threads …"}
+.fbx.sx-telegram:not(.ready)::after{content:"Telegram …"}.fbx.sx-instagram:not(.ready)::after{content:"Instagram …"}.fbx.sx-x:not(.ready)::after{content:"X …"}.fbx.sx-threads:not(.ready)::after{content:"Threads …"}.fbx.sx-linkedin:not(.ready)::after{content:"LinkedIn …"}
 .nov{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;width:100%;padding:12px 14px;color:var(--mute);font-size:14px}.nov a{color:var(--blue);font-weight:700;min-height:44px;display:inline-flex;align-items:center}.fbx.gone{animation:none!important;background:none!important;min-height:0!important;padding:0}.fbx.gone::after{content:none!important}
-.fbx.sx-tiktok:not(.ready){min-height:min(620px,calc((100vw - 40px) * 16 / 9 + 16px))}.fbx.sx-instagram:not(.ready){min-height:560px}.fbx.sx-telegram:not(.ready){min-height:260px}.fbx.sx-x:not(.ready){min-height:300px}.fbx.sx-threads:not(.ready){min-height:560px}
+.fbx.sx-tiktok:not(.ready){min-height:min(620px,calc((100vw - 40px) * 16 / 9 + 16px))}.fbx.sx-instagram:not(.ready){min-height:560px}.fbx.sx-telegram:not(.ready){min-height:260px}.fbx.sx-x:not(.ready){min-height:300px}.fbx.sx-threads:not(.ready){min-height:560px}.fbx.sx-linkedin:not(.ready){min-height:640px}
 .sxs{display:flex;justify-content:center;width:100%}.sxs iframe{border:0;display:block;background:transparent;border-radius:10px}
 .sx-tiktok iframe{width:min(100%,340px);aspect-ratio:9/16;height:auto;background:#000}
 .sx-instagram iframe{width:min(100%,400px);height:540px;background:#fff}
@@ -1063,18 +1063,20 @@ try{SESSION=localStorage.getItem("kan_session")}catch(e){}
 const lsGet=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const nowS=()=>Math.floor(Date.now()/1000);
+// LinkedIn POST → ["share"|"activity"|"ugcPost", number]; a profile or company page is not a post (23 Dec)
+function liId(l){const m=String(l||"").match(/^https?:\/\/(?:[\w-]+\.)?linkedin\.com\/(?:posts\/[^?#]*?[-_]|(?:embed\/)?feed\/update\/urn(?::|%3A)li(?::|%3A))(activity|share|ugcPost)(?:-|:|%3A)(\d{15,22})/i);return m&&[/^ugc/i.test(m[1])?"ugcPost":m[1].toLowerCase(),m[2]]}
 function platformOf(link){let u;try{u=new URL(link)}catch(e){return null}if(!/^https?:$/.test(u.protocol))return null;
  const h=u.hostname.replace(/^(www|m|mobile|web)\./,"");
  if(h==="t.me"&&/^\/(s\/)?\w+\/\d+/.test(u.pathname))return "telegram";if(h==="youtu.be"||h.endsWith("youtube.com"))return "youtube";
  if(h.endsWith("tiktok.com"))return "tiktok";if(h.endsWith("facebook.com")||h==="fb.watch")return "facebook";if(h.endsWith("instagram.com"))return "instagram";if(h==="bsky.app"&&/^\/profile\/[^/]+\/post\/\w+/.test(u.pathname))return "bluesky";
- if((h==="x.com"||h==="twitter.com")&&/\/status(es)?\/\d+/.test(u.pathname))return "x";if((h==="threads.net"||h==="threads.com")&&/^\/@[\w.]+\/post\/[\w-]+/.test(u.pathname))return "threads";
+ if((h==="x.com"||h==="twitter.com")&&/\/status(es)?\/\d+/.test(u.pathname))return "x";if((h==="threads.net"||h==="threads.com")&&/^\/@[\w.]+\/post\/[\w-]+/.test(u.pathname))return "threads";if(liId(link)||(h==="lnkd.in"&&/^\/p\/\w/.test(u.pathname)))return "linkedin";
  if(h==="whatsapp.com"&&/^\/channel\/\w+/.test(u.pathname))return "whatsapp";return "web"}
 // short "share" links (no post number yet): the server turns them into the real address (13 Dec)
 // while the server repairs it, the box already has the space of that app's player (13 Dec: a 120 px box that became a
 // 620 px TikTok player pushed the page down — layout jump 0.21 on the live speed check)
-const shortCls=l=>/tiktok\.com/.test(l)?"sx sx-tiktok":/instagr(am\.com|\.am)/.test(l)?"sx sx-instagram":/facebook\.com\/share\/r\//.test(l)?"fr":/facebook\.com\/share\/v\//.test(l)?"fv":/facebook\.com|fb\.me/.test(l)?"fp":"";
-const isShortL=l=>/^https?:\/\/((www\.|m\.|web\.)?facebook\.com\/share\/|fb\.me\/|(vt|vm)\.tiktok\.com\/|(www\.|m\.)?tiktok\.com\/t\/|(www\.)?instagram\.com\/share\/|instagr\.am\/|t\.co\/)/.test(l||"");
-const PLAT={telegram:["Telegram","#229ED9"],youtube:["YouTube","#FF0033"],tiktok:["TikTok","#111"],facebook:["Facebook","#1877F2"],instagram:["Instagram","#C13584"],bluesky:["Bluesky","#1185FE"],x:["X","#000"],threads:["Threads","#000"],whatsapp:["WhatsApp","#1DA851"],web:["Web","#5b6378"]};
+const shortCls=l=>/lnkd\.in/.test(l)?"sx sx-linkedin":/tiktok\.com/.test(l)?"sx sx-tiktok":/instagr(am\.com|\.am)/.test(l)?"sx sx-instagram":/facebook\.com\/share\/r\//.test(l)?"fr":/facebook\.com\/share\/v\//.test(l)?"fv":/facebook\.com|fb\.me/.test(l)?"fp":"";
+const isShortL=l=>/^https?:\/\/((www\.|m\.|web\.)?facebook\.com\/share\/|fb\.me\/|(vt|vm)\.tiktok\.com\/|(www\.|m\.)?tiktok\.com\/t\/|(www\.)?instagram\.com\/share\/|instagr\.am\/|t\.co\/|lnkd\.in\/p\/)/.test(l||"");
+const PLAT={telegram:["Telegram","#229ED9"],youtube:["YouTube","#FF0033"],tiktok:["TikTok","#111"],facebook:["Facebook","#1877F2"],instagram:["Instagram","#C13584"],bluesky:["Bluesky","#1185FE"],x:["X","#000"],threads:["Threads","#000"],linkedin:["LinkedIn","#0A66C2"],whatsapp:["WhatsApp","#1DA851"],web:["Web","#5b6378"]};
 // test mode: a pretend account and posts kept in this browser, so the editor can try everything before the server is live
 async function testApi(path,o){const users=lsGet("kan_t_users",{}),posts=lsGet("kan_t_posts",[]);const uid=lsGet("kan_t_me",null);
  const me=uid?users[uid]:null;const sh=p=>({...p,user:users[p.uid]});
@@ -1882,16 +1884,37 @@ function fbEmbed(el,link){const vid=/\/videos?\/|\/reel\/|fb\.watch|\/watch/.tes
    Each app's own official embed page in a frame, loaded ~2 screens early. The shine stays until the frame has loaded
    AND reached its size (apps tell their height by message), then it fades in; each post's height is remembered on
    this phone, so the space is right next time. TikTok uses TikTok's Embed Player: a fixed 9:16 frame (never jumps). */
-const SX={tiktok:1,instagram:1,telegram:1,x:1,threads:1};
+const SX={tiktok:1,instagram:1,telegram:1,x:1,threads:1,linkedin:1};
 function sxSrc(link,plat){let m;const dark=matchMedia("(prefers-color-scheme: dark)").matches;
  if(plat==="tiktok"&&(m=link.match(/\/(?:video|photo|v)\/(\d+)/)))return `https://www.tiktok.com/player/v1/${m[1]}?description=1&music_info=1&rel=0&closed_caption=1`;
  if(plat==="instagram"&&(m=link.match(/instagram\.com\/(?:[\w.]+\/)?(p|reels?|tv)\/([\w-]+)/)))return `https://www.instagram.com/${m[1]==="reels"?"reel":m[1]}/${m[2]}/embed/captioned/`;
  if(plat==="telegram"&&(m=link.match(/t\.me\/(?:s\/)?(\w+\/\d+)/)))return `https://t.me/${m[1]}?embed=1&userpic=false${dark?"&dark=1":""}`;
  if(plat==="x"&&(m=link.match(/\/status(?:es)?\/(\d+)/)))return `https://platform.twitter.com/embed/Tweet.html?id=${m[1]}&theme=${dark?"dark":"light"}&dnt=true&lang=${lang==="km"?"en":"en"}`;
  if(plat==="threads"&&(m=link.match(/threads\.(?:net|com)\/(@[\w.]+)\/post\/([\w-]+)/)))return `https://www.threads.com/${m[1]}/post/${m[2]}/embed`;
+ if(plat==="linkedin"&&(m=liId(link)))return `https://www.linkedin.com/embed/feed/update/urn:li:${m[0]}:${m[1]}`;
  return null}
 const SXT=new Map();   // frame → its box state
-function sxEmbed(el,link,plat){const src=sxSrc(link,plat);if(!src)return;const H=fbHeights()[link];
+/* LinkedIn (23 Dec 23:29, Mak: his book post showed only an empty "Web" card): LinkedIn's own embed, opened near the screen
+   like the other apps. It never tells its height, so the height is worked out from the post's parts (measured live at
+   300–500 px). LinkedIn cuts pictures to 400 px high; a tall picture (a book cover) shows whole in a narrower frame, which
+   is then enlarged. LinkedIn says "gone" → the short line. Parts unknown → a normal frame that scrolls inside. */
+const LIQ={};
+function liInfo(l){return LIQ[l]||(LIQ[l]=fetch(API+"/api/li?url="+encodeURIComponent(l)).then(r=>r.ok?r.json():{}).catch(()=>({})))}
+function liShape(u){return !u?Promise.resolve(0):new Promise(r=>{const i=new Image(),t=setTimeout(()=>r(0),5000);i.referrerPolicy="no-referrer";i.onload=()=>{clearTimeout(t);r(i.naturalWidth/i.naturalHeight)};i.onerror=()=>{clearTimeout(t);r(0)};i.src=u})}
+function liTextH(s,w){if(!s)return 0;const d=document.createElement("div");d.style.cssText=`position:absolute;visibility:hidden;left:0;top:0;width:${w}px;font:14px/21px -apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;white-space:pre-wrap;overflow-wrap:break-word`;d.textContent=s.trim();document.body.append(d);const h=d.offsetHeight;d.remove();return h}
+function liSize(d,r,W){let w=Math.min(W,540),z=1;const narrow=()=>w<400,W0=w;
+ if(d.kind==="image"&&d.imgs===1&&r&&400*r<w){w=Math.max(300,Math.round(400*r)+2);w=Math.min(w,W0);z=Math.min(W0/w,1.35)}
+ const T=(d.words||[]).reduce((a,x,i)=>a+liTextH(x,w-34-(d.kind==="reshare"&&i===(d.words.length-1)?34:0)),0),bar=narrow()?78:44,top=77+(w<330?24:0);
+ const art=(w-2)/1.91+72,med=d.kind==="image"?(d.imgs===1&&r?Math.min(400,(w-2)/r):400):d.kind==="article"?art:d.kind==="reshare"?480:d.kind==="text"?0:420;
+ return {w,z,h:Math.ceil(top+T+4+med+60+bar+4)}}
+async function liEmbed(el,link){const src=sxSrc(link,"linkedin");if(!src)return;const H=fbHeights()[link];
+ el.removeAttribute("data-auto");el.classList.remove("ready");el.classList.add("on");el.dataset.link=link;el.style.minHeight=(H||el.offsetHeight)+"px";el.innerHTML="";
+ const d=API?await liInfo(link):{};if(d.gone){embedGone(el,link,"LinkedIn");return}
+ const r=await liShape(d.img);if(!el.isConnected)return;const W=Math.max(280,el.clientWidth-(parseFloat(getComputedStyle(el).paddingLeft)||0)*2),q=d.ok?liSize(d,r,W):{w:Math.min(W,540),z:1,h:640};
+ el.innerHTML=`<div class="fbs sxs" style="display:block;width:${Math.floor(q.w*q.z)}px;height:${Math.ceil(q.h*q.z)}px;margin:0 auto;overflow:hidden"><iframe src="${esc(src)}" title="LinkedIn" style="width:${q.w}px;height:${q.h}px;max-width:none;border:0;display:block;transform:scale(${q.z});transform-origin:0 0" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+ let shown=false;const reveal=()=>{if(shown)return;shown=true;el.style.minHeight="";el.classList.add("ready");requestAnimationFrame(()=>{const h=el.offsetHeight;if(h>120)fbHeights(link,h)})};
+ el.querySelector("iframe").addEventListener("load",()=>setTimeout(reveal,500));setTimeout(reveal,9000)}
+function sxEmbed(el,link,plat){if(plat==="linkedin")return liEmbed(el,link);const src=sxSrc(link,plat);if(!src)return;const H=fbHeights()[link];
  el.removeAttribute("data-auto");el.classList.remove("ready");el.classList.add("on");el.dataset.link=link;el.style.minHeight=(H||el.offsetHeight)+"px";
  el.innerHTML=`<div class="fbs sxs"><iframe src="${esc(src)}" title="${esc((PLAT[plat]||PLAT.web)[0])}" scrolling="no" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
  const f=el.querySelector("iframe"),st={el,link,plat,shown:false,loaded:false,sized:plat==="tiktok"||plat==="threads",t:null};SXT.set(f,st);
@@ -2098,8 +2121,10 @@ function embedFrame(link,plat){let m;
  if(plat==="facebook")return `<iframe src="https://www.facebook.com/plugins/${/\/videos?\/|fb\.watch|\/reel\//.test(link)?"video":"post"}.php?href=${encodeURIComponent(link)}&show_text=true&width=500" class="emf f" scrolling="no" allow="encrypted-media; fullscreen" allowfullscreen></iframe>`;
  if(plat==="telegram")return `<div class="tgembed" data-tg="${esc(link.replace(/^https?:\/\/t\.me\/(s\/)?/,""))}"></div>`;
  return null}
-function embedCard(p){if(!p.link)return "";let plat=p.platform||"web";if(plat==="web")plat=platformOf(p.link)||"web";const [nm,col]=PLAT[plat];let host="";try{host=new URL(p.link).hostname.replace(/^www\./,"")}catch(e){}
- const canEmbed=plat!=="web"&&!/^(whatsapp|x|threads)$/.test(plat)&&!(plat==="facebook"&&!fbEmbeddable(p.link));   // WhatsApp has no embed: "Open on WhatsApp"
+function embedCard(p){if(!p.link)return "";let plat=p.platform||"web";if(plat==="web")plat=platformOf(p.link)||"web";let host="";try{host=new URL(p.link).hostname.replace(/^www\./,"")}catch(e){}
+ if(plat==="web"&&/(^|\.)linkedin\.com$/.test(host))plat="linkedin";   // a profile or company page: LinkedIn's name + "Open on LinkedIn"
+ const [nm,col]=PLAT[plat]||PLAT.web;
+ const canEmbed=plat!=="web"&&!/^(whatsapp|x|threads|linkedin)$/.test(plat)&&!(plat==="facebook"&&!fbEmbeddable(p.link));   // WhatsApp has no embed: "Open on WhatsApp"
  const yt=plat==="youtube"&&ytId(p.link);
  const pl=plat==="youtube"&&!yt&&ytList(p.link);
  // playlist (Mak, 6 Dec): YouTube's own player opens by itself near the screen (picture + title shown), plays on ▶
@@ -2233,7 +2258,7 @@ function composerHTML(){if(!CMP)return "";const k=CMP.kind;if(k==="setup")return
    ${showLink?`<label class="lbl" for="cLink">${esc(t("pLinkL"))}</label><div class="pgadd"><input id="cLink" class="cin" type="url" inputmode="url" placeholder="https://" value="${esc(CMP.link||"")}">${navigator.clipboard&&navigator.clipboard.readText?`<button type="button" class="pbtn ghost" data-a="cpaste">${ic("link")}${esc(t("pPaste"))}</button>`:""}</div>
     <div id="cFbNo" role="status">${CMP.fbNo&&CMP.fbNo===(CMP.link||"").trim()?`<p class="fbno">⚠️ ${esc(t("pFbNo"))}</p>`:""}</div>
     <a class="muted small" href="share.html" target="_blank" rel="noopener">${esc(t("pHowFb"))} ↗</a>
-    <div class="plats">${["facebook","telegram","tiktok","instagram","youtube","bluesky","x","threads"].map(x=>`<span class="pbadge${plat===x?" on":""}" style="background:${PLAT[x][1]}">${PLAT[x][0]}</span>`).join("")}</div>
+    <div class="plats">${["facebook","telegram","tiktok","instagram","youtube","bluesky","x","threads","linkedin"].map(x=>`<span class="pbadge${plat===x?" on":""}" style="background:${PLAT[x][1]}">${PLAT[x][0]}</span>`).join("")}</div>
     ${plat==="web"?`<p class="muted small">${esc(t("pWebNote"))}</p>`:""}`:""}
    <div class="ctools"><button class="tool" data-a="pickfile"${m||CMP.link?" disabled":""}>${ic("image")}${esc(t("pImport"))}</button><button class="tool" data-a="addhash">＃ ${esc(t("pAddHash"))}</button>
     <button class="tool" data-a="showlink"${m?" disabled":""}>${ic("link")}${esc(t("pAddLink"))}</button><input id="cFile" type="file" accept="image/jpeg,image/png,image/webp,image/heic,video/mp4,video/webm,video/quicktime" hidden></div>
@@ -2315,7 +2340,7 @@ async function sendPost(){const link=((document.getElementById("cLink")||{}).val
   render();Promise.all([loadFeed(),ME?loadProfile(ME.id):null]).then(()=>{saveSnap();if(!CMP&&(view==="profile"||scrollY<80))render()})}
  catch(e){CMP.busy=false;if(e.status===428)return needAdult();drawComposer();toast(e.status===429?t("pLimit"):e.message||t("cFail"))}}
 document.addEventListener("input",e=>{if(!CMP)return;if(e.target.id==="suName")CMP.name=e.target.value;if(e.target.id==="suBio")CMP.bio=e.target.value;if(e.target.id==="cTxt"){CMP.text=e.target.value;const l=document.getElementById("cLen");if(l)l.textContent=CMP.text.length+"/1000"}
- if(e.target.id==="cLink"){CMP.link=e.target.value;fbLinkTyped();const p=platformOf(CMP.link.trim());document.querySelectorAll(".plats .pbadge").forEach((b,i)=>b.classList.toggle("on",["facebook","telegram","tiktok","instagram","youtube","bluesky","x","threads"][i]===p))}});
+ if(e.target.id==="cLink"){CMP.link=e.target.value;fbLinkTyped();const p=platformOf(CMP.link.trim());document.querySelectorAll(".plats .pbadge").forEach((b,i)=>b.classList.toggle("on",["facebook","telegram","tiktok","instagram","youtube","bluesky","x","threads","linkedin"][i]===p))}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&CMP){CMP=null;drawComposer()}});
 document.addEventListener("change",e=>{if(e.target.id==="cFile"){const f=e.target.files&&e.target.files[0];e.target.value="";pickedFile(f)}});
 document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],[data-ck],[data-ct],[data-page],[data-pfollow],[data-prof],[data-pdel],[data-prep],[data-pm],[data-sc],[data-ptab],[data-flist],[data-htag],[data-mtab],[data-mf],[data-mu],[data-mua]");if(el&&el.tagName==="A"&&!el.dataset.a)return;if(!el)return;const d=el.dataset;
