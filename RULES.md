@@ -1440,3 +1440,8 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 ## 23 Dec 13:34 (Mak: "update for it") — the Ask library reaches taprom.com at once
 - The weekly "Ask library" job now starts the publish to taprom.com when it finishes, like the radar and the other jobs
   (cloudflare-pages.yml, workflow_run). RULE: any new robot job that writes into docs/ is added to that list.
+
+## 23 Dec 14:07 (Mak: "update to Ask now"; GDI's official channels ticked)
+- Ask has a checked passport answer (Khmer + English) in config `ask: notes`: office, GDI Online app, 1271 / 017 898 915,
+  official channels. No fees, documents or provincial offices in it until GDI (1271) confirms them. Business and visa
+  drafts wait for Mak's check.

@@ -668,4 +668,29 @@ ask:
   # The editor's checked answers — used FIRST. Write only what you have checked, with the date. Example:
   #   - {title: "Visa extension (checked by Mak)", lang: en, checked: 2026-12-22, url: "https://www.immigration.gov.kh/",
   #      text: "…the steps, the office, what to bring…"}
-  notes: []
+  notes:
+    # 23 Dec 14:07: GDI's official channels checked by Mak (Google result, ticked); fees and documents left out until 1271 confirms
+    - title: "លិខិតឆ្លងដែន (ប៉ាស្ព័រ) ខ្មែរ៖ ស្នើសុំនៅឯណា និងសាកសួរអ្នកណា"
+      lang: km
+      checked: 2026-12-23
+      url: "https://news.gdi.gov.kh/pages/passport-department"
+      text: |
+        ធ្វើលិខិតឆ្លងដែន (ប៉ាស្ព័រ) ខ្មែរ៖ នាយកដ្ឋានលិខិតឆ្លងដែន អគ្គនាយកដ្ឋានអត្តសញ្ញាណកម្ម (GDI) ក្រសួងមហាផ្ទៃ។
+        អាសយដ្ឋាន៖ ផ្លូវជាតិលេខ ១ សង្កាត់និរោធ ខណ្ឌច្បារអំពៅ រាជធានីភ្នំពេញ។
+        ស្នើសុំ ឬប្តូរថ្មីតាមអនឡាញ៖ កម្មវិធី «GDI Online» ឬ online.gdi.gov.kh ហើយបន្ទាប់មកទៅទីស្នាក់ការដោយផ្ទាល់ ដើម្បីសម្ភាស ថតរូប ផ្តិតខ្មៅដៃ និងបង់ថ្លៃសេវា។
+        សាកសួរ (ឥតគិតថ្លៃ ចន្ទ–សុក្រ ម៉ោងធ្វើការ)៖ ១២៧១ ឬ ០១៧ ៨៩៨ ៩១៥។ អ៊ីម៉ែល៖ info@gdi.gov.kh
+        សុពលភាព៖ ៥ ឆ្នាំ សម្រាប់កុមារអាយុ ០–៥ ឆ្នាំ; ១០ ឆ្នាំ សម្រាប់អាយុចាប់ពី ៦ ឆ្នាំ។
+        ដំណឹងផ្លូវការ៖ news.gdi.gov.kh, Telegram t.me/GDI_service_news, Facebook facebook.com/gdi.gov.kh
+        ថ្លៃសេវា ឯកសារត្រូវយក និងទីតាំងតាមខេត្ត៖ សូមសួរលេខ ១២៧១ មុនធ្វើដំណើរ ព្រោះអាចមានការផ្លាស់ប្តូរ។
+    - title: "Cambodian passport: where to apply and who to ask"
+      lang: en
+      checked: 2026-12-23
+      url: "https://news.gdi.gov.kh/pages/passport-department"
+      text: |
+        Getting a Cambodian passport: Passport Department, General Department of Identification (GDI), Ministry of Interior.
+        Office address: National Road 1, Sangkat Niroth, Khan Chbar Ampov, Phnom Penh.
+        Apply or renew online: the "GDI Online" app or online.gdi.gov.kh, then go to a passport office in person for the interview, photo, fingerprints and payment.
+        Questions (free, Monday to Friday, working hours): 1271 or 017 898 915. Email: info@gdi.gov.kh
+        Validity: 5 years for children aged 0-5; 10 years from age 6.
+        Official news: news.gdi.gov.kh, Telegram t.me/GDI_service_news, Facebook facebook.com/gdi.gov.kh
+        Fees, documents to bring and offices in the provinces: call 1271 before you travel, because these can change.
