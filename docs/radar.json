@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T07:49:00+00:00",
+  "updated": "2026-12-23T11:48:56+00:00",
   "stories": [
     {
       "key": "38776d66e1",
@@ -30,15 +30,6 @@
       "media": [],
       "region": "western",
       "global": true,
-      "title_km": "អូស្ត្រាលីព្រមានអ្នកទេសចរស្ពាយកាបូបឱ្យរំលងការជប់លៀងតាមឆ្នេរសមុទ្រ បន្ទាប់ពីមានការចោលសំរាមយ៉ាងច្រើនក្នុងបុណ្យគ្រីស្ទម៉ាស",
-      "title_en": "Australia warns backpackers to skip beach parties after Christmas garbage chaos",
-      "brief_km": "ប្រទេសអូស្ត្រាលីបានអំពាវនាវដល់អ្នកទេសចរស្ពាយកាបូបឱ្យរំលងការជួបជុំជប់លៀង «Orphans' Christmas» នៅតាមឆ្នេរសមុទ្រក្នុងក្រុងស៊ីដនីនៅឆ្នាំនេះ។ ការព្រមាននេះបានធ្វើឡើងបន្ទាប់ពីការជួបជុំដ៏ធំធេងបានបន្សល់ទុកនូវសំរាមយ៉ាងច្រើន និងអំបែងកែវបែក។ អ្នកធ្វើដំណើរមកពីជុំវិញពិភពលោកបានមកជួបជុំគ្នានៅលើឆ្នេរសមុទ្រនៃក្រុងនេះនៅបុណ្យគ្រីស្ទម៉ាសជាច្រើនឆ្នាំមកហើយ។",
-      "brief_en": "Australia has urged backpackers to skip traditional \"Orphans' Christmas\" parties on beaches in Sydney this year. The warning follows huge gatherings that left mountains of garbage and broken glass behind. Travellers from across the world have gathered on the city's beaches on Christmas for years.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "beach garbage waste",
-      "photo_tried": 5,
       "photo": {
         "src": "https://images.unsplash.com/photo-1653959551549-5e2975ed9a87?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8M3x8YmVhY2glMjBnYXJiYWdlJTIwd2FzdGV8ZW58MXwwfHx8MTc5ODAxMjU2Nnww&ixlib=rb-4.1.0&q=80&w=1080",
         "page": "https://unsplash.com/photos/a-beach-with-a-lot-of-trash-on-it-R06KuKfdztk?utm_source=khmer_asian_news&utm_medium=referral",
@@ -52,7 +43,350 @@
         "words": "beach garbage waste",
         "v": 5
       },
+      "photo_words": "beach garbage waste",
+      "photo_tried": 5,
+      "title_km": "អូស្ត្រាលីព្រមានអ្នកទេសចរស្ពាយកាបូបឱ្យរំលងការជប់លៀងតាមឆ្នេរសមុទ្រ បន្ទាប់ពីមានការចោលសំរាមយ៉ាងច្រើនក្នុងបុណ្យគ្រីស្ទម៉ាស",
+      "title_en": "Australia warns backpackers to skip beach parties after Christmas garbage chaos",
+      "brief_km": "ប្រទេសអូស្ត្រាលីបានអំពាវនាវដល់អ្នកទេសចរស្ពាយកាបូបឱ្យរំលងការជួបជុំជប់លៀង «Orphans' Christmas» នៅតាមឆ្នេរសមុទ្រក្នុងក្រុងស៊ីដនីនៅឆ្នាំនេះ។ ការព្រមាននេះបានធ្វើឡើងបន្ទាប់ពីការជួបជុំដ៏ធំធេងបានបន្សល់ទុកនូវសំរាមយ៉ាងច្រើន និងអំបែងកែវបែក។ អ្នកធ្វើដំណើរមកពីជុំវិញពិភពលោកបានមកជួបជុំគ្នានៅលើឆ្នេរសមុទ្រនៃក្រុងនេះនៅបុណ្យគ្រីស្ទម៉ាសជាច្រើនឆ្នាំមកហើយ។",
+      "brief_en": "Australia has urged backpackers to skip traditional \"Orphans' Christmas\" parties on beaches in Sydney this year. The warning follows huge gatherings that left mountains of garbage and broken glass behind. Travellers from across the world have gathered on the city's beaches on Christmas for years.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
       "published": "2026-12-23T07:49:00+00:00"
+    },
+    {
+      "key": "6320603614",
+      "lang": "en",
+      "title": "China fines two Japanese firms over gallium exports",
+      "outlets": 2,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-23T11:32:28+00:00",
+      "first": "2026-12-23T11:32:28+00:00",
+      "refs": [
+        {
+          "source": "CNA Asia",
+          "title": "China fines two Japanese firms over gallium exports",
+          "link": "https://www.channelnewsasia.com/east-asia/china-fines-two-japanese-firms-over-gallium-exports-6734076",
+          "snip": "The companies, Shin-Etsu (Changting) Technology and Ganzhou Santoku Rare Earth Industries, circumvented China's export control measures and exported large quantities of gallium, the commerce ministry said in a statement…"
+        },
+        {
+          "source": "Straits Times – Asia",
+          "title": "China fines 2 Japanese-owned firms over unlicensed gallium exports",
+          "link": "https://www.straitstimes.com/asia/east-asia/china-fines-2-japanese-owned-firms-over-unlicensed-gallium-exports",
+          "snip": "Gallium is used in semiconductors for smartphones and cars, as well as solar panels and military equipment."
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": true,
+      "bg_km": "ហ្គាលីយូម គឺជាលោហធាតុទន់មួយប្រភេទដែលត្រូវបានប្រើប្រាស់យ៉ាងទូលំទូលាយក្នុងការផលិតគ្រឿងបន្លាស់អេឡិចត្រូនិក និងសមាសភាគពាក់កណ្តាលចម្លង។",
+      "bg_en": "Gallium is a soft metal widely used in the manufacturing of electronic components and semiconductors.",
+      "title_km": "ចិនពិន័យក្រុមហ៊ុនជប៉ុន ២ ជុំវិញការនាំចេញធាតុហ្គាលីយូមដោយគ្មានអាជ្ញាប័ណ្ណ",
+      "title_en": "China fines two Japanese firms over unlicensed gallium exports",
+      "brief_km": "ប្រទេសចិនបានពិន័យក្រុមហ៊ុនកម្មសិទ្ធិជប៉ុនចំនួន ២ ពីបទគេចវេះវិធានការត្រួតពិនិត្យការនាំចេញ និងបាននាំចេញធាតុហ្គាលីយូមដោយគ្មានអាជ្ញាប័ណ្ណ។ ហ្គាលីយូម គឺជាលោហធាតុទន់មួយប្រភេទដែលត្រូវបានប្រើប្រាស់យ៉ាងទូលំទូលាយក្នុងការផលិតគ្រឿងបន្លាស់អេឡិចត្រូនិក និងសមាសភាគពាក់កណ្តាលចម្លង។ ក្រសួងពាណិជ្ជកម្មចិនបានថ្លែងនៅក្នុងសេចក្តីថ្លែងការណ៍មួយកាលពីថ្ងៃពុធ ថ្ងៃទី២៣ ខែធ្នូ ថា ក្រុមហ៊ុនទាំងនោះរួមមាន Shin-Etsu (Changting) Technology និង Ganzhou Santoku Rare Earth Industries។ ក្រសួងបានបញ្ជាក់ថា ក្រុមហ៊ុនទាំងពីរបាននាំចេញធាតុនេះក្នុងបរិមាណយ៉ាងច្រើន។ ធាតុហ្គាលីយូមត្រូវបានប្រើប្រាស់នៅក្នុងសមាសភាគពាក់កណ្តាលចម្លង (semiconductors) សម្រាប់ទូរស័ព្ទស្មាតហ្វូន និងរថយន្ត ព្រមទាំងផ្ទាំងសូឡា និងបរិក្ខារយោធា។",
+      "brief_en": "China has fined two Japanese-owned companies for circumventing export control measures and exporting unlicensed gallium. Gallium is a soft metal widely used in the manufacturing of electronic components and semiconductors. The Chinese commerce ministry said in a statement on Wednesday, Dec 23, that the firms involved are Shin-Etsu (Changting) Technology and Ganzhou Santoku Rare Earth Industries. According to the ministry, both companies exported large quantities of the material. Gallium is used in semiconductors for smartphones and cars, as well as solar panels and military equipment.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "semiconductor chip manufacturing",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1587845323226-bad89242c735?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OHx8c2VtaWNvbmR1Y3RvciUyMGNoaXAlMjBtYW51ZmFjdHVyaW5nfGVufDF8MHx8fDE3OTgwMjY3ODB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/silicon-wafer-with-iridescent-microchip-grid-qOx9KsvpqcM?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Laura Ockel",
+        "author_page": "https://unsplash.com/@viazavier?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "A silicon wafer with a grid of iridescent microchip dies under shallow focus",
+        "kind": "topic",
+        "words": "semiconductor chip manufacturing",
+        "v": 5
+      },
+      "published": "2026-12-23T11:48:56+00:00"
+    },
+    {
+      "key": "b524e55f28",
+      "lang": "en",
+      "title": "Singapore Inflation Climbs in November as Food, Services Costs Surge",
+      "outlets": 6,
+      "topics": [
+        "economy",
+        "people"
+      ],
+      "countries": [
+        "singapore"
+      ],
+      "official": false,
+      "latest": "2026-12-23T09:56:24+00:00",
+      "first": "2026-12-23T06:27:25+00:00",
+      "refs": [
+        {
+          "source": "Yahoo Finance Singapore",
+          "title": "Singapore Inflation Climbs in November as Food, Services Costs Surge",
+          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPZVhsaEhCYUVuZWJaSFFUWldlMW9neGFUd3p3UE1VczdFQmtmNzJyWXh3RUdwcGVIdENMb2RhdmNPN1hOaWlNTEJrcjh1YkFxSlQtTWxNVXlDakw0SU52SFVadFlwMGVMWnZqdG9fSTY5YV8wdHhOeF9XTXNMTmFxTnh4c2MyMmNfTWJlTERzZ2g5THc?oc=5",
+          "weak": true
+        },
+        {
+          "source": "联合早报",
+          "title": "Singapore core inflation exceeds forecasts at 1.9% in November as food and services prices rise",
+          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQQXpVZXQtTEVBc3dkZlpwaHJpTkFoTGFxZms5Nnh5RXgtb1h5dkFaUjNIMFVxU2ZCSlcyeE95aWdNdUN0UnBZc0poYnQ1aDdIVU5NdW9xRVZ4V192YjhHQlRnc0pWajVQSWVqRDlaTWZTaktNSDl2dWwxdjd3Y1NNZjFTUm5xMTNQY05xclp1S2MtLS1tM0Z1QjRucjNobE9FRFBhLUgzSWpGUmFNdXVuNmRKRDVlS0hkWmNzVUJLaXJuVkRwbGJ2MGYtS04?oc=5"
+        },
+        {
+          "source": "Straits Times – Business",
+          "title": "Singapore’s core inflation rises to 1.9% in November on services, food costs",
+          "link": "https://www.straitstimes.com/business/economy/singapores-core-inflation-rose-to-1-9-in-november",
+          "snip": "Overall inflation rose year on year to 2.3% in November, driven by higher private transport, services and food inflation."
+        },
+        {
+          "source": "The Star",
+          "title": "Singapore's core inflation rate rises to 1.9% in November, above forecast",
+          "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOamFHN3ItZTA3LVNURXA1cTA4ZC1QN25Wd3doUUVDekhrUVVheG1KTGl4QVlUb1VxQVNZcWl0Yk9xOUhBUmh3ZXNUVTFPQmR0d2Q4VEMtR0ZucVJOMFZ0cU5CVUhqeVkzU1FpdldFcTdhWUdKR0RuNHBzZzVONkFsdXJ0cUp4RnJuSHhEM1BpUENpcllDczdTTzE2QVJtUTdIcDI5WEpKRFptUGFwYm5id3NYbG03d3pTQ3NfOTV2U3hJeDlHcVp2VGlIS0RKQQ?oc=5"
+        },
+        {
+          "source": "CNA",
+          "title": "Singapore's core inflation rose to 1.9 per cent year on year in November, up from 1.5 per cent in October, driven mainly by higher services and food inflation.",
+          "link": "https://t.me/cnalatest/23650"
+        },
+        {
+          "source": "BusinessToday Malaysia",
+          "title": "Singapore Core Inflation Accelerates To 1.9% In November, Exceeding Forecasts",
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZmNaNl92REo1cjdkTDZNdjFnUjMxVldGSEo3VGNtV2FOSlBBU2VNRm9JWTR0UVkzdlRueVVvRVNBakk5ZUdSaWt5dWw1U3NLYWRkY1JJVENyYlI4X1NlQ0NMWGNLcV9ZdTIwUGRSX1FsaWk0eU5WYVJGSjRnZE5ZdHpvVVZMaC14S0VMREJVRTZoSFZ0TlJfYlJ3b01mdE9Jd1VkcDBTUDdXVkF6alYydmV5OFFGZnhJdjVETw?oc=5"
+        }
+      ],
+      "media": [
+        {
+          "type": "photo",
+          "link": "https://t.me/cnalatest/23650",
+          "source": "CNA",
+          "published": "2026-12-23T05:09:38+00:00"
+        }
+      ],
+      "region": "asia",
+      "global": false,
+      "merged": [
+        "0571849a8e"
+      ],
+      "photo_words": "supermarket shelf prices",
+      "title_km": "អតិផរណាស្នូលរបស់សិង្ហបុរីបានកើនឡើងដល់ ១,៩% ក្នុងខែវិច្ឆិកា",
+      "title_en": "Singapore's Core Inflation Rises to 1.9% in November",
+      "brief_km": "អតិផរណាស្នូលរបស់ប្រទេសសិង្ហបុរីបានកើនឡើងដល់ ១,៩% ធៀបនឹងឆ្នាំមុននៅក្នុងខែវិច្ឆិកា ដោយកើនឡើងពី ១,៥% ក្នុងខែតុលា។ អតិផរណាគឺជាអត្រានៃការកើនឡើងតម្លៃទំនិញ និងសេវាកម្មតាមពេលវេលា។ អត្រានេះបានកើនឡើងខ្ពស់ជាងការព្យាករណ៍ទុក។ ការកើនឡើងនេះត្រូវបានរុញច្រានជាសំខាន់ដោយសារអតិផរណាខ្ពស់លើផ្នែកសេវាកម្ម អាហារ និងការដឹកជញ្ជូនឯកជន។ ដោយសារសិង្ហបុរីជាសមាជិកអាស៊ាន ការប្រែប្រួលតម្លៃនៅក្នុងប្រទេសនេះអាចប៉ះពាល់ដល់ថ្លៃដើមពាណិជ្ជកម្ម និងសេវាកម្មនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
+      "brief_en": "Singapore's core inflation rose to 1.9% year on year in November, up from 1.5% in October. Inflation is the rate at which prices for goods and services rise over time. The rate exceeded previous forecasts. The increase was driven mainly by higher inflation for services, food, and private transport. As Singapore is an ASEAN member, price shifts in the country can affect regional trade and service costs within Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-23T07:49:00+00:00"
+    },
+    {
+      "key": "9f1d48426f",
+      "lang": "en",
+      "title": "Portugal puts cyber crisis office on alert as AI-driven attacks surge",
+      "outlets": 8,
+      "topics": [
+        "economy",
+        "invest"
+      ],
+      "countries": [
+        "singapore"
+      ],
+      "official": false,
+      "latest": "2026-12-23T09:08:41+00:00",
+      "first": "2026-12-23T03:27:07+00:00",
+      "refs": [
+        {
+          "source": "CNA Business",
+          "title": "Portugal puts cyber crisis office on alert as AI-driven attacks surge",
+          "link": "https://www.channelnewsasia.com/business/portugal-puts-cyber-crisis-office-alert-ai-driven-attacks-surge-6733926"
+        },
+        {
+          "source": "The Economic Times",
+          "title": "Singapore puts banks on heightened cyber alert after global attacks",
+          "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPRDdhclpid0RUdWNMRG1SRjRVREpQOHZ3X25KdnpGdmsxMXJMUnlnRDJGd0V4RzYzWGJ5Z29PUDlfMU9CRkQ1VnJQU1NWUVc3bnBNMHVCNkE4azRCVUNKVHNsM2xOWWpmV0s3V2p4YmJmOVlIN2VuWjVHUHlaWlk3d3lNcllnYkZEX3huMVdfc1BLSTFtQUx1NWtEUVY4RWxvZlB4V1NsWF9BREdGdTNCMVl4dzY4OFg5WUpVTmlKc1d3cGpYdGtEMkZnUUhvZlNLeE5ISGhkbno4NUdLbHfSAeMBQVVfeXFMUDNtd0ctWkg4dVNDZm5ZY0ZHc3FsOHNhaEJMWHN2b25rT2ppUldtd293bWxrbXh2VFNFNkU5ZG1VajNhNTl0UUFfRFIxeVIwUGJRbGZ2dDVxR2xPY0NvaHI2SXQ4aExlbWo0UUFYQUtuSTctQktndW4wWF83RUtkTUpTNVhuV0dFOUZFeVcxOU9EREUyTURoODdQM2NuVjktRVA0ei14NVNmSF9oRVhWYndvdHpNcGl2Zi1vZ29Bdm9FNm5VMzlWejVxZWIxTVlja1FzWURhVjdYaDdpWUJ2elNOa0U?oc=5"
+        },
+        {
+          "source": "The Edge Singapore",
+          "title": "Singapore places banks on heightened alert as cyber hacks rise",
+          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNcmtnTGNiMHc2WWtsWUh6Wk9URGJ0UWpxdzJIZU1aRjRhRVJmM2xlZk9PZmVCUFFLZWRERTdtODJ4aXR4Q0lubmtFTVNtOWRkN1hfSkx6QWhESGdrNEFralVWNjFGSTFnc2h5UmZldFhrYkV1SzZPalg5aWhnVlFiOVBzNzhWZTNnbF9NYzhWNXR1VU5qN1NIOEdEdnc2ZGVUV2hGbEFhaDdmMlpOcU8w?oc=5"
+        },
+        {
+          "source": "The Edge Malaysia",
+          "title": "Singapore puts banks on heightened alert as cyber hacks rise",
+          "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1Gd3ZGMERCbmVrNzg0SUJFcXB0NVJKTzJYYWZpUmlCUnZaMG9uNXpJSkdjendIVzRUVHE1T1ViRWFsVTZOYTJEVlhMOEZleDlj?oc=5"
+        },
+        {
+          "source": "Pluang",
+          "title": "Singapore’s MAS places the financial sector on ...",
+          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNamMtS08tSmZVM0x6a1V5bzllYU9EaDZ1amNIMkhiNHF5TG1XbVJaQWlSQ2pVSXRUTWRDN1RpLXc5bTV5RHN4Z2tPaEoza0VKYUdCdU9VNDh3M21ZcmhrcW5HWnUtQl83Zkp1ZWZqMnliMFdpbHdIdUN2WU5KbzBwWGRhb3QxYUh0VjctZzhBVk1HVTg?oc=5"
+        },
+        {
+          "source": "Reuters",
+          "title": "Singapore places financial sector on heightened alert as cyberattacks rise",
+          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNUkNYX2dXaUpXakNJQU9SYjRWbXo2cnhtQmVHYUFNS3A1VE9FWHQyUm9ZclgyeEhWRkhPXzlLZ0JhZW5VdW9VMGpwOHdWVG51YkNjaTYtVldnVXBlNWNILWZQaTlqV1dTdm1PejJpT3VaT3llZXo0aW9WcTlDYzZUOUJuZFNPOXdjM2huZEQ3cFdQSy1pNmYxTDVPR3BOcU9SWElqNW5qUFR1TUszVmJIRTdGTEQxUThMSnlySW02a281SF9f?oc=5"
+        },
+        {
+          "source": "KLSE Screener",
+          "title": "Singapore's MAS places financial sector on heightened alert as cyberattacks rise",
+          "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQbndKejhlNWFhbjZoNnVTQWZJcC1PbWdORzk2cjdCYll2OVc3b19USGdzaGJUZ0o4VnExYXRUTC1TTU53TG14QWZ4bVJFSzBBZUhMVzEtM18wQk9LekhScktyUXgzRENEMHJQd29tNE5MSTM2YVFhbHp4a1ZnZkJ6QmlITTg5R2F3b3BjSVktZk02TWZwVkYwRzJJekV5WnNEZVM2c2pZMGN6S0hVNzJxQ2hmQ3ZfWXhCYjR5dVk0RVl4dVJvYUR1YkZB?oc=5"
+        },
+        {
+          "source": "China Labour Bulletin",
+          "title": "Singapore's MAS puts financial sector on heightened alert amid global cyberattack rise",
+          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxONGNFaVg0cnBRWHdTZXBKSGpmWm1MNHlmdWhTME4tRkFQNFBwQ0h2QW4tRVVaeEZJckZqOE4yNDU0dXotX0ppN0U3dUIxQmZ3Q01mV0kyUlRWR25Wa1RCM2RLZDlrVG5WTVlBMl9wblFEQzlmQzFrMW5zaXFYdUFIT0l3QWZZMHhoOWhGajg4d21tR0hlMURMUm94S3FXVWM?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "merged": [
+        "4df128a0e8",
+        "fe796cefa6"
+      ],
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1684679674829-fc7b436ec8e8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NHx8YmFuayUyMGJ1aWxkaW5nfGVufDF8MHx8fDE3OTc0OTQwNDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-bank-sign-lit-up-in-the-dark-UENYI2DL1RA?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "POURIA 🦋",
+        "author_page": "https://unsplash.com/@poeti8?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "a bank sign lit up in the dark",
+        "kind": "topic",
+        "words": "bank building",
+        "v": 5
+      },
+      "photo_words": "bank building",
+      "photo_tried": 5,
+      "title_km": "សិង្ហបុរីដាក់ធនាគារឱ្យប្រុងប្រយ័ត្នខ្ពស់ ក្រោយមានការវាយប្រហារតាមប្រព័ន្ធបច្ចេកវិទ្យានៅទូទាំងពិភពលោក",
+      "title_en": "Singapore Puts Banks on Heightened Alert After Global Cyberattacks",
+      "brief_km": "ប្រទេសសិង្ហបុរីបានដាក់ធនាគារនានាឱ្យស្ថិតក្នុងស្ថានភាពប្រុងប្រយ័ត្នខ្ពស់ ដើម្បីទប់ទល់នឹងការគំរាមកំហែងផ្នែកសុវត្ថិភាពបច្ចេកវិទ្យា។ ការដាក់ឱ្យប្រុងប្រយ័ត្ននេះ បានធ្វើឡើងបន្ទាប់ពីមានការវាយប្រហារនៅទូទាំងពិភពលោកដែលតម្រង់ទិសដៅលើប្រព័ន្ធកុំព្យូទ័រ។ ដោយសារប្រទេសសិង្ហបុរីជាសមាជិកអាស៊ាន ហានិភ័យសុវត្ថិភាពបច្ចេកវិទ្យានៅក្នុងវិស័យធនាគាររបស់ប្រទេសនេះ អាចប៉ះពាល់ដល់សេវាហិរញ្ញវត្ថុនៅទូទាំងអាស៊ីអាគ្នេយ៍។",
+      "brief_en": "Singapore has placed banks on heightened alert to counter cybersecurity threats. The heightened alert follows a series of global attacks targeting computer systems. As Singapore is an ASEAN member, cybersecurity risks in its banking sector can affect financial services across Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-23T07:49:00+00:00",
+      "updated": "2026-12-23T08:45:40+00:00"
+    },
+    {
+      "key": "224e391ab8",
+      "lang": "en",
+      "title": "U.S. Embassy Brings Freedom 250 Founders Museum to Techo International Airport",
+      "outlets": 4,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "official": false,
+      "latest": "2026-12-23T08:57:52+00:00",
+      "first": "2026-12-23T06:24:30+00:00",
+      "refs": [
+        {
+          "source": "Cambodianess",
+          "title": "U.S. Embassy Brings Freedom 250 Founders Museum to Techo International Airport",
+          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPa052ZmlHa2p4NjVLZzZEbWFCTjIzcjdIS1h6UXdtUDZHTUxmcVFQVnU1R2ktYmRFeUFPLVNyZHhBUEFBa3lJeHRGbTRRNHhYYkxNSVAzc0ZPTjlyZzRiMjhDYWNvcjFwbEQ0Z3FnaVNiRzdxYkNQQVRGYV9jRjhxZzdYNmN0MElUV2JXUVlIcXdZbEJjVmFxVHRka2J5bkE5MUphWFV2WWNpbjhQbFJiUE9fbWtob2NDYnhr?oc=5"
+        },
+        {
+          "source": "Kiripost",
+          "title": "U.S. Embassy Brings Freedom 250 Founders Museum to Techo International Airport",
+          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNNkpOcURBcWx1U0xvMV9abEZZRHFVOTNrR0lmNE9kM0dYcHpYeWFBS1M1RHVvTFFWby1aRUlzLUZWRVY0TzJqTnhkY3UwMEJ2VUxDN090SHJqZDQ0MU1nLVNmdW5KbjJUQjh6eWRMTlBLNWlkS3U1RVVhdmlFcjlSY2Q5UmVrTFpSdXJidnlxY1JSVHJpYkc5dUVOenRYQ052OU4w?oc=5"
+        },
+        {
+          "source": "Phnom Penh Post",
+          "title": "US Embassy Brings Freedom 250 Founders Museum to Techo International Airport",
+          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPRFNEd0x3X2tud0RJdzF0SzJ5cGlvekdFcnh6eVBYeTdSM0lSVmo5MkhjdGNEbkoxXy1WNUFNS1RBeVBTQ2tpaUhqZUR0WFFjcEdkclZLakZEVXdXbWlzQXJIM3l6dGVwbWh4RmR0UUNheGxyRFZObVUxVk5iTU55X0FNS0xib0VNTkllM005dkdjSDk3bzZmbE5ZdkQ0c1FvMFVVbnJB?oc=5"
+        },
+        {
+          "source": "BTV",
+          "title": "AMERICA AT 250: U.S. EMBASSY BRINGS FOUNDING HISTORY TO TECHO AIRPORT",
+          "link": "https://t.me/BTVNEWSGlobal/10118",
+          "snip": "December 22, 2026 - The U.S. Embassy in Cambodia on Tuesday inaugurated the “Freedom 250 Founders Museum” exhibition at Techo International Airport to mark the 250th anniversary of American independence. The 10-day…"
+        }
+      ],
+      "media": [
+        {
+          "type": "photo",
+          "link": "https://t.me/BTVNEWSGlobal/10118",
+          "source": "BTV",
+          "published": "2026-12-22T13:13:58+00:00"
+        }
+      ],
+      "region": "cambodia",
+      "global": false,
+      "photo_words": "airport terminal",
+      "title_km": "ស្ថានទូតអាមេរិកបើកពិព័រណ៍ «Freedom 250 Founders Museum» នៅអាកាសយានដ្ឋានអន្តរជាតិតេជោ",
+      "title_en": "U.S. Embassy Opens 'Freedom 250 Founders Museum' Exhibition at Techo International Airport",
+      "brief_km": "ស្ថានទូតសហរដ្ឋអាមេរិកប្រចាំកម្ពុជា បានសម្ពោធពិព័រណ៍ «Freedom 250 Founders Museum» នៅអាកាសយានដ្ឋានអន្តរជាតិតេជោ កាលពីថ្ងៃអង្គារ។ ព្រឹត្តិការណ៍នេះធ្វើឡើងដើម្បីប្រារព្ធខួបលើកទី ២៥០ នៃការប្រកាសឯករាជ្យរបស់អាមេរិក។ ពិព័រណ៍រយៈពេល ១០ ថ្ងៃនេះ ដំណើរការចាប់ពីថ្ងៃទី ២២ ដល់ថ្ងៃទី ៣១ ខែធ្នូ ដោយផ្តល់ឱកាសឱ្យអ្នកធ្វើដំណើរ និងសាធារណជនបានសិក្សាស្វែងយល់ពីប្រវត្តិសាស្ត្រនៃការកសាងប្រទេសអាមេរិក។",
+      "brief_en": "The U.S. Embassy in Cambodia inaugurated the 'Freedom 250 Founders Museum' exhibition at Techo International Airport on Tuesday. The event is held to mark the 250th anniversary of American independence. The 10-day exhibition runs from December 22 to 31, offering travelers and the public an opportunity to learn about American founding history.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-23T07:49:00+00:00"
+    },
+    {
+      "key": "2c9e2c0e79",
+      "lang": "en",
+      "title": "Scam-linked South Korean criminals deported from Cambodia",
+      "outlets": 4,
+      "topics": [
+        "useful",
+        "economy"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "official": false,
+      "latest": "2026-12-23T07:50:00+00:00",
+      "first": "2026-12-22T08:26:06+00:00",
+      "refs": [
+        {
+          "source": "The Star",
+          "title": "Scam-linked South Korean criminals deported from Cambodia",
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZ0NmUXRsb29RNW56NlVVdnpFQy1lRjNhb3VjZ1Y0VGdLaVF4SGtKUnhLZlk1N3l5eng0dk0zQURVU1lmamR6ck5ocG9IRHd5LTZqXzBlTnp4bnVudGRDbndfSy1fMG5Bc3FyZnVNUWR6cTZaS1EtOTAwZHdYR0tHWWdpVXQ5aGc1MW5lNTgzZ1VmT2phbXdGak5PU01XNHRVVzZLZDlJeVdRMjhkRUx6a3ZqTlY5a2t0TE54QQ?oc=5"
+        },
+        {
+          "source": "BTV",
+          "title": "SCAM CRACKDOWN: CAMBODIA DEPORTS 46 SOUTH KOREANS AS ANTI-FRAUD OPERATIONS INTENSIFY",
+          "link": "https://t.me/BTVNEWSGlobal/10122",
+          "snip": "FOLLOW US Facebook | Telegram"
+        },
+        {
+          "source": "Phnom Penh Post",
+          "title": "Scam-linked South Korean criminals deported from Cambodia",
+          "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQQU5PRFRybXR0Nmp5ZFUweEVTT0FfNUpnZTMtN2NnVGdWa1VYa3BNVDVMYnZKLTdnekVWYkJ1a19WSmoxcVhQaEF1alFLZ1l1MkRFSmtqVlJtYVFITXVnLVExTkxUQWcySFo5S1RIT2hqNDFmSjhKS0x4T0dHM1dXdDV6TEtLUnR4RkZucg?oc=5"
+        },
+        {
+          "source": "Khmer Times",
+          "title": "146 South Koreans deported from Cambodia",
+          "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxObGVuNVAyQU81VHRJOUFaalZjNnN6LTczMm5Kc3k5cE5fM3g4Nm9BbVpnTzVRWDR2YzVvYVRFQnpPNjIwWnVQd0tZemZLaUtpVE5VeWRmcTZ5ZFhlNzFaTmRiaWFsLWdBYkVUVkh1WUtuU3J5WjBEcFcyNzRncU9KTU9xTjhZaHM?oc=5"
+        }
+      ],
+      "media": [
+        {
+          "type": "video",
+          "link": "https://t.me/BTVNEWSGlobal/10122",
+          "source": "BTV",
+          "published": "2026-12-22T15:04:59+00:00"
+        }
+      ],
+      "region": "cambodia",
+      "global": false,
+      "merged": [
+        "39006e1cb3"
+      ],
+      "photo_words": "airplane airport",
+      "title_km": "កម្ពុជាបណ្តេញជនជាតិកូរ៉េខាងត្បូងពាក់ព័ន្ធនឹងការឆបោក",
+      "title_en": "Cambodia Deports South Koreans Linked to Scams",
+      "brief_km": "អាជ្ញាធរកម្ពុជាបានបណ្តេញជនជាតិកូរ៉េខាងត្បូងដែលត្រូវបានស្វែងរកខ្លួន និងជាប់ពាក់ព័ន្ធនឹងការឆបោកតាមបច្ចេកវិទ្យេចេញពីប្រទេសកម្ពុជា តាមជើងហោះហើរពិសេសនៅយប់ថ្ងៃទី២១ ខែធ្នូ។ បណ្តាញព័ត៌មានមានការខ្វែងគំនិតគ្នាលើចំនួនអ្នកត្រូវបានបណ្តេញចេញ ដោយ BTV និង Phnom Penh Post បានរាយការណ៍ថាមាន ៤៦ នាក់ ខណៈ Khmer Times បានរាយការណ៍ថាមាន ១៤៦ នាក់។ ប្រទេសកូរ៉េខាងត្បូងបានបញ្ជូនយន្តហោះពិសេស និងមន្ត្រីជាង ១០០ នាក់ដើម្បីទទួល និងនាំខ្លួនពលរដ្ឋរបស់ខ្លួនត្រឡប់ទៅប្រឈមមុខនឹងបទចោទប្រកាន់។",
+      "brief_en": "Cambodian authorities deported wanted South Korean nationals linked to technology-based scams on a charter flight on the night of December 21. News outlets disagreed on the number of deportees, with BTV and the Phnom Penh Post reporting 46 South Koreans, while Khmer Times reported 146. South Korea dispatched a special aircraft and more than 100 officials to receive its nationals to face an array of charges.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-22T11:51:34+00:00"
     },
     {
       "key": "7829d2e4d8",
@@ -102,123 +436,6 @@
       "published": "2026-12-23T07:49:00+00:00"
     },
     {
-      "key": "b524e55f28",
-      "lang": "en",
-      "title": "Singapore Core Inflation Accelerates To 1.9% In November, Exceeding Forecasts",
-      "outlets": 5,
-      "topics": [
-        "economy",
-        "people"
-      ],
-      "countries": [
-        "singapore"
-      ],
-      "official": false,
-      "latest": "2026-12-23T06:27:25+00:00",
-      "first": "2026-12-23T06:27:25+00:00",
-      "refs": [
-        {
-          "source": "BusinessToday Malaysia",
-          "title": "Singapore Core Inflation Accelerates To 1.9% In November, Exceeding Forecasts",
-          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZmNaNl92REo1cjdkTDZNdjFnUjMxVldGSEo3VGNtV2FOSlBBU2VNRm9JWTR0UVkzdlRueVVvRVNBakk5ZUdSaWt5dWw1U3NLYWRkY1JJVENyYlI4X1NlQ0NMWGNLcV9ZdTIwUGRSX1FsaWk0eU5WYVJGSjRnZE5ZdHpvVVZMaC14S0VMREJVRTZoSFZ0TlJfYlJ3b01mdE9Jd1VkcDBTUDdXVkF6alYydmV5OFFGZnhJdjVETw?oc=5"
-        },
-        {
-          "source": "联合早报",
-          "title": "Singapore core inflation exceeds forecasts at 1.9% in November as food and services prices rise",
-          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQQXpVZXQtTEVBc3dkZlpwaHJpTkFoTGFxZms5Nnh5RXgtb1h5dkFaUjNIMFVxU2ZCSlcyeE95aWdNdUN0UnBZc0poYnQ1aDdIVU5NdW9xRVZ4V192YjhHQlRnc0pWajVQSWVqRDlaTWZTaktNSDl2dWwxdjd3Y1NNZjFTUm5xMTNQY05xclp1S2MtLS1tM0Z1QjRucjNobE9FRFBhLUgzSWpGUmFNdXVuNmRKRDVlS0hkWmNzVUJLaXJuVkRwbGJ2MGYtS04?oc=5"
-        },
-        {
-          "source": "Straits Times – Business",
-          "title": "Singapore’s core inflation rose to 1.9% in November",
-          "link": "https://www.straitstimes.com/business/economy/singapores-core-inflation-rose-to-1-9-in-november",
-          "snip": "Core inflation rose due to higher inflation for private transport, services and food."
-        },
-        {
-          "source": "The Star",
-          "title": "Singapore's core inflation rate rises to 1.9% in November, above forecast",
-          "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOamFHN3ItZTA3LVNURXA1cTA4ZC1QN25Wd3doUUVDekhrUVVheG1KTGl4QVlUb1VxQVNZcWl0Yk9xOUhBUmh3ZXNUVTFPQmR0d2Q4VEMtR0ZucVJOMFZ0cU5CVUhqeVkzU1FpdldFcTdhWUdKR0RuNHBzZzVONkFsdXJ0cUp4RnJuSHhEM1BpUENpcllDczdTTzE2QVJtUTdIcDI5WEpKRFptUGFwYm5id3NYbG03d3pTQ3NfOTV2U3hJeDlHcVp2VGlIS0RKQQ?oc=5"
-        },
-        {
-          "source": "CNA",
-          "title": "Singapore's core inflation rose to 1.9 per cent year on year in November, up from 1.5 per cent in October, driven mainly by higher services and food inflation.",
-          "link": "https://t.me/cnalatest/23650"
-        }
-      ],
-      "media": [
-        {
-          "type": "photo",
-          "link": "https://t.me/cnalatest/23650",
-          "source": "CNA",
-          "published": "2026-12-23T05:09:38+00:00"
-        }
-      ],
-      "region": "asia",
-      "global": false,
-      "bg_km": "អតិផរណាគឺជាអត្រានៃការកើនឡើងតម្លៃទំនិញ និងសេវាកម្មតាមពេលវេលា។",
-      "bg_en": "Inflation is the rate at which prices for goods and services rise over time.",
-      "title_km": "អតិផរណាស្នូលរបស់សិង្ហបុរីបានកើនឡើងដល់ ១,៩% ក្នុងខែវិច្ឆិកា",
-      "title_en": "Singapore's Core Inflation Rises to 1.9% in November",
-      "brief_km": "អតិផរណាស្នូលរបស់ប្រទេសសិង្ហបុរីបានកើនឡើងដល់ ១,៩% ធៀបនឹងឆ្នាំមុននៅក្នុងខែវិច្ឆិកា ដោយកើនឡើងពី ១,៥% ក្នុងខែតុលា។ អតិផរណាគឺជាអត្រានៃការកើនឡើងតម្លៃទំនិញ និងសេវាកម្មតាមពេលវេលា។ អត្រានេះបានកើនឡើងខ្ពស់ជាងការព្យាករណ៍ទុក។ ការកើនឡើងនេះត្រូវបានរុញច្រានជាសំខាន់ដោយសារអតិផរណាខ្ពស់លើផ្នែកសេវាកម្ម អាហារ និងការដឹកជញ្ជូនឯកជន។ ដោយសារសិង្ហបុរីជាសមាជិកអាស៊ាន ការប្រែប្រួលតម្លៃនៅក្នុងប្រទេសនេះអាចប៉ះពាល់ដល់ថ្លៃដើមពាណិជ្ជកម្ម និងសេវាកម្មនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
-      "brief_en": "Singapore's core inflation rose to 1.9% year on year in November, up from 1.5% in October. Inflation is the rate at which prices for goods and services rise over time. The rate exceeded previous forecasts. The increase was driven mainly by higher inflation for services, food, and private transport. As Singapore is an ASEAN member, price shifts in the country can affect regional trade and service costs within Southeast Asia.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "supermarket shelf prices",
-      "published": "2026-12-23T07:49:00+00:00"
-    },
-    {
-      "key": "224e391ab8",
-      "lang": "en",
-      "title": "U.S. Embassy Brings Freedom 250 Founders Museum to Techo International Airport",
-      "outlets": 3,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "official": false,
-      "latest": "2026-12-23T06:24:30+00:00",
-      "first": "2026-12-23T06:24:30+00:00",
-      "refs": [
-        {
-          "source": "Kiripost",
-          "title": "U.S. Embassy Brings Freedom 250 Founders Museum to Techo International Airport",
-          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNNkpOcURBcWx1U0xvMV9abEZZRHFVOTNrR0lmNE9kM0dYcHpYeWFBS1M1RHVvTFFWby1aRUlzLUZWRVY0TzJqTnhkY3UwMEJ2VUxDN090SHJqZDQ0MU1nLVNmdW5KbjJUQjh6eWRMTlBLNWlkS3U1RVVhdmlFcjlSY2Q5UmVrTFpSdXJidnlxY1JSVHJpYkc5dUVOenRYQ052OU4w?oc=5"
-        },
-        {
-          "source": "Phnom Penh Post",
-          "title": "US Embassy Brings Freedom 250 Founders Museum to Techo International Airport",
-          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPRFNEd0x3X2tud0RJdzF0SzJ5cGlvekdFcnh6eVBYeTdSM0lSVmo5MkhjdGNEbkoxXy1WNUFNS1RBeVBTQ2tpaUhqZUR0WFFjcEdkclZLakZEVXdXbWlzQXJIM3l6dGVwbWh4RmR0UUNheGxyRFZObVUxVk5iTU55X0FNS0xib0VNTkllM005dkdjSDk3bzZmbE5ZdkQ0c1FvMFVVbnJB?oc=5"
-        },
-        {
-          "source": "BTV",
-          "title": "AMERICA AT 250: U.S. EMBASSY BRINGS FOUNDING HISTORY TO TECHO AIRPORT",
-          "link": "https://t.me/BTVNEWSGlobal/10118",
-          "snip": "December 22, 2026 - The U.S. Embassy in Cambodia on Tuesday inaugurated the “Freedom 250 Founders Museum” exhibition at Techo International Airport to mark the 250th anniversary of American independence. The 10-day…"
-        }
-      ],
-      "media": [
-        {
-          "type": "photo",
-          "link": "https://t.me/BTVNEWSGlobal/10118",
-          "source": "BTV",
-          "published": "2026-12-22T13:13:58+00:00"
-        }
-      ],
-      "region": "cambodia",
-      "global": false,
-      "title_km": "ស្ថានទូតអាមេរិកបើកពិព័រណ៍ «Freedom 250 Founders Museum» នៅអាកាសយានដ្ឋានអន្តរជាតិតេជោ",
-      "title_en": "U.S. Embassy Opens 'Freedom 250 Founders Museum' Exhibition at Techo International Airport",
-      "brief_km": "ស្ថានទូតសហរដ្ឋអាមេរិកប្រចាំកម្ពុជា បានសម្ពោធពិព័រណ៍ «Freedom 250 Founders Museum» នៅអាកាសយានដ្ឋានអន្តរជាតិតេជោ កាលពីថ្ងៃអង្គារ។ ព្រឹត្តិការណ៍នេះធ្វើឡើងដើម្បីប្រារព្ធខួបលើកទី ២៥០ នៃការប្រកាសឯករាជ្យរបស់អាមេរិក។ ពិព័រណ៍រយៈពេល ១០ ថ្ងៃនេះ ដំណើរការចាប់ពីថ្ងៃទី ២២ ដល់ថ្ងៃទី ៣១ ខែធ្នូ ដោយផ្តល់ឱកាសឱ្យអ្នកធ្វើដំណើរ និងសាធារណជនបានសិក្សាស្វែងយល់ពីប្រវត្តិសាស្ត្រនៃការកសាងប្រទេសអាមេរិក។",
-      "brief_en": "The U.S. Embassy in Cambodia inaugurated the 'Freedom 250 Founders Museum' exhibition at Techo International Airport on Tuesday. The event is held to mark the 250th anniversary of American independence. The 10-day exhibition runs from December 22 to 31, offering travelers and the public an opportunity to learn about American founding history.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "airport terminal",
-      "published": "2026-12-23T07:49:00+00:00"
-    },
-    {
       "key": "a1e0cd46df",
       "lang": "en",
       "title": "APEC 2027: South African expert highly appreciates Vietnam's growth momentum and role as APEC host in 2027.",
@@ -252,8 +469,8 @@
       "media": [],
       "region": "asia",
       "global": false,
-      "bg_km": "APEC គឺជាវេទិកាសេដ្ឋកិច្ចតំបន់ដែលបង្កើតឡើងដើម្បីលើកកម្ពស់ពាណិជ្ជកម្មសេរី និងកិច្ចសហប្រតិបត្តិការសេដ្ឋកិច្ចនៅក្នុងតំបន់អាស៊ី-ប៉ាស៊ីហ្វិក។",
-      "bg_en": "APEC is a regional economic forum established to promote free trade and economic cooperation throughout the Asia-Pacific region.",
+      "photo_words": "none",
+      "photo_tried": 5,
       "title_km": "អ្នកជំនាញអាហ្វ្រិកខាងត្បូងកោតសរសើរសន្ទុះកំណើនរបស់វៀតណាម និងតួនាទីជាម្ចាស់ផ្ទះ APEC ឆ្នាំ ២០២៧",
       "title_en": "South African Expert Praises Vietnam's Growth Momentum and APEC 2027 Host Role",
       "brief_km": "អ្នកជំនាញម្នាក់មកពីអាហ្វ្រិកខាងត្បូងបានកោតសរសើរចំពោះសន្ទុះកំណើនសេដ្ឋកិច្ចរបស់ប្រទេសវៀតណាម។ APEC គឺជាវេទិកាសេដ្ឋកិច្ចតំបន់ដែលបង្កើតឡើងដើម្បីលើកកម្ពស់ពាណិជ្ជកម្មសេរី និងកិច្ចសហប្រតិបត្តិការសេដ្ឋកិច្ចនៅក្នុងតំបន់អាស៊ី-ប៉ាស៊ីហ្វិក។ អ្នកវិភាគរូបនេះក៏បានលើកឡើងពីតួនាទីរបស់ប្រទេសវៀតណាមជាម្ចាស់ផ្ទះនៃ APEC ឆ្នាំ ២០២៧ ផងដែរ។ វៀតណាមគឺជាប្រទេសសមាជិកអាស៊ាន ដូច្នេះការធ្វើជាម្ចាស់ផ្ទះ APEC ឆ្នាំ ២០២៧ អាចជួយលើកកម្ពស់តួនាទីរបស់តំបន់អាស៊ីអាគ្នេយ៍ក្នុងកិច្ចសហប្រតិបត្តិការពាណិជ្ជកម្មតំបន់។",
@@ -261,66 +478,6 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "photo_words": "none",
-      "photo_tried": 5,
-      "published": "2026-12-23T07:49:00+00:00"
-    },
-    {
-      "key": "9f1d48426f",
-      "lang": "en",
-      "title": "Singapore places banks on heightened alert as cyber hacks rise",
-      "outlets": 3,
-      "topics": [
-        "invest"
-      ],
-      "countries": [
-        "singapore"
-      ],
-      "official": false,
-      "latest": "2026-12-23T03:27:07+00:00",
-      "first": "2026-12-23T03:27:07+00:00",
-      "refs": [
-        {
-          "source": "The Edge Singapore",
-          "title": "Singapore places banks on heightened alert as cyber hacks rise",
-          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNcmtnTGNiMHc2WWtsWUh6Wk9URGJ0UWpxdzJIZU1aRjRhRVJmM2xlZk9PZmVCUFFLZWRERTdtODJ4aXR4Q0lubmtFTVNtOWRkN1hfSkx6QWhESGdrNEFralVWNjFGSTFnc2h5UmZldFhrYkV1SzZPalg5aWhnVlFiOVBzNzhWZTNnbF9NYzhWNXR1VU5qN1NIOEdEdnc2ZGVUV2hGbEFhaDdmMlpOcU8w?oc=5"
-        },
-        {
-          "source": "The Edge Malaysia",
-          "title": "Singapore puts banks on heightened alert as cyber hacks rise",
-          "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1Gd3ZGMERCbmVrNzg0SUJFcXB0NVJKTzJYYWZpUmlCUnZaMG9uNXpJSkdjendIVzRUVHE1T1ViRWFsVTZOYTJEVlhMOEZleDlj?oc=5"
-        },
-        {
-          "source": "The Economic Times",
-          "title": "Singapore puts banks on heightened cyber alert after global attacks",
-          "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPRDdhclpid0RUdWNMRG1SRjRVREpQOHZ3X25KdnpGdmsxMXJMUnlnRDJGd0V4RzYzWGJ5Z29PUDlfMU9CRkQ1VnJQU1NWUVc3bnBNMHVCNkE4azRCVUNKVHNsM2xOWWpmV0s3V2p4YmJmOVlIN2VuWjVHUHlaWlk3d3lNcllnYkZEX3huMVdfc1BLSTFtQUx1NWtEUVY4RWxvZlB4V1NsWF9BREdGdTNCMVl4dzY4OFg5WUpVTmlKc1d3cGpYdGtEMkZnUUhvZlNLeE5ISGhkbno4NUdLbHfSAeMBQVVfeXFMUDNtd0ctWkg4dVNDZm5ZY0ZHc3FsOHNhaEJMWHN2b25rT2ppUldtd293bWxrbXh2VFNFNkU5ZG1VajNhNTl0UUFfRFIxeVIwUGJRbGZ2dDVxR2xPY0NvaHI2SXQ4aExlbWo0UUFYQUtuSTctQktndW4wWF83RUtkTUpTNVhuV0dFOUZFeVcxOU9EREUyTURoODdQM2NuVjktRVA0ei14NVNmSF9oRVhWYndvdHpNcGl2Zi1vZ29Bdm9FNm5VMzlWejVxZWIxTVlja1FzWURhVjdYaDdpWUJ2elNOa0U?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "title_km": "សិង្ហបុរីដាក់ធនាគារឱ្យប្រុងប្រយ័ត្នខ្ពស់ ក្រោយមានការវាយប្រហារតាមប្រព័ន្ធបច្ចេកវិទ្យានៅទូទាំងពិភពលោក",
-      "title_en": "Singapore Puts Banks on Heightened Alert After Global Cyberattacks",
-      "brief_km": "ប្រទេសសិង្ហបុរីបានដាក់ធនាគារនានាឱ្យស្ថិតក្នុងស្ថានភាពប្រុងប្រយ័ត្នខ្ពស់ ដើម្បីទប់ទល់នឹងការគំរាមកំហែងផ្នែកសុវត្ថិភាពបច្ចេកវិទ្យា។ ការដាក់ឱ្យប្រុងប្រយ័ត្ននេះ បានធ្វើឡើងបន្ទាប់ពីមានការវាយប្រហារនៅទូទាំងពិភពលោកដែលតម្រង់ទិសដៅលើប្រព័ន្ធកុំព្យូទ័រ។ ដោយសារប្រទេសសិង្ហបុរីជាសមាជិកអាស៊ាន ហានិភ័យសុវត្ថិភាពបច្ចេកវិទ្យានៅក្នុងវិស័យធនាគាររបស់ប្រទេសនេះ អាចប៉ះពាល់ដល់សេវាហិរញ្ញវត្ថុនៅទូទាំងអាស៊ីអាគ្នេយ៍។",
-      "brief_en": "Singapore has placed banks on heightened alert to counter cybersecurity threats. The heightened alert follows a series of global attacks targeting computer systems. As Singapore is an ASEAN member, cybersecurity risks in its banking sector can affect financial services across Southeast Asia.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "bank building",
-      "photo_tried": 5,
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1684679674829-fc7b436ec8e8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NHx8YmFuayUyMGJ1aWxkaW5nfGVufDF8MHx8fDE3OTc0OTQwNDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/a-bank-sign-lit-up-in-the-dark-UENYI2DL1RA?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "POURIA 🦋",
-        "author_page": "https://unsplash.com/@poeti8?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "a bank sign lit up in the dark",
-        "kind": "topic",
-        "words": "bank building",
-        "v": 5
-      },
       "published": "2026-12-23T07:49:00+00:00"
     },
     {
@@ -446,59 +603,6 @@
       "check_v": 2,
       "photo_words": "rubber plantation",
       "published": "2026-12-22T23:49:12+00:00"
-    },
-    {
-      "key": "2c9e2c0e79",
-      "lang": "en",
-      "title": "SCAM CRACKDOWN: CAMBODIA DEPORTS 46 SOUTH KOREANS AS ANTI-FRAUD OPERATIONS INTENSIFY",
-      "outlets": 3,
-      "topics": [
-        "useful",
-        "economy"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "official": false,
-      "latest": "2026-12-22T15:04:59+00:00",
-      "first": "2026-12-22T08:26:06+00:00",
-      "refs": [
-        {
-          "source": "BTV",
-          "title": "SCAM CRACKDOWN: CAMBODIA DEPORTS 46 SOUTH KOREANS AS ANTI-FRAUD OPERATIONS INTENSIFY",
-          "link": "https://t.me/BTVNEWSGlobal/10122",
-          "snip": "FOLLOW US Facebook | Telegram"
-        },
-        {
-          "source": "Phnom Penh Post",
-          "title": "Scam-linked South Korean criminals deported from Cambodia",
-          "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQQU5PRFRybXR0Nmp5ZFUweEVTT0FfNUpnZTMtN2NnVGdWa1VYa3BNVDVMYnZKLTdnekVWYkJ1a19WSmoxcVhQaEF1alFLZ1l1MkRFSmtqVlJtYVFITXVnLVExTkxUQWcySFo5S1RIT2hqNDFmSjhKS0x4T0dHM1dXdDV6TEtLUnR4RkZucg?oc=5"
-        },
-        {
-          "source": "Khmer Times",
-          "title": "146 South Koreans deported from Cambodia",
-          "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxObGVuNVAyQU81VHRJOUFaalZjNnN6LTczMm5Kc3k5cE5fM3g4Nm9BbVpnTzVRWDR2YzVvYVRFQnpPNjIwWnVQd0tZemZLaUtpVE5VeWRmcTZ5ZFhlNzFaTmRiaWFsLWdBYkVUVkh1WUtuU3J5WjBEcFcyNzRncU9KTU9xTjhZaHM?oc=5"
-        }
-      ],
-      "media": [
-        {
-          "type": "video",
-          "link": "https://t.me/BTVNEWSGlobal/10122",
-          "source": "BTV",
-          "published": "2026-12-22T15:04:59+00:00"
-        }
-      ],
-      "region": "cambodia",
-      "global": false,
-      "photo_words": "airplane airport",
-      "title_km": "កម្ពុជាបណ្តេញជនជាតិកូរ៉េខាងត្បូងពាក់ព័ន្ធនឹងការឆបោក",
-      "title_en": "Cambodia Deports South Koreans Linked to Scams",
-      "brief_km": "អាជ្ញាធរកម្ពុជាបានបណ្តេញជនជាតិកូរ៉េខាងត្បូងដែលត្រូវបានស្វែងរកខ្លួន និងជាប់ពាក់ព័ន្ធនឹងការឆបោកតាមបច្ចេកវិទ្យេចេញពីប្រទេសកម្ពុជា តាមជើងហោះហើរពិសេសនៅយប់ថ្ងៃទី២១ ខែធ្នូ។ បណ្តាញព័ត៌មានមានការខ្វែងគំនិតគ្នាលើចំនួនអ្នកត្រូវបានបណ្តេញចេញ ដោយ BTV និង Phnom Penh Post បានរាយការណ៍ថាមាន ៤៦ នាក់ ខណៈ Khmer Times បានរាយការណ៍ថាមាន ១៤៦ នាក់។ ប្រទេសកូរ៉េខាងត្បូងបានបញ្ជូនយន្តហោះពិសេស និងមន្ត្រីជាង ១០០ នាក់ដើម្បីទទួល និងនាំខ្លួនពលរដ្ឋរបស់ខ្លួនត្រឡប់ទៅប្រឈមមុខនឹងបទចោទប្រកាន់។",
-      "brief_en": "Cambodian authorities deported wanted South Korean nationals linked to technology-based scams on a charter flight on the night of December 21. News outlets disagreed on the number of deportees, with BTV and the Phnom Penh Post reporting 46 South Koreans, while Khmer Times reported 146. South Korea dispatched a special aircraft and more than 100 officials to receive its nationals to face an array of charges.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-22T11:51:34+00:00"
     },
     {
       "key": "6b74ea8470",
@@ -655,16 +759,16 @@
           "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNaUpCQW1rWmhUX2dfeWt6b0RzcWNJTHJlRlhucjJfS045MXk3aHk5YWM4NWNNR1VZSjBtd2lTWEZ3cDRkSm5pZHJpNTNtaVBtd2ktc2xLY21mWkgyM04yeUVlX1E1akFON2x6bTFTa0FVdUdyaTZNZWVZSGdISVBjTUpGM3pURnlKOTZJc1Y2ODJncXVFXzBnRG1LWGEzOTNLaUhZcWd1Nnk4dFRNMmVUNWszd1JOcWtQWDMwRWxwUUJ5MHQ5dGo0Xw?oc=5"
         },
         {
-          "source": "CNA Asia",
-          "title": "Sri Lanka to crack down on visa overstays, illegal tourism business",
-          "link": "https://www.channelnewsasia.com/asia/sri-lanka-tourism-crack-down-visa-overstays-cybercrime-6732106",
-          "snip": "The move is part of efforts to improve the sector, boost earnings and reduce cybercrime links, an official said on Tuesday (Dec 22)."
-        },
-        {
           "source": "Straits Times – Asia",
           "title": "Sri Lanka to crack down on visa overstays, illegal tourism business",
           "link": "https://www.straitstimes.com/asia/sri-lanka-to-crack-down-on-visa-overstays-illegal-tourism-business",
           "snip": "COLOMBO, Dec 22 - Sri Lanka plans to crack down on people who overstay their tourist visas or run illegal tourism businesses as part of efforts to improve the sector, boost earnings and reduce cybercrime links, an…"
+        },
+        {
+          "source": "CNA Asia",
+          "title": "Sri Lanka to crack down on visa overstays, illegal tourism business",
+          "link": "https://www.channelnewsasia.com/asia/sri-lanka-tourism-crack-down-visa-overstays-cybercrime-6732106",
+          "snip": "The move is part of efforts to improve the sector, boost earnings and reduce cybercrime links, an official said on Tuesday (Dec 22)."
         }
       ],
       "media": [],
@@ -1458,59 +1562,6 @@
       "published": "2026-12-21T11:49:16+00:00"
     },
     {
-      "key": "7f27d3269d",
-      "lang": "en",
-      "title": "Congress signed it and accepted the terms, India paid for it; Modi is now setting the terms and rewriting it: ASEAN deal that went",
-      "outlets": 2,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "asean"
-      ],
-      "official": false,
-      "latest": "2026-12-21T19:25:46+00:00",
-      "first": "2026-12-21T16:25:45+00:00",
-      "refs": [
-        {
-          "source": "Dailyhunt",
-          "title": "Congress signed it and accepted the terms, India paid for it; Modi is now setting the terms and rewriting it: ASEAN deal that went",
-          "link": "https://news.google.com/rss/articles/CBMivwJBVV95cUxPRF9KUmh3bWFuVFFJb0ZhVzRrRTRWaXdnbHpmR0F1azJkT2h6aWZfM05BY1RnUEVKVlAyN3R2enNxX3FNU0h2QWF0SDNjdzliNjFBT2NleVhDdXY1YlMzczdwem5HU0F4UGd2VmhtYlQ4U2VvVXBCeUJqdFN6WnN4aHVjYkVfLXNQVFdwRXV4azlfOFhsMl9rWjlPSjhpUXZIN1VPSEtRQzByanZ3eGVuNlVkOW45anNDOVFsRGM4LVJXX0JqYUhuazhhNmt3WTY2NkxZY2FnLW5mcXM0UW4xVzRDU0VvRl8wVU05RTRIeDBLTlQwTXdWdDMxTW1fazFwOWJ6S01yUE1SNXppblJXVVR4aGFDM2Y1aUVZY1FKd3FCS3ZaWGVFZzU3RUViR3VSS3FvZ3g5bFRFZzRMV0hz?oc=5"
-        },
-        {
-          "source": "OpIndia",
-          "title": "Congress signed it and accepted the terms, India paid for it; Modi is now setting the terms and rewriting it: How the ASEAN trade deal went wrong",
-          "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOd0lYRS1USzVGOU9DelRrV3Q0dmpiVWU0X3lXblV5VUpMYXBlUURGeVlvY3h4dkItcE5nTGtLblpZOTFIejZpbVdXQ2FTUVZBc3QxUHNneWdMSXF1U2dzN0RuSllFMUhDb3ZFV043blc0bTVLd3c1YUdkTG9jZnBSa0ZxaDNGMHpaWmZNWWdXMFp0UklCQjQyUnAxOHpuYmlWOFNKTEVzbXNSbzZpUXUxeDNVT0ZZY21SNk9pUUdpQW4tTXdEVDd2UkJPYXV6clJ0R3ZUOVNnX0FJTEtnTlVONGpPX1I?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1655164709639-95035bff7ea8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OHx8Y2FyZ28lMjBzaGlwcGluZyUyMGNvbnRhaW5lcnxlbnwxfDB8fHwxNzk3ODk3MzE2fDA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/a-large-cargo-ship-jQ6bMceL4Gw?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Chris Linnett",
-        "author_page": "https://unsplash.com/@chrislinnett?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "a large cargo ship",
-        "kind": "topic",
-        "words": "cargo shipping container",
-        "v": 5
-      },
-      "photo_words": "cargo shipping container",
-      "photo_tried": 5,
-      "title_km": "ឥណ្ឌាកំពុងរៀបចំកែប្រែលក្ខខណ្ឌនៃកិច្ចព្រមព្រៀងពាណិជ្ជកម្មជាមួយអាស៊ាន",
-      "title_en": "India Rewrites Trade Deal Terms with ASEAN",
-      "brief_km": "ឥណ្ឌាកំពុងកំណត់លក្ខខណ្ឌថ្មី និងរៀបចំកែប្រែកិច្ចព្រមព្រៀងពាណិជ្ជកម្មជាមួយអាស៊ាន។ អាស៊ាន គឺជាអង្គការអន្តររដ្ឋាភិបាលតំបន់ដែលមានប្រទេសចំនួន ១០ នៅអាស៊ីអាគ្នេយ៍។ កាលពីមុន គណបក្ស Congress (គណបក្សនយោបាយមួយរបស់ឥណ្ឌា) បានចុះហត្ថលេខា និងព្រមទទួលយកលក្ខខណ្ឌនានា ហើយឥណ្ឌាជាអ្នករ៉ាប់រងចំណាយ។ ប្រទេសកម្ពុជាគឺជាសមាជិកអាស៊ាន ដូច្នេះការប្រែប្រួលលក្ខខណ្ឌពាណិជ្ជកម្មរវាងឥណ្ឌានិងអាស៊ាន អាចប៉ះពាល់ដល់ទំនាក់ទំនងពាណិជ្ជកម្មក្នុងតំបន់។",
-      "brief_en": "India is setting new terms and rewriting its trade deal with ASEAN. ASEAN is a regional intergovernmental organization comprising ten countries in Southeast Asia. Previously, the Congress party (an Indian political party) signed the agreement and accepted its terms while India paid for it. Cambodia is an ASEAN member, so changes to trade terms between India and ASEAN may affect regional trade relations.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-21T23:48:56+00:00"
-    },
-    {
       "key": "c360c74ed7",
       "lang": "en",
       "title": "Over 120 migrants found on Thai island",
@@ -1551,6 +1602,59 @@
       "title_en": "Over 120 Migrants Found on Thai Island in Human Trafficking Probe",
       "brief_km": "ជនអន្តោប្រវេសន៍ជាង ១២០ នាក់ត្រូវបានរកឃើញនៅលើកោះមួយក្នុងប្រទេសថៃ។ ក្រុមជនអន្តោប្រវេសន៍ទាំងនោះមានប្រភពមកពីប្រទេសមីយ៉ាន់ម៉ា និងប្រទេសបង់ក្លាដែស។ ការរកឃើញនេះបានធ្វើឡើងកំឡុងពេលនៃការស៊ើបអង្កេតលើករណីជួញដូរមនុស្ស។",
       "brief_en": "Over 120 migrants have been found on an island in Thailand. The migrants were identified as being from Myanmar and Bangladesh. The discovery was made during an investigation into human trafficking.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-21T23:48:56+00:00"
+    },
+    {
+      "key": "7f27d3269d",
+      "lang": "en",
+      "title": "Congress signed it and accepted the terms, India paid for it; Modi is now setting the terms and rewriting it: ASEAN deal that went",
+      "outlets": 2,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "asean"
+      ],
+      "official": false,
+      "latest": "2026-12-21T16:25:46+00:00",
+      "first": "2026-12-21T16:25:45+00:00",
+      "refs": [
+        {
+          "source": "Dailyhunt",
+          "title": "Congress signed it and accepted the terms, India paid for it; Modi is now setting the terms and rewriting it: ASEAN deal that went",
+          "link": "https://news.google.com/rss/articles/CBMivwJBVV95cUxPRF9KUmh3bWFuVFFJb0ZhVzRrRTRWaXdnbHpmR0F1azJkT2h6aWZfM05BY1RnUEVKVlAyN3R2enNxX3FNU0h2QWF0SDNjdzliNjFBT2NleVhDdXY1YlMzczdwem5HU0F4UGd2VmhtYlQ4U2VvVXBCeUJqdFN6WnN4aHVjYkVfLXNQVFdwRXV4azlfOFhsMl9rWjlPSjhpUXZIN1VPSEtRQzByanZ3eGVuNlVkOW45anNDOVFsRGM4LVJXX0JqYUhuazhhNmt3WTY2NkxZY2FnLW5mcXM0UW4xVzRDU0VvRl8wVU05RTRIeDBLTlQwTXdWdDMxTW1fazFwOWJ6S01yUE1SNXppblJXVVR4aGFDM2Y1aUVZY1FKd3FCS3ZaWGVFZzU3RUViR3VSS3FvZ3g5bFRFZzRMV0hz?oc=5"
+        },
+        {
+          "source": "OpIndia",
+          "title": "Congress signed it and accepted the terms, India paid for it; Modi is now setting the terms and rewriting it: How the ASEAN trade deal went wrong",
+          "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOd0lYRS1USzVGOU9DelRrV3Q0dmpiVWU0X3lXblV5VUpMYXBlUURGeVlvY3h4dkItcE5nTGtLblpZOTFIejZpbVdXQ2FTUVZBc3QxUHNneWdMSXF1U2dzN0RuSllFMUhDb3ZFV043blc0bTVLd3c1YUdkTG9jZnBSa0ZxaDNGMHpaWmZNWWdXMFp0UklCQjQyUnAxOHpuYmlWOFNKTEVzbXNSbzZpUXUxeDNVT0ZZY21SNk9pUUdpQW4tTXdEVDd2UkJPYXV6clJ0R3ZUOVNnX0FJTEtnTlVONGpPX1I?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1655164709639-95035bff7ea8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OHx8Y2FyZ28lMjBzaGlwcGluZyUyMGNvbnRhaW5lcnxlbnwxfDB8fHwxNzk3ODk3MzE2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-large-cargo-ship-jQ6bMceL4Gw?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Chris Linnett",
+        "author_page": "https://unsplash.com/@chrislinnett?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "a large cargo ship",
+        "kind": "topic",
+        "words": "cargo shipping container",
+        "v": 5
+      },
+      "photo_words": "cargo shipping container",
+      "photo_tried": 5,
+      "title_km": "ឥណ្ឌាកំពុងរៀបចំកែប្រែលក្ខខណ្ឌនៃកិច្ចព្រមព្រៀងពាណិជ្ជកម្មជាមួយអាស៊ាន",
+      "title_en": "India Rewrites Trade Deal Terms with ASEAN",
+      "brief_km": "ឥណ្ឌាកំពុងកំណត់លក្ខខណ្ឌថ្មី និងរៀបចំកែប្រែកិច្ចព្រមព្រៀងពាណិជ្ជកម្មជាមួយអាស៊ាន។ អាស៊ាន គឺជាអង្គការអន្តររដ្ឋាភិបាលតំបន់ដែលមានប្រទេសចំនួន ១០ នៅអាស៊ីអាគ្នេយ៍។ កាលពីមុន គណបក្ស Congress (គណបក្សនយោបាយមួយរបស់ឥណ្ឌា) បានចុះហត្ថលេខា និងព្រមទទួលយកលក្ខខណ្ឌនានា ហើយឥណ្ឌាជាអ្នករ៉ាប់រងចំណាយ។ ប្រទេសកម្ពុជាគឺជាសមាជិកអាស៊ាន ដូច្នេះការប្រែប្រួលលក្ខខណ្ឌពាណិជ្ជកម្មរវាងឥណ្ឌានិងអាស៊ាន អាចប៉ះពាល់ដល់ទំនាក់ទំនងពាណិជ្ជកម្មក្នុងតំបន់។",
+      "brief_en": "India is setting new terms and rewriting its trade deal with ASEAN. ASEAN is a regional intergovernmental organization comprising ten countries in Southeast Asia. Previously, the Congress party (an Indian political party) signed the agreement and accepted its terms while India paid for it. Cambodia is an ASEAN member, so changes to trade terms between India and ASEAN may affect regional trade relations.",
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
@@ -9554,5 +9658,5 @@
       "photo_words": "none"
     }
   ],
-  "new": 6
+  "new": 1
 }
