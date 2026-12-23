@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1020">
+<title>រោងភាពយន្ត តាព្រហ្ម (សាកល្បង) · Taprom</title>
+<link rel="icon" href="/logo-32.png">
+<link rel="preconnect" href="https://i.ytimg.com">
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&display=swap" rel="stylesheet">
+<!-- 23 Dec 2026 (Mak): «រោងភាពយន្ត តាព្រហ្ម» — Watch tonight as a cinema programme. PRIVATE: editors only.
+     Data: /cinema.json (made every evening by khmerasian/cinema.py). Nothing plays until ▶ is pressed (18 Dec rule);
+     what has opened stays open until the next evening. -->
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--card:#131a33;--line:#232d52;--ink:#eef1ff;--mute:#a3acd0;--gold:#ffd27a;--red:#d81e3c;--blue:#2f5bea;--green:#13a36b}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Kantumruy Pro",sans-serif;font-size:16px;line-height:1.55}
+button,select{font:inherit;color:inherit}a{color:#9db8ff}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px calc(32px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top{max-width:1180px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px}
+.bk{font-size:22px;text-decoration:none;color:var(--ink);min-width:44px;min-height:44px;display:grid;place-items:center;margin-left:-12px}
+h1{font-family:Moul,serif;font-weight:400;font-size:18px;line-height:1.7;margin:0;flex:1;min-width:0}
+.priv{font-size:12px;font-weight:700;background:#3a3115;color:#f1d58a;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.lang{min-height:44px;min-width:44px;border:1px solid var(--line);background:none;border-radius:999px;font-weight:700;cursor:pointer;font-size:14px}
+.tabs{display:flex;gap:8px;margin:14px 0 4px}
+.tabs button{flex:1;min-height:48px;border:1px solid var(--line);background:var(--card);border-radius:12px;cursor:pointer;font-weight:600;line-height:1.3;padding:6px}
+.tabs button small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.tabs button[aria-selected=true]{background:var(--gold);color:#1b1400;border-color:var(--gold)}.tabs button[aria-selected=true] small{color:#5a4100}
+.say{margin:10px 0 0;color:var(--mute);font-size:15px}.say b{color:var(--gold)}
+.halls{display:grid;gap:22px;margin-top:16px}
+@media(min-width:900px){.halls{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+.hall h2{margin:0 0 8px;font-size:18px;display:flex;align-items:baseline;gap:8px}.hall h2 span{font-size:13px;color:var(--mute);font-weight:500}
+.show{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px;position:relative}
+@media(min-width:900px){.show{grid-template-columns:1fr}}
+.show.now{border-color:var(--gold)}
+.pic{position:relative;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:#0d1226;border:0;padding:0;width:100%;cursor:pointer;display:block}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}.pic[disabled]{cursor:default}.pic[disabled] img{opacity:.55}
+.pic i{position:absolute;inset:0;margin:auto;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center}
+.pic i svg{width:18px;height:18px;fill:var(--red);margin-left:2px}
+.pic u{position:absolute;left:0;bottom:0;height:4px;background:var(--red)}
+.at{font-size:19px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.3}
+.at em{font-style:normal;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:3px;background:#24305c;color:#cfd8ff;white-space:nowrap}
+.at em.on{background:var(--red);color:#fff}.at em.open{background:var(--green);color:#fff}
+.tt{font-weight:600;line-height:1.4;margin:2px 0;overflow-wrap:anywhere}
+.mt{font-size:13px;color:var(--mute)}
+.bd{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.bd span{font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px;background:#24305c}.bd .km{background:#0f7d52}.bd .age{background:#7a1526}
+.rem{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;background:none;cursor:pointer}
+.soon{display:flex;gap:10px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin;scrollbar-color:#38457a transparent}
+.soon button{flex:0 0 200px;background:none;border:0;text-align:left;padding:0;cursor:pointer}.soon .pic{pointer-events:none}.soon span{display:block;font-size:14px;margin-top:6px;line-height:1.4}
+h3{font-size:18px;margin:26px 0 8px}
+.test{margin-top:14px;border:1px dashed #5b4b1c;border-radius:12px;padding:10px 12px;font-size:14px;color:#f1d58a;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.test select{background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:4px 10px;color:var(--ink)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+.note{color:var(--mute);font-size:13px;margin-top:20px}
+dialog{border:0;padding:0;background:#000;color:var(--ink);width:min(1100px,100vw);max-width:100vw;max-height:100dvh;border-radius:12px;overflow:auto}
+dialog::backdrop{background:rgba(3,5,15,.88)}
+@media(max-width:700px){dialog{border-radius:0}}
+.vid{aspect-ratio:16/9;width:100%;background:#000}.vid iframe{width:100%;height:100%;border:0;display:block}
+.vb{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--card)}.vb b{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.4}.vb button{min-height:44px;padding:4px 16px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer;font-weight:700}
+.vt{padding:0 14px 12px;background:var(--card);font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header><div class="top"><a class="bk" href="/" aria-label="ត្រឡប់ / Back">←</a><h1 id="h1"></h1><span class="priv" id="priv"></span><button class="lang" id="lang" type="button"></button></div></header>
+<main class="wrap" id="main" aria-live="polite"></main>
+<dialog id="dlg" aria-labelledby="vt"><div class="vid" id="vid"></div><div class="vb"><b id="vt"></b><button type="button" id="vx"></button></div><div class="vt" id="vs"></div></dialog>
+<script>
+"use strict";
+const API=location.hostname==="taprom.com"?location.origin:"https://khmerasian-api.putheamak.workers.dev";
+let SESSION=null,lang="km";try{SESSION=localStorage.getItem("kan_session");lang=localStorage.getItem("kan_cine_lang")||"km"}catch(e){}
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const T={km:{h:"រោងភាពយន្ត តាព្រហ្ម",priv:"🔒 ឯកជន",last:"យប់មិញ",ton:"យប់នេះ",tom:"យប់ស្អែក",series:"សាលទី ១ · រឿងភាគ",films:"សាលទី ២ · ភាពយន្ត",khmer:"សាលទី ៣ · ផលិតកម្មខ្មែរ",
+ now:"កំពុងបញ្ចាំង",open:"មើលបាន",next:"បន្ទាប់",at:"ម៉ោង {t}",ep:"ភាគ {n}",of:" ក្នុងចំណោម {n}",nextEp:"ភាគបន្ទាប់",min:"{n} នាទី",kmA:"និយាយខ្មែរ",sub:"អក្សររត់ (CC)",age:"អាយុ {n}+",
+ horror:"រន្ធត់",action:"សកម្មភាព",adventure:"ផ្សងព្រេង",comedy:"កំប្លែង",romance:"មនោសញ្ចេតនា",rem:"🔔 រំលឹកខ្ញុំ",play:"ចាក់",close:"បិទ",soon:"ឆាប់ៗនេះ (ឈុតខ្លីផ្លូវការ មិនមែនរឿងពេញ)",
+ sOpen:"<b>បើកហើយ។</b> រឿងដែលបានចាប់ផ្ដើម អាចមើលពីដើមបាន រហូតដល់ម៉ោង ៧:០០ យប់ស្អែក។",sWait:"<b>បើកនៅម៉ោង ៧:០០ យប់</b> — នៅសល់ {t}",sLast:"កម្មវិធីយប់មិញ នៅតែមើលបាន រហូតដល់ម៉ោង ៧:០០ យប់នេះ។",sTom:"កម្មវិធីយប់ស្អែក។ ម៉ោងអាចប្រែប្រួលបន្តិច បើរឿងភាគមានភាគថ្មី។",
+ test:"🔧 សាកមើលដូចជាម៉ោង",real:"ម៉ោងពិត",hm:"{h} ម៉ោង {m} នាទី",none:"មិនទាន់មានកម្មវិធីទេ។ កម្មវិធីត្រូវបានរៀបចំរៀងរាល់ល្ងាច មុនម៉ោង ៧:០០ យប់។",sign:'សូម <a href="/">ចូលគណនីក្នុង តាព្រហ្ម</a> ជាមុនសិន ហើយត្រឡប់មកវិញ។',only:"ទំព័រនេះនៅជាការសាកល្បងឯកជន — សម្រាប់អ្នកកែសម្រួលប៉ុណ្ណោះ។",err:"មិនអាចភ្ជាប់បានទេ សូមព្យាយាមម្ដងទៀត។",
+ note:"ភាពយន្ត និងរឿងភាគ ចាក់ក្នុងកម្មវិធីចាក់របស់ YouTube ពីប៉ុស្តិ៍ផ្លូវការរបស់ម្ចាស់។ យើងខ្ញុំមិនរក្សាទុក ឬផុសឡើងវិញទេ។",tip:"អក្សររត់ខ្មែរបកប្រែដោយស្វ័យប្រវត្តិដោយ YouTube។ បើមិនឃើញ៖ ចុច ⚙ → Subtitles → Auto-translate → Khmer",cal:"{x} — រោងភាពយន្ត តាព្រហ្ម"},
+en:{h:"Taprom Cinema",priv:"🔒 Private",last:"Last night",ton:"Tonight",tom:"Tomorrow",series:"Hall 1 · Series",films:"Hall 2 · Movies",khmer:"Hall 3 · Khmer-made",
+ now:"Now showing",open:"Open",next:"Next",at:"{t}",ep:"Ep {n}",of:" of {n}",nextEp:"Next episode",min:"{n} min",kmA:"Khmer audio",sub:"Subtitles (CC)",age:"{n}+",
+ horror:"Horror",action:"Action",adventure:"Adventure",comedy:"Comedy",romance:"Romance",rem:"🔔 Remind me",play:"Play",close:"Close",soon:"Coming soon (official trailers, not full films)",
+ sOpen:"<b>Open now.</b> Anything that has started plays from the beginning until 7:00 pm tomorrow.",sWait:"<b>Opens at 7:00 pm</b> — in {t}",sLast:"Last night's programme stays open until 7:00 pm tonight.",sTom:"Tomorrow's programme. Times may move a little when a series has a new episode.",
+ test:"🔧 View as if it were",real:"Real time",hm:"{h}h {m}m",none:"No programme yet. It is prepared every evening before 7:00 pm.",sign:'Please <a href="/">sign in to Taprom</a> first, then come back.',only:"This page is a private test — editors only.",err:"Could not connect. Please try again.",
+ note:"Films and series play in YouTube's own player from the owners' official channels. We do not store or re-upload anything.",tip:"Khmer subtitles are auto-translated by YouTube. If you don't see them: ⚙ → Subtitles → Auto-translate → Khmer",cal:"{x} — Taprom Cinema"}};
+const t=(k,v)=>String(T[lang][k]??k).replace(/\{(\w+)\}/g,(_,x)=>dg(v&&v[x]!==undefined?v[x]:""));
+const dg=s=>lang==="km"?String(s).replace(/\d/g,d=>"០១២៣៤៥៦៧៨៩"[d]):String(s);
+const FLAG={kh:"🇰🇭",kr:"🇰🇷",cn:"🇨🇳",hk:"🇭🇰",us:"🇺🇸"};
+let D=null,TR=[],tab=null,fake="",OK=false;
+// Cambodia time; `m` = minutes since midnight. The test menu can pretend another hour (editors only, this page only).
+function kh(){const d=new Date(Date.now()+7*36e5);let m=d.getUTCHours()*60+d.getUTCMinutes();if(fake)m=hm(fake);return{day:d.toISOString().slice(0,10),m}}
+const hm=s=>{const[a,b]=s.split(":").map(Number);return a*60+b};
+const addDay=(d,n)=>new Date(Date.parse(d+"T00:00:00Z")+n*864e5).toISOString().slice(0,10);
+const opens=()=>hm(D.opens||"19:00");
+const mins=at=>{const x=hm(at);return x<opens()?x+1440:x};                 // 00:40 belongs to the same evening
+function clock(at){const x=hm(at),h=Math.floor(x/60),m=String(x%60).padStart(2,"0"),h12=h%12||12;return lang==="km"?dg(h12+":"+m)+(h>=18||h<4?" យប់":" ល្ងាច"):h12+":"+m+(h>=12?" pm":" am")}
+// minutes since midnight of programme day `day`, as seen now
+const nowOn=day=>{const k=kh();return k.m+Math.round((Date.parse(k.day)-Date.parse(day))/864e5)*1440};
+function state(day,s){const n=nowOn(day),a=mins(s.at);if(n<a)return"wait";return n<a+s.minutes?"now":"open"}
+function days(){const k=kh(),by=Object.fromEntries(D.days.map(x=>[x.date,x])),o=[];if(k.m<opens()&&by[addDay(k.day,-1)])o.push(["last",by[addDay(k.day,-1)]]);
+ if(by[k.day])o.push(["ton",by[k.day]]);if(by[addDay(k.day,1)])o.push(["tom",by[addDay(k.day,1)]]);return o}
+function remind(day,s,x){const st=new Date(Date.parse(day+"T00:00:00Z")+(mins(s.at)-420)*6e4),en=new Date(+st+s.minutes*6e4),f=d=>d.toISOString().replace(/[-:]|\.\d+/g,""),
+ title=t("cal",{x}).replace(/"/g,""),url="https://taprom.com/cinema/";
+ if(/iPhone|iPad|Macintosh/.test(navigator.userAgent))return"data:text/calendar;charset=utf-8,"+encodeURIComponent(["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Taprom//Cinema//KM","BEGIN:VEVENT","UID:"+s.id+f(st)+"@taprom.com","DTSTAMP:"+f(new Date()),"DTSTART:"+f(st),"DTEND:"+f(en),"SUMMARY:"+title,"DESCRIPTION:"+url,"BEGIN:VALARM","TRIGGER:-PT10M","ACTION:DISPLAY","DESCRIPTION:"+title,"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n"));
+ return"https://calendar.google.com/calendar/render?action=TEMPLATE&"+new URLSearchParams({text:title,dates:f(st)+"/"+f(en),details:url})}
+const PLAY='<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></i>';
+function card(day,s,next){const st=state(day,s),can=st!=="wait",ser=s.kind==="series",name=s.title,pc=st==="now"?Math.round((nowOn(day)-mins(s.at))/s.minutes*100):0;
+ const ep=ser?(s.ep?t("ep",{n:s.ep})+(s.total?t("of",{n:s.total}):""):t("nextEp")):"";
+ return`<article class="show${st==="now"?" now":""}" data-st="${st}"><button class="pic" type="button" data-v="${esc(s.id)}" data-t="${esc(name+(ep?" · "+ep:""))}" data-cc="${s.audio==="km"?"":1}" ${can?"":"disabled"} aria-label="${esc(t("play")+": "+name)}"><img src="https://i.ytimg.com/vi/${esc(s.id)}/mqdefault.jpg" alt="" loading="lazy" decoding="async">${can?PLAY:""}${pc?`<u style="width:${pc}%"></u>`:""}</button>
+ <div><div class="at">${esc(clock(s.at))}${st==="now"?`<em class="on">${t("now")}</em>`:st==="open"?`<em class="open">${t("open")}</em>`:next?`<em>${t("next")}</em>`:""}</div><div class="tt">${esc(name)}</div>
+ <div class="mt">${ep?esc(ep)+" · ":""}${FLAG[s.country]||""} ${esc(s.channel)}</div>
+ <div class="bd"><span>${t("min",{n:s.minutes})}</span>${s.audio==="km"?`<span class="km">${t("kmA")}</span>`:`<span>${t("sub")}</span>`}${T[lang][s.genre]&&s.genre!=="series"?`<span>${t(s.genre)}</span>`:""}${s.age>=16?`<span class="age">${t("age",{n:s.age})}</span>`:""}</div>
+ ${can?"":`<a class="rem" target="_blank" rel="noopener" ${/iPhone|iPad|Macintosh/.test(navigator.userAgent)?'download="taprom-cinema.ics"':""} href="${esc(remind(day,s,name))}">${t("rem")}</a>`}</div></article>`}
+function draw(){document.documentElement.lang=lang;$("h1").textContent=t("h");$("priv").textContent=t("priv");$("lang").textContent=lang==="km"?"EN":"ខ្មែរ";$("vx").textContent=t("close");
+ if(!OK)return;const ds=D?days():[];if(!ds.length){$("main").innerHTML=`<div class="box">${t("none")}</div>`;return}
+ if(!ds.some(d=>d[0]===tab))tab="ton";const cur=ds.find(d=>d[0]===tab)||ds[0],day=cur[1],k=kh(),left=Math.max(0,opens()-k.m);
+ const say=cur[0]==="tom"?t("sTom"):cur[0]==="last"?t("sLast"):k.m>=opens()?t("sOpen"):t("sWait",{t:t("hm",{h:Math.floor(left/60),m:left%60})});
+ const dm=d=>dg(+d.slice(8))+"/"+dg(+d.slice(5,7)),sx=$("main").querySelector(".soon"),keep=sx?sx.scrollLeft:0;
+ $("main").innerHTML=`<div class="tabs" role="tablist">${ds.map(d=>`<button role="tab" type="button" data-tab="${d[0]}" aria-selected="${d[0]===cur[0]}">${t(d[0])}<small>${dm(d[1].date)}</small></button>`).join("")}</div><p class="say">${say}</p>
+ <div class="halls">${day.halls.filter(h=>h.shows.length).map(h=>{const n=h.shows.findIndex(s=>state(day.date,s)==="wait");return`<section class="hall"><h2>${t(h.id)}</h2>${h.shows.map((s,i)=>card(day.date,s,i===n&&cur[0]==="ton")).join("")}</section>`}).join("")}</div>
+ ${TR.length?`<h3>${t("soon")}</h3><div class="soon">${TR.map(x=>`<button type="button" data-v="${esc(x.id)}" data-t="${esc(x.title)}" data-cc="1"><div class="pic"><img src="https://i.ytimg.com/vi/${esc(x.id)}/mqdefault.jpg" alt="" loading="lazy">${PLAY}</div><span>${esc(x.title)}</span></button>`).join("")}</div>`:""}
+ <div class="test"><label for="fk">${t("test")}</label><select id="fk">${[["",t("real")],...["18:30","19:10","20:50","22:30"].map(x=>[x,clock(x)])].map(([v,l])=>`<option value="${v}"${v===fake?" selected":""}>${esc(l)}</option>`).join("")}</select></div><p class="note">${t("note")}</p>`;
+ const s2=$("main").querySelector(".soon");if(s2)s2.scrollLeft=keep}
+// one player, only after a tap; closing it (button, Esc, phone Back) or leaving the tab stops it
+function play(v,title,cc){$("vt").textContent=title;$("vs").textContent=cc?t("tip"):"";$("vs").hidden=!cc;
+ $("vid").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v)}?autoplay=1&rel=0&playsinline=1&fs=1&enablejsapi=1${cc?"&cc_load_policy=1&cc_lang_pref=km&hl=km":""}" title="${esc(title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+ const f=$("vid").firstChild;if(cc)f.addEventListener("load",()=>{let n=0;const send=(func,args)=>{try{f.contentWindow.postMessage(JSON.stringify({event:"command",func,args}),"*")}catch(e){}};
+  const go=()=>{if(!f.isConnected)return;send("loadModule",["captions"]);send("setOption",["captions","track",{languageCode:"en",translationLanguage:{languageCode:"km",languageName:"Khmer"}}]);if(++n<8)setTimeout(go,1500)};go()},{once:true});
+ $("dlg").showModal();history.pushState({cine:1},"")}
+$("dlg").addEventListener("close",()=>{$("vid").innerHTML="";if(history.state&&history.state.cine)history.back()});
+addEventListener("popstate",()=>{if($("dlg").open){$("vid").innerHTML="";$("dlg").close()}});
+$("vx").onclick=()=>$("dlg").close();
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&$("dlg").open&&!document.fullscreenElement)$("vid").querySelector("iframe")?.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":[]}',"*");else if(!document.hidden&&OK&&!$("dlg").open)draw()});
+$("main").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b){tab=b.dataset.tab;draw();$("main").querySelector(`[data-tab="${tab}"]`).focus();return}
+ const v=e.target.closest("button[data-v]");if(v&&!v.disabled)play(v.dataset.v,v.dataset.t,v.dataset.cc)});
+$("main").addEventListener("change",e=>{if(e.target.id==="fk"){fake=e.target.value;tab=null;draw();$("fk").focus()}});
+$("lang").onclick=()=>{lang=lang==="km"?"en":"km";try{localStorage.setItem("kan_cine_lang",lang)}catch(e){}draw()};
+setInterval(()=>{if(OK&&!document.hidden&&!$("dlg").open&&document.activeElement.id!=="fk")draw()},60000);
+const stop=m=>{$("main").innerHTML=`<div class="box">${m}</div>`};
+(async()=>{draw();if(!SESSION)return stop(t("sign"));
+ try{const r=await fetch(API+"/api/me",{headers:{Authorization:"Bearer "+SESSION}});const me=(await r.json()).user;if(!me)return stop(t("sign"));if(!me.editor)return stop(t("only"));
+  const get=u=>fetch(u,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);const[c,w]=await Promise.all([get("/cinema.json"),get("/watch.json")]);
+  D=c;TR=((w&&w.picks)||[]).filter(p=>p.kind==="trailer");OK=true;draw()}catch(e){stop(t("err"))}})();
+</script>
+</body>
+</html>

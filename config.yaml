@@ -511,7 +511,8 @@ watch:
     min_days: 7             # newer uploads can be for paying members only
     rest_days: 30
     # not shown: war propaganda, adult content, AI-made short dramas, cut-together episodes
-    skip: [抗日, 日军, 日寇, 鬼子, 志愿军, 抗战, 抗美, 情色, 18禁, sexy, erotic, "ai漫", "ai短剧", 短剧, "EP01", 合集, compilation, trailer, 预告, 花絮]
+    skip: [抗日, 日军, 日寇, 鬼子, 志愿军, 抗战, 抗美, 情色, 18禁, sexy, erotic, "ai漫", "ai短剧", 短剧, "EP01", 合集, compilation, trailer, 预告, 花絮,
+           សិស្សពោះធំ, young mother, ឲ្យទៅការប្តី, womanizer]   # themes about under-age girls or sex: never on the site
     channels:
       - {name: "Sastra Film", channel_id: UCgRs-wjr54W4IjhRRQ99Arw, country: kh, audio: km, khmer_made: true, pages: 24, min_minutes: 40, min_views: 20000,
          require: "full movie|feature film|life film|ភាពយន្តជីវិត"}

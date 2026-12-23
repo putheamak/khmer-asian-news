@@ -35,7 +35,8 @@ def film_name(title: str) -> str:
     if re.search(r"[\u4e00-\u9fff]", title):
         return ""
     t = re.sub(r"\[[^\]]*\]|\([^)]*free[^)]*\)|full (horror )?movie|feature film|life film|sastra film|\b20\d\d\b|[«»\"“”#🔥😱💔😅]", " ", title, flags=re.I)
-    t = t.replace("ភាពយន្តជីវិត", " ")
+    t = re.sub(r"ភាពយន្តជីវិត|ភាពយន្តខា?្ន?តធំ|៖\s*រឿង|\(\s*\)|\u200b", " ", t)
+    t = re.sub(r"^\s*\d{1,3}\.\s*", "", t)                                 # Sastra's film numbers: "165. Step Daughter"
     parts = [re.sub(r"\s+", " ", p).strip(" -–:/.") for p in re.split(r"[|｜]", t)]
     parts = [p for p in parts if len(p) > 1]
     en = next((p for p in parts if not KHMER.search(p)), "")
@@ -104,6 +105,13 @@ def pool(cfg: dict, api=None, now: datetime | None = None) -> tuple[list[dict], 
         except Exception as e:  # noqa: BLE001
             log.warning("Cinema: %s failed: %s", ch["name"], e)
             continue
+        names: set[str] = {f["title"].lower() for f in featured + films}
+        fresh = []
+        for f in sorted(got, key=lambda f: -f["views"]):                  # the same film put up twice counts once
+            if f["title"].lower() not in names:
+                names.add(f["title"].lower())
+                fresh.append(f)
+        got = fresh
         log.info("Cinema: %s — %d films of %d videos", ch["name"], len(got), len(ids))
         films += got
     return featured, films
