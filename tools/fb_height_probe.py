@@ -22,21 +22,22 @@ with sync_playwright() as p:
         if vid(x["link"]):
             i = pg.evaluate("async u=>{const t=performance.now();const r=await fetch(u);const d=await r.json();d.ms=Math.round(performance.now()-t);return d}", API + "/api/fb?url=" + urllib.parse.quote(x["link"], safe=""))
             print("VIDEO", x["id"], x["link"][:90], "| picture", bool(i.get("thumb")), i.get("w"), i.get("h"), "|", i["ms"], "ms |", str({k: v for k, v in i.items() if k not in ("thumb", "title")})[:120], flush=True)
+    # each post is opened as it is, then with a cure tried in the page (a style rule from the first moment)
+    CURES = {"as it is": "", "width by rule": ".fbx.fp .fbs iframe{width:100%!important}.fbx.fp .fbs,.fbx.fp .fb-post,.fbx.fp .fb-post>span{width:100%!important;display:block}"}
     for x in pick:
         l = x["link"]; print("\nPOST", x["id"], x["created"], l, "|", (x.get("text") or "")[:70].replace("\n", " "), flush=True)
-        t = ctx.new_page()
-        t.goto("https://taprom.com/?shot=1#u" + str(x["id"]), wait_until="load")
-        last = None
-        for s in range(26):
-            r = t.evaluate("""()=>{const b=document.querySelector('.fbx');const f=b&&b.querySelector('iframe');const R=f&&f.getBoundingClientRect();return b?[b.className,Math.round(b.offsetHeight),b.style.minHeight,R?Math.round(R.width):0,R?Math.round(R.height):0,f?f.style.cssText:'']:null}""")
-            if r != last: print("  ", s, "s", r, flush=True); last = r
-            t.wait_for_timeout(1000)
-        t.screenshot(path=str(out / f"post-{x['id']}.png"))
-        for fr in t.frames:
-            if "facebook.com" in fr.url and "plugins" in fr.url:
-                try: print("   inside:", json.dumps(fr.evaluate("()=>({h:document.documentElement.scrollHeight,body:document.body.offsetHeight,text:document.body.innerText.slice(0,300),url:location.href.slice(0,300)})"), ensure_ascii=False), flush=True)
-                except Exception as e: print("   inside failed", str(e)[:100])
-        t.goto("https://www.facebook.com/plugins/post.php?href=" + urllib.parse.quote(l, safe="") + "&show_text=true&width=500", wait_until="load"); t.wait_for_timeout(4000)
-        print("   plain plugin:", t.evaluate("()=>[document.documentElement.scrollHeight,document.body.innerText.slice(0,300)]"), flush=True)
-        t.screenshot(path=str(out / f"plugin-{x['id']}.png")); t.close()
+        for W, H in ((1500, 1900), (390, 844)):
+            for name, css in CURES.items():
+                c2 = b.new_context(viewport={"width": W, "height": H}, locale="km-KH"); t = c2.new_page()
+                if css: t.add_init_script("addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent=" + json.dumps(css) + ";document.head.append(s)})")
+                t.goto("https://taprom.com/?shot=1#u" + str(x["id"]), wait_until="load"); last = None; print("  --", W, name, flush=True)
+                for s in range(14):
+                    r = t.evaluate("""()=>{const b=document.querySelector('.fbx');const f=b&&b.querySelector('iframe');const R=f&&f.getBoundingClientRect();return b?[b.className,Math.round(b.offsetHeight),R?Math.round(R.width):0,R?Math.round(R.height):0,f?f.style.width+'/'+f.style.height:'']:null}""")
+                    if r != last: print("  ", s, "s", r, flush=True); last = r
+                    t.wait_for_timeout(1000)
+                for fr in t.frames:
+                    if "facebook.com" in fr.url and "plugins" in fr.url:
+                        try: print("   inside:", fr.evaluate("()=>[innerWidth,innerHeight,document.body.offsetHeight,document.documentElement.scrollHeight]"), flush=True)
+                        except Exception as e: print("   inside failed", str(e)[:100])
+                t.screenshot(path=str(out / f"p{x['id']}-{W}-{'cure' if css else 'now'}.png")); c2.close()
     b.close()
