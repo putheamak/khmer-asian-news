@@ -1,0 +1,28 @@
+name: Facebook box probe (read only)
+# 23 Dec 2026: follows the size of Facebook posts on the live site second by second. Changes nothing on the site.
+on:
+  workflow_dispatch:
+    inputs:
+      words:
+        description: "Words of the posts to test, comma between (empty = first 8 Facebook posts that are not videos)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - env: { WORDS: "${{ inputs.words }}" }
+        run: python tools/fb_height_probe.py "$WORDS"
+      - name: Pictures to the site-shots branch (overwritten each time)
+        if: ${{ !cancelled() }}
+        run: |
+          cd shots && git init -q -b site-shots && git add -A
+          git -c user.name="site check" -c user.email="actions@github.com" commit -qm "Facebook probe"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" site-shots
