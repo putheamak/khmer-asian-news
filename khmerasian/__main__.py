@@ -40,6 +40,7 @@ def main() -> None:
     w.add_argument("--no-send", action="store_true")
     w.add_argument("--why", action="store_true", help="only print why each episode of the pinned series is shown or not")
     w.add_argument("--probe", default="", help="only print which full films of these channels (@a,@b) can play in Cambodia")
+    w.add_argument("--films", action="store_true", help="only print the films the cinema can choose from")
     b = sub.add_parser("bayon")
     b.add_argument("--check", action="store_true", help="only show which channels are found")
     sub.add_parser("asklib", help="re-read the official pages of the «សួរតាព្រហ្ម» library")
@@ -62,7 +63,12 @@ def main() -> None:
         print(feedcheck(load_config(), a.probe))
     elif a.cmd == "watch":
         from .watch import probe, why, run as watch_run
-        if a.why or a.probe:
+        if a.films:
+            from .cinema import pool
+            feat, films = pool(load_config())
+            for f in feat + sorted(films, key=lambda f: (f["channel"], -f["views"])):
+                print(f"{f['channel'][:8]} | {f['minutes']}m | {f['genre'] or '-'} | {f['views']:,} | {f['title']} | {f['id']}")
+        if a.why or a.probe or a.films:
             print(why(load_config()) if a.why else "")
             print(probe([h.strip() for h in a.probe.split(",") if h.strip()]) if a.probe else "")
             return

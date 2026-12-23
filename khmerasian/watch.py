@@ -436,8 +436,9 @@ def series_picks(cfg: dict, state: dict, bad: set | None = None, today: str | No
     need, slots = wc.get("min_episodes", 3), (wc.get("sections") or {}).get("series", 3)
     hidden = {video_id(h) or h for h in wc.get("hide") or []}
     active = {ch["name"] for ch in wc.get("channels") or [] if ch.get("enabled", True) is not False}
-    pins = wc.get("pin") or []                       # Mak, 15 Dec: pinned series get ONE MORE slot (e.g. TVB Tiger Cubs)
     today = today or datetime.now(KH).date().isoformat()
+    # 23 Dec (Mak: "unpin after tonight"): `until` = the last night a pin counts; then it is a regular series again
+    pins = [p for p in wc.get("pin") or [] if str(p.get("until") or "9999") >= today]   # Mak, 15 Dec: pinned series get ONE MORE slot (e.g. TVB Tiger Cubs)
     audio = {ch["name"]: ch.get("audio", "") for ch in wc.get("channels") or []}
     rot, rest = int(wc.get("rotate_days", 4)), int(wc.get("rest_days", 7))
 
@@ -500,7 +501,7 @@ def series_picks(cfg: dict, state: dict, bad: set | None = None, today: str | No
 
 
 KINDS = {"series": "📺 Series", "film": "🎬 Movie night", "trailer": "🍿 Now in cinemas (trailers)"}
-FIELDS = ("id", "title", "link", "channel", "country", "kind", "khmer_made", "published", "total", "complete", "episodes", "start", "audio", "host")
+FIELDS = ("id", "title", "link", "channel", "country", "kind", "khmer_made", "published", "total", "complete", "episodes", "start", "audio", "host", "minutes", "age", "genre")
 
 
 def remember_nights(state: dict, picks: list[dict], today: str) -> None:
@@ -651,6 +652,16 @@ def run(cfg: dict, send: bool = True) -> dict:
             remember_nights(state, sp, today)
             picks += sp
             continue
+        if kind == "film" and (wc.get("cinema") or {}).get("channels"):     # 23 Dec: a modern film, random, new every night
+            from . import cinema
+            try:
+                f = cinema.run(cfg, picks, old, today)
+            except Exception as e:  # noqa: BLE001
+                log.warning("Cinema failed: %s", e)
+                f = None
+            if f:
+                picks.append(dict(f, episode=True))
+                continue
         pool = [c for c in cands if c["kind"] == kind]
         if wc.get("check_playable", True):
             pool = [c for c in pool if c["id"] not in hide and playable_here(c["id"])] if len(pool) <= 60 else pool

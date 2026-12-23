@@ -59,6 +59,7 @@ jobs:
           git config user.name  "khmerasian-bot"
           git config user.email "khmerasian-bot@users.noreply.github.com"
           git add docs/watch.json data/watch_series.json
+          if [ -f docs/cinema.json ]; then git add docs/cinema.json; fi
           git diff --cached --quiet || git commit -m "Watch tonight picks"
           for i in 1 2 3; do
             git pull --rebase --autostash && git push && break

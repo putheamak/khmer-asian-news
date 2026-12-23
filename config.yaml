@@ -479,7 +479,7 @@ watch:
   # Pinned series (Mak, 15 Dec): ONE MORE slot on top of `sections.series`, shown from Episode 1 as soon as it is out
   # (still only in order; new episodes join as they premiere). Remove the line when the series is over.
   pin:
-    - {channel: "TVB Cambodia", words: "Tiger Cubs|បេសកកម្មក្រុមខ្លាហោះ", min_episodes: 1}   # TVB Hong Kong series, 13 episodes from 15 Dec 2026
+    - {channel: "TVB Cambodia", words: "Tiger Cubs|បេសកកម្មក្រុមខ្លាហោះ", min_episodes: 1, until: 2026-12-23}   # TVB Hong Kong series, 13 episodes, complete; Mak 23 Dec: unpin after tonight
   # Rotation (Mak, 17 Dec: «ស្រមោលក្បត់» stayed 5 nights — "it has been 3-5 days already"): a regular series stays at
   # most `rotate_days` nights in a row, then rests `rest_days` days and another series takes its place (Khmer-made /
   # Khmer audio first, the one shown fewest nights first). Pinned series are not rotated.
@@ -501,29 +501,30 @@ watch:
   # Hollywood classics (Mak, 9 Dec): public-domain films from the Internet Archive's Feature Films collection, played
   # in the Archive's own player (archive.org/embed). Only films from 1950 or earlier: public domain in the US and also
   # outside a 75-year term. Each is shown once. The radar finds the Archive copy by title + year (most-watched copy).
-  classics_rank: 1
-  # No Chaplin films (9 Dec): his re-released versions (The Kid 1971, The Gold Rush 1942) are still under copyright and
-  # Archive copies are often those; only the untouched originals are free.
-  classics:
-    - {title: "Safety Last!", year: 1923}
-    - {title: "Sherlock Jr.", year: 1924}
-    - {title: "The Phantom of the Opera", year: 1925}
-    - {title: "The General", year: 1926}
-    - {title: "Steamboat Bill, Jr.", year: 1928}
-    - {title: "My Man Godfrey", year: 1936}
-    - {title: "Nothing Sacred", year: 1937}
-    - {title: "A Star Is Born", year: 1937}
-    - {title: "The Little Princess", year: 1939}
-    - {title: "Gulliver's Travels", year: 1939}
-    - {title: "His Girl Friday", year: 1940}
-    - {title: "Meet John Doe", year: 1941}
-    - {title: "Penny Serenade", year: 1941}
-    - {title: "Detour", year: 1945}
-    - {title: "Scarlet Street", year: 1945}
-    - {title: "The Stranger", year: 1946}
-    - {title: "Angel and the Badman", year: 1947}
-    - {title: "D.O.A.", year: 1949}
-    - {title: "Father's Little Dividend", year: 1950}
+  # 23 Dec (Mak): the old Hollywood films are REPLACED by modern films (`cinema` below). The list of classics was removed;
+  # it is in the git history (22 Dec) if ever wanted again.
+  classics: []
+  # Modern full films from the makers' own channels: one a night for Watch tonight, chosen at random, each shown once —
+  # `featured` first, then any film of `channels`. Also fills the private cinema page (docs/cinema.json, /cinema/).
+  cinema:
+    max_minutes: 170
+    min_days: 7             # newer uploads can be for paying members only
+    rest_days: 30
+    # not shown: war propaganda, adult content, AI-made short dramas, cut-together episodes
+    skip: [抗日, 日军, 日寇, 鬼子, 志愿军, 抗战, 抗美, 情色, 18禁, sexy, erotic, "ai漫", "ai短剧", 短剧, "EP01", 合集, compilation, trailer, 预告, 花絮]
+    channels:
+      - {name: "Sastra Film", channel_id: UCgRs-wjr54W4IjhRRQ99Arw, country: kh, audio: km, khmer_made: true, pages: 24, min_minutes: 40, min_views: 20000,
+         require: "full movie|feature film|life film|ភាពយន្តជីវិត"}
+      - {name: "WeTV Movie (Tencent)", channel_id: UCHKhnI50cb_qLV85Xwzgy4w, country: cn, audio: zh, pages: 8, min_views: 5000}
+      - {name: "Youku Movie", channel_id: UCE2UHXGOlqotRJgEWl_tiMw, country: cn, audio: zh, pages: 8, min_views: 5000, require: "sub"}
+    featured:               # the films recommended to Mak on 23 Dec
+      - {id: FBOaD2TFnhw, channel: "Sastra Film", title: "The Dark Mother · ម៉ែក្រឡាភ្លើង", genre: horror, age: 16}
+      - {id: rWI9C-E6Icw, channel: "Sastra Film", title: "The Hand · សងដៃខ្ញុំវិញ", genre: horror, age: 16}
+      - {id: "-v129AWc21A", channel: "Sastra Film", title: "8 Legs", genre: horror, age: 16}
+      - {id: ndUNCaNYbHY, channel: "WeTV Movie (Tencent)", title: "Hunt the Wicked", genre: action, age: 16}
+      - {id: r-94InesyFY, channel: "WeTV Movie (Tencent)", title: "The Lost Legend", genre: adventure}
+      - {id: f9j2MTYsF0o, channel: "Youku Movie", title: "Operation: Wolf Snake", genre: action}
+      - {id: wmECljBSzcU, channel: "Youku Movie", title: "Return of the Legend", genre: action}
   channels:
     # --- Series ---
     # audio: the language people hear (km = Khmer, incl. Khmer dub). Not Khmer -> the player asks YouTube for Khmer
@@ -541,9 +542,9 @@ watch:
     # --- Movie night (full films, free and licensed) --- rank: lower = chosen first (Hollywood first, Mak 9 Dec)
     # Warner Bros. put free full films on its official channels since 2025 (US-first: films blocked in Cambodia are
     # skipped by the region check). api_pages: read older uploads too (with the YOUTUBE_API_KEY secret).
-    - {name: "Warner Bros. Entertainment", handle: "WarnerBrosEntertainment", kind: film, country: us, audio: en, rank: 0, api_pages: 4, require: "Full Movie|Full Film|FULL MOVIE"}
-    - {name: "Warner Bros. Classics",      handle: "WarnerBrosClassics", kind: film, country: us, audio: en, rank: 0, api_pages: 4, require: "Full Movie|Full Film|FULL MOVIE"}
-    - {name: "Korean Classic Film (Korean Film Archive)", handle: "KoreanFilm", kind: film, country: kr, audio: ko, rank: 2}
+    - {name: "Warner Bros. Entertainment", handle: "WarnerBrosEntertainment", kind: film, country: us, audio: en, rank: 0, api_pages: 4, require: "Full Movie|Full Film|FULL MOVIE", enabled: false}   # 23 Dec (Mak): replaced by `cinema`
+    - {name: "Warner Bros. Classics",      handle: "WarnerBrosClassics", kind: film, country: us, audio: en, rank: 0, api_pages: 4, require: "Full Movie|Full Film|FULL MOVIE", enabled: false}   # 23 Dec (Mak): replaced by `cinema`
+    - {name: "Korean Classic Film (Korean Film Archive)", handle: "KoreanFilm", kind: film, country: kr, audio: ko, rank: 2, enabled: false}   # 23 Dec (Mak): replaced by `cinema`
     - {name: "FilmRise Movies",       handle: "FilmRiseMovies", kind: film, country: us, audio: en, require: "Full Movie|Full Film", enabled: false}   # blocked in Cambodia (Mak, 3 Dec 2026)
     # --- Now in cinemas (official trailers) ---
     - {name: "Sony Pictures",         handle: "SonyPictures", kind: trailer, country: us, audio: en, require: "trailer|teaser"}
