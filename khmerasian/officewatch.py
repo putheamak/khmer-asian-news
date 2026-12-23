@@ -39,7 +39,11 @@ def classify(text: str, cfg: dict) -> str | None:
     n = body_only(text, cfg.get("footer") or [])
     if not any(norm(w) in n for w in cfg.get("about") or []):
         return None
+    # routine visit reports repeat the same ID-card lines (free, documents…) every day: only a pause or a new rule counts
+    routine = any(norm(w) in n[:700] for w in cfg.get("routine") or [])
     for kind, words in (cfg.get("kinds") or {}).items():
+        if routine and kind not in ("pause", "rule"):
+            continue
         if any(norm(w) in n for w in words):
             return kind
     return None
@@ -80,12 +84,12 @@ def headline(text: str) -> str:
     return t if len(t) <= 160 else t[:157] + "…"
 
 
-def search(cfg_all: dict, get=None, pages: int = 150, wait: float = 1.0) -> str:
+def search(cfg_all: dict, get=None, pages: int = 150, wait: float = 1.0, start: int | None = None) -> str:
     """Go back through a channel's OLD posts (once, by hand) and print those that match. Sends and saves nothing.
     Telegram's own search box does not work for Khmer (23 Dec: it returned the newest posts for every word)."""
     cfg, get, out = cfg_all.get("office_watch") or {}, get or _get, []
     for ch in cfg.get("channels") or []:
-        before, n, day, hits = None, 0, "", []
+        before, n, day, hits = start, 0, "", []
         for _ in range(pages):
             try:
                 got = parse(get(f"https://t.me/s/{ch['handle']}" + (f"?before={before}" if before else "")))
@@ -98,7 +102,7 @@ def search(cfg_all: dict, get=None, pages: int = 150, wait: float = 1.0) -> str:
             before, n, day = min(p["id"] for p in got), n + len(got), min(p["date"] for p in got)
             for p in got:
                 if kind := classify(p["text"], cfg):
-                    hits.append((p["id"], f"- [{kind}] {p['date']} {p['link']}\n  {body_only(p['text'], cfg.get('footer') or [])[:900]}"))
+                    hits.append((p["id"], f"- [{kind}] {p['date']} {p['link']}\n  {body_only(p['text'], cfg.get('footer') or [])[:2500]}"))
             time.sleep(wait)
         out.append(f"## {ch['name']}: {n} posts read, back to {day}; {len(hits)} match")
         out += [h for _, h in sorted(hits, reverse=True)]

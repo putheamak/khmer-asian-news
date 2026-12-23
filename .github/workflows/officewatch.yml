@@ -12,6 +12,10 @@ on:
         description: "Only read back through old posts for fees and documents (true/false)"
         required: false
         default: "false"
+      before:
+        description: "With search: start from this post number and go back"
+        required: false
+        default: ""
 permissions:
   contents: write
 concurrency: { group: officewatch, cancel-in-progress: false }
@@ -26,7 +30,8 @@ jobs:
         with: { python-version: "3.12", cache: pip }
       - run: pip install -r requirements.txt
       - if: inputs.search == 'true'
-        run: python -m khmerasian officewatch --search
+        env: { BEFORE: "${{ inputs.before }}" }
+        run: python -m khmerasian officewatch --search ${BEFORE:+--before "$BEFORE"}
       - if: inputs.search != 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

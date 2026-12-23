@@ -68,3 +68,10 @@ def test_history_reads_back_and_words_broken_by_bold_still_match():
     out = ow.search(CFG, fake(50, {3}), pages=9, wait=0)
     assert "50 posts read" in out and "GDI_service_news/3" in out and "1 match" in out
     assert ow.classify("កម្ រ ៃសេវា លិខិតឆ្លងដែន", W) == "fee"
+
+
+def test_daily_visit_reports_are_quiet_but_pauses_and_drafts_are_not():
+    visit = "ខេត្តព្រៃវែង៖ នៅថ្ងៃសៅរ៍ សកម្មភាពជំនាញអត្តសញ្ញាណកម្ម បានបំពេញបែបបទផ្តល់អត្តសញ្ញាណបណ្ណសញ្ជាតិខ្មែរ កម្រៃសេវា ឥតគិតថ្លៃ"
+    assert ow.classify(visit, W) is None
+    assert ow.classify("សេចក្តីជូនដំណឹង ស្តីពីការផ្អាកការផ្តល់សេវាអត្តសញ្ញាណកម្ម រយៈពេល១ថ្ងៃ", W) == "pause"
+    assert ow.classify("កិច្ចប្រជុំពិនិត្យសេចក្តីព្រាងអនុក្រឹត្យស្តីពីលិខិតឆ្លងដែនធម្មតា", W) == "rule"

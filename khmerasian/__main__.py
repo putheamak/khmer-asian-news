@@ -44,6 +44,7 @@ def main() -> None:
     o = sub.add_parser("officewatch", help="passport / visa / fee news of government offices → the editor's Telegram")
     o.add_argument("--daily", action="store_true", help="do nothing if it already ran today")
     o.add_argument("--search", action="store_true", help="only print old posts about fees and documents")
+    o.add_argument("--before", type=int, help="with --search: start from this post number and go back")
     t = sub.add_parser("tip")
     t.add_argument("--link", required=True)
     t.add_argument("--headline", required=True)
@@ -69,7 +70,7 @@ def main() -> None:
     elif a.cmd == "officewatch":
         from . import officewatch
         if a.search:
-            print(officewatch.search(load_config()))
+            print(officewatch.search(load_config(), start=a.before))
         elif a.daily and officewatch.ran_today():
             print("office watch already ran today")
         else:
