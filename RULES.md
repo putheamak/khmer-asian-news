@@ -1460,3 +1460,11 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   residence book (សៀវភៅស្នាក់នៅ); the passport photo is taken at the office. Number of photos to bring: not known yet.
   Replaces "no fees until 1271 confirms" (14:07). Offices from GDI's own posts: Preah Sihanouk open (1 Aug 2026), Koh Kong
   closed (25 Jul 2026). A draft sub-decree on passports is being discussed (GDI, 21 Dec): re-check the fees when it is out.
+
+## 23 Dec 15:22 (Mak: "Tiger Cubs, 2 days not updated") — an episode put up again by the channel
+- Cause: TVB removed Ep 12's first video and put it up again with a new link (20 Dec 19:00). The first link found was kept
+  for ever, so Ep 12 looked "missing" and, in order, Ep 13 waited behind it. Nothing in the log or on Telegram said so.
+- RULE: a removed or private video is replaced by the channel's current upload of the same series and episode
+  (watch.py `replace_gone`). A pinned series that stops before episodes that exist says why in the evening Telegram message.
+- "Watch check (read only)" workflow: why each episode is shown or not, and which full films of any channel can play in
+  Cambodia (probe = @handles or a video id). Use it before adding a film channel.
