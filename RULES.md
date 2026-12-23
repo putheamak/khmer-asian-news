@@ -1436,3 +1436,7 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - AI fact checker: a full English name without its short form ("European Union" for "European Union (EU)") is correct.
 - Phsar Thmei seller tip names the app's real button: «គណនីខ្ញុំ → បង្កើតទំព័រ».
 - Tests: tests/test_asklib.py, tests/test_critical_16dec.py.
+
+## 23 Dec 13:34 (Mak: "update for it") — the Ask library reaches taprom.com at once
+- The weekly "Ask library" job now starts the publish to taprom.com when it finishes, like the radar and the other jobs
+  (cloudflare-pages.yml, workflow_run). RULE: any new robot job that writes into docs/ is added to that list.

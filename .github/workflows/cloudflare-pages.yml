@@ -11,7 +11,7 @@ on:
     branches: [main]
     paths: ["docs/**", ".github/workflows/cloudflare-pages.yml"]
   workflow_run:
-    workflows: ["Talking points radar", "Share cards", "Trips (routes + places along the way)", "Watch tonight", "Bayon now"]
+    workflows: ["Talking points radar", "Share cards", "Trips (routes + places along the way)", "Watch tonight", "Bayon now", "Ask library («សួរតាព្រហ្ម»)"]
     types: [completed]
   schedule:
     - cron: "17 22 * * *"     # 05:17 Cambodia, daily safety publish
