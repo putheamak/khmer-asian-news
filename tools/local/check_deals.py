@@ -80,7 +80,7 @@ with sync_playwright() as p:
     card = pb.locator("article.card").filter(has_text=T)
     chk("buyer: the approved deal shows", card.count() == 1)
     chk("buyer: price formatted from the number", "៛5,000" in card.inner_text() and "៛6,000" in card.inner_text())
-    chk("buyer: «មើលលើ TikTok» link", card.locator("a.src").get_attribute("href") == "https://www.tiktok.com/@bongsrey/video/1234567" and "TikTok" in card.locator("a.src").inner_text())
+    chk("buyer: «មើលលើ TikTok» link", card.locator(".cred a[target=_blank]").get_attribute("href") == "https://www.tiktok.com/@bongsrey/video/1234567" and "TikTok" in card.locator("a.src").inner_text())
     chk("buyer: map goes to the exact LAT, LON", "query=11.5694,104.921" in (card.locator("a[href*='google.com/maps']").get_attribute("href") or ""))
     href = card.locator("a.order").get_attribute("href") if card.count() else ""
     chk("buyer: «កុម្ម៉ង់» opens the order form", href.startswith("order.html?d="), href)

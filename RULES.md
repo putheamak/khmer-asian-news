@@ -1519,3 +1519,17 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 
 ### 24 Dec 2026, 15:13 — Wording (Khmer only; English unchanged)
 - The list of top stories (right column, and the strip on phones): «ដំណឹងថ្មីៗពេញនិយម» → «មាតិកាថ្មីៗថ្ងៃនេះ».
+
+### 24 Dec 2026, 16:20 — Phsar Thmei: the linked post makes the offer (Mak: "go ahead, follow your recommendation")
+- A link (Facebook, TikTok, YouTube, Instagram, Telegram) alone is enough; an own photo/video is optional (good as a backup when the post is deleted).
+  The card shows the post's picture with ▶ and opens the app's own player on tap; nothing plays by itself, nothing is copied. Facebook PHOTO posts give no
+  picture: the card shows "មើលការផុស · Facebook", the post opens on tap.
+- A post of somebody else (food reviewer): «ប្រភព៖ …» credit + the shop's name are required; NO orders until the shop agreed (only the editor switches it on,
+  «ហាងយល់ព្រមទទួលកុម្ម៉ង់»); the shop's phone is not public before that; the desk calls the shop (the member who posted is not the seller).
+- Delivery only from ៛15,000 / $3.75 of goods (MIN_ORDER). Cheaper things: «ផ្លូវទៅ» is the main button, the order starts at the smallest number that reaches it.
+- «ពិនិត្យតម្លៃចុងក្រោយ» on every card; seller/editor press «✓ តម្លៃនៅត្រឹមត្រូវ». Taps (directions, order, video) are counted as numbers only.
+- The place field takes a Google Maps link; a phone link without LAT, LON keeps the exact shop link for «ផ្លូវទៅ».
+- Blocked Facebook video: Mak's warning in the form too. Home strip: 1–3 offers fill the row.
+- NEXT, only after ~10 agreed street-food sellers work: section 2 «SMEs local products» (order + Khmer Parcel, province, maker, shelf life).
+  Still private/test; open to all only after the Ministry registration.
+- Checks: tools/local/check_phsar_link.py, check_deals.py; live: workflow "Facebook box probe", `video` = phsar-live.

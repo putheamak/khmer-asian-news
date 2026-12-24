@@ -1128,11 +1128,11 @@ async function dealOut(env, r, showPending) {
     // 24 Dec (Mak): a linked post may be somebody else's (a food reviewer) → credit, and no orders before the seller agrees
     link_owner: r.link_owner || (r.link ? "own" : null), link_by: r.link_by || null, shop_name: r.shop_name || null, agreed: r.link_owner !== "other" || !!r.agreed,
     checked: r.checked || r.created, can_order: r.price_num > 0 && (r.link_owner !== "other" || !!r.agreed), min_qty: dealQty(r)[0], max_qty: dealQty(r)[1],
-    has_contact: !!(r.phone || r.orders_tg),
+    map_url: r.map_url || null, has_contact: !!(r.phone || r.orders_tg),
     seller: { id: r.user_id, name: r.name, username: r.username || null, photo: r.uphoto || null }, shop: dealShop(r) };
 }
 const DEAL_SQL = `SELECT d.*, u.name, u.username, u.photo AS uphoto, x.media_type, x.link, x.lat, x.lon, x.price_num, x.currency,
-    k.link_owner, k.link_by, k.shop_name, k.agreed, k.checked,
+    k.link_owner, k.link_by, k.shop_name, k.agreed, k.checked, k.map_url,
     pg.id AS pg_id, pg.name_km AS pg_name, pg.name_en AS pg_name_en, pg.logo AS pg_logo, pg.handle AS pg_handle, pg.kind AS pg_kind
   FROM deals d JOIN users u ON u.id = d.user_id LEFT JOIN deal_more x ON x.deal_id = d.id LEFT JOIN deal_link k ON k.deal_id = d.id
   LEFT JOIN deal_page dp ON dp.deal_id = d.id LEFT JOIN pages pg ON pg.id = dp.page_id AND pg.status = 'live'`;
@@ -1192,6 +1192,7 @@ async function dealCreate(req, env, me) {
   const shopName = linkOwner === "other" ? dealTxt(b.shop_name, 60) || null : null;
   if (linkOwner === "other" && !linkBy) throw fail("write whose post it is (for the credit)");
   if (linkOwner === "other" && !shopName) throw fail("write the name of the shop or seller");
+  const mapUrl = b.map_url && GMAPS.test(String(b.map_url)) ? String(b.map_url).slice(0, 400) : null;
   const agreed = linkOwner === "other" && b.agreed && isEditor(me, env) ? 1 : 0;     // only the editor may say that the seller agreed
   const lat = b.lat === "" || b.lat == null ? null : +b.lat, lon = b.lon === "" || b.lon == null ? null : +b.lon;
   if ((lat !== null || lon !== null) && !(lat >= 9.5 && lat <= 15 && lon >= 102 && lon <= 108)) throw fail("the map location must be in Cambodia");
@@ -1226,7 +1227,7 @@ async function dealCreate(req, env, me) {
   if (media) await db.prepare("UPDATE uploads SET post_id = ? WHERE key = ?").bind(-id, media.key).run();
   await db.prepare("INSERT INTO deal_more (deal_id, media_type, link, lat, lon, price_num, currency) VALUES (?, ?, ?, ?, ?, ?, ?)")
     .bind(id, media ? (media.type === "video" ? "video" : "image") : null, link, lat, lon, priceNum, currency).run();
-  await db.prepare("INSERT INTO deal_link (deal_id, link_owner, link_by, shop_name, agreed, checked) VALUES (?, ?, ?, ?, ?, ?)").bind(id, linkOwner, linkBy, shopName, agreed, now()).run();
+  await db.prepare("INSERT INTO deal_link (deal_id, link_owner, link_by, shop_name, agreed, checked, map_url) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(id, linkOwner, linkBy, shopName, agreed, now(), mapUrl).run();
   if (pageId) await db.prepare("INSERT INTO deal_page (deal_id, page_id) VALUES (?, ?)").bind(id, pageId).run();
   if (status === "pending") {
     const site = env.SITE_URL || "https://taprom.com/";
@@ -1251,8 +1252,9 @@ export function mapLatLon(u) {
     || t.match(/\/(?:search|place)\/(-?\d{1,2}\.\d+),\s*\+?(-?\d{2,3}\.\d+)/);
   return m && +m[1] >= 9.5 && +m[1] <= 15 && +m[2] >= 102 && +m[2] <= 108 ? [+m[1], +m[2]] : null;
 }
+const GMAPS = /^https:\/\/(maps\.app\.goo\.gl\/|goo\.gl\/maps\/|(www\.|maps\.)?google\.com(\.kh)?\/maps|maps\.google\.com(\.kh)?[\/?])/;
 export async function mapLink(link, fetcher = fetch) {
-  const G = /^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.|maps\.)?google\.(com|com\.kh))\//;
+  const G = GMAPS;
   let u = String(link || "").slice(0, 600);
   if (!G.test(u)) throw fail("not a Google Maps link");
   for (let i = 0; i < 4; i++) {
@@ -1261,6 +1263,8 @@ export async function mapLink(link, fetcher = fetch) {
     const loc = r.headers.get("location"); if (!loc) break;
     u = new URL(loc, u).toString(); const c = u.match(/[?&]continue=([^&]+)/); if (c && /consent\./.test(u)) u = decodeURIComponent(c[1]);
     if (!G.test(u)) break;
+    const name = u.match(/[?&]q=([^&]{3,})/);           // the phone app's link: only the place's name → the link itself is kept
+    if (name && /[?&]ftid=/.test(u)) { let n = name[1].replace(/\+/g, " "); try { n = decodeURIComponent(n); } catch {} return json({ lat: null, lon: null, name: n.slice(0, 160) }); }
   }
   return json({ lat: null, lon: null });
 }

@@ -178,5 +178,7 @@ test("24 Dec: a Google Maps link (short too) gives LAT, LON; other sites are ref
   assert.deepEqual(await (await mapLink("https://maps.app.goo.gl/abc?g_st=ic", go)).json(), { lat: 11.5563, lon: 104.9012 });
   await assert.rejects(mapLink("https://evil.example/maps", go));
   assert.deepEqual(await (await mapLink("https://maps.app.goo.gl/abc", async () => res(302, { location: "http://127.0.0.1/" }))).json(), { lat: null, lon: null });
+  const app = async () => res(302, { location: "https://maps.google.com?q=Bean+Dessert,+Street+138&ftid=0x31:0x2" });   // as the iPhone app shares it
+  assert.equal((await (await mapLink("https://maps.app.goo.gl/abc?g_st=ic", app)).json()).name, "Bean Dessert, Street 138");
   assert.deepEqual(dealQty({ price_num: 2000, currency: "KHR" }), [8, 13]); assert.deepEqual(dealQty({ price_num: 20000, currency: "KHR" }), [1, 10]);
 });

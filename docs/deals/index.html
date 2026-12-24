@@ -157,7 +157,7 @@ a.who{text-decoration:none;color:inherit;border-radius:10px}a.who:hover b{text-d
       <div style="display:flex;flex-direction:column;gap:6px">
         <b style="font-size:14px">ទីតាំងពិតប្រាកដ <small style="font-weight:400;color:var(--mute)">(បើមាន) ឲ្យអ្នកដឹករកឃើញ</small></b>
         <div class="loc"><button type="button" class="btn sm" id="myloc">📍 ប្រើទីតាំងរបស់ខ្ញុំ</button><input name="latlon" id="latlon" style="flex:1;min-width:160px" placeholder="LAT, LON ឬតំណ Google Maps"></div>
-        <div class="minimap" id="minimap"></div>
+        <p class="note" id="mapOk" role="status" style="margin:0"></p><div class="minimap" id="minimap"></div>
       </div>
       <label>ម៉ោងលក់ <input name="hours" maxlength="40" placeholder="ឧ. 16:00–21:00"></label>
       <label>Telegram របស់អ្នកលក់ <small>សម្រាប់ Order Desk ទាក់ទងអ្នក (មិនបាច់មាន @)</small><input name="orders_tg" maxlength="40" placeholder="ឧ. bong_nom_banhchok"></label>
@@ -173,7 +173,7 @@ a.who{text-decoration:none;color:inherit;border-radius:10px}a.who:hover b{text-d
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
-<script src="link.js?v=1"></script>
+<script src="link.js?v=2"></script>
 <script>
 "use strict";
 const API=location.hostname==="taprom.com"?location.origin:"https://khmerasian-api.putheamak.workers.dev";
@@ -207,7 +207,7 @@ function cardHTML(d){
  const can=d.can_order!==undefined?d.can_order:!!d.price_num,cheap=(d.min_qty||1)>1,goFirst=cheap||!can;
  const orderBtn=can?`<a class="${goFirst?"":"order"}" data-tap="order" data-tid="${d.id}" href="order.html?d=${d.id}">${I.cart}<span>កុម្ម៉ង់${cheap?" ចាប់ពី "+KM(d.min_qty):""}</span></a>`:"";
  const tgBtn=ORDERBOT&&can?`<a data-tap="tg" data-tid="${d.id}" href="https://t.me/${esc(ORDERBOT)}?start=d${d.id}" target="_blank" rel="noopener">${I.tg}Telegram</a>`:"";
- const map=`<a class="${goFirst?"order":""}" data-tap="map" data-tid="${d.id}" href="${d.lat!=null?`https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lon}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((d.shop_name?d.shop_name+" ":"")+d.place+" "+d.area+" ភ្នំពេញ")}`}" target="_blank" rel="noopener">${I.map}ផ្លូវទៅ</a>`;
+ const map=`<a class="${goFirst?"order":""}" data-tap="map" data-tid="${d.id}" href="${d.map_url?esc(d.map_url):d.lat!=null?`https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lon}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((d.shop_name?d.shop_name+" ":"")+d.place+" "+d.area+" ភ្នំពេញ")}`}" target="_blank" rel="noopener">${I.map}ផ្លូវទៅ</a>`;
  const share=`<button type="button" data-share="${d.id}">${I.share}ចែករំលែក</button>`;
  const own=ME&&d.seller.id===ME.id,mod=TAB!=="live";
  const T=d.taps||{},tapTx=d.taps?`👆 ផ្លូវទៅ ${KM(T.map||0)} · កុម្ម៉ង់ ${KM((T.order||0)+(T.tg||0))} · មើលវីដេអូ ${KM(T.play||0)}`:"";
@@ -237,7 +237,7 @@ const LKO=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.for
 function lkWatch(){document.querySelectorAll(".ph[data-lk]").forEach(x=>LKO?LKO.observe(x):lkPic(x))}
 async function lkPic(ph){const l=ph.dataset.lk,d=await LinkPost.info(l,API);if(!ph.isConnected||ph.classList.contains("play"))return;const b=ph.querySelector(".lkp"),own=ph.querySelector("img,video");
  if(d.gone){if(b)b.remove();if(!own)ph.insertAdjacentHTML("afterbegin",`<div class="lkn">មិនអាចបង្ហាញនៅទីនេះបានទេ</div>`);return}
- if(own||!d.thumb)return;const i=new Image();i.alt="";i.referrerPolicy="no-referrer";i.onload=()=>{if(!ph.classList.contains("play")&&!ph.querySelector("img")){ph.prepend(i);b&&b.classList.add("has")}};i.src=d.thumb}
+ if(own||!d.thumb)return;const i=new Image();i.alt="";i.referrerPolicy="no-referrer";i.onload=()=>{if(!d.w){d.w=i.naturalWidth;d.h=i.naturalHeight}if(!ph.classList.contains("play")&&!ph.querySelector("img")){ph.prepend(i);b&&b.classList.add("has")}};i.src=d.thumb}
 async function lkPlay(id){const d=DEALS.find(x=>String(x.id)===String(id)),ph=d&&document.querySelector(`#d${id} .ph`);if(!ph)return;const inf=await LinkPost.info(d.link,API),W=ph.clientWidth,p=LinkPost.player(d.link,W,inf);
  if(!p){window.open(d.link,"_blank","noopener");return}
  document.querySelectorAll(".ph.play").forEach(x=>{if(x!==ph&&x.dataset.old!==undefined){x.classList.remove("play");x.style.height="";x.innerHTML=x._old;delete x.dataset.old}});   // one player at a time
@@ -346,9 +346,10 @@ function showPin(ll){const box=$("minimap");if(!ll||!window.L){box.style.display
  if(!MAP){MAP=L.map(box,{attributionControl:true}).setView(ll,16);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(MAP);
   PIN=L.marker(ll,{draggable:true}).addTo(MAP);PIN.on("dragend",()=>{const p=PIN.getLatLng();$("latlon").value=p.lat.toFixed(6)+", "+p.lng.toFixed(6)})}
  else{PIN.setLatLng(ll);MAP.setView(ll,16)}setTimeout(()=>MAP.invalidateSize(),50)}
-$("latlon").addEventListener("change",async()=>{const v=$("latlon").value.trim();
+let MAPURL=null;
+$("latlon").addEventListener("change",async()=>{const v=$("latlon").value.trim();MAPURL=null;$("mapOk").textContent="";
  if(/^https:\/\/(maps\.app\.goo\.gl|goo\.gl|(www\.|maps\.)?google\.)/.test(v)){let r={};try{r=await api("/api/maplink?url="+encodeURIComponent(v))}catch(e){}if($("latlon").value.trim()!==v)return;
-  if(r.lat!=null)$("latlon").value=r.lat.toFixed(6)+", "+r.lon.toFixed(6);else{$("latlon").value="";toast("រកទីតាំងក្នុងតំណនេះមិនឃើញទេ — សូមចុចឲ្យជាប់លើផែនទី Google ហើយចម្លង LAT, LON")}}
+  if(r.lat!=null)$("latlon").value=r.lat.toFixed(6)+", "+r.lon.toFixed(6);else if(r.name){MAPURL=v;$("mapOk").textContent="✅ "+r.name;showPin(null);return}else{$("latlon").value="";toast("រកទីតាំងក្នុងតំណនេះមិនឃើញទេ — សូមចុចឲ្យជាប់លើផែនទី Google ហើយចម្លង LAT, LON")}}
  showPin(parseLatLon($("latlon").value))});
 $("myloc").onclick=()=>{if(!navigator.geolocation){toast("ឧបករណ៍នេះមិនផ្តល់ទីតាំងទេ");return}$("myloc").disabled=true;
  navigator.geolocation.getCurrentPosition(p=>{$("myloc").disabled=false;const ll=[+p.coords.latitude.toFixed(6),+p.coords.longitude.toFixed(6)];$("latlon").value=ll.join(", ");showPin(ll)},
@@ -361,12 +362,12 @@ $("f").onsubmit=async e=>{e.preventDefault();const f=e.target,err=$("err");err.t
  if(oth&&(!f.link_by.value.trim()||!f.shop_name.value.trim())){err.textContent="សូមសរសេរឈ្មោះម្ចាស់ការផុស និងឈ្មោះហាង";return}
  const num=v=>+String(v||"").replace(/[^\d.]/g,"");
  if(!(num(f.price_num.value)>0)){err.textContent="សូមសរសេរតម្លៃថ្ងៃនេះជាលេខ";return}
- const ll=f.latlon.value.trim()?parseLatLon(f.latlon.value):null;if(f.latlon.value.trim()&&!ll){err.textContent="ទីតាំងមិនត្រឹមត្រូវ — សរសេរ LAT, LON ឧ. 11.5694, 104.9210";return}
+ const ll=f.latlon.value.trim()&&!MAPURL?parseLatLon(f.latlon.value):null;if(f.latlon.value.trim()&&!ll&&!MAPURL){err.textContent="ទីតាំងមិនត្រឹមត្រូវ — សរសេរ LAT, LON ឧ. 11.5694, 104.9210";return}
  if(!ME.adult){if(!$("adult").checked){err.textContent="សូមបញ្ជាក់ថាអ្នកមានអាយុចាប់ពី ១៨ ឆ្នាំ";return}try{await api("/api/me/adult",{method:"POST",body:{adult:true}});ME.adult=true}catch(x){err.textContent=x.message;return}}
  const body={kind:f.kind.value,title:f.title.value,price_num:num(f.price_num.value),old_price_num:num(f.old_price_num.value)||undefined,currency:f.currency.value,
   area:f.area.value,place:f.place.value,hours:f.hours.value,orders_tg:f.orders_tg.value,phone:f.phone.value,days:+f.days.value,media_key:MEDIA||undefined,link:lnk,link_owner:oth?"other":"own",link_by:f.link_by.value,shop_name:f.shop_name.value,agreed:oth&&EDITOR&&f.agreed.checked,page:$("asRow").hidden?"":f.page.value,
-  lat:ll?ll[0]:"",lon:ll?ll[1]:""};
- $("send").disabled=true;try{await api("/api/deals",{method:"POST",body});$("dlg").close();f.reset();MEDIA=null;LKBAD=null;$("lkWarn").innerHTML="";$("prev").innerHTML=PREV();ownSync();showPin(null);
+  map_url:MAPURL||undefined,lat:ll?ll[0]:"",lon:ll?ll[1]:""};
+ $("send").disabled=true;try{await api("/api/deals",{method:"POST",body});$("dlg").close();f.reset();MEDIA=null;MAPURL=null;$("mapOk").textContent="";LKBAD=null;$("lkWarn").innerHTML="";$("prev").innerHTML=PREV();ownSync();showPin(null);
   toast("បានផ្ញើ! យើងខ្ញុំនឹងពិនិត្យ ហើយប្រាប់អ្នកតាម Telegram");TAB="mine";await load()}catch(x){err.textContent=x.message}finally{$("send").disabled=false}};
 (async()=>{const qs=new URLSearchParams(location.search);if(qs.get("tgback")){const u={};["id","first_name","last_name","username","photo_url","auth_date","hash"].forEach(k=>{if(qs.get(k)!==null)u[k]=qs.get(k)});
   history.replaceState(null,"",location.pathname);await window.dealTgAuth(u)}

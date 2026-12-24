@@ -10,3 +10,4 @@ Local checks (run in a session sandbox, no internet needed): `python3 tools/loca
 - check_deals_home.py — the private deals strip on Home: editors see it, readers do not (21 Dec)
 - check_smooth_open.py — opening and redrawing: nothing loads twice, no giant Facebook box, removed videos, Telegram photos (23 Dec)
 - check_fb_warning.py — the post window warns about a Facebook video that cannot be shown (23 Dec)
+- check_phsar_link.py — Phsar Thmei with only a linked post: form, card, player, agreeing, smallest order, Home strip (24 Dec)

@@ -431,7 +431,8 @@ CREATE TABLE IF NOT EXISTS deal_link (
   link_by    TEXT,               -- whose post it is (credit)
   shop_name  TEXT,               -- the shop shown in the post
   agreed     INTEGER NOT NULL DEFAULT 0,
-  checked    INTEGER
+  checked    INTEGER,
+  map_url    TEXT                -- the shop on Google Maps, when its link holds no LAT, LON
 );
 CREATE TABLE IF NOT EXISTS deal_taps (
   deal_id    INTEGER NOT NULL,
