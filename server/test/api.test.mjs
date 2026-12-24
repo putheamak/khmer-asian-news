@@ -1111,3 +1111,48 @@ test("24 Dec (Mak): Phsar — a linked post alone is enough; another person's po
   x = (await api("/api/deals", { token: ed })).data.deals.find((y) => y.id === d.id); assert.deepEqual(x.taps, { map: 2, play: 1 });
   await act({ action: "remove" }, ed);
 });
+
+test("24 Dec 17:10 (Mak): Phsar posting management — edit, pause, renew, sold, take down with a reason, delete; who may; what is checked again", async (t) => {
+  if (!(await (await fetch(`${BASE}/api/health`)).json()).media) return t.skip("no R2");
+  const png = Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg=="), (c) => c.charCodeAt(0));
+  const seller = await signIn(875000 + run, "Srey"), other = await signIn(876000 + run, "Other"), ed = await signIn(1001, "Mak");
+  const up = async (tk) => (await (await fetch(`${BASE}/api/upload`, { method: "POST", headers: { Authorization: `Bearer ${tk}`, "Content-Type": "image/png" }, body: png })).json()).key;
+  const base = { title: `នំអន្សម ${run}`, price_num: 5000, currency: "KHR", area: "ទួលគោក", place: "ក្បែរផ្សារ", phone: "012345678", hours: "06:00-10:00" };
+  const k1 = await up(seller), id = (await api("/api/deals", { method: "POST", token: seller, body: { ...base, media_key: k1, days: 2 } })).data.deal.id;
+  const act = (b, token) => api(`/api/deals/${id}`, { method: "POST", token, body: b }), edit = (b, token = seller) => act({ action: "edit", ...base, ...b }, token);
+  const get = async (which, token) => (await api("/api/deals?which=" + which, { token })).data.deals.find((x) => x.id === id);
+  assert.equal((await act({ action: "pause" }, seller)).status, 409);                                       // still waiting
+  assert.equal((await api("/api/deals", { token: ed })).data.waiting >= 1, true); assert.equal((await api("/api/deals", { token: seller })).data.waiting, undefined);
+  await act({ action: "approve" }, ed);
+  for (const a of ["edit", "pause", "delete", "sold", "renew", "checked"]) assert.equal((await act({ action: a, ...base }, other)).status, 403);
+  assert.equal((await act({ action: "approve" }, seller)).status, 403); assert.equal((await act({ action: "reject" }, seller)).status, 403);
+  // price and hours: at once
+  let r = await edit({ price_num: 6000, old_price_num: 7000, hours: "06:00-12:00" }); assert.equal(r.data.status, "live"); assert.equal(r.data.deal.price, "៛6,000"); assert.ok(r.data.deal.photo.includes(k1));
+  const e0 = r.data.deal.expires; r = await edit({ days: 20 }); assert.ok(r.data.deal.expires > e0 + 17 * 86400);
+  assert.equal((await edit({ price_num: 0 })).status, 400); assert.equal((await edit({ media_remove: true })).status, 400);   // the same rules as a new one
+  // other words: checked again by the editor, off the market meanwhile
+  r = await edit({ title: "នំផ្សេង" }); assert.equal(r.data.status, "pending"); assert.equal(await get("live"), undefined);
+  assert.equal((await act({ action: "resume" }, seller)).status, 409);                                      // cannot approve oneself
+  await act({ action: "reject", reason: "រូបមិនច្បាស់" }, ed); let x = await get("mine", seller); assert.equal(x.status, "removed"); assert.equal(x.note.reason, "រូបមិនច្បាស់"); assert.equal(x.mine, true);
+  assert.equal((await act({ action: "resume" }, seller)).status, 409);
+  const k2 = await up(seller); r = await edit({ media_key: k2 }); assert.equal(r.data.status, "pending");    // a new photo → sent again
+  assert.equal((await fetch(`${BASE}/m/${k1}`)).status, 404);                                                // the old file is gone
+  await act({ action: "approve" }, ed); assert.equal((await fetch(`${BASE}/m/${k2}`)).status, 200);
+  r = await edit({ title: "កែដោយអ្នកកែសម្រួល" }, ed); assert.equal(r.data.status, "live");
+  // pause → back, sold → back, renew
+  await act({ action: "pause" }, seller); assert.equal(await get("live"), undefined); assert.equal((await fetch(`${BASE}/m/${k2}`)).status, 404); assert.equal((await act({ action: "resume" }, seller)).status, 200);
+  await act({ action: "sold" }, seller); assert.equal((await act({ action: "renew", days: 30 }, seller)).data.status, "live"); assert.ok(await get("live"));
+  assert.equal((await api("/api/deals?which=all", { token: seller })).data.deals.some((y) => y.status !== "live"), false);   // the full list is the editor's
+  assert.ok(await get("all", ed));
+  // delete: not while an order is open; then gone with its file and contacts
+  const o = await api("/api/orders", { method: "POST", body: { deal_id: id, qty: 3, phone: "012 345 678", area: "ចំការមន", address: "ផ្ទះ 5" } }); assert.equal(o.status, 201);
+  assert.equal((await act({ action: "delete" }, seller)).status, 409);
+  await api(`/api/orders/${o.data.order.id}`, { method: "POST", token: ed, body: { action: "cancel" } });
+  assert.equal((await act({ action: "delete" }, seller)).status, 200); assert.equal(await get("mine", seller), undefined); assert.equal(await get("all", ed), undefined);
+  assert.equal((await fetch(`${BASE}/m/${k2}`)).status, 404); assert.equal((await act({ action: "approve" }, ed)).status, 404);
+  assert.ok((await api("/api/orders?status=all", { token: ed })).data.orders.some((y) => y.id === o.data.order.id));        // the order's history stays
+  // the editor may keep a new one for a check first; a Page link alone is not a post
+  const h = await api("/api/deals", { method: "POST", token: ed, body: { ...base, link: "https://www.facebook.com/reel/1474160440998338/", hold: true } }); assert.equal(h.data.deal.status, "pending");
+  await api(`/api/deals/${h.data.deal.id}`, { method: "POST", token: ed, body: { action: "delete" } });
+  assert.equal((await api("/api/deals", { method: "POST", token: ed, body: { ...base, link: "https://www.facebook.com/thepinkcakecambodia" } })).status, 400);
+});

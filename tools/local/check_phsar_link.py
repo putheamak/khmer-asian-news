@@ -53,7 +53,7 @@ with sync_playwright() as p:
         r = page(None, w); r.goto("http://localhost:8000/deals/"); r.wait_for_timeout(2500); C = r.locator("article.card", has_text=t)
         C.scroll_into_view_if_needed(); r.wait_for_timeout(1200)
         chk(f"{w}: picture of the linked post, credit, shop", C.locator(".ph img").count() == 1 and "The Food Yummy" in C.inner_text() and "ពេញចិត្តលក់បង្អែម" in C.inner_text())
-        chk(f"{w}: no ordering before the shop agreed; directions is the main button", C.locator(".acts a").count() == 1 and "ផ្លូវទៅ" in C.locator(".acts .order").inner_text() and ("11.5563" if w < 900 else "maps.app.goo.gl/v9Y") in C.locator(".acts .order").get_attribute("href"))
+        chk(f"{w}: no ordering before the shop agreed; directions is the main button", C.locator(".acts a").count() == 1 and "ទៅទីតាំង" in C.locator(".acts .order").inner_text() and ("11.5563" if w < 900 else "maps.app.goo.gl/v9Y") in C.locator(".acts .order").get_attribute("href"))
         if SHOTS: C.screenshot(path=f"{SHOTS}/card{w}.png")
         C.locator("[data-play]").click(); r.wait_for_timeout(900); f = C.locator(".ph iframe"); bx = f.bounding_box()
         chk(f"{w}: ▶ opens the app's player upright, tap counted", "plugins/video.php" in f.get_attribute("src") and bx["height"] > bx["width"] * 1.5 and any("play" in (x or "") for x in r.taps), bx)
@@ -61,7 +61,7 @@ with sync_playwright() as p:
         # the shop agrees
         did = next(d["id"] for d in call("/api/deals")["deals"] if d["title"] == t); call(f"/api/deals/{did}", {"action": "agree", "phone": "012000111"}, ed)
         r.goto("about:blank"); time.sleep(1); r.goto(f"http://localhost:8000/deals/?x={w}#d{did}"); r.wait_for_timeout(2500); C = r.locator(f"#d{did}")
-        chk(f"{w}: agreed → order from 8, directions still first", "៨" in C.locator("[data-tap=order]").inner_text() and "ផ្លូវទៅ" in C.locator(".acts .order").inner_text(), C.locator(".acts").inner_text().replace("\n", " "))
+        chk(f"{w}: agreed → order from 8, directions still first", "៨" in C.locator("[data-tap=order]").inner_text() and "ទៅទីតាំង" in C.locator(".acts .order").inner_text(), C.locator(".acts").inner_text().replace("\n", " "))
         r.goto(f"http://localhost:8000/deals/order.html?d={did}"); r.wait_for_timeout(2000); q = r.locator(".qty button").all_inner_texts()
         chk(f"{w}: order form starts at 8, total 20,000", q[0] == "៨" and len(q) == 6 and "20,000" in r.inner_text(".tot"), [q, r.inner_text(".tot")])
         chk(f"{w}: order page shows the picture and the shop", r.locator("#th img").count() == 1 and "ពេញចិត្ត" in r.inner_text(".deal"))

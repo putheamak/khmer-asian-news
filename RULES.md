@@ -1533,3 +1533,13 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - NEXT, only after ~10 agreed street-food sellers work: section 2 «SMEs local products» (order + Khmer Parcel, province, maker, shelf life).
   Still private/test; open to all only after the Ministry registration.
 - Checks: tools/local/check_phsar_link.py, check_deals.py; live: workflow "Facebook box probe", `video` = phsar-live.
+
+### 24 Dec 2026, 17:10 — Phsar Thmei: wording and posting management (Mak)
+- «ផ្លូវទៅ» → «ទៅទីតាំង» (works with LAT, LON, a Google Maps link, or the written address). «តម្លៃនៅត្រឹមត្រូវ» and «ពិនិត្យតម្លៃចុងក្រោយ» → «ផ្ទៀតផ្ទាត់តម្លៃរួចរាល់».
+- Who manages an offer: its poster, the owner/admins of the Page it was posted as, the editor. Lists: «របស់ខ្ញុំ»; editor «រង់ចាំពិនិត្យ» (with a number) and «គ្រប់គ្រង» (all, by state, search).
+- Edit · pause/show again · sold · 30 more days · delete (second tap; refused while an order is open; photo and contacts are erased, finished orders stay).
+- Members' new offers wait for approval. Their edits: price, hours, place, days show at once; name, photo, link, shop are checked again. The editor's own go live
+  at once, or tick «ទុកក្នុង រង់ចាំពិនិត្យ សិន». Taking down asks for a reason, sent to the poster by Telegram; they may correct and send again.
+- A link must be one POST; a shop's Page/profile link is shown as «ទំព័រហាង» without a player, and is not enough without a photo.
+- Facebook photo posts open with Facebook's own code (right height); ✕ closes any player.
+- Checks: tools/local/check_phsar_manage.py, check_phsar_link.py, check_deals.py, check_shop.py; server/test/api.test.mjs.

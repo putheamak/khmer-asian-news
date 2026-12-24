@@ -21,7 +21,8 @@ with sync_playwright() as p:
     pg = c.new_page()
     for i, l in enumerate(reels[:1] + posts[:1] + T):
         pg.goto("https://taprom.com/about.html"); pg.add_script_tag(path="docs/deals/link.js")
-        r = pg.evaluate("l=>{const p=LinkPost.player(l,480,{});if(!p)return null;document.body.innerHTML='';const f=document.createElement('iframe');f.src=p.src;f.allow='autoplay; encrypted-media; fullscreen';f.style.cssText='border:0;width:480px;height:'+(p.height||Math.min(780,480/p.ratio))+'px';document.body.append(f);return p}", l); pg.wait_for_timeout(9000)
+        r = pg.evaluate("l=>{const p=LinkPost.player(l,480,{});if(!p)return null;document.body.innerHTML='';if(p.sdk){const x=document.createElement('div');x.style.width='500px';document.body.append(x);LinkPost.fbPost(x,l,500).catch(()=>{x.textContent='FAILED'});return {src:'sdk'}}const f=document.createElement('iframe');f.src=p.src;f.allow='autoplay; encrypted-media; fullscreen';f.style.cssText='border:0;width:480px;height:'+(p.height||Math.min(780,480/p.ratio))+'px';document.body.append(f);return p}", l); pg.wait_for_timeout(9000)
+        if r and r["src"] == "sdk": print("PHOTO POST", l[:80], pg.evaluate("()=>{const f=document.querySelector('.fb-post iframe');return f?[f.offsetWidth,f.offsetHeight]:document.body.textContent.slice(0,40)}"), flush=True)
         fr = [f for f in pg.frames if f != pg.main_frame]; t = ""
         try: t = fr[0].evaluate("()=>[document.querySelectorAll('video').length,document.body.innerText.slice(0,120)]")
         except Exception as e: t = str(e)[:100]
@@ -30,5 +31,6 @@ with sync_playwright() as p:
         for W in (390, 1300):
             g = b.new_context(viewport={"width": W, "height": 1000}).new_page(); E = []; g.on("pageerror", lambda e: E.append(str(e)[:150])); g.goto("https://taprom.com/deals/", wait_until="load"); g.wait_for_timeout(5000)
             d = q.get("https://taprom.com/api/deals").json(); print("LIVE", W, "cards", g.locator("article.card").count(), "of", len(d["deals"]), "min", d.get("min_order"), "first", {k: d["deals"][0].get(k) for k in ("min_qty", "can_order", "checked")} if d["deals"] else None, "link.js", g.evaluate("typeof LinkPost"), "errors", E, flush=True)
+            print("WORDS", W, {k: k in g.inner_text("#list") for k in ("ទៅទីតាំង", "ផ្លូវទៅ", "ផ្ទៀតផ្ទាត់តម្លៃរួចរាល់", "ទំព័រហាង")}, "management shown to a reader:", g.locator(".mgr").count(), flush=True)
             g.screenshot(path=str(out / f"deals-{W}.png"))
     b.close()

@@ -64,6 +64,20 @@ main{padding:12px;display:flex;flex-direction:column;gap:12px}
 .acts{display:flex;border-top:1px solid var(--line);margin-top:6px}
 .acts a,.acts button{flex:1 1 0;min-width:0;padding:4px 2px;text-align:center;line-height:1.35;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:var(--blue);font-size:12px;font-weight:600;border:none;background:none;cursor:pointer}
 .acts .order{background:var(--brand);color:#fff}
+/* 24 Dec 17:10 (Mak): posting management */
+.tabs{overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs>*{flex:none;white-space:nowrap}
+.mgr{border-top:1px solid var(--line);padding:10px 14px;display:flex;flex-direction:column;gap:8px;font-size:13px}.mt{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;color:var(--mute)}
+.st{font-weight:700;color:var(--ink)}.s-live{color:var(--green)}.s-removed,.s-expired{color:var(--red)}.why{margin:0;color:var(--red);font-weight:600}.nt{color:var(--mute)}
+.mb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.okd{color:var(--green);font-weight:700;font-size:13px;min-height:36px;display:inline-flex;align-items:center}
+.mm{position:relative;margin-left:auto}.mm summary{list-style:none;cursor:pointer;min-width:44px;text-align:center;display:inline-flex;align-items:center;justify-content:center;font-weight:700}.mm summary::-webkit-details-marker{display:none}
+.mm>div{position:absolute;right:0;top:calc(100% + 6px);z-index:20;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.25);padding:6px;display:flex;flex-direction:column;min-width:220px}
+.mm.up>div{top:auto;bottom:calc(100% + 6px)}.mm>div .btn{border:0;background:none;text-align:left;border-radius:10px;min-height:44px;width:100%;justify-content:flex-start;color:var(--ink)}.mm>div .btn:hover{background:var(--blue2)}.mm>div .del{color:var(--red)}
+.card:has(.mgr){overflow:visible}.card:has(.mgr) .ph{border-radius:15px 15px 0 0}
+.mr1{display:flex;gap:12px;padding:12px 14px}.ph.mini{width:88px;height:88px;aspect-ratio:1;flex:none;border-radius:12px!important}.ph.mini .lkn{font-size:10px;padding:4px}.mx{min-width:0;display:flex;flex-direction:column;gap:1px}.mx h2{font-size:15px}.mp{color:var(--red)}.mx small{color:var(--mute);font-size:12px}
+.mq{width:100%}.cnt{background:var(--red);color:#fff;border-radius:999px;padding:0 7px;font-size:11px;margin-left:4px}
+.pclose{display:block;width:100%;height:40px;border:0;background:#000;color:#fff;font-weight:700;font-size:14px;text-align:right;padding:0 14px;cursor:pointer}
+.ph .fbp{background:#fff;display:flex;justify-content:center;overflow:hidden}.fbp .fb-post,.fbp .fb-post>span{display:block!important;width:100%!important}.fbp iframe{width:100%!important}
+.mdel{position:absolute;right:8px;top:8px;z-index:3}
 /* 24 Dec (Mak): the linked post on the card — its picture, ▶, then the app's own player */
 .ph.play{aspect-ratio:auto;background:#000}.ph.play .badge{display:none}.ph iframe{display:block;width:100%;height:100%;border:0;background:#fff}
 .lkp{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--ink);font-weight:700;font-size:14px;z-index:1}
@@ -127,7 +141,7 @@ a.who{text-decoration:none;color:inherit;border-radius:10px}a.who:hover b{text-d
 
 <dialog id="dlg">
 <form id="f" method="dialog" novalidate>
-  <div style="display:flex;align-items:center;gap:8px"><b style="font-size:18px;flex:1">ផុសការផ្តល់ជូន</b><button type="button" class="btn sm" id="fx" aria-label="បិទ">✕</button></div>
+  <div style="display:flex;align-items:center;gap:8px"><b style="font-size:18px;flex:1" id="fTitle">ផុសការផ្តល់ជូន</b><button type="button" class="btn sm" id="fx" aria-label="បិទ">✕</button></div>
   <div id="signBox"></div>
   <div id="fBody">
     <div style="display:flex;flex-direction:column;gap:12px">
@@ -143,7 +157,7 @@ a.who{text-decoration:none;color:inherit;border-radius:10px}a.who:hover b{text-d
         <label>ម្ចាស់ការផុស <small>យើងខ្ញុំនឹងដាក់ឈ្មោះគេជាប្រភព</small><input name="link_by" maxlength="60" placeholder="ឧ. The Food Yummy"></label>
         <label>ឈ្មោះហាង ឬអ្នកលក់ក្នុងការផុស <input name="shop_name" maxlength="60" placeholder="ឧ. ពេញចិត្តលក់បង្អែម"></label>
         <label id="agRow" hidden style="flex-direction:row;align-items:center;gap:8px;font-weight:400"><input type="checkbox" name="agreed" style="min-height:auto;width:20px;height:20px"> ហាងយល់ព្រមទទួលការកុម្ម៉ង់តាម តាព្រហ្ម ហើយ</label>
-        <p class="note" style="margin:0">មុនពេលហាងយល់ព្រម មានតែប៊ូតុង «ផ្លូវទៅ» — គ្មានការកុម្ម៉ង់ទេ។</p>
+        <p class="note" style="margin:0">មុនពេលហាងយល់ព្រម មានតែប៊ូតុង «ទៅទីតាំង» — គ្មានការកុម្ម៉ង់ទេ។</p>
        </div>
       </div>
       <div><div class="prev" id="prev" role="button" tabindex="0" aria-label="ដាក់រូបថត ឬវីដេអូរបស់អ្នក"></div><input type="file" id="file" accept="image/*,video/mp4,video/webm,video/quicktime" hidden></div>
@@ -164,6 +178,8 @@ a.who{text-decoration:none;color:inherit;border-radius:10px}a.who:hover b{text-d
       <label>លេខទូរស័ព្ទ <input name="phone" maxlength="20" inputmode="tel" placeholder="ឧ. 012 345 678"></label>
       <label>បង្ហាញរយៈពេល <select name="days" id="days"></select></label>
       <label style="flex-direction:row;align-items:center;gap:8px;font-weight:400" id="adultRow"><input type="checkbox" id="adult" style="min-height:auto;width:20px;height:20px"> ខ្ញុំមានអាយុចាប់ពី ១៨ ឆ្នាំឡើង</label>
+      <label id="holdRow" hidden style="flex-direction:row;align-items:center;gap:8px;font-weight:400"><input type="checkbox" name="hold" style="min-height:auto;width:20px;height:20px"> ទុកក្នុង «រង់ចាំពិនិត្យ» សិន កុំទាន់បង្ហាញ</label>
+      <p class="note" id="edNote" hidden style="margin:0">តម្លៃ ម៉ោង និងទីតាំងបង្ហាញភ្លាម។ បើប្តូរឈ្មោះទំនិញ រូប ឬតំណភ្ជាប់ យើងខ្ញុំពិនិត្យម្ដងទៀតមុនបង្ហាញ។</p>
       <p class="err" id="err" role="alert"></p>
       <button class="btn pri" type="submit" id="send">ផ្ញើឲ្យពិនិត្យ</button>
       <p class="note" id="botNote">យើងខ្ញុំពិនិត្យមុនបង្ហាញ ហើយផ្ញើសារប្រាប់អ្នកតាម Telegram ពេលការផ្តល់ជូនបង្ហាញហើយ។</p>
@@ -173,12 +189,12 @@ a.who{text-decoration:none;color:inherit;border-radius:10px}a.who:hover b{text-d
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
-<script src="link.js?v=2"></script>
+<script src="link.js?v=3"></script>
 <script>
 "use strict";
 const API=location.hostname==="taprom.com"?location.origin:"https://khmerasian-api.putheamak.workers.dev";
 const TG_BOT="KhmerAsianLoginBot";
-let SESSION=null,ME=null,EDITOR=false,AREAS=[],DEALS=[],TAB="live",AREA="",KIND="",MEDIA=null,ORDERBOT=null,SHOP=null,SHOPINFO=null,MYPAGES=null;
+let WAIT=0,EDIT=null,SESSION=null,ME=null,EDITOR=false,AREAS=[],DEALS=[],TAB="live",AREA="",KIND="",MEDIA=null,ORDERBOT=null,SHOP=null,SHOPINFO=null,MYPAGES=null;
 const shopFromHash=()=>{const m=decodeURIComponent(location.hash).match(/^#shop=([ps]\d{1,12})$/);return m?m[1]:null};
 try{SESSION=localStorage.getItem("kan_session")}catch(e){}
 const $=id=>document.getElementById(id);
@@ -200,24 +216,19 @@ const I={pin:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
  map:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>',
  share:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0a2f9e" stroke-width="2" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 14v6h14v-6"/></svg>',
  ext:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M19 14v6H4V5h6"/></svg>'};
-const ST={pending:"⏳ រង់ចាំពិនិត្យ",live:"✅ កំពុងបង្ហាញ",removed:"🚫 បានដកចេញ",sold:"✔️ លក់អស់ហើយ"};
+const ST={pending:"⏳ រង់ចាំពិនិត្យ",live:"✅ កំពុងបង្ហាញ",removed:"🚫 បានដកចេញ",sold:"✔️ លក់អស់ហើយ",paused:"⏸ ផ្អាក",expired:"⌛ ហួសកំណត់"};
 function cardHTML(d){
  const o=openNow(d.hours),closedOld=d.expires<Date.now()/1000;
  // 24 Dec (Mak): cheap food (below the smallest delivery order) → "directions" first; orders only when the shop agreed
  const can=d.can_order!==undefined?d.can_order:!!d.price_num,cheap=(d.min_qty||1)>1,goFirst=cheap||!can;
  const orderBtn=can?`<a class="${goFirst?"":"order"}" data-tap="order" data-tid="${d.id}" href="order.html?d=${d.id}">${I.cart}<span>កុម្ម៉ង់${cheap?" ចាប់ពី "+KM(d.min_qty):""}</span></a>`:"";
  const tgBtn=ORDERBOT&&can?`<a data-tap="tg" data-tid="${d.id}" href="https://t.me/${esc(ORDERBOT)}?start=d${d.id}" target="_blank" rel="noopener">${I.tg}Telegram</a>`:"";
- const map=`<a class="${goFirst?"order":""}" data-tap="map" data-tid="${d.id}" href="${d.map_url?esc(d.map_url):d.lat!=null?`https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lon}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((d.shop_name?d.shop_name+" ":"")+d.place+" "+d.area+" ភ្នំពេញ")}`}" target="_blank" rel="noopener">${I.map}ផ្លូវទៅ</a>`;
+ const map=`<a class="${goFirst?"order":""}" data-tap="map" data-tid="${d.id}" href="${d.map_url?esc(d.map_url):d.lat!=null?`https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lon}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((d.shop_name?d.shop_name+" ":"")+d.place+" "+d.area+" ភ្នំពេញ")}`}" target="_blank" rel="noopener">${I.map}ទៅទីតាំង</a>`;
  const share=`<button type="button" data-share="${d.id}">${I.share}ចែករំលែក</button>`;
- const own=ME&&d.seller.id===ME.id,mod=TAB!=="live";
- const T=d.taps||{},tapTx=d.taps?`👆 ផ្លូវទៅ ${KM(T.map||0)} · កុម្ម៉ង់ ${KM((T.order||0)+(T.tg||0))} · មើលវីដេអូ ${KM(T.play||0)}`:"";
- const extra=(d.status==="live"?`<button class="btn sm" data-act="checked" data-id="${d.id}">✓ តម្លៃនៅត្រឹមត្រូវ</button>`:"")+
-  (EDITOR&&d.link_owner==="other"&&(d.status==="live"||d.status==="pending")?`<button class="btn sm" data-act="${d.agreed?"unagree":"agree"}" data-id="${d.id}">${d.agreed?"បិទការកុម្ម៉ង់":"ហាងយល់ព្រមទទួលកុម្ម៉ង់"}</button>`:"");
- const ctl=mod?`<div class="status"><span style="flex:1">${ST[d.status]||esc(d.status)}${closedOld&&d.status==="live"?" · ហួសកំណត់":""}</span>
-   ${EDITOR&&d.status==="pending"?`<button class="btn sm pri" data-act="approve" data-id="${d.id}">អនុម័ត</button>`:""}
-   ${(EDITOR||own)&&(d.status==="pending"||d.status==="live")?`<button class="btn sm" data-act="sold" data-id="${d.id}">លក់អស់</button><button class="btn sm" data-act="remove" data-id="${d.id}">ដកចេញ</button>`:""}${extra}</div>`:EDITOR||own?`<div class="status"><span style="flex:1">${tapTx}</span>${extra}</div>`:"";
+ const mod=TAB!=="live"&&!SHOP;
+ const ctl=mod||canM(d)?mBar(d):"";
  const vis=d.photo?(d.media_type==="video"?`<video src="${esc(media(d.photo))}" controls playsinline preload="metadata" aria-label="${esc(d.title)}"></video>`:`<img src="${esc(media(d.photo))}" alt="${esc(d.title)}" loading="lazy">`):"";
- const lk=d.link&&!(d.photo&&d.media_type==="video")?`<button type="button" class="lkp${d.photo?" has":""}" data-play="${d.id}" aria-label="បើកការផុសលើ ${SRC(d.link)}"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="${LinkPost.isVideo(d.link)?"currentColor":"none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="${LinkPost.isVideo(d.link)?"M8 5l12 7-12 7z":"M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"}"/></svg></i><span>${LinkPost.isVideo(d.link)?"មើលវីដេអូ":"មើលការផុស"} · ${SRC(d.link)}</span></button>`:"";
+ const lk=d.link&&LinkPost.isPost(d.link)&&!(d.photo&&d.media_type==="video")?`<button type="button" class="lkp${d.photo?" has":""}" data-play="${d.id}" aria-label="បើកការផុសលើ ${SRC(d.link)}"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="${LinkPost.isVideo(d.link)?"currentColor":"none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="${LinkPost.isVideo(d.link)?"M8 5l12 7-12 7z":"M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"}"/></svg></i><span>${LinkPost.isVideo(d.link)?"មើលវីដេអូ":"មើលការផុស"} · ${SRC(d.link)}</span></button>`:"";
  return `<article class="card" id="d${d.id}" aria-label="${esc(d.title)}">
   <div class="ph"${lk?` data-lk="${esc(d.link)}"`:""}>${vis}${lk}<span class="badge b-l">${d.kind==="shop"?"ហាងតូច":"អ្នកលក់តាមផ្លូវ"}</span>
    ${o?`<span class="badge b-r${o.open?"":" closed"}">${o.open?"បើកឥឡូវ · ដល់ "+KM(o.until):"បិទឥឡូវ"}</span>`:""}</div>
@@ -228,8 +239,8 @@ function cardHTML(d){
    <div class="price"><b>${esc(d.price)}</b>${d.old_price?`<s>${esc(d.old_price)}</s>`:""}${d.expires-d.created<=86400?`<span class="tag">ថ្ងៃនេះប៉ុណ្ណោះ</span>`:""}</div>
    <div class="row">${I.pin}<span>${esc(d.place)}${String(d.place).includes(d.area)?"":" · ខណ្ឌ"+esc(d.area)}</span></div>
    ${d.hours?`<div class="row">${I.clock}<span>${esc(d.hours)}</span></div>`:""}
-   ${d.link?`<div class="cred">ប្រភព៖ ${d.link_owner==="other"?`<b>${esc(d.link_by)}</b> · `:""}<a href="${esc(d.link)}" target="_blank" rel="noopener nofollow ugc">មើលលើ ${SRC(d.link)} ${I.ext}</a></div>`:""}
-   ${d.checked?`<div class="cred">ពិនិត្យតម្លៃចុងក្រោយ៖ ${ago(d.checked)}</div>`:""}
+   ${d.link?`<div class="cred">${LinkPost.isPost(d.link)?"ប្រភព៖":"ទំព័រហាង៖"} ${d.link_owner==="other"?`<b>${esc(d.link_by)}</b> · `:""}<a href="${esc(d.link)}" target="_blank" rel="noopener nofollow ugc">មើលលើ ${SRC(d.link)} ${I.ext}</a></div>`:""}
+   ${d.checked?`<div class="cred">✓ ផ្ទៀតផ្ទាត់តម្លៃរួចរាល់ · ${ago(d.checked)}</div>`:""}
   </div>
   ${mod?"":`<div class="acts">${orderBtn}${tgBtn}${map}${share}</div>`}${ctl}</article>`}
 // the linked post's picture (when the card comes near), then its player on tap
@@ -238,15 +249,48 @@ function lkWatch(){document.querySelectorAll(".ph[data-lk]").forEach(x=>LKO?LKO.
 async function lkPic(ph){const l=ph.dataset.lk,d=await LinkPost.info(l,API);if(!ph.isConnected||ph.classList.contains("play"))return;const b=ph.querySelector(".lkp"),own=ph.querySelector("img,video");
  if(d.gone){if(b)b.remove();if(!own)ph.insertAdjacentHTML("afterbegin",`<div class="lkn">មិនអាចបង្ហាញនៅទីនេះបានទេ</div>`);return}
  if(own||!d.thumb)return;const i=new Image();i.alt="";i.referrerPolicy="no-referrer";i.onload=()=>{if(!d.w){d.w=i.naturalWidth;d.h=i.naturalHeight}if(!ph.classList.contains("play")&&!ph.querySelector("img")){ph.prepend(i);b&&b.classList.add("has")}};i.src=d.thumb}
+const PCL=`<button type="button" class="pclose" data-pclose="1">✕ បិទ</button>`;
+function lkStop(x){x.classList.remove("play");x.innerHTML=x._old;delete x.dataset.old}
+addEventListener("message",e=>{const f=[...document.querySelectorAll(".ph.play>iframe")].find(x=>x.contentWindow===e.source);if(!f)return;let m=e.data;if(typeof m==="string"){try{m=JSON.parse(m)}catch(x){return}}
+ const h=m&&(m.event==="resize"?+m.height:m.type==="MEASURE"&&m.details?+m.details.height:0);if(h>60&&h<3000)f.style.height=Math.ceil(h)+"px"});
 async function lkPlay(id){const d=DEALS.find(x=>String(x.id)===String(id)),ph=d&&document.querySelector(`#d${id} .ph`);if(!ph)return;const inf=await LinkPost.info(d.link,API),W=ph.clientWidth,p=LinkPost.player(d.link,W,inf);
  if(!p){window.open(d.link,"_blank","noopener");return}
- document.querySelectorAll(".ph.play").forEach(x=>{if(x!==ph&&x.dataset.old!==undefined){x.classList.remove("play");x.style.height="";x.innerHTML=x._old;delete x.dataset.old}});   // one player at a time
+ document.querySelectorAll(".ph.play").forEach(x=>{if(x!==ph&&x.dataset.old!==undefined){lkStop(x)}});   // one player at a time
+ if(p.sdk){ph._old=ph.innerHTML;ph.dataset.old="1";ph.classList.add("play");ph.innerHTML=PCL+`<div class="fbp" style="min-height:200px"></div>`;const bx=ph.querySelector(".fbp");
+  LinkPost.fbPost(bx,d.link,p.width).then(f=>{bx.style.minHeight="";if(W<p.width)bx.style.zoom=String(W/p.width)}).catch(()=>{if(bx.isConnected){bx.innerHTML=`<p style="padding:20px;margin:0;color:#4d5468">មិនអាចបង្ហាញនៅទីនេះបានទេ</p>`;bx.style.minHeight=""}});return}
  const maxH=Math.max(420,innerHeight*.82),h=p.height||Math.min(maxH,W/p.ratio),w=p.height?W:Math.min(W,h*p.ratio);ph._old=ph.innerHTML;ph.dataset.old="1";
- ph.classList.add("play");ph.style.height=Math.round(h)+"px";
- ph.innerHTML=`<iframe src="${esc(p.src)}" title="${esc(d.title)}" style="width:${Math.round(w)}px;margin:0 auto"${p.scroll?"":' scrolling="no"'} allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`}
+ ph.classList.add("play");
+ ph.innerHTML=PCL+`<iframe src="${esc(p.src)}" title="${esc(d.title)}" style="width:${Math.round(w)}px;height:${Math.round(h)}px;margin:0 auto"${p.scroll?"":' scrolling="no"'} allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`}
 // numbers only: how many taps on directions, order, video (the editor's own taps are not counted)
 function tap(id,k){if(EDITOR)return;try{fetch(API+"/api/deals/"+id+"/tap",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({k}),keepalive:true}).catch(()=>{})}catch(e){}}
-document.addEventListener("click",e=>{const a=e.target.closest("[data-tap]");if(a)tap(a.dataset.tid,a.dataset.tap);const p=e.target.closest("[data-play]");if(p){e.preventDefault();tap(p.dataset.play,"play");lkPlay(p.dataset.play)}});
+document.addEventListener("click",e=>{const pc=e.target.closest("[data-pclose]");if(pc){lkStop(pc.closest(".ph"));return}
+ document.querySelectorAll("details.mm[open]").forEach(x=>{if(!x.contains(e.target))x.open=false});const a=e.target.closest("[data-tap]");if(a)tap(a.dataset.tid,a.dataset.tap);const p=e.target.closest("[data-play]");if(p){e.preventDefault();tap(p.dataset.play,"play");lkPlay(p.dataset.play)}});
+// 24 Dec 17:10 (Mak): posting management. Who may: the seller, the owner/admins of the Page it was posted as, the editor
+const canM=d=>!!(EDITOR||d.mine||(ME&&d.seller.id===ME.id)),old24=d=>Date.now()/1000-d.checked>86400;
+const stOf=d=>d.status==="live"&&d.expires<Date.now()/1000?"expired":d.status;
+const left=d=>{const h=Math.round((d.expires-Date.now()/1000)/3600);return h<=0?"":h<24?`នៅសល់ ${KM(h)} ម៉ោង`:`នៅសល់ ${KM(Math.round(h/24))} ថ្ងៃ`};
+const B=(a,d,t,c="")=>`<button type="button" class="btn sm ${c}" data-act="${a}" data-id="${d.id}">${t}</button>`;
+function mBar(d){const s=stOf(d),T=d.taps||{},m=[];
+ if(EDITOR&&s==="pending")m.push(B("approve",d,"អនុម័ត · បង្ហាញ","pri"));
+ if(s==="expired")m.push(B("renew",d,"បន្ត ៣០ ថ្ងៃ","pri"));
+ if(s==="paused"||s==="sold")m.push(B("resume",d,"បង្ហាញវិញ","pri"));
+ if(s==="live")m.push(old24(d)?B("checked",d,"ផ្ទៀតផ្ទាត់តម្លៃរួចរាល់"):`<span class="okd">✓ ផ្ទៀតផ្ទាត់តម្លៃរួចរាល់</span>`);
+ m.push(B("edit",d,"កែសម្រួល"));
+ const more=[s==="live"?B("pause",d,"ផ្អាកបង្ហាញ"):"",s==="live"||s==="paused"?B("sold",d,"លក់អស់ហើយ"):"",s==="live"?B("renew",d,"បន្ត ៣០ ថ្ងៃ"):"",
+  EDITOR&&d.link_owner==="other"&&s!=="removed"?B(d.agreed?"unagree":"agree",d,d.agreed?"បិទការកុម្ម៉ង់":"ហាងយល់ព្រមទទួលកុម្ម៉ង់"):"",
+  EDITOR&&s==="removed"?B("approve",d,"បង្ហាញវិញ"):"",EDITOR&&!d.mine&&s!=="removed"?B("reject",d,s==="pending"?"មិនអនុម័ត…":"ដកចេញ…"):"",B("delete",d,"លុប","del")].join("");
+ return `<div class="mgr"><div class="mt"><span class="st s-${s}">${ST[s]||esc(s)}</span>${s==="live"?`<span>${left(d)}</span>`:""}${d.taps?`<span title="ចំនួនអ្នកចុច">👆 ទៅទីតាំង ${KM(T.map||0)} · កុម្ម៉ង់ ${KM((T.order||0)+(T.tg||0))} · មើលការផុស ${KM(T.play||0)}</span>`:""}</div>
+  ${s==="removed"&&d.note&&d.note.reason?`<p class="why">មូលហេតុ៖ ${esc(d.note.reason)}</p>`:""}${EDITOR&&d.note&&d.note.by?`<small class="nt">${NT[d.note.action]||"កែ"}ដោយ ${esc(d.note.by)} · ${ago(d.note.at)}</small>`:""}
+  <div class="mb">${m.join("")}<details class="mm"><summary class="btn sm" aria-label="ជម្រើសផ្សេងទៀត"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></summary><div>${more}</div></details></div></div>`}
+const NT={edit:"កែ",approve:"អនុម័ត",reject:"ដកចេញ",remove:"ដកចេញ",pause:"ផ្អាក",resume:"បង្ហាញវិញ",renew:"បន្តរយៈពេល",sold:"ដាក់ថាលក់អស់"};
+// one line per offer: «របស់ខ្ញុំ» and the editor's «គ្រប់គ្រង»
+function rowHTML(d){const vis=d.photo?(d.media_type==="video"?`<video src="${esc(media(d.photo))}#t=0.1" muted playsinline preload="metadata"></video>`:`<img src="${esc(media(d.photo))}" alt="" loading="lazy">`):"";
+ return `<article class="card mrow" id="d${d.id}" aria-label="${esc(d.title)}"><div class="mr1"><div class="ph mini"${!d.photo&&d.link?` data-lk="${esc(d.link)}"`:""}>${vis}</div>
+  <div class="mx"><h2>${esc(d.title)}</h2><b class="mp">${esc(d.price)}</b><small>${esc(d.shop_name||(d.shop&&d.shop.name)||d.seller.name)} · ${esc(d.area)}${d.hours?" · "+esc(d.hours):""}</small><small>ផុស ${ago(d.created)}${stOf(d)==="live"?` · <a href="#d${d.id}" data-see="${d.id}">មើលលើផ្សារថ្មី ›</a>`:""}</small></div></div>${mBar(d)}</article>`}
+let MF="",MQ="";
+const MST=[["","ទាំងអស់"],["live","កំពុងបង្ហាញ"],["pending","រង់ចាំ"],["paused","ផ្អាក"],["sold","លក់អស់"],["expired","ហួសកំណត់"],["removed","ដកចេញ"]];
+function mFilter(){const q=MQ.trim().toLowerCase();return DEALS.filter(d=>(!MF||stOf(d)===MF)&&(!q||[d.title,d.shop_name,d.shop&&d.shop.name,d.seller.name,d.place,d.area,d.phone,d.link_by].join(" ").toLowerCase().includes(q)))}
+function mList(){const L=mFilter();$("mrows").innerHTML=L.length?L.map(rowHTML).join(""):`<p class="empty">${DEALS.length?"រកមិនឃើញទេ។":TAB==="mine"?"អ្នកមិនទាន់ផុសការផ្តល់ជូនទេ។":"មិនទាន់មានការផ្តល់ជូនទេ។"}</p>`;lkWatch()}
 function shopHTML(){const sh=SHOPINFO;if(!sh)return "";const lg=sh.logo?media(sh.logo):"";
  return `<section class="shop" aria-label="ហាង ${esc(sh.name)}"><a class="back" href="#">← ផ្សារថ្មី · ការផ្តល់ជូនទាំងអស់</a>
   <div class="top2"><div class="lg2">${lg?`<img src="${esc(lg)}" alt="">`:esc([...sh.name][0]||"?")}</div>
@@ -257,39 +301,49 @@ function shopHTML(){const sh=SHOPINFO;if(!sh)return "";const lg=sh.logo?media(sh
    <button class="btn sm" type="button" data-shopshare="1">ចែករំលែកហាងនេះ</button></div></section>`}
 function draw(){
  $("tabs").hidden=$("chips").parentNode.hidden=!!SHOP;
- $("tabs").innerHTML=[["live","ការផ្តល់ជូន"],ME?["mine","របស់ខ្ញុំ"]:null,EDITOR?["review","រង់ចាំពិនិត្យ"]:null].filter(Boolean)
+ $("tabs").innerHTML=[["live","ការផ្តល់ជូន"],ME?["mine","របស់ខ្ញុំ"]:null,EDITOR?["review","រង់ចាំពិនិត្យ"+(WAIT?`<span class="cnt">${KM(WAIT)}</span>`:"")]:null,EDITOR?["all","គ្រប់គ្រង"]:null].filter(Boolean)
   .map(([k,n])=>`<button type="button" data-tab="${k}" aria-pressed="${TAB===k}">${n}</button>`).join("")+(EDITOR?`<a href="desk.html" style="margin-left:auto;font-weight:700;text-decoration:none">Order Desk ›</a>`:"");
  $("chips").innerHTML=TAB!=="live"?"":[["","ភ្នំពេញទាំងមូល"],...AREAS.map(a=>[a,a])].map(([k,n])=>`<button type="button" class="chip" data-area="${esc(k)}" aria-pressed="${AREA===k}">${esc(n)}</button>`).join("")+
   [["","ទាំងអស់"],["street","តាមផ្លូវ"],["shop","ហាងតូច"]].map(([k,n])=>`<button type="button" class="chip" data-kind="${k}" aria-pressed="${KIND===k}" style="${k===""?"margin-left:8px":""}">${n}</button>`).join("");
  const now=Date.now()/1000;
+ const mng=!SHOP&&(TAB==="mine"||TAB==="all");
+ if(mng)$("chips").innerHTML=MST.map(([k,n])=>{const c=k?DEALS.filter(d=>stOf(d)===k).length:DEALS.length;return k&&!c?"":`<button type="button" class="chip" data-mf="${k}" aria-pressed="${MF===k}">${n} ${KM(c)}</button>`}).join("");
  const ds=SHOP?DEALS:DEALS.filter(d=>TAB!=="live"||((!AREA||d.area===AREA)&&(!KIND||d.kind===KIND)&&d.expires>now));
  if(SHOP){$("list").innerHTML=shopHTML()+(ds.length?ds.map(cardHTML).join(""):`<p class="empty">ហាងនេះមិនមានការផ្តល់ជូនកំពុងបង្ហាញទេ។</p>`);
   $("meBox").innerHTML=`<button class="btn pri sm" id="post" type="button" aria-label="ផុសការផ្តល់ជូន">+ <span class="lg">ផុសការផ្តល់ជូន</span><span class="sh">ផុស</span></button>`;lkWatch();return}
- $("list").innerHTML=ds.length?ds.map(cardHTML).join(""):`<p class="empty">${TAB==="review"?"គ្មានការផ្តល់ជូនរង់ចាំពិនិត្យទេ។":TAB==="mine"?"អ្នកមិនទាន់ផុសការផ្តល់ជូនទេ។":"មិនទាន់មានការផ្តល់ជូននៅទីនេះទេ។ ធ្វើជាអ្នកលក់ដំបូងគេ!"}</p>`;
+ if(mng){$("list").innerHTML=`${DEALS.length>5?`<input class="mq" id="mq" type="search" placeholder="ស្វែងរកឈ្មោះ ហាង ទីតាំង ឬលេខទូរស័ព្ទ" aria-label="ស្វែងរក" value="${esc(MQ)}">`:""}<div id="mrows" style="display:flex;flex-direction:column;gap:14px"></div>`;mList()}
+ else $("list").innerHTML=ds.length?ds.map(cardHTML).join(""):`<p class="empty">${TAB==="review"?"គ្មានការផ្តល់ជូនរង់ចាំពិនិត្យទេ។":TAB==="mine"?"អ្នកមិនទាន់ផុសការផ្តល់ជូនទេ។":"មិនទាន់មានការផ្តល់ជូននៅទីនេះទេ។ ធ្វើជាអ្នកលក់ដំបូងគេ!"}</p>`;
  $("meBox").innerHTML=`<button class="btn pri sm" id="post" type="button" aria-label="ផុសការផ្តល់ជូន">+ <span class="lg">ផុសការផ្តល់ជូន</span><span class="sh">ផុស</span></button>`;
  rsSync();lkWatch();
  const h=location.hash.match(/^#d(\d+)$/);if(h){const el=$("d"+h[1]);if(el)el.scrollIntoView({block:"start"})}}
 async function load(){SHOP=shopFromHash();SHOPINFO=null;
- try{const d=await api(SHOP?"/api/deals?shop="+SHOP:"/api/deals?which="+TAB);DEALS=d.deals;AREAS=d.areas||AREAS;EDITOR=!!d.editor;ORDERBOT=d.bot||null;SHOPINFO=d.shop||null}
+ try{const d=await api(SHOP?"/api/deals?shop="+SHOP:"/api/deals?which="+TAB);DEALS=d.deals;AREAS=d.areas||AREAS;EDITOR=!!d.editor;WAIT=d.waiting||0;ORDERBOT=d.bot||null;SHOPINFO=d.shop||null}
  catch(e){DEALS=[];if(SHOP&&e.status===404){SHOP=null;history.replaceState(null,"",location.pathname);toast("រកមិនឃើញហាងនេះទេ");return load()}toast("មិនអាចផ្ទុកបានទេ សូមព្យាយាមម្ដងទៀត")}
- draw();if(SHOP)scrollTo(0,0)}
+ if(!EDITOR&&(TAB==="review"||TAB==="all"))TAB="live";draw();if(SHOP)scrollTo(0,0)}
 addEventListener("hashchange",()=>{if(shopFromHash()!==SHOP)load()});
 async function who(){if(!SESSION)return;try{ME=(await api("/api/me")).user}catch(e){ME=null}if(!ME){SESSION=null;try{localStorage.removeItem("kan_session")}catch(e){}}}
 function rsSync(){const c=$("chips"),w=c.parentNode;w.querySelector(".l").disabled=c.scrollLeft<4;w.querySelector(".r").disabled=c.scrollLeft+c.clientWidth>=c.scrollWidth-4}
+document.addEventListener("input",e=>{if(e.target.id==="mq"){MQ=e.target.value;mList()}});
+document.addEventListener("click",async e=>{const a=e.target.closest("[data-see]");if(!a)return;e.preventDefault();TAB="live";AREA="";KIND="";history.replaceState(null,"","#d"+a.dataset.see);await load()});
 $("chips").addEventListener("scroll",rsSync);addEventListener("resize",rsSync);
 document.addEventListener("click",async e=>{const bk=e.target.closest("a.back");if(bk){e.preventDefault();history.pushState(null,"",location.pathname);load();return}
  const b=e.target.closest("button,[data-share]");if(!b)return;
  if(b.dataset.shopshare){const url=location.origin+location.pathname+"#shop="+SHOP;try{if(navigator.share){await navigator.share({title:SHOPINFO?SHOPINFO.name:"",url});return}await navigator.clipboard.writeText(url);toast("បានចម្លងតំណហាង")}catch(x){}return}
  if(b.dataset.rs){const c=$("chips");c.scrollBy({left:+b.dataset.rs*c.clientWidth*.7,behavior:"smooth"});return}
- if(b.dataset.tab){TAB=b.dataset.tab;history.replaceState(null,"",TAB==="review"?"#review":location.pathname);await load();return}
+ if(b.dataset.mf!==undefined){MF=b.dataset.mf;draw();return}
+ if(b.dataset.tab){TAB=b.dataset.tab;MF="";MQ="";history.replaceState(null,"",TAB==="review"||TAB==="mine"||TAB==="all"?"#"+TAB:location.pathname);await load();return}
  if(b.dataset.area!==undefined){AREA=b.dataset.area;draw();return}
  if(b.dataset.kind!==undefined){KIND=b.dataset.kind;draw();return}
  if(b.id==="post"){openForm();return}
  if(b.dataset.share){const url=location.origin+location.pathname+"#d"+b.dataset.share,d=DEALS.find(x=>String(x.id)===b.dataset.share);
   try{if(navigator.share){await navigator.share({title:d?d.title:"",url});return}await navigator.clipboard.writeText(url);toast("បានចម្លងតំណ")}catch(x){}return}
  if(b.dataset.act){const body={action:b.dataset.act},dl=DEALS.find(x=>String(x.id)===b.dataset.id);
+  if(body.action==="edit"){openForm(dl);return}
+  if(body.action==="delete"&&!b.dataset.sure){b.dataset.sure="1";b.textContent="ចុចម្ដងទៀត ដើម្បីលុប (យកមកវិញមិនបានទេ)";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="លុប"}},5000);return}
+  if(body.action==="reject"){const r=prompt("មូលហេតុ (ផ្ញើទៅអ្នកផុសតាម Telegram)");if(r===null)return;body.reason=r}
+  if(body.action==="renew")body.days=30;
   if(body.action==="agree"&&dl&&!dl.has_contact){const ph=prompt("លេខទូរស័ព្ទរបស់ហាង (សម្រាប់ Order Desk ប៉ុណ្ណោះ)");if(!ph)return;body.phone=ph}
-  try{await api("/api/deals/"+b.dataset.id,{method:"POST",body});toast("រួចរាល់");await load()}catch(x){toast(x.message)}}});
+  try{await api("/api/deals/"+b.dataset.id,{method:"POST",body});toast(DONE[body.action]||"រួចរាល់");const y=scrollY;await load();scrollTo(0,y)}catch(x){toast(/open order/.test(x.message)?"មានការកុម្ម៉ង់មិនទាន់ចប់ — សូមបញ្ចប់ ឬបោះបង់នៅ Order Desk សិន":kmErr(x.message))}}});
 // ----- the seller's form -----
 function signWidget(){const box=$("signBox");box.innerHTML=`<p style="margin:0 0 8px">ចូលដោយ Telegram ដើម្បីផុស (លេខទូរស័ព្ទរបស់អ្នកមិនត្រូវបានចែករំលែកទេ)។</p>`;
  const s=document.createElement("script");s.async=true;s.src="https://telegram.org/js/telegram-widget.js?22";s.setAttribute("data-telegram-login",TG_BOT);
@@ -298,12 +352,27 @@ function signWidget(){const box=$("signBox");box.innerHTML=`<p style="margin:0 0
  else s.setAttribute("data-onauth","dealTgAuth(user)");box.appendChild(s)}
 window.dealTgAuth=async u=>{try{const r=await fetch(API+"/api/auth/telegram",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(u)});const d=await r.json();if(!r.ok)throw new Error(d.error);
  SESSION=d.token;localStorage.setItem("kan_session",SESSION);ME=d.user;toast("បានចូលហើយ");await load();if($("dlg").open)openForm()}catch(e){toast("ចូលមិនបានទេ សូមព្យាយាមម្ដងទៀត")}};
-$("days").innerHTML=Array.from({length:30},(_,i)=>`<option value="${i+1}">${i?KM(i+1)+" ថ្ងៃ":"ថ្ងៃនេះ (១ ថ្ងៃ)"}</option>`).join("");
-function openForm(){const dlg=$("dlg");$("err").textContent="";
+// the server's answers in Khmer
+const KE=[[/Telegram username is not valid/,"ឈ្មោះ Telegram មិនត្រឹមត្រូវ (យ៉ាងតិច ៥ តួអក្សរ គ្មាន @)"],[/Telegram username or a phone/,"សូមសរសេរ Telegram ឬលេខទូរស័ព្ទសម្រាប់ការកុម្ម៉ង់"],[/choose the district/,"សូមជ្រើសខណ្ឌ និងសរសេរកន្លែង"],[/what you sell/,"សូមសរសេរអ្វីដែលលក់"],
+ [/must be in Cambodia/,"ទីតាំងត្រូវនៅក្នុងប្រទេសកម្ពុជា"],[/links are not allowed/,"សូមកុំដាក់តំណភ្ជាប់ក្នុងឈ្មោះ ឬទីតាំង"],[/deals a day/,"អ្នកបានផុសគ្រប់ចំនួនសម្រាប់ថ្ងៃនេះហើយ"],[/cannot be posted here/,"ខ្លឹមសារនេះមិនអាចផុសនៅទីនេះបានទេ"],[/not possible now|not allowed|not found/,"មិនអាចធ្វើបានទេឥឡូវនេះ — សូមផ្ទុកទំព័រឡើងវិញ"]];
+const kmErr=m=>(KE.find(x=>x[0].test(m))||[0,m])[1];
+// the ⋯ menu opens down; up only when there is no room below (never behind the page's header)
+document.addEventListener("toggle",e=>{const m=e.target;if(!m.classList||!m.classList.contains("mm"))return;m.classList.remove("up");if(!m.open)return;const b=m.querySelector("div").getBoundingClientRect(),t=m.getBoundingClientRect().top,h=document.querySelector("header").getBoundingClientRect().bottom;if(b.bottom>innerHeight-8&&t-b.height-6>h)m.classList.add("up")},true);
+const DONE={approve:"បានបង្ហាញ",reject:"បានដកចេញ",pause:"បានផ្អាក",resume:"បានបង្ហាញវិញ",renew:"បានបន្ត ៣០ ថ្ងៃ",sold:"បានដាក់ថាលក់អស់",delete:"បានលុប",checked:"✓ ផ្ទៀតផ្ទាត់តម្លៃរួចរាល់"};
+const daysHTML=x=>(x?`<option value="">រក្សាដដែល${left(x)?` (${left(x)})`:""}</option>`:"")+Array.from({length:30},(_,i)=>`<option value="${i+1}">${x?"ចាប់ពីថ្ងៃនេះ ":""}${i?KM(i+1)+" ថ្ងៃ":x?"១ ថ្ងៃ":"ថ្ងៃនេះ (១ ថ្ងៃ)"}</option>`).join("");
+function clearForm(){const f=$("f");f.reset();MEDIA=null;MAPURL=null;$("mapOk").textContent="";LKBAD=null;$("lkWarn").innerHTML="";$("prev").innerHTML="";delete $("days").dataset.set;showPin(null)}
+// the same form for a new offer and for an edit; d = the offer being edited
+function fillEdit(d){const f=$("f"),n=v=>v?String(v).replace(/[^\d.]/g,""):"";f.kind.value=d.kind;f.link.value=d.link||"";f.link_owner.value=d.link_owner==="other"?"other":"own";f.link_by.value=d.link_by||"";f.shop_name.value=d.shop_name||"";f.agreed.checked=d.link_owner==="other"&&d.agreed;
+ f.title.value=d.title;f.price_num.value=d.price_num||n(d.price);f.old_price_num.value=n(d.old_price);f.currency.value=d.currency||"KHR";f.area.value=d.area;f.place.value=d.place;f.hours.value=d.hours||"";f.orders_tg.value=d.orders_tg||"";f.phone.value=d.phone||"";
+ if(d.map_url){f.latlon.value=d.map_url;MAPURL=d.map_url;$("mapOk").textContent="✅ Google Maps"}else if(d.lat!=null){f.latlon.value=d.lat+", "+d.lon;showPin([d.lat,d.lon])}
+ $("days").dataset.set="1";if(d.photo)$("prev").innerHTML=(d.media_type==="video"?`<video src="${esc(media(d.photo))}" muted playsinline controls></video>`:`<img alt="" src="${esc(media(d.photo))}">`)+`<button type="button" class="btn sm mdel" id="mdel">✕ ដករូបចេញ</button>`}
+function openForm(x){const dlg=$("dlg");$("err").textContent="";const was=EDIT;EDIT=x&&x.id?x:null;if(EDIT||was)clearForm();
+ $("fTitle").textContent=EDIT?"កែសម្រួលការផ្តល់ជូន":"ផុសការផ្តល់ជូន";$("send").textContent=EDIT?"រក្សាទុក":EDITOR?"បង្ហាញលើផ្សារថ្មី":"ផ្ញើឲ្យពិនិត្យ";$("holdRow").hidden=!!EDIT||!EDITOR;$("edNote").hidden=!EDIT||EDITOR;$("botNote").hidden=!!EDIT||EDITOR;
+ if(EDIT||was||!$("days").options.length)$("days").innerHTML=daysHTML(EDIT);
  $("area").innerHTML=`<option value="">— ជ្រើសខណ្ឌ —</option>`+AREAS.map(a=>`<option>${esc(a)}</option>`).join("");
  if(ORDERBOT)$("botNote").innerHTML=`យើងខ្ញុំពិនិត្យមុនបង្ហាញ។ ដើម្បីទទួលការកុម្ម៉ង់ក្នុង Telegram ផ្ទាល់ សូមចុច <a href="https://t.me/${esc(ORDERBOT)}?start=seller" target="_blank" rel="noopener">Start លើ @${esc(ORDERBOT)}</a>។`;
  if(!ME){signWidget();$("fBody").hidden=true}else{$("signBox").innerHTML=`<p style="margin:0">ផុសជា <b>${esc(ME.name)}</b></p>`;$("fBody").hidden=false;
-  const f=$("f");if(!f.orders_tg.value&&ME.username)f.orders_tg.value=ME.username;$("adultRow").hidden=!!ME.adult;fillAs();ownSync()}
+  const f=$("f");if(EDIT){fillEdit(EDIT);$("asRow").hidden=$("asTip").hidden=true}else{if(!f.orders_tg.value&&/^[A-Za-z]\w{4,31}$/.test(ME.username||""))f.orders_tg.value=ME.username;fillAs()}$("adultRow").hidden=!!ME.adult;ownSync()}
  if(!dlg.open)dlg.showModal()}
 async function fillAs(){if(!MYPAGES){try{MYPAGES=((await api("/api/me/pages")).pages||[]).filter(p=>p.status==="live")}catch(e){MYPAGES=[]}}
  const sel=$("asSel"),keep=sel.value||(SHOP&&SHOP[0]==="p"?SHOP:"");
@@ -319,7 +388,7 @@ $("link").addEventListener("input",()=>{LKBAD=null;$("lkWarn").innerHTML="";ownS
 $("days").addEventListener("change",()=>$("days").dataset.set="1");
 document.querySelectorAll("[name=link_owner]").forEach(x=>x.addEventListener("change",ownSync));
 $("fx").onclick=()=>$("dlg").close();
-$("prev").onclick=()=>$("file").click();$("prev").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("file").click()}};
+$("prev").onclick=e=>{if(e.target.id==="mdel"){e.stopPropagation();MEDIA=null;if(EDIT)EDIT._rm=true;$("prev").innerHTML=PREV();return}if(e.target.closest("video"))return;$("file").click()};$("prev").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("file").click()}};
 async function shrink(file,max=1600){const url=URL.createObjectURL(file);try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
  const k=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);
  c.getContext("2d").drawImage(img,0,0,c.width,c.height);return await new Promise(ok=>c.toBlob(ok,"image/jpeg",0.85))}finally{URL.revokeObjectURL(url)}}   // re-saved: a photo's location is removed
@@ -357,21 +426,25 @@ $("myloc").onclick=()=>{if(!navigator.geolocation){toast("ឧបករណ៍ន�
 $("f").onsubmit=async e=>{e.preventDefault();const f=e.target,err=$("err");err.textContent="";
  const lnk=f.link.value.trim(),oth=!!lnk&&f.link_owner.value==="other";
  if(lnk&&!LKOK.test(lnk)){err.textContent="តំណភ្ជាប់ត្រូវជាការផុសលើ Facebook, TikTok, YouTube, Instagram ឬ Telegram";return}
- if(!MEDIA&&!lnk){err.textContent="សូមភ្ជាប់តំណការផុស ឬដាក់រូបថត/វីដេអូ";return}
- if(!MEDIA&&(LKBAD===lnk||await lkCheck(lnk))){err.textContent="ការផុសនេះមិនអាចបង្ហាញនៅទីនេះទេ — សូមប្រើការផុសផ្សេង ឬដាក់រូបថតរបស់អ្នក";return}
+ const has=MEDIA||(EDIT&&EDIT.photo&&!EDIT._rm);
+ if(!has&&!lnk){err.textContent="សូមភ្ជាប់តំណការផុស ឬដាក់រូបថត/វីដេអូ";return}
+ if(!has&&!LinkPost.isPost(lnk)){err.textContent="តំណនេះជាទំព័រ ឬប្រវត្តិរូប មិនមែនការផុសទេ — សូមចម្លងតំណរបស់ការផុសមួយ ឬដាក់រូបថត";return}
+ if(!has&&(LKBAD===lnk||await lkCheck(lnk))){err.textContent="ការផុសនេះមិនអាចបង្ហាញនៅទីនេះទេ — សូមប្រើការផុសផ្សេង ឬដាក់រូបថតរបស់អ្នក";return}
  if(oth&&(!f.link_by.value.trim()||!f.shop_name.value.trim())){err.textContent="សូមសរសេរឈ្មោះម្ចាស់ការផុស និងឈ្មោះហាង";return}
  const num=v=>+String(v||"").replace(/[^\d.]/g,"");
  if(!(num(f.price_num.value)>0)){err.textContent="សូមសរសេរតម្លៃថ្ងៃនេះជាលេខ";return}
  const ll=f.latlon.value.trim()&&!MAPURL?parseLatLon(f.latlon.value):null;if(f.latlon.value.trim()&&!ll&&!MAPURL){err.textContent="ទីតាំងមិនត្រឹមត្រូវ — សរសេរ LAT, LON ឧ. 11.5694, 104.9210";return}
  if(!ME.adult){if(!$("adult").checked){err.textContent="សូមបញ្ជាក់ថាអ្នកមានអាយុចាប់ពី ១៨ ឆ្នាំ";return}try{await api("/api/me/adult",{method:"POST",body:{adult:true}});ME.adult=true}catch(x){err.textContent=x.message;return}}
  const body={kind:f.kind.value,title:f.title.value,price_num:num(f.price_num.value),old_price_num:num(f.old_price_num.value)||undefined,currency:f.currency.value,
-  area:f.area.value,place:f.place.value,hours:f.hours.value,orders_tg:f.orders_tg.value,phone:f.phone.value,days:+f.days.value,media_key:MEDIA||undefined,link:lnk,link_owner:oth?"other":"own",link_by:f.link_by.value,shop_name:f.shop_name.value,agreed:oth&&EDITOR&&f.agreed.checked,page:$("asRow").hidden?"":f.page.value,
+  area:f.area.value,place:f.place.value,hours:f.hours.value,orders_tg:f.orders_tg.value,phone:f.phone.value,days:f.days.value?+f.days.value:undefined,media_remove:EDIT&&EDIT._rm&&!MEDIA||undefined,media_key:MEDIA||undefined,link:lnk,link_owner:oth?"other":"own",link_by:f.link_by.value,shop_name:f.shop_name.value,agreed:EDITOR?oth&&f.agreed.checked:undefined,hold:EDITOR&&f.hold.checked||undefined,page:$("asRow").hidden?"":f.page.value,
   map_url:MAPURL||undefined,lat:ll?ll[0]:"",lon:ll?ll[1]:""};
- $("send").disabled=true;try{await api("/api/deals",{method:"POST",body});$("dlg").close();f.reset();MEDIA=null;MAPURL=null;$("mapOk").textContent="";LKBAD=null;$("lkWarn").innerHTML="";$("prev").innerHTML=PREV();ownSync();showPin(null);
-  toast("បានផ្ញើ! យើងខ្ញុំនឹងពិនិត្យ ហើយប្រាប់អ្នកតាម Telegram");TAB="mine";await load()}catch(x){err.textContent=x.message}finally{$("send").disabled=false}};
+ $("send").disabled=true;try{const ed=EDIT;const R=await api(ed?"/api/deals/"+ed.id:"/api/deals",{method:"POST",body:ed?{...body,action:"edit"}:body});$("dlg").close();clearForm();$("prev").innerHTML=PREV();EDIT=null;$("days").innerHTML=daysHTML(null);ownSync();
+  if(ed){toast(R.status==="pending"&&!EDITOR?"បានរក្សាទុក — យើងខ្ញុំពិនិត្យម្ដងទៀតមុនបង្ហាញ":"បានរក្សាទុកការកែ");const y=scrollY;await load();scrollTo(0,y);return}
+  if(R.deal&&R.deal.status==="live"){toast("បានបង្ហាញលើផ្សារថ្មីហើយ ✅");TAB="live";await load();return}
+  toast(EDITOR?"បានទុកក្នុង «រង់ចាំពិនិត្យ»":"បានផ្ញើ! យើងខ្ញុំនឹងពិនិត្យ ហើយប្រាប់អ្នកតាម Telegram");TAB=EDITOR?"review":"mine";await load()}catch(x){err.textContent=kmErr(x.message)}finally{$("send").disabled=false}};
 (async()=>{const qs=new URLSearchParams(location.search);if(qs.get("tgback")){const u={};["id","first_name","last_name","username","photo_url","auth_date","hash"].forEach(k=>{if(qs.get(k)!==null)u[k]=qs.get(k)});
   history.replaceState(null,"",location.pathname);await window.dealTgAuth(u)}
- await who();if(location.hash==="#review")TAB="review";await load()})();
+ await who();const ht=location.hash.slice(1);if(ME&&["review","mine","all"].includes(ht))TAB=ht;await load()})();
 
 </script>
 </body>

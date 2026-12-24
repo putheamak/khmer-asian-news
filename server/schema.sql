@@ -400,7 +400,7 @@ CREATE TABLE IF NOT EXISTS deals (
   orders_tg TEXT,                             -- Telegram username of whoever takes orders (without @)
   phone     TEXT,
   photo     TEXT,                             -- uploads.key (uploads.post_id = -deal id)
-  status    TEXT NOT NULL DEFAULT 'pending',  -- pending | live | removed | sold
+  status    TEXT NOT NULL DEFAULT 'pending',  -- pending | live | paused | sold | removed (by the editor) | deleted (24 Dec)
   created   INTEGER NOT NULL,
   expires   INTEGER NOT NULL
 );
@@ -440,6 +440,14 @@ CREATE TABLE IF NOT EXISTS deal_taps (
   kind       TEXT NOT NULL,      -- map | order | play | tg
   n          INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (deal_id, day, kind)
+);
+-- 24 Dec 17:10 (Mak): posting management — the last thing done to an offer, by whom, and the editor's reason when taken down
+CREATE TABLE IF NOT EXISTS deal_admin (
+  deal_id    INTEGER PRIMARY KEY,
+  reason     TEXT,
+  action     TEXT,
+  by_user    INTEGER,
+  at         INTEGER
 );
 -- Orders: every order comes to ONE order desk first (a private Telegram group + the web desk), then goes to the seller.
 CREATE TABLE IF NOT EXISTS orders (

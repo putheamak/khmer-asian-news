@@ -1140,20 +1140,24 @@ const DEAL_SQL = `SELECT d.*, u.name, u.username, u.photo AS uphoto, x.media_typ
 const dealShop = (r) => r.pg_id ? { type: "page", slug: "p" + r.pg_id, name: r.pg_name, name_en: r.pg_name_en || "", logo: r.pg_logo ? `/m/${r.pg_logo}` : null,
   handle: r.pg_handle, kind: r.pg_kind } : { type: "seller", slug: "s" + r.user_id, name: r.name, logo: r.uphoto || null, handle: r.username || null };
 async function dealsList(url, env, me) {
-  const ed = isEditor(me, env), which = url.searchParams.get("which") || "live";
+  const ed = isEditor(me, env), which = url.searchParams.get("which") || "live", db = env.DB;
   let rows;
-  if (which === "review" && ed) rows = (await env.DB.prepare(`${DEAL_SQL} WHERE d.status = 'pending' ORDER BY d.id DESC LIMIT 100`).all()).results;
-  else if (which === "mine" && me) rows = (await env.DB.prepare(`${DEAL_SQL} WHERE d.user_id = ? ORDER BY d.id DESC LIMIT 50`).bind(me.id).all()).results;
+  if (which === "review" && ed) rows = (await db.prepare(`${DEAL_SQL} WHERE d.status = 'pending' ORDER BY d.id DESC LIMIT 100`).all()).results;
+  else if (which === "all" && ed) rows = (await db.prepare(`${DEAL_SQL} WHERE d.status <> 'deleted' ORDER BY d.id DESC LIMIT 300`).all()).results;     // 24 Dec: «គ្រប់គ្រង»
+  else if (which === "mine" && me) rows = (await db.prepare(`${DEAL_SQL} WHERE d.status <> 'deleted' AND ${DEAL_MINE} ORDER BY d.id DESC LIMIT 100`).bind(me.id).all()).results;
   else if (url.searchParams.get("shop")) return dealShopList(url.searchParams.get("shop"), env, me, ed);
-  else rows = (await env.DB.prepare(`${DEAL_SQL} WHERE d.status = 'live' AND d.expires > ? AND u.banned = 0 ORDER BY d.id DESC LIMIT 200`).bind(now()).all()).results;
+  else rows = (await db.prepare(`${DEAL_SQL} WHERE d.status = 'live' AND d.expires > ? AND u.banned = 0 ORDER BY d.id DESC LIMIT 200`).bind(now()).all()).results;
+  const mine = me ? new Set((await db.prepare(`SELECT d.id FROM deals d WHERE d.status <> 'deleted' AND ${DEAL_MINE}`).bind(me.id).all()).results.map((x) => x.id)) : new Set();
   const out = [];
-  for (const r of rows) out.push(await dealOut(env, r, ed || (me && r.user_id === me.id)));
-  if (me && out.length) {                               // taps: only the editor and the seller see them
-    const t = (await env.DB.prepare("SELECT deal_id, kind, SUM(n) AS n FROM deal_taps GROUP BY deal_id, kind").all()).results, by = {};
-    for (const x of t) (by[x.deal_id] ||= {})[x.kind] = x.n;
-    for (const d of out) if (ed || d.seller.id === me.id) d.taps = by[d.id] || {};
+  for (const r of rows) { const o = await dealOut(env, r, ed || mine.has(r.id)); if (mine.has(r.id)) o.mine = true; out.push(o); }
+  if (me && (ed || mine.size) && out.length) {          // numbers and notes: only for the editor and those who manage the offer
+    const by = {}, note = {};
+    for (const x of (await db.prepare("SELECT deal_id, kind, SUM(n) AS n FROM deal_taps GROUP BY deal_id, kind").all()).results) (by[x.deal_id] ||= {})[x.kind] = x.n;
+    for (const x of (await db.prepare("SELECT a.*, u.name FROM deal_admin a LEFT JOIN users u ON u.id = a.by_user").all()).results) note[x.deal_id] = { reason: x.reason, action: x.action, by: x.name, at: x.at };
+    for (const o of out) if (ed || o.mine) { o.taps = by[o.id] || {}; o.note = note[o.id] || null; }
   }
-  return json({ deals: out, areas: DEAL_AREAS, editor: ed, bot: await botGet(env, "bot_username"), delivery: DELIVERY, min_order: MIN_ORDER }, 200, { "Cache-Control": which === "live" ? "max-age=20" : "no-store" });
+  const waiting = ed ? (await db.prepare("SELECT COUNT(*) AS n FROM deals WHERE status = 'pending'").first()).n : undefined;
+  return json({ deals: out, areas: DEAL_AREAS, editor: ed, waiting, bot: await botGet(env, "bot_username"), delivery: DELIVERY, min_order: MIN_ORDER }, 200, { "Cache-Control": which === "live" && !me ? "max-age=20" : "no-store" });
 }
 // one shop: a Page (p<id>) or a seller without a Page (s<user id>) — its live deals, newest first
 async function dealShopList(slug, env, me, ed) {
@@ -1173,9 +1177,10 @@ async function dealShopList(slug, env, me, ed) {
   for (const r of rows) out.push(await dealOut(env, r, false));
   return json({ shop, deals: out, areas: DEAL_AREAS, editor: ed, bot: await botGet(env, "bot_username"), delivery: DELIVERY, min_order: MIN_ORDER }, 200, { "Cache-Control": "max-age=20" });
 }
-async function dealCreate(req, env, me) {
-  if (!me.adult) throw fail("please confirm you are 18 or older", 428);
-  const b = await req.json().catch(() => ({}));
+// 24 Dec 17:10 (Mak): posting management. was = the offer being edited (null = a new one); the same rules for both.
+const isPostLink = (l) => FB_VIDEO.test(l) || FB_POST.test(l) || isShortLink(l) || /tiktok\.com\/.*\/(video|photo)\/\d+/.test(l) || /youtu\.be\/[\w-]{11}|youtube\.com\/(watch\?|shorts\/|live\/|embed\/)/.test(l)
+  || /instagram\.com\/([\w.]+\/)?(p|reels?|tv)\//.test(l) || /t\.me\/(s\/)?\w+\/\d+/.test(l);
+async function dealCheck(b, env, me, was) {
   const fmtMoney = (n, c) => c === "USD" ? "$" + (+n).toLocaleString("en-US", { maximumFractionDigits: 2 }) : "៛" + Math.round(+n).toLocaleString("en-US");
   const title = dealTxt(b.title, 80);
   const price = b.price_num ? fmtMoney(b.price_num, b.currency === "USD" ? "USD" : "KHR") : dealTxt(b.price, 30);
@@ -1187,13 +1192,14 @@ async function dealCreate(req, env, me) {
   let link = dealTxt(b.link, 300) || null;
   if (link && !/^https:\/\/([a-z0-9-]+\.)*(facebook\.com|fb\.watch|fb\.me|tiktok\.com|instagram\.com|youtube\.com|youtu\.be|t\.me)\//i.test(link))
     throw fail("the link must be a Facebook, TikTok, Instagram, YouTube or Telegram post (https://…)");
-  if (link && isShortLink(link)) link = await resolveLink(link).catch(() => link);   // 24 Dec: phone links → the real post, so it can open here
+  if (link && isShortLink(link) && !(was && was.link === link)) link = await resolveLink(link).catch(() => link);   // 24 Dec: phone links → the real post, so it can open here
   const linkOwner = !link ? null : b.link_owner === "other" ? "other" : "own", linkBy = linkOwner === "other" ? dealTxt(b.link_by, 60) || null : null;
   const shopName = linkOwner === "other" ? dealTxt(b.shop_name, 60) || null : null;
   if (linkOwner === "other" && !linkBy) throw fail("write whose post it is (for the credit)");
   if (linkOwner === "other" && !shopName) throw fail("write the name of the shop or seller");
   const mapUrl = b.map_url && GMAPS.test(String(b.map_url)) ? String(b.map_url).slice(0, 400) : null;
-  const agreed = linkOwner === "other" && b.agreed && isEditor(me, env) ? 1 : 0;     // only the editor may say that the seller agreed
+  // only the editor may say that the seller agreed; an edit keeps it while the shop stays the same
+  const agreed = linkOwner !== "other" ? 0 : isEditor(me, env) && b.agreed !== undefined ? (b.agreed ? 1 : 0) : was && was.agreed && was.shop_name === shopName ? 1 : 0;
   const lat = b.lat === "" || b.lat == null ? null : +b.lat, lon = b.lon === "" || b.lon == null ? null : +b.lon;
   if ((lat !== null || lon !== null) && !(lat >= 9.5 && lat <= 15 && lon >= 102 && lon <= 108)) throw fail("the map location must be in Cambodia");
   const currency = b.currency === "USD" ? "USD" : "KHR", priceNum = +b.price_num;
@@ -1207,12 +1213,20 @@ async function dealCreate(req, env, me) {
   const red = pageLight({ text: `${title} ${place} ${shopName || ""}` }, { site: "x" });
   if (red.light === "red") throw fail("this cannot be posted here (" + red.why + ")", 422);
   const db = env.DB;
-  const today = await db.prepare("SELECT COUNT(*) AS n FROM deals WHERE user_id = ? AND created > ?").bind(me.id, now() - DAY).first();
+  const today = was ? { n: 0 } : await db.prepare("SELECT COUNT(*) AS n FROM deals WHERE user_id = ? AND created > ?").bind(me.id, now() - DAY).first();
   if (today.n >= DEALS_PER_DAY && !isEditor(me, env)) throw fail(`limit: ${DEALS_PER_DAY} deals a day`, 429);
   const media = b.media_key ? await db.prepare("SELECT * FROM uploads WHERE key = ? AND user_id = ? AND post_id IS NULL")
     .bind(String(b.media_key), me.id).first() : null;
   if (b.media_key && !media) throw fail("the photo was not found, add it again");
-  if (!media && !link) throw fail("add a photo or video, or the link of a post");   // 24 Dec: the link alone is enough
+  const keeps = !!(was && was.photo && !b.media_remove);
+  if (!media && !keeps && link && !isPostLink(link)) throw fail("this link is a page, not a post — add a photo, or the link of one post");
+  if (!media && !keeps && !link) throw fail("add a photo or video, or the link of a post");   // 24 Dec: the link alone is enough
+  return { title, price, old, area, place, hours, tg, phone, kind, days, link, lat, lon, currency, priceNum, linkOwner, linkBy, shopName, agreed, mapUrl, media, keeps };
+}
+async function dealCreate(req, env, me) {
+  if (!me.adult) throw fail("please confirm you are 18 or older", 428);
+  const b = await req.json().catch(() => ({})), db = env.DB;
+  const { title, price, old, area, place, hours, tg, phone, kind, days, link, lat, lon, currency, priceNum, linkOwner, linkBy, shopName, agreed, mapUrl, media } = await dealCheck(b, env, me, null);
   let pageId = null;                                     // 22 Dec: post as my Page (owner or admin)
   if (b.page) {
     const pg = await livePage(env, String(b.page));
@@ -1220,7 +1234,7 @@ async function dealCreate(req, env, me) {
     if (!mine) throw fail("you can only post as a Page you run", 403);
     pageId = pg.id;
   }
-  const status = isEditor(me, env) ? "live" : "pending";
+  const status = isEditor(me, env) && !b.hold ? "live" : "pending";   // 24 Dec: the editor may also keep it for a check first
   const r = await db.prepare(`INSERT INTO deals (user_id, kind, title, price, old_price, area, place, hours, orders_tg, phone, photo, status, created, expires)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(me.id, kind, title, price, old, area, place, hours, tg, phone, media ? media.key : null, status, now(), now() + days * DAY).run();
   const id = r.meta.last_row_id;
@@ -1229,7 +1243,7 @@ async function dealCreate(req, env, me) {
     .bind(id, media ? (media.type === "video" ? "video" : "image") : null, link, lat, lon, priceNum, currency).run();
   await db.prepare("INSERT INTO deal_link (deal_id, link_owner, link_by, shop_name, agreed, checked, map_url) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(id, linkOwner, linkBy, shopName, agreed, now(), mapUrl).run();
   if (pageId) await db.prepare("INSERT INTO deal_page (deal_id, page_id) VALUES (?, ?)").bind(id, pageId).run();
-  if (status === "pending") {
+  if (status === "pending" && !isEditor(me, env)) {
     const site = env.SITE_URL || "https://taprom.com/";
     const text = `Taprom DEALS (test) — 🛒 a deal waits for you\n${title} · ${price}\n${area} · ${place}\nby ${me.name}${me.username ? " @" + me.username : ""}\nOpen: ${site}deals/#review`;
     for (const chat of String(env.EDITOR_TG_IDS || "").split(",").map((x) => x.trim()).filter(Boolean)) await tgSend(env, chat, text).catch(() => false);
@@ -1268,30 +1282,84 @@ export async function mapLink(link, fetcher = fetch) {
   }
   return json({ lat: null, lon: null });
 }
+// who may manage an offer: the member who posted it, and the owner and admins of the Page it was posted as
+const DEAL_MINE = `(d.user_id = ?1 OR EXISTS (SELECT 1 FROM deal_page q JOIN pages g ON g.id = q.page_id WHERE q.deal_id = d.id
+  AND (g.owner = ?1 OR EXISTS (SELECT 1 FROM page_admins a WHERE a.page_id = g.id AND a.user_id = ?1))))`;
+const dealTell = (env, text) => Promise.all(String(env.EDITOR_TG_IDS || "").split(",").map((x) => x.trim()).filter(Boolean).map((c) => tgSend(env, c, text).catch(() => false)));
+const dealNote = (env, id, me, action, reason) => env.DB.prepare(`INSERT INTO deal_admin (deal_id, reason, action, by_user, at) VALUES (?1, ?2, ?3, ?4, ?5)
+  ON CONFLICT(deal_id) DO UPDATE SET reason = ?2, action = ?3, by_user = ?4, at = ?5`).bind(id, reason || null, action, me.id, now()).run();
+async function dealFile(env, key) {                      // a photo or video that no offer uses any more leaves the storage
+  if (!key) return;
+  if (env.MEDIA) await env.MEDIA.delete(key).catch(() => {});
+  await env.DB.prepare("DELETE FROM uploads WHERE key = ? AND post_id < 0").bind(key).run();
+}
 async function dealAction(req, env, me, id) {
-  const b = await req.json().catch(() => ({}));
-  const d = await env.DB.prepare("SELECT d.*, u.tg_id FROM deals d JOIN users u ON u.id = d.user_id WHERE d.id = ?").bind(id).first();
-  if (!d) throw fail("not found", 404);
-  const ed = isEditor(me, env), own = d.user_id === me.id;
-  const allowed = ed ? ["approve", "remove", "sold", "checked", "agree", "unagree"] : own ? ["remove", "sold", "checked"] : [];
-  if (!allowed.includes(b.action)) throw fail("not allowed", 403);
+  const b = await req.json().catch(() => ({})), db = env.DB, site = env.SITE_URL || "https://taprom.com/";
+  const d = await db.prepare(`${DEAL_SQL} WHERE d.id = ?`).bind(id).first();
+  if (!d || d.status === "deleted") throw fail("not found", 404);
+  const ed = isEditor(me, env), own = !!(await db.prepare(`SELECT 1 FROM deals d WHERE d.id = ?2 AND ${DEAL_MINE}`).bind(me.id, id).first());
+  const OWN = ["edit", "pause", "resume", "renew", "sold", "remove", "delete", "checked"];
+  if (!(ed ? [...OWN, "approve", "reject", "agree", "unagree"] : own ? OWN : []).includes(b.action)) throw fail("not allowed", 403);
+  const tgId = (await db.prepare("SELECT tg_id FROM users WHERE id = ?").bind(d.user_id).first())?.tg_id;
+  const set = (st, exp) => db.prepare("UPDATE deals SET status = ?, expires = ? WHERE id = ?").bind(st, exp || d.expires, id).run();
+  if (b.action === "edit") return dealEdit(b, env, me, d, ed);
   if (["checked", "agree", "unagree"].includes(b.action)) {   // 24 Dec: price/hours still right today · the shop agreed to take orders
     if (b.action === "agree") {
       const ph = dealTxt(b.phone, 20).replace(/[^\d+ ]/g, "");
-      if (ph) await env.DB.prepare("UPDATE deals SET phone = ? WHERE id = ?").bind(ph, id).run();
+      if (ph) await db.prepare("UPDATE deals SET phone = ? WHERE id = ?").bind(ph, id).run();
       else if (!d.phone && !d.orders_tg) throw fail("write the seller's phone number first", 409);
     }
-    await env.DB.prepare(`INSERT INTO deal_link (deal_id, agreed, checked) VALUES (?1, ?2, ?3) ON CONFLICT(deal_id) DO UPDATE SET ${b.action === "checked" ? "checked = ?3" : "agreed = ?2"}`)
+    await db.prepare(`INSERT INTO deal_link (deal_id, agreed, checked) VALUES (?1, ?2, ?3) ON CONFLICT(deal_id) DO UPDATE SET ${b.action === "checked" ? "checked = ?3" : "agreed = ?2"}`)
       .bind(id, b.action === "agree" ? 1 : 0, now()).run();
     return json({ ok: true });
   }
-  const status = { approve: "live", remove: "removed", sold: "sold" }[b.action];
-  await env.DB.prepare("UPDATE deals SET status = ? WHERE id = ?").bind(status, id).run();
-  if (b.action === "approve" && d.tg_id) {
-    const site = env.SITE_URL || "https://taprom.com/";
-    await tgSend(env, d.tg_id, `តាព្រហ្ម — ការផ្តល់ជូនរបស់អ្នកបានបង្ហាញហើយ ✅\n${d.title} · ${d.price}\n${site}deals/#d${id}`).catch(() => false);
+  if (b.action === "delete") {                           // for good: contacts and files go; the row stays only for the finished orders
+    const n = (await db.prepare("SELECT COUNT(*) AS n FROM orders WHERE deal_id = ? AND status NOT IN ('done','cancelled')").bind(id).first()).n;
+    if (n) throw fail(`${n} open order(s): finish or cancel them on the Order Desk first`, 409);
+    await db.prepare("UPDATE deals SET status = 'deleted', photo = NULL, phone = NULL, orders_tg = NULL WHERE id = ?").bind(id).run();
+    await dealFile(env, d.photo);
+    await db.prepare("DELETE FROM deal_taps WHERE deal_id = ?").bind(id).run();
+    await dealNote(env, id, me, "delete");
+    return json({ ok: true, status: "deleted" });
   }
-  return json({ ok: true, status });
+  const from = { approve: ["pending", "removed"], reject: ["pending", "live", "paused", "sold"], remove: ["pending", "live", "paused", "sold"], pause: ["live"], sold: ["live", "paused"],
+    resume: ["paused", "sold"], renew: ["live", "paused", "sold"] }[b.action];
+  if (!from.includes(d.status)) throw fail("this is not possible now (" + d.status + ")", 409);
+  const status = { approve: "live", reject: "removed", remove: "removed", sold: "sold", pause: "paused", resume: "live", renew: "live" }[b.action];
+  const days = Math.min(30, Math.max(1, Math.round(+b.days) || 30));
+  const exp = b.action === "renew" || (status === "live" && d.expires <= now()) ? now() + days * DAY : d.expires;
+  await set(status, exp);
+  const reason = b.action === "reject" ? dealTxt(b.reason, 200) || null : null;
+  await dealNote(env, id, me, b.action, reason);
+  if (b.action === "approve" && tgId && d.user_id !== me.id)
+    await tgSend(env, tgId, `តាព្រហ្ម — ការផ្តល់ជូនរបស់អ្នកបានបង្ហាញហើយ ✅\n${d.title} · ${d.price}\n${site}deals/#d${id}`).catch(() => false);
+  if (b.action === "reject" && tgId && d.user_id !== me.id)
+    await tgSend(env, tgId, `តាព្រហ្ម — ការផ្តល់ជូននេះមិនត្រូវបានបង្ហាញទេ\n${d.title} · ${d.price}${reason ? "\nមូលហេតុ៖ " + reason : ""}\nអ្នកអាចកែសម្រួល ហើយផ្ញើម្ដងទៀត៖ ${site}deals/#mine`).catch(() => false);
+  return json({ ok: true, status, expires: exp });
+}
+// Edit: price, hours, place and days show at once. A member's change of the words, the photo, the link or the shop of an offer
+// that was already approved is checked again (the same idea as the Pages' traffic light); the editor's edits show at once.
+async function dealEdit(b, env, me, d, ed) {
+  const db = env.DB, v = await dealCheck(b, env, me, d);
+  const newFile = v.media ? v.media.key : null, photo = newFile || (v.keeps ? d.photo : null);
+  const big = d.title !== v.title || d.kind !== v.kind || (d.photo || null) !== photo || (d.link || null) !== v.link || (d.shop_name || null) !== v.shopName || (d.link_by || null) !== v.linkBy;
+  const status = ed ? d.status : d.status === "removed" || (big && d.status !== "pending") ? "pending" : d.status;
+  const exp = b.days ? now() + v.days * DAY : d.expires;
+  await db.batch([
+    db.prepare("UPDATE deals SET kind = ?, title = ?, price = ?, old_price = ?, area = ?, place = ?, hours = ?, orders_tg = ?, phone = ?, photo = ?, status = ?, expires = ? WHERE id = ?")
+      .bind(v.kind, v.title, v.price, v.old, v.area, v.place, v.hours, v.tg, v.phone, photo, status, exp, d.id),
+    db.prepare(`INSERT INTO deal_more (deal_id, media_type, link, lat, lon, price_num, currency) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7) ON CONFLICT(deal_id) DO UPDATE SET
+      media_type = ?2, link = ?3, lat = ?4, lon = ?5, price_num = ?6, currency = ?7`)
+      .bind(d.id, v.media ? (v.media.type === "video" ? "video" : "image") : photo ? d.media_type : null, v.link, v.lat, v.lon, v.priceNum, v.currency),
+    db.prepare(`INSERT INTO deal_link (deal_id, link_owner, link_by, shop_name, agreed, checked, map_url) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7) ON CONFLICT(deal_id) DO UPDATE SET
+      link_owner = ?2, link_by = ?3, shop_name = ?4, agreed = ?5, checked = ?6, map_url = ?7`).bind(d.id, v.linkOwner, v.linkBy, v.shopName, v.agreed, now(), v.mapUrl),
+  ]);
+  if (newFile) await db.prepare("UPDATE uploads SET post_id = ? WHERE key = ?").bind(-d.id, newFile).run();
+  if (d.photo && d.photo !== photo) await dealFile(env, d.photo);
+  await dealNote(env, d.id, me, "edit");
+  if (status === "pending" && d.status !== "pending") await dealTell(env, `Taprom Phsar — ✏️ an edited offer waits for you\n${v.title} · ${v.price}\nby ${me.name}\nOpen: ${env.SITE_URL || "https://taprom.com/"}deals/#review`);
+  const row = await db.prepare(`${DEAL_SQL} WHERE d.id = ?`).bind(d.id).first();
+  return json({ deal: await dealOut(env, row, true), status });
 }
 
 // ---------- DEALS ORDERS (22 Dec, Mak): every order → ONE order desk (private Telegram group + web desk) → the seller ----------
