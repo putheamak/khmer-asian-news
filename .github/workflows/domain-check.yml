@@ -26,7 +26,7 @@ jobs:
 
           # INVOICE (24 Dec): the order invoice is live; asks with an empty key only, so no order is made or read
           U="Mozilla/5.0"; Z=000000000000000000000000
-          echo "INVOICE page $(curl -s -A "$U" "https://taprom.com/deals/order.html?x=$RANDOM" | grep -c 'id="icx"\|id="drop"') | orders.js $(curl -s -A "$U" "https://taprom.com/orders.js?v=1" | grep -c opill-home) | on Home $(curl -s -A "$U" "https://taprom.com/?x=$RANDOM" | grep -c 'orders.js') | on Phsar $(curl -s -A "$U" "https://taprom.com/deals/?x=$RANDOM" | grep -c 'orders.js')"
+          echo "INVOICE page $(curl -s -A "$U" -L -w '\n%{url_effective}' "https://taprom.com/deals/order.html?k=$Z" > /tmp/o; grep -c 'id="icx"\|id="drop"' /tmp/o; tail -1 /tmp/o) | orders.js $(curl -s -A "$U" "https://taprom.com/orders.js?v=1" | grep -c opill-home) | on Home $(curl -s -A "$U" "https://taprom.com/?x=$RANDOM" | grep -c 'orders.js') | on Phsar $(curl -s -A "$U" "https://taprom.com/deals/?x=$RANDOM" | grep -c 'orders.js')"
           echo "INVOICE api $(curl -s -A "$U" "https://taprom.com/api/orders/invoice?k=$Z") | cancel $(curl -s -A "$U" -XPOST -H 'Content-Type: application/json' -d "{\"k\":\"$Z\"}" -w ' %{http_code}' https://taprom.com/api/orders/invoice/cancel) | orders list $(curl -s -A "$U" -o /dev/null -w '%{http_code}' https://taprom.com/api/orders)"
           # APICHECK (17 Dec, audit #4): taprom.com/api/* and /m/* must be answered by the post server (JSON), not the site
           for path in "api/feed" "api/topics" "api/story-flags"; do
