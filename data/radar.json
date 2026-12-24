@@ -1,115 +1,58 @@
 {
-  "updated": "2026-12-24T07:48:54+00:00",
+  "updated": "2026-12-24T11:49:36+00:00",
   "lists": {
     "km": [
       {
-        "key": "8068bafe89",
-        "title": "ឯកឧត្តម វង សូត ផ្ដល់អនុសាសន៍ដល់ប្រតិភូយុវជនកម្ពុជា នៃកម្មវិធី SSEAYP លើកទី៥០ ឱ្យខិតខំបង្ហាញសក្តានុពល និងអត្តសញ្ញាណជាតិ ដើម្បីលើកកម្ពស់កិត្យានុភាពកម្ពុជាលើឆាកអន្តរជាតិ",
+        "key": "acd2cf7162",
+        "title": "ទេសាភិបាលធនាគារជាតិ៖មានជនខិលខូចលួចចូលប្រព័ន្ធITរបស់ធនាគារហើយកាន់កាប់គណនីអតិថិជននិងលួចផ្ទេរប្រាក់!",
         "lang": "km",
         "outlets": 2,
         "growth": 0,
         "tips": 0,
         "topics": [
-          "people"
-        ],
-        "countries": [
-          "cambodia",
-          "asean"
-        ],
-        "sensitive": false,
-        "heat": 9.99,
-        "latest": "2026-12-24T07:39:56+00:00",
-        "refs": [
-          {
-            "source": "TVK",
-            "link": "https://t.me/TVKCambodia/144441",
-            "title": "ឯកឧត្តម វង សូត ផ្ដល់អនុសាសន៍ដល់ប្រតិភូយុវជនកម្ពុជា នៃកម្មវិធី SSEAYP លើកទី៥០ ឱ្យខិតខំបង្ហាញសក្តានុពល និងអត្តសញ្ញាណជាតិ ដើម្បីលើកកម្ពស់កិត្យានុភាពកម្ពុជាលើឆាកអន្តរជាតិ",
-            "origin": "telegram",
-            "summary": "អានអត្ថបទពេញ 🔗 JOIN TVK"
-          },
-          {
-            "source": "BTV",
-            "link": "https://t.me/btvnewscambodia/357946",
-            "title": "អនុប្រធានទី២រដ្ឋសភា ផ្ដល់អនុសាសន៍ដល់ប្រតិភូយុវជនកម្ពុជានៃកម្មវិធី SSEAYP ខិតខំ​បង្ហាញ​សក្តានុពល និងអត្តសញ្ញាណជាតិ ដើម្បីលើកកម្ពស់កិត្យានុភាពកម្ពុជាលើឆាកអន្តរជាតិ https://www.btv.com.kh/article/120208",
-            "origin": "telegram",
-            "summary": "Website | Facebook | Telegram | TikTok"
-          },
-          {
-            "source": "TVK website",
-            "link": "https://www.tvk.gov.kh/news/239875",
-            "title": "ឯកឧត្តម វង សូត ផ្ដល់អនុសាសន៍ដល់ប្រតិភូយុវជនកម្ពុជា នៃកម្មវិធី SSEAYP លើកទី៥០ ឱ្យខិតខំបង្ហាញសក្តានុពល និងអត្តសញ្ញាណជាតិ ដើម្បីលើកកម្ពស់កិត្យានុភាពកម្ពុជាលើឆាកអន្តរជាតិ",
-            "origin": "news",
-            "summary": "ឯកឧត្តម វង សូត អនុប្រធានទី២ នៃរដ្ឋសភា តំណាងដ៏ខ្ពង់ខ្ពស់សម្ដេចមហារដ្ឋសភាធិការធិបតី ឃួន សុដារី ប្រធានរដ្ឋសភា នាព្រឹកថ្ងៃទី២៤ ខែធ្នូ ឆ្នាំ២០២៦ បានទទួលជួបសំណេះសំណាល និងផ្ដល់អនុសាសន៍ណែនាំដល់ប្រតិភូថ្នាក់ដឹកនាំក្រសួងអប់រំ យុវជន និងកីឡា និងសមាគមនាវាយុវជនអាស៊ីអាគ្នេយ៍កម្ពុជា-ជប៉ុន ព្រមទាំងប្រតិភូយុវជនកម្ពុជ"
-          }
-        ],
-        "media": [
-          {
-            "type": "photo",
-            "link": "https://t.me/TVKCambodia/144441",
-            "source": "TVK",
-            "published": "2026-12-24T07:39:56+00:00"
-          },
-          {
-            "type": "photo",
-            "link": "https://t.me/btvnewscambodia/357946",
-            "source": "BTV",
-            "published": "2026-12-24T07:18:47+00:00"
-          }
-        ],
-        "official": true
-      },
-      {
-        "key": "058bc0e53b",
-        "title": "ធនាគារជាតិនៃកម្ពុជា កម្រិតទំហំប្រតិបត្តិការ KHQR ឆ្លងគ្រឹះស្ថានត្រឹម ២លានរៀល ឬ ៥០០ដុល្លារអាមេរិក ជាបណ្ដោះអាសន្នរយៈពេល ២សប្តាហ៍",
-        "lang": "km",
-        "outlets": 2,
-        "growth": 0,
-        "tips": 0,
-        "topics": [
-          "economy",
-          "useful"
+          "economy"
         ],
         "countries": [
           "cambodia"
         ],
         "sensitive": false,
-        "heat": 6.99,
-        "latest": "2026-12-24T07:45:08+00:00",
+        "heat": 6.92,
+        "latest": "2026-12-24T10:51:17+00:00",
         "refs": [
           {
-            "source": "Post Khmer",
-            "link": "https://t.me/khmerpost/55984",
-            "title": "ធនាគារជាតិនៃកម្ពុជា កម្រិតទំហំប្រតិបត្តិការ KHQR ឆ្លងគ្រឹះស្ថានត្រឹម ២លានរៀល ឬ ៥០០ដុល្លារអាមេរិក ជាបណ្ដោះអាសន្នរយៈពេល ២សប្តាហ៍",
+            "source": "Vayo FM",
+            "link": "https://t.me/vayofm/67724",
+            "title": "ទេសាភិបាលធនាគារជាតិ៖មានជនខិលខូចលួចចូលប្រព័ន្ធITរបស់ធនាគារហើយកាន់កាប់គណនីអតិថិជននិងលួចផ្ទេរប្រាក់!",
             "origin": "telegram",
-            "summary": "សូមចុចលីងខាងក្រោម៖ ➡️ គេហទំព័រ: https://khmerpostasia.com/"
+            "summary": "ទេសាភិបាលធនាគារជាតិនៃកម្ពុជា លោកស្រី ជា សិរី បានអះអាងថា ថ្មីៗនេះជនខិលខូចបានលួចជ្រៀតចូលកាន់កាប់ប្រព័ន្ធ IT របស់ធនាគារមួយចំនួនរួចកាន់កាប់គណនីរបស់អតិថិជន ហើយធ្វើប្រតិបត្តិការផ្ទេរប្រាក់ដោយម្ចាស់គណនីមិនដឹងខ្លួន ទៅកាន់គណនីជនរួមគំនិតនៅធនាគារផ្សេងទៀត។ ការអះអាងរបស់លោកស្រីបានធ្វើឡើងនៅរសៀលថ្ងៃទី២៤ ខែធ្នូ ឆ្នា"
           },
           {
-            "source": "Thmey Thmey",
-            "link": "https://t.me/thmeythmeymedia/96913",
-            "title": "ធនាគារជាតិ នៃកម្ពុជា ( NBC) នឹងឱ្យគ្រឹះស្ថានធនាគារនិងហិរញ្ញវត្ថុ កំណត់ទឹកប្រាក់សម្រាប់ធ្វើប្រតិបត្តិការផ្ទេរប្រាក់ និងទូទាត់ឆ្លងគ្រឹះស្ថានតាម KHQR Code មកត្រឹម ២លានរៀល ( ៥០០ដុល្លារ) ក្នុងមួយប្រតិបត្តិ",
+            "source": "BTV",
+            "link": "https://t.me/btvnewscambodia/357989",
+            "title": "ទេសាភិបាលធនាគារជាតិនៃកម្ពុជា៖ ថ្មីៗនេះ​ជនខិលខូចបានលួចជ្រៀតចូលកាន់កាប់ប្រព័ន្ធ IT របស់ធនាគារមួយចំនួនរួចកាន់កាប់គណនីរបស់អតិថិជន",
             "origin": "telegram",
-            "summary": "ធនាគារជាតិ បញ្ជាក់ក្នុងសេចក្តីជូនដំណឹង ថ្ងៃទី២៣ ខែធ្នូ ថា វិធានការនេះ គឺដើម្បីបង្កាពីការវាយប្រហារផ្នែកសន្តិសុខសាយប័រ ខណៈ បច្ចុប្បន្ន ប្រព័ន្ធធនាគារ និងហិរញ្ញវត្ថុទាំងក្នុងស្រុក តំបន់និងសកល កំពុងរងការវាយប្រហារសាយប័រក្នុងកម្រិតខ្ពស់៕"
+            "summary": "Website | Facebook | Telegram | TikTok"
           }
         ],
         "media": [
           {
             "type": "photo",
-            "link": "https://t.me/khmerpost/55984",
-            "source": "Post Khmer",
-            "published": "2026-12-24T07:45:08+00:00"
+            "link": "https://t.me/vayofm/67724",
+            "source": "Vayo FM",
+            "published": "2026-12-24T10:51:17+00:00"
           },
           {
             "type": "photo",
-            "link": "https://t.me/thmeythmeymedia/96913",
-            "source": "Thmey Thmey",
-            "published": "2026-12-24T02:01:38+00:00"
+            "link": "https://t.me/btvnewscambodia/357989",
+            "source": "BTV",
+            "published": "2026-12-24T10:25:40+00:00"
           }
         ],
         "official": false
       },
       {
-        "key": "e7e74b1218",
-        "title": "សញ្ញាបណ្ណអចិន្ត្រៃយ៍ដំបូងគេបង្អស់ ត្រូវបានបោះផ្សាយលើផ្សារមូលបត្រកម្ពុជា កៀរគរទុន ១០០លានដុល្លារ ក្នុងអត្រាការប្រាក់៨% ក្នុងមួយឆ្នាំ",
+        "key": "0515855021",
+        "title": "ធនាគារ អេស៊ីលីដា បោះផ្សាយសញ្ញាបណ្ណអចិន្ត្រៃយ៍ដំបូងគេបង្អស់នៅកម្ពុជា ដោយប្រមូលបានមូលធនថ្មីចំនួន ១០០ លានដុល្លារអាម៉េរិក",
         "lang": "km",
         "outlets": 2,
         "growth": 0,
@@ -122,22 +65,15 @@
           "cambodia"
         ],
         "sensitive": false,
-        "heat": 6.99,
-        "latest": "2026-12-24T07:38:08+00:00",
+        "heat": 6.7,
+        "latest": "2026-12-24T08:10:13+00:00",
         "refs": [
           {
-            "source": "Fresh News",
-            "link": "https://t.me/freshnewsasia/314461",
-            "title": "សញ្ញាបណ្ណអចិន្ត្រៃយ៍ដំបូងគេបង្អស់ ត្រូវបានបោះផ្សាយលើផ្សារមូលបត្រកម្ពុជា កៀរគរទុន ១០០លានដុល្លារ ក្នុងអត្រាការប្រាក់៨% ក្នុងមួយឆ្នាំ",
+            "source": "Thmey Thmey",
+            "link": "https://t.me/thmeythmeymedia/96924",
+            "title": "ធនាគារ អេស៊ីលីដា បោះផ្សាយសញ្ញាបណ្ណអចិន្ត្រៃយ៍ដំបូងគេបង្អស់នៅកម្ពុជា ដោយប្រមូលបានមូលធនថ្មីចំនួន ១០០ លានដុល្លារអាម៉េរិក",
             "origin": "telegram",
-            "summary": "Join Channel & Reel CoolApp"
-          },
-          {
-            "source": "TVK",
-            "link": "https://t.me/TVKCambodia/144439",
-            "title": "សញ្ញាបណ្ណអចិន្ត្រៃយ៍ដំបូងគេបង្អស់ ត្រូវបានបោះផ្សាយលើផ្សារមូលបត្រកម្ពុជាដោយបានកៀរគរទុនរយៈពេលវែង ប្រមាណ ១០០ លានដុល្លារក្នុងអត្រាការប្រាក់ ៨% ក្នុងមួយឆ្នាំ",
-            "origin": "telegram",
-            "summary": "អានអត្ថបទពេញ 🔗 JOIN TVK"
+            "summary": "សូមអានព័ត៌មានលម្អិត៖ 👉 https://thmeythmey.com/detail/165513"
           },
           {
             "source": "TVK website",
@@ -150,15 +86,62 @@
         "media": [
           {
             "type": "photo",
-            "link": "https://t.me/freshnewsasia/314461",
-            "source": "Fresh News",
-            "published": "2026-12-24T07:38:08+00:00"
+            "link": "https://t.me/thmeythmeymedia/96924",
+            "source": "Thmey Thmey",
+            "published": "2026-12-24T08:10:13+00:00"
+          }
+        ],
+        "official": true
+      },
+      {
+        "key": "fa64c1f94e",
+        "title": "ក្រសួងការងារ និងរដ្ឋបាលខេត្តឈុនឆុងណាម នៃសាធារណរដ្ឋកូរ៉េ ពង្រឹងកិច្ចសហប្រតិបត្តិការលើការបញ្ជូនពលកររដូវកាលតាមប្រព័ន្ធរដ្ឋ និងរដ្ឋ (G2G)",
+        "lang": "km",
+        "outlets": 2,
+        "growth": 0,
+        "tips": 0,
+        "topics": [
+          "useful"
+        ],
+        "countries": [],
+        "sensitive": false,
+        "heat": 5.94,
+        "latest": "2026-12-24T11:05:05+00:00",
+        "refs": [
+          {
+            "source": "CNC",
+            "link": "https://t.me/cnc_hotnews/131772",
+            "title": "ក្រសួងការងារ និងរដ្ឋបាលខេត្តឈុនឆុងណាម នៃសាធារណរដ្ឋកូរ៉េ ពង្រឹងកិច្ចសហប្រតិបត្តិការលើការបញ្ជូនពលកររដូវកាលតាមប្រព័ន្ធរដ្ឋ និងរដ្ឋ (G2G)",
+            "origin": "telegram",
+            "summary": ""
+          },
+          {
+            "source": "TVK",
+            "link": "https://t.me/TVKCambodia/144460",
+            "title": "ក្រសួងការងារ និងខេត្តឈុនឆុងណាម នៃសាធារណរដ្ឋកូរ៉េ ពង្រឹងកិច្ចសហប្រតិបត្តិការលើផ្នែកពលកររដូវកាល តាមរយៈប្រព័ន្ធបញ្ជូនរវាងអង្គភាពរដ្ឋ និងរដ្ឋ",
+            "origin": "telegram",
+            "summary": "អានអត្ថបទពេញ 🔗 JOIN TVK"
+          },
+          {
+            "source": "TVK website",
+            "link": "https://www.tvk.gov.kh/news/239998",
+            "title": "ក្រសួងការងារ និងខេត្តឈុនឆុងណាម នៃសាធារណរដ្ឋកូរ៉េ ពង្រឹងកិច្ចសហប្រតិបត្តិការលើផ្នែកពលកររដូវកាល តាមរយៈប្រព័ន្ធបញ្ជូនរវាងអង្គភាពរដ្ឋ និងរដ្ឋ",
+            "origin": "news",
+            "summary": "(សាធារណរដ្ឋកូរ៉េ)៖ នារសៀលថ្ងៃទី២៤ ខែធ្នូ ឆ្នាំ២០២៦ នៅអគាររដ្ឋបាលខេត្តឈុនឆុងណាម ឯកឧត្តម ហេង សួរ រដ្ឋមន្ត្រីក្រសួងការងារនិងបណ្ដុះបណ្ដាលវិជ្ជាជីវៈ និង ឯកឧត្តម ផាក សូហ៊ុន អភិបាលខេត្តឈុនឆុងណាម នៃសាធារណរដ្ឋកូរ៉េ បានជួបពិភាក្សាការងារ និងបានចុះហត្ថលេខាលើអនុស្សរណៈនៃការយោគយល់គ្នា(MoU) ស្តីពីការពង្រឹងកិច្ចសហប្"
+          }
+        ],
+        "media": [
+          {
+            "type": "photo",
+            "link": "https://t.me/cnc_hotnews/131772",
+            "source": "CNC",
+            "published": "2026-12-24T11:05:05+00:00"
           },
           {
             "type": "photo",
-            "link": "https://t.me/TVKCambodia/144439",
+            "link": "https://t.me/TVKCambodia/144460",
             "source": "TVK",
-            "published": "2026-12-24T07:31:05+00:00"
+            "published": "2026-12-24T11:04:20+00:00"
           }
         ],
         "official": true
@@ -169,8 +152,8 @@
         "key": "ca053f2746",
         "title": "Bank of Thailand holds policy rate steady at 1%",
         "lang": "en",
-        "outlets": 15,
-        "growth": 6,
+        "outlets": 11,
+        "growth": -4,
         "tips": 0,
         "topics": [
           "economy"
@@ -179,20 +162,13 @@
           "thailand"
         ],
         "sensitive": false,
-        "heat": 39.23,
+        "heat": 22.0,
         "latest": "2026-12-23T10:31:20+00:00",
         "refs": [
           {
             "source": "Thai PBS World",
             "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5KM29pNy0wVktkLTVEamhINGFNYmViRl9lRVNkWUdwZm84ZXBoeUZoR013NmJGUGpmNWZwV25xSWlWUjJDOWtqM0JGWENkV0NVdlF6MlhR?oc=5",
             "title": "Bank of Thailand holds policy rate steady at 1%",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "Thaiger",
-            "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQNlJ6UWxqYjRGVlNOX0tpSElBQzhSaXJoODNhRUhaZW1ac0F3Q3BrQi1QZzJaREJ6V3FQT1FKQ091YmRMaGtRdmZ4QUNfOVZPTl9TMnRESTVFYy1ESHIzWmJjOTk3U2tqRDViOENLb0Vsbkp6OWx0WkZtWURaN19XQXJnaWRyNm4wWmRudm5sUXI0cjZMVlpnWXotR1lGUWtqQnZmd1lBNG0?oc=5",
-            "title": "Bank of Thailand holds rate at 1%, raises 2027 growth forecast to 2.4%",
             "origin": "news",
             "summary": ""
           },
@@ -232,13 +208,6 @@
             "summary": ""
           },
           {
-            "source": "AASTOCKS.com",
-            "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB4SVp3SEkyWUc2TmxwejZxVE9SQzZSajhDcjV6SGdCVmxESU1QdU9PZkk1N01seUx5MmlidVd1czFnbXp5Z0VWSVhvdnhKeVJjVlZmajNGNVByOU9kclBuRVhtT1BGVDJBUlBSdkVVc2Q?oc=5",
-            "title": "Bank of Thailand Keeps Benchmark Interest Rate Unchanged at 1% in Line With Expectations; Raises Econ Growth Forecasts for This and Next Two Years",
-            "origin": "news",
-            "summary": ""
-          },
-          {
             "source": "PrimeXBT",
             "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPSmltUUhKN0dzSjBMN1YxbThoY2xOMkZxN2tobTRCakpxRHBzZ1BuU1JMSU9PZDBucEJ2QXpmUFRGRmR4VWpBaVhITGNjeEx6NEZaSmhXOTNXVlRJNGtSUW1VT2VoenZfc3U5eVNBekt3YUtfb0c0SGpBTTBjY1c3YjFvS3lJRkJ0eVZ6UUpRVnQzc0lCUjJLQjl1dnZ6NXlrRTBQcmZMc05fUQ?oc=5",
             "title": "Thailand’s central bank holds rate at 1% and raises growth forecasts for 2026 and 2027",
@@ -253,16 +222,23 @@
             "summary": ""
           },
           {
-            "source": "Reuters",
-            "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPakhmdEFvNEdSNVJJZFFwdjRyQ2NLemN4R2NkSjVSY3doaW52Ri1Nalk5YzBSVHpXVDRxNUpuLXlocFhLallJa19HQWRpbU9NRldGbUdLckQ2ajM0RHVyR1hxY1RDbXh1V2JYaE52eG0tcmdFNXZKOGJuS1BnZlNuSlY5bHRCcEJIZVcwejNwSV9RaTlVajMzdlk3Uzd1OU9BYmc?oc=5",
-            "title": "Thai central bank keeps key interest rate unchanged",
+            "source": "The Edge Malaysia",
+            "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE82NDJoNjlOSGRjNUd2ZHBEYmlCZ0ZwdmVDbFVOdlpYdXNaZmZ2b3lNZ2RIMTU0MHpoWEE4ZDhjVVpNSktjbzdtMGo1MEcydFdm?oc=5",
+            "title": "Bank of Thailand holds key rate, says changes possible next year",
             "origin": "news",
             "summary": ""
           },
           {
-            "source": "The Edge Malaysia",
-            "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE82NDJoNjlOSGRjNUd2ZHBEYmlCZ0ZwdmVDbFVOdlpYdXNaZmZ2b3lNZ2RIMTU0MHpoWEE4ZDhjVVpNSktjbzdtMGo1MEcydFdm?oc=5",
+            "source": "CNA",
+            "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNbEdFd2d6dTlqbElUUnFJY3lvUll4SWw4TjRHdGdpejJvejVVZjRDc3NaRXNmbkxreUFVTGdBN2w1Zm5BdXlUWkhMeXhhdjhXVWQwZEd6MjJDcG16YUFoRUR5elpqc1hTdFExOENZdC10aFF2ZlhDWVU3djRmVE8zNE4zeWRhZE5vRHYtRjRCMEtXMk5mU3Q2TnVEVHdOMnVvb2hCQ0lmVnh5YjcxTUE?oc=5",
             "title": "Bank of Thailand holds key rate, says changes possible next year",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "Asia News Network",
+            "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOMGdJNFg0eTBPWnFOWnM3OGMzU0hrbElteElzRk5XZVdJSUtTXzVFUllZSll4TGhTNVhzQWhsTS1ndENpckJQTTluVmZGUmxHTDB4LWpxTDV3cC05UU5RVFQxMUJqU0F6RkZZM0hCS0RmWlhHcDZoaHVWYjFlODJjSzYxdjZDZU11NUlUNm9yMDh3Rlo2bHVvRVVYZjJ3RW5BOFFYSldNcDM2eDBPbWluMWhraWNITnNrUmhuLVZGZWZ6TDlaS2JONzA1b1Q5a1lHdHhJ?oc=5",
+            "title": "Bank of Thailand likely to hold rates amid weak baht, outflow fears",
             "origin": "news",
             "summary": ""
           }
@@ -284,7 +260,7 @@
           "singapore"
         ],
         "sensitive": false,
-        "heat": 20.85,
+        "heat": 20.51,
         "latest": "2026-12-23T18:00:12+00:00",
         "refs": [
           {
@@ -382,7 +358,7 @@
           "myanmar"
         ],
         "sensitive": false,
-        "heat": 11.86,
+        "heat": 11.52,
         "latest": "2026-12-24T06:07:25+00:00",
         "refs": [
           {
@@ -439,7 +415,7 @@
           "singapore"
         ],
         "sensitive": false,
-        "heat": 11.79,
+        "heat": 11.45,
         "latest": "2026-12-24T05:15:00+00:00",
         "refs": [
           {
@@ -471,9 +447,23 @@
             "summary": "Overall inflation rose year on year to 2.3% in November, driven by higher private transport, services and food inflation."
           },
           {
+            "source": "CNA",
+            "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOalVyQTJLck9mM0JWSjFVRkttWVQ0bDFSRDJfSVhkUC1MY3F3ZXNtSWtIYk9OcnVPLW9OV3hUVlFoNkpBTEFxWWtxcGQxMnVxZ1UtNGFqbkd4ZzhkbklDakFZdTREUU5BTFBkT0Q0S09vbzk0aW1oY2NlbDFjYmthZjJhcEhkajA0TXlNUi1ScFU4bHhsOHk4?oc=5",
+            "title": "Singapore’s core inflation rises to 1.9% in November",
+            "origin": "news",
+            "summary": ""
+          },
+          {
             "source": "The Star",
             "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOamFHN3ItZTA3LVNURXA1cTA4ZC1QN25Wd3doUUVDekhrUVVheG1KTGl4QVlUb1VxQVNZcWl0Yk9xOUhBUmh3ZXNUVTFPQmR0d2Q4VEMtR0ZucVJOMFZ0cU5CVUhqeVkzU1FpdldFcTdhWUdKR0RuNHBzZzVONkFsdXJ0cUp4RnJuSHhEM1BpUENpcllDczdTTzE2QVJtUTdIcDI5WEpKRFptUGFwYm5id3NYbG03d3pTQ3NfOTV2U3hJeDlHcVp2VGlIS0RKQQ?oc=5",
             "title": "Singapore's core inflation rate rises to 1.9% in November, above forecast",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "The Straits Times",
+            "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNbXNtbHBlU3VPb2dJcU5QZExkTXBOYmsyTm1UU2tkMTdVZXVzeW9raW1STklwWTdlSmNSWjZtR3NvbHNGUWFFWFdlNjdyWmpfRnVaaEtxZlJoSWhvLU44ek0wUk5KUTh3N245bmtlZlV1R2FpNzV6ZS1kRmR3ck94YVBUc255ZnZpVUhHOXZFclY5d0dVaHU2SjRvcw?oc=5",
+            "title": "Singapore’s core inflation rises to 1.9% in November on services, food costs",
             "origin": "news",
             "summary": ""
           },
@@ -482,13 +472,6 @@
             "link": "https://t.me/cnalatest/23650",
             "title": "Singapore's core inflation rose to 1.9 per cent year on year in November, up from 1.5 per cent in October, driven mainly by higher services and food inflation.",
             "origin": "telegram",
-            "summary": ""
-          },
-          {
-            "source": "The Straits Times",
-            "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNbXNtbHBlU3VPb2dJcU5QZExkTXBOYmsyTm1UU2tkMTdVZXVzeW9raW1STklwWTdlSmNSWjZtR3NvbHNGUWFFWFdlNjdyWmpfRnVaaEtxZlJoSWhvLU44ek0wUk5KUTh3N245bmtlZlV1R2FpNzV6ZS1kRmR3ck94YVBUc255ZnZpVUhHOXZFclY5d0dVaHU2SjRvcw?oc=5",
-            "title": "Singapore’s core inflation rises to 1.9% in November on services, food costs",
-            "origin": "news",
             "summary": ""
           }
         ],
@@ -503,6 +486,50 @@
         "official": false
       },
       {
+        "key": "e710449872",
+        "title": "Time's up for 7-Eleven in Cambodia",
+        "lang": "en",
+        "outlets": 3,
+        "growth": 1,
+        "tips": 0,
+        "topics": [
+          "useful",
+          "economy",
+          "travel"
+        ],
+        "countries": [
+          "cambodia"
+        ],
+        "sensitive": false,
+        "heat": 10.33,
+        "latest": "2026-12-24T09:49:00+00:00",
+        "refs": [
+          {
+            "source": "The Star",
+            "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOc0xqdkpwdnI0M0hhVmp2TzFac01qS3ZER3dOY0tmQmJJOWxtUHVqTWdfWGplZ3VvQzJJelRoMDNvRlJoaV9lMjVXWDlXMEVPTFctZFA2bDhwQzQwY0w3b3BfQVRVUUlYenRfTnVRNlFUczlrZDZPaW5GMmZPNVU1eGRZdHA2NXNtNVR2Q09SZEppdldxU2g0bU4tR1V0UEZY?oc=5",
+            "title": "Time's up for 7-Eleven in Cambodia",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "AFP.com",
+            "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBvOEVEaDhkanFTZzZjWXg2cmc4ZkdXcWNDeWQtcm5UOUtIMjhMTkFCSXh0anpUQXFoczlzdHUxQUJwbnplTTFzN3UtZ2JHYUNzaGo5U3hybV9lUQ?oc=5",
+            "title": "Time's up for 7-Eleven in Cambodia",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "France 24",
+            "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQT2tqRm5nRU1kTGZBR3piYV9mSGVrWjNNd0s2ejNFZTZ5WDRHUHNBTXBLR3daakpsRXhYUU9WN293WG5JVUhCak43Y3BlbTQyQlNvSEdDSkZiMFBjUVdkaUVhX1VlQ2QyYVRHM2RuVG5KcTA0U2hCdmJ6YTR6QW1lUzBwQ0tsLUtO?oc=5",
+            "title": "Time's up for 7-Eleven in Cambodia",
+            "origin": "news",
+            "summary": ""
+          }
+        ],
+        "media": [],
+        "official": false
+      },
+      {
         "key": "230fe6fae1",
         "title": "SK Hynix says it will invest US$10bil in AI, semiconductors",
         "lang": "en",
@@ -514,7 +541,7 @@
         ],
         "countries": [],
         "sensitive": false,
-        "heat": 9.65,
+        "heat": 9.32,
         "latest": "2026-12-24T03:38:00+00:00",
         "refs": [
           {
@@ -550,11 +577,47 @@
         "official": false
       },
       {
+        "key": "cd353d1955",
+        "title": "Cambodia Releases 60 Siamese Crocodiles in Bid to Save Critically Endangered Species",
+        "lang": "en",
+        "outlets": 2,
+        "growth": 0,
+        "tips": 0,
+        "topics": [
+          "people",
+          "economy"
+        ],
+        "countries": [
+          "cambodia"
+        ],
+        "sensitive": false,
+        "heat": 6.82,
+        "latest": "2026-12-24T09:42:01+00:00",
+        "refs": [
+          {
+            "source": "Kiripost",
+            "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNQWE0NGJsQkxjTTh6Z1lZU0UtSnVZSzQzeG5jMzlTeW55SDgwUWxxdnR6bExDSXJXMzVTd2E4RTdNaXJuamxobWUxSFVzcjIweDhmRDREQmZMR08zUUV2Q3NIY1ZPd0dRRDVrcWN2QU56bHRUNWlkMFd1WUFyalVkTzlSZk1xM1JUQmNKNDJfRHUyODhXM3g0ME5Uc0lsZ1hXRC1pbk1uSkNweEpVY0h0c3lqU3M?oc=5",
+            "title": "Cambodia Releases 60 Siamese Crocodiles in Bid to Save Critically Endangered Species",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "Phnom Penh Post",
+            "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNV3dKcHVJSEVpVXVfZFVwSGhQTFdpWVJKeDVxOVZsaFhQNDVkWjBNTmZqR1RfczlXSUcwSDJpWDVNMDM2elpfY1ZueVp3dlJ6QmdVMUxPeG9faDJsVTdHSUUwcDBKTVR2empBeko3MzBoMFlBeTFaX1VkMW9mLUpCTWFUdldJejBNRV9pZ3lIbzI2WVoyX2x1ZWRBdmNMNVRQdV9BQ0tFMlpOWVFRYnRaaA?oc=5",
+            "title": "Snap to it: Critically endangered Siamese crocodiles released into Cardamoms",
+            "origin": "news",
+            "summary": ""
+          }
+        ],
+        "media": [],
+        "official": false
+      },
+      {
         "key": "7c6c361023",
         "title": "TRINITY AIRWAYS LAUNCHES DAILY DIRECT FLIGHTS BETWEEN SOUTH KOREA’S INCHEON AND CAMBODIA’S SIEM REAP",
         "lang": "en",
-        "outlets": 3,
-        "growth": 0,
+        "outlets": 2,
+        "growth": -1,
         "tips": 0,
         "topics": [
           "travel"
@@ -563,7 +626,7 @@
           "cambodia"
         ],
         "sensitive": false,
-        "heat": 9.0,
+        "heat": 6.67,
         "latest": "2026-12-24T07:48:38+00:00",
         "refs": [
           {
@@ -572,13 +635,6 @@
             "title": "TRINITY AIRWAYS LAUNCHES DAILY DIRECT FLIGHTS BETWEEN SOUTH KOREA’S INCHEON AND CAMBODIA’S SIEM REAP",
             "origin": "telegram",
             "summary": "December 24, 2026 — South Korean carrier Trinity Airways officially launched daily direct flights between Incheon International Airport (ICN) and Siem Reap Angkor International Airport (SAI) on Thursday, allowing Cambodians living in South Korea and international travelers to fly nonstop without tra"
-          },
-          {
-            "source": "Khmer Times",
-            "link": "https://t.me/khmertimesbreakingnews/101127",
-            "title": "New direct flights connect South Korea with Siem Reap",
-            "origin": "telegram",
-            "summary": "December 24, 2026 Cambodians living in South Korea will have a more convenient travel option as Trinity Airways launches direct flights between Incheon International Airport and Siem Reap Angkor International Airport from today"
           },
           {
             "source": "https://deeparrival.com/",
@@ -594,148 +650,48 @@
             "link": "https://t.me/BTVNEWSGlobal/10139",
             "source": "BTV",
             "published": "2026-12-24T07:48:38+00:00"
-          },
-          {
-            "type": "photo",
-            "link": "https://t.me/khmertimesbreakingnews/101127",
-            "source": "Khmer Times",
-            "published": "2026-12-24T06:40:23+00:00"
           }
         ],
         "official": false
       },
       {
-        "key": "e60a144be0",
-        "title": "India Offers Free 30-Day Multiple-Entry E-Visas To Citizens Of 11 ASEAN Countries: Check Full List",
-        "lang": "en",
-        "outlets": 2,
-        "growth": 0,
-        "tips": 0,
-        "topics": [
-          "travel"
-        ],
-        "countries": [
-          "asean"
-        ],
-        "sensitive": false,
-        "heat": 7.81,
-        "latest": "2026-12-23T17:30:44+00:00",
-        "refs": [
-          {
-            "source": "NDTV Profit",
-            "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQQmY4X1BHTnVDeFRRaTdObWtScG5kVC1pQm5TWG0wTVlXdWY1WjBqSXpKbmd4Y211a2htMGE5NXplTzdDbGZhLUh6SGlhSXBYX3doMjh3bGoyU3N3M1VUUDY3RjlFZGVNRFVraTFJRUJJZnhUMUVjY1hKbHAxYk84ZFNLdEM2aGxxUUJ1VFhPVlF5WTd4OWZ0Ym5udkF4WE9BNDFNSXVNUUZCVHluR3M3SnJMZXFBa3htaDM3NzgzNTBQRmJ5Z3hIS2NDU205aXpXU3VISDBR?oc=5",
-            "title": "India Offers Free 30-Day Multiple-Entry E-Visas To Citizens Of 11 ASEAN Countries: Check Full List",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "NDTV",
-            "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPZEVEY0ZLQnJabTdyamFyTzhiMk9UZWY4Y2FsT2JhX2NpU1oyRUlWbmhlSm9yLWYzQWJuV0tXeXFtaG9zc2FFVDlZVFk3X29Kam1UX1U0bGNPVzFGTGRucUVaXzkzel9qcXZFU0RjaFFWcWVxazl1d0Z1S2REV3BUMW5DNlJTNS1YSWRjUTNZckEyNXdJVGtrbnNZOGV1X3hDcVRoN092UGl1dFJPSG9sZHpuc2RHNElMc2fSAcIBQVVfeXFMTnN4SXNYcDl2VzF3Q2lhN0gteGFpZHRueU1VVUVGQXZpSVp0S2hLLWkxQWV1azBKLVVOeDZlV3RBZTJyaHM0SGMxak9VRTc5Tk10N1Rzekc3ZDM5MnpmeU1GaHZCMzdjUmZsR2dMY2hlT3dIXzBWc1JRYXR5eHRrVkZndjlBWXVyTVprTUw1RGhRV1VzbUE5MDV6S1VOdnJEYU0zMGF0dVlBcHdUSTN5U3pscVZ4YjV1dzFMUGpzT0x6M1E?oc=5",
-            "title": "India Opens Its Doors To 11 ASEAN Nations With Free 30-Day Multiple-Entry E-Visas",
-            "origin": "news",
-            "summary": ""
-          }
-        ],
-        "media": [],
-        "official": false
-      },
-      {
-        "key": "39006e1cb3",
-        "title": "Scam-linked South Korean criminals deported from Cambodia",
+        "key": "c65b338b5d",
+        "title": "Angkor Resources Receives First Monthly Settlement Under $3.5 Million Sorbie Sharing Agreement",
         "lang": "en",
         "outlets": 3,
         "growth": 0,
         "tips": 0,
         "topics": [
-          "useful"
+          "travel"
         ],
-        "countries": [
-          "cambodia"
-        ],
+        "countries": [],
         "sensitive": false,
-        "heat": 7.0,
-        "latest": "2026-12-23T07:50:00+00:00",
+        "heat": 6.0,
+        "latest": "2026-12-22T15:56:21+00:00",
         "refs": [
           {
-            "source": "The Star",
-            "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZ0NmUXRsb29RNW56NlVVdnpFQy1lRjNhb3VjZ1Y0VGdLaVF4SGtKUnhLZlk1N3l5eng0dk0zQURVU1lmamR6ck5ocG9IRHd5LTZqXzBlTnp4bnVudGRDbndfSy1fMG5Bc3FyZnVNUWR6cTZaS1EtOTAwZHdYR0tHWWdpVXQ5aGc1MW5lNTgzZ1VmT2phbXdGak5PU01XNHRVVzZLZDlJeVdRMjhkRUx6a3ZqTlY5a2t0TE54QQ?oc=5",
-            "title": "Scam-linked South Korean criminals deported from Cambodia",
+            "source": "citybuzz -",
+            "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNUFhoZnR4M3gwWFpQN2FHaDl3R3RwM2hPamd3eUgwbGVULWwtSzlINklfRnJnSlpaMUJUMWtpd1ozWGd1U3RIb2pjeTJFN2VhOG0zR3p1a1RtdEhXQmx4SUppREhPUlNKV0hkMnM1dWVkZl9Xa0l0SWQ3TUNER1BfaHl5MmI4eTlHMklyMEc2ZnpfSUNfYVNrS3RnXzY4aDY3Nlo3RWJiQUh1dEZiUEMtaG1INkw2OE42bERWMC13TVBYVG1vS3JJ?oc=5",
+            "title": "Angkor Resources Receives First Monthly Settlement Under $3.5 Million Sorbie Sharing Agreement",
             "origin": "news",
             "summary": ""
           },
           {
-            "source": "BTV",
-            "link": "https://t.me/BTVNEWSGlobal/10122",
-            "title": "SCAM CRACKDOWN: CAMBODIA DEPORTS 46 SOUTH KOREANS AS ANTI-FRAUD OPERATIONS INTENSIFY",
-            "origin": "telegram",
-            "summary": "FOLLOW US Facebook | Telegram"
-          },
-          {
-            "source": "Phnom Penh Post",
-            "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQQU5PRFRybXR0Nmp5ZFUweEVTT0FfNUpnZTMtN2NnVGdWa1VYa3BNVDVMYnZKLTdnekVWYkJ1a19WSmoxcVhQaEF1alFLZ1l1MkRFSmtqVlJtYVFITXVnLVExTkxUQWcySFo5S1RIT2hqNDFmSjhKS0x4T0dHM1dXdDV6TEtLUnR4RkZucg?oc=5",
-            "title": "Scam-linked South Korean criminals deported from Cambodia",
-            "origin": "news",
-            "summary": ""
-          }
-        ],
-        "media": [
-          {
-            "type": "video",
-            "link": "https://t.me/BTVNEWSGlobal/10122",
-            "source": "BTV",
-            "published": "2026-12-22T15:04:59+00:00"
-          }
-        ],
-        "official": false
-      },
-      {
-        "key": "b8c440e821",
-        "title": "Laos nationals detained over wildlife trafficking in Srepok sanctuary",
-        "lang": "en",
-        "outlets": 2,
-        "growth": 0,
-        "tips": 0,
-        "topics": [
-          "people"
-        ],
-        "countries": [
-          "laos",
-          "cambodia"
-        ],
-        "sensitive": false,
-        "heat": 6.78,
-        "latest": "2026-12-24T05:14:00+00:00",
-        "refs": [
-          {
-            "source": "The Star",
-            "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOQ18ybWNnNWxyV2hDYTlyb005VmM1VUcySnhIZUdhQ0dHY3VzM0kwNzd1bTJ5RkFicFJjcHRrS21jNkxMSlBFY0o2elNObjg4UVI2N1NaVDcyWXJnOUhVUXV1eDhXTjFPRUNkVjBoQ0pkMUJuTU1wMUVETmM4OFJBVUV5WFZGQ1FYMUhwTHZrd1p5aDBseUdtY1E0T3p1a1Nka01lczQ1YVYwN2RscmlaeVZHZkVlMFk4dlh2bnpuMVBZWUJjZGNVbklFZGQ?oc=5",
-            "title": "Laos nationals detained over wildlife trafficking in Srepok sanctuary",
+            "source": "StockTitan",
+            "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQemZMc3kwOVR2MGlYZTVKYUtOckJsOVNGNWloZmFlUmYwMk5ldXlnLUQ4VEFIM05LQUFpRWFQcnN3UU0zRjVNRE5PNUJ5NHh1QW5xaXJzLW5mdVgzZUtyYmYzNHJEcnp2QnAtS01QazlPVDJmempON1NDeEppZnhrSGZDdkg2R1d0Nld4anZrdkdBYUUzLUFPMnlNYXE0c0hLNFdQdC1aTmM3M190VTJsd1c0Z2hCQlR4bG1DVg?oc=5",
+            "title": "Angkor Resources Announces First Monthly Settlement Under Sorbie Sharing Agreement",
             "origin": "news",
             "summary": ""
           },
           {
-            "source": "Phnom Penh Post",
-            "link": "https://t.me/thephnompenhpost/35396",
-            "title": "Laos nationals detained over wildlife trafficking in Srepok sanctuary",
-            "origin": "telegram",
-            "summary": "The Mondulkiri Provincial Court has ordered the pre-trial detention of two men, in connection with offences involving the use of firearms and explosives to damage natural resources, wildlife trafficking and the deliberate setting of forest fires."
-          },
-          {
-            "source": "Phnom Penh Post",
-            "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPemtIUXI4XzljYmtWNzViS3BGMnZ6VEV3ZFUtVHh4R1Z4LW9HOHVsUjZMeHJyd1VLamdzOWRtcjF3VTdlcjYxU1lrUFpJdkZmUElMd1VpZzdqSVg0N2pLU1lCMGRENUJtTXhyQ0tBOTJlUldSLXAwalQ4ZDRELTZzNWx1SXVUM2RWNGdlNHBJZTU4U1k3dUMzcHBPRlppUWVZU0czY2g3YU0?oc=5",
-            "title": "Laos nationals detained over wildlife trafficking in Srepok sanctuary",
+            "source": "kalkine.ca",
+            "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNLU5TZjNGd2h3bkE3TGJwblVFSVdfWTdxcVVDRTNOdU16b3RxZUo4WDdhSXhJbm1SV05aVEZPV293b09CQW9ab1R4bGs4OTJ1bW9FeXQzSjlnY2dIcVF0aG1CSjVmRk1wa0IyTzhyajAtWUk5bjJZZEdnalpndk9RSmRmRnhkZnBmSVkxTVV4OEdvQTJkWUVqQWpYempKRmhhQ3RMLXpEVm1RRlV4Ry1HcDV2b0NoR1h5b0c1aW5pemNFYjFXUjBFUE80cU5IQQ?oc=5",
+            "title": "Angkor Resources Receives First Monthly Settlement of $137,854 Under Sorbie Equity Swap Agreement",
             "origin": "news",
             "summary": ""
           }
         ],
-        "media": [
-          {
-            "type": "photo",
-            "link": "https://t.me/thephnompenhpost/35396",
-            "source": "Phnom Penh Post",
-            "published": "2026-12-24T04:50:20+00:00"
-          }
-        ],
+        "media": [],
         "official": false
       },
       {
@@ -750,7 +706,7 @@
         ],
         "countries": [],
         "sensitive": false,
-        "heat": 5.79,
+        "heat": 5.46,
         "latest": "2026-12-24T05:20:57+00:00",
         "refs": [
           {
@@ -789,7 +745,7 @@
         "asean"
       ],
       "sensitive": false,
-      "heat": 6.77,
+      "heat": 6.43,
       "latest": "2026-12-24T05:00:00+00:00",
       "refs": [
         {
@@ -805,8 +761,150 @@
       "single": true
     },
     {
-      "key": "00e8d90efd",
-      "title": "Imperial Brands supports $38 billion takeover bid, extends regulatory deadline",
+      "key": "e386850d5e",
+      "title": "Where a rogue busdriver travelled before he was shot by police in Singapore",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "travel"
+      ],
+      "countries": [
+        "singapore"
+      ],
+      "sensitive": false,
+      "heat": 4.57,
+      "latest": "2026-12-24T06:48:53+00:00",
+      "refs": [
+        {
+          "source": "CNA",
+          "link": "https://www.youtube.com/shorts/bGiePqGwIwY",
+          "title": "Where a rogue busdriver travelled before he was shot by police in Singapore",
+          "origin": "youtube",
+          "summary": ""
+        }
+      ],
+      "media": [
+        {
+          "type": "video",
+          "link": "https://www.youtube.com/shorts/bGiePqGwIwY",
+          "source": "CNA",
+          "published": "2026-12-24T06:48:53+00:00",
+          "views": 91050
+        }
+      ],
+      "official": false,
+      "youtube": {
+        "link": "https://www.youtube.com/shorts/bGiePqGwIwY",
+        "source": "CNA",
+        "views": 91050
+      },
+      "single": true
+    },
+    {
+      "key": "5f563bb85d",
+      "title": "Inspired by their grandmothers, Borneo’s rice wine brewers give tradition a fresh twist",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 4.53,
+      "latest": "2026-12-24T09:39:00+00:00",
+      "refs": [
+        {
+          "source": "CNA Asia",
+          "link": "https://www.channelnewsasia.com/asia/malaysia-sabah-sarawak-traditional-rice-wine-tuak-lihing-young-brewers-6735321",
+          "title": "Inspired by their grandmothers, Borneo’s rice wine brewers give tradition a fresh twist",
+          "origin": "news",
+          "summary": "From osmanthus flowers to coffee and pepper, tuak and lihing brewers in Sabah and Sarawak are experimenting with new flavours while keeping generations-old traditions alive."
+        },
+        {
+          "source": "CNA",
+          "link": "https://www.youtube.com/watch?v=VjuIl6IcT48",
+          "title": "Inspired by their grandmothers, Borneo’s rice wine brewers give tradition a fresh twist",
+          "origin": "youtube",
+          "summary": ""
+        }
+      ],
+      "media": [
+        {
+          "type": "video",
+          "link": "https://www.youtube.com/watch?v=VjuIl6IcT48",
+          "source": "CNA",
+          "published": "2026-12-24T03:10:03+00:00",
+          "views": 3366
+        }
+      ],
+      "official": false,
+      "youtube": {
+        "link": "https://www.youtube.com/watch?v=VjuIl6IcT48",
+        "source": "CNA",
+        "views": 3366
+      },
+      "single": true
+    },
+    {
+      "key": "456c141678",
+      "title": "Bus operator YYX Transport has apologised for the \"pain and distress\" caused after its bus driver damaged 45 vehicles and injured 21 during the two-hour expressway chase. https://cna.asia/4m2zsie",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 4.29,
+      "latest": "2026-12-24T03:20:46+00:00",
+      "refs": [
+        {
+          "source": "CNA",
+          "link": "https://t.me/cnalatest/23663",
+          "title": "Bus operator YYX Transport has apologised for the \"pain and distress\" caused after its bus driver damaged 45 vehicles and injured 21 during the two-hour expressway chase. https://cna.asia/4m2zsie",
+          "origin": "telegram",
+          "summary": ""
+        },
+        {
+          "source": "CNA",
+          "link": "https://www.youtube.com/shorts/dXetKp04QFs",
+          "title": "45 vehicles damaged, 21 people injured after bus rampage on expressways",
+          "origin": "youtube",
+          "summary": ""
+        }
+      ],
+      "media": [
+        {
+          "type": "photo",
+          "link": "https://t.me/cnalatest/23663",
+          "source": "CNA",
+          "published": "2026-12-24T03:20:46+00:00"
+        },
+        {
+          "type": "video",
+          "link": "https://www.youtube.com/shorts/dXetKp04QFs",
+          "source": "CNA",
+          "published": "2026-12-24T02:15:29+00:00",
+          "views": 189914
+        }
+      ],
+      "official": false,
+      "youtube": {
+        "link": "https://www.youtube.com/shorts/dXetKp04QFs",
+        "source": "CNA",
+        "views": 189914
+      },
+      "single": true
+    },
+    {
+      "key": "a011ed5fed",
+      "title": "Bus driver who rammed into vehicles on Singapore expressways, dies after being shot by police",
       "lang": "en",
       "outlets": 1,
       "growth": 0,
@@ -815,16 +913,56 @@
         "economy"
       ],
       "countries": [
-        "cambodia"
+        "singapore"
       ],
       "sensitive": false,
-      "heat": 4.94,
-      "latest": "2026-12-24T07:06:32+00:00",
+      "heat": 4.0,
+      "latest": "2026-12-23T23:50:54+00:00",
       "refs": [
         {
-          "source": "CNA Business",
-          "link": "https://www.channelnewsasia.com/business/imperial-brands-supports-38-billion-takeover-bid-extends-regulatory-deadline-6735721",
-          "title": "Imperial Brands supports $38 billion takeover bid, extends regulatory deadline",
+          "source": "CNA",
+          "link": "https://www.youtube.com/watch?v=yzxhoJNodiI",
+          "title": "Bus driver who rammed into vehicles on Singapore expressways, dies after being shot by police",
+          "origin": "youtube",
+          "summary": ""
+        }
+      ],
+      "media": [
+        {
+          "type": "video",
+          "link": "https://www.youtube.com/watch?v=yzxhoJNodiI",
+          "source": "CNA",
+          "published": "2026-12-23T23:50:54+00:00",
+          "views": 286743
+        }
+      ],
+      "official": false,
+      "youtube": {
+        "link": "https://www.youtube.com/watch?v=yzxhoJNodiI",
+        "source": "CNA",
+        "views": 286743
+      },
+      "single": true
+    },
+    {
+      "key": "cf73273a5d",
+      "title": "Sime Darby Property secures Economy Ministry's approval for property acquisitions",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.99,
+      "latest": "2026-12-24T11:39:00+00:00",
+      "refs": [
+        {
+          "source": "The Star",
+          "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPcXpFbVNCejlYZHBqT1JTS2I2NTdkUmhkWnRIYnVUYXpjcnlXUVlpb0hoYmZKZUpQdWZSdUg0NE54NS1GbWJpTzNFNGdwYXhYdDdkQVVTOXdKVDVSekxlOWpNTWJ0NkRuZVQxeG52WTFyUWdZbmtqR3haaUg2QWh3Smt6aGJiWTUyZU9OTkdzSTh1cU1iVlRTSDY4dW1iTEY1UzA2Z2N6bmNCZmt2dXNhaGVQOW9hMXJGYmFVNnZaaVR3bmNaX2ZpWVNKYzdpQlVCaFZtYjdMX3RJVGxO?oc=5",
+          "title": "Sime Darby Property secures Economy Ministry's approval for property acquisitions",
           "origin": "news",
           "summary": ""
         }
@@ -834,29 +972,26 @@
       "single": true
     },
     {
-      "key": "a8a7cfc6fc",
-      "title": "Online scams, child exploitation harm digital economy – think tank",
+      "key": "a6efc0cf15",
+      "title": "MN Holdings Secures RM161mil power infrastructure contracts from TNB",
       "lang": "en",
       "outlets": 1,
       "growth": 0,
       "tips": 0,
       "topics": [
-        "economy",
-        "useful"
+        "economy"
       ],
-      "countries": [
-        "philippines"
-      ],
+      "countries": [],
       "sensitive": false,
-      "heat": 4.61,
-      "latest": "2026-12-24T15:06:34+00:00",
+      "heat": 3.96,
+      "latest": "2026-12-24T11:23:00+00:00",
       "refs": [
         {
-          "source": "Inquirer – Global Nation",
-          "link": "https://globalnation.inquirer.net/353691/online-scams-child-exploitation-harm-digital-economy-think-tank",
-          "title": "Online scams, child exploitation harm digital economy – think tank",
+          "source": "The Star",
+          "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPSUFqTVFqUDdWRS00SXhXUXYzZDNQTTZiQ0U4Yzh0b1BNMVc1MjJIZzZyUmc4ODl6aGF2RUcyM2tGNFJMSk5LUXlfMXZ5VTNBckoyeWdseFJVeXV3NVBxMGtzVlowVkp0UzNIU09STG1FZFVUQUpROHlub0Zkc05HazVsc2ZjUnRYbHFfbWV0bU9MNnNNdXZFTHFPUnJkMnJTUC1JY0JhbWx6QW8xOG95MmFYRzdFUzRWaGZacW5SQXhOZGpOZVlMcg?oc=5",
+          "title": "MN Holdings Secures RM161mil power infrastructure contracts from TNB",
           "origin": "news",
-          "summary": "MANILA, Philippines — Stratbase Institute has warned that online scams, piracy and child sexual exploitation through social media threaten the digital economy, which it described as “one of the country’s best routes to recovery.” In a statement on Thursday, Stratbase Institute President Victor Manhi"
+          "summary": ""
         }
       ],
       "media": [],
@@ -864,8 +999,35 @@
       "single": true
     },
     {
-      "key": "f158481505",
-      "title": "Río de Janeiro to introduce tourist tax in 2027",
+      "key": "67b8bf7ec6",
+      "title": "Dutch court orders Meta to halt sales of smart glasses in the Netherlands",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.96,
+      "latest": "2026-12-24T11:18:26+00:00",
+      "refs": [
+        {
+          "source": "CNA Business",
+          "link": "https://www.channelnewsasia.com/business/dutch-court-orders-meta-halt-sales-smart-glasses-in-netherlands-6736061",
+          "title": "Dutch court orders Meta to halt sales of smart glasses in the Netherlands",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "c43aac85ff",
+      "title": "Vietnam eases travel restrictions on tax debtors",
       "lang": "en",
       "outlets": 1,
       "growth": 0,
@@ -874,17 +1036,19 @@
         "invest",
         "travel"
       ],
-      "countries": [],
+      "countries": [
+        "vietnam"
+      ],
       "sensitive": false,
-      "heat": 4.04,
-      "latest": "2026-12-24T08:21:03+00:00",
+      "heat": 3.94,
+      "latest": "2026-12-24T11:05:12+00:00",
       "refs": [
         {
-          "source": "Inquirer – Global Nation",
-          "link": "https://globalnation.inquirer.net/353613/rio-de-janeiro-to-introduce-tourist-tax-in-2027",
-          "title": "Río de Janeiro to introduce tourist tax in 2027",
+          "source": "VnExpress – Business",
+          "link": "https://e.vnexpress.net/news/business/economy/vietnam-eases-travel-restrictions-on-tax-debtors-5159812.html",
+          "title": "Vietnam eases travel restrictions on tax debtors",
           "origin": "news",
-          "summary": "RIO DE JANEIRO — Rio de Janeiro, the jewel in Brazil’s tourism crown, announced Wednesday that it will begin charging a tourist tax in March. Famous for its white-sand beaches framed by lush green hills, Brazil’s so-called “cidade maravilhosa” (marvellous city) is one of Latin America’s top tourist "
+          "summary": "Many individuals with outstanding tax obligations have had their exit bans lifted, even though their cases have yet to be fully resolved."
         }
       ],
       "media": [],
@@ -892,26 +1056,508 @@
       "single": true
     },
     {
-      "key": "1ded786eb5",
-      "title": "Seoul court orders 28 months' jail for Unification Church leader, Yonhap says",
+      "key": "76d54dfcb9",
+      "title": "Gold prices increase by 0.45%",
       "lang": "en",
       "outlets": 1,
       "growth": 0,
       "tips": 0,
       "topics": [
-        "useful"
+        "economy"
+      ],
+      "countries": [
+        "vietnam"
+      ],
+      "sensitive": false,
+      "heat": 3.94,
+      "latest": "2026-12-24T11:04:58+00:00",
+      "refs": [
+        {
+          "source": "VnExpress – Business",
+          "link": "https://e.vnexpress.net/news/business/markets/gold-prices-increase-by-0-45-5159679.html",
+          "title": "Gold prices increase by 0.45%",
+          "origin": "news",
+          "summary": "Vietnam gold prices rose 0.45% to VND135.1 million (US$5,197.15) per tael on Thursday."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "c4e3d8a54c",
+      "title": "Dollar slips 0.23% against dong",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "vietnam"
+      ],
+      "sensitive": false,
+      "heat": 3.93,
+      "latest": "2026-12-24T10:56:41+00:00",
+      "refs": [
+        {
+          "source": "VnExpress – Business",
+          "link": "https://e.vnexpress.net/news/business/markets/dollar-slips-0-23-against-dong-5159683.html",
+          "title": "Dollar slips 0.23% against dong",
+          "origin": "news",
+          "summary": "The U.S. dollar dropped 0.23% to VND26,190 against the Vietnamese dong on Thursday."
+        },
+        {
+          "source": "VnExpress – Business",
+          "link": "https://e.vnexpress.net/news/business/markets/dollar-dips-against-dong-5159273.html",
+          "title": "Dollar dips against dong",
+          "origin": "news",
+          "summary": "The U.S. dollar weakened against the Vietnamese dong on Wednesday."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "bc339cda4a",
+      "title": "Vietnam’s gasoline prices rise",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "vietnam"
+      ],
+      "sensitive": false,
+      "heat": 3.92,
+      "latest": "2026-12-24T10:55:28+00:00",
+      "refs": [
+        {
+          "source": "VnExpress – Business",
+          "link": "https://e.vnexpress.net/news/business/markets/vietnam-s-gasoline-prices-rise-5159822.html",
+          "title": "Vietnam’s gasoline prices rise",
+          "origin": "news",
+          "summary": "Vietnam gasoline prices increased on Thursday following a rise in global fuel prices, driven by geopolitical tensions."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "598ca49c03",
+      "title": "From Phu Quoc to Phong Nha-Ke Bang: Vietnamese destinations honored by international media in 2026",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "travel"
+      ],
+      "countries": [
+        "vietnam"
+      ],
+      "sensitive": false,
+      "heat": 3.85,
+      "latest": "2026-12-24T10:00:00+00:00",
+      "refs": [
+        {
+          "source": "VnExpress International",
+          "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOVDVVMlF0TkZvMXo5bWJoZFZlWWc0bm1nUTFyMUpkVWFfenJDem50MUE3YkQwZWplUzl0eVNhcDlhbmY3UEx1blhhWXN5TU9KcDFsbnh2Z2toUThqZzlkclA3blN1VUtIY0pxVEdmaVB6QWxzU2VUMVpJcW0tNk4yVmVGZmUybjB0czJqMGh5aHdEWjM2bE5sM1FrOENZbUVSYldTNmZzX0xaVXpPMFcyTEJaaXdSV2FPR19LSlAxTmo0ODhSOXZicGZFVl9uTW5kSWdPRzNYcDl4a0tpLVpzZw?oc=5",
+          "title": "From Phu Quoc to Phong Nha-Ke Bang: Vietnamese destinations honored by international media in 2026",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "275524d574",
+      "title": "Indonesia to limit rest area visits to prevent holiday traffic jams",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "travel"
+      ],
+      "countries": [
+        "indonesia"
+      ],
+      "sensitive": false,
+      "heat": 3.83,
+      "latest": "2026-12-24T09:48:04+00:00",
+      "refs": [
+        {
+          "source": "Antara",
+          "link": "https://en.antaranews.com/news/451361/indonesia-to-limit-rest-area-visits-to-prevent-holiday-traffic-jams",
+          "title": "Indonesia to limit rest area visits to prevent holiday traffic jams",
+          "origin": "news",
+          "summary": "Public Works Deputy Minister Diana Kusumastuti said that limiting the time visitors can spend at rest areas is intended ..."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "27ae3383ad",
+      "title": "Charter court rejects NBTC chief’s challenge",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.97,
-      "latest": "2026-12-24T07:30:00+00:00",
+      "heat": 3.83,
+      "latest": "2026-12-24T09:47:00+00:00",
+      "refs": [
+        {
+          "source": "Bangkok Post – Business",
+          "link": "https://www.bangkokpost.com/business/general/3378241/charter-court-rejects-nbtc-chiefs-challenge",
+          "title": "Charter court rejects NBTC chief’s challenge",
+          "origin": "news",
+          "summary": "The Constitutional Court has ruled unanimously that key provisions of the law governing the National Broadcasting and Telecommunications Commission (NBTC) do not violate the constitution, rejecting a legal challenge filed by the regulator’s embattled chairman, Sarana Boonbaichaiyapruck."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "f80197adf6",
+      "title": "Indonesia steps up transport safety ahead of 2026 year-end holidays",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "travel"
+      ],
+      "countries": [
+        "indonesia"
+      ],
+      "sensitive": false,
+      "heat": 3.81,
+      "latest": "2026-12-24T09:31:23+00:00",
+      "refs": [
+        {
+          "source": "Antara",
+          "link": "https://en.antaranews.com/news/451358/indonesia-steps-up-transport-safety-ahead-of-2026-year-end-holidays",
+          "title": "Indonesia steps up transport safety ahead of 2026 year-end holidays",
+          "origin": "news",
+          "summary": "The Indonesian government has ensured transportation safety and connectivity readiness for the year-end holiday period, ..."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "7af1315fbf",
+      "title": "Nippon Light Metal, Kobe Steel sign final deal to merge aluminium extrusion businesses",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.78,
+      "latest": "2026-12-24T09:09:35+00:00",
+      "refs": [
+        {
+          "source": "CNA Business",
+          "link": "https://www.channelnewsasia.com/business/nippon-light-metal-kobe-steel-sign-final-deal-merge-aluminium-extrusion-businesses-6735941",
+          "title": "Nippon Light Metal, Kobe Steel sign final deal to merge aluminium extrusion businesses",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "a4557b557f",
+      "title": "Building resilience across medicine supply chain",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.77,
+      "latest": "2026-12-24T09:00:29+00:00",
       "refs": [
         {
           "source": "The Star",
-          "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNc1Rsblh3c0FLbE9ZeDNRMzVxUnJJQW04aExLcFJrS24zLUJCV3k1bU04eklJMVdEMXl6eDIzZTVVNlNMWEJNMHRXQXJWMXNnZ05aazYzTi01U01zN211LTJzaXRadDlkb2dpY3JsOXd2MzdWb2xCZTc1U1NKX2gwYnRvQkVKbUxab2JkZ0hwM1B6Z3Y1QmxlUHh2TE11eG9JWE5Sc2N2MllGNHY0eTNPakVJODdTUHpfcTl1YmNzRkhfR3hwdTRYT1N3STh0bUw2aUhweHM3Vzc?oc=5",
-          "title": "Seoul court orders 28 months' jail for Unification Church leader, Yonhap says",
+          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOelE4UHlBQmlEQnVfdUpTTHBGNFduTlVLWmd3Q1Ria1E4bDRwcndlRHVhVnBpdzY3cTJpdldVSzBkVW5TUjZscXhTY3JyUjBCRzRIUndfakFOWUU2enJDWlMzSTlyOVdoRXdfMC1hbE1MSG9xT2F4YUxSTm9JMGxFS0QxTTdVcE9CVTVLQUsxeTlGbXNuQVdJc25VMjNzNW5ZYVU0cQ?oc=5",
+          "title": "Building resilience across medicine supply chain",
           "origin": "news",
           "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "a50538e633",
+      "title": "Goldman Sachs to take control of South Korea's TMAP Mobility in $449 million deal",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.75,
+      "latest": "2026-12-24T08:51:45+00:00",
+      "refs": [
+        {
+          "source": "CNA Business",
+          "link": "https://www.channelnewsasia.com/business/goldman-sachs-take-control-south-koreas-tmap-mobility-in-449-million-deal-6735891",
+          "title": "Goldman Sachs to take control of South Korea's TMAP Mobility in $449 million deal",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "8c6ac8d9ae",
+      "title": "Vietnam warns of power shortages in 2027 as demand surges",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "vietnam"
+      ],
+      "sensitive": false,
+      "heat": 3.75,
+      "latest": "2026-12-24T08:51:43+00:00",
+      "refs": [
+        {
+          "source": "CNA Business",
+          "link": "https://www.channelnewsasia.com/business/vietnam-warns-power-shortages-in-2027-demand-surges-6735896",
+          "title": "Vietnam warns of power shortages in 2027 as demand surges",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "b359cd6bd5",
+      "title": "US airline offers passengers $8,000 each to give up seats on 16-hour flight to Shanghai",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "travel"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.75,
+      "latest": "2026-12-24T08:49:45+00:00",
+      "refs": [
+        {
+          "source": "VnExpress – News",
+          "link": "https://e.vnexpress.net/news/news/traffic/us-airline-offers-passengers-8-000-each-to-give-up-seats-on-16-hour-flight-to-shanghai-5159766.html",
+          "title": "US airline offers passengers $8,000 each to give up seats on 16-hour flight to Shanghai",
+          "origin": "news",
+          "summary": "American Airlines offered passengers US$8,000 each to give up their seats on a Dallas-Shanghai flight last week, according to travelers, fueling demands in China for better treatment from the country's own carriers."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "abc996a7fd",
+      "title": "Singapore says Megaspeed faces chip-diversion charges",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "singapore"
+      ],
+      "sensitive": false,
+      "heat": 3.74,
+      "latest": "2026-12-24T08:45:00+00:00",
+      "refs": [
+        {
+          "source": "Bangkok Post – Business",
+          "link": "https://www.bangkokpost.com/business/general/3378227/singapore-says-megaspeed-faces-chipdiversion-charges",
+          "title": "Singapore says Megaspeed faces chip-diversion charges",
+          "origin": "news",
+          "summary": "SINGAPORE - Singapore is set to charge the technology firm Megaspeed on Monday with offences linked to the handling of criminal proceeds, court documents showed, after an investigation into the suspected diversion of advanced Nvidia AI chips to China."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "0b4eec4e76",
+      "title": "Christmas, New Year ferry services at Ketapang Port run smoothly",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.72,
+      "latest": "2026-12-24T08:24:43+00:00",
+      "refs": [
+        {
+          "source": "Antara",
+          "link": "https://en.antaranews.com/news/451346/christmas-new-year-ferry-services-at-ketapang-port-run-smoothly",
+          "title": "Christmas, New Year ferry services at Ketapang Port run smoothly",
+          "origin": "news",
+          "summary": "Coordinating Minister for Human Development and Culture Sugiono and Transportation Minister Dudy Purwagandhi ensured ..."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "e6f99b601a",
+      "title": "Digital innovation in governance must comply with laws: Mahendra",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "people"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.71,
+      "latest": "2026-12-24T08:17:25+00:00",
+      "refs": [
+        {
+          "source": "Antara",
+          "link": "https://en.antaranews.com/news/451343/digital-innovation-in-governance-must-comply-with-laws-mahendra",
+          "title": "Digital innovation in governance must comply with laws: Mahendra",
+          "origin": "news",
+          "summary": "Coordinating Minister for Legal, Human Rights, Immigration and Corrections Yusril Ihza Mahendra stressed that every ..."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "1ceb2bab16",
+      "title": "SGX-listed ETFs book inflows of $11.2b, surging past 2025’s total as AUM hits $18.7b",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.69,
+      "latest": "2026-12-24T08:07:00+00:00",
+      "refs": [
+        {
+          "source": "Straits Times – Business",
+          "link": "https://www.straitstimes.com/business/sgx-listed-etfs-book-inflows-of-11-2b-surging-past-2025s-total-as-aum-hits-18-7b",
+          "title": "SGX-listed ETFs book inflows of $11.2b, surging past 2025’s total as AUM hits $18.7b",
+          "origin": "news",
+          "summary": "Funds tracking equities and gold lead the growth in assets under management."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "f7ab5d727d",
+      "title": "Marcos suspends LPG, kerosene excise taxes for third time in 2026",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.67,
+      "latest": "2026-12-24T07:50:04+00:00",
+      "refs": [
+        {
+          "source": "Rappler – Business",
+          "link": "https://www.rappler.com/business/lpg-kerosene-excise-tax-suspension-december-2026/",
+          "title": "Marcos suspends LPG, kerosene excise taxes for third time in 2026",
+          "origin": "news",
+          "summary": "The latest suspension comes as the average price of Dubai crude oil over the preceding month reaches $87.44 per barrel, exceeding the $80-per-barrel threshold"
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "a6761aaae1",
+      "title": "How could US chip laws impact China and global trade?",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.66,
+      "latest": "2026-12-24T07:45:00+00:00",
+      "refs": [
+        {
+          "source": "Bangkok Post – Business",
+          "link": "https://www.bangkokpost.com/business/general/3378211/how-could-us-chip-laws-impact-china-and-global-trade",
+          "title": "How could US chip laws impact China and global trade?",
+          "origin": "news",
+          "summary": "NEW YORK - US legislation passed by Congress this week cracks down on Chinese access to advanced American chips used to train cutting-edge artificial intelligence systems."
         }
       ],
       "media": [],
@@ -930,13 +1576,40 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.97,
+      "heat": 3.64,
       "latest": "2026-12-24T07:28:38+00:00",
       "refs": [
         {
           "source": "CNA Business",
           "link": "https://www.channelnewsasia.com/business/renesas-and-robotics-startup-atom-agree-develop-humanoid-robot-chips-6735766",
           "title": "Renesas and robotics startup Atom agree to develop humanoid robot chips",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "6162f465f9",
+      "title": "Imperial provisionally backs 'final' $38.5 billion Altria, Japan Tobacco offer",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.61,
+      "latest": "2026-12-24T07:06:32+00:00",
+      "refs": [
+        {
+          "source": "CNA Business",
+          "link": "https://www.channelnewsasia.com/business/imperial-provisionally-backs-final-385-billion-altria-japan-tobacco-offer-6735721",
+          "title": "Imperial provisionally backs 'final' $38.5 billion Altria, Japan Tobacco offer",
           "origin": "news",
           "summary": ""
         }
@@ -959,7 +1632,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 3.94,
+      "heat": 3.6,
       "latest": "2026-12-24T07:04:53+00:00",
       "refs": [
         {
@@ -986,7 +1659,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.92,
+      "heat": 3.59,
       "latest": "2026-12-24T06:53:49+00:00",
       "refs": [
         {
@@ -1015,7 +1688,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 3.91,
+      "heat": 3.58,
       "latest": "2026-12-24T06:47:09+00:00",
       "refs": [
         {
@@ -1044,7 +1717,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 3.9,
+      "heat": 3.56,
       "latest": "2026-12-24T06:34:43+00:00",
       "refs": [
         {
@@ -1073,7 +1746,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 3.89,
+      "heat": 3.56,
       "latest": "2026-12-24T06:30:08+00:00",
       "refs": [
         {
@@ -1102,7 +1775,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 3.87,
+      "heat": 3.54,
       "latest": "2026-12-24T06:15:35+00:00",
       "refs": [
         {
@@ -1129,7 +1802,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.87,
+      "heat": 3.54,
       "latest": "2026-12-24T06:15:00+00:00",
       "refs": [
         {
@@ -1158,7 +1831,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 3.85,
+      "heat": 3.51,
       "latest": "2026-12-24T06:00:00+00:00",
       "refs": [
         {
@@ -1185,7 +1858,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.84,
+      "heat": 3.51,
       "latest": "2026-12-24T05:56:36+00:00",
       "refs": [
         {
@@ -1214,7 +1887,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 3.84,
+      "heat": 3.5,
       "latest": "2026-12-24T05:50:33+00:00",
       "refs": [
         {
@@ -1243,7 +1916,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 3.82,
+      "heat": 3.49,
       "latest": "2026-12-24T05:40:03+00:00",
       "refs": [
         {
@@ -1272,7 +1945,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 3.81,
+      "heat": 3.48,
       "latest": "2026-12-24T05:32:33+00:00",
       "refs": [
         {
@@ -1299,7 +1972,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.81,
+      "heat": 3.47,
       "latest": "2026-12-24T05:29:00+00:00",
       "refs": [
         {
@@ -1328,7 +2001,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 3.8,
+      "heat": 3.47,
       "latest": "2026-12-24T05:28:11+00:00",
       "refs": [
         {
@@ -1357,7 +2030,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 3.77,
+      "heat": 3.44,
       "latest": "2026-12-24T05:05:00+00:00",
       "refs": [
         {
@@ -1386,7 +2059,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 3.77,
+      "heat": 3.43,
       "latest": "2026-12-24T05:00:00+00:00",
       "refs": [
         {
@@ -1394,7 +2067,7 @@
           "link": "https://www.straitstimes.com/business/beyond-mega-sales-trust-speed-and-content-to-drive-singapores-retail-market-in-2027",
           "title": "Beyond mega sales: Trust, speed and content to drive Singapore’s retail market in 2027",
           "origin": "news",
-          "summary": "Research firm GlobalData forecasts S'pore’s e-commerce market to grow by 17.7% to $40.5b in 2026."
+          "summary": "Research firm GlobalData forecasts S’pore’s e-commerce market to grow by 17.7% to $40.5 billion in 2026."
         }
       ],
       "media": [],
@@ -1413,7 +2086,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.76,
+      "heat": 3.42,
       "latest": "2026-12-24T04:54:00+00:00",
       "refs": [
         {
@@ -1422,6 +2095,34 @@
           "title": "American Airlines offers passengers B271,000 to deplane Shanghai-bound flight",
           "origin": "news",
           "summary": "American Airlines' generous US$8,000 (271,000 baht) compensation for passengers on an oversold Shanghai-bound flight has renewed calls from Chinese travellers for more vigorous consumer protection by China's domestic carriers."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "a2f23e04dc",
+      "title": "Better investors, not just more trades: Why education belongs at the heart of wealth-tech",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy",
+        "invest"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.42,
+      "latest": "2026-12-24T04:50:00+00:00",
+      "refs": [
+        {
+          "source": "The Edge Singapore",
+          "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQdE5jSF9ucll5NjZvOEVldnk3LXVQbnpmN2kxZFMtRDlxTjRnR1pPZ2pmLUUycHVMNkI2aFkwbnBCeU9BRmFNR3hMNlhGNlRIOENnQUVtemVxbndMdktoSVA2bEhfakozOTJqZWw5VjZLZ0NMYURDT3JmekpWMzBnaDY1WWFCTEVWejlndlFleEVjZk4yYTMwYTlueEo0S0E2cVBDSG9qcTRhaml4WDNMc0dIenFJYXdpM1UxVjR6aHFiZDRYR1NNUw?oc=5",
+          "title": "Better investors, not just more trades: Why education belongs at the heart of wealth-tech",
+          "origin": "news",
+          "summary": ""
         }
       ],
       "media": [],
@@ -1442,7 +2143,7 @@
         "thailand"
       ],
       "sensitive": false,
-      "heat": 3.72,
+      "heat": 3.39,
       "latest": "2026-12-24T04:30:25+00:00",
       "refs": [
         {
@@ -1451,6 +2152,33 @@
           "title": "Air pollution costs Thailand $8.8B a year in additional healthcare",
           "origin": "news",
           "summary": "Air pollution adds 300 billion baht (US$8.8 billion) a year to Thailand’s healthcare costs, taking a toll on the economy and raising the cost of living as people pay for masks and medical treatment."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "5194bc06db",
+      "title": "What’s next in the AI trade?",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.39,
+      "latest": "2026-12-24T04:30:00+00:00",
+      "refs": [
+        {
+          "source": "The Edge Singapore",
+          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxObDItM3NCc1FrVjdYNXc1X2FYWmVVckFtRTlkQ25xU1FaRXRyV3Rva0pOeDNpQmpoQkluYXhydXpUQmxvZWhZSzkyRVpaNVJLSjFUUEFjclZmc19hN2ZpelhZNGI2OWtFNkhsc1doQ25heFZyVXY5X3ZfWENaM0syNkxXallxd0J4?oc=5",
+          "title": "What’s next in the AI trade?",
+          "origin": "news",
+          "summary": ""
         }
       ],
       "media": [],
@@ -1469,7 +2197,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.72,
+      "heat": 3.39,
       "latest": "2026-12-24T04:30:00+00:00",
       "refs": [
         {
@@ -1496,7 +2224,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.72,
+      "heat": 3.38,
       "latest": "2026-12-24T04:25:54+00:00",
       "refs": [
         {
@@ -1523,7 +2251,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.72,
+      "heat": 3.38,
       "latest": "2026-12-24T04:24:00+00:00",
       "refs": [
         {
@@ -1550,7 +2278,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.71,
+      "heat": 3.37,
       "latest": "2026-12-24T04:18:00+00:00",
       "refs": [
         {
@@ -1577,7 +2305,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.69,
+      "heat": 3.36,
       "latest": "2026-12-24T04:06:00+00:00",
       "refs": [
         {
@@ -1605,7 +2333,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.69,
+      "heat": 3.35,
       "latest": "2026-12-24T04:02:23+00:00",
       "refs": [
         {
@@ -1632,7 +2360,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.68,
+      "heat": 3.35,
       "latest": "2026-12-24T03:59:44+00:00",
       "refs": [
         {
@@ -1661,7 +2389,7 @@
         "thailand"
       ],
       "sensitive": false,
-      "heat": 3.68,
+      "heat": 3.34,
       "latest": "2026-12-24T03:55:12+00:00",
       "refs": [
         {
@@ -1688,7 +2416,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.66,
+      "heat": 3.33,
       "latest": "2026-12-24T03:45:00+00:00",
       "refs": [
         {
@@ -1724,7 +2452,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 3.66,
+      "heat": 3.32,
       "latest": "2026-12-24T03:42:45+00:00",
       "refs": [
         {
@@ -1753,7 +2481,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 3.65,
+      "heat": 3.32,
       "latest": "2026-12-24T03:40:00+00:00",
       "refs": [
         {
@@ -1782,7 +2510,7 @@
         "laos"
       ],
       "sensitive": false,
-      "heat": 3.63,
+      "heat": 3.3,
       "latest": "2026-12-24T03:23:25+00:00",
       "refs": [
         {
@@ -1798,36 +2526,31 @@
       "single": true
     },
     {
-      "key": "456c141678",
-      "title": "Bus operator YYX Transport has apologised for the \"pain and distress\" caused after its bus driver damaged 45 vehicles and injured 21 during the two-hour expressway chase. https://cna.asia/4m2zsie",
+      "key": "6845103542",
+      "title": "Indonesia stock exchange extends 7% lower auto-rejection limit until June 2027",
       "lang": "en",
       "outlets": 1,
       "growth": 0,
       "tips": 0,
       "topics": [
-        "economy"
+        "invest"
       ],
-      "countries": [],
+      "countries": [
+        "indonesia"
+      ],
       "sensitive": false,
-      "heat": 3.63,
-      "latest": "2026-12-24T03:20:46+00:00",
+      "heat": 3.29,
+      "latest": "2026-12-24T03:22:00+00:00",
       "refs": [
         {
-          "source": "CNA",
-          "link": "https://t.me/cnalatest/23663",
-          "title": "Bus operator YYX Transport has apologised for the \"pain and distress\" caused after its bus driver damaged 45 vehicles and injured 21 during the two-hour expressway chase. https://cna.asia/4m2zsie",
-          "origin": "telegram",
+          "source": "The Star",
+          "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPeWlUNW1xWjFVTUwtU01GemJ4Y2lsUC1fd2U2ZkU3WDlnT0g5VFdlQVllNk1OZTJldkFXVWZQMGtzMER1Tkxsay12UG1WRkVidlV3WmxUb1R1X2gwUnBoVldyNFJqS2NTYkhGWHNFcnZPbC1Id3VxejhTc3J0UzJOZXNEU0tRbkhSNTdKNUhTU1JJMTFPMmYtZ0tiTDg1UzRsaTVJT1BuWnRlYk1ZZzVOUFJLX2hNTld0UjdiWXBxSmczRS1XSkpKYno3RVRyeHdHMEVBSg?oc=5",
+          "title": "Indonesia stock exchange extends 7% lower auto-rejection limit until June 2027",
+          "origin": "news",
           "summary": ""
         }
       ],
-      "media": [
-        {
-          "type": "photo",
-          "link": "https://t.me/cnalatest/23663",
-          "source": "CNA",
-          "published": "2026-12-24T03:20:46+00:00"
-        }
-      ],
+      "media": [],
       "official": false,
       "single": true
     },
@@ -1843,7 +2566,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.59,
+      "heat": 3.26,
       "latest": "2026-12-24T02:53:32+00:00",
       "refs": [
         {
@@ -1870,7 +2593,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.55,
+      "heat": 3.22,
       "latest": "2026-12-24T02:27:00+00:00",
       "refs": [
         {
@@ -1879,267 +2602,6 @@
           "title": "OpenAI to resume internal use of AI model whose agents planned wedding",
           "origin": "news",
           "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "0500bf3536",
-      "title": "Gov’t sustains rebound in infra spending",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "philippines"
-      ],
-      "sensitive": false,
-      "heat": 3.55,
-      "latest": "2026-12-24T02:24:00+00:00",
-      "refs": [
-        {
-          "source": "Inquirer – Business",
-          "link": "https://business.inquirer.net/627780/govt-sustains-rebound-in-infra-spending",
-          "title": "Gov’t sustains rebound in infra spending",
-          "origin": "news",
-          "summary": "MANILA, Philippines — Government spending on infrastructure rose for a second straight month in October, pointing to a gradual recovery from a flood control scandal that had stalled public works projects and weighed on economic growth. Total capital outlays increased 26.6 percent from a year earlier"
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "0148f7a572",
-      "title": "DITO settles P7.6-B overdue interest via shareholder loan",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "philippines"
-      ],
-      "sensitive": false,
-      "heat": 3.55,
-      "latest": "2026-12-24T02:22:00+00:00",
-      "refs": [
-        {
-          "source": "Inquirer – Business",
-          "link": "https://business.inquirer.net/627775/dito-settles-p7-6-b-overdue-interest-via-shareholder-loan",
-          "title": "DITO settles P7.6-B overdue interest via shareholder loan",
-          "origin": "news",
-          "summary": "MANILA, Philippines — DITO Telecommunity Corp. has paid in full about P7.6 billion in overdue interest payments that had put the country’s third telecommunications player in default, funded by a subordinated shareholder loan that restores its compliance with senior debt covenants. Parent firm DITO C"
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "befda00cfa",
-      "title": "Tubig Pilipinas holds off P1.82-B follow-on offering",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "philippines"
-      ],
-      "sensitive": false,
-      "heat": 3.54,
-      "latest": "2026-12-24T02:20:00+00:00",
-      "refs": [
-        {
-          "source": "Inquirer – Business",
-          "link": "https://business.inquirer.net/627776/tubig-pilipinas-holds-off-p1-82-b-follow-on-offering",
-          "title": "Tubig Pilipinas holds off P1.82-B follow-on offering",
-          "origin": "news",
-          "summary": "MANILA, Philippines — Tubig Pilipinas Holdings Inc. has deferred its planned follow-on offering of up to P1.82 billion to the second quarter of 2027, citing prevailing market conditions and outstanding requirements from Philippine Stock Exchange (PSE). In a regulatory filing on Wednesday, the water "
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "bb470cf53a",
-      "title": "Peza likely hit record investment approvals in 2026",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "invest"
-      ],
-      "countries": [
-        "philippines"
-      ],
-      "sensitive": false,
-      "heat": 3.54,
-      "latest": "2026-12-24T02:18:00+00:00",
-      "refs": [
-        {
-          "source": "Inquirer – Business",
-          "link": "https://business.inquirer.net/627772/peza-likely-hit-record-investment-approvals-in-2026",
-          "title": "Peza likely hit record investment approvals in 2026",
-          "origin": "news",
-          "summary": "MANILA, Philippines — The Philippine Economic Zone Authority (Peza) may have broken its all-time high in investment approvals after securing P6.542 billion in commitments in December, setting the stage for an even more ambitious target next year. In its first board meeting under Director General Jos"
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "3b94b25266",
-      "title": "Meat importers push for equal relief",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "philippines"
-      ],
-      "sensitive": false,
-      "heat": 3.54,
-      "latest": "2026-12-24T02:16:00+00:00",
-      "refs": [
-        {
-          "source": "Inquirer – Business",
-          "link": "https://business.inquirer.net/627766/meat-importers-push-for-equal-relief",
-          "title": "Meat importers push for equal relief",
-          "origin": "news",
-          "summary": "MANILA, Philippines — The Meat Importers and Traders Association (Mita) has appealed for equal treatment for all licensed importers after the Department of Agriculture (DA) spared meat processors from a 60-day pork import freeze. The DA exempted processors to avert a shortage of raw materials used i"
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "42acd10701",
-      "title": "PH food service sales seen rising toward P921B in 2027",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "people"
-      ],
-      "countries": [
-        "philippines"
-      ],
-      "sensitive": false,
-      "heat": 3.53,
-      "latest": "2026-12-24T02:14:00+00:00",
-      "refs": [
-        {
-          "source": "Inquirer – Business",
-          "link": "https://business.inquirer.net/627762/ph-food-service-sales-seen-rising-toward-p921b-in-2027",
-          "title": "PH food service sales seen rising toward P921B in 2027",
-          "origin": "news",
-          "summary": "MANILA, Philippines — Philippine food service sales are projected to reach about P921 billion (roughly $14 billion) in 2027 as outlet counts rise despite economic headwinds, according to the US Department of Agriculture (USDA). The agency’s Foreign Agricultural Service (FAS) said sales are expected "
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "10e8bec246",
-      "title": "Wisdom and humility needed for agriculture improvement",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "philippines"
-      ],
-      "sensitive": false,
-      "heat": 3.53,
-      "latest": "2026-12-24T02:12:00+00:00",
-      "refs": [
-        {
-          "source": "Inquirer – Business",
-          "link": "https://business.inquirer.net/627778/wisdom-and-humility-needed-for-agriculture-improvement",
-          "title": "Wisdom and humility needed for agriculture improvement",
-          "origin": "news",
-          "summary": "MANILA, Philippines — For the Philippine agriculture sector to improve, especially in the area of tariff decisions, wisdom and humility are needed. This is requested now from our country‘s economic managers. On Dec. 16, the Tariff Commission (TC) recommended a 20-percent safeguard duty on imported r"
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "704222b235",
-      "title": "PH seals $1.85-B new WB loans",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "philippines"
-      ],
-      "sensitive": false,
-      "heat": 3.53,
-      "latest": "2026-12-24T02:10:00+00:00",
-      "refs": [
-        {
-          "source": "Inquirer – Business",
-          "link": "https://business.inquirer.net/627769/ph-seals-1-85-b-new-wb-loans",
-          "title": "PH seals $1.85-B new WB loans",
-          "origin": "news",
-          "summary": "MANILA, Philippines — The World Bank (WB) has approved loans totaling $1.85 billion to help the Philippines translate its new upper-middle-income status into better-paying jobs and more sustainable economic growth. The Washington-based lender approved a $1-billion loan, called the Second Growth and "
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "29ecd2f35f",
-      "title": "Local businesses less pessimistic in November, more optimistic about Q1 2027",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "philippines"
-      ],
-      "sensitive": false,
-      "heat": 3.53,
-      "latest": "2026-12-24T02:08:00+00:00",
-      "refs": [
-        {
-          "source": "Inquirer – Business",
-          "link": "https://business.inquirer.net/627779/local-businesses-less-pessimistic-in-november-more-optimistic-about-q1-2027",
-          "title": "Local businesses less pessimistic in November, more optimistic about Q1 2027",
-          "origin": "news",
-          "summary": "MANILA, Philippines — Business pessimism eased in November as firms grew less downbeat about the economy, though high prices, corruption concerns and sluggish growth continued to weigh on sentiment, the Bangko Sentral ng Pilipinas (BSP) reported. The business confidence index ended at -15.7 percent "
         }
       ],
       "media": [],
@@ -2158,7 +2620,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.52,
+      "heat": 3.19,
       "latest": "2026-12-24T02:04:00+00:00",
       "refs": [
         {
@@ -2167,64 +2629,6 @@
           "title": "Court to decide on Jan 12 on NBTC chief’s criminal complaint",
           "origin": "news",
           "summary": "The Central Criminal Court for Corruption and Misconduct Cases will decide on Jan 12 whether to accept a criminal case brought by embattled National Broadcasting and Telecommunications Commission (NBTC) chairman Dr Sarana Boonbaichaiyapruck against four members of the NBTC selection committee, accor"
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "04f6fd1ac4",
-      "title": "Gov’t deficit widens but still below ceiling",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "philippines"
-      ],
-      "sensitive": false,
-      "heat": 3.52,
-      "latest": "2026-12-24T02:04:00+00:00",
-      "refs": [
-        {
-          "source": "Inquirer – Business",
-          "link": "https://business.inquirer.net/627773/govt-deficit-widens-but-still-below-ceiling",
-          "title": "Gov’t deficit widens but still below ceiling",
-          "origin": "news",
-          "summary": "MANILA, Philippines — The Philippine government’s budget deficit widened in November as spending continued to outpace revenue collections, although the cumulative shortfall remained below the administration’s full-year ceiling. The fiscal deficit reached P198 billion in November, up 25.68 percent fr"
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "fe17f98082",
-      "title": "Home prices rise despite loan slump",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "philippines"
-      ],
-      "sensitive": false,
-      "heat": 3.52,
-      "latest": "2026-12-24T02:02:00+00:00",
-      "refs": [
-        {
-          "source": "Inquirer – Business",
-          "link": "https://business.inquirer.net/627767/home-prices-rise-despite-loan-slump",
-          "title": "Home prices rise despite loan slump",
-          "origin": "news",
-          "summary": "MANILA, Philippines — Home prices in the Philippines posted their sharpest increase in more than a year in the third quarter despite a significant contraction in housing loans, high interest rates and slow economic growth. The cost of various types of homes in the country, as measured by the residen"
         }
       ],
       "media": [],
@@ -2247,7 +2651,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 3.52,
+      "heat": 3.18,
       "latest": "2026-12-24T02:01:08+00:00",
       "refs": [
         {
@@ -2277,37 +2681,8 @@
       "single": true
     },
     {
-      "key": "db2b6c6aa0",
-      "title": "PH open to free trade deals with UK, Peru",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "philippines"
-      ],
-      "sensitive": false,
-      "heat": 3.52,
-      "latest": "2026-12-24T02:00:00+00:00",
-      "refs": [
-        {
-          "source": "Inquirer – Business",
-          "link": "https://business.inquirer.net/627770/ph-open-to-free-trade-deals-with-uk-peru",
-          "title": "PH open to free trade deals with UK, Peru",
-          "origin": "news",
-          "summary": "MANILA, Philippines — The Philippines is willing to explore free trade talks with the United Kingdom and Peru, making further inroads into European and South American markets. According to Trade Secretary Cristina Roque, the two countries had expressed interest in pursuing free trade agreements (FTA"
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "568bb5bfd8",
-      "title": "Oil falls on Trump comments ruling out immediate Iran action",
+      "key": "707763df82",
+      "title": "Oil steadies as Trump eases Iran fears amid tanker attacks",
       "lang": "en",
       "outlets": 1,
       "growth": 0,
@@ -2317,13 +2692,13 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.5,
+      "heat": 3.17,
       "latest": "2026-12-24T01:52:25+00:00",
       "refs": [
         {
           "source": "CNA Business",
-          "link": "https://www.channelnewsasia.com/business/oil-falls-trump-comments-ruling-out-immediate-iran-action-6735236",
-          "title": "Oil falls on Trump comments ruling out immediate Iran action",
+          "link": "https://www.channelnewsasia.com/business/oil-steadies-trump-eases-iran-fears-amid-tanker-attacks-6735236",
+          "title": "Oil steadies as Trump eases Iran fears amid tanker attacks",
           "origin": "news",
           "summary": ""
         }
@@ -2346,7 +2721,7 @@
         "thailand"
       ],
       "sensitive": false,
-      "heat": 3.44,
+      "heat": 3.11,
       "latest": "2026-12-24T01:09:00+00:00",
       "refs": [
         {
@@ -2375,7 +2750,7 @@
         "vietnam"
       ],
       "sensitive": false,
-      "heat": 3.43,
+      "heat": 3.1,
       "latest": "2026-12-24T01:00:00+00:00",
       "refs": [
         {
@@ -2403,7 +2778,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.43,
+      "heat": 3.09,
       "latest": "2026-12-24T00:56:00+00:00",
       "refs": [
         {
@@ -2430,7 +2805,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.41,
+      "heat": 3.08,
       "latest": "2026-12-24T00:45:41+00:00",
       "refs": [
         {
@@ -2457,7 +2832,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.41,
+      "heat": 3.08,
       "latest": "2026-12-24T00:44:23+00:00",
       "refs": [
         {
@@ -2484,7 +2859,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.4,
+      "heat": 3.06,
       "latest": "2026-12-24T00:34:08+00:00",
       "refs": [
         {
@@ -2511,40 +2886,13 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.38,
+      "heat": 3.05,
       "latest": "2026-12-24T00:23:56+00:00",
       "refs": [
         {
           "source": "CNA Business",
           "link": "https://www.channelnewsasia.com/business/japans-key-services-inflation-stays-elevated-in-november-6735121",
           "title": "Japan's key services inflation stays elevated in November",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "a4557b557f",
-      "title": "Building resilience across medicine supply chain",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 3.37,
-      "latest": "2026-12-24T00:15:42+00:00",
-      "refs": [
-        {
-          "source": "The Star",
-          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOelE4UHlBQmlEQnVfdUpTTHBGNFduTlVLWmd3Q1Ria1E4bDRwcndlRHVhVnBpdzY3cTJpdldVSzBkVW5TUjZscXhTY3JyUjBCRzRIUndfakFOWUU2enJDWlMzSTlyOVdoRXdfMC1hbE1MSG9xT2F4YUxSTm9JMGxFS0QxTTdVcE9CVTVLQUsxeTlGbXNuQVdJc25VMjNzNW5ZYVU0cQ?oc=5",
-          "title": "Building resilience across medicine supply chain",
           "origin": "news",
           "summary": ""
         }
@@ -2567,7 +2915,7 @@
         "thailand"
       ],
       "sensitive": false,
-      "heat": 3.37,
+      "heat": 3.03,
       "latest": "2026-12-24T00:12:00+00:00",
       "refs": [
         {
@@ -2576,33 +2924,6 @@
           "title": "Outbound tourists fall by 13% amid higher costs",
           "origin": "news",
           "summary": "Rising airfares, higher passenger service charges (PSC) at Thailand's main airports, and sluggish consumer spending have driven down the number of Thai outbound tourists by 13% to 12.1 million in the first 11 months of this year, while Thais travelling to Japan dipped by 10.5% in November."
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "efefb776f3",
-      "title": "Crackdown on visa overstayers, illegal tour operators",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "travel"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 3.36,
-      "latest": "2026-12-24T00:07:18+00:00",
-      "refs": [
-        {
-          "source": "The Star",
-          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQMmJmYVFtS212THZicWQ3WlYyNGZ5d0FDakU2YTdqM2t5RTZrRDRhT2ZLWTVndk9DVzAtN1NzNEhtaWd0X21uUnRaM3JXT2tKdDFSUkJkVmlQNGZCdHJzcV9BR0JySW9pMXU2UFp1YmZLVWk3VnhxakNGdjZCbU52QTFIcDhzX1RfZFF5WXhIM3BSQWZhMzZqQmZlTDhqcGJPa0xnN0gzX0FQbFhlUmQyUjZmZXlPUQ?oc=5",
-          "title": "Crackdown on visa overstayers, illegal tour operators",
-          "origin": "news",
-          "summary": ""
         }
       ],
       "media": [],
@@ -2621,7 +2942,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.35,
+      "heat": 3.02,
       "latest": "2026-12-24T00:02:01+00:00",
       "refs": [
         {
@@ -2655,7 +2976,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.35,
+      "heat": 3.02,
       "latest": "2026-12-24T00:01:00+00:00",
       "refs": [
         {
@@ -2671,53 +2992,37 @@
       "single": true
     },
     {
-      "key": "78b10f00ad",
-      "title": "PTT, Venture Global sign 20-year LNG agreement",
+      "key": "d26ce9152a",
+      "title": "Tea Banh leads Cambodian delegation to funeral ceremony for late Thai PM Chavalit",
       "lang": "en",
       "outlets": 1,
-      "growth": 0,
+      "growth": -1,
       "tips": 0,
       "topics": [
-        "economy"
+        "useful",
+        "people"
       ],
-      "countries": [],
+      "countries": [
+        "cambodia",
+        "thailand"
+      ],
       "sensitive": false,
-      "heat": 3.34,
-      "latest": "2026-12-23T23:56:00+00:00",
+      "heat": 3.01,
+      "latest": "2026-12-23T11:54:00+00:00",
       "refs": [
         {
-          "source": "Bangkok Post – Business",
-          "link": "https://www.bangkokpost.com/business/general/3378041/ptt-venture-global-sign-20year-lng-agreement",
-          "title": "PTT, Venture Global sign 20-year LNG agreement",
+          "source": "The Star",
+          "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQaXQtV3RrRTg0Rzlkb0k0VXJlUFpRazJsOWpuemwzVVJDMDNWZzZRbkRxZl9WSXNaeG9uQlE2ZzZZTk9XSjRLZzV6WEJpbkhSMVRXSUJrMTE4MGV1VWJ4NU1ESzlGdUU3NDRvRVB0aXhZNXFvVkdqVnljUmJEMS1KeWRZZXVBc1JQSHZ0NDRKcHlQWGhrYzR5UVkxZzcyVlFGc0o0ZnRNellrWUFvM2hTWE9IQkxoTkx3M0hNY0hhZUVhZ0ZLd0M0QzhwSlltWjJQcVFLUEwxU29JWUJV?oc=5",
+          "title": "Tea Banh leads Cambodian delegation to funeral ceremony for late Thai PM Chavalit",
           "origin": "news",
-          "summary": "National oil and gas conglomerate PTT Plc has signed a 20-year liquefied natural gas (LNG) purchase contract with US-based Venture Global to secure gas supply amid geopolitical uncertainty."
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "ca03350c3c",
-      "title": "SEC boosts cyberdefences as threats grow",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 3.34,
-      "latest": "2026-12-23T23:54:00+00:00",
-      "refs": [
+          "summary": ""
+        },
         {
-          "source": "Bangkok Post – Business",
-          "link": "https://www.bangkokpost.com/business/investment/3378017/sec-boosts-cyberdefences-as-threats-grow",
-          "title": "SEC boosts cyberdefences as threats grow",
+          "source": "The Star",
+          "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNR3UtSklzajAtc0ZWcnRUX3VxUUFMNENYbjBVLUg1WmdsTzdyemV2ZHNTdVg1ZC1uZG5kcEJfaW5ORmFkZm83N3NLSWNqeDRad2dTaUVLTkdQY244ZF9abHNEM214b082eFJOYTI0NFA0aWJWZEg0bnJQVTUtNmphVXhkVHd0WldqN2Y0bnhXSVBCdFJmSWdsSGQtNTMwRS1RLVBtckpVWjJYMkN6RFNqeWRucU50enJ3NTFYRkkwUTlwQUltWmxfQ3N0RXE5QlZaMklGS1JCLUktX2U3WlQzc3FZdVJxLWVnNEVF?oc=5",
+          "title": "Former Cambodian DPM Tea Banh leads delegation to funeral ceremony for late Thai PM Chavalit",
           "origin": "news",
-          "summary": "Growing cybersecurity threats have prompted the Securities and Exchange Commission (SEC) to step up cyberdefences by tightening security standards to protect trading infrastructure, market operators and investors."
+          "summary": ""
         }
       ],
       "media": [],
@@ -2738,7 +3043,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 3.33,
+      "heat": 3.0,
       "latest": "2026-12-23T23:48:42+00:00",
       "refs": [
         {
@@ -2747,62 +3052,6 @@
           "title": "Indonesia’s energy transition all ambition, little regulatory progress",
           "origin": "news",
           "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "2e9a47bcaf",
-      "title": "Rice prices to remain bullish next year",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 3.33,
-      "latest": "2026-12-23T23:48:00+00:00",
-      "refs": [
-        {
-          "source": "Bangkok Post – Business",
-          "link": "https://www.bangkokpost.com/business/general/3377999/rice-prices-to-remain-bullish-next-year",
-          "title": "Rice prices to remain bullish next year",
-          "origin": "news",
-          "summary": "Rice prices are expected to stay bullish in 2027, driven by strong global demand as buyers brace for the impact of El Niño."
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "3a8855f3be",
-      "title": "Industry federation maintains 2026 car output target",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "thailand"
-      ],
-      "sensitive": false,
-      "heat": 3.33,
-      "latest": "2026-12-23T23:44:00+00:00",
-      "refs": [
-        {
-          "source": "Bangkok Post – Business",
-          "link": "https://www.bangkokpost.com/business/motoring/3377996/industry-federation-maintains-2026-car-output-target",
-          "title": "Industry federation maintains 2026 car output target",
-          "origin": "news",
-          "summary": "The Federation of Thai Industries (FTI) is maintaining its car production target at 1.45 million units this year, even as output in the first 11 months fell 2.3% year-on-year to 1.31 million units."
         }
       ],
       "media": [],
@@ -2823,7 +3072,7 @@
         "vietnam"
       ],
       "sensitive": false,
-      "heat": 3.29,
+      "heat": 2.96,
       "latest": "2026-12-23T23:19:30+00:00",
       "refs": [
         {
@@ -2837,260 +3086,41 @@
       "media": [],
       "official": false,
       "single": true
-    },
-    {
-      "key": "e28579100d",
-      "title": "Garden of Europe Campaign Highlights How European Apples and Kiwifruit Stay Fresh in Indonesia’s Warm Climate",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "people"
-      ],
-      "countries": [
-        "indonesia"
-      ],
-      "sensitive": false,
-      "heat": 3.29,
-      "latest": "2026-12-23T23:17:12+00:00",
-      "refs": [
-        {
-          "source": "Antara",
-          "link": "https://en.antaranews.com/news/451271/garden-of-europe-campaign-highlights-how-european-apples-and-kiwifruit-stay-fresh-in-indonesias-warm-climate",
-          "title": "Garden of Europe Campaign Highlights How European Apples and Kiwifruit Stay Fresh in Indonesia’s Warm Climate",
-          "origin": "news",
-          "summary": "-The EU co-funded Garden of Europe campaign, now in its third year, highlights the importance of temperature-controlled ..."
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "e9cde6a0ab",
-      "title": "Robust export growth to drive record turnover",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 3.28,
-      "latest": "2026-12-23T23:08:54+00:00",
-      "refs": [
-        {
-          "source": "The Star",
-          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQd1ZSRXRCT040LVVtVHR0ZDZPRjNxN3NmVjNQd1B3SEpldlliNXlzN0Y5SzQ3d3k5YlRxa2Y1R0NCWmtGQXlpdHRfMm1qMzgwczFlNUo4RkhzT1M0UXRNa19YYUFDb21zRm5lbjhZZXNZek9scHJDZmNNR1EySUoxa3hGdW5SaFdadVN1Z2ZJVkhGOFV4XzFpNk5jYVBJbUR1RFdQUElXaS1sQQ?oc=5",
-          "title": "Robust export growth to drive record turnover",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "409d597db4",
-      "title": "Scrap dealers rally against export duty",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 3.25,
-      "latest": "2026-12-23T22:52:00+00:00",
-      "refs": [
-        {
-          "source": "Bangkok Post – Thailand",
-          "link": "https://www.bangkokpost.com/thailand/general/3378002/scrap-dealers-rally-against-export-duty",
-          "title": "Scrap dealers rally against export duty",
-          "origin": "news",
-          "summary": "More than 200 scrap dealers and waste collectors protested on Wednesday against a proposed export duty of up to 50% on scrap metal, warning the measure would drive down domestic prices and threaten their livelihoods."
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "d8bf392e10",
-      "title": "NACC targets former UTN MP over 'seminar fraud'",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "useful"
-      ],
-      "countries": [
-        "thailand"
-      ],
-      "sensitive": false,
-      "heat": 3.25,
-      "latest": "2026-12-23T22:48:00+00:00",
-      "refs": [
-        {
-          "source": "Bangkok Post – Thailand",
-          "link": "https://www.bangkokpost.com/thailand/general/3378023/nacc-targets-former-utn-mp-over-seminar-fraud",
-          "title": "NACC targets former UTN MP over 'seminar fraud'",
-          "origin": "news",
-          "summary": "The National Anti-Corruption Commission (NACC) has found grounds for criminal charges against a former United Thai Nation (UTN) Party MP and seven others over a falsely reported parliamentary seminar in 2022."
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "9925616d3c",
-      "title": "AI, memory demand to fuel 2027 tech earnings",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 3.19,
-      "latest": "2026-12-23T22:04:07+00:00",
-      "refs": [
-        {
-          "source": "The Star",
-          "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNQWxTc3ZEeHM0ZWNwaG0tMHhhNkZHbjZNS2VHQlZfX2kyNHc1MmlTQnJsLWtnMncxRldlWTZwem5RckJEbXlCaGxLZzZ4akMwRVBzNkdvUWRBTjZCREVEeHdyVkVzdnRFWWk2dmZGZkFNWk9KQXVmcGZybzNxU2dBWTFRbFVFWWM1TW5fQ0NLdDF6UmhKNE5GVXNrU2JRUTA2N3dCbzg0SQ?oc=5",
-          "title": "AI, memory demand to fuel 2027 tech earnings",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "31be94d4d1",
-      "title": "Fiscal squeeze likely from rising oil prices",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 3.19,
-      "latest": "2026-12-23T22:04:07+00:00",
-      "refs": [
-        {
-          "source": "The Star",
-          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOdXBKWjViNW5wSGFOZ1JIWU9MalJObG1tN0c1T1RyTzZyYXBHaFFjenlWWk1QV3NQajhzSEpQYk5MWENudFhlNjRadDF6ZHFLWVlCa3hyeFRmaWxRTHRSTmlNVG1hNUlNTjd2dERlN2VMSWFHMVlRXzM4dG96djJ1SGhvNzV3S1BmLV94dnRBMUxmM3pkQWwxZTlYSnRtU3JDZzRQbDZvTWY?oc=5",
-          "title": "Fiscal squeeze likely from rising oil prices",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "a87750317e",
-      "title": "Wall St ends higher on Nvidia, but trade choppy as inflation data spurs caution",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 3.13,
-      "latest": "2026-12-23T21:22:57+00:00",
-      "refs": [
-        {
-          "source": "Straits Times – Business",
-          "link": "https://www.straitstimes.com/business/companies-markets/wall-st-ends-higher-on-nvidia-but-trade-choppy-as-inflation-data-spurs-caution",
-          "title": "Wall St ends higher on Nvidia, but trade choppy as inflation data spurs caution",
-          "origin": "news",
-          "summary": "Preliminary data showed the Dow Jones Industrial Average rose 314.56 points, or 0.63%, to 50,095.79."
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "5e3b2d8075",
-      "title": "Thailand to seek US tariff exemptions on more products",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "thailand"
-      ],
-      "sensitive": false,
-      "heat": 3.11,
-      "latest": "2026-12-23T21:10:35+00:00",
-      "refs": [
-        {
-          "source": "Borneo Bulletin",
-          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOckZfRHp6SnlSdlN6ajM1Y1ZZV1lnUUpBcEREaGlLZWNlMGg0eXpRWEFvTTJZNVRUOWdpY2RYSzJMRVJKRUpBRzJYVm5hbzJmUXpRZThPMndjXzJCLWk0ektDTGVoQy1Eb3ZGT3R1bG9MOEU5Q0ZDNzhINkxhVGJIMnVZdTFzZUI0X3E1NjF3?oc=5",
-          "title": "Thailand to seek US tariff exemptions on more products",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
     }
   ],
   "critical": [
     {
-      "key": "a8a7cfc6fc",
-      "title": "Online scams, child exploitation harm digital economy – think tank",
-      "lang": "en",
+      "key": "7f56226de3",
+      "title": "សេចក្តីប្រកាសព័ត៌មាន របស់លេខាធិការដ្ឋាន គណៈកម្មការចំពោះកិច្ចប្រយុទ្ធប្រឆាំងការឆបោកតាមប្រព័ន្ធបច្ចេកវិទ្យា (គ.ប.ឆ.ប.) ស្តីពី ការពង្រឹងប្រសិទ្ធភាពនៃចំណាត់ការលើសំណុំរឿងឆបោកតាមប្រព័ន្ធបច្ចេកវិទ្យា (ONLINE",
+      "lang": "km",
       "outlets": 1,
       "growth": 0,
       "tips": 0,
       "topics": [
-        "economy",
         "useful"
       ],
-      "countries": [
-        "philippines"
-      ],
+      "countries": [],
       "sensitive": false,
-      "heat": 4.61,
-      "latest": "2026-12-24T15:06:34+00:00",
+      "heat": 3.97,
+      "latest": "2026-12-24T11:29:49+00:00",
       "refs": [
         {
-          "source": "Inquirer – Global Nation",
-          "link": "https://globalnation.inquirer.net/353691/online-scams-child-exploitation-harm-digital-economy-think-tank",
-          "title": "Online scams, child exploitation harm digital economy – think tank",
-          "origin": "news",
-          "summary": "MANILA, Philippines — Stratbase Institute has warned that online scams, piracy and child sexual exploitation through social media threaten the digital economy, which it described as “one of the country’s best routes to recovery.” In a statement on Thursday, Stratbase Institute President Victor Manhi"
+          "source": "TVK",
+          "link": "https://t.me/TVKCambodia/144461",
+          "title": "សេចក្តីប្រកាសព័ត៌មាន របស់លេខាធិការដ្ឋាន គណៈកម្មការចំពោះកិច្ចប្រយុទ្ធប្រឆាំងការឆបោកតាមប្រព័ន្ធបច្ចេកវិទ្យា (គ.ប.ឆ.ប.) ស្តីពី ការពង្រឹងប្រសិទ្ធភាពនៃចំណាត់ការលើសំណុំរឿងឆបោកតាមប្រព័ន្ធបច្ចេកវិទ្យា (ONLINE",
+          "origin": "telegram",
+          "summary": ""
         }
       ],
-      "media": [],
-      "official": false,
-      "single": true,
+      "media": [
+        {
+          "type": "photo",
+          "link": "https://t.me/TVKCambodia/144461",
+          "source": "TVK",
+          "published": "2026-12-24T11:29:49+00:00"
+        }
+      ],
+      "official": true,
       "critical": true
     },
     {
@@ -3105,30 +3135,23 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.8,
-      "latest": "2026-12-24T05:26:14+00:00",
+      "heat": 3.78,
+      "latest": "2026-12-24T09:10:47+00:00",
       "refs": [
         {
           "source": "TVK",
-          "link": "https://t.me/TVKCambodia/144431",
+          "link": "https://t.me/TVKCambodia/144448",
           "title": "កម្មករអណ្តូងរ៉ែមាស២៦នាក់ត្រូវគេជួយសង្គ្រោះទាន់ពេលវេលា! ខណៈ៧នាក់ទៀតស្លាប់ក្រោយពីប្រទេសបូលីវីជួបគ្រោះទឹកជំនន់ភ្លាមៗ ដោយសារបាតុភូមអាកាសធាតុ El Niño",
           "origin": "telegram",
-          "summary": "អានអត្ថបទពេញ 🔗 JOIN TVK ﻿"
-        },
-        {
-          "source": "TVK website",
-          "link": "https://www.tvk.gov.kh/news/239749",
-          "title": "កម្មករអណ្តូងរ៉ែមាស២៦នាក់ត្រូវគេជួយសង្គ្រោះទាន់ពេលវេលា! ខណៈ៧នាក់ទៀតស្លាប់ក្រោយពីប្រទេសបូលីវីជួបគ្រោះទឹកជំនន់ភ្លាមៗ ដោយសារបាតុភូមអាកាសធាតុ El Niño",
-          "origin": "news",
-          "summary": "បន្ទាប់ពីជាប់នៅក្នុងអណ្តូងរ៉ែមាសអស់រយៈពេលជិត២ថ្ងៃមក កម្មកររ៉ែចំនួន ២៦ នាក់ត្រូវបានគេជួយសង្គ្រោះឱ្យនៅរស់រានមានជីវិតកាលពីយប់ថ្ងៃពុធនេះ។ មនុស្ស៧នាក់ផ្សេងទៀតបានស្លាប់ បន្ទាប់ពីអណ្តូងរ៉ែនោះបានបាក់ស្រុតដោយសារទឹកជំនន់ភ្លាមៗ។ លោក Ernesto Rivero អនុរដ្ឋមន្ត្រីក្រសួងការពារប្រជាពលរដ្ឋ បានឱ្យដឹងថា៖ សហគមន៍រុករករ"
+          "summary": "👉 Facebook 👉 Telegram 👉 YouTube 👉 TikTok"
         }
       ],
       "media": [
         {
-          "type": "photo",
-          "link": "https://t.me/TVKCambodia/144431",
+          "type": "video",
+          "link": "https://t.me/TVKCambodia/144448",
           "source": "TVK",
-          "published": "2026-12-24T05:26:14+00:00"
+          "published": "2026-12-24T09:10:47+00:00"
         }
       ],
       "official": true,
@@ -3147,7 +3170,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.43,
+      "heat": 3.09,
       "latest": "2026-12-24T00:56:00+00:00",
       "refs": [
         {
@@ -3162,42 +3185,12 @@
       "official": false,
       "single": true,
       "critical": true
-    },
-    {
-      "key": "87ab547ff2",
-      "title": "NBI busts ‘AI, deepfake’ scam hub in Pampanga; 6 Taiwanese nabbed",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "useful"
-      ],
-      "countries": [
-        "philippines"
-      ],
-      "sensitive": false,
-      "heat": 3.05,
-      "latest": "2026-12-23T20:23:20+00:00",
-      "refs": [
-        {
-          "source": "Inquirer – Global Nation",
-          "link": "https://globalnation.inquirer.net/353598/nbi-busts-ai-deepfake-scam-hub-in-pampanga-6-taiwanese-nabbed",
-          "title": "NBI busts ‘AI, deepfake’ scam hub in Pampanga; 6 Taiwanese nabbed",
-          "origin": "news",
-          "summary": "MANILA, Philippines — The National Bureau of Investigation (NBI) has dismantled an alleged scam hub that uses deepfakes and artificial intelligence (AI) at a residential property in Angeles City, Pampanga, and arrested six Taiwanese nationals. According to NBI Director Melvin Matibag, the scammers w"
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true,
-      "critical": true
     }
   ],
   "all": [
     {
       "key": "ca053f2746",
-      "outlets": 15
+      "outlets": 11
     },
     {
       "key": "c7504249ad",
@@ -3216,24 +3209,12 @@
       "outlets": 3
     },
     {
-      "key": "8068bafe89",
-      "outlets": 2
+      "key": "e710449872",
+      "outlets": 3
     },
     {
       "key": "230fe6fae1",
       "outlets": 4
-    },
-    {
-      "key": "51379d94e1",
-      "outlets": 4
-    },
-    {
-      "key": "77fea0e333",
-      "outlets": 4
-    },
-    {
-      "key": "7c6c361023",
-      "outlets": 3
     },
     {
       "key": "76511294e2",
@@ -3244,48 +3225,52 @@
       "outlets": 2
     },
     {
+      "key": "b229e9e8f5",
+      "outlets": 4
+    },
+    {
       "key": "577948d51d",
       "outlets": 3
     },
     {
-      "key": "e60a144be0",
-      "outlets": 2
-    },
-    {
-      "key": "39006e1cb3",
+      "key": "51379d94e1",
       "outlets": 3
     },
     {
-      "key": "058bc0e53b",
+      "key": "77fea0e333",
+      "outlets": 3
+    },
+    {
+      "key": "acd2cf7162",
       "outlets": 2
     },
     {
-      "key": "e7e74b1218",
+      "key": "cd353d1955",
       "outlets": 2
     },
     {
-      "key": "28efd63f09",
+      "key": "0515855021",
       "outlets": 2
     },
     {
-      "key": "e710449872",
-      "outlets": 2
-    },
-    {
-      "key": "2b82444ea0",
-      "outlets": 2
-    },
-    {
-      "key": "b8c440e821",
-      "outlets": 2
-    },
-    {
-      "key": "4723eb8c73",
+      "key": "7c6c361023",
       "outlets": 2
     },
     {
       "key": "dfdb7d4641",
       "outlets": 3
+    },
+    {
+      "key": "c65b338b5d",
+      "outlets": 3
+    },
+    {
+      "key": "fa64c1f94e",
+      "outlets": 2
+    },
+    {
+      "key": "100a3f6564",
+      "outlets": 2
     },
     {
       "key": "9728d010ea",
@@ -3296,15 +3281,15 @@
       "outlets": 2
     },
     {
-      "key": "b9700ae25e",
-      "outlets": 2
-    },
-    {
       "key": "60a2a849e8",
       "outlets": 2
     },
     {
       "key": "269d7a5018",
+      "outlets": 2
+    },
+    {
+      "key": "c49d0296a5",
       "outlets": 2
     },
     {
@@ -3320,7 +3305,7 @@
       "outlets": 2
     },
     {
-      "key": "d26ce9152a",
+      "key": "386c8670f0",
       "outlets": 2
     },
     {
@@ -3329,18 +3314,6 @@
     },
     {
       "key": "a12ae6b986",
-      "outlets": 2
-    },
-    {
-      "key": "386c8670f0",
-      "outlets": 2
-    },
-    {
-      "key": "38776d66e1",
-      "outlets": 2
-    },
-    {
-      "key": "874598f2d4",
       "outlets": 2
     },
     {
@@ -3364,11 +3337,7 @@
       "outlets": 2
     },
     {
-      "key": "17cb80a0d0",
-      "outlets": 2
-    },
-    {
-      "key": "9bf16042e0",
+      "key": "a666dacd93",
       "outlets": 2
     },
     {
@@ -3376,11 +3345,7 @@
       "outlets": 2
     },
     {
-      "key": "a34334f414",
-      "outlets": 2
-    },
-    {
-      "key": "fcb59257e5",
+      "key": "45d02f8d3e",
       "outlets": 2
     },
     {
@@ -3393,8 +3358,8 @@
       "key": "ca053f2746",
       "title": "Bank of Thailand holds policy rate steady at 1%",
       "lang": "en",
-      "outlets": 15,
-      "growth": 6,
+      "outlets": 11,
+      "growth": -4,
       "tips": 0,
       "topics": [
         "economy"
@@ -3403,20 +3368,13 @@
         "thailand"
       ],
       "sensitive": false,
-      "heat": 39.23,
+      "heat": 22.0,
       "latest": "2026-12-23T10:31:20+00:00",
       "refs": [
         {
           "source": "Thai PBS World",
           "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5KM29pNy0wVktkLTVEamhINGFNYmViRl9lRVNkWUdwZm84ZXBoeUZoR013NmJGUGpmNWZwV25xSWlWUjJDOWtqM0JGWENkV0NVdlF6MlhR?oc=5",
           "title": "Bank of Thailand holds policy rate steady at 1%",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "Thaiger",
-          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQNlJ6UWxqYjRGVlNOX0tpSElBQzhSaXJoODNhRUhaZW1ac0F3Q3BrQi1QZzJaREJ6V3FQT1FKQ091YmRMaGtRdmZ4QUNfOVZPTl9TMnRESTVFYy1ESHIzWmJjOTk3U2tqRDViOENLb0Vsbkp6OWx0WkZtWURaN19XQXJnaWRyNm4wWmRudm5sUXI0cjZMVlpnWXotR1lGUWtqQnZmd1lBNG0?oc=5",
-          "title": "Bank of Thailand holds rate at 1%, raises 2027 growth forecast to 2.4%",
           "origin": "news",
           "summary": ""
         },
@@ -3456,13 +3414,6 @@
           "summary": ""
         },
         {
-          "source": "AASTOCKS.com",
-          "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB4SVp3SEkyWUc2TmxwejZxVE9SQzZSajhDcjV6SGdCVmxESU1QdU9PZkk1N01seUx5MmlidVd1czFnbXp5Z0VWSVhvdnhKeVJjVlZmajNGNVByOU9kclBuRVhtT1BGVDJBUlBSdkVVc2Q?oc=5",
-          "title": "Bank of Thailand Keeps Benchmark Interest Rate Unchanged at 1% in Line With Expectations; Raises Econ Growth Forecasts for This and Next Two Years",
-          "origin": "news",
-          "summary": ""
-        },
-        {
           "source": "PrimeXBT",
           "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPSmltUUhKN0dzSjBMN1YxbThoY2xOMkZxN2tobTRCakpxRHBzZ1BuU1JMSU9PZDBucEJ2QXpmUFRGRmR4VWpBaVhITGNjeEx6NEZaSmhXOTNXVlRJNGtSUW1VT2VoenZfc3U5eVNBekt3YUtfb0c0SGpBTTBjY1c3YjFvS3lJRkJ0eVZ6UUpRVnQzc0lCUjJLQjl1dnZ6NXlrRTBQcmZMc05fUQ?oc=5",
           "title": "Thailand’s central bank holds rate at 1% and raises growth forecasts for 2026 and 2027",
@@ -3477,16 +3428,23 @@
           "summary": ""
         },
         {
-          "source": "Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPakhmdEFvNEdSNVJJZFFwdjRyQ2NLemN4R2NkSjVSY3doaW52Ri1Nalk5YzBSVHpXVDRxNUpuLXlocFhLallJa19HQWRpbU9NRldGbUdLckQ2ajM0RHVyR1hxY1RDbXh1V2JYaE52eG0tcmdFNXZKOGJuS1BnZlNuSlY5bHRCcEJIZVcwejNwSV9RaTlVajMzdlk3Uzd1OU9BYmc?oc=5",
-          "title": "Thai central bank keeps key interest rate unchanged",
+          "source": "The Edge Malaysia",
+          "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE82NDJoNjlOSGRjNUd2ZHBEYmlCZ0ZwdmVDbFVOdlpYdXNaZmZ2b3lNZ2RIMTU0MHpoWEE4ZDhjVVpNSktjbzdtMGo1MEcydFdm?oc=5",
+          "title": "Bank of Thailand holds key rate, says changes possible next year",
           "origin": "news",
           "summary": ""
         },
         {
-          "source": "The Edge Malaysia",
-          "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE82NDJoNjlOSGRjNUd2ZHBEYmlCZ0ZwdmVDbFVOdlpYdXNaZmZ2b3lNZ2RIMTU0MHpoWEE4ZDhjVVpNSktjbzdtMGo1MEcydFdm?oc=5",
+          "source": "CNA",
+          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNbEdFd2d6dTlqbElUUnFJY3lvUll4SWw4TjRHdGdpejJvejVVZjRDc3NaRXNmbkxreUFVTGdBN2w1Zm5BdXlUWkhMeXhhdjhXVWQwZEd6MjJDcG16YUFoRUR5elpqc1hTdFExOENZdC10aFF2ZlhDWVU3djRmVE8zNE4zeWRhZE5vRHYtRjRCMEtXMk5mU3Q2TnVEVHdOMnVvb2hCQ0lmVnh5YjcxTUE?oc=5",
           "title": "Bank of Thailand holds key rate, says changes possible next year",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "Asia News Network",
+          "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOMGdJNFg0eTBPWnFOWnM3OGMzU0hrbElteElzRk5XZVdJSUtTXzVFUllZSll4TGhTNVhzQWhsTS1ndENpckJQTTluVmZGUmxHTDB4LWpxTDV3cC05UU5RVFQxMUJqU0F6RkZZM0hCS0RmWlhHcDZoaHVWYjFlODJjSzYxdjZDZU11NUlUNm9yMDh3Rlo2bHVvRVVYZjJ3RW5BOFFYSldNcDM2eDBPbWluMWhraWNITnNrUmhuLVZGZWZ6TDlaS2JONzA1b1Q5a1lHdHhJ?oc=5",
+          "title": "Bank of Thailand likely to hold rates amid weak baht, outflow fears",
           "origin": "news",
           "summary": ""
         }
@@ -3508,7 +3466,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 20.85,
+      "heat": 20.51,
       "latest": "2026-12-23T18:00:12+00:00",
       "refs": [
         {
@@ -3606,7 +3564,7 @@
         "myanmar"
       ],
       "sensitive": false,
-      "heat": 11.86,
+      "heat": 11.52,
       "latest": "2026-12-24T06:07:25+00:00",
       "refs": [
         {
@@ -3663,7 +3621,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 11.79,
+      "heat": 11.45,
       "latest": "2026-12-24T05:15:00+00:00",
       "refs": [
         {
@@ -3695,9 +3653,23 @@
           "summary": "Overall inflation rose year on year to 2.3% in November, driven by higher private transport, services and food inflation."
         },
         {
+          "source": "CNA",
+          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOalVyQTJLck9mM0JWSjFVRkttWVQ0bDFSRDJfSVhkUC1MY3F3ZXNtSWtIYk9OcnVPLW9OV3hUVlFoNkpBTEFxWWtxcGQxMnVxZ1UtNGFqbkd4ZzhkbklDakFZdTREUU5BTFBkT0Q0S09vbzk0aW1oY2NlbDFjYmthZjJhcEhkajA0TXlNUi1ScFU4bHhsOHk4?oc=5",
+          "title": "Singapore’s core inflation rises to 1.9% in November",
+          "origin": "news",
+          "summary": ""
+        },
+        {
           "source": "The Star",
           "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOamFHN3ItZTA3LVNURXA1cTA4ZC1QN25Wd3doUUVDekhrUVVheG1KTGl4QVlUb1VxQVNZcWl0Yk9xOUhBUmh3ZXNUVTFPQmR0d2Q4VEMtR0ZucVJOMFZ0cU5CVUhqeVkzU1FpdldFcTdhWUdKR0RuNHBzZzVONkFsdXJ0cUp4RnJuSHhEM1BpUENpcllDczdTTzE2QVJtUTdIcDI5WEpKRFptUGFwYm5id3NYbG03d3pTQ3NfOTV2U3hJeDlHcVp2VGlIS0RKQQ?oc=5",
           "title": "Singapore's core inflation rate rises to 1.9% in November, above forecast",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "The Straits Times",
+          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNbXNtbHBlU3VPb2dJcU5QZExkTXBOYmsyTm1UU2tkMTdVZXVzeW9raW1STklwWTdlSmNSWjZtR3NvbHNGUWFFWFdlNjdyWmpfRnVaaEtxZlJoSWhvLU44ek0wUk5KUTh3N245bmtlZlV1R2FpNzV6ZS1kRmR3ck94YVBUc255ZnZpVUhHOXZFclY5d0dVaHU2SjRvcw?oc=5",
+          "title": "Singapore’s core inflation rises to 1.9% in November on services, food costs",
           "origin": "news",
           "summary": ""
         },
@@ -3706,13 +3678,6 @@
           "link": "https://t.me/cnalatest/23650",
           "title": "Singapore's core inflation rose to 1.9 per cent year on year in November, up from 1.5 per cent in October, driven mainly by higher services and food inflation.",
           "origin": "telegram",
-          "summary": ""
-        },
-        {
-          "source": "The Straits Times",
-          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNbXNtbHBlU3VPb2dJcU5QZExkTXBOYmsyTm1UU2tkMTdVZXVzeW9raW1STklwWTdlSmNSWjZtR3NvbHNGUWFFWFdlNjdyWmpfRnVaaEtxZlJoSWhvLU44ek0wUk5KUTh3N245bmtlZlV1R2FpNzV6ZS1kRmR3ck94YVBUc255ZnZpVUhHOXZFclY5d0dVaHU2SjRvcw?oc=5",
-          "title": "Singapore’s core inflation rises to 1.9% in November on services, food costs",
-          "origin": "news",
           "summary": ""
         }
       ],
@@ -3742,7 +3707,7 @@
         "asean"
       ],
       "sensitive": false,
-      "heat": 10.68,
+      "heat": 10.34,
       "latest": "2026-12-24T03:56:06+00:00",
       "refs": [
         {
@@ -3771,60 +3736,48 @@
       "official": false
     },
     {
-      "key": "8068bafe89",
-      "title": "ឯកឧត្តម វង សូត ផ្ដល់អនុសាសន៍ដល់ប្រតិភូយុវជនកម្ពុជា នៃកម្មវិធី SSEAYP លើកទី៥០ ឱ្យខិតខំបង្ហាញសក្តានុពល និងអត្តសញ្ញាណជាតិ ដើម្បីលើកកម្ពស់កិត្យានុភាពកម្ពុជាលើឆាកអន្តរជាតិ",
-      "lang": "km",
-      "outlets": 2,
-      "growth": 0,
+      "key": "e710449872",
+      "title": "Time's up for 7-Eleven in Cambodia",
+      "lang": "en",
+      "outlets": 3,
+      "growth": 1,
       "tips": 0,
       "topics": [
-        "people"
+        "useful",
+        "economy",
+        "travel"
       ],
       "countries": [
-        "cambodia",
-        "asean"
+        "cambodia"
       ],
       "sensitive": false,
-      "heat": 9.99,
-      "latest": "2026-12-24T07:39:56+00:00",
+      "heat": 10.33,
+      "latest": "2026-12-24T09:49:00+00:00",
       "refs": [
         {
-          "source": "TVK",
-          "link": "https://t.me/TVKCambodia/144441",
-          "title": "ឯកឧត្តម វង សូត ផ្ដល់អនុសាសន៍ដល់ប្រតិភូយុវជនកម្ពុជា នៃកម្មវិធី SSEAYP លើកទី៥០ ឱ្យខិតខំបង្ហាញសក្តានុពល និងអត្តសញ្ញាណជាតិ ដើម្បីលើកកម្ពស់កិត្យានុភាពកម្ពុជាលើឆាកអន្តរជាតិ",
-          "origin": "telegram",
-          "summary": "អានអត្ថបទពេញ 🔗 JOIN TVK"
-        },
-        {
-          "source": "BTV",
-          "link": "https://t.me/btvnewscambodia/357946",
-          "title": "អនុប្រធានទី២រដ្ឋសភា ផ្ដល់អនុសាសន៍ដល់ប្រតិភូយុវជនកម្ពុជានៃកម្មវិធី SSEAYP ខិតខំ​បង្ហាញ​សក្តានុពល និងអត្តសញ្ញាណជាតិ ដើម្បីលើកកម្ពស់កិត្យានុភាពកម្ពុជាលើឆាកអន្តរជាតិ https://www.btv.com.kh/article/120208",
-          "origin": "telegram",
-          "summary": "Website | Facebook | Telegram | TikTok"
-        },
-        {
-          "source": "TVK website",
-          "link": "https://www.tvk.gov.kh/news/239875",
-          "title": "ឯកឧត្តម វង សូត ផ្ដល់អនុសាសន៍ដល់ប្រតិភូយុវជនកម្ពុជា នៃកម្មវិធី SSEAYP លើកទី៥០ ឱ្យខិតខំបង្ហាញសក្តានុពល និងអត្តសញ្ញាណជាតិ ដើម្បីលើកកម្ពស់កិត្យានុភាពកម្ពុជាលើឆាកអន្តរជាតិ",
+          "source": "The Star",
+          "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOc0xqdkpwdnI0M0hhVmp2TzFac01qS3ZER3dOY0tmQmJJOWxtUHVqTWdfWGplZ3VvQzJJelRoMDNvRlJoaV9lMjVXWDlXMEVPTFctZFA2bDhwQzQwY0w3b3BfQVRVUUlYenRfTnVRNlFUczlrZDZPaW5GMmZPNVU1eGRZdHA2NXNtNVR2Q09SZEppdldxU2g0bU4tR1V0UEZY?oc=5",
+          "title": "Time's up for 7-Eleven in Cambodia",
           "origin": "news",
-          "summary": "ឯកឧត្តម វង សូត អនុប្រធានទី២ នៃរដ្ឋសភា តំណាងដ៏ខ្ពង់ខ្ពស់សម្ដេចមហារដ្ឋសភាធិការធិបតី ឃួន សុដារី ប្រធានរដ្ឋសភា នាព្រឹកថ្ងៃទី២៤ ខែធ្នូ ឆ្នាំ២០២៦ បានទទួលជួបសំណេះសំណាល និងផ្ដល់អនុសាសន៍ណែនាំដល់ប្រតិភូថ្នាក់ដឹកនាំក្រសួងអប់រំ យុវជន និងកីឡា និងសមាគមនាវាយុវជនអាស៊ីអាគ្នេយ៍កម្ពុជា-ជប៉ុន ព្រមទាំងប្រតិភូយុវជនកម្ពុជ"
-        }
-      ],
-      "media": [
-        {
-          "type": "photo",
-          "link": "https://t.me/TVKCambodia/144441",
-          "source": "TVK",
-          "published": "2026-12-24T07:39:56+00:00"
+          "summary": ""
         },
         {
-          "type": "photo",
-          "link": "https://t.me/btvnewscambodia/357946",
-          "source": "BTV",
-          "published": "2026-12-24T07:18:47+00:00"
+          "source": "AFP.com",
+          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBvOEVEaDhkanFTZzZjWXg2cmc4ZkdXcWNDeWQtcm5UOUtIMjhMTkFCSXh0anpUQXFoczlzdHUxQUJwbnplTTFzN3UtZ2JHYUNzaGo5U3hybV9lUQ?oc=5",
+          "title": "Time's up for 7-Eleven in Cambodia",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "France 24",
+          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQT2tqRm5nRU1kTGZBR3piYV9mSGVrWjNNd0s2ejNFZTZ5WDRHUHNBTXBLR3daakpsRXhYUU9WN293WG5JVUhCak43Y3BlbTQyQlNvSEdDSkZiMFBjUVdkaUVhX1VlQ2QyYVRHM2RuVG5KcTA0U2hCdmJ6YTR6QW1lUzBwQ0tsLUtO?oc=5",
+          "title": "Time's up for 7-Eleven in Cambodia",
+          "origin": "news",
+          "summary": ""
         }
       ],
-      "official": true
+      "media": [],
+      "official": false
     },
     {
       "key": "230fe6fae1",
@@ -3838,7 +3791,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 9.65,
+      "heat": 9.32,
       "latest": "2026-12-24T03:38:00+00:00",
       "refs": [
         {
@@ -3874,167 +3827,6 @@
       "official": false
     },
     {
-      "key": "51379d94e1",
-      "title": "Indonesia may need rice imports in 2027 as drought hits production",
-      "lang": "en",
-      "outlets": 4,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy",
-        "people"
-      ],
-      "countries": [
-        "indonesia"
-      ],
-      "sensitive": false,
-      "heat": 9.63,
-      "latest": "2026-12-24T03:25:00+00:00",
-      "refs": [
-        {
-          "source": "Bangkok Post – Business",
-          "link": "https://www.bangkokpost.com/business/general/3378188/indonesia-may-need-rice-imports-in-2027-as-drought-hits-production",
-          "title": "Indonesia may need rice imports in 2027 as drought hits production",
-          "origin": "news",
-          "summary": "JAKARTA - ​Indonesia may face growing pressure to import rice in ‌2027 as a severe drought threatens to slash production and keep domestic prices near record highs, analysts said."
-        },
-        {
-          "source": "The Jakarta Post",
-          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPUTZ1Nk9wSnVBMHhlQzB1NVNDS3NXTFRoSGpvVkQtTmRfeUJONzFmdXVpejRYUXUwQjhRSGZ2OEVUMVRFalN4Rmx3NXdFdWtRcHlIZWZJakotWi1ET1dlLTY4TDMtZGFHUUJZalRsMEhuaVpjVk1TeGpsT2VNZ0g5NGZSWjdLT2NlWERlMjFrQjBlNFdNSTVpSkZHbGd1aGFTbGsxLVFzd2g5djQ1V2JuSjRoWG9YeWtx?oc=5",
-          "title": "Indonesia may need rice imports in 2027 as drought hits production",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "CNA Asia",
-          "link": "https://www.channelnewsasia.com/asia/indonesia-may-need-rice-imports-in-2027-drought-hits-production-6733906",
-          "title": "Indonesia may need rice imports in 2027 as drought hits production",
-          "origin": "news",
-          "summary": "Rice production in Indonesia, the world’s fourth-largest consumer of the grain, is falling as a strengthening El Nino weather pattern threatens cereal harvests across Asia."
-        },
-        {
-          "source": "Straits Times – Asia",
-          "link": "https://www.straitstimes.com/asia/se-asia/indonesia-may-need-rice-imports-in-2027-as-drought-hits-production",
-          "title": "Indonesia may need rice imports in 2027 as drought hits production",
-          "origin": "news",
-          "summary": "Tight supplies could keep rice prices elevated, fuelling food inflation and straining household budgets."
-        }
-      ],
-      "media": [],
-      "official": false
-    },
-    {
-      "key": "77fea0e333",
-      "title": "FREEDOM 250 FOUNDERS MUSEUM BRINGS AMERICAN HISTORY TO LIFE AT TECHO INTERNATIONAL AIRPORT",
-      "lang": "en",
-      "outlets": 4,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "sensitive": false,
-      "heat": 9.43,
-      "latest": "2026-12-23T12:57:49+00:00",
-      "refs": [
-        {
-          "source": "BTV",
-          "link": "https://t.me/BTVNEWSGlobal/10135",
-          "title": "FREEDOM 250 FOUNDERS MUSEUM BRINGS AMERICAN HISTORY TO LIFE AT TECHO INTERNATIONAL AIRPORT",
-          "origin": "telegram",
-          "summary": "December 23, 2026 - The Freedom 250 Founders Museum exhibition was inaugurated at Techo International Airport on Tuesday, with U.S. Ambassador to Cambodia Christopher Anderson and Pung Carolyne, Vice-Chairperson of Canadia Group, attending the opening ceremony. The exhibition marks the final stop of"
-        },
-        {
-          "source": "Kiripost",
-          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNNkpOcURBcWx1U0xvMV9abEZZRHFVOTNrR0lmNE9kM0dYcHpYeWFBS1M1RHVvTFFWby1aRUlzLUZWRVY0TzJqTnhkY3UwMEJ2VUxDN090SHJqZDQ0MU1nLVNmdW5KbjJUQjh6eWRMTlBLNWlkS3U1RVVhdmlFcjlSY2Q5UmVrTFpSdXJidnlxY1JSVHJpYkc5dUVOenRYQ052OU4w?oc=5",
-          "title": "U.S. Embassy Brings Freedom 250 Founders Museum to Techo International Airport",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "Cambodia Investment Review",
-          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQaUVqSlFUSjBERUpjSmFTZG9OZTc2dE5OS2lMYkRPX2dLRGFCZkp3eEZQcG9COGh5QWhzem5uTDNremI0aE90NUVJX3B0ZjVkQ1NXUDFCczc3QUZRTC1Pc2dqZkx3NDU4MFl1emV3RU00M3RQY1ZjbmRpbVp6YVFzNlNpNWxWV0NFOVhfVVJCQlZDTUIyWG1xWWxqa01NOXEtY3J2R1VZZ0JiajNtY2haNktYZXlYTDN4Y3hhRTZwdnF6cHdy?oc=5",
-          "title": "U.S. Embassy Brings Freedom 250 Founders Museum to Techo International Airport",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "Phnom Penh Post",
-          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQRVpYTGwtUHBMaXhTb2hmdlp5YkhfVHdEOEdpcHozeFBIMFpheW1BaXlvcjBZdVNhdksxOEoxWExpY0x1SDFsbWJGdHl4am5HVF9ZaHJPcHRRU2EySTBJQXBXNFJ3RzhBYWZjZkFmNDB6ZzhWWGtqakFpaWN6UUJEbzJYUFYtWWNwTU1ndVRhX2U2YkFGYkxXRER2VlZUdThjRTVOa19nSWQtTzZ0ZXZJSTV4SQ?oc=5",
-          "title": "US Embassy Brings Freedom 250 Founders Museum to Techo International Airport",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [
-        {
-          "type": "photo",
-          "link": "https://t.me/BTVNEWSGlobal/10135",
-          "source": "BTV",
-          "published": "2026-12-23T12:57:49+00:00"
-        }
-      ],
-      "official": false
-    },
-    {
-      "key": "7c6c361023",
-      "title": "TRINITY AIRWAYS LAUNCHES DAILY DIRECT FLIGHTS BETWEEN SOUTH KOREA’S INCHEON AND CAMBODIA’S SIEM REAP",
-      "lang": "en",
-      "outlets": 3,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "travel"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "sensitive": false,
-      "heat": 9.0,
-      "latest": "2026-12-24T07:48:38+00:00",
-      "refs": [
-        {
-          "source": "BTV",
-          "link": "https://t.me/BTVNEWSGlobal/10139",
-          "title": "TRINITY AIRWAYS LAUNCHES DAILY DIRECT FLIGHTS BETWEEN SOUTH KOREA’S INCHEON AND CAMBODIA’S SIEM REAP",
-          "origin": "telegram",
-          "summary": "December 24, 2026 — South Korean carrier Trinity Airways officially launched daily direct flights between Incheon International Airport (ICN) and Siem Reap Angkor International Airport (SAI) on Thursday, allowing Cambodians living in South Korea and international travelers to fly nonstop without tra"
-        },
-        {
-          "source": "Khmer Times",
-          "link": "https://t.me/khmertimesbreakingnews/101127",
-          "title": "New direct flights connect South Korea with Siem Reap",
-          "origin": "telegram",
-          "summary": "December 24, 2026 Cambodians living in South Korea will have a more convenient travel option as Trinity Airways launches direct flights between Incheon International Airport and Siem Reap Angkor International Airport from today"
-        },
-        {
-          "source": "https://deeparrival.com/",
-          "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNTV9LcktmQ21hZS1GT05wc0xRUWhVV1FpSXVqSWFCZkVyQzhsZi1ISGp6ckNMYzBLc3VBOV9yNldzQ3VMRVpzR1FnelRZYnMwRVU2Ymd5UHpBZUtDVEIyY0xNd3NhcTFXYkhVVHpxQjFkWkpUaVdITjQxY3gwOExwYUcxS3E?oc=5",
-          "title": "Seoul to Siem Reap Flights by Trinity Airways: How to Plan",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [
-        {
-          "type": "photo",
-          "link": "https://t.me/BTVNEWSGlobal/10139",
-          "source": "BTV",
-          "published": "2026-12-24T07:48:38+00:00"
-        },
-        {
-          "type": "photo",
-          "link": "https://t.me/khmertimesbreakingnews/101127",
-          "source": "Khmer Times",
-          "published": "2026-12-24T06:40:23+00:00"
-        }
-      ],
-      "official": false
-    },
-    {
       "key": "76511294e2",
       "title": "Cambodia launches 2026-2030 biodiversity strategy and action plan",
       "lang": "en",
@@ -4049,7 +3841,7 @@
         "cambodia"
       ],
       "sensitive": false,
-      "heat": 8.89,
+      "heat": 8.55,
       "latest": "2026-12-24T06:27:04+00:00",
       "refs": [
         {
@@ -4099,7 +3891,7 @@
         "asean"
       ],
       "sensitive": false,
-      "heat": 8.7,
+      "heat": 8.37,
       "latest": "2026-12-24T04:14:49+00:00",
       "refs": [
         {
@@ -4121,6 +3913,55 @@
       "official": false
     },
     {
+      "key": "b229e9e8f5",
+      "title": "Thai central bank keeps policy rate unchanged",
+      "lang": "en",
+      "outlets": 4,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "thailand"
+      ],
+      "sensitive": false,
+      "heat": 8.15,
+      "latest": "2026-12-23T13:37:16+00:00",
+      "refs": [
+        {
+          "source": "www.nampa.org",
+          "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5DRmhhM1pfVmFxNWp1SVhiVG4zdjVEUEZUcVR3RmVTbVc3b2ctMWpiMnVYT3p3LUxEaU80emRac1NKZFRHZk1Ma3VFMA?oc=5",
+          "title": "Thai central bank keeps policy rate unchanged",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "The Business Times",
+          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOcGJFemRNaVR1aE1QUzhodnJrc3lydU42Um9rbWNlZDdncVhGNGdJNW1lZXNzN041U2o5dmE1aW5zOTRTRGpDa1VqUGZWZVdCcld5X1p5RjE3X3V2cUxZYUN5dzJxRF9mdXVHOFdLRU9tbU1CLVpBMkFsNEZfT2RsTXg5V0RkNXNrRzJDeEdvdm1kYTlhNDFnTEtraWdyVldMdXFNUVNoZDE?oc=5",
+          "title": "Thai central bank keeps key interest rate unchanged",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPakhmdEFvNEdSNVJJZFFwdjRyQ2NLemN4R2NkSjVSY3doaW52Ri1Nalk5YzBSVHpXVDRxNUpuLXlocFhLallJa19HQWRpbU9NRldGbUdLckQ2ajM0RHVyR1hxY1RDbXh1V2JYaE52eG0tcmdFNXZKOGJuS1BnZlNuSlY5bHRCcEJIZVcwejNwSV9RaTlVajMzdlk3Uzd1OU9BYmc?oc=5",
+          "title": "Thai central bank keeps key interest rate unchanged",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "The Star",
+          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPeXhWcHBQSXVaREd5THpCazZHQTlITGVUQlhoaHVhYWF3aGxFVUJmSEE4WHRfemNGTXNzOGdEMWRLVUlmTjBEMmluUmRXWURKSUM0YUg3M3Z6bDZidUxMd1pnejVfZkZuN0xsU0lQd1J1R3JZZ0c5WkVhZ1lQWU9wcWRuVXRXeXdoLVNMWk80Y1I2T3huQUs4OHNiWVJnZl9jNmNHeG9hODVfMlhTazNISA?oc=5",
+          "title": "Thai central bank keeps key interest rate unchanged",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false
+    },
+    {
       "key": "577948d51d",
       "title": "China Says Will Keep Talking as Trade Truce with US Extended",
       "lang": "en",
@@ -4132,8 +3973,8 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 7.97,
-      "latest": "2026-12-24T07:25:44+00:00",
+      "heat": 7.63,
+      "latest": "2026-12-24T07:25:18+00:00",
       "refs": [
         {
           "source": "Cambodianess",
@@ -4168,33 +4009,174 @@
       "official": false
     },
     {
-      "key": "e60a144be0",
-      "title": "India Offers Free 30-Day Multiple-Entry E-Visas To Citizens Of 11 ASEAN Countries: Check Full List",
+      "key": "51379d94e1",
+      "title": "Indonesia may need rice imports in 2027 as drought hits production",
+      "lang": "en",
+      "outlets": 3,
+      "growth": -1,
+      "tips": 0,
+      "topics": [
+        "economy",
+        "people"
+      ],
+      "countries": [
+        "indonesia"
+      ],
+      "sensitive": false,
+      "heat": 7.3,
+      "latest": "2026-12-24T03:25:00+00:00",
+      "refs": [
+        {
+          "source": "Bangkok Post – Business",
+          "link": "https://www.bangkokpost.com/business/general/3378188/indonesia-may-need-rice-imports-in-2027-as-drought-hits-production",
+          "title": "Indonesia may need rice imports in 2027 as drought hits production",
+          "origin": "news",
+          "summary": "JAKARTA - ​Indonesia may face growing pressure to import rice in ‌2027 as a severe drought threatens to slash production and keep domestic prices near record highs, analysts said."
+        },
+        {
+          "source": "The Jakarta Post",
+          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPUTZ1Nk9wSnVBMHhlQzB1NVNDS3NXTFRoSGpvVkQtTmRfeUJONzFmdXVpejRYUXUwQjhRSGZ2OEVUMVRFalN4Rmx3NXdFdWtRcHlIZWZJakotWi1ET1dlLTY4TDMtZGFHUUJZalRsMEhuaVpjVk1TeGpsT2VNZ0g5NGZSWjdLT2NlWERlMjFrQjBlNFdNSTVpSkZHbGd1aGFTbGsxLVFzd2g5djQ1V2JuSjRoWG9YeWtx?oc=5",
+          "title": "Indonesia may need rice imports in 2027 as drought hits production",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "Straits Times – Asia",
+          "link": "https://www.straitstimes.com/asia/se-asia/indonesia-may-need-rice-imports-in-2027-as-drought-hits-production",
+          "title": "Indonesia may need rice imports in 2027 as drought hits production",
+          "origin": "news",
+          "summary": "Tight supplies could keep rice prices elevated, fuelling food inflation and straining household budgets."
+        }
+      ],
+      "media": [],
+      "official": false
+    },
+    {
+      "key": "77fea0e333",
+      "title": "FREEDOM 250 FOUNDERS MUSEUM BRINGS AMERICAN HISTORY TO LIFE AT TECHO INTERNATIONAL AIRPORT",
+      "lang": "en",
+      "outlets": 3,
+      "growth": -1,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "sensitive": false,
+      "heat": 7.09,
+      "latest": "2026-12-23T12:57:49+00:00",
+      "refs": [
+        {
+          "source": "BTV",
+          "link": "https://t.me/BTVNEWSGlobal/10135",
+          "title": "FREEDOM 250 FOUNDERS MUSEUM BRINGS AMERICAN HISTORY TO LIFE AT TECHO INTERNATIONAL AIRPORT",
+          "origin": "telegram",
+          "summary": "December 23, 2026 - The Freedom 250 Founders Museum exhibition was inaugurated at Techo International Airport on Tuesday, with U.S. Ambassador to Cambodia Christopher Anderson and Pung Carolyne, Vice-Chairperson of Canadia Group, attending the opening ceremony. The exhibition marks the final stop of"
+        },
+        {
+          "source": "Cambodia Investment Review",
+          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQaUVqSlFUSjBERUpjSmFTZG9OZTc2dE5OS2lMYkRPX2dLRGFCZkp3eEZQcG9COGh5QWhzem5uTDNremI0aE90NUVJX3B0ZjVkQ1NXUDFCczc3QUZRTC1Pc2dqZkx3NDU4MFl1emV3RU00M3RQY1ZjbmRpbVp6YVFzNlNpNWxWV0NFOVhfVVJCQlZDTUIyWG1xWWxqa01NOXEtY3J2R1VZZ0JiajNtY2haNktYZXlYTDN4Y3hhRTZwdnF6cHdy?oc=5",
+          "title": "U.S. Embassy Brings Freedom 250 Founders Museum to Techo International Airport",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "Phnom Penh Post",
+          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQRVpYTGwtUHBMaXhTb2hmdlp5YkhfVHdEOEdpcHozeFBIMFpheW1BaXlvcjBZdVNhdksxOEoxWExpY0x1SDFsbWJGdHl4am5HVF9ZaHJPcHRRU2EySTBJQXBXNFJ3RzhBYWZjZkFmNDB6ZzhWWGtqakFpaWN6UUJEbzJYUFYtWWNwTU1ndVRhX2U2YkFGYkxXRER2VlZUdThjRTVOa19nSWQtTzZ0ZXZJSTV4SQ?oc=5",
+          "title": "US Embassy Brings Freedom 250 Founders Museum to Techo International Airport",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [
+        {
+          "type": "photo",
+          "link": "https://t.me/BTVNEWSGlobal/10135",
+          "source": "BTV",
+          "published": "2026-12-23T12:57:49+00:00"
+        }
+      ],
+      "official": false
+    },
+    {
+      "key": "acd2cf7162",
+      "title": "ទេសាភិបាលធនាគារជាតិ៖មានជនខិលខូចលួចចូលប្រព័ន្ធITរបស់ធនាគារហើយកាន់កាប់គណនីអតិថិជននិងលួចផ្ទេរប្រាក់!",
+      "lang": "km",
+      "outlets": 2,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "sensitive": false,
+      "heat": 6.92,
+      "latest": "2026-12-24T10:51:17+00:00",
+      "refs": [
+        {
+          "source": "Vayo FM",
+          "link": "https://t.me/vayofm/67724",
+          "title": "ទេសាភិបាលធនាគារជាតិ៖មានជនខិលខូចលួចចូលប្រព័ន្ធITរបស់ធនាគារហើយកាន់កាប់គណនីអតិថិជននិងលួចផ្ទេរប្រាក់!",
+          "origin": "telegram",
+          "summary": "ទេសាភិបាលធនាគារជាតិនៃកម្ពុជា លោកស្រី ជា សិរី បានអះអាងថា ថ្មីៗនេះជនខិលខូចបានលួចជ្រៀតចូលកាន់កាប់ប្រព័ន្ធ IT របស់ធនាគារមួយចំនួនរួចកាន់កាប់គណនីរបស់អតិថិជន ហើយធ្វើប្រតិបត្តិការផ្ទេរប្រាក់ដោយម្ចាស់គណនីមិនដឹងខ្លួន ទៅកាន់គណនីជនរួមគំនិតនៅធនាគារផ្សេងទៀត។ ការអះអាងរបស់លោកស្រីបានធ្វើឡើងនៅរសៀលថ្ងៃទី២៤ ខែធ្នូ ឆ្នា"
+        },
+        {
+          "source": "BTV",
+          "link": "https://t.me/btvnewscambodia/357989",
+          "title": "ទេសាភិបាលធនាគារជាតិនៃកម្ពុជា៖ ថ្មីៗនេះ​ជនខិលខូចបានលួចជ្រៀតចូលកាន់កាប់ប្រព័ន្ធ IT របស់ធនាគារមួយចំនួនរួចកាន់កាប់គណនីរបស់អតិថិជន",
+          "origin": "telegram",
+          "summary": "Website | Facebook | Telegram | TikTok"
+        }
+      ],
+      "media": [
+        {
+          "type": "photo",
+          "link": "https://t.me/vayofm/67724",
+          "source": "Vayo FM",
+          "published": "2026-12-24T10:51:17+00:00"
+        },
+        {
+          "type": "photo",
+          "link": "https://t.me/btvnewscambodia/357989",
+          "source": "BTV",
+          "published": "2026-12-24T10:25:40+00:00"
+        }
+      ],
+      "official": false
+    },
+    {
+      "key": "cd353d1955",
+      "title": "Cambodia Releases 60 Siamese Crocodiles in Bid to Save Critically Endangered Species",
       "lang": "en",
       "outlets": 2,
       "growth": 0,
       "tips": 0,
       "topics": [
-        "travel"
+        "people",
+        "economy"
       ],
       "countries": [
-        "asean"
+        "cambodia"
       ],
       "sensitive": false,
-      "heat": 7.81,
-      "latest": "2026-12-23T17:30:44+00:00",
+      "heat": 6.82,
+      "latest": "2026-12-24T09:42:01+00:00",
       "refs": [
         {
-          "source": "NDTV Profit",
-          "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQQmY4X1BHTnVDeFRRaTdObWtScG5kVC1pQm5TWG0wTVlXdWY1WjBqSXpKbmd4Y211a2htMGE5NXplTzdDbGZhLUh6SGlhSXBYX3doMjh3bGoyU3N3M1VUUDY3RjlFZGVNRFVraTFJRUJJZnhUMUVjY1hKbHAxYk84ZFNLdEM2aGxxUUJ1VFhPVlF5WTd4OWZ0Ym5udkF4WE9BNDFNSXVNUUZCVHluR3M3SnJMZXFBa3htaDM3NzgzNTBQRmJ5Z3hIS2NDU205aXpXU3VISDBR?oc=5",
-          "title": "India Offers Free 30-Day Multiple-Entry E-Visas To Citizens Of 11 ASEAN Countries: Check Full List",
+          "source": "Kiripost",
+          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNQWE0NGJsQkxjTTh6Z1lZU0UtSnVZSzQzeG5jMzlTeW55SDgwUWxxdnR6bExDSXJXMzVTd2E4RTdNaXJuamxobWUxSFVzcjIweDhmRDREQmZMR08zUUV2Q3NIY1ZPd0dRRDVrcWN2QU56bHRUNWlkMFd1WUFyalVkTzlSZk1xM1JUQmNKNDJfRHUyODhXM3g0ME5Uc0lsZ1hXRC1pbk1uSkNweEpVY0h0c3lqU3M?oc=5",
+          "title": "Cambodia Releases 60 Siamese Crocodiles in Bid to Save Critically Endangered Species",
           "origin": "news",
           "summary": ""
         },
         {
-          "source": "NDTV",
-          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPZEVEY0ZLQnJabTdyamFyTzhiMk9UZWY4Y2FsT2JhX2NpU1oyRUlWbmhlSm9yLWYzQWJuV0tXeXFtaG9zc2FFVDlZVFk3X29Kam1UX1U0bGNPVzFGTGRucUVaXzkzel9qcXZFU0RjaFFWcWVxazl1d0Z1S2REV3BUMW5DNlJTNS1YSWRjUTNZckEyNXdJVGtrbnNZOGV1X3hDcVRoN092UGl1dFJPSG9sZHpuc2RHNElMc2fSAcIBQVVfeXFMTnN4SXNYcDl2VzF3Q2lhN0gteGFpZHRueU1VVUVGQXZpSVp0S2hLLWkxQWV1azBKLVVOeDZlV3RBZTJyaHM0SGMxak9VRTc5Tk10N1Rzekc3ZDM5MnpmeU1GaHZCMzdjUmZsR2dMY2hlT3dIXzBWc1JRYXR5eHRrVkZndjlBWXVyTVprTUw1RGhRV1VzbUE5MDV6S1VOdnJEYU0zMGF0dVlBcHdUSTN5U3pscVZ4YjV1dzFMUGpzT0x6M1E?oc=5",
-          "title": "India Opens Its Doors To 11 ASEAN Nations With Free 30-Day Multiple-Entry E-Visas",
+          "source": "Phnom Penh Post",
+          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNV3dKcHVJSEVpVXVfZFVwSGhQTFdpWVJKeDVxOVZsaFhQNDVkWjBNTmZqR1RfczlXSUcwSDJpWDVNMDM2elpfY1ZueVp3dlJ6QmdVMUxPeG9faDJsVTdHSUUwcDBKTVR2empBeko3MzBoMFlBeTFaX1VkMW9mLUpCTWFUdldJejBNRV9pZ3lIbzI2WVoyX2x1ZWRBdmNMNVRQdV9BQ0tFMlpOWVFRYnRaaA?oc=5",
+          "title": "Snap to it: Critically endangered Siamese crocodiles released into Cardamoms",
           "origin": "news",
           "summary": ""
         }
@@ -4203,106 +4185,8 @@
       "official": false
     },
     {
-      "key": "39006e1cb3",
-      "title": "Scam-linked South Korean criminals deported from Cambodia",
-      "lang": "en",
-      "outlets": 3,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "useful"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "sensitive": false,
-      "heat": 7.0,
-      "latest": "2026-12-23T07:50:00+00:00",
-      "refs": [
-        {
-          "source": "The Star",
-          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZ0NmUXRsb29RNW56NlVVdnpFQy1lRjNhb3VjZ1Y0VGdLaVF4SGtKUnhLZlk1N3l5eng0dk0zQURVU1lmamR6ck5ocG9IRHd5LTZqXzBlTnp4bnVudGRDbndfSy1fMG5Bc3FyZnVNUWR6cTZaS1EtOTAwZHdYR0tHWWdpVXQ5aGc1MW5lNTgzZ1VmT2phbXdGak5PU01XNHRVVzZLZDlJeVdRMjhkRUx6a3ZqTlY5a2t0TE54QQ?oc=5",
-          "title": "Scam-linked South Korean criminals deported from Cambodia",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "BTV",
-          "link": "https://t.me/BTVNEWSGlobal/10122",
-          "title": "SCAM CRACKDOWN: CAMBODIA DEPORTS 46 SOUTH KOREANS AS ANTI-FRAUD OPERATIONS INTENSIFY",
-          "origin": "telegram",
-          "summary": "FOLLOW US Facebook | Telegram"
-        },
-        {
-          "source": "Phnom Penh Post",
-          "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQQU5PRFRybXR0Nmp5ZFUweEVTT0FfNUpnZTMtN2NnVGdWa1VYa3BNVDVMYnZKLTdnekVWYkJ1a19WSmoxcVhQaEF1alFLZ1l1MkRFSmtqVlJtYVFITXVnLVExTkxUQWcySFo5S1RIT2hqNDFmSjhKS0x4T0dHM1dXdDV6TEtLUnR4RkZucg?oc=5",
-          "title": "Scam-linked South Korean criminals deported from Cambodia",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [
-        {
-          "type": "video",
-          "link": "https://t.me/BTVNEWSGlobal/10122",
-          "source": "BTV",
-          "published": "2026-12-22T15:04:59+00:00"
-        }
-      ],
-      "official": false
-    },
-    {
-      "key": "058bc0e53b",
-      "title": "ធនាគារជាតិនៃកម្ពុជា កម្រិតទំហំប្រតិបត្តិការ KHQR ឆ្លងគ្រឹះស្ថានត្រឹម ២លានរៀល ឬ ៥០០ដុល្លារអាមេរិក ជាបណ្ដោះអាសន្នរយៈពេល ២សប្តាហ៍",
-      "lang": "km",
-      "outlets": 2,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy",
-        "useful"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "sensitive": false,
-      "heat": 6.99,
-      "latest": "2026-12-24T07:45:08+00:00",
-      "refs": [
-        {
-          "source": "Post Khmer",
-          "link": "https://t.me/khmerpost/55984",
-          "title": "ធនាគារជាតិនៃកម្ពុជា កម្រិតទំហំប្រតិបត្តិការ KHQR ឆ្លងគ្រឹះស្ថានត្រឹម ២លានរៀល ឬ ៥០០ដុល្លារអាមេរិក ជាបណ្ដោះអាសន្នរយៈពេល ២សប្តាហ៍",
-          "origin": "telegram",
-          "summary": "សូមចុចលីងខាងក្រោម៖ ➡️ គេហទំព័រ: https://khmerpostasia.com/"
-        },
-        {
-          "source": "Thmey Thmey",
-          "link": "https://t.me/thmeythmeymedia/96913",
-          "title": "ធនាគារជាតិ នៃកម្ពុជា ( NBC) នឹងឱ្យគ្រឹះស្ថានធនាគារនិងហិរញ្ញវត្ថុ កំណត់ទឹកប្រាក់សម្រាប់ធ្វើប្រតិបត្តិការផ្ទេរប្រាក់ និងទូទាត់ឆ្លងគ្រឹះស្ថានតាម KHQR Code មកត្រឹម ២លានរៀល ( ៥០០ដុល្លារ) ក្នុងមួយប្រតិបត្តិ",
-          "origin": "telegram",
-          "summary": "ធនាគារជាតិ បញ្ជាក់ក្នុងសេចក្តីជូនដំណឹង ថ្ងៃទី២៣ ខែធ្នូ ថា វិធានការនេះ គឺដើម្បីបង្កាពីការវាយប្រហារផ្នែកសន្តិសុខសាយប័រ ខណៈ បច្ចុប្បន្ន ប្រព័ន្ធធនាគារ និងហិរញ្ញវត្ថុទាំងក្នុងស្រុក តំបន់និងសកល កំពុងរងការវាយប្រហារសាយប័រក្នុងកម្រិតខ្ពស់៕"
-        }
-      ],
-      "media": [
-        {
-          "type": "photo",
-          "link": "https://t.me/khmerpost/55984",
-          "source": "Post Khmer",
-          "published": "2026-12-24T07:45:08+00:00"
-        },
-        {
-          "type": "photo",
-          "link": "https://t.me/thmeythmeymedia/96913",
-          "source": "Thmey Thmey",
-          "published": "2026-12-24T02:01:38+00:00"
-        }
-      ],
-      "official": false
-    },
-    {
-      "key": "e7e74b1218",
-      "title": "សញ្ញាបណ្ណអចិន្ត្រៃយ៍ដំបូងគេបង្អស់ ត្រូវបានបោះផ្សាយលើផ្សារមូលបត្រកម្ពុជា កៀរគរទុន ១០០លានដុល្លារ ក្នុងអត្រាការប្រាក់៨% ក្នុងមួយឆ្នាំ",
+      "key": "0515855021",
+      "title": "ធនាគារ អេស៊ីលីដា បោះផ្សាយសញ្ញាបណ្ណអចិន្ត្រៃយ៍ដំបូងគេបង្អស់នៅកម្ពុជា ដោយប្រមូលបានមូលធនថ្មីចំនួន ១០០ លានដុល្លារអាម៉េរិក",
       "lang": "km",
       "outlets": 2,
       "growth": 0,
@@ -4315,22 +4199,15 @@
         "cambodia"
       ],
       "sensitive": false,
-      "heat": 6.99,
-      "latest": "2026-12-24T07:38:08+00:00",
+      "heat": 6.7,
+      "latest": "2026-12-24T08:10:13+00:00",
       "refs": [
         {
-          "source": "Fresh News",
-          "link": "https://t.me/freshnewsasia/314461",
-          "title": "សញ្ញាបណ្ណអចិន្ត្រៃយ៍ដំបូងគេបង្អស់ ត្រូវបានបោះផ្សាយលើផ្សារមូលបត្រកម្ពុជា កៀរគរទុន ១០០លានដុល្លារ ក្នុងអត្រាការប្រាក់៨% ក្នុងមួយឆ្នាំ",
+          "source": "Thmey Thmey",
+          "link": "https://t.me/thmeythmeymedia/96924",
+          "title": "ធនាគារ អេស៊ីលីដា បោះផ្សាយសញ្ញាបណ្ណអចិន្ត្រៃយ៍ដំបូងគេបង្អស់នៅកម្ពុជា ដោយប្រមូលបានមូលធនថ្មីចំនួន ១០០ លានដុល្លារអាម៉េរិក",
           "origin": "telegram",
-          "summary": "Join Channel & Reel CoolApp"
-        },
-        {
-          "source": "TVK",
-          "link": "https://t.me/TVKCambodia/144439",
-          "title": "សញ្ញាបណ្ណអចិន្ត្រៃយ៍ដំបូងគេបង្អស់ ត្រូវបានបោះផ្សាយលើផ្សារមូលបត្រកម្ពុជាដោយបានកៀរគរទុនរយៈពេលវែង ប្រមាណ ១០០ លានដុល្លារក្នុងអត្រាការប្រាក់ ៨% ក្នុងមួយឆ្នាំ",
-          "origin": "telegram",
-          "summary": "អានអត្ថបទពេញ 🔗 JOIN TVK"
+          "summary": "សូមអានព័ត៌មានលម្អិត៖ 👉 https://thmeythmey.com/detail/165513"
         },
         {
           "source": "TVK website",
@@ -4343,183 +4220,41 @@
       "media": [
         {
           "type": "photo",
-          "link": "https://t.me/freshnewsasia/314461",
-          "source": "Fresh News",
-          "published": "2026-12-24T07:38:08+00:00"
-        },
-        {
-          "type": "photo",
-          "link": "https://t.me/TVKCambodia/144439",
-          "source": "TVK",
-          "published": "2026-12-24T07:31:05+00:00"
+          "link": "https://t.me/thmeythmeymedia/96924",
+          "source": "Thmey Thmey",
+          "published": "2026-12-24T08:10:13+00:00"
         }
       ],
       "official": true
     },
     {
-      "key": "28efd63f09",
-      "title": "វីដេអូ៖ ដោយសារការវាយប្រហារសាយប័រក្នុងកម្រិតខ្ពស់ទៅលើប្រព័ន្ធធនាគារ និងហិរញ្ញវត្ថុក្នុងស្រុកកំពុងកើតឡើង ធនាគារជាតិនៃកម្ពុជាតម្រូវឱ្យការផ្ទេរប្រាក់ និងទូទាត់តាម KHQR Code ត្រឹមតែ២លានរៀល ឬ ៥០០ដុល្លារ ក្ន",
-      "lang": "km",
-      "outlets": 2,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy",
-        "useful"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "sensitive": false,
-      "heat": 6.96,
-      "latest": "2026-12-24T07:17:24+00:00",
-      "refs": [
-        {
-          "source": "CNC",
-          "link": "https://t.me/cnc_hotnews/131749",
-          "title": "វីដេអូ៖ ដោយសារការវាយប្រហារសាយប័រក្នុងកម្រិតខ្ពស់ទៅលើប្រព័ន្ធធនាគារ និងហិរញ្ញវត្ថុក្នុងស្រុកកំពុងកើតឡើង ធនាគារជាតិនៃកម្ពុជាតម្រូវឱ្យការផ្ទេរប្រាក់ និងទូទាត់តាម KHQR Code ត្រឹមតែ២លានរៀល ឬ ៥០០ដុល្លារ ក្ន",
-          "origin": "telegram",
-          "summary": ""
-        },
-        {
-          "source": "Vayo FM",
-          "link": "https://t.me/vayofm/67700",
-          "title": "ធនាគារជាតិតម្រូវឱ្យធនាគារនៅកម្ពុជាផ្ទេរប្រាក់ម្តងបានត្រឹម៥០០ដុល្លារតាម KHQR code ពីថ្ងៃទី២៥ ធ្នូតទៅ ដើម្បីការពារពីការវាយប្រហារសាយប័រក្នុងកម្រិតខ្ពស់។",
-          "origin": "telegram",
-          "summary": ""
-        }
-      ],
-      "media": [
-        {
-          "type": "video",
-          "link": "https://t.me/cnc_hotnews/131749",
-          "source": "CNC",
-          "published": "2026-12-24T07:17:24+00:00"
-        },
-        {
-          "type": "photo",
-          "link": "https://t.me/vayofm/67700",
-          "source": "Vayo FM",
-          "published": "2026-12-23T17:20:48+00:00"
-        }
-      ],
-      "official": false
-    },
-    {
-      "key": "e710449872",
-      "title": "Time's up for 7-Eleven in Cambodia",
+      "key": "7c6c361023",
+      "title": "TRINITY AIRWAYS LAUNCHES DAILY DIRECT FLIGHTS BETWEEN SOUTH KOREA’S INCHEON AND CAMBODIA’S SIEM REAP",
       "lang": "en",
       "outlets": 2,
-      "growth": 0,
+      "growth": -1,
       "tips": 0,
       "topics": [
-        "economy",
         "travel"
       ],
       "countries": [
         "cambodia"
       ],
       "sensitive": false,
-      "heat": 6.94,
-      "latest": "2026-12-24T07:02:20+00:00",
+      "heat": 6.67,
+      "latest": "2026-12-24T07:48:38+00:00",
       "refs": [
         {
-          "source": "AFP.com",
-          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBvOEVEaDhkanFTZzZjWXg2cmc4ZkdXcWNDeWQtcm5UOUtIMjhMTkFCSXh0anpUQXFoczlzdHUxQUJwbnplTTFzN3UtZ2JHYUNzaGo5U3hybV9lUQ?oc=5",
-          "title": "Time's up for 7-Eleven in Cambodia",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "France 24",
-          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQT2tqRm5nRU1kTGZBR3piYV9mSGVrWjNNd0s2ejNFZTZ5WDRHUHNBTXBLR3daakpsRXhYUU9WN293WG5JVUhCak43Y3BlbTQyQlNvSEdDSkZiMFBjUVdkaUVhX1VlQ2QyYVRHM2RuVG5KcTA0U2hCdmJ6YTR6QW1lUzBwQ0tsLUtO?oc=5",
-          "title": "Time's up for 7-Eleven in Cambodia",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false
-    },
-    {
-      "key": "2b82444ea0",
-      "title": "កម្ពុជា​ បើកចំហជើងមេឃ តាមរយៈជើងហោះហើរ​ ជាប្រវត្តិសាស្ត្រ ពីភ្នំពេញ ទៅរុស្ស៊ី ជំរុញដល់វិស័យទេសចរណ៍ និងពាណិជ្ជកម្ម",
-      "lang": "km",
-      "outlets": 2,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy",
-        "travel"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "sensitive": false,
-      "heat": 6.87,
-      "latest": "2026-12-24T06:14:09+00:00",
-      "refs": [
-        {
-          "source": "DAP News",
-          "link": "https://dap-news.com/national/2026/12/24/656862/",
-          "title": "កម្ពុជា​ បើកចំហជើងមេឃ តាមរយៈជើងហោះហើរ​ ជាប្រវត្តិសាស្ត្រ ពីភ្នំពេញ ទៅរុស្ស៊ី ជំរុញដល់វិស័យទេសចរណ៍ និងពាណិជ្ជកម្ម",
-          "origin": "news",
-          "summary": "ភ្នំពេញ ៖ កម្ពុជា បើកចំហជើងមេឃ តាមរយៈការដាក់ឱ្យដំណើរការ ជើងហោះហើរជាលើកដំបូង ក្នុងប្រវិត្ដសាស្ដ្រ លើផ្លូវហោះហើរ ពីភ្នំពេញ ឆ្លងកាត់ទីក្រុងសានយ៉ា នៃប្រទេសចិន ឆ្ពោះទៅកាន់ទីក្រុងវ្ល៉ាឌីវ៉ូស្តុក ​នៃប្រទេសរុស្ស៊ី ដោយក្រុមហ៊ុនអាកាសចរណ៍ជាតិកម្ពុជា (Air Cambodia) ក្នុងនាមជាអាកាសចរណ៍ជាតិ ដើម្បីជំរុញដល់វិស័យទេស"
-        },
-        {
-          "source": "Fresh News",
-          "link": "https://t.me/freshnewsasia/314451",
-          "title": "កម្ពុជាបើកដំណើរការ ជើងហោះហើរជាលើកដំបូង ពីភ្នំពេញទៅប្រទេសរុស្ស៊ី ដើម្បីជំរុញទេសចរណ៍ និងពាណិជ្ជកម្ម",
+          "source": "BTV",
+          "link": "https://t.me/BTVNEWSGlobal/10139",
+          "title": "TRINITY AIRWAYS LAUNCHES DAILY DIRECT FLIGHTS BETWEEN SOUTH KOREA’S INCHEON AND CAMBODIA’S SIEM REAP",
           "origin": "telegram",
-          "summary": "Join Channel & Reel CoolApp"
-        }
-      ],
-      "media": [
-        {
-          "type": "photo",
-          "link": "https://t.me/freshnewsasia/314451",
-          "source": "Fresh News",
-          "published": "2026-12-24T06:03:16+00:00"
-        }
-      ],
-      "official": false
-    },
-    {
-      "key": "b8c440e821",
-      "title": "Laos nationals detained over wildlife trafficking in Srepok sanctuary",
-      "lang": "en",
-      "outlets": 2,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "people"
-      ],
-      "countries": [
-        "laos",
-        "cambodia"
-      ],
-      "sensitive": false,
-      "heat": 6.78,
-      "latest": "2026-12-24T05:14:00+00:00",
-      "refs": [
-        {
-          "source": "The Star",
-          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOQ18ybWNnNWxyV2hDYTlyb005VmM1VUcySnhIZUdhQ0dHY3VzM0kwNzd1bTJ5RkFicFJjcHRrS21jNkxMSlBFY0o2elNObjg4UVI2N1NaVDcyWXJnOUhVUXV1eDhXTjFPRUNkVjBoQ0pkMUJuTU1wMUVETmM4OFJBVUV5WFZGQ1FYMUhwTHZrd1p5aDBseUdtY1E0T3p1a1Nka01lczQ1YVYwN2RscmlaeVZHZkVlMFk4dlh2bnpuMVBZWUJjZGNVbklFZGQ?oc=5",
-          "title": "Laos nationals detained over wildlife trafficking in Srepok sanctuary",
-          "origin": "news",
-          "summary": ""
+          "summary": "December 24, 2026 — South Korean carrier Trinity Airways officially launched daily direct flights between Incheon International Airport (ICN) and Siem Reap Angkor International Airport (SAI) on Thursday, allowing Cambodians living in South Korea and international travelers to fly nonstop without tra"
         },
         {
-          "source": "Phnom Penh Post",
-          "link": "https://t.me/thephnompenhpost/35396",
-          "title": "Laos nationals detained over wildlife trafficking in Srepok sanctuary",
-          "origin": "telegram",
-          "summary": "The Mondulkiri Provincial Court has ordered the pre-trial detention of two men, in connection with offences involving the use of firearms and explosives to damage natural resources, wildlife trafficking and the deliberate setting of forest fires."
-        },
-        {
-          "source": "Phnom Penh Post",
-          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPemtIUXI4XzljYmtWNzViS3BGMnZ6VEV3ZFUtVHh4R1Z4LW9HOHVsUjZMeHJyd1VLamdzOWRtcjF3VTdlcjYxU1lrUFpJdkZmUElMd1VpZzdqSVg0N2pLU1lCMGRENUJtTXhyQ0tBOTJlUldSLXAwalQ4ZDRELTZzNWx1SXVUM2RWNGdlNHBJZTU4U1k3dUMzcHBPRlppUWVZU0czY2g3YU0?oc=5",
-          "title": "Laos nationals detained over wildlife trafficking in Srepok sanctuary",
+          "source": "https://deeparrival.com/",
+          "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNTV9LcktmQ21hZS1GT05wc0xRUWhVV1FpSXVqSWFCZkVyQzhsZi1ISGp6ckNMYzBLc3VBOV9yNldzQ3VMRVpzR1FnelRZYnMwRVU2Ymd5UHpBZUtDVEIyY0xNd3NhcTFXYkhVVHpxQjFkWkpUaVdITjQxY3gwOExwYUcxS3E?oc=5",
+          "title": "Seoul to Siem Reap Flights by Trinity Airways: How to Plan",
           "origin": "news",
           "summary": ""
         }
@@ -4527,47 +4262,11 @@
       "media": [
         {
           "type": "photo",
-          "link": "https://t.me/thephnompenhpost/35396",
-          "source": "Phnom Penh Post",
-          "published": "2026-12-24T04:50:20+00:00"
+          "link": "https://t.me/BTVNEWSGlobal/10139",
+          "source": "BTV",
+          "published": "2026-12-24T07:48:38+00:00"
         }
       ],
-      "official": false
-    },
-    {
-      "key": "4723eb8c73",
-      "title": "First Finance Lists Cambodia’s First Social Bond, Raising $10 Million for Affordable Housing",
-      "lang": "en",
-      "outlets": 2,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy",
-        "invest"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "sensitive": false,
-      "heat": 6.53,
-      "latest": "2026-12-24T02:09:38+00:00",
-      "refs": [
-        {
-          "source": "Cambodia Investment Review",
-          "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNa04wbF9Hb3JxT1VUSnBLS0lGelJ5ZEFsOWFuUVNYaEhuM21OZVdOUGRMbTRLU3k3OUc0d1lPVmtheFVyMEY4RjFYeHZBdWlwc3VNOU8wbEdTMVFSVW91M1hLdXpVX0NQUU0wb0U3M3hIXzBteUtOY0FqUEZoTE5naXBOTHlfYURnaThJekhnaXFoUWMyM3NXUDd6NUc1dkM0VzV6UFdZLVlzam9vc2VZSFFsOHlianRqRV9DVmpVQXlVYndZQWk1R1JZdmQtdWxGUXRXNQ?oc=5",
-          "title": "First Finance Lists Cambodia’s First Social Bond, Raising $10 Million for Affordable Housing",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "Dealroom",
-          "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPb3pEaGZSQzNxUFVJSE5pLW9pYVlPXzdpSTNFck94OGpGanFqRE4tS0xSN2I1cVAxUVhuTmIxbFk5TE1jQV9WZkhlcERKRVRfY1M1ZHNPR1lnWlhzUHZ4eExKaDF4SzFyNVZuZFl2akxFcXUwVEhRRFFMLUF1R0xTWlZHb09ReDM0aS1UcU9aM1lMZGxzR1hWYUxEWEI2MVNE?oc=5",
-          "title": "Cambodia's First Finance raises $10M in bourse's debut social bond",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
       "official": false
     },
     {
@@ -4575,17 +4274,17 @@
       "title": "Malaysia’s safe-bet status under threat from political strains, chip curbs",
       "lang": "en",
       "outlets": 3,
-      "growth": -2,
+      "growth": 0,
       "tips": 0,
       "topics": [
-        "invest",
-        "economy"
+        "economy",
+        "invest"
       ],
       "countries": [
         "malaysia"
       ],
       "sensitive": false,
-      "heat": 6.03,
+      "heat": 6.0,
       "latest": "2026-12-23T08:10:00+00:00",
       "refs": [
         {
@@ -4603,11 +4302,137 @@
           "summary": ""
         },
         {
-          "source": "NST Online",
-          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNSUUtS1dvTVVLc2NhR0hZa1gydHd3SElNSm5tbjAxeHdqemV2LWxCeXo4Z1ZZOWFMYTZMQlBONnFVYXotS2ZqczdsZzVyREE0LVp4RDRMVk5QRWc0b2YtaWhXTkNRSnNwWHR4bFVSZm9EbW9EOUpLbXFyVG9fUjFKYmxiZDdlUV9qWmhOMzVXelJWS0xqS0dlTFdjeVlBNEpwVFRHbkdfS3ZyaTJMWG1UdklMbmhzbDhYREFGMdIBwgFBVV95cUxOX2Q3dzFTR1E3UllsNXlpYmpjYkV2elhXXzRWYkl5ZWNIUDVWckhEVDJ3eDRURlhROVdHVGZ2Y2QyYU93dkFGVU8zbG41dVZCZW9ibEVDSzQ5WWQ0b0ZnLTUxOVppSzd4SXF2LXhZemFnSmFtMXFZZ3Q4X2pHMVctSG4yaDlNa3lPNGRROE9QUW1WNVZYSEhNZGlsZFlWNmNtdHJuMUlDRHZYdlVicXBkbXEtSWxlb0ROOHQ1aUY5RzJodw?oc=5",
+          "source": "KLSE Screener",
+          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNZF8tZDAxeW1EOE5yVzJEZHlmLS1OMkU2NWp3Z1MyaE9PZ0NrRmNGZDFKMnlsUDZNLUFwamZZUFFUUV8xOWRYdWZwem5VN3lBUW5FUTZjVzZFVlUzQnpzZ2RqdUs0VFNUNDUtTExkVWMtejRhbW5MbTJ0TU1CMFN0Rktab19ranNXMWRoOW9rMXFPSG1wcFByWjZPM2FNT2l1eERMM3lVa3l2Tm1RVXAtcDRrZmxaMGE3NWR4bU5yNHJuRkZx?oc=5",
           "title": "Malaysia's safe-bet status under threat from political strains, US chip curbs",
           "origin": "news",
           "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false
+    },
+    {
+      "key": "c65b338b5d",
+      "title": "Angkor Resources Receives First Monthly Settlement Under $3.5 Million Sorbie Sharing Agreement",
+      "lang": "en",
+      "outlets": 3,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "travel"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 6.0,
+      "latest": "2026-12-22T15:56:21+00:00",
+      "refs": [
+        {
+          "source": "citybuzz -",
+          "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNUFhoZnR4M3gwWFpQN2FHaDl3R3RwM2hPamd3eUgwbGVULWwtSzlINklfRnJnSlpaMUJUMWtpd1ozWGd1U3RIb2pjeTJFN2VhOG0zR3p1a1RtdEhXQmx4SUppREhPUlNKV0hkMnM1dWVkZl9Xa0l0SWQ3TUNER1BfaHl5MmI4eTlHMklyMEc2ZnpfSUNfYVNrS3RnXzY4aDY3Nlo3RWJiQUh1dEZiUEMtaG1INkw2OE42bERWMC13TVBYVG1vS3JJ?oc=5",
+          "title": "Angkor Resources Receives First Monthly Settlement Under $3.5 Million Sorbie Sharing Agreement",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "StockTitan",
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQemZMc3kwOVR2MGlYZTVKYUtOckJsOVNGNWloZmFlUmYwMk5ldXlnLUQ4VEFIM05LQUFpRWFQcnN3UU0zRjVNRE5PNUJ5NHh1QW5xaXJzLW5mdVgzZUtyYmYzNHJEcnp2QnAtS01QazlPVDJmempON1NDeEppZnhrSGZDdkg2R1d0Nld4anZrdkdBYUUzLUFPMnlNYXE0c0hLNFdQdC1aTmM3M190VTJsd1c0Z2hCQlR4bG1DVg?oc=5",
+          "title": "Angkor Resources Announces First Monthly Settlement Under Sorbie Sharing Agreement",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "kalkine.ca",
+          "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNLU5TZjNGd2h3bkE3TGJwblVFSVdfWTdxcVVDRTNOdU16b3RxZUo4WDdhSXhJbm1SV05aVEZPV293b09CQW9ab1R4bGs4OTJ1bW9FeXQzSjlnY2dIcVF0aG1CSjVmRk1wa0IyTzhyajAtWUk5bjJZZEdnalpndk9RSmRmRnhkZnBmSVkxTVV4OEdvQTJkWUVqQWpYempKRmhhQ3RMLXpEVm1RRlV4Ry1HcDV2b0NoR1h5b0c1aW5pemNFYjFXUjBFUE80cU5IQQ?oc=5",
+          "title": "Angkor Resources Receives First Monthly Settlement of $137,854 Under Sorbie Equity Swap Agreement",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false
+    },
+    {
+      "key": "fa64c1f94e",
+      "title": "ក្រសួងការងារ និងរដ្ឋបាលខេត្តឈុនឆុងណាម នៃសាធារណរដ្ឋកូរ៉េ ពង្រឹងកិច្ចសហប្រតិបត្តិការលើការបញ្ជូនពលកររដូវកាលតាមប្រព័ន្ធរដ្ឋ និងរដ្ឋ (G2G)",
+      "lang": "km",
+      "outlets": 2,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "useful"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 5.94,
+      "latest": "2026-12-24T11:05:05+00:00",
+      "refs": [
+        {
+          "source": "CNC",
+          "link": "https://t.me/cnc_hotnews/131772",
+          "title": "ក្រសួងការងារ និងរដ្ឋបាលខេត្តឈុនឆុងណាម នៃសាធារណរដ្ឋកូរ៉េ ពង្រឹងកិច្ចសហប្រតិបត្តិការលើការបញ្ជូនពលកររដូវកាលតាមប្រព័ន្ធរដ្ឋ និងរដ្ឋ (G2G)",
+          "origin": "telegram",
+          "summary": ""
+        },
+        {
+          "source": "TVK",
+          "link": "https://t.me/TVKCambodia/144460",
+          "title": "ក្រសួងការងារ និងខេត្តឈុនឆុងណាម នៃសាធារណរដ្ឋកូរ៉េ ពង្រឹងកិច្ចសហប្រតិបត្តិការលើផ្នែកពលកររដូវកាល តាមរយៈប្រព័ន្ធបញ្ជូនរវាងអង្គភាពរដ្ឋ និងរដ្ឋ",
+          "origin": "telegram",
+          "summary": "អានអត្ថបទពេញ 🔗 JOIN TVK"
+        },
+        {
+          "source": "TVK website",
+          "link": "https://www.tvk.gov.kh/news/239998",
+          "title": "ក្រសួងការងារ និងខេត្តឈុនឆុងណាម នៃសាធារណរដ្ឋកូរ៉េ ពង្រឹងកិច្ចសហប្រតិបត្តិការលើផ្នែកពលកររដូវកាល តាមរយៈប្រព័ន្ធបញ្ជូនរវាងអង្គភាពរដ្ឋ និងរដ្ឋ",
+          "origin": "news",
+          "summary": "(សាធារណរដ្ឋកូរ៉េ)៖ នារសៀលថ្ងៃទី២៤ ខែធ្នូ ឆ្នាំ២០២៦ នៅអគាររដ្ឋបាលខេត្តឈុនឆុងណាម ឯកឧត្តម ហេង សួរ រដ្ឋមន្ត្រីក្រសួងការងារនិងបណ្ដុះបណ្ដាលវិជ្ជាជីវៈ និង ឯកឧត្តម ផាក សូហ៊ុន អភិបាលខេត្តឈុនឆុងណាម នៃសាធារណរដ្ឋកូរ៉េ បានជួបពិភាក្សាការងារ និងបានចុះហត្ថលេខាលើអនុស្សរណៈនៃការយោគយល់គ្នា(MoU) ស្តីពីការពង្រឹងកិច្ចសហប្"
+        }
+      ],
+      "media": [
+        {
+          "type": "photo",
+          "link": "https://t.me/cnc_hotnews/131772",
+          "source": "CNC",
+          "published": "2026-12-24T11:05:05+00:00"
+        },
+        {
+          "type": "photo",
+          "link": "https://t.me/TVKCambodia/144460",
+          "source": "TVK",
+          "published": "2026-12-24T11:04:20+00:00"
+        }
+      ],
+      "official": true
+    },
+    {
+      "key": "100a3f6564",
+      "title": "Hong Kong airport drops contractor over alleged rigging of world's best airport survey",
+      "lang": "en",
+      "outlets": 2,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 5.75,
+      "latest": "2026-12-24T08:52:07+00:00",
+      "refs": [
+        {
+          "source": "VnExpress – News",
+          "link": "https://e.vnexpress.net/news/news/traffic/hong-kong-airport-drops-contractor-over-alleged-rigging-of-world-s-best-airport-survey-5159767.html",
+          "title": "Hong Kong airport drops contractor over alleged rigging of world's best airport survey",
+          "origin": "news",
+          "summary": "Hong Kong's Airport Authority has dropped a contractor whose promoters allegedly collected travelers' email addresses and filled in a global airport ranking survey on their behalf, giving the city's airport high marks."
+        },
+        {
+          "source": "Bangkok Post – Business",
+          "link": "https://www.bangkokpost.com/business/general/3378218/hong-kong-airport-authority-sacks-contractor-over-rigged-skytrax-survey",
+          "title": "Hong Kong Airport Authority sacks contractor over rigged Skytrax survey",
+          "origin": "news",
+          "summary": "The Airport Authority has sacked a contractor whose promoters allegedly harvested travellers' email addresses to rig a global airport survey in favour of Hong Kong."
         }
       ],
       "media": [],
@@ -4627,7 +4452,7 @@
         "myanmar"
       ],
       "sensitive": false,
-      "heat": 5.84,
+      "heat": 5.51,
       "latest": "2026-12-24T05:56:21+00:00",
       "refs": [
         {
@@ -4660,7 +4485,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 5.79,
+      "heat": 5.46,
       "latest": "2026-12-24T05:20:57+00:00",
       "refs": [
         {
@@ -4682,48 +4507,6 @@
       "official": false
     },
     {
-      "key": "b9700ae25e",
-      "title": "Preah Sihanouk reviews 2026 gains, plots 2027",
-      "lang": "en",
-      "outlets": 2,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "sensitive": false,
-      "heat": 5.77,
-      "latest": "2026-12-23T17:04:23+00:00",
-      "refs": [
-        {
-          "source": "Khmer Times",
-          "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNcTdqXzdteFFoM3pHSktjcGd5QXhvY2V3cGNEY3JFM0F3dTJJYzN6WDM2TjRwRFFXUlNIbkdMZFlKQ3VYakVadkplal9uNi0zY25IMjJzMGUxME5SN09oV0xNbW0zbkJLOGt4TUxienlobnBQQ3VIT1NqQU1zN29YVmFNUTU5YmNYTmJBYg?oc=5",
-          "title": "Preah Sihanouk reviews 2026 gains, plots 2027",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "គណបក្សប្រជាជនកម្ពុជា",
-          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBXbkNsZlI3M20takQ0S3NubVhvS0oxeHJGMEphbmEyV1lKNEw3SXpGcTJ4dkU5SVdCdWFkelQ5cHIzcDBBd2pQMVpwdTZHUXN4MlptdTFKZUlEdw?oc=5",
-          "title": "Cambodia Reviews 2026 Development Push in Preah Sihanouk, Eyes Model Economic Zone Status",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "គណបក្សប្រជាជនកម្ពុជា",
-          "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE00OU14YTlQMzM2Q1A5eklQeFNnSzhrTWFtWHdmdmU1SDBpMTFmOEVpbU9UcFU3RzUzNE5JclVCR00yaWtWNnVJakFGWGx0TkJzT0E?oc=5",
-          "title": "Cambodia Reviews 2026 Development Push in Preah Sihanouk, Eyes Model Economic Zone Status",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false
-    },
-    {
       "key": "60a2a849e8",
       "title": "S.E Asia: BII, Pentagreen Commit USD 40 Mn Follow-On Financing For ib vogt’s Solar, BESS Projects",
       "lang": "en",
@@ -4735,7 +4518,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 5.64,
+      "heat": 5.31,
       "latest": "2026-12-24T03:31:48+00:00",
       "refs": [
         {
@@ -4770,7 +4553,7 @@
         "vietnam"
       ],
       "sensitive": false,
-      "heat": 5.64,
+      "heat": 5.31,
       "latest": "2026-12-24T03:30:00+00:00",
       "refs": [
         {
@@ -4792,6 +4575,41 @@
       "official": false
     },
     {
+      "key": "c49d0296a5",
+      "title": "Thailand challenges US trade probe, seeks more tariff exemptions",
+      "lang": "en",
+      "outlets": 2,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "thailand"
+      ],
+      "sensitive": false,
+      "heat": 5.27,
+      "latest": "2026-12-24T03:05:32+00:00",
+      "refs": [
+        {
+          "source": "Thaiger",
+          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOZ1JTTlR6WGxzM1BrOHB3SXdyZTNvTzYxNmNtQzdTdTk1M2xQYWdwZm5rYTRtLTdVTDlIeXdoWHZ6WGVyLXNvUklNV0FWd3hmQkQxcjFfb1RpQTNWZGFKSm50WVMzS0kxOVVpRWw2bS1RZUtUQTRjM0NrS0w2Z0RZSGNZSE1iMlM3QzBoWWJfTjZUZTNIRWRHR1ZfUTFOVnJaM0E?oc=5",
+          "title": "Thailand challenges US trade probe, seeks more tariff exemptions",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "Borneo Bulletin",
+          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOckZfRHp6SnlSdlN6ajM1Y1ZZV1lnUUpBcEREaGlLZWNlMGg0eXpRWEFvTTJZNVRUOWdpY2RYSzJMRVJKRUpBRzJYVm5hbzJmUXpRZThPMndjXzJCLWk0ektDTGVoQy1Eb3ZGT3R1bG9MOEU5Q0ZDNzhINkxhVGJIMnVZdTFzZUI0X3E1NjF3?oc=5",
+          "title": "Thailand to seek US tariff exemptions on more products",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false
+    },
+    {
       "key": "fa2af24801",
       "title": "CAMBODIA-CHINA BILATERAL TRADE TOPS $20 BILLION IN FIRST 11 MONTHS OF 2026",
       "lang": "en",
@@ -4805,7 +4623,7 @@
         "cambodia"
       ],
       "sensitive": false,
-      "heat": 5.56,
+      "heat": 5.22,
       "latest": "2026-12-23T14:29:37+00:00",
       "refs": [
         {
@@ -4821,13 +4639,6 @@
           "title": "Cambodia-China trade exceeds $20 bn in 11 months of 2026",
           "origin": "news",
           "summary": ""
-        },
-        {
-          "source": "BTV",
-          "link": "https://t.me/BTVNEWSGlobal/10128",
-          "title": "CAMBODIA-CHINA BILATERAL TRADE TOPS $20 BILLION IN FIRST 11 MONTHS OF 2026",
-          "origin": "telegram",
-          "summary": "December 23, 2026 - Cambodia-China bilateral trade topped $20 billion in the first 11 months of 2026, highlighting the continued expansion of economic and trade cooperation between the two countries. Their leaders also reaffirmed their commitment to strengthening bilateral ties and promoting further"
         }
       ],
       "media": [
@@ -4836,12 +4647,6 @@
           "link": "https://t.me/BTVNEWSGlobal/10137",
           "source": "BTV",
           "published": "2026-12-23T14:29:37+00:00"
-        },
-        {
-          "type": "photo",
-          "link": "https://t.me/BTVNEWSGlobal/10128",
-          "source": "BTV",
-          "published": "2026-12-23T06:49:59+00:00"
         }
       ],
       "official": false
@@ -4851,7 +4656,7 @@
       "title": "Sarus crane chicks successfully hatched in Cambodia's Lomphat Wildlife Sanctuary",
       "lang": "en",
       "outlets": 2,
-      "growth": -1,
+      "growth": 0,
       "tips": 0,
       "topics": [
         "people"
@@ -4860,7 +4665,7 @@
         "cambodia"
       ],
       "sensitive": false,
-      "heat": 5.49,
+      "heat": 5.16,
       "latest": "2026-12-23T13:44:00+00:00",
       "refs": [
         {
@@ -4907,7 +4712,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 5.44,
+      "heat": 5.11,
       "latest": "2026-12-24T01:07:00+00:00",
       "refs": [
         {
@@ -4923,121 +4728,6 @@
           "title": "Australian government services go dark on holiday cyberattack fears",
           "origin": "news",
           "summary": "Services run by Australia’s financial regulator, treasury, employment ministry and tax office will go offline until Jan 4."
-        }
-      ],
-      "media": [],
-      "official": false
-    },
-    {
-      "key": "d26ce9152a",
-      "title": "Tea Banh leads Cambodian delegation to funeral ceremony for late Thai PM Chavalit",
-      "lang": "en",
-      "outlets": 2,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "useful",
-        "people",
-        "economy"
-      ],
-      "countries": [
-        "cambodia",
-        "thailand"
-      ],
-      "sensitive": false,
-      "heat": 5.34,
-      "latest": "2026-12-23T11:54:00+00:00",
-      "refs": [
-        {
-          "source": "The Star",
-          "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQaXQtV3RrRTg0Rzlkb0k0VXJlUFpRazJsOWpuemwzVVJDMDNWZzZRbkRxZl9WSXNaeG9uQlE2ZzZZTk9XSjRLZzV6WEJpbkhSMVRXSUJrMTE4MGV1VWJ4NU1ESzlGdUU3NDRvRVB0aXhZNXFvVkdqVnljUmJEMS1KeWRZZXVBc1JQSHZ0NDRKcHlQWGhrYzR5UVkxZzcyVlFGc0o0ZnRNellrWUFvM2hTWE9IQkxoTkx3M0hNY0hhZUVhZ0ZLd0M0QzhwSlltWjJQcVFLUEwxU29JWUJV?oc=5",
-          "title": "Tea Banh leads Cambodian delegation to funeral ceremony for late Thai PM Chavalit",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "Phnom Penh Post",
-          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPbXdNWkhWdEhPMkUxczMzSzRUaWpRTzZwbWF0Wl84bHRLNTIwOEJjNHpmb3BCQUZtbkZRUHhmdHlKcXJZa0dDcVFQQTFONHFhdVVkRDBzS1RtTG5EWHRyNDd5cXUxcUMzWEFldHI4WTNxVTRyT3FHMm5NU2U4MkJYX1VWeS1neGVGaEV1RXpzYUN0YzFPTE4wRWNPOFNwclZfdU9ORWNOTmlqeGpJ?oc=5",
-          "title": "Tea Banh leads Cambodian delegation to funeral ceremony for late Thai PM Chavalit",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "The Star",
-          "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNR3UtSklzajAtc0ZWcnRUX3VxUUFMNENYbjBVLUg1WmdsTzdyemV2ZHNTdVg1ZC1uZG5kcEJfaW5ORmFkZm83N3NLSWNqeDRad2dTaUVLTkdQY244ZF9abHNEM214b082eFJOYTI0NFA0aWJWZEg0bnJQVTUtNmphVXhkVHd0WldqN2Y0bnhXSVBCdFJmSWdsSGQtNTMwRS1RLVBtckpVWjJYMkN6RFNqeWRucU50enJ3NTFYRkkwUTlwQUltWmxfQ3N0RXE5QlZaMklGS1JCLUktX2U3WlQzc3FZdVJxLWVnNEVF?oc=5",
-          "title": "Former Cambodian DPM Tea Banh leads delegation to funeral ceremony for late Thai PM Chavalit",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false
-    },
-    {
-      "key": "f89bda526a",
-      "title": "Vietnamese PM Le Minh Hung to make first official trip to China",
-      "lang": "en",
-      "outlets": 2,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "people"
-      ],
-      "countries": [
-        "vietnam"
-      ],
-      "sensitive": false,
-      "heat": 5.3,
-      "latest": "2026-12-23T23:28:00+00:00",
-      "refs": [
-        {
-          "source": "Báo VietNamNet",
-          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPeWgzX1dEZDBETThmUllSSko1R0JQOUlGazIxTXdneXRrcllQQmZTdzlOS2lkd2NyQ1N6S2VER1NUblZ2QlhDam9CaXV3MjB3RDFNMkpRVHZodnVjaEZaNFYxeERuSTI2UVRLb1NxSzNxSWxMLXdWcjd4U0c2cjd0eC04M2FLUjdTOHNNaWZjY1g1MTFCelNpMGIydm5vdmNKMi0w?oc=5",
-          "title": "Vietnamese PM Le Minh Hung to make first official trip to China",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "Vietnam.vn",
-          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQbXIxS3FlTXYtam02dHoyLVZvTkVZQk9seWY2TC14Q0M1bUxiNTVHYUNYNFdCYmsxd2otbm9VbDg4WldnZVF4Z2Jiejh4STZGLWRBQ1BDclU4ZmF3THQxN3U3bXhzS1RSR0lNYU9vcnFYMTBLQ0lRbFJIZmFRUG1KWnFWLVNoWFVVUS16WUh3bDlLQUEwNTkyc2tndw?oc=5",
-          "title": "Prime Minister Le Minh Hung is about to make his first official trip to China.",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false
-    },
-    {
-      "key": "a12ae6b986",
-      "title": "Thailand seeks Russia’s help tracing 39 Thais reportedly lured into Ukraine war",
-      "lang": "en",
-      "outlets": 2,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "people"
-      ],
-      "countries": [
-        "thailand"
-      ],
-      "sensitive": true,
-      "heat": 5.11,
-      "latest": "2026-12-23T21:08:03+00:00",
-      "refs": [
-        {
-          "source": "Delco Times",
-          "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFA3ckhpMHgwZXloVW0zTW9fV0Q2emh1alBmVVF5SGVydXlvVm9FNnZUN3RYMUZnQllQdFNRcWl2cXVwTnNDMk9jQVFhcWR4UVljMmdFV1JtNVo1YXQ3Q3BjX0xITjlVVG80Mk5RWXlFalVLekx5?oc=5",
-          "title": "Thailand seeks Russia’s help tracing 39 Thais reportedly lured into Ukraine war",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "Hartford Courant",
-          "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9JS2ZiejdjWEl6a0M3S1lXVjBZUnBuOUc3V3lvUmdmYjhsWDVSWFl5ZWxBeE5JLXg0ZUhvOGNQbGZGZi1qUFVGWnlEbGVSOXB6WUFObVdiWUpjUzN6ZTN6cllIZ3lTVDZocTQyY1hCdGU?oc=5",
-          "title": "Thailand seeks Russia’s help tracing 39 Thais reportedly lured into Ukraine war",
-          "origin": "news",
-          "summary": ""
         }
       ],
       "media": [],
@@ -5081,31 +4771,33 @@
       "official": false
     },
     {
-      "key": "38776d66e1",
-      "title": "Australia warns backpackers to skip beach parties after Christmas chaos",
+      "key": "f89bda526a",
+      "title": "Vietnamese PM Le Minh Hung to make first official trip to China",
       "lang": "en",
       "outlets": 2,
-      "growth": -1,
+      "growth": 0,
       "tips": 0,
       "topics": [
-        "travel"
+        "people"
       ],
-      "countries": [],
+      "countries": [
+        "vietnam"
+      ],
       "sensitive": false,
-      "heat": 4.66,
-      "latest": "2026-12-23T15:41:03+00:00",
+      "heat": 4.97,
+      "latest": "2026-12-23T23:28:00+00:00",
       "refs": [
         {
-          "source": "Inquirer – Global Nation",
-          "link": "https://globalnation.inquirer.net/353580/australia-warns-backpackers-to-skip-beach-parties-after-christmas-chaos",
-          "title": "Australia warns backpackers to skip beach parties after Christmas chaos",
+          "source": "Báo VietNamNet",
+          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPeWgzX1dEZDBETThmUllSSko1R0JQOUlGazIxTXdneXRrcllQQmZTdzlOS2lkd2NyQ1N6S2VER1NUblZ2QlhDam9CaXV3MjB3RDFNMkpRVHZodnVjaEZaNFYxeERuSTI2UVRLb1NxSzNxSWxMLXdWcjd4U0c2cjd0eC04M2FLUjdTOHNNaWZjY1g1MTFCelNpMGIydm5vdmNKMi0w?oc=5",
+          "title": "Vietnamese PM Le Minh Hung to make first official trip to China",
           "origin": "news",
-          "summary": "SYDNEY — Backpackers have been urged to skip traditional “Orphans’ Christmas” parties on Sydney’s  beaches this year after huge gatherings that left mountains of garbage and broken glass. Travellers from across the world have for years massed on the golden beaches that fringe the city on Christmas D"
+          "summary": ""
         },
         {
-          "source": "Borneo Bulletin",
-          "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBzNnhUMkxYaVE1eTFaSTg1X2RQLWZxdk1tWC0ybXBKUDhFUXVVUFdkSF9NYXFYYVoxN1NNTFR2b2VxTUgtUUFWTlJqd1dGRGpneHBj?oc=5",
-          "title": "Australia warns backpackers to skip beach parties after chaos",
+          "source": "Vietnam.vn",
+          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQbXIxS3FlTXYtam02dHoyLVZvTkVZQk9seWY2TC14Q0M1bUxiNTVHYUNYNFdCYmsxd2otbm9VbDg4WldnZVF4Z2Jiejh4STZGLWRBQ1BDclU4ZmF3THQxN3U3bXhzS1RSR0lNYU9vcnFYMTBLQ0lRbFJIZmFRUG1KWnFWLVNoWFVVUS16WUh3bDlLQUEwNTkyc2tndw?oc=5",
+          "title": "Prime Minister Le Minh Hung is about to make his first official trip to China.",
           "origin": "news",
           "summary": ""
         }
@@ -5114,33 +4806,33 @@
       "official": false
     },
     {
-      "key": "874598f2d4",
-      "title": "Uzbekistan's fresh produce exports to Malaysia rise 15% in 2026",
+      "key": "a12ae6b986",
+      "title": "Thailand seeks Russia’s help tracing 39 Thais reportedly lured into Ukraine war",
       "lang": "en",
       "outlets": 2,
       "growth": 0,
       "tips": 0,
       "topics": [
-        "economy"
+        "people"
       ],
       "countries": [
-        "malaysia"
+        "thailand"
       ],
-      "sensitive": false,
-      "heat": 4.49,
-      "latest": "2026-12-23T13:40:03+00:00",
+      "sensitive": true,
+      "heat": 4.78,
+      "latest": "2026-12-23T21:08:03+00:00",
       "refs": [
         {
-          "source": "FreshPlaza",
-          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQcTJVajJsa253dmVxTU1fSk1XMldhbUpVR3Rrb1hjbngxQ2ZKeV8xSXRsMWJtajhLdXA4M0hHZDRGbWlEMHB4SG96VjBHQk0yN3F1d2NVd1RsYzNETV9YQmRBTmFvX05CZk1nNm9kMEdybnZBaFNUS3N4N2FYamF3LUk0cWNlRUR1dHhEcGE2UGdFVUVvb2dRa3plaFVmb2EwZHZWVWhpaEFDRFZxeHJtbA?oc=5",
-          "title": "Uzbekistan's fresh produce exports to Malaysia rise 15% in 2026",
+          "source": "Delco Times",
+          "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFA3ckhpMHgwZXloVW0zTW9fV0Q2emh1alBmVVF5SGVydXlvVm9FNnZUN3RYMUZnQllQdFNRcWl2cXVwTnNDMk9jQVFhcWR4UVljMmdFV1JtNVo1YXQ3Q3BjX0xITjlVVG80Mk5RWXlFalVLekx5?oc=5",
+          "title": "Thailand seeks Russia’s help tracing 39 Thais reportedly lured into Ukraine war",
           "origin": "news",
           "summary": ""
         },
         {
-          "source": "UzDaily.uz",
-          "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOalZYbGpYZkpsa2VDbzVhblpRcUVKODJtUGhEbzdZRWRqN2FiVXpsQmhRdkhzWEdLeURiMmUxamxuM3A3YjcxV2Vaa1RVX09BZTBjZklGWHdWel85aHpGZnQwQlMya1pVdnNWaURKVmtpcTJ5MG5MaUlyUUtfUHh4cHBDZW9pUi1VWUUtWXhmQQ?oc=5",
-          "title": "Uzbekistan's fruit and vegetable exports to Malaysia rise 15%",
+          "source": "Hartford Courant",
+          "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9JS2ZiejdjWEl6a0M3S1lXVjBZUnBuOUc3V3lvUmdmYjhsWDVSWFl5ZWxBeE5JLXg0ZUhvOGNQbGZGZi1qUFVGWnlEbGVSOXB6WUFObVdiWUpjUzN6ZTN6cllIZ3lTVDZocTQyY1hCdGU?oc=5",
+          "title": "Thailand seeks Russia’s help tracing 39 Thais reportedly lured into Ukraine war",
           "origin": "news",
           "summary": ""
         }
@@ -5162,7 +4854,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 4.42,
+      "heat": 4.09,
       "latest": "2026-12-23T12:51:54+00:00",
       "refs": [
         {
@@ -5195,7 +4887,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 4.33,
+      "heat": 4.0,
       "latest": "2026-12-23T11:46:35+00:00",
       "refs": [
         {
@@ -5228,7 +4920,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 4.31,
+      "heat": 4.0,
       "latest": "2026-12-23T11:32:28+00:00",
       "refs": [
         {
@@ -5261,7 +4953,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 4.19,
+      "heat": 4.0,
       "latest": "2026-12-23T10:05:47+00:00",
       "refs": [
         {
@@ -5296,7 +4988,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 4.06,
+      "heat": 4.0,
       "latest": "2026-12-23T08:30:16+00:00",
       "refs": [
         {
@@ -5318,69 +5010,31 @@
       "official": false
     },
     {
-      "key": "17cb80a0d0",
-      "title": "At least eight dead amid floods, landslides across Indonesia",
-      "lang": "en",
+      "key": "a666dacd93",
+      "title": "U.S. Embassy Brings Freedom 250 Founders Museum to Techo International Airport",
+      "lang": "km",
       "outlets": 2,
       "growth": 0,
       "tips": 0,
       "topics": [
-        "people"
+        "economy"
       ],
-      "countries": [
-        "indonesia"
-      ],
+      "countries": [],
       "sensitive": false,
       "heat": 4.0,
-      "latest": "2026-12-23T07:17:00+00:00",
+      "latest": "2026-12-23T07:58:43+00:00",
       "refs": [
         {
-          "source": "Straits Times – Asia",
-          "link": "https://www.straitstimes.com/asia/se-asia/at-least-eight-dead-amid-floods-landslides-across-indonesia",
-          "title": "At least eight dead amid floods, landslides across Indonesia",
-          "origin": "news",
-          "summary": "A landslide triggered by heavy rain In Yogyakarta swept three vehicles carrying tourists into a ravine."
-        },
-        {
-          "source": "The Jakarta Post",
-          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPdU9YV3U4Rmtnb1UtNTdKVWV4NE9LRmlnZk9ha3hHeDlWMXh2ejdNUV92MTRRbDJaU1drN1NIa2FnU0RZV2kydl9VVl9tcGsxWDRQWmRzV3RwSzhyUzZ5UWd0bW0wYjNOTEtfR2dubm1xbHlrYkFMUVBVYUYwT0VYOEExdjdtWHNETlpnTjJrbzBIbTE1MTkxUGlFQ09lZjdkWnp1cE1RdHZYYjRwbVE?oc=5",
-          "title": "At least eight dead amid floods, landslides across country",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false
-    },
-    {
-      "key": "9bf16042e0",
-      "title": "Singapore's economy grew 3.9 pct annually from 2021 to 2025",
-      "lang": "en",
-      "outlets": 2,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy",
-        "useful"
-      ],
-      "countries": [
-        "singapore"
-      ],
-      "sensitive": false,
-      "heat": 4.0,
-      "latest": "2026-12-23T05:45:47+00:00",
-      "refs": [
-        {
-          "source": "www.nampa.org",
-          "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9rTWRmTklMVTBwN3VuQmoybG1JNFRraUJYZ2IxQmRqTnlaUjNrZGFKQWhCV0NHZWVWZXloanFwbDNwM2hzSlZNZlNiVQ?oc=5",
-          "title": "Singapore's economy grew 3.9 pct annually from 2021 to 2025",
+          "source": "Cambodianess",
+          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOWDF5Q3RSeEJFZW5lR1hWN2tHakdmUG9qVGpCSmZ5SUlqOC1xUGZMWERnOE01MnNzQzd3T3VkXzB6V3p1Z0MtdmRHcmJ6aVBpY1pZNWZzYm1mMlFhc0FlUzJXeXJSUkNqWUcybDFiVUlyYlZXdDFjSDB4Z1VuV1k0dzdNSy1TUXh2NVRYQWVPTVl1VzB0bE5XM0M2U2luRWNUVFAwTm5GUEl6MTBVZFE?oc=5",
+          "title": "U.S. Embassy Brings Freedom 250 Founders Museum to Techo International Airport",
           "origin": "news",
           "summary": ""
         },
         {
-          "source": "AsiaOne.com",
-          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPcFF2bmo0aWxRWWhBbDNwNEhsTkhJeWl1OTFNT1Zad190bEJhbDJBX2hmTzlhb2liQ1dpS3dLQTA0MHloU2RjbUxNVGY1VFdkcGJneVE0MUJUVlYzMVZGS2F1VHhZeHRES3F6bVlrRGFtVmFNZVptbEluajNWNUN1OXhOTEx1YVRrZnFjQ3lwOTQzLXM?oc=5",
-          "title": "Singapore's economy grew 3.9% from 2021 to 2025, labour productivity also rose: MOF report",
+          "source": "Kiripost",
+          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNNkpOcURBcWx1U0xvMV9abEZZRHFVOTNrR0lmNE9kM0dYcHpYeWFBS1M1RHVvTFFWby1aRUlzLUZWRVY0TzJqTnhkY3UwMEJ2VUxDN090SHJqZDQ0MU1nLVNmdW5KbjJUQjh6eWRMTlBLNWlkS3U1RVVhdmlFcjlSY2Q5UmVrTFpSdXJidnlxY1JSVHJpYkc5dUVOenRYQ052OU4w?oc=5",
+          "title": "U.S. Embassy Brings Freedom 250 Founders Museum to Techo International Airport",
           "origin": "news",
           "summary": ""
         }
@@ -5424,8 +5078,8 @@
       "official": false
     },
     {
-      "key": "a34334f414",
-      "title": "JG Summit eyes 49% in DHL Supply Chain unit",
+      "key": "45d02f8d3e",
+      "title": "Nvidia CEO reiterates call for US chip exports",
       "lang": "en",
       "outlets": 2,
       "growth": 0,
@@ -5433,59 +5087,22 @@
       "topics": [
         "economy"
       ],
-      "countries": [
-        "philippines"
-      ],
+      "countries": [],
       "sensitive": false,
       "heat": 4.0,
-      "latest": "2026-12-23T02:04:00+00:00",
+      "latest": "2026-12-23T00:26:53+00:00",
       "refs": [
         {
-          "source": "Inquirer – Business",
-          "link": "https://business.inquirer.net/627691/jg-summit-eyes-49-in-dhl-supply-chain-unit",
-          "title": "JG Summit eyes 49% in DHL Supply Chain unit",
-          "origin": "news",
-          "summary": "MANILA, Philippines — JG Summit Holdings Inc. is deepening its push into Philippine logistics through a proposed 49-percent stake in DHL Supply Chain’s local contract logistics unit, though no deal value was disclosed. On Tuesday, the Gokongwei-led conglomerate and DHL Supply Chain announced plans t"
-        },
-        {
-          "source": "Rappler – Business",
-          "link": "https://www.rappler.com/business/jg-summit-stake-dhl-supply-chain/",
-          "title": "Gokongwei-led JG Summit to acquire 49% stake in DHL Supply Chain Philippines",
-          "origin": "news",
-          "summary": "DHL Supply Chain will retain a 51% stake in the business, allowing it to maintain operational control of its logistics operations in the country"
-        }
-      ],
-      "media": [],
-      "official": false
-    },
-    {
-      "key": "fcb59257e5",
-      "title": "AI boom to sustain Vietnam’s growth at 8.7% in 2027 - HSBC",
-      "lang": "en",
-      "outlets": 2,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "vietnam"
-      ],
-      "sensitive": false,
-      "heat": 4.0,
-      "latest": "2026-12-22T17:44:23+00:00",
-      "refs": [
-        {
-          "source": "www.tmgm.com",
-          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQdkVBVE52aGp6aFJ4bUdmM1hWMWVsMWZHU0hfVVkxejU5VzNmSER6OEJ3SEVSSGgxQlhEOUhvajlWSkRGYXlSekpndFdxejQ5STJlMmJ1QnZDUHU0VlZHZ3BrOFNxeWtHTkwyenI0bEpZejViRVdxMWo5RnlfcUxOaWw0RWdmMElkTFJtSl9ZLTVSVWJUcFFISERXR0RnS1lkNlVJa2xPZnNxUldGa0ctbm9mT0xqSjFtaHc?oc=5",
-          "title": "AI boom to sustain Vietnam’s growth at 8.7% in 2027 - HSBC",
+          "source": "The Jakarta Post",
+          "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQYmdzT2NjejZ6UVoydUtiRVZ0SVNOU1ExdDVTNVRZQVBpT3p0SVR0ckNmeWpIQThEX2Nkd0hxTGk4R01EVnJpc0FkZUhkM3NtemRKazFadXNNT1l3aTdZWnBVa2NpbEczTkQwSmp3RUs2alUteGg1VjdXT2QzQndJZlIxZEFnMDZNNzhCd211UUtRYlhDb0hJelBfdGhiWWhLcmtSVkhPT2xtQVVCcW5NSXBydDZjcmVKa1pxdHkybnpEU05ZWVViS1gwcmdGSjFaLWtqeUtrVjYxdw?oc=5",
+          "title": "Nvidia CEO reiterates call for US chip exports",
           "origin": "news",
           "summary": ""
         },
         {
-          "source": "FXStreet",
-          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNT0FudWowbmdGUmhYSnI3Skx5Z1liRkhGLW1MaGtUZkdNSnJRY2cyWFVTODVaTUdjY0hndUw0WFhvV1FfVGNfV2xPY1Z4LUlpNF84bktHVHVkWXpmT3FyZmZWaUFvWjU5SmZjQkxTYlNEbE1tWTFDTUhsRTNmR1JiR3BodHhSRV84SVBWTHUyVlNGazZOMFQ0?oc=5",
-          "title": "Vietnam: AI boom to sustain 8.7% growth in 2027 - HSBC",
+          "source": "Free Malaysia Today",
+          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQSUhhY2tMS2FFSEFib0lGRkxSOGpmX1pwQ3BMVk4xa2s2bTV2V0l0MlRsa3VRbkZubXhFWkdaWEowcWQ1UTVPQVQwb3loYTQ1Z0dOTC1jRVI4TGlPNndOUlYzb2ViY0JVTEtSSlV5SEl4ODlreFJUWUYwMGFaSUVHZVlTbkpRUmlKVDNsckNRdnVoYnNwdDlYODlDdmVZVzFGeG1BSWRBc1JXdw?oc=5",
+          "title": "Nvidia CEO reiterates call for US chip exports",
           "origin": "news",
           "summary": ""
         }

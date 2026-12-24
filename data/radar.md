@@ -1,36 +1,34 @@
-# Khmer-Asian News · talking points (2026-12-24T07:48:54+00:00 UTC)
+# Khmer-Asian News · talking points (2026-12-24T11:49:36+00:00 UTC)
 
 Stories several independent outlets are covering now. Khmer first, then English.
 
 ## Khmer
 
-1. **ឯកឧត្តម វង សូត ផ្ដល់អនុសាសន៍ដល់ប្រតិភូយុវជនកម្ពុជា នៃកម្មវិធី SSEAYP លើកទី៥០ ឱ្យខិតខំបង្ហាញសក្តានុពល និងអត្តសញ្ញាណជាតិ ដើម្បីលើកកម្ពស់កិត្យានុភាពកម្ពុជាលើឆាកអន្តរជាតិ** (2 outlets · people · cambodia, asean · 🏛 state media)
-   - [TVK](https://t.me/TVKCambodia/144441)
-   - [BTV](https://t.me/btvnewscambodia/357946)
-   - [TVK website](https://www.tvk.gov.kh/news/239875)
-   - 📷 photo to embed (credit TVK): https://t.me/TVKCambodia/144441
-   - 📷 photo to embed (credit BTV): https://t.me/btvnewscambodia/357946
-2. **ធនាគារជាតិនៃកម្ពុជា កម្រិតទំហំប្រតិបត្តិការ KHQR ឆ្លងគ្រឹះស្ថានត្រឹម ២លានរៀល ឬ ៥០០ដុល្លារអាមេរិក ជាបណ្ដោះអាសន្នរយៈពេល ២សប្តាហ៍** (2 outlets · economy, useful · cambodia)
-   - [Post Khmer](https://t.me/khmerpost/55984)
-   - [Thmey Thmey](https://t.me/thmeythmeymedia/96913)
-   - 📷 photo to embed (credit Post Khmer): https://t.me/khmerpost/55984
-   - 📷 photo to embed (credit Thmey Thmey): https://t.me/thmeythmeymedia/96913
-3. **សញ្ញាបណ្ណអចិន្ត្រៃយ៍ដំបូងគេបង្អស់ ត្រូវបានបោះផ្សាយលើផ្សារមូលបត្រកម្ពុជា កៀរគរទុន ១០០លានដុល្លារ ក្នុងអត្រាការប្រាក់៨% ក្នុងមួយឆ្នាំ** (2 outlets · economy, invest · cambodia · 🏛 state media)
-   - [Fresh News](https://t.me/freshnewsasia/314461)
-   - [TVK](https://t.me/TVKCambodia/144439)
+1. **ទេសាភិបាលធនាគារជាតិ៖មានជនខិលខូចលួចចូលប្រព័ន្ធITរបស់ធនាគារហើយកាន់កាប់គណនីអតិថិជននិងលួចផ្ទេរប្រាក់!** (2 outlets · economy · cambodia)
+   - [Vayo FM](https://t.me/vayofm/67724)
+   - [BTV](https://t.me/btvnewscambodia/357989)
+   - 📷 photo to embed (credit Vayo FM): https://t.me/vayofm/67724
+   - 📷 photo to embed (credit BTV): https://t.me/btvnewscambodia/357989
+2. **ធនាគារ អេស៊ីលីដា បោះផ្សាយសញ្ញាបណ្ណអចិន្ត្រៃយ៍ដំបូងគេបង្អស់នៅកម្ពុជា ដោយប្រមូលបានមូលធនថ្មីចំនួន ១០០ លានដុល្លារអាម៉េរិក** (2 outlets · economy, invest · cambodia · 🏛 state media)
+   - [Thmey Thmey](https://t.me/thmeythmeymedia/96924)
    - [TVK website](https://www.tvk.gov.kh/news/239820)
-   - 📷 photo to embed (credit Fresh News): https://t.me/freshnewsasia/314461
-   - 📷 photo to embed (credit TVK): https://t.me/TVKCambodia/144439
+   - 📷 photo to embed (credit Thmey Thmey): https://t.me/thmeythmeymedia/96924
+3. **ក្រសួងការងារ និងរដ្ឋបាលខេត្តឈុនឆុងណាម នៃសាធារណរដ្ឋកូរ៉េ ពង្រឹងកិច្ចសហប្រតិបត្តិការលើការបញ្ជូនពលកររដូវកាលតាមប្រព័ន្ធរដ្ឋ និងរដ្ឋ (G2G)** (2 outlets · useful · — · 🏛 state media)
+   - [CNC](https://t.me/cnc_hotnews/131772)
+   - [TVK](https://t.me/TVKCambodia/144460)
+   - [TVK website](https://www.tvk.gov.kh/news/239998)
+   - 📷 photo to embed (credit CNC): https://t.me/cnc_hotnews/131772
+   - 📷 photo to embed (credit TVK): https://t.me/TVKCambodia/144460
 
 ## English
 
-4. **Bank of Thailand holds policy rate steady at 1%** (15 outlets · economy · thailand)
+4. **Bank of Thailand holds policy rate steady at 1%** (11 outlets · economy · thailand)
    - [Thai PBS World](https://news.google.com/rss/articles/CBMiVkFVX3lxTE5KM29pNy0wVktkLTVEamhINGFNYmViRl9lRVNkWUdwZm84ZXBoeUZoR013NmJGUGpmNWZwV25xSWlWUjJDOWtqM0JGWENkV0NVdlF6MlhR?oc=5)
-   - [Thaiger](https://news.google.com/rss/articles/CBMiqAFBVV95cUxQNlJ6UWxqYjRGVlNOX0tpSElBQzhSaXJoODNhRUhaZW1ac0F3Q3BrQi1QZzJaREJ6V3FQT1FKQ091YmRMaGtRdmZ4QUNfOVZPTl9TMnRESTVFYy1ESHIzWmJjOTk3U2tqRDViOENLb0Vsbkp6OWx0WkZtWURaN19XQXJnaWRyNm4wWmRudm5sUXI0cjZMVlpnWXotR1lGUWtqQnZmd1lBNG0?oc=5)
    - [China Labour Bulletin](https://news.google.com/rss/articles/CBMingFBVV95cUxOU0djdGdBMXB4QlZadkJfcTcybk5PaFRmb1hIeEt5ZHJHYXhXc0NjWkN0U2pvZTV5X2dTcXhxN25fM3VsSHFZWm1lREdBMU5aekVVTGVrX0E1Zzg5cFEzaUxSVjJRVk1zeDJyRlo4eXNwdm4yaVNuSVAwUTBIRkF0LWltUTNWTWRxaUlrQ1BXSHhFNjM3cGl0NkhWQkhTQQ?oc=5)
    - [WSJ](https://news.google.com/rss/articles/CBMingFBVV95cUxNS3VCbjhnWXgwaHdtTTlZM1FSR3JEc001b3JrR0VPNFFETkJlSnRUZGdWclJlVmliVkJLWVpGZGVMWjFGeXZobngtSFQyODFiUWJDdXVvRTRiZWx1eWw1YXhzeWlLZG9oWThKcHZtQ2RpOGRhVGt4LWt3X2x0dVJyQzFNYWJvMWxVNFlxbEdXQ2h4NlZaTmJRSERKd0NZUQ?oc=5)
    - [Bloomberg.com](https://news.google.com/rss/articles/CBMisAFBVV95cUxPVVVfY2c0QzJGcjYzRmpXMkdEVVpvOWFSblhWa2ZOOURfNFoxYzVEZUx3TkNJbGJiNkg2ZnJIWDJyc0tQSFczYXB4eTd0Qi1XbnBXV0szRDcxeEdmX3h5UjVxbmZWeHQxTm80alZfRmRjSnVaU3RLMDhfazFMeFNsazROZ1FfWjZLNWViNFFjUllzQmNlNDNuWkt1aDh5SnlzQ2VXcTl4T2NVc3BmWGZjZA?oc=5)
    - [The Business Times](https://news.google.com/rss/articles/CBMirAFBVV95cUxNT3l0VVEyOTczX3N0cERyMHpuNzkyZnJXbEdDNGxaelpnS3Q1UVVxcGV4NldhMGJZU3g0NXdoenNzbGFXX0Etbk9LaGdKOHRmVjFXZ3IteUVQNW9zN1NSS2pUM1RNS3NFVFlQS2NyS0o0clVjMzUyNV9DUm1iVTIwaXM3YUJVY29kNEtxbm5QbDdDMDVWM09pZ3phSVVSdjV3d2ItY2pNODJrY1J2?oc=5)
+   - [Pluang](https://news.google.com/rss/articles/CBMimwFBVV95cUxQcDE4NDVOQUpNRThoMjU3SjV5ZHVkSE1HM2NLRm5iTl9YZ2g0Z2ZPaEdGZmRWQ0ZZMFRBUmMxVGVHV1M3OTBFcVROU1J6LWJHNDJNb1lsNkpHQlN0cVBvTnFrUjBvMUFQQ2tVRld4UHVrNjV1N3ZtOElUV1pNVmh2aXhWSVBrWTN5UVVpTnhORGt0NS1PT3BjQXlDVQ?oc=5)
 5. **Singapore Raises Cyber Threat Alert as Financial Sector Faces Rising Attacks** (10 outlets · invest · singapore)
    - [The 420.in](https://news.google.com/rss/articles/CBMihwFBVV95cUxOU0FUdjZTYmc5TzJva3ExTHlhRFJuSzBfYmVUWXNhcERmUmd2a2hoVjdrWVMwRFViajBrQkNoSWRJWlE1T1VKcGJpQk5GRTRNSFJEWi1nTTVoN09uT0tDdTFicTh2NlVMNHlOSGk1bEw0NmpYTzRfV2hoaHFKa2RtWmYwRHY4dnM?oc=5)
    - [The Pioneer](https://news.google.com/rss/articles/CBMiswFBVV95cUxQbG1EZkVBNVdLYTlBcC1Zb2tzWWxVc1pLRC1wVll2bmYxanRveGlPMV85djdSWXJseUNPWUlZYm80enVocHhjT0ZZa21YREtuX2hwLWFPem9Dbm5Jc19QTTFOczQzaGJkWWpMY00wMmFQUFdhZ3d5Vk5Nbk9PaXRMWENYcHgwQVZnSHZDTHdCdmdrWk1IOXF4VkFQcjBvdXpCcHlleTZjcVkzVjZVN3U1ME5QRdIBwAFBVV95cUxOaVBiQ1I3cXB3eTJiamF2SU50elJoalYxakdrWS1IZlIydkItWFVlR3VXb0NaY1g4blpzNE0ydTctOWRFYzF2VVR0ZEIyeExNUjBiRXYtaGlMYWt6anB1U2pnblFxSUpBTnlqckU3SUZZOWJYTzRmUW81eGg1ZWk4VUJvVGVxUHQ4d3ZweUdIMTJ4YllHTEV2VlZBbDNuUDIwdC1SQktOdnJvRnk3T1ByRElKRHc0dldKTHczaWJQQk0?oc=5)
@@ -49,33 +47,29 @@ Stories several independent outlets are covering now. Khmer first, then English.
    - [China Labour Bulletin](https://news.google.com/rss/articles/CBMinwFBVV95cUxQby1nN21aLUxTTExzZEFpSDJTSWFIWWQ0eEkyakktMXhGbUx2V2xsYllTdGxJZXdvbklZTmViT3ZqVE9ITHlsbm9tSGVTYmZvQVhpWlg5Q1BqdmdBME1uZVNzTTR4OWJ0OG9EWWFHTV8tMTUzc1Rra0pvWlh2Vmd5anp2N005UFlDR1lxSk1SUE9NbU0zZ3EwX0IwaF9wam8?oc=5)
    - [联合早报](https://news.google.com/rss/articles/CBMi0AFBVV95cUxQM3lkbEw3ZkdMYVdRQlBNUlBrd1ItMjNkVjlZUGxzcUh6VHNpMG1oQnBEVjRkVDBvVzFnNGlUbjc4eTFXUWNlYUlyS0lISWVGU21jQVFYeTMtM1EwYmt3V3pFQnIzcUtiM1dFcElwTlpacWE5ZlRUcVVOZkJuel96SmlJdmQxZzJWeGdRZVZ5MnNmbS1UOURYZl9HbEtWNEpKcHZLVUFlM3R0YWsxMFhXa3pNU21OQUw5eW5FSk1ZS3BqT2FhUDg4SkJubm1PM2Vs?oc=5)
    - [Straits Times – Business](https://www.straitstimes.com/business/economy/singapores-core-inflation-rose-to-1-9-in-november)
+   - [CNA](https://news.google.com/rss/articles/CBMilwFBVV95cUxOalVyQTJLck9mM0JWSjFVRkttWVQ0bDFSRDJfSVhkUC1MY3F3ZXNtSWtIYk9OcnVPLW9OV3hUVlFoNkpBTEFxWWtxcGQxMnVxZ1UtNGFqbkd4ZzhkbklDakFZdTREUU5BTFBkT0Q0S09vbzk0aW1oY2NlbDFjYmthZjJhcEhkajA0TXlNUi1ScFU4bHhsOHk4?oc=5)
    - [The Star](https://news.google.com/rss/articles/CBMizgFBVV95cUxOamFHN3ItZTA3LVNURXA1cTA4ZC1QN25Wd3doUUVDekhrUVVheG1KTGl4QVlUb1VxQVNZcWl0Yk9xOUhBUmh3ZXNUVTFPQmR0d2Q4VEMtR0ZucVJOMFZ0cU5CVUhqeVkzU1FpdldFcTdhWUdKR0RuNHBzZzVONkFsdXJ0cUp4RnJuSHhEM1BpUENpcllDczdTTzE2QVJtUTdIcDI5WEpKRFptUGFwYm5id3NYbG03d3pTQ3NfOTV2U3hJeDlHcVp2VGlIS0RKQQ?oc=5)
-   - [CNA](https://t.me/cnalatest/23650)
    - 📷 photo to embed (credit CNA): https://t.me/cnalatest/23650
-8. **SK Hynix says it will invest US$10bil in AI, semiconductors** (4 outlets · invest · —)
+8. **Time's up for 7-Eleven in Cambodia** (3 outlets · useful, economy, travel · cambodia)
+   - [The Star](https://news.google.com/rss/articles/CBMioAFBVV95cUxOc0xqdkpwdnI0M0hhVmp2TzFac01qS3ZER3dOY0tmQmJJOWxtUHVqTWdfWGplZ3VvQzJJelRoMDNvRlJoaV9lMjVXWDlXMEVPTFctZFA2bDhwQzQwY0w3b3BfQVRVUUlYenRfTnVRNlFUczlrZDZPaW5GMmZPNVU1eGRZdHA2NXNtNVR2Q09SZEppdldxU2g0bU4tR1V0UEZY?oc=5)
+   - [AFP.com](https://news.google.com/rss/articles/CBMiWkFVX3lxTFBvOEVEaDhkanFTZzZjWXg2cmc4ZkdXcWNDeWQtcm5UOUtIMjhMTkFCSXh0anpUQXFoczlzdHUxQUJwbnplTTFzN3UtZ2JHYUNzaGo5U3hybV9lUQ?oc=5)
+   - [France 24](https://news.google.com/rss/articles/CBMiiAFBVV95cUxQT2tqRm5nRU1kTGZBR3piYV9mSGVrWjNNd0s2ejNFZTZ5WDRHUHNBTXBLR3daakpsRXhYUU9WN293WG5JVUhCak43Y3BlbTQyQlNvSEdDSkZiMFBjUVdkaUVhX1VlQ2QyYVRHM2RuVG5KcTA0U2hCdmJ6YTR6QW1lUzBwQ0tsLUtO?oc=5)
+9. **SK Hynix says it will invest US$10bil in AI, semiconductors** (4 outlets · invest · —)
    - [The Star](https://news.google.com/rss/articles/CBMiugFBVV95cUxOcHhIZzRmZ0hzMXJDa21HeTItQkhTZ2lPVHFiNkhtSnAySDJoZXlrRjQ5OVlmbE1HVDdfNlduZlBWekxOQlpSWld4SThGcHlCdkl4bExVWndVTWlHTmlrUFEzTF9NbzlWVUtESF9rSmd3SVRaV1BJZkp5WGx6T2lKRVFTLUxaY0dsc3hwTGZQMUVQcW5RR1A1S29sNVVwMUhJVUtEOGRGUFVBOWZMWDJNYnRfMjczeENyakE?oc=5)
    - [Straits Times – Business](https://www.straitstimes.com/business/sk-hynix-says-it-will-invest-us10-billion-in-ai-semiconductors)
    - [Borneo Bulletin](https://news.google.com/rss/articles/CBMingFBVV95cUxPTlUxOFRXMDJwRDdid3BjVFh1N0Z1UXNvc2JudWdNNjBhMDRuM09Gd0d3b3FTd0FIMVlWNUxSQ25rSEZNeWpQVWQxbTRZdHBTdlp3X29ndUM1bW1kbTBIdWZ4T19OZGJlaW9WcFE0eF9QTlZjWUhsNk5sYW1qTVd2VUx4d0ttakE3OEQ0eWVlOTRYUDNmempmdERsalNVUQ?oc=5)
    - [CNA Business](https://www.channelnewsasia.com/business/sk-hynix-invest-10-billion-ai-semiconductors-6735011)
-9. **TRINITY AIRWAYS LAUNCHES DAILY DIRECT FLIGHTS BETWEEN SOUTH KOREA’S INCHEON AND CAMBODIA’S SIEM REAP** (3 outlets · travel · cambodia)
+10. **Cambodia Releases 60 Siamese Crocodiles in Bid to Save Critically Endangered Species** (2 outlets · people, economy · cambodia)
+   - [Kiripost](https://news.google.com/rss/articles/CBMitAFBVV95cUxNQWE0NGJsQkxjTTh6Z1lZU0UtSnVZSzQzeG5jMzlTeW55SDgwUWxxdnR6bExDSXJXMzVTd2E4RTdNaXJuamxobWUxSFVzcjIweDhmRDREQmZMR08zUUV2Q3NIY1ZPd0dRRDVrcWN2QU56bHRUNWlkMFd1WUFyalVkTzlSZk1xM1JUQmNKNDJfRHUyODhXM3g0ME5Uc0lsZ1hXRC1pbk1uSkNweEpVY0h0c3lqU3M?oc=5)
+   - [Phnom Penh Post](https://news.google.com/rss/articles/CBMisAFBVV95cUxNV3dKcHVJSEVpVXVfZFVwSGhQTFdpWVJKeDVxOVZsaFhQNDVkWjBNTmZqR1RfczlXSUcwSDJpWDVNMDM2elpfY1ZueVp3dlJ6QmdVMUxPeG9faDJsVTdHSUUwcDBKTVR2empBeko3MzBoMFlBeTFaX1VkMW9mLUpCTWFUdldJejBNRV9pZ3lIbzI2WVoyX2x1ZWRBdmNMNVRQdV9BQ0tFMlpOWVFRYnRaaA?oc=5)
+11. **TRINITY AIRWAYS LAUNCHES DAILY DIRECT FLIGHTS BETWEEN SOUTH KOREA’S INCHEON AND CAMBODIA’S SIEM REAP** (2 outlets · travel · cambodia)
    - [BTV](https://t.me/BTVNEWSGlobal/10139)
-   - [Khmer Times](https://t.me/khmertimesbreakingnews/101127)
    - [https://deeparrival.com/](https://news.google.com/rss/articles/CBMihAFBVV95cUxNTV9LcktmQ21hZS1GT05wc0xRUWhVV1FpSXVqSWFCZkVyQzhsZi1ISGp6ckNMYzBLc3VBOV9yNldzQ3VMRVpzR1FnelRZYnMwRVU2Ymd5UHpBZUtDVEIyY0xNd3NhcTFXYkhVVHpxQjFkWkpUaVdITjQxY3gwOExwYUcxS3E?oc=5)
    - 📷 photo to embed (credit BTV): https://t.me/BTVNEWSGlobal/10139
-   - 📷 photo to embed (credit Khmer Times): https://t.me/khmertimesbreakingnews/101127
-10. **India Offers Free 30-Day Multiple-Entry E-Visas To Citizens Of 11 ASEAN Countries: Check Full List** (2 outlets · travel · asean)
-   - [NDTV Profit](https://news.google.com/rss/articles/CBMi1gFBVV95cUxQQmY4X1BHTnVDeFRRaTdObWtScG5kVC1pQm5TWG0wTVlXdWY1WjBqSXpKbmd4Y211a2htMGE5NXplTzdDbGZhLUh6SGlhSXBYX3doMjh3bGoyU3N3M1VUUDY3RjlFZGVNRFVraTFJRUJJZnhUMUVjY1hKbHAxYk84ZFNLdEM2aGxxUUJ1VFhPVlF5WTd4OWZ0Ym5udkF4WE9BNDFNSXVNUUZCVHluR3M3SnJMZXFBa3htaDM3NzgzNTBQRmJ5Z3hIS2NDU205aXpXU3VISDBR?oc=5)
-   - [NDTV](https://news.google.com/rss/articles/CBMiugFBVV95cUxPZEVEY0ZLQnJabTdyamFyTzhiMk9UZWY4Y2FsT2JhX2NpU1oyRUlWbmhlSm9yLWYzQWJuV0tXeXFtaG9zc2FFVDlZVFk3X29Kam1UX1U0bGNPVzFGTGRucUVaXzkzel9qcXZFU0RjaFFWcWVxazl1d0Z1S2REV3BUMW5DNlJTNS1YSWRjUTNZckEyNXdJVGtrbnNZOGV1X3hDcVRoN092UGl1dFJPSG9sZHpuc2RHNElMc2fSAcIBQVVfeXFMTnN4SXNYcDl2VzF3Q2lhN0gteGFpZHRueU1VVUVGQXZpSVp0S2hLLWkxQWV1azBKLVVOeDZlV3RBZTJyaHM0SGMxak9VRTc5Tk10N1Rzekc3ZDM5MnpmeU1GaHZCMzdjUmZsR2dMY2hlT3dIXzBWc1JRYXR5eHRrVkZndjlBWXVyTVprTUw1RGhRV1VzbUE5MDV6S1VOdnJEYU0zMGF0dVlBcHdUSTN5U3pscVZ4YjV1dzFMUGpzT0x6M1E?oc=5)
-11. **Scam-linked South Korean criminals deported from Cambodia** (3 outlets · useful · cambodia)
-   - [The Star](https://news.google.com/rss/articles/CBMivAFBVV95cUxNZ0NmUXRsb29RNW56NlVVdnpFQy1lRjNhb3VjZ1Y0VGdLaVF4SGtKUnhLZlk1N3l5eng0dk0zQURVU1lmamR6ck5ocG9IRHd5LTZqXzBlTnp4bnVudGRDbndfSy1fMG5Bc3FyZnVNUWR6cTZaS1EtOTAwZHdYR0tHWWdpVXQ5aGc1MW5lNTgzZ1VmT2phbXdGak5PU01XNHRVVzZLZDlJeVdRMjhkRUx6a3ZqTlY5a2t0TE54QQ?oc=5)
-   - [BTV](https://t.me/BTVNEWSGlobal/10122)
-   - [Phnom Penh Post](https://news.google.com/rss/articles/CBMijAFBVV95cUxQQU5PRFRybXR0Nmp5ZFUweEVTT0FfNUpnZTMtN2NnVGdWa1VYa3BNVDVMYnZKLTdnekVWYkJ1a19WSmoxcVhQaEF1alFLZ1l1MkRFSmtqVlJtYVFITXVnLVExTkxUQWcySFo5S1RIT2hqNDFmSjhKS0x4T0dHM1dXdDV6TEtLUnR4RkZucg?oc=5)
-   - 🎬 video to embed (credit BTV): https://t.me/BTVNEWSGlobal/10122
-12. **Laos nationals detained over wildlife trafficking in Srepok sanctuary** (2 outlets · people · laos, cambodia)
-   - [The Star](https://news.google.com/rss/articles/CBMizAFBVV95cUxOQ18ybWNnNWxyV2hDYTlyb005VmM1VUcySnhIZUdhQ0dHY3VzM0kwNzd1bTJ5RkFicFJjcHRrS21jNkxMSlBFY0o2elNObjg4UVI2N1NaVDcyWXJnOUhVUXV1eDhXTjFPRUNkVjBoQ0pkMUJuTU1wMUVETmM4OFJBVUV5WFZGQ1FYMUhwTHZrd1p5aDBseUdtY1E0T3p1a1Nka01lczQ1YVYwN2RscmlaeVZHZkVlMFk4dlh2bnpuMVBZWUJjZGNVbklFZGQ?oc=5)
-   - [Phnom Penh Post](https://t.me/thephnompenhpost/35396)
-   - [Phnom Penh Post](https://news.google.com/rss/articles/CBMiqAFBVV95cUxPemtIUXI4XzljYmtWNzViS3BGMnZ6VEV3ZFUtVHh4R1Z4LW9HOHVsUjZMeHJyd1VLamdzOWRtcjF3VTdlcjYxU1lrUFpJdkZmUElMd1VpZzdqSVg0N2pLU1lCMGRENUJtTXhyQ0tBOTJlUldSLXAwalQ4ZDRELTZzNWx1SXVUM2RWNGdlNHBJZTU4U1k3dUMzcHBPRlppUWVZU0czY2g3YU0?oc=5)
-   - 📷 photo to embed (credit Phnom Penh Post): https://t.me/thephnompenhpost/35396
+12. **Angkor Resources Receives First Monthly Settlement Under $3.5 Million Sorbie Sharing Agreement** (3 outlets · travel · —)
+   - [citybuzz -](https://news.google.com/rss/articles/CBMixwFBVV95cUxNUFhoZnR4M3gwWFpQN2FHaDl3R3RwM2hPamd3eUgwbGVULWwtSzlINklfRnJnSlpaMUJUMWtpd1ozWGd1U3RIb2pjeTJFN2VhOG0zR3p1a1RtdEhXQmx4SUppREhPUlNKV0hkMnM1dWVkZl9Xa0l0SWQ3TUNER1BfaHl5MmI4eTlHMklyMEc2ZnpfSUNfYVNrS3RnXzY4aDY3Nlo3RWJiQUh1dEZiUEMtaG1INkw2OE42bERWMC13TVBYVG1vS3JJ?oc=5)
+   - [StockTitan](https://news.google.com/rss/articles/CBMivAFBVV95cUxQemZMc3kwOVR2MGlYZTVKYUtOckJsOVNGNWloZmFlUmYwMk5ldXlnLUQ4VEFIM05LQUFpRWFQcnN3UU0zRjVNRE5PNUJ5NHh1QW5xaXJzLW5mdVgzZUtyYmYzNHJEcnp2QnAtS01QazlPVDJmempON1NDeEppZnhrSGZDdkg2R1d0Nld4anZrdkdBYUUzLUFPMnlNYXE0c0hLNFdQdC1aTmM3M190VTJsd1c0Z2hCQlR4bG1DVg?oc=5)
+   - [kalkine.ca](https://news.google.com/rss/articles/CBMizgFBVV95cUxNLU5TZjNGd2h3bkE3TGJwblVFSVdfWTdxcVVDRTNOdU16b3RxZUo4WDdhSXhJbm1SV05aVEZPV293b09CQW9ab1R4bGs4OTJ1bW9FeXQzSjlnY2dIcVF0aG1CSjVmRk1wa0IyTzhyajAtWUk5bjJZZEdnalpndk9RSmRmRnhkZnBmSVkxTVV4OEdvQTJkWUVqQWpYempKRmhhQ3RMLXpEVm1RRlV4Ry1HcDV2b0NoR1h5b0c1aW5pemNFYjFXUjBFUE80cU5IQQ?oc=5)
 13. **Nepal flood death toll reaches 4,568 as hundreds missing declared dead** (2 outlets · people · —)
    - [CNA Asia](https://www.channelnewsasia.com/asia/nepal-flood-death-toll-rises-4568-hundreds-missing-declared-dead-6735486)
    - [Straits Times – Asia](https://www.straitstimes.com/asia/nepal-flood-death-toll-reaches-4568-as-hundreds-missing-declared-dead)
