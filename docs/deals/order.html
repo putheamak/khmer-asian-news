@@ -61,7 +61,6 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const KM=s=>String(s).replace(/\d/g,d=>"០១២៣៤៥៦៧៨៩"[d]);
 const money=(n,c)=>c==="USD"?"$"+(+n).toLocaleString("en-US",{maximumFractionDigits:2}):"៛"+Math.round(+n).toLocaleString("en-US");
-let MINO={USD:3.75,KHR:15000};
 let D=null,AREAS=[],DELIV={USD:1,KHR:4000},QTY=1,MAP=null,PIN=null;
 const id=+new URLSearchParams(location.search).get("d");
 function totals(){const c=D.currency==="USD"?"USD":"KHR",sub=D.price_num*QTY,del=DELIV[c];return {c,sub,del,tot:sub+del}}
@@ -90,7 +89,7 @@ function form(){
   <p class="note">សរសេរអាសយដ្ឋាន ឬប្រើទីតាំង (ឬទាំងពីរ) ដើម្បីឲ្យអ្នកដឹករកឃើញត្រឹមត្រូវ។ អាចអូសម្ជុលលើផែនទីបាន។</p>
   <h2><span class="n">២</span>ចំនួន · Quantity</h2>
   <div class="qty" role="group" aria-label="ចំនួន">${Array.from({length:(D.max_qty||10)-(D.min_qty||1)+1},(_,i)=>i+(D.min_qty||1)).map(n=>`<button type="button" data-q="${n}">${KM(n)}</button>`).join("")}</div>
-  ${(D.min_qty||1)>1?`<p class="note">ការដឹកជញ្ជូនចាប់ពី ${KM(D.min_qty)} (${money(MINO[D.currency==="USD"?"USD":"KHR"],D.currency)} ឡើង)។ ចង់បានតិចជាងនេះ? <a href="${D.map_url?esc(D.map_url):D.lat!=null?`https://www.google.com/maps/search/?api=1&query=${D.lat},${D.lon}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(D.place+" "+D.area+" ភ្នំពេញ")}`}" target="_blank" rel="noopener">ទៅទីតាំងផ្ទាល់</a></p>`:""}
+  ${(D.min_qty||1)>1?`<p class="note">កុម្ម៉ង់តិចបំផុត ${KM(D.min_qty)}។ ចង់បានតិចជាងនេះ? <a href="${D.map_url?esc(D.map_url):D.lat!=null?`https://www.google.com/maps/search/?api=1&query=${D.lat},${D.lon}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(D.place+" "+D.area+" ភ្នំពេញ")}`}" target="_blank" rel="noopener">ទៅទីតាំងផ្ទាល់</a></p>`:""}
   <label>ប្រាក់ COD ប្រមូលពីអ្នកទទួល · Cash to collect<span class="cod"><input id="cod" readonly aria-readonly="true"><select id="codCur" disabled aria-label="រូបិយប័ណ្ណ"><option value="KHR">៛ រៀល</option><option value="USD">$ ដុល្លារ</option></select></span></label>
   <div class="sum" id="sum"></div>
   <p class="err" id="err" role="alert"></p>
@@ -116,7 +115,7 @@ function form(){
     <p class="note">Order Desk របស់ តាព្រហ្ម នឹងទាក់ទងអ្នកឆាប់ៗ${TG?" ហើយផ្ញើសារប្រាប់អ្នកក្នុង Telegram":""}។</p><p><a href="./">← ការផ្តល់ជូនផ្សេងទៀត</a></p></div>`;
    if(TG)setTimeout(()=>TG.close(),4000)}
   catch(x){err.textContent=x.message==="this deal is no longer available"?"ការផ្តល់ជូននេះលែងមានហើយ":x.message}finally{const s=$("send");if(s)s.disabled=false}}}
-(async()=>{try{const r=await fetch(API+"/api/deals");const j=await r.json();AREAS=j.areas||[];if(j.delivery)DELIV=j.delivery;if(j.min_order)MINO=j.min_order;D=(j.deals||[]).find(x=>x.id===id)}catch(e){}
+(async()=>{try{const r=await fetch(API+"/api/deals");const j=await r.json();AREAS=j.areas||[];if(j.delivery)DELIV=j.delivery;D=(j.deals||[]).find(x=>x.id===id)}catch(e){}
  if(!D||!D.price_num||D.can_order===false){$("app").innerHTML=`<div class="box ok"><b>ការផ្តល់ជូននេះលែងមានហើយ</b><p><a href="./">← មើលការផ្តល់ជូនផ្សេងទៀត</a></p></div>`;return}QTY=D.min_qty||1;form()})();
 </script>
 </body>

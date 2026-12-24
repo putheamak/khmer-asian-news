@@ -1543,3 +1543,14 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - A link must be one POST; a shop's Page/profile link is shown as «ទំព័រហាង» without a player, and is not enough without a photo.
 - Facebook photo posts open with Facebook's own code (right height); ✕ closes any player.
 - Checks: tools/local/check_phsar_manage.py, check_phsar_link.py, check_deals.py, check_shop.py; server/test/api.test.mjs.
+
+### 24 Dec 2026, 21:54 — Install message, smallest order, shop's name first, smooth opening of an offer (Mak)
+- Install message (docs/install.js) at EVERY visit from a browser, Home and Phsar: once per visit, ✕ closes it until the next visit; never inside the installed
+  app or when it is installed. Mak's words (spelling «កុំព្យូទ័រ»). Chrome/Edge: the browser's own window; iPhone, Mac, Firefox: the steps; inside
+  Facebook/Telegram…: "open in the browser" first.
+- The smallest order is the EDITOR's setting: whole Phsar («គ្រប់គ្រង» → no limit / from an amount) and per offer (its form; editor only; wins). Start value: no limit.
+  This replaces the fixed ៛15,000 rule. «ទៅទីតាំង» stays the main button for things under ៛15,000.
+- Home row: the shop's (or Page's) full name first, then what it sells; no shop name → what it sells.
+- Tapping an offer on Home: Phsar draws at once from the device's own copy, the tapped offer is the FIRST card and whole; the fresh list comes in quietly;
+  cards that did not change are not redrawn; only the tabs stay on top while scrolling.
+- Checks: tools/local/check_phsar_open.py (+ check_phsar_manage, _link, check_deals, check_shop).

@@ -12,3 +12,4 @@ Local checks (run in a session sandbox, no internet needed): `python3 tools/loca
 - check_fb_warning.py — the post window warns about a Facebook video that cannot be shown (23 Dec)
 - check_phsar_link.py — Phsar Thmei with only a linked post: form, card, player, agreeing, smallest order, Home strip (24 Dec)
 - check_phsar_manage.py — Phsar Thmei posting management: edit, pause, sold, renew, take down, delete, lists (24 Dec)
+- check_phsar_open.py — install message, smallest-order setting, shop name first, opening an offer without a jump (24 Dec)

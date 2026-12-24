@@ -25,7 +25,7 @@ def png(w=64, h=48):   # a small real PNG for the file picker
 open("/tmp/deal.png", "wb").write(png())
 s = int(time.time()) % 100000
 T = f"នំបញ្ចុកសម្លខ្មែរ {s}"   # unique per run (the local database keeps earlier runs)
-seller = sign(880000 + s, "Bong Srey", f"bongsrey{s}"); ed = sign(1001, "Mak", "mak")
+seller = sign(880000 + s, "Bong Srey", f"bongsrey{s}"); ed = sign(1001, "Mak", "mak"); call("/api/deals/settings", {"min_khr": 15000}, ed)
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8000), functools.partial(Q, directory=DOCS)); threading.Thread(target=srv.serve_forever, daemon=True).start()

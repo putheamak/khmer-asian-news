@@ -11,7 +11,7 @@ def sign(tg, name, user):
     d = {"id": str(tg), "first_name": name, "username": user, "auth_date": str(int(time.time()))}
     d["hash"] = hmac.new(hashlib.sha256(b"123456:TESTTOKEN").digest(), "\n".join(f"{k}={d[k]}" for k in sorted(d)).encode(), hashlib.sha256).hexdigest()
     return call("/api/auth/telegram", d)["token"]
-s = int(time.time()) % 100000; T = f"បបរសណ្តែក {s}"; ed = sign(1001, "Mak", "mak"); call("/api/me/adult", {"adult": True}, ed)
+s = int(time.time()) % 100000; T = f"បបរសណ្តែក {s}"; ed = sign(1001, "Mak", "mak"); call("/api/deals/settings", {"min_khr": 15000}, ed); call("/api/me/adult", {"adult": True}, ed)
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 threading.Thread(target=http.server.ThreadingHTTPServer(("127.0.0.1", 8000), functools.partial(Q, directory=DOCS)).serve_forever, daemon=True).start()

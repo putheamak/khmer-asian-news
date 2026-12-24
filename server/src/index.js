@@ -400,6 +400,7 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   if (me.banned) throw fail("this account cannot post", 403);
   if (m === "GET" && p === "/api/feed") return followingFeed(url, env, me);
   if (m === "POST" && p === "/api/topics") return addTopic(req, env, me, ctx);
+  if (m === "POST" && p === "/api/deals/settings") return dealSettings(req, env, me);   // 24 Dec: the smallest order
   if (m === "POST" && p === "/api/deals") return dealCreate(req, env, me);
   if (m === "POST" && (mm = p.match(/^\/api\/deals\/(\d{1,9})$/))) return dealAction(req, env, me, +mm[1]);
   if (m === "POST" && (mm = p.match(/^\/api\/mod\/topics\/x?(\d{1,9})$/))) { if (!isEditor(me, env)) throw fail("editors only", 403); return modTopic(req, env, +mm[1]); }
@@ -1116,8 +1117,14 @@ const DEAL_AREAS = ["ដូនពេញ", "៧មករា", "ចំការម
 const DEALS_PER_DAY = 5;
 const dealTxt = (v, n) => String(v ?? "").replace(/[\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
 // 24 Dec (Mak): delivery only from ៛15,000 ($3.75) of goods — a ៛2,000 dessert should not travel for ៛4,000. Below it: more pieces, or go there
-const MIN_ORDER = { USD: 3.75, KHR: 15000 };
-export function dealQty(r) { const min = r.price_num > 0 ? Math.max(1, Math.ceil(MIN_ORDER[r.currency === "USD" ? "USD" : "KHR"] / r.price_num - 1e-9)) : 1; return [min, min <= 6 ? 10 : min + 5]; }
+// 24 Dec 21:54 (Mak: "8 is too high, let me set it up"): the smallest order is the editor's own setting. Per offer (deal_min) first;
+// else for the whole Phsar (an amount in riel, 0 = no limit, the start value); $1 = ៛4,000.
+const minOrder = (khr) => ({ KHR: +khr || 0, USD: (+khr || 0) / 4000 });
+export function dealQty(r) {
+  const amount = minOrder(r.gmin)[r.currency === "USD" ? "USD" : "KHR"];
+  const min = r.min_own > 0 ? r.min_own : r.price_num > 0 ? Math.min(50, Math.max(1, Math.ceil(amount / r.price_num - 1e-9))) : 1;
+  return [min, min <= 6 ? 10 : min + 5];
+}
 async function dealOut(env, r, showPending) {
   const photo = r.photo ? (r.status === "live" ? `/m/${r.photo}` : (showPending ? await signedMediaURL(env, r.photo) : null)) : null;
   return { id: r.id, kind: r.kind, title: r.title, price: r.price, old_price: r.old_price, area: r.area, place: r.place, hours: r.hours,
@@ -1127,12 +1134,13 @@ async function dealOut(env, r, showPending) {
     price_num: r.price_num ?? null, currency: r.currency || null,
     // 24 Dec (Mak): a linked post may be somebody else's (a food reviewer) → credit, and no orders before the seller agrees
     link_owner: r.link_owner || (r.link ? "own" : null), link_by: r.link_by || null, shop_name: r.shop_name || null, agreed: r.link_owner !== "other" || !!r.agreed,
-    checked: r.checked || r.created, can_order: r.price_num > 0 && (r.link_owner !== "other" || !!r.agreed), min_qty: dealQty(r)[0], max_qty: dealQty(r)[1],
+    checked: r.checked || r.created, can_order: r.price_num > 0 && (r.link_owner !== "other" || !!r.agreed), min_own: r.min_own || null, min_qty: dealQty(r)[0], max_qty: dealQty(r)[1],
     map_url: r.map_url || null, has_contact: !!(r.phone || r.orders_tg),
     seller: { id: r.user_id, name: r.name, username: r.username || null, photo: r.uphoto || null }, shop: dealShop(r) };
 }
 const DEAL_SQL = `SELECT d.*, u.name, u.username, u.photo AS uphoto, x.media_type, x.link, x.lat, x.lon, x.price_num, x.currency,
     k.link_owner, k.link_by, k.shop_name, k.agreed, k.checked, k.map_url,
+    (SELECT min_qty FROM deal_min WHERE deal_id = d.id) AS min_own, (SELECT v FROM bot_settings WHERE k = 'phsar_min_khr') AS gmin,
     pg.id AS pg_id, pg.name_km AS pg_name, pg.name_en AS pg_name_en, pg.logo AS pg_logo, pg.handle AS pg_handle, pg.kind AS pg_kind
   FROM deals d JOIN users u ON u.id = d.user_id LEFT JOIN deal_more x ON x.deal_id = d.id LEFT JOIN deal_link k ON k.deal_id = d.id
   LEFT JOIN deal_page dp ON dp.deal_id = d.id LEFT JOIN pages pg ON pg.id = dp.page_id AND pg.status = 'live'`;
@@ -1157,7 +1165,7 @@ async function dealsList(url, env, me) {
     for (const o of out) if (ed || o.mine) { o.taps = by[o.id] || {}; o.note = note[o.id] || null; }
   }
   const waiting = ed ? (await db.prepare("SELECT COUNT(*) AS n FROM deals WHERE status = 'pending'").first()).n : undefined;
-  return json({ deals: out, areas: DEAL_AREAS, editor: ed, waiting, bot: await botGet(env, "bot_username"), delivery: DELIVERY, min_order: MIN_ORDER }, 200, { "Cache-Control": which === "live" && !me ? "max-age=20" : "no-store" });
+  return json({ deals: out, areas: DEAL_AREAS, editor: ed, waiting, bot: await botGet(env, "bot_username"), delivery: DELIVERY, min_order: minOrder(await botGet(env, "phsar_min_khr")) }, 200, { "Cache-Control": which === "live" && !me ? "max-age=20" : "no-store" });
 }
 // one shop: a Page (p<id>) or a seller without a Page (s<user id>) — its live deals, newest first
 async function dealShopList(slug, env, me, ed) {
@@ -1175,7 +1183,7 @@ async function dealShopList(slug, env, me, ed) {
   } else throw fail("this shop was not found", 404);
   const out = [];
   for (const r of rows) out.push(await dealOut(env, r, false));
-  return json({ shop, deals: out, areas: DEAL_AREAS, editor: ed, bot: await botGet(env, "bot_username"), delivery: DELIVERY, min_order: MIN_ORDER }, 200, { "Cache-Control": "max-age=20" });
+  return json({ shop, deals: out, areas: DEAL_AREAS, editor: ed, bot: await botGet(env, "bot_username"), delivery: DELIVERY, min_order: minOrder(await botGet(env, "phsar_min_khr")) }, 200, { "Cache-Control": "max-age=20" });
 }
 // 24 Dec 17:10 (Mak): posting management. was = the offer being edited (null = a new one); the same rules for both.
 const isPostLink = (l) => FB_VIDEO.test(l) || FB_POST.test(l) || isShortLink(l) || /tiktok\.com\/.*\/(video|photo)\/\d+/.test(l) || /youtu\.be\/[\w-]{11}|youtube\.com\/(watch\?|shorts\/|live\/|embed\/)/.test(l)
@@ -1242,6 +1250,7 @@ async function dealCreate(req, env, me) {
   await db.prepare("INSERT INTO deal_more (deal_id, media_type, link, lat, lon, price_num, currency) VALUES (?, ?, ?, ?, ?, ?, ?)")
     .bind(id, media ? (media.type === "video" ? "video" : "image") : null, link, lat, lon, priceNum, currency).run();
   await db.prepare("INSERT INTO deal_link (deal_id, link_owner, link_by, shop_name, agreed, checked, map_url) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(id, linkOwner, linkBy, shopName, agreed, now(), mapUrl).run();
+  await dealMin(env, me, id, b.min_qty);
   if (pageId) await db.prepare("INSERT INTO deal_page (deal_id, page_id) VALUES (?, ?)").bind(id, pageId).run();
   if (status === "pending" && !isEditor(me, env)) {
     const site = env.SITE_URL || "https://taprom.com/";
@@ -1288,6 +1297,20 @@ const DEAL_MINE = `(d.user_id = ?1 OR EXISTS (SELECT 1 FROM deal_page q JOIN pag
 const dealTell = (env, text) => Promise.all(String(env.EDITOR_TG_IDS || "").split(",").map((x) => x.trim()).filter(Boolean).map((c) => tgSend(env, c, text).catch(() => false)));
 const dealNote = (env, id, me, action, reason) => env.DB.prepare(`INSERT INTO deal_admin (deal_id, reason, action, by_user, at) VALUES (?1, ?2, ?3, ?4, ?5)
   ON CONFLICT(deal_id) DO UPDATE SET reason = ?2, action = ?3, by_user = ?4, at = ?5`).bind(id, reason || null, action, me.id, now()).run();
+async function dealMin(env, me, id, v) {                  // only the editor; "" = follow the setting of the whole Phsar
+  if (v === undefined || !isEditor(me, env)) return;
+  const n = Math.round(+v);
+  if (v === "" || v === null) await env.DB.prepare("DELETE FROM deal_min WHERE deal_id = ?").bind(id).run();
+  else if (n >= 1 && n <= 50) await env.DB.prepare("INSERT INTO deal_min (deal_id, min_qty) VALUES (?1, ?2) ON CONFLICT(deal_id) DO UPDATE SET min_qty = ?2").bind(id, n).run();
+  else throw fail("the smallest number is 1–50");
+}
+async function dealSettings(req, env, me) {
+  if (!isEditor(me, env)) throw fail("editors only", 403);
+  const b = await req.json().catch(() => ({})), v = Math.round(+b.min_khr);
+  if (!(v >= 0 && v <= 200000)) throw fail("0–200,000 riel");
+  await botSet(env, "phsar_min_khr", v);
+  return json({ ok: true, min_order: minOrder(v) });
+}
 async function dealFile(env, key) {                      // a photo or video that no offer uses any more leaves the storage
   if (!key) return;
   if (env.MEDIA) await env.MEDIA.delete(key).catch(() => {});
@@ -1356,6 +1379,7 @@ async function dealEdit(b, env, me, d, ed) {
   ]);
   if (newFile) await db.prepare("UPDATE uploads SET post_id = ? WHERE key = ?").bind(-d.id, newFile).run();
   if (d.photo && d.photo !== photo) await dealFile(env, d.photo);
+  await dealMin(env, me, d.id, b.min_qty);
   await dealNote(env, d.id, me, "edit");
   if (status === "pending" && d.status !== "pending") await dealTell(env, `Taprom Phsar — ✏️ an edited offer waits for you\n${v.title} · ${v.price}\nby ${me.name}\nOpen: ${env.SITE_URL || "https://taprom.com/"}deals/#review`);
   const row = await db.prepare(`${DEAL_SQL} WHERE d.id = ?`).bind(d.id).first();
@@ -1454,7 +1478,7 @@ async function orderCreate(req, env, me) {
   if (!(d.price_num > 0)) throw fail("this deal has no price to order", 409);
   if (d.link_owner === "other" && !d.agreed) throw fail("this shop does not take orders here yet", 409);   // 24 Dec
   const qty = Math.round(+b.qty), [qMin, qMax] = dealQty(d);
-  if (!(qty >= qMin && qty <= qMax)) throw fail(`quantity ${qMin}–${qMax}` + (qMin > 1 ? ` (delivery from ${money(MIN_ORDER[d.currency === "USD" ? "USD" : "KHR"], d.currency)})` : ""));
+  if (!(qty >= qMin && qty <= qMax)) throw fail(`quantity ${qMin}–${qMax}` + "");
   const phone = dealTxt(b.phone, 20).replace(/[^\d+]/g, "");
   if (!/^(\+?855|0)\d{8,9}$/.test(phone)) throw fail("write a Cambodian phone number (e.g. 012 345 678)");
   const name = dealTxt(b.name, 60) || null, area = DEAL_AREAS.includes(b.area) ? b.area : null, address = dealTxt(b.address, 160) || null;

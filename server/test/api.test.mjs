@@ -1083,6 +1083,8 @@ test("22 Dec (Mak): «សួរតាព្រហ្ម» — editors only for n
 
 test("24 Dec (Mak): Phsar — a linked post alone is enough; another person's post is credited and takes no orders until the shop agrees; delivery from ៛15,000", async () => {
   const seller = await signIn(874000 + run, "Reviewer"), ed = await signIn(1001, "Mak");
+  const site = (v, token = ed) => api("/api/deals/settings", { method: "POST", token, body: { min_khr: v } });
+  assert.equal((await site(15000, seller)).status, 403); assert.equal((await site(-1)).status, 400); assert.equal((await site(15000)).status, 200);
   const base = { title: `បបរសណ្តែក ${run}`, price_num: 2000, currency: "KHR", area: "ទួលគោក", place: "ខាងលិចផ្សារ", link: "https://www.facebook.com/reel/1474160440998338/" };
   const post = (b, token = seller) => api("/api/deals", { method: "POST", token, body: { ...base, ...b } });
   assert.equal((await post({ link: "", phone: "012345678" })).status, 400);                                 // nothing to show
@@ -1103,13 +1105,18 @@ test("24 Dec (Mak): Phsar — a linked post alone is enough; another person's po
   assert.equal((await order(7)).status, 400);
   const o = await order(8); assert.equal(o.status, 201); assert.equal(o.data.order.total, 8 * 2000 + 4000);
   assert.equal((await act({ action: "checked" }, seller)).status, 200);
+  // 24 Dec 21:54 (Mak): the smallest number is the editor's own setting — per offer, or for the whole Phsar; 0 = no limit
+  const ed1 = (min_qty, token) => act({ action: "edit", ...base, link_owner: "other", link_by: "The Food Yummy", shop_name: "ពេញចិត្តលក់បង្អែម", phone: "012 000 111", min_qty }, token);
+  assert.equal((await ed1(3, ed)).data.deal.min_qty, 3); assert.equal((await ed1(9, seller)).data.deal.min_qty, 3);   // a seller cannot change it
+  assert.equal((await ed1(60, ed)).status, 400); assert.equal((await ed1("", ed)).data.deal.min_qty, 8);
+  await site(0); assert.deepEqual((await ed1("", ed)).data.deal.min_qty, 1); await site(15000);
   await act({ action: "unagree" }, ed);
   let live = (await api("/api/deals")).data; assert.deepEqual(live.min_order, { USD: 3.75, KHR: 15000 });
   let x = live.deals.find((y) => y.id === d.id); assert.equal(x.phone, null); assert.equal(x.can_order, false); assert.equal(x.taps, undefined);
   for (const k of ["map", "map", "play"]) assert.equal((await api(`/api/deals/${d.id}/tap`, { method: "POST", body: { k } })).status, 200);
   assert.equal((await api(`/api/deals/${d.id}/tap`, { method: "POST", body: { k: "x" } })).status, 400);
   x = (await api("/api/deals", { token: ed })).data.deals.find((y) => y.id === d.id); assert.deepEqual(x.taps, { map: 2, play: 1 });
-  await act({ action: "remove" }, ed);
+  await act({ action: "remove" }, ed); await site(0);
 });
 
 test("24 Dec 17:10 (Mak): Phsar posting management — edit, pause, renew, sold, take down with a reason, delete; who may; what is checked again", async (t) => {

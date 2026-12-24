@@ -6,7 +6,7 @@
 
 <link rel="dns-prefetch" href="https://connect.facebook.net"><link rel="dns-prefetch" href="https://www.facebook.com"><link rel="dns-prefetch" href="https://telegram.org">
 <meta name="robots" content="noindex, nofollow">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a2f9e">
+<link rel="manifest" href="manifest.webmanifest"><script>addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.__bip=e})</script><script src="install.js?v=1" defer></script><script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/deals/*"},"eagerness":"moderate"}]}</script><meta name="theme-color" content="#0a2f9e">
 <title>Taprom · Khmer-Asian Media</title>
 <meta property="og:type" content="website"><meta property="og:site_name" content="Taprom · Khmer-Asian Media">
 <meta property="og:title" content="Taprom · Khmer-Asian Media"><meta property="og:description" content="ព័ត៌មានអាស៊ីអាគ្នេយ៍ ជាភាសាខ្មែរ — Southeast Asia news, Khmer first.">
@@ -403,6 +403,8 @@ body.byxon .toast{bottom:auto;top:max(64px,calc(env(safe-area-inset-top) + 56px)
 @media (hover:hover) and (pointer:fine){.rsb{display:flex;position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.18);align-items:center;justify-content:center;font-size:20px;line-height:1;cursor:pointer;padding:0}.rsb.l{left:4px}.rsb.r{right:4px}.rsb[disabled]{opacity:0;pointer-events:none}.rsb:focus-visible{outline:2px solid var(--blue)}}
 .dlo{position:absolute;top:6px;left:6px;font-size:11px;font-weight:700;background:#0d7a3e;color:#fff;padding:1px 8px;border-radius:999px}.dlo.off{background:#5b6378}
 .dlt{padding:6px 10px 0;font-size:14px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* 24 Dec 21:54 (Mak): the shop's full name first, then what it sells */
+.dls2{padding:0 10px;font-size:13px;color:var(--mute);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dlr{padding:0 10px;color:var(--red);font-size:15px}.dlc small{padding:0 10px;color:var(--mute);font-size:12px}
 .dle{margin:0;color:var(--mute);font-size:14px}
 @media(max-width:1100px){
@@ -2586,14 +2588,14 @@ function trendList(){return POSTS.filter(p=>(!p.lang||p.lang===lang)&&p.acc!=="n
    come from the separate test page taprom.com/deals/ (approved, not expired). Remove the editor check to open it to all. */
 let DEALS=null,DEALSAT=0;try{DEALS=JSON.parse(localStorage.getItem("kan_deals")||"null");if(!Array.isArray(DEALS))DEALS=null;else DEALS=DEALS.filter(d=>d&&d.expires>Date.now()/1000)}catch(e){DEALS=null}   // 23 Dec: remembered, so the strip does not push the page down
 function dealsStripHTML(){if(!(ME&&ME.editor))return "";
- if(Date.now()-DEALSAT>300000){DEALSAT=Date.now();fetch(API+"/api/deals").then(r=>r.ok?r.json():null).then(j=>{if(!j)return;const had=DEALS;DEALS=(j.deals||[]).filter(d=>d.expires>Date.now()/1000);try{localStorage.setItem("kan_deals",JSON.stringify(DEALS.slice(0,12)))}catch(e){}
+ if(Date.now()-DEALSAT>300000){DEALSAT=Date.now();fetch(API+"/api/deals").then(r=>r.ok?r.json():null).then(j=>{if(!j)return;const had=DEALS;DEALS=(j.deals||[]).filter(d=>d.expires>Date.now()/1000);try{localStorage.setItem("kan_deals",JSON.stringify(DEALS.slice(0,40)))}catch(e){}
   if(JSON.stringify(had&&had.map(d=>d.id))!==JSON.stringify(DEALS.map(d=>d.id))&&view==="home"&&!thread)render()}).catch(()=>{})}
  const km=lang==="km",ds=DEALS||[];
  const kh=new Date(Date.now()+7*3600e3),nowM=kh.getUTCHours()*60+kh.getUTCMinutes();
  const open=h=>{const m=String(h||"").match(/(\d{1,2})[:.](\d{2})\s*[-–—]\s*(\d{1,2})[:.](\d{2})/);if(!m)return null;const a=+m[1]*60+ +m[2],b=+m[3]*60+ +m[4];return a<=b?nowM>=a&&nowM<b:nowM>=a||nowM<b};
  const cards=ds.slice(0,12).map(d=>{const o=open(d.hours);return `<a class="dlc" href="/deals/#d${d.id}">
   <span class="dlp">${d.photo?(d.media_type==="video"?`<video src="${esc(mediaURL(d.photo))}#t=0.1" muted playsinline preload="metadata" aria-hidden="true"></video>`:`<img src="${esc(mediaURL(d.photo))}" alt="" loading="lazy">`):d.link?`<span class="dlk" data-dlk="${esc(d.link)}">${esc((PLAT[platformOf(d.link)]||PLAT.web)[0])}</span>`:""}${d.link&&(platformOf(d.link)!=="facebook"||fbVid(d.link))&&!(d.photo&&d.media_type==="video")?`<i class="dlv" aria-hidden="true">▶</i>`:""}${o===null?"":`<span class="dlo${o?"":" off"}">${km?(o?"បើកឥឡូវ":"បិទ"):(o?"Open now":"Closed")}</span>`}</span>
-  <span class="dlt">${esc(d.title)}</span><b class="dlr">${esc(d.price)}</b><small>${esc(d.area)}</small></a>`}).join("");
+  ${(b=>b?`<span class="dlt">${esc(b)}</span><span class="dls2">${esc(d.title)}</span>`:`<span class="dlt">${esc(d.title)}</span>`)(d.shop_name||(d.shop&&d.shop.type==="page"&&(km?d.shop.name:d.shop.name_en||d.shop.name))||"")}<b class="dlr">${esc(d.price)}</b><small>${esc(d.area)}</small></a>`}).join("");
  return `<section class="dls" aria-label="${km?"ផ្សារថ្មី · ការផ្តល់ជូនជិតអ្នក":"Phsar Thmei · deals near you"}"><div class="dlh"><h3>${km?"ផ្សារថ្មី · ការផ្តល់ជូនជិតអ្នក":"Phsar Thmei · deals near you"}</h3>
   <span class="dlpriv">${km?"ឯកជន · មានតែអ្នកឃើញ":"Private · only you see this"}</span><a href="/deals/">${km?"មើលទាំងអស់ ›":"See all ›"}</a></div>
   <div class="rsw">${cards?rsBtns(km):""}<div class="dlrow${ds.length<4?" few":""}">${cards||`<p class="dle">${km?"មិនទាន់មានការផ្តល់ជូនទេ។":"No deals yet."} <a href="/deals/">${km?"ផុសការផ្តល់ជូន ›":"Post a deal ›"}</a></p>`}</div></div></section>`}

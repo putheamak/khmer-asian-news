@@ -441,6 +441,8 @@ CREATE TABLE IF NOT EXISTS deal_taps (
   n          INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (deal_id, day, kind)
 );
+-- 24 Dec 21:54 (Mak): the smallest number for an order — set by the editor per offer; without a row the site's own setting counts (bot_settings: phsar_min_khr)
+CREATE TABLE IF NOT EXISTS deal_min (deal_id INTEGER PRIMARY KEY, min_qty INTEGER NOT NULL);
 -- 24 Dec 17:10 (Mak): posting management — the last thing done to an offer, by whom, and the editor's reason when taken down
 CREATE TABLE IF NOT EXISTS deal_admin (
   deal_id    INTEGER PRIMARY KEY,
