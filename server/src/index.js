@@ -349,6 +349,8 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   if (m === "POST" && p === "/api/ask") return askQuestion(req, env, me);          // 22 Dec: «សួរតាព្រហ្ម» (editors only first)
   if (m === "GET" && p === "/api/ask/log") return askLog(env, me);
   if (p === "/api/ask/notes" || /^\/api\/ask\/notes\/\d+$/.test(p)) return askNotes(req, env, me, m, +(p.split("/")[4] || 0));
+  if (m === "GET" && p === "/api/orders/invoice") return invoiceGet(url, env);            // 24 Dec: the buyer's invoice, by its secret key
+  if (m === "POST" && p === "/api/orders/invoice/cancel") return invoiceCancel(req, env);
   if (m === "POST" && p === "/api/orders") return orderCreate(req, env, me);   // 22 Dec: buyers need no account
   if (m === "POST" && (mm = p.match(/^\/api\/orderbot\/([a-f0-9]{32})$/))) return orderBotHook(req, env, mm[1]);
   if (p === "/api/orders" || p.startsWith("/api/orders/") || p === "/api/orderbot/setup") {
@@ -1418,13 +1420,14 @@ async function webAppUser(env, initData) {
   } catch { return null; }
 }
 const ORDER_SQL = `SELECT o.*, d.title, d.price, d.orders_tg, d.phone AS seller_phone, d.user_id AS seller_id, d.area AS seller_area, d.place AS seller_place,
-    u.name AS seller_name, u.username AS seller_username, CASE WHEN k.link_owner = 'other' THEN NULL ELSE u.tg_id END AS seller_tg, k.shop_name
-  FROM orders o JOIN deals d ON d.id = o.deal_id JOIN users u ON u.id = d.user_id LEFT JOIN deal_link k ON k.deal_id = d.id`   /* 24 Dec: another person's shop — the member who posted is not the seller, the desk calls the shop */;
+    u.name AS seller_name, u.username AS seller_username, CASE WHEN k.link_owner = 'other' THEN NULL ELSE u.tg_id END AS seller_tg, k.shop_name,
+    COALESCE(i.no, o.id) AS no, i.token, i.by_buyer, d.id AS did, k.map_url, x.lat AS seller_lat, x.lon AS seller_lon
+  FROM orders o JOIN deals d ON d.id = o.deal_id JOIN users u ON u.id = d.user_id LEFT JOIN deal_link k ON k.deal_id = d.id LEFT JOIN order_invoice i ON i.order_id = o.id LEFT JOIN deal_more x ON x.deal_id = d.id`   /* 24 Dec: another person's shop — the member who posted is not the seller, the desk calls the shop */;
 const STATUS_KM = { new: "🆕 ថ្មី", accepted: "✅ បានទទួល", sent: "📤 បានផ្ញើទៅអ្នកលក់", seller_ok: "👍 អ្នកលក់យល់ព្រម", seller_no: "⚠️ អ្នកលក់មិនអាច",
   delivering: "🛵 កំពុងដឹក", done: "🎉 បានដល់", cancelled: "❌ បានបោះបង់" };
 function orderText(o, forSeller) {
   const map = o.lat != null ? `\n📍 https://maps.google.com/?q=${o.lat},${o.lon}` : "";
-  return `🛒 ការកុម្ម៉ង់ #${o.id} · ${STATUS_KM[o.status] || o.status}\n${o.title} × ${o.qty}\n` +
+  return `🧾 ការកុម្ម៉ង់ #${o.no} · ${o.status === "cancelled" && o.by_buyer ? "❌ អ្នកទិញបានបោះបង់" : STATUS_KM[o.status] || o.status}\n${o.title} × ${o.qty}\n` +
     `តម្លៃ ${money(o.unit, o.currency)} × ${o.qty} + ដឹក ${money(o.delivery, o.currency)}\nសរុបត្រូវបង់ (COD): ${money(o.total, o.currency)}\n` +
     `អ្នកទទួល: ${o.name || "—"} · ${o.phone}\nខណ្ឌ${o.area || "—"} · ${o.address || "—"}${map}` +
     (forSeller ? "" : `\nអ្នកលក់: ${o.shop_name || o.seller_name}${o.orders_tg ? " @" + o.orders_tg : ""}${o.seller_phone ? " · " + o.seller_phone : ""}`);
@@ -1461,7 +1464,8 @@ async function orderToDesk(env, o, fresh) {
     await tgSend(env, chat, orderText(o) + `\nDesk: ${env.SITE_URL || "https://taprom.com/"}deals/desk.html`).catch(() => false);
 }
 async function orderToBuyer(env, o, text) {
-  if (o.buyer_tg && env.ORDER_BOT_TOKEN) await botCall(env, "sendMessage", { chat_id: o.buyer_tg, text: `តាព្រហ្ម · ការកុម្ម៉ង់ #${o.id}\n${text}` });
+  if (o.buyer_tg && env.ORDER_BOT_TOKEN) await botCall(env, "sendMessage", { chat_id: o.buyer_tg, text: `តាព្រហ្ម · 🧾 ការកុម្ម៉ង់ #${o.no}\n${text}`,
+    ...(o.token ? { reply_markup: { inline_keyboard: [[{ text: "🧾 មើលវិក្កយបត្រកុម្ម៉ង់", url: `${env.SITE_URL || "https://taprom.com/"}deals/order.html?k=${o.token}` }]] } } : {}) });
 }
 // push to the seller: the bot can message a seller who has started it (t.me/<bot>?start=seller)
 async function orderToSeller(env, o) {
@@ -1495,10 +1499,48 @@ async function orderCreate(req, env, me) {
   const r = await env.DB.prepare(`INSERT INTO orders (deal_id, qty, phone, name, area, address, lat, lon, unit, currency, delivery, total, buyer_tg, buyer_user, ip_hash, status, created, updated)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', ?, ?)`).bind(d.id, qty, phone, name, area, address, lat, lon, unit, cur, delivery, total,
       tgUser ? String(tgUser.id) : null, me ? me.id : null, ip, now(), now()).run();
+  const token = [...crypto.getRandomValues(new Uint8Array(12))].map((x) => x.toString(16).padStart(2, "0")).join("");
+  await env.DB.prepare("INSERT INTO order_invoice (order_id, no, token) VALUES (?, ?, ?)").bind(r.meta.last_row_id, await invoiceNo(env), token).run();
   const o = await orderRow(env, r.meta.last_row_id);
   await orderToDesk(env, o, true);
   await orderToBuyer(env, o, `បានទទួលការកុម្ម៉ង់របស់អ្នកហើយ ✅\n${o.title} × ${qty} · សរុប ${money(total, cur)} (បង់ពេលទទួល)\nយើងខ្ញុំនឹងទាក់ទងអ្នកឆាប់ៗ។`);
-  return json({ order: { id: o.id, total, currency: cur, delivery, unit, qty, status: o.status } }, 201);
+  return json({ order: { id: o.id, total, currency: cur, delivery, unit, qty, status: o.status, no: o.no, k: token }, invoice: await invoiceOut(env, o) }, 201);
+}
+// ---------- the buyer's order invoice (24 Dec 22:23, Mak): number 1–100 at random, kept and followed on the buyer's own device
+export function pickNo(used, rnd = () => crypto.getRandomValues(new Uint32Array(1))[0]) {
+  const free = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i).filter((n) => !used.has(n));
+  let f = free(1, 100); if (!f.length) f = free(101, 999);      // more than 100 orders open at once: three-digit numbers
+  return f.length ? f[rnd() % f.length] : 1000 + (rnd() % 9000);
+}
+async function invoiceNo(env) {                         // not a number of an open order, nor of one from the last 24 hours while others are free
+  const q = async (w) => new Set((await env.DB.prepare(`SELECT i.no FROM order_invoice i JOIN orders o ON o.id = i.order_id WHERE ${w}`).all()).results.map((x) => x.no));
+  const open = "o.status NOT IN ('done','cancelled')", recent = await q(`${open} OR o.created > ${now() - DAY}`);
+  return pickNo([...Array(100).keys()].every((n) => recent.has(n + 1)) ? await q(open) : recent);
+}
+const BUYER_CANCEL = ["new", "accepted", "sent", "seller_no"];   // until the seller has agreed
+async function invoiceOut(env, o) {
+  return { k: o.token, no: o.no, status: o.status, by_buyer: !!o.by_buyer, can_cancel: BUYER_CANCEL.includes(o.status), title: o.title, shop: o.shop_name || o.seller_name, deal_id: o.did, qty: o.qty,
+    unit: o.unit, currency: o.currency, delivery: o.delivery, total: o.total, name: o.name, phone: String(o.phone).replace(/\d(?=\d{3})/g, "•"), area: o.area, address: o.address, located: o.lat != null,
+    shop_place: [o.seller_place, o.seller_area ? "ខណ្ឌ" + o.seller_area : ""].filter(Boolean).join(" · "), created: o.created, updated: o.updated, telegram: !!o.buyer_tg, bot: env.ORDER_BOT_TOKEN ? await botGet(env, "bot_username") : null };
+}
+const invoiceRow = (env, k) => /^[a-f0-9]{24}$/.test(k) ? env.DB.prepare(`${ORDER_SQL} WHERE i.token = ?`).bind(k).first() : null;
+async function invoiceGet(url, env) {
+  const out = [];
+  for (const k of [...new Set(String(url.searchParams.get("k") || "").split(","))].slice(0, 20)) { const o = await invoiceRow(env, k); if (o) out.push(await invoiceOut(env, o)); }
+  return json({ orders: out }, 200, { "Cache-Control": "no-store" });
+}
+async function invoiceCancel(req, env) {
+  const b = await req.json().catch(() => ({})), o = await invoiceRow(env, String(b.k || ""));
+  if (!o) throw fail("not found", 404);
+  const r = await env.DB.prepare(`UPDATE orders SET status = 'cancelled', updated = ? WHERE id = ? AND status IN (${BUYER_CANCEL.map((x) => `'${x}'`).join(",")})`).bind(now(), o.id).run();
+  if (!r.meta.changes) throw fail("the seller is already preparing it — please call us", 409);
+  await env.DB.prepare("UPDATE order_invoice SET by_buyer = 1 WHERE order_id = ?").bind(o.id).run();
+  const fresh = await orderRow(env, o.id), desk = await botGet(env, "desk_chat");
+  await orderToDesk(env, fresh, false);
+  if (desk) await botCall(env, "sendMessage", { chat_id: desk, text: `❌ #${o.no}: អ្នកទិញបានបោះបង់ (${o.title} × ${o.qty})` });
+  if (o.status === "sent" && o.seller_tg && await env.DB.prepare("SELECT 1 FROM bot_users WHERE tg_id = ?").bind(String(o.seller_tg)).first())
+    await botCall(env, "sendMessage", { chat_id: o.seller_tg, text: `❌ ការកុម្ម៉ង់ #${o.no} ត្រូវបានអ្នកទិញបោះបង់ — សូមកុំរៀបចំ។ (${o.title} × ${o.qty})` });
+  return json({ order: await invoiceOut(env, fresh) });
 }
 async function orderSetStatus(env, o, action, by) {
   const next = { accept: "accepted", send: "sent", delivering: "delivering", done: "done", cancel: "cancelled", seller_ok: "seller_ok", seller_no: "seller_no" }[action];
@@ -1511,7 +1553,7 @@ async function orderSetStatus(env, o, action, by) {
   await orderToDesk(env, fresh, false);
   if (action === "send" && !sentToSeller) {
     const desk = await botGet(env, "desk_chat");
-    const why = `⚠️ #${o.id}: មិនអាចផ្ញើទៅអ្នកលក់តាម bot បានទេ (អ្នកលក់មិនទាន់ចុច Start លើ bot)។ សូមទាក់ទងផ្ទាល់៖ ${o.orders_tg ? "@" + o.orders_tg : ""} ${o.seller_phone || ""}`;
+    const why = `⚠️ #${o.no}: មិនអាចផ្ញើទៅអ្នកលក់តាម bot បានទេ (អ្នកលក់មិនទាន់ចុច Start លើ bot)។ សូមទាក់ទងផ្ទាល់៖ ${o.orders_tg ? "@" + o.orders_tg : ""} ${o.seller_phone || ""}`;
     if (desk) await botCall(env, "sendMessage", { chat_id: desk, text: why });
   }
   const buyerMsg = { seller_ok: "អ្នកលក់បានយល់ព្រម កំពុងរៀបចំ 👍", delivering: "កំពុងដឹកមកអ្នក 🛵", done: "បានដល់ហើយ សូមអរគុណ! 🎉",
@@ -1524,7 +1566,7 @@ async function ordersList(url, env) {
   const where = st === "all" ? "1=1" : st === "open" ? "o.status NOT IN ('done','cancelled')" : "o.status = ?";
   const q = env.DB.prepare(`${ORDER_SQL} WHERE ${where} ORDER BY o.id DESC LIMIT 300`);
   const { results } = await (st !== "all" && st !== "open" ? q.bind(st) : q).all();
-  return json({ orders: results.map((o) => ({ ...o, ip_hash: undefined })), desk: !!(await botGet(env, "desk_chat")), bot: !!env.ORDER_BOT_TOKEN,
+  return json({ orders: results.map((o) => ({ ...o, ip_hash: undefined, token: undefined })), desk: !!(await botGet(env, "desk_chat")), bot: !!env.ORDER_BOT_TOKEN,
     bot_username: await botGet(env, "bot_username") });
 }
 // the bot's webhook (set by the editor from the desk page: «ភ្ជាប់ bot»)
@@ -1568,6 +1610,15 @@ async function orderBotHook(req, env, secret) {
       await botCall(env, "sendMessage", { chat_id: chat, text: "✅ អ្នកបានភ្ជាប់ជាអ្នកលក់។ ការកុម្ម៉ង់ថ្មីសម្រាប់ការផ្តល់ជូនរបស់អ្នក នឹងមកទីនេះ ជាមួយប៊ូតុង «យល់ព្រម / មិនអាច»។\n(ប្រើគណនី Telegram ដូចពេលផុសការផ្តល់ជូន)" });
       return json({ ok: true });
     }
+    const om = arg.match(/^o([a-f0-9]{24})$/);                       // 24 Dec: «ទទួលដំណឹងតាម Telegram» on the invoice
+    if (om) {
+      const o = await invoiceRow(env, om[1]);
+      if (o) {
+        await env.DB.prepare("UPDATE orders SET buyer_tg = ? WHERE id = ?").bind(from, o.id).run();
+        await orderToBuyer(env, { ...o, buyer_tg: from }, `${o.title} × ${o.qty} · សរុប ${money(o.total, o.currency)}\nស្ថានភាព៖ ${STATUS_KM[o.status] || o.status}\nយើងខ្ញុំនឹងផ្ញើដំណឹងនៃការកុម្ម៉ង់នេះមកទីនេះ។`);
+        return json({ ok: true });
+      }
+    }
     const dm = arg.match(/^d(\d{1,9})$/);
     if (dm) {
       const d = await env.DB.prepare(`${DEAL_SQL} WHERE d.id = ?`).bind(+dm[1]).first();
@@ -1591,6 +1642,7 @@ async function orderBotHook(req, env, secret) {
       else { try { const r = await orderSetStatus(env, o, act, "editor"); answer = STATUS_KM[r.status] || "OK"; } catch (e) { answer = e.message; } }
     } else if (kind === "s") {                                   // seller buttons: only that seller
       if (String(o.seller_tg) !== from) answer = "មិនមែនការកុម្ម៉ង់របស់អ្នកទេ";
+      else if (["done", "cancelled"].includes(o.status)) answer = "ការកុម្ម៉ង់នេះបានបិទហើយ";   // the buyer may have cancelled meanwhile
       else {
         await orderSetStatus(env, o, act === "ok" ? "seller_ok" : "seller_no", "seller");
         answer = act === "ok" ? "អរគុណ! 👍" : "បានប្រាប់ Order Desk";
@@ -1606,7 +1658,7 @@ async function orderBotHook(req, env, secret) {
 async function ordersEscalate(env) {
   const { results } = await env.DB.prepare(`${ORDER_SQL} WHERE o.status = 'sent' AND o.updated < ? AND o.updated > ?`).bind(now() - 1200, now() - 2 * 3600).all();
   const desk = await botGet(env, "desk_chat");
-  if (desk) for (const o of results) await botCall(env, "sendMessage", { chat_id: desk, text: `⏰ #${o.id}: អ្នកលក់មិនទាន់ឆ្លើយ (${o.seller_name}${o.orders_tg ? " @" + o.orders_tg : ""}${o.seller_phone ? " · " + o.seller_phone : ""})` });
+  if (desk) for (const o of results) await botCall(env, "sendMessage", { chat_id: desk, text: `⏰ #${o.no}: អ្នកលក់មិនទាន់ឆ្លើយ (${o.seller_name}${o.orders_tg ? " @" + o.orders_tg : ""}${o.seller_phone ? " · " + o.seller_phone : ""})` });
 }
 async function serveMedia(req, env, key) {
   if (!env.MEDIA || !/^u\d+\/[a-f0-9]{20}\.(jpg|png|webp|mp4|webm|mov)$/.test(key)) return new Response("not found", { status: 404 });

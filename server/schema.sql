@@ -475,6 +475,14 @@ CREATE TABLE IF NOT EXISTS orders (
   updated    INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS orders_status ON orders (status, created);
+-- 24 Dec 22:23 (Mak): the buyer's order invoice — a random waiting number 1–100 (never the same as another open order's) and the
+-- secret key of the invoice page; by_buyer = the buyer cancelled it
+CREATE TABLE IF NOT EXISTS order_invoice (
+  order_id   INTEGER PRIMARY KEY,
+  no         INTEGER NOT NULL,
+  token      TEXT NOT NULL UNIQUE,
+  by_buyer   INTEGER NOT NULL DEFAULT 0
+);
 -- the order bot: settings (desk group chat id, webhook secret) and who has started the bot (so it may message them)
 CREATE TABLE IF NOT EXISTS bot_settings (k TEXT PRIMARY KEY, v TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS bot_users (tg_id TEXT PRIMARY KEY, role TEXT, started INTEGER NOT NULL);

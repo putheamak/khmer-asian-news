@@ -73,7 +73,7 @@ function ago(t){const m=Math.max(1,Math.round((Date.now()/1000-t)/60));return m<
 function card(o){const gm=o.lat!=null?`https://www.google.com/maps/search/?api=1&query=${o.lat},${o.lon}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((o.address||"")+" "+(o.area||"")+" ភ្នំពេញ")}`;
  const acts=(NEXT[o.status]||[]).map(([a,n])=>`<button class="btn pri" data-a="${a}" data-id="${o.id}">${n}</button>`).join("")+
   (["done","cancelled"].includes(o.status)?"":`<button class="btn red" data-a="cancel" data-id="${o.id}">បោះបង់</button>`);
- return `<article class="o" id="o${o.id}"><div class="h"><b>#${KM(o.id)}</b><span class="st" style="color:${COL[o.status]||"#000"}">${STK[o.status]||esc(o.status)}</span><span class="t">${ago(o.created)}</span></div>
+ return `<article class="o" id="o${o.id}"><div class="h"><b>#${KM(o.no||o.id)}</b><span class="m">ID ${o.id}</span><span class="st" style="color:${COL[o.status]||"#000"}">${o.status==="cancelled"&&o.by_buyer?"❌ អ្នកទិញបោះបង់":STK[o.status]||esc(o.status)}</span><span class="t">${ago(o.created)}</span></div>
   <div><b>${esc(o.title)}</b> × ${KM(o.qty)} · <span class="tot">COD ${money(o.total,o.currency)}</span> <span class="m">(${money(o.unit,o.currency)} × ${o.qty} + ដឹក ${money(o.delivery,o.currency)})</span></div>
   <div>👤 ${esc(o.name||"—")} · <a href="tel:${esc(o.phone)}">📞 ${esc(o.phone)}</a>${o.buyer_tg?" · Telegram ✓":""}</div>
   <div>📍 ${esc([o.address,o.area?"ខណ្ឌ"+o.area:""].filter(Boolean).join(" · ")||"—")} ${o.lat!=null?`<span class="m">(${o.lat}, ${o.lon})</span>`:""} · <a href="${gm}" target="_blank" rel="noopener">ផែនទី ›</a></div>
@@ -83,7 +83,7 @@ function pins(){if(!window.L)return;if(!MAP){MAP=L.map("map").setView([11.5564,1
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(MAP)}
  if(LAYER)LAYER.remove();LAYER=L.layerGroup().addTo(MAP);const pts=[];
  ORDERS.filter(o=>o.lat!=null).forEach(o=>{const m=L.circleMarker([o.lat,o.lon],{radius:10,color:"#fff",weight:2,fillColor:COL[o.status]||"#000",fillOpacity:.95}).addTo(LAYER);
-  m.bindTooltip(`#${o.id} ${o.title} × ${o.qty}`);m.on("click",()=>{const el=$("o"+o.id);if(el){document.querySelectorAll(".o.hl").forEach(x=>x.classList.remove("hl"));el.classList.add("hl");el.scrollIntoView({behavior:"smooth",block:"center"})}});pts.push([o.lat,o.lon])});
+  m.bindTooltip(`#${o.no||o.id} ${o.title} × ${o.qty}`);m.on("click",()=>{const el=$("o"+o.id);if(el){document.querySelectorAll(".o.hl").forEach(x=>x.classList.remove("hl"));el.classList.add("hl");el.scrollIntoView({behavior:"smooth",block:"center"})}});pts.push([o.lat,o.lon])});
  if(pts.length&&FIRST){if(pts.length===1)MAP.setView(pts[0],15);else MAP.fitBounds(pts,{padding:[30,30],maxZoom:15});FIRST=false}}
 addEventListener("resize",()=>MAP&&MAP.invalidateSize());
 function bar(d){const link=d.bot_username?`<a href="https://t.me/${esc(d.bot_username)}" target="_blank" rel="noopener">@${esc(d.bot_username)}</a>`:"";

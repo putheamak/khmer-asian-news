@@ -26,7 +26,8 @@
  @media (max-width:719px){.insb{left:12px;right:12px;width:auto;bottom:calc(72px + env(safe-area-inset-bottom,0px))}}@keyframes insb{from{opacity:0;transform:translateY(16px)}}@media (prefers-reduced-motion:reduce){.insb{animation:none}}@media print{.insb{display:none}}`;
  function hide(keep){if(box){box.remove();box=null}if(!keep)mem(sessionStorage,"kan_inst_x","1")}
  function steps(){return inApp?"inapp":iosDev?"ios":macSafari?"mac":ff?(android?"ffa":"ffd"):null}
- function show(){if(box||closed()||!D.body)return;if(D.querySelector("dialog[open]")){setTimeout(show,4000);return}   // not over an open window
+ function show(){if(box||closed()||!D.body)return;if(W.Orders&&W.Orders.open())return;   // a waiting order is more important than this message (24 Dec 22:23)
+  if(D.querySelector("dialog[open]")){setTimeout(show,4000);return}   // not over an open window
   const t=L(),s=D.createElement("style");s.textContent=css;box=D.createElement("section");box.className="insb";box.setAttribute("aria-label",t.h);
   box.innerHTML=`<img src="/icon-192.png" alt="" width="52" height="52"><div><b></b><p class="tx"></p></div><button type="button" class="ix">✕</button><button type="button" class="ib"></button>`;box.append(s);
   box.querySelector("b").textContent=t.h;box.querySelector(".tx").textContent=t.p;box.querySelector(".ix").setAttribute("aria-label",t.x);box.querySelector(".ib").textContent=t.b;

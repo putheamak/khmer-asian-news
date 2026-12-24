@@ -1163,3 +1163,37 @@ test("24 Dec 17:10 (Mak): Phsar posting management — edit, pause, renew, sold,
   await api(`/api/deals/${h.data.deal.id}`, { method: "POST", token: ed, body: { action: "delete" } });
   assert.equal((await api("/api/deals", { method: "POST", token: ed, body: { ...base, link: "https://www.facebook.com/thepinkcakecambodia" } })).status, 400);
 });
+
+test("24 Dec 22:23 (Mak): the buyer's order invoice — random number 1–100, followed and cancelled with its secret key only", async () => {
+  const { pickNo } = await import("../src/index.js").catch(() => ({}));
+  if (pickNo) {
+    const seen = new Set(); for (let i = 0; i < 3000; i++) { const n = pickNo(new Set([7])); assert.ok(n >= 1 && n <= 100 && n !== 7); seen.add(n); }
+    assert.ok(seen.size > 90);                                                      // really spread over 1–100
+    const all = new Set(Array.from({ length: 100 }, (_, i) => i + 1)); assert.ok(pickNo(all) >= 101 && pickNo(all) <= 999);
+    all.delete(42); assert.equal(pickNo(all), 42);
+  }
+  const seller = await signIn(879000 + run, "InvoiceSeller"), ed = await signIn(1001, "Mak");
+  const r = await api("/api/deals", { method: "POST", token: seller, body: { title: `បង្អែម ${run}`, price_num: 8000, currency: "KHR", area: "ទួលគោក", place: "ផ្លូវ 315", orders_tg: "sweet_shop", days: 3,
+    link: "https://www.tiktok.com/@shop/video/777", link_owner: "own" } });
+  assert.equal(r.status, 201, JSON.stringify(r.data)); const id = r.data.deal.id;
+  await api(`/api/deals/${id}`, { method: "POST", token: ed, body: { action: "approve" } });
+  const order = async () => { const o = await api("/api/orders", { method: "POST", body: { deal_id: id, qty: 5, phone: "012 345 678", area: "ចំការមន", address: "ផ្ទះ 5" } }); assert.equal(o.status, 201, JSON.stringify(o.data)); return o.data; };
+  const a = await order(), b = await order();
+  assert.match(a.order.k, /^[a-f0-9]{24}$/); assert.notEqual(a.order.no, b.order.no);
+  const get = async (k) => (await api("/api/orders/invoice?k=" + k)).data.orders;
+  const [i] = await get(a.order.k);
+  assert.equal(i.no, a.order.no); assert.equal(i.qty, 5); assert.equal(i.total, 44000); assert.equal(i.can_cancel, true);
+  assert.ok(!JSON.stringify(i).includes("012345678")); assert.ok(i.phone.endsWith("678"));   // the phone is masked
+  assert.equal((await get(a.order.k + "," + b.order.k)).length, 2);
+  assert.equal((await get("0".repeat(24))).length, 0); assert.equal((await get(String(a.order.id))).length, 0);   // the plain id opens nothing
+  const cancel = (k) => api("/api/orders/invoice/cancel", { method: "POST", body: { k } });
+  assert.equal((await cancel("0".repeat(24))).status, 404);
+  const c = await cancel(a.order.k); assert.equal(c.status, 200); assert.equal(c.data.order.status, "cancelled"); assert.equal(c.data.order.by_buyer, true);
+  assert.equal((await cancel(a.order.k)).status, 409);
+  const act = (action) => api(`/api/orders/${b.order.id}`, { method: "POST", token: ed, body: { action } });
+  await act("accept"); assert.equal((await get(b.order.k))[0].status, "accepted");
+  await act("seller_ok"); assert.equal((await cancel(b.order.k)).status, 409);     // the seller is preparing it
+  const desk = (await api("/api/orders?status=all", { token: ed })).data.orders;
+  assert.equal(desk.find((x) => x.id === a.order.id).by_buyer, 1); assert.equal(desk.find((x) => x.id === b.order.id).no, b.order.no); assert.equal(desk[0].token, undefined);
+  await act("cancel"); assert.equal((await get(b.order.k))[0].by_buyer, false);
+});

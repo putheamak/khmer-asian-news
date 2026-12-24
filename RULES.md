@@ -1554,3 +1554,14 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Tapping an offer on Home: Phsar draws at once from the device's own copy, the tapped offer is the FIRST card and whole; the fresh list comes in quietly;
   cards that did not change are not redrawn; only the tabs stay on top while scrolling.
 - Checks: tools/local/check_phsar_open.py (+ check_phsar_manage, _link, check_deals, check_shop).
+
+### 24 Dec 2026, 22:23 — The buyer's order invoice, and a way back from the order form (Mak)
+- After ordering, the buyer gets an order invoice with a waiting number picked at RANDOM from 1–100 («#7 · បង្អែម × 5 · តម្លៃ…»): the same number for
+  buyer, Order Desk and seller. Never the number of another open order; numbers of the last 24 hours are avoided while others are free. (Over 100 open: 101–999.)
+  The permanent order ID stays for the desk's records.
+- The invoice stays on the buyer's device; while an order is open a small button with its number and state stays on Home and Phsar, and says when the state
+  changes. It opens only with its secret key; the phone number is masked. It is not a tax invoice, and says so.
+- «ទទួលដំណឹងតាម Telegram» on the invoice sends that order's news to the buyer's Telegram (needs the order bot).
+- Order form: «ត្រឡប់ទៅផ្សារថ្មី» on top, «បោះបង់ · មើលអ្វីផ្សេងទៀត» under the order button; what was typed is kept in that tab.
+- A placed order: the buyer cancels by himself (two taps) until the seller has agreed; the desk (and the seller, if already asked) is told.
+- Check: tools/local/check_invoice.py.

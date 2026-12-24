@@ -43,6 +43,15 @@ input,select{min-height:46px;border:1px solid var(--line);border-radius:10px;pad
 .sum div{display:flex;justify-content:space-between}
 .sum .tot{font-size:20px;font-weight:700;color:var(--ink)}.sum .tot b{color:var(--red)}
 .err{color:var(--red);font-weight:600;font-size:14px;min-height:1em;margin:0}
+.bk{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700;text-decoration:none;align-self:flex-start;padding:4px 12px 4px 4px}
+.btn.red{color:var(--red)}.btn.full{width:100%;min-height:48px;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;white-space:normal}
+/* 24 Dec 22:23 (Mak): the order invoice */
+.inv{padding:0;overflow:hidden;gap:0}.ih{background:var(--brand);color:#fff;text-align:center;padding:18px 16px 16px}.ih small{display:block;font-size:14px;opacity:.9}.ih b{display:block;font-size:64px;line-height:1.15;font-weight:700}.ih .is{display:inline-block;margin-top:6px;background:#fff;color:#0a2f9e;font-weight:700;border-radius:999px;padding:4px 16px;font-size:15px}
+.inv.x .ih{background:#5b6378}.inv.ok2 .ih{background:#0d7a3e}.ib{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.st4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:0;list-style:none;font-size:12px;text-align:center;color:var(--mute)}.st4 li{position:relative;padding-top:26px;line-height:1.45}.st4 li::before{content:"";position:absolute;top:4px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--bg);border:3px solid var(--line);box-sizing:border-box;z-index:1}.st4 li+li::after{content:"";position:absolute;top:10px;right:50%;width:100%;height:3px;background:var(--line)}
+.st4 li.on{color:var(--ink);font-weight:700}.st4 li.on::before{background:var(--green);border-color:var(--green)}.st4 li.on+li.on::after,.st4 li+li.on::after{background:var(--green)}
+.rows{display:flex;flex-direction:column;gap:6px;font-size:14px}.rows div{display:flex;justify-content:space-between;gap:12px}.rows span{color:var(--mute);flex:none}.rows b{font-weight:600;text-align:right;overflow-wrap:anywhere}
+.mo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}.mo .no{font-size:24px;font-weight:700;color:var(--blue);min-width:64px;text-align:center}.mo .g{flex:1;min-width:0}.mo small{color:var(--mute);display:block}
 .ok{text-align:center;padding:28px 16px}.ok b{font-size:20px}
 .note{font-size:12px;color:var(--mute);margin:0}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -52,6 +61,7 @@ input,select{min-height:46px;border:1px solid var(--line);border-radius:10px;pad
 <div class="wrap" id="app"><p class="note" style="text-align:center;padding:40px 0">កំពុងផ្ទុក…</p></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="link.js?v=3"></script>
+<script src="/orders.js?v=1"></script>
 <script>
 "use strict";
 const API=location.hostname==="taprom.com"?location.origin:"https://khmerasian-api.putheamak.workers.dev";
@@ -62,7 +72,8 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const KM=s=>String(s).replace(/\d/g,d=>"០១២៣៤៥៦៧៨៩"[d]);
 const money=(n,c)=>c==="USD"?"$"+(+n).toLocaleString("en-US",{maximumFractionDigits:2}):"៛"+Math.round(+n).toLocaleString("en-US");
 let D=null,AREAS=[],DELIV={USD:1,KHR:4000},QTY=1,MAP=null,PIN=null;
-const id=+new URLSearchParams(location.search).get("d");
+const QS=new URLSearchParams(location.search),id=+QS.get("d");
+const BACK=h=>`<a class="bk" href="${h||"./"}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>ត្រឡប់ទៅផ្សារថ្មី</a>`;
 function totals(){const c=D.currency==="USD"?"USD":"KHR",sub=D.price_num*QTY,del=DELIV[c];return {c,sub,del,tot:sub+del}}
 function paint(){const t=totals();
  $("sum").innerHTML=`<div><span>${esc(D.price)} × ${KM(QTY)}</span><span>${money(t.sub,t.c)}</span></div><div><span>ថ្លៃដឹក (តម្លៃថេរ)</span><span>${money(t.del,t.c)}</span></div>
@@ -74,9 +85,37 @@ function showPin(ll){const box=$("minimap");if(!ll||!window.L){box.style.display
  if(!MAP){MAP=L.map(box).setView(ll,17);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(MAP);
   PIN=L.marker(ll,{draggable:true}).addTo(MAP);PIN.on("dragend",()=>{const p=PIN.getLatLng();$("latlon").value=p.lat.toFixed(6)+", "+p.lng.toFixed(6)})}
  else{PIN.setLatLng(ll);MAP.setView(ll,17)}setTimeout(()=>MAP.invalidateSize(),50)}
+const kmErr=m=>/no longer available/.test(m)?"ការផ្តល់ជូននេះលែងមានហើយ":/phone number/.test(m)?"លេខទូរស័ព្ទមិនត្រឹមត្រូវ — ឧ. 012 345 678":/too many orders/.test(m)?"អ្នកបានកុម្ម៉ង់ច្រើនដងហើយ — សូមរង់ចាំបន្តិច រួចព្យាយាមម្ដងទៀត":/in Cambodia/.test(m)?"ទីតាំងត្រូវនៅក្នុងប្រទេសកម្ពុជា":/^quantity/.test(m)?"ចំនួនមិនត្រឹមត្រូវ — សូមជ្រើសម្ដងទៀត":/links are not/.test(m)?"សូមកុំដាក់តំណក្នុងឈ្មោះ ឬអាសយដ្ឋាន":/does not take orders|no price/.test(m)?"ការផ្តល់ជូននេះមិនទាន់ទទួលការកុម្ម៉ង់ទេ":"មិនអាចផ្ញើបានទេ — សូមពិនិត្យអ៊ីនធឺណិត រួចព្យាយាមម្ដងទៀត";
+// what was typed stays while the buyer goes back to look at something else (this tab only; gone when it closes)
+function draft(){const f=$("f"),N=["phone","name","area","address"];let d={};try{d=JSON.parse(sessionStorage.getItem("kan_odraft")||"{}")||{}}catch(e){}
+ N.forEach(n=>{if(d[n])f[n].value=d[n]});if(d.ll){$("latlon").value=d.ll;showPin(parseLatLon(d.ll))}
+ const keep=()=>{const o={ll:$("latlon").value};N.forEach(n=>o[n]=f[n].value);try{sessionStorage.setItem("kan_odraft",JSON.stringify(o))}catch(e){}};f.addEventListener("input",keep);f.addEventListener("change",keep);$("drop").addEventListener("click",keep)}
+// ---- the order invoice (24 Dec 22:23, Mak): number, dish, price, state; cancel until the seller has agreed
+const STEP={new:1,accepted:1,sent:1,seller_no:1,seller_ok:2,delivering:3,done:4};let INV=null,INVT=null;
+const when=t=>new Date(t*1000).toLocaleString("en-GB",{timeZone:"Asia/Phnom_Penh",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+function invoice(o,first){INV=o;const n=STEP[o.status]||0,over=o.status==="cancelled",c=o.currency;document.title=`#${o.no} · ${Orders.word(o.status)} · Taprom`;
+ $("app").innerHTML=BACK()+`<section class="box inv ${over?"x":o.status==="done"?"ok2":""}" aria-label="វិក្កយបត្រកុម្ម៉ង់ #${o.no}"><div class="ih"><small>${first?"✅ បានកុម្ម៉ង់ហើយ! · ":""}វិក្កយបត្រកុម្ម៉ង់</small><b>#${o.no}</b><span class="is" role="status">${esc(over&&o.by_buyer?"អ្នកបានបោះបង់":Orders.word(o.status))}</span></div>
+  <div class="ib">${over?"":`<ol class="st4">${["បានកុម្ម៉ង់","អ្នកលក់យល់ព្រម","កំពុងដឹក","បានដល់"].map((t,i)=>`<li class="${n>i?"on":""}">${t}</li>`).join("")}</ol>`}
+   <div><b style="font-size:18px">${esc(o.title)} × ${KM(o.qty)}</b><br><small style="color:var(--mute)">${esc(o.shop)}${o.shop_place?" · "+esc(o.shop_place):""}</small></div>
+   <div class="sum"><div><span>តម្លៃ ${money(o.unit,c)} × ${KM(o.qty)}</span><span>${money(o.unit*o.qty,c)}</span></div><div><span>ថ្លៃដឹក</span><span>${money(o.delivery,c)}</span></div><div class="tot"><span>សរុប (បង់ពេលទទួល)</span><b>${money(o.total,c)}</b></div></div>
+   <div class="rows"><div><span>អ្នកទទួល</span><b>${esc(o.name||"—")} · ${esc(o.phone)}</b></div><div><span>ដឹកទៅ</span><b>${esc([o.address,o.area?"ខណ្ឌ"+o.area:"",o.located?"📍 ទីតាំងបានដាក់":""].filter(Boolean).join(" · "))}</b></div><div><span>ថ្ងៃកុម្ម៉ង់</span><b>${when(o.created)}</b></div></div>
+   ${!over&&o.status!=="done"&&o.bot?(o.telegram?`<p class="note">✓ ដំណឹងថ្មីនឹងផ្ញើទៅ Telegram របស់អ្នក។</p>`:`<a class="btn full" href="https://t.me/${esc(o.bot)}?start=o${o.k}" target="_blank" rel="noopener">🔔 ទទួលដំណឹងតាម Telegram</a>`):""}
+   <p class="err" id="ierr" role="alert"></p>
+   <a class="btn pri full" href="./">មើល ឬកុម្ម៉ង់អ្វីផ្សេងទៀត</a>
+   ${o.can_cancel?`<button type="button" class="btn full red" id="icx">បោះបង់ការកុម្ម៉ង់នេះ</button>`:!over&&o.status!=="done"?`<p class="note">អ្នកលក់កំពុងរៀបចំហើយ ដូច្នេះមិនអាចបោះបង់នៅទីនេះបានទេ។</p>`:""}
+   <p class="note">វិក្កយបត្រនេះរក្សាទុកក្នុងឧបករណ៍នេះ ហើយស្ថានភាពប្តូរដោយខ្លួនឯង។ សូមប្រាប់លេខ #${o.no} ពេលទាក់ទង ឬទទួលទំនិញ។ (មិនមែនវិក្កយបត្រពន្ធទេ) · <a href="?mine=1">ការកុម្ម៉ង់ទាំងអស់របស់ខ្ញុំ</a></p></div></section>`;
+ const b=$("icx");if(b)b.onclick=async()=>{if(!b.dataset.sure){b.dataset.sure="1";b.textContent="ចុចម្ដងទៀត ដើម្បីបោះបង់";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="បោះបង់ការកុម្ម៉ង់នេះ"}},5000);return}
+  b.disabled=true;try{const r=await fetch(API+"/api/orders/invoice/cancel",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({k:o.k})}),d=await r.json();if(!r.ok)throw r.status;Orders.add(o.k,d.order);invoice(d.order)}
+  catch(x){await follow(true);const e=$("ierr");if(e)e.textContent=x===409?"អ្នកលក់កំពុងរៀបចំហើយ — មិនអាចបោះបង់នៅទីនេះបានទេ":"មិនអាចបោះបង់បានទេ សូមព្យាយាមម្ដងទៀត";const y=$("icx");if(y)y.disabled=false}};
+ clearTimeout(INVT);if(!over&&o.status!=="done")INVT=setTimeout(()=>follow(),15000)}
+async function follow(force){clearTimeout(INVT);if(!INV)return;if(document.hidden&&!force){INVT=setTimeout(()=>follow(),15000);return}
+ try{const [o]=await Orders.ask([INV.k]);if(o&&(o.status!==INV.status||o.telegram!==INV.telegram)){const s=o.status!==INV.status;Orders.add(o.k,o);invoice(o);if(s)try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}return}}catch(e){}INVT=setTimeout(()=>follow(),15000)}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&INV)follow()});
+async function mine(){const a=Orders.get();let L=[];try{L=await Orders.ask(a.map(x=>x.k));L.forEach(o=>a.forEach(x=>{if(x.k===o.k)x.s=o.status}));Orders.put(a)}catch(e){}
+ $("app").innerHTML=BACK()+`<h2 style="font-size:20px">ការកុម្ម៉ង់របស់ខ្ញុំ</h2>`+(L.length?L.map(o=>`<a class="box mo" style="flex-direction:row" href="?k=${o.k}"><span class="no">#${o.no}</span><span class="g"><b>${esc(o.title)} × ${KM(o.qty)}</b> · ${money(o.total,o.currency)}<small>${esc(Orders.word(o.status))} · ${when(o.created)}</small></span><span aria-hidden="true">›</span></a>`).join(""):`<div class="box ok"><b>មិនទាន់មានការកុម្ម៉ង់ទេ</b><p class="note">បញ្ជីនេះមានតែការកុម្ម៉ង់ពីឧបករណ៍នេះប៉ុណ្ណោះ។</p></div>`)}
 function form(){
  const vis=D.photo?(D.media_type==="video"?`<video src="${esc(API+D.photo)}" muted playsinline preload="metadata"></video>`:`<img src="${esc(API+D.photo)}" alt="">`):"";
- $("app").innerHTML=`
+ $("app").innerHTML=BACK("./#d"+D.id)+`
  <div class="box"><div class="deal"><div class="th" id="th">${vis}</div><div><b>${esc(D.title)}</b><span class="pr">${esc(D.price)}</span><br><small>${esc(D.shop_name||(D.shop&&D.shop.name)||D.seller.name)} · ខណ្ឌ${esc(D.area)}</small></div></div></div>
  <form class="box" id="f" novalidate>
   <h2><span class="n">១</span>អ្នកទទួល</h2>
@@ -94,9 +133,10 @@ function form(){
   <div class="sum" id="sum"></div>
   <p class="err" id="err" role="alert"></p>
   <button class="btn pri" type="submit" id="send">កុម្ម៉ង់ · បង់ពេលទទួល</button>
+  <a class="btn full red" id="drop" href="./#d${D.id}">បោះបង់ · មើលអ្វីផ្សេងទៀត</a>
   <p class="note">ការកុម្ម៉ង់ទៅ Order Desk របស់ តាព្រហ្ម មុន ហើយយើងខ្ញុំទាក់ទងអ្នកលក់ និងអ្នកឆាប់ៗ។ លេខទូរស័ព្ទប្រើសម្រាប់ការដឹកនេះប៉ុណ្ណោះ។</p>
  </form>`;
- paint();if(!D.photo&&D.link)LinkPost.info(D.link,API).then(x=>{const t=$("th");if(t&&x.thumb)t.innerHTML=`<img src="${esc(x.thumb)}" alt="" referrerpolicy="no-referrer">`});
+ draft();paint();if(!D.photo&&D.link)LinkPost.info(D.link,API).then(x=>{const t=$("th");if(t&&x.thumb)t.innerHTML=`<img src="${esc(x.thumb)}" alt="" referrerpolicy="no-referrer">`});
  document.querySelector(".qty").onclick=e=>{const b=e.target.closest("[data-q]");if(b){QTY=+b.dataset.q;paint()}};
  $("latlon").addEventListener("change",()=>showPin(parseLatLon($("latlon").value)));
  $("myloc").onclick=()=>{if(!navigator.geolocation){$("err").textContent="ឧបករណ៍នេះមិនផ្តល់ទីតាំងទេ — សូមសរសេរអាសយដ្ឋាន";return}$("myloc").disabled=true;
@@ -107,15 +147,15 @@ function form(){
   if($("latlon").value.trim()&&!ll){err.textContent="ទីតាំងមិនត្រឹមត្រូវ — ឧ. 11.5694, 104.9210";return}
   if(!f.area.value){err.textContent="សូមជ្រើសខណ្ឌ";return}
   if(!f.address.value.trim()&&!ll){err.textContent="សូមសរសេរអាសយដ្ឋាន ឬប្រើទីតាំងរបស់អ្នក";return}
-  $("send").disabled=true;
+  $("send").disabled=true;$("send").textContent="កំពុងផ្ញើ…";
   try{const h={"Content-Type":"application/json"};if(TG)h["X-Telegram-Init"]=TG.initData;
    const r=await fetch(API+"/api/orders",{method:"POST",headers:h,body:JSON.stringify({deal_id:D.id,qty:QTY,phone:f.phone.value,name:f.name.value,area:f.area.value,address:f.address.value,lat:ll?ll[0]:"",lon:ll?ll[1]:""})});
    const d=await r.json();if(!r.ok)throw new Error(d.error||"error");
-   $("app").innerHTML=`<div class="box ok" role="status"><b>✅ បានកុម្ម៉ង់ហើយ!</b><p>លេខកុម្ម៉ង់ #${KM(d.order.id)}<br>${esc(D.title)} × ${KM(d.order.qty)}<br>សរុបត្រូវបង់ពេលទទួល៖ <b>${money(d.order.total,d.order.currency)}</b></p>
-    <p class="note">Order Desk របស់ តាព្រហ្ម នឹងទាក់ទងអ្នកឆាប់ៗ${TG?" ហើយផ្ញើសារប្រាប់អ្នកក្នុង Telegram":""}។</p><p><a href="./">← ការផ្តល់ជូនផ្សេងទៀត</a></p></div>`;
-   if(TG)setTimeout(()=>TG.close(),4000)}
-  catch(x){err.textContent=x.message==="this deal is no longer available"?"ការផ្តល់ជូននេះលែងមានហើយ":x.message}finally{const s=$("send");if(s)s.disabled=false}}}
-(async()=>{try{const r=await fetch(API+"/api/deals");const j=await r.json();AREAS=j.areas||[];if(j.delivery)DELIV=j.delivery;D=(j.deals||[]).find(x=>x.id===id)}catch(e){}
+   Orders.add(d.invoice.k,d.invoice);history.replaceState(null,"","?k="+d.invoice.k);invoice(d.invoice,true);scrollTo(0,0)}
+  catch(x){err.textContent=kmErr(x.message)}finally{const s=$("send");if(s){s.disabled=false;s.textContent="កុម្ម៉ង់ · បង់ពេលទទួល"}}}}
+(async()=>{if(QS.get("mine")){mine();return}
+ if(QS.get("k")){try{const [o]=await Orders.ask([QS.get("k")]);if(o){Orders.add(o.k,o);invoice(o);return}$("app").innerHTML=BACK()+`<div class="box ok"><b>រកមិនឃើញវិក្កយបត្រនេះទេ</b></div>`}catch(e){$("app").innerHTML=BACK()+`<div class="box ok"><b>មិនអាចផ្ទុកបានទេ</b><p><a href="">ព្យាយាមម្ដងទៀត</a></p></div>`}return}
+ try{const r=await fetch(API+"/api/deals");const j=await r.json();AREAS=j.areas||[];if(j.delivery)DELIV=j.delivery;D=(j.deals||[]).find(x=>x.id===id)}catch(e){}
  if(!D||!D.price_num||D.can_order===false){$("app").innerHTML=`<div class="box ok"><b>ការផ្តល់ជូននេះលែងមានហើយ</b><p><a href="./">← មើលការផ្តល់ជូនផ្សេងទៀត</a></p></div>`;return}QTY=D.min_qty||1;form()})();
 </script>
 </body>

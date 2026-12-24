@@ -105,7 +105,7 @@ with sync_playwright() as p:
     chk("order: no sideways scroll at 360 px", pb.evaluate("document.documentElement.scrollWidth<=360"))
     pb.fill("input[name=name]", "ស្រីចិត្ត"); pb.click("#send"); pb.wait_for_timeout(1500)
     txt = pb.inner_text("#app")
-    chk("order: success with the order number and ៛19,000", "បានកុម្ម៉ង់ហើយ" in txt and "៛19,000" in txt, txt[:120])
+    chk("order: success with the order number and ៛19,000", "បានកុម្ម៉ង់ហើយ" in txt and "#" in txt and "៛19,000" in txt, txt[:120])
     # ---- the desk
     pd, e4 = page(ed, w=1280); pd.goto("http://localhost:8000/deals/desk.html", wait_until="load"); pd.wait_for_timeout(1800)
     o = pd.locator("article.o").filter(has_text=T).first

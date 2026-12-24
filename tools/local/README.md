@@ -13,3 +13,4 @@ Local checks (run in a session sandbox, no internet needed): `python3 tools/loca
 - check_phsar_link.py — Phsar Thmei with only a linked post: form, card, player, agreeing, smallest order, Home strip (24 Dec)
 - check_phsar_manage.py — Phsar Thmei posting management: edit, pause, sold, renew, take down, delete, lists (24 Dec)
 - check_phsar_open.py — install message, smallest-order setting, shop name first, opening an offer without a jump (24 Dec)
+- check_invoice.py — the buyer's order invoice (number 1–100), back/cancel, the waiting-order button, the desk (24 Dec)
