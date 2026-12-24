@@ -344,6 +344,8 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   }
   const me = await currentUser(req, env);
   if (m === "GET" && p === "/api/deals") return dealsList(url, env, me);   // 21 Dec: deals test page
+  if (m === "POST" && (mm = p.match(/^\/api\/deals\/(\d{1,9})\/tap$/))) return dealTap(req, env, +mm[1]);   // 24 Dec
+  if (m === "GET" && p === "/api/maplink" && me) return mapLink(url.searchParams.get("url"));
   if (m === "POST" && p === "/api/ask") return askQuestion(req, env, me);          // 22 Dec: «សួរតាព្រហ្ម» (editors only first)
   if (m === "GET" && p === "/api/ask/log") return askLog(env, me);
   if (p === "/api/ask/notes" || /^\/api\/ask\/notes\/\d+$/.test(p)) return askNotes(req, env, me, m, +(p.split("/")[4] || 0));
@@ -1040,13 +1042,15 @@ export function ogTags(html) {
 }
 // fresh (23 Dec, the post window's warning): a stored refusal is asked again, so a video just made Public passes at once;
 // phone links (/share/r/, /share/v/) are first opened to the real address; not openable = unknown (code 0), never a refusal.
+// 24 Dec: photo posts too (Phsar Thmei: the picture of a linked post)
+const FB_POST = /^https:\/\/(www\.|m\.|web\.)?facebook\.com\/([^/?#]+\/(posts|photos)\/|photo(\.php)?\/?\?|permalink\.php\?|story\.php\?|groups\/[^/]+\/(posts|permalink)\/)/;
 export async function facebookVideoInfo(link, ctx = { waitUntil: (p) => p }, fetcher = fetch, fresh = false, pause = 300) {
   link = String(link || "");
   if (fresh && /^https:\/\/(www\.|m\.|web\.)?facebook\.com\/share\/[rv]\//.test(link)) {
     link = await resolveFb(link, fetcher, 4, pause);   // Facebook often opens a phone link only on a later try (23 Dec: Mak was not warned)
     if (!FB_VIDEO.test(link)) return json({ code: 0, thumb: null }, 200, { "Cache-Control": "no-store" });
   }
-  if (!FB_VIDEO.test(link)) throw fail("not a Facebook video address");
+  if (!FB_VIDEO.test(link) && !FB_POST.test(link)) throw fail("not a Facebook video address");
   const key = new Request("https://cache.khmerasian/fb2/" + encodeURIComponent(link).slice(0, 900));
   const cache = typeof caches !== "undefined" ? caches.default : null;
   const hit = cache && (await cache.match(key));
@@ -1111,17 +1115,26 @@ const DEAL_AREAS = ["ដូនពេញ", "៧មករា", "ចំការម
   "ព្រែកព្នៅ", "ច្បារអំពៅ", "បឹងកេងកង", "កំបូល", "ផ្សេងៗ"];
 const DEALS_PER_DAY = 5;
 const dealTxt = (v, n) => String(v ?? "").replace(/[\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
+// 24 Dec (Mak): delivery only from ៛15,000 ($3.75) of goods — a ៛2,000 dessert should not travel for ៛4,000. Below it: more pieces, or go there
+const MIN_ORDER = { USD: 3.75, KHR: 15000 };
+export function dealQty(r) { const min = r.price_num > 0 ? Math.max(1, Math.ceil(MIN_ORDER[r.currency === "USD" ? "USD" : "KHR"] / r.price_num - 1e-9)) : 1; return [min, min <= 6 ? 10 : min + 5]; }
 async function dealOut(env, r, showPending) {
   const photo = r.photo ? (r.status === "live" ? `/m/${r.photo}` : (showPending ? await signedMediaURL(env, r.photo) : null)) : null;
   return { id: r.id, kind: r.kind, title: r.title, price: r.price, old_price: r.old_price, area: r.area, place: r.place, hours: r.hours,
-    orders_tg: r.orders_tg, phone: r.phone, photo, status: r.status, created: r.created, expires: r.expires,
+    // the number of a shop that has not agreed yet is for the editor only
+    orders_tg: r.link_owner !== "other" || r.agreed || showPending ? r.orders_tg : null, phone: r.link_owner !== "other" || r.agreed || showPending ? r.phone : null, photo, status: r.status, created: r.created, expires: r.expires,
     media_type: r.media_type || "image", link: r.link || null, lat: r.lat ?? null, lon: r.lon ?? null,
     price_num: r.price_num ?? null, currency: r.currency || null,
+    // 24 Dec (Mak): a linked post may be somebody else's (a food reviewer) → credit, and no orders before the seller agrees
+    link_owner: r.link_owner || (r.link ? "own" : null), link_by: r.link_by || null, shop_name: r.shop_name || null, agreed: r.link_owner !== "other" || !!r.agreed,
+    checked: r.checked || r.created, can_order: r.price_num > 0 && (r.link_owner !== "other" || !!r.agreed), min_qty: dealQty(r)[0], max_qty: dealQty(r)[1],
+    has_contact: !!(r.phone || r.orders_tg),
     seller: { id: r.user_id, name: r.name, username: r.username || null, photo: r.uphoto || null }, shop: dealShop(r) };
 }
 const DEAL_SQL = `SELECT d.*, u.name, u.username, u.photo AS uphoto, x.media_type, x.link, x.lat, x.lon, x.price_num, x.currency,
+    k.link_owner, k.link_by, k.shop_name, k.agreed, k.checked,
     pg.id AS pg_id, pg.name_km AS pg_name, pg.name_en AS pg_name_en, pg.logo AS pg_logo, pg.handle AS pg_handle, pg.kind AS pg_kind
-  FROM deals d JOIN users u ON u.id = d.user_id LEFT JOIN deal_more x ON x.deal_id = d.id
+  FROM deals d JOIN users u ON u.id = d.user_id LEFT JOIN deal_more x ON x.deal_id = d.id LEFT JOIN deal_link k ON k.deal_id = d.id
   LEFT JOIN deal_page dp ON dp.deal_id = d.id LEFT JOIN pages pg ON pg.id = dp.page_id AND pg.status = 'live'`;
 // 22 Dec (Mak): the shop a deal belongs to — the member's Page (name, logo) or, without a Page, the seller themself
 const dealShop = (r) => r.pg_id ? { type: "page", slug: "p" + r.pg_id, name: r.pg_name, name_en: r.pg_name_en || "", logo: r.pg_logo ? `/m/${r.pg_logo}` : null,
@@ -1135,7 +1148,12 @@ async function dealsList(url, env, me) {
   else rows = (await env.DB.prepare(`${DEAL_SQL} WHERE d.status = 'live' AND d.expires > ? AND u.banned = 0 ORDER BY d.id DESC LIMIT 200`).bind(now()).all()).results;
   const out = [];
   for (const r of rows) out.push(await dealOut(env, r, ed || (me && r.user_id === me.id)));
-  return json({ deals: out, areas: DEAL_AREAS, editor: ed, bot: await botGet(env, "bot_username"), delivery: DELIVERY }, 200, { "Cache-Control": which === "live" ? "max-age=20" : "no-store" });
+  if (me && out.length) {                               // taps: only the editor and the seller see them
+    const t = (await env.DB.prepare("SELECT deal_id, kind, SUM(n) AS n FROM deal_taps GROUP BY deal_id, kind").all()).results, by = {};
+    for (const x of t) (by[x.deal_id] ||= {})[x.kind] = x.n;
+    for (const d of out) if (ed || d.seller.id === me.id) d.taps = by[d.id] || {};
+  }
+  return json({ deals: out, areas: DEAL_AREAS, editor: ed, bot: await botGet(env, "bot_username"), delivery: DELIVERY, min_order: MIN_ORDER }, 200, { "Cache-Control": which === "live" ? "max-age=20" : "no-store" });
 }
 // one shop: a Page (p<id>) or a seller without a Page (s<user id>) — its live deals, newest first
 async function dealShopList(slug, env, me, ed) {
@@ -1153,7 +1171,7 @@ async function dealShopList(slug, env, me, ed) {
   } else throw fail("this shop was not found", 404);
   const out = [];
   for (const r of rows) out.push(await dealOut(env, r, false));
-  return json({ shop, deals: out, areas: DEAL_AREAS, editor: ed, bot: await botGet(env, "bot_username"), delivery: DELIVERY }, 200, { "Cache-Control": "max-age=20" });
+  return json({ shop, deals: out, areas: DEAL_AREAS, editor: ed, bot: await botGet(env, "bot_username"), delivery: DELIVERY, min_order: MIN_ORDER }, 200, { "Cache-Control": "max-age=20" });
 }
 async function dealCreate(req, env, me) {
   if (!me.adult) throw fail("please confirm you are 18 or older", 428);
@@ -1169,6 +1187,12 @@ async function dealCreate(req, env, me) {
   let link = dealTxt(b.link, 300) || null;
   if (link && !/^https:\/\/([a-z0-9-]+\.)*(facebook\.com|fb\.watch|fb\.me|tiktok\.com|instagram\.com|youtube\.com|youtu\.be|t\.me)\//i.test(link))
     throw fail("the link must be a Facebook, TikTok, Instagram, YouTube or Telegram post (https://…)");
+  if (link && isShortLink(link)) link = await resolveLink(link).catch(() => link);   // 24 Dec: phone links → the real post, so it can open here
+  const linkOwner = !link ? null : b.link_owner === "other" ? "other" : "own", linkBy = linkOwner === "other" ? dealTxt(b.link_by, 60) || null : null;
+  const shopName = linkOwner === "other" ? dealTxt(b.shop_name, 60) || null : null;
+  if (linkOwner === "other" && !linkBy) throw fail("write whose post it is (for the credit)");
+  if (linkOwner === "other" && !shopName) throw fail("write the name of the shop or seller");
+  const agreed = linkOwner === "other" && b.agreed && isEditor(me, env) ? 1 : 0;     // only the editor may say that the seller agreed
   const lat = b.lat === "" || b.lat == null ? null : +b.lat, lon = b.lon === "" || b.lon == null ? null : +b.lon;
   if ((lat !== null || lon !== null) && !(lat >= 9.5 && lat <= 15 && lon >= 102 && lon <= 108)) throw fail("the map location must be in Cambodia");
   const currency = b.currency === "USD" ? "USD" : "KHR", priceNum = +b.price_num;
@@ -1177,9 +1201,9 @@ async function dealCreate(req, env, me) {
   if (!price) throw fail("write today's price");
   if (!area || [...place].length < 2) throw fail("choose the district and write the place");
   if (tg && !/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(tg)) throw fail("the Telegram username is not valid (5–32 letters, numbers or _)");
-  if (!tg && !phone) throw fail("give a Telegram username or a phone number for orders");
-  if (/https?:|www\./i.test(title + place + (hours || ""))) throw fail("links are not allowed in a deal");
-  const red = pageLight({ text: `${title} ${place}` }, { site: "x" });
+  if (!tg && !phone && (linkOwner !== "other" || agreed)) throw fail("give a Telegram username or a phone number for orders");
+  if (/https?:|www\./i.test(title + place + (hours || "") + (linkBy || "") + (shopName || ""))) throw fail("links are not allowed in a deal");
+  const red = pageLight({ text: `${title} ${place} ${shopName || ""}` }, { site: "x" });
   if (red.light === "red") throw fail("this cannot be posted here (" + red.why + ")", 422);
   const db = env.DB;
   const today = await db.prepare("SELECT COUNT(*) AS n FROM deals WHERE user_id = ? AND created > ?").bind(me.id, now() - DAY).first();
@@ -1187,7 +1211,7 @@ async function dealCreate(req, env, me) {
   const media = b.media_key ? await db.prepare("SELECT * FROM uploads WHERE key = ? AND user_id = ? AND post_id IS NULL")
     .bind(String(b.media_key), me.id).first() : null;
   if (b.media_key && !media) throw fail("the photo was not found, add it again");
-  if (!media) throw fail("add your own photo or video of what you sell");
+  if (!media && !link) throw fail("add a photo or video, or the link of a post");   // 24 Dec: the link alone is enough
   let pageId = null;                                     // 22 Dec: post as my Page (owner or admin)
   if (b.page) {
     const pg = await livePage(env, String(b.page));
@@ -1197,11 +1221,12 @@ async function dealCreate(req, env, me) {
   }
   const status = isEditor(me, env) ? "live" : "pending";
   const r = await db.prepare(`INSERT INTO deals (user_id, kind, title, price, old_price, area, place, hours, orders_tg, phone, photo, status, created, expires)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(me.id, kind, title, price, old, area, place, hours, tg, phone, media.key, status, now(), now() + days * DAY).run();
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(me.id, kind, title, price, old, area, place, hours, tg, phone, media ? media.key : null, status, now(), now() + days * DAY).run();
   const id = r.meta.last_row_id;
-  await db.prepare("UPDATE uploads SET post_id = ? WHERE key = ?").bind(-id, media.key).run();
+  if (media) await db.prepare("UPDATE uploads SET post_id = ? WHERE key = ?").bind(-id, media.key).run();
   await db.prepare("INSERT INTO deal_more (deal_id, media_type, link, lat, lon, price_num, currency) VALUES (?, ?, ?, ?, ?, ?, ?)")
-    .bind(id, media.type === "video" ? "video" : "image", link, lat, lon, priceNum, currency).run();
+    .bind(id, media ? (media.type === "video" ? "video" : "image") : null, link, lat, lon, priceNum, currency).run();
+  await db.prepare("INSERT INTO deal_link (deal_id, link_owner, link_by, shop_name, agreed, checked) VALUES (?, ?, ?, ?, ?, ?)").bind(id, linkOwner, linkBy, shopName, agreed, now()).run();
   if (pageId) await db.prepare("INSERT INTO deal_page (deal_id, page_id) VALUES (?, ?)").bind(id, pageId).run();
   if (status === "pending") {
     const site = env.SITE_URL || "https://taprom.com/";
@@ -1211,13 +1236,51 @@ async function dealCreate(req, env, me) {
   const row = await db.prepare(`${DEAL_SQL} WHERE d.id = ?`).bind(id).first();
   return json({ deal: await dealOut(env, row, true) }, 201);
 }
+// 24 Dec: how many people tap «ផ្លូវទៅ», order or play — numbers only (no person, no address), per day
+async function dealTap(req, env, id) {
+  const k = (await req.json().catch(() => ({}))).k;
+  if (!["map", "order", "play", "tg"].includes(k)) throw fail("unknown tap");
+  await env.DB.prepare(`INSERT INTO deal_taps (deal_id, day, kind, n) SELECT id, ?2, ?3, 1 FROM deals WHERE id = ?1 AND status = 'live'
+    ON CONFLICT(deal_id, day, kind) DO UPDATE SET n = n + 1`).bind(id, new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10), k).run();
+  return json({ ok: true });
+}
+// 24 Dec: a Google Maps link (also the short maps.app.goo.gl from a shop's post) → LAT, LON
+export function mapLatLon(u) {
+  let t = String(u || ""); try { t = decodeURIComponent(t); } catch {}
+  const m = t.match(/!3d(-?\d{1,2}\.\d+)!4d(-?\d{2,3}\.\d+)/) || t.match(/[?&](?:q|query|ll|destination)=(-?\d{1,2}\.\d+),\s*\+?(-?\d{2,3}\.\d+)/) || t.match(/@(-?\d{1,2}\.\d+),(-?\d{2,3}\.\d+)/)
+    || t.match(/\/(?:search|place)\/(-?\d{1,2}\.\d+),\s*\+?(-?\d{2,3}\.\d+)/);
+  return m && +m[1] >= 9.5 && +m[1] <= 15 && +m[2] >= 102 && +m[2] <= 108 ? [+m[1], +m[2]] : null;
+}
+export async function mapLink(link, fetcher = fetch) {
+  const G = /^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.|maps\.)?google\.(com|com\.kh))\//;
+  let u = String(link || "").slice(0, 600);
+  if (!G.test(u)) throw fail("not a Google Maps link");
+  for (let i = 0; i < 4; i++) {
+    const ll = mapLatLon(u); if (ll) return json({ lat: ll[0], lon: ll[1] });
+    let r; try { r = await fetcher(u, { redirect: "manual", headers: { "User-Agent": FB_UAS[0], "Accept-Language": "en" } }); } catch { break; }
+    const loc = r.headers.get("location"); if (!loc) break;
+    u = new URL(loc, u).toString(); const c = u.match(/[?&]continue=([^&]+)/); if (c && /consent\./.test(u)) u = decodeURIComponent(c[1]);
+    if (!G.test(u)) break;
+  }
+  return json({ lat: null, lon: null });
+}
 async function dealAction(req, env, me, id) {
   const b = await req.json().catch(() => ({}));
   const d = await env.DB.prepare("SELECT d.*, u.tg_id FROM deals d JOIN users u ON u.id = d.user_id WHERE d.id = ?").bind(id).first();
   if (!d) throw fail("not found", 404);
   const ed = isEditor(me, env), own = d.user_id === me.id;
-  const allowed = ed ? ["approve", "remove", "sold"] : own ? ["remove", "sold"] : [];
+  const allowed = ed ? ["approve", "remove", "sold", "checked", "agree", "unagree"] : own ? ["remove", "sold", "checked"] : [];
   if (!allowed.includes(b.action)) throw fail("not allowed", 403);
+  if (["checked", "agree", "unagree"].includes(b.action)) {   // 24 Dec: price/hours still right today · the shop agreed to take orders
+    if (b.action === "agree") {
+      const ph = dealTxt(b.phone, 20).replace(/[^\d+ ]/g, "");
+      if (ph) await env.DB.prepare("UPDATE deals SET phone = ? WHERE id = ?").bind(ph, id).run();
+      else if (!d.phone && !d.orders_tg) throw fail("write the seller's phone number first", 409);
+    }
+    await env.DB.prepare(`INSERT INTO deal_link (deal_id, agreed, checked) VALUES (?1, ?2, ?3) ON CONFLICT(deal_id) DO UPDATE SET ${b.action === "checked" ? "checked = ?3" : "agreed = ?2"}`)
+      .bind(id, b.action === "agree" ? 1 : 0, now()).run();
+    return json({ ok: true });
+  }
   const status = { approve: "live", remove: "removed", sold: "sold" }[b.action];
   await env.DB.prepare("UPDATE deals SET status = ? WHERE id = ?").bind(status, id).run();
   if (b.action === "approve" && d.tg_id) {
@@ -1259,8 +1322,8 @@ async function webAppUser(env, initData) {
   } catch { return null; }
 }
 const ORDER_SQL = `SELECT o.*, d.title, d.price, d.orders_tg, d.phone AS seller_phone, d.user_id AS seller_id, d.area AS seller_area, d.place AS seller_place,
-    u.name AS seller_name, u.username AS seller_username, u.tg_id AS seller_tg
-  FROM orders o JOIN deals d ON d.id = o.deal_id JOIN users u ON u.id = d.user_id`;
+    u.name AS seller_name, u.username AS seller_username, CASE WHEN k.link_owner = 'other' THEN NULL ELSE u.tg_id END AS seller_tg, k.shop_name
+  FROM orders o JOIN deals d ON d.id = o.deal_id JOIN users u ON u.id = d.user_id LEFT JOIN deal_link k ON k.deal_id = d.id`   /* 24 Dec: another person's shop — the member who posted is not the seller, the desk calls the shop */;
 const STATUS_KM = { new: "🆕 ថ្មី", accepted: "✅ បានទទួល", sent: "📤 បានផ្ញើទៅអ្នកលក់", seller_ok: "👍 អ្នកលក់យល់ព្រម", seller_no: "⚠️ អ្នកលក់មិនអាច",
   delivering: "🛵 កំពុងដឹក", done: "🎉 បានដល់", cancelled: "❌ បានបោះបង់" };
 function orderText(o, forSeller) {
@@ -1268,7 +1331,7 @@ function orderText(o, forSeller) {
   return `🛒 ការកុម្ម៉ង់ #${o.id} · ${STATUS_KM[o.status] || o.status}\n${o.title} × ${o.qty}\n` +
     `តម្លៃ ${money(o.unit, o.currency)} × ${o.qty} + ដឹក ${money(o.delivery, o.currency)}\nសរុបត្រូវបង់ (COD): ${money(o.total, o.currency)}\n` +
     `អ្នកទទួល: ${o.name || "—"} · ${o.phone}\nខណ្ឌ${o.area || "—"} · ${o.address || "—"}${map}` +
-    (forSeller ? "" : `\nអ្នកលក់: ${o.seller_name}${o.orders_tg ? " @" + o.orders_tg : ""}${o.seller_phone ? " · " + o.seller_phone : ""}`);
+    (forSeller ? "" : `\nអ្នកលក់: ${o.shop_name || o.seller_name}${o.orders_tg ? " @" + o.orders_tg : ""}${o.seller_phone ? " · " + o.seller_phone : ""}`);
 }
 function deskButtons(o, env) {
   const site = env.SITE_URL || "https://taprom.com/";
@@ -1317,8 +1380,9 @@ async function orderCreate(req, env, me) {
   const d = await env.DB.prepare(`${DEAL_SQL} WHERE d.id = ?`).bind(+b.deal_id || 0).first();
   if (!d || d.status !== "live" || d.expires <= now()) throw fail("this deal is no longer available", 410);
   if (!(d.price_num > 0)) throw fail("this deal has no price to order", 409);
-  const qty = Math.round(+b.qty);
-  if (!(qty >= 1 && qty <= 10)) throw fail("quantity 1–10");
+  if (d.link_owner === "other" && !d.agreed) throw fail("this shop does not take orders here yet", 409);   // 24 Dec
+  const qty = Math.round(+b.qty), [qMin, qMax] = dealQty(d);
+  if (!(qty >= qMin && qty <= qMax)) throw fail(`quantity ${qMin}–${qMax}` + (qMin > 1 ? ` (delivery from ${money(MIN_ORDER[d.currency === "USD" ? "USD" : "KHR"], d.currency)})` : ""));
   const phone = dealTxt(b.phone, 20).replace(/[^\d+]/g, "");
   if (!/^(\+?855|0)\d{8,9}$/.test(phone)) throw fail("write a Cambodian phone number (e.g. 012 345 678)");
   const name = dealTxt(b.name, 60) || null, area = DEAL_AREAS.includes(b.area) ? b.area : null, address = dealTxt(b.address, 160) || null;

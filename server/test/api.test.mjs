@@ -1080,3 +1080,34 @@ test("22 Dec (Mak): «សួរតាព្រហ្ម» — editors only for n
   assert.equal(mine.length, 7); assert.equal(mine[0].covered, 0);            // the unanswered ones come first
   assert.equal((await api("/api/ask/log", { token: reader })).status, 403);
 });
+
+test("24 Dec (Mak): Phsar — a linked post alone is enough; another person's post is credited and takes no orders until the shop agrees; delivery from ៛15,000", async () => {
+  const seller = await signIn(874000 + run, "Reviewer"), ed = await signIn(1001, "Mak");
+  const base = { title: `បបរសណ្តែក ${run}`, price_num: 2000, currency: "KHR", area: "ទួលគោក", place: "ខាងលិចផ្សារ", link: "https://www.facebook.com/reel/1474160440998338/" };
+  const post = (b, token = seller) => api("/api/deals", { method: "POST", token, body: { ...base, ...b } });
+  assert.equal((await post({ link: "", phone: "012345678" })).status, 400);                                 // nothing to show
+  assert.equal((await post({})).status, 400);                                                                // the seller's own post: a contact is needed
+  assert.equal((await post({ link_owner: "other", shop_name: "ពេញចិត្ត" })).status, 400);                    // credit needed
+  assert.equal((await post({ link_owner: "other", link_by: "The Food Yummy" })).status, 400);                // shop name needed
+  const r = await post({ link_owner: "other", link_by: "The Food Yummy", shop_name: "ពេញចិត្តលក់បង្អែម", agreed: true });
+  assert.equal(r.status, 201); const d = r.data.deal;
+  assert.equal(d.photo, null); assert.equal(d.link_by, "The Food Yummy"); assert.equal(d.agreed, false);     // a member cannot say "agreed"
+  assert.equal(d.can_order, false); assert.deepEqual([d.min_qty, d.max_qty], [8, 13]);
+  const act = (b, token) => api(`/api/deals/${d.id}`, { method: "POST", token, body: b });
+  await act({ action: "approve" }, ed);
+  const order = (qty) => api("/api/orders", { method: "POST", body: { deal_id: d.id, qty, phone: "012 345 678", area: "ចំការមន", address: "ផ្ទះ 5" } });
+  assert.equal((await order(8)).status, 409);
+  assert.equal((await act({ action: "agree" }, seller)).status, 403);
+  assert.equal((await act({ action: "agree" }, ed)).status, 409);                                            // no phone yet
+  assert.equal((await act({ action: "agree", phone: "012 000 111" }, ed)).status, 200);
+  assert.equal((await order(7)).status, 400);
+  const o = await order(8); assert.equal(o.status, 201); assert.equal(o.data.order.total, 8 * 2000 + 4000);
+  assert.equal((await act({ action: "checked" }, seller)).status, 200);
+  await act({ action: "unagree" }, ed);
+  let live = (await api("/api/deals")).data; assert.deepEqual(live.min_order, { USD: 3.75, KHR: 15000 });
+  let x = live.deals.find((y) => y.id === d.id); assert.equal(x.phone, null); assert.equal(x.can_order, false); assert.equal(x.taps, undefined);
+  for (const k of ["map", "map", "play"]) assert.equal((await api(`/api/deals/${d.id}/tap`, { method: "POST", body: { k } })).status, 200);
+  assert.equal((await api(`/api/deals/${d.id}/tap`, { method: "POST", body: { k: "x" } })).status, 400);
+  x = (await api("/api/deals", { token: ed })).data.deals.find((y) => y.id === d.id); assert.deepEqual(x.taps, { map: 2, play: 1 });
+  await act({ action: "remove" }, ed);
+});

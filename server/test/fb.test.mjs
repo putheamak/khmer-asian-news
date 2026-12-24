@@ -169,3 +169,14 @@ test("LinkedIn (23 Dec): post links known, phone link opened without tracking, p
   assert.equal((await (await linkedinInfo(P, undefined, async () => res(404))).json()).gone, true);
   assert.equal((await (await linkedinInfo(P, undefined, async () => res(999))).json()).gone, false);
 });
+
+test("24 Dec: a Google Maps link (short too) gives LAT, LON; other sites are refused; smallest delivery order", async () => {
+  const { mapLink, mapLatLon, dealQty } = await import("../src/index.js");
+  assert.deepEqual(mapLatLon("https://www.google.com/maps/place/X/@11.5,104.8,17z/data=!3m1!8m2!3d11.5563!4d104.9012"), [11.5563, 104.9012]);
+  assert.equal(mapLatLon("https://www.google.com/maps/@48.85,2.35,12z"), null);
+  const go = async () => res(302, { location: "https://www.google.com/maps/search/11.5563,+104.9012?entry=tts" });
+  assert.deepEqual(await (await mapLink("https://maps.app.goo.gl/abc?g_st=ic", go)).json(), { lat: 11.5563, lon: 104.9012 });
+  await assert.rejects(mapLink("https://evil.example/maps", go));
+  assert.deepEqual(await (await mapLink("https://maps.app.goo.gl/abc", async () => res(302, { location: "http://127.0.0.1/" }))).json(), { lat: null, lon: null });
+  assert.deepEqual(dealQty({ price_num: 2000, currency: "KHR" }), [8, 13]); assert.deepEqual(dealQty({ price_num: 20000, currency: "KHR" }), [1, 10]);
+});

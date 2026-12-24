@@ -77,7 +77,7 @@ function card(o){const gm=o.lat!=null?`https://www.google.com/maps/search/?api=1
   <div><b>${esc(o.title)}</b> × ${KM(o.qty)} · <span class="tot">COD ${money(o.total,o.currency)}</span> <span class="m">(${money(o.unit,o.currency)} × ${o.qty} + ដឹក ${money(o.delivery,o.currency)})</span></div>
   <div>👤 ${esc(o.name||"—")} · <a href="tel:${esc(o.phone)}">📞 ${esc(o.phone)}</a>${o.buyer_tg?" · Telegram ✓":""}</div>
   <div>📍 ${esc([o.address,o.area?"ខណ្ឌ"+o.area:""].filter(Boolean).join(" · ")||"—")} ${o.lat!=null?`<span class="m">(${o.lat}, ${o.lon})</span>`:""} · <a href="${gm}" target="_blank" rel="noopener">ផែនទី ›</a></div>
-  <div class="m">អ្នកលក់៖ ${esc(o.seller_name)}${o.orders_tg?` · <a href="https://t.me/${esc(o.orders_tg)}" target="_blank" rel="noopener">@${esc(o.orders_tg)}</a>`:""}${o.seller_phone?` · <a href="tel:${esc(o.seller_phone)}">${esc(o.seller_phone)}</a>`:""} · ${esc(o.seller_place||"")}</div>
+  <div class="m">អ្នកលក់៖ ${esc(o.shop_name||o.seller_name)}${o.orders_tg?` · <a href="https://t.me/${esc(o.orders_tg)}" target="_blank" rel="noopener">@${esc(o.orders_tg)}</a>`:""}${o.seller_phone?` · <a href="tel:${esc(o.seller_phone)}">${esc(o.seller_phone)}</a>`:""} · ${esc(o.seller_place||"")}</div>
   <div class="acts">${acts}</div></article>`}
 function pins(){if(!window.L)return;if(!MAP){MAP=L.map("map").setView([11.5564,104.9282],12);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(MAP)}

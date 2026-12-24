@@ -51,6 +51,7 @@ input,select{min-height:46px;border:1px solid var(--line);border-radius:10px;pad
 <body>
 <div class="wrap" id="app"><p class="note" style="text-align:center;padding:40px 0">កំពុងផ្ទុក…</p></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="link.js?v=1"></script>
 <script>
 "use strict";
 const API=location.hostname==="taprom.com"?location.origin:"https://khmerasian-api.putheamak.workers.dev";
@@ -60,6 +61,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const KM=s=>String(s).replace(/\d/g,d=>"០១២៣៤៥៦៧៨៩"[d]);
 const money=(n,c)=>c==="USD"?"$"+(+n).toLocaleString("en-US",{maximumFractionDigits:2}):"៛"+Math.round(+n).toLocaleString("en-US");
+let MINO={USD:3.75,KHR:15000};
 let D=null,AREAS=[],DELIV={USD:1,KHR:4000},QTY=1,MAP=null,PIN=null;
 const id=+new URLSearchParams(location.search).get("d");
 function totals(){const c=D.currency==="USD"?"USD":"KHR",sub=D.price_num*QTY,del=DELIV[c];return {c,sub,del,tot:sub+del}}
@@ -76,7 +78,7 @@ function showPin(ll){const box=$("minimap");if(!ll||!window.L){box.style.display
 function form(){
  const vis=D.photo?(D.media_type==="video"?`<video src="${esc(API+D.photo)}" muted playsinline preload="metadata"></video>`:`<img src="${esc(API+D.photo)}" alt="">`):"";
  $("app").innerHTML=`
- <div class="box"><div class="deal"><div class="th">${vis}</div><div><b>${esc(D.title)}</b><span class="pr">${esc(D.price)}</span><br><small>${esc(D.seller.name)} · ខណ្ឌ${esc(D.area)}</small></div></div></div>
+ <div class="box"><div class="deal"><div class="th" id="th">${vis}</div><div><b>${esc(D.title)}</b><span class="pr">${esc(D.price)}</span><br><small>${esc(D.shop_name||(D.shop&&D.shop.name)||D.seller.name)} · ខណ្ឌ${esc(D.area)}</small></div></div></div>
  <form class="box" id="f" novalidate>
   <h2><span class="n">១</span>អ្នកទទួល</h2>
   <label>លេខអ្នកទទួល · Phone *<input name="phone" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="012 345 678"></label>
@@ -87,14 +89,15 @@ function form(){
   <div class="minimap" id="minimap"></div>
   <p class="note">សរសេរអាសយដ្ឋាន ឬប្រើទីតាំង (ឬទាំងពីរ) ដើម្បីឲ្យអ្នកដឹករកឃើញត្រឹមត្រូវ។ អាចអូសម្ជុលលើផែនទីបាន។</p>
   <h2><span class="n">២</span>ចំនួន · Quantity</h2>
-  <div class="qty" role="group" aria-label="ចំនួន">${Array.from({length:10},(_,i)=>`<button type="button" data-q="${i+1}">${KM(i+1)}</button>`).join("")}</div>
+  <div class="qty" role="group" aria-label="ចំនួន">${Array.from({length:(D.max_qty||10)-(D.min_qty||1)+1},(_,i)=>i+(D.min_qty||1)).map(n=>`<button type="button" data-q="${n}">${KM(n)}</button>`).join("")}</div>
+  ${(D.min_qty||1)>1?`<p class="note">ការដឹកជញ្ជូនចាប់ពី ${KM(D.min_qty)} (${money(MINO[D.currency==="USD"?"USD":"KHR"],D.currency)} ឡើង)។ ចង់បានតិចជាងនេះ? <a href="${D.lat!=null?`https://www.google.com/maps/search/?api=1&query=${D.lat},${D.lon}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(D.place+" "+D.area+" ភ្នំពេញ")}`}" target="_blank" rel="noopener">ទៅទីតាំងផ្ទាល់</a></p>`:""}
   <label>ប្រាក់ COD ប្រមូលពីអ្នកទទួល · Cash to collect<span class="cod"><input id="cod" readonly aria-readonly="true"><select id="codCur" disabled aria-label="រូបិយប័ណ្ណ"><option value="KHR">៛ រៀល</option><option value="USD">$ ដុល្លារ</option></select></span></label>
   <div class="sum" id="sum"></div>
   <p class="err" id="err" role="alert"></p>
   <button class="btn pri" type="submit" id="send">កុម្ម៉ង់ · បង់ពេលទទួល</button>
   <p class="note">ការកុម្ម៉ង់ទៅ Order Desk របស់ តាព្រហ្ម មុន ហើយយើងខ្ញុំទាក់ទងអ្នកលក់ និងអ្នកឆាប់ៗ។ លេខទូរស័ព្ទប្រើសម្រាប់ការដឹកនេះប៉ុណ្ណោះ។</p>
  </form>`;
- paint();
+ paint();if(!D.photo&&D.link)LinkPost.info(D.link,API).then(x=>{const t=$("th");if(t&&x.thumb)t.innerHTML=`<img src="${esc(x.thumb)}" alt="" referrerpolicy="no-referrer">`});
  document.querySelector(".qty").onclick=e=>{const b=e.target.closest("[data-q]");if(b){QTY=+b.dataset.q;paint()}};
  $("latlon").addEventListener("change",()=>showPin(parseLatLon($("latlon").value)));
  $("myloc").onclick=()=>{if(!navigator.geolocation){$("err").textContent="ឧបករណ៍នេះមិនផ្តល់ទីតាំងទេ — សូមសរសេរអាសយដ្ឋាន";return}$("myloc").disabled=true;
@@ -113,8 +116,8 @@ function form(){
     <p class="note">Order Desk របស់ តាព្រហ្ម នឹងទាក់ទងអ្នកឆាប់ៗ${TG?" ហើយផ្ញើសារប្រាប់អ្នកក្នុង Telegram":""}។</p><p><a href="./">← ការផ្តល់ជូនផ្សេងទៀត</a></p></div>`;
    if(TG)setTimeout(()=>TG.close(),4000)}
   catch(x){err.textContent=x.message==="this deal is no longer available"?"ការផ្តល់ជូននេះលែងមានហើយ":x.message}finally{const s=$("send");if(s)s.disabled=false}}}
-(async()=>{try{const r=await fetch(API+"/api/deals");const j=await r.json();AREAS=j.areas||[];if(j.delivery)DELIV=j.delivery;D=(j.deals||[]).find(x=>x.id===id)}catch(e){}
- if(!D||!D.price_num){$("app").innerHTML=`<div class="box ok"><b>ការផ្តល់ជូននេះលែងមានហើយ</b><p><a href="./">← មើលការផ្តល់ជូនផ្សេងទៀត</a></p></div>`;return}form()})();
+(async()=>{try{const r=await fetch(API+"/api/deals");const j=await r.json();AREAS=j.areas||[];if(j.delivery)DELIV=j.delivery;if(j.min_order)MINO=j.min_order;D=(j.deals||[]).find(x=>x.id===id)}catch(e){}
+ if(!D||!D.price_num||D.can_order===false){$("app").innerHTML=`<div class="box ok"><b>ការផ្តល់ជូននេះលែងមានហើយ</b><p><a href="./">← មើលការផ្តល់ជូនផ្សេងទៀត</a></p></div>`;return}QTY=D.min_qty||1;form()})();
 </script>
 </body>
 </html>

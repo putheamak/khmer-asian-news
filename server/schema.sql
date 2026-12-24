@@ -423,6 +423,23 @@ CREATE TABLE IF NOT EXISTS deal_page (
   page_id    INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS deal_page_page ON deal_page (page_id);
+-- 24 Dec (Mak): a linked post alone is enough; it may be another person's (food reviewer) → credit, shop name, orders only once
+-- the seller agreed; "checked" = the day the price and hours were last confirmed. Taps: numbers only.
+CREATE TABLE IF NOT EXISTS deal_link (
+  deal_id    INTEGER PRIMARY KEY,
+  link_owner TEXT,               -- own | other
+  link_by    TEXT,               -- whose post it is (credit)
+  shop_name  TEXT,               -- the shop shown in the post
+  agreed     INTEGER NOT NULL DEFAULT 0,
+  checked    INTEGER
+);
+CREATE TABLE IF NOT EXISTS deal_taps (
+  deal_id    INTEGER NOT NULL,
+  day        TEXT NOT NULL,      -- Cambodia date
+  kind       TEXT NOT NULL,      -- map | order | play | tg
+  n          INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (deal_id, day, kind)
+);
 -- Orders: every order comes to ONE order desk first (a private Telegram group + the web desk), then goes to the seller.
 CREATE TABLE IF NOT EXISTS orders (
   id         INTEGER PRIMARY KEY AUTOINCREMENT,
