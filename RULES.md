@@ -1572,3 +1572,12 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Install message: where the browser offers no install window (nearly always: installed already) the message says to open it with «Open in app», or how to
   install; once a day. Where it is not installed: at every visit, as before. It never covers the pen button, and hides while any window (writing, reading) is open.
 - Check: tools/local/check_steady.py (every screen frame).
+
+### 24 Dec 2026, 23:50 — Phsar requests in Moderation (Mak)
+- Everything a member wants to SHOW is decided in Moderation. New tab «សំណើផ្សារថ្មី»: new offers, big edits of offers already shown, and corrected offers sent again;
+  approve, or decline with a reason (the seller gets it in the bell and by Telegram). Phsar's own «រង់ចាំពិនិត្យ» tab stays: the same list. Telegram alerts open taprom.com/#mod-deals.
+- The number beside «ការត្រួតពិនិត្យ» (phone: also on «ច្រើនទៀត») = all requests waiting: posts, comments, badges, Pages, Phsar, chats. Editors only.
+- Buyers' ORDERS are never in Moderation: they belong to the Order Desk.
+- No separate approval of new sellers (it would put small sellers off): every offer is checked anyway, and a seller with nothing shown before is marked
+  «អ្នកលក់ថ្មី», with how many of his offers were shown and declined. Mak will review this choice after using it.
+- Checks: tools/local/check_mod_deals.py, server test "24 Dec 23:50".

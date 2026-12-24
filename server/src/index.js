@@ -447,6 +447,8 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   if (m === "POST" && (mm = p.match(/^\/api\/mod\/users\/(\d+)$/))) return modUserAction(req, env, me, +mm[1]);
   if (m === "GET" && p === "/api/mod/badges") return modBadges(env);
   if (m === "GET" && p === "/api/mod/pages") return modPages(env);
+  if (m === "GET" && p === "/api/mod/deals") return modDeals(env);
+  if (m === "GET" && p === "/api/mod/counts") return modCounts(env);
   if (m === "GET" && p === "/api/mod/topics") return modTopicList(env);
   if (m === "POST" && (mm = p.match(/^\/api\/bayon\/([\w-]{11})$/))) return bayonAction(req, env, me, mm[1]);
   if (m === "POST" && (mm = p.match(/^\/api\/mod\/pages\/(\d+)$/))) return modPageAction(req, env, me, +mm[1]);
@@ -1149,10 +1151,34 @@ const DEAL_SQL = `SELECT d.*, u.name, u.username, u.photo AS uphoto, x.media_typ
 // 22 Dec (Mak): the shop a deal belongs to — the member's Page (name, logo) or, without a Page, the seller themself
 const dealShop = (r) => r.pg_id ? { type: "page", slug: "p" + r.pg_id, name: r.pg_name, name_en: r.pg_name_en || "", logo: r.pg_logo ? `/m/${r.pg_logo}` : null,
   handle: r.pg_handle, kind: r.pg_kind } : { type: "seller", slug: "s" + r.user_id, name: r.name, logo: r.uphoto || null, handle: r.username || null };
+const dealsWaiting = async (env) => (await env.DB.prepare("SELECT COUNT(*) AS n FROM deals d JOIN users u ON u.id = d.user_id WHERE d.status = 'pending' AND u.banned = 0").first()).n;
+// 24 Dec 23:50 (Mak): Moderation → «សំណើផ្សារថ្មី»: the same waiting offers as Phsar's own tab, oldest first, with what the editor needs to
+// know about the seller (first offer? shown / declined before). Approve and decline = POST /api/deals/<id>, as in Phsar.
+async function modDeals(env) {
+  const db = env.DB, rows = (await db.prepare(`${DEAL_SQL} WHERE d.status = 'pending' AND u.banned = 0 ORDER BY d.id ASC LIMIT 100`).all()).results, out = [];
+  for (const r of rows) {
+    const h = await db.prepare(`SELECT (SELECT created FROM users WHERE id = ?1) AS joined, SUM(CASE WHEN d.status IN ('live','paused','sold') THEN 1 ELSE 0 END) AS shown,
+        SUM(CASE WHEN d.status = 'removed' THEN 1 ELSE 0 END) AS declined FROM deals d WHERE d.user_id = ?1 AND d.id <> ?2`).bind(r.user_id, r.id).first();
+    const n = await db.prepare("SELECT action, reason FROM deal_admin WHERE deal_id = ?").bind(r.id).first();
+    const why = n && (n.action === "edit_live" || n.action === "resend") ? n.action : "new";
+    out.push({ ...(await dealOut(env, r, true)), why, before: why === "resend" ? n.reason : null,
+      seller_joined: h.joined, seller_shown: h.shown || 0, seller_declined: h.declined || 0, seller_new: !h.shown && why !== "edit_live" });
+  }
+  return json({ deals: out }, 200, { "Cache-Control": "no-store" });
+}
+// how many requests wait for the editor, by tab (orders are not here: they belong to the Order Desk)
+async function modCounts(env) {
+  const c = await env.DB.prepare(`SELECT (SELECT COUNT(*) FROM posts p JOIN users u ON u.id = p.user_id WHERE p.status = 'pending' AND u.banned = 0 AND IFNULL(p.held_why, '') NOT LIKE 'page check:%') AS posts,
+      (SELECT COUNT(*) FROM comments c JOIN users u ON u.id = c.user_id WHERE c.status = 'pending' AND u.banned = 0 AND IFNULL(c.held_why, '') NOT LIKE 'page check:%') AS comments,
+      (SELECT COUNT(*) FROM badge_requests WHERE status = 'pending') AS badges, (SELECT COUNT(*) FROM pages WHERE status = 'pending') AS pages,
+      (SELECT COUNT(*) FROM chat_reports WHERE status = 'open') + (SELECT COUNT(*) FROM messages WHERE status = 'held') AS chats`).first();
+  c.deals = await dealsWaiting(env);
+  return json({ ...c, total: c.posts + c.comments + c.badges + c.pages + c.chats + c.deals }, 200, { "Cache-Control": "no-store" });
+}
 async function dealsList(url, env, me) {
   const ed = isEditor(me, env), which = url.searchParams.get("which") || "live", db = env.DB;
   let rows;
-  if (which === "review" && ed) rows = (await db.prepare(`${DEAL_SQL} WHERE d.status = 'pending' ORDER BY d.id DESC LIMIT 100`).all()).results;
+  if (which === "review" && ed) rows = (await db.prepare(`${DEAL_SQL} WHERE d.status = 'pending' AND u.banned = 0 ORDER BY d.id DESC LIMIT 100`).all()).results;
   else if (which === "all" && ed) rows = (await db.prepare(`${DEAL_SQL} WHERE d.status <> 'deleted' ORDER BY d.id DESC LIMIT 300`).all()).results;     // 24 Dec: «គ្រប់គ្រង»
   else if (which === "mine" && me) rows = (await db.prepare(`${DEAL_SQL} WHERE d.status <> 'deleted' AND ${DEAL_MINE} ORDER BY d.id DESC LIMIT 100`).bind(me.id).all()).results;
   else if (url.searchParams.get("shop")) return dealShopList(url.searchParams.get("shop"), env, me, ed);
@@ -1166,7 +1192,7 @@ async function dealsList(url, env, me) {
     for (const x of (await db.prepare("SELECT a.*, u.name FROM deal_admin a LEFT JOIN users u ON u.id = a.by_user").all()).results) note[x.deal_id] = { reason: x.reason, action: x.action, by: x.name, at: x.at };
     for (const o of out) if (ed || o.mine) { o.taps = by[o.id] || {}; o.note = note[o.id] || null; }
   }
-  const waiting = ed ? (await db.prepare("SELECT COUNT(*) AS n FROM deals WHERE status = 'pending'").first()).n : undefined;
+  const waiting = ed ? await dealsWaiting(env) : undefined;
   return json({ deals: out, areas: DEAL_AREAS, editor: ed, waiting, bot: await botGet(env, "bot_username"), delivery: DELIVERY, min_order: minOrder(await botGet(env, "phsar_min_khr")) }, 200, { "Cache-Control": which === "live" && !me ? "max-age=20" : "no-store" });
 }
 // one shop: a Page (p<id>) or a seller without a Page (s<user id>) — its live deals, newest first
@@ -1256,7 +1282,7 @@ async function dealCreate(req, env, me) {
   if (pageId) await db.prepare("INSERT INTO deal_page (deal_id, page_id) VALUES (?, ?)").bind(id, pageId).run();
   if (status === "pending" && !isEditor(me, env)) {
     const site = env.SITE_URL || "https://taprom.com/";
-    const text = `Taprom DEALS (test) — 🛒 a deal waits for you\n${title} · ${price}\n${area} · ${place}\nby ${me.name}${me.username ? " @" + me.username : ""}\nOpen: ${site}deals/#review`;
+    const text = `Taprom Phsar — 🛒 an offer waits for you\n${title} · ${price}\n${area} · ${place}\nby ${me.name}${me.username ? " @" + me.username : ""}\nOpen: ${site}#mod-deals`;
     for (const chat of String(env.EDITOR_TG_IDS || "").split(",").map((x) => x.trim()).filter(Boolean)) await tgSend(env, chat, text).catch(() => false);
   }
   const row = await db.prepare(`${DEAL_SQL} WHERE d.id = ?`).bind(id).first();
@@ -1349,6 +1375,7 @@ async function dealAction(req, env, me, id) {
   }
   const from = { approve: ["pending", "removed"], reject: ["pending", "live", "paused", "sold"], remove: ["pending", "live", "paused", "sold"], pause: ["live"], sold: ["live", "paused"],
     resume: ["paused", "sold"], renew: ["live", "paused", "sold"] }[b.action];
+  if (b.waiting && d.status !== "pending") throw fail("already decided", 409);      // Moderation: another editor was first
   if (!from.includes(d.status)) throw fail("this is not possible now (" + d.status + ")", 409);
   const status = { approve: "live", reject: "removed", remove: "removed", sold: "sold", pause: "paused", resume: "live", renew: "live" }[b.action];
   const days = Math.min(30, Math.max(1, Math.round(+b.days) || 30));
@@ -1356,6 +1383,8 @@ async function dealAction(req, env, me, id) {
   await set(status, exp);
   const reason = b.action === "reject" ? dealTxt(b.reason, 200) || null : null;
   await dealNote(env, id, me, b.action, reason);
+  if (["approve", "reject"].includes(b.action) && d.user_id !== me.id)      // also in the bell: a Telegram message may not reach the seller
+    await notify(env, d.user_id, b.action === "approve" ? "offer_ok" : "offer_no", null, null, d.title + (reason ? " — " + reason : ""));
   if (b.action === "approve" && tgId && d.user_id !== me.id)
     await tgSend(env, tgId, `តាព្រហ្ម — ការផ្តល់ជូនរបស់អ្នកបានបង្ហាញហើយ ✅\n${d.title} · ${d.price}\n${site}deals/#d${id}`).catch(() => false);
   if (b.action === "reject" && tgId && d.user_id !== me.id)
@@ -1382,8 +1411,10 @@ async function dealEdit(b, env, me, d, ed) {
   if (newFile) await db.prepare("UPDATE uploads SET post_id = ? WHERE key = ?").bind(-d.id, newFile).run();
   if (d.photo && d.photo !== photo) await dealFile(env, d.photo);
   await dealMin(env, me, d.id, b.min_qty);
-  await dealNote(env, d.id, me, "edit");
-  if (status === "pending" && d.status !== "pending") await dealTell(env, `Taprom Phsar — ✏️ an edited offer waits for you\n${v.title} · ${v.price}\nby ${me.name}\nOpen: ${env.SITE_URL || "https://taprom.com/"}deals/#review`);
+  const turned = status === "pending" && d.status === "removed";   // declined, corrected and sent again: the editor still sees the reason he gave
+  const old = d.status === "pending" || turned ? await db.prepare("SELECT action, reason FROM deal_admin WHERE deal_id = ?").bind(d.id).first() : null;
+  await dealNote(env, d.id, me, turned ? "resend" : status === "pending" && d.status !== "pending" ? "edit_live" : old && ["resend", "edit_live"].includes(old.action) ? old.action : "edit", old && (turned || old.action === "resend") ? old.reason : null);
+  if (status === "pending" && d.status !== "pending" && !ed) await dealTell(env, `Taprom Phsar — ✏️ an edited offer waits for you\n${v.title} · ${v.price}\nby ${me.name}\nOpen: ${env.SITE_URL || "https://taprom.com/"}#mod-deals`);
   const row = await db.prepare(`${DEAL_SQL} WHERE d.id = ?`).bind(d.id).first();
   return json({ deal: await dealOut(env, row, true), status });
 }
@@ -2025,8 +2056,8 @@ export async function editorAlerts(env, time = Date.now(), send = tgSend) {
     const d = await db.prepare(`SELECT (SELECT COUNT(*) FROM users WHERE created > ?1) AS members, (SELECT COUNT(*) FROM posts WHERE created > ?1) AS posts,
         (SELECT COUNT(*) FROM posts WHERE status = 'removed' AND created > ?1) AS removed, (SELECT COUNT(*) FROM comments WHERE created > ?1) AS comments,
         (SELECT COUNT(*) FROM reports WHERE created > ?1) AS reports, (SELECT COUNT(*) FROM story_reports WHERE created > ?1) AS sreports,
-        (SELECT COUNT(*) FROM posts WHERE status = 'pending') AS waiting`).bind(t - 86400).first();
-    text = `Khmer-Asian News — today\n👥 ${d.members} new member(s) · 📝 ${d.posts} post(s) · 💬 ${d.comments} comment(s)\n⚑ ${d.reports} report(s) · ⚠️ ${d.sreports} AI-summary report(s) · 🗑 ${d.removed} removed\n⏳ ${d.waiting} post(s) waiting for you`
+        (SELECT COUNT(*) FROM posts WHERE status = 'pending') AS waiting`).bind(t - 86400).first(), offers = await dealsWaiting(env);
+    text = `Khmer-Asian News — today\n👥 ${d.members} new member(s) · 📝 ${d.posts} post(s) · 💬 ${d.comments} comment(s)\n⚑ ${d.reports} report(s) · ⚠️ ${d.sreports} AI-summary report(s) · 🗑 ${d.removed} removed\n⏳ ${d.waiting} post(s) waiting for you${offers ? `\n🛒 ${offers} Phsar offer(s) waiting for you: ${site}#mod-deals` : ""}`
       + (lines.length ? `\n\nNew since the last alert:\n${lines.join("\n")}` : "") + `\nOpen: ${site}#mod`;
   }
   let sent = 0;

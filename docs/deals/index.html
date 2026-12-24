@@ -288,7 +288,7 @@ function mBar(d){const s=stOf(d),T=d.taps||{},m=[];
  return `<div class="mgr"><div class="mt"><span class="st s-${s}">${ST[s]||esc(s)}</span>${s==="live"?`<span>${left(d)}</span>`:""}${d.taps?`<span title="ចំនួនអ្នកចុច">👆 ទៅទីតាំង ${KM(T.map||0)} · កុម្ម៉ង់ ${KM((T.order||0)+(T.tg||0))} · មើលការផុស ${KM(T.play||0)}</span>`:""}</div>
   ${s==="removed"&&d.note&&d.note.reason?`<p class="why">មូលហេតុ៖ ${esc(d.note.reason)}</p>`:""}${EDITOR&&d.note&&d.note.by?`<small class="nt">${NT[d.note.action]||"កែ"}ដោយ ${esc(d.note.by)} · ${ago(d.note.at)}</small>`:""}
   <div class="mb">${m.join("")}<details class="mm"><summary class="btn sm" aria-label="ជម្រើសផ្សេងទៀត"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></summary><div>${more}</div></details></div></div>`}
-const NT={edit:"កែ",approve:"អនុម័ត",reject:"ដកចេញ",remove:"ដកចេញ",pause:"ផ្អាក",resume:"បង្ហាញវិញ",renew:"បន្តរយៈពេល",sold:"ដាក់ថាលក់អស់"};
+const NT={edit:"កែ",edit_live:"កែ",resend:"កែ",approve:"អនុម័ត",reject:"ដកចេញ",remove:"ដកចេញ",pause:"ផ្អាក",resume:"បង្ហាញវិញ",renew:"បន្តរយៈពេល",sold:"ដាក់ថាលក់អស់"};
 // one line per offer: «របស់ខ្ញុំ» and the editor's «គ្រប់គ្រង»
 function rowHTML(d){const vis=d.photo?(d.media_type==="video"?`<video src="${esc(media(d.photo))}#t=0.1" muted playsinline preload="metadata"></video>`:`<img src="${esc(media(d.photo))}" alt="" loading="lazy">`):"";
  return `<article class="card mrow" id="d${d.id}" aria-label="${esc(d.title)}"><div class="mr1"><div class="ph mini"${!d.photo&&d.link?` data-lk="${esc(d.link)}"`:""}>${vis}</div>

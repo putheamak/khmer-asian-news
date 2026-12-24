@@ -1197,3 +1197,30 @@ test("24 Dec 22:23 (Mak): the buyer's order invoice — random number 1–100, f
   assert.equal(desk.find((x) => x.id === a.order.id).by_buyer, 1); assert.equal(desk.find((x) => x.id === b.order.id).no, b.order.no); assert.equal(desk[0].token, undefined);
   await act("cancel"); assert.equal((await get(b.order.k))[0].by_buyer, false);
 });
+
+test("24 Dec 23:50 (Mak): Phsar offers wait in Moderation — seller facts, counts, decline with a reason, orders stay out", async () => {
+  const sk = await signIn(884000 + run, "ModSeller"), ed = await signIn(1001, "Mak");
+  assert.equal((await api("/api/mod/deals")).status >= 400, true);
+  for (const p of ["/api/mod/deals", "/api/mod/counts"]) assert.equal((await api(p, { token: sk })).status, 403);
+  const n0 = (await api("/api/mod/counts", { token: ed })).data;
+  const base = { price_num: 8000, currency: "KHR", area: "ទួលគោក", place: "ផ្លូវ 315", orders_tg: "sweet_shop", phone: "012 345 678", days: 3, link: "https://www.tiktok.com/@shop/video/777", link_owner: "own" };
+  const post = async (title) => { const r = await api("/api/deals", { method: "POST", token: sk, body: { ...base, title } }); assert.equal(r.status, 201, JSON.stringify(r.data)); assert.equal(r.data.deal.status, "pending"); return r.data.deal.id; };
+  const a = await post(`នំ ${run}`), get = async (id) => (await api("/api/mod/deals", { token: ed })).data.deals.find((x) => x.id === id);
+  const act = (id, action, more = {}) => api(`/api/deals/${id}`, { method: "POST", token: ed, body: { action, ...more } });
+  const n1 = (await api("/api/mod/counts", { token: ed })).data; assert.equal(n1.deals, n0.deals + 1); assert.equal(n1.total, n0.total + 1);
+  let x = await get(a); assert.equal(x.seller_new, true); assert.equal(x.why, "new"); assert.equal(x.phone, "012 345 678"); assert.ok(x.seller_joined > 0);
+  assert.equal((await api("/api/deals?which=review", { token: ed })).data.deals.some((d) => d.id === a), true);      // the same list in Phsar
+  assert.equal((await act(a, "reject", { reason: "រូបភាពមិនច្បាស់" })).status, 200); assert.equal((await act(a, "approve", { waiting: 1 })).status, 409); assert.equal(await get(a), undefined);
+  const bell = async () => (await api("/api/notifications", { token: sk })).data.notes;
+  let b = await bell(); assert.equal(b[0].kind, "offer_no"); assert.match(b[0].text, /រូបភាពមិនច្បាស់/);
+  const edit = (id, title) => api(`/api/deals/${id}`, { method: "POST", token: sk, body: { ...base, action: "edit", title } });
+  assert.equal((await edit(a, `នំថ្មី ${run}`)).data.status, "pending"); x = await get(a);
+  assert.equal(x.why, "resend"); assert.equal(x.before, "រូបភាពមិនច្បាស់"); assert.equal(x.seller_new, true);
+  await edit(a, `នំថ្មីៗ ${run}`); x = await get(a); assert.equal(x.why, "resend"); assert.equal(x.before, "រូបភាពមិនច្បាស់");   // a second correction keeps it
+  assert.equal((await act(a, "approve")).status, 200); assert.equal((await act(a, "approve")).status, 409); assert.equal((await bell())[0].kind, "offer_ok");
+  await edit(a, `នំផ្សេង ${run}`); x = await get(a); assert.equal(x.why, "edit_live"); assert.equal(x.seller_new, false); assert.equal(x.before, null); await act(a, "approve");
+  const c = await post(`នំទី២ ${run}`); x = await get(c); assert.equal(x.seller_new, false); assert.equal(x.seller_shown, 1);
+  const n2 = (await api("/api/mod/counts", { token: ed })).data, o = await api("/api/orders", { method: "POST", body: { deal_id: a, qty: 2, phone: "012 345 678", area: "ចំការមន", address: "ផ្ទះ 5" } }); assert.equal(o.status, 201, JSON.stringify(o.data));
+  assert.equal((await api("/api/mod/counts", { token: ed })).data.total, n2.total);                                    // an order is not a request
+  await api(`/api/orders/${o.data.order.id}`, { method: "POST", token: ed, body: { action: "cancel" } }); await act(c, "reject"); await act(a, "remove");
+});
