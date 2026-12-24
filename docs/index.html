@@ -131,7 +131,7 @@ a.eload{display:block;text-align:center;text-decoration:none}
 .fbx.fbcd:not(.ready) .fbc{opacity:0}
 .fbx.sx-telegram:not(.ready)::after{content:"Telegram …"}.fbx.sx-instagram:not(.ready)::after{content:"Instagram …"}.fbx.sx-x:not(.ready)::after{content:"X …"}.fbx.sx-threads:not(.ready)::after{content:"Threads …"}.fbx.sx-linkedin:not(.ready)::after{content:"LinkedIn …"}
 .nov{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;width:100%;padding:12px 14px;color:var(--mute);font-size:14px}.nov a{color:var(--blue);font-weight:700;min-height:44px;display:inline-flex;align-items:center}.fbx.gone{animation:none!important;background:none!important;min-height:0!important;padding:0}.fbx.gone::after{content:none!important}
-.fbx.sx-tiktok:not(.ready){min-height:min(620px,calc((100vw - 40px) * 16 / 9 + 16px))}.fbx.sx-instagram:not(.ready){min-height:560px}.fbx.sx-telegram:not(.ready){min-height:260px}.fbx.sx-x:not(.ready){min-height:300px}.fbx.sx-threads:not(.ready){min-height:560px}.fbx.sx-linkedin:not(.ready){min-height:640px}
+.fbx.sx-tiktok:not(.ready){min-height:min(620px,calc((100vw - 40px) * 16 / 9 + 16px))}.fbx.sx-instagram:not(.ready){min-height:560px}.fbx.sx-telegram:not(.ready){min-height:260px}.fbx.sx-x:not(.ready){min-height:300px}.fbx.sx-threads:not(.ready){min-height:560px}.fbx.sx-linkedin:not(.ready){min-height:640px}.fbx.sx-linkedin.ready{padding:0}
 .sxs{display:flex;justify-content:center;width:100%}.sxs iframe{border:0;display:block;background:transparent;border-radius:10px}
 .sx-tiktok iframe{width:min(100%,340px);aspect-ratio:9/16;height:auto;background:#000}
 .sx-instagram iframe{width:min(100%,400px);height:540px;background:#fff}
@@ -1852,6 +1852,7 @@ function fbPlay(el){const b=el.querySelector(".fbc");if(!b)return false;if(el.qu
 // Facebook will not draw a post narrower than 350 px. On small phones (320–349 px wide) the post is drawn at 350 and
 // shrunk to fit, so it is never cut off and stays centred (Mak, 6 Dec). Reels stay upright (at most 380 wide).
 // Turning a tablet/phone sideways re-fits it.
+function fbWidth(l,avail){return Math.min(Math.max(200,avail),/\/reel\//.test(l)?560:/\/videos?\/|fb\.watch|\/watch/.test(l)?750:500)}
 function fbEmbed(el,link){const vid=/\/videos?\/|\/reel\/|fb\.watch|\/watch/.test(link),reel=/\/reel\//.test(link);
  const MIN=vid?220:350,avail=Math.max(200,el.clientWidth-2);let w=Math.min(avail,reel?560:vid?750:500),k=1;if(w<MIN){k=w/MIN;w=MIN}
  const H=fbHeights()[link];   // the height this post had last time on this phone: keep exactly that space (no jump)
@@ -1901,18 +1902,25 @@ const SXT=new Map();   // frame → its box state
 const LIQ={};
 function liInfo(l){return LIQ[l]||(LIQ[l]=fetch(API+"/api/li?url="+encodeURIComponent(l)).then(r=>r.ok?r.json():{}).catch(()=>({})))}
 function liShape(u){return !u?Promise.resolve(0):new Promise(r=>{const i=new Image(),t=setTimeout(()=>r(0),5000);i.referrerPolicy="no-referrer";i.onload=()=>{clearTimeout(t);r(i.naturalWidth/i.naturalHeight)};i.onerror=()=>{clearTimeout(t);r(0)};i.src=u})}
-function liTextH(s,w){if(!s)return 0;const d=document.createElement("div");d.style.cssText=`position:absolute;visibility:hidden;left:0;top:0;width:${w}px;font:14px/21px -apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;white-space:pre-wrap;overflow-wrap:break-word`;d.textContent=s.trim();document.body.append(d);const h=d.offsetHeight;d.remove();return h}
-function liSize(d,r,W){let w=Math.min(W,540),z=1;const narrow=()=>w<400,W0=w;
- if(d.kind==="image"&&d.imgs===1&&r&&400*r<w){w=Math.max(300,Math.round(400*r)+2);w=Math.min(w,W0);z=Math.min(W0/w,1.35)}
+function liTextH(s,w){if(!s)return 0;const d=document.createElement("div");d.style.cssText=`position:absolute;visibility:hidden;left:0;top:0;width:${w}px;font:14px/21px -apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;white-space:pre-wrap;overflow-wrap:break-word`;d.innerHTML=esc(s.trim()).replace(/\u0001/g,"<b>").replace(/\u0002/g,"</b>");document.body.append(d);const h=d.offsetHeight;d.remove();return h}
+// 24 Dec (Mak): the post always fills the whole width of the card, on laptop and tablet too (was: at most 540 px, tall pictures 405 px)
+function liSize(d,r,W){let w=Math.min(W,540);const narrow=()=>w<400;
+ if(d.kind==="image"&&d.imgs===1&&r&&400*r<w)w=Math.min(w,Math.max(300,Math.round(400*r)+2));const z=W/w;
  const T=(d.words||[]).reduce((a,x,i)=>a+liTextH(x,w-34-(d.kind==="reshare"&&i===(d.words.length-1)?34:0)),0),bar=narrow()?78:44,top=77+(w<330?24:0);
  const art=(w-2)/1.91+72,med=d.kind==="image"?(d.imgs===1&&r?Math.min(400,(w-2)/r):400):d.kind==="article"?art:d.kind==="reshare"?480:d.kind==="document"?350:d.kind==="text"?0:420;
- return {w,z,h:Math.ceil(top+T+4+med+60+bar+4)}}
+ return {w,z,h:Math.ceil(top+T+4+med+60+bar+12)}}
+const LIP=new WeakMap();   // open LinkedIn card → its parts, so a new screen size only changes the size
+function liFit(el){const p=LIP.get(el),b=el.querySelector(".fbs"),f=b&&b.querySelector("iframe");if(!f){LIP.delete(el);return}
+ const cs=getComputedStyle(el),W=Math.max(200,Math.floor(el.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0))),q=p.d.ok?liSize(p.d,p.r,W):{w:Math.min(W,540),z:W/Math.min(W,540),h:640};
+ b.style.width=W+"px";b.style.height=Math.ceil(q.h*q.z)+"px";f.style.width=q.w+"px";f.style.height=q.h+"px";f.style.transform=`scale(${q.z})`}
 async function liEmbed(el,link){const src=sxSrc(link,"linkedin");if(!src)return;const H=fbHeights()[link];
  el.removeAttribute("data-auto");el.classList.remove("ready");el.classList.add("on");el.dataset.link=link;el.style.minHeight=(H||el.offsetHeight)+"px";el.innerHTML="";
  const d=API?await liInfo(link):{};if(d.gone){embedGone(el,link,"LinkedIn");return}
- const r=await liShape(d.img);if(!el.isConnected)return;const W=Math.max(280,el.clientWidth-(parseFloat(getComputedStyle(el).paddingLeft)||0)*2),q=d.ok?liSize(d,r,W):{w:Math.min(W,540),z:1,h:640};
- el.innerHTML=`<div class="fbs sxs" style="display:block;width:${Math.floor(q.w*q.z)}px;height:${Math.ceil(q.h*q.z)}px;margin:0 auto;overflow:hidden"><iframe src="${esc(src)}" title="LinkedIn" style="width:${q.w}px;height:${q.h}px;max-width:none;border:0;display:block;transform:scale(${q.z});transform-origin:0 0" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
- let shown=false;const reveal=()=>{if(shown)return;shown=true;el.style.minHeight="";el.classList.add("ready");requestAnimationFrame(()=>{const h=el.offsetHeight;if(h>120)fbHeights(link,h)})};
+ const r=await liShape(d.img);if(!el.isConnected)return;
+ // the height is known for these kinds: no scrollbar inside the card (a scrollbar also made the words narrower and longer)
+ const fixed=d.ok&&/^(image|article|document|text)$/.test(d.kind);
+ el.innerHTML=`<div class="fbs sxs" style="display:block;margin:0 auto;overflow:hidden"><iframe src="${esc(src)}" title="LinkedIn"${fixed?' scrolling="no"':""} style="max-width:none;border:0;display:block;transform-origin:0 0" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;LIP.set(el,{d,r});liFit(el);
+ let shown=false;const reveal=()=>{if(shown)return;shown=true;liFit(el);el.style.minHeight="";el.classList.add("ready");requestAnimationFrame(()=>{const h=el.offsetHeight;if(h>120)fbHeights(link,h)})};
  el.querySelector("iframe").addEventListener("load",()=>setTimeout(reveal,500));setTimeout(reveal,9000)}
 function sxEmbed(el,link,plat){if(plat==="linkedin")return liEmbed(el,link);const src=sxSrc(link,plat);if(!src)return;const H=fbHeights()[link];
  el.removeAttribute("data-auto");el.classList.remove("ready");el.classList.add("on");el.dataset.link=link;el.style.minHeight=(H||el.offsetHeight)+"px";
@@ -2067,8 +2075,14 @@ function fbHeights(link,h){let m={};try{m=JSON.parse(localStorage.getItem("kan_f
  if(link===undefined||!(h<=HMAX))return m;m[link]=Math.round(h);const k=Object.keys(m);if(k.length>300)delete m[k[0]];try{localStorage.setItem("kan_fbh",JSON.stringify(m))}catch(e){}return m}
 // 14 Dec: never while ⛶ is open — turning the phone sideways / full screen resizes the window, and re-drawing here
 // threw away the full-screen player (video stopped, ‹ gone). FBW is left unchanged, so after ⛶ closes the check runs again.
-let FBW=innerWidth;addEventListener("resize",()=>{clearTimeout(FBW.t);FBW.t=setTimeout(()=>{if(document.querySelector(".fbx.vfs"))return;if(Math.abs(innerWidth-FBW)<40)return;FBW=innerWidth;
- document.querySelectorAll(".fbx.on[data-link]").forEach(el=>{if(Math.abs(el.clientWidth-2-(+el.dataset.fw||0))>30)fbEmbed(el,el.dataset.link)})},400)});
+let FBW=innerWidth;addEventListener("resize",()=>{clearTimeout(FBW.t);FBW.t=setTimeout(()=>{if(document.querySelector(".fbx.vfs"))return;if(Math.abs(innerWidth-FBW)<2)return;FBW=innerWidth;refit()},400)});
+/* 24 Dec (Mak: cards went blank after turning the tablet or zooming the laptop): this redrew EVERY open card as a Facebook
+   post, so LinkedIn, Telegram, Instagram… turned blank. Now each app keeps its frame, nothing is loaded again:
+   LinkedIn only gets its new size; Telegram/Instagram/X/Threads follow by themselves. A Facebook post is drawn again only
+   when its own width really changes (it stops at 500 px), and only when the reader comes near it. */
+const REFIT=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){REFIT.unobserve(x.target);if(x.target.isConnected&&fbStale(x.target))fbEmbed(x.target,x.target.dataset.link)}}),{rootMargin:"1400px 0px"}):null;
+function fbStale(el){return !!el.dataset.fw&&!el.classList.contains("gone")&&Math.abs(fbWidth(el.dataset.link,el.clientWidth-2)-fbWidth(el.dataset.link,+el.dataset.fw))>8}
+function refit(){document.querySelectorAll(".fbx.on").forEach(el=>{if(LIP.has(el))liFit(el);else if(el.dataset.link&&fbStale(el)){if(REFIT)REFIT.observe(el);else fbEmbed(el,el.dataset.link)}})}
 // cards that open by themselves: loaded when they come within ~1 screen of view
 // Speed (Mak, 6 Dec): embeds load only when they come near the screen (not all 50+ at once), and keep their space
 const AUTO=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){AUTO.unobserve(x.target);

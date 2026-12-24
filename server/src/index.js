@@ -979,13 +979,13 @@ export function linkedinId(l) {
 }
 export async function linkedinInfo(link, ctx = { waitUntil: (p) => p }, fetcher = fetch) {
   const id = linkedinId(link); if (!id) throw fail("not a LinkedIn post address");
-  const key = new Request(`https://cache.khmerasian/li2/${id[0]}/${id[1]}`), cache = typeof caches !== "undefined" ? caches.default : null;
+  const key = new Request(`https://cache.khmerasian/li3/${id[0]}/${id[1]}`), cache = typeof caches !== "undefined" ? caches.default : null;
   const hit = cache && (await cache.match(key)); if (hit) return new Response(hit.body, hit);
   let code = 0, h = "";
   try { const r = await fetcher(`https://www.linkedin.com/embed/feed/update/urn:li:${id[0]}:${id[1]}`, { headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36", "Accept-Language": "en" } });
     code = r.status || 0; if (code === 200) h = await r.text(); } catch { code = -1; }
   const a = h.includes("<article") ? h.slice(h.indexOf("<article"), h.lastIndexOf("</article>")) : "";
-  const words = [...a.matchAll(/<p[^>]*data-test-id="[^"]*commentary"[^>]*>([\s\S]*?)<\/p>/g)].map((m) => unent(m[1].replace(/<br\s*\/?>/g, "\n").replace(/<[^>]+>/g, "")).slice(0, 4000));
+  const words = [...a.matchAll(/<p[^>]*data-test-id="[^"]*commentary"[^>]*>([\s\S]*?)<\/p>/g)].map((m) => unent(m[1].replace(/<br\s*\/?>/g, "\n").replace(/<a\b[^>]*>/g, "\u0001").replace(/<\/a>/g, "\u0002").replace(/<[^>]+>/g, "")).slice(0, 4000));
   const imgs = (a.match(/data-test-id="feed-images-content__list-item"/g) || []).length;
   const img = imgs === 1 ? unent((a.slice(a.indexOf("feed-images-content__list-item")).match(/data-delayed-url="(https:\/\/media\.licdn\.com\/[^"]+)"/) || [])[1] || "") : "";
   const kind = !a ? null : /data-test-id="feed-reshare-content"/.test(a) ? "reshare" : imgs ? "image" : /data-test-id="article-content"/.test(a) ? "article"
