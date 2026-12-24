@@ -1516,3 +1516,6 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Turning the tablet or zooming the browser must never blank or reload a card (`refit`): LinkedIn only gets its new size, Telegram/Instagram/X/Threads
   keep their frame; a Facebook post is drawn again only if its own width changes, when the reader comes near. (Before: every card was redrawn as Facebook.)
 - Check before publishing any embed change: workflow "Facebook box probe", `video` = linkedin → laptop zoom, tablet turn, phone turn, "RESULT 0 bad".
+
+### 24 Dec 2026, 15:13 — Wording (Khmer only; English unchanged)
+- The list of top stories (right column, and the strip on phones): «ដំណឹងថ្មីៗពេញនិយម» → «មាតិកាថ្មីៗថ្ងៃនេះ».
