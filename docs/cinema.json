@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-23T11:48+00:00",
+ "updated": "2026-12-24T11:48+00:00",
  "opens": "19:00",
  "tonight": {
-  "date": "2026-12-23",
-  "id": "ndUNCaNYbHY"
+  "date": "2026-12-24",
+  "id": "f9j2MTYsF0o"
  },
  "days": [
   {
@@ -221,6 +221,22 @@
      "shows": [
       {
        "at": "19:00",
+       "id": "f9j2MTYsF0o",
+       "title": "Operation: Wolf Snake",
+       "link": "https://www.youtube.com/watch?v=f9j2MTYsF0o",
+       "channel": "Youku Movie",
+       "country": "cn",
+       "kind": "film",
+       "khmer_made": false,
+       "audio": "zh",
+       "minutes": 70,
+       "published": "2026-12-03T02:00:08Z",
+       "genre": "action",
+       "age": 13,
+       "views": 204847
+      },
+      {
+       "at": "20:20",
        "id": "r-94InesyFY",
        "title": "The Lost Legend",
        "link": "https://www.youtube.com/watch?v=r-94InesyFY",
@@ -233,10 +249,10 @@
        "published": "2026-02-05T13:01:41Z",
        "genre": "adventure",
        "age": 13,
-       "views": 84187
+       "views": 84244
       },
       {
-       "at": "20:40",
+       "at": "22:00",
        "id": "N9RFnx0vwqk",
        "title": "Chasing Mystery Crime",
        "link": "https://www.youtube.com/watch?v=N9RFnx0vwqk",
@@ -250,22 +266,6 @@
        "genre": "action",
        "age": 13,
        "views": 19752
-      },
-      {
-       "at": "22:05",
-       "id": "rp6JkGXaX0k",
-       "title": "Divine Dragon of the Vast Sea",
-       "link": "https://www.youtube.com/watch?v=rp6JkGXaX0k",
-       "channel": "WeTV Movie (Tencent)",
-       "country": "cn",
-       "kind": "film",
-       "khmer_made": false,
-       "audio": "zh",
-       "minutes": 75,
-       "published": "2025-06-15T13:01:33Z",
-       "genre": "adventure",
-       "age": 13,
-       "views": 141749
       }
      ]
     },
@@ -291,35 +291,186 @@
       },
       {
        "at": "19:40",
-       "id": "wtBjtarCmeM",
-       "title": "The Unseen Star - តួត្លុក",
-       "link": "https://www.youtube.com/watch?v=wtBjtarCmeM",
+       "id": "rJIRZbKNd4Q",
+       "title": "អណ្តាតម្តាយក្មេក",
+       "link": "https://www.youtube.com/watch?v=rJIRZbKNd4Q",
        "channel": "Sastra Film",
        "country": "kh",
        "kind": "film",
        "khmer_made": true,
        "audio": "km",
-       "minutes": 44,
-       "published": "2024-10-14T14:01:01Z",
+       "minutes": 52,
+       "published": "2024-09-15T13:00:52Z",
        "genre": "",
        "age": 13,
-       "views": 225299
+       "views": 104540
       },
       {
-       "at": "20:35",
-       "id": "mt6IQasWrMc",
-       "title": "The Smooth-Talking Devil - ចាញ់បោកពាក្យចាក់រុក",
-       "link": "https://www.youtube.com/watch?v=mt6IQasWrMc",
+       "at": "20:45",
+       "id": "wtR31C5mSKQ",
+       "title": "The Secret Wife 3 - ប្រពន្ធគ្មានខាន់ស្លា3",
+       "link": "https://www.youtube.com/watch?v=wtR31C5mSKQ",
        "channel": "Sastra Film",
        "country": "kh",
        "kind": "film",
        "khmer_made": true,
        "audio": "km",
-       "minutes": 41,
-       "published": "2024-08-10T13:00:47Z",
+       "minutes": 52,
+       "published": "2023-08-06T13:00:06Z",
        "genre": "",
        "age": 13,
-       "views": 41925
+       "views": 525071
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "halls": [
+    {
+     "id": "series",
+     "shows": [
+      {
+       "at": "19:00",
+       "channel": "KOOL Drama (Khmer Dub)",
+       "country": "cn",
+       "khmer_made": false,
+       "audio": "km",
+       "title": "កូនក្រមុំជំនួស (Fated to Love You)",
+       "kind": "series",
+       "id": "spMux4AT2a8",
+       "series": "9vii2sCDxhc",
+       "ep": 5,
+       "eps": 8,
+       "total": null,
+       "minutes": 35,
+       "age": 13,
+       "genre": "series"
+      },
+      {
+       "at": "19:45",
+       "channel": "TVB Cambodia",
+       "country": "hk",
+       "khmer_made": false,
+       "audio": "km",
+       "title": "TVB - បេសកកម្មក្រុមឥន្ទ្រី (Airport Strikers)",
+       "kind": "series",
+       "id": "Rffax2ZXZO8",
+       "series": "lC-cZ2X_gOI",
+       "ep": 5,
+       "eps": 25,
+       "total": 25,
+       "minutes": 43,
+       "age": 13,
+       "genre": "series"
+      }
+     ]
+    },
+    {
+     "id": "films",
+     "shows": [
+      {
+       "at": "19:00",
+       "id": "3z009yHZAUM",
+       "title": "TALE OF WUXIA",
+       "link": "https://www.youtube.com/watch?v=3z009yHZAUM",
+       "channel": "WeTV Movie (Tencent)",
+       "country": "cn",
+       "kind": "film",
+       "khmer_made": false,
+       "audio": "zh",
+       "minutes": 101,
+       "published": "2025-07-09T13:00:06Z",
+       "genre": "action",
+       "age": 13,
+       "views": 10416
+      },
+      {
+       "at": "20:55",
+       "id": "isBHVzP5Z1Y",
+       "title": "No Surrender",
+       "link": "https://www.youtube.com/watch?v=isBHVzP5Z1Y",
+       "channel": "Youku Movie",
+       "country": "cn",
+       "kind": "film",
+       "khmer_made": false,
+       "audio": "zh",
+       "minutes": 98,
+       "published": "2026-09-22T13:00:28Z",
+       "genre": "",
+       "age": 13,
+       "views": 11252
+      },
+      {
+       "at": "22:45",
+       "id": "NzvD2hcE_n0",
+       "title": "Markswoman",
+       "link": "https://www.youtube.com/watch?v=NzvD2hcE_n0",
+       "channel": "Youku Movie",
+       "country": "cn",
+       "kind": "film",
+       "khmer_made": false,
+       "audio": "zh",
+       "minutes": 72,
+       "published": "2026-10-12T12:00:18Z",
+       "genre": "action",
+       "age": 13,
+       "views": 9722
+      }
+     ]
+    },
+    {
+     "id": "khmer",
+     "shows": [
+      {
+       "at": "19:00",
+       "channel": "Hang Meas Khmer Drama",
+       "country": "kh",
+       "khmer_made": true,
+       "audio": "km",
+       "title": "ក្រយាស្នេហ៍ Kraya Sneh",
+       "kind": "series",
+       "id": "lfwWstX99AE",
+       "series": "p9ZzIrU2DJo",
+       "ep": 5,
+       "eps": 63,
+       "total": null,
+       "minutes": 31,
+       "age": 13,
+       "genre": "series"
+      },
+      {
+       "at": "19:45",
+       "id": "212wwvazt6w",
+       "title": "The Money and Family - មានលុយគ្មានគ្រួសារ",
+       "link": "https://www.youtube.com/watch?v=212wwvazt6w",
+       "channel": "Sastra Film",
+       "country": "kh",
+       "kind": "film",
+       "khmer_made": true,
+       "audio": "km",
+       "minutes": 45,
+       "published": "2024-09-08T13:00:02Z",
+       "genre": "",
+       "age": 13,
+       "views": 63077
+      },
+      {
+       "at": "20:40",
+       "id": "FBOaD2TFnhw",
+       "title": "The Dark Mother · ម៉ែក្រឡាភ្លើង",
+       "link": "https://www.youtube.com/watch?v=FBOaD2TFnhw",
+       "channel": "Sastra Film",
+       "country": "kh",
+       "kind": "film",
+       "khmer_made": true,
+       "audio": "km",
+       "minutes": 84,
+       "published": "2026-04-12T14:00:28Z",
+       "genre": "horror",
+       "age": 16,
+       "views": 4317349
       }
      ]
     }
@@ -327,6 +478,7 @@
   }
  ],
  "shown": [
-  "ndUNCaNYbHY"
+  "ndUNCaNYbHY",
+  "f9j2MTYsF0o"
  ]
 }
