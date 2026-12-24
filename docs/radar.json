@@ -1,6 +1,230 @@
 {
-  "updated": "2026-12-24T11:49:36+00:00",
+  "updated": "2026-12-24T23:49:03+00:00",
   "stories": [
+    {
+      "key": "624f7614eb",
+      "lang": "en",
+      "title": "BOC implements Marcos’ suspension of LPG, kerosene excise taxes",
+      "outlets": 2,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "philippines"
+      ],
+      "official": false,
+      "latest": "2026-12-25T04:50:00+00:00",
+      "first": "2026-12-25T04:50:00+00:00",
+      "refs": [
+        {
+          "source": "Inquirer – Business",
+          "title": "BOC implements Marcos’ suspension of LPG, kerosene excise taxes",
+          "link": "https://business.inquirer.net/627947/boc-implements-marcos-suspension-of-lpg-kerosene-excise-taxes",
+          "snip": "MANILA, Philippines — The Bureau of Customs (BOC) has implemented President Ferdinand R. Marcos Jr.’s orders suspending excise taxes on eligible imports of liquefied petroleum gas (LPG) and kerosene to ease the…"
+        },
+        {
+          "source": "Rappler – Business",
+          "title": "Marcos suspends LPG, kerosene excise taxes for third time in 2026",
+          "link": "https://www.rappler.com/business/lpg-kerosene-excise-tax-suspension-december-2026/",
+          "snip": "The latest suspension comes as the average price of Dubai crude oil over the preceding month reaches $87.44 per barrel, exceeding the $80-per-barrel threshold"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "bg_km": "ប្រេងឆៅ ឌូបៃ (Dubai crude oil) គឺជាតម្លៃយោងដ៏សំខាន់សម្រាប់ប្រេងដែលនាំចេញពីមជ្ឈិមបូព៌ាមកកាន់តំបន់អាស៊ី។",
+      "bg_en": "Dubai crude oil is a major benchmark price for oil exported from the Middle East to Asia.",
+      "title_km": "ហ្វីលីពីនផ្អាកការប្រមូលពន្ធអាប់ស៊ីសលើការនាំចូលហ្គាស LPG និងប្រេងកាត",
+      "title_en": "Philippines Suspends Excise Taxes on LPG and Kerosene Imports",
+      "brief_km": "អាជ្ញាធរគយហ្វីលីពីន (BOC) បានអនុវត្តតាមបញ្ជារបស់លោកប្រធានាធិបតី Ferdinand R. Marcos Jr. ក្នុងការផ្អាកការប្រមូលពន្ធអាប់ស៊ីសលើការនាំចូលហ្គាស LPG និងប្រេងកាតដែលគ្រប់លក្ខខណ្ឌ។ ប្រេងឆៅ ឌូបៃ (Dubai crude oil) គឺជាតម្លៃយោងដ៏សំខាន់សម្រាប់ប្រេងដែលនាំចេញពីមជ្ឈិមបូព៌ាមកកាន់តំបន់អាស៊ី។ វិធានការនេះធ្វើឡើងដើម្បីជួយកាត់បន្ថយបន្ទុកហិរញ្ញវត្ថុរបស់ប្រជាជនហ្វីលីពីន នៅក្នុងអំឡុងពេលដែលតម្លៃប្រេងពិភពលោកកំពុងកើនឡើង។ នេះគឺជាលើកទីបីហើយនៅក្នុងឆ្នាំ២០២៦ ដែលរដ្ឋាភិបាលហ្វីលីពីនបានផ្អាកការប្រមូលពន្ធអាប់ស៊ីសលើប្រភេទប្រេងទាំងនេះ។ ការផ្អាកចុងក្រោយនេះបានធ្វើឡើងបន្ទាប់ពីតម្លៃមធ្យមនៃប្រេងឆៅ ឌូបៃ ក្នុងរយៈពេលមួយខែមុនបានកើនឡើងដល់ $៨៧,៤៤ ក្នុងមួយបារ៉ែល ដែលលើសពីកម្រិតកំណត់ $៨០ ក្នុងមួយបារ៉ែល។",
+      "brief_en": "The Bureau of Customs (BOC) in the Philippines has implemented orders from President Ferdinand R. Dubai crude oil is a major benchmark price for oil exported from the Middle East to Asia. Marcos Jr. to suspend excise taxes on eligible imports of liquefied petroleum gas (LPG) and kerosene. The move aims to ease the financial burden on households in the country amid rising global oil prices. This is the third time in 2026 that the Philippine government has suspended excise taxes on these fuels. The latest suspension was introduced after the average price of Dubai crude oil over the preceding month reached $87.44 per barrel, exceeding the $80-per-barrel threshold.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "lpg gas cylinder",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1644217209694-5ca176114adb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8bHBnJTIwZ2FzJTIwY3lsaW5kZXJ8ZW58MXwwfHx8MTc5ODE1NjU0NXww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-group-of-pink-gas-tanks-sitting-next-to-each-other-KDfQ9lY-MkQ?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Mufid Majnun",
+        "author_page": "https://unsplash.com/@mufidpwt?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "a group of pink gas tanks sitting next to each other",
+        "kind": "topic",
+        "words": "lpg gas cylinder",
+        "v": 5
+      },
+      "published": "2026-12-24T23:49:03+00:00"
+    },
+    {
+      "key": "577948d51d",
+      "lang": "en",
+      "title": "US, China agree to extend trade truce by six months",
+      "outlets": 5,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-24T23:03:45+00:00",
+      "first": "2026-12-24T07:25:18+00:00",
+      "refs": [
+        {
+          "source": "The Star",
+          "title": "US, China agree to extend trade truce by six months",
+          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPZDRHeEJUTGZNam5vakR0eVkyZEtJdU93SDY5QUdoY0FPSEdXazVMQVZ5SWZhVF9EY1FSTzFUbVd3WU9hTTZXeGdPM3hsdGd6cXhKMDB4di11d3dfNC1tUktXNk9SNUpZc3dXWTZ3LTVlMnZxVWVCZVd1UEtTX0FWclI5SUltVzM1emZsTVFyRlZ3NHdYREF5UE5FR1E5YVRVVUxjVzZuclczQml0QkIxcA?oc=5"
+        },
+        {
+          "source": "CNA",
+          "title": "US and China agree to extend their trade truce until July | East Asia Tonight Dec 24, 2026",
+          "link": "https://www.youtube.com/watch?v=bhNc-CScelI"
+        },
+        {
+          "source": "Cambodianess",
+          "title": "China Says Will Keep Talking as Trade Truce with US Extended",
+          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQeS1JOE9KV2JTOTJQR3NqdEFwZUJqWXIyWFliaTRSZkVweXdhZkZIVkdaVVBPX3JtTHV4R1JSM3FaT1lNVHd4Q29Oelc4eE1XR0RGRUdHNEJrdE9GSnBxMEJMUm1RdHZPX0xTTktpYzRFb2N0ZU9kanRpQ0FNSG5uOUFyMnlkdlQ0ZzBRWnJpdThrQ0RNTTFGYg?oc=5"
+        },
+        {
+          "source": "The Jakarta Post",
+          "title": "US, China to extend trade truce for six months despite chip tensions",
+          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNbzkzUzlpX2NTZjdSbURYV2FON3VreGZkdFZOVDBtam9YSEZmeDc4V3VtSDlmX0E5RnVmU0dWNXE2Zi1PaFFudlU5eWxEQTRmbHNLT3FpQzMxSHBmMm5ZMUpCOXY1Wk1NV2RYUUljZ0ZWcXFDRE9lZWZnb0c0cUNLVGtJVU9oYzhPSjhCTFpXbWMwaUtnYk9qYk1rRjYyQ2xmSktjaEp2bEhJZUxYZEFYdVdlaEhWajZ2QkE?oc=5"
+        },
+        {
+          "source": "Yahoo News Singapore",
+          "title": "US says China trade truce extended until July 10",
+          "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE10U0w4N3EyMC1XdWtVTVhRMVBYYlhrOXJRV05vMUNBMktWTnJ4LUFkWmZHdjhKUy1kaXZsYjNwcENBaV9HUUM4UXdlVlV0ejY3R24xaFJabm5iVXJuUjJ2RVVGemFoM2lDenk3cUdXcDM2R3djcGk4?oc=5",
+          "weak": true
+        }
+      ],
+      "media": [
+        {
+          "type": "video",
+          "link": "https://www.youtube.com/watch?v=bhNc-CScelI",
+          "source": "CNA",
+          "published": "2026-12-24T13:34:35+00:00",
+          "views": 9032
+        }
+      ],
+      "region": "asia",
+      "yt": {
+        "link": "https://www.youtube.com/watch?v=bhNc-CScelI",
+        "source": "CNA",
+        "views": 9032
+      },
+      "global": true,
+      "merged": [
+        "600cf9b188"
+      ],
+      "photo_words": "container ship port",
+      "photo_tried": 5,
+      "title_km": "សហរដ្ឋអាមេរិក និងចិន ពន្យារពេលបទឈប់បាញ់ពាណិជ្ជកម្មរយៈពេល ៦ ខែ រហូតដល់ថ្ងៃទី១០ ខែកក្កដា",
+      "title_en": "US and China Extend Trade Truce for Six Months Until July 10",
+      "brief_km": "សហរដ្ឋអាមេរិក និងប្រទេសចិន បានព្រមព្រៀងគ្នាបន្តពន្យារពេលបទឈប់បាញ់ពាណិជ្ជកម្មរយៈពេល ៦ ខែ រហូតដល់ថ្ងៃទី១០ ខែកក្កដា។ ចិន និងសហរដ្ឋអាមេរិក គឺជាប្រទេសដែលមានសេដ្ឋកិច្ចធំបំផុតទាំងពីរនៅក្នុងពិភពលោក។ ប្រទេសចិនបានថ្លែងថា ខ្លួននឹងបន្តការពិភាក្សាជាមួយសហរដ្ឋអាមេរិក ក្នុងអំឡុងពេលនៃការពន្យារពេលនេះ។ ការព្រមព្រៀងនេះបានធ្វើឡើង ទោះបីជាមានភាពតានតឹងជុំវិញបញ្ហាបន្ទះឈីប រវាងប្រទេសទាំងពីរយ៉ាងណាក៏ដោយ។ ស្ថិរភាពពាណិជ្ជកម្មរវាងមហាអំណាចទាំងពីរ អាចជួយទ្រទ្រង់ដល់ការផ្លាស់ប្តូរពាណិជ្ជកម្ម និងសេដ្ឋកិច្ចនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
+      "brief_en": "The United States and China have agreed to extend their trade truce for six months until July 10. China and the United States are the world's two largest economies. China stated that it will continue discussions with the US during the extension. The extension comes despite ongoing tensions between the two countries over chips. Trade stability between the two major powers can support trade and economic activity across Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-24T11:49:36+00:00"
+    },
+    {
+      "key": "50e1ff9bcd",
+      "lang": "en",
+      "title": "Rio de Janeiro to introduce tourist tax in 2027",
+      "outlets": 2,
+      "topics": [
+        "invest",
+        "travel"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-24T23:03:45+00:00",
+      "first": "2026-12-24T23:03:45+00:00",
+      "refs": [
+        {
+          "source": "The Star",
+          "title": "Rio de Janeiro to introduce tourist tax in 2027",
+          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNaGUwVmJ0c2F1QXB2UkZLVlZsNWgzYmh1bHlncXA0c1BEWjlDcXlEbnBmUzhmOGUzZlJldTFoZmZxQWh4aU1sLUlVYi1aMUwtek1RM0htSm1HNjQwd20ta1IzZHhlX2oxa0taQ3dXRDFJYjhkX0xOSFVvWm9NN2lDTVJtVDJWcS1KQXpSaXl5dWpYZW9VSUUyR0NoVmJhNE1XanlhM1g1cmJXOEJp?oc=5"
+        },
+        {
+          "source": "Inquirer – Global Nation",
+          "title": "Río de Janeiro to introduce tourist tax in 2027",
+          "link": "https://globalnation.inquirer.net/353613/rio-de-janeiro-to-introduce-tourist-tax-in-2027",
+          "snip": "RIO DE JANEIRO — Rio de Janeiro, the jewel in Brazil’s tourism crown, announced Wednesday that it will begin charging a tourist tax in March. Famous for its white-sand beaches framed by lush green hills, Brazil’s…"
+        }
+      ],
+      "media": [],
+      "region": "western",
+      "global": true,
+      "bg_km": "ទីក្រុង Rio de Janeiro គឺជាទីក្រុងឆ្នេរសមុទ្រដ៏ធំមួយ និងជាតំបន់ទេសចរណ៍សំខាន់របស់ប្រទេសប្រេស៊ីល។",
+      "bg_en": "Rio de Janeiro is a major coastal city and popular tourist destination in Brazil.",
+      "title_km": "ទីក្រុង Rio de Janeiro នឹងចាប់ផ្តើមប្រមូលពន្ធទេសចរណ៍នៅឆ្នាំ ២០២៧",
+      "title_en": "Rio de Janeiro to Introduce Tourist Tax in 2027",
+      "brief_km": "ទីក្រុង Rio de Janeiro នៃប្រទេសប្រេស៊ីល បានប្រកាសកាលពីថ្ងៃពុធថា ខ្លួននឹងចាប់ផ្តើមប្រមូលពន្ធទេសចរណ៍។ ទីក្រុង Rio de Janeiro គឺជាទីក្រុងឆ្នេរសមុទ្រដ៏ធំមួយ និងជាតំបន់ទេសចរណ៍សំខាន់របស់ប្រទេសប្រេស៊ីល។ ព័ត៌មានបានឱ្យដឹងថា ពន្ធថ្មីនេះនឹងចាប់ផ្តើមអនុវត្តនៅខែមីនា ឆ្នាំ ២០២៧។ ទីក្រុងនេះជាគោលដៅទេសចរណ៍កំពូលមួយនៅតំបន់អាមេរិកឡាទីន ដែលល្បីល្បាញដោយសារឆ្នេរខ្សាច់ស និងភ្នំបៃតងស្រស់។",
+      "brief_en": "Rio de Janeiro announced on Wednesday that it will begin charging a tourist tax. Rio de Janeiro is a major coastal city and popular tourist destination in Brazil. Outlets reported that the new tax is scheduled to take effect in March 2027. The city is one of Latin America's top tourist destinations, famous for its white-sand beaches framed by lush green hills.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "none",
+      "photo_tried": 5,
+      "published": "2026-12-24T23:49:03+00:00"
+    },
+    {
+      "key": "fcb1be6b10",
+      "lang": "en",
+      "title": "Singapore to Bring Criminal Charges Against Megaspeed",
+      "outlets": 2,
+      "topics": [
+        "invest"
+      ],
+      "countries": [
+        "singapore"
+      ],
+      "official": false,
+      "latest": "2026-12-24T16:45:13+00:00",
+      "first": "2026-12-24T16:45:13+00:00",
+      "refs": [
+        {
+          "source": "The New York Times",
+          "title": "Singapore to Bring Criminal Charges Against Megaspeed",
+          "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOak1MdzJEdVFJU0t2Y0tGSDNTR3gzMEhQUUVJN296OGtsSUdwT0pmQXZVdlRwMkoxRmJqTWZyRURiYm04NEpGSnIxTF9RWXRxRVN3MURuMnZmLURReGFGeEp6WGxlckE4dWxOWVJhYTJONE45Z1djQzV6cTd0UzBPQQ?oc=5"
+        },
+        {
+          "source": "PrimeXBT",
+          "title": "Singapore to bring two criminal-proceeds charges against cloud firm Megaspeed",
+          "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOTkJUX2pwaVRaSGIzM1paY0pPU2FkMzhnYW42M2Q5NEV4eW9fVE1TdlpWZGN5dmFZM0ZMaHlLNU1jTUFZaHhkRDdrcF84cDVxZnk1MlJIREtOZ3dpT0dMMnJLY0UxdmZXeDBVQml1NzBZVFFMaEJObHE4NVFiVm9DMmZsMTdRVmxjNHZLVE5RZk96ajZHbTVlVVlaWFVsRjd4cGNZRFRQNA?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "bg_km": "សិង្ហបុរី គឺជាប្រទេសកោះ និងជាមជ្ឈមណ្ឌលហិរញ្ញវត្ថុសកលដ៏សំខាន់មួយនៅអាស៊ីអាគ្នេយ៍។",
+      "bg_en": "Singapore is an island country and a major global financial hub in Southeast Asia.",
+      "title_km": "សិង្ហបុរី នឹងចោទប្រកាន់ក្រុមហ៊ុន Megaspeed ពីបទល្មើសព្រហ្មទណ្ឌចំនួនពីរ",
+      "title_en": "Singapore to Bring Two Criminal Charges Against Cloud Firm Megaspeed",
+      "brief_km": "អាជ្ញាធរប្រទេសសិង្ហបុរី កំពុងរៀបចំចោទប្រកាន់ពីបទល្មើសព្រហ្មទណ្ឌលើក្រុមហ៊ុន Megaspeed (ក្រុមហ៊ុនបច្ចេកវិទ្យាក្លោដ)។ សិង្ហបុរី គឺជាប្រទេសកោះ និងជាមជ្ឈមណ្ឌលហិរញ្ញវត្ថុសកលដ៏សំខាន់មួយនៅអាស៊ីអាគ្នេយ៍។ ចំណាត់ការផ្លូវច្បាប់នេះ រួមមានការចោទប្រកាន់ចំនួនពីរប្រឆាំងនឹងក្រុមហ៊ុននេះ។ ការចោទប្រកាន់ទាំងនោះ គឺពាក់ព័ន្ធនឹងផលនៃបទល្មើសព្រហ្មទណ្ឌ។",
+      "brief_en": "Singapore is moving to bring criminal charges against Megaspeed (a cloud technology firm). Singapore is an island country and a major global financial hub in Southeast Asia. The legal action includes two charges against the company. The charges are related to criminal proceeds.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "data center servers",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1762163516269-3c143e04175c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8M3x8ZGF0YSUyMGNlbnRlciUyMHNlcnZlcnN8ZW58MXwwfHx8MTc5NzYzODI3NXww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/server-rack-with-blinking-green-lights-VHmBX7FnXw0?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Domaintechnik",
+        "author_page": "https://unsplash.com/@fslfsl?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "Server rack with blinking green lights",
+        "kind": "topic",
+        "words": "data center servers",
+        "v": 5
+      },
+      "published": "2026-12-24T23:49:03+00:00"
+    },
     {
       "key": "7c6c361023",
       "lang": "en",
@@ -104,70 +328,6 @@
       "check_v": 2,
       "photo_words": "youth meeting conference",
       "published": "2026-12-24T07:48:54+00:00"
-    },
-    {
-      "key": "577948d51d",
-      "lang": "en",
-      "title": "China Says Will Keep Talking as Trade Truce with US Extended",
-      "outlets": 4,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "official": false,
-      "latest": "2026-12-24T07:25:18+00:00",
-      "first": "2026-12-24T07:25:18+00:00",
-      "refs": [
-        {
-          "source": "Cambodianess",
-          "title": "China Says Will Keep Talking as Trade Truce with US Extended",
-          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQeS1JOE9KV2JTOTJQR3NqdEFwZUJqWXIyWFliaTRSZkVweXdhZkZIVkdaVVBPX3JtTHV4R1JSM3FaT1lNVHd4Q29Oelc4eE1XR0RGRUdHNEJrdE9GSnBxMEJMUm1RdHZPX0xTTktpYzRFb2N0ZU9kanRpQ0FNSG5uOUFyMnlkdlQ0ZzBRWnJpdThrQ0RNTTFGYg?oc=5"
-        },
-        {
-          "source": "The Star",
-          "title": "US, China to extend trade truce for six months despite chip tensions",
-          "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPWEpYalhMd2V3d0JYNEJodnZTNjVjcFRvZW01dnBxQXQ5RDE3YmlnTVR0R1c3WC14cWh3MWlCcDItZThyTG5TbWs2blBzZzRqWHJnQzczeVJsNHRKQnlPODI3aU5PZ2xqT2x4amlDb2hSQkpOYkJMeklrNDRaQUJ1RnJMLVNTY3JLa21UOFlmcXFlRFdCamlQZzVSa0pKbWFEU2FUWUVDZkZEZFFHb1BQcTVfbWZTSHF1Nk9vOG02a0hucUd5OTY4?oc=5"
-        },
-        {
-          "source": "The Jakarta Post",
-          "title": "US, China to extend trade truce for six months despite chip tensions",
-          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNbzkzUzlpX2NTZjdSbURYV2FON3VreGZkdFZOVDBtam9YSEZmeDc4V3VtSDlmX0E5RnVmU0dWNXE2Zi1PaFFudlU5eWxEQTRmbHNLT3FpQzMxSHBmMm5ZMUpCOXY1Wk1NV2RYUUljZ0ZWcXFDRE9lZWZnb0c0cUNLVGtJVU9oYzhPSjhCTFpXbWMwaUtnYk9qYk1rRjYyQ2xmSktjaEp2bEhJZUxYZEFYdVdlaEhWajZ2QkE?oc=5"
-        },
-        {
-          "source": "Yahoo News Singapore",
-          "title": "US says China trade truce extended until July 10",
-          "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE10U0w4N3EyMC1XdWtVTVhRMVBYYlhrOXJRV05vMUNBMktWTnJ4LUFkWmZHdjhKUy1kaXZsYjNwcENBaV9HUUM4UXdlVlV0ejY3R24xaFJabm5iVXJuUjJ2RVVGemFoM2lDenk3cUdXcDM2R3djcGk4?oc=5",
-          "weak": true
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": true,
-      "bg_km": "ចិន និងសហរដ្ឋអាមេរិក គឺជាប្រទេសដែលមានសេដ្ឋកិច្ចធំបំផុតទាំងពីរនៅក្នុងពិភពលោក។",
-      "bg_en": "China and the United States are the world's two largest economies.",
-      "title_km": "សហរដ្ឋអាមេរិក និងចិន ពន្យារពេលបទឈប់បាញ់ពាណិជ្ជកម្មរយៈពេល ៦ ខែ រហូតដល់ថ្ងៃទី១០ ខែកក្កដា",
-      "title_en": "US and China Extend Trade Truce for Six Months Until July 10",
-      "brief_km": "សហរដ្ឋអាមេរិក និងប្រទេសចិន បានព្រមព្រៀងគ្នាបន្តពន្យារពេលបទឈប់បាញ់ពាណិជ្ជកម្មរយៈពេល ៦ ខែ រហូតដល់ថ្ងៃទី១០ ខែកក្កដា។ ចិន និងសហរដ្ឋអាមេរិក គឺជាប្រទេសដែលមានសេដ្ឋកិច្ចធំបំផុតទាំងពីរនៅក្នុងពិភពលោក។ ប្រទេសចិនបានថ្លែងថា ខ្លួននឹងបន្តការពិភាក្សាជាមួយសហរដ្ឋអាមេរិក ក្នុងអំឡុងពេលនៃការពន្យារពេលនេះ។ ការព្រមព្រៀងនេះបានធ្វើឡើង ទោះបីជាមានភាពតានតឹងជុំវិញបញ្ហាបន្ទះឈីប រវាងប្រទេសទាំងពីរយ៉ាងណាក៏ដោយ។ ស្ថិរភាពពាណិជ្ជកម្មរវាងមហាអំណាចទាំងពីរ អាចជួយទ្រទ្រង់ដល់ការផ្លាស់ប្តូរពាណិជ្ជកម្ម និងសេដ្ឋកិច្ចនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
-      "brief_en": "The United States and China have agreed to extend their trade truce for six months until July 10. China and the United States are the world's two largest economies. China stated that it will continue discussions with the US during the extension. The extension comes despite ongoing tensions between the two countries over chips. Trade stability between the two major powers can support trade and economic activity across Southeast Asia.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "container ship port",
-      "photo_tried": 5,
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1769144256207-bc4bb75b29db?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MTB8fGNvbnRhaW5lciUyMHNoaXAlMjBwb3J0fGVufDF8MHx8fDE3OTgxMTMyNTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/cargo-ship-loaded-with-colorful-containers-at-a-busy-port-4ZornyPnGlA?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Daniel Miksha",
-        "author_page": "https://unsplash.com/@danielmiksha?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "Cargo ship loaded with colorful containers at a busy port",
-        "kind": "topic",
-        "words": "container ship port",
-        "v": 5
-      },
-      "published": "2026-12-24T11:49:36+00:00"
     },
     {
       "key": "fd7c593a87",
@@ -302,14 +462,7 @@
           "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZmNaNl92REo1cjdkTDZNdjFnUjMxVldGSEo3VGNtV2FOSlBBU2VNRm9JWTR0UVkzdlRueVVvRVNBakk5ZUdSaWt5dWw1U3NLYWRkY1JJVENyYlI4X1NlQ0NMWGNLcV9ZdTIwUGRSX1FsaWk0eU5WYVJGSjRnZE5ZdHpvVVZMaC14S0VMREJVRTZoSFZ0TlJfYlJ3b01mdE9Jd1VkcDBTUDdXVkF6alYydmV5OFFGZnhJdjVETw?oc=5"
         }
       ],
-      "media": [
-        {
-          "type": "photo",
-          "link": "https://t.me/cnalatest/23650",
-          "source": "CNA",
-          "published": "2026-12-23T05:09:38+00:00"
-        }
-      ],
+      "media": [],
       "region": "asia",
       "global": false,
       "merged": [
@@ -318,7 +471,7 @@
         "844e68849e"
       ],
       "updated": "2026-12-23T07:26:00+00:00",
-      "photo_words": "supermarket shelf prices",
+      "photo_words": "none",
       "title_km": "អតិផរណាស្នូលរបស់សិង្ហបុរីបានកើនឡើងដល់ ១,៩% ក្នុងខែវិច្ឆិកា",
       "title_en": "Singapore's Core Inflation Rises to 1.9% in November",
       "brief_km": "អតិផរណាស្នូលរបស់ប្រទេសសិង្ហបុរីបានកើនឡើងដល់ ១,៩% ធៀបនឹងឆ្នាំមុននៅក្នុងខែវិច្ឆិកា ដោយកើនឡើងពី ១,៥% ក្នុងខែតុលា។ អតិផរណាគឺជាអត្រានៃការកើនឡើងតម្លៃទំនិញ និងសេវាកម្មតាមពេលវេលា។ អត្រានេះបានកើនឡើងខ្ពស់ជាងការព្យាករណ៍ទុក។ ការកើនឡើងនេះត្រូវបានរុញច្រានជាសំខាន់ដោយសារអតិផរណាខ្ពស់លើផ្នែកសេវាកម្ម អាហារ និងការដឹកជញ្ជូនឯកជន។ ដោយសារសិង្ហបុរីជាសមាជិកអាស៊ាន ការប្រែប្រួលតម្លៃនៅក្នុងប្រទេសនេះអាចប៉ះពាល់ដល់ថ្លៃដើមពាណិជ្ជកម្ម និងសេវាកម្មនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
@@ -326,7 +479,8 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "published": "2026-12-23T07:49:00+00:00"
+      "published": "2026-12-23T07:49:00+00:00",
+      "photo_tried": 5
     },
     {
       "key": "2522bb7261",
@@ -415,6 +569,66 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-24T07:48:54+00:00"
+    },
+    {
+      "key": "c49d0296a5",
+      "lang": "en",
+      "title": "Thailand challenges US trade probe, seeks more tariff exemptions",
+      "outlets": 3,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "thailand"
+      ],
+      "official": false,
+      "latest": "2026-12-24T03:05:32+00:00",
+      "first": "2026-12-24T03:05:32+00:00",
+      "refs": [
+        {
+          "source": "Thaiger",
+          "title": "Thailand challenges US trade probe, seeks more tariff exemptions",
+          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOZ1JTTlR6WGxzM1BrOHB3SXdyZTNvTzYxNmNtQzdTdTk1M2xQYWdwZm5rYTRtLTdVTDlIeXdoWHZ6WGVyLXNvUklNV0FWd3hmQkQxcjFfb1RpQTNWZGFKSm50WVMzS0kxOVVpRWw2bS1RZUtUQTRjM0NrS0w2Z0RZSGNZSE1iMlM3QzBoWWJfTjZUZTNIRWRHR1ZfUTFOVnJaM0E?oc=5"
+        },
+        {
+          "source": "Borneo Bulletin",
+          "title": "Thailand to seek US tariff exemptions on more products",
+          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOckZfRHp6SnlSdlN6ajM1Y1ZZV1lnUUpBcEREaGlLZWNlMGg0eXpRWEFvTTJZNVRUOWdpY2RYSzJMRVJKRUpBRzJYVm5hbzJmUXpRZThPMndjXzJCLWk0ektDTGVoQy1Eb3ZGT3R1bG9MOEU5Q0ZDNzhINkxhVGJIMnVZdTFzZUI0X3E1NjF3?oc=5"
+        },
+        {
+          "source": "Nation Thailand",
+          "title": "Thailand to ask US by Jan 5 to exempt 6–7 more product groups from tariffs",
+          "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1Fck45V3hpeXR0VzhNM2RxZTgybXNSNEdRX2VQR1RrYW9BU3E1M2Mzd1FoSGs5b2VhODRiblFYMXBnMlJudmJsLS1paEdWdWt4OFcySW5QSzF2aFR4RTJpOHZYcXc?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "bg_km": "ពន្ធគយ គឺជាពន្ធដែលប្រទេសមួយកំណត់លើទំនិញនាំចូលពីបរទេស។",
+      "bg_en": "Tariffs are taxes imposed by a country on goods imported from abroad.",
+      "title_km": "ប្រទេសថៃស្វែងរកការលើកលែងពន្ធបន្ថែមពីសហរដ្ឋអាមេរិកលើក្រុមទំនិញចំនួន ៦-៧",
+      "title_en": "Thailand Seeks US Tariff Exemptions on 6–7 More Product Groups",
+      "brief_km": "ប្រទេសថៃកំពុងតវ៉ានឹងការស៊ើបអង្កេតពាណិជ្ជកម្មរបស់សហរដ្ឋអាមេរិក។ ពន្ធគយ គឺជាពន្ធដែលប្រទេសមួយកំណត់លើទំនិញនាំចូលពីបរទេស។ ប្រទេសនេះកំពុងស្វែងរកការលើកលែងពន្ធពីសហរដ្ឋអាមេរិកលើទំនិញជាច្រើនបន្ថែមទៀត។ ថៃគ្រោងនឹងស្នើសុំទៅសហរដ្ឋអាមេរិកត្រឹមថ្ងៃទី៥ ខែមករា ដើម្បីលើកលែងពន្ធលើក្រុមទំនិញចំនួន ៦-៧ បន្ថែមទៀត។",
+      "brief_en": "Thailand is challenging a trade probe by the United States. Tariffs are taxes imposed by a country on goods imported from abroad. The country is seeking tariff exemptions from the US on additional products. Thailand plans to ask the US by Jan 5 to exempt 6–7 more product groups from tariffs.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "cargo container port",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1769144256207-bc4bb75b29db?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OHx8Y2FyZ28lMjBjb250YWluZXIlMjBwb3J0fGVufDF8MHx8fDE3OTgxNTY1MzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/cargo-ship-loaded-with-colorful-containers-at-a-busy-port-4ZornyPnGlA?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Daniel Miksha",
+        "author_page": "https://unsplash.com/@danielmiksha?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "Cargo ship loaded with colorful containers at a busy port",
+        "kind": "topic",
+        "words": "cargo container port",
+        "v": 5
+      },
+      "published": "2026-12-24T23:49:03+00:00"
     },
     {
       "key": "031117dff3",
@@ -723,71 +937,6 @@
       "published": "2026-12-23T23:48:48+00:00"
     },
     {
-      "key": "224e391ab8",
-      "lang": "en",
-      "title": "FREEDOM 250 FOUNDERS MUSEUM BRINGS AMERICAN HISTORY TO LIFE AT TECHO INTERNATIONAL AIRPORT",
-      "outlets": 5,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "official": false,
-      "latest": "2026-12-23T12:57:49+00:00",
-      "first": "2026-12-23T06:24:30+00:00",
-      "refs": [
-        {
-          "source": "BTV",
-          "title": "FREEDOM 250 FOUNDERS MUSEUM BRINGS AMERICAN HISTORY TO LIFE AT TECHO INTERNATIONAL AIRPORT",
-          "link": "https://t.me/BTVNEWSGlobal/10135",
-          "snip": "December 23, 2026 - The Freedom 250 Founders Museum exhibition was inaugurated at Techo International Airport on Tuesday, with U.S. Ambassador to Cambodia Christopher Anderson and Pung Carolyne, Vice-Chairperson of…"
-        },
-        {
-          "source": "Cambodia Investment Review",
-          "title": "U.S. Embassy Brings Freedom 250 Founders Museum to Techo International Airport",
-          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQaUVqSlFUSjBERUpjSmFTZG9OZTc2dE5OS2lMYkRPX2dLRGFCZkp3eEZQcG9COGh5QWhzem5uTDNremI0aE90NUVJX3B0ZjVkQ1NXUDFCczc3QUZRTC1Pc2dqZkx3NDU4MFl1emV3RU00M3RQY1ZjbmRpbVp6YVFzNlNpNWxWV0NFOVhfVVJCQlZDTUIyWG1xWWxqa01NOXEtY3J2R1VZZ0JiajNtY2haNktYZXlYTDN4Y3hhRTZwdnF6cHdy?oc=5"
-        },
-        {
-          "source": "Phnom Penh Post",
-          "title": "US Embassy Brings Freedom 250 Founders Museum to Techo International Airport",
-          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQRVpYTGwtUHBMaXhTb2hmdlp5YkhfVHdEOEdpcHozeFBIMFpheW1BaXlvcjBZdVNhdksxOEoxWExpY0x1SDFsbWJGdHl4am5HVF9ZaHJPcHRRU2EySTBJQXBXNFJ3RzhBYWZjZkFmNDB6ZzhWWGtqakFpaWN6UUJEbzJYUFYtWWNwTU1ndVRhX2U2YkFGYkxXRER2VlZUdThjRTVOa19nSWQtTzZ0ZXZJSTV4SQ?oc=5"
-        },
-        {
-          "source": "Kiripost",
-          "title": "U.S. Embassy Brings Freedom 250 Founders Museum to Techo International Airport",
-          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNNkpOcURBcWx1U0xvMV9abEZZRHFVOTNrR0lmNE9kM0dYcHpYeWFBS1M1RHVvTFFWby1aRUlzLUZWRVY0TzJqTnhkY3UwMEJ2VUxDN090SHJqZDQ0MU1nLVNmdW5KbjJUQjh6eWRMTlBLNWlkS3U1RVVhdmlFcjlSY2Q5UmVrTFpSdXJidnlxY1JSVHJpYkc5dUVOenRYQ052OU4w?oc=5"
-        },
-        {
-          "source": "Cambodianess",
-          "title": "U.S. Embassy Brings Freedom 250 Founders Museum to Techo International Airport",
-          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPa052ZmlHa2p4NjVLZzZEbWFCTjIzcjdIS1h6UXdtUDZHTUxmcVFQVnU1R2ktYmRFeUFPLVNyZHhBUEFBa3lJeHRGbTRRNHhYYkxNSVAzc0ZPTjlyZzRiMjhDYWNvcjFwbEQ0Z3FnaVNiRzdxYkNQQVRGYV9jRjhxZzdYNmN0MElUV2JXUVlIcXdZbEJjVmFxVHRka2J5bkE5MUphWFV2WWNpbjhQbFJiUE9fbWtob2NDYnhr?oc=5"
-        }
-      ],
-      "media": [
-        {
-          "type": "photo",
-          "link": "https://t.me/BTVNEWSGlobal/10135",
-          "source": "BTV",
-          "published": "2026-12-23T12:57:49+00:00"
-        }
-      ],
-      "region": "cambodia",
-      "global": false,
-      "merged": [
-        "77fea0e333"
-      ],
-      "photo_words": "airport terminal",
-      "title_km": "ស្ថានទូតអាមេរិកបើកពិព័រណ៍ «Freedom 250 Founders Museum» នៅអាកាសយានដ្ឋានអន្តរជាតិតេជោ",
-      "title_en": "U.S. Embassy Opens 'Freedom 250 Founders Museum' Exhibition at Techo International Airport",
-      "brief_km": "ស្ថានទូតសហរដ្ឋអាមេរិកប្រចាំកម្ពុជា បានសម្ពោធពិព័រណ៍ «Freedom 250 Founders Museum» នៅអាកាសយានដ្ឋានអន្តរជាតិតេជោ កាលពីថ្ងៃអង្គារ។ ព្រឹត្តិការណ៍នេះធ្វើឡើងដើម្បីប្រារព្ធខួបលើកទី ២៥០ នៃការប្រកាសឯករាជ្យរបស់អាមេរិក។ ពិព័រណ៍រយៈពេល ១០ ថ្ងៃនេះ ដំណើរការចាប់ពីថ្ងៃទី ២២ ដល់ថ្ងៃទី ៣១ ខែធ្នូ ដោយផ្តល់ឱកាសឱ្យអ្នកធ្វើដំណើរ និងសាធារណជនបានសិក្សាស្វែងយល់ពីប្រវត្តិសាស្ត្រនៃការកសាងប្រទេសអាមេរិក។",
-      "brief_en": "The U.S. Embassy in Cambodia inaugurated the 'Freedom 250 Founders Museum' exhibition at Techo International Airport on Tuesday. The event is held to mark the 250th anniversary of American independence. The 10-day exhibition runs from December 22 to 31, offering travelers and the public an opportunity to learn about American founding history.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-23T07:49:00+00:00"
-    },
-    {
       "key": "9f1d48426f",
       "lang": "en",
       "title": "Singapore Places Financial Sector On Heightened Alert As Cyberattacks Increase",
@@ -1009,11 +1158,6 @@
           "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOU0djdGdBMXB4QlZadkJfcTcybk5PaFRmb1hIeEt5ZHJHYXhXc0NjWkN0U2pvZTV5X2dTcXhxN25fM3VsSHFZWm1lREdBMU5aekVVTGVrX0E1Zzg5cFEzaUxSVjJRVk1zeDJyRlo4eXNwdm4yaVNuSVAwUTBIRkF0LWltUTNWTWRxaUlrQ1BXSHhFNjM3cGl0NkhWQkhTQQ?oc=5"
         },
         {
-          "source": "WSJ",
-          "title": "Bank of Thailand Holds Rates Steady as Scope for Easing Emerges",
-          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNS3VCbjhnWXgwaHdtTTlZM1FSR3JEc001b3JrR0VPNFFETkJlSnRUZGdWclJlVmliVkJLWVpGZGVMWjFGeXZobngtSFQyODFiUWJDdXVvRTRiZWx1eWw1YXhzeWlLZG9oWThKcHZtQ2RpOGRhVGt4LWt3X2x0dVJyQzFNYWJvMWxVNFlxbEdXQ2h4NlZaTmJRSERKd0NZUQ?oc=5"
-        },
-        {
           "source": "Bloomberg.com",
           "title": "Thailand Holds Key Rate, Raises Growth Forecasts Through 2027",
           "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPVVVfY2c0QzJGcjYzRmpXMkdEVVpvOWFSblhWa2ZOOURfNFoxYzVEZUx3TkNJbGJiNkg2ZnJIWDJyc0tQSFczYXB4eTd0Qi1XbnBXV0szRDcxeEdmX3h5UjVxbmZWeHQxTm80alZfRmRjSnVaU3RLMDhfazFMeFNsazROZ1FfWjZLNWViNFFjUllzQmNlNDNuWkt1aDh5SnlzQ2VXcTl4T2NVc3BmWGZjZA?oc=5"
@@ -1027,6 +1171,11 @@
           "source": "Pluang",
           "title": "An economist expects Thailand’s central bank to hold rates through 2027, despite risks that could prompt tighter policy.",
           "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQcDE4NDVOQUpNRThoMjU3SjV5ZHVkSE1HM2NLRm5iTl9YZ2g0Z2ZPaEdGZmRWQ0ZZMFRBUmMxVGVHV1M3OTBFcVROU1J6LWJHNDJNb1lsNkpHQlN0cVBvTnFrUjBvMUFQQ2tVRld4UHVrNjV1N3ZtOElUV1pNVmh2aXhWSVBrWTN5UVVpTnhORGt0NS1PT3BjQXlDVQ?oc=5"
+        },
+        {
+          "source": "WSJ",
+          "title": "Bank of Thailand Holds Rates Steady as Scope for Easing Emerges",
+          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNS3VCbjhnWXgwaHdtTTlZM1FSR3JEc001b3JrR0VPNFFETkJlSnRUZGdWclJlVmliVkJLWVpGZGVMWjFGeXZobngtSFQyODFiUWJDdXVvRTRiZWx1eWw1YXhzeWlLZG9oWThKcHZtQ2RpOGRhVGt4LWt3X2x0dVJyQzFNYWJvMWxVNFlxbEdXQ2h4NlZaTmJRSERKd0NZUQ?oc=5"
         },
         {
           "source": "PrimeXBT",
@@ -1057,6 +1206,63 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-23T07:49:00+00:00"
+    },
+    {
+      "key": "224e391ab8",
+      "lang": "en",
+      "title": "U.S. Embassy Brings Freedom 250 Founders Museum to Techo International Airport",
+      "outlets": 5,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-23T07:58:43+00:00",
+      "first": "2026-12-23T06:24:30+00:00",
+      "refs": [
+        {
+          "source": "Cambodianess",
+          "title": "U.S. Embassy Brings Freedom 250 Founders Museum to Techo International Airport",
+          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOWDF5Q3RSeEJFZW5lR1hWN2tHakdmUG9qVGpCSmZ5SUlqOC1xUGZMWERnOE01MnNzQzd3T3VkXzB6V3p1Z0MtdmRHcmJ6aVBpY1pZNWZzYm1mMlFhc0FlUzJXeXJSUkNqWUcybDFiVUlyYlZXdDFjSDB4Z1VuV1k0dzdNSy1TUXh2NVRYQWVPTVl1VzB0bE5XM0M2U2luRWNUVFAwTm5GUEl6MTBVZFE?oc=5"
+        },
+        {
+          "source": "Cambodia Investment Review",
+          "title": "U.S. Embassy Brings Freedom 250 Founders Museum to Techo International Airport",
+          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQaUVqSlFUSjBERUpjSmFTZG9OZTc2dE5OS2lMYkRPX2dLRGFCZkp3eEZQcG9COGh5QWhzem5uTDNremI0aE90NUVJX3B0ZjVkQ1NXUDFCczc3QUZRTC1Pc2dqZkx3NDU4MFl1emV3RU00M3RQY1ZjbmRpbVp6YVFzNlNpNWxWV0NFOVhfVVJCQlZDTUIyWG1xWWxqa01NOXEtY3J2R1VZZ0JiajNtY2haNktYZXlYTDN4Y3hhRTZwdnF6cHdy?oc=5"
+        },
+        {
+          "source": "Phnom Penh Post",
+          "title": "US Embassy Brings Freedom 250 Founders Museum to Techo International Airport",
+          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQRVpYTGwtUHBMaXhTb2hmdlp5YkhfVHdEOEdpcHozeFBIMFpheW1BaXlvcjBZdVNhdksxOEoxWExpY0x1SDFsbWJGdHl4am5HVF9ZaHJPcHRRU2EySTBJQXBXNFJ3RzhBYWZjZkFmNDB6ZzhWWGtqakFpaWN6UUJEbzJYUFYtWWNwTU1ndVRhX2U2YkFGYkxXRER2VlZUdThjRTVOa19nSWQtTzZ0ZXZJSTV4SQ?oc=5"
+        },
+        {
+          "source": "BTV",
+          "title": "FREEDOM 250 FOUNDERS MUSEUM BRINGS AMERICAN HISTORY TO LIFE AT TECHO INTERNATIONAL AIRPORT",
+          "link": "https://t.me/BTVNEWSGlobal/10135",
+          "snip": "December 23, 2026 - The Freedom 250 Founders Museum exhibition was inaugurated at Techo International Airport on Tuesday, with U.S. Ambassador to Cambodia Christopher Anderson and Pung Carolyne, Vice-Chairperson of…"
+        },
+        {
+          "source": "Kiripost",
+          "title": "U.S. Embassy Brings Freedom 250 Founders Museum to Techo International Airport",
+          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNNkpOcURBcWx1U0xvMV9abEZZRHFVOTNrR0lmNE9kM0dYcHpYeWFBS1M1RHVvTFFWby1aRUlzLUZWRVY0TzJqTnhkY3UwMEJ2VUxDN090SHJqZDQ0MU1nLVNmdW5KbjJUQjh6eWRMTlBLNWlkS3U1RVVhdmlFcjlSY2Q5UmVrTFpSdXJidnlxY1JSVHJpYkc5dUVOenRYQ052OU4w?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "cambodia",
+      "global": true,
+      "merged": [
+        "77fea0e333"
+      ],
+      "photo_words": "none",
+      "title_km": "ស្ថានទូតអាមេរិកបើកពិព័រណ៍ «Freedom 250 Founders Museum» នៅអាកាសយានដ្ឋានអន្តរជាតិតេជោ",
+      "title_en": "U.S. Embassy Opens 'Freedom 250 Founders Museum' Exhibition at Techo International Airport",
+      "brief_km": "ស្ថានទូតសហរដ្ឋអាមេរិកប្រចាំកម្ពុជា បានសម្ពោធពិព័រណ៍ «Freedom 250 Founders Museum» នៅអាកាសយានដ្ឋានអន្តរជាតិតេជោ កាលពីថ្ងៃអង្គារ។ ព្រឹត្តិការណ៍នេះធ្វើឡើងដើម្បីប្រារព្ធខួបលើកទី ២៥០ នៃការប្រកាសឯករាជ្យរបស់អាមេរិក។ ពិព័រណ៍រយៈពេល ១០ ថ្ងៃនេះ ដំណើរការចាប់ពីថ្ងៃទី ២២ ដល់ថ្ងៃទី ៣១ ខែធ្នូ ដោយផ្តល់ឱកាសឱ្យអ្នកធ្វើដំណើរ និងសាធារណជនបានសិក្សាស្វែងយល់ពីប្រវត្តិសាស្ត្រនៃការកសាងប្រទេសអាមេរិក។",
+      "brief_en": "The U.S. Embassy in Cambodia inaugurated the 'Freedom 250 Founders Museum' exhibition at Techo International Airport on Tuesday. The event is held to mark the 250th anniversary of American independence. The 10-day exhibition runs from December 22 to 31, offering travelers and the public an opportunity to learn about American founding history.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-23T07:49:00+00:00",
+      "photo_tried": 5
     },
     {
       "key": "2c9e2c0e79",
@@ -9665,99 +9871,7 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-11T07:50:43+00:00"
-    },
-    {
-      "key": "d7b213e207",
-      "lang": "en",
-      "title": "New Honda boss seeks to restore ‘youthfulness’",
-      "outlets": 2,
-      "topics": [
-        "people"
-      ],
-      "countries": [],
-      "official": false,
-      "latest": "2026-12-10T23:05:40+00:00",
-      "first": "2026-12-10T23:05:23+00:00",
-      "refs": [
-        {
-          "source": "The Star",
-          "title": "New Honda boss seeks to restore ‘youthfulness’",
-          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNbzc0WmkydjlLbVViNGlkUDcwdnhIOE5CNkkzNF9fRzR4Ui1OV2UwQnFJd3ZqU2MtV3NZMEFqeDFabS1NeUpjajB4NkR1TVhRWWJrNWtxSGJBZHFPb2hmQ1FmMzNWa3Fka1hRanJZLXpVUHhaMFZtRC10Tl93ZnNMcExZMXlGdXo4SWR4aHpzZlFhSE9KMmNhbWd5YlA4V2tHSGduYzVQYk4?oc=5"
-        },
-        {
-          "source": "Straits Times – Business",
-          "title": "Honda’s new boss Mahito Shikama wants to restore ‘youthfulness’ at struggling automaker",
-          "link": "https://www.straitstimes.com/business/hondas-new-boss-mahito-shikama-wants-to-restore-youthfulness-at-struggling-automaker",
-          "snip": "He says it needs to strengthen its auto business and improve competitiveness through hybrids."
-        }
-      ],
-      "media": [],
-      "region": "western",
-      "global": true,
-      "photo_words": "none",
-      "photo_tried": 5,
-      "title_km": "ប្រធានថ្មីរបស់ក្រុមហ៊ុន Honda លោក Mahito Shikama ចង់ស្តារ «ភាពយុវវ័យ» ឡើងវិញនៅក្រុមហ៊ុនដែលកំពុងជួបការលំបាក",
-      "title_en": "Honda's New Boss Mahito Shikama Seeks to Restore 'Youthfulness' at Struggling Automaker",
-      "brief_km": "លោក Mahito Shikama ដែលជាប្រធានថ្មីរបស់ក្រុមហ៊ុនផលិតរថយន្ត Honda មានបំណងស្តារ «ភាពយុវវ័យ» ឡើងវិញនៅក្នុងក្រុមហ៊ុនផលិតរថយន្តដែលកំពុងជួបការលំបាកមួយនេះ។ លោកបានលើកឡើងថា ក្រុមហ៊ុនចាំបាច់ត្រូវតែពង្រឹងអាជីវកម្មរថយន្តរបស់ខ្លួនឱ្យកាន់តែរឹងមាំ។ លោកក៏បានបញ្ជាក់ដែរថា ក្រុមហ៊ុនត្រូវកែលម្អសមត្ថភាពប្រកួតប្រជែងឱ្យកាន់តែប្រសើរឡើងតាមរយៈរថយន្តកូនកាត់ (hybrids)។",
-      "brief_en": "Honda's new boss Mahito Shikama aims to restore 'youthfulness' at the struggling automaker. He stated that the company needs to strengthen its auto business. He also emphasized improving competitiveness through hybrid vehicles.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-10T23:49:01+00:00"
-    },
-    {
-      "key": "99798a0c8d",
-      "lang": "en",
-      "title": "China says it will aim for more balanced trade, as another Trump-Xi meet looms",
-      "outlets": 2,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "official": false,
-      "latest": "2026-12-10T13:38:53+00:00",
-      "first": "2026-12-10T13:38:53+00:00",
-      "refs": [
-        {
-          "source": "Straits Times – Asia",
-          "title": "China says it will aim for more balanced trade, as another Trump-Xi meet looms",
-          "link": "https://www.straitstimes.com/asia/china-says-it-will-aim-for-more-balanced-trade-as-another-trump-xi-meet-looms",
-          "snip": "BEIJING, Dec 10 - China promised on Thursday to promote \\\"more balanced trade\\\" but signalled no major shifts in industrial policy, as President Xi Jinping and his US counterpart Donald Trump prepare to meet next week…"
-        },
-        {
-          "source": "CNA Asia",
-          "title": "China says it will aim for more balanced trade, as another Trump-Xi meet looms",
-          "link": "https://www.channelnewsasia.com/east-asia/china-boost-imports-consumption-central-economic-work-conference-6699816",
-          "snip": "While promising to \"appropriately expand imports to promote balanced trade development\", Beijing showed no signs it was planning to ease back from throwing the bulk of its resources at the industrial complex and…"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": true,
-      "title_km": "ចិនសន្យាជំរុញពាណិជ្ជកម្មឱ្យមានតុល្យភាព មុនជំនួបរវាងលោក Xi Jinping និងលោក Trump",
-      "title_en": "China Promises Balanced Trade Ahead of Xi-Trump Meeting",
-      "brief_km": "ប្រទេសចិនបានសន្យាកាលពីថ្ងៃព្រហស្បតិ៍ថា ខ្លួននឹងពង្រីកការនាំចូលក្នុងកម្រិតសមស្រប ដើម្បីជំរុញការអភិវឌ្ឍពាណិជ្ជកម្មឱ្យមានតុល្យភាពជាងមុន។ ប្រធានាធិបតីចិន Xi Jinping និងប្រធានាធិបតីអាមេរិក Donald Trump កំពុងរៀបចំជួបគ្នានៅសប្តាហ៍ក្រោយ ដើម្បីគ្រប់គ្រងភាពតានតឹងដែលកំពុងកើនឡើង។ ទោះជាយ៉ាងណា ទីក្រុងប៉េកាំងមិនបានបង្ហាញសញ្ញានៃការផ្លាស់ប្តូរធំដុំនៅក្នុងគោលនយោបាយឧស្សាហកម្មរបស់ខ្លួននោះទេ។ ប្រទេសនេះក៏មិនបានបង្ហាញសញ្ញានៃការកាត់បន្ថយការផ្តល់ធនធានភាគច្រើនលើការវិនិយោគហេដ្ឋារចនាសម្ព័ន្ធ និងផ្នែកឧស្សាហកម្មនោះដែរ។",
-      "brief_en": "China promised on Thursday to appropriately expand imports to promote more balanced trade development. Chinese President Xi Jinping and US President Donald Trump are preparing to meet next week to manage growing tensions. However, Beijing signalled no major shifts in its industrial policy. It showed no signs of easing back from throwing the bulk of its resources at infrastructure investment and the industrial complex.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_tried": 5,
-      "photo_words": "cargo container ship",
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1724597500306-a4cbb7d1324e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OXx8Y2FyZ28lMjBjb250YWluZXIlMjBzaGlwfGVufDF8MHx8fDE3OTY2Nzc2MTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/an-aerial-view-of-a-cargo-ship-in-the-ocean-0A7YwYhZhWw?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Bent Van Aeken",
-        "author_page": "https://unsplash.com/@bentje?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "An aerial view of a cargo ship in the ocean",
-        "kind": "topic",
-        "words": "cargo container ship",
-        "v": 5
-      },
-      "published": "2026-12-11T07:50:43+00:00"
     }
   ],
-  "new": 1
+  "new": 4
 }
