@@ -1510,3 +1510,9 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - LinkedIn never tells its height: `/api/li` reads the post's parts, `liSize` works the height out. Tall pictures show whole (LinkedIn cuts them at 400 px).
 - LinkedIn refuses (deleted, not public, embedding off) → the short line. A LinkedIn post counts as a social post in the Pages' traffic light.
 - Check: workflow "Facebook box probe", input `video` = linkedin (real LinkedIn, computer + phones); server/test/fb.test.mjs.
+
+### 24 Dec 2026, 14:38 — LinkedIn on tablet and laptop (Mak, 2 videos): full width; never blank after turning or zooming
+- A LinkedIn post fills the whole width of its card on every screen (tall pictures whole, so their words are larger). No scrollbar inside the card.
+- Turning the tablet or zooming the browser must never blank or reload a card (`refit`): LinkedIn only gets its new size, Telegram/Instagram/X/Threads
+  keep their frame; a Facebook post is drawn again only if its own width changes, when the reader comes near. (Before: every card was redrawn as Facebook.)
+- Check before publishing any embed change: workflow "Facebook box probe", `video` = linkedin → laptop zoom, tablet turn, phone turn, "RESULT 0 bad".
