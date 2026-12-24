@@ -10,7 +10,7 @@ with sync_playwright() as p:
     for name, sizes in {"tablet": [(800, 1280), (1280, 800), (800, 1280)], "laptop": [(1500, 900), (3000, 1800), (1100, 700)]}.items():
         pg = b.new_context(viewport={"width": sizes[0][0], "height": sizes[0][1]}, locale="km-KH").new_page(); pg.goto("https://taprom.com/?shot=1", wait_until="load"); pg.wait_for_timeout(4000)
         for k in range(40):
-            pg.mouse.wheel(0, 1500); pg.wait_for_timeout(700)
+            pg.evaluate("scrollBy(0,1500)"); pg.wait_for_timeout(700)
         for i in ids:
             if pg.evaluate("i=>{const e=document.getElementById('ec-'+i);e&&e.scrollIntoView({block:'center'});return !!e}", i): pg.wait_for_timeout(3500)
         for k, (W, H) in enumerate(sizes):
