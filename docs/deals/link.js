@@ -31,4 +31,6 @@ window.LinkPost=(()=>{const M={};
  let SDK=null;function sdk(){return SDK||(SDK=new Promise((ok,no)=>{if(window.FB)return ok(window.FB);const r=document.createElement("div");r.id="fb-root";document.body.prepend(r);window.fbAsyncInit=()=>{FB.init({xfbml:false,version:"v21.0"});ok(FB)};
   const s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src="https://connect.facebook.net/km_KH/sdk.js";s.onerror=()=>{SDK=null;no()};document.head.appendChild(s)}))}
  function fbPost(box,l,w){box.innerHTML=`<div class="fb-post" data-width="${w}" data-show-text="true"></div>`;box.firstChild.setAttribute("data-href",l);return sdk().then(F=>new Promise((ok,no)=>{const t=setTimeout(no,12000);F.XFBML.parse(box,()=>{const f=box.querySelector("iframe");if(f){clearTimeout(t);ok(f)}})}))}
- return {info,player,name,isVideo,isPost,fbPost}})();
+ // 24 Dec 22:41: the picture this device already knows, so a card is drawn WITH it (no blank box first)
+ const known=l=>{const s=yt(l)?{thumb:`https://i.ytimg.com/vi/${yt(l)}/hqdefault.jpg`}:saved(l);return (s&&s.thumb)||null};
+ return {known,info,player,name,isVideo,isPost,fbPost}})();

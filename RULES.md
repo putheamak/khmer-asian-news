@@ -1565,3 +1565,10 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Order form: «ត្រឡប់ទៅផ្សារថ្មី» on top, «បោះបង់ · មើលអ្វីផ្សេងទៀត» under the order button; what was typed is kept in that tab.
 - A placed order: the buyer cancels by himself (two taps) until the seller has agreed; the desk (and the seller, if already asked) is told.
 - Check: tools/local/check_invoice.py.
+
+### 24 Dec 2026, 22:41 — Phsar: the top picture was "shaken"; no install message seen (Mak)
+- A picture or playing video that is on the screen is NEVER thrown away by a redraw: only the words around it change (Phsar `sameMedia`, Home `data-k`).
+  A picture this device knows is drawn with the card. Header, card and card's length do not move when the fresh list or the account comes in.
+- Install message: where the browser offers no install window (nearly always: installed already) the message says to open it with «Open in app», or how to
+  install; once a day. Where it is not installed: at every visit, as before. It never covers the pen button, and hides while any window (writing, reading) is open.
+- Check: tools/local/check_steady.py (every screen frame).

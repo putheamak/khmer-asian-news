@@ -71,6 +71,9 @@ with sync_playwright() as p:
           "Firefox": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:140.0) Gecko/20100101 Firefox/140.0", "Chrome")}
     for n, (ua, word) in UA.items():
         c, _ = ctx(390, ua=ua, signed=False); g = c.new_page(); g.goto(O + "/"); g.wait_for_timeout(4500); g.locator(".insb .ib").click(); chk(f"install {n}: the steps", word in g.locator(".insb").inner_text(), g.locator(".insb .st").inner_text()[:90]); c.close()
-    c, _ = ctx(1500, signed=False); g = c.new_page(); g.goto(O + "/"); g.wait_for_timeout(4500); chk("Chrome where it is installed already: no message", g.locator(".insb").count() == 0); c.close()
+    # no install window from the browser = installed already (24 Dec 22:41): says so, with «Open in app», once a day
+    c, _ = ctx(1500, signed=False); g = c.new_page(); g.goto(O + "/"); g.wait_for_timeout(6500); X = g.locator(".insb"); chk("Chrome where it is installed already: says «Open in app»", X.count() == 1 and "Open in app" in X.inner_text() and X.locator(".ib").count() == 0)
+    if SHOTS: g.screenshot(path=f"{SHOTS}/inst_has.png")
+    X.locator(".ix").click(); g = c.new_page(); g.goto(O + "/deals/"); g.wait_for_timeout(6500); chk("… and not again the same day", g.locator(".insb").count() == 0); c.close()
     c, _ = ctx(1500, signed=False, init=BIP + ";const mm=matchMedia;window.matchMedia=q=>/standalone/.test(q)?{matches:true,addEventListener(){},addListener(){}}:mm.call(window,q)"); g = c.new_page(); g.goto(O + "/"); g.wait_for_timeout(4000); chk("inside the installed app: no message", g.locator(".insb").count() == 0); c.close()
 print("\nALL PASS" if not fails else f"\n{len(fails)} FAILED: {fails}"); sys.exit(bool(fails))
