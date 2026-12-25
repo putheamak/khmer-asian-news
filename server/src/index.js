@@ -3048,7 +3048,9 @@ async function askQuestion(req, env, me) {
     service = new Set([k]); return true;
   };
   // the light model sometimes stops in the middle of a sentence: ask once more
-  const cutOff = () => !again && !h.err && !/\n\s*NEXT/.test(full) && !/[។៕.!?)\]»"”:]\s*$/.test(full.trim()) && !!++again;
+  // …or puts Thai, Lao or Burmese letters into a Khmer word: the same (unless the person asked for those languages)
+  const FOREIGN = /[\u0e00-\u0eff\u1000-\u109f]/, cutOff = () => !again && !h.err && ((!/\n\s*NEXT/.test(full) && !/[។៕.!?)\]»"”:]\s*$/.test(full.trim()))
+    || (km && FOREIGN.test(full.split(/\n\s*NEXT/)[0]) && !FOREIGN.test(q) && !/ថៃ|ឡាវ|ភូមា|មីយ៉ាន់ម៉ា/.test(findQ))) && !!++again;
   const read = async (onPiece) => {
     if (h.err) return;
     for await (const p of askPieces(h)) { full += p; if (switchTo()) return "again"; if (onPiece) await onPiece(); }
@@ -3056,7 +3058,7 @@ async function askQuestion(req, env, me) {
   };
   const finish = async () => {
     let mode = (MODE.exec(full)?.[1] || "").toLowerCase(), ans = (full.split(/ANSWER:\s*/)[1] || "").split(/\n\s*NEXT:/)[0].trim();
-    const next = ((full.split(/\n\s*NEXT:/)[1] || "").match(/^\s*[-•*]\s*(.+)$/gm) || []).map((x) => tidy(x.replace(/^\s*[-•*]\s*/, "")).trim()).filter((x) => x.length > 3 && x.length < 140).slice(0, 3);
+    const next = ((full.split(/\n\s*NEXT:/)[1] || "").match(/^\s*[-•*]\s*(.+)$/gm) || []).map((x) => tidy(x.replace(/^\s*[-•*]\s*/, "")).trim()).filter((x) => x.length > 3 && x.length < 140 && !(km && FOREIGN.test(x))).slice(0, 3);
     const failed = !!h.err || !ans;
     order.length = 0;
     ans = tidy(renum(ans, mode === "sourced")).replace(/[ \t]+([.។,])/g, "$1").trim().slice(0, 5000);
