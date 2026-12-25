@@ -1,0 +1,11 @@
+name: Ask raw text on the free key (reads only)
+on: { workflow_dispatch: { inputs: { models: { description: "models", default: "gemini-3.5-flash-lite" } } } }
+permissions: { contents: read }
+jobs:
+  raw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/ask_raw.mjs
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_FREE_KEY }}", MODELS: "${{ inputs.models }}" }
