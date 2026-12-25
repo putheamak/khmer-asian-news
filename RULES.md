@@ -1673,3 +1673,13 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Measured on the free key: light model gemini-3.5-flash-lite 42/46 general, 43/44 services, first words 1.7 s, weaker Khmer (sometimes Thai or
   Burmese letters). The better Flash models can hang (137 s): the light one starts after 3 s, first to write wins; a slow model rests 10 minutes (bot_settings "ask_models").
 - Before Ask opens to readers: decide again (Google may read free questions; readers in the EU, UK and Switzerland need the paid service).
+
+### 26 Dec 2026, 01:41 — Ask must never invent who a person is (Mak: "It worst")
+- Ask had called a real professor an actor, without a warning label, and promised to "remember". Now (`server/src/askpeople.js`): about a real person ONLY
+  sources speak: Mak's notes, authors in Cambodia Publications, Wikipedia (page with that name), OpenAlex (open index of research, free). No source → fixed
+  text "we do not guess"; the AI is not asked. Khmer names are matched to Latin author names by their consonants (no AI).
+- Never promise to remember. The label «ចម្លើយទូទៅពី AI» is missing only on small talk, writing/translating and calculations.
+- A Khmer answer with Thai, Vietnamese… letters is asked again once.
+- Every exam before publishing Ask has THREE files: `tools/ask_general.json`, `tools/ask_service.json`, `tools/ask_people.json`. Bad answers that Mak sends
+  become questions in these files.
+- 01:43 (Mak): "the logic of answering with the paid model was very good. How can we train it?" → advice given; the choice paid (with a monthly limit) or free is his.
