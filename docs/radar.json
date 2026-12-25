@@ -1,6 +1,372 @@
 {
-  "updated": "2026-12-25T07:48:56+00:00",
+  "updated": "2026-12-25T11:49:22+00:00",
   "stories": [
+    {
+      "key": "37dc7cd2a7",
+      "lang": "en",
+      "title": "Singapore set to charge Megaspeed over chip diversion",
+      "outlets": 8,
+      "topics": [
+        "invest"
+      ],
+      "countries": [
+        "singapore"
+      ],
+      "official": false,
+      "latest": "2026-12-25T11:13:00+00:00",
+      "first": "2026-12-21T13:25:00+00:00",
+      "refs": [
+        {
+          "source": "Semafor",
+          "title": "Singapore set to charge Megaspeed over chip diversion",
+          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNTHFGWWVoTUdfUlJkV1I5R3psRGY1a1gyZDB5cGxzbXRYTVlNUDd4bXRvNGNmYUhaTFVzbFR0Q3ZmeENBRDBXbVdEaE9fMW16MnhOWEF0THJTb0l6bHJWeHQxenZibzYzaUJQbzAtc0FjdlNWR3cweUZzRUJ5YlQ0ekVtdTRoT0lqZE9vZ3VJbkVzZU45MFNqZExvb1U?oc=5"
+        },
+        {
+          "source": "Koha Jone",
+          "title": "Charges against Megaspeed in Singapore over Nvidia chip case",
+          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxONkxtUVJTWmhxTnFDa0FhcU5NNHRSQlVIYmFScXJHMGdGTGpYeVNxN3FCYl9kdk9mQXNZc3JMNGtPSDJMQ3UxbHRKVDVrOURLLTBGTjR6Zk9MYkJXNDFnYUpQT01TUWpaaDVFNXBYREp2aHB2MEJpcVF0R3ljdjBsTjVGbw?oc=5"
+        },
+        {
+          "source": "Demokratis.co.id",
+          "title": "Singapore Expands Megaspeed Probe Over Chip Diversion Allegations",
+          "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9VWC10TVZhbkRjSE9KVzJhNFlFTGptVVlOOU9TLU80SjhGYTBwMDhjcFFYTG4tVFQzNVVYZjJEaGd4bjl5T3E5WGI5RTVERjRaNERKYXF1STgzdVRNWHV2Z3JseGRlaFY3UFo1N0F3?oc=5",
+          "weak": true
+        },
+        {
+          "source": "BigGo Finance",
+          "title": "Nvidia AI Chip Diversion Probe Widens: Singapore Adds Three Companies to Investigation, Megaspeed Next Steps Expected Within Days",
+          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB1eEZLTG91Z0RFc3p3UHdBaWs5UDN4dGY5RHg0cG0wUkNFc2h4MlhMVXpqalNIWVR3VjByeXBSZGdjZjExdUZRYk82bFh4NDRzeVFFbFVObW5udDU3VzNBdGd0aGVMbmxtSXNPYl9GM2MtUEFhZlE?oc=5",
+          "weak": true
+        },
+        {
+          "source": "Le Temps",
+          "title": "Singapore charges Megaspeed over suspected diversion of Nvidia AI chips to China",
+          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNV3FnR0pPMVhYVmJVMkUyRVRQN2lnWVhBYjc4YkZXSldJWFdHTFZBdjRGdUhzVGxQSTczWWNueGtQTGg4UHV4djZuY0hyTVFKR2NmcXF3ZlFWS2hjTzdEeFZUZ3pDU0pIVkl4N01qc3ByT3BseFZzcU9XdTh1ay1ZbnlXMmZqdHkxTFJSd3pMYV9iZkhpdHlJTkpIWDJFaVVfYUZVQk5YcjAwQnEtSW93a0hB?oc=5"
+        },
+        {
+          "source": "PrimeXBT",
+          "title": "Singapore to bring two criminal-proceeds charges against cloud firm Megaspeed",
+          "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOTkJUX2pwaVRaSGIzM1paY0pPU2FkMzhnYW42M2Q5NEV4eW9fVE1TdlpWZGN5dmFZM0ZMaHlLNU1jTUFZaHhkRDdrcF84cDVxZnk1MlJIREtOZ3dpT0dMMnJLY0UxdmZXeDBVQml1NzBZVFFMaEJObHE4NVFiVm9DMmZsMTdRVmxjNHZLVE5RZk96ajZHbTVlVVlaWFVsRjd4cGNZRFRQNA?oc=5"
+        },
+        {
+          "source": "The New York Times",
+          "title": "Singapore to Bring Criminal Charges Against Megaspeed",
+          "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOak1MdzJEdVFJU0t2Y0tGSDNTR3gzMEhQUUVJN296OGtsSUdwT0pmQXZVdlRwMkoxRmJqTWZyRURiYm04NEpGSnIxTF9RWXRxRVN3MURuMnZmLURReGFGeEp6WGxlckE4dWxOWVJhYTJONE45Z1djQzV6cTd0UzBPQQ?oc=5"
+        },
+        {
+          "source": "TNGlobal",
+          "title": "Singapore widens Megaspeed chip investigation",
+          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQby1RcTU2SV93WEhMSVNnUV9HQURIdGRFckNXWjJOUVRzMTQ3Q2Iwd0ZNWHZtamowSlJTMjB3V1RHbkQ2VTQ5TXl2czM5VjJyRXFzdWZnaXdGWWJHSVBFSDExX2pLS2RvMFNwSzJyX1ppT1lNLUdKSFloaVhTUkVpN1BkRGk5MkMwWXF5eEZtZF9WZ1Z6NEE?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "merged": [
+        "94775e4122",
+        "9733f52ace",
+        "fcb1be6b10"
+      ],
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1762163516269-3c143e04175c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8M3x8ZGF0YSUyMGNlbnRlciUyMHNlcnZlcnN8ZW58MXwwfHx8MTc5NzYzODI3NXww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/server-rack-with-blinking-green-lights-VHmBX7FnXw0?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Domaintechnik",
+        "author_page": "https://unsplash.com/@fslfsl?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "Server rack with blinking green lights",
+        "kind": "topic",
+        "words": "data center servers",
+        "v": 5
+      },
+      "photo_words": "data center servers",
+      "photo_tried": 5,
+      "title_km": "ប្រទេសសិង្ហបុរីពង្រីកការស៊ើបអង្កេតលើក្រុមហ៊ុន Megaspeed និងបន្ថែមក្រុមហ៊ុន ៣ ផ្សេងទៀត",
+      "title_en": "Singapore Widens Investigation Into Megaspeed and Adds Three Other Firms",
+      "brief_km": "ប្រទេសសិង្ហបុរីបានពង្រីកការស៊ើបអង្កេតលើក្រុមហ៊ុន Megaspeed (ក្រុមហ៊ុនដែលមានមូលដ្ឋាននៅប្រទេសសិង្ហបុរី) ដោយបានរាប់បញ្ចូលក្រុមហ៊ុនចំនួន ៣ ផ្សេងទៀតទៅក្នុងការស៊ើបអង្កេតនេះ។ Nvidia គឺជាក្រុមហ៊ុនបច្ចេកវិទ្យាសហរដ្ឋអាមេរិកដែលរចនាបន្ទះឈីបបញ្ញាសិប្បនិម្មិត។ ការស៊ើបអង្កេតនេះបានធ្វើឡើងបន្ទាប់ពីសហរដ្ឋអាមេរិកបានពង្រីកបញ្ជីខ្មៅ ពាក់ព័ន្ធនឹងអាស្រូវនៃការបង្វែរទិសដៅបន្ទះឈីបបញ្ញាសិប្បនិម្មិតរបស់ក្រុមហ៊ុន Nvidia។ អាជ្ញាធរបានតែងតាំងអ្នកទូទាត់បញ្ជីជើងចាស់លោក Nicky Tan ជាអធិការដើម្បីដឹកនាំការស៊ើបអង្កេតលើក្រុមហ៊ុន Megaspeed និងក្រុមហ៊ុន ៣ ផ្សេងទៀតនោះ។ ជំហានបន្ទាប់ពាក់ព័ន្ធនឹងក្រុមហ៊ុន Megaspeed ត្រូវបានរំពឹងថានឹងកើតឡើងក្នុងរយៈពេលប៉ុន្មានថ្ងៃខាងមុខ។",
+      "brief_en": "Singapore has widened its investigation into Megaspeed (a Singapore-based company) by adding three more firms to the inquiry. Nvidia is an American technology company that designs artificial intelligence chips. The move follows an expansion of a U.S. blacklist involving an alleged Nvidia artificial intelligence chip diversion scandal. Authorities appointed veteran liquidator Nicky Tan as an inspector to lead the investigation into Megaspeed and the three other companies. Next steps regarding Megaspeed are expected within days.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-21T23:48:56+00:00"
+    },
+    {
+      "key": "c32c7ebb09",
+      "lang": "en",
+      "title": "Volkswagen Exports China-Developed NEV for First Time, Extended-Range SUV First to Enter Vietnam",
+      "outlets": 2,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "vietnam"
+      ],
+      "official": false,
+      "latest": "2026-12-25T10:31:23+00:00",
+      "first": "2026-12-25T10:31:23+00:00",
+      "refs": [
+        {
+          "source": "Gasgoo",
+          "title": "Volkswagen Exports China-Developed NEV for First Time, Extended-Range SUV First to Enter Vietnam",
+          "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQWUgwZEZPVWRvOEt4NDFTOTdxMEVnWWx6aFhJRmpkYl8tSVRRNF9nVVRDUnRjTHhLZTV0TEVsQXhLSkRTUTR2OVpmSm5qMDM3bWg1MDJiMUlZdTVwS1FVUXhhOWZuV0pVbkhXeEVEZUgxcnRKS01hWlFpWEl2Zk1fRjlrcVByQ3h5Q0EwOFRjLWRaeTdCc3B1ZHU2NVNYZmpHdnhBZFc3V0dWQjdZa1J5SDZwUjJ6OWVZcFpsOGs3VmNYZEU4N2d6RXpFXzV5WFZrdTV6RjNiTVNSVjQ1c0ZTeFFuMDFXM2VPTkdTM1JB?oc=5"
+        },
+        {
+          "source": "CnEVPost",
+          "title": "VW exports China-developed NEV for first time as ID. ERA 9X hits Vietnam",
+          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNWWtjNWE0VlcwcmxTZEotdklXTWJoNS0tQWx6c0lyS2hVY2o1b2xZWVl1OVBpdDZJVXFvWWV6aDBOb2p3TnRwdndscTBaNjU1OGNRQXJMaW5WOUJxWjl4Y1VZZWxKMUtjN1hMRkRsU2w2eHlTWjdXZ2pUVWZES2pzblNnMA?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "bg_km": "Volkswagen គឺជាក្រុមហ៊ុនផលិតរថយន្តដ៏ធំមួយរបស់ប្រទេសអាល្លឺម៉ង់។",
+      "bg_en": "Volkswagen is a major German automotive manufacturing company.",
+      "title_km": "ក្រុមហ៊ុន Volkswagen នាំចេញយានយន្តថាមពលថ្មីអភិវឌ្ឍនៅចិនជាលើកដំបូងទៅកាន់ប្រទេសវៀតណាម",
+      "title_en": "Volkswagen Exports China-Developed NEV for First Time to Vietnam",
+      "brief_km": "ក្រុមហ៊ុន Volkswagen បាននាំចេញយានយន្តថាមពលថ្មី (NEV) ដែលអភិវឌ្ឍនៅប្រទេសចិនជាលើកដំបូងបង្អស់។ Volkswagen គឺជាក្រុមហ៊ុនផលិតរថយន្តដ៏ធំមួយរបស់ប្រទេសអាល្លឺម៉ង់។ រថយន្តដែលបាននាំចេញនេះ គឺជាប្រភេទ SUV ពង្រីកចម្ងាយបើកបរដែលមានឈ្មោះថា ID. ERA 9X។ ប្រទេសវៀតណាម គឺជាទីផ្សារដំបូងគេបង្អស់ដែលទទួលបានម៉ូដែលរថយន្តនេះ។ ប្រទេសវៀតណាម គឺជាសមាជិកអាស៊ាន ដូច្នេះការនាំចេញនេះអាចបង្កើនវត្តមានយានយន្តថាមពលថ្មីរបស់ Volkswagen នៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
+      "brief_en": "Volkswagen has exported a China-developed New Energy Vehicle for the first time. Volkswagen is a major German automotive manufacturing company. The exported model is an extended-range SUV named ID. ERA 9X. Vietnam is the first market to receive this vehicle. As Vietnam is an ASEAN member, this move may expand the presence of Volkswagen's New Energy Vehicles in Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "electric car suv",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1698883157078-b7032ec657db?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8ZWxlY3RyaWMlMjBjYXIlMjBzdXZ8ZW58MXwwfHx8MTc5ODE5OTgyOXww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/an-electric-car-parked-in-front-of-a-building-1EIgsXTsFzo?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Hyundai Motor Group",
+        "author_page": "https://unsplash.com/@hyundaimotorgroup?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "an electric car parked in front of a building",
+        "kind": "topic",
+        "words": "electric car suv",
+        "v": 5
+      },
+      "published": "2026-12-25T11:49:22+00:00"
+    },
+    {
+      "key": "a5cfe75a46",
+      "lang": "en",
+      "title": "Cambodia caps bank transfers at $500 after hackers raid accounts",
+      "outlets": 4,
+      "topics": [
+        "useful"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "official": false,
+      "latest": "2026-12-25T10:25:31+00:00",
+      "first": "2026-12-25T05:10:00+00:00",
+      "refs": [
+        {
+          "source": "Thaiger",
+          "title": "Cambodia caps bank transfers at $500 after hackers raid accounts",
+          "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5jUUExRkE4dFpVREhycDcyV3kwSl9FVDV1RjdsZm54T1NoUnV4elRMYldwSEx3bllwT0R5MEI2M0RMX2Z1SkE1RkRvSGx0akIzdVgzVGx3Q3BqaFdUNFQ0aUhJOFl0MnVVVkxLYWU0d1dZUzBraktjUzlKdElMdw?oc=5"
+        },
+        {
+          "source": "Nation Thailand",
+          "title": "Cambodia caps QR transfers between banks after cyberattacks",
+          "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1RZVdKS3d5OFlhVU82VGhldFJGQURHYk1lTFI4UW1BMUpOaS1ZdGhTWlZ1U05zU0hiZ1F0VWpwUFcxUHFtanNiX2lBVFdCSkg1NkJXcHFVMFZPa1ExSlBzTlJuZ1JReEJ6bHpod19TbS1XQQ?oc=5"
+        },
+        {
+          "source": "Crypto Briefing",
+          "title": "Cambodia caps cross-bank transfers at $500 after hackers hit several banks",
+          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1FSjZoV3gtdzV3TjNoMWQydzJHUEI2NzlCbWU3d0ducm9jVzRyclQ3TVVicklzYlh1YUdEeTdXYVVfWXVrYS1mNS1ZV1RWTnRvd2JaOU9xSDRWajdZM2FKc0EzQlFITWEtWkI4YXd5N05OSWZyNFE?oc=5"
+        },
+        {
+          "source": "Phnom Penh Post",
+          "title": "Breaking: National Bank caps cross-bank QR transfers at $500 per transaction",
+          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQS0RnNWw5MkIyeVF3ZFJBX2JJTGxsZFBaMXh1UjdJbHlRSXQtajVzS3o2NGtWTi0td2VyTF9leGdGSi10czBpM0VlNlVURl93TDhxTEpvZ0dzdUF1aDhMejlaeTVneVhoRjY3eDJRSExZMlIyMUdmakYxV0h5MUthNlBUMmY0NGttMWk4Y0hlcFdEMGVKN0F3RU5yS0t1M3lRbWpadlhlc0ppeXdvVFNJd3VpMm5uM24y?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "cambodia",
+      "global": false,
+      "merged": [
+        "26212dab3c"
+      ],
+      "photo_words": "none",
+      "photo_tried": 5,
+      "title_km": "ធនាគារជាតិនៃកម្ពុជា កំណត់ពិដានការផ្ទេរប្រាក់តាម QR ឆ្លងធនាគារត្រឹម ៥០០ ដុល្លារ ក្រោយរងការវាយប្រហារតាមបណ្តាញសាយប័រ",
+      "title_en": "National Bank of Cambodia Caps Cross-Bank QR Transfers at $500 After Cyberattacks",
+      "brief_km": "ធនាគារជាតិនៃកម្ពុជា បានដាក់ចេញនូវការកម្រិតថ្មីលើការផ្ទេរប្រាក់តាម QR ឆ្លងធនាគារ។ ធនាគារជាតិនៃកម្ពុជា គឺជាធនាគារកណ្តាលរបស់ប្រទេសកម្ពុជា។ អតិថិជនធនាគារអាចផ្ទេរប្រាក់ឆ្លងធនាគារបានអតិបរមាត្រឹម ៥០០ ដុល្លារប៉ុណ្ណោះក្នុងមួយប្រតិបត្តិការ។ វិធានការនេះត្រូវបានធ្វើឡើងបន្ទាប់ពីក្រុមហេគឃ័របានវាយប្រហារតាមបណ្តាញសាយប័រលើធនាគារជាច្រើន។",
+      "brief_en": "The National Bank of Cambodia has introduced a new limit on cross-bank QR code transfers. The National Bank of Cambodia is the central bank of Cambodia. Bank users can now transfer a maximum of $500 per transaction when sending money between different banks. The restriction comes after hackers targeted several banks in cyberattacks.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-25T07:48:56+00:00"
+    },
+    {
+      "key": "21800c94f5",
+      "lang": "en",
+      "title": "Singapore consumers report over $3M in losses from True fitness chains' closure",
+      "outlets": 2,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "singapore"
+      ],
+      "official": false,
+      "latest": "2026-12-25T08:21:36+00:00",
+      "first": "2026-12-25T08:21:36+00:00",
+      "refs": [
+        {
+          "source": "VnExpress – Business",
+          "title": "Singapore consumers report over $3M in losses from True fitness chains' closure",
+          "link": "https://e.vnexpress.net/news/business/companies/singapore-consumers-report-over-3m-in-losses-from-true-fitness-chains-closure-5160085.html",
+          "snip": "The abrupt closure of fitness and yoga centers under the True Singapore Group has prompted 1,595 consumer complaints, with reported prepayment losses exceeding S$3.97 million (US$3.06 million)."
+        },
+        {
+          "source": "Straits Times – Business",
+          "title": "True Fitness, True Yoga closures: Nearly 1,600 complaints, close to $4m in prepayment losses",
+          "link": "https://www.straitstimes.com/business/true-fitness-true-yoga-closures-nearly-1600-complaints-close-to-4m-in-prepayment-losses",
+          "snip": "CASE got 1,595 complaints against True Fitness, True Yoga, TFX and Yoga Edition from Sept 10 to Dec 21."
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "title_km": "អ្នកប្រើប្រាស់នៅសិង្ហបុរីរាយការណ៍ពីការខាតបង់ប្រាក់ជាង ៣ លានដុល្លារ ដោយសារការបិទមជ្ឈមណ្ឌលហាត់ប្រាណ True",
+      "title_en": "Singapore consumers report over $3M in losses following True fitness chain closures",
+      "brief_km": "ការបិទទ្វារភ្លាមៗនៃមជ្ឈមណ្ឌលហាត់ប្រាណ និងយោគៈ ក្រោមក្រុមហ៊ុន True Singapore Group ក្នុងប្រទេសសិង្ហបុរី បាននាំឱ្យមានពាក្យបណ្តឹងពីអ្នកប្រើប្រាស់ចំនួន ១,៥៩៥ ករណី ចាប់ពីថ្ងៃទី១០ ខែកញ្ញា ដល់ថ្ងៃទី២១ ខែធ្នូ។ បណ្តឹងទាំងនោះពាក់ព័ន្ធនឹងមជ្ឈមណ្ឌល True Fitness, True Yoga, TFX និង Yoga Edition។ អ្នកប្រើប្រាស់ដែលរងផលប៉ះពាល់បានរាយការណ៍ពីការបាត់បង់ប្រាក់បង់មុនសរុបលើសពី ៣,៩៧ លានដុល្លារសិង្ហបុរី (៣,០៦ លានដុល្លារអាមេរិក)។",
+      "brief_en": "The abrupt closure of fitness and yoga centres under True Singapore Group in Singapore prompted 1,595 consumer complaints from Sept 10 to Dec 21. The complaints involve centres under True Fitness, True Yoga, TFX, and Yoga Edition. Affected consumers reported total prepayment losses exceeding S$3.97 million (US$3.06 million).",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "gym fitness equipment",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1570829460005-c840387bb1ca?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Nnx8Z3ltJTIwZml0bmVzcyUyMGVxdWlwbWVudHxlbnwxfDB8fHwxNzk4MTk5ODE1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/interior-of-gym-2mz9IKab7DE?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Rodrigo S",
+        "author_page": "https://unsplash.com/@rodrisars?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "interior of gym",
+        "kind": "topic",
+        "words": "gym fitness equipment",
+        "v": 5
+      },
+      "published": "2026-12-25T11:49:22+00:00"
+    },
+    {
+      "key": "f467d9aa1e",
+      "lang": "en",
+      "title": "Trump to Sign Bill Tightening US Chip Exports to China",
+      "outlets": 7,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-25T07:32:06+00:00",
+      "first": "2026-12-21T09:21:32+00:00",
+      "refs": [
+        {
+          "source": "Tempo.co English",
+          "title": "Trump to Sign Bill Tightening US Chip Exports to China",
+          "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOOWcwaEVYSXQ4d0Zpal9UanRqdTJxam5VT3BPUmxLaDFDTVJrbHJ5VzJhcHJQUU4ySnBKWnFxMkdfaVBLSEhPZGl4cnBBcFQ2cmZkTHI0S2VnTXFveEloV0RoX2pkeHVkMEhfRm5HdV90UWZBa2g0dm9EalFhMEZRcFdDc1Y3WHM1OFR6UklGcHQ?oc=5"
+        },
+        {
+          "source": "The Jakarta Post",
+          "title": "Trump says will not veto US chip export control bill",
+          "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNckE3bGViMHl0MF9EejNmWGtDYmpaNzhwdTByTTA0Z1NaN3NOcEZPVXFZT18wdHhlWGdXeFhvcjdXNlVNTGthOTExVGhkeHNLNHdWUWJBN1ZKRm04ZmREVFFacGc0Y3FRZFhuM3ZmLXRINjFNcGRmY01JMWdSYUM1b0t6M2dsbEdWTHdkcWl2LVdDM3cwaUNVSFgtMURlOGw2bktnM0Rma1NRYW0taUdQT1VRU24xUUVhLUNqTnlLQVVFYXhLckgxQ2p3WVJsMUlpd2pody14RFlKa1k?oc=5"
+        },
+        {
+          "source": "Khmer Times",
+          "title": "Asian markets split as Trump weighs chip bill veto",
+          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPOXZCTnBZNU53UkVlWUtFbXhiVkJPeUZ6M2RQSnVQeWJnWXVkVzhnUlZUdkFwYkl5dGpaV0RnVW9tQlVmWE8weW9ETldhc2dTVnNJRlRoTlMtUnAyS0pjSVg0WExqdk9NNzJVNUJkMU0wSm9CSDc5RERxLVV2ZkVaRkFMWDBDb1F2cHFTNTNWazl5SXIy?oc=5"
+        },
+        {
+          "source": "Straits Times – Asia",
+          "title": "China threatens countermeasures over US chip export Bill as allies object",
+          "link": "https://www.straitstimes.com/asia/east-asia/china-calls-new-us-chip-export-restrictions-egregious",
+          "snip": "The package awaits Trump’s verdict, while the EU and Netherlands oppose its reach beyond US borders."
+        },
+        {
+          "source": "CNA",
+          "title": "US lawmakers have passed a major bill aimed at tightening export controls on semiconductor chips crucial to AI technology.",
+          "link": "https://t.me/cnalatest/23633",
+          "snip": "China vows to take “resolute measures” if the legislation becomes law. https://cna.asia/4DiYY9m"
+        },
+        {
+          "source": "Bangkok Post – Business",
+          "title": "US lawmakers pass chip export restrictions aimed at China",
+          "link": "https://www.bangkokpost.com/business/general/3376889/us-lawmakers-pass-chip-export-restrictions-aimed-at-china",
+          "snip": "WASHINGTON - US lawmakers unanimously passed a major bill on Monday aimed at tightening export controls on semiconductor chips crucial to AI technology, with Beijing vowing to take \"resolute measures\" if the legislation…"
+        },
+        {
+          "source": "Yahoo Finance Singapore",
+          "title": "Singapore Shares Close Higher as Donald Trump Voices Concerns Over Chip Export Bill",
+          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOQU9ZNENMelkzbTVNMkxWcDJUbUJjSmJlWUtDaVhPUFRMcE0tanV6d2YyOEtNSFRwdlA0SGpacVdTWW5PcGhjSHFsR0s4M0s2aG9VYlVHTlQ1clUyVjJ2NHdDWWtvUklXOTdhQUUzZElNQWJPMTlFNlFwVjY3MWVQc21fLVRFY3ltaHowWkVn?oc=5",
+          "weak": true
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": true,
+      "merged": [
+        "2628fcbf66",
+        "2843cace8c",
+        "7dc6f84825",
+        "aa5d218235"
+      ],
+      "updated": "2026-12-25T07:32:06+00:00",
+      "photo_words": "none",
+      "photo_tried": 5,
+      "title_km": "ព្រឹទ្ធសភាអាមេរិកអនុម័តច្បាប់ត្រួតពិនិត្យការនាំចេញ ចំពេលមានការបារម្ភពាក់ព័ន្ធនឹងក្រុមហ៊ុន Nvidia",
+      "title_en": "US Senate Passes Export-Control Legislation Amid Nvidia Concerns",
+      "brief_km": "ព្រឹទ្ធសភាអាមេរិកបានអនុម័តច្បាប់ថ្មីមួយ។ ព្រឹទ្ធសភាអាមេរិក គឺជាសភាជាន់ខ្ពស់នៃរដ្ឋសភាសហរដ្ឋអាមេរិក។ ច្បាប់នេះផ្តោតលើការត្រួតពិនិត្យការនាំចេញ។ ការអនុម័តនេះបានធ្វើឡើង ចំពេលមានការព្រួយបារម្ភពាក់ព័ន្ធនឹងក្រុមហ៊ុន Nvidia (ក្រុមហ៊ុនបច្ចេកវិទ្យារបស់អាមេរិក)។",
+      "brief_en": "The US Senate has passed new legislation. The US Senate is the upper chamber of the United States Congress. The measure focuses on export controls. The approval comes amid concerns regarding Nvidia (a US technology firm).",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-21T11:49:16+00:00"
+    },
+    {
+      "key": "d15f490fb0",
+      "lang": "en",
+      "title": "Five US-sanctioned security firms struck off register",
+      "outlets": 2,
+      "topics": [
+        "useful",
+        "invest"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-25T07:26:31+00:00",
+      "first": "2026-12-24T17:33:22+00:00",
+      "refs": [
+        {
+          "source": "Khmer Times",
+          "title": "Five US-sanctioned security firms struck off register",
+          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQMGxMVFkwUlkyS1d2M0dlR2lpUnNsSnJuOEVCNFdWbWlZSlFoWWdFOEVIeWVtYkpJMjNiQWJzYi13ejB5Yy1faDg2RFhmTC14U0hWWWVvM3ZPQ2E5azhwZGZfRU96TFZEX0V1U1p5RE9GSC1QN1V3MlZLcjQzRGVIU3loQWtFaTlmdWs4ZEwwMnRPeDlZa2NQeQ?oc=5"
+        },
+        {
+          "source": "Kiripost",
+          "title": "Authorities Revoke Licences of Five US-Sanctioned Security Firms Linked to Role in Supporting Online Scam Compounds",
+          "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOQS1zOXZqalhqWExnbWtTS2R3eVBHcy1MbEk1UTR5NE5ja09yekp6Qno5b25YdHh1ZEkydHNkVGJkUmFDT0ZEWWJPNTNZendMTjJtTXRNaFZkUXJkYWxIakdnWGh6RTkzMHNHSU1kaHVBRk50N2kwMUptanNPeTFQSlJVSHdyeC1fZDl1Mk5kUE1HcnkzTTNCSGlfMHRkT0JUalkyRDBPWWU5MjU2VWVlamxoUnFlYVpqQ3Q3YzVsT1R6QU1DTFBrcHBhUGx6bHZueG9JcTRMekRNREhMLUE?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "western",
+      "global": true,
+      "photo_words": "none",
+      "photo_tried": 5,
+      "title_km": "អាជ្ញាធរលុបអាជ្ញាបណ្ណក្រុមហ៊ុនសន្តិសុខចំនួន ៥ ដែលរងទណ្ឌកម្មពីសហរដ្ឋអាមេរិក",
+      "title_en": "Authorities Revoke Licences of Five US-Sanctioned Security Firms",
+      "brief_km": "អាជ្ញាធរបានលុបឈ្មោះក្រុមហ៊ុនសន្តិសុខចំនួន ៥ ចេញពីបញ្ជី និងបានលុបអាជ្ញាបណ្ណអាជីវកម្មរបស់ពួកគេ។ ក្រុមហ៊ុនសន្តិសុខទាំង ៥ នេះ ធ្លាប់ទទួលបានទណ្ឌកម្មពីសហរដ្ឋអាមេរិក។ ការចាត់វិធានការនេះធ្វើឡើងដោយសារក្រុមហ៊ុនទាំងនោះមានការពាក់ព័ន្ធនឹងតួនាទីគាំទ្រដល់មណ្ឌលឆបោកតាមអ៊ីនធឺណិត។",
+      "brief_en": "Authorities have revoked the licenses and struck five security firms off the business register. These five security companies had previously been sanctioned by the United States. The action follows findings linking the firms to a supporting role for online scam compounds.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-25T07:48:56+00:00"
+    },
     {
       "key": "ecee455d3a",
       "lang": "km",
@@ -38,6 +404,7 @@
       ],
       "region": "asia",
       "global": false,
+      "photo_words": "durian fruit harvest",
       "title_km": "ការនាំចេញទុរេនវៀតណាមបំបែកកំណត់ត្រាដល់ ៤,៣ ពាន់លានដុល្លារ ក្នុងរយៈពេល ១១ ខែ",
       "title_en": "Vietnam Durian Exports Reach Record $4.3 Billion in First 11 Months of 2026",
       "brief_km": "ប្រទេសវៀតណាមបាននាំចេញផ្លែទុរេនក្នុងតម្លៃ ៤,៣ ពាន់លានដុល្លារអាមេរិក នៅក្នុងរយៈពេល ១១ ខែដំបូងនៃឆ្នាំ ២០២៦។ ការនាំចេញនេះបានបំបែកកំណត់ត្រានាំចេញពេញមួយឆ្នាំរបស់ប្រទេស។ ទីផ្សារប្រទេសចិនបានស្រូបយកចំណែកធំបំផុតនៃការនាំចេញផ្លែទុរេនរបស់វៀតណាម។",
@@ -45,7 +412,6 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "photo_words": "durian fruit harvest",
       "published": "2026-12-25T07:48:56+00:00"
     },
     {
@@ -82,6 +448,8 @@
       "media": [],
       "region": "cambodia",
       "global": false,
+      "photo_words": "none",
+      "photo_tried": 5,
       "title_km": "អាជ្ញាធរកម្ពុជាបង្រ្កាបទីតាំងឆបោកតាមប្រព័ន្ធអ៊ីនធឺណិត និងឃាត់ខ្លួនជនបរទេសជាច្រើននាក់",
       "title_en": "Cambodian Authorities Raid Online Scam Operations, Arrest Foreign Suspects",
       "brief_km": "យោងតាមកាសែត Khmer Times អាជ្ញាធរបានចុះបង្ក្រាបទីតាំងសង្ស័យប្រតិបត្តិការឆបោកតាមប្រព័ន្ធអ៊ីនធឺណិតនៅក្នុងខណ្ឌចំការមន និងបានឃាត់ខ្លួនជនបរទេសចំនួន ៧៦ នាក់។ កាសែត The Business Standard បានរាយការណ៍ថា ជនជាតិបង់ក្លាដែសចំនួន ៦៧ នាក់ ត្រូវបានចាប់ខ្លួននៅក្នុងប្រតិបត្តិការបង្ក្រាបរបស់កម្ពុជាលើទីតាំងសង្ស័យឆបោកតាមប្រព័ន្ធអ៊ីនធឺណិត។ ដោយឡែក កាសែត Free Malaysia Today បានរាយការណ៍ថា កម្ពុជាបានចុះបង្ក្រាបទីតាំងឆបោកតាមប្រព័ន្ធអ៊ីនធឺណិតចំនួន ១,០១៨ កន្លែង និងបានឃាត់ខ្លួនជនសង្ស័យចំនួន ៣២,៦៥០ នាក់។",
@@ -89,15 +457,13 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "photo_words": "none",
-      "photo_tried": 5,
       "published": "2026-12-25T07:48:56+00:00"
     },
     {
       "key": "122489034f",
       "lang": "en",
       "title": "Thai November exports rise 29.7% on year, highest growth in over 5 years",
-      "outlets": 2,
+      "outlets": 4,
       "topics": [
         "economy"
       ],
@@ -105,7 +471,7 @@
         "thailand"
       ],
       "official": false,
-      "latest": "2026-12-25T05:40:19+00:00",
+      "latest": "2026-12-25T07:55:49+00:00",
       "first": "2026-12-25T05:40:19+00:00",
       "refs": [
         {
@@ -117,22 +483,21 @@
           "source": "Bangkok Post",
           "title": "Thai November exports rise 29.7% on year, highest growth in over 5 years",
           "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPZktseFhtaTA5RVJudmRncXZDdlFJV1ExUk83amdIMDVoUlNaMGVZV3VwcF90eG9kRFNOdkFNNktwenpHb1lqNVowTTRpcEFoU1B1b3hhZ1htbU1qWEZiQTdWSFU3NGh3Q0JTVHVUbDlVUTNQeU1FdXFKWl9Fd0x3amRrYTFpbERpb0JCQk45S2E4N2ppeHhocXBiUTFla2hKZFhwX21Za3pndF9lVU1PdnMzUzhkWUlXTE5jb3QzRQ?oc=5"
+        },
+        {
+          "source": "kaohoon international",
+          "title": "Thailand’s November Exports Hit Record High on Electronics Boom",
+          "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9aaF9lcHRqT2hpOWtQcjAyTFlyMllnd1pwbTR5bUJvS0FNcUh0dlNCTFl2T0pMbDhkWkh6TWt0Z2U3MzJ2RGNDUU9TZmM0aEpNaHR6bVhsdkhGdE5iVW53WU5zMA?oc=5"
+        },
+        {
+          "source": "BusinessToday Malaysia",
+          "title": "Thailand Exports Hit 65-Month Growth High On AI, Electronics Demand",
+          "link": "https://news.google.com/rss/articles/CBMiwwJBVV95cUxQYTN3RzlMYnEtNUlGX1JScWsyUko1TTlBaU9jMXlteU1hdXpwVy1nQUJHSGxWdTVBRjdRUHBLZFM5alRGUEtRX1ZYcWpER2ZpS255WTdoeDA5SHhsQ0xHTFpQQ292X3Z4c3R6NU9Xd19CbWQwX29YQ2NBckNOT3hqVVZRR0FwYjl4aEJwY0wzZU9KLXlOal9QREVoQ1JReHVEZjVTMGc2NThxMHBuTGdYWUxEYWpnVzh4SGN2ejBaVmdrVTVGTnJlNl9xa00yclR0SllfNHlpN2FVR0VJUHVYV2pJVG9ZM2V0TGpCc2dCZ1pzTmhwYmRRYUdzRURoRkdXVTQ1YlQwMTIyalljUS1ZNktwazFKWjZ6bmdnb2xESVFLaVRsNXJPMkdoUmp5SmtaRnByVUgtaW1aZnFNQ2RvTGotZw?oc=5"
         }
       ],
       "media": [],
       "region": "asia",
       "global": false,
-      "bg_km": "ប្រទេសថៃ គឺជាប្រទេសដែលមានសេដ្ឋកិច្ចពឹងផ្អែកលើការនាំចេញធំជាងគេមួយក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
-      "bg_en": "Thailand is one of the largest export-oriented economies in Southeast Asia.",
-      "title_km": "ការនាំចេញរបស់ថៃក្នុងខែវិច្ឆិកាកើនឡើង 29.7% ដែលជាកំណើនខ្ពស់បំផុតក្នុងរយៈពេលជាង 5 ឆ្នាំ",
-      "title_en": "Thai November Exports Rise 29.7%, Highest Growth in Over 5 Years",
-      "brief_km": "ការនាំចេញរបស់ប្រទេសថៃនៅក្នុងខែវិច្ឆិកា បានកើនឡើង 29.7% បើធៀបនឹងរយៈពេលដូចគ្នាកាលពីឆ្នាំមុន។ ប្រទេសថៃ គឺជាប្រទេសដែលមានសេដ្ឋកិច្ចពឹងផ្អែកលើការនាំចេញធំជាងគេមួយក្នុងតំបន់អាស៊ីអាគ្នេយ៍។ ការកើនឡើងនេះ គឺជាអត្រាកំណើននៃពាណិជ្ជកម្មនាំចេញខ្ពស់បំផុតរបស់ប្រទេសនេះ ក្នុងរយៈពេលជាង 5 ឆ្នាំមកនេះ។ ដោយសារប្រទេសថៃជាសមាជិកអាស៊ាន ការផ្លាស់ប្តូរនៃប្រតិបត្តិការនាំចេញរបស់ថៃ អាចជះឥទ្ធិពលដល់សកម្មភាពពាណិជ្ជកម្មនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
-      "brief_en": "Thailand's exports in November increased by 29.7% compared to the same month last year. Thailand is one of the largest export-oriented economies in Southeast Asia. This increase marks the highest annual export growth rate recorded by the country in over 5 years. As Thailand is an ASEAN member state, changes in its export performance can affect trade activity across Southeast Asia.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "cargo port ship",
-      "photo_tried": 5,
       "photo": {
         "src": "https://images.unsplash.com/photo-1606185540834-d6e7483ee1a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8Y2FyZ28lMjBwb3J0JTIwc2hpcHxlbnwxfDB8fHwxNzk4MTg1NDExfDA&ixlib=rb-4.1.0&q=80&w=1080",
         "page": "https://unsplash.com/photos/red-and-blue-cargo-ship-on-body-of-water-during-daytime-NndKt2kF1L4?utm_source=khmer_asian_news&utm_medium=referral",
@@ -146,7 +511,20 @@
         "words": "cargo port ship",
         "v": 5
       },
-      "published": "2026-12-25T07:48:56+00:00"
+      "photo_words": "cargo port ship",
+      "photo_tried": 5,
+      "title_km": "ការនាំចេញរបស់ថៃក្នុងខែវិច្ឆិកាកើនឡើង 29.7% ដែលជាកំណើនខ្ពស់បំផុតក្នុងរយៈពេលជាង 5 ឆ្នាំ",
+      "title_en": "Thai November Exports Rise 29.7%, Highest Growth in Over 5 Years",
+      "brief_km": "ការនាំចេញរបស់ប្រទេសថៃនៅក្នុងខែវិច្ឆិកា បានកើនឡើង 29.7% បើធៀបនឹងរយៈពេលដូចគ្នាកាលពីឆ្នាំមុន។ ប្រទេសថៃ គឺជាប្រទេសដែលមានសេដ្ឋកិច្ចពឹងផ្អែកលើការនាំចេញធំជាងគេមួយក្នុងតំបន់អាស៊ីអាគ្នេយ៍។ ការកើនឡើងនេះ គឺជាអត្រាកំណើននៃពាណិជ្ជកម្មនាំចេញខ្ពស់បំផុតរបស់ប្រទេសនេះ ក្នុងរយៈពេលជាង 5 ឆ្នាំមកនេះ។ ដោយសារប្រទេសថៃជាសមាជិកអាស៊ាន ការផ្លាស់ប្តូរនៃប្រតិបត្តិការនាំចេញរបស់ថៃ អាចជះឥទ្ធិពលដល់សកម្មភាពពាណិជ្ជកម្មនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
+      "brief_en": "Thailand's exports in November increased by 29.7% compared to the same month last year. Thailand is one of the largest export-oriented economies in Southeast Asia. This increase marks the highest annual export growth rate recorded by the country in over 5 years. As Thailand is an ASEAN member state, changes in its export performance can affect trade activity across Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-25T07:48:56+00:00",
+      "merged": [
+        "3f015cc3a7"
+      ],
+      "updated": "2026-12-25T07:55:49+00:00"
     },
     {
       "key": "373235331d",
@@ -198,53 +576,6 @@
         "words": "condominium building",
         "v": 5
       },
-      "published": "2026-12-25T07:48:56+00:00"
-    },
-    {
-      "key": "a5cfe75a46",
-      "lang": "en",
-      "title": "Cambodia caps QR transfers between banks after cyberattacks",
-      "outlets": 3,
-      "topics": [
-        "useful"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "official": false,
-      "latest": "2026-12-25T05:10:00+00:00",
-      "first": "2026-12-25T05:10:00+00:00",
-      "refs": [
-        {
-          "source": "Nation Thailand",
-          "title": "Cambodia caps QR transfers between banks after cyberattacks",
-          "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1RZVdKS3d5OFlhVU82VGhldFJGQURHYk1lTFI4UW1BMUpOaS1ZdGhTWlZ1U05zU0hiZ1F0VWpwUFcxUHFtanNiX2lBVFdCSkg1NkJXcHFVMFZPa1ExSlBzTlJuZ1JReEJ6bHpod19TbS1XQQ?oc=5"
-        },
-        {
-          "source": "Crypto Briefing",
-          "title": "Cambodia caps cross-bank transfers at $500 after hackers hit several banks",
-          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1FSjZoV3gtdzV3TjNoMWQydzJHUEI2NzlCbWU3d0ducm9jVzRyclQ3TVVicklzYlh1YUdEeTdXYVVfWXVrYS1mNS1ZV1RWTnRvd2JaOU9xSDRWajdZM2FKc0EzQlFITWEtWkI4YXd5N05OSWZyNFE?oc=5"
-        },
-        {
-          "source": "Phnom Penh Post",
-          "title": "Breaking: National Bank caps cross-bank QR transfers at $500 per transaction",
-          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQS0RnNWw5MkIyeVF3ZFJBX2JJTGxsZFBaMXh1UjdJbHlRSXQtajVzS3o2NGtWTi0td2VyTF9leGdGSi10czBpM0VlNlVURl93TDhxTEpvZ0dzdUF1aDhMejlaeTVneVhoRjY3eDJRSExZMlIyMUdmakYxV0h5MUthNlBUMmY0NGttMWk4Y0hlcFdEMGVKN0F3RU5yS0t1M3lRbWpadlhlc0ppeXdvVFNJd3VpMm5uM24y?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "cambodia",
-      "global": false,
-      "bg_km": "ធនាគារជាតិនៃកម្ពុជា គឺជាធនាគារកណ្តាលរបស់ប្រទេសកម្ពុជា។",
-      "bg_en": "The National Bank of Cambodia is the central bank of Cambodia.",
-      "title_km": "ធនាគារជាតិនៃកម្ពុជា កំណត់ពិដានការផ្ទេរប្រាក់តាម QR ឆ្លងធនាគារត្រឹម ៥០០ ដុល្លារ ក្រោយរងការវាយប្រហារតាមបណ្តាញសាយប័រ",
-      "title_en": "National Bank of Cambodia Caps Cross-Bank QR Transfers at $500 After Cyberattacks",
-      "brief_km": "ធនាគារជាតិនៃកម្ពុជា បានដាក់ចេញនូវការកម្រិតថ្មីលើការផ្ទេរប្រាក់តាម QR ឆ្លងធនាគារ។ ធនាគារជាតិនៃកម្ពុជា គឺជាធនាគារកណ្តាលរបស់ប្រទេសកម្ពុជា។ អតិថិជនធនាគារអាចផ្ទេរប្រាក់ឆ្លងធនាគារបានអតិបរមាត្រឹម ៥០០ ដុល្លារប៉ុណ្ណោះក្នុងមួយប្រតិបត្តិការ។ វិធានការនេះត្រូវបានធ្វើឡើងបន្ទាប់ពីក្រុមហេគឃ័របានវាយប្រហារតាមបណ្តាញសាយប័រលើធនាគារជាច្រើន។",
-      "brief_en": "The National Bank of Cambodia has introduced a new limit on cross-bank QR code transfers. The National Bank of Cambodia is the central bank of Cambodia. Bank users can now transfer a maximum of $500 per transaction when sending money between different banks. The restriction comes after hackers targeted several banks in cyberattacks.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "none",
-      "photo_tried": 5,
       "published": "2026-12-25T07:48:56+00:00"
     },
     {
@@ -301,6 +632,49 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-24T23:49:03+00:00"
+    },
+    {
+      "key": "bfedea4e09",
+      "lang": "en",
+      "title": "Japan's record budget rides tax windfall, but long-term fiscal risks loom",
+      "outlets": 2,
+      "topics": [
+        "economy",
+        "invest"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-25T04:03:00+00:00",
+      "first": "2026-12-25T04:03:00+00:00",
+      "refs": [
+        {
+          "source": "CNA Asia",
+          "title": "Japan's record budget rides tax windfall, but long-term fiscal risks loom",
+          "link": "https://www.channelnewsasia.com/east-asia/japan-cabinet-approves-record-937-billion-dollar-budget-6736641",
+          "snip": "The 151.7 trillion yen budget underscores Sanae Takaichi's push to spur growth through public investment, defence spending and temporary tax relief."
+        },
+        {
+          "source": "Straits Times – Asia",
+          "title": "Japan’s record $1.22 trillion budget rides tax windfall, but long-term fiscal risks loom",
+          "link": "https://www.straitstimes.com/asia/east-asia/japans-cabinet-approves-record-1-22-trillion-budget-raising-sustainability-questions",
+          "snip": "Budget underscores Takaichi’s push to spur growth through public investment, defence spending and temporary tax relief."
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": true,
+      "bg_km": "ថវិកាជាតិ គឺជាផែនការហិរញ្ញវត្ថុប្រចាំឆ្នាំដែលបង្ហាញពីប្រាក់ចំណូលរំពឹងទុក និងការចំណាយដែលបានស្នើឡើងរបស់រដ្ឋាភិបាល។",
+      "bg_en": "A national budget is an annual financial plan outlining a government's expected revenues and proposed expenditures.",
+      "title_km": "ជប៉ុនរៀបចំថវិកាជាតិកំណត់ត្រា ១៥១,៧ ទ្រីលានយ៉េន ចំពេលមានហានិភ័យសារពើពន្ធរយៈពេលវែង",
+      "title_en": "Japan Prepares Record 151.7 Trillion Yen Budget Amid Long-Term Fiscal Risks",
+      "brief_km": "ប្រទេសជប៉ុនបានរៀបចំថវិកាជាតិក្នុងទំហំទឹកប្រាក់កំណត់ត្រា ១៥១,៧ ទ្រីលានយ៉េន ឬ ១,២២ ទ្រីលានដុល្លារ ដោយសារទទួលបានផលចំណេញពីប្រាក់ចំណូលពន្ធ។ ថវិកាជាតិ គឺជាផែនការហិរញ្ញវត្ថុប្រចាំឆ្នាំដែលបង្ហាញពីប្រាក់ចំណូលរំពឹងទុក និងការចំណាយដែលបានស្នើឡើងរបស់រដ្ឋាភិបាល។ ទោះជាយ៉ាងណាក៏ដោយ ហានិភ័យសារពើពន្ធរយៈពេលវែងនៅតែបន្តកើតមានឡើងចំពោះប្រទេសនេះ។ ថវិកានេះគូសបញ្ជាក់ពីការខិតខំប្រឹងប្រែងរបស់ Sanae Takaichi ក្នុងការជំរុញកំណើនសេដ្ឋកិច្ចតាមរយៈការវិនិយោគសាធារណៈ ការចំណាយលើវិស័យការពារជាតិ និងការបន្ធូរបន្ថយពន្ធបណ្តោះអាសន្ន។",
+      "brief_en": "Japan has introduced a record budget of 151.7 trillion yen ($1.22 trillion), supported by a tax windfall. A national budget is an annual financial plan outlining a government's expected revenues and proposed expenditures. However, long-term fiscal risks continue to loom over the country. The budget underscores Sanae Takaichi's push to spur economic growth through public investment, defence spending, and temporary tax relief.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "none",
+      "photo_tried": 5,
+      "published": "2026-12-25T11:49:22+00:00"
     },
     {
       "key": "fd7c593a87",
@@ -503,17 +877,6 @@
       "media": [],
       "region": "western",
       "global": true,
-      "bg_km": "Wall Street គឺជាតំបន់ហិរញ្ញវត្ថុដ៏សំខាន់នៅទីក្រុងញូវយ៉ក ហើយតំណាងឱ្យទីផ្សារភាគហ៊ុនរបស់សហរដ្ឋអាមេរិក។",
-      "bg_en": "Wall Street is the main financial district in New York City and represents the United States stock market.",
-      "title_km": "ផ្សារភាគហ៊ុន Wall Street បិទក្នុងតម្លៃកើនឡើងនៅថ្ងៃ Christmas Eve ដោយសារភាពវិជ្ជមាននៃពាណិជ្ជកម្ម",
-      "title_en": "Wall Street Closes Higher on Christmas Eve Amid Trade Optimism",
-      "brief_km": "ទីផ្សារភាគហ៊ុន Wall Street បានបិទក្នុងតម្លៃកើនឡើង ក្នុងវគ្គជួញដូរដ៏ខ្លីនៅថ្ងៃ Christmas Eve និងបានបិទក្នុងតម្លៃកើនឡើងសម្រាប់សប្តាហ៍នេះ។ Wall Street គឺជាតំបន់ហិរញ្ញវត្ថុដ៏សំខាន់នៅទីក្រុងញូវយ៉ក ហើយតំណាងឱ្យទីផ្សារភាគហ៊ុនរបស់សហរដ្ឋអាមេរិក។ ភាពជឿជាក់របស់អ្នកវិនិយោគបានកើនឡើង ដោយសារការកើនឡើងនៃភាគហ៊ុនក្រុមហ៊ុនខ្នាតធំ និងភាពវិជ្ជមានលើកិច្ចព្រមព្រៀងផ្អាកសង្គ្រាមពាណិជ្ជកម្មរយៈពេល ៦ ខែ រវាងសហរដ្ឋអាមេរិក និងចិន។ សន្ទស្សន៍ Dow Jones Industrial Average បានកើនឡើង ៤៣២,៦៩ ពិន្ទុ ឬ ០,៨៦% ដល់ ៥០,៥៣៩.១៥។",
-      "brief_en": "Wall Street stock indexes ended higher during a shortened trading session on Christmas Eve, closing higher for the week. Wall Street is the main financial district in New York City and represents the United States stock market. Investor sentiment was lifted by gains in megacap stocks and optimism over a six-month trade truce between the United States and China. The Dow Jones Industrial Average rose 432.69 points, or 0.86%, to 50,539.15.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "stock market trading",
-      "photo_tried": 5,
       "photo": {
         "src": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8c3RvY2slMjBtYXJrZXQlMjB0cmFkaW5nfGVufDF8MHx8fDE3OTgxODU0MDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
         "page": "https://unsplash.com/photos/stock-market-candlestick-chart-on-dark-screen-fiXLQXAhCfk?utm_source=khmer_asian_news&utm_medium=referral",
@@ -527,45 +890,15 @@
         "words": "stock market trading",
         "v": 5
       },
-      "published": "2026-12-25T07:48:56+00:00"
-    },
-    {
-      "key": "d15f490fb0",
-      "lang": "en",
-      "title": "Five US-sanctioned security firms struck off register",
-      "outlets": 2,
-      "topics": [
-        "useful",
-        "invest"
-      ],
-      "countries": [],
-      "official": false,
-      "latest": "2026-12-24T17:33:22+00:00",
-      "first": "2026-12-24T17:33:22+00:00",
-      "refs": [
-        {
-          "source": "Khmer Times",
-          "title": "Five US-sanctioned security firms struck off register",
-          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQMGxMVFkwUlkyS1d2M0dlR2lpUnNsSnJuOEVCNFdWbWlZSlFoWWdFOEVIeWVtYkpJMjNiQWJzYi13ejB5Yy1faDg2RFhmTC14U0hWWWVvM3ZPQ2E5azhwZGZfRU96TFZEX0V1U1p5RE9GSC1QN1V3MlZLcjQzRGVIU3loQWtFaTlmdWs4ZEwwMnRPeDlZa2NQeQ?oc=5"
-        },
-        {
-          "source": "Kiripost",
-          "title": "Authorities Revoke Licences of Five US-Sanctioned Security Firms Linked to Role in Supporting Online Scam Compounds",
-          "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOQS1zOXZqalhqWExnbWtTS2R3eVBHcy1MbEk1UTR5NE5ja09yekp6Qno5b25YdHh1ZEkydHNkVGJkUmFDT0ZEWWJPNTNZendMTjJtTXRNaFZkUXJkYWxIakdnWGh6RTkzMHNHSU1kaHVBRk50N2kwMUptanNPeTFQSlJVSHdyeC1fZDl1Mk5kUE1HcnkzTTNCSGlfMHRkT0JUalkyRDBPWWU5MjU2VWVlamxoUnFlYVpqQ3Q3YzVsT1R6QU1DTFBrcHBhUGx6bHZueG9JcTRMekRNREhMLUE?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "western",
-      "global": true,
-      "title_km": "អាជ្ញាធរលុបអាជ្ញាបណ្ណក្រុមហ៊ុនសន្តិសុខចំនួន ៥ ដែលរងទណ្ឌកម្មពីសហរដ្ឋអាមេរិក",
-      "title_en": "Authorities Revoke Licences of Five US-Sanctioned Security Firms",
-      "brief_km": "អាជ្ញាធរបានលុបឈ្មោះក្រុមហ៊ុនសន្តិសុខចំនួន ៥ ចេញពីបញ្ជី និងបានលុបអាជ្ញាបណ្ណអាជីវកម្មរបស់ពួកគេ។ ក្រុមហ៊ុនសន្តិសុខទាំង ៥ នេះ ធ្លាប់ទទួលបានទណ្ឌកម្មពីសហរដ្ឋអាមេរិក។ ការចាត់វិធានការនេះធ្វើឡើងដោយសារក្រុមហ៊ុនទាំងនោះមានការពាក់ព័ន្ធនឹងតួនាទីគាំទ្រដល់មណ្ឌលឆបោកតាមអ៊ីនធឺណិត។",
-      "brief_en": "Authorities have revoked the licenses and struck five security firms off the business register. These five security companies had previously been sanctioned by the United States. The action follows findings linking the firms to a supporting role for online scam compounds.",
+      "photo_words": "stock market trading",
+      "photo_tried": 5,
+      "title_km": "ផ្សារភាគហ៊ុន Wall Street បិទក្នុងតម្លៃកើនឡើងនៅថ្ងៃ Christmas Eve ដោយសារភាពវិជ្ជមាននៃពាណិជ្ជកម្ម",
+      "title_en": "Wall Street Closes Higher on Christmas Eve Amid Trade Optimism",
+      "brief_km": "ទីផ្សារភាគហ៊ុន Wall Street បានបិទក្នុងតម្លៃកើនឡើង ក្នុងវគ្គជួញដូរដ៏ខ្លីនៅថ្ងៃ Christmas Eve និងបានបិទក្នុងតម្លៃកើនឡើងសម្រាប់សប្តាហ៍នេះ។ Wall Street គឺជាតំបន់ហិរញ្ញវត្ថុដ៏សំខាន់នៅទីក្រុងញូវយ៉ក ហើយតំណាងឱ្យទីផ្សារភាគហ៊ុនរបស់សហរដ្ឋអាមេរិក។ ភាពជឿជាក់របស់អ្នកវិនិយោគបានកើនឡើង ដោយសារការកើនឡើងនៃភាគហ៊ុនក្រុមហ៊ុនខ្នាតធំ និងភាពវិជ្ជមានលើកិច្ចព្រមព្រៀងផ្អាកសង្គ្រាមពាណិជ្ជកម្មរយៈពេល ៦ ខែ រវាងសហរដ្ឋអាមេរិក និងចិន។ សន្ទស្សន៍ Dow Jones Industrial Average បានកើនឡើង ៤៣២,៦៩ ពិន្ទុ ឬ ០,៨៦% ដល់ ៥០,៥៣៩.១៥។",
+      "brief_en": "Wall Street stock indexes ended higher during a shortened trading session on Christmas Eve, closing higher for the week. Wall Street is the main financial district in New York City and represents the United States stock market. Investor sentiment was lifted by gains in megacap stocks and optimism over a six-month trade truce between the United States and China. The Dow Jones Industrial Average rose 432.69 points, or 0.86%, to 50,539.15.",
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "photo_words": "none",
-      "photo_tried": 5,
       "published": "2026-12-25T07:48:56+00:00"
     },
     {
@@ -607,6 +940,7 @@
         "56be1e49f3"
       ],
       "photo_words": "none",
+      "photo_tried": 5,
       "title_km": "កូនសត្វក្រៀលចំនួន ១១ក្បាល បានញាស់ដោយជោគជ័យនៅដែនជម្រកសត្វព្រៃឡំផាត់",
       "title_en": "11 Sarus Crane Chicks Hatch Successfully in Cambodia's Lomphat Wildlife Sanctuary",
       "brief_km": "អ្នកអភិរក្សបានកត់ត្រាសំបុកសត្វក្រៀលចំនួន ៧ និងការញាស់កូនដោយជោគជ័យចំនួន ១១ក្បាល នៅដែនជម្រកសត្វព្រៃឡំផាត់ ក្នុងខេត្តរតនគិរី ក្នុងរដូវបន្តពូជឆ្នាំ២០២៦។ ការញាស់កូនបានយ៉ាងល្អនេះ គឺជាសញ្ញាវិជ្ជមានសម្រាប់ការអភិរក្សប្រភេទសត្វកម្រមួយនេះ។ ប្រភេទសត្វបក្សីនេះកំពុងប្រឈមនឹងការគំរាមកំហែងឈានទៅរកការផុតពូជនៅលើពិភពលោក ហើយត្រូវបានចុះបញ្ជីជាប្រភេទសត្វងាយរងគ្រោះ។ លទ្ធផលនៃរដូវបន្តពូជឆ្នាំនេះបង្ហាញថា ចំនួនប្រជាសាស្ត្រសត្វក្រៀលនៅតែមានស្ថិរភាព បើប្រៀបធៀបទៅនឹងឆ្នាំមុន។",
@@ -614,63 +948,7 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "published": "2026-12-23T23:48:48+00:00",
-      "photo_tried": 5
-    },
-    {
-      "key": "fcb1be6b10",
-      "lang": "en",
-      "title": "Singapore to Bring Criminal Charges Against Megaspeed",
-      "outlets": 2,
-      "topics": [
-        "invest"
-      ],
-      "countries": [
-        "singapore"
-      ],
-      "official": false,
-      "latest": "2026-12-24T16:45:13+00:00",
-      "first": "2026-12-24T16:45:13+00:00",
-      "refs": [
-        {
-          "source": "The New York Times",
-          "title": "Singapore to Bring Criminal Charges Against Megaspeed",
-          "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOak1MdzJEdVFJU0t2Y0tGSDNTR3gzMEhQUUVJN296OGtsSUdwT0pmQXZVdlRwMkoxRmJqTWZyRURiYm04NEpGSnIxTF9RWXRxRVN3MURuMnZmLURReGFGeEp6WGxlckE4dWxOWVJhYTJONE45Z1djQzV6cTd0UzBPQQ?oc=5"
-        },
-        {
-          "source": "PrimeXBT",
-          "title": "Singapore to bring two criminal-proceeds charges against cloud firm Megaspeed",
-          "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOTkJUX2pwaVRaSGIzM1paY0pPU2FkMzhnYW42M2Q5NEV4eW9fVE1TdlpWZGN5dmFZM0ZMaHlLNU1jTUFZaHhkRDdrcF84cDVxZnk1MlJIREtOZ3dpT0dMMnJLY0UxdmZXeDBVQml1NzBZVFFMaEJObHE4NVFiVm9DMmZsMTdRVmxjNHZLVE5RZk96ajZHbTVlVVlaWFVsRjd4cGNZRFRQNA?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "bg_km": "សិង្ហបុរី គឺជាប្រទេសកោះ និងជាមជ្ឈមណ្ឌលហិរញ្ញវត្ថុសកលដ៏សំខាន់មួយនៅអាស៊ីអាគ្នេយ៍។",
-      "bg_en": "Singapore is an island country and a major global financial hub in Southeast Asia.",
-      "title_km": "សិង្ហបុរី នឹងចោទប្រកាន់ក្រុមហ៊ុន Megaspeed ពីបទល្មើសព្រហ្មទណ្ឌចំនួនពីរ",
-      "title_en": "Singapore to Bring Two Criminal Charges Against Cloud Firm Megaspeed",
-      "brief_km": "អាជ្ញាធរប្រទេសសិង្ហបុរី កំពុងរៀបចំចោទប្រកាន់ពីបទល្មើសព្រហ្មទណ្ឌលើក្រុមហ៊ុន Megaspeed (ក្រុមហ៊ុនបច្ចេកវិទ្យាក្លោដ)។ សិង្ហបុរី គឺជាប្រទេសកោះ និងជាមជ្ឈមណ្ឌលហិរញ្ញវត្ថុសកលដ៏សំខាន់មួយនៅអាស៊ីអាគ្នេយ៍។ ចំណាត់ការផ្លូវច្បាប់នេះ រួមមានការចោទប្រកាន់ចំនួនពីរប្រឆាំងនឹងក្រុមហ៊ុននេះ។ ការចោទប្រកាន់ទាំងនោះ គឺពាក់ព័ន្ធនឹងផលនៃបទល្មើសព្រហ្មទណ្ឌ។",
-      "brief_en": "Singapore is moving to bring criminal charges against Megaspeed (a cloud technology firm). Singapore is an island country and a major global financial hub in Southeast Asia. The legal action includes two charges against the company. The charges are related to criminal proceeds.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "data center servers",
-      "photo_tried": 5,
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1762163516269-3c143e04175c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8M3x8ZGF0YSUyMGNlbnRlciUyMHNlcnZlcnN8ZW58MXwwfHx8MTc5NzYzODI3NXww&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/server-rack-with-blinking-green-lights-VHmBX7FnXw0?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Domaintechnik",
-        "author_page": "https://unsplash.com/@fslfsl?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "Server rack with blinking green lights",
-        "kind": "topic",
-        "words": "data center servers",
-        "v": 5
-      },
-      "published": "2026-12-24T23:49:03+00:00"
+      "published": "2026-12-23T23:48:48+00:00"
     },
     {
       "key": "7c6c361023",
@@ -798,6 +1076,11 @@
           "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNZWVCaDc2N1JZbk16azhQQkxsQ0pFVE8tQ2RqLUtMcTA2Z0paZzVjOGtaSm1XdGljMm1HRG9QaHJNaTNPNWQ0QzBPT1dIc0IyQnkwSlhEZU9VUVZmMVNINXN1eEhlZGs5ODV0RE1yUDBDZ3ltMnJwWTIycDlRVEZGQmRra3JxZjY5N3FEb2oxMmcxcmVrRC1hdUF3TFZxbzV5RlB1bVQwN19YT283RHRpRXlmaEN3a3poSDllaGpCTVd0Y1JrOW5GWTlaakxLSUkwUVlIdXlTYTZTcHhUS2NadGZCbW1RUENqdnB5VUdUVFd2SVlsZnZPMg?oc=5"
         },
         {
+          "source": "Thailand Business News",
+          "title": "Bank of Thailand Holds Rate at 1% as Growth Outlook Improves",
+          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNUHBlUmJkTzhiY3F0OXV5VTd3dk9xQ04zSFlSYkpTMkRuUEZ2SEVOYThpN2Zub0EyeXdRMTBhU1FxNVZTTGpTTC1TOFVucHhpSEFxZnhUd25QcGZFWmlHbWMwdXJManRONkxtOXJoMF83NllaOGxQb1dkOUs0RU11WVd0eHdhUWYwNFhjcC0xV2Rnd09rYVU4NFFiempIV0xfdDl1UUZzOU4xUktoLU05NXFlYw?oc=5"
+        },
+        {
           "source": "Thai PBS World",
           "title": "Bank of Thailand holds policy rate steady at 1%",
           "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5KM29pNy0wVktkLTVEamhINGFNYmViRl9lRVNkWUdwZm84ZXBoeUZoR013NmJGUGpmNWZwV25xSWlWUjJDOWtqM0JGWENkV0NVdlF6MlhR?oc=5"
@@ -826,11 +1109,6 @@
           "source": "Pluang",
           "title": "An economist expects Thailand’s central bank to hold rates through 2027, despite risks that could prompt tighter policy.",
           "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQcDE4NDVOQUpNRThoMjU3SjV5ZHVkSE1HM2NLRm5iTl9YZ2g0Z2ZPaEdGZmRWQ0ZZMFRBUmMxVGVHV1M3OTBFcVROU1J6LWJHNDJNb1lsNkpHQlN0cVBvTnFrUjBvMUFQQ2tVRld4UHVrNjV1N3ZtOElUV1pNVmh2aXhWSVBrWTN5UVVpTnhORGt0NS1PT3BjQXlDVQ?oc=5"
-        },
-        {
-          "source": "WSJ",
-          "title": "Bank of Thailand Holds Rates Steady as Scope for Easing Emerges",
-          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNS3VCbjhnWXgwaHdtTTlZM1FSR3JEc001b3JrR0VPNFFETkJlSnRUZGdWclJlVmliVkJLWVpGZGVMWjFGeXZobngtSFQyODFiUWJDdXVvRTRiZWx1eWw1YXhzeWlLZG9oWThKcHZtQ2RpOGRhVGt4LWt3X2x0dVJyQzFNYWJvMWxVNFlxbEdXQ2h4NlZaTmJRSERKd0NZUQ?oc=5"
         }
       ],
       "media": [],
@@ -977,20 +1255,25 @@
     {
       "key": "8bfa4407a3",
       "lang": "en",
-      "title": "Viet Nam overtakes Thailand to rank second in ASEAN by PPP-adjusted GDP: The Nation Thailand",
+      "title": "Vietnam overtakes Thailand to rank second in ASEAN by PPP-adjusted GDP",
       "outlets": 3,
       "topics": [
         "economy"
       ],
       "countries": [
         "thailand",
-        "asean",
-        "vietnam"
+        "vietnam",
+        "asean"
       ],
       "official": false,
-      "latest": "2026-12-24T03:31:00+00:00",
+      "latest": "2026-12-24T03:56:06+00:00",
       "first": "2026-12-24T03:31:00+00:00",
       "refs": [
+        {
+          "source": "Asia News Network",
+          "title": "Vietnam overtakes Thailand to rank second in ASEAN by PPP-adjusted GDP",
+          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxObjRpMktzM0lnT3BvZHNaVF9RMzhZYWtUZmlOUUxMZXVKMHgyNzBJNkJkQ0tjbjItc0JEZFh5ZmdoajlSVWc3OEI2cGltVHhWMTRTbHNiSWJSNU1rYmE4RkVZYW90ZEhYOHlmeTl5cTRtcVRxci11R1VsSzBMdTNrbExVNmRoS3F3bkYxT2ZZUC1SMm9IUGIyVjBYUTU?oc=5"
+        },
         {
           "source": "en.baochinhphu.vn",
           "title": "Viet Nam overtakes Thailand to rank second in ASEAN by PPP-adjusted GDP: The Nation Thailand",
@@ -1000,11 +1283,6 @@
           "source": "Nation Thailand",
           "title": "Vietnam overtakes Thailand to rank second in ASEAN by PPP-adjusted GDP",
           "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9HSEtEMkN2c3FLNEEzdGstaWJXUjNEa2ZLZlgxU0xCdnlOOVVkMjZxUlNMSzhsTzhoenJrSTJ3Nmg2eVRBU2lKVjNMUlpSb09PSUY0TTNvRC02QnJIc2llQ0hBSVJDMmc?oc=5"
-        },
-        {
-          "source": "Asia News Network",
-          "title": "Vietnam overtakes Thailand to rank second in ASEAN by PPP-adjusted GDP",
-          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxObjRpMktzM0lnT3BvZHNaVF9RMzhZYWtUZmlOUUxMZXVKMHgyNzBJNkJkQ0tjbjItc0JEZFh5ZmdoajlSVWc3OEI2cGltVHhWMTRTbHNiSWJSNU1rYmE4RkVZYW90ZEhYOHlmeTl5cTRtcVRxci11R1VsSzBMdTNrbExVNmRoS3F3bkYxT2ZZUC1SMm9IUGIyVjBYUTU?oc=5"
         }
       ],
       "media": [],
@@ -1176,6 +1454,96 @@
       "published": "2026-12-23T23:48:48+00:00"
     },
     {
+      "key": "9f1d48426f",
+      "lang": "en",
+      "title": "Singapore Places Financial Sector On Heightened Alert As Cyberattacks Increase",
+      "outlets": 8,
+      "topics": [
+        "invest"
+      ],
+      "countries": [
+        "singapore"
+      ],
+      "official": false,
+      "latest": "2026-12-23T18:00:12+00:00",
+      "first": "2026-12-23T03:27:07+00:00",
+      "refs": [
+        {
+          "source": "Arise News",
+          "title": "Singapore Places Financial Sector On Heightened Alert As Cyberattacks Increase",
+          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPZTVxYzhhMnZtcHlMZFJvMndKOURhZl9FeVRYd19Ocy1sX3RQZHVnM0pXTVkxeF94eTlOX1N3ZTdqeHo4QW9uS0tZTEw0amczVWoyOXR1YXpDRkF6cjFMMms2bnFmLTVETGxMa3lhQ1JXRmNWZ09FT0tiU0JZX1ZhREJ6bllVcFRvNlA2NHdKWmtJbElHU3VKLTYtYnNtbS03RWc?oc=5"
+        },
+        {
+          "source": "Pluang",
+          "title": "Singapore’s MAS places the financial sector on ...",
+          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNamMtS08tSmZVM0x6a1V5bzllYU9EaDZ1amNIMkhiNHF5TG1XbVJaQWlSQ2pVSXRUTWRDN1RpLXc5bTV5RHN4Z2tPaEoza0VKYUdCdU9VNDh3M21ZcmhrcW5HWnUtQl83Zkp1ZWZqMnliMFdpbHdIdUN2WU5KbzBwWGRhb3QxYUh0VjctZzhBVk1HVTg?oc=5"
+        },
+        {
+          "source": "CNA Business",
+          "title": "Portugal puts cyber crisis office on alert as AI-driven attacks surge",
+          "link": "https://www.channelnewsasia.com/business/portugal-puts-cyber-crisis-office-alert-ai-driven-attacks-surge-6733926"
+        },
+        {
+          "source": "The Economic Times",
+          "title": "Singapore puts banks on heightened cyber alert after global attacks",
+          "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPRDdhclpid0RUdWNMRG1SRjRVREpQOHZ3X25KdnpGdmsxMXJMUnlnRDJGd0V4RzYzWGJ5Z29PUDlfMU9CRkQ1VnJQU1NWUVc3bnBNMHVCNkE4azRCVUNKVHNsM2xOWWpmV0s3V2p4YmJmOVlIN2VuWjVHUHlaWlk3d3lNcllnYkZEX3huMVdfc1BLSTFtQUx1NWtEUVY4RWxvZlB4V1NsWF9BREdGdTNCMVl4dzY4OFg5WUpVTmlKc1d3cGpYdGtEMkZnUUhvZlNLeE5ISGhkbno4NUdLbHfSAeMBQVVfeXFMUDNtd0ctWkg4dVNDZm5ZY0ZHc3FsOHNhaEJMWHN2b25rT2ppUldtd293bWxrbXh2VFNFNkU5ZG1VajNhNTl0UUFfRFIxeVIwUGJRbGZ2dDVxR2xPY0NvaHI2SXQ4aExlbWo0UUFYQUtuSTctQktndW4wWF83RUtkTUpTNVhuV0dFOUZFeVcxOU9EREUyTURoODdQM2NuVjktRVA0ei14NVNmSF9oRVhWYndvdHpNcGl2Zi1vZ29Bdm9FNm5VMzlWejVxZWIxTVlja1FzWURhVjdYaDdpWUJ2elNOa0U?oc=5"
+        },
+        {
+          "source": "The Edge Singapore",
+          "title": "Singapore places banks on heightened alert as cyber hacks rise",
+          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNcmtnTGNiMHc2WWtsWUh6Wk9URGJ0UWpxdzJIZU1aRjRhRVJmM2xlZk9PZmVCUFFLZWRERTdtODJ4aXR4Q0lubmtFTVNtOWRkN1hfSkx6QWhESGdrNEFralVWNjFGSTFnc2h5UmZldFhrYkV1SzZPalg5aWhnVlFiOVBzNzhWZTNnbF9NYzhWNXR1VU5qN1NIOEdEdnc2ZGVUV2hGbEFhaDdmMlpOcU8w?oc=5"
+        },
+        {
+          "source": "The Edge Malaysia",
+          "title": "Singapore puts banks on heightened alert as cyber hacks rise",
+          "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1Gd3ZGMERCbmVrNzg0SUJFcXB0NVJKTzJYYWZpUmlCUnZaMG9uNXpJSkdjendIVzRUVHE1T1ViRWFsVTZOYTJEVlhMOEZleDlj?oc=5"
+        },
+        {
+          "source": "Reuters",
+          "title": "Singapore places financial sector on heightened alert as cyberattacks rise",
+          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNUkNYX2dXaUpXakNJQU9SYjRWbXo2cnhtQmVHYUFNS3A1VE9FWHQyUm9ZclgyeEhWRkhPXzlLZ0JhZW5VdW9VMGpwOHdWVG51YkNjaTYtVldnVXBlNWNILWZQaTlqV1dTdm1PejJpT3VaT3llZXo0aW9WcTlDYzZUOUJuZFNPOXdjM2huZEQ3cFdQSy1pNmYxTDVPR3BOcU9SWElqNW5qUFR1TUszVmJIRTdGTEQxUThMSnlySW02a281SF9f?oc=5"
+        },
+        {
+          "source": "KLSE Screener",
+          "title": "Singapore's MAS places financial sector on heightened alert as cyberattacks rise",
+          "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQbndKejhlNWFhbjZoNnVTQWZJcC1PbWdORzk2cjdCYll2OVc3b19USGdzaGJUZ0o4VnExYXRUTC1TTU53TG14QWZ4bVJFSzBBZUhMVzEtM18wQk9LekhScktyUXgzRENEMHJQd29tNE5MSTM2YVFhbHp4a1ZnZkJ6QmlITTg5R2F3b3BjSVktZk02TWZwVkYwRzJJekV5WnNEZVM2c2pZMGN6S0hVNzJxQ2hmQ3ZfWXhCYjR5dVk0RVl4dVJvYUR1YkZB?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "merged": [
+        "2a5c65d5c0",
+        "4df128a0e8",
+        "c7504249ad",
+        "fe796cefa6"
+      ],
+      "updated": "2026-12-23T18:00:12+00:00",
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1684679674829-fc7b436ec8e8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NHx8YmFuayUyMGJ1aWxkaW5nfGVufDF8MHx8fDE3OTc0OTQwNDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-bank-sign-lit-up-in-the-dark-UENYI2DL1RA?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "POURIA 🦋",
+        "author_page": "https://unsplash.com/@poeti8?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "a bank sign lit up in the dark",
+        "kind": "topic",
+        "words": "bank building",
+        "v": 5
+      },
+      "photo_words": "bank building",
+      "photo_tried": 5,
+      "title_km": "សិង្ហបុរីដាក់ធនាគារឱ្យប្រុងប្រយ័ត្នខ្ពស់ ក្រោយមានការវាយប្រហារតាមប្រព័ន្ធបច្ចេកវិទ្យានៅទូទាំងពិភពលោក",
+      "title_en": "Singapore Puts Banks on Heightened Alert After Global Cyberattacks",
+      "brief_km": "ប្រទេសសិង្ហបុរីបានដាក់ធនាគារនានាឱ្យស្ថិតក្នុងស្ថានភាពប្រុងប្រយ័ត្នខ្ពស់ ដើម្បីទប់ទល់នឹងការគំរាមកំហែងផ្នែកសុវត្ថិភាពបច្ចេកវិទ្យា។ ការដាក់ឱ្យប្រុងប្រយ័ត្ននេះ បានធ្វើឡើងបន្ទាប់ពីមានការវាយប្រហារនៅទូទាំងពិភពលោកដែលតម្រង់ទិសដៅលើប្រព័ន្ធកុំព្យូទ័រ។ ដោយសារប្រទេសសិង្ហបុរីជាសមាជិកអាស៊ាន ហានិភ័យសុវត្ថិភាពបច្ចេកវិទ្យានៅក្នុងវិស័យធនាគាររបស់ប្រទេសនេះ អាចប៉ះពាល់ដល់សេវាហិរញ្ញវត្ថុនៅទូទាំងអាស៊ីអាគ្នេយ៍។",
+      "brief_en": "Singapore has placed banks on heightened alert to counter cybersecurity threats. The heightened alert follows a series of global attacks targeting computer systems. As Singapore is an ASEAN member, cybersecurity risks in its banking sector can affect financial services across Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-23T07:49:00+00:00"
+    },
+    {
       "key": "61573083aa",
       "lang": "km",
       "title": "សាកលវិទ្យាល័យអប់រំអៃឈិ និងក្រុមហ៊ុន តានីតា គាំទ្រការអប់រំសុខភាពនៅកម្ពុជា ឧបត្ថម្ភឧបករណ៍វាស់កម្ពស់ចំនួន ២០០ គ្រឿង និងជញ្ជីងថ្លឹងទម្ងន់ចំនួន ១,០០០ គ្រឿង សម្រាប់ការវាស់កម្ពស់ និងថ្លឹងទម្ងន់នៅតាមសាលារៀន",
@@ -1334,96 +1702,6 @@
       "check_v": 2,
       "photo_words": "none",
       "published": "2026-12-23T23:48:48+00:00"
-    },
-    {
-      "key": "9f1d48426f",
-      "lang": "en",
-      "title": "Singapore Places Financial Sector On Heightened Alert As Cyberattacks Increase",
-      "outlets": 8,
-      "topics": [
-        "invest"
-      ],
-      "countries": [
-        "singapore"
-      ],
-      "official": false,
-      "latest": "2026-12-23T18:00:12+00:00",
-      "first": "2026-12-23T03:27:07+00:00",
-      "refs": [
-        {
-          "source": "Arise News",
-          "title": "Singapore Places Financial Sector On Heightened Alert As Cyberattacks Increase",
-          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPZTVxYzhhMnZtcHlMZFJvMndKOURhZl9FeVRYd19Ocy1sX3RQZHVnM0pXTVkxeF94eTlOX1N3ZTdqeHo4QW9uS0tZTEw0amczVWoyOXR1YXpDRkF6cjFMMms2bnFmLTVETGxMa3lhQ1JXRmNWZ09FT0tiU0JZX1ZhREJ6bllVcFRvNlA2NHdKWmtJbElHU3VKLTYtYnNtbS03RWc?oc=5"
-        },
-        {
-          "source": "Pluang",
-          "title": "Singapore’s MAS places the financial sector on ...",
-          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNamMtS08tSmZVM0x6a1V5bzllYU9EaDZ1amNIMkhiNHF5TG1XbVJaQWlSQ2pVSXRUTWRDN1RpLXc5bTV5RHN4Z2tPaEoza0VKYUdCdU9VNDh3M21ZcmhrcW5HWnUtQl83Zkp1ZWZqMnliMFdpbHdIdUN2WU5KbzBwWGRhb3QxYUh0VjctZzhBVk1HVTg?oc=5"
-        },
-        {
-          "source": "CNA Business",
-          "title": "Portugal puts cyber crisis office on alert as AI-driven attacks surge",
-          "link": "https://www.channelnewsasia.com/business/portugal-puts-cyber-crisis-office-alert-ai-driven-attacks-surge-6733926"
-        },
-        {
-          "source": "The Economic Times",
-          "title": "Singapore puts banks on heightened cyber alert after global attacks",
-          "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPRDdhclpid0RUdWNMRG1SRjRVREpQOHZ3X25KdnpGdmsxMXJMUnlnRDJGd0V4RzYzWGJ5Z29PUDlfMU9CRkQ1VnJQU1NWUVc3bnBNMHVCNkE4azRCVUNKVHNsM2xOWWpmV0s3V2p4YmJmOVlIN2VuWjVHUHlaWlk3d3lNcllnYkZEX3huMVdfc1BLSTFtQUx1NWtEUVY4RWxvZlB4V1NsWF9BREdGdTNCMVl4dzY4OFg5WUpVTmlKc1d3cGpYdGtEMkZnUUhvZlNLeE5ISGhkbno4NUdLbHfSAeMBQVVfeXFMUDNtd0ctWkg4dVNDZm5ZY0ZHc3FsOHNhaEJMWHN2b25rT2ppUldtd293bWxrbXh2VFNFNkU5ZG1VajNhNTl0UUFfRFIxeVIwUGJRbGZ2dDVxR2xPY0NvaHI2SXQ4aExlbWo0UUFYQUtuSTctQktndW4wWF83RUtkTUpTNVhuV0dFOUZFeVcxOU9EREUyTURoODdQM2NuVjktRVA0ei14NVNmSF9oRVhWYndvdHpNcGl2Zi1vZ29Bdm9FNm5VMzlWejVxZWIxTVlja1FzWURhVjdYaDdpWUJ2elNOa0U?oc=5"
-        },
-        {
-          "source": "The Edge Singapore",
-          "title": "Singapore places banks on heightened alert as cyber hacks rise",
-          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNcmtnTGNiMHc2WWtsWUh6Wk9URGJ0UWpxdzJIZU1aRjRhRVJmM2xlZk9PZmVCUFFLZWRERTdtODJ4aXR4Q0lubmtFTVNtOWRkN1hfSkx6QWhESGdrNEFralVWNjFGSTFnc2h5UmZldFhrYkV1SzZPalg5aWhnVlFiOVBzNzhWZTNnbF9NYzhWNXR1VU5qN1NIOEdEdnc2ZGVUV2hGbEFhaDdmMlpOcU8w?oc=5"
-        },
-        {
-          "source": "The Edge Malaysia",
-          "title": "Singapore puts banks on heightened alert as cyber hacks rise",
-          "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1Gd3ZGMERCbmVrNzg0SUJFcXB0NVJKTzJYYWZpUmlCUnZaMG9uNXpJSkdjendIVzRUVHE1T1ViRWFsVTZOYTJEVlhMOEZleDlj?oc=5"
-        },
-        {
-          "source": "Reuters",
-          "title": "Singapore places financial sector on heightened alert as cyberattacks rise",
-          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNUkNYX2dXaUpXakNJQU9SYjRWbXo2cnhtQmVHYUFNS3A1VE9FWHQyUm9ZclgyeEhWRkhPXzlLZ0JhZW5VdW9VMGpwOHdWVG51YkNjaTYtVldnVXBlNWNILWZQaTlqV1dTdm1PejJpT3VaT3llZXo0aW9WcTlDYzZUOUJuZFNPOXdjM2huZEQ3cFdQSy1pNmYxTDVPR3BOcU9SWElqNW5qUFR1TUszVmJIRTdGTEQxUThMSnlySW02a281SF9f?oc=5"
-        },
-        {
-          "source": "KLSE Screener",
-          "title": "Singapore's MAS places financial sector on heightened alert as cyberattacks rise",
-          "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQbndKejhlNWFhbjZoNnVTQWZJcC1PbWdORzk2cjdCYll2OVc3b19USGdzaGJUZ0o4VnExYXRUTC1TTU53TG14QWZ4bVJFSzBBZUhMVzEtM18wQk9LekhScktyUXgzRENEMHJQd29tNE5MSTM2YVFhbHp4a1ZnZkJ6QmlITTg5R2F3b3BjSVktZk02TWZwVkYwRzJJekV5WnNEZVM2c2pZMGN6S0hVNzJxQ2hmQ3ZfWXhCYjR5dVk0RVl4dVJvYUR1YkZB?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "merged": [
-        "2a5c65d5c0",
-        "4df128a0e8",
-        "c7504249ad",
-        "fe796cefa6"
-      ],
-      "updated": "2026-12-23T18:00:12+00:00",
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1684679674829-fc7b436ec8e8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NHx8YmFuayUyMGJ1aWxkaW5nfGVufDF8MHx8fDE3OTc0OTQwNDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/a-bank-sign-lit-up-in-the-dark-UENYI2DL1RA?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "POURIA 🦋",
-        "author_page": "https://unsplash.com/@poeti8?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "a bank sign lit up in the dark",
-        "kind": "topic",
-        "words": "bank building",
-        "v": 5
-      },
-      "photo_words": "bank building",
-      "photo_tried": 5,
-      "title_km": "សិង្ហបុរីដាក់ធនាគារឱ្យប្រុងប្រយ័ត្នខ្ពស់ ក្រោយមានការវាយប្រហារតាមប្រព័ន្ធបច្ចេកវិទ្យានៅទូទាំងពិភពលោក",
-      "title_en": "Singapore Puts Banks on Heightened Alert After Global Cyberattacks",
-      "brief_km": "ប្រទេសសិង្ហបុរីបានដាក់ធនាគារនានាឱ្យស្ថិតក្នុងស្ថានភាពប្រុងប្រយ័ត្នខ្ពស់ ដើម្បីទប់ទល់នឹងការគំរាមកំហែងផ្នែកសុវត្ថិភាពបច្ចេកវិទ្យា។ ការដាក់ឱ្យប្រុងប្រយ័ត្ននេះ បានធ្វើឡើងបន្ទាប់ពីមានការវាយប្រហារនៅទូទាំងពិភពលោកដែលតម្រង់ទិសដៅលើប្រព័ន្ធកុំព្យូទ័រ។ ដោយសារប្រទេសសិង្ហបុរីជាសមាជិកអាស៊ាន ហានិភ័យសុវត្ថិភាពបច្ចេកវិទ្យានៅក្នុងវិស័យធនាគាររបស់ប្រទេសនេះ អាចប៉ះពាល់ដល់សេវាហិរញ្ញវត្ថុនៅទូទាំងអាស៊ីអាគ្នេយ៍។",
-      "brief_en": "Singapore has placed banks on heightened alert to counter cybersecurity threats. The heightened alert follows a series of global attacks targeting computer systems. As Singapore is an ASEAN member, cybersecurity risks in its banking sector can affect financial services across Southeast Asia.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-23T07:49:00+00:00"
     },
     {
       "key": "93ab4b8fac",
@@ -1745,80 +2023,6 @@
       "published": "2026-12-23T23:48:48+00:00"
     },
     {
-      "key": "f467d9aa1e",
-      "lang": "en",
-      "title": "China threatens ‘countermeasures’ over US chip curbs",
-      "outlets": 7,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "official": false,
-      "latest": "2026-12-25T07:32:06+00:00",
-      "first": "2026-12-21T09:21:32+00:00",
-      "refs": [
-        {
-          "source": "Khmer Times",
-          "title": "China threatens ‘countermeasures’ over US chip curbs",
-          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPMnpUdFBYYm5hMWdMcXZhaTZWYUNlMHZ1SmEydVd2Q2t3WnMzTU9kNHhFWl9FWUx0TU5GX3ROa1UxT1BGcVQzclFjaXJzQkZyTG41c0hWcGNERHVuS2FvVW9wckphcnptd3FxcVZxUWJuMUJieHU5MHhnUVZwU3NlSGlUVkhKLWIzVFlVV0tDNEwxZ1Qy?oc=5"
-        },
-        {
-          "source": "Straits Times – Asia",
-          "title": "China threatens countermeasures over US chip export Bill as allies object",
-          "link": "https://www.straitstimes.com/asia/east-asia/china-calls-new-us-chip-export-restrictions-egregious",
-          "snip": "The package awaits Trump’s verdict, while the EU and Netherlands oppose its reach beyond US borders."
-        },
-        {
-          "source": "CNA",
-          "title": "US lawmakers have passed a major bill aimed at tightening export controls on semiconductor chips crucial to AI technology.",
-          "link": "https://t.me/cnalatest/23633",
-          "snip": "China vows to take “resolute measures” if the legislation becomes law. https://cna.asia/4DiYY9m"
-        },
-        {
-          "source": "Bangkok Post – Business",
-          "title": "US lawmakers pass chip export restrictions aimed at China",
-          "link": "https://www.bangkokpost.com/business/general/3376889/us-lawmakers-pass-chip-export-restrictions-aimed-at-china",
-          "snip": "WASHINGTON - US lawmakers unanimously passed a major bill on Monday aimed at tightening export controls on semiconductor chips crucial to AI technology, with Beijing vowing to take \"resolute measures\" if the legislation…"
-        },
-        {
-          "source": "The Jakarta Post",
-          "title": "US Senate passes export-control legislation amid Nvidia concerns",
-          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNcVhTalc1S045anUyM0daNldlU3hCNGROUWJqZUhLRG1mRUlyYTB2Z2VsOXl2XzVHVVM1NjdBOUo4Z1BfT0VoLWhEOUpzMmJCTkVIaWloVHJFYTh1Rk9HSkJFblcwUURvMXRNdGRGVlAzX1JZU0FFS3VVU2pTY0pRSVNXSzJDZENTbnZCelBWMTF3Ri1OamE4eUNvYTVadVJRbTJJdk9pNEJ1eTdhdDZlNVQ4Y1Radw?oc=5"
-        },
-        {
-          "source": "Tempo.co English",
-          "title": "Trump to Sign Bill Tightening US Chip Exports to China",
-          "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOOWcwaEVYSXQ4d0Zpal9UanRqdTJxam5VT3BPUmxLaDFDTVJrbHJ5VzJhcHJQUU4ySnBKWnFxMkdfaVBLSEhPZGl4cnBBcFQ2cmZkTHI0S2VnTXFveEloV0RoX2pkeHVkMEhfRm5HdV90UWZBa2g0dm9EalFhMEZRcFdDc1Y3WHM1OFR6UklGcHQ?oc=5"
-        },
-        {
-          "source": "Yahoo Finance Singapore",
-          "title": "Singapore Shares Close Higher as Donald Trump Voices Concerns Over Chip Export Bill",
-          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOQU9ZNENMelkzbTVNMkxWcDJUbUJjSmJlWUtDaVhPUFRMcE0tanV6d2YyOEtNSFRwdlA0SGpacVdTWW5PcGhjSHFsR0s4M0s2aG9VYlVHTlQ1clUyVjJ2NHdDWWtvUklXOTdhQUUzZElNQWJPMTlFNlFwVjY3MWVQc21fLVRFY3ltaHowWkVn?oc=5",
-          "weak": true
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": true,
-      "merged": [
-        "2628fcbf66",
-        "2843cace8c",
-        "7dc6f84825",
-        "aa5d218235"
-      ],
-      "updated": "2026-12-25T07:32:06+00:00",
-      "photo_words": "none",
-      "photo_tried": 5,
-      "title_km": "ព្រឹទ្ធសភាអាមេរិកអនុម័តច្បាប់ត្រួតពិនិត្យការនាំចេញ ចំពេលមានការបារម្ភពាក់ព័ន្ធនឹងក្រុមហ៊ុន Nvidia",
-      "title_en": "US Senate Passes Export-Control Legislation Amid Nvidia Concerns",
-      "brief_km": "ព្រឹទ្ធសភាអាមេរិកបានអនុម័តច្បាប់ថ្មីមួយ។ ព្រឹទ្ធសភាអាមេរិក គឺជាសភាជាន់ខ្ពស់នៃរដ្ឋសភាសហរដ្ឋអាមេរិក។ ច្បាប់នេះផ្តោតលើការត្រួតពិនិត្យការនាំចេញ។ ការអនុម័តនេះបានធ្វើឡើង ចំពេលមានការព្រួយបារម្ភពាក់ព័ន្ធនឹងក្រុមហ៊ុន Nvidia (ក្រុមហ៊ុនបច្ចេកវិទ្យារបស់អាមេរិក)។",
-      "brief_en": "The US Senate has passed new legislation. The US Senate is the upper chamber of the United States Congress. The measure focuses on export controls. The approval comes amid concerns regarding Nvidia (a US technology firm).",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-21T11:49:16+00:00"
-    },
-    {
       "key": "bd4188fb3c",
       "lang": "km",
       "title": "[WATCH] សម្ព័ន្ធឧស្សាហកម្មកៅស៊ូវៀតណាម ប្ដេជ្ញាបន្ត និងពង្រីកការវិនិយោគនៅកម្ពុជា",
@@ -1927,94 +2131,6 @@
       "check_v": 2,
       "photo_words": "brewery production line",
       "published": "2026-12-22T23:49:12+00:00"
-    },
-    {
-      "key": "37dc7cd2a7",
-      "lang": "en",
-      "title": "Singapore widens Megaspeed chip investigation",
-      "outlets": 8,
-      "topics": [
-        "invest"
-      ],
-      "countries": [
-        "singapore"
-      ],
-      "official": false,
-      "latest": "2026-12-22T14:13:22+00:00",
-      "first": "2026-12-21T13:25:00+00:00",
-      "refs": [
-        {
-          "source": "TNGlobal",
-          "title": "Singapore widens Megaspeed chip investigation",
-          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQby1RcTU2SV93WEhMSVNnUV9HQURIdGRFckNXWjJOUVRzMTQ3Q2Iwd0ZNWHZtamowSlJTMjB3V1RHbkQ2VTQ5TXl2czM5VjJyRXFzdWZnaXdGWWJHSVBFSDExX2pLS2RvMFNwSzJyX1ppT1lNLUdKSFloaVhTUkVpN1BkRGk5MkMwWXF5eEZtZF9WZ1Z6NEE?oc=5"
-        },
-        {
-          "source": "Reuters",
-          "title": "Singapore widens Megaspeed probe to three more companies",
-          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPQXRmYllCNkxUMVZBZjBuSTQ5cGMzWU5sNHZpV3hmSzZ6RURDRmIyc1ctNFpkMFpkMXRYRVlLRjVxdWVQVExEbnZEY3NDY3l5UkxYLXE3TUF4ek5VTmFzRF9EQTB0ckNvNzFzNkI4LVljTHdzZGJoNWo4MmY3bDhoQWhtY240czVnTjhSLURLR0p3bzFJVkpXREE5QmdJbHRlTlBCLVBCLVpsME9KSTh5QVVzVDRNZ3dr?oc=5"
-        },
-        {
-          "source": "BigGo Finance",
-          "title": "Nvidia AI Chip Diversion Probe Widens: Singapore Adds Three Companies to Investigation, Megaspeed Next Steps Expected Within Days",
-          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB1eEZLTG91Z0RFc3p3UHdBaWs5UDN4dGY5RHg0cG0wUkNFc2h4MlhMVXpqalNIWVR3VjByeXBSZGdjZjExdUZRYk82bFh4NDRzeVFFbFVObW5udDU3VzNBdGd0aGVMbmxtSXNPYl9GM2MtUEFhZlE?oc=5",
-          "weak": true
-        },
-        {
-          "source": "The Business Times",
-          "title": "Singapore appoints veteran liquidator Nicky Tan to lead probe into Megaspeed, three other firms",
-          "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxORmx5VzYteXBEbk91d1JEQkVrVnc2WVAtS2ttYXFDWFhEb0V5ZFVDQVdvZ011STYxYXZtTFVwY2JlX2NwdzMzSWNSQmpDV1F2Ri16VlhPd1BjYTRiNXlZSWZjNmFqZWRqRlhtbUoyMmI5Y2w3bUFIWk1YWWV0aGY4d0YzM1VTUW1qRXd6V2J1STRfS0V2cnVnRFZ3ZEJIZXVES2k0ZTAxNk1ZVTdfc29wenFSU0JrV25tZW9QenJVUkF4dE00dEltNg?oc=5"
-        },
-        {
-          "source": "KLSE Screener",
-          "title": "Singapore widens Megaspeed probe to three more companies",
-          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPa0h0VVdXNEZ3R3RmY2p1U1NFbGktVG9RYWpNLWdhaHBKZy1KcnlVMXJYVHJxSllmdWZleTliYVJxRnMzaWhUU0NYX01NbHNZeG5DRkxmem1DZU80bzFlVGdRbk1OSGtBYmp4b0xSRnVWcGQyZXJYUUtRNjdNeEV1dTBoNzNBUDRqRkU2MTljcWN3ZFJBMXM0eFlkVEJzY0Vmam5YeXlVYnVIdw?oc=5"
-        },
-        {
-          "source": "The Tech Buzz",
-          "title": "Singapore Targets Megaspeed After U.S. Blacklist Widens",
-          "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPTjFBbkc1Z3FwT3Y2NXh2Nmswb2hIYlNnSzBLM1FYVmQ2SURzdnF0NGViZVZQTC1uZDV5NWozZ2doNFFmaG1xMVZ4RV82ZzR0M25CSm9yVHBMbXphVmlmc0dNRnFVZEFKTUdGSzJOc1hubDVMZ0xXOVZPNEQ0ZEFpeE9QZmd1bzJxb0JoRXpWM1A?oc=5"
-        },
-        {
-          "source": "CNA",
-          "title": "Singapore appoints inspector, widens investigation into Megaspeed",
-          "link": "https://www.youtube.com/watch?v=_a1qzkOn-UI"
-        },
-        {
-          "source": "Hürriyet Daily News",
-          "title": "Singapore appoints inspector to probe Megaspeed in Nvidia chip scandal",
-          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNc0ZfWi1pVmNScE45SnRLNGpTdXJlazlkeG1DLU54b01XQ2pTNmRQTGRKZVNqM19lb3NMVFFmUFRWWlB5VndIVHE4U2ViTENOOGIzQ2lxYUJqQzIxc3RwOFczZVhRRnJLdXNWSEYwVkd3ekZiTm9neXhKVFZuOTRielo0ZEFVUzVMMTk2ckZfVVJKZDU4eXdxcmNpamI1ZlhwYXZvanpuV19MTXFUZlpqQg?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "merged": [
-        "94775e4122",
-        "9733f52ace"
-      ],
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1562408590-e32931084e23?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8Y29tcHV0ZXIlMjBtaWNyb2NoaXB8ZW58MXwwfHx8MTc5NzkyNjIxNHww&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/blue-circuit-board-jXd2FSvcRr8?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Umberto",
-        "author_page": "https://unsplash.com/@umby?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "blue circuit board",
-        "kind": "topic",
-        "words": "computer microchip",
-        "v": 5
-      },
-      "photo_words": "computer microchip",
-      "photo_tried": 5,
-      "title_km": "ប្រទេសសិង្ហបុរីពង្រីកការស៊ើបអង្កេតលើក្រុមហ៊ុន Megaspeed និងបន្ថែមក្រុមហ៊ុន ៣ ផ្សេងទៀត",
-      "title_en": "Singapore Widens Investigation Into Megaspeed and Adds Three Other Firms",
-      "brief_km": "ប្រទេសសិង្ហបុរីបានពង្រីកការស៊ើបអង្កេតលើក្រុមហ៊ុន Megaspeed (ក្រុមហ៊ុនដែលមានមូលដ្ឋាននៅប្រទេសសិង្ហបុរី) ដោយបានរាប់បញ្ចូលក្រុមហ៊ុនចំនួន ៣ ផ្សេងទៀតទៅក្នុងការស៊ើបអង្កេតនេះ។ Nvidia គឺជាក្រុមហ៊ុនបច្ចេកវិទ្យាសហរដ្ឋអាមេរិកដែលរចនាបន្ទះឈីបបញ្ញាសិប្បនិម្មិត។ ការស៊ើបអង្កេតនេះបានធ្វើឡើងបន្ទាប់ពីសហរដ្ឋអាមេរិកបានពង្រីកបញ្ជីខ្មៅ ពាក់ព័ន្ធនឹងអាស្រូវនៃការបង្វែរទិសដៅបន្ទះឈីបបញ្ញាសិប្បនិម្មិតរបស់ក្រុមហ៊ុន Nvidia។ អាជ្ញាធរបានតែងតាំងអ្នកទូទាត់បញ្ជីជើងចាស់លោក Nicky Tan ជាអធិការដើម្បីដឹកនាំការស៊ើបអង្កេតលើក្រុមហ៊ុន Megaspeed និងក្រុមហ៊ុន ៣ ផ្សេងទៀតនោះ។ ជំហានបន្ទាប់ពាក់ព័ន្ធនឹងក្រុមហ៊ុន Megaspeed ត្រូវបានរំពឹងថានឹងកើតឡើងក្នុងរយៈពេលប៉ុន្មានថ្ងៃខាងមុខ។",
-      "brief_en": "Singapore has widened its investigation into Megaspeed (a Singapore-based company) by adding three more firms to the inquiry. Nvidia is an American technology company that designs artificial intelligence chips. The move follows an expansion of a U.S. blacklist involving an alleged Nvidia artificial intelligence chip diversion scandal. Authorities appointed veteran liquidator Nicky Tan as an inspector to lead the investigation into Megaspeed and the three other companies. Next steps regarding Megaspeed are expected within days.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-21T23:48:56+00:00"
     },
     {
       "key": "8c3d3d5108",
@@ -9756,221 +9872,7 @@
       "photo_tried": 5,
       "photo_words": "none",
       "published": "2026-12-11T23:48:55+00:00"
-    },
-    {
-      "key": "d875f9e800",
-      "lang": "en",
-      "title": "2026 ASEAN-China GBA Economic Cooperation (Qianhai) Forum Held in Shenzhen, China",
-      "outlets": 3,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "asean"
-      ],
-      "official": false,
-      "latest": "2026-12-11T11:47:32+00:00",
-      "first": "2026-12-11T11:42:39+00:00",
-      "refs": [
-        {
-          "source": "The Manila Times",
-          "title": "2026 ASEAN-China GBA Economic Cooperation (Qianhai) Forum Held in Shenzhen, China",
-          "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPOEFmZXBBdm84YlVlc2RuUGhHTHBmeWduWlQxSTBkazZqYXZXVHQtdUZJc3JnLW1YLXVRZ1dxdnRaeW1Kbl9jU19LRHh0SVVpYjVlVTNtMDgxMzVCWHBiTUh0NHVsamxleTloWXJNRkxzXzVrRjhKM0VuOUdaZE9HcmtYRm01Rk1IcmFxMGtOWGhWTk90RHdLR0F1c052RDdDUnU3cW56MTk4RkdsRktONzFhZXFtclFMc0tTbnFlZEtfQ0xTU1BuTERvOC1oc3JKZFJfcEFJUDVNOWdDMmstYmUxNHZWT0HSAewBQVVfeXFMTkVNdVpVLTRHS0paOTZNZzctRmZLSlFoMmtiNlI3NGdCZnEwYm5xQ2Z5OExTR0dFUlBkcGJCS1pQZWtOUVlWU3pkN25sUVRpRHl1eFpnNVlMYVlOTGNCYWY1UURwS2pHb1J3VzNpb2NWMEZrOC1WMVpCV1VQdFlUUTkwaU9GTjE3R2dxazl6ek1xUXNYamdLNFBGMzhNTVdWam42VDFocDBiMmFxdmNfdXBVbXowb3J0S0VlVjZVd2ZMLVZQME42ZE5MYmszMzY4QWc1aEpaTHBzZEpnc1J2XzdRVWtEb0dGRnNEN24?oc=5"
-        },
-        {
-          "source": "巴士的報",
-          "title": "Financial Secretary Highlights Stronger Hong Kong‑ASEAN Ties for Economic Growth at ASEAN‑China GBA Economic Cooperation (Qianhai) Forum",
-          "link": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxOWEg4UVpxV2tYRGVlUWVETHc5NHhCVURIc1VCYzBIbURuMjEwbzBvbnBiUGJ4UW13bDNlMU9qYTJpWW94MEx5QWxvejNSSzZpLWRSbG4yM0N2Z2VFQ3ZkenZnaUgtVkdSd2F3SnJBdHJKRnFaWTAxS05VcXhONDNTVTJlNnNseERlTzdDVEtRaTAxMms4WWl0MU1PVnRiMTdYUV8yRUdOdUVaQ0RWRzE0aHFJS21MbTJ6bHZiLW9TY0lqTU5BYU9DYU5VRkdrQmNtZnVBQkxlVWc1MVQ3V0RfTjJGODB6bURXdUxnbUtvUTRRZVFpZjB1cTJ3U3JMYmRISWRNWXNYSmc5X2pTTWpYUjZOOG1adkcyMWU0XzYwQnAwT2VDeUtQT3dn?oc=5"
-        },
-        {
-          "source": "StreetInsider",
-          "title": "2026 ASEAN-China GBA Economic Cooperation (Qianhai) Forum Held in Shenzhen, China",
-          "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOTWsyclJkNlAtb21rVG9KRFEtZ2NBajMzS05JYzd2QWs3bnlBNGthd2MzdllxX1ZzdGR6UVRZRlV1bHVseGdDdnBRMkhEUFJJeHBjYmIyZGlQSTljUWpWYkRmVGlULTZlbWlCYUo2Ml9ZQ0RReEFzeGFoUkhIN2YtSjBhcGFyc0M1TXpWdlZPOVdlVldhanVEV1lxVTdPT3NKVml2SkJvNHNfb0RSbEtCOTVYTkQ2Z1lsVUJVNjRielZZbnRkQzBrY2V1RmZoSjRaXzVNVmRFaTZHNEVaLU5j?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "photo_words": "none",
-      "photo_tried": 5,
-      "title_km": "វេទិកាសហប្រតិបត្តិការសេដ្ឋកិច្ច អាស៊ាន-ចិន GBA (តំបន់ឆ្នេរសមុទ្រធំ) ឆ្នាំ២០២៦ ប្រព្រឹត្តទៅនៅទីក្រុង Shenzhen",
-      "title_en": "2026 ASEAN-China GBA (Greater Bay Area) Economic Cooperation Forum Held in Shenzhen as Hong Kong Emphasizes Regional Ties",
-      "brief_km": "វេទិកាសហប្រតិបត្តិការសេដ្ឋកិច្ច អាស៊ាន-ចិន GBA (Greater Bay Area ឬតំបន់ឆ្នេរសមុទ្រធំ) (Qianhai) ឆ្នាំ២០២៦ ត្រូវបានរៀបចំឡើងនៅទីក្រុង Shenzhen ប្រទេសចិន។ នៅក្នុងព្រឹត្តិការណ៍នេះ រដ្ឋមន្ត្រីហិរញ្ញវត្ថុហុងកុង បានលើកឡើងពីការពង្រឹងទំនាក់ទំនងរវាងហុងកុង និងអាស៊ាន ដើម្បីជំរុញកំណើនសេដ្ឋកិច្ច។ ដោយសារកម្ពុជាជាសមាជិកអាស៊ាន ការពង្រឹងកិច្ចសហប្រតិបត្តិការសេដ្ឋកិច្ចរវាងអាស៊ាន និងតំបន់ឆ្នេរសមុទ្រធំចិន អាចបង្កើតឱកាសពាណិជ្ជកម្ម និងការវិនិយោគបន្ថែមទៀតដល់តំបន់។",
-      "brief_en": "The 2026 ASEAN-China GBA (Greater Bay Area) Economic Cooperation (Qianhai) Forum was held in Shenzhen, China. During the event, Hong Kong's Financial Secretary emphasized strengthening ties between Hong Kong and ASEAN to support economic growth. As Cambodia is an ASEAN member, deeper economic cooperation between the regional bloc and China's Greater Bay Area may expand trade and investment opportunities in the region.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-11T11:48:44+00:00"
-    },
-    {
-      "key": "5be17b321a",
-      "lang": "en",
-      "title": "Shopee parent Sea to build $1.2b AI data center on Jurong Island",
-      "outlets": 6,
-      "topics": [
-        "invest",
-        "economy"
-      ],
-      "countries": [],
-      "official": false,
-      "latest": "2026-12-11T10:36:45+00:00",
-      "first": "2026-12-11T00:21:19+00:00",
-      "refs": [
-        {
-          "source": "The Jakarta Post",
-          "title": "Shopee parent Sea to build $1.2b AI data center on Jurong Island",
-          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQQzBmNVBDY0ZXbk9KYVRYZ2VEMUM5UEllS2Uyb3NqN2p3bFBhRFJSNmkwcHR3Y3I4UU9sa3RiMkJCTFk5VG9LcHFlRlJZT21aSnhEcWItOFdVb3hLLVFrejN6WFZVcmJvZFpnVkd3MkZSNUJUX1ZyOEprYmJNOGtkS0RyVTZiZlY5LUJEeDhESUhCSEQtU2VuelEtUG9sUkpVUGpDeU5qRUR0ZkRaX0hLM0xRaw?oc=5"
-        },
-        {
-          "source": "Straits Times – Business",
-          "title": "Sea to build $1.2 billion AI data centre on Jurong Island",
-          "link": "https://www.straitstimes.com/business/sea-to-build-1-2-billion-ai-data-centre-on-jurong-island",
-          "snip": "This is the first time the technology company will design and develop its own data centre."
-        },
-        {
-          "source": "TNGlobal",
-          "title": "Sea to invest $930M in 40MW AI data center in Singapore",
-          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPdkVmeUhFaXpSS0Uza25DOXYwZHBZRkNsN1JOSHNFRS1RaloyRW9BcHBTWkFoU3hxVjVtTGZEdHVzakNVc0JDd1FUckR3VlBDLVdjZmlkZ2UyWFF5bzZRU1RmYXFMbHdBY0pwa19lQXVpaWtmRHVZOHpjekJMX1RhZDVKNGozcFQ4bzlPc1ljalZmcFF3?oc=5"
-        },
-        {
-          "source": "ad-hoc-news.de",
-          "title": "Sea Limited stock: Sea commits over 1.2 billion Singapore dollars to AI data center",
-          "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNSFpHQy04S01yWFJqWkw1RklVYzlQbEtKbkltaGVrNngyN25IeG1sUFhWTTB4c2pPU3k4ZzZvZkFneUVTaEl3WXg2MmM1eEtpaURvLUhhd250NExzaEtJUldUUVBlQUdlbjBBb19tNmo5VnZVMTFtcWF0Wl9HWmZITElwNzFSY3ZFQXh1SmFPMmkzcTZWY2xNLXhyZnV6aEgwelhmb1FFNmFheHlQVGg3a0Q4ekNEN01PUEkzR29BVGtLejhsQlc4bzc0X2tlQVZGZW8zc0E0OGVmQU9LdFE?oc=5"
-        },
-        {
-          "source": "Reuters",
-          "title": "Singapore's Sea Limited commits over $900 million to build data center",
-          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQYll4UUh5eVB4N1NuajAtMkxDZVpRektyeExzN29VRFdiaks0azg0bUhwMWg4T1ZXaUpVSnJiY1RlUFFzUGFXY0o0Y1NaRE1YblozLW1ieGtTd1VvTVlvSVoyTFNwLWJxOF9Rblg0T3ZmUENxNXNCMnlGV0RzMWpBUnBLcTVILS02Z0NQa0wzanRZMXVselNscXg1NWcxU1ctTjBYRlYxUmNScWEtTE9SZkZnbUtoS2tySHc?oc=5"
-        },
-        {
-          "source": "Moomoo",
-          "title": "Sea Plans to Launch Singapore AI Data Center in 2029",
-          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQbklTbUczUGpnT29BLXJ1dUQ1RTJSTy1TNVhnMnVNTDhvMUVFQXhkVmF5NXB1ZVJPZnZKaEJ0eEhfOXR4R2JVSlloU3lJRENyUG04WGwydm5VbG1BdEk1eFROUThHSlRxX1FXcVZhRGRlTUVPV3hZRVBmamlzamppRVRLcnM4MTZKY0pyOUxEUEVYZ2RnV2JQWExjSjU?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "western",
-      "global": true,
-      "merged": [
-        "cebbb5bca9"
-      ],
-      "updated": "2026-12-11T10:36:45+00:00",
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1506399558188-acca6f8cbf41?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8ZGF0YSUyMGNlbnRlciUyMHNlcnZlcnN8ZW58MXwwfHx8MTc5NjM5ODg3NHww&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/server-racks-in-data-center-klWUhr-wPJ8?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "imgix",
-        "author_page": "https://unsplash.com/@imgix?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "Rows of black server racks with white logos in a data center",
-        "kind": "topic",
-        "words": "data center servers",
-        "v": 5
-      },
-      "photo_words": "data center servers",
-      "photo_tried": 5,
-      "title_km": "ក្រុមហ៊ុន Sea ដែលជាក្រុមហ៊ុនមេរបស់ Shopee នឹងសាងសង់មជ្ឈមណ្ឌលទិន្នន័យ AI តម្លៃ ១,២ ពាន់លានដុល្លារ នៅសិង្ហបុរី",
-      "title_en": "Shopee Parent Sea to Build $1.2 Billion AI Data Centre in Singapore",
-      "brief_km": "ក្រុមហ៊ុន Sea (ក្រុមហ៊ុនសិង្ហបុរី និងជាក្រុមហ៊ុនមេរបស់ប្រព័ន្ធពាណិជ្ជកម្មអេឡិចត្រូនិច Shopee) គ្រោងនឹងសាងសង់មជ្ឈមណ្ឌលទិន្នន័យបញ្ញាសិប្បនិម្មិត (AI) តម្លៃ ១,២ ពាន់លានដុល្លារ នៅលើកោះ Jurong ក្នុងប្រទេសសិង្ហបុរី។ នេះគឺជាលើកដំបូងបង្អស់ដែលក្រុមហ៊ុនបច្ចេកវិទ្យាមួយនេះ នឹងរចនា និងអភិវឌ្ឍមជ្ឈមណ្ឌលទិន្នន័យផ្ទាល់ខ្លួនរបស់ខ្លួន។ ដោយសារសិង្ហបុរីជាសមាជិកអាស៊ាន ការវិនិយោគលើហេដ្ឋារចនាសម្ព័ន្ធបច្ចេកវិទ្យាធំៗបែបនេះ អាចជួយពង្រឹងសមត្ថភាពឌីជីថលនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
-      "brief_en": "Sea (Singapore's technology firm and parent company of e-commerce platform Shopee) plans to build a $1.2 billion AI data centre on Jurong Island in Singapore. This is the first time the technology company will design and develop its own data centre. As Singapore is an ASEAN member, major technology investments in the country can support the digital infrastructure across Southeast Asia.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-11T11:48:44+00:00"
-    },
-    {
-      "key": "34c7817f8d",
-      "lang": "en",
-      "title": "Resilient Malaysian Companies Honoured at SME100 Awards 2026 for Turning Economic Turbulence into Sustainable Growth",
-      "outlets": 3,
-      "topics": [
-        "economy",
-        "people"
-      ],
-      "countries": [
-        "malaysia"
-      ],
-      "official": false,
-      "latest": "2026-12-11T10:26:00+00:00",
-      "first": "2026-12-11T10:26:00+00:00",
-      "refs": [
-        {
-          "source": "巴士的報",
-          "title": "Resilient Malaysian Companies Honoured at SME100 Awards 2026 for Turning Economic Turbulence into Sustainable Growth",
-          "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNdVVkdUtoWXd3VHZJOGljWDlDM0QwR29Hd1BQeWUzVmtzcFA3SC1pYnhJVTJvaEl3SU04M3k0VE42MHpFS1hmcmFNMThrS3liRVhndkhTZTV0dmlTblh0OTROM0RGeVJNZUFqQ09PQXVPeU4tTDJHalhHMFNWeHZLcEw2OXFDRUl4UkU0UWUxZWpsN29PeFpxS3p3cFdjVkthTE00bzA5UHR0WTFkeDlmLTYwZllEMFM4LUhleTVUdmxLclF2b09jZjBOV1E2RkNIRHFPRlBUbk5QZGR2WVJUaWdlTU5RREQ0dHF3N1ZZVktMYkpvcWpGR0pWUTc?oc=5"
-        },
-        {
-          "source": "aapnews.aap.com.au",
-          "title": "Resilient Malaysian Companies Honoured at SME100…",
-          "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE43V2NNQnU4T2JNX0pLbW1pSERRZ1JtRUQ0MHdUeTBGNWRvaW5XbFhldTBtaWswNU9UNG1QeGV1MmhVeWdrVlRtbDRDeTdrcmtCdEZhc2hFTnQxTnZ5V0VTMDVqbw?oc=5"
-        },
-        {
-          "source": "PR Newswire Asia",
-          "title": "Resilient Malaysian Companies Honoured at SME100 Awards 2026 for Turning Economic Turbulence into Sustainable Growth - PR Newswire APAC",
-          "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQME55Wl9ZSnlJbzhjd3VVY1VxLUNGLWxzVlgxYXBFSkN2VEdWTzNXTXNKamJtQjhqaEltakpCY0tBUGpYd05STDZETjM0UXBqUEFzWlFZME54eTNnU0YxWm5QMkNsRDZtX3FVanhJQzlUUXlyWVNvelBrWTdudW1ac05GTm1yMHRGRk9SbmZmazlPWUFrOGNud0d3UE5IMUZjLU1qYWFIemcwTnFVQ3RxYVJYQlJYRjlzU1RuV0dYUjBJVDgzSzM0WVhaazd2VGp3UmR5ZXVSaktzY0RDNGdqS1RjOWdPN3NUQ0szOFhLeGxJQ1U5Z0w4d3BB?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "photo_words": "none",
-      "photo_tried": 5,
-      "title_km": "ក្រុមហ៊ុនម៉ាឡេស៊ីទទួលបានការលើកតម្កើងក្នុងកម្មវិធីពានរង្វាន់ SME100 ឆ្នាំ២០២៦",
-      "title_en": "Malaysian Companies Honoured at SME100 Awards 2026",
-      "brief_km": "ក្រុមហ៊ុនអាជីវកម្មរបស់ប្រទេសម៉ាឡេស៊ី ត្រូវបានផ្តល់កិត្តិយសនៅក្នុងកម្មវិធីប្រគល់ពានរង្វាន់ SME100 ឆ្នាំ២០២៦។ កម្មវិធីនេះបានទទួលស្គាល់ក្រុមហ៊ុនដែលមានភាពធន់ ក្នុងការផ្លាស់ប្តូរផលលំបាកសេដ្ឋកិច្ចទៅជាការរីកចម្រើនប្រកបដោយចីរភាព។ ដោយសារប្រទេសម៉ាឡេស៊ីជាសមាជិក អាស៊ាន ការប្រែប្រួល និងភាពរឹងមាំនៃសហគ្រាសធុនតូច និងមធ្យមនៅក្នុងប្រទេសនេះ អាចជួយទ្រទ្រង់ដល់ស្ថិរភាពសេដ្ឋកិច្ចនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
-      "brief_en": "Malaysian businesses were honoured at the SME100 Awards 2026. The awards recognized resilient companies for turning economic turbulence into sustainable growth. As Malaysia is an ASEAN member state, the strength of its small and medium enterprises can support economic resilience across Southeast Asia.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-12T07:48:47+00:00"
-    },
-    {
-      "key": "4825831fdc",
-      "lang": "en",
-      "title": "Sun Group opens Rixos Phu Quoc Vietnam, bringing the brand’s luxury all-inclusive resort model to Hon Thom Island",
-      "outlets": 3,
-      "topics": [
-        "travel"
-      ],
-      "countries": [
-        "vietnam",
-        "asean"
-      ],
-      "official": false,
-      "latest": "2026-12-11T09:27:38+00:00",
-      "first": "2026-12-11T09:27:38+00:00",
-      "refs": [
-        {
-          "source": "Vietnam+ (VietnamPlus)",
-          "title": "Sun Group opens Rixos Phu Quoc Vietnam, bringing the brand’s luxury all-inclusive resort model to Hon Thom Island",
-          "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOTnVBRVNEcnc3ak5KSzNmWWhEdE5jMEY4Y21mdVhwb0htZTVGWEFUaFNpR2pGbGdHbXp0bWk0enVCNXQ0cjVOMlk5cl81SGdfSGNkNUhmMUtkTV9zLV9FaDBTV29LU0UzcnhMRXlRNzU3TWg5dFNvMjN0UHFTQkYxdDJIR3Zyak1mNS1aNW9wU3VTeTlpY0tNSXVRckQ2bnB6aTl1NTEwNG1YT0VnSmw4VG1HRkpEZG11WkFMTm4yN1czaHRoc1hKZFA4TFAwcDhfbFVLRW0xRExfWFpEMGhNQ3c5ZnVwZDA?oc=5"
-        },
-        {
-          "source": "Hospitality Net",
-          "title": "Rixos Phu Quoc Vietnam Pioneers All-Inclusive, All-Exclusive Luxury Hospitality in Southeast Asia",
-          "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPNU9BNFU2bzVJZkxZQXNkUF9XM1NMaGRKT3ZCTEx1UloyWVZxZzljakQ2ZjRBaEVFRlBVWnJrRFNGc3JVQ1I0blhLVkIyYmZudFZlb0FHWll3dXY5LWZYT1V3Z3d6MjRfUGJCSy10cW5FRmxaOEtUa09uNzNtNUh1d0lQWHZPNkVRUTVjbUFDbFBZcG9hSEFqaFFZSE82NW1fRUlKN29pZnRDU3BvVHhUVnFkT3I5MXh4NXJ2SG93UWY0emVKeDZJSlktY3JLVm1hSUNJbnJyR3dqVTY0czUybnRaSQ?oc=5"
-        },
-        {
-          "source": "VnExpress International",
-          "title": "Sun Group opens Rixos Phu Quoc Vietnam, bringing luxury all-inclusive model to Southeast Asia",
-          "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQcmRLR1VUQWhjejZsLWswYUpNMUNJblZJY0tPQkFfdmhibGdReHo2ZDBRUmEycnlZLUpYS1lWQnZIUU45aDlNWnVQVjRpYk9xOTFqa2YwVjdoSmYxY1l2MWRJLXVXdEF0M1dlRWRRRmxDbEdsZW84SFRiQm5heV85TEVGSXVld0daMHozRHByajJtUHVyM2V3N2d3UzNQOWFiN2pvU0U3eTAwNFJZcVc5em02b29WYVlyaEJvSmxXbGxvVm1ObC1oTmNla1VOckV5c0tZNFh3LW8?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "photo_words": "none",
-      "photo_tried": 5,
-      "title_km": "ក្រុមហ៊ុន Sun Group បើកសម្ពោធរមណីយដ្ឋាន Rixos Phu Quoc នៅប្រទេសវៀតណាម",
-      "title_en": "Sun Group Opens Rixos Phu Quoc Resort in Vietnam",
-      "brief_km": "ក្រុមហ៊ុន Sun Group (ក្រុមហ៊ុនអចលនទ្រព្យ និងទេសចរណ៍របស់វៀតណាម) បានបើកសម្ពោធរមណីយដ្ឋាន Rixos Phu Quoc Vietnam នៅលើកោះ Hon Thom។ ការបើកនេះបាននាំយកម៉ូដែលរមណីយដ្ឋានបែបប្រណិត (luxury all-inclusive) របស់ម៉ាកសញ្ញា Rixos មកកាន់ប្រទេសវៀតណាម។ គម្រោងនេះក៏បាននាំយកម៉ូដែលរមណីយដ្ឋានសម្រាកលំហែកាយបែបប្រណិតនេះមកកាន់តំបន់អាស៊ីអាគ្នេយ៍ផងដែរ។",
-      "brief_en": "Sun Group (a Vietnamese real estate and tourism company) has opened Rixos Phu Quoc Vietnam on Hon Thom Island. The opening introduces the Rixos brand's luxury all-inclusive resort model to Vietnam. The launch brings this luxury all-inclusive hospitality model to Southeast Asia.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-11T23:48:55+00:00"
     }
   ],
-  "new": 7
+  "new": 3
 }
