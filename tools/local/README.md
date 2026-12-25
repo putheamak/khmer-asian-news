@@ -16,6 +16,7 @@ Local checks (run in a session sandbox, no internet needed): `python3 tools/loca
 - check_invoice.py — the buyer's order invoice (number 1–100), back/cancel, the waiting-order button, the desk (24 Dec)
 - check_steady.py — the top picture, header and cards stay still, frame by frame (24 Dec)
 - check_mod_deals.py — Moderation → Phsar requests: numbers, approve, decline, the seller's bell (24 Dec)
+- check_linkedin.py — LinkedIn posts in one template; the tall picture opens large, Back closes it (25 Dec)
 
 Helpers (25 Dec): `bash tools/local/start_server.sh` starts the local post server most checks need (`… stop` ends it and removes its settings file);
 `bash tools/local/live_check.sh [open]` waits for the publish and checks the live site. Server tests: `cd server; FAKE_GEMINI=1 node --test test/*.mjs`.

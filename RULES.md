@@ -1603,3 +1603,14 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - The Telegram report says how many calls were half price. A call that got no answer in time may still be billed by Google: it is reported, not counted.
 - Review with Mak on real runs before 31 Dec: number of stories, time live, $ per story. Only the radar uses Flex; «សួរតាព្រហ្ម» stays normal (readers wait for it).
 - Checks: tests/test_flex.py.
+
+### 25 Dec 2026, 15:10 — LinkedIn posts: ONE template (Mak, 3 pictures: different word sizes and buttons, empty space at the bottom)
+- RULE: every LinkedIn post has the same word size (LinkedIn's 14 px), Like · Comment · Share on ONE row, and the card ends where the post ends, on every
+  screen. Header, border and our 5 buttons are the same as for Facebook, Telegram, Instagram… LinkedIn's second frame line is hidden.
+- Replaces 24 Dec 14:38 "tall pictures whole, so their words are larger": a post is never zoomed again. LinkedIn cuts a picture at 400 px; a tall one (book cover,
+  letter) is laid WHOLE into that same place, from LinkedIn's own address (nothing copied), and a tap opens it large (tap, Esc or Back closes it).
+- Cause of the empty space: LinkedIn never tells its height and ours was guessed for videos (420 px) and for the bottom rows. Now it is worked out from the
+  post's parts, measured on 30 real posts of every kind (video wide/tall, picture, photos, link, document, re-shared): right within 1 px at 320–840 px screens.
+- Phones narrower than about 410 px: LinkedIn breaks its buttons into two rows below 370 px, so the whole post is drawn 370 px wide and made 5–13 % smaller.
+- Not measured (no real example found): posts with words only, 3+ photos, square videos, polls. If one shows a gap: run the measure below with its link.
+- Checks: tools/local/check_linkedin.py; workflow "Facebook box probe", `video` = linkedin (our page with the real LinkedIn) or linkedin-measure (LinkedIn alone).

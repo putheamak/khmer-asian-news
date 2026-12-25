@@ -1,23 +1,19 @@
-"""Read-only: the LIVE site's own feed on a tablet that is turned and a laptop that is zoomed: any open card blank or not full width?"""
+"""Read-only: the LinkedIn posts on the LIVE site: one word size, and the card ends where LinkedIn's post ends? Pictures in shots/."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 out = Path("shots"); out.mkdir(exist_ok=True); bad = 0
-JS = """()=>[...document.querySelectorAll('#col .fbx.on')].map(e=>{const c=e.closest('.ecard'),f=e.querySelector('iframe'),i=e.querySelector('img'),R=f&&f.getBoundingClientRect(),r=e.getBoundingClientRect();const li=e.classList.contains('sx-linkedin');
- return {id:c?c.id:'story',app:e.className.match(/sx-\\w+/)?.[0]||'facebook',near:r.bottom>-1000&&r.top<innerHeight+1000,h:e.offsetHeight,blank:!e.classList.contains('gone')&&(!(f||i)||e.offsetHeight<100||(e.className.includes('sx-')&&!!e.querySelector('.fb-post,.fb-video'))),narrow:li&&!!f&&Math.abs(R.width-e.clientWidth)>4}})"""
 with sync_playwright() as p:
     b = p.chromium.launch(); r = b.new_context().request; ids = [x["id"] for x in r.get("https://taprom.com/api/feed").json()["posts"] if "linkedin.com" in (x.get("link") or "")]
-    print("LinkedIn posts in the feed:", ids, "| new version:", "24 Dec (Mak: cards went blank" in r.get("https://taprom.com/").text(), flush=True)
-    for name, sizes in {"tablet": [(800, 1280), (1280, 800), (800, 1280)], "laptop": [(1500, 900), (3000, 1800), (1100, 700)]}.items():
-        pg = b.new_context(viewport={"width": sizes[0][0], "height": sizes[0][1]}, locale="km-KH").new_page(); pg.goto("https://taprom.com/?shot=1", wait_until="load"); pg.wait_for_timeout(4000)
-        for k in range(40):
-            pg.evaluate("scrollBy(0,1500)"); pg.wait_for_timeout(700)
+    print("LIVE posts", ids, "| new version:", "one template" in r.get("https://taprom.com/").text().lower() or "1 template" in r.get("https://taprom.com/").text(), flush=True)
+    for W, H in ((390, 1300), (820, 1500), (1536, 1400)):
+        pg = b.new_context(viewport={"width": W, "height": H}, locale="km-KH").new_page(); Z = set()
         for i in ids:
-            if pg.evaluate("i=>{const e=document.getElementById('ec-'+i);e&&e.scrollIntoView({block:'center'});return !!e}", i): pg.wait_for_timeout(3500)
-        for k, (W, H) in enumerate(sizes):
-            if k: pg.set_viewport_size({"width": W, "height": H}); pg.wait_for_timeout(5000)
-            x = pg.evaluate(JS); B = [y for y in x if y["blank"] or y["narrow"]]; bad += len(B); apps = {}
-            for y in x: apps[y["app"]] = apps.get(y["app"], 0) + 1
-            print("LIVE", name, W, "open cards", len(x), apps, "| blank or narrow:", B, flush=True)
-        pg.close()
+            pg.goto(f"https://taprom.com/?shot=1#u{i}", wait_until="load"); pg.reload(); f = f"#ec-{i} iframe"
+            try: pg.wait_for_selector(f, timeout=20000)
+            except Exception: bad += 1; print("BAD no frame", W, i); continue
+            pg.wait_for_timeout(5000); real = pg.query_selector(f).content_frame().evaluate("()=>{const a=document.querySelector('article');return a?a.getBoundingClientRect().height:0}")
+            x = pg.evaluate("i=>{const f=document.querySelector('#ec-'+i+' iframe'),s=f.closest('.lis'),c=document.getElementById('ec-'+i);return {frame:f.offsetHeight,scale:s?s.style.transform.match(/scale\\((.*)\\)/)[1]:'old',card:c.offsetHeight,pic:!!c.querySelector('.lipic')}}", i)
+            Z.add(x["scale"]); ok = abs(x["frame"] - real) <= 3; bad += not ok; print("LIVE", "OK " if ok else "BAD", W, i, x, "real", round(real), flush=True); pg.evaluate("document.querySelectorAll('#instMsg,.inst').forEach(e=>e.remove())")
+            c = pg.query_selector(f"#ec-{i}"); c.scroll_into_view_if_needed(); c.screenshot(path=str(out / f"live-{i}-{W}.png"))
+        ok = len(Z) == 1; bad += not ok; print("LIVE one size", ok, W, Z); pg.close()
     print("RESULT", bad, "bad"); b.close()
-(out / "note.txt").write_text("live check")

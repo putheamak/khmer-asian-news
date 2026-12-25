@@ -170,6 +170,16 @@ test("LinkedIn (23 Dec): post links known, phone link opened without tracking, p
   assert.equal((await (await linkedinInfo(P, undefined, async () => res(999))).json()).gone, false);
 });
 
+test("25 Dec: LinkedIn parts for one template: a video's shape and link line, a link's title, an organisation's name", async () => {
+  const { linkedinInfo } = await import("../src/index.js"); const U = "https://www.linkedin.com/feed/update/urn:li:activity:";
+  const get = async (n, h) => (await linkedinInfo(U + n, undefined, async () => res(200, {}, "<article>" + h + '<div data-test-id="main-feed-activity-embed-card__social-actions"></div></article>'))).json();
+  const head = '<div><a>Canva</a><p>2,926,909 followers</p></div>', w = '<p data-test-id="main-feed-activity-embed-card__commentary">Hi</p>';
+  const v = await get("7540355364647510016", head + w + '<div data-test-id="feed-native-video-content"><video data-aspect-ratio="0.5625"></video></div><a>Refresh your website</a>');
+  assert.deepEqual([v.kind, v.ratio, v.strip, v.org, v.name], ["video", 0.5625, "Refresh your website", true, "Canva"]);
+  const l = await get("6991428791713632258", "<a>Mak</a>" + w + '<a data-test-id="article-content"><img data-delayed-url="https://media.licdn.com/p?a=1&amp;b=2"><span data-test-id="article-content__title"> A &amp; B </span></a>');
+  assert.deepEqual([l.kind, l.title, l.img, l.org, l.name, l.strip], ["article", "A & B", "https://media.licdn.com/p?a=1&b=2", false, null, null]);
+});
+
 test("24 Dec: a Google Maps link (short too) gives LAT, LON; other sites are refused; smallest delivery order", async () => {
   const { mapLink, mapLatLon, dealQty } = await import("../src/index.js");
   assert.deepEqual(mapLatLon("https://www.google.com/maps/place/X/@11.5,104.8,17z/data=!3m1!8m2!3d11.5563!4d104.9012"), [11.5563, 104.9012]);
