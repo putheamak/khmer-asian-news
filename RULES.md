@@ -1636,3 +1636,17 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   in the report itself: workflow "Facebook box probe", video = `pub-find`, words = `<entry id> <words>`.
 - CADT-IDRI datasets (checked 25 Dec): KQuAD is CC BY 4.0, needs a sign-in; KhmerEduDoc is CC BY-NC (not for a business). See the advice to Mak:
   use KQuAD as an exam for Ask, do not train a model of our own.
+
+### 25 Dec 2026, 19:14 — Ask Taprom answers critical questions like a chatbot; 100 more publications (Mak)
+- `ask_answers.yaml`: prepared answers (Khmer + English) for 14 services (visa, extension, driving licence for Cambodians and for foreigners,
+  vehicles, birth, marriage/death/single, ID card, residence and family book, NSSF, work permit, traffic fines, land, tax). Written by AI from
+  the page named in `url`; level `official` (the office's page) or `reported` (law firm, press, open data → the answer says "as reported").
+  They are DRAFTS («រង់ចាំពិនិត្យ»), used for editors only — also after Ask opens to readers — until Mak saves them under «✍️» on the Ask page.
+- Most government sites refuse robots (service.gov.kh, mpwt, nssf, mfaic, evisa, GDI news…). We do not go around that. So these answers are
+  re-read by hand; Office watch tells when fees change.
+- Search by meaning: `server/src/asklib.js` (ASK_TOPICS = the words people use for each service). New slang goes there. If no word is known,
+  one very small Gemini call names the service. Checks: `node tools/ask_find.mjs` (free, 60 questions, at least 95% right source first) and the
+  workflow "Ask exam" (real Gemini, about $0.10–0.15): figures of 26 critical questions + 6 it must not guess. Run both after any change to Ask.
+- A source number written in Khmer digits [១] is the same as [1] (the exam found it; right answers were shown as "not known").
+- KQuAD (CADT-IDRI, CC BY 4.0) is part of the exam as soon as the secret HF_TOKEN exists. We test with it; we do not train a model.
+- Publications: 120 entries, 8 topics. `from: "abstract"` = our summary was made from the publisher's abstract, not the full report: shown on the card.

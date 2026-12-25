@@ -15,8 +15,24 @@
    "en": "Education"
   },
   "people": {
-   "km": "ប្រជាជន និងសុខភាព",
-   "en": "People & health"
+   "km": "ប្រជាជន សុខភាព និងសង្គម",
+   "en": "People, health & society"
+  },
+  "environment": {
+   "km": "បរិស្ថាន និងអាកាសធាតុ",
+   "en": "Environment & climate"
+  },
+  "infra": {
+   "km": "ផ្លូវ ទីក្រុង និងថាមពល",
+   "en": "Roads, cities & energy"
+  },
+  "governance": {
+   "km": "រដ្ឋបាល និងថវិកាជាតិ",
+   "en": "Government & budget"
+  },
+  "culture": {
+   "km": "ប្រវត្តិសាស្ត្រ និងវប្បធម៌",
+   "en": "History & culture"
   }
  },
  "items": [
@@ -40,6 +56,53 @@
    "sum_en": "The World Bank’s twice-yearly report expects Cambodia’s growth to slow to 3.5% in 2026, from 5.3% in 2025. Factory exports remain strong, but the domestic economy has weakened because of high energy prices and slow credit. The special section looks at preparing for the end of least developed country (LDC) status. It recommends lower trade costs, support for workers and exporters, and closer links between local firms and exports.",
    "checked": "2026-12-25",
    "report_no": "218064"
+  },
+  {
+   "id": "jr-reclaiming-indigenous-customary-lands-2026",
+   "topic": "people",
+   "level": "peer",
+   "date": "2026-12-03",
+   "title": "Reclaiming Indigenous customary lands: Strategic engagement with communal and private land titling in Cambodia",
+   "title_km": "ជនជាតិដើមភាគតិច និងការទាមទារដីប្រពៃណីមកវិញ",
+   "title_km_ours": true,
+   "authors": [
+    "Sarou Long"
+   ],
+   "publisher": "Journal of Political Ecology",
+   "url": "https://doi.org/10.2458/jpe.8611",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ដីប្រពៃណីរបស់ជនជាតិដើមភាគតិច រងសម្ពាធពីសម្បទាន តំបន់ការពារ និងអ្នកមកពីខាងក្រៅ។ សហគមន៍ស្នើសុំប្លង់ដីសមូហភាព ប៉ុន្តែគ្រួសារជាច្រើនក៏ស្នើសុំប្លង់ឯកជនដែរ។ វិធីនេះការពារដីបានក្នុងរយៈពេលខ្លី តែអាចធ្វើឱ្យដីសមូហភាពបែកខ្ញែកក្នុងរយៈពេលវែង។",
+   "sum_en": "Indigenous customary land is under pressure from concessions, protected areas and outsiders. Communities ask for communal land titles, but many families also ask for private titles. This protects land in the short term but may break up communal land in the long term.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.2458/jpe.8611"
+  },
+  {
+   "id": "jr-fishing-cat-kingdom-water-2026",
+   "topic": "environment",
+   "level": "peer",
+   "date": "2026-11-25",
+   "title": "The fishing cat in the Kingdom of Water: first review of presence, population size, distribution and conservation in Cambodia",
+   "title_km": "ខ្លាត្រីនៅកម្ពុជា៖ ចំនួន ទីតាំង និងការអភិរក្ស",
+   "title_km_ours": true,
+   "authors": [
+    "Vanessa Herranz Muñoz",
+    "Reaksmey Sophatt",
+    "Naruemon Tantipisanuh",
+    "et al."
+   ],
+   "publisher": "Oryx",
+   "url": "https://doi.org/10.1017/s0030605325102378",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ខ្លាត្រីជាសត្វកម្រ ហើយកំពុងបន្តពូជនៅព្រៃកោងកាងភាគនិរតីកម្ពុជា។ អ្នកស្រាវជ្រាវប៉ាន់ថា នៅមានតែ ៣៤–៦៧ ក្បាលប៉ុណ្ណោះក្នុងប្រទេស។ ការបរបាញ់ និងការបាត់បង់ព្រៃ ជាគ្រោះថ្នាក់ធំបំផុត ហើយតំបន់ការពារ ១៩ ត្រូវបានកំណត់ជាកន្លែងអាទិភាព។",
+   "sum_en": "The fishing cat is rare, and it is breeding in the mangroves of south-west Cambodia. Researchers estimate that only 34-67 remain in the country. Poaching and forest loss are the main threats, and 19 protected areas were named as priority places.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.1017/s0030605325102378"
   },
   {
    "id": "cas-2025",
@@ -119,6 +182,31 @@
    }
   },
   {
+   "id": "jr-grow-against-flow-impact-2026",
+   "topic": "agriculture",
+   "level": "peer",
+   "date": "2026-09-16",
+   "title": "Grow against the flow: The impact of off-season vegetable production in Cambodia",
+   "title_km": "ដាំបន្លែក្រៅរដូវនៅកម្ពុជា៖ ផលលើចំណូលកសិករ",
+   "title_km_ours": true,
+   "authors": [
+    "Liz Ignowski",
+    "Pepijn Schreinemachers",
+    "Mercy Maiwa Mwambi",
+    "et al."
+   ],
+   "publisher": "PLoS ONE",
+   "url": "https://doi.org/10.1371/journal.pone.0350969",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "កសិករដែលបានបណ្តុះបណ្តាល បានប្រើបច្ចេកទេសដាំបន្លែក្រៅរដូវថ្មី ៣–៤ មុខ។ ២ ឆ្នាំក្រោយ ចំនួនអ្នកដាំសណ្តែកកួរនៅរដូវវស្សា កើន ៤៦ ភាគរយពិន្ទុ ហើយចំណូលកើនប្រហែល ៣០០ ដុល្លារក្នុងមួយនាក់។ ៣ ឆ្នាំក្រោយ ចំណូលបន្ថែមថយចុះ តែនៅមានសារៈសំខាន់។",
+   "sum_en": "Trained farmers used 3-4 new techniques to grow vegetables out of season. Two years later, 46 percentage points more of them grew yardlong beans in the wet season, and income rose by about USD 300 each. After three years the extra income was smaller but still clear.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.1371/journal.pone.0350969"
+  },
+  {
    "id": "clfs-2025",
    "topic": "economy",
    "level": "official",
@@ -189,6 +277,119 @@
    "report_no": "211739"
   },
   {
+   "id": "wb-delivering-resilient-inclusive-affordable-2026",
+   "topic": "infra",
+   "level": "institution",
+   "date": "2026-06-25",
+   "title": "Delivering Resilient, Inclusive, and Affordable Housing in Cambodia: A Roadmap for Reform and Investment",
+   "title_km": "លំនៅឋានធន់ បរិយាប័ន្ន និងតម្លៃសមរម្យនៅកម្ពុជា៖ ផែនទីបង្ហាញផ្លូវ",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099062426233064769",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ប្រជាជនទីក្រុងកើនលឿន ប៉ុន្តែផ្ទះថ្មីភាគច្រើនថ្លៃពេក សម្រាប់អ្នកមានចំណូលទាប និងមធ្យម។ បញ្ហាផ្សេងមាន ហានិភ័យអាកាសធាតុ ការអនុវត្តស្តង់ដារសំណង់ខ្សោយ និងពិបាករកប្រាក់កម្ចី។ របាយការណ៍ស្នើការកែទម្រង់ ដើម្បីបង្កើនផ្ទះតម្លៃសមរម្យ។",
+   "sum_en": "Cities are growing fast, but most new homes are too expensive for low and middle-income people. Other problems are climate risk, weak building standards and difficult finance. The report proposes reforms to increase affordable housing.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "211738"
+  },
+  {
+   "id": "wb-resilient-homes-safer-families-2026",
+   "topic": "infra",
+   "level": "institution",
+   "date": "2026-06-24",
+   "title": "Resilient Homes, Safer Families: A Guide to Building and Reinforcing Simple Houses in Cambodia",
+   "title_km": "ផ្ទះធន់ គ្រួសារសុវត្ថិភាព៖ មគ្គុទ្ទេសក៍សាងសង់ និងពង្រឹងផ្ទះសាមញ្ញនៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Ministry of Land Management, Urban Planning and Construction"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099062426233074944",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "មគ្គុទ្ទេសក៍នេះរៀបចំដោយក្រសួងរៀបចំដែនដី ជាមួយដៃគូ សម្រាប់អ្នកសង់ផ្ទះដោយខ្លួនឯង។ វាពន្យល់ងាយៗ ពីវិធីសង់ និងពង្រឹងផ្ទះ ឱ្យធន់នឹងទឹកជំនន់ ខ្យល់ខ្លាំង និងកម្តៅ។ កម្ពុជាមិនទាន់មានស្តង់ដារជាតិសម្រាប់ផ្ទះសាមញ្ញទេ ដូច្នេះឯកសារនេះជួយបំពេញចន្លោះ។",
+   "sum_en": "The Ministry of Land Management made this guide with partners for people who build their own homes. It explains simply how to build and strengthen a house against floods, strong wind and heat. Cambodia has no national code for simple houses yet, so the guide helps fill the gap.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "211740"
+  },
+  {
+   "id": "wb-subnational-administration-infrastructure-fi-2026",
+   "topic": "governance",
+   "level": "institution",
+   "date": "2026-06-24",
+   "title": "Cambodia - Subnational Administration Infrastructure Finance and Institutional Capacity to Deliver Services",
+   "title_km": "ហិរញ្ញប្បទានហេដ្ឋារចនាសម្ព័ន្ធរបស់រដ្ឋបាលថ្នាក់ក្រោមជាតិ និងសមត្ថភាពផ្តល់សេវា",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099062426233035519",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "របាយការណ៍នេះវាយតម្លៃវិមជ្ឈការ ជាពិសេសតួនាទីរដ្ឋបាលក្រុង ស្រុក ខណ្ឌ។ រដ្ឋបាលទាំងនេះមានភារកិច្ចច្រើន ប៉ុន្តែខ្វះថវិកា បុគ្គលិក និងជំនាញ ហើយពឹងផ្អែកលើថវិកាពីថ្នាក់ជាតិ។ វាស្នើឱ្យកំណត់ភារកិច្ចឱ្យច្បាស់ និងពង្រឹងសមត្ថភាព។",
+   "sum_en": "This report assesses decentralisation, especially the role of city, district and khan administrations. They have many duties but lack money, staff and skills, and depend on transfers from the national level. It proposes clearer duties and stronger capacity.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "211737"
+  },
+  {
+   "id": "wb-status-health-service-delivery-2026",
+   "topic": "people",
+   "level": "institution",
+   "date": "2026-06-23",
+   "title": "Cambodia - Status of Health Service Delivery: Results of a Mixed Method Study of Public and Private Health Facilities - Policy Note",
+   "title_km": "ស្ថានភាពនៃការផ្តល់សេវាសុខភាពនៅកម្ពុជា៖ ការសិក្សាលើមូលដ្ឋានសុខាភិបាលរដ្ឋ និងឯកជន",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099062326053026409",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះពិនិត្យមូលដ្ឋានសុខាភិបាល ២៨៨ កន្លែង ក្នុង ១១ ខេត្ត ទាំងរដ្ឋ និងឯកជន។ វាមើលបុគ្គលិក ថ្នាំ ឧបករណ៍ ហិរញ្ញវត្ថុ និងបទពិសោធន៍អ្នកជំងឺ។ ក្រុមការងារធ្វើសម្ភាសជាង ១៣០០ លើក ជាមួយអ្នកជំងឺ អ្នកផ្តល់សេវា និងមន្ត្រី។",
+   "sum_en": "This study looked at 288 public and private health facilities in 11 provinces. It checked staff, medicines, equipment, money and patients' experience. The team did more than 1300 interviews with patients, providers and officials.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "211588"
+  },
+  {
+   "id": "jr-risk-taking-informal-norms-2026",
+   "topic": "infra",
+   "level": "peer",
+   "date": "2026-06-12",
+   "title": "Risk-taking, informal norms, and social identity in urban traffic: A mixed-methods study of driver behaviour in Phnom Penh, Cambodia",
+   "title_km": "ការប្រថុយ និងទម្លាប់ក្នុងការបើកបរនៅភ្នំពេញ",
+   "title_km_ours": true,
+   "authors": [
+    "Rafael Martínez",
+    "Chheng Kimlong",
+    "Alfredo C. Panizales",
+    "et al."
+   ],
+   "publisher": "Transportation Research Interdisciplinary Perspectives",
+   "url": "https://doi.org/10.1016/j.trip.2026.102102",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះពិនិត្យអាកប្បកិរិយាអ្នកបើកបរនៅភ្នំពេញ។ ការបើកបរតាមទម្លាប់ និងតាមសភាវគតិ ជារឿងធម្មតាប្រចាំថ្ងៃ។ ការប្រថុយអាស្រ័យលើអ្វីដែលអ្នកដទៃធ្វើ និងថាតើគេជឿថាមានការអនុវត្តច្បាប់ពិតប្រាកដឬទេ។",
+   "sum_en": "This study looks at how drivers behave in Phnom Penh. Driving by habit and instinct is a normal part of every day. Risk-taking depends on what others do and on whether people believe the law is really enforced.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.1016/j.trip.2026.102102"
+  },
+  {
    "id": "wb-ceu-2026-06",
    "topic": "economy",
    "level": "institution",
@@ -209,6 +410,97 @@
    "title_km": "បច្ចុប្បន្នភាពសេដ្ឋកិច្ចកម្ពុជា៖ ពុះពារឆ្លងវិបត្តិ – អត្ថបទផ្តោតពិសេស៖ នៅយុវវ័យរហូត?",
    "url_km": "https://documents.worldbank.org/curated/en/099072226045521513",
    "report_no": "211071"
+  },
+  {
+   "id": "jr-cost-benefit-value-chain-2026",
+   "topic": "agriculture",
+   "level": "peer",
+   "date": "2026-06-08",
+   "title": "Cost–benefit and value chain analysis of Cambodia Good Agricultural Practices versus conventional vegetable farming",
+   "title_km": "ការដាំបន្លែតាម CamGAP ប្រៀបធៀបនឹងការដាំធម្មតា៖ ថ្លៃដើម និងប្រាក់ចំណេញ",
+   "title_km_ours": true,
+   "authors": [
+    "Pao Srean",
+    "Sothea Rien",
+    "Sreynget Lo",
+    "et al."
+   ],
+   "publisher": "Cogent Food & Agriculture",
+   "url": "https://doi.org/10.1080/23311932.2026.2673260",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះធ្វើនៅបន្ទាយមានជ័យ បាត់ដំបង និងប៉ៃលិន។ កសិករ CamGAP ចំណាយលើថ្នាំ និងជីគីមីតិចជាង តែចំណាយលើជីសរីរាង្គច្រើនជាង។ ទិន្នផលមិនខុសគ្នាខ្លាំងទេ ប៉ុន្តែដំណាំពូជកូនកាត់របស់ CamGAP ខាតបង់តិចជាង និងចំណេញច្រើនជាង។",
+   "sum_en": "This study was done in Banteay Meanchey, Battambang and Pailin. CamGAP farmers spend less on pesticides and chemical fertiliser and more on organic fertiliser. Yields are not very different, but CamGAP hybrid crops lose less and earn more profit.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.1080/23311932.2026.2673260"
+  },
+  {
+   "id": "wb-addressing-public-finance-human-2026",
+   "topic": "education",
+   "level": "institution",
+   "date": "2026-06-03",
+   "title": "Cambodia - Addressing Public Finance and Human Resource Bottlenecks to Education Outcomes",
+   "title_km": "ដោះស្រាយឧបសគ្គហិរញ្ញវត្ថុ និងធនធានមនុស្ស ដើម្បីលទ្ធផលអប់រំ",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099060326061010509",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "សិស្សចូលរៀនច្រើនជាងមុន ប៉ុន្តែលទ្ធផលសិក្សាមិនទាន់ល្អតាមនោះទេ។ ការសិក្សានៅសាលា ១៨ ក្នុង ៥ ខេត្ត រកឃើញឧបសគ្គ ៦។ ឧបសគ្គរួមមាន គ្រូខ្វះការបណ្តុះបណ្តាល ថ្នាក់មានសិស្សច្រើនពេក និងខ្វះសៀវភៅសិក្សា។",
+   "sum_en": "More children go to school, but learning has not improved as much. A study of 18 schools in five provinces found six obstacles. They include teachers with too little training, very large classes and too few textbooks.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "210970"
+  },
+  {
+   "id": "wb-health-workforce-development-advance-2026",
+   "topic": "people",
+   "level": "institution",
+   "date": "2026-06-01",
+   "title": "Health Workforce Development to Advance Universal Health Coverage in Cambodia",
+   "title_km": "ការអភិវឌ្ឍបុគ្គលិកសុខាភិបាល ដើម្បីសុខភាពសកលនៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099061826000032318",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "អាយុរស់មធ្យមកើនឡើង ហើយមរណភាពម្តាយ និងកុមារថយចុះច្រើន។ ប៉ុន្តែអ្នកក្រីក្រ និងអ្នកជនបទ នៅពិបាកទទួលសេវាល្អ ហើយត្រូវចំណាយប្រាក់ខ្លួនឯងច្រើន។ របាយការណ៍និយាយថា ត្រូវបណ្តុះបណ្តាល និងបែងចែកបុគ្គលិកសុខាភិបាលឱ្យបានល្អជាងមុន ជាពិសេសនៅថ្នាក់បឋម។",
+   "sum_en": "People live longer and far fewer mothers and children die. But poor and rural people still have trouble getting good care and pay a lot themselves. The report says health workers must be better trained and distributed, especially in primary care.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "211394"
+  },
+  {
+   "id": "wb-vision-reality-priorities-growth-2026",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2026-06-01",
+   "title": "Cambodia - From Vision to Reality: Priorities for Growth and Better Jobs",
+   "title_km": "ពីចក្ខុវិស័យទៅការពិត៖ អាទិភាពសម្រាប់កំណើន និងការងារប្រសើរ",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099062626074030808",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "កម្ពុជាចង់ក្លាយជាប្រទេសចំណូលខ្ពស់នៅឆ្នាំ ២០៥០។ របាយការណ៍ឆ្នាំ ២០២៦ នេះនិយាយថា កំណើនត្រូវពឹងផ្អែកលើផលិតភាព ក្រុមហ៊ុនមានសមត្ថភាព និងកម្មករមានជំនាញ។ វាស្នើឱ្យបន្ថយថ្លៃដើមអាជីវកម្ម កែលម្អការអប់រំ និងពង្រីកមូលដ្ឋានពន្ធ។",
+   "sum_en": "Cambodia wants to be a high-income country by 2050. This 2026 report says growth must come from productivity, strong companies and skilled workers. It proposes lower business costs, better education and a wider tax base.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "211804"
   },
   {
    "id": "wb-women-online-2026",
@@ -232,6 +524,100 @@
    "report_no": "214227"
   },
   {
+   "id": "wb-investing-childcare-social-economic-2026",
+   "topic": "people",
+   "level": "institution",
+   "date": "2026-03-31",
+   "title": "Investing in Childcare: A Social and Economic Cost Benefit Analysis of Government and Employer-Supported Models in Cambodia",
+   "title_km": "ការវិនិយោគលើសេវាថែទាំកុមារ៖ ការវិភាគថ្លៃចំណាយ និងប្រយោជន៍",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099033126210522153",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ស្ត្រីកម្ពុជាប្រហែល ៧៤% ធ្វើការ ហើយមានជាង ៧៥% នៃកម្លាំងពលកម្មកាត់ដេរ។ ប៉ុន្តែស្ត្រីក៏ធ្វើការងារផ្ទះ និងថែទាំដោយគ្មានប្រាក់ឈ្នួល ប្រហែល ៩០% ដែរ។ របាយការណ៍នេះគណនាថ្លៃ និងប្រយោជន៍ នៃសេវាថែទាំកុមារ ដែលគាំទ្រដោយរដ្ឋ និងនិយោជក។",
+   "sum_en": "About 74% of Cambodian women work, and women are over 75% of garment workers. But they also do about 90% of unpaid house and care work. The report calculates the costs and benefits of childcare supported by government and employers.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "209324"
+  },
+  {
+   "id": "jr-factors-associated-low-birth-2026",
+   "topic": "people",
+   "level": "peer",
+   "date": "2026-01-01",
+   "title": "Factors Associated With Low Birth Weight in Cambodia: A Secondary Analysis of the Cambodia Demographic and Health Survey, 2021–2022",
+   "title_km": "កត្តាដែលទាក់ទងនឹងទារកមានទម្ងន់ទាបពេលកើត នៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Samnang Um",
+    "Sothy Heng",
+    "Sok Sakha",
+    "et al."
+   ],
+   "publisher": "Journal of Pregnancy",
+   "url": "https://doi.org/10.1155/jp/5551643",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះប្រើទិន្នន័យអង្កេតសុខភាពជាតិ ឆ្នាំ ២០២១–២០២២។ ទារក ៥,៩% មានទម្ងន់ទាបពេលកើត ហើយខេត្តរតនគិរីខ្ពស់ជាងគេ គឺ ១៣,៩%។ ម្តាយដែលពិនិត្យផ្ទៃពោះចាប់ពី ៤ ដង មានហានិភ័យទាបជាង។",
+   "sum_en": "This study uses the national health survey of 2021-2022. Of all babies, 5.9% had a low birth weight, and Ratanakiri was highest at 13.9%. Mothers with at least 4 pregnancy checks had a lower risk.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.1155/jp/5551643"
+  },
+  {
+   "id": "jr-food-insecurity-vulnerability-among-2026",
+   "topic": "people",
+   "level": "peer",
+   "date": "2026-01-01",
+   "title": "Food insecurity vulnerability among domestic migrants across Cambodian provinces: a multilevel analysis",
+   "title_km": "អសន្តិសុខស្បៀងក្នុងចំណោមអ្នកផ្លាស់ទីលំនៅក្នុងប្រទេស",
+   "title_km_ours": true,
+   "authors": [
+    "Maelodee Chong Armstrong",
+    "Ailiana Santosa",
+    "Paul R Kowal",
+    "et al."
+   ],
+   "publisher": "BMJ Public Health",
+   "url": "https://doi.org/10.1136/bmjph-2025-003281",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះប្រៀបធៀបអ្នកផ្លាស់ទីលំនៅ និងអ្នកមិនដែលផ្លាស់ទី។ អ្នកផ្លាស់ពីជនបទទៅជនបទ ប្រឈមនឹងការខ្វះស្បៀងច្រើនជាង។ វាស្នើឱ្យពង្រឹងច្បាប់ការងារ គាំពារសង្គម និងទិន្នន័យនៅថ្នាក់ស្រុក។",
+   "sum_en": "This study compares people who moved inside the country with those who never moved. People who moved from one rural area to another face more food shortage. It suggests stronger labour laws, social protection and district data.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.1136/bmjph-2025-003281"
+  },
+  {
+   "id": "wb-economic-update-coping-shocks-2025",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2025-12-10",
+   "title": "Cambodia Economic Update: Coping with Shocks Special Focus - Insights into the Informal Economy",
+   "title_km": "បច្ចុប្បន្នភាពសេដ្ឋកិច្ចកម្ពុជា៖ ទប់ទល់នឹងវិបត្តិ – ស្វែងយល់ពីសេដ្ឋកិច្ចក្រៅប្រព័ន្ធ",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099120925230526322",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "របាយការណ៍ខែធ្នូ ២០២៥ នេះនិយាយពីវិបត្តិ ៣៖ អចលនទ្រព្យធ្លាក់ចុះ ជម្លោះព្រំដែនជាមួយថៃ និងឧបសគ្គពាណិជ្ជកម្ម។ សហរដ្ឋអាមេរិកដាក់ពន្ធ ១៩% លើទំនិញកម្ពុជា។ ផ្នែកពិសេសសិក្សាអំពីសេដ្ឋកិច្ចក្រៅប្រព័ន្ធ។",
+   "sum_en": "This December 2025 report describes three shocks: falling property markets, the border conflict with Thailand and trade barriers. The United States put a 19% tariff on Cambodian goods. The special section studies the informal economy.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "207155"
+  },
+  {
    "id": "wb-green-jobs-2025",
    "topic": "economy",
    "level": "institution",
@@ -251,6 +637,75 @@
    "sum_en": "This report explains what a “green job” means in Cambodia. It measures them in two ways: by the tasks workers do, and by what a firm produces, such as solar panels. It also describes the features and trends of these jobs. The aim is to help schools and training centres teach the skills that such work needs.",
    "checked": "2026-12-25",
    "report_no": "206753"
+  },
+  {
+   "id": "wb-training-assessment-project-assessment-2025",
+   "topic": "education",
+   "level": "institution",
+   "date": "2025-09-29",
+   "title": "Cambodia Training Assessment Project: An Assessment of Technical and Vocational Education and Training institutes under the Oversight of the Ministry of Labor and Vocational Training",
+   "title_km": "ការវាយតម្លៃវិទ្យាស្ថានអប់រំបណ្តុះបណ្តាលបច្ចេកទេស និងវិជ្ជាជីវៈនៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099092925042533718",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "របាយការណ៍នេះវាយតម្លៃសាលាបណ្តុះបណ្តាលវិជ្ជាជីវៈ ក្រោមក្រសួងការងារ។ វាបង្ហាញថា មានការបណ្តុះបណ្តាលអ្វីខ្លះ ស្ថានភាពសាលា និងបញ្ហាដែលជួបញឹកញាប់។ លទ្ធផលត្រូវបានប្រើ ដើម្បីរៀបចំគម្រោង «ជំនាញដើម្បីការងារប្រសើរ»។",
+   "sum_en": "This report assesses vocational training schools under the Ministry of Labour. It shows what training exists, the condition of the schools and their common problems. The results were used to design the Skills for Better Jobs project.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "204828"
+  },
+  {
+   "id": "jr-achieving-universal-health-coverage-2025",
+   "topic": "people",
+   "level": "peer",
+   "date": "2025-09-01",
+   "title": "Achieving Universal Health Coverage in Cambodia: Barriers, Strategies, and Policy Recommendations",
+   "title_km": "ការសម្រេចការគ្របដណ្តប់សុខភាពសកលនៅកម្ពុជា៖ ឧបសគ្គ និងអនុសាសន៍",
+   "title_km_ours": true,
+   "authors": [
+    "Virak Sorn"
+   ],
+   "publisher": "Health Science Reports",
+   "url": "https://doi.org/10.1002/hsr2.71259",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "មរណភាពទារក និងម្តាយបានថយចុះ ហើយមនុស្សរស់បានយូរជាងមុន។ ប៉ុន្តែប្រជាជន ៨០% ពឹងលើសេវាឯកជនសម្រាប់ពិនិត្យក្រៅ ហើយមានតែ ២០% ប្រើសេវារដ្ឋ។ អ្នកនិពន្ធស្នើឱ្យពង្រឹងមូលនិធិសមធម៌សុខាភិបាល បុគ្គលិក និងហេដ្ឋារចនាសម្ព័ន្ធ។",
+   "sum_en": "Fewer babies and mothers die, and people live longer. But 80% of people rely on private outpatient care and only 20% on public care. The authors suggest a stronger Health Equity Fund, more staff and better facilities.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.1002/hsr2.71259"
+  },
+  {
+   "id": "jr-bridging-gap-examination-teacher-2025",
+   "topic": "education",
+   "level": "peer",
+   "date": "2025-07-02",
+   "title": "Bridging the gap: an examination of teacher deployment in Cambodian preschools",
+   "title_km": "ការបែងចែកគ្រូមត្តេយ្យសិក្សានៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Phal Chea",
+    "Kexin Wang",
+    "Keiichi Ogawa",
+    "et al."
+   ],
+   "publisher": "International Journal of Child Care and Education Policy",
+   "url": "https://doi.org/10.1186/s40723-025-00148-z",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះរកឃើញថា គ្រូមត្តេយ្យនៅខ្វះខ្លាំង ហើយបែងចែកមិនស្មើគ្នា។ គ្រូថ្មីដែលបានបណ្តុះបណ្តាលល្អ ភាគច្រើនទៅបង្រៀននៅទីក្រុង។ វាស្នើឱ្យបណ្តុះបណ្តាលគ្រូបន្ថែម កែលម្អទិន្នន័យ និងលើកទឹកចិត្តគ្រូឱ្យទៅបង្រៀនជនបទ។",
+   "sum_en": "This study finds a severe shortage of preschool teachers, who are unevenly distributed. Well-trained new teachers mostly go to the cities. It suggests training more teachers, better data and incentives to teach in rural areas.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.1186/s40723-025-00148-z"
   },
   {
    "id": "cac-2023",
@@ -278,6 +733,31 @@
     "km": "https://nis.gov.kh/wp-content/uploads/2025/09/1-CAC2023-Main-Report_KH.pdf",
     "en": "https://nis.gov.kh/wp-content/uploads/2025/09/2-CAC2023-Main-Report_EN.pdf"
    }
+  },
+  {
+   "id": "jr-history-education-review-literature-2025",
+   "topic": "culture",
+   "level": "peer",
+   "date": "2025-04-24",
+   "title": "History of Education in Cambodia: A Review of Literature From Past to Present",
+   "title_km": "ប្រវត្តិការអប់រំនៅកម្ពុជា៖ ពីអតីតកាលដល់បច្ចុប្បន្ន",
+   "title_km_ours": true,
+   "authors": [
+    "Sereyrath Em",
+    "Sarom Mok",
+    "Rany Sam",
+    "et al."
+   ],
+   "publisher": "Paramita: Historical Studies Journal",
+   "url": "https://doi.org/10.15294/paramita.v35i1.9207",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "អត្ថបទនេះរៀបរាប់ប្រវត្តិការអប់រំ តាំងពីសម័យបុរេប្រវត្តិ ដែលកុមាររៀនដោយមើល និងធ្វើតាមមនុស្សជុំវិញ។ ការអប់រំរុងរឿងបំផុតក្នុងសម័យអង្គរ ហើយចុះខ្សោយក្រោយអាណាចក្រដួលរលំ។ ខ្មែរក្រហមបានបំផ្លាញការអប់រំ និងសម្លាប់គ្រូជាច្រើន មុនពេលប្រទេសកសាងវាឡើងវិញ។",
+   "sum_en": "This article tells the history of education since prehistory, when children learned by watching and doing. Education was at its best in the Angkor period and declined after the empire fell. The Khmer Rouge destroyed education and killed many teachers, before the country rebuilt it.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.15294/paramita.v35i1.9207"
   },
   {
    "id": "wb-teaching-quality-2025",
@@ -322,6 +802,185 @@
    "report_no": "206751"
   },
   {
+   "id": "jr-realizing-collective-action-agency-2025",
+   "topic": "agriculture",
+   "level": "peer",
+   "date": "2025-01-23",
+   "title": "Realizing collective action in agency-constrained contexts: the case of the Community Fish Refuges in Cambodia",
+   "title_km": "ការរួមគ្នាគ្រប់គ្រងកន្លែងជម្រកត្រីសហគមន៍នៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Carla Baldivieso",
+    "Sanjiv de Silva",
+    "Pia Gleich",
+    "et al."
+   ],
+   "publisher": "Frontiers in Environmental Science",
+   "url": "https://doi.org/10.3389/fenvs.2024.1417971",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "កន្លែងជម្រកត្រីសហគមន៍ ជួយការពារត្រីនៅរដូវប្រាំង ក្រោមការគាំទ្រពីអង្គការអន្តរជាតិ។ ការសិក្សារកឃើញថា អំណាចផ្តុំនៅមនុស្សមួយចំនួន ធ្វើឱ្យអ្នកភូមិពិបាកចូលរួម។ វាស្នើឱ្យគម្រោងមានរយៈពេលវែងជាង និងឱ្យគណៈកម្មការតំណាងមនុស្សបានទូលាយជាងមុន។",
+   "sum_en": "Community fish refuges protect fish in the dry season with support from an international organisation. The study finds that power held by a few people makes it hard for villagers to take part. It suggests longer projects and committees that represent more people.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.3389/fenvs.2024.1417971"
+  },
+  {
+   "id": "wb-informal-sector-enterprise-surveys-2024",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2024-12-31",
+   "title": "Informal Sector Enterprise Surveys: What Businesses Experience - Profile of Cities in Cambodia, 2024",
+   "title_km": "អង្កេតសហគ្រាសក្រៅប្រព័ន្ធ៖ អាជីវកម្មក្នុងទីក្រុងកម្ពុជា ឆ្នាំ២០២៤",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099062626074034737",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "អង្កេតនេះសិក្សាអាជីវកម្មដែលមិនបានចុះបញ្ជី ហើយជាធម្មតាមិនមានក្នុងស្ថិតិផ្លូវការ។ វាធ្វើនៅទីក្រុង ៤ គឺ ភ្នំពេញ បាត់ដំបង សៀមរាប និងព្រះសីហនុ។ វាសួរអំពីម្ចាស់ បុគ្គលិក ហេដ្ឋារចនាសម្ព័ន្ធ និងការចុះបញ្ជី។",
+   "sum_en": "This survey studies unregistered businesses, which are usually missing from official statistics. It was done in four cities: Phnom Penh, Battambang, Siem Reap and Sihanoukville. It asked about owners, staff, infrastructure and registration.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "211803"
+  },
+  {
+   "id": "wb-economic-update-recovery-resilience-2024",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2024-12-01",
+   "title": "Cambodia Economic Update: From Recovery to Resilience - Harnessing Tourism and Trade as Drivers of Growth: Special Focus - Structural, Firm, and Business Barriers to Labor Productivity",
+   "title_km": "បច្ចុប្បន្នភាពសេដ្ឋកិច្ចកម្ពុជា៖ ពីការងើបឡើងវិញ ទៅភាពធន់ – ទេសចរណ៍ និងពាណិជ្ជកម្ម",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099120924052010564",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "របាយការណ៍ចុងឆ្នាំ ២០២៤ នេះផ្តោតលើផលិតភាពការងារ។ ផលិតភាពការងារនៅកម្ពុជាទាបណាស់ បើធៀបនឹងប្រទេសស្រដៀងគ្នា ក្នុងគ្រប់វិស័យ។ វាស្នើការកែទម្រង់អាទិភាព ៤ ផ្នែក ដើម្បីឱ្យកំណើនពឹងផ្អែកលើផលិតភាព។",
+   "sum_en": "This late 2024 report focuses on labour productivity. Cambodia's productivity is very low compared with similar countries, in every sector. It proposes four priority areas of reform so that growth comes from productivity.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "195430"
+  },
+  {
+   "id": "wb-potential-cascading-impacts-climate-2024",
+   "topic": "environment",
+   "level": "institution",
+   "date": "2024-11-25",
+   "title": "The Potential Cascading Impacts of Climate Change in Cambodia",
+   "title_km": "ផលប៉ះពាល់បន្តបន្ទាប់នៃការប្រែប្រួលអាកាសធាតុនៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099537011252429766",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះស្រមៃករណីធ្ងន់ធ្ងរ៖ ទឹកជំនន់ធំដែលអាចកើតម្តងក្នុង ១០ ឆ្នាំ។ ទឹកជំនន់អាចបង្កជំងឺរាតត្បាត បន្ថយផលិតភាពការងារ និងប៉ះពាល់ស្ថិរភាពធនាគារ។ វាស្នើឱ្យកែលម្អការព្យាករទឹកជំនន់ សេវាសុខភាព និងហិរញ្ញប្បទានសម្រាប់គ្រោះមហន្តរាយ។",
+   "sum_en": "This paper imagines a severe case: a big flood of the kind that comes once in 10 years. It could bring disease, lower productivity and trouble for banks. It suggests better flood forecasting, health services and disaster finance.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "WPS10983"
+  },
+  {
+   "id": "wb-regional-connectivity-unlocking-full-2024",
+   "topic": "infra",
+   "level": "institution",
+   "date": "2024-11-19",
+   "title": "Cambodia’s Regional Connectivity: Unlocking the Full Potential of Transport Corridors",
+   "title_km": "ការតភ្ជាប់តំបន់របស់កម្ពុជា៖ ទាញយកសក្តានុពលពេញលេញនៃច្រករបៀងដឹកជញ្ជូន",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099111924101028412",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការដឹកកុងតឺន័រនាំចេញ នាំចូល កើនលើស ៥ ដងក្នុងរយៈពេល ១២ ឆ្នាំ។ ថ្លៃដឹកជញ្ជូន និងភ័ស្តុភារខ្ពស់ ជាឧបសគ្គធំចំពោះការប្រកួតប្រជែង។ របាយការណ៍នេះផ្តោតលើការវិនិយោគបន្ទាន់ និងវិធានការគោលនយោបាយ ដើម្បីគាំទ្រផែនការមេដឹកជញ្ជូនឆ្នាំ ២០២៣–២០៣៣។",
+   "sum_en": "Container transport for imports and exports grew more than five times in 12 years. High transport and logistics costs are a big obstacle to competition. The report focuses on urgent investment and policy to support the 2023-2033 transport master plan.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "194950"
+  },
+  {
+   "id": "wb-supply-demand-accessible-affordable-2024",
+   "topic": "people",
+   "level": "institution",
+   "date": "2024-09-25",
+   "title": "Supply of and Demand for Accessible and Affordable Childcare Services in Cambodia",
+   "title_km": "សេវាថែទាំកុមារដែលមានតម្លៃសមរម្យនៅកម្ពុជា៖ ការផ្គត់ផ្គង់ និងតម្រូវការ",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099092424012023366",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "របាយការណ៍នេះប្រមូលព័ត៌មានអំពីសេវាថែទាំកុមារ ដែលមាននៅកម្ពុជា។ វាសួរឪពុកម្តាយ និងអ្នកថែទាំ ថាហេតុអ្វីគ្រួសារមិនប្រើសេវាទាំងនេះ។ គោលបំណងគឺជួយកុមារឱ្យលូតលាស់ល្អ និងឱ្យម្តាយមានឱកាសការងារច្រើនជាងមុន។",
+   "sum_en": "This report gathers information on the childcare services that exist in Cambodia. It asked parents and carers why families do not use them. The aim is to help children develop well and give mothers more chances to work.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "193672"
+  },
+  {
+   "id": "wb-dynamic-exports-labor-markets-2024",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2024-09-04",
+   "title": "Dynamic Exports and Labor Markets for Inclusive Growth in Cambodia",
+   "title_km": "ការនាំចេញ និងទីផ្សារការងារ សម្រាប់កំណើនបរិយាប័ន្ននៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099333409042413452",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះពិនិត្យថា ពាណិជ្ជកម្មប៉ះពាល់ការងារនៅតាមស្រុកយ៉ាងណា ចន្លោះឆ្នាំ ២០០៩ និង ២០១៩។ កម្ពុជាបានប្រយោជន៍ពីកិច្ចព្រមព្រៀងពាណិជ្ជកម្មអាស៊ាន ច្រើនជាងមធ្យម។ ពាណិជ្ជកម្មកើនឡើង ដើរទន្ទឹមនឹងការងារក្រៅប្រព័ន្ធថយចុះ ជាពិសេសមានផលល្អចំពោះស្ត្រី។",
+   "sum_en": "This paper looks at how trade affected jobs in districts between 2009 and 2019. Cambodia gained more than average from ASEAN trade agreements. More trade went together with less informal work, with better effects for women.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "WPS10895"
+  },
+  {
+   "id": "wb-scaling-up-locally-led-2024",
+   "topic": "environment",
+   "level": "institution",
+   "date": "2024-07-16",
+   "title": "Scaling Up Locally-Led Climate Action in Cambodia",
+   "title_km": "ពង្រីកសកម្មភាពអាកាសធាតុដឹកនាំដោយមូលដ្ឋាន នៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099652107162441273",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "បើមិនសម្របខ្លួនទេ ការប្រែប្រួលអាកាសធាតុអាចបន្ថយផលិតផលក្នុងស្រុកសរុប ៩,៤% នៅឆ្នាំ ២០៥០ និងទិន្នផលដំណាំ ៣០%។ អ្នកក្រីក្រ និងអ្នករស់នឹងកសិកម្ម និងនេសាទ រងគ្រោះជាងគេ។ របាយការណ៍នេះនិយាយអំពីតួនាទីសហគមន៍ និងរដ្ឋបាលមូលដ្ឋាន។",
+   "sum_en": "Without adaptation, climate change could cut GDP by 9.4% by 2050 and crop yields by 30%. Poor people and those who live from farming and fishing suffer most. The report is about the role of communities and local administrations.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "192579"
+  },
+  {
    "id": "wb-digital-agri-2024",
    "topic": "agriculture",
    "level": "institution",
@@ -341,6 +1000,97 @@
    "sum_en": "This report looks at digital tools for farming, such as spraying drones, irrigation systems and market information on phones. It maps who does what among government, development partners and private companies. Many farmers struggle with low productivity, affordable credit and lack of information. The report helps to decide which technologies to invest in first.",
    "checked": "2026-12-25",
    "report_no": "192502"
+  },
+  {
+   "id": "wb-geospatial-analysis-resilient-road-2024",
+   "topic": "infra",
+   "level": "institution",
+   "date": "2024-06-30",
+   "title": "Cambodia - Geospatial Analysis for Resilient Road Accessibility for Human Development and Logistic Supply",
+   "title_km": "ការវិភាគផែនទី ដើម្បីផ្លូវជនបទធន់នឹងទឹកជំនន់",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099102407242411516",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "របាយការណ៍នេះជួយក្រសួងអភិវឌ្ឍន៍ជនបទ ជ្រើសរើសផ្លូវដែលត្រូវជួសជុលមុនគេ។ វាប្រើគំរូកុំព្យូទ័រ ដើម្បីមើលថា ផ្លូវណាដាច់ពេលទឹកជំនន់ធំ ហើយប៉ះពាល់ខ្លាំងដល់ការទៅសាលា មន្ទីរពេទ្យ និងទីផ្សារ។ វាក៏មើលផលលើតម្លៃទំនិញ ពេលការដឹកជញ្ជូនរអាក់រអួល។",
+   "sum_en": "This report helps the Ministry of Rural Development choose which roads to repair first. It uses computer models to see which roads fail in a big flood and hurt access to schools, hospitals and markets most. It also looks at goods prices when transport is disrupted.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "192703"
+  },
+  {
+   "id": "jr-barriers-enablers-digital-extension-2024",
+   "topic": "agriculture",
+   "level": "peer",
+   "date": "2024-06-27",
+   "title": "Barriers and enablers of digital extension services’ adoption among smallholder farmers: the case of Cambodia, the Philippines and Vietnam",
+   "title_km": "កសិករខ្នាតតូច និងសេវាផ្សព្វផ្សាយកសិកម្មឌីជីថល៖ កម្ពុជា ហ្វីលីពីន និងវៀតណាម",
+   "title_km_ours": true,
+   "authors": [
+    "Lê Thị Hoa Sen",
+    "Phanith Chou",
+    "Flordeliz B. Dacuyan",
+    "et al."
+   ],
+   "publisher": "International Journal of Agricultural Sustainability",
+   "url": "https://doi.org/10.1080/14735903.2024.2368351",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះសួរកសិករ ៩៣៧ នាក់ ក្នុង ៣ ប្រទេស។ កសិករប្រើសេវាឌីជីថល ពេលយល់ថាវាមានប្រយោជន៍ អាចប្រើបាន និងមានអ្នកជុំវិញគាំទ្រ។ វាស្នើឱ្យកែលម្អអ៊ីនធឺណិត ជួយឱ្យកសិករមានឧបករណ៍ និងបណ្តុះបណ្តាលបន្ថែម រួមទាំងស្ត្រី និងយុវជន។",
+   "sum_en": "This study asked 937 farmers in three countries. Farmers use digital services when they find them useful, can handle them, and people around them support it. It suggests better internet, help to get devices, and more training, also for women and young people.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.1080/14735903.2024.2368351"
+  },
+  {
+   "id": "wb-empowering-women-climate-resilience-2024",
+   "topic": "environment",
+   "level": "institution",
+   "date": "2024-06-20",
+   "title": "Empowering Women for Climate Resilience in Cambodia",
+   "title_km": "ផ្តល់អំណាចដល់ស្ត្រី ដើម្បីធន់នឹងអាកាសធាតុនៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099062024091542226",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការប្រែប្រួលអាកាសធាតុ ប៉ះពាល់ស្ត្រីក្នុងសហគមន៍ចំណូលទាប ខ្លាំងជាងគេ។ មូលហេតុមាន ភាពក្រីក្រ និងការខ្វះផ្ទះរឹងមាំ ទឹកស្អាត ការងារ ហិរញ្ញវត្ថុ និងព័ត៌មាន។ របាយការណ៍នេះនិយាយថា ត្រូវដោះស្រាយបញ្ហាអាកាសធាតុ និងវិសមភាពយេនឌ័រ ជាមួយគ្នា។",
+   "sum_en": "Climate change hits women in low-income communities hardest. The reasons include poverty and a lack of strong housing, safe water, jobs, finance and information. The report says climate and gender inequality must be addressed together.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "191544"
+  },
+  {
+   "id": "wb-economic-update-export-revival-2024",
+   "topic": "education",
+   "level": "institution",
+   "date": "2024-06-03",
+   "title": "Cambodia Economic Update: Export Revival and Trade Shifts - Strengthening Cambodia’s Education System for Future Growth",
+   "title_km": "បច្ចុប្បន្នភាពសេដ្ឋកិច្ចកម្ពុជា៖ ការនាំចេញងើបឡើងវិញ និងការពង្រឹងប្រព័ន្ធអប់រំ",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099060324061538453",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "របាយការណ៍ឆ្នាំ ២០២៤ នេះមានផ្នែកពិសេសអំពីការអប់រំ។ ការចូលរៀនបឋមសិក្សាឡើងដល់ ៩០% នៅឆ្នាំ ២០១៩ ពី ៨១% នៅឆ្នាំ ២០០៩។ ប៉ុន្តែសិស្សនៅទទួលពិន្ទុទាបផ្នែកភាសាខ្មែរ និងគណិតវិទ្យា ហើយការបិទសាលាពេលកូវីដ-១៩ ធ្វើឱ្យបាត់បង់ការសិក្សាច្រើន។",
+   "sum_en": "This 2024 report has a special section on education. Primary school attendance reached 90% in 2019, up from 81% in 2009. But students still score low in Khmer and mathematics, and school closures during COVID-19 caused large learning losses.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "190800"
   },
   {
    "id": "frontiers-teacher-educators-2024",
@@ -367,6 +1117,210 @@
    "abstract": "Teacher educators have key roles in the educational system through preparing and implementing teacher education programs. Understanding and acquiring the necessary responsibility for these roles is crucial for their professional development. Practical experiences of teacher educators provide insights into the specific abilities required in their work context. This case study explored the actual practices, challenges, and strategies employed by 25 teacher educators as curriculum developers, based on an analysis of documents and interview data. The research framework was grounded in curriculum innovation, drawing from both literature review and practical insights. The results revealed that teacher educators were highly aware of their roles as curriculum developers, offering specific activities for syllabus development and revision, schemes of work and lesson plans, teaching practice, and assessment. However, challenges persist in terms of curriculum developers' knowledge base, timeframes, and professional development, particularly within the Cambodian context. Professionally, teacher educators overcame these challenges in various ways, most notably through autonomy in improving syllabus content and teaching flexibility, as well as through formal training and informal learning from and with their colleagues and student teachers in the workplace. The study contends that practitioners' innovation and flexibility in using and developing syllabi in practice are more robust than following prescribed curriculum frameworks and instructions. This study addresses a gap in the literature regarding the role of teacher educators in curriculum development and has implications for improving educational practice, research, and policymaking in the field."
   },
   {
+   "id": "wb-recommendations-national-roadmap-electric-2024",
+   "topic": "infra",
+   "level": "institution",
+   "date": "2024-03-20",
+   "title": "Cambodia: Recommendations to the National Roadmap for Electric Mobility Transition",
+   "title_km": "អនុសាសន៍សម្រាប់ផែនទីបង្ហាញផ្លូវជាតិ ទៅប្រើយានយន្តអគ្គិសនី",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099031924073537111",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "កម្ពុជាចង់ឱ្យម៉ូតូ ៧០% និងរថយន្ត និងរថយន្តក្រុងក្នុងទីក្រុង ៤០% ប្រើអគ្គិសនីត្រឹមឆ្នាំ ២០៥០។ វាក៏ចង់ឱ្យការធ្វើដំណើរក្នុងទីក្រុង ៣០% ប្រើមធ្យោបាយសាធារណៈដែរ។ របាយការណ៍នេះផ្តល់អនុសាសន៍ ដើម្បីរៀបចំផែនទីបង្ហាញផ្លូវជាតិសម្រាប់គោលដៅនេះ។",
+   "sum_en": "Cambodia wants 70% of motorcycles and 40% of cars and urban buses to be electric by 2050. It also wants 30% of city travel to be by public transport. The report gives recommendations for a national roadmap to reach these goals.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "188399"
+  },
+  {
+   "id": "wb-environmental-hazards-climate-health-2024",
+   "topic": "environment",
+   "level": "institution",
+   "date": "2024-03-05",
+   "title": "Environmental Hazards, Climate, and Health in Cambodia: The Shield of Sanitation",
+   "title_km": "គ្រោះថ្នាក់បរិស្ថាន អាកាសធាតុ និងសុខភាពនៅកម្ពុជា៖ អនាម័យជាខែលការពារ",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099027103062441502",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះភ្ជាប់ទិន្នន័យសុខភាពកុមារ ជាមួយទិន្នន័យផ្កាយរណបអំពីកម្តៅ ភ្លៀង និងការបំពុលខ្យល់។ កម្តៅខ្ពស់ ដើរទន្ទឹមនឹងជំងឺរាក និងក្អកច្រើនជាងមុន ហើយការបំពុលខ្យល់បង្កើនការក្អក។ បើមិនសម្របខ្លួនទេ ជំងឺរាកលើកុមារអាចឡើងដល់ ១៩% នៅឆ្នាំ ២០៤០។",
+   "sum_en": "This study links children's health data with satellite data on heat, rain and air pollution. Higher heat goes with more diarrhoea and cough, and polluted air raises cough. Without adaptation, child diarrhoea could reach 19% by 2040.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "WPS10715"
+  },
+  {
+   "id": "wb-reimagining-higher-education-modernizing-2024",
+   "topic": "education",
+   "level": "institution",
+   "date": "2024-03-01",
+   "title": "Reimagining Higher Education in Cambodia: Modernizing Governance for Improved Access and Relevance",
+   "title_km": "ការគិតឡើងវិញអំពីឧត្តមសិក្សាកម្ពុជា៖ អភិបាលកិច្ចទំនើប ដើម្បីឱកាស និងភាពស័ក្តិសម",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099031924051037712",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះវាយតម្លៃឧត្តមសិក្សាកម្ពុជា លើឱកាសចូលរៀន ភាពស័ក្តិសមនឹងទីផ្សារការងារ និងការស្រាវជ្រាវ។ វាពន្យល់ពីវិសមភាពក្នុងការចូលរៀន និងភាពមិនស៊ីគ្នារវាងមុខជំនាញ និងតម្រូវការការងារ។ វាផ្តល់អនុសាសន៍ដល់រដ្ឋាភិបាល និងគ្រឹះស្ថានសិក្សា។",
+   "sum_en": "This study assesses higher education on access, relevance to the job market and research. It explains unequal access and the mismatch between study programmes and jobs. It gives recommendations to government and institutions.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": " AUS0003389"
+  },
+  {
+   "id": "wb-public-finance-review-spending-2024",
+   "topic": "governance",
+   "level": "institution",
+   "date": "2024-01-26",
+   "title": "Cambodia - Public Finance Review: From Spending More to Spending Better",
+   "title_km": "ការពិនិត្យហិរញ្ញវត្ថុសាធារណៈកម្ពុជា៖ ពីចំណាយច្រើន ទៅចំណាយឱ្យបានល្អ",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099010924061015226",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ក្នុងទសវត្សរ៍មុន កម្ពុជាប្រមូលចំណូលបានច្រើន និងបង្កើនចំណាយសង្គម។ របាយការណ៍នេះនិយាយថា ឥឡូវត្រូវចំណាយឱ្យបានល្អ មិនមែនគ្រាន់តែចំណាយច្រើនទេ។ វាពិនិត្យលម្អិតលើសុខាភិបាល កសិកម្ម ប្រព័ន្ធធារាសាស្ត្រ ធនធានទឹក និងខេត្តព្រះសីហនុ។",
+   "sum_en": "In the past decade Cambodia collected more revenue and raised social spending. This report says it is now time to spend better, not only more. It looks closely at health, agriculture, irrigation, water resources and Preah Sihanouk province.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "186883"
+  },
+  {
+   "id": "wb-climate-change-institutional-assessment-2023",
+   "topic": "environment",
+   "level": "institution",
+   "date": "2023-12-31",
+   "title": "Cambodia Climate Change Institutional Assessment",
+   "title_km": "ការវាយតម្លៃស្ថាប័នដោះស្រាយការប្រែប្រួលអាកាសធាតុកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099042424065022002",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "របាយការណ៍នេះពិនិត្យចំណុចខ្លាំង និងខ្សោយ នៃស្ថាប័នដែលទទួលបន្ទុកការប្រែប្រួលអាកាសធាតុ។ កម្ពុជាមានផែនការកាត់បន្ថយឧស្ម័នផ្ទះកញ្ចក់ត្រឹមឆ្នាំ ២០៣០ និងអព្យាក្រឹតកាបូនត្រឹមឆ្នាំ ២០៥០។ វារកឃើញឧបសគ្គធំៗ ៤ ដែលរួមមានសមត្ថភាពស្ថាប័ននៅមានកម្រិត។",
+   "sum_en": "This report reviews the strengths and weaknesses of the institutions in charge of climate change. Cambodia plans to cut greenhouse gases by 2030 and be carbon neutral by 2050. It finds four main obstacles, including limited capacity in institutions.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "189602"
+  },
+  {
+   "id": "jr-access-food-markets-household-2023",
+   "topic": "people",
+   "level": "peer",
+   "date": "2023-10-18",
+   "title": "Access to food markets, household wealth and child nutrition in rural Cambodia: Findings from nationally representative data",
+   "title_km": "ផ្សារអាហារ ទ្រព្យសម្បត្តិគ្រួសារ និងអាហារូបត្ថម្ភកុមារ នៅជនបទ",
+   "title_km_ours": true,
+   "authors": [
+    "Cam Duong",
+    "Shivani Anil Patel",
+    "Hung Nguyen‐Viet",
+    "et al."
+   ],
+   "publisher": "PLoS ONE",
+   "url": "https://doi.org/10.1371/journal.pone.0292618",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះមើលថា ការរស់នៅឆ្ងាយពីផ្សារ ប៉ះពាល់អាហាររបស់កុមារឬទេ។ ចម្ងាយកណ្តាលទៅផ្សារគឺ ៤ គីឡូម៉ែត្រនៅតំបន់ទំនាប និង ៩ គីឡូម៉ែត្រនៅតំបន់ខ្ពង់រាប។ កុមារនៅឆ្ងាយពីផ្សារ បរិភោគអាហារមុខតិចជាងបន្តិច ប៉ុន្តែកម្ពស់មិនខុសគ្នាទេ។",
+   "sum_en": "This study asks whether living far from a market affects what children eat. The middle distance to a market is 4 km in the lowlands and 9 km in the highlands. Children farther away eat slightly fewer kinds of food, but their height is no different.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.1371/journal.pone.0292618"
+  },
+  {
+   "id": "wb-fiscal-policy-effects-poverty-2023",
+   "topic": "governance",
+   "level": "institution",
+   "date": "2023-09-22",
+   "title": "Fiscal Policy Effects on Poverty and Inequality in Cambodia",
+   "title_km": "ផលនៃពន្ធ និងចំណាយរដ្ឋ លើភាពក្រីក្រ និងវិសមភាពនៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099424309222345617",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះវាស់ថា ពន្ធ និងចំណាយសង្គម ប៉ះពាល់គ្រួសារកម្ពុជាយ៉ាងណា នៅឆ្នាំ ២០១៩។ ប្រព័ន្ធនេះកាត់បន្ថយវិសមភាពបានបន្តិច ជាពិសេសតាមរយៈចំណាយលើបឋមសិក្សា។ គ្រួសារចំណូលទាប បង់ពន្ធប្រយោល ច្រើនជាងជំនួយសាច់ប្រាក់ដែលទទួលបាន។",
+   "sum_en": "This study measures how taxes and social spending affected Cambodian families in 2019. The system reduces inequality a little, mostly through spending on primary education. Low-income families pay more in indirect taxes than they receive in cash support.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "WPS10570"
+  },
+  {
+   "id": "wb-country-climate-development-2023",
+   "topic": "environment",
+   "level": "institution",
+   "date": "2023-09-01",
+   "title": "Cambodia Country Climate and Development Report",
+   "title_km": "របាយការណ៍អាកាសធាតុ និងការអភិវឌ្ឍកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099092823045083987",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "កម្ពុជាចង់ក្លាយជាប្រទេសចំណូលមធ្យមកម្រិតខ្ពស់នៅឆ្នាំ ២០៣០ និងចំណូលខ្ពស់នៅឆ្នាំ ២០៥០។ របាយការណ៍នេះនិយាយថា កម្ពុជាប្រឈមនឹងទឹកជំនន់ និងកម្តៅខ្លាំង ក្នុងកម្រិតខ្ពស់ជាងគេមួយលើពិភពលោក។ ការសម្របខ្លួននឹងអាកាសធាតុ ក៏ជួយដល់ការអភិវឌ្ឍដែរ។",
+   "sum_en": "Cambodia wants to be an upper middle-income country by 2030 and high-income by 2050. This report says Cambodia faces one of the world's highest levels of flood and extreme heat risk. Adapting to the climate also helps development.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "185043"
+  },
+  {
+   "id": "jr-national-dengue-surveillance-2023",
+   "topic": "people",
+   "level": "peer",
+   "date": "2023-09-01",
+   "title": "National dengue surveillance, Cambodia 2002–2020",
+   "title_km": "ការតាមដានជំងឺគ្រុនឈាមទូទាំងប្រទេសកម្ពុជា ២០០២–២០២០",
+   "title_km_ours": true,
+   "authors": [
+    "Christina Yek",
+    "Yimei Li",
+    "Andrea R. Pacheco",
+    "et al."
+   ],
+   "publisher": "Bulletin of the World Health Organization",
+   "url": "https://doi.org/10.2471/blt.23.289713",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "អត្ថបទនេះសង្ខេបទិន្នន័យជំងឺគ្រុនឈាម ក្នុងរយៈពេលពីរទសវត្សរ៍។ អត្រាឈឺធ្ងន់ និងស្លាប់បានថយចុះ ប៉ុន្តែចំនួនអ្នកកើតជំងឺកើនទ្វេដង។ អ្នកឆ្លងជំងឺក៏មានអាយុច្រើនជាងមុនដែរ។",
+   "sum_en": "This article summarises two decades of dengue data. Severe illness and death rates fell, but the number of new cases doubled. People who catch it are also older than before.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.2471/blt.23.289713"
+  },
+  {
    "id": "wb-blue-economy-2023",
    "topic": "agriculture",
    "level": "institution",
@@ -386,6 +1340,75 @@
    "sum_en": "The “blue economy” means using the sea and coast for income and jobs without damaging nature. This report brings together what is known about Cambodia’s marine and coastal resources. It focuses on marine policy, planning how the sea is used, and the livelihoods of coastal people, including fishing, tourism and ports. Its recommendations are meant to feed into a national plan.",
    "checked": "2026-12-25",
    "report_no": "183693"
+  },
+  {
+   "id": "wb-improving-reading-abilities-attitudes-2023",
+   "topic": "education",
+   "level": "institution",
+   "date": "2023-04-20",
+   "title": "Improving Reading Abilities, Attitudes and Practices during COVID: Results from a Home-Based Intervention of Supplementary Texts for Young Readers in Cambodia",
+   "title_km": "លើកកម្ពស់ការអាននៅផ្ទះ ក្នុងពេលកូវីដ-១៩៖ សៀវភៅបន្ថែមសម្រាប់កុមារ",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099216104202329677",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសាកល្បងនេះផ្តល់សៀវភៅថ្លៃទាប និងគុណភាពល្អ ដល់គ្រួសារមានកូនតូច។ លទ្ធផលបង្ហាញថា ផ្តល់តែសៀវភៅមិនគ្រប់គ្រាន់ទេ។ ពេលមានសៀវភៅ រួមជាមួយការគាំទ្រការអាន កុមារអានបានល្អជាង និងញឹកញាប់ជាងមុន។",
+   "sum_en": "This trial gave good, low-cost books to families with young children. The results show that books alone were not enough. With books and support for reading together, children read better and more often.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "WPS10416"
+  },
+  {
+   "id": "jr-economic-environmental-benefits-energy-2023",
+   "topic": "environment",
+   "level": "peer",
+   "date": "2023-04-04",
+   "title": "Economic and Environmental Benefits of Energy Recovery from Municipal Solid Waste in Phnom Penh Municipality, Cambodia",
+   "title_km": "ផលិតថាមពលពីសំរាមនៅភ្នំពេញ៖ ប្រយោជន៍សេដ្ឋកិច្ច និងបរិស្ថាន",
+   "title_km_ours": true,
+   "authors": [
+    "Dek Vimean Pheakdey",
+    "Nguyen Van Quan",
+    "Tran Dang Xuan"
+   ],
+   "publisher": "Energies",
+   "url": "https://doi.org/10.3390/en16073234",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះប្រៀបធៀបវិធី ៣ ដើម្បីផលិតថាមពលពីសំរាមភ្នំពេញ។ ការដុតផ្តល់ថាមពលច្រើនជាងគេ និងអាចចំណេញក្រោយប្រហែល ៨ ឆ្នាំ។ ការបំបែកធាតុដោយគ្មានខ្យល់ ល្អជាងគេសម្រាប់បរិស្ថាន តែត្រូវការជាង ២០ ឆ្នាំដើម្បីបានដើមវិញ។",
+   "sum_en": "This study compares three ways to make energy from Phnom Penh's waste. Burning gives the most energy and could be profitable after about 8 years. Anaerobic digestion is best for the environment but needs over 20 years to earn back its cost.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.3390/en16073234"
+  },
+  {
+   "id": "jr-surviving-cassava-smallholder-farmer-2023",
+   "topic": "agriculture",
+   "level": "peer",
+   "date": "2023-03-15",
+   "title": "Surviving cassava: smallholder farmer strategies for coping with market volatility in Cambodia",
+   "title_km": "កសិករដាំដំឡូងមី ទប់ទល់នឹងតម្លៃឡើងចុះនៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Alice Beban",
+    "Christophe Gironde"
+   ],
+   "publisher": "Journal of Land Use Science",
+   "url": "https://doi.org/10.1080/1747423x.2023.2190744",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះធ្វើនៅកំពង់ធំ និងរតនគិរី។ ពេលតម្លៃដំឡូងមីឡើងចុះ កសិករខ្លះឈប់ដាំ ខ្លះពង្រីក ហើយភាគច្រើនព្យាយាមរស់ដោយកម្លាំងគ្រួសារ និងដាំដំណាំស្បៀងវិញ។ លទ្ធផលមិនស្មើគ្នា ធ្វើឱ្យគម្លាតដីធ្លី និងជីវភាពកាន់តែធំ។",
+   "sum_en": "This study was done in Kampong Thom and Ratanakiri. When cassava prices go up and down, some farmers stop, some expand, and most try to survive with family labour and by growing food again. Uneven results widen the gaps in land and living standards.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.1080/1747423x.2023.2190744"
   },
   {
    "id": "cdhs-2021-22",
@@ -438,6 +1461,285 @@
    "licence_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
   },
   {
+   "id": "jr-ancient-dna-protohistoric-period-2022",
+   "topic": "culture",
+   "level": "peer",
+   "date": "2022-12-29",
+   "title": "Ancient DNA from Protohistoric Period Cambodia indicates that South Asians admixed with local populations as early as 1st–3rd centuries CE",
+   "title_km": "DNA បុរាណបង្ហាញទំនាក់ទំនងរវាងអាស៊ីខាងត្បូង និងកម្ពុជា តាំងពីសតវត្សរ៍ទី ១–៣",
+   "title_km_ours": true,
+   "authors": [
+    "Piya Changmai",
+    "Ron Pinhasi",
+    "Michael Pietrusewsky",
+    "et al."
+   ],
+   "publisher": "Scientific Reports",
+   "url": "https://doi.org/10.1038/s41598-022-26799-3",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "អ្នកស្រាវជ្រាវពិនិត្យ DNA ពីឆ្អឹងមនុស្សម្នាក់ នៅវត្តគំនូរ ស្ថានីយអង្គរបុរី។ មនុស្សនោះរស់នៅក្នុងសម័យដើមនៃអាណាចក្រហ្វូណន ហើយមានដូនតាពីអាស៊ីខាងត្បូងប្រហែល ៤០–៥០%។ នេះបង្ហាញថា ទំនាក់ទំនងជាមួយឥណ្ឌា ចាប់ផ្តើមមុនការប៉ាន់ស្មានចាស់ប្រហែលមួយពាន់ឆ្នាំ។",
+   "sum_en": "Researchers studied DNA from the bone of one person at Vat Komnou, in Angkor Borei. This person lived in the early Funan period and had about 40-50% South Asian ancestry. It shows that contact with India began about a thousand years earlier than older genetic estimates said.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.1038/s41598-022-26799-3"
+  },
+  {
+   "id": "jr-contested-living-boeng-chhmar-2022",
+   "topic": "environment",
+   "level": "peer",
+   "date": "2022-11-18",
+   "title": "Contested Living with/in the Boeng Chhmar Flooded Forests, Tonle Sap Lake, Cambodia",
+   "title_km": "ការរស់នៅក្នុងព្រៃលិចទឹកបឹងឆ្មារ បឹងទន្លេសាប",
+   "title_km_ours": true,
+   "authors": [
+    "Vu Thi Phuong Linh",
+    "Kelly Shannon",
+    "Bruno De MEULDER"
+   ],
+   "publisher": "Land",
+   "url": "https://doi.org/10.3390/land11112080",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "អត្ថបទនេះសិក្សារបៀបដែលប្រជាជនបឹងឆ្មារ រស់នៅតាមទឹកឡើង ទឹកចុះ និងព្រៃលិចទឹក។ ការកាប់ឈើ និងឡូត៍នេសាទធំៗពីមុន បានបំផ្លាញធនធាន និងធ្វើឱ្យធម្មជាតិពិបាកងើបឡើងវិញ។ វាក៏ប៉ះពាល់ដល់របៀបរស់នៅបុរាណរបស់អ្នកស្រុកដែរ។",
+   "sum_en": "This article studies how the people of Boeng Chhmar live with the rising water and the flooded forest. Logging and large fishing lots in the past damaged resources and made it hard for nature to recover. They also hurt the old ways of living in this place.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.3390/land11112080"
+  },
+  {
+   "id": "jr-traditional-khmer-medicine-role-2022",
+   "topic": "culture",
+   "level": "peer",
+   "date": "2022-09-24",
+   "title": "Traditional Khmer Medicine and its role in wildlife use in modern-day Cambodia",
+   "title_km": "ឱសថបុរាណខ្មែរ និងការប្រើសត្វព្រៃនៅកម្ពុជាបច្ចុប្បន្ន",
+   "title_km_ours": true,
+   "authors": [
+    "Thona Lim",
+    "Elizabeth Oneita Davis",
+    "Brian Crudge",
+    "et al."
+   ],
+   "publisher": "Journal of Ethnobiology and Ethnomedicine",
+   "url": "https://doi.org/10.1186/s13002-022-00553-5",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "អ្នកស្រាវជ្រាវសម្ភាសគ្រូខ្មែរ នៅស្ទឹងត្រែង មណ្ឌលគិរី និងភ្នំពេញ។ ៥៧,៦% នៅតែប្រើផ្នែកសត្វព្រៃជាថ្នាំ ក្នុងរយៈពេល ៥ ឆ្នាំចុងក្រោយ ដែលមានសត្វ ២៨ ប្រភេទ។ សត្វព្រៃកាន់តែពិបាករក ដូច្នេះអ្នកស្រាវជ្រាវស្នើឱ្យប្រើរុក្ខជាតិដែលមិនជិតផុតពូជជំនួសវិញ។",
+   "sum_en": "Researchers interviewed traditional healers in Stung Treng, Mondulkiri and Phnom Penh. In the past 5 years, 57.6% still used wild animal parts as medicine, from 28 kinds of animals. Wildlife is harder to find, so the researchers suggest using plants that are not threatened instead.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.1186/s13002-022-00553-5"
+  },
+  {
+   "id": "wb-learning-loss-use-edtech-2022",
+   "topic": "education",
+   "level": "institution",
+   "date": "2022-09-23",
+   "title": "Learning loss in Cambodia and the use of EdTech during COVID-19",
+   "title_km": "ការបាត់បង់ការសិក្សានៅកម្ពុជា និងការប្រើបច្ចេកវិទ្យាអប់រំ ក្នុងពេលកូវីដ-១៩",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099505009292218381",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "របាយការណ៍នេះប៉ាន់ប្រមាណការបាត់បង់ការសិក្សា ដោយសារកូវីដ-១៩។ វាប្រៀបធៀបលទ្ធផលតេស្តជាតិថ្នាក់ទី ៦ ផ្នែកភាសាខ្មែរ និងគណិតវិទ្យា រវាងឆ្នាំ ២០១៦ និង ២០២១។ វាក៏ពិនិត្យថា កម្ពុជាត្រៀមខ្លួនប៉ុនណា សម្រាប់ប្រើបច្ចេកវិទ្យាក្នុងការបង្រៀន។",
+   "sum_en": "This report estimates how much learning was lost because of COVID-19. It compares national Grade 6 test results in Khmer and mathematics between 2016 and 2021. It also looks at how ready Cambodia is to use technology for teaching.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "AUS0003055"
+  },
+  {
+   "id": "wb-potential-gains-digitizing-garment-2022",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2022-05-01",
+   "title": "The Potential Gains of Digitizing Garment Sector Wages in Cambodia: Findings and Recommendations",
+   "title_km": "ប្រយោជន៍នៃការបើកប្រាក់ខែតាមឌីជីថល ក្នុងវិស័យកាត់ដេរកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099101511112213764",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះសម្ភាសរោងចក្រ ស្ថាប័នហិរញ្ញវត្ថុ និងកម្មករ អំពីការបើកប្រាក់ខែតាមឌីជីថល។ រោងចក្រឃើញថា វាចំណាយតិចជាងការបើកជាសាច់ប្រាក់។ ប្រហែលពាក់កណ្តាលនៃកម្មករ ទុកប្រាក់មួយផ្នែកក្នុងគណនី ប៉ុន្តែអ្នកទូទាត់តាមឌីជីថលនៅតិច។",
+   "sum_en": "This study interviewed factories, financial companies and workers about paying wages digitally. Factories find it cheaper than cash. About half of the workers keep part of their money in the account, but few make digital payments.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "177723"
+  },
+  {
+   "id": "jr-waste-sorting-practices-cambodians-2022",
+   "topic": "environment",
+   "level": "peer",
+   "date": "2022-04-20",
+   "title": "Waste sorting practices of cambodians during covid-19",
+   "title_km": "ការញែកសំរាមរបស់ប្រជាជនកម្ពុជា ក្នុងពេលកូវីដ-១៩",
+   "title_km_ours": true,
+   "authors": [
+    "Bora Ly",
+    "Romy Ly"
+   ],
+   "publisher": "International Journal of Sustainable Engineering",
+   "url": "https://doi.org/10.1080/19397038.2022.2065704",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះសួរមនុស្ស ៣៩៨ នាក់ អំពីការញែកសំរាមនៅផ្ទះ។ អាកប្បកិរិយា សម្ពាធពីសង្គម និងសីលធម៌ផ្ទាល់ខ្លួន ធ្វើឱ្យមនុស្សចង់ញែកសំរាម។ អ្នកដែលមានចេតនាខ្លាំង ក៏ញែកសំរាមពិតប្រាកដច្រើនជាងដែរ។",
+   "sum_en": "This study asked 398 people about sorting waste at home. Attitude, social pressure and personal morals make people want to sort. People with a strong intention also really sort more.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.1080/19397038.2022.2065704"
+  },
+  {
+   "id": "wb-qualitative-study-supply-demand-2022",
+   "topic": "people",
+   "level": "institution",
+   "date": "2022-03-29",
+   "title": "Qualitative Study on Supply and Demand-Side Barriers to Health Equity Fund Utilization",
+   "title_km": "ឧបសគ្គក្នុងការប្រើប្រាស់មូលនិធិសមធម៌សុខាភិបាល",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099035006282224394",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "មូលនិធិសមធម៌សុខាភិបាល ជួយបង់ថ្លៃព្យាបាលជូនអ្នកក្រីក្រ។ ការសិក្សាឆ្នាំ ២០២១–២០២២ នេះសួរថា ហេតុអ្វីអ្នកមានសិទ្ធិខ្លះមិនបានប្រើមូលនិធិនេះ និងនៅកន្លែងណា។ វាផ្តល់ជម្រើសជាក់ស្តែង ដើម្បីការពារអ្នកក្រីក្រឱ្យបានល្អជាងមុន។",
+   "sum_en": "The Health Equity Fund pays treatment costs for poor people. This 2021-2022 study asked why, and where, some people with the right to it do not use it. It gives practical options to protect the poor better.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "173167"
+  },
+  {
+   "id": "jr-drastic-decline-flood-pulse-2022",
+   "topic": "environment",
+   "level": "peer",
+   "date": "2022-02-07",
+   "title": "Drastic decline of flood pulse in the Cambodian floodplains (Mekong River and Tonle Sap system)",
+   "title_km": "ការថយចុះខ្លាំងនៃទឹកឡើង ទឹកចុះ នៅវាលទំនាបទន្លេមេគង្គ និងទន្លេសាប",
+   "title_km_ours": true,
+   "authors": [
+    "Samuel De Xun Chua",
+    "Xixi Lu",
+    "Chantha Oeurng",
+    "et al."
+   ],
+   "publisher": "Hydrology and earth system sciences",
+   "url": "https://doi.org/10.5194/hess-26-609-2022",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "លំហូរទឹកបញ្ច្រាសពីមេគង្គចូលបឹងទន្លេសាប ថយចុះច្រើន រវាងទសវត្សរ៍ ១៩៦០ និងទសវត្សរ៍ ២០១០។ ផ្ទៃបឹងនៅរដូវវស្សា រួមតូចប្រហែល ២០,៦%។ ទំនប់វារីអគ្គិសនីមិនមែនជាមូលហេតុតែមួយទេ ការស្រោចស្រព និងបាតទន្លេស៊ីជ្រៅដោយសារបូមខ្សាច់ ក៏សំខាន់ដែរ។",
+   "sum_en": "The flow from the Mekong back into Tonle Sap Lake fell strongly between the 1960s and the 2010s. The lake in the wet season became about 20.6% smaller. Hydropower dams are not the only cause: irrigation and a deeper river bed, partly from sand mining, matter too.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.5194/hess-26-609-2022"
+  },
+  {
+   "id": "wb-conservation-friendly-economic-development-2022",
+   "topic": "environment",
+   "level": "institution",
+   "date": "2022-01-31",
+   "title": "Conservation-Friendly Economic Development in Cambodia's Protected Areas: Exploring Private Sector Partnership Opportunities and Enabling Policies in the Cardamom Mountains",
+   "title_km": "ការអភិវឌ្ឍសេដ្ឋកិច្ចដែលស្របនឹងការអភិរក្ស ក្នុងតំបន់ការពារ នៅជួរភ្នំក្រវាញ",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099620202282211192",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "កម្ពុជាមានផ្ទៃដីតំបន់ការពារ ក្នុងសមាមាត្រខ្ពស់ជាងគេមួយលើពិភពលោក។ តំបន់ទាំងនេះជួយរក្សាទឹក ជីវចម្រុះ អនុផលព្រៃឈើ និងទេសចរណ៍ធម្មជាតិ។ របាយការណ៍ស្វែងរកឱកាសសេដ្ឋកិច្ចថ្មី ជាមួយវិស័យឯកជន ដែលមិនបំផ្លាញធម្មជាតិ។",
+   "sum_en": "Cambodia has one of the world's highest shares of land in protected areas. These areas protect water, wildlife, forest products and ecotourism. The report looks for new economic opportunities with private companies that do not harm nature.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "169013"
+  },
+  {
+   "id": "wb-resilient-development-strategy-diversify-2021",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2021-12-01",
+   "title": "Resilient Development: A Strategy to Diversify Cambodia’s Growth Model - Cambodia Country Economic Memorandum",
+   "title_km": "ការអភិវឌ្ឍដែលធន់៖ យុទ្ធសាស្ត្រធ្វើពិពិធកម្មគំរូកំណើនរបស់កម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099925001262213662",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "របាយការណ៍នេះនិយាយថា កំណើនកម្ពុជាល្អ ប៉ុន្តែពឹងផ្អែកលើទំនិញ ទីផ្សារ និងប្រភពទុនតិចមុខពេក។ បញ្ហាមាន ផលិតភាពទាប ការនាំចេញមានគុណភាពទាប និងការវិនិយោគក្នុងស្រុកតិច។ វាស្នើឱ្យកែលម្អជំនាញ ច្បាប់ និងហេដ្ឋារចនាសម្ព័ន្ធ។",
+   "sum_en": "This report says Cambodia's growth was strong but relied on too few products, markets and sources of money. Problems include low productivity, low-quality exports and little domestic investment. It proposes better skills, rules and infrastructure.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "168164"
+  },
+  {
+   "id": "jr-plastic-transport-complex-confluence-2021",
+   "topic": "environment",
+   "level": "peer",
+   "date": "2021-09-01",
+   "title": "Plastic transport in a complex confluence of the Mekong River in Cambodia",
+   "title_km": "សំណល់ប្លាស្ទិកក្នុងទន្លេមេគង្គ ត្រង់ភ្នំពេញ",
+   "title_km_ours": true,
+   "authors": [
+    "Charlotte J. Haberstroh",
+    "Mauricio E. Arias",
+    "Zhewen Yin",
+    "et al."
+   ],
+   "publisher": "Environmental Research Letters",
+   "url": "https://doi.org/10.1088/1748-9326/ac2198",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះវាស់ប្លាស្ទិក នៅកន្លែងទន្លេមេគង្គ ទន្លេសាប និងទន្លេបាសាក់ជួបគ្នា។ នៅរដូវវស្សា ប្លាស្ទិកប្រហែល ២០៣ តោនក្នុងមួយថ្ងៃ ហូរពីភ្នំពេញចូលមេគង្គ ស្មើនឹង ៤២% នៃសំណល់ប្លាស្ទិករបស់ទីក្រុង។ វាជាហានិភ័យធំ ព្រោះប្រជាជនក្នុងតំបន់រស់ដោយសារការនេសាទ។",
+   "sum_en": "This study measured plastic where the Mekong, Tonle Sap and Bassac rivers meet. In the wet season about 203 tonnes a day flow from Phnom Penh into the Mekong, or 42% of the city's plastic waste. It is a serious risk because people in the region live from fishing.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.1088/1748-9326/ac2198"
+  },
+  {
+   "id": "wb-individual-wealth-time-use-2021",
+   "topic": "people",
+   "level": "institution",
+   "date": "2021-08-31",
+   "title": "Individual Wealth and Time Use: Evidence from Cambodia",
+   "title_km": "ទ្រព្យសម្បត្តិបុគ្គល និងការប្រើពេលវេលា៖ ភស្តុតាងពីកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/726271630415504648",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះប្រើអង្កេតទូទាំងប្រទេស ដើម្បីមើលទំនាក់ទំនងរវាងទ្រព្យសម្បត្តិ និងការប្រើពេល។ អ្នកមានគណនីហិរញ្ញវត្ថុ យានយន្ត ឬទូរស័ព្ទ ចំណាយពេលតិចជាងលើការងារគ្មានប្រាក់ឈ្នួល។ ទំនាក់ទំនងនេះខ្លាំងជាងចំពោះស្ត្រី ជាពិសេសស្ត្រីធ្វើការក្រៅកសិកម្ម។",
+   "sum_en": "This paper uses a national survey to see how personal wealth and time use are linked. People who own a financial account, a vehicle or a phone spend less time on unpaid work. The link is stronger for women, especially those in off-farm jobs.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "WPS9765"
+  },
+  {
    "id": "water-dai-gillnet-2021",
    "topic": "agriculture",
    "level": "peer",
@@ -467,6 +1769,348 @@
    "abstract": "The Tonle Sap Lake and River ecosystem in the Lower Mekong Basin of Southeast Asia is one of the most productive inland fisheries globally but is currently threatened by overfishing, dam construction, and climate change. We compare the catch composition and amount from 2007–2013 of two fishery gear types, the bagnets of the largest commercial fishery, the Dai fishery, and gillnets, which are deployed ubiquitously by independent fishers. We found that the two methods captured a similar number of genera (81 and 88 in the Dai and gillnet). Catches of both fisheries were dominated (>75%) by three genera that migrate longitudinally, Henicorhynchus, Labiobarbus, and Paralaubuca. The catch of the Dai fishery followed annual variation in the flood pulse extent, but the gillnet catch did not. We used resource selection ratios to quantify selection pressure by the gillnet fishery, relative to the Dai fishery, on fish from different genera and trait groups. The gillnet selected for fish that migrate laterally from the floodplain to the main river and for higher trophic level fish. Gillnets may target groups of fish that are less impacted by the long-standing Dai fishery. For both fisheries, we note a need for monitoring fish lengths in order to understand the effects of selection on population dynamics and species-specific trait changes."
   },
   {
+   "id": "wb-road-safety-data-review-2021",
+   "topic": "infra",
+   "level": "institution",
+   "date": "2021-07-02",
+   "title": "Road Safety Data Review in Cambodia: Summary Note",
+   "title_km": "ការពិនិត្យទិន្នន័យសុវត្ថិភាពចរាចរណ៍ផ្លូវគោកនៅកម្ពុជា៖ កំណត់ត្រាសង្ខេប",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/402231625244585851",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "គ្រោះថ្នាក់ចរាចរណ៍ជាបញ្ហាសុខភាពសាធារណៈធំមួយនៅកម្ពុជា។ អ្នកជំនាញអន្តរជាតិបានមកកម្ពុជានៅខែធ្នូ ២០១៩ ដើម្បីពិនិត្យប្រព័ន្ធទិន្នន័យគ្រោះថ្នាក់។ ពួកគេនិយាយថា ទិន្នន័យល្អជាងមុន នឹងជួយបង្កើតវិធានការដែលសង្គ្រោះជីវិតបានច្រើន។",
+   "sum_en": "Road crashes are a major public health problem in Cambodia. International experts came in December 2019 to review the crash data system. They say better data will help build measures that save more lives.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "161391"
+  },
+  {
+   "id": "wb-non-farm-household-enterprises-2021",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2021-06-25",
+   "title": "Non-Farm Household Enterprises in Cambodia Moving Out of the Policy Shadow",
+   "title_km": "អាជីវកម្មគ្រួសារក្រៅកសិកម្មនៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/694681624625104267",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "អាជីវកម្មគ្រួសារផ្តល់ការងារច្រើននៅកម្ពុជា ជាពិសេសដល់ស្ត្រី ហើយរងគ្រោះខ្លាំងពេលកូវីដ-១៩។ អង្កេតថ្មីបង្ហាញថា ម្ចាស់ខ្លះធ្វើព្រោះចាំបាច់ ខ្លះទៀតជ្រើសរើសដោយខ្លួនឯង។ អ្នកចង់ពង្រីកអាជីវកម្ម ជួបបញ្ហាជំនាញ ទំនាក់ទំនង ទុន និងបច្ចេកវិទ្យាឌីជីថល។",
+   "sum_en": "Household businesses employ many Cambodians, especially women, and were hit hard during COVID-19. A new survey shows some owners do it from need, while others choose it. Those who want to grow lack skills, contacts, money and digital technology.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "161041"
+  },
+  {
+   "id": "wb-assessment-cash-transfer-program-2021",
+   "topic": "people",
+   "level": "institution",
+   "date": "2021-06-01",
+   "title": "An Assessment of Cambodia’s Cash Transfer Program for the Poor and Vulnerable Households During COVID-19",
+   "title_km": "ការវាយតម្លៃកម្មវិធីឧបត្ថម្ភសាច់ប្រាក់ជូនគ្រួសារក្រីក្រ ក្នុងពេលកូវីដ-១៩",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/661201624622956583",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ក្នុងពេលកូវីដ-១៩ រដ្ឋាភិបាលបានផ្តល់សាច់ប្រាក់ប្រចាំខែដល់គ្រួសារមានប័ណ្ណក្រីក្រ។ កម្មវិធីនេះចាប់ផ្តើមបានលឿន ព្រោះប្រើបញ្ជីគ្រួសារក្រីក្រដែលមានស្រាប់។ គ្រួសារដែលទើបធ្លាក់ខ្លួនក្រ ក៏អាចស្នើសុំចូលក្នុងបញ្ជីបានដែរ។",
+   "sum_en": "During COVID-19 the government gave monthly cash to families with an IDPoor card. The programme started quickly because it used the existing list of poor families. Families who had just become poor could also ask to join the list.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "161037"
+  },
+  {
+   "id": "jr-prevalence-salmonella-spp-staphylococcus-2021",
+   "topic": "people",
+   "level": "peer",
+   "date": "2021-05-04",
+   "title": "Prevalence of Salmonella spp. and Staphylococcus aureus in Chicken Meat and Pork from Cambodian Markets",
+   "title_km": "បាក់តេរីក្នុងសាច់មាន់ និងសាច់ជ្រូក នៅផ្សារកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Rortana Chea",
+    "Hung Nguyen‐Viet",
+    "Sothyra Tum",
+    "et al."
+   ],
+   "publisher": "Pathogens",
+   "url": "https://doi.org/10.3390/pathogens10050556",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "អ្នកស្រាវជ្រាវពិនិត្យសំណាក ៥៣២ ពីសាច់មាន់ សាច់ជ្រូក និងជ្រញ់ នៅតាមផ្សារ។ ៤២,១% មានបាក់តេរី Salmonella និង ២៩,១% មាន Staphylococcus aureus។ ការសិក្សាស្នើឱ្យកែលម្អអនាម័យនៅផ្សារជាបន្ទាន់ ដើម្បីការពារអ្នកបរិភោគ។",
+   "sum_en": "Researchers tested 532 samples of chicken, pork and cutting boards from markets. Salmonella was found in 42.1% and Staphylococcus aureus in 29.1%. The study asks for better market hygiene urgently, to protect consumers.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.3390/pathogens10050556"
+  },
+  {
+   "id": "wb-developing-ecotourism-policy-note-2021",
+   "topic": "environment",
+   "level": "institution",
+   "date": "2021-01-30",
+   "title": "Developing Ecotourism in Cambodia: Cambodia Policy Note",
+   "title_km": "ការអភិវឌ្ឍទេសចរណ៍ធម្មជាតិនៅកម្ពុជា៖ កំណត់ត្រាគោលនយោបាយ",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099620102282229822",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ទេសចរណ៍ធម្មជាតិ គឺការទៅលេងតំបន់ធម្មជាតិ ដោយប៉ះពាល់បរិស្ថានតិចបំផុត។ ឯកសារនេះនិយាយអំពីឱកាសរបស់កម្ពុជា និងផលប៉ះពាល់ធ្ងន់ធ្ងរនៃកូវីដ-១៩ លើវិស័យទេសចរណ៍។ វាផ្តល់ជម្រើសគោលនយោបាយ សម្រាប់អភិវឌ្ឍវិស័យនេះប្រកបដោយចីរភាព។",
+   "sum_en": "Ecotourism means visiting nature while harming it as little as possible. This note is about Cambodia's opportunities and the heavy effect of COVID-19 on tourism. It gives policy choices to develop the sector in a sustainable way.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "169014"
+  },
+  {
+   "id": "jr-sustainable-water-management-angkor-2021",
+   "topic": "culture",
+   "level": "peer",
+   "date": "2021-01-01",
+   "title": "Sustainable water management in the Angkor Temple Complex, Cambodia",
+   "title_km": "ការគ្រប់គ្រងទឹកប្រកបដោយចីរភាព នៅតំបន់ប្រាសាទអង្គរ",
+   "title_km_ours": true,
+   "authors": [
+    "Kosal Chim",
+    "Jon Tunnicliffe",
+    "Asaad Yahia Shamseldin",
+    "et al."
+   ],
+   "publisher": "SN Applied Sciences",
+   "url": "https://doi.org/10.1007/s42452-020-04030-0",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ប្រាសាទអង្គរវត្តសង់លើដីខ្សាច់ ហើយត្រូវការទឹកក្រោមដីមានស្ថិរភាព ដើម្បីកុំឱ្យគ្រឹះស្រុត។ ការសិក្សានេះសាកគំរូ ៣០ ករណី អំពីអាកាសធាតុ និងការប្រើដី។ បើភ្លៀងថយចុះលើសពី ១០–២០% ឬបាត់ព្រៃបន្ថែម ទឹកសម្រាប់តំបន់ប្រាសាទអាចខ្វះខាត។",
+   "sum_en": "Angkor Wat stands on sandy ground and needs stable water below it so the foundations do not sink. This study tested 30 cases of climate and land use. If rain falls by more than 10-20%, or more forest is lost, water for the temple area may run short.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.1007/s42452-020-04030-0"
+  },
+  {
+   "id": "wb-toward-performance-based-civil-2020",
+   "topic": "governance",
+   "level": "institution",
+   "date": "2020-11-12",
+   "title": "Cambodia - Toward Performance-Based Civil Service: Cambodia Policy Note",
+   "title_km": "ឆ្ពោះទៅមុខងារសាធារណៈផ្អែកលើលទ្ធផលការងារ៖ កំណត់ត្រាគោលនយោបាយកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/285101601532382718",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ឯកសារនេះនិយាយអំពីការកែទម្រង់រដ្ឋបាលសាធារណៈ ដើម្បីសេវាល្អជាងមុន។ វាពិនិត្យរឿងពីរ៖ គុណភាពមន្ត្រីរាជការ និងប្រសិទ្ធភាពការងារនៅកន្លែងផ្តល់សេវា។ វាភ្ជាប់ការកែទម្រង់នេះជាមួយយុទ្ធសាស្ត្រចតុកោណ ដំណាក់កាលទី ៤ (២០១៨–២០២៣)។",
+   "sum_en": "This note is about reforming public administration for better services. It looks at two things: the quality of civil servants and how well front-line services work. It links the reform to the Rectangular Strategy Phase IV (2018-2023).",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "153448"
+  },
+  {
+   "id": "wb-economic-update-restrained-recovery-2020",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2020-11-01",
+   "title": "Cambodia Economic Update: Restrained Recovery - Special Focus Adapting to COVID-19 in an Uncertain World",
+   "title_km": "បច្ចុប្បន្នភាពសេដ្ឋកិច្ចកម្ពុជា៖ ការងើបឡើងវិញមានកម្រិត – សម្របខ្លួននឹងកូវីដ-១៩",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/986491608013945613",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "របាយការណ៍ចុងឆ្នាំ ២០២០ នេះព្យាករថា សេដ្ឋកិច្ចកម្ពុជានឹងធ្លាក់ចុះ ២% ដោយសារកូវីដ-១៩។ វិស័យសំណង់ និងអចលនទ្រព្យ ដែលពឹងផ្អែកលើទុនបរទេស បានជាប់គាំង។ វាស្នើឱ្យបង្កើតការងារឡើងវិញ តាមរយៈការវិនិយោគក្នុងវិស័យដែលប្រើកម្លាំងពលកម្មច្រើន។",
+   "sum_en": "This late 2020 report expected Cambodia's economy to shrink by 2% because of COVID-19. Construction and real estate, which depended on foreign money, had stalled. It advises bringing jobs back by investing in sectors that employ many workers.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "155058"
+  },
+  {
+   "id": "jr-reducing-malnutrition-modeling-exercise-2020",
+   "topic": "people",
+   "level": "peer",
+   "date": "2020-08-24",
+   "title": "Reducing malnutrition in Cambodia. A modeling exercise to prioritize multisectoral interventions",
+   "title_km": "ការកាត់បន្ថយកង្វះអាហារូបត្ថម្ភនៅកម្ពុជា៖ តើត្រូវធ្វើអ្វីមុន?",
+   "title_km_ours": true,
+   "authors": [
+    "Arnaud Laillou",
+    "Ludovic Gauthier",
+    "Frank Tammo Wieringa",
+    "et al."
+   ],
+   "publisher": "Maternal and Child Nutrition",
+   "url": "https://doi.org/10.1111/mcn.12770",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះរកមូលហេតុដែលកុមារក្រិន និងស្គម។ ភាពក្រីក្ររបស់គ្រួសារជាកត្តាធំបំផុត បន្ទាប់មកគឺប្រភព និងការសម្អាតទឹកផឹក។ វាស្នើឱ្យដោះស្រាយរួមគ្នា ទាំងអាហារ ទឹកស្អាត អនាម័យ ការអប់រំម្តាយ និងភាពក្រីក្រ។",
+   "sum_en": "This study looks for the reasons why children are stunted or wasted. Household poverty is the biggest factor, followed by the source and treatment of drinking water. It suggests working on food, clean water, hygiene, mothers' education and poverty together.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.1111/mcn.12770"
+  },
+  {
+   "id": "wb-enabling-ecotourism-development-2020",
+   "topic": "environment",
+   "level": "institution",
+   "date": "2020-07-24",
+   "title": "Enabling Ecotourism Development in Cambodia",
+   "title_km": "ការបង្កលក្ខណៈឱ្យទេសចរណ៍ធម្មជាតិរីកចម្រើននៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/432031595575149623",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "របាយការណ៍នេះនិយាយថា ធម្មជាតិដ៏ស្រស់ស្អាតរបស់កម្ពុជាជាឱកាសល្អសម្រាប់ទេសចរណ៍ធម្មជាតិ។ វាអាចបង្កើតការងារនៅជនបទ និងរកចំណូលសម្រាប់គ្រប់គ្រងតំបន់ការពារ។ របាយការណ៍បញ្ចប់ដោយអនុសាសន៍ដើម្បីរៀបចំលក្ខខណ្ឌឱ្យវិស័យនេះលូតលាស់។",
+   "sum_en": "This report says Cambodia's nature is a good opportunity for ecotourism. It can create rural jobs and bring money to manage protected areas. The report ends with recommendations to help the sector grow.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "151119"
+  },
+  {
+   "id": "wb-tackling-childcare-employer-supported-2020",
+   "topic": "people",
+   "level": "institution",
+   "date": "2020-07-01",
+   "title": "Tackling Childcare: Employer-Supported Childcare in Cambodia",
+   "title_km": "សេវាថែទាំកុមារដែលគាំទ្រដោយនិយោជក នៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "International Finance Corporation (IFC)"
+   ],
+   "publisher": "International Finance Corporation (IFC), World Bank Group",
+   "url": "https://documents.worldbank.org/curated/en/944111614618796645",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សារបស់ IFC នេះសួរនិយោជកអំពីការថែទាំកុមាររបស់បុគ្គលិក។ សេវាថែទាំកុមារជួយឱ្យស្ត្រីធ្វើការបាន និងជួយសុខភាព និងការសិក្សារបស់កុមារ។ វាផ្តល់ព័ត៌មានដល់និយោជក រដ្ឋាភិបាល និងអ្នកផ្តល់សេវាថែទាំកុមារ។",
+   "sum_en": "This IFC study asked employers about childcare for their staff. Childcare helps women work and supports children's health and learning. It gives information to employers, government and childcare providers.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "157072"
+  },
+  {
+   "id": "wb-valuing-ecosystem-services-provided-2020",
+   "topic": "environment",
+   "level": "institution",
+   "date": "2020-07-01",
+   "title": "Valuing the Ecosystem Services Provided by Forests In Pursat Basin, Cambodia",
+   "title_km": "ការវាយតម្លៃសេវាប្រព័ន្ធអេកូឡូស៊ីពីព្រៃឈើ ក្នុងអាងទន្លេពោធិ៍សាត់",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/589931596202203080",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះគណនាតម្លៃនៃអ្វីដែលព្រៃឈើផ្តល់ឱ្យ ក្នុងអាងទន្លេពោធិ៍សាត់ នៅជួរភ្នំក្រវាញ។ វាប្រៀបធៀបតម្លៃនោះ ជាមួយប្រយោជន៍ដែលបានពីការប្តូរព្រៃទៅប្រើអ្វីផ្សេង។ លទ្ធផលបង្ហាញថា ព្រៃឈើសំខាន់សម្រាប់សេដ្ឋកិច្ច និងការទប់ទល់អាកាសធាតុ និងគ្រោះមហន្តរាយ។",
+   "sum_en": "This study calculates the value of what forests give in the Pursat River basin, in the Cardamom Mountains. It compares that value with the gain from turning forest to other uses. The results show forests matter for the economy and for resistance to climate and disasters.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "151345"
+  },
+  {
+   "id": "wb-analyzing-flooding-impacts-rural-2020",
+   "topic": "infra",
+   "level": "institution",
+   "date": "2020-05-28",
+   "title": "Analyzing Flooding Impacts on Rural Access to Hospitals and Other Critical Services in Rural Cambodia Using Geo-Spatial Information and Network Analysis",
+   "title_km": "ផលប៉ះពាល់នៃទឹកជំនន់លើការធ្វើដំណើរទៅមន្ទីរពេទ្យ និងសេវាសំខាន់ៗនៅជនបទ",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/889651590714479852",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះវាស់ថា ទឹកជំនន់ប៉ះពាល់ការទៅមន្ទីរពេទ្យប៉ុនណា ក្នុងខេត្ត ៣ នៅជនបទ។ ប្រជាជន ៣៧% ត្រូវចំណាយពេលលើសពី ៦០ នាទី ដើម្បីទៅដល់កន្លែងសង្គ្រោះបន្ទាន់។ ពេលទឹកជំនន់ ២៧% ធ្វើដំណើរទៅមិនបានទាល់តែសោះ ហើយ ១៨% ត្រូវចំណាយពេលថែម ៣០ នាទី។",
+   "sum_en": "This study measures how floods affect the way to hospital in three rural provinces. For 37% of people it takes more than 60 minutes to reach emergency care. During floods, 27% lose all access and 18% need 30 more minutes.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "WPS9262"
+  },
+  {
+   "id": "wb-economic-update-time-covid-2020",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2020-05-01",
+   "title": "Cambodia Economic Update: Cambodia in the Time of COVID-19 - Special Focus: Teacher Accountability and Student Learning Outcomes",
+   "title_km": "បច្ចុប្បន្នភាពសេដ្ឋកិច្ចកម្ពុជា៖ កម្ពុជាក្នុងសម័យកូវីដ-១៩ – គណនេយ្យភាពគ្រូ និងលទ្ធផលសិក្សា",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/165091590723843418",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "របាយការណ៍ខែឧសភា ២០២០ នេះនិយាយថា ទេសចរណ៍ ការនាំចេញ និងសំណង់ រងគ្រោះខ្លាំងជាងគេពីកូវីដ-១៩។ វិស័យទាំងបីនេះធ្លាប់ផ្តល់កំណើនជាង ៧០% នៅឆ្នាំ ២០១៩។ ផ្នែកពិសេសនិយាយអំពីគណនេយ្យភាពរបស់គ្រូ និងលទ្ធផលសិក្សារបស់សិស្ស។",
+   "sum_en": "This May 2020 report says tourism, exports and construction were hit hardest by COVID-19. These three sectors had given more than 70% of growth in 2019. The special section is about teacher accountability and student learning.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "148887"
+  },
+  {
+   "id": "jr-direct-indirect-land-use-2020",
+   "topic": "environment",
+   "level": "peer",
+   "date": "2020-01-30",
+   "title": "Direct and indirect land-use change caused by large-scale land acquisitions in Cambodia",
+   "title_km": "ការប្រែប្រួលដីព្រៃ ដោយសារសម្បទានដីសេដ្ឋកិច្ចនៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Nicholas R. Magliocca",
+    "Quy Van Khuc",
+    "Ariane de Bremond",
+    "et al."
+   ],
+   "publisher": "Environmental Research Letters",
+   "url": "https://doi.org/10.1088/1748-9326/ab6397",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ពីឆ្នាំ ២០០០ ដល់ ២០១៦ កម្ពុជាបាត់បង់ព្រៃប្រហែល ២២% នៃផ្ទៃព្រៃសរុប។ ប្រហែល ៣០% នៃការបាត់បង់នោះ កើតក្នុងដីសម្បទានសេដ្ឋកិច្ច ទោះដីទាំងនោះមានព្រៃតែប្រហែល ១៦% ក៏ដោយ។ សម្បទានក៏បណ្តាលឱ្យបាត់ព្រៃនៅកន្លែងផ្សេងដោយប្រយោលដែរ។",
+   "sum_en": "From 2000 to 2016 Cambodia lost about 22% of its forest. Nearly 30% of that loss was inside economic land concessions, although they held only about 16% of the forest. Concessions also caused forest loss elsewhere, indirectly.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.1088/1748-9326/ab6397"
+  },
+  {
    "id": "census-2019",
    "topic": "people",
    "level": "official",
@@ -490,6 +2134,668 @@
     "km": "https://nis.gov.kh/wp-content/uploads/2025/09/Final-General-Population-Census-2019-Khmer.pdf",
     "en": "https://nis.gov.kh/wp-content/uploads/2025/09/Final-General-Population-Census-2019-English.pdf"
    }
+  },
+  {
+   "id": "wb-improving-preschool-provision-encouraging-2019",
+   "topic": "education",
+   "level": "institution",
+   "date": "2019-12-02",
+   "title": "Improving Preschool Provision and Encouraging-Demand: Evidence from a Large-Scale Construction Program",
+   "title_km": "ការពង្រីកមត្តេយ្យសិក្សា និងការលើកទឹកចិត្តឱ្យចូលរៀន៖ ភស្តុតាងពីកម្មវិធីសាងសង់ទ្រង់ទ្រាយធំ",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/282471575302067442",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះវាស់ផលនៃការសាងសង់សាលាមត្តេយ្យថ្មីនៅកម្ពុជា។ ការសាងសង់ធ្វើឱ្យកុមារចូលរៀនច្រើនជាងមុន ប៉ុន្តែការលើកទឹកចិត្តដល់គ្រួសារមិនបានបង្កើនការចូលរៀនទេ។ កុមារដែលបើគ្មានសាលាថ្មីត្រូវនៅផ្ទះ ទទួលបានប្រយោជន៍ច្រើនជាងកុមារដែលអាចចូលសាលាមត្តេយ្យផ្សេង។",
+   "sum_en": "This study measures the effect of building new preschools in Cambodia. Construction raised enrolment, but the extra measures to encourage families did not. Children who would otherwise have stayed at home gained more than those who could have gone to another preschool.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "WPS9070"
+  },
+  {
+   "id": "wb-economic-update-upgrading-global-2019",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2019-11-01",
+   "title": "Cambodia Economic Update: Upgrading Cambodia in Global Value Chains",
+   "title_km": "បច្ចុប្បន្នភាពសេដ្ឋកិច្ចកម្ពុជា៖ លើកកម្ពស់កម្ពុជាក្នុងខ្សែច្រវាក់តម្លៃពិភពលោក",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/707971575947227090",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "របាយការណ៍ឆ្នាំ ២០១៩ នេះនិយាយថា សេដ្ឋកិច្ចកម្ពុជាលូតលាស់ ៧,៥% នៅឆ្នាំ ២០១៨ ហើយថយល្បឿនបន្តិចនៅដើមឆ្នាំ ២០១៩។ សម្លៀកបំពាក់ និងស្បែកជើង មានប្រហែល ៧០% នៃទំនិញនាំចេញ។ ផ្នែកពិសេសនិយាយអំពីការលើកកម្ពស់កម្ពុជាក្នុងខ្សែច្រវាក់ផលិតកម្មពិភពលោក។",
+   "sum_en": "This 2019 report says Cambodia's economy grew 7.5% in 2018 and slowed slightly in early 2019. Garments and footwear made up about 70% of goods exports. The special section looks at how Cambodia can move up in global value chains.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "144229"
+  },
+  {
+   "id": "jr-who-benefits-healthcare-spending-2019",
+   "topic": "people",
+   "level": "peer",
+   "date": "2019-10-01",
+   "title": "Who benefits from healthcare spending in Cambodia? Evidence for a universal health coverage policy",
+   "title_km": "អ្នកណាទទួលប្រយោជន៍ពីចំណាយសុខាភិបាលនៅកម្ពុជា?",
+   "title_km_ours": true,
+   "authors": [
+    "Augustine Danso Asante",
+    "Por Ir",
+    "Bart Jacobs",
+    "et al."
+   ],
+   "publisher": "Health Policy and Planning",
+   "url": "https://doi.org/10.1093/heapol/czz011",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះសម្ភាសគ្រួសារ ៥០០០ ទូទាំងប្រទេស។ ប្រហែល ៣២% នៃប្រយោជន៍ពីមណ្ឌលសុខភាព ទៅដល់ក្រុមប្រជាជនក្រីក្របំផុត។ សេវារដ្ឋជួយអ្នកក្រីក្រច្រើនជាង ចំណែកសេវាឯកជនបម្រើអ្នកមានច្រើនជាង។",
+   "sum_en": "This study interviewed 5000 households across the country. About 32% of the benefit of health centres goes to the poorest group of people. Public care helps the poor more, while private care serves the rich more.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.1093/heapol/czz011"
+  },
+  {
+   "id": "jr-exploring-determinants-distress-health-2019",
+   "topic": "people",
+   "level": "peer",
+   "date": "2019-10-01",
+   "title": "Exploring the determinants of distress health financing in Cambodia",
+   "title_km": "ការខ្ចីប្រាក់ដើម្បីព្យាបាលជំងឺនៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Por Ir",
+    "Bart Jacobs",
+    "Augustine Danso Asante",
+    "et al."
+   ],
+   "publisher": "Health Policy and Planning",
+   "url": "https://doi.org/10.1093/heapol/czz006",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "គ្រួសារខ្លះត្រូវខ្ចីប្រាក់ដើម្បីបង់ថ្លៃព្យាបាល។ ក្នុងចំណោមប្រាក់កម្ចីដែលខ្ចីលើសពី ១២ ខែមុនអង្កេត គ្រួសារ ៧៨% នៅតែជំពាក់។ គ្រួសារកាន់តែក្រ កាន់តែងាយជាប់បំណុល ទោះមានមូលនិធិសមធម៌សុខាភិបាលក៏ដោយ។",
+   "sum_en": "Some families must borrow money to pay for treatment. Of those who borrowed more than 12 months before the survey, 78% were still in debt. The poorer the family, the more easily it falls into debt, even with the Health Equity Fund.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.1093/heapol/czz006"
+  },
+  {
+   "id": "wb-dollarization-dilemma-price-stability-2019",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2019-06-17",
+   "title": "Dollarization Dilemma: Price Stability at the Cost of External Competitiveness in Cambodia",
+   "title_km": "បញ្ហាដុល្លារូបនីយកម្ម៖ តម្លៃទំនិញមានស្ថិរភាព ប៉ុន្តែប៉ះពាល់ការប្រកួតប្រជែងខាងក្រៅ",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/249731560785850537",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះពិនិត្យផលនៃការប្រើប្រាក់ដុល្លារច្រើននៅកម្ពុជា លើការនាំចេញ។ ពេលអត្រាការប្រាក់អាមេរិកឡើង ដុល្លារកាន់តែថ្លៃ ហើយជញ្ជីងពាណិជ្ជកម្មជាមួយសហភាពអឺរ៉ុបចុះខ្សោយ។ ទុនបម្រុងអន្តរជាតិរបស់កម្ពុជាក៏ថយចុះក្នុងរយៈពេល ២ ត្រីមាសដំបូងដែរ។",
+   "sum_en": "This paper studies how heavy use of the US dollar affects Cambodia's exports. When US interest rates rise, the dollar gets stronger and the trade balance with the European Union weakens. Cambodia's international reserves also fall in the first two quarters.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "WPS8893"
+  },
+  {
+   "id": "wb-improving-effectiveness-public-finance-2019",
+   "topic": "governance",
+   "level": "institution",
+   "date": "2019-06-01",
+   "title": "Improving the Effectiveness of Public Finance: Cambodia Public Expenditure Review",
+   "title_km": "លើកកម្ពស់ប្រសិទ្ធភាពហិរញ្ញវត្ថុសាធារណៈ៖ ការពិនិត្យចំណាយសាធារណៈកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/387991561557367581",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "របាយការណ៍នេះពិនិត្យការចំណាយរបស់រដ្ឋ ក្រោយកម្ពុជាក្លាយជាប្រទេសមានចំណូលមធ្យមកម្រិតទាប។ វាទទួលស្គាល់ការគ្រប់គ្រងថវិកាដោយប្រុងប្រយ័ត្ន និងស្ថិរភាពសេដ្ឋកិច្ច។ វាស្នើឱ្យបែងចែក និងប្រើថវិកាឱ្យកាន់តែមានប្រសិទ្ធភាព ដើម្បីសេវាសាធារណៈល្អជាងមុន។",
+   "sum_en": "This report reviews public spending after Cambodia became a lower middle-income country. It recognises careful budget management and a stable economy. It suggests better allocation and use of public money for better services.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "127243"
+  },
+  {
+   "id": "wb-household-pit-emptying-reuse-2019",
+   "topic": "environment",
+   "level": "institution",
+   "date": "2019-06-01",
+   "title": "Household Pit Emptying and Reuse Practices in Rural Cambodia",
+   "title_km": "ការបូមលូបង្គន់តាមផ្ទះ និងការប្រើកាកសំណល់ឡើងវិញ នៅជនបទកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/433061582867007115",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះធ្វើតាមសំណើរបស់ក្រសួងអភិវឌ្ឍន៍ជនបទ។ វាពិនិត្យរបៀបដែលគ្រួសារនៅជនបទបូមរណ្តៅបង្គន់ និងប្រើកាកសំណល់ឡើងវិញ ព្រមទាំងមូលហេតុ និងឧបសគ្គ។ លទ្ធផលជួយក្រសួងរៀបចំគោលការណ៍ណែនាំជាតិ អំពីការគ្រប់គ្រងកាកសំណល់បង្គន់។",
+   "sum_en": "The Ministry of Rural Development asked for this study. It looks at how rural families empty latrine pits and reuse the waste, and at what drives or stops them. The results help the ministry prepare national guidance on latrine waste.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "146571"
+  },
+  {
+   "id": "wb-impact-minimum-wage-hikes-2019",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2019-05-02",
+   "title": "The Impact of Minimum Wage Hikes on Employment and Wages in Cambodia",
+   "title_km": "ផលនៃការដំឡើងប្រាក់ឈ្នួលអប្បបរមា លើការងារ និងប្រាក់ឈ្នួលនៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/147271556803838695",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះពិនិត្យការដំឡើងប្រាក់ឈ្នួលអប្បបរមា ៤ ដង ចន្លោះឆ្នាំ ២០០៨ និង ២០១៥។ ក្រៅពីការកែតម្រូវភ្លាមៗ ការដំឡើងនេះមិនបានប៉ះពាល់ចំនួនអ្នកធ្វើការក្នុងវិស័យកាត់ដេរ និងស្បែកជើងទេ។ ប្រាក់ឈ្នួលក្នុងវិស័យនេះឡើង ៣% ចំណែកវិស័យផ្សេងចុះ ១,៥%។",
+   "sum_en": "This paper studies four minimum wage rises between 2008 and 2015. Apart from short adjustments, the rises did not change how many people worked in garments and footwear. Wages in that sector rose by 3%, while wages in other sectors fell by 1.5%.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "WPS8839"
+  },
+  {
+   "id": "wb-impact-evaluation-service-delivery-2019",
+   "topic": "people",
+   "level": "institution",
+   "date": "2019-04-01",
+   "title": "Impact Evaluation of Service Delivery Grants to Improve Quality of Health Care Delivery in Cambodia: Baseline Study Report",
+   "title_km": "ការវាយតម្លៃប្រាក់ឧបត្ថម្ភផ្តល់សេវា ដើម្បីលើកកម្ពស់គុណភាពថែទាំសុខភាព៖ របាយការណ៍មូលដ្ឋាន",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099030006282220413",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "របាយការណ៍នេះជាជំហានដំបូងនៃការវាយតម្លៃប្រាក់ឧបត្ថម្ភដល់មណ្ឌលសុខភាព និងមន្ទីរពេទ្យ។ វាពន្យល់ពីការកែទម្រង់ប្រព័ន្ធសុខាភិបាល ក្រោមគម្រោង H-EQIP។ វាបង្ហាញស្ថានភាពមុនពេលវាស់ផល និងមេរៀនសម្រាប់គោលនយោបាយ។",
+   "sum_en": "This is the first step in evaluating grants to health centres and hospitals. It explains the health system reforms under the H-EQIP project. It shows the starting situation before effects are measured, with lessons for policy.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "173161"
+  },
+  {
+   "id": "jr-flood-hazard-mapping-assessment-2019",
+   "topic": "culture",
+   "level": "peer",
+   "date": "2019-01-08",
+   "title": "Flood Hazard Mapping and Assessment on the Angkor World Heritage Site, Cambodia",
+   "title_km": "ផែនទីហានិភ័យទឹកជំនន់ នៅតំបន់បេតិកភណ្ឌពិភពលោកអង្គរ",
+   "title_km_ours": true,
+   "authors": [
+    "Jie Liu",
+    "Zhiwei Xu",
+    "Fulong Chen",
+    "et al."
+   ],
+   "publisher": "Remote Sensing",
+   "url": "https://doi.org/10.3390/rs11010098",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "អ្នកស្រាវជ្រាវធ្វើផែនទី ដើម្បីរកប្រាសាទដែលអាចរងទឹកជំនន់។ ប្រាសាទ ៩ ក្នុងចំណោម ៥២ មានហានិភ័យ។ តំបន់គ្រោះថ្នាក់ខ្ពស់ភាគច្រើននៅជុំវិញបារាយណ៍ខាងលិច ហើយតំបន់តាមស្ទឹងសៀមរាប និងស្ទឹងរលួស ត្រូវយកចិត្តទុកដាក់ខ្លាំង។",
+   "sum_en": "Researchers made a map to find temples that floods could reach. Nine of 52 monuments are at risk. The highest hazard is mostly around the West Baray, and the areas along the Siem Reap and Roluos rivers need close attention.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.3390/rs11010098"
+  },
+  {
+   "id": "wb-future-jobs-linking-economy-2019",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2019-01-01",
+   "title": "Cambodia’s Future Jobs: Linking to the Economy of Tomorrow: Summary",
+   "title_km": "ការងារអនាគតរបស់កម្ពុជា៖ ភ្ជាប់ទៅសេដ្ឋកិច្ចថ្ងៃស្អែក – សង្ខេប",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/776271567666574180",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "កម្ពុជាមានការងារប្រហែល ៨ លានកន្លែង ហើយ ៨០% នៃមនុស្សអាយុលើស ១៥ ឆ្នាំមានការងារធ្វើ។ របាយការណ៍នេះនិយាយថា ត្រូវភ្ជាប់ក្រុមហ៊ុននាំចេញ ជាមួយអាជីវកម្មគ្រួសារ និងសហគ្រាសតូចក្នុងស្រុក។ កម្មករក៏ត្រូវបង្កើនជំនាញ ដើម្បីទទួលការងារល្អជាងមុន។",
+   "sum_en": "Cambodia has about eight million jobs, and 80% of people over 15 work. The report says export companies should be linked with household businesses and small local firms. Workers also need more skills to get better jobs.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "141416"
+  },
+  {
+   "id": "wb-better-factories-towards-gender-2019",
+   "topic": "people",
+   "level": "institution",
+   "date": "2019-01-01",
+   "title": "Better Factories - Cambodia: Towards Gender Equality: Lessons from Factory Compliance Assessments",
+   "title_km": "រោងចក្រប្រសើរជាងមុននៅកម្ពុជា៖ ឆ្ពោះទៅសមភាពយេនឌ័រ",
+   "title_km_ours": true,
+   "authors": [
+    "International Labour Organization (ILO)",
+    "International Finance Corporation (IFC)"
+   ],
+   "publisher": "Better Factories Cambodia",
+   "url": "https://documents.worldbank.org/curated/en/239851594392363576",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "កម្មវិធី Better Factories Cambodia របស់ ILO និង IFC ពិនិត្យលក្ខខណ្ឌការងារក្នុងរោងចក្រកាត់ដេរ តាំងពីឆ្នាំ ២០០១។ របាយការណ៍ឆ្នាំ ២០១៧–២០១៨ នេះផ្តោតលើបញ្ហាយេនឌ័រដែលឃើញពេលពិនិត្យរោងចក្រ។ គោលបំណងគឺជួយរោងចក្រ និងភាគីពាក់ព័ន្ធដោះស្រាយបញ្ហាទាំងនេះ។",
+   "sum_en": "The Better Factories Cambodia programme of the ILO and IFC has checked working conditions in garment factories since 2001. This 2017-2018 report focuses on gender issues seen during factory checks. The aim is to help factories and partners solve these problems.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "150779"
+  },
+  {
+   "id": "wb-microfinance-household-welfare-policy-2019",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2019-01-01",
+   "title": "Microfinance and Household Welfare: Cambodia Policy Note",
+   "title_km": "មីក្រូហិរញ្ញវត្ថុ និងសុខុមាលភាពគ្រួសារ៖ កំណត់ត្រាគោលនយោបាយកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/144661552916327946",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "វិស័យមីក្រូហិរញ្ញវត្ថុកម្ពុជាលូតលាស់លឿន ដោយទ្រព្យសកម្ម និងឥណទានកើនលើស ៤០% ក្នុងមួយឆ្នាំ ក្រោយឆ្នាំ ២០០៧។ ឥណទានជួយគ្រួសារជាច្រើន ប៉ុន្តែមានការព្រួយបារម្ភពីការខ្ចីលើសកម្លាំង និងចំណេះដឹងហិរញ្ញវត្ថុនៅទាប។ ឯកសារនេះវាយតម្លៃផលនៃឥណទានលើជីវភាពគ្រួសារ និងមូលហេតុនៃថ្លៃឥណទាន។",
+   "sum_en": "Cambodia's microfinance sector grew fast, with assets and credit rising by over 40% a year after 2007. Credit helped many families, but there is concern about over-borrowing and low financial knowledge. The note looks at how credit affects households and what drives its cost.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "128266"
+  },
+  {
+   "id": "wb-exploring-opportunities-women-owned-2019",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2019-01-01",
+   "title": "Exploring the Opportunities for Women-owned SMEs in Cambodia",
+   "title_km": "ឱកាសសម្រាប់សហគ្រាសធុនតូច និងមធ្យម ដែលដឹកនាំដោយស្ត្រីនៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/654951573044863479",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះប្រមូលទិន្នន័យពីសហគ្រាសធុនតូច និងមធ្យម ទាំងរបស់បុរស និងស្ត្រី។ បញ្ហារួមមាន ការរកទីផ្សារ ផលិតភាពទាប ខ្វះបុគ្គលិកជំនាញ និងការចុះបញ្ជីស្មុគស្មាញ និងថ្លៃ។ វាណែនាំធនាគារ និងរដ្ឋាភិបាល ឱ្យយល់ពីតម្រូវការពិសេសរបស់ម្ចាស់អាជីវកម្មជាស្ត្រី។",
+   "sum_en": "This study collected data from small and medium businesses owned by men and by women. Shared problems include finding markets, low productivity, few skilled staff, and complicated and costly registration. It informs banks and government about the needs of women business owners.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "143363"
+  },
+  {
+   "id": "jr-empirical-analysis-behavior-intention-2019",
+   "topic": "economy",
+   "level": "peer",
+   "date": "2019-01-01",
+   "title": "An empirical analysis of Cambodian behavior intention towards mobile payment",
+   "title_km": "ចេតនារបស់ប្រជាជនកម្ពុជាក្នុងការទូទាត់តាមទូរស័ព្ទ",
+   "title_km_ours": true,
+   "authors": [
+    "Nam Hung Do",
+    "Jacquline Tham",
+    "Abdol Ali Khatibi",
+    "et al."
+   ],
+   "publisher": "Management Science Letters",
+   "url": "https://doi.org/10.5267/j.msl.2019.7.011",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សាឆ្នាំ ២០១៩ នេះសួរអ្នកប្រើ ២០០ នាក់ អំពីការទូទាត់តាមទូរស័ព្ទ។ មនុស្សចង់ប្រើ ពេលវាមានប្រយោជន៍ និងងាយស្រួល។ ល្បឿនប្រតិបត្តិការ ធ្វើឱ្យគេយល់ថាវាងាយប្រើ។",
+   "sum_en": "This 2019 study asked 200 users about paying by phone. People want to use it when it is useful and easy. Fast transactions make people feel that it is easy to use.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.5267/j.msl.2019.7.011"
+  },
+  {
+   "id": "wb-education-sector-public-expenditure-2018",
+   "topic": "education",
+   "level": "institution",
+   "date": "2018-12-01",
+   "title": "Cambodia Education Sector: Public Expenditure Tracking and Quality of Service Delivery Survey",
+   "title_km": "ការតាមដានចំណាយសាធារណៈ និងគុណភាពសេវាក្នុងវិស័យអប់រំកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/190241557291007563",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះតាមដានថា ថវិកាអប់រំពីថ្នាក់ជាតិ ទៅដល់សាលាយ៉ាងណា។ ការសិក្សាមុនៗ ចន្លោះឆ្នាំ ២០០៥ និង ២០១៣ រកឃើញថា ការបាត់បង់ថវិកាមានតិច ប៉ុន្តែប្រាក់ទៅដល់សាលាយឺត និងមិនទៀងទាត់។ លទ្ធផលជួយរដ្ឋាភិបាលប្រើថវិកាអប់រំឱ្យមានប្រសិទ្ធភាពជាងមុន។",
+   "sum_en": "This study follows how education money moves from the national level to schools. Earlier studies between 2005 and 2013 found little money was lost, but it reached schools late and irregularly. The results help the government use education money better.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "136674"
+  },
+  {
+   "id": "wb-investing-logistics-sustainable-economic-2018",
+   "topic": "infra",
+   "level": "institution",
+   "date": "2018-10-01",
+   "title": "Investing in Logistics for Sustainable Economic Growth: Background Studies for the Preparation of Cambodia Logistics Master Plan",
+   "title_km": "ការវិនិយោគលើភ័ស្តុភារ ដើម្បីកំណើនសេដ្ឋកិច្ចប្រកបដោយចីរភាព",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/111131540928774422",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ធនាគារពិភពលោករៀបចំការសិក្សា ៣ សម្រាប់ផែនការមេភ័ស្តុភារកម្ពុជា នៅឆ្នាំ ២០១៧–២០១៨។ ការសិក្សានិយាយអំពីការប្រកួតប្រជែងពាណិជ្ជកម្ម ច្បាប់ក្នុងវិស័យភ័ស្តុភារ និងវិធីតាមដានវាយតម្លៃផែនការ។ ការងារនេះធ្វើរួមជាមួយ JICA ដែលសិក្សាលើហេដ្ឋារចនាសម្ព័ន្ធដឹកជញ្ជូន។",
+   "sum_en": "The World Bank prepared three studies for Cambodia's logistics master plan in 2017-2018. They cover trade competitiveness, the laws of the logistics sector, and how to monitor and evaluate the plan. The work was done together with JICA, which studied transport infrastructure.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "131518"
+  },
+  {
+   "id": "jr-evaluating-ability-community-protected-2018",
+   "topic": "environment",
+   "level": "peer",
+   "date": "2018-10-01",
+   "title": "Evaluating the ability of community‐protected forests in Cambodia to prevent deforestation and degradation using temporal remote sensing data",
+   "title_km": "តើព្រៃសហគមន៍អាចទប់ស្កាត់ការបាត់បង់ព្រៃឈើបានទេ?",
+   "title_km_ours": true,
+   "authors": [
+    "Minerva Singh",
+    "Damian H. Evans",
+    "Jean‐Baptiste Chevance",
+    "et al."
+   ],
+   "publisher": "Ecology and Evolution",
+   "url": "https://doi.org/10.1002/ece3.4492",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះពិនិត្យព្រៃសហគមន៍ ៦ ដោយរូបភាពពីលើអាកាស ចន្លោះឆ្នាំ ២០១២ និង ២០១៥។ ព្រៃសហគមន៍បាត់បង់តិចជាងតំបន់ជុំវិញ ហើយ ៤ ក្នុងចំណោម ៦ មានសញ្ញាងើបឡើងវិញ។ ប៉ុន្តែការកាប់ឈើមានតម្លៃដោយខុសច្បាប់ នៅតែបំផ្លាញព្រៃខាងក្រោម។",
+   "sum_en": "This study looked at six community forests from the air between 2012 and 2015. They lost less forest than the land around them, and four of the six showed signs of recovery. But illegal cutting of valuable trees still damages the lower forest.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.1002/ece3.4492"
+  },
+  {
+   "id": "wb-long-term-impacts-alternative-2018",
+   "topic": "education",
+   "level": "institution",
+   "date": "2018-08-23",
+   "title": "Long-term impacts of alternative approaches to increase schooling: evidence from a scholarship program in Cambodia",
+   "title_km": "ផលរយៈពេលវែងនៃអាហារូបករណ៍បឋមសិក្សា នៅជនបទកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/838871535033752683",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "នៅឆ្នាំ ២០០៨ សិស្សថ្នាក់ទី ៤ ក្នុងសាលាមួយចំនួន បានទទួលអាហារូបករណ៍ តាមពិន្ទុ ឬតាមភាពក្រីក្រ។ ៩ ឆ្នាំក្រោយ សិស្សទាំងពីរក្រុមបានរៀនខ្ពស់ជាងសិស្សដែលមិនបានទទួល។ បន្ទាប់ពី ៣ ឆ្នាំដំបូង មានតែអាហារូបករណ៍តាមពិន្ទុប៉ុណ្ណោះ ដែលធ្វើឱ្យចំណេះដឹងប្រសើរឡើង។",
+   "sum_en": "In 2008, Grade 4 pupils in some schools received scholarships based on marks or on poverty. Nine years later, both groups had studied longer than pupils without a scholarship. After the first three years, only the scholarships based on marks had improved knowledge.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "WPS8566"
+  },
+  {
+   "id": "wb-achieving-potential-urbanization-2018",
+   "topic": "infra",
+   "level": "institution",
+   "date": "2018-08-01",
+   "title": "Cambodia - Achieving the potential of urbanization",
+   "title_km": "សម្រេចសក្តានុពលនៃនគរូបនីយកម្មនៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/580101540583913800",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ប្រជាជនរស់នៅទីក្រុងកាន់តែច្រើន ហើយរោងចក្រ ទេសចរណ៍ និងពាណិជ្ជកម្ម ផ្តុំនៅទីក្រុង។ ការសម្រេចចិត្តថ្ងៃនេះ នឹងប៉ះពាល់ទីក្រុងអស់រយៈពេលជាច្រើនទសវត្សរ៍។ របាយការណ៍ពន្យល់ពីបញ្ហាប្រឈម និងជម្រើស ដើម្បីទីក្រុងលូតលាស់ល្អ និងធន់។",
+   "sum_en": "More people live in cities, where factories, tourism and trade are found. Decisions made today will shape the cities for decades. The report explains the challenges and the choices for cities that grow well and are resilient.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "127247"
+  },
+  {
+   "id": "wb-joint-effects-parenting-nutrition-2018",
+   "topic": "education",
+   "level": "institution",
+   "date": "2018-07-12",
+   "title": "Joint effects of parenting and nutrition status on child development: evidence from rural Cambodia",
+   "title_km": "ការចិញ្ចឹមកូន និងអាហារូបត្ថម្ភ ចំពោះការលូតលាស់របស់កុមារនៅជនបទ",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/470751531410791588",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះតាមដានកុមារមុនចូលសាលា ប្រហែល ៧០០០ នាក់។ គម្លាតរវាងកុមារគ្រួសារមាន និងក្រ មានតាំងពីមុនចូលមត្តេយ្យ ហើយកាន់តែធំតាមពេលវេលា។ គម្លាតនេះមួយផ្នែកធំ មកពីអាហារូបត្ថម្ភ និងរបៀបដែលឪពុកម្តាយលេង និងនិយាយជាមួយកូន។",
+   "sum_en": "This study followed about 7000 children of preschool age. The gap between richer and poorer children exists before preschool and grows with time. A large part comes from nutrition and from how parents play and talk with their children.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "WPS8529"
+  },
+  {
+   "id": "wb-benefiting-digital-economy-policy-2018",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2018-06-01",
+   "title": "Benefiting from the Digital Economy: Cambodia Policy Note",
+   "title_km": "ទទួលប្រយោជន៍ពីសេដ្ឋកិច្ចឌីជីថល៖ កំណត់ត្រាគោលនយោបាយកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/100841543598854492",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "កំណើនកម្ពុជាកន្លងមក មកពីកាត់ដេរ ស្រូវ និងសំណង់ ដែលមានតម្លៃបន្ថែមតិច។ ឯកសារឆ្នាំ ២០១៨ នេះនិយាយថា សេដ្ឋកិច្ចឌីជីថលអាចជាប្រភពកំណើនថ្មី។ គោលនយោបាយឌីជីថលរបស់រដ្ឋាភិបាល ជាទូទៅស្របនឹងបទពិសោធន៍ល្អអន្តរជាតិ។",
+   "sum_en": "Cambodia's growth came from garments, rice and construction, which add little value. This 2018 note says the digital economy could be a new source of growth. The government's digital policies generally follow good international practice.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "128267"
+  },
+  {
+   "id": "wb-entrepreneurial-policy-note-2018",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2018-06-01",
+   "title": "Entrepreneurial Cambodia: Cambodia Policy Note",
+   "title_km": "សហគ្រិនភាពនៅកម្ពុជា៖ កំណត់ត្រាគោលនយោបាយ",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/603641543599469665",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ឯកសារនេះធ្វើតាមសំណើរដ្ឋាភិបាល ដើម្បីវាយតម្លៃលក្ខខណ្ឌសម្រាប់សហគ្រិន។ វាមើលលើ ៦ ចំណុច៖ ជំនាញ ទីផ្សារ គោលនយោបាយ ទុន វប្បធម៌ និងអង្គការគាំទ្រ។ វាក៏ពិនិត្យប្រព័ន្ធនវានុវត្តន៍ជាតិ និងផ្តល់អនុសាសន៍។",
+   "sum_en": "The government asked for this note on conditions for entrepreneurs. It looks at six points: skills, markets, policy, finance, culture and support organisations. It also reviews the national innovation system and gives recommendations.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "128265"
+  },
+  {
+   "id": "wb-realizing-promise-social-assistance-2018",
+   "topic": "people",
+   "level": "institution",
+   "date": "2018-06-01",
+   "title": "Realizing the Promise of Social Assistance: Cambodia Policy Note",
+   "title_km": "សម្រេចការសន្យានៃជំនួយសង្គម៖ កំណត់ត្រាគោលនយោបាយកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/241131543595892968",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ទោះបីភាពក្រីក្រថយចុះលឿន ប្រជាជន ២ ភាគ ៣ នៅក្រីក្រ ឬងាយរងគ្រោះផ្នែកសេដ្ឋកិច្ច។ នៅពេលសរសេរឯកសារនេះ (ឆ្នាំ ២០១៨) ចំណាយលើជំនួយសង្គមនៅទាប។ ប្រាក់គាំពារសង្គមភាគច្រើន ទៅលើសោធនមន្ត្រីរាជការ និងអតីតយុទ្ធជន។",
+   "sum_en": "Poverty fell fast, yet two-thirds of people were still poor or economically vulnerable. When this note was written (2018), spending on social assistance was low. Most social protection money went to pensions for civil servants and veterans.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "128268"
+  },
+  {
+   "id": "jr-barriers-pregnant-women-living-2018",
+   "topic": "people",
+   "level": "peer",
+   "date": "2018-03-19",
+   "title": "Barriers for pregnant women living in rural, agricultural villages to accessing antenatal care in Cambodia: A community-based cross-sectional study combined with a geographic information system",
+   "title_km": "ឧបសគ្គរបស់ស្ត្រីមានផ្ទៃពោះនៅជនបទ ក្នុងការពិនិត្យផ្ទៃពោះ",
+   "title_km_ours": true,
+   "authors": [
+    "Junko Yasuoka",
+    "Keiko Nanishi",
+    "Kimiyo Kikuchi",
+    "et al."
+   ],
+   "publisher": "PLoS ONE",
+   "url": "https://doi.org/10.1371/journal.pone.0194103",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះវាស់ចម្ងាយផ្លូវពិតប្រាកដ ពីផ្ទះទៅមណ្ឌលសុខភាព។ ស្ត្រីដែលត្រូវធ្វើដំណើរឆ្ងាយ មិនសូវបានពិនិត្យផ្ទៃពោះគ្រប់ ៤ ដងទេ។ បើផ្លូវឆ្ងាយ ១៥ គីឡូម៉ែត្រឡើងទៅ ឱកាសទទួលបានគ្រប់ ៤ ដង ទាបជាងអ្នកនៅជិត ៧៩%។",
+   "sum_en": "This study measured the real road distance from home to the health centre. Women who travel far are less likely to have all 4 pregnancy checks. At 15 km or more, the odds of having 4 checks are 79% lower than for women who live near.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.1371/journal.pone.0194103"
+  },
+  {
+   "id": "wb-beyond-connections-energy-access-2018",
+   "topic": "infra",
+   "level": "institution",
+   "date": "2018-03-15",
+   "title": "Cambodia - Beyond connections: energy access diagnostic report based on the multi-tier framework",
+   "title_km": "លើសពីការតភ្ជាប់៖ របាយការណ៍អំពីលទ្ធភាពប្រើប្រាស់ថាមពលនៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/141011521693254478",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "របាយការណ៍ឆ្នាំ ២០១៨ នេះពិនិត្យថា គ្រួសារកម្ពុជាទទួលបានថាមពលល្អប៉ុនណា មិនមែនគ្រាន់តែមានភ្លើងឬអត់ទេ។ ក្រុមការងារប្រមូលទិន្នន័យ ទាំងនៅទីក្រុង និងជនបទ។ នៅពេលនោះ ប្រជាជនប្រហែល ៧៩% រស់នៅជនបទ។",
+   "sum_en": "This 2018 report looks at how good the energy supply of Cambodian homes is, not only whether they have electricity. The team collected data in cities and in the countryside. At that time about 79% of people lived in rural areas.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "report_no": "124490"
+  },
+  {
+   "id": "jr-high-prevalence-thiamine-vitamin-2017",
+   "topic": "people",
+   "level": "peer",
+   "date": "2017-09-05",
+   "title": "High prevalence of thiamine (vitamin B1) deficiency in early childhood among a nationally representative sample of Cambodian women of childbearing age and their children",
+   "title_km": "ការខ្វះវីតាមីន B1 ចំពោះស្ត្រី និងកុមារនៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Kyly C. Whitfield",
+    "Geoffry Smith",
+    "Chhoun Chamnan",
+    "et al."
+   ],
+   "publisher": "PLoS Neglected Tropical Diseases",
+   "url": "https://doi.org/10.1371/journal.pntd.0005814",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះពិនិត្យឈាមស្ត្រី ៧១៩ នាក់ និងកុមារ ៧៦១ នាក់ ពីទូទាំងប្រទេស។ តាមការវាស់ដ៏តឹងរ៉ឹងបំផុត ម្តាយ ២៧% និងកុមារ ១៥% ខ្វះវីតាមីន B1។ ទារកអាយុ ៦–១២ ខែ ប្រឈមខ្លាំងជាងគេ គឺ ៣៨%។",
+   "sum_en": "This study tested the blood of 719 women and 761 children from across the country. By the strictest measure, 27% of mothers and 15% of children lacked vitamin B1. Babies aged 6-12 months were most at risk, at 38%.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.1371/journal.pntd.0005814"
+  },
+  {
+   "id": "jr-water-governance-centralized-water-2017",
+   "topic": "environment",
+   "level": "peer",
+   "date": "2017-08-31",
+   "title": "Water Governance in Cambodia: From Centralized Water Governance to Farmer Water User Community",
+   "title_km": "អភិបាលកិច្ចទឹកនៅកម្ពុជា៖ ពីថ្នាក់កណ្តាល ទៅសហគមន៍កសិករប្រើប្រាស់ទឹក",
+   "title_km_ours": true,
+   "authors": [
+    "Mak Sithirith"
+   ],
+   "publisher": "Resources",
+   "url": "https://doi.org/10.3390/resources6030044",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "កម្ពុជាមានទឹកច្រើននៅរដូវវស្សា តែខ្វះទឹកនៅរដូវប្រាំង។ ការសិក្សានេះពិនិត្យប្រព័ន្ធទឹកធំមួយ និងសហគមន៍កសិករប្រើប្រាស់ទឹក ៣ ក្នុង ៣ ខេត្ត។ វាសន្និដ្ឋានថា ការគ្រប់គ្រងទឹកនៅខ្សោយ និងបែកខ្ញែក ដូច្នេះត្រូវរៀបចំរចនាសម្ព័ន្ធឡើងវិញ។",
+   "sum_en": "Cambodia has plenty of water in the wet season but too little in the dry season. This study looks at one large water system and three farmer water user communities in three provinces. It concludes that water management is still weak and divided, so the structure must be reorganised.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.3390/resources6030044"
+  },
+  {
+   "id": "jr-technical-efficiency-determinants-rice-2016",
+   "topic": "agriculture",
+   "level": "peer",
+   "date": "2016-10-03",
+   "title": "Technical Efficiency and Its Determinants of Rice Production in Cambodia",
+   "title_km": "ប្រសិទ្ធភាពបច្ចេកទេសនៃផលិតកម្មស្រូវនៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Sokvibol Kea",
+    "Hua Li",
+    "Linvolak Pich"
+   ],
+   "publisher": "Economies",
+   "url": "https://doi.org/10.3390/economies4040022",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះប្រើទិន្នន័យពី ២៥ រាជធានី-ខេត្ត ឆ្នាំ ២០១២–២០១៥។ ប្រសិទ្ធភាពមធ្យមនៃការផលិតស្រូវគឺ ៧៨,៤% មានន័យថា អាចផលិតបានច្រើនជាងនេះ ដោយប្រើធនធានដដែល។ កត្តាសំខាន់គឺ ប្រព័ន្ធស្រោចស្រព បច្ចេកទេស និងចំនួនមន្ត្រីជួយកសិកម្ម។",
+   "sum_en": "This study uses data from the 25 provinces in 2012-2015. The average efficiency of rice production is 78.4%, so more could be grown with the same resources. The main factors are irrigation, technique and the number of agricultural support staff.",
+   "from": "abstract",
+   "checked": "2026-12-25",
+   "doi": "10.3390/economies4040022"
   }
  ]
 }
