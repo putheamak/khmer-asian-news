@@ -1671,5 +1671,5 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Tell Mak the estimated cost BEFORE any test above a few cents. Ask exams run with `free = yes` (0 $, but they use the day's free questions).
 - STATE: live since 26 Dec (Mak's yes, 01:22). server.yml puts the key on the server at each deploy. `/api/ask/health` shows `free: true` and the model.
 - Measured on the free key: light model gemini-3.5-flash-lite 42/46 general, 43/44 services, first words 1.7 s, weaker Khmer (sometimes Thai or
-  Burmese letters). The better Flash models can hang (137 s), so 5 s limit, then the light one.
+  Burmese letters). The better Flash models can hang (137 s): the light one starts after 3 s, first to write wins; a slow model rests 10 minutes (bot_settings "ask_models").
 - Before Ask opens to readers: decide again (Google may read free questions; readers in the EU, UK and Switzerland need the paid service).
