@@ -67,14 +67,19 @@ textarea{flex:1;min-height:48px;max-height:140px;resize:none;border:1px solid va
 <main id="main" aria-live="polite">
   <p class="warn" id="warn">🤖 ចម្លើយសរសេរដោយ AI ពីប្រភពផ្លូវការដែលបានរាយខាងក្រោមចម្លើយនីមួយៗ។ AI អាចខុសបាន ហើយច្បាប់អាចផ្លាស់ប្តូរ — សូមបញ្ជាក់ជាមួយការិយាល័យផ្លូវការជានិច្ច។ <b>កុំសរសេរព័ត៌មានផ្ទាល់ខ្លួន</b> (លេខលិខិតឆ្លងដែន លេខទូរស័ព្ទ…)៖ សំណួរត្រូវបានផ្ញើទៅ Google Gemini។<br><small>AI answers from the official sources listed under each answer. It can be wrong and rules change — always confirm with the office. Do not type personal details: questions are sent to Google Gemini.</small></p>
   <div class="ex" id="ex">
-    <button type="button">តើខ្ញុំបន្តទិដ្ឋាការទេសចរដោយរបៀបណា?</button>
-    <button type="button">How do I extend my visa in Cambodia?</button>
-    <button type="button">How do I register a small business online?</button>
+    <button type="button">ធ្វើសំបុត្រកំណើតកូន ត្រូវការអ្វីខ្លះ?</button>
+    <button type="button">ប្រឡងយកបណ្ណបើកបរ អស់ប៉ុន្មាន?</button>
+    <button type="button">ធ្វើលិខិតឆ្លងដែន អស់ប៉ុន្មាន?</button>
+    <button type="button">បាត់អត្តសញ្ញាណបណ្ណ ធ្វើយ៉ាងណា?</button>
+    <button type="button">ចុះបញ្ជីអាជីវកម្មតូច ធ្វើយ៉ាងណា?</button>
+    <button type="button">How do I extend my visa?</button>
+    <button type="button">Can I change my foreign driving licence?</button>
   </div>
   <div class="log" id="log" hidden></div>
   <div class="log" id="notes" hidden>
     <h2>✍️ ចម្លើយដែលបានពិនិត្យ (ប្រើមុនគេ)</h2>
     <p class="sub">សរសេរតែអ្វីដែលអ្នកបានពិនិត្យរួច — នីតិវិធី ការិយាល័យ ម៉ោង ឯកសារ ថ្លៃ… ជាមួយកាលបរិច្ឆេទ និងតំណផ្លូវការ (បើមាន)។ សួរតាព្រហ្ម ឆ្លើយពីទីនេះមុនគេ ហើយបង្ហាញ «ពិនិត្យដោយអ្នកកែសម្រួល»។</p>
+    <div id="dbox"></div>
     <form class="nf" id="nf"><input name="title" maxlength="200" placeholder="ចំណងជើង ឧ. ការបន្តទិដ្ឋាការទេសចរ / Tourist visa extension" required>
      <textarea name="text" maxlength="6000" placeholder="ចម្លើយដែលបានពិនិត្យ៖ ទៅណា ត្រូវយកអ្វី ចំណាយប៉ុន្មាន ចំណាយពេលប៉ុន្មាន…" required></textarea>
      <div class="nrow"><input name="url" type="url" placeholder="https://… (ប្រភពផ្លូវការ បើមាន)" style="flex:2;min-width:200px"><input name="checked" type="date" style="flex:1;min-width:140px" aria-label="កាលបរិច្ឆេទពិនិត្យ"></div>
@@ -101,9 +106,10 @@ function blocked(m){$("f").hidden=true;$("ex").hidden=true;add("bot no",m)}
 // 23 Dec (Mak: "AI speed and next-question chips"): the answer appears word by word while it is written; then its
 // sources, and 3 suggested next questions to tap
 function paint(wait,r){
-  const kindName=k=>k==="note"?"ពិនិត្យដោយអ្នកកែសម្រួល":k==="news"?"ព័ត៌មានរ៉ាដា តាព្រហ្ម":k==="wiki"?"Wikipedia":k==="pub"?"ឯកសារកម្ពុជា · សេចក្តីសង្ខេប":"គេហទំព័រផ្លូវការ";
+  const kindName=k=>k==="note"?"ពិនិត្យដោយអ្នកកែសម្រួល":k==="draft"?"រង់ចាំពិនិត្យ · សង្ខេបដោយ AI":k==="news"?"ព័ត៌មានរ៉ាដា តាព្រហ្ម":k==="wiki"?"Wikipedia":k==="pub"?"ឯកសារកម្ពុជា · សេចក្តីសង្ខេប":"គេហទំព័រផ្លូវការ";
+  wait.dataset.draft=r.covered&&r.sources.some(s=>s.kind==="draft")?"1":"";
   wait.className="msg bot"+(r.covered?"":r.general?" gen":" no");
-  wait.innerHTML=`<span class="tag ${r.covered?"ok":r.general?"gen":"no"}">${r.covered?(r.sources.some(s=>s.kind==="note"||s.kind==="official")?"✓ ពីប្រភពដែលបានពិនិត្យ":"✓ មានប្រភព"):r.general?"⚠️ ចម្លើយទូទៅពី AI — មិនបានត្រួតពិនិត្យ":"មិនទាន់មានព័ត៌មានបានត្រួតពិនិត្យ"}</span><div>${esc(r.answer)}</div>`+
+  wait.innerHTML=`<span class="tag ${r.covered&&!wait.dataset.draft?"ok":r.covered||r.general?"gen":"no"}">${r.covered&&wait.dataset.draft?"⏳ មានប្រភព — រង់ចាំនិពន្ធនាយកពិនិត្យ":r.covered?(r.sources.some(s=>s.kind==="note"||s.kind==="official")?"✓ ពីប្រភពដែលបានពិនិត្យ":"✓ មានប្រភព"):r.general?"⚠️ ចម្លើយទូទៅពី AI — មិនបានត្រួតពិនិត្យ":"មិនទាន់មានព័ត៌មានបានត្រួតពិនិត្យ"}</span><div>${esc(r.answer)}</div>`+
    (r.general?`<small class="gnote">ចម្លើយនេះមកពីចំណេះដឹងទូទៅរបស់ AI មិនមែនពីប្រភពដែលបានពិនិត្យទេ ហើយអាចខុស ឬហួសសម័យ។ សូមផ្ទៀងផ្ទាត់មុនប្រើ។</small>`:"")+
    (r.sources.length?`<div class="srcs">${r.sources.map((s,i)=>{const inner=`[${i+1}] ${esc(s.name)}${/^https?:/.test(s.url)?" ↗":""}<small>${kindName(s.kind)} · អានថ្ងៃ ${esc(KM(s.checked||"?"))}</small>`;
      return /^https?:/.test(s.url)?`<a class="src" href="${esc(s.url)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="src">${inner}</div>`}).join("")}</div>`:"");
@@ -114,7 +120,7 @@ async function ask(q){q=q.trim();if(q.length<4)return;$("ex").hidden=true;add("m
  const wait=add("bot",`<span class="dots">កំពុងរកក្នុងប្រភព</span>`),M=$("main");
  const top=()=>{M.scrollTop+=wait.getBoundingClientRect().top-M.getBoundingClientRect().top-70};
  try{const h={"Content-Type":"application/json"};if(SESSION)h.Authorization="Bearer "+SESSION;
-  const res=await fetch(API+"/api/ask",{method:"POST",headers:h,body:JSON.stringify({q,history:HIST.slice(-3),stream:true})});
+  const res=await fetch(API+"/api/ask",{method:"POST",headers:h,body:JSON.stringify({q,history:HIST.slice(-6),stream:true})});
   let r=null;
   if(res.ok&&/event-stream/.test(res.headers.get("content-type")||"")){
    const rd=res.body.getReader(),dec=new TextDecoder();let buf="",txt="",live=null;
@@ -139,13 +145,16 @@ $("logBtn").onclick=async()=>{const box=$("log");if(!box.hidden){box.hidden=true
    <ol>${no.map(x=>`<li>${esc(x.q)} ${x.general?`<span class="tag gen">ទូទៅ</span>`:""} <small class="sub">${new Date(x.created*1000).toLocaleDateString("km-KH")}</small> <button class="btn mini" type="button" data-write="${esc(x.q)}">✍️</button></li>`).join("")||"<li>គ្មាន</li>"}</ol>`;box.hidden=false}catch(e){}};
 // ✍️ the editor's checked answers (22 Dec 20:39, Mak)
 async function loadNotes(){try{const d=await api("/api/ask/notes");$("nlist").innerHTML=d.notes.map(n=>`<li><div><b>${esc(n.title)}</b> <small class="sub">ពិនិត្យថ្ងៃ ${esc(KM(n.checked))}</small><br><small>${esc(n.text.slice(0,160))}${n.text.length>160?"…":""}</small></div>
- <button class="btn mini" type="button" data-edit="${n.id}">កែ</button><button class="btn mini" type="button" data-del="${n.id}">លុប</button></li>`).join("")||`<li class="sub">មិនទាន់មានទេ។</li>`;NOTES=d.notes}catch(e){}}
-let NOTES=[];
+ <button class="btn mini" type="button" data-edit="${n.id}">កែ</button><button class="btn mini" type="button" data-del="${n.id}">លុប</button></li>`).join("")||`<li class="sub">មិនទាន់មានទេ។</li>`;NOTES=d.notes;
+ // 25 Dec: answers prepared by AI from an office's page: Mak reads, corrects, and saves → it becomes a checked answer
+ DRAFTS=d.drafts||[];$("dbox").innerHTML=DRAFTS.length?`<h2>រង់ចាំពិនិត្យ (${KM(DRAFTS.length)})</h2><ul class="nl">${DRAFTS.map((n,i)=>`<li><div><b>${esc(n.title)}</b><br><small class="sub">${n.level==="official"?"ពីទំព័រផ្លូវការ":"ពីប្រភពផ្សេង — ត្រូវផ្ទៀងផ្ទាត់"} · អានថ្ងៃ ${esc(KM(n.checked))} · <a href="${esc(n.url)}" target="_blank" rel="noopener">ប្រភព ↗</a></small></div><button class="btn mini" type="button" data-draft="${i}">ពិនិត្យ</button></li>`).join("")}</ul>`:""}catch(e){}}
+let NOTES=[],DRAFTS=[];
 function openNotes(title){const box=$("notes");box.hidden=false;const f=$("nf");if(title!==undefined){f.reset();f.title.value=title;f.id.value=""}
  if(!f.checked.value)f.checked.value=new Date(Date.now()+7*3600e3).toISOString().slice(0,10);loadNotes();box.scrollIntoView({block:"start"});(title?f.text:f.title).focus()}
 $("noteBtn").onclick=()=>{if(!$("notes").hidden){$("notes").hidden=true;return}openNotes()};
 document.addEventListener("click",async e=>{const w=e.target.closest("[data-write]");if(w){openNotes(w.dataset.write);return}
  const ed=e.target.closest("[data-edit]");if(ed){const n=NOTES.find(x=>String(x.id)===ed.dataset.edit);if(!n)return;const f=$("nf");f.title.value=n.title;f.text.value=n.text;f.url.value=n.url||"";f.checked.value=n.checked;f.id.value=n.id;f.title.focus();return}
+ const dr=e.target.closest("[data-draft]");if(dr){const n=DRAFTS[+dr.dataset.draft],f=$("nf");f.reset();f.title.value=n.title;f.text.value=n.text;f.url.value=encodeURI(decodeURI(n.url));f.checked.value=new Date(Date.now()+7*3600e3).toISOString().slice(0,10);f.id.value="";f.scrollIntoView({block:"center"});f.text.focus({preventScroll:true});return}
  const del=e.target.closest("[data-del]");if(del){if(del.dataset.sure){await api("/api/ask/notes/"+del.dataset.del,{method:"DELETE"});loadNotes()}else{del.dataset.sure="1";del.textContent="ចុចម្ដងទៀត"}}});
 $("nf").onsubmit=async e=>{e.preventDefault();const f=e.target;$("nmsg").textContent="";
  try{await api("/api/ask/notes"+(f.id.value?"/"+f.id.value:""),{method:"POST",body:{title:f.title.value,text:f.text.value,url:f.url.value.trim(),checked:f.checked.value}});

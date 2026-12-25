@@ -1023,6 +1023,21 @@ test("22 Dec (Mak): seller pages — a deal posted as my Page shows the Page's n
   assert.equal(all.find((d) => d.id === a.data.deal.id).shop.slug, slug);
 });
 
+test("25 Dec (Mak): Ask — a prepared answer waiting for Mak's check; found by meaning; replaced by his checked answer", async (t) => {
+  if (!process.env.FAKE_GEMINI) return t.skip("needs tools/local/fakegem.py");
+  const ed = await signIn(1001, "Mak"), ask = (q) => api("/api/ask", { method: "POST", token: ed, body: { q } });
+  for (const n of (await api("/api/ask/notes", { token: ed })).data.notes) if (/^NSSF for/.test(n.title)) await api("/api/ask/notes/" + n.id, { method: "DELETE", token: ed });
+  const a = (await ask("NSSF price for a street vendor?")).data;
+  assert.equal(a.sources[0].kind, "draft"); assert.equal(a.sources[0].level, "reported"); assert.match(a.answer, /15,600/);
+  const b = (await ask("How much is the umbrella plan for sick people?")).data;            // no known word: the small call names the service
+  assert.equal(b.sources[0]?.kind, "draft");
+  const d = (await api("/api/ask/notes", { token: ed })).data.drafts; assert.ok(d.some((x) => x.title === "NSSF for self-employed people"));
+  await api("/api/ask/notes", { method: "POST", token: ed, body: { title: "NSSF for self-employed people", text: "Checked by Mak: 15,600 riel.", checked: "2026-12-25" } });
+  const n = (await api("/api/ask/notes", { token: ed })).data; assert.ok(!n.drafts.some((x) => x.title === "NSSF for self-employed people"));
+  const c = (await ask("NSSF price for a street vendor?")).data; assert.ok(!c.sources.some((x) => x.kind === "draft"));
+  await api("/api/ask/notes/" + n.notes.find((x) => /^NSSF for/.test(x.title)).id, { method: "DELETE", token: ed });
+});
+
 test("25 Dec (Mak): Cambodia Publications — editors only; corrections, checked and hidden are kept", async () => {
   const ed = await signIn(1001, "Mak"), reader = await signIn(866000 + run, "Reader");
   assert.equal((await api("/api/pubs")).status, 403); assert.equal((await api("/api/pubs", { token: reader })).status, 403);

@@ -40,3 +40,16 @@ def test_robot_check_page_is_never_saved(tmp_path, monkeypatch):
     assert asklib.run(cfg, get=lambda u: ROBOT)["docs"] == []          # neither the new nor the old robot page
     good = asklib.run(cfg, get=lambda u: PAGE * 3)["docs"]
     assert asklib.run(cfg, get=lambda u: ROBOT)["docs"] == good        # a real earlier copy stays
+
+
+def test_prepared_answers_are_complete():
+    """25 Dec: critical services — Khmer and English, same figures in both, a source, and marked as not yet checked."""
+    import re
+    km = str.maketrans("០១២៣៤៥៦៧៨៩", "0123456789")
+    d = asklib.drafts({"ask": {"answers": "ask_answers.yaml"}})
+    assert len(d) >= 14 and len({a["topic"] for a in d}) == len(d)
+    for a in d:
+        assert a["url"].startswith("https://") and a["level"] in ("official", "reported"), a["topic"]
+        k, e = (set(re.findall(r"\d{1,3}(?:,\d{3})+", a[x]["text"].translate(km))) for x in ("km", "en"))
+        assert k == e, (a["topic"], k ^ e)
+        assert len(a["km"]["text"]) < 1750 and len(a["en"]["text"]) < 1750          # one piece reaches Gemini whole

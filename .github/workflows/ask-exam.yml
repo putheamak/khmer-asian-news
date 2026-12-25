@@ -1,0 +1,15 @@
+name: Ask exam (reads only)
+# 25 Dec 2026 (Mak): the real Gemini answers critical questions whose right figures are known (tools/ask_exam.mjs). Started by hand only.
+on: { workflow_dispatch: }
+permissions: { contents: read }
+jobs:
+  exam:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/ask_find.mjs
+      - run: node tools/ask_exam.mjs
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", HF_TOKEN: "${{ secrets.HF_TOKEN }}" }

@@ -151,6 +151,7 @@ const URL_IN_TEXT = /https?:\/\/|www\.|t\.me\/|\b[a-z0-9-]+\.(?:com|net|org|kh|m
 // RED = clearly against the community rules → frozen at once for the editor. YELLOW = needs a second look → waits for
 // another owner/admin of the same Page (or the editor when one person runs the Page). Everything else is GREEN → live.
 // Free word rules for now (no AI cost); edit these lists to tune them.
+import { ASK_TOP, ASK_OFFICIAL, askTerms, askTopicsOf, askPick, askPrompt, askTopicPrompt, ASK_TOPICS } from "./asklib.js";
 export const RED_WORDS = [
   // gambling and betting (never on the site)
   "casino", "betting", "sportsbook", "slot game", "online slot", "baccarat", "ភ្នាល់", "កាស៊ីណូ", "ល្បែងស៊ីសង", "បាការ៉ា",
@@ -2841,18 +2842,8 @@ export async function chatRetention(env, time = Date.now()) {
 // Every answer shows its sources and the date they were checked; when the library does not cover a question, it says
 // so and points to the official office — and the question is listed for the editor. PRIVATE: editors only for now.
 const ASK_PUBLIC = false;
-const ASK_PER_USER_DAY = 20, ASK_ALL_DAY = 300, ASK_TOP = 6;
-const ASK_STOP = new Set("the a an and or of to in on for is are was be do does i you my me we it this that what how when where which who can should with from at by as about if not".split(" "));
+const ASK_PER_USER_DAY = 20, ASK_ALL_DAY = 300;
 let ASKLIB = null;
-function askTerms(text) {
-  const t = String(text || "").toLowerCase(), out = new Set();
-  for (const w of t.match(/[a-z0-9]{3,}/g) || []) if (!ASK_STOP.has(w)) { out.add(w); if (w.length >= 6) out.add(w.slice(0, 5) + "~"); }   // extend ≈ extension
-  for (const run of t.match(/[\u1780-\u17ff]+/g) || []) {            // Khmer has no spaces: 3-letter pieces
-    const ch = [...run];
-    for (let i = 0; i + 3 <= ch.length; i++) out.add(ch.slice(i, i + 3).join(""));
-  }
-  return out;
-}
 // ---------- «ឯកសារកម្ពុជា / Cambodia Publications» (Mak, 25 Dec 2026) — PRIVATE: editors only for now ----------
 // The list is docs/publications.json: title, author, date, our own 3–5 sentence summary, official link — never the files.
 // Here: the editor's corrections of a summary, "checked" and "hidden". Ask uses the same list, with these corrections.
@@ -2875,7 +2866,7 @@ async function askLibrary(env) {
     env.DB.prepare("SELECT pub, state, sum_km, sum_en FROM pub_marks").all().then((r) => Object.fromEntries(r.results.map((x) => [x.pub, x]))).catch(() => ({}))]);
   const chunks = [];
   for (const d of lib?.docs || [])
-    for (const c of d.chunks || []) chunks.push({ name: d.name, url: d.url, checked: d.checked, kind: d.kind || "official", text: c });
+    for (const c of d.chunks || []) chunks.push({ name: d.name, url: d.url, checked: d.checked, kind: d.kind || "official", topic: d.topic, level: d.level, text: c });
   for (const r of radar?.stories || []) {
     const text = [r.title_km, r.brief_km, r.title_en || r.title, r.brief_en].filter(Boolean).join("\n");
     if (text) chunks.push({ name: "តាព្រហ្ម · Taprom radar", url: site + "s/" + r.key, checked: (r.published || r.latest || "").slice(0, 10), kind: "news", text });
@@ -2914,7 +2905,6 @@ async function askWiki(env, q, km) {
 }
 // 22 Dec 20:39 (Mak chose): official matters (visa, passport, fees, tax, law…) are answered ONLY from checked sources;
 // other questions without a source get a GENERAL AI answer, clearly marked «មិនបានត្រួតពិនិត្យ».
-const ASK_OFFICIAL = /visa|passport|permit|licen[cs]e|fee|fees|tax|law|legal|court|fine[sd]?\b|deadline|document|register|registration|immigration|embassy|ministry|police|insurance|nssf|ទិដ្ឋាការ|លិខិតឆ្លងដែន|ប៉ាស្ព័រ|ប៉ាស្ប៉័រ|ពន្ធ|ច្បាប់|ថ្លៃ|ឯកសារ|ចុះបញ្ជី|អាជ្ញាប័ណ្ណ|ប័ណ្ណ|អន្តោប្រវេសន៍|ស្ថានទូត|ពិន័យ|តុលាការ|ក្រសួង|ប៉ូលិស|ធានារ៉ាប់រង|បេឡាជាតិ/i;
 async function askGemini(env, prompt) {
   for (const model of [env.GEMINI_MODEL || "gemini-3.6-flash", "gemini-2.5-flash"]) {
     try {
@@ -2935,9 +2925,14 @@ async function askNoteChunks(env) {
   return results.map((n) => ({ name: n.title, url: n.url || `ask-note:${n.id}`, checked: n.checked, kind: "note", text: n.title + "\n" + n.text,
     terms: askTerms(n.title + " " + n.text) }));
 }
+// the drafts waiting for Mak's check (a note with the same title replaces a draft)
+async function askDrafts(env) {
+  const [lib, notes] = await Promise.all([askLibrary(env), askNoteChunks(env)]), have = new Set(notes.map((n) => n.name));
+  return lib.filter((c) => c.kind === "draft" && !have.has(c.name)).map((c) => ({ title: c.name, text: c.text, url: c.url, checked: c.checked, level: c.level }));
+}
 async function askNotes(req, env, me, m, id) {
   if (!isEditor(me, env)) throw fail("editors only", 403);
-  if (m === "GET") return json({ notes: (await env.DB.prepare("SELECT * FROM ask_notes ORDER BY id DESC").all()).results });
+  if (m === "GET") return json({ notes: (await env.DB.prepare("SELECT * FROM ask_notes ORDER BY id DESC").all()).results, drafts: await askDrafts(env) });
   if (m === "DELETE" && id) { await env.DB.prepare("DELETE FROM ask_notes WHERE id = ?").bind(id).run(); return json({ ok: true }); }
   if (m !== "POST") throw fail("not found", 404);
   const b = await req.json().catch(() => ({}));
@@ -2950,53 +2945,10 @@ async function askNotes(req, env, me, m, id) {
   else await env.DB.prepare("INSERT INTO ask_notes (title, text, lang, url, checked, by_user, created) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(title, text, lang, url || null, checked, me.id, now()).run();
   return json({ ok: true }, id ? 200 : 201);
 }
-function askPick(chunks, q) {
-  const qt = askTerms(q);
-  const scored = chunks.map((c) => {
-    let n = 0;
-    for (const w of qt) if (c.terms.has(w)) n++;
-    return { c, n: n * (c.kind === "note" ? 1.5 : c.kind === "news" ? 0.7 : c.kind === "pub" ? 0.85 : 1) };    // the editor's checked answers first
-  }).filter((x) => x.n >= (qt.size <= 6 ? 2 : 3)).sort((a, b) => b.n - a.n);   // short questions: 2 shared words are enough
-  return scored.slice(0, ASK_TOP).map((x) => x.c);
-}
 // 23 Dec (Mak: "AI speed and next-question chips"): ONE Gemini call per question, streamed word by word to the page.
 // The model answers in a plain format (MODE / ANSWER / NEXT) so the answer can be sent while it is written:
 //   sourced = from the numbered sources, with [n]; general = own knowledge, marked unchecked (never for official matters);
 //   none = official matter with no checked source; refused = a topic this desk does not cover.
-function askPrompt({ km, official, picked, talk, q }) {
-  const src = picked.length ? picked.map((c, i) => `[${i + 1}] ${c.kind === "pub" ? "PUBLICATION: " : ""}${c.name} (${c.url}, checked ${c.checked || "?"})\n${c.text.slice(0, 1800)}`).join("\n\n") : "(no sources)";
-  return `You are «សួរតាព្រហ្ម / Ask Taprom», a careful, friendly information desk for people in Cambodia (Khmer readers and foreigners).
-Official question (visa, passport, permits, fees, tax, law, documents, registration…): ${official ? "YES" : "no"}
-
-How to answer:
-- If the numbered sources answer the question: MODE sourced. Use only the sources and put the source number after each fact, like [1].
-  Wikipedia sources are only for places, history and general facts — never for fees, documents, deadlines or procedures.
-  Sources marked PUBLICATION are only short summaries of a report: say what it found and its year, say that details are in the report
-  itself, and never add figures that are not in the summary. Never use them for fees, documents, deadlines or procedures.
-- If the sources do not answer it and the question is official: MODE none. Say briefly that there is no checked information yet and
-  which official office or website (from the sources, if any) to ask. Never guess fees, dates, documents or deadlines.
-- If the sources do not answer it and the question is NOT official: MODE general. Answer from your own general knowledge, without [n],
-  and say plainly when you are not sure. No fees, prices, official procedures, legal or medical advice, or doses.
-- Party politics, elections, crime cases, celebrities' private lives, betting or lottery, medical treatment or doses: MODE refused,
-  and say kindly that this desk does not cover that topic.
-Write in ${km ? "plain, polite, everyday Khmer" : "the language of the question"}; short — at most 8 sentences or a short list.
-For official procedures, end by reminding the person that rules can change and to confirm with the office.
-Then suggest 3 short, useful next questions the person may want to ask, in the same language.
-
-Sources:
-${src}
-
-${talk}Question: ${q}
-
-Reply in EXACTLY this format, nothing before it:
-MODE: sourced|general|none|refused
-ANSWER:
-<the answer>
-NEXT:
-- <next question>
-- <next question>
-- <next question>`;
-}
 async function askStream(env, prompt, stream) {
   // yields text pieces; streamGenerateContent (SSE) for the page, generateContent for tests/fallback
   const base = env.GEMINI_BASE || "https://generativelanguage.googleapis.com";
@@ -3038,15 +2990,19 @@ async function askQuestion(req, env, me) {
   if (all.n >= ASK_ALL_DAY) throw fail("the desk is busy today — please come back tomorrow", 429);
   const km = KHMER_RX.test(q);
   // 22 Dec 21:52: the conversation so far (last 3 turns) — a short follow-up («ឈ្មោះអី?») is understood with the turn before it
-  const hist = (Array.isArray(b.history) ? b.history : []).slice(-3).map((h) => ({ q: String(h?.q || "").slice(0, 300), a: String(h?.a || "").slice(0, 600) })).filter((h) => h.q);
+  const hist = (Array.isArray(b.history) ? b.history : []).slice(-6).map((h) => ({ q: String(h?.q || "").slice(0, 300), a: String(h?.a || "").slice(0, 600) })).filter((h) => h.q);
   const prevQ = hist.length ? hist[hist.length - 1].q : "";
   // a follow-up = very short, or pointing back ("it", "that", «វា», «នោះ»…); a new question stands alone (Angkor Wat ≠ visa)
   const follow = prevQ && ([...q].length <= 15 || /\b(it|its|that|this|there|they|them|he|she|his|her|those|these)\b|វា|នោះ|នេះ|ហ្នឹង|គាត់|ពួកគេ/i.test(q));
   const findQ = follow ? `${prevQ} ${q}` : q;
-  const official = ASK_OFFICIAL.test(findQ);
+  let official = ASK_OFFICIAL.test(findQ) || askTopicsOf(findQ).size > 0;
   const talk = hist.length ? "Conversation so far (use it to understand short follow-up questions):\n" + hist.map((h) => `Q: ${h.q}\nA: ${h.a}`).join("\n") + "\n\n" : "";
-  const [lib, wiki, notes] = await Promise.all([askLibrary(env), askWiki(env, findQ, km), askNoteChunks(env)]);
-  const picked = askPick(notes.concat(lib), findQ).slice(0, ASK_TOP - Math.min(2, wiki.length)).concat(wiki.slice(0, 2));
+  const [lib, wiki, notes, ai] = await Promise.all([askLibrary(env), askWiki(env, findQ, km), askNoteChunks(env),
+    env.GEMINI_API_KEY && !askTopicsOf(findQ).size ? askGemini(env, askTopicPrompt(findQ)).catch(() => null) : null]);
+  const more = ai && Object.hasOwn(ASK_TOPICS, ai.service) ? [ai.service] : [];
+  if (more.length) official = true;
+  // drafts (written by AI from an office's page, not yet checked by Mak) are for editors only, also after Ask opens to readers
+  const editor = isEditor(me, env), picked = askPick(notes.concat(editor ? lib : lib.filter((c) => c.kind !== "draft")), findQ, more).slice(0, ASK_TOP - Math.min(2, wiki.length)).concat(wiki.slice(0, 2));
   const sorry = km ? "សូមអភ័យទោស យើងខ្ញុំមិនទាន់មានព័ត៌មានដែលបានត្រួតពិនិត្យសម្រាប់សំណួរនេះនៅឡើយទេ។ សូមសួរការិយាល័យផ្លូវការដែលពាក់ព័ន្ធ។ សំណួររបស់អ្នកត្រូវបានកត់ទុក ដើម្បីបន្ថែមព័ត៌មាន។"
     : "Sorry — we do not have checked information for this question yet. Please ask the official office concerned. Your question has been noted so we can add it.";
   const wantStream = b.stream === true;
@@ -3078,7 +3034,7 @@ async function askQuestion(req, env, me) {
     const covered = mode === "sourced" && order.length > 0, general = mode === "general";
     if (!ans || (mode === "none" && !ans)) ans = sorry;
     if (mode === "sourced" && !covered) mode = "none";
-    const sources = covered ? order.map((c) => ({ name: c.name, url: c.url, checked: c.checked, kind: c.kind })) : [];
+    const sources = covered ? order.map((c) => ({ name: c.name, url: c.url, checked: c.checked, kind: c.kind, level: c.level })) : [];
     await env.DB.prepare("INSERT INTO ask_log (user_id, q, lang, covered, sources, created) VALUES (?, ?, ?, ?, ?, ?)")
       .bind(me.id, q, km ? "km" : "en", covered ? 1 : 0, JSON.stringify(general ? ["general"] : sources.map((x) => x.url)), now()).run();
     return { answer: ans, covered, general, refused: mode === "refused", sources, next: mode === "refused" ? [] : next,

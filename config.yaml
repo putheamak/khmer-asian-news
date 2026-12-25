@@ -666,12 +666,14 @@ bayon:
 # Starting list proposed by Claude — official .gov.kh sites only. Mak: add, remove or confirm. A page that needs JavaScript
 # gives no text: the workflow log says so; then write the facts yourself as a note (below).
 ask:
+  answers: ask_answers.yaml        # 25 Dec: prepared answers for critical services; Mak checks them on the Ask page
   sources:
     - {name: "អគ្គនាយកដ្ឋានអន្តោប្រវេសន៍ / General Department of Immigration", url: "https://www.immigration.gov.kh/", lang: km}
     - {name: "Cambodia e-Visa (Ministry of Foreign Affairs)", url: "https://www.evisa.gov.kh/", lang: en}
     - {name: "Cambodia e-Arrival", url: "https://www.arrival.gov.kh/", lang: en}
     - {name: "Online Business Registration (Single Portal)", url: "https://registrationservices.gov.kh/", lang: en}
     - {name: "Ministry of Commerce — Business Registration", url: "https://www.businessregistration.moc.gov.kh/", lang: en}
+    - {name: "អគ្គនាយកដ្ឋានពន្ធដារ / General Department of Taxation", url: "https://www.tax.gov.kh/en/", lang: en, max_chunks: 6}
   # The editor's checked answers — used FIRST. Write only what you have checked, with the date. Example:
   #   - {title: "Visa extension (checked by Mak)", lang: en, checked: 2026-12-22, url: "https://www.immigration.gov.kh/",
   #      text: "…the steps, the office, what to bring…"}

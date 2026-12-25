@@ -9,7 +9,9 @@ LIB = {"updated": "2026-12-22T00:00:00+00:00", "docs": [
     {"name": "General Department of Immigration", "url": "https://www.immigration.gov.kh/", "lang": "en", "kind": "official", "checked": "2026-12-22",
      "chunks": ["Visa extension for foreigners: apply at the immigration office with your passport, visa extension form and photo. Ordinary visa extension and tourist visa extension procedures."]},
     {"name": "Online Business Registration", "url": "https://registrationservices.gov.kh/", "lang": "en", "kind": "official", "checked": "2026-12-22",
-     "chunks": ["Register your business online through the single portal. Business registration with the Ministry of Commerce and tax registration."]}]}
+     "chunks": ["Register your business online through the single portal. Business registration with the Ministry of Commerce and tax registration."]},
+    {"name": "NSSF for self-employed people", "url": "https://example.org/nssf", "lang": "en", "kind": "draft", "topic": "nssf", "level": "reported", "checked": "2026-12-25",
+     "chunks": ["Payment: KHR 15,600 a month."]}]}
 RADAR = {"stories": [{"key": "abc1234567", "title": "Rice exports rise", "title_en": "Rice exports rise", "brief_en": "Cambodia rice exports rose this year.", "published": "2026-12-22T00:00:00+00:00"}]}
 class H(http.server.BaseHTTPRequestHandler):
     def log_message(self, *a): pass
@@ -43,6 +45,9 @@ class H(http.server.BaseHTTPRequestHandler):
         nxt = "NEXT:\n- What documents do I need?\n- Where is the office?\n- How long does it take?"
         if wk and ("market" in q or "ផ្សារ" in q or "market" in talk):
             return f"MODE: sourced\nANSWER:\nThe Central Market (Phsar Thmei) is in Daun Penh district [{wk}]. It was built in 1937 [{wk}].\n{nxt}"
+        dr = src(r"^\[(\d+)\] REPORTED: NSSF")
+        if dr:
+            return f"MODE: sourced\nANSWER:\nAs reported, 15,600 riel a month [{dr}].\n{nxt}"
         if note and "office hours" in q:
             return f"MODE: sourced\nANSWER:\nThe passport office is open Monday to Friday [{note}].\n{nxt}"
         if imm and ("visa" in q or "ទិដ្ឋាការ" in q):
@@ -65,6 +70,8 @@ class H(http.server.BaseHTTPRequestHandler):
                     time.sleep(0.02)
                 return
             return self.send({"candidates": [{"content": {"parts": [{"text": txt}]}}]})
+        if "Which ONE Cambodian public service" in p:        # 25 Dec: the small "which service?" call
+            return self.send({"candidates": [{"content": {"parts": [{"text": json.dumps({"service": "nssf" if "umbrella plan" in p else "none"})}]}}]})
         if "from your own knowledge" in p:                  # «សួរតាព្រហ្ម» general answer (22 Dec 20:39)
             q = p.split("Question: ")[1].split("\n")[0].lower()
             if "prime minister" in q or "election" in q or "នាយករដ្ឋមន្ត្រី" in q:

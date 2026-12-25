@@ -61,6 +61,16 @@ def fetch(url: str) -> str:
     return raw.decode("utf-8", "replace")
 
 
+def drafts(cfg_all: dict) -> list[dict]:
+    """ask_answers.yaml (25 Dec): answers for critical services, written from the page in `url`; shown as "waiting for a check"."""
+    name = (cfg_all.get("ask") or {}).get("answers")
+    if not name:
+        return []
+    import yaml
+    d = yaml.safe_load((ROOT / name).read_text(encoding="utf-8"))
+    return [{"checked": d["checked"], **a} for a in d["answers"]]
+
+
 def run(cfg_all: dict, get=None) -> dict:
     cfg = cfg_all.get("ask") or {}
     get = get or fetch
@@ -86,6 +96,10 @@ def run(cfg_all: dict, get=None) -> dict:
             log.warning("Ask library: %s failed (%s)%s", s["url"], e, " — keeping last week's copy" if s["url"] in old else "")
             if s["url"] in old:
                 docs.append(old[s["url"]])                     # a site that is down this week keeps last week's text
+    for a in drafts(cfg_all):                                   # prepared answers, not yet checked by the editor (editors only)
+        for lang in ("km", "en"):
+            docs.append({"name": a[lang]["title"], "url": a["url"], "lang": lang, "kind": "draft", "topic": a["topic"],
+                         "level": a["level"], "checked": str(a["checked"]), "chunks": [a[lang]["text"].strip()]})
     for n in cfg.get("notes", []):                              # the editor's checked answers
         docs.append({"name": n.get("title", "តាព្រហ្ម"), "url": n.get("url", ""), "lang": n.get("lang", "km"), "kind": "note",
                      "checked": str(n.get("checked", today)), "chunks": chunks(n["text"], 1700) or [n["text"]]})
