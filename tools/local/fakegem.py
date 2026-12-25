@@ -27,6 +27,10 @@ class H(http.server.BaseHTTPRequestHandler):
                 pages = {"1": {"title": "Central Market (Phnom Penh)", "fullurl": "https://en.wikipedia.org/wiki/Central_Market_(Phnom_Penh)",
                                "extract": "The Central Market (Phsar Thmei) is a large market in Daun Penh district of Phnom Penh, built in 1937 in Art Deco style with a central dome."}}
             return self.send({"query": {"pages": pages}} if pages else {})
+        if self.path.startswith("/oa/authors"):             # OpenAlex stand-in (26 Dec)
+            ok = "sithirith" in self.path.lower()
+            return self.send({"results": [{"id": "https://openalex.org/A5090781231", "display_name": "Mak Sithirith", "works_count": 74, "last_known_institutions": [{"display_name": "Cambodia Development Resource Institute"}], "topics": [{"display_name": "Transboundary Water Resource Management"}]}] if ok else []})
+        if self.path.startswith("/oa/works"): return self.send({"results": [{"title": "Tonle Sap Lake, Cambodia", "publication_year": 2015}]})
         if self.path.startswith("/ask-library.json"): return self.send(LIB)
         if self.path.startswith("/radar-new.json"): return self.send(RADAR)
         if self.path.startswith("/publications.json"):               # the real list (25 Dec)
@@ -61,6 +65,13 @@ class H(http.server.BaseHTTPRequestHandler):
         return "MODE: general\nANSWER:\nAngkor Wat was built in the early 12th century [3].\nNEXT:\n- Who built Angkor Wat?\n- How do I get there from Phnom Penh?\n- When is the best time to visit?"
     def do_POST(self):
         b = json.loads(self.rfile.read(int(self.headers["Content-Length"]))); p = b["contents"][0]["parts"][0]["text"]
+        if "Which real person is the last question about" in p:
+            last = p.split("Last question:")[1]
+            who = "Mak Sitthirith | Mak Sithirith" if "សិទ្ធិរិទ្ធ" in p else "Sok Nobody" if "Nobody" in last else "NONE"
+            return self.send({"candidates": [{"content": {"parts": [{"text": who}]}}]})
+        if "about a real person" in p and "Reply in EXACTLY" in p and "streamGenerateContent" not in self.path:
+            n = re.search(r"^\[(\d+)\] OpenAlex", p, re.M).group(1)
+            return self.send({"candidates": [{"content": {"parts": [{"text": f"MODE: sourced\nANSWER:\nលោក Mak Sithirith ជាអ្នកស្រាវជ្រាវអំពីទឹក [{n}]។\nNEXT:\n- ស្នាដៃអ្វីខ្លះ?"}]}}]})
         if "Reply in EXACTLY this format" in p:
             txt = self.ask23(p)
             if "streamGenerateContent" in self.path:            # SSE in small pieces — a "[1]" is split on purpose

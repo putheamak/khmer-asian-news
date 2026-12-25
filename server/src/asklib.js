@@ -96,7 +96,7 @@ export function askPick(chunks, q, topics = askTopicsOf(q)) {
 const ASK_NEAR = { licence: ["licence-foreigner"], "licence-foreigner": ["licence"], visa: ["visa-extend"], "visa-extend": ["visa", "fpcs"], "work-permit": ["visa-extend"],
   business: ["business-duties"], "business-duties": ["business", "patent-tax"], "business-licence": ["business", "business-duties"], tax: ["patent-tax", "business-duties"], "patent-tax": ["tax"],
   "salary-tax": ["employer"], employer: ["labour", "salary-tax"], labour: ["employer"], "property-foreigner": ["land"], land: ["property-foreigner"], fpcs: ["visa-extend"] };
-const FORMAT = (modes) => `
+export const FORMAT = (modes) => `
 Reply in EXACTLY this format, nothing before it:
 MODE: ${modes}
 ANSWER:
@@ -105,7 +105,7 @@ NEXT:
 - <a next question the person may want to ask>
 - <next question>
 - <next question>`;
-const srcText = (picked) => (picked.length ? picked.map((c, i) => `[${i + 1}] ${c.kind === "pub" ? "PUBLICATION: " : c.kind === "draft" ? (c.level === "official" ? "OFFICE PAGE: " : "REPORTED: ") : ""}${c.name} (${c.url}, checked ${c.checked || "?"})\n${c.text.slice(0, 1900)}`).join("\n\n") : "(none)");
+export const srcText = (picked) => (picked.length ? picked.map((c, i) => `[${i + 1}] ${c.kind === "pub" ? "PUBLICATION: " : c.kind === "draft" ? (c.level === "official" ? "OFFICE PAGE: " : "REPORTED: ") : ""}${c.name} (${c.url}, checked ${c.checked || "?"})\n${c.text.slice(0, 1900)}`).join("\n\n") : "(none)");
 export function askPrompt({ km, service, official, picked, talk, q, today, noService }) {
   const lang = km ? "plain, polite, everyday Khmer (Khmer letters only, never Thai, Lao or Burmese letters; no invented words)" : "the language of the question, NOT in Khmer (Khmer words only when the person asks for them)";
   if (service) return `You are «សួរតាព្រហ្ម / Ask Taprom», the assistant of taprom.com for people living in Cambodia. Today is ${today}.
@@ -134,13 +134,13 @@ First line = one MODE:
 - chat: greetings, thanks, questions about you, and work on words or numbers (writing, translating, correcting, calculating, ideas).
 - sourced: one of the sources below really answers the question. Put its number after each fact taken from it, like [1] (digits 0-9). You may add
   what you know yourself without a number. A PUBLICATION is only a summary: give what it found and its year, add no figures.
-- general: everything else — answer from your own knowledge. Sources that do not fit are ignored, never mentioned. Say so when you are not sure,
+- general: everything else — answer from your own knowledge. A real person who is not world-famous: say you have no reliable information; never guess who they are. Sources that do not fit are ignored, never mentioned. Say so when you are not sure,
   or when it may have changed since your training (prices, office holders, events).
 ${noService ? "" : `- service:<name>: rare. ONLY when the person wants the procedure, fee, documents or rule of one of these services in Cambodia: ${Object.keys(ASK_TOPICS).join(", ")}
   ("licence" = driving licence for Cambodians). History, farming, health, home, school, travel, work advice are general. Then write nothing after this line.
 `}- refused: party politics or elections, a real person's crime case or private life, betting or lottery tips, medicine doses. Say kindly that you do
   not cover it.
-Rules: ${official ? "This touches official matters and no checked source exists: explain it in general and say which office to ask, but give no fee, fine, deadline or document list.\n" : "never invent an official fee, deadline or document list.\n"}Health: general information, warning signs and when to see a doctor are welcome. Law and money: general information, not personal advice.
+Rules: you cannot remember or save anything: never promise to. ${official ? "This touches official matters and no checked source exists: explain it in general and say which office to ask, but give no fee, fine, deadline or document list.\n" : "never invent an official fee, deadline or document list.\n"}Health: general information, warning signs and when to see a doctor are welcome. Law and money: general information, not personal advice.
 Write in ${lang}. Start with the answer, no introduction. Length as the question needs: one line for a simple question, up to about 12 lines or a
 short list ("- ") for a rich one; a text the person asked you to write is written in full. No headings, no bold, no tables.
 
