@@ -9,7 +9,7 @@ export const ASK_TOPICS = {
   "visa-extend": /(visa|ទិដ្ឋាការ|វីសា|ស្នាក់នៅ).*(exten|renew|overstay|expir|longer|retire|បន្ត|ពន្យារ|ហួស|ផុត|អស់សុពលភាព)|(exten|renew|overstay|expir|stay longer|retire\w*|បន្ត|ពន្យារ|ហួស|ផុត).*(visa|ទិដ្ឋាការ|វីសា)|overstay|\be[bgrs] visa/,
   visa: /\bvisas?\b|e-?visa|ទិដ្ឋាការ|វីសា/,
   passport: /passport|លិខិតឆ្លងដែន|ប៉ាស្ព័រ|ប៉ាស្ប៉័រ|ប៉ាស្ព័|ប៉ាស្ប័រ|ផាសស្ព័រ|ផាសស្ប័រ|ប៉ាស់ស្ព័រ/,
-  "licence-foreigner": /(foreign|expat|tourist|international|convert|exchange|my country|បរទេស).*(driv|licen[cs]e|បើកបរ|លីសង់)|(driv|licen[cs]e|បើកបរ|លីសង់).*(foreign|expat|tourist|international|convert|my country|បរទេស)/,
+  "licence-foreigner": /(foreign|expat|tourist|international|convert|exchange|chang(e|ing) my|my country|french|american|british|australian|chinese|korean|japanese|thai|vietnamese|german|បរទេស).*(driv|licen[cs]e|បើកបរ|លីសង់)|(driv|licen[cs]e|បើកបរ|លីសង់).*(foreign|expat|tourist|international|convert|my country|បរទេស)/,
   licence: /traffic licen[cs]e?|driv\w* ?(licen[cs]e|test|exam)|licen[cs]e to drive|(motorbike|motorcycle|moto|car) licen[cs]e|បណ្ណបើកបរ|ប្រឡងបើកបរ|លីសង់|លីសាំង|បង់បើកបរ|រៀនបើកបរ/,
   vehicle: /(car|vehicle|motorbike|motorcycle|moto|tuk).*(regist|plate|owner|tax)|number plate|(regist|plate).*(car|vehicle|moto)|ស្លាកលេខ|បណ្ណសម្គាល់|កាតគ្រី|(ចុះបញ្ជី|ផ្ទេរ).*(រថយន្ត|ឡាន|ម៉ូតូ)/,
   "traffic-fine": /traffic|helmet|red light|speeding|(police|driv|road).*\bfine|\bfine.*(police|driv|road|licen)|ពិន័យ.*(ម៉ូតូ|ឡាន|រថយន្ត|មួក|ចរាចរ|បើកបរ|ទូរស័ព្ទ)|ចរាចរណ៍|មួកសុវត្ថិភាព|មួកការពារ|(ម៉ូតូ|ឡាន|មួក|បើកបរ).*(ពិន័យ|ផាក)/,
@@ -20,7 +20,18 @@ export const ASK_TOPICS = {
   nssf: /nssf|social security|health insurance|ប\.? ?ស\.? ?ស\.?(?![\u1780-\u17ff])|បេឡាជាតិ|សន្តិសុខសង្គម|ធានារ៉ាប់រងសុខភាព/,
   "work-permit": /work ?permit|working without|permit.*(foreigner|work)|work(ing)? (in cambodia|legally|visa)|employment card|foreign (worker|staff|employee)|បណ្ណការងារ|អនុញ្ញាត.*ធ្វើការ|បរទេស.*ធ្វើការ/,
   land: /\bland\b|title deed|hard title|soft title|property|stamp duty|ប្លង់|ដីធ្លី|ទិញដី|(ទិញ|លក់) ?ផ្ទះ|លក់ដី|ផ្ទេរ.*ដី|កម្មសិទ្ធិ|ប្រថាប់ត្រា|សុរិយោដី/,
-  tax: /\btax(es)?\b|patent|vat\b|(?<!ប្រ)ពន្ធ|ប៉ាតង់/,
+  tax: /\btax(es)?\b|patent|vat\b|(?<!ប្រ|និ|សម្|ចំ)ពន្ធ|ប៉ាតង់/,
+  "business-duties": /(after|once|already).*(open|regist|start).*(business|company|shop)|(obligation|dut(y|ies)|requirement|required|legally|law).*(business|company|shop|compan)|(business|company|shop).*(obligation|dut(y|ies)|required|legally)|(ក្រោយ|រួចហើយ).*(អាជីវកម្ម|ក្រុមហ៊ុន)|កាតព្វកិច្ច.*(អាជីវកម្ម|ក្រុមហ៊ុន|ហាង)|(អាជីវកម្ម|ក្រុមហ៊ុន|ហាង).*កាតព្វកិច្ច/,
+  "business-licence": /(restaurant|caf[eé]|coffee shop|hotel|guesthouse|pharmacy|clinic|factory|handicraft|bakery|online (shop|store|selling)|e-?commerce|tourism).*(licen[cs]e|permit|open|start|regist)|(licen[cs]e|permit|open|start|regist)\w*.*(restaurant|caf[eé]|coffee shop|hotel|guesthouse|pharmacy|clinic|factory|handicraft|bakery|online|e-?commerce|tourism)|(បើក|អាជ្ញាបណ្ណ|ច្បាប់).*(ភោជនីយដ្ឋាន|កាហ្វេ|សណ្ឋាគារ|ផ្ទះសំណាក់|ឱសថស្ថាន|គ្លីនិក|រោងចក្រ|សិប្បកម្ម|អនឡាញ|ហាងបាយ)/,
+  "patent-tax": /patent tax|ប៉ាតង់/,
+  "salary-tax": /(salary|income|payroll|wage).*tax|tax.*(salary|income|wage)|ពន្ធ.*(បៀវត្ស|ប្រាក់ខែ|ចំណូល)|(បៀវត្ស|ប្រាក់ខែ).*ពន្ធ/,
+  employer: /(hir(e|ing)|employ|recruit).*(staff|worker|people|maid|someone|employee)|employer|domestic worker|ជួល(បុគ្គលិក|កម្មករ|អ្នកបម្រើ)|និយោជក/,
+  labour: /minimum wage|working hours|overtime|annual leave|sick leave|maternity leave|severance|labou?r law|fired|dismiss|ប្រាក់ឈ្នួល|ប្រាក់ខែអប្បបរមា|ម៉ោងធ្វើការ|ច្បាប់ការងារ|ឈប់សម្រាកប្រចាំឆ្នាំ|បណ្តេញចេញពីការងារ|បញ្ឈប់ពីការងារ/,
+  "property-foreigner": /condo|strata|(foreign|expat).*(buy|own|rent|lease|house|land|property)|(buy|own|lease).*(foreign|expat)|ខុនដូ|បរទេស.*(ទិញ|ជួល).*(ផ្ទះ|ដី|ខុនដូ)|(ទិញ|ជួល).*(ផ្ទះ|ដី).*បរទេស/,
+  trademark: /trade ?mark|brand name|(regist|protect).*(logo|brand)|ពាណិជ្ជសញ្ញា|ចុះ(បញ្ជី)?.*(ម៉ាក|ឡូហ្គោ|យីហោ)|(ម៉ាក|ឡូហ្គោ).*(ចុះបញ្ជី|ការពារ)/,
+  "criminal-record": /criminal record|police (clearance|certificate|check)|background check|ថ្កោលទោស|ថ្កុំទោស/,
+  fpcs: /fpcs|foreigners? presen|(landlord|hotel|guesthouse).*regist.*(foreign|tenant|guest)|ចុះឈ្មោះ.*(ជនបរទេស|ភ្ញៀវបរទេស)|(ម្ចាស់ផ្ទះ|ផ្ទះជួល).*បរទេស/,
+  construction: /(construction|building) permit|permi(t|ssion).*(build|construct)|build.*(house|home).*(permit|permission|allowed)|(ច្បាប់|អនុញ្ញាត|លិខិត).*(សាងសង់|សង់ផ្ទះ|សំណង់)|សង់ផ្ទះ.*(ច្បាប់|អនុញ្ញាត)/,
   business: /(regist|start|open|set ?up).*(business|company|shop|enterprise)|business (regist|licen)|ចុះបញ្ជី.*(អាជីវកម្ម|ក្រុមហ៊ុន|ពាណិជ្ជកម្ម|សហគ្រាស|ហាង)|(បើក|បង្កើត).*(ក្រុមហ៊ុន|អាជីវកម្ម|ហាង|សហគ្រាស)/,
 };
 // 25 Dec: the exam showed the AI sometimes writes its source as [១]: the same source as [1]
@@ -31,13 +42,16 @@ export function askTopicsOf(text) {
   if (out.has("visa-extend")) out.delete("visa");                          // the narrow service wins
   if (out.has("licence-foreigner")) out.delete("licence");
   if (/traffic licen/.test(t)) out.delete("traffic-fine");
+  if (out.has("patent-tax") || out.has("salary-tax")) out.delete("tax");
+  if (out.has("property-foreigner") && /condo|strata|ខុនដូ/.test(t)) out.delete("land");
+  if (out.has("business-duties")) out.delete("business");
   if (out.has("vehicle") || out.has("land")) out.delete("tax");
   return out;
 }
 // 25 Dec 23:30 (Mak: "roll back… an AI assistant for whatever question"): TWO SEPARATE PATHS, never mixed.
 //  1) the general assistant (as on 22–24 Dec): AI knowledge + Wikipedia + Taprom news + Cambodia Publications, only when they really fit;
 //  2) official services (visa, licence, birth certificate…): only the checked answers, the prepared answers and the offices' pages.
-export const ASK_OFFICIAL = /visa|passport|permit|licen[cs]e|\bfees?\b|\btax|\blaws?\b|\blegal|\bcourt\b|\bfine[sd]\b|deadline|registration|immigration|embassy|\bnssf\b|trademark|notary|ទិដ្ឋាការ|លិខិតឆ្លងដែន|ប៉ាស្ព័រ|ប៉ាស្ប៉័រ|(?<!ប្រ)ពន្ធ|ច្បាប់ស្តីពី|ថ្លៃសេវា|ចុះបញ្ជី|អាជ្ញាប័ណ្ណ|អាជ្ញាបណ្ណ|បណ្ណការងារ|អន្តោប្រវេសន៍|ស្ថានទូត|ពិន័យ|តុលាការ|ថ្កោលទោស|បេឡាជាតិ/i;
+export const ASK_OFFICIAL = /visa|passport|permit|licen[cs]e|\bfees?\b|\btax|\blaws?\b|\blegal|\bcourt\b|\bfine[sd]\b|deadline|registration|immigration|embassy|\bnssf\b|trademark|notary|ទិដ្ឋាការ|លិខិតឆ្លងដែន|ប៉ាស្ព័រ|ប៉ាស្ប៉័រ|(?<!ប្រ|និ|សម្|ចំ)ពន្ធ|ច្បាប់ស្តីពី|ថ្លៃសេវា|ចុះបញ្ជី|អាជ្ញាប័ណ្ណ|អាជ្ញាបណ្ណ|បណ្ណការងារ|អន្តោប្រវេសន៍|ស្ថានទូត|ពិន័យ|តុលាការ|ថ្កោលទោស|បេឡាជាតិ/i;
 // "write / translate / name ideas…": work for the assistant, whatever words are inside
 export const ASK_MAKE = /^\s*(please |can you |could you |help me )*(write|draft|translate|rewrite|correct|summari[sz]e|name ideas|give me ideas)\b|\b(translate|write (me |a |an )|good names?)\b|^\s*(សូម|ជួយ)?\s*(សរសេរ|បកប្រែ|កែ(ពាក្យ|ប្រយោគ|អត្ថបទ)|សង្ខេប|តែង)|បកប្រែ(ជា|ទៅ)/i;
 export const ASK_SMALL = /^\s*(hi|hey|hello|good (morning|evening|afternoon)|thanks?( you)?|ok(ay)?|bye|who are you|what can you do|សួស្តី|សួស្ដី|ជំរាបសួរ|ជម្រាបសួរ|អរគុណ|បាទ|ចាស|អ្នកជាអ្នកណា|តើអ្នកជាអ្នកណា)[\s!?.។]*$/i;
@@ -59,6 +73,7 @@ export function askTerms(q) {
 // about the question and is left out: that is what mixed business papers into a question about Jayavarman VII.
 export function askPick(chunks, q, topics = askTopicsOf(q)) {
   const terms = askTerms(q), km = /[\u1780-\u17ff]/.test(q), study = ASK_STUDY.test(q), top = topics.size > 0;
+  const near = new Set([...topics].flatMap((t) => ASK_NEAR[t] || []).filter((t) => !topics.has(t)));
   const noted = new Set(chunks.filter((c) => c.kind === "note").map((c) => c.name));
   const pool = chunks.filter((c) => !(c.kind === "draft" && noted.has(c.name)) && (top ? !["news", "pub"].includes(c.kind) : c.kind !== "draft" || ASK_OFFICIAL.test(q)));
   for (const c of pool) if (!c.low) c.low = askLow(c.name + "\n" + c.text);
@@ -71,11 +86,16 @@ export function askPick(chunks, q, topics = askTopicsOf(q)) {
     let keep = n >= (c.kind === "pub" && study ? 0.3 : 0.5);
     if (top && ["note", "draft"].includes(c.kind)) {
       const ct = c.topic ? [c.topic] : [...(c.tp ||= askTopicsOf(c.name))];
-      if (ct.some((t) => topics.has(t))) { n += (/[\u1780-\u17ff]/.test(c.name) === km ? 3 : 1) + (c.kind === "note" ? 0.5 : 0); keep = true; } else keep = false;
+      if (ct.some((t) => topics.has(t))) { n += (/[\u1780-\u17ff]/.test(c.name) === km ? 3 : 1) + (c.kind === "note" ? 0.5 : 0); keep = true; }
+      else if (ct.some((t) => near.has(t)) && /[\u1780-\u17ff]/.test(c.name) === km) { n += 0.8; keep = true; } else keep = false;
     }
     return { c, n, keep };
-  }).filter((x) => x.keep).sort((a, b) => b.n - a.n).slice(0, top ? 4 : 3).map((x) => x.c);
+  }).filter((x) => x.keep).sort((a, b) => b.n - a.n).slice(0, top ? 5 : 3).map((x) => x.c);
 }
+// neighbours: a source that often holds the missing half of the answer (used after the exact ones)
+const ASK_NEAR = { licence: ["licence-foreigner"], "licence-foreigner": ["licence"], visa: ["visa-extend"], "visa-extend": ["visa", "fpcs"], "work-permit": ["visa-extend"],
+  business: ["business-duties"], "business-duties": ["business", "patent-tax"], "business-licence": ["business", "business-duties"], tax: ["patent-tax", "business-duties"], "patent-tax": ["tax"],
+  "salary-tax": ["employer"], employer: ["labour", "salary-tax"], labour: ["employer"], "property-foreigner": ["land"], land: ["property-foreigner"], fpcs: ["visa-extend"] };
 const FORMAT = (modes) => `
 Reply in EXACTLY this format, nothing before it:
 MODE: ${modes}
