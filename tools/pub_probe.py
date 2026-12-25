@@ -1,18 +1,21 @@
-"""Read-only: the publishers' own pages of the first Cambodia Publications: title, author, date, words of the page, files."""
-import html, json, re, urllib.parse, urllib.request
+"""Read-only: the key-findings pages of the first Cambodia Publications (words only, to write our own summaries from). Keeps no PDF."""
+import json, re, subprocess, urllib.request, urllib.parse
 from pathlib import Path
 Path("shots").mkdir(exist_ok=True); OUT = {}
-C = "https://cdri.org.kh/publication/"
-U = [C + x for x in ("unlocking-new-sources-of-agricultural-growth-assessing-the-role-of-finance-in-modern-agricult", "after-adoption-use-skill-and-rules-for-generative-ai-in-cambodian-higher-education", "the-role-of-digital-platforms-and-cross-border-trade-in-cambodian-firm-performance", "from-access-to-adoption-strengthening-citizen-engagement-with-cambodia-s-digital-government-s", "reintegrating-cambodia-s-return-migrants-gender-employment-and-livelihood-challenges", "life-after-return-understanding-reintegration-success-and-pathways-of-cambodia-s-return-migra", "hydrological-dynamics-and-implications-for-integrated-water-resources-management-of-boeng-sne", "the-human-ecology-of-the-tonle-sap-the-human-nature-conditions-in-the-context-of-climate-chan", "women-led-groups-as-pathways-to-women-s-empowerment-and-one-health-practices-in-cambodian-agr")] + \
- ["https://nis.gov.kh/en/" + x + "/" for x in ("general-population-census-of-cambodia", "cambodia-economic-census_1", "census-of-agriculture-of-cambodia", "cambodia-socio-economic-survey", "cambodia-agriculture-survey", "cambodia-demographic-and-health-survey-2021-22", "cambodia-labour-force-survey", "reports-and-publications")] + \
- ["https://dhsprogram.com/publications/publication-FR377-DHS-Final-Reports.cfm", "https://cambodia.un.org/en/317223-annual-results-report-2025", "https://cambodia.un.org/en/317057-cambodia-horizon-scan-2026", "https://www.imf.org/en/publications/cr/issues/2025/12/02/cambodia-2025-article-iv-consultation-press-release-staff-report-and", "https://www.ilo.org/all-publications-for-country?cf0=351",
-  "https://data.opendevelopmentcambodia.net/library_record/cambodia-public-debt-statistical-bulletin-vol-32", "https://cdri.org.kh/publication?page=4", "https://cdri.org.kh/publication/type/policy-briefs", "https://cdri.org.kh/publication/type/research-reports"]
-for u in U:
+N = "https://nis.gov.kh/wp-content/uploads/"; W = "https://documents.worldbank.org/curated/en/"
+U = {"cses": N + "2026/12/Cambodia-Socio-Economic-Survey-2025-26_EN.pdf", "cas": N + "2026/11/CAS2025_Final-Report_EN.pdf", "clfs": N + "2026/09/CLFS_2025_Main_Report_ENG_V16_1_9_2026_chinda_Appendex.pdf",
+ "census": N + "2025/09/Final-General-Population-Census-2019-English.pdf", "cac": N + "2025/09/2-CAC2023-Main-Report_EN.pdf", "dhs": "https://dhsprogram.com/pubs/pdf/FR377/FR377.pdf",
+ "green": W + "099112025080542203/pdf/P179157-750fa21b-f56b-4858-8de1-a8a0d68cc62a.pdf", "teach": W + "099112025063533367/pdf/P500538-ac660f2c-6260-41b9-9394-ec0047eee4d6.pdf", "time": W + "099112025063511800/pdf/P500538-e6832570-ab54-4599-b8d4-1bd9fb8baf46.pdf",
+ "digi": W + "099438507112463260/pdf/IDU-267200a5-304c-45af-975e-6c767fe14b24.pdf", "shop": W + "099033126210524315/pdf/P178134-72f4032e-d3e4-495e-b7b2-adc0f9e8f7b8.pdf", "city": W + "099062426233012175/pdf/P504484-fe2fd90d-5dc2-4dcb-ac23-e87a4557fcf6.pdf",
+ "blue": W + "099556207032341413/pdf/IDU00eec67aa0872b04096088cd02fda633553f1.pdf", "ceu12": W + "099120826110522633/pdf/P519920-18947224-9c0e-48fb-8521-8c3265a3f9c6.pdf", "ceu6": W + "099060826021523553/pdf/P506814-10b627b2-862d-4011-b5f4-7d13dd9d522b.pdf"}
+for k, u in U.items():
     try:
-        t = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "TapromPublications/0.1 (+https://taprom.com)"}), timeout=30).read().decode("utf-8", "replace")
-        txt = re.sub(r"\s+", " ", html.unescape(re.sub(r"<(script|style|nav|footer|header)\b[\s\S]*?</\1>|<[^>]+>", " ", t)))
-        L = [(re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", b)).strip()[:160], urllib.parse.urljoin(u, html.unescape(a))) for a, b in re.findall(r'<a[^>]+href="([^"#]+)"[^>]*>(.*?)</a>', t, re.S)]
-        OUT[u] = {"text": txt[:14000], "files": [x for x in L if re.search(r"\.pdf|download|wpdmdl", x[1])][:40], "meta": re.findall(r'<meta[^>]+(?:name|property)="([^"]+)"[^>]+content="([^"]*)"', t)[:40]}
-        print("==", len(txt), u, flush=True)
-    except Exception as e: print("== FAILED", u, repr(e)[:120], flush=True)
+        b = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (compatible; TapromPublications/0.1; +https://taprom.com)"}), timeout=120).read(); Path("/tmp/x.pdf").write_bytes(b)
+        P = subprocess.run(["pdftotext", "-l", "60", "/tmp/x.pdf", "-"], capture_output=True, text=True).stdout.split("\f"); P = [re.sub(r"[ \t]+", " ", re.sub(r"\n{2,}", "\n", p)).strip() for p in P]
+        hit = [i for i, p in enumerate(P) if re.search(r"executive summary|key findings|highlights|main findings|summary of (the )?(key )?(findings|results)|abstract", p[:260], re.I) and not re.search(r"\.{8,}", p)]
+        lic = [m for p in P[:8] for m in re.findall(r"[^\n]{0,160}(?:Creative Commons|All rights reserved|[Rr]ights and [Pp]ermissions|CC BY)[^\n]{0,260}", p)][:4]
+        aut = [p[:900] for p in P[:14] if re.search(r"acknowledg", p[:200], re.I)][:1]
+        i = hit[0] if hit else 4; OUT[k] = {"bytes": len(b), "pages": len(P), "hits": hit[:12], "first": P[0][:500] + " // " + (P[1][:500] if len(P) > 1 else ""), "lic": lic, "ack": aut, "text": "\n---\n".join(P[i:i + 6])[:13000]}
+        print("==", k, len(b), len(P), hit[:8], flush=True)
+    except Exception as e: print("== FAILED", k, repr(e)[:140], flush=True)
 Path("shots/pubs.json").write_text(json.dumps(OUT, ensure_ascii=False))
