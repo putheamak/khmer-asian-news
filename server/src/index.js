@@ -2937,37 +2937,60 @@ async function askNotes(req, env, me, m, id) {
 // Each model has its own free number of questions a day: the two good ones first (about 20 each), then the light one (about 500).
 // A model whose day is used up is skipped until midnight in California (15:00 in Cambodia; 14:00 in summer), when Google counts again.
 const ASK_FREE = ["gemini-3.6-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite"], ASK_PAID = ["gemini-3.6-flash", "gemini-3.5-flash-lite"];
-// Free calls can hang for minutes (26 Dec: 137 s): a model that has not started to write in 5 s is left, and skipped for 10 minutes.
-const askSlow = new Map(), ASK_START_MS = 5000, ASK_LAST_MS = 25000;
+// Free calls can hang for minutes (26 Dec: 137 s). So: one good model starts; if it has not begun to write in 3 s the light one starts too,
+// and the first to write gives the answer. A slow model rests 10 minutes. What is slow or used up is kept in bot_settings ("ask_models"),
+// because every copy of the server has its own memory (the first live check waited 5–12 s for that reason).
+const ASK_HEDGE_MS = 3000, ASK_LAST_MS = 25000, askKey = (env) => env.GEMINI_FREE_KEY || env.GEMINI_API_KEY;
 const within = (p, ms) => { let t; return Promise.race([p, new Promise((_, no) => { t = setTimeout(() => no(new Error("too slow")), ms); })]).finally(() => clearTimeout(t)); };
-const askDry = new Map(), askKey = (env) => env.GEMINI_FREE_KEY || env.GEMINI_API_KEY;
 const pacificDay = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
-async function askStream(env, prompt, stream, skip = 0) {
-  // yields text pieces; streamGenerateContent (SSE) for the page, generateContent for tests/fallback
-  const base = env.GEMINI_BASE || "https://generativelanguage.googleapis.com", free = !!env.GEMINI_FREE_KEY;
-  const models = env.ASK_MODELS ? env.ASK_MODELS.split(",") : free ? ASK_FREE : [env.GEMINI_MODEL || ASK_PAID[0], ASK_PAID[1]];
-  let err = "", dry = 0;
-  const list = models.slice(Math.min(skip, models.length - 1));
-  for (const model of list) {
-    const last = model === list[list.length - 1];
-    if (!last && (askSlow.get(model) || 0) > Date.now()) continue;
-    if (askDry.get(model) === pacificDay()) { dry++; err = err || "429 the free questions of today are used up"; continue; }
-    const gen = { temperature: model.includes("lite") ? 0.2 : 0.4, thinkingConfig: model.startsWith("gemini-3") ? { thinkingLevel: "low" } : { thinkingBudget: 0 } };
-    const stop = new AbortController(), t0 = Date.now(), ms = last ? ASK_LAST_MS : ASK_START_MS;
-    let r = null, slow = false;
-    try {
-      r = await within(fetch(`${base}/v1beta/models/${model}:${stream ? "streamGenerateContent?alt=sse" : "generateContent"}`, { method: "POST", signal: stop.signal,
-        headers: { "Content-Type": "application/json", "x-goog-api-key": askKey(env) },
-        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: gen }) }), ms);
-      if (r.ok && !stream) return { r, stream, model };
-      if (r.ok) { const rd = r.body.getReader(), first = await within(rd.read(), Math.max(500, ms - (Date.now() - t0))); return { r, rd, first, stream, model }; }
-    } catch (e) { slow = e.message === "too slow"; r = null; stop.abort(); }
-    if (slow) { askSlow.set(model, Date.now() + 10 * 60e3); err = err || "too slow"; console.log("ask gemini", model, "too slow"); continue; }
-    const body = r ? await r.text().catch(() => "") : "", why = r ? body.match(/"message":\s*"([^"]{0,120})/)?.[1] || "" : "no connection";
-    if (r?.status === 429 && /PerDay/i.test(body)) { askDry.set(model, pacificDay()); dry++; }
-    err = err || `${r ? r.status : 0} ${why}`; console.log("ask gemini", model, r?.status, why);
+async function askModels(env) {
+  const row = await env.DB.prepare("SELECT v FROM bot_settings WHERE k = 'ask_models'").first().catch(() => null);
+  try { return { slow: {}, dry: {}, ...JSON.parse(row?.v || "{}") }; } catch (e) { return { slow: {}, dry: {} }; }
+}
+async function askMark(env, kind, model, value) {
+  const m = await askModels(env); m[kind][model] = value;
+  await env.DB.prepare("INSERT INTO bot_settings (k, v) VALUES ('ask_models', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v").bind(JSON.stringify({ slow: m.slow, dry: m.dry })).run().catch(() => {});
+}
+async function askTry(env, model, prompt, stream, stop) {        // → an open answer, or throws { why }
+  const base = env.GEMINI_BASE || "https://generativelanguage.googleapis.com";
+  const gen = { temperature: model.includes("lite") ? 0.2 : 0.4, thinkingConfig: model.startsWith("gemini-3") ? { thinkingLevel: "low" } : { thinkingBudget: 0 } };
+  const r = await fetch(`${base}/v1beta/models/${model}:${stream ? "streamGenerateContent?alt=sse" : "generateContent"}`, { method: "POST", signal: stop.signal,
+    headers: { "Content-Type": "application/json", "x-goog-api-key": askKey(env) },
+    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: gen }) }).catch(() => null);
+  if (r?.ok) {
+    if (!stream) return { r, stream, model };
+    const rd = r.body.getReader(); return { r, rd, first: await rd.read(), stream, model };
   }
-  return { err, dry: dry > 0 && dry >= models.length - Math.min(skip, models.length - 1) };   // 25 Dec: the reason is kept (Ask was down for hours and said "no information")
+  const body = r ? await r.text().catch(() => "") : "", why = r ? body.match(/"message":\s*"([^"]{0,120})/)?.[1] || "" : "no connection";
+  console.log("ask gemini", model, r?.status, why);
+  const dry = r?.status === 429 && /PerDay/i.test(body);
+  if (dry) await askMark(env, "dry", model, pacificDay());
+  throw Object.assign(new Error(`${r ? r.status : 0} ${why}`), { dry });
+}
+async function askStream(env, prompt, stream) {
+  // yields text pieces; streamGenerateContent (SSE) for the page, generateContent for tests/health
+  const models = env.ASK_MODELS ? env.ASK_MODELS.split(",") : env.GEMINI_FREE_KEY ? ASK_FREE : [env.GEMINI_MODEL || ASK_PAID[0], ASK_PAID[1]];
+  const st = await askModels(env), day = pacificDay(), isDry = (m) => st.dry[m] === day;
+  const light = models[models.length - 1], good = models.slice(0, -1).find((m) => !isDry(m) && !((st.slow[m] || 0) > Date.now()));
+  const run = (m) => { const stop = new AbortController(); return { m, stop, p: askTry(env, m, prompt, stream, stop) }; };
+  const a = good ? run(good) : null;
+  let aErr = null;
+  if (a) {
+    try { return await within(a.p, ASK_HEDGE_MS); } catch (e) { aErr = e; }                     // "too slow" = still trying
+  }
+  const waiting = aErr?.message === "too slow";
+  const b = isDry(light) ? null : run(light), all = [waiting && a, b].filter(Boolean);
+  if (!all.length) return { err: "429 the free questions of today are used up", dry: true };
+  try {
+    const won = await within(Promise.any(all.map((x) => x.p)), ASK_LAST_MS);
+    if (waiting && won.model !== good) await askMark(env, "slow", good, Date.now() + 10 * 60e3);
+    for (const x of all) if (x.m !== won.model) { x.p.catch(() => {}); x.stop.abort(); }
+    return won;
+  } catch (e) {
+    for (const x of all) { x.p.catch(() => {}); x.stop.abort(); }
+    const es = e.errors || [e];
+    return { err: es[es.length - 1].message, dry: es.some((x) => x.dry) };                      // 25 Dec: the reason is kept (Ask was down for hours and said "no information")
+  }
 }
 async function* askPieces(h) {
   const piece = (d) => (d?.candidates?.[0]?.content?.parts || []).map((x) => x.text || "").join("");
