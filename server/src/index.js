@@ -2884,20 +2884,20 @@ async function askLibrary(env) {
 }
 // 22 Dec 20:25 (Mak: "7 out of 7 could not answer"): Wikipedia (free, no key) is looked up live for places and general
 // facts — never for fees, documents or deadlines (official pages and the editor's notes only).
-async function askWiki(env, q, km) {
+async function askWiki(env, q, km, exact = false) {            // exact = the page with this title (a person), not a search
   const out = [], langs = km ? ["km", "en"] : ["en"];
   const latin = (q.match(/[A-Za-z][A-Za-z0-9'-]+/g) || []).join(" ");
   await Promise.all(langs.map(async (lg) => {
     const term = lg === "en" && km ? latin : km ? askCore(q) : q.replace(/^(what|who|where|when|why|how|which)\b( (is|are|was|were|did|do|does|to|can))?( the)?/i, "").replace(/[?!.]/g, " ").trim();   // the subject, not the whole sentence
     if (!term || term.length < 3) return;
     const base = env.WIKI_BASE ? `${env.WIKI_BASE}${lg}/w/api.php` : `https://${lg}.wikipedia.org/w/api.php`;
-    const u = `${base}?action=query&generator=search&gsrsearch=${encodeURIComponent(term)}&gsrlimit=2&prop=extracts%7Cinfo&inprop=url&explaintext=1&exchars=2500&format=json&origin=*`;
+    const u = `${base}?action=query&${exact ? `titles=${encodeURIComponent(term)}&redirects=1` : `generator=search&gsrsearch=${encodeURIComponent(term)}&gsrlimit=2`}&prop=extracts%7Cinfo&inprop=url&explaintext=1&exchars=2500&format=json&origin=*`;
     try {
       const r = await fetch(u, { headers: { "User-Agent": "TapromAsk/1.0 (https://taprom.com)" }, cf: { cacheTtl: 3600, cacheEverything: true } });
       if (!r.ok) return;
       const d = await r.json();
       for (const pg of Object.values(d?.query?.pages || {})) {
-        if (pg.extract && pg.extract.length > 80)
+        if (pg.extract && pg.extract.length > 80 && !(exact && /may (also )?refer to/.test(pg.extract.slice(0, 200))))
           out.push({ name: `Wikipedia (${lg === "km" ? "ខ្មែរ" : "English"}) · ${pg.title}`, url: pg.fullurl, checked: new Date().toISOString().slice(0, 10), kind: "wiki", text: pg.extract });
       }
     } catch (e) { console.log("ask wiki", lg, e); }
@@ -3064,7 +3064,7 @@ async function askQuestion(req, env, me) {
   const round = async () => {
     official = service.size > 0 || (!make && !small && ASK_OFFICIAL.test(findQ));
     if (names.length) {
-      picked = await askPeople(env, names, `${prevQ} ${q}`, km, usable, askPick(notes, findQ, new Set()), (n) => askWiki(env, n, /[\u1780-\u17ff]/.test(n)));
+      picked = await askPeople(env, names, `${prevQ} ${q}`, km, usable, askPick(notes, findQ, new Set()), (n, exact) => askWiki(env, n, /[\u1780-\u17ff]/.test(n), exact));
       h = !picked.length ? { fixed: unknown } : askKey(env) ? await askStream(env, askPersonPrompt({ km, picked, talk, q, today, srcText, format: FORMAT }), wantStream) : { err: "no key" };
       return;
     }

@@ -53,14 +53,15 @@ export async function askPeople(env, names, q, km, usable, notes, wikiOf) {
   const want = new Set(names.map(askNameNorm)), chunksPub = usable.filter((c) => c.kind === "pub" && (c.authors || []).some((a) => want.has(askNameNorm(a))));
   const known = chunksPub.flatMap((c) => c.authors).find((a) => want.has(askNameNorm(a)));                       // our own list has the right spelling
   const tries = [...new Set([known, ...names].filter(Boolean))].slice(0, 4);
-  const [oa, ...wk] = await Promise.all([openAlex(env, tries), ...tries.slice(0, 2).map((n) => wikiOf(n))]);
+  const [oa, ...wk] = await Promise.all([openAlex(env, tries), ...tries.slice(0, 2).flatMap((n) => [wikiOf(n, true).then((x) => x.map((c) => ({ ...c, exact: true }))), wikiOf(n, false)])]);
   const qn = q.replace(/\s+/g, "");
   const wiki = wk.flat().filter((c, i, all) => all.findIndex((x) => x.url === c.url) === i).filter((c) => {
+    if (c.exact) return true;
     const title = c.name.split(" · ").slice(1).join(" · ").replace(/\(.*?\)/g, "").trim();
     const tt = askNameNorm(title).split(" ");
     return [...want].some((n) => n.split(" ").length > 1 && n.split(" ").every((x) => tt.includes(x))) || (/[\u1780-\u17ff]/.test(title) && title.length > 5 && qn.includes(title.replace(/\s+/g, "")));
   });
-  return [...notes.slice(0, 2), ...wiki.slice(0, 2), ...(oa ? [oa] : []), ...chunksPub.slice(0, 3)].slice(0, 6);
+  return [...notes.slice(0, 2), ...(wiki.some((c) => c.exact) ? wiki.filter((c) => c.exact) : wiki).slice(0, 2), ...(oa ? [oa] : []), ...chunksPub.slice(0, 3)].slice(0, 6);
 }
 export function askPersonPrompt({ km, picked, talk, q, today, srcText, format }) {
   return `You are «សួរតាព្រហ្ម / Ask Taprom», the assistant of taprom.com. Today is ${today}. The question is about a real person.
