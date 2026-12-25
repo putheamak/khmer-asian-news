@@ -10,7 +10,7 @@
   `git clone -b site-shots` the screenshots (the sandbox cannot open the site or Facebook itself).
 
 - Khmer-lens Southeast Asia news, Khmer first, English second. Owner/editor: Mak (putheamak).
-- Current stage (25 Dec): live at taprom.com — radar with AI summaries, reader posts, Pages, Bayon, Watch; Phsar Thmei and Ask are private tests. First copied from
+- Current stage (25 Dec): live at taprom.com — radar with AI summaries, reader posts, Pages, Bayon, Watch; Phsar Thmei and Ask are private tests (before any change to Ask: RULES.md 25 Dec 22:59). First copied from
   putheamak/bang-sport-daily, but this repository never shares data with it.
 - The radar never covers sport (Bang Sport Daily does), party politics, crime, celebrities, betting, or financial tips.
   Readers MAY post sport (topic "កីឡា / Sport", 6 Dec); Cambodian stories from bangsportdaily.com may be linked later.

@@ -1650,3 +1650,17 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - A source number written in Khmer digits [១] is the same as [1] (the exam found it; right answers were shown as "not known").
 - KQuAD (CADT-IDRI, CC BY 4.0) is part of the exam as soon as the secret HF_TOKEN exists. We test with it; we do not train a model.
 - Publications: 120 entries, 8 topics. `from: "abstract"` = our summary was made from the publisher's abstract, not the full report: shown on the card.
+
+### 25 Dec 2026, 22:59 — Ask Taprom: "roll back… an AI assistant for whatever question"; more services (Mak)
+- Key role of Ask: a general AI assistant that answers well whatever is asked (like 22–24 Dec), PLUS checked answers on official services.
+  TWO SEPARATE PATHS in `askQuestion`, never mixed: (1) general = AI knowledge + Wikipedia + news when asked + publications that really fit;
+  (2) official service (ASK_TOPICS) = only checked notes, prepared answers and the offices' pages. A source that does not answer the question is left out.
+- The outage of 25 Dec: the server was running from Hong Kong, where Google refuses Gemini. `server/wrangler.toml` has a FIXED region
+  (`aws:us-east-1`). Never go back to `mode = "smart"`.
+- If the AI cannot answer for a technical reason, say so and offer "ask again". Never show it as "we have no information".
+  `/api/ask/health` tells whether Ask can answer now; the workflow "Ask health" shows counts (never question text: logs are public).
+- Before publishing ANY change to Ask: workflow "Ask server exam" with BOTH `tools/ask_general.json` (everyday questions, follow-ups, writing) and
+  `tools/ask_service.json`, compared with the version that is live. A change that lowers the general score or makes it slower is not published.
+- 25 services now: also duties after opening a business, licences by trade, patent tax, salary tax, employer (NSSF), workers' rights and minimum wage,
+  condo and lease for foreigners, trademark, criminal record, FPCS, building permit. Every fact must stand on the page the answer links to.
+- An amount of money in an official matter without a source is never shown.

@@ -37,10 +37,12 @@ class H(http.server.BaseHTTPRequestHandler):
         """23 Dec format: MODE / ANSWER / NEXT (one call)."""
         q = p.split("Question: ")[1].split("\n")[0].lower()
         talk = p.split("Conversation so far")[1].split("Question: ")[0].lower() if "Conversation so far" in p else ""
-        official = "Official question (visa" in p and ": YES" in p.split("\n")[1]
+        official = "touches official matters" in p or "question about an official service" in p
         def src(rx):
             m = re.search(rx, p, re.M)
             return int(m.group(1)) if m else None
+        if "umbrella plan" in q and "an official service" not in p: return "MODE: service:nssf\nANSWER:\n"      # the assistant asks for that service's sources
+        if q.strip() in ("hello", "សួស្តី"): return "MODE: chat\nANSWER:\nHello! How can I help?\nNEXT:\n"
         wk, imm, note = src(r"^\[(\d+)\] Wikipedia"), src(r"^\[(\d+)\] General Department of Immigration"), src(r"^\[(\d+)\] Passport office")
         nxt = "NEXT:\n- What documents do I need?\n- Where is the office?\n- How long does it take?"
         if wk and ("market" in q or "ផ្សារ" in q or "market" in talk):
@@ -55,7 +57,7 @@ class H(http.server.BaseHTTPRequestHandler):
         if "prime minister" in q or "election" in q or "នាយករដ្ឋមន្ត្រី" in q:
             return "MODE: refused\nANSWER:\nThis desk does not cover politics.\nNEXT:\n"
         if official:
-            return f"MODE: general\nANSWER:\nYou need a form and photos [2].\n{nxt}"        # the server must NOT show this for an official question
+            return f"MODE: general\nANSWER:\nThe fee is USD 99 [2].\n{nxt}"        # the server must NOT show a guessed amount in an official matter
         return "MODE: general\nANSWER:\nAngkor Wat was built in the early 12th century [3].\nNEXT:\n- Who built Angkor Wat?\n- How do I get there from Phnom Penh?\n- When is the best time to visit?"
     def do_POST(self):
         b = json.loads(self.rfile.read(int(self.headers["Content-Length"]))); p = b["contents"][0]["parts"][0]["text"]
@@ -70,8 +72,6 @@ class H(http.server.BaseHTTPRequestHandler):
                     time.sleep(0.02)
                 return
             return self.send({"candidates": [{"content": {"parts": [{"text": txt}]}}]})
-        if "Which ONE Cambodian public service" in p:        # 25 Dec: the small "which service?" call
-            return self.send({"candidates": [{"content": {"parts": [{"text": json.dumps({"service": "nssf" if "umbrella plan" in p else "none"})}]}}]})
         if "from your own knowledge" in p:                  # «សួរតាព្រហ្ម» general answer (22 Dec 20:39)
             q = p.split("Question: ")[1].split("\n")[0].lower()
             if "prime minister" in q or "election" in q or "នាយករដ្ឋមន្ត្រី" in q:

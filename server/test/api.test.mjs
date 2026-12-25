@@ -1055,7 +1055,9 @@ test("22 Dec (Mak): «សួរតាព្រហ្ម» — editors only for n
   const ed = await signIn(1001, "Mak"), reader = await signIn(876000 + run, "Reader");
   assert.equal((await api("/api/ask", { method: "POST", body: { q: "How do I extend my visa?" } })).status, 401);
   assert.equal((await api("/api/ask", { method: "POST", token: reader, body: { q: "How do I extend my visa?" } })).status, 403);   // private
-  assert.equal((await api("/api/ask", { method: "POST", token: ed, body: { q: "hi" } })).status, 400);
+  assert.equal((await api("/api/ask", { method: "POST", token: ed, body: { q: "h" } })).status, 400);
+  const hi = await api("/api/ask", { method: "POST", token: ed, body: { q: "hello" } });                      // 25 Dec: small talk is answered
+  assert.equal(hi.data.chat, true, JSON.stringify(hi.data)); assert.equal(hi.data.failed, false); assert.deepEqual(hi.data.sources, []);
   const a = await api("/api/ask", { method: "POST", token: ed, body: { q: "How do I extend my tourist visa in Cambodia? " + run } });
   assert.equal(a.status, 200, JSON.stringify(a.data));
   assert.equal(a.data.covered, true);
@@ -1063,7 +1065,7 @@ test("22 Dec (Mak): «សួរតាព្រហ្ម» — editors only for n
   assert.deepEqual(a.data.sources.map((s) => s.url), ["https://www.immigration.gov.kh/"]);
   assert.equal(a.data.sources[0].checked, "2026-12-22");
   const b = await api("/api/ask", { method: "POST", token: ed, body: { q: `Which passport documents do I need? ${run}` } });
-  assert.equal(b.status, 200); assert.equal(b.data.covered, false); assert.equal(b.data.general, false); assert.deepEqual(b.data.sources, []);   // official → never a guess
+  assert.equal(b.status, 200); assert.equal(b.data.covered, false); assert.equal(b.data.general, false); assert.deepEqual(b.data.sources, []); assert.doesNotMatch(b.data.answer, /99/);   // official → never a guess
   // 22 Dec 20:39: a general question with no source → a GENERAL answer, marked unchecked, no source numbers
   const g = await api("/api/ask", { method: "POST", token: ed, body: { q: `When was Angkor Wat built? ${run}` } });
   assert.equal(g.data.general, true); assert.equal(g.data.covered, false); assert.doesNotMatch(g.data.answer, /\[\d/);

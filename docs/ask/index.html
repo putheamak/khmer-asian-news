@@ -109,15 +109,18 @@ function paint(wait,r){
   const kindName=k=>k==="note"?"ពិនិត្យដោយអ្នកកែសម្រួល":k==="draft"?"រង់ចាំពិនិត្យ · សង្ខេបដោយ AI":k==="news"?"ព័ត៌មានរ៉ាដា តាព្រហ្ម":k==="wiki"?"Wikipedia":k==="pub"?"ឯកសារកម្ពុជា · សេចក្តីសង្ខេប":"គេហទំព័រផ្លូវការ";
   wait.dataset.draft=r.covered&&r.sources.some(s=>s.kind==="draft")?"1":"";
   wait.className="msg bot"+(r.covered?"":r.general?" gen":" no");
-  wait.innerHTML=`<span class="tag ${r.covered&&!wait.dataset.draft?"ok":r.covered||r.general?"gen":"no"}">${r.covered&&wait.dataset.draft?"⏳ មានប្រភព — រង់ចាំនិពន្ធនាយកពិនិត្យ":r.covered?(r.sources.some(s=>s.kind==="note"||s.kind==="official")?"✓ ពីប្រភពដែលបានពិនិត្យ":"✓ មានប្រភព"):r.general?"⚠️ ចម្លើយទូទៅពី AI — មិនបានត្រួតពិនិត្យ":"មិនទាន់មានព័ត៌មានបានត្រួតពិនិត្យ"}</span><div>${esc(r.answer)}</div>`+
+  // 25 Dec: chat (greeting, writing, translating) needs no label; when the AI service is down, say that and offer the same question again
+  if(r.failed){wait.className="msg bot no";wait.innerHTML=`<div>${esc(r.answer)}</div><div class="nx"><button type="button">${esc(r.q||"")}</button></div>`;return}
+  if(r.chat)wait.className="msg bot";
+  wait.innerHTML=(r.chat?"":`<span class="tag ${r.covered&&!wait.dataset.draft?"ok":r.covered||r.general?"gen":"no"}">${r.covered&&wait.dataset.draft?"⏳ មានប្រភព — រង់ចាំនិពន្ធនាយកពិនិត្យ":r.covered?(r.sources.some(s=>s.kind==="note"||s.kind==="official")?"✓ ពីប្រភពដែលបានពិនិត្យ":"✓ មានប្រភព"):r.general?"ចម្លើយទូទៅពី AI":"មិនទាន់មានព័ត៌មានបានត្រួតពិនិត្យ"}</span>`)+`<div>${esc(r.answer)}</div>`+
    (r.general?`<small class="gnote">ចម្លើយនេះមកពីចំណេះដឹងទូទៅរបស់ AI មិនមែនពីប្រភពដែលបានពិនិត្យទេ ហើយអាចខុស ឬហួសសម័យ។ សូមផ្ទៀងផ្ទាត់មុនប្រើ។</small>`:"")+
    (r.sources.length?`<div class="srcs">${r.sources.map((s,i)=>{const inner=`[${i+1}] ${esc(s.name)}${/^https?:/.test(s.url)?" ↗":""}<small>${kindName(s.kind)} · អានថ្ងៃ ${esc(KM(s.checked||"?"))}</small>`;
      return /^https?:/.test(s.url)?`<a class="src" href="${esc(s.url)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="src">${inner}</div>`}).join("")}</div>`:"");
   if(r.next&&r.next.length)wait.insertAdjacentHTML("beforeend",`<div class="nx" role="group" aria-label="សំណួរបន្ទាប់">${r.next.map(x=>`<button type="button">${esc(x)}</button>`).join("")}</div>`);
 }
-async function ask(q){q=q.trim();if(q.length<4)return;$("ex").hidden=true;add("me",esc(q));$("q").value="";$("send").disabled=true;
+async function ask(q){q=q.trim();if(q.length<2)return;$("ex").hidden=true;add("me",esc(q));$("q").value="";$("send").disabled=true;
  document.querySelectorAll(".nx").forEach(x=>x.remove());
- const wait=add("bot",`<span class="dots">កំពុងរកក្នុងប្រភព</span>`),M=$("main");
+ const wait=add("bot",`<span class="dots">កំពុងគិត</span>`),M=$("main");
  const top=()=>{M.scrollTop+=wait.getBoundingClientRect().top-M.getBoundingClientRect().top-70};
  try{const h={"Content-Type":"application/json"};if(SESSION)h.Authorization="Bearer "+SESSION;
   const res=await fetch(API+"/api/ask",{method:"POST",headers:h,body:JSON.stringify({q,history:HIST.slice(-6),stream:true})});
@@ -132,7 +135,7 @@ async function ask(q){q=q.trim();if(q.length<4)return;$("ex").hidden=true;add("m
      live.textContent=txt}}
   }else{const d=await res.json().catch(()=>({}));if(!res.ok){const e=new Error(d.error||"error");e.status=res.status;throw e}r=d}
   if(!r)throw new Error("—");
-  HIST.push({q,a:String(r.answer||"").slice(0,600)});paint(wait,r);top();
+  HIST.push({q,a:String(r.answer||"").slice(0,600)});r.q=q;if(r.failed)HIST.pop();paint(wait,r);top();
  }catch(e){wait.className="msg bot no";wait.textContent=e.status===403?"ទំព័រនេះនៅជាការសាកល្បងឯកជន — សម្រាប់អ្នកកែសម្រួលប៉ុណ្ណោះ។":e.status===401?"សូមចូលគណនីក្នុង តាព្រហ្ម ជាមុនសិន។":e.status===429?e.message:"មិនអាចឆ្លើយបានទេ សូមព្យាយាមម្ដងទៀត។"}
  $("send").disabled=false;$("q").focus()}
 document.addEventListener("click",e=>{const b=e.target.closest(".nx button");if(b)ask(b.textContent)});

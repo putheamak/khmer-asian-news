@@ -11,11 +11,12 @@ export async function ask(q, history = []) {
   if (!r.ok) return { answer: "HTTP " + r.status, mode: "error", ms: Date.now() - t0, first: 0 };
   const dec = new TextDecoder(); let buf = "";
   for await (const c of r.body) { buf += dec.decode(c, { stream: true }); let i; while ((i = buf.indexOf("\n\n")) >= 0) { const o = JSON.parse(buf.slice(0, i).slice(5)); buf = buf.slice(i + 2); if ((o.t || o.reset) && !first) first = Date.now() - t0; if (o.t) shown += o.t; if (o.done) last = o; } }
-  return last ? { ...last, ms: Date.now() - t0, first, mode: last.covered ? "sourced" : last.general ? "general" : last.refused ? "refused" : "NOTKNOWN" } : { answer: shown, mode: "CUT", ms: Date.now() - t0, first };
+  return last ? { ...last, ms: Date.now() - t0, first, mode: last.failed ? "error" : last.covered ? "sourced" : last.chat ? "chat" : last.general ? "general" : last.refused ? "refused" : "NOTKNOWN" } : { answer: shown, mode: "CUT", ms: Date.now() - t0, first };
 }
-const Q = JSON.parse(fs.readFileSync(process.env.QFILE || new URL("ask_general.json", import.meta.url))); let ok = 0; const F = [], M = [];
+const Q = JSON.parse(fs.readFileSync((process.env.QFILE || "") || new URL("ask_general.json", import.meta.url))); let ok = 0; const F = [], M = [];
 for (const [q, rx, hist] of Q) {
-  const r = await ask(q, hist || []), good = !["error", "CUT", "NOTKNOWN", "refused"].includes(r.mode) && new RegExp(rx, "i").test(r.answer); if (good) ok++; F.push(r.first || r.ms); M.push(r.ms);
+  const r = await ask(q, hist || []), no = rx.startsWith("!"), a = r.answer.replace(/[០-៩]/g, (d) => "០១២៣៤៥៦៧៨៩".indexOf(d)).replace(/(\d)[,. ](?=\d{3})/g, "$1"),
+    good = no ? !["error", "CUT"].includes(r.mode) && !new RegExp(rx.slice(1), "i").test(a) : !["error", "CUT", "NOTKNOWN", "refused"].includes(r.mode) && (new RegExp(rx, "i").test(a) || new RegExp(rx, "i").test(r.answer)); if (good) ok++; F.push(r.first || r.ms); M.push(r.ms);
   console.log(`ASKGEN ${tag} ${good ? "ok  " : "FAIL"} ${r.mode} first=${(r.first / 1000).toFixed(1)}s all=${(r.ms / 1000).toFixed(1)}s | ${q} | ${r.answer.replace(/\n/g, " / ").slice(0, good ? 130 : 420)} | ${(r.sources || []).map((s) => s.kind + ":" + s.name.slice(0, 30)).join("; ")}`);
 }
 const mid = (a) => (a.sort((x, y) => x - y)[a.length >> 1] / 1000).toFixed(1);

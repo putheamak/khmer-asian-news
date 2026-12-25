@@ -21,6 +21,6 @@ jobs:
             npx --yes wrangler d1 execute khmerasian --local --file=schema.sql >/dev/null 2>&1
             (nohup npx wrangler dev --local --port 8787 > /tmp/wr.log 2>&1 &)
             for i in $(seq 40); do sleep 2; curl -s localhost:8787/api/health >/dev/null && break; done
-            cd "$GITHUB_WORKSPACE" && TAG="[$ref]" QFILE="$QF" node tools/ask_server_exam.mjs || tail -20 /tmp/wr.log
+            cd "$GITHUB_WORKSPACE" && for f in $QF; do TAG="[$ref]" QFILE="$f" node tools/ask_server_exam.mjs || tail -20 /tmp/wr.log; done
             pkill -f "wrangler dev" || true; pkill workerd || true; sleep 3
           done
