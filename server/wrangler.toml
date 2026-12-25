@@ -11,8 +11,10 @@ workers_dev = true
 
 # Speed (Mak, 10 Dec): run the server next to its database, so the several database steps of one request
 # do not each travel across the world. Readers still reach Cloudflare's nearest point.
+# 25 Dec 23:30: a FIXED region. "smart" fell back to Hong Kong after the evening's deploys, and Google's Gemini refuses calls from Hong
+# Kong ("User location is not supported"): every Ask question failed. us-east-1 is where "smart" ran it on good days (IAD).
 [placement]
-mode = "smart"
+region = "aws:us-east-1"
 
 [vars]
 ALLOWED_ORIGINS = "https://taprom.com,https://www.taprom.com,https://taprom.pages.dev,https://putheamak.github.io,http://localhost:8000"   # 15 Dec: taprom.com (old address kept during the move)
