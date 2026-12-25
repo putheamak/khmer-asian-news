@@ -151,7 +151,7 @@ const URL_IN_TEXT = /https?:\/\/|www\.|t\.me\/|\b[a-z0-9-]+\.(?:com|net|org|kh|m
 // RED = clearly against the community rules → frozen at once for the editor. YELLOW = needs a second look → waits for
 // another owner/admin of the same Page (or the editor when one person runs the Page). Everything else is GREEN → live.
 // Free word rules for now (no AI cost); edit these lists to tune them.
-import { ASK_PERSON, askNamePrompt, askNames, askKnownPeople, askPeople, askPersonPrompt } from "./askpeople.js";
+import { ASK_PERSON, askNamePrompt, askNames, askKnownPeople, askSamePerson, askPeople, askPersonPrompt } from "./askpeople.js";
 import { srcText, FORMAT, ASK_TOPICS, ASK_OFFICIAL, ASK_MAKE, ASK_SMALL, ASK_NEWS, askCore, askTopicsOf, askPick, askPrompt, askCites } from "./asklib.js";
 export const RED_WORDS = [
   // gambling and betting (never on the site)
@@ -3058,8 +3058,9 @@ async function askQuestion(req, env, me) {
   let names = [];
   if (!small && !make && !service.size && (ASK_PERSON.test(q) || (prevQ && (follow || [...q].length < 60) && hist.slice(-3).some((x) => ASK_PERSON.test(x.q)) && !ASK_NEWS.test(q)))) {
     names = km ? askKnownPeople(usable, q) : [];
-    if (!names.length && km && follow) names = askKnownPeople(usable, hist.slice(-3).map((x) => x.q).join(" "));
-    if (!names.length) names = await askWho(env, talk, q);
+    const before = !names.length && km && prevQ ? askKnownPeople(usable, hist.slice(-3).map((x) => x.q).join(" ")) : [];
+    if (before.length && follow) names = before;
+    if (!names.length) { names = await askWho(env, talk, q); const same = askSamePerson(before, names); if (same.length) names = same; }
   }
   const round = async () => {
     official = service.size > 0 || (!make && !small && ASK_OFFICIAL.test(findQ));

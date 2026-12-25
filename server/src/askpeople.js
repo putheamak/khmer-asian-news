@@ -17,6 +17,8 @@ export function askKnownPeople(chunks, text) {                   // authors of o
   }
   return [...out.values()].slice(0, 2);
 }
+// the AI spelled a name from the conversation in another way: the same given name = the person already found
+export const askSamePerson = (known, names) => known.filter((a) => a.split(/\s+/).map(askSkelLa).some((w) => w.length >= 3 && names.some((n) => n.split(/\s+/).map(askSkelLa).includes(w))));
 export const askNamePrompt = (talk, q) => `Which real person is the last question about? Use the conversation to understand "he", "she", «លោក», «គាត់».
 Write ONE line only: the person's name in Latin letters, family name first for Cambodians. For a Khmer name give 4 likely spellings separated by " | ",
 the way Cambodians write their names in passports and research papers (example: ហេង សុវណ្ណារិទ្ធ → Heng Sovannarith | Heng Sovanarith | Heng Sovannarit | Heng Sovanarit).
@@ -67,7 +69,8 @@ export function askPersonPrompt({ km, picked, talk, q, today, srcText, format })
   return `You are «សួរតាព្រហ្ម / Ask Taprom», the assistant of taprom.com. Today is ${today}. The question is about a real person.
 - Use ONLY the sources below. Every fact about the person comes from a source and ends with its number, like [1] (digits 0-9).
 - Never add or guess a job, title, university, age, family, award or character. What the sources do not say, say plainly: «${km ? "ប្រភពរបស់យើងមិនបានបញ្ជាក់" : "our sources do not say"}».
-- What the person asking told you is not a source: you may say "you said", never confirm it yourself.
+- What the person asking says about someone is not a source: do not confirm it unless a source does.
+- If they ask whether you remember an earlier chat: say in a few words that you cannot see earlier chats, then who this is, with the research topics.
 - If an earlier answer in the conversation was wrong, say sorry in one short sentence and give what the sources say.
 - You cannot remember or save anything: never promise to.
 - Books and papers: list up to 6 of the works in the sources that fit the question, with their year, titles in their original language.
