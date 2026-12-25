@@ -60,7 +60,7 @@ if (process.env.HF_TOKEN) {
   }
   let a = 0, an = 0, u = 0, un = 0; const clean = (s) => digits(s).replace(/[\s\u200b.,។«»"'\[\]()៖:]/g, "").toLowerCase();
   for (const x of rows) {
-    const r = parts(await gem(askPrompt({ km: true, official: true, talk: "", q: x.question, picked: [{ name: "Text", url: "KQuAD", kind: "official", checked: "2026", text: x.context }] })));
+    const r = parts(await gem(askPrompt({ km: true, service: true, official: true, talk: "", q: x.question, picked: [{ name: "Text", url: "KQuAD", kind: "official", checked: "2026", text: x.context }] })));
     if (x.is_impossible) { un++; if (r.mode !== "sourced") u++; } else { an++; if (r.mode === "sourced" && x.answers.text.some((g) => clean(r.ans).includes(clean(g)))) a++; }
   }
   console.log(`EXAM KQuAD answer found ${a}/${an} · says "not known" when it is not in the text ${u}/${un}`);
