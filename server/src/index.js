@@ -986,7 +986,7 @@ export function linkedinId(l) {
 }
 export async function linkedinInfo(link, ctx = { waitUntil: (p) => p }, fetcher = fetch) {
   const id = linkedinId(link); if (!id) throw fail("not a LinkedIn post address");
-  const key = new Request(`https://cache.khmerasian/li3/${id[0]}/${id[1]}`), cache = typeof caches !== "undefined" ? caches.default : null;
+  const key = new Request(`https://cache.khmerasian/li4/${id[0]}/${id[1]}`), cache = typeof caches !== "undefined" ? caches.default : null;
   const hit = cache && (await cache.match(key)); if (hit) return new Response(hit.body, hit);
   let code = 0, h = "";
   try { const r = await fetcher(`https://www.linkedin.com/embed/feed/update/urn:li:${id[0]}:${id[1]}`, { headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36", "Accept-Language": "en" } });
@@ -996,8 +996,14 @@ export async function linkedinInfo(link, ctx = { waitUntil: (p) => p }, fetcher 
   const imgs = (a.match(/data-test-id="feed-images-content__list-item"/g) || []).length;
   const img = imgs === 1 ? unent((a.slice(a.indexOf("feed-images-content__list-item")).match(/data-delayed-url="(https:\/\/media\.licdn\.com\/[^"]+)"/) || [])[1] || "") : "";
   const kind = !a ? null : /data-test-id="feed-reshare-content"/.test(a) ? "reshare" : imgs ? "image" : /data-test-id="article-content"/.test(a) ? "article"
-    : /<iframe/.test(a) ? "document" : /<video|video|document|poll/i.test(a.replace(/<p[^>]*commentary"[\s\S]*?<\/p>/g, "")) ? "other" : "text";
-  const res = json({ code, gone: code === 404 || code === 410, ok: !!a, kind, words, imgs, img: img || null }, 200, { "Cache-Control": `public, max-age=${a ? 21600 : 600}` });
+    : /<iframe/.test(a) ? "document" : /data-test-id="feed-native-video-content"/.test(a) ? "video" : /<video|video|document|poll/i.test(a.replace(/<p[^>]*commentary"[\s\S]*?<\/p>/g, "")) ? "other" : "text";
+  // 25 Dec (Mak: one template for LinkedIn): what else decides the height — a video's shape, a link's title and picture, and what a
+  // re-shared post holds. `own` = the person who re-shared wrote words too.
+  const inner = kind !== "reshare" ? null : imgs ? "image" : /data-test-id="article-content"/.test(a) ? "article" : /<iframe/.test(a) ? "document" : /data-test-id="feed-native-video-content"/.test(a) ? "video" : "text";
+  const ratio = +((a.match(/data-aspect-ratio="([\d.]+)"/) || [])[1] || 0) || null, plain = (x) => unent(String(x || "").replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim().slice(0, 300);
+  const title = plain((a.match(/data-test-id="article-content__title"[^>]*>([\s\S]*?)<\/span>/) || [])[1]) || null, sub = plain((a.match(/data-test-id="article-content__subtitle"[^>]*>([\s\S]*?)<\/(?:p|span|h\d)>/) || [])[1]) || null;
+  const art = (kind === "article" || inner === "article") ? unent((a.slice(a.indexOf('data-test-id="article-content"')).match(/data-delayed-url="(https:\/\/media\.licdn\.com\/[^"]+)"/) || [])[1] || "") : "";
+  const res = json({ code, gone: code === 404 || code === 410, ok: !!a, kind, words, imgs, img: img || art || null, inner, own: kind === "reshare" ? /data-test-id="main-feed-activity-embed-card__commentary"/.test(a) : undefined, ratio, title, sub }, 200, { "Cache-Control": `public, max-age=${a ? 21600 : 600}` });
   if (cache) ctx.waitUntil(cache.put(key, res.clone()));
   return res;
 }
