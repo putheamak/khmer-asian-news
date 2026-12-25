@@ -1669,7 +1669,7 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Ask starts on a FREE Google key: secret `GEMINI_FREE_KEY`, project `taprom-ask-free`, no billing. Never link billing to it; never fall back to the paid key.
   The radar keeps the paid key `GEMINI_API_KEY`. When the free questions of the day are used up, Ask says so (Google counts again at 15:00 Cambodia).
 - Tell Mak the estimated cost BEFORE any test above a few cents. Ask exams run with `free = yes` (0 $, but they use the day's free questions).
-- STATE: built and tested on branch `ask-free`, NOT live; waits for Mak's yes. To publish: merge into main; server.yml puts the key on the server.
+- STATE: live since 26 Dec (Mak's yes, 01:22). server.yml puts the key on the server at each deploy. `/api/ask/health` shows `free: true` and the model.
 - Measured on the free key: light model gemini-3.5-flash-lite 42/46 general, 43/44 services, first words 1.7 s, weaker Khmer (sometimes Thai or
   Burmese letters). The better Flash models can hang (137 s), so 5 s limit, then the light one.
 - Before Ask opens to readers: decide again (Google may read free questions; readers in the EU, UK and Switzerland need the paid service).

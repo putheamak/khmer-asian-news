@@ -3137,10 +3137,10 @@ async function askHealth(env) {
   if (!ASKOK || Date.now() - ASKOK.at > 5 * 60e3) {
     ASKOK = { at: Date.now(), ok: false };
     const h = askKey(env) ? await askStream(env, "Reply with the word ok.", false) : { err: "no key" };
-    ASKOK.ok = !h.err; ASKOK.why = h.err || "";
+    ASKOK.ok = !h.err; ASKOK.why = h.err || ""; ASKOK.model = h.model || "";
     if (!h.err) await h.r.text();
   }
-  return json({ ok: ASKOK.ok, why: ASKOK.why, seconds_ago: Math.round((Date.now() - ASKOK.at) / 1000) });
+  return json({ ok: ASKOK.ok, why: ASKOK.why, free: !!env.GEMINI_FREE_KEY, model: ASKOK.model, seconds_ago: Math.round((Date.now() - ASKOK.at) / 1000) });
 }
 async function askLog(env, me) {                         // the editor: recent questions, the unanswered ones first
   if (!isEditor(me, env)) throw fail("editors only", 403);
