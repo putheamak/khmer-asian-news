@@ -1,16 +1,16 @@
 # Khmer-Asian News — notes for Claude
 
 - **Start of every session: read `RULES.md` (Mak's rules) and the newest `HANDOVER-*.md` before doing anything.**
-  Newest: `HANDOVER-2026-12-23.md` (20–23 Dec: Phsar Thmei, «សួរតាព្រហ្ម», Bayon Skills/courses, phone bar, what waits for Mak),
-  then `HANDOVER-2026-12-20.md`, `HANDOVER-2026-12-17.md`.
+  Newest: `HANDOVER-2026-12-25.md` (23–25 Dec: smooth pages, LinkedIn, Phsar offers/management/order invoice, Moderation → Phsar requests,
+  what waits for Mak), then `HANDOVER-2026-12-23.md`, `HANDOVER-2026-12-20.md`.
   Add every new rule Mak gives to `RULES.md` in the same session. Never undo a rule without asking Mak.
-  Follow the "Lessons of 5 Dec 2026" in RULES.md: stories live on time, new looks new, no excuses, prove before
+  Follow the "Lessons of 5 Dec 2026" and "Lessons of 23–25 Dec" in RULES.md: stories live on time, new looks new, no excuses, prove before
   saying "published".
   To see the LIVE site as a reader does (embeds included): run the "Site screenshots (read only)" workflow, then
   `git clone -b site-shots` the screenshots (the sandbox cannot open the site or Facebook itself).
 
 - Khmer-lens Southeast Asia news, Khmer first, English second. Owner/editor: Mak (putheamak).
-- Current stage: radar only (no AI). The newsroom (writer, website, channels) comes later, copied from
+- Current stage (25 Dec): live at taprom.com — radar with AI summaries, reader posts, Pages, Bayon, Watch; Phsar Thmei and Ask are private tests. First copied from
   putheamak/bang-sport-daily, but this repository never shares data with it.
 - The radar never covers sport (Bang Sport Daily does), party politics, crime, celebrities, betting, or financial tips.
   Readers MAY post sport (topic "កីឡា / Sport", 6 Dec); Cambodian stories from bangsportdaily.com may be linked later.

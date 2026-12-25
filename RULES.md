@@ -1581,3 +1581,12 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - No separate approval of new sellers (it would put small sellers off): every offer is checked anyway, and a seller with nothing shown before is marked
   «អ្នកលក់ថ្មី», with how many of his offers were shown and declined. Mak will review this choice after using it.
 - Checks: tools/local/check_mod_deals.py, server test "24 Dec 23:50".
+
+### 25 Dec 2026 — Lessons of 23–25 Dec (for every session)
+- Test as MAK sees it: signed in as the editor, on his tablet/laptop size, going Home → Phsar → Home. Twice a fix was right for a visitor and wrong for him.
+- "ALL PASS" is not enough: LOOK at the pictures at phone, tablet and computer size (a button once covered the whole Home while the test passed; a photo filled the screen).
+- New CSS names must be unusual (`nav` and `.suask` clashed with the site's own). Nothing that floats may cover the pen, Post or Approve buttons.
+- When Mak sends a video: cut it into frames and measure where it moves BEFORE changing code.
+- When Mak asks "am I right or confused?": check the code, answer honestly first, and build after he says yes.
+- Buyers and sellers read Khmer: an error from the server is always translated on the page.
+- After an earlier fix of ours was incomplete, say so plainly.
