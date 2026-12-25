@@ -47,7 +47,7 @@ class H(http.server.BaseHTTPRequestHandler):
             return f"MODE: sourced\nANSWER:\nThe Central Market (Phsar Thmei) is in Daun Penh district [{wk}]. It was built in 1937 [{wk}].\n{nxt}"
         dr = src(r"^\[(\d+)\] REPORTED: NSSF")
         if dr:
-            return f"MODE: sourced\nANSWER:\nAs reported, 15,600 riel a month [{dr}].\n{nxt}"
+            return f"MODE: sourced\nANSWER:\nAs reported, 15,600 riel a month [{str(dr).translate(str.maketrans("0123456789", "០១២៣៤៥៦៧៨៩"))}].\n{nxt}"
         if note and "office hours" in q:
             return f"MODE: sourced\nANSWER:\nThe passport office is open Monday to Friday [{note}].\n{nxt}"
         if imm and ("visa" in q or "ទិដ្ឋាការ" in q):

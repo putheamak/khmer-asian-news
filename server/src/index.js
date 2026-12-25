@@ -151,7 +151,7 @@ const URL_IN_TEXT = /https?:\/\/|www\.|t\.me\/|\b[a-z0-9-]+\.(?:com|net|org|kh|m
 // RED = clearly against the community rules → frozen at once for the editor. YELLOW = needs a second look → waits for
 // another owner/admin of the same Page (or the editor when one person runs the Page). Everything else is GREEN → live.
 // Free word rules for now (no AI cost); edit these lists to tune them.
-import { ASK_TOP, ASK_OFFICIAL, askTerms, askTopicsOf, askPick, askPrompt, askTopicPrompt, ASK_TOPICS } from "./asklib.js";
+import { ASK_TOP, ASK_OFFICIAL, askTerms, askTopicsOf, askPick, askPrompt, askTopicPrompt, askCites, ASK_TOPICS } from "./asklib.js";
 export const RED_WORDS = [
   // gambling and betting (never on the site)
   "casino", "betting", "sportsbook", "slot game", "online slot", "baccarat", "ភ្នាល់", "កាស៊ីណូ", "ល្បែងស៊ីសង", "បាការ៉ា",
@@ -3010,7 +3010,7 @@ async function askQuestion(req, env, me) {
 
   // citations: the first source cited becomes [1], the next new one [2]… — the same numbers as the list the reader sees
   const order = [];
-  const renum = (txt, keep) => txt.replace(/\[(\d+(?:\s*[,،]\s*\d+)*)\]/g, (m0, list) => {
+  const renum = (txt, keep) => askCites(txt).replace(/\[(\d+(?:\s*[,،]\s*\d+)*)\]/g, (m0, list) => {
     if (!keep) return "";
     const ns = [];
     for (const x of list.split(/\s*[,،]\s*/)) {

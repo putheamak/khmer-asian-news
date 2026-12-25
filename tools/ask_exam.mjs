@@ -3,7 +3,7 @@
 // questions, some without an answer in the text — needs the secret HF_TOKEN of an account that accepted the dataset's conditions.
 // Never writes anything. About $0.05–0.15 a run. Workflow: "Ask exam".
 import fs from "node:fs";
-import { askPick, askPrompt, askTerms, askTopicsOf, askTopicPrompt, ASK_OFFICIAL } from "../server/src/asklib.js";
+import { askPick, askPrompt, askTerms, askTopicsOf, askTopicPrompt, askCites, ASK_OFFICIAL } from "../server/src/asklib.js";
 const KEY = process.env.GEMINI_API_KEY, MODEL = process.env.GEMINI_MODEL || "gemini-3.6-flash";
 const read = (f) => JSON.parse(fs.readFileSync(new URL(f, import.meta.url)));
 const chunks = [];
@@ -29,6 +29,8 @@ async function ask(q) {
   const official = ASK_OFFICIAL.test(q) || askTopicsOf(q).size + more.length > 0, picked = askPick(chunks, q, more);
   const r = parts(await gem(askPrompt({ km: /[\u1780-\u17ff]/.test(q), official, picked, talk: "", q })));
   if (r.mode === "general" && official) r.mode = "none";
+  if (r.mode === "sourced" && !/\[\d/.test(askCites(r.ans))) r.mode = "sourced-without-source";       // the desk would show "not known"
+  if (/[\u1780-\u17ff]/.test(q) && /- (fee|documents|where|time|phone)/i.test(r.ans)) r.mode = "english-labels";
   return { ...r, more };
 }
 const Q = [   // question, figures that must be in the answer

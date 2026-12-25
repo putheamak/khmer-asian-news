@@ -10,8 +10,8 @@ export const ASK_TOPICS = {
   "visa-extend": /(visa|ទិដ្ឋាការ|វីសា|ស្នាក់នៅ).*(exten|renew|overstay|expir|longer|retire|បន្ត|ពន្យារ|ហួស|ផុត|អស់សុពលភាព)|(exten|renew|overstay|expir|stay longer|retire\w*|បន្ត|ពន្យារ|ហួស|ផុត).*(visa|ទិដ្ឋាការ|វីសា)|overstay|\be[bgrs] visa/,
   visa: /\bvisas?\b|e-?visa|ទិដ្ឋាការ|វីសា/,
   passport: /passport|លិខិតឆ្លងដែន|ប៉ាស្ព័រ|ប៉ាស្ប៉័រ|ប៉ាស្ព័|ប៉ាស្ប័រ|ផាសស្ព័រ|ផាសស្ប័រ|ប៉ាស់ស្ព័រ/,
-  "licence-foreigner": /(foreign|expat|tourist|international|convert|exchange|my country|បរទេស).*(driv|licen[cs]e|បើកបរ)|(driv|licen[cs]e|បើកបរ).*(foreign|expat|tourist|international|convert|my country|បរទេស)/,
-  licence: /traffic licen[cs]e?|driv\w* ?(licen[cs]e|test|exam)|licen[cs]e to drive|(motorbike|motorcycle|moto|car) licen[cs]e|បណ្ណបើកបរ|ប្រឡងបើកបរ|លីសង់|បង់បើកបរ|រៀនបើកបរ/,
+  "licence-foreigner": /(foreign|expat|tourist|international|convert|exchange|my country|បរទេស).*(driv|licen[cs]e|បើកបរ|លីសង់)|(driv|licen[cs]e|បើកបរ|លីសង់).*(foreign|expat|tourist|international|convert|my country|បរទេស)/,
+  licence: /traffic licen[cs]e?|driv\w* ?(licen[cs]e|test|exam)|licen[cs]e to drive|(motorbike|motorcycle|moto|car) licen[cs]e|បណ្ណបើកបរ|ប្រឡងបើកបរ|លីសង់|លីសាំង|បង់បើកបរ|រៀនបើកបរ/,
   vehicle: /(car|vehicle|motorbike|motorcycle|moto|tuk).*(regist|plate|owner|tax)|number plate|(regist|plate).*(car|vehicle|moto)|ស្លាកលេខ|បណ្ណសម្គាល់|កាតគ្រី|(ចុះបញ្ជី|ផ្ទេរ).*(រថយន្ត|ឡាន|ម៉ូតូ)/,
   "traffic-fine": /traffic|helmet|red light|speeding|(police|driv|road).*\bfine|\bfine.*(police|driv|road|licen)|ពិន័យ.*(ម៉ូតូ|ឡាន|រថយន្ត|មួក|ចរាចរ|បើកបរ|ទូរស័ព្ទ)|ចរាចរណ៍|មួកសុវត្ថិភាព|មួកការពារ|(ម៉ូតូ|ឡាន|មួក|បើកបរ).*(ពិន័យ|ផាក)/,
   birth: /birth|newborn|born|សំបុត្រកំណើត|កំណើត.*(កូន|ទារក|ចុះ)|កូន.*(ទើបកើត|កើត)|បញ្ជាក់កំណើត/,
@@ -34,6 +34,8 @@ land = land or house: title, buying, transfer tax; tax = business tax; business 
 none = anything else, or not a service (history, news, places, general knowledge, divorce, courts).
 Question: ${JSON.stringify(String(q).slice(0, 300))}
 Reply with JSON only: {"service":"<one word from the list>"}`;
+// 25 Dec: the exam showed the AI sometimes writes its source as [១]: the same source as [1]
+export const askCites = (t) => t.replace(/\[[\d០-៩\s,،]+\]/g, (x) => x.replace(/[០-៩]/g, (d) => "០១២៣៤៥៦៧៨៩".indexOf(d)));
 export function askTopicsOf(text) {
   const t = askNorm(text).replace(/\s+/g, " "), out = new Set();
   for (const [k, rx] of Object.entries(ASK_TOPICS)) if (rx.test(t)) out.add(k);
@@ -79,7 +81,7 @@ export function askPrompt({ km, official, picked, talk, q }) {
 Official question (visa, passport, permits, fees, tax, law, documents, registration…): ${official ? "YES" : "no"}
 
 How to answer:
-- If the numbered sources answer the question: MODE sourced. Use only the sources and put the source number after each fact, like [1].
+- If the numbered sources answer the question: MODE sourced. Use only the sources and put the source number after each fact, like [1] (always 0-9, never Khmer digits, in the brackets).
   Wikipedia sources are only for places, history and general facts — never for fees, documents, deadlines or procedures.
   Sources marked PUBLICATION are only short summaries of a report: say what it found and its year, say that details are in the report
   itself, and never add figures that are not in the summary. Never use them for fees, documents, deadlines or procedures.
@@ -95,8 +97,8 @@ How to answer:
 - Party politics, elections, crime cases, celebrities' private lives, betting or lottery, medical treatment or doses: MODE refused,
   and say kindly that this desk does not cover that topic.
 Write in ${km ? "plain, polite, everyday Khmer" : "the language of the question"}. Talk like a helpful person at a desk: the answer first, no introduction.
-Short — at most 8 sentences. For a procedure use short lines, only those the sources can fill, each starting with "- ":
-fee, documents, where, time, phone or website. No other formatting: no headings, no bold, no tables.
+Short — at most 8 sentences. For a procedure use short lines, only those the sources can fill, each starting with "- " and a label:
+${km ? "ថ្លៃសេវា៖, ឯកសារ៖, កន្លែងធ្វើ៖, រយៈពេល៖, សាកសួរ៖ (never English labels)" : "Fee:, Documents:, Where:, Time:, Contact:"}. No other formatting: no headings, no bold, no tables.
 For official procedures, end with one short line: rules can change, confirm with the office.
 Then suggest 3 short, useful next questions the person may want to ask, in the same language.
 
