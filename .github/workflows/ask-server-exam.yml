@@ -15,7 +15,7 @@ jobs:
         run: |
           (cd docs && python3 -m http.server 8790 --bind 127.0.0.1 >/dev/null 2>&1 &)
           for ref in $REFS; do
-            rm -rf /tmp/w && git worktree prune && git worktree add -f /tmp/w "$(git rev-parse "origin/$ref" 2>/dev/null || git rev-parse "$ref")" >/dev/null 2>&1
+            rm -rf /tmp/w && git worktree prune && git worktree add -f /tmp/w "$(git rev-parse -q --verify "origin/$ref" || git rev-parse "$ref")" >/dev/null 2>&1
             cd /tmp/w/server && (npm ci >/dev/null 2>&1 || true)
             printf 'TELEGRAM_BOT_TOKEN=123456:TESTTOKEN\nEDITOR_TG_IDS=1001\nGEMINI_API_KEY=%s\nASK_SITE=http://127.0.0.1:8790/\n' "$GEMINI_API_KEY" > .dev.vars
             npx --yes wrangler d1 execute khmerasian --local --file=schema.sql >/dev/null 2>&1
