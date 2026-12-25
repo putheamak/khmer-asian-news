@@ -634,7 +634,6 @@ body.noscroll{overflow:hidden}
 .bottom .ni{justify-content:center;padding:10px}.bottom .ni span{display:none}
 .bottom .ni{flex-direction:column;gap:2px;padding:6px 2px 5px;min-height:54px;text-decoration:none;color:inherit}.bottom>.ni>.bl{display:block;font-size:10.5px;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bottom .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.bottom .ni[aria-current=true] .bl{font-weight:700}
 body:has(#bmore:not([hidden])) .fab{display:none}
-.bmore a.ni{white-space:nowrap}.bmore .ni svg.ic{margin:0}
 .bottom{position:fixed}.bmore{position:absolute;right:8px;bottom:calc(100% + 8px);background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.35);padding:6px;display:flex;flex-direction:column;min-width:210px}.bmore[hidden]{display:none}.bottom .bmore .ni{justify-content:flex-start;padding:10px 14px;flex-direction:row;gap:12px;min-height:44px}.bottom .bmore .ni span{display:inline}
 .mlang{display:flex}.post{grid-template-columns:40px minmax(0,1fr)}.av{width:40px;height:40px}}
 @media(min-width:861px){.mlang{display:none}}
@@ -2757,7 +2756,6 @@ function render2(){
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
  try{paintRunCount()}catch(e){}   // 21 Dec: the tab title follows the language
 const ICO_PHSAR=`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.6v2.2"/><path d="M10.9 4.6h2.2"/><path d="M6.5 12.5a5.5 5.5 0 0 1 11 0"/><path d="M12 7v5.5M9.3 7.7l1 4.8M14.7 7.7l-1 4.8"/><path d="M6.5 12.5h11"/><path d="M6.5 12.5v7M17.5 12.5v7"/><path d="M6.5 14.6H3.8l-1.2 4.9M17.5 14.6h2.7l1.2 4.9"/><path d="M10.8 19.5v-2.6h2.4v2.6"/><path d="M2 19.5h20"/></svg>`;   // 23 Dec (Mak): Phsar Thmei — the Central Market: ribbed dome, lantern, two low wings
-const ICO_PUB=`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.2C10 4.6 7 4 3 4.2v14.6c4-.2 7 .4 9 2 2-1.6 5-2.2 9-2V4.2c-4-.2-7 .4-9 2z"/><path d="M12 6.2v14.6"/><path d="M6 8.4c1.4 0 2.5.2 3.4.6M6 12c1.4 0 2.5.2 3.4.6M18 8.4c-1.4 0-2.5.2-3.4.6M18 12c-1.4 0-2.5.2-3.4.6"/></svg>`;   // 25 Dec: an open book
 const ICO_MUSEUM=`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1.4v2.4"/><path d="M11.2 3.8h1.6"/><path d="M7.6 11 12 3.8 16.4 11"/><path d="M7.6 11l-1-.8M16.4 11l1-.8"/><path d="M2.4 13.4 5.6 9l2.6 2.6M21.6 13.4 18.4 9l-2.6 2.6"/><path d="M2.4 13.4l-.8-.9M21.6 13.4l.8-.9"/><path d="M4 13.4V20h16v-6.6"/><path d="M4 13.4h16"/><path d="M7.2 13.4V20M16.8 13.4V20"/><path d="M10.3 20v-3.2a1.7 1.7 0 0 1 3.4 0V20"/><path d="M1.8 20.5h20.4"/></svg>`;   // 23 Dec (Mak): Ask Taprom — the National Museum: central spire gable between two side gables
  const items=["home","talk","watch","feeds","bayon","trips","saved"].concat(owner||(ME&&ME.editor)?["mod"]:[]);
  const nav=items.map(k=>`<button class="ni" data-view="${k}" aria-current="${view===k&&!thread}">${svg(k)}<span>${esc(t(k))}</span>${k==="mod"?modBadge():""}</button>`).join("");
@@ -2765,8 +2763,7 @@ const ICO_MUSEUM=`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="curren
  const phsarL=lang==="km"?"ផ្សារថ្មី":"Phsar Thmei",askL=lang==="km"?"សួរតាព្រហ្ម":"Ask Taprom";
  const dealsNav=ME&&ME.editor?`<a class="ni" href="/deals/" style="text-decoration:none;color:inherit" aria-label="${phsarL}">${ICO_PHSAR}<span>${phsarL}</span></a>`:"";   // 21 Dec: private test, editors only
  const askNav=ME&&ME.editor?`<a class="ni" href="/ask/" style="text-decoration:none;color:inherit" aria-label="${askL}">${ICO_MUSEUM}<span>${askL} 🔒</span></a>`:"";   // 22 Dec (Mak): private AI desk
- const pubL=lang==="km"?"ឯកសារកម្ពុជា":"Cambodia Publications",pubNav=ME&&ME.editor?`<a class="ni" href="/publications/" style="text-decoration:none;color:inherit" aria-label="${pubL}">${ICO_PUB}<span>${pubL} 🔒</span></a>`:"";   // 25 Dec (Mak): private
- document.getElementById("navItems").innerHTML=nav+dealsNav+askNav+pubNav+`<button class="newpost" data-a="newpost" aria-label="${esc(t("pNewPost"))}">${ic("write")}<span>${esc(t("pNewPost"))}</span></button>`;
+ document.getElementById("navItems").innerHTML=nav+dealsNav+askNav+`<button class="newpost" data-a="newpost" aria-label="${esc(t("pNewPost"))}">${ic("write")}<span>${esc(t("pNewPost"))}</span></button>`;
  // phone bottom bar: readers keep their 7 buttons; editors get Phsar Thmei and Ask there too (22 Dec 21:52, Mak), with the
  // rest under «ច្រើនទៀត» so every button stays big enough to tap
  // 23 Dec (Mak approved): labelled phone buttons for everyone — readers: home, news, watch, Bayon, saved + «ច្រើនទៀត»
@@ -2777,7 +2774,7 @@ const ICO_MUSEUM=`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="curren
   document.getElementById("bottom").innerHTML=main.map(k=>`<button class="ni" data-view="${k}" aria-label="${esc(t(k))}" aria-current="${view===k&&!thread}">${svg(k)}${lab(t(k),SH[k])}</button>`).join("")+
    (ed?`<a class="ni" href="/deals/" aria-label="${phsarL}">${ICO_PHSAR}${lab(phsarL,SH.phsar)}</a><a class="ni" href="/ask/" aria-label="${askL}">${ICO_MUSEUM}${lab(askL,SH.ask)}</a>`:"")+
    `<button class="ni" data-a="bmore" aria-label="${SH.more}" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>${lab(SH.more,SH.more)}${ed?modBadge():""}</button>`+
-   `<div class="bmore" id="bmore" hidden>${more.map(k=>`<button class="ni" data-view="${k}" aria-current="${view===k&&!thread}">${svg(k)}<span>${esc(t(k))}</span>${k==="mod"?modBadge():""}</button>`).join("")}${pubNav}</div>`}
+   `<div class="bmore" id="bmore" hidden>${more.map(k=>`<button class="ni" data-view="${k}" aria-current="${view===k&&!thread}">${svg(k)}<span>${esc(t(k))}</span>${k==="mod"?modBadge():""}</button>`).join("")}</div>`}
  if(!document.getElementById("fab"))document.body.insertAdjacentHTML("beforeend",`<button class="fab" id="fab" data-a="newpost" aria-label="${esc(t("pNewPost"))}">${ic("write")}</button>`);document.getElementById("fab").setAttribute("aria-label",t("pNewPost"));
  const col=document.getElementById("col");
  if(thread&&UPM[thread]){const a=UPM[thread];

@@ -11,6 +11,7 @@ def test_every_entry_is_complete():
     ids = [p["id"] for p in D["items"]]
     assert len(ids) == len(set(ids)) and all(re.fullmatch(r"[a-z0-9-]{3,60}", i) for i in ids)
     for p in D["items"]:
+        assert re.search("[\u1780-\u17ff]", p.get("title_km", "")), p["id"]      # 25 Dec (Mak): a Khmer title in the Khmer version
         assert p["title"] and p["authors"] and p["publisher"] and p["topic"] in D["topics"], p["id"]
         assert p["level"] in ("official", "institution", "peer") and p["langs"], p["id"]
         assert re.fullmatch(r"20\d\d(-\d\d(-\d\d)?)?", p["date"]) and re.fullmatch(r"20\d\d-\d\d-\d\d", p["checked"]), p["id"]

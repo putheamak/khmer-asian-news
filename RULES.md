@@ -1630,3 +1630,9 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - A summary is «រង់ចាំពិនិត្យ» until Mak marks it checked or corrects it; his words then replace ours, also in Ask.
 - Ask may point to a publication, but only with what its summary says; never for fees, documents, deadlines or procedures.
 - Later, not started: grants, consultancies and tenders (own tabs). LinkedIn is never read automatically.
+- 25 Dec, 18:23 (Mak): in the Khmer version the TITLE is in Khmer too, with the original title under it; citations keep the original title. Our own
+  translation is marked (`title_km_ours`). In the menus there is ONLY «សួរតាព្រហ្ម»; publications are the second tab inside it.
+- The household number of CSES 2025–26: 12,348 selected, 12,338 interviewed (English report, p. 17). Any figure an editor questions is looked up
+  in the report itself: workflow "Facebook box probe", video = `pub-find`, words = `<entry id> <words>`.
+- CADT-IDRI datasets (checked 25 Dec): KQuAD is CC BY 4.0, needs a sign-in; KhmerEduDoc is CC BY-NC (not for a business). See the advice to Mak:
+  use KQuAD as an exam for Ask, do not train a model of our own.
