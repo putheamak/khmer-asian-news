@@ -7,7 +7,6 @@ const chunks = [];
 for (const d of read("../docs/ask-library.json").docs) for (const t of d.chunks) chunks.push({ name: d.name, url: d.url, kind: d.kind, topic: d.topic, text: t });
 for (const r of read("../docs/radar-new.json").stories || []) chunks.push({ name: "radar", kind: "news", text: [r.title_km, r.brief_km, r.title_en || r.title, r.brief_en].filter(Boolean).join("\n") });
 for (const d of read("../docs/publications.json").items) chunks.push({ name: d.title, kind: "pub", text: [d.title_km, d.title, d.sum_km, d.sum_en].join("\n") });
-for (const c of chunks) c.terms = m.askTerms(c.text + " " + c.name);
 const about = (c, t) => (c.topic ? c.topic === t : c.kind === "note" && askTopicsOf(c.name).has(t));
 let one = 0, any = 0; const Q = process.argv[3] ? JSON.parse(fs.readFileSync(process.argv[3])) : read("ask_questions.json");
 for (const [t, q] of Q) {

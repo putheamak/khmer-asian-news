@@ -151,7 +151,7 @@ const URL_IN_TEXT = /https?:\/\/|www\.|t\.me\/|\b[a-z0-9-]+\.(?:com|net|org|kh|m
 // RED = clearly against the community rules → frozen at once for the editor. YELLOW = needs a second look → waits for
 // another owner/admin of the same Page (or the editor when one person runs the Page). Everything else is GREEN → live.
 // Free word rules for now (no AI cost); edit these lists to tune them.
-import { ASK_TOP, ASK_OFFICIAL, askTerms, askTopicsOf, askPick, askPrompt, askTopicPrompt, askCites, ASK_TOPICS } from "./asklib.js";
+import { ASK_OFFICIAL, ASK_MAKE, ASK_SMALL, ASK_NEWS, askCore, askTopicsOf, askPick, askPrompt, askCites } from "./asklib.js";
 export const RED_WORDS = [
   // gambling and betting (never on the site)
   "casino", "betting", "sportsbook", "slot game", "online slot", "baccarat", "ភ្នាល់", "កាស៊ីណូ", "ល្បែងស៊ីសង", "បាការ៉ា",
@@ -348,6 +348,7 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   if (m === "POST" && (mm = p.match(/^\/api\/deals\/(\d{1,9})\/tap$/))) return dealTap(req, env, +mm[1]);   // 24 Dec
   if (m === "GET" && p === "/api/maplink" && me) return mapLink(url.searchParams.get("url"));
   if (m === "POST" && p === "/api/ask") return askQuestion(req, env, me);          // 22 Dec: «សួរតាព្រហ្ម» (editors only first)
+  if (m === "GET" && p === "/api/ask/health") return askHealth(env);
   if (m === "GET" && p === "/api/ask/log") return askLog(env, me);
   if (p === "/api/pubs" || /^\/api\/pubs\/[a-z0-9-]{3,60}$/.test(p)) return pubMarks(req, env, me, m, p.split("/")[3] || "");   // 25 Dec: Cambodia Publications
   if (p === "/api/ask/notes" || /^\/api\/ask\/notes\/\d+$/.test(p)) return askNotes(req, env, me, m, +(p.split("/")[4] || 0));
@@ -2869,7 +2870,7 @@ async function askLibrary(env) {
     for (const c of d.chunks || []) chunks.push({ name: d.name, url: d.url, checked: d.checked, kind: d.kind || "official", topic: d.topic, level: d.level, text: c });
   for (const r of radar?.stories || []) {
     const text = [r.title_km, r.brief_km, r.title_en || r.title, r.brief_en].filter(Boolean).join("\n");
-    if (text) chunks.push({ name: "តាព្រហ្ម · Taprom radar", url: site + "s/" + r.key, checked: (r.published || r.latest || "").slice(0, 10), kind: "news", text });
+    if (text) chunks.push({ name: "តាព្រហ្ម · Taprom radar", url: site + "s/" + r.key, checked: (r.published || r.latest || "").slice(0, 10), kind: "news", text, at: r.published || r.latest || "" });
   }
   for (const d of pubs?.items || []) {                      // 25 Dec: publications — our summary only, so an answer points to the report
     const k = marks[d.id] || {};
@@ -2877,7 +2878,6 @@ async function askLibrary(env) {
     const text = [d.title_km, d.title, `${(d.authors || []).join(", ")} · ${d.publisher} · ${d.date}`, k.sum_km || d.sum_km, k.sum_en || d.sum_en].filter(Boolean).join("\n");
     chunks.push({ name: `${d.title.slice(0, 110)} (${d.publisher.split(/[,(]/)[0].trim()}, ${d.date.slice(0, 4)})`, url: d.url, checked: d.checked, kind: "pub", text });
   }
-  for (const c of chunks) c.terms = askTerms(c.text + " " + c.name);
   ASKLIB = { at: Date.now(), chunks };
   return chunks;
 }
@@ -2887,7 +2887,7 @@ async function askWiki(env, q, km) {
   const out = [], langs = km ? ["km", "en"] : ["en"];
   const latin = (q.match(/[A-Za-z][A-Za-z0-9'-]+/g) || []).join(" ");
   await Promise.all(langs.map(async (lg) => {
-    const term = lg === "en" && km ? latin : q;
+    const term = lg === "en" && km ? latin : km ? askCore(q) : q.replace(/^(what|who|where|when|why|how|which)\b( (is|are|was|were|did|do|does|to|can))?( the)?/i, "").replace(/[?!.]/g, " ").trim();   // the subject, not the whole sentence
     if (!term || term.length < 3) return;
     const base = env.WIKI_BASE ? `${env.WIKI_BASE}${lg}/w/api.php` : `https://${lg}.wikipedia.org/w/api.php`;
     const u = `${base}?action=query&generator=search&gsrsearch=${encodeURIComponent(term)}&gsrlimit=2&prop=extracts%7Cinfo&inprop=url&explaintext=1&exchars=2500&format=json&origin=*`;
@@ -2905,25 +2905,9 @@ async function askWiki(env, q, km) {
 }
 // 22 Dec 20:39 (Mak chose): official matters (visa, passport, fees, tax, law…) are answered ONLY from checked sources;
 // other questions without a source get a GENERAL AI answer, clearly marked «មិនបានត្រួតពិនិត្យ».
-async function askGemini(env, prompt) {
-  for (const model of [env.GEMINI_MODEL || "gemini-3.6-flash", "gemini-2.5-flash"]) {
-    try {
-      const gen = { temperature: 0.2, responseMimeType: "application/json",
-        thinkingConfig: model.startsWith("gemini-3") ? { thinkingLevel: "low" } : { thinkingBudget: 0 } };
-      const r = await fetch(`${env.GEMINI_BASE || "https://generativelanguage.googleapis.com"}/v1beta/models/${model}:generateContent`, { method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
-        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: gen }) });
-      if (!r.ok) continue;
-      const d = await r.json();
-      return JSON.parse(d?.candidates?.[0]?.content?.parts?.map((x) => x.text || "").join("") || "{}");
-    } catch (e) { console.log("ask gemini", model, e); }
-  }
-  return null;
-}
 async function askNoteChunks(env) {
   const { results } = await env.DB.prepare("SELECT id, title, text, url, checked FROM ask_notes ORDER BY id DESC LIMIT 300").all();
-  return results.map((n) => ({ name: n.title, url: n.url || `ask-note:${n.id}`, checked: n.checked, kind: "note", text: n.title + "\n" + n.text,
-    terms: askTerms(n.title + " " + n.text) }));
+  return results.map((n) => ({ name: n.title, url: n.url || `ask-note:${n.id}`, checked: n.checked, kind: "note", text: n.title + "\n" + n.text }));
 }
 // the drafts waiting for Mak's check (a note with the same title replaces a draft)
 async function askDrafts(env) {
@@ -2952,14 +2936,17 @@ async function askNotes(req, env, me, m, id) {
 async function askStream(env, prompt, stream) {
   // yields text pieces; streamGenerateContent (SSE) for the page, generateContent for tests/fallback
   const base = env.GEMINI_BASE || "https://generativelanguage.googleapis.com";
-  for (const model of [env.GEMINI_MODEL || "gemini-3.6-flash", "gemini-2.5-flash"]) {
-    const gen = { temperature: 0.2, thinkingConfig: model.startsWith("gemini-3") ? { thinkingLevel: "low" } : { thinkingBudget: 0 } };
+  let err = "";
+  for (const model of [env.GEMINI_MODEL || "gemini-3.6-flash", "gemini-3.5-flash-lite"]) {      // the second one when the first is busy (2.5 was retired)
+    const gen = { temperature: 0.4, thinkingConfig: model.startsWith("gemini-3") ? { thinkingLevel: "low" } : { thinkingBudget: 0 } };
     const r = await fetch(`${base}/v1beta/models/${model}:${stream ? "streamGenerateContent?alt=sse" : "generateContent"}`, { method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
       body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: gen }) }).catch(() => null);
     if (r && r.ok) return { r, stream };
+    const why = r ? (await r.text().catch(() => "")).match(/"message":\s*"([^"]{0,120})/)?.[1] || "" : "no connection";
+    err = err || `${r ? r.status : 0} ${why}`; console.log("ask gemini", model, r?.status, why);
   }
-  return null;
+  return { err };                                             // 25 Dec: the reason is kept (Ask was down for hours and said "no information")
 }
 async function* askPieces(h) {
   const piece = (d) => (d?.candidates?.[0]?.content?.parts || []).map((x) => x.text || "").join("");
@@ -2979,34 +2966,46 @@ async function* askPieces(h) {
 }
 async function askQuestion(req, env, me) {
   if (!me) throw fail("sign in first", 401);
-  if (!ASK_PUBLIC && !isEditor(me, env)) throw fail("not open yet", 403);
+  const editor = isEditor(me, env);
+  if (!ASK_PUBLIC && !editor) throw fail("not open yet", 403);
   const b = await req.json().catch(() => ({}));
-  const q = String(b.q || "").replace(/\s+/g, " ").trim();
-  if ([...q].length < 4 || [...q].length > 500) throw fail("please ask in 4 to 500 characters", 400);
+  const q = String(b.q || "").replace(/[ \t]+/g, " ").trim();
+  if ([...q].length < 2 || [...q].length > 1500) throw fail("please ask in 2 to 1500 characters", 400);
   const t0 = now() - 86400;
   const mine = await env.DB.prepare("SELECT COUNT(*) AS n FROM ask_log WHERE user_id = ? AND created > ?").bind(me.id, t0).first();
-  if (!isEditor(me, env) && mine.n >= ASK_PER_USER_DAY) throw fail("you have asked 20 questions today — please come back tomorrow", 429);
+  if (!editor && mine.n >= ASK_PER_USER_DAY) throw fail("you have asked 20 questions today — please come back tomorrow", 429);
   const all = await env.DB.prepare("SELECT COUNT(*) AS n FROM ask_log WHERE created > ?").bind(t0).first();
   if (all.n >= ASK_ALL_DAY) throw fail("the desk is busy today — please come back tomorrow", 429);
-  const km = KHMER_RX.test(q);
-  // 22 Dec 21:52: the conversation so far (last 3 turns) — a short follow-up («ឈ្មោះអី?») is understood with the turn before it
-  const hist = (Array.isArray(b.history) ? b.history : []).slice(-6).map((h) => ({ q: String(h?.q || "").slice(0, 300), a: String(h?.a || "").slice(0, 600) })).filter((h) => h.q);
+  const km = KHMER_RX.test(q), today = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+  const hist = (Array.isArray(b.history) ? b.history : []).slice(-6).map((h) => ({ q: String(h?.q || "").slice(0, 400), a: String(h?.a || "").slice(0, 900) })).filter((h) => h.q);
   const prevQ = hist.length ? hist[hist.length - 1].q : "";
+  const make = ASK_MAKE.test(q), small = ASK_SMALL.test(q);
   // a follow-up = very short, or pointing back ("it", "that", «វា», «នោះ»…); a new question stands alone (Angkor Wat ≠ visa)
-  const follow = prevQ && ([...q].length <= 15 || /\b(it|its|that|this|there|they|them|he|she|his|her|those|these)\b|វា|នោះ|នេះ|ហ្នឹង|គាត់|ពួកគេ/i.test(q));
+  const follow = prevQ && !make && !small && ([...q].length <= 15 || /\b(it|its|that|this|there|they|them|he|she|his|her|those|these)\b|វា|នោះ|ហ្នឹង|គាត់|ពួកគេ/i.test(q));
   const findQ = follow ? `${prevQ} ${q}` : q;
-  let official = ASK_OFFICIAL.test(findQ) || askTopicsOf(findQ).size > 0;
-  const talk = hist.length ? "Conversation so far (use it to understand short follow-up questions):\n" + hist.map((h) => `Q: ${h.q}\nA: ${h.a}`).join("\n") + "\n\n" : "";
-  const [lib, wiki, notes, ai] = await Promise.all([askLibrary(env), askWiki(env, findQ, km), askNoteChunks(env),
-    env.GEMINI_API_KEY && !askTopicsOf(findQ).size ? askGemini(env, askTopicPrompt(findQ)).catch(() => null) : null]);
-  const more = ai && Object.hasOwn(ASK_TOPICS, ai.service) ? [ai.service] : [];
-  if (more.length) official = true;
-  // drafts (written by AI from an office's page, not yet checked by Mak) are for editors only, also after Ask opens to readers
-  const editor = isEditor(me, env), picked = askPick(notes.concat(editor ? lib : lib.filter((c) => c.kind !== "draft")), findQ, more).slice(0, ASK_TOP - Math.min(2, wiki.length)).concat(wiki.slice(0, 2));
-  const sorry = km ? "សូមអភ័យទោស យើងខ្ញុំមិនទាន់មានព័ត៌មានដែលបានត្រួតពិនិត្យសម្រាប់សំណួរនេះនៅឡើយទេ។ សូមសួរការិយាល័យផ្លូវការដែលពាក់ព័ន្ធ។ សំណួររបស់អ្នកត្រូវបានកត់ទុក ដើម្បីបន្ថែមព័ត៌មាន។"
+  const talk = hist.length ? "Conversation so far (use it to understand follow-up questions):\n" + hist.map((h) => `Q: ${h.q}\nA: ${h.a}`).join("\n") + "\n\n" : "";
+  const sorry = km ? "សូមអភ័យទោស យើងខ្ញុំមិនទាន់មានព័ត៌មានដែលបានត្រួតពិនិត្យសម្រាប់សំណួរនេះនៅឡើយទេ។ សូមសួរការិយាល័យផ្លូវការដែលពាក់ព័ន្ធ។ សំណួររបស់អ្នកត្រូវបានកត់ទុក ដើម្បីបន្ថែមចម្លើយ។"
     : "Sorry — we do not have checked information for this question yet. Please ask the official office concerned. Your question has been noted so we can add it.";
+  const down = km ? "សូមអភ័យទោស ប្រព័ន្ធ AI មិនដំណើរការមួយភ្លែត។ សំណួររបស់អ្នកមិនមានបញ្ហាទេ សូមសួរម្តងទៀតបន្តិចក្រោយ។"
+    : "Sorry — the AI service is not answering right now. Your question is fine; please ask again in a moment.";
   const wantStream = b.stream === true;
-  const h = env.GEMINI_API_KEY ? await askStream(env, askPrompt({ km, official, picked, talk, q }), wantStream) : null;
+
+  // one round = pick the sources of ONE path, and ask Gemini. `topics` not empty = the official-service path.
+  let service = make || small ? new Set() : askTopicsOf(findQ), official = false, picked = [], h = null;
+  const [lib, notes] = small || make ? [[], []] : await Promise.all([askLibrary(env), askNoteChunks(env)]);
+  const usable = notes.concat(editor ? lib : lib.filter((c) => c.kind !== "draft"));   // drafts (not yet checked by Mak): editors only, also after Ask opens
+  const round = async () => {
+    official = service.size > 0 || (!make && !small && ASK_OFFICIAL.test(findQ));
+    if (service.size) picked = askPick(usable, findQ, service);
+    else if (small || make) picked = [];
+    else {
+      const wiki = await askWiki(env, findQ, km);
+      const news = ASK_NEWS.test(q) ? lib.filter((c) => c.kind === "news").sort((x, y) => (x.at < y.at ? 1 : -1)).slice(0, 5) : [];
+      picked = [...news, ...askPick(usable, findQ, service).filter((c) => !news.includes(c)), ...wiki.slice(0, 2)].slice(0, 6);
+    }
+    h = env.GEMINI_API_KEY ? await askStream(env, askPrompt({ km, service: service.size > 0, official, picked, talk, q, today }), wantStream) : { err: "no key" };
+  };
+  await round();
 
   // citations: the first source cited becomes [1], the next new one [2]… — the same numbers as the list the reader sees
   const order = [];
@@ -3022,59 +3021,83 @@ async function askQuestion(req, env, me) {
     }
     return ns.length ? `[${ns.join(", ")}]` : "";
   });
-  let full = "", mode = "", sent = 0, emitted = "";
+  const MODE = /MODE:\s*(sourced|general|none|refused|chat|service)/i, tidy = (x) => x.replace(/\*\*/g, "");
+  let full = "", sent = 0, emitted = "";
+  // the assistant says "this is an official service" → the same question again, with that service's sources only
+  const switchTo = () => {
+    const m = !service.size && /MODE:\s*service:?\s*([a-z-]+)[^a-z-]/i.exec(full + "\n"), k = m && m[1].toLowerCase();
+    if (!m || !/\n/.test(full.slice(full.search(MODE)) + (h.over ? "\n" : ""))) return false;
+    service = new Set([k]); return true;
+  };
+  const read = async (onPiece) => {
+    if (h.err) return;
+    for await (const p of askPieces(h)) { full += p; if (switchTo()) return "again"; if (onPiece) await onPiece(); }
+    h.over = true; return switchTo() ? "again" : "";
+  };
   const finish = async () => {
-    const md = /MODE:\s*(sourced|general|none|refused)/i.exec(full);
-    mode = (md ? md[1].toLowerCase() : "") || (h ? "none" : "none");
-    let ans = (full.split(/ANSWER:\s*/)[1] || "").split(/\nNEXT:/)[0].trim();
-    const next = ((full.split(/\nNEXT:/)[1] || "").match(/^\s*[-•*]\s*(.+)$/gm) || []).map((x) => x.replace(/^\s*[-•*]\s*/, "").trim()).filter((x) => x.length > 3 && x.length < 140).slice(0, 3);
-    if (mode === "general" && official) mode = "none";                  // never a guess for official matters
+    let mode = (MODE.exec(full)?.[1] || "").toLowerCase(), ans = (full.split(/ANSWER:\s*/)[1] || "").split(/\n\s*NEXT:/)[0].trim();
+    const next = ((full.split(/\n\s*NEXT:/)[1] || "").match(/^\s*[-•*]\s*(.+)$/gm) || []).map((x) => tidy(x.replace(/^\s*[-•*]\s*/, "")).trim()).filter((x) => x.length > 3 && x.length < 140).slice(0, 3);
+    const failed = !!h.err || !ans;
     order.length = 0;
-    ans = renum(ans, mode === "sourced").replace(/[ \t]+([.។,])/g, "$1").trim().slice(0, 3000);
-    const covered = mode === "sourced" && order.length > 0, general = mode === "general";
-    if (!ans || (mode === "none" && !ans)) ans = sorry;
-    if (mode === "sourced" && !covered) mode = "none";
-    const sources = covered ? order.map((c) => ({ name: c.name, url: c.url, checked: c.checked, kind: c.kind, level: c.level })) : [];
+    ans = tidy(renum(ans, mode === "sourced")).replace(/[ \t]+([.។,])/g, "$1").trim().slice(0, 5000);
+    let covered = mode === "sourced" && order.length > 0;
+    if (mode === "sourced" && !covered) mode = service.size ? "none" : "general";
+    // Mak, 22 Dec: no guessed fees or fines in official matters — an amount of money without a source is not shown
+    if (official && !covered && mode !== "refused" && /[$៛]|\b(usd|khr|riels?|dollars?)\b|រៀល|ដុល្លារ/i.test(ans)) { mode = "none"; ans = sorry; }
+    if (failed) { ans = down; mode = "error"; covered = false; }
+    const general = mode === "general", sources = covered ? order.map((c) => ({ name: c.name, url: c.url, checked: c.checked, kind: c.kind, level: c.level })) : [];
     await env.DB.prepare("INSERT INTO ask_log (user_id, q, lang, covered, sources, created) VALUES (?, ?, ?, ?, ?, ?)")
-      .bind(me.id, q, km ? "km" : "en", covered ? 1 : 0, JSON.stringify(general ? ["general"] : sources.map((x) => x.url)), now()).run();
-    return { answer: ans, covered, general, refused: mode === "refused", sources, next: mode === "refused" ? [] : next,
-      left: isEditor(me, env) ? null : ASK_PER_USER_DAY - mine.n - 1 };
+      .bind(me.id, q.slice(0, 500), km ? "km" : "en", covered || mode === "chat" ? 1 : 0, JSON.stringify(failed ? ["error", h.err || "empty"] : general ? ["general"] : mode === "chat" ? ["chat"] : sources.map((x) => x.url)), now()).run();
+    return { answer: ans, covered, general, chat: mode === "chat", refused: mode === "refused", failed, sources, next: mode === "refused" || failed ? [] : next,
+      left: editor ? null : ASK_PER_USER_DAY - mine.n - 1 };
   };
   if (!wantStream) {
-    if (h) for await (const p of askPieces(h)) full += p;
+    if ((await read()) === "again") { full = ""; await round(); await read(); }
     return json(await finish());
   }
   // stream: "data: {"t": text}" while the answer is written, then "data: {"done": true, …}" with sources and next questions
   const ts = new TransformStream(), w = ts.writable.getWriter(), enc = new TextEncoder();
   const send = (o) => w.write(enc.encode(`data: ${JSON.stringify(o)}\n\n`));
+  const show = async () => {
+    const md = MODE.exec(full);
+    if (!md || !/ANSWER:\s*/.test(full)) return;
+    const mode = md[1].toLowerCase();
+    if (official && mode !== "sourced") return;                               // checked at the end (no guessed amounts)
+    let body = full.split(/ANSWER:\s*/)[1];
+    const cut = body.search(/\n\s*N(E(X(T:?)?)?)?$|\n\s*NEXT:/);               // stop before NEXT (also a NEXT still being written)
+    if (cut >= 0) body = body.slice(0, cut);
+    const open = body.lastIndexOf("["), close = body.lastIndexOf("]");
+    if (open > close && body.length - open < 12) body = body.slice(0, open);     // wait for "[12]" to be complete
+    body = body.replace(/\*$/, "");
+    if (body.length <= sent) return;
+    order.length = 0;
+    const shown = tidy(renum(body, mode === "sourced"));
+    if (shown.startsWith(emitted)) { const add = shown.slice(emitted.length); if (add) await send({ t: add }); }
+    else await send({ reset: shown });
+    emitted = shown; sent = body.length;
+  };
   (async () => {
     try {
-      if (h) for await (const p of askPieces(h)) {
-        full += p;
-        const md = /MODE:\s*(sourced|general|none|refused)/i.exec(full);
-        if (!md || !/ANSWER:\s*/.test(full)) continue;
-        if (md[1].toLowerCase() === "general" && official) continue;          // replaced by the "not covered" text at the end
-        let body = full.split(/ANSWER:\s*/)[1];
-        const cut = body.search(/\n\s*N(E(X(T:?)?)?)?$|\nNEXT:/);           // stop before NEXT (also a NEXT still being written)
-        if (cut >= 0) body = body.slice(0, cut);
-        const open = body.lastIndexOf("["), close = body.lastIndexOf("]");
-        if (open > close) body = body.slice(0, open);                          // wait for "[12]" to be complete
-        if (body.length > sent) {
-          order.length = 0;
-          const shown = renum(body, md[1].toLowerCase() === "sourced");
-          if (shown.startsWith(emitted)) { const add = shown.slice(emitted.length); if (add) await send({ t: add }); }
-          else await send({ reset: shown });
-          emitted = shown; sent = body.length;
-        }
-      }
+      if ((await read(show)) === "again") { full = ""; sent = 0; await round(); await read(show); }
       await send({ done: true, ...(await finish()) });
     } catch (e) {
       console.log("ask stream", e);
-      try { await send({ done: true, answer: sorry, covered: false, general: false, sources: [], next: [] }); } catch (x) { /* closed */ }
+      try { await send({ done: true, answer: down, covered: false, general: false, failed: true, sources: [], next: [] }); } catch (x) { /* closed */ }
     }
     try { await w.close(); } catch (e) { /* closed */ }
   })();
   return new Response(ts.readable, { headers: { "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-cache" } });
+}
+// 25 Dec: is Ask able to answer right now? One tiny Gemini call, at most every 5 minutes; no question, no personal data.
+let ASKOK = null;
+async function askHealth(env) {
+  if (!ASKOK || Date.now() - ASKOK.at > 5 * 60e3) {
+    ASKOK = { at: Date.now(), ok: false };
+    const h = env.GEMINI_API_KEY ? await askStream(env, "Reply with the word ok.", false) : { err: "no key" };
+    ASKOK.ok = !h.err; ASKOK.why = h.err || "";
+    if (!h.err) await h.r.text();
+  }
+  return json({ ok: ASKOK.ok, why: ASKOK.why, seconds_ago: Math.round((Date.now() - ASKOK.at) / 1000) });
 }
 async function askLog(env, me) {                         // the editor: recent questions, the unanswered ones first
   if (!isEditor(me, env)) throw fail("editors only", 403);
