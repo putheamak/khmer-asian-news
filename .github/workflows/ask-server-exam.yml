@@ -1,6 +1,6 @@
 name: Ask server exam (reads only)
 # The whole Ask desk with the real Gemini and Wikipedia on a private server inside this job; nothing reaches the live site.
-on: { workflow_dispatch: { inputs: { refs: { description: "server versions to compare", default: "main" }, qfile: { description: "question file", default: "tools/ask_general.json" } } } }
+on: { workflow_dispatch: { inputs: { refs: { description: "server versions to compare", default: "main" }, qfile: { description: "question file", default: "tools/ask_general.json" }, free: { description: "yes = use the free key only (never the paid one)", default: "no" }, model: { description: "Gemini model (free: gemini-3.5-flash-lite)", default: "" } } } }
 permissions: { contents: read }
 jobs:
   exam:
@@ -11,13 +11,22 @@ jobs:
         with: { fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", REFS: "${{ inputs.refs }}", QF: "${{ inputs.qfile }}" }
+      - if: inputs.free == 'yes'      # 26 Dec (Mak: free first): is the free key there, separate, working and really without billing? Never prints the key.
+        env: { K: "${{ secrets.GEMINI_FREE_KEY }}", P: "${{ secrets.GEMINI_API_KEY }}" }
+        run: |
+          [ -n "$K" ] || { echo "ASKFREE the secret GEMINI_FREE_KEY is missing"; exit 1; }
+          [ "$K" != "$P" ] && echo "ASKFREE a different key from the paid one: yes" || { echo "ASKFREE it is the SAME key as GEMINI_API_KEY"; exit 1; }
+          g() { curl -s -o /tmp/o -w '%{http_code}' -H "x-goog-api-key: $K" -H 'Content-Type: application/json' -d "$2" "https://generativelanguage.googleapis.com/v1beta/models/$1:generateContent"; echo " $(jq -r '(.modelVersion // "")+" "+((.error.message // "")|.[0:420]|gsub("\n";" "))' /tmp/o)"; }
+          for m in gemini-3.5-flash-lite gemini-3.6-flash; do echo "ASKFREE $m $(g $m '{"contents":[{"parts":[{"text":"Say ok"}]}]}')"; done
+          echo "ASKFREE Google Search tool (refused = no billing) $(g gemini-3.5-flash-lite '{"contents":[{"parts":[{"text":"Weather in Phnom Penh today?"}]}],"tools":[{"google_search":{}}]}')"
+      - env: { GEMINI_API_KEY: "${{ inputs.free == 'yes' && secrets.GEMINI_FREE_KEY || secrets.GEMINI_API_KEY }}", REFS: "${{ inputs.refs }}", QF: "${{ inputs.qfile }}", MODEL: "${{ inputs.model }}", PACE: "${{ inputs.free == 'yes' && '7' || '0' }}" }
         run: |
           (cd docs && python3 -m http.server 8790 --bind 127.0.0.1 >/dev/null 2>&1 &)
           for ref in $REFS; do
             rm -rf /tmp/w && git worktree prune && git worktree add -f /tmp/w "$(git rev-parse -q --verify "origin/$ref" || git rev-parse "$ref")" >/dev/null 2>&1
             cd /tmp/w/server && (npm ci >/dev/null 2>&1 || true)
             printf 'TELEGRAM_BOT_TOKEN=123456:TESTTOKEN\nEDITOR_TG_IDS=1001\nGEMINI_API_KEY=%s\nASK_SITE=http://127.0.0.1:8790/\n' "$GEMINI_API_KEY" > .dev.vars
+            [ -z "$MODEL" ] || echo "GEMINI_MODEL=$MODEL" >> .dev.vars
             npx --yes wrangler d1 execute khmerasian --local --file=schema.sql >/dev/null 2>&1
             (nohup npx wrangler dev --local --port 8787 > /tmp/wr.log 2>&1 &)
             for i in $(seq 40); do sleep 2; curl -s localhost:8787/api/health >/dev/null && break; done
