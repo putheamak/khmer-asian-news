@@ -1,0 +1,26 @@
+name: Flex test (read only)
+
+# Compares Google's half-price Flex mode with the normal mode on a few real stories (about $0.05-0.10). Publishes and saves nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        description: "How many stories"
+        default: "4"
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          N: ${{ inputs.n }}
+        run: python -u tools/flex_trial.py

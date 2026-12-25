@@ -18,9 +18,11 @@ Needs the GEMINI_API_KEY secret; without it nothing happens. At most `brief: max
 """
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import re
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -261,13 +263,15 @@ def _post(model: str, key: str, prompt: str, task: str = "write", light: bool = 
         gen["thinkingConfig"] = {"thinkingLevel": level} if model.startswith("gemini-3") else {"thinkingBudget": BUDGET_25.get(level, 2048)}
     body = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": gen}
 
-    def send(b: dict) -> dict:
+    def send(b: dict, timeout: float = 60) -> dict:
         req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                                      data=json.dumps(b).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": key})
-        with urllib.request.urlopen(req, timeout=60) as r:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
             return json.loads(r.read())
+    d = _flex(send, body)                            # half price (Mak, 25 Dec); None = use the normal mode
+    flex = d is not None
     try:
-        d = send(body)
+        d = d if flex else send(body)
     except urllib.error.HTTPError as e:
         if e.code != 400 or "thinkingConfig" not in gen:
             raise
@@ -284,7 +288,54 @@ def _post(model: str, key: str, prompt: str, task: str = "write", light: bool = 
     k["calls"] += 1
     k["in"] += t_in
     k["out"] += t_out
+    if flex:                                         # counted apart: these tokens cost half
+        for u_ in (USAGE, k):
+            u_["flex_calls"] = u_.get("flex_calls", 0) + 1
+            u_["flex_in"] = u_.get("flex_in", 0) + t_in
+            u_["flex_out"] = u_.get("flex_out", 0) + t_out
     return json.loads(d["candidates"][0]["content"]["parts"][0]["text"])
+
+
+# Google's "Flex" mode (Mak, 25 Dec): the same model at half price, but slower and sometimes refused. Google never moves a
+# refused call to the normal mode by itself, so we do. Stories must stay on time: a call waits at most `timeout` seconds,
+# and after 2 failed calls in a row, or `max_minutes` of Flex in one run, the rest of the run uses the normal mode.
+FLEX = {"on": False, "timeout": 150, "max_minutes": 15, "spent": 0.0, "fails": 0, "refused": 0, "timeouts": 0}
+
+
+def set_flex(bc: dict) -> None:
+    f = bc.get("flex") or {}
+    FLEX.update(on=f.get("enabled") is True, timeout=f.get("timeout_seconds", 150), max_minutes=f.get("max_minutes", 15))
+
+
+def _flex(send, body: dict) -> dict | None:
+    if not FLEX["on"] or FLEX["fails"] >= 2 or FLEX["spent"] >= FLEX["max_minutes"] * 60:
+        return None
+    t0 = time.monotonic()
+    try:
+        d = send({**body, "service_tier": "flex"}, FLEX["timeout"])
+        FLEX["fails"] = 0
+        return d
+    except urllib.error.HTTPError as e:
+        FLEX["refused"] += 1
+        why = f"HTTP {e.code}"
+    except (OSError, ValueError, http.client.HTTPException) as e:               # no answer in time (Google may still bill it: reported), or cut off
+        FLEX["timeouts"] += 1
+        why = e.__class__.__name__
+    finally:
+        FLEX["spent"] += time.monotonic() - t0
+    FLEX["fails"] += 1
+    log.warning("Flex call failed (%s): using the normal mode%s", why, " for the rest of this run" if FLEX["fails"] >= 2 else "")
+    return None
+
+
+def flex_line() -> str:
+    """One line for the editor's Telegram: how much of this run was half price."""
+    if not FLEX["on"]:
+        return ""
+    line = f"\n   Half price (Flex): {USAGE.get('flex_calls', 0)} of {USAGE['calls']} calls"
+    if FLEX["refused"] or FLEX["timeouts"]:
+        line += f" · {FLEX['refused']} refused, {FLEX['timeouts']} no answer in time → normal mode"
+    return line
 
 
 LIGHT_LEVEL = "low"
@@ -305,10 +356,19 @@ def set_thinking(bc: dict) -> None:
 USAGE = {"calls": 0, "in": 0, "out": 0, "tasks": {}}
 
 
-def cost(cfg: dict, u: dict | None = None) -> float:
+def prices(cfg: dict, day: str | None = None) -> tuple[float, float]:
+    """Price per 1M tokens (in, out) on that day (Cambodia date): config `brief: prices`, the newest one already started."""
+    from datetime import datetime, timedelta, timezone
     bc = cfg.get("brief") or {}
+    day = day or (datetime.now(timezone.utc) + timedelta(hours=7)).date().isoformat()
+    now = [p for p in sorted(bc.get("prices") or [], key=lambda p: str(p["from"])) if str(p["from"]) <= day]
+    return (now[-1]["in"], now[-1]["out"]) if now else (1.50, 7.50)     # unknown = the full price, never too low
+
+
+def cost(cfg: dict, u: dict | None = None, day: str | None = None) -> float:
     u = u or USAGE
-    return u["in"] / 1e6 * bc.get("price_in", 0.75) + u["out"] / 1e6 * bc.get("price_out", 3.75)
+    p_in, p_out = prices(cfg, day)
+    return ((u["in"] - u.get("flex_in", 0) / 2) * p_in + (u["out"] - u.get("flex_out", 0) / 2) * p_out) / 1e6
 
 
 def usage_today(cfg: dict) -> dict:
@@ -318,7 +378,7 @@ def usage_today(cfg: dict) -> dict:
     day = (datetime.now(timezone.utc) + timedelta(hours=7)).date().isoformat()
     log_ = read_json(DATA / "ai_usage.json", {})
     t = log_.get(day) or {"calls": 0, "in": 0, "out": 0, "usd": 0.0, "stories": 0}
-    return {**t, "day": day, "usd": t.get("usd", 0.0) + cost(cfg)}
+    return {**t, "day": day, "usd": t.get("usd", 0.0) + cost(cfg, day=day)}
 
 
 def save_usage(cfg: dict, stories_published: int, report: list | None = None) -> dict:
@@ -328,8 +388,9 @@ def save_usage(cfg: dict, stories_published: int, report: list | None = None) ->
     log_ = read_json(DATA / "ai_usage.json", {})
     old = log_.get(t["day"]) or {"calls": 0, "in": 0, "out": 0, "usd": 0.0, "stories": 0, "runs": 0}
     new = {"calls": old["calls"] + USAGE["calls"], "in": old["in"] + USAGE["in"], "out": old["out"] + USAGE["out"],
-           "usd": round(old.get("usd", 0.0) + cost(cfg), 4), "stories": old.get("stories", 0) + stories_published,
+           "usd": round(old.get("usd", 0.0) + cost(cfg, day=t["day"]), 4), "stories": old.get("stories", 0) + stories_published,
            "runs": old.get("runs", 0) + 1,
+           "flex_calls": old.get("flex_calls", 0) + USAGE.get("flex_calls", 0),   # half-price calls (25 Dec)
            # fact-check record (Mak, 5 Dec): how many summaries passed, failed, needed a rewrite, were checked again
            "passed": old.get("passed", 0) + sum(1 for x in report or [] if x.startswith("✅")),
            "failed": old.get("failed", 0) + sum(1 for x in report or [] if x.startswith("❌")),
@@ -342,7 +403,7 @@ def save_usage(cfg: dict, stories_published: int, report: list | None = None) ->
     write_json(DATA / "ai_usage.json", dict(sorted(log_.items())[-60:]))
     write_json(DATA.parent / "docs" / "ai-usage.json", {"note": "Gemini use by Khmer-Asian News, per day (Cambodia time). "
                "Tokens are the numbers Google returns with every answer (usageMetadata); cost uses the prices in config.yaml.",
-               "price_in": (cfg.get("brief") or {}).get("price_in", 0.75), "price_out": (cfg.get("brief") or {}).get("price_out", 3.75),
+               "price_in": prices(cfg)[0], "price_out": prices(cfg)[1],
                "days": dict(sorted(log_.items())[-60:])})
     return {**new, "day": t["day"]}
 
@@ -441,6 +502,7 @@ def recheck(stories: list[dict], cfg: dict, report: list) -> int:
     key = os.environ.get("GEMINI_API_KEY")
     bc = cfg.get("brief") or {}
     set_thinking(bc)
+    set_flex(bc)
     if not key:
         return 0
     nb = names_block(cfg.get("names") or []) + terms_block(cfg.get("terms") or [])
@@ -472,6 +534,7 @@ def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> in
     key = os.environ.get("GEMINI_API_KEY")
     bc = cfg.get("brief") or {}
     set_thinking(bc)
+    set_flex(bc)
     if not key or bc.get("enabled", True) is False:
         return 0
     models = [bc.get("model", "gemini-3.6-flash")] + list(bc.get("fallback_models", ["gemini-2.5-flash"]))

@@ -32,7 +32,7 @@ fetch("ai-usage.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
  const td=(x,h)=>`<${h?"th":"td"} style="border:1px solid #ddd;padding:6px 8px;text-align:${h?"left":"right"}">${x}</${h?"th":"td"}>`;
  const rows=Object.entries(j.days).reverse().map(([d,v])=>"<tr>"+[d,v.runs||0,v.passed??"–",v.failed??"–",v.rewritten??"–",v.fact_checks??((v.tasks||{}).check||{}).calls??"–",v.calls,(v.in||0).toLocaleString(),(v.out||0).toLocaleString(),"$"+(+v.usd).toFixed(3)].map((x,i)=>i?td(x):`<td style="border:1px solid #ddd;padding:6px 8px">${x}</td>`).join("")+"</tr>");
  document.getElementById("t").innerHTML="<tr>"+c.map(x=>td(x,1)).join("")+"</tr>"+rows.join("");
- document.getElementById("p").textContent=`Price per 1M tokens: $${j.price_in} in / $${j.price_out} out (Gemini 3.6 Flash). "–" = not recorded yet that day.`;
+ document.getElementById("p").textContent=`Price per 1M tokens: $${j.price_in} in / $${j.price_out} out (Gemini 3.6 Flash; half of that for calls made in Google's Flex mode, already counted in the cost). "–" = not recorded yet that day.`;
 }).catch(()=>{document.getElementById("t").innerHTML="<tr><td>No record yet.</td></tr>"});
 </script>
 </main></body></html>
