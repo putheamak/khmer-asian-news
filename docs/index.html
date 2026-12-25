@@ -131,7 +131,7 @@ a.eload{display:block;text-align:center;text-decoration:none}
 .fbx.fbcd:not(.ready) .fbc{opacity:0}
 .fbx.sx-telegram:not(.ready)::after{content:"Telegram …"}.fbx.sx-instagram:not(.ready)::after{content:"Instagram …"}.fbx.sx-x:not(.ready)::after{content:"X …"}.fbx.sx-threads:not(.ready)::after{content:"Threads …"}.fbx.sx-linkedin:not(.ready)::after{content:"LinkedIn …"}
 .nov{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;width:100%;padding:12px 14px;color:var(--mute);font-size:14px}.nov a{color:var(--blue);font-weight:700;min-height:44px;display:inline-flex;align-items:center}.fbx.gone{animation:none!important;background:none!important;min-height:0!important;padding:0}.fbx.gone::after{content:none!important}
-.fbx.sx-tiktok:not(.ready){min-height:min(620px,calc((100vw - 40px) * 16 / 9 + 16px))}.fbx.sx-instagram:not(.ready){min-height:560px}.fbx.sx-telegram:not(.ready){min-height:260px}.fbx.sx-x:not(.ready){min-height:300px}.fbx.sx-threads:not(.ready){min-height:560px}.fbx.sx-linkedin:not(.ready){min-height:640px}.fbx.sx-linkedin.ready{padding:0}
+.fbx.sx-tiktok:not(.ready){min-height:min(620px,calc((100vw - 40px) * 16 / 9 + 16px))}.fbx.sx-instagram:not(.ready){min-height:560px}.fbx.sx-telegram:not(.ready){min-height:260px}.fbx.sx-x:not(.ready){min-height:300px}.fbx.sx-threads:not(.ready){min-height:560px}.fbx.sx-linkedin:not(.ready){min-height:640px}.fbx.sx-linkedin.ready{padding:0}.lis{position:relative;transform-origin:0 0}.fbx .lis iframe{width:100%;height:100%;max-width:none;border:0;border-radius:0;display:block}.lipic{all:unset;position:absolute;height:400px;overflow:hidden;cursor:zoom-in;background:#e9ecf2}.lipic[hidden]{display:none}.lipic i{position:absolute;inset:-30px;background:center/cover;filter:blur(22px);opacity:.55}.lipic img{position:relative;width:100%;height:100%;object-fit:contain;display:block}.lipic span{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:17px;display:grid;place-items:center}.lipic:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}#picv{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.94);display:grid;place-items:center;cursor:zoom-out}#picv img{max-width:100vw;max-height:100dvh;object-fit:contain}
 .sxs{display:flex;justify-content:center;width:100%}.sxs iframe{border:0;display:block;background:transparent;border-radius:10px}
 .sx-tiktok iframe{width:min(100%,340px);aspect-ratio:9/16;height:auto;background:#000}
 .sx-instagram iframe{width:min(100%,400px);height:540px;background:#fff}
@@ -1936,29 +1936,46 @@ function sxSrc(link,plat){let m;const dark=matchMedia("(prefers-color-scheme: da
 const SXT=new Map();   // frame → its box state
 /* LinkedIn (23 Dec 23:29, Mak: his book post showed only an empty "Web" card): LinkedIn's own embed, opened near the screen
    like the other apps. It never tells its height, so the height is worked out from the post's parts (measured live at
-   300–500 px). LinkedIn cuts pictures to 400 px high; a tall picture (a book cover) shows whole in a narrower frame, which
-   is then enlarged. LinkedIn says "gone" → the short line. Parts unknown → a normal frame that scrolls inside. */
+   370–660 px, 25 Dec). LinkedIn says "gone" → the short line. Parts unknown → a normal frame that scrolls inside. */
 const LIQ={};
 function liInfo(l){return LIQ[l]||(LIQ[l]=fetch(API+"/api/li?url="+encodeURIComponent(l)).then(r=>r.ok?r.json():{}).catch(()=>({})))}
 function liShape(u){return !u?Promise.resolve(0):new Promise(r=>{const i=new Image(),t=setTimeout(()=>r(0),5000);i.referrerPolicy="no-referrer";i.onload=()=>{clearTimeout(t);r(i.naturalWidth/i.naturalHeight)};i.onerror=()=>{clearTimeout(t);r(0)};i.src=u})}
-function liTextH(s,w){if(!s)return 0;const d=document.createElement("div");d.style.cssText=`position:absolute;visibility:hidden;left:0;top:0;width:${w}px;font:14px/21px -apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;white-space:pre-wrap;overflow-wrap:break-word`;d.innerHTML=esc(s.trim()).replace(/\u0001/g,"<b>").replace(/\u0002/g,"</b>");document.body.append(d);const h=d.offsetHeight;d.remove();return h}
-// 24 Dec (Mak): the post always fills the whole width of the card, on laptop and tablet too (was: at most 540 px, tall pictures 405 px)
-function liSize(d,r,W){let w=Math.min(W,540);const narrow=()=>w<400;
- if(d.kind==="image"&&d.imgs===1&&r&&400*r<w)w=Math.min(w,Math.max(300,Math.round(400*r)+2));const z=W/w;
- const T=(d.words||[]).reduce((a,x,i)=>a+liTextH(x,w-34-(d.kind==="reshare"&&i===(d.words.length-1)?34:0)),0),bar=narrow()?78:44,top=77+(w<330?24:0);
- const art=(w-2)/1.91+72,med=d.kind==="image"?(d.imgs===1&&r?Math.min(400,(w-2)/r):400):d.kind==="article"?art:d.kind==="reshare"?480:d.kind==="document"?350:d.kind==="text"?0:420;
- return {w,z,h:Math.ceil(top+T+4+med+60+bar+12)}}
+const LIF='-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Fira Sans",Ubuntu,Oxygen,"Oxygen Sans",Cantarell,"Droid Sans","Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Lucida Grande",Helvetica,Arial,sans-serif';   // LinkedIn's own list
+function liTextH(s,w,css){if(!s)return 0;const d=document.createElement("div");d.style.cssText=`position:absolute;visibility:hidden;left:0;top:0;width:${w}px;font:14px/21px ${LIF};letter-spacing:normal;white-space:pre-wrap;overflow-wrap:break-word;${css||""}`;d.innerHTML=esc(s.trim()).replace(/\u0001/g,'<b style="font-weight:600">').replace(/\u0002/g,"</b>");document.body.append(d);const h=d.offsetHeight;d.remove();return h}
+/* 25 Dec (Mak: "making all in 1 template"): EVERY LinkedIn post is drawn at the same size — LinkedIn's words 14 px, Like · Comment ·
+   Share on one row (LinkedIn breaks the row below 370 px, so a narrower phone gets a 370 px frame made a little smaller) — and
+   the box ends where the post ends. Before, tall pictures were zoomed (other word sizes) and videos had a guessed height (empty
+   space). All numbers measured on 30 real posts, 370–660 px (tools/li_measure.py). LinkedIn's own frame line is cut off: the card
+   has one already. LinkedIn cuts a picture at 400 px: a tall one is laid whole into that same place (liPic). */
+function liSize(d,r,W){const w=Math.max(370,W+2),z=(W+2)/w,re=d.kind==="reshare",k=re?d.inner||"other":d.kind,mw=re?w-36:w-2,ws=(d.words||[]).filter(Boolean);
+ const top=(d.org?77:76)+(d.org&&d.name&&liTextH(d.name,w-202,"font-weight:600")>21?24:0);let y=top;
+ if(re){if(d.own&&ws.length>1)y+=liTextH(ws[0],w-34)+4;y+=61+liTextH(ws[ws.length-1],w-68)}else y+=ws.reduce((a,x)=>a+liTextH(x,w-34),0);
+ const cap=x=>Math.min(400,x),v=d.ratio||16/9,my=y+4;
+ if(k==="image")y+=4+(d.imgs===1?cap(r?mw/r:400):360);
+ else if(k==="video")y+=4+mw/(v>1.5?16/9:v>1.15?4/3:v>.9?1:.8)+(d.strip?39:0);
+ else if(k==="article")y+=4+(d.img?cap(r?mw/r:mw/1.91):400)+16+(d.title?liTextH(d.title,mw-32,"font-weight:600;line-height:17.5px"):0)+(d.sub?16:0);
+ else if(k==="document")y+=4+300;else if(k!=="text")y+=4+420;
+ return {w,z,h:y+8+(re?17:0)+96,my,mw}}
 const LIP=new WeakMap();   // open LinkedIn card → its parts, so a new screen size only changes the size
-function liFit(el){const p=LIP.get(el),b=el.querySelector(".fbs"),f=b&&b.querySelector("iframe");if(!f){LIP.delete(el);return}
- const cs=getComputedStyle(el),W=Math.max(200,Math.floor(el.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0))),q=p.d.ok?liSize(p.d,p.r,W):{w:Math.min(W,540),z:W/Math.min(W,540),h:640};
- b.style.width=W+"px";b.style.height=Math.ceil(q.h*q.z)+"px";f.style.width=q.w+"px";f.style.height=q.h+"px";f.style.transform=`scale(${q.z})`}
+function liFit(el){const p=LIP.get(el),b=el.querySelector(".fbs"),s=b&&b.querySelector(".lis");if(!s){LIP.delete(el);return}
+ const cs=getComputedStyle(el),W=Math.max(200,Math.floor(el.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0))),w0=Math.max(370,W+2),q=p.d.ok?liSize(p.d,p.r,W):{w:w0,z:(W+2)/w0,h:640};
+ b.style.width=W+"px";b.style.height=Math.floor((q.h-1)*q.z-1)+"px";s.style.width=q.w+"px";s.style.height=Math.ceil(q.h)+"px";s.style.transform=`translate(-1px,-1px) scale(${q.z})`;
+ // a tall picture: whole, in the place where LinkedIn shows only its middle; a tap opens it large
+ let pic=s.querySelector(".lipic");const tall=p.d.kind==="image"&&p.d.imgs===1&&p.r&&q.mw/p.r>408;
+ if(tall&&!pic){pic=document.createElement("button");pic.className="lipic";pic.dataset.a="picbig";pic.dataset.src=p.d.img;pic.setAttribute("aria-label",t("pFull"));pic.innerHTML=`<i></i><img alt="" referrerpolicy="no-referrer"><span aria-hidden="true">⛶</span>`;pic.querySelector("img").src=p.d.img;pic.querySelector("i").style.backgroundImage=`url("${p.d.img.replace(/["\\\n]/g,"")}")`;s.append(pic)}
+ if(pic){pic.hidden=!tall;if(tall)pic.style.cssText=`top:${q.my}px;left:1px;width:${q.mw}px`}}
+/* the picture alone on the whole screen; a tap, Esc or Back closes it */
+function picClose(){const h=document.getElementById("picv");if(!h)return false;h.remove();document.body.classList.remove("noscroll");return true}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a=picbig]");if(b){e.preventDefault();e.stopImmediatePropagation();picClose();const h=document.createElement("div");h.id="picv";h.innerHTML=`<img alt="" referrerpolicy="no-referrer"><button class="vfsx" aria-label="${lang==="km"?"ត្រឡប់ក្រោយ":"Back"}">${svg("back")}</button>`;h.firstChild.src=b.dataset.src;document.body.append(h);document.body.classList.add("noscroll");return}
+ if(e.target.closest("#picv")){e.preventDefault();e.stopImmediatePropagation();picClose()}},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")picClose()});
 async function liEmbed(el,link){const src=sxSrc(link,"linkedin");if(!src)return;const H=fbHeights()[link];
  el.removeAttribute("data-auto");el.classList.remove("ready");el.classList.add("on");el.dataset.link=link;el.style.minHeight=(H||el.offsetHeight)+"px";el.innerHTML="";
  const d=API?await liInfo(link):{};if(d.gone){embedGone(el,link,"LinkedIn");return}
  const r=await liShape(d.img);if(!el.isConnected)return;
  // the height is known for these kinds: no scrollbar inside the card (a scrollbar also made the words narrower and longer)
- const fixed=d.ok&&/^(image|article|document|text)$/.test(d.kind);
- el.innerHTML=`<div class="fbs sxs" style="display:block;margin:0 auto;overflow:hidden"><iframe src="${esc(src)}" title="LinkedIn"${fixed?' scrolling="no"':""} style="max-width:none;border:0;display:block;transform-origin:0 0" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;LIP.set(el,{d,r});liFit(el);
+ const fixed=d.ok&&/^(image|video|article|document|text)$/.test(d.kind==="reshare"?d.inner||"":d.kind);
+ el.innerHTML=`<div class="fbs sxs" style="display:block;margin:0 auto;overflow:hidden"><div class="lis"><iframe src="${esc(src)}" title="LinkedIn"${fixed?' scrolling="no"':""} allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div>`;LIP.set(el,{d,r});liFit(el);
  let shown=false;const reveal=()=>{if(shown)return;shown=true;liFit(el);el.style.minHeight="";el.classList.add("ready");requestAnimationFrame(()=>{const h=el.offsetHeight;if(h>120)fbHeights(link,h)})};
  el.querySelector("iframe").addEventListener("load",()=>setTimeout(reveal,500));setTimeout(reveal,9000)}
 function sxEmbed(el,link,plat){if(plat==="linkedin")return liEmbed(el,link);const src=sxSrc(link,plat);if(!src)return;const H=fbHeights()[link];
@@ -2942,6 +2959,7 @@ addEventListener("popstate",e=>{
  if(document.querySelector(".trmap.trfull")){trFull(false);return}   // Trips map full screen (its own history step)
  if(CMP){CMP=null;drawComposer();stay();return}   // Back closes the post box first
  // 14 Dec: Back closes every pop-up first (one rule for the whole site): theatre, source card, ⋯ menus
+ if(picClose()){stay();return}   // 25 Dec: the large LinkedIn picture
  {const th=document.getElementById("theatre");if(th&&!th.hidden){theatreClose();stay();return}}
  {const h=document.getElementById("srcHost");if(h&&h.innerHTML){h.innerHTML="";document.body.classList.remove("noscroll");stay();return}}
  {const m=[...document.querySelectorAll(".pmenu:not([hidden])")].filter(x=>x.offsetParent);if(m.length){m.forEach(x=>{x.hidden=true;const b=x.parentElement&&x.parentElement.querySelector("[aria-expanded=true]");if(b)b.setAttribute("aria-expanded","false")});stay();return}}

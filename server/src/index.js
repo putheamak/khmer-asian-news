@@ -1003,7 +1003,11 @@ export async function linkedinInfo(link, ctx = { waitUntil: (p) => p }, fetcher 
   const ratio = +((a.match(/data-aspect-ratio="([\d.]+)"/) || [])[1] || 0) || null, plain = (x) => unent(String(x || "").replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim().slice(0, 300);
   const title = plain((a.match(/data-test-id="article-content__title"[^>]*>([\s\S]*?)<\/span>/) || [])[1]) || null, sub = plain((a.match(/data-test-id="article-content__subtitle"[^>]*>([\s\S]*?)<\/(?:p|span|h\d)>/) || [])[1]) || null;
   const art = (kind === "article" || inner === "article") ? unent((a.slice(a.indexOf('data-test-id="article-content"')).match(/data-delayed-url="(https:\/\/media\.licdn\.com\/[^"]+)"/) || [])[1] || "") : "";
-  const res = json({ code, gone: code === 404 || code === 410, ok: !!a, kind, words, imgs, img: img || art || null, inner, own: kind === "reshare" ? /data-test-id="main-feed-activity-embed-card__commentary"/.test(a) : undefined, ratio, title, sub }, 200, { "Cache-Control": `public, max-age=${a ? 21600 : 600}` });
+  const lock = a.slice(0, Math.max(0, a.search(/data-test-id="[^"]*commentary"/))), org = /\bfollowers?\b/.test(plain(lock.slice(-6000)) + lock.replace(/<[^>]+>/g, " "));
+  const name = org ? (lock.replace(/<!--[\s\S]*?-->/g, "").replace(/<(code|style|script|svg|icon)\b[\s\S]*?<\/\1>/g, "").split(/<[^>]+>/).map((x) => unent(x).trim()).filter(Boolean)[0] || "").slice(0, 120) : null;
+  const vEnd = (kind === "video" || inner === "video") ? a.lastIndexOf("</video>") : -1, vTail = vEnd < 0 ? "" : a.slice(vEnd, a.indexOf('social-actions"', vEnd)).replace(/<(code|style|script)\b[\s\S]*?<\/\1>/g, "").replace(/<[^<>]*$/, "");
+  const strip = plain(vTail) || null;                  // the grey line with a link under some videos
+  const res = json({ org, name, strip, code, gone: code === 404 || code === 410, ok: !!a, kind, words, imgs, img: img || art || null, inner, own: kind === "reshare" ? /data-test-id="main-feed-activity-embed-card__commentary"/.test(a) : undefined, ratio, title, sub }, 200, { "Cache-Control": `public, max-age=${a ? 21600 : 600}` });
   if (cache) ctx.waitUntil(cache.put(key, res.clone()));
   return res;
 }
