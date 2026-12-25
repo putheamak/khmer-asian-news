@@ -511,3 +511,12 @@ CREATE TABLE IF NOT EXISTS ask_notes (
   by_user    INTEGER,
   created    INTEGER NOT NULL
 );
+-- 25 Dec (Mak): «ឯកសារកម្ពុជា / Cambodia Publications» — the editor's own corrections and decisions on an entry of docs/publications.json
+CREATE TABLE IF NOT EXISTS pub_marks (
+  pub        TEXT PRIMARY KEY,
+  state      TEXT NOT NULL DEFAULT 'draft',   -- draft | ok (checked by the editor) | hide
+  sum_km     TEXT,
+  sum_en     TEXT,
+  by_user    INTEGER,
+  updated    INTEGER NOT NULL
+);

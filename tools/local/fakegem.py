@@ -27,6 +27,9 @@ class H(http.server.BaseHTTPRequestHandler):
             return self.send({"query": {"pages": pages}} if pages else {})
         if self.path.startswith("/ask-library.json"): return self.send(LIB)
         if self.path.startswith("/radar-new.json"): return self.send(RADAR)
+        if self.path.startswith("/publications.json"):               # the real list (25 Dec)
+            import pathlib
+            return self.send(json.loads((pathlib.Path(__file__).resolve().parents[2] / "docs/publications.json").read_text(encoding="utf-8")))
         self.send_response(404); self.end_headers()
     def ask23(self, p):
         """23 Dec format: MODE / ANSWER / NEXT (one call)."""

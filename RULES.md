@@ -1617,3 +1617,16 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - 25 Dec 15:42 (Mak: the video post still had a gap): his browser had kept the server's OLD answer (6 hours), so the page still guessed the video's height. The
   page now asks with `v=2`. RULE: when a server answer that browsers keep (/api/li, /api/fb, /api/tt) gets new content, raise its `v=` in the page, and
   test as a RETURNING visitor with the old answer saved, not only with a fresh browser.
+
+### 25 Dec 2026, 17:27 — «ឯកសារកម្ពុជា / Cambodia Publications» (Mak: "Please build private mode")
+- A page of its own, /publications/, and a tab in Ask Taprom: ONE list (docs/publications.json), two doors. **Private: editors only** until Mak
+  says open. (The repository is public, so the list file itself can be read by someone who knows its address; nothing secret goes in it.)
+- An entry is an ADDRESS, never a copy: title, author, publisher, date, topic, language, official link, date the link was checked, and a
+  summary of **3–5 sentences in Khmer and in English**, in our own words, only from the original. Reports are never copied or hosted here.
+- The authors' abstract may be copied word for word ONLY when the licence allows it (CC BY, CC BY-SA): folded, with names, licence and link.
+  Otherwise never. A test guards this.
+- Only sources good enough for public use: official (ministries, NIS), research institutes and international organisations, peer-reviewed
+  journals. Figures that disagree inside one report are left out. Data 5 years old or more is marked «ទិន្នន័យចាស់».
+- A summary is «រង់ចាំពិនិត្យ» until Mak marks it checked or corrects it; his words then replace ours, also in Ask.
+- Ask may point to a publication, but only with what its summary says; never for fees, documents, deadlines or procedures.
+- Later, not started: grants, consultancies and tenders (own tabs). LinkedIn is never read automatically.

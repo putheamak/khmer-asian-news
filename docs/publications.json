@@ -1,0 +1,457 @@
+{
+ "updated": "2026-12-25",
+ "private": true,
+ "topics": {
+  "economy": {
+   "km": "សេដ្ឋកិច្ច និងការងារ",
+   "en": "Economy & jobs"
+  },
+  "agriculture": {
+   "km": "កសិកម្ម និងជលផល",
+   "en": "Agriculture & fisheries"
+  },
+  "education": {
+   "km": "អប់រំ",
+   "en": "Education"
+  },
+  "people": {
+   "km": "ប្រជាជន និងសុខភាព",
+   "en": "People & health"
+  }
+ },
+ "items": [
+  {
+   "id": "wb-ceu-2026-12",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2026-12-08",
+   "title": "Cambodia Economic Update: Growth under Strain – Special Focus: From Preferences to Productivity: Using LDC Graduation to Upgrade Cambodia’s Trade Model",
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099120826110522633",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "របាយការណ៍ប្រចាំឆមាសរបស់ធនាគារពិភពលោក ព្យាករថា កំណើនសេដ្ឋកិច្ចកម្ពុជានឹងថយមកត្រឹម ៣,៥% នៅឆ្នាំ ២០២៦ ពី ៥,៣% នៅឆ្នាំ ២០២៥។ ការនាំចេញពីរោងចក្រនៅតែរឹងមាំ ប៉ុន្តែសេដ្ឋកិច្ចក្នុងស្រុកចុះខ្សោយ ដោយសារថ្លៃថាមពលខ្ពស់ និងឥណទានកើនយឺត។ ផ្នែកពិសេសនិយាយអំពីការត្រៀមខ្លួន ពេលកម្ពុជាចាកចេញពីក្រុមប្រទេសមានការអភិវឌ្ឍតិចតួច (LDC)។ របាយការណ៍ស្នើឱ្យកាត់បន្ថយថ្លៃដើមពាណិជ្ជកម្ម ត្រៀមកម្មករ និងអ្នកនាំចេញ និងភ្ជាប់អាជីវកម្មក្នុងស្រុកទៅនឹងការនាំចេញ។",
+   "sum_en": "The World Bank’s twice-yearly report expects Cambodia’s growth to slow to 3.5% in 2026, from 5.3% in 2025. Factory exports remain strong, but the domestic economy has weakened because of high energy prices and slow credit. The special section looks at preparing for the end of least developed country (LDC) status. It recommends lower trade costs, support for workers and exporters, and closer links between local firms and exports.",
+   "checked": "2026-12-25",
+   "report_no": "218064"
+  },
+  {
+   "id": "cas-2025",
+   "topic": "agriculture",
+   "level": "official",
+   "date": "2026-11",
+   "title": "Cambodia Agriculture Survey 2025: Complete Report",
+   "authors": [
+    "National Institute of Statistics (NIS), Ministry of Planning",
+    "Ministry of Agriculture, Forestry and Fisheries"
+   ],
+   "publisher": "National Institute of Statistics (NIS), Ministry of Planning",
+   "url": "https://nis.gov.kh/en/cambodia-agriculture-survey/",
+   "langs": [
+    "km",
+    "en"
+   ],
+   "sum_km": "អង្កេតកសិកម្មប្រចាំឆ្នាំនេះផ្អែកលើគ្រួសារ ១៥ ៤០៥ និងកសិដ្ឋានធំៗ ៤៧៦។ វាគ្របដណ្តប់ចន្លោះពីខែកក្កដា ២០២៤ ដល់ខែមិថុនា ២០២៥។ កម្ពុជាមានគ្រួសារកសិកម្មប្រមាណ ១,៨៧៥ លានគ្រួសារ ហើយ ៩៤% ក្នុងចំណោមនោះដាំដំណាំ។ របាយការណ៍ពេញលេញមានទិន្នន័យអំពីដំណាំ សត្វចិញ្ចឹម ត្រី កម្លាំងពលកម្ម កម្ចី និងគ្រោះធម្មជាតិតាមតំបន់។",
+   "sum_en": "This yearly farm survey is based on 15,405 households and 476 large farms. It covers July 2024 to June 2025. Cambodia has about 1.875 million farming households, and 94% of them grow crops. The full report has data by region on crops, livestock, fish, labour, loans and natural shocks.",
+   "checked": "2026-12-25",
+   "date_note": "posted",
+   "files": {
+    "km": "https://nis.gov.kh/wp-content/uploads/2026/11/CAS2025_Final-Report_KH.pdf"
+   },
+   "big": "en"
+  },
+  {
+   "id": "cdri-genai-higher-ed-2026",
+   "topic": "education",
+   "level": "institution",
+   "date": "2026-10-27",
+   "title": "After Adoption: Use, Skill and Rules for Generative AI in Cambodian Higher Education",
+   "authors": [
+    "SONG Sopheak",
+    "CHUNLY Sereyvicheth",
+    "SAK Sreynoch",
+    "NOU Sei Hak",
+    "TY Sokun Theary"
+   ],
+   "publisher": "Cambodia Development Resource Institute (CDRI)",
+   "url": "https://cdri.org.kh/publication/after-adoption-use-skill-and-rules-for-generative-ai-in-cambodian-higher-education",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះសួរនិស្សិត ១ ៥១០ នាក់ និងសាស្ត្រាចារ្យ ២៨៥ នាក់ ពីគ្រឹះស្ថានជាង ២០ អំពីការប្រើ AI។ ស្ទើរតែគ្រប់គ្នាធ្លាប់ប្រើ AI ប៉ុន្តែច្បាប់របស់សាលាអំពីការប្រើវា ច្រើនតែមិនទាន់មាន ឬមិនច្បាស់លាស់។ និស្សិតនៅខ្វះចំណេះដឹងអំពីឯកជនភាព និងការវិនិច្ឆ័យថាចម្លើយត្រឹមត្រូវឬអត់។ ថ្លៃប្រើ និងសមត្ថភាពភាសាខ្មែរនៅខ្សោយរបស់ AI គឺជាឧបសគ្គធំ។ អ្នកស្រាវជ្រាវបញ្ជាក់ថា លទ្ធផលនេះមិនតំណាងឱ្យទូទាំងប្រទេសទេ។",
+   "sum_en": "This study asked 1,510 students and 285 lecturers from more than 20 institutions how they use AI. Almost everyone had used it, but school rules about it were often missing or unclear. Students need to know more about privacy and about judging whether an answer is right. Cost and AI’s weak Khmer are major barriers. The researchers note that the results do not represent the whole country.",
+   "checked": "2026-12-25",
+   "doi": "10.64202/rr.202610"
+  },
+  {
+   "id": "cses-2025-26",
+   "topic": "economy",
+   "level": "official",
+   "date": "2026-10",
+   "title": "Report of Cambodia Socio-Economic Survey 2025–2026",
+   "authors": [
+    "National Institute of Statistics (NIS), Ministry of Planning"
+   ],
+   "publisher": "National Institute of Statistics (NIS), Ministry of Planning",
+   "url": "https://nis.gov.kh/en/cambodia-socio-economic-survey/",
+   "langs": [
+    "km",
+    "en"
+   ],
+   "sum_km": "អង្កេតជាតិនេះសួរគ្រួសារចំនួន ១២ ៣៣៨ នៅទូទាំងរាជធានី-ខេត្តទាំង ២៥ អំពីជីវភាពរស់នៅ។ គ្រួសារប្រមាណ ៩៣,៧% មានទឹកផឹកពីប្រភពដែលបានកែលម្អ និង ៩៥,៤% ប្រើអគ្គិសនីសាធារណៈ។ អត្រាអ្នកចេះអក្សរក្នុងចំណោមមនុស្សអាយុចាប់ពី ៦ ឆ្នាំ គឺ ៨៥,៦%។ គ្រួសារ ៣៨,១% នៅមានបំណុលមិនទាន់សង។ ចំណាយធំជាងគេរបស់គ្រួសារគឺ អាហារ ភេសជ្ជៈ និងសម្លៀកបំពាក់ (៣២,៥%)។",
+   "sum_en": "This national survey interviewed 12,338 households in all 25 provinces about how people live. About 93.7% of households have improved drinking water and 95.4% use public electricity. Literacy among people aged 6 and over is 85.6%. Some 38.1% of households have debt still to repay. Food, drinks and clothing take the largest share of spending (32.5%).",
+   "checked": "2026-12-25",
+   "files": {
+    "km": "https://nis.gov.kh/wp-content/uploads/2026/12/Cambodia-Socio-Economic-Survey-2025-26_KH.pdf",
+    "en": "https://nis.gov.kh/wp-content/uploads/2026/12/Cambodia-Socio-Economic-Survey-2025-26_EN.pdf"
+   }
+  },
+  {
+   "id": "clfs-2025",
+   "topic": "economy",
+   "level": "official",
+   "date": "2026-09",
+   "title": "Results of Cambodia Labour Force Survey 2025",
+   "authors": [
+    "National Institute of Statistics (NIS), Ministry of Planning"
+   ],
+   "publisher": "National Institute of Statistics (NIS), Ministry of Planning",
+   "url": "https://nis.gov.kh/en/cambodia-labour-force-survey/",
+   "langs": [
+    "km",
+    "en"
+   ],
+   "sum_km": "អង្កេតនេះធ្វើនៅខែតុលា–វិច្ឆិកា ២០២៥ ដើម្បីដឹងថាអ្នកណាធ្វើការ ធ្វើអ្វី និងបានប្រាក់ប៉ុន្មាន។ មនុស្សប្រមាណ ៩,១ លាននាក់មានការងារធ្វើ ហើយអត្រាគ្មានការងារធ្វើគឺ ៣,៦%។ ក្នុងចំណោមអ្នកមានការងារ ប្រហែល ៧៥% ធ្វើការក្រៅប្រព័ន្ធ។ ប្រាក់ខែមធ្យមនៅការងារចម្បងគឺប្រមាណ ៣០០ ដុល្លារ ហើយបុរសទទួលបានច្រើនជាងស្ត្រីប្រហែល ៣៥ ដុល្លារក្នុងមួយខែ។",
+   "sum_en": "Carried out in October–November 2025, this survey shows who works, what they do and what they earn. About 9.1 million people had a job, and unemployment was 3.6%. Roughly 75% of workers were in informal employment. The average monthly wage in the main job was about $300, and men earned about $35 a month more than women.",
+   "checked": "2026-12-25",
+   "date_note": "posted",
+   "files": {
+    "km": "https://nis.gov.kh/wp-content/uploads/2026/10/លទ្ធផលអង្កេតកម្លាំងពលកម្ម_កម្ពុជាឆ្នាំ២០២៥_final.pdf",
+    "en": "https://nis.gov.kh/wp-content/uploads/2026/09/CLFS_2025_Main_Report_ENG_V16_1_9_2026_chinda_Appendex.pdf"
+   }
+  },
+  {
+   "id": "cdri-return-migrants-2026",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2026-08-31",
+   "title": "Reintegrating Cambodia’s Return Migrants: Gender, Employment, and Livelihood Challenges",
+   "authors": [
+    "PHAL Raksmey",
+    "SIM Sokcheng",
+    "Milan Thomas"
+   ],
+   "publisher": "Cambodia Development Resource Institute (CDRI)",
+   "url": "https://cdri.org.kh/publication/reintegrating-cambodia-s-return-migrants-gender-employment-and-livelihood-challenges",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ឯកសារសង្ខេបគោលនយោបាយនេះនិយាយអំពីពលករដែលវិលត្រឡប់ពីប្រទេសថៃ និងការរកការងារឡើងវិញ។ ស្ត្រីដែលមានកូនក្នុងបន្ទុក ងាយគ្មានការងារធ្វើជាងគេ ហើយខេត្តបាត់ដំបងជួបការលំបាកខ្លាំងជាងគេ។ ជំនួយដែលពួកគេចង់បានច្រើនជាងគេគឺ ព័ត៌មានអំពីការងារ (ប្រហែល ៦០%) និងសេវារកការងារឱ្យ (ប្រហែល ៥៥%)។ អ្នកស្រាវជ្រាវស្នើឱ្យមានជំនួយថែទាំកូន ការផ្គូផ្គងការងារ និងការបណ្តុះបណ្តាលជំនាញ។",
+   "sum_en": "This policy brief is about workers who came back from Thailand and are looking for work again. Women with children at home are more likely to be unemployed, and Battambang faces the greatest difficulty. What returnees ask for most is information about vacancies (about 60%) and help in finding a job (about 55%). The researchers recommend childcare support, better job matching and skills training.",
+   "checked": "2026-12-25",
+   "doi": "10.64202/pb.05.2026.08"
+  },
+  {
+   "id": "wb-secondary-cities-2026",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2026-06-25",
+   "title": "Beyond Phnom Penh: Unlocking Potential in Cambodia’s Secondary Cities",
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099062426233012175",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "របាយការណ៍នេះសិក្សាទីក្រុងចំនួន ១០ ក្រៅពីភ្នំពេញ។ ភ្នំពេញបង្កើតផលជិតពីរភាគបីនៃសេដ្ឋកិច្ចជាតិ ខណៈមានប្រជាជនប្រហែល ១៤% នៃប្រទេស។ ទីក្រុងផ្សេងទៀតរីកធំទាំងប្រជាជន និងផ្ទៃដី ប៉ុន្តែចំណូល និងផលិតភាពមិនទាន់កើនតាម។ អ្នកនិពន្ធស្នើឱ្យកែលម្អហេដ្ឋារចនាសម្ព័ន្ធ ជួយអាជីវកម្មផ្លូវការ និងប្រើគោលនយោបាយតាមលក្ខណៈតំបន់នីមួយៗ។",
+   "sum_en": "This report studies ten cities outside Phnom Penh. The capital produces nearly two-thirds of the national economy with about 14% of the population. The other cities have grown in people and in area, but incomes and productivity have not kept pace. The authors recommend better infrastructure, support for formal businesses, and policies that fit each area.",
+   "checked": "2026-12-25",
+   "report_no": "211739"
+  },
+  {
+   "id": "wb-ceu-2026-06",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2026-06-08",
+   "title": "Cambodia Economic Update: Navigating Shocks – Special Focus: Forever Young? Cambodia’s Demographic Transition and the Road to Vision 2050",
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099060826021523553",
+   "langs": [
+    "km",
+    "en"
+   ],
+   "sum_km": "របាយការណ៍នេះពិនិត្យផលប៉ះពាល់នៃថ្លៃប្រេងឡើង និងប្រាក់ផ្ញើពីក្រៅប្រទេសធ្លាក់ចុះ ក្រោយពលករចំណាកស្រុកជិតមួយលាននាក់វិលត្រឡប់មកវិញ។ ផ្នែកពិសេសនិយាយអំពីប្រជាជនវ័យធ្វើការ ដែលចំណែករបស់ពួកគេត្រូវបានព្យាករថានឹងឡើងដល់កំពូលនៅប្រហែលឆ្នាំ ២០៤៣។ កម្ពុជានៅសល់ពេលប្រហែល ១៧ ឆ្នាំ ដើម្បីប្រែកម្លាំងយុវវ័យទៅជាការងារល្អ និងផលិតភាពខ្ពស់។ តួលេខកំណើនក្នុងរបាយការណ៍នេះ (៣,៩%) ត្រូវបានកែសម្រួលថ្មីក្នុងរបាយការណ៍ខែធ្នូ ២០២៦។",
+   "sum_en": "This report looks at higher fuel prices and falling remittances after nearly one million migrant workers returned home. Its special section is about the working-age population, whose share is expected to peak around 2043. That leaves about 17 years to turn a young workforce into better jobs and higher productivity. Its growth forecast (3.9%) was later updated in the December 2026 report.",
+   "checked": "2026-12-25",
+   "title_km": "បច្ចុប្បន្នភាពសេដ្ឋកិច្ចកម្ពុជា៖ ពុះពារឆ្លងវិបត្តិ – អត្ថបទផ្តោតពិសេស៖ នៅយុវវ័យរហូត?",
+   "url_km": "https://documents.worldbank.org/curated/en/099072226045521513",
+   "report_no": "211071"
+  },
+  {
+   "id": "wb-women-online-2026",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2026-03-31",
+   "title": "Women’s Participation and Growth Opportunities in Informal Online Commerce in Cambodia",
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099033126210524315",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះនិយាយអំពីស្ត្រីដែលលក់ដូរតាមអនឡាញ ដោយផ្អែកលើការសម្ភាសអាជីវករ ៤៦ នាក់ (ស្ត្រី ៤៤ នាក់) និងអ្នកជំនាញ ១០ នាក់ នៅភ្នំពេញ សៀមរាប និងបាត់ដំបង។ បញ្ហាដែលពួកគេជួបរួមមាន ជំនាញឌីជីថលនៅមានកម្រិត ការងារផ្ទះ និងការថែទាំគ្រួសារ សុវត្ថិភាពតាមអ៊ីនធឺណិត ការខ្វះដើមទុន និងថ្លៃដឹកជញ្ជូន។ របាយការណ៍ផ្តល់អនុសាសន៍ដើម្បីជួយឱ្យអាជីវកម្មរបស់ស្ត្រីរីកចម្រើន។ ដោយសារចំនួនអ្នកសម្ភាសមានតិច លទ្ធផលមិនតំណាងឱ្យស្ត្រីលក់អនឡាញទាំងអស់ទេ។",
+   "sum_en": "This study is about women who sell online. It is based on interviews with 46 entrepreneurs (44 of them women) and 10 experts in Phnom Penh, Siem Reap and Battambang. Their difficulties include limited digital skills, housework and family care, online security, lack of capital and delivery costs. The report recommends ways to help women’s businesses grow. Because few people were interviewed, the results do not represent all women who sell online.",
+   "checked": "2026-12-25",
+   "report_no": "214227"
+  },
+  {
+   "id": "wb-green-jobs-2025",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2025-11-20",
+   "title": "Cambodia Green Jobs: How the Greening of the Cambodian Economy can Impact Cambodia’s Jobs and how to Prepare the Workforce",
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099112025080542203",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "របាយការណ៍នេះពន្យល់ថា «ការងារបៃតង» គឺជាអ្វីសម្រាប់កម្ពុជា។ វាវាស់ការងារបៃតងតាមពីរវិធី៖ មើលលើកិច្ចការដែលកម្មករធ្វើ និងមើលលើផលិតផលដែលក្រុមហ៊ុនផលិត ដូចជា បន្ទះសូឡា។ វាក៏បង្ហាញពីលក្ខណៈ និងនិន្នាការនៃការងារទាំងនេះដែរ។ គោលបំណងគឺជួយឱ្យសាលារៀន និងមជ្ឈមណ្ឌលបណ្តុះបណ្តាល បង្រៀនជំនាញដែលទីផ្សារការងារត្រូវការ។",
+   "sum_en": "This report explains what a “green job” means in Cambodia. It measures them in two ways: by the tasks workers do, and by what a firm produces, such as solar panels. It also describes the features and trends of these jobs. The aim is to help schools and training centres teach the skills that such work needs.",
+   "checked": "2026-12-25",
+   "report_no": "206753"
+  },
+  {
+   "id": "cac-2023",
+   "topic": "agriculture",
+   "level": "official",
+   "date": "2025-05",
+   "title": "Census of Agriculture Cambodia 2023: National Report on Final Census Results",
+   "authors": [
+    "National Institute of Statistics (NIS), Ministry of Planning",
+    "Ministry of Agriculture, Forestry and Fisheries",
+    "FAO"
+   ],
+   "publisher": "National Institute of Statistics (NIS), Ministry of Planning",
+   "url": "https://nis.gov.kh/en/census-of-agriculture-of-cambodia/",
+   "langs": [
+    "km",
+    "en"
+   ],
+   "sum_km": "នេះជាជំរឿនកសិកម្មជាតិលើកទី ២ បន្ទាប់ពីឆ្នាំ ២០១៣។ គ្រួសារប្រមាណ ១,៨ លាន ឬ ៥៤,២% នៃគ្រួសារដែលបានចុះបញ្ជី ធ្វើកសិកម្ម។ កសិដ្ឋានគ្រួសារមួយមានទំហំមធ្យម ១,៧ ហិកតា។ ភូមិ ៤៧,៦% ធ្លាប់រងគ្រោះរាំងស្ងួត និង ៣៩,២% ធ្លាប់រងទឹកជំនន់ ក្នុងរយៈពេល ៥ ឆ្នាំមុនជំរឿន។",
+   "sum_en": "This is Cambodia’s second national agriculture census, after the one in 2013. About 1.8 million households, or 54.2% of those listed, farm. The average family farm is 1.7 hectares. In the five years before the census, 47.6% of villages had been exposed to drought and 39.2% to flooding.",
+   "checked": "2026-12-25",
+   "files": {
+    "km": "https://nis.gov.kh/wp-content/uploads/2025/09/1-CAC2023-Main-Report_KH.pdf",
+    "en": "https://nis.gov.kh/wp-content/uploads/2025/09/2-CAC2023-Main-Report_EN.pdf"
+   }
+  },
+  {
+   "id": "wb-teaching-quality-2025",
+   "topic": "education",
+   "level": "institution",
+   "date": "2025-04-01",
+   "title": "Teaching Quality in Cambodia’s Primary Education: Toward Incentivizing Effort, Performance, and Quality Assurance – Main Report",
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099112025063533367",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "របាយការណ៍នេះពិនិត្យថា ការឡើងប្រាក់ខែគ្រូ និងកំណែទម្រង់ បានធ្វើឱ្យការបង្រៀននៅបឋមសិក្សាប្រសើរឡើងឬទេ។ ប្រាក់ខែចាប់ផ្តើមរបស់គ្រូបឋមបានឡើងពីប្រហែល ៧៨ ដុល្លារ នៅឆ្នាំ ២០១៣ ដល់ប្រហែល ៣៥០ ដុល្លារ នៅឆ្នាំ ២០២៣។ អ្នកដាក់ពាក្យចង់ធ្វើគ្រូកើនឡើង ៧៨% ហើយអ្នកដែលបានចូលរៀនធ្វើគ្រូ មានពិន្ទុប្រឡងល្អជាងមុន។ ទោះយ៉ាងណា លទ្ធផលសិក្សារបស់សិស្សប្រសើរឡើងតិចតួចប៉ុណ្ណោះក្នុងរយៈពេល ១០ ឆ្នាំ។",
+   "sum_en": "This report asks whether higher teacher pay and reforms have improved teaching in primary schools. A primary teacher’s starting salary rose from about $78 in 2013 to about $350 in 2023. Applications to become a teacher went up by 78%, and trainees had better exam results. Even so, what pupils learn has improved only a little in ten years.",
+   "checked": "2026-12-25",
+   "report_no": "206752"
+  },
+  {
+   "id": "wb-instruction-time-2025",
+   "topic": "education",
+   "level": "institution",
+   "date": "2025-03-31",
+   "title": "Instruction Time and Student Learning: Can Cambodia Improve Learning Outcomes by Introducing Full-day Lesson Schedules in Primary Schools? – Key Findings",
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099112025063511800",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ឯកសារខ្លីនេះសួរថា តើសាលាបឋមគួររៀនពេញមួយថ្ងៃឬទេ។ សិស្សបឋមនៅកម្ពុជាត្រូវរៀន ៧២៨ ម៉ោងក្នុងមួយឆ្នាំតាមកម្មវិធី។ បទពិសោធន៍ពីប្រទេសដទៃបង្ហាញថា ការបន្ថែមម៉ោងមិនធានាថាសិស្សនឹងរៀនបានល្អជាងមុនទេ ហើយជាញឹកញាប់មានតម្លៃថ្លៃ។ អ្វីដែលសំខាន់គឺគុណភាពបង្រៀន និងរបៀបប្រើម៉ោងនោះ។ អ្នកនិពន្ធស្នើឱ្យសាកល្បងបន្តិចម្តងៗ មុនអនុវត្តទូទាំងប្រទេស។",
+   "sum_en": "This short paper asks whether primary schools should teach all day. On paper, Cambodian primary pupils have 728 hours of lessons a year. Experience elsewhere shows that more hours do not guarantee better learning, and the change is usually expensive. What matters is the quality of teaching and how the time is used. The authors suggest testing step by step before applying it across the country.",
+   "checked": "2026-12-25",
+   "report_no": "206751"
+  },
+  {
+   "id": "wb-digital-agri-2024",
+   "topic": "agriculture",
+   "level": "institution",
+   "date": "2024-06-30",
+   "title": "Ecosystem Assessment for Harnessing Digital Agriculture Technologies in Cambodia",
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099438507112463260",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "របាយការណ៍នេះពិនិត្យបច្ចេកវិទ្យាឌីជីថលសម្រាប់កសិកម្ម ដូចជា ដ្រូនបាញ់ថ្នាំ ប្រព័ន្ធស្រោចស្រព និងព័ត៌មានទីផ្សារតាមទូរស័ព្ទ។ វាបង្ហាញថា អ្នកណាធ្វើអ្វី ក្នុងចំណោមរដ្ឋ ដៃគូអភិវឌ្ឍន៍ និងក្រុមហ៊ុនឯកជន។ កសិករជាច្រើនជួបបញ្ហាផលិតភាពទាប ការខ្ចីប្រាក់ក្នុងតម្លៃសមរម្យ និងការខ្វះព័ត៌មាន។ របាយការណ៍ជួយជ្រើសរើសបច្ចេកវិទ្យាដែលគួរវិនិយោគមុនគេ។",
+   "sum_en": "This report looks at digital tools for farming, such as spraying drones, irrigation systems and market information on phones. It maps who does what among government, development partners and private companies. Many farmers struggle with low productivity, affordable credit and lack of information. The report helps to decide which technologies to invest in first.",
+   "checked": "2026-12-25",
+   "report_no": "192502"
+  },
+  {
+   "id": "frontiers-teacher-educators-2024",
+   "topic": "education",
+   "level": "peer",
+   "date": "2024-03-25",
+   "title": "Teacher educators as curriculum developers: a case study of teacher education colleges in Cambodia",
+   "authors": [
+    "Vandy Tep"
+   ],
+   "publisher": "Frontiers in Education 9",
+   "url": "https://doi.org/10.3389/feduc.2024.1328023",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "អ្នកស្រាវជ្រាវសម្ភាសគ្រូឧទ្ទេស ២៥ នាក់ នៅវិទ្យាស្ថានគរុកោសល្យ អំពីការរៀបចំកម្មវិធីសិក្សា។ គ្រូឧទ្ទេសដឹងច្បាស់អំពីតួនាទីរបស់ខ្លួន ក្នុងការកែសម្រួលមេរៀន និងការវាយតម្លៃ។ បញ្ហាប្រឈមគឺ ចំណេះដឹងអំពីការរៀបចំកម្មវិធីសិក្សា ពេលវេលា និងការអភិវឌ្ឍវិជ្ជាជីវៈ។ ពួកគេដោះស្រាយដោយរៀនពីមិត្តរួមការងារ និងបត់បែនក្នុងការបង្រៀន។",
+   "sum_en": "The researcher studied 25 people who train teachers at teacher education colleges, and how they shape the curriculum. They know their role well in revising lessons and assessment. Their challenges are knowledge of curriculum design, time, and professional development. They cope by learning from colleagues and by teaching flexibly.",
+   "checked": "2026-12-25",
+   "doi": "10.3389/feduc.2024.1328023",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "abstract": "Teacher educators have key roles in the educational system through preparing and implementing teacher education programs. Understanding and acquiring the necessary responsibility for these roles is crucial for their professional development. Practical experiences of teacher educators provide insights into the specific abilities required in their work context. This case study explored the actual practices, challenges, and strategies employed by 25 teacher educators as curriculum developers, based on an analysis of documents and interview data. The research framework was grounded in curriculum innovation, drawing from both literature review and practical insights. The results revealed that teacher educators were highly aware of their roles as curriculum developers, offering specific activities for syllabus development and revision, schemes of work and lesson plans, teaching practice, and assessment. However, challenges persist in terms of curriculum developers' knowledge base, timeframes, and professional development, particularly within the Cambodian context. Professionally, teacher educators overcame these challenges in various ways, most notably through autonomy in improving syllabus content and teaching flexibility, as well as through formal training and informal learning from and with their colleagues and student teachers in the workplace. The study contends that practitioners' innovation and flexibility in using and developing syllabi in practice are more robust than following prescribed curriculum frameworks and instructions. This study addresses a gap in the literature regarding the role of teacher educators in curriculum development and has implications for improving educational practice, research, and policymaking in the field."
+  },
+  {
+   "id": "wb-blue-economy-2023",
+   "topic": "agriculture",
+   "level": "institution",
+   "date": "2023-07-03",
+   "title": "Building a Blue Economy Roadmap for Cambodia",
+   "authors": [
+    "World Bank"
+   ],
+   "publisher": "World Bank",
+   "url": "https://documents.worldbank.org/curated/en/099556207032341413",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "«សេដ្ឋកិច្ចខៀវ» មានន័យថា ការប្រើប្រាស់សមុទ្រ និងឆ្នេរ ដើម្បីចំណូល និងការងារ ដោយមិនបំផ្លាញធម្មជាតិ។ របាយការណ៍នេះប្រមូលចំណេះដឹងអំពីធនធានសមុទ្រ និងឆ្នេររបស់កម្ពុជា។ វាផ្តោតលើគោលនយោបាយសមុទ្រ ការរៀបចំផែនការប្រើប្រាស់ផ្ទៃសមុទ្រ និងជីវភាពប្រជាជនតាមឆ្នេរ រួមទាំងនេសាទ ទេសចរណ៍ និងកំពង់ផែ។ អនុសាសន៍របស់វាអាចប្រើសម្រាប់រៀបចំផែនការជាតិ។",
+   "sum_en": "The “blue economy” means using the sea and coast for income and jobs without damaging nature. This report brings together what is known about Cambodia’s marine and coastal resources. It focuses on marine policy, planning how the sea is used, and the livelihoods of coastal people, including fishing, tourism and ports. Its recommendations are meant to feed into a national plan.",
+   "checked": "2026-12-25",
+   "report_no": "183693"
+  },
+  {
+   "id": "cdhs-2021-22",
+   "topic": "people",
+   "level": "official",
+   "date": "2023-03",
+   "title": "Cambodia Demographic and Health Survey 2021–22: Final Report",
+   "authors": [
+    "National Institute of Statistics (NIS)",
+    "Ministry of Health (MoH)",
+    "ICF"
+   ],
+   "publisher": "NIS, MoH and ICF",
+   "url": "https://dhsprogram.com/publications/publication-FR377-DHS-Final-Reports.cfm",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "អង្កេតជាតិនេះផ្តល់ទិន្នន័យអំពីសុខភាពម្តាយ និងកុមារ អាហារូបត្ថម្ភ និងជីវភាពគ្រួសារ។ គ្រួសារ ៩២% មានអគ្គិសនីប្រើ ហើយ ៥១% ប្រើថាមពលស្អាតសម្រាប់ចម្អិនអាហារ។ កុមារអាយុក្រោម ៥ ឆ្នាំ ៩២% បានចុះបញ្ជីកំណើត។ នៅមធ្យមសិក្សា ក្មេងស្រីអាយុ ១២–១៨ ឆ្នាំ ចូលរៀន ៤៥% និងក្មេងប្រុស ៣៩%។",
+   "sum_en": "This national survey gives data on the health of mothers and children, nutrition and household living conditions. Some 92% of households have electricity, and 51% use clean energy for cooking. The births of 92% of children under five have been registered. At ages 12–18, 45% of girls and 39% of boys attend secondary school.",
+   "checked": "2026-12-25",
+   "report_no": "FR377",
+   "files": {
+    "en": "https://dhsprogram.com/pubs/pdf/FR377/FR377.pdf"
+   }
+  },
+  {
+   "id": "rupp-tonlesap-livelihoods-2022",
+   "topic": "agriculture",
+   "level": "peer",
+   "date": "2022-12-31",
+   "title": "Sustainable livelihoods analysis in the Tonle Sap Lake and its floodplain, Cambodia",
+   "authors": [
+    "Doeur Born",
+    "Senglong Youk"
+   ],
+   "publisher": "Insight: Cambodia Journal of Basic and Applied Research 4(2), Royal University of Phnom Penh",
+   "url": "https://doi.org/10.61945/cjbar.2022.4.2.3",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "អ្នកស្រាវជ្រាវសួរគ្រួសារ ៥០៥ ដែលរស់នៅជុំវិញបឹងទន្លេសាប អំពីការងារ និងជីវភាព។ មុខរបរសំខាន់មាន នេសាទ (៣៣,៧%) ធ្វើស្រែ (២៤,២%) និងដាំដំណាំ (១១,៧%)។ ចំណូលមធ្យមក្នុងម្នាក់គឺប្រហែល ៩ ២០០ រៀលក្នុងមួយថ្ងៃ ទាបជាងបន្ទាត់ភាពក្រីក្រជាតិ (១០ ៩៥១ រៀល)។ ពួកគេសន្និដ្ឋានថា ជីវភាពនៅមិនទាន់មាននិរន្តរភាព ហើយអ្នកភូមិត្រូវការជំនាញ និងការគាំទ្របន្ថែម។",
+   "sum_en": "Researchers asked 505 households around the Tonle Sap Lake about their work and livelihoods. The main occupations were fishing (33.7%), rice farming (24.2%) and growing other crops (11.7%). Average income was about 9,200 riel per person a day, below the national poverty line of 10,951 riel. They conclude that livelihoods are not yet fully sustainable and that villagers need more skills and support.",
+   "checked": "2026-12-25",
+   "doi": "10.61945/cjbar.2022.4.2.3",
+   "licence": "CC BY-NC-ND 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+  },
+  {
+   "id": "water-dai-gillnet-2021",
+   "topic": "agriculture",
+   "level": "peer",
+   "date": "2021-07-09",
+   "title": "Fishing Methods Matter: Comparing the Community and Trait Composition of the Dai (Bagnet) and Gillnet Fisheries in the Tonle Sap River in Southeast Asia",
+   "authors": [
+    "Suzanne J. Kelson",
+    "Zeb Hogan",
+    "Christopher L. Jerde",
+    "Sudeep Chandra",
+    "Peng Bun Ngor",
+    "Aaron Koning"
+   ],
+   "publisher": "Water 13(14), MDPI",
+   "url": "https://doi.org/10.3390/w13141904",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "អ្នកស្រាវជ្រាវប្រៀបធៀបត្រីដែលចាប់បានដោយដាយ និងដោយមង នៅទន្លេសាប ពីឆ្នាំ ២០០៧ ដល់ ២០១៣។ ឧបករណ៍ទាំងពីរចាប់បានត្រីចម្រុះប្រភេទប្រហាក់ប្រហែលគ្នា ហើយជាង ៧៥% ជាត្រីបីពួកដែលធ្វើបម្លាស់ទីតាមទន្លេ។ បរិមាណត្រីដាយឡើងចុះតាមទំហំទឹកជំនន់ប្រចាំឆ្នាំ ប៉ុន្តែត្រីមងមិនដូច្នោះទេ។ ពួកគេស្នើឱ្យតាមដានប្រវែងត្រីផងដែរ ដើម្បីយល់ពីផលប៉ះពាល់នៃការនេសាទ។",
+   "sum_en": "Researchers compared fish caught by dai nets and by gillnets in the Tonle Sap River from 2007 to 2013. Both methods caught a similar variety of fish, and more than 75% belonged to three groups that migrate along the river. The dai catch rose and fell with the size of the yearly flood, but the gillnet catch did not. They recommend also recording fish length, to understand the effects of fishing.",
+   "checked": "2026-12-25",
+   "doi": "10.3390/w13141904",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "abstract": "The Tonle Sap Lake and River ecosystem in the Lower Mekong Basin of Southeast Asia is one of the most productive inland fisheries globally but is currently threatened by overfishing, dam construction, and climate change. We compare the catch composition and amount from 2007–2013 of two fishery gear types, the bagnets of the largest commercial fishery, the Dai fishery, and gillnets, which are deployed ubiquitously by independent fishers. We found that the two methods captured a similar number of genera (81 and 88 in the Dai and gillnet). Catches of both fisheries were dominated (>75%) by three genera that migrate longitudinally, Henicorhynchus, Labiobarbus, and Paralaubuca. The catch of the Dai fishery followed annual variation in the flood pulse extent, but the gillnet catch did not. We used resource selection ratios to quantify selection pressure by the gillnet fishery, relative to the Dai fishery, on fish from different genera and trait groups. The gillnet selected for fish that migrate laterally from the floodplain to the main river and for higher trophic level fish. Gillnets may target groups of fish that are less impacted by the long-standing Dai fishery. For both fisheries, we note a need for monitoring fish lengths in order to understand the effects of selection on population dynamics and species-specific trait changes."
+  },
+  {
+   "id": "census-2019",
+   "topic": "people",
+   "level": "official",
+   "date": "2020",
+   "title": "General Population Census of the Kingdom of Cambodia 2019: Final Results",
+   "authors": [
+    "National Institute of Statistics (NIS), Ministry of Planning"
+   ],
+   "publisher": "National Institute of Statistics (NIS), Ministry of Planning",
+   "url": "https://nis.gov.kh/en/general-population-census-of-cambodia/",
+   "langs": [
+    "km",
+    "en"
+   ],
+   "sum_km": "ជំរឿនប្រជាជនឆ្នាំ ២០១៩ រាប់បានប្រជាជន ១៥ ៥៥២ ២១១ នាក់ ក្នុងនោះស្ត្រីមាន ៧ ៩៨០ ៣៧៤ នាក់។ ប្រជាជន ៣៩,៤% រស់នៅទីប្រជុំជន។ គ្រួសារមួយមានមនុស្សមធ្យម ៤,៣ នាក់ ហើយ ២៥,៦% នៃគ្រួសារមានស្ត្រីជាមេគ្រួសារ។ ក្មេងអាយុក្រោម ១៥ ឆ្នាំមាន ២៩,៤%។ តួលេខនេះជាឯកសារយោងសំខាន់ ប៉ុន្តែប្រជាជនបានកើនឡើងចាប់តាំងពីពេលនោះមក។",
+   "sum_en": "The 2019 census counted 15,552,211 people, of whom 7,980,374 were women. In all, 39.4% lived in towns and cities. The average household had 4.3 people, and 25.6% of households were headed by a woman. Children under 15 made up 29.4%. The census remains a key reference, but the population has grown since then.",
+   "checked": "2026-12-25",
+   "files": {
+    "km": "https://nis.gov.kh/wp-content/uploads/2025/09/Final-General-Population-Census-2019-Khmer.pdf",
+    "en": "https://nis.gov.kh/wp-content/uploads/2025/09/Final-General-Population-Census-2019-English.pdf"
+   }
+  }
+ ]
+}

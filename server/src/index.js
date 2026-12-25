@@ -348,6 +348,7 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   if (m === "GET" && p === "/api/maplink" && me) return mapLink(url.searchParams.get("url"));
   if (m === "POST" && p === "/api/ask") return askQuestion(req, env, me);          // 22 Dec: «សួរតាព្រហ្ម» (editors only first)
   if (m === "GET" && p === "/api/ask/log") return askLog(env, me);
+  if (p === "/api/pubs" || /^\/api\/pubs\/[a-z0-9-]{3,60}$/.test(p)) return pubMarks(req, env, me, m, p.split("/")[3] || "");   // 25 Dec: Cambodia Publications
   if (p === "/api/ask/notes" || /^\/api\/ask\/notes\/\d+$/.test(p)) return askNotes(req, env, me, m, +(p.split("/")[4] || 0));
   if (m === "GET" && p === "/api/orders/invoice") return invoiceGet(url, env);            // 24 Dec: the buyer's invoice, by its secret key
   if (m === "POST" && p === "/api/orders/invoice/cancel") return invoiceCancel(req, env);
@@ -2852,16 +2853,38 @@ function askTerms(text) {
   }
   return out;
 }
+// ---------- «ឯកសារកម្ពុជា / Cambodia Publications» (Mak, 25 Dec 2026) — PRIVATE: editors only for now ----------
+// The list is docs/publications.json: title, author, date, our own 3–5 sentence summary, official link — never the files.
+// Here: the editor's corrections of a summary, "checked" and "hidden". Ask uses the same list, with these corrections.
+async function pubMarks(req, env, me, m, id) {
+  if (!isEditor(me, env)) throw fail("editors only", 403);
+  if (m === "GET" && !id) return json({ marks: (await env.DB.prepare("SELECT pub, state, sum_km, sum_en, updated FROM pub_marks").all()).results });
+  if (m !== "POST" || !id) throw fail("not found", 404);
+  const b = await req.json().catch(() => ({}));
+  if (!["draft", "ok", "hide"].includes(b.state)) throw fail("state: draft, ok or hide", 400);
+  const txt = (x) => (x === null || x === undefined ? null : String(x).trim().slice(0, 1500) || null);
+  await env.DB.prepare("INSERT INTO pub_marks (pub, state, sum_km, sum_en, by_user, updated) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(pub) DO UPDATE SET state = excluded.state, sum_km = excluded.sum_km, sum_en = excluded.sum_en, by_user = excluded.by_user, updated = excluded.updated")
+    .bind(id, b.state, txt(b.sum_km), txt(b.sum_en), me.id, now()).run();
+  ASKLIB = null;
+  return json({ ok: true });
+}
 async function askLibrary(env) {
   if (ASKLIB && Date.now() - ASKLIB.at < 10 * 60e3) return ASKLIB.chunks;
   const site = env.ASK_SITE || env.SITE_URL || "https://taprom.com/";
-  const [lib, radar] = await Promise.all([siteJSON(site, "ask-library.json"), siteJSON(site, "radar-new.json")]);
+  const [lib, radar, pubs, marks] = await Promise.all([siteJSON(site, "ask-library.json"), siteJSON(site, "radar-new.json"), siteJSON(site, "publications.json"),
+    env.DB.prepare("SELECT pub, state, sum_km, sum_en FROM pub_marks").all().then((r) => Object.fromEntries(r.results.map((x) => [x.pub, x]))).catch(() => ({}))]);
   const chunks = [];
   for (const d of lib?.docs || [])
     for (const c of d.chunks || []) chunks.push({ name: d.name, url: d.url, checked: d.checked, kind: d.kind || "official", text: c });
   for (const r of radar?.stories || []) {
     const text = [r.title_km, r.brief_km, r.title_en || r.title, r.brief_en].filter(Boolean).join("\n");
     if (text) chunks.push({ name: "តាព្រហ្ម · Taprom radar", url: site + "s/" + r.key, checked: (r.published || r.latest || "").slice(0, 10), kind: "news", text });
+  }
+  for (const d of pubs?.items || []) {                      // 25 Dec: publications — our summary only, so an answer points to the report
+    const k = marks[d.id] || {};
+    if (k.state === "hide") continue;
+    const text = [d.title_km, d.title, `${(d.authors || []).join(", ")} · ${d.publisher} · ${d.date}`, k.sum_km || d.sum_km, k.sum_en || d.sum_en].filter(Boolean).join("\n");
+    chunks.push({ name: `${d.title.slice(0, 110)} (${d.publisher.split(/[,(]/)[0].trim()}, ${d.date.slice(0, 4)})`, url: d.url, checked: d.checked, kind: "pub", text });
   }
   for (const c of chunks) c.terms = askTerms(c.text + " " + c.name);
   ASKLIB = { at: Date.now(), chunks };
@@ -2932,7 +2955,7 @@ function askPick(chunks, q) {
   const scored = chunks.map((c) => {
     let n = 0;
     for (const w of qt) if (c.terms.has(w)) n++;
-    return { c, n: n * (c.kind === "note" ? 1.5 : c.kind === "news" ? 0.7 : 1) };    // the editor's checked answers first
+    return { c, n: n * (c.kind === "note" ? 1.5 : c.kind === "news" ? 0.7 : c.kind === "pub" ? 0.85 : 1) };    // the editor's checked answers first
   }).filter((x) => x.n >= (qt.size <= 6 ? 2 : 3)).sort((a, b) => b.n - a.n);   // short questions: 2 shared words are enough
   return scored.slice(0, ASK_TOP).map((x) => x.c);
 }
@@ -2941,13 +2964,15 @@ function askPick(chunks, q) {
 //   sourced = from the numbered sources, with [n]; general = own knowledge, marked unchecked (never for official matters);
 //   none = official matter with no checked source; refused = a topic this desk does not cover.
 function askPrompt({ km, official, picked, talk, q }) {
-  const src = picked.length ? picked.map((c, i) => `[${i + 1}] ${c.name} (${c.url}, checked ${c.checked || "?"})\n${c.text.slice(0, 1800)}`).join("\n\n") : "(no sources)";
+  const src = picked.length ? picked.map((c, i) => `[${i + 1}] ${c.kind === "pub" ? "PUBLICATION: " : ""}${c.name} (${c.url}, checked ${c.checked || "?"})\n${c.text.slice(0, 1800)}`).join("\n\n") : "(no sources)";
   return `You are «សួរតាព្រហ្ម / Ask Taprom», a careful, friendly information desk for people in Cambodia (Khmer readers and foreigners).
 Official question (visa, passport, permits, fees, tax, law, documents, registration…): ${official ? "YES" : "no"}
 
 How to answer:
 - If the numbered sources answer the question: MODE sourced. Use only the sources and put the source number after each fact, like [1].
   Wikipedia sources are only for places, history and general facts — never for fees, documents, deadlines or procedures.
+  Sources marked PUBLICATION are only short summaries of a report: say what it found and its year, say that details are in the report
+  itself, and never add figures that are not in the summary. Never use them for fees, documents, deadlines or procedures.
 - If the sources do not answer it and the question is official: MODE none. Say briefly that there is no checked information yet and
   which official office or website (from the sources, if any) to ask. Never guess fees, dates, documents or deadlines.
 - If the sources do not answer it and the question is NOT official: MODE general. Answer from your own general knowledge, without [n],

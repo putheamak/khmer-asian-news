@@ -1023,6 +1023,18 @@ test("22 Dec (Mak): seller pages — a deal posted as my Page shows the Page's n
   assert.equal(all.find((d) => d.id === a.data.deal.id).shop.slug, slug);
 });
 
+test("25 Dec (Mak): Cambodia Publications — editors only; corrections, checked and hidden are kept", async () => {
+  const ed = await signIn(1001, "Mak"), reader = await signIn(866000 + run, "Reader");
+  assert.equal((await api("/api/pubs")).status, 403); assert.equal((await api("/api/pubs", { token: reader })).status, 403);
+  assert.equal((await api("/api/pubs/census-2019", { method: "POST", token: reader, body: { state: "ok" } })).status, 403);
+  assert.equal((await api("/api/pubs/census-2019", { method: "POST", token: ed, body: { state: "gone" } })).status, 400);
+  const id = `test-pub-${run}`;
+  assert.equal((await api("/api/pubs/" + id, { method: "POST", token: ed, body: { state: "ok", sum_km: "សាកល្បង។", sum_en: null } })).status, 200);
+  assert.equal((await api("/api/pubs/" + id, { method: "POST", token: ed, body: { state: "hide", sum_km: "សាកល្បង។" } })).status, 200);
+  const m = (await api("/api/pubs", { token: ed })).data.marks.filter((x) => x.pub === id);
+  assert.equal(m.length, 1); assert.equal(m[0].state, "hide"); assert.equal(m[0].sum_km, "សាកល្បង។"); assert.equal(m[0].sum_en, null);
+});
+
 test("22 Dec (Mak): «សួរតាព្រហ្ម» — editors only for now; answers only from the library, with sources; unanswered questions are listed", async (t) => {
   if (!process.env.FAKE_GEMINI) return t.skip("needs the stand-in Gemini (tools/local/fakegem.py) and ASK_SITE in .dev.vars");
   const ed = await signIn(1001, "Mak"), reader = await signIn(876000 + run, "Reader");
