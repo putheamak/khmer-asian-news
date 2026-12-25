@@ -1614,3 +1614,6 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Phones narrower than about 410 px: LinkedIn breaks its buttons into two rows below 370 px, so the whole post is drawn 370 px wide and made 5–13 % smaller.
 - Not measured (no real example found): posts with words only, 3+ photos, square videos, polls. If one shows a gap: run the measure below with its link.
 - Checks: tools/local/check_linkedin.py; workflow "Facebook box probe", `video` = linkedin (our page with the real LinkedIn) or linkedin-measure (LinkedIn alone).
+- 25 Dec 15:42 (Mak: the video post still had a gap): his browser had kept the server's OLD answer (6 hours), so the page still guessed the video's height. The
+  page now asks with `v=2`. RULE: when a server answer that browsers keep (/api/li, /api/fb, /api/tt) gets new content, raise its `v=` in the page, and
+  test as a RETURNING visitor with the old answer saved, not only with a fresh browser.

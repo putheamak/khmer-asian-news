@@ -1937,8 +1937,8 @@ const SXT=new Map();   // frame → its box state
 /* LinkedIn (23 Dec 23:29, Mak: his book post showed only an empty "Web" card): LinkedIn's own embed, opened near the screen
    like the other apps. It never tells its height, so the height is worked out from the post's parts (measured live at
    370–660 px, 25 Dec). LinkedIn says "gone" → the short line. Parts unknown → a normal frame that scrolls inside. */
-const LIQ={};
-function liInfo(l){return LIQ[l]||(LIQ[l]=fetch(API+"/api/li?url="+encodeURIComponent(l)).then(r=>r.ok?r.json():{}).catch(()=>({})))}
+const LIQ={};   // v=: browsers keep an answer 6 h; raise it whenever /api/li answers something new (25 Dec: an old answer left a gap under a video)
+function liInfo(l){return LIQ[l]||(LIQ[l]=fetch(API+"/api/li?v=2&url="+encodeURIComponent(l)).then(r=>r.ok?r.json():{}).catch(()=>({})))}
 function liShape(u){return !u?Promise.resolve(0):new Promise(r=>{const i=new Image(),t=setTimeout(()=>r(0),5000);i.referrerPolicy="no-referrer";i.onload=()=>{clearTimeout(t);r(i.naturalWidth/i.naturalHeight)};i.onerror=()=>{clearTimeout(t);r(0)};i.src=u})}
 const LIF='-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Fira Sans",Ubuntu,Oxygen,"Oxygen Sans",Cantarell,"Droid Sans","Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Lucida Grande",Helvetica,Arial,sans-serif';   // LinkedIn's own list
 function liTextH(s,w,css){if(!s)return 0;const d=document.createElement("div");d.style.cssText=`position:absolute;visibility:hidden;left:0;top:0;width:${w}px;font:14px/21px ${LIF};letter-spacing:normal;white-space:pre-wrap;overflow-wrap:break-word;${css||""}`;d.innerHTML=esc(s.trim()).replace(/\u0001/g,'<b style="font-weight:600">').replace(/\u0002/g,"</b>");document.body.append(d);const h=d.offsetHeight;d.remove();return h}

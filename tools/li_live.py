@@ -7,6 +7,8 @@ with sync_playwright() as p:
     print("LIVE posts", ids, "| new version:", "one template" in r.get("https://taprom.com/").text().lower() or "1 template" in r.get("https://taprom.com/").text(), flush=True)
     for W, H in ((390, 1300), (820, 1500), (1536, 1400)):
         pg = b.new_context(viewport={"width": W, "height": H}, locale="km-KH").new_page(); Z = set()
+        # a returning visitor: his browser still holds the old answers (25 Dec)
+        pg.route(lambda u: "/api/li?url=" in u, lambda r: r.fulfill(json={"ok": True, "kind": "other", "words": [], "imgs": 0}))
         for i in ids:
             pg.goto(f"https://taprom.com/?shot=1#u{i}", wait_until="load"); pg.reload(); f = f"#ec-{i} iframe"
             try: pg.wait_for_selector(f, timeout=20000)
