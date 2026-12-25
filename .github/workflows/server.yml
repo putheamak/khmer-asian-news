@@ -62,6 +62,12 @@ jobs:
         run: |
           if [ -n "$GEMINI_API_KEY" ]; then printf '%s' "$GEMINI_API_KEY" | npx wrangler secret put GEMINI_API_KEY
           else echo "GEMINI_API_KEY not set: member topics stay in the language they were written in"; fi
+      - name: Set the FREE Gemini key for Ask (26 Dec; a Google project without billing — with it, Ask never uses the paid key)
+        env:
+          GEMINI_FREE_KEY: ${{ secrets.GEMINI_FREE_KEY }}
+        run: |
+          if [ -n "$GEMINI_FREE_KEY" ]; then printf '%s' "$GEMINI_FREE_KEY" | npx wrangler secret put GEMINI_FREE_KEY
+          else echo "GEMINI_FREE_KEY not set: Ask uses the paid key"; fi
       - name: Set the ORDER bot token (22 Dec, deals orders; optional until Mak makes the bot in BotFather)
         env:
           ORDER_BOT_TOKEN: ${{ secrets.ORDER_BOT_TOKEN }}

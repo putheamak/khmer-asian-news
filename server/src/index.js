@@ -151,7 +151,7 @@ const URL_IN_TEXT = /https?:\/\/|www\.|t\.me\/|\b[a-z0-9-]+\.(?:com|net|org|kh|m
 // RED = clearly against the community rules → frozen at once for the editor. YELLOW = needs a second look → waits for
 // another owner/admin of the same Page (or the editor when one person runs the Page). Everything else is GREEN → live.
 // Free word rules for now (no AI cost); edit these lists to tune them.
-import { ASK_OFFICIAL, ASK_MAKE, ASK_SMALL, ASK_NEWS, askCore, askTopicsOf, askPick, askPrompt, askCites } from "./asklib.js";
+import { ASK_TOPICS, ASK_OFFICIAL, ASK_MAKE, ASK_SMALL, ASK_NEWS, askCore, askTopicsOf, askPick, askPrompt, askCites } from "./asklib.js";
 export const RED_WORDS = [
   // gambling and betting (never on the site)
   "casino", "betting", "sportsbook", "slot game", "online slot", "baccarat", "ភ្នាល់", "កាស៊ីណូ", "ល្បែងស៊ីសង", "បាការ៉ា",
@@ -2933,30 +2933,52 @@ async function askNotes(req, env, me, m, id) {
 // The model answers in a plain format (MODE / ANSWER / NEXT) so the answer can be sent while it is written:
 //   sourced = from the numbered sources, with [n]; general = own knowledge, marked unchecked (never for official matters);
 //   none = official matter with no checked source; refused = a topic this desk does not cover.
-async function askStream(env, prompt, stream) {
+// 26 Dec (Mak: "free of charge first"): with GEMINI_FREE_KEY (a Google project WITHOUT billing) Ask uses only that key, never the paid one.
+// Each model has its own free number of questions a day: the two good ones first (about 20 each), then the light one (about 500).
+// A model whose day is used up is skipped until midnight in California (15:00 in Cambodia; 14:00 in summer), when Google counts again.
+const ASK_FREE = ["gemini-3.6-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite"], ASK_PAID = ["gemini-3.6-flash", "gemini-3.5-flash-lite"];
+// Free calls can hang for minutes (26 Dec: 137 s): a model that has not started to write in 5 s is left, and skipped for 10 minutes.
+const askSlow = new Map(), ASK_START_MS = 5000, ASK_LAST_MS = 25000;
+const within = (p, ms) => { let t; return Promise.race([p, new Promise((_, no) => { t = setTimeout(() => no(new Error("too slow")), ms); })]).finally(() => clearTimeout(t)); };
+const askDry = new Map(), askKey = (env) => env.GEMINI_FREE_KEY || env.GEMINI_API_KEY;
+const pacificDay = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
+async function askStream(env, prompt, stream, skip = 0) {
   // yields text pieces; streamGenerateContent (SSE) for the page, generateContent for tests/fallback
-  const base = env.GEMINI_BASE || "https://generativelanguage.googleapis.com";
-  let err = "";
-  for (const model of [env.GEMINI_MODEL || "gemini-3.6-flash", "gemini-3.5-flash-lite"]) {      // the second one when the first is busy (2.5 was retired)
-    const gen = { temperature: 0.4, thinkingConfig: model.startsWith("gemini-3") ? { thinkingLevel: "low" } : { thinkingBudget: 0 } };
-    const r = await fetch(`${base}/v1beta/models/${model}:${stream ? "streamGenerateContent?alt=sse" : "generateContent"}`, { method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
-      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: gen }) }).catch(() => null);
-    if (r && r.ok) return { r, stream };
-    const why = r ? (await r.text().catch(() => "")).match(/"message":\s*"([^"]{0,120})/)?.[1] || "" : "no connection";
+  const base = env.GEMINI_BASE || "https://generativelanguage.googleapis.com", free = !!env.GEMINI_FREE_KEY;
+  const models = env.ASK_MODELS ? env.ASK_MODELS.split(",") : free ? ASK_FREE : [env.GEMINI_MODEL || ASK_PAID[0], ASK_PAID[1]];
+  let err = "", dry = 0;
+  const list = models.slice(Math.min(skip, models.length - 1));
+  for (const model of list) {
+    const last = model === list[list.length - 1];
+    if (!last && (askSlow.get(model) || 0) > Date.now()) continue;
+    if (askDry.get(model) === pacificDay()) { dry++; err = err || "429 the free questions of today are used up"; continue; }
+    const gen = { temperature: model.includes("lite") ? 0.2 : 0.4, thinkingConfig: model.startsWith("gemini-3") ? { thinkingLevel: "low" } : { thinkingBudget: 0 } };
+    const stop = new AbortController(), t0 = Date.now(), ms = last ? ASK_LAST_MS : ASK_START_MS;
+    let r = null, slow = false;
+    try {
+      r = await within(fetch(`${base}/v1beta/models/${model}:${stream ? "streamGenerateContent?alt=sse" : "generateContent"}`, { method: "POST", signal: stop.signal,
+        headers: { "Content-Type": "application/json", "x-goog-api-key": askKey(env) },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: gen }) }), ms);
+      if (r.ok && !stream) return { r, stream, model };
+      if (r.ok) { const rd = r.body.getReader(), first = await within(rd.read(), Math.max(500, ms - (Date.now() - t0))); return { r, rd, first, stream, model }; }
+    } catch (e) { slow = e.message === "too slow"; r = null; stop.abort(); }
+    if (slow) { askSlow.set(model, Date.now() + 10 * 60e3); err = err || "too slow"; console.log("ask gemini", model, "too slow"); continue; }
+    const body = r ? await r.text().catch(() => "") : "", why = r ? body.match(/"message":\s*"([^"]{0,120})/)?.[1] || "" : "no connection";
+    if (r?.status === 429 && /PerDay/i.test(body)) { askDry.set(model, pacificDay()); dry++; }
     err = err || `${r ? r.status : 0} ${why}`; console.log("ask gemini", model, r?.status, why);
   }
-  return { err };                                             // 25 Dec: the reason is kept (Ask was down for hours and said "no information")
+  return { err, dry: dry > 0 && dry >= models.length - Math.min(skip, models.length - 1) };   // 25 Dec: the reason is kept (Ask was down for hours and said "no information")
 }
 async function* askPieces(h) {
   const piece = (d) => (d?.candidates?.[0]?.content?.parts || []).map((x) => x.text || "").join("");
   if (!h.stream) { yield piece(await h.r.json()); return; }
-  const rd = h.r.body.getReader(), dec = new TextDecoder();
+  const rd = h.rd || h.r.body.getReader(), dec = new TextDecoder();
   let buf = "";
   for (;;) {
-    const { value, done } = await rd.read();
-    if (done) break;
-    buf += dec.decode(value, { stream: true });
+    const got = h.first || await within(rd.read(), 20000).catch(() => ({ done: true }));          // stuck in the middle: finish with what is there
+    h.first = null;
+    if (got.done) break;
+    buf += dec.decode(got.value, { stream: true });
     let i;
     while ((i = buf.indexOf("\n")) >= 0) {
       const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
@@ -2988,12 +3010,15 @@ async function askQuestion(req, env, me) {
     : "Sorry — we do not have checked information for this question yet. Please ask the official office concerned. Your question has been noted so we can add it.";
   const down = km ? "សូមអភ័យទោស ប្រព័ន្ធ AI មិនដំណើរការមួយភ្លែត។ សំណួររបស់អ្នកមិនមានបញ្ហាទេ សូមសួរម្តងទៀតបន្តិចក្រោយ។"
     : "Sorry — the AI service is not answering right now. Your question is fine; please ask again in a moment.";
+  const used = km ? "សំណួរឥតគិតថ្លៃសម្រាប់ថ្ងៃនេះអស់ហើយ។ សូមត្រឡប់មកវិញក្រោយម៉ោង ៣ រសៀល (ម៉ោងនៅកម្ពុជា)។ សំណួរអំពីសេវារដ្ឋ ដូចជាទិដ្ឋាការ និងបណ្ណបើកបរ នៅតែមានចម្លើយ។"
+    : "Today's free questions are used up. Please come back after 3 pm (Cambodia time). Questions about official services, such as visas and driving licences, are still answered.";
   const wantStream = b.stream === true;
 
   // one round = pick the sources of ONE path, and ask Gemini. `topics` not empty = the official-service path.
   let service = make || small ? new Set() : askTopicsOf(findQ), official = false, picked = [], h = null;
   const [lib, notes] = small || make ? [[], []] : await Promise.all([askLibrary(env), askNoteChunks(env)]);
   const usable = notes.concat(editor ? lib : lib.filter((c) => c.kind !== "draft"));   // drafts (not yet checked by Mak): editors only, also after Ask opens
+  let switched = false, noService = false;
   const round = async () => {
     official = service.size > 0 || (!make && !small && ASK_OFFICIAL.test(findQ));
     if (service.size) picked = askPick(usable, findQ, service);
@@ -3003,8 +3028,9 @@ async function askQuestion(req, env, me) {
       const news = ASK_NEWS.test(q) ? lib.filter((c) => c.kind === "news").sort((x, y) => (x.at < y.at ? 1 : -1)).slice(0, 5) : [];
       picked = [...news, ...askPick(usable, findQ, service).filter((c) => !news.includes(c)), ...wiki.slice(0, 2)].slice(0, 6);
     }
-    h = env.GEMINI_API_KEY ? await askStream(env, askPrompt({ km, service: service.size > 0, official, picked, talk, q, today }), wantStream) : { err: "no key" };
+    h = askKey(env) ? await askStream(env, askPrompt({ km, service: service.size > 0, official, picked, talk, q, today, noService }), wantStream) : { err: "no key" };
   };
+  let again = 0;
   await round();
 
   // citations: the first source cited becomes [1], the next new one [2]… — the same numbers as the list the reader sees
@@ -3027,8 +3053,17 @@ async function askQuestion(req, env, me) {
   const switchTo = () => {
     const m = !service.size && /MODE:\s*service:?\s*([a-z-]+)[^a-z-]/i.exec(full + "\n"), k = m && m[1].toLowerCase();
     if (!m || !/\n/.test(full.slice(full.search(MODE)) + (h.over ? "\n" : ""))) return false;
+    switched = true;
+    if (!Object.hasOwn(ASK_TOPICS, k)) {                                       // "service:none", "service:history": not one of ours → a general answer
+      if (!h.over || noService || (full.split(/ANSWER:\s*/)[1] || "").trim().length > 20) return false;
+      return (noService = true);
+    }
     service = new Set([k]); return true;
   };
+  // the light model sometimes stops in the middle of a sentence: ask once more
+  // …or puts Thai, Lao or Burmese letters into a Khmer word: the same (unless the person asked for those languages)
+  const FOREIGN = /[\u0e00-\u0eff\u1000-\u109f]/, cutOff = () => !again && !h.err && ((!/\n\s*NEXT/.test(full) && !/[។៕.!?)\]»"”:]\s*$/.test(full.trim()))
+    || (km && FOREIGN.test(full.split(/\n\s*NEXT/)[0]) && !FOREIGN.test(q) && !/ថៃ|ឡាវ|ភូមា|មីយ៉ាន់ម៉ា/.test(findQ))) && !!++again;
   const read = async (onPiece) => {
     if (h.err) return;
     for await (const p of askPieces(h)) { full += p; if (switchTo()) return "again"; if (onPiece) await onPiece(); }
@@ -3036,7 +3071,7 @@ async function askQuestion(req, env, me) {
   };
   const finish = async () => {
     let mode = (MODE.exec(full)?.[1] || "").toLowerCase(), ans = (full.split(/ANSWER:\s*/)[1] || "").split(/\n\s*NEXT:/)[0].trim();
-    const next = ((full.split(/\n\s*NEXT:/)[1] || "").match(/^\s*[-•*]\s*(.+)$/gm) || []).map((x) => tidy(x.replace(/^\s*[-•*]\s*/, "")).trim()).filter((x) => x.length > 3 && x.length < 140).slice(0, 3);
+    const next = ((full.split(/\n\s*NEXT:/)[1] || "").match(/^\s*[-•*]\s*(.+)$/gm) || []).map((x) => tidy(x.replace(/^\s*[-•*]\s*/, "")).trim()).filter((x) => x.length > 3 && x.length < 140 && !(km && FOREIGN.test(x))).slice(0, 3);
     const failed = !!h.err || !ans;
     order.length = 0;
     ans = tidy(renum(ans, mode === "sourced")).replace(/[ \t]+([.។,])/g, "$1").trim().slice(0, 5000);
@@ -3044,15 +3079,22 @@ async function askQuestion(req, env, me) {
     if ((mode === "sourced" && !covered) || (mode === "general" && service.size)) mode = service.size ? "none" : "general";
     // Mak, 22 Dec: no guessed fees or fines in official matters — an amount of money without a source is not shown
     if (official && !covered && mode !== "refused" && /[$៛]|\b(usd|khr|riels?|dollars?)\b|រៀល|ដុល្លារ/i.test(ans)) { mode = "none"; ans = sorry; }
-    if (failed) { ans = down; mode = "error"; covered = false; }
+    // the assistant took an everyday question for a service: its answer is a general one
+    if (switched && mode === "none" && ans !== sorry) mode = "general";
+    if ((!mode || mode === "service") && ans) mode = service.size ? "none" : "general";
+    // AI not available, but this service has a prepared or checked answer: show it as it is — free and instant
+    const ready = failed && service.size ? picked.find((c) => ["note", "draft"].includes(c.kind) && KHMER_RX.test(c.name) === km) : null;
+    if (ready) { ans = ready.text.trim(); order.push(ready); covered = true; mode = "sourced"; }
+    else if (failed) { ans = h.dry ? used : down; mode = "error"; covered = false; }
     const general = mode === "general", sources = covered ? order.map((c) => ({ name: c.name, url: c.url, checked: c.checked, kind: c.kind, level: c.level })) : [];
     await env.DB.prepare("INSERT INTO ask_log (user_id, q, lang, covered, sources, created) VALUES (?, ?, ?, ?, ?, ?)")
-      .bind(me.id, q.slice(0, 500), km ? "km" : "en", covered || mode === "chat" ? 1 : 0, JSON.stringify(failed ? ["error", h.err || "empty"] : general ? ["general"] : mode === "chat" ? ["chat"] : sources.map((x) => x.url)), now()).run();
-    return { answer: ans, covered, general, chat: mode === "chat", refused: mode === "refused", failed, sources, next: mode === "refused" || failed ? [] : next,
+      .bind(me.id, q.slice(0, 500), km ? "km" : "en", covered || mode === "chat" ? 1 : 0, JSON.stringify(mode === "error" ? ["error", h.err || "empty"] : general ? ["general"] : mode === "chat" ? ["chat"] : sources.map((x) => x.url)), now()).run();
+    return { answer: ans, covered, general, chat: mode === "chat", refused: mode === "refused", failed: mode === "error", model: editor ? h.model || "" : undefined, sources, next: mode === "refused" || failed ? [] : next,
       left: editor ? null : ASK_PER_USER_DAY - mine.n - 1 };
   };
   if (!wantStream) {
     if ((await read()) === "again") { full = ""; await round(); await read(); }
+    if (cutOff()) { full = ""; await round(); await read(); }
     return json(await finish());
   }
   // stream: "data: {"t": text}" while the answer is written, then "data: {"done": true, …}" with sources and next questions
@@ -3079,6 +3121,7 @@ async function askQuestion(req, env, me) {
   (async () => {
     try {
       if ((await read(show)) === "again") { full = ""; sent = 0; await round(); await read(show); }
+      if (cutOff()) { full = ""; sent = 0; await round(); await read(show); }
       await send({ done: true, ...(await finish()) });
     } catch (e) {
       console.log("ask stream", e);
@@ -3093,7 +3136,7 @@ let ASKOK = null;
 async function askHealth(env) {
   if (!ASKOK || Date.now() - ASKOK.at > 5 * 60e3) {
     ASKOK = { at: Date.now(), ok: false };
-    const h = env.GEMINI_API_KEY ? await askStream(env, "Reply with the word ok.", false) : { err: "no key" };
+    const h = askKey(env) ? await askStream(env, "Reply with the word ok.", false) : { err: "no key" };
     ASKOK.ok = !h.err; ASKOK.why = h.err || "";
     if (!h.err) await h.r.text();
   }
