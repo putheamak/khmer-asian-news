@@ -1038,6 +1038,15 @@ test("25 Dec (Mak): Ask — a prepared answer waiting for Mak's check; found by 
   await api("/api/ask/notes/" + n.notes.find((x) => /^NSSF for/.test(x.title)).id, { method: "DELETE", token: ed });
 });
 
+test("26 Dec (Mak): Ask never invents who a real person is — sources, or «no source»", async (t) => {
+  if (!process.env.FAKE_GEMINI) return t.skip("needs tools/local/fakegem.py");
+  const ed = await signIn(1001, "Mak"), ask = async (q, history) => (await api("/api/ask", { method: "POST", token: ed, body: { q, history } })).data;
+  const a = await ask("លោកម៉ក់ សិទ្ធិរិទ្ធ ជានរណា?");
+  assert.equal(a.covered, true, JSON.stringify(a)); assert.equal(a.sources[0].kind, "scholar"); assert.equal(a.chat, false);
+  const b = await ask("តើលោកមានសៀវភៅអ្វីខ្លះ?", [{ q: "លោកម៉ក់ សិទ្ធិរិទ្ធ ជានរណា?", a: "…" }]); assert.equal(b.covered, true, JSON.stringify(b));   // "he" = the person before
+  const c = await ask("Who is Sok Nobody?"); assert.equal(c.covered, false); assert.equal(c.general, false); assert.match(c.answer, /will not guess/);
+});
+
 test("25 Dec (Mak): Cambodia Publications — editors only; corrections, checked and hidden are kept", async () => {
   const ed = await signIn(1001, "Mak"), reader = await signIn(866000 + run, "Reader");
   assert.equal((await api("/api/pubs")).status, 403); assert.equal((await api("/api/pubs", { token: reader })).status, 403);

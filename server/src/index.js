@@ -151,7 +151,8 @@ const URL_IN_TEXT = /https?:\/\/|www\.|t\.me\/|\b[a-z0-9-]+\.(?:com|net|org|kh|m
 // RED = clearly against the community rules → frozen at once for the editor. YELLOW = needs a second look → waits for
 // another owner/admin of the same Page (or the editor when one person runs the Page). Everything else is GREEN → live.
 // Free word rules for now (no AI cost); edit these lists to tune them.
-import { ASK_TOPICS, ASK_OFFICIAL, ASK_MAKE, ASK_SMALL, ASK_NEWS, askCore, askTopicsOf, askPick, askPrompt, askCites } from "./asklib.js";
+import { ASK_PERSON, askNamePrompt, askNames, askKnownPeople, askSamePerson, askPeople, askPersonPrompt } from "./askpeople.js";
+import { srcText, FORMAT, ASK_TOPICS, ASK_OFFICIAL, ASK_MAKE, ASK_SMALL, ASK_NEWS, askCore, askTopicsOf, askPick, askPrompt, askCites } from "./asklib.js";
 export const RED_WORDS = [
   // gambling and betting (never on the site)
   "casino", "betting", "sportsbook", "slot game", "online slot", "baccarat", "ភ្នាល់", "កាស៊ីណូ", "ល្បែងស៊ីសង", "បាការ៉ា",
@@ -2876,27 +2877,27 @@ async function askLibrary(env) {
     const k = marks[d.id] || {};
     if (k.state === "hide") continue;
     const text = [d.title_km, d.title, `${(d.authors || []).join(", ")} · ${d.publisher} · ${d.date}`, k.sum_km || d.sum_km, k.sum_en || d.sum_en].filter(Boolean).join("\n");
-    chunks.push({ name: `${d.title.slice(0, 110)} (${d.publisher.split(/[,(]/)[0].trim()}, ${d.date.slice(0, 4)})`, url: d.url, checked: d.checked, kind: "pub", text });
+    chunks.push({ name: `${d.title.slice(0, 110)} (${d.publisher.split(/[,(]/)[0].trim()}, ${d.date.slice(0, 4)})`, url: d.url, checked: d.checked, kind: "pub", text, authors: d.authors || [] });
   }
   ASKLIB = { at: Date.now(), chunks };
   return chunks;
 }
 // 22 Dec 20:25 (Mak: "7 out of 7 could not answer"): Wikipedia (free, no key) is looked up live for places and general
 // facts — never for fees, documents or deadlines (official pages and the editor's notes only).
-async function askWiki(env, q, km) {
+async function askWiki(env, q, km, exact = false) {            // exact = the page with this title (a person), not a search
   const out = [], langs = km ? ["km", "en"] : ["en"];
   const latin = (q.match(/[A-Za-z][A-Za-z0-9'-]+/g) || []).join(" ");
   await Promise.all(langs.map(async (lg) => {
     const term = lg === "en" && km ? latin : km ? askCore(q) : q.replace(/^(what|who|where|when|why|how|which)\b( (is|are|was|were|did|do|does|to|can))?( the)?/i, "").replace(/[?!.]/g, " ").trim();   // the subject, not the whole sentence
     if (!term || term.length < 3) return;
     const base = env.WIKI_BASE ? `${env.WIKI_BASE}${lg}/w/api.php` : `https://${lg}.wikipedia.org/w/api.php`;
-    const u = `${base}?action=query&generator=search&gsrsearch=${encodeURIComponent(term)}&gsrlimit=2&prop=extracts%7Cinfo&inprop=url&explaintext=1&exchars=2500&format=json&origin=*`;
+    const u = `${base}?action=query&${exact ? `titles=${encodeURIComponent(term)}&redirects=1` : `generator=search&gsrsearch=${encodeURIComponent(term)}&gsrlimit=2`}&prop=extracts%7Cinfo&inprop=url&explaintext=1&exchars=2500&format=json&origin=*`;
     try {
       const r = await fetch(u, { headers: { "User-Agent": "TapromAsk/1.0 (https://taprom.com)" }, cf: { cacheTtl: 3600, cacheEverything: true } });
       if (!r.ok) return;
       const d = await r.json();
       for (const pg of Object.values(d?.query?.pages || {})) {
-        if (pg.extract && pg.extract.length > 80)
+        if (pg.extract && pg.extract.length > 80 && !(exact && /may (also )?refer to/.test(pg.extract.slice(0, 200))))
           out.push({ name: `Wikipedia (${lg === "km" ? "ខ្មែរ" : "English"}) · ${pg.title}`, url: pg.fullurl, checked: new Date().toISOString().slice(0, 10), kind: "wiki", text: pg.extract });
       }
     } catch (e) { console.log("ask wiki", lg, e); }
@@ -2992,6 +2993,15 @@ async function askStream(env, prompt, stream) {
     return { err: es[es.length - 1].message, dry: es.some((x) => x.dry) };                      // 25 Dec: the reason is kept (Ask was down for hours and said "no information")
   }
 }
+// who is the question about? → spellings of the name, or [] (nobody named)
+async function askWho(env, talk, q) {
+  const models = env.ASK_MODELS ? env.ASK_MODELS.split(",") : env.GEMINI_FREE_KEY ? ASK_FREE : ASK_PAID, stop = new AbortController();
+  try {
+    const h = await within(askTry(env, models[models.length - 1], askNamePrompt(talk, q), false, stop), 6000);
+    let t = ""; for await (const p of askPieces(h)) t += p;
+    return askNames(t);
+  } catch (e) { stop.abort(); return []; }
+}
 async function* askPieces(h) {
   const piece = (d) => (d?.candidates?.[0]?.content?.parts || []).map((x) => x.text || "").join("");
   if (!h.stream) { yield piece(await h.r.json()); return; }
@@ -3035,6 +3045,8 @@ async function askQuestion(req, env, me) {
     : "Sorry — the AI service is not answering right now. Your question is fine; please ask again in a moment.";
   const used = km ? "សំណួរឥតគិតថ្លៃសម្រាប់ថ្ងៃនេះអស់ហើយ។ សូមត្រឡប់មកវិញក្រោយម៉ោង ៣ រសៀល (ម៉ោងនៅកម្ពុជា)។ សំណួរអំពីសេវារដ្ឋ ដូចជាទិដ្ឋាការ និងបណ្ណបើកបរ នៅតែមានចម្លើយ។"
     : "Today's free questions are used up. Please come back after 3 pm (Cambodia time). Questions about official services, such as visas and driving licences, are still answered.";
+  const unknown = km ? "សូមអភ័យទោស យើងខ្ញុំមិនទាន់មានប្រភពដែលអាចទុកចិត្តបានអំពីបុគ្គលនេះទេ ដូច្នេះយើងខ្ញុំមិនទាយទេ។ បើជាអ្នកស្រាវជ្រាវ ឬអ្នកនិពន្ធ សូមសរសេរឈ្មោះជាអក្សរឡាតាំង (ដូចក្នុងលិខិតឆ្លងដែន) ដើម្បីឱ្យស្វែងរកបានត្រឹមត្រូវជាងនេះ។"
+    : "Sorry, we have no reliable source about this person, so we will not guess. If this is a researcher or a writer, please write the name in Latin letters, as in a passport, so the search works better.";
   const wantStream = b.stream === true;
 
   // one round = pick the sources of ONE path, and ask Gemini. `topics` not empty = the official-service path.
@@ -3042,8 +3054,21 @@ async function askQuestion(req, env, me) {
   const [lib, notes] = small || make ? [[], []] : await Promise.all([askLibrary(env), askNoteChunks(env)]);
   const usable = notes.concat(editor ? lib : lib.filter((c) => c.kind !== "draft"));   // drafts (not yet checked by Mak): editors only, also after Ask opens
   let switched = false, noService = false;
+  // 26 Dec: a question about a real person → the name first (one small call), then only sources about that person
+  let names = [];
+  if (!small && !make && !service.size && (ASK_PERSON.test(q) || (prevQ && (follow || [...q].length < 60) && hist.slice(-3).some((x) => ASK_PERSON.test(x.q)) && !ASK_NEWS.test(q)))) {
+    names = km ? askKnownPeople(usable, q) : [];
+    const before = !names.length && km && prevQ ? askKnownPeople(usable, hist.slice(-3).map((x) => x.q).join(" ")) : [];
+    if (before.length && follow) names = before;
+    if (!names.length) { names = await askWho(env, talk, q); const same = askSamePerson(before, names); if (same.length) names = same; }
+  }
   const round = async () => {
     official = service.size > 0 || (!make && !small && ASK_OFFICIAL.test(findQ));
+    if (names.length) {
+      picked = await askPeople(env, names, `${prevQ} ${q}`, km, usable, askPick(notes, findQ, new Set()), (n, exact) => askWiki(env, n, /[\u1780-\u17ff]/.test(n), exact));
+      h = !picked.length ? { fixed: unknown } : askKey(env) ? await askStream(env, askPersonPrompt({ km, picked, talk, q, today, srcText, format: FORMAT }), wantStream) : { err: "no key" };
+      return;
+    }
     if (service.size) picked = askPick(usable, findQ, service);
     else if (small || make) picked = [];
     else {
@@ -3085,9 +3110,10 @@ async function askQuestion(req, env, me) {
   };
   // the light model sometimes stops in the middle of a sentence: ask once more
   // …or puts Thai, Lao or Burmese letters into a Khmer word: the same (unless the person asked for those languages)
-  const FOREIGN = /[\u0e00-\u0eff\u1000-\u109f]/, cutOff = () => !again && !h.err && ((!/\n\s*NEXT/.test(full) && !/[។៕.!?)\]»"”:]\s*$/.test(full.trim()))
-    || (km && FOREIGN.test(full.split(/\n\s*NEXT/)[0]) && !FOREIGN.test(q) && !/ថៃ|ឡាវ|ភូមា|មីយ៉ាន់ម៉ា/.test(findQ))) && !!++again;
+  const FOREIGN = names.length ? /[\u0e00-\u0eff\u1000-\u109f]/ : /[\u0e00-\u0eff\u1000-\u109f\u0400-\u04ff\u01a0-\u01b0\u1ea0-\u1ef9\u3040-\u30ff\u4e00-\u9fff]|[\u1780-\u17d3][a-z]/, cutOff = () => !again && !h.err && ((!/\n\s*NEXT/.test(full) && !/[។៕.!?)\]»"”:]\s*$/.test(full.trim()))
+    || (km && FOREIGN.test(full.split(/\n\s*NEXT/)[0]) && !FOREIGN.test(q) && !/ថៃ|ឡាវ|ភូមា|មីយ៉ាន់ម៉ា|ចិន|ជប៉ុន|វៀតណាម|រុស្ស/.test(findQ))) && !!++again;
   const read = async (onPiece) => {
+    if (h.fixed) { full = `MODE: none\nANSWER:\n${h.fixed}\nNEXT:\n`; return; }
     if (h.err) return;
     for await (const p of askPieces(h)) { full += p; if (switchTo()) return "again"; if (onPiece) await onPiece(); }
     h.over = true; return switchTo() ? "again" : "";
@@ -3104,6 +3130,7 @@ async function askQuestion(req, env, me) {
     if (official && !covered && mode !== "refused" && /[$៛]|\b(usd|khr|riels?|dollars?)\b|រៀល|ដុល្លារ/i.test(ans)) { mode = "none"; ans = sorry; }
     // the assistant took an everyday question for a service: its answer is a general one
     if (switched && mode === "none" && ans !== sorry) mode = "general";
+    if (mode === "chat" && !small && !make && !/[\d០-៩]/.test(q)) mode = "general";              // 26 Dec: an invented fact was shown without its label
     if ((!mode || mode === "service") && ans) mode = service.size ? "none" : "general";
     // AI not available, but this service has a prepared or checked answer: show it as it is — free and instant
     const ready = failed && service.size ? picked.find((c) => ["note", "draft"].includes(c.kind) && KHMER_RX.test(c.name) === km) : null;
