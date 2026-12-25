@@ -68,7 +68,7 @@ brief:
     - {from: 2027-01-01, in: 1.50, out: 7.50}
   # Flex (Mak, 25 Dec): Google's half-price mode, same model. A refused or late call is asked again in the normal mode; after 2
   # failures in a row, or max_minutes of Flex in one run, the rest of the run is normal, so stories stay on time.
-  flex: {enabled: false, timeout_seconds: 150, max_minutes: 15}
+  flex: {enabled: true, timeout_seconds: 150, max_minutes: 15}
   # Thinking (Mak, 9 Dec 22:10): lighter thinking for writing and checking to save money; quality is still a must —
   # every summary still passes the code check + AI fact check (one rewrite), and Mak corrects by hand after it is live.
   # medium = about half the thinking of the normal setting. Back to full: remove these two lines. Watch passed/failed in ai-usage.

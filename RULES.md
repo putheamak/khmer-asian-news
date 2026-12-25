@@ -1590,3 +1590,16 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - When Mak asks "am I right or confused?": check the code, answer honestly first, and build after he says yes.
 - Buyers and sellers read Khmer: an error from the server is always translated on the page.
 - After an earlier fix of ours was incomplete, say so plainly.
+
+### 25 Dec 2026, 14:45 — Gemini at half price: Flex mode (Mak: option A, before the January price rise)
+- Google doubles the price on 1 Jan 2027 ($0.75/$3.75 → $1.50/$7.50 per 1M tokens). Average 17–24 Dec: $0.64 a day, 18 stories. In Flex mode the same
+  model costs half, so January should cost about the same as December. The daily limit stays $1. Model, thinking, prompts and every check stay the same.
+- Flex is slower and sometimes refused. A refused or late call (150 s) is asked again in the normal mode at once; after 2 failures in a row, or 15 minutes of
+  Flex in one run, the rest of that run is normal (config `brief: flex`). Stories on time come before the saving. To switch it off: `enabled: false`.
+- FIX: the cost counter had one fixed price, so from 1 January the $1 limit would really have allowed $2. Now `brief: prices` holds each price with its start
+  date; Flex calls are counted at half. When Google changes a price or we change the model, add a line there.
+- Trial on 4 real stories (nothing published): Flex 7 of 8 calls, 1 refused and answered by the normal mode; 28 s a call instead of 10 s; $0.033 against $0.066.
+  So a radar run takes about 10 minutes longer. Repeat it with the workflow "Flex test (read only)".
+- The Telegram report says how many calls were half price. A call that got no answer in time may still be billed by Google: it is reported, not counted.
+- Review with Mak on real runs before 31 Dec: number of stories, time live, $ per story. Only the radar uses Flex; «សួរតាព្រហ្ម» stays normal (readers wait for it).
+- Checks: tests/test_flex.py.
