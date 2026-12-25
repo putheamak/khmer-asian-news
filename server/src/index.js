@@ -2937,6 +2937,9 @@ async function askNotes(req, env, me, m, id) {
 // Each model has its own free number of questions a day: the two good ones first (about 20 each), then the light one (about 500).
 // A model whose day is used up is skipped until midnight in California (15:00 in Cambodia; 14:00 in summer), when Google counts again.
 const ASK_FREE = ["gemini-3.6-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite"], ASK_PAID = ["gemini-3.6-flash", "gemini-3.5-flash-lite"];
+// Free calls can hang for minutes (26 Dec: 137 s): a model that has not started to write in 5 s is left, and skipped for 10 minutes.
+const askSlow = new Map(), ASK_START_MS = 5000, ASK_LAST_MS = 25000;
+const within = (p, ms) => { let t; return Promise.race([p, new Promise((_, no) => { t = setTimeout(() => no(new Error("too slow")), ms); })]).finally(() => clearTimeout(t)); };
 const askDry = new Map(), askKey = (env) => env.GEMINI_FREE_KEY || env.GEMINI_API_KEY;
 const pacificDay = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
 async function askStream(env, prompt, stream, skip = 0) {
@@ -2944,13 +2947,22 @@ async function askStream(env, prompt, stream, skip = 0) {
   const base = env.GEMINI_BASE || "https://generativelanguage.googleapis.com", free = !!env.GEMINI_FREE_KEY;
   const models = env.ASK_MODELS ? env.ASK_MODELS.split(",") : free ? ASK_FREE : [env.GEMINI_MODEL || ASK_PAID[0], ASK_PAID[1]];
   let err = "", dry = 0;
-  for (const model of models.slice(Math.min(skip, models.length - 1))) {
+  const list = models.slice(Math.min(skip, models.length - 1));
+  for (const model of list) {
+    const last = model === list[list.length - 1];
+    if (!last && (askSlow.get(model) || 0) > Date.now()) continue;
     if (askDry.get(model) === pacificDay()) { dry++; err = err || "429 the free questions of today are used up"; continue; }
     const gen = { temperature: model.includes("lite") ? 0.2 : 0.4, thinkingConfig: model.startsWith("gemini-3") ? { thinkingLevel: "low" } : { thinkingBudget: 0 } };
-    const r = await fetch(`${base}/v1beta/models/${model}:${stream ? "streamGenerateContent?alt=sse" : "generateContent"}`, { method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": askKey(env) },
-      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: gen }) }).catch(() => null);
-    if (r && r.ok) return { r, stream, model };
+    const stop = new AbortController(), t0 = Date.now(), ms = last ? ASK_LAST_MS : ASK_START_MS;
+    let r = null, slow = false;
+    try {
+      r = await within(fetch(`${base}/v1beta/models/${model}:${stream ? "streamGenerateContent?alt=sse" : "generateContent"}`, { method: "POST", signal: stop.signal,
+        headers: { "Content-Type": "application/json", "x-goog-api-key": askKey(env) },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: gen }) }), ms);
+      if (r.ok && !stream) return { r, stream, model };
+      if (r.ok) { const rd = r.body.getReader(), first = await within(rd.read(), Math.max(500, ms - (Date.now() - t0))); return { r, rd, first, stream, model }; }
+    } catch (e) { slow = e.message === "too slow"; r = null; stop.abort(); }
+    if (slow) { askSlow.set(model, Date.now() + 10 * 60e3); err = err || "too slow"; console.log("ask gemini", model, "too slow"); continue; }
     const body = r ? await r.text().catch(() => "") : "", why = r ? body.match(/"message":\s*"([^"]{0,120})/)?.[1] || "" : "no connection";
     if (r?.status === 429 && /PerDay/i.test(body)) { askDry.set(model, pacificDay()); dry++; }
     err = err || `${r ? r.status : 0} ${why}`; console.log("ask gemini", model, r?.status, why);
@@ -2960,12 +2972,13 @@ async function askStream(env, prompt, stream, skip = 0) {
 async function* askPieces(h) {
   const piece = (d) => (d?.candidates?.[0]?.content?.parts || []).map((x) => x.text || "").join("");
   if (!h.stream) { yield piece(await h.r.json()); return; }
-  const rd = h.r.body.getReader(), dec = new TextDecoder();
+  const rd = h.rd || h.r.body.getReader(), dec = new TextDecoder();
   let buf = "";
   for (;;) {
-    const { value, done } = await rd.read();
-    if (done) break;
-    buf += dec.decode(value, { stream: true });
+    const got = h.first || await within(rd.read(), 20000).catch(() => ({ done: true }));          // stuck in the middle: finish with what is there
+    h.first = null;
+    if (got.done) break;
+    buf += dec.decode(got.value, { stream: true });
     let i;
     while ((i = buf.indexOf("\n")) >= 0) {
       const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
