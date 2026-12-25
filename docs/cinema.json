@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-24T11:48+00:00",
+ "updated": "2026-12-25T11:49+00:00",
  "opens": "19:00",
  "tonight": {
-  "date": "2026-12-24",
-  "id": "f9j2MTYsF0o"
+  "date": "2026-12-25",
+  "id": "FBOaD2TFnhw"
  },
  "days": [
   {
@@ -337,31 +337,31 @@
        "country": "cn",
        "khmer_made": false,
        "audio": "km",
-       "title": "កូនក្រមុំជំនួស (Fated to Love You)",
+       "title": "ផែនការស្នេហ៏ឃាតករស្រី (Ancient Workplace, Love Handbook)",
        "kind": "series",
-       "id": "spMux4AT2a8",
-       "series": "9vii2sCDxhc",
-       "ep": 5,
-       "eps": 8,
+       "id": "i0U_DHJytRs",
+       "series": "i0U_DHJytRs",
+       "ep": 1,
+       "eps": 30,
        "total": null,
-       "minutes": 35,
+       "minutes": 19,
        "age": 13,
        "genre": "series"
       },
       {
-       "at": "19:45",
+       "at": "19:30",
        "channel": "TVB Cambodia",
        "country": "hk",
        "khmer_made": false,
        "audio": "km",
-       "title": "TVB - បេសកកម្មក្រុមឥន្ទ្រី (Airport Strikers)",
+       "title": "ភ្លើងអំណាចលើផ្លូវយុត្តិធម៌ (Momentary Lapse of Reason)",
        "kind": "series",
-       "id": "Rffax2ZXZO8",
-       "series": "lC-cZ2X_gOI",
-       "ep": 5,
-       "eps": 25,
-       "total": 25,
-       "minutes": 43,
+       "id": "fM79B7VqBEg",
+       "series": "fM79B7VqBEg",
+       "ep": 1,
+       "eps": 20,
+       "total": 20,
+       "minutes": 44,
        "age": 13,
        "genre": "series"
       }
@@ -400,7 +400,7 @@
        "published": "2026-09-22T13:00:28Z",
        "genre": "",
        "age": 13,
-       "views": 11252
+       "views": 11256
       },
       {
        "at": "22:45",
@@ -416,7 +416,7 @@
        "published": "2026-10-12T12:00:18Z",
        "genre": "action",
        "age": 13,
-       "views": 9722
+       "views": 9742
       }
      ]
     },
@@ -429,35 +429,19 @@
        "country": "kh",
        "khmer_made": true,
        "audio": "km",
-       "title": "ក្រយាស្នេហ៍ Kraya Sneh",
+       "title": "គ្រូគណិត (The Romantic Equation)",
        "kind": "series",
-       "id": "lfwWstX99AE",
-       "series": "p9ZzIrU2DJo",
-       "ep": 5,
-       "eps": 63,
+       "id": "ZRhsb-5wF50",
+       "series": "ZRhsb-5wF50",
+       "ep": 1,
+       "eps": 13,
        "total": null,
-       "minutes": 31,
+       "minutes": 32,
        "age": 13,
        "genre": "series"
       },
       {
        "at": "19:45",
-       "id": "212wwvazt6w",
-       "title": "The Money and Family - មានលុយគ្មានគ្រួសារ",
-       "link": "https://www.youtube.com/watch?v=212wwvazt6w",
-       "channel": "Sastra Film",
-       "country": "kh",
-       "kind": "film",
-       "khmer_made": true,
-       "audio": "km",
-       "minutes": 45,
-       "published": "2024-09-08T13:00:02Z",
-       "genre": "",
-       "age": 13,
-       "views": 63077
-      },
-      {
-       "at": "20:40",
        "id": "FBOaD2TFnhw",
        "title": "The Dark Mother · ម៉ែក្រឡាភ្លើង",
        "link": "https://www.youtube.com/watch?v=FBOaD2TFnhw",
@@ -470,7 +454,158 @@
        "published": "2026-04-12T14:00:28Z",
        "genre": "horror",
        "age": 16,
-       "views": 4317349
+       "views": 4325831
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "halls": [
+    {
+     "id": "series",
+     "shows": [
+      {
+       "at": "19:00",
+       "channel": "KOOL Drama (Khmer Dub)",
+       "country": "cn",
+       "khmer_made": false,
+       "audio": "km",
+       "title": "ផែនការស្នេហ៏ឃាតករស្រី (Ancient Workplace, Love Handbook)",
+       "kind": "series",
+       "id": "daKd_HveNXo",
+       "series": "i0U_DHJytRs",
+       "ep": 2,
+       "eps": 30,
+       "total": null,
+       "minutes": 16,
+       "age": 13,
+       "genre": "series"
+      },
+      {
+       "at": "19:30",
+       "channel": "TVB Cambodia",
+       "country": "hk",
+       "khmer_made": false,
+       "audio": "km",
+       "title": "ភ្លើងអំណាចលើផ្លូវយុត្តិធម៌ (Momentary Lapse of Reason)",
+       "kind": "series",
+       "id": "nlWvocoN6gc",
+       "series": "fM79B7VqBEg",
+       "ep": 2,
+       "eps": 20,
+       "total": 20,
+       "minutes": 44,
+       "age": 13,
+       "genre": "series"
+      }
+     ]
+    },
+    {
+     "id": "films",
+     "shows": [
+      {
+       "at": "19:00",
+       "id": "Ypr55c51cAE",
+       "title": "Crazy Snake",
+       "link": "https://www.youtube.com/watch?v=Ypr55c51cAE",
+       "channel": "WeTV Movie (Tencent)",
+       "country": "cn",
+       "kind": "film",
+       "khmer_made": false,
+       "audio": "zh",
+       "minutes": 90,
+       "published": "2025-08-06T12:01:10Z",
+       "genre": "action",
+       "age": 13,
+       "views": 35986
+      },
+      {
+       "at": "20:40",
+       "id": "DOc56r5e1Zo",
+       "title": "The Eightfold Siege",
+       "link": "https://www.youtube.com/watch?v=DOc56r5e1Zo",
+       "channel": "Youku Movie",
+       "country": "cn",
+       "kind": "film",
+       "khmer_made": false,
+       "audio": "zh",
+       "minutes": 80,
+       "published": "2026-10-07T08:00:08Z",
+       "genre": "",
+       "age": 13,
+       "views": 16153
+      },
+      {
+       "at": "22:10",
+       "id": "pwc9mm4GD-0",
+       "title": "Novoland: The Castle in the Sky",
+       "link": "https://www.youtube.com/watch?v=pwc9mm4GD-0",
+       "channel": "WeTV Movie (Tencent)",
+       "country": "cn",
+       "kind": "film",
+       "khmer_made": false,
+       "audio": "zh",
+       "minutes": 91,
+       "published": "2025-06-17T13:01:35Z",
+       "genre": "action",
+       "age": 13,
+       "views": 30973
+      }
+     ]
+    },
+    {
+     "id": "khmer",
+     "shows": [
+      {
+       "at": "19:00",
+       "channel": "Hang Meas Khmer Drama",
+       "country": "kh",
+       "khmer_made": true,
+       "audio": "km",
+       "title": "គ្រូគណិត (The Romantic Equation)",
+       "kind": "series",
+       "id": "Ga3rlgiivLE",
+       "series": "ZRhsb-5wF50",
+       "ep": 2,
+       "eps": 13,
+       "total": null,
+       "minutes": 34,
+       "age": 13,
+       "genre": "series"
+      },
+      {
+       "at": "19:45",
+       "id": "Ck18DwAShQI",
+       "title": "លម្អៀង",
+       "link": "https://www.youtube.com/watch?v=Ck18DwAShQI",
+       "channel": "Sastra Film",
+       "country": "kh",
+       "kind": "film",
+       "khmer_made": true,
+       "audio": "km",
+       "minutes": 54,
+       "published": "2024-09-14T13:00:13Z",
+       "genre": "",
+       "age": 13,
+       "views": 62099
+      },
+      {
+       "at": "20:50",
+       "id": "rWI9C-E6Icw",
+       "title": "The Hand · សងដៃខ្ញុំវិញ",
+       "link": "https://www.youtube.com/watch?v=rWI9C-E6Icw",
+       "channel": "Sastra Film",
+       "country": "kh",
+       "kind": "film",
+       "khmer_made": true,
+       "audio": "km",
+       "minutes": 97,
+       "published": "2026-05-17T23:24:25Z",
+       "genre": "horror",
+       "age": 16,
+       "views": 2358941
       }
      ]
     }
@@ -479,6 +614,7 @@
  ],
  "shown": [
   "ndUNCaNYbHY",
-  "f9j2MTYsF0o"
+  "f9j2MTYsF0o",
+  "FBOaD2TFnhw"
  ]
 }
