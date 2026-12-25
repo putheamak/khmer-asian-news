@@ -2,6 +2,21 @@
 // (the editor's notes, Cambodia Publications, Wikipedia, OpenAlex = the open index of research). No source → Ask says so; the AI is not asked.
 export const ASK_PERSON = /ជានរណា|ជាអ្នកណា|ជាអ្នកឯណា|ជាមនុស្សបែប|ស្គាល់.{0,12}(លោក|អ្នកស្រី|បណ្ឌិត)|(?<!ពិភព)លោក(?!អ្នក|ិយ)|អ្នកស្រី|សាស្ត្រាចារ្យ|បណ្ឌិត|ឯកឧត្តម|លោកជំទាវ|ប្រវត្តិរូប|គាត់|\bwho('s| is| was| are)\b|\bprof(essor|\.)|\bdr\.? |\b(mr|mrs|ms)\.? |biograph|\b(his|her) (books?|work|papers?|research|job|university)\b/i;
 export const askNameNorm = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/h/g, "").replace(/(.)\1+/g, "$1").replace(/[^a-z ]+/g, " ").trim().split(/\s+/).filter(Boolean).sort().join(" ");
+// A Khmer name and its Latin spelling have the same consonants: ម៉ក់ សិទ្ធិរិទ្ធ = Mak Sithirith = "mk strt". No AI needed, always the same result.
+const KH = { ក: "k", ខ: "k", គ: "k", ឃ: "k", ង: "n", ច: "c", ឆ: "c", ជ: "c", ឈ: "c", ញ: "n", ដ: "t", ឋ: "t", ឌ: "t", ឍ: "t", ណ: "n", ត: "t", ថ: "t", ទ: "t", ធ: "t", ន: "n", ប: "p", ផ: "p", ព: "p", ភ: "p", ម: "m", រ: "r", ល: "l", ឡ: "l", វ: "v", ស: "s" };
+const one = (s) => s.replace(/(.)\1+/g, "$1");
+export const askSkelKm = (t) => one([...String(t)].map((c) => KH[c] || "").join(""));
+const LA = { b: "p", d: "t", g: "k", j: "c", w: "v", q: "k", z: "s", f: "p" };
+export const askSkelLa = (w) => one(askNameNorm(w).replace(/ng/g, "n").replace(/[aeiouy ]/g, "").replace(/./g, (c) => LA[c] || c));
+export function askKnownPeople(chunks, text) {                   // authors of our publications who are named in a Khmer text
+  const k = askSkelKm(text), out = new Map();
+  for (const a of chunks.flatMap((c) => c.authors || [])) {
+    const w = a.replace(/[,.]/g, " ").trim().split(/\s+/).map(askSkelLa).filter(Boolean);
+    if (w.length < 2 || w.length > 3 || w.join("").length < 6) continue;
+    if ([w, [...w].reverse()].some((x) => k.includes(one(x.join(""))))) out.set(askNameNorm(a), a);
+  }
+  return [...out.values()].slice(0, 2);
+}
 export const askNamePrompt = (talk, q) => `Which real person is the last question about? Use the conversation to understand "he", "she", «លោក», «គាត់».
 Write ONE line only: the person's name in Latin letters, family name first for Cambodians. For a Khmer name give 4 likely spellings separated by " | ",
 the way Cambodians write their names in passports and research papers (example: ហេង សុវណ្ណារិទ្ធ → Heng Sovannarith | Heng Sovanarith | Heng Sovannarit | Heng Sovanarit).
@@ -42,7 +57,8 @@ export async function askPeople(env, names, q, km, usable, notes, wikiOf) {
   const qn = q.replace(/\s+/g, "");
   const wiki = wk.flat().filter((c, i, all) => all.findIndex((x) => x.url === c.url) === i).filter((c) => {
     const title = c.name.split(" · ").slice(1).join(" · ").replace(/\(.*?\)/g, "").trim();
-    return want.has(askNameNorm(title)) || (/[\u1780-\u17ff]/.test(title) && title.length > 5 && qn.includes(title.replace(/\s+/g, "")));
+    const tt = askNameNorm(title).split(" ");
+    return [...want].some((n) => n.split(" ").length > 1 && n.split(" ").every((x) => tt.includes(x))) || (/[\u1780-\u17ff]/.test(title) && title.length > 5 && qn.includes(title.replace(/\s+/g, "")));
   });
   return [...notes.slice(0, 2), ...wiki.slice(0, 2), ...(oa ? [oa] : []), ...chunksPub.slice(0, 3)].slice(0, 6);
 }
