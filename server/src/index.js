@@ -3041,7 +3041,7 @@ async function askQuestion(req, env, me) {
     order.length = 0;
     ans = tidy(renum(ans, mode === "sourced")).replace(/[ \t]+([.។,])/g, "$1").trim().slice(0, 5000);
     let covered = mode === "sourced" && order.length > 0;
-    if (mode === "sourced" && !covered) mode = service.size ? "none" : "general";
+    if ((mode === "sourced" && !covered) || (mode === "general" && service.size)) mode = service.size ? "none" : "general";
     // Mak, 22 Dec: no guessed fees or fines in official matters — an amount of money without a source is not shown
     if (official && !covered && mode !== "refused" && /[$៛]|\b(usd|khr|riels?|dollars?)\b|រៀល|ដុល្លារ/i.test(ans)) { mode = "none"; ans = sorry; }
     if (failed) { ans = down; mode = "error"; covered = false; }

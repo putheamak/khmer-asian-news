@@ -62,7 +62,7 @@ export const askCore = (q) => askNorm(q).replace(KM_STOP, " ").replace(/[?!។�
 export const askLow = (t) => " " + askNorm(t).replace(/[^a-z0-9\u1780-\u17ff]+/g, " ") + " ";
 export function askTerms(q) {
   const t = askCore(q), out = new Set();
-  for (const w of t.match(/[a-z0-9]{3,}/g) || []) if (!ASK_STOP.has(w) && !/^cambodian?$/.test(w)) out.add(" " + (w.length >= 7 ? w.slice(0, 6) : w));   // extend ≈ extension
+  for (const w of t.match(/[a-z0-9]{3,}/g) || []) if (!ASK_STOP.has(w) && !/^cambodian?$/.test(w)) out.add(" " + (/^exten[ds]/.test(w) ? "exten" : w.length >= 7 ? w.slice(0, 6) : w));   // extend ≈ extension
   for (const run of t.match(/[\u1780-\u17ff]+/g) || []) {            // Khmer has no spaces: 4-letter pieces
     const ch = [...run]; if (ch.length < 4 && ch.length > 1) out.add(run);
     for (let i = 0; i + 4 <= ch.length; i++) out.add(ch.slice(i, i + 4).join(""));

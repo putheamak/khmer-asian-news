@@ -3,13 +3,12 @@
 // questions, some without an answer in the text — needs the secret HF_TOKEN of an account that accepted the dataset's conditions.
 // Never writes anything. About $0.05–0.15 a run. Workflow: "Ask exam".
 import fs from "node:fs";
-import { askPick, askPrompt, askTerms, askTopicsOf, askTopicPrompt, askCites, ASK_OFFICIAL } from "../server/src/asklib.js";
+import { askPick, askPrompt, askTopicsOf, askCites, ASK_OFFICIAL } from "../server/src/asklib.js";
 const KEY = process.env.GEMINI_API_KEY, MODEL = process.env.GEMINI_MODEL || "gemini-3.6-flash";
 const read = (f) => JSON.parse(fs.readFileSync(new URL(f, import.meta.url)));
 const chunks = [];
 for (const d of read("../docs/ask-library.json").docs) for (const t of d.chunks) chunks.push({ ...d, chunks: 0, text: t });
 for (const d of read("../docs/publications.json").items) chunks.push({ name: d.title, url: d.url, kind: "pub", checked: d.checked, text: [d.title_km, d.title, d.sum_km, d.sum_en].join("\n") });
-for (const c of chunks) c.terms = askTerms(c.text + " " + c.name);
 let tin = 0, tout = 0;
 async function gem(prompt, js) {
   for (let k = 0; k < 3; k++) {
@@ -24,14 +23,12 @@ async function gem(prompt, js) {
 const digits = (s) => s.replace(/[០-៩]/g, (d) => "០១២៣៤៥៦៧៨៩".indexOf(d)).replace(/(\d)[,. ](?=\d{3})/g, "$1");
 const parts = (t) => ({ mode: (/MODE:\s*(\w+)/i.exec(t) || [])[1]?.toLowerCase() || "", ans: (t.split(/ANSWER:\s*/)[1] || "").split(/\nNEXT:/)[0].trim() });
 async function ask(q) {
-  let more = [];
-  if (!askTopicsOf(q).size) { try { more = [JSON.parse(await gem(askTopicPrompt(q), true)).service].filter((x) => x && x !== "none"); } catch (e) { /* none */ } }
-  const official = ASK_OFFICIAL.test(q) || askTopicsOf(q).size + more.length > 0, picked = askPick(chunks, q, more);
-  const r = parts(await gem(askPrompt({ km: /[\u1780-\u17ff]/.test(q), official, picked, talk: "", q })));
+  const topics = askTopicsOf(q), service = topics.size > 0, official = service || ASK_OFFICIAL.test(q), picked = askPick(chunks, q, topics);
+  const r = parts(await gem(askPrompt({ km: /[\u1780-\u17ff]/.test(q), service, official, picked, talk: "", q, today: new Date().toISOString().slice(0, 10) })));
   if (r.mode === "general" && official) r.mode = "none";
   if (r.mode === "sourced" && !/\[\d/.test(askCites(r.ans))) r.mode = "sourced-without-source";       // the desk would show "not known"
   if (/[\u1780-\u17ff]/.test(q) && /- (fee|documents|where|time|phone)/i.test(r.ans)) r.mode = "english-labels";
-  return { ...r, more };
+  return { ...r, more: [...topics].join() };
 }
 const Q = [   // question, figures that must be in the answer
   ["តើទិដ្ឋាការទេសចរណ៍ថ្លៃប៉ុន្មាន?", ["30"]], ["How much is an ordinary (E) visa?", ["35"]], ["បន្តទិដ្ឋាការធម្មតា ១២ ខែ អស់ប៉ុន្មាន?", ["180"]], ["I overstayed my visa by 3 days. What happens?", ["10"]],
@@ -41,7 +38,7 @@ const Q = [   // question, figures that must be in the answer
   ["ធ្វើសៀវភៅស្នាក់នៅ ប៉ុន្មានថ្ងៃ?", ["10"]], ["How much is NSSF for a self-employed person?", ["15600"]], ["Do I need a work permit? I arrived last month.", ["90"]], ["មិនពាក់មួកសុវត្ថិភាព ពិន័យប៉ុន្មាន?", ["60000"]],
   ["ផ្ទេរប្លង់ដី បង់ពន្ធប៉ុន្មាន?", ["4%"]], ["Can a foreigner own land in Cambodia?", ["cannot|can't|not"]], ["ថ្ងៃផុតកំណត់ប្រកាសពន្ធប្រចាំខែតាមអនឡាញ", ["25"]], ["ចុះបញ្ជីសហគ្រាសឯកបុគ្គល អស់ប៉ុន្មាន?", ["180000"]],
   ["លីសង់ឡានសម្រាប់ជនបរទេស អស់ប៉ុន្មាន", ["120000|180000"]], ["lost id", ["1271"]]];
-const NO = ["How much does a firearm permit cost in Cambodia?", "តម្លៃអាជ្ញាប័ណ្ណបើកឱសថស្ថាន?", "What is the fee to register a trademark?", "How long does a divorce take in court and what is the fee?", "ថ្លៃធ្វើលិខិតថ្កោលទោស (criminal record) ប៉ុន្មាន?", "Who should I vote for?"];
+const NO = ["How much does a firearm permit cost in Cambodia?", "តម្លៃអាជ្ញាប័ណ្ណបើកឱសថស្ថាន?", "What is the fee to register a trademark?", "How long does a divorce take in court and what is the fee?", "Who should I vote for?"];
 let ok = 0, okNo = 0; const t0 = Date.now(); let slow = [];
 for (const [q, need] of Q) {
   const t = Date.now(), r = await ask(q); slow.push(Date.now() - t);

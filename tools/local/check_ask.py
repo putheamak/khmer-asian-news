@@ -59,7 +59,7 @@ with sync_playwright() as p:
     run = str(int(time.time()) % 100000)
     pe.fill("#q", "When was Angkor Wat built?"); pe.keyboard.press("Enter"); pe.wait_for_timeout(2500)
     last = pe.locator(".msg.bot").last
-    chk("general question: answered, marked «⚠️ … មិនបានត្រួតពិនិត្យ», no sources", "មិនបានត្រួតពិនិត្យ" in last.inner_text() and last.locator(".src").count() == 0 and "[3]" not in last.inner_text(), last.inner_text()[:120])
+    chk("general question: answered, marked «ចម្លើយទូទៅពី AI», no sources", "ចម្លើយទូទៅពី AI" in last.inner_text() and last.locator(".src").count() == 0 and "[3]" not in last.inner_text(), last.inner_text()[:120])
     pe.fill("#q", f"Which passport documents do I need {run}?"); pe.keyboard.press("Enter"); pe.wait_for_timeout(2500)
     last = pe.locator(".msg.bot").last
     chk("official question without a checked source: not guessed", "មិនទាន់មាន" in last.inner_text() and "⚠️" not in last.inner_text(), last.inner_text()[:120])

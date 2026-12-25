@@ -37,7 +37,7 @@ class H(http.server.BaseHTTPRequestHandler):
         """23 Dec format: MODE / ANSWER / NEXT (one call)."""
         q = p.split("Question: ")[1].split("\n")[0].lower()
         talk = p.split("Conversation so far")[1].split("Question: ")[0].lower() if "Conversation so far" in p else ""
-        official = "touches official matters" in p
+        official = "touches official matters" in p or "question about an official service" in p
         def src(rx):
             m = re.search(rx, p, re.M)
             return int(m.group(1)) if m else None
