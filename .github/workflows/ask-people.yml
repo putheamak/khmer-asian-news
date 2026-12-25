@@ -1,0 +1,13 @@
+name: People in open research lists (reads only)
+# 26 Dec: which free, open sources can tell what a researcher has published (Crossref, OpenAlex)
+on: { workflow_dispatch: { inputs: { name: { description: "name in Latin letters", default: "Mak Sithirith" } } } }
+permissions: { contents: read }
+jobs:
+  people:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - env: { N: "${{ inputs.name }}" }
+        run: |
+          curl -s -m 25 -G -w '\nPEOPLE crossref http=%{http_code} %{time_total}s\n' --data-urlencode "query.author=$N" -d "rows=12&select=title,author,issued,container-title,DOI,publisher" https://api.crossref.org/works > /tmp/c; tail -1 /tmp/c; head -n -1 /tmp/c | jq -r '.message.items[]|"PEOPLE C | \(.title[0]) | \([.author[]?|"\(.given) \(.family)"]|join("; ")) | \(.issued["date-parts"][0][0]) | \(.["container-title"][0]) | \(.DOI)"'
+          curl -s -m 25 -G -w '\nPEOPLE openalex http=%{http_code} %{time_total}s\n' --data-urlencode "search=$N" -d "per-page=5" https://api.openalex.org/authors > /tmp/o; tail -1 /tmp/o; head -n -1 /tmp/o | jq -r '.results[]?|"PEOPLE O | \(.display_name) | \(.id) | works \(.works_count) | \([.last_known_institutions[]?.display_name]|join("; ")) | \([.topics[]?.display_name][0:4]|join("; "))"' ; head -c 300 /tmp/o
