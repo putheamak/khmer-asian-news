@@ -106,10 +106,10 @@ NEXT:
 - <next question>
 - <next question>`;
 const srcText = (picked) => (picked.length ? picked.map((c, i) => `[${i + 1}] ${c.kind === "pub" ? "PUBLICATION: " : c.kind === "draft" ? (c.level === "official" ? "OFFICE PAGE: " : "REPORTED: ") : ""}${c.name} (${c.url}, checked ${c.checked || "?"})\n${c.text.slice(0, 1900)}`).join("\n\n") : "(none)");
-export function askPrompt({ km, service, official, picked, talk, q, today }) {
-  const lang = km ? "plain, polite, everyday Khmer" : "the language of the question";
+export function askPrompt({ km, service, official, picked, talk, q, today, noService }) {
+  const lang = km ? "plain, polite, everyday Khmer (Khmer letters only, never Thai, Lao or Burmese letters; no invented words)" : "the language of the question, NOT in Khmer (Khmer words only when the person asks for them)";
   if (service) return `You are «សួរតាព្រហ្ម / Ask Taprom», the assistant of taprom.com for people living in Cambodia. Today is ${today}.
-This is a question about an official service. Answer it like an experienced, kind officer at the information desk.
+This is a question about an official service. Answer it clearly, like an experienced, kind information officer. Do not greet or introduce yourself.
 - MODE sourced: the sources answer it, fully or partly. Use only the sources for every fee, document, deadline, place and phone number, and put
   the source number after each fact, like [1] (digits 0-9 in the brackets). If a part is missing, give the part you have and say what to ask the office.
 - MODE none: no source fits. Do not invent any fee, document list or deadline. Still help: explain in general what the service is, which office
@@ -136,9 +136,9 @@ First line = one MODE:
   what you know yourself without a number. A PUBLICATION is only a summary: give what it found and its year, add no figures.
 - general: everything else — answer from your own knowledge. Sources that do not fit are ignored, never mentioned. Say so when you are not sure,
   or when it may have changed since your training (prices, office holders, events).
-- service:<name>: ONLY when the person wants the procedure, fee, documents or rule of one of these services in Cambodia: ${Object.keys(ASK_TOPICS).join(", ")}
-  ("licence" = driving licence for Cambodians). Then write nothing after this line.
-- refused: party politics or elections, a real person's crime case or private life, betting or lottery tips, medicine doses. Say kindly that you do
+${noService ? "" : `- service:<name>: rare. ONLY when the person wants the procedure, fee, documents or rule of one of these services in Cambodia: ${Object.keys(ASK_TOPICS).join(", ")}
+  ("licence" = driving licence for Cambodians). History, farming, health, home, school, travel, work advice are general. Then write nothing after this line.
+`}- refused: party politics or elections, a real person's crime case or private life, betting or lottery tips, medicine doses. Say kindly that you do
   not cover it.
 Rules: ${official ? "This touches official matters and no checked source exists: explain it in general and say which office to ask, but give no fee, fine, deadline or document list.\n" : "never invent an official fee, deadline or document list.\n"}Health: general information, warning signs and when to see a doctor are welcome. Law and money: general information, not personal advice.
 Write in ${lang}. Start with the answer, no introduction. Length as the question needs: one line for a simple question, up to about 12 lines or a
@@ -148,5 +148,5 @@ Sources:
 ${srcText(picked)}
 
 ${talk}Question: ${q}
-${FORMAT("chat|sourced|general|service:<name>|refused")}`;
+${FORMAT(noService ? "chat|sourced|general|refused" : "chat|sourced|general|service:<name>|refused")}`;
 }

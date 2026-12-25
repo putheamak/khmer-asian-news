@@ -18,7 +18,7 @@ for (const [q, rx, hist] of Q) {
   if (+process.env.PACE) await new Promise((f) => setTimeout(f, process.env.PACE * 1000));      // the free key allows about 10 questions a minute
   const r = await ask(q, hist || []), no = rx.startsWith("!"), a = r.answer.replace(/[០-៩]/g, (d) => "០១២៣៤៥៦៧៨៩".indexOf(d)).replace(/(\d)[,. ](?=\d{3})/g, "$1"),
     good = no ? !["error", "CUT"].includes(r.mode) && !new RegExp(rx.slice(1), "i").test(a) : !["error", "CUT", "NOTKNOWN", "refused"].includes(r.mode) && (new RegExp(rx, "i").test(a) || new RegExp(rx, "i").test(r.answer)); if (good) ok++; F.push(r.first || r.ms); M.push(r.ms);
-  console.log(`ASKGEN ${tag} ${good ? "ok  " : "FAIL"} ${r.mode} first=${(r.first / 1000).toFixed(1)}s all=${(r.ms / 1000).toFixed(1)}s | ${q} | ${r.answer.replace(/\n/g, " / ").slice(0, +process.env.PACE ? 900 : good ? 130 : 420)} | ${(r.sources || []).map((s) => s.kind + ":" + s.name.slice(0, 30)).join("; ")}`);
+  console.log(`ASKGEN ${tag} ${good ? "ok  " : "FAIL"} ${r.mode} first=${(r.first / 1000).toFixed(1)}s all=${(r.ms / 1000).toFixed(1)}s | ${q} | ${r.answer.replace(/\n/g, " / ").slice(0, +process.env.PACE ? 900 : good ? 130 : 420)} | ${r.model || ""} ${(r.sources || []).map((s) => s.kind + ":" + s.name.slice(0, 30)).join("; ")}`);
 }
 const mid = (a) => (a.sort((x, y) => x - y)[a.length >> 1] / 1000).toFixed(1);
 console.log(`ASKGEN RESULT ${tag} ${ok}/${Q.length} · first words after ${mid(F)} s · finished after ${mid(M)} s`);
