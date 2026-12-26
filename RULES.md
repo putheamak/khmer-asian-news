@@ -1724,3 +1724,11 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Mak's conversation is now an exam: `tools/ask_talk.json` (12 questions). Use it with `ask_quick.json` after every change of the logic.
 - Free web search for Ask (Exa, Tavily: free monthly allowance, no card needed): NOT built. First a test with `ask-search-probe.yml` once Mak has put a key in GitHub secrets
   (EXA_API_KEY / TAVILY_API_KEY). Build it in only if the Khmer results are good; official matters stay with checked sources.
+
+### 26 Dec 2026, 14:31 — Tavily tested (Mak saved the key `TAVILY_API_KEY`); NOT built into Ask yet
+- 18 credits of 1,000 used. Search 0.5–1.2 s, with the answer 1.2–2.7 s. Nothing was invented about names or numbers, but the light AI once gave today's date as the date of a page.
+- Good: petrol price (only with "last week"; "last month" was worse), Calmette hours, governor of Siem Reap (news of Oct 2026), weather. Half: holidays 2027, governor of Tuol Kouk.
+  Nothing: phone of Sen Sok hall, police post of Kouk Khleang, today's exchange rate. So our own data stays first for places and phones.
+- If Mak says yes: use it only when our own data and checked answers have nothing; never for official fees/documents; no Facebook/YouTube/TikTok pages (Meta terms);
+  fresh questions search the last week; show date and link, short answer only, never copy an article; keep each answer some hours; at most about 30 searches a day; tell readers on
+  the Ask page that the question is sent to a search service; label "from the web, not checked by us". Tests: `ask-search-probe.yml`.
