@@ -1759,3 +1759,17 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Governors on the page come from `ask_offices.yaml` (one list for Ask and the page). After build_places.py run build_guides.py too.
 - Birth certificate: rules of the 2023 law and 2026 prakas (late: free; after 1 year an adult witness). The older answer (2 witnesses after 30 days) was replaced in Ask too.
 - Test: `python3 tools/local/check_guides.py docs`.
+
+### 26 Dec 2026, 16:24 + 16:27 — Sharing out someone's post: the original to its own network, ONE writer's card to other networks (Mak)
+- Mak: a LinkedIn post "should not be a shared card presented by Taprom, as it was posted originally from an account on LinkedIn"; a post from Facebook goes back to Facebook
+  as the original; the same for every network; one unique template for sharing from one network to another. REPLACES 16 Dec 15:01 (original link everywhere) and 9 Dec 14:48 (blue words card).
+- SAME network: the button of the post's own network comes first and sends the ORIGINAL link, so that network shows its own post (Facebook, LinkedIn, Telegram, X, Threads, Bluesky,
+  WhatsApp). TikTok and Instagram let no website post for a reader: their button opens the original, where the reader taps Share.
+- ANOTHER network, «ផ្សេងទៀត…» and «ចម្លងតំណ»: our taprom.com link with the writer's card.
+- The writer's card (tools/cards.py source_page): white, a line and badge in the network's colour, «ការផុសដើមរបស់», the writer's name, the writer's own words; Taprom only as the small line
+  «ចែករំលែកតាម taprom.com». Preview title: "<writer> នៅលើ <network>៖ …". No photo, no profile picture of the writer is copied (MEDIA_POLICY). No network logo is drawn.
+- A name is shown only when it is sure; else «ចែករំលែកពី <network>». The reader's own words never stand under the writer's name: they go in the preview's second line with his name.
+- A post that cannot be read just now keeps the card it has. After a new design: "Share cards" with shared = true.
+- YouTube: its own link and picture everywhere, as before. Our stories, photo and words posts: unchanged. New: a LinkedIn button on every post. Hashtags are taken out of preview titles.
+- Facebook always writes the link's website (TAPROM.COM) above the title: that is Facebook's, it cannot be changed.
+- Tests: tests/test_source_card.py, tools/local/check_share_nets.py. On 26 Dec 164 of 184 live Facebook posts gave their writer's name.
