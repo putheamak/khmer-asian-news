@@ -26,27 +26,36 @@ function read(x) {
     ((hits[d.c] ||= {})[key] ||= []).push({ b: b.slice(-42), o: m[0], after, day, url, act: !!m[1] });
   }
 }
+const weak = {}; // papers3: «លោក <name> អភិបាលស្រុក» without the district's name, in a story found by the district's name
+function readWeak(x, d) {
+  const t = sq(`${x.title} . ${x.raw_content || x.content || ""}`); const at = t.replace(/ /g, "").includes(d.kind + d.km); if (!at) return;
+  for (const m of t.matchAll(new RegExp(`(លោកស្រី|លោកជំទាវ|លោក) ?([ក-៝]+(?: [ក-៝]+){0,2}) ?(អភិបាល ?(?:នៃ ?គណៈ ?អភិបាល ?)?(?:${d.kind}|រដ្ឋបាល${d.kind}))(?=[ ។,]|បាន|នេះ|និង|ក៏|ខេត្ត)`, "g"))) {
+    if (/រង|តំណាង/.test(m[2])) continue; (weak[d.c] ||= {})[m[2]] ||= `${t.slice(Math.max(0, m.index - 20), m.index + m[0].length + 45)} | ${x.day || dayOf(t)} | ${x.url.slice(0, 90)} | others: ${D.filter((o) => o.P === d.P && o !== d && t.replace(/ /g, "").includes(o.kind + o.km)).map((o) => o.en).slice(0, 4).join(",")}`; }
+}
 const need = D.filter((d) => only.length ? only.includes(d.c) || only.includes(String(+d.c)) : !Y.includes(`"${d.c}|`)), jobs = [];
 const dom = (d) => { const s = SITE[d.P.c.padStart(2, "0")]; return [`${s}.gov.kh`, `${s}.info.gov.kh`]; };
 if (mode === "provinces") for (const p of A.P) { const d = { P: p }, n = (p.c === "12" ? "រាជធានី" : "ខេត្ត") + p.km, sub = p.c === "12" ? "ខណ្ឌ" : "ស្រុក ក្រុង"; jobs.push([`អភិបាល${sub} ${n} កិច្ចប្រជុំ`, dom(d)], [`ប្រកាសចូលកាន់មុខតំណែង តែងតាំង ផ្លាស់ប្តូរ អភិបាល${sub} ${n}`, PRESS.concat(dom(d))]); }
 else if (mode.startsWith("papers")) {      // the newspapers' own archive search (WordPress), only where robots.txt allows it: free, with the exact day of each story
-  const UA = { "User-Agent": "TapromBot/1.0 (+https://taprom.com/)" }, strip = (h) => h.replace(/<[^>]+>/g, " ").replace(/&#8203;|&nbsp;/g, " ").replace(/&[a-z#0-9]+;/g, " "), wide = mode === "papers2";
+  const UA = { "User-Agent": "TapromBot/1.0 (+https://taprom.com/)" }, strip = (h) => h.replace(/<[^>]+>/g, " ").replace(/&#8203;|&nbsp;/g, " ").replace(/&[a-z#0-9]+;/g, " "), wide = mode !== "papers";
   const get = (u) => fetch(u, { headers: UA, signal: AbortSignal.timeout(20000) });
   const may = async (h) => { try { const r = await get(h + "/robots.txt"); if (r.status === 404) return true; if (!r.ok) return false; let on = false, ok = true; for (const l of (await r.text()).split(/\r?\n/)) { const m = l.match(/^\s*(user-agent|disallow)\s*:\s*(\S*)/i); if (!m) continue; if (/user/i.test(m[1])) on = m[2] === "*"; else if (on && m[2] && "/wp-json/wp/v2/posts?search=".startsWith(m[2].replace(/\*.*$/, "")) && m[2] !== "") ok = m[2].startsWith("/*") ? ok : false; } return ok; } catch { return false; } };
   const names = (d) => { const a = new Set(); for (const b of [d.raw, d.km, d.raw.replace(/្ត/g, "្ដ"), d.raw.replace(/សំរោង/g, "សំរ៉ោង"), d.raw.replace(/បូរី/g, "បុរី"), d.raw.replace(/បុរី/g, "បូរី"), d.raw.replace(/ឮ/g, "ឭ"), d.raw.replace(/ឯម/g, "ឯម")]) { a.add("អភិបាល" + d.kind + b); if (wide) a.add(d.kind + b); } return [...a]; };
   const HOSTS = wide ? ["https://www.kampucheathmey.com", "https://kohsantepheapdaily.com.kh", "https://sppthmey.com.kh", "https://nokorthomdaily.com.kh", "https://swift-news.com", "https://www.rasmeinews.com", "https://www.jianhuadaily.com", "https://flashnewsdaily.com.kh", "https://kampongcham.gov.kh", "https://www.khmertimeskh.com", "https://khmer.cambojanews.com", "https://oknha.news", "https://www.tnaot.com"] : ["https://www.kampucheathmey.com", "https://kohsantepheapdaily.com.kh", "https://sppthmey.com.kh"];
-  if (wide) for (const u of ["https://kampongcham.gov.kh/city-district/"]) { const t = sq(strip((await (await get(u)).text()).replace(/<(script|style)[\s\S]*?<\/\1>/g, " "))); console.log("DIS KPC " + t.slice(0, 3500)); }
+  if (mode === "papers2") for (const u of ["https://kampongcham.gov.kh/city-district/"]) { const t = sq(strip((await (await get(u)).text()).replace(/<(script|style)[\s\S]*?<\/\1>/g, " "))); console.log("DIS KPC " + t.slice(0, 3500)); }
+  if (mode === "papers3") { HOSTS.splice(0, 99, "https://www.kampucheathmey.com", "https://kohsantepheapdaily.com.kh", "https://sppthmey.com.kh", "https://oknha.news", "https://flashnewsdaily.com.kh");
+    for (let i = 0; i < need.length; i += 5) { await Promise.all(need.slice(i, i + 5).map(async (d) => { const r = await fetch("https://api.tavily.com/search", { method: "POST", headers: H, body: JSON.stringify({ query: `អភិបាល${d.kind}${d.raw} ខេត្ត${d.P.km}`, max_results: 20, time_range: "year", exclude_domains: WEB_NO, include_raw_content: "text" }) }); if (r.ok) for (const x of (await r.json()).results || []) { read(x); readWeak(x, d); } else console.log("DIS HTTP", r.status); }).map((p) => p.catch(() => 0))); await new Promise((f) => setTimeout(f, 900)); } }
   await Promise.all(HOSTS.map(async (h) => {
     if (!(await may(h))) return console.log(`DIS paper ${h}: robots say no, or it does not answer`);
     let n = 0, bad = 0; const t0 = Date.now(); for (const d of need) for (const q of names(d)) { if (bad > 6 || Date.now() - t0 > 11 * 60e3) break;
       try { const r = await get(`${h}/wp-json/wp/v2/posts?per_page=${wide ? 40 : 15}&after=2025-12-26T00:00:00&_fields=title,content,date,link&search=${encodeURIComponent(q)}`); if (!r.ok) { bad++; continue; }
-        for (const x of await r.json()) if (!seenUrl.has(x.link)) { seenUrl.add(x.link); n++; read({ title: strip(x.title.rendered), raw_content: strip(x.content.rendered), url: x.link, day: x.date.slice(0, 10) }); } bad = 0; } catch { bad++; }
+        for (const x of await r.json()) if (!seenUrl.has(x.link)) { seenUrl.add(x.link); n++; const y = { title: strip(x.title.rendered), raw_content: strip(x.content.rendered), url: x.link, day: x.date.slice(0, 10) }; read(y); if (wide) readWeak(y, d); } bad = 0; } catch { bad++; }
       await new Promise((f) => setTimeout(f, 500)); }
     console.log(`DIS paper ${h} ${n} stories${bad > 6 ? " (stopped answering)" : ""}`); }));
 } else for (const d of need) jobs.push([`លោក អភិបាល នៃគណៈអភិបាល${d.kind}${d.raw}`, dom(d).concat(PRESS)]);
 console.log(`DIS searches: ${jobs.length}`);
 let pages = 0;
 for (let i = 0; i < jobs.length; i += 5) { for (const L of await Promise.all(jobs.slice(i, i + 5).map(([q, s]) => search(q, s).catch(() => [])))) for (const x of L) { pages++; read(x); } await new Promise((f) => setTimeout(f, 900)); }
+for (const [c, o] of Object.entries(weak)) for (const [n, w] of Object.entries(o).slice(0, 6)) console.log(`DIS WEAK ${c} ${n} :: ${w}`);
 console.log(`DIS pages read: ${pages}, districts with a hit: ${Object.keys(hits).length}`);
 for (const d of D) { const h = hits[d.c]; if (!h) { if (need.includes(d)) console.log(`DIS == ${d.c} ${d.en} ${d.kind}${d.km} | none`); continue; }
   console.log(`DIS == ${d.c} ${d.en} ${d.kind}${d.km} | ${d.P.km}`);
