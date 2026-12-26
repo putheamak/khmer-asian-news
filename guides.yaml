@@ -6,7 +6,7 @@ google: false
 site: "https://taprom.com/guide/"
 guides:
   - slug: lost-id-card
-    status: draft
+    status: ok        # Mak, 26 Dec 2026
     icon: id
     checked: "2026-12-26"
     police: true
@@ -56,7 +56,7 @@ guides:
       - "លេខទូរស័ព្ទប៉ុស្តិ៍នគរបាល គឺពីឆ្នាំ ២០២០។ សូមសាកហៅលេខប៉ុស្តិ៍ដែលអ្នកស្គាល់មួយ។"
 
   - slug: passport
-    status: draft
+    status: ok        # Mak, 26 Dec 2026
     icon: pass
     checked: "2026-12-23"
     km:
@@ -95,7 +95,7 @@ guides:
       - "ទំព័រនេះប្រើចម្លើយដែលអ្នកបានពិនិត្យថ្ងៃទី ២៣ ធ្នូ។ អ្វីដែលថ្មី គឺកន្លែងនៅសៀមរាប (ពី Khmer Times)។ សូមបញ្ជាក់ថាវានៅតែបើក។"
 
   - slug: birth-certificate
-    status: draft
+    status: ok        # Mak, 26 Dec 2026
     icon: baby
     checked: "2026-12-26"
     km:
@@ -176,7 +176,7 @@ guides:
       - "ពិន័យ ៥០០ រៀលក្នុងមួយថ្ងៃ មិនមាននៅលើទំព័រក្រសួងទេ (មកពីក្រុមហ៊ុនធានារ៉ាប់រង)។ សូមបញ្ជាក់ ឬឱ្យយើងដកចេញ។"
 
   - slug: provincial-governors
-    status: draft
+    status: ok        # Mak, 26 Dec 2026
     icon: map
     checked: "2026-12-26"
     governors: true
