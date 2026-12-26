@@ -3070,7 +3070,7 @@ async function askQuestion(req, env, me) {
   let switched = false, noService = false;
   // 26 Dec: a question about a real person → the name first (one small call), then only sources about that person
   // 26 Dec 12:08: places of Cambodia, who holds an office, addresses → from data, without the AI (askplaces.js)
-  let names = [], fact = null, mapLink = "";
+  let names = [], fact = null, mapLink = "", noted = false;
   if (!small && !make && !service.size) {
     const data = await askPlacesData(env), prevs = hist.slice(-3).map((x) => x.q).reverse();
     fact = askFacts(data, q, follow || /នោះ|នេះ|\b(it|there|that)\b/i.test(q) ? prevs.find((x) => askPlace(data || { P: [], D: [], C: [] }, x)) || "" : "", km);
@@ -3079,9 +3079,14 @@ async function askQuestion(req, env, me) {
       if (hit) fact = askOsmFact(hit, km);
       else if (places.length) mapLink = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(places[0] + ", Cambodia");
     }
+    // Mak's own checked answer beats "not confirmed" (a khan governor, a phone number…): it must name the same place
+    if (fact?.none) {
+      const pl = data && askPlace(data, q), nm = pl ? (pl.lv === "C" ? [pl.x[1], pl.x[2]] : [pl.x.km, pl.x.en]) : [];
+      if (askPick(notes, findQ, new Set()).some((n) => !nm.length || nm.some((w) => n.text.replace(/\s/g, "").toLowerCase().includes(w.replace(/\s/g, "").toLowerCase())))) { mapLink = fact.map || ""; fact = null; noted = true; }
+    }
     if (fact?.map) mapLink = fact.map;
   }
-  if (!fact && !small && !make && !service.size && (ASK_PERSON.test(q) || (prevQ && (follow || [...q].length < 60) && hist.slice(-3).some((x) => ASK_PERSON.test(x.q)) && !ASK_NEWS.test(q)))) {
+  if (!fact && !noted && !small && !make && !service.size && (ASK_PERSON.test(q) || (prevQ && (follow || [...q].length < 60) && hist.slice(-3).some((x) => ASK_PERSON.test(x.q)) && !ASK_NEWS.test(q)))) {
     names = km ? askKnownPeople(usable, q) : [];
     const before = !names.length && km && prevQ ? askKnownPeople(usable, hist.slice(-3).map((x) => x.q).join(" ")) : [];
     if (before.length && follow) names = before;
