@@ -29,13 +29,19 @@ function read(x) {
 const need = D.filter((d) => only.length ? only.includes(d.c) || only.includes(String(+d.c)) : !Y.includes(`"${d.c}|`)), jobs = [];
 const dom = (d) => { const s = SITE[d.P.c.padStart(2, "0")]; return [`${s}.gov.kh`, `${s}.info.gov.kh`]; };
 if (mode === "provinces") for (const p of A.P) { const d = { P: p }, n = (p.c === "12" ? "រាជធានី" : "ខេត្ត") + p.km, sub = p.c === "12" ? "ខណ្ឌ" : "ស្រុក ក្រុង"; jobs.push([`អភិបាល${sub} ${n} កិច្ចប្រជុំ`, dom(d)], [`ប្រកាសចូលកាន់មុខតំណែង តែងតាំង ផ្លាស់ប្តូរ អភិបាល${sub} ${n}`, PRESS.concat(dom(d))]); }
-else if (mode === "papers") {      // the newspapers' own archive search (WordPress, allowed by their robots.txt): free, with the exact day of each story
-  const UA = { "User-Agent": "TapromBot/1.0 (+https://taprom.com/)" }, strip = (h) => h.replace(/<[^>]+>/g, " ").replace(/&#8203;|&nbsp;/g, " ").replace(/&[a-z#0-9]+;/g, " ");
-  await Promise.all(["https://www.kampucheathmey.com", "https://kohsantepheapdaily.com.kh", "https://sppthmey.com.kh", "https://dap-news.com"].map(async (h) => {
-    let n = 0, bad = 0; for (const d of need) { if (bad > 6) break;
-      try { const r = await fetch(`${h}/wp-json/wp/v2/posts?per_page=15&after=2025-12-26T00:00:00&_fields=title,content,date,link&search=${encodeURIComponent("អភិបាល" + d.kind + d.raw)}`, { headers: UA, signal: AbortSignal.timeout(20000) }); if (!r.ok) { bad++; continue; }
+else if (mode.startsWith("papers")) {      // the newspapers' own archive search (WordPress), only where robots.txt allows it: free, with the exact day of each story
+  const UA = { "User-Agent": "TapromBot/1.0 (+https://taprom.com/)" }, strip = (h) => h.replace(/<[^>]+>/g, " ").replace(/&#8203;|&nbsp;/g, " ").replace(/&[a-z#0-9]+;/g, " "), wide = mode === "papers2";
+  const get = (u) => fetch(u, { headers: UA, signal: AbortSignal.timeout(20000) });
+  const may = async (h) => { try { const r = await get(h + "/robots.txt"); if (r.status === 404) return true; if (!r.ok) return false; let on = false, ok = true; for (const l of (await r.text()).split(/\r?\n/)) { const m = l.match(/^\s*(user-agent|disallow)\s*:\s*(\S*)/i); if (!m) continue; if (/user/i.test(m[1])) on = m[2] === "*"; else if (on && m[2] && "/wp-json/wp/v2/posts?search=".startsWith(m[2].replace(/\*.*$/, "")) && m[2] !== "") ok = m[2].startsWith("/*") ? ok : false; } return ok; } catch { return false; } };
+  const names = (d) => { const a = new Set(); for (const b of [d.raw, d.km, d.raw.replace(/្ត/g, "្ដ"), d.raw.replace(/សំរោង/g, "សំរ៉ោង"), d.raw.replace(/បូរី/g, "បុរី"), d.raw.replace(/បុរី/g, "បូរី"), d.raw.replace(/ឮ/g, "ឭ"), d.raw.replace(/ឯម/g, "ឯម")]) { a.add("អភិបាល" + d.kind + b); if (wide) a.add(d.kind + b); } return [...a]; };
+  const HOSTS = wide ? ["https://www.kampucheathmey.com", "https://kohsantepheapdaily.com.kh", "https://sppthmey.com.kh", "https://nokorthomdaily.com.kh", "https://swift-news.com", "https://www.rasmeinews.com", "https://www.jianhuadaily.com", "https://flashnewsdaily.com.kh", "https://kampongcham.gov.kh", "https://www.khmertimeskh.com", "https://khmer.cambojanews.com", "https://oknha.news", "https://www.tnaot.com"] : ["https://www.kampucheathmey.com", "https://kohsantepheapdaily.com.kh", "https://sppthmey.com.kh"];
+  if (wide) for (const u of ["https://kampongcham.gov.kh/city-district/"]) { const t = sq(strip((await (await get(u)).text()).replace(/<(script|style)[\s\S]*?<\/\1>/g, " "))); console.log("DIS KPC " + t.slice(0, 3500)); }
+  await Promise.all(HOSTS.map(async (h) => {
+    if (!(await may(h))) return console.log(`DIS paper ${h}: robots say no, or it does not answer`);
+    let n = 0, bad = 0; const t0 = Date.now(); for (const d of need) for (const q of names(d)) { if (bad > 6 || Date.now() - t0 > 11 * 60e3) break;
+      try { const r = await get(`${h}/wp-json/wp/v2/posts?per_page=${wide ? 40 : 15}&after=2025-12-26T00:00:00&_fields=title,content,date,link&search=${encodeURIComponent(q)}`); if (!r.ok) { bad++; continue; }
         for (const x of await r.json()) if (!seenUrl.has(x.link)) { seenUrl.add(x.link); n++; read({ title: strip(x.title.rendered), raw_content: strip(x.content.rendered), url: x.link, day: x.date.slice(0, 10) }); } bad = 0; } catch { bad++; }
-      await new Promise((f) => setTimeout(f, 700)); }
+      await new Promise((f) => setTimeout(f, 500)); }
     console.log(`DIS paper ${h} ${n} stories${bad > 6 ? " (stopped answering)" : ""}`); }));
 } else for (const d of need) jobs.push([`លោក អភិបាល នៃគណៈអភិបាល${d.kind}${d.raw}`, dom(d).concat(PRESS)]);
 console.log(`DIS searches: ${jobs.length}`);
