@@ -1732,3 +1732,11 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - If Mak says yes: use it only when our own data and checked answers have nothing; never for official fees/documents; no Facebook/YouTube/TikTok pages (Meta terms);
   fresh questions search the last week; show date and link, short answer only, never copy an article; keep each answer some hours; at most about 30 searches a day; tell readers on
   the Ask page that the question is sent to a search service; label "from the web, not checked by us". Tests: `ask-search-probe.yml`.
+
+### 26 Dec 2026, 14:36 — Tavily built into Ask (Mak: "yes keep private first")
+- `server/src/askweb.js`. Order: our data and checked answers → the web → the AI's own knowledge. Never for official fees/documents, small talk, writing, or private persons.
+- The web is asked (1) for things that change (prices, rates, hours, weather, holidays, timetables), (2) when an office holder is "not confirmed", (3) when the AI itself asks (MODE web).
+- At most 30 searches a day (`bot_settings` ask_web_<day>), one per question, pages kept 3–12 hours and deleted after a day. E-mails, links and long numbers are removed from the search words.
+- No Facebook, YouTube, TikTok… pages (`WEB_NO`). Label «ពីវេប · យើងខ្ញុំមិនបានពិនិត្យទេ», links under the answer. A date is shown only when a page gives it.
+- Test: `tools/ask_web.json` (12 questions, about 9 searches from the same 1,000 a month). `/api/ask/health` shows how many searches were used today.
+- BEFORE Ask opens to readers: add Gemini (questions) and Tavily to docs/privacy.html, and look again at the 30 a day.

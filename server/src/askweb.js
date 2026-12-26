@@ -53,6 +53,8 @@ export async function askWeb(env, words, range) {
 export const webRules = (today, office) => `
 WEB PAGE sources were found on the web a moment ago and nobody has checked them:
 - Use MODE sourced only when a page really answers the question; keep to at most 5 short lines and put [n] after each fact. In your own words, never copy sentences.
+- Give the figure or name that was asked for (the price itself, not only that it went up or down; the hours themselves). A page that has it answers the question, even when it is
+  not the official page.
 - Say from when the information is, only when the page itself gives a date. Today is ${today}: never write today's date as the date of a page.
 - For a thing that changes (price, rate, hours${office ? ", who holds a post" : ""}) use the newest page. Pages about another country or another place do not count. No page fits: ${office ? "MODE none and one short sentence" : "MODE general, say honestly that you did not find today's figure, and where to look; never give an old figure as today's"}.${office ? "\n- Give the name only when a page says that this person holds exactly this post (a deputy is not the holder)." : ""}
 `;

@@ -3194,7 +3194,7 @@ async function askQuestion(req, env, me) {
     const general = mode === "general", sources = covered ? order.map((c) => ({ name: c.name, url: c.url, checked: c.checked, kind: c.kind, level: c.level })) : [];
     await env.DB.prepare("INSERT INTO ask_log (user_id, q, lang, covered, sources, created) VALUES (?, ?, ?, ?, ?, ?)")
       .bind(me.id, q.slice(0, 500), km ? "km" : "en", covered || mode === "chat" ? 1 : 0, JSON.stringify(mode === "error" ? ["error", h.err || "empty"] : general ? ["general"] : mode === "chat" ? ["chat"] : sources.map((x) => x.url)), now()).run();
-    return { answer: ans, covered, general, chat: mode === "chat", web: sources.some((x) => x.kind === "web"), refused: mode === "refused", failed: mode === "error", map: mapLink, model: editor ? h.model || "" : undefined, sources, next: mode === "refused" || failed ? [] : next,
+    return { answer: ans, covered, general, chat: mode === "chat", web: sources.some((x) => x.kind === "web"), pages: editor && webPages ? webPages.length : undefined, refused: mode === "refused", failed: mode === "error", map: mapLink, model: editor ? h.model || "" : undefined, sources, next: mode === "refused" || failed ? [] : next,
       left: editor ? null : ASK_PER_USER_DAY - mine.n - 1 };
   };
   if (!wantStream) {
