@@ -2263,7 +2263,7 @@ async function shareInfo(req, env, id, en) {
       WHERE p.id = ? AND p.status = 'public' AND u.banned = 0 AND (pp.page_id IS NULL OR pg.status = 'live')`).bind(+mm[1]).first();
     let pc;
     if (row) {
-      const text = clip(row.text, 300);
+      const text = clip(String(row.text || "").replace(/(^|\s)#[^\s#]+/g, " ").trim() || row.text, 300);     // 26 Dec: a preview title is words, not hashtags
       info.title = clip(`${row.name} · តាព្រហ្ម ខ្មែរ-អាស៊ី`, 120);
       info.desc = text || (row.link ? clip(row.link, 200) : info.desc);
       if (text) info.title = clip(text, 110) + ` — ${row.name}`;
@@ -2272,11 +2272,14 @@ async function shareInfo(req, env, id, en) {
       // 16 Dec (Mak): a video uploaded on the site is offered AS A VIDEO to apps that play a video link (og:video)
       if (row.vid) info.video = new URL(req.url).origin + "/m/" + row.vid;
       if (row.img) info.image = new URL(req.url).origin + "/m/" + row.img;                       // uploaded photo as it is
-      else if (row.link && /^(facebook|tiktok|instagram|telegram|bluesky|x|threads|whatsapp)$/.test(platformOf(row.link) || "")) {
+      else if (row.link && /^(facebook|tiktok|instagram|telegram|bluesky|x|threads|whatsapp|linkedin)$/.test(platformOf(row.link) || "")) {
         // Mak (9 Dec): a shared Facebook/Telegram/TikTok/Instagram/Bluesky post gets OUR card ("Share cards" job:
         // the post's words + "from <platform> · <who>"), not the original's preview (Bluesky's was a bare box).
         const rc = await readerCard(env, req, row.id, en), pm = rc && rc.meta;   // 20 Dec: from R2, not the git repository
-        if (pm) {
+        if (pm && pm.net) {                  // 26 Dec 16:24 (Mak): a LinkedIn post is presented as its writer's post, not as Taprom's
+          info.title = clip([pm.who ? (en ? `${pm.who} on ${pm.net}` : `${pm.who} នៅលើ ${pm.net}`) : en ? pm.en : pm.km, pm.t].filter(Boolean).join(en ? ": " : "៖ "), 150);
+          info.desc = clip(pm.d ? `${row.name}: ${pm.d}` : en ? `Original post on ${pm.net}, shared through Taprom` : `ការផុសដើមនៅលើ ${pm.net} ចែករំលែកតាម តាព្រហ្ម`, 220);
+        } else if (pm) {
           info.title = clip((text || pm.t) + ` — ${row.name}`, 150);
           info.desc = clip(pm.d || (en ? pm.en : pm.km), 220);
         }

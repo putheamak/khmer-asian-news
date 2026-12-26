@@ -71,7 +71,7 @@ TOPHTML = ('<div class="top">LOGO<span class="brand"><b>តាព្រហ្ម
            '<span class="dom">taprom.com</span></div>')
 
 
-def page(title: str, topic: str | None, lang: str = "km", src: str = "") -> str:
+def page(title: str, topic: str | None, lang: str = "km") -> str:
     name, colour, en = TOP.get(topic or "", ("", "#0a2f9e", ""))
     name = en if lang == "en" else name
     bg = ("linear-gradient(135deg,#7c2d12,#c2410c 55%,#ea580c)" if topic == "sport"
@@ -84,7 +84,61 @@ def page(title: str, topic: str | None, lang: str = "km", src: str = "") -> str:
             .replace("LOGO", LOGO))   # last: the logo's data contains letters like "PC", "FS", "BG"
 
 
-PLAT = {"facebook": "Facebook", "tiktok": "TikTok", "instagram": "Instagram", "telegram": "Telegram", "bluesky": "Bluesky"}
+PLAT = {"facebook": "Facebook", "tiktok": "TikTok", "instagram": "Instagram", "telegram": "Telegram", "bluesky": "Bluesky",
+        "linkedin": "LinkedIn", "x": "X", "threads": "Threads", "whatsapp": "WhatsApp"}
+
+
+# 26 Dec 16:24 (Mak, a LinkedIn post): "it should not be a shared card presented by Taprom, as it was posted originally from an account on LinkedIn".
+# So: the network and the WRITER'S name first, the writer's own words, plain white; Taprom is only the small line at the bottom.
+# 16:27 (Mak): the original goes back to its OWN network (the page's share buttons); from one network to ANOTHER every post uses this one template.
+SOURCE_LOOK = {"facebook": "#0866ff", "tiktok": "#111111", "instagram": "#b8327c", "telegram": "#1b7fb3", "bluesky": "#0560d8", "linkedin": "#0a66c2",
+               "x": "#111111", "threads": "#111111", "whatsapp": "#0f7a42"}
+SRC_PAGE = """<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@500;700&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;overflow:hidden;font-family:'Kantumruy Pro',sans-serif;color:#14181f;background:#fff;position:relative;display:flex;flex-direction:column;padding:52px 72px 40px;border-top:16px solid NC}
+.net{display:flex;align-items:center;gap:18px;font-size:26px;color:#4d5564}.net b{background:NC;color:#fff;font-weight:700;padding:5px 22px 6px;border-radius:999px}
+.who{font-weight:700;font-size:46px;line-height:1.4;margin-top:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mid{flex:1;display:flex;align-items:center;min-height:0}
+.words{font-weight:500;font-size:FSpx;line-height:1.5;display:-webkit-box;-webkit-line-clamp:LINES;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.bot{border-top:2px solid #dfe3ea;padding-top:16px;font-size:23px;color:#4d5564;display:flex;justify-content:space-between}
+</style></head><body><div class="net"><b>NET</b><span>LABEL</span></div>WHO
+<div class="mid"><div class="words">WORDS</div></div><div class="bot"><span>READ</span><span>VIA</span></div></body></html>"""
+
+
+UNREAD: set = set()
+REDO = os.environ.get("CARDS_REDO") == "true"          # by hand: also the ones that cannot be read now
+
+
+def source_page(words: str, plat: str, who: str, lang: str) -> str:
+    words = words or (f"A post on {PLAT[plat]}" if lang == "en" else f"ការផុសនៅលើ {PLAT[plat]}")
+    n = len(words)
+    fs, lines = (54, 4) if n <= 90 else (46, 4) if n <= 170 else (40, 5)
+    net, en = PLAT[plat], lang == "en"
+    return (SRC_PAGE.replace("NC", SOURCE_LOOK[plat]).replace("NET", net).replace("LABEL", ("Original post by" if en else "ការផុសដើមរបស់") if who else ("Shared from " + net if en else "ចែករំលែកពី " + net))
+            .replace("FS", str(fs)).replace("LINES", str(lines)).replace("READ", f"Posted on {net}" if en else f"ផុសនៅលើ {net}").replace("VIA", "Shared through taprom.com" if en else "ចែករំលែកតាម taprom.com")
+            .replace("WHO", f'<div class="who">{html.escape(who)}</div>' if who else "").replace("WORDS", html.escape(words)))
+
+
+def linkedin_words(link: str) -> tuple[str, str]:
+    """(words, writer) of a public LinkedIn post, from LinkedIn's own embed — the same page our readers see. Words and name always belong to the same person."""
+    m = re.search(r"(activity|share|ugcPost)(?:-|:|%3A)(\d{15,22})", link, re.I)
+    kind = {"activity": "activity", "share": "share"}.get(m.group(1).lower(), "ugcPost")
+    h = _get(f"https://www.linkedin.com/embed/feed/update/urn:li:{kind}:{m.group(2)}", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36")
+    a = h[h.find("<article"):h.rfind("</article>")]
+    strip = lambda x: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"<!--.*?-->", "", re.sub(r"<br\s*/?>", " ", x), flags=re.S)))).strip()
+    names = [n for n in (strip(x) for x in re.findall(r'feed-actor-name"[^>]*>(.*?)</a>', a, re.S)) if n]
+    words = [strip(x) for x in re.findall(r'<p[^>]*data-test-id="[^"]*commentary"[^>]*>(.*?)</p>', a, re.S)]
+    if "feed-reshare-content" in a and "main-feed-activity-embed-card__commentary" not in a:      # re-shared without a word: the words are the first writer's
+        return (words[0] if words else ""), (names[1] if len(names) > 1 else "")
+    return (words[0] if words else ""), (names[0] if names else "")
+
+
+def same_words(a: str, b: str) -> bool:
+    k = lambda s: re.sub(r"[\W_]+", "", re.sub(r"#\S+", "", s)).lower()
+    a, b = k(a), k(b)
+    return not a or not b or a[:60] == b[:60] or a in b
 
 
 def _get(url: str, ua: str = "facebookexternalhit/1.1") -> str:
@@ -111,6 +165,12 @@ def clean_who(title: str) -> str:
     return parts[-1]
 
 
+def sure_name(who: str, words: str) -> str:
+    """A name only when it really looks like one: Facebook sometimes puts the post's own first words where the name should be."""
+    k = lambda t: re.sub(r"[\W_]+", "", t).lower()
+    return "" if not who or len(who) > 70 or "…" in who or who.endswith("...") or "#" in who or (k(words) and k(words).startswith(k(who)[:25]) and len(k(who)) > 12) else who
+
+
 def original_words(link: str, platform: str) -> tuple[str, str]:
     """(words of the shared post, who posted it) — read from the original, words only, never its photo (9 Dec)."""
     try:
@@ -123,8 +183,24 @@ def original_words(link: str, platform: str) -> tuple[str, str]:
             post = json.loads(_get("https://public.api.bsky.app/xrpc/app.bsky.feed.getPosts?uris=" + urllib.parse.quote(uri, safe="")))["posts"][0]
             a = post.get("author") or {}
             return (post.get("record") or {}).get("text", ""), (a.get("displayName") or a.get("handle") or "")
+        if platform == "linkedin":
+            return linkedin_words(link)
+        if platform == "x":                                   # X tells nothing to a page reader; its official oEmbed gives the words and the name
+            j = json.loads(_get("https://publish.twitter.com/oembed?omit_script=1&url=" + urllib.parse.quote(link, safe="")))
+            w = re.search(r"<p[^>]*>(.*?)</p>", j.get("html", ""), re.S)
+            return html.unescape(re.sub(r"<[^>]+>", " ", w.group(1))).strip() if w else "", j.get("author_name", "")
+        if platform == "tiktok":                              # official oEmbed: the caption and the name
+            j = json.loads(_get("https://www.tiktok.com/oembed?url=" + urllib.parse.quote(link.split("?")[0], safe="")))
+            return (j.get("title") or "").strip(), (j.get("author_name") or "").strip()
         pg = _get(link)
-        return _og(pg, "og:description") or _og(pg, "description"), clean_who(_og(pg, "og:title"))
+        words, title = _og(pg, "og:description") or _og(pg, "description"), _og(pg, "og:title")
+        if re.match(r"\s*(log in|log into facebook|facebook|instagram|error)\b.{0,20}$", title, re.I):
+            return "", ""                                     # a sign-in page, not the post
+        if platform in ("instagram", "threads"):              # "Name (@x) on Threads", "Name on Instagram: “caption”"
+            m = re.match(r"(.{2,60}?)\s*(?:\(@[\w.]+\)\s*)?on (?:Instagram|Threads)\b", title)
+            cap = re.search(r":\s*[\"“](.+?)[\"”]?\s*$", title, re.S) if platform == "instagram" else None
+            return (cap.group(1) if cap else words), (m.group(1) if m else "")
+        return words, sure_name(clean_who(title), words)
     except Exception as e:  # noqa: BLE001
         print("original not read:", link, e)
         return "", ""
@@ -294,14 +370,16 @@ def wanted() -> dict[str, tuple[str, str | None, dict | None, str]]:
         if link and plat in PLAT and not p.get("media"):
             mine = re.sub(r"(^|\s)#[^\s#]+", " ", p.get("text") or "").strip()
             words, who = original_words(link, plat)
+            if not words and not who:
+                UNREAD.add(f"u{p['id']}")                      # not readable just now: a card that exists stays as it is
             words = re.sub(r"https?://\S+", "", words).strip()
-            title = mine or words or (p.get("user") or {}).get("name", "")
-            src = {"km": f"ចែករំលែកពី {PLAT[plat]}", "en": f"Shared from {PLAT[plat]}"}
-            if who:
-                src = {k: f"{v} · {who[:40]}" for k, v in src.items()}
+            if not words and not who:                          # nothing readable: the reader's words, without any writer's name
+                words = mine
+            words = re.sub(r"^(?:#\S+\s*)+|(?:\s*#\S+)+$", "", words).strip() or words
             for lang, cid in (("km", f"u{p['id']}"), ("en", f"u{p['id']}.en")):
-                out[cid] = (title, p.get("topic"), {"from": src[lang]}, lang)
-            posts_meta[f"u{p['id']}"] = {"t": title[:300], "d": (words if mine else "")[:300], "km": src["km"], "en": src["en"]}
+                out[cid] = (words[:400], p.get("topic"), {"source": plat, "who": who[:80], "from": f"{plat}|{who}", "src": ""}, lang)
+            posts_meta[f"u{p['id']}"] = {"t": words[:300], "d": "" if not mine or (words and same_words(mine, words)) else mine[:300], "who": who[:80], "net": PLAT[plat],
+                                         "km": f"ចែករំលែកពី {PLAT[plat]}", "en": f"Shared from {PLAT[plat]}"}
             continue
         m, social = p.get("media"), p.get("link") and (p.get("platform") in ("facebook", "tiktok", "instagram", "telegram", "youtube") or "bsky.app/profile/" in (p.get("link") or ""))
         cid = f"u{p['id']}"
@@ -358,7 +436,7 @@ def main() -> int:
     if JOB_SECRET:
         try:
             have = job("GET", "").get("cards") or {}
-            rtodo = {k: v for k, v in readers.items() if have.get(k) != rsig[k]}
+            rtodo = {k: v for k, v in readers.items() if have.get(k) != rsig[k] and (REDO or not (k in have and k.split(".")[0] in UNREAD))}
             if READERS_COMPLETE:                       # posts no longer public (deleted, removed, banned): card deleted
                 for k in have:
                     if k not in readers:
@@ -392,8 +470,8 @@ def main() -> int:
                 send_reader(k, dest, rsig)
                 continue
             try:
-                if ph and ph.get("from"):                   # shared social post: words card with "from <platform>"
-                    pg.set_content(page(title, topic, lang, ph["from"]), wait_until="networkidle", timeout=30000)
+                if ph and ph.get("source"):
+                    pg.set_content(source_page(title, ph["source"], ph["who"], lang), wait_until="networkidle", timeout=30000)
                     ph = None
                 else:
                     pg.set_content(photo_page(title, topic, ph, lang) if ph else page(title, topic, lang), wait_until="networkidle", timeout=30000)

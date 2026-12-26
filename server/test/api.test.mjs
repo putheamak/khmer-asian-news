@@ -383,6 +383,12 @@ test("a shared Telegram/Facebook/Bluesky post: preview apps get OUR card page, n
   assert.doesNotMatch(html, /og:image" content="https:\/\/(t\.me|cdn|scontent)/);   // never the original's photo
   const person = await fetch(`${BASE}/s/u${id}`, { headers: { "User-Agent": "Mozilla/5.0" }, redirect: "manual" });
   assert.equal(person.headers.get("location"), `https://taprom.com/#u${id}`);   // people still come to us
+  // 26 Dec 16:24 (Mak): a LinkedIn post too; and a preview title is words, not hashtags
+  const l = await api("/api/posts", { method: "POST", token: editor, body: { kind: "phos", link: "https://www.linkedin.com/posts/someone_a-activity-7409000000000000000-abcd", text: "#សេដ្ឋកិច្ច #ហិរញ្ញវត្ថុ A snapshot of banks" } });
+  const lid = l.data.post.id; assert.equal(l.data.post.platform, "linkedin");
+  if (l.data.post.status !== "public") await api(`/api/mod/${lid}`, { method: "POST", token: editor, body: { action: "approve" } });
+  const lh = await (await fetch(`${BASE}/s/u${lid}`, { headers: { "User-Agent": "facebookexternalhit/1.1" } })).text();
+  assert.match(lh, /og:title" content="A snapshot of banks — Mak"/); assert.doesNotMatch(lh, /og:image" content="[^"]*\/c\//);
 });
 
 test("follow, following feed, and the bell", async () => {
