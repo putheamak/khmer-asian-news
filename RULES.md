@@ -1740,3 +1740,5 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - No Facebook, YouTube, TikTok… pages (`WEB_NO`). Label «ពីវេប · យើងខ្ញុំមិនបានពិនិត្យទេ», links under the answer. A date is shown only when a page gives it.
 - Test: `tools/ask_web.json` (12 questions, about 9 searches from the same 1,000 a month). `/api/ask/health` shows how many searches were used today.
 - BEFORE Ask opens to readers: add Gemini (questions) and Tavily to docs/privacy.html, and look again at the 30 a day.
+- 26 Dec 15:20: search WORDS go to Tavily, not the sentence (`webQuery`); pages with a score under 0.25 are dropped (they were about other countries). Nothing found → say so; an old figure only as "in the past, about …".
+- Never mix a fee or a number of days from another case (first ID card / lost ID card). The lost-card source gives no fee: Ask says so and points to 1271.
