@@ -1760,12 +1760,16 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Birth certificate: rules of the 2023 law and 2026 prakas (late: free; after 1 year an adult witness). The older answer (2 witnesses after 30 days) was replaced in Ask too.
 - Test: `python3 tools/local/check_guides.py docs`.
 
-### 26 Dec 2026, 16:24 — A LinkedIn post shared out is its WRITER'S post, not Taprom's (Mak, 2 pictures)
-- RULE: the preview card of a LinkedIn post is white, with the LinkedIn badge, «ការផុសដើមរបស់», the writer's name and the writer's own words. Taprom is only the small line
-  «ចែករំលែកតាម taprom.com». Preview title: "<writer> នៅលើ LinkedIn៖ …". (`SOURCE_LOOK` in tools/cards.py; other networks join by adding their colour.)
-- The reader's own words never stand under the writer's name; when they differ they go in the preview's second line with the reader's name.
-- Words and name come from LinkedIn's own embed. Its picture is never copied (MEDIA_POLICY). The link stays ours, so Facebook still shows TAPROM.COM above the title.
-- FIXED: "ចែករំលែកពី <network> · <who>" (rule of 9 Dec) was lost from ALL shared cards on 16 Dec together with the slogan; it is back beside the topic. X, Threads and WhatsApp
-  posts had no card at all: now they have. Hashtags are taken out of preview titles.
-- Open question to Mak: the white writer's card also for Facebook, TikTok, Instagram, Telegram…?
-- Tests: tests/test_source_card.py.
+### 26 Dec 2026, 16:24 + 16:27 — Sharing out someone's post: the original to its own network, ONE writer's card to other networks (Mak)
+- Mak: a LinkedIn post "should not be a shared card presented by Taprom, as it was posted originally from an account on LinkedIn"; a post from Facebook goes back to Facebook
+  as the original; the same for every network; one unique template for sharing from one network to another. REPLACES 16 Dec 15:01 (original link everywhere) and 9 Dec 14:48 (blue words card).
+- SAME network: the button of the post's own network comes first and sends the ORIGINAL link, so that network shows its own post (Facebook, LinkedIn, Telegram, X, Threads, Bluesky,
+  WhatsApp). TikTok and Instagram let no website post for a reader: their button opens the original, where the reader taps Share.
+- ANOTHER network, «ផ្សេងទៀត…» and «ចម្លងតំណ»: our taprom.com link with the writer's card.
+- The writer's card (tools/cards.py source_page): white, a line and badge in the network's colour, «ការផុសដើមរបស់», the writer's name, the writer's own words; Taprom only as the small line
+  «ចែករំលែកតាម taprom.com». Preview title: "<writer> នៅលើ <network>៖ …". No photo, no profile picture of the writer is copied (MEDIA_POLICY). No network logo is drawn.
+- A name is shown only when it is sure; else «ចែករំលែកពី <network>». The reader's own words never stand under the writer's name: they go in the preview's second line with his name.
+- A post that cannot be read just now keeps the card it has. After a new design: "Share cards" with shared = true.
+- YouTube: its own link and picture everywhere, as before. Our stories, photo and words posts: unchanged. New: a LinkedIn button on every post. Hashtags are taken out of preview titles.
+- Facebook always writes the link's website (TAPROM.COM) above the title: that is Facebook's, it cannot be changed.
+- Tests: tests/test_source_card.py, tools/local/check_share_nets.py. On 26 Dec 164 of 184 live Facebook posts gave their writer's name.

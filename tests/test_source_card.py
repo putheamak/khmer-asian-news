@@ -29,9 +29,20 @@ def test_card_names_the_writer_not_taprom():
     assert "data:image/png" not in h and "Moul" not in h                      # no Taprom logo
 
 
-def test_shared_line_is_on_every_card():
-    assert "ចែករំលែកពី Facebook · Post" in cards.page("words", "people", "km", "ចែករំលែកពី Facebook · Post")
-    assert "SRCLINE" not in cards.page("words", "people")
+def test_one_template_for_every_network():
+    assert set(cards.PLAT) == set(cards.SOURCE_LOOK)
+    for plat, net in cards.PLAT.items():
+        assert net in cards.source_page("words", plat, "", "en")
+
+
+def test_facebook_names(monkeypatch):
+    def fb(title, words=""):
+        monkeypatch.setattr(cards, "_get", lambda *a, **k: f'<meta property="og:title" content="{title}"><meta property="og:description" content="{words}">')
+        return cards.original_words("https://www.facebook.com/reel/1", "facebook")
+    assert fb("64K views · 5K reactions | A long story about rice | Phnom Penh Post", "A long story about rice") == ("A long story about rice", "Phnom Penh Post")
+    assert fb("64K views · 5K reactions | A long story about rice") == ("A long story about rice", "")          # words, never taken for a name
+    assert fb("A long story about rice and more", "A long story about rice and more things")[1] == ""
+    assert fb("Log in to Facebook", "Log in") == ("", "")
 
 
 def test_same_words():

@@ -190,12 +190,15 @@ def original_words(link: str, platform: str) -> tuple[str, str]:
             w = re.search(r"<p[^>]*>(.*?)</p>", j.get("html", ""), re.S)
             return html.unescape(re.sub(r"<[^>]+>", " ", w.group(1))).strip() if w else "", j.get("author_name", "")
         if platform == "tiktok":                              # official oEmbed: the caption and the name
-            j = json.loads(_get("https://www.tiktok.com/oembed?url=" + urllib.parse.quote(link.split("?")[0], safe="")))
-            return (j.get("title") or "").strip(), (j.get("author_name") or "").strip()
+            j = json.loads(_get(API + "/api/tt?url=" + urllib.parse.quote(link.split("?")[0], safe=""), "khmerasian-cards"))      # the post server already reads it
+            return (j.get("title") or "").strip(), (j.get("author") or "").strip()
         pg = _get(link)
         words, title = _og(pg, "og:description") or _og(pg, "description"), _og(pg, "og:title")
         if re.match(r"\s*(log in|log into facebook|facebook|instagram|error)\b.{0,20}$", title, re.I):
             return "", ""                                     # a sign-in page, not the post
+        if platform == "facebook" and not words:              # a reel without a description: its title holds the words, after the counts
+            left = [x.strip() for x in title.split("|") if x.strip() and not COUNTS.search(x)]
+            return (left[0] if left else ""), (sure_name(left[-1], left[0]) if len(left) > 1 else "")
         if platform in ("instagram", "threads"):              # "Name (@x) on Threads", "Name on Instagram: “caption”"
             m = re.match(r"(.{2,60}?)\s*(?:\(@[\w.]+\)\s*)?on (?:Instagram|Threads)\b", title)
             cap = re.search(r":\s*[\"“](.+?)[\"”]?\s*$", title, re.S) if platform == "instagram" else None

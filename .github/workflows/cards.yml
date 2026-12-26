@@ -9,6 +9,10 @@ on:
         description: "Make all cards again (true/false)"
         required: false
         default: "false"
+      shared:
+        description: "After a new design: also redo cards of shared posts that cannot be read just now (true/false)"
+        required: false
+        default: "false"
       auto:
         description: "Started by the post server (editor edited a story)"
         required: false
@@ -31,7 +35,7 @@ jobs:
           python-version: "3.12"
       - run: pip install playwright && python -m playwright install --with-deps chromium
       - env:
-          CARDS_REDO: ${{ inputs.redo }}
+          CARDS_REDO: ${{ inputs.shared }}
           CARDS_JOB_SECRET: ${{ secrets.GH_DISPATCH_TOKEN }}   # 20 Dec: readers' cards go to the post server, not git
         run: |
           if [ "${{ inputs.redo }}" = "true" ]; then rm -rf docs/cards; fi

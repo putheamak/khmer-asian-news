@@ -797,17 +797,21 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const on=(p,k)=>!!(mine[p.id]&&mine[p.id][k]);
 
 const shareURL=id=>{if(!API)return location.origin+location.pathname+"#"+id;id=String(id);let v="4";
- const up=/^u\d+$/.test(id)&&[...UPOSTS,...((PROF&&PROF.posts)||[])].find(x=>"u"+x.id===id);if(up)v="k"+(up.edited||up.created||0);
+ const up=/^u\d+$/.test(id)&&[...UPOSTS,...((PROF&&PROF.posts)||[])].find(x=>"u"+x.id===id);if(up)v="m"+(up.edited||up.created||0);
  const st=!up&&POSTS.find(x=>x.id===id);if(st&&st.km){const T=storyText(st),w=lang==="en"?T.ten:T.tkm;let h=0;for(const c of w)h=(h*31+c.charCodeAt(0))|0;v=(h>>>0).toString(36)}
  return SHAREBASE+"/s/"+encodeURIComponent(id.replace(/^sbsd-/,"bsd-"))+"?"+(lang==="en"?"l=en&":"")+"v="+v};   // ?v= is a fresh link for Facebook when the card changes   // /s/<id>: big preview card on Facebook, Telegram… (7 Dec)
 const url=p=>shareURL(p.id);
 function toast(m,ms){const el=document.getElementById("toast");el.textContent=m;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),ms||1800)}
-/* Sharing (16 Dec, Mak: "the same as Facebook, TikTok…"): a post that shows someone's Facebook/TikTok/Instagram/YouTube/X/
-   Telegram/Bluesky post is shared OUT with that post's own link, so Facebook (etc.) shows its own video/photo. A video
-   uploaded on the site is shared as the VIDEO FILE itself (phone/computer share menu → Facebook, TikTok…; else it is
-   downloaded to post by hand). "Copy link" stays our taprom.com link. */
-const SOCIAL=/^(facebook|tiktok|instagram|youtube|x|telegram|bluesky|threads)$/;
-function origOf(p){const up=p&&p.up;if(!up||!up.link)return null;return SOCIAL.test(platformOf(up.link)||up.platform||"")?up.link:null}
+/* A video uploaded on the site is shared as the VIDEO FILE itself (16 Dec: phone/computer share menu → Facebook, TikTok…; else it is downloaded to post by hand). */
+/* 26 Dec (Mak): the original goes back to its OWN network (Facebook → Facebook, LinkedIn → LinkedIn…), as that network's own post.
+   From one network to ANOTHER the link is ours, with the writer's card (tools/cards.py: badge, writer's name, writer's words). YouTube keeps its own link everywhere. */
+const OWNNET={x:["X","https://x.com/intent/post?url="],threads:["Threads","https://www.threads.net/intent/post?url="],bluesky:["Bluesky","https://bsky.app/intent/compose?text="],whatsapp:["WhatsApp","https://wa.me/?text="],tiktok:["TikTok ↗",""],instagram:["Instagram ↗",""]};
+const netOf=p=>{const up=p&&p.up;return up&&up.link?platformOf(up.link)||up.platform||"":""};
+const linkFor=(p,net)=>{const n=netOf(p);return n&&(n===net||n==="youtube")?p.up.link:url(p)};
+function shareNets(p){const n=netOf(p),a=(h,l)=>`<a href="${esc(h)}" target="_blank" rel="noopener">${l}</a>`,q=k=>encodeURIComponent(linkFor(p,k));
+ const B={telegram:a("https://t.me/share/url?url="+q("telegram"),"Telegram"),facebook:a("https://www.facebook.com/sharer/sharer.php?u="+q("facebook"),"Facebook"),linkedin:a("https://www.linkedin.com/sharing/share-offsite/?url="+q("linkedin"),"LinkedIn")};
+ const own=B[n]||(OWNNET[n]?a(OWNNET[n][1]?OWNNET[n][1]+encodeURIComponent(p.up.link):p.up.link,OWNNET[n][0]):"");
+ return own+Object.keys(B).filter(k=>k!==n).map(k=>B[k]).join("")}
 const VBLOB={};
 function vPrep(id){const a=UPM[id],m=a&&a.up&&a.up.media;if(!m||m.type!=="video"||VBLOB[id])return VBLOB[id];
  VBLOB[id]=fetch(mediaURL(m.url)).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{const ext=(m.url.match(/\.(\w+)(?:\?|$)/)||[0,"mp4"])[1];
@@ -825,7 +829,7 @@ function acts(p,o){const nc=ccount(p.id),nl=lcount(p.id),nr=COUNTS.reposts&&COUN
  <button class="act like${lk?" on":""}" data-a="like" data-id="${p.id}" aria-pressed="${lk}" aria-label="${esc(t("like"))}">${svg("like")}<span>${nl?nl+" ":""}${esc(t("like"))}</span></button>
  <button class="act bm${bm?" on":""}" data-a="bm" data-id="${p.id}" aria-pressed="${bm}" aria-label="${esc(t("save"))}">${svg("bm")}<span>${esc(t(bm?"saved1":"save"))}</span></button>
  <button class="act sh${so?" on":""}" data-a="share" data-id="${p.id}" aria-expanded="${so}" aria-label="${esc(t("share"))}">${svg("share")}<span>${esc(t("share"))}</span></button></div>
- <div class="share${so?" open":""}">${p.up&&p.up.media&&p.up.media.type==="video"?`<button data-a="vshare" data-id="${p.id}">▶ ${esc(t("shareVid"))}</button>`:""}<a href="https://t.me/share/url?url=${encodeURIComponent(origOf(p)||url(p))}" target="_blank" rel="noopener">Telegram</a><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(origOf(p)||url(p))}" target="_blank" rel="noopener">Facebook</a><button data-a="copy" data-id="${p.id}">${esc(t("copy"))}</button>${navigator.share?`<button data-a="nshare" data-id="${p.id}">${esc(t("moreShare"))}</button>`:""}</div></div>`}
+ <div class="share${so?" open":""}">${p.up&&p.up.media&&p.up.media.type==="video"?`<button data-a="vshare" data-id="${p.id}">▶ ${esc(t("shareVid"))}</button>`:""}${shareNets(p)}<button data-a="copy" data-id="${p.id}">${esc(t("copy"))}</button>${navigator.share?`<button data-a="nshare" data-id="${p.id}">${esc(t("moreShare"))}</button>`:""}</div></div>`}
 function patchAllActs(){new Set([...document.querySelectorAll(".actw")].map(el=>el.dataset.aw)).forEach(patchActs)}
 // Bayon videos (13 Dec) use the same buttons with id "by-<YouTube id>": Discuss, Like, Save, Share (no Repost)
 function patchActs(id){const by=/^by-/.test(id),p=by?{id}:POSTS.find(x=>x.id===id)||UPM[id];if(!p)return;document.querySelectorAll(".actw").forEach(el=>{if(el.dataset.aw===id)el.outerHTML=acts(p,by?{noRp:1}:0)})}
@@ -2871,7 +2875,7 @@ document.addEventListener("click",e=>{
  if(d.follow){toggleFollow(+d.follow);return}
  if(d.anndel){if(confirm(t("annDelQ"))){api("/api/announcements/"+d.anndel,{method:"DELETE"}).then(()=>loadNotes()).then(render).catch(()=>{})}return}
  if(d.a==="vshare"){vShare(d.id);return}
- if(d.a==="nshare"){navigator.share({url:origOf(UPM[d.id])||shareURL(d.id)}).catch(()=>{});return}   // phone share menu: only the link (7 Dec: with a title, the Facebook app kept the first story)
+ if(d.a==="nshare"){navigator.share({url:netOf(UPM[d.id])==="youtube"?UPM[d.id].up.link:shareURL(d.id)}).catch(()=>{});return}   // phone share menu: only the link (7 Dec: with a title, the Facebook app kept the first story)
  if(d.a==="copy"){const u=shareURL(d.id);try{navigator.clipboard.writeText(u).then(()=>toast(t("copied")),()=>toast(u))}catch(err){toast(u)}return}
  if(d.open){if(thread!==d.open){draft="";replyTo=null}thread=d.open;render();scrollTo(0,0);return}
  if(el.id==="tgCta"){toast(t("tgS"));return}
