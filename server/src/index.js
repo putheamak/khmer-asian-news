@@ -2949,7 +2949,7 @@ const ASK_FREE = ["gemini-3.6-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite
 // Free calls can hang for minutes (26 Dec: 137 s). So: one good model starts; if it has not begun to write in 3 s the light one starts too,
 // and the first to write gives the answer. A slow model rests 10 minutes. What is slow or used up is kept in bot_settings ("ask_models"),
 // because every copy of the server has its own memory (the first live check waited 5–12 s for that reason).
-const ASK_HEDGE_MS = 3000, ASK_LAST_MS = 25000, askKey = (env) => env.GEMINI_FREE_KEY || env.GEMINI_API_KEY;
+const ASK_HEDGE_MS = 3000, ASK_LAST_MS = 14000, askKey = (env) => env.GEMINI_FREE_KEY || env.GEMINI_API_KEY;
 const within = (p, ms) => { let t; return Promise.race([p, new Promise((_, no) => { t = setTimeout(() => no(new Error("too slow")), ms); })]).finally(() => clearTimeout(t)); };
 const pacificDay = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
 async function askModels(env) {
@@ -2989,7 +2989,9 @@ async function askStream(env, prompt, stream, again = false) {
     try { return await within(a.p, ASK_HEDGE_MS); } catch (e) { aErr = e; }                     // "too slow" = still trying
   }
   const waiting = aErr?.message === "too slow";
-  const b = isDry(light) ? null : run(light), all = [waiting && a, b].filter(Boolean);
+  const b = isDry(light) ? null : run(light), other = lights.find((m) => m !== light && !isDry(m)), c = b && other ? { m: other, stop: new AbortController() } : null;
+  if (c) c.p = new Promise((f) => setTimeout(f, 4000)).then(() => { if (c.stop.signal.aborted) throw new Error("not needed"); return askTry(env, other, prompt, stream, c.stop); });   // the first light one hangs or has just run out → the second
+  const all = [waiting && a, b, c].filter(Boolean);
   if (!all.length) return { err: "429 the free questions of today are used up", dry: true };
   try {
     const won = await within(Promise.any(all.map((x) => x.p)), b ? ASK_LAST_MS : 9000);
