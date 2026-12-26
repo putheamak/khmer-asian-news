@@ -83,7 +83,7 @@ export function askPersonPrompt({ km, picked, talk, q, today, srcText, format })
 - You cannot remember or save anything: never promise to.
 - Books and papers: list up to 6 of the works in the sources that fit the question, with their year, titles in their original language.
 - Party politics, crime cases and private life are not covered: MODE refused.
-- Write in ${km ? "plain, polite Khmer; Khmer letters only, except names and titles of works" : "the language of the question"}. The answer first. No headings, no bold.
+- Write in ${km ? "plain, polite Khmer; Khmer letters only, except names and titles of works" : "the language of the question"}. The answer first: no greeting, do not introduce yourself. No headings, no bold.
 MODE sourced = the sources say something useful about this person or question. MODE none = they do not.
 
 Sources:

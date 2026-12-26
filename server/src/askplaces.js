@@ -57,8 +57,8 @@ export function askFacts(data, q, before, km) {
   if (!(area || pop || hall || phone || where || (sub && list))) return null;
   // 2. the whole country
   if (/កម្ពុជា|ប្រទេសយើង|ទូទាំងប្រទេស|cambodia/i.test(q) && !hall && !where && !area && !pop && /ខេត្ត|ខណ្ឌ|ស្រុក|ឃុំ|សង្កាត់|province|khan|district|commune/i.test(q) && !askPlace(data, q.replace(/cambodia/gi, "")))
-    return { sources: [src], text: km ? `កម្ពុជាមានរាជធានី ១ និងខេត្ត ២៤ [1]។ ក្រោមនោះមាន ស្រុក ក្រុង និងខណ្ឌ ចំនួន ${kd(data.D.length)} (ក្នុងនោះ ភ្នំពេញមាន ១៤ ខណ្ឌ) និងឃុំ សង្កាត់ ចំនួន ${kd(th(data.C.length))} [1]។`
-      : `Cambodia has 1 capital and 24 provinces [1]. Below them are ${data.D.length} districts, cities and khans (14 khans in Phnom Penh) and ${th(data.C.length)} communes and sangkats [1].` };
+    return { sources: [src], text: km ? `កម្ពុជាមានរាជធានី-ខេត្តទាំងអស់ ២៥៖ រាជធានី ១ និងខេត្ត ២៤ [1]។ ក្រោមនោះមាន ស្រុក ក្រុង និងខណ្ឌ ចំនួន ${kd(data.D.length)} (ក្នុងនោះ ភ្នំពេញមាន ១៤ ខណ្ឌ) និងឃុំ សង្កាត់ ចំនួន ${kd(th(data.C.length))} [1]។`
+      : `Cambodia has 25 provinces in all: 1 capital and 24 provinces [1]. Below them are ${data.D.length} districts, cities and khans (14 khans in Phnom Penh) and ${th(data.C.length)} communes and sangkats [1].` };
   const p = askPlace(data, q) || (before ? askPlace(data, before) : null);
   if (!p) return null;
   const name = label(data, p, km), kids = p.lv === "D" ? data.C.filter((c) => c[0].slice(0, -2) === p.x.c).map((c) => (km ? c[1] : c[2])) : p.lv === "P" ? data.D.filter((d) => d.c.length === 4 ? d.c.slice(0, 2) === p.x.c : "0" + d.c.slice(0, 1) === p.x.c).map((d) => (km ? d.km : d.en)) : [];

@@ -1683,3 +1683,15 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Every exam before publishing Ask has THREE files: `tools/ask_general.json`, `tools/ask_service.json`, `tools/ask_people.json`. Bad answers that Mak sends
   become questions in these files.
 - 01:43 (Mak): "the logic of answering with the paid model was very good. How can we train it?" → advice given; the choice paid (with a monthly limit) or free is his.
+
+### 26 Dec 2026, 12:08 — Ask: local facts of Cambodia (Mak's test of 17 questions)
+- Places, offices and addresses come from DATA, not from the AI (`server/src/askplaces.js`): NCDD gazetteer (MIT package, data of 14 Oct 2024) for provinces,
+  districts, communes; area/population from Wikipedia (census year shown); `ask_offices.yaml` for ministers and governors. Instant and free.
+  After changing these files: `python3 tools/build_places.py <npm package/data> data/wiki_figures_2026-12-26.txt`.
+- Who holds an office: only from `ask_offices.yaml` with source and date. Not there (khan governors, most provincial governors) → "not confirmed, we do not guess".
+  Check the list after every reshuffle and at least every 3 months. Khmer names wait for Mak's check.
+- Addresses: OpenStreetMap (Nominatim policy: at most 1 request a second for the whole app, credit, answers kept). Do not loosen. Map button = a Google Maps link.
+- Wikipedia in Khmer can be old (it said Sen Sok has 4 sangkats; it has 6): for places the gazetteer comes first.
+- Ask exams have FOUR files now (+ `tools/ask_places.json`). They use the SAME free questions as Mak: at most about 100 test questions a day, best just before 15:00
+  Cambodia time (Google counts again at 15:00). On 26 Dec tests used up the light model before noon.
+

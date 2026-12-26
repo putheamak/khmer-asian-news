@@ -3051,8 +3051,8 @@ async function askQuestion(req, env, me) {
     : "Sorry — we do not have checked information for this question yet. Please ask the official office concerned. Your question has been noted so we can add it.";
   const down = km ? "សូមអភ័យទោស ប្រព័ន្ធ AI មិនដំណើរការមួយភ្លែត។ សំណួររបស់អ្នកមិនមានបញ្ហាទេ សូមសួរម្តងទៀតបន្តិចក្រោយ។"
     : "Sorry — the AI service is not answering right now. Your question is fine; please ask again in a moment.";
-  const used = km ? "សំណួរឥតគិតថ្លៃសម្រាប់ថ្ងៃនេះអស់ហើយ។ សូមត្រឡប់មកវិញក្រោយម៉ោង ៣ រសៀល (ម៉ោងនៅកម្ពុជា)។ សំណួរអំពីសេវារដ្ឋ ដូចជាទិដ្ឋាការ និងបណ្ណបើកបរ នៅតែមានចម្លើយ។"
-    : "Today's free questions are used up. Please come back after 3 pm (Cambodia time). Questions about official services, such as visas and driving licences, are still answered.";
+  const used = km ? "សំណួរឥតគិតថ្លៃសម្រាប់ថ្ងៃនេះអស់ហើយ។ សូមត្រឡប់មកវិញក្រោយម៉ោង ៣ រសៀល (ម៉ោងនៅកម្ពុជា)។ សំណួរអំពីសេវារដ្ឋ ដូចជាទិដ្ឋាការ និងបណ្ណបើកបរ និងសំណួរអំពីខេត្ត ខណ្ឌ សង្កាត់ នៅតែមានចម្លើយ។"
+    : "Today's free questions are used up. Please come back after 3 pm (Cambodia time). Questions about official services, such as visas and driving licences, and about provinces, khans and sangkats are still answered.";
   const unknown = km ? "សូមអភ័យទោស យើងខ្ញុំមិនទាន់មានប្រភពដែលអាចទុកចិត្តបានអំពីបុគ្គលនេះទេ ដូច្នេះយើងខ្ញុំមិនទាយទេ។ បើជាអ្នកស្រាវជ្រាវ ឬអ្នកនិពន្ធ សូមសរសេរឈ្មោះជាអក្សរឡាតាំង (ដូចក្នុងលិខិតឆ្លងដែន) ដើម្បីឱ្យស្វែងរកបានត្រឹមត្រូវជាងនេះ។"
     : "Sorry, we have no reliable source about this person, so we will not guess. If this is a researcher or a writer, please write the name in Latin letters, as in a passport, so the search works better.";
   const wantStream = b.stream === true;
