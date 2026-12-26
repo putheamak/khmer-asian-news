@@ -3,7 +3,7 @@
  - «សួរតាព្រហ្ម» (22 Dec): answers from source [1] when the question is about a visa; otherwise "not covered"
  - GET /ask-library.json and /radar-new.json: small fixtures (server/.dev.vars: ASK_SITE=http://127.0.0.1:8790/)
 Run: python3 tools/local/fakegem.py &"""
-import http.server, json, os, re
+import http.server, json, os, re, time
 T = {"អប់រំ": "Education", "បដិសណ្ឋារកិច្ច និងការស្នាក់នៅ": "Hospitality & Stays", "Agro-business": "កសិពាណិជ្ជកម្ម"}
 LIB = {"updated": "2026-12-22T00:00:00+00:00", "docs": [
     {"name": "General Department of Immigration", "url": "https://www.immigration.gov.kh/", "lang": "en", "kind": "official", "checked": "2026-12-22",
@@ -33,6 +33,7 @@ class H(http.server.BaseHTTPRequestHandler):
         if self.path.startswith("/ask-places.json"): return self.send(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "docs", "ask-places.json"), encoding="utf-8")))
         if self.path.startswith("/osm/search"):             # OpenStreetMap stand-in (26 Dec)
             return self.send([{"name": "AEON Mall 2", "display_name": "AEON Mall 2, Street 1003, Sangkat Phnom Penh Thmei, Khan Sen Sok, Phnom Penh, 120801, Cambodia", "lat": "11.60", "lon": "104.88", "osm_type": "way", "osm_id": 1, "extratags": {"website": "https://www.aeonmall-sensokcity.com/"}}] if "AEON" in self.path else [])
+        if self.path == "/web-asked": return self.send(getattr(H, "web", []))
         if self.path.startswith("/oa/works"): return self.send({"results": [{"title": "Tonle Sap Lake, Cambodia", "publication_year": 2015}]})
         if self.path.startswith("/ask-library.json"): return self.send(LIB)
         if self.path.startswith("/radar-new.json"): return self.send(RADAR)
@@ -48,6 +49,10 @@ class H(http.server.BaseHTTPRequestHandler):
         def src(rx):
             m = re.search(rx, p, re.M)
             return int(m.group(1)) if m else None
+        web = src(r"^\[(\d+)\] WEB PAGE: ")
+        if web and "governor" in q: return "MODE: none\nANSWER:\nThe pages name only a deputy.\nNEXT:\n"
+        if web: return f"MODE: sourced\nANSWER:\nFrom the page: {'3,900 riel a litre' if 'petrol' in q else '9:00, 12:00 and 15:00'} [{web}].\n(This information is as of {time.strftime('%Y-%m-%d', time.gmtime(time.time() + 25200))})\nNEXT:\n- Diesel price?"
+        if "boat to the island" in q: return "MODE: web: ferry times Sihanoukville Koh Rong\nANSWER:\n" if "web:<search words>" in p else "MODE: general\nANSWER:\nI am not sure of the times.\nNEXT:\n"
         if "umbrella plan" in q and "an official service" not in p: return "MODE: service:nssf\nANSWER:\n"      # the assistant asks for that service's sources
         if q.strip() in ("hello", "សួស្តី"): return "MODE: chat\nANSWER:\nHello! How can I help?\nNEXT:\n"
         wk, imm, note = src(r"^\[(\d+)\] Wikipedia"), src(r"^\[(\d+)\] General Department of Immigration"), src(r"^\[(\d+)\] Passport office")
@@ -67,7 +72,15 @@ class H(http.server.BaseHTTPRequestHandler):
             return f"MODE: general\nANSWER:\nThe fee is USD 99 [2].\n{nxt}"        # the server must NOT show a guessed amount in an official matter
         return "MODE: general\nANSWER:\nAngkor Wat was built in the early 12th century [3].\nNEXT:\n- Who built Angkor Wat?\n- How do I get there from Phnom Penh?\n- When is the best time to visit?"
     def do_POST(self):
-        b = json.loads(self.rfile.read(int(self.headers["Content-Length"]))); p = b["contents"][0]["parts"][0]["text"]
+        b = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        if self.path == "/search":                           # Tavily stand-in (26 Dec 14:36)
+            q = b["query"].lower(); H.web = getattr(H, "web", []) + [b["query"]]
+            hit = {"petrol": ("Petrol price in Cambodia", "https://www.oknha.news/social-eco/268592", "Regular petrol costs 3,900 riel a litre from 21 December to 1 January, the ministry said on Sunday."),
+                   "ferry": ("Ferry timetable", "https://ferry.example.org/koh-rong", "Ferries leave Sihanoukville for Koh Rong at 9:00, 12:00 and 15:00 every day of the week."),
+                   "tuol kouk": ("Khan Tuol Kouk news", "https://news.example.org/1", "Mr Chan Kunthet, deputy governor of Khan Tuol Kouk, visited the market on 23 October 2026 with officials.")}
+            r = [v for k, v in hit.items() if k in q]
+            return self.send({"results": [{"title": t, "url": u, "content": c, "score": 0.9} for t, u, c in r] + [{"title": "x", "url": "https://www.facebook.com/x", "content": "petrol " * 30, "score": 0.9}]})
+        p = b["contents"][0]["parts"][0]["text"]
         if "Which place in Cambodia" in p:
             return self.send({"candidates": [{"content": {"parts": [{"text": "AEON Mall 2, Phnom Penh" if "អ៊ីអន" in p.split("Last question:")[1] else "NONE"}]}}]})
         if "Which real person is the last question about" in p:

@@ -19,7 +19,7 @@ jobs:
           g() { curl -s -o /tmp/o -w '%{http_code}' -H "x-goog-api-key: $K" -H 'Content-Type: application/json' -d "$2" "https://generativelanguage.googleapis.com/v1beta/models/$1:generateContent"; echo " $(jq -r '(.modelVersion // "")+" "+((.error.message // "")|.[0:420]|gsub("\n";" "))' /tmp/o)"; }
           for m in gemini-3.5-flash-lite gemini-3.6-flash; do echo "ASKFREE $m $(g $m '{"contents":[{"parts":[{"text":"Say ok"}]}]}')"; done
           echo "ASKFREE Google Search tool (refused = no billing) $(g gemini-3.5-flash-lite '{"contents":[{"parts":[{"text":"Weather in Phnom Penh today?"}]}],"tools":[{"google_search":{}}]}')"
-      - env: { GEMINI_API_KEY: "${{ inputs.free == 'yes' && secrets.GEMINI_FREE_KEY || secrets.GEMINI_API_KEY }}", REFS: "${{ inputs.refs }}", QF: "${{ inputs.qfile }}", MODEL: "${{ inputs.model }}", FREE: "${{ inputs.free }}", PACE: "${{ inputs.free == 'yes' && '7' || '0' }}" }
+      - env: { GEMINI_API_KEY: "${{ inputs.free == 'yes' && secrets.GEMINI_FREE_KEY || secrets.GEMINI_API_KEY }}", REFS: "${{ inputs.refs }}", QF: "${{ inputs.qfile }}", MODEL: "${{ inputs.model }}", FREE: "${{ inputs.free }}", TV: "${{ secrets.TAVILY_API_KEY }}", PACE: "${{ inputs.free == 'yes' && '7' || '0' }}" }
         run: |
           (cd docs && python3 -m http.server 8790 --bind 127.0.0.1 >/dev/null 2>&1 &)
           for ref in $REFS; do
@@ -27,6 +27,7 @@ jobs:
             cd /tmp/w/server && (npm ci >/dev/null 2>&1 || true)
             printf 'TELEGRAM_BOT_TOKEN=123456:TESTTOKEN\nEDITOR_TG_IDS=1001\nGEMINI_API_KEY=%s\nASK_SITE=http://127.0.0.1:8790/\n' "$GEMINI_API_KEY" > .dev.vars
             [ "$FREE" != yes ] || { sed -i '/^GEMINI_API_KEY/d' .dev.vars; echo "GEMINI_FREE_KEY=$GEMINI_API_KEY" >> .dev.vars; }      # no paid key in there at all
+            [ -z "$TV" ] || echo "TAVILY_API_KEY=$TV" >> .dev.vars      # 26 Dec: web search (each search = 1 of 1,000 a month)
             [ -z "$MODEL" ] || printf 'GEMINI_MODEL=%s\nASK_MODELS=%s\n' "$MODEL" "$MODEL" >> .dev.vars
             npx --yes wrangler d1 execute khmerasian --local --file=schema.sql >/dev/null 2>&1
             (nohup npx wrangler dev --local --port 8787 > /tmp/wr.log 2>&1 &)

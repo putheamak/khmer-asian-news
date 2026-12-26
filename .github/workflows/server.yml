@@ -68,6 +68,12 @@ jobs:
         run: |
           if [ -n "$GEMINI_FREE_KEY" ]; then printf '%s' "$GEMINI_FREE_KEY" | npx wrangler secret put GEMINI_FREE_KEY
           else echo "GEMINI_FREE_KEY not set: Ask uses the paid key"; fi
+      - name: Set the web search key for Ask (26 Dec; Tavily free plan, at most 30 searches a day, optional)
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+        run: |
+          if [ -n "$TAVILY_API_KEY" ]; then printf '%s' "$TAVILY_API_KEY" | npx wrangler secret put TAVILY_API_KEY
+          else echo "TAVILY_API_KEY not set: Ask does not look at the web"; fi
       - name: Set the ORDER bot token (22 Dec, deals orders; optional until Mak makes the bot in BotFather)
         env:
           ORDER_BOT_TOKEN: ${{ secrets.ORDER_BOT_TOKEN }}
