@@ -1,0 +1,197 @@
+# 26 Dec 2026 15:57 (Mak: "go ahead pls"): public guide pages, so that people who search in Khmer can find our checked answers.
+# status: draft → only editors see the page, Google is told to stay away, nothing links to it. status: ok → Mak has read it: the page is open.
+# google: false → even open pages stay out of Google (the whole of taprom.com is still hidden from Google, Mak decides when that ends).
+# After a change: python3 tools/build_guides.py docs
+google: false
+site: "https://taprom.com/guide/"
+guides:
+  - slug: lost-id-card
+    status: draft
+    icon: id
+    checked: "2026-12-26"
+    police: true
+    km:
+      title: "បាត់អត្តសញ្ញាណបណ្ណ ធ្វើយ៉ាងណា?"
+      desc: "បាត់អត្តសញ្ញាណប័ណ្ណសញ្ជាតិខ្មែរ៖ ឯកសារ កន្លែងដាក់ពាក្យ រយៈពេល និងលេខទូរស័ព្ទប៉ុស្តិ៍នគរបាលតាមសង្កាត់។"
+      short: "ទៅប៉ុស្តិ៍នគរបាលរដ្ឋបាលឃុំ សង្កាត់ នៃទីលំនៅអចិន្ត្រៃយ៍របស់អ្នក ដើម្បីដាក់ពាក្យបណ្តឹងបាត់ និងពាក្យស្នើសុំទុតិយតា (សុំបោះពុម្ពបណ្ណឡើងវិញ)។ បណ្ណថ្មីរួចរាល់ប្រហែល ២១ ថ្ងៃធ្វើការ។"
+      facts: [["រយៈពេល", "២១ ថ្ងៃធ្វើការ"], ["ថ្លៃសេវា", "ប្រភពមិនបានបញ្ជាក់ — សួរ 1271"], ["ទៅដោយផ្ទាល់", "ត្រូវទៅខ្លួនឯង"], ["សាកសួរ", "1271 ឬ 017 898 915"]]
+      parts:
+        - h: "ជំហាន"
+          steps:
+            - "ទៅប៉ុស្តិ៍នគរបាលរដ្ឋបាលឃុំ សង្កាត់ ដែលជាទីលំនៅអចិន្ត្រៃយ៍ (តាមសៀវភៅគ្រួសារ ឬសៀវភៅស្នាក់នៅ)។ ដាក់ពាក្យ ២៖ «ពាក្យបណ្តឹងបាត់» និង «ពាក្យស្នើសុំទុតិយតា»។"
+            - "យកពាក្យទាំងពីរ ទៅដាក់នៅកន្លែងណាមួយខាងក្រោម។"
+            - "រង់ចាំប្រហែល ២១ ថ្ងៃធ្វើការ។ តាមដានតាមកម្មវិធី GDI eServices ឬទូរស័ព្ទ 1271។"
+        - h: "ឯកសារ"
+          list:
+            - "ច្បាប់ចម្លងអត្តសញ្ញាណបណ្ណចាស់ (បើមាន)"
+            - "បើមិនចាំលេខអត្តសញ្ញាណបណ្ណ៖ ច្បាប់ចម្លងសំបុត្រកំណើត និងសៀវភៅស្នាក់នៅ ឬសៀវភៅគ្រួសារ"
+        - h: "កន្លែងដាក់ពាក្យ"
+          list:
+            - "ប៉ុស្តិ៍នគរបាលរដ្ឋបាលឃុំ សង្កាត់"
+            - "អធិការដ្ឋាននគរបាលក្រុង ស្រុក ខណ្ឌ"
+            - "ស្នងការដ្ឋាននគរបាលរាជធានី ខេត្ត"
+            - "ទីស្នាក់ការអត្តសញ្ញាណបណ្ណ នៅផ្សារទំនើបអ៊ីអន ២ (សែនសុខ) ឬអ៊ីអន ៣ (មានជ័យ)"
+            - "នាយកដ្ឋានអត្តសញ្ញាណបណ្ណ ភូមិតាង៉ូវក្រោម សង្កាត់និរោធ ខណ្ឌច្បារអំពៅ រាជធានីភ្នំពេញ"
+      note: "ប្រភពឆ្នាំ ២០២៣ សរសេរថា ៣០ ថ្ងៃធ្វើការ។ ប្រភពថ្មីជាង (វិច្ឆិកា ២០២៦) សរសេរថា ២១ ថ្ងៃ។ សូមសួរ 1271 ដើម្បីបញ្ជាក់។"
+    en:
+      title: "Lost your Khmer ID card: what to do"
+      short: "Go to the commune or sangkat police post of your permanent home. File a loss report and a request for a duplicate card. The new card takes about 21 working days."
+      facts: [["Time", "21 working days"], ["Fee", "Not stated by the source; ask 1271"], ["In person", "You must go yourself"], ["Questions", "1271 or 017 898 915"]]
+      parts:
+        - h: "Steps"
+          steps:
+            - "Go to the police post of your permanent home (as in your family book or residence book) and file two papers: a loss report and a request for a duplicate."
+            - "Hand in both papers at any one of the places below."
+            - "Wait about 21 working days. Follow it in the GDI eServices app or call 1271."
+        - h: "Documents"
+          list: ["A copy of the old ID card, if you have one", "If you do not remember the ID number: a copy of your birth certificate and your residence book or family book"]
+        - h: "Where"
+          list: ["Commune or sangkat police post", "City, district or khan police inspectorate", "Provincial or Phnom Penh police headquarters", "ID service point at AEON 2 (Sen Sok) or AEON 3 (Mean Chey)", "ID card department, Tang Kov Kraom village, Sangkat Niroth, Khan Chbar Ampov, Phnom Penh"]
+      note: "A 2023 source says 30 working days; the newer one (November 2026) says 21. Ask 1271 to be sure."
+    sources:
+      - ["Popular Cambodia", "https://popular.com.kh/%E1%9E%80%E1%9E%BB%E1%9F%86%E1%9E%A2%E1%9F%82%E1%9E%A2%E1%9E%84%E1%9F%8B%E1%9E%99%E1%9E%BC%E1%9E%9A-%E1%9E%80%E1%9E%9A%E1%9E%8E%E1%9E%B8-%E1%9E%94%E1%9E%B6%E1%9E%8F%E1%9F%8B%E1%9E%A2%E1%9E%8F/", "2026-11-15"]
+      - ["Business Cambodia", "https://www.business-cambodia.com/articles/identity-card", "2023-07-07"]
+    review:
+      - "សូមទូរស័ព្ទ 1271 ម្តង៖ រយៈពេល ២១ ឬ ៣០ ថ្ងៃ? ថ្លៃសេវាប៉ុន្មាន?"
+      - "លេខទូរស័ព្ទប៉ុស្តិ៍នគរបាល គឺពីឆ្នាំ ២០២០។ សូមសាកហៅលេខប៉ុស្តិ៍ដែលអ្នកស្គាល់មួយ។"
+
+  - slug: passport
+    status: draft
+    icon: pass
+    checked: "2026-12-23"
+    km:
+      title: "ធ្វើលិខិតឆ្លងដែន (ប៉ាស្ព័រ) ខ្មែរ៖ ថ្លៃ ឯកសារ និងកន្លែង"
+      desc: "ធ្វើប៉ាស្ព័រខ្មែរ៖ ថ្លៃធម្មតា ១០០ ដុល្លារ ឯកសារត្រូវយក ការស្នើសុំតាម GDI Online កន្លែង និងលេខ 1271។"
+      short: "ស្នើសុំតាមកម្មវិធី GDI Online ឬ online.gdi.gov.kh រួចទៅទីស្នាក់ការដោយផ្ទាល់ ដើម្បីថតរូប ផ្តិតម្រាមដៃ និងបង់ថ្លៃ។ ថ្លៃធម្មតា ១០០ ដុល្លារ។"
+      facts: [["ថ្លៃធម្មតា", "១០០ ដុល្លារ"], ["កុមារ ០–៥ ឆ្នាំ", "៨០ ដុល្លារ"], ["សុពលភាព", "១០ ឆ្នាំ (កុមារ ០–៥ ឆ្នាំ៖ ៥ ឆ្នាំ)"], ["សាកសួរ", "1271 ឬ 017 898 915"]]
+      parts:
+        - h: "ថ្លៃសេវា"
+          table: [["សេវា", "ថ្លៃ"], ["ធម្មតា", "១០០ ដុល្លារ"], ["៧ ថ្ងៃ", "១៥០ ដុល្លារ"], ["១ ថ្ងៃ", "២០០ ដុល្លារ"], ["កុមារអាយុ ០–៥ ឆ្នាំ (ធម្មតា)", "៨០ ដុល្លារ"]]
+        - h: "ជំហាន"
+          steps: ["បំពេញពាក្យតាមកម្មវិធី «GDI Online» ឬ online.gdi.gov.kh។", "ទៅទីស្នាក់ការដោយផ្ទាល់ ដើម្បីសម្ភាស ថតរូប ផ្តិតម្រាមដៃ និងបង់ថ្លៃសេវា។", "ទៅយកលិខិតឆ្លងដែន តាមរយៈពេលនៃសេវាដែលអ្នកបានជ្រើស។"]
+        - h: "ឯកសារត្រូវយក"
+          list: ["អត្តសញ្ញាណបណ្ណសញ្ជាតិខ្មែរ", "សំបុត្រកំណើត", "សៀវភៅស្នាក់នៅ", "រូបថតសម្រាប់លិខិតឆ្លងដែន ថតនៅទីស្នាក់ការ។ សូមសួរ 1271 ថាតើត្រូវយករូបថតទៅបន្ថែមឬទេ"]
+        - h: "កន្លែង"
+          list: ["ភ្នំពេញ៖ នាយកដ្ឋានលិខិតឆ្លងដែន ផ្លូវជាតិលេខ ១ សង្កាត់និរោធ ខណ្ឌច្បារអំពៅ", "សៀមរាប៖ ផ្សារទំនើប Heritage Walk ផ្លូវជាតិលេខ ៦ (សូមសួរ 1271 មុនទៅ)", "ព្រះសីហនុ៖ ផ្សារទំនើប Diamond Plaza KPS (ចាប់ពីថ្ងៃទី ១ សីហា ២០២៦)", "កោះកុង៖ ផ្អាកដំណើរការ ចាប់ពីថ្ងៃទី ២៥ កក្កដា ២០២៦ រហូតដល់មានដំណឹងថ្មី"]
+      note: "ថ្លៃសេវា និងទីតាំងអាចផ្លាស់ប្តូរ។ សូមសួរ 1271 (ឥតគិតថ្លៃ ចន្ទ–សុក្រ ម៉ោងធ្វើការ) មុនធ្វើដំណើរ។"
+    en:
+      title: "Cambodian passport: fees, documents and where to apply"
+      short: "Apply in the GDI Online app or at online.gdi.gov.kh, then go to a passport office in person for the photo, fingerprints and payment. The normal fee is USD 100."
+      facts: [["Normal fee", "USD 100"], ["Children 0–5", "USD 80"], ["Valid for", "10 years (children 0–5: 5 years)"], ["Questions", "1271 or 017 898 915"]]
+      parts:
+        - h: "Fees"
+          table: [["Service", "Fee"], ["Normal", "USD 100"], ["7 days", "USD 150"], ["1 day", "USD 200"], ["Children 0–5 (normal)", "USD 80"]]
+        - h: "Steps"
+          steps: ["Fill in the form in the GDI Online app or at online.gdi.gov.kh.", "Go to a passport office in person for the interview, photo, fingerprints and payment.", "Collect the passport after the time of the service you chose."]
+        - h: "Documents"
+          list: ["Khmer ID card", "Birth certificate", "Residence book", "The passport photo is taken at the office; ask 1271 if you must also bring photos"]
+        - h: "Where"
+          list: ["Phnom Penh: Passport Department, National Road 1, Sangkat Niroth, Khan Chbar Ampov", "Siem Reap: Heritage Walk mall, National Road 6 (call 1271 first)", "Preah Sihanouk: Diamond Plaza KPS mall (since 1 August 2026)", "Koh Kong: closed since 25 July 2026 until further notice"]
+      note: "Fees and offices can change. Call 1271 (free, Monday to Friday, working hours) before you travel."
+    sources:
+      - ["អគ្គនាយកដ្ឋានអត្តសញ្ញាណកម្ម (GDI) ក្រសួងមហាផ្ទៃ", "https://news.gdi.gov.kh/pages/passport-department", ""]
+      - ["Khmer Times (ការិយាល័យសៀមរាប)", "https://www.khmertimeskh.com/501619091/sr-officially-opens-passport-office/", ""]
+    review:
+      - "ទំព័រនេះប្រើចម្លើយដែលអ្នកបានពិនិត្យថ្ងៃទី ២៣ ធ្នូ។ អ្វីដែលថ្មី គឺកន្លែងនៅសៀមរាប (ពី Khmer Times)។ សូមបញ្ជាក់ថាវានៅតែបើក។"
+
+  - slug: birth-certificate
+    status: draft
+    icon: baby
+    checked: "2026-12-26"
+    km:
+      title: "ធ្វើសំបុត្រកំណើតកូន៖ ឯកសារ កន្លែង និងបើហួស ៣០ ថ្ងៃ"
+      desc: "ចុះសំបុត្រកំណើតកូននៅកម្ពុជា៖ ឥតគិតថ្លៃ ឯកសារត្រូវយក ក្នុងរយៈពេល ៣០ ថ្ងៃ និងអ្វីត្រូវធ្វើ បើហួសកំណត់។"
+      short: "ចុះសំបុត្រកំណើតនៅសាលាឃុំ សង្កាត់ ដែលកូនកើត ឬដែលអ្នកមកប្រកាសរស់នៅ ក្នុងរយៈពេល ៣០ ថ្ងៃ ក្រោយកើត។ ឥតគិតថ្លៃ។ បើហួសកំណត់ ក៏នៅតែចុះបាន ដោយឥតគិតថ្លៃ។"
+      facts: [["ថ្លៃសេវា", "ឥតគិតថ្លៃ"], ["ត្រូវចុះក្នុងរយៈពេល", "៣០ ថ្ងៃ ក្រោយកើត"], ["រយៈពេលធ្វើ", "៣ ថ្ងៃធ្វើការ"], ["សាកសួរ", "1271 ឬ 017 898 915"]]
+      parts:
+        - h: "ឯកសារ"
+          list: ["ពាក្យស្នើសុំ (យកនៅសាលាឃុំ សង្កាត់)", "លិខិតបញ្ជាក់កំណើតពីមន្ទីរពេទ្យ ឬមណ្ឌលសុខភាព។ បើគ្មាន៖ លិខិតពីមេភូមិ", "អត្តសញ្ញាណបណ្ណ ឬលិខិតឆ្លងដែន របស់ឪពុក ឬម្តាយ", "សំបុត្រអាពាហ៍ពិពាហ៍។ បើគ្មាន តែចង់ដាក់ឈ្មោះឪពុក៖ លិខិតទទួលស្គាល់កូន", "ឯកសារបញ្ជាក់ទីលំនៅ (សៀវភៅស្នាក់នៅ ឬសៀវភៅគ្រួសារ)"]
+        - h: "បើហួស ៣០ ថ្ងៃ"
+          table: [["អាយុកូន", "ត្រូវធ្វើអ្វី"], ["ក្រោម ៣០ ថ្ងៃ", "ឯកសារខាងលើ"], ["៣០ ថ្ងៃ ដល់ ១ ឆ្នាំ", "ឯកសារដដែល ហើយប្រាប់មូលហេតុដែលយឺត។ មន្ត្រីមិនអាចបដិសេធដោយសារមូលហេតុនោះទេ"], ["លើស ១ ឆ្នាំ", "ឯកសារដដែល និងសាក្សីពេញវ័យ ដែលបញ្ជាក់អំពីកំណើតនៅមុខមន្ត្រី"]]
+          p: "ចុះយឺត ក៏មិនបង់ថ្លៃ និងមិនពិន័យទេ (ច្បាប់ឆ្នាំ ២០២៣ មាត្រា ១៦៤)។"
+        - h: "បាត់ ឬខូចសំបុត្រកំណើត"
+          p: "ច្បាប់ដើមមិនធ្វើឡើងវិញទេ ប៉ុន្តែអ្នកអាចសុំ «សេចក្តីចម្លងសំបុត្រកំណើត» ដែលប្រើជាផ្លូវការបាន។ សុំនៅសាលាក្រុង ស្រុក ខណ្ឌ ដែលរក្សាទុកបញ្ជីកំណើតរបស់អ្នក។"
+      note: "បើការិយាល័យសុំលុយសម្រាប់សំបុត្រកំណើត ឬធ្វើយឺត សូមសួរ 1271 (ម៉ោងធ្វើការ)។"
+    en:
+      title: "Birth certificate in Cambodia: documents, place, and after 30 days"
+      short: "Register the birth at the commune or sangkat office where the child was born or where the person reporting lives, within 30 days. It is free. Late registration is still possible, and is also free."
+      facts: [["Fee", "Free"], ["Register within", "30 days of birth"], ["Ready in", "3 working days"], ["Questions", "1271 or 017 898 915"]]
+      parts:
+        - h: "Documents"
+          list: ["Application form (from the commune or sangkat office)", "Birth notice from the hospital or health centre; if none, a letter from the village chief", "ID card or passport of a parent", "Marriage certificate; without one, an acknowledgement of paternity to record the father", "Proof of residence (residence book or family book)"]
+        - h: "After 30 days"
+          table: [["Age of the child", "What is needed"], ["Under 30 days", "The documents above"], ["30 days to 1 year", "The same documents, and the reason for the delay. The registrar cannot refuse because of that reason"], ["More than 1 year", "The same documents and an adult witness who confirms the birth before the registrar"]]
+          p: "Late registration has no fee and no fine (Law of 2023, Article 164)."
+        - h: "Lost or damaged certificate"
+          p: "The original is not issued twice, but you can ask for a certified copy, valid for official use, at the city, district or khan hall that keeps your birth record."
+      note: "If an office asks for money for a birth certificate, or is very late, call 1271 (working hours)."
+    sources:
+      - ["CRVS Laws (ច្បាប់ឆ្នាំ ២០២៣ និងប្រកាសឆ្នាំ ២០២៦)", "https://www.crvslaws.org/cambodia/birth-registration/procedure-certificates", ""]
+      - ["Open Development Cambodia (រយៈពេល ៣ ថ្ងៃ)", "https://opendevelopmentcambodia.net/profiles/access-to-public-service/identification-services/", ""]
+      - ["Business Cambodia (បាត់សំបុត្រកំណើត)", "https://www.business-cambodia.com/articles/you-should-know", "2024-05-17"]
+    review:
+      - "វិធានសម្រាប់ «លើស ៣០ ថ្ងៃ» ថ្មី។ ចម្លើយចាស់របស់យើងនិយាយថាត្រូវមានសាក្សី ២ នាក់ ក្រោយ ៣០ ថ្ងៃ ដែលជាព័ត៌មានឆ្នាំ ២០២៣។ សូមសួរ 1271 ឬសាលាសង្កាត់មួយ ដើម្បីបញ្ជាក់។"
+
+  - slug: driving-licence
+    status: draft
+    icon: car
+    checked: "2026-12-26"
+    km:
+      title: "បណ្ណបើកបរ៖ ថ្លៃប្រឡង ប្តូរ និងឯកសារ"
+      desc: "បណ្ណបើកបរកម្ពុជា៖ ថ្លៃប្រឡងម៉ូតូ ៣០,០០០ រៀល រថយន្ត ៩០,០០០ រៀល ឯកសារ កន្លែងធ្វើ និងពិន័យពេលផុតសុពលភាព។"
+      short: "ដាក់ពាក្យតាម driverlicense.mpwt.gov.kh ឬនៅមជ្ឈមណ្ឌលសេវា។ ថ្លៃប្រឡង៖ ម៉ូតូ ៣០,០០០ រៀល រថយន្តគ្រួសារ ៩០,០០០ រៀល។"
+      facts: [["ប្រឡងម៉ូតូ (ក)", "៣០,០០០ រៀល"], ["ប្រឡងរថយន្ត (ខ)", "៩០,០០០ រៀល"], ["ប្តូរ ឬទុតិយតា", "២០,០០០ ឬ ៣០,០០០ រៀល"], ["ផុតសុពលភាព", "មាន ៣០ ថ្ងៃ មុនត្រូវពិន័យ"]]
+      parts:
+        - h: "ថ្លៃសេវាសម្រាប់ជនជាតិខ្មែរ"
+          table: [["ប្រភេទ", "ប្រឡង", "ប្តូរ ឬទុតិយតា (បាត់)"], ["ក — ម៉ូតូ", "៣០,០០០ រៀល", "២០,០០០ រៀល"], ["ខ — រថយន្តគ្រួសារ", "៩០,០០០ រៀល", "៣០,០០០ រៀល"], ["គ និង ឃ", "៩៥,០០០ រៀល", "៣០,០០០ រៀល"], ["ង", "១០០,០០០ រៀល", "៣០,០០០ រៀល"]]
+        - h: "ឯកសារ"
+          list: ["សេចក្តីចម្លងអត្តសញ្ញាណបណ្ណ មានបញ្ជាក់ត្រឹមត្រូវ", "រូបថត ៤×៦ ផ្ទៃស ៣ សន្លឹក", "លិខិតបញ្ជាក់សុខភាព", "បណ្ណបើកបរចាស់ (ពេលប្តូរ)", "វិញ្ញាបនបត្រសាលាបង្រៀនបើកបរ (តែប្រភេទ គ ឃ និង ង)"]
+        - h: "កន្លែងធ្វើ"
+          list: ["អនឡាញ៖ driverlicense.mpwt.gov.kh", "ផ្សារទំនើបអ៊ីអន ១ ឬអ៊ីអន ២ (ភ្នំពេញ)", "ការិយាល័យច្រកចេញចូលតែមួយ នៅខេត្ត", "មន្ទីរសាធារណការ និងដឹកជញ្ជូន រាជធានី ខេត្ត"]
+        - h: "បណ្ណផុតសុពលភាព"
+          p: "មានពេល ៣០ ថ្ងៃ ក្រោយផុតសុពលភាព ដោយមិនពិន័យ។ បន្ទាប់ពីនោះ ពិន័យ ៥០០ រៀលក្នុងមួយថ្ងៃ។ ការបើកបរដោយបណ្ណផុតសុពលភាព ក៏អាចត្រូវពិន័យដែរ។"
+        - h: "ជនបរទេស"
+          table: [["សេវា", "ថ្លៃ"], ["ប្តូរបណ្ណរបស់ប្រទេសខ្លួន ទៅជាបណ្ណកម្ពុជា", "១២០,០០០ រៀល"], ["ប្រឡងប្រភេទ ក", "១០០,០០០ រៀល"], ["ប្រឡងប្រភេទ ខ", "១៨០,០០០ រៀល"]]
+      note: "ថ្លៃទាំងនេះមកពីទំព័រក្រសួងសាធារណការ និងដឹកជញ្ជូន។ ពិន័យ ៥០០ រៀល មកពីប្រភពផ្សេង សូមសួរមុនទៅ។"
+    en:
+      title: "Cambodian driving licence: fees, documents and where to go"
+      short: "Apply at driverlicense.mpwt.gov.kh or at a service centre. Test fee: motorbike KHR 30,000, family car KHR 90,000."
+      facts: [["Motorbike test (A)", "KHR 30,000"], ["Car test (B)", "KHR 90,000"], ["Exchange or duplicate", "KHR 20,000 or 30,000"], ["Expired", "Change it within 30 days to avoid a fine"]]
+      parts:
+        - h: "Fees for Cambodians"
+          table: [["Type", "Test", "Exchange or duplicate"], ["A: motorbike", "KHR 30,000", "KHR 20,000"], ["B: family car", "KHR 90,000", "KHR 30,000"], ["C and D", "KHR 95,000", "KHR 30,000"], ["E", "KHR 100,000", "KHR 30,000"]]
+        - h: "Documents"
+          list: ["Certified copy of the Khmer ID card", "Three 4x6 photos on white", "Medical certificate", "The old licence (exchange)", "Driving school certificate (types C, D and E only)"]
+        - h: "Where"
+          list: ["Online: driverlicense.mpwt.gov.kh", "Aeon Mall 1 or Aeon Mall 2, Phnom Penh", "One Window Service Office in the provinces", "Provincial public works and transport department"]
+        - h: "Expired licence"
+          p: "There are 30 days without a fine after it expires. Then the fine is KHR 500 a day. Driving with an expired licence can also be fined."
+        - h: "Foreigners"
+          table: [["Service", "Fee"], ["Change a foreign licence to a Cambodian one", "KHR 120,000"], ["Test, type A", "KHR 100,000"], ["Test, type B", "KHR 180,000"]]
+      note: "The fees come from the Ministry of Public Works and Transport. The KHR 500 fine comes from another source; ask before you go."
+    sources:
+      - ["ក្រសួងសាធារណការ និងដឹកជញ្ជូន (MPWT)", "https://mpwt.gov.kh/en/public-services/driver-s-license", ""]
+      - ["AG Cambodia (ពិន័យពេលផុតសុពលភាព)", "https://www.agcambodia.com/what-happens-if-my-drivers-license-expires-in-cambodia/", "2026-01-13"]
+    review:
+      - "ពិន័យ ៥០០ រៀលក្នុងមួយថ្ងៃ មិនមាននៅលើទំព័រក្រសួងទេ (មកពីក្រុមហ៊ុនធានារ៉ាប់រង)។ សូមបញ្ជាក់ ឬឱ្យយើងដកចេញ។"
+
+  - slug: provincial-governors
+    status: draft
+    icon: map
+    checked: "2026-12-26"
+    governors: true
+    km:
+      title: "ឈ្មោះអភិបាល (ចៅហ្វាយ) ខេត្តទាំង ២៥"
+      desc: "បញ្ជីឈ្មោះអភិបាលរាជធានី ខេត្ត ទាំង ២៥ និងអភិបាលខណ្ឌមួយចំនួននៅភ្នំពេញ ជាមួយប្រភព និងកាលបរិច្ឆេទ។"
+      short: "បញ្ជីនេះមានអភិបាលរាជធានី ខេត្ត ទាំង ២៥ និងអភិបាលខណ្ឌ ៨ នៃភ្នំពេញ។ ឈ្មោះនីមួយៗមានប្រភព និងថ្ងៃនៃព័ត៌មាន។"
+      parts: []
+      note: "តំណែងអាចផ្លាស់ប្តូរគ្រប់ពេល។ ថ្ងៃនៅក្រោមឈ្មោះ គឺជាថ្ងៃនៃព័ត៌មានដែលយើងខ្ញុំបានឃើញឈ្មោះនោះ មិនមែនជាថ្ងៃចូលកាន់តំណែងទេ។"
+    en:
+      title: "The governors of Cambodia's 25 provinces"
+      short: "The governors of Phnom Penh and all provinces, and of 8 khans of Phnom Penh. Each name has its source and the date of that news."
+      parts: []
+      note: "Offices can change at any time. The date under a name is the date of the news in which we saw it, not the start of the term. Some English spellings are ours."
+    sources: []
+    review:
+      - "សូមអានឈ្មោះខ្មែរទាំងអស់។ ឈ្មោះដែលប្រភពសរសេរខុសគ្នា៖ បន្ទាយមានជ័យ (អ៊ុំ រាត្រី / អ៊ុ រាត្រី), ព្រះវិហារ (គីម រិទ្ធី / គឹម រិទ្ធី), ខណ្ឌដង្កោ (គឹម ញឹប / គឹម ញិប)។"
+      - "ខណ្ឌដែលនៅខ្វះឈ្មោះ៖ ចំការមន ដូនពេញ ទួលគោក សែនសុខ ច្បារអំពៅ កំបូល។"

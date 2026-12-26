@@ -15,6 +15,18 @@ jobs:
           curl -s https://taprom.com/ask-places.json | jq -r '"HEALTH police posts: \(.police|length), halls: \(.halls|length)"'
           curl -s https://taprom.com/ask-library.json | jq -r '"HEALTH lost ID card answers: \([.docs[]|select(.topic=="id-lost")]|length)"'
           curl -s https://taprom.com/ask-library.json | jq -r '"HEALTH library services: \([.docs[]|select(.kind=="draft").topic]|unique|length)"'
+      - run: |      # 26 Dec 15:57: the guide pages and every source link on them (status only)
+          pip -q install pyyaml; python3 - <<'P'
+          import json, subprocess, yaml
+          st = lambda u: subprocess.run(["curl", "-sL", "-m", "25", "-o", "/dev/null", "-A", "Mozilla/5.0 (TapromLinkCheck; +https://taprom.com)", "-w", "%{http_code}", u], capture_output=True, text=True).stdout
+          G = yaml.safe_load(open("guides.yaml"))["guides"]
+          for g in G:
+              t = subprocess.run(["curl", "-s", f"https://taprom.com/guide/{g['slug']}/"], capture_output=True, text=True).stdout
+              print("GUIDE", g["slug"], "title ok:", g["km"]["title"][:15] in t, "| draft hidden:", 'id="page" hidden' in t, "| noindex:", "noindex" in t)
+          L = [s[1] for g in G for s in g["sources"]] + [o["url"] for o in json.load(open("docs/ask-places.json"))["offices"] if "overnor" in o["en"]]
+          for u in dict.fromkeys(L): c = st(u); print("LINK", c, u[:110]) if c != "200" else None
+          print("LINK checked", len(L))
+          P
       - run: bash tools/ask_health2.sh; bash tools/ask_health.sh
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}" }
       - run: |
