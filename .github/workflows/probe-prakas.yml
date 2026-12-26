@@ -1,0 +1,14 @@
+name: probe-prakas
+on: {push: {branches: [probe-prakas]}}
+permissions: {contents: write}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get install -y -q poppler-utils >/dev/null
+          curl -sSL -m 120 -A "TapromAsk/1.0 (https://taprom.com)" -o p.pdf "https://data.opendevelopmentcambodia.net/km/dataset/2359c270-c745-4dca-85f0-0a6a464bdc5d/resource/a09e670c-00dd-4b65-8349-6f21655baee8/download/prakas_no_343__28.04.2026.pdf"
+          file p.pdf; pdfinfo p.pdf; mkdir -p out; pdftoppm -r 110 -jpeg p.pdf out/p; ls out
+          git config user.name Claude; git config user.email noreply@anthropic.com
+          git checkout -q --orphan probe-prakas-out; git rm -rq --cached .; git add out; git commit -qm out; git push -qf origin probe-prakas-out
