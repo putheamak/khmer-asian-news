@@ -1312,3 +1312,16 @@ test("26 Dec 14:36 (Mak: yes, private first): Ask looks at the web only when our
   for (const [q, rx] of [["អភិបាលខេត្តក្រចេះជានរណា?", /វ៉ា ថន/], ["Who is the governor of Takeo?", /Vei Samnang/], ["ចៅហ្វាយខេត្តមណ្ឌលគិរីជានរណា?", /គង់ គឹមនី/], ["Who is the governor of Kratié?", /Va Thorn/]]) assert.match((await ask(q)).answer, rx);
   assert.equal((await asked()).length, n2); assert.doesNotMatch((await ask("អភិបាលរងខេត្តកោះកុងឈ្មោះអ្វី?")).answer, /ឈី វ៉ា/);
 });
+
+// 26 Dec 22:43: the 262 services of the khan, city and district halls: fees from the table, never from the AI
+test("Ask: services of the khan hall", async () => {
+  const ed = await signIn(1001, "Mak"), ask = async (q, history = []) => (await api("/api/ask", { method: "POST", token: ed, body: { q, history } })).data;
+  const a = await ask("សុំច្បាប់សាងសង់ផ្ទះល្វែង ១២០ម៉ែត្រការ៉េ នៅភ្នំពេញ ថ្លៃប៉ុន្មាន?");
+  assert.equal(a.covered, true, JSON.stringify(a)); assert.equal(a.model, ""); assert.match(a.answer, /៥០០,០០០ រៀល \[1\]/); assert.match(a.sources[0].name, /៣៤៣/); assert.match(a.sources[0].url, /^https:\/\/data\.opendevelopment/);
+  const b = await ask("nail salon permit cost"); assert.match(b.answer, /KHR 40,000/); assert.match(b.answer, /13 September 2023/); assert.equal(b.sources.length, 2, JSON.stringify(b));
+  const c = await ask("សាលាខណ្ឌមានសេវាអ្វីខ្លះ?"); assert.match(c.answer, /២៦២/); assert.equal(c.next.length, 3);
+  const d = await ask("តើសាលាខណ្ឌសែនសុខនៅឯណា?"); assert.doesNotMatch(d.answer, /២៦២/);                                  // a place, not a service
+  const e = await ask("How much is a massage in Phnom Penh?"); assert.doesNotMatch(e.answer || "", /260,000/);          // no permit fee for a customer
+  const f = await ask("How much is a guesthouse licence?", [{ q: "How much is a guesthouse licence?", a: "Guesthouse licence (8 rooms or fewer, per room)\n- New: KHR 15,000 a room · 20 working days · valid: 1 year" }]);
+  assert.notEqual(f.model, "", JSON.stringify(f));                                                                       // the same card is never given twice
+});

@@ -31,6 +31,7 @@ class H(http.server.BaseHTTPRequestHandler):
             ok = "sithirith" in self.path.lower()
             return self.send({"results": [{"id": "https://openalex.org/A5090781231", "display_name": "Mak Sithirith", "works_count": 74, "last_known_institutions": [{"display_name": "Cambodia Development Resource Institute"}], "topics": [{"display_name": "Transboundary Water Resource Management"}]}] if ok else []})
         if self.path.startswith("/ask-places.json"): return self.send(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "docs", "ask-places.json"), encoding="utf-8")))
+        if self.path.startswith("/ask-services.json"): return self.send(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "docs", "ask-services.json"), encoding="utf-8")))
         if self.path.startswith("/osm/search"):             # OpenStreetMap stand-in (26 Dec)
             return self.send([{"name": "AEON Mall 2", "display_name": "AEON Mall 2, Street 1003, Sangkat Phnom Penh Thmei, Khan Sen Sok, Phnom Penh, 120801, Cambodia", "lat": "11.60", "lon": "104.88", "osm_type": "way", "osm_id": 1, "extratags": {"website": "https://www.aeonmall-sensokcity.com/"}}] if "AEON" in self.path else [])
         if self.path == "/web-asked": return self.send(getattr(H, "web", []))
