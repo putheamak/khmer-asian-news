@@ -1,33 +1,39 @@
 // 26 Dec 23:33 (Mak: "we need all nationwide list", no deputies): the governor of every city, district and khan, read in this year's news.
-// No AI here: the page's own words around the office are printed with the date and link, and a person decides. 1 Tavily credit for each district.
-// WHAT=governor | contact   ONLY=codes, comma separated (empty = all still missing)   DRY=1 = only show the credits left
+// No AI here: every page (the province's own site + the big Khmer papers) is read for «<name> អភិបាល(នៃគណៈអភិបាល)ស្រុក<X>», for ALL districts at once; the exact
+// words, the date and the link are printed and a person decides. 1 Tavily credit for each search. Workflow "Free web search for Ask": which = ask_districts.
+// RANGE = year (default), provinces (2 searches a province), contact, dry   ONLY = district codes (empty = all still missing in ask_offices.yaml)
 import fs from "node:fs"; import { WEB_NO } from "../server/src/askweb.js";
-const A = JSON.parse(fs.readFileSync("docs/ask-places.json")), Y = fs.readFileSync("ask_offices.yaml", "utf8"), KEY = process.env.TAVILY_API_KEY, what = process.env.WHAT || process.env.RANGE || "governor";
-const KRONG = "106 110 203 305 403 502 509 603 708 709 811 812 813 904 1002 1105 1308 1410 1505 1602 1710 1715 1801 1805 1806 1904 2006 2008 2108 2204 2302 2401 2506".split(" ");
-const code = (x) => String(+x.c), only = (process.env.ONLY || "").split(/[ ,]+/).filter(Boolean);
-const u = await (await fetch("https://api.tavily.com/usage", { headers: { Authorization: "Bearer " + KEY } })).json(); console.log("DIS credits " + JSON.stringify(u.account || u.key || u).slice(0, 300));
-if (process.env.ONLY === "dry") process.exit(0);
-const list = A.D.filter((x) => only.length ? only.includes(code(x)) : what !== "governor" || !Y.includes(`"${x.c}|`)).slice(0, 210);
-const sq = (s) => s.replace(/[\u200b\u200c\u200d]/g, "").replace(/្ដ/g, "្ត").replace(/\s+/g, " ");
-const one = async (d) => {
-  const c = code(d), pp = c.startsWith("12") && c.length === 4, kind = pp ? "ខណ្ឌ" : KRONG.includes(c) ? "ក្រុង" : "ស្រុក", P = A.P.find((p) => +p.c === Math.floor(+c / 100)), km = d.km.replace(/\s/g, ""), pv = (pp ? "រាជធានី" : "ខេត្ត") + P.km;
-  const query = what === "contact" ? `រដ្ឋបាល${kind}${km} ${pv} អាសយដ្ឋាន លេខទូរស័ព្ទ ទំនាក់ទំនង` : `អភិបាល${kind}${km} ${pv}`;
-  const r = await fetch("https://api.tavily.com/search", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + KEY },
-    body: JSON.stringify({ query, max_results: 15, country: "cambodia", ...(what === "contact" ? {} : { time_range: "year" }), exclude_domains: WEB_NO, include_raw_content: "text" }) });
-  if (!r.ok) return `DIS == ${c} ${d.en} | ${kind}${km} | ${P.km} | HTTP ${r.status}`;
-  const out = [], L = (await r.json()).results || [], sp = [...sq(km)].join(" ?"), office = what === "contact" ? new RegExp(`(សាលា|រដ្ឋបាល) ?${kind} ?${sp}`, "g") : new RegExp(`អភិបាល ?(នៃ ?គណៈ ?អភិបាល ?)?(${kind}|ស្រុក|ក្រុង|ខណ្ឌ) ?${sp}`, "g");
-  for (const x of L) {
-    const t = sq(`${x.title} . ${x.raw_content || x.content || ""}`), day = t.match(/ទី ?[០-៩\d]{1,2} ?ខែ ?[ក-៝]+ ?(ឆ្នាំ ?[០-៩\d]{4})?/)?.[0] || "", seen = new Set(); let n = 0;
-    for (const m of t.matchAll(office)) {
-      if (what === "contact") {
-        const near = t.slice(Math.max(0, m.index - 150), m.index + 350); if (!/(\+?855|0)[ .-]?\d{2}[ .-]?\d{3}|០[០-៩]{2} ?[០-៩]{3}|អាសយដ្ឋាន/.test(near)) continue;
-        out.push(`DIS   @ ${near.slice(0, 480)} | ${decodeURI(x.url).slice(0, 130)}`); if (++n === 1) break; continue;
-      }
-      const before = t.slice(Math.max(0, m.index - 48), m.index); if (/រង ?(នៃ ?គណៈ ?)?$|អតីត ?$/.test(before)) continue;
-      const k = before.slice(-24); if (seen.has(k)) continue; seen.add(k);
-      out.push(`DIS   = ${before}[${m[0]}]${t.slice(m.index + m[0].length, m.index + m[0].length + 42)} | ${day} ${(x.published_date || "").slice(0, 16)} | ${decodeURI(x.url).slice(0, 110)}`); if (++n === 2) break;
-    }
+const A = JSON.parse(fs.readFileSync("docs/ask-places.json")), Y = fs.readFileSync("ask_offices.yaml", "utf8"), KEY = process.env.TAVILY_API_KEY, mode = process.env.RANGE || "year", only = (process.env.ONLY || "").split(/[ ,]+/).filter(Boolean);
+export const KRONG = "0106 0110 0203 0305 0403 0502 0509 0603 0708 0709 0811 0812 0813 0904 1002 1105 1308 1410 1505 1602 1710 1715 1801 1805 1806 1904 2006 2008 2108 2204 2302 2401 2506".split(" ");
+const pad = (x) => String(x).padStart(4, "0"), H = { Authorization: "Bearer " + KEY, "Content-Type": "application/json" };
+console.log("DIS credits " + JSON.stringify((await (await fetch("https://api.tavily.com/usage", { headers: H })).json()).account || {}).slice(0, 90)); if (mode === "dry") process.exit(0);
+const SITE = { "01": "banteaymeanchey", "02": "battambang", "03": "kampongcham", "04": "kampongchhnang", "05": "kampongspeu", "06": "kampongthom", "07": "kampot", "08": "kandal", "09": "kohkong", 10: "kratie", 11: "mondulkiri", 12: "phnompenh", 13: "preahvihear", 14: "preyveng", 15: "pursat", 16: "ratanakiri", 17: "siemreap", 18: "preahsihanouk", 19: "stungtreng", 20: "svayrieng", 21: "takeo", 22: "oddarmeanchey", 23: "kep", 24: "pailin", 25: "tboungkhmum" };
+const PRESS = "kampucheathmey.com kohsantepheapdaily.com.kh nokorwatnews.com freshnews.com.kh freshnewsasia.com akp.gov.kh dap-news.com sppthmey.com.kh interior.gov.kh rasmeinews.com thmeythmey.com btv.com.kh tvk.gov.kh information.gov.kh jianhuadaily.com nokorthomdaily.com.kh postkhmer.com khmerload.com cen.com.kh swift-news.com ncdd.gov.kh information.gov.kh".split(" ");
+const sq = (s) => s.replace(/[\u200b\u200c\u200d\ufeff]/g, "").replace(/្ដ/g, "្ត").replace(/ណ្ឌ|ន្ឌ/g, "ណ្ឌ").replace(/\s+/g, " ");
+const D = A.D.map((x) => { const c = pad(x.c), pp = c.startsWith("12"), km = sq(x.km.replace(/\s/g, "")); return { c, en: x.en, km, raw: x.km, kind: pp ? "ខណ្ឌ" : KRONG.includes(c) ? "ក្រុង" : "ស្រុក", P: A.P.find((p) => p.c.padStart(2, "0") === c.slice(0, 2)) }; });
+for (const d of D) d.rx = new RegExp(`អភិបាល ?(ស្តីទី ?)?(នៃ ?គណៈ ?អភិបាល ?|គណៈ ?អភិបាល ?)?${d.kind} ?${[...d.km].map((ch) => ch.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join(" ?")}(?![្ា-៓])`, "g");
+const hits = {}, seenUrl = new Set(), dayOf = (t) => t.match(/ទី ?[០-៩\d]{1,2} ?ខែ ?[ក-៝]+ ?(ឆ្នាំ ?[០-៩\d]{4})?/)?.[0] || "";
+async function search(query, domains, o = {}) {
+  const r = await fetch("https://api.tavily.com/search", { method: "POST", headers: H, body: JSON.stringify({ query, max_results: 20, time_range: "year", include_domains: domains, include_raw_content: "text", ...o }) });
+  if (!r.ok) { console.log(`DIS HTTP ${r.status} ${query} ${(await r.text()).slice(0, 120)}`); return []; }
+  return ((await r.json()).results || []).filter((x) => !seenUrl.has(x.url) && seenUrl.add(x.url));
+}
+function read(x) {
+  const t = sq(`${x.title} . ${x.raw_content || x.content || ""}`), day = dayOf(t), url = decodeURI(x.url).slice(0, 120);
+  for (const d of D) for (const m of t.matchAll(d.rx)) {
+    const b = t.slice(Math.max(0, m.index - 55), m.index); if (/រង ?$|អតីត ?$|តំណាង(ឱ្យ|ឲ្យ|ដ៏ខ្ពង់ខ្ពស់)? ?(លោក|ឯកឧត្តម)? ?$/.test(b)) continue;
+    const cut = b.split(/លោកជំទាវ|លោកស្រី|ឯកឧត្តម|ឧកញ៉ា|លោក|ឯ\.ឧ/).pop().replace(/(ជា|និងជា|,|៖) ?$/, "").trim(), after = t.slice(m.index + m[0].length, m.index + m[0].length + 34), key = cut.replace(/ /g, "") || "-";
+    ((hits[d.c] ||= {})[key] ||= []).push({ b: b.slice(-42), o: m[0], after, day, url, act: !!m[1] });
   }
-  return [`DIS == ${c} ${d.en} | ${kind}${km} | ${P.km} | ${L.length} pages, ${out.length} hits`, ...out.slice(0, what === "contact" ? 4 : 7)].join("\n");
-};
-for (let i = 0; i < list.length; i += 5) { console.log((await Promise.all(list.slice(i, i + 5).map((d) => one(d).catch((e) => `DIS == ${code(d)} ${d.en} | error ${String(e).slice(0, 80)}`)))).join("\n")); await new Promise((f) => setTimeout(f, 1200)); }
+}
+const need = D.filter((d) => only.length ? only.includes(d.c) || only.includes(String(+d.c)) : !Y.includes(`"${d.c}|`)), jobs = [];
+const dom = (d) => { const s = SITE[d.P.c.padStart(2, "0")]; return [`${s}.gov.kh`, `${s}.info.gov.kh`]; };
+if (mode === "provinces") for (const p of A.P) { const d = { P: p }, n = (p.c === "12" ? "រាជធានី" : "ខេត្ត") + p.km, sub = p.c === "12" ? "ខណ្ឌ" : "ស្រុក ក្រុង"; jobs.push([`អភិបាល${sub} ${n} កិច្ចប្រជុំ`, dom(d)], [`ប្រកាសចូលកាន់មុខតំណែង តែងតាំង ផ្លាស់ប្តូរ អភិបាល${sub} ${n}`, PRESS.concat(dom(d))]); }
+else for (const d of need) jobs.push([`លោក អភិបាល នៃគណៈអភិបាល${d.kind}${d.raw}`, dom(d).concat(PRESS)]);
+console.log(`DIS searches: ${jobs.length}`);
+let pages = 0;
+for (let i = 0; i < jobs.length; i += 5) { for (const L of await Promise.all(jobs.slice(i, i + 5).map(([q, s]) => search(q, s).catch(() => [])))) for (const x of L) { pages++; read(x); } await new Promise((f) => setTimeout(f, 900)); }
+console.log(`DIS pages read: ${pages}, districts with a hit: ${Object.keys(hits).length}`);
+for (const d of D) { const h = hits[d.c]; if (!h) { if (need.includes(d)) console.log(`DIS == ${d.c} ${d.en} ${d.kind}${d.km} | none`); continue; }
+  console.log(`DIS == ${d.c} ${d.en} ${d.kind}${d.km} | ${d.P.km}`);
+  for (const [k, l] of Object.entries(h).sort((a, b) => b[1].length - a[1].length).slice(0, 6)) { const u = [...new Map(l.map((x) => [x.url, x])).values()]; console.log(`DIS   ${u.length}x ${k}${l[0].act ? " (ACTING)" : ""} :: ${u.slice(0, 2).map((x) => `${x.b}[${x.o}]${x.after} | ${x.day} | ${x.url}`).join("  ##  ")}`); } }
