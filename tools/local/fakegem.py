@@ -3,7 +3,7 @@
  - «សួរតាព្រហ្ម» (22 Dec): answers from source [1] when the question is about a visa; otherwise "not covered"
  - GET /ask-library.json and /radar-new.json: small fixtures (server/.dev.vars: ASK_SITE=http://127.0.0.1:8790/)
 Run: python3 tools/local/fakegem.py &"""
-import http.server, json, re
+import http.server, json, os, re
 T = {"អប់រំ": "Education", "បដិសណ្ឋារកិច្ច និងការស្នាក់នៅ": "Hospitality & Stays", "Agro-business": "កសិពាណិជ្ជកម្ម"}
 LIB = {"updated": "2026-12-22T00:00:00+00:00", "docs": [
     {"name": "General Department of Immigration", "url": "https://www.immigration.gov.kh/", "lang": "en", "kind": "official", "checked": "2026-12-22",
@@ -30,6 +30,9 @@ class H(http.server.BaseHTTPRequestHandler):
         if self.path.startswith("/oa/authors"):             # OpenAlex stand-in (26 Dec)
             ok = "sithirith" in self.path.lower()
             return self.send({"results": [{"id": "https://openalex.org/A5090781231", "display_name": "Mak Sithirith", "works_count": 74, "last_known_institutions": [{"display_name": "Cambodia Development Resource Institute"}], "topics": [{"display_name": "Transboundary Water Resource Management"}]}] if ok else []})
+        if self.path.startswith("/ask-places.json"): return self.send(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "docs", "ask-places.json"), encoding="utf-8")))
+        if self.path.startswith("/osm/search"):             # OpenStreetMap stand-in (26 Dec)
+            return self.send([{"name": "AEON Mall 2", "display_name": "AEON Mall 2, Street 1003, Sangkat Phnom Penh Thmei, Khan Sen Sok, Phnom Penh, 120801, Cambodia", "lat": "11.60", "lon": "104.88", "osm_type": "way", "osm_id": 1, "extratags": {"website": "https://www.aeonmall-sensokcity.com/"}}] if "AEON" in self.path else [])
         if self.path.startswith("/oa/works"): return self.send({"results": [{"title": "Tonle Sap Lake, Cambodia", "publication_year": 2015}]})
         if self.path.startswith("/ask-library.json"): return self.send(LIB)
         if self.path.startswith("/radar-new.json"): return self.send(RADAR)
@@ -65,6 +68,8 @@ class H(http.server.BaseHTTPRequestHandler):
         return "MODE: general\nANSWER:\nAngkor Wat was built in the early 12th century [3].\nNEXT:\n- Who built Angkor Wat?\n- How do I get there from Phnom Penh?\n- When is the best time to visit?"
     def do_POST(self):
         b = json.loads(self.rfile.read(int(self.headers["Content-Length"]))); p = b["contents"][0]["parts"][0]["text"]
+        if "Which place in Cambodia" in p:
+            return self.send({"candidates": [{"content": {"parts": [{"text": "AEON Mall 2, Phnom Penh" if "អ៊ីអន" in p.split("Last question:")[1] else "NONE"}]}}]})
         if "Which real person is the last question about" in p:
             last = p.split("Last question:")[1]
             who = "Mak Sitthirith | Mak Sithirith" if "សិទ្ធិរិទ្ធ" in p else "Sok Nobody" if "Nobody" in last else "NONE"
