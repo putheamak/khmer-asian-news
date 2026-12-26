@@ -1,0 +1,4 @@
+name: tmp probe
+on: { push: { branches: [source-cards-probe] } }
+permissions: { contents: read }
+jobs: { p: { runs-on: ubuntu-latest, timeout-minutes: 12, steps: [ { uses: actions/checkout@v4 }, { run: python3 tools/tmp/probe.py } ] } }
