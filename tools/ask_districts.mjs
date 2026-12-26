@@ -19,7 +19,7 @@ async function search(query, domains, o = {}) {
   return ((await r.json()).results || []).filter((x) => !seenUrl.has(x.url) && seenUrl.add(x.url));
 }
 function read(x) {
-  const t = sq(`${x.title} . ${x.raw_content || x.content || ""}`), day = dayOf(t), url = decodeURI(x.url).slice(0, 120);
+  const t = sq(`${x.title} . ${x.raw_content || x.content || ""}`), day = x.day || dayOf(t), url = (x.day ? x.url : decodeURI(x.url)).slice(0, 120);
   for (const d of D) for (const m of t.matchAll(d.rx)) {
     const b = t.slice(Math.max(0, m.index - 55), m.index); if (/រង ?$|អតីត ?$|តំណាង(ឱ្យ|ឲ្យ|ដ៏ខ្ពង់ខ្ពស់)? ?(លោក|ឯកឧត្តម)? ?$/.test(b)) continue;
     const cut = b.split(/លោកជំទាវ|លោកស្រី|ឯកឧត្តម|ឧកញ៉ា|លោក|ឯ\.ឧ/).pop().replace(/(ជា|និងជា|,|៖) ?$/, "").trim(), after = t.slice(m.index + m[0].length, m.index + m[0].length + 34), key = cut.replace(/ /g, "") || "-";
@@ -29,7 +29,15 @@ function read(x) {
 const need = D.filter((d) => only.length ? only.includes(d.c) || only.includes(String(+d.c)) : !Y.includes(`"${d.c}|`)), jobs = [];
 const dom = (d) => { const s = SITE[d.P.c.padStart(2, "0")]; return [`${s}.gov.kh`, `${s}.info.gov.kh`]; };
 if (mode === "provinces") for (const p of A.P) { const d = { P: p }, n = (p.c === "12" ? "រាជធានី" : "ខេត្ត") + p.km, sub = p.c === "12" ? "ខណ្ឌ" : "ស្រុក ក្រុង"; jobs.push([`អភិបាល${sub} ${n} កិច្ចប្រជុំ`, dom(d)], [`ប្រកាសចូលកាន់មុខតំណែង តែងតាំង ផ្លាស់ប្តូរ អភិបាល${sub} ${n}`, PRESS.concat(dom(d))]); }
-else for (const d of need) jobs.push([`លោក អភិបាល នៃគណៈអភិបាល${d.kind}${d.raw}`, dom(d).concat(PRESS)]);
+else if (mode === "papers") {      // the newspapers' own archive search (WordPress, allowed by their robots.txt): free, with the exact day of each story
+  const UA = { "User-Agent": "TapromBot/1.0 (+https://taprom.com/)" }, strip = (h) => h.replace(/<[^>]+>/g, " ").replace(/&#8203;|&nbsp;/g, " ").replace(/&[a-z#0-9]+;/g, " ");
+  await Promise.all(["https://www.kampucheathmey.com", "https://kohsantepheapdaily.com.kh", "https://sppthmey.com.kh", "https://dap-news.com"].map(async (h) => {
+    let n = 0, bad = 0; for (const d of need) { if (bad > 6) break;
+      try { const r = await fetch(`${h}/wp-json/wp/v2/posts?per_page=15&after=2025-12-26T00:00:00&_fields=title,content,date,link&search=${encodeURIComponent("អភិបាល" + d.kind + d.raw)}`, { headers: UA, signal: AbortSignal.timeout(20000) }); if (!r.ok) { bad++; continue; }
+        for (const x of await r.json()) if (!seenUrl.has(x.link)) { seenUrl.add(x.link); n++; read({ title: strip(x.title.rendered), raw_content: strip(x.content.rendered), url: x.link, day: x.date.slice(0, 10) }); } bad = 0; } catch { bad++; }
+      await new Promise((f) => setTimeout(f, 700)); }
+    console.log(`DIS paper ${h} ${n} stories${bad > 6 ? " (stopped answering)" : ""}`); }));
+} else for (const d of need) jobs.push([`លោក អភិបាល នៃគណៈអភិបាល${d.kind}${d.raw}`, dom(d).concat(PRESS)]);
 console.log(`DIS searches: ${jobs.length}`);
 let pages = 0;
 for (let i = 0; i < jobs.length; i += 5) { for (const L of await Promise.all(jobs.slice(i, i + 5).map(([q, s]) => search(q, s).catch(() => [])))) for (const x of L) { pages++; read(x); } await new Promise((f) => setTimeout(f, 900)); }
