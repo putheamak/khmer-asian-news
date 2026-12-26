@@ -32,7 +32,7 @@ offices:            # key words (km | en) ; office km ; office en ; name km ; na
   - ["ទេសចរណ៍|tourism", "រដ្ឋមន្ត្រីក្រសួងទេសចរណ៍", "Minister of Tourism", "ហួត ហាក់", "Huot Hak", "2024-09-20"]
   - ["ធនធានទឹក|ឧតុនិយម|water resources|meteorolog", "រដ្ឋមន្ត្រីក្រសួងធនធានទឹក និងឧតុនិយម", "Minister of Water Resources and Meteorology", "ថោ ជេដ្ឋា", "Thor Chetha", "2023-08-22"]
   - ["កិច្ចការនារី|នារី|women", "រដ្ឋមន្ត្រីក្រសួងកិច្ចការនារី", "Minister of Women's Affairs", "អ៊ឹង កន្ថាផាវី", "Ing Kantha Phavi", "2023-08-22"]
-  - ["អភិបាល.*រាជធានី|អភិបាល.*ភ្នំពេញ|រាជធានី.*អភិបាល|governor.*phnom penh|phnom penh.*governor|mayor.*phnom penh", "អភិបាលរាជធានីភ្នំពេញ", "Governor of Phnom Penh", "ឃួង ស្រេង", "Khuong Sreng", "", "https://www.wikiwand.com/en/List_of_governors_of_Phnom_Penh"]
+  - ["អភិបាល.*រាជធានី|អភិបាល.*ភ្នំពេញ|រាជធានី.*អភិបាល|governor.*phnom penh|phnom penh.*governor|mayor.*phnom penh", "អភិបាលរាជធានីភ្នំពេញ", "Governor of Phnom Penh", "ឃួង ស្រេង", "Khuong Sreng", "", "https://kohsantepheapdaily.com.kh/article/2225088.html", "2026-04-16"]
   - ["អភិបាល.*មណ្ឌលគិរី|governor.*mondul ?kiri|mondul ?kiri.*governor", "អភិបាលខេត្តមណ្ឌលគិរី", "Governor of Mondulkiri", "គង់ គឹមនី", "Kong Kimny", "2026-05", "https://www.akp.gov.kh/post/detail/371077"]
 # 26 Dec 15:18 (Mak: «ចៅហ្វាយខេត្តកោះកុងឈ្មោះអ្វី?»): governors of the provinces (Phnom Penh and Mondulkiri are above). Each name was read in the page with the
 # exact words "<name> governor of <province>" on the date given. Read again: `ask_governors` in the "Free web search for Ask" workflow (1 search each).

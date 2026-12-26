@@ -1750,3 +1750,12 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Google's answers and AI Mode text are never copied into Ask. Open and allowed: a link/button to Google; the free Google search box for up to 50 chosen sites (shows Google's ads);
   the free Google map frame (needs a key). Mak decides if he wants them.
 - `/api/ask/health` also makes one fixed web search (kept 12 hours) to prove that the live server can look at the web.
+
+### 26 Dec 2026, 15:57 — Guide pages (Mak: "go ahead pls")
+- `guides.yaml` → `python3 tools/build_guides.py docs` → taprom.com/guide/<name>/. Khmer first, English second, sources with date, no AI pictures.
+- status: draft = editors only, hidden from Google, not linked anywhere. Only Mak's yes turns a page to `ok`. `review:` lists what he should check.
+- `google: false`: the WHOLE of taprom.com is still hidden from Google (noindex since 3 Dec). Only Mak decides when that ends (he planned it around the Ministry of Information
+  registration). The guides may be opened to Google alone, by `google: true`.
+- Governors on the page come from `ask_offices.yaml` (one list for Ask and the page). After build_places.py run build_guides.py too.
+- Birth certificate: rules of the 2023 law and 2026 prakas (late: free; after 1 year an adult witness). The older answer (2 witnesses after 30 days) was replaced in Ask too.
+- Test: `python3 tools/local/check_guides.py docs`.

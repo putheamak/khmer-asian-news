@@ -45,6 +45,6 @@ for r in json.load(open("data/police_posts_2020.json"))["rows"]:
 print("police", len(police), "not matched", len(miss), miss[:40])
 halls = {str(k): v for k, v in (yaml.safe_load(open("ask_contacts.yaml")) or {}).get("halls", {}).items()}
 out = {"police": police, "halls": halls, "checked": o["checked"], "source": "https://data.opendevelopmentmekong.net/dataset/cambodia-gazetteer", "data_date": "2024-10-14", "P": P, "D": D, "C": C,
-       "offices": [dict(zip(["rx", "km", "en", "name_km", "name_en", "since", "url"], x + ([o["url"]] if len(x) == 6 else []))) for x in o["offices"]] + [gov(l) for l in o.get("governors", [])]}
+       "offices": [dict(zip(["rx", "km", "en", "name_km", "name_en", "since", "url", "seen"], x + ([o["url"]] if len(x) == 6 else []))) for x in o["offices"]] + [gov(l) for l in o.get("governors", [])]}
 json.dump(out, open("docs/ask-places.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print(len(P), len(D), len(C), len(out["offices"]), [x["en"] for x in P if not x.get("area")], [x["en"] for x in D if x["c"].startswith("12") and not x.get("area")])
