@@ -195,3 +195,24 @@ guides:
     review:
       - "សូមអានឈ្មោះខ្មែរទាំងអស់។ ឈ្មោះដែលប្រភពសរសេរខុសគ្នា៖ បន្ទាយមានជ័យ (អ៊ុំ រាត្រី / អ៊ុ រាត្រី), ព្រះវិហារ (គីម រិទ្ធី / គឹម រិទ្ធី), ខណ្ឌដង្កោ (គឹម ញឹប / គឹម ញិប)។"
       - "ខណ្ឌដែលនៅខ្វះឈ្មោះ៖ ចំការមន ដូនពេញ ទួលគោក សែនសុខ ច្បារអំពៅ កំបូល។"
+
+  - slug: district-governors
+    status: draft
+    icon: map
+    checked: "2026-12-27"
+    district_governors: true
+    km:
+      title: "ឈ្មោះអភិបាលក្រុង ស្រុក ខណ្ឌ ទូទាំងប្រទេស"
+      desc: "បញ្ជីឈ្មោះអភិបាលក្រុង ស្រុក និងខណ្ឌ ទូទាំង ២៥ រាជធានី ខេត្ត ជាមួយប្រភព និងកាលបរិច្ឆេទ។"
+      short: "កម្ពុជាមានក្រុង ស្រុក ខណ្ឌ ២១០។ យើងខ្ញុំរកឃើញឈ្មោះអភិបាល ១២៩ នាក់ ក្នុងព័ត៌មានឆ្នាំ ២០២៦។ ឈ្មោះនីមួយៗមានប្រភព និងថ្ងៃនៃព័ត៌មាន។"
+      parts: []
+      note: "តំណែងអាចផ្លាស់ប្តូរគ្រប់ពេល។ ថ្ងៃនៅក្រោមឈ្មោះ គឺជាថ្ងៃនៃព័ត៌មានដែលយើងខ្ញុំបានឃើញឈ្មោះនោះ មិនមែនជាថ្ងៃចូលកាន់តំណែងទេ។"
+    en:
+      title: "Governors of Cambodia's cities, districts and khans"
+      short: "Cambodia has 210 cities, districts and khans. We found the names of 129 governors in news of 2026. Each name has its source and the date of that news."
+      parts: []
+      note: "Offices can change at any time. The date under a name is the date of the news in which we saw it, not the start of the term. Names are in Khmer, as in the sources."
+    sources: []
+    review:
+      - "សូមអានឈ្មោះដែលអ្នកស្គាល់។ ឈ្មោះដែលប្រភពសរសេរខុសគ្នា៖ ខណ្ឌចំការមន (កៀង ល័ក្ស / កៀង លក្ស័ / កៀង ល័ក្ខ), ស្រុកវាលវែង (ធាង ឡេង / ធាន ឡេង), ស្រុកស្អាង (ជឺ សុងហៃ / ជឺ គីមហៃ), ក្រុងរុនតាឯកតេជោសែន (អ៊ឹង សោភ័ណ / អ៉ឹង សុភ័ណ)។"
+      - "ក្រុង ស្រុក ៨១ នៅខ្វះឈ្មោះ។ បើអ្នកមានឈ្មោះ សូមផ្ញើមកជាមួយប្រភព។"
