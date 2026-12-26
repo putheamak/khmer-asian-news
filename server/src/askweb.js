@@ -10,7 +10,11 @@ export const WEB_FRESH = /\bprices?\b|how much (is|are|does|do)\b|exchange rate|
 const WEEK = /ប្រេង|សាំង|ម៉ាស៊ូត|មាស|អត្រា(ប្តូរ|ប្ដូរ)|petrol|gasoline|diesel|\bfuel\b|\bgold\b|exchange rate|(weather|forecast|អាកាសធាតុ).*(today|tomorrow|ថ្ងៃនេះ|ថ្ងៃស្អែក)|(ថ្ងៃនេះ|ស្អែក).*អាកាសធាតុ/i;
 export const webRange = (q, office) => (office ? "year" : WEEK.test(q) ? "week" : "");
 // nothing personal leaves our server: e-mail addresses, links and long numbers (phone, ID card, account) are taken out
-export const webQuery = (q) => String(q).replace(/\S+@\S+/g, " ").replace(/https?:\/\/\S+/g, " ").replace(/[+]?[\d០-៩](?:[\s.-]?[\d០-៩]){6,}/g, " ").replace(/\s+/g, " ").trim().slice(0, 300);
+export const webQuery = (q) => String(q).replace(/\S+@\S+/g, " ").replace(/https?:\/\/\S+/g, " ").replace(/[+]?[\d០-៩](?:[\s.-]?[\d០-៩]){6,}/g, " ")
+  // search words, not a sentence: with «តើ … ប៉ុន្មាន?» the pages came back without the figure (26 Dec 15:01)
+  .replace(/^\s*(how much (is|are|does|do)|what('s| is| are)( the)?|who('s| is)( the)?|when (is|are|does|do)|can you tell me)\b/i, " ")
+  .replace(/(បើក|បិទ)(ទ្វារ)?(នៅ)?ម៉ោង/g, "ម៉ោង$1").replace(/តើ(មាន)?|អស់?ប៉ុន្មាន|ប៉ុន្មាន|ជានរណា|ជាអ្នកណា|ថ្ងៃណាខ្លះ|នៅពេលណា|អ្វីខ្លះ|អ្វី|យ៉ាងណា|យ៉ាងម៉េច|ដែរឬទេ|ដែរទេ|ដែរ(?=\s|$|\?)|[?៖។!]/g, " ")
+  .replace(/\s+/g, " ").trim().slice(0, 300);
 const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
 const phnomDay = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
 export async function webUsed(env) {
