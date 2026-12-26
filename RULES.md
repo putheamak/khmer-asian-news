@@ -1698,3 +1698,11 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Free models in order: 3.6 Flash, 3.8 Flash (good Khmer, few questions a day), then 3.5 Flash-Lite, then 3.1 Flash-Lite (Google will retire it one day). Each has its own daily count.
 - `tools/ask_quick.json` = 12 questions for a small change; the four big files for a change of the logic.
 - Mak's note under «✍️» beats "not confirmed" (governors, phone numbers); it must name the same place.
+
+### 26 Dec 2026, 12:57 — No new spending; income first (Mak)
+- Paid AI with live search for Ask: NOT YET (money goes out, no profit yet). Ask stays on the free key. Do not offer it again until there is income or free credits.
+- Mak wants income ideas other than Google AdSense (Khmer is not on Google's language list; pop-up/betting ad networks do not fit our rules). Advice given in chat;
+  nothing agreed yet.
+- To check with Mak before 31 Dec: radar cost. 15–25 Dec: $0.50–0.75 a day. Flex answered only 17 of 93 calls on 25 Dec and 3 of 28 on the morning of 26 Dec,
+  so January may cost much more than planned. Options: lower `daily_budget_usd`, fewer stories.
+- Found: `brief: fallback_models: [gemini-2.5-flash]` in config.yaml is retired by Google (404) → choose a new one together with the January cost decision.
