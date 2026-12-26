@@ -1,0 +1,8 @@
+// 26 Dec: where are the city, district and khan halls? One question to OpenStreetMap (Overpass, ODbL, free). Prints name, place, phone and address if mapped.
+const q = `[out:json][timeout:120];area["ISO3166-1"="KH"][admin_level=2]->.a;(nwr(area.a)["name"~"សាលា ?(ស្រុក|ក្រុង|ខណ្ឌ)|រដ្ឋបាល ?(ស្រុក|ក្រុង|ខណ្ឌ)"];nwr(area.a)["name:km"~"សាលា ?(ស្រុក|ក្រុង|ខណ្ឌ)|រដ្ឋបាល ?(ស្រុក|ក្រុង|ខណ្ឌ)"];nwr(area.a)[~"^(name|name:en)$"~"(district|srok|khan|krong|city|municipal|municipality|town) ?(hall|office|administration)|sala ?(srok|krong|khan)",i];nwr(area.a)["amenity"="townhall"];);out center tags;`;
+for (const h of ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]) {
+  try { const r = await fetch(h, { method: "POST", headers: { "User-Agent": "TapromBot/1.0 (+https://taprom.com/)", "Content-Type": "application/x-www-form-urlencoded" }, body: "data=" + encodeURIComponent(q) }); if (!r.ok) { console.log("DIS HALL http", r.status); continue; }
+    const L = (await r.json()).elements; console.log("DIS HALL count", L.length);
+    for (const e of L) { const t = e.tags || {}; console.log("DIS HALL " + JSON.stringify({ i: e.type[0] + e.id, la: +(e.lat ?? e.center?.lat).toFixed(5), lo: +(e.lon ?? e.center?.lon).toFixed(5), n: t.name || "", km: t["name:km"], en: t["name:en"], a: t.amenity || t.office, g: t.government, tel: t.phone || t["contact:phone"], st: t["addr:street"], hn: t["addr:housenumber"], w: t.website || t["contact:facebook"] })); } break;
+  } catch (e) { console.log("DIS HALL", String(e)); } }
+// the borders of the districts, to know which hall stands where: which district contains each point is worked out by name and by the nearest centre later
