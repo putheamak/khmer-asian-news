@@ -1793,3 +1793,13 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   Provincial .gov.kh sites that answer with a robot check are left alone. Then `python3 tools/build_district_governors.py` and `python3 tools/build_guides.py docs`. Again every 3 months.
 - Halls: 28 are pinned from OpenStreetMap (`ask_contacts.yaml`, `pins:`); the others open a map search. No checked phone numbers of district halls yet: never invent one.
 - New page taprom.com/guide/district-governors/ = draft, editors only, until Mak says ok.
+
+### 27 Dec 2026, 00:38 — Lessons of 26 Dec (Mak: "pack up and save all rules")
+- Our own data first, AI second: fees, names, addresses and phone numbers come word for word from a table or a dated page, never from the AI.
+- A name counts only when the page puts it next to its office AND the district is certain (one governor was nearly put in the wrong district: always read the story's title).
+- After a reshuffle, read the story of the change; the newest dated story counts. An old name is worse than "not confirmed".
+- When a source cannot be proved, say it in the answer (the 2023 pause of permits; 21 or 30 days for the ID card), in simple words, and tell the reader whom to ask.
+- Label a source for what it is: a copy of a law on another site is not "the official website".
+- robots.txt and robot checks are obeyed: a site that says no is left alone, no way around it.
+- Mak's "ok" under a picture of a draft page = that page is approved. Say plainly what was opened, so he can take it back.
+- Every new kind of answer in Ask gets questions that must NOT trigger it («ម៉ាស្សាមួយម៉ោងថ្លៃប៉ុន្មាន?» is a customer, not a permit).
