@@ -1,5 +1,5 @@
 name: Free web search for Ask, a test (reads only)
-on: { workflow_dispatch: { inputs: { which: { description: "ask_search_probe, ask_search_answer or ask_search_raw", default: "ask_search_raw" } } } }
+on: { workflow_dispatch: { inputs: { which: { description: "ask_search_probe, ask_search_answer, ask_search_raw or ask_governors", default: "ask_search_raw" } } } }
 permissions: { contents: read }
 jobs:
   probe:
