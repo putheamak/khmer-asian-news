@@ -1,41 +1,199 @@
 # Share report
 
-495 links checked · 0 not working
+551 links checked · 0 not working
 
 | | Kind | Id | What Facebook gets |
 |---|---|---|---|
+| ✅ | radar | r80d939c68f | story card · ការវាយប្រហារតាមអ៊ីនធឺណិតលើគេហទំព័រគយកូរ៉េខាងត្បូង អាចធ្វើឱ្យ |
+| ✅ | radar | r80d939c68f (EN) | story card · South Korea Customs Website Cyberattack May Have Exposed Dat |
+| ✅ | radar | r45baf8d6c8 | story card · ទឹកជំនន់ និងការបាក់ដីនៅប្រទេសអេក្វាទ័រ បណ្តាលឲ្យមនុស្សយ៉ាងហោ |
+| ✅ | radar | r45baf8d6c8 (EN) | story card · Flooding and Landslides Kill at Least 8 in Ecuador |
+| ✅ | radar | reff79b692c | story card · នាវាទេសចរណ៍ប្រណីត SEABOURN ENCORE ដឹកភ្ញៀវអន្តរជាតិ ៥៨០ នាក់ |
+| ✅ | radar | reff79b692c (EN) | story card · Luxury Cruise Ship SEABOURN ENCORE Docks at Sihanoukville Au |
+| ✅ | radar | rcd43ad0b7c | story card · អាជ្ញាធរកម្ពុជាបង្រ្កាបទីតាំងឆបោកតាមប្រព័ន្ធអ៊ីនធឺណិត និងឃាត |
+| ✅ | radar | rcd43ad0b7c (EN) | story card · Cambodian Authorities Raid Online Scam Operations, Arrest Fo |
+| ✅ | radar | r27f98ef2d1 | story card · ជនជាតិមីយ៉ាន់ម៉ាកាន់កាប់ប័ណ្ណធ្វើការនៅថៃជិត ៨០% ខណៈចំនួនជនជា |
+| ✅ | radar | r27f98ef2d1 (EN) | story card · Myanmar Nationals Hold Nearly 80% of Thai Work Permits as Ca |
+| ✅ | radar | r32e40bde7d | story card · ព្រែកជីក Pinglu របស់ចិនដឹកជញ្ជូនទំនិញបាន ៥ លានតោនក្នុងរយៈពេល |
+| ✅ | radar | r32e40bde7d (EN) | story card · China&#39;s Pinglu Canal Moves 5 Million Tons of Cargo in 10 |
+| ✅ | radar | r9430a32705 | story card · ព្យុះរដូវរងាដ៏ធំបង្កការរំខានដល់ការធ្វើដំណើរក្នុងឱកាសបុណ្យនៅស |
+| ✅ | radar | r9430a32705 (EN) | story card · Major Winter Storm Disrupts US Holiday Travel |
+| ✅ | radar | rfd7c593a87 | story card · កូរ៉េខាងត្បូងធ្វើមាតុភូមិនិវត្តន៍ជនសង្ស័យ ១៤៦ នាក់ពាក់ព័ន្ធប |
+| ✅ | radar | rfd7c593a87 (EN) | story card · South Korea Repatriates 146 Scam and Drug Suspects from Seve |
+| ✅ | radar | rce6c85a3f7 | story card · ធនាគារ អេស៊ីលីដា ចុះបញ្ជីសញ្ញាបណ្ណបំណុលគ្មានកាលកំណត់លើកដំបូង |
+| ✅ | radar | rce6c85a3f7 (EN) | story card · ACLEDA Bank Lists Cambodia’s First $100 Million Perpetual Bo |
+| ✅ | radar | rab08840565 | story card · ARDB និងធនាគារ វឌ្ឍនៈ បង្កើតភាពជាដៃគូ ដើម្បីជំរុញវិស័យកសិកម្ |
+| ✅ | radar | rab08840565 (EN) | story card · ARDB and Vattanac Bank Partner to Boost Cambodia&#39;s Agric |
+| ✅ | radar | r37dc7cd2a7 | story card · ប្រទេសសិង្ហបុរីពង្រីកការស៊ើបអង្កេតលើក្រុមហ៊ុន Megaspeed និងប |
+| ✅ | radar | r37dc7cd2a7 (EN) | story card · Singapore Widens Investigation Into Megaspeed and Adds Three |
+| ✅ | radar | rc32c7ebb09 | story card · ក្រុមហ៊ុន Volkswagen នាំចេញយានយន្តថាមពលថ្មីអភិវឌ្ឍនៅចិនជាលើក |
+| ✅ | radar | rc32c7ebb09 (EN) | story card · Volkswagen Exports China-Developed NEV for First Time to Vie |
+| ✅ | radar | ra5cfe75a46 | story card · ធនាគារជាតិនៃកម្ពុជា កំណត់ពិដានការផ្ទេរប្រាក់តាម QR ឆ្លងធនាគា |
+| ✅ | radar | ra5cfe75a46 (EN) | story card · National Bank of Cambodia Caps Cross-Bank QR Transfers at $5 |
+| ✅ | radar | r21800c94f5 | story card · អ្នកប្រើប្រាស់នៅសិង្ហបុរីរាយការណ៍ពីការខាតបង់ប្រាក់ជាង ៣ លានដ |
+| ✅ | radar | r21800c94f5 (EN) | story card · Singapore consumers report over $3M in losses following True |
+| ✅ | radar | rf467d9aa1e | story card · ព្រឹទ្ធសភាអាមេរិកអនុម័តច្បាប់ត្រួតពិនិត្យការនាំចេញ ចំពេលមានក |
+| ✅ | radar | rf467d9aa1e (EN) | story card · US Senate Passes Export-Control Legislation Amid Nvidia Conc |
+| ✅ | radar | rd15f490fb0 | story card · អាជ្ញាធរកម្ពុជាលុបអាជ្ញាបណ្ណក្រុមហ៊ុនសន្តិសុខចំនួន ៥ ដែលរងទណ |
+| ✅ | radar | rd15f490fb0 (EN) | story card · Cambodian authorities Revoke Licences of Five US-Sanctioned  |
+| ✅ | radar | recee455d3a | story card · ការនាំចេញទុរេនវៀតណាមបំបែកកំណត់ត្រាដល់ ៤,៣ ពាន់លានដុល្លារ ក្ន |
+| ✅ | radar | recee455d3a (EN) | story card · Vietnam Durian Exports Reach Record $4.3 Billion in First 11 |
+| ✅ | radar | r122489034f | story card · ការនាំចេញរបស់ថៃក្នុងខែវិច្ឆិកាកើនឡើង 29.7% ដែលជាកំណើនខ្ពស់បំ |
+| ✅ | radar | r122489034f (EN) | story card · Thai November Exports Rise 29.7%, Highest Growth in Over 5 Y |
+| ✅ | radar | r373235331d | story card · បុរសជនជាតិបង់ក្លាដែស ៣២ នាក់ដែលត្រូវសង្ស័យពីបទឆបោកតាមអ៊ីនធឺណ |
+| ✅ | radar | r373235331d (EN) | story card · 32 Bangladeshi Men Suspected of Online Scams Found in Phnom  |
+| ✅ | radar | r624f7614eb | story card · ហ្វីលីពីនផ្អាកការប្រមូលពន្ធអាប់ស៊ីសលើការនាំចូលហ្គាស LPG និងប |
+| ✅ | radar | r624f7614eb (EN) | story card · Philippines Suspends Excise Taxes on LPG and Kerosene Import |
+| ✅ | radar | rbfedea4e09 | story card · ជប៉ុនរៀបចំថវិកាជាតិកំណត់ត្រា ១៥១,៧ ទ្រីលានយ៉េន ចំពេលមានហានិភ |
+| ✅ | radar | rbfedea4e09 (EN) | story card · Japan Prepares Record 151.7 Trillion Yen Budget Amid Long-Te |
+| ✅ | radar | r4ab92cefed | story card · ប្រទេសថៃចាត់វិធានការទប់ស្កាត់ការហូរច្រោះសារធាតុពុលពីរ៉ែកម្រន |
+| ✅ | radar | r4ab92cefed (EN) | story card · Thailand Acts to Curb Toxic Rare Earth Runoff from Myanmar |
+| ✅ | radar | r909829d898 | story card · ប្រទេសវៀតណាមប្រកាសត្រៀមខ្លួនរួមចំណែកដល់កិច្ចសហប្រតិបត្តិការម |
+| ✅ | radar | r909829d898 (EN) | story card · Vietnam Declares Readiness to Contribute to Mekong-Lancang C |
+| ✅ | radar | r49bcdcb60f | story card · ធនាគារនៅប្រទេសម៉ាឡេស៊ីពង្រឹងសន្តិសុខដោយសារការគំរាមកំហែងតាមប្ |
+| ✅ | radar | r49bcdcb60f (EN) | story card · Banks in Malaysia Strengthen Security Due to Cyber Threats |
+| ✅ | radar | r50e1ff9bcd | story card · ទីក្រុង Rio de Janeiro នឹងចាប់ផ្តើមប្រមូលពន្ធទេសចរណ៍នៅឆ្នាំ  |
+| ✅ | radar | r50e1ff9bcd (EN) | story card · Rio de Janeiro to Introduce Tourist Tax in 2027 |
+| ✅ | radar | r577948d51d | story card · សហរដ្ឋអាមេរិក និងចិន បន្តផ្អាកមិនតបតវិធានការពាណិជ្ជកម្មរយៈពេ |
+| ✅ | radar | r577948d51d (EN) | story card · US and China Extend Trade Truce for Six Months Until July 10 |
+| ✅ | radar | r194975e999 | story card · ផ្សារភាគហ៊ុន Wall Street បិទក្នុងតម្លៃកើនឡើងនៅថ្ងៃ Christmas |
+| ✅ | radar | r194975e999 (EN) | story card · Wall Street Closes Higher on Christmas Eve Amid Trade Optimi |
+| ✅ | radar | r9baded7990 | story card · កូនសត្វក្រៀលចំនួន ១១ក្បាល បានញាស់ដោយជោគជ័យនៅដែនជម្រកសត្វព្រៃ |
+| ✅ | radar | r9baded7990 (EN) | story card · 11 Sarus Crane Chicks Hatch Successfully in Cambodia&#39;s L |
+| ✅ | radar | r7c6c361023 | story card · ក្រុមហ៊ុន Trinity Airways បើកដំណើរការជើងហោះហើរត្រង់ប្រចាំថ្ង |
+| ✅ | radar | r7c6c361023 (EN) | story card · Trinity Airways Launches Daily Direct Flights Between South  |
+| ✅ | radar | r8068bafe89 | story card · ឯកឧត្តម វង សូត ផ្តល់អនុសាសន៍ដល់ប្រតិភូយុវជនកម្ពុជានៃកម្មវិធី |
+| ✅ | radar | r8068bafe89 (EN) | story card · H.E. Vong Sauth Gives Recommendations to Cambodian Youth Del |
+| ✅ | radar | r7829d2e4d8 | story card · ធនាគារកណ្តាលថៃរក្សាអត្រាការប្រាក់គន្លឹះឱ្យនៅដដែល |
+| ✅ | radar | r7829d2e4d8 (EN) | story card · Thai central bank keeps key interest rate unchanged |
+| ✅ | radar | rb524e55f28 | story card · អតិផរណាស្នូលរបស់សិង្ហបុរីបានកើនឡើងដល់ ១,៩% ក្នុងខែវិច្ឆិកា |
+| ✅ | radar | rb524e55f28 (EN) | story card · Singapore&#39;s Core Inflation Rises to 1.9% in November |
+| ✅ | radar | r2522bb7261 | story card · នាយករដ្ឋមន្ត្រីជឿជាក់ថាការវិនិយោគធំៗនឹងរៀបចំរដ្ឋសារ៉ាវ៉ាក់ជា |
+| ✅ | radar | r2522bb7261 (EN) | story card · Premier Confident Major Investments Will Position Sarawak as |
+| ✅ | radar | r8bfa4407a3 | story card · វៀតណាម ឆ្លងផុតថៃ ឡើងមកឈរនៅចំណាត់ថ្នាក់លេខពីរក្នុងតំបន់អាស៊ាន |
+| ✅ | radar | r8bfa4407a3 (EN) | story card · Vietnam Overtakes Thailand to Rank Second in ASEAN by PPP-Ad |
+| ✅ | radar | rc49d0296a5 | story card · ប្រទេសថៃស្វែងរកការលើកលែងពន្ធបន្ថែមពីសហរដ្ឋអាមេរិកលើក្រុមទំនិ |
+| ✅ | radar | rc49d0296a5 (EN) | story card · Thailand Seeks US Tariff Exemptions on 6–7 More Product Grou |
+| ✅ | radar | r031117dff3 | story card · សេវារដ្ឋាភិបាលអូស្ត្រាលីត្រូវបានផ្អាកដំណើរការ ដោយសារបារម្ភពី |
+| ✅ | radar | r031117dff3 (EN) | story card · Australian government services offline over holiday cyberatt |
+| ✅ | radar | r87ab547ff2 | story card · អាជ្ញាធរហ្វីលីពីនចាប់ខ្លួនជនជាតិតៃវ៉ាន់ ៦ នាក់ក្នុងប្រតិបត្ត |
+| ✅ | radar | r87ab547ff2 (EN) | story card · Philippine Authorities Arrest 6 Taiwanese Nationals in AI Sc |
+| ✅ | radar | r9f1d48426f | story card · សិង្ហបុរីដាក់ធនាគារឱ្យប្រុងប្រយ័ត្នខ្ពស់ ក្រោយមានការវាយប្រហា |
+| ✅ | radar | r9f1d48426f (EN) | story card · Singapore Puts Banks on Heightened Alert After Global Cybera |
+| ✅ | radar | r61573083aa | story card · សាកលវិទ្យាល័យជប៉ុន និងក្រុមហ៊ុន TANITA ឧបត្ថម្ភឧបករណ៍វាស់កម្ |
+| ✅ | radar | r61573083aa (EN) | story card · Japanese University and TANITA Donate Height and Weight Meas |
+| ✅ | radar | r38776d66e1 | story card · អូស្ត្រាលីព្រមានអ្នកទេសចរស្ពាយកាបូបឱ្យរំលងការជប់លៀងតាមឆ្នេរស |
+| ✅ | radar | r38776d66e1 (EN) | story card · Australia warns backpackers to skip beach parties after Chri |
+| ✅ | radar | rf2f69d7840 | story card · រដ្ឋមន្ត្រីក្រសួងការងារ និងបណ្តុះបណ្តាលវិជ្ជាជីវៈ និងឯកអគ្គរ |
+| ✅ | radar | rf2f69d7840 (EN) | story card · Minister of Labour and Cambodian Ambassador Meet Cambodian C |
+| ✅ | radar | r93ab4b8fac | story card · ក្រុមហ៊ុនអាកាសចរណ៍ Cathay Pacific កាត់បន្ថយប្រាក់បន្ថែមលើតម្ |
+| ✅ | radar | r93ab4b8fac (EN) | story card · Cathay Pacific Cuts Fuel Surcharges for Second Time in Decem |
+| ✅ | radar | r6320603614 | story card · ចិនពិន័យក្រុមហ៊ុនជប៉ុន ២ ជុំវិញការនាំចេញធាតុហ្គាលីយូមដោយគ្មា |
+| ✅ | radar | r6320603614 (EN) | story card · China fines two Japanese firms over unlicensed gallium expor |
+| ✅ | radar | r224e391ab8 | story card · ស្ថានទូតអាមេរិកបើកពិព័រណ៍ «Freedom 250 Founders Museum» នៅអា |
+| ✅ | radar | r224e391ab8 (EN) | story card · U.S. Embassy Opens &#39;Freedom 250 Founders Museum&#39; Exh |
+| ✅ | radar | r2c9e2c0e79 | story card · កម្ពុជាបណ្តេញជនជាតិកូរ៉េខាងត្បូងពាក់ព័ន្ធនឹងការឆបោក |
+| ✅ | radar | r2c9e2c0e79 (EN) | story card · Cambodia Deports South Koreans Linked to Scams |
+| ✅ | radar | ra1e0cd46df | story card · អ្នកជំនាញអាហ្វ្រិកខាងត្បូងកោតសរសើរសន្ទុះកំណើនរបស់វៀតណាម និងត |
+| ✅ | radar | ra1e0cd46df (EN) | story card · South African Expert Praises Vietnam&#39;s Growth Momentum a |
+| ✅ | radar | re87e9d483d | story card · អូស្ត្រាលី និងនូវែលសេឡង់ បញ្ជូនជំនួយ ខណៈគ្រោះរាំងស្ងួត El Ni |
+| ✅ | radar | re87e9d483d (EN) | story card · Australia and New Zealand Send Aid as El Nino Drought Deepen |
+| ✅ | radar | rbd4188fb3c | story card · សម្ព័ន្ធឧស្សាហកម្មកៅស៊ូវៀតណាម ប្ដេជ្ញាបន្ត និងពង្រីកការវិនិយ |
+| ✅ | radar | rbd4188fb3c (EN) | story card · Vietnam Rubber Industry Group Pledges to Continue and Expand |
+| ✅ | radar | r6b74ea8470 | story card · រដ្ឋមន្ត្រីក្រសួងឧស្សាហកម្ម ចុះទស្សនកិច្ចរោងចក្រផលិតស្រាបៀរទ |
+| ✅ | radar | r6b74ea8470 (EN) | story card · Industry Minister Visits 9 Beer Factories in Cambodia |
+| ✅ | radar | r8c3d3d5108 | story card · ប្រទេសស្រីលង្កាគ្រោងបង្ក្រាបការស្នាក់នៅហួសទិដ្ឋាការ និងអាជីវ |
+| ✅ | radar | r8c3d3d5108 (EN) | story card · Sri Lanka to Crack Down on Visa Overstays and Illegal Touris |
+| ✅ | radar | rcbd5f22913 | story card · MAS រក្សាគោលនយោបាយរូបិយវត្ថុនៅដដែល ខណៈការកើនឡើងនៃ AI ជួយទ្រទ |
+| ✅ | radar | rcbd5f22913 (EN) | story card · Singapore&#39;s MAS Keeps Monetary Policy on Hold as AI Boom |
+| ✅ | radar | rbae75a7650 | story card · អភិបាលរងក្រុងបាវិត និងស្វាមី ត្រូវបានបញ្ជូនទៅតុលាការ ពាក់ព័ន |
+| ✅ | radar | rbae75a7650 (EN) | story card · Bavet Deputy Governor and Husband Sent to Court Over Online  |
 | ✅ | radar | r700bcd8dee | story card · មជ្ឈមណ្ឌលសេដ្ឋកិច្ច និងពាណិជ្ជកម្មអាស៊ាន-ហុងកុង ត្រូវបានបើកស |
 | ✅ | radar | r700bcd8dee (EN) | story card · ASEAN-Hong Kong Economic and Trade Centre Opens in Hong Kong |
-| ✅ | radar | r774692cd95 | story card · ហានិភ័យនៃគ្រោះរាំងស្ងួត និងការខ្វះខាតទឹកនៅវៀតណាមនៅតែមានកម្រិ |
-| ✅ | radar | r774692cd95 (EN) | story card · Drought and Water Shortage Risks Remain High in Vietnam Due  |
+| ✅ | radar | ra8b838d061 | story card · វៀតណាមកត់ត្រាការនាំចេញកញ្ចក់ និងឈើអែមឡើងដល់កម្រិតកំណត់ត្រាក្ |
+| ✅ | radar | ra8b838d061 (EN) | story card · Vietnam Reports Record Glass and Cinnamon Exports in First 1 |
+| ✅ | radar | r6d3770e3ae | story card · ទីកន្លែងសក្ការបូជា និងសាលារៀន ៩៨% ដែលរងគ្រោះដោយទឹកជំនន់នៅកោះ |
+| ✅ | radar | r6d3770e3ae (EN) | story card · 98% of flood-hit places of worship and schools in Sumatra re |
+| ✅ | radar | r5391663776 | story card · តម្លៃប្រេងហក់ឡើង ដោយសារការព្រួយបារម្ភពីការផ្គត់ផ្គង់ជុំវិញកា |
+| ✅ | radar | r5391663776 (EN) | story card · Oil prices rise amid supply worries from Middle East attacks |
+| ✅ | radar | rc7528186c0 | story card · កាណាដា និងសិង្ហបុរី ចុះហត្ថលេខាលើក្របខ័ណ្ឌដៃគូសេដ្ឋកិច្ចមាន  |
+| ✅ | radar | rc7528186c0 (EN) | story card · Canada and Singapore Sign Six-Pillar Economic Partnership Fr |
+| ✅ | radar | ra04092bdb5 | story card · សិក្ខាសាលា និងស្នាដៃ «The City of Fog» រំលេចពីបញ្ហារបស់ពលករច |
+| ✅ | radar | ra04092bdb5 (EN) | story card · Webinar and Work &#39;The City of Fog&#39; Highlight Migrant |
+| ✅ | radar | ra10297817d | story card · អតិផរណា បញ្ញាសិប្បនិម្មិត និងបំណុល នឹងល្បងលើយ៉ាងខ្លាំងចំពោះធ |
+| ✅ | radar | ra10297817d (EN) | story card · Inflation, AI and debt to test central bankers in 2027 |
+| ✅ | radar | rd8a5c07494 | story card · កម្ពុជារកចំណូលបានរាប់រយលានដុល្លារពីការនាំចេញកង់ និងដំឡូងមី |
+| ✅ | radar | rd8a5c07494 (EN) | story card · Cambodia Earns Hundreds of Millions of Dollars from Bicycle  |
+| ✅ | radar | r091601b5a7 | story card · ក្រុមហ៊ុន Emirates SkyCargo ពង្រីកបណ្តាញយន្តហោះដឹកទំនិញសកល ត |
+| ✅ | radar | r091601b5a7 (EN) | story card · Emirates SkyCargo Expands Global Freighter Network Supported |
+| ✅ | radar | r17575df659 | story card · មីយ៉ាន់ម៉ាផ្ដន្ទាទោសជនជាតិថៃ ១៨ នាក់ឱ្យជាប់ពន្ធនាគារ ២៧ ឆ្នា |
+| ✅ | radar | r17575df659 (EN) | story card · Myanmar Sentences 18 Thais to 27 Years in Prison Over Scams |
+| ✅ | radar | rbc51e3d124 | story card · ឥណ្ឌូណេស៊ី ប្រើប្រាស់យន្តហោះបង្កើនទឹកភ្លៀងសិប្បនិម្មិតដើម្បី |
+| ✅ | radar | rbc51e3d124 (EN) | story card · Indonesia Deploys Aircraft for Cloud Seeding to Limit Floods |
+| ✅ | radar | rc360c74ed7 | story card · ជនអន្តោប្រវេសន៍ជាង ១២០ នាក់ត្រូវបានរកឃើញនៅលើកោះថៃ ក្នុងការស៊ |
+| ✅ | radar | rc360c74ed7 (EN) | story card · Over 120 Migrants Found on Thai Island in Human Trafficking  |
+| ✅ | radar | r7f27d3269d | story card · ឥណ្ឌាកំពុងរៀបចំកែប្រែលក្ខខណ្ឌនៃកិច្ចព្រមព្រៀងពាណិជ្ជកម្មជាមួ |
+| ✅ | radar | r7f27d3269d (EN) | story card · India Rewrites Trade Deal Terms with ASEAN |
+| ✅ | radar | r342937a4bf | story card · ក្រុមហ៊ុន OpenAI ផ្តល់សិទ្ធិឱ្យក្រុមហ៊ុនមួយចំនួនចូលប្រើប្រាស |
+| ✅ | radar | r342937a4bf (EN) | story card · OpenAI Offers Select Firms Access to Internal AI Models |
+| ✅ | radar | r879af113d9 | story card · ស្ថានីយវិទ្យុ CNA938 ផ្សព្វផ្សាយអំពីការកត់សម្គាល់ការឆបោកការវ |
+| ✅ | radar | r879af113d9 (EN) | story card · CNA938 Broadcast Focuses on Spotting Shell Investment Scams  |
+| ✅ | radar | r6349eb2b1a | story card · ស្ថាបនិករួមនៃហាងសៀវភៅ National Book Store លោកស្រី Socorro Ra |
+| ✅ | radar | r6349eb2b1a (EN) | story card · National Book Store co-founder Socorro Ramos dies at 103 |
+| ✅ | radar | rf5e563dbd0 | story card · មិត្តហ្វូន បើកការដ្ឋានសាងសង់មជ្ឈមណ្ឌលទិន្នន័យ ដើម្បីជំរុញសេដ |
+| ✅ | radar | rf5e563dbd0 (EN) | story card · Metfone Breaks Ground on Data Center to Boost Cambodia&#39;s |
+| ✅ | radar | r62fb41a907 | story card · ប្រទេសចិននឹងពង្រីក ឬផ្លាស់ប្តូរអាកាសយានដ្ឋានជាង ២០ ក្នុងរយៈព |
+| ✅ | radar | r62fb41a907 (EN) | story card · China to Expand or Replace Over 20 Airports Over Next Decade |
+| ✅ | radar | rcc9f0a5f7e | story card · ទេសាភិបាលធនាគារកណ្តាលហ្វីលីពីនរំពឹងថា សេដ្ឋកិច្ចនឹងងើបឡើងវិញ |
+| ✅ | radar | rcc9f0a5f7e (EN) | story card · Philippine Central Bank Governor Sees Economic Recovery By 2 |
+| ✅ | radar | r162eeeaeb4 | story card · អាំងតែប៉ូល រាយការណ៍ពីករណីឆបោក ១៣ លានដុល្លារ លើក្រុមហ៊ុនសិង្ហ |
+| ✅ | radar | r162eeeaeb4 (EN) | story card · Interpol Reports $13M Scam Involving Singapore Firm as One o |
+| ✅ | radar | r7776e470d9 | story card · ធនាគារ MB របស់វៀតណាម បើកការិយាល័យតំណាងនៅសិង្ហបុរី |
+| ✅ | radar | r7776e470d9 (EN) | story card · Vietnam&#39;s MB Opens Representative Office in Singapore |
+| ✅ | radar | r0c9b9dcdee | story card · ខេត្តហៃណានពង្រីកការចូលទស្សនាដោយឥតមានទិដ្ឋាការដល់ ២០ ប្រទេសបន |
+| ✅ | radar | r0c9b9dcdee (EN) | story card · Hainan Expands Visa-Free Access to 20 More Countries |
+| ✅ | radar | rdb1f58d8ff | story card · ជើងហោះហើរឆាតធ័រផ្ទាល់ដំបូងគេពីទីក្រុងប្រាក បានចុះចតនៅឆ្នេរសម |
+| ✅ | radar | rdb1f58d8ff (EN) | story card · First Direct Charter Flight from Prague Lands on Cambodia&#3 |
+| ✅ | radar | r351ee42ed8 | story card · ម៉ាឡេស៊ីកត់ត្រាកំណើននាំចេញកម្រិតកំណត់ត្រាដោយសារការដឹកជញ្ជូនផ |
+| ✅ | radar | r351ee42ed8 (EN) | story card · Malaysia Posts Record Export Growth Driven by Technology Shi |
+| ✅ | radar | r6a51ead5af | story card · លោក ម៉ុក ច័ន្ទសុធា អញ្ជើញទស្សនកិច្ចរោងចក្រ «គិរីកាហ្វេ» នៅខេ |
+| ✅ | radar | r6a51ead5af (EN) | story card · Mok Chansothea Visits Kiri Coffee Factory in Mondulkiri |
+| ✅ | radar | r19110af954 | story card · ការនាំចេញ និងតម្លៃសម្លៀកបំពាក់របស់បង់ក្លាដែសនៅអឺរ៉ុបមានការធ្ |
+| ✅ | radar | r19110af954 (EN) | story card · Bangladesh Apparel Exports and Prices in Europe Decline Over |
+| ✅ | radar | r3a8c8cb0a5 | story card · ស្ថាប័នធានារ៉ាប់រងប្រាក់បញ្ញើកូរ៉េខាងត្បូងប្រមូលថវិកាបាន ២១៣ |
+| ✅ | radar | r3a8c8cb0a5 (EN) | story card · South Korean Deposit Insurer Recovers 213.2 Billion Won From |
+| ✅ | radar | r18e0e54a80 | story card · ភ្នាក់ងារ BMKG របស់ឥណ្ឌូណេស៊ី ព្រមានពីទឹកជំនន់ឆ្នេរសមុទ្រនៅក |
+| ✅ | radar | r18e0e54a80 (EN) | story card · Indonesia&#39;s BMKG Warns of Coastal Flooding in Bali Ahead |
+| ✅ | radar | r081886c68b | story card · ស្ថានទូតចិនរំលឹកពលរដ្ឋហ្វីលីពីនអំពីការចូលទៅកាន់ខេត្តហៃណានដោយ |
+| ✅ | radar | r081886c68b (EN) | story card · Chinese Embassy Reminds Filipinos of 30-Day Visa-Free Entry  |
+| ✅ | radar | r94fe32c88f | story card · ធនាគារនៅម៉ាឡេស៊ីកំណត់កម្រិតប្រតិបត្តិការឌីជីថលបណ្តោះអាសន្ន ខ |
+| ✅ | radar | r94fe32c88f (EN) | story card · Malaysian banks temporarily cap selected digital transaction |
 | ✅ | radar | re5f5cfc79e | story card · សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត អញ្ជើញបើកព្រឹត្តិការណ៍បុណ្យសមុ |
 | ✅ | radar | re5f5cfc79e (EN) | story card · Samdech Moha Borvor Thipadei Hun Manet Opens 12th Sea Festiv |
+| ✅ | radar | r774692cd95 | story card · ហានិភ័យនៃគ្រោះរាំងស្ងួត និងការខ្វះខាតទឹកនៅវៀតណាមនៅតែមានកម្រិ |
+| ✅ | radar | r774692cd95 (EN) | story card · Drought and Water Shortage Risks Remain High in Vietnam Due  |
 | ✅ | radar | rf0f8bb9d42 | story card · រដ្ឋបាលរាជធានីភ្នំពេញ ស្នើសុំការយោគយល់ពីប្រជាពលរដ្ឋ ចំពោះគម្ |
 | ✅ | radar | rf0f8bb9d42 (EN) | story card · Phnom Penh Capital Administration Requests Public Understand |
 | ✅ | radar | r44a2c3b4ed | story card · ប្រទេសហ្វ៊ីជីពន្យារពេលប្រកាសអាសន្នគ្រោះមហន្តរាយចំនួន ៣០ ថ្ងៃ |
 | ✅ | radar | r44a2c3b4ed (EN) | story card · Fiji extends state of disaster by 30 days due to drought |
 | ✅ | radar | rc8eb63c15e | story card · ធនាគារអភិវឌ្ឍន៍អាស៊ី វាយតម្លៃវិជ្ជមានលើលទ្ធភាពកំណើនសេដ្ឋកិច្ |
 | ✅ | radar | rc8eb63c15e (EN) | story card · ADB Gives Positive Assessment of Vietnam&#39;s Economic Grow |
-| ✅ | radar | r1027d5f61c | story card · ហ្វីលីពីន និងម៉ាឡេស៊ី រាយការណ៍ពីកំណើនអតិរេកសេដ្ឋកិច្ច និងពាណ |
-| ✅ | radar | r1027d5f61c (EN) | story card · Philippines and Malaysia Report Strong Economic and Trade Su |
+| ✅ | radar | rf85c1c41af | story card · ការនាំចេញរបស់ម៉ាឡេស៊ីក្នុងខែវិច្ឆិកាកើនឡើង ៧៥,៤% ដែលជាការកើន |
+| ✅ | radar | rf85c1c41af (EN) | story card · Malaysia&#39;s November exports rise 75.4%, largest monthly  |
 | ✅ | radar | r5048aecde7 | story card · ពាណិជ្ជកម្មឧបករណ៍បន្ទះឈីបនៅសិង្ហបុរី និងការបូកសរុបទីផ្សារអាស |
 | ✅ | radar | r5048aecde7 (EN) | story card · Singapore Chip-Tool Trade and Southeast Asian Market Roundup |
 | ✅ | radar | r5eac84fcec | story card · ធនាគារកណ្តាលហូឡង់ព្យាករណ៍ថាកំណើនសេដ្ឋកិច្ចនឹងសម្រេចបាន ១,៨ ភ |
 | ✅ | radar | r5eac84fcec (EN) | story card · Dutch Central Bank Projects 1.8 Pct Growth in 2026 Driven by |
-| ✅ | radar | r29542da53a | story card · រដ្ឋមន្ត្រីក្រសួងការងារចាត់ទុកពលករទេសន្តរប្រវេសន៍ជាកម្លាំងចល |
-| ✅ | radar | r29542da53a (EN) | story card · Labour Minister Calls Migrant Workers Driving Force and Nati |
 | ✅ | radar | rde57ec3ef6 | story card · IMF ថា សេដ្ឋកិច្ចម៉ាឡេស៊ីនៅតែមានភាពធន់ និងត្រូវបានរំពឹងថានឹង |
 | ✅ | radar | rde57ec3ef6 (EN) | story card · IMF Says Malaysia&#39;s Economy Remains Resilient, Set to Gr |
+| ✅ | radar | r29542da53a | story card · រដ្ឋមន្ត្រីក្រសួងការងារចាត់ទុកពលករទេសន្តរប្រវេសន៍ជាកម្លាំងចល |
+| ✅ | radar | r29542da53a (EN) | story card · Labour Minister Calls Migrant Workers Driving Force and Nati |
 | ✅ | radar | r6cfedaec05 | story card · អត្រាអតិផរណារបស់ម៉ាឡេស៊ី រក្សាស្ថិរភាពត្រឹម ១,៩% ក្នុងខែវិច្ |
 | ✅ | radar | r6cfedaec05 (EN) | story card · Malaysia&#39;s Inflation Holds Steady at 1.9% in November |
-| ✅ | radar | rc7528186c0 | story card · កាណាដា និងសិង្ហបុរី ចុះហត្ថលេខាលើក្របខ័ណ្ឌដៃគូសេដ្ឋកិច្ចមាន  |
-| ✅ | radar | rc7528186c0 (EN) | story card · Canada and Singapore Sign Six-Pillar Economic Partnership Fr |
 | ✅ | radar | r55e3832638 | story card · ប៉ាគីស្ថាន និងសិង្ហបុរី យល់ព្រមពង្រីកពាណិជ្ជកម្ម ការវិនិយោគ  |
 | ✅ | radar | r55e3832638 (EN) | story card · Pakistan and Singapore Agree to Boost Trade, Investment, and |
 | ✅ | radar | re4546e1f83 | story card · ILO អំពាវនាវឱ្យមានការការពារកាន់តែរឹងមាំចំពោះសិទ្ធិពលករចំណាកស |
 | ✅ | radar | re4546e1f83 (EN) | story card · ILO Calls for Stronger Protection of Myanmar Migrant Workers |
-| ✅ | radar | rf85c1c41af | story card · ការនាំចេញរបស់ម៉ាឡេស៊ីក្នុងខែវិច្ឆិកាកើនឡើង ៧៥,៤% ដែលជាការកើន |
-| ✅ | radar | rf85c1c41af (EN) | story card · Malaysia&#39;s November exports rise 75.4%, largest monthly  |
 | ✅ | radar | r01bba80c19 | story card · តុលាការនឹងបើកសវនាការលើសំណុំរឿងទ្រព្យសម្បត្តិពាក់ព័ន្ធការឆបោក |
 | ✅ | radar | r01bba80c19 (EN) | story card · Courts to Hear Major Online Scam Asset Cases Worth Billions  |
 | ✅ | radar | rb186975a32 | story card · ផ្សារភាគហ៊ុនហ្វីលីពីនកើនឡើង ហើយក្រុមធុរកិច្ចស្វាគមន៍ការផ្តន្ |
@@ -196,184 +354,82 @@
 | ✅ | radar | r08c26e5308 (EN) | story card · Pakistani PM Orders Resolution of Trade Issues to Strengthen |
 | ✅ | radar | r917d70055c | story card · មេដឹកនាំវ័យក្មេងអាស៊ានដោះស្រាយបញ្ហាសន្តិសុខសមុទ្រក្នុងកិច្ចប |
 | ✅ | radar | r917d70055c (EN) | story card · Young ASEAN Leaders Tackle Maritime Security at YSEALI Summi |
-| ✅ | radar | r8ce9fbe759 | story card · តុលាការឥណ្ឌូណេស៊ីបង្គាប់ឱ្យក្រុមហ៊ុនចំនួនពីរ បង់ប្រាក់ ២១៧,៣ |
-| ✅ | radar | r8ce9fbe759 (EN) | story card · Indonesian Court Orders Two Firms to Pay $217.3 Million Over |
-| ✅ | radar | r5c2ad29835 | story card · អាកាសយានដ្ឋានអន្តរជាតិតេជោ ឈ្នះពានរង្វាន់អាកាសយានដ្ឋានស្អាតប |
-| ✅ | radar | r5c2ad29835 (EN) | story card · Techo International Airport Wins 2026 Prix Versailles World& |
-| ✅ | radar | r293e5535c3 | story card · ប្រធានាធិបតីឥណ្ឌូណេស៊ី លោក Prabowo Subianto លើកឡើងពីកំណើនសេដ |
-| ✅ | radar | r293e5535c3 (EN) | story card · Indonesian President Prabowo Subianto Highlights Economic Gr |
-| ✅ | radar | r4b18c7038d | story card · ក្រុមហ៊ុន Anthropic នឹងចូលរួមក្នុងសន្ទស្សន៍ Nasdaq 100 នៅថ្ង |
-| ✅ | radar | r4b18c7038d (EN) | story card · Anthropic to Join Tech Heavyweights in Nasdaq 100 Index on D |
-| ✅ | radar | rf1bf7661f2 | story card · កម្ពុជា និងកូរ៉េខាងត្បូង ប្តេជ្ញាពង្រឹងកិច្ចសហប្រតិបត្តិការប |
-| ✅ | radar | rf1bf7661f2 (EN) | story card · Cambodia and South Korea Pledge to Strengthen Cooperation Ag |
-| ✅ | radar | r19bfa4c0c5 | story card · ព្រលានយន្តហោះ Changi នៃប្រទេសសិង្ហបុរី ស៊ើបអង្កេតលើការលេចធ្ល |
-| ✅ | radar | r19bfa4c0c5 (EN) | story card · Singapore&#39;s Changi Airport investigates data breach affe |
-| ✅ | radar | rbd0f2be5eb | story card · កម្ពុជាអនុម័តលើការដេញថ្លៃខួងរុករកនៅតំបន់ Block VIII របស់ក្រុ |
-| ✅ | radar | rbd0f2be5eb (EN) | story card · Cambodia Approves Angkor Resources&#39; Block VIII Drilling  |
-| ✅ | radar | r316c86ce44 | story card · កម្ពុជា និងឡាវ ប្ដេជ្ញាពង្រឹងកិច្ចសហប្រតិបត្តិការពាណិជ្ជកម្ម |
-| ✅ | radar | r316c86ce44 (EN) | story card · Cambodia and Laos Pledge to Further Deepen Trade and Energy  |
-| ✅ | radar | rd8e8f6f47d | story card · ក្រុមហ៊ុន Rio Tinto របស់អូស្ត្រាលី ចាប់អារម្មណ៍ស្វែងរកឱកាសវិ |
-| ✅ | radar | rd8e8f6f47d (EN) | story card · Australian Firm Rio Tinto Expresses Interest in Mining Inves |
-| ✅ | radar | r989d6c60a9 | story card · ទីផ្សារភាគហ៊ុននៅអាស៊ី និងអឺរ៉ុបធ្លាក់ចុះ ដោយសារការបារម្ភលើ A |
-| ✅ | radar | r989d6c60a9 (EN) | story card · Asian and European stock markets fall amid AI fears and US r |
-| ✅ | radar | r814171b3ca | story card · លោកទេសរដ្ឋមន្ត្រី គន់ គីម ចុះពិនិត្យស្ថានភាពខ្វះខាតទឹកស្រោចស |
-| ✅ | radar | r814171b3ca (EN) | story card · Senior Minister Kun Kim Inspects Water Shortages for Rice Cr |
-| ✅ | radar | rba338a58dd | story card · គណៈរដ្ឋមន្ត្រីចិនអំពាវនាវឱ្យចាត់វិធានការជាមុនដើម្បីរក្សាស្ថិ |
-| ✅ | radar | rba338a58dd (EN) | story card · China&#39;s cabinet calls for early action to maintain stabl |
-| ✅ | radar | rd875f9e800 | story card · វេទិកាសហប្រតិបត្តិការសេដ្ឋកិច្ច អាស៊ាន-ចិន GBA (តំបន់ឆ្នេរសម |
-| ✅ | radar | rd875f9e800 (EN) | story card · 2026 ASEAN-China GBA (Greater Bay Area) Economic Cooperation |
-| ✅ | radar | r5be17b321a | story card · ក្រុមហ៊ុន Sea ដែលជាក្រុមហ៊ុនមេរបស់ Shopee នឹងសាងសង់មជ្ឈមណ្ឌល |
-| ✅ | radar | r5be17b321a (EN) | story card · Shopee Parent Sea to Build $1.2 Billion AI Data Centre in Si |
-| ✅ | radar | r34c7817f8d | story card · ក្រុមហ៊ុនម៉ាឡេស៊ីទទួលបានការលើកតម្កើងក្នុងកម្មវិធីពានរង្វាន់  |
-| ✅ | radar | r34c7817f8d (EN) | story card · Malaysian Companies Honoured at SME100 Awards 2026 |
-| ✅ | radar | r4825831fdc | story card · ក្រុមហ៊ុន Sun Group បើកសម្ពោធរមណីយដ្ឋាន Rixos Phu Quoc នៅប្រ |
-| ✅ | radar | r4825831fdc (EN) | story card · Sun Group Opens Rixos Phu Quoc Resort in Vietnam |
-| ✅ | radar | r7221f531c5 | story card · នាយករដ្ឋមន្ត្រីអូស្ត្រាលីនឹងជួបជាមួយនាយកប្រតិបត្តិក្រុមហ៊ុន  |
-| ✅ | radar | r7221f531c5 (EN) | story card · Australia PM to Meet AI CEOs as Cyberattack Surge Threatens  |
-| ✅ | radar | r7b8116595f | story card · រាជរដ្ឋាភិបាលកម្ពុជា ចែកស្បៀងលើកទី២ ជូនប្រជាពលរដ្ឋរងគ្រោះដោយ |
-| ✅ | radar | r7b8116595f (EN) | story card · Royal Government of Cambodia Distributes Second Round of Foo |
-| ✅ | radar | r1776eae340 | story card · IMF អនុម័តផ្តល់ថវិកា ១០៥ លានដុល្លារអាមេរិកដល់នេប៉ាល់ បន្ទាប់ |
-| ✅ | radar | r1776eae340 (EN) | story card · IMF Approves US$105 Million for Nepal Following Devastating  |
-| ✅ | radar | r2263b516bb | story card · ក្រុមហ៊ុន Vista Land ខកខានការទូទាត់សញ្ញាបណ្ណចំនួន ៣,១៧ ពាន់ល |
-| ✅ | radar | r2263b516bb (EN) | story card · Vista Land Misses P3.17-Billion Bond Payment as Stock Market |
-| ✅ | radar | r2b5de0cc58 | story card · ក្រុមហ៊ុន Angkas និង Wildflour គ្រោងបោះផ្សាយលក់មូលបត្រជាសាធា |
-| ✅ | radar | r2b5de0cc58 (EN) | story card · Angkas and Wildflour Plan Initial Public Offerings in Second |
-| ✅ | radar | r875a0586c3 | story card · ក្រុមហ៊ុន DeepSeek កំពុងពិចារណាលើការវាយតម្លៃ ២៥០ ពាន់លានដុល្ |
-| ✅ | radar | r875a0586c3 (EN) | story card · DeepSeek Considers US$250 Billion IPO Valuation with Early F |
-| ✅ | radar | rd7b213e207 | story card · ប្រធានថ្មីរបស់ក្រុមហ៊ុន Honda លោក Mahito Shikama ចង់ស្តារ «ភ |
-| ✅ | radar | rd7b213e207 (EN) | story card · Honda&#39;s New Boss Mahito Shikama Seeks to Restore &#39;Yo |
-| ✅ | radar | r99798a0c8d | story card · ចិនសន្យាជំរុញពាណិជ្ជកម្មឱ្យមានតុល្យភាព មុនជំនួបរវាងលោក Xi Ji |
-| ✅ | radar | r99798a0c8d (EN) | story card · China Promises Balanced Trade Ahead of Xi-Trump Meeting |
-| ✅ | radar | r877da9c6d5 | story card · កាកបាទក្រហមកម្ពុជារៀបចំកម្មវិធីបរិច្ចាគឈាមលើកទី៦ |
-| ✅ | radar | r877da9c6d5 (EN) | story card · Cambodian Red Cross Organizes 6th Blood Donation Event |
-| ✅ | radar | rda2e94deb3 | story card · ការសម្ពោធខ្សែច្រវាក់ផលិតកម្មរថយន្ត Chevrolet និងស្ថានភាពរោងច |
-| ✅ | radar | rda2e94deb3 (EN) | story card · Official Inauguration of Chevrolet Production Line and Statu |
-| ✅ | radar | ra4cc4f0df5 | story card · ក្រសួងបរិស្ថានផ្អាកដំណើរការរោងចក្រស្លលោហៈធាតុមួយនៅកំពង់ស្ពឺ  |
-| ✅ | radar | ra4cc4f0df5 (EN) | story card · Ministry of Environment Suspends Kampong Speu Metal Factory  |
-| ✅ | radar | r70fcfbbe37 | story card · ក្រុមហ៊ុន Global Electric Transport របស់ហ្វីលីពីន គ្រោងបោះផ្ |
-| ✅ | radar | r70fcfbbe37 (EN) | story card · Philippines&#39; Global Electric Transport Eyes IPO in First |
-| ✅ | radar | r3ffb8aec87 | story card · ក្រុមហ៊ុន Aboitiz Power ដាក់ឱ្យដំណើរការប្រព័ន្ធរក្សាទុកថាមពល |
-| ✅ | radar | r3ffb8aec87 (EN) | story card · Aboitiz Power Activates 13-MW Battery Storage System in Cebu |
-| ✅ | radar | r88df9f5a48 | story card · ធនាគារពិភពលោក និង ADB ដំឡើងការព្យាករណ៍កំណើន GDP របស់វៀតណាមសម |
-| ✅ | radar | r88df9f5a48 (EN) | story card · World Bank and ADB Raise Vietnam&#39;s 2026 GDP Growth Forec |
-| ✅ | radar | r9d373b2f0c | story card · ផ្សារមូលបត្រសិង្ហបុរី គ្រោងបង្កើតទីផ្សារព្យាករណ៍ (Prediction |
-| ✅ | radar | r9d373b2f0c (EN) | story card · Singapore Exchange Targets Launch of Asia&#39;s First Regula |
-| ✅ | radar | rab3ca4c01c | story card · ក្រុមហ៊ុន Barclays តែងតាំងលោកស្រី Joanne Chan ជាប្រធានប្រតិប |
-| ✅ | radar | rab3ca4c01c (EN) | story card · Barclays Names Joanne Chan as Singapore Country CEO |
-| ✅ | radar | rb5145734e7 | story card · នាយកក្រុមហ៊ុននៅសិង្ហបុរីត្រូវបានពិន័យជាប្រាក់ពីបទផលិតស្រាអង្ |
-| ✅ | radar | rb5145734e7 (EN) | story card · Directors of Singapore Company Fined for Illegal Korean Rice |
-| ✅ | radar | r28fbcbd51a | story card · សហភាពអឺរ៉ុប គ្រោងស្នើកញ្ចប់ «DiversifyEU» ដែលមានឧបករណ៍តបតពាណ |
-| ✅ | radar | r28fbcbd51a (EN) | story card · EU to Propose ‘DiversifyEU’ Package with Trade Tools to Prot |
-| ✅ | radar | r65698c78c0 | story card · ធនាគារកណ្តាលអាមេរិក ត្រូវបានរំពឹងថានឹងដំឡើងអត្រាការប្រាក់ នៅ |
-| ✅ | radar | r65698c78c0 (EN) | story card · US Federal Reserve Expected to Raise Rates as Inflation Bite |
-| ✅ | radar | r9d9e3fc0e5 | story card · ធនាគារ DBS ដាក់ឱ្យដំណើរការការជួញដូរមាសរូបវន្តបែបថូខិនដំបូងគេ |
-| ✅ | radar | r9d9e3fc0e5 (EN) | story card · DBS launches Singapore&#39;s first tokenised physical gold |
-| ✅ | radar | r78751daed4 | story card · វៀតណាមរៀបចំផែនការសាងសង់អាគារ Trump Tower តម្លៃ 919 លានដុល្លា |
-| ✅ | radar | r78751daed4 (EN) | story card · Vietnam Plans $919 Million Trump Tower in Hanoi Amid U.S. Ta |
-| ✅ | radar | r5a982e57d3 | story card · អាជ្ញាធរជាតិអប្សរាដាក់ឱ្យប្រើប្រាស់ប្រព័ន្ធភ្លើងបំភ្លឺនាពេលរ |
-| ✅ | radar | r5a982e57d3 (EN) | story card · APSARA National Authority Launches Night Lighting System at  |
-| ✅ | radar | r01e5d601fc | story card · អគ្គនាយិកាធនាគារ DBS លោកស្រី Tan Su Shan ជ្រើសរើសហុងកុងជាទីផ |
-| ✅ | radar | r01e5d601fc (EN) | story card · DBS CEO Tan Su Shan Picks Hong Kong as Top Investment Market |
-| ✅ | radar | r1ca86e0080 | story card · ធនាគារអភិវឌ្ឍន៍អាស៊ី គាំទ្រគម្រោងផ្លូវធន់នឹងអាកាសធាតុនៅខេត្ត |
-| ✅ | radar | r1ca86e0080 (EN) | story card · ADB Supports Climate-Resilient Road Project in Siem Reap |
-| ✅ | radar | r7e7a5c2a19 | story card · ក្រុមហ៊ុន Megaport របស់អូស្ត្រាលី រាយការណ៍ពីឧប្បត្តិហេតុសន្ត |
-| ✅ | radar | r7e7a5c2a19 (EN) | story card · Australia&#39;s Megaport Reports Cybersecurity Incident Invo |
-| ✅ | radar | r35b7b2e120 | story card · ក្រុមហ៊ុន Rhodium តាមដានការពង្រីកមជ្ឈមណ្ឌលទិន្នន័យរបស់ចិននៅអ |
-| ✅ | radar | r35b7b2e120 (EN) | story card · Rhodium Tracks Chinese Data Center Expansion in Southeast As |
-| ✅ | radar | r89ac9c289e | story card · អូម៉ង់ និងសិង្ហបុរី ព្រមព្រៀងលើកកម្ពស់ទំនាក់ទំនងការទូត ដល់កម |
-| ✅ | radar | r89ac9c289e (EN) | story card · Oman and Singapore Agree to Upgrade Diplomatic Ties to Resid |
-| ✅ | radar | rd0aee698f4 | story card · ឧត្តមក្រុមប្រឹក្សានៃអង្គចៅក្រម ដាក់វិន័យលើចៅក្រម ១៧ រូប និងព |
-| ✅ | radar | rd0aee698f4 (EN) | story card · Cambodia&#39;s Supreme Council of Magistracy Disciplines 17  |
-| ✅ | radar | r45f24ba5d9 | story card · សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត អញ្ជើញចូលរួមពិធីអបអរសាទរខួប ១៥ |
-| ✅ | radar | r45f24ba5d9 (EN) | story card · Samdech Moha Borvor Thipadei Hun Manet Attends 15th Annivers |
-| ✅ | radar | rd6732f7cbf | story card · កម្ពុជាទាមទារឱ្យថៃបញ្ឈប់សកម្មភាពឯកតោភាគីនៅប្រាសាទតាក្របី និង |
-| ✅ | radar | rd6732f7cbf (EN) | story card · Cambodia Demands Thailand Stop Unilateral Activities at Ta K |
-| ✅ | radar | r7aa4f68508 | story card · ធនាគារ Maybank ព្យាករថា កំណើនសេដ្ឋកិច្ចប្រទេសធំៗទាំង 6 ក្នុង |
-| ✅ | radar | r7aa4f68508 (EN) | story card · Maybank Expects Growth in ASEAN&#39;s Six Biggest Economies  |
-| ✅ | radar | rf5debcc4b5 | story card · ក្រុមហ៊ុន Tesla និង SpaceX បញ្ចប់ការពិភាក្សាលើការរួមបញ្ចូលគ្ |
-| ✅ | radar | rf5debcc4b5 (EN) | story card · Tesla and SpaceX Call Off Merger Talks |
-| ✅ | radar | rb64287a862 | story card · អាជ្ញាធរនៅស្រីលង្កា ថៃ និងកម្ពុជា ចុះបង្ក្រាបទីតាំងការឆបោកតា |
-| ✅ | radar | rb64287a862 (EN) | story card · Authorities in Sri Lanka, Thailand, and Cambodia Raid Cyber  |
-| ✅ | radar | r1824176e5a | story card · ការវិភាគរបស់ NYT រកឃើញថា មជ្ឈមណ្ឌលទិន្នន័យ ២៩ ក្នុងចំណោម ៨៥  |
-| ✅ | radar | r1824176e5a (EN) | story card · NYT Analysis Finds 29 of 85 Southeast Asia Data Centers Have |
-| ✅ | radar | r50c92c727b | story card · ក្រុមហ៊ុនជប៉ុន Minebea បង្ហាញទំនុកចិត្តវិនិយោគនៅកម្ពុជា ជាមួ |
-| ✅ | radar | r50c92c727b (EN) | story card · Japanese Firm Minebea Shows Investment Confidence in Cambodi |
-| ✅ | radar | rd3cea55d5c | story card · ឥណ្ឌាផ្តល់ទិដ្ឋាការអេឡិចត្រូនិក (e-Visa) រយៈពេល 30 ថ្ងៃដោយឥត |
-| ✅ | radar | rd3cea55d5c (EN) | story card · India Offers Free 30-Day Tourist E-Visas to All 11 ASEAN Nat |
-| ✅ | radar | r633e8bb40c | story card · សិង្ហបុរីនឹងពង្រឹងទំនាក់ទំនងរវាងអាស៊ីអាគ្នេយ៍ និង MERCOSUR ក |
-| ✅ | radar | r633e8bb40c (EN) | story card · Singapore to Deepen Southeast Asia-MERCOSUR Ties as ASEAN Ch |
-| ✅ | radar | r122b690799 | story card · ក្រុមហ៊ុន Accenture បណ្តេញនាយកប្រតិបត្តិប្រចាំតំបន់អាមេរិក ល |
-| ✅ | radar | r122b690799 (EN) | story card · Accenture Fires Americas CEO John Walsh Over Undisclosed Emp |
-| ✅ | radar | rf5512b8a36 | story card · ធនាគារកណ្តាលអូស្ត្រាលីរក្សាអត្រាការប្រាក់នៅដដែល |
-| ✅ | radar | rf5512b8a36 (EN) | story card · Australia&#39;s Central Bank Holds Interest Rates |
-| ✅ | radar | r2ee25a211a | story card · វៀតណាម និងឆេក ដាក់គោលដៅពាណិជ្ជកម្ម ៥ ពាន់លានដុល្លារត្រឹមឆ្នា |
-| ✅ | radar | r2ee25a211a (EN) | story card · Vietnam and Czechia Target $5 Billion Trade by 2030 |
-| ✅ | radar | r11e50bd1c0 | story card · YeePay និង Airpaz ចាប់ដៃគូគ្នាដើម្បីពង្រីកសារពើភ័ណ្ឌក្រុមហ៊ុ |
-| ✅ | radar | r11e50bd1c0 (EN) | story card · YeePay and Airpaz Partner to Expand Chinese Airline Inventor |
-| ✅ | radar | r81e72766cd | story card · អ្នកអង្គម្ចាស់ នរោត្តម សិរីវុឌ្ឍ ដែលជាអតីតរដ្ឋមន្ត្រីហិរញ្ញវ |
-| ✅ | radar | r81e72766cd (EN) | story card · Prince Norodom Sirivudh, Cambodian Royal and Former Finance  |
-| ✅ | radar | r978a87c7a9 | story card · អតីតប្រធានកិត្តិយសធនាគារ Chinabank លោក Gilbert Dee ទទួលមរណភា |
-| ✅ | radar | r978a87c7a9 (EN) | story card · Former Chinabank Chairman Emeritus Gilbert Dee Dies at 91 |
-| ✅ | radar | rae2fb8a685 | story card · រមណីយដ្ឋានស្គីនៅកូរ៉េខាងត្បូងជួបការលំបាកក្នុងការបើកទីលានស្គី |
-| ✅ | radar | rae2fb8a685 (EN) | story card · South Korean Ski Resorts Struggle to Open Slopes Amid Warm W |
-| ✅ | radar | rc5dc9d5db6 | story card · ផ្សារហ៊ុន Wall Street ធ្លាក់ចុះ ខណៈការព្រួយបារម្ភអំពីការលូតល |
-| ✅ | radar | rc5dc9d5db6 (EN) | story card · Wall Street Drops as AI Growth Worries Mount and Tesla Tumbl |
-| ✅ | radar | rfac6361fd6 | story card · ក្រុមហ៊ុន Nestle កំពុងស៊ើបអង្កេតលើការវាយប្រហារតាមប្រព័ន្ធសាយ |
-| ✅ | radar | rfac6361fd6 (EN) | story card · Nestle investigates possible cyberattack as operations remai |
-| ✅ | radar | r1a9f6500b0 | story card · ប្រទេសម៉ាឡេស៊ីចាប់ផ្តើមការស្វែងរកយន្តហោះ MH370 ដែលបានបាត់ខ្ល |
-| ✅ | radar | r1a9f6500b0 (EN) | story card · Malaysia Resumes Search for Missing Flight MH370 |
-| ✅ | radar | rc3ad328e34 | story card · ស្តុកអង្ករនៅហ្វីលីពីនកើនឡើង ១០.៣% ធៀបនឹងរយៈពេលដូចគ្នាកាលពីឆ្ |
-| ✅ | radar | rc3ad328e34 (EN) | story card · Philippines Rice Stocks Up 10.3% Year-on-Year in November |
-| ✅ | radar | r1aafe8e2a7 | story card · ការិយាល័យពាណិជ្ជកម្មថៃមើលឃើញវៀតណាមជាមជ្ឈមណ្ឌលពាណិជ្ជកម្មតំបន |
-| ✅ | radar | r1aafe8e2a7 (EN) | story card · Thai Trade Office Sees Vietnam as Mekong Regional Trade Hub |
-| ✅ | radar | r17cbb93df7 | story card · ការធ្វើសមាហរណកម្មសេដ្ឋកិច្ចរវាងចិន និងអាស៊ានផ្លាស់ប្តូររូបរា |
-| ✅ | radar | r17cbb93df7 (EN) | story card · China-ASEAN Economic Integration Reshapes Regional Supply Ch |
-| ✅ | radar | r35f3de16c8 | story card · វៀតណាមក្លាយជាមជ្ឈមណ្ឌលខ្សែច្រវាក់ផ្គត់ផ្គង់ semiconductor ដ៏ |
-| ✅ | radar | r35f3de16c8 (EN) | story card · Vietnam Emerges as Key Hub for South Korea&#39;s Semiconduct |
-| ✅ | radar | r11f0becf54 | story card · នាយករដ្ឋមន្ត្រី Anwar និងនាយករដ្ឋមន្ត្រីថៃ Anutin នឹងពិភាក្ស |
-| ✅ | radar | r11f0becf54 (EN) | story card · PM Anwar and Thai PM Anutin to Discuss Bilateral Relations,  |
-| ✅ | radar | r18fab55f13 | story card · ក្រុមហ៊ុន TransNusa បើកផ្លូវហោះហើរផ្ទាល់រវាងបាលី និងដាវីន តភ |
-| ✅ | radar | r18fab55f13 (EN) | story card · TransNusa Launches Direct Bali-Darwin Route Connecting Austr |
-| ✅ | radar | rc3f0dc5bac | story card · សេវាធនាគារតាមទូរស័ព្ទដៃរបស់ Standard Chartered Singapore បាន |
-| ✅ | radar | rc3f0dc5bac (EN) | story card · Standard Chartered Singapore&#39;s Mobile Service Resumes Wh |
-| ✅ | radar | r0e2887df56 | story card · លោកជំទាវបណ្ឌិត ពេជ ចន្ទមុន្នី ហ៊ុន ម៉ាណែត អញ្ជើញបើកពិព័រណ៍ « |
-| ✅ | radar | r0e2887df56 (EN) | story card · Lok Chumteav Dr. Pich Chanmony Hun Manet Opens &#39;Khmer We |
-| ✅ | radar | r1342d4eda6 | story card · លោកជំទាវបណ្ឌិត ពេជ ចន្ទមុន្នី ហ៊ុនម៉ាណែត អញ្ជើញជាអធិបតីក្នុង |
-| ✅ | radar | r1342d4eda6 (EN) | story card · Lok Chumteav Dr. Pich Chanmony Hun Manet Presides Over Natio |
-| ✅ | radar | r41d1e4d234 | story card · ការវាយប្រហារតាមសាយប័របានធ្វើឱ្យក្រុមហ៊ុន LG Energy Solution  |
-| ✅ | radar | r41d1e4d234 (EN) | story card · Cyberattack Forces Battery Maker LG Energy Solution to Suspe |
-| ✅ | radar | rd2becd6b31 | story card · អាស៊ានត្រូវតែបង្វែរសេចក្តីប្រកាសទៅជាភាពធន់ក្នុងតំបន់ |
-| ✅ | radar | rd2becd6b31 (EN) | story card · ASEAN Must Turn Declarations into Regional Resilience |
-| ✅ | radar | r3ab9c9873e | story card · ប្រេសិតម៉ាឡេស៊ីជំរុញតំបន់ Clark ជាមជ្ឈមណ្ឌលវិនិយោគ និងបច្ចេក |
-| ✅ | radar | r3ab9c9873e (EN) | story card · Malaysian Envoy Pitches Clark as ASEAN Investment and Tech H |
-| ✅ | radar | r1b804cd129 | story card · អាស៊ាន និងប្រទេសនៅតំបន់ឆកសមុទ្រ ត្រូវការការចែករំលែកព័ត៌មានឱ្ |
-| ✅ | radar | r1b804cd129 (EN) | story card · ASEAN and Gulf Nations Need Early Information Sharing on Ene |
-| ✅ | radar | ra57e5ecd78 | story card · ម៉ាឡេស៊ី និងសិង្ហបុរី សម្រេចបានព្រាងចុងក្រោយនៃផែនការមេ JS-SE |
-| ✅ | radar | ra57e5ecd78 (EN) | story card · Malaysia and Singapore Finalise Final Draft of JS-SEZ Master |
-| ✅ | radar | re0b2fe79fc | story card · កូរ៉េខាងត្បូង និង អាស៊ាន បើកកិច្ចពិភាក្សាលើកកម្ពស់ FTA ជុំទី |
-| ✅ | radar | re0b2fe79fc (EN) | story card · South Korea and ASEAN Launch Third Round of FTA Upgrade Talk |
-| ✅ | radar | r9e3c2a87c3 | story card · អូម៉ង់ និងសិង្ហបុរី ចុះហត្ថលេខាលើផែនទីបង្ហាញផ្លូវសេដ្ឋកិច្ចឌ |
-| ✅ | radar | r9e3c2a87c3 (EN) | story card · Oman and Singapore Sign Digital Economy Roadmap and Six MoUs |
-| ✅ | radar | r88374ea0b1 | story card · ពិធីបុណ្យ Hue Festival នឹងឈានដល់កម្រិតថ្មី ខណៈទីក្រុងស្វែងរក |
-| ✅ | radar | r88374ea0b1 (EN) | story card · Hue Festival Aiming for New Heights as City Seeks &#39;ASEAN |
-| ✅ | radar | r4db059bda3 | story card · ត្រីគល់រាំងទម្ងន់ ១០២ គីឡូក្រាមបំបែកកំណត់ត្រា ត្រូវបានលែងចូល |
-| ✅ | radar | r4db059bda3 (EN) | story card · Record-breaking 102kg giant barb released into Tonle Sap to  |
-| ✅ | radar | r5c1801639c | story card · សារអបអរសាទររបស់សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត អំពីការចុះបញ្ជី |
-| ✅ | radar | r5c1801639c (EN) | story card · Special Message from Samdech Moha Borvor Thipadei Hun Manet  |
-| ✅ | radar | r10d5f4bc1f | story card · ឡានហោះរបស់ក្រុមហ៊ុន XPeng AeroHT បង្ហាញខ្លួនជាលើកដំបូងនៅអាស៊ |
-| ✅ | radar | r10d5f4bc1f (EN) | story card · XPeng AeroHT&#39;s Flying Car Makes Southeast Asia Debut in  |
-| ✅ | radar | r24216d008a | story card · ជើងហោះហើរពាណិជ្ជកម្មវែងជាងគេបំផុតលើពិភពលោកចំណាយពេល 19 ម៉ោង |
-| ✅ | radar | r24216d008a (EN) | story card · World&#39;s Longest Commercial Flight Takes 19 Hours |
-| ✅ | radar | rc25fd97b9b | story card · គណៈប្រតិភូអាស៊ានបំពេញទស្សនកិច្ចនៅរដ្ឋ West Bengal ដើម្បីស្វែ |
-| ✅ | radar | rc25fd97b9b (EN) | story card · ASEAN Delegation Visits West Bengal to Explore Trade, Invest |
-| ✅ | radar | reb1b77196a | story card · ការនាំចេញផ្លែឈើ និងបន្លែរបស់វៀតណាម កើនឡើងលើស $9.34 billion |
-| ✅ | radar | reb1b77196a (EN) | story card · Vietnam&#39;s Fruit and Vegetable Exports Exceed $9.34 Billi |
-| ✅ | radar | r3aef80a055 | story card · អតីតពលករ និងយុវជន ទទួលបានឱកាសការងារជាង ២ពាន់កន្លែង ពីក្រុមហ៊ |
-| ✅ | radar | r3aef80a055 (EN) | story card · Former Migrant Workers and Youth Receive Over 2 Thousand Job |
 | ✅ | Bang Sport Daily | bsd-20261208-svay-hanoi | story card · ធ្លាក់ចេញពីអាស៊ី តែនៅមានភារកិច្ចក្នុងពានអាស៊ាន៖ ហេតុអ្វីការប |
 | ✅ | Bang Sport Daily | bsd-20261208-svay-hanoi (EN) | story card · Out of Asia, still in ASEAN: why Thursday in Hanoi matters f |
 | ✅ | Bang Sport Daily | bsd-20261206-crown-svay | story card · ឆ្លងវគ្គនៅអាស៊ី តែលំបាកក្នុងលីគ៖ ហេតុអ្វីភ្នំពេញក្រោន និងព្រ |
 | ✅ | Bang Sport Daily | bsd-20261206-crown-svay (EN) | story card · Through in Asia, struggling at home: why Phnom Penh Crown an |
+| ✅ | reader post | u237 | uploaded photo |
+| ✅ | reader post | u236 | uploaded photo |
+| ✅ | reader post | u234 | uploaded photo |
+| ✅ | reader post | u233 | uploaded photo |
+| ✅ | reader post | u232 | uploaded photo |
+| ✅ | reader post | u231 | uploaded photo |
+| ✅ | reader post | u230 | uploaded photo |
+| ✅ | reader post | u229 | uploaded photo |
+| ✅ | reader post | u228 | uploaded photo |
+| ✅ | reader post | u227 | uploaded photo |
+| ✅ | reader post | u226 | uploaded photo |
+| ✅ | reader post | u224 | uploaded photo |
+| ✅ | reader post | u222 | uploaded photo |
+| ✅ | reader post | u221 | uploaded photo |
+| ✅ | reader post | u220 | uploaded photo |
+| ✅ | reader post | u219 | uploaded photo |
+| ✅ | reader post | u218 | uploaded photo |
+| ✅ | reader post | u217 | uploaded photo |
+| ✅ | reader post | u216 | uploaded photo |
+| ✅ | reader post | u215 | uploaded photo |
+| ✅ | reader post | u211 | uploaded photo |
+| ✅ | reader post | u209 | uploaded photo |
+| ✅ | reader post | u207 | uploaded photo |
+| ✅ | reader post | u205 | uploaded photo |
+| ✅ | reader post | u202 | uploaded photo |
+| ✅ | reader post | u201 | uploaded photo |
+| ✅ | reader post | u200 | uploaded photo |
+| ✅ | reader post | u199 | uploaded photo |
+| ✅ | reader post | u198 | uploaded photo |
+| ✅ | reader post | u197 | uploaded photo |
+| ✅ | reader post | u196 | uploaded photo |
+| ✅ | reader post | u195 | uploaded photo |
+| ✅ | reader post | u194 | uploaded photo |
+| ✅ | reader post | u191 | uploaded photo |
+| ✅ | reader post | u190 | uploaded photo |
+| ✅ | reader post | u189 | uploaded photo |
+| ✅ | reader post | u188 | uploaded photo |
+| ✅ | reader post | u187 | uploaded photo |
+| ✅ | reader post | u186 | uploaded photo |
+| ✅ | reader post | u185 | uploaded photo |
+| ✅ | reader post | u184 | uploaded photo |
+| ✅ | reader post | u183 | uploaded photo |
+| ✅ | reader post | u182 | uploaded photo |
+| ✅ | reader post | u181 | uploaded photo |
+| ✅ | reader post | u180 | uploaded photo |
+| ✅ | reader post | u179 | uploaded photo |
+| ✅ | reader post | u178 | uploaded photo |
+| ✅ | reader post | u177 | uploaded photo |
+| ✅ | reader post | u176 | uploaded photo |
+| ✅ | reader post | u175 | uploaded photo |
+| ✅ | reader post | u174 | uploaded photo |
+| ✅ | reader post | u173 | uploaded photo |
+| ✅ | reader post | u172 | uploaded photo |
+| ✅ | reader post | u170 | uploaded photo |
+| ✅ | reader post | u169 | uploaded photo |
+| ✅ | reader post | u168 | uploaded photo |
+| ✅ | reader post | u167 | uploaded photo |
+| ✅ | reader post | u166 | uploaded photo |
+| ✅ | reader post | u165 | uploaded photo |
+| ✅ | reader post | u164 | uploaded photo |
+| ✅ | reader post | u163 | uploaded photo |
+| ✅ | reader post | u162 | uploaded photo |
+| ✅ | reader post | u161 | uploaded photo |
+| ✅ | reader post | u159 | uploaded photo |
+| ✅ | reader post | u158 | uploaded photo |
+| ✅ | reader post | u157 | uploaded photo |
+| ✅ | reader post | u155 | uploaded photo |
+| ✅ | reader post | u154 | uploaded photo |
+| ✅ | reader post | u153 | uploaded photo |
+| ✅ | reader post | u152 | uploaded photo |
+| ✅ | reader post | u151 | uploaded photo |
+| ✅ | reader post | u150 | uploaded photo |
 | ✅ | reader post | u148 | uploaded photo |
 | ✅ | reader post | u147 | uploaded photo |
 | ✅ | reader post | u146 | uploaded photo |
