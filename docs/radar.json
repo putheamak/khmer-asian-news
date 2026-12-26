@@ -1,6 +1,61 @@
 {
-  "updated": "2026-12-26T07:48:56+00:00",
+  "updated": "2026-12-26T11:48:50+00:00",
   "stories": [
+    {
+      "key": "6ce1aae932",
+      "lang": "en",
+      "title": "South Korea begins work on nuclear-powered submarine, seeks US fuel",
+      "outlets": 2,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-26T19:25:08+00:00",
+      "first": "2026-12-26T19:25:08+00:00",
+      "refs": [
+        {
+          "source": "Inquirer – Global Nation",
+          "title": "South Korea begins work on nuclear-powered submarine, seeks US fuel",
+          "link": "https://globalnation.inquirer.net/353883/south-korea-begins-work-on-nuclear-powered-submarine-seeks-us-fuel",
+          "snip": "SEOUL, South Korea — South Korean President Lee Jae Myung said Saturday the country has begun preparations to build its first nuclear-powered submarine but acknowledged that the key issue of securing nuclear fuel from…"
+        },
+        {
+          "source": "Straits Times – Asia",
+          "title": "South Korea to begin work on nuclear-powered submarine, seeks US fuel",
+          "link": "https://www.straitstimes.com/asia/east-asia/south-korea-to-begin-work-on-nuclear-powered-submarine-seeks-us-fuel",
+          "snip": "South Korea decided to launch the submarine project to bolster its naval defence against North Korea."
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": true,
+      "bg_km": "នាវាមុជទឹកដើរដោយថាមពលបរមាណូ គឺជាប្រភេទទូកចម្បាំងដែលប្រើប្រាស់រ៉េអាទ័រណយក្លេអ៊ែរដើម្បីដំណើរការ។",
+      "bg_en": "A nuclear-powered submarine is a naval vessel that uses an onboard nuclear reactor for propulsion.",
+      "title_km": "កូរ៉េខាងត្បូងចាប់ផ្តើមការងារលើនាវាមុជទឹកដើរដោយថាមពលបរមាណូដំបូង និងស្វែងរកឥន្ធនៈពីអាមេរិក",
+      "title_en": "South Korea Begins Work on First Nuclear-Powered Submarine, Seeks US Fuel",
+      "brief_km": "ប្រធានាធិបតីកូរ៉េខាងត្បូង លោក Lee Jae Myung បានថ្លែងនៅថ្ងៃសៅរ៍ថា ប្រទេសរបស់លោកបានចាប់ផ្តើមការរៀបចំដើម្បីសាងសង់នាវាមុជទឹកដើរដោយថាមពលបរមាណូដំបូងបង្អស់របស់ខ្លួន។ នាវាមុជទឹកដើរដោយថាមពលបរមាណូ គឺជាប្រភេទទូកចម្បាំងដែលប្រើប្រាស់រ៉េអាទ័រណយក្លេអ៊ែរដើម្បីដំណើរការ។ កូរ៉េខាងត្បូងបានសម្រេចចិត្តចាប់ផ្តើមគម្រោងនាវាមុជទឹកនេះ ដើម្បីពង្រឹងការការពារជើងទឹករបស់ខ្លួនទល់នឹងកូរ៉េខាងជើង។ ទោះជាយ៉ាងណាក៏ដោយ លោក Lee បានទទួលស្គាល់ថា បញ្ហាសំខាន់នៃការទទួលបានឥន្ធនៈណយក្លេអ៊ែរពីសហរដ្ឋអាមេរិក នៅមិនទាន់ដោះស្រាយបាននៅឡើយទេ។",
+      "brief_en": "South Korean President Lee Jae Myung stated on Saturday that the country has begun preparations to build its first nuclear-powered submarine. A nuclear-powered submarine is a naval vessel that uses an onboard nuclear reactor for propulsion. South Korea decided to launch the submarine project to bolster its naval defence against North Korea. However, President Lee acknowledged that the key issue of securing nuclear fuel from the United States remains unresolved.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "military submarine",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1759687448389-757d021525d0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Nnx8bWlsaXRhcnklMjBzdWJtYXJpbmV8ZW58MXwwfHx8MTc5ODI4NjAwOHww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-large-submarine-docked-in-the-water-1D9y2b_M-qE?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Belov Sergey",
+        "author_page": "https://unsplash.com/@belov7043?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "A large submarine docked in the water",
+        "kind": "topic",
+        "words": "military submarine",
+        "v": 5
+      },
+      "published": "2026-12-26T11:48:50+00:00"
+    },
     {
       "key": "80d939c68f",
       "lang": "en",
@@ -31,17 +86,6 @@
       "media": [],
       "region": "asia",
       "global": true,
-      "bg_km": "ទីភ្នាក់ងារគយកូរ៉េខាងត្បូង គឺជាស្ថាប័នរដ្ឋាភិបាលដែលទទួលខុសត្រូវលើការគ្រប់គ្រងនីតិវិធីគយ និងការត្រួតពិនិត្យទំនិញឆ្លងកាត់ព្រំដែននៅកូរ៉េខាងត្បូង។",
-      "bg_en": "The Korea Customs Service is the government agency responsible for managing customs procedures and border trade monitoring in South Korea.",
-      "title_km": "ការវាយប្រហារតាមអ៊ីនធឺណិតលើគេហទំព័រគយកូរ៉េខាងត្បូង អាចធ្វើឱ្យលេចធ្លាយទិន្នន័យរបស់អ្នកធ្វើដំណើរ ៨៦០,០០០ នាក់",
-      "title_en": "South Korea Customs Website Cyberattack May Have Exposed Data of 860,000 Travellers",
-      "brief_km": "ទីភ្នាក់ងារគយកូរ៉េខាងត្បូង បានថ្លែងកាលពីថ្ងៃសុក្រថា ការវាយប្រហារតាមអ៊ីនធឺណិតដែលគេសង្ស័យថាប្រើប្រាស់បញ្ញាសិប្បនិម្មិត (AI) អាចធ្វើឱ្យលេចធ្លាយទិន្នន័យផ្ទាល់ខ្លួនរបស់អ្នកប្រើប្រាស់ប្រមាណ ៨៦០,០០០ នាក់។ ទីភ្នាក់ងារគយកូរ៉េខាងត្បូង គឺជាស្ថាប័នរដ្ឋាភិបាលដែលទទួលខុសត្រូវលើការគ្រប់គ្រងនីតិវិធីគយ និងការត្រួតពិនិត្យទំនិញឆ្លងកាត់ព្រំដែននៅកូរ៉េខាងត្បូង។ ស្ថាប័ននេះបានរកឃើញការចូលប្រើប្រាស់ដោយសង្ស័យនៅលើគេហទំព័រប្រកាសគយសម្រាប់ការធ្វើដំណើរតាមអ៊ីនធឺណិតរបស់ខ្លួន។ ការលួចចូលប្រព័ន្ធដែលគេសង្ស័យនេះ បានកើតឡើងចំពេលមានរលកនៃការវាយប្រហារតាមអ៊ីនធឺណិតនៅក្នុងប្រទេសកូរ៉េខាងត្បូង ក្នុងប៉ុន្មានខែកន្លងទៅនេះ។",
-      "brief_en": "The Korea Customs Service said on Friday that a suspected cyberattack powered by artificial intelligence may have exposed the personal information of around 860,000 users. The Korea Customs Service is the government agency responsible for managing customs procedures and border trade monitoring in South Korea. The agency detected suspicious access on its online travel customs declaration website. The suspected hacking incident comes amid a wave of cyberattacks reported in South Korea in recent months.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "computer server security",
-      "photo_tried": 5,
       "photo": {
         "src": "https://images.unsplash.com/photo-1614064548237-096f735f344f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8M3x8Y29tcHV0ZXIlMjBzZXJ2ZXIlMjBzZWN1cml0eXxlbnwxfDB8fHwxNzk4MjcxOTc0fDA&ixlib=rb-4.1.0&q=80&w=1080",
         "page": "https://unsplash.com/photos/padlock-on-laptop-with-light-trails-C5pXRFEjq3w?utm_source=khmer_asian_news&utm_medium=referral",
@@ -55,7 +99,53 @@
         "words": "computer server security",
         "v": 5
       },
+      "photo_words": "computer server security",
+      "photo_tried": 5,
+      "title_km": "ការវាយប្រហារតាមអ៊ីនធឺណិតលើគេហទំព័រគយកូរ៉េខាងត្បូង អាចធ្វើឱ្យលេចធ្លាយទិន្នន័យរបស់អ្នកធ្វើដំណើរ ៨៦០,០០០ នាក់",
+      "title_en": "South Korea Customs Website Cyberattack May Have Exposed Data of 860,000 Travellers",
+      "brief_km": "ទីភ្នាក់ងារគយកូរ៉េខាងត្បូង បានថ្លែងកាលពីថ្ងៃសុក្រថា ការវាយប្រហារតាមអ៊ីនធឺណិតដែលគេសង្ស័យថាប្រើប្រាស់បញ្ញាសិប្បនិម្មិត (AI) អាចធ្វើឱ្យលេចធ្លាយទិន្នន័យផ្ទាល់ខ្លួនរបស់អ្នកប្រើប្រាស់ប្រមាណ ៨៦០,០០០ នាក់។ ទីភ្នាក់ងារគយកូរ៉េខាងត្បូង គឺជាស្ថាប័នរដ្ឋាភិបាលដែលទទួលខុសត្រូវលើការគ្រប់គ្រងនីតិវិធីគយ និងការត្រួតពិនិត្យទំនិញឆ្លងកាត់ព្រំដែននៅកូរ៉េខាងត្បូង។ ស្ថាប័ននេះបានរកឃើញការចូលប្រើប្រាស់ដោយសង្ស័យនៅលើគេហទំព័រប្រកាសគយសម្រាប់ការធ្វើដំណើរតាមអ៊ីនធឺណិតរបស់ខ្លួន។ ការលួចចូលប្រព័ន្ធដែលគេសង្ស័យនេះ បានកើតឡើងចំពេលមានរលកនៃការវាយប្រហារតាមអ៊ីនធឺណិតនៅក្នុងប្រទេសកូរ៉េខាងត្បូង ក្នុងប៉ុន្មានខែកន្លងទៅនេះ។",
+      "brief_en": "The Korea Customs Service said on Friday that a suspected cyberattack powered by artificial intelligence may have exposed the personal information of around 860,000 users. The Korea Customs Service is the government agency responsible for managing customs procedures and border trade monitoring in South Korea. The agency detected suspicious access on its online travel customs declaration website. The suspected hacking incident comes amid a wave of cyberattacks reported in South Korea in recent months.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
       "published": "2026-12-26T07:48:56+00:00"
+    },
+    {
+      "key": "0b4d59bae8",
+      "lang": "en",
+      "title": "China reports 478 Myawaddy scam arrests in December 25 update",
+      "outlets": 2,
+      "topics": [
+        "useful"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-26T09:01:00+00:00",
+      "first": "2026-12-26T09:01:00+00:00",
+      "refs": [
+        {
+          "source": "The Star",
+          "title": "China reports 478 Myawaddy scam arrests in December 25 update",
+          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNVkFaSlhJbGtrOHZTa3QxblFZQjhuTmhFQjFRQVN0aURSbHpOODVsVHc2N0NKNUx5Q29VWjFjR25fclVxU01QbU5xZGM1dFNDS2xNUEJOSXBINzgyd0lxT0N3aDFjZ3pVYUdMdFJxNXFteE55a0RRd2NLU1hOUlpRZ0Z3anVqRVM1ZF9Jb0RhbGVld2tkOE5QWkFxelBabDlkQWtUeHFQT0llVkE1cURoSlhUcW9NXzBzUGVhVUc2NGM1UQ?oc=5"
+        },
+        {
+          "source": "Nation Thailand",
+          "title": "China reports 478 Myawaddy scam arrests in Dec 25 update",
+          "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBJdEZRRlVNaWpzbmc4emQ3REVfbVhDbk9iU1cwemlfSWQzR2RucTFKR3hSRzVxLUp1VURfWFhjcFNuM3pseWxzMDQ0b3hPYWdxX1hqMFFhTXROQ0RkZ2h5cjB3?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": true,
+      "title_km": "ប្រទេសចិនរាយការណ៍ពីការចាប់ខ្លួនជនសង្ស័យឆបោកចំនួន ៤៧៨ នាក់នៅ Myawaddy ក្នុងបច្ចុប្បន្នភាពថ្ងៃទី២៥ ខែធ្នូ",
+      "title_en": "China Reports 478 Scam Arrests in Myawaddy in Dec 25 Update",
+      "brief_km": "ប្រទេសចិនបានរាយការណ៍ថា មនុស្សចំនួន ៤៧៨ នាក់ត្រូវបានចាប់ខ្លួននៅ Myawaddy (ក្រុងមួយក្នុងប្រទេសភូមា)។ ការចាប់ខ្លួនទាំងនេះត្រូវបានធ្វើឡើងពាក់ព័ន្ធនឹងសកម្មភាពឆបោក។ ប្រទេសចិនបានផ្ដល់បច្ចុប្បន្នភាពព័ត៌មាននេះកាលពីថ្ងៃទី២៥ ខែធ្នូ។",
+      "brief_en": "China reported that 478 people were arrested in Myawaddy (a town in Myanmar). The arrests were made in connection with scam operations. China provided this update on December 25.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_tried": 5,
+      "published": "2026-12-26T11:48:50+00:00"
     },
     {
       "key": "45baf8d6c8",
@@ -96,6 +186,65 @@
       "published": "2026-12-26T07:48:56+00:00"
     },
     {
+      "key": "cd43ad0b7c",
+      "lang": "en",
+      "title": "124 Bangladeshis arrested in Cambodia over online scams",
+      "outlets": 5,
+      "topics": [
+        "useful"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "official": false,
+      "latest": "2026-12-26T08:03:30+00:00",
+      "first": "2026-12-25T07:19:25+00:00",
+      "refs": [
+        {
+          "source": "New Age BD",
+          "title": "124 Bangladeshis arrested in Cambodia over online scams",
+          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOX3dRQUhqcG1WMUtsR19YS2lqb01WalZzT2pkcjVIekc1bUtXY0VLR2hWanFXN3Q1S3d5SnhYYnY5U0Q1NkhoN0pkVGtBZ2JKdU53RnhyZkR6MEJlLVNoRHFyVjlTT1ltZGRGUDBYd0ozTS1FTlRaTnFCVjNOTkw1WlVNUHJuN1NRN1U2RFlILUJLdy1iaEJremlsNTQ0Rm9SclpZ?oc=5"
+        },
+        {
+          "source": "Nation Thailand",
+          "title": "Cambodia raids 1,018 online scam sites and arrests 32,650 suspects",
+          "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1FdWhDbzFOWkZWRHZISkJrOWJaQ3BiYVlLanZJUzRTd3ZCRHdCZ1B4TjYxcGh2YjE2YTVPN3hMYlY0cWFmYmFKQUNBbTNwcmM3dFJXdkEzal96X2stSlJF?oc=5"
+        },
+        {
+          "source": "The Business Standard",
+          "title": "67 Bangladeshis arrested in Cambodian raid on suspected online scam operation",
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQNGJ0VjdmUXR4bTQ5ejhfTmpxRVpXTDNIOUxlenVYTzRkWi15NWxrVXZQMmFtNDBhOF94VDk4d3ZPTFJIYkk1UWpfcXpSbzJYUi1uNXRJR2NwUTFVQm1MbmhScmk5dEZkLWYzU1dUZUZNMWZFWUN2MGp6d0xrOURwM0FqWHpWYkFmWk1Fb25SUloyaGRZZzBvakpVVTZLTTlDS1JKeElNQXphZ3NMSVp6UlFGME1UM0JlakhqSg?oc=5"
+        },
+        {
+          "source": "Khmer Times",
+          "title": "Authorities raid suspected online scam operation, arrest 76 foreign nationals in Chamkar Mon district",
+          "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPX05sZGpFR1c1VU5vY0cxTWdYN1RYWmVkWkp3TG4zN0FvVklySHRQakpYUkE0d190anFkSGdaMzRrcE1STklMUG9yODdrZzVxV1BKbGF5TU5ENEc2Ry1vQ1FrYUYtR2xMTG4xdGpEZU9UbnBBRlAwZDk3QU9KWVIxZ0djQmlGdDQ4N2V6dXJKWlZpdTNJTDBzY01VdXExeTdHbEw4N0RyUjlJQ2lLTDZtbzZIVnZJNTd5dEx3a01sdXc0MTJJTHFCVEdJSHNOZVFsTHN2WVJvOA?oc=5"
+        },
+        {
+          "source": "Free Malaysia Today",
+          "title": "Cambodia raids 1,018 online scam sites, arrests 32,650 suspects",
+          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPZEtENzVZa1B6WEFKYndSTlNBSWpJYjJuckl3MEEweXJjaDVNUkNjTDJTVTkybDRLRGR3UHVkWmZWN2l4RUNpQ2x3bWVsSTUtM3FXdHRSZDBLZnlKNVVBaENnMGVpR0lFdnVqeXFmdkRHUmdNRERDYUVYa3ZJQnI3Q3FlcUc2TWU1U29FRFhsMGRBM1hXZmw5dnd5dzY5VnY0ZGdSYUVnWkxkMzdta3IzYTBtY3o1a3VuaWlsczUzVQ?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "cambodia",
+      "global": false,
+      "merged": [
+        "58cd30eb4d",
+        "5ef059ec87"
+      ],
+      "photo_words": "none",
+      "photo_tried": 5,
+      "title_km": "អាជ្ញាធរកម្ពុជាបង្រ្កាបទីតាំងឆបោកតាមប្រព័ន្ធអ៊ីនធឺណិត និងឃាត់ខ្លួនជនបរទេសជាច្រើននាក់",
+      "title_en": "Cambodian Authorities Raid Online Scam Operations, Arrest Foreign Suspects",
+      "brief_km": "យោងតាមកាសែត Khmer Times អាជ្ញាធរបានចុះបង្ក្រាបទីតាំងសង្ស័យប្រតិបត្តិការឆបោកតាមប្រព័ន្ធអ៊ីនធឺណិតនៅក្នុងខណ្ឌចំការមន និងបានឃាត់ខ្លួនជនបរទេសចំនួន ៧៦ នាក់។ កាសែត The Business Standard បានរាយការណ៍ថា ជនជាតិបង់ក្លាដែសចំនួន ៦៧ នាក់ ត្រូវបានចាប់ខ្លួននៅក្នុងប្រតិបត្តិការបង្ក្រាបរបស់កម្ពុជាលើទីតាំងសង្ស័យឆបោកតាមប្រព័ន្ធអ៊ីនធឺណិត។ ដោយឡែក កាសែត Free Malaysia Today បានរាយការណ៍ថា កម្ពុជាបានចុះបង្ក្រាបទីតាំងឆបោកតាមប្រព័ន្ធអ៊ីនធឺណិតចំនួន ១,០១៨ កន្លែង និងបានឃាត់ខ្លួនជនសង្ស័យចំនួន ៣២,៦៥០ នាក់។",
+      "brief_en": "According to Khmer Times, authorities raided a suspected online scam operation in Chamkar Mon district and arrested 76 foreign nationals. The Business Standard reported that 67 Bangladeshis were arrested during a Cambodian raid on a suspected online scam operation. Meanwhile, Free Malaysia Today reported that Cambodia has raided 1,018 online scam sites and arrested 32,650 suspects.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-25T07:48:56+00:00"
+    },
+    {
       "key": "eff79b692c",
       "lang": "km",
       "title": "នាវាទេសចរណ៍ប្រណីត SEABOURN ENCORE ដឹកភ្ញៀវអន្តរជាតិ ៥៨០នាក់ ចូលចតកំពង់ផែក្រុងព្រះសីហនុ នៅចុងឆ្នាំ២០២៦",
@@ -134,8 +283,7 @@
       ],
       "region": "cambodia",
       "global": false,
-      "bg_km": "កំពង់ផែស្វយ័តក្រុងព្រះសីហនុ គឺជាកំពង់ផែសមុទ្រទឹកជ្រៅចម្បងរបស់កម្ពុជា។",
-      "bg_en": "The Sihanoukville Autonomous Port is Cambodia's main deep-sea port.",
+      "photo_words": "cruise ship",
       "title_km": "នាវាទេសចរណ៍ប្រណីត SEABOURN ENCORE ដឹកភ្ញៀវអន្តរជាតិ ៥៨០ នាក់ចូលចតនៅកំពង់ផែស្វយ័តក្រុងព្រះសីហនុ",
       "title_en": "Luxury Cruise Ship SEABOURN ENCORE Docks at Sihanoukville Autonomous Port with 580 Passengers",
       "brief_km": "នាវាទេសចរណ៍ប្រណីត SEABOURN ENCORE បានចូលចតនៅកំពង់ផែស្វយ័តក្រុងព្រះសីហនុ។ កំពង់ផែស្វយ័តក្រុងព្រះសីហនុ គឺជាកំពង់ផែសមុទ្រទឹកជ្រៅចម្បងរបស់កម្ពុជា។ នាវានេះបានធ្វើដំណើរមកដល់នៅចុងឆ្នាំ២០២៦។ នាវាទេសចរណ៍នេះបានដឹកនាំភ្ញៀវទេសចរអន្តរជាតិចំនួន ៥៨០ នាក់។",
@@ -143,67 +291,7 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "photo_words": "cruise ship",
       "published": "2026-12-26T07:48:56+00:00"
-    },
-    {
-      "key": "cd43ad0b7c",
-      "lang": "en",
-      "title": "Cambodia raids 1,018 online scam sites and arrests 32,650 suspects",
-      "outlets": 5,
-      "topics": [
-        "useful"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "official": false,
-      "latest": "2026-12-26T02:20:00+00:00",
-      "first": "2026-12-25T07:19:25+00:00",
-      "refs": [
-        {
-          "source": "Nation Thailand",
-          "title": "Cambodia raids 1,018 online scam sites and arrests 32,650 suspects",
-          "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1FdWhDbzFOWkZWRHZISkJrOWJaQ3BiYVlLanZJUzRTd3ZCRHdCZ1B4TjYxcGh2YjE2YTVPN3hMYlY0cWFmYmFKQUNBbTNwcmM3dFJXdkEzal96X2stSlJF?oc=5"
-        },
-        {
-          "source": "New Age BD",
-          "title": "124 Bangladeshis arrested in Cambodia over online scams",
-          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOX3dRQUhqcG1WMUtsR19YS2lqb01WalZzT2pkcjVIekc1bUtXY0VLR2hWanFXN3Q1S3d5SnhYYnY5U0Q1NkhoN0pkVGtBZ2JKdU53RnhyZkR6MEJlLVNoRHFyVjlTT1ltZGRGUDBYd0ozTS1FTlRaTnFCVjNOTkw1WlVNUHJuN1NRN1U2RFlILUJLdy1iaEJremlsNTQ0Rm9SclpZ?oc=5"
-        },
-        {
-          "source": "The Business Standard",
-          "title": "67 Bangladeshis arrested in Cambodian raid on suspected online scam operation",
-          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQNGJ0VjdmUXR4bTQ5ejhfTmpxRVpXTDNIOUxlenVYTzRkWi15NWxrVXZQMmFtNDBhOF94VDk4d3ZPTFJIYkk1UWpfcXpSbzJYUi1uNXRJR2NwUTFVQm1MbmhScmk5dEZkLWYzU1dUZUZNMWZFWUN2MGp6d0xrOURwM0FqWHpWYkFmWk1Fb25SUloyaGRZZzBvakpVVTZLTTlDS1JKeElNQXphZ3NMSVp6UlFGME1UM0JlakhqSg?oc=5"
-        },
-        {
-          "source": "Khmer Times",
-          "title": "Authorities raid suspected online scam operation, arrest 76 foreign nationals in Chamkar Mon district",
-          "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPX05sZGpFR1c1VU5vY0cxTWdYN1RYWmVkWkp3TG4zN0FvVklySHRQakpYUkE0d190anFkSGdaMzRrcE1STklMUG9yODdrZzVxV1BKbGF5TU5ENEc2Ry1vQ1FrYUYtR2xMTG4xdGpEZU9UbnBBRlAwZDk3QU9KWVIxZ0djQmlGdDQ4N2V6dXJKWlZpdTNJTDBzY01VdXExeTdHbEw4N0RyUjlJQ2lLTDZtbzZIVnZJNTd5dEx3a01sdXc0MTJJTHFCVEdJSHNOZVFsTHN2WVJvOA?oc=5"
-        },
-        {
-          "source": "Free Malaysia Today",
-          "title": "Cambodia raids 1,018 online scam sites, arrests 32,650 suspects",
-          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPZEtENzVZa1B6WEFKYndSTlNBSWpJYjJuckl3MEEweXJjaDVNUkNjTDJTVTkybDRLRGR3UHVkWmZWN2l4RUNpQ2x3bWVsSTUtM3FXdHRSZDBLZnlKNVVBaENnMGVpR0lFdnVqeXFmdkRHUmdNRERDYUVYa3ZJQnI3Q3FlcUc2TWU1U29FRFhsMGRBM1hXZmw5dnd5dzY5VnY0ZGdSYUVnWkxkMzdta3IzYTBtY3o1a3VuaWlsczUzVQ?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "cambodia",
-      "global": false,
-      "merged": [
-        "58cd30eb4d",
-        "5ef059ec87"
-      ],
-      "photo_words": "none",
-      "photo_tried": 5,
-      "title_km": "អាជ្ញាធរកម្ពុជាបង្រ្កាបទីតាំងឆបោកតាមប្រព័ន្ធអ៊ីនធឺណិត និងឃាត់ខ្លួនជនបរទេសជាច្រើននាក់",
-      "title_en": "Cambodian Authorities Raid Online Scam Operations, Arrest Foreign Suspects",
-      "brief_km": "យោងតាមកាសែត Khmer Times អាជ្ញាធរបានចុះបង្ក្រាបទីតាំងសង្ស័យប្រតិបត្តិការឆបោកតាមប្រព័ន្ធអ៊ីនធឺណិតនៅក្នុងខណ្ឌចំការមន និងបានឃាត់ខ្លួនជនបរទេសចំនួន ៧៦ នាក់។ កាសែត The Business Standard បានរាយការណ៍ថា ជនជាតិបង់ក្លាដែសចំនួន ៦៧ នាក់ ត្រូវបានចាប់ខ្លួននៅក្នុងប្រតិបត្តិការបង្ក្រាបរបស់កម្ពុជាលើទីតាំងសង្ស័យឆបោកតាមប្រព័ន្ធអ៊ីនធឺណិត។ ដោយឡែក កាសែត Free Malaysia Today បានរាយការណ៍ថា កម្ពុជាបានចុះបង្ក្រាបទីតាំងឆបោកតាមប្រព័ន្ធអ៊ីនធឺណិតចំនួន ១,០១៨ កន្លែង និងបានឃាត់ខ្លួនជនសង្ស័យចំនួន ៣២,៦៥០ នាក់។",
-      "brief_en": "According to Khmer Times, authorities raided a suspected online scam operation in Chamkar Mon district and arrested 76 foreign nationals. The Business Standard reported that 67 Bangladeshis were arrested during a Cambodian raid on a suspected online scam operation. Meanwhile, Free Malaysia Today reported that Cambodia has raided 1,018 online scam sites and arrested 32,650 suspects.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-25T07:48:56+00:00"
     },
     {
       "key": "27f98ef2d1",
@@ -352,8 +440,7 @@
         "useful"
       ],
       "countries": [
-        "thailand",
-        "myanmar"
+        "thailand"
       ],
       "official": false,
       "latest": "2026-12-25T14:44:26+00:00",
@@ -473,7 +560,7 @@
       "key": "ab08840565",
       "lang": "km",
       "title": "ARDB និង ធនាគារវឌ្ឍនៈ បង្កើតភាពជាដៃគូ ដើម្បីរួមចំណែកជំរុញការអភិវឌ្ឍវិស័យកសិកម្ម និងកំណើនសេដ្ឋកិច្ចកម្ពុជា",
-      "outlets": 2,
+      "outlets": 3,
       "topics": [
         "economy"
       ],
@@ -481,7 +568,7 @@
         "cambodia"
       ],
       "official": true,
-      "latest": "2026-12-25T12:53:20+00:00",
+      "latest": "2026-12-26T08:23:05+00:00",
       "first": "2026-12-25T12:53:20+00:00",
       "refs": [
         {
@@ -495,6 +582,12 @@
           "title": "ធនាគារអភិវឌ្ឍន៍ជនបទ និងកសិកម្ម (ARDB) និងធនាគារ វឌ្ឍនៈ បង្កើតភាពជាដៃគូ ដើម្បីរួមចំណែកជំរុញការអភិវឌ្ឍវិស័យកសិកម្ម និងកំណើនសេដ្ឋកិច្ចកម្ពុជាប្រកបដោយចីរភាព",
           "link": "https://t.me/TVKCambodia/144582",
           "snip": "អានអត្ថបទពេញ 🔗 JOIN TVK ﻿"
+        },
+        {
+          "source": "DAP News",
+          "title": "ធនាគារ ARDB និងធនាគារវឌ្ឍនៈ បង្កើតភាពជាដៃគូ ដើម្បីរួមចំណែកជំរុញកំណើន សេដ្ឋកិច្ចកម្ពុជា ប្រកបដោយចីរភាព",
+          "link": "https://dap-news.com/national/2026/12/26/657384/",
+          "snip": "ភ្នំពេញ ៖ លោកបណ្ឌិត កៅ ថាច ប្រតិភូរាជរដ្ឋាភិបាលទទួលបន្ទុកជាអគ្គនាយកធនាគារអភិវឌ្ឍន៍ជនបទ និងកសិកម្ម (ARDB) និងលោកបណ្ឌិត Anthony Chin Min Khong អគ្គនាយកធនាគារវឌ្ឍនៈ បានអញ្ជើញចូលរួមពិធីចុះហត្ថលេខា លើអនុស្សរណៈនៃការយោគយល់គ្នា…"
         }
       ],
       "media": [
@@ -517,7 +610,11 @@
       "checked": true,
       "check_v": 2,
       "photo_words": "agricultural banking partnership",
-      "published": "2026-12-25T23:48:52+00:00"
+      "published": "2026-12-25T23:48:52+00:00",
+      "merged": [
+        "e315502d3e"
+      ],
+      "updated": "2026-12-26T08:23:05+00:00"
     },
     {
       "key": "37dc7cd2a7",
@@ -944,7 +1041,7 @@
         "thailand"
       ],
       "official": false,
-      "latest": "2026-12-25T14:45:21+00:00",
+      "latest": "2026-12-25T10:55:00+00:00",
       "first": "2026-12-25T05:40:19+00:00",
       "refs": [
         {
@@ -997,7 +1094,7 @@
         "3f015cc3a7",
         "b59aef5ff6"
       ],
-      "updated": "2026-12-25T14:45:21+00:00",
+      "updated": "2026-12-25T10:55:00+00:00",
       "photo": {
         "src": "https://images.unsplash.com/photo-1606185540834-d6e7483ee1a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8Y2FyZ28lMjBwb3J0JTIwc2hpcHxlbnwxfDB8fHwxNzk4MTg1NDExfDA&ixlib=rb-4.1.0&q=80&w=1080",
         "page": "https://unsplash.com/photos/red-and-blue-cargo-ship-on-body-of-water-during-daytime-NndKt2kF1L4?utm_source=khmer_asian_news&utm_medium=referral",
@@ -1357,13 +1454,18 @@
       ],
       "countries": [],
       "official": false,
-      "latest": "2026-12-25T21:06:53+00:00",
+      "latest": "2026-12-24T23:04:26+00:00",
       "first": "2026-12-24T07:25:18+00:00",
       "refs": [
         {
           "source": "The Star",
           "title": "US, China agree to extend trade truce by six months",
           "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPZDRHeEJUTGZNam5vakR0eVkyZEtJdU93SDY5QUdoY0FPSEdXazVMQVZ5SWZhVF9EY1FSTzFUbVd3WU9hTTZXeGdPM3hsdGd6cXhKMDB4di11d3dfNC1tUktXNk9SNUpZc3dXWTZ3LTVlMnZxVWVCZVd1UEtTX0FWclI5SUltVzM1emZsTVFyRlZ3NHdYREF5UE5FR1E5YVRVVUxjVzZuclczQml0QkIxcA?oc=5"
+        },
+        {
+          "source": "Borneo Bulletin",
+          "title": "China, US agree to extend trade arrangements",
+          "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1lbmZYaHRocHluSlRzMnRaeXFYaDFSR2xoU0V0OHZLTFlwT1JYWVY4dEtrbVpOcWxRamhkSlhkUXhnVGFFTDZBUld4WVFiTmhVM2tzc3ozcnl6YmIwWkNDZ2JBRQ?oc=5"
         },
         {
           "source": "The Straits Times",
@@ -1392,11 +1494,6 @@
           "link": "https://www.youtube.com/watch?v=bhNc-CScelI"
         },
         {
-          "source": "Borneo Bulletin",
-          "title": "Asian markets mixed as trade truce offsets chip tensions",
-          "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQSWRaeEtDNzlLZm9zd01Ub3NNM0NEeXRKa0dnVzdZUHBtVjk3X2VEMHQycXJJV3RmcTRzeHFpQmxsUjNvTm1KNmQ5ZzFMVTE5ZXJGb2RlXzNRWGRnZEZiVlBDSm9VaGZCcnk0b0UxNUJvTGxBTHlPU0hJWVNuWFZ5YkpGQUVhdHBEUTdfNDBXRTk?oc=5"
-        },
-        {
           "source": "Yahoo Finance Singapore",
           "title": "Asian markets mixed as US-China trade truce offsets chip tensions",
           "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOSk9yRTN2aGI4VV96UWFsZGgwUy1FRmJlVzJaR3F3STl1emcxMVRlNGlqX3FlSWJiMkljOEVoYjBvYmY3YVRwSW10ZDNhM0k2V2NsU3dXYkVZU2NpeEVhZUlnMW1SSHY5NlgyX1RxT0p1WlZZVHd5UjZIZGNMeDhUVkMyQQ?oc=5",
@@ -1410,6 +1507,7 @@
         "39d7e34c1d",
         "600cf9b188"
       ],
+      "updated": "2026-12-25T21:06:53+00:00",
       "photo_words": "container ship port",
       "photo_tried": 5,
       "title_km": "សហរដ្ឋអាមេរិក និងចិន ពន្យារពេលបទឈប់បាញ់ពាណិជ្ជកម្មរយៈពេល ៦ ខែ រហូតដល់ថ្ងៃទី១០ ខែកក្កដា",
@@ -1419,8 +1517,7 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "published": "2026-12-24T11:49:36+00:00",
-      "updated": "2026-12-25T21:06:53+00:00"
+      "published": "2026-12-24T11:49:36+00:00"
     },
     {
       "key": "194975e999",
@@ -9561,221 +9658,7 @@
         "v": 5
       },
       "published": "2026-12-12T23:48:47+00:00"
-    },
-    {
-      "key": "88e5b71584",
-      "lang": "en",
-      "title": "Kim Long Motor exports 600 electric city buses to Myanmar",
-      "outlets": 2,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "myanmar",
-        "vietnam"
-      ],
-      "official": false,
-      "latest": "2026-12-12T10:43:43+00:00",
-      "first": "2026-12-12T10:43:43+00:00",
-      "refs": [
-        {
-          "source": "VOV.VN",
-          "title": "Kim Long Motor exports 600 electric city buses to Myanmar",
-          "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQS3dnWnBHbjZtTzNBeHNJTjdvck9zbWlqRklJNHlEWnJ1dEVBRGxsVHQyRmhmU3k3YkJmOTRxejlyYnN4QzJIaWROMkZQOC0wbHZfWWZwZUFndmRDX2FLZDhWRUdlNHgyWUFpNHJOTVRLTThSd1hIRlA3c1FPYWxmRjNjTXFCQVoxSlhhdXJ3MnZsYVZTa1BiTmRrUm9lV1h2S1BLYURmTG5xZ3M?oc=5"
-        },
-        {
-          "source": "Vietnam.vn",
-          "title": "Vietnamese company exports batch of 600 electric buses to Myanmar.",
-          "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNMkhGYmlSQWttU2Ryc3cxWFpiR3dxeUt4MlVMTUNtRklxYTBJbDJDSWtDQmxLTmJWbjRaWnRMeVJ4V3FGZFVIQXp4bkJHSjJISUQ2QzF0VGNob0xtcFhfMnNxaFdCZFRxcUFhV3dPdVltV09OV1IzY0E5cjljYjFoX2l2Uk1ldEhobElnZmFuOA?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "photo_words": "none",
-      "photo_tried": 5,
-      "title_km": "វៀតណាមនាំចេញរថយន្តក្រុងអគ្គិសនី Kim Long Motor ចំនួន ៦០០ គ្រឿងទៅកាន់ប្រទេសមីយ៉ាន់ម៉ា",
-      "title_en": "Vietnam exports 600 Kim Long Motor electric buses to Myanmar",
-      "brief_km": "ក្រុមហ៊ុន Kim Long Motor (ក្រុមហ៊ុនផលិតយានយន្តរបស់ប្រទេសវៀតណាម) បាននាំចេញរថយន្តក្រុងអគ្គិសនីសម្រាប់ទីក្រុងចំនួន ៦០០ គ្រឿងទៅកាន់ប្រទេសមីយ៉ាន់ម៉ា។ ការដឹកជញ្ជូននេះ គឺជាលើកដំបូងនៃការនាំចេញរថយន្តក្រុងអគ្គិសនីម៉ាករបស់វៀតណាមចំនួន ៦០០ គ្រឿងទៅកាន់ទីផ្សារប្រទេសមីយ៉ាន់ម៉ា។ ដោយសារវៀតណាម និងមីយ៉ាន់ម៉ា ជាប្រទេសសមាជិកអាស៊ាន ការពង្រីកពាណិជ្ជកម្មយានយន្តអគ្គិសនីរវាងបណ្តាប្រទេសក្នុងតំបន់ អាចជួយគាំទ្រដល់ការប្រើប្រាស់ការដឹកជញ្ជូនសាធារណៈបៃតងនៅអាស៊ីអាគ្នេយ៍។",
-      "brief_en": "Kim Long Motor (a vehicle manufacturer from Vietnam) has exported 600 electric city buses to Myanmar. The shipment is the first batch of 600 electric buses under a Vietnamese brand exported to the Myanmar market. Because Vietnam and Myanmar are both ASEAN members, expanding electric vehicle trade between member countries can support the adoption of clean public transportation across Southeast Asia.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-13T07:48:48+00:00"
-    },
-    {
-      "key": "4e54cb763b",
-      "lang": "km",
-      "title": "ពលរដ្ឋកម្ពុជា មានភាពនឹងនរ មិនជ្រួលច្របល់ចំពោះព័ត៌មានក្លែងក្លាយក្នុងស្ថានការណ៍ព្រំដែន ដោយសារកំណើនចំណេះដឹងអក្ខរកម្មព័ត៌មាន និង ប្រព័ន្ធផ្សព្វផ្សាយពីយុទ្ធនាការជាតិ",
-      "outlets": 2,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "cambodia",
-        "thailand"
-      ],
-      "official": true,
-      "latest": "2026-12-12T09:04:00+00:00",
-      "first": "2026-12-12T09:04:00+00:00",
-      "refs": [
-        {
-          "source": "Kampuchea Thmey",
-          "title": "ពលរដ្ឋកម្ពុជា មានភាពនឹងនរ មិនជ្រួលច្របល់ចំពោះព័ត៌មានក្លែងក្លាយក្នុងស្ថានការណ៍ព្រំដែន ដោយសារកំណើនចំណេះដឹងអក្ខរកម្មព័ត៌មាន និង ប្រព័ន្ធផ្សព្វផ្សាយពីយុទ្ធនាការជាតិ",
-          "link": "https://www.kampucheathmey.com/local-news/1228129",
-          "snip": "ពលរដ្ឋកម្ពុជា មានភាពនឹងនរ មិនជ្រួលច្របល់ចំពោះព័ត៌មានក្លែងក្លាយក្នុងស្ថានការណ៍ព្រំដែន... The post ពលរដ្ឋកម្ពុជា មានភាពនឹងនរ មិនជ្រួលច្របល់ចំពោះព័ត៌មានក្លែងក្លាយក្នុងស្ថានការណ៍ព្រំដែន ដោយសារកំណើនចំណេះដឹងអក្ខរកម្មព័ត៌មាន…"
-        },
-        {
-          "source": "TVK website",
-          "title": "ពលរដ្ឋកម្ពុជាមានភាពនឹងនរ និងមិនជ្រួលច្របល់ចំពោះព័ត៌មានក្លែងក្លាយក្នុងស្ថានការណ៍ព្រំដែន ដោយសារកំណើនចំណេះដឹងអក្ខរកម្មព័ត៌មាន និងប្រព័ន្ធផ្សព្វផ្សាយពីយុទ្ធនាការជាតិ",
-          "link": "https://www.tvk.gov.kh/news/235637",
-          "snip": "ខេត្តមណ្ឌលគិរី ថ្ងៃទី១១ ខែធ្នូ ឆ្នាំ២០២៦ — សាធារណមតិ និងប្រជាពលរដ្ឋកម្ពុជានៅទូទាំងប្រទេស បានបង្ហាញភាពនឹងនរ មិនជ្រួលច្របល់ និងមានស្មារតីប្រុងប្រយ័ត្នខ្ពស់ចំពោះលំហូរព័ត៌មានក្លែងក្លាយ…"
-        }
-      ],
-      "media": [],
-      "region": "cambodia",
-      "global": false,
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1675973094287-f4af3e49bb3d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8cGVyc29uJTIwcmVhZGluZyUyMG5ld3N8ZW58MXwwfHx8MTc5NzA3NjM5NXww&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/a-person-holding-a-cell-phone-in-their-hand-i8r3Kt2-mr8?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Rich Tervet",
-        "author_page": "https://unsplash.com/@byrichtervet?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "a person holding a cell phone in their hand",
-        "kind": "topic",
-        "words": "person reading news",
-        "v": 5
-      },
-      "photo_words": "person reading news",
-      "photo_tried": 5,
-      "title_km": "ប្រជាពលរដ្ឋកម្ពុជារក្សាភាពនឹងនរចំពោះព័ត៌មានក្លែងក្លាយក្នុងស្ថានការណ៍ព្រំដែន",
-      "title_en": "Cambodian Citizens Remain Calm Amid Border Fake News",
-      "brief_km": "នៅខេត្តមណ្ឌលគិរី នាថ្ងៃទី១១ ខែធ្នូ ឆ្នាំ២០២៦ សាធារណមតិ និងប្រជាពលរដ្ឋកម្ពុជានៅទូទាំងប្រទេសបានបង្ហាញភាពនឹងនរ និងមិនជ្រួលច្របល់ចំពោះលំហូរព័ត៌មានក្លែងក្លាយឡើយ។ ប្រជាពលរដ្ឋបានបង្ហាញស្មារតីប្រុងប្រយ័ត្នខ្ពស់ នៅក្នុងកាលៈទេសៈដែលទាហានថៃបានឈ្លានពានមកលើបូរណភាពទឹកដីកម្ពុជាក្នុងជុំទីពីរ កាលពីចុងឆ្នាំ២០២៥។ ភាពនឹងនរនេះកើតឡើងដោយសារការកើនឡើងនៃចំណេះដឹងអក្ខរកម្មព័ត៌មាន និងប្រព័ន្ធផ្សព្វផ្សាយដែលទទួលបានពីយុទ្ធនាការជាតិ។",
-      "brief_en": "In Mondulkiri province on 11 December 2026, public opinion and Cambodian citizens nationwide showed calm and remained unperturbed regarding the flow of fake news. Citizens maintained high caution during circumstances in which Thai soldiers encroached upon Cambodia's territorial integrity in a second round in late 2025. This calm is attributed to an increase in media and information literacy knowledge gained from national campaigns.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-12T11:51:17+00:00"
-    },
-    {
-      "key": "08c26e5308",
-      "lang": "en",
-      "title": "Over 20 Pakistani companies set to travel to Singapore for business forum on December 17",
-      "outlets": 5,
-      "topics": [
-        "travel"
-      ],
-      "countries": [
-        "singapore"
-      ],
-      "official": false,
-      "latest": "2026-12-12T08:01:53+00:00",
-      "first": "2026-12-11T21:28:03+00:00",
-      "refs": [
-        {
-          "source": "Profit by Pakistan Today",
-          "title": "Over 20 Pakistani companies set to travel to Singapore for business forum on December 17",
-          "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPYXFUN1l5ZXM2em9OYWpQTF9Oa01JRE93YjJ3R3luLUlOWUhqdnVSbXpJTzRxSkJHZ3RaYlh3dk5fNWpJT3p6UHRaZXB5NU1tMVBzWGhJYTBsTTdYZkVlWE5ZUWJ4bVBYOEJrTmp2eWZ5MXpfVzlpblJrZkVJNlozV0lpNjB5YTFzWDRrTlhsVDN0MTBtMlo0RmNKM01TeU9jTmRtLWxESl9XVnI5VVBpM3BqeHVzOU5Pa3ZjZWtKa0l0SmtNZzR2V2duQ3JKTC04?oc=5"
-        },
-        {
-          "source": "Investify",
-          "title": "Over 20 Pakistani companies set to travel to Singapore for business forum on December 17",
-          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQbnlVbTJOMVpkN2RuTW9FYTByU2o2YkEyZGN1NzRidU5NeXl3U2gzT0pGVlFwbFMzVnhLVFJ5cVczZmxRU3E1Z1c5MXNUbUQ4SjJvZEVhd29SU1hiMml1eklPaTFCQzZBTmRmeXkzcHJLeHp6T3BwemZOeml0Q0l6QmF3VWZpLXlLMXN0eHl3UlBhbG81b0RWcEhQNEdlSDhuYktjZHhhY3FUd3B2eVN4ZnNhMVdMZDFVN194dXFzLTFiN1BnRFg2VVNhNA?oc=5"
-        },
-        {
-          "source": "The Daily CPEC",
-          "title": "Shehbaz Sharif Promotes Pakistan-Singapore Trade",
-          "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9kd0ZpdkJlRG1LOGdWd0tGX3pVS1BwMzBxcmpJNmRQYjhGT1NlRmhCUWo3Rm5WT19qcFNaeVBFc3pGVEVyUG43c0VMRm5WRTJtM1BkWVhYb205WDdXSWxFTTAyNmpodDlCSTZzd09vdzNHS09URUxoWm1LS1NXNGc?oc=5"
-        },
-        {
-          "source": "Minute Mirror",
-          "title": "PM Shehbaz seeks stronger Pakistan-Singapore trade ties",
-          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNeTlsUUFXU3BmQWF0THF3VkJRWUpvTk51UXd5bWRNVE9ZektRYlFVWFJSNHZXTFh0RXBVTHl6aldlQzJmR0gzc25VNE12X3FwaURZQVg4dW9SOExmd21ub0tDZVcxRmY4VEhCcnhOQXc1WXpkdUVUWVU3UDhJbExBY0lTQ3R6aU5rdWNJZENEd3JNamNHZGc?oc=5"
-        },
-        {
-          "source": "Pkrevenue.com",
-          "title": "PM Shehbaz orders resolution of trade issues ahead of Pakistan-Singapore Business Forum",
-          "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE02eHpaTWxIM1ltYzdBYnhqa0lhQmxab3FITHhxcHZEam1wRlJiWU9YM0F6Tk5CajlNa2M4QnNnR0xvMjg3WjdRTnNwbDdoVW9WWmwyWDlrcldqUlBsTTRtVnR0VFRxRjZ5OEVsX05GM19mNEVoTHVCZA?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "merged": [
-        "680139d26d"
-      ],
-      "updated": "2026-12-12T08:01:53+00:00",
-      "photo_words": "none",
-      "photo_tried": 5,
-      "title_km": "នាយករដ្ឋមន្ត្រីប៉ាគីស្ថាន បញ្ជាឱ្យដោះស្រាយបញ្ហាពាណិជ្ជកម្ម ដើម្បីពង្រឹងទំនាក់ទំនងជាមួយសិង្ហបុរី",
-      "title_en": "Pakistani PM Orders Resolution of Trade Issues to Strengthen Ties with Singapore",
-      "brief_km": "នាយករដ្ឋមន្ត្រីប៉ាគីស្ថាន Shehbaz Sharif បានបញ្ជាឱ្យដោះស្រាយបញ្ហាប្រឈមផ្នែកពាណិជ្ជកម្ម មុនពេលវេទិការធុរកិច្ចប៉ាគីស្ថាន-សិង្ហបុរី ចាប់ផ្តើម។ លោកបានស្វែងរក និងជំរុញឱ្យមានទំនាក់ទំនងពាណិជ្ជកម្មកាន់តែរឹងមាំរវាងប៉ាគីស្ថាន និងសិង្ហបុរី។ ដោយសារសិង្ហបុរីជាសមាជិកអាស៊ាន ការពង្រឹងពាណិជ្ជកម្មរវាងប៉ាគីស្ថាន និងសិង្ហបុរី អាចជួយភ្ជាប់ទំនាក់ទំនងសេដ្ឋកិច្ចរវាងតំបន់អាស៊ីខាងត្បូង និងអាស៊ីអាគ្នេយ៍។",
-      "brief_en": "Pakistani Prime Minister Shehbaz Sharif has ordered the resolution of trade issues ahead of the Pakistan-Singapore Business Forum. He seeks and promotes stronger trade ties between Pakistan and Singapore. As Singapore is an ASEAN member state, stronger trade ties between Pakistan and Singapore can help connect economic links between South Asia and Southeast Asia.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-11T23:48:55+00:00"
-    },
-    {
-      "key": "917d70055c",
-      "lang": "en",
-      "title": "YSEALI Summit tackles regional security",
-      "outlets": 3,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "asean"
-      ],
-      "official": false,
-      "latest": "2026-12-12T08:00:42+00:00",
-      "first": "2026-12-12T08:00:42+00:00",
-      "refs": [
-        {
-          "source": "thephilbiznews",
-          "title": "YSEALI Summit tackles regional security",
-          "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNZnk2V25PamF6RkQtWW1hMnNFLVoxMjd6by1tV19pUzZhbFpoT2ZWVmlWQXRjcjlNaDQxWXJtQnN3THJwTU9xLU5EaC1HdXExVWNBUGhiczlOdjRxSTR3VTRPcWxIamJUWmNhQUQ5R2pJZENVNW1vZ3FPVW9FeDFGNGhhS2w?oc=5"
-        },
-        {
-          "source": "Daily Guardian",
-          "title": "YSEALI Summit 2026: Young ASEAN leaders tackle maritime security",
-          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQVXJMdnNOcldNQlpDV25DUUVwRTFJOUhGdHZXLVhnRlEzUlNtWTMzOUh6R0NQY1cwdENPNC1sclFrN3V6OS1nQ3ctcTB4MGVucEhpUXRPU2FoQW1Ed2Y4TDlZa1laYlROSGdNd05lNVVuN21uMVkySUh3eHNUakdNX1ZrMzVnOUJQRzVubVg2eHBmNXRxbkxWaHA5UVRZbGtkMWpZ?oc=5"
-        },
-        {
-          "source": "Manila Bulletin",
-          "title": "US, ASEAN bring together 98 young leaders in Manila for regional security summit",
-          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOdHNWN3BEUHRhdTNvU2tqVUprRTNpRkxJbzhmdFVKMThLa0xsYncyb2FveWlpcHA5cHVMVlBzdERkVWh2LTd6WnJ4NWVQdEtaX1Rud2dFNDlUQlp3d1FvSDhFbVFXLVdDQmViYlhwWjhtSm1rREJhQ1F4N0s3V3d5YXVVbFQ1bzFxb3NNYmdYLWV2d0ljbXJWSGtRWnFNdF9tb2ZPTHVWMlFrZ0tW?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1431540015161-0bf868a2d407?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8Y29uZmVyZW5jZSUyMG1lZXRpbmclMjByb29tfGVufDF8MHx8fDE3OTcxMTk2MDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/oval-brown-wooden-conference-table-and-chairs-inside-conference-room-GWe0dlVD9e0?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Benjamin Child",
-        "author_page": "https://unsplash.com/@bchild311?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "oval brown wooden conference table and chairs inside conference room",
-        "kind": "topic",
-        "words": "conference meeting room",
-        "v": 5
-      },
-      "photo_words": "conference meeting room",
-      "photo_tried": 5,
-      "title_km": "មេដឹកនាំវ័យក្មេងអាស៊ានដោះស្រាយបញ្ហាសន្តិសុខសមុទ្រក្នុងកិច្ចប្រជុំកំពូល YSEALI ឆ្នាំ២០២៦",
-      "title_en": "Young ASEAN Leaders Tackle Maritime Security at YSEALI Summit 2026",
-      "brief_km": "កិច្ចប្រជុំកំពូល YSEALI (កម្មវិធីគំនិតផ្តួចផ្តើមសម្រាប់មេដឹកនាំវ័យក្មេងអាស៊ីអាគ្នេយ៍) ឆ្នាំ២០២៦ បានប្រមូលផ្តុំមេដឹកនាំវ័យក្មេង ដើម្បីដោះស្រាយបញ្ហាសន្តិសុខក្នុងតំបន់។ អ្នកចូលរួមបានផ្តោតការពិភាក្សាជាពិសេសលើបញ្ហាប្រឈមទាក់ទងនឹងសន្តិសុខសមុទ្រ។ កម្ពុជាគឺជាសមាជិកអាស៊ាន ដូច្នេះការពិភាក្សាស្តីពីសន្តិសុខសមុទ្រក្នុងតំបន់អាចមានឥទ្ធិពលលើសន្តិសុខ និងស្ថិរភាពរបស់កម្ពុជាផងដែរ។",
-      "brief_en": "The YSEALI (Young Southeast Asian Leaders Initiative) Summit 2026 convened young leaders to address regional security issues. Participants specifically focused on challenges related to maritime security. Cambodia is an ASEAN member, so discussions on regional maritime security can affect the country's own security and stability.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-12T23:48:47+00:00"
     }
   ],
-  "new": 5
+  "new": 2
 }
