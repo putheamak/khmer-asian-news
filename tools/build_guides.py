@@ -68,11 +68,25 @@ def governors(km):
         name = o["name_km"] + (f" ({o['name_en']})" if o["name_en"] else "") if km else (o["name_en"] or o["name_km"])
         return f'<li><span>{e(place)}</span><b>{e(name)}</b><small>{e(said)} · <a href="{e(o["url"])}" target="_blank" rel="noopener">{e(host)}</a></small></li>'
     return (f"<h2>{'រាជធានី ខេត្ត' if km else 'Phnom Penh and the provinces'}</h2><ul class=\"gov\">" + "".join(map(row, pro)) + f"</ul><h2>{'ខណ្ឌនៃរាជធានីភ្នំពេញ' if km else 'Khans of Phnom Penh'}</h2><ul class=\"gov\">" + "".join(row(o) for o in G if o.get("khan")) + "</ul>")
+def district_governors(km):                          # 26 Dec 23:33: the whole country, by province; "not found yet" is said openly
+    o = []; K = set(PL["K"]); G = PL["G"]
+    for P in PL["P"]:
+        D = [d for d in PL["D"] if d["c"].zfill(4)[:2] == P["c"].zfill(2)]; cap = P["c"] == "12"; have = sum(d["c"] in G for d in D)
+        head = (("រាជធានី" if cap else "ខេត្ត") + P["km"]) if km else P["en"]; num = (lambda n: str(n).translate(str.maketrans("0123456789", "០១២៣៤៥៦៧៨៩"))) if km else str
+        o.append(f'<h2>{e(head)} <small>({num(have)}/{num(len(D))})</small></h2><ul class="gov">')
+        for d in D:
+            kind = 2 if cap else 1 if d["c"] in K else 0; place = ["ស្រុក", "ក្រុង", "ខណ្ឌ"][kind] + d["km"] if km else ("Khan " + d["en"] if cap else d["en"] + (" city" if kind else " district")); g = G.get(d["c"])
+            if not g: o.append(f'<li><span>{e(place)}</span><b style="font-weight:400">{"មិនទាន់រកឃើញ" if km else "not found yet"}</b></li>'); continue
+            host = g[3].split("/")[2].removeprefix("www.").removeprefix("m."); said = ("ព័ត៌មាន" if km else "news of ") + day(g[2], km)
+            o.append(f'<li><span>{e(place)}</span><b>{e(("លោកស្រី " if g[1] == "F" else "លោក ") + g[0] if km else g[0])}</b><small>{e(said)} · <a href="{e(g[3])}" target="_blank" rel="noopener">{e(host)}</a></small></li>')
+        o.append("</ul>")
+    return "".join(o)
 def body(g, km):
     t = g["km" if km else "en"]; o = [f"<h1>{e(t['title'])}</h1>" if km else f'<h1 id="en">{e(t["title"])}</h1>', f'<p class="short">{link(t["short"])}</p>']
     if t.get("facts"): o.append('<dl class="facts">' + "".join(f"<div><dt>{e(a)}</dt><dd>{link(b)}</dd></div>" for a, b in t["facts"]) + "</dl>")
     o += [part(p, km) for p in t["parts"]]
     if g.get("governors"): o.append(governors(km))
+    if g.get("district_governors"): o.append(district_governors(km))
     if g.get("police") and km: o.append(FIND)
     if t.get("note"): o.append(f'<p class="note">{svg("warn")}<span>{link(t["note"])}</span></p>')
     return "".join(o)

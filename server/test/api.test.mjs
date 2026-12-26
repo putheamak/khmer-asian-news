@@ -1051,12 +1051,12 @@ test("26 Dec 12:08 (Mak's test): places, offices and addresses come from data, n
   assert.equal(a.covered, true, JSON.stringify(a)); assert.match(a.answer, /៦ សង្កាត់/); assert.equal(a.sources[0].kind, "place"); assert.ok(a.next.length >= 2);
   const b = await ask("ចុះប្រជាជនវិញ?", [{ q: "តើខណ្ឌសែនសុខមានសង្កាត់អ្វីខ្លះ?", a: "…" }]); assert.match(b.answer, /១៨២,៩០៣/);
   const c = await ask("ចុះរដ្ឋមន្ត្រីក្រសួងព័ត៌មានវិញឈ្មោះអី? ជានរណា?"); assert.equal(c.covered, true); assert.match(c.answer, /Neth Pheaktra/);
-  const d = await ask("តើចៅហ្វាយខណ្ឌទួលគោកឈ្មោះអ្វី?"); assert.equal(d.covered, false); assert.equal(d.general, false); assert.match(d.map, /google\.com\/maps/);   // not confirmed → never guessed
+  const d = await ask("តើចៅហ្វាយស្រុកបាកានឈ្មោះអ្វី?"); assert.equal(d.covered, false); assert.equal(d.general, false); assert.match(d.map, /google\.com\/maps/);   // not confirmed → never guessed
   const e = await ask("តើសាលាសង្កាត់ក្នុងខណ្ឌទួលគោកមានទីតាំងនៅឯណាខ្លះ?"); assert.equal(e.failed, false); assert.match(e.answer, /១០ សង្កាត់/); assert.ok(e.map);
-  const note = await api("/api/ask/notes", { method: "POST", token: ed, body: { title: "ចៅហ្វាយខណ្ឌទួលគោក ឈ្មោះអ្វី", text: "ចៅហ្វាយខណ្ឌទួលគោក គឺ លោក សាក ល្បង។", url: "https://example.gov.kh/tk" } });
+  const note = await api("/api/ask/notes", { method: "POST", token: ed, body: { title: "ចៅហ្វាយស្រុកបាកាន ឈ្មោះអ្វី", text: "ចៅហ្វាយស្រុកបាកាន គឺ លោក សាក ល្បង។", url: "https://example.gov.kh/tk" } });
   assert.ok(note.status < 300, JSON.stringify(note.data));
-  const g = await ask("តើចៅហ្វាយខណ្ឌទួលគោកឈ្មោះអ្វី?"); assert.doesNotMatch(g.answer, /មិនទាយ/, JSON.stringify(g));                    // Mak's note is used, not «we do not guess»
-  const h = await ask("ចៅហ្វាយខណ្ឌសែនសុខ ឈ្មោះអ្វី?"); assert.match(h.answer, /មិនទាយ/);                                           // …and never for another khan
+  const g = await ask("តើចៅហ្វាយស្រុកបាកានឈ្មោះអ្វី?"); assert.doesNotMatch(g.answer, /មិនទាយ/, JSON.stringify(g));                    // Mak's note is used, not «we do not guess»
+  const h = await ask("ចៅហ្វាយស្រុកកណ្ដៀង ឈ្មោះអ្វី?"); assert.match(h.answer, /មិនទាយ/);                                           // …and never for another district
   // 26 Dec 13:53 (Mak compared Ask with Google): the police post of his sangkat, its phone and map; a thank-you is not a question
   const P = "គេអោយទៅធ្វើនៅប៉ុស្តិ៍ប៉ូលិស តើវានៅកន្លែងណាដែរ ខ្ញុំសព្វថ្ងៃរស់នៅក្នុងសង្កាត់គោកឃ្លាង";
   const i = await ask(P); assert.match(i.answer, /012 666 038/, JSON.stringify(i)); assert.match(i.map, /google/); assert.equal(i.sources[0].kind, "contact");
@@ -1302,7 +1302,7 @@ test("26 Dec 14:36 (Mak: yes, private first): Ask looks at the web only when our
   const l = await asked(); assert.equal(l.length, n0 + 1); assert.doesNotMatch(l[l.length - 1], /345|@/);                     // nothing personal leaves
   await ask(`What is the petrol price today? call me 012 345 678 or a@b.com ${run}`); assert.equal((await asked()).length, n0 + 1);   // kept some hours
   const b = await ask(`When does the boat to the island leave? ${run}`); assert.equal(b.web, true, JSON.stringify(b)); assert.match(b.answer, /12:00/);         // the assistant asked for the web itself
-  const c = await ask("Who is the governor of Khan Tuol Kouk?"); assert.equal(c.covered, false); assert.match(c.answer, /do not have a confirmed name/); assert.equal(c.web, false);   // only a deputy → no guess
+  const c = await ask("Who is the governor of Bakan district?"); assert.equal(c.covered, false); assert.match(c.answer, /do not have a confirmed name/); assert.equal(c.web, false);   // only a deputy → no guess
   const n1 = (await asked()).length;
   for (const q of ["How much is the tourist visa fee today?", "hello", "Where is Khan Sen Sok police station?", "When was Angkor Wat built?", "What are the latest passport prices?"]) await ask(`${q}`);
   assert.equal((await asked()).length, n1, JSON.stringify((await asked()).slice(n1)));
@@ -1324,4 +1324,15 @@ test("Ask: services of the khan hall", async () => {
   const e = await ask("How much is a massage in Phnom Penh?"); assert.doesNotMatch(e.answer || "", /260,000/);          // no permit fee for a customer
   const f = await ask("How much is a guesthouse licence?", [{ q: "How much is a guesthouse licence?", a: "Guesthouse licence (8 rooms or fewer, per room)\n- New: KHR 15,000 a room · 20 working days · valid: 1 year" }]);
   assert.notEqual(f.model, "", JSON.stringify(f));                                                                       // the same card is never given twice
+});
+
+// 26 Dec 23:33: governors of cities, districts and khans of the whole country, from dated pages; never a deputy, never a guess
+test("Ask: district governors of the whole country", async () => {
+  const ed = await signIn(1001, "Mak"), ask = async (q) => (await api("/api/ask", { method: "POST", token: ed, body: { q } })).data;
+  const a = await ask("តើអភិបាលស្រុកបាទីឈ្មោះអ្វី?"); assert.equal(a.covered, true, JSON.stringify(a)); assert.match(a.answer, /សាយ វណ្ណៈ \[1\]/); assert.match(a.answer, /ព័ត៌មានថ្ងៃទី/); assert.equal(a.model, "");
+  const b = await ask("អភិបាលក្រុងសំរោងជានរណា?"), c = await ask("អភិបាលស្រុកសំរោងជានរណា?"); assert.match(b.answer, /ឧត្ដរមានជ័យ/); assert.match(c.answer, /តាកែវ/); assert.notEqual(b.answer, c.answer);      // same name, two places
+  const d = await ask("Who is the governor of Siem Reap city?"), e = await ask("Who is the governor of Siem Reap?"); assert.match(d.answer, /Siem Reap city/); assert.match(e.answer, /Prak Sophoan/);
+  const f = await ask("បញ្ជីអភិបាលខណ្ឌទាំង១៤ ក្នុងភ្នំពេញ"); assert.match(f.answer, /១៤ ក្នុងចំណោម ១៤/);
+  const g = await ask("អភិបាលរងស្រុកបាទីឈ្មោះអ្វី?"); assert.doesNotMatch(g.answer || "", /សាយ វណ្ណៈ/);
+  const h = await ask("សាលាស្រុកល្វាឯមនៅឯណា?"); assert.match(h.map, /11\.49751/); assert.equal(h.sources[0].kind, "osm");
 });

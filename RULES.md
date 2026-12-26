@@ -1787,3 +1787,9 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 ### 26 Dec 2026, 23:33–23:37 — Guide pages opened, and governors of the whole country (Mak)
 - Mak said "ok" to all five guide pages: provincial-governors (25 provinces, 8 khans), lost-id-card, passport, birth-certificate, driving-licence (23:39) → `status: ok`: open for everyone with the link, still hidden from Google.
 - List of governors: the WHOLE country (cities, districts, khans), governors only. NO deputies ("harder to find").
+- 27 Dec: 129 of 210 found, all 14 khans. Each name was read word for word next to its office in a page of 2026, with date and link (`ask_offices.yaml`, `district_governors:`). After a
+  reshuffle the newest story counts. A name whose district is not certain is left out. 81 districts are still missing: Ask says "not confirmed", never a guess.
+- How: `tools/ask_districts.mjs` (workflow "Free web search for Ask", which = ask_districts). range = papers2 reads the newspapers' own archives: free, exact dates, robots.txt obeyed.
+  Provincial .gov.kh sites that answer with a robot check are left alone. Then `python3 tools/build_district_governors.py` and `python3 tools/build_guides.py docs`. Again every 3 months.
+- Halls: 28 are pinned from OpenStreetMap (`ask_contacts.yaml`, `pins:`); the others open a map search. No checked phone numbers of district halls yet: never invent one.
+- New page taprom.com/guide/district-governors/ = draft, editors only, until Mak says ok.

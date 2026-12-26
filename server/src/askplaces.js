@@ -47,15 +47,22 @@ export function askFacts(data, q, before, km) {
   const src = { name: km ? "បញ្ជីឈ្មោះភូមិ ឃុំ ស្រុក ខេត្ត (NCDD)" : "Cambodia gazetteer (NCDD): provinces, districts, communes", url: data.source, checked: data.checked, kind: "place", text: "" };
   const stat = (x) => ({ name: `Wikipedia · ${x.en}`, url: x.url, checked: data.checked, kind: "wiki", text: "" });
   // 1. who holds an office
-  if (ASK_OFFICE.test(q) && NAME.test(q) && !PAST.test(q)) {
+  if (ASK_OFFICE.test(q) && (NAME.test(q) || /បញ្ជី|ទាំងអស់|\blist\b/i.test(q)) && !PAST.test(q)) {
     const low = q.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ចៅហ្វាយ(?=ខេត្ត|រាជធានី)/g, "អភិបាល"), minister = /រដ្ឋមន្ត្រី|minister/i.test(q), pm = /នាយករដ្ឋមន្ត្រី|prime minister/i.test(q), local = /ខណ្ឌ|ស្រុក|សង្កាត់|ឃុំ|ក្រុង|khan|district|commune/i.test(q);
     const hit = (local && !/ខណ្ឌ|\bkhan\b/i.test(q)) || /អភិបាលរង|អនុប្រធាន|រដ្ឋលេខាធិការ|\b(deputy|vice)[ -]governor/i.test(q) ? null : data.offices.find((o) => !!o.khan === !!local && (minister ? (pm ? /prime minister$/i.test(o.en) : !/governor|prime minister$/i.test(o.en)) : /governor/i.test(o.en)) && new RegExp(o.rx, "i").test(low));
+    if (!minister && /\b(city|town|municipality)\b/i.test(q) && !/phnom penh/i.test(q)) { const c = districtGovernor(data, q, before, km, true); if (c) return c; }     // "governor of Siem Reap city" is not the province's
     if (hit) {
       const since = /^\d{4}-\d\d-\d\d$/.test(hit.since) ? hit.since.split("-").reverse().join("/") : "";
       return { text: km ? `${hit.km} គឺ ${hit.f ? (hit.khan ? "លោកស្រី" : "លោកជំទាវ") : /Nimul|Sackona|Phavi/.test(hit.name_en) ? "លោកស្រី" : "លោក"} ${hit.name_km}${hit.name_en ? ` (${hit.name_en})` : ""} [1]។${since ? ` កាន់តំណែងនេះតាំងពីថ្ងៃទី ${kd(since)}។` : ""}\n${hit.seen ? `ឈ្មោះនេះមាននៅក្នុងព័ត៌មានថ្ងៃទី ${kd(hit.seen.split("-").reverse().join("/"))}។` : `ប្រភពនេះបានអានថ្ងៃទី ${kd(data.checked.split("-").reverse().join("/"))}។`} តំណែងអាចផ្លាស់ប្តូរ។`
         : `The ${hit.en} is ${hit.name_en || hit.name_km} [1]${since ? `, in this office since ${since}` : ""}.\n${hit.seen ? `Named in news of ${hit.seen}` : `Source read on ${data.checked}`}; offices can change.`,
         sources: [officeSource(hit, data)] };
     }
+    if (!minister && !hit && !local && /ខេត្ត|provinc/i.test(q) && (LIST.test(q) || /ទាំងអស់|ទាំង ?(២៤|២៥|24|25)|បញ្ជី|\ball\b/i.test(q)) && !askPlace(data, q)) {      // the 25 provincial governors
+      const L = data.offices.filter((o) => /governor/i.test(o.en) && !o.khan);
+      return { text: (km ? `អភិបាលរាជធានី ខេត្ត ទាំង ${kd(L.length)} [1]៖\n` : `The governors of the capital and provinces (${L.length}) [1]:\n`) + L.map((o) => (km ? `- ${o.km.replace("អភិបាល", "")}៖ ${o.name_km}` : `- ${o.en.replace("Governor of ", "")}: ${o.name_en || o.name_km}`)).join("\n") + (km ? "\nតំណែងអាចផ្លាស់ប្តូរ។ ថ្ងៃ និងប្រភពនៃឈ្មោះនីមួយៗ មាននៅលើទំព័រ [1]។" : "\nOffices can change. The date and source of each name are on the page [1]."),
+        sources: [{ name: km ? "តាព្រហ្ម · ឈ្មោះអភិបាលខេត្តទាំង ២៥" : "Taprom · governors of the 25 provinces", url: "https://taprom.com/guide/provincial-governors/", checked: data.checked, kind: "note", text: "" }] };
+    }
+    const dg = minister ? null : districtGovernor(data, q, before, km, local); if (dg) return dg;
     const p = askPlace(data, q) || askPlace(data, before), where = p ? label(data, p, km) : "";
     return { none: true, office: true, sources: [], map: p ? mapUrl(hallOf(data, p)) : "", text: km
       ? `សូមអភ័យទោស យើងខ្ញុំមិនទាន់មានឈ្មោះដែលបានផ្ទៀងផ្ទាត់សម្រាប់តំណែងនេះទេ${where ? ` (${where})` : ""}។ តំណែងនេះផ្លាស់ប្តូរញឹកញាប់ ដូច្នេះយើងខ្ញុំមិនទាយទេ។ សូមសួរសាលារដ្ឋបាលផ្ទាល់ ឬមើលទំព័រផ្លូវការរបស់រដ្ឋបាលនោះ។`
@@ -88,6 +95,12 @@ export function askFacts(data, q, before, km) {
     lines.push(km ? "លេខអាចផ្លាស់ប្តូរ។ បើហៅមិនចូល សូមមើលលេខថ្មីលើផែនទី។" : "Numbers can change. If it does not answer, check the map.");
     return { text: lines.join("\n"), sources, map: mapUrl(hallOf(data, p)) };
   }
+  const pin = p.lv === "D" && !/សាលា(សង្កាត់|ឃុំ)|commune|sangkat/i.test(q) ? (data.pins || {})[p.x.c] : null;
+  if ((hall || where) && !phone && pin) {                                          // the hall is on OpenStreetMap: the button opens that exact point
+    const os = { name: "OpenStreetMap · " + hallOf(data, p), url: `https://www.openstreetmap.org/?mlat=${pin[0]}&mlon=${pin[1]}#map=17/${pin[0]}/${pin[1]}`, checked: data.checked, kind: "osm", text: "" };
+    lines.push(km ? `${hallOf(data, p)} មានទីតាំងនៅលើផែនទី OpenStreetMap ${cite(os)}។ ចុច «បើកផែនទី» ខាងក្រោម ដើម្បីមើលផ្លូវទៅ។ យើងខ្ញុំមិនទាន់មានលេខផ្ទះ ឬលេខទូរស័ព្ទដែលបានផ្ទៀងផ្ទាត់ទេ។` : `The hall of ${name} is on OpenStreetMap ${cite(os)}. Use “Open the map” below for the way there. We do not have a checked street number or phone number yet.`);
+    return { text: lines.join("\n"), sources, map: mapUrl(pin.join(",")) };
+  }
   if (hall || phone) {
     lines.push(km ? `យើងខ្ញុំមិនទាន់មាន${phone ? "លេខទូរស័ព្ទ" : "អាសយដ្ឋាន"}ដែលបានផ្ទៀងផ្ទាត់ទេ។ ចុច «បើកផែនទី» ខាងក្រោម ដើម្បីរកសាលា${phone ? " និងលេខទូរស័ព្ទ" : ""}ដែលនៅជិត។`
       : `We do not have a checked ${phone ? "phone number" : "address"} yet. Use “Open the map” below to find the hall${phone ? " and its phone number" : ""}.`);
@@ -107,15 +120,44 @@ export function askFacts(data, q, before, km) {
     p.x.pop && !pop && (km ? `${nm}មានប្រជាជនប៉ុន្មាន?` : `What is the population of ${nm}?`)].filter(Boolean);
   return { text: lines.join("\n"), sources, next, map: where ? mapUrl(plain(data, p)) : "" };
 }
+// 26 Dec 23:33 (Mak: the whole country): governors of districts, cities and khans, each from a dated page (data.G). No deputies.
+const kindOf = (data, c) => (String(c).length === 4 && String(c).startsWith("12") ? 2 : (data.K || []).includes(c) ? 1 : 0), KIND = [["ស្រុក", "district"], ["ក្រុង", "city"], ["ខណ្ឌ", "khan"]];
+const dName = (data, d, km) => { const k = kindOf(data, d.c); return km ? KIND[k][0] + d.km : k === 2 ? "Khan " + d.en : d.en + (k ? " city" : " district"); };
+const pName = (P, km) => (km ? (P.c === "12" ? "រាជធានី" : "ខេត្ត") + P.km : P.en + (P.c === "12" ? "" : " province"));
+const LISTPAGE = "https://taprom.com/guide/district-governors/";
+function districtGovernor(data, q, before, km, local) {
+  if (!data.G || /អភិបាលរង|អនុប្រធាន|\b(deputy|deputies|vice)\b/i.test(q)) return null;
+  const low = q.toLowerCase().replace(/\b(city|town|municipality)\b/g, "krong").replace(/poi ?pet/g, "paoy paet").replace(/sisophon|serey sophorn/g, "serei saophoan").replace(/ta ?khmao/g, "ta khmau").replace(/sihanouk ?ville/g, "krong preah sihanouk").replace(/kampong som\b/g, "kampong soam"), day = (s) => (km ? kd(s.split("-").reverse().join("/")) : s), of = (P) => data.D.filter((d) => prov(data, d.c) === P);
+  let p = askPlace(data, low) || (local ? askPlace(data, before) : null);
+  // "Who is the governor of Poipet?": a district's name without the word district
+  if (!local && p?.lv !== "D") { const t = norm(q), d = data.D.filter((d) => (d.km.length > 3 && t.includes(norm(d.km))) || (d.en.length > 4 && low.includes(d.en.toLowerCase()))).filter((d) => !data.P.some((P) => norm(P.km) === norm(d.km) || P.en.toLowerCase() === d.en.toLowerCase())).sort((a, b) => b.km.length - a.km.length)[0]; p = d ? { lv: "D", x: d } : null; }
+  if (!p || p.lv === "C") return null;
+  if (p.lv === "P") {                                                              // all governors of one province's districts
+    if (!local || !(LIST.test(q) || /ទាំងអស់|ទាំង ?[០-៩\d]|បញ្ជី|\ball\b/i.test(q))) return null;
+    const L = of(p.x), have = L.filter((d) => data.G[d.c]), no = L.filter((d) => !data.G[d.c]); if (!have.length) return null;
+    return { text: (km ? `អភិបាល${p.x.c === "12" ? "ខណ្ឌ" : "ក្រុង ស្រុក"} ក្នុង${pName(p.x, 1)}៖ មានឈ្មោះ ${kd(have.length)} ក្នុងចំណោម ${kd(L.length)} [1]\n` : `Governors in ${pName(p.x)}: ${have.length} of ${L.length} names found [1]\n`)
+      + have.map((d) => { const g = data.G[d.c]; return km ? `- ${dName(data, d, 1)}៖ ${g[1] === "F" ? "លោកស្រី" : "លោក"} ${g[0]} (ព័ត៌មាន ${day(g[2])})` : `- ${dName(data, d)}: ${g[0]} (news of ${g[2]})`; }).join("\n")
+      + (no.length ? (km ? `\nមិនទាន់រកឃើញឈ្មោះដែលមានប្រភព៖ ${no.map((d) => dName(data, d, 1)).join(", ")}។` : `\nNo name with a source yet: ${no.map((d) => dName(data, d)).join(", ")}.`) : "") + (km ? "\nតំណែងអាចផ្លាស់ប្តូរ។" : "\nOffices can change."),
+      sources: [{ name: km ? "តាព្រហ្ម · បញ្ជីអភិបាលក្រុង ស្រុក ខណ្ឌ (មានប្រភពនៅក្រោមឈ្មោះនីមួយៗ)" : "Taprom · governors of cities, districts and khans (a source under each name)", url: LISTPAGE, checked: data.checked, kind: "press", text: "" }] };
+  }
+  // the same name twice (ស្រុកសំរោង in Takeo, ក្រុងសំរោង in Oddar Meanchey; Kampot, Svay Rieng…): the word ក្រុង/ស្រុក or the province decides, else both
+  let S = data.D.filter((d) => norm(d.km) === norm(p.x.km)); const t = norm(q);
+  if (S.length > 1) { const inP = S.filter((d) => t.includes("ខេត្ត" + norm(prov(data, d.c).km)) || (!km && low.includes(prov(data, d.c).en.toLowerCase()))), k = S.filter((d) => (km ? t.includes(KIND[kindOf(data, d.c)][0] + norm(d.km)) : new RegExp(KIND[kindOf(data, d.c)][1] === "city" ? "krong" : KIND[kindOf(data, d.c)][1] + "|srok").test(low))); S = inP.length ? inP : k.length ? k : S; }
+  S = S.filter((d) => data.G[d.c]); if (!S.length) return null;
+  const sources = [], lines = S.map((d) => { const g = data.G[d.c], P = prov(data, d.c); sources.push(officeSource({ url: g[3], km: "អភិបាល" + dName(data, d, 1) }, { checked: g[2] })); const n = `[${sources.length}]`;
+    return km ? `អភិបាល${dName(data, d, 1)} (${pName(P, 1)}) គឺ ${g[1] === "F" ? "លោកស្រី" : "លោក"} ${g[0]} ${n}។\nឈ្មោះនេះមាននៅក្នុងព័ត៌មានថ្ងៃទី ${day(g[2])}។` : `The governor of ${dName(data, d)} (${pName(P)}) is ${g[0]} ${n}.\nNamed in news of ${g[2]}.`; });
+  const d = S[0], P = prov(data, d.c);
+  return { text: lines.join("\n") + (km ? " តំណែងអាចផ្លាស់ប្តូរ។" : " Offices can change."), sources, next: km ? [`សាលា${dName(data, d, 1)}នៅឯណា?`, `អភិបាល${P.c === "12" ? "ខណ្ឌ" : "ស្រុក ក្រុង"}ទាំងអស់ក្នុង${pName(P, 1)}`] : [`Where is the ${dName(data, d)} hall?`, `List of all district governors in ${pName(P)}`] };
+}
 const prov = (data, code) => data.P.find((p) => p.c === (code.length % 2 ? "0" + code[0] : code.slice(0, 2)));
 function label(data, p, km) {
   if (p.lv === "P") return km ? (p.x.c === "12" ? "រាជធានី" : "ខេត្ត") + p.x.km : p.x.en + (p.x.c === "12" ? "" : " province");
-  if (p.lv === "D") { const P = prov(data, p.x.c), k = P.c === "12"; return km ? `${k ? "ខណ្ឌ" : "ស្រុក/ក្រុង"}${p.x.km} ${k ? "រាជធានី" : "ខេត្ត"}${P.km}` : `${k ? "Khan " : ""}${p.x.en}${k ? "" : " district"}, ${P.en}`; }
+  if (p.lv === "D") { const P = prov(data, p.x.c), k = P.c === "12"; return km ? `${dName(data, p.x, 1)} ${k ? "រាជធានី" : "ខេត្ត"}${P.km}` : `${dName(data, p.x)}, ${P.en}`; }
   const P = prov(data, p.x[0]), D = data.D.find((d) => d.c === p.x[0].slice(0, -2)), k = P.c === "12";
   return km ? `${k ? "សង្កាត់" : "ឃុំ/សង្កាត់"}${p.x[1]} ស្ថិតក្នុង${k ? "ខណ្ឌ" : "ស្រុក/ក្រុង"}${D.km} ${k ? "រាជធានី" : "ខេត្ត"}${P.km}` : `${p.x[2]} is in ${k ? "Khan " : ""}${D.en}${k ? "" : " district"}, ${P.en}`;
 }
 const plain = (data, p) => (p.lv === "C" ? `${p.x[2]} ${data.D.find((d) => d.c === p.x[0].slice(0, -2)).en}` : p.x.en) + ", " + prov(data, p.lv === "C" ? p.x[0] : p.lv === "D" ? p.x.c : p.x.c).en + ", Cambodia";
-const hallOf = (data, p, commune) => (p.lv === "C" || commune ? "សាលាសង្កាត់ " : p.lv === "D" ? (p.x.c.startsWith("12") ? "សាលាខណ្ឌ" : "សាលាស្រុក ក្រុង ") : p.x.c === "12" ? "សាលារាជធានី" : "សាលាខេត្ត") + (p.lv === "C" ? p.x[1] : p.x.km) + (p.lv === "P" ? "" : " " + prov(data, p.lv === "C" ? p.x[0] : p.x.c).km);
+const hallOf = (data, p, commune) => (p.lv === "C" || commune ? "សាលាសង្កាត់ " : p.lv === "D" ? "សាលា" + KIND[kindOf(data, p.x.c)][0] : p.x.c === "12" ? "សាលារាជធានី" : "សាលាខេត្ត") + (p.lv === "C" ? p.x[1] : p.x.km) + (p.lv === "P" ? "" : " " + prov(data, p.lv === "C" ? p.x[0] : p.x.c).km);
 
 // ---- police posts (26 Dec, Mak's test: "where is the police post of Sangkat Kouk Khleang?")
 const polSrc = (data, km) => ({ name: km ? "បញ្ជីលេខទំនាក់ទំនងនគរបាល (Open Development Cambodia, ២០២០)" : "Police contact list (Open Development Cambodia, 2020)", url: "https://data.opendevelopmentcambodia.net/dataset/contact-numbers-fourteen-inspection-de-la-police-khan", checked: data.checked, kind: "contact", text: "" });
