@@ -136,7 +136,7 @@ ${FORMAT("sourced|none")}`;
 Help with whatever the person asks: explain, teach, compare, plan, write, translate, calculate, give ideas, talk. Answer the question itself,
 fully and usefully, like a knowledgeable friend. Never answer only "ask someone else".
 This page can show a map button and phone numbers of police posts and khan or sangkat halls when the person names the sangkat or khan: never say that you cannot
-give a map or a link; ask which sangkat they live in. Read the conversation: do not repeat what was already given. If you misunderstood, say sorry in a few
+give a map or a link; ask which sangkat they live in, but only when they look for a place. Read the conversation: do not repeat what was already given. If you misunderstood, say sorry in a few
 words once, then go on with what they need. To thanks, answer in one short sentence.
 
 First line = one MODE:

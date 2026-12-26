@@ -1,5 +1,5 @@
 name: Free web search for Ask, a test (reads only)
-on: { workflow_dispatch: { inputs: { which: { description: "ask_search_probe, ask_search_answer, ask_search_raw or ask_governors", default: "ask_search_raw" }, only: { description: "ask_governors: provinces, comma separated", default: "" }, range: { description: "ask_governors: week, month or year", default: "year" } } } }
+on: { workflow_dispatch: { inputs: { which: { description: "ask_search_probe, ask_search_answer, ask_search_raw or ask_governors", default: "ask_search_raw" }, only: { description: "ask_governors: provinces, comma separated", default: "" }, range: { description: "ask_governors: week, month, year, or khans", default: "year" } } } }
 permissions: { contents: read }
 jobs:
   probe:
