@@ -11,6 +11,9 @@ jobs:
           for i in 1 2 3; do echo "HEALTH live $(curl -s -m 40 -w ' http=%{http_code} %{time_total}s' https://khmerasian-api.putheamak.workers.dev/api/ask/health)"; sleep 3; done
           curl -s https://taprom.com/ask/ | grep -c "សេវាឥតគិតថ្លៃ" | sed 's/^/HEALTH page says free service: /'
           curl -s https://taprom.com/ask-places.json | jq -r '"HEALTH places: \(.P|length) provinces, \(.D|length) districts, \(.C|length) communes, \(.offices|length) offices"'
+          curl -s https://taprom.com/ask/ | grep -c "សួរដដែលលើ Google" | sed 's/^/HEALTH page has the Google button: /'
+          curl -s https://taprom.com/ask-places.json | jq -r '"HEALTH police posts: \(.police|length), halls: \(.halls|length)"'
+          curl -s https://taprom.com/ask-library.json | jq -r '"HEALTH lost ID card answers: \([.docs[]|select(.topic=="id-lost")]|length)"'
           curl -s https://taprom.com/ask-library.json | jq -r '"HEALTH library services: \([.docs[]|select(.kind=="draft").topic]|unique|length)"'
       - run: bash tools/ask_health2.sh; bash tools/ask_health.sh
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}" }
