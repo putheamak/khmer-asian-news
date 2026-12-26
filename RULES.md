@@ -1706,3 +1706,9 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - To check with Mak before 31 Dec: radar cost. 15–25 Dec: $0.50–0.75 a day. Flex answered only 17 of 93 calls on 25 Dec and 3 of 28 on the morning of 26 Dec,
   so January may cost much more than planned. Options: lower `daily_budget_usd`, fewer stories.
 - Found: `brief: fallback_models: [gemini-2.5-flash]` in config.yaml is retired by Google (404) → choose a new one together with the January cost decision.
+
+### 26 Dec 2026, 13:01 — Radar limit and income documents (Mak: "go ahead")
+- From 1 January 2027 the radar may spend at most $0.65 a day (config `brief: budget_from`; until then $1). Shares: 06:47 run up to 45 %, before 18:00 up to 75 %,
+  evening the rest. Test: tests/test_budget.py. If Flex keeps failing, expect about 9 stories a day instead of about 18: look at it with Mak in the first week.
+- Two private Claude Docs for Mak: "MESRI service offer (Khmer and English)" and "Google startup credits: draft answers for Taprom". Prices in [brackets] are only
+  suggestions. Google's page excludes consultancies, nonprofits and personal content sites, asks for a plan to seek investment, and gives credits for one year.

@@ -74,6 +74,10 @@ brief:
   # medium = about half the thinking of the normal setting. Back to full: remove these two lines. Watch passed/failed in ai-usage.
   thinking: {write: medium, check: medium}
   daily_budget_usd: 1.00    # no new summaries after this (stories without a checked summary are not published)
+  # Mak, 26 Dec 2026: at most $0.65 a day from 1 Jan (about $20 a month) when Google doubles its price. Shares: the 06:47 run may use up to 45 %,
+  # before 18:00 up to 75 %, so the evening run always has money for its stories. What a run does not use stays for the next one.
+  budget_from:
+    - {from: 2027-01-01, usd: 0.65, shares: [[12, 0.45], [18, 0.75]]}
   max_per_topic: 2          # variety
   max_per_country: 2
   max_cambodia: {km: 4, en: 3}   # Cambodia may take more room (most Khmer-language news is about Cambodia)

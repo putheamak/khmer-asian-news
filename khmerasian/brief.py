@@ -365,6 +365,21 @@ def prices(cfg: dict, day: str | None = None) -> tuple[float, float]:
     return (now[-1]["in"], now[-1]["out"]) if now else (1.50, 7.50)     # unknown = the full price, never too low
 
 
+def daily_budget(cfg: dict, now=None) -> float:
+    """The $ limit that holds right now (Mak, 26 Dec: $0.65 a day from 1 Jan 2027). `budget_from` = the limits with their start date.
+    A limit with `shares` keeps money for the later runs: [[hour, share], …] = before that hour (Cambodia) at most this part of the day."""
+    from datetime import datetime, timedelta, timezone
+    bc = cfg.get("brief") or {}
+    now = now or datetime.now(timezone.utc) + timedelta(hours=7)
+    act = [b for b in sorted(bc.get("budget_from") or [], key=lambda b: str(b["from"])) if str(b["from"]) <= now.date().isoformat()]
+    if not act:
+        return float(bc.get("daily_budget_usd", 1.0))
+    for hour, share in act[-1].get("shares") or []:
+        if now.hour < hour:
+            return round(act[-1]["usd"] * share, 4)
+    return float(act[-1]["usd"])
+
+
 def cost(cfg: dict, u: dict | None = None, day: str | None = None) -> float:
     u = u or USAGE
     p_in, p_out = prices(cfg, day)
@@ -510,7 +525,7 @@ def recheck(stories: list[dict], cfg: dict, report: list) -> int:
     for s in stories:
         if not s.get("brief_km") or s.get("check_v", 1) >= CHECK_V or n >= bc.get("max_recheck", 30):
             continue
-        if usage_today(cfg)["usd"] >= bc.get("daily_budget_usd", 1.0):
+        if usage_today(cfg)["usd"] >= daily_budget(cfg):
             break
         items = "\n".join(f"- {r['source']}: {r['title']}" + (f" | {r.get('snip')}" if r.get("snip") else "") for r in s["refs"])
         brief = without_background(s)
@@ -551,9 +566,9 @@ def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> in
         f = failed.get(s["key"])
         if f and f.get("v") == PROMPT_V and len(s["refs"]) <= f.get("refs", 0):
             continue                                 # failed before with the same outlets: do not pay again (11 Dec)
-        if usage_today(cfg)["usd"] >= bc.get("daily_budget_usd", 1.0):
+        if usage_today(cfg)["usd"] >= daily_budget(cfg):
             if not any("budget" in x for x in report):
-                report.append(f"💰 Daily AI budget (${bc.get('daily_budget_usd', 1.0):.2f}) reached: no more summaries today")
+                report.append(f"💰 Daily AI budget (${daily_budget(cfg):.2f} up to this run) reached: no more summaries in this run")
             break
         items = "\n".join(f"- {r['source']}: {r['title']}" + (f" | {r.get('summary') or r.get('snip')}" if r.get("summary") or r.get("snip") else "")
                           for r in s["refs"])
