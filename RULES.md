@@ -1785,6 +1785,6 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Test without any AI: `node tools/ask_services.mjs` (90 questions). When a new prakas comes: change the text file, `checked`, and the prakas link together.
 
 ### 26 Dec 2026, 23:33–23:37 — Guide pages opened, and governors of the whole country (Mak)
-- Mak said "ok" to three guide pages: provincial-governors (25 provinces, 8 khans), lost-id-card, passport → `status: ok`: open for everyone with the link, still hidden from Google.
-  birth-certificate and driving-licence stay drafts until he says ok.
+- Mak said "ok" to four guide pages: provincial-governors (25 provinces, 8 khans), lost-id-card, passport, birth-certificate → `status: ok`: open for everyone with the link, still hidden from Google.
+  driving-licence stays a draft until he says ok.
 - List of governors: the WHOLE country (cities, districts, khans), governors only. NO deputies ("harder to find").
