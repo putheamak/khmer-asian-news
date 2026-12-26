@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-25T11:49+00:00",
+ "updated": "2026-12-26T11:48+00:00",
  "opens": "19:00",
  "tonight": {
-  "date": "2026-12-25",
-  "id": "FBOaD2TFnhw"
+  "date": "2026-12-26",
+  "id": "wmECljBSzcU"
  },
  "days": [
   {
@@ -507,6 +507,22 @@
      "shows": [
       {
        "at": "19:00",
+       "id": "wmECljBSzcU",
+       "title": "Return of the Legend",
+       "link": "https://www.youtube.com/watch?v=wmECljBSzcU",
+       "channel": "Youku Movie",
+       "country": "cn",
+       "kind": "film",
+       "khmer_made": false,
+       "audio": "zh",
+       "minutes": 90,
+       "published": "2026-10-19T02:40:45Z",
+       "genre": "action",
+       "age": 13,
+       "views": 211889
+      },
+      {
+       "at": "20:40",
        "id": "Ypr55c51cAE",
        "title": "Crazy Snake",
        "link": "https://www.youtube.com/watch?v=Ypr55c51cAE",
@@ -522,7 +538,7 @@
        "views": 35986
       },
       {
-       "at": "20:40",
+       "at": "22:20",
        "id": "DOc56r5e1Zo",
        "title": "The Eightfold Siege",
        "link": "https://www.youtube.com/watch?v=DOc56r5e1Zo",
@@ -535,23 +551,7 @@
        "published": "2026-10-07T08:00:08Z",
        "genre": "",
        "age": 13,
-       "views": 16153
-      },
-      {
-       "at": "22:10",
-       "id": "pwc9mm4GD-0",
-       "title": "Novoland: The Castle in the Sky",
-       "link": "https://www.youtube.com/watch?v=pwc9mm4GD-0",
-       "channel": "WeTV Movie (Tencent)",
-       "country": "cn",
-       "kind": "film",
-       "khmer_made": false,
-       "audio": "zh",
-       "minutes": 91,
-       "published": "2025-06-17T13:01:35Z",
-       "genre": "action",
-       "age": 13,
-       "views": 30973
+       "views": 16154
       }
      ]
     },
@@ -577,22 +577,22 @@
       },
       {
        "at": "19:45",
-       "id": "Ck18DwAShQI",
-       "title": "លម្អៀង",
-       "link": "https://www.youtube.com/watch?v=Ck18DwAShQI",
+       "id": "iuOKSRT72P4",
+       "title": "At the Family Table - បាយផ្ទះ",
+       "link": "https://www.youtube.com/watch?v=iuOKSRT72P4",
        "channel": "Sastra Film",
        "country": "kh",
        "kind": "film",
        "khmer_made": true,
        "audio": "km",
-       "minutes": 54,
-       "published": "2024-09-14T13:00:13Z",
+       "minutes": 41,
+       "published": "2024-07-20T13:00:24Z",
        "genre": "",
        "age": 13,
-       "views": 62099
+       "views": 43579
       },
       {
-       "at": "20:50",
+       "at": "20:40",
        "id": "rWI9C-E6Icw",
        "title": "The Hand · សងដៃខ្ញុំវិញ",
        "link": "https://www.youtube.com/watch?v=rWI9C-E6Icw",
@@ -605,7 +605,158 @@
        "published": "2026-05-17T23:24:25Z",
        "genre": "horror",
        "age": 16,
-       "views": 2358941
+       "views": 2366991
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "halls": [
+    {
+     "id": "series",
+     "shows": [
+      {
+       "at": "19:00",
+       "channel": "KOOL Drama (Khmer Dub)",
+       "country": "cn",
+       "khmer_made": false,
+       "audio": "km",
+       "title": "ផែនការស្នេហ៏ឃាតករស្រី (Ancient Workplace, Love Handbook)",
+       "kind": "series",
+       "id": "6GtYKDQEQb8",
+       "series": "i0U_DHJytRs",
+       "ep": 3,
+       "eps": 30,
+       "total": null,
+       "minutes": 16,
+       "age": 13,
+       "genre": "series"
+      },
+      {
+       "at": "19:30",
+       "channel": "TVB Cambodia",
+       "country": "hk",
+       "khmer_made": false,
+       "audio": "km",
+       "title": "ភ្លើងអំណាចលើផ្លូវយុត្តិធម៌ (Momentary Lapse of Reason)",
+       "kind": "series",
+       "id": "IrMMd2_-o-Q",
+       "series": "fM79B7VqBEg",
+       "ep": 3,
+       "eps": 20,
+       "total": 20,
+       "minutes": 44,
+       "age": 13,
+       "genre": "series"
+      }
+     ]
+    },
+    {
+     "id": "films",
+     "shows": [
+      {
+       "at": "19:00",
+       "id": "6t56lIAY1io",
+       "title": "The Real Monkey King",
+       "link": "https://www.youtube.com/watch?v=6t56lIAY1io",
+       "channel": "Youku Movie",
+       "country": "cn",
+       "kind": "film",
+       "khmer_made": false,
+       "audio": "zh",
+       "minutes": 96,
+       "published": "2026-10-14T10:00:04Z",
+       "genre": "adventure",
+       "age": 13,
+       "views": 6597
+      },
+      {
+       "at": "20:50",
+       "id": "EaWZDb9HyCw",
+       "title": "Iron Cage Fighter",
+       "link": "https://www.youtube.com/watch?v=EaWZDb9HyCw",
+       "channel": "Youku Movie",
+       "country": "cn",
+       "kind": "film",
+       "khmer_made": false,
+       "audio": "zh",
+       "minutes": 92,
+       "published": "2026-10-13T08:00:10Z",
+       "genre": "",
+       "age": 13,
+       "views": 15493
+      },
+      {
+       "at": "22:35",
+       "id": "9t8Dp6VU--M",
+       "title": "Thunder Sisters",
+       "link": "https://www.youtube.com/watch?v=9t8Dp6VU--M",
+       "channel": "WeTV Movie (Tencent)",
+       "country": "cn",
+       "kind": "film",
+       "khmer_made": false,
+       "audio": "zh",
+       "minutes": 94,
+       "published": "2025-09-05T13:00:19Z",
+       "genre": "action",
+       "age": 13,
+       "views": 7393
+      }
+     ]
+    },
+    {
+     "id": "khmer",
+     "shows": [
+      {
+       "at": "19:00",
+       "channel": "Hang Meas Khmer Drama",
+       "country": "kh",
+       "khmer_made": true,
+       "audio": "km",
+       "title": "គ្រូគណិត (The Romantic Equation)",
+       "kind": "series",
+       "id": "pyh-SSf4OlQ",
+       "series": "ZRhsb-5wF50",
+       "ep": 3,
+       "eps": 13,
+       "total": null,
+       "minutes": 33,
+       "age": 13,
+       "genre": "series"
+      },
+      {
+       "at": "19:45",
+       "id": "ZI7S88Cer_0",
+       "title": "Not A Lover - បង្ខំកូនការ",
+       "link": "https://www.youtube.com/watch?v=ZI7S88Cer_0",
+       "channel": "Sastra Film",
+       "country": "kh",
+       "kind": "film",
+       "khmer_made": true,
+       "audio": "km",
+       "minutes": 40,
+       "published": "2023-11-19T12:00:10Z",
+       "genre": "romance",
+       "age": 13,
+       "views": 531878
+      },
+      {
+       "at": "20:35",
+       "id": "8W6vGW2kM2M",
+       "title": "ដន្លងមាន ដន្លងក្រ",
+       "link": "https://www.youtube.com/watch?v=8W6vGW2kM2M",
+       "channel": "Sastra Film",
+       "country": "kh",
+       "kind": "film",
+       "khmer_made": true,
+       "audio": "km",
+       "minutes": 42,
+       "published": "2024-08-04T13:00:11Z",
+       "genre": "",
+       "age": 13,
+       "views": 371502
       }
      ]
     }
@@ -615,6 +766,7 @@
  "shown": [
   "ndUNCaNYbHY",
   "f9j2MTYsF0o",
-  "FBOaD2TFnhw"
+  "FBOaD2TFnhw",
+  "wmECljBSzcU"
  ]
 }
