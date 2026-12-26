@@ -12,7 +12,7 @@ export const webRange = (q, office) => (office ? "year" : WEEK.test(q) ? "week" 
 // nothing personal leaves our server: e-mail addresses, links and long numbers (phone, ID card, account) are taken out
 export const webQuery = (q) => String(q).replace(/\S+@\S+/g, " ").replace(/https?:\/\/\S+/g, " ").replace(/[+]?[\d០-៩](?:[\s.-]?[\d០-៩]){6,}/g, " ")
   // search words, not a sentence: with «តើ … ប៉ុន្មាន?» the pages came back without the figure (26 Dec 15:01)
-  .replace(/^\s*(how much (is|are|does|do)|what('s| is| are)( the)?|who('s| is)( the)?|when (is|are|does|do)|can you tell me)\b/i, " ")
+  .replace(/^\s*how much (is|are|does|do)\b/i, "price ").replace(/^\s*(what('s| is| are)( the)?|who('s| is)( the)?|when (is|are|does|do)|can you tell me)\b/i, " ")
   .replace(/(បើក|បិទ)(ទ្វារ)?(នៅ)?ម៉ោង/g, "ម៉ោង$1").replace(/តើ(មាន)?|អស់?ប៉ុន្មាន|ប៉ុន្មាន|ជានរណា|ជាអ្នកណា|ថ្ងៃណាខ្លះ|នៅពេលណា|អ្វីខ្លះ|អ្វី|យ៉ាងណា|យ៉ាងម៉េច|ដែរឬទេ|ដែរទេ|ដែរ(?=\s|$|\?)|[?៖។!]/g, " ")
   .replace(/\s+/g, " ").trim().slice(0, 300);
 const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
@@ -44,7 +44,7 @@ export async function askWeb(env, words, range) {
     const seen = new Set(), out = [];
     for (const x of (await r.json()).results || []) {
       const h = host(x.url), text = String(x.content || "").replace(/[ \t]+/g, " ").trim();
-      if (!/^https?:/.test(x.url) || !h || text.length < 60 || seen.has(x.url) || WEB_NO.some((d) => h === d || h.endsWith("." + d))) continue;
+      if (!/^https?:/.test(x.url) || !h || text.length < 60 || (x.score ?? 1) < 0.25 || seen.has(x.url) || WEB_NO.some((d) => h === d || h.endsWith("." + d))) continue;
       seen.add(x.url);
       out.push({ name: `${h} · ${String(x.title || h).replace(/\s+/g, " ").trim().slice(0, 100)}`, url: x.url, checked: day, kind: "web", text: (x.published_date ? `(published ${x.published_date}) ` : "") + text.slice(0, 1800) });
       if (out.length === 5) break;
