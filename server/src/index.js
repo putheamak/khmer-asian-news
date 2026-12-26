@@ -151,6 +151,7 @@ const URL_IN_TEXT = /https?:\/\/|www\.|t\.me\/|\b[a-z0-9-]+\.(?:com|net|org|kh|m
 // RED = clearly against the community rules → frozen at once for the editor. YELLOW = needs a second look → waits for
 // another owner/admin of the same Page (or the editor when one person runs the Page). Everything else is GREEN → live.
 // Free word rules for now (no AI cost); edit these lists to tune them.
+import { WEB_DAY, WEB_FRESH, askWeb, webNothing, webRange, webRules, webTidy, webUsed } from "./askweb.js";
 import { ASK_OFFICE, ASK_WHERE, askFacts, askPlace, askPlaceNamePrompt, askPlaceNames, askOsm, askOsmFact } from "./askplaces.js";
 import { ASK_PERSON, askNamePrompt, askNames, askKnownPeople, askSamePerson, askPeople, askPersonPrompt } from "./askpeople.js";
 import { srcText, FORMAT, ASK_TOPICS, ASK_OFFICIAL, ASK_MAKE, askIsSmall, ASK_NEWS, askCore, askTopicsOf, askPick, askPrompt, askCites } from "./asklib.js";
@@ -3064,7 +3065,10 @@ async function askQuestion(req, env, me) {
   const wantStream = b.stream === true;
 
   // one round = pick the sources of ONE path, and ask Gemini. `topics` not empty = the official-service path.
-  let service = make || small ? new Set() : askTopicsOf(findQ), official = false, picked = [], h = null;
+  let service = make || small ? new Set() : askTopicsOf(findQ);
+  // "which papers for the new card?" after "I lost my card" is still about the lost card (its papers are different)
+  if (service.has("id-card") && prevQ && askTopicsOf(prevQ).has("id-lost") && !/លើកដំបូង|ផុត|first|renew|expire/i.test(q)) service = new Set(["id-lost"]);
+  let official = false, picked = [], h = null;
   const [lib, notes] = small || make ? [[], []] : await Promise.all([askLibrary(env), askNoteChunks(env)]);
   const usable = notes.concat(editor ? lib : lib.filter((c) => c.kind !== "draft"));   // drafts (not yet checked by Mak): editors only, also after Ask opens
   let switched = false, noService = false;
@@ -3099,7 +3103,17 @@ async function askQuestion(req, env, me) {
     if (before.length && follow) names = before;
     if (!names.length) { names = await askWho(env, talk, q); const same = askSamePerson(before, names); if (same.length) names = same; }
   }
+  // 26 Dec 14:36 (Mak: yes): the web, only when our own data and checked answers have nothing, never for official matters (askweb.js)
+  const webFact = fact?.office && env.TAVILY_API_KEY ? fact : null;                                          // "not confirmed" → look at this year's news first
+  let webAsk = !!env.TAVILY_API_KEY && !small && !make && !names.length && !service.size && (!fact || !!webFact) && !(ASK_OFFICIAL.test(findQ) && !webFact), webWords = "", webPages = null;
+  if (webFact) { webWords = findQ; fact = null; }
+  else if (webAsk && !noted && WEB_FRESH.test(q) && !ASK_NEWS.test(q)) webWords = findQ;
   const round = async () => {
+    if (webWords && webAsk) {
+      webAsk = false;                                                                                        // one search for one question
+      webPages = await askWeb(env, webWords, webRange(webWords + " " + q, !!webFact));
+      if (webFact && !webPages?.length) fact = webFact;
+    }
     if (fact) { official = false; picked = fact.sources; h = { fixed: fact.text, mode: fact.chat ? "chat" : fact.none ? "none" : "sourced", next: fact.next }; return; }
     official = service.size > 0 || (!make && !small && ASK_OFFICIAL.test(findQ));
     if (names.length) {
@@ -3110,11 +3124,12 @@ async function askQuestion(req, env, me) {
     if (service.size) picked = askPick(usable, findQ, service);
     else if (small || make) picked = [];
     else {
-      const wiki = await askWiki(env, findQ, km);
+      const wiki = webFact ? [] : await askWiki(env, findQ, km);
       const news = ASK_NEWS.test(q) ? lib.filter((c) => c.kind === "news").sort((x, y) => (x.at < y.at ? 1 : -1)).slice(0, 5) : [];
-      picked = [...news, ...askPick(usable, findQ, service).filter((c) => !news.includes(c)), ...wiki.slice(0, 2)].slice(0, 6);
+      picked = webPages?.length ? [...askPick(notes, findQ, service).slice(0, 1), ...webPages, ...(webFact ? [] : wiki.slice(0, 1))]
+        : [...news, ...askPick(usable, findQ, service).filter((c) => !news.includes(c)), ...wiki.slice(0, 2)].slice(0, 6);
     }
-    h = askKey(env) ? await askStream(env, askPrompt({ km, service: service.size > 0, official, picked, talk, q, today, noService }), wantStream) : { err: "no key" };
+    h = askKey(env) ? await askStream(env, askPrompt({ km, service: service.size > 0, official, picked, talk, q, today, noService, web: webAsk && !webPages && !official, webNote: webPages?.length ? webRules(today, !!webFact) : webPages || (webWords && !webAsk && !webFact) ? webNothing : "" }), wantStream) : { err: "no key" };
   };
   let again = 0;
   await round();
@@ -3133,10 +3148,12 @@ async function askQuestion(req, env, me) {
     }
     return ns.length ? `[${ns.join(", ")}]` : "";
   });
-  const MODE = /MODE:\s*(sourced|general|none|refused|chat|service)/i, tidy = (x) => x.replace(/\*\*/g, "");
+  const MODE = /MODE:\s*(sourced|general|none|refused|chat|service|web)/i, tidy = (x) => x.replace(/\*\*/g, "");
   let full = "", sent = 0, emitted = "";
   // the assistant says "this is an official service" → the same question again, with that service's sources only
   const switchTo = () => {
+    const wb = !service.size && /MODE:\s*web:?([^\n]*)\n/i.exec(full + (h.over ? "\n" : ""));                   // the assistant asks for a look at the web
+    if (wb && !webPages && !switched) { switched = noService = true; webWords = wb[1].replace(/[<>"«»]/g, " ").trim() || findQ; if (!webAsk) webWords = ""; return true; }
     const m = !service.size && /MODE:\s*service:?\s*([a-z-]+)[^a-z-]/i.exec(full + "\n"), k = m && m[1].toLowerCase();
     if (!m || !/\n/.test(full.slice(full.search(MODE)) + (h.over ? "\n" : ""))) return false;
     switched = true;
@@ -3164,13 +3181,15 @@ async function askQuestion(req, env, me) {
     order.length = 0;
     ans = tidy(renum(ans, mode === "sourced")).replace(/[ \t]+([.។,])/g, "$1").trim().slice(0, 5000);
     let covered = mode === "sourced" && order.length > 0;
+    if (covered && order.some((c) => c.kind === "web")) ans = webTidy(ans, picked, today);
     if ((mode === "sourced" && !covered) || (mode === "general" && service.size)) mode = service.size ? "none" : "general";
     // Mak, 22 Dec: no guessed fees or fines in official matters — an amount of money without a source is not shown
     if (official && !covered && mode !== "refused" && /[$៛]|\b(usd|khr|riels?|dollars?)\b|រៀល|ដុល្លារ/i.test(ans)) { mode = "none"; ans = sorry; }
     // the assistant took an everyday question for a service: its answer is a general one
     if (switched && mode === "none" && ans !== sorry) mode = "general";
     if (mode === "chat" && !small && !make && !fact?.chat && !/[\d០-៩]/.test(q)) mode = "general";              // 26 Dec: an invented fact was shown without its label
-    if ((!mode || mode === "service") && ans) mode = service.size ? "none" : "general";
+    if (webFact && !covered && !failed) { ans = webFact.text; mode = "none"; order.length = 0; }                // the web had no name either: "not confirmed", never a guess
+    if ((!mode || mode === "service" || mode === "web") && ans) mode = service.size ? "none" : "general";
     // AI not available, but this service has a prepared or checked answer: show it as it is — free and instant
     const ready = failed && service.size ? picked.find((c) => ["note", "draft"].includes(c.kind) && KHMER_RX.test(c.name) === km) : null;
     if (ready) { ans = ready.text.trim(); order.push(ready); covered = true; mode = "sourced"; }
@@ -3178,7 +3197,7 @@ async function askQuestion(req, env, me) {
     const general = mode === "general", sources = covered ? order.map((c) => ({ name: c.name, url: c.url, checked: c.checked, kind: c.kind, level: c.level })) : [];
     await env.DB.prepare("INSERT INTO ask_log (user_id, q, lang, covered, sources, created) VALUES (?, ?, ?, ?, ?, ?)")
       .bind(me.id, q.slice(0, 500), km ? "km" : "en", covered || mode === "chat" ? 1 : 0, JSON.stringify(mode === "error" ? ["error", h.err || "empty"] : general ? ["general"] : mode === "chat" ? ["chat"] : sources.map((x) => x.url)), now()).run();
-    return { answer: ans, covered, general, chat: mode === "chat", refused: mode === "refused", failed: mode === "error", map: mapLink, model: editor ? h.model || "" : undefined, sources, next: mode === "refused" || failed ? [] : next,
+    return { answer: ans, covered, general, chat: mode === "chat", web: sources.some((x) => x.kind === "web"), pages: editor && webPages ? webPages.length : undefined, refused: mode === "refused", failed: mode === "error", map: mapLink, model: editor ? h.model || "" : undefined, sources, next: mode === "refused" || failed ? [] : next,
       left: editor ? null : ASK_PER_USER_DAY - mine.n - 1 };
   };
   if (!wantStream) {
@@ -3229,7 +3248,7 @@ async function askHealth(env) {
     ASKOK.ok = !h.err; ASKOK.why = h.err || ""; ASKOK.model = h.model || "";
     if (!h.err) await h.r.text();
   }
-  return json({ ok: ASKOK.ok, why: ASKOK.why, free: !!env.GEMINI_FREE_KEY, model: ASKOK.model, seconds_ago: Math.round((Date.now() - ASKOK.at) / 1000) });
+  return json({ ok: ASKOK.ok, why: ASKOK.why, free: !!env.GEMINI_FREE_KEY, web: env.TAVILY_API_KEY ? { today: await webUsed(env), limit: WEB_DAY } : null, model: ASKOK.model, seconds_ago: Math.round((Date.now() - ASKOK.at) / 1000) });
 }
 async function askLog(env, me) {                         // the editor: recent questions, the unanswered ones first
   if (!isEditor(me, env)) throw fail("editors only", 403);

@@ -97,7 +97,7 @@ export function askPick(chunks, q, topics = askTopicsOf(q)) {
   }).filter((x) => x.keep).sort((a, b) => b.n - a.n).slice(0, top ? 5 : 3).map((x) => x.c);
 }
 // neighbours: a source that often holds the missing half of the answer (used after the exact ones)
-const ASK_NEAR = { "id-lost": ["id-card"], "id-card": ["id-lost"], licence: ["licence-foreigner"], "licence-foreigner": ["licence"], visa: ["visa-extend"], "visa-extend": ["visa", "fpcs"], "work-permit": ["visa-extend"],
+const ASK_NEAR = { "id-card": ["id-lost"], licence: ["licence-foreigner"], "licence-foreigner": ["licence"], visa: ["visa-extend"], "visa-extend": ["visa", "fpcs"], "work-permit": ["visa-extend"],
   business: ["business-duties"], "business-duties": ["business", "patent-tax"], "business-licence": ["business", "business-duties"], tax: ["patent-tax", "business-duties"], "patent-tax": ["tax"],
   "salary-tax": ["employer"], employer: ["labour", "salary-tax"], labour: ["employer"], "property-foreigner": ["land"], land: ["property-foreigner"], fpcs: ["visa-extend"] };
 export const FORMAT = (modes) => `
@@ -109,8 +109,8 @@ NEXT:
 - <a next question the person may want to ask>
 - <next question>
 - <next question>`;
-export const srcText = (picked) => (picked.length ? picked.map((c, i) => `[${i + 1}] ${c.kind === "pub" ? "PUBLICATION: " : c.kind === "draft" ? (c.level === "official" ? "OFFICE PAGE: " : "REPORTED: ") : ""}${c.name} (${c.url}, checked ${c.checked || "?"})\n${c.text.slice(0, 1900)}`).join("\n\n") : "(none)");
-export function askPrompt({ km, service, official, picked, talk, q, today, noService }) {
+export const srcText = (picked) => (picked.length ? picked.map((c, i) => `[${i + 1}] ${c.kind === "web" ? "WEB PAGE: " : c.kind === "pub" ? "PUBLICATION: " : c.kind === "draft" ? (c.level === "official" ? "OFFICE PAGE: " : "REPORTED: ") : ""}${c.name} (${c.url}, checked ${c.checked || "?"})\n${c.text.slice(0, 1900)}`).join("\n\n") : "(none)");
+export function askPrompt({ km, service, official, picked, talk, q, today, noService, web, webNote }) {
   const lang = km ? "plain, polite, everyday Khmer (Khmer letters only, never Thai, Lao or Burmese letters; no invented words)" : "the language of the question, NOT in Khmer (Khmer words only when the person asks for them)";
   if (service) return `You are «សួរតាព្រហ្ម / Ask Taprom», the assistant of taprom.com for people living in Cambodia. Today is ${today}.
 This is a question about an official service. Answer it clearly, like an experienced, kind information officer. Do not greet or introduce yourself.
@@ -118,6 +118,7 @@ This is a question about an official service. Answer it clearly, like an experie
   the source number after each fact, like [1] (digits 0-9 in the brackets). If a part is missing, give the part you have and say what to ask the office.
 - MODE none: no source fits. Do not invent any fee, document list or deadline. Still help: explain in general what the service is, which office
   handles it and what to ask there.
+- One case, one source: never take a fee or a number of days from a source about another case. For a step, say what to do there, not only where.
 - Copy the names of papers, offices and places letter by letter from the source.
 - Fit the person's case (Cambodian or foreigner, car or motorbike, first time or renewal). If the case is unclear and it changes the answer, give
   the most likely case, then ask ONE short question at the end.
@@ -146,15 +147,18 @@ First line = one MODE:
   or when it may have changed since your training (prices, office holders, events).
 ${noService ? "" : `- service:<name>: rare. ONLY when the person wants the procedure, fee, documents or rule of one of these services in Cambodia: ${Object.keys(ASK_TOPICS).join(", ")}
   ("licence" = driving licence for Cambodians). History, farming, health, home, school, travel, work advice are general. Then write nothing after this line.
-`}- refused: party politics or elections, a real person's crime case or private life, betting or lottery tips, medicine doses. Say kindly that you do
+`}${web ? `- web:<search words>: the answer needs a look at today's web: something that changes or is local (a price, an exchange rate, opening hours, the weather,
+  a timetable, an event or holiday date, recent news, a shop, school, hospital, company or product in Cambodia, who holds a post now) and no source below has it. Give 3 to 10
+  search words in the language of the question that stand alone, with the place. Then write nothing after this line. Not for things you know well.
+` : ""}- refused: party politics or elections, a real person's crime case or private life, betting or lottery tips, medicine doses. Say kindly that you do
   not cover it.
 Rules: you cannot remember or save anything: never promise to. ${official ? "This touches official matters and no checked source exists: explain it in general and say which office to ask, but give no fee, fine, deadline or document list.\n" : "never invent an official fee, deadline or document list.\n"}Health: general information, warning signs and when to see a doctor are welcome. Law and money: general information, not personal advice.
 Write in ${lang}. Start with the answer, no introduction. "When" («ពេលណា», «សម័យណា», «ឆ្នាំណា») = give the year or the century, and the king if known; "how many" = give the number. Length as the question needs: one line for a simple question, up to about 12 lines or a
 short list ("- ") for a rich one; a text the person asked you to write is written in full. No headings, no bold, no tables.
-
+${webNote || ""}
 Sources:
 ${srcText(picked)}
 
 ${talk}Question: ${q}
-${FORMAT(noService ? "chat|sourced|general|refused" : "chat|sourced|general|service:<name>|refused")}`;
+${FORMAT(["chat", "sourced", "general", noService ? "" : "service:<name>", web ? "web:<search words>" : "", webNote ? "none" : "", "refused"].filter(Boolean).join("|"))}`;
 }

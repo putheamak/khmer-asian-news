@@ -1284,3 +1284,21 @@ test("24 Dec 23:50 (Mak): Phsar offers wait in Moderation — seller facts, coun
   assert.equal((await api("/api/mod/counts", { token: ed })).data.total, n2.total);                                    // an order is not a request
   await api(`/api/orders/${o.data.order.id}`, { method: "POST", token: ed, body: { action: "cancel" } }); await act(c, "reject"); await act(a, "remove");
 });
+
+test("26 Dec 14:36 (Mak: yes, private first): Ask looks at the web only when our own data has nothing — never for official matters, at most 30 a day", async (t) => {
+  if (!process.env.FAKE_GEMINI) return t.skip("needs tools/local/fakegem.py");
+  const ed = await signIn(1001, "Mak"), ask = async (q, history = []) => (await api("/api/ask", { method: "POST", token: ed, body: { q, history } })).data;
+  const asked = async () => (await (await fetch("http://127.0.0.1:8790/web-asked")).json());
+  const n0 = (await asked()).length, today = new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10);
+  const a = await ask(`What is the petrol price today? call me 012 345 678 or a@b.com ${run}`);
+  assert.equal(a.web, true, JSON.stringify(a)); assert.equal(a.covered, true); assert.match(a.answer, /3,900 riel a litre \[1\]/); assert.doesNotMatch(a.answer, new RegExp(today));    // no invented date
+  assert.deepEqual(a.sources.map((x) => x.kind), ["web"]); assert.match(a.sources[0].name, /^oknha\.news/);
+  const l = await asked(); assert.equal(l.length, n0 + 1); assert.doesNotMatch(l[l.length - 1], /345|@/);                     // nothing personal leaves
+  await ask(`What is the petrol price today? call me 012 345 678 or a@b.com ${run}`); assert.equal((await asked()).length, n0 + 1);   // kept some hours
+  const b = await ask(`When does the boat to the island leave? ${run}`); assert.equal(b.web, true, JSON.stringify(b)); assert.match(b.answer, /12:00/);         // the assistant asked for the web itself
+  const c = await ask("Who is the governor of Khan Tuol Kouk?"); assert.equal(c.covered, false); assert.match(c.answer, /do not have a confirmed name/); assert.equal(c.web, false);   // only a deputy → no guess
+  const n1 = (await asked()).length;
+  for (const q of ["How much is the tourist visa fee today?", "hello", "Where is Khan Sen Sok police station?", "When was Angkor Wat built?", "What are the latest passport prices?"]) await ask(`${q}`);
+  assert.equal((await asked()).length, n1, JSON.stringify((await asked()).slice(n1)));
+  const h = (await (await fetch(`${BASE}/api/ask/health`)).json()).web; assert.equal(h.limit, 30); assert.ok(h.today >= 2);
+});

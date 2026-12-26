@@ -37,7 +37,7 @@ main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12p
 .src small{display:block;color:var(--mute)}
 .tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-bottom:4px}
 .tag.ok{background:#e3f5ea;color:var(--green)}.tag.no{background:#fff1d6;color:#8a5a00}.tag.gen{background:#fde8ec;color:#b3132b}
-.bot.gen{border-color:#f3b4bf}.gnote{display:block;margin-top:8px;font-size:12px;color:var(--mute)}
+.bot.gen{border-color:#f3b4bf}.bot.web{border-color:#e9cf8f}.tag.web{background:#fff3d6;color:#7a5200}.gnote{display:block;margin-top:8px;font-size:12px;color:var(--mute)}
 .nf{display:flex;flex-direction:column;gap:8px;margin-top:10px}.nf input,.nf textarea{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;background:var(--bg);color:var(--ink);width:100%}
 .nf textarea{min-height:140px;resize:vertical}.nrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.nl{list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:6px}
 .nl li{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;gap:8px;align-items:flex-start}.nl li div{flex:1}.mini{min-height:32px;padding:2px 10px;font-size:13px}
@@ -67,7 +67,7 @@ textarea{flex:1;min-height:48px;max-height:140px;resize:none;border:1px solid va
   <nav class="tabs2" aria-label="Ask Taprom"><a href="/ask/" aria-current="page">សួរ</a><a href="/publications/">ឯកសារកម្ពុជា</a></nav>
 </header>
 <main id="main" aria-live="polite">
-  <p class="warn" id="warn">🤖 ចម្លើយសរសេរដោយ AI ពីប្រភពផ្លូវការដែលបានរាយខាងក្រោមចម្លើយនីមួយៗ។ AI អាចខុសបាន ហើយច្បាប់អាចផ្លាស់ប្តូរ — សូមបញ្ជាក់ជាមួយការិយាល័យផ្លូវការជានិច្ច។ <b>កុំសរសេរព័ត៌មានផ្ទាល់ខ្លួន</b> (លេខលិខិតឆ្លងដែន លេខទូរស័ព្ទ…)៖ សំណួរត្រូវបានផ្ញើទៅ Google Gemini (សេវាឥតគិតថ្លៃ)៖ Google អាចអាន និងប្រើសំណួរ ដើម្បីកែលម្អផលិតផលរបស់ខ្លួន។<br><small>AI answers from the official sources listed under each answer. It can be wrong and rules change — always confirm with the office. Do not type personal details: questions are sent to Google Gemini (free service); Google may read them and use them to improve its products.</small></p>
+  <p class="warn" id="warn">🤖 ចម្លើយសរសេរដោយ AI ពីប្រភពផ្លូវការដែលបានរាយខាងក្រោមចម្លើយនីមួយៗ។ AI អាចខុសបាន ហើយច្បាប់អាចផ្លាស់ប្តូរ — សូមបញ្ជាក់ជាមួយការិយាល័យផ្លូវការជានិច្ច។ <b>កុំសរសេរព័ត៌មានផ្ទាល់ខ្លួន</b> (លេខលិខិតឆ្លងដែន លេខទូរស័ព្ទ…)៖ សំណួរត្រូវបានផ្ញើទៅ Google Gemini (សេវាឥតគិតថ្លៃ)៖ Google អាចអាន និងប្រើសំណួរ ដើម្បីកែលម្អផលិតផលរបស់ខ្លួន។ សំណួរខ្លះ (តម្លៃ ម៉ោងបើក អាកាសធាតុ…) ត្រូវបានផ្ញើទៅសេវាស្វែងរកវេប Tavily ដែរ ដើម្បីរកព័ត៌មានថ្មី។<br><small>AI answers from the official sources listed under each answer. It can be wrong and rules change — always confirm with the office. Do not type personal details: questions are sent to Google Gemini (free service); Google may read them and use them to improve its products. Some questions (prices, opening hours, weather…) are also sent to the web search service Tavily to find recent pages.</small></p>
   <div class="ex" id="ex">
     <button type="button">ធ្វើសំបុត្រកំណើតកូន ត្រូវការអ្វីខ្លះ?</button>
     <button type="button">ប្រឡងយកបណ្ណបើកបរ អស់ប៉ុន្មាន?</button>
@@ -108,13 +108,14 @@ function blocked(m){$("f").hidden=true;$("ex").hidden=true;add("bot no",m)}
 // 23 Dec (Mak: "AI speed and next-question chips"): the answer appears word by word while it is written; then its
 // sources, and 3 suggested next questions to tap
 function paint(wait,r){
-  const kindName=k=>k==="note"?"ពិនិត្យដោយអ្នកកែសម្រួល":k==="draft"?"រង់ចាំពិនិត្យ · សង្ខេបដោយ AI":k==="news"?"ព័ត៌មានរ៉ាដា តាព្រហ្ម":k==="wiki"?"Wikipedia":k==="scholar"?"OpenAlex · បញ្ជីស្រាវជ្រាវបើកចំហ":k==="place"?"ទិន្នន័យរដ្ឋបាលដែនដី · NCDD ២០២៤":k==="osm"?"© អ្នករួមចំណែក OpenStreetMap":k==="contact"?"លេខទំនាក់ទំនង · សូមផ្ទៀងផ្ទាត់":k==="pub"?"ឯកសារកម្ពុជា · សេចក្តីសង្ខេប":"គេហទំព័រផ្លូវការ";
+  const kindName=k=>k==="note"?"ពិនិត្យដោយអ្នកកែសម្រួល":k==="draft"?"រង់ចាំពិនិត្យ · សង្ខេបដោយ AI":k==="news"?"ព័ត៌មានរ៉ាដា តាព្រហ្ម":k==="web"?"ទំព័រវេប · មិនទាន់ពិនិត្យ":k==="wiki"?"Wikipedia":k==="scholar"?"OpenAlex · បញ្ជីស្រាវជ្រាវបើកចំហ":k==="place"?"ទិន្នន័យរដ្ឋបាលដែនដី · NCDD ២០២៤":k==="osm"?"© អ្នករួមចំណែក OpenStreetMap":k==="contact"?"លេខទំនាក់ទំនង · សូមផ្ទៀងផ្ទាត់":k==="pub"?"ឯកសារកម្ពុជា · សេចក្តីសង្ខេប":"គេហទំព័រផ្លូវការ";
   wait.dataset.draft=r.covered&&r.sources.some(s=>s.kind==="draft")?"1":"";
   wait.className="msg bot"+(r.covered?"":r.general?" gen":" no");
   // 25 Dec: chat (greeting, writing, translating) needs no label; when the AI service is down, say that and offer the same question again
   if(r.failed){wait.className="msg bot no";wait.innerHTML=`<div>${esc(r.answer)}</div><div class="nx"><button type="button">${esc(r.q||"")}</button></div>`;return}
-  if(r.chat)wait.className="msg bot";
-  wait.innerHTML=(r.chat?"":`<span class="tag ${r.covered&&!wait.dataset.draft?"ok":r.covered||r.general?"gen":"no"}">${r.covered&&wait.dataset.draft?"⏳ មានប្រភព — រង់ចាំនិពន្ធនាយកពិនិត្យ":r.covered?(r.sources.some(s=>s.kind==="note"||s.kind==="official")?"✓ ពីប្រភពដែលបានពិនិត្យ":"✓ មានប្រភព"):r.general?"ចម្លើយទូទៅពី AI":"មិនទាន់មានព័ត៌មានបានត្រួតពិនិត្យ"}</span>`)+`<div>${esc(r.answer)}</div>`+
+  if(r.chat)wait.className="msg bot";if(r.web)wait.className="msg bot web";
+  wait.innerHTML=(r.chat?"":`<span class="tag ${r.web?"web":r.covered&&!wait.dataset.draft?"ok":r.covered||r.general?"gen":"no"}">${r.web?"ពីវេប · យើងខ្ញុំមិនបានពិនិត្យទេ":r.covered&&wait.dataset.draft?"⏳ មានប្រភព — រង់ចាំនិពន្ធនាយកពិនិត្យ":r.covered?(r.sources.some(s=>s.kind==="note"||s.kind==="official")?"✓ ពីប្រភពដែលបានពិនិត្យ":"✓ មានប្រភព"):r.general?"ចម្លើយទូទៅពី AI":"មិនទាន់មានព័ត៌មានបានត្រួតពិនិត្យ"}</span>`)+`<div>${esc(r.answer)}</div>`+
+   (r.web?`<small class="gnote">AI សង្ខេបពីទំព័រវេបខាងក្រោម។ ព័ត៌មានអាចខុស ឬចាស់ សូមបើកតំណមើល មុនប្រើ។</small>`:"")+
    (r.general?`<small class="gnote">ចម្លើយនេះមកពីចំណេះដឹងទូទៅរបស់ AI មិនមែនពីប្រភពដែលបានពិនិត្យទេ ហើយអាចខុស ឬហួសសម័យ។ សូមផ្ទៀងផ្ទាត់មុនប្រើ។</small>`:"")+
    (r.sources.length?`<div class="srcs">${r.sources.map((s,i)=>{const inner=`[${i+1}] ${esc(s.name)}${/^https?:/.test(s.url)?" ↗":""}<small>${kindName(s.kind)} · អានថ្ងៃ ${esc(KM(s.checked||"?"))}</small>`;
      return /^https?:/.test(s.url)?`<a class="src" href="${esc(s.url)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="src">${inner}</div>`}).join("")}</div>`:"");

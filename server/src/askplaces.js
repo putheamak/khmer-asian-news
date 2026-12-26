@@ -52,7 +52,7 @@ export function askFacts(data, q, before, km) {
         sources: [{ name: hit.url.includes("akp.gov.kh") ? "AKP (ទីភ្នាក់ងារសារព័ត៌មានជាតិកម្ពុជា)" : "Wikipedia · " + decodeURIComponent(hit.url.split("/").pop()).replace(/_/g, " "), url: hit.url, checked: data.checked, kind: hit.url.includes("akp.gov.kh") ? "official" : "wiki", text: "" }] };
     }
     const p = askPlace(data, q) || askPlace(data, before), where = p ? label(data, p, km) : "";
-    return { none: true, sources: [], map: p ? mapUrl(hallOf(data, p)) : "", text: km
+    return { none: true, office: true, sources: [], map: p ? mapUrl(hallOf(data, p)) : "", text: km
       ? `សូមអភ័យទោស យើងខ្ញុំមិនទាន់មានឈ្មោះដែលបានផ្ទៀងផ្ទាត់សម្រាប់តំណែងនេះទេ${where ? ` (${where})` : ""}។ តំណែងនេះផ្លាស់ប្តូរញឹកញាប់ ដូច្នេះយើងខ្ញុំមិនទាយទេ។ សូមសួរសាលារដ្ឋបាលផ្ទាល់ ឬមើលទំព័រផ្លូវការរបស់រដ្ឋបាលនោះ។`
       : `Sorry, we do not have a confirmed name for this office${where ? ` (${where})` : ""}. It changes often, so we will not guess. Please ask the administration, or look at its official page.` };
   }
