@@ -1,0 +1,12 @@
+name: Police contact list from Open Development Cambodia (reads only)
+on: { workflow_dispatch: }
+permissions: { contents: read }
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          B=https://data.opendevelopmentcambodia.net/km/dataset/37b9dab1-d786-4e1f-b982-2c4c43551fd3/resource
+          for u in $B/a82f57f1-fcdf-4a14-9dfa-949437da9baf/download/police_contact_en__050221.csv $B/aafd1c51-ab5a-4404-ba13-dbfe61f24932/download/police_contact_kh__050221.csv; do
+            curl -sL -m 60 -A "TapromAsk/1.0 (https://taprom.com)" -w 'POLICE http=%{http_code} size=%{size_download}\n' -o /tmp/f "$u"; sed 's/\r$//' /tmp/f | sed "s/^/POLICE ${u##*/}|/"; done
