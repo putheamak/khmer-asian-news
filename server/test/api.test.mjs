@@ -1038,6 +1038,18 @@ test("25 Dec (Mak): Ask — a prepared answer waiting for Mak's check; found by 
   await api("/api/ask/notes/" + n.notes.find((x) => /^NSSF for/.test(x.title)).id, { method: "DELETE", token: ed });
 });
 
+test("26 Dec 12:08 (Mak's test): places, offices and addresses come from data, not from the AI", async (t) => {
+  if (!process.env.FAKE_GEMINI) return t.skip("needs tools/local/fakegem.py");
+  const ed = await signIn(1001, "Mak"), ask = async (q, history) => (await api("/api/ask", { method: "POST", token: ed, body: { q, history } })).data;
+  const a = await ask("តើខណ្ឌសែនសុខមានសង្កាត់អ្វីខ្លះ?");
+  assert.equal(a.covered, true, JSON.stringify(a)); assert.match(a.answer, /៦ សង្កាត់/); assert.equal(a.sources[0].kind, "place"); assert.ok(a.next.length >= 2);
+  const b = await ask("ចុះប្រជាជនវិញ?", [{ q: "តើខណ្ឌសែនសុខមានសង្កាត់អ្វីខ្លះ?", a: "…" }]); assert.match(b.answer, /១៨២,៩០៣/);
+  const c = await ask("ចុះរដ្ឋមន្ត្រីក្រសួងព័ត៌មានវិញឈ្មោះអី? ជានរណា?"); assert.equal(c.covered, true); assert.match(c.answer, /Neth Pheaktra/);
+  const d = await ask("តើចៅហ្វាយខណ្ឌទួលគោកឈ្មោះអ្វី?"); assert.equal(d.covered, false); assert.equal(d.general, false); assert.match(d.map, /google\.com\/maps/);   // not confirmed → never guessed
+  const e = await ask("តើសាលាសង្កាត់ក្នុងខណ្ឌទួលគោកមានទីតាំងនៅឯណាខ្លះ?"); assert.equal(e.failed, false); assert.match(e.answer, /១០ សង្កាត់/); assert.ok(e.map);
+  const f = await ask("ផ្សារអ៊ីអន២នៅឯណាដែរ?"); assert.equal(f.sources[0].kind, "osm", JSON.stringify(f)); assert.match(f.answer, /Street 1003/);
+});
+
 test("26 Dec (Mak): Ask never invents who a real person is — sources, or «no source»", async (t) => {
   if (!process.env.FAKE_GEMINI) return t.skip("needs tools/local/fakegem.py");
   const ed = await signIn(1001, "Mak"), ask = async (q, history) => (await api("/api/ask", { method: "POST", token: ed, body: { q, history } })).data;

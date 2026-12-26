@@ -151,6 +151,7 @@ const URL_IN_TEXT = /https?:\/\/|www\.|t\.me\/|\b[a-z0-9-]+\.(?:com|net|org|kh|m
 // RED = clearly against the community rules → frozen at once for the editor. YELLOW = needs a second look → waits for
 // another owner/admin of the same Page (or the editor when one person runs the Page). Everything else is GREEN → live.
 // Free word rules for now (no AI cost); edit these lists to tune them.
+import { ASK_OFFICE, ASK_WHERE, askFacts, askPlace, askPlaceNamePrompt, askPlaceNames, askOsm, askOsmFact } from "./askplaces.js";
 import { ASK_PERSON, askNamePrompt, askNames, askKnownPeople, askSamePerson, askPeople, askPersonPrompt } from "./askpeople.js";
 import { srcText, FORMAT, ASK_TOPICS, ASK_OFFICIAL, ASK_MAKE, ASK_SMALL, ASK_NEWS, askCore, askTopicsOf, askPick, askPrompt, askCites } from "./asklib.js";
 export const RED_WORDS = [
@@ -2861,6 +2862,13 @@ async function pubMarks(req, env, me, m, id) {
   ASKLIB = null;
   return json({ ok: true });
 }
+let ASKPLACES = null;
+async function askPlacesData(env) {
+  if (ASKPLACES && Date.now() - ASKPLACES.at < 30 * 60e3) return ASKPLACES.d;
+  const d = await siteJSON(env.ASK_SITE || env.SITE_URL || "https://taprom.com/", "ask-places.json");
+  if (d?.P) ASKPLACES = { at: Date.now(), d };
+  return ASKPLACES?.d || null;
+}
 async function askLibrary(env) {
   if (ASKLIB && Date.now() - ASKLIB.at < 10 * 60e3) return ASKLIB.chunks;
   const site = env.ASK_SITE || env.SITE_URL || "https://taprom.com/";
@@ -2994,12 +3002,12 @@ async function askStream(env, prompt, stream) {
   }
 }
 // who is the question about? → spellings of the name, or [] (nobody named)
-async function askWho(env, talk, q) {
+async function askWho(env, talk, q, prompt = askNamePrompt) {
   const models = env.ASK_MODELS ? env.ASK_MODELS.split(",") : env.GEMINI_FREE_KEY ? ASK_FREE : ASK_PAID, stop = new AbortController();
   try {
-    const h = await within(askTry(env, models[models.length - 1], askNamePrompt(talk, q), false, stop), 6000);
+    const h = await within(askTry(env, models[models.length - 1], prompt(talk, q), false, stop), 6000);
     let t = ""; for await (const p of askPieces(h)) t += p;
-    return askNames(t);
+    return prompt === askNamePrompt ? askNames(t) : askPlaceNames(t);
   } catch (e) { stop.abort(); return []; }
 }
 async function* askPieces(h) {
@@ -3043,8 +3051,8 @@ async function askQuestion(req, env, me) {
     : "Sorry — we do not have checked information for this question yet. Please ask the official office concerned. Your question has been noted so we can add it.";
   const down = km ? "សូមអភ័យទោស ប្រព័ន្ធ AI មិនដំណើរការមួយភ្លែត។ សំណួររបស់អ្នកមិនមានបញ្ហាទេ សូមសួរម្តងទៀតបន្តិចក្រោយ។"
     : "Sorry — the AI service is not answering right now. Your question is fine; please ask again in a moment.";
-  const used = km ? "សំណួរឥតគិតថ្លៃសម្រាប់ថ្ងៃនេះអស់ហើយ។ សូមត្រឡប់មកវិញក្រោយម៉ោង ៣ រសៀល (ម៉ោងនៅកម្ពុជា)។ សំណួរអំពីសេវារដ្ឋ ដូចជាទិដ្ឋាការ និងបណ្ណបើកបរ នៅតែមានចម្លើយ។"
-    : "Today's free questions are used up. Please come back after 3 pm (Cambodia time). Questions about official services, such as visas and driving licences, are still answered.";
+  const used = km ? "សំណួរឥតគិតថ្លៃសម្រាប់ថ្ងៃនេះអស់ហើយ។ សូមត្រឡប់មកវិញក្រោយម៉ោង ៣ រសៀល (ម៉ោងនៅកម្ពុជា)។ សំណួរអំពីសេវារដ្ឋ ដូចជាទិដ្ឋាការ និងបណ្ណបើកបរ និងសំណួរអំពីខេត្ត ខណ្ឌ សង្កាត់ នៅតែមានចម្លើយ។"
+    : "Today's free questions are used up. Please come back after 3 pm (Cambodia time). Questions about official services, such as visas and driving licences, and about provinces, khans and sangkats are still answered.";
   const unknown = km ? "សូមអភ័យទោស យើងខ្ញុំមិនទាន់មានប្រភពដែលអាចទុកចិត្តបានអំពីបុគ្គលនេះទេ ដូច្នេះយើងខ្ញុំមិនទាយទេ។ បើជាអ្នកស្រាវជ្រាវ ឬអ្នកនិពន្ធ សូមសរសេរឈ្មោះជាអក្សរឡាតាំង (ដូចក្នុងលិខិតឆ្លងដែន) ដើម្បីឱ្យស្វែងរកបានត្រឹមត្រូវជាងនេះ។"
     : "Sorry, we have no reliable source about this person, so we will not guess. If this is a researcher or a writer, please write the name in Latin letters, as in a passport, so the search works better.";
   const wantStream = b.stream === true;
@@ -3055,14 +3063,26 @@ async function askQuestion(req, env, me) {
   const usable = notes.concat(editor ? lib : lib.filter((c) => c.kind !== "draft"));   // drafts (not yet checked by Mak): editors only, also after Ask opens
   let switched = false, noService = false;
   // 26 Dec: a question about a real person → the name first (one small call), then only sources about that person
-  let names = [];
-  if (!small && !make && !service.size && (ASK_PERSON.test(q) || (prevQ && (follow || [...q].length < 60) && hist.slice(-3).some((x) => ASK_PERSON.test(x.q)) && !ASK_NEWS.test(q)))) {
+  // 26 Dec 12:08: places of Cambodia, who holds an office, addresses → from data, without the AI (askplaces.js)
+  let names = [], fact = null, mapLink = "";
+  if (!small && !make && !service.size) {
+    const data = await askPlacesData(env), prevs = hist.slice(-3).map((x) => x.q).reverse();
+    fact = askFacts(data, q, follow || /នោះ|នេះ|\b(it|there|that)\b/i.test(q) ? prevs.find((x) => askPlace(data || { P: [], D: [], C: [] }, x)) || "" : "", km);
+    if (!fact && ASK_WHERE.test(q) && !ASK_PERSON.test(q) && !ASK_OFFICIAL.test(q)) {
+      const places = await askWho(env, talk, q, askPlaceNamePrompt), hit = places.length ? await askOsm(env, places) : null;
+      if (hit) fact = askOsmFact(hit, km);
+      else if (places.length) mapLink = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(places[0] + ", Cambodia");
+    }
+    if (fact?.map) mapLink = fact.map;
+  }
+  if (!fact && !small && !make && !service.size && (ASK_PERSON.test(q) || (prevQ && (follow || [...q].length < 60) && hist.slice(-3).some((x) => ASK_PERSON.test(x.q)) && !ASK_NEWS.test(q)))) {
     names = km ? askKnownPeople(usable, q) : [];
     const before = !names.length && km && prevQ ? askKnownPeople(usable, hist.slice(-3).map((x) => x.q).join(" ")) : [];
     if (before.length && follow) names = before;
     if (!names.length) { names = await askWho(env, talk, q); const same = askSamePerson(before, names); if (same.length) names = same; }
   }
   const round = async () => {
+    if (fact) { official = false; picked = fact.sources; h = { fixed: fact.text, mode: fact.none ? "none" : "sourced", next: fact.next }; return; }
     official = service.size > 0 || (!make && !small && ASK_OFFICIAL.test(findQ));
     if (names.length) {
       picked = await askPeople(env, names, `${prevQ} ${q}`, km, usable, askPick(notes, findQ, new Set()), (n, exact) => askWiki(env, n, /[\u1780-\u17ff]/.test(n), exact));
@@ -3110,10 +3130,11 @@ async function askQuestion(req, env, me) {
   };
   // the light model sometimes stops in the middle of a sentence: ask once more
   // …or puts Thai, Lao or Burmese letters into a Khmer word: the same (unless the person asked for those languages)
-  const FOREIGN = names.length ? /[\u0e00-\u0eff\u1000-\u109f]/ : /[\u0e00-\u0eff\u1000-\u109f\u0400-\u04ff\u01a0-\u01b0\u1ea0-\u1ef9\u3040-\u30ff\u4e00-\u9fff]|[\u1780-\u17d3][a-z]/, cutOff = () => !again && !h.err && ((!/\n\s*NEXT/.test(full) && !/[។៕.!?)\]»"”:]\s*$/.test(full.trim()))
+  const FOREIGN = names.length ? /[\u0e00-\u0eff\u1000-\u109f]/ : /[\u0e00-\u0eff\u1000-\u109f\u0400-\u04ff\u01a0-\u01b0\u1ea0-\u1ef9\u3040-\u30ff\u4e00-\u9fff]|[\u1780-\u17d3][a-z]/, cutOff = () => (!h.err && !h.fixed && again < 2 && !(full.split(/ANSWER:\s*/)[1] || "").trim() && !/^\s*MODE:\s*(none|refused)/i.test(full) ? (noService = true, !!++again) : false)      // 26 Dec: an empty answer (twice in Mak's test) → asked again
+    || !again && !h.err && !h.fixed && ((!/\n\s*NEXT/.test(full) && !/[។៕.!?)\]»"”:]\s*$/.test(full.trim()))
     || (km && FOREIGN.test(full.split(/\n\s*NEXT/)[0]) && !FOREIGN.test(q) && !/ថៃ|ឡាវ|ភូមា|មីយ៉ាន់ម៉ា|ចិន|ជប៉ុន|វៀតណាម|រុស្ស/.test(findQ))) && !!++again;
   const read = async (onPiece) => {
-    if (h.fixed) { full = `MODE: none\nANSWER:\n${h.fixed}\nNEXT:\n`; return; }
+    if (h.fixed) { full = `MODE: ${h.mode || "none"}\nANSWER:\n${h.fixed}\nNEXT:\n${(h.next || []).map((x) => "- " + x).join("\n")}`; return; }
     if (h.err) return;
     for await (const p of askPieces(h)) { full += p; if (switchTo()) return "again"; if (onPiece) await onPiece(); }
     h.over = true; return switchTo() ? "again" : "";
@@ -3139,12 +3160,12 @@ async function askQuestion(req, env, me) {
     const general = mode === "general", sources = covered ? order.map((c) => ({ name: c.name, url: c.url, checked: c.checked, kind: c.kind, level: c.level })) : [];
     await env.DB.prepare("INSERT INTO ask_log (user_id, q, lang, covered, sources, created) VALUES (?, ?, ?, ?, ?, ?)")
       .bind(me.id, q.slice(0, 500), km ? "km" : "en", covered || mode === "chat" ? 1 : 0, JSON.stringify(mode === "error" ? ["error", h.err || "empty"] : general ? ["general"] : mode === "chat" ? ["chat"] : sources.map((x) => x.url)), now()).run();
-    return { answer: ans, covered, general, chat: mode === "chat", refused: mode === "refused", failed: mode === "error", model: editor ? h.model || "" : undefined, sources, next: mode === "refused" || failed ? [] : next,
+    return { answer: ans, covered, general, chat: mode === "chat", refused: mode === "refused", failed: mode === "error", map: mapLink, model: editor ? h.model || "" : undefined, sources, next: mode === "refused" || failed ? [] : next,
       left: editor ? null : ASK_PER_USER_DAY - mine.n - 1 };
   };
   if (!wantStream) {
     if ((await read()) === "again") { full = ""; await round(); await read(); }
-    if (cutOff()) { full = ""; await round(); await read(); }
+    while (cutOff()) { full = ""; await round(); await read(); }
     return json(await finish());
   }
   // stream: "data: {"t": text}" while the answer is written, then "data: {"done": true, …}" with sources and next questions
@@ -3171,7 +3192,7 @@ async function askQuestion(req, env, me) {
   (async () => {
     try {
       if ((await read(show)) === "again") { full = ""; sent = 0; await round(); await read(show); }
-      if (cutOff()) { full = ""; sent = 0; await round(); await read(show); }
+      while (cutOff()) { full = ""; sent = 0; await round(); await read(show); }
       await send({ done: true, ...(await finish()) });
     } catch (e) {
       console.log("ask stream", e);

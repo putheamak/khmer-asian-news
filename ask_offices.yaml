@@ -1,0 +1,36 @@
+# Who holds which public office (26 Dec 2026, Mak's test: Ask had no source for ministers). Neutral facts only: name, office, source, date read.
+# Ask NEVER answers "who is the minister/governor" from the AI's memory: an office that is not here gets "not confirmed".
+# Check again after every reshuffle and at least every 3 months. Khmer names: waiting for Mak's check.
+checked: "2026-12-26"
+url: "https://en.wikipedia.org/wiki/Cabinet_of_Hun_Manet"
+offices:            # key words (km | en) ; office km ; office en ; name km ; name en ; since ; optional own url
+  - ["នាយករដ្ឋមន្ត្រី|prime minister", "នាយករដ្ឋមន្ត្រី", "Prime Minister", "ហ៊ុន ម៉ាណែត", "Hun Manet", "2023-08-22"]
+  - ["សេដ្ឋកិច្ច|ហិរញ្ញវត្ថុ|econom|financ", "រដ្ឋមន្ត្រីក្រសួងសេដ្ឋកិច្ច និងហិរញ្ញវត្ថុ (ឧបនាយករដ្ឋមន្ត្រី)", "Minister of Economy and Finance (Deputy Prime Minister)", "អូន ព័ន្ធមុនីរ័ត្ន", "Aun Pornmoniroth", "2023-08-22"]
+  - ["មហាផ្ទៃ|interior", "រដ្ឋមន្ត្រីក្រសួងមហាផ្ទៃ (ឧបនាយករដ្ឋមន្ត្រី)", "Minister of Interior (Deputy Prime Minister)", "ស សុខា", "Sar Sokha", "2023-08-22"]
+  - ["ការពារជាតិ|defen[cs]e", "រដ្ឋមន្ត្រីក្រសួងការពារជាតិ (ឧបនាយករដ្ឋមន្ត្រី)", "Minister of National Defence (Deputy Prime Minister)", "ទៀ សីហា", "Tea Seiha", "2023-08-22"]
+  - ["អប់រំ|យុវជន|កីឡា|education|sport", "រដ្ឋមន្ត្រីក្រសួងអប់រំ យុវជន និងកីឡា (ឧបនាយករដ្ឋមន្ត្រី)", "Minister of Education, Youth and Sport (Deputy Prime Minister)", "ហង់ជួន ណារ៉ុន", "Hangchuon Naron", "2023-08-22"]
+  - ["ការបរទេស|foreign", "រដ្ឋមន្ត្រីក្រសួងការបរទេស និងសហប្រតិបត្តិការអន្តរជាតិ (ឧបនាយករដ្ឋមន្ត្រី)", "Minister of Foreign Affairs and International Cooperation (Deputy Prime Minister)", "ប្រាក់ សុខុន", "Prak Sokhonn", "2024-11-20"]
+  - ["យុត្តិធម៌|justice", "រដ្ឋមន្ត្រីក្រសួងយុត្តិធម៌ (ឧបនាយករដ្ឋមន្ត្រី)", "Minister of Justice (Deputy Prime Minister)", "កើត រិទ្ធ", "Koeut Rith", "2023-08-22"]
+  - ["រៀបចំដែនដី|ដែនដី|សំណង់|land management|construction", "រដ្ឋមន្ត្រីក្រសួងរៀបចំដែនដី នគរូបនីយកម្ម និងសំណង់ (ឧបនាយករដ្ឋមន្ត្រី)", "Minister of Land Management, Urban Planning and Construction (Deputy Prime Minister)", "សាយ សំអាល់", "Say Sam Al", "2023-08-22"]
+  - ["មុខងារសាធារណៈ|civil service", "រដ្ឋមន្ត្រីក្រសួងមុខងារសាធារណៈ (ឧបនាយករដ្ឋមន្ត្រី)", "Minister of Civil Service (Deputy Prime Minister)", "ហ៊ុន ម៉ានី", "Hun Many", "2023-08-22"]
+  - ["កសិកម្ម|រុក្ខាប្រមាញ់|នេសាទ|agricultur|fisher", "រដ្ឋមន្ត្រីក្រសួងកសិកម្ម រុក្ខាប្រមាញ់ និងនេសាទ", "Minister of Agriculture, Forestry and Fisheries", "ឌិត ទីណា", "Dith Tina", "2023-08-22"]
+  - ["ពាណិជ្ជកម្ម|commerce|trade", "រដ្ឋមន្ត្រីក្រសួងពាណិជ្ជកម្ម", "Minister of Commerce", "ចម និម្មល", "Cham Nimul", "2023-08-22"]
+  - ["ធម្មការ|សាសនា|cult|religion", "រដ្ឋមន្ត្រីក្រសួងធម្មការ និងសាសនា", "Minister of Cults and Religion", "ចាយ បូរិន", "Chay Borin", "2023-08-22"]
+  - ["វប្បធម៌|cultur", "រដ្ឋមន្ត្រីក្រសួងវប្បធម៌ និងវិចិត្រសិល្បៈ", "Minister of Culture and Fine Arts", "ភឿង សកុណា", "Phoeurng Sackona", "2023-08-22"]
+  - ["បរិស្ថាន|environment", "រដ្ឋមន្ត្រីក្រសួងបរិស្ថាន", "Minister of Environment", "អ៊ាង សុផល្លែត", "Eang Sophalleth", "2023-08-22"]
+  - ["សុខាភិបាល|health", "រដ្ឋមន្ត្រីក្រសួងសុខាភិបាល", "Minister of Health", "ឈាង រ៉ា", "Chheang Ra", "2023-08-22"]
+  - ["ឧស្សាហកម្ម|វិទ្យាសាស្ត្រ|នវានុវត្តន៍|industry|science|innovation", "រដ្ឋមន្ត្រីក្រសួងឧស្សាហកម្ម វិទ្យាសាស្ត្រ បច្ចេកវិទ្យា និងនវានុវត្តន៍", "Minister of Industry, Science, Technology and Innovation", "ហែម វណ្ណឌី", "Hem Vanndy", "2023-08-22"]
+  - ["ព័ត៌មាន|information", "រដ្ឋមន្ត្រីក្រសួងព័ត៌មាន", "Minister of Information", "នេត្រ ភក្ត្រា", "Neth Pheaktra", "2023-08-22", "https://www.akp.gov.kh/post/detail/383714"]
+  - ["អធិការកិច្ច|inspection", "រដ្ឋមន្ត្រីក្រសួងអធិការកិច្ច", "Minister of Inspection", "សុខ សូកេន", "Sok Soken", "2024-09-20"]
+  - ["ការងារ|បណ្តុះបណ្តាលវិជ្ជាជីវៈ|labou?r", "រដ្ឋមន្ត្រីក្រសួងការងារ និងបណ្តុះបណ្តាលវិជ្ជាជីវៈ", "Minister of Labour and Vocational Training", "ហេង សួរ", "Heng Sour", "2023-08-22"]
+  - ["រ៉ែ|ថាមពល|mines|energy", "រដ្ឋមន្ត្រីក្រសួងរ៉ែ និងថាមពល", "Minister of Mines and Energy", "កែវ រតនៈ", "Keo Rattanak", "2023-08-22"]
+  - ["ផែនការ|planning", "រដ្ឋមន្ត្រីក្រសួងផែនការ", "Minister of Planning", "ប៊ិន ត្រឈៃ", "Bin Trochhey", "2023-08-22"]
+  - ["ប្រៃសណីយ៍|ទូរគមនាគមន៍|posts?|telecom", "រដ្ឋមន្ត្រីក្រសួងប្រៃសណីយ៍ និងទូរគមនាគមន៍", "Minister of Posts and Telecommunications", "ជា វ៉ាន់ដេត", "Chea Vandeth", "2023-08-22"]
+  - ["សាធារណការ|ដឹកជញ្ជូន|public works|transport", "រដ្ឋមន្ត្រីក្រសួងសាធារណការ និងដឹកជញ្ជូន", "Minister of Public Works and Transport", "ប៉េង ពោធិ៍នា", "Peng Ponea", "2023-08-22"]
+  - ["អភិវឌ្ឍន៍ជនបទ|ជនបទ|rural", "រដ្ឋមន្ត្រីក្រសួងអភិវឌ្ឍន៍ជនបទ", "Minister of Rural Development", "ឆាយ ឫទ្ធិសែន", "Chhay Rithysen", "2023-08-22"]
+  - ["សង្គមកិច្ច|អតីតយុទ្ធជន|social affairs|veteran", "រដ្ឋមន្ត្រីក្រសួងសង្គមកិច្ច អតីតយុទ្ធជន និងយុវនីតិសម្បទា", "Minister of Social Affairs, Veterans and Youth Rehabilitation", "ជា សុមេធី", "Chea Somethy", "2023-08-22"]
+  - ["ទេសចរណ៍|tourism", "រដ្ឋមន្ត្រីក្រសួងទេសចរណ៍", "Minister of Tourism", "ហួត ហាក់", "Huot Hak", "2024-09-20"]
+  - ["ធនធានទឹក|ឧតុនិយម|water resources|meteorolog", "រដ្ឋមន្ត្រីក្រសួងធនធានទឹក និងឧតុនិយម", "Minister of Water Resources and Meteorology", "ថោ ជេដ្ឋា", "Thor Chetha", "2023-08-22"]
+  - ["កិច្ចការនារី|នារី|women", "រដ្ឋមន្ត្រីក្រសួងកិច្ចការនារី", "Minister of Women's Affairs", "អ៊ឹង កន្ថាផាវី", "Ing Kantha Phavi", "2023-08-22"]
+  - ["អភិបាល.*រាជធានី|អភិបាល.*ភ្នំពេញ|រាជធានី.*អភិបាល|governor.*phnom penh|phnom penh.*governor|mayor.*phnom penh", "អភិបាលរាជធានីភ្នំពេញ", "Governor of Phnom Penh", "ឃួង ស្រេង", "Khuong Sreng", "", "https://www.wikiwand.com/en/List_of_governors_of_Phnom_Penh"]
+  - ["អភិបាល.*មណ្ឌលគិរី|governor.*mondul ?kiri|mondul ?kiri.*governor", "អភិបាលខេត្តមណ្ឌលគិរី", "Governor of Mondulkiri", "គង់ គឹមនី", "Kong Kimny", "2026-05", "https://www.akp.gov.kh/post/detail/371077"]

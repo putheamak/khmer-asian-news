@@ -50,12 +50,20 @@ async function openAlex(env, names) {
       works.length && "Most cited works:\n" + works.filter((x) => x.title).map((x) => `- ${x.title.replace(/<[^>]+>/g, "")} (${x.publication_year || "?"}${x.primary_location?.source?.display_name ? ", " + x.primary_location.source.display_name : ""})`).join("\n"),
       "The index does not give teaching posts, titles or biography.", others && `Careful: ${others} other researcher(s) have the same name.`].filter(Boolean).join("\n").slice(0, 1900) };
 }
+// 26 Dec: on the live site OpenAlex sometimes did not answer (one paper shown instead of 74 works): try twice, keep a good answer 30 days
+async function openAlexKept(env, names) {
+  const k = "oa:" + askNameNorm(names[0] || ""), t = Math.floor(Date.now() / 1000);
+  try { const c = await env.DB.prepare("SELECT v FROM ask_cache WHERE k = ? AND at > ?").bind(k, t - 30 * 86400).first(); if (c) return JSON.parse(c.v); } catch (e) { /* no cache */ }
+  const v = (await openAlex(env, names)) || (await openAlex(env, names.slice(0, 2)));
+  if (v) await env.DB.prepare("INSERT INTO ask_cache (k, v, at) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, at = excluded.at").bind(k, JSON.stringify(v), t).run().catch(() => {});
+  return v;
+}
 // names → the sources that are really about this person
 export async function askPeople(env, names, q, km, usable, notes, wikiOf) {
   const want = new Set(names.map(askNameNorm)), chunksPub = usable.filter((c) => c.kind === "pub" && (c.authors || []).some((a) => want.has(askNameNorm(a))));
   const known = chunksPub.flatMap((c) => c.authors).find((a) => want.has(askNameNorm(a)));                       // our own list has the right spelling
   const tries = [...new Set([known, ...names].filter(Boolean))].slice(0, 4);
-  const [oa, ...wk] = await Promise.all([openAlex(env, tries), ...tries.slice(0, 2).flatMap((n) => [wikiOf(n, true).then((x) => x.map((c) => ({ ...c, exact: true }))), wikiOf(n, false)])]);
+  const [oa, ...wk] = await Promise.all([openAlexKept(env, tries), ...tries.slice(0, 2).flatMap((n) => [wikiOf(n, true).then((x) => x.map((c) => ({ ...c, exact: true }))), wikiOf(n, false)])]);
   const qn = q.replace(/\s+/g, "");
   const wiki = wk.flat().filter((c, i, all) => all.findIndex((x) => x.url === c.url) === i).filter((c) => {
     if (c.exact) return true;
@@ -75,7 +83,7 @@ export function askPersonPrompt({ km, picked, talk, q, today, srcText, format })
 - You cannot remember or save anything: never promise to.
 - Books and papers: list up to 6 of the works in the sources that fit the question, with their year, titles in their original language.
 - Party politics, crime cases and private life are not covered: MODE refused.
-- Write in ${km ? "plain, polite Khmer; Khmer letters only, except names and titles of works" : "the language of the question"}. The answer first. No headings, no bold.
+- Write in ${km ? "plain, polite Khmer; Khmer letters only, except names and titles of works" : "the language of the question"}. The answer first: no greeting, do not introduce yourself. No headings, no bold.
 MODE sourced = the sources say something useful about this person or question. MODE none = they do not.
 
 Sources:

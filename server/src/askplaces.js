@@ -1,0 +1,134 @@
+// 26 Dec 12:08 (Mak's test): khan governors, sangkats, ministers, addresses. Facts come from data, NOT from the AI: instant, free, always the same.
+// docs/ask-places.json = NCDD gazetteer (MIT package) + area/population (Wikipedia/census) + ask_offices.yaml. Built by tools/build_places.py.
+// Addresses: OpenStreetMap search (Nominatim). Its rules (operations.osmfoundation.org/policies/nominatim): at most 1 request a second for the whole
+// app, our own User-Agent, credit to OpenStreetMap, answers kept (ask_cache), no autocomplete, no bulk. Do not loosen this.
+import { askSkelLa } from "./askpeople.js";
+const kd = (n) => String(n).replace(/\d/g, (d) => "០១២៣៤៥៦៧៨៩"[d]), th = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+const norm = (s) => String(s).replace(/[\u200b-\u200d\s]/g, "").replace(/ចម្ការ/g, "ចំការ").replace(/ឬស្សី|ឬស្សី/g, "ឫស្សី").replace(/ទួលគោគ/g, "ទួលគោក").replace(/ប្រាំពីរមករា|7មករា/g, "៧មករា").replace(/ដណ្តើម/g, "ដណ្ដើម");
+const NAME = /ឈ្មោះ|ជានរណា|ជាអ្នកណា|អ្នកណា|នរណា|បច្ចុប្បន្ន|សព្វថ្ងៃ|\bwho\b|\bname\b|current/i, PAST = /អតីត|ដំបូង|មុនគេ|ធ្លាប់|ពីមុន|ក្លាយ|former|first|previous|become|history/i;
+export const ASK_OFFICE = /រដ្ឋមន្ត្រី|អភិបាល|ចៅហ្វាយ(ខណ្ឌ|ខេត្ត|ស្រុក|ក្រុង|រាជធានី)|ចៅសង្កាត់|មេឃុំ|\bministers?\b|governor|\bmayor\b|commune chief/i;
+const LIST = /អ្វីខ្លះ|អីខ្លះ|ណាខ្លះ|ប៉ុន្មាន|how many|which|what|list/i, SUB = /សង្កាត់|ឃុំ|ខណ្ឌ|ស្រុក|ក្រុង|ខេត្ត|sangkat|commune|khan|district|province/i;
+const AREA = /ផ្ទៃដី|ផ្ទៃក្រឡា|ទំហំ|គីឡូម៉ែត្រការ៉េ|គីឡូម៉ែតការ៉េ|\barea\b|km2|km²|square k|how (big|large)/i, POP = /ប្រជាជន|ប្រជាពលរដ្ឋ|population|how many people|inhabitants/i;
+const HALL = /សាលា(សង្កាត់|ខណ្ឌ|ឃុំ|ស្រុក|ក្រុង|ខេត្ត|រាជធានី)|(commune|sangkat|khan|district|city|provincial) (hall|office)/i, PHONE = /លេខ(ទំនាក់ទំនង|ទូរស័ព្ទ|ទូរសព្ទ)|phone|contact/i;
+export const ASK_WHERE = /នៅឯណា|នៅទីណា|នៅត្រង់ណា|ទីតាំង|អាសយដ្ឋាន|ខណ្ឌណា|ខេត្តណា|ស្រុកណា|\bwhere (is|are|can i find)\b|\baddress\b|located|which (khan|province|district)/i;
+const mapUrl = (q) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+
+// the place named in the text: {lv: "P"|"D"|"C", …}. A district or commune needs its word before it (ខណ្ឌសែនសុខ), so a name inside another word is never taken.
+export function askPlace(data, text) {
+  const t = norm(text), best = [];
+  const near = (n, words) => { let i = -1; while ((i = t.indexOf(n, i + 1)) >= 0) if (words.some((w) => t.slice(0, i).endsWith(w))) return true; return false; };
+  for (const [k, en] of data.C.map((c) => [norm(c[1]), c])) if (k.length > 2 && near(k, ["សង្កាត់", "ឃុំ"])) best.push({ lv: "C", x: en, n: k.length });
+  for (const d of data.D) { const k = norm(d.km); if (near(k, ["ខណ្ឌ", "ស្រុក", "ក្រុង"])) best.push({ lv: "D", x: d, n: k.length + 100 }); }
+  if (!best.length) for (const p of data.P) { const k = norm(p.km); if (t.includes(k)) best.push({ lv: "P", x: p, n: k.length }); }
+  if (!best.length && /[a-z]/i.test(text)) {
+    const w = text.toLowerCase().replace(/\bkork\b/g, "kouk").replace(/[^a-z' ]/g, " ").split(/\s+/).filter(Boolean), grams = [];
+    for (let i = 0; i < w.length; i++) for (let k = 1; k <= 3; k++) if (w[i + k - 1]) grams.push({ s: askSkelLa(w.slice(i, i + k).join(" ").replace(/ /g, "")), pre: w[i - 1] || "", post: w[i + k] || "", raw: w.slice(i, i + k).join("") });
+    const lvl = (g, a) => a.includes(g.pre) || a.includes(g.post), eq = (g, en) => g.s.length > 1 && g.s === askSkelLa(en.replace(/ /g, "")) && g.raw[0] === en[0].toLowerCase();
+    for (const d of data.D) if (grams.some((g) => lvl(g, ["khan", "district", "srok", "krong", "section"]) && eq(g, d.en))) best.push({ lv: "D", x: d, n: 100 + (d.c.startsWith("12") ? 1 : 0) });
+    if (!best.length) for (const c of data.C) if (grams.some((g) => lvl(g, ["sangkat", "commune", "khum"]) && eq(g, c[2]))) best.push({ lv: "C", x: c, n: c[0].startsWith("12") ? 2 : 1 });
+    if (!best.length) for (const p of data.P) if (grams.some((g) => g.raw.length > 2 && eq(g, p.en.normalize("NFD").replace(/[\u0300-\u036f]/g, "")))) best.push({ lv: "P", x: p, n: g0(p) });
+  }
+  best.sort((a, b) => b.n - a.n || (b.lv === "C") - (a.lv === "C") || (a.lv === "C" ? b.x[0].startsWith("12") - a.x[0].startsWith("12") : 0));
+  // communes with the same name: Phnom Penh first, the others are mentioned
+  return best[0] ? { ...best[0], same: best[0].lv === "C" ? best.slice(1).filter((x) => x.lv === "C" && x.n === best[0].n).slice(0, 3) : [] } : null;
+}
+const g0 = (p) => p.en.length;
+// → { text, sources, map, none } or null (not a question that data can answer)
+export function askFacts(data, q, before, km) {
+  if (!data) return null;
+  const src = { name: km ? "បញ្ជីឈ្មោះភូមិ ឃុំ ស្រុក ខេត្ត (NCDD)" : "Cambodia gazetteer (NCDD): provinces, districts, communes", url: data.source, checked: data.checked, kind: "place", text: "" };
+  const stat = (x) => ({ name: `Wikipedia · ${x.en}`, url: x.url, checked: data.checked, kind: "wiki", text: "" });
+  // 1. who holds an office
+  if (ASK_OFFICE.test(q) && NAME.test(q) && !PAST.test(q)) {
+    const low = q.toLowerCase(), minister = /រដ្ឋមន្ត្រី|minister/i.test(q), pm = /នាយករដ្ឋមន្ត្រី|prime minister/i.test(q), local = /ខណ្ឌ|ស្រុក|សង្កាត់|ឃុំ|ក្រុង|khan|district|commune/i.test(q);
+    const hit = local ? null : data.offices.find((o) => (minister ? (pm ? /prime minister$/i.test(o.en) : !/governor|prime minister$/i.test(o.en)) : /governor/i.test(o.en)) && new RegExp(o.rx, "i").test(low));
+    if (hit) {
+      const since = /^\d{4}-\d\d-\d\d$/.test(hit.since) ? hit.since.split("-").reverse().join("/") : "";
+      return { text: km ? `${hit.km} គឺ ${/Nimul|Sackona|Phavi/.test(hit.name_en) ? "លោកស្រី" : "លោក"} ${hit.name_km} (${hit.name_en}) [1]។${since ? ` កាន់តំណែងនេះតាំងពីថ្ងៃទី ${kd(since)}។` : ""}\nប្រភពនេះបានអានថ្ងៃទី ${kd(data.checked.split("-").reverse().join("/"))}។ តំណែងអាចផ្លាស់ប្តូរ។`
+        : `The ${hit.en} is ${hit.name_en} [1]${since ? `, in this office since ${since}` : ""}.\nSource read on ${data.checked}; offices can change.`,
+        sources: [{ name: hit.url.includes("akp.gov.kh") ? "AKP (ទីភ្នាក់ងារសារព័ត៌មានជាតិកម្ពុជា)" : "Wikipedia · " + decodeURIComponent(hit.url.split("/").pop()).replace(/_/g, " "), url: hit.url, checked: data.checked, kind: hit.url.includes("akp.gov.kh") ? "official" : "wiki", text: "" }] };
+    }
+    const p = askPlace(data, q) || askPlace(data, before), where = p ? label(data, p, km) : "";
+    return { none: true, sources: [], map: p ? mapUrl(hallOf(data, p)) : "", text: km
+      ? `សូមអភ័យទោស យើងខ្ញុំមិនទាន់មានឈ្មោះដែលបានផ្ទៀងផ្ទាត់សម្រាប់តំណែងនេះទេ${where ? ` (${where})` : ""}។ តំណែងនេះផ្លាស់ប្តូរញឹកញាប់ ដូច្នេះយើងខ្ញុំមិនទាយទេ។ សូមសួរសាលារដ្ឋបាលផ្ទាល់ ឬមើលទំព័រផ្លូវការរបស់រដ្ឋបាលនោះ។`
+      : `Sorry, we do not have a confirmed name for this office${where ? ` (${where})` : ""}. It changes often, so we will not guess. Please ask the administration, or look at its official page.` };
+  }
+  const sub = SUB.test(q), list = LIST.test(q), area = AREA.test(q), pop = POP.test(q), hall = HALL.test(q), phone = PHONE.test(q), where = ASK_WHERE.test(q);
+  if (!(area || pop || hall || phone || where || (sub && list))) return null;
+  // 2. the whole country
+  if (/កម្ពុជា|ប្រទេសយើង|ទូទាំងប្រទេស|cambodia/i.test(q) && !hall && !where && !area && !pop && /ខេត្ត|ខណ្ឌ|ស្រុក|ឃុំ|សង្កាត់|province|khan|district|commune/i.test(q) && !askPlace(data, q.replace(/cambodia/gi, "")))
+    return { sources: [src], text: km ? `កម្ពុជាមានរាជធានី-ខេត្តទាំងអស់ ២៥៖ រាជធានី ១ និងខេត្ត ២៤ [1]។ ក្រោមនោះមាន ស្រុក ក្រុង និងខណ្ឌ ចំនួន ${kd(data.D.length)} (ក្នុងនោះ ភ្នំពេញមាន ១៤ ខណ្ឌ) និងឃុំ សង្កាត់ ចំនួន ${kd(th(data.C.length))} [1]។`
+      : `Cambodia has 25 provinces in all: 1 capital and 24 provinces [1]. Below them are ${data.D.length} districts, cities and khans (14 khans in Phnom Penh) and ${th(data.C.length)} communes and sangkats [1].` };
+  const p = askPlace(data, q) || (before ? askPlace(data, before) : null);
+  if (!p) return null;
+  const name = label(data, p, km), kids = p.lv === "D" ? data.C.filter((c) => c[0].slice(0, -2) === p.x.c).map((c) => (km ? c[1] : c[2])) : p.lv === "P" ? data.D.filter((d) => d.c.length === 4 ? d.c.slice(0, 2) === p.x.c : "0" + d.c.slice(0, 1) === p.x.c).map((d) => (km ? d.km : d.en)) : [];
+  const pp = p.lv === "D" && p.x.c.startsWith("12"), kid = p.lv === "D" ? (km ? (pp ? "សង្កាត់" : "ឃុំ/សង្កាត់") : pp ? "sangkats" : "communes") : km ? (p.x.c === "12" ? "ខណ្ឌ" : "ស្រុក/ក្រុង") : p.x.c === "12" ? "khans" : "districts and cities";
+  const lines = [], sources = [];
+  const cite = (s) => { let i = sources.findIndex((x) => x.url === s.url); if (i < 0) i = sources.push(s) - 1; return `[${i + 1}]`; };
+  const wantList = kids.length && (hall || (sub && list && (p.lv === "D" ? /សង្កាត់|ឃុំ|sangkat|commune/i : /ខណ្ឌ|ស្រុក|ក្រុង|khan|district/i).test(q.replace(km ? new RegExp("(ខណ្ឌ|ស្រុក|ក្រុង)\\s*" + p.x.km) : /$^/, ""))));
+  if (wantList && !(hall && !/សាលា(សង្កាត់|ឃុំ)|commune|sangkat/i.test(q))) lines.push(km ? `${name} មាន ${kd(kids.length)} ${kid}៖ ${kids.join(", ")} ${cite(src)}។` : `${name} has ${kids.length} ${kid}: ${kids.join(", ")} ${cite(src)}.`);
+  if (area && p.x.area) lines.push(km ? `ផ្ទៃដី${name}៖ ប្រហែល ${kd(th(p.x.area))} គីឡូម៉ែត្រការ៉េ ${cite(stat(p.x))}។` : `Area of ${name}: about ${th(p.x.area)} km² ${cite(stat(p.x))}.`);
+  if (pop && p.x.pop) lines.push(km ? `ប្រជាជន${name}៖ ${kd(th(p.x.pop))} នាក់ (ឆ្នាំ ${kd(p.x.year || "?")}) ${cite(stat(p.x))}។` : `Population of ${name}: ${th(p.x.pop)} (${p.x.year || "?"}) ${cite(stat(p.x))}.`);
+  if (hall || phone) {
+    lines.push(km ? `យើងខ្ញុំមិនទាន់មាន${phone ? "លេខទូរស័ព្ទ" : "អាសយដ្ឋាន"}ដែលបានផ្ទៀងផ្ទាត់ទេ។ ចុច «បើកផែនទី» ខាងក្រោម ដើម្បីរកសាលា${phone ? " និងលេខទូរស័ព្ទ" : ""}ដែលនៅជិត។`
+      : `We do not have a checked ${phone ? "phone number" : "address"} yet. Use “Open the map” below to find the hall${phone ? " and its phone number" : ""}.`);
+    return { text: lines.join("\n"), sources, map: mapUrl(hallOf(data, p, /សាលា(សង្កាត់|ឃុំ)|commune|sangkat/i.test(q))), none: !sources.length };
+  }
+  if (!lines.length && where && p.lv !== "P") {
+    lines.push(km ? `${name} ${cite(src)}។` : `${name} ${cite(src)}.`);
+    if (p.same?.length) lines.push((km ? "មានឈ្មោះដូចគ្នានៅកន្លែងផ្សេងទៀត៖ " : "The same name also exists elsewhere: ") + p.same.map((x) => label(data, x, km)).join("; ") + (km ? "។" : "."));
+  }
+  if (!lines.length) return null;
+  // what people ask next about the same place
+  const nm = km ? name.split(" ")[0] : p.lv === "D" && pp ? "Khan " + p.x.en : p.x.en, next = p.lv === "C" ? [] : [
+    kids.length && !wantList && (km ? `${nm}មាន${kid.split("/")[0]}អ្វីខ្លះ?` : `Which ${kid} are in ${nm}?`),
+    p.x.area && !area && (km ? `${nm}មានផ្ទៃដីប៉ុន្មាន?` : `What is the area of ${nm}?`),
+    p.x.pop && !pop && (km ? `${nm}មានប្រជាជនប៉ុន្មាន?` : `What is the population of ${nm}?`)].filter(Boolean);
+  return { text: lines.join("\n"), sources, next, map: where ? mapUrl(plain(data, p)) : "" };
+}
+const prov = (data, code) => data.P.find((p) => p.c === (code.length % 2 ? "0" + code[0] : code.slice(0, 2)));
+function label(data, p, km) {
+  if (p.lv === "P") return km ? (p.x.c === "12" ? "រាជធានី" : "ខេត្ត") + p.x.km : p.x.en + (p.x.c === "12" ? "" : " province");
+  if (p.lv === "D") { const P = prov(data, p.x.c), k = P.c === "12"; return km ? `${k ? "ខណ្ឌ" : "ស្រុក/ក្រុង"}${p.x.km} ${k ? "រាជធានី" : "ខេត្ត"}${P.km}` : `${k ? "Khan " : ""}${p.x.en}${k ? "" : " district"}, ${P.en}`; }
+  const P = prov(data, p.x[0]), D = data.D.find((d) => d.c === p.x[0].slice(0, -2)), k = P.c === "12";
+  return km ? `${k ? "សង្កាត់" : "ឃុំ/សង្កាត់"}${p.x[1]} ស្ថិតក្នុង${k ? "ខណ្ឌ" : "ស្រុក/ក្រុង"}${D.km} ${k ? "រាជធានី" : "ខេត្ត"}${P.km}` : `${p.x[2]} is in ${k ? "Khan " : ""}${D.en}${k ? "" : " district"}, ${P.en}`;
+}
+const plain = (data, p) => (p.lv === "C" ? `${p.x[2]} ${data.D.find((d) => d.c === p.x[0].slice(0, -2)).en}` : p.x.en) + ", " + prov(data, p.lv === "C" ? p.x[0] : p.lv === "D" ? p.x.c : p.x.c).en + ", Cambodia";
+const hallOf = (data, p, commune) => (p.lv === "C" || commune ? "សាលាសង្កាត់ " : p.lv === "D" ? (p.x.c.startsWith("12") ? "សាលាខណ្ឌ" : "សាលាស្រុក ក្រុង ") : p.x.c === "12" ? "សាលារាជធានី" : "សាលាខេត្ត") + (p.lv === "C" ? p.x[1] : p.x.km) + (p.lv === "P" ? "" : " " + prov(data, p.lv === "C" ? p.x[0] : p.x.c).km);
+
+// ---- where is a mall, a hospital, an embassy…: OpenStreetMap
+export const askPlaceNamePrompt = (talk, q) => `Which place in Cambodia (building, market, mall, hospital, school, office, temple, street) does the last question ask the location of?
+Write ONE line only: its usual English or Latin name as on a map, with the city, for example "AEON Mall 2 Sen Sok, Phnom Penh". Give a second usual name after " | " if there is one.
+Write NONE when the question is not about where one named place is.
+
+${talk}Last question: ${q}`;
+export const askPlaceNames = (t) => (/^\W*none\b/i.test(t.trim()) ? [] : t.trim().split("\n")[0].split("|").map((x) => x.replace(/["*]/g, "").trim()).filter((x) => /^[A-Za-z0-9][\p{L}0-9'&.,() -]{3,90}$/u.test(x)).slice(0, 2));
+const sleep = (ms) => new Promise((f) => setTimeout(f, ms));
+export async function askOsm(env, names) {
+  for (const n of names.slice(0, 2)) {
+    const k = "osm:" + n.toLowerCase().slice(0, 120);
+    let v = null;
+    try { v = JSON.parse((await env.DB.prepare("SELECT v FROM ask_cache WHERE k = ? AND at > ?").bind(k, Math.floor(Date.now() / 1000) - 30 * 86400).first())?.v || "null"); } catch (e) { /* no cache yet */ }
+    if (!v) {
+      const last = Number((await env.DB.prepare("SELECT v FROM bot_settings WHERE k = 'osm_last'").first().catch(() => null))?.v || 0), wait = last + 1200 - Date.now();
+      if (wait > 3000) return null;
+      await env.DB.prepare("INSERT INTO bot_settings (k, v) VALUES ('osm_last', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v").bind(String(Date.now() + Math.max(0, wait))).run().catch(() => {});
+      if (wait > 0) await sleep(wait);
+      try {
+        const r = await fetch(`${env.OSM_BASE || "https://nominatim.openstreetmap.org/"}search?q=${encodeURIComponent(n.replace(/,?\s*cambodia$/i, ""))}&format=jsonv2&limit=3&countrycodes=kh&extratags=1&accept-language=en`, { headers: { "User-Agent": "TapromAsk/1.0 (https://taprom.com)", Referer: "https://taprom.com/" }, signal: AbortSignal.timeout(6000) });
+        if (!r.ok) { console.log("ask osm", r.status); return null; }
+        v = (await r.json()).map((x) => ({ name: x.name, addr: x.display_name, lat: x.lat, lon: x.lon, id: `${x.osm_type}/${x.osm_id}`, web: x.extratags?.website || x.extratags?.["contact:website"] || "", tel: x.extratags?.phone || x.extratags?.["contact:phone"] || "" }));
+        await env.DB.prepare("INSERT INTO ask_cache (k, v, at) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, at = excluded.at").bind(k, JSON.stringify(v), Math.floor(Date.now() / 1000)).run().catch(() => {});
+      } catch (e) { console.log("ask osm", String(e).slice(0, 80)); return null; }
+    }
+    const words = (s) => s.split(",")[0].toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !["the", "mall", "market", "hospital", "school", "wat", "phnom", "penh", "city", "embassy", "university", "phsar", "office"].includes(w)), want = words(n);
+    const hit = (v || []).find((x) => x.name && (!want.length || want.some((w) => x.addr.toLowerCase().includes(w))));
+    if (hit) return hit;
+  }
+  return null;
+}
+export function askOsmFact(hit, km) {
+  const addr = hit.addr.replace(/, \d{5,6}(?=,|$)/, "").replace(/, Cambodia$/, ""), web = /^https?:\/\//.test(hit.web) ? hit.web : "";
+  return { map: `https://www.google.com/maps/search/?api=1&query=${hit.lat},${hit.lon}`, sources: [{ name: "OpenStreetMap · " + hit.name, url: "https://www.openstreetmap.org/" + hit.id, checked: new Date().toISOString().slice(0, 10), kind: "osm", text: "" }],
+    text: (km ? `${hit.name}\n- អាសយដ្ឋាន៖ ${addr} [1]` : `${hit.name}\n- Address: ${addr} [1]`) + (hit.tel ? `\n- ${km ? "ទូរស័ព្ទ៖" : "Phone:"} ${hit.tel} [1]` : "") + (web ? `\n- ${km ? "គេហទំព័រ៖" : "Website:"} ${web} [1]` : "") + (km ? "\nចុច «បើកផែនទី» ដើម្បីមើលផ្លូវទៅ។" : "\nUse “Open the map” for directions.") };
+}
