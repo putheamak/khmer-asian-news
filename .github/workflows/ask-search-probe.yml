@@ -1,5 +1,5 @@
 name: Free web search for Ask, a test (reads only)
-on: { workflow_dispatch: { inputs: { which: { description: "ask_search_probe, ask_search_answer or ask_search_raw", default: "ask_search_raw" } } } }
+on: { workflow_dispatch: { inputs: { which: { description: "ask_search_probe, ask_search_answer, ask_search_raw or ask_governors", default: "ask_search_raw" }, only: { description: "ask_governors: provinces, comma separated", default: "" }, range: { description: "ask_governors: week, month, year, or khans", default: "year" } } } }
 permissions: { contents: read }
 jobs:
   probe:
@@ -8,4 +8,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node tools/${{ inputs.which || 'ask_search_raw' }}.mjs
-        env: { EXA_API_KEY: "${{ secrets.EXA_API_KEY }}", TAVILY_API_KEY: "${{ secrets.TAVILY_API_KEY }}", K: "${{ secrets.GEMINI_FREE_KEY }}" }
+        env: { ONLY: "${{ inputs.only }}", RANGE: "${{ inputs.range }}", EXA_API_KEY: "${{ secrets.EXA_API_KEY }}", TAVILY_API_KEY: "${{ secrets.TAVILY_API_KEY }}", K: "${{ secrets.GEMINI_FREE_KEY }}" }

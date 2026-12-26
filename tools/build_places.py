@@ -1,6 +1,6 @@
 """docs/ask-places.json: provinces, districts, communes (NCDD gazetteer, MIT package @sothikhorn/cambodia-gazetteer 2.2.0) + area/population + offices.
 usage: python3 tools/build_places.py <folder package/data of the npm package> <log with the PROBE wf lines>"""
-import json, re, sys, yaml
+import unicodedata, json, re, sys, yaml
 src, log = sys.argv[1:3]
 L = lambda n: json.load(open(f"{src}/{n}.json"))
 num = lambda s: (re.search(r"\d[\d,]*(?:\.\d+)?", s) or [""])[0].replace(",", "")
@@ -22,6 +22,11 @@ for d in L("districts"):
     D.append({"c": d["code"], "km": clean(d["name"]), "en": KH.get(d["code"], d["en_name"]), **{k: v for k, v in w.items() if v}})
 C = [[c["code"], clean(c["name"]), c["en_name"]] for c in L("communes")]
 o = yaml.safe_load(open("ask_offices.yaml"))
+def gov(line):                                       # 26 Dec 15:18: one line of `governors:` → the same shape as the other offices
+    code, km, en, sex, seen, url = line.split("|"); khan = len(code) == 4; p = next(x for x in (D if khan else P) if x["c"] == code); kind = "ខណ្ឌ" if khan else "ខេត្ត"
+    plain = "".join(c for c in unicodedata.normalize("NFD", p["en"]) if not unicodedata.combining(c)).lower().replace("preah sihanouk", "sihanouk")
+    return {"rx": "|".join(sorted({p["km"], p["km"].replace("្ដ", "្ត"), p["km"].replace("្ត", "្ដ")})) + "|" + plain.replace(" ", " ?") + {"18": "|kampong som|កំពង់សោម", "1203": "|៧ មករា|7 ?makara|prampi", "1209": "|po[ru]?r? ?sen ?chey", "1207": "|russ?ey ?keo"}.get(code, ""), "khan": khan,
+            "km": "អភិបាល" + kind + p["km"], "en": f"Governor of {'Khan ' if khan else ''}{p['en']}", "name_km": km, "name_en": en, "since": "", "seen": seen, "f": sex == "F", "url": url}
 # police posts (Open Development Cambodia, CC BY-SA, April 2020): matched to our khans and communes by name inside the same district
 nk = lambda s: re.sub(r"[\s​-‍]", "", s).replace("្ដ", "្ត").replace("ឃ្លាំង", "ឃ្លាង").replace("ចម្ការ", "ចំការ").replace("ឬស្សី", "ឫស្សី").replace("ទី១", "១").replace("ទី២", "២").replace("ទី៣", "៣").replace("ទី៤", "៤").replace("៉", "").replace("៊", "").replace("់", "")
 police, miss = {}, []
@@ -40,6 +45,6 @@ for r in json.load(open("data/police_posts_2020.json"))["rows"]:
 print("police", len(police), "not matched", len(miss), miss[:40])
 halls = {str(k): v for k, v in (yaml.safe_load(open("ask_contacts.yaml")) or {}).get("halls", {}).items()}
 out = {"police": police, "halls": halls, "checked": o["checked"], "source": "https://data.opendevelopmentmekong.net/dataset/cambodia-gazetteer", "data_date": "2024-10-14", "P": P, "D": D, "C": C,
-       "offices": [dict(zip(["rx", "km", "en", "name_km", "name_en", "since", "url"], x + ([o["url"]] if len(x) == 6 else []))) for x in o["offices"]]}
+       "offices": [dict(zip(["rx", "km", "en", "name_km", "name_en", "since", "url"], x + ([o["url"]] if len(x) == 6 else []))) for x in o["offices"]] + [gov(l) for l in o.get("governors", [])]}
 json.dump(out, open("docs/ask-places.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print(len(P), len(D), len(C), len(out["offices"]), [x["en"] for x in P if not x.get("area")], [x["en"] for x in D if x["c"].startswith("12") and not x.get("area")])
