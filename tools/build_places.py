@@ -23,10 +23,10 @@ for d in L("districts"):
 C = [[c["code"], clean(c["name"]), c["en_name"]] for c in L("communes")]
 o = yaml.safe_load(open("ask_offices.yaml"))
 def gov(line):                                       # 26 Dec 15:18: one line of `governors:` → the same shape as the other offices
-    code, km, en, sex, seen, url = line.split("|"); p = next(x for x in P if x["c"] == code)
+    code, km, en, sex, seen, url = line.split("|"); khan = len(code) == 4; p = next(x for x in (D if khan else P) if x["c"] == code); kind = "ខណ្ឌ" if khan else "ខេត្ត"
     plain = "".join(c for c in unicodedata.normalize("NFD", p["en"]) if not unicodedata.combining(c)).lower().replace("preah sihanouk", "sihanouk")
-    return {"rx": "|".join(sorted({p["km"], p["km"].replace("្ដ", "្ត"), p["km"].replace("្ត", "្ដ")})) + "|" + plain.replace(" ", " ?") + ("|kampong som|កំពង់សោម" if code == "18" else ""),
-            "km": "អភិបាលខេត្ត" + p["km"], "en": f"Governor of {p['en']}", "name_km": km, "name_en": en, "since": "", "seen": seen, "f": sex == "F", "url": url}
+    return {"rx": "|".join(sorted({p["km"], p["km"].replace("្ដ", "្ត"), p["km"].replace("្ត", "្ដ")})) + "|" + plain.replace(" ", " ?") + {"18": "|kampong som|កំពង់សោម", "1203": "|៧ មករា|7 ?makara|prampi", "1209": "|po[ru]?r? ?sen ?chey", "1207": "|russ?ey ?keo"}.get(code, ""), "khan": khan,
+            "km": "អភិបាល" + kind + p["km"], "en": f"Governor of {'Khan ' if khan else ''}{p['en']}", "name_km": km, "name_en": en, "since": "", "seen": seen, "f": sex == "F", "url": url}
 # police posts (Open Development Cambodia, CC BY-SA, April 2020): matched to our khans and communes by name inside the same district
 nk = lambda s: re.sub(r"[\s​-‍]", "", s).replace("្ដ", "្ត").replace("ឃ្លាំង", "ឃ្លាង").replace("ចម្ការ", "ចំការ").replace("ឬស្សី", "ឫស្សី").replace("ទី១", "១").replace("ទី២", "២").replace("ទី៣", "៣").replace("ទី៤", "៤").replace("៉", "").replace("៊", "").replace("់", "")
 police, miss = {}, []

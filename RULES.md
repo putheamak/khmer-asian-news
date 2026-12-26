@@ -1742,3 +1742,11 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - BEFORE Ask opens to readers: add Gemini (questions) and Tavily to docs/privacy.html, and look again at the 30 a day.
 - 26 Dec 15:20: search WORDS go to Tavily, not the sentence (`webQuery`); pages with a score under 0.25 are dropped (they were about other countries). Nothing found → say so; an old figure only as "in the past, about …".
 - Never mix a fee or a number of days from another case (first ID card / lost ID card). The lost-card source gives no fee: Ask says so and points to 1271.
+
+### 26 Dec 2026, 15:18 — Governors («ចៅហ្វាយខេត្តកោះកុងឈ្មោះអ្វី?»: Google knew, Ask did not) and using Google's own information
+- All 25 provincial governors and 8 of 14 khan governors are in `ask_offices.yaml` (`governors:`), each read word for word in a page of 2026, with its date and link. The answer says
+  the date of that news. Deputies are never given as governors. Read again every 3 months and after a reshuffle: workflow "Free web search for Ask", which = ask_governors (range: year, or khans).
+- «ចៅហ្វាយ» = «អភិបាល». For an office the web step reads the words around the office in the page itself (same price).
+- Google's answers and AI Mode text are never copied into Ask. Open and allowed: a link/button to Google; the free Google search box for up to 50 chosen sites (shows Google's ads);
+  the free Google map frame (needs a key). Mak decides if he wants them.
+- `/api/ask/health` also makes one fixed web search (kept 12 hours) to prove that the live server can look at the web.
