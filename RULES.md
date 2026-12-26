@@ -1697,3 +1697,4 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 
 - Free models in order: 3.6 Flash, 3.8 Flash (good Khmer, few questions a day), then 3.5 Flash-Lite, then 3.1 Flash-Lite (Google will retire it one day). Each has its own daily count.
 - `tools/ask_quick.json` = 12 questions for a small change; the four big files for a change of the logic.
+- Mak's note under «✍️» beats "not confirmed" (governors, phone numbers); it must name the same place.

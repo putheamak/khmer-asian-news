@@ -1047,6 +1047,10 @@ test("26 Dec 12:08 (Mak's test): places, offices and addresses come from data, n
   const c = await ask("ចុះរដ្ឋមន្ត្រីក្រសួងព័ត៌មានវិញឈ្មោះអី? ជានរណា?"); assert.equal(c.covered, true); assert.match(c.answer, /Neth Pheaktra/);
   const d = await ask("តើចៅហ្វាយខណ្ឌទួលគោកឈ្មោះអ្វី?"); assert.equal(d.covered, false); assert.equal(d.general, false); assert.match(d.map, /google\.com\/maps/);   // not confirmed → never guessed
   const e = await ask("តើសាលាសង្កាត់ក្នុងខណ្ឌទួលគោកមានទីតាំងនៅឯណាខ្លះ?"); assert.equal(e.failed, false); assert.match(e.answer, /១០ សង្កាត់/); assert.ok(e.map);
+  const note = await api("/api/ask/notes", { method: "POST", token: ed, body: { title: "ចៅហ្វាយខណ្ឌទួលគោក ឈ្មោះអ្វី", text: "ចៅហ្វាយខណ្ឌទួលគោក គឺ លោក សាក ល្បង។", url: "https://example.gov.kh/tk" } });
+  assert.ok(note.status < 300, JSON.stringify(note.data));
+  const g = await ask("តើចៅហ្វាយខណ្ឌទួលគោកឈ្មោះអ្វី?"); assert.doesNotMatch(g.answer, /មិនទាយ/, JSON.stringify(g));                    // Mak's note is used, not «we do not guess»
+  const h = await ask("ចៅហ្វាយខណ្ឌសែនសុខ ឈ្មោះអ្វី?"); assert.match(h.answer, /មិនទាយ/);                                           // …and never for another khan
   const f = await ask("ផ្សារអ៊ីអន២នៅឯណាដែរ?"); assert.equal(f.sources[0].kind, "osm", JSON.stringify(f)); assert.match(f.answer, /Street 1003/);
 });
 
