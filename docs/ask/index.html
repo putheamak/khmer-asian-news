@@ -108,7 +108,7 @@ function blocked(m){$("f").hidden=true;$("ex").hidden=true;add("bot no",m)}
 // 23 Dec (Mak: "AI speed and next-question chips"): the answer appears word by word while it is written; then its
 // sources, and 3 suggested next questions to tap
 function paint(wait,r){
-  const kindName=k=>k==="note"?"ពិនិត្យដោយអ្នកកែសម្រួល":k==="draft"?"រង់ចាំពិនិត្យ · សង្ខេបដោយ AI":k==="news"?"ព័ត៌មានរ៉ាដា តាព្រហ្ម":k==="web"?"ទំព័រវេប · មិនទាន់ពិនិត្យ":k==="wiki"?"Wikipedia":k==="scholar"?"OpenAlex · បញ្ជីស្រាវជ្រាវបើកចំហ":k==="place"?"ទិន្នន័យរដ្ឋបាលដែនដី · NCDD ២០២៤":k==="osm"?"© អ្នករួមចំណែក OpenStreetMap":k==="contact"?"លេខទំនាក់ទំនង · សូមផ្ទៀងផ្ទាត់":k==="pub"?"ឯកសារកម្ពុជា · សេចក្តីសង្ខេប":"គេហទំព័រផ្លូវការ";
+  const kindName=k=>k==="note"?"ពិនិត្យដោយអ្នកកែសម្រួល":k==="draft"?"រង់ចាំពិនិត្យ · សង្ខេបដោយ AI":k==="news"?"ព័ត៌មានរ៉ាដា តាព្រហ្ម":k==="press"?"សារព័ត៌មាន":k==="web"?"ទំព័រវេប · មិនទាន់ពិនិត្យ":k==="wiki"?"Wikipedia":k==="scholar"?"OpenAlex · បញ្ជីស្រាវជ្រាវបើកចំហ":k==="place"?"ទិន្នន័យរដ្ឋបាលដែនដី · NCDD ២០២៤":k==="osm"?"© អ្នករួមចំណែក OpenStreetMap":k==="contact"?"លេខទំនាក់ទំនង · សូមផ្ទៀងផ្ទាត់":k==="pub"?"ឯកសារកម្ពុជា · សេចក្តីសង្ខេប":"គេហទំព័រផ្លូវការ";
   wait.dataset.draft=r.covered&&r.sources.some(s=>s.kind==="draft")?"1":"";
   wait.className="msg bot"+(r.covered?"":r.general?" gen":" no");
   // 25 Dec: chat (greeting, writing, translating) needs no label; when the AI service is down, say that and offer the same question again

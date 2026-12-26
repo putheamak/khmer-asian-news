@@ -14,8 +14,15 @@ export const webQuery = (q) => String(q).replace(/\S+@\S+/g, " ").replace(/https
   // search words, not a sentence: with «តើ … ប៉ុន្មាន?» the pages came back without the figure (26 Dec 15:01)
   .replace(/^\s*how much (is|are|does|do)\b/i, "price ").replace(/^\s*(what('s| is| are)( the)?|who('s| is)( the)?|when (is|are|does|do)|can you tell me)\b/i, " ")
   .replace(/(បើក|បិទ)(ទ្វារ)?(នៅ)?ម៉ោង/g, "ម៉ោង$1").replace(/តើ(មាន)?|អស់?ប៉ុន្មាន|ប៉ុន្មាន|ជានរណា|ជាអ្នកណា|ថ្ងៃណាខ្លះ|នៅពេលណា|អ្វីខ្លះ|អ្វី|យ៉ាងណា|យ៉ាងម៉េច|ដែរឬទេ|ដែរទេ|ដែរ(?=\s|$|\?)|[?៖។!]/g, " ")
+  .replace(/ចៅហ្វាយ(?=ខេត្ត|ខណ្ឌ|ស្រុក|ក្រុង|រាជធានី)/g, "អភិបាល").replace(/ឈ្មោះ/g, " ")
   .replace(/\s+/g, " ").trim().slice(0, 300);
 const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
+// "who is the governor of …?": the short extract often misses the name → the words around the office, from the page itself (same price)
+const aroundOffice = (raw) => {
+  const t = String(raw || "").replace(/[\u200b\s]+/g, " "), s = [];
+  for (const m of t.matchAll(/អភិបាល|ចៅសង្កាត់|មេឃុំ|governor|minister/gi)) { if (s.length && m.index < s[s.length - 1][1]) continue; s.push([Math.max(0, m.index - 90), m.index + 120]); if (s.length === 6) break; }
+  return s.length ? s.map(([a, b]) => t.slice(a, b)).join(" … ") : "";
+};
 const phnomDay = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
 export async function webUsed(env) {
   const r = await env.DB.prepare("SELECT v FROM bot_settings WHERE k = ?").bind("ask_web_" + phnomDay()).first().catch(() => null);
@@ -35,7 +42,7 @@ export async function askWeb(env, words, range) {
     if (+n.v > WEB_DAY) return null;
     const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 5000);
     const r = await fetch((env.TAVILY_BASE || "https://api.tavily.com") + "/search", { method: "POST", signal: stop.signal, headers: { "Content-Type": "application/json", Authorization: "Bearer " + env.TAVILY_API_KEY },
-      body: JSON.stringify({ query: q, max_results: 6, country: "cambodia", exclude_domains: WEB_NO, ...(range ? { time_range: range } : {}) }) }).finally(() => clearTimeout(timer));
+      body: JSON.stringify({ query: q, max_results: 6, country: "cambodia", exclude_domains: WEB_NO, ...(range === "year" ? { include_raw_content: "text", max_results: 10 } : {}), ...(range ? { time_range: range } : {}) }) }).finally(() => clearTimeout(timer));
     if (!r.ok) {
       console.log("ask web", r.status);
       if ([401, 402, 429, 432, 433].includes(r.status)) await env.DB.prepare("UPDATE bot_settings SET v = ? WHERE k = ?").bind(String(WEB_DAY + 100), "ask_web_" + day).run();      // key refused or the month is used up: rest until tomorrow
@@ -43,7 +50,7 @@ export async function askWeb(env, words, range) {
     }
     const seen = new Set(), out = [];
     for (const x of (await r.json()).results || []) {
-      const h = host(x.url), text = String(x.content || "").replace(/[ \t]+/g, " ").trim();
+      const h = host(x.url), text = (range === "year" && aroundOffice(x.raw_content) || String(x.content || "")).replace(/[ \t]+/g, " ").trim();
       if (!/^https?:/.test(x.url) || !h || text.length < 60 || (x.score ?? 1) < 0.25 || seen.has(x.url) || WEB_NO.some((d) => h === d || h.endsWith("." + d))) continue;
       seen.add(x.url);
       out.push({ name: `${h} · ${String(x.title || h).replace(/\s+/g, " ").trim().slice(0, 100)}`, url: x.url, checked: day, kind: "web", text: (x.published_date ? `(published ${x.published_date}) ` : "") + text.slice(0, 1800) });
@@ -61,7 +68,7 @@ WEB PAGE sources were found on the web a moment ago and nobody has checked them:
   not the official page.
 - A page that gives only a part is useful too: give that part and say what is missing.
 - Say from when the information is, only when the page itself gives a date. Today is ${today}: never write today's date as the date of a page.
-- For a thing that changes (price, rate, hours${office ? ", who holds a post" : ""}) use the newest page. Pages about another country or another place do not count. No page fits: ${office ? "MODE none and one short sentence" : "MODE general, say honestly that you did not find today's figure, and where to look; never give an old figure as today's"}.${office ? "\n- Give the name only when a page says that this person holds exactly this post (a deputy is not the holder)." : ""}
+- For a thing that changes (price, rate, hours${office ? ", who holds a post" : ""}) use the newest page. Pages about another country or another place do not count. No page fits: ${office ? "MODE none and one short sentence" : "MODE general, say honestly that you did not find today's figure, and where to look; never give an old figure as today's"}.${office ? "\n- Give the name only when a page says that this person holds exactly this post (a deputy, អភិបាលរង, is not the holder; ចៅហ្វាយ = អភិបាល = អភិបាល នៃគណៈអភិបាល)." : ""}
 `;
 export const webNothing = `
 We looked on the web a moment ago and found no page that fits. If the question is about something that changes (price, rate, hours, dates), use MODE general, say honestly that you do not

@@ -3248,7 +3248,7 @@ async function askHealth(env) {
     ASKOK.ok = !h.err; ASKOK.why = h.err || ""; ASKOK.model = h.model || "";
     if (!h.err) await h.r.text();
   }
-  return json({ ok: ASKOK.ok, why: ASKOK.why, free: !!env.GEMINI_FREE_KEY, web: env.TAVILY_API_KEY ? { today: await webUsed(env), limit: WEB_DAY } : null, model: ASKOK.model, seconds_ago: Math.round((Date.now() - ASKOK.at) / 1000) });
+  return json({ ok: ASKOK.ok, why: ASKOK.why, free: !!env.GEMINI_FREE_KEY, web: env.TAVILY_API_KEY ? { pages: ((await askWeb(env, "ម៉ោងបើកមន្ទីរពេទ្យកាល់ម៉ែត", "")) || []).length, today: await webUsed(env), limit: WEB_DAY } : null, model: ASKOK.model, seconds_ago: Math.round((Date.now() - ASKOK.at) / 1000) });
 }
 async function askLog(env, me) {                         // the editor: recent questions, the unanswered ones first
   if (!isEditor(me, env)) throw fail("editors only", 403);

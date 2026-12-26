@@ -1301,4 +1301,8 @@ test("26 Dec 14:36 (Mak: yes, private first): Ask looks at the web only when our
   for (const q of ["How much is the tourist visa fee today?", "hello", "Where is Khan Sen Sok police station?", "When was Angkor Wat built?", "What are the latest passport prices?"]) await ask(`${q}`);
   assert.equal((await asked()).length, n1, JSON.stringify((await asked()).slice(n1)));
   const h = (await (await fetch(`${BASE}/api/ask/health`)).json()).web; assert.equal(h.limit, 30); assert.ok(h.today >= 2);
+  // 26 Dec 15:18 (Mak): the governors of all 25 provinces are in our own list, also with the word «ចៅហ្វាយខេត្ត»
+  const n2 = (await asked()).length, k = await ask("ចៅហ្វាយខេត្តកោះកុងឈ្មោះអ្វី?"); assert.match(k.answer, /លោកជំទាវ ឈី វ៉ា/); assert.equal(k.covered, true); assert.equal(k.web, false);
+  for (const [q, rx] of [["អភិបាលខេត្តក្រចេះជានរណា?", /វ៉ា ថន/], ["Who is the governor of Takeo?", /Vei Samnang/], ["ចៅហ្វាយខេត្តមណ្ឌលគិរីជានរណា?", /គង់ គឹមនី/], ["Who is the governor of Kratié?", /Va Thorn/]]) assert.match((await ask(q)).answer, rx);
+  assert.equal((await asked()).length, n2); assert.doesNotMatch((await ask("អភិបាលរងខេត្តកោះកុងឈ្មោះអ្វី?")).answer, /ឈី វ៉ា/);
 });

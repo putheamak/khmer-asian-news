@@ -37,19 +37,24 @@ export function askPlace(data, text) {
 }
 const g0 = (p) => p.en.length;
 // → { text, sources, map, none } or null (not a question that data can answer)
+const officeSource = (o, data) => {
+  const h = new URL(o.url).hostname.replace(/^(www|m)\./, ""), gov = h.endsWith(".gov.kh"), wiki = /wikipedia|wikiwand/.test(h);
+  return { name: h === "akp.gov.kh" ? "AKP (ទីភ្នាក់ងារសារព័ត៌មានជាតិកម្ពុជា)" : wiki ? "Wikipedia · " + decodeURIComponent(o.url.split("/").pop()).replace(/_/g, " ") : `${h} · ${o.km}`,
+    url: o.url, checked: data.checked, kind: gov ? "official" : wiki ? "wiki" : "press", text: "" };
+};
 export function askFacts(data, q, before, km) {
   if (!data) return null;
   const src = { name: km ? "បញ្ជីឈ្មោះភូមិ ឃុំ ស្រុក ខេត្ត (NCDD)" : "Cambodia gazetteer (NCDD): provinces, districts, communes", url: data.source, checked: data.checked, kind: "place", text: "" };
   const stat = (x) => ({ name: `Wikipedia · ${x.en}`, url: x.url, checked: data.checked, kind: "wiki", text: "" });
   // 1. who holds an office
   if (ASK_OFFICE.test(q) && NAME.test(q) && !PAST.test(q)) {
-    const low = q.toLowerCase(), minister = /រដ្ឋមន្ត្រី|minister/i.test(q), pm = /នាយករដ្ឋមន្ត្រី|prime minister/i.test(q), local = /ខណ្ឌ|ស្រុក|សង្កាត់|ឃុំ|ក្រុង|khan|district|commune/i.test(q);
-    const hit = local ? null : data.offices.find((o) => (minister ? (pm ? /prime minister$/i.test(o.en) : !/governor|prime minister$/i.test(o.en)) : /governor/i.test(o.en)) && new RegExp(o.rx, "i").test(low));
+    const low = q.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ចៅហ្វាយ(?=ខេត្ត|រាជធានី)/g, "អភិបាល"), minister = /រដ្ឋមន្ត្រី|minister/i.test(q), pm = /នាយករដ្ឋមន្ត្រី|prime minister/i.test(q), local = /ខណ្ឌ|ស្រុក|សង្កាត់|ឃុំ|ក្រុង|khan|district|commune/i.test(q);
+    const hit = local || /អភិបាលរង|អនុប្រធាន|រដ្ឋលេខាធិការ|\b(deputy|vice)[ -]governor/i.test(q) ? null : data.offices.find((o) => (minister ? (pm ? /prime minister$/i.test(o.en) : !/governor|prime minister$/i.test(o.en)) : /governor/i.test(o.en)) && new RegExp(o.rx, "i").test(low));
     if (hit) {
       const since = /^\d{4}-\d\d-\d\d$/.test(hit.since) ? hit.since.split("-").reverse().join("/") : "";
-      return { text: km ? `${hit.km} គឺ ${/Nimul|Sackona|Phavi/.test(hit.name_en) ? "លោកស្រី" : "លោក"} ${hit.name_km} (${hit.name_en}) [1]។${since ? ` កាន់តំណែងនេះតាំងពីថ្ងៃទី ${kd(since)}។` : ""}\nប្រភពនេះបានអានថ្ងៃទី ${kd(data.checked.split("-").reverse().join("/"))}។ តំណែងអាចផ្លាស់ប្តូរ។`
-        : `The ${hit.en} is ${hit.name_en} [1]${since ? `, in this office since ${since}` : ""}.\nSource read on ${data.checked}; offices can change.`,
-        sources: [{ name: hit.url.includes("akp.gov.kh") ? "AKP (ទីភ្នាក់ងារសារព័ត៌មានជាតិកម្ពុជា)" : "Wikipedia · " + decodeURIComponent(hit.url.split("/").pop()).replace(/_/g, " "), url: hit.url, checked: data.checked, kind: hit.url.includes("akp.gov.kh") ? "official" : "wiki", text: "" }] };
+      return { text: km ? `${hit.km} គឺ ${hit.f ? "លោកជំទាវ" : /Nimul|Sackona|Phavi/.test(hit.name_en) ? "លោកស្រី" : "លោក"} ${hit.name_km} (${hit.name_en}) [1]។${since ? ` កាន់តំណែងនេះតាំងពីថ្ងៃទី ${kd(since)}។` : ""}\n${hit.seen ? `ឈ្មោះនេះមាននៅក្នុងព័ត៌មានថ្ងៃទី ${kd(hit.seen.split("-").reverse().join("/"))}។` : `ប្រភពនេះបានអានថ្ងៃទី ${kd(data.checked.split("-").reverse().join("/"))}។`} តំណែងអាចផ្លាស់ប្តូរ។`
+        : `The ${hit.en} is ${hit.name_en} [1]${since ? `, in this office since ${since}` : ""}.\n${hit.seen ? `Named in news of ${hit.seen}` : `Source read on ${data.checked}`}; offices can change.`,
+        sources: [officeSource(hit, data)] };
     }
     const p = askPlace(data, q) || askPlace(data, before), where = p ? label(data, p, km) : "";
     return { none: true, office: true, sources: [], map: p ? mapUrl(hallOf(data, p)) : "", text: km
