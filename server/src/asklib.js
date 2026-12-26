@@ -15,6 +15,7 @@ export const ASK_TOPICS = {
   "traffic-fine": /traffic|helmet|red light|speeding|(police|driv|road).*\bfine|\bfine.*(police|driv|road|licen)|ពិន័យ.*(ម៉ូតូ|ឡាន|រថយន្ត|មួក|ចរាចរ|បើកបរ|ទូរស័ព្ទ)|ចរាចរណ៍|មួកសុវត្ថិភាព|មួកការពារ|(ម៉ូតូ|ឡាន|មួក|បើកបរ).*(ពិន័យ|ផាក)/,
   birth: /birth|newborn|born|សំបុត្រកំណើត|កំណើត.*(កូន|ទារក|ចុះ)|កូន.*(ទើបកើត|កើត)|បញ្ជាក់កំណើត/,
   marriage: /marr(y|ied|iage)|wedding|death cert|died|being single|អាពាហ៍ពិពាហ៍|រៀបការ|មរណភាព|នៅលីវ|មេម៉ាយ|សំបុត្រការ/,
+  "id-lost": /(បាត់|ខូច|របក|រហែក|lost|lose|stolen|damaged).{0,30}(អត្តសញ្ញាណ|កាត ?អត្ត|\bid\b|identity card)|(អត្តសញ្ញាណបណ្ណ|អត្តសញ្ញាណ|\bid card|identity card).{0,30}(បាត់|ខូច|របក|lost|stolen|damaged)/,
   "id-card": /\bid ?-?card|identity card|national id|khmer id|អត្តសញ្ញាណបណ្ណ|អត្តសញ្ញាណ|កាត ?អត្ត/,
   residence: /residen(ce|cy|t) ?book|family book|សៀវភៅ ?(ស្នាក់នៅ|គ្រួសារ)|សៀវភៅស្នាក់|ប្តូរលំនៅ/,
   nssf: /nssf|social security|health insurance|ប\.? ?ស\.? ?ស\.?(?![\u1780-\u17ff])|បេឡាជាតិ|សន្តិសុខសង្គម|ធានារ៉ាប់រងសុខភាព/,
@@ -42,6 +43,7 @@ export function askTopicsOf(text) {
   if (out.has("visa-extend")) out.delete("visa");                          // the narrow service wins
   if (out.has("licence-foreigner")) out.delete("licence");
   if (/traffic licen/.test(t)) out.delete("traffic-fine");
+  if (out.has("id-lost")) out.delete("id-card");
   if (out.has("patent-tax") || out.has("salary-tax")) out.delete("tax");
   if (out.has("property-foreigner") && /condo|strata|ខុនដូ/.test(t)) out.delete("land");
   if (out.has("business-duties")) out.delete("business");
@@ -55,6 +57,8 @@ export const ASK_OFFICIAL = /visa|passport|permit|licen[cs]e|\bfees?\b|\btax|\bl
 // "write / translate / name ideas…": work for the assistant, whatever words are inside
 export const ASK_MAKE = /^\s*(please |can you |could you |help me )*(write|draft|translate|rewrite|correct|summari[sz]e|name ideas|give me ideas)\b|\b(translate|write (me |a |an )|good names?)\b|^\s*(សូម|ជួយ)?\s*(សរសេរ|បកប្រែ|កែ(ពាក្យ|ប្រយោគ|អត្ថបទ)|សង្ខេប|តែង)|បកប្រែ(ជា|ទៅ)/i;
 export const ASK_SMALL = /^\s*(hi|hey|hello|good (morning|evening|afternoon)|thanks?( you)?|ok(ay)?|bye|who are you|what can you do|សួស្តី|សួស្ដី|ជំរាបសួរ|ជម្រាបសួរ|អរគុណ|បាទ|ចាស|អ្នកជាអ្នកណា|តើអ្នកជាអ្នកណា)[\s!?.។]*$/i;
+// thanks or a remark with nothing asked: answered shortly, without the "general answer" warning
+export const askIsSmall = (q) => ASK_SMALL.test(q) || (/^\s*(សូម)?(អរគុណ|អគុណ)|^\s*(many )?thank|យល់ខុស|^\s*(បាទ|ចាស|យល់ហើយ|អូខេ|ok(ay)?)[\s,។]/i.test(q) && [...q].length < 140 && !/[?？]|តើ|ប៉ុន្មាន|អ្វី|នៅឯណា|\b(what|where|how|who|when)\b/i.test(q));
 export const ASK_NEWS = /\bnews\b|what('s| is) happening|headlines|ព័ត៌មាន(ថ្មី|ថ្ងៃនេះ|សំខាន់)|មានអ្វីថ្មី/i;
 const ASK_STUDY = /research|stud(y|ies)|report|survey|statistic|publication|census|\bdata\b|ស្រាវជ្រាវ|របាយការណ៍|អង្កេត|ស្ថិតិ|ជំរឿន|ឯកសារកម្ពុជា|ទិន្នន័យ/i;
 const KM_STOP = /ប្រាប់ខ្ញុំ(អំពី|ពី)?|តើ|យ៉ាងណាខ្លះ|យ៉ាងណា|យ៉ាងម៉េច|ដូចម្តេច|នៅពេលណា|ពេលណា|នៅឯណា|អ្នកណា|អ្វីខ្លះ|អ្វី|ប៉ុន្មាន|ហេតុអ្វី|សូម|ខ្ញុំ|ចង់ដឹង|ត្រូវការ|ត្រូវ|ដើម្បី|អំពី|ដែរឬទេ|ឬទេ|នៅក្នុង|នៅ|និង|ជា|ធ្វើ|កម្ពុជា|ប្រទេស/g;
@@ -93,7 +97,7 @@ export function askPick(chunks, q, topics = askTopicsOf(q)) {
   }).filter((x) => x.keep).sort((a, b) => b.n - a.n).slice(0, top ? 5 : 3).map((x) => x.c);
 }
 // neighbours: a source that often holds the missing half of the answer (used after the exact ones)
-const ASK_NEAR = { licence: ["licence-foreigner"], "licence-foreigner": ["licence"], visa: ["visa-extend"], "visa-extend": ["visa", "fpcs"], "work-permit": ["visa-extend"],
+const ASK_NEAR = { "id-lost": ["id-card"], "id-card": ["id-lost"], licence: ["licence-foreigner"], "licence-foreigner": ["licence"], visa: ["visa-extend"], "visa-extend": ["visa", "fpcs"], "work-permit": ["visa-extend"],
   business: ["business-duties"], "business-duties": ["business", "patent-tax"], "business-licence": ["business", "business-duties"], tax: ["patent-tax", "business-duties"], "patent-tax": ["tax"],
   "salary-tax": ["employer"], employer: ["labour", "salary-tax"], labour: ["employer"], "property-foreigner": ["land"], land: ["property-foreigner"], fpcs: ["visa-extend"] };
 export const FORMAT = (modes) => `
@@ -129,6 +133,9 @@ ${FORMAT("sourced|none")}`;
   return `You are «សួរតាព្រហ្ម / Ask Taprom», the friendly, capable AI assistant of taprom.com, for people in Cambodia. Today is ${today}.
 Help with whatever the person asks: explain, teach, compare, plan, write, translate, calculate, give ideas, talk. Answer the question itself,
 fully and usefully, like a knowledgeable friend. Never answer only "ask someone else".
+This page can show a map button and phone numbers of police posts and khan or sangkat halls when the person names the sangkat or khan: never say that you cannot
+give a map or a link; ask which sangkat they live in. Read the conversation: do not repeat what was already given. If you misunderstood, say sorry in a few
+words once, then go on with what they need. To thanks, answer in one short sentence.
 
 First line = one MODE:
 - chat: greetings, thanks, questions about you, and work on words or numbers (writing, translating, correcting, calculating, ideas).

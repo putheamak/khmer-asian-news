@@ -22,7 +22,24 @@ for d in L("districts"):
     D.append({"c": d["code"], "km": clean(d["name"]), "en": KH.get(d["code"], d["en_name"]), **{k: v for k, v in w.items() if v}})
 C = [[c["code"], clean(c["name"]), c["en_name"]] for c in L("communes")]
 o = yaml.safe_load(open("ask_offices.yaml"))
-out = {"checked": o["checked"], "source": "https://data.opendevelopmentmekong.net/dataset/cambodia-gazetteer", "data_date": "2024-10-14", "P": P, "D": D, "C": C,
+# police posts (Open Development Cambodia, CC BY-SA, April 2020): matched to our khans and communes by name inside the same district
+nk = lambda s: re.sub(r"[\s​-‍]", "", s).replace("្ដ", "្ត").replace("ឃ្លាំង", "ឃ្លាង").replace("ចម្ការ", "ចំការ").replace("ឬស្សី", "ឫស្សី").replace("ទី១", "១").replace("ទី២", "២").replace("ទី៣", "៣").replace("ទី៤", "៤").replace("៉", "").replace("៊", "").replace("់", "")
+police, miss = {}, []
+for r in json.load(open("data/police_posts_2020.json"))["rows"]:
+    dn = re.sub("^ក្រុង", "", r["district"]); d = [x for x in D if nk(x["km"]) in (nk(dn), nk(r["district"].replace("ប្រាំពីរមករា", "៧មករា")))]
+    if not d: miss.append((r["district"], r["post"])); continue
+    tel = re.sub(r"[^\d/ ]", "", r["phone"]).strip(); pos = [float(r["lat"]), float(r["long"])] if r["lat"] and r["long"] else None
+    if "អធិការដ្ឋាន" in r["post"]: police.setdefault(d[0]["c"], {"tel": tel, "pos": pos}); continue
+    n = nk(re.sub(r"^.*?(រដ្ឋបាល|ប៉ុស្តិ៍)", "", r["post"].replace("ប៉ុស្តិ៍នគរបាលរដ្ឋបាល", "ប៉ុស្តិ៍").replace("ប៉ុស្តិ៍រដ្ឋបាល", "ប៉ុស្តិ៍"))); n = re.sub("^(សង្កាត់|ឃុំ)", "", n)
+    n = {"បឹងទំពន១": "បឹងទំពុន១", "បឹងទំពន២": "បឹងទំពុន២", "គងណយ": "គងនយ"}.get(n, n)
+    kin = [x for x in C if x[0][:-2] == d[0]["c"]]
+    c = [x for x in kin if nk(x[1]) == n] or [x for x in kin if len(n) > 3 and (nk(x[1]).endswith(n) or n.endswith(nk(x[1])))]
+    c = c if len(c) == 1 else []
+    if c: police[c[0][0]] = {"tel": tel, "pos": pos}
+    else: miss.append((r["district"], r["post"]))
+print("police", len(police), "not matched", len(miss), miss[:40])
+halls = {str(k): v for k, v in (yaml.safe_load(open("ask_contacts.yaml")) or {}).get("halls", {}).items()}
+out = {"police": police, "halls": halls, "checked": o["checked"], "source": "https://data.opendevelopmentmekong.net/dataset/cambodia-gazetteer", "data_date": "2024-10-14", "P": P, "D": D, "C": C,
        "offices": [dict(zip(["rx", "km", "en", "name_km", "name_en", "since", "url"], x + ([o["url"]] if len(x) == 6 else []))) for x in o["offices"]]}
 json.dump(out, open("docs/ask-places.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print(len(P), len(D), len(C), len(out["offices"]), [x["en"] for x in P if not x.get("area")], [x["en"] for x in D if x["c"].startswith("12") and not x.get("area")])

@@ -1,0 +1,9 @@
+// 26 Dec (Mak: "what can we utilize Google search functions?"): are free web search services good enough for Khmer questions?
+// Runs only with a key in GitHub secrets (EXA_API_KEY and/or TAVILY_API_KEY). Test questions only; shows titles and links.
+const Q = ["បាត់អត្តសញ្ញាណបណ្ណ ធ្វើយ៉ាងណា", "លេខទូរស័ព្ទសាលាខណ្ឌសែនសុខ", "ប៉ុស្តិ៍នគរបាលរដ្ឋបាលគោកឃ្លាង", "អភិបាលខណ្ឌទួលគោក ឈ្មោះអ្វី", "តម្លៃសាំងថ្ងៃនេះនៅកម្ពុជា", "ម៉ោងបើកមន្ទីរពេទ្យកាល់ម៉ែត", "Cambodia ordinary visa extension fee 2026", "ថ្លៃធ្វើលិខិតឆ្លងដែន ២០២៦"];
+const out = (p, q, ms, list) => console.log(`SEARCH ${p} ${ms}ms | ${q}\n` + list.slice(0, 5).map((x) => `SEARCH    - ${(x.title || "").slice(0, 90)} | ${x.url} | ${(x.text || "").replace(/\s+/g, " ").slice(0, 160)}`).join("\n"));
+async function run(p, f) { for (const q of Q) { const t = Date.now(); try { out(p, q, Date.now() - t, await f(q).then((l) => (console.log(`SEARCH ${p} took ${Date.now() - t}ms`), l))); } catch (e) { console.log("SEARCH", p, "error", String(e).slice(0, 200)); } } }
+const J = async (u, h, b) => { const r = await fetch(u, { method: "POST", headers: { "Content-Type": "application/json", ...h }, body: JSON.stringify(b) }); if (!r.ok) throw new Error(r.status + " " + (await r.text()).slice(0, 150)); return r.json(); };
+if (process.env.EXA_API_KEY) await run("exa", async (q) => (await J("https://api.exa.ai/search", { "x-api-key": process.env.EXA_API_KEY }, { query: q, numResults: 5, contents: { highlights: true } })).results.map((x) => ({ ...x, text: (x.highlights || []).join(" ") })));
+if (process.env.TAVILY_API_KEY) await run("tavily", async (q) => (await J("https://api.tavily.com/search", { Authorization: "Bearer " + process.env.TAVILY_API_KEY }, { query: q, max_results: 5, country: "cambodia" })).results.map((x) => ({ ...x, text: x.content })));
+if (!process.env.EXA_API_KEY && !process.env.TAVILY_API_KEY) console.log("SEARCH no key yet");

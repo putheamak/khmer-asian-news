@@ -153,7 +153,7 @@ const URL_IN_TEXT = /https?:\/\/|www\.|t\.me\/|\b[a-z0-9-]+\.(?:com|net|org|kh|m
 // Free word rules for now (no AI cost); edit these lists to tune them.
 import { ASK_OFFICE, ASK_WHERE, askFacts, askPlace, askPlaceNamePrompt, askPlaceNames, askOsm, askOsmFact } from "./askplaces.js";
 import { ASK_PERSON, askNamePrompt, askNames, askKnownPeople, askSamePerson, askPeople, askPersonPrompt } from "./askpeople.js";
-import { srcText, FORMAT, ASK_TOPICS, ASK_OFFICIAL, ASK_MAKE, ASK_SMALL, ASK_NEWS, askCore, askTopicsOf, askPick, askPrompt, askCites } from "./asklib.js";
+import { srcText, FORMAT, ASK_TOPICS, ASK_OFFICIAL, ASK_MAKE, askIsSmall, ASK_NEWS, askCore, askTopicsOf, askPick, askPrompt, askCites } from "./asklib.js";
 export const RED_WORDS = [
   // gambling and betting (never on the site)
   "casino", "betting", "sportsbook", "slot game", "online slot", "baccarat", "ភ្នាល់", "កាស៊ីណូ", "ល្បែងស៊ីសង", "បាការ៉ា",
@@ -3048,7 +3048,7 @@ async function askQuestion(req, env, me) {
   const km = KHMER_RX.test(q), today = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
   const hist = (Array.isArray(b.history) ? b.history : []).slice(-6).map((h) => ({ q: String(h?.q || "").slice(0, 400), a: String(h?.a || "").slice(0, 900) })).filter((h) => h.q);
   const prevQ = hist.length ? hist[hist.length - 1].q : "";
-  const make = ASK_MAKE.test(q), small = ASK_SMALL.test(q);
+  const make = ASK_MAKE.test(q), small = askIsSmall(q);
   // a follow-up = very short, or pointing back ("it", "that", «វា», «នោះ»…); a new question stands alone (Angkor Wat ≠ visa)
   const follow = prevQ && !make && !small && ([...q].length <= 15 || /\b(it|its|that|this|there|they|them|he|she|his|her|those|these)\b|វា|នោះ|ហ្នឹង|គាត់|ពួកគេ/i.test(q));
   const findQ = follow ? `${prevQ} ${q}` : q;
@@ -3073,8 +3073,8 @@ async function askQuestion(req, env, me) {
   let names = [], fact = null, mapLink = "", noted = false;
   if (!small && !make && !service.size) {
     const data = await askPlacesData(env), prevs = hist.slice(-3).map((x) => x.q).reverse();
-    fact = askFacts(data, q, follow || /នោះ|នេះ|\b(it|there|that)\b/i.test(q) ? prevs.find((x) => askPlace(data || { P: [], D: [], C: [] }, x)) || "" : "", km);
-    if (!fact && ASK_WHERE.test(q) && !ASK_PERSON.test(q) && !ASK_OFFICIAL.test(q)) {
+    fact = askFacts(data, q, follow || /នោះ|នេះ|ប៉ុស្ត|ប៉ុស្ដ|ផែនទី|សាលា|\b(it|there|that)\b/i.test(q) ? prevs.find((x) => askPlace(data || { P: [], D: [], C: [] }, x)) || "" : "", km);
+    if (!fact && !noted && ASK_WHERE.test(q) && !ASK_PERSON.test(q) && !ASK_OFFICIAL.test(q)) {
       const places = await askWho(env, talk, q, askPlaceNamePrompt), hit = places.length ? await askOsm(env, places) : null;
       if (hit) fact = askOsmFact(hit, km);
       else if (places.length) mapLink = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(places[0] + ", Cambodia");
@@ -3083,6 +3083,13 @@ async function askQuestion(req, env, me) {
     if (fact?.none) {
       const pl = data && askPlace(data, q), nm = pl ? (pl.lv === "C" ? [pl.x[1], pl.x[2]] : [pl.x.km, pl.x.en]) : [];
       if (askPick(notes, findQ, new Set()).some((n) => !nm.length || nm.some((w) => n.text.replace(/\s/g, "").toLowerCase().includes(w.replace(/\s/g, "").toLowerCase())))) { mapLink = fact.map || ""; fact = null; noted = true; }
+    }
+    // the same card was just given: he wants something else → let the assistant read the conversation (the map button stays)
+    if (fact && hist.length && String(hist[hist.length - 1].a || "").replace(/\s+/g, "").startsWith(fact.text.replace(/\s+/g, "").slice(0, 60))) {
+      if (fact.map && /ផែនទី|\bmap\b/i.test(q) && [...q].length < 100) {
+        const nm = fact.text.split("\n")[0];
+        fact = { text: km ? `នេះជាផែនទីទៅ${nm}។ សូមចុច «បើកផែនទី» ខាងក្រោម។` : `Here is the map to ${nm}: press “Open the map” below.`, sources: [], map: fact.map, chat: true };
+      } else { mapLink = fact.map || ""; fact = null; noted = true; }
     }
     if (fact?.map) mapLink = fact.map;
   }
@@ -3093,7 +3100,7 @@ async function askQuestion(req, env, me) {
     if (!names.length) { names = await askWho(env, talk, q); const same = askSamePerson(before, names); if (same.length) names = same; }
   }
   const round = async () => {
-    if (fact) { official = false; picked = fact.sources; h = { fixed: fact.text, mode: fact.none ? "none" : "sourced", next: fact.next }; return; }
+    if (fact) { official = false; picked = fact.sources; h = { fixed: fact.text, mode: fact.chat ? "chat" : fact.none ? "none" : "sourced", next: fact.next }; return; }
     official = service.size > 0 || (!make && !small && ASK_OFFICIAL.test(findQ));
     if (names.length) {
       picked = await askPeople(env, names, `${prevQ} ${q}`, km, usable, askPick(notes, findQ, new Set()), (n, exact) => askWiki(env, n, /[\u1780-\u17ff]/.test(n), exact));
@@ -3162,7 +3169,7 @@ async function askQuestion(req, env, me) {
     if (official && !covered && mode !== "refused" && /[$៛]|\b(usd|khr|riels?|dollars?)\b|រៀល|ដុល្លារ/i.test(ans)) { mode = "none"; ans = sorry; }
     // the assistant took an everyday question for a service: its answer is a general one
     if (switched && mode === "none" && ans !== sorry) mode = "general";
-    if (mode === "chat" && !small && !make && !/[\d០-៩]/.test(q)) mode = "general";              // 26 Dec: an invented fact was shown without its label
+    if (mode === "chat" && !small && !make && !fact?.chat && !/[\d០-៩]/.test(q)) mode = "general";              // 26 Dec: an invented fact was shown without its label
     if ((!mode || mode === "service") && ans) mode = service.size ? "none" : "general";
     // AI not available, but this service has a prepared or checked answer: show it as it is — free and instant
     const ready = failed && service.size ? picked.find((c) => ["note", "draft"].includes(c.kind) && KHMER_RX.test(c.name) === km) : null;
