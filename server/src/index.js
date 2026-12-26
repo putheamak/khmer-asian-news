@@ -2945,7 +2945,7 @@ async function askNotes(req, env, me, m, id) {
 // 26 Dec (Mak: "free of charge first"): with GEMINI_FREE_KEY (a Google project WITHOUT billing) Ask uses only that key, never the paid one.
 // Each model has its own free number of questions a day: the two good ones first (about 20 each), then the light one (about 500).
 // A model whose day is used up is skipped until midnight in California (15:00 in Cambodia; 14:00 in summer), when Google counts again.
-const ASK_FREE = ["gemini-3.6-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite"], ASK_PAID = ["gemini-3.6-flash", "gemini-3.5-flash-lite"];
+const ASK_FREE = ["gemini-3.6-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"], ASK_PAID = ["gemini-3.6-flash", "gemini-3.5-flash-lite"];
 // Free calls can hang for minutes (26 Dec: 137 s). So: one good model starts; if it has not begun to write in 3 s the light one starts too,
 // and the first to write gives the answer. A slow model rests 10 minutes. What is slow or used up is kept in bot_settings ("ask_models"),
 // because every copy of the server has its own memory (the first live check waited 5–12 s for that reason).
@@ -2976,11 +2976,12 @@ async function askTry(env, model, prompt, stream, stop) {        // → an open 
   if (dry) await askMark(env, "dry", model, pacificDay());
   throw Object.assign(new Error(`${r ? r.status : 0} ${why}`), { dry });
 }
-async function askStream(env, prompt, stream) {
+async function askStream(env, prompt, stream, again = false) {
   // yields text pieces; streamGenerateContent (SSE) for the page, generateContent for tests/health
   const models = env.ASK_MODELS ? env.ASK_MODELS.split(",") : env.GEMINI_FREE_KEY ? ASK_FREE : [env.GEMINI_MODEL || ASK_PAID[0], ASK_PAID[1]];
   const st = await askModels(env), day = pacificDay(), isDry = (m) => st.dry[m] === day;
-  const light = models[models.length - 1], good = models.slice(0, -1).find((m) => !isDry(m) && !((st.slow[m] || 0) > Date.now()));
+  const lites = models.filter((m) => m.includes("lite")), lights = lites.length ? lites : models.slice(-1);       // 26 Dec: two light models, each with its own free questions
+  const light = lights.find((m) => !isDry(m)) || lights[0], good = models.filter((m) => !lights.includes(m)).find((m) => !isDry(m) && !((st.slow[m] || 0) > Date.now()));
   const run = (m) => { const stop = new AbortController(); return { m, stop, p: askTry(env, m, prompt, stream, stop) }; };
   const a = good ? run(good) : null;
   let aErr = null;
@@ -2991,13 +2992,15 @@ async function askStream(env, prompt, stream) {
   const b = isDry(light) ? null : run(light), all = [waiting && a, b].filter(Boolean);
   if (!all.length) return { err: "429 the free questions of today are used up", dry: true };
   try {
-    const won = await within(Promise.any(all.map((x) => x.p)), ASK_LAST_MS);
+    const won = await within(Promise.any(all.map((x) => x.p)), b ? ASK_LAST_MS : 9000);
     if (waiting && won.model !== good) await askMark(env, "slow", good, Date.now() + 10 * 60e3);
     for (const x of all) if (x.m !== won.model) { x.p.catch(() => {}); x.stop.abort(); }
     return won;
   } catch (e) {
     for (const x of all) { x.p.catch(() => {}); x.stop.abort(); }
     const es = e.errors || [e];
+    if (waiting) await askMark(env, "slow", good, Date.now() + 10 * 60e3);
+    if (es.some((x) => x.dry) && lights.some((m) => m !== light && !isDry(m)) && !again) return askStream(env, prompt, stream, true);      // this light model has just run out → the other one
     return { err: es[es.length - 1].message, dry: es.some((x) => x.dry) };                      // 25 Dec: the reason is kept (Ask was down for hours and said "no information")
   }
 }
@@ -3005,7 +3008,8 @@ async function askStream(env, prompt, stream) {
 async function askWho(env, talk, q, prompt = askNamePrompt) {
   const models = env.ASK_MODELS ? env.ASK_MODELS.split(",") : env.GEMINI_FREE_KEY ? ASK_FREE : ASK_PAID, stop = new AbortController();
   try {
-    const h = await within(askTry(env, models[models.length - 1], prompt(talk, q), false, stop), 6000);
+    const st = await askModels(env), day = pacificDay(), lite = models.filter((m) => m.includes("lite")), m = lite.find((x) => st.dry[x] !== day) || models[models.length - 1];
+    const h = await within(askTry(env, m, prompt(talk, q), false, stop), 6000);
     let t = ""; for await (const p of askPieces(h)) t += p;
     return prompt === askNamePrompt ? askNames(t) : askPlaceNames(t);
   } catch (e) { stop.abort(); return []; }
