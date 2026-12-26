@@ -3065,7 +3065,10 @@ async function askQuestion(req, env, me) {
   const wantStream = b.stream === true;
 
   // one round = pick the sources of ONE path, and ask Gemini. `topics` not empty = the official-service path.
-  let service = make || small ? new Set() : askTopicsOf(findQ), official = false, picked = [], h = null;
+  let service = make || small ? new Set() : askTopicsOf(findQ);
+  // "which papers for the new card?" after "I lost my card" is still about the lost card (its papers are different)
+  if (service.has("id-card") && prevQ && askTopicsOf(prevQ).has("id-lost") && !/លើកដំបូង|ផុត|first|renew|expire/i.test(q)) service = new Set(["id-lost"]);
+  let official = false, picked = [], h = null;
   const [lib, notes] = small || make ? [[], []] : await Promise.all([askLibrary(env), askNoteChunks(env)]);
   const usable = notes.concat(editor ? lib : lib.filter((c) => c.kind !== "draft"));   // drafts (not yet checked by Mak): editors only, also after Ask opens
   let switched = false, noService = false;
