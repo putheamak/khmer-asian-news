@@ -9,3 +9,5 @@ jobs:
       - uses: actions/checkout@v4
       - run: node tools/ask_search_probe.mjs
         env: { EXA_API_KEY: "${{ secrets.EXA_API_KEY }}", TAVILY_API_KEY: "${{ secrets.TAVILY_API_KEY }}" }
+      - run: node tools/ask_search_answer.mjs
+        env: { TAVILY_API_KEY: "${{ secrets.TAVILY_API_KEY }}", K: "${{ secrets.GEMINI_FREE_KEY }}" }
