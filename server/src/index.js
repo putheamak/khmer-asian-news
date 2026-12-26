@@ -152,6 +152,7 @@ const URL_IN_TEXT = /https?:\/\/|www\.|t\.me\/|\b[a-z0-9-]+\.(?:com|net|org|kh|m
 // another owner/admin of the same Page (or the editor when one person runs the Page). Everything else is GREEN → live.
 // Free word rules for now (no AI cost); edit these lists to tune them.
 import { WEB_DAY, WEB_FRESH, askWeb, webNothing, webRange, webRules, webTidy, webUsed } from "./askweb.js";
+import { askServices } from "./askservices.js";
 import { ASK_OFFICE, ASK_WHERE, askFacts, askPlace, askPlaceNamePrompt, askPlaceNames, askOsm, askOsmFact } from "./askplaces.js";
 import { ASK_PERSON, askNamePrompt, askNames, askKnownPeople, askSamePerson, askPeople, askPersonPrompt } from "./askpeople.js";
 import { srcText, FORMAT, ASK_TOPICS, ASK_OFFICIAL, ASK_MAKE, askIsSmall, ASK_NEWS, askCore, askTopicsOf, askPick, askPrompt, askCites } from "./asklib.js";
@@ -2873,6 +2874,13 @@ async function askPlacesData(env) {
   if (d?.P) ASKPLACES = { at: Date.now(), d };
   return ASKPLACES?.d || null;
 }
+let ASKSERV = null;                                        // 26 Dec 22:43: the 262 services of the khan, city and district halls (askservices.js)
+async function askServicesData(env) {
+  if (ASKSERV && Date.now() - ASKSERV.at < 30 * 60e3) return ASKSERV.d;
+  const d = await siteJSON(env.ASK_SITE || env.SITE_URL || "https://taprom.com/", "ask-services.json");
+  if (d?.cards) ASKSERV = { at: Date.now(), d };
+  return ASKSERV?.d || null;
+}
 async function askLibrary(env) {
   if (ASKLIB && Date.now() - ASKLIB.at < 10 * 60e3) return ASKLIB.chunks;
   const site = env.ASK_SITE || env.SITE_URL || "https://taprom.com/";
@@ -3077,8 +3085,17 @@ async function askQuestion(req, env, me) {
   let switched = false, noService = false;
   // 26 Dec: a question about a real person → the name first (one small call), then only sources about that person
   // 26 Dec 12:08: places of Cambodia, who holds an office, addresses → from data, without the AI (askplaces.js)
-  let names = [], fact = null, mapLink = "", noted = false;
-  if (!small && !make && !service.size) {
+  let names = [], fact = null, mapLink = "", noted = false, svc = null;
+  // 26 Dec 22:43 (Mak: the 262 services of the halls): fee, time and validity from the table, never from the AI. A question that also touches one of
+  // our prepared services (documents, steps) goes to the AI WITH the table as its first source.
+  if (!small && !make) {
+    const [sd, pd] = await Promise.all([askServicesData(env), askPlacesData(env)]);
+    svc = askServices(sd, q, findQ, km, pd && askPlace(pd, findQ));
+    const again = svc && hist.length && String(hist[hist.length - 1].a || "").replace(/\s+/g, "").startsWith(svc.fact.text.replace(/ ?\[\d\]/g, "").replace(/\s+/g, "").slice(0, 60));
+    if (svc?.strong && !again && (!service.size || (svc.money && !svc.docs)) && !askPick(notes, findQ, new Set()).length) { fact = svc.fact; service = new Set(); }
+    if (svc && !svc.chunk) svc = null;
+  }
+  if (!fact && !small && !make && !service.size) {
     const data = await askPlacesData(env), prevs = hist.slice(-3).map((x) => x.q).reverse();
     fact = askFacts(data, q, follow || /នោះ|នេះ|ប៉ុស្ត|ប៉ុស្ដ|ផែនទី|សាលា|\b(it|there|that)\b/i.test(q) ? prevs.find((x) => askPlace(data || { P: [], D: [], C: [] }, x)) || "" : "", km);
     if (!fact && !noted && ASK_WHERE.test(q) && !ASK_PERSON.test(q) && !ASK_OFFICIAL.test(q)) {
@@ -3124,13 +3141,13 @@ async function askQuestion(req, env, me) {
       h = !picked.length ? { fixed: unknown } : askKey(env) ? await askStream(env, askPersonPrompt({ km, picked, talk, q, today, srcText, format: FORMAT }), wantStream) : { err: "no key" };
       return;
     }
-    if (service.size) picked = askPick(usable, findQ, service);
+    if (service.size) picked = [...(svc ? [svc.chunk] : []), ...askPick(usable, findQ, service)].slice(0, 5);
     else if (small || make) picked = [];
     else {
       const wiki = webFact ? [] : await askWiki(env, findQ, km);
       const news = ASK_NEWS.test(q) ? lib.filter((c) => c.kind === "news").sort((x, y) => (x.at < y.at ? 1 : -1)).slice(0, 5) : [];
       picked = webPages?.length ? [...askPick(notes, findQ, service).slice(0, 1), ...webPages, ...(webFact ? [] : wiki.slice(0, 1))]
-        : [...news, ...askPick(usable, findQ, service).filter((c) => !news.includes(c)), ...wiki.slice(0, 2)].slice(0, 6);
+        : [...(svc ? [svc.chunk] : []), ...news, ...askPick(usable, findQ, service).filter((c) => !news.includes(c)), ...wiki.slice(0, 2)].slice(0, 6);
     }
     h = askKey(env) ? await askStream(env, askPrompt({ km, service: service.size > 0, official, picked, talk, q, today, noService, web: webAsk && !webPages && !official, webNote: webPages?.length ? webRules(today, !!webFact) : webPages || (webWords && !webAsk && !webFact) ? webNothing : "" }), wantStream) : { err: "no key" };
   };
@@ -3168,7 +3185,7 @@ async function askQuestion(req, env, me) {
   };
   // the light model sometimes stops in the middle of a sentence: ask once more
   // …or puts Thai, Lao or Burmese letters into a Khmer word: the same (unless the person asked for those languages)
-  const FOREIGN = names.length ? /[\u0e00-\u0eff\u1000-\u109f]/ : /[\u0e00-\u0eff\u1000-\u109f\u0400-\u04ff\u01a0-\u01b0\u1ea0-\u1ef9\u3040-\u30ff\u4e00-\u9fff]|[\u1780-\u17d3][a-z]/, cutOff = () => (!h.err && !h.fixed && again < 2 && !(full.split(/ANSWER:\s*/)[1] || "").trim() && !/^\s*MODE:\s*(none|refused)/i.test(full) ? (noService = true, !!++again) : false)      // 26 Dec: an empty answer (twice in Mak's test) → asked again
+  const ODD = /[\u0590-\u0eff\u1000-\u13ff\uac00-\ud7af]/, FOREIGN = names.length ? ODD : /[\u0590-\u0eff\u1000-\u13ff\uac00-\ud7af\u0400-\u04ff\u01a0-\u01b0\u1ea0-\u1ef9\u3040-\u30ff\u4e00-\u9fff]|[\u1780-\u17d3][a-z]/, cutOff = () => (!h.err && !h.fixed && again < 2 && !(full.split(/ANSWER:\s*/)[1] || "").trim() && !/^\s*MODE:\s*(none|refused)/i.test(full) ? (noService = true, !!++again) : false)      // 26 Dec: an empty answer (twice in Mak's test) → asked again
     || !again && !h.err && !h.fixed && ((!/\n\s*NEXT/.test(full) && !/[។៕.!?)\]»"”:]\s*$/.test(full.trim()))
     || (km && FOREIGN.test(full.split(/\n\s*NEXT/)[0]) && !FOREIGN.test(q) && !/ថៃ|ឡាវ|ភូមា|មីយ៉ាន់ម៉ា|ចិន|ជប៉ុន|វៀតណាម|រុស្ស/.test(findQ))) && !!++again;
   const read = async (onPiece) => {
@@ -3183,6 +3200,9 @@ async function askQuestion(req, env, me) {
     const failed = !!h.err || !ans;
     order.length = 0;
     ans = tidy(renum(ans, mode === "sourced")).replace(/[ \t]+([.។,])/g, "$1").trim().slice(0, 5000);
+    // 26 Dec 22:43: still letters of another script after the second try (Malayalam in a Khmer closing line): that line goes, the rest stays
+    if (km && ODD.test(ans) && !ODD.test(q) && !/ថៃ|ឡាវ|ភូមា|មីយ៉ាន់ម៉ា|កូរ៉េ|អារ៉ាប់|ឥណ្ឌា|សំស្ក្រឹត|បាលី/.test(findQ)) { const L = ans.split("\n").filter((x) => !ODD.test(x)).join("\n").trim(); if (L.length > 60) ans = L; }
+    if (km) ans = ans.replace(/ ?。/g, "។");
     let covered = mode === "sourced" && order.length > 0;
     if (covered && order.some((c) => c.kind === "web")) ans = webTidy(ans, picked, today);
     if ((mode === "sourced" && !covered) || (mode === "general" && service.size)) mode = service.size ? "none" : "general";

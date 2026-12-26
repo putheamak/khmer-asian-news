@@ -1773,3 +1773,13 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - YouTube: its own link and picture everywhere, as before. Our stories, photo and words posts: unchanged. New: a LinkedIn button on every post. Hashtags are taken out of preview titles.
 - Facebook always writes the link's website (TAPROM.COM) above the title: that is Facebook's, it cannot be changed.
 - Tests: tests/test_source_card.py, tools/local/check_share_nets.py. On 26 Dec 164 of 184 live Facebook posts gave their writer's name.
+
+### 26 Dec 2026, 22:43 — The 262 services of the khan, city and district halls (One Window Service) in Ask (Mak: "review and make further summary all those services for the Ask Taprom")
+- Source: annex of Inter-ministerial Prakas No. 343 (28 April 2026, Interior + Economy and Finance), 21 pages, services 1-262. Typed in `data/owso_services_2026.txt` (Khmer and English), checked twice.
+- `ask_services.yaml` groups them in 64 cards → `python3 tools/build_services.py` → `docs/ask-services.json` → `server/src/askservices.js`. Every service is in exactly one card.
+- Fee, working days and validity come from the table word for word, never from the AI. Fees are MAXIMUMS: always say so. A place (Phnom Penh / city / district) or a size in the question picks the right line.
+- Documents and steps are NOT in the prakas: Ask uses our prepared answer or says it does not know. Never invent a document list.
+- 13 September 2023: the government paused some permits for small informal businesses. No source found that it ended or still applies → those answers carry the note "ask the hall before paying" until a hall confirms.
+- Civil papers (birth, marriage, ID card, passport, driving licence) are not in this list: their own answers stay.
+- A customer's question («ម៉ាស្សាមួយម៉ោងថ្លៃប៉ុន្មាន?») never gets a permit fee.
+- Test without any AI: `node tools/ask_services.mjs` (90 questions). When a new prakas comes: change the text file, `checked`, and the prakas link together.

@@ -13,6 +13,7 @@ jobs:
           curl -s https://taprom.com/ask-places.json | jq -r '"HEALTH places: \(.P|length) provinces, \(.D|length) districts, \(.C|length) communes, \(.offices|length) offices"'
           curl -s https://taprom.com/ask/ | grep -c "សួរដដែលលើ Google" | sed 's/^/HEALTH page has the Google button: /'
           curl -s https://taprom.com/ask-places.json | jq -r '"HEALTH police posts: \(.police|length), halls: \(.halls|length)"'
+          curl -s https://taprom.com/ask-services.json | jq -r '"HEALTH hall services: \(.total) in \(.cards|length) cards, \(.free) free"'
           curl -s https://taprom.com/ask-library.json | jq -r '"HEALTH lost ID card answers: \([.docs[]|select(.topic=="id-lost")]|length)"'
           curl -s https://taprom.com/ask-library.json | jq -r '"HEALTH library services: \([.docs[]|select(.kind=="draft").topic]|unique|length)"'
       - run: |      # 26 Dec 15:57: the guide pages and every source link on them (status only)

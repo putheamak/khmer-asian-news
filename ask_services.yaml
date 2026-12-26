@@ -1,0 +1,93 @@
+# 26 Dec 2026: how people ask for the 262 One Window services (data/owso_services_2026.txt). Built by tools/build_services.py → docs/ask-services.json.
+# One line = one short summary («card») in Ask:  numbers of the services | flags | words people use (Khmer and English, a pattern) | title km | title en
+# flags: n = the question must also have a word like ច្បាប់ / អនុញ្ញាត / permit (else "how much is a massage?" would get a permit fee)
+#        p = one of the small businesses named in the reports of the pause of 13 Sep 2023 (a warning is added)
+checked: "2026-12-26"
+prakas: "https://data.opendevelopmentcambodia.net/en/laws_record/inter-ministerial-prakas-no-343-on-the-provision-of-administrative-services-by-municipal-district-a"
+pause: "https://pressocm.gov.kh/archives/84826"
+cards: |
+  1-28||(ថតចម្លង|ច្បាប់ចម្លង|ច្បាប់ថតចម្លង|សេចក្តីចម្លង|ហ្វូតូកូពី|កូពី).{0,40}(បញ្ជាក់|ច្បាប់ដើម|ត្រា|សាលាខណ្ឌ|សាលាស្រុក|សាលាក្រុង)|(បញ្ជាក់|ប្រថាប់ត្រា|បោះត្រា).{0,40}(ថតចម្លង|ច្បាប់ចម្លង|ច្បាប់ដើម|សេចក្តីចម្លង|សញ្ញាបត្រ|ព្រឹត្តិបត្រពិន្ទុ)|នីត្យានុកូលកម្ម|certif\w* (true )?cop|cop(y|ies) certified|certify.{0,30}(cop|diploma|degree|transcript|document)|legali[sz]\w*.{0,30}(cop|document|diploma|degree)|true copy|បញ្ជាក់ភាពត្រឹមត្រូវតាមច្បាប់ដើម|បញ្ជាក់ឯកសារថតចម្លងតាមច្បាប់ដើម (គិតក្នុងមួយសន្លឹក)|Certified true copy of a document (per sheet)
+  29-32||(ចាក់|បំពេញ|លុប).{0,12}(ដី|បឹង|ស្រះ)|fill\w*.{0,20}(land|soil|pond|plot)|land ?fill permit|លិខិតអនុញ្ញាតចាក់ដីបំពេញដីឯកជន|Permit to fill private land with soil
+  33|n|(ជីក|បក|ឈូស|យក).{0,8}(អាចម៍ដី|ដី(លក់|ទៅលក់))|រណ្តៅដី|(dig|excavat|strip)\w*.{0,20}(soil|earth)|soil (pit|digging)|អាជ្ញាបណ្ណជីកអាចម៍ដីខ្នាតតូច|Small-scale licence to dig soil
+  34|n|ដេប៉ូ.{0,14}(ខ្សាច់|គ្រួស|ថ្ម)|លក់(ខ្សាច់|គ្រួស|ថ្មសំណង់)|(sand|gravel|stone).{0,20}(depot|sell|shop|yard)|sell\w*.{0,12}(sand|gravel)|លិខិតអនុញ្ញាតដេប៉ូលក់ខ្សាច់ គ្រួស និងថ្មសំណង់|Permit for a depot selling sand, gravel and building stone
+  35|np|(បញ្ចូល|សាក)(អាគុយ|ថ្ម)|battery.?charging|charg\w+ batter|លិខិតអនុញ្ញាតម៉ាស៊ីនភ្លើងសម្រាប់សេវាបញ្ចូលអាគុយ (មិនលើស ២៥ គីឡូវ៉ាត់)|Permit for a battery-charging service (generator up to 25 kW)
+  36-38|n|(លក់|ដេប៉ូ|ហាង).{0,8}(ហ្គាស|ហ្គាស់|ឧស្ម័ន)|អាជីវកម្មហ្គាស|(gas|lpg).{0,14}(shop|sell|cylinder|cans?)|sell\w*.{0,8}(gas|lpg)|លិខិតអនុញ្ញាតលក់ហ្គាស (កំប៉ុង ឬធុង មិនលើស ៤៨ គីឡូក្រាម)|Permit to sell gas in cans or cylinders (48 kg or less)
+  39-41|n|ប្រេងម៉ាស៊ីន|(លក់|ប្តូរ)ប្រេង|engine oil|(motor|lubricat\w*) oil|oil change|លិខិតអនុញ្ញាតលក់ និងប្តូរប្រេងម៉ាស៊ីន (កំប៉ុង ឬធុង មិនលើស ២០០ លីត្រ)|Permit to sell and change engine oil (cans or drums of 200 litres or less)
+  42-49|np|(លក់|ដេប៉ូ|ហាង|អាជីវកម្ម).{0,14}(ថ្នាំកសិកម្ម|ថ្នាំសម្លាប់សត្វល្អិត|ថ្នាំបាញ់|ជី|សម្ភារៈកសិកម្ម)|(pesticide|fertili[sz]er|farm suppl\w+|agricultural (input|suppl)\w*).{0,20}(shop|sell|permit|licen|store|business)|(sell|shop|permit|licen)\w*.{0,20}(pesticide|fertili[sz]er)|លិខិតអនុញ្ញាតលក់ថ្នាំកសិកម្ម និងជីកសិកម្ម|Permit to sell pesticides and fertiliser
+  50-56||(វិញ្ញាបនបត្រ|លិខិត|ច្បាប់|អនុញ្ញាត|បសុពេទ្យ|បសុព្យាបាល).{0,30}(ដឹក|ចរាចរ|ចល័ត|ឆ្លង).{0,20}(ជ្រូក|គោ|ក្របី|មាន់|ទា|សត្វ|ពពែ)|(ដឹក|ចល័ត|ចរាចរ).{0,14}(ជ្រូក|គោ|ក្របី|មាន់|ទា|សត្វ|ពពែ).{0,40}(ច្បាប់|លិខិត|វិញ្ញាបនបត្រ|អនុញ្ញាត|ថ្លៃសេវា)|វិញ្ញាបនបត្របសុព្យាបាល|(veterinary|animal health) certificate|(transport|mov)\w*.{0,16}(pigs?|cattle|cows?|animals?|livestock|chickens?|buffalo)|វិញ្ញាបនបត្របសុព្យាបាល សម្រាប់ដឹកសត្វឆ្លងឃុំ សង្កាត់ក្នុងស្រុក ខណ្ឌ ឬក្រុងតែមួយ (គិតក្នុងមួយក្បាល)|Veterinary certificate to move animals between communes of one district, khan or city (per animal)
+  57-63|n|ចិញ្ចឹមត្រី|វារីវប្បកម្ម|បែត្រី|ស្រះត្រី|ត្រីរ៉ស់|ត្រីឆ្តោរ|(fish|freshwater).{0,14}(farm|cage|pond)|aquaculture|snakehead|លិខិតអនុញ្ញាតចិញ្ចឹមត្រីទឹកសាប|Freshwater fish farming permit
+  64-67|n|(ចិញ្ចឹម|ស្រែ)បង្គា|ត្រីសមុទ្រ|វារីវប្បកម្ម.{0,10}សមុទ្រ|(shrimp|prawn|sea ?fish|marine).{0,14}(farm|pond|cage)|(shrimp|marine) aquaculture|លិខិតអនុញ្ញាតធ្វើវារីវប្បកម្មសមុទ្រ (ត្រី បង្គា រុក្ខជាតិទឹក)|Sea fish, shrimp and water plant farming permit
+  68-74|np|(ជួសជុល|យានដ្ឋាន|ជាង|ហ្គារ៉ាស|ហ្គារ៉ាស់|កែច្នៃ|ដំឡើង).{0,14}(ម៉ូតូ|ទោចក្រយានយន្ត|ត្រីចក្រយានយន្ត|តុកតុក)|យានដ្ឋាន|(motor(bike|cycle)|moto|tuk).{0,12}(repair|garage|workshop|mechanic)|(repair|garage|workshop).{0,16}(motor(bike|cycle)|moto|tuk)|យានដ្ឋាន និងហាងជួសជុលម៉ូតូ ត្រីចក្រយានយន្ត|Garage and repair shop for motorbikes and three-wheelers
+  75|n|ចម្លងទូក|ដរចម្លង|សាឡាង|(ទូក|កាណូត).{0,10}ចម្លង|\bferry\b|boat crossing|លិខិតអនុញ្ញាតអាជីវកម្មដរចម្លង (ទូកមិនលើស ៤០ តោន ៥០ នាក់ ៩០ សេះ)|Permit for a ferry-crossing boat (up to 40 tonnes, 50 passengers, 90 hp)
+  76-81||(ចុះបញ្ជី|ស្លាកលេខ|ផ្លាកលេខ|បណ្ណសម្គាល់|កាតគ្រី).{0,30}(ម៉ូតូ|ទោចក្រយានយន្ត)|(ម៉ូតូ|ទោចក្រយានយន្ត).{0,30}(ចុះបញ្ជី|ស្លាកលេខ|ផ្លាកលេខ|បណ្ណសម្គាល់|កាតគ្រី)|(motor(bike|cycle)|moto\b).{0,24}(regist|plate|card)|(regist|plate|card).{0,24}(motor(bike|cycle)|moto\b)|ចុះបញ្ជីម៉ូតូ បណ្ណសម្គាល់ និងផ្លាកលេខ|Motorbike registration, registration card and number plate
+  82-91||(ចុះបញ្ជី|ស្លាកលេខ|ផ្លាកលេខ|បណ្ណសម្គាល់|កាតគ្រី).{0,30}(ត្រីចក្រយានយន្ត|តុកតុក|រ៉ឺម៉ក|រ៉ឺម៉ាក|ម៉ូតូកង់បី)|(ត្រីចក្រយានយន្ត|តុកតុក|រ៉ឺម៉ក|រ៉ឺម៉ាក|ម៉ូតូកង់បី).{0,30}(ចុះបញ្ជី|ស្លាកលេខ|ផ្លាកលេខ|បណ្ណសម្គាល់|កាតគ្រី)|(tuk.?tuk|three.?wheeler|tricycle|remork|rickshaw).{0,24}(regist|plate|card)|(regist|plate|card).{0,24}(tuk.?tuk|three.?wheeler|tricycle|remork|rickshaw)|ចុះបញ្ជីត្រីចក្រយានយន្ត (តុកតុក) និងរ៉ឺម៉ក|Registration of three-wheelers (tuk-tuks) and remorks
+  92-93||(ឆៀក|ត្រួតពិនិត្យ).{0,20}(ត្រីចក្រយានយន្ត|តុកតុក|រ៉ឺម៉ក)|(tuk.?tuk|three.?wheeler|remork).{0,20}inspection|inspection.{0,20}(tuk.?tuk|three.?wheeler|remork)|ត្រួតពិនិត្យបច្ចេកទេស (ឆៀក) ត្រីចក្រយានយន្ត និងម៉ូតូសណ្តោងរ៉ឺម៉ក|Technical inspection of three-wheelers and motorbikes with a remork
+  94-96|np|សិប្បកម្ម|សហគ្រាសធុនតូច|handicraft|small enterprise|ចុះបញ្ជីសិប្បកម្ម ឬសហគ្រាសធុនតូច (ដើមទុនមិនលើស ៨០ លានរៀល)|Handicraft or small enterprise (capital of 80 million riel or less)
+  97-99|np|(ផលិត|ធ្វើ|សូន).{0,8}(ពាង|ឆ្នាំងដី|លូ|ឥដ្ឋ|ទៀន|ធូប)|(mak|produc)\w*.{0,14}(candles?|incense|tiles?|jars?|pipes?)|(candle|incense|tile|pottery).{0,12}(business|making|factory|permit)|លិខិតអនុញ្ញាតផលិតពាង លូ ឥដ្ឋការ៉ូ ទៀន ធូប (ដើមទុនមិនលើស ៨០ លានរៀល)|Permit to make jars, pipes, tiles, candles and incense (capital of 80 million riel or less)
+  100,102|np|លាង(ម៉ូតូ|ឡាន|រថយន្ត)|(car|motor(bike|cycle)|moto).?wash|wash\w*.{0,8}(cars?|motor(bike|cycle)s?)|លិខិតអនុញ្ញាតសេវាលាងម៉ូតូ និងលាងរថយន្ត|Permit for motorbike and car washing
+  101|np|ជួសជុល.{0,10}(អេឡិចត្រូនិក|អេឡិចត្រូនិច|ទូរស័ព្ទ|ទូរទស្សន៍)|(phone|electronics?|tv).{0,8}repair|repair\w*.{0,14}(phones?|electronics?|tvs?)|លិខិតអនុញ្ញាតជួសជុលគ្រឿងអេឡិចត្រូនិក|Permit for repair of electronics
+  103-105|np|(បើក|ច្បាប់|អនុញ្ញាត|អាជ្ញាបណ្ណ).{0,24}(ហាងលក់ទំនិញ|ហាងចាប់ហួយ|ហាងតូច|តូបលក់|លក់ដូរ|លក់ចាប់ហួយ|អាជីវកម្មតូច|អាជីវកម្មខ្នាតតូច|ហាងទំនិញ|ហាងលក់)|(អាជីវកម្មតូច|ហាងចាប់ហួយ|ហាងតូច|តូប).{0,24}(ច្បាប់|អនុញ្ញាត|អាជ្ញាបណ្ណ|ថ្លៃសេវា)|(small|little|corner|grocery|family) (shop|business|store)|market stall|លិខិតអនុញ្ញាតអាជីវកម្ម ឬហាងតូច (មិនមែនអ្នកជាប់ពន្ធតាមរបបស្វ័យប្រកាស)|Permit for a small shop or business (not a self-declaration taxpayer)
+  106-107|n|(លក់|ហាង|អាជីវកម្ម).{0,8}(មាស|គ្រឿងអលង្ការ|ត្បូង|ពេជ្រ)|jewel|gold ?(shop|smith|business)|gem ?(shop|business)|លិខិតអនុញ្ញាតលក់មាស ត្បូង និងគ្រឿងអលង្ការ|Permit for a gold, gem and jewellery business
+  108-111|n|ផ្ទះសំណាក់|guest ?house|អាជ្ញាបណ្ណផ្ទះសំណាក់ (៨ បន្ទប់ចុះក្រោម គិតក្នុងមួយបន្ទប់)|Guesthouse licence (8 rooms or fewer, per room)
+  112-115|n|បន្ទប់ជួល|ផ្ទះជួល|(rooms?|house).{0,8}(for rent|to rent|rental)|rent\w* (out )?(rooms?|house)|អាជ្ញាបណ្ណបន្ទប់ជួល ឬផ្ទះមានបន្ទប់ជួល (គិតក្នុងមួយបន្ទប់)|Licence for rooms for rent (per room)
+  116-119|n|(ភោជនីយដ្ឋាន|អាហារដ្ឋាន)ទេសចរណ៍|tourist restaurant|អាជ្ញាបណ្ណភោជនីយដ្ឋានទេសចរណ៍ (៥០ កៅអីចុះក្រោម)|Tourist restaurant licence (50 seats or fewer)
+  120-123|np|តូបលក់អាហារ|លក់អាហារតាមផ្លូវ|តូបអាហារ|តូបលក់(បាយ|នំ)|(food|street food) ?(stall|cart|stand)|អាជ្ញាបណ្ណតូបលក់អាហារ|Food stall licence
+  124-127|np|ហាង(លក់)?(គុយទាវ|កាហ្វេ)|(លក់|បើក)(គុយទាវ|កាហ្វេ)|coffee ?(shop|house|stand)|\bcaf[eé]s?\b|noodle ?(shop|stall)|អាជ្ញាបណ្ណហាងគុយទាវ ហាងកាហ្វេ (៥០ កៅអីចុះក្រោម)|Noodle shop or coffee shop licence (50 seats or fewer)
+  128-131|np|ភោជនីយដ្ឋាន|អាហារដ្ឋាន|ហាងបាយ|\brestaurants?\b|eatery|អាជ្ញាបណ្ណភោជនីយដ្ឋានក្នុងស្រុក ហាងបាយ (៥០ កៅអីចុះក្រោម)|Local restaurant licence (50 seats or fewer)
+  132-135|n|ខារ៉ាអូខេ|karaoke|\bktv\b|អាជ្ញាបណ្ណខារ៉ាអូខេ (៥ បន្ទប់ចុះក្រោម)|Karaoke licence (5 rooms or fewer)
+  136-139|n|ម៉ាស្សា|massage|\bspa\b|អាជ្ញាបណ្ណម៉ាស្សាសុខភាព (៥ គ្រែ ឬកៅអីចុះក្រោម)|Health massage licence (5 beds or chairs or fewer)
+  140-143|n|ស្នូកឃ័រ|ស្នូកគ័រ|ប៊ីយ៉ា|snooker|billiards?|pool (hall|table)|អាជ្ញាបណ្ណស្នូកឃ័រ (៥ តុចុះក្រោម)|Snooker licence (5 tables or fewer)
+  144-146|n|សៀវភៅបញ្ជី.{0,14}(គ្រឹះស្ថាន|ក្មេង)|(កម្មករ|និយោជិត|ពលករ)(វ័យ)?ក្មេង|(young|child|minor|under.?18).{0,14}(worker|employ|labou?r)|(employ|hir)\w*.{0,14}(minors?|under.?18|young)|(enterprise|establishment) (register|ledger)|ការងារ៖ សៀវភៅបញ្ជីគ្រឹះស្ថាន និងកម្មករវ័យក្មេង (គ្រឹះស្ថានតិចជាង ៨ នាក់)|Labour: register book and young workers (workplaces with fewer than 8 workers)
+  147||(សុំ|សំណើ|ពាក្យ|ទិដ្ឋាការ).{0,10}បួស|(ordain|ordination|become a monk).{0,30}(permi|request|paper|khan|visa|hall|letter)|ទិដ្ឋាការលើសំណើសុំបួស|Visa on a request to be ordained as a monk
+  148|n|ល្ខោន|theatre|theater|លិខិតអនុញ្ញាតសម្តែងល្ខោនលក់សំបុត្រ|Permit for a theatre show with tickets
+  149-152|n|យីហោ|ផ្លាកយីហោ|ផ្លាកហាង|ស្លាកហាង|(ដាក់|លើក).{0,6}(ផ្លាក|ស្លាក)(?!លេខ)|ផ្ទាំងរូបភាព|sign ?board|shop sign|\bsign permit|signage|លិខិតអនុញ្ញាតដាក់ផ្លាកយីហោ និងផ្ទាំងរូបភាព (មិនលើស ៤ ម៉ែត្រការ៉េ)|Permit for a shop sign or picture board (up to 4 m²)
+  153-154|n|បដា|ខិត្តប័ណ្ណ|ខិត្តបណ្ណ|បណ្ណប្រកាស|(advertis\w*|promotion\w*).{0,10}(banner|poster|leaflet|flyer)|banner|leaflet|flyer|posters?|លិខិតអនុញ្ញាតចែកបណ្ណ និងលើកបដាផ្សាយពាណិជ្ជកម្ម|Permit for advertising posters and banners
+  155|n|(ប្រគំ|ប្រគុំ)តន្ត្រី|តន្ត្រីនៅទីសាធារណៈ|concert|លិខិតអនុញ្ញាតប្រគំតន្ត្រីនៅទីសាធារណៈ (គិតក្នុងមួយថ្ងៃ)|Permit for a public concert (per day)
+  156|n|លក់(ស៊ីឌី|ឌីវីឌី|វីស៊ីឌី)|\b(cd|dvd|vcd)s?\b.{0,10}(shop|sell)|sell\w*.{0,6}(cd|dvd)|លិខិតអនុញ្ញាតលក់ស៊ីឌី ឌីវីឌី|Permit to sell CDs and DVDs
+  157|n|ធុងបាស|ឧគ្ឃោសនសព្ទ|ឧគ្ឃោសនាសព្ទ|(speaker|sound system|loudspeaker)s?.{0,10}(rent|hire)|(rent|hir)\w*.{0,10}(speaker|sound)|លិខិតអនុញ្ញាតជួលធុងបាស និងឧបករណ៍បំពងសំឡេង|Permit to rent out speakers and sound systems
+  158|np|ចម្លាក់|ម្នាងសិលា|sculptur|carving|statue|លិខិតអនុញ្ញាតផលិត ឬលក់ចម្លាក់|Permit to make or sell carvings
+  159|np|ជាងគំនូរ|ហាងគំនូរ|លក់គំនូរ|painter|painting (shop|business)|art shop|លិខិតអនុញ្ញាតអាជីវកម្មជាងគំនូរ|Permit for a painter's business
+  160-163|np|(ហាង|អាជីវកម្ម|ជាង).{0,6}(កាត់សក់|អ៊ុតសក់|ធ្វើសក់)|កាត់សក់|អ៊ុតសក់|អ៊ុតសក់|លម្អក្រចក|ហាង(ធ្វើ)?ក្រចក|សាឡន|សាឡុង|សាឡង|barber|hair ?(salon|cut|dress\w*|shop)|nail (salon|shop)|beauty (salon|shop)|\bsalon\b|លិខិតអនុញ្ញាតហាងកាត់សក់ អ៊ុតសក់ និងលម្អក្រចក|Permit for a barber, hair or nail salon
+  164-165|n|សម្អាងការ|ជួលឈុតការ|ឈុតអាពាហ៍ពិពាហ៍|wedding (dress|make.?up|shop|costume)|bridal|លិខិតអនុញ្ញាតអាជីវកម្មសម្អាងការ|Permit for a wedding dress and make-up business
+  166-167|n|(ហាង|ផ្ទះ|អាជីវកម្ម)?ថតរូប|ផ្តិតរូប|ថតវីដេអូ|photo ?(shop|studio|business)|photograph\w+ (shop|studio|business)|video (shop|studio)|លិខិតអនុញ្ញាតហាងថតរូប ផ្តិតរូប និងថតវីដេអូ|Permit for a photo and video shop
+  168|n|(ផលិត|ធ្វើ|ហាង).{0,6}(ស្លាកសញ្ញា|ផ្ទាំងសញ្ញា|ផ្លាកយីហោ|ផ្ទាំងផ្សាយ)|sign ?mak|mak\w* signs|លិខិតអនុញ្ញាតផលិតស្លាកសញ្ញា និងផ្ទាំងផ្សាយពាណិជ្ជកម្ម|Permit for a sign-making business
+  169|n|បណ្ណាគារ|ហាង(លក់)?សៀវភៅ|book ?(shop|store)|លិខិតអនុញ្ញាតបណ្ណាគារ (ក្រោម ៥០ ម៉ែត្រការ៉េ)|Bookshop permit (under 50 m²)
+  170-173|n|(បន្ទប់|ពិនិត្យ).{0,10}(ស្ត្រីមានផ្ទៃពោះ|ផ្ទៃពោះ|ក្រោយសម្រាល)|(antenatal|prenatal|postnatal|pregnan\w*|maternity|midwi\w*).{0,16}(room|clinic|check)|លិខិតអនុញ្ញាតបន្ទប់ពិនិត្យស្ត្រីមានផ្ទៃពោះ មុន និងក្រោយសម្រាល|Permit for a room for check-ups before and after birth
+  174-177|n|ព្យាបាលដោយចលនា|physio ?therap|លិខិតអនុញ្ញាតបន្ទប់ព្យាបាលដោយចលនា|Permit for a physiotherapy room
+  178-181|n|បន្ទប់ថែទាំ|ថែទាំជំងឺ|nursing (care )?(room|clinic)|លិខិតអនុញ្ញាតបន្ទប់ថែទាំជំងឺ|Permit for a nursing care room
+  182-187|n|ឱសថស្ថានរង|ហាងលក់ថ្នាំ(ពេទ្យ)?|បើកឱសថស្ថាន|(sub.?pharmacy|drug ?store|pharmacy|depot pharmac\w*)|លិខិតអនុញ្ញាតឱសថស្ថានរង «ក» និង «ខ»|Permit for a sub-pharmacy (depot) “A” or “B”
+  188-191|n|(បន្ទប់|គ្លីនិក|ហាង).{0,14}(មាត់ធ្មេញ|ធ្មេញ)|dent(al|ist).{0,10}(room|clinic|cabinet|practice)|លិខិតអនុញ្ញាតបន្ទប់ព្យាបាលជំងឺមាត់ធ្មេញ|Permit for a dental treatment room
+  192-195|n|បន្ទប់ព្យាបាលជំងឺទូទៅ|បន្ទប់(ពិគ្រោះ|ពិនិត្យ|ព្យាបាល)(និងព្យាបាល)?ជំងឺ|គ្លីនិក|(medical|doctor'?s|treatment|consult\w+) (room|cabinet|practice)|small clinic|លិខិតអនុញ្ញាតបន្ទប់ព្យាបាលជំងឺទូទៅ|Permit for a general treatment room
+  196-197||(អនាម័យ).{0,14}(ចំណីអាហារ|អាហារ|ភោជនីយដ្ឋាន)|(food|restaurant).{0,14}(hygiene|sanitation|sanitary)|hygiene certificate|វិញ្ញាបនបត្រអនាម័យចំណីអាហារ (៥០ កៅអីចុះក្រោម)|Food hygiene certificate (50 seats or fewer)
+  198-203|n|(សាលា)?មត្តេយ្យ|kindergarten|pre.?school|nursery school|គ្រឹះស្ថានមត្តេយ្យសិក្សាឯកជន|Private kindergarten
+  204-209|n|បឋមសិក្សា|សាលាឯកជន|primary school|private school|គ្រឹះស្ថានបឋមសិក្សាឯកជន (កម្មវិធីជាតិ)|Private primary school (national programme)
+  210-215|n|មត្តេយ្យ.{0,10}(ដល់|និង)បឋម|kindergarten (to|and) primary|គ្រឹះស្ថានមត្តេយ្យសិក្សា ដល់បឋមសិក្សាឯកជន (កម្មវិធីជាតិ)|Private school from kindergarten to primary (national programme)
+  216-217|n|(សាលា|ថ្នាក់|មជ្ឈមណ្ឌល).{0,14}(ភាសា|ជំនាញ|គួរ|អង់គ្លេស|ចិន|កុំព្យូទ័រ|បណ្តុះបណ្តាល)|(english|language|computer|vocational|training|tuition|skills?).{0,8}(school|cent(er|re)|class)|ថ្នាក់ ឬមជ្ឈមណ្ឌលជំនាញ និងភាសាបរទេស (តិចជាង ១ ឆ្នាំ)|Class or centre for skills and foreign languages (under 1 year)
+  218-219|n|ក្លឹបហាត់ប្រាណ|កន្លែងហាត់ប្រាណ|ហាត់ប្រាណ|\bgym\b|fitness|លិខិតអនុញ្ញាតក្លឹបហាត់ប្រាណ|Fitness club permit
+  220-221|np|(លក់|ហាង)(លក់)?សម្ភារៈកីឡា|sports? (goods|shop|equipment|store)|លិខិតអនុញ្ញាតលក់សម្ភារៈកីឡា|Permit for a shop selling sports goods
+  222-236||(ច្បាប់|អនុញ្ញាត|លិខិត|ថ្លៃសេវា).{0,24}(សាងសង់|សង់ផ្ទះ|សង់|ធ្វើផ្ទះ|សំណង់)|(សាងសង់|សង់)(ផ្ទះ|វីឡា|អគារ).{0,40}(ច្បាប់|អនុញ្ញាត|ថ្លៃសេវា)|(building|construction) permit|permit.{0,20}(build|construct)|(build|construct)\w*.{0,30}permit|លិខិតអនុញ្ញាតសាងសង់ផ្ទះ (ផ្ទៃក្រឡាសំណង់មិនលើស ៥០០ ម៉ែត្រការ៉េ)|Building permit for a house (floor area up to 500 m²)
+  237-242|n|(សង់|ធ្វើ|សាងសង់|សំណង់)?របង|\bfences?\b|(boundary|perimeter) wall|លិខិតអនុញ្ញាតសង់របង (កម្ពស់មិនលើស ៣ ម៉ែត្រ)|Fence permit (up to 3 m high)
+  243-253||(ច្បាប់|អនុញ្ញាត|លិខិត|ថ្លៃសេវា).{0,20}(រុះរើ|ជួសជុលផ្ទះ|ជួសជុលអគារ|ពង្រីក|ថែមជាន់|ការដ្ឋាន|កែប្លង់|កែសម្រួលប្លង់)|(រុះរើផ្ទះ|ជួសជុលផ្ទះ|ថែមជាន់|ពង្រីកផ្ទះ|ការដ្ឋានសំណង់).{0,30}(ច្បាប់|អនុញ្ញាត|ថ្លៃសេវា)|(demoli\w*|renovat\w*|house repair|extension|add (a|another) floor|construction site).{0,24}(permit|permission|licen)|(permit|permission|licen)\w*.{0,24}(demoli|renovat|repair (a|my|the) (house|building)|extend|extension|add (a|another) floor|construction site)|លិខិតអនុញ្ញាតរុះរើ ជួសជុល ពង្រីក កែប្លង់ បើកឬបិទការដ្ឋាន (គិតជាភាគរយនៃថ្លៃលិខិតអនុញ្ញាតសាងសង់)|Demolition, repair, extension, change of plan and site permits (a share of the building permit fee)
+  254-257||(វិញ្ញាបនបត្រ|លិខិត|ច្បាប់).{0,12}(ប្រើប្រាស់)(សំណង់|អគារ|ផ្ទះ)|(occupancy|occupation) (certificate|permit)|certificate of (occupancy|use)|វិញ្ញាបនបត្រប្រើប្រាស់សំណង់|Certificate of occupancy (use of a building)
+  258-262||(ផ្ទេរ|លក់|ទិញ|កាត់ឈ្មោះ).{0,30}(ដី|អចលន|ផ្ទះ|កាន់កាប់).{0,40}(មិនទាន់ចុះបញ្ជី|មិនមានប្លង់|ប្លង់ទន់|គ្មានប្លង់|សាលាខណ្ឌ|សាលាស្រុក|សាលាក្រុង)|(ប្លង់ទន់|ដីមិនទាន់ចុះបញ្ជី|ដីគ្មានប្លង់).{0,40}(ផ្ទេរ|លក់|ទិញ|កាត់ឈ្មោះ)|ផ្ទេរសិទ្ធិកាន់កាប់|(soft title|unregistered (land|property)|possession right).{0,40}(transfer|sell|buy|fee|cost)|(transfer|sell|buy)\w*.{0,40}(soft title|unregistered (land|property)|possession)|ផ្ទេរសិទ្ធិកាន់កាប់ដី ឬអចលនវត្ថុដែលមិនទាន់ចុះបញ្ជី|Transfer of possession of unregistered land or property
+# shorter lines for the certified copies (every number in a line has the same fee and days; checked by the build)
+copies: |
+  1-7,9-18|សញ្ញាបត្រ វិញ្ញាបនបត្រ ព្រឹត្តិបត្រពិន្ទុ លិខិតបញ្ជាក់ការសិក្សា (ដល់ថ្នាក់បរិញ្ញាបត្រ)|School papers, diplomas, transcripts (up to a bachelor's degree)
+  19-20|អត្តសញ្ញាណប័ណ្ណ សៀវភៅស្នាក់នៅ សៀវភៅគ្រួសារ|ID card, residence book, family book
+  21-26|អាករលើតម្លៃបន្ថែម ប្រកបអាជីវកម្ម ប៉ាតង់ បណ្ណសម្គាល់យានយន្ត បណ្ណបើកបរ លិខិតផ្ទេរសិទ្ធិកាន់កាប់|VAT, business and patent papers, vehicle card, driving licence, possession transfer letter
+  8|បរិញ្ញាបត្រជាន់ខ្ពស់ (ក្នុងប្រទេស)|Master's degree (from Cambodia)
+  27|វិញ្ញាបនបត្រកម្មសិទ្ធិអចលនវត្ថុ (ប្លង់) មិនលើស ៥០០ ម៉ែត្រការ៉េ|Land title up to 500 m²
+  28|ប្លង់សាងសង់ សំណង់មិនលើស ៥០០ ម៉ែត្រការ៉េ|Building plan, building up to 500 m²
+sectors:                 # words for a question about a whole sector
+  1: "ថតចម្លង|នីត្យានុកូល|certified cop"
+  3: "រ៉ែ|ថាមពល|mine|mining|energy"
+  4: "កសិកម្ម|នេសាទ|agricultur|farm|fisher"
+  5: "ដឹកជញ្ជូន|សាធារណការ|យានយន្ត|transport|vehicle"
+  6: "ឧស្សាហកម្ម|industr"
+  7: "ពាណិជ្ជកម្ម|commerce|trade"
+  8: "ទេសចរណ៍|touris"
+  9: "ការងារ|labou?r"
+  11: "វប្បធម៌|សិល្បៈ|culture|art"
+  12: "សុខាភិបាល|សុខភាព|health"
+  13: "អប់រំ|កីឡា|education|school|sport"
+  14: "សំណង់|សាងសង់|ភូមិបាល|ដីធ្លី|construction|building|land"
