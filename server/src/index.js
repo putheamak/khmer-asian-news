@@ -3185,7 +3185,7 @@ async function askQuestion(req, env, me) {
   };
   // the light model sometimes stops in the middle of a sentence: ask once more
   // …or puts Thai, Lao or Burmese letters into a Khmer word: the same (unless the person asked for those languages)
-  const FOREIGN = names.length ? /[\u0e00-\u0eff\u1000-\u109f]/ : /[\u0e00-\u0eff\u1000-\u109f\u0400-\u04ff\u01a0-\u01b0\u1ea0-\u1ef9\u3040-\u30ff\u4e00-\u9fff]|[\u1780-\u17d3][a-z]/, cutOff = () => (!h.err && !h.fixed && again < 2 && !(full.split(/ANSWER:\s*/)[1] || "").trim() && !/^\s*MODE:\s*(none|refused)/i.test(full) ? (noService = true, !!++again) : false)      // 26 Dec: an empty answer (twice in Mak's test) → asked again
+  const ODD = /[\u0590-\u0eff\u1000-\u13ff\uac00-\ud7af]/, FOREIGN = names.length ? ODD : /[\u0590-\u0eff\u1000-\u13ff\uac00-\ud7af\u0400-\u04ff\u01a0-\u01b0\u1ea0-\u1ef9\u3040-\u30ff\u4e00-\u9fff]|[\u1780-\u17d3][a-z]/, cutOff = () => (!h.err && !h.fixed && again < 2 && !(full.split(/ANSWER:\s*/)[1] || "").trim() && !/^\s*MODE:\s*(none|refused)/i.test(full) ? (noService = true, !!++again) : false)      // 26 Dec: an empty answer (twice in Mak's test) → asked again
     || !again && !h.err && !h.fixed && ((!/\n\s*NEXT/.test(full) && !/[។៕.!?)\]»"”:]\s*$/.test(full.trim()))
     || (km && FOREIGN.test(full.split(/\n\s*NEXT/)[0]) && !FOREIGN.test(q) && !/ថៃ|ឡាវ|ភូមា|មីយ៉ាន់ម៉ា|ចិន|ជប៉ុន|វៀតណាម|រុស្ស/.test(findQ))) && !!++again;
   const read = async (onPiece) => {
@@ -3200,6 +3200,9 @@ async function askQuestion(req, env, me) {
     const failed = !!h.err || !ans;
     order.length = 0;
     ans = tidy(renum(ans, mode === "sourced")).replace(/[ \t]+([.។,])/g, "$1").trim().slice(0, 5000);
+    // 26 Dec 22:43: still letters of another script after the second try (Malayalam in a Khmer closing line): that line goes, the rest stays
+    if (km && ODD.test(ans) && !ODD.test(q) && !/ថៃ|ឡាវ|ភូមា|មីយ៉ាន់ម៉ា|កូរ៉េ|អារ៉ាប់|ឥណ្ឌា|សំស្ក្រឹត|បាលី/.test(findQ)) { const L = ans.split("\n").filter((x) => !ODD.test(x)).join("\n").trim(); if (L.length > 60) ans = L; }
+    if (km) ans = ans.replace(/ ?。/g, "។");
     let covered = mode === "sourced" && order.length > 0;
     if (covered && order.some((c) => c.kind === "web")) ans = webTidy(ans, picked, today);
     if ((mode === "sourced" && !covered) || (mode === "general" && service.size)) mode = service.size ? "none" : "general";

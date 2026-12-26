@@ -122,6 +122,7 @@ export function askServices(data, q, findQ, km, place) {
   const tail = [km ? "កន្លែងធ្វើ៖ ការិយាល័យច្រកចេញចូលតែមួយ នៅសាលាខណ្ឌ ក្រុង ឬស្រុករបស់អ្នក។" : "Where: the One Window Service Office at your khan, city or district hall.",
     docs ? (km ? "ឯកសារ៖ តារាងនេះមិនបានរាយឯកសារទេ។ សូមសួរសាលាជាមុន ថាត្រូវយកអ្វីទៅ។" : "Documents: this table does not list them. Ask the hall first what to bring.") : "", MAXI(km),
     pause ? (km ? "ចំណាំ៖ ថ្ងៃទី ១៣ កញ្ញា ២០២៣ រដ្ឋាភិបាលបានផ្អាកសេវាមួយចំនួនសម្រាប់អាជីវកម្មតូចតាចក្រៅប្រព័ន្ធ [2]។ យើងខ្ញុំមិនទាន់រកឃើញប្រភពបញ្ជាក់ថា ការផ្អាកនេះបានបញ្ចប់ ឬនៅបន្តទេ។ សូមសួរសាលាមុនបង់ប្រាក់។" : "Note: on 13 September 2023 the government paused some of these services for small informal businesses [2]. We found no notice that the pause ended or still applies. Ask the hall before paying.") : "",
+    cards.some((c) => c.id === 182) ? (km ? "ចំណាំ៖ តារាងនេះមានតែឱសថស្ថានរង។ ឱសថស្ថានធំ សូមសួរក្រសួងសុខាភិបាល ឬមន្ទីរសុខាភិបាល។" : "Note: this table covers sub-pharmacies only. For a full pharmacy, ask the Ministry of Health or the provincial health department.") : "",
     long ? (km ? "ប្រាប់ប្រភេទផ្ទះ ទំហំ និងកន្លែង (ភ្នំពេញ ក្រុង ឬស្រុក) យើងខ្ញុំនឹងប្រាប់ថ្លៃច្បាស់។" : "Tell us the kind of house, its size and the place (Phnom Penh, city or district) for the exact fee.") : ""].filter(Boolean);
   // "a flat of 120 m²": only that kind of house
   for (const p of parts) if (p.c.id === 222) {
