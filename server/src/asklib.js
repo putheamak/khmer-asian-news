@@ -97,7 +97,7 @@ export function askPick(chunks, q, topics = askTopicsOf(q)) {
   }).filter((x) => x.keep).sort((a, b) => b.n - a.n).slice(0, top ? 5 : 3).map((x) => x.c);
 }
 // neighbours: a source that often holds the missing half of the answer (used after the exact ones)
-const ASK_NEAR = { "id-lost": ["id-card"], "id-card": ["id-lost"], licence: ["licence-foreigner"], "licence-foreigner": ["licence"], visa: ["visa-extend"], "visa-extend": ["visa", "fpcs"], "work-permit": ["visa-extend"],
+const ASK_NEAR = { "id-card": ["id-lost"], licence: ["licence-foreigner"], "licence-foreigner": ["licence"], visa: ["visa-extend"], "visa-extend": ["visa", "fpcs"], "work-permit": ["visa-extend"],
   business: ["business-duties"], "business-duties": ["business", "patent-tax"], "business-licence": ["business", "business-duties"], tax: ["patent-tax", "business-duties"], "patent-tax": ["tax"],
   "salary-tax": ["employer"], employer: ["labour", "salary-tax"], labour: ["employer"], "property-foreigner": ["land"], land: ["property-foreigner"], fpcs: ["visa-extend"] };
 export const FORMAT = (modes) => `
@@ -118,6 +118,7 @@ This is a question about an official service. Answer it clearly, like an experie
   the source number after each fact, like [1] (digits 0-9 in the brackets). If a part is missing, give the part you have and say what to ask the office.
 - MODE none: no source fits. Do not invent any fee, document list or deadline. Still help: explain in general what the service is, which office
   handles it and what to ask there.
+- One case, one source: never take a fee or a number of days from a source about another case. For a step, say what to do there, not only where.
 - Copy the names of papers, offices and places letter by letter from the source.
 - Fit the person's case (Cambodian or foreigner, car or motorbike, first time or renewal). If the case is unclear and it changes the answer, give
   the most likely case, then ask ONE short question at the end.

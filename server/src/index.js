@@ -151,7 +151,7 @@ const URL_IN_TEXT = /https?:\/\/|www\.|t\.me\/|\b[a-z0-9-]+\.(?:com|net|org|kh|m
 // RED = clearly against the community rules → frozen at once for the editor. YELLOW = needs a second look → waits for
 // another owner/admin of the same Page (or the editor when one person runs the Page). Everything else is GREEN → live.
 // Free word rules for now (no AI cost); edit these lists to tune them.
-import { WEB_DAY, WEB_FRESH, askWeb, webRange, webRules, webTidy, webUsed } from "./askweb.js";
+import { WEB_DAY, WEB_FRESH, askWeb, webNothing, webRange, webRules, webTidy, webUsed } from "./askweb.js";
 import { ASK_OFFICE, ASK_WHERE, askFacts, askPlace, askPlaceNamePrompt, askPlaceNames, askOsm, askOsmFact } from "./askplaces.js";
 import { ASK_PERSON, askNamePrompt, askNames, askKnownPeople, askSamePerson, askPeople, askPersonPrompt } from "./askpeople.js";
 import { srcText, FORMAT, ASK_TOPICS, ASK_OFFICIAL, ASK_MAKE, askIsSmall, ASK_NEWS, askCore, askTopicsOf, askPick, askPrompt, askCites } from "./asklib.js";
@@ -3126,7 +3126,7 @@ async function askQuestion(req, env, me) {
       picked = webPages?.length ? [...askPick(notes, findQ, service).slice(0, 1), ...webPages, ...(webFact ? [] : wiki.slice(0, 1))]
         : [...news, ...askPick(usable, findQ, service).filter((c) => !news.includes(c)), ...wiki.slice(0, 2)].slice(0, 6);
     }
-    h = askKey(env) ? await askStream(env, askPrompt({ km, service: service.size > 0, official, picked, talk, q, today, noService, web: webAsk && !webPages && !official, webNote: webPages?.length ? webRules(today, !!webFact) : "" }), wantStream) : { err: "no key" };
+    h = askKey(env) ? await askStream(env, askPrompt({ km, service: service.size > 0, official, picked, talk, q, today, noService, web: webAsk && !webPages && !official, webNote: webPages?.length ? webRules(today, !!webFact) : webPages || (webWords && !webAsk && !webFact) ? webNothing : "" }), wantStream) : { err: "no key" };
   };
   let again = 0;
   await round();
