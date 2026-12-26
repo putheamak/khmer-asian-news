@@ -1712,3 +1712,15 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   evening the rest. Test: tests/test_budget.py. If Flex keeps failing, expect about 9 stories a day instead of about 18: look at it with Mak in the first week.
 - Two private Claude Docs for Mak: "MESRI service offer (Khmer and English)" and "Google startup credits: draft answers for Taprom". Prices in [brackets] are only
   suggestions. Google's page excludes consultancies, nonprofits and personal content sites, asks for a plan to seek investment, and gives credits for one year.
+
+### 26 Dec 2026, 13:53 — Ask compared with Google (Mak's test: lost ID card, Sen Sok, police post of Kouk Khleang)
+- Google startup credits: dropped by Mak ("forget it"). Focus on Ask.
+- Google button «សួរដដែលលើ Google» under every real answer: opens the same question in Google, only when the reader taps. We never copy or scrape Google or Google Maps.
+  Google's search connection for websites (Custom Search JSON API) takes no new customers and ends 1 Jan 2027; Gemini with live Google Search is paid only.
+- Police posts: `data/police_posts_2020.json` (Open Development Cambodia, CC BY-SA 4.0, credit in COPYRIGHT). Always say "2020 number, it may have changed" and give the
+  map button. Never add the personal numbers or names of single officers. 23 posts (mostly Prey Veng) could not be matched and are left out.
+- Phones of halls: `ask_contacts.yaml`, one by one, with where and when they were seen. Ask Mak to call a number once before trusting it.
+- Lost ID card is its own service ("id-lost"). A thank-you, a correction or a statement is conversation, never answered with a fact card; the same card is never given twice.
+- Mak's conversation is now an exam: `tools/ask_talk.json` (12 questions). Use it with `ask_quick.json` after every change of the logic.
+- Free web search for Ask (Exa, Tavily: free monthly allowance, no card needed): NOT built. First a test with `ask-search-probe.yml` once Mak has put a key in GitHub secrets
+  (EXA_API_KEY / TAVILY_API_KEY). Build it in only if the Khmer results are good; official matters stay with checked sources.
