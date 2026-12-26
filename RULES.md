@@ -1695,3 +1695,5 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Ask exams have FOUR files now (+ `tools/ask_places.json`). They use the SAME free questions as Mak: at most about 100 test questions a day, best just before 15:00
   Cambodia time (Google counts again at 15:00). On 26 Dec tests used up the light model before noon.
 
+- Free models in order: 3.6 Flash, 3.8 Flash (good Khmer, few questions a day), then 3.5 Flash-Lite, then 3.1 Flash-Lite (Google will retire it one day). Each has its own daily count.
+- `tools/ask_quick.json` = 12 questions for a small change; the four big files for a change of the logic.
