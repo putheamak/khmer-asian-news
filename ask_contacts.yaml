@@ -1,0 +1,8 @@
+# Phone numbers and addresses of khan and sangkat halls, by gazetteer code (docs/ask-places.json). Only OFFICE numbers, never a private person's.
+# from: who saw it and when. Mak can add more; run tools/build_places.py after a change.
+halls:
+  "1208":   # Khan Sen Sok
+    tel: "012 259 988"
+    addr_km: "ផ្លូវ ១០១៩ (ហាណូយ) សង្កាត់គោកឃ្លាង"
+    addr_en: "Street 1019 (Hanoi), Sangkat Kouk Khleang"
+    from: "Google Maps, seen by Mak 2026-12-26; not called yet"

@@ -1051,6 +1051,12 @@ test("26 Dec 12:08 (Mak's test): places, offices and addresses come from data, n
   assert.ok(note.status < 300, JSON.stringify(note.data));
   const g = await ask("តើចៅហ្វាយខណ្ឌទួលគោកឈ្មោះអ្វី?"); assert.doesNotMatch(g.answer, /មិនទាយ/, JSON.stringify(g));                    // Mak's note is used, not «we do not guess»
   const h = await ask("ចៅហ្វាយខណ្ឌសែនសុខ ឈ្មោះអ្វី?"); assert.match(h.answer, /មិនទាយ/);                                           // …and never for another khan
+  // 26 Dec 13:53 (Mak compared Ask with Google): the police post of his sangkat, its phone and map; a thank-you is not a question
+  const P = "គេអោយទៅធ្វើនៅប៉ុស្តិ៍ប៉ូលិស តើវានៅកន្លែងណាដែរ ខ្ញុំសព្វថ្ងៃរស់នៅក្នុងសង្កាត់គោកឃ្លាង";
+  const i = await ask(P); assert.match(i.answer, /012 666 038/, JSON.stringify(i)); assert.match(i.map, /google/); assert.equal(i.sources[0].kind, "contact");
+  const j = await ask("អាចជួយទំលាក់ផែនទីប៉ុស្តិ៍គោកឃ្លាងអោយខ្ញុំបានអត់ បើសិនអ្នកមាន?", [{ q: P, a: i.answer }]); assert.match(j.answer, /បើកផែនទី/); assert.equal(j.chat, true); assert.equal(j.map, i.map);
+  const k = await ask("តើមានលេខទំនាក់ទំនងខណ្ឌសែនសុខដែរទេ?"); assert.match(k.answer, /012 259 988[\s\S]*012 790 333/);
+  const l = await ask("អរគុណច្រើន អ្នកបានផ្ញើអាសយដ្ឋានសាលាសង្កាត់គោកឃ្លាងមកហើយ ចាំខ្ញុំខលសួរខ្លួនឯង", [{ q: P, a: i.answer }]); assert.doesNotMatch(l.answer, /មិនទាន់មាន/); assert.equal(l.map, "");
   const f = await ask("ផ្សារអ៊ីអន២នៅឯណាដែរ?"); assert.equal(f.sources[0].kind, "osm", JSON.stringify(f)); assert.match(f.answer, /Street 1003/);
 });
 

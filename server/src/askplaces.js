@@ -4,28 +4,31 @@
 // app, our own User-Agent, credit to OpenStreetMap, answers kept (ask_cache), no autocomplete, no bulk. Do not loosen this.
 import { askSkelLa } from "./askpeople.js";
 const kd = (n) => String(n).replace(/\d/g, (d) => "០១២៣៤៥៦៧៨៩"[d]), th = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-const norm = (s) => String(s).replace(/[\u200b-\u200d\s]/g, "").replace(/ចម្ការ/g, "ចំការ").replace(/ឬស្សី|ឬស្សី/g, "ឫស្សី").replace(/ទួលគោគ/g, "ទួលគោក").replace(/ប្រាំពីរមករា|7មករា/g, "៧មករា").replace(/ដណ្តើម/g, "ដណ្ដើម");
+const norm = (s) => String(s).replace(/[\u200b-\u200d\s]/g, "").replace(/ចម្ការ/g, "ចំការ").replace(/ឬស្សី|ឬស្សី/g, "ឫស្សី").replace(/ទួលគោគ/g, "ទួលគោក").replace(/ប្រាំពីរមករា|7មករា/g, "៧មករា").replace(/្ដ/g, "្ត");
 const NAME = /ឈ្មោះ|ជានរណា|ជាអ្នកណា|អ្នកណា|នរណា|បច្ចុប្បន្ន|សព្វថ្ងៃ|\bwho\b|\bname\b|current/i, PAST = /អតីត|ដំបូង|មុនគេ|ធ្លាប់|ពីមុន|ក្លាយ|former|first|previous|become|history/i;
 export const ASK_OFFICE = /រដ្ឋមន្ត្រី|អភិបាល|ចៅហ្វាយ(ខណ្ឌ|ខេត្ត|ស្រុក|ក្រុង|រាជធានី)|ចៅសង្កាត់|មេឃុំ|\bministers?\b|governor|\bmayor\b|commune chief/i;
 const LIST = /អ្វីខ្លះ|អីខ្លះ|ណាខ្លះ|ប៉ុន្មាន|how many|which|what|list/i, SUB = /សង្កាត់|ឃុំ|ខណ្ឌ|ស្រុក|ក្រុង|ខេត្ត|sangkat|commune|khan|district|province/i;
 const AREA = /ផ្ទៃដី|ផ្ទៃក្រឡា|ទំហំ|គីឡូម៉ែត្រការ៉េ|គីឡូម៉ែតការ៉េ|\barea\b|km2|km²|square k|how (big|large)/i, POP = /ប្រជាជន|ប្រជាពលរដ្ឋ|population|how many people|inhabitants/i;
-const HALL = /សាលា(សង្កាត់|ខណ្ឌ|ឃុំ|ស្រុក|ក្រុង|ខេត្ត|រាជធានី)|(commune|sangkat|khan|district|city|provincial) (hall|office)/i, PHONE = /លេខ(ទំនាក់ទំនង|ទូរស័ព្ទ|ទូរសព្ទ)|phone|contact/i;
-export const ASK_WHERE = /នៅឯណា|នៅទីណា|នៅត្រង់ណា|ទីតាំង|អាសយដ្ឋាន|ខណ្ឌណា|ខេត្តណា|ស្រុកណា|\bwhere (is|are|can i find)\b|\baddress\b|located|which (khan|province|district)/i;
+const HALL = /សាលា(សង្កាត់|ខណ្ឌ|ឃុំ|ស្រុក|ក្រុង|ខេត្ត|រាជធានី)|(commune|sangkat|khan|district|city|provincial) (hall|office)/i, PHONE = /លេខ(ទំនាក់ទំនង|ទូរស័ព្ទ|ទូរសព្ទ|ណា)|ទូរស័ព្ទទៅ|ទាក់ទង.{0,40}លេខ|phone|contact/i;
+const POLICE = /ប៉ុស្តិ៍|ប៉ុស្ដិ៍|ប៉ុស្តិ|ប៉ូលិស|ប៉ូលីស|អធិការដ្ឋាន|នគរបាល|\bpolice\b/i, MAP = /ផែនទី|ចង្អុលផ្លូវ|\bmap\b|directions/i;
+// a sentence that asks or requests something (a thank-you or a remark that only NAMES a hall must not get the same card again, 26 Dec)
+export const ASK_ASKS = /[?？]|តើ|ណា|អ្វី|(^|\s|មាន|ឈ្មោះ)អី|ប៉ុន្មាន|យ៉ាងម៉េច|ធ្វើម៉េច|សុំ|សូមប្រាប់|សូមជួយ|ជួយ|ខ្ញុំសួរ|ចង់ដឹង|ចង់បាន|ត្រូវការ|ទេ\s*$|\b(what|where|who|which|how|when|can|could|please|need|want|is|are|do|does)\b/i;
+export const ASK_WHERE = /នៅឯណា|នៅទីណា|នៅត្រង់ណា|កន្លែងណា|ទីតាំង|អាសយដ្ឋាន|ខណ្ឌណា|ខេត្តណា|ស្រុកណា|\bwhere (is|are|can i find)\b|\baddress\b|located|which (khan|province|district)/i;
 const mapUrl = (q) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
 
 // the place named in the text: {lv: "P"|"D"|"C", …}. A district or commune needs its word before it (ខណ្ឌសែនសុខ), so a name inside another word is never taken.
 export function askPlace(data, text) {
   const t = norm(text), best = [];
   const near = (n, words) => { let i = -1; while ((i = t.indexOf(n, i + 1)) >= 0) if (words.some((w) => t.slice(0, i).endsWith(w))) return true; return false; };
-  for (const [k, en] of data.C.map((c) => [norm(c[1]), c])) if (k.length > 2 && near(k, ["សង្កាត់", "ឃុំ"])) best.push({ lv: "C", x: en, n: k.length });
+  for (const [k, en] of data.C.map((c) => [norm(c[1]), c])) if (k.length > 2 && near(k, ["សង្កាត់", "ឃុំ", "ប៉ុស្តិ៍", "ប៉ូលិស", "ប៉ូលីស", "ប៉ុស្តិ៍នគរបាល", "រដ្ឋបាល"])) best.push({ lv: "C", x: en, n: k.length });
   for (const d of data.D) { const k = norm(d.km); if (near(k, ["ខណ្ឌ", "ស្រុក", "ក្រុង"])) best.push({ lv: "D", x: d, n: k.length + 100 }); }
   if (!best.length) for (const p of data.P) { const k = norm(p.km); if (t.includes(k)) best.push({ lv: "P", x: p, n: k.length }); }
   if (!best.length && /[a-z]/i.test(text)) {
-    const w = text.toLowerCase().replace(/\bkork\b/g, "kouk").replace(/[^a-z' ]/g, " ").split(/\s+/).filter(Boolean), grams = [];
-    for (let i = 0; i < w.length; i++) for (let k = 1; k <= 3; k++) if (w[i + k - 1]) grams.push({ s: askSkelLa(w.slice(i, i + k).join(" ").replace(/ /g, "")), pre: w[i - 1] || "", post: w[i + k] || "", raw: w.slice(i, i + k).join("") });
-    const lvl = (g, a) => a.includes(g.pre) || a.includes(g.post), eq = (g, en) => g.s.length > 1 && g.s === askSkelLa(en.replace(/ /g, "")) && g.raw[0] === en[0].toLowerCase();
+    const w = text.toLowerCase().replace(/\bkork\b/g, "kouk").replace(/\b(1|i)\b(?=\W*$|\W+(police|sangkat|khan|phnom|in)\b)/g, "ti muoy").replace(/\b(2|ii)\b/g, "ti pir").replace(/\b(3|iii)\b/g, "ti bei").replace(/[^a-z' ]/g, " ").split(/\s+/).filter(Boolean), grams = [];
+    for (let i = 0; i < w.length; i++) for (let k = 1; k <= 5; k++) if (w[i + k - 1]) grams.push({ s: askSkelLa(w.slice(i, i + k).join(" ").replace(/ /g, "")), pre: w[i - 1] || "", post: w[i + k] || "", raw: w.slice(i, i + k).join("") });
+    const lvl = (g, a) => a.includes(g.pre) || a.includes(g.post), eq = (g, en) => g.s.length > 1 && Math.abs(g.raw.length - en.replace(/ /g, "").length) <= 2 && g.s === askSkelLa(en.replace(/ /g, "")) && g.raw[0] === en[0].toLowerCase();
     for (const d of data.D) if (grams.some((g) => lvl(g, ["khan", "district", "srok", "krong", "section"]) && eq(g, d.en))) best.push({ lv: "D", x: d, n: 100 + (d.c.startsWith("12") ? 1 : 0) });
-    if (!best.length) for (const c of data.C) if (grams.some((g) => lvl(g, ["sangkat", "commune", "khum"]) && eq(g, c[2]))) best.push({ lv: "C", x: c, n: c[0].startsWith("12") ? 2 : 1 });
+    if (!best.length) for (const c of data.C) if (grams.some((g) => lvl(g, ["sangkat", "commune", "khum", "police"]) && eq(g, c[2]))) best.push({ lv: "C", x: c, n: c[2].length * 10 + (c[0].startsWith("12") ? 5 : 0) });
     if (!best.length) for (const p of data.P) if (grams.some((g) => g.raw.length > 2 && eq(g, p.en.normalize("NFD").replace(/[\u0300-\u036f]/g, "")))) best.push({ lv: "P", x: p, n: g0(p) });
   }
   best.sort((a, b) => b.n - a.n || (b.lv === "C") - (a.lv === "C") || (a.lv === "C" ? b.x[0].startsWith("12") - a.x[0].startsWith("12") : 0));
@@ -53,7 +56,10 @@ export function askFacts(data, q, before, km) {
       ? `សូមអភ័យទោស យើងខ្ញុំមិនទាន់មានឈ្មោះដែលបានផ្ទៀងផ្ទាត់សម្រាប់តំណែងនេះទេ${where ? ` (${where})` : ""}។ តំណែងនេះផ្លាស់ប្តូរញឹកញាប់ ដូច្នេះយើងខ្ញុំមិនទាយទេ។ សូមសួរសាលារដ្ឋបាលផ្ទាល់ ឬមើលទំព័រផ្លូវការរបស់រដ្ឋបាលនោះ។`
       : `Sorry, we do not have a confirmed name for this office${where ? ` (${where})` : ""}. It changes often, so we will not guess. Please ask the administration, or look at its official page.` };
   }
-  const sub = SUB.test(q), list = LIST.test(q), area = AREA.test(q), pop = POP.test(q), hall = HALL.test(q), phone = PHONE.test(q), where = ASK_WHERE.test(q);
+  const sub = SUB.test(q), list = LIST.test(q), area = AREA.test(q), pop = POP.test(q), hall = HALL.test(q), phone = PHONE.test(q), where = ASK_WHERE.test(q), police = POLICE.test(q), map = MAP.test(q);
+  if (!ASK_ASKS.test(q) && [...q].length > 25 && !area && !pop && !(sub && list)) return null;
+  const pol = askPolice(data, q, before, km, { police, where, phone, map, hall });
+  if (pol) return pol;
   if (!(area || pop || hall || phone || where || (sub && list))) return null;
   // 2. the whole country
   if (/កម្ពុជា|ប្រទេសយើង|ទូទាំងប្រទេស|cambodia/i.test(q) && !hall && !where && !area && !pop && /ខេត្ត|ខណ្ឌ|ស្រុក|ឃុំ|សង្កាត់|province|khan|district|commune/i.test(q) && !askPlace(data, q.replace(/cambodia/gi, "")))
@@ -69,9 +75,19 @@ export function askFacts(data, q, before, km) {
   if (wantList && !(hall && !/សាលា(សង្កាត់|ឃុំ)|commune|sangkat/i.test(q))) lines.push(km ? `${name} មាន ${kd(kids.length)} ${kid}៖ ${kids.join(", ")} ${cite(src)}។` : `${name} has ${kids.length} ${kid}: ${kids.join(", ")} ${cite(src)}.`);
   if (area && p.x.area) lines.push(km ? `ផ្ទៃដី${name}៖ ប្រហែល ${kd(th(p.x.area))} គីឡូម៉ែត្រការ៉េ ${cite(stat(p.x))}។` : `Area of ${name}: about ${th(p.x.area)} km² ${cite(stat(p.x))}.`);
   if (pop && p.x.pop) lines.push(km ? `ប្រជាជន${name}៖ ${kd(th(p.x.pop))} នាក់ (ឆ្នាំ ${kd(p.x.year || "?")}) ${cite(stat(p.x))}។` : `Population of ${name}: ${th(p.x.pop)} (${p.x.year || "?"}) ${cite(stat(p.x))}.`);
+  const H = (data.halls || {})[p.lv === "C" ? p.x[0] : p.x.c];
+  if ((hall || phone) && H && !(p.lv === "D" && /សាលា(សង្កាត់|ឃុំ)/.test(q))) {                  // a hall we know (ask_contacts.yaml)
+    const hs = { name: "Google Maps · " + hallOf(data, p), url: mapUrl(hallOf(data, p)), checked: (H.from.match(/\d{4}-\d\d-\d\d/) || [data.checked])[0], kind: "contact", text: "" }, ps = telOf(data, p);
+    lines.push(km ? `${hallOf(data, p)}\n- ទូរស័ព្ទ៖ ${H.tel} ${cite(hs)}\n- អាសយដ្ឋាន៖ ${H.addr_km} ${cite(hs)}` : `${name}: hall\n- Phone: ${H.tel} ${cite(hs)}\n- Address: ${H.addr_en} ${cite(hs)}`);
+    if (ps) lines.push(km ? `- អធិការដ្ឋាននគរបាល៖ ${ps.tel} ${cite(polSrc(data, km))}` : `- Police inspectorate: ${ps.tel} ${cite(polSrc(data, km))}`);
+    lines.push(km ? "លេខអាចផ្លាស់ប្តូរ។ បើហៅមិនចូល សូមមើលលេខថ្មីលើផែនទី។" : "Numbers can change. If it does not answer, check the map.");
+    return { text: lines.join("\n"), sources, map: mapUrl(hallOf(data, p)) };
+  }
   if (hall || phone) {
     lines.push(km ? `យើងខ្ញុំមិនទាន់មាន${phone ? "លេខទូរស័ព្ទ" : "អាសយដ្ឋាន"}ដែលបានផ្ទៀងផ្ទាត់ទេ។ ចុច «បើកផែនទី» ខាងក្រោម ដើម្បីរកសាលា${phone ? " និងលេខទូរស័ព្ទ" : ""}ដែលនៅជិត។`
       : `We do not have a checked ${phone ? "phone number" : "address"} yet. Use “Open the map” below to find the hall${phone ? " and its phone number" : ""}.`);
+    const near = telOf(data, p);
+    if (near && phone) lines.push(km ? `${near.name}៖ ${near.tel} ${cite(polSrc(data, km))} (លេខឆ្នាំ ២០២០ អាចផ្លាស់ប្តូរ)។` : `${near.name_en}: ${near.tel} ${cite(polSrc(data, km))} (2020 number, it may have changed).`);
     return { text: lines.join("\n"), sources, map: mapUrl(hallOf(data, p, /សាលា(សង្កាត់|ឃុំ)|commune|sangkat/i.test(q))), none: !sources.length };
   }
   if (!lines.length && where && p.lv !== "P") {
@@ -95,6 +111,29 @@ function label(data, p, km) {
 }
 const plain = (data, p) => (p.lv === "C" ? `${p.x[2]} ${data.D.find((d) => d.c === p.x[0].slice(0, -2)).en}` : p.x.en) + ", " + prov(data, p.lv === "C" ? p.x[0] : p.lv === "D" ? p.x.c : p.x.c).en + ", Cambodia";
 const hallOf = (data, p, commune) => (p.lv === "C" || commune ? "សាលាសង្កាត់ " : p.lv === "D" ? (p.x.c.startsWith("12") ? "សាលាខណ្ឌ" : "សាលាស្រុក ក្រុង ") : p.x.c === "12" ? "សាលារាជធានី" : "សាលាខេត្ត") + (p.lv === "C" ? p.x[1] : p.x.km) + (p.lv === "P" ? "" : " " + prov(data, p.lv === "C" ? p.x[0] : p.x.c).km);
+
+// ---- police posts (26 Dec, Mak's test: "where is the police post of Sangkat Kouk Khleang?")
+const polSrc = (data, km) => ({ name: km ? "បញ្ជីលេខទំនាក់ទំនងនគរបាល (Open Development Cambodia, ២០២០)" : "Police contact list (Open Development Cambodia, 2020)", url: "https://data.opendevelopmentcambodia.net/dataset/contact-numbers-fourteen-inspection-de-la-police-khan", checked: data.checked, kind: "contact", text: "" });
+function telOf(data, p) {
+  const P = data.police || {}, code = p.lv === "C" ? p.x[0] : p.lv === "D" ? p.x.c : "", hit = P[code];
+  if (hit?.tel) return { ...hit, name: p.lv === "C" ? `ប៉ុស្តិ៍នគរបាលរដ្ឋបាល${p.x[1]}` : `អធិការដ្ឋាននគរបាល${p.x.km}`, name_en: p.lv === "C" ? `${p.x[2]} police post` : `${p.x.en} police inspectorate` };
+  return null;
+}
+function askPolice(data, q, before, km, w) {
+  let p = askPlace(data, q);
+  const was = before ? askPlace(data, before) : null;
+  if (/ប៉ុស្ត|ប៉ុស្ដ|post/i.test(q) && was?.lv === "C" && (!p || p.lv !== "C")) p = was;            // "that post" = the sangkat said before
+  if (!p) p = was;
+  if (!w.police || !p || p.lv === "P" || !(w.where || w.phone || w.map || /ខ្ញុំសួរ|រកប៉ុស្ត|ទៅប៉ុស្ត|ទីណា|កន្លែង/.test(q))) return null;
+  const t = telOf(data, p), D = p.lv === "C" ? data.D.find((d) => d.c === p.x[0].slice(0, -2)) : p.x, P = prov(data, p.lv === "C" ? p.x[0] : p.x.c), k = P.c === "12", src = polSrc(data, km);
+  const nm = p.lv === "C" ? `ប៉ុស្តិ៍នគរបាលរដ្ឋបាល${p.x[1]}` : `អធិការដ្ឋាននគរបាល${k ? "ខណ្ឌ" : ""}${p.x.km}`, en = p.lv === "C" ? `${p.x[2]} police post` : `${p.x.en} police inspectorate`;
+  const place = km ? `${p.lv === "C" ? (k ? "សង្កាត់" : "ឃុំ/សង្កាត់") + p.x[1] + " " : ""}${k ? "ខណ្ឌ" : "ស្រុក/ក្រុង"}${D.km} ${k ? "រាជធានី" : "ខេត្ត"}${P.km}` : `${p.lv === "C" ? p.x[2] + ", " : ""}${k ? "Khan " : ""}${D.en}, ${P.en}`;
+  const L = [km ? nm : en, km ? `- ទីតាំង៖ ${place} [1]` : `- Where: ${place} [1]`];
+  if (t) L.push(km ? `- ទូរស័ព្ទ៖ ${t.tel} [1] (លេខឆ្នាំ ២០២០ អាចផ្លាស់ប្តូរ)` : `- Phone: ${t.tel} [1] (2020 number, it may have changed)`);
+  L.push(km ? "ចុច «បើកផែនទី» ដើម្បីមើលផ្លូវទៅ និងលេខថ្មី។" : "Use “Open the map” for directions and the newest number.");
+  const gaz = { name: km ? "បញ្ជីឈ្មោះភូមិ ឃុំ ស្រុក ខេត្ត (NCDD)" : "Cambodia gazetteer (NCDD)", url: data.source, checked: data.checked, kind: "place", text: "" };
+  return { text: L.join("\n"), sources: [t ? src : gaz], map: mapUrl(`${nm} ${p.lv === "C" ? D.km + " " : ""}${P.km}`), next: km ? ["បាត់អត្តសញ្ញាណបណ្ណ ធ្វើយ៉ាងណា?", ...(p.lv === "C" ? [`លេខទូរស័ព្ទ${k ? "ខណ្ឌ" : "ស្រុក"}${D.km}?`] : [])] : ["I lost my ID card. What should I do?"] };
+}
 
 // ---- where is a mall, a hospital, an embassy…: OpenStreetMap
 export const askPlaceNamePrompt = (talk, q) => `Which place in Cambodia (building, market, mall, hospital, school, office, temple, street) does the last question ask the location of?

@@ -1,0 +1,11 @@
+name: Free web search for Ask, a test (reads only)
+on: { workflow_dispatch: }
+permissions: { contents: read }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/ask_search_probe.mjs
+        env: { EXA_API_KEY: "${{ secrets.EXA_API_KEY }}", TAVILY_API_KEY: "${{ secrets.TAVILY_API_KEY }}" }

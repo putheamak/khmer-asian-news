@@ -6,3 +6,8 @@ This is NOT an open-source licence: no permission is given to copy, modify, host
 without written permission from the owner.
 
 Third-party content shown on the site (embedded posts, photos, videos, headlines) belongs to its owners.
+
+Open data used by Ask Taprom (each under its own licence, not ours):
+- Cambodia gazetteer (NCDD data), npm package @sothikhorn/cambodia-gazetteer, MIT licence: docs/licences/cambodia-gazetteer-MIT.txt
+- Police contact list 2020, Open Development Cambodia, CC BY-SA 4.0 (names of officers left out): data/police_posts_2020.json and the "police" part of docs/ask-places.json
+- Area and population figures: Wikipedia, CC BY-SA 4.0. Addresses: OpenStreetMap contributors, ODbL.
