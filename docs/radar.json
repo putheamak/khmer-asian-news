@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T07:48:50+00:00",
+  "updated": "2026-12-27T11:49:06+00:00",
   "stories": [
     {
       "key": "affc559f00",
@@ -38,17 +38,6 @@
       "media": [],
       "region": "asia",
       "global": false,
-      "bg_km": "ប្រទេសថៃ គឺជាប្រទេសមួយក្នុងចំណោមប្រទេសដែលមានភ្ញៀវទេសចរទស្សនាច្រើនជាងគេនៅអាស៊ីអាគ្នេយ៍។",
-      "bg_en": "Thailand is one of the most visited countries in Southeast Asia.",
-      "title_km": "ថៃឆ្ពោះទៅកាត់បន្ថយពេលវេលារង់ចាំនៅអាកាសយានដ្ឋាន និងដំឡើងចំណូលទេសចរណ៍នៅឆ្នាំ២០២៧",
-      "title_en": "Thailand Aims to Cut Airport Waits and Boost Tourism Revenue by 2027",
-      "brief_km": "គណៈកម្មាធិការគោលនយោបាយទេសចរណ៍ជាតិថៃ បានកំណត់គោលដៅចំណូលទេសចរណ៍ចំនួន ២,៨២ ត្រីលានបាត សម្រាប់ឆ្នាំ២០២៧ នៅក្នុងកិច្ចប្រជុំមួយនៅបាងកក កាលពីថ្ងៃទី២៥ ខែធ្នូ។ ប្រទេសថៃ គឺជាប្រទេសមួយក្នុងចំណោមប្រទេសដែលមានភ្ញៀវទេសចរទស្សនាច្រើនជាងគេនៅអាស៊ីអាគ្នេយ៍។ បណ្តាញព័ត៌មានរាយការណ៍តួលេខនេះស្មើនឹង ១០៨ ប៊ីលានដុល្លារសិង្ហបុរី ឬ ៨៣ ប៊ីលានដុល្លារអាមេរិក ដោយរំពឹងថានឹងមានភ្ញៀវបរទេសមកដល់ ៣៣ លាននាក់នៅឆ្នាំ២០២៧។ អាជ្ញាធរក៏មានគោលដៅកាត់បន្ថយពេលវេលារង់ចាំនៅអាកាសយានដ្ឋាន ខណៈដែលអ្នកដំណើរប្រមាណ ១០០,០០០ នាក់ក្នុងមួយថ្ងៃបានចូលប្រទេសថៃតាមអាកាសយានដ្ឋានសុវណ្ណភូមិក្នុងអំឡុងរដូវកាលមមាញឹក។ ដោយសារប្រទេសថៃជាប្រទេសជិតខាងក្នុងអាស៊ាន និងជាច្រកទ្វារធ្វើដំណើរក្នុងតំបន់ ការសម្រួលពេលវេលានៅអាកាសយានដ្ឋានអាចជួយឱ្យការធ្វើដំណើររបស់អ្នកទេសចរមកពីកម្ពុជាមានភាពងាយស្រួលជាងមុន។",
-      "brief_en": "Thailand’s National Tourism Policy Committee set a 2027 tourism revenue target of 2.82 trillion baht during a meeting in Bangkok on Dec 25. Thailand is one of the most visited countries in Southeast Asia. Outlets report this target as S$108 billion or US$83 billion, while expecting 33 million foreign arrivals in 2027. Authorities also plan to cut wait times at airports, where about 100,000 passengers a day enter Thailand through Suvarnabhumi Airport during the peak season. As Thailand is a neighbouring ASEAN country and regional transit hub, faster airport processing may improve travel convenience for visitors from Cambodia and the region.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "airport passenger terminal",
-      "photo_tried": 5,
       "photo": {
         "src": "https://images.unsplash.com/photo-1790579926081-9c533beb78e6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OHx8YWlycG9ydCUyMHBhc3NlbmdlciUyMHRlcm1pbmFsfGVufDF8MHx8fDE3OTgzNTgzNTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
         "page": "https://unsplash.com/photos/airport-terminal-with-check-in-counters-EK5avorvtiU?utm_source=khmer_asian_news&utm_medium=referral",
@@ -62,7 +51,203 @@
         "words": "airport passenger terminal",
         "v": 5
       },
+      "photo_words": "airport passenger terminal",
+      "photo_tried": 5,
+      "title_km": "ថៃឆ្ពោះទៅកាត់បន្ថយពេលវេលារង់ចាំនៅអាកាសយានដ្ឋាន និងដំឡើងចំណូលទេសចរណ៍នៅឆ្នាំ២០២៧",
+      "title_en": "Thailand Aims to Cut Airport Waits and Boost Tourism Revenue by 2027",
+      "brief_km": "គណៈកម្មាធិការគោលនយោបាយទេសចរណ៍ជាតិថៃ បានកំណត់គោលដៅចំណូលទេសចរណ៍ចំនួន ២,៨២ ត្រីលានបាត សម្រាប់ឆ្នាំ២០២៧ នៅក្នុងកិច្ចប្រជុំមួយនៅបាងកក កាលពីថ្ងៃទី២៥ ខែធ្នូ។ ប្រទេសថៃ គឺជាប្រទេសមួយក្នុងចំណោមប្រទេសដែលមានភ្ញៀវទេសចរទស្សនាច្រើនជាងគេនៅអាស៊ីអាគ្នេយ៍។ បណ្តាញព័ត៌មានរាយការណ៍តួលេខនេះស្មើនឹង ១០៨ ប៊ីលានដុល្លារសិង្ហបុរី ឬ ៨៣ ប៊ីលានដុល្លារអាមេរិក ដោយរំពឹងថានឹងមានភ្ញៀវបរទេសមកដល់ ៣៣ លាននាក់នៅឆ្នាំ២០២៧។ អាជ្ញាធរក៏មានគោលដៅកាត់បន្ថយពេលវេលារង់ចាំនៅអាកាសយានដ្ឋាន ខណៈដែលអ្នកដំណើរប្រមាណ ១០០,០០០ នាក់ក្នុងមួយថ្ងៃបានចូលប្រទេសថៃតាមអាកាសយានដ្ឋានសុវណ្ណភូមិក្នុងអំឡុងរដូវកាលមមាញឹក។ ដោយសារប្រទេសថៃជាប្រទេសជិតខាងក្នុងអាស៊ាន និងជាច្រកទ្វារធ្វើដំណើរក្នុងតំបន់ ការសម្រួលពេលវេលានៅអាកាសយានដ្ឋានអាចជួយឱ្យការធ្វើដំណើររបស់អ្នកទេសចរមកពីកម្ពុជាមានភាពងាយស្រួលជាងមុន។",
+      "brief_en": "Thailand’s National Tourism Policy Committee set a 2027 tourism revenue target of 2.82 trillion baht during a meeting in Bangkok on Dec 25. Thailand is one of the most visited countries in Southeast Asia. Outlets report this target as S$108 billion or US$83 billion, while expecting 33 million foreign arrivals in 2027. Authorities also plan to cut wait times at airports, where about 100,000 passengers a day enter Thailand through Suvarnabhumi Airport during the peak season. As Thailand is a neighbouring ASEAN country and regional transit hub, faster airport processing may improve travel convenience for visitors from Cambodia and the region.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
       "published": "2026-12-27T07:48:50+00:00"
+    },
+    {
+      "key": "77a8e45e7c",
+      "lang": "en",
+      "title": "Thailand faces 5.2 million shortfall on initial 2026 tourist target; China and Malaysian visitors top numbers",
+      "outlets": 2,
+      "topics": [
+        "travel"
+      ],
+      "countries": [
+        "thailand",
+        "malaysia"
+      ],
+      "official": false,
+      "latest": "2026-12-27T10:33:00+00:00",
+      "first": "2026-12-27T10:33:00+00:00",
+      "refs": [
+        {
+          "source": "The Star",
+          "title": "Thailand faces 5.2 million shortfall on initial 2026 tourist target; China and Malaysian visitors top numbers",
+          "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNU3NobnZYWWJLb0laRDdiZmwtR3B6UjRJQUQwWkgyWnBLS1I0c1pVRWo3YTByam1QeEVLbDJTWld1WW9rdmctb256RE5GdGFMQmo4Mlh6emtYNEJzRElfUGttNHQzZENVWHZTX09uVVZNdWtKR2VoVkhyalMxUU1BdjBHeUFTNlRGX3dZa1dvWUxqMnBjS05LSlM5QXpzNnF3WjBxbFJkZ0hIZE93d1NtZkY5cllXRHhvUk5iTzRLZ3k4UGZTN01iVmUzNHBvUEt4TEdoYnBUdC01YWpqSkNoZWQzSy1jcDcwejAxSUxrYU05aW84ZUtLVjc5Vk1BZ1U?oc=5"
+        },
+        {
+          "source": "Straits Times – Asia",
+          "title": "Thailand faces 5.2 million shortfall on initial 2026 tourist target",
+          "link": "https://www.straitstimes.com/asia/se-asia/thailand-faces-5-2-million-shortfall-on-initial-2026-tourist-target",
+          "snip": "Thailand entered 2026 with plans to generate 3 trillion baht (S$114.83 billion) in tourism revenue."
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "bg_km": "វិស័យទេសចរណ៍គឺជាវិស័យសេដ្ឋកិច្ចដ៏សំខាន់មួយសម្រាប់ប្រទេសថៃ។",
+      "bg_en": "Tourism is a key economic sector for Thailand.",
+      "title_km": "ប្រទេសថៃប្រឈមនឹងការខ្វះខាតទេសចរ ៥,២ លាននាក់ធៀបនឹងគោលដៅដើមឆ្នាំ២០២៦",
+      "title_en": "Thailand Faces 5.2 Million Shortfall on Initial 2026 Tourist Target",
+      "brief_km": "ប្រទេសថៃកំពុងប្រឈមនឹងការខ្វះខាតចំនួន ៥,២ លាននាក់ បើធៀបនឹងគោលដៅទេសចរដើមដំបូងសម្រាប់ឆ្នាំ ២០២៦។ វិស័យទេសចរណ៍គឺជាវិស័យសេដ្ឋកិច្ចដ៏សំខាន់មួយសម្រាប់ប្រទេសថៃ។ ប្រទេសនេះបានឈានចូលឆ្នាំ ២០២៦ ជាមួយនឹងផែនការបង្កើតចំណូលពីវិស័យទេសចរណ៍ចំនួន ៣ ទ្រីលានបាត (១១៤,៨៣ ពាន់លានដុល្លារសិង្ហបុរី)។ ភ្ញៀវទេសចរមកពីប្រទេសចិន និងម៉ាឡេស៊ី មានចំនួនច្រើនជាងគេបំផុត។",
+      "brief_en": "Thailand is facing a shortfall of 5.2 million visitors against its initial tourist target for 2026. Tourism is a key economic sector for Thailand. The country entered 2026 with plans to generate 3 trillion baht (S$114.83 billion) in tourism revenue. Visitors from China and Malaysia made up the highest number of tourist arrivals.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "tourists traveling luggage",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1762965119363-af950b523dca?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Nnx8dG91cmlzdHMlMjB0cmF2ZWxpbmclMjBsdWdnYWdlfGVufDF8MHx8fDE3OTgzNzI5NDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/luggage-on-a-conveyor-belt-at-an-airport-baggage-claim-S0u5ugYRNFo?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Alexander Schimmeck",
+        "author_page": "https://unsplash.com/@alschim?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "Luggage on a conveyor belt at an airport baggage claim",
+        "kind": "topic",
+        "words": "tourists traveling luggage",
+        "v": 5
+      },
+      "published": "2026-12-27T11:49:06+00:00"
+    },
+    {
+      "key": "ef57077b70",
+      "lang": "en",
+      "title": "Police probe BTS-linked ticket scams involving 118 victims",
+      "outlets": 1,
+      "topics": [
+        "useful"
+      ],
+      "countries": [
+        "indonesia"
+      ],
+      "official": false,
+      "latest": "2026-12-27T09:56:32+00:00",
+      "first": "2026-12-27T09:56:32+00:00",
+      "refs": [
+        {
+          "source": "Antara",
+          "title": "Police probe BTS-linked ticket scams involving 118 victims",
+          "link": "https://en.antaranews.com/news/451592/police-probe-bts-linked-ticket-scams-involving-118-victims",
+          "snip": "Greater Jakarta Police are investigating three reports of alleged fraud and embezzlement involving BTS concert ticket ..."
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "single": true,
+      "critical": true,
+      "global": false,
+      "bg_km": "BTS គឺជាក្រុមចម្រៀងបុរសកូរ៉េខាងត្បូងដែលមានប្រជាប្រិយភាពខ្លាំង។",
+      "bg_en": "BTS is a popular South Korean boy band.",
+      "title_km": "នគរបាលឥណ្ឌូណេស៊ីស៊ើបអង្កេតលើការឆបោកសំបុត្រប្រគំតន្ត្រី BTS ដែលមានជនរងគ្រោះ ១១៨ នាក់",
+      "title_en": "Indonesian police investigate BTS concert ticket scams involving 118 victims",
+      "brief_km": "នគរបាល Greater Jakarta កំពុងស៊ើបអង្កេតលើការសង្ស័យថាមានការឆបោក និងការកេងបន្លំប្រាក់ពាក់ព័ន្ធនឹងសំបុត្រប្រគំតន្ត្រី BTS។ BTS គឺជាក្រុមចម្រៀងបុរសកូរ៉េខាងត្បូងដែលមានប្រជាប្រិយភាពខ្លាំង។ ការស៊ើបអង្កេតនេះធ្វើឡើងបន្ទាប់ពីមានការដាក់របាយការណ៍ចំនួន ៣ ករណី។ តាមការបញ្ជាក់ ករណីសង្ស័យឆបោកនេះមានពាក់ព័ន្ធនឹងជនរងគ្រោះចំនួន ១១៨ នាក់។",
+      "brief_en": "Greater Jakarta Police are investigating alleged fraud and embezzlement involving BTS concert tickets. BTS is a popular South Korean boy band. The investigation follows three reports filed with the police. Official reports indicate that the alleged scams involve 118 victims.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "concert ticket",
+      "photo_tried": 5,
+      "published": "2026-12-27T11:49:06+00:00"
+    },
+    {
+      "key": "e5f5cfc79e",
+      "lang": "en",
+      "title": "Vietnam showcases culture at 12th Sea Festival in Cambodia",
+      "outlets": 9,
+      "topics": [
+        "people"
+      ],
+      "countries": [
+        "cambodia",
+        "vietnam"
+      ],
+      "official": false,
+      "latest": "2026-12-27T09:52:44+00:00",
+      "first": "2026-12-18T10:03:48+00:00",
+      "refs": [
+        {
+          "source": "Báo Cần Thơ",
+          "title": "Vietnam showcases culture at 12th Sea Festival in Cambodia",
+          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQTVpWS1lqSkRvcE9zWFdUV1RrbkZKaVFuVThyMHh0ODZGYWQ2aENReURDV0Zaa044cjJySzE4QTZ6Ym13NmZsS2VUWE1BRTZybzY3ZHFmTzdzZDcyZFNKZVVlMTJHUjVjQWctNmplc0dQVFBINHFjMHgySEMxOG4wR0swcVVJcERJMVdzc1hLZHZuUFJfUHZIY0Q4S3czNEUtTVpr?oc=5"
+        },
+        {
+          "source": "Vietnam+ (VietnamPlus)",
+          "title": "Vietnam showcases culture at 12th Sea Festival in Cambodia",
+          "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPUVJSZ292XzhpNEpUdUNuZE5nbURmbkZmd2JjWXZZZjhyVWhGSmJEQ3Rac0h1REJNd3FQUDgyaUxLXzk1VTEyUE1RMDRwUXQ0dlVGZzhnbC1qTG5VM0FxUXZqNGxBSm1HVDdFQkFLNzhkWkFJam5HNGQ3OHRPcmhOckpyc29mSlZacUQ2ODRLaHhnNnFHQmZaWTVwWE0wbnQy?oc=5"
+        },
+        {
+          "source": "BTV",
+          "title": "A foreign resident who has lived and worked in Cambodia for five years has praised the Sea Festival as an important initiative to promote coastal tourism and showcase Cambodia's natural beauty, partic",
+          "link": "https://t.me/BTVNEWSGlobal/10075",
+          "snip": "FOLLOW US Facebook | Telegram"
+        },
+        {
+          "source": "The Star",
+          "title": "Cambodia kicks off 12th Sea Festival to boost coastal tourism",
+          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOQS1ZV3Y1Q1h6TUp0WlNzN3VYb1ZSckQtZEJwYm9lNGItNGJUdDVGTjF6OHl2b0RfMGlSeVZjU1U5WEd1YzhnRGU3THM1Q1R4ZUM4WVE4Y2UtbjVYcGc5dWo5VW5Ga0F2YXU1NXhqeURQWUZERHQ4Ym9XakJEbGtZVW1KdjFhOVlBT1VkMWxkZkEwdzl1TkdCOXlqOHZzcGJsbG80bzVRYXZ5c056SFF0bGlQbm1vZjF0S0pjU0dzV3hGdw?oc=5"
+        },
+        {
+          "source": "CNC",
+          "title": "ទិដ្ឋភាពថ្ងៃទី២ នៃព្រឹត្តិការណ៍បុណ្យសមុទ្រ លើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ នៅខេត្តព្រះសីហនុ ដោយទទួលបានភ្ញៀវទេសចរជាតិ និងអន្តរជាតិ អញ្ជើញចូលទស្សនាកម្សាន្តយ៉ាងច្រើនកុះករ នាថ្ងៃទី១៩ ខែធ្នូ ឆ្នាំ២០២៦។",
+          "link": "https://t.me/cnc_hotnews/131401"
+        },
+        {
+          "source": "TVK",
+          "title": "ផ្សាយផ្ទាល់ ៖ អបអរសាទរព្រឹត្តិការណ៍បុណ្យសមុទ្រលើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ នៅខេត្តព្រះសីហនុ",
+          "link": "https://www.youtube.com/watch?v=BFqANq9SpmE"
+        },
+        {
+          "source": "Fresh News",
+          "title": "អត្ថបទសំខាន់ៗរបស់ សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត ឱកាសសម្តេចអញ្ជើញបើកពិធីបុណ្យ​សមុទ្រលើកទី១២ នៅខេត្តព្រះសីហនុ នាល្ងាចថ្ងៃទី១៨ ខែធ្នូ ឆ្នាំ២០២៦ រួមមាន៖",
+          "link": "https://t.me/freshnewsasia/313735",
+          "snip": "១៖ សម្តេចបវរធិបតី ហ៊ុន ម៉ាណែត គាំទ្រ និងជម្រុញឱ្យគ្រប់បណ្ដាខេត្ត បង្កើតព្រឹត្តិការណ៍អម ឬរូបសំណាកនានា ដើម្បីទាក់ទាញអ្នកទេសចរណ៍ Article: https://fna.asia/2a1928d"
+        },
+        {
+          "source": "Post Khmer",
+          "title": "ខេត្តព្រះសីហនុ ត្រៀមខ្លួនរួចរាល់ ដើម្បីស្វាគមន៍ភ្ញៀវទេសចរជាតិ និងអន្តរជាតិមកកំសាន្តក្នុងឱកាសបុណ្យសមុទ្រលើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ ចាប់ពីថ្ងៃទី១៨ ដល់ថ្ងៃទី២០ ខែធ្នូ ឆ្នាំ២០២៦ នាពេលខាងមុខនេះ!",
+          "link": "https://t.me/khmerpost/55744",
+          "snip": "សូមចុចលីងខាងក្រោម៖ ➡️ គេហទំព័រ: https://khmerpostasia.com/"
+        },
+        {
+          "source": "Kampuchea Thmey",
+          "title": "សម្តេចធិបតី ហ៊ុន ម៉ាណែត និងលោកជំទាវ ពេជ ចន្ទមុន្នី ព្រមទាំងគណៈប្រតិភូជាន់ខ្ពស់រាជរដ្ឋាភិបាលកម្ពុជា បានអញ្ជើញទៅដល់អាកាសយានដ្ឋានអន្តរជាតិ Guilin Liangjiang នៃសាធារណរដ្ឋប្រជាមានិតចិន ប្រកបដោយសុវត្ថិភាពហើ",
+          "link": "https://t.me/kampucheathmeytv/22633",
+          "snip": "ដំណើរទស្សនកិច្ចនេះ គឺដើម្បីចូលរួមកិច្ចប្រជុំកំពូលមេគង្គ-ឡានឆាង លើកទី៥ ដែលនឹងប្រព្រឹត្តទៅចាប់ពីថ្ងៃទី២៧ ដល់ថ្ងៃទី២៩ ខែធ្នូ ឆ្នាំ២០២៦ នៅទីក្រុងគួយលីន ប្រទេសចិន។"
+        }
+      ],
+      "media": [],
+      "region": "cambodia",
+      "global": false,
+      "merged": [
+        "32da6da3e7",
+        "45f24ba5d9",
+        "5f55bd0794",
+        "ab000ac860",
+        "b1a938e6f9",
+        "f78d7c9eda",
+        "ba3383b192"
+      ],
+      "updated": "2026-12-19T18:37:00+00:00",
+      "photo_words": "none",
+      "photo_tried": 5,
+      "title_km": "សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត អញ្ជើញបើកព្រឹត្តិការណ៍បុណ្យសមុទ្រលើកទី១២ នៅខេត្តព្រះសីហនុ",
+      "title_en": "Samdech Moha Borvor Thipadei Hun Manet Opens 12th Sea Festival in Preah Sihanouk Province",
+      "brief_km": "នាល្ងាចថ្ងៃទី១៨ ខែធ្នូ ឆ្នាំ២០២៦ សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត បានអញ្ជើញជាអធិបតីក្នុងពិធីបើកព្រឹត្តិការណ៍បុណ្យសមុទ្រលើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ នៅខេត្តព្រះសីហនុ។ កម្ពុជារៀបចំពិធីបុណ្យសមុទ្រដើម្បីលើកកម្ពស់ទេសចរណ៍នៅតាមបណ្តាខេត្តឆ្នេរសមុទ្ររបស់ខ្លួន។ ព្រឹត្តិការណ៍នេះប្រព្រឹត្តទៅចាប់ពីថ្ងៃទី១៨ ដល់ថ្ងៃទី២០ ខែធ្នូ ឆ្នាំ២០២៦។ ខេត្តព្រះសីហនុបានត្រៀមខ្លួនរួចរាល់ ដើម្បីស្វាគមន៍ភ្ញៀវទេសចរជាតិ និងអន្តរជាតិ ដែលមកកម្សាន្តក្នុងឱកាសបុណ្យសមុទ្រនេះ។",
+      "brief_en": "On the evening of December 18, 2026, Samdech Moha Borvor Thipadei Hun Manet presided over the opening ceremony of the 12th Sea Festival (4th round) in Preah Sihanouk province. Cambodia holds the Sea Festival to promote tourism across its coastal provinces. The event takes place from December 18 to 20, 2026. Preah Sihanouk province prepared to welcome national and international tourists for the festival.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-18T11:48:52+00:00"
     },
     {
       "key": "ea039fac63",
@@ -91,17 +276,6 @@
       "media": [],
       "region": "western",
       "global": true,
-      "bg_km": "ប្រព័ន្ធ GPS គឺជាប្រព័ន្ធផ្អែកលើរណប ដែលត្រូវបានប្រើប្រាស់នៅទូទាំងពិភពលោកសម្រាប់ការរុករក និងតាមដានទីតាំង។",
-      "bg_en": "GPS is a satellite system used globally for navigation and location tracking.",
-      "title_km": "ជើងហោះហើររាប់ពាន់នៅចក្រភពអង់គ្លេសជួបប្រទះសញ្ញា GPS ក្លែងក្លាយ ចំពេលមានការសង្ស័យពីការជ្រៀតជ្រែករបស់រុស្ស៊ី",
-      "title_en": "Thousands of UK Flights Affected by Fake GPS Signals Amid Suspicions of Russian Interference",
-      "brief_km": "វិស័យអាកាសចរណ៍ស៊ីវិលនៅចក្រភពអង់គ្លេសបានលើកឡើងពីការព្រួយបារម្ភផ្នែកសន្តិសុខ បន្ទាប់ពីជើងហោះហើររាប់ពាន់នៅក្នុងប្រទេសនេះត្រូវរំខានដោយសញ្ញា GPS ក្លែងក្លាយ។ ប្រព័ន្ធ GPS គឺជាប្រព័ន្ធផ្អែកលើរណប ដែលត្រូវបានប្រើប្រាស់នៅទូទាំងពិភពលោកសម្រាប់ការរុករក និងតាមដានទីតាំង។ សារព័ត៌មាន The Telegraph បានរាយការណ៍ពីការប្រកាសអាសន្ននៅទូទាំងវិស័យអាកាសចរណ៍ ពាក់ព័ន្ធនឹងការរំខានដល់ប្រព័ន្ធរុករកទាំងនេះ។ មានការសង្ស័យថា ការជ្រៀតជ្រែកពីប្រទេសរុស្ស៊ីគឺជាដើមហេតុនៅពីក្រោយការបញ្ជូនសញ្ញារណបក្លែងក្លាយ ដែលធ្វើឱ្យយន្តហោះវង្វេងទីតាំង។",
-      "brief_en": "British civil aviation has raised security concerns after thousands of flights in the United Kingdom were affected by fake GPS signals. GPS is a satellite system used globally for navigation and location tracking. Media outlet The Telegraph reported alarm across the country's aviation sector regarding the navigation disruptions. There are suspicions of Russian interference behind the fake satellite signals misleading aircraft.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "airplane cockpit navigation",
-      "photo_tried": 5,
       "photo": {
         "src": "https://images.unsplash.com/flagged/photo-1579750481098-8b3a62c9b85d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8YWlycGxhbmUlMjBjb2NrcGl0JTIwbmF2aWdhdGlvbnxlbnwxfDB8fHwxNzk4MzU4MzQ4fDA&ixlib=rb-4.1.0&q=80&w=1080",
         "page": "https://unsplash.com/photos/airplane-cockpit-with-glowing-instrument-panels-kjqTlMHLci4?utm_source=khmer_asian_news&utm_medium=referral",
@@ -115,6 +289,15 @@
         "words": "airplane cockpit navigation",
         "v": 5
       },
+      "photo_words": "airplane cockpit navigation",
+      "photo_tried": 5,
+      "title_km": "ជើងហោះហើររាប់ពាន់នៅចក្រភពអង់គ្លេសជួបប្រទះសញ្ញា GPS ក្លែងក្លាយ ចំពេលមានការសង្ស័យពីការជ្រៀតជ្រែករបស់រុស្ស៊ី",
+      "title_en": "Thousands of UK Flights Affected by Fake GPS Signals Amid Suspicions of Russian Interference",
+      "brief_km": "វិស័យអាកាសចរណ៍ស៊ីវិលនៅចក្រភពអង់គ្លេសបានលើកឡើងពីការព្រួយបារម្ភផ្នែកសន្តិសុខ បន្ទាប់ពីជើងហោះហើររាប់ពាន់នៅក្នុងប្រទេសនេះត្រូវរំខានដោយសញ្ញា GPS ក្លែងក្លាយ។ ប្រព័ន្ធ GPS គឺជាប្រព័ន្ធផ្អែកលើរណប ដែលត្រូវបានប្រើប្រាស់នៅទូទាំងពិភពលោកសម្រាប់ការរុករក និងតាមដានទីតាំង។ សារព័ត៌មាន The Telegraph បានរាយការណ៍ពីការប្រកាសអាសន្ននៅទូទាំងវិស័យអាកាសចរណ៍ ពាក់ព័ន្ធនឹងការរំខានដល់ប្រព័ន្ធរុករកទាំងនេះ។ មានការសង្ស័យថា ការជ្រៀតជ្រែកពីប្រទេសរុស្ស៊ីគឺជាដើមហេតុនៅពីក្រោយការបញ្ជូនសញ្ញារណបក្លែងក្លាយ ដែលធ្វើឱ្យយន្តហោះវង្វេងទីតាំង។",
+      "brief_en": "British civil aviation has raised security concerns after thousands of flights in the United Kingdom were affected by fake GPS signals. GPS is a satellite system used globally for navigation and location tracking. Media outlet The Telegraph reported alarm across the country's aviation sector regarding the navigation disruptions. There are suspicions of Russian interference behind the fake satellite signals misleading aircraft.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
       "published": "2026-12-27T07:48:50+00:00"
     },
     {
@@ -148,8 +331,8 @@
       "media": [],
       "region": "asia",
       "global": false,
-      "bg_km": "អាស៊ាន គឺជាអង្គការតំបន់ដែលមានប្រទេសសមាជិកចំនួន ១១ នៅអាស៊ីអាគ្នេយ៍។",
-      "bg_en": "ASEAN is a regional organization comprising 11 Southeast Asian nations.",
+      "photo_words": "diplomatic meeting table",
+      "photo_tried": 5,
       "title_km": "សិង្ហបុរីនឹងបន្តរក្សាសន្ទុះការទូតដើម្បីសម្រេចគោលដៅអាស៊ាននិងក្នុងស្រុក",
       "title_en": "Singapore to Maintain Diplomatic Momentum for ASEAN and Domestic Goals",
       "brief_km": "ប្រទេសសិង្ហបុរីនឹងបន្តរក្សាសន្ទុះការទូតរបស់ខ្លួនដើម្បីសម្រេចឱ្យបាននូវគោលដៅនានារបស់ អាស៊ាន។ អាស៊ាន គឺជាអង្គការតំបន់ដែលមានប្រទេសសមាជិកចំនួន ១១ នៅអាស៊ីអាគ្នេយ៍។ ប្រទេសនេះមានបំណងជំរុញគោលដៅតំបន់ទាំងនេះ ទន្ទឹមគ្នានឹងការសម្រេចគោលដៅផ្ទៃក្នុងរបស់ខ្លួន។ ដោយសារកម្ពុជាជាសមាជិក អាស៊ាន ការសម្រេចបាននូវគោលដៅអាស៊ានអាចមានឥទ្ធិពលលើកិច្ចសហប្រតិបត្តិការក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
@@ -157,23 +340,37 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "photo_words": "diplomatic meeting table",
-      "photo_tried": 5,
       "published": "2026-12-27T07:48:50+00:00"
     },
     {
-      "key": "e3b31f1e3e",
+      "key": "c4ca2832c1",
       "lang": "en",
-      "title": "Snow disrupts Japan air travel, over 200 flights scrapped",
-      "outlets": 2,
+      "title": "Over 200 flights cancelled as heavy snow batters Hokkaido",
+      "outlets": 5,
       "topics": [
         "travel"
       ],
       "countries": [],
       "official": false,
       "latest": "2026-12-27T03:53:30+00:00",
-      "first": "2026-12-27T03:53:30+00:00",
+      "first": "2026-12-27T02:23:44+00:00",
       "refs": [
+        {
+          "source": "CNA",
+          "title": "Over 200 flights cancelled as heavy snow batters Hokkaido",
+          "link": "https://www.youtube.com/shorts/3Cx8YCy1cDk"
+        },
+        {
+          "source": "Straits Times – Asia",
+          "title": "Heavy snow grounds more than 200 flights in Japan; Hokkaido hub suspends arrivals",
+          "link": "https://www.straitstimes.com/asia/east-asia/heavy-snow-grounds-more-than-100-flights-in-japan",
+          "snip": "Blizzards and heavy snow disrupt holiday travel, with further snowfall forecast through the weekend."
+        },
+        {
+          "source": "Borneo Bulletin",
+          "title": "Heavy snow grounds 68 flights in Japan",
+          "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBWZVhBTFI1WkpoX19YTmNDMzlpSEJUVUZFRHRmVmxGTS03QU53Q0ZzWkd0VmQwMFVLcmM0T1hHNG9RbFczYXlXTUtGc0tRMFhVWUp2LUxYTDVaR3lVWG81MnpFcmhOUUNYbTJaak4tZFhTR0Q2cThWZg?oc=5"
+        },
         {
           "source": "The Jakarta Post",
           "title": "Snow disrupts Japan air travel, over 200 flights scrapped",
@@ -186,32 +383,35 @@
           "snip": "TOKYO, Japan— Heavy snow in Japan forced airlines to cancel more than 200 flights on Saturday, as officials issued a severe blizzard alert in the north. The landscape was blanketed in white in the northern Hokkaido…"
         }
       ],
-      "media": [],
+      "media": [
+        {
+          "type": "video",
+          "link": "https://www.youtube.com/shorts/3Cx8YCy1cDk",
+          "source": "CNA",
+          "published": "2026-12-27T02:23:44+00:00",
+          "views": 21083
+        }
+      ],
       "region": "asia",
+      "yt": {
+        "link": "https://www.youtube.com/shorts/3Cx8YCy1cDk",
+        "source": "CNA",
+        "views": 21083
+      },
       "global": true,
-      "title_km": "ព្រិលធ្លាក់ខ្លាំងរំខានដល់ការធ្វើដំណើរតាមផ្លូវអាកាសនៅជប៉ុន ដោយជើងហោះហើរជាង ២០០ ត្រូវលុបចោល",
-      "title_en": "Heavy snow disrupts Japan air travel with over 200 flights cancelled",
-      "brief_km": "ព្រិលធ្លាក់ខ្លាំងនៅប្រទេសជប៉ុនបានបង្ខំឱ្យក្រុមហ៊ុនអាកាសចរណ៍លុបចោលជើងហោះហើរជាង ២០០ ជើងនៅថ្ងៃសៅរ៍។ អាជ្ញាធរបានចេញការព្រមានអំពីព្យុះព្រិលធ្ងន់ធ្ងរនៅភាគខាងជើងនៃប្រទេស។ រូបភាពតាមទូរទស្សន៍ក្នុងស្រុកបានបង្ហាញថា ទេសភាពនៅតំបន់ Hokkaido ភាគខាងជើងត្រូវគ្របដណ្តប់ដោយព្រិលពណ៌ស។ ផ្លាកសញ្ញាចរាចរណ៍នៅក្នុងតំបន់នោះស្ទើរតែមើលមិនឃើញឡើយ។",
-      "brief_en": "Heavy snow in Japan forced airlines to cancel more than 200 flights on Saturday. Officials issued a severe blizzard alert in the northern part of the country. Local television images showed the landscape blanketed in white in the northern Hokkaido region. Traffic signs were barely visible in the affected area.",
+      "title_km": "ការធ្លាក់ព្រិលយ៉ាងខ្លាំងបង្កការរំខានដល់ជើងហោះហើរនៅតំបន់ Hokkaido នៃប្រទេសជប៉ុន",
+      "title_en": "Heavy Snow Disrupst Flights in Japan's Hokkaido",
+      "brief_km": "ការធ្លាក់ព្រិលយ៉ាងខ្លាំង និងខ្យល់ព្យុះព្រិលបានបង្កការរំខានដល់ការធ្វើដំណើរក្នុងរដូវកាលវិស្សមកាលនៅប្រទេសជប៉ុន។ បណ្តាញសារព័ត៌មានបានរាយការណ៍តួលេខខុសៗគ្នា ដោយប្រភពខ្លះបញ្ជាក់ថាជើងហោះហើរជាង ២០០ ត្រូវបានលុបចោល ខណៈប្រភពមួយទៀតរាយការណ៍ថាមានជើងហោះហើរ ៦៨ ត្រូវបានផ្អាក។ ព្រលានយន្តហោះកណ្តាលនៅតំបន់ Hokkaido បានផ្អាកការទទួលជើងហោះហើរមកដល់។ ការព្យាករណ៍អាកាសធាតុបង្ហាញថា ការធ្លាក់ព្រិលនឹងបន្តកើតមានបន្ថែមទៀតរហូតដល់ចុងសប្តាហ៍។",
+      "brief_en": "Heavy snow and blizzards have disrupted holiday travel across Japan. News outlets reported differing figures, with some stating over 200 flights were cancelled while another reported 68 flights grounded. An airport hub in Hokkaido suspended incoming flight arrivals due to the weather. Weather forecasts predict further snowfall will continue through the weekend.",
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "photo_words": "airplane snow airport",
-      "photo_tried": 5,
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1664622073666-598a51c5f79c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8N3x8YWlycGxhbmUlMjBzbm93JTIwYWlycG9ydHxlbnwxfDB8fHwxNzk4MzU4MzQ2fDA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/a-plane-on-the-snow-NHpNPDAioS0?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Dmitry Ant",
-        "author_page": "https://unsplash.com/@ant746?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "a plane on the snow",
-        "kind": "topic",
-        "words": "airplane snow airport",
-        "v": 5
-      },
-      "published": "2026-12-27T07:48:50+00:00"
+      "photo_words": "snow airport runway",
+      "merged": [
+        "e3b31f1e3e"
+      ],
+      "updated": "2026-12-27T03:53:30+00:00",
+      "published": "2026-12-27T11:49:06+00:00"
     },
     {
       "key": "9f06913694",
@@ -237,7 +437,7 @@
         {
           "source": "Borneo Bulletin",
           "title": "Indonesia seeks to phase out salt imports by 2029",
-          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1hWlF5MW9fNFAwZE5GOWoyTUl5R1RaYS0yc054bk45VDgyODlrbXNYSWFPY3ZQNVFRSmh4UWo0bjJJaEVHMzJNc3VRZ3FxS1RkdEg1eU52SDhhSlJkUVhzMjJMV0pqdw?oc=5"
+          "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE11SXNoMEkzZGVVZktxZmdmTW0zaWVISWdWN0JuNVNtcUhEREVIU2luaWs5Vk5ycHdHQmFQWXp1em9DMndNdGVCVl9rQkFWWFVkX0oxQ1M3TzdPOGdkeEg0dQ?oc=5"
         },
         {
           "source": "The Jakarta Post",
@@ -291,15 +491,6 @@
       "media": [],
       "region": "western",
       "global": true,
-      "title_km": "ក្រុមហ៊ុន SK Hynix ចាប់ផ្តើមផលិតបន្ទះឈីប HBM4E ខណៈការប្រកួតប្រជែងជាមួយ Samsung កាន់តែខ្លាំងក្លា",
-      "title_en": "SK Hynix Begins HBM4E Chip Production Amid Intensifying Samsung Rivalry",
-      "brief_km": "ក្រុមហ៊ុន SK Hynix (ក្រុមហ៊ុនផលិតបន្ទះឈីបរបស់កូរ៉េខាងត្បូង) បានចាប់ផ្តើមការផលិតបន្ទះឈីបអង្គចងចាំ HBM4E ខណៈពេលដែលការប្រកួតប្រជែងជាមួយក្រុមហ៊ុន Samsung កាន់តែខ្លាំងក្លា។ ក្រុមហ៊ុនទាំងពីរនេះគឺជាអ្នកផ្គត់ផ្គង់ដ៏សំខាន់នៃសមាសភាគសំខាន់ៗសម្រាប់មជ្ឈមណ្ឌលទិន្នន័យបញ្ញាសិប្បនិម្មិត (AI)។ ក្រុមហ៊ុន SK Hynix បានឱ្យដឹងថា បន្ទះឈីបអង្គចងចាំជំនាន់ថ្មីនេះផ្តល់នូវការកែលម្អយ៉ាងខ្លាំងទាំងលើប្រសិទ្ធភាពការងារ និងការសន្សំសំចៃថាមពល។ ក្រុមហ៊ុនបានបន្ថែមថា បន្ទះឈីបទាំងនេះជួយឱ្យប្រព័ន្ធដំណើរការ AI អាចដោះស្រាយការងារស្មុគស្មាញបានលឿន និងមានប្រសិទ្ធភាពជាងមុន។",
-      "brief_en": "SK Hynix (a South Korean chipmaker) has started production of HBM4E memory chips as its rivalry with Samsung intensifies. Both companies are major suppliers of critical components for artificial intelligence (AI) data centres. SK Hynix said the next-generation high-bandwidth memory chips offer major improvements in performance and power efficiency. The company added that the chips enable AI processors to handle complex workloads faster and more efficiently.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "microchip circuit board",
-      "photo_tried": 5,
       "photo": {
         "src": "https://images.unsplash.com/photo-1675602488512-bdd631490fcb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8bWljcm9jaGlwJTIwY2lyY3VpdCUyMGJvYXJkfGVufDF8MHx8fDE3OTgzNTgzNDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
         "page": "https://unsplash.com/photos/a-close-up-of-a-computer-chip-on-a-printed-circuit-board-tTurhPw9bwQ?utm_source=khmer_asian_news&utm_medium=referral",
@@ -313,6 +504,15 @@
         "words": "microchip circuit board",
         "v": 5
       },
+      "photo_words": "microchip circuit board",
+      "photo_tried": 5,
+      "title_km": "ក្រុមហ៊ុន SK Hynix ចាប់ផ្តើមផលិតបន្ទះឈីប HBM4E ខណៈការប្រកួតប្រជែងជាមួយ Samsung កាន់តែខ្លាំងក្លា",
+      "title_en": "SK Hynix Begins HBM4E Chip Production Amid Intensifying Samsung Rivalry",
+      "brief_km": "ក្រុមហ៊ុន SK Hynix (ក្រុមហ៊ុនផលិតបន្ទះឈីបរបស់កូរ៉េខាងត្បូង) បានចាប់ផ្តើមការផលិតបន្ទះឈីបអង្គចងចាំ HBM4E ខណៈពេលដែលការប្រកួតប្រជែងជាមួយក្រុមហ៊ុន Samsung កាន់តែខ្លាំងក្លា។ ក្រុមហ៊ុនទាំងពីរនេះគឺជាអ្នកផ្គត់ផ្គង់ដ៏សំខាន់នៃសមាសភាគសំខាន់ៗសម្រាប់មជ្ឈមណ្ឌលទិន្នន័យបញ្ញាសិប្បនិម្មិត (AI)។ ក្រុមហ៊ុន SK Hynix បានឱ្យដឹងថា បន្ទះឈីបអង្គចងចាំជំនាន់ថ្មីនេះផ្តល់នូវការកែលម្អយ៉ាងខ្លាំងទាំងលើប្រសិទ្ធភាពការងារ និងការសន្សំសំចៃថាមពល។ ក្រុមហ៊ុនបានបន្ថែមថា បន្ទះឈីបទាំងនេះជួយឱ្យប្រព័ន្ធដំណើរការ AI អាចដោះស្រាយការងារស្មុគស្មាញបានលឿន និងមានប្រសិទ្ធភាពជាងមុន។",
+      "brief_en": "SK Hynix (a South Korean chipmaker) has started production of HBM4E memory chips as its rivalry with Samsung intensifies. Both companies are major suppliers of critical components for artificial intelligence (AI) data centres. SK Hynix said the next-generation high-bandwidth memory chips offer major improvements in performance and power efficiency. The company added that the chips enable AI processors to handle complex workloads faster and more efficiently.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
       "published": "2026-12-27T07:48:50+00:00"
     },
     {
@@ -474,6 +674,57 @@
       "published": "2026-12-26T23:49:02+00:00"
     },
     {
+      "key": "d55a7209d1",
+      "lang": "en",
+      "title": "Cambodia Approves 2026-2030 National AI Strategy to Boost Economy",
+      "outlets": 4,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "official": false,
+      "latest": "2026-12-26T17:31:08+00:00",
+      "first": "2026-12-26T14:07:00+00:00",
+      "refs": [
+        {
+          "source": "Cambodianess",
+          "title": "Cambodia Approves 2026-2030 National AI Strategy to Boost Economy",
+          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPZ0VYZTI3b2ZJdVNGVV9Kak1LN2hOVDRJYWVFN2Z5bDI1d1V5TGVITmdFVERxVGJIMTdZVU9jaC1kSmw5c05LMHRZZGlrOFBGQ2dsTVp0WVJETUhVX0tfdkJZVkxQcGdUN1JpdjJ4ZFIySGhCT0JUM0phWkkxcWpCODJhYXpjalJvU1YycXR5aExxcFpmUmtCWnVUcHZtVGxmVlVXbG8xWmZ6c24w?oc=5"
+        },
+        {
+          "source": "The Star",
+          "title": "Cambodia approves 2026-2030 national AI strategy to boost economy",
+          "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOZWQ5VmgxcnhlMHZYWXJSaTJFeE5wR0NNVm9fQ1ZzSUVxdUN5cE9uUVhXZmRtTlhIbnZjbU94Yjd4UEN2WTRTTG5iNjJYNGR4aHA4MERLU0ZEUGZaV3Qtei1PaFRMN0swakZtS0FIc09WRzJmSUl4MDZ4NG9oYmNXYWU3WXVZYWxNaFJuQWFvdFMxRjBvZExNV2JUejRzVDlCYVZrVFZtVHJocU5rZ2wzVms3SmYycV9FRzNBbEFSWWlYY19JdUhN?oc=5"
+        },
+        {
+          "source": "www.nampa.org",
+          "title": "Cambodia approves 2026-2030 national AI strategy to boost economy",
+          "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE52Y0VLem9VQWI4MVN4Ty0tcVowZFpQeHdoNkw4b20talYycDNtazZDSmFSd0FvSW80RWJmSmlWb3preW9kZlBmbDU1TQ?oc=5"
+        },
+        {
+          "source": "Khmer Times",
+          "title": "Cambodia approves 2026-2030 national AI strategy to boost economy",
+          "link": "https://t.me/khmertimesbreakingnews/101238",
+          "snip": "26 December, 2026 The government approved the National Strategy on Artificial Intelligence (AI) 2026-2030 yesterday to drive the country's digital transformation."
+        }
+      ],
+      "media": [],
+      "region": "cambodia",
+      "global": false,
+      "photo_words": "none",
+      "photo_tried": 5,
+      "title_km": "កម្ពុជាអនុម័តយុទ្ធសាស្ត្រជាតិស្តីពីបញ្ញាសិប្បនិម្មិត ឆ្នាំ២០២៦-២០៣០ ដើម្បីរុញច្រានសេដ្ឋកិច្ច",
+      "title_en": "Cambodia approves 2026-2030 national AI strategy to boost economy",
+      "brief_km": "រាជរដ្ឋាភិបាលកម្ពុជាបានអនុម័តយុទ្ធសាស្ត្រជាតិស្តីពីបញ្ញាសិប្បនិម្មិត (AI) ឆ្នាំ២០២៦-២០៣០។ បញ្ញាសិប្បនិម្មិត សំដៅលើប្រព័ន្ធកុំព្យូទ័រដែលត្រូវបានរចនាឡើងដើម្បីបំពេញភារកិច្ចដែលជាធម្មតាត្រូវការបញ្ញារបស់មនុស្ស។ ផែនការនេះផ្តោតលើការរុញច្រានការបរិវត្តកម្មឌីជីថលរបស់ប្រទេស។ រាជរដ្ឋាភិបាលមានគោលបំណងប្រើប្រាស់យុទ្ធសាស្ត្រនេះដើម្បីលើកកម្ពស់សេដ្ឋកិច្ចជាតិរបស់កម្ពុជា។",
+      "brief_en": "The Royal Government of Cambodia has approved the National Strategy on Artificial Intelligence (AI) 2026-2030. Artificial intelligence refers to computer systems designed to perform tasks that typically require human intelligence. The plan focuses on driving the country's digital transformation. The government aims to use the strategy to boost Cambodia's national economy.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-26T23:49:02+00:00"
+    },
+    {
       "key": "80d939c68f",
       "lang": "en",
       "title": "Korea Customs says cyberattack may have exposed 860,000 users’ data",
@@ -544,57 +795,6 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-26T07:48:56+00:00"
-    },
-    {
-      "key": "d55a7209d1",
-      "lang": "en",
-      "title": "Cambodia approves 2026-2030 national AI strategy to boost economy",
-      "outlets": 4,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "official": false,
-      "latest": "2026-12-26T14:07:00+00:00",
-      "first": "2026-12-26T14:07:00+00:00",
-      "refs": [
-        {
-          "source": "The Star",
-          "title": "Cambodia approves 2026-2030 national AI strategy to boost economy",
-          "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOZWQ5VmgxcnhlMHZYWXJSaTJFeE5wR0NNVm9fQ1ZzSUVxdUN5cE9uUVhXZmRtTlhIbnZjbU94Yjd4UEN2WTRTTG5iNjJYNGR4aHA4MERLU0ZEUGZaV3Qtei1PaFRMN0swakZtS0FIc09WRzJmSUl4MDZ4NG9oYmNXYWU3WXVZYWxNaFJuQWFvdFMxRjBvZExNV2JUejRzVDlCYVZrVFZtVHJocU5rZ2wzVms3SmYycV9FRzNBbEFSWWlYY19JdUhN?oc=5"
-        },
-        {
-          "source": "Cambodianess",
-          "title": "Cambodia Approves 2026-2030 National AI Strategy to Boost Economy",
-          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPcy1HNGF1N2FUZEV3dVZrYkJielJTSENjeDBnUWYxQVRiVXA1VEIyMXFJVkRmN1c4WWVVbG1vcUN0NVZkRjVtbDkxbjRoOXBBX2xwWnpoek1ZZjRyLWZVSlVGbTZTQ3Q2NUNVbHlQSzNNSllVUmZneU1QYlZUd2dtcXFkT3JVb2Y3NHpYNHFQUWdCcHNSVVFYbzdZSmc5aXM?oc=5"
-        },
-        {
-          "source": "www.nampa.org",
-          "title": "Cambodia approves 2026-2030 national AI strategy to boost economy",
-          "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE52Y0VLem9VQWI4MVN4Ty0tcVowZFpQeHdoNkw4b20talYycDNtazZDSmFSd0FvSW80RWJmSmlWb3preW9kZlBmbDU1TQ?oc=5"
-        },
-        {
-          "source": "Khmer Times",
-          "title": "Cambodia approves 2026-2030 national AI strategy to boost economy",
-          "link": "https://t.me/khmertimesbreakingnews/101238",
-          "snip": "26 December, 2026 The government approved the National Strategy on Artificial Intelligence (AI) 2026-2030 yesterday to drive the country's digital transformation."
-        }
-      ],
-      "media": [],
-      "region": "cambodia",
-      "global": false,
-      "photo_words": "none",
-      "title_km": "កម្ពុជាអនុម័តយុទ្ធសាស្ត្រជាតិស្តីពីបញ្ញាសិប្បនិម្មិត ឆ្នាំ២០២៦-២០៣០ ដើម្បីរុញច្រានសេដ្ឋកិច្ច",
-      "title_en": "Cambodia approves 2026-2030 national AI strategy to boost economy",
-      "brief_km": "រាជរដ្ឋាភិបាលកម្ពុជាបានអនុម័តយុទ្ធសាស្ត្រជាតិស្តីពីបញ្ញាសិប្បនិម្មិត (AI) ឆ្នាំ២០២៦-២០៣០។ បញ្ញាសិប្បនិម្មិត សំដៅលើប្រព័ន្ធកុំព្យូទ័រដែលត្រូវបានរចនាឡើងដើម្បីបំពេញភារកិច្ចដែលជាធម្មតាត្រូវការបញ្ញារបស់មនុស្ស។ ផែនការនេះផ្តោតលើការរុញច្រានការបរិវត្តកម្មឌីជីថលរបស់ប្រទេស។ រាជរដ្ឋាភិបាលមានគោលបំណងប្រើប្រាស់យុទ្ធសាស្ត្រនេះដើម្បីលើកកម្ពស់សេដ្ឋកិច្ចជាតិរបស់កម្ពុជា។",
-      "brief_en": "The Royal Government of Cambodia has approved the National Strategy on Artificial Intelligence (AI) 2026-2030. Artificial intelligence refers to computer systems designed to perform tasks that typically require human intelligence. The plan focuses on driving the country's digital transformation. The government aims to use the strategy to boost Cambodia's national economy.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-26T23:49:02+00:00",
-      "photo_tried": 5
     },
     {
       "key": "c32c7ebb09",
@@ -710,6 +910,98 @@
       "published": "2026-12-26T23:49:02+00:00"
     },
     {
+      "key": "122489034f",
+      "lang": "en",
+      "title": "Thailand’s trade deficit hits $14.8bn despite AI export boom",
+      "outlets": 8,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "thailand"
+      ],
+      "official": false,
+      "latest": "2026-12-26T10:34:59+00:00",
+      "first": "2026-12-25T05:40:19+00:00",
+      "refs": [
+        {
+          "source": "CEO Magazyn",
+          "title": "Thailand’s trade deficit hits $14.8bn despite AI export boom",
+          "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5EWHVEdmZSajg5Wkg3NTlNeGRuYkZHR2tENUZSUkg0dGw1Z05CNHZ2MW5fNHFRYm9qV29JcGVjSkI5NS16aE9CcXI4MmNVbE5Ydk9DUkNlWGI3MVFSWTFUWmpocEVoZm1Vc0FUUlIwMktwVUlv?oc=5"
+        },
+        {
+          "source": "Digg",
+          "title": "Thailand’s exports are booming. Its trade deficit just broke another record.",
+          "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBDeVBmUmttWjVSUVIzWE05R012YjBjUDQ3d0laQXktdWJibFN5OEpUVHVsMXZfNk1jdkFJSFlqMkd2b05HR0xYdDdCNjRXSkFpTHc?oc=5"
+        },
+        {
+          "source": "BigGo Finance",
+          "title": "Thailand's November Exports Surge 29.7%, Highest in 65 Months, Fueled by Global AI Investment Wave",
+          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBMdDlPOHNTOFkwWFBvSUFzR2xVQ3hJN2VYTXpBYXZwMmphNGdZOU9IMWdFME1PMjI3czhWQWp2OUVfUU1vajZ5RlZqM1hPYlRTYl9WNHF4eW1UOTBUNDhkdnFDZzg1VThBOGY4UEhtNk55Sy1QSnc?oc=5",
+          "weak": true
+        },
+        {
+          "source": "Thai PBS World",
+          "title": "Thailand’s exports and imports surge 29.7% and 68.1% in November",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9wQ3pPZDBWR1VZZnhKWFVPZm9qeHNVeGhXUk5ySFp2TlAtY0ZwVjhFdUl5Yy0wa0cxMHJfSWdOT1lLSEowbXNmOGVqSzRPM0tTRk91aG53?oc=5"
+        },
+        {
+          "source": "kaohoon international",
+          "title": "Thailand’s November Exports Hit Record High on Electronics Boom",
+          "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9aaF9lcHRqT2hpOWtQcjAyTFlyMllnd1pwbTR5bUJvS0FNcUh0dlNCTFl2T0pMbDhkWkh6TWt0Z2U3MzJ2RGNDUU9TZmM0aEpNaHR6bVhsdkhGdE5iVW53WU5zMA?oc=5"
+        },
+        {
+          "source": "Business Recorder",
+          "title": "Thai November exports rise 29.7% on year, highest growth in over 5 years",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5LWWtMWUp4VHBKLWxDeDRDLUY3akh2OEd0VHlzLUxTVlNTZkVNS1p2V0JKQ1dxVlQ4Nl9Ob0otanZIX051M1JLa3VfbTBFRmw2WHRodzVB0gFWQVVfeXFMTktZa0xZSnhUcEotbEN4NEMtRjdqSHY4R3RUeXMtTFNWU1NmRU1LWnZXQkpDV3FWVDg2X05vSi1qdkhfTnUzUktrdV9tMEVGbDZYdGh3NUE?oc=5"
+        },
+        {
+          "source": "Bangkok Post",
+          "title": "Thai November exports rise 29.7% on year, highest growth in over 5 years",
+          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPZktseFhtaTA5RVJudmRncXZDdlFJV1ExUk83amdIMDVoUlNaMGVZV3VwcF90eG9kRFNOdkFNNktwenpHb1lqNVowTTRpcEFoU1B1b3hhZ1htbU1qWEZiQTdWSFU3NGh3Q0JTVHVUbDlVUTNQeU1FdXFKWl9Fd0x3amRrYTFpbERpb0JCQk45S2E4N2ppeHhocXBiUTFla2hKZFhwX21Za3pndF9lVU1PdnMzUzhkWUlXTE5jb3QzRQ?oc=5"
+        },
+        {
+          "source": "BusinessToday Malaysia",
+          "title": "Thailand Exports Hit 65-Month Growth High On AI, Electronics Demand",
+          "link": "https://news.google.com/rss/articles/CBMiwwJBVV95cUxQYTN3RzlMYnEtNUlGX1JScWsyUko1TTlBaU9jMXlteU1hdXpwVy1nQUJHSGxWdTVBRjdRUHBLZFM5alRGUEtRX1ZYcWpER2ZpS255WTdoeDA5SHhsQ0xHTFpQQ292X3Z4c3R6NU9Xd19CbWQwX29YQ2NBckNOT3hqVVZRR0FwYjl4aEJwY0wzZU9KLXlOal9QREVoQ1JReHVEZjVTMGc2NThxMHBuTGdYWUxEYWpnVzh4SGN2ejBaVmdrVTVGTnJlNl9xa00yclR0SllfNHlpN2FVR0VJUHVYV2pJVG9ZM2V0TGpCc2dCZ1pzTmhwYmRRYUdzRURoRkdXVTQ1YlQwMTIyalljUS1ZNktwazFKWjZ6bmdnb2xESVFLaVRsNXJPMkdoUmp5SmtaRnByVUgtaW1aZnFNQ2RvTGotZw?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "merged": [
+        "0d9a913754",
+        "2f138c6eac",
+        "3f015cc3a7",
+        "aa479157dd",
+        "b59aef5ff6"
+      ],
+      "updated": "2026-12-26T12:41:34+00:00",
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1606185540834-d6e7483ee1a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8Y2FyZ28lMjBwb3J0JTIwc2hpcHxlbnwxfDB8fHwxNzk4MTg1NDExfDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/red-and-blue-cargo-ship-on-body-of-water-during-daytime-NndKt2kF1L4?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "william william",
+        "author_page": "https://unsplash.com/@william07?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "red and blue cargo ship on body of water during daytime",
+        "kind": "topic",
+        "words": "cargo port ship",
+        "v": 5
+      },
+      "photo_words": "cargo port ship",
+      "photo_tried": 5,
+      "title_km": "ការនាំចេញរបស់ថៃក្នុងខែវិច្ឆិកាកើនឡើង 29.7% ដែលជាកំណើនខ្ពស់បំផុតក្នុងរយៈពេលជាង 5 ឆ្នាំ",
+      "title_en": "Thai November Exports Rise 29.7%, Highest Growth in Over 5 Years",
+      "brief_km": "ការនាំចេញរបស់ប្រទេសថៃនៅក្នុងខែវិច្ឆិកា បានកើនឡើង 29.7% បើធៀបនឹងរយៈពេលដូចគ្នាកាលពីឆ្នាំមុន។ ប្រទេសថៃ គឺជាប្រទេសដែលមានសេដ្ឋកិច្ចពឹងផ្អែកលើការនាំចេញធំជាងគេមួយក្នុងតំបន់អាស៊ីអាគ្នេយ៍។ ការកើនឡើងនេះ គឺជាអត្រាកំណើននៃពាណិជ្ជកម្មនាំចេញខ្ពស់បំផុតរបស់ប្រទេសនេះ ក្នុងរយៈពេលជាង 5 ឆ្នាំមកនេះ។ ដោយសារប្រទេសថៃជាសមាជិកអាស៊ាន ការផ្លាស់ប្តូរនៃប្រតិបត្តិការនាំចេញរបស់ថៃ អាចជះឥទ្ធិពលដល់សកម្មភាពពាណិជ្ជកម្មនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
+      "brief_en": "Thailand's exports in November increased by 29.7% compared to the same month last year. Thailand is one of the largest export-oriented economies in Southeast Asia. This increase marks the highest annual export growth rate recorded by the country in over 5 years. As Thailand is an ASEAN member state, changes in its export performance can affect trade activity across Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-25T07:48:56+00:00"
+    },
+    {
       "key": "0b4d59bae8",
       "lang": "en",
       "title": "China reports 478 Myawaddy scam arrests in December 25 update",
@@ -719,7 +1011,7 @@
       ],
       "countries": [],
       "official": false,
-      "latest": "2026-12-27T00:44:42+00:00",
+      "latest": "2026-12-26T09:01:00+00:00",
       "first": "2026-12-26T09:01:00+00:00",
       "refs": [
         {
@@ -751,6 +1043,10 @@
       "media": [],
       "region": "asia",
       "global": true,
+      "merged": [
+        "b8cd3f2d31"
+      ],
+      "updated": "2026-12-27T00:44:42+00:00",
       "photo_tried": 5,
       "title_km": "ប្រទេសចិនរាយការណ៍ពីការចាប់ខ្លួនជនសង្ស័យឆបោកចំនួន ៤៧៨ នាក់នៅ Myawaddy ក្នុងបច្ចុប្បន្នភាពថ្ងៃទី២៥ ខែធ្នូ",
       "title_en": "China Reports 478 Scam Arrests in Myawaddy in Dec 25 Update",
@@ -759,11 +1055,7 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "published": "2026-12-26T11:48:50+00:00",
-      "merged": [
-        "b8cd3f2d31"
-      ],
-      "updated": "2026-12-27T00:44:42+00:00"
+      "published": "2026-12-26T11:48:50+00:00"
     },
     {
       "key": "45baf8d6c8",
@@ -1364,98 +1656,6 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-21T23:48:56+00:00"
-    },
-    {
-      "key": "122489034f",
-      "lang": "en",
-      "title": "Thailand's November Exports Surge 29.7%, Highest in 65 Months, Fueled by Global AI Investment Wave",
-      "outlets": 8,
-      "topics": [
-        "economy",
-        "invest"
-      ],
-      "countries": [
-        "thailand"
-      ],
-      "official": false,
-      "latest": "2026-12-25T10:55:00+00:00",
-      "first": "2026-12-25T05:40:19+00:00",
-      "refs": [
-        {
-          "source": "BigGo Finance",
-          "title": "Thailand's November Exports Surge 29.7%, Highest in 65 Months, Fueled by Global AI Investment Wave",
-          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBMdDlPOHNTOFkwWFBvSUFzR2xVQ3hJN2VYTXpBYXZwMmphNGdZOU9IMWdFME1PMjI3czhWQWp2OUVfUU1vajZ5RlZqM1hPYlRTYl9WNHF4eW1UOTBUNDhkdnFDZzg1VThBOGY4UEhtNk55Sy1QSnc?oc=5",
-          "weak": true
-        },
-        {
-          "source": "Thai PBS World",
-          "title": "Thailand’s exports and imports surge 29.7% and 68.1% in November",
-          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9wQ3pPZDBWR1VZZnhKWFVPZm9qeHNVeGhXUk5ySFp2TlAtY0ZwVjhFdUl5Yy0wa0cxMHJfSWdOT1lLSEowbXNmOGVqSzRPM0tTRk91aG53?oc=5"
-        },
-        {
-          "source": "kaohoon international",
-          "title": "Thailand’s November Exports Hit Record High on Electronics Boom",
-          "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9aaF9lcHRqT2hpOWtQcjAyTFlyMllnd1pwbTR5bUJvS0FNcUh0dlNCTFl2T0pMbDhkWkh6TWt0Z2U3MzJ2RGNDUU9TZmM0aEpNaHR6bVhsdkhGdE5iVW53WU5zMA?oc=5"
-        },
-        {
-          "source": "Business Recorder",
-          "title": "Thai November exports rise 29.7% on year, highest growth in over 5 years",
-          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5LWWtMWUp4VHBKLWxDeDRDLUY3akh2OEd0VHlzLUxTVlNTZkVNS1p2V0JKQ1dxVlQ4Nl9Ob0otanZIX051M1JLa3VfbTBFRmw2WHRodzVB0gFWQVVfeXFMTktZa0xZSnhUcEotbEN4NEMtRjdqSHY4R3RUeXMtTFNWU1NmRU1LWnZXQkpDV3FWVDg2X05vSi1qdkhfTnUzUktrdV9tMEVGbDZYdGh3NUE?oc=5"
-        },
-        {
-          "source": "Bangkok Post",
-          "title": "Thai November exports rise 29.7% on year, highest growth in over 5 years",
-          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPZktseFhtaTA5RVJudmRncXZDdlFJV1ExUk83amdIMDVoUlNaMGVZV3VwcF90eG9kRFNOdkFNNktwenpHb1lqNVowTTRpcEFoU1B1b3hhZ1htbU1qWEZiQTdWSFU3NGh3Q0JTVHVUbDlVUTNQeU1FdXFKWl9Fd0x3amRrYTFpbERpb0JCQk45S2E4N2ppeHhocXBiUTFla2hKZFhwX21Za3pndF9lVU1PdnMzUzhkWUlXTE5jb3QzRQ?oc=5"
-        },
-        {
-          "source": "BusinessToday Malaysia",
-          "title": "Thailand Exports Hit 65-Month Growth High On AI, Electronics Demand",
-          "link": "https://news.google.com/rss/articles/CBMiwwJBVV95cUxQYTN3RzlMYnEtNUlGX1JScWsyUko1TTlBaU9jMXlteU1hdXpwVy1nQUJHSGxWdTVBRjdRUHBLZFM5alRGUEtRX1ZYcWpER2ZpS255WTdoeDA5SHhsQ0xHTFpQQ292X3Z4c3R6NU9Xd19CbWQwX29YQ2NBckNOT3hqVVZRR0FwYjl4aEJwY0wzZU9KLXlOal9QREVoQ1JReHVEZjVTMGc2NThxMHBuTGdYWUxEYWpnVzh4SGN2ejBaVmdrVTVGTnJlNl9xa00yclR0SllfNHlpN2FVR0VJUHVYV2pJVG9ZM2V0TGpCc2dCZ1pzTmhwYmRRYUdzRURoRkdXVTQ1YlQwMTIyalljUS1ZNktwazFKWjZ6bmdnb2xESVFLaVRsNXJPMkdoUmp5SmtaRnByVUgtaW1aZnFNQ2RvTGotZw?oc=5"
-        },
-        {
-          "source": "Digg",
-          "title": "Thailand’s exports are booming. Its trade deficit just broke another record.",
-          "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBDeVBmUmttWjVSUVIzWE05R012YjBjUDQ3d0laQXktdWJibFN5OEpUVHVsMXZfNk1jdkFJSFlqMkd2b05HR0xYdDdCNjRXSkFpTHc?oc=5"
-        },
-        {
-          "source": "The Edge Malaysia",
-          "title": "Thailand’s trade deficit, import growth hit records on AI boom",
-          "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5udGpYTE02a3N1YmlUcGFURFZBdzJQcGNnWGlrdG45UkNYMW44Mjd3R0hjd1c4aDFpZ1hLaGdGY2pZeFJubXVQeG1kZDluYXVi?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "merged": [
-        "0d9a913754",
-        "3f015cc3a7",
-        "aa479157dd",
-        "b59aef5ff6"
-      ],
-      "updated": "2026-12-26T12:41:34+00:00",
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1606185540834-d6e7483ee1a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8Y2FyZ28lMjBwb3J0JTIwc2hpcHxlbnwxfDB8fHwxNzk4MTg1NDExfDA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/red-and-blue-cargo-ship-on-body-of-water-during-daytime-NndKt2kF1L4?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "william william",
-        "author_page": "https://unsplash.com/@william07?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "red and blue cargo ship on body of water during daytime",
-        "kind": "topic",
-        "words": "cargo port ship",
-        "v": 5
-      },
-      "photo_words": "cargo port ship",
-      "photo_tried": 5,
-      "title_km": "ការនាំចេញរបស់ថៃក្នុងខែវិច្ឆិកាកើនឡើង 29.7% ដែលជាកំណើនខ្ពស់បំផុតក្នុងរយៈពេលជាង 5 ឆ្នាំ",
-      "title_en": "Thai November Exports Rise 29.7%, Highest Growth in Over 5 Years",
-      "brief_km": "ការនាំចេញរបស់ប្រទេសថៃនៅក្នុងខែវិច្ឆិកា បានកើនឡើង 29.7% បើធៀបនឹងរយៈពេលដូចគ្នាកាលពីឆ្នាំមុន។ ប្រទេសថៃ គឺជាប្រទេសដែលមានសេដ្ឋកិច្ចពឹងផ្អែកលើការនាំចេញធំជាងគេមួយក្នុងតំបន់អាស៊ីអាគ្នេយ៍។ ការកើនឡើងនេះ គឺជាអត្រាកំណើននៃពាណិជ្ជកម្មនាំចេញខ្ពស់បំផុតរបស់ប្រទេសនេះ ក្នុងរយៈពេលជាង 5 ឆ្នាំមកនេះ។ ដោយសារប្រទេសថៃជាសមាជិកអាស៊ាន ការផ្លាស់ប្តូរនៃប្រតិបត្តិការនាំចេញរបស់ថៃ អាចជះឥទ្ធិពលដល់សកម្មភាពពាណិជ្ជកម្មនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
-      "brief_en": "Thailand's exports in November increased by 29.7% compared to the same month last year. Thailand is one of the largest export-oriented economies in Southeast Asia. This increase marks the highest annual export growth rate recorded by the country in over 5 years. As Thailand is an ASEAN member state, changes in its export performance can affect trade activity across Southeast Asia.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-25T07:48:56+00:00"
     },
     {
       "key": "a5cfe75a46",
@@ -5183,89 +5383,6 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-20T07:48:59+00:00"
-    },
-    {
-      "key": "e5f5cfc79e",
-      "lang": "en",
-      "title": "Vietnam showcases culture at 12th Sea Festival in Cambodia",
-      "outlets": 8,
-      "topics": [
-        "people"
-      ],
-      "countries": [
-        "cambodia",
-        "vietnam"
-      ],
-      "official": false,
-      "latest": "2026-12-20T01:56:00+00:00",
-      "first": "2026-12-18T10:03:48+00:00",
-      "refs": [
-        {
-          "source": "Báo Cần Thơ",
-          "title": "Vietnam showcases culture at 12th Sea Festival in Cambodia",
-          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQTVpWS1lqSkRvcE9zWFdUV1RrbkZKaVFuVThyMHh0ODZGYWQ2aENReURDV0Zaa044cjJySzE4QTZ6Ym13NmZsS2VUWE1BRTZybzY3ZHFmTzdzZDcyZFNKZVVlMTJHUjVjQWctNmplc0dQVFBINHFjMHgySEMxOG4wR0swcVVJcERJMVdzc1hLZHZuUFJfUHZIY0Q4S3czNEUtTVpr?oc=5"
-        },
-        {
-          "source": "Vietnam+ (VietnamPlus)",
-          "title": "Vietnam showcases culture at 12th Sea Festival in Cambodia",
-          "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPUVJSZ292XzhpNEpUdUNuZE5nbURmbkZmd2JjWXZZZjhyVWhGSmJEQ3Rac0h1REJNd3FQUDgyaUxLXzk1VTEyUE1RMDRwUXQ0dlVGZzhnbC1qTG5VM0FxUXZqNGxBSm1HVDdFQkFLNzhkWkFJam5HNGQ3OHRPcmhOckpyc29mSlZacUQ2ODRLaHhnNnFHQmZaWTVwWE0wbnQy?oc=5"
-        },
-        {
-          "source": "BTV",
-          "title": "A foreign resident who has lived and worked in Cambodia for five years has praised the Sea Festival as an important initiative to promote coastal tourism and showcase Cambodia's natural beauty, partic",
-          "link": "https://t.me/BTVNEWSGlobal/10075",
-          "snip": "FOLLOW US Facebook | Telegram"
-        },
-        {
-          "source": "The Star",
-          "title": "Cambodia kicks off 12th Sea Festival to boost coastal tourism",
-          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOQS1ZV3Y1Q1h6TUp0WlNzN3VYb1ZSckQtZEJwYm9lNGItNGJUdDVGTjF6OHl2b0RfMGlSeVZjU1U5WEd1YzhnRGU3THM1Q1R4ZUM4WVE4Y2UtbjVYcGc5dWo5VW5Ga0F2YXU1NXhqeURQWUZERHQ4Ym9XakJEbGtZVW1KdjFhOVlBT1VkMWxkZkEwdzl1TkdCOXlqOHZzcGJsbG80bzVRYXZ5c056SFF0bGlQbm1vZjF0S0pjU0dzV3hGdw?oc=5"
-        },
-        {
-          "source": "CNC",
-          "title": "ទិដ្ឋភាពថ្ងៃទី២ នៃព្រឹត្តិការណ៍បុណ្យសមុទ្រ លើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ នៅខេត្តព្រះសីហនុ ដោយទទួលបានភ្ញៀវទេសចរជាតិ និងអន្តរជាតិ អញ្ជើញចូលទស្សនាកម្សាន្តយ៉ាងច្រើនកុះករ នាថ្ងៃទី១៩ ខែធ្នូ ឆ្នាំ២០២៦។",
-          "link": "https://t.me/cnc_hotnews/131401"
-        },
-        {
-          "source": "TVK",
-          "title": "ផ្សាយផ្ទាល់ ៖ អបអរសាទរព្រឹត្តិការណ៍បុណ្យសមុទ្រលើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ នៅខេត្តព្រះសីហនុ",
-          "link": "https://www.youtube.com/watch?v=BFqANq9SpmE"
-        },
-        {
-          "source": "Fresh News",
-          "title": "អត្ថបទសំខាន់ៗរបស់ សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត ឱកាសសម្តេចអញ្ជើញបើកពិធីបុណ្យ​សមុទ្រលើកទី១២ នៅខេត្តព្រះសីហនុ នាល្ងាចថ្ងៃទី១៨ ខែធ្នូ ឆ្នាំ២០២៦ រួមមាន៖",
-          "link": "https://t.me/freshnewsasia/313735",
-          "snip": "១៖ សម្តេចបវរធិបតី ហ៊ុន ម៉ាណែត គាំទ្រ និងជម្រុញឱ្យគ្រប់បណ្ដាខេត្ត បង្កើតព្រឹត្តិការណ៍អម ឬរូបសំណាកនានា ដើម្បីទាក់ទាញអ្នកទេសចរណ៍ Article: https://fna.asia/2a1928d"
-        },
-        {
-          "source": "Post Khmer",
-          "title": "ខេត្តព្រះសីហនុ ត្រៀមខ្លួនរួចរាល់ ដើម្បីស្វាគមន៍ភ្ញៀវទេសចរជាតិ និងអន្តរជាតិមកកំសាន្តក្នុងឱកាសបុណ្យសមុទ្រលើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ ចាប់ពីថ្ងៃទី១៨ ដល់ថ្ងៃទី២០ ខែធ្នូ ឆ្នាំ២០២៦ នាពេលខាងមុខនេះ!",
-          "link": "https://t.me/khmerpost/55744",
-          "snip": "សូមចុចលីងខាងក្រោម៖ ➡️ គេហទំព័រ: https://khmerpostasia.com/"
-        }
-      ],
-      "media": [],
-      "region": "cambodia",
-      "global": false,
-      "merged": [
-        "32da6da3e7",
-        "45f24ba5d9",
-        "5f55bd0794",
-        "ab000ac860",
-        "b1a938e6f9",
-        "f78d7c9eda"
-      ],
-      "updated": "2026-12-19T18:37:00+00:00",
-      "photo_words": "none",
-      "photo_tried": 5,
-      "title_km": "សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត អញ្ជើញបើកព្រឹត្តិការណ៍បុណ្យសមុទ្រលើកទី១២ នៅខេត្តព្រះសីហនុ",
-      "title_en": "Samdech Moha Borvor Thipadei Hun Manet Opens 12th Sea Festival in Preah Sihanouk Province",
-      "brief_km": "នាល្ងាចថ្ងៃទី១៨ ខែធ្នូ ឆ្នាំ២០២៦ សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត បានអញ្ជើញជាអធិបតីក្នុងពិធីបើកព្រឹត្តិការណ៍បុណ្យសមុទ្រលើកទី១២ ជុំទី៤ ឆ្នាំ២០២៦ នៅខេត្តព្រះសីហនុ។ កម្ពុជារៀបចំពិធីបុណ្យសមុទ្រដើម្បីលើកកម្ពស់ទេសចរណ៍នៅតាមបណ្តាខេត្តឆ្នេរសមុទ្ររបស់ខ្លួន។ ព្រឹត្តិការណ៍នេះប្រព្រឹត្តទៅចាប់ពីថ្ងៃទី១៨ ដល់ថ្ងៃទី២០ ខែធ្នូ ឆ្នាំ២០២៦។ ខេត្តព្រះសីហនុបានត្រៀមខ្លួនរួចរាល់ ដើម្បីស្វាគមន៍ភ្ញៀវទេសចរជាតិ និងអន្តរជាតិ ដែលមកកម្សាន្តក្នុងឱកាសបុណ្យសមុទ្រនេះ។",
-      "brief_en": "On the evening of December 18, 2026, Samdech Moha Borvor Thipadei Hun Manet presided over the opening ceremony of the 12th Sea Festival (4th round) in Preah Sihanouk province. Cambodia holds the Sea Festival to promote tourism across its coastal provinces. The event takes place from December 18 to 20, 2026. Preah Sihanouk province prepared to welcome national and international tourists for the festival.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-18T11:48:52+00:00"
     },
     {
       "key": "774692cd95",
@@ -9930,75 +10047,7 @@
         "v": 5
       },
       "published": "2026-12-13T23:48:42+00:00"
-    },
-    {
-      "key": "b45aef0260",
-      "lang": "en",
-      "title": "FIA Arrests Proclaimed Offender in Bahrain Visa Fraud Case",
-      "outlets": 4,
-      "topics": [
-        "travel",
-        "useful"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "official": false,
-      "latest": "2026-12-13T08:00:02+00:00",
-      "first": "2026-12-12T17:54:02+00:00",
-      "refs": [
-        {
-          "source": "UrduPoint",
-          "title": "FIA Arrests Proclaimed Offender in Bahrain Visa Fraud Case",
-          "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQcFBfVEFpNHFMWkNXWXVFX1BvWWVCdE9oWTk4ZHZiQXppMndjdTVpSEtrYWwwbEJadzFVVng2T1czTmt6OHhYcVJkY01kMWZhSlVhWjRLNS1ycXh6eEFUSWM1dTNJVFBCSFB2X09MVVE2V3E0UDFkNlVQN0ZYQW04eUc5V1ZvVXdQWWlNUg?oc=5"
-        },
-        {
-          "source": "The News Pakistan",
-          "title": "FIA arrests visa fraudster",
-          "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB3Qy1FTmhpUUtSekhmb1Uzb0dqNHIyQXZIUWdUd2hITzE3VWpEWkVOQW9xdFA1TXAwcDBrTUtUdmhjMTlGdzdSYkRGY3VuZzhRblFfaEs5TncycDNhZVlrcXJoMTFXVHJHaXJFTmtraG0?oc=5"
-        },
-        {
-          "source": "Aaj English TV",
-          "title": "FIA Rawalpindi | Cambodia Work Visa Fraud | Islamabad Arrest - Aaj News",
-          "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9DR01iQ01kVktFemdWZDVWZGlWczd1YzVHakc1SFhFaTg5UmV1aGJsd2N1R05FQWpOakF5T19ucFBtU1NVbGxPNURtMWnSAVNBVV95cUxNV1dOekI4dUljdEx0WnBuRHdmZGV0bGFaVFBlX2ZCbzY4eXVJTjdTdnhnRUtYekZIVTV3SVRlZi1sN1g3RWFsaE1VdU44VDZRNnVxOA?oc=5"
-        },
-        {
-          "source": "| Associated Press Of Pakistan",
-          "title": "FIA tracks down suspect wanted in Rs 1.8 mln Cambodia work visa scam",
-          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNYVlYa0tqOUhYQ2Z1RHFUVmNFS2NuTUo0aE5NQUtoZEd0T0JwaWRrUHFjOGpVYTN5S1E3U0N0cEZxS3RBVWJVTElxdW1yUVJlOVBvd0pfa1pZdDBJbmdQSXhsdFl1YWJMV1djS210S0dUTjV5MEZHd29ERkhOWVl3dHd0MHBkcmVFdEpGaFl0QTk3bDk0aWdpdl8xNzlCaHk0ZzlF?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "cambodia",
-      "global": false,
-      "merged": [
-        "3779fb1743",
-        "63d26c00d9"
-      ],
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1655722725332-9925c96dd627?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8cGFzc3BvcnQlMjB2aXNhJTIwZG9jdW1lbnR8ZW58MXwwfHx8MTc5NzExOTYxNHww&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/passport-with-many-travel-stamps-LPdaW746WAw?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Global Residence Index",
-        "author_page": "https://unsplash.com/@globalresidenceindex?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "An open passport with numerous ink stamps on the pages on a table",
-        "kind": "topic",
-        "words": "passport visa document",
-        "v": 5
-      },
-      "photo_words": "passport visa document",
-      "photo_tried": 5,
-      "title_km": "អាជ្ញាធរប៉ាគីស្ថាន FIA ចាប់ខ្លួនជនសង្ស័យម្នាក់ពាក់ព័ន្ធនឹងការឆបោកទិដ្ឋាការការងារមកកម្ពុជាតម្លៃ ១,៨ លានរូពី",
-      "title_en": "Pakistan's FIA Arrests Suspect in Rs 1.8 Million Cambodia Work Visa Scam",
-      "brief_km": "ទីភ្នាក់ងារស៊ើបអង្កេតសហព័ន្ធ (FIA) របស់ប្រទេសប៉ាគីស្ថាន ប្រចាំតំបន់ Rawalpindi បានចាប់ខ្លួនជនសង្ស័យម្នាក់នៅក្នុងទីក្រុង Islamabad។ ជនសង្ស័យរូបនេះ ត្រូវបានគេស្វែងរកពាក់ព័ន្ធនឹងការឆបោកទិដ្ឋាការការងារទៅប្រទេសកម្ពុជា ដែលមានទឹកប្រាក់ចំនួន ១,៨ លានរូពី។ ប្រតិបត្តិការនេះ ត្រូវបានធ្វើឡើងបន្ទាប់ពីអាជ្ញាធរបានតាមដាន និងស្វែងរកឃើញជនសង្ស័យដែលពាក់ព័ន្ធនឹងករណីឆបោកនេះ។",
-      "brief_en": "Pakistan's Federal Investigation Agency (FIA) in Rawalpindi has arrested a suspect in Islamabad. The suspect was wanted for an alleged Rs 1.8 million scam involving Cambodia work visas. Authorities conducted the arrest after tracking down the individual linked to the visa fraud.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-12T23:48:47+00:00"
     }
   ],
-  "new": 5
+  "new": 3
 }
