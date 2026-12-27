@@ -7,7 +7,7 @@ ON THE SITE: 1) ព័ត៌មាន: Southeast Asia news from many outlets, wi
 HOW TO USE: reading needs no account. To post or comment: sign in with Telegram, 18 or older. Works in the browser of a phone, tablet or computer, and can be INSTALLED like an app from the browser; not in the App Store or Google Play.
 LIMITS: it does not have everything from every network and does not read Facebook by itself. No party politics, crime news, betting or financial tips.
 THE ASSISTANT: name សួរតាព្រហ្ម / Ask Taprom; an AI, not a person; answers in Khmer and English, writes, translates, explains; can be wrong. It cannot make pictures or videos, but can write the words or script.
-CONTACT: e-mail hello@taprom.com (also under "Contact" at the bottom of the site).
+CONTACT: អ៊ីមែល (e-mail) hello@taprom.com (also under "Contact" at the bottom of the site).
 GOOGLE: a new site takes time to appear in Google; type taprom.com directly.
 NOT the Ta Prohm temple (ប្រាសាទតាព្រហ្ម) at Angkor.`;
 export const aboutChunk = (km) => ({ name: km ? "អំពីតាព្រហ្ម" : "About Taprom", url: "https://taprom.com/about.html", checked: ABOUT_CHECKED, kind: "note", text: TEXT });
