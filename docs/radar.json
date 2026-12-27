@@ -1,6 +1,98 @@
 {
-  "updated": "2026-12-26T11:48:50+00:00",
+  "updated": "2026-12-26T23:49:02+00:00",
   "stories": [
+    {
+      "key": "ea66253d4d",
+      "lang": "en",
+      "title": "Coinbase says hackers exploited bug to steal corporate cash",
+      "outlets": 2,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-26T23:35:00+00:00",
+      "first": "2026-12-26T23:35:00+00:00",
+      "refs": [
+        {
+          "source": "Straits Times – Business",
+          "title": "Coinbase says hackers exploited bug to steal corporate cash",
+          "link": "https://www.straitstimes.com/business/coinbase-says-hackers-exploited-bug-to-steal-corporate-cash",
+          "snip": "An unverified post on X claimed that around US$80 million (S$104 million) were withdrawn."
+        },
+        {
+          "source": "CNA Business",
+          "title": "Coinbase says hackers exploited bug to steal corporate cash",
+          "link": "https://www.channelnewsasia.com/business/coinbase-says-hackers-exploited-bug-steal-corporate-cash-6737926"
+        }
+      ],
+      "media": [],
+      "region": "western",
+      "global": true,
+      "title_km": "Coinbase និយាយថា ក្រុមហេកឃ័របានកេងប្រវ័ញ្ចចន្លោះប្រហោងប្រព័ន្ធដើម្បីលួចសាច់ប្រាក់ក្រុមហ៊ុន",
+      "title_en": "Coinbase says hackers exploited bug to steal corporate cash",
+      "brief_km": "ក្រុមហ៊ុន Coinbase (វេទិកាជួញដូររូបិយប័ណ្ណឌីជីថលរបស់សហរដ្ឋអាមេរិក) បាននិយាយថា ក្រុមហេកឃ័របានកេងប្រវ័ញ្ចចន្លោះប្រហោងប្រព័ន្ធ ដើម្បីលួចសាច់ប្រាក់របស់ក្រុមហ៊ុន។ ការប្រកាសដែលមិនទាន់ផ្ទៀងផ្ទាត់នៅលើបណ្តាញ X បានអះអាងថា ប្រាក់ប្រហែល ៨០ លានដុល្លារអាមេរិកត្រូវបានដកចេញ។ សារព័ត៌មានបានបញ្ជាក់ថា ទឹកប្រាក់នោះស្មើនឹង ១០៤ លានដុល្លារសិង្ហបុរី។",
+      "brief_en": "Coinbase (a US cryptocurrency exchange platform) stated that hackers exploited a bug to steal corporate cash. An unverified post on X claimed that around 80 million US dollars was withdrawn. The news outlet noted that this amount is equivalent to 104 million Singapore dollars.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "cyber security computer",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1618060932014-4deda4932554?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OHx8Y3liZXIlMjBzZWN1cml0eSUyMGNvbXB1dGVyfGVufDF8MHx8fDE3OTgwNzAwODh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/open-padlock-with-scattered-keyboard-keys-zAhAUSdRLJ8?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "FlyD",
+        "author_page": "https://unsplash.com/@flyd2069?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "An open padlock surrounded by scattered black computer keyboard keys under red and green l",
+        "kind": "topic",
+        "words": "cyber security computer",
+        "v": 5
+      },
+      "published": "2026-12-26T23:49:02+00:00"
+    },
+    {
+      "key": "54526dec1b",
+      "lang": "en",
+      "title": "Thailand foreign investment rises 11pc",
+      "outlets": 2,
+      "topics": [
+        "invest"
+      ],
+      "countries": [
+        "thailand"
+      ],
+      "official": false,
+      "latest": "2026-12-26T21:17:35+00:00",
+      "first": "2026-12-26T21:17:35+00:00",
+      "refs": [
+        {
+          "source": "Borneo Bulletin",
+          "title": "Thailand foreign investment rises 11pc",
+          "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBlaGxTS3p2ZFJTdktOXzN6MVg5aFhYazd1TDlLTUpuaURzcmQ3QnZQZ29oVERpMDA4Wno3dEdzdzhPRHlmQ2xlUnFIUnJ3amQzZ3VjMmROQnZmQ2xpeFdCZEZsbG5uNGxqUFpGUy14MnUzZmpReEZDRQ?oc=5"
+        },
+        {
+          "source": "Nation Thailand",
+          "title": "Foreign investment in Thailand tops THB344 billion in first 11 months of 2026",
+          "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE0xNnI3VVFUOVdsR3l0cW94R0ZGT0NyNkE4S1FqcXFVMEpmOGppLU9ObTE5d0h3YWd1anVzY0Vvbkk5UGZEVHVpSWM5dGdBdGZMZHdtdWZpVTFMUDA2U0VFbDF0S09hUDBaU3JB?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "title_km": "ការវិនិយោគបរទេសនៅថៃកើនឡើង ១១ ភាគរយ ដល់ជាង ៣៤៤ ពាន់លានបាត",
+      "title_en": "Foreign Investment in Thailand Rises 11 Percent to Top THB344 Billion",
+      "brief_km": "ការវិនិយោគបរទេសនៅប្រទេសថៃបានកើនឡើងរហូតដល់ជាង ៣៤៤ ពាន់លានបាត ក្នុងរយៈពេល ១១ ខែដំបូងនៃឆ្នាំ ២០២៦។ កំណើននេះតំណាងឱ្យការកើនឡើង ១១ ភាគរយ នៃការវិនិយោគបរទេសនៅក្នុងប្រទេសនេះ។ កម្ពុជា និងថៃ គឺជាសមាជិកអាស៊ាន ដូច្នេះកំណើនវិនិយោគនៅថៃអាចមានឥទ្ធិពលលើសកម្មភាពសេដ្ឋកិច្ច និងពាណិជ្ជកម្មនៅអាស៊ីអាគ្នេយ៍។",
+      "brief_en": "Foreign investment in Thailand topped THB344 billion in the first 11 months of 2026. This figure represents an 11 percent rise in foreign investment for the country. Cambodia and Thailand are both members of ASEAN, so strong foreign investment in Thailand may influence trade and economic activity in Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "none",
+      "photo_tried": 5,
+      "published": "2026-12-26T23:49:02+00:00"
+    },
     {
       "key": "6ce1aae932",
       "lang": "en",
@@ -30,17 +122,6 @@
       "media": [],
       "region": "asia",
       "global": true,
-      "bg_km": "នាវាមុជទឹកដើរដោយថាមពលបរមាណូ គឺជាប្រភេទទូកចម្បាំងដែលប្រើប្រាស់រ៉េអាទ័រណយក្លេអ៊ែរដើម្បីដំណើរការ។",
-      "bg_en": "A nuclear-powered submarine is a naval vessel that uses an onboard nuclear reactor for propulsion.",
-      "title_km": "កូរ៉េខាងត្បូងចាប់ផ្តើមការងារលើនាវាមុជទឹកដើរដោយថាមពលបរមាណូដំបូង និងស្វែងរកឥន្ធនៈពីអាមេរិក",
-      "title_en": "South Korea Begins Work on First Nuclear-Powered Submarine, Seeks US Fuel",
-      "brief_km": "ប្រធានាធិបតីកូរ៉េខាងត្បូង លោក Lee Jae Myung បានថ្លែងនៅថ្ងៃសៅរ៍ថា ប្រទេសរបស់លោកបានចាប់ផ្តើមការរៀបចំដើម្បីសាងសង់នាវាមុជទឹកដើរដោយថាមពលបរមាណូដំបូងបង្អស់របស់ខ្លួន។ នាវាមុជទឹកដើរដោយថាមពលបរមាណូ គឺជាប្រភេទទូកចម្បាំងដែលប្រើប្រាស់រ៉េអាទ័រណយក្លេអ៊ែរដើម្បីដំណើរការ។ កូរ៉េខាងត្បូងបានសម្រេចចិត្តចាប់ផ្តើមគម្រោងនាវាមុជទឹកនេះ ដើម្បីពង្រឹងការការពារជើងទឹករបស់ខ្លួនទល់នឹងកូរ៉េខាងជើង។ ទោះជាយ៉ាងណាក៏ដោយ លោក Lee បានទទួលស្គាល់ថា បញ្ហាសំខាន់នៃការទទួលបានឥន្ធនៈណយក្លេអ៊ែរពីសហរដ្ឋអាមេរិក នៅមិនទាន់ដោះស្រាយបាននៅឡើយទេ។",
-      "brief_en": "South Korean President Lee Jae Myung stated on Saturday that the country has begun preparations to build its first nuclear-powered submarine. A nuclear-powered submarine is a naval vessel that uses an onboard nuclear reactor for propulsion. South Korea decided to launch the submarine project to bolster its naval defence against North Korea. However, President Lee acknowledged that the key issue of securing nuclear fuel from the United States remains unresolved.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "military submarine",
-      "photo_tried": 5,
       "photo": {
         "src": "https://images.unsplash.com/photo-1759687448389-757d021525d0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Nnx8bWlsaXRhcnklMjBzdWJtYXJpbmV8ZW58MXwwfHx8MTc5ODI4NjAwOHww&ixlib=rb-4.1.0&q=80&w=1080",
         "page": "https://unsplash.com/photos/a-large-submarine-docked-in-the-water-1D9y2b_M-qE?utm_source=khmer_asian_news&utm_medium=referral",
@@ -54,13 +135,22 @@
         "words": "military submarine",
         "v": 5
       },
+      "photo_words": "military submarine",
+      "photo_tried": 5,
+      "title_km": "កូរ៉េខាងត្បូងចាប់ផ្តើមការងារលើនាវាមុជទឹកដើរដោយថាមពលបរមាណូដំបូង និងស្វែងរកឥន្ធនៈពីអាមេរិក",
+      "title_en": "South Korea Begins Work on First Nuclear-Powered Submarine, Seeks US Fuel",
+      "brief_km": "ប្រធានាធិបតីកូរ៉េខាងត្បូង លោក Lee Jae Myung បានថ្លែងនៅថ្ងៃសៅរ៍ថា ប្រទេសរបស់លោកបានចាប់ផ្តើមការរៀបចំដើម្បីសាងសង់នាវាមុជទឹកដើរដោយថាមពលបរមាណូដំបូងបង្អស់របស់ខ្លួន។ នាវាមុជទឹកដើរដោយថាមពលបរមាណូ គឺជាប្រភេទទូកចម្បាំងដែលប្រើប្រាស់រ៉េអាទ័រណយក្លេអ៊ែរដើម្បីដំណើរការ។ កូរ៉េខាងត្បូងបានសម្រេចចិត្តចាប់ផ្តើមគម្រោងនាវាមុជទឹកនេះ ដើម្បីពង្រឹងការការពារជើងទឹករបស់ខ្លួនទល់នឹងកូរ៉េខាងជើង។ ទោះជាយ៉ាងណាក៏ដោយ លោក Lee បានទទួលស្គាល់ថា បញ្ហាសំខាន់នៃការទទួលបានឥន្ធនៈណយក្លេអ៊ែរពីសហរដ្ឋអាមេរិក នៅមិនទាន់ដោះស្រាយបាននៅឡើយទេ។",
+      "brief_en": "South Korean President Lee Jae Myung stated on Saturday that the country has begun preparations to build its first nuclear-powered submarine. A nuclear-powered submarine is a naval vessel that uses an onboard nuclear reactor for propulsion. South Korea decided to launch the submarine project to bolster its naval defence against North Korea. However, President Lee acknowledged that the key issue of securing nuclear fuel from the United States remains unresolved.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
       "published": "2026-12-26T11:48:50+00:00"
     },
     {
       "key": "80d939c68f",
       "lang": "en",
       "title": "Korea Customs says cyberattack may have exposed 860,000 users’ data",
-      "outlets": 2,
+      "outlets": 3,
       "topics": [
         "invest",
         "travel"
@@ -75,6 +165,11 @@
           "title": "Korea Customs says cyberattack may have exposed 860,000 users’ data",
           "link": "https://globalnation.inquirer.net/353865/korea-customs-says-cyberattack-may-have-exposed-860000-users-data",
           "snip": "The Korea Customs Service said Friday that a suspected AI-powered cyberattack on its online travel customs declaration website may have exposed the personal information of around 860,000 users. The agency said it…"
+        },
+        {
+          "source": "Borneo Bulletin",
+          "title": "South Korea says suspected AI hack exposes data of 860,000 travellers",
+          "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBadTloUGhJWHJjbmF6VXdyU3VyTlRXNXhqZ3NMQUx3Yk9JRy03bkdHZV9TVjUzSFRHNmN0MUJKN1Q5YWNUTVk5Z05QS2dLVWJVMEdvb3JVWk1rbG5mdHFQZy1pbG93b2pQ?oc=5"
         },
         {
           "source": "Straits Times – Asia",
@@ -111,6 +206,220 @@
       "published": "2026-12-26T07:48:56+00:00"
     },
     {
+      "key": "d55a7209d1",
+      "lang": "en",
+      "title": "Cambodia approves 2026-2030 national AI strategy to boost economy",
+      "outlets": 4,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "official": false,
+      "latest": "2026-12-26T14:07:00+00:00",
+      "first": "2026-12-26T14:07:00+00:00",
+      "refs": [
+        {
+          "source": "The Star",
+          "title": "Cambodia approves 2026-2030 national AI strategy to boost economy",
+          "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOZWQ5VmgxcnhlMHZYWXJSaTJFeE5wR0NNVm9fQ1ZzSUVxdUN5cE9uUVhXZmRtTlhIbnZjbU94Yjd4UEN2WTRTTG5iNjJYNGR4aHA4MERLU0ZEUGZaV3Qtei1PaFRMN0swakZtS0FIc09WRzJmSUl4MDZ4NG9oYmNXYWU3WXVZYWxNaFJuQWFvdFMxRjBvZExNV2JUejRzVDlCYVZrVFZtVHJocU5rZ2wzVms3SmYycV9FRzNBbEFSWWlYY19JdUhN?oc=5"
+        },
+        {
+          "source": "Cambodianess",
+          "title": "Cambodia Approves 2026-2030 National AI Strategy to Boost Economy",
+          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPcy1HNGF1N2FUZEV3dVZrYkJielJTSENjeDBnUWYxQVRiVXA1VEIyMXFJVkRmN1c4WWVVbG1vcUN0NVZkRjVtbDkxbjRoOXBBX2xwWnpoek1ZZjRyLWZVSlVGbTZTQ3Q2NUNVbHlQSzNNSllVUmZneU1QYlZUd2dtcXFkT3JVb2Y3NHpYNHFQUWdCcHNSVVFYbzdZSmc5aXM?oc=5"
+        },
+        {
+          "source": "Khmer Times",
+          "title": "Cambodia approves 2026-2030 national AI strategy to boost economy",
+          "link": "https://t.me/khmertimesbreakingnews/101238",
+          "snip": "26 December, 2026 The government approved the National Strategy on Artificial Intelligence (AI) 2026-2030 yesterday to drive the country's digital transformation."
+        },
+        {
+          "source": "www.nampa.org",
+          "title": "Cambodia approves 2026-2030 national AI strategy to boost economy",
+          "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE52Y0VLem9VQWI4MVN4Ty0tcVowZFpQeHdoNkw4b20talYycDNtazZDSmFSd0FvSW80RWJmSmlWb3preW9kZlBmbDU1TQ?oc=5"
+        }
+      ],
+      "media": [
+        {
+          "type": "photo",
+          "link": "https://t.me/khmertimesbreakingnews/101238",
+          "source": "Khmer Times",
+          "published": "2026-12-26T00:20:17+00:00"
+        }
+      ],
+      "region": "cambodia",
+      "global": false,
+      "bg_km": "បញ្ញាសិប្បនិម្មិត សំដៅលើប្រព័ន្ធកុំព្យូទ័រដែលត្រូវបានរចនាឡើងដើម្បីបំពេញភារកិច្ចដែលជាធម្មតាត្រូវការបញ្ញារបស់មនុស្ស។",
+      "bg_en": "Artificial intelligence refers to computer systems designed to perform tasks that typically require human intelligence.",
+      "title_km": "កម្ពុជាអនុម័តយុទ្ធសាស្ត្រជាតិស្តីពីបញ្ញាសិប្បនិម្មិត ឆ្នាំ២០២៦-២០៣០ ដើម្បីរុញច្រានសេដ្ឋកិច្ច",
+      "title_en": "Cambodia approves 2026-2030 national AI strategy to boost economy",
+      "brief_km": "រាជរដ្ឋាភិបាលកម្ពុជាបានអនុម័តយុទ្ធសាស្ត្រជាតិស្តីពីបញ្ញាសិប្បនិម្មិត (AI) ឆ្នាំ២០២៦-២០៣០។ បញ្ញាសិប្បនិម្មិត សំដៅលើប្រព័ន្ធកុំព្យូទ័រដែលត្រូវបានរចនាឡើងដើម្បីបំពេញភារកិច្ចដែលជាធម្មតាត្រូវការបញ្ញារបស់មនុស្ស។ ផែនការនេះផ្តោតលើការរុញច្រានការបរិវត្តកម្មឌីជីថលរបស់ប្រទេស។ រាជរដ្ឋាភិបាលមានគោលបំណងប្រើប្រាស់យុទ្ធសាស្ត្រនេះដើម្បីលើកកម្ពស់សេដ្ឋកិច្ចជាតិរបស់កម្ពុជា។",
+      "brief_en": "The Royal Government of Cambodia has approved the National Strategy on Artificial Intelligence (AI) 2026-2030. Artificial intelligence refers to computer systems designed to perform tasks that typically require human intelligence. The plan focuses on driving the country's digital transformation. The government aims to use the strategy to boost Cambodia's national economy.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "computer server room",
+      "published": "2026-12-26T23:49:02+00:00"
+    },
+    {
+      "key": "c32c7ebb09",
+      "lang": "en",
+      "title": "Volkswagen exports its first China-developed NEV; Vietnam, the first country to receive cars",
+      "outlets": 3,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "vietnam"
+      ],
+      "official": false,
+      "latest": "2026-12-26T14:00:00+00:00",
+      "first": "2026-12-25T10:31:23+00:00",
+      "refs": [
+        {
+          "source": "The Star",
+          "title": "Volkswagen exports its first China-developed NEV; Vietnam, the first country to receive cars",
+          "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPTi1kdEhFNC1IQUZ0VkYxQlVmT3ZxSGpjRHlvMC1pdGhQVVMtb0ZSWDFFWVgxdU1IT0R5LWpCOXdlTXFSNWdqT2ozTkoyNXAwRTRfb0ptU1lPOEs2SWRHTFJQYlVzakYwcnM0OGE4ZWlIalJsV3B6T1BtRFh0Mm1JTWVOd2UtNXQ3UmhmQURpNnRGVWl4djh3eDhXMzcyVTZWMm9mcjJ3SW1nRVRMU2J3Tk1wM1lvOTZrT1p2aFk0aUNaLW5oeTZkZkJlMWZVQUk3Yk5fejg2WkdZSlMyUXM4cUpoRkRnQVJt?oc=5"
+        },
+        {
+          "source": "Gasgoo",
+          "title": "Volkswagen Exports China-Developed NEV for First Time, Extended-Range SUV First to Enter Vietnam",
+          "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQWUgwZEZPVWRvOEt4NDFTOTdxMEVnWWx6aFhJRmpkYl8tSVRRNF9nVVRDUnRjTHhLZTV0TEVsQXhLSkRTUTR2OVpmSm5qMDM3bWg1MDJiMUlZdTVwS1FVUXhhOWZuV0pVbkhXeEVEZUgxcnRKS01hWlFpWEl2Zk1fRjlrcVByQ3h5Q0EwOFRjLWRaeTdCc3B1ZHU2NVNYZmpHdnhBZFc3V0dWQjdZa1J5SDZwUjJ6OWVZcFpsOGs3VmNYZEU4N2d6RXpFXzV5WFZrdTV6RjNiTVNSVjQ1c0ZTeFFuMDFXM2VPTkdTM1JB?oc=5"
+        },
+        {
+          "source": "CnEVPost",
+          "title": "VW exports China-developed NEV for first time as ID. ERA 9X hits Vietnam",
+          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNWWtjNWE0VlcwcmxTZEotdklXTWJoNS0tQWx6c0lyS2hVY2o1b2xZWVl1OVBpdDZJVXFvWWV6aDBOb2p3TnRwdndscTBaNjU1OGNRQXJMaW5WOUJxWjl4Y1VZZWxKMUtjN1hMRkRsU2w2eHlTWjdXZ2pUVWZES2pzblNnMA?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "merged": [
+        "2157695afe"
+      ],
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1698883157078-b7032ec657db?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8ZWxlY3RyaWMlMjBjYXIlMjBzdXZ8ZW58MXwwfHx8MTc5ODE5OTgyOXww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/an-electric-car-parked-in-front-of-a-building-1EIgsXTsFzo?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Hyundai Motor Group",
+        "author_page": "https://unsplash.com/@hyundaimotorgroup?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "an electric car parked in front of a building",
+        "kind": "topic",
+        "words": "electric car suv",
+        "v": 5
+      },
+      "photo_words": "electric car suv",
+      "photo_tried": 5,
+      "title_km": "ក្រុមហ៊ុន Volkswagen នាំចេញយានយន្តថាមពលថ្មីអភិវឌ្ឍនៅចិនជាលើកដំបូងទៅកាន់ប្រទេសវៀតណាម",
+      "title_en": "Volkswagen Exports China-Developed NEV for First Time to Vietnam",
+      "brief_km": "ក្រុមហ៊ុន Volkswagen បាននាំចេញយានយន្តថាមពលថ្មី (NEV) ដែលអភិវឌ្ឍនៅប្រទេសចិនជាលើកដំបូងបង្អស់។ Volkswagen គឺជាក្រុមហ៊ុនផលិតរថយន្តដ៏ធំមួយរបស់ប្រទេសអាល្លឺម៉ង់។ រថយន្តដែលបាននាំចេញនេះ គឺជាប្រភេទ SUV ពង្រីកចម្ងាយបើកបរដែលមានឈ្មោះថា ID. ERA 9X។ ប្រទេសវៀតណាម គឺជាទីផ្សារដំបូងគេបង្អស់ដែលទទួលបានម៉ូដែលរថយន្តនេះ។ ប្រទេសវៀតណាម គឺជាសមាជិកអាស៊ាន ដូច្នេះការនាំចេញនេះអាចបង្កើនវត្តមានយានយន្តថាមពលថ្មីរបស់ Volkswagen នៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
+      "brief_en": "Volkswagen has exported a China-developed New Energy Vehicle for the first time. Volkswagen is a major German automotive manufacturing company. The exported model is an extended-range SUV named ID. ERA 9X. Vietnam is the first market to receive this vehicle. As Vietnam is an ASEAN member, this move may expand the presence of Volkswagen's New Energy Vehicles in Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-25T11:49:22+00:00"
+    },
+    {
+      "key": "761b35e9b1",
+      "lang": "en",
+      "title": "Nine Chinese nationals arrested over using fraudulent points at Don Quijote stores in Tokyo",
+      "outlets": 2,
+      "topics": [
+        "useful"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-26T12:49:00+00:00",
+      "first": "2026-12-26T12:49:00+00:00",
+      "refs": [
+        {
+          "source": "The Star",
+          "title": "Nine Chinese nationals arrested over using fraudulent points at Don Quijote stores in Tokyo",
+          "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOeno1QWhiZ29yb24tMWNkRF9feU1YYmh6Z1VCcDczd3A2SHB1ZlBGbFpKNG9aa2o1aXZoQXNxNUhLTklWcUU3RFBoZmdwRmI1UDFmTUxOMmRFdF94bWt2cmZPNFlrdllseEN6WkYtajNiUWdrZXplWXR3QjBuYVotZEUyWHh4WXJTY0swLTFvNkY2UWczaWpwbGJYLTVoMExoSm9La3ZDdkx1MXp4di1VRWwzVEVMa2pNelQyUTdmbndvc3Y2Umg2UEN6UVY0OVhFbjJjaVR4MS02SG43YVBvTGljUU5odmxNZWc?oc=5"
+        },
+        {
+          "source": "Straits Times – Asia",
+          "title": "9 Chinese nationals arrested in Japan over Don Quijote points fraud",
+          "link": "https://www.straitstimes.com/asia/east-asia/9-chinese-nationals-arrested-in-japan-over-don-quijote-points-fraud",
+          "snip": "They allegedly used 18 million yen’s worth of points to buy expensive liquor and other goods at the chain."
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": true,
+      "bg_km": "Don Quijote គឺជាខ្សែសង្វាក់ហាងទំនិញបញ្ចុះតម្លៃដ៏ពេញនិយមមួយនៅប្រទេសជប៉ុន។",
+      "bg_en": "Don Quijote is a popular discount store chain based in Japan.",
+      "title_km": "ជនជាតិចិន ៩ នាក់ត្រូវប៉ូលីសជប៉ុនចាប់ខ្លួនពីបទឆបោកពិន្ទុនៅហាង Don Quijote",
+      "title_en": "Nine Chinese Nationals Arrested in Japan Over Don Quijote Points Fraud",
+      "brief_km": "អាជ្ញាធរជប៉ុនបានចាប់ខ្លួនជនជាតិចិនចំនួន ៩ នាក់ ពាក់ព័ន្ធនឹងការប្រើប្រាស់ពិន្ទុឆបោកនៅតាមហាង Don Quijote ក្នុងទីក្រុងតូក្យូ។ Don Quijote គឺជាខ្សែសង្វាក់ហាងទំនិញបញ្ចុះតម្លៃដ៏ពេញនិយមមួយនៅប្រទេសជប៉ុន។ ក្រុមជនសង្ស័យត្រូវបានចោទប្រកាន់ថាបានប្រើប្រាស់ពិន្ទុឆបោកដែលមានតម្លៃ ១៨ លានយ៉េន ដើម្បីទិញទំនិញនៅខ្សែសង្វាក់ហាងទំនិញមួយនេះ។ ទំនិញដែលពួកគេបានទិញរួមមានស្រាតម្លៃថ្លៃ និងផលិតផលផ្សេងៗទៀត។",
+      "brief_en": "Authorities in Japan have arrested nine Chinese nationals over the alleged use of fraudulent points at Don Quijote stores in Tokyo. Don Quijote is a popular discount store chain based in Japan. The suspects allegedly used 18 million yen worth of fraudulent points to buy goods at the store chain. The purchases included expensive liquor and other products.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "retail store shopping",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1759323321196-2813db509285?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Nnx8cmV0YWlsJTIwc3RvcmUlMjBzaG9wcGluZ3xlbnwxfDB8fHwxNzk4MzI5NjU1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/interior-view-of-a-well-lit-retail-store-with-merchandise-displays-YDde9egYzhw?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Vishnu Kalanad",
+        "author_page": "https://unsplash.com/@vishnukalanad?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "Interior view of a well-lit retail store with merchandise displays",
+        "kind": "topic",
+        "words": "retail store shopping",
+        "v": 5
+      },
+      "published": "2026-12-26T23:49:02+00:00"
+    },
+    {
+      "key": "9f06913694",
+      "lang": "en",
+      "title": "Indonesia seeks to phase out salt imports by 2029",
+      "outlets": 2,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "indonesia"
+      ],
+      "official": false,
+      "latest": "2026-12-26T12:22:43+00:00",
+      "first": "2026-12-26T12:22:43+00:00",
+      "refs": [
+        {
+          "source": "Borneo Bulletin",
+          "title": "Indonesia seeks to phase out salt imports by 2029",
+          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1hWlF5MW9fNFAwZE5GOWoyTUl5R1RaYS0yc054bk45VDgyODlrbXNYSWFPY3ZQNVFRSmh4UWo0bjJJaEVHMzJNc3VRZ3FxS1RkdEg1eU52SDhhSlJkUVhzMjJMV0pqdw?oc=5"
+        },
+        {
+          "source": "The Jakarta Post",
+          "title": "Indonesia aims to end salt imports by 2029",
+          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPek1MZEZRQ3JKYzcyX2xqd1AxWjdJajBZRjNsdmpIdXdBTkx5a3RibEFiVGdQbGdIV2VqemUwWHprMGI4eWNIelhjU2tjWC0wVDhCeE90T3RUbEktcFFLWldieEtuRGZqSm9YLVVEM3JuWjN0ZFZaQTRXS2NpWGkzUWxfUHBXeGVuM3ZxdWl6YW4yWU5WWGpaSQ?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "title_km": "ឥណ្ឌូណេស៊ីមានគោលដៅបញ្ចប់ការនាំចូលអំបិលត្រឹមឆ្នាំ២០២៩",
+      "title_en": "Indonesia Aims to Phase Out Salt Imports by 2029",
+      "brief_km": "ប្រទេសឥណ្ឌូណេស៊ីមានគោលដៅកាត់បន្ថយការនាំចូលអំបិលជាជំហានៗ។ ប្រទេសនេះស្វែងរកការបញ្ចប់ការនាំចូលអំបិលពីបរទេសទាំងស្រុងត្រឹមឆ្នាំ២០២៩។ ឥណ្ឌូណេស៊ីគឺជាសមាជិកអាស៊ាន ដូច្នេះការផ្លាស់ប្តូរគោលនយោបាយនាំចូលរបស់ខ្លួនអាចប៉ះពាល់ដល់ពាណិជ្ជកម្មទំនិញនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
+      "brief_en": "Indonesia is aiming to phase out its salt imports. The country seeks to completely end bringing in foreign salt by 2029. Indonesia is an ASEAN member, so changes in its import policies can affect commodity trade in Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "none",
+      "photo_tried": 5,
+      "published": "2026-12-26T23:49:02+00:00"
+    },
+    {
       "key": "0b4d59bae8",
       "lang": "en",
       "title": "China reports 478 Myawaddy scam arrests in December 25 update",
@@ -137,6 +446,7 @@
       "media": [],
       "region": "asia",
       "global": true,
+      "photo_tried": 5,
       "title_km": "ប្រទេសចិនរាយការណ៍ពីការចាប់ខ្លួនជនសង្ស័យឆបោកចំនួន ៤៧៨ នាក់នៅ Myawaddy ក្នុងបច្ចុប្បន្នភាពថ្ងៃទី២៥ ខែធ្នូ",
       "title_en": "China Reports 478 Scam Arrests in Myawaddy in Dec 25 Update",
       "brief_km": "ប្រទេសចិនបានរាយការណ៍ថា មនុស្សចំនួន ៤៧៨ នាក់ត្រូវបានចាប់ខ្លួននៅ Myawaddy (ក្រុងមួយក្នុងប្រទេសភូមា)។ ការចាប់ខ្លួនទាំងនេះត្រូវបានធ្វើឡើងពាក់ព័ន្ធនឹងសកម្មភាពឆបោក។ ប្រទេសចិនបានផ្ដល់បច្ចុប្បន្នភាពព័ត៌មាននេះកាលពីថ្ងៃទី២៥ ខែធ្នូ។",
@@ -144,7 +454,6 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "photo_tried": 5,
       "published": "2026-12-26T11:48:50+00:00"
     },
     {
@@ -186,10 +495,70 @@
       "published": "2026-12-26T07:48:56+00:00"
     },
     {
+      "key": "ab08840565",
+      "lang": "km",
+      "title": "ARDB និង ធនាគារវឌ្ឍនៈ បង្កើតភាពជាដៃគូ ដើម្បីរួមចំណែកជំរុញការអភិវឌ្ឍវិស័យកសិកម្ម និងកំណើនសេដ្ឋកិច្ចកម្ពុជា",
+      "outlets": 3,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "official": true,
+      "latest": "2026-12-26T08:23:05+00:00",
+      "first": "2026-12-25T12:53:20+00:00",
+      "refs": [
+        {
+          "source": "Fresh News",
+          "title": "ARDB និង ធនាគារវឌ្ឍនៈ បង្កើតភាពជាដៃគូ ដើម្បីរួមចំណែកជំរុញការអភិវឌ្ឍវិស័យកសិកម្ម និងកំណើនសេដ្ឋកិច្ចកម្ពុជា",
+          "link": "https://t.me/freshnewsasia/314697",
+          "snip": "Join Channel & Reel CoolApp"
+        },
+        {
+          "source": "TVK",
+          "title": "ធនាគារអភិវឌ្ឍន៍ជនបទ និងកសិកម្ម (ARDB) និងធនាគារ វឌ្ឍនៈ បង្កើតភាពជាដៃគូ ដើម្បីរួមចំណែកជំរុញការអភិវឌ្ឍវិស័យកសិកម្ម និងកំណើនសេដ្ឋកិច្ចកម្ពុជាប្រកបដោយចីរភាព",
+          "link": "https://t.me/TVKCambodia/144582",
+          "snip": "អានអត្ថបទពេញ 🔗 JOIN TVK ﻿"
+        },
+        {
+          "source": "DAP News",
+          "title": "ធនាគារ ARDB និងធនាគារវឌ្ឍនៈ បង្កើតភាពជាដៃគូ ដើម្បីរួមចំណែកជំរុញកំណើន សេដ្ឋកិច្ចកម្ពុជា ប្រកបដោយចីរភាព",
+          "link": "https://dap-news.com/national/2026/12/26/657384/",
+          "snip": "ភ្នំពេញ ៖ លោកបណ្ឌិត កៅ ថាច ប្រតិភូរាជរដ្ឋាភិបាលទទួលបន្ទុកជាអគ្គនាយកធនាគារអភិវឌ្ឍន៍ជនបទ និងកសិកម្ម (ARDB) និងលោកបណ្ឌិត Anthony Chin Min Khong អគ្គនាយកធនាគារវឌ្ឍនៈ បានអញ្ជើញចូលរួមពិធីចុះហត្ថលេខា លើអនុស្សរណៈនៃការយោគយល់គ្នា…"
+        }
+      ],
+      "media": [
+        {
+          "type": "photo",
+          "link": "https://t.me/freshnewsasia/314697",
+          "source": "Fresh News",
+          "published": "2026-12-25T12:53:20+00:00"
+        }
+      ],
+      "region": "cambodia",
+      "global": false,
+      "bg_km": "ARDB គឺជាធនាគាររដ្ឋរបស់កម្ពុជា ដែលផ្តោតលើការផ្តល់ហិរញ្ញប្បទានដល់វិស័យកសិកម្ម និងជនបទ។",
+      "bg_en": "ARDB is a Cambodian state bank focused on providing financing for the agricultural and rural sectors.",
+      "title_km": "ARDB និងធនាគារ វឌ្ឍនៈ បង្កើតភាពជាដៃគូ ដើម្បីជំរុញវិស័យកសិកម្ម និងសេដ្ឋកិច្ចកម្ពុជា",
+      "title_en": "ARDB and Vattanac Bank Partner to Boost Cambodia's Agricultural Sector and Economic Growth",
+      "brief_km": "ធនាគារអភិវឌ្ឍន៍ជនបទ និងកសិកម្ម (ARDB) និងធនាគារ វឌ្ឍនៈ បានប្រកាសបង្កើតភាពជាដៃគូរួមគ្នា។ ARDB គឺជាធនាគាររដ្ឋរបស់កម្ពុជា ដែលផ្តោតលើការផ្តល់ហិរញ្ញប្បទានដល់វិស័យកសិកម្ម និងជនបទ។ កិច្ចសហប្រតិបត្តិការនេះមានគោលបំណងរួមចំណែកជំរុញការអភិវឌ្ឍវិស័យកសិកម្មនៅកម្ពុជា។ លើសពីនេះ ដៃគូទាំងពីរក៏ផ្តោតលើការរួមចំណែកដល់កំណើនសេដ្ឋកិច្ចរបស់ប្រទេសប្រកបដោយចីរភាពផងដែរ។",
+      "brief_en": "The Agricultural and Rural Development Bank (ARDB) and Vattanac Bank have formed a new partnership. ARDB is a Cambodian state bank focused on providing financing for the agricultural and rural sectors. The collaboration aims to contribute to driving the development of Cambodia's agricultural sector. The two institutions also target supporting sustainable economic growth across the country.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "agricultural banking partnership",
+      "published": "2026-12-25T23:48:52+00:00",
+      "merged": [
+        "e315502d3e"
+      ],
+      "updated": "2026-12-26T08:23:05+00:00"
+    },
+    {
       "key": "cd43ad0b7c",
       "lang": "en",
       "title": "124 Bangladeshis arrested in Cambodia over online scams",
-      "outlets": 5,
+      "outlets": 6,
       "topics": [
         "useful"
       ],
@@ -214,6 +583,11 @@
           "source": "The Business Standard",
           "title": "67 Bangladeshis arrested in Cambodian raid on suspected online scam operation",
           "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQNGJ0VjdmUXR4bTQ5ejhfTmpxRVpXTDNIOUxlenVYTzRkWi15NWxrVXZQMmFtNDBhOF94VDk4d3ZPTFJIYkk1UWpfcXpSbzJYUi1uNXRJR2NwUTFVQm1MbmhScmk5dEZkLWYzU1dUZUZNMWZFWUN2MGp6d0xrOURwM0FqWHpWYkFmWk1Fb25SUloyaGRZZzBvakpVVTZLTTlDS1JKeElNQXphZ3NMSVp6UlFGME1UM0JlakhqSg?oc=5"
+        },
+        {
+          "source": "Cambodianess",
+          "title": "Cambodia Raids 1,018 Online Scam Sites, Arrests 32,650 Suspects: Report",
+          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNRzNZV0czTzdrQ1BmZTI3M2hZTnZoNWkzVVpnQ2VRRGhGUnlqUEphbjR6My1ERkIwelF4RHpYd1p2SUJ1dC1wZW1ZNXRVNUdaZVZnWnRKU2VwcGhqQ0NVMmUxMlp6dk5YOGNwVmhxaVNsRHZDVzZfVkM1YlFuajU3VzVmaGU2U3lIU3IxbkQ5NzZQREZXNnByNTNqNjBDc3FvRHc?oc=5"
         },
         {
           "source": "Khmer Times",
@@ -294,6 +668,46 @@
       "published": "2026-12-26T07:48:56+00:00"
     },
     {
+      "key": "4c385687d4",
+      "lang": "en",
+      "title": "SBI Group to Launch Public Circulation of Yen Stablecoin JPYSC in January Following Corporate…",
+      "outlets": 2,
+      "topics": [
+        "useful"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-26T02:06:35+00:00",
+      "first": "2026-12-26T02:06:35+00:00",
+      "refs": [
+        {
+          "source": "Medium",
+          "title": "SBI Group to Launch Public Circulation of Yen Stablecoin JPYSC in January Following Corporate…",
+          "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOalk0aThJRnhMUHVXYTJEZTVzcWRySWNlM25FM0dQVENiYm11UVJkQTdJc2FWNE1ORm95VzJEYTFqNGFfZzk0bmVwNG9ydjFWMUlveWJzUDA3UzZKMHR2elN0NFdFaXhULTNscjlVSEtXVXFHQ1ZoNUFxaU51ZkZSWDRMb2xKYXZuY0tJc0JWZkpnd2REU0NOdUhTWXpzRVRTRkp2SjJHLV9wNWdiR2h4dWhlaDFXNEF2MlRoek5RRVJTaXBqMHJKVGlET2V0cTlNZ3JkOVFR?oc=5"
+        },
+        {
+          "source": "CoinGape",
+          "title": "SBI and Startale to Launch JPYSC Stablecoin on Ethereum From January 6, 2027",
+          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPV1M0ZG5hSkNhcUhPMXoxa05ZbTdWd1pqYmp6Q0lXaWN1enI2SmxiY2p2MlQxOXNhV0VmUWU4bWtQRFlkWjFqUXY3SUpzeWkwdmVsUlJpdTFUN3VDQWNjUWhSX04xYTh3WG9mQ3g3aFJMWFVUTGYyUU85UTQ4ckU3UEZFX093X3Y5OVgxd1d0QUVWYldl?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "western",
+      "global": true,
+      "bg_km": "រូបិយវត្ថុស្ថិរភាព (Stablecoin) គឺជាប្រភេទរូបិយវត្ថុឌីជីថលដែលតម្លៃរបស់វាត្រូវបានភ្ជាប់ទៅនឹងរូបិយវត្ថុប្រពៃណី។",
+      "bg_en": "A stablecoin is a cryptocurrency whose value is tied to another asset such as a traditional currency.",
+      "title_km": "SBI Group និង Startale នឹងដាក់ឱ្យចរាចររូបិយវត្ថុស្ថិរភាពប្រាក់យ៉េន JPYSC លើបណ្តាញ Ethereum ក្នុងខែមករា ឆ្នាំ២០២៧",
+      "title_en": "SBI Group and Startale to Launch Yen Stablecoin JPYSC on Ethereum in January 2027",
+      "brief_km": "ក្រុមហ៊ុន SBI Group (ក្រុមហ៊ុនហិរញ្ញវត្ថុជប៉ុន) និងក្រុមហ៊ុន Startale (ក្រុមហ៊ុនបច្ចេកវិទ្យាប្លុកឆេនជប៉ុន) គ្រោងនឹងដាក់ឱ្យចរាចរជាសាធារណៈនូវរូបិយវត្ថុស្ថិរភាពប្រាក់យ៉េនជប៉ុន JPYSC។ រូបិយវត្ថុស្ថិរភាព (Stablecoin) គឺជាប្រភេទរូបិយវត្ថុឌីជីថលដែលតម្លៃរបស់វាត្រូវបានភ្ជាប់ទៅនឹងរូបិយវត្ថុប្រពៃណី។ រូបិយវត្ថុស្ថិរភាព JPYSC នេះ នឹងត្រូវបានដាក់ឱ្យដំណើរការនៅលើបណ្តាញ Ethereum។ ការចាប់ផ្តើមចរាចរជាសាធារណៈនេះ ត្រូវបានកំណត់ធ្វើឡើងចាប់ពីថ្ងៃទី៦ ខែមករា ឆ្នាំ២០២៧។",
+      "brief_en": "SBI Group (a Japanese financial company) and Startale (a Japanese blockchain company) plan to launch the public circulation of a Japanese yen stablecoin named JPYSC. A stablecoin is a cryptocurrency whose value is tied to another asset such as a traditional currency. The JPYSC stablecoin will be launched on the Ethereum platform. Public circulation is scheduled to begin from January 6, 2027.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "none",
+      "photo_tried": 5,
+      "published": "2026-12-26T23:49:02+00:00"
+    },
+    {
       "key": "27f98ef2d1",
       "lang": "en",
       "title": "Myanmar nationals hold nearly 80% of Thai work permits as Cambodian numbers fall 36% year on year",
@@ -363,15 +777,6 @@
       "media": [],
       "region": "asia",
       "global": false,
-      "title_km": "ព្រែកជីក Pinglu របស់ចិនដឹកជញ្ជូនទំនិញបាន ៥ លានតោនក្នុងរយៈពេល ១០០ ថ្ងៃ",
-      "title_en": "China's Pinglu Canal Moves 5 Million Tons of Cargo in 100 Days",
-      "brief_km": "ព្រែកជីក Pinglu របស់ប្រទេសចិន បានឈានដល់រយៈពេល ១០០ ថ្ងៃនៃការធ្វើនាវាចរណ៍។ ក្នុងអំឡុងពេល ១០០ ថ្ងៃនេះ ព្រែកជីកនេះបានដឹកជញ្ជូនទំនិញសរុបចំនួន ៥ លានតោន។ ប្រតិបត្តិការនេះបានពង្រីកតំណភ្ជាប់ពាណិជ្ជកម្មរវាងប្រទេសចិន និងអាស៊ាន។",
-      "brief_en": "China's Pinglu Canal has marked 100 days of navigation. During these 100 days, the canal moved 5 million tons of cargo. The operation expands trade links between China and ASEAN.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "cargo ship canal",
-      "photo_tried": 5,
       "photo": {
         "src": "https://images.unsplash.com/photo-1692959271705-ce151a6ee711?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8M3x8Y2FyZ28lMjBzaGlwJTIwY2FuYWx8ZW58MXwwfHx8MTc5ODI3MTk2OHww&ixlib=rb-4.1.0&q=80&w=1080",
         "page": "https://unsplash.com/photos/large-cargo-ship-sailing-on-the-water-KZkUFIR5ZpU?utm_source=khmer_asian_news&utm_medium=referral",
@@ -385,6 +790,15 @@
         "words": "cargo ship canal",
         "v": 5
       },
+      "photo_words": "cargo ship canal",
+      "photo_tried": 5,
+      "title_km": "ព្រែកជីក Pinglu របស់ចិនដឹកជញ្ជូនទំនិញបាន ៥ លានតោនក្នុងរយៈពេល ១០០ ថ្ងៃ",
+      "title_en": "China's Pinglu Canal Moves 5 Million Tons of Cargo in 100 Days",
+      "brief_km": "ព្រែកជីក Pinglu របស់ប្រទេសចិន បានឈានដល់រយៈពេល ១០០ ថ្ងៃនៃការធ្វើនាវាចរណ៍។ ក្នុងអំឡុងពេល ១០០ ថ្ងៃនេះ ព្រែកជីកនេះបានដឹកជញ្ជូនទំនិញសរុបចំនួន ៥ លានតោន។ ប្រតិបត្តិការនេះបានពង្រីកតំណភ្ជាប់ពាណិជ្ជកម្មរវាងប្រទេសចិន និងអាស៊ាន។",
+      "brief_en": "China's Pinglu Canal has marked 100 days of navigation. During these 100 days, the canal moved 5 million tons of cargo. The operation expands trade links between China and ASEAN.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
       "published": "2026-12-26T07:48:56+00:00"
     },
     {
@@ -403,7 +817,7 @@
         {
           "source": "Borneo Bulletin",
           "title": "Wretched weather in US prompts holiday travel chaos",
-          "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOV1FYNThRR0l1YV9UaU5BemxWQlpvQ1hkNG40NVhhZnBET2hmVXdqMkNHNHNDS0NvcG9ldjMyXzZqZ2Q5aTdzc2E1ZUpYM0VCTnBVdGhDRnFBZHVLYVhXR3U2NEtmck9pOW04UU1GSVY2ZmxDSEVJWnFDU3NFTmhqbTkzWVJXeDNOckE?oc=5"
+          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBUcldYekoxVGdYR2t2LUhCMzRuY1FubkhmMUdRQTFXSEZKUUU4aGNFRkpwdng1ZzFNZ09WT0lWbWNyNDNYSEhMLXNFem1oMHpvNVRYR0hscjZETlhn?oc=5"
         },
         {
           "source": "The Jakarta Post",
@@ -557,66 +971,6 @@
       "published": "2026-12-25T23:48:52+00:00"
     },
     {
-      "key": "ab08840565",
-      "lang": "km",
-      "title": "ARDB និង ធនាគារវឌ្ឍនៈ បង្កើតភាពជាដៃគូ ដើម្បីរួមចំណែកជំរុញការអភិវឌ្ឍវិស័យកសិកម្ម និងកំណើនសេដ្ឋកិច្ចកម្ពុជា",
-      "outlets": 3,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "official": true,
-      "latest": "2026-12-26T08:23:05+00:00",
-      "first": "2026-12-25T12:53:20+00:00",
-      "refs": [
-        {
-          "source": "Fresh News",
-          "title": "ARDB និង ធនាគារវឌ្ឍនៈ បង្កើតភាពជាដៃគូ ដើម្បីរួមចំណែកជំរុញការអភិវឌ្ឍវិស័យកសិកម្ម និងកំណើនសេដ្ឋកិច្ចកម្ពុជា",
-          "link": "https://t.me/freshnewsasia/314697",
-          "snip": "Join Channel & Reel CoolApp"
-        },
-        {
-          "source": "TVK",
-          "title": "ធនាគារអភិវឌ្ឍន៍ជនបទ និងកសិកម្ម (ARDB) និងធនាគារ វឌ្ឍនៈ បង្កើតភាពជាដៃគូ ដើម្បីរួមចំណែកជំរុញការអភិវឌ្ឍវិស័យកសិកម្ម និងកំណើនសេដ្ឋកិច្ចកម្ពុជាប្រកបដោយចីរភាព",
-          "link": "https://t.me/TVKCambodia/144582",
-          "snip": "អានអត្ថបទពេញ 🔗 JOIN TVK ﻿"
-        },
-        {
-          "source": "DAP News",
-          "title": "ធនាគារ ARDB និងធនាគារវឌ្ឍនៈ បង្កើតភាពជាដៃគូ ដើម្បីរួមចំណែកជំរុញកំណើន សេដ្ឋកិច្ចកម្ពុជា ប្រកបដោយចីរភាព",
-          "link": "https://dap-news.com/national/2026/12/26/657384/",
-          "snip": "ភ្នំពេញ ៖ លោកបណ្ឌិត កៅ ថាច ប្រតិភូរាជរដ្ឋាភិបាលទទួលបន្ទុកជាអគ្គនាយកធនាគារអភិវឌ្ឍន៍ជនបទ និងកសិកម្ម (ARDB) និងលោកបណ្ឌិត Anthony Chin Min Khong អគ្គនាយកធនាគារវឌ្ឍនៈ បានអញ្ជើញចូលរួមពិធីចុះហត្ថលេខា លើអនុស្សរណៈនៃការយោគយល់គ្នា…"
-        }
-      ],
-      "media": [
-        {
-          "type": "photo",
-          "link": "https://t.me/freshnewsasia/314697",
-          "source": "Fresh News",
-          "published": "2026-12-25T12:53:20+00:00"
-        }
-      ],
-      "region": "cambodia",
-      "global": false,
-      "bg_km": "ARDB គឺជាធនាគាររដ្ឋរបស់កម្ពុជា ដែលផ្តោតលើការផ្តល់ហិរញ្ញប្បទានដល់វិស័យកសិកម្ម និងជនបទ។",
-      "bg_en": "ARDB is a Cambodian state bank focused on providing financing for the agricultural and rural sectors.",
-      "title_km": "ARDB និងធនាគារ វឌ្ឍនៈ បង្កើតភាពជាដៃគូ ដើម្បីជំរុញវិស័យកសិកម្ម និងសេដ្ឋកិច្ចកម្ពុជា",
-      "title_en": "ARDB and Vattanac Bank Partner to Boost Cambodia's Agricultural Sector and Economic Growth",
-      "brief_km": "ធនាគារអភិវឌ្ឍន៍ជនបទ និងកសិកម្ម (ARDB) និងធនាគារ វឌ្ឍនៈ បានប្រកាសបង្កើតភាពជាដៃគូរួមគ្នា។ ARDB គឺជាធនាគាររដ្ឋរបស់កម្ពុជា ដែលផ្តោតលើការផ្តល់ហិរញ្ញប្បទានដល់វិស័យកសិកម្ម និងជនបទ។ កិច្ចសហប្រតិបត្តិការនេះមានគោលបំណងរួមចំណែកជំរុញការអភិវឌ្ឍវិស័យកសិកម្មនៅកម្ពុជា។ លើសពីនេះ ដៃគូទាំងពីរក៏ផ្តោតលើការរួមចំណែកដល់កំណើនសេដ្ឋកិច្ចរបស់ប្រទេសប្រកបដោយចីរភាពផងដែរ។",
-      "brief_en": "The Agricultural and Rural Development Bank (ARDB) and Vattanac Bank have formed a new partnership. ARDB is a Cambodian state bank focused on providing financing for the agricultural and rural sectors. The collaboration aims to contribute to driving the development of Cambodia's agricultural sector. The two institutions also target supporting sustainable economic growth across the country.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "agricultural banking partnership",
-      "published": "2026-12-25T23:48:52+00:00",
-      "merged": [
-        "e315502d3e"
-      ],
-      "updated": "2026-12-26T08:23:05+00:00"
-    },
-    {
       "key": "37dc7cd2a7",
       "lang": "en",
       "title": "Singapore set to charge Megaspeed over chip diversion",
@@ -708,63 +1062,10 @@
       "published": "2026-12-21T23:48:56+00:00"
     },
     {
-      "key": "c32c7ebb09",
-      "lang": "en",
-      "title": "Volkswagen Exports China-Developed NEV for First Time, Extended-Range SUV First to Enter Vietnam",
-      "outlets": 2,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "vietnam"
-      ],
-      "official": false,
-      "latest": "2026-12-25T10:31:23+00:00",
-      "first": "2026-12-25T10:31:23+00:00",
-      "refs": [
-        {
-          "source": "Gasgoo",
-          "title": "Volkswagen Exports China-Developed NEV for First Time, Extended-Range SUV First to Enter Vietnam",
-          "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQWUgwZEZPVWRvOEt4NDFTOTdxMEVnWWx6aFhJRmpkYl8tSVRRNF9nVVRDUnRjTHhLZTV0TEVsQXhLSkRTUTR2OVpmSm5qMDM3bWg1MDJiMUlZdTVwS1FVUXhhOWZuV0pVbkhXeEVEZUgxcnRKS01hWlFpWEl2Zk1fRjlrcVByQ3h5Q0EwOFRjLWRaeTdCc3B1ZHU2NVNYZmpHdnhBZFc3V0dWQjdZa1J5SDZwUjJ6OWVZcFpsOGs3VmNYZEU4N2d6RXpFXzV5WFZrdTV6RjNiTVNSVjQ1c0ZTeFFuMDFXM2VPTkdTM1JB?oc=5"
-        },
-        {
-          "source": "CnEVPost",
-          "title": "VW exports China-developed NEV for first time as ID. ERA 9X hits Vietnam",
-          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNWWtjNWE0VlcwcmxTZEotdklXTWJoNS0tQWx6c0lyS2hVY2o1b2xZWVl1OVBpdDZJVXFvWWV6aDBOb2p3TnRwdndscTBaNjU1OGNRQXJMaW5WOUJxWjl4Y1VZZWxKMUtjN1hMRkRsU2w2eHlTWjdXZ2pUVWZES2pzblNnMA?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1698883157078-b7032ec657db?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8ZWxlY3RyaWMlMjBjYXIlMjBzdXZ8ZW58MXwwfHx8MTc5ODE5OTgyOXww&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/an-electric-car-parked-in-front-of-a-building-1EIgsXTsFzo?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Hyundai Motor Group",
-        "author_page": "https://unsplash.com/@hyundaimotorgroup?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "an electric car parked in front of a building",
-        "kind": "topic",
-        "words": "electric car suv",
-        "v": 5
-      },
-      "photo_words": "electric car suv",
-      "photo_tried": 5,
-      "title_km": "ក្រុមហ៊ុន Volkswagen នាំចេញយានយន្តថាមពលថ្មីអភិវឌ្ឍនៅចិនជាលើកដំបូងទៅកាន់ប្រទេសវៀតណាម",
-      "title_en": "Volkswagen Exports China-Developed NEV for First Time to Vietnam",
-      "brief_km": "ក្រុមហ៊ុន Volkswagen បាននាំចេញយានយន្តថាមពលថ្មី (NEV) ដែលអភិវឌ្ឍនៅប្រទេសចិនជាលើកដំបូងបង្អស់។ Volkswagen គឺជាក្រុមហ៊ុនផលិតរថយន្តដ៏ធំមួយរបស់ប្រទេសអាល្លឺម៉ង់។ រថយន្តដែលបាននាំចេញនេះ គឺជាប្រភេទ SUV ពង្រីកចម្ងាយបើកបរដែលមានឈ្មោះថា ID. ERA 9X។ ប្រទេសវៀតណាម គឺជាទីផ្សារដំបូងគេបង្អស់ដែលទទួលបានម៉ូដែលរថយន្តនេះ។ ប្រទេសវៀតណាម គឺជាសមាជិកអាស៊ាន ដូច្នេះការនាំចេញនេះអាចបង្កើនវត្តមានយានយន្តថាមពលថ្មីរបស់ Volkswagen នៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
-      "brief_en": "Volkswagen has exported a China-developed New Energy Vehicle for the first time. Volkswagen is a major German automotive manufacturing company. The exported model is an extended-range SUV named ID. ERA 9X. Vietnam is the first market to receive this vehicle. As Vietnam is an ASEAN member, this move may expand the presence of Volkswagen's New Energy Vehicles in Southeast Asia.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-25T11:49:22+00:00"
-    },
-    {
       "key": "a5cfe75a46",
       "lang": "en",
       "title": "Cambodia caps bank transfers at $500 after hackers raid accounts",
-      "outlets": 4,
+      "outlets": 5,
       "topics": [
         "invest",
         "useful"
@@ -780,6 +1081,11 @@
           "source": "Thaiger",
           "title": "Cambodia caps bank transfers at $500 after hackers raid accounts",
           "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5jUUExRkE4dFpVREhycDcyV3kwSl9FVDV1RjdsZm54T1NoUnV4elRMYldwSEx3bllwT0R5MEI2M0RMX2Z1SkE1RkRvSGx0akIzdVgzVGx3Q3BqaFdUNFQ0aUhJOFl0MnVVVkxLYWU0d1dZUzBraktjUzlKdElMdw?oc=5"
+        },
+        {
+          "source": "TOKENPOST",
+          "title": "Cambodia Limits Bank Transfers After Hackers Access Customer Accounts",
+          "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE96VEhQRWNVWVMycF9BaUlyclVzMkc0X0dtRnF5cjQ2S3ZZS29IdmJVMG1xQy0zYkhWM1hjT2c4NHhvYk5BVWZhSjRYTy1fSXBqblRBNTg5RmVDMjg?oc=5"
         },
         {
           "source": "Nation Thailand",
@@ -1041,7 +1347,7 @@
         "thailand"
       ],
       "official": false,
-      "latest": "2026-12-25T10:55:00+00:00",
+      "latest": "2026-12-26T12:41:34+00:00",
       "first": "2026-12-25T05:40:19+00:00",
       "refs": [
         {
@@ -1092,9 +1398,10 @@
       "merged": [
         "0d9a913754",
         "3f015cc3a7",
+        "aa479157dd",
         "b59aef5ff6"
       ],
-      "updated": "2026-12-25T10:55:00+00:00",
+      "updated": "2026-12-26T12:41:34+00:00",
       "photo": {
         "src": "https://images.unsplash.com/photo-1606185540834-d6e7483ee1a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8Y2FyZ28lMjBwb3J0JTIwc2hpcHxlbnwxfDB8fHwxNzk4MTg1NDExfDA&ixlib=rb-4.1.0&q=80&w=1080",
         "page": "https://unsplash.com/photos/red-and-blue-cargo-ship-on-body-of-water-during-daytime-NndKt2kF1L4?utm_source=khmer_asian_news&utm_medium=referral",
@@ -9551,114 +9858,7 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-13T07:48:48+00:00"
-    },
-    {
-      "key": "8cf23e24e0",
-      "lang": "en",
-      "title": "Palm Oil Prices Firm in Indonesia, 12 Dec 2026",
-      "outlets": 2,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "indonesia"
-      ],
-      "official": false,
-      "latest": "2026-12-12T18:12:33+00:00",
-      "first": "2026-12-12T18:12:33+00:00",
-      "refs": [
-        {
-          "source": "CMB News",
-          "title": "Palm Oil Prices Firm in Indonesia, 12 Dec 2026",
-          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOdXdvMnN2eHRsS09rc2FNQ1cyUGNFMmtpN05ZNUExTW1IUlk3ZDRQOS1ZejNIMDNKY2dOcGFFMU9yb0F3MnFYbUxzdkJSRS1jYTVsbDd0QjFSc0FnQWxwM2FqeElpWTlHcmNhM1dobWx5U1hNX19HU2ttQ3ZsM29XNmZCak10aXpLZFYzVG56MEIyaG15VXVxLVo2WWU?oc=5"
-        },
-        {
-          "source": "УкрАгроКонсалт",
-          "title": "Indonesia’s palm oil exports could decline by 20% in 2026/27",
-          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPczdHWXN0dlBiUkk0VnVxVUZYT3BVaEpDeTZvekVfVWVYOW5iOW9GZ2pvNEdYWmFBb0lvU2FjZ1Z0Z2VPZGtlUjk5U1BjZXpYcVZ6c3BfUHhKWV9lanA5WHVEaEZMY3A0ZF9uNjd5TjlEcFZEa25YV0J1a0J1M01hLVRYZFg0NUFORHZfUy1vbXFMZkJmdWRDcURn?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1781453642131-831ca8f70536?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NXx8cGFsbSUyMG9pbCUyMHBsYW50YXRpb258ZW58MXwwfHx8MTc5NzE0ODM4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/a-dense-palm-oil-plantation-with-green-undergrowth-Qc3vrdPE9Ac?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Kawê Rodrigues",
-        "author_page": "https://unsplash.com/@kawerodriguess?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "A dense palm oil plantation with green undergrowth",
-        "kind": "topic",
-        "words": "palm oil plantation",
-        "v": 5
-      },
-      "photo_words": "palm oil plantation",
-      "photo_tried": 5,
-      "title_km": "តម្លៃប្រេងដូងនៅឥណ្ឌូណេស៊ីបន្តរឹងមាំ ខណៈការនាំចេញអាចធ្លាក់ចុះ ២០%",
-      "title_en": "Indonesia Palm Oil Prices Firm as Exports Could Decline by 20%",
-      "brief_km": "តម្លៃប្រេងដូងនៅប្រទេសឥណ្ឌូណេស៊ីបានបន្តរឹងមាំ នៅថ្ងៃទី១២ ខែធ្នូ ឆ្នាំ២០២៦។ ទន្ទឹមនឹងនេះ ការនាំចេញប្រេងដូងរបស់ប្រទេសនេះត្រូវបានព្យាករថាអាចមានការធ្លាក់ចុះ ២០% នៅក្នុងឆ្នាំ២០២៦/២៧។ ប្រទេសឥណ្ឌូណេស៊ីគឺជាសមាជិកអាស៊ាន ដូច្នេះការប្រែប្រួលនៃការនាំចេញកសិផលនេះអាចប៉ះពាល់ដល់ទីផ្សារប្រេងឆានិងពាណិជ្ជកម្មនៅអាស៊ីអាគ្នេយ៍។",
-      "brief_en": "Palm oil prices in Indonesia remained firm on 12 December 2026. Meanwhile, reports indicate that Indonesia's palm oil exports could decline by 20% in 2026/27. Indonesia is an ASEAN member, so changes in its agricultural exports can affect cooking oil markets and trade in Southeast Asia.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-13T07:48:48+00:00"
-    },
-    {
-      "key": "674e25511f",
-      "lang": "en",
-      "title": "Philippines firms deepen ASEAN trade ties",
-      "outlets": 2,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "philippines",
-        "asean"
-      ],
-      "official": false,
-      "latest": "2026-12-12T16:00:00+00:00",
-      "first": "2026-12-12T16:00:00+00:00",
-      "refs": [
-        {
-          "source": "Philstar.com",
-          "title": "Philippines firms deepen ASEAN trade ties",
-          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPYWwzSWFVYW5BSFdyVnd3ampOU2ktVjlGcTNKWTg1eUFTdlZFUmlqc0dnazNoSnk4TUREUWhPTFpwTXBZOTB2RnpuZV9EbU43eTM1T1hLUDFkekUwaW4xRkp0Wld4RjVHS3RoSWh6OVhISVlRSW0tMmowQ1pscXNBVHNxeG0tQmVZZ0JUQUJQU2lxdVIzTHBoWEdn0gGgAUFVX3lxTE5kbVZLMkVxUk81TzFNY3pCc0c0WFFOT1J5WlhxX0pmVGdCcWpkM0ZZcnpNVXJzcmZWbVRuQ1RQREpHUWJWNDFmTVFOVUNCWHZ5RGtsdEFsMXhoVVY3Mld5UGw3ZDFiZ3BuZTBBaWNyTjVvaGRqb2JXckxPWGdhdTNPVTB4Z25RQzUxVVZhRmwwRXRSN1hVVXVpVE96TUMtaDQ?oc=5"
-        },
-        {
-          "source": "Cyprus Shipping News",
-          "title": "China and ASEAN deepen economic ties as upgraded free trade agreement takes effect",
-          "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOM3lWZlBPcDRJM1ktcTJfUk41NkJqODdlTkRLVXpwLU9NQVpGUnZDUUdKR0hicXJURl9OY1pSQWdzUnY5MklmUXpncVplakgxeGo3UEVtblg1Q0VSZ2JMajZVUWlVb2FyMlZkUVBLSVNhUjFOY2l4T1lWVDlIVzJERzZfc2k4YmVFMmxaQTRtYUxnWXpnVWRDTUt1Ykg0WVMtS0t4Rm92c0U1VkxfLWFGTDJ6blptWWFJdERCa0NOSHpDSmc?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "title_km": "ក្រុមហ៊ុនហ្វីលីពីន និងប្រទេសចិន ពង្រឹងទំនាក់ទំនងពាណិជ្ជកម្ម និងសេដ្ឋកិច្ចជាមួយអាស៊ាន",
-      "title_en": "Philippine Firms and China Deepen Trade and Economic Ties with ASEAN",
-      "brief_km": "ក្រុមហ៊ុននានានៅប្រទេសហ្វីលីពីនកំពុងពង្រឹងទំនាក់ទំនងពាណិជ្ជកម្មរបស់ខ្លួននៅក្នុងតំបន់អាស៊ាន។ ជាមួយគ្នានេះ ប្រទេសចិន និងអាស៊ាន ក៏កំពុងពង្រឹងទំនាក់ទំនងសេដ្ឋកិច្ចផងដែរ ខណៈកិច្ចព្រមព្រៀងពាណិជ្ជកម្មសេរីដែលត្រូវបានលើកកម្ពស់បានចូលជាធរមាន។ ដោយសារកម្ពុជាជាសមាជិកអាស៊ាន កិច្ចព្រមព្រៀងពាណិជ្ជកម្មសេរីដែលត្រូវបានលើកកម្ពស់រវាងអាស៊ាន និងដៃគូខាងក្រៅ អាចប៉ះពាល់ដល់ឱកាសពាណិជ្ជកម្មនៅក្នុងតំបន់ផងដែរ។",
-      "brief_en": "Companies in the Philippines are deepening their trade ties within ASEAN. Meanwhile, China and ASEAN are also strengthening their economic relationship as an upgraded free trade agreement takes effect. Because Cambodia is an ASEAN member, an upgraded trade agreement between ASEAN and external partners can affect trade opportunities in the region.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "cargo ship port",
-      "photo_tried": 5,
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1769837496184-32831581c55a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OHx8Y2FyZ28lMjBzaGlwJTIwcG9ydHxlbnwxfDB8fHwxNzk3MTE5NjEyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/container-ship-and-cranes-at-a-busy-shipping-port-oL3wEM0JEwQ?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Albert Stoynov",
-        "author_page": "https://unsplash.com/@albertstoynov?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "Container ship and cranes at a busy shipping port",
-        "kind": "topic",
-        "words": "cargo ship port",
-        "v": 5
-      },
-      "published": "2026-12-12T23:48:47+00:00"
     }
   ],
-  "new": 2
+  "new": 6
 }
