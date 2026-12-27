@@ -1826,3 +1826,13 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Fees and documents change (new fee list 28 April 2026): every card shows the date of the video, and the note on top says to ask the hall first.
 - New videos: workflow "Public service videos (reads only)" lists what YouTube has (about 2,700 of the 10,000 free units, at most once a day). Checked by titles and descriptions, not watched by Claude.
 - Khmer wording by Claude, Mak to check: «សេវាសាធារណៈ», the 5 group names, the note. Check: tools/local/check_public_service.py; tests/test_bayon.py.
+
+### 27 Dec 2026, 14:50 — Bayon: «បំណិនជីវិត / Life skills» public; «🔒 Skills» = Mak's review folder; more courses; songs and Cambodia (Mak)
+- Released: all skill videos and the suggestions he had seen (config `bayon: skills_released`), in the public tab «បំណិនជីវិត / Life skills», by subject. 3 left out: 1 joke video, 2 that YouTube no longer gives.
+- Everything found AFTER that waits in «🔒 Skills» (editors only) with «បង្ហាញ» / «លាក់». New videos of trusted (A) channels (Khan Academy, BBC, freeCodeCamp) go live by themselves, as before.
+- Every day by itself: 5 of 22 skill searches (they take turns: repairs, cooking, sewing, farming, money, CV, AI, Canva, Chinese, Korean…), YouTube's Cambodia music chart, 2 searches about Cambodia (travel, food, culture).
+- Songs and Cambodia videos ALWAYS wait for Mak. The tabs «ចម្រៀងខ្មែរ» and «អំពីកម្ពុជា» appear for readers when he has shown at least one. Not shown in 30 days = leaves the folder.
+  Left out: remixes, covers, AI songs, long mixes, titles in Thai/Chinese/Vietnamese…, border, politics, war, crime, nightlife (`trend_skip`). Songs are the exception to "Bayon = knowledge", Mak's wish.
+- Courses: 10 more from BBC Learning English and Khan Academy are public; 23 from teachers (mostly Khmer) wait in «🔒 Skills» (`course_review`). A course is shown or hidden as a whole.
+- Spelling: «បំណិន» (UNICEF Cambodia and ARDB write it so), Mak had typed «បំនិន»: told him.
+- docs/bayon-skills.json is gone; docs/bayon-life.json = videos (r = 1 waits), docs/bayon-courses.json = courses. Check: tools/local/check_skills.py; tests: test_release_review_and_trending.

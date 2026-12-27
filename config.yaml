@@ -623,10 +623,15 @@ bayon:
     # courses: auto = the channel's playlists whose title has a course word become courses (lessons in order)
     - {name: "ក្រសួងអប់រំ យុវជន និងកីឡា / MoEYS", handle: "@moeyscambodia", tier: B, lang: km, topic: skills, topics: [skills],
        only_topic_words: true, private: true, courses: auto, courses_max: 25}   # Mak 22 Dec: official Ministry channel (lessons, courses; also ceremonies → words decide)
-    - {name: "Khan Academy", handle: "@khanacademy", tier: A, lang: en, topic: skills, topics: [skills], private: true}
+    - {name: "Khan Academy", handle: "@khanacademy", tier: A, lang: en, topic: skills, topics: [skills], private: true,
+       course_playlists: [{id: PLSQl0a2vh4HC-daPugvP8kL_zuE3u_3Zr, title: "Middle school physics"}, {id: PLSQl0a2vh4HBnhjPgsJU2y1UhMwcYmb5u, title: "Middle school chemistry"},
+         {id: PLSQl0a2vh4HDZkLQGM2CJf4hhdUhktNHm, title: "Functions in Python"}, {id: PLSQl0a2vh4HBI82lVI6vlVaKFLASz3UeW, title: "Lists and strings in Python"}]}   # 27 Dec (Mak: more courses)
     - {name: "freeCodeCamp.org", handle: "@freecodecamp", tier: A, lang: en, topic: skills, topics: [skills], private: true}
     - {name: "GCFLearnFree.org", handle: "@gcflearnfree", tier: A, lang: en, topic: skills, topics: [skills], private: true}   # computer & phone basics
-    - {name: "BBC Learning English", handle: "@bbclearningenglish", tier: A, lang: en, topic: skills, topics: [skills], private: true}
+    - {name: "BBC Learning English", handle: "@bbclearningenglish", tier: A, lang: en, topic: skills, topics: [skills], private: true,
+       course_playlists: [{id: PLcetZ6gSk96_IQnT7zKUjp7GtQeeGDI1a, title: "Real Easy English"}, {id: PLcetZ6gSk96-XmVQ1xpU3ziEtQvczLpJt, title: "Easy English Conversations"},
+         {id: PLcetZ6gSk969aep15p9VBAwbitfMlsSH0, title: "Improve your English speaking"}, {id: PLcetZ6gSk96-PF8EvW5280NI79fUWilWD, title: "Learning English for Work"},
+         {id: PLcetZ6gSk96--2ELXoJeyafP6wg4n53uh, title: "Phrasal verbs with Georgie"}, {id: PLcetZ6gSk96_DQhz4aXs_nJTgNegwoTs9, title: "Better Speaking Podcast"}]}   # 27 Dec (Mak: more courses)
     - {name: "Kevin Stratvert", handle: "@KevinStratvert", tier: B, lang: en, topic: skills, topics: [skills], private: true}   # Excel, Word, Windows how-to
   # 22 Dec (Mak): words that make a video a SKILL (only for channels with `topics: [skills]`, and for YouTube's popular list)
   skills_words: [lesson, lessons, tutorial, course, how to, learn, learning, beginners, step by step, english, grammar, vocabulary,
@@ -640,12 +645,66 @@ bayon:
   courses_site_max: 60
   skills_library_max: 2500
   # a few YouTube searches a day (100 API units each; the free allowance is 10,000 a day) → suggestions for the editor
-  skills_search_max: 4
-  skills_search:
-    - {q: "មេរៀនភាសាអង់គ្លេស", lang: km}
-    - {q: "មេរៀន Excel ខ្មែរ", lang: km}
-    - {q: "បច្ចេកទេសកសិកម្ម", lang: km}
-    - {q: "រៀនកុំព្យូទ័រ ខ្មែរ", lang: km}
+  skills_search_max: 5        # a day; the list below takes turns (27 Dec)
+  skills_search:              # g = the group in «បំណិនជីវិត / Life skills»
+    - {q: "មេរៀនភាសាអង់គ្លេស", lang: km, g: english}
+    - {q: "មេរៀន Excel ខ្មែរ", lang: km, g: computer}
+    - {q: "បច្ចេកទេសកសិកម្ម", lang: km, g: farm}
+    - {q: "រៀនកុំព្យូទ័រ ខ្មែរ", lang: km, g: computer}
+    - {q: "រៀនជួសជុលម៉ូតូ", lang: km, g: home}
+    - {q: "រៀនជួសជុលទូរស័ព្ទ ខ្មែរ", lang: km, g: home}
+    - {q: "រៀនកាត់ដេរ ខ្មែរ", lang: km, g: home}
+    - {q: "របៀបធ្វើម្ហូបខ្មែរ", lang: km, g: home}
+    - {q: "របៀបធ្វើនំលក់", lang: km, g: home}
+    - {q: "រៀនតអគ្គិសនីក្នុងផ្ទះ", lang: km, g: home}
+    - {q: "បច្ចេកទេសចិញ្ចឹមមាន់ ខ្មែរ", lang: km, g: farm}
+    - {q: "បច្ចេកទេសដាំបន្លែ", lang: km, g: farm}
+    - {q: "របៀបសន្សំលុយ គ្រប់គ្រងលុយ", lang: km, g: work}
+    - {q: "សម្ភាសន៍ការងារ សរសេរ CV ខ្មែរ", lang: km, g: work}
+    - {q: "ចាប់ផ្តើមអាជីវកម្មតូច ខ្មែរ", lang: km, g: work}
+    - {q: "រៀនលក់អនឡាញ ខ្មែរ", lang: km, g: work}
+    - {q: "រៀនប្រើ ChatGPT AI ខ្មែរ", lang: km, g: computer}
+    - {q: "រៀនកាត់តវីដេអូ CapCut ខ្មែរ", lang: km, g: computer}
+    - {q: "រៀន Photoshop Canva ខ្មែរ", lang: km, g: computer}
+    - {q: "រៀនភាសាចិន ខ្មែរ", lang: km, g: language}
+    - {q: "រៀនភាសាកូរ៉េ ខ្មែរ", lang: km, g: language}
+    - {q: "រៀនភាសាជប៉ុន ខ្មែរ", lang: km, g: language}
+  skills_released: "2026-12-27T07:50:00+00:00"   # 27 Dec 14:50 (Mak): the skill videos and suggestions found until then are public; later ones wait for him
+  life_max: 300
+  # 27 Dec 14:50 (Mak): trending Khmer songs and videos about Cambodia → «🔒 Skills», always for his review first
+  trend_songs: true
+  trend_days: 30              # not shown by him within this many days = leaves the review list
+  cambodia_search_max: 2      # a day (100 units each), taking turns
+  cambodia_days: 45
+  cambodia_search: ["Cambodia travel", "Cambodia street food", "ទេសចរណ៍ កម្ពុជា", "Angkor Wat Siem Reap", "Cambodia province village life", "វប្បធម៌ខ្មែរ ប្រពៃណី"]
+  cambodia_words: [cambodia, cambodian, khmer, angkor, phnom penh, siem reap, battambang, kampot, kep, sihanoukville, mondulkiri, ratanakiri, កម្ពុជា, ខ្មែរ, អង្គរ, ភ្នំពេញ, សៀមរាប, បាត់ដំបង, កំពត]
+  trend_skip: [remix, cover, mashup, remake, nonstop, non stop, karaoke, collection, playlist, ai, "ai cover", reaction, lyrics video compilation, រីមិច, រីមិក្ស, លំនាំបទ, បទកំពុងល្បីក្នុង, ជម្រើសបទ, ប្រជុំបទ,
+    border, thai, thailand, siam, war, army, military, soldier, landmine, ព្រំដែន, ថៃ, សៀម, ទ័ព, ទាហាន, សង្គ្រាម, scam, casino, trafficking, prostitute, nightlife, "red light", girls, bar, killed, arrested, ishowspeed]
+  # 27 Dec: whole courses for Mak's review (shown to readers only after his «បង្ហាញ»)
+  course_review:
+    - {id: PL5pqnRXzxa776u7-AtrXbVpssO7qNWVnj, channel: "Rean Computer 101", title: "របៀបប្រើកុំព្យូទ័រដំបូង (Windows)"}
+    - {id: PLyA3fqcZyeNCAdoswCSE9U-qcOAA_6r4q, channel: "The CamTech", title: "កុំព្យូទ័រដំបូង — Basic Computer"}
+    - {id: PL5pqnRXzxa74WYD_PrloyQaikJJfafecr, channel: "Rean Computer 101", title: "រៀន Excel ថ្នាក់ដំបូង"}
+    - {id: PLyA3fqcZyeNDOEWgBtrsK-eVTqff_TT7W, channel: "The CamTech", title: "Advanced Excel Khmer"}
+    - {id: PLn204eW7ZlkUgfZ5qzy-kjWCGX8qTVXHD, channel: "Vuttha Computer Academy", title: "រៀន Microsoft Word ជាភាសាខ្មែរ"}
+    - {id: PL5pqnRXzxa74TfMNY8t7663-_FZdyAHIm, channel: "Rean Computer 101", title: "រៀន PowerPoint"}
+    - {id: PLn204eW7ZlkWDgBelUkh1azebORkYcaxw, channel: "Vuttha Computer Academy", title: "រៀន Google Sheets ជាភាសាខ្មែរ"}
+    - {id: PLyA3fqcZyeNBykG8mttxkOgyL8fTHMsOL, channel: "The CamTech", title: "រៀនជួសជុលកុំព្យូទ័រ"}
+    - {id: PLZztjUtOvoFPUBhWD6MEc0OshXcKCDHBd, channel: "VANNAK Designer", title: "CapCut Tutorial"}
+    - {id: PLgEYR4yuaufY9dup098Wi6_t4p-Udn7j-, channel: "English with Teacher Piset", title: "រៀនអង់គ្លេសពីកម្រិតដំបូង"}
+    - {id: PLOEr8aI8MhLokQtHXD1t3mrsuiktc8Jnw, channel: "Edniche Online English", title: "រៀនអានអង់គ្លេសកម្រិតដំបូង"}
+    - {id: PLOEr8aI8MhLqC2QJzZxnTZ_xCNdo1lpGe, channel: "Edniche Online English", title: "សន្ទនាអង់គ្លេសកម្រិតដំបូង"}
+    - {id: PLxencG2QWhJG4Eb13ODvbFtkkLuldX2aC, channel: "SCh Beginner", title: "English Conversation Khmer"}
+    - {id: PL24oSdFG9e5wSPy3Cw4fWzxqpDeImiRrb, channel: "Teacher Vorleak", title: "Job Interview — សម្ភាសន៍ការងារ"}
+    - {id: PLU552NhRxExcc_nO4Xw3OPI_mo_g7waf5, channel: "Sokhim Veth", title: "ការប្រឹក្សាពីអាជីព — Career Advice"}
+    - {id: PLU552NhRxExfrD2xEuVEr1vpkieg2HAl_, channel: "Sokhim Veth", title: "ច្បាប់ការងារ — Cambodian Labor Law"}
+    - {id: PLM0YFKvfEF3clMFzJyNLhGbSU1iVLYCov, channel: "ARDB Bank", title: "បំណិនហិរញ្ញវត្ថុ"}
+    - {id: PLCEYSFn0F8ZLdDS7fbw_3yeRlUMdG6BkQ, channel: "Business Cambodia", title: "Finance Tips"}
+    - {id: PLCEYSFn0F8ZKR8iDl0pMZzovOiTa21vr6, channel: "Business Cambodia", title: "Marketing Tips"}
+    - {id: PLM0YFKvfEF3euMI2tB8TRghHIM0JzqAFO, channel: "ARDB Bank", title: "កម្មវិធីបច្ចេកទេសដាំដុះ"}
+    - {id: PLM6U82Q4_qDhn1k1_BdDceo-9q45yRvgB, channel: "សារ ធូរ៉ា - Sa Thoura", title: "របរដាំដុះដំណាំ"}
+    - {id: PLM6U82Q4_qDh68_85zuWOB8O8-4-Hqc-r, channel: "សារ ធូរ៉ា - Sa Thoura", title: "របរចិញ្ចឹមសត្វ"}
+    - {id: PLlKpQrBME6xKJr2uf2UGcStf9EgNV-AUU, channel: "Kevin Stratvert", title: "CapCut Video Editing Course", lang: en}
   topic_words:
     space: [space, planet, nasa, moon, mars, galaxy, star, universe, earth, asteroid, telescope, ភពផែនដី, ភពក្រៅ, ភពព្រះ, អវកាស, ព្រះច័ន្ទ, ព្រះអង្គារ, ចក្រវាល, ផ្កាយ, ព្រះអាទិត្យ, គ្រាប់ផ្កាយ]   # not «ភព» alone: it is inside «ពិភពលោក»
     science: [science, physics, chemistry, biology, brain, body, ocean, climate, វិទ្យាសាស្ត្រ, រូបវិទ្យា, គីមី, ជីវវិទ្យា, ខួរក្បាល, រាងកាយ, មហាសមុទ្រ, អាកាសធាតុ]
@@ -662,7 +721,7 @@ bayon:
   ai_made_words: [ai generated, ai-generated, made with ai, created with ai, "#aiart", "#aianimation", ai animation, sora ai, midjourney]
   sport_news_words: [highlights, full match, live, vs, score, goal, ប្រកួត, ផ្ទាល់]
   news_words: [ការផ្សាយកម្មវិធីព័ត៌មាន, ព័ត៌មានពេលរាត្រី, ព័ត៌មានប្រចាំថ្ងៃ, គណបក្ស, សមាជិកបក្ស, បោះឆ្នោត, live, ផ្សាយផ្ទាល់, news, ប្រធានាធិបតី, នាយករដ្ឋមន្ត្រី, រដ្ឋមន្ត្រី, រដ្ឋាភិបាល, ក្រសួង, ធនាគារជាតិ, ប៉ូលិស, តុលាការ, យោធា, កងទ័ព, ព្រំដែន]   # only_topic_words channels
-  hide: []               # video ids to keep off Bayon
+  hide: [fH2YhDRMyHk]    # video ids to keep off Bayon (27 Dec: a joke video in the skills list)
 
 # ---------------------------------------------------------------------------------------------
 # 22 Dec 2026 (Mak): «សួរតាព្រហ្ម / Ask Taprom» — the AI information desk (PRIVATE: editors only first).

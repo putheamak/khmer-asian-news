@@ -457,7 +457,7 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   if (m === "GET" && p === "/api/mod/deals") return modDeals(env);
   if (m === "GET" && p === "/api/mod/counts") return modCounts(env);
   if (m === "GET" && p === "/api/mod/topics") return modTopicList(env);
-  if (m === "POST" && (mm = p.match(/^\/api\/bayon\/([\w-]{11})$/))) return bayonAction(req, env, me, mm[1]);
+  if (m === "POST" && (mm = p.match(/^\/api\/bayon\/([\w-]{11,48})$/))) return bayonAction(req, env, me, mm[1]);
   if (m === "POST" && (mm = p.match(/^\/api\/mod\/pages\/(\d+)$/))) return modPageAction(req, env, me, +mm[1]);
   if (m === "POST" && (mm = p.match(/^\/api\/mod\/(\d+)$/))) return moderate(req, env, +mm[1], me);
   if (m === "POST" && (mm = p.match(/^\/api\/mod\/comments\/(\d+)$/))) return moderateComment(req, env, +mm[1]);
@@ -2252,6 +2252,7 @@ async function shareInfo(req, env, id, en) {
     const by = await siteJSON(site, "bayon.json");
     let v = by && (by.videos || []).find(x => x.id === mm[1]);
     if (!v) v = (((await siteJSON(site, "bayon-public.json")) || {}).groups || []).flatMap(g => g.videos).find(x => x.id === mm[1]);      // 27 Dec: public service videos
+    if (!v) v = (((await siteJSON(site, "bayon-life.json")) || {}).videos || []).find(x => x.id === mm[1]);      // life skills, songs, Cambodia
     if (v) {
       info.title = clip(v.title, 150);
       info.desc = clip(en ? `Video by ${v.channel} · Bayon, a library of knowledge on Khmer-Asian News` : `វីដេអូរបស់ ${v.channel} · បណ្ណាល័យបាយ័ន លើ តាព្រហ្ម ខ្មែរ-អាស៊ី`, 220);

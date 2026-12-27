@@ -10,7 +10,8 @@ from khmerasian import bayon
 @pytest.fixture(autouse=True)
 def _no_network_no_real_files(tmp_path, monkeypatch):
     """22 Dec: the private Skills file goes to a temp folder, and the YouTube API is never called for real in tests."""
-    monkeypatch.setattr(bayon, "SKILLS_OUT", tmp_path / "skills.json")
+    monkeypatch.setattr(bayon, "LIFE_OUT", tmp_path / "life.json")
+    monkeypatch.setattr(bayon, "editor_choices", lambda: None)
     monkeypatch.setattr(bayon, "COURSES_OUT", tmp_path / "courses.json")
     def no_api(path, **q):
         raise RuntimeError("no network in tests")
@@ -173,23 +174,52 @@ def test_courses_searches_and_popular_are_private(tmp_path, monkeypatch):
     monkeypatch.setattr(bayon, "yt_api", api)
     lessons = feed({"id": "lesson00001", "title": "មេរៀនទី១"}, {"id": "lesson00002", "title": "មេរៀនទី២"}, {"id": "lesson00003", "title": "មេរៀនទី៣"})
     monkeypatch.setattr(bayon, "api_feed", lambda cid, pages=1, playlist=None: lessons if playlist else feed({"id": "nasa0000001", "title": "Webb telescope galaxy"}))
-    c = {"bayon": dict(cfg(), channels=[
+    c = {"bayon": dict(cfg(), course_review=[], trend_songs=False, cambodia_search=[], channels=[
         {"name": "NASA", "channel_id": "UCxxxxxxxxxxxxxxxxxxxxxx", "tier": "A", "lang": "en", "topic": "space"},
         {"name": "MoEYS", "channel_id": "UCmmmmmmmmmmmmmmmmmmmmmm", "tier": "B", "lang": "km", "topic": "skills", "topics": ["skills"],
          "only_topic_words": True, "private": True, "courses": "auto"}])}
     out = bayon.run(c, playable=lambda v: True, short=lambda v: False)
     assert [v["id"] for v in out["videos"]] == ["nasa0000001"]                 # the public file: unchanged
-    sk = json.loads((tmp_path / "skills.json").read_text())
+    sk = json.loads((tmp_path / "courses.json").read_text())
     assert [x["id"] for x in sk["courses"]] == ["PLcourse01"]                    # ceremonies are not a course
     assert [l["id"] for l in sk["courses"][0]["lessons"]] == ["lesson00001", "lesson00002", "lesson00003"]   # in order
-    pub = json.loads((tmp_path / "courses.json").read_text())                  # 22 Dec 20:25: courses public, nothing else
-    assert set(pub) == {"updated", "courses"} and pub["courses"] == sk["courses"]
-    assert {v["id"] for v in sk["suggest"]} == {"srch0000001", "pop00000001"}
-    assert [v["id"] for v in sk["watching"]["videos"]] == ["pop00000003"]       # the music video is dropped entirely
+    assert set(sk) == {"updated", "courses"}
+    life = json.loads((tmp_path / "life.json").read_text())
+    assert {v["id"]: v.get("r") for v in life["videos"]} == {"srch0000001": 1, "pop00000001": 1}      # found after the release: waits for Mak
+    assert [v["id"] for v in life["watching"]["videos"]] == ["pop00000003"]
     # same day again: no second search / popular / courses call (API allowance)
     n = len(calls)
     bayon.run(c, playable=lambda v: True, short=lambda v: False)
     assert len(calls) == n
+
+
+def test_release_review_and_trending(tmp_path, monkeypatch):
+    """27 Dec 14:50 (Mak): what he saw is public; new finds, songs, Cambodia videos and teachers' courses wait (r = 1); remixes, covers, Thai titles never come in."""
+    monkeypatch.setattr(bayon, "OUT", tmp_path / "o.json"); monkeypatch.setattr(bayon, "STATE", tmp_path / "s.json"); monkeypatch.setenv("YOUTUBE_API_KEY", "x")
+    base = {"tier": "B", "lang": "km", "priv": True, "found": "search", "q": "x", "topic": "skills", "pl_topic": "skills", "channel": "T", "cid": "UCt", "published": "2026-12-01T00:00:00Z"}
+    old = dict(base, id="seen0000001", title="រៀន Excel &#39;101&#39;", added="2026-12-20T00:00:00+00:00", secs=600, likes=1); gone = dict(old, id="gone0000001"); gone.pop("secs"); joke = dict(old, id="joke0000001")
+    (tmp_path / "s.json").write_text(json.dumps({"videos": {v["id"]: v for v in (old, gone, joke)}, "channels": {}}), encoding="utf-8")
+    monkeypatch.setattr(bayon, "api_details", lambda ids: {i: {"secs": 240, "kids": False, "embed": True, "views": 5, "likes": 1} for i in ids if i != "gone0000001"})
+    monkeypatch.setattr(bayon, "api_feed", lambda cid, pages=1, playlist=None: feed(*[{"id": f"teach00000{i}", "title": f"មេរៀនទី {i}"} for i in (1, 2, 3)]))
+    sn = lambda t, ch="Noly Records", d="": {"title": t, "channelTitle": ch, "description": d, "channelId": "UCs", "publishedAt": "2026-12-20T00:00:00Z"}
+
+    def api(path, **q):
+        if q.get("chart") and q.get("videoCategoryId") == "10":
+            return {"items": [{"id": i, "snippet": x, "contentDetails": {"duration": dur}, "statistics": {"viewCount": "9"}} for i, x, dur in (
+                ("song0000001", sn("Noly Records - ខ្លាច [Official Music Video]"), "PT4M"), ("song0000002", sn("បទល្បី Remix 2026"), "PT4M"), ("song0000003", sn("怎麼一晃眼"), "PT4M"),
+                ("song0000004", sn("ប្រជុំបទ"), "PT1H4M"), ("song0000005", sn("CRY 4 WHAT", "Tep Piseth", "ចម្រៀងថ្មី"), "PT3M"), ("song0000006", sn("Foreign pop"), "PT3M"))]}
+        if path == "search":
+            return {"items": [{"id": {"videoId": i}, "snippet": x} for i, x in (("camb0000001", sn("Street food in Phnom Penh", "Food tour")), ("camb0000002", sn("Cambodia Thailand border news")), ("camb0000003", sn("กัมพูชา Cambodia")),
+                                                                                   ("camb0000004", sn("How Spain changed food")))]}
+        return {"items": []}
+    monkeypatch.setattr(bayon, "yt_api", api)
+    c = {"bayon": dict(cfg(), channels=[], hide=["joke0000001"], skills_search=[], skills_released="2026-12-27T00:00:00+00:00", trend_songs=True, cambodia_search=["Cambodia travel"], course_review=[{"id": "PLteach", "channel": "Teacher", "title": "Excel"}])}
+    bayon.run(c, playable=lambda v: True, short=lambda v: False)
+    v = {x["id"]: x for x in json.loads((tmp_path / "life.json").read_text(encoding="utf-8"))["videos"]}
+    assert {k: x.get("r") for k, x in v.items()} == {"seen0000001": None, "song0000001": 1, "song0000005": 1, "camb0000001": 1}
+    assert v["seen0000001"]["title"] == "រៀន Excel '101'" and v["song0000001"]["topic"] == "songs" and v["song0000001"]["handle"] == "channel/UCs"
+    k = json.loads((tmp_path / "courses.json").read_text(encoding="utf-8"))["courses"]
+    assert [(x["id"], x["r"], x["title"], len(x["lessons"])) for x in k] == [("PLteach", 1, "Excel", 3)]
 
 
 def test_likes_count_as_useful():
