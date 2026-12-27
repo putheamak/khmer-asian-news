@@ -43,6 +43,7 @@ def main() -> None:
     w.add_argument("--films", action="store_true", help="only print the films the cinema can choose from")
     b = sub.add_parser("bayon")
     b.add_argument("--check", action="store_true", help="only show which channels are found")
+    b.add_argument("--public", action="store_true", help="only refresh the public service videos (public_service.yaml)")
     sub.add_parser("asklib", help="re-read the official pages of the «សួរតាព្រហ្ម» library")
     o = sub.add_parser("officewatch", help="passport / visa / fee news of government offices → the editor's Telegram")
     o.add_argument("--daily", action="store_true", help="do nothing if it already ran today")
@@ -75,7 +76,13 @@ def main() -> None:
         watch_run(load_config(), send=not a.no_send)
     elif a.cmd == "bayon":
         from . import bayon
-        print(bayon.check(load_config())) if a.check else bayon.run(load_config())
+        if a.check:
+            print(bayon.check(load_config()))
+        elif a.public:
+            print(bayon.public_service(), "public service videos")
+        else:
+            bayon.public_service()
+            bayon.run(load_config())
     elif a.cmd == "asklib":
         from . import asklib
         asklib.run(load_config())

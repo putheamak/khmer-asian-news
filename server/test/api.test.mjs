@@ -1332,7 +1332,10 @@ test("Ask: district governors of the whole country", async () => {
   const a = await ask("តើអភិបាលស្រុកបាទីឈ្មោះអ្វី?"); assert.equal(a.covered, true, JSON.stringify(a)); assert.match(a.answer, /សាយ វណ្ណៈ \[1\]/); assert.match(a.answer, /ព័ត៌មានថ្ងៃទី/); assert.equal(a.model, "");
   const b = await ask("អភិបាលក្រុងសំរោងជានរណា?"), c = await ask("អភិបាលស្រុកសំរោងជានរណា?"); assert.match(b.answer, /ឧត្ដរមានជ័យ/); assert.match(c.answer, /តាកែវ/); assert.notEqual(b.answer, c.answer);      // same name, two places
   const d = await ask("Who is the governor of Siem Reap city?"), e = await ask("Who is the governor of Siem Reap?"); assert.match(d.answer, /Siem Reap city/); assert.match(e.answer, /Prak Sophoan/);
-  const f = await ask("បញ្ជីអភិបាលខណ្ឌទាំង១៤ ក្នុងភ្នំពេញ"); assert.match(f.answer, /១៤ ក្នុងចំណោម ១៤/);
+  const f = await ask("បញ្ជីអភិបាលខណ្ឌទាំង១៤ ក្នុងភ្នំពេញ"); assert.match(f.answer, /១៤ ក្នុងចំណោម ១៤/); assert.match(f.answer, /កៀង ល័ក្ស \[1\]/); assert.equal(f.sources.length, 14);
+  // 27 Dec (Mak): the missing names are shown as N/A; every name has its own source; no page of its own
+  const k = await ask("បញ្ជីអភិបាលស្រុកក្នុងខេត្តពោធិ៍សាត់"); assert.match(k.answer, /ធាង ឡេង \[\d\]/); assert.match(k.answer, /N\/A \(មិនទាន់រកឃើញ\)/); assert.doesNotMatch(JSON.stringify(k), /district-governors/);
+  const l = await ask("ស្រុកណាខ្លះមិនទាន់មានឈ្មោះអភិបាល?"); assert.match(l.answer, /១២៩ ក្នុងចំណោម ២១០/); assert.match(l.answer, /នៅខ្វះ ៨១/); assert.equal(l.model, "");
   const g = await ask("អភិបាលរងស្រុកបាទីឈ្មោះអ្វី?"); assert.doesNotMatch(g.answer || "", /សាយ វណ្ណៈ/);
   const h = await ask("សាលាស្រុកល្វាឯមនៅឯណា?"); assert.match(h.map, /11\.49751/); assert.equal(h.sources[0].kind, "osm");
 });

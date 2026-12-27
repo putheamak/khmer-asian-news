@@ -1812,3 +1812,17 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Backup model is gemini-3.8-flash (2.5 Flash is retired). It is free on Ask's free key; on the radar's paid key it costs the same as 3.6 Flash ($1.50/$7.50 from 1 January) and is
   used only when 3.6 does not answer. Ask stays on the free key only, until there is a sponsor.
 - Tests: tests/test_flex.py.
+
+### 27 Dec 2026, 13:59 — District governors: in Ask only; N/A shown; four names confirmed (Mak)
+- The list of governors of cities, districts and khans lives in Ask Taprom ONLY. There is NO page of its own (the draft guide page is removed). Every name shows its own dated source in the answer.
+- A missing name is shown and highlighted as «N/A (មិនទាន់រកឃើញ)». Questions: «បញ្ជីអភិបាលស្រុកក្នុងខេត្ត…» (one province), «ស្រុកណាខ្លះមិនទាន់មានឈ្មោះអភិបាល?» (whole country, 81 missing).
+- Confirmed by Mak, never change to another spelling: ខណ្ឌចំការមន កៀង ល័ក្ស · ស្រុកវាលវែង ធាង ឡេង · ស្រុកស្អាង ជឺ សុងហៃ · ក្រុងរុនតាឯកតេជោសែន អ៊ឹង សោភ័ណ. Google's AI gave wrong names for two of them.
+- Mak will look for the missing names himself: put them in `ask_offices.yaml` (with source and date if he has them), then `python3 tools/build_district_governors.py`.
+
+### 27 Dec 2026, 13:59 — Bayon: tab «សេវាសាធារណៈ / Public service» next to Courses (Mak)
+- YouTube videos about the One Window Service, for every reader. List: `public_service.yaml` (5 groups: documents, how to apply, how to pay, what it is, inside the offices), chosen by hand;
+  `python -m khmerasian bayon --public` → docs/bayon-public.json, also at every Bayon and radar run. A removed or blocked video leaves by itself.
+- Never add a whole channel: one provincial office's channel is mostly old pop songs. Left out: ceremonies, speeches, songs, AI-voice copies, the same video put up again.
+- Fees and documents change (new fee list 28 April 2026): every card shows the date of the video, and the note on top says to ask the hall first.
+- New videos: workflow "Public service videos (reads only)" lists what YouTube has (about 2,700 of the 10,000 free units, at most once a day). Checked by titles and descriptions, not watched by Claude.
+- Khmer wording by Claude, Mak to check: «សេវាសាធារណៈ», the 5 group names, the note. Check: tools/local/check_public_service.py; tests/test_bayon.py.

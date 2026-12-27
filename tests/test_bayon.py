@@ -197,3 +197,22 @@ def test_likes_count_as_useful():
     now = dt.datetime(2026, 12, 22, tzinfo=dt.timezone.utc)
     base = {"tier": "A", "lang": "en", "views": 10000, "published": "2026-11-22T00:00:00+00:00"}
     assert bayon.score(dict(base, likes=400), now) > bayon.score(dict(base, likes=10), now)
+
+
+def test_public_service_videos(tmp_path, monkeypatch):
+    """27 Dec (Mak): «សេវាសាធារណៈ» = the hand-picked list only; a removed, blocked or children's video leaves; no answer from YouTube = the file stays."""
+    import json
+    (tmp_path / "l.yaml").write_text('groups:\n - {key: docs, km: "ឯកសារ", en: "Documents", videos: [aaaaaaaaaaa, -bbbbbbbbbb, ccccccccccc, ddddddddddd, {id: eeeeeeeeeee, lang: en}]}\n', encoding="utf-8")
+    monkeypatch.setattr(bayon, "PUBLIC_LIST", tmp_path / "l.yaml"); monkeypatch.setattr(bayon, "PUBLIC_OUT", tmp_path / "o.json")
+
+    def item(i, **st):
+        return {"id": i, "snippet": {"title": "T " + i, "channelTitle": "C", "channelId": "UCx", "publishedAt": "2026-10-30T01:00:00Z"}, "contentDetails": {"duration": "PT1M25S", **st.pop("cd", {})},
+                "status": {"embeddable": True, "privacyStatus": "public", **st}, "statistics": {"viewCount": "20"}}
+    items = [item("aaaaaaaaaaa"), item("-bbbbbbbbbb", embeddable=False), item("ccccccccccc", cd={"regionRestriction": {"blocked": ["KH"]}}), item("eeeeeeeeeee")]      # d = removed
+    assert bayon.public_service(lambda *a, **k: {"items": items}, short=lambda i: False) == 2
+    v = json.loads((tmp_path / "o.json").read_text(encoding="utf-8"))["groups"][0]["videos"]
+    assert [x["id"] for x in v] == ["aaaaaaaaaaa", "eeeeeeeeeee"] and v[0]["secs"] == 85 and v[0]["published"] == "2026-10-30" and [x["lang"] for x in v] == ["km", "en"]
+
+    def down(*a, **k):
+        raise OSError("503")
+    assert bayon.public_service(down) == 0 and "aaaaaaaaaaa" in (tmp_path / "o.json").read_text(encoding="utf-8")

@@ -74,6 +74,7 @@ governors:
 # 26 Dec 23:33 (Mak: "we need all nationwide list", no deputies): governors of cities (ក្រុង), districts (ស្រុក) and the other 6 khans. Every name was read in the page with the
 # words "<name> governor of <district>" on the date given; after a reshuffle the newest story counts. NOT found yet = not in the list (Ask then says "not confirmed").
 # Read again every 3 months: workflow "Free web search for Ask", which = ask_districts, range = papers2 (free) or papers3 (1 search each). Then tools/build_district_governors.py.
+# 27 Dec 13:59: Mak confirmed four spellings; do not change them to another newspaper's: 1201 កៀង ល័ក្ស, 1506 ធាង ឡេង, 0810 ជឺ សុងហៃ, 1715 អ៊ឹង សោភ័ណ. (Google's AI gave wrong names.)
 # district code | name km | name en | M/F | date of the page | page
 district_governors:
   - "0102|កែវ តារារស្មី||M|2026-09-10|https://sppthmey.com.kh/archives/90018"

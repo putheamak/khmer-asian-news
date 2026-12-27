@@ -124,21 +124,31 @@ export function askFacts(data, q, before, km) {
 const kindOf = (data, c) => (String(c).length === 4 && String(c).startsWith("12") ? 2 : (data.K || []).includes(c) ? 1 : 0), KIND = [["ស្រុក", "district"], ["ក្រុង", "city"], ["ខណ្ឌ", "khan"]];
 const dName = (data, d, km) => { const k = kindOf(data, d.c); return km ? KIND[k][0] + d.km : k === 2 ? "Khan " + d.en : d.en + (k ? " city" : " district"); };
 const pName = (P, km) => (km ? (P.c === "12" ? "រាជធានី" : "ខេត្ត") + P.km : P.en + (P.c === "12" ? "" : " province"));
-const LISTPAGE = "https://taprom.com/guide/district-governors/";
+const NA_KM = "N/A (មិនទាន់រកឃើញ)", NA_EN = "N/A (not found yet)";     // 27 Dec (Mak): the missing names are shown and highlighted (docs/ask paints "N/A")
+// 27 Dec: "which districts have no governor's name yet?" / "all district governors of the country": one line per province, the missing ones by name
+function nationwide(data, km) {
+  const L = data.P.map((P) => { const D = data.D.filter((d) => prov(data, d.c) === P); return { P, D, no: D.filter((d) => !data.G[d.c]) }; }), n = data.D.filter((d) => data.G[d.c]).length;
+  return { text: (km ? `អភិបាលក្រុង ស្រុក ខណ្ឌ ទូទាំងប្រទេស៖ មានឈ្មោះ ${kd(n)} ក្នុងចំណោម ${kd(data.D.length)} [1]។ នៅខ្វះ ${kd(data.D.length - n)}៖\n` : `Governors of cities, districts and khans: ${n} of ${data.D.length} names found [1]. Still missing: ${data.D.length - n}\n`)
+    + L.filter((x) => x.no.length).map((x) => `- ${pName(x.P, km)} (${km ? kd(x.D.length - x.no.length) + "/" + kd(x.D.length) : x.D.length - x.no.length + "/" + x.D.length}): N/A ${x.no.map((d) => dName(data, d, km)).join(", ")}`).join("\n")
+    + (km ? "\nដើម្បីមើលឈ្មោះ សូមសួរតាមខេត្ត ឧទាហរណ៍៖ «បញ្ជីអភិបាលស្រុកក្នុងខេត្តតាកែវ»។" : "\nTo see the names, ask by province: “List of all district governors in Takeo”."),
+    sources: [{ name: km ? "បញ្ជីឈ្មោះភូមិ ឃុំ ស្រុក ខេត្ត (NCDD)" : "Cambodia gazetteer (NCDD): provinces, districts, communes", url: data.source, checked: data.checked, kind: "place", text: "" }],
+    next: km ? ["បញ្ជីអភិបាលខណ្ឌក្នុងរាជធានីភ្នំពេញ", "បញ្ជីអភិបាលស្រុកក្នុងខេត្តតាកែវ"] : ["List of all khan governors in Phnom Penh", "List of all district governors in Takeo"] };
+}
 function districtGovernor(data, q, before, km, local) {
   if (!data.G || /អភិបាលរង|អនុប្រធាន|\b(deputy|deputies|vice)\b/i.test(q)) return null;
   const low = q.toLowerCase().replace(/\b(city|town|municipality)\b/g, "krong").replace(/poi ?pet/g, "paoy paet").replace(/sisophon|serey sophorn/g, "serei saophoan").replace(/ta ?khmao/g, "ta khmau").replace(/sihanouk ?ville/g, "krong preah sihanouk").replace(/kampong som\b/g, "kampong soam"), day = (s) => (km ? kd(s.split("-").reverse().join("/")) : s), of = (P) => data.D.filter((d) => prov(data, d.c) === P);
   let p = askPlace(data, low) || (local ? askPlace(data, before) : null);
   // "Who is the governor of Poipet?": a district's name without the word district
   if (!local && p?.lv !== "D") { const t = norm(q), d = data.D.filter((d) => (d.km.length > 3 && t.includes(norm(d.km))) || (d.en.length > 4 && low.includes(d.en.toLowerCase()))).filter((d) => !data.P.some((P) => norm(P.km) === norm(d.km) || P.en.toLowerCase() === d.en.toLowerCase())).sort((a, b) => b.km.length - a.km.length)[0]; p = d ? { lv: "D", x: d } : null; }
+  if (!p && local && (LIST.test(q) || /ទាំងអស់|ទូទាំង|បញ្ជី|\ball\b/i.test(q))) return nationwide(data, km);
   if (!p || p.lv === "C") return null;
   if (p.lv === "P") {                                                              // all governors of one province's districts
     if (!local || !(LIST.test(q) || /ទាំងអស់|ទាំង ?[០-៩\d]|បញ្ជី|\ball\b/i.test(q))) return null;
     const L = of(p.x), have = L.filter((d) => data.G[d.c]), no = L.filter((d) => !data.G[d.c]); if (!have.length) return null;
-    return { text: (km ? `អភិបាល${p.x.c === "12" ? "ខណ្ឌ" : "ក្រុង ស្រុក"} ក្នុង${pName(p.x, 1)}៖ មានឈ្មោះ ${kd(have.length)} ក្នុងចំណោម ${kd(L.length)} [1]\n` : `Governors in ${pName(p.x)}: ${have.length} of ${L.length} names found [1]\n`)
-      + have.map((d) => { const g = data.G[d.c]; return km ? `- ${dName(data, d, 1)}៖ ${g[1] === "F" ? "លោកស្រី" : "លោក"} ${g[0]} (ព័ត៌មាន ${day(g[2])})` : `- ${dName(data, d)}: ${g[0]} (news of ${g[2]})`; }).join("\n")
-      + (no.length ? (km ? `\nមិនទាន់រកឃើញឈ្មោះដែលមានប្រភព៖ ${no.map((d) => dName(data, d, 1)).join(", ")}។` : `\nNo name with a source yet: ${no.map((d) => dName(data, d)).join(", ")}.`) : "") + (km ? "\nតំណែងអាចផ្លាស់ប្តូរ។" : "\nOffices can change."),
-      sources: [{ name: km ? "តាព្រហ្ម · បញ្ជីអភិបាលក្រុង ស្រុក ខណ្ឌ (មានប្រភពនៅក្រោមឈ្មោះនីមួយៗ)" : "Taprom · governors of cities, districts and khans (a source under each name)", url: LISTPAGE, checked: data.checked, kind: "press", text: "" }] };
+    const sources = have.map((d) => ({ ...officeSource({ url: data.G[d.c][3], km: "អភិបាល" + dName(data, d, 1) }, { checked: data.G[d.c][2] }) }));      // 27 Dec (Mak): no page of its own: every name carries its own source here
+    return { text: (km ? `អភិបាល${p.x.c === "12" ? "ខណ្ឌ" : "ក្រុង ស្រុក"} ក្នុង${pName(p.x, 1)}៖ មានឈ្មោះ ${kd(have.length)} ក្នុងចំណោម ${kd(L.length)}\n` : `Governors in ${pName(p.x)}: ${have.length} of ${L.length} names found\n`)
+      + L.map((d) => { const g = data.G[d.c], n = have.indexOf(d) + 1; return !g ? `- ${dName(data, d, km)}${km ? "៖" : ":"} ${km ? NA_KM : NA_EN}` : km ? `- ${dName(data, d, 1)}៖ ${g[1] === "F" ? "លោកស្រី" : "លោក"} ${g[0]} [${n}]` : `- ${dName(data, d)}: ${g[0]} [${n}]`; }).join("\n")
+      + (km ? "\nថ្ងៃនៃព័ត៌មាននីមួយៗ មាននៅក្រោម។ តំណែងអាចផ្លាស់ប្តូរ។" : "\nThe date of each source is below. Offices can change."), sources };
   }
   // the same name twice (ស្រុកសំរោង in Takeo, ក្រុងសំរោង in Oddar Meanchey; Kampot, Svay Rieng…): the word ក្រុង/ស្រុក or the province decides, else both
   let S = data.D.filter((d) => norm(d.km) === norm(p.x.km)); const t = norm(q);

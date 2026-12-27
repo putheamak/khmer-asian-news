@@ -1,0 +1,57 @@
+# 27 Dec 2026 (Mak): Bayon → «សេវាសាធារណៈ / Public service», next to Courses: YouTube videos about the One Window Service (ច្រកចេញចូលតែមួយ).
+# Chosen by hand from a search of 424 videos (workflow "Public service videos (reads only)"): the offices' own how-to videos first, then banks, broadcasters and NGOs.
+# Left out: ceremonies and speeches, songs, AI-voice copies, exam lessons, the same video put up again by another province. One channel of an office is full of old pop songs,
+# so a channel is never added as a whole. Title, length, views and date come from YouTube at every Bayon run; a removed or blocked video leaves by itself.
+# To add a video: its id (the 11 letters after v= or shorts/) under a group.
+groups:
+  - key: docs
+    km: "ត្រូវការឯកសារអ្វីខ្លះ?"
+    en: "What do I need to bring?"
+    videos:
+      - TiDr5KU_r14      # Kandal: opening a low-risk workshop
+      - -oYMq9eAJag      # Kandal: construction permit, documents
+      - t3Taa4uILqs      # Kandal: buying or selling land, transfer of ownership
+      - xwD2e45vjpE      # Kandal: tourism business licence
+      - 7hnhKPenBRM      # Kandal: shop for fertiliser and farm chemicals
+      - dR2w_G-t1J0      # Kandal: culture and fine arts
+      - nvoZVTpnCjg      # Kandal: advertising signs
+      - 43UwBbCvA7k      # Preah Sihanouk: aquaculture
+  - key: online
+    km: "របៀបស្នើសុំសេវា"
+    en: "How to apply"
+    videos:
+      - P81QyyYOrfI      # Kampong Cham city: how to ask for a service at the office (Dec 2026)
+      - RqAruimYv_o      # OWSO: make an online account (city, district, khan)
+      - cDA_9v7h5jo      # OWSO: ask for a personal service online (city, district, khan)
+      - Pzfwemrp2S8      # OWSO: ask online (capital and provinces)
+      - Osc8Y6vbdak      # OWSO: online, at any time
+      - uwV5oaPVnII      # Kandal: the mobile app
+      - 70iSW6RKB2w      # ABA Bank: from ABA Mobile (sent by Mak)
+      - gO2URJU3IWc      # Kampot: from the ACLEDA app
+      - JGq55iyvVE4      # Preah Sihanouk: tourism services online
+  - key: pay
+    km: "របៀបបង់កម្រៃសេវា"
+    en: "How to pay the fee"
+    videos:
+      - uNnpKkDNedQ      # ABA Bank: scan the QR at any office
+      - ohlo_-WQZUc      # ACLEDA Bank
+      - NSBPRdxYI20      # OWSO: the payment machine in the hall
+  - key: about
+    km: "ស្វែងយល់អំពីច្រកចេញចូលតែមួយ"
+    en: "What is the One Window Service?"
+    videos:
+      - M95xYArAQMo      # Open Development Cambodia (English subtitles)
+      - VDzKEif_FHY      # Klahan9
+      - TznWKRfoTCw      # Preah Sihanouk: about the services
+      - {id: 0QBDeHAacco, lang: en}   # KAS: 3 Minutes in Cambodia
+      - QseiKdB50mI      # OWSO: the Citizens' Office
+      - vedxtZD7ipU      # OWSO: how the Citizens' Office takes complaints
+      - gCHKkY1vdp4      # OWSO: documentary, 2015
+  - key: halls
+    km: "មើលការិយាល័យជាក់ស្តែង"
+    en: "Inside the offices"
+    videos:
+      - pVxATtO_Fgk      # Kien Svay
+      - A0zJLGlOZBU      # BTV: Sen Sok
+      - Exlp_MIPXmA      # BTV: Chbar Ampov
+      - tFGnYvSrlMw      # BTV: 7 Makara

@@ -30,6 +30,8 @@ OUT = ROOT / "docs" / "bayon.json"
 SKILLS_OUT = ROOT / "docs" / "bayon-skills.json"
 COURSES_OUT = ROOT / "docs" / "bayon-courses.json"   # 22 Dec 20:25: courses are PUBLIC (Mak)   # 22 Dec (Mak): Skills, courses, suggestions — PRIVATE (editor) first
 STATE = ROOT / "data" / "bayon.json"
+PUBLIC_LIST = ROOT / "public_service.yaml"            # 27 Dec (Mak): «សេវាសាធារណៈ / Public service», chosen by hand
+PUBLIC_OUT = ROOT / "docs" / "bayon-public.json"
 TOPICS = ("science", "space", "history", "economy", "tech", "discovery", "health", "sport")
 
 
@@ -539,6 +541,55 @@ def write_skills(state: dict, cfg: dict, now: datetime, fields: tuple) -> None:
     SKILLS_OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     # 22 Dec 20:25 (Mak: "go ahead with courses"): the COURSES are public — readers get only them, in their own file
     COURSES_OUT.write_text(json.dumps({"updated": out["updated"], "courses": out["courses"]}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+def public_service(api=None, short=None) -> int:
+    """27 Dec (Mak): docs/bayon-public.json = the videos of public_service.yaml with YouTube's own title, length, date and views. A video that is
+    removed, private, not embeddable, blocked in Cambodia or for children leaves by itself. If YouTube does not answer, the file stays as it is."""
+    import yaml
+    groups = yaml.safe_load(PUBLIC_LIST.read_text(encoding="utf-8"))["groups"]
+    want = [v if isinstance(v, dict) else {"id": v} for g in groups for v in g["videos"]]
+    try:
+        old = {v["id"]: v for g in json.loads(PUBLIC_OUT.read_text(encoding="utf-8"))["groups"] for v in g["videos"]}
+    except Exception:  # noqa: BLE001
+        old = {}
+    if api is None and not os.environ.get("YOUTUBE_API_KEY"):
+        return 0
+    got = {}
+    try:
+        for i in range(0, len(want), 50):
+            for it in (api or yt_api)("videos", part="snippet,contentDetails,status,statistics", id=",".join(v["id"] for v in want[i:i + 50])).get("items") or []:
+                got[it["id"]] = it
+    except Exception as e:  # noqa: BLE001
+        log.warning("Public service videos: YouTube did not answer: %s", e)
+        return 0
+    if not got:
+        return 0
+    out, n = [], 0
+    for g in groups:
+        vids = []
+        for w in g["videos"]:
+            w = w if isinstance(w, dict) else {"id": w}
+            it = got.get(w["id"]) or {}
+            st, cd, sn = it.get("status") or {}, it.get("contentDetails") or {}, it.get("snippet") or {}
+            region = cd.get("regionRestriction") or {}
+            if not it or not st.get("embeddable", True) or st.get("privacyStatus") != "public" or st.get("madeForKids") or "KH" in region.get("blocked", []) \
+                    or ("allowed" in region and "KH" not in region["allowed"]):
+                log.warning("Public service video left out (removed or cannot play here): %s", w["id"])
+                continue
+            m = re.match(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", cd.get("duration", ""))
+            sh = old.get(w["id"], {}).get("short")
+            if sh is None:
+                sh = (short or is_short)(w["id"])
+            vids.append({"id": w["id"], "title": re.sub("[\u200b\u200c\u200d]|\\s+$", "", sn.get("title", ""))[:200], "channel": sn.get("channelTitle", ""), "handle": "channel/" + sn.get("channelId", ""),
+                         "tier": "A", "lang": w.get("lang", "km"), "topic": "public", "published": sn.get("publishedAt", "")[:10],
+                         "views": int((it.get("statistics") or {}).get("viewCount") or 0), "secs": sum(int(x or 0) * k for x, k in zip(m.groups(), (86400, 3600, 60, 1))) if m else 0, "short": bool(sh)})
+        n += len(vids)
+        if vids:
+            out.append({"key": g["key"], "km": g["km"], "en": g["en"], "videos": vids})
+    PUBLIC_OUT.write_text(json.dumps({"updated": _now().isoformat(timespec="seconds"), "groups": out}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    log.info("Public service: %d of %d videos on the site", n, len(want))
+    return n
 
 
 def check(cfg_all: dict) -> str:

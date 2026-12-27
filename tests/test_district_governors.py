@@ -14,6 +14,8 @@ def test_places_json_is_built_from_the_yaml(monkeypatch):
     assert sum(c.startswith("12") and len(c) == 4 for c in p["G"]) == 14
 
 
-def test_the_page_gives_the_same_numbers():
-    n = len(json.loads((ROOT / "docs/ask-places.json").read_text(encoding="utf-8"))["G"]); g = (ROOT / "guides.yaml").read_text(encoding="utf-8")
-    assert f"names of {n} governors" in g
+def test_no_page_of_its_own_and_mak_confirmed_names():
+    """27 Dec 13:59 (Mak): the list lives in Ask only; four spellings are his."""
+    assert "district-governors" not in (ROOT / "guides.yaml").read_text(encoding="utf-8") and not (ROOT / "docs/guide/district-governors").exists()
+    g = json.loads((ROOT / "docs/ask-places.json").read_text(encoding="utf-8"))["G"]
+    assert [g[c][0] for c in ("1201", "1506", "810", "1715")] == ["កៀង ល័ក្ស", "ធាង ឡេង", "ជឺ សុងហៃ", "អ៊ឹង សោភ័ណ"]

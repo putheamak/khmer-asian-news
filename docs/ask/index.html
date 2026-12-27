@@ -35,6 +35,7 @@ main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12p
 .srcs{display:flex;flex-direction:column;gap:6px;margin-top:8px;white-space:normal}
 .src{display:block;font-size:13px;background:var(--blue2);border-radius:10px;padding:6px 10px;text-decoration:none;color:var(--blue)}
 .src small{display:block;color:var(--mute)}
+.na{background:#ffe08a;color:#4a3300;border-radius:5px;padding:0 5px;font-weight:600}
 .tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-bottom:4px}
 .tag.ok{background:#e3f5ea;color:var(--green)}.tag.no{background:#fff1d6;color:#8a5a00}.tag.gen{background:#fde8ec;color:#b3132b}
 .bot.gen{border-color:#f3b4bf}.bot.web{border-color:#e9cf8f}.tag.web{background:#fff3d6;color:#7a5200}.gnote{display:block;margin-top:8px;font-size:12px;color:var(--mute)}
@@ -114,7 +115,7 @@ function paint(wait,r){
   // 25 Dec: chat (greeting, writing, translating) needs no label; when the AI service is down, say that and offer the same question again
   if(r.failed){wait.className="msg bot no";wait.innerHTML=`<div>${esc(r.answer)}</div><div class="nx"><button type="button">${esc(r.q||"")}</button></div>`;return}
   if(r.chat)wait.className="msg bot";if(r.web)wait.className="msg bot web";
-  wait.innerHTML=(r.chat?"":`<span class="tag ${r.web?"web":r.covered&&!wait.dataset.draft?"ok":r.covered||r.general?"gen":"no"}">${r.web?"ពីវេប · យើងខ្ញុំមិនបានពិនិត្យទេ":r.covered&&wait.dataset.draft?"⏳ មានប្រភព — រង់ចាំនិពន្ធនាយកពិនិត្យ":r.covered?(r.sources.some(s=>s.kind==="note"||s.kind==="official")?"✓ ពីប្រភពដែលបានពិនិត្យ":"✓ មានប្រភព"):r.general?"ចម្លើយទូទៅពី AI":"មិនទាន់មានព័ត៌មានបានត្រួតពិនិត្យ"}</span>`)+`<div>${esc(r.answer)}</div>`+
+  wait.innerHTML=(r.chat?"":`<span class="tag ${r.web?"web":r.covered&&!wait.dataset.draft?"ok":r.covered||r.general?"gen":"no"}">${r.web?"ពីវេប · យើងខ្ញុំមិនបានពិនិត្យទេ":r.covered&&wait.dataset.draft?"⏳ មានប្រភព — រង់ចាំនិពន្ធនាយកពិនិត្យ":r.covered?(r.sources.some(s=>s.kind==="note"||s.kind==="official")?"✓ ពីប្រភពដែលបានពិនិត្យ":"✓ មានប្រភព"):r.general?"ចម្លើយទូទៅពី AI":"មិនទាន់មានព័ត៌មានបានត្រួតពិនិត្យ"}</span>`)+`<div>${esc(r.answer).replace(/N\/A( \([^)]*\))?/g,'<mark class="na">$&</mark>')}</div>`+
    (r.web?`<small class="gnote">AI សង្ខេបពីទំព័រវេបខាងក្រោម។ ព័ត៌មានអាចខុស ឬចាស់ សូមបើកតំណមើល មុនប្រើ។</small>`:"")+
    (r.general?`<small class="gnote">ចម្លើយនេះមកពីចំណេះដឹងទូទៅរបស់ AI មិនមែនពីប្រភពដែលបានពិនិត្យទេ ហើយអាចខុស ឬហួសសម័យ។ សូមផ្ទៀងផ្ទាត់មុនប្រើ។</small>`:"")+
    (r.sources.length?`<div class="srcs">${r.sources.map((s,i)=>{const inner=`[${i+1}] ${esc(s.name)}${/^https?:/.test(s.url)?" ↗":""}<small>${kindName(s.kind)} · អានថ្ងៃ ${esc(KM(s.checked||"?"))}</small>`;

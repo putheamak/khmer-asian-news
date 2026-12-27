@@ -2250,7 +2250,8 @@ async function shareInfo(req, env, id, en) {
   } else if ((mm = id.match(/^by-([\w-]{11})$/))) {
     // a Bayon video (Mak, 13 Dec): YouTube's own picture of the video (preview rule 3), our title + credit
     const by = await siteJSON(site, "bayon.json");
-    const v = by && (by.videos || []).find(x => x.id === mm[1]);
+    let v = by && (by.videos || []).find(x => x.id === mm[1]);
+    if (!v) v = (((await siteJSON(site, "bayon-public.json")) || {}).groups || []).flatMap(g => g.videos).find(x => x.id === mm[1]);      // 27 Dec: public service videos
     if (v) {
       info.title = clip(v.title, 150);
       info.desc = clip(en ? `Video by ${v.channel} · Bayon, a library of knowledge on Khmer-Asian News` : `វីដេអូរបស់ ${v.channel} · បណ្ណាល័យបាយ័ន លើ តាព្រហ្ម ខ្មែរ-អាស៊ី`, 220);
