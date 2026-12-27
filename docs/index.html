@@ -1426,7 +1426,7 @@ function crsHTML(ask){if(!CRD||CRD==="…"){loadCourses();return `<p class="empt
  return cs.length?lfHead(t("skCourses"),cs.length)+`<div class="byg">${cs.map(crsCard).join("")}</div>`:ask?"":`<p class="empty">${esc(t("skNone"))}</p>`}
 const LFG=["english","computer","farm","work","home","language","moeys","other","en"];
 function lfGroup(k,h,vs,note){if(!vs.length)return "";const all=LFX.has(k),n=all?vs.length:9;BYLIST=BYLIST.concat(vs);
- return lfHead(h,vs.length)+(note?`<p class="muted small">${esc(note)}</p>`:"")+`<div class="byg">${vs.slice(0,n).map(v=>`<div class="lfc">${skCard(v)}${byEdBtns(v.r&&!BYD.show.includes(v.id)?v:{id:v.id,tier:"A"})}</div>`).join("")}</div>${vs.length>n?`<p class="lfm"><button class="pbtn ghost" data-a="lfmore" data-k="${k}">${esc(t("lfMore"))} (${knum(vs.length-n)})</button></p>`:""}`}
+ return lfHead(h,vs.length)+(note?`<p class="muted small" style="margin:-4px 16px 10px">${esc(note)}</p>`:"")+`<div class="byg">${vs.slice(0,n).map(v=>`<div class="lfc">${skCard(v)}${byEdBtns(v.r&&!BYD.show.includes(v.id)?v:{id:v.id,tier:"A"})}</div>`).join("")}</div>${vs.length>n?`<p class="lfm"><button class="pbtn ghost" data-a="lfmore" data-k="${k}">${esc(t("lfMore"))} (${knum(vs.length-n)})</button></p>`:""}`}
 function lifeHTML(k){if(!LIFE||LIFE==="…"){loadLife();return `<p class="empty">…</p>`}
  BYLIST=[];const vs=lfOf(k).filter(v=>!BYL||v.lang===BYL);
  const h=k==="skills"?LFG.map(g=>lfGroup(g,t("lf_"+g),vs.filter(v=>v.g===g))).join(""):k==="songs"?lfGroup(k,t("sgTop"),vs.slice().sort((a,b)=>(a.rk||999)-(b.rk||999)||b.published.localeCompare(a.published)),t("sgNote").replace("{n}",knum(LIFE.song_days||7))):lfGroup(k,t("bt_"+k),k==="cambodia"?vs.slice().sort((a,b)=>b.published.localeCompare(a.published)):vs);
