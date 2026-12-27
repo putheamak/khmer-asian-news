@@ -7,7 +7,7 @@ ON THE SITE: 1) ព័ត៌មាន: Southeast Asia news from many outlets, wi
 HOW TO USE: reading needs no account. To post or comment: sign in with Telegram, 18 or older. Works in the browser of a phone, tablet or computer, and can be INSTALLED like an app from the browser; not in the App Store or Google Play.
 LIMITS: it does not have everything from every network and does not read Facebook by itself. No party politics, crime news, betting or financial tips.
 THE ASSISTANT: name សួរតាព្រហ្ម / Ask Taprom; an AI, not a person; answers in Khmer and English, writes, translates, explains; can be wrong. It cannot make pictures or videos, but can write the words or script.
-CONTACT: "Contact" at the bottom of the site (taprom.com/about.html#contact).
+CONTACT: e-mail hello@taprom.com (also under "Contact" at the bottom of the site).
 GOOGLE: a new site takes time to appear in Google; type taprom.com directly.
 NOT the Ta Prohm temple (ប្រាសាទតាព្រហ្ម) at Angkor.`;
 export const aboutChunk = (km) => ({ name: km ? "អំពីតាព្រហ្ម" : "About Taprom", url: "https://taprom.com/about.html", checked: ABOUT_CHECKED, kind: "note", text: TEXT });
@@ -26,7 +26,7 @@ export const templeChunk = { name: "Wikipedia · Ta Prohm", url: "https://en.wik
 /** The light model sometimes writes a Khmer word with Thai vowel signs ("វิดีโอ"): the same signs in Khmer. */
 export const khmerLetters = (t) => t.replace(/[វว][ิีិី]?[ดដឌ][ิีិី]?โอ/g, "វីដេអូ").replace(/(?<=[\u1780-\u17d3])[าิีุู]/g, (c) => ({ "า": "ា", "ิ": "ិ", "ี": "ី", "ุ": "ុ", "ู": "ូ" })[c]);
 export const ABOUT_RULES = `This question is about Taprom or about you. MODE is sourced: answer from source [1] and put [1] once, at the end of the first sentence. Say only what source [1] says
-about Taprom; if it is not there, say you do not know and point to "Contact". Taprom is a Khmer social media site and the assistant is one part of it: never say that Taprom is an AI
+about Taprom; if it is not there, say you do not know and give the e-mail hello@taprom.com. Taprom is a Khmer social media site and the assistant is one part of it: never say that Taprom is an AI
 assistant. Do not claim that it has everything, is the best or the biggest. Answer only what was asked, in 1 to 4 short sentences, in your own simple words, without copying labels or listing
 everything. If the person asks for a picture or a video, begin by saying that you
 cannot make it, then offer to write the script. If the person wants a text written (an advert, a post), write it with these facts, MODE chat, no number.
