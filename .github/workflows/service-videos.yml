@@ -3,6 +3,7 @@ name: Public service videos (reads only)
 on:
   workflow_dispatch:
     inputs:
+      probe: { description: "yes = what YouTube has for the Skills folder", default: "no" }
       live: { description: "yes = check the live tab instead of searching", default: "no" }
 permissions:
   contents: write      # only for the pictures branch site-shots
@@ -19,7 +20,7 @@ jobs:
       - if: inputs.live != 'yes'
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-        run: python tools/service_videos.py
+        run: python tools/${{ inputs.probe == 'yes' && 'skills_probe' || 'service_videos' }}.py
       - if: inputs.live == 'yes'
         run: |
           pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null 2>&1; sudo apt-get install -y -q fonts-noto-core >/dev/null 2>&1
