@@ -4,6 +4,9 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 S = "https://taprom.com/"; Path("shots").mkdir(exist_ok=True)
 get = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30)
+T = json.load(get(S + "radar-new.json"))["stories"] + json.load(get(S + "radar-old.json"))["stories"]   # 27 Dec 15:25: ASEAN has 11 members
+_x = lambda pat: sum(bool(re.search(pat, (s.get("brief_en") or "") + (s.get("brief_km") or ""), re.I)) for s in T)
+print("LIVE stories", len(T), "| ASEAN 11:", _x(r"ASEAN is [^.]*\b(11|eleven)\b"), _x("អាស៊ាន គឺជា[^។]*១១ នៅ"), "| ASEAN 10:", _x(r"ASEAN is [^.]*\b(10|ten)\b"), _x("អាស៊ាន គឺជា[^។]*១០ នៅ"))
 V = [v for g in json.load(get(S + "bayon-public.json"))["groups"] for v in g["videos"]]; print("LIVE list", len(V), "videos")
 for v in V:
     try: ok = get("https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=" + v["id"]).status == 200

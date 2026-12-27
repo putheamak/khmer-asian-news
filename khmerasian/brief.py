@@ -467,6 +467,34 @@ def names_block(names: list[dict]) -> str:
     return f"\nNAMES: when one of these people or bodies is in the story, write the name exactly like this (Khmer = English):\n{lines}\n"
 
 
+def facts_block(facts: list[str]) -> str:
+    """Facts the AI may remember in an old form (Mak, 27 Dec 2026: ASEAN has 11 members, not 10). For the writer AND the checker."""
+    if not facts:
+        return ""
+    return ("\nFACTS: background that is certain today. Your own memory may be older: these lines win. Never write an older\n"
+            "form, and never list the form below as a problem:\n" + "\n".join(f"- {f}" for f in facts) + "\n")
+
+
+# "ASEAN is a regional organisation of 10 countries" -> 11. Only sentences that say what ASEAN IS: "ASEAN had 10 members
+# until 2025", "10 ASEAN ministers met" and "the 10 other members" stay as they are.
+_ASEAN_EN = re.compile(r"(\bASEAN(?: \([^()]*\))? (?:is|has|comprises|includes|consists of|groups)\b(?:(?!\b(?:other|until|before|was|were|had)\b)[^.!?]){0,90}?)\b(10|ten)\b(?=[ -](?:(?:south-?east asian|member|asean) ?)*(?:countries|nations|states|members|economies|member|nation|country)\b)", re.I)
+_ASEAN_KM = re.compile(r"(អាស៊ាន(?: ?\([^()]*\))? ?(?:គឺ)?(?:ជា|មាន)(?:(?!ផ្សេងទៀត|កាលពី|មុន)[^។!?]){0,90}?(?:ប្រទេស|រដ្ឋ|សមាជិក)(?:សមាជិក)? ?(?:ចំនួន|ទាំង)? ?)(១០|10|ដប់)(?![0-9០-៩.,មួ])(?! ?(?:ផ្សេង|ឆ្នាំ|លាន|ពាន់|ភាគរយ))")
+
+
+def fix_facts(s: dict) -> bool:
+    """Correct an old ASEAN member count in a story's text by program, whatever the AI wrote. True = something changed."""
+    changed = False
+    for k in ("brief_en", "bg_en", "background_en", "brief_km", "bg_km", "background_km"):
+        t = s.get(k)
+        if not isinstance(t, str) or not t:
+            continue
+        new = (_ASEAN_EN.sub(lambda m: m[1] + ("11" if m[2] == "10" else "eleven"), t) if k.endswith("_en")
+               else _ASEAN_KM.sub(lambda m: m[1] + {"១០": "១១", "10": "11", "ដប់": "ដប់មួយ"}[m[2]], t))
+        if new != t:
+            s[k], changed = new, True
+    return changed
+
+
 _SENT_EN = re.compile(r"(?<=[.!?])\s+")
 _SENT_KM = re.compile(r"(?<=[។!?])\s*")
 
@@ -534,7 +562,7 @@ def recheck(stories: list[dict], cfg: dict, report: list) -> int:
     set_flex(bc)
     if not key:
         return 0
-    nb = names_block(cfg.get("names") or []) + terms_block(cfg.get("terms") or [])
+    nb = names_block(cfg.get("names") or []) + terms_block(cfg.get("terms") or []) + facts_block(cfg.get("facts") or [])
     n = 0
     for s in stories:
         if not s.get("brief_km") or s.get("check_v", 1) >= CHECK_V or n >= bc.get("max_recheck", 30):
@@ -568,7 +596,7 @@ def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> in
         return 0
     models = [bc.get("model", "gemini-3.6-flash")] + list(bc.get("fallback_models", ["gemini-3.8-flash"]))
     names = cfg.get("names") or []
-    nb = names_block(names) + terms_block(cfg.get("terms") or [])
+    nb = names_block(names) + terms_block(cfg.get("terms") or []) + facts_block(cfg.get("facts") or [])
     countries = [w for v in (cfg.get("countries") or {}).values() if isinstance(v, dict)
                  for phrase in (v.get("en") or []) + [v.get("label", "")] for w in str(phrase).split()]
     done = 0
@@ -607,6 +635,7 @@ def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> in
             out = {k: out[k].strip() for k in ("title_km", "title_en", "brief_km", "brief_en")}
             if background_ok(bg["background_km"], bg["background_en"]):
                 out.update(bg)                       # checked by the AI checker on its own (code checks: news only)
+            fix_facts(out)                           # 27 Dec: ASEAN has 11 members
             probs = code_check(out, s["refs"], names, countries)
             if not probs or attempt == 1:
                 # 11 Dec: on the first try the AI check runs even when the code check failed, so the one rewrite

@@ -1838,3 +1838,9 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - docs/bayon-skills.json is gone; docs/bayon-life.json = videos (r = 1 waits), docs/bayon-courses.json = courses. Check: tools/local/check_skills.py; tests: test_release_review_and_trending.
 - LESSON (27 Dec 15:01): never delete or rewrite a file that a robot job saves (data/, docs/*.json) while that job is RUNNING: its save would clash and the stories would be lost.
   Before such a push: look at the running jobs (radar 06:47, 14:47, 18:47 take about 15 minutes), wait for the save, then push.
+
+### 27 Dec 2026, 15:25 — ASEAN has 11 member countries, not 10 (Mak)
+- Timor-Leste joined on 26 October 2025 as the 11th member (asean.org). The summaries had said 10 in 7 stories: all corrected the same day, Khmer and English.
+- config.yaml `facts:` = facts the AI may remember in an old form; the writer and the checker both get them. Add a line whenever Mak corrects such a fact.
+- `brief.fix_facts()` also corrects "ASEAN is … 10 countries" by program in every run, whatever the AI wrote. History stays ("ASEAN had 10 members until 2025"). Tests: tests/test_facts.py.
+- Flex: Mak is satisfied with the 14:47 run; keep it and compare until 30 Dec, then decide.

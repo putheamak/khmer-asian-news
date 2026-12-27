@@ -537,7 +537,7 @@ def publish(data: dict, cfg: dict) -> dict:
                 cfg.get("sensitive") or [], " ".join([o.get("title") or "", o.get("title_en") or ""] + [r["title"] for r in o["refs"]]))):
             merged[o["key"]] = o                     # (a story that is now ⚠️ under new rules leaves the site)
     stories = sorted(merged.values(), key=lambda s: s["latest"] or "", reverse=True)[: rc.get("archive_max", 200)]
-    from .brief import add_briefs                    # AI summaries (labelled), only if GEMINI_API_KEY is set
+    from .brief import add_briefs, fix_facts                    # AI summaries (labelled), only if GEMINI_API_KEY is set
     old_by_key = {o["key"]: o for o in old}
     for s in stories:                                # keep summaries already written AND checked (since 4 Dec)
         o = old_by_key.get(s["key"]) or s
@@ -555,6 +555,8 @@ def publish(data: dict, cfg: dict) -> dict:
     from .brief import recheck
     recheck(stories, cfg, report)                    # summaries made under older rules are checked again
     add_briefs(stories, cfg, report)
+    for s in stories:
+        fix_facts(s)                                 # 27 Dec: ASEAN has 11 members, older stories too
     stories = merge_languages(stories, cfg)
     # only stories whose AI summary passed the fact checks go on the website (Mak, 4 Dec: quality first);
     # the others stay in the editor's Telegram digest
