@@ -1851,3 +1851,10 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   The view numbers on the cards are the whole world's: never used for the order, never called "views in Cambodia".
 - Songs with an English title are taken when they are in the Cambodia chart. World hits that are not in that chart are not added.
 - New songs still wait in «🔒 Skills». A song without a place in the chart for 30 days leaves the tab.
+
+### 27 Dec 2026, 17:57 — Ask knows what Taprom is and what it is itself (Mak)
+- Mak: Taprom is "a new Khmer social media for compiling all sources that's scattered all around other social media". The assistant says so, WITHOUT "all": «បណ្តាញសង្គមខ្មែរថ្មី ដែលប្រមូលព័ត៌មាន
+  ចំណេះដឹង និងការផុសមានប្រយោជន៍ ពីប្រភពជាច្រើន មកដាក់នៅកន្លែងតែមួយ». Never "everything", "best", "biggest"; Facebook is not read by itself. The assistant is one PART of Taprom, never "Taprom is an AI".
+- The facts are in `server/src/askabout.js` (at most 1,900 letters). CHANGE THEM when the site changes (app stores, price, sign-in, new sections, Phsar Thmei when it opens). Shown as a checked source, used only for such questions.
+- Other questions get exactly the same instructions as before (compared by program). Exam: `tools/ask_about.json` (15 questions, free = yes) + `tools/ask_quick.json`. READ the answers too: 15/15 had hidden a wrong king and Thai letters.
+- Ta Prohm the temple is something else and has its own source (Jayavarman VII).
