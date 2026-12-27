@@ -1858,3 +1858,9 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - The facts are in `server/src/askabout.js` (at most 1,900 letters). CHANGE THEM when the site changes (app stores, price, sign-in, new sections, Phsar Thmei when it opens). Shown as a checked source, used only for such questions.
 - Other questions get exactly the same instructions as before (compared by program). Exam: `tools/ask_about.json` (15 questions, free = yes) + `tools/ask_quick.json`. READ the answers too: 15/15 had hidden a wrong king and Thai letters.
 - Ta Prohm the temple is something else and has its own source (Jayavarman VII).
+
+### 27 Dec 2026, 20:32 — Songs tab name, everything open, About page, e-mail (Mak)
+- The tab is «ចម្រៀង» / "Songs" (was «ចម្រៀងខ្មែរ»). Songs still come only from YouTube's Cambodia chart.
+- No «មើលបន្ថែម» in the Bayon tabs: every video of a tab is open at once (pictures load while scrolling).
+- About page: Taprom = "a new Khmer social media site", same facts as `server/src/askabout.js`. Change BOTH together. Never "all sources", never "the" social network.
+- Mak wants hello@taprom.com as the contact. Show it (About, Privacy, Policy, Ask) ONLY after it receives mail: "Domain check" prints EMAIL mx. Mak's private address never goes in the repository or a log.
