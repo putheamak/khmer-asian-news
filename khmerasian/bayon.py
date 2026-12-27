@@ -507,12 +507,13 @@ def run(cfg_all: dict, fetch=None, playable=None, short=None) -> dict:
             except Exception as e:  # noqa: BLE001
                 log.warning("Bayon popular list failed: %s", e)
     # optional: the YouTube API adds length / kids' flag / embeddable for new videos (22 Dec: and 👍 for older ones)
-    new_ids = ([k for k, v in lib.items() if "secs" not in v] + [k for k, v in lib.items() if "secs" in v and "likes" not in v])[:250]
+    # 27 Dec: 1 unit per 50 videos; finds for Mak come before the lessons of a new course (1,000 lessons once left no room for the songs)
+    new_ids = (sorted([k for k, v in lib.items() if "secs" not in v], key=lambda k: bool(lib[k].get("course")))[:2000] + [k for k, v in lib.items() if "secs" in v and "likes" not in v][:250])
     for vid, d in api_details(new_ids).items():
         v = lib.get(vid)
         if not v:
             continue
-        if d["kids"] or not d["embed"]:
+        if (d["kids"] and not v.get("course")) or not d["embed"]:       # 27 Dec: a school course of the ministry may be "for kids" (Grade 1 maths)
             lib.pop(vid, None)
             continue
         v.update(secs=d["secs"], views=max(v.get("views", 0), d["views"]), likes=d.get("likes", 0))

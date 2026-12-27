@@ -246,3 +246,17 @@ def test_public_service_videos(tmp_path, monkeypatch):
     def down(*a, **k):
         raise OSError("503")
     assert bayon.public_service(down) == 0 and "aaaaaaaaaaa" in (tmp_path / "o.json").read_text(encoding="utf-8")
+
+
+def test_a_school_course_for_kids_stays(tmp_path, monkeypatch):
+    """27 Dec: YouTube marks the ministry's Grade 1 maths as "for kids": the course stays; a single video for kids still leaves; finds are measured before lessons."""
+    monkeypatch.setattr(bayon, "OUT", tmp_path / "o.json"); monkeypatch.setattr(bayon, "STATE", tmp_path / "s.json"); monkeypatch.setenv("YOUTUBE_API_KEY", "x")
+    asked = []
+    monkeypatch.setattr(bayon, "api_details", lambda ids: asked.append(list(ids)) or {i: {"secs": 90, "kids": True, "embed": True, "views": 1, "likes": 0} for i in ids})
+    b = {"tier": "B", "lang": "km", "priv": True, "topic": "skills", "pl_topic": "skills", "channel": "MoEYS", "title": "មេរៀន", "added": "2026-12-01"}
+    lib = {f"lesson0000{i}": dict(b, id=f"lesson0000{i}", course="PLk") for i in (1, 2, 3)}; lib["single00001"] = dict(b, id="single00001", found="search")
+    (tmp_path / "s.json").write_text(json.dumps({"videos": lib, "channels": {}, "courses": {"PLk": {"id": "PLk", "title": "Grade 1", "channel": "MoEYS", "handle": "@m", "lang": "km", "ids": list(lib)[:3]}}}), encoding="utf-8")
+    monkeypatch.setattr(bayon, "fetch_feed", lambda *a, **k: feed())
+    bayon.run({"bayon": dict(cfg(), channels=[{"name": "MoEYS", "channel_id": "UCm", "tier": "B", "lang": "km", "topic": "skills", "private": True}], skills_search=[], trend_songs=False, cambodia_search=[], course_review=[])})
+    assert asked[0][0] == "single00001" and [len(c["lessons"]) for c in json.loads((tmp_path / "courses.json").read_text(encoding="utf-8"))["courses"]] == [3]
+    assert "single00001" not in json.loads((tmp_path / "s.json").read_text(encoding="utf-8"))["videos"]
