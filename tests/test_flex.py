@@ -31,7 +31,11 @@ class Google:
 @pytest.fixture(autouse=True)
 def fresh(monkeypatch):
     monkeypatch.setattr(B, "USAGE", {"calls": 0, "in": 0, "out": 0, "tasks": {}})
-    monkeypatch.setattr(B, "FLEX", {**B.FLEX, "spent": 0.0, "fails": 0, "refused": 0, "timeouts": 0})
+    monkeypatch.setattr(B, "FLEX", {**B.FLEX, "spent": 0.0, "fails": 0, "refused": 0, "timeouts": 0, "until": 0.0})
+    clock = {"t": 1000.0}
+    monkeypatch.setattr(B.time, "monotonic", lambda: clock["t"])
+    monkeypatch.setattr(B.time, "sleep", lambda s: clock.update(t=clock["t"] + s))
+    B.CLOCK = clock
     B.set_flex({"flex": {"enabled": True}})
 
 
@@ -50,15 +54,23 @@ def test_flex_costs_half(monkeypatch):
     assert B.cost(cfg, B.USAGE["tasks"]["write"], "2027-01-02") == pytest.approx(0.0045)
 
 
-@pytest.mark.parametrize("bad", [503, 429, 400, "slow"])
+@pytest.mark.parametrize("bad", [503, 429])
+def test_a_refused_call_is_asked_once_more_at_half_price(monkeypatch, bad):
+    assert ask(monkeypatch, [bad, "ok", "ok"], 2) == ["flex", "flex", "flex"]
+    assert B.USAGE["calls"] == B.USAGE["flex_calls"] == 2 and B.FLEX["spent"] == 5
+
+
+@pytest.mark.parametrize("bad", [[503, 503], [503, 429], [400], ["slow"]])
 def test_failed_flex_call_is_answered_by_the_normal_mode(monkeypatch, bad):
-    assert ask(monkeypatch, [bad, "ok"], 2) == ["flex", "normal", "flex"]
+    assert ask(monkeypatch, bad + ["ok"], 2) == ["flex"] * len(bad) + ["normal", "flex"]
     assert B.USAGE["calls"] == 2 and B.USAGE["flex_calls"] == 1
 
 
-def test_two_failures_in_a_row_end_flex_for_the_run(monkeypatch):
-    assert ask(monkeypatch, [503, "slow"], 4) == ["flex", "normal", "flex", "normal", "normal", "normal"]
-    assert "1 refused, 1 no answer" in B.flex_line()
+def test_two_failed_calls_in_a_row_rest_flex_for_two_minutes(monkeypatch):
+    assert ask(monkeypatch, [503, 503, "slow"], 4) == ["flex", "flex", "normal", "flex", "normal", "normal", "normal"]
+    assert "2 refused, 1 no answer" in B.flex_line()
+    B.CLOCK["t"] += 121
+    assert ask(monkeypatch, ["ok"], 1) == ["flex"]
 
 
 def test_flex_time_limit_and_switch(monkeypatch):

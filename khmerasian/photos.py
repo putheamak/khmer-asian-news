@@ -100,7 +100,7 @@ def photo_words(story: dict, cfg: dict) -> str | None:
     items = "\n".join(f"- {r.get('title', '')}" for r in (story.get("refs") or [])[:6])
     if story.get("title_en"):
         items = f"- {story['title_en']}\n" + items
-    for model in [bc.get("model", "gemini-3.6-flash")] + list(bc.get("fallback_models", ["gemini-2.5-flash"])):
+    for model in [bc.get("model", "gemini-3.6-flash")] + list(bc.get("fallback_models", ["gemini-3.8-flash"])):
         try:
             w = str(_post(model, key, WORDS_PROMPT.format(items=items), task="photo", light=True).get("words") or "").strip().lower()
         except Exception as e:  # noqa: BLE001
@@ -167,7 +167,7 @@ def fits(story: dict, photos: list[dict], cfg: dict) -> int | None:
     bc = cfg.get("brief") or {}
     st = (story.get("title_en") or story.get("title") or "") + ". " + (story.get("brief_en") or "")[:400]
     lst = "\n".join(f"{i + 1}. {p.get('title') or '(no description)'}" for i, p in enumerate(photos))
-    for model in [bc.get("model", "gemini-3.6-flash")] + list(bc.get("fallback_models", ["gemini-2.5-flash"])):
+    for model in [bc.get("model", "gemini-3.6-flash")] + list(bc.get("fallback_models", ["gemini-3.8-flash"])):
         try:
             v = _post(model, key, FIT_PROMPT.format(n=len(photos), story=st, photos=lst), task="photo", light=True).get("photo")
             return int(v) - 1 if isinstance(v, (int, float)) and 0 < int(v) <= len(photos) else None

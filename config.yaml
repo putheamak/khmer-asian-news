@@ -58,7 +58,7 @@ radar:
 brief:
   enabled: true
   model: gemini-3.6-flash
-  fallback_models: [gemini-2.5-flash]
+  fallback_models: [gemini-3.8-flash]   # 27 Dec: used only when 3.6 does not answer; same price as 3.6 (also from 1 January). 2.5 Flash is retired
   max_per_run: 20
   # Cost (Mak, 4 Dec 2026): exact tokens are counted every run (data/ai_usage.json, Telegram report).
   # Prices per 1M tokens (Gemini 3.6 Flash, normal mode), each from its own date (Cambodia): the price doubles on 1 Jan 2027.
@@ -66,9 +66,9 @@ brief:
   prices:
     - {from: 2026-08-13, in: 0.75, out: 3.75}
     - {from: 2027-01-01, in: 1.50, out: 7.50}
-  # Flex (Mak, 25 Dec): Google's half-price mode, same model. A refused or late call is asked again in the normal mode; after 2
-  # failures in a row, or max_minutes of Flex in one run, the rest of the run is normal, so stories stay on time.
-  flex: {enabled: true, timeout_seconds: 150, max_minutes: 15}
+  # Flex (Mak, 25 Dec): Google's half-price mode, same model. 27 Dec: a refused call is asked once more after
+  # retry_seconds, then that call is normal; 2 failed calls in a row = Flex rests pause_seconds. After max_minutes of Flex in one run the rest is normal, so stories stay on time.
+  flex: {enabled: true, timeout_seconds: 150, max_minutes: 15, retry_seconds: 5, pause_seconds: 120}
   # Thinking (Mak, 9 Dec 22:10): lighter thinking for writing and checking to save money; quality is still a must —
   # every summary still passes the code check + AI fact check (one rewrite), and Mak corrects by hand after it is live.
   # medium = about half the thinking of the normal setting. Back to full: remove these two lines. Watch passed/failed in ai-usage.

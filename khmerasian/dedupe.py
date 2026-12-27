@@ -114,7 +114,7 @@ def _ask(pairs: list[tuple[dict, dict]], cfg: dict) -> set[int] | None:
     from .brief import _post
     bc = cfg.get("brief") or {}
     text = "\n".join(f"{i + 1}. A: {_label(a)}\n   B: {_label(b)}" for i, (a, b) in enumerate(pairs))
-    for model in [bc.get("model", "gemini-3.6-flash")] + list(bc.get("fallback_models", ["gemini-2.5-flash"])):
+    for model in [bc.get("model", "gemini-3.6-flash")] + list(bc.get("fallback_models", ["gemini-3.8-flash"])):
         try:
             out = _post(model, key, PROMPT.format(pairs=text), task="repeats", light=True)
             return {int(x) - 1 for x in out.get("same") or [] if str(x).isdigit() and 0 < int(x) <= len(pairs)}
@@ -265,7 +265,7 @@ def fill_from_singles(chosen: list[dict], singles: list[dict], old: list[dict], 
     done = "\n".join(f"- {o.get('title_en') or o.get('title')}" for o in old[:60]) or "(none)"
     items = "\n".join(f"{i + 1}. [{sg['region']}] {sg['refs'][0]['source']}: {sg['title']}" for i, sg in enumerate(pool[:60]))
     picks = None
-    for model in [bc.get("model", "gemini-3.6-flash")] + list(bc.get("fallback_models", ["gemini-2.5-flash"])):
+    for model in [bc.get("model", "gemini-3.6-flash")] + list(bc.get("fallback_models", ["gemini-3.8-flash"])):
         try:
             out = _post(model, key, EDITOR.format(k=sum(need.values()) * 2, done=done, items=items), task="editor", light=True)
             picks = [int(x) - 1 for x in out.get("pick") or [] if str(x).isdigit() and 0 < int(x) <= len(pool[:60])]

@@ -1803,3 +1803,12 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - robots.txt and robot checks are obeyed: a site that says no is left alone, no way around it.
 - Mak's "ok" under a picture of a draft page = that page is approved. Say plainly what was opened, so he can take it back.
 - Every new kind of answer in Ask gets questions that must NOT trigger it («ម៉ាស្សាមួយម៉ោងថ្លៃប៉ុន្មាន?» is a customer, not a permit).
+
+### 27 Dec 2026, 13:59 — Flex is tried again after a refusal; backup model (Mak: "keep Flex and comparing real runs before 31 December")
+- 25–27 Dec: Google accepted 35 Flex calls and refused 13 (HTTP 503), but our rule "2 failures in a row = normal price for the rest of the run" left only 5 of 42 calls at half price.
+- REPLACES that part of 25 Dec 14:45: a refused call (503/429) is asked once more after 5 seconds, then that ONE call is normal; 2 failed calls in a row = Flex rests 2 minutes, then
+  is tried again. At most 15 minutes of Flex in one run stays. Settings: config `brief: flex` (retry_seconds, pause_seconds).
+- Compare each run until 31 Dec with Mak: half-price share, $ per story, minutes until the stories are live. In January: $0.65 a day; Mak cannot afford more.
+- Backup model is gemini-3.8-flash (2.5 Flash is retired). It is free on Ask's free key; on the radar's paid key it costs the same as 3.6 Flash ($1.50/$7.50 from 1 January) and is
+  used only when 3.6 does not answer. Ask stays on the free key only, until there is a sponsor.
+- Tests: tests/test_flex.py.

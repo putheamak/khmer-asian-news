@@ -297,34 +297,48 @@ def _post(model: str, key: str, prompt: str, task: str = "write", light: bool = 
 
 
 # Google's "Flex" mode (Mak, 25 Dec): the same model at half price, but slower and sometimes refused. Google never moves a
-# refused call to the normal mode by itself, so we do. Stories must stay on time: a call waits at most `timeout` seconds,
-# and after 2 failed calls in a row, or `max_minutes` of Flex in one run, the rest of the run uses the normal mode.
-FLEX = {"on": False, "timeout": 150, "max_minutes": 15, "spent": 0.0, "fails": 0, "refused": 0, "timeouts": 0}
+# refused call to the normal mode by itself, so we do. Stories must stay on time: a call waits at most `timeout` seconds, and after
+# `max_minutes` of Flex in one run (waiting included) the rest of the run uses the normal mode.
+# 27 Dec (Mak): a refused call (503/429) is asked once more after `retry_seconds`, then that ONE call uses the normal mode. After 2 failed
+# calls in a row Flex rests `pause_seconds` and is tried again (before: off for the rest of the run, so only 5 of 42 calls cost half).
+FLEX = {"on": False, "timeout": 150, "max_minutes": 15, "retry": 5, "pause": 120, "until": 0.0,
+        "spent": 0.0, "fails": 0, "refused": 0, "timeouts": 0}
 
 
 def set_flex(bc: dict) -> None:
     f = bc.get("flex") or {}
-    FLEX.update(on=f.get("enabled") is True, timeout=f.get("timeout_seconds", 150), max_minutes=f.get("max_minutes", 15))
+    FLEX.update(on=f.get("enabled") is True, timeout=f.get("timeout_seconds", 150), max_minutes=f.get("max_minutes", 15),
+                retry=f.get("retry_seconds", 5), pause=f.get("pause_seconds", 120))
 
 
 def _flex(send, body: dict) -> dict | None:
-    if not FLEX["on"] or FLEX["fails"] >= 2 or FLEX["spent"] >= FLEX["max_minutes"] * 60:
+    if not FLEX["on"] or time.monotonic() < FLEX["until"] or FLEX["spent"] >= FLEX["max_minutes"] * 60:
         return None
     t0 = time.monotonic()
+    why = ""
     try:
-        d = send({**body, "service_tier": "flex"}, FLEX["timeout"])
-        FLEX["fails"] = 0
-        return d
-    except urllib.error.HTTPError as e:
-        FLEX["refused"] += 1
-        why = f"HTTP {e.code}"
-    except (OSError, ValueError, http.client.HTTPException) as e:               # no answer in time (Google may still bill it: reported), or cut off
-        FLEX["timeouts"] += 1
-        why = e.__class__.__name__
+        for again in (True, False):
+            try:
+                d = send({**body, "service_tier": "flex"}, FLEX["timeout"])
+                FLEX["fails"] = 0
+                return d
+            except urllib.error.HTTPError as e:
+                FLEX["refused"] += 1
+                why = f"HTTP {e.code}"
+                if not again or e.code not in (429, 503):
+                    break
+                time.sleep(FLEX["retry"])
+            except (OSError, ValueError, http.client.HTTPException) as e:       # no answer in time (Google may still bill it: reported), or cut off: not asked again
+                FLEX["timeouts"] += 1
+                why = e.__class__.__name__
+                break
     finally:
         FLEX["spent"] += time.monotonic() - t0
     FLEX["fails"] += 1
-    log.warning("Flex call failed (%s): using the normal mode%s", why, " for the rest of this run" if FLEX["fails"] >= 2 else "")
+    rest = FLEX["fails"] >= 2
+    if rest:
+        FLEX.update(fails=0, until=time.monotonic() + FLEX["pause"])
+    log.warning("Flex call failed (%s): using the normal mode%s", why, f" for the next {FLEX['pause']} s" if rest else "")
     return None
 
 
@@ -552,7 +566,7 @@ def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> in
     set_flex(bc)
     if not key or bc.get("enabled", True) is False:
         return 0
-    models = [bc.get("model", "gemini-3.6-flash")] + list(bc.get("fallback_models", ["gemini-2.5-flash"]))
+    models = [bc.get("model", "gemini-3.6-flash")] + list(bc.get("fallback_models", ["gemini-3.8-flash"]))
     names = cfg.get("names") or []
     nb = names_block(names) + terms_block(cfg.get("terms") or [])
     countries = [w for v in (cfg.get("countries") or {}).values() if isinstance(v, dict)
