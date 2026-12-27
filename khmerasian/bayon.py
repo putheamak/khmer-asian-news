@@ -308,7 +308,7 @@ def popular_kh(cfg: dict, api=None) -> tuple[list[dict], list[dict]]:
     return fit, watching
 
 
-FOREIGN = re.compile(r"[\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\u0400-\u04ff\u1ea0-\u1ef9\u0600-\u06ff]")      # Thai, Japanese, Chinese, Korean, Cyrillic, Vietnamese, Arabic
+FOREIGN = re.compile(r"[\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\u0400-\u04ff\u1ea0-\u1ef9\u0600-\u06ff\u0900-\u0dff]")      # Thai, Japanese, Chinese, Korean, Cyrillic, Vietnamese, Arabic, Indian scripts
 
 
 def trending(cfg: dict, api=None) -> list[dict]:
