@@ -16,3 +16,6 @@ test("tidy answers, and questions about Gemini go to the About source", () => {
   for (const q of ["What special are you different from Google Gemini shall you define? Why peoples need you instead of Google Gemini?", "ទាំងអស់ខាងលើGoogle Gemini ឆ្លើយបានល្អជាង។ ខ្ញុំចង់អោយអ្នកស្វែងរកចំណុចខ្លាំងខ្លួនឯង"]) assert.ok(isAbout(q), q);
   assert.ok(!isAbout("What is the difference between Google and Bing?"));
 });
+test("an empty line of the list goes, a real one stays", () => {
+  const t = tidyKhmer("តាមការរាយការណ៍ គួរពិនិត្យប្លង់នៅការិយាល័យសុរិយោដី [1]។\n- ថ្លៃសេវា៖ សូមសួរការិយាល័យសុរិយោដី\n- រយៈពេល៖ ៣ ថ្ងៃធ្វើការ [1]\n- សាកសួរ៖ 1271 [1]"); assert.ok(!t.includes("ថ្លៃសេវា") && t.includes("៣ ថ្ងៃ") && t.includes("1271"), t);
+});

@@ -45,6 +45,6 @@ export function askHotline(q, km, placed) {
 export const oneCite = (t) => t.replace(/(\[[\d, ]+\])(?:[ ,،]*\1)+/g, "$1");
 export function tidyKhmer(t) {
   let x = oneCite(t).replace(/^\s*as reported[,:]?\s*/gim, "តាមការរាយការណ៍ ").replace(/\s*\(?\bas reported\b[,:]?\)?\s*/gi, " តាមការរាយការណ៍ ");
-  const L = x.split("\n"), keep = L.filter((l) => !/^\s*- ?(ថ្លៃសេវា|ឯកសារ|រយៈពេល|កន្លែងធ្វើ|សាកសួរ)៖?\s*(ប្រភព(នេះ)?(មិន|ពុំ)(បាន|មាន)|មិនមាន(សេវា|ការកំណត់|កំណត់))[^\n]*$/.test(l));
+  const L = x.split("\n"), keep = L.filter((l) => !/^\s*- ?(ថ្លៃសេវា|ឯកសារ|រយៈពេល|កន្លែងធ្វើ|សាកសួរ)៖?\s*(ប្រភព(នេះ)?(មិន|ពុំ)(បាន|មាន)|មិនមាន(សេវា|ការកំណត់|កំណត់)|សូម(ទាក់ទង|សាក)?សួរ(ទៅ)?(កាន់)?ការិយាល័យ[^\[\d០-៩]*$)[^\n]*$/.test(l));
   return (keep.join("\n").trim().length > 40 ? keep.join("\n") : x).trim();
 }
