@@ -3208,6 +3208,8 @@ async function askQuestion(req, env, me) {
     if (km && ODD.test(ans) && !ODD.test(q)) ans = khmerLetters(ans);
     // 26 Dec 22:43: still letters of another script after the second try (Malayalam in a Khmer closing line): that line goes, the rest stays
     if (km && ODD.test(ans) && !ODD.test(q) && !/ថៃ|ឡាវ|ភូមា|មីយ៉ាន់ម៉ា|កូរ៉េ|អារ៉ាប់|ឥណ្ឌា|សំស្ក្រឹត|បាលី/.test(findQ)) { const L = ans.split("\n").filter((x) => !ODD.test(x)).join("\n").trim(); if (L.length > 60) ans = L; }
+    // 27 Dec 17:57: a single stray word ("כתובת") in an answer of one line: the word goes
+    if (km && ODD.test(ans) && !ODD.test(q) && !/ថៃ|ឡាវ|ភូមា|មីយ៉ាន់ម៉ា|កូរ៉េ|អារ៉ាប់|ហេប្រឺ|ឥណ្ឌា|សំស្ក្រឹត|បាលី/.test(findQ)) ans = ans.replace(/[\u0590-\u0eff\u1000-\u13ff\uac00-\ud7af]+ ?/g, "");
     if (km) ans = ans.replace(/ ?。/g, "។");
     let covered = mode === "sourced" && order.length > 0;
     if (covered && order.some((c) => c.kind === "web")) ans = webTidy(ans, picked, today);
