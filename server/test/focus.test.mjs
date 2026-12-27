@@ -19,3 +19,6 @@ test("tidy answers, and questions about Gemini go to the About source", () => {
 test("an empty line of the list goes, a real one stays", () => {
   const t = tidyKhmer("តាមការរាយការណ៍ គួរពិនិត្យប្លង់នៅការិយាល័យសុរិយោដី [1]។\n- ថ្លៃសេវា៖ សូមសួរការិយាល័យសុរិយោដី\n- រយៈពេល៖ ៣ ថ្ងៃធ្វើការ [1]\n- សាកសួរ៖ 1271 [1]"); assert.ok(!t.includes("ថ្លៃសេវា") && t.includes("៣ ថ្ងៃ") && t.includes("1271"), t);
 });
+test("amounts in figures, no English closing line", () => {
+  assert.ok(tidyKhmer("- ថ្លៃសេវា៖ ប្រភេទ ក ម្ភៃពាន់រៀល ប្រភេទ ខ សាមសិបពាន់រៀល [1]").includes("ក ២០,០០០ រៀល ប្រភេទ ខ ៣០,០០០ រៀល")); assert.ok(!/[a-z]{4}/.test(tidyKhmer("ពិនិត្យនៅការិយាល័យសុរិយោដី [1]។\nrules can change, confirm with the office")));
+});

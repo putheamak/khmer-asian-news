@@ -43,8 +43,10 @@ export function askHotline(q, km, placed) {
 }
 // ---- tidy: "[1], [1]" → "[1]"; English "as reported" inside Khmer → Khmer; a line that only says "the source does not say" goes
 export const oneCite = (t) => t.replace(/(\[[\d, ]+\])(?:[ ,،]*\1)+/g, "$1");
+const TENS = { ដប់: "១០", ម្ភៃ: "២០", សាមសិប: "៣០", សែសិប: "៤០", ហាសិប: "៥០", ហុកសិប: "៦០", ចិតសិប: "៧០", ប៉ែតសិប: "៨០", កៅសិប: "៩០" };
 export function tidyKhmer(t) {
-  let x = oneCite(t).replace(/^\s*as reported[,:]?\s*/gim, "តាមការរាយការណ៍ ").replace(/\s*\(?\bas reported\b[,:]?\)?\s*/gi, " តាមការរាយការណ៍ ");
+  let x = oneCite(t).replace(/(ដប់|ម្ភៃ|សាមសិប|សែសិប|ហាសិប|ហុកសិប|ចិតសិប|ប៉ែតសិប|កៅសិប)ពាន់ ?(?=រៀល)/g, (m, w) => TENS[w] + ",០០០ ")      // "twenty thousand riel" → figures
+    .replace(/^\W*rules? can change[^\n]*$/gim, "ច្បាប់អាចផ្លាស់ប្តូរ សូមបញ្ជាក់ជាមួយការិយាល័យ។").replace(/^\s*as reported[,:]?\s*/gim, "តាមការរាយការណ៍ ").replace(/\s*\(?\bas reported\b[,:]?\)?\s*/gi, " តាមការរាយការណ៍ ");
   const L = x.split("\n"), keep = L.filter((l) => !/^\s*- ?(ថ្លៃសេវា|ឯកសារ|រយៈពេល|កន្លែងធ្វើ|សាកសួរ)៖?\s*(ប្រភព(នេះ)?(មិន|ពុំ)(បាន|មាន)|មិនមាន(សេវា|ការកំណត់|កំណត់)|សូម(ទាក់ទង|សាក)?សួរ(ទៅ)?(កាន់)?ការិយាល័យ[^\[\d០-៩]*$)[^\n]*$/.test(l));
   return (keep.join("\n").trim().length > 40 ? keep.join("\n") : x).trim();
 }
