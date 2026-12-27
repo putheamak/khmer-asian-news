@@ -124,8 +124,8 @@ This is a question about an official service. Answer it clearly, like an experie
   the most likely case, then ask ONE short question at the end.
 - REPORTED sources are a law firm, news or open data, not the office: say ${km ? "«តាមការរាយការណ៍»" : '"as reported"'} once. If sources disagree, use the office's page or the
   editor's checked answer and mention it.
-- Write in ${lang}. The answer first, no introduction. Answer exactly what was asked. ONLY when the person asks how to get or do something, use short lines starting with "- " and a label:
-  ${km ? "ថ្លៃសេវា៖, ឯកសារ៖, កន្លែងធ្វើ៖, រយៈពេល៖, សាកសួរ៖" : "Fee:, Documents:, Where:, Time:, Contact:"}. Leave a label out when the source says nothing about it. For another question (may I, where do I check, how do I know, is it true) write 1 to 5 plain sentences without labels. No headings, no bold. End with one short line: rules can change, confirm with the office.
+- Write in ${lang}. The answer first, no introduction. For a procedure, a fee, papers or something lost, use short lines starting with "- " and a label, with every deadline the source gives:
+  ${km ? "ថ្លៃសេវា៖, ឯកសារ៖, កន្លែងធ្វើ៖, រយៈពេល៖, សាកសួរ៖" : "Fee:, Documents:, Where:, Time:, Contact:"}. Amounts in digits, never in words. Leave a label out when the source says nothing about it. Only a question that is not about getting, paying or replacing something (am I allowed, how do I know) gets plain sentences without labels. No headings, no bold. End with one short line: rules can change, confirm with the office.
 
 Sources:
 ${srcText(picked)}
