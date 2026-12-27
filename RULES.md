@@ -1836,3 +1836,5 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Courses: 10 more from BBC Learning English and Khan Academy are public; 23 from teachers (mostly Khmer) wait in «🔒 Skills» (`course_review`). A course is shown or hidden as a whole.
 - Spelling: «បំណិន» (UNICEF Cambodia and ARDB write it so), Mak had typed «បំនិន»: told him.
 - docs/bayon-skills.json is gone; docs/bayon-life.json = videos (r = 1 waits), docs/bayon-courses.json = courses. Check: tools/local/check_skills.py; tests: test_release_review_and_trending.
+- LESSON (27 Dec 15:01): never delete or rewrite a file that a robot job saves (data/, docs/*.json) while that job is RUNNING: its save would clash and the stories would be lost.
+  Before such a push: look at the running jobs (radar 06:47, 14:47, 18:47 take about 15 minutes), wait for the save, then push.
