@@ -155,6 +155,7 @@ import { WEB_DAY, WEB_FRESH, askWeb, webNothing, webRange, webRules, webTidy, we
 import { askServices } from "./askservices.js";
 import { ASK_OFFICE, ASK_WHERE, askFacts, askPlace, askPlaceNamePrompt, askPlaceNames, askOsm, askOsmFact } from "./askplaces.js";
 import { ASK_PERSON, askNamePrompt, askNames, askKnownPeople, askSamePerson, askPeople, askPersonPrompt } from "./askpeople.js";
+import { askForecast, askHotline, oneCite, tidyKhmer } from "./askfocus.js";
 import { aboutChunk, isAbout, isTemple, templeChunk, khmerLetters, ABOUT_RULES } from "./askabout.js";
 import { srcText, FORMAT, ASK_TOPICS, ASK_OFFICIAL, ASK_MAKE, askIsSmall, ASK_NEWS, askCore, askTopicsOf, askPick, askPrompt, askCites } from "./asklib.js";
 export const RED_WORDS = [
@@ -3092,7 +3093,12 @@ async function askQuestion(req, env, me) {
   let names = [], fact = null, mapLink = "", noted = false, svc = null;
   // 26 Dec 22:43 (Mak: the 262 services of the halls): fee, time and validity from the table, never from the AI. A question that also touches one of
   // our prepared services (documents, steps) goes to the AI WITH the table as its first source.
+  // 27 Dec 23:20 (Mak: agreed focus): no forecasts of prices or the economy; official short numbers. Both without the AI (askfocus.js)
   if (!small && !make && !about) {
+    fact = askForecast(q, lib, km) || askHotline(q, km, !!askPlace((await askPlacesData(env)) || { P: [], D: [], C: [] }, q));
+    if (fact) { service = new Set(); noted = true; }
+  }
+  if (!fact && !small && !make && !about) {
     const [sd, pd] = await Promise.all([askServicesData(env), askPlacesData(env)]);
     svc = askServices(sd, q, findQ, km, pd && askPlace(pd, findQ));
     const again = svc && hist.length && String(hist[hist.length - 1].a || "").replace(/\s+/g, "").startsWith(svc.fact.text.replace(/ ?\[\d\]/g, "").replace(/\s+/g, "").slice(0, 60));
@@ -3146,7 +3152,7 @@ async function askQuestion(req, env, me) {
       return;
     }
     if (service.size) picked = [...(svc ? [svc.chunk] : []), ...askPick(usable, findQ, service)].slice(0, 5);
-    else if (about) picked = [aboutChunk(km), ...(make ? [] : askPick(notes, findQ, service).slice(0, 2))];
+    else if (about) picked = [aboutChunk(km, q), ...(make ? [] : askPick(notes, findQ, service).slice(0, 2))];
     else if (small || make) picked = [];
     else {
       const wiki = webFact ? [] : await askWiki(env, findQ, km);
@@ -3211,6 +3217,8 @@ async function askQuestion(req, env, me) {
     // 27 Dec 17:57: a single stray word ("כתובת") in an answer of one line: the word goes
     if (km && ODD.test(ans) && !ODD.test(q) && !/ថៃ|ឡាវ|ភូមា|មីយ៉ាន់ម៉ា|កូរ៉េ|អារ៉ាប់|ហេប្រឺ|ឥណ្ឌា|សំស្ក្រឹត|បាលី/.test(findQ)) ans = ans.replace(/[\u0590-\u0eff\u1000-\u13ff\uac00-\ud7af]+ ?/g, "");
     if (km) ans = ans.replace(/ ?。/g, "។");
+    ans = km && !make ? tidyKhmer(ans) : oneCite(ans);                          // 27 Dec 23:20: "[1], [1]", English words, empty lines of the list
+    if (km && about && /និពន្ធនាយក|បណ្ណាធិការ/.test(ans) && !/\bMak\b/.test(ans)) ans = ans.split(/(?<=។)/).filter((x) => !/និពន្ធនាយក|បណ្ណាធិការ/.test(x)).join("").trim() || sorry;   // a changed name of the editor is never shown
     let covered = mode === "sourced" && order.length > 0;
     if (covered && order.some((c) => c.kind === "web")) ans = webTidy(ans, picked, today);
     if ((mode === "sourced" && !covered) || (mode === "general" && service.size)) mode = service.size ? "none" : "general";

@@ -28,7 +28,7 @@ export const ASK_TOPICS = {
   "salary-tax": /(salary|income|payroll|wage).*tax|tax.*(salary|income|wage)|ពន្ធ.*(បៀវត្ស|ប្រាក់ខែ|ចំណូល)|(បៀវត្ស|ប្រាក់ខែ).*ពន្ធ/,
   employer: /(hir(e|ing)|employ|recruit).*(staff|worker|people|maid|someone|employee)|employer|domestic worker|ជួល(បុគ្គលិក|កម្មករ|អ្នកបម្រើ)|និយោជក/,
   labour: /minimum wage|working hours|overtime|annual leave|sick leave|maternity leave|severance|labou?r law|fired|dismiss|ប្រាក់ឈ្នួល|ប្រាក់ខែអប្បបរមា|ម៉ោងធ្វើការ|ច្បាប់ការងារ|ឈប់សម្រាកប្រចាំឆ្នាំ|បណ្តេញចេញពីការងារ|បញ្ឈប់ពីការងារ/,
-  "property-foreigner": /condo|strata|(foreign|expat).*(buy|own|rent|lease|house|land|property)|(buy|own|lease).*(foreign|expat)|ខុនដូ|បរទេស.*(ទិញ|ជួល).*(ផ្ទះ|ដី|ខុនដូ)|(ទិញ|ជួល).*(ផ្ទះ|ដី).*បរទេស/,
+  "property-foreigner": /condo|strata|(foreign|expat).*(buy|own|rent|lease|house|land|property)|(buy|own|lease).*(foreign|expat)|ខុនដូ|បរទេស.*(ទិញ|ជួល).*(ផ្ទះ|ដី|ខុនដូ|អចលនទ្រព្យ)|(ទិញ|ជួល).*(ផ្ទះ|ដី).*បរទេស/,
   trademark: /trade ?mark|brand name|(regist|protect).*(logo|brand)|ពាណិជ្ជសញ្ញា|ចុះ(បញ្ជី)?.*(ម៉ាក|ឡូហ្គោ|យីហោ)|(ម៉ាក|ឡូហ្គោ).*(ចុះបញ្ជី|ការពារ)/,
   "criminal-record": /criminal record|police (clearance|certificate|check)|background check|ថ្កោលទោស|ថ្កុំទោស/,
   fpcs: /fpcs|foreigners? presen|(landlord|hotel|guesthouse).*regist.*(foreign|tenant|guest)|ចុះឈ្មោះ.*(ជនបរទេស|ភ្ញៀវបរទេស)|(ម្ចាស់ផ្ទះ|ផ្ទះជួល).*បរទេស/,
@@ -110,6 +110,8 @@ NEXT:
 - <next question>
 - <next question>`;
 export const srcText = (picked) => (picked.length ? picked.map((c, i) => `[${i + 1}] ${c.kind === "web" ? "WEB PAGE: " : c.kind === "pub" ? "PUBLICATION: " : c.kind === "draft" ? (c.level === "official" ? "OFFICE PAGE: " : "REPORTED: ") : ""}${c.name} (${c.url}, checked ${c.checked || "?"})\n${c.text.slice(0, 1900)}`).join("\n\n") : "(none)");
+// 27 Dec 23:20: "am I allowed", "how do I know", "where do I check": sentences, not the list of fee, documents, time (changing the wording for all questions lost deadlines in the exam)
+export const ASK_PLAIN = /^(?!.*(ថ្លៃ|តម្លៃ|ប៉ុន្មាន|ឯកសារ|ក្រដាស|how much|documents?|papers|\bfees?\b|cost)).*(ដឹងថា|ពិនិត្យ(ប្លង់|មើល)|ពិតឬ|ក្លែងក្លាយ|អាចទិញ|មានសិទ្ធិ|ត្រូវបានអនុញ្ញាត|how (do|can) i (know|check|tell)|am i allowed|\b(can|may) (a |an )?(foreigner|american|i|we) (buy|own)\b)/i;
 export function askPrompt({ km, service, official, picked, talk, q, today, noService, web, webNote, about = "" }) {
   const lang = km ? "plain, polite, everyday Khmer (Khmer letters only, never Thai, Lao or Burmese letters; no invented words)" : "the language of the question, NOT in Khmer (Khmer words only when the person asks for them)";
   if (service) return `You are «សួរតាព្រហ្ម / Ask Taprom», the assistant of taprom.com for people living in Cambodia. Today is ${today}.
@@ -122,10 +124,10 @@ This is a question about an official service. Answer it clearly, like an experie
 - Copy the names of papers, offices and places letter by letter from the source.
 - Fit the person's case (Cambodian or foreigner, car or motorbike, first time or renewal). If the case is unclear and it changes the answer, give
   the most likely case, then ask ONE short question at the end.
-- REPORTED sources are a law firm, news or open data, not the office: say "as reported" once. If sources disagree, use the office's page or the
+- REPORTED sources are a law firm, news or open data, not the office: say ${km ? "«តាមការរាយការណ៍»" : '"as reported"'} once. If sources disagree, use the office's page or the
   editor's checked answer and mention it.
-- Write in ${lang}. The answer first, no introduction. For a procedure use short lines starting with "- " and a label:
-  ${km ? "ថ្លៃសេវា៖, ឯកសារ៖, កន្លែងធ្វើ៖, រយៈពេល៖, សាកសួរ៖" : "Fee:, Documents:, Where:, Time:, Contact:"}. No headings, no bold. End with one short line: rules can change, confirm with the office.
+- Write in ${lang}. The answer first, no introduction. ${ASK_PLAIN.test(q) ? "Answer in 1 to 5 plain sentences, without labels or a list." : `For a procedure use short lines starting with "- " and a label:
+  ${km ? "ថ្លៃសេវា៖, ឯកសារ៖, កន្លែងធ្វើ៖, រយៈពេល៖, សាកសួរ៖" : "Fee:, Documents:, Where:, Time:, Contact:"}.`} No headings, no bold. End with one short line: rules can change, confirm with the office.
 
 Sources:
 ${srcText(picked)}

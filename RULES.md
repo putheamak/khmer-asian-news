@@ -1864,3 +1864,11 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - No «មើលបន្ថែម» in the Bayon tabs: every video of a tab is open at once (pictures load while scrolling).
 - About page: Taprom = "a new Khmer social media site", same facts as `server/src/askabout.js`. Change BOTH together. Never "all sources", never "the" social network.
 - hello@taprom.com is the contact (works since 27 Dec 21:37: Cloudflare Email Routing, Mak received the test). It is on About, Privacy, Policy and in Ask, instead of GitHub issues. It only receives; "Domain check" prints EMAIL mx (route1–3.mx.cloudflare.net). The "catch-all" rule stays off. Mak's private address never goes in the repository or a log.
+
+### 27 Dec 2026, 23:20 — What Ask is for (Mak agreed)
+- We do not compete with Google. Ask = the reliable guide to PUBLIC SERVICES in Cambodia in simple Khmer: «ដឹងថាត្រូវទៅណា យកអ្វីទៅ និងអស់ប៉ុន្មាន». Its strength is the editor's check. Ask stays private until the first 10 pages are checked by Mak.
+- No forecasts of prices or the economy (`server/src/askfocus.js`): it says so, shows Taprom news whose TITLE is on the subject, and the Google button.
+- Official short numbers (117, 118, 119, 1298…) come from the telecom regulator's list, never from the AI.
+- Never boast; Google is better for general questions, say so. The editor's name only when asked, always "Mak".
+- Khmer answers: no "as reported" in English, no "[1], [1]", no lines that only say "the source does not say"; labels (fee, documents…) only for how-to questions. Exam: `tools/ask_focus.json`.
+- Contact numbers (Mak wants communes, authorities, hospitals, police, media, NGOs): OFFICE numbers only, each with source and date; no personal mobile of a chief, journalist or officer. Findings of 27 Dec: `tools/contacts_probe.py` and HANDOVER.
