@@ -1,111 +1,338 @@
 {
-  "updated": "2026-12-26T23:49:02+00:00",
+  "updated": "2026-12-27T07:48:50+00:00",
   "stories": [
     {
-      "key": "ea66253d4d",
+      "key": "affc559f00",
       "lang": "en",
-      "title": "Coinbase says hackers exploited bug to steal corporate cash",
-      "outlets": 2,
+      "title": "Thailand aims to cut airport waits, lift tourism revenue to $108 B",
+      "outlets": 3,
       "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "official": false,
-      "latest": "2026-12-26T23:35:00+00:00",
-      "first": "2026-12-26T23:35:00+00:00",
-      "refs": [
-        {
-          "source": "Straits Times – Business",
-          "title": "Coinbase says hackers exploited bug to steal corporate cash",
-          "link": "https://www.straitstimes.com/business/coinbase-says-hackers-exploited-bug-to-steal-corporate-cash",
-          "snip": "An unverified post on X claimed that around US$80 million (S$104 million) were withdrawn."
-        },
-        {
-          "source": "CNA Business",
-          "title": "Coinbase says hackers exploited bug to steal corporate cash",
-          "link": "https://www.channelnewsasia.com/business/coinbase-says-hackers-exploited-bug-steal-corporate-cash-6737926"
-        }
-      ],
-      "media": [],
-      "region": "western",
-      "global": true,
-      "title_km": "Coinbase និយាយថា ក្រុមហេកឃ័របានកេងប្រវ័ញ្ចចន្លោះប្រហោងប្រព័ន្ធដើម្បីលួចសាច់ប្រាក់ក្រុមហ៊ុន",
-      "title_en": "Coinbase says hackers exploited bug to steal corporate cash",
-      "brief_km": "ក្រុមហ៊ុន Coinbase (វេទិកាជួញដូររូបិយប័ណ្ណឌីជីថលរបស់សហរដ្ឋអាមេរិក) បាននិយាយថា ក្រុមហេកឃ័របានកេងប្រវ័ញ្ចចន្លោះប្រហោងប្រព័ន្ធ ដើម្បីលួចសាច់ប្រាក់របស់ក្រុមហ៊ុន។ ការប្រកាសដែលមិនទាន់ផ្ទៀងផ្ទាត់នៅលើបណ្តាញ X បានអះអាងថា ប្រាក់ប្រហែល ៨០ លានដុល្លារអាមេរិកត្រូវបានដកចេញ។ សារព័ត៌មានបានបញ្ជាក់ថា ទឹកប្រាក់នោះស្មើនឹង ១០៤ លានដុល្លារសិង្ហបុរី។",
-      "brief_en": "Coinbase (a US cryptocurrency exchange platform) stated that hackers exploited a bug to steal corporate cash. An unverified post on X claimed that around 80 million US dollars was withdrawn. The news outlet noted that this amount is equivalent to 104 million Singapore dollars.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "cyber security computer",
-      "photo_tried": 5,
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1618060932014-4deda4932554?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OHx8Y3liZXIlMjBzZWN1cml0eSUyMGNvbXB1dGVyfGVufDF8MHx8fDE3OTgwNzAwODh8MA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/open-padlock-with-scattered-keyboard-keys-zAhAUSdRLJ8?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "FlyD",
-        "author_page": "https://unsplash.com/@flyd2069?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "An open padlock surrounded by scattered black computer keyboard keys under red and green l",
-        "kind": "topic",
-        "words": "cyber security computer",
-        "v": 5
-      },
-      "published": "2026-12-26T23:49:02+00:00"
-    },
-    {
-      "key": "54526dec1b",
-      "lang": "en",
-      "title": "Thailand foreign investment rises 11pc",
-      "outlets": 2,
-      "topics": [
-        "invest"
+        "economy",
+        "travel"
       ],
       "countries": [
         "thailand"
       ],
       "official": false,
-      "latest": "2026-12-26T21:17:35+00:00",
-      "first": "2026-12-26T21:17:35+00:00",
+      "latest": "2026-12-27T13:01:16+00:00",
+      "first": "2026-12-27T13:01:16+00:00",
       "refs": [
         {
-          "source": "Borneo Bulletin",
-          "title": "Thailand foreign investment rises 11pc",
-          "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBlaGxTS3p2ZFJTdktOXzN6MVg5aFhYazd1TDlLTUpuaURzcmQ3QnZQZ29oVERpMDA4Wno3dEdzdzhPRHlmQ2xlUnFIUnJ3amQzZ3VjMmROQnZmQ2xpeFdCZEZsbG5uNGxqUFpGUy14MnUzZmpReEZDRQ?oc=5"
+          "source": "Inquirer – Global Nation",
+          "title": "Thailand aims to cut airport waits, lift tourism revenue to $108 B",
+          "link": "https://globalnation.inquirer.net/353951/thailand-aims-to-cut-airport-waits-lift-tourism-revenue-to-108-b",
+          "snip": "BANGKOK – Thailand’s National Tourism Policy Committee set a 2027 tourism revenue target of 2.82 trillion baht (S$108 billion) at a meeting in Bangkok on Dec 25. It expects 33 million foreign arrivals in 2027. The…"
         },
         {
-          "source": "Nation Thailand",
-          "title": "Foreign investment in Thailand tops THB344 billion in first 11 months of 2026",
-          "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE0xNnI3VVFUOVdsR3l0cW94R0ZGT0NyNkE4S1FqcXFVMEpmOGppLU9ObTE5d0h3YWd1anVzY0Vvbkk5UGZEVHVpSWM5dGdBdGZMZHdtdWZpVTFMUDA2U0VFbDF0S09hUDBaU3JB?oc=5"
+          "source": "The Star",
+          "title": "Thailand aims to cut airport waits and lift tourism revenue to US$83 billion in 2027",
+          "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPclN5VF8wbV9Za2RNbFYyeUlBNlBVVV9palhsWHBrZWtXN0lxTHlhY1JFanJ2OVM5WGdJcFRqODBtUXJYYmF0XzUyZE96QXlDYXVKdHREXzUySTF3UE4tcG1DanptTEVhTEdycVRaVTYyNHNONjd5WlFfQkNtbjVpLWxNaG5YU2ZQMGVHUW45VjlsdnU0RGQyYThKQUFDSVlMZWZfV1EzRlhBYzlzMTNUZ1FETk5XcXZGNWVFYVkwdGU4THNZQWVQRDN1QlZyUzNOYjhKZlhZRThmcWJvMGRJ?oc=5"
+        },
+        {
+          "source": "Straits Times – Asia",
+          "title": "Thailand aims to cut airport waits and lift tourism revenue to $108 billion in 2027",
+          "link": "https://www.straitstimes.com/asia/se-asia/thailand-aims-to-cut-airport-waits-and-lift-tourism-revenue-to-108-billion-in-2027",
+          "snip": "About 100,000 passengers a day are entering Thailand through Suvarnabhumi Airport during the peak season."
         }
       ],
       "media": [],
       "region": "asia",
       "global": false,
-      "title_km": "ការវិនិយោគបរទេសនៅថៃកើនឡើង ១១ ភាគរយ ដល់ជាង ៣៤៤ ពាន់លានបាត",
-      "title_en": "Foreign Investment in Thailand Rises 11 Percent to Top THB344 Billion",
-      "brief_km": "ការវិនិយោគបរទេសនៅប្រទេសថៃបានកើនឡើងរហូតដល់ជាង ៣៤៤ ពាន់លានបាត ក្នុងរយៈពេល ១១ ខែដំបូងនៃឆ្នាំ ២០២៦។ កំណើននេះតំណាងឱ្យការកើនឡើង ១១ ភាគរយ នៃការវិនិយោគបរទេសនៅក្នុងប្រទេសនេះ។ កម្ពុជា និងថៃ គឺជាសមាជិកអាស៊ាន ដូច្នេះកំណើនវិនិយោគនៅថៃអាចមានឥទ្ធិពលលើសកម្មភាពសេដ្ឋកិច្ច និងពាណិជ្ជកម្មនៅអាស៊ីអាគ្នេយ៍។",
-      "brief_en": "Foreign investment in Thailand topped THB344 billion in the first 11 months of 2026. This figure represents an 11 percent rise in foreign investment for the country. Cambodia and Thailand are both members of ASEAN, so strong foreign investment in Thailand may influence trade and economic activity in Southeast Asia.",
+      "bg_km": "ប្រទេសថៃ គឺជាប្រទេសមួយក្នុងចំណោមប្រទេសដែលមានភ្ញៀវទេសចរទស្សនាច្រើនជាងគេនៅអាស៊ីអាគ្នេយ៍។",
+      "bg_en": "Thailand is one of the most visited countries in Southeast Asia.",
+      "title_km": "ថៃឆ្ពោះទៅកាត់បន្ថយពេលវេលារង់ចាំនៅអាកាសយានដ្ឋាន និងដំឡើងចំណូលទេសចរណ៍នៅឆ្នាំ២០២៧",
+      "title_en": "Thailand Aims to Cut Airport Waits and Boost Tourism Revenue by 2027",
+      "brief_km": "គណៈកម្មាធិការគោលនយោបាយទេសចរណ៍ជាតិថៃ បានកំណត់គោលដៅចំណូលទេសចរណ៍ចំនួន ២,៨២ ត្រីលានបាត សម្រាប់ឆ្នាំ២០២៧ នៅក្នុងកិច្ចប្រជុំមួយនៅបាងកក កាលពីថ្ងៃទី២៥ ខែធ្នូ។ ប្រទេសថៃ គឺជាប្រទេសមួយក្នុងចំណោមប្រទេសដែលមានភ្ញៀវទេសចរទស្សនាច្រើនជាងគេនៅអាស៊ីអាគ្នេយ៍។ បណ្តាញព័ត៌មានរាយការណ៍តួលេខនេះស្មើនឹង ១០៨ ប៊ីលានដុល្លារសិង្ហបុរី ឬ ៨៣ ប៊ីលានដុល្លារអាមេរិក ដោយរំពឹងថានឹងមានភ្ញៀវបរទេសមកដល់ ៣៣ លាននាក់នៅឆ្នាំ២០២៧។ អាជ្ញាធរក៏មានគោលដៅកាត់បន្ថយពេលវេលារង់ចាំនៅអាកាសយានដ្ឋាន ខណៈដែលអ្នកដំណើរប្រមាណ ១០០,០០០ នាក់ក្នុងមួយថ្ងៃបានចូលប្រទេសថៃតាមអាកាសយានដ្ឋានសុវណ្ណភូមិក្នុងអំឡុងរដូវកាលមមាញឹក។ ដោយសារប្រទេសថៃជាប្រទេសជិតខាងក្នុងអាស៊ាន និងជាច្រកទ្វារធ្វើដំណើរក្នុងតំបន់ ការសម្រួលពេលវេលានៅអាកាសយានដ្ឋានអាចជួយឱ្យការធ្វើដំណើររបស់អ្នកទេសចរមកពីកម្ពុជាមានភាពងាយស្រួលជាងមុន។",
+      "brief_en": "Thailand’s National Tourism Policy Committee set a 2027 tourism revenue target of 2.82 trillion baht during a meeting in Bangkok on Dec 25. Thailand is one of the most visited countries in Southeast Asia. Outlets report this target as S$108 billion or US$83 billion, while expecting 33 million foreign arrivals in 2027. Authorities also plan to cut wait times at airports, where about 100,000 passengers a day enter Thailand through Suvarnabhumi Airport during the peak season. As Thailand is a neighbouring ASEAN country and regional transit hub, faster airport processing may improve travel convenience for visitors from Cambodia and the region.",
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
+      "photo_words": "airport passenger terminal",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1790579926081-9c533beb78e6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OHx8YWlycG9ydCUyMHBhc3NlbmdlciUyMHRlcm1pbmFsfGVufDF8MHx8fDE3OTgzNTgzNTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/airport-terminal-with-check-in-counters-EK5avorvtiU?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Yosuke Ota",
+        "author_page": "https://unsplash.com/@yosuke_ota?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "Travelers at check-in counters in a spacious airport terminal with high vaulted ceilings",
+        "kind": "topic",
+        "words": "airport passenger terminal",
+        "v": 5
+      },
+      "published": "2026-12-27T07:48:50+00:00"
+    },
+    {
+      "key": "ea039fac63",
+      "lang": "en",
+      "title": "Russian fake signals misplace thousands of UK flights",
+      "outlets": 2,
+      "topics": [
+        "travel"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-27T06:38:11+00:00",
+      "first": "2026-12-27T06:38:11+00:00",
+      "refs": [
+        {
+          "source": "Daily Observer",
+          "title": "Russian fake signals misplace thousands of UK flights",
+          "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE1PTkE0UWY4cXNJaktkZjlqWmZVQWRiOTNFS0dKdGdzamhrU3VQQU9PSjJCaU04T0J3SlZuSDNRYmVuTDVvNnBBeUl3?oc=5"
+        },
+        {
+          "source": "Balkanweb.com",
+          "title": "“Security concerns”/ “The Telegraph”: Alarm in British civil aviation. Thousands of flights with fake GPS signals, suspicions of Russian interference",
+          "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQdndBRWd5ZFNRdTQ3Snk2UDBEQ0RNSGlnbm9GYjJldmlFQUNPelExaGlQOUJpWlhQa3U1SVlzamU1eTBKX1R3U2hlN0ZyS3oydlo1QkdGQndfVklUM01HRXlsTVNXYy1kQld4ZEdIcTFXZkJfbDhZbm8wRmdSeEp5QjBXWlNNZ1RwWHlzZEM2OVlPclR0WUxZcTNwX2dIc0hLLTRuZ0FCcjdRaC1uQUNRRm9ybndZSllpMl8xNHRUQWIzVXVpU2NfeVFLQ19BYUFrXzE3RlR6bjZEQUFyOTJNRmJ5MnRBdG16cnhVVXhXeXdtZGVkblk5bUJTeXV4MXRp?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "western",
+      "global": true,
+      "bg_km": "ប្រព័ន្ធ GPS គឺជាប្រព័ន្ធផ្អែកលើរណប ដែលត្រូវបានប្រើប្រាស់នៅទូទាំងពិភពលោកសម្រាប់ការរុករក និងតាមដានទីតាំង។",
+      "bg_en": "GPS is a satellite system used globally for navigation and location tracking.",
+      "title_km": "ជើងហោះហើររាប់ពាន់នៅចក្រភពអង់គ្លេសជួបប្រទះសញ្ញា GPS ក្លែងក្លាយ ចំពេលមានការសង្ស័យពីការជ្រៀតជ្រែករបស់រុស្ស៊ី",
+      "title_en": "Thousands of UK Flights Affected by Fake GPS Signals Amid Suspicions of Russian Interference",
+      "brief_km": "វិស័យអាកាសចរណ៍ស៊ីវិលនៅចក្រភពអង់គ្លេសបានលើកឡើងពីការព្រួយបារម្ភផ្នែកសន្តិសុខ បន្ទាប់ពីជើងហោះហើររាប់ពាន់នៅក្នុងប្រទេសនេះត្រូវរំខានដោយសញ្ញា GPS ក្លែងក្លាយ។ ប្រព័ន្ធ GPS គឺជាប្រព័ន្ធផ្អែកលើរណប ដែលត្រូវបានប្រើប្រាស់នៅទូទាំងពិភពលោកសម្រាប់ការរុករក និងតាមដានទីតាំង។ សារព័ត៌មាន The Telegraph បានរាយការណ៍ពីការប្រកាសអាសន្ននៅទូទាំងវិស័យអាកាសចរណ៍ ពាក់ព័ន្ធនឹងការរំខានដល់ប្រព័ន្ធរុករកទាំងនេះ។ មានការសង្ស័យថា ការជ្រៀតជ្រែកពីប្រទេសរុស្ស៊ីគឺជាដើមហេតុនៅពីក្រោយការបញ្ជូនសញ្ញារណបក្លែងក្លាយ ដែលធ្វើឱ្យយន្តហោះវង្វេងទីតាំង។",
+      "brief_en": "British civil aviation has raised security concerns after thousands of flights in the United Kingdom were affected by fake GPS signals. GPS is a satellite system used globally for navigation and location tracking. Media outlet The Telegraph reported alarm across the country's aviation sector regarding the navigation disruptions. There are suspicions of Russian interference behind the fake satellite signals misleading aircraft.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "airplane cockpit navigation",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/flagged/photo-1579750481098-8b3a62c9b85d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8YWlycGxhbmUlMjBjb2NrcGl0JTIwbmF2aWdhdGlvbnxlbnwxfDB8fHwxNzk4MzU4MzQ4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/airplane-cockpit-with-glowing-instrument-panels-kjqTlMHLci4?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Andrés Dallimonti",
+        "author_page": "https://unsplash.com/@andres_dallimonti?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "An airplane cockpit at night with glowing instrument panels and a horizon line",
+        "kind": "topic",
+        "words": "airplane cockpit navigation",
+        "v": 5
+      },
+      "published": "2026-12-27T07:48:50+00:00"
+    },
+    {
+      "key": "0ed9164549",
+      "lang": "en",
+      "title": "Singapore to keep up diplomatic momentum to achieve Asean goals",
+      "outlets": 2,
+      "topics": [
+        "invest",
+        "economy"
+      ],
+      "countries": [
+        "singapore",
+        "asean"
+      ],
+      "official": false,
+      "latest": "2026-12-27T04:21:59+00:00",
+      "first": "2026-12-27T04:21:59+00:00",
+      "refs": [
+        {
+          "source": "Inquirer.net",
+          "title": "Singapore to keep up diplomatic momentum to achieve Asean goals",
+          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOQ0p6MXhSTnBjZXNpdGtWWFhqUklxU2pkcklFTVptSFowRl9EaTBIQ0REaVN1c2xjcHhqMldwNnBzMHlHN3NWWExwOTl4S3lkV2dLTXJ1dVl3MkwzMUxzZVE3NzI5WmJVZlNJZFN4RGdLekpSc1pnSF8wZmxkdXJkbmpKb2dkSGJTUHhCekltVll6d1JVYzEzQjh5M0R1Tllab0FTYUpEbFE0LXV60gGsAUFVX3lxTE5DSnoxeFJOcGNlc2l0a1ZYWGpSSXFTamRySUVNWm1IWjBGX0RpMEhDRERpU3VzbGNweGoyV3A2cHMweUc3c1ZYTHA5OXhLeWRXZ0tNcnV1WXcyTDMxTHNlUTc3MjlaYlVmU0lkU3hEZ0t6SlJzWmdIXzBmbGR1cmRuakpvZ2RIYlNQeEJ6SW1WWXp3UlVjMTNCOHkzRHVOWVpvQVNhSkRsUTQtdXo?oc=5"
+        },
+        {
+          "source": "The Straits Times",
+          "title": "S’pore to keep up diplomatic momentum to achieve ASEAN goals alongside domestic ones",
+          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPQlFtNXo1N2pWRXlRcHNlRVZ0cWxWbDRHR0dmVzdXUUNaWWhlNmtfQlJFNnl0bHVBdU13QzhzR1Q3cmVWT2E4M3k3TVUyV0RkbVV1TWF3SGI2Y2RnUkV6andaQTl0RUNJb0dFTW5NeG9CM2RydXpXeE5NeC1kdm4yZXdhNktPaFgzal9KZHY2VFQ4NHFRV19CVkFDOW5TalYtR3lncFdzZ0NtS1gyNmJXU2ZqRFNVcE5Lc3lrWlJUYV9DLXZmWjNTQWJDaw?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "bg_km": "អាស៊ាន គឺជាអង្គការតំបន់ដែលមានប្រទេសសមាជិកចំនួន ១០ នៅអាស៊ីអាគ្នេយ៍។",
+      "bg_en": "ASEAN is a regional organization comprising 10 Southeast Asian nations.",
+      "title_km": "សិង្ហបុរីនឹងបន្តរក្សាសន្ទុះការទូតដើម្បីសម្រេចគោលដៅអាស៊ាននិងក្នុងស្រុក",
+      "title_en": "Singapore to Maintain Diplomatic Momentum for ASEAN and Domestic Goals",
+      "brief_km": "ប្រទេសសិង្ហបុរីនឹងបន្តរក្សាសន្ទុះការទូតរបស់ខ្លួនដើម្បីសម្រេចឱ្យបាននូវគោលដៅនានារបស់ អាស៊ាន។ អាស៊ាន គឺជាអង្គការតំបន់ដែលមានប្រទេសសមាជិកចំនួន ១០ នៅអាស៊ីអាគ្នេយ៍។ ប្រទេសនេះមានបំណងជំរុញគោលដៅតំបន់ទាំងនេះ ទន្ទឹមគ្នានឹងការសម្រេចគោលដៅផ្ទៃក្នុងរបស់ខ្លួន។ ដោយសារកម្ពុជាជាសមាជិក អាស៊ាន ការសម្រេចបាននូវគោលដៅអាស៊ានអាចមានឥទ្ធិពលលើកិច្ចសហប្រតិបត្តិការក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
+      "brief_en": "Singapore will maintain its diplomatic momentum to achieve ASEAN goals. ASEAN is a regional organization comprising 10 Southeast Asian nations. The country aims to pursue these regional objectives alongside its domestic priorities. As Cambodia is an ASEAN member, progress toward ASEAN goals can affect regional cooperation across Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "diplomatic meeting table",
+      "photo_tried": 5,
+      "published": "2026-12-27T07:48:50+00:00"
+    },
+    {
+      "key": "e3b31f1e3e",
+      "lang": "en",
+      "title": "Snow disrupts Japan air travel, over 200 flights scrapped",
+      "outlets": 2,
+      "topics": [
+        "travel"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-27T03:53:30+00:00",
+      "first": "2026-12-27T03:53:30+00:00",
+      "refs": [
+        {
+          "source": "The Jakarta Post",
+          "title": "Snow disrupts Japan air travel, over 200 flights scrapped",
+          "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPeTBZTVpYdzdfaTFRemVNYXFzd2FHU1VkYVlGSGlBTndOMVlNSU5aRDlPNERScHB2dTFPcVlMUUJrS3RtVDRKXzRKMVVhbjdCMUpFalk4WUZhTVoyeU9TcDRpcHdjcDNWR1N2NWtBWm1jZXJUenhCNFZ6OE9XRWIxOGR6OFZHXzJiYmlsMnBvRXN1VXVsdnJWVUtXblc0bm9USUp3d25BOVNGOUVfTzF0YkZQaWxSY2lDcW5RYW1WV3JHV1FjOGZyNUN4bGRHNFpXaE5GVWMzX0ZNcW85UU93ZGN3QUZBWjA?oc=5"
+        },
+        {
+          "source": "Inquirer – Global Nation",
+          "title": "Snow disrupts Japan air travel, over 200 flights scrapped",
+          "link": "https://globalnation.inquirer.net/353919/snow-disrupts-japan-air-travel-over-200-flights-scrapped",
+          "snip": "TOKYO, Japan— Heavy snow in Japan forced airlines to cancel more than 200 flights on Saturday, as officials issued a severe blizzard alert in the north. The landscape was blanketed in white in the northern Hokkaido…"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": true,
+      "title_km": "ព្រិលធ្លាក់ខ្លាំងរំខានដល់ការធ្វើដំណើរតាមផ្លូវអាកាសនៅជប៉ុន ដោយជើងហោះហើរជាង ២០០ ត្រូវលុបចោល",
+      "title_en": "Heavy snow disrupts Japan air travel with over 200 flights cancelled",
+      "brief_km": "ព្រិលធ្លាក់ខ្លាំងនៅប្រទេសជប៉ុនបានបង្ខំឱ្យក្រុមហ៊ុនអាកាសចរណ៍លុបចោលជើងហោះហើរជាង ២០០ ជើងនៅថ្ងៃសៅរ៍។ អាជ្ញាធរបានចេញការព្រមានអំពីព្យុះព្រិលធ្ងន់ធ្ងរនៅភាគខាងជើងនៃប្រទេស។ រូបភាពតាមទូរទស្សន៍ក្នុងស្រុកបានបង្ហាញថា ទេសភាពនៅតំបន់ Hokkaido ភាគខាងជើងត្រូវគ្របដណ្តប់ដោយព្រិលពណ៌ស។ ផ្លាកសញ្ញាចរាចរណ៍នៅក្នុងតំបន់នោះស្ទើរតែមើលមិនឃើញឡើយ។",
+      "brief_en": "Heavy snow in Japan forced airlines to cancel more than 200 flights on Saturday. Officials issued a severe blizzard alert in the northern part of the country. Local television images showed the landscape blanketed in white in the northern Hokkaido region. Traffic signs were barely visible in the affected area.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "airplane snow airport",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1664622073666-598a51c5f79c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8N3x8YWlycGxhbmUlMjBzbm93JTIwYWlycG9ydHxlbnwxfDB8fHwxNzk4MzU4MzQ2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-plane-on-the-snow-NHpNPDAioS0?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Dmitry Ant",
+        "author_page": "https://unsplash.com/@ant746?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "a plane on the snow",
+        "kind": "topic",
+        "words": "airplane snow airport",
+        "v": 5
+      },
+      "published": "2026-12-27T07:48:50+00:00"
+    },
+    {
+      "key": "9f06913694",
+      "lang": "en",
+      "title": "Indonesia aims to end salt imports by 2029",
+      "outlets": 3,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "indonesia"
+      ],
+      "official": false,
+      "latest": "2026-12-27T01:31:00+00:00",
+      "first": "2026-12-26T12:22:43+00:00",
+      "refs": [
+        {
+          "source": "Straits Times – Asia",
+          "title": "Indonesia aims to end salt imports by 2029",
+          "link": "https://www.straitstimes.com/asia/se-asia/indonesia-aims-to-end-salt-imports-by-2029",
+          "snip": "Current national salt production is insufficient to meet total domestic demand."
+        },
+        {
+          "source": "Borneo Bulletin",
+          "title": "Indonesia seeks to phase out salt imports by 2029",
+          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1hWlF5MW9fNFAwZE5GOWoyTUl5R1RaYS0yc054bk45VDgyODlrbXNYSWFPY3ZQNVFRSmh4UWo0bjJJaEVHMzJNc3VRZ3FxS1RkdEg1eU52SDhhSlJkUVhzMjJMV0pqdw?oc=5"
+        },
+        {
+          "source": "The Jakarta Post",
+          "title": "Indonesia aims to end salt imports by 2029",
+          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPek1MZEZRQ3JKYzcyX2xqd1AxWjdJajBZRjNsdmpIdXdBTkx5a3RibEFiVGdQbGdIV2VqemUwWHprMGI4eWNIelhjU2tjWC0wVDhCeE90T3RUbEktcFFLWldieEtuRGZqSm9YLVVEM3JuWjN0ZFZaQTRXS2NpWGkzUWxfUHBXeGVuM3ZxdWl6YW4yWU5WWGpaSQ?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "merged": [
+        "1cc1d4970a"
+      ],
       "photo_words": "none",
       "photo_tried": 5,
+      "title_km": "ឥណ្ឌូណេស៊ីមានគោលដៅបញ្ចប់ការនាំចូលអំបិលត្រឹមឆ្នាំ២០២៩",
+      "title_en": "Indonesia Aims to Phase Out Salt Imports by 2029",
+      "brief_km": "ប្រទេសឥណ្ឌូណេស៊ីមានគោលដៅកាត់បន្ថយការនាំចូលអំបិលជាជំហានៗ។ ប្រទេសនេះស្វែងរកការបញ្ចប់ការនាំចូលអំបិលពីបរទេសទាំងស្រុងត្រឹមឆ្នាំ២០២៩។ ឥណ្ឌូណេស៊ីគឺជាសមាជិកអាស៊ាន ដូច្នេះការផ្លាស់ប្តូរគោលនយោបាយនាំចូលរបស់ខ្លួនអាចប៉ះពាល់ដល់ពាណិជ្ជកម្មទំនិញនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
+      "brief_en": "Indonesia is aiming to phase out its salt imports. The country seeks to completely end bringing in foreign salt by 2029. Indonesia is an ASEAN member, so changes in its import policies can affect commodity trade in Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
       "published": "2026-12-26T23:49:02+00:00"
     },
     {
-      "key": "6ce1aae932",
+      "key": "5ff8ef27da",
       "lang": "en",
-      "title": "South Korea begins work on nuclear-powered submarine, seeks US fuel",
+      "title": "SK Hynix starts HBM4E chip production as Samsung rivalry intensifies",
       "outlets": 2,
       "topics": [
         "economy"
       ],
       "countries": [],
       "official": false,
-      "latest": "2026-12-26T19:25:08+00:00",
+      "latest": "2026-12-27T01:23:00+00:00",
+      "first": "2026-12-27T01:23:00+00:00",
+      "refs": [
+        {
+          "source": "Straits Times – Business",
+          "title": "SK Hynix starts HBM4E chip production as Samsung rivalry intensifies",
+          "link": "https://www.straitstimes.com/business/sk-hynix-starts-hbm4e-chip-production-as-samsung-rivalry-intensifies",
+          "snip": "The two companies are major suppliers of critical components for AI data centres."
+        },
+        {
+          "source": "CNA Business",
+          "title": "SK Hynix starts HBM4E chip production as Samsung rivalry intensifies",
+          "link": "https://www.channelnewsasia.com/east-asia/sk-hynix-nvidia-supplier-chip-samsung-rivalry-data-centres-6737946",
+          "snip": "SK Hynix said the next-generation high-bandwidth memory (HBM) chips offer major improvements in both performance and power efficiency, enabling AI processors to handle complex workloads faster and more efficiently."
+        }
+      ],
+      "media": [],
+      "region": "western",
+      "global": true,
+      "title_km": "ក្រុមហ៊ុន SK Hynix ចាប់ផ្តើមផលិតបន្ទះឈីប HBM4E ខណៈការប្រកួតប្រជែងជាមួយ Samsung កាន់តែខ្លាំងក្លា",
+      "title_en": "SK Hynix Begins HBM4E Chip Production Amid Intensifying Samsung Rivalry",
+      "brief_km": "ក្រុមហ៊ុន SK Hynix (ក្រុមហ៊ុនផលិតបន្ទះឈីបរបស់កូរ៉េខាងត្បូង) បានចាប់ផ្តើមការផលិតបន្ទះឈីបអង្គចងចាំ HBM4E ខណៈពេលដែលការប្រកួតប្រជែងជាមួយក្រុមហ៊ុន Samsung កាន់តែខ្លាំងក្លា។ ក្រុមហ៊ុនទាំងពីរនេះគឺជាអ្នកផ្គត់ផ្គង់ដ៏សំខាន់នៃសមាសភាគសំខាន់ៗសម្រាប់មជ្ឈមណ្ឌលទិន្នន័យបញ្ញាសិប្បនិម្មិត (AI)។ ក្រុមហ៊ុន SK Hynix បានឱ្យដឹងថា បន្ទះឈីបអង្គចងចាំជំនាន់ថ្មីនេះផ្តល់នូវការកែលម្អយ៉ាងខ្លាំងទាំងលើប្រសិទ្ធភាពការងារ និងការសន្សំសំចៃថាមពល។ ក្រុមហ៊ុនបានបន្ថែមថា បន្ទះឈីបទាំងនេះជួយឱ្យប្រព័ន្ធដំណើរការ AI អាចដោះស្រាយការងារស្មុគស្មាញបានលឿន និងមានប្រសិទ្ធភាពជាងមុន។",
+      "brief_en": "SK Hynix (a South Korean chipmaker) has started production of HBM4E memory chips as its rivalry with Samsung intensifies. Both companies are major suppliers of critical components for artificial intelligence (AI) data centres. SK Hynix said the next-generation high-bandwidth memory chips offer major improvements in performance and power efficiency. The company added that the chips enable AI processors to handle complex workloads faster and more efficiently.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "microchip circuit board",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1675602488512-bdd631490fcb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8bWljcm9jaGlwJTIwY2lyY3VpdCUyMGJvYXJkfGVufDF8MHx8fDE3OTgzNTgzNDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-close-up-of-a-computer-chip-on-a-printed-circuit-board-tTurhPw9bwQ?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Bermix Studio",
+        "author_page": "https://unsplash.com/@bermixstudio?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "a close up of a computer chip on a printed circuit board",
+        "kind": "topic",
+        "words": "microchip circuit board",
+        "v": 5
+      },
+      "published": "2026-12-27T07:48:50+00:00"
+    },
+    {
+      "key": "6ce1aae932",
+      "lang": "en",
+      "title": "Seoul begins work on nuclear-powered submarine, seeks US fuel: president",
+      "outlets": 3,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-27T00:02:55+00:00",
       "first": "2026-12-26T19:25:08+00:00",
       "refs": [
+        {
+          "source": "The Jakarta Post",
+          "title": "Seoul begins work on nuclear-powered submarine, seeks US fuel: president",
+          "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPTlBzNlUtdTNfSF9CX01jeWhhVU1fX0t6NmU1T2R3UjFJUWFIS1BwVHlwOWQ0VVRVWVpnaU9UTDdwd0EwYnBVTXZ0bnJqOHFpTk5BcWNMdWt4X1dDbHhGbDBQbVlnbVhUTGRrblNBOXBKSHJ0ZjI5R202UENqemRnaDVEY1U4UzIxVG5xUHhEV1M4WkdsdXpWYWtYU3djblZoV1Ryc1FiSmtCYjNXSWZRVWJCdzBZWk1kcnVKcVVnOWNfRy1vemNrOFJrX0luRndmMFhOeThpUGY1MVRHcGk2Z1pBQ0FsWlJkUTNMVkRPYXdZZw?oc=5"
+        },
         {
           "source": "Inquirer – Global Nation",
           "title": "South Korea begins work on nuclear-powered submarine, seeks US fuel",
@@ -122,6 +349,9 @@
       "media": [],
       "region": "asia",
       "global": true,
+      "merged": [
+        "a3ff848271"
+      ],
       "photo": {
         "src": "https://images.unsplash.com/photo-1759687448389-757d021525d0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Nnx8bWlsaXRhcnklMjBzdWJtYXJpbmV8ZW58MXwwfHx8MTc5ODI4NjAwOHww&ixlib=rb-4.1.0&q=80&w=1080",
         "page": "https://unsplash.com/photos/a-large-submarine-docked-in-the-water-1D9y2b_M-qE?utm_source=khmer_asian_news&utm_medium=referral",
@@ -147,15 +377,115 @@
       "published": "2026-12-26T11:48:50+00:00"
     },
     {
+      "key": "ea66253d4d",
+      "lang": "en",
+      "title": "Coinbase says hackers exploited bug to steal corporate cash",
+      "outlets": 2,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-26T23:35:00+00:00",
+      "first": "2026-12-26T23:35:00+00:00",
+      "refs": [
+        {
+          "source": "Straits Times – Business",
+          "title": "Coinbase says hackers exploited bug to steal corporate cash",
+          "link": "https://www.straitstimes.com/business/coinbase-says-hackers-exploited-bug-to-steal-corporate-cash",
+          "snip": "An unverified post on X claimed that around US$80 million (S$104 million) was withdrawn."
+        },
+        {
+          "source": "CNA Business",
+          "title": "Coinbase says hackers exploited bug to steal corporate cash",
+          "link": "https://www.channelnewsasia.com/business/coinbase-says-hackers-exploited-bug-steal-corporate-cash-6737926"
+        }
+      ],
+      "media": [],
+      "region": "western",
+      "global": true,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1618060932014-4deda4932554?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OHx8Y3liZXIlMjBzZWN1cml0eSUyMGNvbXB1dGVyfGVufDF8MHx8fDE3OTgwNzAwODh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/open-padlock-with-scattered-keyboard-keys-zAhAUSdRLJ8?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "FlyD",
+        "author_page": "https://unsplash.com/@flyd2069?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "An open padlock surrounded by scattered black computer keyboard keys under red and green l",
+        "kind": "topic",
+        "words": "cyber security computer",
+        "v": 5
+      },
+      "photo_words": "cyber security computer",
+      "photo_tried": 5,
+      "title_km": "Coinbase និយាយថា ក្រុមហេកឃ័របានកេងប្រវ័ញ្ចចន្លោះប្រហោងប្រព័ន្ធដើម្បីលួចសាច់ប្រាក់ក្រុមហ៊ុន",
+      "title_en": "Coinbase says hackers exploited bug to steal corporate cash",
+      "brief_km": "ក្រុមហ៊ុន Coinbase (វេទិកាជួញដូររូបិយប័ណ្ណឌីជីថលរបស់សហរដ្ឋអាមេរិក) បាននិយាយថា ក្រុមហេកឃ័របានកេងប្រវ័ញ្ចចន្លោះប្រហោងប្រព័ន្ធ ដើម្បីលួចសាច់ប្រាក់របស់ក្រុមហ៊ុន។ ការប្រកាសដែលមិនទាន់ផ្ទៀងផ្ទាត់នៅលើបណ្តាញ X បានអះអាងថា ប្រាក់ប្រហែល ៨០ លានដុល្លារអាមេរិកត្រូវបានដកចេញ។ សារព័ត៌មានបានបញ្ជាក់ថា ទឹកប្រាក់នោះស្មើនឹង ១០៤ លានដុល្លារសិង្ហបុរី។",
+      "brief_en": "Coinbase (a US cryptocurrency exchange platform) stated that hackers exploited a bug to steal corporate cash. An unverified post on X claimed that around 80 million US dollars was withdrawn. The news outlet noted that this amount is equivalent to 104 million Singapore dollars.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-26T23:49:02+00:00"
+    },
+    {
+      "key": "54526dec1b",
+      "lang": "en",
+      "title": "Thailand foreign investment rises 11pc",
+      "outlets": 3,
+      "topics": [
+        "invest"
+      ],
+      "countries": [
+        "thailand"
+      ],
+      "official": false,
+      "latest": "2026-12-26T21:17:35+00:00",
+      "first": "2026-12-26T21:17:35+00:00",
+      "refs": [
+        {
+          "source": "Borneo Bulletin",
+          "title": "Thailand foreign investment rises 11pc",
+          "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBlaGxTS3p2ZFJTdktOXzN6MVg5aFhYazd1TDlLTUpuaURzcmQ3QnZQZ29oVERpMDA4Wno3dEdzdzhPRHlmQ2xlUnFIUnJ3amQzZ3VjMmROQnZmQ2xpeFdCZEZsbG5uNGxqUFpGUy14MnUzZmpReEZDRQ?oc=5"
+        },
+        {
+          "source": "jiji press",
+          "title": "Foreign investment in Thailand tops THB344 billion in first 11 months of 2026",
+          "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1ROHhLNUhPLUZnb2lJcnJCbzhTTmU1QjNvS3hfazBaNU5LaFdRaXdmZFBlbmFJWTNYVU4zMmt5VEdQVzRTUS1RbkpvQUtIb3pweEdtOVBFcXhnVERJNXJLcHRKVTh1UGh2VkpyZVVB?oc=5"
+        },
+        {
+          "source": "Nation Thailand",
+          "title": "Foreign investment in Thailand tops THB344 billion in first 11 months of 2026",
+          "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE0xNnI3VVFUOVdsR3l0cW94R0ZGT0NyNkE4S1FqcXFVMEpmOGppLU9ObTE5d0h3YWd1anVzY0Vvbkk5UGZEVHVpSWM5dGdBdGZMZHdtdWZpVTFMUDA2U0VFbDF0S09hUDBaU3JB?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "photo_words": "none",
+      "photo_tried": 5,
+      "title_km": "ការវិនិយោគបរទេសនៅថៃកើនឡើង ១១ ភាគរយ ដល់ជាង ៣៤៤ ពាន់លានបាត",
+      "title_en": "Foreign Investment in Thailand Rises 11 Percent to Top THB344 Billion",
+      "brief_km": "ការវិនិយោគបរទេសនៅប្រទេសថៃបានកើនឡើងរហូតដល់ជាង ៣៤៤ ពាន់លានបាត ក្នុងរយៈពេល ១១ ខែដំបូងនៃឆ្នាំ ២០២៦។ កំណើននេះតំណាងឱ្យការកើនឡើង ១១ ភាគរយ នៃការវិនិយោគបរទេសនៅក្នុងប្រទេសនេះ។ កម្ពុជា និងថៃ គឺជាសមាជិកអាស៊ាន ដូច្នេះកំណើនវិនិយោគនៅថៃអាចមានឥទ្ធិពលលើសកម្មភាពសេដ្ឋកិច្ច និងពាណិជ្ជកម្មនៅអាស៊ីអាគ្នេយ៍។",
+      "brief_en": "Foreign investment in Thailand topped THB344 billion in the first 11 months of 2026. This figure represents an 11 percent rise in foreign investment for the country. Cambodia and Thailand are both members of ASEAN, so strong foreign investment in Thailand may influence trade and economic activity in Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-26T23:49:02+00:00"
+    },
+    {
       "key": "80d939c68f",
       "lang": "en",
       "title": "Korea Customs says cyberattack may have exposed 860,000 users’ data",
-      "outlets": 3,
+      "outlets": 5,
       "topics": [
         "invest",
+        "people",
         "travel"
       ],
-      "countries": [],
+      "countries": [
+        "singapore"
+      ],
       "official": false,
       "latest": "2026-12-26T15:20:12+00:00",
       "first": "2026-12-26T15:20:12+00:00",
@@ -167,9 +497,19 @@
           "snip": "The Korea Customs Service said Friday that a suspected AI-powered cyberattack on its online travel customs declaration website may have exposed the personal information of around 860,000 users. The agency said it…"
         },
         {
+          "source": "Cambodianess",
+          "title": "Japan Says Data Of 300,000 People Exposed After Cyberattack",
+          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOd180ejJ1UG92MmhZMDgyaDFGZWN3OEd5YXpiZl8zMkJOUDRfVmtIWHo5aG5nTmNqUzlIanJzcHU5bW8xLUVzQjdTbDNCQXplZldZa0Jtc1psYVp2YndkbTRYZk5sSlFKaXRneGxJc3ZpVE1nby1QeS1Vc3pxUUdRRHZiS2tHUW1WZzBhemstQ21MMmw1dnc?oc=5"
+        },
+        {
           "source": "Borneo Bulletin",
           "title": "South Korea says suspected AI hack exposes data of 860,000 travellers",
-          "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBadTloUGhJWHJjbmF6VXdyU3VyTlRXNXhqZ3NMQUx3Yk9JRy03bkdHZV9TVjUzSFRHNmN0MUJKN1Q5YWNUTVk5Z05QS2dLVWJVMEdvb3JVWk1rbG5mdHFQZy1pbG93b2pQ?oc=5"
+          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9tZXNsVkNiZmx5aGRMSkNpT2pDYlJiTDMtaU54cGNmUlhNeld1X09JbGpVSUszLVIxbWNqaHJaUVdGcnpTc1huR2FPUjNKeFlVTmNQa2I2WmV0WWczTWd5M3dDcmpSQQ?oc=5"
+        },
+        {
+          "source": "Yeni Safak English",
+          "title": "Cyberattack exposes data of 1.1M people at Singapore health group",
+          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxORlQ0ZjJrV3FNQTlRY2tDNmtQTTliVUE2R3RiN25UZzRZekJlemx3cmZ3UGhrMVJybjF4RGNjNF9Zd0c3ejFjZXppQVpwUnVXVGNMbnpobkp2VUUzWGRONnRMaDRjNE1TbzkwcXR3eVRRQ21BcjBaQ0Nlakp0TFI3eHhZZmRoM0ZYaG5CYllZaThFT0VFTlZfa2NVSGs1SWlaZi04N09mYnlGekFp?oc=5"
         },
         {
           "source": "Straits Times – Asia",
@@ -180,7 +520,7 @@
       ],
       "media": [],
       "region": "asia",
-      "global": true,
+      "global": false,
       "photo": {
         "src": "https://images.unsplash.com/photo-1614064548237-096f735f344f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8M3x8Y29tcHV0ZXIlMjBzZXJ2ZXIlMjBzZWN1cml0eXxlbnwxfDB8fHwxNzk4MjcxOTc0fDA&ixlib=rb-4.1.0&q=80&w=1080",
         "page": "https://unsplash.com/photos/padlock-on-laptop-with-light-trails-C5pXRFEjq3w?utm_source=khmer_asian_news&utm_medium=referral",
@@ -231,29 +571,21 @@
           "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPcy1HNGF1N2FUZEV3dVZrYkJielJTSENjeDBnUWYxQVRiVXA1VEIyMXFJVkRmN1c4WWVVbG1vcUN0NVZkRjVtbDkxbjRoOXBBX2xwWnpoek1ZZjRyLWZVSlVGbTZTQ3Q2NUNVbHlQSzNNSllVUmZneU1QYlZUd2dtcXFkT3JVb2Y3NHpYNHFQUWdCcHNSVVFYbzdZSmc5aXM?oc=5"
         },
         {
+          "source": "www.nampa.org",
+          "title": "Cambodia approves 2026-2030 national AI strategy to boost economy",
+          "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE52Y0VLem9VQWI4MVN4Ty0tcVowZFpQeHdoNkw4b20talYycDNtazZDSmFSd0FvSW80RWJmSmlWb3preW9kZlBmbDU1TQ?oc=5"
+        },
+        {
           "source": "Khmer Times",
           "title": "Cambodia approves 2026-2030 national AI strategy to boost economy",
           "link": "https://t.me/khmertimesbreakingnews/101238",
           "snip": "26 December, 2026 The government approved the National Strategy on Artificial Intelligence (AI) 2026-2030 yesterday to drive the country's digital transformation."
-        },
-        {
-          "source": "www.nampa.org",
-          "title": "Cambodia approves 2026-2030 national AI strategy to boost economy",
-          "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE52Y0VLem9VQWI4MVN4Ty0tcVowZFpQeHdoNkw4b20talYycDNtazZDSmFSd0FvSW80RWJmSmlWb3preW9kZlBmbDU1TQ?oc=5"
         }
       ],
-      "media": [
-        {
-          "type": "photo",
-          "link": "https://t.me/khmertimesbreakingnews/101238",
-          "source": "Khmer Times",
-          "published": "2026-12-26T00:20:17+00:00"
-        }
-      ],
+      "media": [],
       "region": "cambodia",
       "global": false,
-      "bg_km": "បញ្ញាសិប្បនិម្មិត សំដៅលើប្រព័ន្ធកុំព្យូទ័រដែលត្រូវបានរចនាឡើងដើម្បីបំពេញភារកិច្ចដែលជាធម្មតាត្រូវការបញ្ញារបស់មនុស្ស។",
-      "bg_en": "Artificial intelligence refers to computer systems designed to perform tasks that typically require human intelligence.",
+      "photo_words": "none",
       "title_km": "កម្ពុជាអនុម័តយុទ្ធសាស្ត្រជាតិស្តីពីបញ្ញាសិប្បនិម្មិត ឆ្នាំ២០២៦-២០៣០ ដើម្បីរុញច្រានសេដ្ឋកិច្ច",
       "title_en": "Cambodia approves 2026-2030 national AI strategy to boost economy",
       "brief_km": "រាជរដ្ឋាភិបាលកម្ពុជាបានអនុម័តយុទ្ធសាស្ត្រជាតិស្តីពីបញ្ញាសិប្បនិម្មិត (AI) ឆ្នាំ២០២៦-២០៣០។ បញ្ញាសិប្បនិម្មិត សំដៅលើប្រព័ន្ធកុំព្យូទ័រដែលត្រូវបានរចនាឡើងដើម្បីបំពេញភារកិច្ចដែលជាធម្មតាត្រូវការបញ្ញារបស់មនុស្ស។ ផែនការនេះផ្តោតលើការរុញច្រានការបរិវត្តកម្មឌីជីថលរបស់ប្រទេស។ រាជរដ្ឋាភិបាលមានគោលបំណងប្រើប្រាស់យុទ្ធសាស្ត្រនេះដើម្បីលើកកម្ពស់សេដ្ឋកិច្ចជាតិរបស់កម្ពុជា។",
@@ -261,8 +593,8 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "photo_words": "computer server room",
-      "published": "2026-12-26T23:49:02+00:00"
+      "published": "2026-12-26T23:49:02+00:00",
+      "photo_tried": 5
     },
     {
       "key": "c32c7ebb09",
@@ -353,17 +685,6 @@
       "media": [],
       "region": "asia",
       "global": true,
-      "bg_km": "Don Quijote គឺជាខ្សែសង្វាក់ហាងទំនិញបញ្ចុះតម្លៃដ៏ពេញនិយមមួយនៅប្រទេសជប៉ុន។",
-      "bg_en": "Don Quijote is a popular discount store chain based in Japan.",
-      "title_km": "ជនជាតិចិន ៩ នាក់ត្រូវប៉ូលីសជប៉ុនចាប់ខ្លួនពីបទឆបោកពិន្ទុនៅហាង Don Quijote",
-      "title_en": "Nine Chinese Nationals Arrested in Japan Over Don Quijote Points Fraud",
-      "brief_km": "អាជ្ញាធរជប៉ុនបានចាប់ខ្លួនជនជាតិចិនចំនួន ៩ នាក់ ពាក់ព័ន្ធនឹងការប្រើប្រាស់ពិន្ទុឆបោកនៅតាមហាង Don Quijote ក្នុងទីក្រុងតូក្យូ។ Don Quijote គឺជាខ្សែសង្វាក់ហាងទំនិញបញ្ចុះតម្លៃដ៏ពេញនិយមមួយនៅប្រទេសជប៉ុន។ ក្រុមជនសង្ស័យត្រូវបានចោទប្រកាន់ថាបានប្រើប្រាស់ពិន្ទុឆបោកដែលមានតម្លៃ ១៨ លានយ៉េន ដើម្បីទិញទំនិញនៅខ្សែសង្វាក់ហាងទំនិញមួយនេះ។ ទំនិញដែលពួកគេបានទិញរួមមានស្រាតម្លៃថ្លៃ និងផលិតផលផ្សេងៗទៀត។",
-      "brief_en": "Authorities in Japan have arrested nine Chinese nationals over the alleged use of fraudulent points at Don Quijote stores in Tokyo. Don Quijote is a popular discount store chain based in Japan. The suspects allegedly used 18 million yen worth of fraudulent points to buy goods at the store chain. The purchases included expensive liquor and other products.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "retail store shopping",
-      "photo_tried": 5,
       "photo": {
         "src": "https://images.unsplash.com/photo-1759323321196-2813db509285?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Nnx8cmV0YWlsJTIwc3RvcmUlMjBzaG9wcGluZ3xlbnwxfDB8fHwxNzk4MzI5NjU1fDA&ixlib=rb-4.1.0&q=80&w=1080",
         "page": "https://unsplash.com/photos/interior-view-of-a-well-lit-retail-store-with-merchandise-displays-YDde9egYzhw?utm_source=khmer_asian_news&utm_medium=referral",
@@ -377,59 +698,28 @@
         "words": "retail store shopping",
         "v": 5
       },
-      "published": "2026-12-26T23:49:02+00:00"
-    },
-    {
-      "key": "9f06913694",
-      "lang": "en",
-      "title": "Indonesia seeks to phase out salt imports by 2029",
-      "outlets": 2,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "indonesia"
-      ],
-      "official": false,
-      "latest": "2026-12-26T12:22:43+00:00",
-      "first": "2026-12-26T12:22:43+00:00",
-      "refs": [
-        {
-          "source": "Borneo Bulletin",
-          "title": "Indonesia seeks to phase out salt imports by 2029",
-          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1hWlF5MW9fNFAwZE5GOWoyTUl5R1RaYS0yc054bk45VDgyODlrbXNYSWFPY3ZQNVFRSmh4UWo0bjJJaEVHMzJNc3VRZ3FxS1RkdEg1eU52SDhhSlJkUVhzMjJMV0pqdw?oc=5"
-        },
-        {
-          "source": "The Jakarta Post",
-          "title": "Indonesia aims to end salt imports by 2029",
-          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPek1MZEZRQ3JKYzcyX2xqd1AxWjdJajBZRjNsdmpIdXdBTkx5a3RibEFiVGdQbGdIV2VqemUwWHprMGI4eWNIelhjU2tjWC0wVDhCeE90T3RUbEktcFFLWldieEtuRGZqSm9YLVVEM3JuWjN0ZFZaQTRXS2NpWGkzUWxfUHBXeGVuM3ZxdWl6YW4yWU5WWGpaSQ?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "title_km": "ឥណ្ឌូណេស៊ីមានគោលដៅបញ្ចប់ការនាំចូលអំបិលត្រឹមឆ្នាំ២០២៩",
-      "title_en": "Indonesia Aims to Phase Out Salt Imports by 2029",
-      "brief_km": "ប្រទេសឥណ្ឌូណេស៊ីមានគោលដៅកាត់បន្ថយការនាំចូលអំបិលជាជំហានៗ។ ប្រទេសនេះស្វែងរកការបញ្ចប់ការនាំចូលអំបិលពីបរទេសទាំងស្រុងត្រឹមឆ្នាំ២០២៩។ ឥណ្ឌូណេស៊ីគឺជាសមាជិកអាស៊ាន ដូច្នេះការផ្លាស់ប្តូរគោលនយោបាយនាំចូលរបស់ខ្លួនអាចប៉ះពាល់ដល់ពាណិជ្ជកម្មទំនិញនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
-      "brief_en": "Indonesia is aiming to phase out its salt imports. The country seeks to completely end bringing in foreign salt by 2029. Indonesia is an ASEAN member, so changes in its import policies can affect commodity trade in Southeast Asia.",
+      "photo_words": "retail store shopping",
+      "photo_tried": 5,
+      "title_km": "ជនជាតិចិន ៩ នាក់ត្រូវប៉ូលីសជប៉ុនចាប់ខ្លួនពីបទឆបោកពិន្ទុនៅហាង Don Quijote",
+      "title_en": "Nine Chinese Nationals Arrested in Japan Over Don Quijote Points Fraud",
+      "brief_km": "អាជ្ញាធរជប៉ុនបានចាប់ខ្លួនជនជាតិចិនចំនួន ៩ នាក់ ពាក់ព័ន្ធនឹងការប្រើប្រាស់ពិន្ទុឆបោកនៅតាមហាង Don Quijote ក្នុងទីក្រុងតូក្យូ។ Don Quijote គឺជាខ្សែសង្វាក់ហាងទំនិញបញ្ចុះតម្លៃដ៏ពេញនិយមមួយនៅប្រទេសជប៉ុន។ ក្រុមជនសង្ស័យត្រូវបានចោទប្រកាន់ថាបានប្រើប្រាស់ពិន្ទុឆបោកដែលមានតម្លៃ ១៨ លានយ៉េន ដើម្បីទិញទំនិញនៅខ្សែសង្វាក់ហាងទំនិញមួយនេះ។ ទំនិញដែលពួកគេបានទិញរួមមានស្រាតម្លៃថ្លៃ និងផលិតផលផ្សេងៗទៀត។",
+      "brief_en": "Authorities in Japan have arrested nine Chinese nationals over the alleged use of fraudulent points at Don Quijote stores in Tokyo. Don Quijote is a popular discount store chain based in Japan. The suspects allegedly used 18 million yen worth of fraudulent points to buy goods at the store chain. The purchases included expensive liquor and other products.",
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "photo_words": "none",
-      "photo_tried": 5,
       "published": "2026-12-26T23:49:02+00:00"
     },
     {
       "key": "0b4d59bae8",
       "lang": "en",
       "title": "China reports 478 Myawaddy scam arrests in December 25 update",
-      "outlets": 2,
+      "outlets": 5,
       "topics": [
         "useful"
       ],
       "countries": [],
       "official": false,
-      "latest": "2026-12-26T09:01:00+00:00",
+      "latest": "2026-12-27T00:44:42+00:00",
       "first": "2026-12-26T09:01:00+00:00",
       "refs": [
         {
@@ -441,6 +731,21 @@
           "source": "Nation Thailand",
           "title": "China reports 478 Myawaddy scam arrests in Dec 25 update",
           "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBJdEZRRlVNaWpzbmc4emQ3REVfbVhDbk9iU1cwemlfSWQzR2RucTFKR3hSRzVxLUp1VURfWFhjcFNuM3pseWxzMDQ0b3hPYWdxX1hqMFFhTXROQ0RkZ2h5cjB3?oc=5"
+        },
+        {
+          "source": "Vietnam.vn",
+          "title": "China, Myanmar, and Thailand jointly arrested 478 suspects at fraud rings.",
+          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPazN4a1JYQzhVNUVEZEpRLTh3M1VWaUtpLVRNTjR3Q051T3g0ZFNSbUhEckpMS2hDa1RyeE9oTUlHSUZUdU1Tekc2UWdnY0JzX3JKMDNnekJjZlF6ejcyU3VfbHo0b0oxdHFUZUxhOUFBcVJzUWp3Sko1Ml9zTUNTcVZNTGlidFFoNEJPX3lyYjRBY0ZKT1VycjVwdm53cW5oOEs4QkQyMGI?oc=5"
+        },
+        {
+          "source": "news.sbs.co.kr",
+          "title": "China, Myanmar, and Thailand Joint Operation Arrests 478 Online Scam Suspects",
+          "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1qblV3RTFjQnhGNlNnaW9GMTYwZjhYalhTUVE2X0hUN1Y4dER1aFhxekVYNUlhVDg1OUxMMmc5Yy1SUlM3ZWVNN3BPa0s4dzNzR3VwaGhTeWlWd3FLd3AwNUczdk8zVDBkYUtNNDB3?oc=5"
+        },
+        {
+          "source": "NST Online",
+          "title": "China, Myanmar, Thailand police arrest 478 in telecom scam crackdown",
+          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPSXZlbklzelpTUGhkbDdacVVxVDU4QzloODJkUGEyVDBySTZ5VEFkTVhIV3l2WlQyVU5GazlETXh5WDF0VzUzQ3BPa0FENzluVmo2TFlhQzFOeGhFeHBSMm4yOE5GcDFER0ZTcmFLSnhKbTlCTTdWR1Z5U0dNN1pOY2hzVTVrVFA1WXQ2UWlmNVNUZG1MeWpLNWdFaGFYYXF3ME4wSU5kYjJXUXhoYjZWMUpMVG9DQdIBuwFBVV95cUxNSkVVU0N6N3V1b2R5SVB3djFPLUV1OVdraTZFbUdEajg0N0ZfSG1PNWRpSmdCYU9SVXlUTjdNeWJoR1k1NVlmaGRJQzVGVTRTMHZSWHZLUHlBQkZ5TE8tLTdxOF9vSjVrYVZwUXJxTG9hZUpDWkdDd3RTNmhhUU1BOGxLUDBIakNpdkFXbXJ5VG1OM0FPbnBYSU1BYnEyR3pLaUxETUcxRVROdmZsNlZUcThnZzVHeHY3eUNF?oc=5"
         }
       ],
       "media": [],
@@ -454,7 +759,11 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "published": "2026-12-26T11:48:50+00:00"
+      "published": "2026-12-26T11:48:50+00:00",
+      "merged": [
+        "b8cd3f2d31"
+      ],
+      "updated": "2026-12-27T00:44:42+00:00"
     },
     {
       "key": "45baf8d6c8",
@@ -497,7 +806,7 @@
     {
       "key": "ab08840565",
       "lang": "km",
-      "title": "ARDB និង ធនាគារវឌ្ឍនៈ បង្កើតភាពជាដៃគូ ដើម្បីរួមចំណែកជំរុញការអភិវឌ្ឍវិស័យកសិកម្ម និងកំណើនសេដ្ឋកិច្ចកម្ពុជា",
+      "title": "ធនាគារ ARDB និងធនាគារវឌ្ឍនៈ បង្កើតភាពជាដៃគូ ដើម្បីរួមចំណែកជំរុញកំណើន សេដ្ឋកិច្ចកម្ពុជា ប្រកបដោយចីរភាព",
       "outlets": 3,
       "topics": [
         "economy"
@@ -510,36 +819,32 @@
       "first": "2026-12-25T12:53:20+00:00",
       "refs": [
         {
-          "source": "Fresh News",
-          "title": "ARDB និង ធនាគារវឌ្ឍនៈ បង្កើតភាពជាដៃគូ ដើម្បីរួមចំណែកជំរុញការអភិវឌ្ឍវិស័យកសិកម្ម និងកំណើនសេដ្ឋកិច្ចកម្ពុជា",
-          "link": "https://t.me/freshnewsasia/314697",
-          "snip": "Join Channel & Reel CoolApp"
-        },
-        {
-          "source": "TVK",
-          "title": "ធនាគារអភិវឌ្ឍន៍ជនបទ និងកសិកម្ម (ARDB) និងធនាគារ វឌ្ឍនៈ បង្កើតភាពជាដៃគូ ដើម្បីរួមចំណែកជំរុញការអភិវឌ្ឍវិស័យកសិកម្ម និងកំណើនសេដ្ឋកិច្ចកម្ពុជាប្រកបដោយចីរភាព",
-          "link": "https://t.me/TVKCambodia/144582",
-          "snip": "អានអត្ថបទពេញ 🔗 JOIN TVK ﻿"
-        },
-        {
           "source": "DAP News",
           "title": "ធនាគារ ARDB និងធនាគារវឌ្ឍនៈ បង្កើតភាពជាដៃគូ ដើម្បីរួមចំណែកជំរុញកំណើន សេដ្ឋកិច្ចកម្ពុជា ប្រកបដោយចីរភាព",
           "link": "https://dap-news.com/national/2026/12/26/657384/",
           "snip": "ភ្នំពេញ ៖ លោកបណ្ឌិត កៅ ថាច ប្រតិភូរាជរដ្ឋាភិបាលទទួលបន្ទុកជាអគ្គនាយកធនាគារអភិវឌ្ឍន៍ជនបទ និងកសិកម្ម (ARDB) និងលោកបណ្ឌិត Anthony Chin Min Khong អគ្គនាយកធនាគារវឌ្ឍនៈ បានអញ្ជើញចូលរួមពិធីចុះហត្ថលេខា លើអនុស្សរណៈនៃការយោគយល់គ្នា…"
-        }
-      ],
-      "media": [
+        },
         {
-          "type": "photo",
-          "link": "https://t.me/freshnewsasia/314697",
+          "source": "TVK website",
+          "title": "ធនាគារអភិវឌ្ឍន៍ជនបទ និងកសិកម្ម (ARDB) និងធនាគារ វឌ្ឍនៈ បង្កើតភាពជាដៃគូ ដើម្បីរួមចំណែកជំរុញការអភិវឌ្ឍវិស័យកសិកម្ម និងកំណើនសេដ្ឋកិច្ចកម្ពុជាប្រកបដោយចីរភាព",
+          "link": "https://www.tvk.gov.kh/news/240241",
+          "snip": "ភ្នំពេញ÷“សមិទ្ធផលនៃភាពជាដៃគូ មិនគួរត្រូវបានវាស់វែងត្រឹមតែភាពរីកចម្រើនរបស់ស្ថាប័ននោះទេ ប៉ុន្តែត្រូវបានឆ្លុះបញ្ចាំងតាមរយៈជីវភាពប្រជាពលរដ្ឋដែលកាន់តែប្រសើរឡើង ធុរកិច្ចដែលកាន់តែរឹងមាំ…"
+        },
+        {
           "source": "Fresh News",
-          "published": "2026-12-25T12:53:20+00:00"
+          "title": "ARDB និង ធនាគារវឌ្ឍនៈ បង្កើតភាពជាដៃគូ ដើម្បីរួមចំណែកជំរុញការអភិវឌ្ឍវិស័យកសិកម្ម និងកំណើនសេដ្ឋកិច្ចកម្ពុជា",
+          "link": "https://t.me/freshnewsasia/314697",
+          "snip": "Join Channel & Reel CoolApp"
         }
       ],
+      "media": [],
       "region": "cambodia",
       "global": false,
-      "bg_km": "ARDB គឺជាធនាគាររដ្ឋរបស់កម្ពុជា ដែលផ្តោតលើការផ្តល់ហិរញ្ញប្បទានដល់វិស័យកសិកម្ម និងជនបទ។",
-      "bg_en": "ARDB is a Cambodian state bank focused on providing financing for the agricultural and rural sectors.",
+      "merged": [
+        "e315502d3e"
+      ],
+      "updated": "2026-12-26T08:23:05+00:00",
+      "photo_words": "none",
       "title_km": "ARDB និងធនាគារ វឌ្ឍនៈ បង្កើតភាពជាដៃគូ ដើម្បីជំរុញវិស័យកសិកម្ម និងសេដ្ឋកិច្ចកម្ពុជា",
       "title_en": "ARDB and Vattanac Bank Partner to Boost Cambodia's Agricultural Sector and Economic Growth",
       "brief_km": "ធនាគារអភិវឌ្ឍន៍ជនបទ និងកសិកម្ម (ARDB) និងធនាគារ វឌ្ឍនៈ បានប្រកាសបង្កើតភាពជាដៃគូរួមគ្នា។ ARDB គឺជាធនាគាររដ្ឋរបស់កម្ពុជា ដែលផ្តោតលើការផ្តល់ហិរញ្ញប្បទានដល់វិស័យកសិកម្ម និងជនបទ។ កិច្ចសហប្រតិបត្តិការនេះមានគោលបំណងរួមចំណែកជំរុញការអភិវឌ្ឍវិស័យកសិកម្មនៅកម្ពុជា។ លើសពីនេះ ដៃគូទាំងពីរក៏ផ្តោតលើការរួមចំណែកដល់កំណើនសេដ្ឋកិច្ចរបស់ប្រទេសប្រកបដោយចីរភាពផងដែរ។",
@@ -547,12 +852,8 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "photo_words": "agricultural banking partnership",
       "published": "2026-12-25T23:48:52+00:00",
-      "merged": [
-        "e315502d3e"
-      ],
-      "updated": "2026-12-26T08:23:05+00:00"
+      "photo_tried": 5
     },
     {
       "key": "cd43ad0b7c",
@@ -671,7 +972,7 @@
       "key": "4c385687d4",
       "lang": "en",
       "title": "SBI Group to Launch Public Circulation of Yen Stablecoin JPYSC in January Following Corporate…",
-      "outlets": 2,
+      "outlets": 3,
       "topics": [
         "useful"
       ],
@@ -686,6 +987,11 @@
           "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOalk0aThJRnhMUHVXYTJEZTVzcWRySWNlM25FM0dQVENiYm11UVJkQTdJc2FWNE1ORm95VzJEYTFqNGFfZzk0bmVwNG9ydjFWMUlveWJzUDA3UzZKMHR2elN0NFdFaXhULTNscjlVSEtXVXFHQ1ZoNUFxaU51ZkZSWDRMb2xKYXZuY0tJc0JWZkpnd2REU0NOdUhTWXpzRVRTRkp2SjJHLV9wNWdiR2h4dWhlaDFXNEF2MlRoek5RRVJTaXBqMHJKVGlET2V0cTlNZ3JkOVFR?oc=5"
         },
         {
+          "source": "Cryptonews.net",
+          "title": "SBI and Startale to launch yen-backed JPYSC stablecoin on Ethereum January 6",
+          "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5GaFUxalhJejhCYXozTVdwWTFOcE41M3VaVDF5NGdFMEx6clplbER5cmJoN2h6Y0g2S0s0bk9mWUY4NFYxVHF3MExKWGhKbVdUT3RGREgzbw?oc=5"
+        },
+        {
           "source": "CoinGape",
           "title": "SBI and Startale to Launch JPYSC Stablecoin on Ethereum From January 6, 2027",
           "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPV1M0ZG5hSkNhcUhPMXoxa05ZbTdWd1pqYmp6Q0lXaWN1enI2SmxiY2p2MlQxOXNhV0VmUWU4bWtQRFlkWjFqUXY3SUpzeWkwdmVsUlJpdTFUN3VDQWNjUWhSX04xYTh3WG9mQ3g3aFJMWFVUTGYyUU85UTQ4ckU3UEZFX093X3Y5OVgxd1d0QUVWYldl?oc=5"
@@ -694,8 +1000,8 @@
       "media": [],
       "region": "western",
       "global": true,
-      "bg_km": "រូបិយវត្ថុស្ថិរភាព (Stablecoin) គឺជាប្រភេទរូបិយវត្ថុឌីជីថលដែលតម្លៃរបស់វាត្រូវបានភ្ជាប់ទៅនឹងរូបិយវត្ថុប្រពៃណី។",
-      "bg_en": "A stablecoin is a cryptocurrency whose value is tied to another asset such as a traditional currency.",
+      "photo_words": "none",
+      "photo_tried": 5,
       "title_km": "SBI Group និង Startale នឹងដាក់ឱ្យចរាចររូបិយវត្ថុស្ថិរភាពប្រាក់យ៉េន JPYSC លើបណ្តាញ Ethereum ក្នុងខែមករា ឆ្នាំ២០២៧",
       "title_en": "SBI Group and Startale to Launch Yen Stablecoin JPYSC on Ethereum in January 2027",
       "brief_km": "ក្រុមហ៊ុន SBI Group (ក្រុមហ៊ុនហិរញ្ញវត្ថុជប៉ុន) និងក្រុមហ៊ុន Startale (ក្រុមហ៊ុនបច្ចេកវិទ្យាប្លុកឆេនជប៉ុន) គ្រោងនឹងដាក់ឱ្យចរាចរជាសាធារណៈនូវរូបិយវត្ថុស្ថិរភាពប្រាក់យ៉េនជប៉ុន JPYSC។ រូបិយវត្ថុស្ថិរភាព (Stablecoin) គឺជាប្រភេទរូបិយវត្ថុឌីជីថលដែលតម្លៃរបស់វាត្រូវបានភ្ជាប់ទៅនឹងរូបិយវត្ថុប្រពៃណី។ រូបិយវត្ថុស្ថិរភាព JPYSC នេះ នឹងត្រូវបានដាក់ឱ្យដំណើរការនៅលើបណ្តាញ Ethereum។ ការចាប់ផ្តើមចរាចរជាសាធារណៈនេះ ត្រូវបានកំណត់ធ្វើឡើងចាប់ពីថ្ងៃទី៦ ខែមករា ឆ្នាំ២០២៧។",
@@ -703,8 +1009,6 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "photo_words": "none",
-      "photo_tried": 5,
       "published": "2026-12-26T23:49:02+00:00"
     },
     {
@@ -1062,6 +1366,98 @@
       "published": "2026-12-21T23:48:56+00:00"
     },
     {
+      "key": "122489034f",
+      "lang": "en",
+      "title": "Thailand's November Exports Surge 29.7%, Highest in 65 Months, Fueled by Global AI Investment Wave",
+      "outlets": 8,
+      "topics": [
+        "economy",
+        "invest"
+      ],
+      "countries": [
+        "thailand"
+      ],
+      "official": false,
+      "latest": "2026-12-25T10:55:00+00:00",
+      "first": "2026-12-25T05:40:19+00:00",
+      "refs": [
+        {
+          "source": "BigGo Finance",
+          "title": "Thailand's November Exports Surge 29.7%, Highest in 65 Months, Fueled by Global AI Investment Wave",
+          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBMdDlPOHNTOFkwWFBvSUFzR2xVQ3hJN2VYTXpBYXZwMmphNGdZOU9IMWdFME1PMjI3czhWQWp2OUVfUU1vajZ5RlZqM1hPYlRTYl9WNHF4eW1UOTBUNDhkdnFDZzg1VThBOGY4UEhtNk55Sy1QSnc?oc=5",
+          "weak": true
+        },
+        {
+          "source": "Thai PBS World",
+          "title": "Thailand’s exports and imports surge 29.7% and 68.1% in November",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9wQ3pPZDBWR1VZZnhKWFVPZm9qeHNVeGhXUk5ySFp2TlAtY0ZwVjhFdUl5Yy0wa0cxMHJfSWdOT1lLSEowbXNmOGVqSzRPM0tTRk91aG53?oc=5"
+        },
+        {
+          "source": "kaohoon international",
+          "title": "Thailand’s November Exports Hit Record High on Electronics Boom",
+          "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9aaF9lcHRqT2hpOWtQcjAyTFlyMllnd1pwbTR5bUJvS0FNcUh0dlNCTFl2T0pMbDhkWkh6TWt0Z2U3MzJ2RGNDUU9TZmM0aEpNaHR6bVhsdkhGdE5iVW53WU5zMA?oc=5"
+        },
+        {
+          "source": "Business Recorder",
+          "title": "Thai November exports rise 29.7% on year, highest growth in over 5 years",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5LWWtMWUp4VHBKLWxDeDRDLUY3akh2OEd0VHlzLUxTVlNTZkVNS1p2V0JKQ1dxVlQ4Nl9Ob0otanZIX051M1JLa3VfbTBFRmw2WHRodzVB0gFWQVVfeXFMTktZa0xZSnhUcEotbEN4NEMtRjdqSHY4R3RUeXMtTFNWU1NmRU1LWnZXQkpDV3FWVDg2X05vSi1qdkhfTnUzUktrdV9tMEVGbDZYdGh3NUE?oc=5"
+        },
+        {
+          "source": "Bangkok Post",
+          "title": "Thai November exports rise 29.7% on year, highest growth in over 5 years",
+          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPZktseFhtaTA5RVJudmRncXZDdlFJV1ExUk83amdIMDVoUlNaMGVZV3VwcF90eG9kRFNOdkFNNktwenpHb1lqNVowTTRpcEFoU1B1b3hhZ1htbU1qWEZiQTdWSFU3NGh3Q0JTVHVUbDlVUTNQeU1FdXFKWl9Fd0x3amRrYTFpbERpb0JCQk45S2E4N2ppeHhocXBiUTFla2hKZFhwX21Za3pndF9lVU1PdnMzUzhkWUlXTE5jb3QzRQ?oc=5"
+        },
+        {
+          "source": "BusinessToday Malaysia",
+          "title": "Thailand Exports Hit 65-Month Growth High On AI, Electronics Demand",
+          "link": "https://news.google.com/rss/articles/CBMiwwJBVV95cUxQYTN3RzlMYnEtNUlGX1JScWsyUko1TTlBaU9jMXlteU1hdXpwVy1nQUJHSGxWdTVBRjdRUHBLZFM5alRGUEtRX1ZYcWpER2ZpS255WTdoeDA5SHhsQ0xHTFpQQ292X3Z4c3R6NU9Xd19CbWQwX29YQ2NBckNOT3hqVVZRR0FwYjl4aEJwY0wzZU9KLXlOal9QREVoQ1JReHVEZjVTMGc2NThxMHBuTGdYWUxEYWpnVzh4SGN2ejBaVmdrVTVGTnJlNl9xa00yclR0SllfNHlpN2FVR0VJUHVYV2pJVG9ZM2V0TGpCc2dCZ1pzTmhwYmRRYUdzRURoRkdXVTQ1YlQwMTIyalljUS1ZNktwazFKWjZ6bmdnb2xESVFLaVRsNXJPMkdoUmp5SmtaRnByVUgtaW1aZnFNQ2RvTGotZw?oc=5"
+        },
+        {
+          "source": "Digg",
+          "title": "Thailand’s exports are booming. Its trade deficit just broke another record.",
+          "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBDeVBmUmttWjVSUVIzWE05R012YjBjUDQ3d0laQXktdWJibFN5OEpUVHVsMXZfNk1jdkFJSFlqMkd2b05HR0xYdDdCNjRXSkFpTHc?oc=5"
+        },
+        {
+          "source": "The Edge Malaysia",
+          "title": "Thailand’s trade deficit, import growth hit records on AI boom",
+          "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5udGpYTE02a3N1YmlUcGFURFZBdzJQcGNnWGlrdG45UkNYMW44Mjd3R0hjd1c4aDFpZ1hLaGdGY2pZeFJubXVQeG1kZDluYXVi?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "merged": [
+        "0d9a913754",
+        "3f015cc3a7",
+        "aa479157dd",
+        "b59aef5ff6"
+      ],
+      "updated": "2026-12-26T12:41:34+00:00",
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1606185540834-d6e7483ee1a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8Y2FyZ28lMjBwb3J0JTIwc2hpcHxlbnwxfDB8fHwxNzk4MTg1NDExfDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/red-and-blue-cargo-ship-on-body-of-water-during-daytime-NndKt2kF1L4?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "william william",
+        "author_page": "https://unsplash.com/@william07?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "red and blue cargo ship on body of water during daytime",
+        "kind": "topic",
+        "words": "cargo port ship",
+        "v": 5
+      },
+      "photo_words": "cargo port ship",
+      "photo_tried": 5,
+      "title_km": "ការនាំចេញរបស់ថៃក្នុងខែវិច្ឆិកាកើនឡើង 29.7% ដែលជាកំណើនខ្ពស់បំផុតក្នុងរយៈពេលជាង 5 ឆ្នាំ",
+      "title_en": "Thai November Exports Rise 29.7%, Highest Growth in Over 5 Years",
+      "brief_km": "ការនាំចេញរបស់ប្រទេសថៃនៅក្នុងខែវិច្ឆិកា បានកើនឡើង 29.7% បើធៀបនឹងរយៈពេលដូចគ្នាកាលពីឆ្នាំមុន។ ប្រទេសថៃ គឺជាប្រទេសដែលមានសេដ្ឋកិច្ចពឹងផ្អែកលើការនាំចេញធំជាងគេមួយក្នុងតំបន់អាស៊ីអាគ្នេយ៍។ ការកើនឡើងនេះ គឺជាអត្រាកំណើននៃពាណិជ្ជកម្មនាំចេញខ្ពស់បំផុតរបស់ប្រទេសនេះ ក្នុងរយៈពេលជាង 5 ឆ្នាំមកនេះ។ ដោយសារប្រទេសថៃជាសមាជិកអាស៊ាន ការផ្លាស់ប្តូរនៃប្រតិបត្តិការនាំចេញរបស់ថៃ អាចជះឥទ្ធិពលដល់សកម្មភាពពាណិជ្ជកម្មនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
+      "brief_en": "Thailand's exports in November increased by 29.7% compared to the same month last year. Thailand is one of the largest export-oriented economies in Southeast Asia. This increase marks the highest annual export growth rate recorded by the country in over 5 years. As Thailand is an ASEAN member state, changes in its export performance can affect trade activity across Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-25T07:48:56+00:00"
+    },
+    {
       "key": "a5cfe75a46",
       "lang": "en",
       "title": "Cambodia caps bank transfers at $500 after hackers raid accounts",
@@ -1330,97 +1726,6 @@
       "title_en": "Vietnam Durian Exports Reach Record $4.3 Billion in First 11 Months of 2026",
       "brief_km": "ប្រទេសវៀតណាមបាននាំចេញផ្លែទុរេនក្នុងតម្លៃ ៤,៣ ពាន់លានដុល្លារអាមេរិក នៅក្នុងរយៈពេល ១១ ខែដំបូងនៃឆ្នាំ ២០២៦។ ការនាំចេញនេះបានបំបែកកំណត់ត្រានាំចេញពេញមួយឆ្នាំរបស់ប្រទេស។ ទីផ្សារប្រទេសចិនបានស្រូបយកចំណែកធំបំផុតនៃការនាំចេញផ្លែទុរេនរបស់វៀតណាម។",
       "brief_en": "Vietnam exported durians worth 4.3 billion US dollars in the first 11 months of 2026. This export amount broke the country's full-year record. China absorbed the largest share of Vietnam's durian exports.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-25T07:48:56+00:00"
-    },
-    {
-      "key": "122489034f",
-      "lang": "en",
-      "title": "Thai November exports rise 29.7% on year, highest growth in over 5 years",
-      "outlets": 8,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "thailand"
-      ],
-      "official": false,
-      "latest": "2026-12-26T12:41:34+00:00",
-      "first": "2026-12-25T05:40:19+00:00",
-      "refs": [
-        {
-          "source": "Business Recorder",
-          "title": "Thai November exports rise 29.7% on year, highest growth in over 5 years",
-          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5LWWtMWUp4VHBKLWxDeDRDLUY3akh2OEd0VHlzLUxTVlNTZkVNS1p2V0JKQ1dxVlQ4Nl9Ob0otanZIX051M1JLa3VfbTBFRmw2WHRodzVB0gFWQVVfeXFMTktZa0xZSnhUcEotbEN4NEMtRjdqSHY4R3RUeXMtTFNWU1NmRU1LWnZXQkpDV3FWVDg2X05vSi1qdkhfTnUzUktrdV9tMEVGbDZYdGh3NUE?oc=5"
-        },
-        {
-          "source": "Bangkok Post",
-          "title": "Thai November exports rise 29.7% on year, highest growth in over 5 years",
-          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPZktseFhtaTA5RVJudmRncXZDdlFJV1ExUk83amdIMDVoUlNaMGVZV3VwcF90eG9kRFNOdkFNNktwenpHb1lqNVowTTRpcEFoU1B1b3hhZ1htbU1qWEZiQTdWSFU3NGh3Q0JTVHVUbDlVUTNQeU1FdXFKWl9Fd0x3amRrYTFpbERpb0JCQk45S2E4N2ppeHhocXBiUTFla2hKZFhwX21Za3pndF9lVU1PdnMzUzhkWUlXTE5jb3QzRQ?oc=5"
-        },
-        {
-          "source": "kaohoon international",
-          "title": "Thailand’s November Exports Hit Record High on Electronics Boom",
-          "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9aaF9lcHRqT2hpOWtQcjAyTFlyMllnd1pwbTR5bUJvS0FNcUh0dlNCTFl2T0pMbDhkWkh6TWt0Z2U3MzJ2RGNDUU9TZmM0aEpNaHR6bVhsdkhGdE5iVW53WU5zMA?oc=5"
-        },
-        {
-          "source": "BusinessToday Malaysia",
-          "title": "Thailand Exports Hit 65-Month Growth High On AI, Electronics Demand",
-          "link": "https://news.google.com/rss/articles/CBMiwwJBVV95cUxQYTN3RzlMYnEtNUlGX1JScWsyUko1TTlBaU9jMXlteU1hdXpwVy1nQUJHSGxWdTVBRjdRUHBLZFM5alRGUEtRX1ZYcWpER2ZpS255WTdoeDA5SHhsQ0xHTFpQQ292X3Z4c3R6NU9Xd19CbWQwX29YQ2NBckNOT3hqVVZRR0FwYjl4aEJwY0wzZU9KLXlOal9QREVoQ1JReHVEZjVTMGc2NThxMHBuTGdYWUxEYWpnVzh4SGN2ejBaVmdrVTVGTnJlNl9xa00yclR0SllfNHlpN2FVR0VJUHVYV2pJVG9ZM2V0TGpCc2dCZ1pzTmhwYmRRYUdzRURoRkdXVTQ1YlQwMTIyalljUS1ZNktwazFKWjZ6bmdnb2xESVFLaVRsNXJPMkdoUmp5SmtaRnByVUgtaW1aZnFNQ2RvTGotZw?oc=5"
-        },
-        {
-          "source": "BigGo Finance",
-          "title": "Thailand's November Exports Surge 29.7%, Highest in 65 Months, Fueled by Global AI Investment Wave",
-          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBMdDlPOHNTOFkwWFBvSUFzR2xVQ3hJN2VYTXpBYXZwMmphNGdZOU9IMWdFME1PMjI3czhWQWp2OUVfUU1vajZ5RlZqM1hPYlRTYl9WNHF4eW1UOTBUNDhkdnFDZzg1VThBOGY4UEhtNk55Sy1QSnc?oc=5",
-          "weak": true
-        },
-        {
-          "source": "Thai PBS World",
-          "title": "Thailand’s exports and imports surge 29.7% and 68.1% in November",
-          "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5wek01YUFwcUEweW1VMHQyaXptQ2MzM1lZWl9yUDZIaHRIMXozYTNaLURyRFpfci1hZDlaWmpHYjdfQ1JQU3BEY3ZtNFJMejN2bWhF?oc=5"
-        },
-        {
-          "source": "Digg",
-          "title": "Thailand’s exports are booming. Its trade deficit just broke another record.",
-          "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBDeVBmUmttWjVSUVIzWE05R012YjBjUDQ3d0laQXktdWJibFN5OEpUVHVsMXZfNk1jdkFJSFlqMkd2b05HR0xYdDdCNjRXSkFpTHc?oc=5"
-        },
-        {
-          "source": "The Edge Malaysia",
-          "title": "Thailand’s trade deficit, import growth hit records on AI boom",
-          "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5udGpYTE02a3N1YmlUcGFURFZBdzJQcGNnWGlrdG45UkNYMW44Mjd3R0hjd1c4aDFpZ1hLaGdGY2pZeFJubXVQeG1kZDluYXVi?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "merged": [
-        "0d9a913754",
-        "3f015cc3a7",
-        "aa479157dd",
-        "b59aef5ff6"
-      ],
-      "updated": "2026-12-26T12:41:34+00:00",
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1606185540834-d6e7483ee1a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8Y2FyZ28lMjBwb3J0JTIwc2hpcHxlbnwxfDB8fHwxNzk4MTg1NDExfDA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/red-and-blue-cargo-ship-on-body-of-water-during-daytime-NndKt2kF1L4?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "william william",
-        "author_page": "https://unsplash.com/@william07?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "red and blue cargo ship on body of water during daytime",
-        "kind": "topic",
-        "words": "cargo port ship",
-        "v": 5
-      },
-      "photo_words": "cargo port ship",
-      "photo_tried": 5,
-      "title_km": "ការនាំចេញរបស់ថៃក្នុងខែវិច្ឆិកាកើនឡើង 29.7% ដែលជាកំណើនខ្ពស់បំផុតក្នុងរយៈពេលជាង 5 ឆ្នាំ",
-      "title_en": "Thai November Exports Rise 29.7%, Highest Growth in Over 5 Years",
-      "brief_km": "ការនាំចេញរបស់ប្រទេសថៃនៅក្នុងខែវិច្ឆិកា បានកើនឡើង 29.7% បើធៀបនឹងរយៈពេលដូចគ្នាកាលពីឆ្នាំមុន។ ប្រទេសថៃ គឺជាប្រទេសដែលមានសេដ្ឋកិច្ចពឹងផ្អែកលើការនាំចេញធំជាងគេមួយក្នុងតំបន់អាស៊ីអាគ្នេយ៍។ ការកើនឡើងនេះ គឺជាអត្រាកំណើននៃពាណិជ្ជកម្មនាំចេញខ្ពស់បំផុតរបស់ប្រទេសនេះ ក្នុងរយៈពេលជាង 5 ឆ្នាំមកនេះ។ ដោយសារប្រទេសថៃជាសមាជិកអាស៊ាន ការផ្លាស់ប្តូរនៃប្រតិបត្តិការនាំចេញរបស់ថៃ អាចជះឥទ្ធិពលដល់សកម្មភាពពាណិជ្ជកម្មនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
-      "brief_en": "Thailand's exports in November increased by 29.7% compared to the same month last year. Thailand is one of the largest export-oriented economies in Southeast Asia. This increase marks the highest annual export growth rate recorded by the country in over 5 years. As Thailand is an ASEAN member state, changes in its export performance can affect trade activity across Southeast Asia.",
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
@@ -9693,172 +9998,7 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-12T23:48:47+00:00"
-    },
-    {
-      "key": "2478da462e",
-      "lang": "en",
-      "title": "Early passengers praise fast, comfortable ECRL as analysts see economic boost for Terengganu",
-      "outlets": 2,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "official": false,
-      "latest": "2026-12-13T07:38:00+00:00",
-      "first": "2026-12-13T07:38:00+00:00",
-      "refs": [
-        {
-          "source": "Straits Times – Asia",
-          "title": "Early passengers praise fast, comfortable ECRL as analysts see economic boost for Terengganu",
-          "link": "https://www.straitstimes.com/asia/se-asia/early-passengers-praise-fast-comfortable-ecrl-as-analysts-see-economic-boost-for-terengganu",
-          "snip": "Academics say the six ECRL stations in Terengganu could improve daily life and regional commerce."
-        },
-        {
-          "source": "The Star",
-          "title": "Early passengers praise fast, comfortable ECRL as analysts see economic boost for Terengganu",
-          "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPYTMwaEFYU3BKOE1pUXhmd1NSaDFmY01pSmtVNGNhT1ZEQjFtMjBScUR1U3d4UWw3elJJR2dfVjZxaDdvNi15T2pUaENkUWJoOXhqTTRNaTlrQzBjMlRMRG5wdTdLQ2MxWVZpNUFINHpCUnRmdURBNWVEbTZQTkNDeDlXaUtidnJ4UktrX1FQSE8yMkFzSlpaeW8zNjJIVkpJVlN4UTlOSWxCMEtWNm43WTYyaklrSmtkZ1kwUFd2Qmp4NTVzajdfYVBFeTc4VDBicnQzcTY5YlE?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "western",
-      "global": true,
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1426086800127-2601510ca027?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8cGFzc2VuZ2VyJTIwdHJhaW58ZW58MXwwfHx8MTc5NzIwNTkzM3ww&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/white-train-with-the-distance-of-mountain-during-daytime-R1Zb58LmwIY?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Josh Nezon",
-        "author_page": "https://unsplash.com/@jnezon?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "white train with the distance of mountain during daytime",
-        "kind": "topic",
-        "words": "passenger train",
-        "v": 5
-      },
-      "photo_words": "passenger train",
-      "photo_tried": 5,
-      "title_km": "អ្នកដំណើរដំបូងៗសរសើរ ECRL ថាឆាប់រហ័ស និងមានផាសុកភាព ខណៈអ្នកវិភាគមើលឃើញការលើកស្ទួយសេដ្ឋកិច្ចនៅ Terengganu",
-      "title_en": "Early passengers praise fast, comfortable ECRL as analysts see economic boost for Terengganu",
-      "brief_km": "អ្នកដំណើរដំបូងៗបានសរសើរខ្សែរថភ្លើង East Coast Rail Link (ECRL) ថាមានល្បឿនលឿន និងមានផាសុកភាព។ ក្រុមអ្នកវិភាគមើលឃើញថា ខ្សែរថភ្លើងនេះនឹងផ្តល់ការលើកស្ទួយសេដ្ឋកិច្ចដល់តំបន់ Terengganu។ ក្រុមអ្នកសិក្សាស្រាវជ្រាវបានលើកឡើងថា ស្ថានីយ ECRL ចំនួន ៦ នៅក្នុងតំបន់ Terengganu អាចកែលម្អជីវភាពរស់នៅប្រចាំថ្ងៃ និងពាណិជ្ជកម្មក្នុងតំបន់។",
-      "brief_en": "Early passengers have praised the East Coast Rail Link (ECRL) for being fast and comfortable. Analysts see the rail project as an economic boost for Terengganu. Academics say that the six ECRL stations in Terengganu could improve daily life and regional commerce.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-13T23:48:42+00:00"
-    },
-    {
-      "key": "e5a51b18e3",
-      "lang": "en",
-      "title": "ANA suspends member services after cyberattack attempt, flights unaffected",
-      "outlets": 2,
-      "topics": [
-        "travel"
-      ],
-      "countries": [],
-      "official": false,
-      "latest": "2026-12-13T05:11:00+00:00",
-      "first": "2026-12-13T05:11:00+00:00",
-      "refs": [
-        {
-          "source": "Bangkok Post – Business",
-          "title": "ANA suspends member services after cyberattack attempt, flights unaffected",
-          "link": "https://www.bangkokpost.com/business/general/3371670/ana-suspends-member-services-after-cyberattack-attempt-flights-unaffected",
-          "snip": "All Nippon Airways said on Sunday it suspended its member services including online reservations after detecting an attempt to gain unauthorised access to its computer system, but its flight operations were unaffected."
-        },
-        {
-          "source": "Straits Times – Asia",
-          "title": "All Nippon Airways suspends member services after cyberattack attempt, flights unaffected",
-          "link": "https://www.straitstimes.com/asia/east-asia/all-nippon-airways-suspends-member-services-after-cyberattack-attempt-flights-unaffected",
-          "snip": "The ANA Mileage Club website disruption began on the morning of Dec 12."
-        }
-      ],
-      "media": [],
-      "region": "western",
-      "global": true,
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1628354215124-dd0ab72828ac?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8N3x8YWlycG9ydCUyMHBsYW5lfGVufDF8MHx8fDE3OTcxNDgzODh8MA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/white-and-blue-airplane-on-airport-during-daytime-pRQCTeQTDwE?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Chris Leipelt",
-        "author_page": "https://unsplash.com/@cleipelt?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "white and blue airplane on airport during daytime",
-        "kind": "topic",
-        "words": "airport plane",
-        "v": 5
-      },
-      "photo_words": "airport plane",
-      "photo_tried": 5,
-      "title_km": "ក្រុមហ៊ុន All Nippon Airways ផ្អាកសេវាកម្មសមាជិក បន្ទាប់ពីមានការព្យាយាមវាយប្រហារតាមប្រព័ន្ធអ៊ីនធឺណិត",
-      "title_en": "All Nippon Airways Suspends Member Services After Cyberattack Attempt",
-      "brief_km": "ក្រុមហ៊ុន All Nippon Airways (ក្រុមហ៊ុនអាកាសចរណ៍របស់ប្រទេសជប៉ុន) បានផ្អាកសេវាកម្មសមាជិករបស់ខ្លួន រួមទាំងការកក់សំបុត្រតាមប្រព័ន្ធអនឡាញ បន្ទាប់ពីបានរកឃើញការព្យាយាមចូលប្រើប្រាស់ប្រព័ន្ធកុំព្យូទ័ររបស់ខ្លួនដោយគ្មានការអនុញ្ញាត។ ការរំខានដល់គេហទំព័រ ANA Mileage Club នេះ បានចាប់ផ្តើមនៅព្រឹកថ្ងៃទី១២ ខែធ្នូ។ ក្រុមហ៊ុនអាកាសចរណ៍នេះបានបញ្ជាក់ថា ប្រតិបត្តិការជើងហោះហើររបស់ខ្លួនមិនបានរងផលប៉ះពាល់នោះទេ។",
-      "brief_en": "All Nippon Airways (a Japanese airline) suspended its member services, including online reservations, after detecting an attempt to gain unauthorized access to its computer system. The disruption to the airline's ANA Mileage Club website began on the morning of Dec 12. Despite the service suspension, ANA stated that its flight operations remained unaffected.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-13T07:48:48+00:00"
-    },
-    {
-      "key": "c3276c330e",
-      "lang": "en",
-      "title": "Morocco, ASEAN Agree on Roadmap to Boost Trade and Investment",
-      "outlets": 3,
-      "topics": [
-        "economy",
-        "invest"
-      ],
-      "countries": [
-        "asean"
-      ],
-      "official": false,
-      "latest": "2026-12-12T23:55:29+00:00",
-      "first": "2026-12-12T23:55:29+00:00",
-      "refs": [
-        {
-          "source": "Barlaman Today",
-          "title": "Morocco, ASEAN Agree on Roadmap to Boost Trade and Investment",
-          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQY0FzUk5QZk1oOTB3c0lNQzF5TE10QnBaRnhZZlRjMXRXZzlxb05KT1VHMGtheUxTdndvdTNxLU5Yd1JZTTQ3SnBUaElQRDJ3SFQ2M0lpV2RISWlxTTZhMmViUF91SzRFLUgyN3dneklSSDZ2SW9tbkpxbVhlR2k1OFdpUTZYSUs1ZTc3ZEE4Y3VLZ1prSzZ1ZDE1akZGZlk?oc=5"
-        },
-        {
-          "source": "Wisevoter",
-          "title": "Morocco and ASEAN Agree on Roadmap for Priority Economic Cooperation Areas",
-          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQQlFRZ1h0YmMweEF1QmRYU1hRNTFGZEZoY0lubjZxS2JXWktSa0pnZ2d5cFk1Zm4zUEJEc0JsRFZmM2ZnMkU4Mk45WWp4QUpmcnluMjl4eEhMRl9icWIxdWQtLUpQbXo5ekxpRElleTV4ajNuSmRxQmQ5RkhMaW0ycEdONDlrSWdE?oc=5",
-          "weak": true
-        },
-        {
-          "source": "Morocco World News",
-          "title": "Morocco, ASEAN Agree on Roadmap to Strengthen Economic Cooperation",
-          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPekdWUEFpSjBMYU9EU0pPYlkyZldzR3YyMWVOdTB3dG1nMnZ5LThYYVE3ZXRpU1E4YlRmWmFEYlJKcTg0UWM1cjhXbWpVampWYjlLNUpiNTNYbmJUSEVyeWdsdlZPMFVQcUdjSVQwZmRKbW44RkZsUmFyUXVwNUlSdTlTbHhkbGoyM0VyUDFXOXVHamRmcEx6RWp3anpBRGJnYUs1ZEVYSUtQQzdaOWk2QnY0X1k?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1562892302-97faedd66f1c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Nnx8Y2FyZ28lMjBwb3J0JTIwc2hpcHxlbnwxfDB8fHwxNzk3MTQ4Mzg0fDA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/aerial-view-photo-of-freight-containers-Zuxxq0iHkN4?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Olga Subach",
-        "author_page": "https://unsplash.com/@create4eyes?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "aerial view photo of freight containers",
-        "kind": "topic",
-        "words": "cargo port ship",
-        "v": 5
-      },
-      "photo_words": "cargo port ship",
-      "photo_tried": 5,
-      "title_km": "ប្រទេសម៉ារ៉ុក និងអាស៊ាន ព្រមព្រៀងលើផែនទីបង្ហាញផ្លូវដើម្បីពង្រឹងកិច្ចសហប្រតិបត្តិការសេដ្ឋកិច្ច",
-      "title_en": "Morocco and ASEAN agree on roadmap to boost economic cooperation",
-      "brief_km": "ប្រទេសម៉ារ៉ុក និងអាស៊ាន បានព្រមព្រៀងគ្នាលើផែនទីបង្ហាញផ្លូវមួយ ដើម្បីពង្រឹងកិច្ចសហប្រតិបត្តិការសេដ្ឋកិច្ច។ កិច្ចព្រមព្រៀងនេះ ផ្តោតលើវិស័យអាទិភាព ក្នុងគោលបំណងរុញច្រានការធ្វើពាណិជ្ជកម្ម និងការវិនិយោគ រវាងប្រទេសម៉ារ៉ុក និងតំបន់អាស៊ីអាគ្នេយ៍។ ដោយសារកម្ពុជាជាសមាជិកអាស៊ាន ផែនទីបង្ហាញផ្លូវថ្នាក់តំបន់នេះ អាចជួយបើកឱកាសពាណិជ្ជកម្ម និងការវិនិយោគបន្ថែមទៀត សម្រាប់កម្ពុជាជាមួយប្រទេសម៉ារ៉ុក។",
-      "brief_en": "Morocco and ASEAN have agreed on a roadmap to strengthen economic cooperation. The agreement targets priority areas to boost trade and investment between Morocco and the regional bloc. As Cambodia is an ASEAN member, this regional roadmap may help expand trade and investment opportunities between Cambodia and Morocco.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-13T07:48:48+00:00"
     }
   ],
-  "new": 6
+  "new": 5
 }
