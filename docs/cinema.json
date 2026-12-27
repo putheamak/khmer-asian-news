@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-26T11:48+00:00",
+ "updated": "2026-12-27T11:49+00:00",
  "opens": "19:00",
  "tonight": {
-  "date": "2026-12-26",
-  "id": "wmECljBSzcU"
+  "date": "2026-12-27",
+  "id": "r-94InesyFY"
  },
  "days": [
   {
@@ -658,6 +658,22 @@
      "shows": [
       {
        "at": "19:00",
+       "id": "r-94InesyFY",
+       "title": "The Lost Legend",
+       "link": "https://www.youtube.com/watch?v=r-94InesyFY",
+       "channel": "WeTV Movie (Tencent)",
+       "country": "cn",
+       "kind": "film",
+       "khmer_made": false,
+       "audio": "zh",
+       "minutes": 87,
+       "published": "2026-02-05T13:01:41Z",
+       "genre": "adventure",
+       "age": 13,
+       "views": 84435
+      },
+      {
+       "at": "20:40",
        "id": "6t56lIAY1io",
        "title": "The Real Monkey King",
        "link": "https://www.youtube.com/watch?v=6t56lIAY1io",
@@ -670,10 +686,10 @@
        "published": "2026-10-14T10:00:04Z",
        "genre": "adventure",
        "age": 13,
-       "views": 6597
+       "views": 6610
       },
       {
-       "at": "20:50",
+       "at": "22:30",
        "id": "EaWZDb9HyCw",
        "title": "Iron Cage Fighter",
        "link": "https://www.youtube.com/watch?v=EaWZDb9HyCw",
@@ -686,23 +702,7 @@
        "published": "2026-10-13T08:00:10Z",
        "genre": "",
        "age": 13,
-       "views": 15493
-      },
-      {
-       "at": "22:35",
-       "id": "9t8Dp6VU--M",
-       "title": "Thunder Sisters",
-       "link": "https://www.youtube.com/watch?v=9t8Dp6VU--M",
-       "channel": "WeTV Movie (Tencent)",
-       "country": "cn",
-       "kind": "film",
-       "khmer_made": false,
-       "audio": "zh",
-       "minutes": 94,
-       "published": "2025-09-05T13:00:19Z",
-       "genre": "action",
-       "age": 13,
-       "views": 7393
+       "views": 15499
       }
      ]
     },
@@ -728,22 +728,157 @@
       },
       {
        "at": "19:45",
-       "id": "ZI7S88Cer_0",
-       "title": "Not A Lover - បង្ខំកូនការ",
-       "link": "https://www.youtube.com/watch?v=ZI7S88Cer_0",
+       "id": "3H-RCp1-hkk",
+       "title": "យកប្រពន្ធខុស",
+       "link": "https://www.youtube.com/watch?v=3H-RCp1-hkk",
        "channel": "Sastra Film",
        "country": "kh",
        "kind": "film",
        "khmer_made": true,
        "audio": "km",
-       "minutes": 40,
-       "published": "2023-11-19T12:00:10Z",
-       "genre": "romance",
+       "minutes": 49,
+       "published": "2024-08-24T13:00:04Z",
+       "genre": "",
        "age": 13,
-       "views": 531878
+       "views": 77504
+      },
+      {
+       "at": "20:45",
+       "id": "Zyaj5Roinyc",
+       "title": "គ្មានផ្ទះ",
+       "link": "https://www.youtube.com/watch?v=Zyaj5Roinyc",
+       "channel": "Sastra Film",
+       "country": "kh",
+       "kind": "film",
+       "khmer_made": true,
+       "audio": "km",
+       "minutes": 48,
+       "published": "2024-07-28T14:00:32Z",
+       "genre": "",
+       "age": 13,
+       "views": 63372
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "halls": [
+    {
+     "id": "series",
+     "shows": [
+      {
+       "at": "19:00",
+       "channel": "KOOL Drama (Khmer Dub)",
+       "country": "cn",
+       "khmer_made": false,
+       "audio": "km",
+       "title": "ផែនការស្នេហ៏ឃាតករស្រី (Ancient Workplace, Love Handbook)",
+       "kind": "series",
+       "id": "G87VmiqTpVE",
+       "series": "i0U_DHJytRs",
+       "ep": 4,
+       "eps": 30,
+       "total": null,
+       "minutes": 15,
+       "age": 13,
+       "genre": "series"
+      },
+      {
+       "at": "19:25",
+       "channel": "TVB Cambodia",
+       "country": "hk",
+       "khmer_made": false,
+       "audio": "km",
+       "title": "ភ្លើងអំណាចលើផ្លូវយុត្តិធម៌ (Momentary Lapse of Reason)",
+       "kind": "series",
+       "id": "KQp35d3ORfA",
+       "series": "fM79B7VqBEg",
+       "ep": 4,
+       "eps": 20,
+       "total": 20,
+       "minutes": 44,
+       "age": 13,
+       "genre": "series"
+      }
+     ]
+    },
+    {
+     "id": "films",
+     "shows": [
+      {
+       "at": "19:00",
+       "id": "WXPfcQKtgoo",
+       "title": "A Mirror Kill Magic",
+       "link": "https://www.youtube.com/watch?v=WXPfcQKtgoo",
+       "channel": "WeTV Movie (Tencent)",
+       "country": "cn",
+       "kind": "film",
+       "khmer_made": false,
+       "audio": "zh",
+       "minutes": 81,
+       "published": "2025-11-15T13:01:07Z",
+       "genre": "adventure",
+       "age": 13,
+       "views": 10353
       },
       {
        "at": "20:35",
+       "id": "laz7ccS2AXM",
+       "title": "Di Renjie and the Mysterious City",
+       "link": "https://www.youtube.com/watch?v=laz7ccS2AXM",
+       "channel": "Youku Movie",
+       "country": "cn",
+       "kind": "film",
+       "khmer_made": false,
+       "audio": "zh",
+       "minutes": 76,
+       "published": "2026-10-03T10:00:36Z",
+       "genre": "",
+       "age": 13,
+       "views": 25562
+      },
+      {
+       "at": "22:05",
+       "id": "xcT1OUYKr5o",
+       "title": "Shennong Savage",
+       "link": "https://www.youtube.com/watch?v=xcT1OUYKr5o",
+       "channel": "Youku Movie",
+       "country": "cn",
+       "kind": "film",
+       "khmer_made": false,
+       "audio": "zh",
+       "minutes": 67,
+       "published": "2026-09-12T12:00:34Z",
+       "genre": "adventure",
+       "age": 13,
+       "views": 6284
+      }
+     ]
+    },
+    {
+     "id": "khmer",
+     "shows": [
+      {
+       "at": "19:00",
+       "channel": "Hang Meas Khmer Drama",
+       "country": "kh",
+       "khmer_made": true,
+       "audio": "km",
+       "title": "គ្រូគណិត (The Romantic Equation)",
+       "kind": "series",
+       "id": "TMDmbQwser0",
+       "series": "ZRhsb-5wF50",
+       "ep": 4,
+       "eps": 13,
+       "total": null,
+       "minutes": 34,
+       "age": 13,
+       "genre": "series"
+      },
+      {
+       "at": "19:45",
        "id": "8W6vGW2kM2M",
        "title": "ដន្លងមាន ដន្លងក្រ",
        "link": "https://www.youtube.com/watch?v=8W6vGW2kM2M",
@@ -756,7 +891,23 @@
        "published": "2024-08-04T13:00:11Z",
        "genre": "",
        "age": 13,
-       "views": 371502
+       "views": 371894
+      },
+      {
+       "at": "20:40",
+       "id": "y6vB-0p0GVc",
+       "title": "អាបងកម្ម - Brother",
+       "link": "https://www.youtube.com/watch?v=y6vB-0p0GVc",
+       "channel": "Sastra Film",
+       "country": "kh",
+       "kind": "film",
+       "khmer_made": true,
+       "audio": "km",
+       "minutes": 87,
+       "published": "2025-01-24T12:01:29Z",
+       "genre": "",
+       "age": 13,
+       "views": 675939
       }
      ]
     }
@@ -767,6 +918,7 @@
   "ndUNCaNYbHY",
   "f9j2MTYsF0o",
   "FBOaD2TFnhw",
-  "wmECljBSzcU"
+  "wmECljBSzcU",
+  "r-94InesyFY"
  ]
 }

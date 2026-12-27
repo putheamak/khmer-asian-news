@@ -1,7 +1,7 @@
 {
- "date": "2026-12-26",
+ "date": "2026-12-27",
  "opens": "19:00",
- "updated": "2026-12-26T11:48+00:00",
+ "updated": "2026-12-27T11:49+00:00",
  "picks": [
   {
    "id": "ZRhsb-5wF50",
@@ -379,23 +379,23 @@
    "genre": null
   },
   {
-   "id": "wmECljBSzcU",
-   "title": "Return of the Legend",
-   "link": "https://www.youtube.com/watch?v=wmECljBSzcU",
-   "channel": "Youku Movie",
+   "id": "r-94InesyFY",
+   "title": "The Lost Legend",
+   "link": "https://www.youtube.com/watch?v=r-94InesyFY",
+   "channel": "WeTV Movie (Tencent)",
    "country": "cn",
    "kind": "film",
    "khmer_made": false,
-   "published": "2026-10-19T02:40:45Z",
+   "published": "2026-02-05T13:01:41Z",
    "total": null,
    "complete": null,
    "episodes": null,
    "start": null,
    "audio": "zh",
    "host": null,
-   "minutes": 90,
+   "minutes": 87,
    "age": 13,
-   "genre": "action"
+   "genre": "adventure"
   },
   {
    "id": "yW3DHx51x-o",
@@ -456,7 +456,7 @@
   }
  ],
  "previous": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "picks": [
    {
     "id": "ZRhsb-5wF50",
@@ -834,23 +834,23 @@
     "genre": null
    },
    {
-    "id": "FBOaD2TFnhw",
-    "title": "The Dark Mother · ម៉ែក្រឡាភ្លើង",
-    "link": "https://www.youtube.com/watch?v=FBOaD2TFnhw",
-    "channel": "Sastra Film",
-    "country": "kh",
+    "id": "wmECljBSzcU",
+    "title": "Return of the Legend",
+    "link": "https://www.youtube.com/watch?v=wmECljBSzcU",
+    "channel": "Youku Movie",
+    "country": "cn",
     "kind": "film",
-    "khmer_made": true,
-    "published": "2026-04-12T14:00:28Z",
+    "khmer_made": false,
+    "published": "2026-10-19T02:40:45Z",
     "total": null,
     "complete": null,
     "episodes": null,
     "start": null,
-    "audio": "km",
+    "audio": "zh",
     "host": null,
-    "minutes": 84,
-    "age": 16,
-    "genre": "horror"
+    "minutes": 90,
+    "age": 13,
+    "genre": "action"
    },
    {
     "id": "yW3DHx51x-o",
@@ -987,6 +987,7 @@
   "ndUNCaNYbHY",
   "f9j2MTYsF0o",
   "FBOaD2TFnhw",
-  "wmECljBSzcU"
+  "wmECljBSzcU",
+  "r-94InesyFY"
  ]
 }
