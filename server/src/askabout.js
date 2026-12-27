@@ -19,8 +19,15 @@ const NAME = /taprom|តា ?ព្រហ្ម/i, SITE = /taprom\.com|គេហ
 const about1 = (q) => (NAME.test(q) && (!TEMPLE.test(q) || SITE.test(q))) || SELF.test(q);
 /** Is the question about Taprom or the assistant? A short follow-up right after such a question counts too. */
 export const isAbout = (q, prev = "") => about1(q) || !!(prev && about1(prev) && [...q].length < 60 && BACK.test(q.trim()) && !TEMPLE.test(q));
+// The temple itself: the Khmer search in Wikipedia found another temple's page and named the wrong king (exam, 27 Dec).
+export const isTemple = (q) => !isAbout(q) && /ta ?prohm|តា ?ព្រហ្ម/i.test(q) && TEMPLE.test(q) && !/បាទី|bati|តាកែវ|takeo/i.test(q);
+export const templeChunk = { name: "Wikipedia · Ta Prohm", url: "https://en.wikipedia.org/wiki/Ta_Prohm", checked: ABOUT_CHECKED, kind: "wiki",
+  text: "Ta Prohm (ប្រាសាទតាព្រហ្ម) is a temple at Angkor, Siem Reap (សៀមរាប), built by King Jayavarman VII (ព្រះបាទជ័យវរ្ម័នទី៧, never ជ័យវរ្ម័នទី២) in the late 12th and early 13th century, in the Bayon style, as a Buddhist monastery and university; its original name was Rajavihara (រាជវិហារ). Its foundation stele gives the year 1186. It is known for the trees growing out of the ruins and is a UNESCO World Heritage site (Angkor, 1992)." };
+/** The light model sometimes writes a Khmer word with Thai vowel signs ("វิดีโอ"): the same signs in Khmer. */
+export const khmerLetters = (t) => t.replace(/[វว][ิีិី]?[ดដឌ][ิีិី]?โอ/g, "វីដេអូ").replace(/(?<=[\u1780-\u17d3])[าิีุู]/g, (c) => ({ "า": "ា", "ิ": "ិ", "ี": "ី", "ุ": "ុ", "ู": "ូ" })[c]);
 export const ABOUT_RULES = `This question is about Taprom or about you. MODE is sourced: answer from source [1] and put [1] once, at the end of the first sentence. Say only what source [1] says
 about Taprom; if it is not there, say you do not know and point to "Contact". Taprom is a Khmer social media site and the assistant is one part of it: never say that Taprom is an AI
 assistant. Do not claim that it has everything, is the best or the biggest. Answer only what was asked, in 1 to 4 short sentences, in your own simple words, without copying labels or listing
-everything. If the person wants a text written (an advert, a post), write it with these facts, MODE chat, no number.
+everything. If the person asks for a picture or a video, begin by saying that you
+cannot make it, then offer to write the script. If the person wants a text written (an advert, a post), write it with these facts, MODE chat, no number.
 `;

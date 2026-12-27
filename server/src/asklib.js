@@ -140,7 +140,7 @@ give a map or a link; ask which sangkat they live in, but only when they look fo
 words once, then go on with what they need. To thanks, answer in one short sentence.
 
 First line = one MODE:
-- chat: greetings, thanks, questions about you, and work on words or numbers (writing, translating, correcting, calculating, ideas).
+- chat: greetings, thanks, ${about ? "" : "questions about you, "}and work on words or numbers (writing, translating, correcting, calculating, ideas).
 - sourced: one of the sources below really answers the question. Put its number after each fact taken from it, like [1] (digits 0-9). You may add
   what you know yourself without a number. A PUBLICATION is only a summary: give what it found and its year, add no figures.
 - general: everything else — answer from your own knowledge. A real person who is not world-famous: say you have no reliable information; never guess who they are. Sources that do not fit are ignored, never mentioned. Say so when you are not sure,
@@ -160,5 +160,5 @@ Sources:
 ${srcText(picked)}
 
 ${talk}Question: ${q}
-${FORMAT(["chat", "sourced", "general", noService ? "" : "service:<name>", web ? "web:<search words>" : "", webNote ? "none" : "", "refused"].filter(Boolean).join("|"))}`;
+${about ? "(About Taprom or the assistant itself: MODE: sourced, facts only from source [1], with [1] after the first sentence.)\n" : ""}${FORMAT(["chat", "sourced", "general", noService ? "" : "service:<name>", web ? "web:<search words>" : "", webNote ? "none" : "", "refused"].filter(Boolean).join("|"))}`;
 }

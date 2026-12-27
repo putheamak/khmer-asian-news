@@ -155,7 +155,7 @@ import { WEB_DAY, WEB_FRESH, askWeb, webNothing, webRange, webRules, webTidy, we
 import { askServices } from "./askservices.js";
 import { ASK_OFFICE, ASK_WHERE, askFacts, askPlace, askPlaceNamePrompt, askPlaceNames, askOsm, askOsmFact } from "./askplaces.js";
 import { ASK_PERSON, askNamePrompt, askNames, askKnownPeople, askSamePerson, askPeople, askPersonPrompt } from "./askpeople.js";
-import { aboutChunk, isAbout, ABOUT_RULES } from "./askabout.js";
+import { aboutChunk, isAbout, isTemple, templeChunk, khmerLetters, ABOUT_RULES } from "./askabout.js";
 import { srcText, FORMAT, ASK_TOPICS, ASK_OFFICIAL, ASK_MAKE, askIsSmall, ASK_NEWS, askCore, askTopicsOf, askPick, askPrompt, askCites } from "./asklib.js";
 export const RED_WORDS = [
   // gambling and betting (never on the site)
@@ -3152,7 +3152,7 @@ async function askQuestion(req, env, me) {
       const wiki = webFact ? [] : await askWiki(env, findQ, km);
       const news = ASK_NEWS.test(q) ? lib.filter((c) => c.kind === "news").sort((x, y) => (x.at < y.at ? 1 : -1)).slice(0, 5) : [];
       picked = webPages?.length ? [...askPick(notes, findQ, service).slice(0, 1), ...webPages, ...(webFact ? [] : wiki.slice(0, 1))]
-        : [...(svc ? [svc.chunk] : []), ...news, ...askPick(usable, findQ, service).filter((c) => !news.includes(c)), ...wiki.slice(0, 2)].slice(0, 6);
+        : [...(svc ? [svc.chunk] : []), ...news, ...askPick(usable, findQ, service).filter((c) => !news.includes(c)), ...(isTemple(q) ? [templeChunk] : wiki.slice(0, 2))].slice(0, 6);
     }
     h = askKey(env) ? await askStream(env, askPrompt({ km, about: about ? ABOUT_RULES : "", service: service.size > 0, official, picked, talk, q, today, noService: noService || about, web: webAsk && !webPages && !official, webNote: webPages?.length ? webRules(today, !!webFact) : webPages || (webWords && !webAsk && !webFact) ? webNothing : "" }), wantStream) : { err: "no key" };
   };
@@ -3205,6 +3205,7 @@ async function askQuestion(req, env, me) {
     const failed = !!h.err || !ans;
     order.length = 0;
     ans = tidy(renum(ans, mode === "sourced")).replace(/[ \t]+([.។,])/g, "$1").trim().slice(0, 5000);
+    if (km && ODD.test(ans) && !ODD.test(q)) ans = khmerLetters(ans);
     // 26 Dec 22:43: still letters of another script after the second try (Malayalam in a Khmer closing line): that line goes, the rest stays
     if (km && ODD.test(ans) && !ODD.test(q) && !/ថៃ|ឡាវ|ភូមា|មីយ៉ាន់ម៉ា|កូរ៉េ|អារ៉ាប់|ឥណ្ឌា|សំស្ក្រឹត|បាលី/.test(findQ)) { const L = ans.split("\n").filter((x) => !ODD.test(x)).join("\n").trim(); if (L.length > 60) ans = L; }
     if (km) ans = ans.replace(/ ?。/g, "។");
