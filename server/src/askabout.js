@@ -1,0 +1,26 @@
+// 27 Dec 2026, 17:57 (Mak: "the assistant should know himself, not only an AI chat board. It is a new Khmer social media"): what Taprom is and what
+// Ask is, as a checked source. Used ONLY when the question is about Taprom or the assistant; every other question gets exactly the same words as before.
+// Keep it TRUE: change this text when the site changes. Tests that are not open to readers (Phsar Thmei) are not in it.
+export const ABOUT_CHECKED = "2026-12-27";
+const TEXT = `WHAT TAPROM IS: តាព្រហ្ម (taprom.com, full name តាព្រហ្ម ខ្មែរ-អាស៊ី) គឺជាបណ្តាញសង្គមខ្មែរថ្មី ដែលប្រមូលព័ត៌មាន ចំណេះដឹង និងការផុសមានប្រយោជន៍ ពីប្រភពជាច្រើន មកដាក់នៅកន្លែងតែមួយ។ In English: a new Khmer social media site that brings news, knowledge and useful posts from many sources into one place, Khmer first, English second. New: opened in December 2026. Editor: Mak. Free.
+ON THE SITE: 1) ព័ត៌មាន: Southeast Asia news from many outlets, with links to them; summaries are written by AI and checked. 2) ផុស: members write posts, or share a public post from Facebook, Telegram, TikTok, Instagram, YouTube and others, shown with its owner's name and link; comment, follow, message, and Pages for organisations. 3) បណ្ណាល័យបាយ័ន (Bayon): videos on knowledge, courses, life skills, public services, Khmer songs. 4) មើលអ្វីយប់នេះ: what to watch. 5) ផែនការដំណើរ: trip plans. 6) guides to official services (passport, driving licence, ID card, birth certificate). 7) សួរតាព្រហ្ម: the AI assistant, only ONE part of the site.
+HOW TO USE: reading needs no account. To post or comment: sign in with Telegram, 18 or older. Works in the browser of a phone, tablet or computer, and can be INSTALLED like an app from the browser; not in the App Store or Google Play.
+LIMITS: it does not have everything from every network and does not read Facebook by itself. No party politics, crime news, betting or financial tips.
+THE ASSISTANT: name សួរតាព្រហ្ម / Ask Taprom; an AI, not a person; answers in Khmer and English, writes, translates, explains; can be wrong. It cannot make pictures or videos, but can write the words or script.
+CONTACT: "Contact" at the bottom of the site (taprom.com/about.html#contact).
+GOOGLE: a new site takes time to appear in Google; type taprom.com directly.
+NOT the Ta Prohm temple (ប្រាសាទតាព្រហ្ម) at Angkor.`;
+export const aboutChunk = (km) => ({ name: km ? "អំពីតាព្រហ្ម" : "About Taprom", url: "https://taprom.com/about.html", checked: ABOUT_CHECKED, kind: "note", text: TEXT });
+
+const NAME = /taprom|តា ?ព្រហ្ម/i, SITE = /taprom\.com|គេហទំព័រ|វេ[បប៉]*សាយ|website|web site|\bapp\b|social media|បណ្តាញសង្គម|សួរតាព្រហ្ម|ask taprom/i,
+  TEMPLE = /ប្រាសាទ|អង្គរ|temple|angkor|ta prohm|ជ័យវរ្ម័ន|jayavarman|ដើមស្ពង់|សតវត្ស|siem reap|សៀមរាប/i,
+  SELF = /(អ្នក|ឯង|អូន).{0,14}(ឈ្មោះ|ជានរណា|ជាអ្នកណា|ជាអ្វី|ជា ?AI|ជាមនុស្ស|ធ្វើអ្វីបាន|អាចធ្វើអ្វី|អាចជួយអ្វី|ចេះអ្វី)|(អ្នកណា|នរណា).{0,8}បង្កើតអ្នក|ស្គាល់ខ្លួនឯង|(គេហទំព័រ|វេបសាយ|វិបសាយ|កម្មវិធី)នេះ|\bwho are you\b|\bwhat are you\b|\byour name\b|\bare you (an? )?(ai|robot|human|bot|person)\b|\bwho (made|created|built|owns|runs) (you|this)|\bwhat can you do\b|\babout yourself\b|\bthis (web ?)?(site|app)\b/i,
+  BACK = /^(ចុះ|ចឹង|អញ្ចឹង|ហើយ|អូខេ|ok|and|so|then|why|how)|វា|នោះ|នេះ|អ្នក|\b(it|its|you|that)\b/i;
+const about1 = (q) => (NAME.test(q) && (!TEMPLE.test(q) || SITE.test(q))) || SELF.test(q);
+/** Is the question about Taprom or the assistant? A short follow-up right after such a question counts too. */
+export const isAbout = (q, prev = "") => about1(q) || !!(prev && about1(prev) && [...q].length < 60 && BACK.test(q.trim()) && !TEMPLE.test(q));
+export const ABOUT_RULES = `This question is about Taprom or about you. MODE is sourced: answer from source [1] and put [1] once, at the end of the first sentence. Say only what source [1] says
+about Taprom; if it is not there, say you do not know and point to "Contact". Taprom is a Khmer social media site and the assistant is one part of it: never say that Taprom is an AI
+assistant. Do not claim that it has everything, is the best or the biggest. Answer only what was asked, in 1 to 4 short sentences, in your own simple words, without copying labels or listing
+everything. If the person wants a text written (an advert, a post), write it with these facts, MODE chat, no number.
+`;

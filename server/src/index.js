@@ -155,6 +155,7 @@ import { WEB_DAY, WEB_FRESH, askWeb, webNothing, webRange, webRules, webTidy, we
 import { askServices } from "./askservices.js";
 import { ASK_OFFICE, ASK_WHERE, askFacts, askPlace, askPlaceNamePrompt, askPlaceNames, askOsm, askOsmFact } from "./askplaces.js";
 import { ASK_PERSON, askNamePrompt, askNames, askKnownPeople, askSamePerson, askPeople, askPersonPrompt } from "./askpeople.js";
+import { aboutChunk, isAbout, ABOUT_RULES } from "./askabout.js";
 import { srcText, FORMAT, ASK_TOPICS, ASK_OFFICIAL, ASK_MAKE, askIsSmall, ASK_NEWS, askCore, askTopicsOf, askPick, askPrompt, askCites } from "./asklib.js";
 export const RED_WORDS = [
   // gambling and betting (never on the site)
@@ -3081,6 +3082,7 @@ async function askQuestion(req, env, me) {
   let service = make || small ? new Set() : askTopicsOf(findQ);
   // "which papers for the new card?" after "I lost my card" is still about the lost card (its papers are different)
   if (service.has("id-card") && prevQ && askTopicsOf(prevQ).has("id-lost") && !/លើកដំបូង|ផុត|first|renew|expire/i.test(q)) service = new Set(["id-lost"]);
+  const about = !service.size && isAbout(q, prevQ);                        // 27 Dec 17:57: a question about Taprom or the assistant → one checked source (askabout.js)
   let official = false, picked = [], h = null;
   const [lib, notes] = small || make ? [[], []] : await Promise.all([askLibrary(env), askNoteChunks(env)]);
   const usable = notes.concat(editor ? lib : lib.filter((c) => c.kind !== "draft"));   // drafts (not yet checked by Mak): editors only, also after Ask opens
@@ -3090,14 +3092,14 @@ async function askQuestion(req, env, me) {
   let names = [], fact = null, mapLink = "", noted = false, svc = null;
   // 26 Dec 22:43 (Mak: the 262 services of the halls): fee, time and validity from the table, never from the AI. A question that also touches one of
   // our prepared services (documents, steps) goes to the AI WITH the table as its first source.
-  if (!small && !make) {
+  if (!small && !make && !about) {
     const [sd, pd] = await Promise.all([askServicesData(env), askPlacesData(env)]);
     svc = askServices(sd, q, findQ, km, pd && askPlace(pd, findQ));
     const again = svc && hist.length && String(hist[hist.length - 1].a || "").replace(/\s+/g, "").startsWith(svc.fact.text.replace(/ ?\[\d\]/g, "").replace(/\s+/g, "").slice(0, 60));
     if (svc?.strong && !again && (!service.size || (svc.money && !svc.docs)) && !askPick(notes, findQ, new Set()).length) { fact = svc.fact; service = new Set(); }
     if (svc && !svc.chunk) svc = null;
   }
-  if (!fact && !small && !make && !service.size) {
+  if (!fact && !small && !make && !about && !service.size) {
     const data = await askPlacesData(env), prevs = hist.slice(-3).map((x) => x.q).reverse();
     fact = askFacts(data, q, follow || /នោះ|នេះ|ប៉ុស្ត|ប៉ុស្ដ|ផែនទី|សាលា|\b(it|there|that)\b/i.test(q) ? prevs.find((x) => askPlace(data || { P: [], D: [], C: [] }, x)) || "" : "", km);
     if (!fact && !noted && ASK_WHERE.test(q) && !ASK_PERSON.test(q) && !ASK_OFFICIAL.test(q)) {
@@ -3119,7 +3121,7 @@ async function askQuestion(req, env, me) {
     }
     if (fact?.map) mapLink = fact.map;
   }
-  if (!fact && !noted && !small && !make && !service.size && (ASK_PERSON.test(q) || (prevQ && (follow || [...q].length < 60) && hist.slice(-3).some((x) => ASK_PERSON.test(x.q)) && !ASK_NEWS.test(q)))) {
+  if (!fact && !noted && !small && !make && !about && !service.size && (ASK_PERSON.test(q) || (prevQ && (follow || [...q].length < 60) && hist.slice(-3).some((x) => ASK_PERSON.test(x.q)) && !ASK_NEWS.test(q)))) {
     names = km ? askKnownPeople(usable, q) : [];
     const before = !names.length && km && prevQ ? askKnownPeople(usable, hist.slice(-3).map((x) => x.q).join(" ")) : [];
     if (before.length && follow) names = before;
@@ -3127,7 +3129,7 @@ async function askQuestion(req, env, me) {
   }
   // 26 Dec 14:36 (Mak: yes): the web, only when our own data and checked answers have nothing, never for official matters (askweb.js)
   const webFact = fact?.office && env.TAVILY_API_KEY ? fact : null;                                          // "not confirmed" → look at this year's news first
-  let webAsk = !!env.TAVILY_API_KEY && !small && !make && !names.length && !service.size && (!fact || !!webFact) && !(ASK_OFFICIAL.test(findQ) && !webFact), webWords = "", webPages = null;
+  let webAsk = !!env.TAVILY_API_KEY && !small && !make && !about && !names.length && !service.size && (!fact || !!webFact) && !(ASK_OFFICIAL.test(findQ) && !webFact), webWords = "", webPages = null;
   if (webFact) { webWords = findQ; fact = null; }
   else if (webAsk && !noted && WEB_FRESH.test(q) && !ASK_NEWS.test(q)) webWords = findQ;
   const round = async () => {
@@ -3137,13 +3139,14 @@ async function askQuestion(req, env, me) {
       if (webFact && !webPages?.length) fact = webFact;
     }
     if (fact) { official = false; picked = fact.sources; h = { fixed: fact.text, mode: fact.chat ? "chat" : fact.none ? "none" : "sourced", next: fact.next }; return; }
-    official = service.size > 0 || (!make && !small && ASK_OFFICIAL.test(findQ));
+    official = service.size > 0 || (!make && !small && !about && ASK_OFFICIAL.test(findQ));
     if (names.length) {
       picked = await askPeople(env, names, `${prevQ} ${q}`, km, usable, askPick(notes, findQ, new Set()), (n, exact) => askWiki(env, n, /[\u1780-\u17ff]/.test(n), exact));
       h = !picked.length ? { fixed: unknown } : askKey(env) ? await askStream(env, askPersonPrompt({ km, picked, talk, q, today, srcText, format: FORMAT }), wantStream) : { err: "no key" };
       return;
     }
     if (service.size) picked = [...(svc ? [svc.chunk] : []), ...askPick(usable, findQ, service)].slice(0, 5);
+    else if (about) picked = [aboutChunk(km), ...(make ? [] : askPick(notes, findQ, service).slice(0, 2))];
     else if (small || make) picked = [];
     else {
       const wiki = webFact ? [] : await askWiki(env, findQ, km);
@@ -3151,7 +3154,7 @@ async function askQuestion(req, env, me) {
       picked = webPages?.length ? [...askPick(notes, findQ, service).slice(0, 1), ...webPages, ...(webFact ? [] : wiki.slice(0, 1))]
         : [...(svc ? [svc.chunk] : []), ...news, ...askPick(usable, findQ, service).filter((c) => !news.includes(c)), ...wiki.slice(0, 2)].slice(0, 6);
     }
-    h = askKey(env) ? await askStream(env, askPrompt({ km, service: service.size > 0, official, picked, talk, q, today, noService, web: webAsk && !webPages && !official, webNote: webPages?.length ? webRules(today, !!webFact) : webPages || (webWords && !webAsk && !webFact) ? webNothing : "" }), wantStream) : { err: "no key" };
+    h = askKey(env) ? await askStream(env, askPrompt({ km, about: about ? ABOUT_RULES : "", service: service.size > 0, official, picked, talk, q, today, noService: noService || about, web: webAsk && !webPages && !official, webNote: webPages?.length ? webRules(today, !!webFact) : webPages || (webWords && !webAsk && !webFact) ? webNothing : "" }), wantStream) : { err: "no key" };
   };
   let again = 0;
   await round();

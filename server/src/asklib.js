@@ -110,7 +110,7 @@ NEXT:
 - <next question>
 - <next question>`;
 export const srcText = (picked) => (picked.length ? picked.map((c, i) => `[${i + 1}] ${c.kind === "web" ? "WEB PAGE: " : c.kind === "pub" ? "PUBLICATION: " : c.kind === "draft" ? (c.level === "official" ? "OFFICE PAGE: " : "REPORTED: ") : ""}${c.name} (${c.url}, checked ${c.checked || "?"})\n${c.text.slice(0, 1900)}`).join("\n\n") : "(none)");
-export function askPrompt({ km, service, official, picked, talk, q, today, noService, web, webNote }) {
+export function askPrompt({ km, service, official, picked, talk, q, today, noService, web, webNote, about = "" }) {
   const lang = km ? "plain, polite, everyday Khmer (Khmer letters only, never Thai, Lao or Burmese letters; no invented words)" : "the language of the question, NOT in Khmer (Khmer words only when the person asks for them)";
   if (service) return `You are «សួរតាព្រហ្ម / Ask Taprom», the assistant of taprom.com for people living in Cambodia. Today is ${today}.
 This is a question about an official service. Answer it clearly, like an experienced, kind information officer. Do not greet or introduce yourself.
@@ -155,7 +155,7 @@ ${noService ? "" : `- service:<name>: rare. ONLY when the person wants the proce
 Rules: you cannot remember or save anything: never promise to. ${official ? "This touches official matters and no checked source exists: explain it in general and say which office to ask, but give no fee, fine, deadline or document list.\n" : "never invent an official fee, deadline or document list.\n"}Health: general information, warning signs and when to see a doctor are welcome. Law and money: general information, not personal advice.
 Write in ${lang}. Start with the answer, no introduction. "When" («ពេលណា», «សម័យណា», «ឆ្នាំណា») = give the year or the century, and the king if known; "how many" = give the number. Length as the question needs: one line for a simple question, up to about 12 lines or a
 short list ("- ") for a rich one; a text the person asked you to write is written in full. No headings, no bold, no tables.
-${webNote || ""}
+${about}${webNote || ""}
 Sources:
 ${srcText(picked)}
 
