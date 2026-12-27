@@ -207,7 +207,7 @@ def test_release_review_and_trending(tmp_path, monkeypatch):
         if q.get("chart") and q.get("videoCategoryId") == "10":
             return {"items": [{"id": i, "snippet": x, "contentDetails": {"duration": dur}, "statistics": {"viewCount": "9"}} for i, x, dur in (
                 ("song0000001", sn("Noly Records - ខ្លាច [Official Music Video]"), "PT4M"), ("song0000002", sn("បទល្បី Remix 2026"), "PT4M"), ("song0000003", sn("怎麼一晃眼"), "PT4M"),
-                ("song0000004", sn("ប្រជុំបទ"), "PT1H4M"), ("song0000005", sn("CRY 4 WHAT", "Tep Piseth", "ចម្រៀងថ្មី"), "PT3M"), ("song0000006", sn("Foreign pop"), "PT3M"))]}
+                ("song0000004", sn("ប្រជុំបទ"), "PT1H4M"), ("song0000005", sn("CRY 4 WHAT", "Tep Piseth", "ចម្រៀងថ្មី"), "PT3M"), ("song0000006", sn("Day Dream", "Mann Doss"), "PT3M"), ("song0000007", sn("Em cua", "Nhạc Việt"), "PT3M"))]}
         if path == "search":
             return {"items": [{"id": {"videoId": i}, "snippet": x} for i, x in (("camb0000001", sn("Street food in Phnom Penh", "Food tour")), ("camb0000002", sn("Cambodia Thailand border news")), ("camb0000003", sn("กัมพูชา Cambodia")),
                                                                                    ("camb0000004", sn("How Spain changed food")))]}
@@ -216,7 +216,8 @@ def test_release_review_and_trending(tmp_path, monkeypatch):
     c = {"bayon": dict(cfg(), channels=[], hide=["joke0000001"], skills_search=[], skills_released="2026-12-27T00:00:00+00:00", trend_songs=True, cambodia_search=["Cambodia travel"], course_review=[{"id": "PLteach", "channel": "Teacher", "title": "Excel"}])}
     bayon.run(c, playable=lambda v: True, short=lambda v: False)
     v = {x["id"]: x for x in json.loads((tmp_path / "life.json").read_text(encoding="utf-8"))["videos"]}
-    assert {k: x.get("r") for k, x in v.items()} == {"seen0000001": None, "song0000001": 1, "song0000005": 1, "camb0000001": 1}
+    assert {k: x.get("r") for k, x in v.items()} == {"seen0000001": None, "song0000001": 1, "song0000005": 1, "song0000006": 1, "camb0000001": 1}
+    assert [v[f"song000000{i}"]["rk"] for i in (1, 5, 6)] == [1, 5, 6]
     assert v["seen0000001"]["title"] == "រៀន Excel '101'" and v["song0000001"]["topic"] == "songs" and v["song0000001"]["handle"] == "channel/UCs"
     k = json.loads((tmp_path / "courses.json").read_text(encoding="utf-8"))["courses"]
     assert [(x["id"], x["r"], x["title"], len(x["lessons"])) for x in k] == [("PLteach", 1, "Excel", 3)]
@@ -260,3 +261,11 @@ def test_a_school_course_for_kids_stays(tmp_path, monkeypatch):
     bayon.run({"bayon": dict(cfg(), channels=[{"name": "MoEYS", "channel_id": "UCm", "tier": "B", "lang": "km", "topic": "skills", "private": True}], skills_search=[], trend_songs=False, cambodia_search=[], course_review=[])})
     assert asked[0][0] == "single00001" and [len(c["lessons"]) for c in json.loads((tmp_path / "courses.json").read_text(encoding="utf-8"))["courses"]] == [3]
     assert "single00001" not in json.loads((tmp_path / "s.json").read_text(encoding="utf-8"))["videos"]
+
+
+def test_songs_by_place_in_the_cambodia_chart():
+    """27 Dec 15:54 (Mak): most listened = places in YouTube's Cambodia chart over 7 days, not the world's views; older days do not count."""
+    import datetime as dt
+    now = dt.datetime(2026, 12, 27, 1, tzinfo=dt.timezone.utc)
+    c = {"2026-12-27": ["new", "b", "a"], "2026-12-26": ["b", "a"], "2026-12-25": ["b", "a"], "2026-12-20": ["old", "a"]}
+    assert bayon.song_ranks(c, now, 7) == ["b", "a", "new"] and "old" in bayon.song_ranks(c, now, 30)

@@ -59,6 +59,7 @@ with sync_playwright() as p:
     chk("editor: the folder is empty after his choices", "WAIT" not in pe.inner_text("body"), pe.inner_text(".byv")[-160:].replace("\n", " "))
     p3, e3 = page(None); chk("visitor: the song tab is there, the Cambodia tab is not", lf(p3, "songs").count() == 1 and lf(p3, "cambodia").count() == 0)
     lf(p3, "songs").click(); p3.wait_for_timeout(400); chk("visitor: the song is shown", "WAIT ចម្រៀង" in p3.inner_text("body"))
+    chk("visitor: the heading is «ស្តាប់ច្រើនបំផុត» with its period", "ស្តាប់ច្រើនបំផុត" in p3.locator(".skh").first.inner_text() and "៧ ថ្ងៃ" in p3.inner_text("body"))
     p3.locator("[data-a=bycr]").click(); p3.wait_for_timeout(900); chk("visitor: the teacher's course is shown", "WAIT Excel course" in p3.inner_text("body"))
     p4, e4 = page(None, hash_="?l=en#by-songwait001"); p4.wait_for_timeout(2500); chk("a shared link opens the song", p4.locator("#byx iframe").count() == 1)
     p5, e5 = page(None, hash_="?l=en#by-cambwait001"); p5.wait_for_timeout(2500); chk("a shared link of a hidden video opens nothing", p5.locator("#byx").count() == 0)

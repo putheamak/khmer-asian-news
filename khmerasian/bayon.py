@@ -311,8 +311,19 @@ def popular_kh(cfg: dict, api=None) -> tuple[list[dict], list[dict]]:
 FOREIGN = re.compile(r"[\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\u0400-\u04ff\u1ea0-\u1ef9\u0600-\u06ff\u0900-\u0dff]")      # Thai, Japanese, Chinese, Korean, Cyrillic, Vietnamese, Arabic, Indian scripts
 
 
-def trending(cfg: dict, api=None) -> list[dict]:
-    """27 Dec 14:50 (Mak): trending Khmer songs (YouTube's music chart in Cambodia, 1 API unit) and new videos about Cambodia (travel, food, culture;
+def song_ranks(charts: dict, now: datetime, days: int) -> list[str]:
+    """27 Dec 15:54 (Mak: "most listened … by Cambodian only per the same period"): song ids, most listened first, from YouTube's Cambodia chart of each of
+    the last `days` days (first place = most points). The view numbers on the cards are the whole world's and are never used for the order."""
+    since, pts = (now - timedelta(days=days)).strftime("%Y-%m-%d"), {}
+    for day, ids in sorted(charts.items(), reverse=True):
+        if day > since:
+            for i, vid in enumerate(ids):
+                pts[vid] = pts.get(vid, 0) + max(1, 50 - i)
+    return sorted(pts, key=lambda i: -pts[i])
+
+
+def trending(cfg: dict, api=None, chart: list | None = None) -> list[dict]:
+    """27 Dec 14:50 (Mak): trending songs, Khmer and English (YouTube's music chart in Cambodia, 1 API unit) and new videos about Cambodia (travel, food, culture;
     100 units a search) for his review in «Skills». Never by itself on the site. Left out: remixes, covers, AI songs, long mixes, border/politics/crime."""
     api, out = api or yt_api, []
 
@@ -321,15 +332,17 @@ def trending(cfg: dict, api=None) -> list[dict]:
         low = f"{title}\n{ch}".lower()
         if any(has_word(low, w) for w in cfg.get("trend_skip", [])) or skip_reason(title, desc[:300], cfg, None) or any(has_word(low, w) for w in cfg.get("news_words", [])):
             return
-        if FOREIGN.search(title) or (topic == "songs" and not is_khmer(f"{title} {ch} {desc[:500]}")) \
+        if FOREIGN.search(title) or (topic == "songs" and FOREIGN.search(f"{ch} {desc[:200]}") and not is_khmer(f"{title} {ch} {desc[:500]}")) \
                 or (topic == "cambodia" and not any(has_word(low, w) for w in cfg.get("cambodia_words", ["cambodia", "កម្ពុជា"]))):
             return
-        if any(o["id"] == vid for o in out) or sum(o["channel"] == ch for o in out) >= 2:                  # at most 2 of one channel a day
+        if any(o["id"] == vid for o in out) or topic != "songs" and sum(o["channel"] == ch for o in out) >= 2:      # at most 2 of one channel a day; songs: the chart as it is
             return
         out.append({"id": vid, "title": title[:200], "desc": desc[:220], "channel": ch, "handle": "", "cid": sn.get("channelId"), "published": sn.get("publishedAt", ""),
                     "topic": topic, "views": views, "found": "trend"})
     try:
         for it in api("videos", part="snippet,statistics,contentDetails", chart="mostPopular", regionCode="KH", videoCategoryId="10", maxResults=50).get("items") or []:
+            if chart is not None:
+                chart.append(it["id"])                       # the whole chart in its order, for song_ranks
             if not re.match(r"PT(\d+H|(1\d|[2-9]\d)M)", (it.get("contentDetails") or {}).get("duration", "")):       # 10 minutes and more = a mix, not a song
                 add(it.get("snippet") or {}, it["id"], "songs", int((it.get("statistics") or {}).get("viewCount") or 0))
     except Exception as e:  # noqa: BLE001
@@ -469,7 +482,11 @@ def run(cfg_all: dict, fetch=None, playable=None, short=None) -> dict:
                         found += 1
             state.setdefault("courses_day", {})["review"] = day
         if state.get("trended") != day and (cfg.get("trend_songs") or cfg.get("cambodia_search")):
-            fresh = trending(cfg)
+            chart: list[str] = []
+            fresh = trending(cfg, chart=chart)
+            if chart:
+                keep = (now - timedelta(days=40)).strftime("%Y-%m-%d")
+                state["song_chart"] = {**{d: x for d, x in state.get("song_chart", {}).items() if d > keep}, now.strftime("%Y-%m-%d"): chart}
             for v in fresh:
                 if v["id"] in lib:
                     lib[v["id"]]["views"] = max(lib[v["id"]].get("views", 0), v["views"])
@@ -629,10 +646,16 @@ def write_skills(state: dict, cfg: dict, now: datetime, fields: tuple) -> None:
     # videos are public at once; everything found later waits for him (r = 1) in «🔒 Skills». A video YouTube gives no length for (removed) is not shown.
     rel, groups = str(cfg.get("skills_released") or ""), {q["q"]: q.get("g") for q in cfg.get("skills_search", []) if isinstance(q, dict)}
     life, per = [], {}
+    charts, sdays = state.get("song_chart", {}), int(cfg.get("song_days", 7))
+    week, month = song_ranks(charts, now, sdays), set(song_ranks(charts, now, 30))
+    place = {i: n for n, i in enumerate(week + [i for i in song_ranks(charts, now, 30) if i not in week], 1)}
+    month_ago = (now - timedelta(days=30)).isoformat(timespec="seconds")
     for v in sorted([v for v in lib.values() if v.get("priv") and not v.get("course")], key=lambda v: v.get("score", 0), reverse=True):
         if not v.get("secs"):
             continue
         wait = v.get("found") == "trend" or not (rel and v.get("added", "9") <= rel) and (bool(v.get("found")) or v.get("tier") != "A")
+        if v["topic"] == "songs" and v.get("found") == "trend" and v["id"] not in month and v.get("added", "") < month_ago:
+            continue                                         # a month without a place in the Cambodia chart: no longer "most listened"
         k = (v["topic"] if v.get("found") else "channels", wait)
         if per.get(k, 0) >= int(cfg.get("life_max", 300)):
             continue
@@ -641,9 +664,11 @@ def write_skills(state: dict, cfg: dict, now: datetime, fields: tuple) -> None:
         x.update(title=html.unescape(v["title"]), published=str(v.get("published", ""))[:10], handle=v.get("handle") or ("channel/" + v["cid"] if v.get("cid") else ""),
                  tier="B" if wait else "A", topic=v["topic"] if v.get("found") == "trend" else "skills",
                  g=v["topic"] if v.get("found") == "trend" else (v.get("g") or groups.get(v.get("q")) or "other") if v.get("found") else "moeys" if v.get("lang") == "km" else "en", **({"r": 1} if wait else {}))
+        if v["topic"] == "songs" and v["id"] in place:
+            x["rk"] = place[v["id"]]
         life.append(x)
     out = {"updated": now.isoformat(timespec="seconds"), "courses": courses[: int(cfg.get("courses_site_max", 60))]}
-    LIFE_OUT.write_text(json.dumps({"updated": out["updated"], "videos": life, "watching": state.get("watching", {})}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    LIFE_OUT.write_text(json.dumps({"updated": out["updated"], "song_days": sdays, "videos": life, "watching": state.get("watching", {})}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     # 22 Dec 20:25 (Mak: "go ahead with courses"): the COURSES are public — readers get only them, in their own file
     COURSES_OUT.write_text(json.dumps({"updated": out["updated"], "courses": out["courses"]}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 

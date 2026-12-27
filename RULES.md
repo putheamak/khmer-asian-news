@@ -1844,3 +1844,10 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - config.yaml `facts:` = facts the AI may remember in an old form; the writer and the checker both get them. Add a line whenever Mak corrects such a fact.
 - `brief.fix_facts()` also corrects "ASEAN is … 10 countries" by program in every run, whatever the AI wrote. History stays ("ASEAN had 10 members until 2025"). Tests: tests/test_facts.py.
 - Flex: Mak is satisfied with the 14:47 run; keep it and compare until 30 Dec, then decide.
+
+### 27 Dec 2026, 15:54 — Songs tab: «ស្តាប់ច្រើនបំផុត / Most visited», Khmer AND English songs, by listeners in Cambodia only (Mak)
+- The sub-title under the tab «ចម្រៀងខ្មែរ» is «ស្តាប់ច្រើនបំផុត» / "Most visited" (Mak's words).
+- Order = places in YouTube's own Cambodia chart (region KH, music, about 30 songs, mostly under a month old) over the last 7 days (`bayon: song_days`; Claude's proposal, Mak decides: 30 = by month).
+  The view numbers on the cards are the whole world's: never used for the order, never called "views in Cambodia".
+- Songs with an English title are taken when they are in the Cambodia chart. World hits that are not in that chart are not added.
+- New songs still wait in «🔒 Skills». A song without a place in the chart for 30 days leaves the tab.

@@ -677,6 +677,7 @@ bayon:
   life_max: 300
   # 27 Dec 14:50 (Mak): trending Khmer songs and videos about Cambodia → «🔒 Skills», always for his review first
   trend_songs: true
+  song_days: 7                # 27 Dec 15:54 (Mak): «ស្តាប់ច្រើនបំផុត» = places in YouTube's Cambodia chart over this many days (30 = by month)
   trend_days: 30              # not shown by him within this many days = leaves the review list
   cambodia_search_max: 2      # a day (100 units each), taking turns
   cambodia_days: 45
