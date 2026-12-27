@@ -2,8 +2,10 @@ name: Public service videos (reads only)
 # 27 Dec 2026 (Mak): what YouTube has about the One Window Service. Prints a list in the log; changes nothing.
 on:
   workflow_dispatch:
+    inputs:
+      live: { description: "yes = check the live tab instead of searching", default: "no" }
 permissions:
-  contents: read
+  contents: write      # only for the pictures branch site-shots
 jobs:
   search:
     runs-on: ubuntu-latest
@@ -12,7 +14,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
-      - run: pip install -r requirements.txt
-      - env:
+      - if: inputs.live != 'yes'
+        run: pip install -r requirements.txt
+      - if: inputs.live != 'yes'
+        env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python tools/service_videos.py
+      - if: inputs.live == 'yes'
+        run: |
+          pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null 2>&1; sudo apt-get install -y -q fonts-noto-core >/dev/null 2>&1
+          python -u tools/public_service_live.py; cd shots && git init -q -b site-shots && git add -A
+          git -c user.name="site check" -c user.email="actions@github.com" commit -qm "Public service tab"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" site-shots
