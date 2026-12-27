@@ -28,7 +28,7 @@ export const ASK_TOPICS = {
   "salary-tax": /(salary|income|payroll|wage).*tax|tax.*(salary|income|wage)|ពន្ធ.*(បៀវត្ស|ប្រាក់ខែ|ចំណូល)|(បៀវត្ស|ប្រាក់ខែ).*ពន្ធ/,
   employer: /(hir(e|ing)|employ|recruit).*(staff|worker|people|maid|someone|employee)|employer|domestic worker|ជួល(បុគ្គលិក|កម្មករ|អ្នកបម្រើ)|និយោជក/,
   labour: /minimum wage|working hours|overtime|annual leave|sick leave|maternity leave|severance|labou?r law|fired|dismiss|ប្រាក់ឈ្នួល|ប្រាក់ខែអប្បបរមា|ម៉ោងធ្វើការ|ច្បាប់ការងារ|ឈប់សម្រាកប្រចាំឆ្នាំ|បណ្តេញចេញពីការងារ|បញ្ឈប់ពីការងារ/,
-  "property-foreigner": /condo|strata|(foreign|expat).*(buy|own|rent|lease|house|land|property)|(buy|own|lease).*(foreign|expat)|ខុនដូ|បរទេស.*(ទិញ|ជួល).*(ផ្ទះ|ដី|ខុនដូ)|(ទិញ|ជួល).*(ផ្ទះ|ដី).*បរទេស/,
+  "property-foreigner": /condo|strata|(foreign|expat).*(buy|own|rent|lease|house|land|property)|(buy|own|lease).*(foreign|expat)|ខុនដូ|បរទេស.*(ទិញ|ជួល).*(ផ្ទះ|ដី|ខុនដូ|អចលនទ្រព្យ)|(ទិញ|ជួល).*(ផ្ទះ|ដី).*បរទេស/,
   trademark: /trade ?mark|brand name|(regist|protect).*(logo|brand)|ពាណិជ្ជសញ្ញា|ចុះ(បញ្ជី)?.*(ម៉ាក|ឡូហ្គោ|យីហោ)|(ម៉ាក|ឡូហ្គោ).*(ចុះបញ្ជី|ការពារ)/,
   "criminal-record": /criminal record|police (clearance|certificate|check)|background check|ថ្កោលទោស|ថ្កុំទោស/,
   fpcs: /fpcs|foreigners? presen|(landlord|hotel|guesthouse).*regist.*(foreign|tenant|guest)|ចុះឈ្មោះ.*(ជនបរទេស|ភ្ញៀវបរទេស)|(ម្ចាស់ផ្ទះ|ផ្ទះជួល).*បរទេស/,

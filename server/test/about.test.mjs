@@ -5,7 +5,7 @@ test("27 Dec 17:57: questions about Taprom or the assistant are seen, the temple
   assert.ok(isAbout("ចុះគិតថ្លៃទេ?", "តាព្រហ្មជាអ្វី?")); assert.ok(!isAbout("ចុះគិតថ្លៃទេ?", "ផ្សារថ្មីនៅឯណា?"));
 });
 test("the whole About text reaches the assistant, and other questions get the prompt as before", () => {
-  assert.ok(srcText([aboutChunk(true)]).includes("NOT the Ta Prohm temple"), "text longer than 1,900 letters is cut");
+  assert.ok(srcText([aboutChunk(true, "who")]).includes("NOT the Ta Prohm temple"), "text longer than 1,900 letters is cut");
   const p = { km: true, service: false, official: false, picked: [], talk: "", q: "x", today: "2026-12-27", noService: false, web: false, webNote: "" };
   assert.equal(askPrompt(p), askPrompt({ ...p, about: "" })); assert.ok(!askPrompt(p).includes("source [1] says"));
 });

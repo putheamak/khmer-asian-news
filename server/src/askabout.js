@@ -2,7 +2,7 @@
 // Ask is, as a checked source. Used ONLY when the question is about Taprom or the assistant; every other question gets exactly the same words as before.
 // Keep it TRUE: change this text when the site changes. Tests that are not open to readers (Phsar Thmei) are not in it.
 export const ABOUT_CHECKED = "2026-12-27";
-const TEXT = `WHAT TAPROM IS: តាព្រហ្ម (taprom.com, full name តាព្រហ្ម ខ្មែរ-អាស៊ី) គឺជាបណ្តាញសង្គមខ្មែរថ្មី ដែលប្រមូលព័ត៌មាន ចំណេះដឹង និងការផុសមានប្រយោជន៍ ពីប្រភពជាច្រើន មកដាក់នៅកន្លែងតែមួយ។ In English: a new Khmer social media site that brings news, knowledge and useful posts from many sources into one place, Khmer first, English second. New: opened in December 2026. Editor (និពន្ធនាយក): Mak (always in Latin letters). Free.
+const TEXT = `WHAT TAPROM IS: តាព្រហ្ម (taprom.com, full name តាព្រហ្ម ខ្មែរ-អាស៊ី) គឺជាបណ្តាញសង្គមខ្មែរថ្មី ដែលប្រមូលព័ត៌មាន ចំណេះដឹង និងការផុសមានប្រយោជន៍ ពីប្រភពជាច្រើន មកដាក់នៅកន្លែងតែមួយ។ In English: a new Khmer social media site that brings news, knowledge and useful posts from many sources into one place, Khmer first, English second. New: opened in December 2026. Free.
 ON THE SITE: 1) ព័ត៌មាន: Southeast Asia news from many outlets, with links to them; summaries are written by AI and checked. 2) ផុស: members write posts, or share a public post from Facebook, Telegram, TikTok, Instagram, YouTube and others, shown with its owner's name and link; comment, follow, message, and Pages for organisations. 3) បណ្ណាល័យបាយ័ន (Bayon): videos on knowledge, courses, life skills, public services, Khmer songs. 4) មើលអ្វីយប់នេះ: what to watch. 5) ផែនការដំណើរ: trip plans. 6) guides to official services (passport, driving licence, ID card, birth certificate). 7) សួរតាព្រហ្ម: the AI assistant, only ONE part of the site.
 HOW TO USE: reading needs no account. To post or comment: sign in with Telegram, 18 or older. Works in the browser of a phone, tablet or computer, and can be INSTALLED like an app from the browser; not in the App Store or Google Play.
 LIMITS: it does not have everything from every network and does not read Facebook by itself. No party politics, crime news, betting or financial tips.
@@ -10,7 +10,9 @@ THE ASSISTANT: name សួរតាព្រហ្ម / Ask Taprom; an AI, not a
 CONTACT: អ៊ីមែល (e-mail) hello@taprom.com (also under "Contact" at the bottom of the site).
 GOOGLE: a new site takes time to appear in Google; type taprom.com directly.
 NOT the Ta Prohm temple (ប្រាសាទតាព្រហ្ម) at Angkor.`;
-export const aboutChunk = (km) => ({ name: km ? "អំពីតាព្រហ្ម" : "About Taprom", url: "https://taprom.com/about.html", checked: ABOUT_CHECKED, kind: "note", text: TEXT });
+// the editor only when somebody asks who runs it (the light model made odd sentences with the name)
+const WHO = /អ្នកណា|នរណា|និពន្ធ|ម្ចាស់|ស្ថាបនិក|\b(who|whose|editor|owner|founder|created|made)\b/i;
+export const aboutChunk = (km, q = "") => ({ name: km ? "អំពីតាព្រហ្ម" : "About Taprom", url: "https://taprom.com/about.html", checked: ABOUT_CHECKED, kind: "note", text: (WHO.test(q) ? "Editor (និពន្ធនាយក): Mak (always in Latin letters).\n" : "") + TEXT });
 
 const NAME = /taprom|តា ?ព្រហ្ម/i, SITE = /taprom\.com|គេហទំព័រ|វេ[បប៉]*សាយ|website|web site|\bapp\b|social media|បណ្តាញសង្គម|សួរតាព្រហ្ម|ask taprom/i,
   TEMPLE = /ប្រាសាទ|អង្គរ|temple|angkor|ta prohm|ជ័យវរ្ម័ន|jayavarman|ដើមស្ពង់|សតវត្ស|siem reap|សៀមរាប/i,

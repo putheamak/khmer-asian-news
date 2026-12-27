@@ -2,7 +2,7 @@ import test from "node:test"; import assert from "node:assert"; import { isForec
 test("27 Dec 23:20: forecasts of prices and the economy are seen, facts are not", () => {
   for (const q of ["ចុះតម្លៃដីធ្លីនឹងកើនឡើងវិញក្នុងឆ្នាំ២០២៧ដែរឬយ៉ាងណា?", "តើអាចប្រាប់បានទេថា ប្រទេសកម្ពុជាសព្វថ្ងៃឆ្នាំ២០២៧ខាងមុខ នឹងប្រឈមបញ្ហាសេដ្ឋកិច្ចដែរឬទេ?", "Will land prices in Phnom Penh go up in 2027?", "gold price forecast"]) assert.ok(isForecast(q), q);
   for (const q of ["តើថ្លៃសេវាលិខិតឆ្លងដែនប៉ុន្មាន?", "តម្លៃសាំងថ្ងៃនេះប៉ុន្មាន?", "តើប្រាក់ឈ្នួលអប្បបរមានឹងឡើងប៉ុន្មាននៅឆ្នាំ២០២៧?", "What is the economy of Cambodia based on?", "Will it rain tomorrow?", "តើថ្លៃផ្ទេរកម្មសិទ្ធិដីប៉ុន្មាន?", "Will the property tax increase?"]) assert.ok(!isForecast(q), q);
-  const f = askForecast("ចុះតម្លៃដីធ្លីនឹងកើនឡើងវិញក្នុងឆ្នាំ២០២៧ដែរឬយ៉ាងណា?", [{ kind: "news", text: "ទីផ្សារអចលនទ្រព្យកម្ពុជា\nx", at: "2026-12-20", checked: "2026-12-20", url: "u" }, { kind: "news", text: "បាល់ទាត់", at: "z" }], true);
+  const f = askForecast("ចុះតម្លៃដីធ្លីនឹងកើនឡើងវិញក្នុងឆ្នាំ២០២៧ដែរឬយ៉ាងណា?", [{ kind: "news", text: "ទីផ្សារអចលនទ្រព្យកម្ពុជា\nx", at: "2026-12-20", checked: "2026-12-20", url: "u" }, { kind: "news", text: "ជនសង្ស័យក្នុងខុនដូ\nទីផ្សារអចលនទ្រព្យ", at: "z" }], true);
   assert.ok(f.text.includes("[1]") && f.sources.length === 1); assert.ok(askForecast("gold price forecast", [], false).chat);
 });
 test("official short numbers", () => {

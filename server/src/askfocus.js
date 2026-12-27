@@ -4,12 +4,14 @@ const MONEY = /តម្លៃ(?!សេវា)|ថ្លៃ(?!សេវា)|ទ�
   FUTURE = /ព្យាករ|នឹង.{0,24}(ឡើង|ធ្លាក់|ចុះថោក|កើន|ប្រឈម|ងើប|ប្រសើរ|អាក្រក់|វិបត្តិ|យ៉ាងណា|យ៉ាងម៉េច)|(ឡើង|ធ្លាក់|កើន)ថ្លៃ.{0,16}(ខាងមុខ|អនាគត)|\b(forecast|predict\w*|outlook)\b|\bwill\b.{0,60}\b(rise|fall|drop|go (up|down)|increase|decrease|crash|recover|grow|improve|collapse|face|be (higher|lower|better|worse))\b/i,
   NOT_FC = /ពន្ធ|ប្រាក់ឈ្នួល|ប្រាក់ខែ|អប្បបរមា|អាកាសធាតុ|ភ្លៀង|\b(tax(es)?|wages?|salary|weather|rain)\b/i;
 export const isForecast = (q) => MONEY.test(q) && FUTURE.test(q) && !NOT_FC.test(q);
-const SUBJECT = [[/ដី|ផ្ទះ|ខុនដូ|អចលនទ្រព្យ|\b(land|houses?|property|real estate|condos?)\b/i, /អចលនទ្រព្យ|តម្លៃដី|ខុនដូ|លំនៅឋាន|real estate|property (market|price)|housing|condo/i],
+const SUBJECT = [[/ដី|ផ្ទះ|ខុនដូ|អចលនទ្រព្យ|\b(land|houses?|property|real estate|condos?)\b/i, /អចលនទ្រព្យ|តម្លៃដី|តម្លៃផ្ទះ|real estate|property (market|price)|land price|housing market/i],
   [/មាស|\bgold\b/i, /តម្លៃមាស|gold price/i], [/សាំង|ប្រេង|\b(fuel|oil|petrol)\b/i, /ប្រេងឥន្ធនៈ|តម្លៃសាំង|fuel price|oil price/i], [/អង្ករ|ស្រូវ|\brice\b/i, /តម្លៃស្រូវ|អង្ករ|rice (price|export)/i],
-  [/សេដ្ឋកិច្ច|\beconom/i, /(កម្ពុជា|Cambodia)[\s\S]{0,400}(សេដ្ឋកិច្ច|econom|GDP)/i]];
+  [/សេដ្ឋកិច្ច|\beconom/i, /(កម្ពុជា|Cambodia).{0,120}(កំណើនសេដ្ឋកិច្ច|economic growth|economy|GDP)|(កំណើនសេដ្ឋកិច្ច|economic growth|economy|GDP).{0,120}(កម្ពុជា|Cambodia)/i]];
+// the subject must be in the TITLE (a crime story in a condo is not land news)
+const titles = (c) => { const L = c.text.split("\n").filter(Boolean), k = L.find((x) => /[\u1780-\u17ff]/.test(x)), e = L.find((x) => !/[\u1780-\u17ff]/.test(x)); return [k, e].filter(Boolean).map((x) => x.slice(0, 220)); };
 export function askForecast(q, lib, km) {
   if (!isForecast(q)) return null;
-  const s = SUBJECT.find(([a]) => a.test(q)), news = s ? lib.filter((c) => c.kind === "news" && s[1].test(c.text)).sort((x, y) => (x.at < y.at ? 1 : -1)).slice(0, 3) : [];
+  const s = SUBJECT.find(([a]) => a.test(q)), news = s ? lib.filter((c) => c.kind === "news" && titles(c).some((x) => s[1].test(x))).sort((x, y) => (x.at < y.at ? 1 : -1)).slice(0, 3) : [];
   const head = (c) => { const L = c.text.split("\n"), k = L.find((x) => /[\u1780-\u17ff]/.test(x)), e = L.find((x) => x && !/[\u1780-\u17ff]/.test(x)); return (km ? k || e : e || k || "").slice(0, 150); };
   const lines = km ? ["យើងខ្ញុំមិនព្យាករណ៍តម្លៃ ឬសេដ្ឋកិច្ចទេ ព្រោះគ្មាននរណាអាចដឹងច្បាស់អំពីអនាគតបានទេ។"] : ["We do not forecast prices or the economy: nobody can know for certain."];
   if (news.length) lines.push(km ? "ព័ត៌មានពាក់ព័ន្ធនៅលើតាព្រហ្ម៖" : "Related news on Taprom:", ...news.map((c, i) => `- ${head(c)} (${c.checked}) [${i + 1}]`));
@@ -29,7 +31,7 @@ const HOT = [
   ["1299", "សាលារាជធានីភ្នំពេញ (បណ្តឹង និងព័ត៌មាន)", "Phnom Penh Capital Hall (complaints and information)", /សាលារាជធានី|phnom penh (capital|city) hall/i], ["1246 / 1247", "គណៈកម្មាធិការប្រឆាំងការបោកប្រាស់តាមបច្ចេកវិទ្យា", "Committee for combating tech scams", /បោកប្រាស់|ឆបោក|\bscam/i],
   ["1282", "អង្គភាពប្រឆាំងអំពើពុករលួយ", "Anti-Corruption Unit", /ពុករលួយ|corruption/i], ["1233", "អាជ្ញាធរជាតិប្រយុទ្ធប្រឆាំងគ្រឿងញៀន", "National Authority for Combating Drugs", /គ្រឿងញៀន|\bdrugs\b/i], ["1294", "គណៈកម្មាធិការជាតិគ្រប់គ្រងគ្រោះមហន្តរាយ", "National Committee for Disaster Management", /គ្រោះមហន្តរាយ|ទឹកជំនន់|disaster|flood/i],
   ["1221", "ក្រសួងទេសចរណ៍", "Ministry of Tourism", /ក្រសួងទេសចរណ៍|ministry of tourism/i], ["2888", "ប្រៃសណីយ៍កម្ពុជា", "Cambodia Post", /ប្រៃសណីយ៍|cambodia post|post office/i], ["1287 / 1289", "ជំងឺផ្តាសាយបក្សី (ក្រសួងកសិកម្ម)", "Avian influenza (Ministry of Agriculture)", /ផ្តាសាយបក្សី|avian|bird flu/i]];
-const CALL = /ទូរស័?ព្ទ|លេខ ?(ទំនាក់|ទាក់|ហៅ|ប្រញាប់|បន្ទាន់|សង្គ្រោះ|ប៉ុន្មាន|អ្វី|ណា|ប៉ូ|នគរ|អគ្គ|រថ|ក្រសួង)|ហៅ ?(លេខ|ទៅណា)|\b(hot ?line|phone|telephone|numbers? (for|of|to)|number|call)\b/i, ALL3 = /បន្ទាន់|អាសន្ន|\bemergenc/i;
+const CALL = /ទូរស័?ព្ទ|លេខ ?(ទំនាក់|ទាក់|ហៅ|ប្រញាប់|បន្ទាន់|សង្គ្រោះ|ប៉ុន្មាន|អ្វី|ណា|ប៉ូ|នគរ|អគ្គ|រថ|ក្រសួង)|ហៅ ?(លេខ|ទៅណា)|\b(hot ?line|phone|telephone|numbers? (for|of|to)|numbers?|call)\b/i, ALL3 = /បន្ទាន់|អាសន្ន|\bemergenc/i;
 export function askHotline(q, km, placed) {
   if (!CALL.test(q) || [...q].length > 160) return null;
   let hit = HOT.filter((h) => h[3].test(q));

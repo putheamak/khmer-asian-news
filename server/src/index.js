@@ -3152,7 +3152,7 @@ async function askQuestion(req, env, me) {
       return;
     }
     if (service.size) picked = [...(svc ? [svc.chunk] : []), ...askPick(usable, findQ, service)].slice(0, 5);
-    else if (about) picked = [aboutChunk(km), ...(make ? [] : askPick(notes, findQ, service).slice(0, 2))];
+    else if (about) picked = [aboutChunk(km, q), ...(make ? [] : askPick(notes, findQ, service).slice(0, 2))];
     else if (small || make) picked = [];
     else {
       const wiki = webFact ? [] : await askWiki(env, findQ, km);
