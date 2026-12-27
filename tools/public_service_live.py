@@ -20,7 +20,7 @@ with sync_playwright() as p:
         pg.on("pageerror", lambda e: errs.append(str(e)[:200])); pg.goto(S + "?shot=1", wait_until="load"); pg.wait_for_timeout(5000)
         pg.evaluate("document.querySelector('[data-view=bayon]').click()"); pg.wait_for_timeout(3000); pg.locator("[data-a=byps]").click(); pg.wait_for_timeout(4000)
         print("LIVE", name, "cards", pg.locator(".byg .byc").count(), "pictures", pg.evaluate("[...document.querySelectorAll('.byg img')].filter(i=>i.complete&&i.naturalWidth>120).length"), "errors", errs); pg.screenshot(path=f"shots/public-{name}.png")
-        for sel, nm in (("[data-a=bylf][data-k=skills]", "life"), ("[data-a=bycr]", "courses")):               # 27 Dec 14:50: as a reader sees them
+        for sel, nm in (("[data-a=bylf][data-k=skills]", "life"), ("[data-a=bylf][data-k=songs]", "songs"), ("[data-a=bycr]", "courses")):               # 27 Dec 14:50: as a reader sees them
             pg.locator(sel).click(); pg.wait_for_timeout(3500); heads = [h.replace("\n", " ") for h in pg.locator(".skh").all_inner_texts()]
             print("LIVE", name, nm, "cards", pg.locator(".byc").count(), heads, "review buttons", pg.locator("[data-a=byset]").count(), "errors", errs); pg.screenshot(path=f"shots/{nm}-{name}.png")
         print("LIVE", name, "tabs", pg.evaluate("[...document.querySelectorAll('[data-a=bylf],[data-a=bysk]')].map(x=>x.dataset.k||'SKILLS')")); pg.locator("[data-a=byps]").click(); pg.wait_for_timeout(1500)
