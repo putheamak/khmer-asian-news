@@ -23,6 +23,11 @@ with sync_playwright() as p:
         for sel, nm in (("[data-a=bylf][data-k=skills]", "life"), ("[data-a=bylf][data-k=songs]", "songs"), ("[data-a=bycr]", "courses")):               # 27 Dec 14:50: as a reader sees them
             pg.locator(sel).click(); pg.wait_for_timeout(3500); heads = [h.replace("\n", " ") for h in pg.locator(".skh").all_inner_texts()]
             print("LIVE", name, nm, "cards", pg.locator(".byc").count(), heads, "review buttons", pg.locator("[data-a=byset]").count(), "errors", errs); pg.screenshot(path=f"shots/{nm}-{name}.png")
+        ab = pg.context.new_page()
+        for doc in ("about", "policy", "privacy"):                                # 27 Dec 21:37: readers must see the address (Cloudflare hides it from robots)
+            ab.goto(f"{S}{doc}.html", wait_until="load"); ab.wait_for_timeout(1500)
+            print("LIVE", name, "MAIL", doc, ab.evaluate("[...document.querySelectorAll('main a')].filter(a=>/hello@/.test(a.textContent+a.href)||/protect/.test(a.textContent+a.href)).map(a=>a.textContent+' -> '+a.href)"))
+        ab.close()
         print("LIVE", name, "tabs", pg.evaluate("[...document.querySelectorAll('[data-a=bylf],[data-a=bysk]')].map(x=>x.dataset.k||'SKILLS')")); pg.locator("[data-a=byps]").click(); pg.wait_for_timeout(1500)
         pg.locator("[data-a=byopen]").first.click(); pg.wait_for_timeout(8000); pg.screenshot(path=f"shots/public-{name}-player.png")
     g = json.load(get("https://khmerasian-api.putheamak.workers.dev/api/health")); print("LIVE server", g)
