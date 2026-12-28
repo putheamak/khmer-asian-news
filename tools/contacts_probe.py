@@ -1,17 +1,23 @@
-"""27 Dec 2026 (Mak: contact numbers). Reads Open Development Cambodia's contact files and prints what they hold. Saves nothing on the site."""
-import re, urllib.request, json, csv, io
+"""28 Dec 2026 (Mak: hospitals and health centres). Looks at NSSF's page of partner health facilities (25 provinces). Prints only; saves nothing on the site."""
+import re, subprocess, urllib.request, urllib.parse, html
 UA = {"User-Agent": "Mozilla/5.0 (Taprom.com directory check; hello@taprom.com)", "Accept": "*/*"}
-get = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read()
-TEL = re.compile(r"(?<!\d)(?:\+?855|0)?[ -]?\d{2,3}[ .-]?\d{3}[ .-]?\d{3,4}(?!\d)")
-for n in ("contact-detail-of-commune-administrative", "district-administration-contact", "contact-numbers-fourteen-inspection-de-la-police-khan", "contact-list-of-chief-police-commissioners-in-cambodia",
-          "contact-number-of-provincial-health-department", "list-of-contact-numbers-for-answering-questions-on-obtaining-cambodian-national-id-card-and-residen", "contact-list-for-edc-customers", "address-and-contact-information-of-one-window-service-offices",
-          "contact-numbers-of-the-ministry-of-women-s-affairs-and-the-capital-provincial-department-of-women-s", "contact-numbers-of-the-13-municipal-district-police-inspectorships-and-116-administrative-police-ch"):
+def get(u, t=60):
+    u = urllib.parse.quote(urllib.parse.unquote(u), safe=":/?&=%#"); r = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=t); return r.read(), r.headers.get("Last-Modified")
+PAGE = "https://www.nssf.gov.kh/មូលដ្ឋានសុខាភិបាលដៃគូ/"
+import sys
+try: b, _ = get(sys.argv[1] if len(sys.argv) > 1 else "https://www.nssf.gov.kh/%E1%9E%98%E1%9E%BC%E1%9E%9B%E1%9E%8A%E1%9F%92%E1%9E%8B%E1%9E%B6%E1%9E%93%E1%9E%9F%E1%9E%BB%E1%9E%81%E1%9E%B6%E1%9E%97%E1%9E%B7%E1%9E%94%E1%9E%B6%E1%9E%9B%E1%9E%8A%E1%9F%83%E1%9E%82%E1%9E%BC/")
+except Exception as e: print("@@PAGE ERROR", e); raise SystemExit
+h = b.decode("utf8", "ignore"); L = [(html.unescape(u), re.sub(r"<[^>]+>|\s+", " ", t).strip()) for u, t in re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', h, re.S)]
+L = [x for x in L if re.search(r"\.pdf|\.xlsx?|drive\.google|\.jpe?g|\.png", x[0], re.I) or "តារាង" in x[1]]
+print("@@PAGE", len(h), "links", len(L), "tables", h.count("<table"), "modified", re.findall(r'(?:dateModified|modified_time)[^0-9]{1,20}([\d-]{10})', h)[:2])
+subprocess.run("sudo apt-get install -y -q poppler-utils", shell=True, capture_output=True)
+for i, (u, t) in enumerate(L):
+    print("@@L", i, u[-150:], "|", t[:90])
+    if not u.lower().endswith(".pdf"): continue
     try:
-        r = json.loads(get("https://data.opendevelopmentmekong.net/api/3/action/package_show?id=" + n))["result"]; ex = {k: str(r.get(k))[:260] for k in r if re.search("date|source|temporal|issued|licen[cs]e_(id|title)|notes|modif", k, re.I) and r.get(k)}
-        print("@@DS", n, json.dumps(ex, ensure_ascii=False)[:1100])
-        for x in r["resources"]:
-            if x["format"].upper() != "CSV": continue
-            t = get(x["url"]).decode("utf-8-sig", "replace"); R = list(csv.reader(io.StringIO(t))); 
-            print("@@CSV", x["url"][-60:], "rows", len(R) - 1, "with phone", sum(bool(TEL.search(" ".join(c for c in q if not re.fullmatch(r"\d{4,8}", c.strip())))) for q in R[1:]), "| head", R[0])
-            for q in R[1:4] + R[len(R) // 2:len(R) // 2 + 2]: print("@@   ", [c[:45] for c in q])
-    except Exception as e: print("@@", n, "ERROR", repr(e)[:200])
+        d, m = get(u); open("/tmp/a.pdf", "wb").write(d); info = subprocess.run(["pdfinfo", "/tmp/a.pdf"], capture_output=True, text=True).stdout
+        x = subprocess.run(["pdftotext", "-layout", "/tmp/a.pdf", "-"], capture_output=True, text=True).stdout
+        fonts = subprocess.run(["pdffonts", "/tmp/a.pdf"], capture_output=True, text=True).stdout.split("\n")[2:5]
+        print("@@   bytes", len(d), "modified", m, "|", " ".join(re.findall(r"(?:Pages|CreationDate|Page size|Producer): +(.*)", info)), "| letters", len(x), "numbers", len(re.findall(r"0\d\d[ -]?\d{3}[ -]?\d{3,4}|[០-៩]{3} [០-៩]{3} [០-៩]{3,4}", x)), "| fonts", [f[:36].strip() for f in fonts])
+        if i in (0, 5): print("\n".join("@@T " + l[:210] for l in x.split("\n") if l.strip())[:3800])
+    except Exception as e: print("@@   ERROR", repr(e)[:150])
