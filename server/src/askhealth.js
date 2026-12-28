@@ -35,6 +35,8 @@ export function askHealth(H, data, q, before, km) {
     if (hit.length === 1) return card(hit[0]);
     if (!pq) return { text: [km ? `មាន ${kd(hit.length)} កន្លែងឈ្មោះនេះ៖` : `${hit.length} places have this name:`, ...hit.slice(0, 8).map((f) => `- ${nameOf(f, km)}, ${at(f)} [1]`), km ? "តើអ្នកចង់បានកន្លែងណា? សូមប្រាប់ស្រុក ឬខេត្ត។" : "Which one? Please tell the district or province."].join("\n"), sources: src };
   }
+  // a hospital called by a name that is not in our list (a private one): the map search answers, not the list of the city
+  if (hosp && !hit.length && (/\b(?!Where|Which|What|The|Is|In|Near|Address|Phone|Provincial|Referral|Public|National)[A-Z][A-Za-z]+(?: [A-Z][A-Za-z]+)* Hospital\b/.test(q) || /ពេទ្យ(?!បង្អែក|ខេត្ត|ក្រុង|ស្រុក|ខណ្ឌ|រដ្ឋ|សាធារណៈ|ជាតិ|នៅ|ណា|ជិត|មាន|ឯណា)[\u1780-\u17d3 ]{3,40}(នៅឯណា|នៅទីណា|នៅកន្លែងណា|ស្ថិតនៅ)/.test(q))) return null;
   // 2. the ones in a commune, a district or a province
   const p = pq || (before && !/[A-Za-z]{5,} (hospital|clinic)/i.test(q) ? askPlace(data, before) : null);
   if (!p) return NEAR.test(q) ? { text: km ? `តើអ្នកនៅខណ្ឌ ស្រុក ឬក្រុងណា? សូមប្រាប់ឈ្មោះ ខ្ញុំនឹងបង្ហាញមន្ទីរពេទ្យ និងមណ្ឌលសុខភាពនៅទីនោះ។ ${urgent}` : `Which khan, district or city are you in? Tell me its name and I will list the hospitals and health centres there. ${urgent}`, sources: [], chat: true } : null;
