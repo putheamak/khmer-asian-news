@@ -71,6 +71,10 @@ for (key, en), n in zip(NAT, M["national"]):
     if o: rows.remove(o)
 for r in rows:
     out.append({k2: v for k2, v in {"t": r["t"], "en": r["en"], "km": r["km"], "p": r["p"], "d": r["d"], "c": r["c"], "v": r["v"], "a": "" if r["c"] else r["addr"], "amb": r["amb"], "pos": r.get("pos")}.items() if v})
+for f in out:                                            # 28 Dec: spelling mistakes of the source; the khan of today (Boeng Keng Kang, new in 2019) for the national hospitals
+    if f["t"] == "N":
+        f["km"] = f["km"].replace("គន្ធបុប្ជា", "គន្ធបុប្ផា"); f["a"] = f["a"].replace("មុនី្នវង្ស", "មុន្នីវង្ស").replace("ព្រះមុនី្ន", "ព្រះមុន្នី").replace("សហពន្ធ័រុស្ស៊ី", "សហព័ន្ធរុស្ស៊ី").replace("វិថី ជីវពល (៩០) កែង វិថី", "វិថីជីវពល (៩០) កែងវិថី")
+        if f["en"].startswith(("Khmer-Soviet", "Tuberculosis")): f["d"] = "1213"
 json.dump({"checked": "2026-12-28", "list": "2019-07", "F": out}, open("docs/ask-health.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print(len(out), dict(log), Counter(r["t"] for r in out), "with ambulance", sum(bool(r.get("amb")) for r in out))
 if "-v" in sys.argv:

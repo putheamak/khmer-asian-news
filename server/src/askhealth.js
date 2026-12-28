@@ -5,7 +5,7 @@ const kd = (n) => String(n).replace(/\d/g, (d) => "០១២៣៤៥៦៧៨�
 const norm = (s) => String(s).replace(/[\u200b-\u200d\s]/g, "").replace(/្ដ/g, "្ត").replace(/ឌួង/g, "ដួង").toLowerCase();
 const HOSP = /មន្ទីរ ?ពេទ្យ|ពេទ្យ(?!ធ្មេញ)|\bhospitals?\b/i, CENT = /មណ្ឌល ?សុខភាព|មណ្ឌលសុខ|ប៉ុស្ត?ដ?ិ៍សុខភាព|\bhealth ?(cent(er|re)s?|posts?)\b/i, AMB = /រថយន្តសង្គ្រោះ|ឡានពេទ្យ|ឡានសង្គ្រោះ|\bambulances?\b/i;
 const ASK = /ឯណា|ទីណា|ណាខ្លះ|អ្វីខ្លះ|កន្លែង|ទីតាំង|អាសយដ្ឋាន|ផែនទី|បញ្ជី|ប៉ុន្មាន|លេខ|ទូរស័?ព្ទ|ជិត|មាន.*(ទេ|អត់)|\b(where|which|list|address|phone|number|map|near(est|by)?|how many|contact|is there|are there|hospitals|centers|centres|find)\b/i;
-const NOT = /ឯកជន|ល្អជាង|ល្អបំផុត|ថ្លៃ|តម្លៃ|អាជ្ញាប័?ណ្ណ|ច្បាប់អនុញ្ញាត|សំបុត្រកំណើត|ប\.? ?ស\.? ?ស|\b(private|best|cost|price|fee|licen[cs]e|nssf|job|vacanc)/i, NEAR = /ជិត(ខ្ញុំ|ផ្ទះ|នេះ|បំផុត|ជាងគេ)|\bnear(est| me| by|by)?\b/i;
+const NOT = /ឯកជន|ម៉ោង|ឆ្មា|ឆ្កែ|សត្វ|ធ្មេញ|ភ្នែក|សាលា|រៀន|ធានារ៉ាប់រង|វិញ្ញាបនបត្រ|ល្អជាង|ល្អបំផុត|ថ្លៃ|តម្លៃ|អាជ្ញាប័?ណ្ណ|ច្បាប់អនុញ្ញាត|សំបុត្រកំណើត|ប\.? ?ស\.? ?ស|\b(hours?|open|close[sd]?|vet|veterinary|animal|pet|cat|dog|dent(al|ist)|eyes?|school|universit|insurance|certificate|private|best|cost|price|fee|licen[cs]e|nssf|job|vacanc)/i, NEAR = /ជិត(ខ្ញុំ|ផ្ទះ|នេះ|បំផុត|ជាងគេ)|\bnear(est| me| by|by)?\b/i;
 const nameOf = (f, km) => (!km ? f.en : f.t === "N" ? f.km : (f.t === "C" ? "មណ្ឌលសុខភាព" : "មន្ទីរពេទ្យបង្អែក") + (f.km || " " + f.en.replace(/ ?(Provincial|Referral|Hospital|Health|Center|Centre)\b/g, "")));
 export function askCare(H, data, q, before, km) {
   if (!H?.F || !data) return null;
@@ -25,6 +25,8 @@ export function askCare(H, data, q, before, km) {
   const pq = askPlace(data, q);
   // 1. a place of care called by its name
   const kinds = cent && !hosp ? ["C"] : ["N", "H"], after = (n) => ["មណ្ឌលសុខភាព", "មន្ទីរពេទ្យបង្អែក", "មន្ទីរពេទ្យខេត្ត", "មន្ទីរពេទ្យ", "ពេទ្យ"].some((w) => Q.includes(norm(w) + n));
+  const nick = [[/រុស្ស៊ី|សូវៀត|\brussian hospital|khmer.?soviet/i, "Khmer-Soviet"], [/គន្ធបុប្|kant?ha bopha/i, "Kantha Bopha"], [/ជ័យវរ្ម័នទី៧|ជ័យវរ្ម័នទី ៧|jayavarman/i, "Jayavarman"], [/ព្រះកុសុមៈ|ព្រះកុសមៈ|kossamak/i, "Preah Kossamak"], [/កុមារជាតិ|national p(a)?ediatric/i, "National Pediatric"]].find(([re]) => hosp && re.test(q));
+  if (nick) { const f = H.F.find((x) => x.t === "N" && x.en.startsWith(nick[1])); if (f) return card(f); }
   let hit = H.F.filter((f) => kinds.includes(f.t) || (f.t === "N" && hosp)).map((f) => {
     const k = norm(f.km || "").replace(/^មន្ទីរពេទ្យ/, "").replace(/\(.*/, ""), e = f.en.toLowerCase().replace(/ ?(provincial|referral|hospital|health|center|centre|children's|friendship)\b/g, "").replace(/ \(.*/, "").trim();
     return { f, n: k.length > 2 && after(k) ? k.length + (f.t === "N" ? 5 : 0) : e.length > 3 && new RegExp(`(?:^|\\b(?:is|are|the|of|for|at|to|in|near|find)) *${e.replace(/[^a-z0-9 ]/g, ".")}\\b.{0,24}(hospital|health)`).test(low) ? e.length : 0 };
