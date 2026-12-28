@@ -1904,3 +1904,7 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 
 ### 28 Dec 2026, 22:20 — first 10 publications checked by Mak
 - "From 1 to 10 checked done": `ok: "2026-12-28"` on those 10 in publications.json (the card then says «ពិនិត្យដោយនិពន្ធនាយក»). His page held no changed word, so the Khmer stayed as it was. Never add `ok` to an entry without his word. 182 still wait, less those he marked on the cards.
+
+### 28 Dec 2026, 22:43 — the app must never depend on a second script file to open (Mak: "the mobile app is broken")
+- docs/hl.js was loaded as its own file; when a phone did not get it, the page stayed blank ("HL is not defined"). It is now INSIDE the pages (tests/test_hl.py). A new feature may be missing, but may never stop the app from opening.
+- After a change to the app page: also run "Facebook box probe" with video = phone-live (iPhone and Android engines, live site).

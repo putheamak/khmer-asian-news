@@ -5,11 +5,16 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 Path("shots").mkdir(exist_ok=True)
 S = "https://taprom.com/"
+import urllib.request
+for u in ("hl.js?v=1", "no-such-file-xyz.js"):
+    try:
+        r = urllib.request.urlopen(urllib.request.Request(S + u, headers={"User-Agent": "Mozilla/5.0 KhmerAsianNews-SiteCheck"})); print("LIVE file", u, r.status, r.headers.get("content-type"), "| cache:", r.headers.get("cache-control"))
+    except Exception as x: print("LIVE file", u, str(x)[:80])
 with sync_playwright() as p:
     for eng, dev in (("webkit", "iPhone 13"), ("webkit", "iPhone SE"), ("chromium", "Pixel 7"), ("chromium", "Galaxy S9+")):
         b = getattr(p, eng).launch()
         for ed in (False, True):
-            cx = b.new_context(**{k: v for k, v in p.devices[dev].items() if k != "default_browser_type"}); g = cx.new_page(); errs = []
+            cx = b.new_context(**{k: v for k, v in p.devices[dev].items() if k != "default_browser_type"}); cx.route("**/hl.js*", lambda r: r.abort()); g = cx.new_page(); errs = []   # the file that broke phones: the app must open without it
             g.on("pageerror", lambda e: errs.append(str(e)[:220]))
             g.on("console", lambda m: m.type == "error" and errs.append("console " + m.text[:200]))
             g.on("requestfailed", lambda r: "taprom.com" in r.url and errs.append(f"failed {r.url[:90]} {r.failure}"))
