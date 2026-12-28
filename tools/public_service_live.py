@@ -7,6 +7,7 @@ get = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers={"User-
 T = json.load(get(S + "radar-new.json"))["stories"] + json.load(get(S + "radar-old.json"))["stories"]   # 27 Dec 15:25: ASEAN has 11 members
 _x = lambda pat: sum(bool(re.search(pat, (s.get("brief_en") or "") + (s.get("brief_km") or ""), re.I)) for s in T)
 print("LIVE stories", len(T), "| ASEAN 11:", _x(r"ASEAN is [^.]*\b(11|eleven)\b"), _x("អាស៊ាន គឺជា[^។]*១១ នៅ"), "| ASEAN 10:", _x(r"ASEAN is [^.]*\b(10|ten)\b"), _x("អាស៊ាន គឺជា[^។]*១០ នៅ"))
+_h = json.load(get(S + "ask-health.json"))["F"]; print("LIVE health places", len(_h), "| spelling", any("គន្ធបុប្ផា" in f.get("km", "") for f in _h))   # 28 Dec: Ask reads this file
 V = [v for g in json.load(get(S + "bayon-public.json"))["groups"] for v in g["videos"]]; print("LIVE list", len(V), "videos")
 for v in V:
     try: ok = get("https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=" + v["id"]).status == 200
