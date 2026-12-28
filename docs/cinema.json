@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-27T11:49+00:00",
+ "updated": "2026-12-28T11:49+00:00",
  "opens": "19:00",
  "tonight": {
-  "date": "2026-12-27",
-  "id": "r-94InesyFY"
+  "date": "2026-12-28",
+  "id": "iuOKSRT72P4"
  },
  "days": [
   {
@@ -837,7 +837,7 @@
        "published": "2026-10-03T10:00:36Z",
        "genre": "",
        "age": 13,
-       "views": 25562
+       "views": 25611
       },
       {
        "at": "22:05",
@@ -879,6 +879,22 @@
       },
       {
        "at": "19:45",
+       "id": "iuOKSRT72P4",
+       "title": "At the Family Table - បាយផ្ទះ",
+       "link": "https://www.youtube.com/watch?v=iuOKSRT72P4",
+       "channel": "Sastra Film",
+       "country": "kh",
+       "kind": "film",
+       "khmer_made": true,
+       "audio": "km",
+       "minutes": 41,
+       "published": "2024-07-20T13:00:24Z",
+       "genre": "",
+       "age": 13,
+       "views": 43601
+      },
+      {
+       "at": "20:40",
        "id": "8W6vGW2kM2M",
        "title": "ដន្លងមាន ដន្លងក្រ",
        "link": "https://www.youtube.com/watch?v=8W6vGW2kM2M",
@@ -891,7 +907,142 @@
        "published": "2024-08-04T13:00:11Z",
        "genre": "",
        "age": 13,
-       "views": 371894
+       "views": 372196
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "halls": [
+    {
+     "id": "series",
+     "shows": [
+      {
+       "at": "19:00",
+       "channel": "KOOL Drama (Khmer Dub)",
+       "country": "cn",
+       "khmer_made": false,
+       "audio": "km",
+       "title": "ផែនការស្នេហ៏ឃាតករស្រី (Ancient Workplace, Love Handbook)",
+       "kind": "series",
+       "id": "krlOzYqyL5w",
+       "series": "i0U_DHJytRs",
+       "ep": 5,
+       "eps": 30,
+       "total": null,
+       "minutes": 16,
+       "age": 13,
+       "genre": "series"
+      },
+      {
+       "at": "19:30",
+       "channel": "TVB Cambodia",
+       "country": "hk",
+       "khmer_made": false,
+       "audio": "km",
+       "title": "ភ្លើងអំណាចលើផ្លូវយុត្តិធម៌ (Momentary Lapse of Reason)",
+       "kind": "series",
+       "id": "z6DIqx44zCI",
+       "series": "fM79B7VqBEg",
+       "ep": 5,
+       "eps": 20,
+       "total": 20,
+       "minutes": 44,
+       "age": 13,
+       "genre": "series"
+      }
+     ]
+    },
+    {
+     "id": "films",
+     "shows": [
+      {
+       "at": "19:00",
+       "id": "k9y2vFoODY8",
+       "title": "The Monster Is Coming",
+       "link": "https://www.youtube.com/watch?v=k9y2vFoODY8",
+       "channel": "Youku Movie",
+       "country": "cn",
+       "kind": "film",
+       "khmer_made": false,
+       "audio": "zh",
+       "minutes": 80,
+       "published": "2026-11-28T15:47:37Z",
+       "genre": "adventure",
+       "age": 13,
+       "views": 9235
+      },
+      {
+       "at": "20:30",
+       "id": "1YXqP67QyYs",
+       "title": "Di Renjie: Murder in Chang'an",
+       "link": "https://www.youtube.com/watch?v=1YXqP67QyYs",
+       "channel": "Youku Movie",
+       "country": "cn",
+       "kind": "film",
+       "khmer_made": false,
+       "audio": "zh",
+       "minutes": 73,
+       "published": "2026-09-09T10:00:34Z",
+       "genre": "action",
+       "age": 13,
+       "views": 22468
+      },
+      {
+       "at": "21:55",
+       "id": "jkEBp53el9c",
+       "title": "Seven Wolf Kings of Mobei",
+       "link": "https://www.youtube.com/watch?v=jkEBp53el9c",
+       "channel": "WeTV Movie (Tencent)",
+       "country": "cn",
+       "kind": "film",
+       "khmer_made": false,
+       "audio": "zh",
+       "minutes": 76,
+       "published": "2025-09-20T13:01:23Z",
+       "genre": "action",
+       "age": 13,
+       "views": 13005
+      }
+     ]
+    },
+    {
+     "id": "khmer",
+     "shows": [
+      {
+       "at": "19:00",
+       "channel": "Hang Meas Khmer Drama",
+       "country": "kh",
+       "khmer_made": true,
+       "audio": "km",
+       "title": "គ្រូគណិត (The Romantic Equation)",
+       "kind": "series",
+       "id": "lPJl_W5y9Y8",
+       "series": "ZRhsb-5wF50",
+       "ep": 5,
+       "eps": 13,
+       "total": null,
+       "minutes": 34,
+       "age": 13,
+       "genre": "series"
+      },
+      {
+       "at": "19:45",
+       "id": "0XYqQ9lQ4s0",
+       "title": "My Dad Is Security - ពុកសន្តិសុខ",
+       "link": "https://www.youtube.com/watch?v=0XYqQ9lQ4s0",
+       "channel": "Sastra Film",
+       "country": "kh",
+       "kind": "film",
+       "khmer_made": true,
+       "audio": "km",
+       "minutes": 41,
+       "published": "2023-11-05T13:00:10Z",
+       "genre": "",
+       "age": 13,
+       "views": 439662
       },
       {
        "at": "20:40",
@@ -907,7 +1058,7 @@
        "published": "2025-01-24T12:01:29Z",
        "genre": "",
        "age": 13,
-       "views": 675939
+       "views": 676247
       }
      ]
     }
@@ -919,6 +1070,7 @@
   "f9j2MTYsF0o",
   "FBOaD2TFnhw",
   "wmECljBSzcU",
-  "r-94InesyFY"
+  "r-94InesyFY",
+  "iuOKSRT72P4"
  ]
 }

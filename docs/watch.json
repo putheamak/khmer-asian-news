@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "opens": "19:00",
- "updated": "2026-12-27T11:49+00:00",
+ "updated": "2026-12-28T11:49+00:00",
  "picks": [
   {
    "id": "ZRhsb-5wF50",
@@ -379,23 +379,23 @@
    "genre": null
   },
   {
-   "id": "r-94InesyFY",
-   "title": "The Lost Legend",
-   "link": "https://www.youtube.com/watch?v=r-94InesyFY",
-   "channel": "WeTV Movie (Tencent)",
-   "country": "cn",
+   "id": "iuOKSRT72P4",
+   "title": "At the Family Table - បាយផ្ទះ",
+   "link": "https://www.youtube.com/watch?v=iuOKSRT72P4",
+   "channel": "Sastra Film",
+   "country": "kh",
    "kind": "film",
-   "khmer_made": false,
-   "published": "2026-02-05T13:01:41Z",
+   "khmer_made": true,
+   "published": "2024-07-20T13:00:24Z",
    "total": null,
    "complete": null,
    "episodes": null,
    "start": null,
-   "audio": "zh",
+   "audio": "km",
    "host": null,
-   "minutes": 87,
+   "minutes": 41,
    "age": 13,
-   "genre": "adventure"
+   "genre": ""
   },
   {
    "id": "yW3DHx51x-o",
@@ -456,7 +456,7 @@
   }
  ],
  "previous": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "picks": [
    {
     "id": "ZRhsb-5wF50",
@@ -834,23 +834,23 @@
     "genre": null
    },
    {
-    "id": "wmECljBSzcU",
-    "title": "Return of the Legend",
-    "link": "https://www.youtube.com/watch?v=wmECljBSzcU",
-    "channel": "Youku Movie",
+    "id": "r-94InesyFY",
+    "title": "The Lost Legend",
+    "link": "https://www.youtube.com/watch?v=r-94InesyFY",
+    "channel": "WeTV Movie (Tencent)",
     "country": "cn",
     "kind": "film",
     "khmer_made": false,
-    "published": "2026-10-19T02:40:45Z",
+    "published": "2026-02-05T13:01:41Z",
     "total": null,
     "complete": null,
     "episodes": null,
     "start": null,
     "audio": "zh",
     "host": null,
-    "minutes": 90,
+    "minutes": 87,
     "age": 13,
-    "genre": "action"
+    "genre": "adventure"
    },
    {
     "id": "yW3DHx51x-o",
@@ -988,6 +988,7 @@
   "f9j2MTYsF0o",
   "FBOaD2TFnhw",
   "wmECljBSzcU",
-  "r-94InesyFY"
+  "r-94InesyFY",
+  "iuOKSRT72P4"
  ]
 }
