@@ -7,6 +7,12 @@ on:
       n:
         description: "How many stories"
         default: "4"
+      what:
+        description: "flex, or trim = the cut step on refused stories"
+        default: "flex"
+      least:
+        description: "trim: fewest sentences"
+        default: "2"
 permissions:
   contents: read
 jobs:
@@ -15,6 +21,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 400 }
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -23,4 +30,5 @@ jobs:
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           N: ${{ inputs.n }}
-        run: python -u tools/flex_trial.py
+          LEAST: ${{ inputs.least }}
+        run: if [ "${{ inputs.what }}" = "trim" ]; then python -u tools/trim_trial.py; else python -u tools/flex_trial.py; fi

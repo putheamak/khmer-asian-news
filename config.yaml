@@ -73,6 +73,9 @@ brief:
   # every summary still passes the code check + AI fact check (one rewrite), and Mak corrects by hand after it is live.
   # medium = about half the thinking of the normal setting. Back to full: remove these two lines. Watch passed/failed in ai-usage.
   thinking: {write: medium, check: medium}
+  # 28 Dec 23:15 (Mak): a summary refused twice over a small extra detail: cut only that detail (the program allows no added or changed word) and do
+  # the whole check again. min_sentences counts the background sentence too (his rule: 3 to 5 sentences).
+  trim: {enabled: true, min_sentences: 3}
   daily_budget_usd: 1.00    # no new summaries after this (stories without a checked summary are not published)
   # Mak, 26 Dec 2026: at most $0.65 a day from 1 Jan (about $20 a month) when Google doubles its price. Shares: the 06:47 run may use up to 45 %,
   # before 18:00 up to 75 %, so the evening run always has money for its stories. What a run does not use stays for the next one.

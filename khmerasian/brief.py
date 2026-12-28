@@ -131,6 +131,28 @@ SUMMARY:
 {summary}
 """
 
+# 28 Dec 2026 23:15 (Mak: "ok good please do it"): both tries failed over a small extra detail → cut ONLY that detail, then the full check again.
+TRIM = """A fact checker found problems in this short news summary. Repair it by DELETING only. In each language you may
+- delete a whole sentence, or
+- delete ONE run of words inside a sentence, when the rest is still a complete, natural, correct sentence.
+Never add, replace, translate or reorder a word. Delete the SAME thing in Khmer and in English, so both still say the same.
+Delete as little as possible, but everything the problems name: a detail not in the sources, a sentence that repeats. Never delete a word
+such as "not", "may", "about", "alleged" from a sentence you keep. If deleting cannot repair it, return "" for both.
+Return JSON with exactly: "brief_km", "brief_en".
+
+SOURCES:
+{items}
+
+PROBLEMS:
+{problems}
+
+SUMMARY:
+title_km: {title_km}
+title_en: {title_en}
+brief_km: {brief_km}
+brief_en: {brief_en}
+"""
+
 _KM_DIGITS = str.maketrans("០១២៣៤៥៦៧៨៩", "0123456789")
 _NUM = re.compile(r"\d+(?:[.,]\d+)*")
 _WORDS = {"one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6", "seven": "7", "eight": "8",
@@ -444,6 +466,59 @@ def _call(model: str, key: str, prompt: str) -> dict | None:
     return out
 
 
+def sentences(text: str, km: bool) -> list[str]:
+    parts = re.split(r"(?<=[។?!])\s*", text) if km else re.split(r"(?<=[.!?])\s+(?=[\"“‘'(]?[A-Z0-9])", text)
+    return [p.strip() for p in parts if p.strip()]
+
+
+# words that change how sure or how strong a sentence is: a cut may never take one out of a sentence that stays
+_HEDGE = re.compile(r"\b(?:not|no|never|without|may|might|can|could|would|should|about|around|nearly|almost|over|under|up to|at least|more than|less than|"
+                    r"alleged\w*|suspected|reported\w*|expected|estimated|planned|plans?|proposed|accused|if|unless|until|only|some)\b"
+                    r"|មិន|គ្មាន|ពុំ|អាច|ប្រហែល|ជិត|ជាង|យ៉ាងតិច|សង្ស័យ|ចោទ|រំពឹង|ព្យាករ|គ្រោង|ស្នើ|ប្រសិន|បើ|លុះ|តែ", re.I)
+
+
+def only_cut(old: str, new: str, km: bool) -> bool:
+    """True when `new` is `old` with whole sentences, or one run of words inside a sentence, taken out: nothing added, changed or moved."""
+    def plain(x: str) -> str:
+        return re.sub(r"[\s\u200b-\u200d,.។!?]+", "" if km else " ", x).strip().lower()
+    left = sentences(old, km)
+    for n in sentences(new, km):
+        a = plain(n)
+        while left:
+            o = left.pop(0)
+            b = plain(o)
+            if a == b:
+                break
+            i = 0
+            while i < min(len(a), len(b)) and a[i] == b[i]:
+                i += 1
+            j = 0
+            while j < min(len(a), len(b)) - i and a[-1 - j] == b[-1 - j]:
+                j += 1
+            if len(a) < len(b) and i + j >= len(a) and len(a) >= 12 and sorted(x.lower() for x in _HEDGE.findall(o)) == sorted(x.lower() for x in _HEDGE.findall(n)):
+                break
+        else:
+            return False
+    return True
+
+
+def trim(model: str, key: str, items: str, out: dict, probs: list[str], least: int = 3) -> dict | None:
+    """The summary with only the wrong detail taken out, or None. The caller checks it again in full: a cut never publishes by itself."""
+    got = _post(model, key, TRIM.format(items=items, problems="\n".join(f"- {p}" for p in probs[:8]), **{k: out[k] for k in ("title_km", "title_en", "brief_km", "brief_en")}),
+                task="trim", light=True)
+    new = {k: str(got.get(k) or "").strip() for k in ("brief_km", "brief_en")}
+    if not all(new.values()) or any(new[k] == out[k] for k in new):
+        return None
+    n = {k: len(sentences(v, k == "brief_km")) for k, v in new.items()}
+    if n["brief_km"] != n["brief_en"] or n["brief_en"] < 2 or n["brief_en"] + bool(out.get("background_en")) < least:
+        log.info("Cut summary not used: %d Khmer and %d English sentences left", n["brief_km"], n["brief_en"])
+        return None
+    if not all(only_cut(out[k], new[k], k == "brief_km") for k in new):
+        log.info("Cut summary not used: it changed more than it cut")
+        return None
+    return {**out, **new}
+
+
 def ai_check(model: str, key: str, items: str, brief: dict, names: str) -> list[str]:
     summary = "\n".join(f"{k}: {brief[k]}" for k in ("title_km", "title_en", "brief_km", "brief_en", "background_km", "background_en") if brief.get(k))
     out = _post(model, key, CHECK.format(items=items, summary=summary, names=names), task="check", level=THINK["check"])
@@ -658,6 +733,22 @@ def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> in
                    "was right, change only what the problems name, and leave a detail out if the sources do not "
                    "support it. Do not add anything new.\nProblems:\n" + "\n".join(f"- {p}" for p in probs[:8]) +
                    "\nFirst version:\n" + first + "\n")
+        cut = False
+        tc = bc.get("trim") or {}
+        if not result and out and probs and tc.get("enabled") and usage_today(cfg)["usd"] < daily_budget(cfg):
+            try:
+                if any(p.strip().upper().startswith("BACKGROUND") for p in probs):
+                    out.pop("background_km", None); out.pop("background_en", None)
+                left = trim(model_used, key, items, out, [p for p in probs if not p.strip().upper().startswith("BACKGROUND")], int(tc.get("min_sentences", 3)))
+                if left:
+                    again = code_check(left, s["refs"], names, countries) or ai_check(model_used, key, items, left, nb)
+                    if again:
+                        log.info("Cut summary failed the check for %s: %s", s["key"], "; ".join(again))
+                    else:
+                        log.info("Cut summary passed for %s\n  before: %s\n  after:  %s", s["key"], out["brief_en"], left["brief_en"])
+                        result, cut = (left, model_used, 3), True
+            except Exception as e:  # noqa: BLE001  (no check = no publish)
+                log.warning("Cutting failed for %s: %s", s["key"], e)
         if result:
             out, model_used, attempt = result
             bgk, bge = out.pop("background_km", ""), out.pop("background_en", "")
@@ -674,7 +765,7 @@ def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> in
             if w == "none" or (w and not BAD_WORDS.search(w)):     # saves the photo step's own word call (Mak, 12 Dec)
                 s.setdefault("photo_words", w)
             done += 1
-            report.append(f"✅ {title}" + (" (rewritten once)" if attempt == 2 else "") + (" (+1 background sentence)" if bgk and bge else ""))
+            report.append(f"✅ {title}" + (" (rewritten once)" if attempt == 2 else " (wrong detail cut out, checked again)" if cut else "") + (" (+1 background sentence)" if bgk and bge else ""))
         else:
             s["ai_failed"] = s.get("ai_failed", 0) + 1
             if out:
