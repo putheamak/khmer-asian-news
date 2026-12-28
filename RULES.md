@@ -1909,3 +1909,8 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - docs/hl.js was loaded as its own file; when a phone did not get it, the page stayed blank ("HL is not defined"). It is now INSIDE the pages (tests/test_hl.py). A new feature may be missing, but may never stop the app from opening.
 - After a change to the app page: also run "Facebook box probe" with video = phone-live (iPhone and Android engines, live site).
 - Likely way it stuck on a phone: the site answers a missing .js file with the home page (status 200) and lets browsers keep it 4 hours, so a reinstall does not help. Tested: with every own .js file blocked, the app still opens.
+
+### 28 Dec 2026, 23:15 — a refused summary loses only the wrong detail (Mak: "ok good please do it and test it for tomorrow")
+- After two refusals: the AI may only DELETE (a sentence, or one run of words in a sentence); the program refuses any added, changed or moved word, a different number of Khmer and English sentences, and a cut that takes out "not / may / about / suspected…". Then the WHOLE check again (code + AI), once. Still 3 to 5 sentences with the background sentence (config `brief: trim`). Switch off: `enabled: false`.
+- Trial on 26 real refused stories (workflow "Flex test", what = trim): 10 were refused twice again, 5 of those were saved, all with 3+ sentences. Read by Claude: 4 clean; 1 (aviation) kept a phrase the headlines do not say ("to support growing flight activity") that the AI check let through.
+- In the report: «✅ … (wrong detail cut out, checked again)». Cost: about 1 cent per refused story in the normal mode, half with Flex; inside the daily limit.
