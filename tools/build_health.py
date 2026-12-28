@@ -75,6 +75,25 @@ for f in out:                                            # 28 Dec: spelling mist
     if f["t"] == "N":
         f["km"] = f["km"].replace("គន្ធបុប្ជា", "គន្ធបុប្ផា"); f["a"] = f["a"].replace("មុនី្នវង្ស", "មុន្នីវង្ស").replace("ព្រះមុនី្ន", "ព្រះមុន្នី").replace("សហពន្ធ័រុស្ស៊ី", "សហព័ន្ធរុស្ស៊ី").replace("វិថី ជីវពល (៩០) កែង វិថី", "វិថីជីវពល (៩០) កែងវិថី")
         if f["en"].startswith(("Khmer-Soviet", "Tuberculosis")): f["d"] = "1213"
+KM = {"Chbar Ampov": "ច្បារអំពៅ", "Tuol Kork": "ទួលគោក", "Doun Penh": "ដូនពេញ", "Steung Mean Chey": "ស្ទឹងមានជ័យ", "Pou Senchey": "ពោធិ៍សែនជ័យ", "7 Makara": "៧មករា", "Samaki": "សាមគ្គី", "Tuol Svay Prey": "ទួលស្វាយព្រៃ", "Anlong Kngan": "អន្លង់ក្ងាន"}
+for f in out:                                            # well-known names of Phnom Penh without a Khmer name in the source
+    k = f["en"].replace(" Health Center", "")
+    if f["p"] == "12" and f["t"] == "C" and not f.get("km") and k in KM: f["km"] = KM[k]
+# 28 Dec 16:05 (Mak: ok to both): the places of NSSF's own page, saved by Mak (data/nssf/12.json). n = from that page; P = private partner clinic. The page shows only 24 of Phnom Penh's.
+NEW = {"វិទ្យាស្ថានជាតិសុខភាពសាធារណៈ": "National Institute of Public Health", "មន្ទីរពេទ្យព្រះកេតុមាលា": "Preah Ket Mealea Hospital", "មណ្ឌលសុខភាពតំណាក់ត្រយឹង": "Damnak Trayueng Health Center",
+       "មណ្ឌលសុខភាពកន្ទោក": "Kantaok Health Center", "មណ្ឌលសុខភាពស្ពានថ្ម": "Spean Thma Health Center"}
+flat = lambda t: re.sub(r"\s", "", t).translate(str.maketrans("0123456789", "០១២៣៤៥៦៧៨៩")).replace("ច្បារអំពៅ១", "ច្បារអំពៅទី១").replace("ផ្សារថ្មី៣", "ផ្សារថ្មីទី៣").replace("ចោមចៅ១", "ចោមចៅទី១")
+for x in json.load(open("data/nssf/12.json")):
+    com = max((c for c in PL["C"] if c[0].startswith("12") and "សង្កាត់" + flat(c[1]) in flat(x["a"])), key=lambda c: len(c[1]))[0]
+    if x["km"] == "មន្ទីរពេទ្យបង្អែកមានជ័យ":              # its map point there is 14 km off: the address only
+        m = next(f for f in out if f["en"].startswith("Meanchey Referral")); m.pop("pos", None); m.pop("a", None); m.update(d=com[:4], c=com, v="ព្រែកតាឡុង៣", n=1); continue
+    if x["t"] != "P" and x["km"] not in NEW: continue
+    a = re.split(r"\s*សង្កាត់", x["a"])[0].replace("ផ្លូបេតុង", "ផ្លូវបេតុង").replace("2,564", "2564").strip(" ,")
+    f = {"t": x["t"], "en": NEW.get(x["km"], x["km"]), "km": x["km"].replace("មណ្ឌលសុខភាព", "") if x["t"] == "C" else x["km"], "p": "12", "d": com[:4], "c": com, "n": 1}
+    if x["t"] == "C": f["v"] = a.replace("ភូមិ", "")
+    elif "គ្មានលេខ" not in a or "ផ្លូវលេខ" in a: f["a"] = a.replace("ផ្ទះគ្មានលេខ ", "")
+    if x["pos"]: f["pos"] = x["pos"]
+    out.append(f)
 json.dump({"checked": "2026-12-28", "list": "2019-07", "F": out}, open("docs/ask-health.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print(len(out), dict(log), Counter(r["t"] for r in out), "with ambulance", sum(bool(r.get("amb")) for r in out))
 if "-v" in sys.argv:

@@ -1885,3 +1885,7 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Page 10 (criminal record): the text pasted from the web gave 250,000 / 500,000 riel for everybody; service.gov.kh (101127, 101128, 101129) says that is for FOREIGNERS. Cambodians 30,000 / 60,000; students 10,000 / 20,000.
 - Left out because no office page confirms them: 014 511 111, cr.info@moj.gov.kh, and 011 853 733 / 023 724 015 (the department of road works, not of vehicles).
 - mpwt.gov.kh, moj.gov.kh and service.gov.kh refuse our robots; read as shown by web search on 28 Dec. Not known: fee to transfer a motorbike (answer: 1275).
+
+### 28 Dec 2026, 16:05 — NSSF partner places (Mak: "ok" to both)
+- 5 public places and 17 private clinics of Phnom Penh from NSSF's own page (saved by Mak: `data/nssf/12.json`). Private ones are labelled «គ្លីនិកឯកជន ដៃគូ ប.ស.ស.» and shown ONLY when asked for private or partner clinics or by name; always "not complete, not a recommendation, ask 1286".
+- The page itself is faulty (moves by 1 place at each scroll): do not ask Mak to save other provinces. The full list must come from NSSF (Mak has the Khmer message).

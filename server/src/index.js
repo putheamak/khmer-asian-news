@@ -3104,7 +3104,7 @@ async function askQuestion(req, env, me) {
   // 27 Dec 23:20 (Mak: agreed focus): no forecasts of prices or the economy; official short numbers. Both without the AI (askfocus.js)
   if (!small && !make && !about) {
     const pdata = (await askPlacesData(env)) || { P: [], D: [], C: [] };
-    fact = askForecast(q, lib, km) || (/ពេទ្យ|សុខភាព|សង្គ្រោះ|hospital|health|ambulance/i.test(q) ? askCare(await askHealthData(env), pdata, q, prevQ && askPlace(pdata, prevQ) && [...q].length < 60 ? prevQ : "", km) : null) || askHotline(q, km, !!askPlace(pdata, q));
+    fact = askForecast(q, lib, km) || (/ពេទ្យ|សុខភាព|សង្គ្រោះ|ព្យាបាល|គ្លីនិក|សុខាភិបាល|ប\.? ?ស\.? ?ស|hospital|health|ambulance|clinic|nssf/i.test(q) ? askCare(await askHealthData(env), pdata, q, prevQ && askPlace(pdata, prevQ) && [...q].length < 60 ? prevQ : "", km) : null) || askHotline(q, km, !!askPlace(pdata, q));
     if (fact) { service = new Set(); noted = true; }
   }
   if (!fact && !small && !make && !about) {
