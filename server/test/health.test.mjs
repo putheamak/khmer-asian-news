@@ -1,5 +1,5 @@
-import test from "node:test"; import assert from "node:assert"; import fs from "node:fs"; import { askHealth } from "../src/askhealth.js";
-const J = (f) => JSON.parse(fs.readFileSync(new URL("../../docs/" + f, import.meta.url))), H = J("ask-health.json"), P = J("ask-places.json"), ask = (q, before = "") => askHealth(H, P, q, before, /[\u1780-\u17ff]/.test(q));
+import test from "node:test"; import assert from "node:assert"; import fs from "node:fs"; import { askCare } from "../src/askhealth.js";
+const J = (f) => JSON.parse(fs.readFileSync(new URL("../../docs/" + f, import.meta.url))), H = J("ask-health.json"), P = J("ask-places.json"), ask = (q, before = "") => askCare(H, P, q, before, /[\u1780-\u17ff]/.test(q));
 test("28 Dec: a hospital by name, in a province, ambulances, near me", () => {
   assert.match(ask("មន្ទីរពេទ្យកាល់ម៉ែតនៅឯណា?").text, /ព្រះមុន្នីវង្ស/); assert.match(ask("តើមន្ទីរពេទ្យនៅខេត្តកំពតមានអ្វីខ្លះ?").text, /អង្គរជ័យ[\s\S]*១១៩/); assert.match(ask("លេខរថយន្តសង្គ្រោះនៅខេត្តតាកែវ").text, /012 723 990/);
   assert.match(ask("Where is Kampot Referral Hospital?").text, /Kampong Bay/); assert.ok(ask("hospital near me").chat); assert.match(ask("ចុះមណ្ឌលសុខភាពវិញមានណាខ្លះ?", "មន្ទីរពេទ្យនៅខណ្ឌសែនសុខ").text, /ទឹកថ្លា/);

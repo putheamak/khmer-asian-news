@@ -7,7 +7,7 @@ const HOSP = /មន្ទីរ ?ពេទ្យ|ពេទ្យ(?!ធ្មេ
 const ASK = /ឯណា|ទីណា|ណាខ្លះ|អ្វីខ្លះ|កន្លែង|ទីតាំង|អាសយដ្ឋាន|ផែនទី|បញ្ជី|ប៉ុន្មាន|លេខ|ទូរស័?ព្ទ|ជិត|មាន.*(ទេ|អត់)|\b(where|which|list|address|phone|number|map|near(est|by)?|how many|contact|is there|are there|hospitals|centers|centres|find)\b/i;
 const NOT = /ឯកជន|ល្អជាង|ល្អបំផុត|ថ្លៃ|តម្លៃ|អាជ្ញាប័?ណ្ណ|ច្បាប់អនុញ្ញាត|សំបុត្រកំណើត|ប\.? ?ស\.? ?ស|\b(private|best|cost|price|fee|licen[cs]e|nssf|job|vacanc)/i, NEAR = /ជិត(ខ្ញុំ|ផ្ទះ|នេះ|បំផុត|ជាងគេ)|\bnear(est| me| by|by)?\b/i;
 const nameOf = (f, km) => (!km ? f.en : f.t === "N" ? f.km : (f.t === "C" ? "មណ្ឌលសុខភាព" : "មន្ទីរពេទ្យបង្អែក") + (f.km || " " + f.en.replace(/ ?(Provincial|Referral|Hospital|Health|Center|Centre)\b/g, "")));
-export function askHealth(H, data, q, before, km) {
+export function askCare(H, data, q, before, km) {
   if (!H?.F || !data) return null;
   const hosp = HOSP.test(q), cent = CENT.test(q), amb = AMB.test(q);
   if (!(hosp || cent || amb) || !ASK.test(q) || NOT.test(q) || [...q].length > 160) return null;

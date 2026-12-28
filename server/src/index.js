@@ -155,7 +155,7 @@ import { WEB_DAY, WEB_FRESH, askWeb, webNothing, webRange, webRules, webTidy, we
 import { askServices } from "./askservices.js";
 import { ASK_OFFICE, ASK_WHERE, askFacts, askPlace, askPlaceNamePrompt, askPlaceNames, askOsm, askOsmFact } from "./askplaces.js";
 import { ASK_PERSON, askNamePrompt, askNames, askKnownPeople, askSamePerson, askPeople, askPersonPrompt } from "./askpeople.js";
-import { askHealth } from "./askhealth.js";
+import { askCare } from "./askhealth.js";
 import { askForecast, askHotline, oneCite, tidyKhmer } from "./askfocus.js";
 import { aboutChunk, isAbout, isTemple, templeChunk, khmerLetters, ABOUT_RULES } from "./askabout.js";
 import { srcText, FORMAT, ASK_TOPICS, ASK_OFFICIAL, ASK_MAKE, askIsSmall, ASK_NEWS, askCore, askTopicsOf, askPick, askPrompt, askCites } from "./asklib.js";
@@ -3104,7 +3104,7 @@ async function askQuestion(req, env, me) {
   // 27 Dec 23:20 (Mak: agreed focus): no forecasts of prices or the economy; official short numbers. Both without the AI (askfocus.js)
   if (!small && !make && !about) {
     const pdata = (await askPlacesData(env)) || { P: [], D: [], C: [] };
-    fact = askForecast(q, lib, km) || (/ពេទ្យ|សុខភាព|សង្គ្រោះ|hospital|health|ambulance/i.test(q) ? askHealth(await askHealthData(env), pdata, q, prevQ && askPlace(pdata, prevQ) && [...q].length < 60 ? prevQ : "", km) : null) || askHotline(q, km, !!askPlace(pdata, q));
+    fact = askForecast(q, lib, km) || (/ពេទ្យ|សុខភាព|សង្គ្រោះ|hospital|health|ambulance/i.test(q) ? askCare(await askHealthData(env), pdata, q, prevQ && askPlace(pdata, prevQ) && [...q].length < 60 ? prevQ : "", km) : null) || askHotline(q, km, !!askPlace(pdata, q));
     if (fact) { service = new Set(); noted = true; }
   }
   if (!fact && !small && !make && !about) {
