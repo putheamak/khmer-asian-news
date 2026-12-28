@@ -160,7 +160,7 @@ function districtGovernor(data, q, before, km, local) {
   return { text: lines.join("\n") + (km ? " តំណែងអាចផ្លាស់ប្តូរ។" : " Offices can change."), sources, next: km ? [`សាលា${dName(data, d, 1)}នៅឯណា?`, `អភិបាល${P.c === "12" ? "ខណ្ឌ" : "ស្រុក ក្រុង"}ទាំងអស់ក្នុង${pName(P, 1)}`] : [`Where is the ${dName(data, d)} hall?`, `List of all district governors in ${pName(P)}`] };
 }
 const prov = (data, code) => data.P.find((p) => p.c === (code.length % 2 ? "0" + code[0] : code.slice(0, 2)));
-function label(data, p, km) {
+export function label(data, p, km) {
   if (p.lv === "P") return km ? (p.x.c === "12" ? "រាជធានី" : "ខេត្ត") + p.x.km : p.x.en + (p.x.c === "12" ? "" : " province");
   if (p.lv === "D") { const P = prov(data, p.x.c), k = P.c === "12"; return km ? `${dName(data, p.x, 1)} ${k ? "រាជធានី" : "ខេត្ត"}${P.km}` : `${dName(data, p.x)}, ${P.en}`; }
   const P = prov(data, p.x[0]), D = data.D.find((d) => d.c === p.x[0].slice(0, -2)), k = P.c === "12";

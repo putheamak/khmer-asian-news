@@ -1872,3 +1872,10 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Never boast; Google is better for general questions, say so. The editor's name only when asked, always "Mak".
 - Khmer answers: no "as reported" in English, no "[1], [1]", no lines that only say "the source does not say"; labels (fee, documents…) only for how-to questions. Exam: `tools/ask_focus.json`.
 - Contact numbers (Mak wants communes, authorities, hospitals, police, media, NGOs): OFFICE numbers only, each with source and date; no personal mobile of a chief, journalist or officer. Findings of 27 Dec: `tools/contacts_probe.py` and HANDOVER.
+
+### 28 Dec 2026, 13:57 — Hospitals and health centres in Ask (Mak)
+- 1,286 PUBLIC places (9 national hospitals, 108 other hospitals, 1,169 health centres) in `docs/ask-health.json`; built by `tools/build_health.py` from `data/health_2019.json` (NSSF list 2019) and `data/health_points_2010.json` (Ministry of Health), both Open Development Cambodia. `server/src/askhealth.js` answers without the AI.
+- Numbers: only ambulance lines, with the year 2019 shown, and always 119. A number marked as a director's or a deputy's is dropped BEFORE saving. Private clinics are left out.
+- Commune names are matched by sound; a weak match (under 77%) is not used: the list's own address is shown.
+- Newer source: nssf.gov.kh «មូលដ្ឋានសុខាភិបាលដៃគូ» has 25 provincial lists but refuses our robots; we do not go around that. Mak can download them in his browser.
+- Communes: Mak will confirm later whether to invite them (do not write to any hall before that).

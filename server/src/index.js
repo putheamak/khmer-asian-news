@@ -155,6 +155,7 @@ import { WEB_DAY, WEB_FRESH, askWeb, webNothing, webRange, webRules, webTidy, we
 import { askServices } from "./askservices.js";
 import { ASK_OFFICE, ASK_WHERE, askFacts, askPlace, askPlaceNamePrompt, askPlaceNames, askOsm, askOsmFact } from "./askplaces.js";
 import { ASK_PERSON, askNamePrompt, askNames, askKnownPeople, askSamePerson, askPeople, askPersonPrompt } from "./askpeople.js";
+import { askHealth } from "./askhealth.js";
 import { askForecast, askHotline, oneCite, tidyKhmer } from "./askfocus.js";
 import { aboutChunk, isAbout, isTemple, templeChunk, khmerLetters, ABOUT_RULES } from "./askabout.js";
 import { srcText, FORMAT, ASK_TOPICS, ASK_OFFICIAL, ASK_MAKE, askIsSmall, ASK_NEWS, askCore, askTopicsOf, askPick, askPrompt, askCites } from "./asklib.js";
@@ -2878,6 +2879,13 @@ async function askPlacesData(env) {
   if (d?.P) ASKPLACES = { at: Date.now(), d };
   return ASKPLACES?.d || null;
 }
+let ASKHEALTH = null;                                      // 28 Dec: public hospitals and health centres (askhealth.js), read only when a question is about them
+async function askHealthData(env) {
+  if (ASKHEALTH && Date.now() - ASKHEALTH.at < 60 * 60e3) return ASKHEALTH.d;
+  const d = await siteJSON(env.ASK_SITE || env.SITE_URL || "https://taprom.com/", "ask-health.json");
+  if (d?.F) ASKHEALTH = { at: Date.now(), d };
+  return ASKHEALTH?.d || null;
+}
 let ASKSERV = null;                                        // 26 Dec 22:43: the 262 services of the khan, city and district halls (askservices.js)
 async function askServicesData(env) {
   if (ASKSERV && Date.now() - ASKSERV.at < 30 * 60e3) return ASKSERV.d;
@@ -3095,7 +3103,8 @@ async function askQuestion(req, env, me) {
   // our prepared services (documents, steps) goes to the AI WITH the table as its first source.
   // 27 Dec 23:20 (Mak: agreed focus): no forecasts of prices or the economy; official short numbers. Both without the AI (askfocus.js)
   if (!small && !make && !about) {
-    fact = askForecast(q, lib, km) || askHotline(q, km, !!askPlace((await askPlacesData(env)) || { P: [], D: [], C: [] }, q));
+    const pdata = (await askPlacesData(env)) || { P: [], D: [], C: [] };
+    fact = askForecast(q, lib, km) || (/ពេទ្យ|សុខភាព|សង្គ្រោះ|hospital|health|ambulance/i.test(q) ? askHealth(await askHealthData(env), pdata, q, prevQ && askPlace(pdata, prevQ) && [...q].length < 60 ? prevQ : "", km) : null) || askHotline(q, km, !!askPlace(pdata, q));
     if (fact) { service = new Set(); noted = true; }
   }
   if (!fact && !small && !make && !about) {
