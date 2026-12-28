@@ -1,0 +1,33 @@
+"""28 Dec 2026 (Mak: "the mobile app is broken"): the LIVE site in the engines of iPhone (WebKit) and Android (Chromium), as a visitor and with an editor's
+screens (the sign-in answer is made up inside the test browser only). Three openings each, because the app keeps a copy of the page. Read only."""
+import time
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+Path("shots").mkdir(exist_ok=True)
+S = "https://taprom.com/"
+with sync_playwright() as p:
+    for eng, dev in (("webkit", "iPhone 13"), ("webkit", "iPhone SE"), ("chromium", "Pixel 7"), ("chromium", "Galaxy S9+")):
+        b = getattr(p, eng).launch()
+        for ed in (False, True):
+            cx = b.new_context(**{k: v for k, v in p.devices[dev].items() if k != "default_browser_type"}); g = cx.new_page(); errs = []
+            g.on("pageerror", lambda e: errs.append(str(e)[:220]))
+            g.on("console", lambda m: m.type == "error" and errs.append("console " + m.text[:200]))
+            g.on("requestfailed", lambda r: "taprom.com" in r.url and errs.append(f"failed {r.url[:90]} {r.failure}"))
+            if ed:
+                g.add_init_script("try{localStorage.setItem('kan_session','test')}catch(e){}")
+                cx.route("**/api/me", lambda r: r.fulfill(json={"user": {"id": 1, "name": "Test", "editor": True, "username": "test"}}))
+            tag = f"LIVE {eng} {dev}{' editor' if ed else ''}"
+            for n in range(3):
+                try: g.goto(S, timeout=40000)
+                except Exception as x: print(tag, "open failed", str(x)[:150]); continue
+                g.wait_for_timeout(5000)
+                print(tag, n, "posts", g.locator("#col .post").count(), "buttons", g.locator("#bottom .ni").count(), "HL", g.evaluate("typeof HL"), "wide", g.evaluate("[document.documentElement.scrollWidth,innerWidth]"))
+            t = f"{dev.replace(' ', '')}{'-ed' if ed else ''}"
+            g.screenshot(path=f"shots/{t}-home.png")
+            for v in ("talk", "watch", "bayon"):
+                try:
+                    g.locator(f"#bottom [data-view={v}]").tap(timeout=5000); g.wait_for_timeout(2500); print(tag, "tap", v, "ok", len(g.inner_text("#col")))
+                    g.screenshot(path=f"shots/{t}-{v}.png")
+                except Exception as x: print(tag, "tap", v, "FAILED", str(x)[:300].replace("\n", " "))
+            print(tag, "errors:", list(dict.fromkeys(errs))[:8]); cx.close()
+        b.close()
