@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-28",
  "private": true,
  "topics": {
   "economy": {
@@ -180,6 +180,29 @@
     "km": "https://nis.gov.kh/wp-content/uploads/2026/12/Cambodia-Socio-Economic-Survey-2025-26_KH.pdf",
     "en": "https://nis.gov.kh/wp-content/uploads/2026/12/Cambodia-Socio-Economic-Survey-2025-26_EN.pdf"
    }
+  },
+  {
+   "id": "imf-financing-progress-toward-sustainable-developm-2026",
+   "topic": "governance",
+   "level": "institution",
+   "date": "2026-10",
+   "title": "Financing Cambodia’s Progress Toward the Sustainable Development Goals",
+   "title_km": "ការផ្តល់ហិរញ្ញប្បទានដល់វឌ្ឍនភាពកម្ពុជា ឆ្ពោះទៅគោលដៅអភិវឌ្ឍន៍ប្រកបដោយចីរភាព",
+   "title_km_ours": true,
+   "authors": [
+    "Dallal Bendjellal",
+    "Max-Sebastian Dovì"
+   ],
+   "publisher": "International Monetary Fund (IMF)",
+   "url": "https://doi.org/10.5089/9798229062985.018",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ឯកសារ IMF នេះប៉ាន់ស្មានថា កម្ពុជាត្រូវចំណាយបន្ថែមប្រហែល ៩,៣% នៃ GDP ក្នុងមួយឆ្នាំ លើសុខភាព ការអប់រំ និងហេដ្ឋារចនាសម្ព័ន្ធ។ គ្មានវិធានការតែមួយណាគ្រប់គ្រាន់ទេ។ ការប្រមូលចំណូលរដ្ឋបានល្អជាងមុន អាចកាត់បន្ថយកង្វះខាតប្រហែលពាក់កណ្តាលនៅឆ្នាំ ២០៤០។ អ្នកនិពន្ធស្នើឱ្យរួមបញ្ចូលគ្នានូវកំណែទម្រង់ចំណូល ការចំណាយមានប្រសិទ្ធភាព ការខ្ចីប្រុងប្រយ័ត្ន និងការចូលរួមពីឯកជន។",
+   "sum_en": "This IMF paper estimates that Cambodia needs extra spending of about 9.3% of GDP a year on health, education and infrastructure. No single measure is enough. Better collection of state income could close about half of the gap by 2040. The authors recommend combining income reforms, efficient spending, careful borrowing and private investment.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.5089/9798229062985.018"
   },
   {
    "id": "jr-grow-against-flow-impact-2026",
@@ -503,6 +526,28 @@
    "report_no": "211804"
   },
   {
+   "id": "imf-carbon-pricing-options-2026",
+   "topic": "environment",
+   "level": "institution",
+   "date": "2026-06",
+   "title": "Cambodia: Carbon Pricing Options",
+   "title_km": "កម្ពុជា៖ ជម្រើសសម្រាប់ការកំណត់ថ្លៃកាបូន",
+   "title_km_ours": true,
+   "authors": [
+    "International Monetary Fund"
+   ],
+   "publisher": "International Monetary Fund (IMF)",
+   "url": "https://doi.org/10.5089/9798229050074.029",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ឯកសារជំនួយបច្ចេកទេសរបស់ IMF នេះ ពិនិត្យថា កម្ពុជាអាចកំណត់ថ្លៃលើការបញ្ចេញកាបូនដោយវិធីណា។ អ្នកជំនាញយល់ថា ពន្ធកាបូនជាជម្រើសសមស្របជាងគេសម្រាប់កម្ពុជា។ ពួកគេប៉ាន់ស្មានផលប៉ះពាល់លើការបំពុល តម្លៃថាមពល ចំណូលរដ្ឋ ជីវភាពគ្រួសារ និងក្រុមហ៊ុននាំចេញ។ នេះជាអនុសាសន៍ មិនមែនជាច្បាប់ ឬពន្ធដែលចូលជាធរមានទេ។",
+   "sum_en": "This IMF technical paper looks at how Cambodia could put a price on carbon emissions. The experts find that a carbon tax would suit Cambodia best. They estimate the effects on emissions, energy prices, state income, households and exporting firms. These are recommendations and not a law or a tax in force.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.5089/9798229050074.029"
+  },
+  {
    "id": "wb-women-online-2026",
    "topic": "economy",
    "level": "institution",
@@ -544,6 +589,28 @@
    "from": "abstract",
    "checked": "2026-12-25",
    "report_no": "209324"
+  },
+  {
+   "id": "imf-roadmap-tax-expenditure-assessment-2026",
+   "topic": "governance",
+   "level": "institution",
+   "date": "2026-03",
+   "title": "Cambodia: A Roadmap for Tax Expenditure Assessment",
+   "title_km": "កម្ពុជា៖ ផែនទីបង្ហាញផ្លូវសម្រាប់វាយតម្លៃការចំណាយតាមពន្ធ",
+   "title_km_ours": true,
+   "authors": [
+    "International Monetary Fund"
+   ],
+   "publisher": "International Monetary Fund (IMF)",
+   "url": "https://doi.org/10.5089/9798229041959.029",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការចំណាយតាមពន្ធ គឺជាចំណូលដែលរដ្ឋបាត់បង់ ពេលលើកលែង ឬបន្ថយពន្ធ។ របាយការណ៍ IMF នេះឃើញថា ការលើកលែងបែបនេះមានច្រើននៅកម្ពុជា ថ្លៃខ្ពស់ ហើយភាគច្រើនមិនទាន់មានរបាយការណ៍ច្បាស់លាស់ទេ។ អ្នកជំនាញស្នើឱ្យវាស់វែង និងរាយការណ៍ជាប្រចាំ ហើយភ្ជាប់វាជាមួយការរៀបចំថវិកាជាតិ។ ការងារនេះអាចបង្កើនតម្លាភាព និងចំណូលរដ្ឋ។",
+   "sum_en": "Tax expenditure is the income that a state gives up when it grants tax exemptions or reductions. This IMF report finds that such measures are common and costly in Cambodia and mostly not reported. The experts recommend measuring and reporting them regularly as part of the national budget process. This could improve openness and raise state income.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.5089/9798229041959.029"
   },
   {
    "id": "jr-factors-associated-low-birth-2026",
@@ -596,6 +663,75 @@
    "doi": "10.1136/bmjph-2025-003281"
   },
   {
+   "id": "imf-satellite-data-nowcasting-estimating-gdp-2026",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2026-01",
+   "title": "Satellite Data for Nowcasting: Estimating Cambodia’s GDP in Real Time Using Satellite Data in a Machine Learning Framework",
+   "title_km": "ទិន្នន័យផ្កាយរណបសម្រាប់ប៉ាន់ស្មានសេដ្ឋកិច្ច៖ ការវាស់ស្ទង់ GDP កម្ពុជាទាន់ពេល ដោយប្រើរូបភាពផ្កាយរណប និងម៉ាស៊ីនរៀន",
+   "title_km_ours": true,
+   "authors": [
+    "Iyke Maduako",
+    "Dharana Rijal",
+    "Alberto Sanchez Rodelgo"
+   ],
+   "publisher": "International Monetary Fund (IMF)",
+   "url": "https://doi.org/10.5089/9798229035323.018",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ឯកសារនេះសាកល្បងវាស់ស្ទង់សេដ្ឋកិច្ចកម្ពុជាឱ្យបានលឿន មុនពេលស្ថិតិផ្លូវការចេញ។ អ្នកស្រាវជ្រាវបញ្ចូលទិន្នន័យផ្កាយរណប ដូចជាពន្លឺពេលយប់ ឧស្ម័នពីការដុត និងភាពបៃតងនៃដំណាំ ជាមួយទិន្នន័យធម្មតា។ លទ្ធផលបង្ហាញថា ការប៉ាន់ស្មាន GDP មានភាពត្រឹមត្រូវជាងមុនច្រើន។ វិធីនេះក៏អាចបង្ហាញសកម្មភាពសេដ្ឋកិច្ចតាមតំបន់នីមួយៗបានដែរ។",
+   "sum_en": "This paper tests a way to measure Cambodia’s economy quickly, before official figures are published. The researchers combine satellite data, such as night lights, emissions and how green the land is, with ordinary statistics. Their GDP estimates became clearly more accurate. The method can also show economic activity in different parts of the country.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.5089/9798229035323.018"
+  },
+  {
+   "id": "ilo-diagnostic-review-working-conditions-social-2026",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2026",
+   "title": "Diagnostic review of working conditions and social security coverage of digital platform workers in Cambodia",
+   "title_km": "ការពិនិត្យលក្ខខណ្ឌការងារ និងការគាំពារសន្តិសុខសង្គម របស់អ្នកធ្វើការតាមប្រព័ន្ធឌីជីថលនៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "International Labour Organization (ILO)"
+   ],
+   "publisher": "International Labour Organization (ILO)",
+   "url": "https://www.ilo.org/publications/diagnostic-review-working-conditions-and-social-security-coverage-digital",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សារបស់ ILO នេះពិនិត្យជីវិតការងាររបស់អ្នករត់តាក់ស៊ី ម៉ូតូកង់បី និងអ្នកដឹកជញ្ជូនតាមកម្មវិធីទូរសព្ទនៅភ្នំពេញ។ ការងារនេះបើកឱកាសរកចំណូលថ្មី ប៉ុន្តែអ្នកធ្វើការមានម៉ោងការងារវែង និងចំណូលមិនទៀងទាត់។ ប្រហែលពាក់កណ្តាលប៉ុណ្ណោះដែលមានការគាំពារសន្តិសុខសង្គមណាមួយ ហើយគ្រោះថ្នាក់ការងារនៅតែកើតមានញឹកញាប់។ ILO ស្នើឱ្យពង្រឹងការគាំពារ សុវត្ថិភាព និងកំណត់ឱ្យច្បាស់អំពីស្ថានភាពការងាររបស់ពួកគេ។",
+   "sum_en": "This ILO study looks at the working lives of taxi, tuk-tuk and delivery drivers who find work through phone apps in Phnom Penh. The work opens new ways to earn, but the hours are long and income is uncertain. Only about half have any social security cover, and injuries at work are still common. The ILO calls for better protection and safety, and for a clear definition of their employment status.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.54394/00034710"
+  },
+  {
+   "id": "cdri-firm-level-performance-economic-census-2025",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2025-12-18",
+   "title": "Firm-Level Performance in Cambodia: An Economic Census-Based Diagnostics",
+   "title_km": "លទ្ធផលរបស់សហគ្រាសនៅកម្ពុជា៖ ការវិភាគផ្អែកលើជំរឿនសេដ្ឋកិច្ច",
+   "title_km_ours": true,
+   "authors": [
+    "I Younan An",
+    "Dina Chhorn"
+   ],
+   "publisher": "Cambodia Development Resource Institute (CDRI)",
+   "url": "https://doi.org/10.64202/wp.152.202512",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះប្រើទិន្នន័យជំរឿនសេដ្ឋកិច្ចឆ្នាំ ២០២២ ដើម្បីរកមើលថា ហេតុអ្វីសហគ្រាសខ្លះទទួលបានលទ្ធផលល្អជាងគេ។ សហគ្រាសដែលចុះបញ្ជីផ្លូវការ និងប្រើឧបករណ៍ឌីជីថល ច្រើនតែមានចំណូល និងផលិតភាពខ្ពស់ជាង។ ប៉ុន្តែសហគ្រាសភាគច្រើននៅតូចណាស់ មិនទាន់ចុះបញ្ជី ហើយកម្ពុជាមានសហគ្រាសខ្នាតមធ្យមតិច។ អ្នកនិពន្ធស្នើឱ្យជួយសហគ្រាសក្នុងស្រុក លើកទឹកចិត្តឱ្យចុះបញ្ជី និងភ្ជាប់ពួកគេជាមួយក្រុមហ៊ុនបរទេស។",
+   "sum_en": "This study uses the 2022 Economic Census to find out why some businesses do better than others. Businesses that are registered and use digital tools tend to have higher income and productivity. But most are very small and informal, and Cambodia has few medium-sized firms. The authors suggest helping local firms to grow, encouraging registration and linking them with foreign companies.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.64202/wp.152.202512"
+  },
+  {
    "id": "wb-economic-update-coping-shocks-2025",
    "topic": "economy",
    "level": "institution",
@@ -618,6 +754,28 @@
    "report_no": "207155"
   },
   {
+   "id": "imf-2025-article-iv-consultation-press-2025",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2025-12",
+   "title": "Cambodia: 2025 Article IV Consultation-Press Release; Staff Report; and Statement by the Executive Director for Cambodia",
+   "title_km": "កម្ពុជា៖ ការពិគ្រោះយោបល់តាមមាត្រា ៤ ឆ្នាំ ២០២៥ (របាយការណ៍ IMF)",
+   "title_km_ours": true,
+   "authors": [
+    "International Monetary Fund"
+   ],
+   "publisher": "International Monetary Fund (IMF)",
+   "url": "https://doi.org/10.5089/9798229027755.002",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "នេះជារបាយការណ៍ប្រចាំឆ្នាំរបស់មូលនិធិរូបិយវត្ថុអន្តរជាតិ អំពីសេដ្ឋកិច្ចកម្ពុជា ចេញផ្សាយខែធ្នូ ២០២៥។ សេដ្ឋកិច្ចកើន ៦,០% នៅឆ្នាំ ២០២៤ ដោយសារការនាំចេញសម្លៀកបំពាក់ កសិផល និងទេសចរណ៍។ នៅពេលនោះ IMF ព្យាករថា កំណើននឹងថយមក ៤,៨% នៅឆ្នាំ ២០២៥ និងប្រហែល ៤,០% នៅឆ្នាំ ២០២៦។ ហានិភ័យសំខាន់ៗគឺ វិស័យហិរញ្ញវត្ថុ ពន្ធគយ ភាពតានតឹងនៅព្រំដែន និងការថយចុះប្រាក់ផ្ញើពីក្រៅប្រទេស។",
+   "sum_en": "This is the International Monetary Fund’s yearly report on Cambodia’s economy, published in December 2025. The economy grew by 6.0% in 2024, thanks to exports of garments and farm products and to tourism. At that time the IMF expected growth to slow to 4.8% in 2025 and about 4.0% in 2026. The main risks were the financial sector, tariffs, border tensions and less money sent home from abroad.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.5089/9798229027755.002"
+  },
+  {
    "id": "wb-green-jobs-2025",
    "topic": "economy",
    "level": "institution",
@@ -637,6 +795,58 @@
    "sum_en": "This report explains what a “green job” means in Cambodia. It measures them in two ways: by the tasks workers do, and by what a firm produces, such as solar panels. It also describes the features and trends of these jobs. The aim is to help schools and training centres teach the skills that such work needs.",
    "checked": "2026-12-25",
    "report_no": "206753"
+  },
+  {
+   "id": "jr-sand-mining-driven-reduction-tonle-2025",
+   "topic": "environment",
+   "level": "peer",
+   "date": "2025-11-10",
+   "title": "Sand-mining-driven reduction in Tonle Sap Lake’s critical flood pulse",
+   "title_km": "ការបូមខ្សាច់ធ្វើឱ្យថយចុះចរន្តទឹកសំខាន់ចូលបឹងទន្លេសាប",
+   "title_km_ours": true,
+   "authors": [
+    "L. Q. Quan",
+    "Christopher Hackney",
+    "Grigorios Vasilopoulos",
+    "Tom J. Coulthard",
+    "Nguyen Nghia Hung",
+    "Stephen E. Darby",
+    "Daniel R. Parsons"
+   ],
+   "publisher": "Nature Sustainability",
+   "url": "https://doi.org/10.1038/s41893-025-01677-8",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "រៀងរាល់ឆ្នាំ ទឹកទន្លេមេគង្គហូរបញ្ច្រាសចូលបឹងទន្លេសាបនៅរដូវវស្សា ដែលទ្រទ្រង់ត្រី និងព្រៃលិចទឹក។ ការសិក្សានេះបង្ហាញថា ចរន្តនេះបានថយចុះពី ៤០ ដល់ ៥០% រវាងឆ្នាំ ១៩៩៨ និង ២០១៨។ មូលហេតុសំខាន់គឺបាតទន្លេកាន់តែជ្រៅ ដោយសារការបូមខ្សាច់ និងដីល្បាប់ដែលជាប់នៅខ្សែទឹកខាងលើ។ បើការបូមខ្សាច់បន្ត ចរន្តអាចថយចុះ ៦៩% នៅឆ្នាំ ២០៣៨ បើធៀបនឹងឆ្នាំ ១៩៩៨។",
+   "sum_en": "Every rainy season the Mekong flows back into the Tonle Sap Lake, which supports its fish and flooded forest. This study shows that the flow fell by 40 to 50% between 1998 and 2018. The main cause is a deeper riverbed, due to sand mining and to sediment trapped upstream. If sand mining goes on, the flow could be 69% lower in 2038 than in 1998.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.1038/s41893-025-01677-8"
+  },
+  {
+   "id": "adb-united-states-tariff-modeling-economic-2025",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2025-10",
+   "title": "Cambodia and the United States Tariff: Modeling the Economic Impacts with GTAP-FIN",
+   "title_km": "កម្ពុជា និងពន្ធគយសហរដ្ឋអាមេរិក៖ ការគណនាផលប៉ះពាល់សេដ្ឋកិច្ចដោយម៉ូដែល GTAP-FIN",
+   "title_km_ours": true,
+   "authors": [
+    "James Andrew Giesecke",
+    "Robert Waschik",
+    "Milan Thomas"
+   ],
+   "publisher": "Asian Development Bank (ADB)",
+   "url": "https://doi.org/10.22617/wps250406-2",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ឯកសារនេះប៉ាន់ស្មានផលប៉ះពាល់នៃពន្ធគយឆ្នាំ ២០២៥ របស់សហរដ្ឋអាមេរិក លើសេដ្ឋកិច្ចកម្ពុជា។ សហរដ្ឋអាមេរិកជាទីផ្សារសំខាន់ ដែលទិញប្រហែល ៣០% នៃទំនិញនាំចេញរបស់កម្ពុជា។ ប៉ុន្តែតម្លៃដែលកម្ពុជាបង្កើតដោយខ្លួនឯងពីការនាំចេញនេះ ស្មើប្រហែល ៦% នៃតម្លៃបន្ថែមក្នុងស្រុកប៉ុណ្ណោះ។ អ្នកស្រាវជ្រាវប្រើម៉ូដែលសេដ្ឋកិច្ចពិភពលោក ដើម្បីគណនាផលប៉ះពាល់លើសូចនាករសំខាន់ៗ។",
+   "sum_en": "This paper estimates how the 2025 United States tariff affects Cambodia’s economy. The United States is a key market and buys about 30% of Cambodia’s exports. The value that Cambodia itself adds through this trade is much smaller, about 6% of domestic value added. The researchers use a model of the world economy to work out the effects on the main economic indicators.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.22617/wps250406-2"
   },
   {
    "id": "wb-training-assessment-project-assessment-2025",
@@ -681,6 +891,34 @@
    "from": "abstract",
    "checked": "2026-12-25",
    "doi": "10.1002/hsr2.71259"
+  },
+  {
+   "id": "jr-barriers-electric-vehicle-adoption-asean-2025",
+   "topic": "infra",
+   "level": "peer",
+   "date": "2025-07-29",
+   "title": "Barriers to electric vehicle adoption in ASEAN emerging economies: comparative analysis of Cambodia, Myanmar, and the Philippines",
+   "title_km": "ឧបសគ្គក្នុងការប្រើរថយន្តអគ្គិសនី៖ ប្រៀបធៀបកម្ពុជា មីយ៉ាន់ម៉ា និងហ្វីលីពីន",
+   "title_km_ours": true,
+   "authors": [
+    "Ohn Zin Lin",
+    "Libor Štěpanec",
+    "Eftichios Koutroulis",
+    "Dagmar Juchelková",
+    "Hnin Yee Aye",
+    "Marlon de Luna Era",
+    "Veng Kheang Phun"
+   ],
+   "publisher": "Discover Sustainability",
+   "url": "https://doi.org/10.1007/s43621-025-01637-4",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះប្រៀបធៀបថា ហេតុអ្វីប្រជាជននៅកម្ពុជា មីយ៉ាន់ម៉ា និងហ្វីលីពីន ស្ទាក់ស្ទើរក្នុងការប្រើរថយន្តអគ្គិសនី។ បញ្ហារួមគឺ តម្លៃថ្លៃ កន្លែងសាកថ្មនៅតិច និងការព្រួយបារម្ភអំពីថ្ម។ នៅកម្ពុជា មនុស្សខ្លះនៅមិនទាន់ទុកចិត្តបច្ចេកវិទ្យានេះ។ អ្នកនិពន្ធស្នើឱ្យមានហិរញ្ញប្បទានសមស្រប កន្លែងសាកថ្មច្រើនជាងមុន និងការផ្សព្វផ្សាយដល់សាធារណជន។",
+   "sum_en": "This study compares why people in Cambodia, Myanmar and the Philippines hesitate to use electric vehicles. High prices, few charging places and worries about batteries are common to all three. In Cambodia, some people are still sceptical about the technology. The authors recommend suitable finance, more charging stations and information for the public.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.1007/s43621-025-01637-4"
   },
   {
    "id": "jr-bridging-gap-examination-teacher-2025",
@@ -802,6 +1040,27 @@
    "report_no": "206751"
   },
   {
+   "id": "who-joint-external-evaluation-international-health-2025",
+   "topic": "people",
+   "level": "institution",
+   "date": "2025-03-24",
+   "title": "Joint external evaluation of the International Health Regulations (2005) core capacities of Cambodia: mission report, 2-10 May 2024",
+   "title_km": "ការវាយតម្លៃរួមពីខាងក្រៅ លើសមត្ថភាពការពារសុខភាពសាធារណៈរបស់កម្ពុជា ឆ្នាំ ២០២៤",
+   "title_km_ours": true,
+   "authors": [
+    "World Health Organization (WHO)"
+   ],
+   "publisher": "World Health Organization (WHO)",
+   "url": "https://iris.who.int/handle/10665/380883",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "អ្នកជំនាញជាតិ និងអន្តរជាតិបានវាយតម្លៃនៅខែឧសភា ២០២៤ ថា កម្ពុជាត្រៀមខ្លួនបានល្អកម្រិតណាចំពោះជំងឺឆ្លង និងគ្រាអាសន្នសុខភាព។ ការវាយតម្លៃមាន ១៩ ផ្នែក ដូចជា មន្ទីរពិសោធន៍ ការតាមដានជំងឺ និងច្រកព្រំដែន។ របាយការណ៍ឃើញវឌ្ឍនភាពតាំងពីឆ្នាំ ២០១៦ ជាពិសេសផ្នែកច្បាប់ និងការសម្របសម្រួល។ កម្ពុជានៅត្រូវការថវិកាជាប់លាប់ បុគ្គលិក និងមន្ទីរពិសោធន៍ល្អជាងមុន។",
+   "sum_en": "In May 2024, national and international experts assessed how well Cambodia is prepared for infectious diseases and health emergencies. The review covers 19 areas, such as laboratories, disease surveillance and border points. It finds progress since 2016, especially in laws and coordination. Cambodia still needs steady funding, more trained staff and stronger laboratories.",
+   "from": "abstract",
+   "checked": "2026-12-28"
+  },
+  {
    "id": "jr-realizing-collective-action-agency-2025",
    "topic": "agriculture",
    "level": "peer",
@@ -825,6 +1084,27 @@
    "from": "abstract",
    "checked": "2026-12-25",
    "doi": "10.3389/fenvs.2024.1417971"
+  },
+  {
+   "id": "wf-sustaining-community-fish-refuges-through-2025",
+   "topic": "agriculture",
+   "level": "institution",
+   "date": "2025",
+   "title": "Sustaining Community Fish Refuges in Cambodia through Community-Based Governance",
+   "title_km": "ការរក្សានិរន្តរភាពស្រះជម្រកត្រីសហគមន៍នៅកម្ពុជា តាមរយៈការគ្រប់គ្រងដោយសហគមន៍",
+   "title_km_ours": true,
+   "authors": [
+    "WorldFish"
+   ],
+   "publisher": "WorldFish",
+   "url": "https://hdl.handle.net/20.500.12348/6829",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ស្រះជម្រកត្រីសហគមន៍ ជាកន្លែងការពារត្រីពូជ ដើម្បីឱ្យត្រីមានច្រើននៅតាមវាលស្រែ។ ស្រះទាំងនេះជួយផ្តល់អាហារ ចំណូលបន្ថែម និងទឹកក្រោមដី ហើយសហគមន៍មូលដ្ឋានជាអ្នកគ្រប់គ្រង។ ត្រីវាលស្រែកំពុងរងការគំរាមកំហែង ពីការនេសាទហួសកម្រិត ការបំពុល ការប្រែប្រួលការប្រើដី និងអាកាសធាតុ។ ឯកសារនេះពន្យល់ថា ជោគជ័យរយៈពេលវែងអាស្រ័យលើសមត្ថភាពអ្នកភូមិក្នុងការធ្វើការជាមួយគ្នា។",
+   "sum_en": "Community fish refuges are ponds that protect breeding fish so that rice fields have plenty of fish. They help to provide food, extra income and groundwater, and local communities manage them. Fish in rice fields are under threat from overfishing, pollution, changes in land use and the climate. This brief explains that lasting success depends on how well villagers can work together.",
+   "from": "abstract",
+   "checked": "2026-12-28"
   },
   {
    "id": "wb-informal-sector-enterprise-surveys-2024",
@@ -915,6 +1195,77 @@
    "report_no": "194950"
   },
   {
+   "id": "cdri-enhancing-collaboration-between-tvet-institut-2024",
+   "topic": "education",
+   "level": "institution",
+   "date": "2024-11-19",
+   "title": "Enhancing the Collaboration between TVET Institutions and the Private Sector in Cambodia: Implications for Skills Provision",
+   "title_km": "ការពង្រឹងកិច្ចសហការរវាងគ្រឹះស្ថានបណ្តុះបណ្តាលវិជ្ជាជីវៈ និងវិស័យឯកជននៅកម្ពុជា៖ អត្ថន័យសម្រាប់ការផ្តល់ជំនាញ",
+   "title_km_ours": true,
+   "authors": [
+    "Naron Veung"
+   ],
+   "publisher": "Cambodia Development Resource Institute (CDRI)",
+   "url": "https://doi.org/10.64202/wp.150.202411",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សារបស់ CDRI នេះពិនិត្យថា គ្រឹះស្ថានបណ្តុះបណ្តាលវិជ្ជាជីវៈ និងក្រុមហ៊ុនធ្វើការជាមួយគ្នាយ៉ាងណា។ វាផ្អែកលើការសម្ភាសក្រុមហ៊ុន គ្រឹះស្ថានបណ្តុះបណ្តាល ស្ថាប័នរដ្ឋ សមាគម និងសហជីព។ កិច្ចសហការមានច្រើនទម្រង់ ដូចជាការចុះកម្មសិក្សា ការផ្សាយដំណឹងការងារ និងការរួមគ្នារៀបចំកម្មវិធីសិក្សា។ គោលបំណងគឺឱ្យជំនាញដែលសិស្សរៀន ត្រូវនឹងតម្រូវការរបស់ក្រុមហ៊ុន។",
+   "sum_en": "This CDRI study looks at how vocational training institutes and companies work together. It draws on interviews with companies, training providers, government bodies, associations and unions. Cooperation takes several forms, such as internships, sharing job announcements and planning courses together. The aim is that the skills students learn match what companies need.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.64202/wp.150.202411"
+  },
+  {
+   "id": "cdri-20-years-fdi-towards-upper-2024",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2024-10-21",
+   "title": "20 Years of FDI in Cambodia: Towards Upper Middle-Income Status and Beyond",
+   "title_km": "២០ ឆ្នាំនៃការវិនិយោគផ្ទាល់ពីបរទេសនៅកម្ពុជា៖ ឆ្ពោះទៅប្រទេសចំណូលមធ្យមកម្រិតខ្ពស់ និងលើសពីនេះ",
+   "title_km_ours": true,
+   "authors": [
+    "Simona Iammarino",
+    "Sumontheany Muth",
+    "Kosal Nith"
+   ],
+   "publisher": "Cambodia Development Resource Institute (CDRI)",
+   "url": "https://doi.org/10.64202/wp.149.202410",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សារបស់ CDRI នេះតាមដានការវិនិយោគផ្ទាល់ពីបរទេសនៅកម្ពុជា ពីឆ្នាំ ២០០៣ ដល់ ២០២២ ហើយប្រៀបធៀបជាមួយឡាវ និងវៀតណាម។ ការវិនិយោគបានជួយផ្លាស់ប្តូររចនាសម្ព័ន្ធសេដ្ឋកិច្ច និងបង្កើតការងារ ជាពិសេសក្នុងវិស័យវាយនភណ្ឌ និងអចលនទ្រព្យ។ ប៉ុន្តែគម្រោងភាគច្រើនប្រមូលផ្តុំនៅរាជធានី និងតំបន់ឆ្នេរ។ ឯកសារនេះផ្តល់អនុសាសន៍ ដើម្បីឱ្យក្រុមហ៊ុនក្នុងស្រុកទទួលបានប្រយោជន៍ច្រើនជាងមុនពីការវិនិយោគនេះ។",
+   "sum_en": "This CDRI study follows foreign direct investment in Cambodia from 2003 to 2022 and compares it with Laos and Vietnam. Investment helped to change the structure of the economy and created jobs, especially in textiles and real estate. But most projects are in the capital and on the coast. The paper recommends ways for local firms to gain more from this investment.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.64202/wp.149.202410"
+  },
+  {
+   "id": "jr-potential-solar-technology-market-support-2024",
+   "topic": "agriculture",
+   "level": "institution",
+   "date": "2024-10-11",
+   "title": "The potential of Cambodia’s solar technology market to support farmer-led irrigation",
+   "title_km": "សក្តានុពលទីផ្សារបច្ចេកវិទ្យាសូឡានៅកម្ពុជា ក្នុងការជួយការស្រោចស្រពដែលកសិករដឹកនាំខ្លួនឯង",
+   "title_km_ours": true,
+   "authors": [
+    "Thai Thi Minh",
+    "B. Buntong",
+    "Paul Pavelic",
+    "L. Hin",
+    "R. J. Flor"
+   ],
+   "publisher": "Rural 21, DLG-Verlag",
+   "url": "https://hdl.handle.net/10568/159714",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "អាងទឹក និងប្រឡាយធម្មតាមិនអាចបំពេញតម្រូវការទឹករបស់កសិករគ្រប់កន្លែងទេ ដូច្នេះកសិករកាន់តែច្រើនរៀបចំការស្រោចស្រពដោយខ្លួនឯង។ អត្ថបទនេះពិនិត្យថា ម៉ាស៊ីនបូមទឹកដើរដោយពន្លឺព្រះអាទិត្យអាចជួយបានកម្រិតណា។ ទីផ្សារនៅមានអ្នកលក់តិច និងជម្រើសផលិតផលតិច។ អ្នកនិពន្ធស្នើឱ្យមានហិរញ្ញប្បទាន ការផ្សព្វផ្សាយបែបថ្មី និងការភ្ជាប់អ្នកលក់ជាមួយកសិករឱ្យបានល្អជាងមុន។",
+   "sum_en": "Reservoirs and canals cannot meet every farmer’s need for water, so more farmers in Cambodia arrange their own irrigation. This article asks how far solar water pumps can help. The market still has few sellers and little choice of products. The authors call for finance, new ways of marketing and better links between sellers and farmers.",
+   "from": "abstract",
+   "checked": "2026-12-28"
+  },
+  {
    "id": "wb-supply-demand-accessible-affordable-2024",
    "topic": "people",
    "level": "institution",
@@ -959,6 +1310,31 @@
    "report_no": "WPS10895"
   },
   {
+   "id": "jr-changing-rainfall-patterns-drive-growing-2024",
+   "topic": "environment",
+   "level": "peer",
+   "date": "2024-08-28",
+   "title": "The changing rainfall patterns drive the growing flood occurrence in Phnom Penh, Cambodia",
+   "title_km": "ការប្រែប្រួលរបបទឹកភ្លៀង ជំរុញឱ្យទឹកជំនន់កើតញឹកញាប់ជាងមុននៅភ្នំពេញ",
+   "title_km_ours": true,
+   "authors": [
+    "Wanxin Huang",
+    "Edward Park",
+    "Jingyu Wang",
+    "Sophal Try"
+   ],
+   "publisher": "Journal of Hydrology: Regional Studies",
+   "url": "https://doi.org/10.1016/j.ejrh.2024.101945",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះវិភាគទឹកភ្លៀង និងកម្ពស់ទឹកទន្លេនៅភ្នំពេញ ពីឆ្នាំ ១៩៨១ ដល់ ២០២១។ ទឹកភ្លៀងកើនឡើងជាមធ្យម ៧ មីលីម៉ែត្រក្នុងមួយឆ្នាំ ហើយភ្លៀងកាន់តែខ្លាំង។ កម្ពស់ទឹកទន្លេជុំវិញទីក្រុងវិញ បានថយចុះពី ១ ដល់ ២ ម៉ែត្រ ដូច្នេះទឹកលិចភ្លាមៗទំនងមកពីភ្លៀងជាជាងទន្លេ។ តាំងពីទសវត្សរ៍ ១៩៨០ មក ទីក្រុងបានបាត់បង់ដីសើម ៣០% ដែលធ្វើឱ្យទឹកលិចកាន់តែធ្ងន់ធ្ងរ។",
+   "sum_en": "This study looks at rain and river levels in Phnom Penh from 1981 to 2021. Rainfall rose by about 7 millimetres a year, and rain has become more intense. River levels around the city fell by 1 to 2 metres, so flash floods seem to come from rain and not from the rivers. The city has lost 30% of its wetlands since the 1980s, which probably makes flooding worse.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.1016/j.ejrh.2024.101945"
+  },
+  {
    "id": "wb-scaling-up-locally-led-2024",
    "topic": "environment",
    "level": "institution",
@@ -979,6 +1355,28 @@
    "from": "abstract",
    "checked": "2026-12-25",
    "report_no": "192579"
+  },
+  {
+   "id": "adb-snapshot-sustainable-development-goals-at-2024",
+   "topic": "governance",
+   "level": "institution",
+   "date": "2024-07",
+   "title": "Snapshot of Sustainable Development Goals at the Subnational Administration Level in Cambodia",
+   "title_km": "ទិដ្ឋភាពនៃគោលដៅអភិវឌ្ឍន៍ប្រកបដោយចីរភាព នៅថ្នាក់ក្រោមជាតិកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Asian Development Bank"
+   ],
+   "publisher": "Asian Development Bank (ADB)",
+   "url": "https://www.adb.org/publications/sdgs-subnational-administration-level-cambodia",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "របាយការណ៍ ADB ឆ្នាំ ២០២៤ នេះ ពិនិត្យតួនាទីរាជធានី ខេត្ត ក្រុង ស្រុក ខណ្ឌ ឃុំ សង្កាត់ ក្នុងការសម្រេចគោលដៅអភិវឌ្ឍន៍ប្រកបដោយចីរភាព។ ការយល់ដឹងអំពីគោលដៅទាំងនេះ នៅខុសគ្នាពីកន្លែងមួយទៅកន្លែងមួយ។ ការងាររបស់រដ្ឋបាលមូលដ្ឋាន ក៏មិនទាន់ត្រូវបានទទួលស្គាល់គ្រប់គ្រាន់ដែរ។ របាយការណ៍ស្នើឱ្យមានការសម្របសម្រួល និងទិន្នន័យល្អជាងមុន ព្រមទាំងការប្រើបច្ចេកវិទ្យា។",
+   "sum_en": "This 2024 ADB report examines the part that provinces, districts and communes play in reaching the Sustainable Development Goals. Awareness of the goals differs from place to place. The work of local administrations is also not recognised enough. The report calls for better coordination and data, and for the use of technology.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.22617/tcs240358"
   },
   {
    "id": "wb-digital-agri-2024",
@@ -1069,6 +1467,32 @@
    "from": "abstract",
    "checked": "2026-12-25",
    "report_no": "191544"
+  },
+  {
+   "id": "jr-private-supplementary-tutoring-educational-syst-2024",
+   "topic": "education",
+   "level": "peer",
+   "date": "2024-06-14",
+   "title": "Private Supplementary Tutoring in the Cambodian Educational System: What Matters for Policies?",
+   "title_km": "ការរៀនគួរក្នុងប្រព័ន្ធអប់រំកម្ពុជា៖ អ្វីដែលសំខាន់សម្រាប់គោលនយោបាយ?",
+   "title_km_ours": true,
+   "authors": [
+    "Rany Sam",
+    "Morin Tieng",
+    "Hak Yoeng",
+    "Ry Hour",
+    "Sarith Chiv"
+   ],
+   "publisher": "IGI Global, Advances in Educational Technologies and Instructional Design",
+   "url": "https://doi.org/10.4018/979-8-3693-2952-8.ch008",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ជំពូកនេះសិក្សាអំពីការរៀនគួរ ដែលជាផ្នែកធំមួយនៃការសិក្សានៅកម្ពុជា។ អ្នកស្រាវជ្រាវបានសម្ភាសនាយកសាលា និងគ្រូ ២១ នាក់។ មូលហេតុសំខាន់ៗគឺ ការបង្រៀនក្នុងថ្នាក់មិនគ្រប់គ្រាន់ ខ្វះធនធាន ប្រាក់ខែគ្រូទាប និងបទប្បញ្ញត្តិមិនទាន់ច្បាស់។ ការពឹងផ្អែកលើការរៀនគួរ ធ្វើឱ្យគម្លាតរវាងសិស្សមាន និងសិស្សក្រកាន់តែធំ។",
+   "sum_en": "This chapter studies private tutoring, which is a large part of schooling in Cambodia. The researchers interviewed 21 school principals and teachers. The main causes are weak teaching in regular classes, lack of resources, low teacher salaries and gaps in the rules. Relying on tutoring widens the gap between richer and poorer students.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.4018/979-8-3693-2952-8.ch008"
   },
   {
    "id": "wb-economic-update-export-revival-2024",
@@ -1205,6 +1629,70 @@
    "report_no": "186883"
   },
   {
+   "id": "ilo-addressing-informality-cashew-nut-industry-2024",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2024",
+   "title": "Cambodia: addressing informality in the cashew nut industry",
+   "title_km": "កម្ពុជា៖ ការដោះស្រាយភាពក្រៅប្រព័ន្ធក្នុងវិស័យគ្រាប់ស្វាយចន្ទី",
+   "title_km_ours": true,
+   "authors": [
+    "International Labour Organization (ILO)"
+   ],
+   "publisher": "International Labour Organization (ILO)",
+   "url": "https://doi.org/10.54394/fpth2745",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ឯកសារសង្ខេបរបស់អង្គការអន្តរជាតិខាងការងារ (ILO) នេះ និយាយអំពីលក្ខខណ្ឌការងារក្នុងវិស័យគ្រាប់ស្វាយចន្ទីនៅកម្ពុជា។ វាសង្ខេបការសិក្សាមួយ អំពីកម្មករ និងសហគ្រាសដែលមិនទាន់ស្ថិតក្នុងប្រព័ន្ធផ្លូវការ។ គោលបំណងគឺផ្តល់សំណើគោលនយោបាយ ដើម្បីបង្កើតការងារសមរម្យ និងឱ្យកម្មករកាន់តែច្រើនមានការគាំពារពី ប.ស.ស.។",
+   "sum_en": "This short paper from the International Labour Organization (ILO) is about work in Cambodia’s cashew nut industry. It sums up a study of workers and businesses that are not yet part of the formal system. The aim is to propose policies for decent jobs and for wider cover by the National Social Security Fund (NSSF).",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.54394/fpth2745"
+  },
+  {
+   "id": "wf-trends-catch-utilization-rice-field-2024",
+   "topic": "agriculture",
+   "level": "institution",
+   "date": "2024",
+   "title": "Trends of Catch and Utilization in Rice Field Fisheries among Rural Communities in Cambodia: A Three-Year Analysis",
+   "title_km": "និន្នាការនៃការចាប់ និងការប្រើប្រាស់ត្រីវាលស្រែនៅសហគមន៍ជនបទកម្ពុជា៖ ការវិភាគរយៈពេលបីឆ្នាំ",
+   "title_km_ours": true,
+   "authors": [
+    "WorldFish"
+   ],
+   "publisher": "WorldFish",
+   "url": "https://hdl.handle.net/20.500.12348/6147",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះតាមដានការនេសាទក្នុងវាលស្រែ ពីឆ្នាំ ២០២១ ដល់ ២០២៣។ ជាមធ្យម វាលស្រែមួយហិកតាផ្តល់ត្រី ៩៧ គីឡូក្រាម និងសត្វក្នុងទឹកផ្សេងទៀត ២៧ គីឡូក្រាមក្នុងមួយឆ្នាំ។ នៅតំបន់ខ្លះ ត្រីវាលស្រែមានរហូតដល់ ៧០% នៃត្រីដែលប្រជាជនបរិភោគ។ កង្វះទឹក និងការផ្លាស់ប្តូររបៀបធ្វើស្រែ ជាបញ្ហាប្រឈម ដូច្នេះត្រូវការពារទីជម្រក និងភ្ជាប់ស្រះជម្រកត្រីជាមួយវាលស្រែ។",
+   "sum_en": "This study followed fishing in rice fields from 2021 to 2023. On average, one hectare gave 97 kg of fish and 27 kg of other water animals a year. In some areas, rice fields supply up to 70% of the fish that people eat. Lack of water and changes in farming are challenges, so habitats need protection and fish refuges should be connected with the fields.",
+   "from": "abstract",
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "wf-economic-environmental-drivers-migration-insigh-2024",
+   "topic": "people",
+   "level": "institution",
+   "date": "2024",
+   "title": "Economic and Environmental Drivers of Migration: Insights from Rural Cambodia",
+   "title_km": "មូលហេតុសេដ្ឋកិច្ច និងបរិស្ថាននៃការធ្វើចំណាកស្រុក៖ ការយល់ដឹងពីជនបទកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "WorldFish"
+   ],
+   "publisher": "WorldFish",
+   "url": "https://hdl.handle.net/20.500.12348/6332",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះផ្អែកលើការអង្កេតគ្រួសារ ៥១៨ ក្នុងខេត្តប្រាំ នៅឆ្នាំ ២០២៣។ គ្រោះរាំងស្ងួត និងទឹកជំនន់ធ្វើឱ្យកសិកម្មខូចខាត ហើយជំរុញគ្រួសារខ្លះឱ្យធ្វើចំណាកស្រុក។ គ្រួសារក្រីក្រ និងគ្រួសារដែលស្ត្រីជាមេគ្រួសារ ងាយរងគ្រោះជាងគេ។ ប្រាក់ផ្ញើមកផ្ទះជួយបានច្រើន ប៉ុន្តែអ្នកនិពន្ធស្នើឱ្យមានប្រភពចំណូលចម្រុះ ការអប់រំ និងការត្រៀមខ្លួនចំពោះគ្រោះមហន្តរាយ។",
+   "sum_en": "This study is based on a 2023 survey of 518 households in five provinces. Droughts and floods damage farming and push some families to migrate. Poor households and those headed by women are the most vulnerable. Money sent home helps a lot, but the authors recommend more varied sources of income, education and better preparation for disasters.",
+   "from": "abstract",
+   "checked": "2026-12-28"
+  },
+  {
    "id": "wb-climate-change-institutional-assessment-2023",
    "topic": "environment",
    "level": "institution",
@@ -1250,6 +1738,29 @@
    "from": "abstract",
    "checked": "2026-12-25",
    "doi": "10.1371/journal.pone.0292618"
+  },
+  {
+   "id": "jr-does-land-titling-improve-agricultural-2023",
+   "topic": "agriculture",
+   "level": "peer",
+   "date": "2023-09-30",
+   "title": "Does Land Titling Improve Agricultural Productivity?: Evidence from Rural Cambodia",
+   "title_km": "តើប័ណ្ណកម្មសិទ្ធិដីធ្លីជួយបង្កើនផលិតភាពកសិកម្មដែរឬទេ? ភស្តុតាងពីជនបទកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Jungwook Ahn",
+    "Taeyoon Kim"
+   ],
+   "publisher": "Korean Journal of Agricultural Economics",
+   "url": "https://doi.org/10.24997/kjae.2023.64.3.133",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះប្រើទិន្នន័យអង្កេតសេដ្ឋកិច្ចសង្គមឆ្នាំ ២០១៤ ដើម្បីពិនិត្យថា ការមានប័ណ្ណដីធ្វើឱ្យទិន្នផលកើនឡើងឬទេ។ លទ្ធផលមិនឃើញឥទ្ធិពលច្បាស់លាស់លើផលិតភាពកសិកម្មទេ ហើយកសិករក៏មិនបានប្រើជី ឬធាតុចូលផ្សេងទៀតច្រើនជាងមុនដែរ។ អ្នកនិពន្ធយល់ថា មូលហេតុអាចមកពីការពិបាកទទួលបានឥណទាន។ ទំនៀមទម្លាប់នៅជនបទក៏អាចជំនួសតួនាទីនៃប័ណ្ណដីមួយផ្នែកដែរ។",
+   "sum_en": "This study uses the 2014 Socio-Economic Survey to test whether having a land title raises farm output. It finds no clear effect on productivity, and farmers with titles did not use more fertiliser or other inputs. The authors think that difficulty in getting credit may be one reason. Rural customs may also partly do the job of a land title.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.24997/kjae.2023.64.3.133"
   },
   {
    "id": "wb-fiscal-policy-effects-poverty-2023",
@@ -1319,6 +1830,52 @@
    "from": "abstract",
    "checked": "2026-12-25",
    "doi": "10.2471/blt.23.289713"
+  },
+  {
+   "id": "cdri-gender-gap-reversal-learning-gender-2023",
+   "topic": "education",
+   "level": "institution",
+   "date": "2023-07-27",
+   "title": "Gender Gap Reversal in Learning and Gender-Responsive Teaching in Cambodia",
+   "title_km": "ការប្រែប្រួលគម្លាតយេនឌ័រក្នុងការរៀនសូត្រ និងការបង្រៀនឆ្លើយតបនឹងយេនឌ័រនៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Phal Chea",
+    "Muytieng Tek",
+    "Sorsesekha Nok"
+   ],
+   "publisher": "Cambodia Development Resource Institute (CDRI)",
+   "url": "https://doi.org/10.64202/wp.141.202307",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ចាប់ពីឆ្នាំ ២០១៣ ចំនួនសិស្សស្រីចូលរៀនបានចាប់ផ្តើមច្រើនជាងសិស្សប្រុស ហើយលទ្ធផលសិក្សារបស់ពួកគេក៏ល្អជាងដែរ។ ការសិក្សារបស់ CDRI នេះពិនិត្យថា គោលនយោបាយ និងការបង្រៀនឆ្លើយតបនឹងការផ្លាស់ប្តូរនេះយ៉ាងណា។ គោលនយោបាយនៅតែផ្តោតលើសិស្សស្រីជាក្រុមងាយរងគ្រោះ ដូចជាការផ្តល់អាហារូបករណ៍ជាអាទិភាព។ សិស្សភាគច្រើន ទាំងប្រុសទាំងស្រី នៅមិនទាន់ទទួលបានចំណេះដឹងមូលដ្ឋានតាមការរំពឹងទុក។",
+   "sum_en": "From 2013, more girls than boys were enrolled in school, and girls also do better in their studies. This CDRI study asks how policy and teaching respond to that change. Policies still treat girls as the group in need, for example by giving them priority for scholarships. Most students, boys and girls alike, do not yet gain the basic knowledge expected of them.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.64202/wp.141.202307"
+  },
+  {
+   "id": "jr-challenges-developments-university-research-cas-2023",
+   "topic": "education",
+   "level": "peer",
+   "date": "2023-07-10",
+   "title": "Challenges and developments in university research in Cambodia: a case study of two universities",
+   "title_km": "បញ្ហាប្រឈម និងការវិវត្តនៃការស្រាវជ្រាវនៅសាកលវិទ្យាល័យកម្ពុជា៖ ករណីសិក្សាសាកលវិទ្យាល័យពីរ",
+   "title_km_ours": true,
+   "authors": [
+    "Kimkong Heng"
+   ],
+   "publisher": "Higher Education",
+   "url": "https://doi.org/10.1007/s10734-023-01080-2",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះផ្អែកលើការសម្ភាសសាស្ត្រាចារ្យ និងអ្នកស្រាវជ្រាវកម្ពុជា ២២ នាក់។ ការស្រាវជ្រាវនៅសាកលវិទ្យាល័យមានការរីកចម្រើនថ្មីៗ ប៉ុន្តែនៅមានឧបសគ្គជាច្រើន។ ឧបសគ្គទាំងនេះធ្វើឱ្យកម្ពុជាពិបាកក្លាយជាសង្គមផ្អែកលើចំណេះដឹង។ អ្នកនិពន្ធស្នើឱ្យមានកំណែទម្រង់គោលនយោបាយ និងការគាំទ្រពីថ្នាក់ជាតិ និងពីសាកលវិទ្យាល័យ ដល់អ្នកស្រាវជ្រាវ។",
+   "sum_en": "This study is based on interviews with 22 Cambodian academics. University research has seen new developments, but many barriers remain. These barriers make it hard for Cambodia to become a knowledge-based society. The author calls for policy reform and for support to researchers from the state and from universities.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.1007/s10734-023-01080-2"
   },
   {
    "id": "wb-blue-economy-2023",
@@ -1435,6 +1992,63 @@
    "files": {
     "en": "https://dhsprogram.com/pubs/pdf/FR377/FR377.pdf"
    }
+  },
+  {
+   "id": "jr-emi-english-medium-instruction-higher-2023",
+   "topic": "education",
+   "level": "peer",
+   "date": "2023-01-28",
+   "title": "EMI (English‐medium instruction) in Cambodian higher education",
+   "title_km": "ការសិក្សាជាភាសាអង់គ្លេសនៅឧត្តមសិក្សាកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Benedict Lin",
+    "Kingsley Bolton",
+    "John Bacon‐Shone",
+    "Bophan Khan"
+   ],
+   "publisher": "World Englishes",
+   "url": "https://doi.org/10.1111/weng.12621",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការស្រាវជ្រាវនេះធ្វើនៅសាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ ពីឆ្នាំ ២០១៨ ដល់ ២០១៩។ និស្សិត ៩៥៦ នាក់បានឆ្លើយកម្រងសំណួរ ហើយខ្លះទៀតត្រូវបានសម្ភាសលម្អិត។ និស្សិតជាច្រើនពិបាករៀនជាភាសាអង់គ្លេស។ ទោះយ៉ាងនេះក្តី ពួកគេភាគច្រើនគាំទ្រការប្រើភាសាអង់គ្លេសនៅឧត្តមសិក្សា។",
+   "sum_en": "This research took place at the Royal University of Phnom Penh in 2018 and 2019. A survey was answered by 956 students, and some gave detailed interviews. Many students find it hard to study in English. Even so, there is wide support among them for using English in higher education.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.1111/weng.12621"
+  },
+  {
+   "id": "jr-air-pollution-mitigation-assessment-inform-2023",
+   "topic": "environment",
+   "level": "peer",
+   "date": "2023-01-06",
+   "title": "Air pollution mitigation assessment to inform Cambodia's first clean air plan",
+   "title_km": "ការវាយតម្លៃវិធានការកាត់បន្ថយការបំពុលខ្យល់ សម្រាប់ផែនការខ្យល់ស្អាតដំបូងរបស់កម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Pak Sokharavuth",
+    "Sophearith Thiv",
+    "Chea Nara",
+    "Chandath Him",
+    "Sam Sokyimeng",
+    "Daven K. Henze",
+    "Ryan Holmes",
+    "Johan Kuylenstierna",
+    "Christopher S. Malley",
+    "Eleni Michalopoulou",
+    "Jessica Slater"
+   ],
+   "publisher": "Environmental Research",
+   "url": "https://doi.org/10.1016/j.envres.2023.115230",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ប្រជាជនកម្ពុជាដកដង្ហើមខ្យល់ដែលកខ្វក់លើសកម្រិតណែនាំរបស់អង្គការសុខភាពពិភពលោក។ ការសិក្សានេះគណនាប្រភពបំពុល និងប្រសិទ្ធភាពនៃវិធានការ ១៤ ក្នុងផែនការខ្យល់ស្អាតដំបូងរបស់កម្ពុជា។ ការដុតនៅតាមផ្ទះ ការដឹកជញ្ជូន និងសំរាម ជាប្រភពធំជាងគេនៅឆ្នាំ ២០១៥។ បើអនុវត្តវិធានការទាំងអស់ ការបំពុលអាចថយចុះពី ៦០ ដល់ ៨០% នៅឆ្នាំ ២០៣០ បើធៀបនឹងការមិនធ្វើអ្វីសោះ។",
+   "sum_en": "People in Cambodia breathe air that is dirtier than World Health Organization guidelines allow. This study works out the sources of pollution and the effect of the 14 measures in Cambodia’s first Clean Air Plan. Homes, transport and waste were the largest sources in 2015. If all the measures are carried out, pollution in 2030 could be 60 to 80% lower than with no action.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.1016/j.envres.2023.115230"
   },
   {
    "id": "rupp-tonlesap-livelihoods-2022",
@@ -1557,6 +2171,30 @@
    "report_no": "AUS0003055"
   },
   {
+   "id": "cdri-secondary-school-teachers-readiness-online-2022",
+   "topic": "education",
+   "level": "institution",
+   "date": "2022-05-30",
+   "title": "Cambodian Secondary School Teachers’ Readiness for Online Teaching During the Covid-19 Pandemic",
+   "title_km": "ការត្រៀមខ្លួនរបស់គ្រូមធ្យមសិក្សាកម្ពុជា សម្រាប់ការបង្រៀនតាមអនឡាញ ក្នុងពេលជំងឺកូវីដ-១៩",
+   "title_km_ours": true,
+   "authors": [
+    "Phal Chea",
+    "Chankoulika Bo",
+    "Ryuto Minami"
+   ],
+   "publisher": "Cambodia Development Resource Institute (CDRI)",
+   "url": "https://doi.org/10.64202/wp.134.202205",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សារបស់ CDRI នេះពិនិត្យថា គ្រូមធ្យមសិក្សាបានត្រៀមខ្លួនយ៉ាងណាសម្រាប់ការបង្រៀនតាមអនឡាញ។ អ្នកស្រាវជ្រាវបានសម្ភាសគ្រូ ៦៨៧ នាក់ នៅសាលា ៤៣ ក្នុងខេត្ត ១០ នៅចុងឆ្នាំ ២០២១។ គ្រូស្ទើរតែទាំងអស់ធ្លាប់បង្រៀនតាមអនឡាញ ពេលសាលាបិទ។ ប៉ុន្តែជាងពាក់កណ្តាលប្រើវិធីតែមួយ គឺបង្រៀនផ្ទាល់ ឬផ្ញើមេរៀនឱ្យរៀនពេលក្រោយ។",
+   "sum_en": "This CDRI study asks how ready secondary school teachers were to teach online. The researchers surveyed 687 teachers at 43 schools in 10 provinces in late 2021. Nearly all of them had taught online while schools were closed. But more than half used only one way, either live lessons or lessons to study later.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.64202/wp.134.202205"
+  },
+  {
    "id": "wb-potential-gains-digitizing-garment-2022",
    "topic": "economy",
    "level": "institution",
@@ -1622,6 +2260,35 @@
    "from": "abstract",
    "checked": "2026-12-25",
    "report_no": "173167"
+  },
+  {
+   "id": "jr-mekong-floodplain-under-future-development-2022",
+   "topic": "environment",
+   "level": "peer",
+   "date": "2022-03-22",
+   "title": "The Cambodian Mekong floodplain under future development plans and climate change",
+   "title_km": "វាលទំនាបទន្លេមេគង្គកម្ពុជា ក្រោមផែនការអភិវឌ្ឍនាពេលអនាគត និងការប្រែប្រួលអាកាសធាតុ",
+   "title_km_ours": true,
+   "authors": [
+    "Alexander J. Horton",
+    "Nguyen Van Khanh Triet",
+    "Long Phi Hoang",
+    "Sokchhay Heng",
+    "Panha Hok",
+    "Sarit Chung",
+    "Jorma Koponen",
+    "Matti Kummu"
+   ],
+   "publisher": "Natural hazards and earth system sciences",
+   "url": "https://doi.org/10.5194/nhess-22-967-2022",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "មនុស្សប្រហែល ៦,៤ លាននាក់រស់នៅលើវាលទំនាបទន្លេមេគង្គក្នុងប្រទេសកម្ពុជា។ ការសិក្សានេះប្រើម៉ូដែលទឹក ដើម្បីមើលថា ទំនប់វារីអគ្គិសនី ការស្រោចស្រព និងអាកាសធាតុ អាចផ្លាស់ប្តូរទឹកជំនន់យ៉ាងណានៅប្រហែលឆ្នាំ ២០៥០។ អាកាសធាតុទំនងធ្វើឱ្យទឹករដូវប្រាំងថយចុះ និងទឹករដូវវស្សាកើនឡើង ចំណែកទំនប់ និងការស្រោចស្រពមានឥទ្ធិពលផ្ទុយ។ លំហូរទឹកប្រចាំរដូវនឹងប្រែប្រួលខ្លាំង ហើយអាចប៉ះពាល់កសិកម្ម និងធម្មជាតិ។",
+   "sum_en": "About 6.4 million people live on the Mekong floodplain in Cambodia. This study uses water models to see how hydropower dams, irrigation and the climate could change floods by about 2050. The climate is expected to lower dry season flows and raise wet season flows, while dams and irrigation do the opposite. Seasonal water flows will change a great deal, which may affect farming and nature.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.5194/nhess-22-967-2022"
   },
   {
    "id": "jr-drastic-decline-flood-pulse-2022",
@@ -1693,6 +2360,31 @@
    "report_no": "168164"
   },
   {
+   "id": "jr-towards-improving-food-safety-current-2021",
+   "topic": "people",
+   "level": "peer",
+   "date": "2021-09-16",
+   "title": "Towards improving food safety in Cambodia: Current status and emerging opportunities",
+   "title_km": "ឆ្ពោះទៅការលើកកម្ពស់សុវត្ថិភាពអាហារនៅកម្ពុជា៖ ស្ថានភាពបច្ចុប្បន្ន និងឱកាស",
+   "title_km_ours": true,
+   "authors": [
+    "Leah R Thompson",
+    "Jessie L. Vipham",
+    "Lyda Hok",
+    "Paul D. Ebner"
+   ],
+   "publisher": "Global Food Security",
+   "url": "https://doi.org/10.1016/j.gfs.2021.100572",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "អត្ថបទនេះប្រមូលអ្វីដែលគេដឹងអំពីសុវត្ថិភាពអាហារនៅកម្ពុជា។ អ្នកនិពន្ធពិនិត្យករណីពុលអាហារ ការស្រាវជ្រាវដែលមានស្រាប់ និងបទប្បញ្ញត្តិរបស់រដ្ឋ ហើយបង្ហាញចំណុចដែលនៅខ្វះ។ ពួកគេស្នើឱ្យតាមដានជំងឺពីអាហារឱ្យបានល្អជាងមុន និងសិក្សាដំណោះស្រាយដែលត្រូវនឹងតម្រូវការ។ ការយល់ដឹងពីមូលហេតុដែលប្រជាជនអនុវត្ត ឬមិនអនុវត្តអនាម័យអាហារ ក៏សំខាន់ដែរ។",
+   "sum_en": "This article brings together what is known about food safety in Cambodia. The authors review outbreaks of food poisoning, existing research and government rules, and point out what is missing. They propose better tracking of illness from food and research on solutions that fit the need. It is also important to understand why people do or do not follow safe food practices.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.1016/j.gfs.2021.100572"
+  },
+  {
    "id": "jr-plastic-transport-complex-confluence-2021",
    "topic": "environment",
    "level": "peer",
@@ -1740,6 +2432,52 @@
    "report_no": "WPS9765"
   },
   {
+   "id": "cdri-pesticide-use-practices-vegetable-farming-2021",
+   "topic": "agriculture",
+   "level": "institution",
+   "date": "2021-08-30",
+   "title": "Pesticide Use Practices in Cambodia’s Vegetable Farming",
+   "title_km": "ការអនុវត្តការប្រើប្រាស់ថ្នាំកសិកម្មក្នុងការដាំបន្លែនៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Sokcheng Sim",
+    "Socheat Keo",
+    "Molideth Sarom"
+   ],
+   "publisher": "Cambodia Development Resource Institute (CDRI)",
+   "url": "https://doi.org/10.64202/wp.128.202108",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សារបស់ CDRI នេះពិនិត្យរបៀបដែលកសិករដាំបន្លែប្រើថ្នាំកសិកម្ម។ សត្វល្អិត និងជំងឺដំណាំ ជាបញ្ហាធំបំផុតរបស់ពួកគេ ហើយថ្នាំជាចំណាយច្រើនជាងគេ។ កសិករច្រើនតែលាយថ្នាំច្រើនមុខក្នុងការបាញ់មួយលើក ដែលជាការអនុវត្តមិនល្អ។ កសិករជាស្ត្រី និងអ្នកមានកម្រិតអប់រំខ្ពស់ជាង ប្រើថ្នាំតិចជាង។ អ្នកនិពន្ធស្នើឱ្យកែការយល់ឃើញអំពីថ្នាំ និងលើកកម្ពស់តួនាទីស្ត្រីក្នុងការគ្រប់គ្រងសត្វល្អិត។",
+   "sum_en": "This CDRI study looks at how vegetable farmers use pesticides. Pests and plant diseases are their biggest problem, and pesticides are their largest cost. Farmers often mix several products in one spray, which is not good practice. Women farmers and farmers with more education use less. The authors suggest changing how farmers see pesticides and giving women a stronger role in pest control.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.64202/wp.128.202108"
+  },
+  {
+   "id": "jr-oecd-competition-assessment-reviews-logistics-2021",
+   "topic": "governance",
+   "level": "institution",
+   "date": "2021-07-28",
+   "title": "OECD Competition Assessment Reviews: Logistics sector in Cambodia",
+   "title_km": "ការវាយតម្លៃការប្រកួតប្រជែង៖ វិស័យភស្តុភារនៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "OECD"
+   ],
+   "publisher": "OECD",
+   "url": "https://doi.org/10.1787/8b2c48d0-en",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "របាយការណ៍ OECD នេះពិនិត្យច្បាប់ និងបទប្បញ្ញត្តិ ដែលអាចរារាំងការប្រកួតប្រជែងក្នុងវិស័យភស្តុភារកម្ពុជា។ គោលបំណងគឺជួយរដ្ឋាភិបាលធ្វើឱ្យបទប្បញ្ញត្តិអំណោយផលដល់ការប្រកួតប្រជែង និងកំណើនសេដ្ឋកិច្ច។ វាផ្តល់អនុសាសន៍ជាក់លាក់ និងប៉ាន់ស្មានប្រយោជន៍ដែលសេដ្ឋកិច្ចអាចទទួលបាន។",
+   "sum_en": "This OECD report examines laws and rules that may limit competition in Cambodia’s logistics sector. The aim is to help the government make its rules friendlier to competition and to growth. It gives specific recommendations and estimates how the economy could benefit.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.1787/8b2c48d0-en"
+  },
+  {
    "id": "water-dai-gillnet-2021",
    "topic": "agriculture",
    "level": "peer",
@@ -1767,6 +2505,33 @@
    "licence": "CC BY 4.0",
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "abstract": "The Tonle Sap Lake and River ecosystem in the Lower Mekong Basin of Southeast Asia is one of the most productive inland fisheries globally but is currently threatened by overfishing, dam construction, and climate change. We compare the catch composition and amount from 2007–2013 of two fishery gear types, the bagnets of the largest commercial fishery, the Dai fishery, and gillnets, which are deployed ubiquitously by independent fishers. We found that the two methods captured a similar number of genera (81 and 88 in the Dai and gillnet). Catches of both fisheries were dominated (>75%) by three genera that migrate longitudinally, Henicorhynchus, Labiobarbus, and Paralaubuca. The catch of the Dai fishery followed annual variation in the flood pulse extent, but the gillnet catch did not. We used resource selection ratios to quantify selection pressure by the gillnet fishery, relative to the Dai fishery, on fish from different genera and trait groups. The gillnet selected for fish that migrate laterally from the floodplain to the main river and for higher trophic level fish. Gillnets may target groups of fish that are less impacted by the long-standing Dai fishery. For both fisheries, we note a need for monitoring fish lengths in order to understand the effects of selection on population dynamics and species-specific trait changes."
+  },
+  {
+   "id": "jr-grandparent-caregiving-skip-generation-househol-2021",
+   "topic": "people",
+   "level": "peer",
+   "date": "2021-07-09",
+   "title": "Grandparent caregiving in Cambodian skip‐generation households: Roles and impact on child nutrition",
+   "title_km": "ជីដូនជីតាមើលថែចៅ នៅពេលឪពុកម្តាយធ្វើចំណាកស្រុក៖ តួនាទី និងផលប៉ះពាល់លើអាហារូបត្ថម្ភកុមារ",
+   "title_km_ours": true,
+   "authors": [
+    "Mira Leonie Schneiders",
+    "Maly Phou",
+    "Vira Tum",
+    "Maureen C. Kelley",
+    "Michael James Parker",
+    "Claudia L. Turner"
+   ],
+   "publisher": "Maternal and Child Nutrition",
+   "url": "https://doi.org/10.1111/mcn.13169",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ដោយសារឪពុកម្តាយធ្វើចំណាកស្រុក ជីដូនជីតាជាច្រើននៅជនបទត្រូវមើលថែចៅ។ ការសិក្សានេះបានសម្ភាសជីដូនជីតា ៣៩ នាក់ នៅភាគពាយ័ព្យកម្ពុជា ដែលជាមធ្យមមើលថែកុមារបីនាក់។ ពួកគេចាត់ទុកសុខភាព និងអាហាររបស់ចៅជារឿងសំខាន់បំផុត ហើយជួនកាលលះបង់អាហាររបស់ខ្លួន។ អ្នកនិពន្ធស្នើឱ្យកម្មវិធីអាហារូបត្ថម្ភកុមារ គាំទ្រដល់ជីដូនជីតាផង។",
+   "sum_en": "Because parents leave to find work, many grandparents in rural Cambodia look after their grandchildren. This study interviewed 39 grandparents in the north-west, who cared for three children on average. They put the children’s health and food first, sometimes at the cost of their own meals. The authors say that child nutrition programmes should support grandparents too.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.1111/mcn.13169"
   },
   {
    "id": "wb-road-safety-data-review-2021",
@@ -1835,6 +2600,39 @@
    "report_no": "161037"
   },
   {
+   "id": "jr-diachronic-modeling-population-within-medieval-2021",
+   "topic": "culture",
+   "level": "peer",
+   "date": "2021-05-07",
+   "title": "Diachronic modeling of the population within the medieval Greater Angkor Region settlement complex",
+   "title_km": "ចំនួនប្រជាជននៅតំបន់អង្គរធំ តាមសម័យនីមួយៗ",
+   "title_km_ours": true,
+   "authors": [
+    "Sarah Klassen",
+    "Alison Kyra Carter",
+    "Damian H. Evans",
+    "Scott G. Ortman",
+    "Miriam T. Stark",
+    "Alyssa Loyless",
+    "Martin Polkinghorne",
+    "Piphal Heng",
+    "Michael Hill",
+    "Pelle Wijker",
+    "Jonathan Weed",
+    "Gary P. Marriner"
+   ],
+   "publisher": "Science Advances",
+   "url": "https://doi.org/10.1126/sciadv.abf8441",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះបញ្ចូលគ្នានូវការស្កេនឡាស៊ែរពីលើអាកាស ការជីកកកាយ និងការវិភាគដោយកុំព្យូទ័រ ដើម្បីប៉ាន់ស្មានចំនួនប្រជាជនអង្គរ។ អ្នកស្រាវជ្រាវគូរផែនទីបង្ហាញថា ទីក្រុងរីកធំយ៉ាងណាពីសម័យមួយទៅសម័យមួយ។ នៅពេលរុងរឿងបំផុត ក្នុងសតវត្សទី ១៣ តំបន់អង្គរធំមានប្រជាជនប្រហែល ៧០០ ០០០ ដល់ ៩០០ ០០០ នាក់។",
+   "sum_en": "This study combines laser scanning from the air, excavation and computer analysis to estimate how many people lived at Angkor. The researchers made maps that show how the city grew over time. At its height, in the 13th century, the Greater Angkor Region had about 700,000 to 900,000 inhabitants.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.1126/sciadv.abf8441"
+  },
+  {
    "id": "jr-prevalence-salmonella-spp-staphylococcus-2021",
    "topic": "people",
    "level": "peer",
@@ -1860,6 +2658,89 @@
    "doi": "10.3390/pathogens10050556"
   },
   {
+   "id": "jr-situation-analysis-energy-use-consumption-2021",
+   "topic": "infra",
+   "level": "peer",
+   "date": "2021-04-26",
+   "title": "Situation analysis of energy use and consumption in Cambodia: household access to energy",
+   "title_km": "ស្ថានភាពការប្រើប្រាស់ថាមពលនៅកម្ពុជា៖ ការទទួលបានថាមពលរបស់គ្រួសារ",
+   "title_km_ours": true,
+   "authors": [
+    "Korkeakoski Mika",
+    "Mentula Minna",
+    "Noora Vähäkari",
+    "Luukkanen Jyrki",
+    "Jari Roy Lee Kaivo-oja",
+    "Alexeeva Anna",
+    "Chea Eliyan",
+    "Va Dany",
+    "Maarit H. Kallio",
+    "Nicholas J. Hogarth"
+   ],
+   "publisher": "Environment, Development and Sustainability",
+   "url": "https://doi.org/10.1007/s10668-021-01443-8",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះសួរគ្រួសារ ៩៧០ នៅខេត្តពោធិ៍សាត់ និងកំពង់ចាម នៅចុងឆ្នាំ ២០១៥ អំពីថាមពលដែលពួកគេប្រើ។ គ្រួសារ ៩១% នៅពឹងផ្អែកលើថាមពលប្រពៃណី ជាពិសេសអុស។ នៅតំបន់ដែលមិនទាន់មានបណ្តាញអគ្គិសនី គ្រួសារ ៤៣% ប្រើអគ្គិសនីពីអាគុយ។ សូម្បីពេលមានអគ្គិសនី គ្រួសារនៅតែប្រើថាមពលច្រើនប្រភេទលាយគ្នា ហើយអគ្គិសនីមិនធ្វើឱ្យចំណូលកើនដោយស្វ័យប្រវត្តិទេ។",
+   "sum_en": "This study asked 970 households in Pursat and Kampong Cham in late 2015 about the energy they use. It found that 91% still relied on traditional fuels, above all firewood. In areas without the electricity grid, 43% used power from batteries. Even with electricity, families go on using several kinds of energy, and power does not automatically raise income.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.1007/s10668-021-01443-8"
+  },
+  {
+   "id": "imf-impacts-interest-rate-cap-financial-2021",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2021-04",
+   "title": "Impacts of Interest Rate Cap on Financial Inclusion in Cambodia",
+   "title_km": "ផលប៉ះពាល់នៃការកំណត់ពិដានអត្រាការប្រាក់ លើការទទួលបានសេវាហិរញ្ញវត្ថុនៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Dyna Heng",
+    "Serey Chea",
+    "Bomakara Heng"
+   ],
+   "publisher": "International Monetary Fund (IMF)",
+   "url": "https://doi.org/10.5089/9781513582634.001",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ឯកសារនេះពិនិត្យមើលអ្វីដែលកើតឡើង ក្រោយកម្ពុជាកំណត់ពិដានអត្រាការប្រាក់លើប្រាក់កម្ចីមីក្រូហិរញ្ញវត្ថុ។ កម្រៃសេវាផ្សេងៗលើកម្ចីថ្មីបានកើនឡើង ហើយចំនួនអ្នកខ្ចីពីគ្រឹះស្ថានមីក្រូហិរញ្ញវត្ថុបានថយចុះភ្លាមៗ។ គ្រឹះស្ថានទាំងនោះបានងាកទៅរកអ្នកខ្ចីប្រាក់ច្រើន ជាជាងអ្នកខ្ចីប្រាក់តិច។ ពីរឆ្នាំក្រោយមក ពួកគេចាប់ផ្តើមផ្តល់កម្ចីដល់មនុស្សទូលាយជាងមុនវិញ ដោយសារការទូទាត់តាមទូរសព្ទជួយកាត់បន្ថយចំណាយ។",
+   "sum_en": "This paper looks at what happened after Cambodia set a ceiling on interest rates for microfinance loans. Other fees on new loans went up, and the number of microfinance borrowers fell at once. Lenders turned to people who borrow larger amounts instead of small borrowers. Two years later they were lending to a wider group again, helped by the lower costs of mobile payments.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.5089/9781513582634.001"
+  },
+  {
+   "id": "jr-reducing-pesticides-increasing-crop-diversifica-2021",
+   "topic": "agriculture",
+   "level": "peer",
+   "date": "2021-03-21",
+   "title": "Reducing pesticides and increasing crop diversification offer ecological and economic benefits for farmers—A case study in Cambodian rice fields",
+   "title_km": "កាត់បន្ថយថ្នាំកសិកម្ម និងបង្កើនភាពចម្រុះនៃដំណាំ មានប្រយោជន៍ដល់ធម្មជាតិ និងសេដ្ឋកិច្ចកសិករ៖ ករណីសិក្សានៅវាលស្រែកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Cornelia Sattler",
+    "Julian Schrader",
+    "Rica Joy Flor",
+    "Makarakpakphea Keo",
+    "Sokunroth Chhun",
+    "Saban Choun",
+    "Buyung Asmara Ratna Hadi",
+    "Josef Settele"
+   ],
+   "publisher": "Agronomy, MDPI",
+   "url": "https://hdl.handle.net/10568/164309",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "អ្នកស្រាវជ្រាវបានសាកល្បងវាលស្រែបីបែបនៅកម្ពុជា៖ ប្រើថ្នាំកសិកម្ម មិនប្រើថ្នាំ និងមិនប្រើថ្នាំដោយដាំដំណាំផ្សេងនៅជុំវិញ។ ការមិនប្រើថ្នាំមិនបានធ្វើឱ្យទិន្នផលស្រូវថយចុះទេ។ វាលស្រែដែលមិនប្រើថ្នាំ មានសត្វល្អិតមានប្រយោជន៍ច្រើនជាងនៅរដូវវស្សា និងផ្តល់ប្រាក់ចំណេញធៀបនឹងចំណាយខ្ពស់ជាង។ ថ្នាំកសិកម្មទំនងជាមូលហេតុសំខាន់ ដែលធ្វើឱ្យសត្វល្អិតមានចំនួនតិច។",
+   "sum_en": "Researchers tested three kinds of rice field in Cambodia: with pesticides, without pesticides, and without pesticides but with other crops planted around the field. Rice yields did not fall when no pesticides were used. Fields without pesticides had more helpful insects in the wet season and gave a better return for the money spent. Pesticides were probably the main reason why insect numbers were low.",
+   "from": "abstract",
+   "checked": "2026-12-28"
+  },
+  {
    "id": "wb-developing-ecotourism-policy-note-2021",
    "topic": "environment",
    "level": "institution",
@@ -1880,6 +2761,35 @@
    "from": "abstract",
    "checked": "2026-12-25",
    "report_no": "169014"
+  },
+  {
+   "id": "jr-stunting-malnutrition-associated-with-severe-2021",
+   "topic": "people",
+   "level": "peer",
+   "date": "2021-01-20",
+   "title": "Stunting Malnutrition Associated with Severe Tooth Decay in Cambodian Toddlers",
+   "title_km": "ភាពក្រិនទាក់ទងនឹងធ្មេញពុកធ្ងន់ធ្ងរលើកុមារតូចនៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Eva Peris Renggli",
+    "Bathsheba J. Turton",
+    "Karen Sokal‐Gutierrez",
+    "Gabriela Hondru",
+    "Tepirou Chher",
+    "Sithan Hak",
+    "Etienne Poirot",
+    "Arnaud Laillou"
+   ],
+   "publisher": "Nutrients",
+   "url": "https://doi.org/10.3390/nu13020290",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះតាមដានកុមារអាយុក្រោម ២៤ ខែ ចំនួន ១ ៣០៧ នាក់ ក្នុងរយៈពេលមួយឆ្នាំ។ នៅពេលចាប់ផ្តើម កុមារ ១៤,៤% មានធ្មេញពុកធ្ងន់ធ្ងរ។ កុមារទាំងនេះប្រឈមនឹងការក្លាយជាក្រិន ជិតពីរដងនៃកុមារដទៃ។ ការសិក្សាបង្ហាញពីទំនាក់ទំនង ប៉ុន្តែមិនទាន់បញ្ជាក់ថា ធ្មេញពុកជាមូលហេតុផ្ទាល់ទេ។",
+   "sum_en": "This study followed 1,307 children under 24 months of age for one year. At the start, 14.4% of the children had severe tooth decay. Those children had nearly double the risk of becoming stunted, meaning too short for their age. The study shows a link, but does not prove that tooth decay is the direct cause.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.3390/nu13020290"
   },
   {
    "id": "jr-sustainable-water-management-angkor-2021",
@@ -1951,6 +2861,88 @@
    "report_no": "155058"
   },
   {
+   "id": "jr-estimating-hunting-prevalence-reliance-wild-2020",
+   "topic": "environment",
+   "level": "peer",
+   "date": "2020-10-23",
+   "title": "Estimating hunting prevalence and reliance on wild meat in Cambodia's Eastern Plains",
+   "title_km": "ការប៉ាន់ស្មានការបរបាញ់ និងការពឹងផ្អែកលើសាច់សត្វព្រៃ នៅវាលទំនាបភាគខាងកើតកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Harriet Ibbett",
+    "Aidan M. Keane",
+    "Andrew D. M. Dobson",
+    "Olly Griffin",
+    "Henry Travers",
+    "Eleanor Jane Milner‐Gulland"
+   ],
+   "publisher": "Oryx",
+   "url": "https://doi.org/10.1017/s0030605319001455",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះសួរគ្រួសារ ៧០៥ ដែលរស់នៅក្នុងដែនជម្រកសត្វព្រៃកែវសីមា។ ពេលសួរផ្ទាល់ គ្រួសារ ៩% ឆ្លើយថាខ្លួនបរបាញ់ ហើយ ២០% ដាក់អន្ទាក់ជុំវិញចម្ការ ដើម្បីការពារដំណាំ។ គ្រួសារ ៨៤% ធ្លាប់បរិភោគសាច់សត្វព្រៃ។ ប្រជាជនស្គាល់ច្បាប់អភិរក្ស ប៉ុន្តែដឹងតិចអំពីការពិន័យ ហើយការបរបាញ់ថយចុះភាគច្រើនដោយសារសត្វព្រៃនៅសល់តិច។",
+   "sum_en": "This study surveyed 705 households living in Keo Seima Wildlife Sanctuary. When asked directly, 9% of households said they hunt, and 20% set snares around farms to protect crops. Wild meat was eaten by 84% of households. People know the conservation rules but little about the penalties, and hunting has fallen mostly because fewer animals are left.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.1017/s0030605319001455"
+  },
+  {
+   "id": "jr-characterizing-measuring-tuberculosis-stigma-co-2020",
+   "topic": "people",
+   "level": "peer",
+   "date": "2020-09-16",
+   "title": "Characterizing and Measuring Tuberculosis Stigma in the Community: A Mixed-Methods Study in Cambodia",
+   "title_km": "ការមាក់ងាយចំពោះអ្នកជំងឺរបេងក្នុងសហគមន៍កម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Alvin Kuo Jing Teo",
+    "Rayner Kay Jin Tan",
+    "Caoimhe Smyth",
+    "Viorel Soltan",
+    "Sothearith Eng",
+    "Chetra Ork",
+    "Ngovlyly Sok",
+    "Sovannary Tuot",
+    "Li Yang Hsu",
+    "Siyan Yi"
+   ],
+   "publisher": "Open Forum Infectious Diseases",
+   "url": "https://doi.org/10.1093/ofid/ofaa422",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះសួរអ្នកជំងឺរបេង ៧៣០ នាក់ នៅឆ្នាំ ២០១៩ អំពីការមាក់ងាយ។ អ្នកជំងឺ ៥៦% មានអារម្មណ៍អៀនខ្មាស ឬបន្ទោសខ្លួនឯង ហើយ ៥១% យល់ថាសហគមន៍មាក់ងាយពួកគេ។ អ្នកខ្លះលាក់ជំងឺ ឬនៅឆ្ងាយពីអ្នកដទៃ។ អ្នកនិពន្ធស្នើឱ្យកម្មវិធីជំងឺរបេងជាតិ បញ្ចូលវិធីកាត់បន្ថយការមាក់ងាយ ដោយធ្វើការជាមួយសហគមន៍។",
+   "sum_en": "This study asked 730 people with tuberculosis in 2019 about stigma. Of them, 56% felt shame or blamed themselves, and 51% felt that the community looked down on them. Some hid their illness or kept away from others. The authors suggest that the national tuberculosis programme should include ways to reduce stigma, developed together with communities.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.1093/ofid/ofaa422"
+  },
+  {
+   "id": "cdri-competency-based-tvet-promise-reality-2020",
+   "topic": "education",
+   "level": "institution",
+   "date": "2020-08-28",
+   "title": "Competency-Based TVET in Cambodia: Promise and Reality",
+   "title_km": "ការបណ្តុះបណ្តាលវិជ្ជាជីវៈផ្អែកលើសមត្ថភាពនៅកម្ពុជា៖ ក្តីសង្ឃឹម និងការអនុវត្តជាក់ស្តែង",
+   "title_km_ours": true,
+   "authors": [
+    "Sathya Chea",
+    "Sopheak Song",
+    "Seyhakunthy Hun"
+   ],
+   "publisher": "Cambodia Development Resource Institute (CDRI)",
+   "url": "https://doi.org/10.64202/wp.124.202008",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សារបស់ CDRI នេះពិនិត្យការបណ្តុះបណ្តាលវិជ្ជាជីវៈបែបថ្មី ដែលផ្តោតលើជំនាញជាក់ស្តែង។ អ្នកស្រាវជ្រាវបានស្តាប់យោបល់ពីក្រុមបី រួមទាំងនាយកគ្រឹះស្ថានបណ្តុះបណ្តាល។ ពួកគេយល់ថា សិស្សរៀនបានល្អជាងថ្នាក់រៀនធម្មតា ព្រោះមានពេលអនុវត្តច្រើន និងបានចុះកម្មសិក្សានៅកន្លែងធ្វើការ។ ទោះយ៉ាងណា ការអនុវត្តនៅមានបញ្ហាប្រឈមជាច្រើន ដែលត្រូវការការដោះស្រាយពីគ្រប់ភាគី។",
+   "sum_en": "This CDRI study looks at a newer form of vocational training that centres on practical skills. The researchers heard from three groups of people, including directors of training institutes. They said that students learn better than in an ordinary classroom, because they have more time to practise and do internships at real workplaces. Even so, putting the system into practice still brings many challenges for everyone involved.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.64202/wp.124.202008"
+  },
+  {
    "id": "jr-reducing-malnutrition-modeling-exercise-2020",
    "topic": "people",
    "level": "peer",
@@ -1974,6 +2966,54 @@
    "from": "abstract",
    "checked": "2026-12-25",
    "doi": "10.1111/mcn.12770"
+  },
+  {
+   "id": "jr-rapidly-accelerating-deforestation-mekong-river-2020",
+   "topic": "environment",
+   "level": "peer",
+   "date": "2020-08-04",
+   "title": "Rapidly Accelerating Deforestation in Cambodia’s Mekong River Basin: A Comparative Analysis of Spatial Patterns and Drivers",
+   "title_km": "ការបាត់បង់ព្រៃឈើកាន់តែលឿន នៅអាងទន្លេមេគង្គកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Sapana Lohani",
+    "Thomas E. Dilts",
+    "Peter J. Weisberg",
+    "Sarah E. Null",
+    "Zeb S. Hogan"
+   ],
+   "publisher": "Water",
+   "url": "https://doi.org/10.3390/w12082191",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះប្រើរូបភាពផ្កាយរណបរយៈពេល ២៥ ឆ្នាំ ពីឆ្នាំ ១៩៩៣ ដល់ ២០១៧ នៅកម្ពុជា និងតំបន់ជាប់ព្រំដែនឡាវ និងវៀតណាម។ ព្រៃដើមជិត ១៩% បានបាត់បង់ ហើយនៅតំបន់ទំនាបលិចទឹក ការបាត់បង់ខ្ពស់ដល់ ៣១%។ ការបាត់បង់កើនលឿន សូម្បីនៅតំបន់ការពារ និងព្រៃសហគមន៍។ អ្នកនិពន្ធបង្ហាញកន្លែងដែលប្រឈមខ្ពស់ ដើម្បីជួយផែនការអភិរក្ស។",
+   "sum_en": "This study uses 25 years of satellite images, from 1993 to 2017, of Cambodia and nearby parts of Laos and Vietnam. Almost 19% of primary forest was lost, and in the floodplain the loss reached 31%. The loss is speeding up, even in protected areas and community forests. The authors show which places are most at risk, to help conservation planning.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.3390/w12082191"
+  },
+  {
+   "id": "imf-socio-economic-spillovers-from-special-2020",
+   "topic": "economy",
+   "level": "institution",
+   "date": "2020-08",
+   "title": "Socio-Economic Spillovers from Special Economic Zones: Evidence from Cambodia",
+   "title_km": "ផលប៉ះពាល់សេដ្ឋកិច្ច និងសង្គម ពីតំបន់សេដ្ឋកិច្ចពិសេស៖ ភស្តុតាងពីកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Mariya Brussevich"
+   ],
+   "publisher": "International Monetary Fund (IMF)",
+   "url": "https://doi.org/10.5089/9781513554457.001",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះពិនិត្យផលប៉ះពាល់នៃតំបន់សេដ្ឋកិច្ចពិសេស ដែលកម្ពុជាចាប់ផ្តើមបង្កើតនៅឆ្នាំ ២០០៥។ អ្នកនិពន្ធប្រៀបធៀបស្រុកដែលមានតំបន់ទាំងនេះ ជាមួយស្រុកជិតខាង និងស្រុកដែលនឹងមាននៅពេលក្រោយ។ តំបន់ទាំងនេះផ្តល់ប្រយោជន៍ច្រើនជាងគេដល់កម្មការិនី ហើយវិសមភាពចំណូលក្នុងស្រុកបានថយចុះ។ ប៉ុន្តែតម្លៃដីមាននិន្នាការឡើងថ្លៃ ខណៈប្រាក់ឈ្នួលស្ទើរតែមិនខុសពីស្រុកដទៃ។",
+   "sum_en": "This study examines the effects of the special economic zones that Cambodia began to set up in 2005. The author compares districts that have a zone with neighbouring districts and with districts that got one later. The zones helped women workers most, and income inequality in those districts fell. But land prices tended to rise, while wages stayed about the same as elsewhere.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.5089/9781513554457.001"
   },
   {
    "id": "wb-enabling-ecotourism-development-2020",
@@ -2042,6 +3082,30 @@
    "report_no": "151345"
   },
   {
+   "id": "jr-sustainable-community-based-tourism-tourists-2020",
+   "topic": "culture",
+   "level": "peer",
+   "date": "2020-06-29",
+   "title": "Sustainable Community-Based Tourism in Cambodia and Tourists’ Willingness to Pay",
+   "title_km": "ទេសចរណ៍សហគមន៍ប្រកបដោយចីរភាពនៅកម្ពុជា និងឆន្ទៈចំណាយរបស់ភ្ញៀវ",
+   "title_km_ours": true,
+   "authors": [
+    "Sabine Müller",
+    "Lukas Huck",
+    "Jitka Markova"
+   ],
+   "publisher": "Advances in Southeast Asian Studies",
+   "url": "https://doi.org/10.14764/10.aseas-0030",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ទេសចរណ៍សហគមន៍ត្រូវបានគេមើលឃើញថា ជាវិធីមួយកាត់បន្ថយភាពក្រីក្រ ប៉ុន្តែសហគមន៍ជាច្រើនពិបាករកចំណូលឱ្យគ្រប់គ្រាន់។ អ្នកនិពន្ធយល់ថា មូលហេតុញឹកញាប់គឺខ្វះជំនាញគ្រប់គ្រង និងមិនដឹងថាត្រូវកំណត់តម្លៃប៉ុន្មាន។ ការសិក្សាឃើញថា ជនបរទេសដែលរស់នៅកម្ពុជា សុខចិត្តចំណាយច្រើនជាងភ្ញៀវអន្តរជាតិ។ ដូច្នេះ សហគមន៍គួរយកចិត្តទុកដាក់លើភ្ញៀវក្នុងស្រុក និងជនបរទេសរស់នៅកម្ពុជាផង។",
+   "sum_en": "Community-based tourism is seen as a way to reduce poverty, but many communities find it hard to earn enough. The authors say this is often due to a lack of management skills and of knowledge about pricing. The study finds that foreigners who live in Cambodia are willing to pay more than international tourists. Communities should therefore also pay attention to local visitors and to foreign residents.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.14764/10.aseas-0030"
+  },
+  {
    "id": "wb-analyzing-flooding-impacts-rural-2020",
    "topic": "infra",
    "level": "institution",
@@ -2064,6 +3128,30 @@
    "report_no": "WPS9262"
   },
   {
+   "id": "jr-tradition-fermentation-science-prohok-ethnic-2020",
+   "topic": "culture",
+   "level": "peer",
+   "date": "2020-05-06",
+   "title": "Tradition and Fermentation Science of prohok, an ethnic fermented fish product of Cambodia",
+   "title_km": "ប្រហុក៖ ប្រពៃណី និងវិទ្យាសាស្ត្រនៃការផ្អាប់ត្រីរបស់កម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Karen LeGrand",
+    "Borarin Buntong",
+    "Glenn M. Young"
+   ],
+   "publisher": "Journal of Ethnic Foods",
+   "url": "https://doi.org/10.1186/s42779-019-0027-1",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ប្រហុកជាគ្រឿងផ្សំសំខាន់បំផុតមួយនៃម្ហូបខ្មែរ។ អត្ថបទនេះរៀបរាប់អំពីប្រវត្តិ របៀបធ្វើ និងការប្រើប្រហុកក្នុងម្ហូបផ្សេងៗ។ ការទុកត្រីតាមវិធីនេះកើតចេញពីរបបទឹកពិសេសរបស់កម្ពុជា ហើយមានឥទ្ធិពលលើអត្តសញ្ញាណ និងសេដ្ឋកិច្ចគ្រួសារ។ អ្នកនិពន្ធក៏ពន្យល់អំពីមីក្រុប និងគីមីវិទ្យាដែលធ្វើឱ្យប្រហុកមានរសជាតិ និងក្លិន។",
+   "sum_en": "Prohok, a fermented fish, is one of the most important ingredients of Khmer cooking. This article describes its history, how it is made and how it is used in different dishes. Keeping fish in this way grew out of Cambodia’s special water cycle and has shaped identity and household income. The authors also explain the microbes and chemistry that give prohok its taste and smell.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.1186/s42779-019-0027-1"
+  },
+  {
    "id": "wb-economic-update-time-covid-2020",
    "topic": "economy",
    "level": "institution",
@@ -2084,6 +3172,29 @@
    "from": "abstract",
    "checked": "2026-12-25",
    "report_no": "148887"
+  },
+  {
+   "id": "jr-new-generation-schools-reform-2020",
+   "topic": "education",
+   "level": "peer",
+   "date": "2020-03-24",
+   "title": "Cambodia’s New Generation Schools Reform",
+   "title_km": "កំណែទម្រង់សាលារៀនជំនាន់ថ្មីរបស់កម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Melissa Donaher",
+    "Nuoya Wu"
+   ],
+   "publisher": "Springer, SpringerBriefs in Education",
+   "url": "https://doi.org/10.1007/978-981-15-2137-9_6",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ជំពូកនេះរៀបរាប់អំពីកំណែទម្រង់សាលារៀនជំនាន់ថ្មី ដែលចាប់ផ្តើមនៅឆ្នាំ ២០១៥។ នៅឆ្នាំ ២០១៨ មានសាលា ១០ កន្លែង និងសិស្សជាង ៤ ០០០ នាក់។ សាលាទាំងនេះមានសិទ្ធិសម្រេចចិត្តច្រើនជាងមុន លើកម្មវិធីសិក្សា និងធនធាន ប៉ុន្តែត្រូវទទួលខុសត្រូវលើគុណភាពបង្រៀន។ ការបង្រៀនផ្តោតលើវិទ្យាសាស្ត្រ បច្ចេកវិទ្យា និងការគិតស៊ីជម្រៅ ហើយគ្រូទទួលការបណ្តុះបណ្តាលជាប់លាប់។",
+   "sum_en": "This chapter describes the New Generation Schools reform, which began in 2015. In 2018 there were 10 schools with more than 4,000 students. The schools have more freedom over lessons and resources, but must answer for the quality of teaching. They focus on science, technology and critical thinking, and teachers receive continuous training.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.1007/978-981-15-2137-9_6"
   },
   {
    "id": "jr-direct-indirect-land-use-2020",
@@ -2109,6 +3220,33 @@
    "from": "abstract",
    "checked": "2026-12-25",
    "doi": "10.1088/1748-9326/ab6397"
+  },
+  {
+   "id": "jr-expanding-social-health-protection-assessment-2020",
+   "topic": "people",
+   "level": "peer",
+   "date": "2020-01-01",
+   "title": "Expanding social health protection in Cambodia: An assessment of the current coverage potential and gaps, and social equity considerations",
+   "title_km": "ការពង្រីកការគាំពារសុខភាពសង្គមនៅកម្ពុជា៖ ការគ្របដណ្តប់ ចន្លោះខ្វះខាត និងសមធម៌",
+   "title_km_ours": true,
+   "authors": [
+    "Robert John Kolesar",
+    "Sambo Pheakdey",
+    "Bart Jacobs",
+    "Narith Chân",
+    "Samedy Yok",
+    "Martine Audibert"
+   ],
+   "publisher": "International Social Security Review",
+   "url": "https://doi.org/10.1111/issr.12227",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះវាយតម្លៃថា អ្នកណាមានការគាំពារសុខភាពសង្គម និងអ្នកណានៅមិនទាន់មាន។ នៅពេលសិក្សា ប្រជាជនជាង ៥៣% គ្មានប្រព័ន្ធគាំពារណាមួយទេ ជាពិសេសអ្នកធ្វើការក្រៅប្រព័ន្ធ។ អ្នកមានចំណូលទាបចំណាយលើការព្យាបាលច្រើនពេក បើធៀបនឹងចំណូល។ អ្នកនិពន្ធស្នើថា ក្រុមងាយរងគ្រោះមិនគួរត្រូវបង់ភាគទានទេ។",
+   "sum_en": "This study assesses who has social health protection in Cambodia and who does not. At the time, over 53% of people had no scheme to cover them, especially informal workers. People on low incomes spent too large a share of what they earn on health care. The authors recommend that vulnerable groups should not have to pay contributions.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.1111/issr.12227"
   },
   {
    "id": "census-2019",
@@ -2156,6 +3294,30 @@
    "from": "abstract",
    "checked": "2026-12-25",
    "report_no": "WPS9070"
+  },
+  {
+   "id": "jr-effects-agricultural-cooperatives-smallholder-l-2019",
+   "topic": "agriculture",
+   "level": "peer",
+   "date": "2019-11-04",
+   "title": "The effects of agricultural cooperatives on smallholder livelihoods and agricultural performance in Cambodia",
+   "title_km": "ឥទ្ធិពលនៃសហគមន៍កសិកម្ម លើជីវភាពកសិករខ្នាតតូច និងលទ្ធផលកសិកម្មនៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Eric Ofori",
+    "Gabriel S. Sampson",
+    "Jessie L. Vipham"
+   ],
+   "publisher": "Natural Resources Forum",
+   "url": "https://doi.org/10.1111/1477-8947.12180",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះពិនិត្យថា ការចូលជាសមាជិកសហគមន៍កសិកម្មដាំបន្លែ ជួយកសិករខ្នាតតូចបានអ្វីខ្លះ។ រហូតដល់ពេលសិក្សា សមាជិកភាពមិនទាន់បង្កើនចំណូលកសិកម្មទេ។ ប៉ុន្តែវាជួយឱ្យកសិករទទួលបានបច្ចេកវិទ្យា ឥណទាន និងការបណ្តុះបណ្តាលងាយជាងមុន។ ការដាំបន្លែ ជាផ្នែកមួយនៃការដាំដំណាំចម្រុះ អាចបន្ថែមចំណូលដល់កសិករ។",
+   "sum_en": "This study asks what small farmers gain from joining a vegetable cooperative. Up to the time of the study, membership had not raised farm income. But it made it easier to get technology, credit and training. Growing vegetables as part of a mix of crops can add to a farm’s income.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.1111/1477-8947.12180"
   },
   {
    "id": "wb-economic-update-upgrading-global-2019",
@@ -2230,6 +3392,28 @@
    "doi": "10.1093/heapol/czz006"
   },
   {
+   "id": "adb-transport-sector-assessment-strategy-road-2019",
+   "topic": "infra",
+   "level": "institution",
+   "date": "2019-10",
+   "title": "Cambodia Transport Sector Assessment, Strategy, and Road Map",
+   "title_km": "វិស័យដឹកជញ្ជូនកម្ពុជា៖ ការវាយតម្លៃ យុទ្ធសាស្ត្រ និងផែនទីបង្ហាញផ្លូវ",
+   "title_km_ours": true,
+   "authors": [
+    "Asian Development Bank"
+   ],
+   "publisher": "Asian Development Bank (ADB)",
+   "url": "https://www.adb.org/documents/cambodia-transport-sector-assessment-strategy-road-map",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ឯកសាររបស់ធនាគារអភិវឌ្ឍន៍អាស៊ី (ADB) នេះ ពិនិត្យវិស័យដឹកជញ្ជូនកម្ពុជា ដោយផ្តោតលើផ្លូវថ្នល់ ផ្លូវដែក និងការដឹកជញ្ជូនក្នុងទីក្រុង។ វិស័យនេះជួយដល់កសិកម្ម ទេសចរណ៍ រោងចក្រ និងសំណង់។ របាយការណ៍រៀបរាប់អំពីឧបសគ្គសំខាន់ៗ ផែនការរបស់រដ្ឋាភិបាល និងការគាំទ្រពីដៃគូអភិវឌ្ឍន៍។ គោលបំណងគឺជួយកំណត់អាទិភាពសម្រាប់ការសហការនៅពេលខាងមុខ។",
+   "sum_en": "This Asian Development Bank (ADB) paper examines Cambodia’s transport sector, with a focus on roads, railways and city transport. The sector supports farming, tourism, factories and construction. The report describes the main obstacles, the government’s plans and the help from development partners. Its purpose is to help set priorities for future cooperation.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.22617/tcs190449-2"
+  },
+  {
    "id": "wb-dollarization-dilemma-price-stability-2019",
    "topic": "economy",
    "level": "institution",
@@ -2250,6 +3434,78 @@
    "from": "abstract",
    "checked": "2026-12-25",
    "report_no": "WPS8893"
+  },
+  {
+   "id": "who-national-health-accounts-2012-2016-2019",
+   "topic": "people",
+   "level": "institution",
+   "date": "2019-06-06",
+   "title": "Cambodia national health accounts (2012-2016) : health expenditure report",
+   "title_km": "គណនេយ្យសុខាភិបាលជាតិកម្ពុជា ២០១២–២០១៦៖ របាយការណ៍ចំណាយលើសុខភាព",
+   "title_km_ours": true,
+   "authors": [
+    "World Health Organization (WHO)"
+   ],
+   "publisher": "World Health Organization (WHO)",
+   "url": "https://iris.who.int/handle/10665.1/14362",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "របាយការណ៍នេះបង្ហាញថា ប្រាក់ចំណាយលើសុខភាពនៅកម្ពុជាមកពីណា និងប្រើលើអ្វី ពីឆ្នាំ ២០១២ ដល់ ២០១៦។ នៅឆ្នាំ ២០១៦ ការចំណាយសរុបមាន ១ ២០៧ លានដុល្លារ ហើយរដ្ឋាភិបាលចំណាយ ២២% នៃចំនួននេះ។ ប្រជាជនចេញថ្លៃដោយផ្ទាល់ពីហោប៉ៅប្រហែល ៦០%។ ចំណាយលើការបង្ការជំងឺមានត្រឹម ១០% ហើយភាគច្រើនមកពីម្ចាស់ជំនួយ។",
+   "sum_en": "This report shows where money for health in Cambodia came from and what it was spent on, from 2012 to 2016. In 2016 total spending was 1,207 million US dollars, and the government paid 22% of it. People paid about 60% directly out of their own pockets. Only 10% went to preventing disease, and most of that came from donors.",
+   "from": "abstract",
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "jr-developing-sustainable-city-indicators-through-2019",
+   "topic": "infra",
+   "level": "peer",
+   "date": "2019-06-05",
+   "title": "Developing Sustainable City Indicators for Cambodia through Delphi Processes of Panel Surveys",
+   "title_km": "ការបង្កើតសូចនាករទីក្រុងនិរន្តរភាពសម្រាប់កម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Puthearath Chan",
+    "Myeong-Hun Lee"
+   ],
+   "publisher": "Sustainability",
+   "url": "https://doi.org/10.3390/su11113166",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "កម្ពុជាមិនទាន់មានសូចនាករសម្រាប់វាស់ថា ទីក្រុងមួយមាននិរន្តរភាពកម្រិតណាទេ។ អ្នកស្រាវជ្រាវបានសួរអ្នកជំនាញចំនួនបីជុំ ហើយជ្រើសរើសសូចនាករពី ៦៩ មកត្រឹម ៣២ ដែលគ្រប់គ្នាឯកភាព។ សូចនាករ ៩ ក្នុងចំណោមគោលដៅទីក្រុងរបស់អង្គការសហប្រជាជាតិ សមស្របសម្រាប់កម្ពុជា។ បញ្ជីនេះអាចជួយកែលម្អសូចនាករទីក្រុងស្អាត និងបៃតងដែលមានស្រាប់។",
+   "sum_en": "Cambodia did not yet have indicators to measure how sustainable a city is. The researchers questioned experts in three rounds and reduced 69 possible indicators to 32 on which all agreed. Nine indicators from the United Nations goal for cities suit Cambodia. The list can help to improve the existing indicators for clean and green cities.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.3390/su11113166"
+  },
+  {
+   "id": "jr-temple-occupation-tempo-collapse-at-2019",
+   "topic": "culture",
+   "level": "peer",
+   "date": "2019-06-03",
+   "title": "Temple occupation and the tempo of collapse at Angkor Wat, Cambodia",
+   "title_km": "ការរស់នៅក្នុងបរិវេណអង្គរវត្ត និងដំណើរធ្លាក់ចុះនៃអាណាចក្រ",
+   "title_km_ours": true,
+   "authors": [
+    "Alison K. Carter",
+    "Miriam T. Stark",
+    "Seth Quintus",
+    "Yijie Zhuang",
+    "Hong Wang",
+    "Piphal Heng",
+    "Rachna Chhay"
+   ],
+   "publisher": "Proceedings of the National Academy of Sciences",
+   "url": "https://doi.org/10.1073/pnas.1821879116",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "អ្នកបុរាណវិទ្យាបានជីកកកាយក្នុងបរិវេណអង្គរវត្ត ហើយវាស់អាយុវត្ថុដោយវិធីកាបូន។ មនុស្សបានរស់នៅទីនោះពីសតវត្សទី ១១ ដល់ទី ១៣ រួចមានការផ្អាកមួយរយៈ។ ទីនោះត្រូវបានប្រើឡើងវិញ ពីចុងសតវត្សទី ១៤ ឬដើមសតវត្សទី ១៥ រហូតដល់សតវត្សទី ១៧ ឬ ១៨។ ដូច្នេះ អង្គរវត្តមិនដែលត្រូវបានបោះបង់ចោលទាំងស្រុងទេ ហើយការធ្លាក់ចុះនៃអាណាចក្រកើតឡើងយឺតៗ។",
+   "sum_en": "Archaeologists excavated inside the enclosure of Angkor Wat and dated what they found with the carbon method. People lived there from the 11th to the 13th century, and then there was a gap. The place was used again from the late 14th or early 15th century until the 17th or 18th century. Angkor Wat was therefore never completely abandoned, and the empire’s decline was slow.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.1073/pnas.1821879116"
   },
   {
    "id": "wb-improving-effectiveness-public-finance-2019",
@@ -2296,6 +3552,51 @@
    "report_no": "146571"
   },
   {
+   "id": "jr-exam-cheating-among-students-when-2019",
+   "topic": "education",
+   "level": "peer",
+   "date": "2019-05-24",
+   "title": "Exam cheating among Cambodian students: when, how, and why it happens",
+   "title_km": "ការលួចចម្លងពេលប្រឡងរបស់សិស្សកម្ពុជា៖ ពេលណា យ៉ាងណា និងហេតុអ្វី",
+   "title_km_ours": true,
+   "authors": [
+    "Mitsuko Maeda"
+   ],
+   "publisher": "Compare: A Journal of Comparative and International Education",
+   "url": "https://doi.org/10.1080/03057925.2019.1613344",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះសម្ភាសនិស្សិត ១៩ នាក់ អំពីការលួចចម្លងពេលប្រឡង ក្នុងជីវិតសិក្សារបស់ពួកគេ។ ការលួចចម្លងកើតឡើងច្រើនជាងគេនៅមធ្យមសិក្សា ប៉ុន្តែបទពិសោធន៍របស់និស្សិតម្នាក់ៗខុសគ្នា។ កម្មវិធីសិក្សា ឥរិយាបថឪពុកម្តាយ មិត្តភក្តិ និងវិធានសាលា សុទ្ធតែមានឥទ្ធិពល។ កត្តាសំខាន់ជាងគេគឺ ទំនាក់ទំនងរវាងសិស្ស និងគ្រូ។",
+   "sum_en": "This study interviewed 19 university students about cheating in exams during their school years. Cheating was most common in secondary school, but each student’s experience was different. The curriculum, parents’ attitudes, friends and school rules all played a part. The most important factor was the relationship between students and teachers.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.1080/03057925.2019.1613344"
+  },
+  {
+   "id": "jr-consumers-preferences-rice-attributes-choice-2019",
+   "topic": "agriculture",
+   "level": "peer",
+   "date": "2019-05-15",
+   "title": "Consumers’ preferences for rice attributes in Cambodia: a choice modeling approach",
+   "title_km": "អ្វីដែលអ្នកប្រើប្រាស់កម្ពុជាចូលចិត្តលើអង្ករ៖ ការវិភាគតាមម៉ូដែលជម្រើស",
+   "title_km_ours": true,
+   "authors": [
+    "S. Bairagi",
+    "Samarendu Mohanty",
+    "M.C. Custodio"
+   ],
+   "publisher": "British Food Journal, Emerald",
+   "url": "https://hdl.handle.net/10568/102368",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះសួរអ្នកប្រើប្រាស់ ៣៥០ នាក់ នៅទីក្រុងពីរក្នុងប្រទេសកម្ពុជា ថាពួកគេចូលចិត្តអង្ករបែបណា។ ភាពទន់នៃបាយជាចំណុចដែលពួកគេឱ្យតម្លៃខ្ពស់ជាងគេ បន្ទាប់មកគឺរសជាតិ និងក្លិន។ ទីកន្លែងរស់នៅ ជីវភាព ទំហំគ្រួសារ និងកម្រិតអប់រំ ក៏មានឥទ្ធិពលលើការបរិភោគបាយដែរ។",
+   "sum_en": "This study asked 350 consumers in two Cambodian cities what kind of rice they prefer. Softness matters most to them, followed by taste and then aroma. Where people live, their economic situation, family size and education also influence how they eat rice.",
+   "from": "abstract",
+   "checked": "2026-12-28"
+  },
+  {
    "id": "wb-impact-minimum-wage-hikes-2019",
    "topic": "economy",
    "level": "institution",
@@ -2338,6 +3639,55 @@
    "from": "abstract",
    "checked": "2026-12-25",
    "report_no": "173161"
+  },
+  {
+   "id": "jr-assessment-public-private-partnership-municipal-2019",
+   "topic": "environment",
+   "level": "peer",
+   "date": "2019-02-26",
+   "title": "Assessment of Public–Private Partnership in Municipal Solid Waste Management in Phnom Penh, Cambodia",
+   "title_km": "ការវាយតម្លៃភាពជាដៃគូរវាងរដ្ឋ និងឯកជន ក្នុងការគ្រប់គ្រងសំរាមនៅភ្នំពេញ",
+   "title_km_ours": true,
+   "authors": [
+    "Vin Spoann",
+    "Takeshi Fujiwara",
+    "Bandith Seng",
+    "Lay Chanthy",
+    "Yim Mongtoeun"
+   ],
+   "publisher": "Sustainability",
+   "url": "https://doi.org/10.3390/su11051228",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះពិនិត្យការប្រមូលសំរាមនៅភ្នំពេញ ក្នុងពេលដែលសេវានេះធ្វើដោយក្រុមហ៊ុនឯកជនក្រោមកិច្ចសន្យារយៈពេលវែង។ បរិមាណសំរាមកើនឡើងជាមួយចំនួនប្រជាជន ខណៈអាជ្ញាធរមានសមត្ថភាពគ្រប់គ្រងនៅមានកម្រិត។ អ្នកនិពន្ធយល់ថា កិច្ចសន្យារយៈពេលវែងអាចធ្វើឱ្យបញ្ហាកាន់តែអាក្រក់។ ពួកគេស្នើឱ្យមានការដេញថ្លៃប្រកួតប្រជែង តម្លាភាព និងការកែលម្អច្បាប់។",
+   "sum_en": "This study examines waste collection in Phnom Penh at the time when one private company did the work under a long contract. The amount of waste grew with the population, while the authorities had limited capacity to manage it. The authors think that the long contract may have made the situation worse. They recommend competitive bidding, openness about money and better rules.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.3390/su11051228"
+  },
+  {
+   "id": "jr-determinants-impacts-financial-literacy-viet-2019",
+   "topic": "economy",
+   "level": "peer",
+   "date": "2019-01-24",
+   "title": "Determinants and Impacts of Financial Literacy in Cambodia and Viet Nam",
+   "title_km": "កត្តាកំណត់ និងផលប៉ះពាល់នៃចំណេះដឹងហិរញ្ញវត្ថុ នៅកម្ពុជា និងវៀតណាម",
+   "title_km_ours": true,
+   "authors": [
+    "Peter Morgan",
+    "Long Q. Trinh"
+   ],
+   "publisher": "Journal of risk and financial management",
+   "url": "https://doi.org/10.3390/jrfm12010019",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះវាស់ស្ទង់ចំណេះដឹងហិរញ្ញវត្ថុរបស់ប្រជាជននៅកម្ពុជា និងវៀតណាម ដោយប្រើកម្រងសំណួរស្តង់ដារអន្តរជាតិ។ កម្រិតអប់រំ ចំណូល អាយុ និងមុខរបរ ជាកត្តាសំខាន់ដែលធ្វើឱ្យចំណេះដឹងនេះខុសគ្នា។ អ្នកដែលមានចំណេះដឹងហិរញ្ញវត្ថុល្អជាង ច្រើនតែសន្សំប្រាក់ និងប្រើសេវាហិរញ្ញវត្ថុផ្លូវការច្រើនជាង។",
+   "sum_en": "This study measures how well people in Cambodia and Vietnam understand money matters, using an international standard survey. Education, income, age and occupation explain most of the differences. People with better financial knowledge are more likely to save and to use formal financial services.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.3390/jrfm12010019"
   },
   {
    "id": "jr-flood-hazard-mapping-assessment-2019",
@@ -2499,6 +3849,106 @@
    "from": "abstract",
    "checked": "2026-12-25",
    "report_no": "136674"
+  },
+  {
+   "id": "adb-fiscal-decentralization-reform-progress-over-2018",
+   "topic": "governance",
+   "level": "institution",
+   "date": "2018-12",
+   "title": "Fiscal Decentralization Reform in Cambodia: Progress over the Past Decade and Opportunities",
+   "title_km": "កំណែទម្រង់វិមជ្ឈការហិរញ្ញវត្ថុនៅកម្ពុជា៖ វឌ្ឍនភាពក្នុងទសវត្សរ៍កន្លងមក និងឱកាស",
+   "title_km_ours": true,
+   "authors": [
+    "Asian Development Bank"
+   ],
+   "publisher": "Asian Development Bank (ADB)",
+   "url": "https://www.adb.org/publications/fiscal-decentralization-program-cambodia",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "របាយការណ៍ ADB នេះពិនិត្យថា កម្ពុជាបានផ្ទេរធនធានហិរញ្ញវត្ថុទៅរដ្ឋបាលថ្នាក់ក្រោមជាតិដល់កម្រិតណា តាំងពីច្បាប់រៀបចំអង្គការឆ្នាំ ២០០៨។ កម្ពុជាបានបង្កើតគ្រោងសម្រាប់ការផ្ទេរថវិកាពីថ្នាក់ជាតិ។ មូលនិធិវិនិយោគថ្នាក់ក្រោមជាតិ ជាផ្នែកថ្មីមួយ ហើយ ADB បានជួយរៀបចំ និងផ្តល់ទុនដំបូង។ របាយការណ៍ចេញនៅឆ្នាំ ២០១៨ ដូច្នេះស្ថានភាពបច្ចុប្បន្នអាចខុសគ្នា។",
+   "sum_en": "This ADB report looks at how far Cambodia has moved financial resources to subnational administrations since the Organic Law of 2008. Cambodia has built the framework for transfers from the national budget. A newer part is the Subnational Investment Fund, which ADB helped to design and gave its first capital. The report came out in 2018, so the situation today may be different.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.22617/tcs189247"
+  },
+  {
+   "id": "jr-traffic-problems-southeast-asia-featuring-2018",
+   "topic": "infra",
+   "level": "peer",
+   "date": "2018-11-26",
+   "title": "Traffic problems in Southeast Asia featuring the case of Cambodia's traffic accidents involving motorcycles",
+   "title_km": "បញ្ហាចរាចរណ៍នៅអាស៊ីអាគ្នេយ៍៖ ករណីគ្រោះថ្នាក់ម៉ូតូនៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Yuto Kitamura",
+    "Makiko Hayashi",
+    "Eriko Yagi"
+   ],
+   "publisher": "IATSS Research",
+   "url": "https://doi.org/10.1016/j.iatssr.2018.11.001",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "អត្ថបទនេះពិនិត្យបញ្ហាចរាចរណ៍នៅអាស៊ីអាគ្នេយ៍ ដោយយកគ្រោះថ្នាក់ម៉ូតូនៅកម្ពុជាជាឧទាហរណ៍។ គេប៉ាន់ស្មានថា ៧០% នៃគ្រោះថ្នាក់នៅថៃ កម្ពុជា និងឡាវ ទាក់ទងនឹងម៉ូតូ និងយានយន្តកង់បី។ នៅកម្ពុជា ការបើកបរលឿនរបស់យុវជនជាមូលហេតុចម្បងនៃការស្លាប់។ ផ្លូវល្អជាងមុនធ្វើឱ្យមនុស្សបើកបរលឿន ខណៈច្បាប់ និងការយល់ដឹងអំពីសុវត្ថិភាពនៅមានកម្រិត។",
+   "sum_en": "This article reviews traffic problems in South-East Asia, with motorcycle accidents in Cambodia as the example. It is said that 70% of accidents in Thailand, Cambodia and Laos involve motorcycles and three-wheelers. In Cambodia, speeding by young people is the main cause of road deaths. Better roads let people drive faster, while the law and awareness of safety have lagged behind.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.1016/j.iatssr.2018.11.001"
+  },
+  {
+   "id": "jr-standard-living-disability-2018",
+   "topic": "people",
+   "level": "peer",
+   "date": "2018-10-19",
+   "title": "Standard of Living and Disability in Cambodia",
+   "title_km": "កម្រិតជីវភាព និងពិការភាពនៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Michael Palmer",
+    "Jenny Williams",
+    "Barbara McPake"
+   ],
+   "publisher": "The Journal of Development Studies",
+   "url": "https://doi.org/10.1080/00220388.2018.1528349",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះប៉ាន់ស្មានចំណាយបន្ថែមរបស់គ្រួសារដែលមានសមាជិកពិការ។ ចំណាយបន្ថែមនេះស្មើនឹង ១៩% នៃការចំណាយប្រចាំខែរបស់គ្រួសារ។ បើគិតបញ្ចូលចំណាយនេះ អត្រាក្រីក្រក្នុងចំណោមគ្រួសារទាំងនេះកើនឡើងទ្វេដង។ ដូច្នេះ ស្ថិតិភាពក្រីក្រធម្មតា អាចមើលមិនឃើញការលំបាកពិតរបស់គ្រួសារដែលមានជនពិការ។",
+   "sum_en": "This study estimates the extra costs of households that have a member with a disability. These costs equal 19% of a household’s monthly spending. When they are counted, the poverty rate among these households doubles. Ordinary poverty figures may therefore miss the real hardship of families with disabled members.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.1080/00220388.2018.1528349"
+  },
+  {
+   "id": "jr-demise-angkor-systemic-vulnerability-urban-2018",
+   "topic": "culture",
+   "level": "peer",
+   "date": "2018-10-05",
+   "title": "The demise of Angkor: Systemic vulnerability of urban infrastructure to climatic variations",
+   "title_km": "ការដួលរលំនៃអង្គរ៖ ភាពងាយរងគ្រោះនៃប្រព័ន្ធទឹករបស់ទីក្រុង ចំពោះការប្រែប្រួលអាកាសធាតុ",
+   "title_km_ours": true,
+   "authors": [
+    "Dan Penny",
+    "Cameron Zachreson",
+    "Roland J. Fletcher",
+    "David L. Lau",
+    "Joseph T. Lizier",
+    "Nicholas Fischer",
+    "Damian H. Evans",
+    "Christophe Pottier",
+    "Mikhail Prokopenko"
+   ],
+   "publisher": "Science Advances",
+   "url": "https://doi.org/10.1126/sciadv.aau4029",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "អ្នកស្រាវជ្រាវបានបំប្លែងទិន្នន័យបុរាណវិទ្យានៃទីក្រុងអង្គរ ទៅជាម៉ូដែលកុំព្យូទ័រ ដើម្បីសិក្សាបណ្តាញប្រឡាយ និងអាងទឹក។ ម៉ូដែលបង្ហាញថា ទឹកជំនន់ខ្លាំងអាចធ្វើឱ្យខូចមួយកន្លែង រួចរាលដាលដល់កន្លែងផ្សេងទៀត។ លទ្ធផលនេះគាំទ្រសម្មតិកម្មថា ភាពងាយរងគ្រោះនៃប្រព័ន្ធទឹក រួមជាមួយអាកាសធាតុប្រែប្រួលភ្លាមៗ បានរួមចំណែកដល់ការធ្លាក់ចុះនៃទីក្រុង។ ទីក្រុងសព្វថ្ងៃក៏អាចជួបបញ្ហាស្រដៀងគ្នាដែរ។",
+   "sum_en": "Researchers turned archaeological data on the city of Angkor into a computer model of its canals and reservoirs. The model shows that heavy floods could damage one part and then spread the damage to others. The result supports the idea that a fragile water system, together with sudden changes in climate, contributed to the city’s decline. Modern cities may face similar problems.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.1126/sciadv.aau4029"
   },
   {
    "id": "wb-investing-logistics-sustainable-economic-2018",
@@ -2727,6 +4177,162 @@
    "report_no": "124490"
   },
   {
+   "id": "imf-tax-incentives-2018",
+   "topic": "governance",
+   "level": "institution",
+   "date": "2018-03",
+   "title": "Tax Incentives in Cambodia",
+   "title_km": "ការលើកទឹកចិត្តផ្នែកពន្ធសម្រាប់អ្នកវិនិយោគនៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Manuk Ghazanchyan",
+    "Alexander Klemm",
+    "Yong Sarah Zhou"
+   ],
+   "publisher": "International Monetary Fund (IMF)",
+   "url": "https://doi.org/10.5089/9781484347522.001",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ឯកសារនេះពិនិត្យការលើកទឹកចិត្តផ្នែកពន្ធ ដែលកម្ពុជាផ្តល់ដល់អ្នកវិនិយោគ នៅមុនឆ្នាំ ២០១៨។ ការលើកលែងពន្ធរយៈពេលកំណត់របស់កម្ពុជា ជាការពន្យារពេលបង់ពន្ធ ជាជាងការលើកលែងទាំងស្រុង ដូច្នេះវាអាចមិនសូវមានប្រសិទ្ធភាព។ អ្នកនិពន្ធស្នើឱ្យងាកទៅរកការកាត់កងតាមទំហំវិនិយោគវិញ។ ច្បាប់វិនិយោគបានផ្លាស់ប្តូរក្រោយពេលនោះ ដូច្នេះមិនត្រូវប្រើឯកសារនេះជាច្បាប់បច្ចុប្បន្នទេ។",
+   "sum_en": "This paper reviews the tax incentives that Cambodia gave to investors before 2018. Cambodia’s tax holiday delays tax and does not remove it fully, so it may not work very well. The authors suggest moving to allowances based on how much is invested. The investment law has changed since then, so this paper should not be read as today’s rules.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.5089/9781484347522.001"
+  },
+  {
+   "id": "jr-dengue-knowledge-attitudes-practices-their-2018",
+   "topic": "people",
+   "level": "peer",
+   "date": "2018-02-16",
+   "title": "Dengue knowledge, attitudes and practices and their impact on community-based vector control in rural Cambodia",
+   "title_km": "ចំណេះដឹង ឥរិយាបថ និងការអនុវត្តអំពីជំងឺគ្រុនឈាម នៅជនបទកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Emmanuelle A. P. Kumaran",
+    "Dyna Doum",
+    "Vanney Keo",
+    "Sokha Ly",
+    "BunLeng Sam",
+    "Vibol Chan",
+    "Neal D. E. Alexander",
+    "John Bradley",
+    "Marco Liverani",
+    "Didot Budi Prasetyo",
+    "Agus Rachmat",
+    "Sérgio Lopes"
+   ],
+   "publisher": "PLoS neglected tropical diseases",
+   "url": "https://doi.org/10.1371/journal.pntd.0006268",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "អ្នកស្រាវជ្រាវបានសួរគ្រួសារ ៦០០ ក្នុង ៣០ ភូមិ នៅខេត្តកំពង់ចាម អំពីជំងឺគ្រុនឈាម។ ប្រជាជនមានចំណេះដឹងល្អអំពីរបៀបឆ្លង និងកន្លែងមូសពង។ ប៉ុន្តែចំណេះដឹងនេះមិនបានធ្វើឱ្យការអនុវត្តជាក់ស្តែងនៅផ្ទះប្រសើរជាងទេ។ ដូច្នេះ ការអប់រំតែម្យ៉ាងទំនងមិនគ្រប់គ្រាន់ទេ ត្រូវមានកម្មវិធីផ្លាស់ប្តូរឥរិយាបថទូលំទូលាយ។",
+   "sum_en": "Researchers asked 600 households in 30 villages of Kampong Cham about dengue. People knew well how it spreads and where the mosquitoes breed. But this knowledge did not lead to better practice at home. Education alone is therefore unlikely to be enough, and a wider programme to change behaviour is needed.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.1371/journal.pntd.0006268"
+  },
+  {
+   "id": "jr-life-goes-archaeobotanical-investigations-diet-2018",
+   "topic": "culture",
+   "level": "peer",
+   "date": "2018-02-02",
+   "title": "Life goes on: Archaeobotanical investigations of diet and ritual at Angkor Thom, Cambodia (14th–15th centuries CE)",
+   "title_km": "ជីវិតនៅតែបន្ត៖ អាហារ និងពិធីនៅអង្គរធំ ក្នុងសតវត្សទី ១៤ និងទី ១៥",
+   "title_km_ours": true,
+   "authors": [
+    "Cristina Castillo",
+    "Martin Polkinghorne",
+    "Brice Vincent",
+    "Tan Boun Suy",
+    "Dorian Q. Fuller"
+   ],
+   "publisher": "The Holocene",
+   "url": "https://doi.org/10.1177/0959683617752841",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "អ្នកស្រាវជ្រាវបានសិក្សាសំណល់រុក្ខជាតិបុរាណដែលរកឃើញនៅអង្គរធំ។ ពួកគេរកឃើញស្លាកស្នាមនៃការកែច្នៃស្រូវ សណ្តែកពីតំបន់ផ្សេង និងដំណាំមានប្រយោជន៍ផ្សេងទៀត។ នេះបង្ហាញថា ប្រជាជននៅតែរស់នៅ ដាំស្រូវ និងប្រើផលដំណាំក្នុងពិធី ទោះទីក្រុងកំពុងធ្លាក់ចុះក៏ដោយ។",
+   "sum_en": "Researchers studied the remains of ancient plants found at Angkor Thom. They found traces of rice processing, beans from other regions and other useful crops. This shows that people still lived there, grew rice and used their harvests in rituals, even while the city was in decline.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.1177/0959683617752841"
+  },
+  {
+   "id": "jr-improving-local-health-through-community-2018",
+   "topic": "people",
+   "level": "peer",
+   "date": "2018-01-06",
+   "title": "Improving local health through community health workers in Cambodia: challenges and solutions",
+   "title_km": "ការលើកកម្ពស់សុខភាពមូលដ្ឋាន តាមរយៈអ្នកស្ម័គ្រចិត្តសុខភាពសហគមន៍៖ បញ្ហាប្រឈម និងដំណោះស្រាយ",
+   "title_km_ours": true,
+   "authors": [
+    "Kim Ozano",
+    "Padam Prasad Simkhada",
+    "Khem Thann",
+    "Rose Khatri"
+   ],
+   "publisher": "Human Resources for Health",
+   "url": "https://doi.org/10.1186/s12960-017-0262-8",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "អ្នកស្ម័គ្រចិត្តសុខភាពសហគមន៍ ជាស្ពានរវាងអ្នកភូមិ និងមណ្ឌលសុខភាព។ ការសិក្សានេះស្តាប់យោបល់របស់ពួកគេ នៅខេត្តក្រចេះ និងមណ្ឌលគិរី។ ពួកគេជួបប្រទះការគាំទ្រតិចពីអាជ្ញាធរមូលដ្ឋាន ការបណ្តុះបណ្តាលមិនទៀងទាត់ និងខ្វះសម្ភារៈ។ ប៉ុន្តែពួកគេមានគំនិតជាក់ស្តែង សម្រាប់ធ្វើឱ្យការងារនេះប្រសើរឡើង។",
+   "sum_en": "Volunteer community health workers link villagers with health centres. This study listened to such workers in Kratie and Mondulkiri provinces. They receive little support from local authorities, irregular training and too few supplies. But they have practical ideas for making the work better.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.1186/s12960-017-0262-8"
+  },
+  {
+   "id": "jr-agricultural-extension-assessment-options-refor-2018",
+   "topic": "agriculture",
+   "level": "institution",
+   "date": "2018-01-01",
+   "title": "Agricultural extension in Cambodia: An assessment and options for reform",
+   "title_km": "សេវាផ្សព្វផ្សាយកសិកម្មនៅកម្ពុជា៖ ការវាយតម្លៃ និងជម្រើសសម្រាប់កំណែទម្រង់",
+   "title_km_ours": true,
+   "authors": [
+    "Sam Oeurn Ke",
+    "Suresh Chandra Babu"
+   ],
+   "publisher": "International Food Policy Research Institute (IFPRI)",
+   "url": "https://doi.org/10.2499/1024320659",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ឯកសារនេះវាយតម្លៃសេវាផ្សព្វផ្សាយកសិកម្ម ពោលគឺការផ្តល់ដំបូន្មាន និងបច្ចេកទេសដល់កសិករ។ រដ្ឋាភិបាលបានធ្វើកំណែទម្រង់ជាច្រើន ប៉ុន្តែកសិករខ្នាតតូចនៅតែទទួលបានជំនួយមិនគ្រប់គ្រាន់។ កសិករនៅងាយរងគ្រោះដោយអាកាសធាតុ តម្លៃទីផ្សារ និងជំងឺ ដូច្នេះពួកគេត្រូវការព័ត៌មានត្រឹមត្រូវ និងទាន់ពេល។ អ្នកនិពន្ធពិនិត្យគោលនយោបាយ និងសមត្ថភាពអ្នកផ្តល់សេវា ហើយផ្តល់អនុសាសន៍សម្រាប់ការកែលម្អ។",
+   "sum_en": "This paper assesses agricultural extension in Cambodia, meaning advice and training for farmers. The government has made several reforms, but small farmers still do not get enough support. Farmers remain exposed to weather, market prices and disease, so they need information that is correct and on time. The authors review policy and the skills of those who give advice, and recommend improvements.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.2499/1024320659"
+  },
+  {
+   "id": "jr-commercialization-traditional-medicine-modern-2017",
+   "topic": "people",
+   "level": "peer",
+   "date": "2017-10-11",
+   "title": "The commercialization of traditional medicine in modern Cambodia",
+   "title_km": "ពាណិជ្ជូបនីយកម្មនៃឱសថបុរាណនៅកម្ពុជាសម័យទំនើប",
+   "title_km_ours": true,
+   "authors": [
+    "Bandeth Ros",
+    "Gillian Lê",
+    "Barbara McPake",
+    "Suzanne Fustukian"
+   ],
+   "publisher": "Health Policy and Planning",
+   "url": "https://doi.org/10.1093/heapol/czx144",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះស្តាប់រឿងរ៉ាវជីវិតរបស់គ្រួសារ ២៤ អំពីការព្យាបាលជំងឺ ក្នុងរយៈពេល ៦០ ឆ្នាំកន្លងមក។ កាលពីមុន ការបង់ថ្លៃគ្រូបុរាណអាចបត់បែនតាមលទ្ធភាពអ្នកជំងឺ។ បច្ចុប្បន្ន គ្រូភាគច្រើនទារប្រាក់ភ្លាមៗ ដែលធ្វើឱ្យគ្រួសារក្រីក្រខ្លះជំពាក់បំណុល ឬលក់ទ្រព្យសម្បត្តិ។ អ្នកនិពន្ធស្នើឱ្យគិតគូរអំពីឱសថបុរាណផង ក្នុងផែនការគ្របដណ្តប់សុខភាពជាសកល។",
+   "sum_en": "This study listened to the life stories of 24 households about seeking treatment over the past 60 years. In the past, payment to traditional healers was flexible and fitted what patients could afford. Today healers seem to ask for cash at once, and some poor families go into debt or sell property. The authors say that plans for universal health coverage should also consider traditional medicine.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.1093/heapol/czx144"
+  },
+  {
    "id": "jr-high-prevalence-thiamine-vitamin-2017",
    "topic": "people",
    "level": "peer",
@@ -2774,6 +4380,85 @@
    "doi": "10.3390/resources6030044"
   },
   {
+   "id": "jr-pervasive-antibiotic-misuse-community-antibioti-2017",
+   "topic": "people",
+   "level": "peer",
+   "date": "2017-03-24",
+   "title": "Pervasive antibiotic misuse in the Cambodian community: antibiotic-seeking behaviour with unrestricted access",
+   "title_km": "ការប្រើថ្នាំអង់ទីប៊ីយ៉ូទិកខុសវិធីរីករាលដាលក្នុងសហគមន៍កម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Chhorvoin Om",
+    "Frances Daily",
+    "Erika Vlieghe",
+    "James C. McLaughlin",
+    "Mary‐Louise McLaws"
+   ],
+   "publisher": "Antimicrobial Resistance and Infection Control",
+   "url": "https://doi.org/10.1186/s13756-017-0187-y",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះពិនិត្យថា ហេតុអ្វីប្រជាជនប្រើថ្នាំអង់ទីប៊ីយ៉ូទិកដោយខ្លួនឯង។ អ្នកស្រាវជ្រាវបានសម្ភាសគ្រួសារអ្នកជំងឺ អ្នកលក់ថ្នាំ និងគិលានុបដ្ឋាក។ មនុស្សជាច្រើនទិញថ្នាំលាយច្រើនមុខ សម្រាប់ជំងឺស្រាលៗ ព្រោះអាចទិញបានដោយគ្មានវេជ្ជបញ្ជា។ អ្នកនិពន្ធស្នើឱ្យមានច្បាប់តឹងរ៉ឹងជាងមុន ការពង្រឹងមណ្ឌលសុខភាព និងការអប់រំសហគមន៍។",
+   "sum_en": "This study asks why people take antibiotics without medical advice. The researchers interviewed patients’ families, medicine sellers and nurses. Many people buy mixtures of medicines for mild illness, because they can get them without a prescription. The authors call for stricter law, stronger health centres and education in the community.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.1186/s13756-017-0187-y"
+  },
+  {
+   "id": "jr-radar-interferometry-offers-new-insights-2017",
+   "topic": "culture",
+   "level": "peer",
+   "date": "2017-03-02",
+   "title": "Radar interferometry offers new insights into threats to the Angkor site",
+   "title_km": "រ៉ាដាពីផ្កាយរណបផ្តល់ការយល់ដឹងថ្មី អំពីការគំរាមកំហែងដល់រមណីយដ្ឋានអង្គរ",
+   "title_km_ours": true,
+   "authors": [
+    "Fulong Chen",
+    "Huadong Guo",
+    "Peifeng Ma",
+    "Hui Lin",
+    "Cheng Wang",
+    "Natarajan Ishwaran",
+    "Peou Hang"
+   ],
+   "publisher": "Science Advances",
+   "url": "https://doi.org/10.1126/sciadv.1601284",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះប្រើរ៉ាដាពីផ្កាយរណប ដើម្បីវាស់ចលនាដី និងប្រាសាទនៅអង្គរក្នុងកម្រិតមីលីម៉ែត្រ។ ពីឆ្នាំ ២០១១ ដល់ ២០១៣ ការបូមទឹកក្រោមដីសម្រាប់លំនៅឋាន និងទេសចរណ៍ មិនបានគំរាមកំហែងដល់ប្រាសាទទេ។ ប៉ុន្តែការឡើងចុះនៃទឹកក្រោមដីតាមរដូវ និងកម្តៅលើថ្ម អាចធ្វើឱ្យប្រាសាទខូចបន្តិចម្តងៗ។ វិធីនេះអាចជួយតាមដាន និងការពារប្រាសាទ។",
+   "sum_en": "This study uses radar from satellites to measure tiny movements of the ground and temples at Angkor, down to millimetres. From 2011 to 2013, pumping groundwater for homes and tourism did not threaten the temples. But seasonal changes in groundwater and the effect of heat on the stone can slowly damage them. The method can help to watch over and protect the temples.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.1126/sciadv.1601284"
+  },
+  {
+   "id": "jr-disease-externalities-net-nutrition-evidence-2016",
+   "topic": "people",
+   "level": "peer",
+   "date": "2016-10-18",
+   "title": "Disease externalities and net nutrition: Evidence from changes in sanitation and child height in Cambodia, 2005–2010",
+   "title_km": "អនាម័យ និងកម្ពស់កុមារនៅកម្ពុជា ពីឆ្នាំ ២០០៥ ដល់ ២០១០",
+   "title_km_ours": true,
+   "authors": [
+    "Sangita Vyas",
+    "Phyrum Kov",
+    "Susanna Smets",
+    "Dean Spears"
+   ],
+   "publisher": "Economics & Human Biology",
+   "url": "https://doi.org/10.1016/j.ehb.2016.10.002",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "រវាងឆ្នាំ ២០០៥ និង ២០១០ កម្ពស់ជាមធ្យមរបស់កុមារអាយុក្រោម ៥ ឆ្នាំនៅកម្ពុជា បានកើនឡើង។ ការសិក្សានេះឃើញថា ការថយចុះនៃការបន្ទោរបង់ពាសវាលពាសកាល អាចពន្យល់ពីការកើនឡើងនេះភាគច្រើន។ អនាម័យរបស់អ្នកជិតខាងមានឥទ្ធិពលលើកម្ពស់កុមារ ច្រើនជាងអនាម័យរបស់គ្រួសារខ្លួនឯងតែម្នាក់ឯង។ ហេតុនេះ បង្គន់អនាម័យសម្រាប់ទាំងភូមិ ជារឿងសំខាន់សម្រាប់គោលនយោបាយសាធារណៈ។",
+   "sum_en": "Between 2005 and 2010, the average height of Cambodian children under five increased. This study finds that less open defecation may explain much of the gain. The sanitation of neighbours matters more for a child’s height than that of the child’s own household alone. Toilets for the whole village are therefore an important matter for public policy.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.1016/j.ehb.2016.10.002"
+  },
+  {
    "id": "jr-technical-efficiency-determinants-rice-2016",
    "topic": "agriculture",
    "level": "peer",
@@ -2796,6 +4481,106 @@
    "from": "abstract",
    "checked": "2026-12-25",
    "doi": "10.3390/economies4040022"
+  },
+  {
+   "id": "cdri-leadership-pathways-local-women-case-2016",
+   "topic": "governance",
+   "level": "institution",
+   "date": "2016-06",
+   "title": "Leadership Pathways for Local Women: Case Studies of Three Communes in Cambodia",
+   "title_km": "ផ្លូវទៅកាន់ភាពជាអ្នកដឹកនាំរបស់ស្ត្រីនៅមូលដ្ឋាន៖ ករណីសិក្សាឃុំបីនៅកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Tem Ly"
+   ],
+   "publisher": "Cambodia Development Resource Institute (CDRI)",
+   "url": "https://doi.org/10.64202/wp.108.201606",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សារបស់ CDRI នេះពិនិត្យថា ស្ត្រីនៅឃុំបី ក្នុងខេត្តកំពង់ចាម ក្រចេះ និងស្ទឹងត្រែង ក្លាយជាអ្នកដឹកនាំមូលដ្ឋានយ៉ាងណា។ បទពិសោធន៍ការងារក្នុងភូមិ ការអប់រំមូលដ្ឋាន និងភាពជឿជាក់លើខ្លួនឯង ជាកត្តាសំខាន់។ ភាពស្មោះត្រង់ និងភាពរួសរាយ ជួយឱ្យប្រជាជនទុកចិត្ត។ ស្ត្រីក៏ត្រូវការការគាំទ្រជាបន្តពីគ្រួសារ អ្នកភូមិ រដ្ឋ និងអង្គការ។",
+   "sum_en": "This CDRI study asks how women in three communes, in Kampong Cham, Kratie and Stung Treng provinces, become local leaders. Work experience in the village, basic education and confidence are important. Honesty and friendliness help to win people’s trust. Women also need continuing support from family, villagers, the state and organisations.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.64202/wp.108.201606"
+  },
+  {
+   "id": "jr-from-conservation-sustainable-development-case-2016",
+   "topic": "culture",
+   "level": "peer",
+   "date": "2016-03-28",
+   "title": "From Conservation to Sustainable Development—A Case Study of Angkor World Heritage Site, Cambodia",
+   "title_km": "ពីការអភិរក្ស ទៅការអភិវឌ្ឍប្រកបដោយចីរភាព៖ ករណីសិក្សាតំបន់បេតិកភណ្ឌពិភពលោកអង្គរ",
+   "title_km_ours": true,
+   "authors": [
+    "Peou Hang",
+    "Natarajan Ishwaran",
+    "Hong Tianhua",
+    "Delanghe Philippe"
+   ],
+   "publisher": "Journal of Environmental Science and Engineering - A",
+   "url": "https://doi.org/10.17265/2162-5298/2016.03.004",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "កាលពីមុន ការគ្រប់គ្រងអង្គរផ្តោតជាសំខាន់លើការជួសជុល និងអភិរក្សប្រាសាទ។ អត្ថបទនេះពន្យល់ថា ការងារនេះកំពុងពង្រីកទៅរកបរិស្ថាន សង្គម និងសេដ្ឋកិច្ចនៃតំបន់ទាំងមូល។ អ្នកនិពន្ធចាត់ទុកអង្គរជាប្រព័ន្ធអេកូឡូស៊ីមួយ ដែលប្រាសាទ ទឹក ព្រៃ និងប្រជាជនពឹងផ្អែកលើគ្នា។ បទពិសោធន៍នេះអាចជួយភ្ជាប់ការអភិរក្សបេតិកភណ្ឌ ជាមួយការអភិវឌ្ឍខេត្តសៀមរាប។",
+   "sum_en": "In the past, the management of Angkor was mostly about restoring and conserving the temples. This article explains how the work is widening to the environment, society and economy of the whole area. The authors see Angkor as an ecosystem in which temples, water, forest and people depend on each other. This experience can help to link heritage conservation with the development of Siem Reap province.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.17265/2162-5298/2016.03.004"
+  },
+  {
+   "id": "jr-access-treatment-diabetes-hypertension-rural-2016",
+   "topic": "people",
+   "level": "peer",
+   "date": "2016-01-27",
+   "title": "Access to Treatment for Diabetes and Hypertension in Rural Cambodia: Performance of Existing Social Health Protection Schemes",
+   "title_km": "ការទទួលបានការព្យាបាលជំងឺទឹកនោមផ្អែម និងលើសឈាម នៅជនបទកម្ពុជា",
+   "title_km_ours": true,
+   "authors": [
+    "Maryam Bigdeli",
+    "Bart Jacobs",
+    "Chean Rithy Men",
+    "Kristine Nilsen",
+    "Wim V. Damme",
+    "Bruno Dujardin"
+   ],
+   "publisher": "PLoS ONE",
+   "url": "https://doi.org/10.1371/journal.pone.0146147",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "ការសិក្សានេះសួរមនុស្ស ៧០៩ នាក់ដែលមានជំងឺទឹកនោមផ្អែម ឬលើសឈាម នៅតំបន់ជនបទបីកន្លែង។ អ្នកជំងឺ ៥៥% មិនស្ថិតក្នុងគម្រោងគាំពារសុខភាពណាមួយទេ ហើយភាគច្រើនបានធ្វើរោគវិនិច្ឆ័យនៅកន្លែងឯកជន។ កម្មវិធីសម្រាប់ជំងឺជាក់លាក់ ដូចជាបណ្តាញមិត្តអប់រំមិត្ត ផ្តល់ការព្យាបាលបានល្អជាងគម្រោងគាំពារសង្គមទូទៅ។ អ្នកនិពន្ធស្នើឱ្យគម្រោងគាំពារសុខភាព រួមបញ្ចូលតម្រូវការអ្នកជំងឺរ៉ាំរ៉ៃ។",
+   "sum_en": "This study surveyed 709 people with diabetes or high blood pressure in three rural areas. Of them, 55% belonged to no health protection scheme, and most had been diagnosed at private providers. Programmes for these diseases, such as networks of patients who teach each other, gave better access to treatment than general schemes. The authors want health protection to cover the needs of people with long-term illness.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.1371/journal.pone.0146147"
+  },
+  {
+   "id": "jr-first-direct-dating-construction-modification-2015",
+   "topic": "culture",
+   "level": "peer",
+   "date": "2015-11-04",
+   "title": "First Direct Dating for the Construction and Modification of the Baphuon Temple Mountain in Angkor, Cambodia",
+   "title_km": "ការកំណត់អាយុផ្ទាល់លើកដំបូងនៃការសាងសង់ និងកែប្រែប្រាសាទបាពួន",
+   "title_km_ours": true,
+   "authors": [
+    "Stéphanie Leroy",
+    "Mitch Hendrickson",
+    "Emmanuelle Delqué-Količ",
+    "Enrique Vega",
+    "Philippe Dillmann"
+   ],
+   "publisher": "PLoS ONE",
+   "url": "https://doi.org/10.1371/journal.pone.0141052",
+   "langs": [
+    "en"
+   ],
+   "sum_km": "អ្នកស្រាវជ្រាវបានវាស់អាយុដែកដែលប្រើភ្ជាប់ថ្មនៅប្រាសាទបាពួន ដោយវិធីកាបូន។ លទ្ធផលបង្ហាញថា ប្រាសាទនេះសាងសង់មុនអ្វីដែលគេធ្លាប់គិត ហើយអាចទាក់ទងនឹងរជ្ជកាលព្រះបាទសូរ្យវរ្ម័នទី១ (១០១០–១០៥០)។ ព្រះពុទ្ធបដិមាចូលនិព្វានដ៏ធំនៅខាងលិចប្រាសាទ ក៏ធ្វើឡើងមុនការប៉ាន់ស្មានចាស់ប្រហែលមួយរយឆ្នាំដែរ។",
+   "sum_en": "Researchers used the carbon method to date the iron clamps that hold the stones of the Baphuon temple together. The results show that the temple was built earlier than people thought, and it may belong to the reign of King Suryavarman I (1010–1050). The giant reclining Buddha on its western side was also made about a hundred years earlier than the older estimate.",
+   "from": "abstract",
+   "checked": "2026-12-28",
+   "doi": "10.1371/journal.pone.0141052"
   }
  ]
 }
