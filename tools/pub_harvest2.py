@@ -16,7 +16,7 @@ def oa(tag, flt, search="", n=25, sort="cited_by_count:desc"):
                 "authors": [x["author"]["display_name"] for x in w["authorships"]][:12], "nauth": len(w["authorships"]), "kh": sum("KH" in (x.get("countries") or []) for x in w["authorships"]), "abstract": clean(a)})
         print("HARV", tag, search, d["meta"]["count"], k, flush=True)
     except Exception as e: print("HARV", tag, search, repr(e)[:140], flush=True)
-base = "title.search:cambodia|cambodian|khmer|angkor|%22tonle sap%22|%22phnom penh%22,has_abstract:true,from_publication_date:"
+base = "title.search:cambodia|cambodian|khmer|angkor|tonle|phnom,has_abstract:true,from_publication_date:"
 for q in ("history Angkor archaeology", "Khmer Rouge memory", "Khmer language", "Buddhism pagoda", "arts heritage tourism", "Khmer Empire", "museum temple conservation", "local government decentralization", "commune council", "public administration reform", "courts law justice", "land rights", "tax revenue", "digital government", "civil society", "corruption accountability", "tuberculosis", "malaria", "diabetes hypertension", "mental health", "maternal health", "HIV", "nutrition children", "ageing elderly", "disability", "drinking water sanitation", "road traffic injury", "air pollution", "solar electricity energy", "urban flooding", "hydropower dam", "deforestation forest", "sand mining river", "wildlife elephant", "groundwater arsenic", "rice variety yield", "livestock", "aquaculture", "cashew cassava rubber", "agricultural cooperative", "microfinance", "garment factory", "tourism economy", "remittances migration", "e-commerce digital payment", "youth employment skills", "early grade reading", "inclusive education", "STEM education", "English teaching", "higher education research"):
     oa("journal", base + "2015-01-01,type:article,open_access.is_oa:true,best_oa_location.license:cc-by|cc-by-nc|cc-by-sa|cc-by-nc-nd,primary_location.source.type:journal", q, 12)
 for org, name in (("I1343153564", "ADB?"),): pass
@@ -29,13 +29,13 @@ def crossref(pfx, tag):
         for w in d["message"]["items"]:
             t = clean((w.get("title") or [""])[0])
             if not re.search("cambodia", t + " ".join(w.get("subtitle") or []), re.I): continue
-            k += 1; out.append({"src": tag, "title": t + (": " + clean(w["subtitle"][0]) if w.get("subtitle") else ""), "date": "-".join("%02d" % x for x in (w.get("issued", {}).get("date-parts") or [[0]])[0]), "type": w["type"], "doi": "https://doi.org/" + w["DOI"], "org": w.get("publisher"), "authors": [clean(a.get("given", "") + " " + a.get("family", a.get("name", ""))) for a in w.get("author", [])], "abstract": clean(w.get("abstract")), "licence": (w.get("license") or [{}])[0].get("URL")})
+            k += 1; out.append({"src": tag, "title": t + (": " + clean(w["subtitle"][0]) if w.get("subtitle") else ""), "date": "-".join("%02d" % x for x in (w.get("issued", {}).get("date-parts") or [[0]])[0] if x), "type": w["type"], "doi": "https://doi.org/" + w["DOI"], "org": w.get("publisher"), "authors": [clean(a.get("given", "") + " " + a.get("family", a.get("name", ""))) for a in w.get("author", [])], "abstract": clean(w.get("abstract")), "licence": (w.get("license") or [{}])[0].get("URL")})
         print("HARV crossref", tag, k, flush=True)
     except Exception as e: print("HARV crossref", tag, repr(e)[:140], flush=True)
 for p, t in (("10.22617", "adb"), ("10.4060", "fao"), ("10.5089", "imf"), ("10.1787", "oecd"), ("10.54394", "ilo"), ("10.2499", "ifpri"), ("10.18356", "un"), ("10.1355", "iseas"), ("10.30852", "undp")): crossref(p, t)
 def dspace(host, tag, q, n=60):                                                  # DSpace 7 public search API
     try:
-        d = json.loads(get("https://%s/server/api/discover/search/objects?query=%s&dsoType=item&size=%d&sort=dc.date.issued,DESC" % (host, urllib.parse.quote(q), n))); L = d["_embedded"]["searchResult"]["_embedded"]["objects"]; k = 0
+        d = json.loads(get("https://%s/server/api/discover/search/objects?query=%s&dsoType=item&size=%d%s" % (host, urllib.parse.quote(q), n, "" if "cgiar" in host else "&sort=dc.date.issued,DESC"))); L = d["_embedded"]["searchResult"]["_embedded"]["objects"]; k = 0
         for o in L:
             i = o["_embedded"]["indexableObject"]; m = i["metadata"]; g = lambda *ks: next((m[x][0]["value"] for x in ks if m.get(x)), "")
             a = clean(g("dcterms.abstract", "dc.description.abstract", "dc.description"))
@@ -43,18 +43,20 @@ def dspace(host, tag, q, n=60):                                                 
             k += 1; out.append({"src": tag, "title": clean(g("dc.title")), "date": g("dcterms.issued", "dc.date.issued"), "type": g("dcterms.type", "dc.type"), "page": g("dc.identifier.uri") or "https://%s/handle/%s" % (host, i["handle"]), "authors": [x["value"] for x in m.get("dc.contributor.author", [])][:12], "org": g("dcterms.publisher", "dc.publisher"), "licence": g("dcterms.license", "dc.rights"), "abstract": a, "lang": g("dcterms.language", "dc.language.iso")})
         print("HARV", tag, len(L), k, flush=True)
     except Exception as e: print("HARV", tag, repr(e)[:160], flush=True)
-dspace("cgspace.cgiar.org", "cgiar", 'dc.title:cambodia'); dspace("iris.who.int", "who", 'dc.title:cambodia'); dspace("digitalarchive.worldfishcenter.org", "worldfish", "dc.title:cambodia"); dspace("openknowledge.fao.org", "faokn", "dc.title:cambodia")
+dspace("cgspace.cgiar.org", "cgiar", 'cambodia'); dspace("iris.who.int", "who", 'dc.title:cambodia'); dspace("digitalarchive.worldfishcenter.org", "worldfish", "dc.title:cambodia"); dspace("openknowledge.fao.org", "faokn", "dc.title:cambodia")
 for u in ("https://data.unesco.org/api/explore/v2.1/catalog/datasets/doc001/records?limit=60&where=title%20like%20%22cambodia%22", "https://unesdoc.unesco.org/api/explore/v2.1/catalog/datasets/doc001/records?limit=60&where=title%20like%20%22cambodia%22"):
     try:
         d = json.loads(get(u)); print("HARV unesco", d.get("total_count"), list((d.get("results") or [{}])[0])[:20], flush=True); out += [{"src": "unesco", **{k: v for k, v in r.items() if isinstance(v, (str, list, int))}, "title": str(r.get("title"))} for r in d.get("results") or []]; break
     except Exception as e: print("HARV unesco", repr(e)[:140], flush=True)
-for pg in range(1, 16):
-    try:
-        t = get("https://cdri.org.kh/publications?page=%d" % pg); L = sorted(set(re.findall(r'href="(https://cdri\.org\.kh/publication/[^"#?]+)"', t))); new = [u for u in L if not any(x.get("page") == u for x in out)]; print("HARV cdri", pg, len(L), len(new), flush=True)
-        if not new: break
-        for u in new:
-            time.sleep(.7); p = get(u); b = clean(re.sub(r"<(script|style|nav|footer|header)\b.*?</\1>", " ", p, flags=re.S)); out.append({"src": "cdri", "title": clean((re.search(r"<title>(.*?)</title>", p, re.S) or [0, ""])[1]), "page": u, "pdf": (re.findall(r'href="([^"]+\.pdf)"', p) or [""])[0], "abstract": b[:3500]})
-    except Exception as e: print("HARV cdri", pg, repr(e)[:120], flush=True)
+for u in ("https://cdri.org.kh/publications", "https://cdri.org.kh/", "https://cdri.org.kh/sitemap.xml"):
+    try: t = get(u); print("HARV cdri", u, len(t), sorted(set(re.findall(r'(?:href="|<loc>)(https?://cdri\.org\.kh/[^"<#]+)', t)))[:60], flush=True)
+    except Exception as e: print("HARV cdri", u, repr(e)[:120], flush=True)
+import http.cookiejar
+for x in out:                                                                     # no abstract in the register: the publisher's own page says what it is about (a refusal stays a refusal)
+    if len(x.get("abstract") or "") < 200 and x["src"] in ("adb", "undp", "ilo", "fao", "un", "ifpri") and x.get("doi"):
+        try:
+            time.sleep(1); q = urllib.request.urlopen(urllib.request.Request(x["doi"], headers=UA), timeout=40); t = q.read().decode("utf-8", "replace"); m = [clean(z) for z in re.findall(r'<meta[^>]+(?:og:description|name="description")[^>]+content="([^"]+)"', t)]; b = clean(re.sub(r"<(script|style|nav|footer|header)\b.*?</\1>", " ", t, flags=re.S)); x["page"] = q.url; x["abstract"] = max(m, key=len, default=""); x["body"] = b[:3000]; print("HARV page", x["src"], len(b), q.url[:90], flush=True)
+        except Exception as e: print("HARV page", x["src"], x["doi"], repr(e)[:80], flush=True)
 have = {re.sub(r"\W", "", x["title"].lower())[:60] for x in json.loads(Path("docs/publications.json").read_text())["items"]}; seen, uniq = set(), []
 for x in out:
     k = re.sub(r"\W", "", x["title"].lower())[:60]
