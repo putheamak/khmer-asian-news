@@ -14,7 +14,7 @@ def sign(tg, name):
 ed = sign(1001, "Mak"); reader = sign(895000 + int(time.time()) % 9999, "Reader")
 v = lambda i, t, **k: {"id": i, "title": t, "channel": "C", "handle": "channel/UCx", "lang": "km", "topic": "skills", "g": "computer", "tier": "A", "views": 900, "secs": 600, "short": False, "published": "2026-12-20", **k}
 LIFE = {"updated": "x", "watching": {"videos": [{"id": "watch000001", "title": "My day trip vlog", "channel": "Vlogger", "views": 50000}]},
-        "videos": [v(f"excel{i:06d}", f"Excel មេរៀន {i}") for i in range(12)] + [v("bbcen000001", "BBC English", lang="en", g="en"), v("newskill001", "WAIT ជួសជុលម៉ូតូ", g="home", tier="B", r=1),
+        "videos": [v(f"excel{i:06d}", f"Excel មេរៀន {i}") for i in range(12)] + [v("bbcen000001", "BBC English", lang="en", g="en"), v("lesson00001", "IN A COURSE", c=[{"id": "PLopenCourse01"}]), v("newskill001", "WAIT ជួសជុលម៉ូតូ", g="home", tier="B", r=1),
                    v("songwait001", "WAIT ចម្រៀង", topic="songs", g="songs", tier="B", r=1), v("cambwait001", "WAIT Phnom Penh food", topic="cambodia", g="cambodia", tier="B", r=1)]}
 les = lambda a: [{"id": f"{a}{i:05d}", "title": f"មេរៀនទី{i}", "secs": 600} for i in range(5)]
 CRS = {"updated": "x", "courses": [{"id": "PLopenCourse01", "title": "ថ្នាក់ទី៧", "channel": "MoEYS", "handle": "@m", "lang": "km", "lessons": les("lesson")}, {"id": "PLwaitCourse_-01", "title": "WAIT Excel course", "channel": "Teacher", "handle": "playlist?list=PLx", "lang": "km", "r": 1, "lessons": les("waitle")}]}
@@ -47,7 +47,7 @@ with sync_playwright() as p:
     pr, e1 = page(reader)
     chk("reader: no «🔒 Skills», no song or Cambodia tab yet", pr.locator("[data-a=bysk]").count() == 0 and lf(pr, "songs").count() == 0 and lf(pr, "cambodia").count() == 0)
     lf(pr, "skills").click(); pr.wait_for_timeout(500); rt = pr.inner_text("body")
-    chk("reader: Life skills by subject, nothing that waits", "BBC English" in rt and "WAIT" not in rt and "vlog" not in rt and pr.locator(".byc").count() == 13)
+    chk("reader: Life skills by subject, nothing that waits", "BBC English" in rt and "WAIT" not in rt and "IN A COURSE" not in rt and "vlog" not in rt and pr.locator(".byc").count() == 13)
     chk("reader: everything is open, no «មើលបន្ថែម»", pr.locator("[data-a=lfmore]").count() == 0)
     pr.locator("[data-a=byopen]").nth(3).click(); pr.wait_for_timeout(600); chk("reader: the player opens at the tapped video", "excel000003" in pr.locator("#byx iframe").first.get_attribute("src")); pr.go_back(); pr.wait_for_timeout(400)
     pr.locator("[data-a=bycr]").click(); pr.wait_for_timeout(900); rt = pr.inner_text("body"); chk("reader: courses without the waiting one", "ថ្នាក់ទី៧" in rt and "WAIT" not in rt)

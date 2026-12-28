@@ -1895,3 +1895,9 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Tool: `tools/pub_harvest2.py` (workflow "Facebook box probe", video = pub-harvest2) reads only open catalogues; `pub-links` with words = a date checks only entries added since then.
 - Left out: party politics, narrow laboratory work, and papers whose abstract says too little for an honest summary. All 72 are `from: "abstract"`; every number is the same in Khmer and English (checked by program).
 - FAO's catalogue (403) and ministry sites refuse robots: not gone around.
+
+### 28 Dec 2026, 21:52 — yellow search, song ranks, Courses before Life skills
+- EVERY search paints the found words yellow: `docs/hl.js` (`HL.watch(box, words)`), used by the site, Members, Cambodia Publications and Phsar's manage list. A new page with a search must use it too. A Khmer syllable is never cut; other sites' players (Facebook, YouTube, Telegram) cannot be painted.
+- Songs: order = YouTube's song chart for Cambodia (last 7 days, a new chart each day), shown as #1–#24. The views under a card are worldwide and all-time: never use them for the order. YouTube does not publish plays by country, so do not call it "plays by Cambodians". `song_days` = the days really collected (7 from 2 January).
+- A video that is in a course readers can see is NOT in Life skills (field `c` in bayon-life.json). A course still waiting for «បង្ហាញ» or hidden does not count.
+- Publications wait for Mak 10 at a time: page "Cambodia Publications: 10 to check" (https://claude.ai/artifact/AeK6satwYhcnKSkckM9pij). Copy his corrections to publications.json; never mark one as checked without his OK.

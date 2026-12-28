@@ -269,3 +269,19 @@ def test_songs_by_place_in_the_cambodia_chart():
     now = dt.datetime(2026, 12, 27, 1, tzinfo=dt.timezone.utc)
     c = {"2026-12-27": ["new", "b", "a"], "2026-12-26": ["b", "a"], "2026-12-25": ["b", "a"], "2026-12-20": ["old", "a"]}
     assert bayon.song_ranks(c, now, 7) == ["b", "a", "new"] and "old" in bayon.song_ranks(c, now, 30)
+
+
+def test_a_lesson_of_a_course_is_marked_for_life_skills(tmp_path):
+    """28 Dec 21:52 (Mak): a video that is in Courses must not be in Life skills too. The file names the course; the page leaves the video out."""
+    import datetime as dt
+    now = dt.datetime(2026, 12, 28, 15, tzinfo=dt.timezone.utc)
+    v = lambda i, **k: {"id": i, "title": i, "channel": "C", "topic": "skills", "lang": "km", "secs": 600, "priv": True, "found": "search", "added": "2026-12-20", "published": "2026-12-01", **k}
+    lib = {i: v(i) for i in ("open1", "open2", "open3", "wait1", "wait2", "wait3", "alone")}
+    state = {"videos": lib, "song_chart": {"2026-12-27": [], "2026-12-28": []}, "courses": {
+        "PLopen": {"id": "PLopen", "title": "A", "channel": "C", "handle": "", "lang": "km", "ids": ["open1", "open2", "open3"]},
+        "PLwait": {"id": "PLwait", "title": "B", "channel": "C", "handle": "", "lang": "km", "review": True, "ids": ["wait1", "wait2", "wait3"]}}}
+    bayon.write_skills(state, {"skills_released": "2026-12-27", "course_review": [{"id": "PLwait"}]}, now, ())
+    out = json.loads((tmp_path / "life.json").read_text(encoding="utf-8"))
+    c = {x["id"]: x.get("c") for x in out["videos"]}
+    assert c["open1"] == [{"id": "PLopen"}] and c["wait1"] == [{"id": "PLwait", "r": 1}] and c["alone"] is None
+    assert out["song_days"] == 2        # the page says how many days were really counted

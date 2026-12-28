@@ -52,6 +52,7 @@ h2{margin:0;font-size:18px;line-height:1.5;overflow-wrap:anywhere}h2 a{text-deco
 <main id="list"></main>
 </div>
 <div id="toast" role="status" hidden></div>
+<script src="/hl.js?v=1"></script>
 <script>
 "use strict";
 const API=location.hostname==="taprom.com"?location.origin:"https://khmerasian-api.putheamak.workers.dev";
@@ -77,17 +78,23 @@ function card(p){const k=mk(p),f=p.files||{};
  return `<article id="${esc(p.id)}" class="${k.state==="hide"?"hid":""}${TARGET===p.id?" tg":""}"><div class="tags"><span class="tag ${p.level}">${esc(t(p.level))}</span><span class="tag">${esc(D.topics[p.topic][lang])}</span><span class="tag">${p.langs.map(l=>t("langs")[l]).join(" · ")}</span>${old(p)?`<span class="tag old">${t("old")}</span>`:""}${ED&&k.state==="draft"?`<span class="tag dr">${t("dr")}</span>`:""}</div>
  <h2><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(lang==="km"&&p.title_km?p.title_km:p.title)}</a></h2>${lang==="km"&&p.title_km?`<p class="t2">${esc(p.title)}</p>`:""}
  <p class="by">${esc(p.authors.join(", "))}${p.authors.length===1&&p.authors[0]===p.publisher?"":` · ${esc(p.publisher)}`} · ${day(p.date)}${p.date_note==="posted"?` (${t("posted")})`:""}</p>
- <p class="sum" lang="${lang}">${esc(sum(p,lang))}</p>
+ <p class="sum" lang="${lang}">${esc(sum(p,lang))}</p>${other(p)}
  ${p.abstract?`<details><summary>${t("abs")}</summary><p lang="en">${esc(p.abstract)}</p><p class="foot">© ${esc(p.authors.join(", "))} · <a href="${esc(p.licence_url)}" target="_blank" rel="noopener">${esc(p.licence)}</a></p></details>`:""}
  <div class="acts"><a class="btn pri" href="${esc(p.url)}" target="_blank" rel="noopener">${t("open")}</a>${p.url_km?`<a class="btn" href="${esc(p.url_km)}" target="_blank" rel="noopener">${t("vk")}</a>`:""}${f.km?`<a class="btn" href="${esc(encodeURI(f.km))}" target="_blank" rel="noopener">${t("pk")}</a>`:""}${f.en?`<a class="btn" href="${esc(encodeURI(f.en))}" target="_blank" rel="noopener">${t("pe")}</a>`:""}<button class="btn" type="button" data-a="cite">${t("cite")}</button><button class="btn" type="button" data-a="share">${t("share")}</button><a class="btn" href="/ask/?q=${encodeURIComponent(t("aq")((lang==="km"&&p.title_km||p.title).slice(0,150)))}">${t("askx")}</a></div>
  <p class="foot">${esc(t("chk")(p.checked,p.from==="abstract"))}${lang==="km"&&p.title_km_ours?" · ចំណងជើងខ្មែរបកប្រែដោយ AI":""}${k.state==="ok"?` · ${t("okd")}`:""}</p>
  ${ED?(EDIT===p.id?`<form class="ed" data-f="${esc(p.id)}"><label>ខ្មែរ<textarea name="km" maxlength="1500">${esc(sum(p,"km"))}</textarea></label><label>English<textarea name="en" maxlength="1500">${esc(sum(p,"en"))}</textarea></label><button class="btn pri" type="submit">${t("save")}</button><button class="btn" type="button" data-a="cancel">${t("cancel")}</button></form>`
   :`<div class="ed">${k.state==="hide"?`<button class="btn" type="button" data-a="draft">${t("back")}</button>`:`${k.state==="ok"?"":`<button class="btn" type="button" data-a="ok">${t("ok")}</button>`}<button class="btn" type="button" data-a="edit">${t("edit")}</button><button class="btn" type="button" data-a="hide">${t("hide")}</button>`}</div>`):""}</article>`}
 function chrome(){document.documentElement.lang=lang;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));$("q").placeholder=t("q");$("q").setAttribute("aria-label",t("q"))}
-const norm=s=>String(s).toLowerCase().replace(/[\u200b-\u200d]/g,"");
-function draw(){if(!D)return;const words=norm($("q").value).split(/\s+/).filter(Boolean),n={};
- const hit=p=>{const h=norm([p.title,p.title_km,p.authors.join(" "),p.publisher,p.date,sum(p,"km"),sum(p,"en"),D.topics[p.topic].km,D.topics[p.topic].en].join(" "));return words.every(w=>h.includes(w))};
+const norm=HL.norm,WORDS=()=>norm($("q").value).split(/\s+/).filter(Boolean);
+// 28 Dec (Mak searched "mak sit"): results where every searched word STARTS a word come first, before those where it is inside another word
+const starts=(h,w)=>{for(let i=h.indexOf(w);i>=0;i=h.indexOf(w,i+1))if(!i||!/[a-z0-9]/.test(h[i-1]))return true;return false};
+// found only in the language that is not on the screen: that sentence is shown, so the yellow words are always there
+function other(p){const W=D&&WORDS();if(!W||!W.length)return "";const seen=norm([p.title,lang==="km"?p.title_km:"",p.authors.join(" "),p.publisher,sum(p,lang),D.topics[p.topic][lang]].join(" ")),miss=W.filter(w=>!seen.includes(w));if(!miss.length)return "";
+ const l=lang==="km"?"en":"km",x=[l==="km"?p.title_km||"":"",...String(sum(p,l)||"").split(/(?<=[.។])\s+/)].filter(y=>miss.some(w=>norm(y).includes(w)));return x.length?`<p class="foot" lang="${l}">${T[lang].langs[l]}: “${esc(x.slice(0,2).join(" … "))}”</p>`:""}
+function draw(){if(!D)return;const words=WORDS();
+ const text=p=>norm([p.title,p.title_km,p.authors.join(" "),p.publisher,p.date,sum(p,"km"),sum(p,"en"),D.topics[p.topic].km,D.topics[p.topic].en].join(" ")),hit=p=>{const h=text(p);return words.every(w=>h.includes(w))};
  const base=D.items.filter(p=>hit(p)&&(ED||mk(p).state!=="hide")),L=base.filter(p=>(!topic||p.topic===topic)&&(!level||p.level===level));
+ if(words.length){const s=new Map(L.map(p=>[p,words.every(w=>starts(text(p),w))?0:1]));L.sort((a,b)=>s.get(a)-s.get(b))}
  const c=(k,v,cur,name,cnt)=>`<button type="button" data-${k}="${v}" aria-pressed="${cur===v}">${esc(name)} ${lang==="km"?KM(cnt):cnt}</button>`;
  $("topics").innerHTML=c("tp","",topic,t("all"),base.length)+Object.keys(D.topics).map(k=>c("tp",k,topic,D.topics[k][lang],base.filter(p=>p.topic===k).length)).join("");
  $("levels").innerHTML=c("lv","",level,t("any"),base.length)+["official","institution","peer"].map(k=>c("lv",k,level,t(k),base.filter(p=>p.level===k).length)).join("");
@@ -102,6 +109,7 @@ document.addEventListener("click",e=>{const l=e.target.closest("[data-l]");if(l)
  const a=e.target.closest("[data-a]");if(!a)return;const id=a.closest("article").id,p=D.items.find(x=>x.id===id),k=a.dataset.a;
  if(k==="cite")copy(cite(p),t("cited"));else if(k==="share")copy(location.origin+"/publications/#"+id,t("shared"));else if(k==="edit"||k==="cancel"){EDIT=k==="edit"?id:"";const y=scrollY;draw();scrollTo(0,y)}else mark(id,{state:k})});
 document.addEventListener("submit",e=>{const f=e.target.closest("[data-f]");if(!f)return;e.preventDefault();const p=D.items.find(x=>x.id===f.dataset.f),v=l=>{const s=f[l].value.trim();return s&&s!==p["sum_"+l]?s:null};mark(p.id,{state:"ok",sum_km:v("km"),sum_en:v("en")})});
+HL.watch($("list"),WORDS);
 $("q").addEventListener("input",()=>{SHOW=30;draw()});
 function target(){TARGET=decodeURIComponent(location.hash.slice(1));if(!TARGET||!D.items.some(p=>p.id===TARGET))return;topic=level="";$("q").value="";SHOW=1e4;draw();const el=document.getElementById(TARGET);if(el)el.scrollIntoView()}
 addEventListener("hashchange",()=>{if(D)target()});

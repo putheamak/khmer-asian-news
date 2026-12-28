@@ -646,6 +646,13 @@ def write_skills(state: dict, cfg: dict, now: datetime, fields: tuple) -> None:
     # videos are public at once; everything found later waits for him (r = 1) in «🔒 Skills». A video YouTube gives no length for (removed) is not shown.
     rel, groups = str(cfg.get("skills_released") or ""), {q["q"]: q.get("g") for q in cfg.get("skills_search", []) if isinstance(q, dict)}
     life, per = [], {}
+    # 28 Dec 21:52 (Mak: "if the same video exists in Courses, leave it empty at the Life Skills"): c = the courses that have this video as a lesson.
+    # The page leaves it out of Life skills as soon as readers can see one of them (r = 1: a course waiting for his «បង្ហាញ» does not count yet).
+    shown = courses[: int(cfg.get("courses_site_max", 60))]
+    lesson_of: dict[str, list] = {}
+    for c in shown:
+        for x in c["lessons"]:
+            lesson_of.setdefault(x["id"], []).append({"id": c["id"], **({"r": 1} if c.get("r") else {})})
     charts, sdays = state.get("song_chart", {}), int(cfg.get("song_days", 7))
     week, month = song_ranks(charts, now, sdays), set(song_ranks(charts, now, 30))
     place = {i: n for n, i in enumerate(week + [i for i in song_ranks(charts, now, 30) if i not in week], 1)}
@@ -664,11 +671,13 @@ def write_skills(state: dict, cfg: dict, now: datetime, fields: tuple) -> None:
         x.update(title=html.unescape(v["title"]), published=str(v.get("published", ""))[:10], handle=v.get("handle") or ("channel/" + v["cid"] if v.get("cid") else ""),
                  tier="B" if wait else "A", topic=v["topic"] if v.get("found") == "trend" else "skills",
                  g=v["topic"] if v.get("found") == "trend" else (v.get("g") or groups.get(v.get("q")) or "other") if v.get("found") else "moeys" if v.get("lang") == "km" else "en", **({"r": 1} if wait else {}))
+        if v["id"] in lesson_of:
+            x["c"] = lesson_of[v["id"]]
         if v["topic"] == "songs" and v["id"] in place:
             x["rk"] = place[v["id"]]
         life.append(x)
-    out = {"updated": now.isoformat(timespec="seconds"), "courses": courses[: int(cfg.get("courses_site_max", 60))]}
-    LIFE_OUT.write_text(json.dumps({"updated": out["updated"], "song_days": sdays, "videos": life, "watching": state.get("watching", {})}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    out = {"updated": now.isoformat(timespec="seconds"), "courses": shown}
+    LIFE_OUT.write_text(json.dumps({"updated": out["updated"], "song_days": min(sdays, max(1, len(charts))), "videos": life, "watching": state.get("watching", {})}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     # 22 Dec 20:25 (Mak: "go ahead with courses"): the COURSES are public — readers get only them, in their own file
     COURSES_OUT.write_text(json.dumps({"updated": out["updated"], "courses": out["courses"]}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 

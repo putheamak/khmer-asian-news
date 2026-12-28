@@ -195,7 +195,7 @@ a.who{text-decoration:none;color:inherit;border-radius:10px}a.who:hover b{text-d
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
-<script src="link.js?v=4"></script>
+<script src="link.js?v=4"></script><script src="/hl.js?v=1"></script>
 <script>
 "use strict";
 const API=location.hostname==="taprom.com"?location.origin:"https://khmerasian-api.putheamak.workers.dev";
@@ -295,7 +295,7 @@ function rowHTML(d){const vis=d.photo?(d.media_type==="video"?`<video src="${esc
   <div class="mx"><h2>${esc(d.title)}</h2><b class="mp">${esc(d.price)}</b><small>${esc(d.shop_name||(d.shop&&d.shop.name)||d.seller.name)} · ${esc(d.area)}${d.hours?" · "+esc(d.hours):""}</small><small>ផុស ${ago(d.created)}${stOf(d)==="live"?` · <a href="#d${d.id}" data-see="${d.id}">មើលលើផ្សារថ្មី ›</a>`:""}</small></div></div>${mBar(d)}</article>`}
 let MF="",MQ="";
 const MST=[["","ទាំងអស់"],["live","កំពុងបង្ហាញ"],["pending","រង់ចាំ"],["paused","ផ្អាក"],["sold","លក់អស់"],["expired","ហួសកំណត់"],["removed","ដកចេញ"]];
-function mFilter(){const q=MQ.trim().toLowerCase();return DEALS.filter(d=>(!MF||stOf(d)===MF)&&(!q||[d.title,d.shop_name,d.shop&&d.shop.name,d.seller.name,d.place,d.area,d.phone,d.link_by].join(" ").toLowerCase().includes(q)))}
+function mFilter(){const q=HL.norm(MQ).trim();return DEALS.filter(d=>(!MF||stOf(d)===MF)&&(!q||HL.norm([d.title,d.shop_name,d.shop&&d.shop.name,d.seller.name,d.place,d.area,d.phone,d.link_by].join(" ")).includes(q)))}
 function mList(){const L=mFilter();$("mrows").innerHTML=L.length?L.map(rowHTML).join(""):`<p class="empty">${DEALS.length?"រកមិនឃើញទេ។":TAB==="mine"?"អ្នកមិនទាន់ផុសការផ្តល់ជូនទេ។":"មិនទាន់មានការផ្តល់ជូនទេ។"}</p>`;lkWatch()}
 function shopHTML(){const sh=SHOPINFO;if(!sh)return "";const lg=sh.logo?media(sh.logo):"";
  return `<section class="shop" aria-label="ហាង ${esc(sh.name)}"><a class="back" href="#">← ផ្សារថ្មី · ការផ្តល់ជូនទាំងអស់</a>
@@ -355,6 +355,7 @@ addEventListener("hashchange",()=>{if(shopFromHash()!==SHOP){load();return}const
 addEventListener("resize",hdSync);if(window.ResizeObserver)new ResizeObserver(hdSync).observe(document.querySelector("header"));
 async function who(){if(!SESSION)return;try{ME=(await api("/api/me")).user}catch(e){ME=null}if(!ME){SESSION=null;try{localStorage.removeItem("kan_session")}catch(e){}}}
 function rsSync(){const c=$("chips"),w=c.parentNode;w.querySelector(".l").disabled=c.scrollLeft<4;w.querySelector(".r").disabled=c.scrollLeft+c.clientWidth>=c.scrollWidth-4}
+HL.watch(()=>$("list"),()=>MQ?[MQ]:[]);   // 28 Dec (Mak): found words in yellow
 document.addEventListener("input",e=>{if(e.target.id==="mq"){MQ=e.target.value;mList()}});
 document.addEventListener("click",async e=>{const a=e.target.closest("[data-see]");if(!a)return;e.preventDefault();TAB="live";AREA="";KIND="";PIN=a.dataset.see;history.replaceState(null,"","#d"+PIN);await load();scrollTo(0,0)});
 $("chips").addEventListener("scroll",rsSync);addEventListener("resize",rsSync);

@@ -63,7 +63,7 @@ with sync_playwright() as p:
         menu(g, i); act(g, i, "sold"); chk(f"{w}: sold", "លក់អស់" in R.inner_text()); act(g, i, "resume"); menu(g, i); act(g, i, "renew"); chk(f"{w}: renewed 30 days", "៣០ ថ្ងៃ" in R.inner_text(), R.inner_text().replace("\n", " ")[:80])
         # search and state chips
         e.click("[data-tab=all]"); e.wait_for_timeout(1200)
-        if e.locator("#mq").count(): e.fill("#mq", t); e.wait_for_timeout(300); chk(f"{w}: search finds one", e.locator("article.mrow").count() == 1)
+        if e.locator("#mq").count(): e.fill("#mq", t); e.wait_for_timeout(300); chk(f"{w}: search finds one", e.locator("article.mrow").count() == 1); chk(f"{w}: the found word is yellow", e.evaluate("!!CSS.highlights.get('found')"))
         # a reader has no buttons
         r = page(None, w); r.goto(U); r.wait_for_timeout(2000); chk(f"{w}: readers see no management", r.locator(f"#d{i}").count() == 1 and r.locator(".mgr").count() == 0 and "ទៅទីតាំង" in r.locator(f"#d{i} .acts").inner_text())
         # delete: second tap
