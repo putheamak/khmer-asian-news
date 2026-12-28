@@ -50,3 +50,18 @@ export function tidyKhmer(t) {
   const L = x.split("\n"), keep = L.filter((l) => !/^\s*- ?(ថ្លៃសេវា|ឯកសារ|រយៈពេល|កន្លែងធ្វើ|សាកសួរ)៖?\s*(ប្រភព(នេះ)?(មិន|ពុំ)(បាន|មាន)|មិនមាន(សេវា|ការកំណត់|កំណត់)|សូម(ទាក់ទង|សាក)?សួរ(ទៅ)?(កាន់)?ការិយាល័យ[^\[\d០-៩]*$)[^\n]*$/.test(l));
   return (keep.join("\n").trim().length > 40 ? keep.join("\n") : x).trim();
 }
+// 28 Dec 14:50 (Mak checked the first 10 pages): the light model dropped the 30-day birth deadline one time in five, and said "reportedly" of pages Mak
+// checked himself. A line «ថ្ងៃកំណត់៖ …» of the checked page used is always in the answer; "as reported" goes when every source used is checked.
+export function keepChecked(ans, order, km) {
+  if (!km || !order.length || !order.every((c) => ["note", "official", "contact", "law"].includes(c.kind)) || !order.some((c) => c.kind === "note")) return ans;
+  let x = ans.replace(/^\s*តាមការរាយការណ៍ ?(\[[\d, ]+\])?[។:៖,]? *\n?/gm, "").replace(/ ?\(?តាមការរាយការណ៍\)? ?/g, " ").trim();
+  const digits = (t) => t.replace(/[០-៩]/g, (d) => "០១២៣៤៥៦៧៨៩".indexOf(d));
+  order.forEach((c, i) => {
+    const line = c.kind === "note" && c.text.match(/^ថ្ងៃកំណត់៖ .+$/m)?.[0], n = line && digits(line).match(/\d+/)?.[0];
+    if (!n || new RegExp(`(^|\\D)${n} ?ថ្ងៃ`).test(digits(x))) return;
+    const L = x.split("\n"), at = L.findIndex((l) => /^\s*- /.test(l)), add = `${at < 0 ? "" : "- "}${line.replace(/។$/, "")} [${i + 1}]។`;
+    if (at < 0) L.push(add); else L.splice(at + 1, 0, add);
+    x = L.join("\n");
+  });
+  return x || ans;
+}
