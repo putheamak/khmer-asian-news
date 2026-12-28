@@ -1,6 +1,234 @@
 {
-  "updated": "2026-12-27T23:48:45+00:00",
+  "updated": "2026-12-28T07:49:23+00:00",
   "stories": [
+    {
+      "key": "e39bcd33fd",
+      "lang": "en",
+      "title": "November factory output up 7.66%y/y, beats forecast",
+      "outlets": 3,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "thailand",
+        "singapore"
+      ],
+      "official": false,
+      "latest": "2026-12-28T05:34:00+00:00",
+      "first": "2026-12-28T05:34:00+00:00",
+      "refs": [
+        {
+          "source": "Straits Times – Business",
+          "title": "Singapore factory output up 10.8% in November on growth in precision engineering and electronics",
+          "link": "https://www.straitstimes.com/business/economy/singapore-factory-output-up-10-8-in-november-growth-in-precision-engineering-and-electronics",
+          "snip": "The higher output came on the back of sustained demand for AI- and semiconductor-related products."
+        },
+        {
+          "source": "CNA Business",
+          "title": "Japan November factory output edges up 0.2% month-on-month",
+          "link": "https://www.channelnewsasia.com/business/japan-november-factory-output-edges-up-02-month-month-6738776"
+        },
+        {
+          "source": "Bangkok Post – Business",
+          "title": "November factory output up 7.66%y/y, beats forecast",
+          "link": "https://www.bangkokpost.com/business/general/3379343/november-factory-output-up-766yy-beats-forecast",
+          "snip": "Thailand's manufacturing production ​index ‌rose 7.66% in November from a year earlier, the industry ministry said on Monday."
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "title_km": "ទិន្នផលរោងចក្រនៅសិង្ហបុរី ថៃ និងជប៉ុន បានកើនឡើងនៅក្នុងខែវិច្ឆិកា",
+      "title_en": "Factory output in Singapore, Thailand, and Japan rose in November",
+      "brief_km": "ទិន្នផលរោងចក្រនៅក្នុងសេដ្ឋកិច្ចអាស៊ីមួយចំនួនបានកើនឡើងនៅក្នុងខែវិច្ឆិកា យោងតាមទិន្នន័យពីប្រទេសសិង្ហបុរី ថៃ និងជប៉ុន។ ទិន្នផលរោងចក្ររបស់ប្រទេសសិង្ហបុរីបានកើនឡើង ១០,៨% នៅក្នុងខែវិច្ឆិកា ដោយសារការកើនឡើងផ្នែកវិស្វកម្មច្បាស់លាស់ និងអេឡិចត្រូនិក ក្នុងបរិបទដែលមានតម្រូវការបន្តលើផលិតផលពាក់ព័ន្ធនឹងបញ្ញាសិប្បនិម្មិត និងឧបករណ៍ពាក់កណ្តាលចម្លង។ សន្ទស្សន៍ផលិតកម្មឧស្សាហកម្មរបស់ប្រទេសថៃបានកើនឡើង ៧,៦៦% នៅក្នុងខែវិច្ឆិកា បើធៀបនឹងឆ្នាំមុន ដែលខ្ពស់ជាងការព្យាករណ៍ នេះបើយោងតាមក្រសួងឧស្សាហកម្មបានថ្លែងកាលពីថ្ងៃចន្ទ។ ជាមួយគ្នានេះដែរ ទិន្នផលរោងចក្ររបស់ប្រទេសជប៉ុនបានកើនឡើង ០,២% បើធៀបនឹងខែមុន។",
+      "brief_en": "Factory output in several Asian economies rose in November, according to data from Singapore, Thailand, and Japan. Singapore's factory output grew by 10.8% in November on growth in precision engineering and electronics, supported by sustained demand for artificial intelligence and semiconductor products. Thailand's manufacturing production index rose 7.66% from a year earlier in November, beating forecasts according to its industry ministry on Monday. Meanwhile, Japan's factory output edged up 0.2% month-on-month in November.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "factory production line",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1716191300020-b52dec5b70a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Nnx8ZmFjdG9yeSUyMHByb2R1Y3Rpb24lMjBsaW5lfGVufDF8MHx8fDE3OTg0NDUxNDV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-line-of-electrical-equipment-in-a-factory-ERXFD4jLpJc?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Homa Appliances",
+        "author_page": "https://unsplash.com/@homaappliances?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "a line of electrical equipment in a factory",
+        "kind": "topic",
+        "words": "factory production line",
+        "v": 5
+      },
+      "published": "2026-12-28T07:49:23+00:00"
+    },
+    {
+      "key": "2d84f5b326",
+      "lang": "en",
+      "title": "Gyeongju city official detained in Cambodia over human trafficking allegations",
+      "outlets": 8,
+      "topics": [
+        "useful",
+        "economy"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "official": false,
+      "latest": "2026-12-28T05:10:02+00:00",
+      "first": "2026-12-27T21:36:00+00:00",
+      "refs": [
+        {
+          "source": "The Korea Times",
+          "title": "Gyeongju city official detained in Cambodia over human trafficking allegations",
+          "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNeWNPWkVHNklkS1BtVGV0d252NVQ5WWE3cXZMbGowdTJZckt1SlFlZDg4LXhNV0tycVZON1lkYWhSOEpmS1RPU1djb2xCNVh0UjNuRVRqdEZTbXVHY3NLcTZJQkEtWVJWQ1FpVlVzdFB1RC16N2dHUlRPWk5HTGdZcnBGSVFra2NvLXZTb3VBVUdXTGw0ajlTX25zU05IdDRPaEJhV1hKV3VITFAwcGhrdWluSU5NbTF2eGprYjZKODNjSmNIcWRNRFJmaE5HOWVK0gHWAUFVX3lxTE5XdFA0bkRSdGVieHRjMW1rWUQ4NkFkLXF6X2dYaFlNR3BCaldpM1h1Uk1MeFI0RndwSnc4STlDY2d0eEh0bzExdzM0WTlYQjdVNF94bzFjQ2NjVU5qMVJuekhyRXIzeWhJWkQ2eHdxSnN5M0FnQkR2d01POGVZa1o0Um1XUE9EMW1xdmhBdGxLZ1loV0FIVTVBVjhzYUNLS3BKWlBrc2hkZmhQbThsdEd1cl9GUkZqeEpTN3MtaHA4TEpZMHJFTGd5WU1udEw5WHM1MU1ERGc?oc=5"
+        },
+        {
+          "source": "재경일보",
+          "title": "Three people including Gyeongju city official detained in Cambodia... response for release underway",
+          "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE90ZzhZOEVlbGxNWFJvMk5VaUFWamRpeXlkZzg0RHlHWkJ1QVBPVERNMU9pUzBHbTFzV0dKS25NWGhBTjdFVVhiZUxuMVpSYlpZamVxalRZTGd5QjFIbjNPMmN3?oc=5"
+        },
+        {
+          "source": "The Star",
+          "title": "South Korean city official detained in Cambodia over suspected human trafficking",
+          "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQZDl3SnBrdEhqTmstNG42TERmejNhMGdWdVBqMXZDR1drbWVxNHNsdlptYlBSQW04NlNCMWsxdVctbVFJMU51dG9SVlNxZVhvcFhoU0ljamU5TUZibUt2b0VIQWU0RlZ5NHZxYzVUQTREM2dTdlJOZ2NLWTdVSlVRQ2M4a1pNNE4yR3BzeUhZU3A0TDJvZTQ4THNVNmwzTm1oSEhFWGVCcGpDVUQyVzEtMENhYzFSZWpxRW1IY2FtaTZET1dNY3ZNN0xEZEdtb3gzTlZtdDltRi1yYUU?oc=5"
+        },
+        {
+          "source": "SBS 뉴스",
+          "title": "Gyeongju City Officials Detained in Cambodia While Attempting to Bring Seasonal Workers",
+          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5XbnNxRWJLNjlwUTZTbUx5YS0xNWo1d2V5VUhMSkc0YnFjbGdTN1AzMjBUMXkwQi12X2dIckh4dGtac2hPOWZfSmhtYUlDcndRMGl0alpJdzNnNEFNNXBlcEdjcmVGUdIBZkFVX3lxTE5XbnNxRWJLNjlwUTZTbUx5YS0xNWo1d2V5VUhMSkc0YnFjbGdTN1AzMjBUMXkwQi12X2dIckh4dGtac2hPOWZfSmhtYUlDcndRMGl0alpJdzNnNEFNNXBlcEdjcmVGUQ?oc=5"
+        },
+        {
+          "source": "Seoul Economic Daily",
+          "title": "Gyeongju Official Detained in Cambodia on Human Trafficking Allegations",
+          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNUl9mUlVOWU12MmVpOHp4TGJhcno2M0tYcXR3MGhaYWlOTG1IQjlDR2JITVFmUGstSUtXOGRVWWJsZ3R5dTdSTkM2M0JDSVIydTlqMlQ3SHdsa0xqRjBhamlodnBJaS0xMUZnOE9pdW5YREhPVlcxYTA3SF9DM18tNXh3N2RyTHNqWHcxS3NjbThzSkVBY0pKWGNyVTRWa1NTRG13?oc=5"
+        },
+        {
+          "source": "국민일보",
+          "title": "Gyeongju Official Detained in Cambodia on Human Trafficking Allegation While Escorting Seasonal Workers",
+          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE82VExiN0haem1fdURXV0Qxall0SklYdGlzc1BuamptR29rdVppLWJGTm44MXBjWmdCRzJlRVpkNHFYUDdreFRvd1gtRWU1RWo2MFhfWmVlb2Ewb19a?oc=5"
+        },
+        {
+          "source": "The Korea Herald",
+          "title": "Korean city official detained in Cambodia over suspected human trafficking",
+          "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE4xVnpEM0ZOUmx2V29nU01UZEhZLURsMjlfSjBWbXJmaG5sRmxCUHZRVjBPWU1sZzk5QkhoWFZXZVU1cWl1dVIyUF92WHhsSDB5cVZFTGcwUQ?oc=5"
+        },
+        {
+          "source": "헤럴드경제",
+          "title": "Gyeongju civil servant detained in Cambodia on human trafficking charges for over two weeks",
+          "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE4tVHpvdDlmRHZYWWlCNDhXOXh5YzFheW8tNHlCZVVlY3gzaU5fRXJhWElnWEhUN2NVTFhSQ2dMaEI3eXQxQnVxa1NUZGxzNEltbjUwc1RsTQ?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "cambodia",
+      "global": false,
+      "merged": [
+        "75cc521cd3"
+      ],
+      "photo_words": "none",
+      "photo_tried": 5,
+      "title_km": "មន្ត្រីក្រុងនៃប្រទេសកូរ៉េខាងត្បូង ត្រូវបានឃាត់ខ្លួននៅកម្ពុជាពីបទសង្ស័យជួញដូរមនុស្ស",
+      "title_en": "South Korean City Official Detained in Cambodia over Suspected Human Trafficking",
+      "brief_km": "មន្ត្រីមកពីរដ្ឋបាលក្រុង Gyeongju នៃប្រទេសកូរ៉េខាងត្បូង ត្រូវបានឃាត់ខ្លួននៅក្នុងប្រទេសកម្ពុជា ពីបទសង្ស័យជួញដូរមនុស្ស។ ការឃាត់ខ្លួននេះបានកើតឡើង ខណៈពេលកំពុងព្យាយាមអមដំណើរពលកររដូវកាលទៅកាន់ប្រទេសកូរ៉េខាងត្បូង។ ប្រភពព័ត៌មានបានរាយការណ៍ខុសគ្នាអំពីចំនួនមនុស្សដែលត្រូវបានឃាត់ខ្លួន ដោយសារព័ត៌មាន SBS បានរាយការណ៍ថាមានមន្ត្រីច្រើនរូប ឯប្រភពផ្សេងទៀតរាយការណ៍ថាមន្ត្រីតែម្នាក់ប៉ុណ្ណោះ។",
+      "brief_en": "A South Korean official from Gyeongju City has been detained in Cambodia on allegations of human trafficking. The detention took place while attempting to escort seasonal workers to South Korea. News outlets differed on the number of people held, with SBS reporting multiple officials were detained, while other outlets reported one official was detained.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-27T23:48:45+00:00"
+    },
+    {
+      "key": "122489034f",
+      "lang": "en",
+      "title": "Record trade deficit, import surge in Thailand",
+      "outlets": 8,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "thailand"
+      ],
+      "official": false,
+      "latest": "2026-12-27T23:49:22+00:00",
+      "first": "2026-12-25T05:40:19+00:00",
+      "refs": [
+        {
+          "source": "The Star",
+          "title": "Record trade deficit, import surge in Thailand",
+          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPWWRzZU52OEVZcGkzRlZxejk4SGRKWVptWkRPQUtLVmxSMkZRVFh1TGdXZnJSV3ZwMmRFVGg2NHQtV0wxN2hLTEppUGtNNkh0d0VDUGhETnBRMEFqOXEzTHJIZTZzSzZDMTgyblJRZVl2UmIzWUt6S0RCdy1MXzdyQ05GVGVkcVBSVzkyeEdCbzRrWG1kNmJyN2NTejBZR3ZmZ2JsZmNZZm9vQQ?oc=5"
+        },
+        {
+          "source": "IntelliNews",
+          "title": "Thailand’s trade deficit hits record $14.8bn as AI-driven imports jump 68%",
+          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQR1VYVGRiVldfR3BBMk5CSnV5Z25rT1UyNWp3dnBlWW1Gb2t0VzlkSmlKd2RKNWpEWkRobTN1VENLNzJqMW0xc1lCMkxXdXZOeWt0YU9ldTRiZV9uemxZZG81Q0NQM3lLOEFhZWx0V09YVjNHbzMyX2lTcDlyMDBHRE4ydUlQc1lEb3dTWC15NWRMaHNuOENtOGM4Qk9nYk5FTnc?oc=5"
+        },
+        {
+          "source": "CEO Magazyn",
+          "title": "Thailand’s trade deficit hits $14.8 billion as imports outpace AI-led exports",
+          "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5EWHVEdmZSajg5Wkg3NTlNeGRuYkZHR2tENUZSUkg0dGw1Z05CNHZ2MW5fNHFRYm9qV29JcGVjSkI5NS16aE9CcXI4MmNVbE5Ydk9DUkNlWGI3MVFSWTFUWmpocEVoZm1Vc0FUUlIwMktwVUlv?oc=5"
+        },
+        {
+          "source": "Digg",
+          "title": "Thailand’s exports are booming. Its trade deficit just broke another record.",
+          "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBDeVBmUmttWjVSUVIzWE05R012YjBjUDQ3d0laQXktdWJibFN5OEpUVHVsMXZfNk1jdkFJSFlqMkd2b05HR0xYdDdCNjRXSkFpTHc?oc=5"
+        },
+        {
+          "source": "BigGo Finance",
+          "title": "Thailand's November Exports Surge 29.7%, Highest in 65 Months, Fueled by Global AI Investment Wave",
+          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBMdDlPOHNTOFkwWFBvSUFzR2xVQ3hJN2VYTXpBYXZwMmphNGdZOU9IMWdFME1PMjI3czhWQWp2OUVfUU1vajZ5RlZqM1hPYlRTYl9WNHF4eW1UOTBUNDhkdnFDZzg1VThBOGY4UEhtNk55Sy1QSnc?oc=5",
+          "weak": true
+        },
+        {
+          "source": "Thai PBS World",
+          "title": "Thailand’s exports and imports surge 29.7% and 68.1% in November",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9wQ3pPZDBWR1VZZnhKWFVPZm9qeHNVeGhXUk5ySFp2TlAtY0ZwVjhFdUl5Yy0wa0cxMHJfSWdOT1lLSEowbXNmOGVqSzRPM0tTRk91aG53?oc=5"
+        },
+        {
+          "source": "kaohoon international",
+          "title": "Thailand’s November Exports Hit Record High on Electronics Boom",
+          "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9aaF9lcHRqT2hpOWtQcjAyTFlyMllnd1pwbTR5bUJvS0FNcUh0dlNCTFl2T0pMbDhkWkh6TWt0Z2U3MzJ2RGNDUU9TZmM0aEpNaHR6bVhsdkhGdE5iVW53WU5zMA?oc=5"
+        },
+        {
+          "source": "Business Recorder",
+          "title": "Thai November exports rise 29.7% on year, highest growth in over 5 years",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5LWWtMWUp4VHBKLWxDeDRDLUY3akh2OEd0VHlzLUxTVlNTZkVNS1p2V0JKQ1dxVlQ4Nl9Ob0otanZIX051M1JLa3VfbTBFRmw2WHRodzVB0gFWQVVfeXFMTktZa0xZSnhUcEotbEN4NEMtRjdqSHY4R3RUeXMtTFNWU1NmRU1LWnZXQkpDV3FWVDg2X05vSi1qdkhfTnUzUktrdV9tMEVGbDZYdGh3NUE?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "merged": [
+        "0d9a913754",
+        "2f138c6eac",
+        "3f015cc3a7",
+        "aa479157dd",
+        "b59aef5ff6",
+        "e40f6dcc38"
+      ],
+      "updated": "2026-12-26T12:41:34+00:00",
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1606185540834-d6e7483ee1a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8Y2FyZ28lMjBwb3J0JTIwc2hpcHxlbnwxfDB8fHwxNzk4MTg1NDExfDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/red-and-blue-cargo-ship-on-body-of-water-during-daytime-NndKt2kF1L4?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "william william",
+        "author_page": "https://unsplash.com/@william07?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "red and blue cargo ship on body of water during daytime",
+        "kind": "topic",
+        "words": "cargo port ship",
+        "v": 5
+      },
+      "photo_words": "cargo port ship",
+      "photo_tried": 5,
+      "title_km": "ការនាំចេញរបស់ថៃក្នុងខែវិច្ឆិកាកើនឡើង 29.7% ដែលជាកំណើនខ្ពស់បំផុតក្នុងរយៈពេលជាង 5 ឆ្នាំ",
+      "title_en": "Thai November Exports Rise 29.7%, Highest Growth in Over 5 Years",
+      "brief_km": "ការនាំចេញរបស់ប្រទេសថៃនៅក្នុងខែវិច្ឆិកា បានកើនឡើង 29.7% បើធៀបនឹងរយៈពេលដូចគ្នាកាលពីឆ្នាំមុន។ ប្រទេសថៃ គឺជាប្រទេសដែលមានសេដ្ឋកិច្ចពឹងផ្អែកលើការនាំចេញធំជាងគេមួយក្នុងតំបន់អាស៊ីអាគ្នេយ៍។ ការកើនឡើងនេះ គឺជាអត្រាកំណើននៃពាណិជ្ជកម្មនាំចេញខ្ពស់បំផុតរបស់ប្រទេសនេះ ក្នុងរយៈពេលជាង 5 ឆ្នាំមកនេះ។ ដោយសារប្រទេសថៃជាសមាជិកអាស៊ាន ការផ្លាស់ប្តូរនៃប្រតិបត្តិការនាំចេញរបស់ថៃ អាចជះឥទ្ធិពលដល់សកម្មភាពពាណិជ្ជកម្មនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
+      "brief_en": "Thailand's exports in November increased by 29.7% compared to the same month last year. Thailand is one of the largest export-oriented economies in Southeast Asia. This increase marks the highest annual export growth rate recorded by the country in over 5 years. As Thailand is an ASEAN member state, changes in its export performance can affect trade activity across Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-25T07:48:56+00:00"
+    },
     {
       "key": "04aa29f030",
       "lang": "en",
@@ -30,8 +258,8 @@
       "media": [],
       "region": "asia",
       "global": true,
-      "bg_km": "ក្រុមហ៊ុនទូទាត់ប្រាក់ភាគីទីបី គឺជាក្រុមហ៊ុនដែលជួយដំណើរការប្រតិបត្តិការហិរញ្ញវត្ថុឌីជីថល រវាងអាជីវករ និងអតិថិជន។",
-      "bg_en": "Third-party payment firms process electronic financial transactions between merchants and consumers.",
+      "photo_words": "none",
+      "photo_tried": 5,
       "title_km": "ការវាយប្រហារតាមអ៊ីនធឺណិតដោយប្រើ AI ប៉ះពាល់លើក្រុមហ៊ុនទូទាត់ប្រាក់ជាង ៥០ នៅចិន",
       "title_en": "AI-powered cyberattack targets over 50 Chinese payment firms",
       "brief_km": "ក្រុមហេគឃ័រដោយប្រើប្រាស់បច្ចេកវិទ្យាបញ្ញាសិប្បនិម្មិត (AI) បានចូលរំលោភបំពានលើគណនីទូទាត់សងប្រាក់នៅក្រុមហ៊ុនទូទាត់ប្រាក់ភាគីទីបីជាង ៥០ នៅក្នុងប្រទេសចិន។ ក្រុមហ៊ុនទូទាត់ប្រាក់ភាគីទីបី គឺជាក្រុមហ៊ុនដែលជួយដំណើរការប្រតិបត្តិការហិរញ្ញវត្ថុឌីជីថល រវាងអាជីវករ និងអតិថិជន។ ក្រុមហ៊ុនមួយបានបាត់បង់ប្រាក់អស់រាប់លានយ័ន ដែលស្មើនឹងរាប់សែនដុល្លារ។ ផ្អែកតាមការចុះផ្សាយរបស់សារព័ត៌មានហិរញ្ញវត្ថុ Caixin នេះគឺជាករណីដំបូងបង្អស់នៅក្នុងប្រទេសចិនដីគោក។ ការវាយប្រហារនេះកើតឡើងបន្ទាប់ពីមានការកើនឡើងយ៉ាងគំហុកនៃការវាយប្រហារដោយប្រើ AI លើប្រព័ន្ធហិរញ្ញវត្ថុទូទាំងពិភពលោក ដែលបានចាប់ផ្តើមនៅចុងខែកញ្ញា។",
@@ -39,61 +267,13 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "photo_words": "none",
-      "photo_tried": 5,
-      "published": "2026-12-27T23:48:45+00:00"
-    },
-    {
-      "key": "2d84f5b326",
-      "lang": "en",
-      "title": "Gyeongju City Officials Detained in Cambodia While Attempting to Bring Seasonal Workers",
-      "outlets": 3,
-      "topics": [
-        "useful",
-        "economy"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "official": false,
-      "latest": "2026-12-27T21:36:00+00:00",
-      "first": "2026-12-27T21:36:00+00:00",
-      "refs": [
-        {
-          "source": "SBS 뉴스",
-          "title": "Gyeongju City Officials Detained in Cambodia While Attempting to Bring Seasonal Workers",
-          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5XbnNxRWJLNjlwUTZTbUx5YS0xNWo1d2V5VUhMSkc0YnFjbGdTN1AzMjBUMXkwQi12X2dIckh4dGtac2hPOWZfSmhtYUlDcndRMGl0alpJdzNnNEFNNXBlcEdjcmVGUdIBZkFVX3lxTE5XbnNxRWJLNjlwUTZTbUx5YS0xNWo1d2V5VUhMSkc0YnFjbGdTN1AzMjBUMXkwQi12X2dIckh4dGtac2hPOWZfSmhtYUlDcndRMGl0alpJdzNnNEFNNXBlcEdjcmVGUQ?oc=5"
-        },
-        {
-          "source": "국민일보",
-          "title": "Gyeongju Official Detained in Cambodia on Human Trafficking Allegation While Escorting Seasonal Workers",
-          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE82VExiN0haem1fdURXV0Qxall0SklYdGlzc1BuamptR29rdVppLWJGTm44MXBjWmdCRzJlRVpkNHFYUDdreFRvd1gtRWU1RWo2MFhfWmVlb2Ewb19a?oc=5"
-        },
-        {
-          "source": "The Korea Herald",
-          "title": "Korean city official detained in Cambodia over suspected human trafficking",
-          "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE4xVnpEM0ZOUmx2V29nU01UZEhZLURsMjlfSjBWbXJmaG5sRmxCUHZRVjBPWU1sZzk5QkhoWFZXZVU1cWl1dVIyUF92WHhsSDB5cVZFTGcwUQ?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "cambodia",
-      "global": false,
-      "title_km": "មន្ត្រីក្រុងនៃប្រទេសកូរ៉េខាងត្បូង ត្រូវបានឃាត់ខ្លួននៅកម្ពុជាពីបទសង្ស័យជួញដូរមនុស្ស",
-      "title_en": "South Korean City Official Detained in Cambodia over Suspected Human Trafficking",
-      "brief_km": "មន្ត្រីមកពីរដ្ឋបាលក្រុង Gyeongju នៃប្រទេសកូរ៉េខាងត្បូង ត្រូវបានឃាត់ខ្លួននៅក្នុងប្រទេសកម្ពុជា ពីបទសង្ស័យជួញដូរមនុស្ស។ ការឃាត់ខ្លួននេះបានកើតឡើង ខណៈពេលកំពុងព្យាយាមអមដំណើរពលកររដូវកាលទៅកាន់ប្រទេសកូរ៉េខាងត្បូង។ ប្រភពព័ត៌មានបានរាយការណ៍ខុសគ្នាអំពីចំនួនមនុស្សដែលត្រូវបានឃាត់ខ្លួន ដោយសារព័ត៌មាន SBS បានរាយការណ៍ថាមានមន្ត្រីច្រើនរូប ឯប្រភពផ្សេងទៀតរាយការណ៍ថាមន្ត្រីតែម្នាក់ប៉ុណ្ណោះ។",
-      "brief_en": "A South Korean official from Gyeongju City has been detained in Cambodia on allegations of human trafficking. The detention took place while attempting to escort seasonal workers to South Korea. News outlets differed on the number of people held, with SBS reporting multiple officials were detained, while other outlets reported one official was detained.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "none",
-      "photo_tried": 5,
       "published": "2026-12-27T23:48:45+00:00"
     },
     {
       "key": "1ad236d048",
       "lang": "en",
       "title": "Maybank Singapore Hit by Cyberattack, With S$227,000 in Unauthorised Transfers & About 1,160 Customers Affected",
-      "outlets": 3,
+      "outlets": 7,
       "topics": [
         "invest"
       ],
@@ -101,7 +281,7 @@
         "singapore"
       ],
       "official": false,
-      "latest": "2026-12-27T19:35:00+00:00",
+      "latest": "2026-12-28T06:37:36+00:00",
       "first": "2026-12-27T19:35:00+00:00",
       "refs": [
         {
@@ -118,6 +298,26 @@
           "source": "The Business Times",
           "title": "Maybank Singapore hit by cyberattack; unauthorised fund transfers total S$227,000",
           "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPN1BlTWp5ZDB5ZHRSc2UxSWpWc1hPTUctLWxobnFWdlZXeEVjd3FMUWwtRnhyaFhIdWdPdUFIbFc2ZGxtTUoxek9XQ0JLTkh5MkVmRDZOY1B0eG95cGRkQ0N6VG1VM2UwVlJleTJDdUZBNmtYeGd0ME1xV0xFd1JDSnY4N21xZFh2QUt5Q3Znb0U2aXFFdXJ5TXJ5ei1JRjB5dHlXSmlERlJzWkZ5X0I3RUN3QmNVRmU3VWk4WG1UMkdpd2VYNVUwcHVlcHlwSVZGem9JeU5hWlJjUQ?oc=5"
+        },
+        {
+          "source": "jiji press",
+          "title": "Maybank Singapore to refund S$227,000 lost in cyberattack",
+          "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBwZnMwVG5Uc3RQV3ZpZkE0cU94YmhmWVA3cGZCWU5qV2ZsVWNEam1CNEtFMzR2VmJ0dk9YNTY4bmhJMXE4YXlMNHhrNDNRaTRvV2xfaEwzbnJWdDZicmszNU5pbU95VVFCV1lnUzJR?oc=5"
+        },
+        {
+          "source": "AASTOCKS.com",
+          "title": "Maybank Singapore Hit by Cyberattack With Total Losses of SGD227,000; MAS Urges All Financial Institutions to Strengthen Cybersecurity",
+          "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQc3YxSDF0bFExWXZuazlZellTUFpsTmctV1Jha1cwaTQtdGtiQTk1ek9HMW5yZ1hkX2ZUbmllUk9iOEYydERrYXJBTUZIU2dYaDNoNWRHRXZvc0phT0dBbjJMS0pkMW0xb082aEp2TDJMM1BfaWJ1YmNUclRCck9xTlNfSFl1QQ?oc=5"
+        },
+        {
+          "source": "scoop.my",
+          "title": "Maybank Singapore to reimburse 138 customers after $227,000 cyberattack on web banking",
+          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPTTR3aFI1a1lueXJEOC1KdGRwNGRaS1ZObjJXUWYwWnpOUmE5ZzFWRWY1TnhMSXkxbHlTMkNuRDNCbzIwT1JKWWNJQURVR3hQeTNBOXdIX3FwVkxaTnlTRVF1RElkdnNHeU0wSHI3VVRIbjFxNndISVQ1eXZZcEZsSkhhYTZFUWprT3pQaDhWN05YQ1VtQjJtWGw0dUtTQktfMDk0aE01dFZWWDQ4LXZRcEVWRWJxZ1FDYnc?oc=5"
+        },
+        {
+          "source": "Reuters",
+          "title": "Malaysia's Maybank restricts web banking in Singapore after cyberattack",
+          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQeHRMQ2ozenh5WG91X19OYk8wdmlGWUgyckpiWUhtU2JTMkhDOTBnOUJUOF9pM1U4cXN2UEVqcjI3YlBhSTNFUUVYTnZadnZHX25zYVpuTVdCZFcyWjlNT1VxV2FDT3FncUZBVjNFd3BYRTIzSVpzWXFidC1WWUtuSHdTLTkwWThpQlhzS1BXcjRGS09wZ1huM3F5dFlVZnJvaWk2NGNHMTFMdjVFWDl6R2plaFR5bWoyeGZqRzc2MA?oc=5"
         }
       ],
       "media": [],
@@ -132,7 +332,11 @@
       "check_v": 2,
       "photo_words": "none",
       "photo_tried": 5,
-      "published": "2026-12-27T23:48:45+00:00"
+      "published": "2026-12-27T23:48:45+00:00",
+      "merged": [
+        "6868d82e4e"
+      ],
+      "updated": "2026-12-28T06:37:36+00:00"
     },
     {
       "key": "6ce1aae932",
@@ -252,6 +456,171 @@
       "published": "2026-12-27T23:48:45+00:00"
     },
     {
+      "key": "cd43ad0b7c",
+      "lang": "en",
+      "title": "67 Bangladeshis arrested in Cambodian raid on suspected online scam operation",
+      "outlets": 8,
+      "topics": [
+        "useful"
+      ],
+      "countries": [
+        "cambodia",
+        "thailand",
+        "myanmar"
+      ],
+      "official": false,
+      "latest": "2026-12-27T14:46:06+00:00",
+      "first": "2026-12-25T07:19:25+00:00",
+      "refs": [
+        {
+          "source": "The Business Standard",
+          "title": "67 Bangladeshis arrested in Cambodian raid on suspected online scam operation",
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQNGJ0VjdmUXR4bTQ5ejhfTmpxRVpXTDNIOUxlenVYTzRkWi15NWxrVXZQMmFtNDBhOF94VDk4d3ZPTFJIYkk1UWpfcXpSbzJYUi1uNXRJR2NwUTFVQm1MbmhScmk5dEZkLWYzU1dUZUZNMWZFWUN2MGp6d0xrOURwM0FqWHpWYkFmWk1Fb25SUloyaGRZZzBvakpVVTZLTTlDS1JKeElNQXphZ3NMSVp6UlFGME1UM0JlakhqSg?oc=5"
+        },
+        {
+          "source": "news.sbs.co.kr",
+          "title": "China, Myanmar, and Thailand Joint Operation Arrests 478 Online Scam Suspects",
+          "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1qblV3RTFjQnhGNlNnaW9GMTYwZjhYalhTUVE2X0hUN1Y4dER1aFhxekVYNUlhVDg1OUxMMmc5Yy1SUlM3ZWVNN3BPa0s4dzNzR3VwaGhTeWlWd3FLd3AwNUczdk8zVDBkYUtNNDB3?oc=5"
+        },
+        {
+          "source": "New Age BD",
+          "title": "124 Bangladeshis arrested in Cambodia over online scams",
+          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOX3dRQUhqcG1WMUtsR19YS2lqb01WalZzT2pkcjVIekc1bUtXY0VLR2hWanFXN3Q1S3d5SnhYYnY5U0Q1NkhoN0pkVGtBZ2JKdU53RnhyZkR6MEJlLVNoRHFyVjlTT1ltZGRGUDBYd0ozTS1FTlRaTnFCVjNOTkw1WlVNUHJuN1NRN1U2RFlILUJLdy1iaEJremlsNTQ0Rm9SclpZ?oc=5"
+        },
+        {
+          "source": "Vietnam.vn",
+          "title": "China, Myanmar, and Thailand jointly arrested 478 suspects at fraud rings.",
+          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPazN4a1JYQzhVNUVEZEpRLTh3M1VWaUtpLVRNTjR3Q051T3g0ZFNSbUhEckpMS2hDa1RyeE9oTUlHSUZUdU1Tekc2UWdnY0JzX3JKMDNnekJjZlF6ejcyU3VfbHo0b0oxdHFUZUxhOUFBcVJzUWp3Sko1Ml9zTUNTcVZNTGlidFFoNEJPX3lyYjRBY0ZKT1VycjVwdm53cW5oOEs4QkQyMGI?oc=5"
+        },
+        {
+          "source": "The Star",
+          "title": "China reports 478 Myawaddy scam arrests in December 25 update",
+          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNVkFaSlhJbGtrOHZTa3QxblFZQjhuTmhFQjFRQVN0aURSbHpOODVsVHc2N0NKNUx5Q29VWjFjR25fclVxU01QbU5xZGM1dFNDS2xNUEJOSXBINzgyd0lxT0N3aDFjZ3pVYUdMdFJxNXFteE55a0RRd2NLU1hOUlpRZ0Z3anVqRVM1ZF9Jb0RhbGVld2tkOE5QWkFxelBabDlkQWtUeHFQT0llVkE1cURoSlhUcW9NXzBzUGVhVUc2NGM1UQ?oc=5"
+        },
+        {
+          "source": "Nation Thailand",
+          "title": "China reports 478 Myawaddy scam arrests in Dec 25 update",
+          "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBJdEZRRlVNaWpzbmc4emQ3REVfbVhDbk9iU1cwemlfSWQzR2RucTFKR3hSRzVxLUp1VURfWFhjcFNuM3pseWxzMDQ0b3hPYWdxX1hqMFFhTXROQ0RkZ2h5cjB3?oc=5"
+        },
+        {
+          "source": "NST Online",
+          "title": "China, Myanmar, Thailand police arrest 478 in telecom scam crackdown",
+          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPSXZlbklzelpTUGhkbDdacVVxVDU4QzloODJkUGEyVDBySTZ5VEFkTVhIV3l2WlQyVU5GazlETXh5WDF0VzUzQ3BPa0FENzluVmo2TFlhQzFOeGhFeHBSMm4yOE5GcDFER0ZTcmFLSnhKbTlCTTdWR1Z5U0dNN1pOY2hzVTVrVFA1WXQ2UWlmNVNUZG1MeWpLNWdFaGFYYXF3ME4wSU5kYjJXUXhoYjZWMUpMVG9DQdIBuwFBVV95cUxNSkVVU0N6N3V1b2R5SVB3djFPLUV1OVdraTZFbUdEajg0N0ZfSG1PNWRpSmdCYU9SVXlUTjdNeWJoR1k1NVlmaGRJQzVGVTRTMHZSWHZLUHlBQkZ5TE8tLTdxOF9vSjVrYVZwUXJxTG9hZUpDWkdDd3RTNmhhUU1BOGxLUDBIakNpdkFXbXJ5VG1OM0FPbnBYSU1BYnEyR3pLaUxETUcxRVROdmZsNlZUcThnZzVHeHY3eUNF?oc=5"
+        },
+        {
+          "source": "Cambodianess",
+          "title": "Cambodia Raids 1,018 Online Scam Sites, Arrests 32,650 Suspects: Report",
+          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNRzNZV0czTzdrQ1BmZTI3M2hZTnZoNWkzVVpnQ2VRRGhGUnlqUEphbjR6My1ERkIwelF4RHpYd1p2SUJ1dC1wZW1ZNXRVNUdaZVZnWnRKU2VwcGhqQ0NVMmUxMlp6dk5YOGNwVmhxaVNsRHZDVzZfVkM1YlFuajU3VzVmaGU2U3lIU3IxbkQ5NzZQREZXNnByNTNqNjBDc3FvRHc?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "cambodia",
+      "global": false,
+      "merged": [
+        "0b4d59bae8",
+        "58cd30eb4d",
+        "5ef059ec87"
+      ],
+      "updated": "2026-12-27T00:44:42+00:00",
+      "photo_tried": 5,
+      "photo_words": "none",
+      "title_km": "អាជ្ញាធរកម្ពុជាបង្រ្កាបទីតាំងឆបោកតាមប្រព័ន្ធអ៊ីនធឺណិត និងឃាត់ខ្លួនជនបរទេសជាច្រើននាក់",
+      "title_en": "Cambodian Authorities Raid Online Scam Operations, Arrest Foreign Suspects",
+      "brief_km": "យោងតាមកាសែត Khmer Times អាជ្ញាធរបានចុះបង្ក្រាបទីតាំងសង្ស័យប្រតិបត្តិការឆបោកតាមប្រព័ន្ធអ៊ីនធឺណិតនៅក្នុងខណ្ឌចំការមន និងបានឃាត់ខ្លួនជនបរទេសចំនួន ៧៦ នាក់។ កាសែត The Business Standard បានរាយការណ៍ថា ជនជាតិបង់ក្លាដែសចំនួន ៦៧ នាក់ ត្រូវបានចាប់ខ្លួននៅក្នុងប្រតិបត្តិការបង្ក្រាបរបស់កម្ពុជាលើទីតាំងសង្ស័យឆបោកតាមប្រព័ន្ធអ៊ីនធឺណិត។ ដោយឡែក កាសែត Free Malaysia Today បានរាយការណ៍ថា កម្ពុជាបានចុះបង្ក្រាបទីតាំងឆបោកតាមប្រព័ន្ធអ៊ីនធឺណិតចំនួន ១,០១៨ កន្លែង និងបានឃាត់ខ្លួនជនសង្ស័យចំនួន ៣២,៦៥០ នាក់។",
+      "brief_en": "According to Khmer Times, authorities raided a suspected online scam operation in Chamkar Mon district and arrested 76 foreign nationals. The Business Standard reported that 67 Bangladeshis were arrested during a Cambodian raid on a suspected online scam operation. Meanwhile, Free Malaysia Today reported that Cambodia has raided 1,018 online scam sites and arrested 32,650 suspects.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-25T07:48:56+00:00"
+    },
+    {
+      "key": "ea039fac63",
+      "lang": "en",
+      "title": "Telegraph: Russia allegedly spoofed GPS on British flights 2,355 times in 2026",
+      "outlets": 8,
+      "topics": [
+        "travel"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-27T13:10:59+00:00",
+      "first": "2026-12-27T06:38:11+00:00",
+      "refs": [
+        {
+          "source": "Ink.com",
+          "title": "Telegraph: Russia allegedly spoofed GPS on British flights 2,355 times in 2026",
+          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPREM3QnhEUWdWXzZWODYwT1FodFJoU2Q1N0JRRjB3bUdjTXlrd2JaMW5YeDFzamdHS0lCbDlkWmxNWHRZM3N2TjBwWGduOG84Ul81aEJWX3lSSUw2OXo1RmdrWTlTNzFyTXFoY19MeGdPMWZxUTFxenFGbG5OZ2lNelpJV1NtRDlSWUNoNXc0bUFtSE0yUnBIM1ZHY0lRSTVia1ZQM00xYmM?oc=5"
+        },
+        {
+          "source": "cwibc.co.id",
+          "title": "Russia Suspected of GPS Spoofing on 2355 British Flights",
+          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBpOG9vUGx5ZGlOV2FMSWxqVm9PVjc1bDJfdm5xVUJ6NzFsZHVfcWlSU3QzOGRCbGZxMDV2TFlIV1lMZWphMUpxZnlXT0RBMlNUTmt2VVhVX3drQlhIZElic2w5NlYzY2t0Wmc?oc=5",
+          "weak": true
+        },
+        {
+          "source": "CNBC TV18",
+          "title": "Russia suspected of GPS spoofing on over 2,300 British Airline flights, raising aviation safety concerns",
+          "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQMmZXdWhpLTdNc05wMG9zT0ZmcVJULXZwa1ZKZTZvcVBYVUU1UXRGaXNIV1VfVGRpbFdKc1E0V2gyV1p5eXZ0dFpJeDN6T0VUMzdrcHNQbFRJNndxRlVHSGJTcTVlNGV3WjFIaUVZdXA1S1hienN5ank1VF9kQ3I0SHdWYTVwR0tlMWNhdHBXX1NxWmo1MkxKX3hwWU5mUGc4eVdCZGwzc19yeVB0M09Mam1tYWc2d3F3ZlYwcHNsdkotRU0xbmhGNXZ2UHVzNnUwVXVyM3NnaXVmVXZfZ3lv0gHkAUFVX3lxTFBrbXdQNlh6RDQtVnpWTDBCc2F2VmMyX3NURWVlRUVzWDVLTTcxQ3V4MmpXanJhajhRZ2NLVnRtb2M5dmtSNG5INi1DeHBONXBKSWpWZlJpUmJLSjZLUE84b05jWC1XZ2lSam1XTE5lY3R5Uk1EOGxIdVpqWEdDc3l0Nm9MN1gycnFReVZaRHVCNm85alM4dkZJYXpBbU9NanB0TS1lV285SFVBdW90eWNnak9iWUIycDJMR1lDZUk1SXBWTmxUQ1daOGJLdGhmSDdsY1VVVlAzRmh3a0k5eEpfTDNVcA?oc=5"
+        },
+        {
+          "source": "Breakingthenews.net",
+          "title": "Russia said to have hacked GPS on 2,355 UK flights",
+          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPUjNPdTJaMEw5VGUxREU5Um1YZVQ3dEgxUFhRM1VYd0Q3UXYzaFRsY1FmMmdFZmhsTzBlZkpOdDNuZEpMbjcxczh4R0NHT3RtbGJrQzlzd1lubWp6eUNBSW9iOTZOWGxjaEFjcWF5QlI5WmlveGQ3RnRwdkhKdENiN0lETDYxTkotdUk1NUVWQmdJdzJ6V3NTYjB3?oc=5"
+        },
+        {
+          "source": "Daily Observer",
+          "title": "Russian fake signals misplace thousands of UK flights",
+          "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE1PTkE0UWY4cXNJaktkZjlqWmZVQWRiOTNFS0dKdGdzamhrU3VQQU9PSjJCaU04T0J3SlZuSDNRYmVuTDVvNnBBeUl3?oc=5"
+        },
+        {
+          "source": "Balkanweb.com",
+          "title": "“Security concerns”/ “The Telegraph”: Alarm in British civil aviation. Thousands of flights with fake GPS signals, suspicions of Russian interference",
+          "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQdndBRWd5ZFNRdTQ3Snk2UDBEQ0RNSGlnbm9GYjJldmlFQUNPelExaGlQOUJpWlhQa3U1SVlzamU1eTBKX1R3U2hlN0ZyS3oydlo1QkdGQndfVklUM01HRXlsTVNXYy1kQld4ZEdIcTFXZkJfbDhZbm8wRmdSeEp5QjBXWlNNZ1RwWHlzZEM2OVlPclR0WUxZcTNwX2dIc0hLLTRuZ0FCcjdRaC1uQUNRRm9ybndZSllpMl8xNHRUQWIzVXVpU2NfeVFLQ19BYUFrXzE3RlR6bjZEQUFyOTJNRmJ5MnRBdG16cnhVVXhXeXdtZGVkblk5bUJTeXV4MXRp?oc=5"
+        },
+        {
+          "source": "International Business Times UK",
+          "title": "Flight GPS: Russia Suspected After 2,355 Spoofing Incidents Hit British Airlines, Raising Safety Fears",
+          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxORU1TaTJzaDUxRE1MTnozMUZyLW5LOC1iT2FRZ2xoNnhKTW42SFA5em9YNHVsbUhNZFVyclUzaTluM2lWbnBvazFnNVVEdlNRNkhZOExBRTZVbi0zblk5UXFCZFo3MVE0Q2FJOXllWHNyT0ptT3YtTVV1aENPRU5ocHcxZXQ1czFWMV9WVjdENHRtUS1mNUtJeENaOA?oc=5"
+        },
+        {
+          "source": "LBC",
+          "title": "British flights hit by suspected Russian GPS spoofing attacks",
+          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBoSGtXTUg2TEN4b3hXUHh0bnRCRmo5TzJGRW9OSkE5b1JWdmFORVlqM3dpWXpZdHFrblpxNC10X2RwNzBpWXRqM0liZU1OVEtWV0RjMG1EaFRVZllYclBVUjBWVDdwZVdoWWdQRlh6VVo5Umh4QVE?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "western",
+      "global": true,
+      "merged": [
+        "8761daaaa6",
+        "dbd66b8bd7"
+      ],
+      "updated": "2026-12-27T15:00:53+00:00",
+      "photo": {
+        "src": "https://images.unsplash.com/flagged/photo-1579750481098-8b3a62c9b85d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8YWlycGxhbmUlMjBjb2NrcGl0JTIwbmF2aWdhdGlvbnxlbnwxfDB8fHwxNzk4MzU4MzQ4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/airplane-cockpit-with-glowing-instrument-panels-kjqTlMHLci4?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Andrés Dallimonti",
+        "author_page": "https://unsplash.com/@andres_dallimonti?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "An airplane cockpit at night with glowing instrument panels and a horizon line",
+        "kind": "topic",
+        "words": "airplane cockpit navigation",
+        "v": 5
+      },
+      "photo_words": "airplane cockpit navigation",
+      "photo_tried": 5,
+      "title_km": "ជើងហោះហើររាប់ពាន់នៅចក្រភពអង់គ្លេសជួបប្រទះសញ្ញា GPS ក្លែងក្លាយ ចំពេលមានការសង្ស័យពីការជ្រៀតជ្រែករបស់រុស្ស៊ី",
+      "title_en": "Thousands of UK Flights Affected by Fake GPS Signals Amid Suspicions of Russian Interference",
+      "brief_km": "វិស័យអាកាសចរណ៍ស៊ីវិលនៅចក្រភពអង់គ្លេសបានលើកឡើងពីការព្រួយបារម្ភផ្នែកសន្តិសុខ បន្ទាប់ពីជើងហោះហើររាប់ពាន់នៅក្នុងប្រទេសនេះត្រូវរំខានដោយសញ្ញា GPS ក្លែងក្លាយ។ ប្រព័ន្ធ GPS គឺជាប្រព័ន្ធផ្អែកលើរណប ដែលត្រូវបានប្រើប្រាស់នៅទូទាំងពិភពលោកសម្រាប់ការរុករក និងតាមដានទីតាំង។ សារព័ត៌មាន The Telegraph បានរាយការណ៍ពីការប្រកាសអាសន្ននៅទូទាំងវិស័យអាកាសចរណ៍ ពាក់ព័ន្ធនឹងការរំខានដល់ប្រព័ន្ធរុករកទាំងនេះ។ មានការសង្ស័យថា ការជ្រៀតជ្រែកពីប្រទេសរុស្ស៊ីគឺជាដើមហេតុនៅពីក្រោយការបញ្ជូនសញ្ញារណបក្លែងក្លាយ ដែលធ្វើឱ្យយន្តហោះវង្វេងទីតាំង។",
+      "brief_en": "British civil aviation has raised security concerns after thousands of flights in the United Kingdom were affected by fake GPS signals. GPS is a satellite system used globally for navigation and location tracking. Media outlet The Telegraph reported alarm across the country's aviation sector regarding the navigation disruptions. There are suspicions of Russian interference behind the fake satellite signals misleading aircraft.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-27T07:48:50+00:00"
+    },
+    {
       "key": "9d737b4385",
       "lang": "en",
       "title": "Pochentong Public Park: Hun Manet announces a series of improvements after two days open",
@@ -288,16 +657,10 @@
           "snip": "December 26, 2026 — Cambodian Prime Minister Hun Manet on Friday officially inaugurated the Pochentong Public Park, opening a more than $238,000 recreational space built on part of the former Phnom Penh International…"
         }
       ],
-      "media": [
-        {
-          "type": "photo",
-          "link": "https://t.me/BTVNEWSGlobal/10166",
-          "source": "BTV",
-          "published": "2026-12-26T04:17:54+00:00"
-        }
-      ],
+      "media": [],
       "region": "cambodia",
       "global": false,
+      "photo_words": "none",
       "title_km": "កម្ពុជាសម្ពោធសួនច្បារសាធារណៈពោធិ៍ចិនតុងនៅលើទីតាំងអតីតអាកាសយានដ្ឋានភ្នំពេញ",
       "title_en": "Cambodia Inaugurates Pochentong Public Park at Former Phnom Penh Airport Site",
       "brief_km": "នាយករដ្ឋមន្ត្រី សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត បានសម្ពោធដាក់ឱ្យប្រើប្រាស់ជាផ្លូវការនូវសួនច្បារសាធារណៈពោធិ៍ចិនតុង កាលពីថ្ងៃសុក្រ ថ្ងៃទី២៦ ខែធ្នូ ឆ្នាំ២០២៦។ ទីតាំងកម្សាន្តនេះត្រូវបានកសាងឡើងនៅលើផ្នែកខ្លះនៃអតីតអាកាសយានដ្ឋានអន្តរជាតិភ្នំពេញ ក្នុងខណ្ឌពោធិ៍សែនជ័យ។ បន្ទាប់ពីបើកដំណើរការបាន ២ ថ្ងៃ សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត បានប្រកាសពីការរៀបចំកែលម្អបន្ថែមជាច្រើនទៀតសម្រាប់សួនច្បារនេះ។",
@@ -305,8 +668,8 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "photo_words": "city park",
-      "published": "2026-12-27T23:48:45+00:00"
+      "published": "2026-12-27T23:48:45+00:00",
+      "photo_tried": 5
     },
     {
       "key": "affc559f00",
@@ -425,6 +788,46 @@
       "published": "2026-12-27T11:49:06+00:00"
     },
     {
+      "key": "ef57077b70",
+      "lang": "en",
+      "title": "Police probe BTS-linked ticket scams involving 118 victims",
+      "outlets": 1,
+      "topics": [
+        "useful"
+      ],
+      "countries": [
+        "indonesia"
+      ],
+      "official": false,
+      "latest": "2026-12-27T09:56:32+00:00",
+      "first": "2026-12-27T09:56:32+00:00",
+      "refs": [
+        {
+          "source": "Antara",
+          "title": "Police probe BTS-linked ticket scams involving 118 victims",
+          "link": "https://en.antaranews.com/news/451592/police-probe-bts-linked-ticket-scams-involving-118-victims",
+          "snip": "Greater Jakarta Police are investigating three reports of alleged fraud and embezzlement involving BTS concert ticket ..."
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "single": true,
+      "critical": true,
+      "global": false,
+      "bg_km": "BTS គឺជាក្រុមតន្ត្រីបុរសដ៏ល្បីល្បាញរបស់កូរ៉េខាងត្បូង។",
+      "bg_en": "BTS is a well-known South Korean boy band.",
+      "title_km": "នគរបាលឥណ្ឌូណេស៊ីស៊ើបអង្កេតការឆបោកសំបុត្រប្រគំតន្ត្រី BTS ដែលមានជនរងគ្រោះ ១១៨ នាក់",
+      "title_en": "Indonesian Police Investigate BTS Ticket Scams Involving 118 Victims",
+      "brief_km": "នគរបាល Greater Jakarta កំពុងធ្វើការស៊ើបអង្កេតលើរបាយការណ៍ចំនួន ៣ ពាក់ព័ន្ធនឹងការចោទប្រកាន់ពីបទឆបោក និងការកេងបន្លំ។ BTS គឺជាក្រុមតន្ត្រីបុរសដ៏ល្បីល្បាញរបស់កូរ៉េខាងត្បូង។ ករណីទាំងនេះពាក់ព័ន្ធនឹងការឆបោកសំបុត្រដែលភ្ជាប់ទៅនឹងការប្រគំតន្ត្រី BTS។ ការឆបោកដែលត្រូវបានរាយការណ៍ទាំងនេះបានប៉ះពាល់ដល់ជនរងគ្រោះសរុបចំនួន ១១៨ នាក់។",
+      "brief_en": "The Greater Jakarta Police are investigating three reports of alleged fraud and embezzlement. BTS is a well-known South Korean boy band. The cases involve ticket scams linked to a BTS concert. The reported scams have affected a total of 118 victims.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "concert ticket",
+      "photo_tried": 5,
+      "published": "2026-12-28T07:49:23+00:00"
+    },
+    {
       "key": "e5f5cfc79e",
       "lang": "km",
       "title": "សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត នាយករដ្ឋមន្រ្តីនៃព្រះរាជាណាចក្រកម្ពុជា និង លោកជំទាវ ព្រមទាំងគណៈប្រតិភូជាន់ខ្ពស់កម្ពុជា អញ្ចើញដល់អាកាសយានដ្ឋានអន្តរជាតិ Guilin Liangjiang នៃសាធារណរដ្ឋប្រជាមានិតចិន ប្រកបដោ",
@@ -516,92 +919,6 @@
       "published": "2026-12-18T11:48:52+00:00"
     },
     {
-      "key": "ea039fac63",
-      "lang": "en",
-      "title": "Russian fake signals misplace thousands of UK flights",
-      "outlets": 8,
-      "topics": [
-        "travel"
-      ],
-      "countries": [],
-      "official": false,
-      "latest": "2026-12-27T15:00:53+00:00",
-      "first": "2026-12-27T06:38:11+00:00",
-      "refs": [
-        {
-          "source": "Daily Observer",
-          "title": "Russian fake signals misplace thousands of UK flights",
-          "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE1PTkE0UWY4cXNJaktkZjlqWmZVQWRiOTNFS0dKdGdzamhrU3VQQU9PSjJCaU04T0J3SlZuSDNRYmVuTDVvNnBBeUl3?oc=5"
-        },
-        {
-          "source": "Balkanweb.com",
-          "title": "“Security concerns”/ “The Telegraph”: Alarm in British civil aviation. Thousands of flights with fake GPS signals, suspicions of Russian interference",
-          "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQdndBRWd5ZFNRdTQ3Snk2UDBEQ0RNSGlnbm9GYjJldmlFQUNPelExaGlQOUJpWlhQa3U1SVlzamU1eTBKX1R3U2hlN0ZyS3oydlo1QkdGQndfVklUM01HRXlsTVNXYy1kQld4ZEdIcTFXZkJfbDhZbm8wRmdSeEp5QjBXWlNNZ1RwWHlzZEM2OVlPclR0WUxZcTNwX2dIc0hLLTRuZ0FCcjdRaC1uQUNRRm9ybndZSllpMl8xNHRUQWIzVXVpU2NfeVFLQ19BYUFrXzE3RlR6bjZEQUFyOTJNRmJ5MnRBdG16cnhVVXhXeXdtZGVkblk5bUJTeXV4MXRp?oc=5"
-        },
-        {
-          "source": "International Business Times UK",
-          "title": "Flight GPS: Russia Suspected After 2,355 Spoofing Incidents Hit British Airlines, Raising Safety Fears",
-          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxORU1TaTJzaDUxRE1MTnozMUZyLW5LOC1iT2FRZ2xoNnhKTW42SFA5em9YNHVsbUhNZFVyclUzaTluM2lWbnBvazFnNVVEdlNRNkhZOExBRTZVbi0zblk5UXFCZFo3MVE0Q2FJOXllWHNyT0ptT3YtTVV1aENPRU5ocHcxZXQ1czFWMV9WVjdENHRtUS1mNUtJeENaOA?oc=5"
-        },
-        {
-          "source": "Ink.com",
-          "title": "Telegraph: Russia allegedly spoofed GPS on British flights 2,355 times in 2026",
-          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPREM3QnhEUWdWXzZWODYwT1FodFJoU2Q1N0JRRjB3bUdjTXlrd2JaMW5YeDFzamdHS0lCbDlkWmxNWHRZM3N2TjBwWGduOG84Ul81aEJWX3lSSUw2OXo1RmdrWTlTNzFyTXFoY19MeGdPMWZxUTFxenFGbG5OZ2lNelpJV1NtRDlSWUNoNXc0bUFtSE0yUnBIM1ZHY0lRSTVia1ZQM00xYmM?oc=5"
-        },
-        {
-          "source": "LBC",
-          "title": "British flights hit by suspected Russian GPS spoofing attacks",
-          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBoSGtXTUg2TEN4b3hXUHh0bnRCRmo5TzJGRW9OSkE5b1JWdmFORVlqM3dpWXpZdHFrblpxNC10X2RwNzBpWXRqM0liZU1OVEtWV0RjMG1EaFRVZllYclBVUjBWVDdwZVdoWWdQRlh6VVo5Umh4QVE?oc=5"
-        },
-        {
-          "source": "cwibc.co.id",
-          "title": "Russia Suspected of GPS Spoofing on 2355 British Flights",
-          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBpOG9vUGx5ZGlOV2FMSWxqVm9PVjc1bDJfdm5xVUJ6NzFsZHVfcWlSU3QzOGRCbGZxMDV2TFlIV1lMZWphMUpxZnlXT0RBMlNUTmt2VVhVX3drQlhIZElic2w5NlYzY2t0Wmc?oc=5",
-          "weak": true
-        },
-        {
-          "source": "TRT World",
-          "title": "Thousands of UK flights hit by suspected Russian GPS interference",
-          "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBEUjluRFJ2SlB0blhNb3lJaE96eVExVzFRNmZlZ0tRa0FTVEhib0plZURGNnRaVVJXNFNKYjJiN0JFM1FWQlFIekFPbVZ6R09WLXRKcGhVcVA?oc=5"
-        },
-        {
-          "source": "CNBC TV18",
-          "title": "Russia suspected of GPS spoofing on over 2,300 British Airline flights, raising aviation safety concerns",
-          "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQMmZXdWhpLTdNc05wMG9zT0ZmcVJULXZwa1ZKZTZvcVBYVUU1UXRGaXNIV1VfVGRpbFdKc1E0V2gyV1p5eXZ0dFpJeDN6T0VUMzdrcHNQbFRJNndxRlVHSGJTcTVlNGV3WjFIaUVZdXA1S1hienN5ank1VF9kQ3I0SHdWYTVwR0tlMWNhdHBXX1NxWmo1MkxKX3hwWU5mUGc4eVdCZGwzc19yeVB0M09Mam1tYWc2d3F3ZlYwcHNsdkotRU0xbmhGNXZ2UHVzNnUwVXVyM3NnaXVmVXZfZ3lv0gHkAUFVX3lxTFBrbXdQNlh6RDQtVnpWTDBCc2F2VmMyX3NURWVlRUVzWDVLTTcxQ3V4MmpXanJhajhRZ2NLVnRtb2M5dmtSNG5INi1DeHBONXBKSWpWZlJpUmJLSjZLUE84b05jWC1XZ2lSam1XTE5lY3R5Uk1EOGxIdVpqWEdDc3l0Nm9MN1gycnFReVZaRHVCNm85alM4dkZJYXpBbU9NanB0TS1lV285SFVBdW90eWNnak9iWUIycDJMR1lDZUk1SXBWTmxUQ1daOGJLdGhmSDdsY1VVVlAzRmh3a0k5eEpfTDNVcA?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "western",
-      "global": true,
-      "photo": {
-        "src": "https://images.unsplash.com/flagged/photo-1579750481098-8b3a62c9b85d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8YWlycGxhbmUlMjBjb2NrcGl0JTIwbmF2aWdhdGlvbnxlbnwxfDB8fHwxNzk4MzU4MzQ4fDA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/airplane-cockpit-with-glowing-instrument-panels-kjqTlMHLci4?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Andrés Dallimonti",
-        "author_page": "https://unsplash.com/@andres_dallimonti?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "An airplane cockpit at night with glowing instrument panels and a horizon line",
-        "kind": "topic",
-        "words": "airplane cockpit navigation",
-        "v": 5
-      },
-      "photo_words": "airplane cockpit navigation",
-      "photo_tried": 5,
-      "title_km": "ជើងហោះហើររាប់ពាន់នៅចក្រភពអង់គ្លេសជួបប្រទះសញ្ញា GPS ក្លែងក្លាយ ចំពេលមានការសង្ស័យពីការជ្រៀតជ្រែករបស់រុស្ស៊ី",
-      "title_en": "Thousands of UK Flights Affected by Fake GPS Signals Amid Suspicions of Russian Interference",
-      "brief_km": "វិស័យអាកាសចរណ៍ស៊ីវិលនៅចក្រភពអង់គ្លេសបានលើកឡើងពីការព្រួយបារម្ភផ្នែកសន្តិសុខ បន្ទាប់ពីជើងហោះហើររាប់ពាន់នៅក្នុងប្រទេសនេះត្រូវរំខានដោយសញ្ញា GPS ក្លែងក្លាយ។ ប្រព័ន្ធ GPS គឺជាប្រព័ន្ធផ្អែកលើរណប ដែលត្រូវបានប្រើប្រាស់នៅទូទាំងពិភពលោកសម្រាប់ការរុករក និងតាមដានទីតាំង។ សារព័ត៌មាន The Telegraph បានរាយការណ៍ពីការប្រកាសអាសន្ននៅទូទាំងវិស័យអាកាសចរណ៍ ពាក់ព័ន្ធនឹងការរំខានដល់ប្រព័ន្ធរុករកទាំងនេះ។ មានការសង្ស័យថា ការជ្រៀតជ្រែកពីប្រទេសរុស្ស៊ីគឺជាដើមហេតុនៅពីក្រោយការបញ្ជូនសញ្ញារណបក្លែងក្លាយ ដែលធ្វើឱ្យយន្តហោះវង្វេងទីតាំង។",
-      "brief_en": "British civil aviation has raised security concerns after thousands of flights in the United Kingdom were affected by fake GPS signals. GPS is a satellite system used globally for navigation and location tracking. Media outlet The Telegraph reported alarm across the country's aviation sector regarding the navigation disruptions. There are suspicions of Russian interference behind the fake satellite signals misleading aircraft.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-27T07:48:50+00:00",
-      "merged": [
-        "8761daaaa6"
-      ],
-      "updated": "2026-12-27T15:00:53+00:00"
-    },
-    {
       "key": "0ed9164549",
       "lang": "en",
       "title": "Singapore to keep up diplomatic momentum to achieve Asean goals",
@@ -646,7 +963,7 @@
     {
       "key": "c4ca2832c1",
       "lang": "en",
-      "title": "Over 200 flights cancelled as heavy snow batters Hokkaido",
+      "title": "Snow disrupts Japan air travel, over 200 flights scrapped",
       "outlets": 5,
       "topics": [
         "travel"
@@ -656,6 +973,17 @@
       "latest": "2026-12-27T03:53:30+00:00",
       "first": "2026-12-27T02:23:44+00:00",
       "refs": [
+        {
+          "source": "The Jakarta Post",
+          "title": "Snow disrupts Japan air travel, over 200 flights scrapped",
+          "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPeTBZTVpYdzdfaTFRemVNYXFzd2FHU1VkYVlGSGlBTndOMVlNSU5aRDlPNERScHB2dTFPcVlMUUJrS3RtVDRKXzRKMVVhbjdCMUpFalk4WUZhTVoyeU9TcDRpcHdjcDNWR1N2NWtBWm1jZXJUenhCNFZ6OE9XRWIxOGR6OFZHXzJiYmlsMnBvRXN1VXVsdnJWVUtXblc0bm9USUp3d25BOVNGOUVfTzF0YkZQaWxSY2lDcW5RYW1WV3JHV1FjOGZyNUN4bGRHNFpXaE5GVWMzX0ZNcW85UU93ZGN3QUZBWjA?oc=5"
+        },
+        {
+          "source": "Inquirer – Global Nation",
+          "title": "Snow disrupts Japan air travel, over 200 flights scrapped",
+          "link": "https://globalnation.inquirer.net/353919/snow-disrupts-japan-air-travel-over-200-flights-scrapped",
+          "snip": "TOKYO, Japan— Heavy snow in Japan forced airlines to cancel more than 200 flights on Saturday, as officials issued a severe blizzard alert in the north. The landscape was blanketed in white in the northern Hokkaido…"
+        },
         {
           "source": "CNA",
           "title": "Over 200 flights cancelled as heavy snow batters Hokkaido",
@@ -671,34 +999,10 @@
           "source": "Borneo Bulletin",
           "title": "Heavy snow grounds 68 flights in Japan",
           "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBWZVhBTFI1WkpoX19YTmNDMzlpSEJUVUZFRHRmVmxGTS03QU53Q0ZzWkd0VmQwMFVLcmM0T1hHNG9RbFczYXlXTUtGc0tRMFhVWUp2LUxYTDVaR3lVWG81MnpFcmhOUUNYbTJaak4tZFhTR0Q2cThWZg?oc=5"
-        },
-        {
-          "source": "The Jakarta Post",
-          "title": "Snow disrupts Japan air travel, over 200 flights scrapped",
-          "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPeTBZTVpYdzdfaTFRemVNYXFzd2FHU1VkYVlGSGlBTndOMVlNSU5aRDlPNERScHB2dTFPcVlMUUJrS3RtVDRKXzRKMVVhbjdCMUpFalk4WUZhTVoyeU9TcDRpcHdjcDNWR1N2NWtBWm1jZXJUenhCNFZ6OE9XRWIxOGR6OFZHXzJiYmlsMnBvRXN1VXVsdnJWVUtXblc0bm9USUp3d25BOVNGOUVfTzF0YkZQaWxSY2lDcW5RYW1WV3JHV1FjOGZyNUN4bGRHNFpXaE5GVWMzX0ZNcW85UU93ZGN3QUZBWjA?oc=5"
-        },
-        {
-          "source": "Inquirer – Global Nation",
-          "title": "Snow disrupts Japan air travel, over 200 flights scrapped",
-          "link": "https://globalnation.inquirer.net/353919/snow-disrupts-japan-air-travel-over-200-flights-scrapped",
-          "snip": "TOKYO, Japan— Heavy snow in Japan forced airlines to cancel more than 200 flights on Saturday, as officials issued a severe blizzard alert in the north. The landscape was blanketed in white in the northern Hokkaido…"
         }
       ],
-      "media": [
-        {
-          "type": "video",
-          "link": "https://www.youtube.com/shorts/3Cx8YCy1cDk",
-          "source": "CNA",
-          "published": "2026-12-27T02:23:44+00:00",
-          "views": 29469
-        }
-      ],
+      "media": [],
       "region": "asia",
-      "yt": {
-        "link": "https://www.youtube.com/shorts/3Cx8YCy1cDk",
-        "source": "CNA",
-        "views": 29469
-      },
       "global": true,
       "merged": [
         "e3b31f1e3e"
@@ -712,7 +1016,21 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "published": "2026-12-27T11:49:06+00:00"
+      "published": "2026-12-27T11:49:06+00:00",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1774449071923-33ea5a68048f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8M3x8c25vdyUyMGFpcnBvcnQlMjBydW53YXl8ZW58MXwwfHx8MTc5ODQ0NTA4MXww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/white-airplane-on-a-snowy-airport-tarmac-6W0QoIgvycQ?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Ray Freimanis",
+        "author_page": "https://unsplash.com/@raymatthewx?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "White airplane on a snowy airport tarmac",
+        "kind": "topic",
+        "words": "snow airport runway",
+        "v": 5
+      }
     },
     {
       "key": "9f06913694",
@@ -815,65 +1133,6 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-27T07:48:50+00:00"
-    },
-    {
-      "key": "0b4d59bae8",
-      "lang": "en",
-      "title": "China, Myanmar, and Thailand jointly arrested 478 suspects at fraud rings.",
-      "outlets": 5,
-      "topics": [
-        "useful"
-      ],
-      "countries": [
-        "thailand",
-        "myanmar"
-      ],
-      "official": false,
-      "latest": "2026-12-27T00:44:42+00:00",
-      "first": "2026-12-26T09:01:00+00:00",
-      "refs": [
-        {
-          "source": "Vietnam.vn",
-          "title": "China, Myanmar, and Thailand jointly arrested 478 suspects at fraud rings.",
-          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPazN4a1JYQzhVNUVEZEpRLTh3M1VWaUtpLVRNTjR3Q051T3g0ZFNSbUhEckpMS2hDa1RyeE9oTUlHSUZUdU1Tekc2UWdnY0JzX3JKMDNnekJjZlF6ejcyU3VfbHo0b0oxdHFUZUxhOUFBcVJzUWp3Sko1Ml9zTUNTcVZNTGlidFFoNEJPX3lyYjRBY0ZKT1VycjVwdm53cW5oOEs4QkQyMGI?oc=5"
-        },
-        {
-          "source": "news.sbs.co.kr",
-          "title": "China, Myanmar, and Thailand Joint Operation Arrests 478 Online Scam Suspects",
-          "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1qblV3RTFjQnhGNlNnaW9GMTYwZjhYalhTUVE2X0hUN1Y4dER1aFhxekVYNUlhVDg1OUxMMmc5Yy1SUlM3ZWVNN3BPa0s4dzNzR3VwaGhTeWlWd3FLd3AwNUczdk8zVDBkYUtNNDB3?oc=5"
-        },
-        {
-          "source": "The Star",
-          "title": "China reports 478 Myawaddy scam arrests in December 25 update",
-          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNVkFaSlhJbGtrOHZTa3QxblFZQjhuTmhFQjFRQVN0aURSbHpOODVsVHc2N0NKNUx5Q29VWjFjR25fclVxU01QbU5xZGM1dFNDS2xNUEJOSXBINzgyd0lxT0N3aDFjZ3pVYUdMdFJxNXFteE55a0RRd2NLU1hOUlpRZ0Z3anVqRVM1ZF9Jb0RhbGVld2tkOE5QWkFxelBabDlkQWtUeHFQT0llVkE1cURoSlhUcW9NXzBzUGVhVUc2NGM1UQ?oc=5"
-        },
-        {
-          "source": "Nation Thailand",
-          "title": "China reports 478 Myawaddy scam arrests in Dec 25 update",
-          "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBJdEZRRlVNaWpzbmc4emQ3REVfbVhDbk9iU1cwemlfSWQzR2RucTFKR3hSRzVxLUp1VURfWFhjcFNuM3pseWxzMDQ0b3hPYWdxX1hqMFFhTXROQ0RkZ2h5cjB3?oc=5"
-        },
-        {
-          "source": "NST Online",
-          "title": "China, Myanmar, Thailand police arrest 478 in telecom scam crackdown",
-          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPSXZlbklzelpTUGhkbDdacVVxVDU4QzloODJkUGEyVDBySTZ5VEFkTVhIV3l2WlQyVU5GazlETXh5WDF0VzUzQ3BPa0FENzluVmo2TFlhQzFOeGhFeHBSMm4yOE5GcDFER0ZTcmFLSnhKbTlCTTdWR1Z5U0dNN1pOY2hzVTVrVFA1WXQ2UWlmNVNUZG1MeWpLNWdFaGFYYXF3ME4wSU5kYjJXUXhoYjZWMUpMVG9DQdIBuwFBVV95cUxNSkVVU0N6N3V1b2R5SVB3djFPLUV1OVdraTZFbUdEajg0N0ZfSG1PNWRpSmdCYU9SVXlUTjdNeWJoR1k1NVlmaGRJQzVGVTRTMHZSWHZLUHlBQkZ5TE8tLTdxOF9vSjVrYVZwUXJxTG9hZUpDWkdDd3RTNmhhUU1BOGxLUDBIakNpdkFXbXJ5VG1OM0FPbnBYSU1BYnEyR3pLaUxETUcxRVROdmZsNlZUcThnZzVHeHY3eUNF?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "merged": [
-        "b8cd3f2d31"
-      ],
-      "updated": "2026-12-27T00:44:42+00:00",
-      "photo_tried": 5,
-      "title_km": "ប្រទេសចិនរាយការណ៍ពីការចាប់ខ្លួនជនសង្ស័យឆបោកចំនួន ៤៧៨ នាក់នៅ Myawaddy ក្នុងបច្ចុប្បន្នភាពថ្ងៃទី២៥ ខែធ្នូ",
-      "title_en": "China Reports 478 Scam Arrests in Myawaddy in Dec 25 Update",
-      "brief_km": "ប្រទេសចិនបានរាយការណ៍ថា មនុស្សចំនួន ៤៧៨ នាក់ត្រូវបានចាប់ខ្លួននៅ Myawaddy (ក្រុងមួយក្នុងប្រទេសភូមា)។ ការចាប់ខ្លួនទាំងនេះត្រូវបានធ្វើឡើងពាក់ព័ន្ធនឹងសកម្មភាពឆបោក។ ប្រទេសចិនបានផ្ដល់បច្ចុប្បន្នភាពព័ត៌មាននេះកាលពីថ្ងៃទី២៥ ខែធ្នូ។",
-      "brief_en": "China reported that 478 people were arrested in Myawaddy (a town in Myanmar). The arrests were made in connection with scam operations. China provided this update on December 25.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-26T11:48:50+00:00"
     },
     {
       "key": "61cfa2bbc5",
@@ -1274,98 +1533,6 @@
       "published": "2026-12-26T23:49:02+00:00"
     },
     {
-      "key": "122489034f",
-      "lang": "en",
-      "title": "Thailand’s trade deficit hits $14.8bn despite AI export boom",
-      "outlets": 8,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "thailand"
-      ],
-      "official": false,
-      "latest": "2026-12-26T10:34:59+00:00",
-      "first": "2026-12-25T05:40:19+00:00",
-      "refs": [
-        {
-          "source": "CEO Magazyn",
-          "title": "Thailand’s trade deficit hits $14.8bn despite AI export boom",
-          "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5EWHVEdmZSajg5Wkg3NTlNeGRuYkZHR2tENUZSUkg0dGw1Z05CNHZ2MW5fNHFRYm9qV29JcGVjSkI5NS16aE9CcXI4MmNVbE5Ydk9DUkNlWGI3MVFSWTFUWmpocEVoZm1Vc0FUUlIwMktwVUlv?oc=5"
-        },
-        {
-          "source": "Digg",
-          "title": "Thailand’s exports are booming. Its trade deficit just broke another record.",
-          "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBDeVBmUmttWjVSUVIzWE05R012YjBjUDQ3d0laQXktdWJibFN5OEpUVHVsMXZfNk1jdkFJSFlqMkd2b05HR0xYdDdCNjRXSkFpTHc?oc=5"
-        },
-        {
-          "source": "BigGo Finance",
-          "title": "Thailand's November Exports Surge 29.7%, Highest in 65 Months, Fueled by Global AI Investment Wave",
-          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBMdDlPOHNTOFkwWFBvSUFzR2xVQ3hJN2VYTXpBYXZwMmphNGdZOU9IMWdFME1PMjI3czhWQWp2OUVfUU1vajZ5RlZqM1hPYlRTYl9WNHF4eW1UOTBUNDhkdnFDZzg1VThBOGY4UEhtNk55Sy1QSnc?oc=5",
-          "weak": true
-        },
-        {
-          "source": "Thai PBS World",
-          "title": "Thailand’s exports and imports surge 29.7% and 68.1% in November",
-          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9wQ3pPZDBWR1VZZnhKWFVPZm9qeHNVeGhXUk5ySFp2TlAtY0ZwVjhFdUl5Yy0wa0cxMHJfSWdOT1lLSEowbXNmOGVqSzRPM0tTRk91aG53?oc=5"
-        },
-        {
-          "source": "kaohoon international",
-          "title": "Thailand’s November Exports Hit Record High on Electronics Boom",
-          "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9aaF9lcHRqT2hpOWtQcjAyTFlyMllnd1pwbTR5bUJvS0FNcUh0dlNCTFl2T0pMbDhkWkh6TWt0Z2U3MzJ2RGNDUU9TZmM0aEpNaHR6bVhsdkhGdE5iVW53WU5zMA?oc=5"
-        },
-        {
-          "source": "Business Recorder",
-          "title": "Thai November exports rise 29.7% on year, highest growth in over 5 years",
-          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5LWWtMWUp4VHBKLWxDeDRDLUY3akh2OEd0VHlzLUxTVlNTZkVNS1p2V0JKQ1dxVlQ4Nl9Ob0otanZIX051M1JLa3VfbTBFRmw2WHRodzVB0gFWQVVfeXFMTktZa0xZSnhUcEotbEN4NEMtRjdqSHY4R3RUeXMtTFNWU1NmRU1LWnZXQkpDV3FWVDg2X05vSi1qdkhfTnUzUktrdV9tMEVGbDZYdGh3NUE?oc=5"
-        },
-        {
-          "source": "Bangkok Post",
-          "title": "Thai November exports rise 29.7% on year, highest growth in over 5 years",
-          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPZktseFhtaTA5RVJudmRncXZDdlFJV1ExUk83amdIMDVoUlNaMGVZV3VwcF90eG9kRFNOdkFNNktwenpHb1lqNVowTTRpcEFoU1B1b3hhZ1htbU1qWEZiQTdWSFU3NGh3Q0JTVHVUbDlVUTNQeU1FdXFKWl9Fd0x3amRrYTFpbERpb0JCQk45S2E4N2ppeHhocXBiUTFla2hKZFhwX21Za3pndF9lVU1PdnMzUzhkWUlXTE5jb3QzRQ?oc=5"
-        },
-        {
-          "source": "BusinessToday Malaysia",
-          "title": "Thailand Exports Hit 65-Month Growth High On AI, Electronics Demand",
-          "link": "https://news.google.com/rss/articles/CBMiwwJBVV95cUxQYTN3RzlMYnEtNUlGX1JScWsyUko1TTlBaU9jMXlteU1hdXpwVy1nQUJHSGxWdTVBRjdRUHBLZFM5alRGUEtRX1ZYcWpER2ZpS255WTdoeDA5SHhsQ0xHTFpQQ292X3Z4c3R6NU9Xd19CbWQwX29YQ2NBckNOT3hqVVZRR0FwYjl4aEJwY0wzZU9KLXlOal9QREVoQ1JReHVEZjVTMGc2NThxMHBuTGdYWUxEYWpnVzh4SGN2ejBaVmdrVTVGTnJlNl9xa00yclR0SllfNHlpN2FVR0VJUHVYV2pJVG9ZM2V0TGpCc2dCZ1pzTmhwYmRRYUdzRURoRkdXVTQ1YlQwMTIyalljUS1ZNktwazFKWjZ6bmdnb2xESVFLaVRsNXJPMkdoUmp5SmtaRnByVUgtaW1aZnFNQ2RvTGotZw?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "merged": [
-        "0d9a913754",
-        "2f138c6eac",
-        "3f015cc3a7",
-        "aa479157dd",
-        "b59aef5ff6"
-      ],
-      "updated": "2026-12-26T12:41:34+00:00",
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1606185540834-d6e7483ee1a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8Y2FyZ28lMjBwb3J0JTIwc2hpcHxlbnwxfDB8fHwxNzk4MTg1NDExfDA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/red-and-blue-cargo-ship-on-body-of-water-during-daytime-NndKt2kF1L4?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "william william",
-        "author_page": "https://unsplash.com/@william07?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "red and blue cargo ship on body of water during daytime",
-        "kind": "topic",
-        "words": "cargo port ship",
-        "v": 5
-      },
-      "photo_words": "cargo port ship",
-      "photo_tried": 5,
-      "title_km": "ការនាំចេញរបស់ថៃក្នុងខែវិច្ឆិកាកើនឡើង 29.7% ដែលជាកំណើនខ្ពស់បំផុតក្នុងរយៈពេលជាង 5 ឆ្នាំ",
-      "title_en": "Thai November Exports Rise 29.7%, Highest Growth in Over 5 Years",
-      "brief_km": "ការនាំចេញរបស់ប្រទេសថៃនៅក្នុងខែវិច្ឆិកា បានកើនឡើង 29.7% បើធៀបនឹងរយៈពេលដូចគ្នាកាលពីឆ្នាំមុន។ ប្រទេសថៃ គឺជាប្រទេសដែលមានសេដ្ឋកិច្ចពឹងផ្អែកលើការនាំចេញធំជាងគេមួយក្នុងតំបន់អាស៊ីអាគ្នេយ៍។ ការកើនឡើងនេះ គឺជាអត្រាកំណើននៃពាណិជ្ជកម្មនាំចេញខ្ពស់បំផុតរបស់ប្រទេសនេះ ក្នុងរយៈពេលជាង 5 ឆ្នាំមកនេះ។ ដោយសារប្រទេសថៃជាសមាជិកអាស៊ាន ការផ្លាស់ប្តូរនៃប្រតិបត្តិការនាំចេញរបស់ថៃ អាចជះឥទ្ធិពលដល់សកម្មភាពពាណិជ្ជកម្មនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
-      "brief_en": "Thailand's exports in November increased by 29.7% compared to the same month last year. Thailand is one of the largest export-oriented economies in Southeast Asia. This increase marks the highest annual export growth rate recorded by the country in over 5 years. As Thailand is an ASEAN member state, changes in its export performance can affect trade activity across Southeast Asia.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-25T07:48:56+00:00"
-    },
-    {
       "key": "45baf8d6c8",
       "lang": "en",
       "title": "Flooding from heavy rains kills at least 8 in Ecuador",
@@ -1454,70 +1621,6 @@
       "check_v": 2,
       "published": "2026-12-25T23:48:52+00:00",
       "photo_tried": 5
-    },
-    {
-      "key": "cd43ad0b7c",
-      "lang": "en",
-      "title": "124 Bangladeshis arrested in Cambodia over online scams",
-      "outlets": 6,
-      "topics": [
-        "useful"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "official": false,
-      "latest": "2026-12-26T08:03:30+00:00",
-      "first": "2026-12-25T07:19:25+00:00",
-      "refs": [
-        {
-          "source": "New Age BD",
-          "title": "124 Bangladeshis arrested in Cambodia over online scams",
-          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOX3dRQUhqcG1WMUtsR19YS2lqb01WalZzT2pkcjVIekc1bUtXY0VLR2hWanFXN3Q1S3d5SnhYYnY5U0Q1NkhoN0pkVGtBZ2JKdU53RnhyZkR6MEJlLVNoRHFyVjlTT1ltZGRGUDBYd0ozTS1FTlRaTnFCVjNOTkw1WlVNUHJuN1NRN1U2RFlILUJLdy1iaEJremlsNTQ0Rm9SclpZ?oc=5"
-        },
-        {
-          "source": "Nation Thailand",
-          "title": "Cambodia raids 1,018 online scam sites and arrests 32,650 suspects",
-          "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1FdWhDbzFOWkZWRHZISkJrOWJaQ3BiYVlLanZJUzRTd3ZCRHdCZ1B4TjYxcGh2YjE2YTVPN3hMYlY0cWFmYmFKQUNBbTNwcmM3dFJXdkEzal96X2stSlJF?oc=5"
-        },
-        {
-          "source": "The Business Standard",
-          "title": "67 Bangladeshis arrested in Cambodian raid on suspected online scam operation",
-          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQNGJ0VjdmUXR4bTQ5ejhfTmpxRVpXTDNIOUxlenVYTzRkWi15NWxrVXZQMmFtNDBhOF94VDk4d3ZPTFJIYkk1UWpfcXpSbzJYUi1uNXRJR2NwUTFVQm1MbmhScmk5dEZkLWYzU1dUZUZNMWZFWUN2MGp6d0xrOURwM0FqWHpWYkFmWk1Fb25SUloyaGRZZzBvakpVVTZLTTlDS1JKeElNQXphZ3NMSVp6UlFGME1UM0JlakhqSg?oc=5"
-        },
-        {
-          "source": "Cambodianess",
-          "title": "Cambodia Raids 1,018 Online Scam Sites, Arrests 32,650 Suspects: Report",
-          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNRzNZV0czTzdrQ1BmZTI3M2hZTnZoNWkzVVpnQ2VRRGhGUnlqUEphbjR6My1ERkIwelF4RHpYd1p2SUJ1dC1wZW1ZNXRVNUdaZVZnWnRKU2VwcGhqQ0NVMmUxMlp6dk5YOGNwVmhxaVNsRHZDVzZfVkM1YlFuajU3VzVmaGU2U3lIU3IxbkQ5NzZQREZXNnByNTNqNjBDc3FvRHc?oc=5"
-        },
-        {
-          "source": "Khmer Times",
-          "title": "Authorities raid suspected online scam operation, arrest 76 foreign nationals in Chamkar Mon district",
-          "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPX05sZGpFR1c1VU5vY0cxTWdYN1RYWmVkWkp3TG4zN0FvVklySHRQakpYUkE0d190anFkSGdaMzRrcE1STklMUG9yODdrZzVxV1BKbGF5TU5ENEc2Ry1vQ1FrYUYtR2xMTG4xdGpEZU9UbnBBRlAwZDk3QU9KWVIxZ0djQmlGdDQ4N2V6dXJKWlZpdTNJTDBzY01VdXExeTdHbEw4N0RyUjlJQ2lLTDZtbzZIVnZJNTd5dEx3a01sdXc0MTJJTHFCVEdJSHNOZVFsTHN2WVJvOA?oc=5"
-        },
-        {
-          "source": "Free Malaysia Today",
-          "title": "Cambodia raids 1,018 online scam sites, arrests 32,650 suspects",
-          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPZEtENzVZa1B6WEFKYndSTlNBSWpJYjJuckl3MEEweXJjaDVNUkNjTDJTVTkybDRLRGR3UHVkWmZWN2l4RUNpQ2x3bWVsSTUtM3FXdHRSZDBLZnlKNVVBaENnMGVpR0lFdnVqeXFmdkRHUmdNRERDYUVYa3ZJQnI3Q3FlcUc2TWU1U29FRFhsMGRBM1hXZmw5dnd5dzY5VnY0ZGdSYUVnWkxkMzdta3IzYTBtY3o1a3VuaWlsczUzVQ?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "cambodia",
-      "global": false,
-      "merged": [
-        "58cd30eb4d",
-        "5ef059ec87"
-      ],
-      "photo_words": "none",
-      "photo_tried": 5,
-      "title_km": "អាជ្ញាធរកម្ពុជាបង្រ្កាបទីតាំងឆបោកតាមប្រព័ន្ធអ៊ីនធឺណិត និងឃាត់ខ្លួនជនបរទេសជាច្រើននាក់",
-      "title_en": "Cambodian Authorities Raid Online Scam Operations, Arrest Foreign Suspects",
-      "brief_km": "យោងតាមកាសែត Khmer Times អាជ្ញាធរបានចុះបង្ក្រាបទីតាំងសង្ស័យប្រតិបត្តិការឆបោកតាមប្រព័ន្ធអ៊ីនធឺណិតនៅក្នុងខណ្ឌចំការមន និងបានឃាត់ខ្លួនជនបរទេសចំនួន ៧៦ នាក់។ កាសែត The Business Standard បានរាយការណ៍ថា ជនជាតិបង់ក្លាដែសចំនួន ៦៧ នាក់ ត្រូវបានចាប់ខ្លួននៅក្នុងប្រតិបត្តិការបង្ក្រាបរបស់កម្ពុជាលើទីតាំងសង្ស័យឆបោកតាមប្រព័ន្ធអ៊ីនធឺណិត។ ដោយឡែក កាសែត Free Malaysia Today បានរាយការណ៍ថា កម្ពុជាបានចុះបង្ក្រាបទីតាំងឆបោកតាមប្រព័ន្ធអ៊ីនធឺណិតចំនួន ១,០១៨ កន្លែង និងបានឃាត់ខ្លួនជនសង្ស័យចំនួន ៣២,៦៥០ នាក់។",
-      "brief_en": "According to Khmer Times, authorities raided a suspected online scam operation in Chamkar Mon district and arrested 76 foreign nationals. The Business Standard reported that 67 Bangladeshis were arrested during a Cambodian raid on a suspected online scam operation. Meanwhile, Free Malaysia Today reported that Cambodia has raided 1,018 online scam sites and arrested 32,650 suspects.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-25T07:48:56+00:00"
     },
     {
       "key": "eff79b692c",
@@ -2086,13 +2189,13 @@
       "key": "f467d9aa1e",
       "lang": "en",
       "title": "Trump to Sign Bill Tightening US Chip Exports to China",
-      "outlets": 7,
+      "outlets": 8,
       "topics": [
         "economy"
       ],
       "countries": [],
       "official": false,
-      "latest": "2026-12-25T07:32:06+00:00",
+      "latest": "2026-12-28T10:51:02+00:00",
       "first": "2026-12-21T09:21:32+00:00",
       "refs": [
         {
@@ -2133,6 +2236,12 @@
           "title": "Singapore Shares Close Higher as Donald Trump Voices Concerns Over Chip Export Bill",
           "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOQU9ZNENMelkzbTVNMkxWcDJUbUJjSmJlWUtDaVhPUFRMcE0tanV6d2YyOEtNSFRwdlA0SGpacVdTWW5PcGhjSHFsR0s4M0s2aG9VYlVHTlQ1clUyVjJ2NHdDWWtvUklXOTdhQUUzZElNQWJPMTlFNlFwVjY3MWVQc21fLVRFY3ltaHowWkVn?oc=5",
           "weak": true
+        },
+        {
+          "source": "Inquirer – Global Nation",
+          "title": "Trump won’t sign chips export control bill but will let it become law",
+          "link": "https://globalnation.inquirer.net/354057/trump-wont-sign-chips-export-control-bill-but-will-let-it-become-law",
+          "snip": "WEST PALM BEACH, Fla. — New export controls that include tougher requirements for highly advanced computer chips leaving the US will become law on Jan. 1, after President Donald Trump said Sunday that he’s refusing to…"
         }
       ],
       "media": [],
@@ -2142,9 +2251,10 @@
         "2628fcbf66",
         "2843cace8c",
         "7dc6f84825",
+        "97ed6ac1bd",
         "aa5d218235"
       ],
-      "updated": "2026-12-25T07:32:06+00:00",
+      "updated": "2026-12-28T10:51:02+00:00",
       "photo_words": "none",
       "photo_tried": 5,
       "title_km": "ព្រឹទ្ធសភាអាមេរិកអនុម័តច្បាប់ត្រួតពិនិត្យការនាំចេញ ចំពេលមានការបារម្ភពាក់ព័ន្ធនឹងក្រុមហ៊ុន Nvidia",
@@ -10047,213 +10157,7 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-14T11:50:40+00:00"
-    },
-    {
-      "key": "4ed1a77b50",
-      "lang": "km",
-      "title": "ក្រសួងវប្បធម៌ និងអាជ្ញាធរជាតិអប្សរា រៀបចំពិធីបុណ្យរំលឹកគុណអង្គរលើកទី៦ ដើម្បីឧទ្ទិសគុណបុព្វការីជន និងអ្នកជំនាញអភិរក្ស",
-      "outlets": 3,
-      "topics": [
-        "travel",
-        "people"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "official": true,
-      "latest": "2026-12-14T07:16:49+00:00",
-      "first": "2026-12-14T07:16:49+00:00",
-      "refs": [
-        {
-          "source": "TVK",
-          "title": "ក្រសួងវប្បធម៌ និងអាជ្ញាធរជាតិអប្សរា រៀបចំពិធីបុណ្យរំលឹកគុណអង្គរលើកទី៦ ដើម្បីឧទ្ទិសគុណបុព្វការីជន និងអ្នកជំនាញអភិរក្ស",
-          "link": "https://t.me/TVKCambodia/143648",
-          "snip": "👉 Facebook 👉 Telegram 👉 YouTube 👉 TikTok"
-        },
-        {
-          "source": "DAP News",
-          "title": "អបអរសាទរ ពិធីបុណ្យរំលឹកគុណអង្គរ លើកទី៦",
-          "link": "https://dap-news.com/national/2026/12/14/654319/",
-          "snip": "ខេត្តសៀមរាប ៖ នៅព្រឹកថ្ងៃទី១៤ ខែធ្នូ ឆ្នាំ២០២៦ រដ្ឋបាលខេត្តសៀមរាប បានប្រារព្ធពិធីបុណ្យ រំលឹកគុណអង្គរលើកទី៦ ដែលប្រារព្ធធ្វើឡើង នៅមុខបរិវេណប្រាសាទអង្គរវត្ត ដោយមានការចូលរួមពីព្រះសង្ឃ មន្ត្រីរាជការគ្រប់លំដាប់ថ្នាក់…"
-        },
-        {
-          "source": "Post Khmer",
-          "title": "តោះបងប្អូនទាំងអស់គ្នា មកដឹងអំពីការរៀបចំពិធីបុណ្យរំលឹកគុណអង្គរ នៅឆ្នាំ២០២៦នេះ! តើមានសារៈសំខាន់អ្វីខ្លះដែលនឹងផ្តល់ផលប្រយោជន៍សម្រាប់ប្រជាជនខ្មែរយើង?",
-          "link": "https://t.me/khmerpost/55475",
-          "snip": "សូមចុចលីងខាងក្រោម៖ ➡️ គេហទំព័រ: https://khmerpostasia.com/"
-        }
-      ],
-      "media": [
-        {
-          "type": "photo",
-          "link": "https://t.me/TVKCambodia/143636",
-          "source": "TVK",
-          "published": "2026-12-14T05:30:12+00:00"
-        }
-      ],
-      "region": "cambodia",
-      "global": false,
-      "title_km": "ពិធីបុណ្យរំលឹកគុណអង្គរលើកទី៦ ត្រូវបានប្រារព្ធធ្វើឡើងនៅមុខបរិវេណប្រាសាទអង្គរវត្ត",
-      "title_en": "6th Angkor Remembrance Festival Held in Front of Angkor Wat",
-      "brief_km": "នៅព្រឹកថ្ងៃទី១៤ ខែធ្នូ ឆ្នាំ២០២៦ រដ្ឋបាលខេត្តសៀមរាប ក្រសួងវប្បធម៌ និងអាជ្ញាធរជាតិអប្សរា បានរៀបចំពិធីបុណ្យរំលឹកគុណអង្គរលើកទី៦ នៅមុខបរិវេណប្រាសាទអង្គរវត្ត។ ពិធីបុណ្យនេះធ្វើឡើងក្នុងគោលបំណងដើម្បីឧទ្ទិសគុណដល់បុព្វការីជន និងអ្នកជំនាញអភិរក្សប្រាសាទ។ ព្រឹត្តិការណ៍នេះមានការចូលរួមពីសំណាក់ព្រះសង្ឃ មន្ត្រីរាជការគ្រប់លំដាប់ថ្នាក់ និងប្រជាពលរដ្ឋទូទាំងខេត្តសៀមរាប។",
-      "brief_en": "On the morning of December 14, 2026, the Siem Reap Provincial Administration, the Ministry of Culture, and the APSARA National Authority held the 6th Angkor Remembrance Festival in front of Angkor Wat. The event was organized to express gratitude to ancestors and conservation experts. It was attended by monks, civil servants of all levels, and local residents from across Siem Reap province.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "none",
-      "published": "2026-12-14T07:48:49+00:00"
-    },
-    {
-      "key": "70640ea045",
-      "lang": "km",
-      "title": "សម្ដេចតេជោ និងសម្ដេចធិបតី ផ្ញើសារអបអរសាទរខួបលើកទី៣៤ តំបន់​រមណីយ​ដ្ឋាន​អង្គរ​ត្រូវ​បាន​បញ្ចូល​ក្នុង​បញ្ជីបេតិកភណ្ឌពិភពលោក https://www.btv.com.kh/article/119791",
-      "outlets": 3,
-      "topics": [
-        "travel",
-        "people"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "official": false,
-      "latest": "2026-12-14T07:00:13+00:00",
-      "first": "2026-12-14T07:00:13+00:00",
-      "refs": [
-        {
-          "source": "BTV",
-          "title": "សម្ដេចតេជោ និងសម្ដេចធិបតី ផ្ញើសារអបអរសាទរខួបលើកទី៣៤ តំបន់​រមណីយ​ដ្ឋាន​អង្គរ​ត្រូវ​បាន​បញ្ចូល​ក្នុង​បញ្ជីបេតិកភណ្ឌពិភពលោក https://www.btv.com.kh/article/119791",
-          "link": "https://t.me/btvnewscambodia/355796",
-          "snip": "Website | Facebook | Telegram | TikTok"
-        },
-        {
-          "source": "DAP News",
-          "title": "ខួបលើកទី៣៤ឆ្នាំ នៃការដាក់តំបន់អង្គរក្នុងបញ្ជីសម្បត្តិបេតិកភណ្ឌពិភពលោក",
-          "link": "https://dap-news.com/national/2026/12/14/654288/",
-          "snip": "ភ្នំពេញ ៖ សម្តេចតេជោ ហ៊ុន សែន ប្រធានព្រឹទ្ធសភានៃកម្ពុជា អបអរសាទរខួបលើកទី៣៤ឆ្នាំ នៃការដាក់បញ្ចូលតំបន់រមណីយដ្ឋានអង្គរក្នុងបញ្ជីសម្បត្តិបេតិកភណ្ឌពិភពលោក របស់អង្គការយូណេស្កូ (១៤ ធ្នូ ១៩៩២-១៤ ធ្នូ ២០២៦)។ សូមបញ្ជាក់ថា…"
-        },
-        {
-          "source": "Post Khmer",
-          "title": "សម្តេចធិបតី ហ៊ុន ម៉ាណែត អបអរសាទរ ខួបលើកទី៣៤ តំបន់រមណីយដ្ឋានអង្គរ ត្រូវបានបញ្ចូលក្នុងបញ្ជីបេតិកភណ្ឌពិភពលោករបស់អង្គការយូណេស្កូ កាលពីថ្ងៃទី១៤ ខែធ្នូ ឆ្នាំ១៩៩២ នៅទីក្រុងសាន់តាហ្វេ សហរដ្ឋអាម៉េរិក។",
-          "link": "https://t.me/khmerpost/55484",
-          "snip": "សូមចុចលីងខាងក្រោម៖ ➡️ គេហទំព័រ: https://khmerpostasia.com/"
-        }
-      ],
-      "media": [
-        {
-          "type": "photo",
-          "link": "https://t.me/btvnewscambodia/355796",
-          "source": "BTV",
-          "published": "2026-12-14T07:00:13+00:00"
-        }
-      ],
-      "region": "cambodia",
-      "global": false,
-      "title_km": "ថ្នាក់ដឹកនាំកម្ពុជាអបអរសាទរខួបលើកទី៣៤ នៃការដាក់បញ្ចូលតំបន់រមណីយដ្ឋានអង្គរក្នុងបញ្ជីបេតិកភណ្ឌពិភពលោក",
-      "title_en": "Cambodian Leaders Congratulate 34th Anniversary of Angkor Inscription on UNESCO World Heritage List",
-      "brief_km": "សម្តេចតេជោ ហ៊ុន សែន ប្រធានព្រឹទ្ធសភា និងសម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត បានផ្ញើសារអបអរសាទរខួបលើកទី៣៤ នៃការដាក់បញ្ចូលតំបន់រមណីយដ្ឋានអង្គរ ក្នុងបញ្ជីបេតិកភណ្ឌពិភពលោករបស់អង្គការយូណេស្កូ។ តំបន់រមណីយដ្ឋានអង្គរ ស្ថិតក្នុងខេត្តសៀមរាប ត្រូវបានដាក់បញ្ចូលក្នុងបញ្ជីបេតិកភណ្ឌពិភពលោក កាលពីថ្ងៃទី១៤ ខែធ្នូ ឆ្នាំ១៩៩២។ ការដាក់បញ្ចូលជាប្រវត្តិសាស្ត្រនេះ បានធ្វើឡើងនៅក្នុងទីក្រុងសាន់តាហ្វេ សហរដ្ឋអាម៉េរិក។ ការប្រារព្ធខួបលើកទី៣៤នេះ គឺរាប់ចាប់ពីថ្ងៃទី១៤ ខែធ្នូ ឆ្នាំ១៩៩២ ដល់ថ្ងៃទី១៤ ខែធ្នូ ឆ្នាំ២០២៦។",
-      "brief_en": "Samdech Techo Hun Sen, President of the Senate, and Samdech Moha Borvor Thipadei Hun Manet congratulated the 34th anniversary of the Angkor resort area's inscription on UNESCO's World Heritage list. The Angkor resort site located in Siem Reap province was officially inscribed into the World Heritage list on 14 December 1992. The historical listing took place in Santa Fe city, United States of America. The 34th anniversary marks the period from 14 December 1992 to 14 December 2026.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "none",
-      "published": "2026-12-14T07:48:49+00:00"
-    },
-    {
-      "key": "2054696a8a",
-      "lang": "en",
-      "title": "Southeast Asia Markets Roundup: Singapore Rises as Thailand and Malaysia Lead Regional Losses",
-      "outlets": 2,
-      "topics": [
-        "invest",
-        "economy"
-      ],
-      "countries": [
-        "thailand",
-        "malaysia",
-        "singapore",
-        "asean"
-      ],
-      "official": false,
-      "latest": "2026-12-14T03:17:26+00:00",
-      "first": "2026-12-14T03:17:26+00:00",
-      "refs": [
-        {
-          "source": "Business Upturn",
-          "title": "Southeast Asia Markets Roundup: Singapore Rises as Thailand and Malaysia Lead Regional Losses",
-          "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPa0I2YThPclFKcDB0NTlmNTdVZXlxcjlYSE1IWFVVc01Cdk92YW5LRU9TVDg5TG15Ti15V0o0SF92VGJNbVB3dHM5SkZ3aEpsSFdjVmM2TlN1UjhqT1FyU2x5YTMyeHNuQmdJQkxiMnBadlZYTEx4TXNJYmNyZ0x4RjBlMDVpU3V1eU5xcy1rUld1aDlmMWlublkycVFSVWs3andMbUhnbmRPYmlXQ1hvc08xNjFZRzdRVkpiYWJlMFFzYnJISVFPSkxablZJVFpyTVlIbjBoQQ?oc=5"
-        },
-        {
-          "source": "NST Online",
-          "title": "Malaysia, Japan trade rises 12pc",
-          "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOZGtlX0d5ZUZjNVZGS0hwcWFxYlk5NUd6UF9heDk3Q0haWW1tNTJrNGVJX214N2k2U3dDU1VkeVJvQU1LVmhzZUtuMXpFRTk0TDhyaFpsdEh0N2Zyc0UtaHgyODdJS0lYNkt6LXhIajVRTTRCdlIybElHclQ1eHk5WDFpQ25sMi1TdUpaUUs0cVrSAZYBQVVfeXFMUGxQWUZpOEpnTmhfRkJQT0VYY0JFSE9OekZSVVVndlV4bk1fenpSTENlT0w2U05yeWFHTlNvXzJJX2tmRDRQSkFUeXJYQ1UxN0dIMlF6WFhBQUdtWnYyaEJyaFRSMjlqVzd0X2o2M1Uxa1IyWlBhSEJ2VzlKaGlYaXpVa0YxNVFHcTNUc29NMjh2WHhOZlFB?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "title_km": "ទីផ្សារអាស៊ីអាគ្នេយ៍បង្ហាញលទ្ធផលចម្រុះ ខណៈពាណិជ្ជកម្មម៉ាឡេស៊ី និងជប៉ុនកើនឡើង ១២ភាគរយ",
-      "title_en": "Southeast Asian Markets Mixed as Malaysia-Japan Trade Rises 12 Percent",
-      "brief_km": "ទីផ្សាររបស់ប្រទេសសិង្ហបុរីបានកើនឡើង នៅក្នុងការបូកសរុបលទ្ធផលទីផ្សារអាស៊ីអាគ្នេយ៍។ ផ្ទុយទៅវិញ ប្រទេសថៃ និងប្រទេសម៉ាឡេស៊ី បាននាំមុខគេក្នុងការខាតបង់ទីផ្សារនៅក្នុងតំបន់។ ជាមួយគ្នានេះដែរ ពាណិជ្ជកម្មរវាងប្រទេសម៉ាឡេស៊ី និងប្រទេសជប៉ុន បានកើនឡើង ១២ភាគរយ។",
-      "brief_en": "Singapore recorded market gains in a roundup of Southeast Asian markets. In contrast, Thailand and Malaysia led the regional market losses. Meanwhile, trade between Malaysia and Japan increased by 12 percent.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "none",
-      "photo_tried": 5,
-      "published": "2026-12-14T07:48:49+00:00"
-    },
-    {
-      "key": "eef4bc987e",
-      "lang": "en",
-      "title": "Oil rebounds from four-month lows on fear of more Houthi attacks",
-      "outlets": 2,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "official": false,
-      "latest": "2026-12-14T02:45:00+00:00",
-      "first": "2026-12-14T02:45:00+00:00",
-      "refs": [
-        {
-          "source": "Straits Times – Business",
-          "title": "Oil rebounds from four-month lows on fear of more Houthi attacks",
-          "link": "https://www.straitstimes.com/business/oil-rebounds-from-four-month-lows-on-fear-of-more-houthi-attacks",
-          "snip": "The world oil market is likely to see a smaller surplus in 2027, says the International Energy Agency."
-        },
-        {
-          "source": "CNA Business",
-          "title": "Oil rebounds from four-month lows on fear of more Houthi attacks",
-          "link": "https://www.channelnewsasia.com/business/oil-rebounds-four-month-lows-fear-more-houthi-attacks-6713991"
-        }
-      ],
-      "media": [],
-      "region": "western",
-      "global": true,
-      "title_km": "តម្លៃប្រេងងើបឡើងវិញពីកម្រិតទាបក្នុងរយៈពេល ៤ ខែ ដោយសារព្រួយបារម្ភពីការវាយប្រហាររបស់ Houthi",
-      "title_en": "Oil Rebounds From Four-Month Lows on Fear of Houthi Attacks",
-      "brief_km": "តម្លៃប្រេងបានងើបឡើងវិញពីកម្រិតទាបបំផុតក្នុងរយៈពេល ៤ ខែ ដោយសារការព្រួយបារម្ភអំពីការវាយប្រហារបន្ថែមទៀតពីសំណាក់ក្រុម Houthi។ ទីភ្នាក់ងារថាមពលអន្តរជាតិ (អង្គការថាមពលអន្តរជាតិមានមូលដ្ឋាននៅប្រទេសបារាំង) បានឱ្យដឹងថា ទីផ្សារប្រេងពិភពលោកទំនងជានឹងមានការលើសផ្គត់ផ្គង់ក្នុងកម្រិតតូចជាងមុននៅឆ្នាំ ២០២៧។ ដោយសារកម្ពុជានាំចូលប្រេងឥន្ធនៈដើម្បីបំពេញតម្រូវការ ការប្រែប្រួលតម្លៃប្រេងពិភពលោកអាចប៉ះពាល់ដល់ថ្លៃប្រេងឥន្ធនៈ និងការដឹកជញ្ជូនក្នុងស្រុក។",
-      "brief_en": "Oil prices have rebounded from four-month lows due to fears of additional Houthi attacks. The International Energy Agency (an international energy organization based in France) stated that the global oil market is likely to see a smaller surplus in 2027. Because Cambodia imports fuel for its energy needs, changes in global oil prices can affect local fuel and transportation costs.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "oil refinery",
-      "photo_tried": 5,
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1516199423456-1f1e91b06f25?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8b2lsJTIwcmVmaW5lcnl8ZW58MXwwfHx8MTc5NzIzNDg0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/oil-pump-jack-silhouette-against-red-sunset-GrmwVnVSSdU?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Zbynek Burival",
-        "author_page": "https://unsplash.com/@zburival?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "oil pump jack silhouette against red sunset",
-        "kind": "topic",
-        "words": "oil refinery",
-        "v": 5
-      },
-      "published": "2026-12-14T07:48:49+00:00"
     }
   ],
-  "new": 6
+  "new": 2
 }
