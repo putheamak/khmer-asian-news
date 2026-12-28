@@ -70,7 +70,8 @@ let SHOW=30,D=null,M={},ED=false,topic="",level="",EDIT="",TARGET=decodeURICompo
 async function api(p,o={}){const h={Authorization:"Bearer "+SESSION};if(o.body)h["Content-Type"]="application/json";const r=await fetch(API+p,{method:o.method||"GET",headers:h,body:o.body?JSON.stringify(o.body):undefined});if(!r.ok){const e=new Error("x");e.status=r.status;throw e}return r.json()}
 const MON={km:["មករា","កុម្ភៈ","មីនា","មេសា","ឧសភា","មិថុនា","កក្កដា","សីហា","កញ្ញា","តុលា","វិច្ឆិកា","ធ្នូ"],en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
 function day(d){const [y,m,x]=d.split("-");return lang==="km"?[x&&`ថ្ងៃទី${KM(+x)}`,m&&`ខែ${MON.km[m-1]}`,`ឆ្នាំ${KM(y)}`].filter(Boolean).join(" "):[x&&+x,m&&MON.en[m-1],y].filter(Boolean).join(" ")}
-const mk=p=>M[p.id]||{state:"draft"},sum=(p,l)=>mk(p)["sum_"+l]||p["sum_"+l];
+// `ok` in publications.json = checked by Mak on his "10 to check" page; a mark he sets on the card itself comes first
+const mk=p=>M[p.id]||{state:(D&&D.items.find(x=>x.id===p.id)||p).ok?"ok":"draft"},sum=(p,l)=>mk(p)["sum_"+l]||p["sum_"+l];
 // APA: Author, A. (Year). Title. Publisher. Link
 const cite=p=>`${p.authors.join(", ")} (${p.date.slice(0,4)}). ${p.title}${p.report_no?` (Report No. ${p.report_no})`:""}. ${p.authors.length===1&&p.authors[0]===p.publisher?"":p.publisher+". "}${p.doi?"https://doi.org/"+p.doi:p.url}`;
 const old=p=>new Date().getFullYear()-+p.date.slice(0,4)>=5;

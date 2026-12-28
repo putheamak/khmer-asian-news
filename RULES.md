@@ -1901,3 +1901,6 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Songs: order = YouTube's song chart for Cambodia (last 7 days, a new chart each day), shown as #1–#24. The views under a card are worldwide and all-time: never use them for the order. YouTube does not publish plays by country, so do not call it "plays by Cambodians". `song_days` = the days really collected (7 from 2 January).
 - A video that is in a course readers can see is NOT in Life skills (field `c` in bayon-life.json). A course still waiting for «បង្ហាញ» or hidden does not count.
 - Publications wait for Mak 10 at a time: page "Cambodia Publications: 10 to check" (https://claude.ai/artifact/AeK6satwYhcnKSkckM9pij). Copy his corrections to publications.json; never mark one as checked without his OK.
+
+### 28 Dec 2026, 22:20 — first 10 publications checked by Mak
+- "From 1 to 10 checked done": `ok: "2026-12-28"` on those 10 in publications.json (the card then says «ពិនិត្យដោយនិពន្ធនាយក»). His page held no changed word, so the Khmer stayed as it was. Never add `ok` to an entry without his word. 182 still wait, less those he marked on the cards.
