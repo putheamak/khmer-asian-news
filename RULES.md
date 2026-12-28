@@ -1889,3 +1889,9 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 ### 28 Dec 2026, 16:05 — NSSF partner places (Mak: "ok" to both)
 - 5 public places and 17 private clinics of Phnom Penh from NSSF's own page (saved by Mak: `data/nssf/12.json`). Private ones are labelled «គ្លីនិកឯកជន ដៃគូ ប.ស.ស.» and shown ONLY when asked for private or partner clinics or by name; always "not complete, not a recommendation, ask 1286".
 - The page itself is faulty (moves by 1 place at each scroll): do not ask Mak to save other provinces. The full list must come from NSSF (Mak has the Khmer message).
+
+### 28 Dec 2026, 17:19 — Cambodia Publications: 72 more, 192 in all (Mak: "compile more publications")
+- Added to balance the World Bank (72 of the first 120): CDRI working papers, IMF, ADB, ILO, WHO, OECD, IFPRI, WorldFish and journals. All 8 topics grew; government 5 → 12, history and culture 5 → 14.
+- Tool: `tools/pub_harvest2.py` (workflow "Facebook box probe", video = pub-harvest2) reads only open catalogues; `pub-links` with words = a date checks only entries added since then.
+- Left out: party politics, narrow laboratory work, and papers whose abstract says too little for an honest summary. All 72 are `from: "abstract"`; every number is the same in Khmer and English (checked by program).
+- FAO's catalogue (403) and ministry sites refuse robots: not gone around.
