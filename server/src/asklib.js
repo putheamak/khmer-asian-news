@@ -81,7 +81,9 @@ export function askPick(chunks, q, topics = askTopicsOf(q)) {
   const terms = askTerms(q), km = /[\u1780-\u17ff]/.test(q), study = ASK_STUDY.test(q), top = topics.size > 0;
   const near = new Set([...topics].flatMap((t) => ASK_NEAR[t] || []).filter((t) => !topics.has(t)));
   const noted = new Set(chunks.filter((c) => c.kind === "note").map((c) => c.name));
-  const pool = chunks.filter((c) => !(c.kind === "draft" && noted.has(c.name)) && (top ? !["news", "pub"].includes(c.kind) : c.kind !== "draft" || ASK_OFFICIAL.test(q)));
+  // 28 Dec: "how is prohok made?" wants the way to make it, not a card about a study of it
+  const howto = !study && /ធ្វើ(យ៉ាង|ដូច|ម៉េច|ម្តេច)|របៀប(ធ្វើ|ចម្អិន|ដាំ)|\bhow (do|can|to|is|are)\b.{0,40}\b(make|made|cook|cooked|prepare[d]?)\b|\brecipe\b/i.test(q);
+  const pool = chunks.filter((c) => !(howto && c.kind === "pub") && !(c.kind === "draft" && noted.has(c.name)) && (top ? !["news", "pub"].includes(c.kind) : c.kind !== "draft" || ASK_OFFICIAL.test(q)));
   for (const c of pool) if (!c.low) c.low = askLow(c.name + "\n" + c.text);
   const hit = terms.map((t) => pool.map((c) => c.low.includes(t)));
   const w = hit.map((h) => Math.log((pool.length + 1) / (h.filter(Boolean).length + 0.5))), all = w.reduce((a, b) => a + b, 0) || 1;
