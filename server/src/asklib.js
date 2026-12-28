@@ -11,7 +11,8 @@ export const ASK_TOPICS = {
   passport: /passport|លិខិតឆ្លងដែន|ប៉ាស្ព័រ|ប៉ាស្ប៉័រ|ប៉ាស្ព័|ប៉ាស្ប័រ|ផាសស្ព័រ|ផាសស្ប័រ|ប៉ាស់ស្ព័រ/,
   "licence-foreigner": /(foreign|expat|tourist|international|convert|exchange|chang(e|ing) my|my country|french|american|british|australian|chinese|korean|japanese|thai|vietnamese|german|បរទេស).*(driv|licen[cs]e|បើកបរ|លីសង់)|(driv|licen[cs]e|បើកបរ|លីសង់).*(foreign|expat|tourist|international|convert|my country|បរទេស)/,
   licence: /traffic licen[cs]e?|driv\w* ?(licen[cs]e|test|exam)|licen[cs]e to drive|(motorbike|motorcycle|moto|car) licen[cs]e|បណ្ណបើកបរ|ប្រឡងបើកបរ|លីសង់|លីសាំង|បង់បើកបរ|រៀនបើកបរ/,
-  vehicle: /(car|vehicle|motorbike|motorcycle|moto|tuk).*(regist|plate|owner|tax)|number plate|(regist|plate).*(car|vehicle|moto)|ស្លាកលេខ|បណ្ណសម្គាល់|កាតគ្រី|(ចុះបញ្ជី|ផ្ទេរ).*(រថយន្ត|ឡាន|ម៉ូតូ)/,
+  "vehicle-transfer": /(transfer|chang\w*|new).{0,30}(owner|name).{0,30}(car|vehicle|moto|bike)|(car|vehicle|moto|bike).{0,40}(transfer|owner|(chang\w*|new) name)|(lost|lose|stolen|missing).{0,30}(plate|registration card|vehicle card)|plate.{0,20}(lost|stolen|missing)|(ផ្ទេរ|កាត់ឈ្មោះ|កាត់ឈ្មោះ|ប្តូរឈ្មោះ|ប្តូរម្ចាស់).*(រថយន្ត|ឡាន|ម៉ូតូ|យានយន្ត|កាតគ្រី)|(រថយន្ត|ឡាន|ម៉ូតូ|យានយន្ត|កាតគ្រី).*(ផ្ទេរ|កាត់ឈ្មោះ|ប្តូរឈ្មោះ|ប្តូរម្ចាស់)|(បាត់|ធ្លាក់|ជ្រុះ).*(ស្លាកលេខ|ផ្លាកលេខ|កាតគ្រី|បណ្ណសម្គាល់)|(ស្លាកលេខ|ផ្លាកលេខ|កាតគ្រី|បណ្ណសម្គាល់).*(បាត់|ធ្លាក់|ជ្រុះ)/,   // 28 Dec (Mak, page 7)
+  vehicle: /(car|vehicle|motorbike|motorcycle|moto|tuk).*(regist|plate|owner|tax)|number plate|(regist|plate).*(car|vehicle|moto)|ស្លាកលេខ|ផ្លាកលេខ|បណ្ណសម្គាល់|កាតគ្រី|(ចុះបញ្ជី|ផ្ទេរ).*(រថយន្ត|ឡាន|ម៉ូតូ)/,
   "traffic-fine": /traffic|helmet|red light|speeding|(police|driv|road).*\bfine|\bfine.*(police|driv|road|licen)|ពិន័យ.*(ម៉ូតូ|ឡាន|រថយន្ត|មួក|ចរាចរ|បើកបរ|ទូរស័ព្ទ)|ចរាចរណ៍|មួកសុវត្ថិភាព|មួកការពារ|(ម៉ូតូ|ឡាន|មួក|បើកបរ).*(ពិន័យ|ផាក)/,
   birth: /birth|newborn|born|សំបុត្រកំណើត|កំណើត.*(កូន|ទារក|ចុះ)|កូន.*(ទើបកើត|កើត)|បញ្ជាក់កំណើត/,
   marriage: /marr(y|ied|iage)|wedding|death cert|died|being single|អាពាហ៍ពិពាហ៍|រៀបការ|មរណភាព|នៅលីវ|មេម៉ាយ|សំបុត្រការ/,
@@ -47,7 +48,8 @@ export function askTopicsOf(text) {
   if (out.has("patent-tax") || out.has("salary-tax")) out.delete("tax");
   if (out.has("property-foreigner") && /condo|strata|ខុនដូ/.test(t)) out.delete("land");
   if (out.has("business-duties")) out.delete("business");
-  if (out.has("vehicle") || out.has("land")) out.delete("tax");
+  if (out.has("vehicle-transfer")) { out.delete("vehicle"); if (!/ដីធ្លី|ប្លង់|ផ្ទះ|\bland\b/.test(t)) out.delete("land"); }
+  if (out.has("vehicle") || out.has("vehicle-transfer") || out.has("land")) out.delete("tax");
   return out;
 }
 // 25 Dec 23:30 (Mak: "roll back… an AI assistant for whatever question"): TWO SEPARATE PATHS, never mixed.
@@ -97,7 +99,7 @@ export function askPick(chunks, q, topics = askTopicsOf(q)) {
   }).filter((x) => x.keep).sort((a, b) => b.n - a.n).slice(0, top ? 5 : 3).map((x) => x.c);
 }
 // neighbours: a source that often holds the missing half of the answer (used after the exact ones)
-const ASK_NEAR = { "id-card": ["id-lost"], licence: ["licence-foreigner"], "licence-foreigner": ["licence"], visa: ["visa-extend"], "visa-extend": ["visa", "fpcs"], "work-permit": ["visa-extend"],
+const ASK_NEAR = { "vehicle-transfer": ["vehicle"], "id-card": ["id-lost"], licence: ["licence-foreigner"], "licence-foreigner": ["licence"], visa: ["visa-extend"], "visa-extend": ["visa", "fpcs"], "work-permit": ["visa-extend"],
   business: ["business-duties"], "business-duties": ["business", "patent-tax"], "business-licence": ["business", "business-duties"], tax: ["patent-tax", "business-duties"], "patent-tax": ["tax"],
   "salary-tax": ["employer"], employer: ["labour", "salary-tax"], labour: ["employer"], "property-foreigner": ["land"], land: ["property-foreigner"], fpcs: ["visa-extend"] };
 export const FORMAT = (modes) => `

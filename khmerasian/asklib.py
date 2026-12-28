@@ -98,8 +98,8 @@ def run(cfg_all: dict, get=None) -> dict:
                 docs.append(old[s["url"]])                     # a site that is down this week keeps last week's text
     for a in drafts(cfg_all):                                   # prepared answers, not yet checked by the editor (editors only)
         for lang in ("km", "en"):
-            docs.append({"name": a[lang]["title"], "url": a["url"], "lang": lang, "kind": "draft", "topic": a["topic"],
-                         "level": a["level"], "checked": str(a["checked"]), "chunks": [a[lang]["text"].strip()]})
+            docs.append({"name": a[lang]["title"], "url": a["url"], "lang": lang, "kind": "note" if a.get("ok") else "draft",
+                         "topic": a["topic"], "level": a["level"], "checked": str(a.get("ok") or a["checked"]), "chunks": [a[lang]["text"].strip()]})
     for n in cfg.get("notes", []):                              # the editor's checked answers
         docs.append({"name": n.get("title", "តាព្រហ្ម"), "url": n.get("url", ""), "lang": n.get("lang", "km"), "kind": "note",
                      "checked": str(n.get("checked", today)), "chunks": chunks(n["text"], 1700) or [n["text"]]})
