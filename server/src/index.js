@@ -156,7 +156,7 @@ import { askServices } from "./askservices.js";
 import { ASK_OFFICE, ASK_WHERE, askFacts, askPlace, askPlaceNamePrompt, askPlaceNames, askOsm, askOsmFact } from "./askplaces.js";
 import { ASK_PERSON, askNamePrompt, askNames, askKnownPeople, askSamePerson, askPeople, askPersonPrompt } from "./askpeople.js";
 import { askCare } from "./askhealth.js";
-import { askForecast, askHotline, oneCite, tidyKhmer } from "./askfocus.js";
+import { askForecast, askHotline, oneCite, tidyKhmer, keepChecked } from "./askfocus.js";
 import { aboutChunk, isAbout, isTemple, templeChunk, khmerLetters, ABOUT_RULES } from "./askabout.js";
 import { srcText, FORMAT, ASK_TOPICS, ASK_OFFICIAL, ASK_MAKE, askIsSmall, ASK_NEWS, askCore, askTopicsOf, askPick, askPrompt, askCites } from "./asklib.js";
 export const RED_WORDS = [
@@ -3229,6 +3229,7 @@ async function askQuestion(req, env, me) {
     ans = km && !make ? tidyKhmer(ans) : oneCite(ans);                          // 27 Dec 23:20: "[1], [1]", English words, empty lines of the list
     if (km && about && /និពន្ធនាយក|បណ្ណាធិការ/.test(ans) && !/\bMak\b/.test(ans)) ans = ans.split(/(?<=។)/).filter((x) => !/និពន្ធនាយក|បណ្ណាធិការ/.test(x)).join("").trim() || sorry;   // a changed name of the editor is never shown
     let covered = mode === "sourced" && order.length > 0;
+    if (covered && service.size) ans = keepChecked(ans, order, km);
     if (covered && order.some((c) => c.kind === "web")) ans = webTidy(ans, picked, today);
     if ((mode === "sourced" && !covered) || (mode === "general" && service.size)) mode = service.size ? "none" : "general";
     // Mak, 22 Dec: no guessed fees or fines in official matters — an amount of money without a source is not shown

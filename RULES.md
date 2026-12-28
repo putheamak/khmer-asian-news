@@ -1879,3 +1879,9 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Commune names are matched by sound; a weak match (under 77%) is not used: the list's own address is shown.
 - Newer source: nssf.gov.kh «មូលដ្ឋានសុខាភិបាលដៃគូ» has 25 provincial lists but refuses our robots; we do not go around that. Mak can download them in his browser.
 - Communes: Mak will confirm later whether to invite them (do not write to any hall before that).
+
+### 28 Dec 2026, 14:50 — The first 10 pages checked by Mak
+- `ok: 2026-12-28` on an answer in `ask_answers.yaml` = Mak checked it → green label for everybody. Never add `ok` without his word. 11 answers now (page 7 became two: `vehicle` and `vehicle-transfer`).
+- Page 10 (criminal record): the text pasted from the web gave 250,000 / 500,000 riel for everybody; service.gov.kh (101127, 101128, 101129) says that is for FOREIGNERS. Cambodians 30,000 / 60,000; students 10,000 / 20,000.
+- Left out because no office page confirms them: 014 511 111, cr.info@moj.gov.kh, and 011 853 733 / 023 724 015 (the department of road works, not of vehicles).
+- mpwt.gov.kh, moj.gov.kh and service.gov.kh refuse our robots; read as shown by web search on 28 Dec. Not known: fee to transfer a motorbike (answer: 1275).

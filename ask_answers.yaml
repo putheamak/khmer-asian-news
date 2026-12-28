@@ -1,6 +1,7 @@
 # «សួរតាព្រហ្ម» — prepared answers for critical services (25 Dec 2026, Mak: visa, birth certificate, driving licence, extension…).
 # Written by AI from the pages named in `url` (read on `checked`). NOT yet checked by Mak: shown to editors only, marked «រង់ចាំពិនិត្យ».
 # Mak approves or corrects one on the Ask page («✍️») → it becomes a checked note and replaces the draft.
+# ok: the day Mak checked it (28 Dec 2026: the first 10) → shown as a checked answer to everybody; without `ok` it stays a draft for editors.
 # level: official = the office's own page; reported = another publisher's page (law firm, news, open data): say so in the answer.
 checked: 2026-12-25
 answers:
@@ -47,6 +48,7 @@ answers:
         Overstay: a fine of USD 10 a day; after more than 30 days you may be ordered to leave the country.
         Where: General Department of Immigration, Phnom Penh (immigration.gov.kh). Apply before the visa ends, and ask the fee first.
   - topic: licence
+    ok: 2026-12-28
     url: "https://mpwt.gov.kh/en/public-services/driver-s-license"
     level: official
     km:
@@ -57,6 +59,7 @@ answers:
         ឯកសារ៖ សេចក្តីចម្លងអត្តសញ្ញាណបណ្ណមានបញ្ជាក់, រូបថត ៤×៦ ផ្ទៃស ៣ សន្លឹក, លិខិតបញ្ជាក់សុខភាព, បណ្ណចាស់ (បើប្តូរ ឬបន្ត)។ ប្រភេទ គ ឃ ង ត្រូវមានវិញ្ញាបនបត្រសាលាបង្រៀនបើកបរ។
         កន្លែងធ្វើ៖ អនឡាញ driverlicense.mpwt.gov.kh ឬមជ្ឈមណ្ឌលសេវានៅផ្សារទំនើបអ៊ីអន ១ និងអ៊ីអន ២, ច្រកចេញចូលតែមួយ ឬមន្ទីរសាធារណការ និងដឹកជញ្ជូន រាជធានី ខេត្ត។
         បន្តយឺតលើសពី ៣០ ថ្ងៃក្រោយផុតសុពលភាព ត្រូវពិន័យ៖ ៥០០ រៀលក្នុងមួយថ្ងៃ សម្រាប់រថយន្តធុនតូច; ធុនធំថ្លៃជាងនេះ។
+        លេខទូរសព្ទ Hotline៖ 1275 (ឥតគិតថ្លៃ)
     en:
       title: "Driving licence for Cambodians: test, renewal, documents and fees"
       text: |
@@ -65,6 +68,7 @@ answers:
         Documents: certified copy of the Khmer ID card, three 4x6 photos on white, medical certificate, the old licence (exchange or renewal). Types C, D and E also need a driving school certificate.
         Where: online at driverlicense.mpwt.gov.kh, or the service centres at Aeon Mall 1 and Aeon Mall 2, a One Window Service Office, or the provincial public works department.
         Renewing more than 30 days late is fined: KHR 500 a day for a light vehicle, more for heavy ones.
+        Hotline: 1275 (free call).
   - topic: licence-foreigner
     url: "https://mpwt.gov.kh/en/public-services/driver-s-license"
     level: official
@@ -85,6 +89,7 @@ answers:
         If the licence is not in English or French, your embassy must translate it.
         Where: driverlicense.mpwt.gov.kh, or the service centres at Aeon Mall 1 and Aeon Mall 2.
   - topic: vehicle
+    ok: 2026-12-28
     url: "https://mpwt.gov.kh/en/public-services/vehicle-registration"
     level: official
     km:
@@ -93,21 +98,55 @@ answers:
         រថយន្ត៖ ១២៥,០០០ រៀល (បើជ្រើសលេខពិសេស ត្រូវបង់បន្ថែម)។ ចុះបញ្ជីអនឡាញនៅ vehicle.mpwt.gov.kh រួចបង់ប្រាក់តាម WING ឬលីហួរ។
         ឯកសាររថយន្ត៖ បង្កាន់ដៃពន្ធនាំចូល, លិខិតពីអ្នកលក់, វិញ្ញាបនបត្រឆៀកលក្ខណៈបច្ចេកទេស និងសេចក្តីចម្លងអត្តសញ្ញាណបណ្ណ សៀវភៅស្នាក់នៅ ឬសៀវភៅគ្រួសាររបស់ម្ចាស់។
         ម៉ូតូ និងត្រីចក្រយានយន្ត៖ ៤០,០០០ រៀល។ ធ្វើនៅហាងលក់ម៉ូតូ មន្ទីរសាធារណការ និងដឹកជញ្ជូន ឬច្រកចេញចូលតែមួយ; ទទួលស្លាកលេខភ្លាមៗ ចំណែកបណ្ណសម្គាល់ចេញក្រោយមន្ត្រីពិនិត្យ។
-        ការផ្ទេរកម្មសិទ្ធិ និងស្លាកលេខបាត់៖ ទំព័រនេះមិនមានព័ត៌មានទេ សូមសួរក្រសួងសាធារណការ និងដឹកជញ្ជូន។
+        ផ្ទេរកម្មសិទ្ធិ បាត់ស្លាកលេខ ឬបាត់កាតគ្រី៖ មាននៅក្នុងចម្លើយដោយឡែក។
+        លេខទូរសព្ទ Hotline៖ 1275 (ឥតគិតថ្លៃ)
     en:
       title: "Register a car or motorbike: number plate, documents and fees"
       text: |
         Car: KHR 125,000 (more if you choose a special number). Register online at vehicle.mpwt.gov.kh and pay by WING or Ly Hour.
         Documents for a car: import tax receipt, letter from the dealer, vehicle inspection certificate, and a copy of the owner's ID card, residence book or family book.
         Motorbike or tricycle: KHR 40,000. Done at a motorbike dealer, the provincial public works department or a One Window Service Office; the plate is given at once, the registration card after an official check.
-        Change of owner and lost plates: not on this page; ask the Ministry of Public Works and Transport.
+        Change of owner, lost plate or lost registration card: see the separate answer.
+        Hotline: 1275 (free call).
+  - topic: vehicle-transfer
+    ok: 2026-12-28
+    url: "https://www.mpwt.gov.kh/kh/faq/78?category=automation"
+    level: official
+    km:
+      title: "ផ្ទេរកម្មសិទ្ធិ (កាត់ឈ្មោះ) រថយន្ត ម៉ូតូ និងបាត់ស្លាកលេខ ឬកាតគ្រី៖ ឯកសារ និងថ្លៃសេវា"
+      text: |
+        ផ្ទេរកម្មសិទ្ធិ (កាត់ឈ្មោះ) ឯកសារ៖ កាតគ្រីច្បាប់ដើម, ពាក្យសុំផ្ទេរកម្មសិទ្ធិ (មានកាល់លេខតួ និងលេខម៉ាស៊ីន), អត្តសញ្ញាណបណ្ណអ្នកលក់ និងអ្នកទិញ (ច្បាប់ចម្លងមានបញ្ជាក់), លិខិតទិញលក់ ២ ច្បាប់ (ផ្តិតមេដៃ)។ បើអាសយដ្ឋានប្តូរ យកសៀវភៅគ្រួសារ ឬសៀវភៅស្នាក់នៅ។
+        រថយន្ត ត្រូវបន្ថែម៖ វិញ្ញាបនបត្រឆៀក បង្កាន់ដៃពន្ធផ្លូវ និងពន្ធប្រថាប់ត្រា ៤% នៅអគ្គនាយកដ្ឋានពន្ធដារ (សួរ 1277)។
+        រកម្ចាស់ដើមមិនឃើញ៖ ត្រូវមានកិច្ចសន្យាធានា ២ ច្បាប់ បញ្ជាក់ពីប៉ុស្តិ៍នគរបាលរដ្ឋបាលឃុំ សង្កាត់ដែលអ្នករស់នៅ។
+        ថ្លៃផ្ទេររថយន្តធុនតូច៖ ក្នុងរាជធានី ខេត្តតែមួយ ៤៨,០០០ រៀល; ឆ្លងរាជធានី ខេត្ត (ពីខេត្តមួយទៅខេត្តមួយ ឬភ្នំពេញ) ១០១,០០០ រៀល (ត្រូវប្រគល់ស្លាកលេខចាស់)។ ធុនធំ៖ ៦៧,០០០ រៀល ឬ ១២៥,០០០ រៀល។ ថ្លៃផ្ទេរម៉ូតូ៖ សូមសួរ 1275។
+        បាត់ស្លាកលេខ ឯកសារ៖ ពាក្យបណ្តឹងបាត់ (បាត់ម្ខាង៖ បញ្ជាក់ពីប៉ុស្តិ៍នគរបាលរដ្ឋបាល; បាត់មួយគូ៖ អធិការដ្ឋាននគរបាលក្រុង ស្រុក ខណ្ឌ), កាតគ្រីច្បាប់ដើម, អត្តសញ្ញាណបណ្ណមានបញ្ជាក់, ពាក្យសុំទុតិយតា និងវិញ្ញាបនបត្រឆៀក (រថយន្ត)។
+        ថ្លៃធ្វើស្លាកលេខបាត់ រថយន្តធុនតូច៖ ម្ខាង ៣៨,០០០ រៀល; មួយគូ ៦៥,០០០ រៀល។ ធុនធំ៖ ម្ខាង ៥២,០០០ រៀល; មួយគូ ៧០,០០០ រៀល។
+        បាត់កាតគ្រីរថយន្ត៖ ៣៦,០០០ រៀល (លេខរាជធានី ខេត្ត) ឬ ៦០,០០០ រៀល (លេខពិសេសផ្ទាល់ខ្លួន)។ ឯកសារ៖ អត្តសញ្ញាណបណ្ណមានបញ្ជាក់, ពាក្យបណ្តឹងបាត់, ពាក្យសុំទុតិយតា និងវិញ្ញាបនបត្រឆៀក។
+        ម៉ូតូ បាត់ស្លាកលេខ ឬបាត់កាតគ្រី៖ ៣១,០០០ រៀល ៣ ថ្ងៃធ្វើការ នៅច្រកចេញចូលតែមួយ សាលាក្រុង ស្រុក ខណ្ឌ (ម្ចាស់ជាបុគ្គល)។
+        បើកាតគ្រីមិនទាន់ជាឈ្មោះអ្នក សូមសួរ 1275 ជាមុន ព្រោះអាចត្រូវផ្ទេរកម្មសិទ្ធិសិន។
+        កន្លែងធ្វើ៖ ក្រសួង ឬមន្ទីរសាធារណការ និងដឹកជញ្ជូន។ Hotline៖ 1275 (ឥតគិតថ្លៃ ម៉ោងធ្វើការ)។
+    en:
+      title: "Change the owner of a car or motorbike, lost number plate or registration card: documents and fees"
+      text: |
+        Change of owner, documents: original registration card, transfer application (with rubbings of the chassis and engine numbers), ID cards of seller and buyer (certified copies), 2 copies of the sale letter (thumbprinted). If the address has changed, bring the family book or residence book.
+        For a car also: inspection certificate, road tax receipt, and 4% stamp duty at the General Department of Taxation (ask 1277).
+        First owner cannot be found: 2 copies of a guarantee contract, certified by the police post of the commune or sangkat where you live.
+        Transfer fee, light car: KHR 48,000 within the same capital or province; KHR 101,000 to another one (the old plate is handed back). Heavy vehicle: KHR 67,000 or KHR 125,000. Motorbike transfer fee: ask 1275.
+        Lost number plate, documents: a loss report (one plate: certified by the police post; both plates: by the city, district or khan police), original registration card, certified copy of the ID card, application for a duplicate, and inspection certificate (car).
+        Lost plate fee, light car: one plate KHR 38,000; a pair KHR 65,000. Heavy vehicle: one plate KHR 52,000; a pair KHR 70,000.
+        Lost car registration card: KHR 36,000 (capital or province number) or KHR 60,000 (personal special number). Documents: certified copy of the ID card, a loss report, application for a duplicate, and inspection certificate.
+        Motorbike, lost plate or lost card: KHR 31,000, 3 working days, at the One Window Service Office of the city, district or khan hall (owner is a person).
+        If the card is not yet in your name, ask 1275 first: you may have to change the owner before.
+        Where: the ministry or a provincial department of public works and transport. Hotline: 1275 (free call, working hours).
   - topic: birth          # 26 Dec: rules of the 2023 law and the 2026 prakas (late registration), read at crvslaws.org; 3 working days and copies: Open Development Cambodia
+    ok: 2026-12-28
     url: "https://www.crvslaws.org/cambodia/birth-registration/procedure-certificates"
     level: reported
     km:
       title: "សំបុត្រកំណើត៖ ធ្វើនៅឯណា ឯកសារ ថ្លៃសេវា និងបើហួស ៣០ ថ្ងៃ"
       text: |
-        ចុះសំបុត្រកំណើតនៅសាលាឃុំ ឬសង្កាត់ ដែលកូនកើត ឬដែលអ្នកមកប្រកាសរស់នៅ ក្នុងរយៈពេល ៣០ ថ្ងៃ ក្រោយកើត។
+        កន្លែងធ្វើ៖ ចុះសំបុត្រកំណើតនៅសាលាឃុំ ឬសង្កាត់ ដែលកូនកើត ឬឃុំដែលអ្នកមកប្រកាសរស់នៅ។
+        ថ្ងៃកំណត់៖ ក្នុងរយៈពេល ៣០ ថ្ងៃ ក្រោយកើត។
         ថ្លៃសេវា៖ ឥតគិតថ្លៃ ទោះចុះយឺតក៏ដោយ និងមិនពិន័យទេ។ រយៈពេល៖ ៣ ថ្ងៃធ្វើការ។
         ឯកសារ៖ ពាក្យស្នើសុំ, លិខិតបញ្ជាក់កំណើតពីមន្ទីរពេទ្យ ឬមណ្ឌលសុខភាព (បើគ្មាន៖ លិខិតពីមេភូមិ), អត្តសញ្ញាណបណ្ណ ឬលិខិតឆ្លងដែនរបស់ឪពុក ឬម្តាយ, សំបុត្រអាពាហ៍ពិពាហ៍ ឬលិខិតទទួលស្គាល់កូន (ដើម្បីដាក់ឈ្មោះឪពុក), ឯកសារបញ្ជាក់ទីលំនៅ។
         បើហួស ៣០ ថ្ងៃ តែមិនលើស ១ ឆ្នាំ៖ ឯកសារដដែល ហើយប្រាប់មូលហេតុដែលយឺត។ បើលើស ១ ឆ្នាំ៖ ត្រូវមានសាក្សីពេញវ័យ បញ្ជាក់អំពីកំណើតនៅមុខមន្ត្រីអត្រានុកូលដ្ឋាន។
@@ -116,13 +155,15 @@ answers:
     en:
       title: "Birth certificate in Cambodia: where, documents, fee, and after 30 days"
       text: |
-        Register the birth at the commune or sangkat office where the child was born or where the person reporting lives, within 30 days.
+        Register the birth at the commune or sangkat office where the child was born or where the person reporting lives.
+        Deadline: within 30 days of the birth.
         Fee: free, also when late, and there is no fine. Time: 3 working days.
         Documents: application form, birth notice from the hospital or health centre (if none: a letter from the village chief), ID card or passport of a parent, marriage certificate or acknowledgement of paternity (to record the father), proof of residence.
         After 30 days but within 1 year: the same documents, and say why it is late. After 1 year: also an adult witness who confirms the birth before the registrar.
         Lost or damaged original: ask for a certified copy at the city, district or khan hall that keeps the birth record.
         If the office is late or asks for money: call 1271 (working hours).
   - topic: marriage
+    ok: 2026-12-28
     url: "https://opendevelopmentcambodia.net/profiles/access-to-public-service/identification-services/"
     level: reported
     km:
@@ -130,7 +171,7 @@ answers:
       text: |
         សំបុត្រអាពាហ៍ពិពាហ៍ (ខ្មែរ–ខ្មែរ ឬខ្មែរ–បរទេស) និងសេចក្តីចម្លង៖ ឥតគិតថ្លៃ ៣ ថ្ងៃធ្វើការ នៅសាលាឃុំ ឬសង្កាត់។
         ជនបរទេសដែលចង់រៀបការជាមួយជនជាតិខ្មែរ ត្រូវសុំការអនុញ្ញាតពីអគ្គនាយកដ្ឋានអត្តសញ្ញាណកម្ម ជាមុន៖ ឥតគិតថ្លៃ ២៣ ថ្ងៃ។
-        សំបុត្រមរណភាព៖ ឥតគិតថ្លៃ ៣ ថ្ងៃធ្វើការ។ គួរប្តឹងក្នុងរយៈពេល ១៥ ថ្ងៃ ក្រោយមរណភាព។
+        សំបុត្រមរណភាព៖ ឥតគិតថ្លៃ ៣ ថ្ងៃធ្វើការ។ គួរជម្រាបប្តឹងក្នុងរយៈពេល ១៥ ថ្ងៃ ក្រោយមរណភាព។
         លិខិតបញ្ជាក់នៅលីវ ឬមេម៉ាយ ពោះម៉ាយ៖ ឥតគិតថ្លៃ ៣ ថ្ងៃធ្វើការ មានសុពលភាព ៣ ខែ។
     en:
       title: "Marriage certificate, death certificate and proof of being single: fee and time"
@@ -140,6 +181,7 @@ answers:
         Death certificate: free, 3 working days. Report the death within 15 days.
         Letter proving you are single or widowed: free, 3 working days, valid for 3 months.
   - topic: id-lost        # 26 Dec: Mak compared with Google, which had the loss report, the documents and the places
+    ok: 2026-12-28
     url: "https://popular.com.kh/%E1%9E%80%E1%9E%BB%E1%9F%86%E1%9E%A2%E1%9F%82%E1%9E%A2%E1%9E%84%E1%9F%8B%E1%9E%99%E1%9E%BC%E1%9E%9A-%E1%9E%80%E1%9E%9A%E1%9E%8E%E1%9E%B8-%E1%9E%94%E1%9E%B6%E1%9E%8F%E1%9F%8B%E1%9E%A2%E1%9E%8F/"
     level: reported
     km:
@@ -150,7 +192,7 @@ answers:
         ជំហានទី ២៖ ដាក់ពាក្យទាំងពីរ នៅកន្លែងណាមួយ៖ ប៉ុស្តិ៍នគរបាលរដ្ឋបាល; អធិការដ្ឋាននគរបាលក្រុង ស្រុក ខណ្ឌ; ស្នងការដ្ឋាននគរបាលរាជធានី ខេត្ត; ទីស្នាក់ការអត្តសញ្ញាណបណ្ណ ផ្សារអ៊ីអន ២ (សែនសុខ) ឬអ៊ីអន ៣ (មានជ័យ); នាយកដ្ឋានអត្តសញ្ញាណបណ្ណ ភូមិតាង៉ូវក្រោម សង្កាត់និរោធ ខណ្ឌច្បារអំពៅ។
         រយៈពេល៖ ២១ ថ្ងៃធ្វើការ។ ត្រូវទៅដោយផ្ទាល់។
         ថ្លៃសេវា៖ ប្រភពនេះមិនបានបញ្ជាក់ទេ សូមសួរតាមលេខ ១២៧១។
-        សាកសួរ៖ ១២៧១ ឬ ០១៧ ៨៩៨ ៩១៥ (ចន្ទ ដល់សុក្រ ម៉ោងធ្វើការ) ឬកម្មវិធី GDI eServices។
+        ព័ត៌មានលំអិត៖ ១២៧១ ឬ ០១៧ ៨៩៨ ៩១៥ (ចន្ទ ដល់សុក្រ ម៉ោងធ្វើការ) ឬកម្មវិធី GDI eServices។
     en:
       title: "Lost Khmer ID card: what to do, documents and where to apply"
       text: |
@@ -161,6 +203,7 @@ answers:
         Fee: the source does not say; ask at 1271.
         Questions: 1271 or 017 898 915 (Monday to Friday, working hours), or the GDI eServices app.
   - topic: id-card
+    ok: 2026-12-28
     url: "https://www.kampucheathmey.com/local-news/947197"
     level: reported
     km:
@@ -171,7 +214,8 @@ answers:
         កន្លែងធ្វើ៖ ប៉ុស្តិ៍នគរបាលរដ្ឋបាលឃុំ សង្កាត់; អធិការដ្ឋាននគរបាលក្រុង ស្រុក ខណ្ឌ; ស្នងការដ្ឋាននគរបាលរាជធានី ខេត្ត; នាយកដ្ឋានអត្តសញ្ញាណបណ្ណ; ផ្សារអ៊ីអន ២ និងអ៊ីអន ៣។
         ថ្លៃសេវា៖ ឥតគិតថ្លៃ។ រយៈពេល៖ ប្រហែល ៣០ ថ្ងៃ។
         សុពលភាព៖ ១០ ឆ្នាំ; អាយុចាប់ពី ៦០ ឆ្នាំ ប្រើបានរហូត។
-        បាត់អត្តសញ្ញាណបណ្ណ៖ ត្រូវដាក់ពាក្យបណ្តឹងបាត់ជាមុន នៅប៉ុស្តិ៍នគរបាល។ សាកសួរ៖ ១២៧១ (ម៉ោងធ្វើការ)។
+        បាត់អត្តសញ្ញាណបណ្ណ៖ ត្រូវដាក់ពាក្យបណ្តឹងបាត់ជាមុន នៅប៉ុស្តិ៍នគរបាល។
+        ព័ត៌មានលំអិត៖ ១២៧១ (ម៉ោងធ្វើការ)។
     en:
       title: "Khmer ID card: first card or renewal"
       text: |
@@ -183,6 +227,7 @@ answers:
         Lost card: file a loss report at the police post first. Questions: 1271 (working hours).
 
   - topic: residence
+    ok: 2026-12-28
     url: "https://opendevelopmentcambodia.net/profiles/access-to-public-service/identification-services/"
     level: reported
     km:
@@ -191,7 +236,7 @@ answers:
         សៀវភៅស្នាក់នៅ (ធ្វើថ្មី ពេលបាត់ ឬបន្ថែមសមាជិក)៖ ឥតគិតថ្លៃ ប្រហែល ១០ ថ្ងៃ។
         សៀវភៅគ្រួសារ (ធ្វើថ្មី ពេលបាត់ ឬកែសមាជិក)៖ ឥតគិតថ្លៃ ប្រហែល ១៥ ថ្ងៃ។
         កន្លែងធ្វើ៖ ប៉ុស្តិ៍នគរបាលរដ្ឋបាល នៃឃុំ ឬសង្កាត់ដែលអ្នករស់នៅ។
-        ឯកសារត្រូវយក អាចខុសគ្នាតាមករណី សូមសួរប៉ុស្តិ៍ ឬ ១២៧១ ជាមុន។
+        ឯកសារត្រូវយក អាចខុសគ្នាតាមករណី សូមសាកសួរព័ត៌មានលំអិតខាងប៉ុស្តិ៍ ឬ ១២៧១ ជាមុន។
     en:
       title: "Residence book and family book: where, fee and time"
       text: |
@@ -200,6 +245,7 @@ answers:
         Where: the administrative police post of the commune or sangkat where you live.
         The documents depend on your case: ask the police post or 1271 first.
   - topic: nssf
+    ok: 2026-12-28
     url: "https://kpmg.com/kh/en/home/insights/2024/01/technical-update1.html"
     level: reported
     km:
@@ -210,6 +256,8 @@ answers:
         អត្ថប្រយោជន៍៖ ព្យាបាលជំងឺ ថែទាំសុខភាព សម្ភព បុព្វលាភបូជាសព និងប្រាក់បំណាច់ប្រចាំថ្ងៃពេលសម្រាកព្យាបាល។
         បើខកបង់ ២ ខែជាប់គ្នា អត្ថប្រយោជន៍ត្រូវផ្អាក រហូតដល់បង់ឡើងវិញ។ មានសារព័ត៌មានរាយការណ៍ថា ខកលើស ៦ ខែ អាចបាត់សិទ្ធិក្នុងគម្រោងនេះ។
         មូលដ្ឋានច្បាប់៖ អនុក្រឹត្យលេខ ២៨០ (សីហា ២០២៣) និងប្រកាសលេខ ៣៣០/២៣។ សូមបញ្ជាក់ជាមួយ ប.ស.ស. (nssf.gov.kh)។
+        លេខទូរសព្ទទាន់ហេតុការណ៍ (Hotline)៖ 1286 ឬ 1297 (ហៅចូលឥតគិតថ្លៃ ២៤ ម៉ោងលើ ២៤ ម៉ោង សម្រាប់សាកសួរព័ត៌មានសេវាសាធារណៈ និងដោះស្រាយបញ្ហាផ្សេងៗរបស់ក្រសួងការងារ និង ប.ស.ស.)។
+        លេខទូរសព្ទទីស្នាក់ការកណ្តាល៖ 023 884 375 ឬ 023 999 219។
     en:
       title: "NSSF for self-employed people and families: monthly payment and benefits"
       text: |
@@ -218,6 +266,8 @@ answers:
         Benefits: medical treatment, health care, maternity, funeral allowance, and a daily allowance during treatment.
         Missing 2 months in a row stops the benefits until you pay again. The press has reported that missing more than 6 months can end your place in the scheme.
         Law: Sub-Decree 280 (August 2023) and Prakas 330/23. Please confirm with NSSF (nssf.gov.kh).
+        Hotline: 1286 or 1297 (free call, 24 hours), for questions to the NSSF and the Ministry of Labour.
+        Head office: 023 884 375 or 023 999 219.
   - topic: work-permit
     url: "https://assets.kpmg.com/content/dam/kpmg/kh/pdf/technical-update/2026/eng/TU - Notification No. 03825-EN.pdf"
     level: reported
@@ -259,13 +309,14 @@ answers:
         All fines run from KHR 60,000 to 800,000 for motorbikes and from KHR 75,000 to 2,400,000 for cars, depending on the offence.
         These figures date from 2020 and may have changed. Always ask for an official receipt.
   - topic: land
+    ok: 2026-12-28
     url: "https://www.dfdl.com/insights/legal-and-tax-updates/good-news-additional-real-estate-services-now-go-online-in-phnom-penh/"
     level: reported
     km:
       title: "ប្លង់ដី៖ ផ្ទេរកម្មសិទ្ធិ ពន្ធប្រថាប់ត្រា និងប្លង់រឹង ប្លង់ទន់"
       text: |
-        ប្លង់រឹង៖ ចុះបញ្ជីនៅថ្នាក់ជាតិ (ក្រសួងរៀបចំដែនដី) ជាភស្តុតាងកម្មសិទ្ធិខ្លាំងជាងគេ។ ប្លង់ទន់៖ បញ្ជាក់នៅថ្នាក់មូលដ្ឋាន មិនមានក្នុងបញ្ជីសុរិយោដីថ្នាក់ជាតិទេ។
-        ពន្ធប្រថាប់ត្រាពេលផ្ទេរ៖ ៤% នៃតម្លៃដែលអាជ្ញាធរវាយតម្លៃ។ តាមច្បាប់ អ្នកទិញជាអ្នកបង់ តែអ្នកទិញ និងអ្នកលក់អាចព្រមព្រៀងគ្នា។ មានពេលខ្លះរដ្ឋលើកលែងពន្ធនេះ សូមសួរ ១២៧៧។
+        ប្លង់រឹង៖ ចុះបញ្ជីនៅថ្នាក់ជាតិ (ក្រសួងរៀបចំដែនដី) ជាភស្តុតាងកម្មសិទ្ធិរឹងមាំជាងគេ។ ប្លង់ទន់៖ បញ្ជាក់នៅថ្នាក់មូលដ្ឋាន មិនមានក្នុងបញ្ជីសុរិយោដីថ្នាក់ជាតិទេ។
+        ពន្ធប្រថាប់ត្រាពេលផ្ទេរ៖ ៤% នៃតម្លៃដែលអាជ្ញាធរវាយតម្លៃ។ តាមច្បាប់ អ្នកទិញជាអ្នកបង់ តែអ្នកទិញ និងអ្នកលក់អាចព្រមព្រៀងគ្នា។ មានពេលខ្លះរដ្ឋលើកលែងពន្ធនេះ។ ព័ត៌មានលំអិតសូមសួរ ១២៧៧។
         ជំហានសំខាន់៖ ១) ពិនិត្យប្លង់នៅការិយាល័យសុរិយោដី ថាគ្មានបំណុល ឬវិវាទ ២) ធ្វើកិច្ចសន្យា ៣) ដាក់ពាក្យនៅសុរិយោដី ៤) បង់ពន្ធ ៥) ទទួលប្លង់ឈ្មោះថ្មី។
         នៅភ្នំពេញ សេវាមួយចំនួនធ្វើអនឡាញបាន៖ cadastral.mlmupc.gov.kh។
         ជនបរទេសមិនអាចមានកម្មសិទ្ធិដីទេ។ មុនបង់ប្រាក់ទិញដី គួរពិគ្រោះមេធាវី ឬសារការី។
@@ -450,24 +501,33 @@ answers:
         Between year 5 and year 6 after registration you must file a statement that you use, or do not use, the mark, or you may lose it.
         We do not have the official fee list yet. Ask the Ministry of Commerce: 1266.
   - topic: criminal-record
-    url: "https://cambodia.embassy.gov.au/penh/police_clearance.html"
-    level: reported
+    ok: 2026-12-28
+    url: "https://www.service.gov.kh/service/101127"
+    level: official
     km:
       title: "ព្រឹត្តិបត្រថ្កោលទោស (criminal record)៖ ធ្វើនៅឯណា ឯកសារ និងថ្លៃ"
       text: |
-        កន្លែងធ្វើ៖ ការិយាល័យថ្កោលទោស ក្រសួងយុត្តិធម៌ ភ្នំពេញ។ អាចបំពេញពាក្យតាមអនឡាញមុន ប៉ុន្តែត្រូវទៅផ្តិតមេដៃ បង្ហាញឯកសារ និងបង់ថ្លៃដោយផ្ទាល់។
-        ជនបរទេស៖ ២៥០,០០០ រៀល សម្រាប់សេវាធម្មតា ប្រហែល ២០ ថ្ងៃ; ៥០០,០០០ រៀល សម្រាប់សេវារហ័ស ប្រហែល ១២ ថ្ងៃ (តាមស្ថានទូតអូស្ត្រាលី)។ ឯកសារបកប្រែជាអង់គ្លេសប្រហែល ១៥ ដុល្លារ។
-        ឯកសារជនបរទេស៖ ពាក្យសុំ រូបថត ៤×៦ មួយសន្លឹក ច្បាប់ចម្លងលិខិតឆ្លងដែន និងទិដ្ឋាការដំបូង និងចុងក្រោយ និងលិខិតបញ្ជាក់ទីលំនៅពីសាលាឃុំ សង្កាត់។
-        ពលរដ្ឋខ្មែរ៖ អត្តសញ្ញាណបណ្ណ សំបុត្រកំណើត និងសៀវភៅស្នាក់នៅ; ថ្លៃទាបជាង សូមសួរក្រសួង។
+        កន្លែងធ្វើ៖ នាយកដ្ឋានកិច្ចការថ្កោលទោស ក្រសួងយុត្តិធម៌ មហាវិថីសម្តេចសុធារស ខណ្ឌដូនពេញ រាជធានីភ្នំពេញ។
+        ថ្លៃសេវាពលរដ្ឋខ្មែរ៖ ធម្មតា ៣០,០០០ រៀល (២០ ថ្ងៃធ្វើការ); រហ័ស ៦០,០០០ រៀល (១២ ថ្ងៃធ្វើការ)។ សិស្ស និស្សិត៖ ធម្មតា ១០,០០០ រៀល; រហ័ស ២០,០០០ រៀល។
+        ថ្លៃសេវាជនបរទេស៖ ធម្មតា ២៥០,០០០ រៀល (២០ ថ្ងៃធ្វើការ); រហ័ស ៥០០,០០០ រៀល (១២ ថ្ងៃធ្វើការ)។ ការបកប្រែជាភាសាបរទេស មានថ្លៃដោយឡែក។
+        សុពលភាព៖ ៣ ខែ។
+        ឯកសារពលរដ្ឋខ្មែរ៖ ពាក្យស្នើសុំ និងប្រវត្តិរូបសង្ខេប, អត្តសញ្ញាណបណ្ណ, សំបុត្រកំណើត, សៀវភៅស្នាក់នៅ ឬសៀវភៅគ្រួសារ (ច្បាប់ដើម និងថតចម្លង ១ ច្បាប់), រូបថត ៤×៦ ផ្ទៃស (គួរយក ៣ សន្លឹក)។
+        ឯកសារជនបរទេស៖ ពាក្យស្នើសុំ, លិខិតឆ្លងដែន, ទិដ្ឋាការដំបូង និងចុងក្រោយ (ច្បាប់ដើម និងថតចម្លង), លិខិតបញ្ជាក់ទីលំនៅពីសាលាឃុំ សង្កាត់, រូបថត ៤×៦ ផ្ទៃស។
+        ជំហានទី ១៖ បំពេញពាក្យក្នុងកម្មវិធីទូរសព្ទ CR-MOJ ឬដាក់ពាក្យផ្ទាល់នៅក្រសួង។ ជំហានទី ២៖ ទៅក្រសួងដោយផ្ទាល់ ដើម្បីផ្តិតមេដៃ បង្ហាញឯកសារច្បាប់ដើម និងបង់ថ្លៃ។ ជំហានទី ៣៖ យកបង្កាន់ដៃទៅទទួលព្រឹត្តិបត្រ តាមថ្ងៃកំណត់។
         បើនៅក្រៅប្រទេស អាចផ្តល់សិទ្ធិឱ្យអ្នកដទៃធ្វើជំនួស។
+        ទូរសព្ទសាកសួរ៖ 012 515 642, 017 523 678, 086 596 284; ក្រសួង៖ 023 216 322, 023 217 841; អ៊ីមែល៖ info@moj.gov.kh។
     en:
       title: "Criminal record certificate (police clearance): where, documents and fee"
       text: |
-        Where: Criminal Record Office, Ministry of Justice, Phnom Penh. You can fill in the form online first, but you must go there to give a thumbprint, show documents and pay.
-        Foreigners: KHR 250,000 for the normal service, about 20 days; KHR 500,000 for the fast service, about 12 days (Australian Embassy). English translation about USD 15.
-        Documents for foreigners: the form, one 4×6 cm photo, copies of the passport page and of your first and last Cambodian visas, and a residence letter from the commune or sangkat office.
-        Cambodians: ID card, birth certificate and residence book; the fee is lower, ask the ministry.
+        Where: Department of Criminal Record Affairs, Ministry of Justice, Samdech Sothearos Boulevard, Khan Daun Penh, Phnom Penh.
+        Fee for Cambodians: normal KHR 30,000 (20 working days); fast KHR 60,000 (12 working days). School and university students: normal KHR 10,000; fast KHR 20,000.
+        Fee for foreigners: normal KHR 250,000 (20 working days); fast KHR 500,000 (12 working days). A translation into a foreign language has its own fee.
+        Valid for 3 months.
+        Documents for Cambodians: application form and short biography, ID card, birth certificate, residence book or family book (originals and 1 copy), 4×6 cm photos on a white background (take 3).
+        Documents for foreigners: application form, passport, first and last Cambodian visas (originals and copies), a residence letter from the commune or sangkat office, 4×6 cm photo on a white background.
+        Step 1: fill in the application in the CR-MOJ phone app, or apply at the ministry. Step 2: go to the ministry yourself for a thumbprint, show the original documents and pay. Step 3: collect the certificate with your receipt on the given day.
         If you are abroad, you can authorise another person to apply.
+        Phone for questions: 012 515 642, 017 523 678, 086 596 284; ministry: 023 216 322, 023 217 841; email: info@moj.gov.kh.
   - topic: fpcs
     url: "https://cambodianess.com/article/fpcs-explained-a-practical-2026-guide-for-foreigners-and-landlords"
     level: reported
