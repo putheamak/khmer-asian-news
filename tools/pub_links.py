@@ -2,7 +2,8 @@
 import json, re, urllib.parse, urllib.request
 from pathlib import Path
 Path("shots").mkdir(exist_ok=True); Path("shots/x").write_text("x"); bad = 0
-for p in json.loads(Path("docs/publications.json").read_text())["items"]:
+import os
+for p in [x for x in json.loads(Path("docs/publications.json").read_text())["items"] if x["checked"] >= (os.environ.get("WORDS") or "0")]:   # words = only entries checked since that day
     for u in [p["url"], *([p["url_km"]] if p.get("url_km") else []), *(p.get("files") or {}).values()]:
         q = urllib.parse.quote(u, safe=":/?&=%#")
         try:
