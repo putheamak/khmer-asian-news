@@ -1908,3 +1908,4 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 ### 28 Dec 2026, 22:43 — the app must never depend on a second script file to open (Mak: "the mobile app is broken")
 - docs/hl.js was loaded as its own file; when a phone did not get it, the page stayed blank ("HL is not defined"). It is now INSIDE the pages (tests/test_hl.py). A new feature may be missing, but may never stop the app from opening.
 - After a change to the app page: also run "Facebook box probe" with video = phone-live (iPhone and Android engines, live site).
+- Likely way it stuck on a phone: the site answers a missing .js file with the home page (status 200) and lets browsers keep it 4 hours, so a reinstall does not help. Tested: with every own .js file blocked, the app still opens.

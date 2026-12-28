@@ -15,5 +15,5 @@ def test_the_highlighter_is_inside_each_page_and_the_same():
 
 def test_the_app_page_needs_no_other_script_file_to_start():
     s = (DOCS / "index.html").read_text(encoding="utf-8")
-    own = [x for x in re.findall(r'<script src="([^"$]+)"', s) if not x.startswith("http") and not x.startswith("orders.js")]      # orders.js: only the order pill, deferred
+    own = [x for x in re.findall(r'<script src="([^"$]+)"', s) if not x.startswith("http") and not x.startswith(("orders.js", "install.js"))]      # these two are extras: the app was tested to open without them (28 Dec)
     assert own == []
