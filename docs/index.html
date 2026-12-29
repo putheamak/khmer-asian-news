@@ -86,6 +86,7 @@ button{font:inherit;color:inherit}
 .nm:hover b{text-decoration:underline}.cm .avb{border:0;background:none;padding:0;cursor:pointer}.linkb{border:0;background:none;color:#d81e3c;cursor:pointer;font:inherit;padding:0}
 .preview{margin-left:auto;font-size:12px;color:var(--mute);background:var(--soft);padding:3px 10px;border-radius:999px;white-space:nowrap}
 .ic{width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-right:.35em;flex:none;display:inline-block}
+.ni .ic{margin-right:0}   /* 29 Dec: the picture icons (Phsar, Ask, Opportunities) stand like the others */
 .fab .ic,.newpost .ic{margin:0}.fab .ic{width:26px;height:26px;stroke-width:2.2}
 .feeds{display:flex;overflow-x:auto;scrollbar-width:none}
 html,body{overflow-x:clip}   /* nothing (e.g. a too-wide embed) may push the page sideways on phones (10 Dec) */
@@ -879,7 +880,7 @@ async function vShare(id){const a=UPM[id];if(!a)return;let f;const ready=VBLOB[i
  if(matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:(a.up.text?a.up.text+"\n":"")+shareURL(id)});return}
   catch(e){if(e&&e.name==="AbortError")return;if(e&&e.name==="NotAllowedError"&&!ready){toast(t("vAgain"));return}}}
  const o=URL.createObjectURL(f),l=document.createElement("a");l.href=o;l.download=f.name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(o),60000);toast(t("vSaved"))}
-function acts(p,o){const nc=ccount(p.id),nl=lcount(p.id),nr=COUNTS.reposts&&COUNTS.reposts[p.id]||0,lk=on(p,"like"),bm=on(p,"bm"),rp=on(p,"rp"),so=shareFor===p.id;
+function acts(p,o){const nc=ccount(p.id),nl=lcount(p.id),nr=COUNTS.reposts&&COUNTS.reposts[p.id]||0,lk=on(p,"like"),bm=on(p,"bm"),rp=(!!SESSION&&on(p,"rp")),so=shareFor===p.id;
  return `<div class="actw" data-aw="${esc(p.id)}"><div class="acts">
  <button class="act" data-a="reply" data-id="${p.id}" aria-label="${esc(t("reply"))}">${svg("reply")}<span>${nc?nc+" ":""}${esc(t("reply"))}</span></button>
  ${o&&o.noRp?"":`<button class="act rpb${rp?" on":""}" data-a="rpost" data-id="${p.id}" aria-pressed="${rp}" aria-label="${esc(t("repost"))}">${svg("rp")}<span>${nr?nr+" ":""}${esc(t(rp?"reposted":"repost"))}</span></button>`}
@@ -2854,14 +2855,14 @@ function render2(){
 const ICO_PHSAR=`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.6v2.2"/><path d="M10.9 4.6h2.2"/><path d="M6.5 12.5a5.5 5.5 0 0 1 11 0"/><path d="M12 7v5.5M9.3 7.7l1 4.8M14.7 7.7l-1 4.8"/><path d="M6.5 12.5h11"/><path d="M6.5 12.5v7M17.5 12.5v7"/><path d="M6.5 14.6H3.8l-1.2 4.9M17.5 14.6h2.7l1.2 4.9"/><path d="M10.8 19.5v-2.6h2.4v2.6"/><path d="M2 19.5h20"/></svg>`;   // 23 Dec (Mak): Phsar Thmei — the Central Market: ribbed dome, lantern, two low wings
 const ICO_MUSEUM=`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1.4v2.4"/><path d="M11.2 3.8h1.6"/><path d="M7.6 11 12 3.8 16.4 11"/><path d="M7.6 11l-1-.8M16.4 11l1-.8"/><path d="M2.4 13.4 5.6 9l2.6 2.6M21.6 13.4 18.4 9l-2.6 2.6"/><path d="M2.4 13.4l-.8-.9M21.6 13.4l.8-.9"/><path d="M4 13.4V20h16v-6.6"/><path d="M4 13.4h16"/><path d="M7.2 13.4V20M16.8 13.4V20"/><path d="M10.3 20v-3.2a1.7 1.7 0 0 1 3.4 0V20"/><path d="M1.8 20.5h20.4"/></svg>`;   // 23 Dec (Mak): Ask Taprom — the National Museum: central spire gable between two side gables
  const items=["home","talk","watch","feeds","bayon","trips","saved"].concat(owner||(ME&&ME.editor)?["mod"]:[]);
- const nav=items.map(k=>`<button class="ni" data-view="${k}" aria-current="${view===k&&!thread}">${svg(k)}<span>${esc(t(k))}</span>${k==="mod"?modBadge():""}</button>`).join("");
+ const oppL=lang==="km"?"ឱកាស":"Opportunities",ICO_OPP=`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5M3 12.5h18M12 11.3v2.4"/></svg>`;
+ const oppNav=`<a class="ni" href="/opportunities/" style="text-decoration:none;color:inherit" aria-label="${oppL}">${ICO_OPP}<span>${oppL}</span></a>`;   // 29 Dec 21:29 (Mak): public
+ const nav=items.map(k=>`<button class="ni" data-view="${k}" aria-current="${view===k&&!thread}">${svg(k)}<span>${esc(t(k))}</span>${k==="mod"?modBadge():""}</button>`+(k==="bayon"?oppNav:"")).join("");   // 29 Dec 22:01 (Mak): Opportunities right under Bayon
  // 22 Dec 21:52 (Mak): «ការផ្តល់ជូន / Deals» → «ផ្សារថ្មី / Phsar Thmei» (Central Market icon); Ask Taprom → National Museum icon
  const phsarL=lang==="km"?"ផ្សារថ្មី":"Phsar Thmei",askL=lang==="km"?"សួរតាព្រហ្ម":"Ask Taprom";
  const dealsNav=ME&&ME.editor?`<a class="ni" href="/deals/" style="text-decoration:none;color:inherit" aria-label="${phsarL}">${ICO_PHSAR}<span>${phsarL}</span></a>`:"";   // 21 Dec: private test, editors only
  const askNav=ME&&ME.editor?`<a class="ni" href="/ask/" style="text-decoration:none;color:inherit" aria-label="${askL}">${ICO_MUSEUM}<span>${askL} 🔒</span></a>`:"";   // 22 Dec (Mak): private AI desk
- const oppL=lang==="km"?"ឱកាស":"Opportunities",ICO_OPP=`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5M3 12.5h18M12 11.3v2.4"/></svg>`;
- const oppNav=`<a class="ni" href="/opportunities/" style="text-decoration:none;color:inherit" aria-label="${oppL}">${ICO_OPP}<span>${oppL}</span></a>`;   // 29 Dec 21:29 (Mak): public
- document.getElementById("navItems").innerHTML=nav+dealsNav+askNav+oppNav+`<button class="newpost" data-a="newpost" aria-label="${esc(t("pNewPost"))}">${ic("write")}<span>${esc(t("pNewPost"))}</span></button>`;
+ document.getElementById("navItems").innerHTML=nav+dealsNav+askNav+`<button class="newpost" data-a="newpost" aria-label="${esc(t("pNewPost"))}">${ic("write")}<span>${esc(t("pNewPost"))}</span></button>`;
  // phone bottom bar: readers keep their 7 buttons; editors get Phsar Thmei and Ask there too (22 Dec 21:52, Mak), with the
  // rest under «ច្រើនទៀត» so every button stays big enough to tap
  // 23 Dec (Mak approved): labelled phone buttons for everyone — readers: home, news, watch, Bayon, saved + «ច្រើនទៀត»
@@ -2872,7 +2873,7 @@ const ICO_MUSEUM=`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="curren
   document.getElementById("bottom").innerHTML=main.map(k=>`<button class="ni" data-view="${k}" aria-label="${esc(t(k))}" aria-current="${view===k&&!thread}">${svg(k)}${lab(t(k),SH[k])}</button>`).join("")+
    (ed?`<a class="ni" href="/deals/" aria-label="${phsarL}">${ICO_PHSAR}${lab(phsarL,SH.phsar)}</a><a class="ni" href="/ask/" aria-label="${askL}">${ICO_MUSEUM}${lab(askL,SH.ask)}</a>`:"")+
    `<button class="ni" data-a="bmore" aria-label="${SH.more}" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>${lab(SH.more,SH.more)}${ed?modBadge():""}</button>`+
-   `<div class="bmore" id="bmore" hidden>${more.map(k=>`<button class="ni" data-view="${k}" aria-current="${view===k&&!thread}">${svg(k)}<span>${esc(t(k))}</span>${k==="mod"?modBadge():""}</button>`).join("")}${oppNav}</div>`}
+   `<div class="bmore" id="bmore" hidden>${oppNav}${more.map(k=>`<button class="ni" data-view="${k}" aria-current="${view===k&&!thread}">${svg(k)}<span>${esc(t(k))}</span>${k==="mod"?modBadge():""}</button>`).join("")}</div>`}
  if(!document.getElementById("fab"))document.body.insertAdjacentHTML("beforeend",`<button class="fab" id="fab" data-a="newpost" aria-label="${esc(t("pNewPost"))}">${ic("write")}</button>`);document.getElementById("fab").setAttribute("aria-label",t("pNewPost"));
  const col=document.getElementById("col");
  if(thread&&UPM[thread]){const a=UPM[thread];

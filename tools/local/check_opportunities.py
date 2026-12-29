@@ -42,6 +42,9 @@ with sync_playwright() as p:
         a, e = page(tok); chk(f"{who}: the public calls, no private box, no editor buttons", a.locator("article").count() == len(PUB(FUND)) and a.locator(".pend,.ed").count() == 0 and "រង់ចាំពិនិត្យ" not in a.inner_text("main") and not e, str(e))
     a, e = page(None, path="/"); a.wait_for_timeout(1500); chk("signed out, main page: box with 3, no waiting line", a.locator(".oppr").count() == 3 and a.locator(".oppw").count() == 0 and not e, str(e)); a.screenshot(path="/tmp/opp-reader-home.png")
     a.click("[data-a=bmore]"); chk("signed out: link in the phone menu", a.locator("#bmore a[href='/opportunities/']").is_visible())
+    for tok in (None, ed):
+        g, e = page(tok, 1440, 900, "/"); o = g.evaluate("[...document.querySelectorAll('#navItems .ni')].map(x=>x.dataset.view||x.getAttribute('href'))"); chk("computer menu: right under Bayon", o[o.index("bayon") + 1] == "/opportunities/", str(o))
+        x = g.evaluate("['[data-view=bayon]','[href=\"/opportunities/\"]'].map(q=>{const n=document.querySelector('#navItems '+q);return [Math.round(n.querySelector('svg').getBoundingClientRect().x),Math.round(n.querySelector('span').getBoundingClientRect().x)]})"); chk("same place for icon and word", x[0] == x[1], str(x)); g.screenshot(path=f"/tmp/menu-{'ed' if tok else 'out'}.png")
     for w, h in ((360, 800), (820, 1180), (1440, 900)):
         r, e = page(None, w, h); one = r.evaluate("document.documentElement.scrollWidth<=innerWidth"); r.screenshot(path=f"/tmp/opp-{w}-reader.png")
         r.click("a[href='#scholarships']"); r.wait_for_timeout(200); chk(f"{w}: reader, scholarships", r.locator("article").count() == len(PUB(STUDY)))
@@ -57,5 +60,8 @@ with sync_playwright() as p:
     g, e = page(None, path="/opportunities/#opp-us-ugrad-2027"); chk("a link to one card opens its tab", g.locator("article.tg").get_attribute("id") == "opp-us-ugrad-2027"); g.click("[data-l=en]"); chk("English", "days left" in g.inner_text("main") and "never asks for money" in g.inner_text("main"))
     g, e = page(None, path="/opportunities/#scholarships", now="2027-01-11T14:59:00+07:00"); chk("11 Jan 14:59: JDS still there", "បិទថ្ងៃនេះ" in g.locator("#opp-jds-2027").inner_text())
     g, e = page(None, path="/opportunities/#scholarships", now="2027-01-11T15:01:00+07:00"); chk("11 Jan 15:01: JDS gone by itself", g.locator("#opp-jds-2027").count() == 0)
+    # 29 Dec 22:01 (Mak): after signing out, an old repost must not look like «reposted»
+    g, e = page(reader, path="/", now=None); i = g.locator("[data-a=rpost]").first.get_attribute("data-id"); q = f"[data-a=rpost][data-id='{i}']"; g.locator(q).first.click(); g.wait_for_timeout(600)
+    was = g.locator(q).first.get_attribute("aria-pressed"); g.evaluate("SESSION=null;ME=null;render()"); g.wait_for_timeout(400); chk("signed out: repost no longer green", was == "true" and g.locator(q).first.get_attribute("aria-pressed") == "false")
     b.close()
 print("ALL PASS" if not fails else f"{len(fails)} FAILED: {fails}"); sys.exit(bool(fails))

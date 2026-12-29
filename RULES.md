@@ -1968,3 +1968,8 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - 29 Dec 21:47 (Mak): Reverse Innovation closed on 30 June 2026: removed. A call whose page does not clearly say «open now» with a date is not listed, not even with a warning.
 - FID: projects in Cambodia can apply (low- and middle-income countries; organisations, not individuals).
 - 29 Dec 21:47 (Mak: "please set daily to find more sources"): a daily scheduled search, instructions in `OPPORTUNITIES-DAILY.md`. Everything it finds waits in his private box.
+
+### 29 Dec 2026, 22:01 — Menu (Mak)
+- «ឱកាស / Opportunities» stands right under «បណ្ណាល័យបាយ័ន» in the computer menu; on a phone it is first under «ច្រើនទៀត» (Bayon is in the bottom bar).
+- Repost needs sign-in (5 Dec). Found 29 Dec: after signing out, old reposts still looked green («reposted») on that device. Fixed: green only while signed in.
+- Waiting for Mak's yes (his question, 22:01): which buttons need sign-in, and showing the names of people who liked or reposted. Nothing changed yet.
