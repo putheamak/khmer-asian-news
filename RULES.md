@@ -1949,3 +1949,13 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - «កែសម្រួល» on a card now has «ចំណងជើងខ្មែរ» above the two summaries (table `pub_titles`; Ask uses his title too). Emptied = our title again. The original title cannot be edited: citations and search need the real one.
 - Two ideas of Mak, "Share me first" — NOTHING is built before he decides: (1) calls for projects, grants, seed funding; (2) job announcements for low and high skills. Claude's advice of 29 Dec is in the chat: one page «ឱកាស / Opportunities»,
   calls first, jobs only from named safe sources and with links; never automatic from Telegram or Facebook groups (scam recruiters use them).
+
+## 29 Dec 2026, 20:46 — «ឱកាស / Opportunities» (Mak: "create 3 items in Opportunities … put in private mode first")
+- One page `/opportunities/`, PRIVATE (editors only), three tabs: «មូលនិធិ និងគម្រោង», «អាហាររូបករណ៍», «ការងារ». Public only when Mak says so.
+- List only calls with a real source: closing date (or a clear "open all year" / "not stated" / "not open yet"), who can apply, amount, official link.
+  `closes` carries the time zone: a closed call disappears by itself. Never pad the list with closed or unconfirmed calls.
+- `seen: page` = the official page was opened and compared; `seen: listing` = not opened yet, and the card says so. Never write `page` without opening it.
+- A detail that cannot be traced to a source is cut, never written from memory.
+- Jobs: links to trusted places and the fake-job guide only. No jobs abroad for now; nothing from Telegram or Facebook groups; no claim of "all jobs".
+- Main page: a small box with the 3 calls closing first (editors only while private). Never in the news feed.
+- Later, only if Mak asks: employers post jobs from their own approved Page.

@@ -8,7 +8,7 @@ DOCS = Path(__file__).resolve().parent.parent / "docs"
 
 def test_the_highlighter_is_inside_each_page_and_the_same():
     js = (DOCS / "hl.js").read_text(encoding="utf-8").strip()
-    for f in ("index.html", "deals/index.html", "publications/index.html"):
+    for f in ("index.html", "deals/index.html", "publications/index.html", "opportunities/index.html"):
         s = (DOCS / f).read_text(encoding="utf-8")
         assert re.search(r"/\*HL-START.*?\*/\n(.*)\n/\*HL-END\*/", s, re.S).group(1) == js, f
 
