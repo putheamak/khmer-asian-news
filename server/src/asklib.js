@@ -27,7 +27,7 @@ export const ASK_TOPICS = {
   "business-licence": /(restaurant|caf[eé]|coffee shop|hotel|guesthouse|pharmacy|clinic|factory|handicraft|bakery|online (shop|store|selling)|e-?commerce|tourism).*(licen[cs]e|permit|open|start|regist)|(licen[cs]e|permit|open|start|regist)\w*.*(restaurant|caf[eé]|coffee shop|hotel|guesthouse|pharmacy|clinic|factory|handicraft|bakery|online|e-?commerce|tourism)|(បើក|អាជ្ញាបណ្ណ|ច្បាប់).*(ភោជនីយដ្ឋាន|កាហ្វេ|សណ្ឋាគារ|ផ្ទះសំណាក់|ឱសថស្ថាន|គ្លីនិក|រោងចក្រ|សិប្បកម្ម|អនឡាញ|ហាងបាយ)/,
   "patent-tax": /patent tax|ប៉ាតង់/,
   "salary-tax": /(salary|income|payroll|wage).*tax|tax.*(salary|income|wage)|ពន្ធ.*(បៀវត្ស|ប្រាក់ខែ|ចំណូល)|(បៀវត្ស|ប្រាក់ខែ).*ពន្ធ/,
-  employer: /(hir(e|ing)|employ|recruit).*(staff|worker|people|maid|someone|employee)|employer|domestic worker|ជួល(បុគ្គលិក|កម្មករ|អ្នកបម្រើ)|និយោជក/,
+  employer: /regist\w*.{0,20}(new )?(employees?|workers?|staff)|(ចុះបញ្ជី|ចុះឈ្មោះ).{0,12}(បុគ្គលិក|កម្មករ)|បុគ្គលិកថ្មី|(hir(e|ing)|employ|recruit).*(staff|worker|people|maid|someone|employee)|employer|domestic worker|ជួល(បុគ្គលិក|កម្មករ|អ្នកបម្រើ)|និយោជក/,
   labour: /minimum wage|working hours|overtime|annual leave|sick leave|maternity leave|severance|labou?r law|fired|dismiss|ប្រាក់ឈ្នួល|ប្រាក់ខែអប្បបរមា|ម៉ោងធ្វើការ|ច្បាប់ការងារ|ឈប់សម្រាកប្រចាំឆ្នាំ|បណ្តេញចេញពីការងារ|បញ្ឈប់ពីការងារ/,
   "property-foreigner": /condo|strata|(foreign|expat).*(buy|own|rent|lease|house|land|property)|(buy|own|lease).*(foreign|expat)|ខុនដូ|បរទេស.*(ទិញ|ជួល).*(ផ្ទះ|ដី|ខុនដូ|អចលនទ្រព្យ)|(ទិញ|ជួល).*(ផ្ទះ|ដី).*បរទេស/,
   trademark: /trade ?mark|brand name|(regist|protect).*(logo|brand)|ពាណិជ្ជសញ្ញា|ចុះ(បញ្ជី)?.*(ម៉ាក|ឡូហ្គោ|យីហោ)|(ម៉ាក|ឡូហ្គោ).*(ចុះបញ្ជី|ការពារ)/,
