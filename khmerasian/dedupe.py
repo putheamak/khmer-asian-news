@@ -51,6 +51,8 @@ def region(s: dict, cfg: dict) -> str:
     rc = cfg.get("regions") or {}
     countries = set(s.get("countries") or [])
     text = " ".join(_texts(s))
+    if not countries and hits(rc.get("world_words") or [], text):   # Khmer or Cambodian outlet, but news from far away (29 Dec: Sudan)
+        return "western"
     if "cambodia" in countries or (s.get("lang") == "km" and not countries - {"cambodia"}):
         return "cambodia"
     sea_words = [w for k, v in (cfg.get("countries") or {}).items() if k != "cambodia" and isinstance(v, dict)

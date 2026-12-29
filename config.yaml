@@ -76,6 +76,10 @@ brief:
   # 28 Dec 23:15 (Mak): a summary refused twice over a small extra detail: cut only that detail (the program allows no added or changed word) and do
   # the whole check again. min_sentences counts the background sentence too (his rule: 3 to 5 sentences).
   trim: {enabled: true, min_sentences: 3}
+  # Mak, 29 Dec 2026: from 1 January about 10 new stories a day, not 18, to save money: 4 morning + 4 afternoon + 2 evening.
+  # A run stops paying as soon as it has that many summaries that passed; the regions take turns (40/40/20). Before that date: no such stop.
+  publish_from:
+    - {from: 2027-01-01, per_run: 4, evening: 2}
   daily_budget_usd: 1.00    # no new summaries after this (stories without a checked summary are not published)
   # Mak, 26 Dec 2026: at most $0.65 a day from 1 Jan (about $20 a month) when Google doubles its price. Shares: the 06:47 run may use up to 45 %,
   # before 18:00 up to 75 %, so the evening run always has money for its stories. What a run does not use stays for the next one.
@@ -214,6 +218,12 @@ regions:
                bhutan, maldives, central asia, kazakhstan, uzbekistan, mekong, south china sea]
   # 9 Dec: a story whose headlines name no country but come mostly from Cambodian outlets is a Cambodian story
   # (Khmer Times + Phnom Penh Post on Cambodia's Supreme Council of Magistracy was counted as "western").
+  # 29 Dec (Mak): a Khmer-language story that names no country of ours counted as Cambodian, so TVK's story on Sudan took a Cambodian
+  # place. A headline that names one of these places, and nothing of Cambodia, is world news (the 20% share). Only names that cannot
+  # be mistaken: China, Korea, Japan, the US and Thailand are left out, because Cambodian stories name their people and markets.
+  world_words: [sudan, darfur, gaza, ukraine, syria, yemen, somalia, ethiopia, nigeria, congo, haiti, afghanistan,
+                ស៊ូដង់, ហ្គាហ្សា, ហ្កាហ្សា, អ៊ុយក្រែន, ស៊ីរី, យេម៉ែន, សូម៉ាលី, អេត្យូពី, នីហ្សេរីយ៉ា, កុងហ្គោ, ហៃទី, អាហ្វហ្គានីស្ថាន,
+                អ៊ីរ៉ង់, អ៊ីរ៉ាក់, អ៊ីស្រាអែល, ប៉ាឡេស្ទីន, តួកគី, រុស្ស៊ី, អាហ្វ្រិក, អេហ្ស៊ីប, កេនយ៉ា, ប្រេស៊ីល, វ៉េណេស៊ុយអេឡា, គុយបា]
   cambodian_outlets: [fresh-news, khmer-times, phnom-penh-post, agence-kampuchea-presse, cambodianess, rasmei-kampuchea,
                       kampuchea-thmey, koh-santepheap, thmey-thmey, sabay, bayon-group, cbs-group, hang-meas, tvk, pnn]
 

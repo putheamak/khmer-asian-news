@@ -661,6 +661,37 @@ def recheck(stories: list[dict], cfg: dict, report: list) -> int:
     return n
 
 
+def publish_target(cfg: dict, now=None) -> int | None:
+    """New summaries this run may publish (Mak, 29 Dec: about 10 a day from 1 Jan 2027). None = no such limit.
+    `publish_from` = the limits with their start date; `evening` holds from 17:00 Cambodia time."""
+    from datetime import datetime, timedelta, timezone
+    now = now or datetime.now(timezone.utc) + timedelta(hours=7)
+    act = [b for b in sorted((cfg.get("brief") or {}).get("publish_from") or [], key=lambda b: str(b["from"]))
+           if str(b["from"]) <= now.date().isoformat()]
+    if not act:
+        return None
+    return int(act[-1].get("evening", act[-1]["per_run"]) if now.hour >= 17 else act[-1]["per_run"])
+
+
+def by_turns(stories: list[dict], cfg: dict) -> list[dict]:
+    """With a limit per run the order decides who gets a place: urgent single-source news first, then the regions
+    take turns by their share (Cambodia 40%, Asia 40%, Western 20%), each region in the order it came."""
+    share = (cfg.get("regions") or {}).get("quota") or {"cambodia": 0.4, "asia": 0.4, "western": 0.2}
+    seen: dict = {}
+    keyed = []
+    for i, s in enumerate(stories):
+        if s.get("brief_km"):                        # already has its summary: takes no turn
+            keyed.append((9e9, i, s))
+            continue
+        if s.get("critical"):
+            keyed.append((-1, i, s))
+            continue
+        r = s.get("region")
+        seen[r] = seen.get(r, 0) + 1
+        keyed.append(((seen[r] - 0.5) / (share.get(r) or 0.1), i, s))
+    return [s for _, _, s in sorted(keyed, key=lambda k: k[:2])]
+
+
 def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> int:
     """Write and check summaries. `report` (if given) gets one line per story tried: for the editor's Telegram."""
     key = os.environ.get("GEMINI_API_KEY")
@@ -677,7 +708,11 @@ def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> in
     done = 0
     report = report if report is not None else []
     failed = _load_failed()
-    for s in stories:
+    target = publish_target(cfg)
+    for s in (stories if target is None else by_turns(stories, cfg)):
+        if target is not None and done >= target:
+            report.append(f"🎯 {target} new summaries published: this run's number is reached, the rest is not paid for")
+            break
         if s.get("brief_km") or s.get("ai_failed", 0) >= 2 or done >= bc.get("max_per_run", 20):
             continue
         f = failed.get(s["key"])

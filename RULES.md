@@ -1920,3 +1920,10 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - A pass by the AI checker is not proof: read the published summaries (one of five cut summaries still had a phrase the headlines do not say; "1 million families" against "1 million people").
 - Count a trial from its log before writing the table (28 Dec: 25 stories were tested, not 26).
 - When Mak says "checked", read his page first; if nothing was changed or saved there, tell him so.
+
+### 29 Dec 2026, 13:25 — About 10 stories a day from January; news from far away is not Cambodian (Mak)
+- From 1 January 2027: 4 new stories in the morning run, 4 in the afternoon, 2 in the evening (config `brief: publish_from`), "10 stories a day in Jan, not 18, to save more". The run stops paying as soon as it has
+  that many checked summaries; the regions take turns (40/40/20), urgent single-source news first. The $0.65 daily limit stays above it. Until 31 December nothing changes. Replaces "8 + 8 + 5" of 7 Dec from that date.
+- A story in Khmer that names no country of ours was counted as Cambodian (TVK's story on Sudan took a Cambodian place). Now a headline that names a far-away place (config `regions: world_words`) counts as world news.
+  China, Korea, Japan, the US are not in that list: Cambodian stories name their people and markets. Tests: tests/test_january.py.
+- Story 20e0b99d09 (Sudan) corrected with Mak's yes: "1 million people", not "families".
