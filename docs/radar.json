@@ -1,6 +1,269 @@
 {
-  "updated": "2026-12-28T11:48:58+00:00",
+  "updated": "2026-12-28T23:49:00+00:00",
   "stories": [
+    {
+      "key": "0a2db4e175",
+      "lang": "en",
+      "title": "Indonesia faces risks of rising food prices",
+      "outlets": 2,
+      "topics": [
+        "economy",
+        "people"
+      ],
+      "countries": [
+        "indonesia"
+      ],
+      "official": false,
+      "latest": "2026-12-28T23:34:04+00:00",
+      "first": "2026-12-28T23:34:04+00:00",
+      "refs": [
+        {
+          "source": "The Star",
+          "title": "Indonesia faces risks of rising food prices",
+          "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNYXF2WFZfS19WTWM5c1lnbDd3UVJBOXZnNVlrSnNXYXVtRHY4ajl6akpSZlNwWmNvOURURkRPaktLTEJRRHFmMExwV3dfNXJEdWhiQ3FYQ19Hd1lzMlF5RzNXZnBmMFNTUXl3cGJTYnNVM1NnSE9EdkgtVVFYN2Z6THNLT0JDUk1WS0ZIMzdKa0RYSkFCTkdqaDY0V25xUWRKS2VxVUpMOA?oc=5"
+        },
+        {
+          "source": "Straits Times – Asia",
+          "title": "Indonesia faces risks of rising food prices amid looming El Nino threat",
+          "link": "https://www.straitstimes.com/asia/se-asia/indonesia-faces-risks-of-rising-food-prices-amid-looming-el-nino-threat",
+          "snip": "A study indicates that rice production in Indonesia from November to January could fall by 25.29%."
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "bg_km": "El Niño គឺជាគំរូអាកាសធាតុដែលតែងតែនាំមកនូវអាកាសធាតុក្តៅ និងស្ងួតដល់ផ្នែកខ្លះនៃអាស៊ីអាគ្នេយ៍។",
+      "bg_en": "El Niño is a climate pattern that often brings warm and dry weather to parts of Southeast Asia.",
+      "title_km": "ប្រទេសឥណ្ឌូនេស៊ីប្រឈមមុខនឹងហានិភ័យនៃការឡើងថ្លៃអាហារ ចំពេលមានការគំរាមកំហែងពីបាតុភូត El Niño",
+      "title_en": "Indonesia Faces Risks of Rising Food Prices Amid El Niño Threat",
+      "brief_km": "ប្រទេសឥណ្ឌូនេស៊ីកំពុងប្រឈមមុខនឹងហានិភ័យនៃការឡើងថ្លៃអាហារ ចំពេលមានការគំរាមកំហែងពីបាតុភូត El Niño។ El Niño គឺជាគំរូអាកាសធាតុដែលតែងតែនាំមកនូវអាកាសធាតុក្តៅ និងស្ងួតដល់ផ្នែកខ្លះនៃអាស៊ីអាគ្នេយ៍។ ការសិក្សាមួយបានបង្ហាញថា ផលិតកម្មអង្ករនៅក្នុងប្រទេសឥណ្ឌូនេស៊ី ចាប់ពីខែវិច្ឆិកា ដល់ខែមករា អាចមានការធ្លាក់ចុះ ២៥,២៩%។ ប្រទេសឥណ្ឌូនេស៊ីគឺជាសមាជិកអាស៊ាន ដូច្នេះការប្រឈមនឹងការប្រែប្រួលផលិតកម្មស្រូវនៅទីនោះអាចប៉ះពាល់ដល់ការផ្គត់ផ្គង់អាហារ និងពាណិជ្ជកម្មកសិកម្មនៅអាស៊ីអាគ្នេយ៍។",
+      "brief_en": "Indonesia is facing risks of rising food prices due to the looming threat of El Niño. El Niño is a climate pattern that often brings warm and dry weather to parts of Southeast Asia. A study indicates that rice production in the country from November to January could fall by 25.29%. Indonesia is an ASEAN member, so potential changes in its food production can affect agricultural trade and supply in Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "rice farm field",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1561504936-9ee23110af37?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NXx8cmljZSUyMGZhcm0lMjBmaWVsZHxlbnwxfDB8fHwxNzk4NTAyNzE1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/green-rice-field-QRyUsJALJCM?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Andhika Y. Wiguna",
+        "author_page": "https://unsplash.com/@andhikayw?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "green rice field",
+        "kind": "topic",
+        "words": "rice farm field",
+        "v": 5
+      },
+      "published": "2026-12-28T23:49:00+00:00"
+    },
+    {
+      "key": "2062a13eee",
+      "lang": "en",
+      "title": "US stocks close lower as Cuba attack dampens risk appetite",
+      "outlets": 2,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-28T21:38:17+00:00",
+      "first": "2026-12-28T21:38:17+00:00",
+      "refs": [
+        {
+          "source": "Straits Times – Business",
+          "title": "US stocks close lower as Cuba attack dampens risk appetite",
+          "link": "https://www.straitstimes.com/business/companies-markets/us-stocks-close-lower-as-cuba-attack-dampens-risk-appetite",
+          "snip": "The S&P 500 lost 11.96 points, or 0.16%, to 7,418.97 and the Nasdaq Composite lost 96.52 points, or 0.38%, to 25,090.63."
+        },
+        {
+          "source": "CNA Business",
+          "title": "Nasdaq, S&P 500 end lower as Cuba attack dampens risk appetite",
+          "link": "https://www.channelnewsasia.com/business/us-markets-nasdaq-sp-500-cuba-attack-6740301",
+          "snip": "Trading volume is typically light during the week between Christmas and New Year's Day, which can lead to heightened volatility."
+        }
+      ],
+      "media": [],
+      "region": "western",
+      "global": true,
+      "bg_km": "S&P 500 និង Nasdaq Composite គឺជាសន្ទស្សន៍ទីផ្សារភាគហ៊ុនសំខាន់ៗរបស់សហរដ្ឋអាមេរិក។",
+      "bg_en": "The S&P 500 and Nasdaq Composite are major stock market indexes in the United States.",
+      "title_km": "ភាគហ៊ុនសហរដ្ឋអាមេរិកបិទធ្លាក់ចុះ ដោយសារការវាយប្រហារនៅគុយបាជះឥទ្ធិពលលើទីផ្សារ",
+      "title_en": "US Stocks Close Lower as Cuba Attack Dampens Risk Appetite",
+      "brief_km": "សន្ទស្សន៍ទីផ្សារភាគហ៊ុនសហរដ្ឋអាមេរិកបានបិទក្នុងតម្លៃទាបជាងមុន បន្ទាប់ពីការវាយប្រហារនៅប្រទេសគុយបាបានកាត់បន្ថយការវិនិយោគដែលហ៊ានប្រឈមហានិភ័យ។ S&P 500 និង Nasdaq Composite គឺជាសន្ទស្សន៍ទីផ្សារភាគហ៊ុនសំខាន់ៗរបស់សហរដ្ឋអាមេរិក។ សន្ទស្សន៍ S&P 500 បានខាតបង់ ១១,៩៦ ចំណុច ឬ ០,១៦% ហើយសន្ទស្សន៍ Nasdaq Composite បានខាតបង់ ៩៦,៥២ ចំណុច ឬ ០,៣៨%។ ទំហំនៃការជួញដូរជាទូទៅមានកម្រិតទាបក្នុងអំឡុងសប្តាហ៍រវាងថ្ងៃបុណ្យគ្រីស្ទម៉ាស់ និងថ្ងៃចូលឆ្នាំសកល។ ការជួញដូរតិចតួចនេះអាចនាំឱ្យមានការប្រែប្រួលតម្លៃកាន់តែខ្លាំងនៅក្នុងទីផ្សារ។",
+      "brief_en": "US stock market indexes closed lower after an attack in Cuba dampened risk appetite among investors. The S&P 500 and Nasdaq Composite are major stock market indexes in the United States. The S&P 500 lost 11.96 points, or 0.16%, while the Nasdaq Composite lost 96.52 points, or 0.38%. Trading volume is typically light during the week between Christmas and New Year's Day. This lighter volume can lead to heightened market volatility.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "stock market trading",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1689732888407-310424e3a372?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8c3RvY2slMjBtYXJrZXQlMjB0cmFkaW5nfGVufDF8MHx8fDE3OTgxODU0MDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/candlestick-stock-chart-on-dark-screen-VLpWpv3oDB4?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Austin Hervias",
+        "author_page": "https://unsplash.com/@ahervias77?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "candlestick stock chart on dark screen",
+        "kind": "topic",
+        "words": "stock market trading",
+        "v": 5
+      },
+      "published": "2026-12-28T23:49:00+00:00"
+    },
+    {
+      "key": "bd07c04315",
+      "lang": "en",
+      "title": "Thailand inflation rises to 3.13pc in November",
+      "outlets": 2,
+      "topics": [
+        "economy",
+        "people"
+      ],
+      "countries": [
+        "thailand"
+      ],
+      "official": false,
+      "latest": "2026-12-28T21:09:20+00:00",
+      "first": "2026-12-28T21:09:20+00:00",
+      "refs": [
+        {
+          "source": "Borneo Bulletin",
+          "title": "Thailand inflation rises to 3.13pc in November",
+          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQem9KMS05VkI5MUtrVkt2OUs1Ykh5LXR5MGFfYmRsb2s0amFMV05nQm5hcFc1WnhlZ1cycnlTWFdFTHk0WnBkN19KeEZJWFc5RUNKb2RzVmx6OWJKZ0ctZnpiTi1ZREx3RnJ0X19ieVd2aktOZE53N0dqLUFBblE2RXh5RQ?oc=5"
+        },
+        {
+          "source": "Nation Thailand",
+          "title": "Thai inflation at 3.13% in November as fuel and food prices rise",
+          "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBsTUdjRWxqNHRxQ2g2UUloTWxuYWJQZFFjc1FFNkRKR2N2LXY1elhtM0lybXZxZlV2TC03akFCMmVaVkp4cmdkWDl3Y09QSU5SMGhvYVlmb2lZRDFGb1liV0p4R2l1ZmM?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "bg_km": "អតិផរណា គឺជាអត្រាដែលតម្លៃទំនិញ និងសេវាកម្មកើនឡើងក្នុងអំឡុងពេលណាមួយ។",
+      "bg_en": "Inflation is the rate at which prices for goods and services increase over a period of time.",
+      "title_km": "អតិផរណានៅប្រទេសថៃបានកើនឡើងដល់ ៣,១៣% ក្នុងខែវិច្ឆិកា ដោយសារតម្លៃប្រេង និងអាហារឡើងថ្លៃ",
+      "title_en": "Thailand's Inflation Rises to 3.13% in November Driven by Fuel and Food Costs",
+      "brief_km": "អត្រាអតិផរណារបស់ប្រទេសថៃបានកើនឡើងដល់ ៣,១៣% នៅក្នុងខែវិច្ឆិកា។ អតិផរណា គឺជាអត្រាដែលតម្លៃទំនិញ និងសេវាកម្មកើនឡើងក្នុងអំឡុងពេលណាមួយ។ ការកើនឡើងនេះគឺបណ្តាលមកពីការឡើងថ្លៃនៃប្រេងឥន្ធនៈ។ តម្លៃអាហារក៏បានកើនឡើងផងដែរនៅក្នុងខែដដែលនេះ ដែលបានរួមចំណែកដល់ការកើនឡើងសរុបនៃថ្លៃចំណាយរបស់អ្នកប្រើប្រាស់។",
+      "brief_en": "Thailand's inflation rate rose to 3.13% in November. Inflation is the rate at which prices for goods and services increase over a period of time. The increase was driven by higher prices for fuel. Food prices also increased during the same month, contributing to the overall rise in consumer costs.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "supermarket shelf",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8c3VwZXJtYXJrZXQlMjBzaGVsZnxlbnwxfDB8fHwxNzk4NTAyNjM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/grocery-store-aisle-with-stocked-shelves-ivfp_yxZuYQ?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Franki Chamaki",
+        "author_page": "https://unsplash.com/@franki?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "grocery store aisle with stocked shelves",
+        "kind": "topic",
+        "words": "supermarket shelf",
+        "v": 5
+      },
+      "published": "2026-12-28T23:49:00+00:00"
+    },
+    {
+      "key": "122489034f",
+      "lang": "en",
+      "title": "US goods trade deficit hits record on AI-led imports surge",
+      "outlets": 8,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "thailand"
+      ],
+      "official": false,
+      "latest": "2026-12-28T15:40:00+00:00",
+      "first": "2026-12-25T05:40:19+00:00",
+      "refs": [
+        {
+          "source": "Straits Times – Business",
+          "title": "US goods trade deficit hits record on AI-led imports surge",
+          "link": "https://www.straitstimes.com/business/us-goods-trade-deficit-hits-a-record-on-ai-led-imports-surge",
+          "snip": "Goods imports rose 5.2% to a record US$373.6 billion, while exports fell 3% to US$210.9 billion."
+        },
+        {
+          "source": "The Star",
+          "title": "Record trade deficit, import surge in Thailand",
+          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPWWRzZU52OEVZcGkzRlZxejk4SGRKWVptWkRPQUtLVmxSMkZRVFh1TGdXZnJSV3ZwMmRFVGg2NHQtV0wxN2hLTEppUGtNNkh0d0VDUGhETnBRMEFqOXEzTHJIZTZzSzZDMTgyblJRZVl2UmIzWUt6S0RCdy1MXzdyQ05GVGVkcVBSVzkyeEdCbzRrWG1kNmJyN2NTejBZR3ZmZ2JsZmNZZm9vQQ?oc=5"
+        },
+        {
+          "source": "IntelliNews",
+          "title": "Thailand’s trade deficit hits record $14.8bn as AI-driven imports jump 68%",
+          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQR1VYVGRiVldfR3BBMk5CSnV5Z25rT1UyNWp3dnBlWW1Gb2t0VzlkSmlKd2RKNWpEWkRobTN1VENLNzJqMW0xc1lCMkxXdXZOeWt0YU9ldTRiZV9uemxZZG81Q0NQM3lLOEFhZWx0V09YVjNHbzMyX2lTcDlyMDBHRE4ydUlQc1lEb3dTWC15NWRMaHNuOENtOGM4Qk9nYk5FTnc?oc=5"
+        },
+        {
+          "source": "CEO Magazyn",
+          "title": "Thailand’s trade deficit hits $14.8 billion as imports outpace AI-led exports",
+          "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5EWHVEdmZSajg5Wkg3NTlNeGRuYkZHR2tENUZSUkg0dGw1Z05CNHZ2MW5fNHFRYm9qV29JcGVjSkI5NS16aE9CcXI4MmNVbE5Ydk9DUkNlWGI3MVFSWTFUWmpocEVoZm1Vc0FUUlIwMktwVUlv?oc=5"
+        },
+        {
+          "source": "Digg",
+          "title": "Thailand’s exports are booming. Its trade deficit just broke another record.",
+          "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBDeVBmUmttWjVSUVIzWE05R012YjBjUDQ3d0laQXktdWJibFN5OEpUVHVsMXZfNk1jdkFJSFlqMkd2b05HR0xYdDdCNjRXSkFpTHc?oc=5"
+        },
+        {
+          "source": "BigGo Finance",
+          "title": "Thailand's November Exports Surge 29.7%, Highest in 65 Months, Fueled by Global AI Investment Wave",
+          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBMdDlPOHNTOFkwWFBvSUFzR2xVQ3hJN2VYTXpBYXZwMmphNGdZOU9IMWdFME1PMjI3czhWQWp2OUVfUU1vajZ5RlZqM1hPYlRTYl9WNHF4eW1UOTBUNDhkdnFDZzg1VThBOGY4UEhtNk55Sy1QSnc?oc=5",
+          "weak": true
+        },
+        {
+          "source": "Thai PBS World",
+          "title": "Thailand’s exports and imports surge 29.7% and 68.1% in November",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9wQ3pPZDBWR1VZZnhKWFVPZm9qeHNVeGhXUk5ySFp2TlAtY0ZwVjhFdUl5Yy0wa0cxMHJfSWdOT1lLSEowbXNmOGVqSzRPM0tTRk91aG53?oc=5"
+        },
+        {
+          "source": "kaohoon international",
+          "title": "Thailand’s November Exports Hit Record High on Electronics Boom",
+          "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9aaF9lcHRqT2hpOWtQcjAyTFlyMllnd1pwbTR5bUJvS0FNcUh0dlNCTFl2T0pMbDhkWkh6TWt0Z2U3MzJ2RGNDUU9TZmM0aEpNaHR6bVhsdkhGdE5iVW53WU5zMA?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "merged": [
+        "0d9a913754",
+        "2f138c6eac",
+        "3f015cc3a7",
+        "50c69de928",
+        "aa479157dd",
+        "b59aef5ff6",
+        "e40f6dcc38"
+      ],
+      "updated": "2026-12-26T12:41:34+00:00",
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1606185540834-d6e7483ee1a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8Y2FyZ28lMjBwb3J0JTIwc2hpcHxlbnwxfDB8fHwxNzk4MTg1NDExfDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/red-and-blue-cargo-ship-on-body-of-water-during-daytime-NndKt2kF1L4?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "william william",
+        "author_page": "https://unsplash.com/@william07?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "red and blue cargo ship on body of water during daytime",
+        "kind": "topic",
+        "words": "cargo port ship",
+        "v": 5
+      },
+      "photo_words": "cargo port ship",
+      "photo_tried": 5,
+      "title_km": "ការនាំចេញរបស់ថៃក្នុងខែវិច្ឆិកាកើនឡើង 29.7% ដែលជាកំណើនខ្ពស់បំផុតក្នុងរយៈពេលជាង 5 ឆ្នាំ",
+      "title_en": "Thai November Exports Rise 29.7%, Highest Growth in Over 5 Years",
+      "brief_km": "ការនាំចេញរបស់ប្រទេសថៃនៅក្នុងខែវិច្ឆិកា បានកើនឡើង 29.7% បើធៀបនឹងរយៈពេលដូចគ្នាកាលពីឆ្នាំមុន។ ប្រទេសថៃ គឺជាប្រទេសដែលមានសេដ្ឋកិច្ចពឹងផ្អែកលើការនាំចេញធំជាងគេមួយក្នុងតំបន់អាស៊ីអាគ្នេយ៍។ ការកើនឡើងនេះ គឺជាអត្រាកំណើននៃពាណិជ្ជកម្មនាំចេញខ្ពស់បំផុតរបស់ប្រទេសនេះ ក្នុងរយៈពេលជាង 5 ឆ្នាំមកនេះ។ ដោយសារប្រទេសថៃជាសមាជិកអាស៊ាន ការផ្លាស់ប្តូរនៃប្រតិបត្តិការនាំចេញរបស់ថៃ អាចជះឥទ្ធិពលដល់សកម្មភាពពាណិជ្ជកម្មនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
+      "brief_en": "Thailand's exports in November increased by 29.7% compared to the same month last year. Thailand is one of the largest export-oriented economies in Southeast Asia. This increase marks the highest annual export growth rate recorded by the country in over 5 years. As Thailand is an ASEAN member state, changes in its export performance can affect trade activity across Southeast Asia.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-25T07:48:56+00:00"
+    },
     {
       "key": "f467d9aa1e",
       "lang": "en",
@@ -11,7 +274,7 @@
       ],
       "countries": [],
       "official": false,
-      "latest": "2026-12-28T10:51:02+00:00",
+      "latest": "2026-12-28T17:16:07+00:00",
       "first": "2026-12-21T09:21:32+00:00",
       "refs": [
         {
@@ -66,9 +329,10 @@
         "2843cace8c",
         "7dc6f84825",
         "97ed6ac1bd",
+        "9fa61adeef",
         "aa5d218235"
       ],
-      "updated": "2026-12-28T10:51:02+00:00",
+      "updated": "2026-12-28T17:16:07+00:00",
       "photo_words": "none",
       "photo_tried": 5,
       "title_km": "ព្រឹទ្ធសភាអាមេរិកអនុម័តច្បាប់ត្រួតពិនិត្យការនាំចេញ ចំពេលមានការបារម្ភពាក់ព័ន្ធនឹងក្រុមហ៊ុន Nvidia",
@@ -79,6 +343,54 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-21T11:49:16+00:00"
+    },
+    {
+      "key": "e45be83e88",
+      "lang": "km",
+      "title": "សមត្ថកិច្ចឃាត់ខ្លួនជនជាតិកូរ៉េ ២នាក់ ពាក់ព័ន្ធនឹងការនាំពលករទៅធ្វើការខុសច្បាប់នៅកូរ៉េ",
+      "outlets": 2,
+      "topics": [
+        "useful"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "official": false,
+      "latest": "2026-12-28T09:56:49+00:00",
+      "first": "2026-12-28T09:56:49+00:00",
+      "refs": [
+        {
+          "source": "Thmey Thmey",
+          "title": "សមត្ថកិច្ចឃាត់ខ្លួនជនជាតិកូរ៉េ ២នាក់ ពាក់ព័ន្ធនឹងការនាំពលករទៅធ្វើការខុសច្បាប់នៅកូរ៉េ",
+          "link": "https://t.me/thmeythmeymedia/97084",
+          "snip": "@thmeythmeymedia"
+        },
+        {
+          "source": "Vayo FM",
+          "title": "អ្នកនាំពាក្យ៖«សមត្ថកិច្ចពិតជាបានឃាត់ខ្លួនជនជាតិកូរ៉េ២រូបពាក់ព័ន្ធការបញ្ជូនពលករទៅធ្វើការនៅ កូរ៉េដោយខុសច្បាប់មិនមែនឃាត់ខ្លួនមន្រ្តីនោះទេ»",
+          "link": "https://t.me/vayofm/67818",
+          "snip": "លោក ទូច សុឃៈ អ្នកនាំពាក្យរងក្រសួងមហាផ្ទៃ បានបញ្ជាក់នៅថ្ងៃទី ២៨ ខែធ្នូ ឆ្នាំ២០២៦នេះថា សមត្ថកិច្ចកម្ពុជា ពិតជាបានឃាត់ខ្លួនជនជាតិកូរ៉េ ចំនួន២រូប បញ្ជូនទៅតុលាការប្រាកដមែន…"
+        }
+      ],
+      "media": [
+        {
+          "type": "photo",
+          "link": "https://t.me/vayofm/67818",
+          "source": "Vayo FM",
+          "published": "2026-12-28T09:36:37+00:00"
+        }
+      ],
+      "region": "cambodia",
+      "global": false,
+      "title_km": "សមត្ថកិច្ចឃាត់ខ្លួនជនជាតិកូរ៉េ ២នាក់ ពាក់ព័ន្ធនឹងការនាំពលករទៅធ្វើការខុសច្បាប់នៅកូរ៉េ",
+      "title_en": "Authorities Arrest Two South Koreans Over Illegal Worker Recruitment to Korea",
+      "brief_km": "សមត្ថកិច្ចកម្ពុជាបានឃាត់ខ្លួនជនជាតិកូរ៉េចំនួន ២ នាក់ ពាក់ព័ន្ធនឹងការបញ្ជូនពលករទៅធ្វើការនៅប្រទេសកូរ៉េដោយខុសច្បាប់។ នៅថ្ងៃទី២៨ ខែធ្នូ ឆ្នាំ២០២៦ លោក ទូច សុឃៈ អ្នកនាំពាក្យរងក្រសួងមហាផ្ទៃ បានបញ្ជាក់ថា ជនជាតិកូរ៉េទាំង ២ រូប ត្រូវបានបញ្ជូនទៅតុលាការ។ លោកបានបញ្ជាក់បន្ថែមថា សមត្ថកិច្ចមិនបានឃាត់ខ្លួនមន្ត្រីកំពុងបំពេញបេសកកម្មនោះឡើយ។ ការឃាត់ខ្លួននេះបានធ្វើឡើង បន្ទាប់ពីមន្ត្រីជំនាញបានរកឃើញភស្តុតាងបញ្ជាក់ពីសកម្មភាពរបស់ពួកគេ។",
+      "brief_en": "Cambodian authorities have arrested two South Koreans involved in illegally sending workers to South Korea. On 28 December 2026, Touch Sokhak, deputy spokesman for the Ministry of Interior, confirmed that the two individuals were sent to court. He clarified that the authorities did not arrest any officials on a mission. The arrests took place after specialized officers found supporting evidence against them.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "courtroom gavel",
+      "published": "2026-12-27T23:48:45+00:00"
     },
     {
       "key": "1ad236d048",
@@ -92,13 +404,23 @@
         "singapore"
       ],
       "official": false,
-      "latest": "2026-12-28T11:38:33+00:00",
+      "latest": "2026-12-28T22:18:45+00:00",
       "first": "2026-12-27T19:35:00+00:00",
       "refs": [
         {
           "source": "FinanceFeeds",
           "title": "Maybank Singapore Hit by Cyberattack, Affecting 1,160 Customers and S$227,000 in Unauthorized Transfers",
           "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPU3QyQWpPTnFoaUZ0QkZrOHJDUWppa1poWnVoU2M2Nmotanc0QUJWSHlfdWlWR2hSbXVSNEZ1cWJKQlMyUWtHSzRYY3JvLVhHTmUzdEw5dTQ5X2U2bDVhWWJ4Q1k3MW0wVUtUMFZBQWwzcHZ0UktSTE1UeWpES1hFYUFHQmNTQW4xd0JkRk1oUXB2SDgxTGVPV0ZCckppQ2Jna2EwMWFOYXJmbWpGeDJMVzJ6d0RibTl1RGZaQm44b3NYd2s?oc=5"
+        },
+        {
+          "source": "NewsBytes",
+          "title": "Maybank cyberattack leads to unauthorized transfers affecting 1,100 customers",
+          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQTi1yTjZiSjZiak9ucFB1WXFpZjM5M1hjcGo0YmtmaVpoMEs0RG1EYWpDNTBVVW9OU1NSajFERHNEckRIM0lwY3AxVG9ENEkyaDdyN2hWYW9kWV9jVF9lcE4xTVVIR3Y4UXZzbzRHdzZ4Vnlxb0s1SU9CSnZ1ZUFUYXR6d3JFZllMMVJOMUxVaTlSbEdtdHlESDhEOXB3dTlQWFc1dDZ2REh5N1I3TFNRVkJubHFTTE5oOTJBMWthbWdMTmlYdFE?oc=5"
+        },
+        {
+          "source": "Mothership",
+          "title": "Cyberattack on Maybank S'pore: Over 1,000 customers affected, S$227,000 in unauthorised fund transfers made",
+          "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1vNHlKTExWcG9yc0tLM1htUTB4OFpJcmtQSHJzZFNTMzFoM3lvUEg5QjFDcVlIV1NxN19HUTdYd0ZWcURRRGs2ZzV5c1JQWEUyRktUUVpLUms1aHBnMXBv?oc=5"
         },
         {
           "source": "MLQ.ai",
@@ -111,19 +433,9 @@
           "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxObm94SHBDX0xvc3dLQ1VvdURoRFJfTXlwSnBsaDByYVI2bVRVNXZWUzJURVZET3BWdURhOXZXdzJ2NnF3c3NrQlQxUDNCaGVseC1fQXUzS3NQa0h1VW1GTmhKZmtnbklOOURjendJeVZIMG1nOUtQa21lSklTYkxSbXprRkxjcTVCc1AxVC02YmFDM2hhc20zVGJsTlBXc0pEU0F5bzdwZUNQdERj?oc=5"
         },
         {
-          "source": "NewsBytes",
-          "title": "Maybank cyberattack leads to unauthorized transfers affecting 1,100 customers",
-          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQTi1yTjZiSjZiak9ucFB1WXFpZjM5M1hjcGo0YmtmaVpoMEs0RG1EYWpDNTBVVW9OU1NSajFERHNEckRIM0lwY3AxVG9ENEkyaDdyN2hWYW9kWV9jVF9lcE4xTVVIR3Y4UXZzbzRHdzZ4Vnlxb0s1SU9CSnZ1ZUFUYXR6d3JFZllMMVJOMUxVaTlSbEdtdHlESDhEOXB3dTlQWFc1dDZ2REh5N1I3TFNRVkJubHFTTE5oOTJBMWthbWdMTmlYdFE?oc=5"
-        },
-        {
           "source": "Nation Thailand",
           "title": "Maybank Singapore to refund S$227,000 lost in cyberattack",
           "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFAwdHlsNEE0ZDdETUNWelZsYkhqMGtMYjFSczNHVEp4OHJsNWZhNkZTcm5rRXNhS0ZmbnZGUWp4MUR4dTFNd1RILWJwSm9jb3MtdG1FVVpvOUhYdllBMlhB?oc=5"
-        },
-        {
-          "source": "Mothership",
-          "title": "Cyberattack on Maybank S'pore: Over 1,000 customers affected, S$227,000 in unauthorised fund transfers made",
-          "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1vNHlKTExWcG9yc0tLM1htUTB4OFpJcmtQSHJzZFNTMzFoM3lvUEg5QjFDcVlIV1NxN19HUTdYd0ZWcURRRGs2ZzV5c1JQWEUyRktUUVpLUms1aHBnMXBv?oc=5"
         },
         {
           "source": "Tempo.co English",
@@ -141,9 +453,10 @@
       "global": false,
       "merged": [
         "6868d82e4e",
+        "ce3486ee2b",
         "fef47da251"
       ],
-      "updated": "2026-12-28T11:38:33+00:00",
+      "updated": "2026-12-28T22:18:45+00:00",
       "photo_words": "none",
       "photo_tried": 5,
       "title_km": "ធនាគារ Maybank Singapore រងការវាយប្រហារតាមបណ្តាញអ៊ីនធឺណិត",
@@ -182,15 +495,15 @@
           "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNTUFYV3Y2NzFvVEVYMlAxMHcxN0tBSmxDUzlodzJUcmVRSTRUbS04a2FCNmItNXBTZGpfTkwyWTZfLUUxRUprdS1QSWZJVzZ3ZFE2N2VmRk9nTm96Qm9oYkIzYlo3TXF4YkRDRjQ5WTM5dmtNTTAyempYV0pRb0tjQm1HWUN2a3cySGt3bmwwblE4eVRINkF4TDNxNmFySndW?oc=5"
         },
         {
-          "source": "CNA Business",
-          "title": "Japan November factory output edges up 0.2% month-on-month",
-          "link": "https://www.channelnewsasia.com/business/japan-november-factory-output-edges-up-02-month-month-6738776"
-        },
-        {
           "source": "Bangkok Post – Business",
           "title": "November factory output up 7.66%y/y, beats forecast",
           "link": "https://www.bangkokpost.com/business/general/3379343/november-factory-output-up-766yy-beats-forecast",
           "snip": "Thailand's manufacturing production ​index ‌rose 7.66% in November from a year earlier, the industry ministry said on Monday."
+        },
+        {
+          "source": "CNA Business",
+          "title": "Japan November factory output edges up 0.2% month-on-month",
+          "link": "https://www.channelnewsasia.com/business/japan-november-factory-output-edges-up-02-month-month-6738776"
         }
       ],
       "media": [],
@@ -221,6 +534,56 @@
       "published": "2026-12-28T07:49:23+00:00"
     },
     {
+      "key": "20e0b99d09",
+      "lang": "km",
+      "title": "គ្រួសារជនជាតិស៊ូដង់ដែលបានភៀសខ្លួនចេញជាង១លាននាក់ ពេលនេះកំពុងប្រឈមនឹងភាពអត់ឃ្លានផង និងអាកាសធាតុត្រជាក់ក្នុងរដូវរងាផងក្នុងជំរុំ Tawila",
+      "outlets": 1,
+      "topics": [
+        "people"
+      ],
+      "countries": [],
+      "official": true,
+      "latest": "2026-12-28T05:25:22+00:00",
+      "first": "2026-12-28T05:25:22+00:00",
+      "refs": [
+        {
+          "source": "TVK website",
+          "title": "គ្រួសារជនជាតិស៊ូដង់ដែលបានភៀសខ្លួនចេញជាង១លាននាក់ ពេលនេះកំពុងប្រឈមនឹងភាពអត់ឃ្លានផង និងអាកាសធាតុត្រជាក់ក្នុងរដូវរងាផងក្នុងជំរុំ Tawila",
+          "link": "https://www.tvk.gov.kh/news/240590",
+          "snip": "នៅក្នុងជំរុំជនភៀសខ្លួនដ៏ធំបំផុតមួយនៅតំបន់ Darfur ក្នុងទីក្រុង Tawila គ្រួសារជនជាតិស៊ូដង់កំពុងជួបការលំបាកយ៉ាងខ្លាំង ដោយសារភាពអត់ឃ្លាន កង្វះទីជម្រកសមរម្យ ជួបគ្រោះរាំងស្ងួត និងអាកាសធាតុត្រជាក់ក្នុងរដូវរងានេះ។…"
+        }
+      ],
+      "media": [],
+      "region": "cambodia",
+      "critical": true,
+      "global": true,
+      "bg_km": "តំបន់ Darfur គឺជាតំបន់មួយដែលស្ថិតនៅភាគខាងលិចនៃប្រទេសស៊ូដង់។",
+      "bg_en": "Darfur is a region located in western Sudan.",
+      "title_km": "គ្រួសារភៀសខ្លួនស៊ូដង់ជាង ១ លាននាក់កំពុងប្រឈមនឹងភាពអត់ឃ្លាន និងអាកាសធាតុត្រជាក់ក្នុងជំរុំ Tawila",
+      "title_en": "Over 1 Million Displaced Sudanese Face Hunger and Winter Cold in Tawila Camp",
+      "brief_km": "គ្រួសារជនជាតិស៊ូដង់ដែលបានភៀសខ្លួនចេញជាង ១ លាននាក់ ពេលនេះកំពុងប្រឈមនឹងភាពអត់ឃ្លាន និងអាកាសធាតុត្រជាក់ក្នុងរដូវរងា នៅក្នុងជំរុំ Tawila។ តំបន់ Darfur គឺជាតំបន់មួយដែលស្ថិតនៅភាគខាងលិចនៃប្រទេសស៊ូដង់។ នៅក្នុងជំរុំជនភៀសខ្លួនដ៏ធំបំផុតមួយក្នុងតំបន់ Darfur នេះ គ្រួសារទាំងនោះកំពុងជួបការលំបាកយ៉ាងខ្លាំង ដោយសារកង្វះទីជម្រកសមរម្យ និងគ្រោះរាំងស្ងួត។ ចំនួនមនុស្សនៅក្នុងជំរុំនេះបានកើនឡើងដល់ប្រហែល ១ លាននាក់ ហើយនៅតែបន្តមានមនុស្សមកដល់បន្ថែមទៀត។",
+      "brief_en": "More than 1 million displaced Sudanese families are facing hunger and cold winter weather in Tawila camp. Darfur is a region located in western Sudan. In one of the largest refugee camps in the Darfur region, families are struggling severely due to a lack of proper shelter and drought. The number of people in the camp has grown to about 1 million, with more continuing to arrive.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "refugee camp tents",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1724349620843-99aba60eab8d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8cmVmdWdlZSUyMGNhbXAlMjB0ZW50c3xlbnwxfDB8fHwxNzk4NTAyNjE0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-dirt-road-lined-with-tents-and-shacks-qQ41yGTP-Yw?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "‪Salah Darwish",
+        "author_page": "https://unsplash.com/@salahdarwish?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "A dirt road lined with tents and shacks",
+        "kind": "topic",
+        "words": "refugee camp tents",
+        "v": 5
+      },
+      "published": "2026-12-28T23:49:00+00:00"
+    },
+    {
       "key": "2d84f5b326",
       "lang": "en",
       "title": "Gyeongju city official detained in Cambodia over human trafficking allegations",
@@ -233,23 +596,18 @@
         "cambodia"
       ],
       "official": false,
-      "latest": "2026-12-28T09:56:49+00:00",
+      "latest": "2026-12-28T05:10:02+00:00",
       "first": "2026-12-27T21:36:00+00:00",
       "refs": [
         {
           "source": "The Korea Times",
           "title": "Gyeongju city official detained in Cambodia over human trafficking allegations",
-          "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNeWNPWkVHNklkS1BtVGV0d252NVQ5WWE3cXZMbGowdTJZckt1SlFlZDg4LXhNV0tycVZON1lkYWhSOEpmS1RPU1djb2xCNVh0UjNuRVRqdEZTbXVHY3NLcTZJQkEtWVJWQ1FpVlVzdFB1RC16N2dHUlRPWk5HTGdZcnBGSVFra2NvLXZTb3VBVUdXTGw0ajlTX25zU05IdDRPaEJhV1hKV3VITFAwcGhrdWluSU5NbTF2eGprYjZKODNjSmNIcWRNRFJmaE5HOWVK0gHWAUFVX3lxTE5XdFA0bkRSdGVieHRjMW1rWUQ4NkFkLXF6X2dYaFlNR3BCaldpM1h1Uk1MeFI0RndwSnc4STlDY2d0eEh0bzExdzM0WTlYQjdVNF94bzFjQ2NjVU5qMVJuekhyRXIzeWhJWkQ2eHdxSnN5M0FnQkR2d01POGVZa1o0Um1XUE9EMW1xdmhBdGxLZ1loV0FIVTVBVjhzYUNLS3BKWlBrc2hkZmhQbThsdEd1cl9GUkZqeEpTN3MtaHA4TEpZMHJFTGd5WU1udEw5WHM1MU1ERGc?oc=5"
+          "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOV3RQNG5EUnRlYnh0YzFta1lEODZBZC1xel9nWGhZTUdwQmpXaTNYdVJNTHhSNEZ3cEp3OEk5Q2NndHhIdG8xMXczNFk5WEI3VTRfeG8xY0NjY1VOajFSbnpIckVyM3loSVpENnh3cUpzeTNBZ0JEdndNTzhlWWtaNFJtV1BPRDFtcXZoQXRsS2dZaFdBSFU1QVY4c2FDS0twSlpQa3NoZGZoUG04bHRHdXJfRlJGanhKUzdzLWhwOExKWTByRUxneVlNbnRMOVhzNTFNRERn0gHWAUFVX3lxTE5XdFA0bkRSdGVieHRjMW1rWUQ4NkFkLXF6X2dYaFlNR3BCaldpM1h1Uk1MeFI0RndwSnc4STlDY2d0eEh0bzExdzM0WTlYQjdVNF94bzFjQ2NjVU5qMVJuekhyRXIzeWhJWkQ2eHdxSnN5M0FnQkR2d01POGVZa1o0Um1XUE9EMW1xdmhBdGxLZ1loV0FIVTVBVjhzYUNLS3BKWlBrc2hkZmhQbThsdEd1cl9GUkZqeEpTN3MtaHA4TEpZMHJFTGd5WU1udEw5WHM1MU1ERGc?oc=5"
         },
         {
           "source": "재경일보",
           "title": "Three people including Gyeongju city official detained in Cambodia... response for release underway",
           "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE90ZzhZOEVlbGxNWFJvMk5VaUFWamRpeXlkZzg0RHlHWkJ1QVBPVERNMU9pUzBHbTFzV0dKS25NWGhBTjdFVVhiZUxuMVpSYlpZamVxalRZTGd5QjFIbjNPMmN3?oc=5"
-        },
-        {
-          "source": "SBS 뉴스",
-          "title": "Gyeongju City Officials Detained in Cambodia While Attempting to Bring Seasonal Workers",
-          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5XbnNxRWJLNjlwUTZTbUx5YS0xNWo1d2V5VUhMSkc0YnFjbGdTN1AzMjBUMXkwQi12X2dIckh4dGtac2hPOWZfSmhtYUlDcndRMGl0alpJdzNnNEFNNXBlcEdjcmVGUdIBZkFVX3lxTE5XbnNxRWJLNjlwUTZTbUx5YS0xNWo1d2V5VUhMSkc0YnFjbGdTN1AzMjBUMXkwQi12X2dIckh4dGtac2hPOWZfSmhtYUlDcndRMGl0alpJdzNnNEFNNXBlcEdjcmVGUQ?oc=5"
         },
         {
           "source": "Seoul Economic Daily",
@@ -272,25 +630,24 @@
           "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE4tVHpvdDlmRHZYWWlCNDhXOXh5YzFheW8tNHlCZVVlY3gzaU5fRXJhWElnWEhUN2NVTFhSQ2dMaEI3eXQxQnVxa1NUZGxzNEltbjUwc1RsTQ?oc=5"
         },
         {
+          "source": "SBS 뉴스",
+          "title": "Gyeongju City Officials Detained in Cambodia While Attempting to Bring Seasonal Workers",
+          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5XbnNxRWJLNjlwUTZTbUx5YS0xNWo1d2V5VUhMSkc0YnFjbGdTN1AzMjBUMXkwQi12X2dIckh4dGtac2hPOWZfSmhtYUlDcndRMGl0alpJdzNnNEFNNXBlcEdjcmVGUdIBZkFVX3lxTE5XbnNxRWJLNjlwUTZTbUx5YS0xNWo1d2V5VUhMSkc0YnFjbGdTN1AzMjBUMXkwQi12X2dIckh4dGtac2hPOWZfSmhtYUlDcndRMGl0alpJdzNnNEFNNXBlcEdjcmVGUQ?oc=5"
+        },
+        {
           "source": "The Star",
           "title": "South Korean city official detained in Cambodia over suspected human trafficking",
           "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQZDl3SnBrdEhqTmstNG42TERmejNhMGdWdVBqMXZDR1drbWVxNHNsdlptYlBSQW04NlNCMWsxdVctbVFJMU51dG9SVlNxZVhvcFhoU0ljamU5TUZibUt2b0VIQWU0RlZ5NHZxYzVUQTREM2dTdlJOZ2NLWTdVSlVRQ2M4a1pNNE4yR3BzeUhZU3A0TDJvZTQ4THNVNmwzTm1oSEhFWGVCcGpDVUQyVzEtMENhYzFSZWpxRW1IY2FtaTZET1dNY3ZNN0xEZEdtb3gzTlZtdDltRi1yYUU?oc=5"
         }
       ],
-      "media": [
-        {
-          "type": "photo",
-          "link": "https://t.me/vayofm/67818",
-          "source": "Vayo FM",
-          "published": "2026-12-28T09:36:37+00:00"
-        }
-      ],
+      "media": [],
       "region": "cambodia",
       "global": false,
       "merged": [
         "75cc521cd3",
         "e45be83e88"
       ],
+      "updated": "2026-12-28T09:56:49+00:00",
       "photo_words": "none",
       "photo_tried": 5,
       "title_km": "មន្ត្រីក្រុងនៃប្រទេសកូរ៉េខាងត្បូង ត្រូវបានឃាត់ខ្លួននៅកម្ពុជាពីបទសង្ស័យជួញដូរមនុស្ស",
@@ -300,101 +657,7 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "published": "2026-12-27T23:48:45+00:00",
-      "updated": "2026-12-28T09:56:49+00:00"
-    },
-    {
-      "key": "122489034f",
-      "lang": "en",
-      "title": "Record trade deficit, import surge in Thailand",
-      "outlets": 8,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "thailand"
-      ],
-      "official": false,
-      "latest": "2026-12-27T23:49:22+00:00",
-      "first": "2026-12-25T05:40:19+00:00",
-      "refs": [
-        {
-          "source": "The Star",
-          "title": "Record trade deficit, import surge in Thailand",
-          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPWWRzZU52OEVZcGkzRlZxejk4SGRKWVptWkRPQUtLVmxSMkZRVFh1TGdXZnJSV3ZwMmRFVGg2NHQtV0wxN2hLTEppUGtNNkh0d0VDUGhETnBRMEFqOXEzTHJIZTZzSzZDMTgyblJRZVl2UmIzWUt6S0RCdy1MXzdyQ05GVGVkcVBSVzkyeEdCbzRrWG1kNmJyN2NTejBZR3ZmZ2JsZmNZZm9vQQ?oc=5"
-        },
-        {
-          "source": "IntelliNews",
-          "title": "Thailand’s trade deficit hits record $14.8bn as AI-driven imports jump 68%",
-          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQR1VYVGRiVldfR3BBMk5CSnV5Z25rT1UyNWp3dnBlWW1Gb2t0VzlkSmlKd2RKNWpEWkRobTN1VENLNzJqMW0xc1lCMkxXdXZOeWt0YU9ldTRiZV9uemxZZG81Q0NQM3lLOEFhZWx0V09YVjNHbzMyX2lTcDlyMDBHRE4ydUlQc1lEb3dTWC15NWRMaHNuOENtOGM4Qk9nYk5FTnc?oc=5"
-        },
-        {
-          "source": "CEO Magazyn",
-          "title": "Thailand’s trade deficit hits $14.8 billion as imports outpace AI-led exports",
-          "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5EWHVEdmZSajg5Wkg3NTlNeGRuYkZHR2tENUZSUkg0dGw1Z05CNHZ2MW5fNHFRYm9qV29JcGVjSkI5NS16aE9CcXI4MmNVbE5Ydk9DUkNlWGI3MVFSWTFUWmpocEVoZm1Vc0FUUlIwMktwVUlv?oc=5"
-        },
-        {
-          "source": "Digg",
-          "title": "Thailand’s exports are booming. Its trade deficit just broke another record.",
-          "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBDeVBmUmttWjVSUVIzWE05R012YjBjUDQ3d0laQXktdWJibFN5OEpUVHVsMXZfNk1jdkFJSFlqMkd2b05HR0xYdDdCNjRXSkFpTHc?oc=5"
-        },
-        {
-          "source": "BigGo Finance",
-          "title": "Thailand's November Exports Surge 29.7%, Highest in 65 Months, Fueled by Global AI Investment Wave",
-          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBMdDlPOHNTOFkwWFBvSUFzR2xVQ3hJN2VYTXpBYXZwMmphNGdZOU9IMWdFME1PMjI3czhWQWp2OUVfUU1vajZ5RlZqM1hPYlRTYl9WNHF4eW1UOTBUNDhkdnFDZzg1VThBOGY4UEhtNk55Sy1QSnc?oc=5",
-          "weak": true
-        },
-        {
-          "source": "Thai PBS World",
-          "title": "Thailand’s exports and imports surge 29.7% and 68.1% in November",
-          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9wQ3pPZDBWR1VZZnhKWFVPZm9qeHNVeGhXUk5ySFp2TlAtY0ZwVjhFdUl5Yy0wa0cxMHJfSWdOT1lLSEowbXNmOGVqSzRPM0tTRk91aG53?oc=5"
-        },
-        {
-          "source": "kaohoon international",
-          "title": "Thailand’s November Exports Hit Record High on Electronics Boom",
-          "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9aaF9lcHRqT2hpOWtQcjAyTFlyMllnd1pwbTR5bUJvS0FNcUh0dlNCTFl2T0pMbDhkWkh6TWt0Z2U3MzJ2RGNDUU9TZmM0aEpNaHR6bVhsdkhGdE5iVW53WU5zMA?oc=5"
-        },
-        {
-          "source": "Business Recorder",
-          "title": "Thai November exports rise 29.7% on year, highest growth in over 5 years",
-          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5LWWtMWUp4VHBKLWxDeDRDLUY3akh2OEd0VHlzLUxTVlNTZkVNS1p2V0JKQ1dxVlQ4Nl9Ob0otanZIX051M1JLa3VfbTBFRmw2WHRodzVB0gFWQVVfeXFMTktZa0xZSnhUcEotbEN4NEMtRjdqSHY4R3RUeXMtTFNWU1NmRU1LWnZXQkpDV3FWVDg2X05vSi1qdkhfTnUzUktrdV9tMEVGbDZYdGh3NUE?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "merged": [
-        "0d9a913754",
-        "2f138c6eac",
-        "3f015cc3a7",
-        "aa479157dd",
-        "b59aef5ff6",
-        "e40f6dcc38"
-      ],
-      "updated": "2026-12-26T12:41:34+00:00",
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1606185540834-d6e7483ee1a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8Y2FyZ28lMjBwb3J0JTIwc2hpcHxlbnwxfDB8fHwxNzk4MTg1NDExfDA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/red-and-blue-cargo-ship-on-body-of-water-during-daytime-NndKt2kF1L4?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "william william",
-        "author_page": "https://unsplash.com/@william07?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "red and blue cargo ship on body of water during daytime",
-        "kind": "topic",
-        "words": "cargo port ship",
-        "v": 5
-      },
-      "photo_words": "cargo port ship",
-      "photo_tried": 5,
-      "title_km": "ការនាំចេញរបស់ថៃក្នុងខែវិច្ឆិកាកើនឡើង 29.7% ដែលជាកំណើនខ្ពស់បំផុតក្នុងរយៈពេលជាង 5 ឆ្នាំ",
-      "title_en": "Thai November Exports Rise 29.7%, Highest Growth in Over 5 Years",
-      "brief_km": "ការនាំចេញរបស់ប្រទេសថៃនៅក្នុងខែវិច្ឆិកា បានកើនឡើង 29.7% បើធៀបនឹងរយៈពេលដូចគ្នាកាលពីឆ្នាំមុន។ ប្រទេសថៃ គឺជាប្រទេសដែលមានសេដ្ឋកិច្ចពឹងផ្អែកលើការនាំចេញធំជាងគេមួយក្នុងតំបន់អាស៊ីអាគ្នេយ៍។ ការកើនឡើងនេះ គឺជាអត្រាកំណើននៃពាណិជ្ជកម្មនាំចេញខ្ពស់បំផុតរបស់ប្រទេសនេះ ក្នុងរយៈពេលជាង 5 ឆ្នាំមកនេះ។ ដោយសារប្រទេសថៃជាសមាជិកអាស៊ាន ការផ្លាស់ប្តូរនៃប្រតិបត្តិការនាំចេញរបស់ថៃ អាចជះឥទ្ធិពលដល់សកម្មភាពពាណិជ្ជកម្មនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
-      "brief_en": "Thailand's exports in November increased by 29.7% compared to the same month last year. Thailand is one of the largest export-oriented economies in Southeast Asia. This increase marks the highest annual export growth rate recorded by the country in over 5 years. As Thailand is an ASEAN member state, changes in its export performance can affect trade activity across Southeast Asia.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-25T07:48:56+00:00"
+      "published": "2026-12-27T23:48:45+00:00"
     },
     {
       "key": "04aa29f030",
@@ -502,6 +765,60 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-26T11:48:50+00:00"
+    },
+    {
+      "key": "9d737b4385",
+      "lang": "en",
+      "title": "Pochentong Public Park extends opening hours to 9pm daily",
+      "outlets": 4,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "official": false,
+      "latest": "2026-12-27T17:04:27+00:00",
+      "first": "2026-12-27T13:03:45+00:00",
+      "refs": [
+        {
+          "source": "Khmer Times",
+          "title": "Pochentong Public Park extends opening hours to 9pm daily",
+          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPcWxxa0ZMWVdoTXJFUlQ1Z1VlLWZfMzY1MU11bnhSRHVsWnJWcC1LYXRoOWJ2U0g4UWM3YkN5Ni0ya1R4aDFONEJOd09uTEVnem9abGltbFhNcFByLXlFVnFWalNTOUNFSE5aal8yS3dnTVZrLVM0U1F3bEFoN29fSld4YWFrOXJZMV91TFhELWVqUVlfdUlXWkdIa0stUQ?oc=5"
+        },
+        {
+          "source": "Cambodianess",
+          "title": "Cambodia Opens Former Pochentong Airport as Public Park",
+          "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQVm5WbVg0YkVaWG92cm5vdjJWTVU2VmRYdndaWlZrSUJxSHU5YmExdDhCVmIyVWxISWdPd1Z2ZVBPV0hqSUU5dU1yb2F3QmlzVy1NNmRUX0pTREpHMlh2eVl1NlZGdklXcWpzNUdyTjB5bVBqQ051NjJzOWZkYnBUV2E4Q2IwWjdFZmg5QWlHVEVjQQ?oc=5"
+        },
+        {
+          "source": "Cambodgemag",
+          "title": "Pochentong Public Park: Hun Manet announces a series of improvements after two days open",
+          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQU1RKdjVMb2k3czJIVmgxMlJ4cTFONm1hYy1Ga2RqcmdqQzFTNGtiNjhFUUltRjViVjgtYndPVFE0QXNBTWVnVVdZcFFZcWhMSzVLQzBoWjJOUko5c3ZYU3hTZ2RFNW5sYmU0cXNaWGJqUHU5N3V2VDVZb1JNTUl1ZDNPVXFGUXROY0xnV0M4cFhXQU1SVkVpX1pONmZNazJnSW5lcDVwWHRVRW5hVlB4MmVscXRUZVEzZjV6T0xSLXU?oc=5"
+        },
+        {
+          "source": "BTV",
+          "title": "FROM RUNWAYS TO RECREATION: POCHENTONG AIRPORT GROUNDS TRANSFORMED INTO PUBLIC PARK",
+          "link": "https://t.me/BTVNEWSGlobal/10166",
+          "snip": "December 26, 2026 — Cambodian Prime Minister Hun Manet on Friday officially inaugurated the Pochentong Public Park, opening a more than $238,000 recreational space built on part of the former Phnom Penh International…"
+        }
+      ],
+      "media": [],
+      "region": "cambodia",
+      "global": false,
+      "merged": [
+        "6c92ab8b08"
+      ],
+      "photo_words": "none",
+      "photo_tried": 5,
+      "title_km": "កម្ពុជាសម្ពោធសួនច្បារសាធារណៈពោធិ៍ចិនតុងនៅលើទីតាំងអតីតអាកាសយានដ្ឋានភ្នំពេញ",
+      "title_en": "Cambodia Inaugurates Pochentong Public Park at Former Phnom Penh Airport Site",
+      "brief_km": "នាយករដ្ឋមន្ត្រី សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត បានសម្ពោធដាក់ឱ្យប្រើប្រាស់ជាផ្លូវការនូវសួនច្បារសាធារណៈពោធិ៍ចិនតុង កាលពីថ្ងៃសុក្រ ថ្ងៃទី២៦ ខែធ្នូ ឆ្នាំ២០២៦។ ទីតាំងកម្សាន្តនេះត្រូវបានកសាងឡើងនៅលើផ្នែកខ្លះនៃអតីតអាកាសយានដ្ឋានអន្តរជាតិភ្នំពេញ ក្នុងខណ្ឌពោធិ៍សែនជ័យ។ បន្ទាប់ពីបើកដំណើរការបាន ២ ថ្ងៃ សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត បានប្រកាសពីការរៀបចំកែលម្អបន្ថែមជាច្រើនទៀតសម្រាប់សួនច្បារនេះ។",
+      "brief_en": "Prime Minister Samdech Moha Borvor Thipadei Hun Manet officially inaugurated Pochentong Public Park on Friday, 26 December 2026. The recreational space was built on part of the former Phnom Penh International Airport site in Por Senchey district. Following two days of the park being open, Samdech Moha Borvor Thipadei Hun Manet announced a series of further improvements for the location.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-27T23:48:45+00:00"
     },
     {
       "key": "7c574c8d13",
@@ -717,57 +1034,6 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-27T07:48:50+00:00"
-    },
-    {
-      "key": "9d737b4385",
-      "lang": "en",
-      "title": "Pochentong Public Park: Hun Manet announces a series of improvements after two days open",
-      "outlets": 4,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "official": false,
-      "latest": "2026-12-27T13:03:45+00:00",
-      "first": "2026-12-27T13:03:45+00:00",
-      "refs": [
-        {
-          "source": "Cambodgemag",
-          "title": "Pochentong Public Park: Hun Manet announces a series of improvements after two days open",
-          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQU1RKdjVMb2k3czJIVmgxMlJ4cTFONm1hYy1Ga2RqcmdqQzFTNGtiNjhFUUltRjViVjgtYndPVFE0QXNBTWVnVVdZcFFZcWhMSzVLQzBoWjJOUko5c3ZYU3hTZ2RFNW5sYmU0cXNaWGJqUHU5N3V2VDVZb1JNTUl1ZDNPVXFGUXROY0xnV0M4cFhXQU1SVkVpX1pONmZNazJnSW5lcDVwWHRVRW5hVlB4MmVscXRUZVEzZjV6T0xSLXU?oc=5"
-        },
-        {
-          "source": "Cambodianess",
-          "title": "Cambodia Opens Former Pochentong Airport as Public Park",
-          "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQVm5WbVg0YkVaWG92cm5vdjJWTVU2VmRYdndaWlZrSUJxSHU5YmExdDhCVmIyVWxISWdPd1Z2ZVBPV0hqSUU5dU1yb2F3QmlzVy1NNmRUX0pTREpHMlh2eVl1NlZGdklXcWpzNUdyTjB5bVBqQ051NjJzOWZkYnBUV2E4Q2IwWjdFZmg5QWlHVEVjQQ?oc=5"
-        },
-        {
-          "source": "Khmer Times",
-          "title": "Hun Manet inaugurates Pochentong Public Park at Former Airport Site (VIDEO)",
-          "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVnQwaTZNZWFwUXBuUzVsQnFLeDhYUGNVeVdSbm0wUFVCWHNXQWl2b1k1N0w1a1FJRjdpZHNqZzBxOVM2MXV2R2R5bG82a1lVaDBJeHZ4R243MDJFb201eUZXSjVSMVNFT2hycWY5VVhQTWVSdVBROVVZa2FvM0hhTTk4YkZVR0dEang5YzU3NHdJOTlRWU9vaU1xSlJwR3pLZ01PcWZTX2ZWaVU?oc=5"
-        },
-        {
-          "source": "BTV",
-          "title": "FROM RUNWAYS TO RECREATION: POCHENTONG AIRPORT GROUNDS TRANSFORMED INTO PUBLIC PARK",
-          "link": "https://t.me/BTVNEWSGlobal/10166",
-          "snip": "December 26, 2026 — Cambodian Prime Minister Hun Manet on Friday officially inaugurated the Pochentong Public Park, opening a more than $238,000 recreational space built on part of the former Phnom Penh International…"
-        }
-      ],
-      "media": [],
-      "region": "cambodia",
-      "global": false,
-      "photo_words": "none",
-      "photo_tried": 5,
-      "title_km": "កម្ពុជាសម្ពោធសួនច្បារសាធារណៈពោធិ៍ចិនតុងនៅលើទីតាំងអតីតអាកាសយានដ្ឋានភ្នំពេញ",
-      "title_en": "Cambodia Inaugurates Pochentong Public Park at Former Phnom Penh Airport Site",
-      "brief_km": "នាយករដ្ឋមន្ត្រី សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត បានសម្ពោធដាក់ឱ្យប្រើប្រាស់ជាផ្លូវការនូវសួនច្បារសាធារណៈពោធិ៍ចិនតុង កាលពីថ្ងៃសុក្រ ថ្ងៃទី២៦ ខែធ្នូ ឆ្នាំ២០២៦។ ទីតាំងកម្សាន្តនេះត្រូវបានកសាងឡើងនៅលើផ្នែកខ្លះនៃអតីតអាកាសយានដ្ឋានអន្តរជាតិភ្នំពេញ ក្នុងខណ្ឌពោធិ៍សែនជ័យ។ បន្ទាប់ពីបើកដំណើរការបាន ២ ថ្ងៃ សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត បានប្រកាសពីការរៀបចំកែលម្អបន្ថែមជាច្រើនទៀតសម្រាប់សួនច្បារនេះ។",
-      "brief_en": "Prime Minister Samdech Moha Borvor Thipadei Hun Manet officially inaugurated Pochentong Public Park on Friday, 26 December 2026. The recreational space was built on part of the former Phnom Penh International Airport site in Por Senchey district. Following two days of the park being open, Samdech Moha Borvor Thipadei Hun Manet announced a series of further improvements for the location.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-27T23:48:45+00:00"
     },
     {
       "key": "affc559f00",
@@ -2090,7 +2356,7 @@
         "singapore"
       ],
       "official": false,
-      "latest": "2026-12-25T11:13:00+00:00",
+      "latest": "2026-12-28T21:24:52+00:00",
       "first": "2026-12-21T13:25:00+00:00",
       "refs": [
         {
@@ -2142,6 +2408,7 @@
       "merged": [
         "94775e4122",
         "9733f52ace",
+        "be76703114",
         "d4ae827912",
         "fcb1be6b10"
       ],
@@ -2167,7 +2434,8 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "published": "2026-12-21T23:48:56+00:00"
+      "published": "2026-12-21T23:48:56+00:00",
+      "updated": "2026-12-28T21:24:52+00:00"
     },
     {
       "key": "a5cfe75a46",
@@ -9710,205 +9978,7 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-14T07:48:49+00:00"
-    },
-    {
-      "key": "5e65e17030",
-      "lang": "en",
-      "title": "Japan enacts 2-year food tax cut, cash aid amid rising prices",
-      "outlets": 2,
-      "topics": [
-        "economy",
-        "invest",
-        "people"
-      ],
-      "countries": [],
-      "official": false,
-      "latest": "2026-12-14T21:13:56+00:00",
-      "first": "2026-12-14T06:28:00+00:00",
-      "refs": [
-        {
-          "source": "Straits Times – Asia",
-          "title": "Japan enacts 2-year food tax cut, cash aid amid rising prices",
-          "link": "https://www.straitstimes.com/asia/east-asia/japan-enacts-2-year-food-tax-cut-cash-aid-amid-rising-prices",
-          "snip": "The government has not shared how it will recoup the S$80 billion revenue expected to be lost."
-        },
-        {
-          "source": "Borneo Bulletin",
-          "title": "Japan passes two-year food tax cut in win for Takaichi",
-          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNbDJsZGg0TE5xcG9POW5KSDZPdnFWMnh5TFhmRnFvTzBCeEp3Wk5NOXVkZXQ3ZDhlR1RVX25uelRfaXZhRG1YZ2V3cjlLWkdGa0RQbGtDZG5xRFMwMEJCM3Rvcy1YaEIwT1ZuUXY5MFZfdjRjZWtrUE9vMDVNZThFREdoQUlvdHplQ3J1UnRB?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "single": true,
-      "critical": true,
-      "global": true,
-      "title_km": "ជប៉ុនអនុម័តការកាត់បន្ថយពន្ធលើអាហាររយៈពេល ២ ឆ្នាំ និងផ្តល់ជំនួយសាច់ប្រាក់",
-      "title_en": "Japan Enacts 2-Year Food Tax Cut and Cash Aid",
-      "brief_km": "ប្រទេសជប៉ុនបានអនុម័តការកាត់បន្ថយពន្ធលើអាហាររយៈពេល ២ ឆ្នាំ និងផ្តល់ជំនួយសាច់ប្រាក់ ចំពេលមានការកើនឡើងនៃតម្លៃទំនិញ។ វិធានការនេះត្រូវបានរំពឹងថានឹងធ្វើឱ្យបាត់បង់ចំណូលចំនួន ៨០ ពាន់លានដុល្លារសិង្ហបុរី។ រដ្ឋាភិបាលមិនទាន់បានប្រាប់ពីរបៀបដែលខ្លួននឹងប៉ះប៉ូវចំណូលដែលបាត់បង់នេះនៅឡើយទេ។",
-      "brief_en": "Japan has enacted a 2-year food tax cut and cash aid amid rising prices. The measure is expected to result in S$80 billion in lost revenue. The government has not shared how it will recoup this lost revenue.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "none",
-      "photo_tried": 5,
-      "published": "2026-12-14T07:48:49+00:00",
-      "merged": [
-        "596a1308d8"
-      ],
-      "updated": "2026-12-14T21:13:56+00:00"
-    },
-    {
-      "key": "635c301423",
-      "lang": "en",
-      "title": "Tech rally lifts Asian stocks at start of week",
-      "outlets": 2,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "official": false,
-      "latest": "2026-12-14T17:14:29+00:00",
-      "first": "2026-12-14T17:14:29+00:00",
-      "refs": [
-        {
-          "source": "Khmer Times",
-          "title": "Tech rally lifts Asian stocks at start of week",
-          "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPVnlNZ2NUVkdsc095aFVoYXBUS0Zvd2g1RkpjdTFSM25sd0l6eTdVT2lRS1FKOWdhRWk5cEx0T0toZ0l2S2otZzJwdDFrLWRkNy1OZTFnNG1qczlrUWlMbUduajlWVExWWnBPLWJXOU43MEVGZG1sY2xZX1kxdDRuVkZSaHc3c1VzOXE5NjQ1VQ?oc=5"
-        },
-        {
-          "source": "Straits Times – Business",
-          "title": "Asian stocks start week on front foot as tech leads gains",
-          "link": "https://www.straitstimes.com/business/asian-stocks-start-week-on-front-foot-as-tech-leads-gains",
-          "snip": "Investors picked up bargains following recent volatility in tech stocks, though lingering worries about the AI boom tempered gains."
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": true,
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1745270917233-65e776a47547?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8N3x8c3RvY2slMjBtYXJrZXQlMjBkaXNwbGF5fGVufDF8MHx8fDE3OTcwNzYzODh8MA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/stock-chart-indicates-growth-and-potential-profit-Q_vhJv5im-8?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Arturo Añez",
-        "author_page": "https://unsplash.com/@americanaez225?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "Stock chart indicates growth and potential profit",
-        "kind": "topic",
-        "words": "stock market display",
-        "v": 5
-      },
-      "photo_words": "stock market display",
-      "photo_tried": 5,
-      "title_km": "ភាគហ៊ុននៅអាស៊ីកើនឡើងនៅដើមសប្តាហ៍ ដោយសារការស្ទុះឡើងនៃភាគហ៊ុនបច្ចេកវិទ្យា",
-      "title_en": "Asian Stocks Rise at Start of Week Led by Tech Rally",
-      "brief_km": "ភាគហ៊ុននៅអាស៊ីបានចាប់ផ្តើមសប្តាហ៍ជាមួយនឹងការកើនឡើង ដោយសារភាគហ៊ុនបច្ចេកវិទ្យាបានដឹកនាំការកើនឡើងនៅក្នុងទីផ្សារ។ ទីផ្សារភាគហ៊ុននៅអាស៊ី គឺជាទីផ្សារហិរញ្ញវត្ថុនៅក្នុងតំបន់អាស៊ី ដែលវិនិយោគិនទិញ និងលក់ភាគហ៊ុនក្រុមហ៊ុន។ វិនិយោគិនបានទិញភាគហ៊ុនក្នុងតម្លៃធូរថ្លៃ បន្ទាប់ពីមានការប្រែប្រួលនាពេលថ្មីៗនេះនៅក្នុងវិស័យបច្ចេកវិទ្យា។ ទោះជាយ៉ាងណាក៏ដោយ ការព្រួយបារម្ភដែលនៅតែបន្តកើតមានអំពីការកើនឡើងនៃបច្ចេកវិទ្យាបញ្ញាសិប្បនិម្មិត (AI) បានកម្រិតការកើនឡើងទាំងនេះ។",
-      "brief_en": "Asian stocks started the week on the front foot as technology shares led market gains. Asian stock markets are financial exchanges in Asia where investors buy and sell company shares. Investors bought bargain stocks following recent volatility in tech shares. However, lingering worries surrounding the artificial intelligence (AI) boom tempered the overall gains.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-14T23:51:09+00:00"
-    },
-    {
-      "key": "f1560ac3d5",
-      "lang": "en",
-      "title": "Hainan on Southeast Asia’s Travel Radar",
-      "outlets": 3,
-      "topics": [
-        "travel"
-      ],
-      "countries": [
-        "asean"
-      ],
-      "official": false,
-      "latest": "2026-12-14T15:51:12+00:00",
-      "first": "2026-12-14T15:51:12+00:00",
-      "refs": [
-        {
-          "source": "Macau Business",
-          "title": "Hainan on Southeast Asia’s Travel Radar",
-          "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5Kdld5cWRpaEpsUElyRDktRkJtRE43S1p2LWhodjNISnYteEtEV3hfY2NSV25NN2ozekhHUXlMVVowdHk0MldnQ21VLWxONFo2cnFmR0VodjRkM2hOU2pGRW1RM2Z2WGhFcXBuWlBxT1BSRWc?oc=5"
-        },
-        {
-          "source": "Thailand Business News",
-          "title": "Hainan on Southeast Asia's Travel Radar",
-          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNQklLVUc4cC1CMTRnaXFkY0lkY3ZXWnJRMWdoUXF1TDFrVDlCRkV2Q2ZrajFMUXMxc2RqRlVFcUlzbUJrUjNLRUVRSVBWdEJMdUpSb2N1cFJjNjNTbVVKeEk2bFZQNkZ6d3lvNHhkWFdlQnBOTW5LZ1JXU1l4UGVST3czODV1V1RialVXd0h3?oc=5"
-        },
-        {
-          "source": "Singapore Economic Development Board (EDB)",
-          "title": "Southeast Asia stays hot on investors’ radars; manufacturing, real estate among biggest draws",
-          "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNakFSOThZQTJXbHVwVDIxMEN1cXpxUlFVUk5nc2lzMTR3RjZXWGNIRURRSFZhZWoyMUhibHlhOXJ3Q3NOZVZBYzRmQm5XV1UwaDVpd1k2bXE3d3R5Q0RqZ3o2ajZjaXlwUDcxb2piSUh2VThhY2VqMTExRHVxNTZxWW5CVmNYS2RwRGdIb184MFQzSngxZmhtSFcwUFpIdVZPNzE2Y1l6NFc1ajBmNVliSWpIb24wZnFUYmdXOU9aVU4zU0VoMXZmNnowMmV0Wk0?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1793961405324-29eaec7b879d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8M3x8dG91cmlzdCUyMHJlc29ydCUyMHRyYXZlbHxlbnwxfDB8fHwxNzk3MjkyNjc4fDA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/sandy-beach-with-hotels-and-umbrellas-XF_nPi4Boxc?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Abenteuer Albanien",
-        "author_page": "https://unsplash.com/@abenteueralbanien?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "A sandy beach with sun loungers and umbrellas in front of modern hotels under a clear blue",
-        "kind": "topic",
-        "words": "tourist resort travel",
-        "v": 5
-      },
-      "photo_words": "tourist resort travel",
-      "photo_tried": 5,
-      "title_km": "កោះហៃណានទាក់ទាញទេសចរអាស៊ីអាគ្នេយ៍ ខណៈតំបន់នេះបន្តទាក់ទាញការវិនិយោគលើផលិតកម្ម និងអចលនទ្រព្យ",
-      "title_en": "Hainan Gains Travel Interest While Southeast Asia Attracts Manufacturing and Real Estate Investment",
-      "brief_km": "តាមការចុះផ្សាយ កោះហៃណានបានក្លាយជាគោលដៅគួរឲ្យចាប់អារម្មណ៍នៅលើរ៉ាដាទេសចរណ៍របស់អាស៊ីអាគ្នេយ៍។ កោះហៃណាន គឺជាខេត្តកោះមួយស្ថិតនៅភាគខាងត្បូងនៃប្រទេសចិន។ ជាមួយគ្នានេះ តំបន់អាស៊ីអាគ្នេយ៍នៅតែបន្តទាក់ទាញចិត្តវិនិយោគិនអន្តរជាតិយ៉ាងខ្លាំង។ វិស័យផលិតកម្ម និងអចលនទ្រព្យ ស្ថិតនៅក្នុងចំណោមវិស័យដែលទាក់ទាញការវិនិយោគធំជាងគេក្នុងតំបន់។ កម្ពុជាគឺជាសមាជិកអាស៊ាន ដូច្នេះនិន្នាការវិនិយោគក្នុងតំបន់អាស៊ីអាគ្នេយ៍អាចប៉ះពាល់ដល់សេដ្ឋកិច្ចរបស់ខ្លួន។",
-      "brief_en": "Hainan has appeared on Southeast Asia's travel radar, according to news outlets. Hainan is an island province located in southern China. Meanwhile, Southeast Asia remains a key destination for international investors. Manufacturing and real estate are among the biggest draws for investment in the region. Cambodia is an ASEAN member, so regional investment trends in Southeast Asia can affect its economy.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-14T23:51:09+00:00"
-    },
-    {
-      "key": "9c18ceebf8",
-      "lang": "en",
-      "title": "Micron, Apple and Visa record nearly US$12 billion in Singapore top-up tax charges",
-      "outlets": 1,
-      "topics": [
-        "invest",
-        "travel"
-      ],
-      "countries": [
-        "singapore"
-      ],
-      "official": false,
-      "latest": "2026-12-14T14:10:00+00:00",
-      "first": "2026-12-14T14:10:00+00:00",
-      "refs": [
-        {
-          "source": "Straits Times – Business",
-          "title": "Micron, Apple and Visa record nearly US$12 billion in Singapore top-up tax charges",
-          "link": "https://www.straitstimes.com/business/micron-apple-and-visa-record-nearly-us12-billion-in-singapore-top-up-tax-charges",
-          "snip": "Singapore’s 15% minimum tax is raising revenue from big MNCs and reducing the value of long-used tax incentives."
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "single": true,
-      "critical": true,
-      "global": false,
-      "bg_km": "អត្រាពន្ធអប្បបរមាធានាថា ក្រុមហ៊ុនពហុជាតិធំៗត្រូវបង់ពន្ធក្នុងកម្រិតអប្បបរមាកំណត់មួយលើប្រាក់ចំណេញរបស់ពួកគេ។",
-      "bg_en": "A minimum tax rate ensures that large multinational corporations pay a set minimum level of tax on their earnings.",
-      "title_km": "ក្រុមហ៊ុន Micron, Apple និង Visa កត់ត្រាការបង់ពន្ធបន្ថែមជិត ១២ ពាន់លានដុល្លារនៅសិង្ហបុរី",
-      "title_en": "Micron, Apple and Visa Record Nearly US$12 Billion in Singapore Top-Up Tax Charges",
-      "brief_km": "ក្រុមហ៊ុនពហុជាតិធំៗ រួមមាន Micron (ក្រុមហ៊ុនផលិតបន្ទះឈីបអាមេរិក) Apple និង Visa បានកត់ត្រាការគិតថ្លៃពន្ធបន្ថែមជិត ១២ ពាន់លានដុល្លារអាមេរិក នៅក្នុងប្រទេសសិង្ហបុរី។ អត្រាពន្ធអប្បបរមាធានាថា ក្រុមហ៊ុនពហុជាតិធំៗត្រូវបង់ពន្ធក្នុងកម្រិតអប្បបរមាកំណត់មួយលើប្រាក់ចំណេញរបស់ពួកគេ។ ការគិតថ្លៃពន្ធនេះកើតឡើងដោយសារការអនុវត្តពន្ធអប្បបរមា ១៥% របស់ប្រទេសសិង្ហបុរី ដើម្បីបង្កើនចំណូលពីរដ្ឋពីក្រុមហ៊ុនពហុជាតិធំៗ។ ការអនុវត្តគោលនយោបាយពន្ធនេះក៏កំពុងកាត់បន្ថយតម្លៃនៃការលើកទឹកចិត្តផ្នែកពន្ធ ដែលត្រូវបានប្រើប្រាស់ជាយូរមកហើយនៅក្នុងប្រទេសនេះ។",
-      "brief_en": "Major multinational companies Micron (a US semiconductor manufacturer), Apple, and Visa have recorded nearly US$12 billion in top-up tax charges in Singapore. A minimum tax rate ensures that large multinational corporations pay a set minimum level of tax on their earnings. The charges stem from Singapore’s 15% minimum tax aimed at raising revenue from large multinational corporations. The implementation of this tax policy is also reducing the value of tax incentives long used in the country.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "none",
-      "photo_tried": 5,
-      "published": "2026-12-14T23:51:09+00:00"
     }
   ],
-  "new": 0
+  "new": 4
 }
