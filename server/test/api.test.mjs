@@ -1085,6 +1085,11 @@ test("25 Dec (Mak): Cambodia Publications — editors only; corrections, checked
   assert.equal((await api("/api/pubs/" + id, { method: "POST", token: ed, body: { state: "hide", sum_km: "សាកល្បង។" } })).status, 200);
   const m = (await api("/api/pubs", { token: ed })).data.marks.filter((x) => x.pub === id);
   assert.equal(m.length, 1); assert.equal(m[0].state, "hide"); assert.equal(m[0].sum_km, "សាកល្បង។"); assert.equal(m[0].sum_en, null);
+  // 29 Dec: the Khmer title too; a page without the title field does not erase it; empty = back to ours
+  const put = (body) => api("/api/pubs/" + id, { method: "POST", token: ed, body: { state: "ok", ...body } }), title = async () => (await api("/api/pubs", { token: ed })).data.marks.find((x) => x.pub === id).title_km;
+  assert.equal(await title(), null); await put({ title_km: " ក្រៅពី\nភ្នំពេញ " }); assert.equal(await title(), "ក្រៅពី ភ្នំពេញ");
+  await put({}); assert.equal(await title(), "ក្រៅពី ភ្នំពេញ"); await put({ title_km: null }); assert.equal(await title(), null);
+  assert.equal((await api("/api/pubs/" + id, { method: "POST", token: reader, body: { state: "ok", title_km: "x" } })).status, 403);
 });
 
 test("22 Dec (Mak): «សួរតាព្រហ្ម» — editors only for now; answers only from the library, with sources; unanswered questions are listed", async (t) => {

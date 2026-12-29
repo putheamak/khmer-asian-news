@@ -51,6 +51,13 @@ with sync_playwright() as p:
     q.locator("[data-a=edit]").click(); g.locator("#census-2019 textarea[name=km]").fill("សេចក្តីសង្ខេបរបស់ Mak។"); g.locator("#census-2019 form [type=submit]").click(); g.wait_for_timeout(900)
     chk("edit: Mak's words shown and marked checked", "សេចក្តីសង្ខេបរបស់ Mak" in q.inner_text() and "ពិនិត្យដោយនិពន្ធនាយក" in q.inner_text())
     g.reload(); g.wait_for_timeout(1500); g.fill("#q", "census 2019"); g.wait_for_timeout(200); chk("kept after a reload", "សេចក្តីសង្ខេបរបស់ Mak" in g.locator("#census-2019").inner_text())
+    # 29 Dec (Mak): the Khmer title can be corrected too; the original stays under it and in the citation; emptied = ours again
+    ti = g.locator("#census-2019 h2"); was = ti.inner_text(); orig = g.locator("#census-2019 .t2").inner_text()
+    def setti(x):
+        g.locator("#census-2019 [data-a=edit]").click(); f = g.locator("#census-2019 textarea[name=tk]"); f.fill(x); f.screenshot(path="/tmp/pub-title.png"); g.locator("#census-2019 form").screenshot(path="/tmp/pub-form.png"); g.locator("#census-2019 form [type=submit]").click(); g.wait_for_timeout(900)
+    setti("ចំណងជើងរបស់ Mak"); chk("title: Mak's words, original under it, summary kept", ti.inner_text() == "ចំណងជើងរបស់ Mak" and g.locator("#census-2019 .t2").inner_text() == orig and "សេចក្តីសង្ខេបរបស់ Mak" in q.inner_text() and "បកប្រែដោយ AI" not in q.inner_text())
+    g.locator("#census-2019 [data-a=cite]").click(); g.wait_for_timeout(200); chk("title: the citation keeps the original", orig[:40] in g.evaluate("navigator.clipboard.readText()"))
+    g.reload(); g.wait_for_timeout(1500); g.fill("#q", "ចំណងជើងរបស់"); g.wait_for_timeout(200); chk("title: kept after a reload and found by search", g.locator("#census-2019").count() == 1); setti(""); g.fill("#q", "census 2019"); g.wait_for_timeout(200); chk("title: emptied = ours again", ti.inner_text() == was, ti.inner_text()[:60])
     g.locator("#census-2019 [data-a=hide]").click(); g.wait_for_timeout(700); chk("hidden, can be shown again", g.locator("#census-2019.hid [data-a=draft]").count() == 1); call("/api/pubs/census-2019", {"state": "draft"}, ed)
     s, e2 = page(ed, path="/publications/#cas-2025"); chk("a shared link opens at its entry", s.locator("#cas-2025.tg").count() == 1 and abs(s.locator("#cas-2025").bounding_box()["y"]) < 300)
     s.locator("#cas-2025 .acts a[href^='/ask/']").click(); s.wait_for_timeout(1500); chk("Ask opens with the question written, not sent", "អង្កេតកសិកម្មកម្ពុជា ឆ្នាំ២០២៥" in s.input_value("#q") and s.locator(".msg").count() == 0); chk("tab in Ask", s.locator(".tabs2 a[href='/publications/']").is_visible()); s.screenshot(path="/tmp/pub-ask.png")

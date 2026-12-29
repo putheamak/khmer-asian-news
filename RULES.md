@@ -1944,3 +1944,8 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Mak approved the new text of `traffic-fine` → `ok: 2026-12-29`. 21 Ask answers are checked.
 - 125 cc or less: no driving licence needed; over 125 cc: must have one (Mak confirmed at 17:56; Ministry of Public Works in cen.com.kh, 2020; traffic law, Article 8 new). In the answers `traffic-fine` and `licence`. Test: tools/ask_125.json.
 - When Mak's answer and the sources disagree: do not publish it, show him the sources, let him decide.
+
+### 29 Dec 2026, 20:21 — Publications: the editor can correct the Khmer title (Mak)
+- «កែសម្រួល» on a card now has «ចំណងជើងខ្មែរ» above the two summaries (table `pub_titles`; Ask uses his title too). Emptied = our title again. The original title cannot be edited: citations and search need the real one.
+- Two ideas of Mak, "Share me first" — NOTHING is built before he decides: (1) calls for projects, grants, seed funding; (2) job announcements for low and high skills. Claude's advice of 29 Dec is in the chat: one page «ឱកាស / Opportunities»,
+  calls first, jobs only from named safe sources and with links; never automatic from Telegram or Facebook groups (scam recruiters use them).

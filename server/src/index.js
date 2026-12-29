@@ -2862,13 +2862,18 @@ let ASKLIB = null;
 // Here: the editor's corrections of a summary, "checked" and "hidden". Ask uses the same list, with these corrections.
 async function pubMarks(req, env, me, m, id) {
   if (!isEditor(me, env)) throw fail("editors only", 403);
-  if (m === "GET" && !id) return json({ marks: (await env.DB.prepare("SELECT pub, state, sum_km, sum_en, updated FROM pub_marks").all()).results });
+  if (m === "GET" && !id) return json({ marks: (await env.DB.prepare("SELECT m.pub, m.state, m.sum_km, m.sum_en, m.updated, t.title_km FROM pub_marks m LEFT JOIN pub_titles t ON t.pub = m.pub").all()).results });
   if (m !== "POST" || !id) throw fail("not found", 404);
   const b = await req.json().catch(() => ({}));
   if (!["draft", "ok", "hide"].includes(b.state)) throw fail("state: draft, ok or hide", 400);
   const txt = (x) => (x === null || x === undefined ? null : String(x).trim().slice(0, 1500) || null);
   await env.DB.prepare("INSERT INTO pub_marks (pub, state, sum_km, sum_en, by_user, updated) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(pub) DO UPDATE SET state = excluded.state, sum_km = excluded.sum_km, sum_en = excluded.sum_en, by_user = excluded.by_user, updated = excluded.updated")
     .bind(id, b.state, txt(b.sum_km), txt(b.sum_en), me.id, now()).run();
+  if ("title_km" in b) {                                     // 29 Dec: his Khmer title; empty = back to ours. The original title is never changed: citations need it
+    const tk = String(b.title_km || "").replace(/\s+/g, " ").trim().slice(0, 400);
+    if (tk) await env.DB.prepare("INSERT INTO pub_titles (pub, title_km, by_user, updated) VALUES (?, ?, ?, ?) ON CONFLICT(pub) DO UPDATE SET title_km = excluded.title_km, by_user = excluded.by_user, updated = excluded.updated").bind(id, tk, me.id, now()).run();
+    else await env.DB.prepare("DELETE FROM pub_titles WHERE pub = ?").bind(id).run();
+  }
   ASKLIB = null;
   return json({ ok: true });
 }
@@ -2897,7 +2902,7 @@ async function askLibrary(env) {
   if (ASKLIB && Date.now() - ASKLIB.at < 10 * 60e3) return ASKLIB.chunks;
   const site = env.ASK_SITE || env.SITE_URL || "https://taprom.com/";
   const [lib, radar, pubs, marks] = await Promise.all([siteJSON(site, "ask-library.json"), siteJSON(site, "radar-new.json"), siteJSON(site, "publications.json"),
-    env.DB.prepare("SELECT pub, state, sum_km, sum_en FROM pub_marks").all().then((r) => Object.fromEntries(r.results.map((x) => [x.pub, x]))).catch(() => ({}))]);
+    env.DB.prepare("SELECT m.pub, m.state, m.sum_km, m.sum_en, m.updated, t.title_km FROM pub_marks m LEFT JOIN pub_titles t ON t.pub = m.pub").all().then((r) => Object.fromEntries(r.results.map((x) => [x.pub, x]))).catch(() => ({}))]);
   const chunks = [];
   for (const d of lib?.docs || [])
     for (const c of d.chunks || []) chunks.push({ name: d.name, url: d.url, checked: d.checked, kind: d.kind || "official", topic: d.topic, level: d.level, text: c });
@@ -2908,7 +2913,7 @@ async function askLibrary(env) {
   for (const d of pubs?.items || []) {                      // 25 Dec: publications — our summary only, so an answer points to the report
     const k = marks[d.id] || {};
     if (k.state === "hide") continue;
-    const text = [d.title_km, d.title, `${(d.authors || []).join(", ")} · ${d.publisher} · ${d.date}`, k.sum_km || d.sum_km, k.sum_en || d.sum_en].filter(Boolean).join("\n");
+    const text = [k.title_km || d.title_km, d.title, `${(d.authors || []).join(", ")} · ${d.publisher} · ${d.date}`, k.sum_km || d.sum_km, k.sum_en || d.sum_en].filter(Boolean).join("\n");
     chunks.push({ name: `${d.title.slice(0, 110)} (${d.publisher.split(/[,(]/)[0].trim()}, ${d.date.slice(0, 4)})`, url: d.url, checked: d.checked, kind: "pub", text, authors: d.authors || [] });
   }
   ASKLIB = { at: Date.now(), chunks };

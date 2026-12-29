@@ -520,6 +520,8 @@ CREATE TABLE IF NOT EXISTS pub_marks (
   by_user    INTEGER,
   updated    INTEGER NOT NULL
 );
+-- 29 Dec (Mak): the editor's own Khmer title of an entry (a table of its own, so the live table above needs no change)
+CREATE TABLE IF NOT EXISTS pub_titles (pub TEXT PRIMARY KEY, title_km TEXT NOT NULL, by_user INTEGER, updated INTEGER NOT NULL);
 
 -- 26 Dec: answers of open services kept for Ask (OpenStreetMap asks us to; also OpenAlex). Only place and author names, never a question.
 CREATE TABLE IF NOT EXISTS ask_cache (k TEXT PRIMARY KEY, v TEXT NOT NULL, at INTEGER NOT NULL);
