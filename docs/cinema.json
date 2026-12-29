@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-28T11:49+00:00",
+ "updated": "2026-12-29T11:49+00:00",
  "opens": "19:00",
  "tonight": {
-  "date": "2026-12-28",
-  "id": "iuOKSRT72P4"
+  "date": "2026-12-29",
+  "id": "Ck18DwAShQI"
  },
  "days": [
   {
@@ -925,30 +925,30 @@
        "country": "cn",
        "khmer_made": false,
        "audio": "km",
-       "title": "ផែនការស្នេហ៏ឃាតករស្រី (Ancient Workplace, Love Handbook)",
+       "title": "ចាញ់ស្នេហ៍មេបញ្ជាការ (Destined to Love You)",
        "kind": "series",
-       "id": "krlOzYqyL5w",
-       "series": "i0U_DHJytRs",
+       "id": "q-grpXw1AJg",
+       "series": "VKg-GwyMsdg",
        "ep": 5,
-       "eps": 30,
+       "eps": 41,
        "total": null,
-       "minutes": 16,
+       "minutes": 43,
        "age": 13,
        "genre": "series"
       },
       {
-       "at": "19:30",
+       "at": "19:55",
        "channel": "TVB Cambodia",
        "country": "hk",
        "khmer_made": false,
        "audio": "km",
-       "title": "ភ្លើងអំណាចលើផ្លូវយុត្តិធម៌ (Momentary Lapse of Reason)",
+       "title": "ថ្វីមាត់អណ្ដាតប្រាក់ (Return of the Silver Tongue)",
        "kind": "series",
-       "id": "z6DIqx44zCI",
-       "series": "fM79B7VqBEg",
-       "ep": 5,
-       "eps": 20,
-       "total": 20,
+       "id": "KtqHiGCjwtA",
+       "series": "KtqHiGCjwtA",
+       "ep": 1,
+       "eps": 6,
+       "total": 25,
        "minutes": 44,
        "age": 13,
        "genre": "series"
@@ -960,22 +960,22 @@
      "shows": [
       {
        "at": "19:00",
-       "id": "k9y2vFoODY8",
-       "title": "The Monster Is Coming",
-       "link": "https://www.youtube.com/watch?v=k9y2vFoODY8",
+       "id": "jQ7nYLnr8_I",
+       "title": "Judge Dee's Mystery",
+       "link": "https://www.youtube.com/watch?v=jQ7nYLnr8_I",
        "channel": "Youku Movie",
        "country": "cn",
        "kind": "film",
        "khmer_made": false,
        "audio": "zh",
-       "minutes": 80,
-       "published": "2026-11-28T15:47:37Z",
-       "genre": "adventure",
+       "minutes": 91,
+       "published": "2026-08-29T10:00:11Z",
+       "genre": "",
        "age": 13,
-       "views": 9235
+       "views": 114072
       },
       {
-       "at": "20:30",
+       "at": "20:45",
        "id": "1YXqP67QyYs",
        "title": "Di Renjie: Murder in Chang'an",
        "link": "https://www.youtube.com/watch?v=1YXqP67QyYs",
@@ -988,10 +988,10 @@
        "published": "2026-09-09T10:00:34Z",
        "genre": "action",
        "age": 13,
-       "views": 22468
+       "views": 22488
       },
       {
-       "at": "21:55",
+       "at": "22:10",
        "id": "jkEBp53el9c",
        "title": "Seven Wolf Kings of Mobei",
        "link": "https://www.youtube.com/watch?v=jkEBp53el9c",
@@ -1017,19 +1017,35 @@
        "country": "kh",
        "khmer_made": true,
        "audio": "km",
-       "title": "គ្រូគណិត (The Romantic Equation)",
+       "title": "ប្អូនធម៌",
        "kind": "series",
-       "id": "lPJl_W5y9Y8",
-       "series": "ZRhsb-5wF50",
-       "ep": 5,
-       "eps": 13,
+       "id": "wDqW52fHZmc",
+       "series": "wDqW52fHZmc",
+       "ep": 1,
+       "eps": 6,
        "total": null,
-       "minutes": 34,
+       "minutes": 31,
        "age": 13,
        "genre": "series"
       },
       {
        "at": "19:45",
+       "id": "Ck18DwAShQI",
+       "title": "លម្អៀង",
+       "link": "https://www.youtube.com/watch?v=Ck18DwAShQI",
+       "channel": "Sastra Film",
+       "country": "kh",
+       "kind": "film",
+       "khmer_made": true,
+       "audio": "km",
+       "minutes": 54,
+       "published": "2024-09-14T13:00:13Z",
+       "genre": "",
+       "age": 13,
+       "views": 62201
+      },
+      {
+       "at": "20:50",
        "id": "0XYqQ9lQ4s0",
        "title": "My Dad Is Security - ពុកសន្តិសុខ",
        "link": "https://www.youtube.com/watch?v=0XYqQ9lQ4s0",
@@ -1042,23 +1058,158 @@
        "published": "2023-11-05T13:00:10Z",
        "genre": "",
        "age": 13,
-       "views": 439662
+       "views": 439765
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "halls": [
+    {
+     "id": "series",
+     "shows": [
+      {
+       "at": "19:00",
+       "channel": "KOOL Drama (Khmer Dub)",
+       "country": "cn",
+       "khmer_made": false,
+       "audio": "km",
+       "title": "ចាញ់ស្នេហ៍មេបញ្ជាការ (Destined to Love You)",
+       "kind": "series",
+       "id": "ts4Rh6BzRyo",
+       "series": "VKg-GwyMsdg",
+       "ep": 6,
+       "eps": 41,
+       "total": null,
+       "minutes": 44,
+       "age": 13,
+       "genre": "series"
       },
       {
-       "at": "20:40",
-       "id": "y6vB-0p0GVc",
-       "title": "អាបងកម្ម - Brother",
-       "link": "https://www.youtube.com/watch?v=y6vB-0p0GVc",
+       "at": "19:55",
+       "channel": "TVB Cambodia",
+       "country": "hk",
+       "khmer_made": false,
+       "audio": "km",
+       "title": "ថ្វីមាត់អណ្ដាតប្រាក់ (Return of the Silver Tongue)",
+       "kind": "series",
+       "id": "st1tLDvOD_0",
+       "series": "KtqHiGCjwtA",
+       "ep": 2,
+       "eps": 6,
+       "total": 25,
+       "minutes": 43,
+       "age": 13,
+       "genre": "series"
+      }
+     ]
+    },
+    {
+     "id": "films",
+     "shows": [
+      {
+       "at": "19:00",
+       "id": "d0_c8bC8_kk",
+       "title": "The Legend of Heijin Village",
+       "link": "https://www.youtube.com/watch?v=d0_c8bC8_kk",
+       "channel": "Youku Movie",
+       "country": "cn",
+       "kind": "film",
+       "khmer_made": false,
+       "audio": "zh",
+       "minutes": 65,
+       "published": "2026-10-15T10:00:29Z",
+       "genre": "",
+       "age": 13,
+       "views": 5445
+      },
+      {
+       "at": "20:15",
+       "id": "NLQuzS1ObkA",
+       "title": "Skull Island",
+       "link": "https://www.youtube.com/watch?v=NLQuzS1ObkA",
+       "channel": "Youku Movie",
+       "country": "cn",
+       "kind": "film",
+       "khmer_made": false,
+       "audio": "zh",
+       "minutes": 81,
+       "published": "2026-08-24T13:00:36Z",
+       "genre": "adventure",
+       "age": 13,
+       "views": 12672
+      },
+      {
+       "at": "21:50",
+       "id": "bE2fKc3vQX8",
+       "title": "The Last Wulin",
+       "link": "https://www.youtube.com/watch?v=bE2fKc3vQX8",
+       "channel": "WeTV Movie (Tencent)",
+       "country": "cn",
+       "kind": "film",
+       "khmer_made": false,
+       "audio": "zh",
+       "minutes": 73,
+       "published": "2025-06-22T12:00:06Z",
+       "genre": "adventure",
+       "age": 13,
+       "views": 23972
+      }
+     ]
+    },
+    {
+     "id": "khmer",
+     "shows": [
+      {
+       "at": "19:00",
+       "channel": "Hang Meas Khmer Drama",
+       "country": "kh",
+       "khmer_made": true,
+       "audio": "km",
+       "title": "ប្អូនធម៌",
+       "kind": "series",
+       "id": "hoE9Es7_2FU",
+       "series": "wDqW52fHZmc",
+       "ep": 2,
+       "eps": 6,
+       "total": null,
+       "minutes": 32,
+       "age": 13,
+       "genre": "series"
+      },
+      {
+       "at": "19:45",
+       "id": "6faQznXwroM",
+       "title": "ប្ដីគេ-Others' Husbands ( )",
+       "link": "https://www.youtube.com/watch?v=6faQznXwroM",
        "channel": "Sastra Film",
        "country": "kh",
        "kind": "film",
        "khmer_made": true,
        "audio": "km",
-       "minutes": 87,
-       "published": "2025-01-24T12:01:29Z",
+       "minutes": 44,
+       "published": "2024-02-22T07:02:35Z",
        "genre": "",
        "age": 13,
-       "views": 676247
+       "views": 215861
+      },
+      {
+       "at": "20:40",
+       "id": "AIdWRW5lUjo",
+       "title": "Unvalued Actor - កាកតួកុន",
+       "link": "https://www.youtube.com/watch?v=AIdWRW5lUjo",
+       "channel": "Sastra Film",
+       "country": "kh",
+       "kind": "film",
+       "khmer_made": true,
+       "audio": "km",
+       "minutes": 40,
+       "published": "2024-11-11T14:10:00Z",
+       "genre": "",
+       "age": 13,
+       "views": 459912
       }
      ]
     }
@@ -1071,6 +1222,7 @@
   "FBOaD2TFnhw",
   "wmECljBSzcU",
   "r-94InesyFY",
-  "iuOKSRT72P4"
+  "iuOKSRT72P4",
+  "Ck18DwAShQI"
  ]
 }
