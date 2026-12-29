@@ -84,6 +84,7 @@ export function askServices(data, q, findQ, km, place) {
   if (!data?.cards) return null;
   const t = askNorm(q), f = askNorm(findQ || q), money = MONEY.test(t), docs = DOCS.test(t), permit = PERMIT.test(t), start = START.test(t);
   if (OTHER.test(t)) return null;
+  if (/(ម៉ូតូ|ឡាន|រថយន្ត|ផ្លាកលេខ|ស្លាកលេខ|បើកបរ).*(ពិន័យ|ផាក)|(ពិន័យ|ផាក).*(ម៉ូតូ|ឡាន|រថយន្ត|ផ្លាកលេខ|ស្លាកលេខ|បើកបរ)|\bfined?\b.*(plate|motorbike|car|driv)|(plate|motorbike|car|driv).*\bfined?\b/i.test(q)) return null;   // 29 Dec: a traffic fine is not a hall fee
   const papers = /កំណើត|អាពាហ៍ពិពាហ៍|មរណ|លិខិតឆ្លងដែន|ប៉ាស្ព័រ|passport|birth|marriage|death/i;
   const find = (x, p) => {
     let c = data.cards.filter((c) => has(c.rx, x) && (!c.need || p) && !(c.id === 1 && papers.test(x)));
