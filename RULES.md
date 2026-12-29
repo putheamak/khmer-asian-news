@@ -1927,3 +1927,13 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - A story in Khmer that names no country of ours was counted as Cambodian (TVK's story on Sudan took a Cambodian place). Now a headline that names a far-away place (config `regions: world_words`) counts as world news.
   China, Korea, Japan, the US are not in that list: Cambodian stories name their people and markets. Tests: tests/test_january.py.
 - Story 20e0b99d09 (Sudan) corrected with Mak's yes: "1 million people", not "families".
+
+### 29 Dec 2026, 15:30 — 9 more Ask answers checked by Mak; traffic fines from the official leaflet
+- Checked (`ok: 2026-12-29`): labour, salary-tax, employer, business-duties, business-licence, patent-tax, tax, construction, visa. With his changes: full salary-tax steps, tax relief for a spouse and children, two years without patent
+  tax for those who register by their own choice (2024–2026, press), and the fee of a 3-month E extension. NOT added, his decision: the new NSSF fines; "medium and large must file online" (it is not mandatory).
+- Traffic fines: rewritten from the leaflet of the National Road Safety Committee that Mak sent (Sub-decree 39 of 17 March 2020). The press range "60,000 to 800,000 for motorbikes" was wrong and is gone. The link goes to the Embassy of
+  Japan's translation of the same sub-decree. It stays a draft until Mak has read the new text. No official fee list seen for visa extensions: always say so.
+- When the light AI copies a date wrongly («១ មីនា» for «១៧ មីនា»), write it as «ថ្ងៃទី១៧ ខែមីនា ឆ្នាំ២០២០» in the answer. READ the exam answers: the exam said "ok" with the wrong date in it.
+- A government site that is down keeps its own saved page even when one of our answers has the same address (tests/test_asklib.py).
+- Exam: `tools/ask_pages20.json` (17) and `tools/ask_fines.json` (6).
+
