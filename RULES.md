@@ -1914,3 +1914,9 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - After two refusals: the AI may only DELETE (a sentence, or one run of words in a sentence); the program refuses any added, changed or moved word, a different number of Khmer and English sentences, and a cut that takes out "not / may / about / suspected…". Then the WHOLE check again (code + AI), once. Still 3 to 5 sentences with the background sentence (config `brief: trim`). Switch off: `enabled: false`.
 - Trial on 26 real refused stories (workflow "Flex test", what = trim): 10 were refused twice again, 5 of those were saved, all with 3+ sentences. Read by Claude: 4 clean; 1 (aviation) kept a phrase the headlines do not say ("to support growing flight activity") that the AI check let through.
 - In the report: «✅ … (wrong detail cut out, checked again)». Cost: about 1 cent per refused story in the normal mode, half with Flex; inside the daily limit.
+
+### Lessons of 28 Dec 2026
+- "The live check passed" was not enough: the check ran on a good connection in one browser. After every change to the app page, test the live site in iPhone and Android engines, and with an extra file missing.
+- A pass by the AI checker is not proof: read the published summaries (one of five cut summaries still had a phrase the headlines do not say; "1 million families" against "1 million people").
+- Count a trial from its log before writing the table (28 Dec: 25 stories were tested, not 26).
+- When Mak says "checked", read his page first; if nothing was changed or saved there, tell him so.

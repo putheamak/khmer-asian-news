@@ -1,15 +1,15 @@
 # Khmer-Asian News — notes for Claude
 
 - **Start of every session: read `RULES.md` (Mak's rules) and the newest `HANDOVER-*.md` before doing anything.**
-  Newest: `HANDOVER-2026-12-27.md` (26–27 Dec: guide pages open, Ask with hall services and governors, what waits for Mak), then `HANDOVER-2026-12-25.md`, `HANDOVER-2026-12-23.md`.
+  Newest: `HANDOVER-2026-12-29.md` (28–29 Dec: what was done, what waits for Mak, the 30 Dec price comparison), then `HANDOVER-2026-12-27.md` (state of the whole site, how to test), `HANDOVER-2026-12-25.md`, `HANDOVER-2026-12-23.md`.
   Add every new rule Mak gives to `RULES.md` in the same session. Never undo a rule without asking Mak.
-  Follow the "Lessons of 5 Dec 2026", "Lessons of 23–25 Dec" and "Lessons of 26 Dec" in RULES.md: stories live on time, new looks new, no excuses, prove before
+  Follow the "Lessons of 5 Dec 2026", "Lessons of 23–25 Dec" "Lessons of 26 Dec" and "Lessons of 28 Dec" in RULES.md: stories live on time, new looks new, no excuses, prove before
   saying "published".
   To see the LIVE site as a reader does (embeds included): run the "Site screenshots (read only)" workflow, then
   `git clone -b site-shots` the screenshots (the sandbox cannot open the site or Facebook itself).
 
 - Khmer-lens Southeast Asia news, Khmer first, English second. Owner/editor: Mak (putheamak).
-- Current stage (27 Dec): live at taprom.com — radar with AI summaries, reader posts, Pages, Bayon, Watch, five guide pages; Phsar Thmei and Ask are private tests (before any change to Ask: RULES.md 25 Dec 22:59). First copied from
+- Current stage (29 Dec): live at taprom.com — radar with AI summaries, reader posts, Pages, Bayon, Watch, five guide pages; Phsar Thmei, Ask and Cambodia Publications are private tests (before any change to Ask: RULES.md 25 Dec 22:59). First copied from
   putheamak/bang-sport-daily, but this repository never shares data with it.
 - The radar never covers sport (Bang Sport Daily does), party politics, crime, celebrities, betting, or financial tips.
   Readers MAY post sport (topic "កីឡា / Sport", 6 Dec); Cambodian stories from bangsportdaily.com may be linked later.
