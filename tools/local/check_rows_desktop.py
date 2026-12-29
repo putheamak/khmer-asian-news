@@ -52,29 +52,29 @@ with sync_playwright() as p:
         return pg, errs
     # Home strip on a computer
     pc, e1 = look("http://localhost:8000/index.html", 1366)
-    hs = pc.eval_on_selector_all("section.dls .dlp", "els=>els.map(e=>Math.round(e.getBoundingClientRect().height))")
+    hs = pc.eval_on_selector_all("section.dls:not(.oppb) .dlp", "els=>els.map(e=>Math.round(e.getBoundingClientRect().height))")
     chk("Home (computer): every deal photo box the same height (tall and wide photos)", len(hs) >= 5 and len(set(hs)) == 1, hs)
-    ch = pc.eval_on_selector_all("section.dls .dlc", "els=>els.map(e=>Math.round(e.getBoundingClientRect().height))")
+    ch = pc.eval_on_selector_all("section.dls:not(.oppb) .dlc", "els=>els.map(e=>Math.round(e.getBoundingClientRect().height))")
     chk("Home (computer): every deal card the same height", len(set(ch)) == 1, ch)
-    r = pc.locator("section.dls .rsb.r"); l = pc.locator("section.dls .rsb.l")
+    r = pc.locator("section.dls:not(.oppb) .rsb.r"); l = pc.locator("section.dls:not(.oppb) .rsb.l")
     chk("Home (computer): › shown, ‹ hidden at the start", r.is_visible() and l.is_disabled())
-    x0 = pc.eval_on_selector("section.dls .dlrow", "e=>e.scrollLeft"); r.click(); pc.wait_for_timeout(900)
-    x1 = pc.eval_on_selector("section.dls .dlrow", "e=>e.scrollLeft")
+    x0 = pc.eval_on_selector("section.dls:not(.oppb) .dlrow", "e=>e.scrollLeft"); r.click(); pc.wait_for_timeout(900)
+    x1 = pc.eval_on_selector("section.dls:not(.oppb) .dlrow", "e=>e.scrollLeft")
     chk("Home (computer): › moves the deals row right", x1 > x0 + 100, (x0, x1))
     chk("Home (computer): ‹ appears after moving", not l.is_disabled())
     l.click(); pc.wait_for_timeout(900)
-    chk("Home (computer): ‹ moves it back", pc.eval_on_selector("section.dls .dlrow", "e=>e.scrollLeft") < x1)
+    chk("Home (computer): ‹ moves it back", pc.eval_on_selector("section.dls:not(.oppb) .dlrow", "e=>e.scrollLeft") < x1)
     chk("Home (computer): the clicks did not open a deal", pc.url.endswith("/index.html"))
     if pc.locator("section.mtrend").count() and pc.eval_on_selector("section.mtrend .mtrow", "e=>e.scrollWidth>e.clientWidth+4"):
         m0 = pc.eval_on_selector("section.mtrend .mtrow", "e=>e.scrollLeft"); pc.locator("section.mtrend .rsb.r").click(); pc.wait_for_timeout(900)
         chk("Home (computer): › also moves the trending row", pc.eval_on_selector("section.mtrend .mtrow", "e=>e.scrollLeft") > m0)
     elif pc.locator("section.mtrend").count():
         chk("Home (computer): trending row fits, so its › stays hidden", not pc.locator("section.mtrend .rsb.r").is_visible())
-    pc.locator("section.dls").screenshot(path="/tmp/strip_desktop.png")
+    pc.locator("section.dls:not(.oppb)").screenshot(path="/tmp/strip_desktop.png")
     # phone: no buttons, same photo sizes
     pp, e2 = look("http://localhost:8000/index.html", 412, 915, True)
-    chk("Home (phone): no ‹ › buttons (swipe)", not pp.locator("section.dls .rsb.r").is_visible())
-    hs = pp.eval_on_selector_all("section.dls .dlp", "els=>els.map(e=>Math.round(e.getBoundingClientRect().height))")
+    chk("Home (phone): no ‹ › buttons (swipe)", not pp.locator("section.dls:not(.oppb) .rsb.r").is_visible())
+    hs = pp.eval_on_selector_all("section.dls:not(.oppb) .dlp", "els=>els.map(e=>Math.round(e.getBoundingClientRect().height))")
     chk("Home (phone): photo boxes the same height", len(set(hs)) == 1, hs)
     # deals page
     pd, e3 = look("http://localhost:8000/deals/", 1366)

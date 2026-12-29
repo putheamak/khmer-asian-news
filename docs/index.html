@@ -82,6 +82,8 @@ button{font:inherit;color:inherit}
    like a person's photo — and never its own picture size; the Page header (.prof) and small spots change it */
 .pgdanger{margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}.pgav{width:44px;height:44px;border-radius:12px;object-fit:cover;flex:none;overflow:hidden}.prof .pgav{width:72px;height:72px;flex:none}.pgav.pgini{display:inline-flex;align-items:center;justify-content:center;border-radius:16px;background:var(--soft);color:var(--mute);font-weight:700;font-size:30px}img.pgav{border-radius:16px;object-fit:cover;background:var(--soft)}.pgav.sm{width:44px;height:44px;font-size:20px;border-radius:12px;flex:none}.pgav.sm svg{width:20px;height:20px}.pgrow{display:flex;gap:12px;align-items:center;padding:10px 16px;min-width:0}.pgmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}.pgmain small{color:var(--mute)}.pgmain small.warn{color:#c62828}.pgreq{display:block}.pgreq .pgrow{padding:0 0 8px}.pgreq .cin{margin:8px 0}.pglogo{display:flex;gap:12px;align-items:center}.pglogo .pgav{width:56px;height:56px}.pglogo label{cursor:pointer}.pgsite{display:inline-flex;gap:4px;align-items:center;font-size:14px}.flink{border:0;background:none;color:var(--ink);font:inherit;padding:0;cursor:pointer}.flink:hover{text-decoration:underline}
 .ftabs{display:flex;gap:6px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}.ftabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}.ftabs button[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.whol{display:flex;gap:14px;width:100%;min-height:32px;padding:4px 0;border:0;background:none;color:inherit;opacity:.8;font:inherit;font-size:14px;text-align:left;align-items:center;overflow:hidden}button.whol{cursor:pointer}button.whol:hover{text-decoration:underline}.whop{display:flex;gap:6px;align-items:center;min-width:0}.whop>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.7}.whop svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#whoD{border:1px solid var(--line);border-radius:18px;padding:0;width:min(420px,calc(100vw - 32px));max-height:min(560px,80vh);background:var(--bg);color:var(--ink)}#whoD[open]{display:flex;flex-direction:column}#whoD::backdrop{background:rgba(3,5,15,.5)}.whoh{display:flex;align-items:center;border-bottom:1px solid var(--line)}.whoh .ftabs{flex:1;border:0}.whox{border:0;background:none;color:inherit;font-size:18px;width:48px;height:48px;cursor:pointer}.whob{overflow:auto}.whob .empty{margin:0;padding:16px}
 .frow{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line)}.frow .sp{flex:1}.frow .pbtn{padding:6px 14px}
 .nm:hover b{text-decoration:underline}.cm .avb{border:0;background:none;padding:0;cursor:pointer}.linkb{border:0;background:none;color:#d81e3c;cursor:pointer;font:inherit;padding:0}
 .preview{margin-left:auto;font-size:12px;color:var(--mute);background:var(--soft);padding:3px 10px;border-radius:999px;white-space:nowrap}
@@ -880,6 +882,21 @@ async function vShare(id){const a=UPM[id];if(!a)return;let f;const ready=VBLOB[i
  if(matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:(a.up.text?a.up.text+"\n":"")+shareURL(id)});return}
   catch(e){if(e&&e.name==="AbortError")return;if(e&&e.name==="NotAllowedError"&&!ready){toast(t("vAgain"));return}}}
  const o=URL.createObjectURL(f),l=document.createElement("a");l.href=o;l.download=f.name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(o),60000);toast(t("vSaved"))}
+// 29 Dec 22:30 (Mak): «សុខា, ដារ៉ា និង ១២ នាក់ទៀត» under the buttons; a tap opens the list. Guests and older likes are only counted.
+function whoLine(id,o){if(/^by-/.test(id)||o&&o.who==="no")return "";
+ const w=COUNTS.who&&COUNTS.who[id]||{},part=(L,n,k)=>{if(!L||!L.length)return "";const mine0=ME&&L.some(x=>x[0]===ME.id),N=(mine0?[t("whoYou")]:[]).concat(L.filter(x=>!(ME&&x[0]===ME.id)).map(x=>esc(x[1]))).slice(0,2),r=Math.max(0,(n||0)-N.length);
+   return `<span class="whop">${svg(k)}<span>${N.join(r?", ":t("whoAnd"))}${r?t("whoMore")(r):""}</span></span>`},
+  h=part(w.l,lcount(id),"like")+part(w.r,COUNTS.reposts&&COUNTS.reposts[id],"rp");
+ return h?`<button class="whol" data-who="${esc(id)}" aria-haspopup="dialog">${h}</button>`:o&&o.who==="keep"?`<span class="whol"></span>`:""}
+function whoMe(id,k,v){if(!ME)return;const W=COUNTS.who=COUNTS.who||{},w=W[id]=W[id]||{};w[k]=(w[k]||[]).filter(x=>x[0]!==ME.id);if(v)w[k].unshift([ME.id,ME.name||""])}
+async function whoOpen(id,tab){let D=document.getElementById("whoD");if(!D){document.body.insertAdjacentHTML("beforeend",`<dialog id="whoD"></dialog>`);D=document.getElementById("whoD");
+   addEventListener("click",e=>{if(!D.contains(e.target))return;const b=e.target.closest("button");if(e.target===D||b&&(b.dataset.wx!==undefined||b.dataset.prof))D.close();else if(b&&b.dataset.wt){e.stopImmediatePropagation();D.draw(b.dataset.wt)}},true);   /* on the window, first: the app takes a tap on a name before the list hears it */addEventListener("popstate",()=>D.open&&D.close())}
+ let R=null;const draw=k=>{D._k=k;const L=R&&R[k],n=R?R["n_"+k]:0,more=R?Math.max(0,n-L.length):0;
+   D.innerHTML=`<div class="whoh"><div class="ftabs" role="group"><button data-wt="likes" aria-pressed="${k==="likes"}">${esc(t("like"))} ${R?R.n_likes:""}</button><button data-wt="reposts" aria-pressed="${k==="reposts"}">${esc(t("repost"))} ${R?R.n_reposts:""}</button></div><button class="whox" data-wx aria-label="${esc(t("whoClose"))}">✕</button></div>
+   <div class="whob">${!R?`<p class="empty">…</p>`:L.map(x=>`<div class="frow"><button class="avb" data-prof="${x.id}">${avatar(x)}</button><button class="nm" data-prof="${x.id}"><b>${esc(x.name)}</b>${x.username?` <span class="muted">@${esc(x.username)}</span>`:""}</button>${vbadge(x)}</div>`).join("")+(more?`<p class="empty">${esc(t("whoRest")(more))}</p>`:L.length?"":`<p class="empty">${esc(t("whoNone"))}</p>`)}</div>`};
+ D.draw=draw;draw(tab);if(!D.open)D.showModal();
+ try{R=await fetch(API+"/api/who/"+encodeURIComponent(id)).then(r=>{if(!r.ok)throw 0;return r.json()});if(!R.likes.length&&R.reposts.length&&D._k==="likes")D._k="reposts";draw(D._k)}catch(e){D.close();toast(t("cFail"))}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button[data-who]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();whoOpen(b.dataset.who,"likes")},true);
 function acts(p,o){const nc=ccount(p.id),nl=lcount(p.id),nr=COUNTS.reposts&&COUNTS.reposts[p.id]||0,lk=on(p,"like"),bm=on(p,"bm"),rp=(!!SESSION&&on(p,"rp")),so=shareFor===p.id;
  return `<div class="actw" data-aw="${esc(p.id)}"><div class="acts">
  <button class="act" data-a="reply" data-id="${p.id}" aria-label="${esc(t("reply"))}">${svg("reply")}<span>${nc?nc+" ":""}${esc(t("reply"))}</span></button>
@@ -887,10 +904,10 @@ function acts(p,o){const nc=ccount(p.id),nl=lcount(p.id),nr=COUNTS.reposts&&COUN
  <button class="act like${lk?" on":""}" data-a="like" data-id="${p.id}" aria-pressed="${lk}" aria-label="${esc(t("like"))}">${svg("like")}<span>${nl?nl+" ":""}${esc(t("like"))}</span></button>
  <button class="act bm${bm?" on":""}" data-a="bm" data-id="${p.id}" aria-pressed="${bm}" aria-label="${esc(t("save"))}">${svg("bm")}<span>${esc(t(bm?"saved1":"save"))}</span></button>
  <button class="act sh${so?" on":""}" data-a="share" data-id="${p.id}" aria-expanded="${so}" aria-label="${esc(t("share"))}">${svg("share")}<span>${esc(t("share"))}</span></button></div>
- <div class="share${so?" open":""}">${p.up&&p.up.media&&p.up.media.type==="video"?`<button data-a="vshare" data-id="${p.id}">▶ ${esc(t("shareVid"))}</button>`:""}${shareNets(p)}<button data-a="copy" data-id="${p.id}">${esc(t("copy"))}</button>${navigator.share?`<button data-a="nshare" data-id="${p.id}">${esc(t("moreShare"))}</button>`:""}</div></div>`}
-function patchAllActs(){new Set([...document.querySelectorAll(".actw")].map(el=>el.dataset.aw)).forEach(patchActs)}
+ <div class="share${so?" open":""}">${p.up&&p.up.media&&p.up.media.type==="video"?`<button data-a="vshare" data-id="${p.id}">▶ ${esc(t("shareVid"))}</button>`:""}${shareNets(p)}<button data-a="copy" data-id="${p.id}">${esc(t("copy"))}</button>${navigator.share?`<button data-a="nshare" data-id="${p.id}">${esc(t("moreShare"))}</button>`:""}</div>${whoLine(p.id,o)}</div>`}
+function patchAllActs(){new Set([...document.querySelectorAll(".actw")].map(el=>el.dataset.aw)).forEach(id=>patchActs(id))}
 // Bayon videos (13 Dec) use the same buttons with id "by-<YouTube id>": Discuss, Like, Save, Share (no Repost)
-function patchActs(id){const by=/^by-/.test(id),p=by?{id}:POSTS.find(x=>x.id===id)||UPM[id];if(!p)return;document.querySelectorAll(".actw").forEach(el=>{if(el.dataset.aw===id)el.outerHTML=acts(p,by?{noRp:1}:0)})}
+function patchActs(id,live){const by=/^by-/.test(id),p=by?{id}:POSTS.find(x=>x.id===id)||UPM[id];if(!p)return;document.querySelectorAll(".actw").forEach(el=>{if(el.dataset.aw===id)el.outerHTML=acts(p,{noRp:by?1:0,who:live||el.querySelector(".whol")?"keep":"no"})})}
 function head(p){const a=ACC[p.acc];return `<div class="meta">${PAGEINFO[p.acc]?`<button class="pgn" data-page="${p.acc}">${esc(a[lang])}</button>`:`<b>${esc(a[lang])}</b>`}<span>${a.h}</span><span>· ${p.ts?esc(ago(p.ts*1000)):p.hrs+esc(t("h"))}</span>${p.acc==="radar"?(p.crit?`<span class="badge crit" title="${esc(t("critT"))}">${ic("warn")}${esc(t("crit"))}</span>`:`<span class="badge">${p.n} ${esc(t("outlets"))}</span>`):""}${p.fresh?`<span class="newb">${ic("spark")}${esc(t("justAdded"))}</span>`:""}${(p.acc==="radar"||p.acc==="bsd")&&p.key?radarMenu(p):""}</div>`}
 // "⋯" on a radar story (Mak, 6 Dec): the editor can correct the title/summary by hand, undo it, or hide the story
 function radarMenu(p){const ed=ME&&ME.editor,edited=FLAGS[p.key]==="edited";
@@ -935,7 +952,7 @@ function threadHTML(p){const L=p[lang],a=ACC[p.acc];
 let CM={},COUNTS={likes:{},comments:{},reposts:{}},cmBusy=false,MODC=[];
 const ccount=id=>CM[id]&&!CM[id].err?CM[id].filter(c=>c.status==="public").length:(COUNTS.comments[id]||0);
 const lcount=id=>COUNTS.likes[id]||0;
-async function loadCounts(){try{const c=await api("/api/counts");COUNTS={likes:c.likes||{},comments:c.comments||{},reposts:c.reposts||{}}}catch(e){}}
+async function loadCounts(){try{const c=await api("/api/counts");COUNTS={likes:c.likes||{},comments:c.comments||{},reposts:c.reposts||{},who:c.who||{}}}catch(e){}}
 const AGOF={};   // 14 Dec: one date formatter per language (making one per post cost ~50 ms on a phone)
 function ago(at){const m=Math.max(0,Math.round((Date.now()-at)/60000));if(m<1)return t("now");if(m<60)return m+t("m");if(m<1440)return Math.round(m/60)+t("h");
  const f=AGOF[lang]||(AGOF[lang]=new Intl.DateTimeFormat(lang==="km"?"km-KH":"en-GB",{day:"numeric",month:"short"}));return f.format(new Date(at))}
@@ -1624,6 +1641,8 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-a=b
  new MutationObserver(()=>document.querySelectorAll(".bysl:not([data-io])").forEach(el=>{el.dataset.io="1";io.observe(el)})).observe(document.body,{childList:true,subtree:true})})();
 // Page traffic light (Mak, 12 Dec) — Khmer wording by Claude, Mak to check
 Object.assign(T.km,{pgCheck:"ពិនិត្យ",pgCheckT:"រង់ចាំពិនិត្យ",pgCheckNote:"ការផុស និងមតិទាំងនេះ មានពាក្យ ឬតំណភ្ជាប់ដែលត្រូវការការពិនិត្យលើកទីពីរ។ អ្នកគ្រប់គ្រងម្នាក់ផ្សេងទៀតនៃទំព័រ សម្រេចថាបង្ហាញ ឬលុប។",pgCheckNone:"គ្មានអ្វីត្រូវពិនិត្យទេ",pgShow:"បង្ហាញ",pgDel:"លុប",pgPaused:"ផ្អាក",pgStrikes:"ការព្រមាន",pgOwnCheck:"អ្នកគ្រប់គ្រងម្នាក់ផ្សេងទៀតពិនិត្យការផុសរបស់អ្នក",nPageCheck:"បានផុសអ្វីមួយ ដែលរង់ចាំអ្នកពិនិត្យ នៅលើទំព័រ",nPageRed:"ការផុសមួយនៅលើទំព័ររបស់អ្នក ត្រូវបានផ្អាកដោយស្វ័យប្រវត្តិ ហើយនិពន្ធនាយកកំពុងពិនិត្យ",nPageStrike:"និពន្ធនាយកបានលុបការផុសមួយពីទំព័ររបស់អ្នក (ការព្រមាន)",nPagePaused:"ទំព័ររបស់អ្នកត្រូវបានផ្អាក បន្ទាប់ពីការព្រមាន ៣ ដង ក្នុង ៣០ ថ្ងៃ",nPageResumed:"ទំព័ររបស់អ្នកអាចផុសវិញបានហើយ",mPgResume:"បើកវិញ"});
+Object.assign(T.en,{whoYou:"You",whoAnd:" and ",whoMore:n=>` and ${n} other${n===1?"":"s"}`,whoRest:n=>`and ${n} more, without a name`,whoNone:"No one yet",whoClose:"Close",whoNote:"Your name now shows with your likes. Tap Like again to remove it."});
+Object.assign(T.km,{whoYou:"អ្នក",whoAnd:" និង ",whoMore:n=>` និង ${n} នាក់ទៀត`,whoRest:n=>`និង ${n} នាក់ទៀត ដោយមិនបង្ហាញឈ្មោះ`,whoNone:"មិនទាន់មាននរណាទេ",whoClose:"បិទ",whoNote:"ឈ្មោះរបស់អ្នកនឹងបង្ហាញជាមួយការចូលចិត្ត។ ចុច «ចូលចិត្ត» ម្ដងទៀត ដើម្បីដកចេញ។"});
 Object.assign(T.en,{pgCheck:"Check",pgCheckT:"Waiting for a check",pgCheckNote:"These posts and comments have words or links that need a second look. Another admin of the Page decides to show or remove them.",pgCheckNone:"Nothing to check",pgShow:"Show",pgDel:"Remove",pgPaused:"Paused",pgStrikes:"Warnings",pgOwnCheck:"Another admin checks your post",nPageCheck:"posted something that waits for your check on the Page",nPageRed:"A post on your Page was frozen automatically; the editor is checking it",nPageStrike:"The editor removed a post from your Page (warning)",nPagePaused:"Your Page was paused after 3 warnings in 30 days",nPageResumed:"Your Page can post again",mPgResume:"Resume"});
 function pgQueueDlg(){const c=CMP,p=(MYPAGES||[]).find(x=>x.id===c.id);if(!p)return "";const d=c.q;
  const item=(x,what)=>`<div class="pgq"><div class="pgqwhy">${ic("warn")}${esc((x.held_why||"").replace(/^page check:\s*/,""))}</div>${what==="posts"?upHTML(x,"view"):cmHTML(x,false,true)}
@@ -2942,13 +2961,14 @@ document.addEventListener("click",e=>{
  if(d.c){comment(d.c,d.cid,d.pid);return}
  if(d.a==="rpost"){if(!ME){openComposer("signin");toast(t("repostSign"));return}
   mine[d.id]=mine[d.id]||{};const v=mine[d.id].rp=!mine[d.id].rp;save();COUNTS.reposts=COUNTS.reposts||{};
-  COUNTS.reposts[d.id]=Math.max(0,(COUNTS.reposts[d.id]||0)+(v?1:-1));patchActs(d.id);toast(t(v?"reposted":"unrepost"));
+  COUNTS.reposts[d.id]=Math.max(0,(COUNTS.reposts[d.id]||0)+(v?1:-1));patchActs(d.id);toast(t(v?"reposted":"unrepost"));whoMe(d.id,"r",v);patchActs(d.id,1);
   if(PROF&&ME&&PROF.user&&PROF.user.id===ME.id){PROF.reposts=(PROF.reposts||[]).filter(r=>r.story!==d.id);if(v)PROF.reposts.unshift({story:d.id,created:nowS()})}
   api("/api/reposts/"+encodeURIComponent(d.id),{method:"POST",body:{on:v}}).then(r=>{if(r&&typeof r.reposts==="number"){COUNTS.reposts[d.id]=r.reposts;patchActs(d.id)}}).catch(()=>{});return}
  if(d.a==="like"||d.a==="bm"){mine[d.id]=mine[d.id]||{};const v=mine[d.id][d.a]=!mine[d.id][d.a];save();
-  if(d.a==="like"){COUNTS.likes[d.id]=Math.max(0,(COUNTS.likes[d.id]||0)+(v?1:-1));api("/api/likes/"+encodeURIComponent(d.id),{method:"POST",body:{on:v}}).then(r=>{if(r&&typeof r.likes==="number"){COUNTS.likes[d.id]=r.likes;patchActs(d.id)}}).catch(()=>{})}
+  if(d.a==="like"){COUNTS.likes[d.id]=Math.max(0,(COUNTS.likes[d.id]||0)+(v?1:-1));api("/api/likes/"+encodeURIComponent(d.id),{method:"POST",body:{on:v,named:!!ME&&!/^by-/.test(d.id)}}).then(r=>{if(r&&typeof r.likes==="number"){COUNTS.likes[d.id]=r.likes;patchActs(d.id)}}).catch(()=>{})}
   if(d.a==="bm"&&view==="saved"&&!thread){render();return}
-  patchActs(d.id);if(d.a==="bm")toast(t(v?"saved1":"save"));return}
+  if(d.a==="like"&&ME&&!/^by-/.test(d.id)){whoMe(d.id,"l",v);if(v)try{if(!localStorage.getItem("kan_lknote")){localStorage.setItem("kan_lknote","1");toast(t("whoNote"),7000)}}catch(e){}}   // told once, at the first like that shows a name
+  patchActs(d.id,d.a==="like"&&!!ME);if(d.a==="bm")toast(t(v?"saved1":"save"));return}
  if(d.a==="share"){const p=POSTS.find(x=>x.id===d.id);
   const prev=shareFor;shareFor=shareFor===d.id?null:d.id;if(prev&&prev!==d.id)patchActs(prev);patchActs(d.id);if(shareFor)try{vPrep(d.id)}catch(x){}return}
  if(d.a==="wsel"&&d.id){wSel=d.id;render();const hh=document.querySelector(".whead");if(hh)hh.scrollIntoView({behavior:"smooth",block:"start"});return}

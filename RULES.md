@@ -1974,3 +1974,11 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Repost needs sign-in (5 Dec). Found 29 Dec: after signing out, old reposts still looked green («reposted») on that device. Fixed: green only while signed in.
 - Waiting for Mak's yes (his question, 22:01): which buttons need sign-in, and showing the names of people who liked or reposted. Nothing changed yet.
 - Publish only when the checks passed: run them first, read the result, then push in a separate step (29 Dec: a push went out in the same command as a failing test).
+
+### 29 Dec 2026, 22:30 — names of people who liked or reposted (Mak: "go ahead for public with your suggestions")
+- Sign-in: Discuss and Repost need it. Like, Save and Share stay open to everyone.
+- A line under the buttons: «សុខា, ដារ៉ា និង N នាក់ទៀត»; a tap opens the list (tabs Like / Repost). Names of Share are NEVER shown (sharing is often private; we cannot know it).
+- A like has a name only when it came from the app with the notice (`named: true`, table `like_names`). Older likes and guests are only counted. Never give them names later.
+- A signed-in reader is told once, at the first such like. Taking the like back removes the name; deleting the account removes all. Nothing for posts that are not public, nor banned people.
+- The line stands BELOW the buttons, so they do not move; a background refresh never adds a line. Not on Bayon videos.
+- Opportunities: `scrollbar-gutter: stable`, so the page does not move between tabs on Windows.
