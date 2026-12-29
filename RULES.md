@@ -1965,4 +1965,5 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - A NEW call is added WITHOUT `public`: it waits in the private box at the top («🔒 ថ្មី · រង់ចាំអ្នកពិនិត្យ»), for editors only, until Mak taps «ផ្សាយជាសាធារណៈ».
   Never add `public: true` to a new entry (a test stops it). Editing a waiting call does not publish it. What he hides stays hidden for readers.
 - `/opportunities.json` can be read by its address, so nothing secret goes in it. `/api/opps` gives readers only approved and hidden marks.
-- Not confirmed open = not public: Reverse Innovation (Techo) waits in the box, because its page does not say that cohort 6 takes applications.
+- Mak checked the first cards himself before this (Reverse Innovation too), so his «ok» publishes them. When a later check finds a doubt (Techo: the page does not say
+  that cohort 6 takes applications), say it on the card and tell Mak; do not overrule his mark.
