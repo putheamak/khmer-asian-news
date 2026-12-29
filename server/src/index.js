@@ -350,6 +350,10 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
     const r = await env.DB.prepare("SELECT place, state FROM trip_marks").all();
     return json({ marks: Object.fromEntries(r.results.map((x) => [x.place, x.state])) }, 200, { "Cache-Control": "max-age=30" });
   }
+  if (m === "GET" && p === "/api/opps") {                      // 29 Dec (Mak): Opportunities is public. Only what he approved or hid; a new call that waits is never named here
+    const r = await env.DB.prepare("SELECT m.pub, m.state, m.sum_km, m.sum_en, t.title_km FROM pub_marks m LEFT JOIN pub_titles t ON t.pub = m.pub WHERE m.pub LIKE 'opp-%' AND m.state IN ('ok', 'hide')").all();
+    return json({ marks: r.results.map((x) => (x.state === "ok" ? x : { pub: x.pub, state: "hide" })) }, 200, { "Cache-Control": "max-age=30" });
+  }
   const me = await currentUser(req, env);
   if (m === "GET" && p === "/api/deals") return dealsList(url, env, me);   // 21 Dec: deals test page
   if (m === "POST" && (mm = p.match(/^\/api\/deals\/(\d{1,9})\/tap$/))) return dealTap(req, env, +mm[1]);   // 24 Dec

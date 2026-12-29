@@ -1092,6 +1092,17 @@ test("25 Dec (Mak): Cambodia Publications — editors only; corrections, checked
   assert.equal((await api("/api/pubs/" + id, { method: "POST", token: reader, body: { state: "ok", title_km: "x" } })).status, 403);
 });
 
+test("29 Dec (Mak): Opportunities is public — readers get only approved and hidden marks; a waiting call is never named", async () => {
+  const ed = await signIn(1001, "Mak"), id = `opp-test-${run}`, list = async () => (await api("/api/opps")).data.marks.filter((x) => x.pub.startsWith(id));
+  const put = (i, body) => api("/api/pubs/" + i, { method: "POST", token: ed, body });
+  await put(id + "-a", { state: "draft", sum_km: "សម្ងាត់។" }); assert.deepEqual(await list(), []);
+  await put(id + "-a", { state: "ok", sum_km: "បើក។", title_km: "ចំណងជើង" }); let m = await list();
+  assert.equal(m.length, 1); assert.equal(m[0].sum_km, "បើក។"); assert.equal(m[0].title_km, "ចំណងជើង");
+  await put(id + "-a", { state: "hide", sum_km: "បើក។" }); m = await list(); assert.deepEqual(m, [{ pub: id + "-a", state: "hide" }]);
+  assert.ok((await api("/api/opps")).data.marks.every((x) => x.pub.startsWith("opp-")));      // nothing of the private Publications
+  assert.equal((await api("/api/opps", { method: "POST", body: { state: "ok" } })).status >= 400, true);
+});
+
 test("22 Dec (Mak): «សួរតាព្រហ្ម» — editors only for now; answers only from the library, with sources; unanswered questions are listed", async (t) => {
   if (!process.env.FAKE_GEMINI) return t.skip("needs the stand-in Gemini (tools/local/fakegem.py) and ASK_SITE in .dev.vars");
   const ed = await signIn(1001, "Mak"), reader = await signIn(876000 + run, "Reader");
