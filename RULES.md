@@ -1940,7 +1940,7 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 ### 29 Dec 2026, 16:44 — the second 10 publications checked by Mak
 - `ok: "2026-12-29"` on them: 20 of 192 are checked. His Khmer: a survey is «ការអង្កេតនេះ», a guide «អត្ថបទនេះ», never «វា»; «ប៉ាន់ប្រមាណថា»; resilient = «ធន់ម៉ាំ»; generative AI = «បញ្ញាសប្បនិម្មិត (AI)». Use these words in new summaries.
 
-### 29 Dec 2026, 17:39 — traffic fines checked by Mak; the 125 cc question is OPEN
-- Mak approved the new text of `traffic-fine` ("Ok") → `ok: 2026-12-29`. 21 Ask answers are checked.
-- Mak says a motorbike of 125 cc or less needs "a new licence". Every source found says no: the Ministry of Public Works (cen.com.kh, 2020; Koh Santepheap), the traffic law, Article 8 new, and guides of Nov 2026. No newer rule was found.
-  Nothing about 125 cc is written in Ask until he names the new rule or confirms the old one.
+### 29 Dec 2026, 17:39 and 17:56 — traffic fines checked by Mak; 125 cc
+- Mak approved the new text of `traffic-fine` → `ok: 2026-12-29`. 21 Ask answers are checked.
+- 125 cc or less: no driving licence needed; over 125 cc: must have one (Mak confirmed at 17:56; Ministry of Public Works in cen.com.kh, 2020; traffic law, Article 8 new). In the answers `traffic-fine` and `licence`. Test: tools/ask_125.json.
+- When Mak's answer and the sources disagree: do not publish it, show him the sources, let him decide.
