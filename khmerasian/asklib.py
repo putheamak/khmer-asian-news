@@ -77,7 +77,7 @@ def run(cfg_all: dict, get=None) -> dict:
     today = datetime.now(timezone.utc).date().isoformat()
     try:
         old = {d["url"]: d for d in json.loads(OUT.read_text(encoding="utf-8")).get("docs", [])
-               if not robot_page(" ".join(d.get("chunks") or []))}
+               if d.get("kind") == "official" and not robot_page(" ".join(d.get("chunks") or []))}   # only real pages: our own answer with the same address must not replace one (29 Dec)
     except Exception:  # noqa: BLE001
         old = {}
     docs = []

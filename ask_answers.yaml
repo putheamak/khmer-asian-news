@@ -6,6 +6,7 @@
 checked: 2026-12-25
 answers:
   - topic: visa
+    ok: 2026-12-29
     url: "https://cgnanning.mfaic.gov.kh/ConsularServices"
     level: official
     km:
@@ -16,6 +17,7 @@ answers:
         រយៈពេលធ្វើ៖ ៣ ថ្ងៃធ្វើការ។ ត្រូវប្រើទិដ្ឋាការ T និង E ក្នុងរយៈពេល ៣ ខែ គិតពីថ្ងៃចេញ។
         កន្លែងស្នើសុំ៖ អនឡាញនៅ evisa.gov.kh (គេហទំព័រផ្លូវការ) ស្ថានទូត ឬស្ថានកុងស៊ុលកម្ពុជា។
         ទិដ្ឋាការ T បន្តបានតែម្តង ១ ខែ; ទិដ្ឋាការ E អាចបន្តបានយូរជាង។
+        បន្តទិដ្ឋាការ E ៣ ខែ៖ ប្រហែល ៦០ ដល់ ៧៥ ដុល្លារ តាមប្រភពផ្សេងៗ។ យើងខ្ញុំមិនទាន់ឃើញតារាងថ្លៃផ្លូវការទេ សូមសួរអគ្គនាយកដ្ឋានអន្តោប្រវេសន៍ជាមុន។
     en:
       title: "Visa for Cambodia: types, fees and length of stay"
       text: |
@@ -24,6 +26,7 @@ answers:
         Processing: 3 working days. T and E visas must be used within 3 months of the date of issue.
         Where to apply: online at evisa.gov.kh (the official site), or a Cambodian embassy or consulate.
         A T visa can be extended only once, for 1 month; an E visa can be extended for longer.
+        Extending an E visa for 3 months: about USD 60 to 75, depending on the source. We have not seen the official fee list: ask the General Department of Immigration first.
   - topic: visa-extend
     url: "https://asialongstay.com/cambodia/procedure/cambodia-long-stay-visa-options"
     level: reported
@@ -290,24 +293,36 @@ answers:
         Usual documents: passport and visa, 4x6 photo, health certificate and employment contract.
         Ministry of Labour hotline: 1297.
   - topic: traffic-fine
-    url: "https://phnompenhpost.com/national/bigger-traffic-fines-may-1"
+    checked: 2026-12-29
+    # 29 Dec 2026: from the leaflet of the National Road Safety Committee sent by Mak (Sub-decree 39 of 17 March 2020); the link = the Embassy of Japan's translation of it.
+    url: "https://www.kh.emb-japan.go.jp/itpr_ja/b_000254.html"
     level: reported
     km:
-      title: "ពិន័យចរាចរណ៍៖ មួកសុវត្ថិភាព និងទូរស័ព្ទ"
+      title: "ពិន័យចរាចរណ៍៖ មួក ទូរស័ព្ទ ល្បឿន ភ្លើងក្រហម ស្រវឹង និងគ្មានបណ្ណបើកបរ"
       text: |
-        តាមអនុក្រឹត្យដែលចាប់អនុវត្តពីថ្ងៃទី ១ ឧសភា ២០២០ (តាមសារព័ត៌មាន)៖
-        មិនពាក់មួកសុវត្ថិភាព ឬពាក់មិនត្រឹមត្រូវ (អ្នកបើក និងអ្នករួមដំណើរម៉ូតូ)៖ ៦០,០០០ រៀល។
-        និយាយទូរស័ព្ទពេលបើកបរ៖ រថយន្តធុនតូច ១២០,០០០ រៀល; ធុនធំ ២២៥,០០០ រៀល។
-        ពិន័យទាំងអស់ សម្រាប់ម៉ូតូ ចាប់ពី ៦០,០០០ ដល់ ៨០០,០០០ រៀល និងរថយន្ត ពី ៧៥,០០០ ដល់ ២,៤០០,០០០ រៀល តាមកំហុស។
-        តួលេខនេះពីឆ្នាំ ២០២០ អាចមានការផ្លាស់ប្តូរ។ សូមសុំបង្កាន់ដៃផ្លូវការ រាល់ពេលបង់ពិន័យ។
+        តាមអនុក្រឹត្យលេខ ៣៩ អនក្រ.បក ចុះថ្ងៃទី ១៧ មីនា ២០២០ (គិតជារៀល)។ «ម៉ូតូ» រួមទាំងរ៉ឺម៉ក កង់បី និងកង់បួន; «ធុនធ្ងន់» គឺលើស ៣,៥ តោន។
+        មិនពាក់មួកសុវត្ថិភាព៖ ៦០,០០០ ក្នុងម្នាក់ៗ (អ្នកបើក អ្នករួមដំណើរ និងកុមារចាប់ពី ៣ ឆ្នាំ)។
+        មិនពាក់ខ្សែក្រវាត់៖ រថយន្ត ៧៥,០០០; ធុនធ្ងន់ ១៥០,០០០។
+        ប្រើទូរស័ព្ទពេលបើកបរ ដោយគ្មានឧបករណ៍ភ្ជាប់៖ ម៉ូតូ ៨០,០០០; រថយន្ត ១២០,០០០; ធុនធ្ងន់ ២២៥,០០០។
+        បំពានភ្លើងក្រហម ឬបើកខុសទិស៖ ម៉ូតូ ១០០,០០០; រថយន្ត ១៥០,០០០; ធុនធ្ងន់ ៣០០,០០០។
+        លើសល្បឿន ១–១៩ គ.ម/ម៉៖ ម៉ូតូ ៦០,០០០; រថយន្ត ១២០,០០០; ធុនធ្ងន់ ២២៥,០០០។ លើស ៣០–៣៩ គ.ម/ម៉៖ ម៉ូតូ ១០០,០០០; រថយន្ត ១៨០,០០០; ធុនធ្ងន់ ៣៧៥,០០០។
+        គ្មានបណ្ណបើកបរ ឬគ្មានផ្លាកលេខ៖ ម៉ូតូ ១២០,០០០; រថយន្ត ១,២០០,០០០; ធុនធ្ងន់ ២,៤០០,០០០។
+        ស្រវឹង ០,២៥–០,៣៩ មីលីក្រាមក្នុងមួយលីត្រខ្យល់៖ ម៉ូតូ ២៥០,០០០; រថយន្ត ៤០០,០០០; ធុនធ្ងន់ ៨០០,០០០។ ចាប់ពី ០,៤០៖ ម៉ូតូ ១,០០០,០០០; រថយន្ត ២,០០០,០០០; ធុនធ្ងន់ ៤,០០០,០០០ ហើយមិនឱ្យបើកបរបន្តទេ។
+        បង់ក្នុងរយៈពេល ១៥ ថ្ងៃធ្វើការ។ លើស ១៥ ថ្ងៃ ឡើងទ្វេដង; លើស ៣០ ថ្ងៃ បីដង; លើស ៦០ ថ្ងៃ បញ្ជូនទៅតុលាការ។ សូមសុំបង្កាន់ដៃផ្លូវការ។
+        ការពិន័យត្រូវបានផ្អាកពីខែមីនា ២០២៦ ហើយអនុវត្តឡើងវិញពីថ្ងៃទី ១ កញ្ញា ២០២៦ (តាមសារព័ត៌មាន)។
     en:
-      title: "Traffic fines in Cambodia: helmet and phone"
+      title: "Traffic fines in Cambodia: helmet, phone, speed, red light, alcohol, no licence"
       text: |
-        Under the sub-decree in force since 1 May 2020 (as reported in the press):
-        No helmet, or worn wrongly (motorbike driver and passenger): KHR 60,000.
-        Using a phone while driving: light vehicle KHR 120,000; heavy vehicle KHR 225,000.
-        All fines run from KHR 60,000 to 800,000 for motorbikes and from KHR 75,000 to 2,400,000 for cars, depending on the offence.
-        These figures date from 2020 and may have changed. Always ask for an official receipt.
+        Under Sub-decree No. 39 of 17 March 2020 (in riel). "Motorbike" includes trailers (remork), three- and four-wheelers; "heavy" means over 3.5 tonnes.
+        No helmet: 60,000 for each person (driver, passenger, and children from age 3).
+        No seat belt: car 75,000; heavy 150,000.
+        Using a phone while driving without a hands-free device: motorbike 80,000; car 120,000; heavy 225,000.
+        Red light or wrong direction: motorbike 100,000; car 150,000; heavy 300,000.
+        Speeding by 1-19 km/h: motorbike 60,000; car 120,000; heavy 225,000. By 30-39 km/h: motorbike 100,000; car 180,000; heavy 375,000.
+        No driving licence or no number plate: motorbike 120,000; car 1,200,000; heavy 2,400,000.
+        Alcohol 0.25-0.39 mg per litre of breath: motorbike 250,000; car 400,000; heavy 800,000. From 0.40: motorbike 1,000,000; car 2,000,000; heavy 4,000,000, and you may not drive on.
+        Pay within 15 working days. After 15 days the fine doubles; after 30 days it is three times; after 60 days the case goes to court. Ask for an official receipt.
+        Fines were suspended from March 2026 and started again on 1 September 2026 (as reported in the press).
   - topic: land
     ok: 2026-12-28
     url: "https://www.dfdl.com/insights/legal-and-tax-updates/good-news-additional-real-estate-services-now-go-online-in-phnom-penh/"
@@ -329,6 +344,7 @@ answers:
         In Phnom Penh some services are online: cadastral.mlmupc.gov.kh.
         Foreigners cannot own land. Speak to a lawyer or notary before paying for land.
   - topic: tax
+    ok: 2026-12-29
     url: "https://www.tax.gov.kh/en/"
     level: official
     km:
@@ -347,6 +363,7 @@ answers:
         General Department of Taxation: 1277 or 023 266 668.
   # ---- 25 Dec 23:50 (Mak: "all other … legally required for national and foreigners living in Cambodia")
   - topic: business-duties
+    ok: 2026-12-29
     url: "https://www.khmersme.gov.kh/en/laws-and-regulations/business-licenses/"
     level: official
     km:
@@ -370,6 +387,7 @@ answers:
         The patent tax certificate is renewed every year. Some businesses need another licence (factory, tourism, health, online selling).
         Hotlines: Commerce 1266; Taxation 1277; Labour 1297; Industry 1265.
   - topic: business-licence
+    ok: 2026-12-29
     url: "https://www.khmersme.gov.kh/en/laws-and-regulations/business-licenses/"
     level: official
     km:
@@ -393,6 +411,7 @@ answers:
         Pharmacy, clinic, health business: Ministry of Health. Shop signs need a sign board permit.
         Hotlines: factory and handicraft (MISTI) 1265; selling online (Commerce) 1266; general KhmerSME 061 989 860.
   - topic: patent-tax
+    ok: 2026-12-29
     url: "https://www.crowe.com/kh/insights/patent-tax-in-cambodia"
     level: reported
     km:
@@ -401,6 +420,7 @@ answers:
         បង់រៀងរាល់ឆ្នាំ ត្រឹមថ្ងៃទី ៣១ មីនា សម្រាប់មុខរបរនីមួយៗ។
         អ្នកជាប់ពន្ធតូច ៤០០,០០០ រៀល; មធ្យម ១,២០០,០០០ រៀល; ធំ ៣,០០០,០០០ រៀល ឬ ៥,០០០,០០០ រៀល បើផលរបរលើស ១០ ពាន់លានរៀល។
         បើមានសាខា ឃ្លាំង ឬរោងចក្រ ក្នុងរាជធានី ខេត្តផ្សេងគ្នា ត្រូវបង់ដាច់ដោយឡែកតាមទីតាំងនីមួយៗ; ក្នុងខេត្តតែមួយ បង់តែម្តង។
+        អាជីវកម្មតូច ឬមធ្យម ដែលស្ម័គ្រចិត្តមកចុះបញ្ជីពន្ធដារ ក្នុងឆ្នាំ ២០២៤ ២០២៥ ឬ ២០២៦ ត្រូវបានលើកលែងពន្ធប៉ាតង់ ២ ឆ្នាំ (តាមសារព័ត៌មាន ខែមករា ២០២៦)។ បើចុះបញ្ជីនៅឆ្នាំ ២០២៧ សូមសួរ ១២៧៧ ថានៅមានការលើកលែងឬទេ។
         បង់នៅអគ្គនាយកដ្ឋានពន្ធដារ ឬសាខាពន្ធដារ។ សាកសួរ ១២៧៧។
     en:
       title: "Patent tax: how much a year and the deadline"
@@ -408,27 +428,32 @@ answers:
         Paid every year by 31 March, for each business activity.
         Small taxpayer KHR 400,000; medium KHR 1,200,000; large KHR 3,000,000, or KHR 5,000,000 if turnover is over KHR 10 billion.
         Branches, warehouses or factories in different provinces each pay separately; in the same province you pay once.
+        Small or medium businesses that register for tax by their own choice in 2024, 2025 or 2026 pay no patent tax for 2 years (as reported in the press, January 2026). For a registration in 2027, ask 1277 whether this still applies.
         Pay at the General Department of Taxation or a tax branch. Questions: 1277.
   - topic: salary-tax
+    ok: 2026-12-29
     url: "https://taxsummaries.pwc.com/cambodia/individual/taxes-on-personal-income"
     level: reported
     km:
       title: "ពន្ធលើប្រាក់បៀវត្ស៖ អត្រាសម្រាប់និវាសនជន និងជនបរទេស"
       text: |
-        និវាសនជន (គិតលើប្រាក់ខែ)៖ រហូតដល់ ១,៥០០,០០០ រៀល ០%; ពីលើនោះដល់ ២,០០០,០០០ រៀល ៥%; ដល់ ៨,៥០០,០០០ រៀល ១០%; ដល់ ១២,៥០០,០០០ រៀល ១៥%; លើសនេះ ២០%។
+        និវាសនជន (គិតលើប្រាក់ខែ)៖ រហូតដល់ ១,៥០០,០០០ រៀល ០%; ១,៥០០,០០១ រៀល ដល់ ២,០០០,០០០ រៀល ៥%; ២,០០០,០០១ រៀល ដល់ ៨,៥០០,០០០ រៀល ១០%; ៨,៥០០,០០១ រៀល ដល់ ១២,៥០០,០០០ រៀល ១៥%; ចាប់ពី ១២,៥០០,០០១ រៀលឡើងទៅ ២០%។
         អត្រាខ្ពស់គិតតែលើផ្នែកដែលលើស។
+        បន្ធូរបន្ថយសម្រាប់និវាសនជន៖ ដក ១៥០,០០០ រៀលក្នុងមួយខែ ពីប្រាក់ខែមុនគិតពន្ធ សម្រាប់ប្តី ឬប្រពន្ធដែលនៅផ្ទះមិនធ្វើការ និងសម្រាប់កូនក្នុងបន្ទុកម្នាក់ៗ (អាយុក្រោម ១៤ ឆ្នាំ ឬក្រោម ២៥ ឆ្នាំ បើរៀនពេញម៉ោង)។ បើប្តីប្រពន្ធធ្វើការទាំងពីរ មានតែម្នាក់ទេដែលអាចដកសម្រាប់កូន។
         អ្នកមិនមែននិវាសនជន៖ ២០% ថេរ លើប្រាក់បៀវត្សដែលមានប្រភពនៅកម្ពុជា។
         ជនបរទេសដែលរស់នៅកម្ពុជា ជាទូទៅលើស ១៨២ ថ្ងៃ ក្នុងរយៈពេល ១២ ខែ ចាត់ទុកជានិវាសនជន។
         និយោជកកាត់ពន្ធ និងបង់ជូនរដ្ឋជារៀងរាល់ខែ។ សាកសួរ ១២៧៧។
     en:
       title: "Salary tax in Cambodia: rates for residents and foreigners"
       text: |
-        Residents (monthly salary): up to KHR 1,500,000, 0%; above that to KHR 2,000,000, 5%; to KHR 8,500,000, 10%; to KHR 12,500,000, 15%; above, 20%.
+        Residents (monthly salary): up to KHR 1,500,000, 0%; KHR 1,500,001 to 2,000,000, 5%; KHR 2,000,001 to 8,500,000, 10%; KHR 8,500,001 to 12,500,000, 15%; from KHR 12,500,001, 20%.
         A higher rate applies only to the part above the limit.
+        Relief for residents: KHR 150,000 a month is taken off the salary before tax for a husband or wife who stays at home and does not work, and for each dependent child (under 14, or under 25 if a full-time student). If both parents work, only one of them can claim for the children.
         Non-residents: a flat 20% on salary earned in Cambodia.
         A foreigner is normally a resident after more than 182 days in Cambodia within 12 months.
         The employer takes the tax from the salary and pays it every month. Questions: 1277.
   - topic: employer
+    ok: 2026-12-29
     url: "https://www.kaohooninternational.com/aseanupdates/595924"
     level: reported
     km:
@@ -437,15 +462,16 @@ answers:
         ចុះបញ្ជីសហគ្រាសនៅ ប.ស.ស. ក្នុងរយៈពេល ៣០ ថ្ងៃ គិតពីថ្ងៃបើក ឬជួលបុគ្គលិក; សាខានីមួយៗក៏ត្រូវចុះបញ្ជី។ ចុះបញ្ជីបុគ្គលិកថ្មី ក្នុងរយៈពេល ៣ ថ្ងៃ (ប្រកាសលេខ ២៧៤/២៦ ថ្ងៃទី ៦ វិច្ឆិកា ២០២៦)។
         វិធានថ្មីនេះ រួមបញ្ចូលអ្នកបម្រើការងារតាមផ្ទះផងដែរ។
         បើមិនបានចុះបញ្ជី និយោជកត្រូវចេញថ្លៃព្យាបាល និងប្រាក់បំណាច់ខ្លួនឯង ពេលបុគ្គលិកគ្រោះថ្នាក់ការងារ។
-        ប្រកាសបើកសហគ្រាស និងបញ្ជីបើកប្រាក់ខែ៖ ក្រសួងការងារ lacms.mlvt.gov.kh។ សាកសួរ ១២៩៧។
+        ប្រកាសបើកសហគ្រាស និងបញ្ជីបើកប្រាក់ខែ៖ ក្រសួងការងារ lacms.mlvt.gov.kh។ សាកសួរព័ត៌មានលម្អិត ១២៩៧។
     en:
       title: "Hiring staff: the employer's duties to NSSF and the Ministry of Labour"
       text: |
         Register the business with NSSF within 30 days of opening or hiring; each branch too. Register a new worker within 3 days (Prakas 274/26 of 6 November 2026).
         The new rule also covers domestic workers.
         If a worker is not registered, the employer must pay the medical costs and allowances after a work accident.
-        Declaration of opening and payroll book: Ministry of Labour, lacms.mlvt.gov.kh. Questions: 1297.
+        Declaration of opening and payroll book: Ministry of Labour, lacms.mlvt.gov.kh. More details: 1297.
   - topic: labour
+    ok: 2026-12-29
     url: "https://kpmg.com/kh/en/insights/2026/11/New-Minimum-Wage-for-2027.html"
     level: reported
     km:
@@ -546,6 +572,7 @@ answers:
         Documents: the landlord's ID card or passport, and the foreigner's passport page and visa page.
         Important: if you are not registered, or the address is wrong, your visa extension may have problems. Check with your landlord before you extend.
   - topic: construction
+    ok: 2026-12-29
     url: "https://construction-property.com/?p=30364"
     level: reported
     km:

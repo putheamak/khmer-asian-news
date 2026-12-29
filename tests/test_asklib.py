@@ -53,3 +53,17 @@ def test_prepared_answers_are_complete():
         k, e = (set(re.findall(r"\d{1,3}(?:,\d{3})+", a[x]["text"].translate(km))) for x in ("km", "en"))
         assert k == e, (a["topic"], k ^ e)
         assert len(a["km"]["text"]) < 1750 and len(a["en"]["text"]) < 1750          # one piece reaches Gemini whole
+
+
+def test_a_site_that_is_down_keeps_its_own_page(tmp_path, monkeypatch):
+    """29 Dec: tax.gov.kh was down and our prepared answer with the same address took the place of the office's page."""
+    import json
+    out = tmp_path / "lib.json"
+    u = "https://www.tax.gov.kh/en/"
+    out.write_text(json.dumps({"docs": [{"name": "Tax office", "url": u, "lang": "en", "kind": "official", "chunks": ["office page"]},
+                                        {"name": "Our answer", "url": u, "lang": "en", "kind": "note", "chunks": ["our answer"]}]}))
+    monkeypatch.setattr(asklib, "OUT", out)
+    def down(url):
+        raise OSError("down")
+    docs = asklib.run({"ask": {"sources": [{"url": u}]}}, get=down)["docs"]
+    assert [d["name"] for d in docs] == ["Tax office"]
