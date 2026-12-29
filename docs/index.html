@@ -1861,7 +1861,7 @@ let MERETRY=null;
 async function loadMe(){let gone=false;try{const u=(await api("/api/me")).user;ME=u||null;gone=!u}catch(e){if(e&&(e.status===401||e.status===403))gone=true,ME=null;
   else if(SESSION&&!TEST){clearTimeout(MERETRY);MERETRY=setTimeout(()=>loadMe().then(()=>{if(ME){patchAllActs();render()}}),15000)}}
  FOLLOW=new Set((ME&&ME.following)||[]);FOLLOWP=new Set((ME&&ME.following_pages)||[]);setTimeout(paintBell,0);if(ME&&ME.editor)setTimeout(loadModCounts,1500);else MCNT=null;
- if(gone&&!TEST&&SESSION){SESSION=null;try{localStorage.removeItem("kan_session");localStorage.removeItem("kan_snap")}catch(e){}}}
+ if(gone&&!TEST&&SESSION){SESSION=null;try{localStorage.removeItem("kan_session");localStorage.removeItem("kan_snap")}catch(e){}patchAllActs()}}
 async function loadFeed(){try{takeFeed(await api("/api/feed"))}catch(e){UPOSTS=[];UCUR=null}}
 async function loadMod(){if(ME&&MYPAGES===null)loadMyPages();   // «Post as» needs my Pages (Part 2)
  if(!(ME&&ME.editor))return;loadModCounts();loadModPages();try{const r=await api("/api/mod");MODQ=r.posts||[];MODC=r.comments||[]}catch(e){MODQ=[];MODC=[]}}
@@ -2516,7 +2516,7 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],
   try{await api("/api/me/badge",{method:"POST",body:{kind:CMP.bk,about,proof}});CMP=null;drawComposer();toast(t("bdgSent"))}catch(err){CMP.busy=false;drawComposer();toast(err.message)}return}
  if(d.a==="delacct"){e.stopImmediatePropagation();CMP={kind:"delacct"};drawComposer();return}
  if(d.a==="delgo"){e.stopImmediatePropagation();const v=((document.getElementById("dConf")||{}).value||"").trim();if(v!=="លុប"&&v.toUpperCase()!=="DELETE"){toast(t("delType"));return}
-  CMP.busy=true;drawComposer();try{await api("/api/me",{method:"DELETE",body:{confirm:"DELETE"}});CMP=null;drawComposer();ME=null;SESSION=null;try{localStorage.removeItem("kan_session");localStorage.removeItem("kan_snap")}catch(x){}
+  CMP.busy=true;drawComposer();try{await api("/api/me",{method:"DELETE",body:{confirm:"DELETE"}});CMP=null;drawComposer();ME=null;SESSION=null;try{localStorage.removeItem("kan_session");localStorage.removeItem("kan_snap")}catch(x){}patchAllActs();
    UPOSTS=UPOSTS.filter(p=>!(p.user&&PROF&&PROF.user&&p.user.id===PROF.user.id));view="home";PROF=null;render();scrollTo(0,0);toast(t("delDone"))}catch(err){CMP.busy=false;drawComposer();toast(err.message)}return}
  if(d.a==="adultgo"){e.stopImmediatePropagation();if(!(document.getElementById("aOk")||{}).checked){toast(t("adultNeed"));return}
   try{await api("/api/me/adult",{method:"POST",body:{adult:true}});ME.adult=true;const next=CMP.next;CMP=next||null;drawComposer()}catch(err){toast(err.message)}return}
@@ -2560,7 +2560,7 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],
  if(d.a==="pcopy"){e.stopImmediatePropagation();const u=shareURL("u"+d.id);try{navigator.clipboard.writeText(u).then(()=>toast(t("copied")))}catch(x){toast(u)}closeMenus();return}
  if(d.a==="testsign"){const r=await api("/api/auth/test",{method:"POST",body:{name:lang==="km"?"អ្នកសាកល្បង":"Test reader"}});ME=r.user;if(CMP&&CMP.kind==="signin")CMP=null;drawComposer();if(!ME.setup)askSetup();else if(AFTER_SIGN==="mypage"){AFTER_SIGN=null;goMyPage();return}render();return}
  if(d.a==="signin"){e.stopImmediatePropagation();openComposer("signin");return}
- if(d.a==="logout"){await api("/api/logout",{method:"POST"}).catch(()=>{});SESSION=null;ME=null;try{localStorage.removeItem("kan_session");localStorage.removeItem("kan_snap")}catch(err){}view="home";render();return}
+ if(d.a==="logout"){await api("/api/logout",{method:"POST"}).catch(()=>{});SESSION=null;ME=null;try{localStorage.removeItem("kan_session");localStorage.removeItem("kan_snap")}catch(err){}view="home";render();patchAllActs();return}
  if(d.a==="embed"){e.stopImmediatePropagation();loadEmbed(el,d.id);return}
  if(d.htag){e.stopImmediatePropagation();q="#"+d.htag;const qi=document.getElementById("q");if(qi)qi.value=q;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();{const rs=document.getElementById("rsearch");if(rs)rs.classList.add("open")}view="home";feed="latest";thread=null;topicF=null;render();scrollTo(0,0);return}
  if(d.page){e.stopImmediatePropagation();openPage(d.page);return}

@@ -1973,3 +1973,4 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - «ឱកាស / Opportunities» stands right under «បណ្ណាល័យបាយ័ន» in the computer menu; on a phone it is first under «ច្រើនទៀត» (Bayon is in the bottom bar).
 - Repost needs sign-in (5 Dec). Found 29 Dec: after signing out, old reposts still looked green («reposted») on that device. Fixed: green only while signed in.
 - Waiting for Mak's yes (his question, 22:01): which buttons need sign-in, and showing the names of people who liked or reposted. Nothing changed yet.
+- Publish only when the checks passed: run them first, read the result, then push in a separate step (29 Dec: a push went out in the same command as a failing test).

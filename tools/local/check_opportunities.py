@@ -62,6 +62,7 @@ with sync_playwright() as p:
     g, e = page(None, path="/opportunities/#scholarships", now="2027-01-11T15:01:00+07:00"); chk("11 Jan 15:01: JDS gone by itself", g.locator("#opp-jds-2027").count() == 0)
     # 29 Dec 22:01 (Mak): after signing out, an old repost must not look like «reposted»
     g, e = page(reader, path="/", now=None); i = g.locator("[data-a=rpost]").first.get_attribute("data-id"); q = f"[data-a=rpost][data-id='{i}']"; g.locator(q).first.click(); g.wait_for_timeout(600)
-    was = g.locator(q).first.get_attribute("aria-pressed"); g.evaluate("SESSION=null;ME=null;render()"); g.wait_for_timeout(400); chk("signed out: repost no longer green", was == "true" and g.locator(q).first.get_attribute("aria-pressed") == "false")
+    if g.locator(q).first.get_attribute("aria-pressed") == "false": g.locator(q).first.click(); g.wait_for_timeout(600)      # reposted in an earlier test
+    was = g.locator(q).first.get_attribute("aria-pressed"); g.evaluate("(()=>{const b=document.createElement('button');b.dataset.a='logout';(document.querySelector('[data-pg]')||document.getElementById('col')).append(b);b.click()})()"); g.wait_for_timeout(1200); chk("really signed out", g.evaluate("localStorage.getItem('kan_session')===null")); now2 = g.locator(q).first.get_attribute("aria-pressed"); chk("signed out: repost no longer green", was == "true" and now2 == "false", f"{was} -> {now2}")
     b.close()
 print("ALL PASS" if not fails else f"{len(fails)} FAILED: {fails}"); sys.exit(bool(fails))
