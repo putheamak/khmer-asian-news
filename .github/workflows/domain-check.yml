@@ -22,6 +22,7 @@ jobs:
           done
           # ASKLIB (29 Dec): how many answers of Ask are checked on the live site, and the live traffic-fine text
           curl -s -A 'Mozilla/5.0' "https://taprom.com/ask-library.json?x=$RANDOM" | python3 -c 'import json,sys;d=json.load(sys.stdin)["docs"];print("ASKLIB checked",sorted({x["topic"] for x in d if x.get("topic") and x["kind"]=="note"}),"| draft",sorted({x["topic"] for x in d if x.get("topic") and x["kind"]=="draft"}),"|",[x["chunks"][0][:70] for x in d if x.get("topic")=="traffic-fine"])'
+          curl -s -A 'Mozilla/5.0' "https://taprom.com/publications.json?x=$RANDOM" | python3 -c 'import json,sys;d=json.load(sys.stdin)["items"];o=[x for x in d if x.get("ok")];print("PUBS",len(d),"checked",len(o),"|",[x["title_km"][:60] for x in o if x["ok"]==max(y["ok"] for y in o)])'
           # STORY (29 Dec): the live words of one story, to prove a correction
           [ -n "$STORY" ] && curl -s -A 'Mozilla/5.0' "https://taprom.com/radar-new.json?x=$RANDOM" | python3 -c 'import json,os,sys;[print("STORY",x["title_km"],"|",x["brief_km"][:120],"|",x["brief_en"][:110]) for x in json.load(sys.stdin)["stories"] if x["key"]==os.environ["STORY"]]'
           for ua in "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131 Mobile Safari/537.36" \

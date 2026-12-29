@@ -1937,3 +1937,5 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - A government site that is down keeps its own saved page even when one of our answers has the same address (tests/test_asklib.py).
 - Exam: `tools/ask_pages20.json` (17) and `tools/ask_fines.json` (6).
 
+### 29 Dec 2026, 16:44 — the second 10 publications checked by Mak
+- `ok: "2026-12-29"` on them: 20 of 192 are checked. His Khmer: a survey is «ការអង្កេតនេះ», a guide «អត្ថបទនេះ», never «វា»; «ប៉ាន់ប្រមាណថា»; resilient = «ធន់ម៉ាំ»; generative AI = «បញ្ញាសប្បនិម្មិត (AI)». Use these words in new summaries.
