@@ -18,7 +18,9 @@ srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8000), functools.partial(Q, 
 fails = []
 def chk(label, ok, extra=""):
     print(("PASS " if ok else "FAIL ") + label + (f"  {extra}" if extra else "")); ok or fails.append(label)
-J = json.load(open(DOCS + "/opportunities.json")); FUND = [x for x in J["items"] if x["tab"] == "fund"]; STUDY = [x for x in J["items"] if x["tab"] == "study"]
+J = json.load(open(DOCS + "/opportunities.json")); J["items"].append({**J["items"][0], "id": "opp-test-new", "title": "Test call", "title_km": "សាកល្បង"}); J["items"][-1].pop("public", None)      # a new call that waits
+J["items"][-1].pop("closes", None); J["items"][-1]["always"] = True
+FUND = [x for x in J["items"] if x["tab"] == "fund"]; STUDY = [x for x in J["items"] if x["tab"] == "study"]
 NOW = "2026-12-30T09:00:00+07:00"      # the test always runs on this day
 with sync_playwright() as p:
     b = p.chromium.launch()
@@ -28,6 +30,7 @@ with sync_playwright() as p:
         def route(r):
             u = r.request.url
             if u.startswith(LIVE): return r.fulfill(response=r.fetch(url=LOCAL + u[len(LIVE):]))
+            if "/opportunities.json" in u: return r.fulfill(json=J)
             return r.continue_() if u.startswith("http://localhost:8000") else r.abort()
         pg.route("**/*", route)
         if token: pg.add_init_script(f"try{{localStorage.setItem('kan_session',{json.dumps(token)})}}catch(e){{}}")
@@ -44,7 +47,7 @@ with sync_playwright() as p:
         r.click("a[href='#scholarships']"); r.wait_for_timeout(200); chk(f"{w}: reader, scholarships", r.locator("article").count() == len(PUB(STUDY)))
         r.click("a[href='#jobs']"); r.wait_for_timeout(200); chk(f"{w}: reader, jobs; no sideways scroll; no error", r.locator("article").count() == 1 + len(J["jobs"]["links"]) and one and r.evaluate("document.documentElement.scrollWidth<=innerWidth") and not e, str(e))
         g, e = page(ed, w, h); chk(f"{w}: editor, private box with the new calls first", g.locator(".pend article").count() == len(NEW) and g.locator("main>article").count() == len(PUB(FUND)) and g.evaluate("document.documentElement.scrollWidth<=innerWidth") and not e, str(e)); g.screenshot(path=f"/tmp/opp-{w}-editor.png")
-        g, e = page(ed, w, h, "/"); g.wait_for_timeout(1500); chk(f"{w}: editor main page: 3 + the waiting line", g.locator(".oppr").count() == 4 and g.locator(".oppw").count() == 1 and g.evaluate("document.documentElement.scrollWidth<=innerWidth") and not e, str(e)); g.screenshot(path=f"/tmp/opp-{w}-home.png")
+        g, e = page(ed, w, h, "/"); g.wait_for_timeout(1500); chk(f"{w}: editor main page: 3 + the waiting line", g.locator(".oppr").count() == 3 + 1 and g.locator(".oppw").count() == 1 and g.evaluate("document.documentElement.scrollWidth<=innerWidth") and not e, str(e)); g.screenshot(path=f"/tmp/opp-{w}-home.png")
     n = NEW[0]["id"]; g, e = page(ed, path="/opportunities/"); c = g.locator("#" + n)
     c.locator("[data-a=edit]").click(); c.locator("[name=tk]").fill("ចំណងជើងថ្មី"); c.locator("[type=submit]").click(); g.wait_for_timeout(600)
     r, _ = page(None); chk("editing a new call does not publish it", g.locator(".pend #" + n).count() == 1 and r.locator("#" + n).count() == 0)

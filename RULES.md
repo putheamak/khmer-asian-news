@@ -1965,5 +1965,6 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - A NEW call is added WITHOUT `public`: it waits in the private box at the top («🔒 ថ្មី · រង់ចាំអ្នកពិនិត្យ»), for editors only, until Mak taps «ផ្សាយជាសាធារណៈ».
   Never add `public: true` to a new entry (a test stops it). Editing a waiting call does not publish it. What he hides stays hidden for readers.
 - `/opportunities.json` can be read by its address, so nothing secret goes in it. `/api/opps` gives readers only approved and hidden marks.
-- Mak checked the first cards himself before this (Reverse Innovation too), so his «ok» publishes them. When a later check finds a doubt (Techo: the page does not say
-  that cohort 6 takes applications), say it on the card and tell Mak; do not overrule his mark.
+- 29 Dec 21:47 (Mak): Reverse Innovation closed on 30 June 2026: removed. A call whose page does not clearly say «open now» with a date is not listed, not even with a warning.
+- FID: projects in Cambodia can apply (low- and middle-income countries; organisations, not individuals).
+- 29 Dec 21:47 (Mak: "please set daily to find more sources"): a daily scheduled search, instructions in `OPPORTUNITIES-DAILY.md`. Everything it finds waits in his private box.
