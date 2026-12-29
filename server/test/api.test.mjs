@@ -1092,6 +1092,25 @@ test("25 Dec (Mak): Cambodia Publications — editors only; corrections, checked
   assert.equal((await api("/api/pubs/" + id, { method: "POST", token: reader, body: { state: "ok", title_km: "x" } })).status, 403);
 });
 
+test("29 Dec (Mak): names of people who liked or reposted — only new likes that carry the notice; guests and old likes only counted", async () => {
+  const a = await signIn(871000 + run, "Sokha"), b = await signIn(872000 + run, "Dara"), st = `rwho${run}`;
+  const like = (token, body, s = st) => api(`/api/likes/${s}`, { method: "POST", token, body }), who = async (s = st) => (await api(`/api/who/${s}`)).data;
+  await like(undefined, { on: true }); await like(a, { on: true });                       // a guest, and an older app without the notice
+  let w = await who(); assert.equal(w.n_likes, 2); assert.deepEqual(w.likes, []);
+  await like(a, { on: true, named: true }); await like(b, { on: true, named: true }); w = await who();
+  assert.equal(w.n_likes, 3); assert.deepEqual(w.likes.map((x) => x.name).sort(), ["Dara", "Sokha"]);
+  assert.deepEqual(Object.keys(w.likes[0]).sort(), ["badge", "id", "name", "photo", "username"]);      // nothing else about a person
+  await like(undefined, { on: true, named: true }); assert.equal((await who()).likes.length, 2);          // a guest never gets a name
+  await like(a, { on: false }); w = await who(); assert.deepEqual(w.likes.map((x) => x.name), ["Dara"]);  // taken back = name gone
+  await api(`/api/reposts/${st}`, { method: "POST", token: a, body: { on: true } }); assert.deepEqual((await who()).reposts.map((x) => x.name), ["Sokha"]);
+  const c = (await api("/api/counts")).data.who[st]; assert.equal(c.l[0][1], "Dara"); assert.equal(c.r[0][1], "Sokha");
+  // a post that is not public yet: no names
+  const post = (await api("/api/posts", { method: "POST", token: a, body: { kind: "post", text: `សួស្តី who ${run}`, adult: true } })).data.post;
+  if (post && post.status !== "public") { await like(b, { on: true, named: true }, "u" + post.id); assert.deepEqual((await who("u" + post.id)).likes, []); assert.equal((await api("/api/counts")).data.who["u" + post.id], undefined); }
+  // the account is deleted: its names go too
+  assert.equal((await api("/api/me", { method: "DELETE", token: b, body: { confirm: "DELETE" } })).status, 200); assert.deepEqual((await who()).likes, []);
+});
+
 test("29 Dec (Mak): Opportunities is public — readers get only approved and hidden marks; a waiting call is never named", async () => {
   const ed = await signIn(1001, "Mak"), id = `opp-test-${run}`, list = async () => (await api("/api/opps")).data.marks.filter((x) => x.pub.startsWith(id));
   const put = (i, body) => api("/api/pubs/" + i, { method: "POST", token: ed, body });

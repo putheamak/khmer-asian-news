@@ -102,6 +102,14 @@ CREATE TABLE IF NOT EXISTS reposts (
   created    INTEGER NOT NULL,
   PRIMARY KEY (story, user_id)
 );
+-- 29 Dec 2026 (Mak): names of people who liked. ONLY likes sent by an app that tells the reader so (`named`); older likes stay without a name.
+CREATE TABLE IF NOT EXISTS like_names (
+  story      TEXT NOT NULL,
+  user_id    INTEGER NOT NULL,
+  created    INTEGER NOT NULL,
+  PRIMARY KEY (story, user_id)
+);
+CREATE INDEX IF NOT EXISTS like_names_user ON like_names (user_id);
 CREATE INDEX IF NOT EXISTS reposts_user ON reposts (user_id, created);
 
 -- A reader's own profile page, set up once after the first sign-in (a row here = set up done).

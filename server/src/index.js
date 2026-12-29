@@ -338,6 +338,7 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   if (m === "GET" && p === "/api/announcements") return announcements(env);
   if (m === "GET" && p === "/api/story-flags") return storyFlags(env);
   if (m === "GET" && p === "/api/counts") return counts(env);
+  if (m === "GET" && (mm0 = p.match(/^\/api\/who\/([\w-]{1,48})$/))) return whoList(env, mm0[1]);   // 29 Dec: names of likes and reposts
   if (m === "GET" && p === "/api/li") return linkedinInfo(url.searchParams.get("url"), ctx);   // LinkedIn post: its parts, for the height (23 Dec)
   if (m === "GET" && p === "/api/tt") return tiktokInfo(url.searchParams.get("url"), ctx);   // TikTok picture + title (13 Dec)
   if (m === "GET" && p === "/api/fb") return facebookVideoInfo(url.searchParams.get("url"), ctx, fetch, url.searchParams.get("fresh") === "1");   // Facebook video picture + title (14 Dec)
@@ -1795,22 +1796,42 @@ async function repost(req, env, me, story) {
 // ---------- likes and counts ----------
 async function like(req, env, me, story) {
   if (me && me.banned) throw fail("this account cannot like", 403);       // 16 Dec (audit)
-  const { on } = await req.json().catch(() => ({}));
+  const { on, named } = await req.json().catch(() => ({}));
   const who = await readerId(req, env, me);
-  if (on === false) await env.DB.prepare("DELETE FROM likes WHERE story = ? AND who = ?").bind(story, who).run();
-  else {
+  if (on === false) {
+    await env.DB.prepare("DELETE FROM likes WHERE story = ? AND who = ?").bind(story, who).run();
+    if (me) await env.DB.prepare("DELETE FROM like_names WHERE story = ? AND user_id = ?").bind(story, me.id).run();
+  } else {
     const ins = await env.DB.prepare("INSERT OR IGNORE INTO likes (story, who, created) VALUES (?, ?, ?)").bind(story, who, now()).run();
+    // 29 Dec (Mak): the name shows only when the app that sent the like has the notice (`named`)
+    if (me && named === true) await env.DB.prepare("INSERT OR IGNORE INTO like_names (story, user_id, created) VALUES (?, ?, ?)").bind(story, me.id, now()).run();
     if (me && ins.meta.changes) await notifyOwner(env, story, "like", me.id);
   }
   const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM likes WHERE story = ?").bind(story).first();
   return json({ likes: r.n });
 }
+// 29 Dec (Mak): who liked and who reposted. Never for a post that is not public, never a banned person.
+const WHO_OK = "u.banned = 0 AND (x.story NOT GLOB 'u[0-9]*' OR EXISTS (SELECT 1 FROM posts p WHERE p.id = CAST(substr(x.story, 2) AS INTEGER) AND p.status = 'public'))";
+async function whoList(env, story) {
+  const list = async (table) => (await env.DB.prepare(`SELECT u.id, u.name, u.username, u.photo, bd.kind AS badge FROM ${table} x JOIN users u ON u.id = x.user_id
+      LEFT JOIN badges bd ON bd.user_id = u.id WHERE x.story = ? AND ${WHO_OK} ORDER BY x.created DESC LIMIT 100`).bind(story).all()).results;
+  const n = async (table) => (await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${table} WHERE story = ?`).bind(story).first()).n;
+  const [likes, reposts, nl, nr] = await Promise.all([list("like_names"), list("reposts"), n("likes"), n("reposts")]);
+  return json({ likes, reposts, n_likes: nl, n_reposts: nr }, 200, { "Cache-Control": "no-store" });
+}
 async function counts(env) {
   const l = await env.DB.prepare("SELECT story, COUNT(*) AS n FROM likes GROUP BY story").all();
   const c = await env.DB.prepare("SELECT story, COUNT(*) AS n FROM comments WHERE status = 'public' GROUP BY story").all();
   const r = await env.DB.prepare("SELECT story, COUNT(*) AS n FROM reposts GROUP BY story").all();
+  // the two newest names of each story of the last 30 days: { story: { l: [[id, name]], r: [[id, name]] } }
+  const who = {}, top = async (table, k) => {
+    const { results } = await env.DB.prepare(`SELECT story, id, name FROM (SELECT x.story, u.id, u.name, ROW_NUMBER() OVER (PARTITION BY x.story ORDER BY x.created DESC, u.id DESC) AS rn
+        FROM ${table} x JOIN users u ON u.id = x.user_id WHERE x.created > ? AND ${WHO_OK}) WHERE rn <= 2 ORDER BY rn`).bind(now() - 30 * 86400).all();
+    for (const x of results) ((who[x.story] = who[x.story] || {})[k] = who[x.story][k] || []).push([x.id, x.name]);
+  };
+  await Promise.all([top("like_names", "l"), top("reposts", "r")]);
   return json({ likes: Object.fromEntries(l.results.map((r) => [r.story, r.n])), comments: Object.fromEntries(c.results.map((r) => [r.story, r.n])),
-    reposts: Object.fromEntries(r.results.map((x) => [x.story, x.n])) },
+    reposts: Object.fromEntries(r.results.map((x) => [x.story, x.n])), who },
     200, { "Cache-Control": "max-age=20" });
 }
 
@@ -1923,6 +1944,7 @@ async function deleteMe(req, env, me) {
     db.prepare(`DELETE FROM reports WHERE post_id IN (${posts}) OR user_id = ?1`).bind(uid),
     db.prepare(`DELETE FROM post_edits WHERE post_id IN (${posts})`).bind(uid),
     db.prepare(`DELETE FROM reposts WHERE user_id = ?1 OR story IN (SELECT 'u' || id FROM posts WHERE user_id = ?1)`).bind(uid),
+    db.prepare(`DELETE FROM like_names WHERE user_id = ?1 OR story IN (SELECT 'u' || id FROM posts WHERE user_id = ?1)`).bind(uid),
     db.prepare(`DELETE FROM likes WHERE who = ?1 OR story IN (SELECT 'u' || id FROM posts WHERE user_id = ?2)`).bind("u" + uid, uid),
     db.prepare("DELETE FROM comment_reports WHERE user_id = ?1 OR comment_id IN (SELECT id FROM comments WHERE user_id = ?1)").bind(uid),
     db.prepare("DELETE FROM comments WHERE user_id = ?1 OR story IN (SELECT 'u' || id FROM posts WHERE user_id = ?1)").bind(uid),
