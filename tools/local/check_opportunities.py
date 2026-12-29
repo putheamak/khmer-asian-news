@@ -1,4 +1,4 @@
-"""29 Dec (Mak): «ឱកាស / Opportunities» — editors only; three tabs, closing dates, edit/hide, the main-page box, the menus. Needs tools/local/start_server.sh. Run: python3 tools/local/check_opportunities.py docs"""
+"""29 Dec (Mak): «ឱកាស / Opportunities» — public; new calls wait in a private box; three tabs, closing dates, edit/hide, the main-page box, the menus. Needs tools/local/start_server.sh. Run: python3 tools/local/check_opportunities.py docs"""
 import sys, threading, http.server, functools, json, hashlib, hmac, time, urllib.request
 from playwright.sync_api import sync_playwright
 DOCS = sys.argv[1]; LOCAL = "http://localhost:8787"; LIVE = "https://khmerasian-api.putheamak.workers.dev"
@@ -32,27 +32,27 @@ with sync_playwright() as p:
         pg.route("**/*", route)
         if token: pg.add_init_script(f"try{{localStorage.setItem('kan_session',{json.dumps(token)})}}catch(e){{}}")
         pg.goto("http://localhost:8000" + path, wait_until="load"); pg.wait_for_timeout(1800); return pg, errs
-    a, e0 = page(None); chk("signed out: sign-in message, no list", "ចូលគណនី" in a.inner_text("main") and a.locator("article").count() == 0 and a.locator("#tabs").is_hidden())
-    r, e1 = page(reader); chk("reader: private, no list", "ឯកជន" in r.inner_text("main") and r.locator("article").count() == 0)
-    m, e2 = page(reader, path="/"); chk("reader main page: no box, no link", m.locator(".oppb").count() == 0 and m.locator("a[href^='/opportunities']").count() == 0)
-    for x in J["items"]: call("/api/pubs/" + x["id"], {"state": "draft"}, ed)
+    PUB = lambda L: [x for x in L if x.get("public")]; NEW = [x for x in J["items"] if not x.get("public")]
+    mark = lambda i, st: call("/api/pubs/" + i, {"state": st, "title_km": None}, ed)
+    for x in J["items"]: mark(x["id"], "draft")
+    for who, tok in (("signed out", None), ("reader", reader), ("old sign-in", "bad.token")):
+        a, e = page(tok); chk(f"{who}: the public calls, no private box, no editor buttons", a.locator("article").count() == len(PUB(FUND)) and a.locator(".pend,.ed").count() == 0 and "រង់ចាំពិនិត្យ" not in a.inner_text("main") and not e, str(e))
+    a, e = page(None, path="/"); a.wait_for_timeout(1500); chk("signed out, main page: box with 3, no waiting line", a.locator(".oppr").count() == 3 and a.locator(".oppw").count() == 0 and not e, str(e)); a.screenshot(path="/tmp/opp-reader-home.png")
+    a.click("[data-a=bmore]"); chk("signed out: link in the phone menu", a.locator("#bmore a[href='/opportunities/']").is_visible())
     for w, h in ((360, 800), (820, 1180), (1440, 900)):
-        g, e = page(ed, w, h); chk(f"{w}: funding first, all open calls", g.locator("article").count() == len(FUND), g.inner_text("#cnt"))
-        ok = lambda: g.evaluate("document.documentElement.scrollWidth<=innerWidth"); one = ok(); g.screenshot(path=f"/tmp/opp-{w}-fund.png", full_page=True)
-        g.click("a[href='#scholarships']"); g.wait_for_timeout(200); chk(f"{w}: scholarships", g.locator("article").count() == len(STUDY)); g.screenshot(path=f"/tmp/opp-{w}-study.png")
-        g.click("a[href='#jobs']"); g.wait_for_timeout(200); chk(f"{w}: jobs = guide + links, no search", g.locator("article").count() == 1 + len(J["jobs"]["links"]) and g.locator("#q").is_hidden()); g.screenshot(path=f"/tmp/opp-{w}-jobs.png", full_page=True)
-        chk(f"{w}: no sideways scroll, no error", one and ok() and not e, str(e))
-        g, e = page(ed, w, h, "/"); g.wait_for_timeout(1500); chk(f"{w}: main page box has 3, soonest first", g.locator(".oppr").count() == 3 and "opp-us-susi" in g.locator(".oppr").first.get_attribute("href"), str(e)); chk(f"{w}: main page not wider", g.evaluate("document.documentElement.scrollWidth<=innerWidth")); g.screenshot(path=f"/tmp/opp-{w}-home.png")
-        if w == 360: g.click("[data-a=bmore]"); chk("phone: link in the «more» menu", g.locator("#bmore a[href='/opportunities/']").is_visible())
-        elif w == 1440: chk("computer: link in the menu", g.locator("#navItems a[href='/opportunities/']").is_visible())
-    g, e = page(ed, path="/opportunities/#opp-us-ugrad-2027"); chk("a link to one card opens its tab", g.locator("article.tg").get_attribute("id") == "opp-us-ugrad-2027" and g.locator("#tabs a[aria-current]").get_attribute("href") == "#scholarships")
-    c = g.locator("#opp-us-ugrad-2027"); c.locator("[data-a=edit]").click(); c.locator("[name=tk]").fill("ចំណងជើងថ្មី"); c.locator("[type=submit]").click(); g.wait_for_timeout(600)
-    chk("edit: new title, checked", "ចំណងជើងថ្មី" in c.inner_text() and "ពិនិត្យដោយនិពន្ធនាយក" in c.inner_text())
-    g.locator("#opp-us-susi-2027 [data-a=hide]").click(); g.wait_for_timeout(600); g.click("[data-l=en]"); chk("English", "days left" in g.inner_text("main"))
-    g2, e = page(ed, path="/"); g2.wait_for_timeout(1500); chk("a hidden call leaves the main-page box", g2.locator(".oppr").count() == 3 and g2.locator(".oppr[href*=susi]").count() == 0)
-    call("/api/pubs/opp-us-susi-2027", {"state": "draft"}, ed)
-    g, e = page(ed, path="/opportunities/#scholarships", now="2027-01-11T14:59:00+07:00"); chk("11 Jan 14:59: JDS still there, closes today", "បិទថ្ងៃនេះ" in g.locator("#opp-jds-2027").inner_text() and g.locator("#opp-us-susi-2027").count() == 0)
-    g, e = page(ed, path="/opportunities/#scholarships", now="2027-01-11T15:01:00+07:00"); chk("11 Jan 15:01: JDS gone by itself", g.locator("#opp-jds-2027").count() == 0)
-    g, e = page(ed, path="/opportunities/", now="2027-03-02T09:00:00+07:00"); chk("March: only the calls without a date stay", g.locator("article").count() == sum(not x.get("closes") for x in FUND))
+        r, e = page(None, w, h); one = r.evaluate("document.documentElement.scrollWidth<=innerWidth"); r.screenshot(path=f"/tmp/opp-{w}-reader.png")
+        r.click("a[href='#scholarships']"); r.wait_for_timeout(200); chk(f"{w}: reader, scholarships", r.locator("article").count() == len(PUB(STUDY)))
+        r.click("a[href='#jobs']"); r.wait_for_timeout(200); chk(f"{w}: reader, jobs; no sideways scroll; no error", r.locator("article").count() == 1 + len(J["jobs"]["links"]) and one and r.evaluate("document.documentElement.scrollWidth<=innerWidth") and not e, str(e))
+        g, e = page(ed, w, h); chk(f"{w}: editor, private box with the new calls first", g.locator(".pend article").count() == len(NEW) and g.locator("main>article").count() == len(PUB(FUND)) and g.evaluate("document.documentElement.scrollWidth<=innerWidth") and not e, str(e)); g.screenshot(path=f"/tmp/opp-{w}-editor.png")
+        g, e = page(ed, w, h, "/"); g.wait_for_timeout(1500); chk(f"{w}: editor main page: 3 + the waiting line", g.locator(".oppr").count() == 4 and g.locator(".oppw").count() == 1 and g.evaluate("document.documentElement.scrollWidth<=innerWidth") and not e, str(e)); g.screenshot(path=f"/tmp/opp-{w}-home.png")
+    n = NEW[0]["id"]; g, e = page(ed, path="/opportunities/"); c = g.locator("#" + n)
+    c.locator("[data-a=edit]").click(); c.locator("[name=tk]").fill("ចំណងជើងថ្មី"); c.locator("[type=submit]").click(); g.wait_for_timeout(600)
+    r, _ = page(None); chk("editing a new call does not publish it", g.locator(".pend #" + n).count() == 1 and r.locator("#" + n).count() == 0)
+    c.locator("[data-a=ok]").click(); g.wait_for_timeout(600); r, _ = page(None); chk("«publish»: readers see it, with his title", g.locator(".pend").count() == 0 and "ចំណងជើងថ្មី" in r.locator("#" + n).inner_text())
+    g.locator("#" + n + " [data-a=hide]").click(); g.wait_for_timeout(600); r, _ = page(None); chk("hidden: gone for readers", r.locator("#" + n).count() == 0 and g.locator("#" + n + ".hid").count() == 1); mark(n, "draft")
+    mark("opp-us-susi-2027", "hide"); r, _ = page(None, path="/"); r.wait_for_timeout(1500); chk("a hidden public call leaves the box", r.locator(".oppr").count() == 3 and r.locator(".oppr[href*=susi]").count() == 0); mark("opp-us-susi-2027", "draft")
+    g, e = page(None, path="/opportunities/#opp-us-ugrad-2027"); chk("a link to one card opens its tab", g.locator("article.tg").get_attribute("id") == "opp-us-ugrad-2027"); g.click("[data-l=en]"); chk("English", "days left" in g.inner_text("main") and "never asks for money" in g.inner_text("main"))
+    g, e = page(None, path="/opportunities/#scholarships", now="2027-01-11T14:59:00+07:00"); chk("11 Jan 14:59: JDS still there", "បិទថ្ងៃនេះ" in g.locator("#opp-jds-2027").inner_text())
+    g, e = page(None, path="/opportunities/#scholarships", now="2027-01-11T15:01:00+07:00"); chk("11 Jan 15:01: JDS gone by itself", g.locator("#opp-jds-2027").count() == 0)
     b.close()
 print("ALL PASS" if not fails else f"{len(fails)} FAILED: {fails}"); sys.exit(bool(fails))

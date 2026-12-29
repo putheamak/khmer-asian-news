@@ -1959,3 +1959,10 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Jobs: links to trusted places and the fake-job guide only. No jobs abroad for now; nothing from Telegram or Facebook groups; no claim of "all jobs".
 - Main page: a small box with the 3 calls closing first (editors only while private). Never in the news feed.
 - Later, only if Mak asks: employers post jobs from their own approved Page.
+
+### 29 Dec 2026, 21:29 — Opportunities is PUBLIC (Mak: "let's go the Opportunities public now. For new trending, please keep in private box until I check first prior public")
+- The page, the menu link and the main-page box are for everyone. `noindex` stays: all of taprom.com is hidden from Google until Mak says so.
+- A NEW call is added WITHOUT `public`: it waits in the private box at the top («🔒 ថ្មី · រង់ចាំអ្នកពិនិត្យ»), for editors only, until Mak taps «ផ្សាយជាសាធារណៈ».
+  Never add `public: true` to a new entry (a test stops it). Editing a waiting call does not publish it. What he hides stays hidden for readers.
+- `/opportunities.json` can be read by its address, so nothing secret goes in it. `/api/opps` gives readers only approved and hidden marks.
+- Not confirmed open = not public: Reverse Innovation (Techo) waits in the box, because its page does not say that cohort 6 takes applications.

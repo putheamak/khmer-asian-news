@@ -33,7 +33,14 @@ def test_the_same_figures_in_both_languages():
             assert nums(p[k + "_km"]) == nums(p[k + "_en"]), (p["id"], k)
 
 
-def test_no_jobs_abroad_and_the_page_is_private():
+def test_a_new_call_waits_for_mak():
+    """Only calls Mak opened himself carry `public`; every later entry has no such field and waits in the private box."""
+    first = {"opp-unops-umci3-2027", "opp-us-cpaig-2027", "opp-viethope-lmna-2027", "opp-fid-open", "opp-us-susi-2027", "opp-us-ugrad-2027",
+             "opp-jds-2027", "opp-hungary-2027", "opp-cks-fellowship-2027", "opp-australia-awards-2028"}      # 29 Dec 2026, 21:29
+    assert {p["id"] for p in D["items"] if "public" in p} <= first
+
+
+def test_links_and_hidden_from_google():
     assert all(l["url"].startswith("https://") for l in D["jobs"]["links"])
     s = Path("docs/opportunities/index.html").read_text(encoding="utf-8")
-    assert "noindex" in s and "if(!me.editor)return" in s
+    assert "noindex" in s and 'ED?"/api/pubs":"/api/opps"' in s
