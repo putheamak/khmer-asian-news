@@ -2019,3 +2019,9 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - 30 Dec 16:10 (Mak: "please do so"): Terms and Privacy pages now have the rules for documents, in Khmer and English, marked «កំពុងសាកល្បង / in testing». Take those words out when documents open.
   They promise: closed at the first report; refused files deleted at once; never posted = deleted after about 1 day; post deleted = file gone within about 1 hour; scanned on a GitHub server. Keep the code true to this.
 - A paid job is not a funding call. Jobs abroad, or jobs open only to people living in another country, are never listed in Opportunities (Mak's example 30 Dec: a reporter's job in the U.S.).
+
+### 30 Dec 2026, 16:34 — messages stay longer; PDF window explains itself (Mak: his 2 test PDFs "could not work", messages "too fast")
+- Messages (toast) stay 4 to 14 seconds, by length; a tap closes, a finger or mouse keeps them. Never shorter. The same on Phsar, Opportunities and Publications.
+- What stops a reader from posting (wrong file, missing tick, refused) stays WRITTEN in the window, not only in a passing message.
+- Cause of his failed test: no Page was allowed, so the PDF button was hidden and nothing said why. A feature that needs a step first must show the button and ask for that step there.
+  Now: a PDF chosen with either button asks «which Page?» and the editor allows the Page with one tap. Live states: workflow "Posts check" (DOCSTATE, DOCFILE, PAGEROLE).

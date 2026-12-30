@@ -156,7 +156,7 @@ function draw(){if(!D)return;const words=WORDS();
  $("topics").innerHTML=c("tp","",topic,t("all"),base.length)+Object.keys(D.topics).map(k=>c("tp",k,topic,D.topics[k][lang],base.filter(p=>p.topic===k).length)).join("");
  $("levels").innerHTML=c("lv","",level,t("any"),base.length)+["official","institution","peer"].map(k=>c("lv",k,level,t(k),base.filter(p=>p.level===k).length)).join("");
  $("cnt").textContent=t("n")(L.length);const rest=L.length-SHOW;$("list").innerHTML=L.slice(0,SHOW).map(card).join("")+(rest>0?`<button class="btn" type="button" id="more" style="justify-content:center">${t("more")(rest)}</button>`:"")||`<p class="msg">${t("none")}</p>`}
-function toast(m){const e=$("toast");e.textContent=m;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2200)}
+function toast(m){const e=$("toast");e.textContent=m;e.hidden=false;clearTimeout(toast.t);e.onclick=()=>e.hidden=true;toast.t=setTimeout(()=>e.hidden=true,Math.min(14000,Math.max(4000,2500+m.length*85)))}
 async function copy(s,m){try{await navigator.clipboard.writeText(s);toast(m)}catch(e){prompt(m,s)}}
 async function mark(id,o){const k=mk({id}),b={state:o.state||k.state,sum_km:"sum_km" in o?o.sum_km:k.sum_km||null,sum_en:"sum_en" in o?o.sum_en:k.sum_en||null,title_km:"title_km" in o?o.title_km:k.title_km||null};
  try{await api("/api/pubs/"+id,{method:"POST",body:b});M[id]=b;EDIT="";const y=scrollY;draw();scrollTo(0,y);toast(o.state==="hide"?t("hid"):t("saved"))}catch(e){toast(t("err"))}}
