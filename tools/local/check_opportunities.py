@@ -54,7 +54,7 @@ with sync_playwright() as p:
     n = NEW[0]["id"]; g, e = page(ed, path="/opportunities/"); c = g.locator("#" + n)
     c.locator("[data-a=edit]").click(); c.locator("[name=tk]").fill("ចំណងជើងថ្មី"); c.locator("[type=submit]").click(); g.wait_for_timeout(600)
     r, _ = page(None); chk("editing a new call does not publish it", g.locator(".pend #" + n).count() == 1 and r.locator("#" + n).count() == 0)
-    c.locator("[data-a=ok]").click(); g.wait_for_timeout(600); r, _ = page(None); chk("«publish»: readers see it, with his title", g.locator(".pend").count() == 0 and "ចំណងជើងថ្មី" in r.locator("#" + n).inner_text())
+    c.locator("[data-a=ok]").click(); g.wait_for_timeout(600); r, _ = page(None); chk("«publish»: readers see it, with his title", g.locator(".pend #" + n).count() == 0 and "ចំណងជើងថ្មី" in r.locator("#" + n).inner_text())
     g.locator("#" + n + " [data-a=hide]").click(); g.wait_for_timeout(600); r, _ = page(None); chk("hidden: gone for readers", r.locator("#" + n).count() == 0 and g.locator("#" + n + ".hid").count() == 1); mark(n, "draft")
     mark("opp-us-susi-2027", "hide"); r, _ = page(None, path="/"); r.wait_for_timeout(1500); chk("a hidden public call leaves the box", r.locator(".oppr").count() == 4 and r.locator(".oppr[href*=susi]").count() == 0); mark("opp-us-susi-2027", "draft")
     g, e = page(None, path="/opportunities/#opp-us-ugrad-2027"); chk("a link to one card opens its tab", g.locator("article.tg").get_attribute("id") == "opp-us-ugrad-2027"); g.click("[data-l=en]"); chk("English", "days left" in g.inner_text("main") and "never asks for money" in g.inner_text("main"))

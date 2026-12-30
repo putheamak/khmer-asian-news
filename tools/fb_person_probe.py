@@ -11,12 +11,18 @@ for _ in range(5):
     before = f"?before={d['posts'][-1]['created']}&bid={d['posts'][-1]['id']}"
 fb = [p for p in F if p.get("platform") == "facebook"]
 print("POSTS", len(F), "facebook", len(fb), "| Metuk:", [(p["id"], p["link"]) for p in F if "Metuk" in (p.get("text") or "")])
-for p in [x for x in fb if not re.search(r"/reel/|/videos?/|fb\.watch|/watch", x["link"])][:40]:
-    try:
-        h = get("https://www.facebook.com/plugins/post.php?show_text=true&width=500&href=" + urllib.parse.quote(p["link"], safe=""))
-        t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(script|style).*?</\1>", "", h))))
-        who = re.findall(r'<a[^>]+href="https://www\.facebook\.com/([^"?/]+)[^"]*"[^>]*>(?:<span[^>]*>)?([^<]{3,60})<', h)
-        print("FBP", p["id"], "gone" if "no longer available" in h else "shown", "| names", list(dict.fromkeys(w[1] for w in who))[:4], "|", t[:170])
-    except Exception as e: print("FBP", p["id"], "ERR", e)
+from playwright.sync_api import sync_playwright
+with sync_playwright() as pw:
+    b = pw.chromium.launch(); pg = b.new_page(viewport={"width": 520, "height": 900}); os.makedirs("fbp", exist_ok=True)
+    for p in [x for x in fb if not re.search(r"/reel/|/videos?/|fb\.watch|/watch", x["link"])][:24]:
+        try:
+            pg.goto("https://www.facebook.com/plugins/post.php?show_text=true&width=500&href=" + urllib.parse.quote(p["link"], safe=""), wait_until="load", timeout=30000); pg.wait_for_timeout(1500)
+            t = re.sub(r"\s+", " ", pg.inner_text("body")); names = pg.locator("a[href*='facebook.com']").evaluate_all("l=>[...new Set(l.filter(x=>x.innerText.trim().length>2&&x.innerText.length<50).map(x=>x.innerText.trim()))].slice(0,5)")
+            print("FBP", p["id"], p["link"][24:75], "| height", pg.evaluate("document.body.scrollHeight"), "| imgs", pg.locator("img").count(), "|", names, "|", t[:200])
+        except Exception as e: print("FBP", p["id"], "ERR", str(e)[:120])
+    b.close()
 for u in [x for x in os.environ.get("WORDS", "").split(",") if x]:
     print("CARD", subprocess.run(["node", "--input-type=module", "-e", f'import {{linkCard}} from "./server/src/linkcard.js"; console.log(JSON.stringify(await linkCard({json.dumps(u.strip())})))'], capture_output=True, text=True, timeout=60).stdout.strip()[:420], "|", u)
+    try:
+        r = urllib.request.urlopen(urllib.request.Request(u.strip(), headers={"User-Agent": UA}), timeout=25); print("HTTP", r.status, r.headers.get("Content-Type"), r.geturl()[:200])
+    except Exception as e: print("HTTP", e, u)
