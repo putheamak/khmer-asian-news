@@ -1281,6 +1281,7 @@ async function uploadsCleanup(env) {
   for (const r of results) {
     if (env.MEDIA) await env.MEDIA.delete(r.key);
     await env.DB.prepare("DELETE FROM uploads WHERE key = ? AND post_id IS NULL").bind(r.key).run();
+    if (r.key.endsWith(".pdf")) await env.DB.prepare("DELETE FROM doc_files WHERE key = ?").bind(r.key).run();
   }
   return results.length;
 }
@@ -2101,6 +2102,7 @@ async function deleteMe(req, env, me) {
     db.prepare("DELETE FROM pages WHERE owner = ? AND status IN ('pending', 'declined')").bind(uid),
     db.prepare("UPDATE pages SET owner = NULL WHERE owner = ?").bind(uid),            // live Pages with no admin: the editor holds them
     db.prepare("DELETE FROM uploads WHERE user_id = ? AND key NOT IN (SELECT logo FROM pages WHERE logo IS NOT NULL)").bind(uid),
+    db.prepare("DELETE FROM doc_files WHERE user_id = ?").bind(uid),
     db.prepare("DELETE FROM posts WHERE user_id = ?").bind(uid),
     db.prepare("DELETE FROM profiles WHERE user_id = ?").bind(uid),
     db.prepare("DELETE FROM consents WHERE user_id = ?").bind(uid),

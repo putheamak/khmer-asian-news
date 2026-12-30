@@ -1155,6 +1155,9 @@ test("30 Dec 15:47 (Mak): PDF documents only as an allowed Page; closed until ch
   await api(`/api/posts/${last.id}/report`, { method: "POST", token: other }); assert.equal(await feed(last.id), undefined); assert.match((await one(last.id)).held_why, /reported/);
   await api(`/api/mod/${last.id}`, { method: "POST", token: ed, body: { action: "approve" } }); await api(`/api/posts/${last.id}/report`, { method: "POST", token: owner }); assert.ok(await feed(last.id));
   await act(pg.id, "docs_off"); assert.equal((await up(ed, pg.id)).status, 403); await live(false);
+  // the owner deletes the account: no file and no record of a document stays
+  await act(pg.id, "docs_on"); await live(true); const k9 = (await up(ed, pg.id)).status; await live(false); assert.ok([403, 429].includes(k9));
+  assert.equal((await api("/api/me", { method: "DELETE", token: owner, body: { confirm: "DELETE" } })).status, 200); assert.equal(await open("/m/" + k1), 404); assert.equal((await job("/" + k1)).status, 404);
 });
 
 test("29 Dec (Mak): Opportunities is public — readers get only approved and hidden marks; a waiting call is never named", async () => {

@@ -2016,3 +2016,6 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - PRIVATE now (meta `docs_live` = 0): only the editor has the button; «approve» publishes nothing. To open for all, ONLY when Mak says so: POST /api/mod/docs {"live": true} as editor, take 🔒 and
   `ME.editor&&` out of the button in docs/index.html, and add documents to the terms and privacy pages first.
 - Checks: tools/local/check_docs.py, server test "30 Dec 15:47", `python3 tools/doc_check.py --rules`.
+- 30 Dec 16:10 (Mak: "please do so"): Terms and Privacy pages now have the rules for documents, in Khmer and English, marked «កំពុងសាកល្បង / in testing». Take those words out when documents open.
+  They promise: closed at the first report; refused files deleted at once; never posted = deleted after about 1 day; post deleted = file gone within about 1 hour; scanned on a GitHub server. Keep the code true to this.
+- A paid job is not a funding call. Jobs abroad, or jobs open only to people living in another country, are never listed in Opportunities (Mak's example 30 Dec: a reporter's job in the U.S.).

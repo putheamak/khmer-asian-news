@@ -2,7 +2,7 @@
 1. ClamAV, a real virus scanner. 2. The PDF itself: no scripts, no hidden files, no program start, no password, readable, 1–500 pages.
 Fail closed: if the scanner does not work, nothing is approved and the files keep waiting.
 Try one file by hand: python3 tools/doc_check.py file.pdf      Self-test of the scanner and the rules: python3 tools/doc_check.py --selftest"""
-import hashlib, hmac, io, json, os, subprocess, sys, tempfile, urllib.parse, urllib.request
+import hashlib, hmac, io, json, os, subprocess, sys, tempfile, urllib.error, urllib.parse, urllib.request
 import pikepdf
 API = os.environ.get("DOC_API", "https://taprom.com")
 BAD_KEYS = {"/JavaScript": "a script", "/JS": "a script", "/Launch": "a program start", "/EmbeddedFiles": "hidden files", "/EmbeddedFile": "hidden files", "/EF": "hidden files",
@@ -96,5 +96,7 @@ if __name__ == "__main__":
         docs = json.loads(job("GET"))["docs"]; print("WAITING", len(docs))
         if not docs: break
         for d in docs:
-            r = check(job("GET", "/" + d["key"])); print("DOC", d["key"].split("/")[1][:8], r["ok"], r.get("why", ""), r.get("pages", ""))      # no names in the public log
+            try: data = job("GET", "/" + d["key"])
+            except urllib.error.HTTPError as e: print("GONE", e.code); continue          # deleted in the meantime: the others go on
+            r = check(data); print("DOC", d["key"].split("/")[1][:8], r["ok"], r.get("why", ""), r.get("pages", ""))      # no names in the public log
             job("POST", "/" + d["key"], json.dumps(r).encode())
