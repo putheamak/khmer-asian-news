@@ -2296,11 +2296,14 @@ async function moderate(req, env, id, me) {
     await db.prepare("UPDATE users SET approved = approved + 1 WHERE id = ?").bind(p.user_id).run();
     await db.prepare("UPDATE users SET trusted = 1 WHERE id = ? AND approved >= ?").bind(p.user_id, Number(env.TRUST_AFTER || 3)).run();
   } else if (action === "remove") {
+    const rd = await docOf(env, id), wr = await db.prepare("SELECT tg_id FROM users WHERE id = ?").bind(p.user_id).first();
     await db.prepare("UPDATE posts SET status = 'removed' WHERE id = ?").bind(id).run();
     await notify(env, p.user_id, "removed", null, "u" + id, null);
-    await pageStrike(env, id);
+    // 30 Dec: a document that the check refused or did not finish (a password is no offence), or the editor's own test, is not a warning for the Page
+    if (!(rd && (rd.scan !== "ok" || isEditor(wr, env)))) await pageStrike(env, id);
     await cardsSoon(env);
   } else if (action === "ban") {
+    if (isEditor(await db.prepare("SELECT tg_id FROM users WHERE id = ?").bind(p.user_id).first(), env)) throw fail("an editor's account cannot be banned here", 409);
     await db.prepare("UPDATE posts SET status = 'removed' WHERE user_id = ?").bind(p.user_id).run();
     await db.prepare("UPDATE users SET banned = 1, trusted = 0 WHERE id = ?").bind(p.user_id).run();
     await db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(p.user_id).run();

@@ -2025,3 +2025,10 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - What stops a reader from posting (wrong file, missing tick, refused) stays WRITTEN in the window, not only in a passing message.
 - Cause of his failed test: no Page was allowed, so the PDF button was hidden and nothing said why. A feature that needs a step first must show the button and ask for that step there.
   Now: a PDF chosen with either button asks «which Page?» and the editor allows the Page with one tap. Live states: workflow "Posts check" (DOCSTATE, DOCFILE, PAGEROLE).
+
+### 30 Dec 2026, 17:00 — documents: Mak's live test worked; the review desk explains itself (Mak: "I could do nothing until it finish")
+- Proven live: normal PDF passed, password PDF refused (30 Dec, 16:48 and 16:53).
+- The desk says each state in Khmer / English, shows only buttons that work now (while checking: «ដកចេញ» only; private: «បើកអានឯកសារ», no «អនុម័ត»), and refreshes every 15 s while a check runs.
+- A file under check is never opened, not even by Mak: that is the protection.
+- Removing a document that was refused, or the editor's own test, is no warning for the Page. An editor's account cannot be banned from the review desk.
+- The job's self-test on every run: all PDF rules + the virus scanner twice (clean file, test virus). The full one: `doc_check.py --selftest`.

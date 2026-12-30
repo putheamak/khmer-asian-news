@@ -72,10 +72,11 @@ def samples() -> dict:
             "hidden file": (make(att), False), "password": (make(lambda p: None, encryption=pikepdf.Encryption(owner="a", user="b")), False), "locked": (make(lambda p: None, encryption=pikepdf.Encryption(owner="a", user="")), False),
             "dangerous link": (make(link("file:///c:/x.exe")), False), "not a PDF": (b"%PDF-1.7 nonsense", False)}
 
-def selftest(rules_only=False) -> bool:
+def selftest(rules_only=False, quick=False) -> bool:
+    """quick (every real run): all PDF rules, but the virus scanner is started only twice — a clean file and the test virus."""
     good = True
     for name, (data, want) in samples().items():
-        r = (pdf_rules if rules_only else check)(data); ok = r["ok"] is want; good &= ok; print("PASS" if ok else "FAIL", name, r)
+        r = (pdf_rules if rules_only or quick and name != "clean" else check)(data); ok = r["ok"] is want; good &= ok; print("PASS" if ok else "FAIL", name, r)
     if not rules_only:
         with tempfile.NamedTemporaryFile(suffix=".pdf") as f:      # the harmless test text that every virus scanner must report
             f.write(b"X5O!P%@AP[4\\PZX54(P^)7CC)7}$EICAR-STANDARD" + b"-ANTIVIRUS-TEST-FILE!$H+H*"); f.flush(); v = virus(f.name)
@@ -91,7 +92,7 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a and a[0] in ("--selftest", "--rules"): sys.exit(not selftest(a[0] == "--rules"))
     if a: print(check(open(a[0], "rb").read())); sys.exit()
-    if not selftest(): sys.exit("self-test failed: nothing was approved")
+    if not selftest(quick=True): sys.exit("self-test failed: nothing was approved")
     for _ in range(6):                                   # files that arrive while we work are taken too
         docs = json.loads(job("GET"))["docs"]; print("WAITING", len(docs))
         if not docs: break
