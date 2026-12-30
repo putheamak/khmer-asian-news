@@ -70,5 +70,8 @@ with sync_playwright() as p:
     g.locator("[data-a=nolink]").click(); g.wait_for_timeout(200); chk("composer: ✕ removes the card", g.inner_text("#cPrev").strip() == ""); g.fill("#cTxt", f"https://news.example.com/c{n}"); g.wait_for_timeout(1500); g.locator("[data-a=csend]").click(); g.wait_for_timeout(2500)
     q = g.locator("article.up").first; chk("composer: only a link, posted with a card", q.locator("a.lcard").get_attribute("href") == f"https://news.example.com/c{n}" and not e, str(e))
     g.locator("[data-a=newpost]").first.click(); g.fill("#cTxt", "Metuk https://www.facebook.com/someone/posts/pfbid0abc"); g.wait_for_timeout(1500); chk("composer: a Facebook address in the text is seen as Facebook", "Facebook" in g.inner_text("#cPrev"))
+    # an older post whose card is missing gets it when somebody opens the feed
+    import subprocess; subprocess.run(["npx", "wrangler", "d1", "execute", "khmerasian", "--local", "--command", f"DELETE FROM link_cards WHERE url = '{c['link']}'"], cwd=DOCS + "/../server", capture_output=True)
+    got = lambda: next(x for x in call("/api/feed")["posts"] if x["id"] == c["id"])["lc"]; gone = got(); time.sleep(62); got(); time.sleep(3); chk("a missing card comes back by itself", gone is None and bool(got()), str(gone)[:40])
     b.close()
 print("ALL PASS" if not fails else f"{len(fails)} FAILED: {fails}"); sys.exit(bool(fails))

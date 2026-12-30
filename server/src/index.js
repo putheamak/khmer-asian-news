@@ -334,7 +334,10 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   if (p === "/api/job/cards" || p.startsWith("/api/job/cards/")) return jobCards(req, env, decodeURIComponent(p.slice("/api/job/cards/".length)));
   if (m === "POST" && p === "/api/auth/telegram") return signInTelegram(req, env);
   if (m === "POST" && p === "/api/auth/sms") throw fail("SMS sign-in is not available yet; please sign in with Telegram", 501);
-  if (m === "GET" && p === "/api/feed" && !url.searchParams.get("following")) return feed(url, env);
+  if (m === "GET" && p === "/api/feed" && !url.searchParams.get("following")) {
+    if (now() - lastCards > 60) { lastCards = now(); ctx.waitUntil(cardsMissing(env).catch((e) => console.log("link cards", e))); }      // 30 Dec: a missing link card is fetched when somebody reads, not only hourly
+    return feed(url, env);
+  }
   if (m === "GET" && p === "/api/topics") return listTopics(env);
   if (m === "GET" && (mm0 = p.match(/^\/api\/posts\/(\d{1,12})$/))) return onePost(env, +mm0[1]);   // a shared link to an older post (16 Dec)
   if (m === "GET" && p === "/api/announcements") return announcements(env);
@@ -701,9 +704,10 @@ async function cardSoon(env, link, platform, ctx) {
   const job = cardOf(env, link).catch(() => null); ctx.waitUntil(job);
   await Promise.race([job, new Promise((r) => setTimeout(r, 4000))]);
 }
+let lastCards = 0;
 async function cardsMissing(env) {
   const { results } = await env.DB.prepare(`SELECT DISTINCT p.link FROM posts p LEFT JOIN link_cards lc ON lc.url = p.link WHERE p.status = 'public' AND p.platform = 'web'
-      AND (lc.url IS NULL OR (lc.ok = 0 AND lc.tries < 4) OR (lc.ok = 1 AND lc.at < ?)) ORDER BY p.id DESC LIMIT 8`).bind(now() - 30 * DAY).all();
+      AND (lc.url IS NULL OR (lc.ok = 0 AND lc.tries < 4 AND lc.at < ?1 - 600) OR (lc.ok = 1 AND lc.at < ?1 - ${30 * DAY})) ORDER BY p.id DESC LIMIT 8`).bind(now()).all();
   for (const x of results) await cardOf(env, x.link).catch(() => null);
 }
 // the post window shows the card before posting: signed-in members only, 60 new links a day each
