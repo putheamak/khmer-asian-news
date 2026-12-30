@@ -496,6 +496,9 @@ body.byxon .toast{bottom:auto;top:max(64px,calc(env(safe-area-inset-top) + 56px)
 .phos{background:var(--soft);border-radius:999px;padding:0 8px;font-size:12px}.held{font-size:13px;color:#9a5b00;margin:4px 0}
 .ecard{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:8px 0}.ehead{display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:13px}
 .ehead a{margin-left:auto;font-weight:600}
+.tl{color:var(--blue);text-decoration:none;overflow-wrap:anywhere}.tl:hover{text-decoration:underline}
+.lcard{position:relative;display:block;color:inherit;text-decoration:none}.lcard:hover .lcn{text-decoration:underline}.lcp{display:block;width:100%;aspect-ratio:1.91;object-fit:cover;background:var(--line);border-bottom:1px solid var(--line)}.lct{display:block;padding:10px 40px 12px 14px}.lch{display:block;font-size:13px;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lck{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:6px;background:#b3261e;color:#fff;font-size:12px}.lcn{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px;font-size:15.5px;line-height:1.6;overflow-wrap:anywhere}.lcd{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;font-size:14px;line-height:1.6;opacity:.8}.lca{position:absolute;right:14px;bottom:12px;color:var(--blue);font-weight:700}
+.cprev{position:relative;margin:8px 0}.cprev .lcp{max-height:180px}.cprev .cmx{z-index:2}
 .ehead .efs{all:unset;cursor:pointer;margin-left:auto;font-weight:600;color:var(--blue);padding:2px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;font-size:12.5px}
 .ehead .efs+a{margin-left:4px}
 /* TikTok (Option B, Mak 13 Dec): TikTok's own picture + ▶, the player only after a tap — same 9:16 box, never jumps */
@@ -646,6 +649,7 @@ body:has(#bmore:not([hidden])) .fab{display:none}
 @media(max-width:600px){
  .post{grid-template-columns:36px minmax(0,1fr);gap:10px;padding:12px 12px 4px}.post .av{width:36px;height:36px}
  .post .card,.post .pic,.post .ecard,.post .quote,.post .emf,.post .umedia{margin-left:-46px;width:calc(100% + 46px);max-width:none}
+ .post .meta+.ecard,.post .meta+.umedia{margin-top:24px}   /* 30 Dec: a post without words: the card starts below the profile picture */
  /* Mak, 6 Dec: the buttons span the same width as the post above, centred, and show whole words (no "ផុស…") */
  .post .acts{margin-left:-46px;width:calc(100% + 46px);justify-content:space-around}
  .post .act{padding:6px 0}.post .act span{white-space:nowrap;overflow:visible;text-overflow:clip;font-size:clamp(10px,3.4vw,12.5px)}
@@ -768,7 +772,7 @@ st_public:"បង្ហាញ",st_pending:"រង់ចាំ",st_removed:"ប�
   pSignH:"ចូលគណនី ដើម្បីផុស",pSignP:"ចូលដោយប្រើ Telegram។ គណនី Telegram ភ្ជាប់នឹងលេខទូរស័ព្ទរបស់អ្នករួចហើយ ហើយយើងខ្ញុំមិនឃើញលេខទូរស័ព្ទរបស់អ្នកទេ។",
   pTestSign:"ចូលជាអ្នកសាកល្បង",pTestNote:"របៀបសាកល្បង៖ ការផុសរក្សាទុកតែក្នុងកម្មវិធីរុករកនេះប៉ុណ្ណោះ (ម៉ាស៊ីនមេមិនទាន់ដំណើរការ)",pSms:"លេខទូរស័ព្ទ + លេខកូដ SMS (ឆាប់ៗនេះ)",
   pPost:"ផុស",pWrite:"សរសេរ",pPhos:"ផុសពីបណ្តាញសង្គម",pNewPost:"សរសេរ",pEdit:"កែសម្រួល",pEdited:"បានកែ",pSaved:"បានរក្សាទុកការកែ",pMore:"ជម្រើសផ្សេងទៀត",pNewPhos:"ផុសពីបណ្តាញសង្គម",
-  pLinkL:"បិទភ្ជាប់តំណពី Facebook, Telegram, TikTok, Instagram ឬ YouTube",pWebNote:"តំណទៅគេហទំព័រផ្សេងៗ ត្រូវរង់ចាំការពិនិត្យជានិច្ច",
+  pLinkL:"បិទភ្ជាប់តំណពី Facebook, Telegram, TikTok, YouTube… ឬតំណគេហទំព័រ ឯកសារ PDF",pWebNote:"តំណទៅគេហទំព័រផ្សេងៗ ត្រូវរង់ចាំការពិនិត្យជានិច្ច",
   pSayPh:"សរសេរពីរបីពាក្យអំពីរឿងនេះ (មិនចាំបាច់)",pWritePh:"តើមានរឿងអ្វីថ្មីនៅកន្លែងរបស់អ្នក?",
   pRuleT:"ការផុសរបស់អ្នកនឹងបង្ហាញភ្លាម លើកលែងតែមានតំណ លេខទូរស័ព្ទ ឬពាក្យនយោបាយ។",
   pRuleNew:"សមាជិកថ្មី៖ ការផុស ៣ ដំបូង បង្ហាញលើទំព័ររបស់អ្នកភ្លាម ហើយបង្ហាញលើទំព័រដើម បន្ទាប់ពីនិពន្ធនាយកពិនិត្យ។",
@@ -798,7 +802,7 @@ st_public:"shown",st_pending:"waiting",st_removed:"removed",upToDate:"You're up 
   pSignH:"Sign in to post",pSignP:"Sign in with Telegram. Your Telegram account is already tied to your phone number, and we never see your number.",
   pTestSign:"Sign in as a tester",pTestNote:"Test mode: posts are saved in this browser only (the server is not live yet)",pSms:"Phone number + SMS code (coming soon)",
   pPost:"Post",pWrite:"Write",pPhos:"ផុស from social",pNewPost:"New post",pEdit:"Edit",pEdited:"edited",pSaved:"Changes saved",pMore:"More options",pNewPhos:"ផុស from social",
-  pLinkL:"Paste a link from Facebook, Telegram, TikTok, Instagram or YouTube",pWebNote:"Links to other websites always wait for review",
+  pLinkL:"Paste a link from Facebook, Telegram, TikTok, YouTube… or a website or PDF",pWebNote:"Links to other websites always wait for review",
   pSayPh:"Say a few words about it (optional)",pWritePh:"What's new where you are?",
   pRuleT:"Your post appears at once, unless it has a link, a phone number or political words.",
   pRuleNew:"New member: your first 3 posts show on your profile at once, and on the home feed after the editor reviews them.",
@@ -960,7 +964,7 @@ function ini(u){const n=(u&&u.name)||t("someone");if(u&&u.photo)return `<img cla
  return `<span class="ini" style="background:${COLORS[((u&&u.id)||0)%COLORS.length]}" aria-hidden="true">${esc([...n][0]||"?")}</span>`}
 function cmHTML(c,isRep,mod){const held=c.status==="pending",pg=c.page;
  return `<div class="cm${isRep?" rep":""}">${pg?`<button class="avb" data-page="${pg.slug}">${pgAv(pgOf(pg),1)}</button>`:c.user&&c.user.id?`<button class="avb" data-prof="${c.user.id}">${ini(c.user)}</button>`:ini(c.user)}<div><div class="meta">${pg?`<button class="nm" data-page="${pg.slug}"><b>${esc(lang==="en"&&pg.name_en?pg.name_en:pg.name_km)}</b></button>${vbadge({badge:pg.kind})}${ME&&ME.editor?`<span class="muted small">· ${esc(c.user&&c.user.name||"")}</span>`:""}`:c.user&&c.user.id?`<button class="nm" data-prof="${c.user.id}"><b>${esc(c.user.name||t("someone"))}</b></button>`:`<b>${esc(t("someone"))}</b>`}${pg?"":vbadge(c.user)}<span>· ${esc(ago(c.created*1000))}</span>${held?`<span class="held">${esc(t("cHeld"))}</span>`:""}</div>
- <p>${esc(c.text)}</p><div class="ca">${!mod&&ME&&!held?`<button data-c="reply" data-cid="${c.id}">${esc(t("cReply"))}</button>`:""}
+ <p>${linkify(c.text)}</p><div class="ca">${!mod&&ME&&!held?`<button data-c="reply" data-cid="${c.id}">${esc(t("cReply"))}</button>`:""}
  ${ME&&!c.mine&&!mod?`<button data-c="report" data-cid="${c.id}">${esc(t("cReport"))}</button>`:""}
  ${ME&&(c.mine||ME.editor)&&!mod?`<button data-c="del" data-cid="${c.id}">${esc(t("cDelete"))}</button>`:""}
  ${mod?`<button class="ok" data-c="ok" data-cid="${c.id}">${esc(t("cApprove"))}</button><button class="rm" data-c="rm" data-cid="${c.id}">${esc(t("cRemove"))}</button>`:""}</div></div></div>`}
@@ -1301,7 +1305,7 @@ const pgMineOf=slug=>ME&&MYPAGES?MYPAGES.find(p=>p.slug===slug&&p.status==="live
 function pageHTML(){const slug=pageId,a=ACC[slug],pi=PAGEINFO[slug];if(!a||!pi)return `<p class="empty">${esc(t("none"))}</p>`;
  const ps=pagePosts(slug);
  const head=`<div class="prof">${pgAv(a)}<div><h2>${esc(a[lang])}<span class="pgchip">${esc(t("pgLabel"))}</span> ${pi.badge?vbadge({badge:pi.badge}):""}</h2><span class="muted">${esc(a.h)}</span>
-  <p class="bio">${esc(pi[lang])}</p>${pi.site?`<a class="pgsite" href="${esc(pi.site)}" target="_blank" rel="noopener">${esc(t("pgSite"))}: ${esc(pi.site.replace(/^https?:\/\//,""))} ↗</a>`:""}
+  <p class="bio">${linkify(pi[lang])}</p>${pi.site?`<a class="pgsite" href="${esc(pi.site)}" target="_blank" rel="noopener">${esc(t("pgSite"))}: ${esc(pi.site.replace(/^https?:\/\//,""))} ↗</a>`:""}
   <p class="fcount"><b>${PGC[slug]||0}</b> ${esc(t("folers"))} · <b>${ps.length+(PGPOSTS[slug]||[]).length}</b> ${esc(t("pgPosts"))}</p>
   <div class="pacts">${pageFollowBtn(slug)}${pgMineOf(slug)?`<button class="pbtn ghost" data-a="pgedit" data-id="${pgMineOf(slug).id}">${ic("edit")}${esc(t("pgEdit"))}</button>`:""}</div>${pi.own?`<p class="muted small">${esc(t("pgOwn"))}</p>`:""}${ME?"":`<p class="muted small">${esc(t("pgSignFol"))}</p>`}</div></div>`;
  const up=PGPOSTS[slug]||[];
@@ -1313,8 +1317,8 @@ Object.assign(T.en,{postAs:"Post as",cmtAs:"Comment as",asMe:"Me",pgManage:"Mana
 // ---- Bayon «បាយ័ន» (Mak, 12 Dec): video library of knowledge — YouTube's own player, loaded only when watched ----
 // Khmer wording by Claude — Mak to check
 // "Share from anywhere" (Mak, 13 Dec) — Khmer wording by Claude, Mak to check
-Object.assign(T.km,{pFbNo:"ហ្វេសប៊ុកមិនអនុញ្ញាតដល់វិដេអូនេះសម្រាប់ការបង្ហោះនៅកន្លែងនេះឡើយ។ វិដេអូទាំងឡាយគួរជាវិដេអូសាធារណៈ មិនមែនឯកជនឡើយ ឬក៏សូមជ្រើសរើសវិដេអូផ្សេង",pFbVid:"គន្លឹះ៖ ការផុស Facebook នេះមានវីដេអូ។ ដើម្បីឱ្យវីដេអូបង្ហាញធំ នៅកណ្តាល និងមានប៊ូតុងពេញអេក្រង់ សូមចម្លងតំណរបស់វីដេអូផ្ទាល់៖ នៅលើ Facebook ចុចលើវីដេអូ → ចែករំលែក → ចម្លងតំណ រួចកែការផុសរបស់អ្នក (⋯ → កែ)។",pFull:"ពេញអេក្រង់",pFullDev:"ពេញអេក្រង់ទូរស័ព្ទ",fShare:"ផុសពីគ្រប់ទីកន្លែង",pPaste:"បិទភ្ជាប់",pHowFb:"របៀបផុសពី Facebook ដោយផ្ទាល់ (ប៊ូតុង «+ ផុសទៅ តាព្រហ្ម ខ្មែរ-អាស៊ី»)",pPasteNone:"មិនទាន់មានតំណបានចម្លងនៅឡើយទេ — សូមចុច «ចម្លងតំណ» នៅលើ Facebook សិន"});
-Object.assign(T.en,{pFbNo:"Facebook does not allow this video to be shown here. Make it Public or choose another video.",pFbVid:"Tip: this Facebook post holds a video. For a big, centred video with a full-screen button, copy the video's own link: on Facebook tap the video → Share → Copy link, then edit your post (⋯ → Edit).",pFull:"Full screen",pFullDev:"Whole screen",fShare:"Share from anywhere",pPaste:"Paste",pHowFb:"How to share straight from Facebook (the \"+ Share to Khmer-Asian\" button)",pPasteNone:"No link copied yet — tap \"Copy link\" on Facebook first"});
+Object.assign(T.km,{pFbNo:"ហ្វេសប៊ុកមិនអនុញ្ញាតដល់វិដេអូនេះសម្រាប់ការបង្ហោះនៅកន្លែងនេះឡើយ។ វិដេអូទាំងឡាយគួរជាវិដេអូសាធារណៈ មិនមែនឯកជនឡើយ ឬក៏សូមជ្រើសរើសវិដេអូផ្សេង",pFbVid:"ការផុសនេះមានវីដេអូ។ បើចង់បង្ហាញពាក្យរបស់អ្នកសរសេរផង សូមទុកតំណនេះដដែល។ បើចង់បានតែវីដេអូធំ សូមប្រើតំណរបស់វីដេអូផ្ទាល់ (⋯ → កែ)។",pFull:"ពេញអេក្រង់",pFullDev:"ពេញអេក្រង់ទូរស័ព្ទ",fShare:"ផុសពីគ្រប់ទីកន្លែង",pPaste:"បិទភ្ជាប់",pHowFb:"របៀបផុសពី Facebook ដោយផ្ទាល់ (ប៊ូតុង «+ ផុសទៅ តាព្រហ្ម ខ្មែរ-អាស៊ី»)",pPasteNone:"មិនទាន់មានតំណបានចម្លងនៅឡើយទេ — សូមចុច «ចម្លងតំណ» នៅលើ Facebook សិន"});
+Object.assign(T.en,{pFbNo:"Facebook does not allow this video to be shown here. Make it Public or choose another video.",pFbVid:"This post holds a video. To show the writer’s words too, keep this link. For the big video only, use the video’s own link (⋯ → Edit).",pFull:"Full screen",pFullDev:"Whole screen",fShare:"Share from anywhere",pPaste:"Paste",pHowFb:"How to share straight from Facebook (the \"+ Share to Khmer-Asian\" button)",pPasteNone:"No link copied yet — tap \"Copy link\" on Facebook first"});
 Object.assign(T.km,{byToday:"ប្រធានបទថ្ងៃនេះ",bayon:"បណ្ណាល័យបាយ័ន",byTag:"បណ្ណាល័យចំណេះដឹង អំពីខ្មែរ និងពិភពលោក",byShorts:"វីដេអូខ្លី",byDocs:"ឯកសារ",byAll:"ទាំងអស់",byKm:"ខ្មែរ",byEn:"English",bt_science:"វិទ្យាសាស្ត្រ",bt_space:"ផែនដី និងអវកាស",bt_history:"ប្រវត្តិសាស្ត្រ",bt_economy:"សេដ្ឋកិច្ច",bt_tech:"បច្ចេកវិទ្យា និង AI",bt_discovery:"ការរកឃើញ",bt_health:"សុខភាព",bt_sport:"ចំណេះដឹងកីឡា",byReview:"ពិនិត្យ",byShow:"បង្ហាញ",byHide:"លាក់",byNone:"មិនទាន់មានវីដេអូនៅឡើយទេ។ វីដេអូថ្មីៗមកដល់ក្រោយការរត់រ៉ាដាលើកក្រោយ។",byOn:"មើលនៅ YouTube",byViews:"ការមើល",byCredit:"វីដេអូរបស់",byReviewNote:"វីដេអូពីឆានែលកម្រិត B រង់ចាំការពិនិត្យ។ «បង្ហាញ» = ដាក់លើបាយ័ន · «លាក់» = មិនដាក់។"});
 Object.assign(T.km,{sgTop:"ស្តាប់ច្រើនបំផុត",sgNote:"លេខរៀង #១, #២… តាមតារាងចម្រៀង YouTube នៅកម្ពុជា ក្នុងរយៈពេល {n} ថ្ងៃចុងក្រោយ ហើយផ្លាស់ប្តូររៀងរាល់ថ្ងៃ។ ចំនួនមើលក្រោមវីដេអូ ជាចំនួនសរុបនៅទូទាំងពិភពលោក តាំងពីថ្ងៃផុស។",bt_public:"សេវាសាធារណៈ",psDate:"ថ្ងៃទី",psNote:"វីដេអូអំពីសេវារដ្ឋបាល តាមយន្តការច្រកចេញចូលតែមួយ។ ឯកសារ និងកម្រៃសេវាអាចផ្លាស់ប្តូរ៖ សូមមើលថ្ងៃនៃវីដេអូ ហើយសួរសាលារដ្ឋបាល មុនពេលទៅ។",rOnYt:"មាននៅលើ YouTube",bt_skills:"បំណិនជីវិត",skTitle:"ជំនាញ",skPriv:"ឯកជន — មានតែអ្នកកែសម្រួលប៉ុណ្ណោះដែលមើលឃើញ។ ចុច «បង្ហាញ» ដើម្បីដាក់ជាសាធារណៈ ឬ «លាក់» បើមិនយក។",skCourses:"វគ្គសិក្សា",skLessons:"មេរៀន",skResume:"បន្តមើល មេរៀនទី",skStart:"ចាប់ផ្តើម",skVideos:"វីដេអូជំនាញ",skSuggest:"បំណិនជីវិតថ្មី (រង់ចាំពិនិត្យ)",skDone:"គ្មានវីដេអូរង់ចាំពិនិត្យទេ។ វីដេអូថ្មីមកដល់រៀងរាល់ថ្ងៃ។",lfMore:"មើលបន្ថែម",bt_cambodia:"អំពីកម្ពុជា",bt_songs:"ចម្រៀង",lf_english:"ភាសាអង់គ្លេស",lf_computer:"កុំព្យូទ័រ និង Excel",lf_farm:"កសិកម្ម",lf_work:"ការងារ និងអាជីវកម្ម",lf_home:"ម្ហូប កាត់ដេរ និងជួសជុល",lf_language:"ភាសាផ្សេងទៀត",lf_moeys:"មេរៀនពីក្រសួងអប់រំ",lf_other:"ជំនាញផ្សេងទៀត",lf_en:"វីដេអូជំនាញ (ភាសាអង់គ្លេស)",skFromSearch:"ពីការស្វែងរក",skFromPop:"កំពុងពេញនិយមនៅកម្ពុជា",skWatching:"អ្វីដែលមនុស្សនៅកម្ពុជាកំពុងមើល (មិនផ្សាយជាព័ត៌មាន)",skBack:"← វគ្គសិក្សាទាំងអស់",skNone:"មិនទាន់មានទេ។ វីដេអូមកដល់ក្រោយការរត់រ៉ាដាលើកក្រោយ។"});
 Object.assign(T.en,{sgTop:"Most visited",sgNote:"Ranked #1, #2… by YouTube's song chart in Cambodia over the last {n} days. Changes every day. The views under a video are worldwide, since the day it was posted.",bt_public:"Public service",psDate:"",psNote:"Videos about public services at the One Window Service offices. Documents and fees can change: look at the date of the video, and ask the hall before you go.",rOnYt:"Also on YouTube",bt_skills:"Life skills",skTitle:"Skills",skPriv:"Private — only editors see this. Press Show to make a video public, or Hide to leave it out.",skCourses:"Courses",skLessons:"lessons",skResume:"Continue: lesson",skStart:"Start",skVideos:"Skill videos",skSuggest:"New life skills (waiting for review)",skDone:"Nothing is waiting for review. New videos arrive every day.",lfMore:"Show more",bt_cambodia:"About Cambodia",bt_songs:"Songs",lf_english:"English",lf_computer:"Computer and Excel",lf_farm:"Farming",lf_work:"Work and business",lf_home:"Cooking, sewing and repairs",lf_language:"Other languages",lf_moeys:"Lessons from the Ministry of Education",lf_other:"Other skills",lf_en:"Skill videos (in English)",skFromSearch:"from search",skFromPop:"popular in Cambodia",skWatching:"What people in Cambodia are watching (never published as news)",skBack:"← All courses",skNone:"Nothing yet. Videos arrive after the next radar run."});
@@ -1641,6 +1645,7 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-a=b
  new MutationObserver(()=>document.querySelectorAll(".bysl:not([data-io])").forEach(el=>{el.dataset.io="1";io.observe(el)})).observe(document.body,{childList:true,subtree:true})})();
 // Page traffic light (Mak, 12 Dec) — Khmer wording by Claude, Mak to check
 Object.assign(T.km,{pgCheck:"ពិនិត្យ",pgCheckT:"រង់ចាំពិនិត្យ",pgCheckNote:"ការផុស និងមតិទាំងនេះ មានពាក្យ ឬតំណភ្ជាប់ដែលត្រូវការការពិនិត្យលើកទីពីរ។ អ្នកគ្រប់គ្រងម្នាក់ផ្សេងទៀតនៃទំព័រ សម្រេចថាបង្ហាញ ឬលុប។",pgCheckNone:"គ្មានអ្វីត្រូវពិនិត្យទេ",pgShow:"បង្ហាញ",pgDel:"លុប",pgPaused:"ផ្អាក",pgStrikes:"ការព្រមាន",pgOwnCheck:"អ្នកគ្រប់គ្រងម្នាក់ផ្សេងទៀតពិនិត្យការផុសរបស់អ្នក",nPageCheck:"បានផុសអ្វីមួយ ដែលរង់ចាំអ្នកពិនិត្យ នៅលើទំព័រ",nPageRed:"ការផុសមួយនៅលើទំព័ររបស់អ្នក ត្រូវបានផ្អាកដោយស្វ័យប្រវត្តិ ហើយនិពន្ធនាយកកំពុងពិនិត្យ",nPageStrike:"និពន្ធនាយកបានលុបការផុសមួយពីទំព័ររបស់អ្នក (ការព្រមាន)",nPagePaused:"ទំព័ររបស់អ្នកត្រូវបានផ្អាក បន្ទាប់ពីការព្រមាន ៣ ដង ក្នុង ៣០ ថ្ងៃ",nPageResumed:"ទំព័ររបស់អ្នកអាចផុសវិញបានហើយ",mPgResume:"បើកវិញ"});
+Object.assign(T.en,{pAutoL:"The original post will show under your words",pNoCard:"Remove the link card"});Object.assign(T.km,{pAutoL:"ការផុសដើមនឹងបង្ហាញនៅក្រោមអត្ថបទរបស់អ្នក",pNoCard:"ដកកាតតំណចេញ"});
 Object.assign(T.en,{whoYou:"You",whoAnd:" and ",whoMore:n=>` and ${n} other${n===1?"":"s"}`,whoRest:n=>`and ${n} more, without a name`,whoNone:"No one yet",whoClose:"Close",whoNote:"Your name now shows with your likes. Tap Like again to remove it."});
 Object.assign(T.km,{whoYou:"អ្នក",whoAnd:" និង ",whoMore:n=>` និង ${n} នាក់ទៀត`,whoRest:n=>`និង ${n} នាក់ទៀត ដោយមិនបង្ហាញឈ្មោះ`,whoNone:"មិនទាន់មាននរណាទេ",whoClose:"បិទ",whoNote:"ឈ្មោះរបស់អ្នកនឹងបង្ហាញជាមួយការចូលចិត្ត។ ចុច «ចូលចិត្ត» ម្ដងទៀត ដើម្បីដកចេញ។"});
 Object.assign(T.en,{pgCheck:"Check",pgCheckT:"Waiting for a check",pgCheckNote:"These posts and comments have words or links that need a second look. Another admin of the Page decides to show or remove them.",pgCheckNone:"Nothing to check",pgShow:"Show",pgDel:"Remove",pgPaused:"Paused",pgStrikes:"Warnings",pgOwnCheck:"Another admin checks your post",nPageCheck:"posted something that waits for your check on the Page",nPageRed:"A post on your Page was frozen automatically; the editor is checking it",nPageStrike:"The editor removed a post from your Page (warning)",nPagePaused:"Your Page was paused after 3 warnings in 30 days",nPageResumed:"Your Page can post again",mPgResume:"Resume"});
@@ -1840,7 +1845,26 @@ function drawSearchBar(){let b=document.getElementById("msrch");
  if(!SRCH)b.innerHTML="";b.hidden=!SRCH;document.body.classList.toggle("srching",SRCH)}
 function searchBarHTML(){return `<div class="msin"><button class="back" data-a="srchx" aria-label="${esc(t("close"))}">${svg("back")}</button><label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="sq" type="search" enterkeyhint="search" autocomplete="off" placeholder="${esc(t("search"))}" value="${esc(q)}"></label></div><div class="smode" role="group"><button data-a="smsite" aria-pressed="true">${svg("search")}${esc(t("srchSite"))}</button><button data-a="smtrip" aria-pressed="false">${svg("trips")}${esc(t("srchTrip"))}</button></div>`}
 function chatIconHTML(){return ME?`<button class="bell chatb" data-a="chats" aria-label="${esc(t("chatT"))}">${svg("chat")}<i ${CHATS.unread?"":"hidden"}>${CHATS.unread||""}</i></button>`:""}
-const linkify=s=>esc(s).replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener nofollow ugc">${u}</a>`);
+// 30 Dec (Mak): every web address in a post, comment, profile or message can be tapped: https://…, www.…, taprom.com, DOI numbers.
+// Khmer is often written right after an address without a space, so an address ends where Khmer letters start (not after / _ = -).
+const LINK_RX=/(^|[^\w@.\/-])((?:https?:\/\/|www\.)(?:[\/=_-][\u1780-\u17d3\u17d7\u17dd]+|[^\s<>"'«»“”\u1780-\u17ff])+|10\.\d{4,9}\/[^\s<>"'«»“”\u1780-\u17ff]+|(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+(?:com|net|org|edu|gov|info|int|io|co|asia|news|app|dev|biz|tv|ai|kh|vn|th|la|sg|my|id|ph|jp|cn|kr|au|nz|in|uk|eu|fr|de|ca|us|ch)(?![\w-]|\.\w)(?:\/[^\s<>"'«»“”\u1780-\u17ff]*)?)/gi;
+function linkHref(a){return /^10\./.test(a)?"https://doi.org/"+a:/^https?:/i.test(a)?a:"https://"+a}
+function linkTrim(a){for(;;){const l=a.slice(-1);if(/[.,;:!?'"…*]/.test(l)||(l===")"&&a.split(")").length>a.split("(").length)||(l==="]"&&a.split("]").length>a.split("[").length))a=a.slice(0,-1);else return a}}
+function linkOK(a){try{const u=new URL(linkHref(a));return /\.[a-z]/i.test(u.hostname)&&!u.username}catch(e){return false}}
+function linksHTML(s,rest){s=String(s??"");let out="",i=0,m;LINK_RX.lastIndex=0;
+ while((m=LINK_RX.exec(s))){const a=linkTrim(m[2]),at=m.index+m[1].length;if(!linkOK(a)){continue}
+  out+=rest(s.slice(i,at));i=at+a.length;LINK_RX.lastIndex=i;let h=linkHref(a),own=false;try{const u=new URL(h);if(/^(www\.)?taprom\.com$/i.test(u.hostname)){own=true;h="https://taprom.com"+u.pathname+u.search+u.hash}}catch(e){}
+  const w=a.replace(/^https?:\/\/(www\.)?/i,"").replace(/\/$/,""),c=[...w];
+  out+=`<a class="tl" href="${esc(h)}"${own?"":` target="_blank" rel="noopener nofollow ugc"`}>${esc(c.length>46?c.slice(0,44).join("")+"…":w)}</a>`}
+ return out+rest(s.slice(i))}
+const linkify=s=>linksHTML(s,esc),postText=s=>linksHTML(s,x=>hashtags(esc(x)));
+function firstLink(s){LINK_RX.lastIndex=0;let m;while((m=LINK_RX.exec(String(s||"")))){const a=linkTrim(m[2]);if(/^(https?:|www\.)/i.test(a)&&linkOK(a))return linkHref(a)}return ""}
+// the card of a website or document: its own title, text and picture (from the server, p.lc); without them the address itself
+const DOCX={pdf:"PDF",doc:"Word",docx:"Word",xls:"Excel",xlsx:"Excel",ppt:"PowerPoint",pptx:"PowerPoint",csv:"CSV",epub:"EPUB",zip:"ZIP"};
+function linkCardHTML(link,c){let u;try{u=new URL(link)}catch(e){return ""}const host=u.hostname.replace(/^www\./,""),own=host==="taprom.com",ext=DOCX[((u.pathname.match(/\.([a-z]{3,4})$/i)||[])[1]||"").toLowerCase()];c=c||{};const k=c.k||ext;
+ let f=u.pathname.split("/").pop()||"";try{f=decodeURIComponent(f)}catch(e){}const ttl=c.t||(ext?f.replace(/\.\w+$/,"").replace(/[_+]+/g," "):"")||(host+(u.pathname.length>1?u.pathname:"")).slice(0,90);
+ const z=c.z?c.z>=1048576?(c.z/1048576).toFixed(1)+" MB":Math.max(1,Math.round(c.z/1024))+" KB":"";
+ return `<a class="ecard lcard" href="${esc(link)}"${own?"":` target="_blank" rel="noopener nofollow ugc"`}>${c.i?`<img class="lcp" src="${esc(c.i)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<span class="lct"><span class="lch">${k?`<b class="lck">${esc(k)}</b>`:""}${esc(host)}${z?" · "+z:""}</span><b class="lcn">${esc(ttl)}</b>${c.d&&c.d!==ttl?`<span class="lcd">${esc(c.d)}</span>`:""}</span><span class="lca" aria-hidden="true">↗</span></a>`}
 function chatRulesHTML(full){const r=[1,2,3,4,5].map(i=>`<li>${esc(t("chR"+i))}</li>`).join("");
  return `<div class="chrules"><b>${ic("mod")}${esc(t("chRulesT"))}</b><ol>${r}</ol>${full?`<button class="pbtn" data-a="chaccept">${esc(t("chAccept"))}</button>`:""}</div>`}
 function chatsHTML(){if(!ME)return `<p class="empty">${esc(t("nSignIn"))}</p>`;if(!CHATS.accepted)return chatRulesHTML(true);
@@ -2297,6 +2321,7 @@ function embedFrame(link,plat){let m;
  return null}
 function embedCard(p){if(!p.link)return "";let plat=p.platform||"web";if(plat==="web")plat=platformOf(p.link)||"web";let host="";try{host=new URL(p.link).hostname.replace(/^www\./,"")}catch(e){}
  if(plat==="web"&&/(^|\.)linkedin\.com$/.test(host))plat="linkedin";   // a profile or company page: LinkedIn's name + "Open on LinkedIn"
+ if(plat==="web")return linkCardHTML(p.link,p.lc);      // 30 Dec (Mak): website or document
  const [nm,col]=PLAT[plat]||PLAT.web;
  const canEmbed=plat!=="web"&&!/^(whatsapp|x|threads|linkedin)$/.test(plat)&&!(plat==="facebook"&&!fbEmbeddable(p.link));   // WhatsApp has no embed: "Open on WhatsApp"
  const yt=plat==="youtube"&&ytId(p.link);
@@ -2350,7 +2375,7 @@ function upHTML(p,mode){const u=p.user||{};const pend=p.status==="pending";const
     <button role="menuitem" data-a="pcopy" data-id="${p.id}">${ic("link")}${esc(t("copy"))}</button>
     ${ME&&!own?`<button role="menuitem" data-prep="${p.id}">${ic("flag")}${esc(t("cReport"))}</button>`:""}</div></span>`:""}</div>
   ${pend&&mode!=="mod"?`<div class="held">${ic("clock")}${esc(t("cHeldMe"))}</div>`:""}
-  ${p.text?`<p class="txt">${hashtags(esc(p.text))}</p>`:""}${p.media?mediaHTML(p.media):""}${embedCard(p)}${tg?`<div class="tags">${tg}</div>`:""}
+  ${p.text?`<p class="txt">${postText(p.text)}</p>`:""}${p.media?mediaHTML(p.media):""}${embedCard(p)}${tg?`<div class="tags">${tg}</div>`:""}
   ${mode==="mod"?"":acts(upAP(p))}${modBtns}</div></article>`}
 function profileHTML(){if(!PROF)return `<p class="empty">…</p>`;const u=PROF.user;if(!u)return `<p class="empty">${esc(t("none"))}</p>`;const self=ME&&ME.id===u.id;
  const tab=ptab();const jd=u.joined?new Date(u.joined*1000).toLocaleDateString(lang==="km"?"km-KH":"en-GB",{month:"long",year:"numeric"}):"";
@@ -2359,7 +2384,7 @@ function profileHTML(){if(!PROF)return `<p class="empty">…</p>`;const u=PROF.u
    <button role="menuitem" data-a="pgnew">${ic("news")}${esc(t("pgCreate"))}</button>${u.badge?"":`<button role="menuitem" data-a="bdgask">${ic("mod")}${esc(t("bdgAsk"))}</button>`}<button role="menuitem" data-a="logout">${ic("out")}${esc(t("pSignOut"))}</button><hr class="pmsep"><button role="menuitem" class="danger" data-a="delacct">${ic("trash")}${esc(t("delAcct"))}</button></div></span>`
    :`${followBtn(u.id,true)}${ME&&u.i_follow&&u.follows_me?`<button class="pbtn ghost" data-a="chatwith" data-id="${u.id}">${ic("chat")}${esc(t("chMsg"))}</button>`:""}`}</div></div>
   <div class="pinfo"><h2>${esc(u.name)} ${vbadge(u)}</h2>${u.username?`<div class="muted">@${esc(u.username)}</div>`:""}
-  ${u.bio?`<p class="bio">${esc(u.bio)}</p>`:""}<p class="fcount"><button class="flink" data-flist="followers"><b>${u.followers||0}</b> ${esc(t(lang==="en"&&(u.followers||0)===1?"folerOne":"folers"))}</button><button class="flink" data-flist="following"><b>${u.following||0}</b> ${esc(t("folings"))}</button></p>
+  ${u.bio?`<p class="bio">${linkify(u.bio)}</p>`:""}<p class="fcount"><button class="flink" data-flist="followers"><b>${u.followers||0}</b> ${esc(t(lang==="en"&&(u.followers||0)===1?"folerOne":"folers"))}</button><button class="flink" data-flist="following"><b>${u.following||0}</b> ${esc(t("folings"))}</button></p>
   <p class="muted small pmeta">${u.trusted?`${ic("mod")}${esc(t("pTrusted"))}`:esc(t("pNewMember"))}${jd?`<span>${ic("cal")}${esc(t("joined"))} ${esc(jd)}</span>`:""}</p></div></div>
   ${self&&!ME.setup?`<div class="suask"><span>${esc(t("suNeed"))}</span><button class="pbtn" data-a="suedit">${esc(t("suTitle"))}</button></div>`:""}${self?myPagesHTML():""}`;
  if(tab==="followers"||tab==="following"){const L=PROF[tab];const sub=`<div class="ftabs"><button data-flist="followers" aria-pressed="${tab==="followers"}">${esc(t("folers"))} ${u.followers||0}</button><button data-flist="following" aria-pressed="${tab==="following"}">${esc(t("folings"))} ${u.following||0}</button><button data-ptab="posts">${esc(t("pPosts"))}</button></div>`;
@@ -2434,6 +2459,7 @@ function composerHTML(){if(!CMP)return "";const k=CMP.kind;if(k==="setup")return
     <a class="muted small" href="share.html" target="_blank" rel="noopener">${esc(t("pHowFb"))} ↗</a>
     <div class="plats">${["facebook","telegram","tiktok","instagram","youtube","bluesky","x","threads","linkedin"].map(x=>`<span class="pbadge${plat===x?" on":""}" style="background:${PLAT[x][1]}">${PLAT[x][0]}</span>`).join("")}</div>
     ${plat==="web"?`<p class="muted small">${esc(t("pWebNote"))}</p>`:""}`:""}
+   <div id="cPrev">${cPrevHTML()}</div>
    <div class="ctools"><button class="tool" data-a="pickfile"${m||CMP.link?" disabled":""}>${ic("image")}${esc(t("pImport"))}</button><button class="tool" data-a="addhash">＃ ${esc(t("pAddHash"))}</button>
     <button class="tool" data-a="showlink"${m?" disabled":""}>${ic("link")}${esc(t("pAddLink"))}</button><input id="cFile" type="file" accept="image/jpeg,image/png,image/webp,image/heic,video/mp4,video/webm,video/quicktime" hidden></div>
    <div class="ctop">${Object.keys(TOP).filter(k=>topShown(k,10)||k===CMP.topic).map(x=>`<button class="tchip" data-ct="${x}" aria-pressed="${CMP.topic===x}">${esc(TOP[x][lang])}</button>`).join("")}<button class="tchip tadd" data-a="addtopic" aria-expanded="${!!CMP.addT}">${esc(t("tAdd"))}</button></div>
@@ -2479,7 +2505,7 @@ async function pickedFile(file){if(!file||!CMP)return;const isV=/^video\//.test(
  try{const r=TEST?{key:"test",type:CMP.media.type,url:preview}:await sendFile(blob,type,pct=>{if(CMP&&CMP.media){CMP.media.pct=pct;const u=document.querySelector(".cup");if(u)u.innerHTML=`${ic("clock")}${esc(t("pUploading"))} ${pct}%`}});
   if(!CMP||!CMP.media)return;Object.assign(CMP.media,{busy:false,key:r.key});drawComposer()}
  catch(e){if(CMP)CMP.media=null;drawComposer();toast(e.status===503?t("pNoStorage"):e.status===429?t("pLimit"):e.message||t("cFail"))}}
-function openComposer(kind,link,text){CMP={kind:kind||"post",link:link||"",text:text||"",topic:null,showLink:kind==="phos"};drawComposer();fbLinkTyped(1)}
+function openComposer(kind,link,text){CMP={kind:kind||"post",link:link||"",text:text||"",topic:null,showLink:kind==="phos"};drawComposer();fbLinkTyped(1);cPrev(1)}
 function editComposer(p){CMP={kind:p.kind||"post",link:p.link||"",text:p.text||"",topic:p.topic||null,editId:p.id,lockMedia:true};drawComposer()}
 function drawComposer(){let host=document.getElementById("cmpHost");if(!host){host=document.createElement("div");host.id="cmpHost";document.body.appendChild(host)}
  host.innerHTML=composerHTML();document.body.classList.toggle("noscroll",!!CMP);
@@ -2497,8 +2523,16 @@ function fbCheck(l){if(!API||!fbMayVid(l))return Promise.resolve(false);const c=
 function fbWarn(l,bad){if(!CMP||(CMP.link||"").trim()!==l)return;CMP.fbNo=bad?l:null;const b=document.getElementById("cFbNo");if(b)b.innerHTML=bad?`<p class="fbno">⚠️ ${esc(t("pFbNo"))}</p>`:""}
 function fbLinkTyped(now){clearTimeout(fbChkT);const l=(CMP&&CMP.link||"").trim();if(CMP&&CMP.fbNo&&CMP.fbNo!==l)fbWarn(l,false);if(!l||!fbMayVid(l))return;
  fbChkT=setTimeout(()=>fbCheck(l).then(bad=>fbWarn(l,bad)),now?0:500)}
-async function sendPost(){const link=((document.getElementById("cLink")||{}).value||"").trim();const text=(document.getElementById("cTxt")||{}).value||"";
- if(link&&!platformOf(link)){toast(t("pBadLink"));return}const m=CMP.media;if(m&&m.busy)return;
+// 30 Dec (Mak): an address written in the text becomes the post's link, as on other networks; its card shows before posting (✕ = no card)
+const LCARD={};let lcT=null;
+function cLinkNow(){if(!CMP||CMP.editId&&!CMP.link)return "";const l=(CMP.link||"").trim();if(l)return l;if(CMP.media||CMP.showLink&&document.activeElement===document.getElementById("cLink"))return "";const f=firstLink(CMP.text);return f&&f!==CMP.noLink?f:""}
+function cPrevHTML(){const l=cLinkNow(),pl=l&&platformOf(l);if(!pl)return "";const typed=!!(CMP.link||"").trim();
+ return `<div class="cprev">${pl==="web"?linkCardHTML(l,LCARD[l]):typed?"":`<span class="pbadge on" style="background:${PLAT[pl][1]}">${PLAT[pl][0]}</span> <span class="muted small">${esc(t("pAutoL"))}</span>`}${typed?"":`<button class="x cmx" data-a="nolink" aria-label="${esc(t("pNoCard"))}">✕</button>`}</div>`}
+function cPrev(now){clearTimeout(lcT);const go=()=>{const b=document.getElementById("cPrev");if(!b)return;const h=cPrevHTML();if(b._h!==h){b._h=h;b.innerHTML=h}
+  const l=cLinkNow();if(l&&API&&ME&&platformOf(l)==="web"&&!(l in LCARD)){LCARD[l]=null;api("/api/link?url="+encodeURIComponent(l)).then(r=>{LCARD[l]=r.card;cPrev(1)}).catch(()=>{})}};now?go():lcT=setTimeout(go,600)}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-a=nolink]");if(!b||!CMP)return;e.preventDefault();e.stopImmediatePropagation();CMP.noLink=cLinkNow();cPrev(1)},true);
+async function sendPost(){let link=((document.getElementById("cLink")||{}).value||"").trim();if(link&&!/^[a-z]+:/i.test(link))link="https://"+link;const text=(document.getElementById("cTxt")||{}).value||"";
+ if(link&&!platformOf(link)){toast(t("pBadLink"));return}const m=CMP.media;if(m&&m.busy)return;CMP.text=text;if(!link&&!m&&!CMP.editId){const f=firstLink(text);if(f&&f!==CMP.noLink&&platformOf(f))link=f}
  if(!text.trim()&&!link&&!(m&&m.key)){toast(t("pEmpty"));return}
  if(link&&CMP.fbNo!==link&&fbMayVid(link)){CMP.text=text;CMP.link=link;CMP.busy=true;drawComposer();const c=CMP;   // not told yet: wait for Facebook's answer, 9 s at most
   const bad=await Promise.race([fbCheck(link),new Promise(r=>setTimeout(()=>r(false),9000))]);if(CMP!==c)return;c.busy=false;if(bad){c.fbNo=link;drawComposer();const b=document.getElementById("cFbNo");if(b)b.scrollIntoView({block:"center"});return}}
@@ -2513,8 +2547,8 @@ async function sendPost(){const link=((document.getElementById("cLink")||{}).val
   if(np.status!=="public"&&ME){profileId=ME.id;view="profile";thread=null;PROF=PROFC[ME.id]||PROF}
   render();Promise.all([loadFeed(),ME?loadProfile(ME.id):null]).then(()=>{saveSnap();if(!CMP&&(view==="profile"||scrollY<80))render()})}
  catch(e){CMP.busy=false;if(e.status===428)return needAdult();drawComposer();toast(e.status===429?t("pLimit"):e.message||t("cFail"))}}
-document.addEventListener("input",e=>{if(!CMP)return;if(e.target.id==="suName")CMP.name=e.target.value;if(e.target.id==="suBio")CMP.bio=e.target.value;if(e.target.id==="cTxt"){CMP.text=e.target.value;const l=document.getElementById("cLen");if(l)l.textContent=CMP.text.length+"/1000"}
- if(e.target.id==="cLink"){CMP.link=e.target.value;fbLinkTyped();const p=platformOf(CMP.link.trim());document.querySelectorAll(".plats .pbadge").forEach((b,i)=>b.classList.toggle("on",["facebook","telegram","tiktok","instagram","youtube","bluesky","x","threads","linkedin"][i]===p))}});
+document.addEventListener("input",e=>{if(!CMP)return;if(e.target.id==="suName")CMP.name=e.target.value;if(e.target.id==="suBio")CMP.bio=e.target.value;if(e.target.id==="cTxt"){CMP.text=e.target.value;const l=document.getElementById("cLen");if(l)l.textContent=CMP.text.length+"/1000";cPrev()}
+ if(e.target.id==="cLink"){CMP.link=e.target.value;fbLinkTyped();cPrev();const p=platformOf(CMP.link.trim());document.querySelectorAll(".plats .pbadge").forEach((b,i)=>b.classList.toggle("on",["facebook","telegram","tiktok","instagram","youtube","bluesky","x","threads","linkedin"][i]===p))}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&CMP){CMP=null;drawComposer()}});
 document.addEventListener("change",e=>{if(e.target.id==="cFile"){const f=e.target.files&&e.target.files[0];e.target.value="";pickedFile(f)}});
 document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],[data-ck],[data-ct],[data-page],[data-pfollow],[data-prof],[data-pdel],[data-prep],[data-pm],[data-sc],[data-ptab],[data-flist],[data-htag],[data-mtab],[data-mf],[data-mu],[data-mua]");if(el&&el.tagName==="A"&&!el.dataset.a)return;if(!el)return;const d=el.dataset;

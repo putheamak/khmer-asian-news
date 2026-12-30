@@ -533,3 +533,6 @@ CREATE TABLE IF NOT EXISTS pub_titles (pub TEXT PRIMARY KEY, title_km TEXT NOT N
 
 -- 26 Dec: answers of open services kept for Ask (OpenStreetMap asks us to; also OpenAlex). Only place and author names, never a question.
 CREATE TABLE IF NOT EXISTS ask_cache (k TEXT PRIMARY KEY, v TEXT NOT NULL, at INTEGER NOT NULL);
+
+-- 30 Dec (Mak): what a linked website or document says about itself (title, text, address of its picture), for the card under a post
+CREATE TABLE IF NOT EXISTS link_cards (url TEXT PRIMARY KEY, ok INTEGER NOT NULL, card TEXT, tries INTEGER NOT NULL DEFAULT 1, at INTEGER NOT NULL);
