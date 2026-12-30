@@ -39,10 +39,10 @@ with sync_playwright() as p:
     for w, h in ((360, 800), (1440, 900)):
         g, e = page(reader, w, h, "/", None); L = g.locator("[data-a=like]"); i = [x for x in L.evaluate_all("a=>a.map(x=>x.dataset.id)") if not x.startswith('by-')][0]; q = f".actw[data-aw='{i}']"; A = lambda: g.locator(q).first
         for t in (reader, r2): call("/api/likes/" + i, {"on": False}, t); call("/api/reposts/" + i, {"on": False}, t)
-        g.evaluate("localStorage.removeItem('kan_lknote')"); y = A().locator("[data-a=like]").bounding_box()["y"]
+        g.evaluate("localStorage.removeItem('kan_lknote')"); Y = lambda: A().locator("[data-a=like]").evaluate("b=>b.getBoundingClientRect().y+scrollY"); y = Y()      # place in the page: a scroll does not count
         if A().locator("[data-a=like]").get_attribute("aria-pressed") == "true": A().locator("[data-a=like]").click(); g.wait_for_timeout(500)
         A().locator("[data-a=like]").click(); g.wait_for_timeout(700)
-        chk(f"{w}: my like shows «អ្នក» at once, the button stays in place", "អ្នក" in A().locator(".whol").inner_text() and abs(A().locator("[data-a=like]").bounding_box()["y"] - y) < 1, A().locator(".whol").inner_text())
+        chk(f"{w}: my like shows «អ្នក» at once, the button stays in place", "អ្នក" in A().locator(".whol").inner_text() and abs(Y() - y) < 1, A().locator(".whol").inner_text() + f" {y}->{Y()}")
         chk(f"{w}: told once that the name shows", "ឈ្មោះរបស់អ្នកនឹងបង្ហាញ" in g.inner_text("#toast"))
         call("/api/likes/" + i, {"on": True, "named": True}, r2); call("/api/likes/" + i, {"on": True}); call("/api/reposts/" + i, {"on": True}, r2)
         o, e2 = page(None, w, h, "/", None); o.wait_for_timeout(800); t = o.locator(q).first.locator(".whol").inner_text(); chk(f"{w}: a signed-out reader sees the names and the rest as a number", "ដារ៉ា" in t and "Reader" in t and "1 នាក់ទៀត" in t, t)
