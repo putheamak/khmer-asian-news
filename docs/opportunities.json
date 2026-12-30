@@ -224,13 +224,14 @@
    "amount_en": "USD 6,000 for each winner (4 winners)",
    "who_km": "ស្ថាបនិក ឬសហស្ថាបនិក អាយុ ១៨ ដល់ ៣៥ ឆ្នាំ ជាពលរដ្ឋកម្ពុជា ឡាវ ថៃ ឬវៀតណាម",
    "who_en": "Founders or co-founders aged 18 to 35, citizens of Cambodia, Lao PDR, Thailand or Viet Nam",
-   "sum_km": "ការប្រកួតនេះសម្រាប់អាជីវកម្មថ្មីៗ ដែលកំពុងដំណើរការ ឬបានសាកល្បងរួចនៅប្រទេសមេគង្គក្រោមយ៉ាងតិចមួយ។ គំនិតដែលមិនទាន់បានសាកល្បង មិនអាចដាក់ពាក្យបានទេ។ ក្រុមល្អបំផុត ៨ នឹងបង្ហាញគម្រោងនៅបាងកក ថ្ងៃទី ៣ មេសា ២០២៧ ដោយមានគេចេញថ្លៃចូលរួម។ អ្នកឈ្នះត្រូវដឹកនាំការសាកល្បងរយៈពេល ៣ ខែ។",
-   "sum_en": "This challenge is for young businesses that already work, or have been tested, in at least one Lower Mekong country. An idea that has not been tested cannot apply. The best 8 will present in Bangkok on 3 April 2027, with their participation paid. Winners must lead a pilot of 3 months.",
-   "note_km": "ទំព័រផ្លូវការមិនបញ្ជាក់ម៉ោងបិទទេ សូមដាក់ពាក្យមុនថ្ងៃចុងក្រោយ។ អ្នកដាក់ពាក្យត្រូវចូលរៀនកម្មវិធីបណ្តុះបណ្តាលដោយខ្លួនឯង។",
-   "note_en": "The official page gives no closing hour, so apply before the last day. The lead applicant must complete the accelerator themselves, not send someone else.",
+   "sum_km": "ការប្រកួតនេះសម្រាប់អាជីវកម្មថ្មីៗ ដែលកំពុងដំណើរការ ឬបានសាកល្បងរួចនៅប្រទេសមេគង្គក្រោមយ៉ាងតិចមួយ។ ប្រធានបទគឺ ទឹកនិងអាកាសធាតុ ស្បៀងនិងជីវភាពតាមដងទន្លេ និងសំណល់និងការកែច្នៃ។ ក្រុមល្អបំផុត ៨ នឹងបង្ហាញគម្រោងនៅបាងកក ថ្ងៃទី ៣ មេសា ២០២៧ ដោយមានគេចេញថ្លៃធ្វើដំណើរ និងស្នាក់នៅ។ អ្នកឈ្នះត្រូវដឹកនាំការសាកល្បងរយៈពេល ៣ ខែ។",
+   "sum_en": "This challenge is for young businesses that already work, or have been tested, in at least one Lower Mekong country. The topics are water and climate, food and river livelihoods, and waste and recycling. The best 8 will present in Bangkok on 3 April 2027, with travel and accommodation paid. Winners must lead a pilot of 3 months.",
+   "note_km": "ពាក្យបិទនៅចុងថ្ងៃទី ១១ មករា។ គំនិតដែលមិនទាន់បានសាកល្បង មិនអាចដាក់ពាក្យបានទេ។ សំណើដែលសរសេរដោយ AI ទាំងស្រុង នឹងត្រូវដកចេញ។ អ្នកដាក់ពាក្យត្រូវចូលរៀនវគ្គបណ្តុះបណ្តាលតាមអ៊ីនធឺណិតដោយខ្លួនឯង។",
+   "note_en": "It closes at the end of 11 January. An idea that has not been tested cannot apply. A proposal written entirely by AI will be disqualified. The lead applicant must complete the online training themselves.",
    "checked": "2026-12-30",
    "seen": "page",
-   "closes": "2027-01-11T23:59:00+07:00"
+   "closes": "2027-01-11T23:59:00+07:00",
+   "public": true
   },
   {
    "id": "opp-jds-phd-2027",
@@ -250,7 +251,8 @@
    "note_en": "It closes at 3:00 pm. Military personnel cannot apply. Some forms need a password that you must request first, so start early.",
    "checked": "2026-12-30",
    "seen": "page",
-   "closes": "2027-01-04T15:00:00+07:00"
+   "closes": "2027-01-04T15:00:00+07:00",
+   "public": true
   },
   {
    "id": "opp-learning-planet-2027",
