@@ -68,6 +68,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # AI summaries (optional)
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}   # topic photos (optional)
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}             # topic photos, backup (optional)
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}           # news channels when YouTube's public feed does not answer (30 Dec, free)
         run: python -m khmerasian radar
       - name: Bayon videos (knowledge library, 12 Dec)
         if: steps.recent.outputs.skip != 'true'

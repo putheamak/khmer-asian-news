@@ -12,6 +12,8 @@ breaks Meta's terms. The tip line is the legal way to bring Facebook signals int
 from __future__ import annotations
 
 import html
+import json
+import os
 import re
 import time
 import urllib.parse
@@ -214,7 +216,37 @@ def parse_youtube(channel: dict, raw: bytes | str, max_age_hours: int = 48) -> l
     return items
 
 
-def fetch_youtube(channel: dict, max_age_hours: int = 48) -> list[dict]:
+def youtube_api_feed(cid: str) -> str | None:
+    """The channel's 15 newest videos from YouTube's free official API, in the same form as its public feed (so the same rules read it).
+    Used only when the public feed does not answer (30 Dec 2026). None = no key, or the API failed too."""
+    key = os.environ.get("YOUTUBE_API_KEY")
+    if not key or not cid:
+        return None
+
+    def get(path: str, **q) -> dict:
+        url = f"https://www.googleapis.com/youtube/v3/{path}?" + urllib.parse.urlencode({**q, "key": key})
+        return json.loads(urllib.request.urlopen(url, timeout=25).read())
+    try:
+        vids = [i["snippet"] for i in get("playlistItems", part="snippet", maxResults=15, playlistId="UU" + cid[2:]).get("items") or []]
+        vids = {s["resourceId"]["videoId"]: s for s in vids if s.get("title") not in ("Private video", "Deleted video")}
+    except Exception as e:  # noqa: BLE001
+        log.warning("YouTube API failed for %s: %s", cid, e)
+        return None
+    views = {}
+    try:
+        if vids:
+            views = {v["id"]: v.get("statistics", {}).get("viewCount", 0) for v in get("videos", part="statistics", id=",".join(vids)).get("items") or []}
+    except Exception as e:  # noqa: BLE001  (the titles are what matters)
+        log.warning("YouTube API gave no view numbers for %s: %s", cid, e)
+    rows = "".join(f'<entry><title>{html.escape(s["title"])}</title><link rel="alternate" href="https://www.youtube.com/watch?v={v}"/>'
+                   f'<published>{html.escape(s.get("publishedAt") or "")}</published><media:group><media:community>'
+                   f'<media:statistics views="{int(views.get(v) or 0)}"/></media:community></media:group></entry>' for v, s in vids.items())
+    return ('<?xml version="1.0" encoding="UTF-8"?><feed xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">'
+            f"<title>YouTube</title>{rows}</feed>")
+
+
+def fetch_youtube(channel: dict, max_age_hours: int = 48, failed: list | None = None) -> list[dict]:
+    """`failed`: the radar passes a list; a channel whose feed AND API did not answer is put there, to be asked once more later."""
     cid = youtube_channel_id(channel)
     if not cid:
         log.warning("YouTube channel not found: %s", channel["name"])
@@ -224,7 +256,12 @@ def fetch_youtube(channel: dict, max_age_hours: int = 48) -> list[dict]:
         raw = urllib.request.urlopen(req, timeout=25).read()
     except Exception as e:  # noqa: BLE001
         log.warning("YouTube feed failed %s: %s", channel["name"], e)
-        return []
+        raw = youtube_api_feed(cid) if failed is not None else None
+        if raw is None:
+            if failed is not None:
+                failed.append(dict(channel, channel_id=cid))
+            return []
+        log.info("YouTube – %s: read from the official API instead", channel["name"])
     items = parse_youtube(channel, raw, max_age_hours)
     log.info("%-44s %3d items", f"YouTube – {channel['name']}"[:44], len(items))
     return items
@@ -270,9 +307,20 @@ def collect(cfg: dict) -> list[dict]:
     for c in cfg.get("telegram_channels") or []:
         if c.get("enabled", True):
             items += fetch_telegram(c, max_age)
+    failed: list[dict] = []
     for y in cfg.get("youtube_channels") or []:
         if y.get("enabled", True):
-            items += fetch_youtube(y, max_age)
+            items += fetch_youtube(y, max_age, failed)
+    # 30 Dec 2026 (Mak: "please go ahead"): at 14:47 YouTube's feeds often answer 503. First its official API (free), then ONE more try after a pause.
+    # No Gemini call is made here.
+    if failed:
+        wait = int((cfg.get("radar") or {}).get("youtube_retry_seconds", 180))
+        log.info("YouTube: %d channel(s) did not answer, asked once more in %d seconds", len(failed), wait)
+        time.sleep(wait)
+        again: list[dict] = []
+        for y in failed:
+            items += fetch_youtube(y, max_age, again)
+        log.info("YouTube: %d of %d answered the second time", len(failed) - len(again), len(failed))
     items += load_tips((cfg.get("radar") or {}).get("tip_max_age_days", 3))
     seen, out = set(), []
     for it in items:                       # the same article found by two searches counts once
