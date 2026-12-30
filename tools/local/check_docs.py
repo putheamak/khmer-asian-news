@@ -1,5 +1,5 @@
 """30 Dec 15:47 (Mak): PDF documents of Pages, private test: the switch of a Page, the post window, the closed file, the check, the review desk. Needs tools/local/start_server.sh. Run: python3 tools/local/check_docs.py docs"""
-import sys, threading, http.server, functools, json, urllib.error, hashlib, hmac, time, urllib.request
+import re, sys, threading, http.server, functools, json, urllib.error, hashlib, hmac, time, urllib.request
 from playwright.sync_api import sync_playwright
 DOCS = sys.argv[1]; LOCAL = "http://localhost:8787"; LIVE = "https://khmerasian-api.putheamak.workers.dev"
 def call(path, body=None, token=None):
@@ -63,7 +63,7 @@ with sync_playwright() as p:
             b0 = g.locator(f"[data-act=docs_on][data-id='{pid}']"); b0.scroll_into_view_if_needed(); b0.click(); g.wait_for_timeout(1200); chk("review desk: PDF allowed for this Page", g.locator(f"[data-act=docs_off][data-id='{pid}']").count() == 1); g.screenshot(path="/tmp/doc-mod.png"); g.locator("[data-view=home]").first.click(); g.wait_for_timeout(600)
         g.locator("[data-a=newpost]:visible").first.click(); g.wait_for_timeout(500); chk(f"{w}: the PDF button is there", g.locator("[data-a=pickdoc]").is_visible())
         g.set_input_files("#cDoc", F("evil.pdf", b"MZ not a pdf")); g.wait_for_timeout(500); chk(f"{w}: a false PDF is refused at once", "PDF" in g.inner_text("#toast") and g.locator(".cdoc").count() == 0)
-        g.set_input_files("#cDoc", F("Community_water_2026.pdf", SAMPLE["web link"][0])); g.wait_for_timeout(1800); chk(f"{w}: name proposed, Page chosen", g.input_value("#cDocN") == "Community water 2026" and g.input_value("#cAs") == str(pid)); g.screenshot(path=f"/tmp/doc-{w}-comp.png")
+        g.set_input_files("#cDoc", F("Community_water_2026.pdf", SAMPLE["web link"][0])); g.wait_for_timeout(1800); chk(f"{w}: name proposed, Page chosen", g.input_value("#cDocN") == "Community water 2026" and g.input_value("#cAs") == str(pid)); g.screenshot(path=f"/tmp/doc-{w}-comp.png"); bg = g.evaluate("(()=>{let e=document.querySelector('.cdoc');while(e){const b=getComputedStyle(e).backgroundColor;if(b!=='rgba(0, 0, 0, 0)')return b;e=e.parentElement}})()"); fg = g.evaluate("getComputedStyle(document.querySelector('.cdoc .chk')).color"); lum = lambda c: sum(float(v) for v in re.findall(r"[\d.]+", c)[:3]); chk(f"{w}: the words can be read", abs(lum(bg) - lum(fg)) > 350, f"{fg} on {bg}")
         g.fill("#cTxt", "សូមអានរបាយការណ៍នេះ"); g.select_option("#cAs", ""); g.wait_for_timeout(300); chk(f"{w}: it cannot be switched to the personal account", g.input_value("#cAs") == str(pid))
         g.locator("[data-a=csend]").click(); g.wait_for_timeout(500); chk(f"{w}: not sent without the rights box", g.locator(".cdoc").count() == 1 and g.input_value("#cTxt") != "")
         g.check("#cDocR"); g.fill("#cDocN", "ការគ្រប់គ្រងទឹក " + n + str(w)); g.locator("[data-a=csend]").click(); g.wait_for_timeout(2500); K = g.locator(".dcard").last

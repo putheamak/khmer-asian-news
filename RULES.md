@@ -2003,6 +2003,16 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 
 ### 30 Dec 2026, 15:27 — uploading files (Mak: "personal account could not upload files, exceptional uploading as page account")
 - PERSONAL accounts never upload documents (PDF, Word, Excel, ZIP…): they paste a link. Photos and videos as before.
-- Only a PAGE that Mak has checked may upload documents. NOT BUILT YET: until then nobody can. The server looks inside every file (`looksLike`), so a document with a photo's name is refused.
+- Only a PAGE that Mak has checked may upload documents (built 15:47, private: see below). The server looks inside every photo and video too (`looksLike`).
 - Proposed safeguards for Pages, waiting for Mak's yes: PDF only; 10 MB; 5 a day per Page; "we own this or have permission" ticked each time; Mak allows each Page by hand; its first 3 files wait
   for his check; "Report" takes a file down until checked; PDFs with scripts or hidden files refused; opened in a new tab as a file, never as a page of taprom.com.
+
+### 30 Dec 2026, 15:47 — PDF documents of Pages: BUILT, PRIVATE (Mak: "build as your recommendation in private mode first")
+- Way of a file: post window as a Page → rights box ticked → stored CLOSED → job "Document check" (`tools/doc_check.py`: ClamAV virus scanner + PDF rules) → the editor for the first 3 files of a
+  Page → public. Nobody can open or approve a file before the check says it is clean. If the scanner fails, files keep waiting (never approved).
+- Refused: viruses, scripts, hidden files, program starts, media, active forms, passwords and locks, unreadable files, more than 500 pages. A refused file is deleted.
+- 10 MB, 5 a day per Page. Mak allows each Page: Review desk → «សំណើទំព័រ» → «អនុញ្ញាតឯកសារ PDF». Personal accounts: never (403).
+- One report by a signed-in reader closes a document until Mak has looked; after that the usual number of reports counts.
+- PRIVATE now (meta `docs_live` = 0): only the editor has the button; «approve» publishes nothing. To open for all, ONLY when Mak says so: POST /api/mod/docs {"live": true} as editor, take 🔒 and
+  `ME.editor&&` out of the button in docs/index.html, and add documents to the terms and privacy pages first.
+- Checks: tools/local/check_docs.py, server test "30 Dec 15:47", `python3 tools/doc_check.py --rules`.

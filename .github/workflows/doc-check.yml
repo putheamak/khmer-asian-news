@@ -4,7 +4,6 @@ name: Document check
 on:
   workflow_dispatch:
     inputs: { auto: { description: "Started by the post server", required: false, default: "false" } }
-  push: { branches: [doc-test] }
 permissions: { contents: read }
 concurrency: { group: doc-check, cancel-in-progress: false }
 jobs:
@@ -27,4 +26,4 @@ jobs:
           sudo freshclam --quiet || sudo freshclam --quiet || true
           cp /var/lib/clamav/*.c?d ~/clamdb/ 2>/dev/null || true; ls -la /var/lib/clamav
       - env: { DOC_JOB_SECRET: "${{ secrets.GH_DISPATCH_TOKEN }}" }
-        run: python -u tools/doc_check.py --selftest
+        run: python -u tools/doc_check.py
