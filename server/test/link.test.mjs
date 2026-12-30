@@ -12,6 +12,9 @@ test("a PDF: name of the file and its size; Khmer names too", async () => {
   assert.equal(c.k, "PDF"); assert.equal(c.t, "ច្បាប់ 2026"); assert.equal(c.z, 2097152);
   assert.equal((await linkCard("https://x.org/report.pdf", async () => { throw new Error("slow"); })).t, "report");      // the site does not answer: the name is still shown
 });
+test("a document behind a check page or a refusal keeps its name", async () => {
+  for (const f of [page("<title>Just a moment...</title>"), page("no", {}, 403)]) { const c = await linkCard("https://www.adb.org/files/economics-wp265.pdf", f); assert.equal(c.k, "PDF"); assert.equal(c.t, "economics-wp265"); }
+});
 test("no card: walls, errors, empty pages", async () => {
   for (const h of ["<title>Just a moment...</title>", "<title></title>", "<title>403 Forbidden</title>"]) assert.equal(await linkCard("https://a.com/", page(h)), null);
   assert.equal(await linkCard("https://a.com/", page("<title>Fine</title>", {}, 500)), null);

@@ -56,7 +56,7 @@ export async function linkCard(link, fetcher = fetch, local = false) {
     if (!cs) cs = (new TextDecoder("latin1").decode(b.slice(0, 2048)).match(/charset=["']?([\w-]+)/i) || [])[1];
     let html; try { html = new TextDecoder(cs || "utf-8").decode(b); } catch { html = new TextDecoder().decode(b); }
     const o = metaOf(html), t = plain(o["og:title"] || o["twitter:title"] || o["citation_title"] || (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1], 200);
-    if (!t || WALL.test(t)) return null;
+    if (!t || WALL.test(t)) return ext ? file(u, null) : null;       // a document behind a check page: its name is still shown
     let i = null; try { const x = new URL(plain(o["og:image"] || o["og:image:url"] || o["twitter:image"] || o["twitter:image:src"] || "", 1200) || "x:", end.href); if (/^https?:$/.test(x.protocol) && safeUrl(x.href, local)) i = local ? x.href : x.href.replace(/^http:/, "https:"); } catch { /* no picture */ }
     return { t, d: plain(o["og:description"] || o["description"] || o["twitter:description"], 220), i, s: plain(o["og:site_name"], 60), k: null, z: null };
   } catch { return ext ? file(u, null) : null; }
