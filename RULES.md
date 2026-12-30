@@ -1985,3 +1985,16 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - A signed-in reader is told once, at the first such like. Taking the like back removes the name; deleting the account removes all. Nothing for posts that are not public, nor banned people.
 - The line stands BELOW the buttons, so they do not move; a background refresh never adds a line. Not on Bayon videos.
 - Opportunities: `scrollbar-gutter: stable`, so the page does not move between tabs on Windows.
+
+## 30 Dec 2026, 14:28 — links, websites, documents, a person's Facebook post (Mak)
+- EVERY web address in a post, comment, profile, Page text or message can be tapped (`linksHTML`): https://…, www.…, taprom.com, moc.gov.kh/…, DOI numbers. Other sites open in a
+  new tab, taprom.com in the same one. A new place that shows people's words must use `linkify` or `postText`, never only `esc`.
+- A post may be ONLY a link. An address in the text becomes the post's link by itself; its card shows in the post window before posting (✕ = no card).
+- Website or document link → a card with the page's OWN title, text, picture (`server/src/linkcard.js`, table `link_cards`, kept 30 days). Nothing is copied: the picture stays on the owner's
+  server. PDF, Word, Excel…: kind and file name. A site that refuses robots (Phnom Penh Post, Khmer Times, ADB files) shows only its address or file name: normal, never go around it.
+- Documents are shared by LINK, never uploaded: copyright, viruses, storage. (Mak asked how; an upload for our own papers can come later, only for checked Pages.)
+- Website links of ordinary readers still wait for Mak's check (13 Dec rule unchanged): a nice card must not help scam sites.
+- The server opens only public web addresses (no IP numbers, private names, ports, passwords), also after a redirect; strangers cannot use it.
+- Facebook: to show a person's words with the video they shared, use the link of THAT PERSON'S post, not of the video. The tip in the post window says so (it used to advise the video's link).
+  Public posts of persons show whole (seen 30 Dec on Mak's own post). A post that shares another person's video is not proven yet: check the first one.
+- Checks: tools/local/check_links.py, server/test/link.test.mjs; live: "Facebook box probe", video = fb-person, words = addresses.

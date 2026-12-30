@@ -10,6 +10,7 @@ not permission. So every story uses up-to-date photos and video **only in these 
    Use the platform's own embed of the outlet's or official post: Telegram, Facebook, Instagram, YouTube, X,
    TikTok. The photo or video stays on the owner's account, shows their name and links back to them.
    The radar already lists these for each talking point (📷 photo, 🎬 video links from Telegram channels).
+   A link to a website or document shows that page's own preview picture from its own server, with its name and a link (30 Dec).
 2. **Free-licence media**, with the licence and author credited as the licence requires:
    Wikimedia Commons, Creative Commons (CC BY, CC BY-SA, CC0), public domain.
 3. **Official handouts** a ministry, embassy, company or organisation releases for media use, credited.
