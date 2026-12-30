@@ -159,6 +159,7 @@ import { askCare } from "./askhealth.js";
 import { askForecast, askHotline, oneCite, tidyKhmer, keepChecked } from "./askfocus.js";
 import { aboutChunk, isAbout, isTemple, templeChunk, khmerLetters, ABOUT_RULES } from "./askabout.js";
 import { srcText, FORMAT, ASK_TOPICS, ASK_OFFICIAL, ASK_MAKE, askIsSmall, ASK_NEWS, askCore, askTopicsOf, askPick, askPrompt, askCites } from "./asklib.js";
+import { linkCard, safeUrl } from "./linkcard.js";
 export const RED_WORDS = [
   // gambling and betting (never on the site)
   "casino", "betting", "sportsbook", "slot game", "online slot", "baccarat", "ភ្នាល់", "កាស៊ីណូ", "ល្បែងស៊ីសង", "បាការ៉ា",
@@ -280,6 +281,7 @@ export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil(startJob(event.scheduledTime, env));
     ctx.waitUntil(fixFbLinks(env).catch((e) => console.log("fb links", e)));
+    ctx.waitUntil(cardsMissing(env).catch((e) => console.log("link cards", e)));      // 30 Dec
     ctx.waitUntil(editorAlerts(env, event.scheduledTime).catch((e) => console.log("alerts", e)));
     ctx.waitUntil(translateMissing(env).catch((e) => console.log("topic names", e)));
     ctx.waitUntil(ordersEscalate(env).catch((e) => console.log("orders escalate", e)));   // 22 Dec   // 20 Dec: member topics in both languages
@@ -356,6 +358,7 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
     return json({ marks: r.results.map((x) => (x.state === "ok" ? x : { pub: x.pub, state: "hide" })) }, 200, { "Cache-Control": "max-age=30" });
   }
   const me = await currentUser(req, env);
+  if (m === "GET" && p === "/api/link") return cardAsk(env, me, String(url.searchParams.get("url") || ""));      // 30 Dec
   if (m === "GET" && p === "/api/deals") return dealsList(url, env, me);   // 21 Dec: deals test page
   if (m === "POST" && (mm = p.match(/^\/api\/deals\/(\d{1,9})\/tap$/))) return dealTap(req, env, +mm[1]);   // 24 Dec
   if (m === "GET" && p === "/api/maplink" && me) return mapLink(url.searchParams.get("url"));
@@ -615,7 +618,7 @@ async function createPost(req, env, me, ctx = { waitUntil: (p) => p }) {
   const media = body.media_key ? await db.prepare("SELECT * FROM uploads WHERE key = ? AND user_id = ? AND post_id IS NULL")
     .bind(String(body.media_key), me.id).first() : null;
   if (body.media_key && !media) throw fail("the photo or video was not found, add it again");
-  if (kind === "post" && !text && !media) throw fail("write something first");
+  if (kind === "post" && !text && !media && !link) throw fail("write something first");      // 30 Dec (Mak): a link alone is enough
   const today = await db.prepare("SELECT COUNT(*) AS n FROM posts WHERE user_id = ? AND created > ?").bind(me.id, now() - DAY).first();
   if (today.n >= POSTS_PER_DAY && !isEditor(me, env)) throw fail(`limit: ${POSTS_PER_DAY} posts a day`, 429);
   const trusted = isEditor(me, env) || !!me.trusted;
@@ -638,6 +641,7 @@ async function createPost(req, env, me, ctx = { waitUntil: (p) => p }) {
   }
   if (shared && isShortLink(link)) ctx.waitUntil(resolveLink(shared, fetch, 3).then((real) => real !== shared &&
     env.DB.prepare("UPDATE posts SET link = ?, platform = ? WHERE id = ? AND link = ?").bind(real, platformOf(real) || "web", id, shared).run()).catch(() => {}));
+  await cardSoon(env, link, platform, ctx);
   const post = await getPost(env, id);
   if (post && post.status === "public") ctx.waitUntil(cardsSoon(env));     // share card made in the background
   const hint = await videoHint(link, platform);
@@ -649,16 +653,17 @@ const CARD_SINCE = 1796648100;   // 7 Dec 19:56: cards drawn by pages still open
 const CARD_DESIGN = "2";         // the page sends ?d=2; older open pages (words over the picture) are refused
 const POST_SQL = `SELECT p.id, p.kind, p.text, p.link, p.platform, p.topic, p.status, p.held_why, p.created, e.edited,
   u.id AS uid, u.name, u.username, u.photo, u.trusted, u.tg_id, up.key AS media_key, up.type AS media_type, bd.kind AS badge, CASE WHEN pc.v >= ${CARD_SINCE} THEN pc.v END AS card,
-  pp.page_id AS pg_id, pg.name_km AS pg_km, pg.name_en AS pg_en, pg.handle AS pg_handle, pg.logo AS pg_logo, pg.kind AS pg_kind
+  pp.page_id AS pg_id, pg.name_km AS pg_km, pg.name_en AS pg_en, pg.handle AS pg_handle, pg.logo AS pg_logo, pg.kind AS pg_kind, lc.card AS link_card
   FROM posts p JOIN users u ON u.id = p.user_id
   LEFT JOIN post_edits e ON e.post_id = p.id LEFT JOIN uploads up ON up.post_id = p.id LEFT JOIN badges bd ON bd.user_id = u.id
   LEFT JOIN post_cards pc ON pc.post_id = p.id
-  LEFT JOIN post_pages pp ON pp.post_id = p.id LEFT JOIN pages pg ON pg.id = pp.page_id`;
+  LEFT JOIN post_pages pp ON pp.post_id = p.id LEFT JOIN pages pg ON pg.id = pp.page_id
+  LEFT JOIN link_cards lc ON lc.url = p.link AND lc.ok = 1`;
 // Part 2: a post made as a Page shows only while the Page is live
 const PAGE_OK = "(pp.page_id IS NULL OR pg.status = 'live')";
 function shape(r, env) {
   return { id: r.id, kind: r.kind, text: r.text, link: r.link, platform: r.platform, topic: r.topic, status: r.status,
-    held_why: r.held_why, created: r.created, edited: r.edited || null, card: r.card || null,
+    held_why: r.held_why, created: r.created, edited: r.edited || null, card: r.card || null, lc: r.link_card ? JSON.parse(r.link_card) : null,
     media: r.media_key ? { url: `/m/${r.media_key}`, type: r.media_type } : null,
     user: { id: r.uid, name: r.name, username: r.username, photo: r.photo, trusted: !!r.trusted || isEditor(r, env), badge: r.badge || null },
     page: pageMini(r) };
@@ -679,6 +684,36 @@ async function signedMediaURL(env, key) { const h = Math.floor(now() / SIG_HOUR)
 async function signPending(env, posts) {
   for (const p of posts) if (p && p.media && p.status !== "public") p.media.url = await signedMediaURL(env, p.media.url.slice(3));
   return posts;
+}
+// 30 Dec (Mak): the card of a website or document link. Kept 30 days; a site that did not answer is asked again (4 times at most).
+async function cardOf(env, link, fetcher = fetch) {
+  const row = await env.DB.prepare("SELECT ok, card, tries, at FROM link_cards WHERE url = ?").bind(link).first();
+  if (row && (row.ok ? row.at > now() - 30 * DAY : row.tries >= 4 || row.at > now() - 600)) return row.ok ? JSON.parse(row.card) : null;
+  const c = await linkCard(link, fetcher, env.LINK_LOCAL === "1");
+  if (!c && row && row.ok) { await env.DB.prepare("UPDATE link_cards SET at = ? WHERE url = ?").bind(now(), link).run(); return JSON.parse(row.card); }      // an old card is better than none
+  await env.DB.prepare("INSERT INTO link_cards (url, ok, card, tries, at) VALUES (?1, ?2, ?3, 1, ?4) ON CONFLICT(url) DO UPDATE SET ok = ?2, card = ?3, tries = tries + 1, at = ?4")
+    .bind(link, c ? 1 : 0, c ? JSON.stringify(c) : null, now()).run();
+  return c;
+}
+// while posting: 4 s at most, then it goes on in the background
+async function cardSoon(env, link, platform, ctx) {
+  if (platform !== "web" || !safeUrl(link, env.LINK_LOCAL === "1")) return;
+  const job = cardOf(env, link).catch(() => null); ctx.waitUntil(job);
+  await Promise.race([job, new Promise((r) => setTimeout(r, 4000))]);
+}
+async function cardsMissing(env) {
+  const { results } = await env.DB.prepare(`SELECT DISTINCT p.link FROM posts p LEFT JOIN link_cards lc ON lc.url = p.link WHERE p.status = 'public' AND p.platform = 'web'
+      AND (lc.url IS NULL OR (lc.ok = 0 AND lc.tries < 4) OR (lc.ok = 1 AND lc.at < ?)) ORDER BY p.id DESC LIMIT 8`).bind(now() - 30 * DAY).all();
+  for (const x of results) await cardOf(env, x.link).catch(() => null);
+}
+// the post window shows the card before posting: signed-in members only, 60 new links a day each
+const CARD_ASK = new Map();
+async function cardAsk(env, me, link) {
+  if (!me || me.banned) throw fail("sign in first", 401);
+  if (platformOf(link) !== "web" || !safeUrl(link, env.LINK_LOCAL === "1")) return json({ card: null });
+  const k = me.id + ":" + Math.floor(now() / DAY), n = (CARD_ASK.get(k) || 0) + 1; if (CARD_ASK.size > 5000) CARD_ASK.clear(); CARD_ASK.set(k, n);
+  if (n > 60) throw fail("too many links today", 429);
+  return json({ card: await cardOf(env, link) }, 200, { "Cache-Control": "no-store" });
 }
 async function getPost(env, id) {
   const r = await env.DB.prepare(`${POST_SQL} WHERE p.id = ?`).bind(id).first();
@@ -758,7 +793,7 @@ async function editPost(req, env, me, id, ctx = { waitUntil: (p) => p }) {
   const platform = link ? platformOf(link) : null;
   if (link && !platform) throw fail("the link is not valid");
   if (old.kind === "phos" && !link) throw fail("ផុស needs a link to a post");
-  if (old.kind === "post" && !text) throw fail("write something first");
+  if (old.kind === "post" && !text && !link) throw fail("write something first");
   const ppg = await env.DB.prepare("SELECT pg.* FROM post_pages pp JOIN pages pg ON pg.id = pp.page_id WHERE pp.post_id = ?").bind(id).first();
   const editor = isEditor(me, env);
   if (ppg && !editor && await pageFrozen(env, ppg.id)) throw fail("this Page is paused by the editor; it cannot edit for now", 423);
@@ -780,6 +815,7 @@ async function editPost(req, env, me, id, ctx = { waitUntil: (p) => p }) {
   }
   await env.DB.prepare("INSERT INTO post_edits (post_id, edited) VALUES (?, ?) ON CONFLICT(post_id) DO UPDATE SET edited = excluded.edited").bind(id, now()).run();
   await env.DB.prepare("DELETE FROM post_cards WHERE post_id = ?").bind(id).run();      // text changed: the card is made again
+  if (link !== old.link) await cardSoon(env, link, platform, ctx);
   const edited = await getPost(env, id);
   if (edited && edited.status === "public") ctx.waitUntil(cardsSoon(env));
   const hint = link !== old.link ? await videoHint(link, platform) : null;
@@ -2290,12 +2326,13 @@ async function shareInfo(req, env, id, en) {
   } else if ((mm = id.match(/^u(\d{1,12})$/))) {
     // a post made as a Page carries the Page's name, never the admin's (Part 2)
     const row = await env.DB.prepare(`SELECT p.id, p.text, p.link, p.platform, COALESCE(pg.name_km, u.name) AS name, (SELECT key FROM uploads WHERE post_id = p.id AND type = 'image' LIMIT 1) AS img, (SELECT key FROM uploads WHERE post_id = p.id AND type = 'video' LIMIT 1) AS vid,
-      (SELECT v FROM post_cards WHERE post_id = p.id AND v >= ${CARD_SINCE}) AS card
+      (SELECT v FROM post_cards WHERE post_id = p.id AND v >= ${CARD_SINCE}) AS card, (SELECT card FROM link_cards WHERE url = p.link AND ok = 1) AS lc
       FROM posts p JOIN users u ON u.id = p.user_id LEFT JOIN post_pages pp ON pp.post_id = p.id LEFT JOIN pages pg ON pg.id = pp.page_id
       WHERE p.id = ? AND p.status = 'public' AND u.banned = 0 AND (pp.page_id IS NULL OR pg.status = 'live')`).bind(+mm[1]).first();
     let pc;
     if (row) {
-      const text = clip(String(row.text || "").replace(/(^|\s)#[^\s#]+/g, " ").trim() || row.text, 300);     // 26 Dec: a preview title is words, not hashtags
+      const lc = row.platform === "web" && row.lc ? JSON.parse(row.lc) : null;      // 30 Dec: a post that is only a link carries the page's title
+      const text = clip(String(row.text || "").replace(/(^|\s)#[^\s#]+/g, " ").trim() || (lc && lc.t) || row.text, 300);     // 26 Dec: a preview title is words, not hashtags
       info.title = clip(`${row.name} · តាព្រហ្ម ខ្មែរ-អាស៊ី`, 120);
       info.desc = text || (row.link ? clip(row.link, 200) : info.desc);
       if (text) info.title = clip(text, 110) + ` — ${row.name}`;
@@ -2304,6 +2341,7 @@ async function shareInfo(req, env, id, en) {
       // 16 Dec (Mak): a video uploaded on the site is offered AS A VIDEO to apps that play a video link (og:video)
       if (row.vid) info.video = new URL(req.url).origin + "/m/" + row.vid;
       if (row.img) info.image = new URL(req.url).origin + "/m/" + row.img;                       // uploaded photo as it is
+      else if (lc && lc.i) info.image = lc.i;                                                    // the linked page's own picture
       else if (row.link && /^(facebook|tiktok|instagram|telegram|bluesky|x|threads|whatsapp|linkedin)$/.test(platformOf(row.link) || "")) {
         // Mak (9 Dec): a shared Facebook/Telegram/TikTok/Instagram/Bluesky post gets OUR card ("Share cards" job:
         // the post's words + "from <platform> · <who>"), not the original's preview (Bluesky's was a bare box).

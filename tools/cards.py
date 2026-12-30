@@ -390,7 +390,7 @@ def wanted() -> dict[str, tuple[str, str | None, dict | None, str]]:
             url = m["url"] if m["url"].startswith("http") else API + m["url"]
             out[cid] = ("", p.get("topic"), {"src": url, "video": True}, "km")
         elif not m and not social:
-            words = re.sub(r"(^|\s)#[^\s#]+", " ", p.get("text") or "").strip() or (p.get("user") or {}).get("name", "")
+            words = re.sub(r"(^|\s)#[^\s#]+", " ", p.get("text") or "").strip() or (p.get("lc") or {}).get("t") or (p.get("user") or {}).get("name", "")
             out[cid] = (words, p.get("topic"), None, "km")
     READER_META.update(posts_meta)                     # 20 Dec: goes to the post server with the card, not to docs/
     (OUT / "posts.json").unlink(missing_ok=True)
