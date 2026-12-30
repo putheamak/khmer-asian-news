@@ -1998,3 +1998,9 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Facebook: to show a person's words with the video they shared, use the link of THAT PERSON'S post, not of the video. The tip in the post window says so (it used to advise the video's link).
   Public posts of persons show whole (seen 30 Dec on Mak's own post). A post that shares another person's video is not proven yet: check the first one.
 - Checks: tools/local/check_links.py, server/test/link.test.mjs; live: "Facebook box probe", video = fb-person, words = addresses.
+
+### 30 Dec 2026, 15:27 — uploading files (Mak: "personal account could not upload files, exceptional uploading as page account")
+- PERSONAL accounts never upload documents (PDF, Word, Excel, ZIP…): they paste a link. Photos and videos as before.
+- Only a PAGE that Mak has checked may upload documents. NOT BUILT YET: until then nobody can. The server looks inside every file (`looksLike`), so a document with a photo's name is refused.
+- Proposed safeguards for Pages, waiting for Mak's yes: PDF only; 10 MB; 5 a day per Page; "we own this or have permission" ticked each time; Mak allows each Page by hand; its first 3 files wait
+  for his check; "Report" takes a file down until checked; PDFs with scripts or hidden files refused; opened in a new tab as a file, never as a page of taprom.com.

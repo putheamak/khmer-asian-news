@@ -1152,12 +1152,20 @@ export const MEDIA_TYPES = { "image/jpeg": ["image", "jpg"], "image/png": ["imag
   "video/mp4": ["video", "mp4"], "video/webm": ["video", "webm"], "video/quicktime": ["video", "mov"] };
 export const MEDIA_MAX = { image: 8 * 1024 * 1024, video: 50 * 1024 * 1024 };
 const UPLOADS_PER_DAY = 20;
+export function looksLike(ct, b) {
+  const at = (i, x) => [...x].every((c, k) => b[i + k] === c.charCodeAt(0));
+  if (ct === "image/jpeg") return b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff;
+  if (ct === "image/png") return b[0] === 0x89 && at(1, "PNG");
+  if (ct === "image/webp") return at(0, "RIFF") && at(8, "WEBP");
+  if (ct === "video/webm") return b[0] === 0x1a && b[1] === 0x45 && b[2] === 0xdf && b[3] === 0xa3;
+  return ["ftyp", "moov", "mdat", "wide", "free", "skip"].some((x) => at(4, x));      // MP4 and MOV
+}
 async function upload(req, env, me) {
   if (!me) throw fail("please sign in", 401);
   if (!env.MEDIA) throw fail("file storage is not ready yet", 503);
   const ct = (req.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
   const t = MEDIA_TYPES[ct];
-  if (!t) throw fail("only photos (JPG, PNG, WebP) or videos (MP4, WebM, MOV)");
+  if (!t) throw fail("only photos (JPG, PNG, WebP) or videos (MP4, WebM, MOV). For a document, paste its link");
   const size = Number(req.headers.get("content-length") || 0);
   if (!size || size > MEDIA_MAX[t[0]]) throw fail(t[0] === "image" ? "photo: 8 MB at most" : "video: 50 MB at most", 413);
   const today = await env.DB.prepare("SELECT COUNT(*) AS n FROM uploads WHERE user_id = ? AND created > ?").bind(me.id, now() - DAY).first();
@@ -1166,6 +1174,9 @@ async function upload(req, env, me) {
   const obj = await env.MEDIA.put(key, req.body, { httpMetadata: { contentType: ct, cacheControl: "public, max-age=31536000, immutable" },
     customMetadata: { user: String(me.id) } });
   if (!obj || obj.size > MEDIA_MAX[t[0]]) { if (obj) await env.MEDIA.delete(key); throw fail("file too big", 413); }
+  // 30 Dec (Mak): documents are not uploaded. The file itself is looked at, not only the name it was given: a PDF or a program called ".jpg" is refused
+  const top = await env.MEDIA.get(key, { range: { offset: 0, length: 16 } });
+  if (!top || !looksLike(ct, new Uint8Array(await top.arrayBuffer()))) { await env.MEDIA.delete(key); throw fail("this file is not a real photo or video. For a document, paste its link"); }
   await env.DB.prepare("INSERT INTO uploads (key, user_id, type, bytes, created) VALUES (?, ?, ?, ?, ?)")
     .bind(key, me.id, t[0], obj.size, now()).run();
   return json({ key, type: t[0], url: await signedMediaURL(env, key) }, 201);

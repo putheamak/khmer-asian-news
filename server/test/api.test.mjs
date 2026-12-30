@@ -1111,6 +1111,15 @@ test("29 Dec (Mak): names of people who liked or reposted — only new likes tha
   assert.equal((await api("/api/me", { method: "DELETE", token: b, body: { confirm: "DELETE" } })).status, 200); assert.deepEqual((await who()).likes, []);
 });
 
+test("30 Dec (Mak): nobody uploads documents — not as a PDF, not hidden behind a photo or video name", async () => {
+  for (const [n, id] of [["Mak", 1001], ["Sopheap", 873000 + run]]) {
+    const token = await signIn(id, n), up = (type, body) => fetch(`${BASE}/api/upload`, { method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": type }, body });
+    for (const type of ["application/pdf", "application/msword", "application/zip", "text/html", "image/svg+xml"]) assert.equal((await up(type, "%PDF-1.7 aaaaaaaaaaaaaaaa")).status, 400, type);
+    for (const [type, body] of [["image/jpeg", "%PDF-1.7 aaaaaaaaaaaaaaaa"], ["image/png", "MZ program aaaaaaaaaaaaaa"], ["video/mp4", "PK zip aaaaaaaaaaaaaaaaaaa"], ["image/webp", "<html><script>aaaaaaaaaaa"]]) assert.equal((await up(type, body)).status, 400, type);
+    assert.equal((await up("image/png", Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64"))).status, 201);
+  }
+});
+
 test("29 Dec (Mak): Opportunities is public — readers get only approved and hidden marks; a waiting call is never named", async () => {
   const ed = await signIn(1001, "Mak"), id = `opp-test-${run}`, list = async () => (await api("/api/opps")).data.marks.filter((x) => x.pub.startsWith(id));
   const put = (i, body) => api("/api/pubs/" + i, { method: "POST", token: ed, body });
