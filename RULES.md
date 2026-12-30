@@ -2032,3 +2032,10 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - A file under check is never opened, not even by Mak: that is the protection.
 - Removing a document that was refused, or the editor's own test, is no warning for the Page. An editor's account cannot be banned from the review desk.
 - The job's self-test on every run: all PDF rules + the virus scanner twice (clean file, test virus). The full one: `doc_check.py --selftest`.
+
+### 30 Dec 2026, 23:27 — YouTube news channels in the afternoon run (Mak: "if it would not add any Gemini cost, please go ahead")
+- At 14:48 YouTube's public feeds answered 503 for 6 to 9 of our 9 news channels (27, 28, 29, 30 Dec); morning and evening runs were fine.
+- Now: a feed that fails is read from YouTube's official API at once (free, the key Bayon already uses). Only if that fails too: one more try after 3 minutes (config `radar: youtube_retry_seconds`, default 180), for all channels together. A normal run never waits.
+- No Gemini call is made for this. More headlines can still mean other stories are chosen; the daily limit and the number of stories a run stay the same.
+- Tests: tests/test_youtube_retry.py. Live comparison of both ways: workflow "Watch check (read only)" with news = true (30 Dec: same videos and titles for all 9).
+- Flex comparison of 30 Dec, 15:30 (in Mak's old chat): 51 % of calls at half price since 27 Dec (15 % before), $0.032 a story, runs 20 minutes instead of 12. January: about $0.063 a story, 10 a day = $0.63; without Flex $0.089. Claude's advice: keep Flex and the cut step. Both stay on.
