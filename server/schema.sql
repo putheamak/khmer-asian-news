@@ -536,3 +536,23 @@ CREATE TABLE IF NOT EXISTS ask_cache (k TEXT PRIMARY KEY, v TEXT NOT NULL, at IN
 
 -- 30 Dec (Mak): what a linked website or document says about itself (title, text, address of its picture), for the card under a post
 CREATE TABLE IF NOT EXISTS link_cards (url TEXT PRIMARY KEY, ok INTEGER NOT NULL, card TEXT, tries INTEGER NOT NULL DEFAULT 1, at INTEGER NOT NULL);
+
+-- 30 Dec 15:47 (Mak): PDF documents, uploaded only as a Page that the editor allowed (page_docs). scan: wait | ok | bad; nobody can open a file before ok
+CREATE TABLE IF NOT EXISTS page_docs (page_id INTEGER PRIMARY KEY, by_user INTEGER, created INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS doc_files (
+  key        TEXT PRIMARY KEY,         -- uploads.key
+  page_id    INTEGER NOT NULL,
+  user_id    INTEGER NOT NULL,
+  name       TEXT NOT NULL,            -- shown on the card
+  rights     INTEGER,                  -- when «we own this or have permission» was ticked
+  scan       TEXT NOT NULL DEFAULT 'wait',
+  why        TEXT,                     -- why the file was refused
+  pages      INTEGER,
+  links      TEXT,                     -- websites the PDF links to (for the editor)
+  hold       TEXT,                     -- the Page rule's own reason to wait (words, links)
+  approved   INTEGER,                  -- when it first became public
+  cleared    INTEGER,                  -- the editor looked at it after a report
+  created    INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS doc_files_page ON doc_files (page_id, created);
+CREATE INDEX IF NOT EXISTS doc_files_scan ON doc_files (scan);

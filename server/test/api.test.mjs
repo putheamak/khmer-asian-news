@@ -230,7 +230,7 @@ test("Import files: photo uploaded, posted (new member waits for review, trusted
   const up = async (token, body, type = "image/png") => fetch(`${BASE}/api/upload`, { method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": type }, body });
   assert.equal((await fetch(`${BASE}/api/upload`, { method: "POST", headers: { "Content-Type": "image/png" }, body: png })).status, 401);
   const newbie = await signIn(810000 + run, "New");
-  assert.equal((await up(newbie, png, "application/pdf")).status, 400);
+  assert.equal((await up(newbie, png, "application/pdf")).status, 403);
   const u1 = await (await up(newbie, png)).json();
   assert.match(u1.key, /^u\d+\/[a-f0-9]{20}\.png$/);
   const p1 = (await api("/api/posts", { method: "POST", token: newbie, body: { text: "Rice field #Takeo", media_key: u1.key } })).data.post;
@@ -1114,10 +1114,47 @@ test("29 Dec (Mak): names of people who liked or reposted — only new likes tha
 test("30 Dec (Mak): nobody uploads documents — not as a PDF, not hidden behind a photo or video name", async () => {
   for (const [n, id] of [["Mak", 1001], ["Sopheap", 873000 + run]]) {
     const token = await signIn(id, n), up = (type, body) => fetch(`${BASE}/api/upload`, { method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": type }, body });
-    for (const type of ["application/pdf", "application/msword", "application/zip", "text/html", "image/svg+xml"]) assert.equal((await up(type, "%PDF-1.7 aaaaaaaaaaaaaaaa")).status, 400, type);
+    for (const type of ["application/pdf", "application/msword", "application/zip", "text/html", "image/svg+xml"]) assert.equal((await up(type, "%PDF-1.7 aaaaaaaaaaaaaaaa")).status, type === "application/pdf" ? 403 : 400, type);
     for (const [type, body] of [["image/jpeg", "%PDF-1.7 aaaaaaaaaaaaaaaa"], ["image/png", "MZ program aaaaaaaaaaaaaa"], ["video/mp4", "PK zip aaaaaaaaaaaaaaaaaaa"], ["image/webp", "<html><script>aaaaaaaaaaa"]]) assert.equal((await up(type, body)).status, 400, type);
     assert.equal((await up("image/png", Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64"))).status, 201);
   }
+});
+
+test("30 Dec 15:47 (Mak): PDF documents only as an allowed Page; closed until checked; private; first 3 wait; one report closes", async () => {
+  const ed = await signIn(1001, "Mak"), owner = await signIn(874000 + run, "Sokha"), other = await signIn(875000 + run, "Reader"), H = { "X-Job-Key": createHmac("sha256", "localtest").update("cards-job").digest("hex") };
+  const pg = (await api("/api/me/pages", { method: "POST", token: owner, body: { name_km: "មេសរី", name_en: "Docs", handle: "docs" + run, kind: "business", site: "https://mesri.org", about: "" } })).data.page;
+  const act = (id, action) => api("/api/mod/pages/" + id, { method: "POST", token: ed, body: { action } }), live = (on) => api("/api/mod/docs", { method: "POST", token: ed, body: { live: on } });
+  await act(pg.id, "approve"); await live(false);
+  const up = async (token, page, body = "%PDF-1.7 " + "a".repeat(50), q = "&name=Report_2026.pdf") => { const r = await fetch(`${BASE}/api/upload?page=${page}${q}`, { method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/pdf" }, body }); return { status: r.status, data: await r.json() }; };
+  const post = (token, key, x = {}) => api("/api/posts", { method: "POST", token, body: { kind: "post", text: "របាយការណ៍", adult: true, as_page: pg.id, media_key: key, rights: true, ...x } });
+  const job = (path = "", o = {}) => fetch(`${BASE}/api/job/docs${path}`, { ...o, headers: { ...(o.key === false ? {} : H), "Content-Type": "application/json" } }), result = (key, b) => job("/" + key, { method: "POST", body: JSON.stringify(b) });
+  const one = async (id) => (await api("/api/mod", { token: ed })).data.posts.find((x) => x.id === id), open = async (u) => (await fetch(BASE + u)).status, feed = async (id) => (await api("/api/feed")).data.posts.find((x) => x.id === id);
+  assert.equal((await up(owner, "")).status, 403); assert.equal((await up(owner, pg.id)).status, 403);        // personal account; Page not allowed yet
+  await act(pg.id, "docs_on"); assert.equal((await up(owner, pg.id)).status, 403);                            // private mode: only the editor
+  assert.equal((await api("/api/me/pages", { token: owner })).data.pages[0].docs, false);                   // and the owner sees no button
+  assert.equal((await api("/api/mod/docs", { method: "POST", token: owner, body: { live: true } })).status, 403);
+  await live(true); assert.equal((await up(other, pg.id)).status, 403); assert.equal((await up(owner, pg.id, "MZ program aaaaaaa")).status, 400);
+  const a = await up(owner, pg.id); assert.equal(a.status, 201, JSON.stringify(a.data)); assert.equal(a.data.name, "Report 2026"); const k1 = a.data.key;
+  assert.equal((await post(owner, k1, { rights: undefined })).status, 400); assert.equal((await post(owner, k1, { as_page: undefined })).status, 403);
+  await live(false); const p1 = (await post(owner, k1)).data.post; assert.equal(p1.status, "pending"); assert.match(p1.held_why, /virus check running/);
+  assert.equal(await open(p1.media.url), 404); assert.equal((await api(`/api/mod/${p1.id}`, { method: "POST", token: ed, body: { action: "approve" } })).status, 409);      // closed, and nobody can approve it
+  assert.equal((await job("", { key: false })).status, 403); assert.ok((await (await job()).json()).docs.some((d) => d.key === k1)); assert.equal((await job("/" + k1)).status, 200);
+  await result(k1, { ok: true, pages: 4, links: ["cdri.org.kh"] }); let q = await one(p1.id); assert.match(q.held_why, /private test/); assert.equal(q.media.pages, 4); assert.deepEqual(q.media.links, ["cdri.org.kh"]);
+  assert.equal(await open("/m/" + k1), 404); const f = await fetch(BASE + q.media.url); assert.equal(f.status, 200); assert.equal(f.headers.get("content-type"), "application/pdf"); assert.match(f.headers.get("content-disposition"), /Report%202026\.pdf/); assert.equal(f.headers.get("cache-control"), "no-store");
+  assert.equal((await api(`/api/mod/${p1.id}`, { method: "POST", token: ed, body: { action: "approve" } })).status, 409);      // private mode: nothing can go public…
+  await api("/api/posts/" + p1.id, { method: "PATCH", token: ed, body: { kind: "post", text: "កែ" } }); assert.equal(await feed(p1.id), undefined);      // …not even by an edit of the editor
+  await live(true); assert.equal((await api(`/api/mod/${p1.id}`, { method: "POST", token: ed, body: { action: "approve" } })).status, 200); assert.equal(await open("/m/" + k1), 200); assert.equal((await feed(p1.id)).media.links, undefined);
+  // a refused file: never shown, not kept
+  const k2 = (await up(owner, pg.id)).data.key, p2 = (await post(owner, k2)).data.post; await result(k2, { ok: false, why: "the PDF contains a script" }); q = await one(p2.id); assert.match(q.held_why, /refused: the PDF contains a script/);
+  assert.equal(await open(q.media.url), 404); assert.equal((await job("/" + k2)).status, 404); assert.equal((await api(`/api/mod/${p2.id}`, { method: "POST", token: ed, body: { action: "approve" } })).status, 409);
+  // files 2 and 3 wait for the editor, file 4 goes public by itself after the check; the 6th of the day is refused
+  let last; for (const n of [2, 3, 4]) { const k = (await up(owner, pg.id)).data.key; if (n === 3) await result(k, { ok: true, pages: 1 }); last = (await post(owner, k)).data.post; if (n !== 3) await result(k, { ok: true, pages: 1 });
+    if (n < 4) { assert.match((await one(last.id)).held_why, new RegExp(`file ${n} of the first 3`)); await api(`/api/mod/${last.id}`, { method: "POST", token: ed, body: { action: "approve" } }); } }
+  assert.ok(await feed(last.id)); assert.equal((await up(owner, pg.id)).status, 429);
+  // one report closes it at once; after the editor's look one report is not enough
+  await api(`/api/posts/${last.id}/report`, { method: "POST", token: other }); assert.equal(await feed(last.id), undefined); assert.match((await one(last.id)).held_why, /reported/);
+  await api(`/api/mod/${last.id}`, { method: "POST", token: ed, body: { action: "approve" } }); await api(`/api/posts/${last.id}/report`, { method: "POST", token: owner }); assert.ok(await feed(last.id));
+  await act(pg.id, "docs_off"); assert.equal((await up(ed, pg.id)).status, 403); await live(false);
 });
 
 test("29 Dec (Mak): Opportunities is public — readers get only approved and hidden marks; a waiting call is never named", async () => {

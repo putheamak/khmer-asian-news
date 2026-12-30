@@ -282,6 +282,7 @@ export default {
     ctx.waitUntil(startJob(event.scheduledTime, env));
     ctx.waitUntil(fixFbLinks(env).catch((e) => console.log("fb links", e)));
     ctx.waitUntil(cardsMissing(env).catch((e) => console.log("link cards", e)));      // 30 Dec
+    ctx.waitUntil(docsTidy(env).catch((e) => console.log("documents", e)));
     ctx.waitUntil(editorAlerts(env, event.scheduledTime).catch((e) => console.log("alerts", e)));
     ctx.waitUntil(translateMissing(env).catch((e) => console.log("topic names", e)));
     ctx.waitUntil(ordersEscalate(env).catch((e) => console.log("orders escalate", e)));   // 22 Dec   // 20 Dec: member topics in both languages
@@ -332,6 +333,7 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   if ((m === "GET" || m === "HEAD") && p.startsWith("/s/")) return sharePage(req, env, decodeURIComponent(p.slice(3)));
   if ((m === "GET" || m === "HEAD") && (mm0 = p.match(/^\/c\/(\d{1,12})\.jpg$/))) return serveCard(req, env, +mm0[1]);
   if (p === "/api/job/cards" || p.startsWith("/api/job/cards/")) return jobCards(req, env, decodeURIComponent(p.slice("/api/job/cards/".length)));
+  if (p === "/api/job/docs" || (mm0 = p.match(/^\/api\/job\/docs\/(u\d+\/[a-f0-9]{20}\.pdf)$/))) return jobDocs(req, env, p === "/api/job/docs" ? null : mm0[1]);      // 30 Dec
   if (m === "POST" && p === "/api/auth/telegram") return signInTelegram(req, env);
   if (m === "POST" && p === "/api/auth/sms") throw fail("SMS sign-in is not available yet; please sign in with Telegram", 501);
   if (m === "GET" && p === "/api/feed" && !url.searchParams.get("following")) {
@@ -445,7 +447,7 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   if (m === "POST" && p === "/api/notifications/seen") return seenNotes(env, me);
   if (m === "POST" && (mm = p.match(/^\/api\/follow\/(\d+)$/))) return follow(req, env, me, +mm[1]);
   if (m === "POST" && p === "/api/posts") return createPost(req, env, me, ctx);
-  if (m === "POST" && p === "/api/upload") return upload(req, env, me);
+  if (m === "POST" && p === "/api/upload") return upload(req, env, me, ctx);
   if (m === "POST" && (mm = p.match(/^\/api\/posts\/(\d+)\/card$/))) return saveCard(req, env, me, +mm[1]);
   if (m === "POST" && p === "/api/comments") return createComment(req, env, me);
   if (m === "POST" && (mm = p.match(/^\/api\/reposts\/([\w-]{1,48})$/))) return repost(req, env, me, mm[1]);
@@ -468,6 +470,10 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   if (m === "POST" && (mm = p.match(/^\/api\/mod\/users\/(\d+)$/))) return modUserAction(req, env, me, +mm[1]);
   if (m === "GET" && p === "/api/mod/badges") return modBadges(env);
   if (m === "GET" && p === "/api/mod/pages") return modPages(env);
+  if (m === "POST" && p === "/api/mod/docs") {      // the switch from private to public (no button: used only when Mak says so)
+    const on = (await req.json().catch(() => ({}))).live === true ? "1" : "0";
+    await env.DB.prepare("INSERT INTO meta (k, v) VALUES ('docs_live', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v").bind(on).run(); return json({ live: on === "1" });
+  }
   if (m === "GET" && p === "/api/mod/deals") return modDeals(env);
   if (m === "GET" && p === "/api/mod/counts") return modCounts(env);
   if (m === "GET" && p === "/api/mod/topics") return modTopicList(env);
@@ -621,6 +627,12 @@ async function createPost(req, env, me, ctx = { waitUntil: (p) => p }) {
   const media = body.media_key ? await db.prepare("SELECT * FROM uploads WHERE key = ? AND user_id = ? AND post_id IS NULL")
     .bind(String(body.media_key), me.id).first() : null;
   if (body.media_key && !media) throw fail("the photo or video was not found, add it again");
+  const doc = media && media.type === "doc" ? await db.prepare("SELECT * FROM doc_files WHERE key = ?").bind(media.key).first() : null;      // 30 Dec: a Page's PDF
+  if (media && media.type === "doc") {
+    if (!doc || !asPage || asPage.page.id !== doc.page_id) throw fail("a document can be posted only as the Page that uploaded it", 403);
+    if (body.rights !== true) throw fail("please confirm that the Page owns this document or has permission", 400);
+    if (doc.scan === "bad") throw fail("this document was refused: " + (doc.why || "not safe"));
+  }
   if (kind === "post" && !text && !media && !link) throw fail("write something first");      // 30 Dec (Mak): a link alone is enough
   const today = await db.prepare("SELECT COUNT(*) AS n FROM posts WHERE user_id = ? AND created > ?").bind(me.id, now() - DAY).first();
   if (today.n >= POSTS_PER_DAY && !isEditor(me, env)) throw fail(`limit: ${POSTS_PER_DAY} posts a day`, 429);
@@ -633,9 +645,16 @@ async function createPost(req, env, me, ctx = { waitUntil: (p) => p }) {
     why = await pageHold(env, { text, link, platform }, asPage.page);
     if (!why && media && !trusted) why = ((await pageTeam(env, asPage.page.id)) > 1 ? "page check: " : "yellow: ") + `new member's ${media.type}`;   // we host it: a second look
   }
+  if (doc) {
+    const nm = String(body.doc_name || "").replace(/[\u0000-\u001f\u200e\u200f\u202a-\u202e\u2066-\u2069<>]/g, "").trim().slice(0, 120) || doc.name;
+    await db.prepare("UPDATE doc_files SET rights = ?, hold = ?, name = ? WHERE key = ?").bind(now(), why, nm, doc.key).run();
+    if (!(why && why.startsWith("red:"))) why = await docWait(env, { ...doc, hold: why });
+  }
   const r = await db.prepare(`INSERT INTO posts (user_id, kind, text, link, platform, topic, status, held_why, created)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(me.id, kind, text, link, platform, topic, why ? "pending" : "public", why, now()).run();
   if (media) await db.prepare("UPDATE uploads SET post_id = ? WHERE key = ?").bind(r.meta.last_row_id, media.key).run();
+  if (doc && !why) await db.prepare("UPDATE doc_files SET approved = ? WHERE key = ?").bind(now(), doc.key).run();
+  if (doc && why) await docSettle(env, doc.key);      // the check may have finished in this very moment
   const id = r.meta.last_row_id;
   if (asPage) {
     await db.prepare("INSERT INTO post_pages (post_id, page_id, user_id) VALUES (?, ?, ?)").bind(id, asPage.page.id, me.id).run();
@@ -656,18 +675,19 @@ const CARD_SINCE = 1796648100;   // 7 Dec 19:56: cards drawn by pages still open
 const CARD_DESIGN = "2";         // the page sends ?d=2; older open pages (words over the picture) are refused
 const POST_SQL = `SELECT p.id, p.kind, p.text, p.link, p.platform, p.topic, p.status, p.held_why, p.created, e.edited,
   u.id AS uid, u.name, u.username, u.photo, u.trusted, u.tg_id, up.key AS media_key, up.type AS media_type, bd.kind AS badge, CASE WHEN pc.v >= ${CARD_SINCE} THEN pc.v END AS card,
-  pp.page_id AS pg_id, pg.name_km AS pg_km, pg.name_en AS pg_en, pg.handle AS pg_handle, pg.logo AS pg_logo, pg.kind AS pg_kind, lc.card AS link_card
+  pp.page_id AS pg_id, pg.name_km AS pg_km, pg.name_en AS pg_en, pg.handle AS pg_handle, pg.logo AS pg_logo, pg.kind AS pg_kind, lc.card AS link_card, up.bytes AS media_bytes, df.name AS doc_name, df.pages AS doc_pages, df.scan AS doc_scan, df.links AS doc_links
   FROM posts p JOIN users u ON u.id = p.user_id
   LEFT JOIN post_edits e ON e.post_id = p.id LEFT JOIN uploads up ON up.post_id = p.id LEFT JOIN badges bd ON bd.user_id = u.id
   LEFT JOIN post_cards pc ON pc.post_id = p.id
   LEFT JOIN post_pages pp ON pp.post_id = p.id LEFT JOIN pages pg ON pg.id = pp.page_id
-  LEFT JOIN link_cards lc ON lc.url = p.link AND lc.ok = 1`;
+  LEFT JOIN link_cards lc ON lc.url = p.link AND lc.ok = 1 LEFT JOIN doc_files df ON df.key = up.key`;
 // Part 2: a post made as a Page shows only while the Page is live
 const PAGE_OK = "(pp.page_id IS NULL OR pg.status = 'live')";
 function shape(r, env) {
   return { id: r.id, kind: r.kind, text: r.text, link: r.link, platform: r.platform, topic: r.topic, status: r.status,
     held_why: r.held_why, created: r.created, edited: r.edited || null, card: r.card || null, lc: r.link_card ? JSON.parse(r.link_card) : null,
-    media: r.media_key ? { url: `/m/${r.media_key}`, type: r.media_type } : null,
+    media: r.media_key ? { url: `/m/${r.media_key}`, type: r.media_type,
+      ...(r.media_type === "doc" ? { name: r.doc_name, pages: r.doc_pages, bytes: r.media_bytes, scan: r.doc_scan, ...(r.status !== "public" ? { links: JSON.parse(r.doc_links || "[]") } : {}) } : {}) } : null,
     user: { id: r.uid, name: r.name, username: r.username, photo: r.photo, trusted: !!r.trusted || isEditor(r, env), badge: r.badge || null },
     page: pageMini(r) };
 }
@@ -811,6 +831,9 @@ async function editPost(req, env, me, id, ctx = { waitUntil: (p) => p }) {
     status = "pending";
     heldWhy = why && why.startsWith("red:") ? why : old.held_why || why || "edited, waits for review";
   } else { status = why ? "pending" : "public"; heldWhy = why; }
+  const doc = await docOf(env, id);      // 30 Dec: an edit never opens a document that still waits
+  if (doc && old.status === "pending") { status = "pending"; heldWhy = old.held_why; }
+  else if (doc && status === "public") { const w = await docWait(env, doc); if (w) { status = "pending"; heldWhy = w; } }
   await env.DB.prepare("UPDATE posts SET text = ?, link = ?, platform = ?, topic = ?, status = ?, held_why = ? WHERE id = ?")
     .bind(text, link, platform, topic, status, heldWhy, id).run();
   if (ppg && !editor && heldWhy !== old.held_why) {
@@ -838,6 +861,8 @@ async function deletePost(env, me, id) {
 async function report(env, me, id) {
   await env.DB.prepare("INSERT OR IGNORE INTO reports (post_id, user_id, created) VALUES (?, ?, ?)").bind(id, me.id, now()).run();
   const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM reports WHERE post_id = ?").bind(id).first();
+  const doc = await docOf(env, id);      // 30 Dec: one report closes a document until the editor has looked (then the usual number)
+  if (doc && !doc.cleared && !me.banned) await env.DB.prepare("UPDATE posts SET status = 'pending', held_why = 'document: reported by a reader' WHERE id = ? AND status = 'public'").bind(id).run();
   if (r.n >= REPORTS_TO_HIDE)
     await env.DB.prepare("UPDATE posts SET status = 'pending', held_why = 'reported by readers' WHERE id = ? AND status = 'public'").bind(id).run();
   return json({ ok: true });
@@ -1152,6 +1177,74 @@ export const MEDIA_TYPES = { "image/jpeg": ["image", "jpg"], "image/png": ["imag
   "video/mp4": ["video", "mp4"], "video/webm": ["video", "webm"], "video/quicktime": ["video", "mov"] };
 export const MEDIA_MAX = { image: 8 * 1024 * 1024, video: 50 * 1024 * 1024 };
 const UPLOADS_PER_DAY = 20;
+// ---------- PDF documents of Pages (30 Dec, Mak) ----------
+// Personal accounts never upload documents. A Page may, once the editor allowed it (page_docs). Order: upload (closed) → the job
+// "Document check" (virus scanner + PDF rules, tools/doc_check.py) → the editor for the Page's first 3 files → public.
+// Private mode: until the editor opens it (meta docs_live), only the editor can upload and no document can become public.
+const DOC_MAX = 10 * 1024 * 1024, DOCS_PER_DAY = 5, DOC_FIRST = 3;
+const docsLive = async (env) => ((await env.DB.prepare("SELECT v FROM meta WHERE k = 'docs_live'").first()) || {}).v === "1";
+const docAllowed = async (env, pageId) => !!(await env.DB.prepare("SELECT 1 FROM page_docs WHERE page_id = ?").bind(pageId).first());
+const docOf = (env, postId) => env.DB.prepare("SELECT df.* FROM uploads up JOIN doc_files df ON df.key = up.key WHERE up.post_id = ?").bind(postId).first();
+async function docUpload(req, env, me, ctx) {
+  const db = env.DB, q = new URL(req.url).searchParams, r = await pageRole(env, me, Number(q.get("page")) || 0);
+  if (!r) throw fail("documents can be uploaded only as a Page. From your own account, paste the document's link", 403);
+  if (!(await docAllowed(env, r.page.id))) throw fail("the editor has not allowed documents for this Page yet", 403);
+  if (!isEditor(me, env) && !(await docsLive(env))) throw fail("documents are not open yet", 403);
+  if (await pageFrozen(env, r.page.id)) throw fail("this Page is paused by the editor; it cannot post for now", 423);
+  const size = Number(req.headers.get("content-length") || 0);
+  if (!size || size > DOC_MAX) throw fail("PDF: 10 MB at most", 413);
+  const n = await db.prepare("SELECT COUNT(*) AS n FROM doc_files WHERE page_id = ? AND created > ?").bind(r.page.id, now() - DAY).first();
+  if (n.n >= DOCS_PER_DAY) throw fail(`limit: ${DOCS_PER_DAY} documents a day for one Page`, 429);
+  const name = String(q.get("name") || "").replace(/\.pdf$/i, "").replace(/[\u0000-\u001f\u200e\u200f\u202a-\u202e\u2066-\u2069<>]/g, "").replace(/[_\s]+/g, " ").trim().slice(0, 120) || "PDF";
+  const key = `u${me.id}/${crypto.randomUUID().replace(/-/g, "").slice(0, 20)}.pdf`;
+  const obj = await env.MEDIA.put(key, req.body, { httpMetadata: { contentType: "application/pdf" }, customMetadata: { user: String(me.id) } });
+  const top = obj && obj.size <= DOC_MAX ? await env.MEDIA.get(key, { range: { offset: 0, length: 8 } }) : null;
+  if (!top || !/^%PDF-\d/.test(await top.text())) { if (obj) await env.MEDIA.delete(key); throw fail(obj && obj.size > DOC_MAX ? "PDF: 10 MB at most" : "this file is not a real PDF"); }
+  await db.batch([db.prepare("INSERT INTO uploads (key, user_id, type, bytes, created) VALUES (?, ?, 'doc', ?, ?)").bind(key, me.id, obj.size, now()),
+    db.prepare("INSERT INTO doc_files (key, page_id, user_id, name, created) VALUES (?, ?, ?, ?, ?)").bind(key, r.page.id, me.id, name, now())]);
+  if (env.GH_DISPATCH_TOKEN) ctx.waitUntil(dispatch("doc-check.yml", env).catch(() => {}));
+  return json({ key, type: "doc", name, bytes: obj.size }, 201);
+}
+// what a document post must wait for now; null = it may be public
+async function docWait(env, d) {
+  if (d.scan === "wait") return "document: virus check running";
+  if (d.scan !== "ok") return "document refused: " + (d.why || "not safe");
+  const also = d.hold && !d.approved ? " · " + d.hold.replace(/^(page check|yellow): /, "") : "";
+  if (!(await docsLive(env))) return "document: private test" + also;
+  const ok = await env.DB.prepare("SELECT COUNT(*) AS n FROM doc_files WHERE page_id = ? AND approved IS NOT NULL AND key != ?").bind(d.page_id, d.key).first();
+  if (!d.approved && ok.n < DOC_FIRST) return `document: file ${ok.n + 1} of the first ${DOC_FIRST}, the editor checks it` + also;
+  return d.approved ? null : d.hold || null;      // later files follow the Page's ordinary rule
+}
+// after the check: the post moves on (public, or the editor's queue) by itself
+async function docSettle(env, key) {
+  const db = env.DB, d = await db.prepare("SELECT df.*, up.post_id, p.status, p.held_why, p.user_id AS writer FROM doc_files df JOIN uploads up ON up.key = df.key LEFT JOIN posts p ON p.id = up.post_id WHERE df.key = ?").bind(key).first();
+  if (!d || !d.post_id || d.status !== "pending" || !String(d.held_why || "").startsWith("document: virus")) return;
+  const why = await docWait(env, d);
+  await db.prepare("UPDATE posts SET status = ?, held_why = ? WHERE id = ? AND status = 'pending'").bind(why ? "pending" : "public", why, d.post_id).run();
+  if (why && why.startsWith("page check:")) await pageTeamNote(env, { id: d.page_id, ...(await db.prepare("SELECT * FROM pages WHERE id = ?").bind(d.page_id).first()) }, d.writer, "u" + d.post_id);
+  if (!why) { await db.prepare("UPDATE doc_files SET approved = ? WHERE key = ?").bind(now(), key).run(); await notify(env, d.writer, "approved", null, "u" + d.post_id, null); }
+}
+async function jobDocs(req, env, key) {
+  if (!(await jobKeyOk(req, env))) throw fail("not allowed", 403);
+  const db = env.DB;
+  if (req.method === "GET" && !key) return json({ docs: (await db.prepare("SELECT key, name FROM doc_files WHERE scan = 'wait' ORDER BY created LIMIT 20").all()).results });
+  const d = await db.prepare("SELECT * FROM doc_files WHERE key = ?").bind(key || "").first();
+  if (!d) throw fail("not found", 404);
+  if (req.method === "GET") { const o = await env.MEDIA.get(key); if (!o) throw fail("not found", 404); return new Response(o.body, { headers: { "Content-Type": "application/octet-stream", "Cache-Control": "no-store" } }); }
+  const b = await req.json().catch(() => ({}));
+  if (typeof b.ok !== "boolean") throw fail("ok: true or false");
+  await db.prepare("UPDATE doc_files SET scan = ?, why = ?, pages = ?, links = ? WHERE key = ? AND scan = 'wait'")
+    .bind(b.ok ? "ok" : "bad", b.ok ? null : String(b.why || "not safe").slice(0, 200), Number(b.pages) || null, JSON.stringify((Array.isArray(b.links) ? b.links : []).slice(0, 12).map((x) => String(x).slice(0, 80))), key).run();
+  if (!b.ok) await env.MEDIA.delete(key);      // a refused file is not kept
+  await docSettle(env, key);
+  return json({ ok: true });
+}
+// the hourly timer: a check that did not come is started again; files of removed posts leave the storage
+async function docsTidy(env) {
+  if (await env.DB.prepare("SELECT 1 FROM doc_files WHERE scan = 'wait' AND created < ? AND created > ?").bind(now() - 600, now() - 3 * DAY).first() && env.GH_DISPATCH_TOKEN) await dispatch("doc-check.yml", env);
+  const { results } = await env.DB.prepare("SELECT df.key FROM doc_files df JOIN uploads up ON up.key = df.key JOIN posts p ON p.id = up.post_id WHERE p.status = 'removed' LIMIT 50").all();
+  for (const r of results) { await env.MEDIA.delete(r.key); await env.DB.batch([env.DB.prepare("DELETE FROM uploads WHERE key = ?").bind(r.key), env.DB.prepare("DELETE FROM doc_files WHERE key = ?").bind(r.key)]); }
+}
 export function looksLike(ct, b) {
   const at = (i, x) => [...x].every((c, k) => b[i + k] === c.charCodeAt(0));
   if (ct === "image/jpeg") return b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff;
@@ -1160,10 +1253,11 @@ export function looksLike(ct, b) {
   if (ct === "video/webm") return b[0] === 0x1a && b[1] === 0x45 && b[2] === 0xdf && b[3] === 0xa3;
   return ["ftyp", "moov", "mdat", "wide", "free", "skip"].some((x) => at(4, x));      // MP4 and MOV
 }
-async function upload(req, env, me) {
+async function upload(req, env, me, ctx) {
   if (!me) throw fail("please sign in", 401);
   if (!env.MEDIA) throw fail("file storage is not ready yet", 503);
   const ct = (req.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+  if (ct === "application/pdf") return docUpload(req, env, me, ctx);
   const t = MEDIA_TYPES[ct];
   if (!t) throw fail("only photos (JPG, PNG, WebP) or videos (MP4, WebM, MOV). For a document, paste its link");
   const size = Number(req.headers.get("content-length") || 0);
@@ -1768,9 +1862,10 @@ async function ordersEscalate(env) {
   if (desk) for (const o of results) await botCall(env, "sendMessage", { chat_id: desk, text: `⏰ #${o.no}: អ្នកលក់មិនទាន់ឆ្លើយ (${o.seller_name}${o.orders_tg ? " @" + o.orders_tg : ""}${o.seller_phone ? " · " + o.seller_phone : ""})` });
 }
 async function serveMedia(req, env, key) {
-  if (!env.MEDIA || !/^u\d+\/[a-f0-9]{20}\.(jpg|png|webp|mp4|webm|mov)$/.test(key)) return new Response("not found", { status: 404 });
-  const row = await env.DB.prepare(`SELECT up.post_id, p.status FROM uploads up LEFT JOIN posts p ON p.id = up.post_id WHERE up.key = ?`).bind(key).first();
+  if (!env.MEDIA || !/^u\d+\/[a-f0-9]{20}\.(jpg|png|webp|mp4|webm|mov|pdf)$/.test(key)) return new Response("not found", { status: 404 });
+  const row = await env.DB.prepare(`SELECT up.post_id, p.status, df.scan, df.name FROM uploads up LEFT JOIN posts p ON p.id = up.post_id LEFT JOIN doc_files df ON df.key = up.key WHERE up.key = ?`).bind(key).first();
   if (!row || row.status === "removed") return new Response("not found", { status: 404 });
+  if (key.endsWith(".pdf") && row.scan !== "ok") return new Response("not checked yet", { status: 404 });      // 30 Dec: closed until the virus check is done
   // public post, or a Page logo (post_id 0) → for everyone; anything else (waiting / not posted) → only with a fresh signature
   let open = row.status === "public" || row.post_id === 0;
   if (!open && row.post_id < 0) {      // 21 Dec: a deal's photo — open while the deal is live
@@ -1789,6 +1884,10 @@ async function serveMedia(req, env, key) {
     "Access-Control-Allow-Origin": "*", "X-Content-Type-Options": "nosniff" });
   obj.writeHttpMetadata(h);
   h.set("Cache-Control", open ? "public, max-age=31536000, immutable" : "private, max-age=3600");
+  if (key.endsWith(".pdf")) {      // opened as a file; a report must close it at once, so nothing keeps a copy
+    h.set("Cache-Control", "no-store"); h.set("X-Robots-Tag", "noindex"); h.set("X-Frame-Options", "DENY"); h.set("Content-Type", "application/pdf"); h.delete("Access-Control-Allow-Origin");
+    h.set("Content-Disposition", `inline; filename="document.pdf"; filename*=UTF-8''${encodeURIComponent((row.name || "document") + ".pdf")}`);
+  }
   if (range && obj.range) {
     const off = obj.range.offset || 0, len = obj.range.length ?? obj.size - off;
     h.set("Content-Range", `bytes ${off}-${off + len - 1}/${obj.size}`); h.set("Content-Length", String(len));
@@ -2175,6 +2274,12 @@ async function modQueue(env) {
 
 async function moderate(req, env, id, me) {
   const { action } = await req.json().catch(() => ({}));
+  const doc = action === "approve" ? await docOf(env, id) : null;
+  if (doc) {
+    if (doc.scan !== "ok") throw fail(doc.scan === "wait" ? "the virus check is still running" : "this document was refused by the check; it cannot be shown", 409);
+    if (!(await docsLive(env))) throw fail("documents are still private; nothing was published", 409);
+    await env.DB.prepare("UPDATE doc_files SET cleared = CASE WHEN approved IS NULL THEN cleared ELSE ?1 END, approved = IFNULL(approved, ?1) WHERE key = ?2").bind(now(), doc.key).run();
+  }
   if (me && ["approve", "remove", "ban"].includes(action)) {
     const pu = await env.DB.prepare("SELECT user_id FROM posts WHERE id = ?").bind(id).first();
     if (pu) await logMod(env, me.id, "post_" + action, pu.user_id, id);
@@ -2467,11 +2572,11 @@ async function myPages(env, me) {
   const own = (await db.prepare("SELECT *, (SELECT label FROM page_types t WHERE t.page_id = pages.id) AS type_label FROM pages WHERE owner = ? AND status != 'removed' ORDER BY created DESC").bind(me.id).all()).results;
   const adm = (await db.prepare(`SELECT pg.*, (SELECT label FROM page_types t WHERE t.page_id = pg.id) AS type_label FROM page_admins a JOIN pages pg ON pg.id = a.page_id WHERE a.user_id = ? AND pg.status = 'live'
       AND IFNULL(pg.owner, 0) != ? ORDER BY pg.name_km`).bind(me.id, me.id).all()).results;
-  const out = [];
+  const out = [], live = await docsLive(env);
   const extra = async (r) => r.status !== "live" ? {} : {
     to_check: (await db.prepare(`SELECT (SELECT COUNT(*) FROM posts p JOIN post_pages pp ON pp.post_id = p.id WHERE pp.page_id = ?1 AND p.status = 'pending' AND p.held_why LIKE 'page check:%')
       + (SELECT COUNT(*) FROM comments c JOIN comment_pages cp ON cp.comment_id = c.id WHERE cp.page_id = ?1 AND c.status = 'pending' AND c.held_why LIKE 'page check:%') AS n`).bind(r.id).first()).n,
-    paused: !!(await pageFrozen(env, r.id)),
+    paused: !!(await pageFrozen(env, r.id)), docs: (live || isEditor(me, env)) && (await docAllowed(env, r.id)),
     strikes: (await db.prepare("SELECT COUNT(*) AS n FROM page_strikes WHERE page_id = ? AND created > ?").bind(r.id, now() - STRIKE_DAYS * DAY).first()).n };
   for (const r of own) out.push({ ...pageOut(r, true), role: "owner", admins: r.status === "live" ? await pageAdmins(env, r.id) : [], ...(await extra(r)) });
   for (const r of adm) out.push({ ...pageOut(r), status: "live", role: "admin", ...(await extra(r)) });
@@ -2519,7 +2624,7 @@ async function pageQueueAction(req, env, me, id, what, itemId) {
   if (row.user_id === me.id && action === "approve") throw fail("another admin of the Page checks your post", 403);
   const table = what === "posts" ? "posts" : "comments";
   await db.prepare(`UPDATE ${table} SET status = ?, held_why = NULL WHERE id = ?`).bind(action === "approve" ? "public" : "removed", itemId).run();
-  if (what === "posts" && action === "approve") await cardsSoon(env);
+  if (what === "posts" && action === "approve") { await db.prepare("UPDATE doc_files SET approved = IFNULL(approved, ?) WHERE key IN (SELECT key FROM uploads WHERE post_id = ?)").bind(now(), itemId).run(); await cardsSoon(env); }
   await logMod(env, me.id, `page_${what}_${action}`, row.user_id, what === "posts" ? itemId : null, r.page.handle).catch(() => {});
   return pageQueue(env, me, id);
 }
@@ -2654,7 +2759,7 @@ async function modPages(env) {
       FROM pages pg LEFT JOIN users u ON u.id = pg.owner WHERE pg.status IN ('pending', 'live') ORDER BY pg.status = 'live', pg.created ASC LIMIT 200`).all();
   const out = [];
   for (const r of results) out.push({ ...pageOut(r, true), owner_name: r.owner_name, owner_username: r.owner_username, owner_photo: r.owner_photo,
-    admins: r.status === "live" ? await pageAdmins(env, r.id) : [], paused: !!(await pageFrozen(env, r.id)),
+    admins: r.status === "live" ? await pageAdmins(env, r.id) : [], paused: !!(await pageFrozen(env, r.id)), docs: await docAllowed(env, r.id),
     strikes: (await env.DB.prepare("SELECT COUNT(*) AS n FROM page_strikes WHERE page_id = ? AND created > ?").bind(r.id, now() - STRIKE_DAYS * DAY).first()).n });
   return json({ pages: out });
 }
@@ -2677,6 +2782,10 @@ async function modPageAction(req, env, me, id) {
   } else if (a === "resume") {                        // the editor lets a paused Page post again (strikes cleared)
     await db.batch([db.prepare("DELETE FROM page_freeze WHERE page_id = ?").bind(id), db.prepare("DELETE FROM page_strikes WHERE page_id = ?").bind(id)]);
     await notify(env, pg.owner, "page_resumed", null, null, pg.name_km);
+  } else if (a === "docs_on" || a === "docs_off") {      // 30 Dec: the editor allows PDF documents Page by Page
+    if (pg.status !== "live") throw fail("only a live Page");
+    if (a === "docs_on") await db.prepare("INSERT OR IGNORE INTO page_docs (page_id, by_user, created) VALUES (?, ?, ?)").bind(id, me.id, now()).run();
+    else await db.prepare("DELETE FROM page_docs WHERE page_id = ?").bind(id).run();
   } else if (a === "owner") {                         // Part 2: give a Page with no owner to one of its admins
     if (pg.status !== "live" || pg.owner) throw fail("only a live Page with no owner");
     await giveOwner(env, null, pg, Number(b.user_id), null);
