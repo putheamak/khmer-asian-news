@@ -18,7 +18,7 @@ srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8000), functools.partial(Q, 
 fails = []
 def chk(label, ok, extra=""):
     print(("PASS " if ok else "FAIL ") + label + (f"  {extra}" if extra else "")); ok or fails.append(label)
-J = json.load(open(DOCS + "/opportunities.json")); J["items"].append({**J["items"][0], "id": "opp-test-new", "title": "Test call", "title_km": "សាកល្បង"}); J["items"][-1].pop("public", None)      # a new call that waits
+J = json.load(open(__import__("os").path.dirname(__import__("os").path.abspath(__file__)) + "/opps_fixture.json")); J["items"].append({**J["items"][0], "id": "opp-test-new", "title": "Test call", "title_km": "សាកល្បង"}); J["items"][-1].pop("public", None)      # a new call that waits
 J["items"][-1].pop("closes", None); J["items"][-1]["always"] = True
 FUND = [x for x in J["items"] if x["tab"] == "fund"]; STUDY = [x for x in J["items"] if x["tab"] == "study"]
 NOW = "2026-12-30T09:00:00+07:00"      # the test always runs on this day

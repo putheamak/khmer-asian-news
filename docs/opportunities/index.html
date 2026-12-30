@@ -123,19 +123,19 @@ h2{margin:0;font-size:18px;line-height:1.5;overflow-wrap:anywhere}h2 a{text-deco
 const API=location.hostname==="taprom.com"?location.origin:"https://khmerasian-api.putheamak.workers.dev";
 let SESSION=null,lang="km";try{SESSION=localStorage.getItem("kan_session");lang=JSON.parse(localStorage.getItem("kan2")||"{}").lang||"km"}catch(e){}
 const T={km:{h:"ឱកាស",sub:"មូលនិធិ អាហាររូបករណ៍ និងការងារ ជាមួយតំណទៅប្រភពផ្លូវការ",fund:"មូលនិធិ និងគម្រោង",study:"អាហាររូបករណ៍",job:"ការងារ",q:"ស្វែងរកក្នុងទំព័រនេះ",
- n:n=>`${KM(n)} ឱកាស · ជិតផុតកំណត់មុនគេនៅខាងលើ`,none:"រកមិនឃើញទេ។ សូមសាកល្បងពាក្យផ្សេង។",amt:"ទឹកប្រាក់",ben:"អត្ថប្រយោជន៍",who:"អ្នកណាដាក់ពាក្យបាន",dl:"ថ្ងៃផុតកំណត់",open:"បើកទំព័រផ្លូវការ ↗",share:"ចម្លងតំណ",shared:"បានចម្លងតំណ",
+ n:n=>`${KM(n)} ឱកាស · ជិតផុតកំណត់មុនគេនៅខាងលើ`,none:"រកមិនឃើញទេ។ សូមសាកល្បងពាក្យផ្សេង។",gone:"ឱកាសនេះផុតកំណត់ ឬលែងមានក្នុងបញ្ជីហើយ។ សូមមើលឱកាសផ្សេងទៀតខាងក្រោម។",amt:"ទឹកប្រាក់",ben:"អត្ថប្រយោជន៍",who:"អ្នកណាដាក់ពាក្យបាន",dl:"ថ្ងៃផុតកំណត់",open:"បើកទំព័រផ្លូវការ ↗",share:"ចម្លងតំណ",shared:"បានចម្លងតំណ",
  left:n=>n<1?"បិទថ្ងៃនេះ":n===1?"បិទថ្ងៃស្អែក":`នៅសល់ ${KM(n)} ថ្ងៃ`,always:"ទទួលពាក្យពេញមួយឆ្នាំ",ask:"មិនបានបញ្ជាក់",soon:"មិនទាន់បើក",asoon:"ឆាប់ៗនេះ",dr:"រង់ចាំពិនិត្យ",okd:"ពិនិត្យដោយនិពន្ធនាយក",
  chk:(d,s)=>`ពិនិត្យថ្ងៃទី ${KM(d)} · ${s==="page"?"ផ្ទៀងផ្ទាត់ជាមួយទំព័រផ្លូវការ":"ទំព័រផ្លូវការមិនទាន់បានបើកផ្ទៀងផ្ទាត់ទេ"} · សេចក្តីសង្ខេបសរសេរដោយ AI`,
  links:"កន្លែងស្វែងរកការងារ",linksp:"តាព្រហ្មមិនចម្លងការងារពីគេហទំព័រទាំងនេះទេ។ សូមបើកមើលដោយផ្ទាល់។",signs:"សញ្ញាគួរប្រយ័ត្ន",doo:"អ្វីដែលត្រូវធ្វើ",src:"ប្រភព ↗",
  pend:n=>`🔒 ថ្មី · រង់ចាំអ្នកពិនិត្យ (${KM(n)})`,pendp:"មានតែអ្នកកែសម្រួលទេដែលឃើញប្រអប់នេះ។ អ្នកអាននឹងឃើញ ក្រោយពេលអ្នកចុច «ផ្សាយជាសាធារណៈ»។",pub:"ផ្សាយជាសាធារណៈ",pubd:"បានផ្សាយ",base:"សូមអានលក្ខខណ្ឌលើទំព័រផ្លូវការ មុនដាក់ពាក្យ។ តាព្រហ្មមិនទទួលពាក្យ ហើយមិនគិតប្រាក់ទេ។",ok:"សម្គាល់ថាបានពិនិត្យ",edit:"កែសម្រួល",hide:"លាក់",back:"បង្ហាញវិញ",tk:"ចំណងជើងខ្មែរ",save:"រក្សាទុក",cancel:"បោះបង់",saved:"បានរក្សាទុក",hid:"បានលាក់",err:"មិនអាចភ្ជាប់បានទេ សូមព្យាយាមម្ដងទៀត។"},
  en:{h:"Opportunities",sub:"Funding, scholarships and jobs, each with a link to the official source",fund:"Funding and projects",study:"Scholarships",job:"Jobs",q:"Search this page",
- n:n=>`${n} ${n===1?"opportunity":"opportunities"} · closing soonest first`,none:"Nothing found. Please try another word.",amt:"Amount",ben:"Benefits",who:"Who can apply",dl:"Deadline",open:"Open the official page ↗",share:"Copy link",shared:"Link copied",
+ n:n=>`${n} ${n===1?"opportunity":"opportunities"} · closing soonest first`,none:"Nothing found. Please try another word.",gone:"This call has closed or is no longer listed. Please see the other calls below.",amt:"Amount",ben:"Benefits",who:"Who can apply",dl:"Deadline",open:"Open the official page ↗",share:"Copy link",shared:"Link copied",
  left:n=>n<1?"Closes today":n===1?"Closes tomorrow":`${n} days left`,always:"Open all year",ask:"Not stated",soon:"Not open yet",asoon:"Soon",dr:"Waiting for a check",okd:"Checked by the editor",
  chk:(d,s)=>`Checked ${d} · ${s==="page"?"compared with the official page":"the official page has not been opened and compared yet"} · summary written by AI`,
  links:"Where to look for a job",linksp:"Taprom does not copy jobs from these sites. Please open them directly.",signs:"Warning signs",doo:"What to do",src:"Source ↗",
  pend:n=>`🔒 New · waiting for you (${n})`,pendp:"Only editors see this box. Readers see a call after you tap “Publish”.",pub:"Publish",pubd:"Published",base:"Read the conditions on the official page before you apply. Taprom does not take applications and never asks for money.",ok:"Mark as checked",edit:"Edit",hide:"Hide",back:"Show again",tk:"Khmer title",save:"Save",cancel:"Cancel",saved:"Saved",hid:"Hidden",err:"Could not connect. Please try again."}};
 const $=id=>document.getElementById(id),t=k=>T[lang][k],esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),KM=s=>String(s).replace(/\d/g,d=>"០១២៣៤៥៦៧៨៩"[d]);
-let D=null,M={},ED=false,tab="fund",EDIT="",TARGET="";
+let D=null,M={},ED=false,tab="fund",EDIT="",TARGET="",GONE=false;
 const HASH={funding:"fund",scholarships:"study",jobs:"job"};
 async function api(p,o={}){const h=SESSION?{Authorization:"Bearer "+SESSION}:{};if(o.body)h["Content-Type"]="application/json";const r=await fetch(API+p,{method:o.method||"GET",headers:h,body:o.body?JSON.stringify(o.body):undefined});if(!r.ok){const e=new Error("x");e.status=r.status;throw e}return r.json()}
 const MON={km:["មករា","កុម្ភៈ","មីនា","មេសា","ឧសភា","មិថុនា","កក្កដា","សីហា","កញ្ញា","តុលា","វិច្ឆិកា","ធ្នូ"],en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
@@ -166,7 +166,7 @@ function draw(){if(!D)return;document.querySelectorAll("#tabs a").forEach(a=>{if
  const N=ED?D.items.filter(p=>waits(p)&&live(p)).sort((a,b)=>rank(a)-rank(b)):[],box=N.length?`<section class="pend"><h2>${esc(t("pend")(N.length))}</h2><p>${t("pendp")}</p>${N.map(card).join("")}</section>`:"";
  $("tools").hidden=tab==="job";if(tab==="job"){$("cnt").textContent="";$("list").innerHTML=box+jobs();return}
  const w=WORDS(),L=D.items.filter(p=>p.tab===tab&&live(p)&&(seen(p)||ED&&mk(p).state==="hide")&&w.every(x=>norm([p.title,ttl(p),p.org,p.who_km,p.who_en,sum(p,"km"),sum(p,"en")].join(" ")).includes(x))).sort((a,b)=>rank(a)-rank(b));
- $("cnt").textContent=t("n")(L.filter(seen).length);$("list").innerHTML=box+(L.map(card).join("")||`<p class="msg">${t("none")}</p>`)+`<p class="foot">${t("base")}</p>`}
+ $("cnt").textContent=t("n")(L.filter(seen).length);$("list").innerHTML=(GONE?`<p class="msg" id="gone">${t("gone")}</p>`:"")+box+(L.map(card).join("")||`<p class="msg">${t("none")}</p>`)+`<p class="foot">${t("base")}</p>`}
 function toast(m){const e=$("toast");e.textContent=m;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2200)}
 async function copy(s,m){try{await navigator.clipboard.writeText(s);toast(m)}catch(e){prompt(m,s)}}
 async function mark(id,o){const k=mk({id}),was=waits(D.items.find(x=>x.id===id)),b={state:o.state||k.state,sum_km:"sum_km" in o?o.sum_km:k.sum_km||null,sum_en:"sum_en" in o?o.sum_en:k.sum_en||null,title_km:"title_km" in o?o.title_km:k.title_km||null};
@@ -177,7 +177,8 @@ document.addEventListener("click",e=>{const l=e.target.closest("[data-l]");if(l)
 document.addEventListener("submit",e=>{const f=e.target.closest("[data-f]");if(!f)return;e.preventDefault();const p=D.items.find(x=>x.id===f.dataset.f),v=l=>{const s=f[l].value.trim();return s&&s!==p["sum_"+l]?s:null};mark(p.id,{state:waits(p)?"draft":"ok",sum_km:v("km"),sum_en:v("en"),title_km:(s=>s&&s!==p.title_km?s:null)(f.tk.value.replace(/\s+/g," ").trim())})});
 HL.watch($("list"),()=>tab==="job"?[]:WORDS());
 $("q").addEventListener("input",draw);
-function go(){const h=decodeURIComponent(location.hash.slice(1)),p=D.items.find(x=>x.id===h);TARGET=p?h:"";tab=p?p.tab:h==="fake-jobs"||h.startsWith("job-")?"job":HASH[h]||"fund";EDIT="";$("q").value="";draw();const el=(p||h==="fake-jobs"||h.startsWith("job-"))&&$(h);if(el)el.scrollIntoView();else scrollTo(0,0)}
+function go(){const h=decodeURIComponent(location.hash.slice(1)),p=D.items.find(x=>x.id===h);TARGET=p?h:"";GONE=h.startsWith("opp-")&&!(p&&live(p)&&(ED||seen(p)));      /* 30 Dec: an old shared link to a closed call */
+ tab=p?p.tab:h==="fake-jobs"||h.startsWith("job-")?"job":HASH[h]||"fund";EDIT="";$("q").value="";draw();const el=(p||h==="fake-jobs"||h.startsWith("job-"))&&$(h);if(el)el.scrollIntoView();else scrollTo(0,0)}
 addEventListener("hashchange",()=>{if(D)go()});
 let MSG="";function say(k){MSG=k;$("list").innerHTML=`<p class="msg">${t(k)}</p>`}
 (async()=>{chrome();

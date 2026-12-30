@@ -45,3 +45,9 @@ def test_links_and_hidden_from_google():
     assert all(l["url"].startswith("https://") for l in D["jobs"]["links"])
     s = Path("docs/opportunities/index.html").read_text(encoding="utf-8")
     assert "noindex" in s and 'ED?"/api/pubs":"/api/opps"' in s
+
+
+def test_an_old_id_is_never_used_again():
+    """30 Dec (Mak): a closed call is deleted, but his «publish» mark stays on its id; a new call with that id would be public without his check."""
+    old = [x["id"] for x in json.loads(Path("data/opportunities_seen.json").read_text(encoding="utf-8"))["items"] if x.get("id")]
+    assert len(old) == len(set(old)) and not set(old) & {p["id"] for p in D["items"]}
