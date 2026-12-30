@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-29T11:49+00:00",
+ "updated": "2026-12-30T11:49+00:00",
  "opens": "19:00",
  "tonight": {
-  "date": "2026-12-29",
-  "id": "Ck18DwAShQI"
+  "date": "2026-12-30",
+  "id": "8W6vGW2kM2M"
  },
  "days": [
   {
@@ -1111,38 +1111,38 @@
      "shows": [
       {
        "at": "19:00",
-       "id": "d0_c8bC8_kk",
-       "title": "The Legend of Heijin Village",
-       "link": "https://www.youtube.com/watch?v=d0_c8bC8_kk",
+       "id": "eGbRJ1Kl0vY",
+       "title": "East Dragon",
+       "link": "https://www.youtube.com/watch?v=eGbRJ1Kl0vY",
        "channel": "Youku Movie",
        "country": "cn",
        "kind": "film",
        "khmer_made": false,
        "audio": "zh",
-       "minutes": 65,
-       "published": "2026-10-15T10:00:29Z",
-       "genre": "",
-       "age": 13,
-       "views": 5445
-      },
-      {
-       "at": "20:15",
-       "id": "NLQuzS1ObkA",
-       "title": "Skull Island",
-       "link": "https://www.youtube.com/watch?v=NLQuzS1ObkA",
-       "channel": "Youku Movie",
-       "country": "cn",
-       "kind": "film",
-       "khmer_made": false,
-       "audio": "zh",
-       "minutes": 81,
-       "published": "2026-08-24T13:00:36Z",
+       "minutes": 66,
+       "published": "2026-10-17T10:00:14Z",
        "genre": "adventure",
        "age": 13,
-       "views": 12672
+       "views": 6513
       },
       {
-       "at": "21:50",
+       "at": "20:20",
+       "id": "NxPpLcf22z0",
+       "title": "Deadly Confrontation with Brutal Gang",
+       "link": "https://www.youtube.com/watch?v=NxPpLcf22z0",
+       "channel": "Youku Movie",
+       "country": "cn",
+       "kind": "film",
+       "khmer_made": false,
+       "audio": "zh",
+       "minutes": 113,
+       "published": "2026-12-01T08:00:09Z",
+       "genre": "action",
+       "age": 13,
+       "views": 48720
+      },
+      {
+       "at": "22:25",
        "id": "bE2fKc3vQX8",
        "title": "The Last Wulin",
        "link": "https://www.youtube.com/watch?v=bE2fKc3vQX8",
@@ -1155,7 +1155,7 @@
        "published": "2025-06-22T12:00:06Z",
        "genre": "adventure",
        "age": 13,
-       "views": 23972
+       "views": 23973
       }
      ]
     },
@@ -1181,6 +1181,22 @@
       },
       {
        "at": "19:45",
+       "id": "8W6vGW2kM2M",
+       "title": "ដន្លងមាន ដន្លងក្រ",
+       "link": "https://www.youtube.com/watch?v=8W6vGW2kM2M",
+       "channel": "Sastra Film",
+       "country": "kh",
+       "kind": "film",
+       "khmer_made": true,
+       "audio": "km",
+       "minutes": 42,
+       "published": "2024-08-04T13:00:11Z",
+       "genre": "",
+       "age": 13,
+       "views": 373027
+      },
+      {
+       "at": "20:40",
        "id": "6faQznXwroM",
        "title": "ប្ដីគេ-Others' Husbands ( )",
        "link": "https://www.youtube.com/watch?v=6faQznXwroM",
@@ -1193,7 +1209,142 @@
        "published": "2024-02-22T07:02:35Z",
        "genre": "",
        "age": 13,
-       "views": 215861
+       "views": 215878
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "halls": [
+    {
+     "id": "series",
+     "shows": [
+      {
+       "at": "19:00",
+       "channel": "KOOL Drama (Khmer Dub)",
+       "country": "cn",
+       "khmer_made": false,
+       "audio": "km",
+       "title": "ចាញ់ស្នេហ៍មេបញ្ជាការ (Destined to Love You)",
+       "kind": "series",
+       "id": "rioftaIRnH0",
+       "series": "VKg-GwyMsdg",
+       "ep": 7,
+       "eps": 41,
+       "total": null,
+       "minutes": 44,
+       "age": 13,
+       "genre": "series"
+      },
+      {
+       "at": "19:55",
+       "channel": "TVB Cambodia",
+       "country": "hk",
+       "khmer_made": false,
+       "audio": "km",
+       "title": "ថ្វីមាត់អណ្ដាតប្រាក់ (Return of the Silver Tongue)",
+       "kind": "series",
+       "id": "eyZa8__2IWc",
+       "series": "KtqHiGCjwtA",
+       "ep": 3,
+       "eps": 6,
+       "total": 25,
+       "minutes": 43,
+       "age": 13,
+       "genre": "series"
+      }
+     ]
+    },
+    {
+     "id": "films",
+     "shows": [
+      {
+       "at": "19:00",
+       "id": "a8InL5LWnl8",
+       "title": "Beacon Fires Still Burning",
+       "link": "https://www.youtube.com/watch?v=a8InL5LWnl8",
+       "channel": "Youku Movie",
+       "country": "cn",
+       "kind": "film",
+       "khmer_made": false,
+       "audio": "zh",
+       "minutes": 93,
+       "published": "2026-09-01T08:00:06Z",
+       "genre": "",
+       "age": 13,
+       "views": 5794
+      },
+      {
+       "at": "20:45",
+       "id": "jsgGLuQ5C8E",
+       "title": "The Strange Eyes",
+       "link": "https://www.youtube.com/watch?v=jsgGLuQ5C8E",
+       "channel": "WeTV Movie (Tencent)",
+       "country": "cn",
+       "kind": "film",
+       "khmer_made": false,
+       "audio": "zh",
+       "minutes": 83,
+       "published": "2025-11-21T13:01:46Z",
+       "genre": "adventure",
+       "age": 13,
+       "views": 25666
+      },
+      {
+       "at": "22:20",
+       "id": "0Nr3nNwryC8",
+       "title": "The Yin and Yang Formula",
+       "link": "https://www.youtube.com/watch?v=0Nr3nNwryC8",
+       "channel": "WeTV Movie (Tencent)",
+       "country": "cn",
+       "kind": "film",
+       "khmer_made": false,
+       "audio": "zh",
+       "minutes": 80,
+       "published": "2025-12-16T12:00:02Z",
+       "genre": "adventure",
+       "age": 13,
+       "views": 5788
+      }
+     ]
+    },
+    {
+     "id": "khmer",
+     "shows": [
+      {
+       "at": "19:00",
+       "channel": "Hang Meas Khmer Drama",
+       "country": "kh",
+       "khmer_made": true,
+       "audio": "km",
+       "title": "ប្អូនធម៌",
+       "kind": "series",
+       "id": "obAR_Dg1mQQ",
+       "series": "wDqW52fHZmc",
+       "ep": 3,
+       "eps": 6,
+       "total": null,
+       "minutes": 35,
+       "age": 13,
+       "genre": "series"
+      },
+      {
+       "at": "19:45",
+       "id": "MnJngRauVZY",
+       "title": "Do You Love Me? - ខាងបង ខាងអូន",
+       "link": "https://www.youtube.com/watch?v=MnJngRauVZY",
+       "channel": "Sastra Film",
+       "country": "kh",
+       "kind": "film",
+       "khmer_made": true,
+       "audio": "km",
+       "minutes": 45,
+       "published": "2023-09-03T13:00:10Z",
+       "genre": "romance",
+       "age": 13,
+       "views": 286156
       },
       {
        "at": "20:40",
@@ -1209,7 +1360,7 @@
        "published": "2024-11-11T14:10:00Z",
        "genre": "",
        "age": 13,
-       "views": 459912
+       "views": 460268
       }
      ]
     }
@@ -1223,6 +1374,7 @@
   "wmECljBSzcU",
   "r-94InesyFY",
   "iuOKSRT72P4",
-  "Ck18DwAShQI"
+  "Ck18DwAShQI",
+  "8W6vGW2kM2M"
  ]
 }
