@@ -25,6 +25,10 @@ jobs:
           ID=$(npx wrangler d1 list --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{process.stdout.write(JSON.parse(s).find(x=>x.name==="khmerasian").uuid)})')
           sed -i "s/DATABASE_ID/$ID/" wrangler.toml
           npx wrangler d1 execute khmerasian --remote --command "SELECT id, kind, platform, status, held_why, datetime(created,'unixepoch','+7 hours') AS created_kh FROM posts ORDER BY id DESC LIMIT 10"
+          # 30 Dec: PDF documents of Pages — numbers and states only, no names
+          npx wrangler d1 execute khmerasian --remote --command "SELECT 'DOCSTATE' AS x, (SELECT COUNT(*) FROM pages WHERE status = 'live') AS live_pages, (SELECT COUNT(*) FROM page_docs) AS pages_allowed, (SELECT COUNT(*) FROM doc_files) AS files, (SELECT IFNULL((SELECT v FROM meta WHERE k = 'docs_live'), '0')) AS open_for_all"
+          npx wrangler d1 execute khmerasian --remote --command "SELECT 'DOCFILE' AS x, scan, why, pages, rights IS NOT NULL AS rights, (SELECT post_id FROM uploads WHERE key = doc_files.key) AS post, datetime(created,'unixepoch','+7 hours') AS at_kh FROM doc_files ORDER BY created DESC LIMIT 6"
+          npx wrangler d1 execute khmerasian --remote --command "SELECT 'PAGEROLE' AS x, p.id AS page, p.status, (p.owner = e.id) AS editor_owns, p.owner IS NULL AS no_owner, EXISTS (SELECT 1 FROM page_admins a WHERE a.page_id = p.id AND a.user_id = e.id) AS editor_admin, EXISTS (SELECT 1 FROM page_docs d WHERE d.page_id = p.id) AS docs FROM pages p, (SELECT id FROM users WHERE tg_id = trim('${{ secrets.EDITOR_TG_IDS }}')) e WHERE p.status = 'live'"
           npx wrangler d1 execute khmerasian --remote --command "SELECT u.id AS user_no, length(u.tg_id) AS id_digits, (u.tg_id = trim('${{ secrets.EDITOR_TG_IDS }}')) AS is_editor_id, (SELECT COUNT(*) FROM posts p WHERE p.user_id = u.id) AS posts FROM users u ORDER BY u.id"
           echo "Server health: $(curl -s https://khmerasian-api.putheamak.workers.dev/api/health)"
           echo "Facebook share links repaired now: $(curl -s -X POST https://khmerasian-api.putheamak.workers.dev/api/fix-links)"
