@@ -2746,7 +2746,7 @@ let DEALS=null,DEALSAT=0;try{DEALS=JSON.parse(localStorage.getItem("kan_deals")|
 // 24 Dec 22:41 (Mak): an offer's picture that this device knows is drawn at once; if it is no longer served, ask again
 function dlKnown(l){try{const f=platformOf(l)==="facebook"&&fbSaved(l);if(f&&f.thumb)return f.thumb;const m=JSON.parse(localStorage.getItem("kan_dlk")||"{}")[l];return m&&Date.now()-m.t<432e5?m.thumb||null:null}catch(e){return null}}
 document.addEventListener("error",e=>{const i=e.target;if(!i.matches||!i.matches(".dlp img[data-kn]"))return;const l=i.dataset.kn;fetch(API+(platformOf(l)==="tiktok"?"/api/tt?url=":"/api/fb?fresh=1&url=")+encodeURIComponent(l)).then(r=>r.json()).then(d=>{i.removeAttribute("data-kn");if(d.thumb)i.src=d.thumb;else i.remove()}).catch(()=>i.remove())},true);
-// 29 Dec (Mak): «ឱកាស / Opportunities» — a small box with the 3 calls that close first. Public since 29 Dec 21:29: readers see what Mak approved,
+// 29 Dec (Mak): «ឱកាស / Opportunities» — a small box with the 4 calls that close first (3 until 30 Dec, Mak). Public since 29 Dec 21:29: readers see what Mak approved,
 // editors also a line with the number of new calls that wait. Remembered on the device, so the box does not push the page down.
 let OPPS=null,OPPW=0,OPPAT=0,OPPED=null;try{OPPS=JSON.parse(localStorage.getItem("kan_opps")||"null");if(!Array.isArray(OPPS))OPPS=null}catch(e){}
 function oppBoxHTML(){const ed=!!(ME&&ME.editor);
@@ -2755,7 +2755,7 @@ function oppBoxHTML(){const ed=!!(ME&&ME.editor);
    OPPW=ed?d.items.filter(p=>!p.public&&(!st(p)||st(p)==="draft")&&live(p)).length:0;
    OPPS=d.items.filter(p=>p.closes&&live(p)&&(st(p)==="ok"||p.public&&st(p)!=="hide")).sort((a,b)=>Date.parse(a.closes)-Date.parse(b.closes)).slice(0,8).map(p=>({id:p.id,title:p.title,title_km:(M[p.id]||{}).title_km||p.title_km,closes:p.closes,deadline:p.deadline}));
    try{localStorage.setItem("kan_opps",JSON.stringify(OPPS))}catch(e){}if(was!==JSON.stringify([OPPS,OPPW])&&view==="home"&&!thread)render()}).catch(()=>{})}
- const km=lang==="km",N=s=>km?String(s).replace(/\d/g,d=>"០១២៣៤៥៦៧៨៩"[d]):s,PP=x=>Math.floor((x+7*3600e3)/864e5),L=(OPPS||[]).filter(p=>Date.parse(p.closes)>Date.now()).slice(0,3);if(!L.length&&!OPPW)return "";
+ const km=lang==="km",N=s=>km?String(s).replace(/\d/g,d=>"០១២៣៤៥៦៧៨៩"[d]):s,PP=x=>Math.floor((x+7*3600e3)/864e5),L=(OPPS||[]).filter(p=>Date.parse(p.closes)>Date.now()).slice(0,4);if(!L.length&&!OPPW)return "";
  const left=p=>{const n=PP(Date.parse(p.deadline+"T12:00:00+07:00"))-PP(Date.now());return n<1?(km?"បិទថ្ងៃនេះ":"Closes today"):n===1?(km?"បិទថ្ងៃស្អែក":"Closes tomorrow"):km?`នៅសល់ ${N(n)} ថ្ងៃ`:`${n} days left`};
  return `<section class="dls oppb" aria-label="${km?"ឱកាសជិតផុតកំណត់":"Opportunities closing soon"}"><div class="dlh"><h3>${km?"ឱកាសជិតផុតកំណត់":"Opportunities closing soon"}</h3><a href="/opportunities/">${km?"មើលទាំងអស់ ›":"See all ›"}</a></div>
   ${L.map(p=>`<a class="oppr" href="/opportunities/#${esc(p.id)}"><span>${esc(km?p.title_km:p.title)}</span><b>${left(p)}</b></a>`).join("")}${ed&&OPPW?`<a class="oppr oppw" href="/opportunities/"><span>🔒 ${km?`ថ្មី ${N(OPPW)} រង់ចាំអ្នកពិនិត្យ`:`${OPPW} new, waiting for your check`}</span><b>›</b></a>`:""}</section>`}

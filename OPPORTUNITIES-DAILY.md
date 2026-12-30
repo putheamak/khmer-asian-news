@@ -24,6 +24,11 @@ One run a day, about 04:35 Phnom Penh time. Nobody is watching: do not ask quest
 - `seen`: `page` only if you opened and read the official page in this run; otherwise `listing`. `checked`: today.
 - Both languages: `title`, `title_km`, `amount_*`, `who_*`, `sum_*` (3–5 short sentences in our own words, simple Khmer, same figures in both), `note_*` (warnings, or "").
   Every fact must come from a page you read in this run. A fact you cannot trace is left out.
+- **Cambodia not named** (Mak, 30 Dec 2026): when the pages you read do not name Cambodia (also when they say only "worldwide", "any country" or "Southeast Asia"),
+  `note_en` and `note_km` must say so. Start both notes with these words, then any other warning:
+  `Please note: this call does not name Cambodia. Please ask the organisers before you decide to apply.`
+  `សូមចំណាំ៖ ការប្រកាសនេះមិននិយាយឈ្មោះកម្ពុជាទេ។ សូមសួរអ្នករៀបចំ មុនពេលសម្រេចចិត្តដាក់ពាក្យ។`
+  This is only for calls that Cambodia can enter by their rules. If a page excludes Cambodia, or a list of countries leaves it out, do not list the call.
 - Do not change the text of older entries, except a wrong date or a call that has closed early (say it in the commit message). Remove entries closed more than 30 days ago.
 
 ## Finish
