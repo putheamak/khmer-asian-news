@@ -2041,3 +2041,9 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - No Gemini call is made for this. More headlines can still mean other stories are chosen; the daily limit and the number of stories a run stay the same.
 - Tests: tests/test_youtube_retry.py. Live comparison of both ways: workflow "Watch check (read only)" with news = true (30 Dec: same videos and titles for all 9).
 - Flex comparison of 30 Dec, 15:30 (in Mak's old chat): 51 % of calls at half price since 27 Dec (15 % before), $0.032 a story, runs 20 minutes instead of 12. January: about $0.063 a story, 10 a day = $0.63; without Flex $0.089. Claude's advice: keep Flex and the cut step. Both stay on.
+
+### 31 Dec 2026, 14:48 — New Year 2027 scene on Home (Mak: "live this evening around 7PM… or if possible live now it is even better")
+- `docs/newyear.js`: compass, countdown to midnight in Phnom Penh, then «សួស្តីឆ្នាំសកល ២០២៧»; three icons: fireworks, wish lantern, lotus. On top of «សម្រាប់អ្នក» until the end of 3 January 2027, then it goes away by itself. ✕ closes it for good on that device.
+- Drawn in code, no pictures, no sound, nothing sent. Only this scene: the gold 2027 on the logo and the burst on Like were offered, not asked for. Khmer New Year (April) gets its own design.
+- Test: `tools/local/check_newyear.py`. After 3 January the code (`nyHTML`, `nyMount`, `nyClose`, `newyear.js`) can be removed.
+- Lesson: a block kept through redraws (`KEEPSEL`) must sit INSIDE another element; a direct child of the column is thrown away with the old page.

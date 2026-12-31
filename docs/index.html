@@ -667,6 +667,7 @@ body:has(#bmore:not([hidden])) .fab{display:none}
 /* turn the phone sideways while a video plays: it fills the screen */
 @media(max-height:500px) and (orientation:landscape){.wplay.on{position:fixed;inset:0;z-index:60;border-radius:0;aspect-ratio:auto;margin:0;background:#000}.wplay.on iframe{width:100%;height:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.nybox{min-height:284px;margin:10px 12px 14px;border-radius:14px;background:#06251f;contain:layout}
 </style>
 </head>
 <body>
@@ -2810,7 +2811,7 @@ function feedHTML(ps){if(BOOTING)return skeletonHTML();const key=[view,feed,topi
  if(view!=="saved")items.sort(feed==="latest"?(a,b)=>b.ts-a.ts:(a,b)=>b.score-a.score);
  if(head0)items.unshift(head0);
  const all=items.map(x=>x.h);MORE=all.slice(PAGE);
- const mt=(view==="home"||view==="feeds")&&(q||topicF)?ctxBarHTML():view==="home"&&feed==="foryou"&&!q&&!topicF?mtrendHTML()+oppBoxHTML()+dealsStripHTML():"";
+ const mt=(view==="home"||view==="feeds")&&(q||topicF)?ctxBarHTML():view==="home"&&feed==="foryou"&&!q&&!topicF?nyHTML()+mtrendHTML()+oppBoxHTML()+dealsStripHTML():"";
  const moreEl=`<div id="more" class="more" aria-hidden="true">${skeletonHTML(1)}</div>`;if(!all.length&&uWaiting())return moreEl;
  return all.length?mt+all.slice(0,PAGE).map(H).join("")+(MORE.length||(oldWaiting()||uWaiting())&&view!=="saved"?`<div id="more" class="more" aria-hidden="true">${skeletonHTML(1)}</div>`:""):`<p class="empty">${esc(view==="saved"?t("savedNone"):q?t("noResult"):t("none"))}</p>`}
 // For you: what matters more comes first: our own stories, stories many outlets cover, the topics you like or save,
@@ -2830,6 +2831,14 @@ function dlKnown(l){try{const f=platformOf(l)==="facebook"&&fbSaved(l);if(f&&f.t
 document.addEventListener("error",e=>{const i=e.target;if(!i.matches||!i.matches(".dlp img[data-kn]"))return;const l=i.dataset.kn;fetch(API+(platformOf(l)==="tiktok"?"/api/tt?url=":"/api/fb?fresh=1&url=")+encodeURIComponent(l)).then(r=>r.json()).then(d=>{i.removeAttribute("data-kn");if(d.thumb)i.src=d.thumb;else i.remove()}).catch(()=>i.remove())},true);
 // 29 Dec (Mak): «ឱកាស / Opportunities» — a small box with the 4 calls that close first (3 until 30 Dec, Mak). Public since 29 Dec 21:29: readers see what Mak approved,
 // editors also a line with the number of new calls that wait. Remembered on the device, so the box does not push the page down.
+/* 31 Dec 2026 (Mak: "live this evening", then "now is even better"): New Year scene on top of For you until the end of 3 Jan (Phnom Penh). It goes away by
+   this clock, nobody presses anything. The scene is docs/newyear.js, loaded only in these days; ✕ hides it for good on that device. */
+const NYB=Date.parse("2027-01-04T00:00:00+07:00");let NYNO=false;try{NYNO=localStorage.getItem("kan_ny27")==="x"}catch(e){}
+const nyOn=()=>!NYNO&&Date.now()<NYB;
+function nyClose(){NYNO=true;try{localStorage.setItem("kan_ny27","x")}catch(e){}document.querySelectorAll("#nybox").forEach(b=>b.remove())}
+function nyMount(){const b=document.querySelector("#col #nybox");if(!b)return;if(window.NY)return NY.mount(b,lang,nyClose);
+ if(document.getElementById("nyjs"))return;const s=document.createElement("script"),bad=()=>{NYNO=true;document.querySelectorAll("#nybox").forEach(b=>b.remove())};s.id="nyjs";s.src="/newyear.js?v=1";s.onload=()=>window.NY?nyMount():bad();s.onerror=bad;document.head.appendChild(s)}
+function nyHTML(){return nyOn()?`<div><section class="nybox" id="nybox" aria-label="${lang==="km"?"ឆ្នាំសកល ២០២៧":"New Year 2027"}"></section></div>`:""}   // the <div>: fillCol throws away the old top boxes, a kept one must sit inside
 let OPPS=null,OPPW=0,OPPAT=0,OPPED=null;try{OPPS=JSON.parse(localStorage.getItem("kan_opps")||"null");if(!Array.isArray(OPPS))OPPS=null}catch(e){}
 function oppBoxHTML(){const ed=!!(ME&&ME.editor);
  if(API&&(Date.now()-OPPAT>600000||OPPED!==ed)){OPPAT=Date.now();OPPED=ed;Promise.all([fetch("/opportunities.json",{cache:"no-cache"}).then(r=>r.json()),ed?api("/api/pubs"):fetch(API+"/api/opps").then(r=>{if(!r.ok)throw 0;return r.json()})]).then(([d,m])=>{if(OPPED!==ed)return;
@@ -2919,7 +2928,7 @@ function keepForget(){KEEP.forEach(e=>e.el.remove());KEEP=[]}
 function renderMain(){keepStash();if(typeof paintRunCount==="function"){if(thread&&RUNNEW.ids.includes(thread))markRunSeen();else paintRunCount()}if(!(view==="trips"&&TRIP)&&typeof trStopLocate==="function")trStopLocate();
  if(!BOOTING&&!thread&&(topicF||q)&&uWaiting()&&upList().length<20){const v=view+uKey();loadU().then(add=>{if(add.length&&view+uKey()===v&&!thread)render()})}if(oldWaiting()&&!BOOTING&&(view==="talk"||view==="saved"||view==="page"||view==="profile"||topicF||q)){const v=JSON.stringify([view,topicF,q]);loadOld().then(add=>{if(add.length&&JSON.stringify([view,topicF,q])===v&&!thread)render()})}if(KEEP.length&&KEEP.some(e=>e.lang!==lang||e.me!==(ME?ME.id:"")))keepForget();document.body.dataset.view=thread&&!/^by-/.test(thread)?"thread":view;if(thread!==LIVEFOR){LIVEFOR=thread;CMQUIET=Date.now();if(thread)liveComments();else clearTimeout(CMLIVE)}
  const ta0=document.getElementById("cText");const hadF=ta0&&document.activeElement===ta0;const sel=ta0?[ta0.selectionStart,ta0.selectionEnd]:null;
- render2();
+ render2();try{nyMount()}catch(e){}
  if(!LIVE)document.querySelectorAll(".tgembed[data-tg],[data-tgl]").forEach(el=>el.setAttribute("data-obs","1"));   // test mode: no Telegram
  const ta=document.getElementById("cText");
  if(ta){ta.value=draft;document.getElementById("cLen").textContent=draft.length+"/1000";if(hadF||focusC){ta.focus();if(sel&&hadF)ta.setSelectionRange(sel[0],sel[1]);focusC=false}}
@@ -2928,8 +2937,8 @@ function renderMain(){keepStash();if(typeof paintRunCount==="function"){if(threa
    that had already loaded and loaded it again (grey → picture → grey → picture). Now the new page is drawn beside the old
    one and everything already loaded is MOVED into it. Frames (Facebook, Telegram…) move without reloading only where the
    browser has moveBefore (Chrome/Edge 133+, Firefox 144+); elsewhere frames load again as before, pictures never do. */
-const KEEPSEL=".ecard[id],[data-tgl],figure.pic,.umedia,.dlc,article .avb img";
-function keepKey(x){if(x.matches(".ecard")){const a=x.querySelector(".ehead a")||x.querySelector("[data-v]");return a?x.id+"|"+(a.getAttribute("href")||a.dataset.v):null}
+const KEEPSEL="#nybox,.ecard[id],[data-tgl],figure.pic,.umedia,.dlc,article .avb img";
+function keepKey(x){if(x.id==="nybox")return "ny|"+lang;if(x.matches(".ecard")){const a=x.querySelector(".ehead a")||x.querySelector("[data-v]");return a?x.id+"|"+(a.getAttribute("href")||a.dataset.v):null}
  if(x.dataset.tgl)return "tg|"+x.dataset.tgl;if(x.matches(".dlc"))return "d|"+x.dataset.k;
  const m=x.matches("img,video")?x:x.querySelector("img,video");return m?x.className+"|"+m.getAttribute("src")+"|"+x.textContent:null}
 function fillCol(col,html){const old=[...col.childNodes],have=new Map();
