@@ -33354,5 +33354,553 @@
   "unsplash:data centre server": {
     "at": "2026-12-30T12:08:21.616396+00:00",
     "photos": []
+  },
+  "unsplash:technology market": {
+    "at": "2026-12-31T00:09:42.974930+00:00",
+    "photos": [
+      {
+        "src": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8dGVjaG5vbG9neSUyMG1hcmtldHxlbnwxfDB8fHwxNzk4Njc1NzgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/teal-led-panel-EUsVwEOsblE?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Adi Goldstein",
+        "author_page": "https://unsplash.com/@adigold1?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/EUsVwEOsblE/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8dGVjaG5vbG9neSUyMG1hcmtldHxlbnwxfDB8fHwxNzk4Njc1NzgzfDA",
+        "title": "teal LED panel"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8dGVjaG5vbG9neSUyMG1hcmtldHxlbnwxfDB8fHwxNzk4Njc1NzgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-computer-circuit-board-with-a-brain-on-it-_0iV9LmPDn0?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Steve A Johnson",
+        "author_page": "https://unsplash.com/@steve_j?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/_0iV9LmPDn0/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8dGVjaG5vbG9neSUyMG1hcmtldHxlbnwxfDB8fHwxNzk4Njc1NzgzfDA",
+        "title": "a computer circuit board with a brain on it"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1768242079046-c9c633187db1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8M3x8dGVjaG5vbG9neSUyMG1hcmtldHxlbnwxfDB8fHwxNzk4Njc1NzgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/fingers-interacting-with-a-stock-market-graph-on-a-tablet-lnuOh9vs8v0?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Jakub Żerdzicki",
+        "author_page": "https://unsplash.com/@jakubzerdzicki?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/lnuOh9vs8v0/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8M3x8dGVjaG5vbG9neSUyMG1hcmtldHxlbnwxfDB8fHwxNzk4Njc1NzgzfDA",
+        "title": "Fingers interacting with a stock market graph on a tablet"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1645226880663-81561dcab0ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NHx8dGVjaG5vbG9neSUyMG1hcmtldHxlbnwxfDB8fHwxNzk4Njc1NzgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-person-holding-a-cell-phone-in-front-of-a-stock-chart-K5mPtONmpHM?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Adam Śmigielski",
+        "author_page": "https://unsplash.com/@smigielski?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/K5mPtONmpHM/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NHx8dGVjaG5vbG9neSUyMG1hcmtldHxlbnwxfDB8fHwxNzk4Njc1NzgzfDA",
+        "title": "a person holding a cell phone in front of a stock chart"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1719464521902-4dc9595b182d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NXx8dGVjaG5vbG9neSUyMG1hcmtldHxlbnwxfDB8fHwxNzk4Njc1NzgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-person-holding-money-in-front-of-a-computer-screen-TUmKOI0bK-w?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Jakub Żerdzicki",
+        "author_page": "https://unsplash.com/@jakubzerdzicki?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/TUmKOI0bK-w/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NXx8dGVjaG5vbG9neSUyMG1hcmtldHxlbnwxfDB8fHwxNzk4Njc1NzgzfDA",
+        "title": "A person holding money in front of a computer screen"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1612043273531-601d2cd4855e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Nnx8dGVjaG5vbG9neSUyMG1hcmtldHxlbnwxfDB8fHwxNzk4Njc1NzgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/black-android-smartphone-on-black-textile-SIz6izQKxzs?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Michael Förtsch",
+        "author_page": "https://unsplash.com/@michael_f?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/SIz6izQKxzs/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Nnx8dGVjaG5vbG9neSUyMG1hcmtldHxlbnwxfDB8fHwxNzk4Njc1NzgzfDA",
+        "title": "black android smartphone on black textile"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1707761918029-1295034aa31e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8N3x8dGVjaG5vbG9neSUyMG1hcmtldHxlbnwxfDB8fHwxNzk4Njc1NzgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/smartphone-calculator-on-desk-with-financial-charts-behind-ip7GFn5JqX8?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Jakub Żerdzicki",
+        "author_page": "https://unsplash.com/@jakubzerdzicki?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/ip7GFn5JqX8/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8N3x8dGVjaG5vbG9neSUyMG1hcmtldHxlbnwxfDB8fHwxNzk4Njc1NzgzfDA",
+        "title": "smartphone calculator on desk with financial charts behind"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1761850167081-473019536383?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OHx8dGVjaG5vbG9neSUyMG1hcmtldHxlbnwxfDB8fHwxNzk4Njc1NzgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/trader-analyzing-stock-market-data-on-smartphone-and-phone-494uYRfqWDc?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Jakub Żerdzicki",
+        "author_page": "https://unsplash.com/@jakubzerdzicki?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/494uYRfqWDc/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OHx8dGVjaG5vbG9neSUyMG1hcmtldHxlbnwxfDB8fHwxNzk4Njc1NzgzfDA",
+        "title": "Trader analyzing stock market data on smartphone and phone"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1761587941453-bd1790225d52?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OXx8dGVjaG5vbG9neSUyMG1hcmtldHxlbnwxfDB8fHwxNzk4Njc1NzgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/hands-holding-smartphone-showing-stock-market-data-sqok1QIK1mw?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Jakub Żerdzicki",
+        "author_page": "https://unsplash.com/@jakubzerdzicki?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/sqok1QIK1mw/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OXx8dGVjaG5vbG9neSUyMG1hcmtldHxlbnwxfDB8fHwxNzk4Njc1NzgzfDA",
+        "title": "Hands holding smartphone showing stock market data"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1612461313144-fc1676a1bf17?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MTB8fHRlY2hub2xvZ3klMjBtYXJrZXR8ZW58MXwwfHx8MTc5ODY3NTc4M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/black-android-smartphone-on-black-laptop-computer-CQFT1j8Ig30?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Dimitris C",
+        "author_page": "https://unsplash.com/@synesthe2ia?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/CQFT1j8Ig30/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MTB8fHRlY2hub2xvZ3klMjBtYXJrZXR8ZW58MXwwfHx8MTc5ODY3NTc4M3ww",
+        "title": "black android smartphone on black laptop computer"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1620228885847-9eab2a1adddc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MTF8fHRlY2hub2xvZ3klMjBtYXJrZXR8ZW58MXwwfHx8MTc5ODY3NTc4M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/black-android-smartphone-on-macbook-pro-dA0SA67EgOQ?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Aidan Hancock",
+        "author_page": "https://unsplash.com/@aidanmh?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/dA0SA67EgOQ/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MTF8fHRlY2hub2xvZ3klMjBtYXJrZXR8ZW58MXwwfHx8MTc5ODY3NTc4M3ww",
+        "title": "black android smartphone on macbook pro"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1723095469034-c3cf31e32730?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MTJ8fHRlY2hub2xvZ3klMjBtYXJrZXR8ZW58MXwwfHx8MTc5ODY3NTc4M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-person-holding-a-remote-control-in-front-of-a-computer-hGMONQ4T7Co?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Jakub Żerdzicki",
+        "author_page": "https://unsplash.com/@jakubzerdzicki?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/hGMONQ4T7Co/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MTJ8fHRlY2hub2xvZ3klMjBtYXJrZXR8ZW58MXwwfHx8MTc5ODY3NTc4M3ww",
+        "title": "A person holding a remote control in front of a computer"
+      }
+    ]
+  },
+  "unsplash:airport plane terminal": {
+    "at": "2026-12-31T00:09:46.313824+00:00",
+    "photos": [
+      {
+        "src": "https://images.unsplash.com/photo-1553619948-505cc1cdc320?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8YWlycG9ydCUyMHBsYW5lJTIwdGVybWluYWx8ZW58MXwwfHx8MTc5ODY3NTc4Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/airplane-parked-near-passenger-pathway-DDBDkz0p918?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Oskar Kadaksoo",
+        "author_page": "https://unsplash.com/@oskark?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/DDBDkz0p918/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8YWlycG9ydCUyMHBsYW5lJTIwdGVybWluYWx8ZW58MXwwfHx8MTc5ODY3NTc4Nnww",
+        "title": "airplane parked near passenger pathway"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1655919640606-28088c64edb0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8YWlycG9ydCUyMHBsYW5lJTIwdGVybWluYWx8ZW58MXwwfHx8MTc5ODY3NTc4Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-person-walking-in-a-large-building-m5PcPzOIfTw?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Big Dodzy",
+        "author_page": "https://unsplash.com/@bigdodzy?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/m5PcPzOIfTw/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8YWlycG9ydCUyMHBsYW5lJTIwdGVybWluYWx8ZW58MXwwfHx8MTc5ODY3NTc4Nnww",
+        "title": "a person walking in a large building"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1715268358642-fdab48114710?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8M3x8YWlycG9ydCUyMHBsYW5lJTIwdGVybWluYWx8ZW58MXwwfHx8MTc5ODY3NTc4Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/an-aerial-view-of-an-airport-with-many-planes-9V1c_ghub40?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "David Syphers",
+        "author_page": "https://unsplash.com/@dsyphers?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/9V1c_ghub40/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8M3x8YWlycG9ydCUyMHBsYW5lJTIwdGVybWluYWx8ZW58MXwwfHx8MTc5ODY3NTc4Nnww",
+        "title": "an aerial view of an airport with many planes"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1695510757259-643081efedf0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NHx8YWlycG9ydCUyMHBsYW5lJTIwdGVybWluYWx8ZW58MXwwfHx8MTc5ODY3NTc4Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-group-of-people-walking-through-an-airport-CRFeQSGKDfU?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Pim de Boer",
+        "author_page": "https://unsplash.com/@puntertje?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/CRFeQSGKDfU/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NHx8YWlycG9ydCUyMHBsYW5lJTIwdGVybWluYWx8ZW58MXwwfHx8MTc5ODY3NTc4Nnww",
+        "title": "a group of people walking through an airport"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1715268186603-ac7ea3f6e706?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NXx8YWlycG9ydCUyMHBsYW5lJTIwdGVybWluYWx8ZW58MXwwfHx8MTc5ODY3NTc4Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/an-airport-filled-with-lots-of-airplanes-parked-on-top-of-tarmac-n6st68g9TK0?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "David Syphers",
+        "author_page": "https://unsplash.com/@dsyphers?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/n6st68g9TK0/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NXx8YWlycG9ydCUyMHBsYW5lJTIwdGVybWluYWx8ZW58MXwwfHx8MTc5ODY3NTc4Nnww",
+        "title": "an airport filled with lots of airplanes parked on top of tarmac"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1750259051416-358589f5409c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Nnx8YWlycG9ydCUyMHBsYW5lJTIwdGVybWluYWx8ZW58MXwwfHx8MTc5ODY3NTc4Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/airport-terminal-with-a-plane-taking-off-RbifWZK_3sw?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Kaden Taylor",
+        "author_page": "https://unsplash.com/@kaden_t?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/RbifWZK_3sw/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Nnx8YWlycG9ydCUyMHBsYW5lJTIwdGVybWluYWx8ZW58MXwwfHx8MTc5ODY3NTc4Nnww",
+        "title": "Airport terminal with a plane taking off"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1769454625177-b031788425da?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8N3x8YWlycG9ydCUyMHBsYW5lJTIwdGVybWluYWx8ZW58MXwwfHx8MTc5ODY3NTc4Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/modern-airport-lounge-with-rows-of-seats-sVsVcdus5nU?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "daniel mironov",
+        "author_page": "https://unsplash.com/@cheesy_daniel?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/sVsVcdus5nU/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8N3x8YWlycG9ydCUyMHBsYW5lJTIwdGVybWluYWx8ZW58MXwwfHx8MTc5ODY3NTc4Nnww",
+        "title": "Modern airport lounge with rows of seats"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1688985187079-5eb74cd5aedb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OHx8YWlycG9ydCUyMHBsYW5lJTIwdGVybWluYWx8ZW58MXwwfHx8MTc5ODY3NTc4Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/an-airport-terminal-with-a-lot-of-electronic-screens-PPgxrPScLtw?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Thomas Delacrétaz",
+        "author_page": "https://unsplash.com/@zhamot?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/PPgxrPScLtw/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OHx8YWlycG9ydCUyMHBsYW5lJTIwdGVybWluYWx8ZW58MXwwfHx8MTc5ODY3NTc4Nnww",
+        "title": "an airport terminal with a lot of electronic screens"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1773140129772-730f8aeed26d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OXx8YWlycG9ydCUyMHBsYW5lJTIwdGVybWluYWx8ZW58MXwwfHx8MTc5ODY3NTc4Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/airplanes-parked-at-airport-gates-during-sunset-0XV65AZ1hmY?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Lumin Osity",
+        "author_page": "https://unsplash.com/@lumin_osity?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/0XV65AZ1hmY/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OXx8YWlycG9ydCUyMHBsYW5lJTIwdGVybWluYWx8ZW58MXwwfHx8MTc5ODY3NTc4Nnww",
+        "title": "Airplanes parked at airport gates during sunset"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1677230761040-fd78e9c2e9f0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MTB8fGFpcnBvcnQlMjBwbGFuZSUyMHRlcm1pbmFsfGVufDF8MHx8fDE3OTg2NzU3ODZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-large-jetliner-sitting-on-top-of-an-airport-tarmac-_h_FyFn8EDY?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Rey Joson",
+        "author_page": "https://unsplash.com/@josonrey?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/_h_FyFn8EDY/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MTB8fGFpcnBvcnQlMjBwbGFuZSUyMHRlcm1pbmFsfGVufDF8MHx8fDE3OTg2NzU3ODZ8MA",
+        "title": "a large jetliner sitting on top of an airport tarmac"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1715739893635-3cdcb18f686f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MTF8fGFpcnBvcnQlMjBwbGFuZSUyMHRlcm1pbmFsfGVufDF8MHx8fDE3OTg2NzU3ODZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/several-airplanes-are-parked-at-an-airport-terminal-wXfImKYTZk4?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "David Syphers",
+        "author_page": "https://unsplash.com/@dsyphers?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/wXfImKYTZk4/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MTF8fGFpcnBvcnQlMjBwbGFuZSUyMHRlcm1pbmFsfGVufDF8MHx8fDE3OTg2NzU3ODZ8MA",
+        "title": "several airplanes are parked at an airport terminal"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1664188577426-370b5764e6a1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MTJ8fGFpcnBvcnQlMjBwbGFuZSUyMHRlcm1pbmFsfGVufDF8MHx8fDE3OTg2NzU3ODZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-large-glass-building-with-many-windows-0VGi-isgSFg?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Tsukada Kazuhiro",
+        "author_page": "https://unsplash.com/@frogman1962?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/0VGi-isgSFg/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MTJ8fGFpcnBvcnQlMjBwbGFuZSUyMHRlcm1pbmFsfGVufDF8MHx8fDE3OTg2NzU3ODZ8MA",
+        "title": "a large glass building with many windows"
+      }
+    ]
+  },
+  "unsplash:budget planning": {
+    "at": "2026-12-31T00:09:51.781680+00:00",
+    "photos": [
+      {
+        "src": "https://images.unsplash.com/photo-1633158829585-23ba8f7c8caf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8YnVkZ2V0JTIwcGxhbm5pbmd8ZW58MXwwfHx8MTc5ODY3NTc5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-person-stacking-coins-on-top-of-a-table-jpqyfK7GB4w?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Towfiqu barbhuiya",
+        "author_page": "https://unsplash.com/@towfiqu999999?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/jpqyfK7GB4w/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8YnVkZ2V0JTIwcGxhbm5pbmd8ZW58MXwwfHx8MTc5ODY3NTc5Mnww",
+        "title": "a person stacking coins on top of a table"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8YnVkZ2V0JTIwcGxhbm5pbmd8ZW58MXwwfHx8MTc5ODY3NTc5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/person-writing-bucket-list-on-book-RLw-UC03Gwc?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Glenn Carstens-Peters",
+        "author_page": "https://unsplash.com/@glenncarstenspeters?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/RLw-UC03Gwc/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8YnVkZ2V0JTIwcGxhbm5pbmd8ZW58MXwwfHx8MTc5ODY3NTc5Mnww",
+        "title": "person writing bucket list on book"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8M3x8YnVkZ2V0JTIwcGxhbm5pbmd8ZW58MXwwfHx8MTc5ODY3NTc5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/person-holding-paper-near-pen-and-calculator-xoU52jUVUXA?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Kelly Sikkema",
+        "author_page": "https://unsplash.com/@kellysikkema?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/xoU52jUVUXA/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8M3x8YnVkZ2V0JTIwcGxhbm5pbmd8ZW58MXwwfHx8MTc5ODY3NTc5Mnww",
+        "title": "person holding paper near pen and calculator"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1664575602276-acd073f104c1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NHx8YnVkZ2V0JTIwcGxhbm5pbmd8ZW58MXwwfHx8MTc5ODY3NTc5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-person-sitting-at-a-table-with-a-laptop-oUbzU87d1Gc?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Microsoft 365",
+        "author_page": "https://unsplash.com/@microsoft365?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/oUbzU87d1Gc/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NHx8YnVkZ2V0JTIwcGxhbm5pbmd8ZW58MXwwfHx8MTc5ODY3NTc5Mnww",
+        "title": "a person sitting at a table with a laptop"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NXx8YnVkZ2V0JTIwcGxhbm5pbmd8ZW58MXwwfHx8MTc5ODY3NTc5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/hand-holding-smartphone-with-calculator-app-3-Tc_5LROrM?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Kelly Sikkema",
+        "author_page": "https://unsplash.com/@kellysikkema?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/3-Tc_5LROrM/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NXx8YnVkZ2V0JTIwcGxhbm5pbmd8ZW58MXwwfHx8MTc5ODY3NTc5Mnww",
+        "title": "A hand holding a smartphone displaying a calculator app over a paper folder"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1768839724098-d2541fe1311d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Nnx8YnVkZ2V0JTIwcGxhbm5pbmd8ZW58MXwwfHx8MTc5ODY3NTc5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-piggy-bank-wearing-glasses-next-to-a-calculator-5AmcgCr8N1Y?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Sasun Bughdaryan",
+        "author_page": "https://unsplash.com/@sasun1990?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/5AmcgCr8N1Y/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Nnx8YnVkZ2V0JTIwcGxhbm5pbmd8ZW58MXwwfHx8MTc5ODY3NTc5Mnww",
+        "title": "A piggy bank wearing glasses next to a calculator"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1632772998001-cc9bf6f7c852?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8N3x8YnVkZ2V0JTIwcGxhbm5pbmd8ZW58MXwwfHx8MTc5ODY3NTc5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-planner-with-two-pens-sitting-on-top-of-it-cdDDWLezAJ0?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "2H Media",
+        "author_page": "https://unsplash.com/@2hmedia?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/cdDDWLezAJ0/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8N3x8YnVkZ2V0JTIwcGxhbm5pbmd8ZW58MXwwfHx8MTc5ODY3NTc5Mnww",
+        "title": "a planner with two pens sitting on top of it"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1707902665498-a202981fb5ac?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OHx8YnVkZ2V0JTIwcGxhbm5pbmd8ZW58MXwwfHx8MTc5ODY3NTc5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-person-sitting-at-a-desk-with-a-calculator-and-a-notebook-LNnmSumlwO4?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Jakub Żerdzicki",
+        "author_page": "https://unsplash.com/@jakubzerdzicki?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/LNnmSumlwO4/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OHx8YnVkZ2V0JTIwcGxhbm5pbmd8ZW58MXwwfHx8MTc5ODY3NTc5Mnww",
+        "title": "a person sitting at a desk with a calculator and a notebook"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1562217180-021f74991332?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OXx8YnVkZ2V0JTIwcGxhbm5pbmd8ZW58MXwwfHx8MTc5ODY3NTc5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/scissors-and-two-paper-clips-beside-opened-spiral-notebook-YwBX02K60A4?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Alexa Williams",
+        "author_page": "https://unsplash.com/@glamorousplanning?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/YwBX02K60A4/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OXx8YnVkZ2V0JTIwcGxhbm5pbmd8ZW58MXwwfHx8MTc5ODY3NTc5Mnww",
+        "title": "scissors and two paper clips beside opened spiral notebook"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1632406897798-e5472b4a989e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MTB8fGJ1ZGdldCUyMHBsYW5uaW5nfGVufDF8MHx8fDE3OTg2NzU3OTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-person-using-a-laptop-on-a-bed-rct82Ei80Fw?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Sincerely Media",
+        "author_page": "https://unsplash.com/@sincerelymedia?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/rct82Ei80Fw/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MTB8fGJ1ZGdldCUyMHBsYW5uaW5nfGVufDF8MHx8fDE3OTg2NzU3OTJ8MA",
+        "title": "a person using a laptop on a bed"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1772588627373-729b0f47e5bb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MTF8fGJ1ZGdldCUyMHBsYW5uaW5nfGVufDF8MHx8fDE3OTg2NzU3OTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/person-reviewing-documents-with-calculator-and-laptop-tLqtcDZltPs?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Kelly Sikkema",
+        "author_page": "https://unsplash.com/@kellysikkema?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/tLqtcDZltPs/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MTF8fGJ1ZGdldCUyMHBsYW5uaW5nfGVufDF8MHx8fDE3OTg2NzU3OTJ8MA",
+        "title": "Person reviewing documents with calculator and laptop"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1725258080098-727051947997?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MTJ8fGJ1ZGdldCUyMHBsYW5uaW5nfGVufDF8MHx8fDE3OTg2NzU3OTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-calculator-sitting-on-top-of-a-pile-of-money-zR7nFjjIAWE?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Jakub Żerdzicki",
+        "author_page": "https://unsplash.com/@jakubzerdzicki?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/zR7nFjjIAWE/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MTJ8fGJ1ZGdldCUyMHBsYW5uaW5nfGVufDF8MHx8fDE3OTg2NzU3OTJ8MA",
+        "title": "A calculator sitting on top of a pile of money"
+      }
+    ]
+  },
+  "unsplash:bank building city": {
+    "at": "2026-12-31T00:09:55.645309+00:00",
+    "photos": [
+      {
+        "src": "https://images.unsplash.com/photo-1633059050703-0f1b50828402?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8YmFuayUyMGJ1aWxkaW5nJTIwY2l0eXxlbnwxfDB8fHwxNzk4Njc1Nzk2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-large-building-with-columns-and-a-flag-on-the-corner-Skfy8ljB7X4?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Joshua Woroniecki",
+        "author_page": "https://unsplash.com/@joshuaworoniecki?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/Skfy8ljB7X4/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8YmFuayUyMGJ1aWxkaW5nJTIwY2l0eXxlbnwxfDB8fHwxNzk4Njc1Nzk2fDA",
+        "title": "a large building with columns and a flag on the corner"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1663286357473-39dacb93b5d4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8YmFuayUyMGJ1aWxkaW5nJTIwY2l0eXxlbnwxfDB8fHwxNzk4Njc1Nzk2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-building-with-columns-and-a-street-45l541v8ENw?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Megan O'Hanlon",
+        "author_page": "https://unsplash.com/@megohanlon?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/45l541v8ENw/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8YmFuayUyMGJ1aWxkaW5nJTIwY2l0eXxlbnwxfDB8fHwxNzk4Njc1Nzk2fDA",
+        "title": "a building with columns and a street"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1642515561103-c7d7c943f6cb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8M3x8YmFuayUyMGJ1aWxkaW5nJTIwY2l0eXxlbnwxfDB8fHwxNzk4Njc1Nzk2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-black-and-white-photo-of-a-rabobank-building-too2MXe9sP4?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Bart Ros",
+        "author_page": "https://unsplash.com/@bartros?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/too2MXe9sP4/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8M3x8YmFuayUyMGJ1aWxkaW5nJTIwY2l0eXxlbnwxfDB8fHwxNzk4Njc1Nzk2fDA",
+        "title": "a black and white photo of a rabobank building"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1749296002879-504ec07b0ec7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NHx8YmFuayUyMGJ1aWxkaW5nJTIwY2l0eXxlbnwxfDB8fHwxNzk4Njc1Nzk2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/modern-skyscrapers-rise-against-a-blue-sky-lnHl2VwYGHs?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Andreas Maier",
+        "author_page": "https://unsplash.com/@shooterstgt?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/lnHl2VwYGHs/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NHx8YmFuayUyMGJ1aWxkaW5nJTIwY2l0eXxlbnwxfDB8fHwxNzk4Njc1Nzk2fDA",
+        "title": "Modern skyscrapers rise against a blue sky"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1723534791930-1dfe85c8d96b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NXx8YmFuayUyMGJ1aWxkaW5nJTIwY2l0eXxlbnwxfDB8fHwxNzk4Njc1Nzk2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-large-building-with-a-clock-on-the-front-of-it-hg416HPEoU4?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Zoshua Colah",
+        "author_page": "https://unsplash.com/@zoshuacolah?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/hg416HPEoU4/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NXx8YmFuayUyMGJ1aWxkaW5nJTIwY2l0eXxlbnwxfDB8fHwxNzk4Njc1Nzk2fDA",
+        "title": "A large building with a clock on the front of it"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1772998052116-e03c3ea2f9b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Nnx8YmFuayUyMGJ1aWxkaW5nJTIwY2l0eXxlbnwxfDB8fHwxNzk4Njc1Nzk2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/deutsche-bank-building-facade-with-repeating-pattern-3TQkfBOB4-E?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Mikhail Mamaev",
+        "author_page": "https://unsplash.com/@mikhail_mamaev?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/3TQkfBOB4-E/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Nnx8YmFuayUyMGJ1aWxkaW5nJTIwY2l0eXxlbnwxfDB8fHwxNzk4Njc1Nzk2fDA",
+        "title": "Deutsche bank building facade with repeating pattern"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1791691495670-753c6c505429?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8N3x8YmFuayUyMGJ1aWxkaW5nJTIwY2l0eXxlbnwxfDB8fHwxNzk4Njc1Nzk2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/raiffeisenbank-building-facade-in-vienna-Pri65Sm8lT4?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Reza Madani",
+        "author_page": "https://unsplash.com/@qarqa_?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/Pri65Sm8lT4/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8N3x8YmFuayUyMGJ1aWxkaW5nJTIwY2l0eXxlbnwxfDB8fHwxNzk4Njc1Nzk2fDA",
+        "title": "The facade of a Raiffeisenbank building in Vienna with windows and flower boxes"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1711607839377-33f7a897dba9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OHx8YmFuayUyMGJ1aWxkaW5nJTIwY2l0eXxlbnwxfDB8fHwxNzk4Njc1Nzk2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-river-running-through-a-city-next-to-tall-buildings-t9jzjRUbLs4?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Diwei Zhu",
+        "author_page": "https://unsplash.com/@chwdy?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/t9jzjRUbLs4/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OHx8YmFuayUyMGJ1aWxkaW5nJTIwY2l0eXxlbnwxfDB8fHwxNzk4Njc1Nzk2fDA",
+        "title": "a river running through a city next to tall buildings"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1797609293497-e75fa4ecef13?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OXx8YmFuayUyMGJ1aWxkaW5nJTIwY2l0eXxlbnwxfDB8fHwxNzk4Njc1Nzk2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/building-with-string-lights-in-prague-LInYkWbDbrU?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Georgi Kalaydzhiev",
+        "author_page": "https://unsplash.com/@jorok?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/LInYkWbDbrU/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8OXx8YmFuayUyMGJ1aWxkaW5nJTIwY2l0eXxlbnwxfDB8fHwxNzk4Njc1Nzk2fDA",
+        "title": "A building with glowing string lights along a riverbank in Prague, Czechia"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1685450128454-339aa0767912?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MTB8fGJhbmslMjBidWlsZGluZyUyMGNpdHl8ZW58MXwwfHx8MTc5ODY3NTc5Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-group-of-tall-buildings-sitting-next-to-each-other-ZdpK-wX0zyU?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Damian Kamp",
+        "author_page": "https://unsplash.com/@damiankamp?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/ZdpK-wX0zyU/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MTB8fGJhbmslMjBidWlsZGluZyUyMGNpdHl8ZW58MXwwfHx8MTc5ODY3NTc5Nnww",
+        "title": "a group of tall buildings sitting next to each other"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1723534792097-e834ec98d5ca?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MTF8fGJhbmslMjBidWlsZGluZyUyMGNpdHl8ZW58MXwwfHx8MTc5ODY3NTc5Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-couple-of-people-walking-across-a-street-4tS834rOBbs?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Zoshua Colah",
+        "author_page": "https://unsplash.com/@zoshuacolah?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/4tS834rOBbs/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MTF8fGJhbmslMjBidWlsZGluZyUyMGNpdHl8ZW58MXwwfHx8MTc5ODY3NTc5Nnww",
+        "title": "A couple of people walking across a street"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1704352291050-255ef7c2f5a1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MTJ8fGJhbmslMjBidWlsZGluZyUyMGNpdHl8ZW58MXwwfHx8MTc5ODY3NTc5Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-very-tall-building-with-lots-of-windows-FUmah5ed6BQ?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Seyed Amir Mohammad Tabatabaee",
+        "author_page": "https://unsplash.com/@itsseyed?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "ping": "https://api.unsplash.com/photos/FUmah5ed6BQ/download?ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MTJ8fGJhbmslMjBidWlsZGluZyUyMGNpdHl8ZW58MXwwfHx8MTc5ODY3NTc5Nnww",
+        "title": "a very tall building with lots of windows"
+      }
+    ]
   }
 }
