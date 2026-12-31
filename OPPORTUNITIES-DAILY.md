@@ -47,6 +47,9 @@ The site hides a call by itself at its closing time. The run only cleans the fil
 7. Calls marked `always` or `soon` have no closing time: on Sundays open two of them, the ones with the oldest `checked`. Closed for good: delete as above.
 8. A run with no new call still commits the cleaning (message: `Opportunities: closed calls cleared`).
 
+## The Desk (31 Dec 2026)
+Mak and his helpers can also write or correct calls at taprom.com/desk/. Those texts are in the site's database, not in this file, and win over it. You cannot see them; nothing changes for you.
+
 ## Finish
 - `python -m pytest -q tests/test_opportunities.py` must pass. If it cannot be made to pass, push nothing.
 - Commit only `docs/opportunities.json` and `data/opportunities_seen.json` (message: `Opportunities: N new for Mak to check`), `git pull --rebase`, `git push` to main.

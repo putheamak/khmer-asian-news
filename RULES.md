@@ -2048,3 +2048,14 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Test: `tools/local/check_newyear.py`. After 3 January the code (`nyHTML`, `nyMount`, `nyClose`, `newyear.js`) can be removed.
 - Lesson: a block kept through redraws (`KEEPSEL`) must sit INSIDE another element; a direct child of the column is thrown away with the old page.
 - The install message waits up to 20 s while the scene is on screen of a small phone (it covered the three icons); it still comes at every visit (`docs/install.js`, NYW). `tools/phone_live.py` taps the icons on the live site.
+
+### 31 Dec 2026, 16:40 — the Desk: the site kept by people, without code (Mak: "build up Backend… friendlier for non-tech people")
+- Page `docs/desk/` (taprom.com/desk/, PRIVATE 🔒, menu «ការិយាល័យ / Desk» for editors). Server `server/src/desk.js`; tables desk_items, desk_drafts, desk_log, desk_people. First content: Opportunities.
+- **Owner** = editors (EDITOR_TG_IDS): publish, hide, undo, name helpers. **Helper** (added by @username in «អ្នកជួយ», at most 10): writes drafts and sends; can never publish, hide or enter Moderation. Mak's
+  rule "nothing public without his word" stays: only his tap publishes. Never add a helper without Mak.
+- What a person wrote wins over the robots' file, field by field (only changed fields are kept, so the daily search still corrects the rest). Robots never write to the Desk.
+- Every change is in the history with the state before it; undo goes step by step, the newest first. Changes made on the Opportunities page itself are in the same history.
+- Plain words on the page: no "database", "API", "JSON". Every error says what to do.
+- New content = one entry in KINDS (server) + one form (page). Proposed order, waits for Mak: 2. phone numbers, offices and the five guide pages; 3. answers of Ask Taprom (exams first, rule of 25 Dec 22:59); 4. Watch tonight and Bayon.
+- Chosen over a ready-made CMS (WordPress, Directus…): stays on the free plan, one sign-in, the robots and the site keep working as they are.
+- Tests: server test "31 Dec: the Desk…", `tools/local/check_desk.py`. Run check_opportunities.py on a clean database (the server tests leave entries in it).

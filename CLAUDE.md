@@ -11,6 +11,7 @@
 - Khmer-lens Southeast Asia news, Khmer first, English second. Owner/editor: Mak (putheamak).
 - Current stage (29 Dec): live at taprom.com — radar with AI summaries, reader posts, Pages, Bayon, Watch, five guide pages; Opportunities (new calls wait in a private box for Mak); Phsar Thmei, Ask and Cambodia Publications are private tests (before any change to Ask: RULES.md 25 Dec 22:59). First copied from
   putheamak/bang-sport-daily, but this repository never shares data with it.
+- **The Desk** (31 Dec, docs/desk/, private): content kept by people with forms; RULES.md 31 Dec 16:40. What a person wrote there wins over the files.
 - The radar never covers sport (Bang Sport Daily does), party politics, crime, celebrities, betting, or financial tips.
   Readers MAY post sport (topic "កីឡា / Sport", 6 Dec); Cambodian stories from bangsportdaily.com may be linked later.
   Scam warnings are in scope. Border/military/land stories are listed with ⚠️ and need extra care.

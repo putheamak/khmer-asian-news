@@ -160,6 +160,7 @@ import { askForecast, askHotline, oneCite, tidyKhmer, keepChecked } from "./askf
 import { aboutChunk, isAbout, isTemple, templeChunk, khmerLetters, ABOUT_RULES } from "./askabout.js";
 import { srcText, FORMAT, ASK_TOPICS, ASK_OFFICIAL, ASK_MAKE, askIsSmall, ASK_NEWS, askCore, askTopicsOf, askPick, askPrompt, askCites } from "./asklib.js";
 import { linkCard, safeUrl } from "./linkcard.js";
+import { deskRoute, deskOver, deskBefore } from "./desk.js";      // 31 Dec: the Desk (content kept by people)
 export const RED_WORDS = [
   // gambling and betting (never on the site)
   "casino", "betting", "sportsbook", "slot game", "online slot", "baccarat", "ភ្នាល់", "កាស៊ីណូ", "ល្បែងស៊ីសង", "បាការ៉ា",
@@ -360,7 +361,7 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   }
   if (m === "GET" && p === "/api/opps") {                      // 29 Dec (Mak): Opportunities is public. Only what he approved or hid; a new call that waits is never named here
     const r = await env.DB.prepare("SELECT m.pub, m.state, m.sum_km, m.sum_en, t.title_km FROM pub_marks m LEFT JOIN pub_titles t ON t.pub = m.pub WHERE m.pub LIKE 'opp-%' AND m.state IN ('ok', 'hide')").all();
-    return json({ marks: r.results.map((x) => (x.state === "ok" ? x : { pub: x.pub, state: "hide" })) }, 200, { "Cache-Control": "max-age=30" });
+    return json({ marks: r.results.map((x) => (x.state === "ok" ? x : { pub: x.pub, state: "hide" })), desk: await deskOver(env, false) }, 200, { "Cache-Control": "max-age=30" });
   }
   const me = await currentUser(req, env);
   if (m === "GET" && p === "/api/link") return cardAsk(env, me, String(url.searchParams.get("url") || ""));      // 30 Dec
@@ -401,6 +402,8 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
     const pf = await env.DB.prepare("SELECT page FROM page_follows WHERE user_id = ?").bind(me.id).all();
     return json({ user: { ...publicUser(me, env, true), following: f.results.map((r) => r.followee), following_pages: pf.results.map((r) => r.page) } });
   }
+  if (p === "/api/desk" || p.startsWith("/api/desk/")) return deskRoute(req, env, me, m, p, { owner: isEditor(me, env), json,
+    tell: (text) => { for (const chat of String(env.EDITOR_TG_IDS || "").split(",").map((x) => x.trim()).filter(Boolean)) ctx.waitUntil(tgSend(env, chat, text).catch(() => false)); } });
   if (m === "POST" && p === "/api/logout") return logout(req, env);
   if (m === "POST" && p === "/api/fix-links") return json(await fixFbLinks(env));
   if (m === "POST" && (mm = p.match(/^\/api\/posts\/(\d+)\/fix-link$/))) return fixOneLink(env, +mm[1]);   // harmless: only re-resolves share links
@@ -2106,6 +2109,9 @@ async function deleteMe(req, env, me) {
     db.prepare("DELETE FROM posts WHERE user_id = ?").bind(uid),
     db.prepare("DELETE FROM profiles WHERE user_id = ?").bind(uid),
     db.prepare("DELETE FROM consents WHERE user_id = ?").bind(uid),
+    db.prepare("DELETE FROM desk_people WHERE user_id = ?").bind(uid),
+    db.prepare("DELETE FROM desk_drafts WHERE by_user = ?").bind(uid),
+    db.prepare("UPDATE desk_log SET by_user = NULL WHERE by_user = ?").bind(uid),
     db.prepare("DELETE FROM badges WHERE user_id = ?").bind(uid),
     db.prepare("DELETE FROM badge_requests WHERE user_id = ?").bind(uid),
     db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(uid),
@@ -3055,11 +3061,12 @@ let ASKLIB = null;
 // Here: the editor's corrections of a summary, "checked" and "hidden". Ask uses the same list, with these corrections.
 async function pubMarks(req, env, me, m, id) {
   if (!isEditor(me, env)) throw fail("editors only", 403);
-  if (m === "GET" && !id) return json({ marks: (await env.DB.prepare("SELECT m.pub, m.state, m.sum_km, m.sum_en, m.updated, t.title_km FROM pub_marks m LEFT JOIN pub_titles t ON t.pub = m.pub").all()).results });
+  if (m === "GET" && !id) return json({ marks: (await env.DB.prepare("SELECT m.pub, m.state, m.sum_km, m.sum_en, m.updated, t.title_km FROM pub_marks m LEFT JOIN pub_titles t ON t.pub = m.pub").all()).results, desk: await deskOver(env, true) });
   if (m !== "POST" || !id) throw fail("not found", 404);
   const b = await req.json().catch(() => ({}));
   if (!["draft", "ok", "hide"].includes(b.state)) throw fail("state: draft, ok or hide", 400);
   const txt = (x) => (x === null || x === undefined ? null : String(x).trim().slice(0, 1500) || null);
+  await deskBefore(env, id, b.state, me.id);                 // 31 Dec: an Opportunity changed here can be undone at the Desk
   await env.DB.prepare("INSERT INTO pub_marks (pub, state, sum_km, sum_en, by_user, updated) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(pub) DO UPDATE SET state = excluded.state, sum_km = excluded.sum_km, sum_en = excluded.sum_en, by_user = excluded.by_user, updated = excluded.updated")
     .bind(id, b.state, txt(b.sum_km), txt(b.sum_en), me.id, now()).run();
   if ("title_km" in b) {                                     // 29 Dec: his Khmer title; empty = back to ours. The original title is never changed: citations need it

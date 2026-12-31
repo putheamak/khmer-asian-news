@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>ការិយាល័យ · Desk · Taprom</title>
+<link rel="icon" href="/logo-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&display=swap" rel="stylesheet">
+<!-- 31 Dec 2026 (Mak): the Desk — the site kept by people, with forms instead of code. PRIVATE: editors (owner) and the helpers they name.
+     The server decides who may do what (server/src/desk.js); this page only shows it. Words for people, no technical words. -->
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1226);--soft:light-dark(#f1f3f9,#161d38);--ink:light-dark(#0f1424,#eef0fa);--mute:light-dark(#5b6378,#9aa3c2);--line:light-dark(#d9deea,#2a335a);--blue:light-dark(#0a2f9e,#7d9bff);--blue2:light-dark(#e9eefc,#1b2556);--gold:light-dark(#fff5d6,#3a3115);--goldt:light-dark(#5a4100,#f1d58a);--green:light-dark(#0d7a3e,#5fd394);--green2:light-dark(#e3f5ea,#12351f);--red:light-dark(#a31712,#ffb1aa);--red2:light-dark(#fde8e6,#451c1a)}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scrollbar-gutter:stable}
+body{margin:0;font-family:"Kantumruy Pro",sans-serif;background:var(--soft);color:var(--ink);font-size:16px;line-height:1.65}
+a{color:var(--blue)}button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:820px;margin:0 auto}
+header{background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px 0}
+.top{display:flex;align-items:center;gap:10px}.bk{font-size:20px;text-decoration:none;min-width:44px;min-height:44px;display:grid;place-items:center;margin-left:-10px}.brand{font-family:Moul,serif;color:var(--blue);font-size:18px;text-decoration:none}.sp{flex:1}
+.lng{flex:none;display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}.lng button{border:0;background:none;padding:6px 12px;min-height:44px;cursor:pointer;font-weight:700;font-size:13px}.lng button[aria-pressed=true]{background:#0a2f9e;color:#fff}
+h1{margin:8px 0 0;font-size:22px;line-height:1.4}.sub{margin:2px 0 0;color:var(--mute);font-size:14px}
+nav{display:flex;gap:4px;margin-top:8px;overflow-x:auto;scrollbar-width:none}nav a{flex:1 0 auto;padding:4px 12px;min-height:46px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--mute);font-weight:700;font-size:15px;border-bottom:3px solid transparent}nav a[aria-current]{color:var(--blue);border-color:var(--blue)}
+main{padding:14px 12px 80px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+h2{margin:0;font-size:18px;line-height:1.5;overflow-wrap:anywhere}h3{margin:0;font-size:16px;line-height:1.5;overflow-wrap:anywhere}p{margin:4px 0 0;overflow-wrap:anywhere}.mu{color:var(--mute);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:6px 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--blue);font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}.btn.pri{background:#0a2f9e;color:#fff;border-color:#0a2f9e}.btn.red{color:var(--red)}.btn[disabled]{opacity:.55;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;text-decoration:none;color:inherit;padding:12px 0;border-top:1px solid var(--line);min-height:56px}.row>span:first-child{flex:1;min-width:0}.row b{display:block;overflow-wrap:anywhere}.row:hover b{color:var(--blue)}.card>.row:first-child{border-top:0}
+.tag{display:inline-block;white-space:nowrap;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--soft);color:var(--mute)}.tag.live{background:var(--green2);color:var(--green)}.tag.wait{background:var(--gold);color:var(--goldt)}.tag.bad{background:var(--red2);color:var(--red)}.tag.dr{background:var(--blue2);color:var(--blue)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}.tile{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--bg)}.tile strong{display:block;font-size:26px;line-height:1.3;color:var(--blue)}.tile.z strong{color:var(--mute)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}.chips button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;min-height:44px;cursor:pointer;font-size:14px}.chips button[aria-pressed=true]{background:#0a2f9e;border-color:#0a2f9e;color:#fff;font-weight:700}
+form{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}fieldset{border:0;margin:0;padding:0;min-width:0}
+.f{display:block;margin-top:14px}.f>b,legend{display:block;font-weight:700;padding:0}.f small,.hint{display:block;color:var(--mute);font-size:13.5px;line-height:1.5}.f input,.f textarea,.f select,.inp{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);margin-top:4px}.f textarea{min-height:120px;resize:vertical;line-height:1.7}.f textarea.s{min-height:76px}
+.f.bad input,.f.bad textarea,.f.bad select{border:2px solid var(--red)}.e{color:var(--red);font-size:14px;font-weight:600;display:block}.e:empty{display:none}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 14px}
+.opt{display:flex;gap:10px;align-items:center;min-height:44px}.opt input{width:20px;height:20px;flex:none}
+.note{background:var(--gold);color:var(--goldt);border-radius:12px;padding:10px 14px;margin:0}.note.r{background:var(--red2);color:var(--red)}
+.bar{position:sticky;bottom:0;z-index:4;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bar .btn{flex:1 1 130px}.bar .mu{flex:1 1 100%;margin:0;text-align:center}
+.pv{border:2px dashed var(--line);border-radius:16px;padding:14px}.pv .facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0 0}.pv dt{color:var(--mute)}.pv dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.ok{color:var(--green);font-weight:700}.bd{color:var(--red);font-weight:700}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#0f1424;color:#fff;border-radius:18px;padding:10px 20px;font-size:15px;width:max-content;max-width:calc(100vw - 32px);z-index:9}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="top"><a class="bk" href="/" aria-label="ត្រឡប់ទៅ តាព្រហ្ម">←</a><a class="brand" href="/">តាព្រហ្ម</a><span class="tag wait">🔒</span><span class="sp"></span>
+  <div class="lng" role="group" aria-label="ភាសា / Language"><button type="button" data-l="km">ខ្មែរ</button><button type="button" data-l="en">EN</button></div></div>
+ <h1 id="h1"></h1><p class="sub" id="sub"></p><nav id="nav" hidden></nav>
+</header>
+<main id="m"></main>
+</div>
+<div id="toast" role="status" hidden></div>
+<script>
+"use strict";
+const API=location.hostname==="taprom.com"?location.origin:"https://khmerasian-api.putheamak.workers.dev";
+let SESSION=null,lang="km";try{SESSION=localStorage.getItem("kan_session");lang=JSON.parse(localStorage.getItem("kan2")||"{}").lang||"km"}catch(e){}
+const T={km:{h:"ការិយាល័យ តាព្រហ្ម",sub:"កែ និងថែទាំគេហទំព័រ ដោយមិនបាច់ចេះកូដ",home:"ថ្ងៃនេះ",opp:"ឱកាស",log:"ប្រវត្តិ",people:"អ្នកជួយ",
+ signin:"សូមចូលគណនីលើទំព័រដើម តាព្រហ្ម ជាមុនសិន រួចបើកទំព័រនេះម្ដងទៀត។",gohome:"ទៅទំព័រដើម",closed:"ការិយាល័យនេះសម្រាប់អ្នកកែសម្រួល និងអ្នកជួយប៉ុណ្ណោះ។",neterr:"មិនអាចភ្ជាប់បានទេ សូមព្យាយាមម្ដងទៀត។",again:"ព្យាយាមម្ដងទៀត",wait:"កំពុងបើក…",
+ todo:"អ្វីដែលរង់ចាំអ្នក",nothing:"គ្មានអ្វីរង់ចាំទេ។ ល្អណាស់!",tnew:"ឱកាសថ្មី ពីការស្វែងរកប្រចាំថ្ងៃ",tsent:"អ្នកជួយបានផ្ញើមក",tback:"ត្រូវកែឡើងវិញ",tdraft:"សេចក្តីព្រាងរបស់ខ្ញុំ",tsoon:"ជិតផុតកំណត់ (៧ ថ្ងៃ)",tmod:"ការត្រួតពិនិត្យ (ប្រកាស មតិ ទំព័រ)",
+ robots:"ប្រព័ន្ធស្វ័យប្រវត្តិ",rradar:"រ៉ាដាព័ត៌មាន",ropp:"ស្វែងរកឱកាស",rwatch:"កម្មវិធី «មើល»",good:"ដំណើរការល្អ",late:"យឺតជាងធម្មតា",ago:(h)=>h<1?"មុននេះបន្តិច":h<48?`${KM(h)} ម៉ោងមុន`:`${KM(Math.round(h/24))} ថ្ងៃមុន`,
+ other:"កន្លែងធ្វើការផ្សេងទៀត",omod:"ការត្រួតពិនិត្យ",onote:"សេចក្តីជូនដំណឹង",ophsar:"ផ្សារថ្មី",oask:"សួរតាព្រហ្ម",
+ add:"＋ បន្ថែមឱកាសថ្មី",fall:"ទាំងអស់",flive:"កំពុងផ្សាយ",fnew:"រង់ចាំពិនិត្យ",fdraft:"សេចក្តីព្រាង",fhide:"បានលាក់",fclosed:"ផុតកំណត់",find:"ស្វែងរក",none:"គ្មានអ្វីនៅទីនេះទេ។",
+ s_live:"កំពុងផ្សាយ",s_new:"រង់ចាំពិនិត្យ",s_draft:"សេចក្តីព្រាង",s_sent:"បានផ្ញើ · រង់ចាំពិនិត្យ",s_back:"ត្រូវកែ",s_hide:"បានលាក់",s_closed:"ផុតកំណត់",
+ newt:"ឱកាសថ្មី",editt:"កែសម្រួលឱកាស",p1:"១. ព័ត៌មានសំខាន់",p2:"២. ថ្ងៃផុតកំណត់",p3:"៣. ពន្យល់ជាភាសាខ្មែរ",p4:"៤. ភាសាអង់គ្លេស (បើមាន)",p4h:"បើទុកទំនេរ អ្នកអានភាសាអង់គ្លេសនឹងឃើញអត្ថបទខ្មែរ។",pv:"អ្នកអាននឹងឃើញដូចនេះ",
+ tab:"ប្រភេទ",fund:"មូលនិធិ និងគម្រោង",study:"អាហាររូបករណ៍",org:"អង្គភាពរៀបចំ",org_h:"ឧទាហរណ៍៖ UNDP Cambodia",title:"ចំណងជើងដើម",title_h:"សរសេរដូចលើទំព័រផ្លូវការ",title_km:"ចំណងជើងជាភាសាខ្មែរ",url:"តំណទំព័រផ្លូវការ",url_h:"ចម្លងពីរបារអាសយដ្ឋាន។ ត្រូវចាប់ផ្តើមដោយ https://",
+ m_closes:"មានថ្ងៃផុតកំណត់",m_always:"ទទួលពាក្យពេញមួយឆ្នាំ",m_ask:"ទំព័រផ្លូវការមិនបានបញ្ជាក់",m_soon:"មិនទាន់បើក",date:"ថ្ងៃផុតកំណត់",time:"ម៉ោង (ម៉ោងកម្ពុជា)",time_h:"បើមិនដឹង ទុក 23:59",when:"នឹងបើកនៅពេលណា?",when_h:"ឧទាហរណ៍៖ ខែមីនា ឆ្នាំ២០២៧",
+ who:"អ្នកណាដាក់ពាក្យបាន?",amount:"ទឹកប្រាក់ ឬអត្ថប្រយោជន៍",sum:"សេចក្តីសង្ខេប",sum_h:"៣ ទៅ ៥ ប្រយោគខ្លីៗ ដោយពាក្យរបស់យើងខ្ញុំ។ កុំចម្លងពីទំព័រគេ។",note:"ចំណាំ ឬការព្រមាន (បើមាន)",
+ save:"រក្សាទុកសេចក្តីព្រាង",send:"ផ្ញើឱ្យពិនិត្យ",pub:"ផ្សាយជាសាធារណៈ",sure:"ចុចម្ដងទៀត ដើម្បីបញ្ជាក់",hide:"លាក់",show:"បង្ហាញវិញ",drop:"លុបសេចក្តីព្រាង",back:"ផ្ញើត្រឡប់ឱ្យកែ",backq:"សូមប្រាប់អ្នកជួយ ថាត្រូវកែអ្វី",
+ saved:"បានរក្សាទុក។ អ្នកអានមិនទាន់ឃើញទេ។",sent:"បានផ្ញើ។ អ្នកកែសម្រួលនឹងពិនិត្យ។",pubd:"បានផ្សាយ។ អ្នកអាននឹងឃើញក្នុងមួយនាទី។",hid:"បានលាក់។",shown:"បានបង្ហាញវិញ។",dropped:"បានលុប។",backd:"បានផ្ញើត្រឡប់។",undone:"បានត្រឡប់ទៅដូចមុន។",
+ warn:"សូមមើលម្ដងទៀត",w_num:k=>`លេខក្នុងអត្ថបទខ្មែរ និងអង់គ្លេស មិនដូចគ្នា៖ ${k}`,w_soc:"តំណនេះជាបណ្តាញសង្គម។ សូមប្រើទំព័រផ្លូវការវិញ បើមាន។",w_near:"នៅសល់មិនដល់ ៣ ថ្ងៃ។",
+ e_must:"សូមបំពេញកន្លែងនេះ",e_url:"តំណមិនត្រឹមត្រូវ។ ត្រូវចាប់ផ្តើមដោយ https://",e_date:"សូមជ្រើសថ្ងៃ",e_past:"ថ្ងៃនេះកន្លងផុតហើយ",e_long:"វែងពេក",e_fix:n=>`សូមកែ ${KM(n)} កន្លែង ដែលមានពណ៌ក្រហម`,
+ x_changed:"មានអ្នកផ្សេងបានកែវាមុនអ្នក។ សូមបើកម្ដងទៀត ហើយពិនិត្យមុនផ្សាយ។",x_busy:"អ្នកជួយម្នាក់ទៀតកំពុងសរសេរវា។",x_owner:"មានតែអ្នកកែសម្រួលទេ ដែលអាចធ្វើបាន។",x_newer:"មានការកែថ្មីជាងនេះ។ សូមត្រឡប់ការកែថ្មីបំផុតជាមុន។",x_person:"រកមិនឃើញឈ្មោះ @ នេះទេ។ អ្នកនោះត្រូវចូលគណនី តាព្រហ្ម ម្ដងជាមុនសិន។",x_adult:"អ្នកនោះមិនទាន់បញ្ជាក់ថា អាយុ ១៨ ឆ្នាំឡើងទេ។",x_many:"ច្រើនពេកហើយ។",x_missing:"រកមិនឃើញទេ។",
+ rest:"មានអត្ថបទដែលអ្នកសរសេរមិនទាន់រក្សាទុក ក្នុងឧបករណ៍នេះ។",restb:"យកមកវិញ",restn:"មិនយកទេ",by:n=>`ដោយ ${n}`,notel:"អ្នកកែសម្រួលប្រាប់ថា៖",openp:"បើកទំព័រផ្លូវការ ↗",
+ lh:"រាល់ការកែ មានកត់ត្រានៅទីនេះ។ ចុច «ត្រឡប់ដូចមុន» បើមានកំហុស។",undo:"ត្រឡប់ដូចមុន",a:{publish:"បានផ្សាយ",hide:"បានលាក់",show:"បានបង្ហាញវិញ",send:"បានផ្ញើឱ្យពិនិត្យ",back:"បានផ្ញើត្រឡប់ឱ្យកែ",drop:"បានលុបសេចក្តីព្រាង",undo:"បានត្រឡប់ដូចមុន",edit:"បានកែ",person_in:"បានបន្ថែមអ្នកជួយ",person_out:"បានដកអ្នកជួយ"},
+ ph:"អ្នកជួយអាចសរសេរ និងផ្ញើមកអ្នក។ អ្នកជួយមិនអាចផ្សាយ លាក់ ឬលុបអ្វីពីគេហទំព័របានទេ។",pn:"ឈ្មោះ @ Telegram របស់អ្នកជួយ",padd:"បន្ថែម",prem:"ដកចេញ",p0:"មិនទាន់មានអ្នកជួយទេ។",ps:"អ្នកនោះត្រូវចូលគណនី តាព្រហ្ម ម្ដងជាមុន រួចបើក taprom.com/desk",pok:n=>`បានបន្ថែម ${n}`,
+ dl:"ថ្ងៃផុតកំណត់",whol:"អ្នកណាដាក់ពាក្យបាន",amtl:"ទឹកប្រាក់",benl:"អត្ថប្រយោជន៍"},
+en:{h:"Taprom Desk",sub:"Keep the site up to date, no code needed",home:"Today",opp:"Opportunities",log:"History",people:"Helpers",
+ signin:"Please sign in on the Taprom main page first, then open this page again.",gohome:"Go to the main page",closed:"This desk is only for editors and their helpers.",neterr:"Could not connect. Please try again.",again:"Try again",wait:"Opening…",
+ todo:"Waiting for you",nothing:"Nothing is waiting. Well done!",tnew:"New calls from the daily search",tsent:"Sent by helpers",tback:"Needs changes",tdraft:"My drafts",tsoon:"Closing soon (7 days)",tmod:"Moderation (posts, comments, Pages)",
+ robots:"Automatic work",rradar:"News radar",ropp:"Opportunity search",rwatch:"Watch programme",good:"Working well",late:"Later than usual",ago:h=>h<1?"just now":h<48?`${h} h ago`:`${Math.round(h/24)} days ago`,
+ other:"Other places to work",omod:"Moderation",onote:"Notices",ophsar:"Phsar Thmei",oask:"Ask Taprom",
+ add:"＋ Add a new opportunity",fall:"All",flive:"Public now",fnew:"To check",fdraft:"Drafts",fhide:"Hidden",fclosed:"Closed",find:"Search",none:"Nothing here.",
+ s_live:"Public now",s_new:"To check",s_draft:"Draft",s_sent:"Sent · to check",s_back:"Needs changes",s_hide:"Hidden",s_closed:"Closed",
+ newt:"New opportunity",editt:"Edit opportunity",p1:"1. Main facts",p2:"2. Closing date",p3:"3. Explain it in Khmer",p4:"4. English (if you can)",p4h:"If you leave this empty, English readers see the Khmer text.",pv:"Readers will see this",
+ tab:"Kind",fund:"Funding and projects",study:"Scholarships",org:"Organiser",org_h:"For example: UNDP Cambodia",title:"Original title",title_h:"Exactly as on the official page",title_km:"Title in Khmer",url:"Link to the official page",url_h:"Copy it from the address bar. It must start with https://",
+ m_closes:"It has a closing date",m_always:"Open all year",m_ask:"The official page does not say",m_soon:"Not open yet",date:"Closing date",time:"Time (Cambodia time)",time_h:"If you do not know, leave 23:59",when:"When will it open?",when_h:"For example: March 2027",
+ who:"Who can apply?",amount:"Amount or benefits",sum:"Summary",sum_h:"3 to 5 short sentences in our own words. Do not copy the page.",note:"Note or warning (if any)",
+ save:"Save draft",send:"Send for checking",pub:"Publish",sure:"Tap again to confirm",hide:"Hide",show:"Show again",drop:"Delete draft",back:"Send back for changes",backq:"Tell the helper what to change",
+ saved:"Saved. Readers do not see it yet.",sent:"Sent. The editor will check it.",pubd:"Published. Readers see it within a minute.",hid:"Hidden.",shown:"Shown again.",dropped:"Deleted.",backd:"Sent back.",undone:"It is back as it was before.",
+ warn:"Please look again",w_num:k=>`The numbers in Khmer and English are different: ${k}`,w_soc:"This link is a social network. Use the official page if there is one.",w_near:"Less than 3 days are left.",
+ e_must:"Please fill this in",e_url:"This link is not right. It must start with https://",e_date:"Please choose a date",e_past:"This date has passed",e_long:"Too long",e_fix:n=>`Please correct ${n} ${n===1?"place":"places"} marked in red`,
+ x_changed:"Somebody else changed it before you. Open it again and check before you publish.",x_busy:"Another helper is writing this one.",x_owner:"Only an editor can do this.",x_newer:"There is a newer change. Undo the newest one first.",x_person:"No member has this @name. The person must sign in to Taprom once first.",x_adult:"This person has not confirmed they are 18 or older yet.",x_many:"Too many.",x_missing:"Not found.",
+ rest:"This device has text you wrote and did not save.",restb:"Bring it back",restn:"No, thanks",by:n=>`by ${n}`,notel:"The editor says:",openp:"Open the official page ↗",
+ lh:"Every change is written here. Tap “Undo” if something is wrong.",undo:"Undo",a:{publish:"Published",hide:"Hidden",show:"Shown again",send:"Sent for checking",back:"Sent back for changes",drop:"Draft deleted",undo:"Undone",edit:"Edited",person_in:"Helper added",person_out:"Helper removed"},
+ ph:"Helpers can write and send to you. They cannot publish, hide or delete anything on the site.",pn:"The helper's Telegram @name",padd:"Add",prem:"Remove",p0:"No helpers yet.",ps:"The person signs in to Taprom once, then opens taprom.com/desk",pok:n=>`${n} added`,
+ dl:"Deadline",whol:"Who can apply",amtl:"Amount",benl:"Benefits"}};
+const $=id=>document.getElementById(id),t=k=>T[lang][k],esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),KM=s=>String(s).replace(/\d/g,d=>"០១២៣៤៥៦៧៨៩"[d]),N=n=>lang==="km"?KM(n):String(n);
+async function api(p,b){const h=SESSION?{Authorization:"Bearer "+SESSION}:{};if(b)h["Content-Type"]="application/json";let r;try{r=await fetch(API+p,{method:b?"POST":"GET",headers:h,body:b?JSON.stringify(b):undefined})}catch(e){throw Object.assign(new Error("net"),{code:"net"})}
+ const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error("x"),{status:r.status,code:String(d.error||"").replace(/^desk:/,"")});return d}
+function toast(m){const e=$("toast");e.textContent=m;e.hidden=false;clearTimeout(toast.t);e.onclick=()=>e.hidden=true;toast.t=setTimeout(()=>e.hidden=true,Math.min(14000,Math.max(4500,2500+m.length*85)))}
+const why=e=>{const k=(e.code||"").split(":")[0];return t("x_"+k)||(k==="url"?t("e_url"):k==="past"?t("e_past"):k==="date"?t("e_date"):k==="must"?t("e_must")+": "+(LAB((e.code||"").split(":")[1])):k==="long"?t("e_long"):t("neterr"))};
+/* ---- data: the robots' file + what people wrote ---- */
+let S=null,BASE=[],AT={},MOD=null,OK=false;
+const PPD=ms=>new Date(ms+7*3600e3).toISOString();                       // Phnom Penh clock
+const live=p=>!p.closes||Date.parse(p.closes)>Date.now(),left=p=>Math.floor((Date.parse(p.closes)+7*3600e3)/864e5)-Math.floor((Date.now()+7*3600e3)/864e5);
+function entries(){const M=Object.fromEntries(S.marks.map(x=>[x.id,x])),I=Object.fromEntries(S.items.map(x=>[x.id,x])),D=Object.fromEntries(S.drafts.map(x=>[x.id,x])),out=[];
+ const put=(id,base,own)=>{const m=M[id]||{},i=I[id],p={...(base||{}),...(i?i.data:{})};if(m.title_km)p.title_km=m.title_km;if(m.sum_km)p.sum_km=m.sum_km;if(m.sum_en)p.sum_en=m.sum_en;
+  const pub=m.state==="ok"||!!p.public&&m.state!=="hide",d=D[id],only=own&&!i,q=only&&d?d.data:p;
+  out.push({id,own,base:base||{},p,d,show:q,rev:`${i?i.rev:0}.${m.updated||0}`,state:only?"none":m.state==="hide"?"hide":!live(p)?"closed":pub?"live":"new"})};
+ BASE.forEach(b=>put(b.id,b,false));S.items.filter(i=>i.own).forEach(i=>put(i.id,null,true));S.drafts.filter(d=>d.own&&!I[d.id]).forEach(d=>put(d.id,null,true));return out}
+async function load(){try{const [s,b]=await Promise.all([api("/api/desk"),fetch("/opportunities.json",{cache:"no-cache"}).then(r=>r.json())]);S=s;BASE=b.items||[];AT.opp=b.updated;OK=true;
+  if(S.role==="owner")Promise.all([api("/api/mod/counts").then(x=>MOD=x.total).catch(()=>{}),...[["radar","/radar.json"],["watch","/watch.json"]].map(([k,u])=>AT[k]?0:fetch(u,{cache:"no-cache"}).then(r=>r.json()).then(j=>AT[k]=j.updated).catch(()=>{}))]).then(()=>{if(V==="home")draw()});
+  return true}catch(e){OK=false;const k=e.code==="signin"?"signin":e.code==="closed"?"closed":"neterr";$("nav").hidden=true;
+  $("m").innerHTML=`<div class="card"><p>${esc(t(k))}</p><div class="acts">${k==="neterr"?`<button class="btn pri" data-a="reload">${t("again")}</button>`:`<a class="btn pri" href="/">${t("gohome")}</a>`}</div></div>`;load.k=k;return false}}
+/* ---- pages ---- */
+let V="home",ID="",FILT="all",Q="",LAST=null;
+function chrome(){document.documentElement.lang=lang;$("h1").textContent=t("h");$("sub").textContent=t("sub");document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));if(!S)return;
+ $("nav").hidden=false;$("nav").innerHTML=(S.role==="owner"?["home","opp","log","people"]:["home","opp"]).map(k=>`<a href="#${k}"${V===k||V==="edit"&&k==="opp"?' aria-current="page"':""}>${t(k)}</a>`).join("")}
+const badge=x=>x.d?`<span class="tag ${x.d.state==="back"?"bad":x.d.state==="sent"?"wait":"dr"}">${t("s_"+x.d.state)}</span>`:`<span class="tag ${{live:"live",new:"wait",hide:"",closed:""}[x.state]||""}">${t("s_"+x.state)}</span>`;
+const nm=p=>(lang==="km"?p.title_km||p.title:p.title||p.title_km)||t("newt");
+const row=x=>{const p=x.show,l=p.closes&&live(p)?(lang==="km"?`នៅសល់ ${KM(left(p))} ថ្ងៃ`:`${left(p)} days left`):"";return `<a class="row" href="#opp/${esc(x.id)}"><span><b>${esc(nm(p))}</b><small class="mu">${esc([p.org,l,x.d?t("by")(x.d.by_name||"?"):""].filter(Boolean).join(" · "))}</small></span>${badge(x)}</a>`};
+function home(){const E=entries(),own=S.role==="owner",g=f=>E.filter(f).length,news=g(x=>x.state==="new"&&!x.d),sent=g(x=>x.d&&x.d.state==="sent"),back=g(x=>x.d&&x.d.state==="back"&&x.d.mine),dr=g(x=>x.d&&x.d.state==="draft"&&x.d.mine),soon=g(x=>x.state==="live"&&x.p.closes&&left(x.p)<=7);
+ const tile=(k,n,h)=>`<a class="tile${n?"":" z"}" href="${h}"><strong>${N(n)}</strong>${t(k)}</a>`,wait=own?news+sent+(MOD||0):back;
+ const bot=(k,at,max)=>{if(!at)return "";const h=Math.max(0,Math.floor((Date.now()-Date.parse(/T/.test(at)?at:at+"T04:35:00+07:00"))/36e5)),g=h<=max;return `<p><b>${t(k)}</b> · <span class="${g?"ok":"bd"}">${g?"✓ "+t("good"):"! "+t("late")}</span> <span class="mu">· ${t("ago")(h)}</span></p>`};
+ return `<section class="card"><h2>${t("todo")}</h2>${wait?"":`<p class="ok">✓ ${t("nothing")}</p>`}<div class="tiles">${own?tile("tnew",news,"#opp?new")+tile("tsent",sent,"#opp?new")+(MOD===null?"":tile("tmod",MOD,"/#mod")):tile("tback",back,"#opp?draft")}${tile("tdraft",dr,"#opp?draft")}${tile("tsoon",soon,"#opp?live")}</div><div class="acts"><a class="btn pri" href="#opp/new">${t("add")}</a></div></section>`+
+ (own?`<section class="card"><h2>${t("robots")}</h2>${bot("rradar",AT.radar,18)}${bot("ropp",AT.opp,50)}${bot("rwatch",AT.watch,30)}</section>
+ <section class="card"><h2>${t("other")}</h2><div class="acts"><a class="btn" href="/#mod">${t("omod")}</a><a class="btn" href="/deals/">${t("ophsar")}</a><a class="btn" href="/ask/">${t("oask")}</a></div></section>`:"")}
+const FT={all:x=>x.state!=="closed"&&x.state!=="hide",live:x=>x.state==="live",new:x=>x.state==="new"&&!x.d||x.d&&x.d.state==="sent",draft:x=>x.d&&x.d.state!=="sent",hide:x=>x.state==="hide",closed:x=>x.state==="closed"};
+function oppList(){const E=entries(),ord=x=>({sent:0,back:1,draft:3}[x.d&&x.d.state]??{new:2,live:4,none:3}[x.state]??5),w=Q.toLowerCase().replace(/[\u200b-\u200d]/g,"").trim();
+ const L=E.filter(FT[FILT]).filter(x=>!w||[x.show.title,x.show.title_km,x.show.org].join(" ").toLowerCase().replace(/[\u200b-\u200d]/g,"").includes(w)).sort((a,b)=>ord(a)-ord(b)||(Date.parse(a.show.closes)||9e15)-(Date.parse(b.show.closes)||9e15));
+ return `<div class="acts" style="margin:0"><a class="btn pri" href="#opp/new">${t("add")}</a></div><div class="chips" role="group">${Object.keys(FT).map(k=>`<button type="button" data-ft="${k}" aria-pressed="${FILT===k}">${t("f"+k)} (${N(E.filter(FT[k]).length)})</button>`).join("")}</div>
+ <input class="inp" id="q" type="search" value="${esc(Q)}" placeholder="${t("find")}" aria-label="${t("find")}" autocomplete="off"><section class="card" id="rows" style="padding-top:4px;padding-bottom:4px">${L.map(row).join("")||`<p class="mu" style="padding:12px 0">${t("none")}</p>`}</section>`}
+/* ---- the form ---- */
+const KEYS=["tab","org","title","title_km","url","who_km","amount_km","sum_km","note_km","who_en","amount_en","sum_en","note_en","when_km","when_en"],LAB=k=>k&&(t(k.replace(/_(km|en)$/,k==="title_km"?"_km":""))||k);
+function toForm(p){const f={};KEYS.forEach(k=>f[k]=p[k]||"");f.tab=p.tab||"fund";const c=p.closes?PPD(Date.parse(p.closes)):"";f.mode=p.closes||!(p.always||p.soon||p.ask)?"closes":p.always?"always":p.soon?"soon":"ask";f.date=c.slice(0,10);f.time=c?c.slice(11,16):"23:59";return f}
+const same=(a,b)=>String(a||"").replace(/[ \t]+/g," ").trim()===String(b||"").replace(/[ \t]+/g," ").trim();
+// only what differs from the robots' file is kept, so the daily search can still correct the rest
+function toData(f,x){const o={},b=toForm(x.base),own=x.own;KEYS.forEach(k=>{if(own||!same(f[k],b[k]))o[k]=f[k]});
+ if(own||f.mode!==b.mode||f.mode==="closes"&&(f.date!==b.date||f.time!==b.time)){Object.assign(o,{closes:null,always:null,soon:null,ask:null});if(f.mode==="closes"){if(f.date)o.closes=`${f.date}T${f.time||"23:59"}:00+07:00`}else o[f.mode]=true}return o}
+const read=()=>{const f={},e=$("fm").elements;KEYS.concat("mode","date","time").forEach(k=>f[k]=e[k]?e[k].value:"");return f};
+const nums=s=>(KHN(s).replace(/(\d),(?=\d)/g,"$1").match(/\d+/g)||[]).sort().join(" "),KHN=s=>String(s||"").replace(/[០-៩]/g,d=>"០១២៣៤៥៦៧៨៩".indexOf(d));
+function check(f){const E={},W=[];["org","title","title_km","url","who_km","amount_km","sum_km"].forEach(k=>{if(!f[k].trim())E[k]=t("e_must")});let u=null;try{u=new URL(f.url.trim())}catch(e){}
+ if(f.url.trim()&&(!u||u.protocol!=="https:"||!u.hostname.includes(".")))E.url=t("e_url");else if(u&&/(^|\.)(facebook|fb|linkedin|t|instagram|tiktok|x|twitter)\.(com|me|watch)$/.test(u.hostname))W.push(t("w_soc"));
+ if(f.mode==="soon"&&!f.when_km.trim())E.when_km=t("e_must");
+ if(f.mode==="closes"){if(!f.date)E.date=t("e_date");else{const ms=Date.parse(`${f.date}T${f.time||"23:59"}:00+07:00`);if(ms<=Date.now())E.date=t("e_past");else if(ms-Date.now()<3*864e5)W.push(t("w_near"))}}
+ ["who","amount","sum"].forEach(k=>{if(f[k+"_en"].trim()&&nums(f[k+"_km"])!==nums(f[k+"_en"]))W.push(t("w_num")(LAB(k)))});return {E,W}}
+let CUR=null,DIRTY=false;const LK=()=>"kan_desk_"+CUR.id,loc=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const fld=(k,f,o={})=>`<label class="f" data-k="${k}"><b>${LAB(k)}</b>${o.h?`<small>${t(o.h)}</small>`:""}${o.ta?`<textarea name="${k}" class="${o.s?"s":""}" maxlength="${o.max}"${o.lang?` lang="${o.lang}"`:""}>${esc(f[k])}</textarea>`:`<input name="${k}" type="${o.type||"text"}" maxlength="${o.max||300}" value="${esc(f[k])}"${o.im?` inputmode="${o.im}"`:""}>`}<span class="e" aria-live="polite"></span></label>`;
+function edit(){const E=entries(),x=ID==="new"?{id:"new",own:true,base:{},p:{},show:{},rev:"0.0",state:"none"}:E.find(y=>y.id===ID);if(!x)return `<div class="card"><p>${t("x_missing")}</p><div class="acts"><a class="btn" href="#opp">${t("opp")}</a></div></div>`;
+ CUR=x;DIRTY=false;const f=LAST&&LAST.id===x.id?LAST.f:toForm(x.d?{...x.base,...x.d.data}:x.p),un=!LAST&&loc(LK()),own=S.role==="owner",can=own||!x.d||x.d.mine;LAST=null;
+ const en=k=>({max:k==="sum"?1500:k==="note"?700:400,ta:1,s:k!=="sum",lang:"en"}),km=k=>({...en(k),lang:"km",h:k==="sum"?"sum_h":""});
+ return `<div><a href="#opp" class="btn" style="min-height:44px">← ${t("opp")}</a></div><div class="card"><h2>${x.id==="new"?t("newt"):esc(nm(x.show))}</h2><p>${x.state==="none"&&!x.d?"":badge(x)} ${x.d?`<span class="mu">${esc(t("by")(x.d.by_name||"?"))}</span>`:""}${x.show.url?` <a href="${esc(/^https:/.test(x.show.url)?x.show.url:"#")}" target="_blank" rel="noopener">${t("openp")}</a>`:""}</p>
+ ${x.d&&x.d.note?`<p class="note" style="margin-top:10px"><b>${t("notel")}</b> ${esc(x.d.note)}</p>`:""}${!can?`<p class="note r" style="margin-top:10px">${t("x_busy")}</p>`:""}</div>
+ ${un?`<div class="note" id="un">${t("rest")}<div class="acts"><button type="button" class="btn" data-a="rest">${t("restb")}</button><button type="button" class="btn" data-a="norest">${t("restn")}</button></div></div>`:""}
+ <form id="fm" novalidate autocomplete="off">
+ <section class="card"><h2>${t("p1")}</h2><label class="f" data-k="tab"><b>${t("tab")}</b><select name="tab"><option value="fund"${f.tab==="fund"?" selected":""}>${t("fund")}</option><option value="study"${f.tab==="study"?" selected":""}>${t("study")}</option></select></label>
+  ${fld("url",f,{h:"url_h",type:"url",max:600,im:"url"})}${fld("org",f,{h:"org_h",max:160})}${fld("title",f,{h:"title_h"})}${fld("title_km",f,{max:400})}</section>
+ <section class="card"><fieldset><legend><h2>${t("p2")}</h2></legend>${["closes","always","ask","soon"].map(k=>`<label class="opt"><input type="radio" name="mode" value="${k}"${f.mode===k?" checked":""}> ${t("m_"+k)}</label>`).join("")}</fieldset>
+  <div class="two" id="mc"${f.mode==="closes"?"":" hidden"}>${fld("date",f,{type:"date"})}${fld("time",f,{type:"time",h:"time_h"})}</div><div class="two" id="ms"${f.mode==="soon"?"":" hidden"}><label class="f" data-k="when_km"><b>${t("when")} (ខ្មែរ)</b><small>${t("when_h")}</small><input name="when_km" maxlength="200" value="${esc(f.when_km)}"><span class="e"></span></label><label class="f" data-k="when_en"><b>${t("when")} (English)</b><small>${T.en.when_h}</small><input name="when_en" maxlength="200" value="${esc(f.when_en)}"></label></div></section>
+ <section class="card"><h2>${t("p3")}</h2>${["who","amount","sum","note"].map(k=>fld(k+"_km",f,km(k))).join("")}</section>
+ <section class="card"><h2>${t("p4")}</h2><p class="hint">${t("p4h")}</p>${["who","amount","sum","note"].map(k=>fld(k+"_en",f,en(k))).join("")}</section>
+ <section class="card"><h2>${t("pv")}</h2><div class="pv" id="pv" style="margin-top:10px"></div></section><div id="wn"></div>
+ ${own&&x.d&&!x.d.mine?`<section class="card"><label class="f" style="margin-top:0"><b>${t("backq")}</b><textarea class="s" id="bn" maxlength="500">${esc(x.d.note||"")}</textarea></label><div class="acts"><button type="button" class="btn" data-a="back">${t("back")}</button></div></section>`:""}
+ ${own&&["live","hide","new"].includes(x.state)||x.d&&can?`<div class="acts" style="margin:0">${own&&x.state==="hide"?`<button type="button" class="btn" data-a="show">${t("show")}</button>`:own&&["live","new"].includes(x.state)?`<button type="button" class="btn red" data-a="hide">${t("hide")}</button>`:""}${x.d&&can?`<button type="button" class="btn red" data-a="drop">${t("drop")}</button>`:""}</div>`:""}
+ ${can?`<div class="bar"><button type="button" class="btn" data-a="draft">${t("save")}</button><button type="submit" class="btn pri" data-a="go">${t(own?"pub":"send")}</button></div>`:""}</form>`}
+function preview(){const p=$("pv");if(!p)return;const f=read(),l=lang,v=k=>f[k+"_"+l]||f[k+"_km"],MON=lang==="km"?["មករា","កុម្ភៈ","មីនា","មេសា","ឧសភា","មិថុនា","កក្កដា","សីហា","កញ្ញា","តុលា","វិច្ឆិកា","ធ្នូ"]:["January","February","March","April","May","June","July","August","September","October","November","December"];
+ const d=f.date?f.date.split("-"):null,dl=f.mode==="closes"?(d?(lang==="km"?`ថ្ងៃទី${KM(+d[2])} ខែ${MON[d[1]-1]} ឆ្នាំ${KM(d[0])}`:`${+d[2]} ${MON[d[1]-1]} ${d[0]}`):"—"):f.mode==="soon"?v("when")||"—":t("m_"+f.mode);
+ p.innerHTML=`<h3>${esc((l==="km"?f.title_km:f.title)||"—")}</h3>${l==="km"&&f.title?`<p class="mu">${esc(f.title)}</p>`:""}<p class="mu">${esc(f.org)}</p><dl class="facts"><dt>${t("dl")}</dt><dd>${esc(dl)}</dd><dt>${t(f.tab==="fund"?"amtl":"benl")}</dt><dd>${esc(v("amount")||"—")}</dd><dt>${t("whol")}</dt><dd>${esc(v("who")||"—")}</dd></dl><p style="margin-top:10px;white-space:pre-line">${esc(v("sum")||"—")}</p>${v("note")?`<p class="note" style="margin-top:10px">${esc(v("note"))}</p>`:""}`;
+ const {W}=check(f);$("wn").innerHTML=W.length?`<div class="note"><b>${t("warn")}</b>${W.map(w=>`<p>• ${esc(w)}</p>`).join("")}</div>`:""}
+function marks(E,jump){document.querySelectorAll("#fm .f").forEach(l=>{const m=E[l.dataset.k]||"",e=l.querySelector(".e");l.classList.toggle("bad",!!m);if(e)e.textContent=m;const i=l.querySelector("input,textarea,select");if(i)i.setAttribute("aria-invalid",String(!!m))});const n=Object.keys(E).length;if(n&&jump){const l=document.querySelector("#fm .f.bad");l.scrollIntoView({block:"center"});l.querySelector("input,textarea,select").focus({preventScroll:true});toast(t("e_fix")(n))}return !n}
+function hist(){return `<p class="mu" style="margin:0 4px">${t("lh")}</p><section class="card" style="padding-top:4px;padding-bottom:4px">${S.log.map((l,i)=>{const d=PPD(l.created*1000),first=l.undo&&!S.log.slice(0,i).some(y=>y.undo&&y.id===l.id);return `<div class="row"><span><b>${esc(t("a")[l.action]||l.action)}${l.title?": "+esc(l.title):""}</b><small class="mu">${esc(l.by_name||"—")} · ${N(d.slice(8,10)+"/"+d.slice(5,7))} · ${N(d.slice(11,16))}</small></span>${first?`<button type="button" class="btn" data-a="undo" data-n="${l.n}">${t("undo")}</button>`:""}</div>`}).join("")||`<p class="mu" style="padding:12px 0">${t("none")}</p>`}</section>`}
+function team(){return `<section class="card"><h2>${t("people")}</h2><p>${t("ph")}</p><form id="pf"><label class="f"><b>${t("pn")}</b><small>${t("ps")}</small><input name="u" maxlength="60" placeholder="@name" autocapitalize="none" autocomplete="off"></label><button class="btn pri">${t("padd")}</button></form></section><section class="card" style="padding-top:4px;padding-bottom:4px">${S.people.map(p=>`<div class="row"><span><b>${esc(p.name)}</b><small class="mu">@${esc(p.username||"")}</small></span><button type="button" class="btn red" data-a="rm" data-id="${p.id}">${t("prem")}</button></div>`).join("")||`<p class="mu" style="padding:12px 0">${t("p0")}</p>`}</section>`}
+function draw(){if(!S||!OK)return;chrome();$("m").innerHTML=V==="edit"?edit():V==="opp"?oppList():V==="log"?hist():V==="people"?team():home();if(V==="edit"&&$("fm"))preview()}
+function go(){const h=decodeURIComponent(location.hash.slice(1)),m=h.match(/^opp\/([\w-]+)$/),f=h.match(/^opp\?(\w+)$/);LAST=null;ID=m?m[1]:"";V=m?"edit":f||h==="opp"?"opp":S&&S.role==="owner"&&["log","people"].includes(h)?h:"home";if(f&&FT[f[1]])FILT=f[1];draw();scrollTo(0,0)}
+/* ---- actions ---- */
+let BUSY=false;async function act(fn,ok,next){if(BUSY)return;BUSY=true;document.querySelectorAll(".bar .btn").forEach(b=>b.disabled=true);try{const r=await fn();if(CUR&&V==="edit"){loc(LK(),null);DIRTY=false}const y=scrollY;if(await load()){if(next!==undefined&&location.hash!==next(r))location.hash=next(r);else{draw();scrollTo(0,y)}}toast(ok)}
+ catch(e){if(/^(must|url|date|past|long)/.test(e.code||"")&&V==="edit"){const k=e.code.split(":")[1]||(e.code==="url"?"url":"date");marks({[k]:why(e)},true)}toast(why(e))}finally{BUSY=false;document.querySelectorAll(".bar .btn").forEach(b=>b.disabled=false)}}
+const twice=b=>{if(b.dataset.sure)return true;const w=b.textContent;b.dataset.sure="1";b.textContent=t("sure");setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent=w}},5000);return false};
+const post=(what,more={})=>{const f=read();return api("/api/desk/opp/"+CUR.id,{do:what,title:f.title_km.trim()||f.title.trim(),rev:CUR.rev,...more})};
+document.addEventListener("click",async e=>{const l=e.target.closest("[data-l]");if(l){if(V==="edit"&&$("fm")&&CUR)LAST={id:CUR.id,f:read()};const d=DIRTY;lang=l.dataset.l;try{const s=JSON.parse(localStorage.getItem("kan2")||"{}");s.lang=lang;localStorage.setItem("kan2",JSON.stringify(s))}catch(x){}chrome();if(OK)draw();else if(load.k)load();DIRTY=d;return}
+ const ft=e.target.closest("[data-ft]");if(ft){FILT=ft.dataset.ft;draw();return}
+ const a=e.target.closest("[data-a]");if(!a)return;const k=a.dataset.a;
+ if(k==="reload"){if(await load())go()}
+ else if(k==="rest"){LAST={id:CUR.id,f:{...toForm({}),...loc(LK())}};draw();DIRTY=true}else if(k==="norest"){loc(LK(),null);$("un").remove()}
+ else if(k==="draft")act(()=>post("draft",{data:toData(read(),CUR)}),t("saved"),r=>"#opp/"+r.id);
+ else if(k==="hide"){if(twice(a))act(()=>post("hide"),t("hid"))}else if(k==="show")act(()=>post("show"),t("shown"));
+ else if(k==="drop"){if(twice(a))act(()=>post("drop"),t("dropped"),()=>"#opp")}else if(k==="back")act(()=>post("back",{note:$("bn").value}),t("backd"),()=>"#opp");
+ else if(k==="undo"){if(twice(a))act(()=>api("/api/desk/undo/"+a.dataset.n,{}),t("undone"))}else if(k==="rm"){if(twice(a))act(()=>api("/api/desk/people",{remove:+a.dataset.id}),t("dropped"))}});
+document.addEventListener("submit",e=>{e.preventDefault();if(e.target.id==="pf"){const u=e.target.u.value.trim();if(!u){toast(t("e_must"));return}act(()=>api("/api/desk/people",{username:u}),t("pok")(u));return}
+ if(e.target.id!=="fm")return;const f=read();if(!marks(check(f).E,true))return;const own=S.role==="owner";if(own&&!twice(document.querySelector("[data-a=go]")))return;
+ act(()=>post(own?"publish":"send",{data:toData(f,CUR)}),t(own?"pubd":"sent"),()=>"#opp")});
+let tm=0;document.addEventListener("input",e=>{if(e.target.id==="q"){Q=e.target.value;const p=e.target.selectionStart;draw();const q=$("q");q.focus();try{q.setSelectionRange(p,p)}catch(x){}return}
+ if(!e.target.closest("#fm")||e.target.id==="bn")return;DIRTY=true;if(e.target.name==="mode"){$("mc").hidden=e.target.value!=="closes";$("ms").hidden=e.target.value!=="soon"}
+ const l=e.target.closest(".f.bad");if(l){l.classList.remove("bad");l.querySelector(".e").textContent=""}clearTimeout(tm);const id=CUR.id;tm=setTimeout(()=>{if($("fm")&&CUR.id===id&&DIRTY){loc(LK(),read());preview()}},400)});
+addEventListener("hashchange",()=>{if(OK)go()});
+document.addEventListener("visibilitychange",async()=>{if(!document.hidden&&OK&&V!=="edit"&&!BUSY&&await load())draw()});
+(async()=>{chrome();$("m").innerHTML=`<p class="mu">${t("wait")}</p>`;if(await load())go()})();
+</script>
+</body>
+</html>

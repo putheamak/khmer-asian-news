@@ -1423,3 +1423,61 @@ test("Ask: district governors of the whole country", async () => {
   const g = await ask("អភិបាលរងស្រុកបាទីឈ្មោះអ្វី?"); assert.doesNotMatch(g.answer || "", /សាយ វណ្ណៈ/);
   const h = await ask("សាលាស្រុកល្វាឯមនៅឯណា?"); assert.match(h.map, /11\.49751/); assert.equal(h.sources[0].kind, "osm");
 });
+
+test("31 Dec: the Desk: helpers write, only an editor publishes, everything can be undone", async () => {
+  const ed = await signIn(1001, "Mak"), hid = 710000 + run, helper = await signIn(hid, "Helper"), other = await signIn(720000 + run, "Other");
+  const D = (body, token, id = "new") => api("/api/desk/opp/" + id, { method: "POST", token, body }), get = async (token = ed) => (await api("/api/desk", { token })).data;
+  const pub = async (id) => { const d = (await api("/api/opps")).data; return { m: d.marks.find((x) => x.pub === id), d: d.desk.find((x) => x.id === id) }; };
+  const full = { tab: "fund", org: "UNDP", title: "Small grants", title_km: "ជំនួយតូច", url: "https://undp.org/x", closes: "2027-03-01T23:59:00+07:00", who_km: "អង្គការ", amount_km: "៥ ០០០ ដុល្លារ", sum_km: "សាកល្បង។" };
+  // who may enter
+  assert.equal((await api("/api/desk")).status, 401);
+  assert.equal((await api("/api/desk", { token: helper })).status, 403);
+  assert.equal((await D({ do: "publish", data: full }, other)).status, 403);
+  assert.equal((await api("/api/desk/people", { method: "POST", token: helper, body: { username: "u" + hid } })).status, 403);
+  assert.equal((await api("/api/desk/people", { method: "POST", token: ed, body: { username: "nobody-here" } })).status, 404);
+  assert.equal((await api("/api/desk/people", { method: "POST", token: ed, body: { username: "@U" + hid } })).status, 200);
+  // a helper: draft, send; nothing else
+  let r = await D({ do: "draft", data: { ...full, sum_km: "", closes: null } }, helper); const id = r.data.id;
+  assert.equal(r.status, 200, JSON.stringify(r.data)); assert.match(id, /^opp-d[a-z0-9]+$/);
+  assert.equal((await D({ do: "send", data: { ...full, sum_km: "" } }, helper, id)).data.error, "desk:must:sum_km");
+  assert.equal((await D({ do: "send", data: full }, helper, id)).status, 200);
+  for (const what of ["publish", "hide", "show", "back"]) assert.equal((await D({ do: what, data: full }, helper, id)).status, 403, what);
+  assert.equal((await api("/api/desk/undo/1", { method: "POST", token: helper, body: {} })).status, 403);
+  assert.equal((await api("/api/mod", { token: helper })).status, 403);                     // the helper is no editor anywhere else
+  assert.equal((await api("/api/pubs", { token: helper })).status, 403);
+  let g = await get(helper); assert.equal(g.role, "writer"); assert.equal(g.log.length + g.people.length, 0);
+  assert.equal(g.drafts.find((x) => x.id === id).state, "sent");
+  assert.deepEqual(await pub(id), { m: undefined, d: undefined });                           // readers see nothing
+  // the editor sends back, the helper corrects, the editor publishes
+  assert.equal((await D({ do: "back", note: "date?" }, ed, id)).status, 200);
+  assert.equal((await get(helper)).drafts.find((x) => x.id === id).note, "date?");
+  assert.equal((await D({ do: "send", data: full }, helper, id)).status, 200);
+  for (const [bad, e] of [[{ url: "http://undp.org" }, "url"], [{ url: "javascript:alert(1)" }, "url"], [{ closes: "2020-01-01T23:59:00+07:00" }, "past"], [{ closes: "soon" }, "date"], [{ closes: null }, "date"], [{ sum_km: "x".repeat(1501) }, "long:sum_km"], [{ tab: "job" }, "must:tab"]])
+    assert.equal((await D({ do: "publish", data: { ...full, ...bad } }, ed, id)).data.error, "desk:" + e);
+  assert.equal((await D({ do: "publish", title: "ជំនួយតូច", data: { ...full, evil: "x", public: true } }, ed, id)).status, 200);
+  let v = await pub(id); assert.equal(v.m.state, "ok"); assert.equal(v.d.own, true); assert.equal(v.d.data.deadline, "2027-03-01"); assert.ok(!("evil" in v.d.data) && !("public" in v.d.data));
+  assert.ok(!(await get()).drafts.some((x) => x.id === id));
+  // two people at once: the second one is told
+  const rev = async (i) => { const s = await get(), it = s.items.find((x) => x.id === i), m = s.marks.find((x) => x.id === i); return `${it ? it.rev : 0}.${m ? m.updated : 0}`; };
+  const old = await rev(id);
+  assert.equal((await D({ do: "publish", rev: old, data: { ...full, org: "UNDP 2" } }, ed, id)).status, 200);
+  assert.equal((await D({ do: "publish", rev: old, data: { ...full, org: "UNDP 3" } }, ed, id)).data.error, "desk:changed");
+  // undo, step by step, the newest first
+  const logs = async (i) => (await get()).log.filter((x) => x.id === i && x.undo), undo = (n) => api("/api/desk/undo/" + n, { method: "POST", token: ed, body: {} });
+  let L = await logs(id); assert.equal((await undo(L[1].n)).data.error, "desk:newer");
+  assert.equal((await undo(L[0].n)).status, 200); assert.equal((await pub(id)).d.data.org, "UNDP");
+  assert.equal((await D({ do: "hide" }, ed, id)).status, 200); v = await pub(id); assert.deepEqual([v.m, v.d], [{ pub: id, state: "hide" }, undefined]);      // hidden: its text is not given out
+  L = await logs(id); await undo(L[0].n); assert.equal((await pub(id)).m.state, "ok");
+  // an entry of the robots' file: only the changed field is kept; a change made on the page itself can be undone too
+  const rid = `opp-robot-${run}`;
+  assert.equal((await D({ do: "publish", data: { amount_km: "១០" } }, ed, rid)).status, 200);
+  v = await pub(rid); assert.equal(v.d.own, false); assert.deepEqual(Object.keys(v.d.data).sort(), ["amount_km", "checked", "hand"]);
+  L = await logs(rid); await undo(L[0].n); v = await pub(rid); assert.deepEqual([v.m, v.d], [undefined, undefined]);
+  await api("/api/pubs/" + rid, { method: "POST", token: ed, body: { state: "ok", title_km: "ចំណងជើង", sum_km: "ខ្ញុំ" } });
+  await api("/api/pubs/" + rid, { method: "POST", token: ed, body: { state: "hide" } });
+  L = await logs(rid); await undo(L[0].n); v = await pub(rid); assert.equal(v.m.state, "ok"); assert.equal(v.m.sum_km, "ខ្ញុំ"); assert.equal(v.m.title_km, "ចំណងជើង");
+  // the helper leaves
+  const uid = (await get()).people.find((x) => x.username === "u" + hid).id;
+  assert.equal((await api("/api/desk/people", { method: "POST", token: ed, body: { remove: uid } })).status, 200);
+  assert.equal((await D({ do: "draft", data: full }, helper)).status, 403);
+});

@@ -556,3 +556,13 @@ CREATE TABLE IF NOT EXISTS doc_files (
 );
 CREATE INDEX IF NOT EXISTS doc_files_page ON doc_files (page_id, created);
 CREATE INDEX IF NOT EXISTS doc_files_scan ON doc_files (scan);
+
+-- 31 Dec 2026 (Mak: a backend that people without technical skills can use): the Desk, docs/desk/, server/src/desk.js.
+-- What a person wrote about an entry (now: Opportunities). `data` = only the fields that differ from the file made by the robots; own = 1: made by hand, in no file.
+CREATE TABLE IF NOT EXISTS desk_items (kind TEXT NOT NULL, id TEXT NOT NULL, own INTEGER NOT NULL DEFAULT 0, data TEXT NOT NULL, rev INTEGER NOT NULL DEFAULT 1, by_user INTEGER, updated INTEGER NOT NULL, PRIMARY KEY (kind, id));
+-- one draft for each entry; state: draft | sent (waits for the owner) | back (the owner sent it back with a note)
+CREATE TABLE IF NOT EXISTS desk_drafts (kind TEXT NOT NULL, id TEXT NOT NULL, own INTEGER NOT NULL DEFAULT 0, data TEXT NOT NULL, state TEXT NOT NULL DEFAULT 'draft', note TEXT, by_user INTEGER NOT NULL, updated INTEGER NOT NULL, PRIMARY KEY (kind, id));
+-- every change, who and when; `before` = how it was, for «undo»
+CREATE TABLE IF NOT EXISTS desk_log (n INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, id TEXT NOT NULL, title TEXT, action TEXT NOT NULL, before TEXT, by_user INTEGER, created INTEGER NOT NULL);
+-- helpers: they write and send; only editors (EDITOR_TG_IDS) publish
+CREATE TABLE IF NOT EXISTS desk_people (user_id INTEGER PRIMARY KEY, role TEXT NOT NULL DEFAULT 'writer', added_by INTEGER, created INTEGER NOT NULL);
