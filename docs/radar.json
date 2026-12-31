@@ -1,6 +1,66 @@
 {
-  "updated": "2026-12-31T07:49:03+00:00",
+  "updated": "2026-12-31T11:49:08+00:00",
   "stories": [
+    {
+      "key": "37b1eb4663",
+      "lang": "en",
+      "title": "Trump hits refined copper imports with 15% tariff",
+      "outlets": 3,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-31T10:28:00+00:00",
+      "first": "2026-12-31T06:05:00+00:00",
+      "refs": [
+        {
+          "source": "CNA Business",
+          "title": "Trump hits refined copper imports with 15% tariff",
+          "link": "https://www.channelnewsasia.com/world/trump-15-cent-import-duty-refined-copper-jan-1-6744571",
+          "snip": "Global copper prices surged following US President Donald Trump's tariff announcement, raising concerns over tighter supplies and higher costs for manufacturers worldwide."
+        },
+        {
+          "source": "The Star",
+          "title": "Trump imposes 15% tariff on refined copper imports from Jan 1",
+          "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNcFFZMzJQSmpSeXV6RWdqYTN2SmUzX2VKeThQZ2JyUFdQZ3FCazRWb0NIdGpFeVZGdHBSbU1PNE9hQXRaYlJkV2pWRGFMRVFLY2pPY0JpQlVLanBsRjNyeUVzQVM4aXlobkgyb3VKWllvR09Za1RsUDlob2g0WUREbWU5eUNXSndFbW1Pa1dYN0lobldmTFZiQmhIWU1fTGYxZzZqVHJnUlZyWWVMVENnR0NuTG5aa01IcEFmTUl3?oc=5"
+        },
+        {
+          "source": "The Jakarta Post",
+          "title": "Trump imposes 15 percent tariff on refined copper imports from Jan. 1",
+          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNOTJ0N3p4MTlTcXhucXNTYjBXQnIwVjNQbjNITjNDVkdkVnhncjI0S2tlaFhmU2NFZ3NoaXFVemtQLXFsMkU3UEc5NXYwNHYtaDhIeHNobEE4SVFVcVlDbWl3NVVCYy1PNkJISzZwbkxPUzdXdEVmYkk3aGFSdzIycVl3UnpWdEFSMHF1YlJHY014R1JwTlcxalc2RUk2MXdvNlpjOV85dmRUVjVmdUhrcVNyZFVWRFJXdW9Z?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "western",
+      "global": true,
+      "merged": [
+        "63d5e6a93a"
+      ],
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1707409464255-e78eb873298a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NHx8Y29wcGVyJTIwbWV0YWx8ZW58MXwwfHx8MTc5ODcwNDU2OHww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-coil-of-copper-wire-on-a-table-TqueZSSAloY?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Guille B",
+        "author_page": "https://unsplash.com/@guilleb?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "a coil of copper wire on a table",
+        "kind": "topic",
+        "words": "copper metal",
+        "v": 5
+      },
+      "photo_words": "copper metal",
+      "photo_tried": 5,
+      "title_km": "លោក Trump ដាក់ពន្ធ ១៥% លើការនាំចូលទង់ដែងចម្រាញ់ចាប់ពីថ្ងៃទី១ ខែមករា",
+      "title_en": "Trump Imposes 15% Tariff on Refined Copper Imports from Jan 1",
+      "brief_km": "លោក Donald Trump បានសម្រេចដាក់ពន្ធលើការនាំចូលទង់ដែងចម្រាញ់។ ទង់ដែងគឺជាលោហៈឧស្សាហកម្មដែលត្រូវបានប្រើប្រាស់យ៉ាងទូលំទូលាយក្នុងវិស័យអេឡិចត្រូនិក បណ្តាញអគ្គិសនី និងការសាងសង់។ អត្រាពន្ធលើការនាំចូលនេះត្រូវបានកំណត់ចំនួន ១៥%។ វិធានការនេះនឹងចាប់ផ្តើមអនុវត្តចាប់ពីថ្ងៃទី១ ខែមករា។",
+      "brief_en": "Donald Trump has decided to impose a tariff on refined copper imports. Copper is an industrial metal widely used in electronics, power grids, and construction. The tax rate on these imports is set at 15 percent. The measure will take effect from Jan 1.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-31T07:49:03+00:00"
+    },
     {
       "key": "c9fe381fe1",
       "lang": "km",
@@ -59,215 +119,6 @@
       "published": "2026-12-31T07:49:03+00:00"
     },
     {
-      "key": "37b1eb4663",
-      "lang": "en",
-      "title": "Trump imposes 15% tariff on refined copper imports from Jan 1",
-      "outlets": 2,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "official": false,
-      "latest": "2026-12-31T06:05:00+00:00",
-      "first": "2026-12-31T06:05:00+00:00",
-      "refs": [
-        {
-          "source": "The Star",
-          "title": "Trump imposes 15% tariff on refined copper imports from Jan 1",
-          "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNcFFZMzJQSmpSeXV6RWdqYTN2SmUzX2VKeThQZ2JyUFdQZ3FCazRWb0NIdGpFeVZGdHBSbU1PNE9hQXRaYlJkV2pWRGFMRVFLY2pPY0JpQlVLanBsRjNyeUVzQVM4aXlobkgyb3VKWllvR09Za1RsUDlob2g0WUREbWU5eUNXSndFbW1Pa1dYN0lobldmTFZiQmhIWU1fTGYxZzZqVHJnUlZyWWVMVENnR0NuTG5aa01IcEFmTUl3?oc=5"
-        },
-        {
-          "source": "The Jakarta Post",
-          "title": "Trump imposes 15 percent tariff on refined copper imports from Jan. 1",
-          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNOTJ0N3p4MTlTcXhucXNTYjBXQnIwVjNQbjNITjNDVkdkVnhncjI0S2tlaFhmU2NFZ3NoaXFVemtQLXFsMkU3UEc5NXYwNHYtaDhIeHNobEE4SVFVcVlDbWl3NVVCYy1PNkJISzZwbkxPUzdXdEVmYkk3aGFSdzIycVl3UnpWdEFSMHF1YlJHY014R1JwTlcxalc2RUk2MXdvNlpjOV85dmRUVjVmdUhrcVNyZFVWRFJXdW9Z?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "western",
-      "global": true,
-      "bg_km": "ទង់ដែងគឺជាលោហៈឧស្សាហកម្មដែលត្រូវបានប្រើប្រាស់យ៉ាងទូលំទូលាយក្នុងវិស័យអេឡិចត្រូនិក បណ្តាញអគ្គិសនី និងការសាងសង់។",
-      "bg_en": "Copper is an industrial metal widely used in electronics, power grids, and construction.",
-      "title_km": "លោក Trump ដាក់ពន្ធ ១៥% លើការនាំចូលទង់ដែងចម្រាញ់ចាប់ពីថ្ងៃទី១ ខែមករា",
-      "title_en": "Trump Imposes 15% Tariff on Refined Copper Imports from Jan 1",
-      "brief_km": "លោក Donald Trump បានសម្រេចដាក់ពន្ធលើការនាំចូលទង់ដែងចម្រាញ់។ ទង់ដែងគឺជាលោហៈឧស្សាហកម្មដែលត្រូវបានប្រើប្រាស់យ៉ាងទូលំទូលាយក្នុងវិស័យអេឡិចត្រូនិក បណ្តាញអគ្គិសនី និងការសាងសង់។ អត្រាពន្ធលើការនាំចូលនេះត្រូវបានកំណត់ចំនួន ១៥%។ វិធានការនេះនឹងចាប់ផ្តើមអនុវត្តចាប់ពីថ្ងៃទី១ ខែមករា។",
-      "brief_en": "Donald Trump has decided to impose a tariff on refined copper imports. Copper is an industrial metal widely used in electronics, power grids, and construction. The tax rate on these imports is set at 15 percent. The measure will take effect from Jan 1.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "copper metal",
-      "photo_tried": 5,
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1707409464255-e78eb873298a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NHx8Y29wcGVyJTIwbWV0YWx8ZW58MXwwfHx8MTc5ODcwNDU2OHww&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/a-coil-of-copper-wire-on-a-table-TqueZSSAloY?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Guille B",
-        "author_page": "https://unsplash.com/@guilleb?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "a coil of copper wire on a table",
-        "kind": "topic",
-        "words": "copper metal",
-        "v": 5
-      },
-      "published": "2026-12-31T07:49:03+00:00"
-    },
-    {
-      "key": "1ad236d048",
-      "lang": "en",
-      "title": "Maybank Cambodia restricts web banking over cyberthreats",
-      "outlets": 8,
-      "topics": [
-        "invest",
-        "economy"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "official": false,
-      "latest": "2026-12-31T04:59:09+00:00",
-      "first": "2026-12-27T19:35:00+00:00",
-      "refs": [
-        {
-          "source": "Khmer Times",
-          "title": "Maybank Cambodia restricts web banking over cyberthreats",
-          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPeTAxaERsRUFWM2dSVU1UZE9OUlBfeWVydGlmYVp5ZmdSRGxSb04zZUh1c2dIT3FBNUJSeVU3OGw2WFczN3JGQ2lDcUY4YWtoRElnWnAwQnlRNTlpdWUzYUk4RjJJQ0IxVGlyek5hemt5bW5ZRklNODV5LUxlb3F4SEszMmJaN0lGcThvM1ZtSEd2NDRxaEdRS3haVXA?oc=5"
-        },
-        {
-          "source": "Cambodia Investment Review",
-          "title": "Maybank Cambodia Restricts Web Banking and Adjusts Transfer Limits Amid Heightened Cybersecurity Threats",
-          "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPb25UMWR6WUpFSkF1andXaEYyLTNtb1NIeTlKVXJLc2dRZXlxMDFad2dkcW84S1FPT2NWUUZDZ3ZjNTVMdUZHNGtMRG90b0tNOEo2cGFBQ09JYkQ3VXRSX3h4Vzc2SjNSMDV3dDlIRXBCUXg4bWlMbDV6ZTljUUJpMlRUbG9YVlZ1VVdrQ3pmeHZWOC1ja1BkS1ltQnl3OHBPeWJkVU1GNE5pSHZudTdjUjdHT0k1LXAzY3YwQmlWU1NDLU1TUnlxcG1pVGlQQ2FfRnNXdlN1VVA0WFMzSTRfRmF0TFY0N3Fm?oc=5"
-        },
-        {
-          "source": "Kiripost",
-          "title": "Maybank Cambodia Restricts Web Banking, Tightens Transfer Limits Amid Cybersecurity Threats",
-          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcjgyNjdhck9OYTNURWlqVVpFQXA4QjNTLXNMZkk1TXdXb2Y0QTRWalJ0MU1pTEdSQXRrbk5DX1RrRHBVeGU3YWtTbGlfNlZOX3BraG94RVNDRVRSMndYUnBlNVlBbzNXMXNUbWpsN3hFaWx0Y2NTRmVqLTFuZ2lEdHdLMlRLWDdJLWJ2N0V4ZFRsQUlNSFY0Q01lTzM5TXpCN0xrWTFsRnVlcFpUTlVCWlhOVVBLTTZJT0NF?oc=5"
-        },
-        {
-          "source": "The Peninsula Qatar",
-          "title": "Maybank restricts web banking in Singapore after cyber breach",
-          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQYVB0akpuUDNwNmZYcFAweGt1QzdNTHFURFJ1QTNaUlkyZHBaSUdSRnVLTE12SWRRVjhkMWh1UFhmWkZyLVZDNjdST0xzbzd2czFqcmpUcE1iNkRoc1ZxeDZiRk1WVkZseWhSbEdjbGZmMERsOHc5ZG42UF9VZVJ2bVNjNFRSbEdSZEFZOHRSWDlvMzZWUmRVQU8taEZiV1BaNmM4NWZ5VGxWcnBOcjEw?oc=5"
-        },
-        {
-          "source": "MLQ.ai",
-          "title": "Maybank Singapore says web banking breach hit 1,160 customers",
-          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPSHFTVjRqN2Q2Sk5jYm11ZmszcWsyUTB2SWRSSkc4LXZoWm5zcS0wSmF5SWYwSFg1elB4WU9CVzJlOVFIdXh4djZ5RHN0ZWpoMlhwVlNtNmpfWFJLUHR3a3hfY3FtMDQ2Q2NvVzhpVmVkN1hJS2RUYUpIZU5FemZqYWh2S3JxOFg4?oc=5"
-        },
-        {
-          "source": "FinanceFeeds",
-          "title": "Maybank Singapore Hit by Cyberattack, Affecting 1,160 Customers and S$227,000 in Unauthorized Transfers",
-          "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPU3QyQWpPTnFoaUZ0QkZrOHJDUWppa1poWnVoU2M2Nmotanc0QUJWSHlfdWlWR2hSbXVSNEZ1cWJKQlMyUWtHSzRYY3JvLVhHTmUzdEw5dTQ5X2U2bDVhWWJ4Q1k3MW0wVUtUMFZBQWwzcHZ0UktSTE1UeWpES1hFYUFHQmNTQW4xd0JkRk1oUXB2SDgxTGVPV0ZCckppQ2Jna2EwMWFOYXJmbWpGeDJMVzJ6d0RibTl1RGZaQm44b3NYd2s?oc=5"
-        },
-        {
-          "source": "Mothership",
-          "title": "Cyberattack on Maybank S'pore: Over 1,000 customers affected, S$227,000 in unauthorised fund transfers made",
-          "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1vNHlKTExWcG9yc0tLM1htUTB4OFpJcmtQSHJzZFNTMzFoM3lvUEg5QjFDcVlIV1NxN19HUTdYd0ZWcURRRGs2ZzV5c1JQWEUyRktUUVpLUms1aHBnMXBv?oc=5"
-        },
-        {
-          "source": "NewsBytes",
-          "title": "Maybank cyberattack leads to unauthorized transfers affecting 1,100 customers",
-          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQTi1yTjZiSjZiak9ucFB1WXFpZjM5M1hjcGo0YmtmaVpoMEs0RG1EYWpDNTBVVW9OU1NSajFERHNEckRIM0lwY3AxVG9ENEkyaDdyN2hWYW9kWV9jVF9lcE4xTVVIR3Y4UXZzbzRHdzZ4Vnlxb0s1SU9CSnZ1ZUFUYXR6d3JFZllMMVJOMUxVaTlSbEdtdHlESDhEOXB3dTlQWFc1dDZ2REh5N1I3TFNRVkJubHFTTE5oOTJBMWthbWdMTmlYdFE?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "cambodia",
-      "global": false,
-      "merged": [
-        "0d91b3a78c",
-        "266679042a",
-        "65d5515669",
-        "6868d82e4e",
-        "83099b7aca",
-        "b371ff391b",
-        "ce3486ee2b",
-        "fef47da251"
-      ],
-      "updated": "2026-12-29T18:05:24+00:00",
-      "photo_words": "none",
-      "photo_tried": 5,
-      "title_km": "ធនាគារ Maybank Singapore រងការវាយប្រហារតាមបណ្តាញអ៊ីនធឺណិត",
-      "title_en": "Maybank Singapore Hit by Cyberattack",
-      "brief_km": "ធនាគារ Maybank Singapore (ធនាគារមួយនៅប្រទេសសិង្ហបុរី) បានរងការវាយប្រហារតាមបណ្តាញអ៊ីនធឺណិត។ ការវាយប្រហារនេះបានបណ្តាលឱ្យមានការផ្ទេរប្រាក់ដោយគ្មានការអនុញ្ញាតសរុបចំនួន ២២៧,០០០ ដុល្លារសិង្ហបុរី។ អតិថិជនប្រមាណ ១,១៦០ នាក់ត្រូវបានប៉ះពាល់ដោយសារហេតុការណ៍នេះ។",
-      "brief_en": "Maybank Singapore (a bank in Singapore) has been hit by a cyberattack. The attack resulted in unauthorised fund transfers totaling S$227,000. About 1,160 customers were affected by the incident.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-27T23:48:45+00:00"
-    },
-    {
-      "key": "744fa959fc",
-      "lang": "en",
-      "title": "MAS, Cyber Security Agency Say Maybank Singapore Incident Arose From Authentication Flaws",
-      "outlets": 8,
-      "topics": [
-        "invest",
-        "economy"
-      ],
-      "countries": [
-        "singapore"
-      ],
-      "official": false,
-      "latest": "2026-12-31T04:43:45+00:00",
-      "first": "2026-12-31T04:43:45+00:00",
-      "refs": [
-        {
-          "source": "Moomoo",
-          "title": "MAS, Cyber Security Agency Say Maybank Singapore Incident Arose From Authentication Flaws",
-          "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5pRmtFMFVKNG9FaTBmMHI4YnBGZFlhRlhtdGJOa2dGb3JNQVNWTFBWTFR1YzZfYXZtWGZUbUQwdVJlUlpuZ0VpT25yaVI4bVlzUkNQY09DaWMyTFJ6RGRYSjB6VEFBd3d1clpuN0RhNHVnTWxiSHpjYl9oMUR3dw?oc=5"
-        },
-        {
-          "source": "AsiaOne.com",
-          "title": "MAS, CSA to strengthen banks' cyber defences as Maybank incident linked to authentication flaw",
-          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOR2dLVGZNU2tyZEZxcnQyYURraURmVmhLbUE1QjRWWjJjQXljRjZwYk03dWFhQmlHaWZyQm8zQTNud1kySFA2SjAxaFFpemRKZTdLd21GN1d3NmRLNmtZM1Nfak93Zy1jNXlTcWRJNWFqZWdTc0ZlR2VEUXV5SE9yNVJkR2dxNlVZUEhnSUFCR25KNXJDYjlXWlNxRFdTXy1QX3YwUlEzOUxhQQ?oc=5"
-        },
-        {
-          "source": "Sarawak Tribune",
-          "title": "Maybank Singapore Cyber Incident Due To Authentication Weaknesses",
-          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOaEgtZFRJR3UzejdxLWlFaDZkcm9MY0xPcWJXWEc2bmZka3gxSG1McVltYjBVTXRISXNOYkZXbjJfTm9kWjJZV2tJeWl0bW9kMXhaWWNTbGpTM0pVNkVKbTZVeFY2dnU2X2xGNW8zTDFxbnhoMVBObHRRdGZ1eWdQMkRNSGNYQ3pOaXJpQXBoZndfTThtcTVPSmJJcjRPQQ?oc=5"
-        },
-        {
-          "source": "The Online Citizen",
-          "title": "MAS and CSA say Maybank cyber incident stemmed from authentication weaknesses specific to its banking app",
-          "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNTWhOclpLeFRkRk5GN0s1LXhZSUMxdXFIdGpIRjFONDF3dUVzZzk3TmhRaGFsQUxiSjcxbTY2TGQ2SXk0V2c3RFp6Zm1FdkxZNTdfQ0Rybm5YUHdiQWo5VE5XN2VzVmpVU3dlUUw0eHZxdmRJWVRyYnFaR2ZINWthN2hhazJGckx4V2FmYThGdkpRTUxZYXBWWFQzOGJvTDk1SEtlNGViU2hxQ3BtY1hsN1VoaDVjS3VaV0laUUY4dU5ld1NjYnR1czQ5Z3dLZUpZblB2YVdHZjFWQ0hyZjhtUG4tT1o?oc=5"
-        },
-        {
-          "source": "BusinessToday Malaysia",
-          "title": "Maybank Singapore Cyberattack Linked To Authentication Flaws, MAS Says",
-          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPY056azdjeHgzajdlN2lFaE9uRnRvZzhHbWliTElLMF9ndndaazZ3ejZVT0RReU5ZbVR1Wl9jWGg5eGhsYzFWUThpcXFGSDZLWVVZZ1Fqdk56aGwzaFBwaE5WMlVOSDFQNHAxejh6UGFLZWtvX3VqaFdfZGhSZDBuZXJIYUhoOWlDbERpTGtCNzRxT3JTanZfZ2dvVnhTR3pZY2NXeVBPTTZUN05SVVlORDM0bGs?oc=5"
-        },
-        {
-          "source": "The Edge Malaysia",
-          "title": "Maybank Singapore cyberattack caused by authentication flaws, central bank says",
-          "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9GbUJpaURNMjk1TS1yOXdOcXNmLU94Z3BwZ3g2dVBoN21zaXFaMzRNcTc2RXotQ0xjWEFfMTY3TTZrQU4xUmlTMVNucUhQNFdO?oc=5"
-        },
-        {
-          "source": "Monetary Authority of Singapore",
-          "title": "Maybank Incident due to Application-Specific Weaknesses; MAS and CSA Work with Financial Institutions to Reinforce Cyber Defences",
-          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPNGJBX0RPdTZRU21aZk1hVzZKWUdCemFUTHlfUlpWTHRCUnRMV1hVZktZSkU0SGMwUEVXX1ZKREFwY0F6WnJZbHBuNVNxcjRYU3RfOHJ3UEVLeFF2OFFmcjVlUUwta0dqN3c0cDJ3cm5uTlR0RVRVSTQtM09PZm5uNnhoQlhNNTdkeVFHR3Q0SXBEeTlqWUV5MmJfa1ZTNlpYYWk4dGN1RUhhTTdIejlFazVPZDBxdnhKdlFvXw?oc=5"
-        },
-        {
-          "source": "Yahoo",
-          "title": "Maybank Singapore cyberattack caused by authentication flaws, central bank says",
-          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPeUN6MTQyLTBYMm1xTlJmVjM4eGp2Yk9YNWNzTzBKRDlzeFNfOTlvbHhNa3ZWNXZjVUJhYm1TNVVieGl6WmY2RkRjTWlsVWgxcVdaZGlvZ196cFZLUmc2OV9YQmdTZlN2anhvUF8zSHpkUmJGd0JJZDF0YTQ0SFJRSTFEQkJQVzJtaXQxWndQOUFsMjR0bmdIb2ZPMF9sUEg4Mi0wanlsaEE2TDk1?oc=5",
-          "weak": true
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "bg_km": "ធនាគារកណ្តាលសិង្ហបុរី (MAS) គឺជាធនាគារកណ្តាល និងជាអាជ្ញាធរគ្រប់គ្រងវិស័យហិរញ្ញវត្ថុរបស់ប្រទេសសិង្ហបុរី។",
-      "bg_en": "The Monetary Authority of Singapore is the central bank and financial regulatory authority of Singapore.",
-      "title_km": "ធនាគារកណ្តាលសិង្ហបុរីថា ហេតុការណ៍សាយប័រនៅ Maybank Singapore បណ្តាលមកពីភាពទន់ខ្សោយនៃប្រព័ន្ធផ្ទៀងផ្ទាត់",
-      "title_en": "MAS Says Maybank Singapore Cyber Incident Caused by Banking App Authentication Flaws",
-      "brief_km": "ហេតុការណ៍វាយប្រហារតាមប្រព័ន្ធអ៊ីនធឺណិតប៉ះពាល់ដល់ធនាគារ Maybank Singapore បានកើតឡើងដោយសារភាពទន់ខ្សោយផ្នែកផ្ទៀងផ្ទាត់ភាពត្រឹមត្រូវ ជាក់លាក់នៅក្នុងកម្មវិធីធនាគាររបស់ខ្លួន។ ធនាគារកណ្តាលសិង្ហបុរី (MAS) គឺជាធនាគារកណ្តាល និងជាអាជ្ញាធរគ្រប់គ្រងវិស័យហិរញ្ញវត្ថុរបស់ប្រទេសសិង្ហបុរី។ ធនាគារកណ្តាលសិង្ហបុរី (MAS) និងភ្នាក់ងារសន្តិសុខសាយប័រនៃប្រទេសសិង្ហបុរី (CSA) បានរកឃើញថា បញ្ហានេះទាក់ទងនឹងចំនុចខ្វះខាតនៃការផ្ទៀងផ្ទាត់នៅក្នុងកម្មវិធីទូរស័ព្ទ។ ស្ថាប័នទាំងពីរនេះកំពុងធ្វើការជាមួយស្ថាប័នហិរញ្ញវត្ថូនានា ដើម្បីពង្រឹងការការពារសន្តិសុខសាយប័រនៅតាមធនាគារ។",
-      "brief_en": "A cyber incident affecting Maybank Singapore stemmed from authentication flaws specific to its banking application. The Monetary Authority of Singapore is the central bank and financial regulatory authority of Singapore. The Monetary Authority of Singapore and the Cyber Security Agency of Singapore identified that the issue was linked to application-specific weaknesses. Both agencies are now working with financial institutions to strengthen cyber defences across the banking sector.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "none",
-      "photo_tried": 5,
-      "published": "2026-12-31T07:49:03+00:00"
-    },
-    {
       "key": "8174e3badc",
       "lang": "en",
       "title": "Thailand extends work permits for more than 2.37 million migrant workers",
@@ -307,8 +158,8 @@
       "media": [],
       "region": "asia",
       "global": false,
-      "bg_km": "ប្រទេសថៃពឹងផ្អែកយ៉ាងខ្លាំងលើពលករចំណាកស្រុកមកពីប្រទេសជិតខាងដើម្បីទ្រទ្រង់វិស័យសេដ្ឋកិច្ចសំខាន់ៗរបស់ខ្លួន។",
-      "bg_en": "Thailand relies heavily on migrant workers from neighboring countries to support its key economic sectors.",
+      "photo_words": "factory workers",
+      "photo_tried": 5,
       "title_km": "ថៃពន្យារអាជ្ញាប័ណ្ណធ្វើការងារសម្រាប់ពលករចំណាកស្រុកជាង ២,៣៧ លាននាក់",
       "title_en": "Thailand extends work permits for over 2.37 million migrant workers",
       "brief_km": "គណៈរដ្ឋមន្ត្រីថៃបានអនុម័តការពន្យារអាជ្ញាប័ណ្ណធ្វើការងាររយៈពេល ២ ឆ្នាំសម្រាប់ពលករចំណាកស្រុកជាង ២,៣៧ លាននាក់មកពីប្រទេសឡាវ មីយ៉ាន់ម៉ា និងវៀតណាម។ ប្រទេសថៃពឹងផ្អែកយ៉ាងខ្លាំងលើពលករចំណាកស្រុកមកពីប្រទេសជិតខាងដើម្បីទ្រទ្រង់វិស័យសេដ្ឋកិច្ចសំខាន់ៗរបស់ខ្លួន។ តាមការបញ្ជាក់ពីរដ្ឋមន្ត្រីក្រសួងការងារ លោក Julapun Amornvivat ពលករទាំងនោះអាចបន្តរស់នៅ និងធ្វើការដោយស្របច្បាប់រហូតដល់ថ្ងៃទី១៣ ខែកុម្ភៈ ឆ្នាំ២០២៩។ ការសម្រេចនេះធ្វើឡើងក្នុងគោលបំណងបង្ការកង្វះខាតពលកម្ម និងកាត់បន្ថយការរំខានដល់សកម្មភាពផលិតកម្ម និងអាជីវកម្ម។",
@@ -316,8 +167,6 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "photo_words": "factory workers",
-      "photo_tried": 5,
       "published": "2026-12-31T07:49:03+00:00"
     },
     {
@@ -451,12 +300,87 @@
       "published": "2026-12-30T23:48:51+00:00"
     },
     {
+      "key": "744fa959fc",
+      "lang": "en",
+      "title": "MAS, CSA to strengthen banks' cyber defences as Maybank incident linked to authentication flaw",
+      "outlets": 8,
+      "topics": [
+        "invest"
+      ],
+      "countries": [
+        "singapore"
+      ],
+      "official": false,
+      "latest": "2026-12-31T03:03:00+00:00",
+      "first": "2026-12-31T03:03:00+00:00",
+      "refs": [
+        {
+          "source": "AsiaOne.com",
+          "title": "MAS, CSA to strengthen banks' cyber defences as Maybank incident linked to authentication flaw",
+          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOR2dLVGZNU2tyZEZxcnQyYURraURmVmhLbUE1QjRWWjJjQXljRjZwYk03dWFhQmlHaWZyQm8zQTNud1kySFA2SjAxaFFpemRKZTdLd21GN1d3NmRLNmtZM1Nfak93Zy1jNXlTcWRJNWFqZWdTc0ZlR2VEUXV5SE9yNVJkR2dxNlVZUEhnSUFCR25KNXJDYjlXWlNxRFdTXy1QX3YwUlEzOUxhQQ?oc=5"
+        },
+        {
+          "source": "Sarawak Tribune",
+          "title": "Maybank Singapore Cyber Incident Due To Authentication Weaknesses",
+          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOaEgtZFRJR3UzejdxLWlFaDZkcm9MY0xPcWJXWEc2bmZka3gxSG1McVltYjBVTXRISXNOYkZXbjJfTm9kWjJZV2tJeWl0bW9kMXhaWWNTbGpTM0pVNkVKbTZVeFY2dnU2X2xGNW8zTDFxbnhoMVBObHRRdGZ1eWdQMkRNSGNYQ3pOaXJpQXBoZndfTThtcTVPSmJJcjRPQQ?oc=5"
+        },
+        {
+          "source": "The Online Citizen",
+          "title": "MAS and CSA say Maybank cyber incident stemmed from authentication weaknesses specific to its banking app",
+          "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNTWhOclpLeFRkRk5GN0s1LXhZSUMxdXFIdGpIRjFONDF3dUVzZzk3TmhRaGFsQUxiSjcxbTY2TGQ2SXk0V2c3RFp6Zm1FdkxZNTdfQ0Rybm5YUHdiQWo5VE5XN2VzVmpVU3dlUUw0eHZxdmRJWVRyYnFaR2ZINWthN2hhazJGckx4V2FmYThGdkpRTUxZYXBWWFQzOGJvTDk1SEtlNGViU2hxQ3BtY1hsN1VoaDVjS3VaV0laUUY4dU5ld1NjYnR1czQ5Z3dLZUpZblB2YVdHZjFWQ0hyZjhtUG4tT1o?oc=5"
+        },
+        {
+          "source": "Monetary Authority of Singapore",
+          "title": "Maybank Incident due to Application-Specific Weaknesses; MAS and CSA Work with Financial Institutions to Reinforce Cyber Defences",
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPNGJBX0RPdTZRU21aZk1hVzZKWUdCemFUTHlfUlpWTHRCUnRMV1hVZktZSkU0SGMwUEVXX1ZKREFwY0F6WnJZbHBuNVNxcjRYU3RfOHJ3UEVLeFF2OFFmcjVlUUwta0dqN3c0cDJ3cm5uTlR0RVRVSTQtM09PZm5uNnhoQlhNNTdkeVFHR3Q0SXBEeTlqWUV5MmJfa1ZTNlpYYWk4dGN1RUhhTTdIejlFazVPZDBxdnhKdlFvXw?oc=5"
+        },
+        {
+          "source": "Moomoo",
+          "title": "MAS, Cyber Security Agency Say Maybank Singapore Incident Arose From Authentication Flaws",
+          "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5pRmtFMFVKNG9FaTBmMHI4YnBGZFlhRlhtdGJOa2dGb3JNQVNWTFBWTFR1YzZfYXZtWGZUbUQwdVJlUlpuZ0VpT25yaVI4bVlzUkNQY09DaWMyTFJ6RGRYSjB6VEFBd3d1clpuN0RhNHVnTWxiSHpjYl9oMUR3dw?oc=5"
+        },
+        {
+          "source": "BusinessToday Malaysia",
+          "title": "Maybank Singapore Cyberattack Linked To Authentication Flaws, MAS Says",
+          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPY056azdjeHgzajdlN2lFaE9uRnRvZzhHbWliTElLMF9ndndaazZ3ejZVT0RReU5ZbVR1Wl9jWGg5eGhsYzFWUThpcXFGSDZLWVVZZ1Fqdk56aGwzaFBwaE5WMlVOSDFQNHAxejh6UGFLZWtvX3VqaFdfZGhSZDBuZXJIYUhoOWlDbERpTGtCNzRxT3JTanZfZ2dvVnhTR3pZY2NXeVBPTTZUN05SVVlORDM0bGs?oc=5"
+        },
+        {
+          "source": "The Edge Malaysia",
+          "title": "Maybank Singapore cyberattack caused by authentication flaws, central bank says",
+          "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9GbUJpaURNMjk1TS1yOXdOcXNmLU94Z3BwZ3g2dVBoN21zaXFaMzRNcTc2RXotQ0xjWEFfMTY3TTZrQU4xUmlTMVNucUhQNFdO?oc=5"
+        },
+        {
+          "source": "Yahoo",
+          "title": "Maybank Singapore cyberattack caused by authentication flaws, central bank says",
+          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPeUN6MTQyLTBYMm1xTlJmVjM4eGp2Yk9YNWNzTzBKRDlzeFNfOTlvbHhNa3ZWNXZjVUJhYm1TNVVieGl6WmY2RkRjTWlsVWgxcVdaZGlvZ196cFZLUmc2OV9YQmdTZlN2anhvUF8zSHpkUmJGd0JJZDF0YTQ0SFJRSTFEQkJQVzJtaXQxWndQOUFsMjR0bmdIb2ZPMF9sUEg4Mi0wanlsaEE2TDk1?oc=5",
+          "weak": true
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "merged": [
+        "380b17de98"
+      ],
+      "photo_words": "none",
+      "photo_tried": 5,
+      "title_km": "ធនាគារកណ្តាលសិង្ហបុរីថា ហេតុការណ៍សាយប័រនៅ Maybank Singapore បណ្តាលមកពីភាពទន់ខ្សោយនៃប្រព័ន្ធផ្ទៀងផ្ទាត់",
+      "title_en": "MAS Says Maybank Singapore Cyber Incident Caused by Banking App Authentication Flaws",
+      "brief_km": "ហេតុការណ៍វាយប្រហារតាមប្រព័ន្ធអ៊ីនធឺណិតប៉ះពាល់ដល់ធនាគារ Maybank Singapore បានកើតឡើងដោយសារភាពទន់ខ្សោយផ្នែកផ្ទៀងផ្ទាត់ភាពត្រឹមត្រូវ ជាក់លាក់នៅក្នុងកម្មវិធីធនាគាររបស់ខ្លួន។ ធនាគារកណ្តាលសិង្ហបុរី (MAS) គឺជាធនាគារកណ្តាល និងជាអាជ្ញាធរគ្រប់គ្រងវិស័យហិរញ្ញវត្ថុរបស់ប្រទេសសិង្ហបុរី។ ធនាគារកណ្តាលសិង្ហបុរី (MAS) និងភ្នាក់ងារសន្តិសុខសាយប័រនៃប្រទេសសិង្ហបុរី (CSA) បានរកឃើញថា បញ្ហានេះទាក់ទងនឹងចំនុចខ្វះខាតនៃការផ្ទៀងផ្ទាត់នៅក្នុងកម្មវិធីទូរស័ព្ទ។ ស្ថាប័នទាំងពីរនេះកំពុងធ្វើការជាមួយស្ថាប័នហិរញ្ញវត្ថូនានា ដើម្បីពង្រឹងការការពារសន្តិសុខសាយប័រនៅតាមធនាគារ។",
+      "brief_en": "A cyber incident affecting Maybank Singapore stemmed from authentication flaws specific to its banking application. The Monetary Authority of Singapore is the central bank and financial regulatory authority of Singapore. The Monetary Authority of Singapore and the Cyber Security Agency of Singapore identified that the issue was linked to application-specific weaknesses. Both agencies are now working with financial institutions to strengthen cyber defences across the banking sector.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-31T07:49:03+00:00"
+    },
+    {
       "key": "53c555c92e",
       "lang": "en",
       "title": "Singapore’s economy beats expectations for third year, says PM Wong; Budget 2027 to give more support to households",
       "outlets": 7,
       "topics": [
-        "economy"
+        "economy",
+        "invest"
       ],
       "countries": [
         "singapore"
@@ -483,7 +407,7 @@
         {
           "source": "The Straits Times",
           "title": "Households, businesses to get additional support at Budget 2027: PM Wong",
-          "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxObnB0YXRoNU53MXNIOGdzNjdCMHF2V1lIRHVRNzdiSDZseF9BRmducmRfNGVrLXBLbDVnc0cyZHgtSnpyZUR4bGlCNEhkX1FuN0Zjb1BJdUo1U2pDQno3VUE3QkhLcV9PNlBHcmd5cGpOejFMZFdHN1VWQ29WR21SY19Lelc5UnEyWXFYN2g2N0pDZy1rWkwxZVNpQkFxV0E4Wmw0V2JCWWZpNVByTzhLY3pvMmxKNUZSazUzMWEyVGQwTHR5Q2dDMGlDTjgtNFJNMlg3RGdR?oc=5"
+          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxON0FaYnZhb2U3REtjVjV0MElEbDBVNjVoNXN0NndMZEx5OUFrdk1WRENtNHJ6c0FNYzFhbE1ydThzWW1qWXRXTFZXNV9rWWhLUUhhUmprX1ZMdUdILVVuYmlOUXhzWm9WZ1ZvQ00zRHoxNzJ6MWVKa3ZJNmxOcS1CbUhWWnZXWUdkOE1pRTVFRVVjRmZMQld3cWtGU3h6NVZnaHRONnQ2MExPNjl3S0ZJdHhBMkk5WWZlNEE?oc=5"
         },
         {
           "source": "联合早报",
@@ -491,14 +415,14 @@
           "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQa3gta2ZvWG1WZUhCQ2dUd284NkxLbzNKQU5PT014QnE4TnpWYUR2ODl5emRFQ1k3WU82OXAxSlRqdnZwaWFoTlFYMW5fdkNRVWxWd2g5TXNSbnZSZ19KZTJRQXdVRld0ZjM1anliRmFTTHBfVEV2ZVBkNVVTblNaMTRDdGxrT2laY1Q0TWRRYWczdnhQclV5bnJnMU9fRGwyekYwYXhnbVVpWkdEbEZVRUNFbzgxOVFlR19zU3VQTWtDWk5GdkluMXJmU29RNFU?oc=5"
         },
         {
-          "source": "The Business Times",
-          "title": "Budget 2027 to offer more help for households and businesses, buffer for unexpected shocks: PM Wong",
-          "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOLVlfSmMtejBxZndmeW5LajEzVlNvdHhEcmRBSmxTWkI5UW1jUy1tMjBxTWY0R05oNnNJMEh3c1BGSGc0S3ZtVlR2UXRrUHhWeGtkb3Rka1d3LXFOdlJnXzVJTDZxLThadVI1NGdJUmw0ZURPWU5RQzF5ZGxkajZfZzZXREQyb2p3SDYtQlFibkZWTmtZaXhNcV9tODFrQlctUU16OFFMdDVpS2ZOWkE0bE0zUlZOVnpLbkxvTGFWM2tnMjZlMUFTRw?oc=5"
-        },
-        {
           "source": "AsiaOne.com",
           "title": "Budget 2027 will provide more support to households and businesses, invest in long-term priorities: PM Wong",
           "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNanBURkJENm8xb2d0ampaTDZZbVFwUUxqOWxLUDJhQ19wLWRrMk1Vb3YzcEhtN2Q2YjVVWmRsUVRNMFYySDRQeDJNdE16ZmQ3S3FsdTFfa0E3eklTOFpZUm01am9wb1d6aGxUSk5uSGVrdHV0dVJrT0RYRGExR2ZSanhySTBMWGhIOFk5VVQwZ1I2SlU?oc=5"
+        },
+        {
+          "source": "The Business Times",
+          "title": "Budget 2027 to offer more help for households and businesses, buffer for unexpected shocks: PM Wong",
+          "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOLVlfSmMtejBxZndmeW5LajEzVlNvdHhEcmRBSmxTWkI5UW1jUy1tMjBxTWY0R05oNnNJMEh3c1BGSGc0S3ZtVlR2UXRrUHhWeGtkb3Rka1d3LXFOdlJnXzVJTDZxLThadVI1NGdJUmw0ZURPWU5RQzF5ZGxkajZfZzZXREQyb2p3SDYtQlFibkZWTmtZaXhNcV9tODFrQlctUU16OFFMdDVpS2ZOWkE0bE0zUlZOVnpLbkxvTGFWM2tnMjZlMUFTRw?oc=5"
         }
       ],
       "media": [],
@@ -525,8 +449,7 @@
       "outlets": 4,
       "topics": [
         "invest",
-        "economy",
-        "useful"
+        "economy"
       ],
       "countries": [
         "singapore",
@@ -561,8 +484,8 @@
       "media": [],
       "region": "cambodia",
       "global": false,
-      "bg_km": "ធនាគារជាតិនៃកម្ពុជា គឺជាធនាគារកណ្តាល និងជាអាជ្ញាធរគ្រប់គ្រងវិស័យធនាគារនៅកម្ពុជា។",
-      "bg_en": "The National Bank of Cambodia is the central bank and supervisory authority of the banking sector in Cambodia.",
+      "photo_words": "none",
+      "photo_tried": 5,
       "title_km": "ធនាគារនៅសិង្ហបុរី និងកម្ពុជា ត្រូវទទួលខុសត្រូវលើការខាតបង់ដោយសារការវាយប្រហារតាមសាយប័រ",
       "title_en": "Banks in Singapore and Cambodia Must Compensate for Cyberattack Losses",
       "brief_km": "អាជ្ញាធរ និងសមាគមធនាគារនៅកម្ពុជា និងសិង្ហបុរី បានបញ្ជាក់ថា ធនាគារត្រូវតែទទួលខុសត្រូវលើការខាតបង់របស់អតិថិជន ដែលបណ្តាលមកពីការវាយប្រហារតាមសាយប័រ។ ធនាគារជាតិនៃកម្ពុជា គឺជាធនាគារកណ្តាល និងជាអាជ្ញាធរគ្រប់គ្រងវិស័យធនាគារនៅកម្ពុជា។ ធនាគារជាតិនៃកម្ពុជា បានព្រមានធនាគារនានាអំពីការទទួលខុសត្រូវ ខណៈសមាគមធនាគារកម្ពុជាបានអះអាងឡើងវិញថា ធនាគារត្រូវតែសងការខាតបង់នៅពេលមានកំហុស។ ជាមួយគ្នានេះ សមាគមធនាគារនៅសិង្ហបុរី បានថ្លែងថា ធនាគារនៅសិង្ហបុរី នឹងសងជំងឺចិត្តដល់អតិថិជនចំពោះការខាតបង់ដោយសារការវាយប្រហារតាមសាយប័រ។ ធនាគារនៅសិង្ហបុរីក៏អាចនឹងដាក់ចេញនូវការផ្ទៀងផ្ទាត់បន្ថែម បន្ថយដែនកំណត់ប្រតិបត្តិការ ឬផ្អាកសេវាអនឡាញមួយចំនួន ដើម្បីការពារអតិថិជនផងដែរ។",
@@ -570,9 +493,89 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
+      "published": "2026-12-31T07:49:03+00:00"
+    },
+    {
+      "key": "1ad236d048",
+      "lang": "en",
+      "title": "Maybank Cambodia Restricts Web Banking and Adjusts Transfer Limits Amid Heightened Cybersecurity Threats",
+      "outlets": 8,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "official": false,
+      "latest": "2026-12-31T01:51:37+00:00",
+      "first": "2026-12-27T19:35:00+00:00",
+      "refs": [
+        {
+          "source": "Cambodia Investment Review",
+          "title": "Maybank Cambodia Restricts Web Banking and Adjusts Transfer Limits Amid Heightened Cybersecurity Threats",
+          "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPb25UMWR6WUpFSkF1andXaEYyLTNtb1NIeTlKVXJLc2dRZXlxMDFad2dkcW84S1FPT2NWUUZDZ3ZjNTVMdUZHNGtMRG90b0tNOEo2cGFBQ09JYkQ3VXRSX3h4Vzc2SjNSMDV3dDlIRXBCUXg4bWlMbDV6ZTljUUJpMlRUbG9YVlZ1VVdrQ3pmeHZWOC1ja1BkS1ltQnl3OHBPeWJkVU1GNE5pSHZudTdjUjdHT0k1LXAzY3YwQmlWU1NDLU1TUnlxcG1pVGlQQ2FfRnNXdlN1VVA0WFMzSTRfRmF0TFY0N3Fm?oc=5"
+        },
+        {
+          "source": "Kiripost",
+          "title": "Maybank Cambodia Restricts Web Banking, Tightens Transfer Limits Amid Cybersecurity Threats",
+          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcjgyNjdhck9OYTNURWlqVVpFQXA4QjNTLXNMZkk1TXdXb2Y0QTRWalJ0MU1pTEdSQXRrbk5DX1RrRHBVeGU3YWtTbGlfNlZOX3BraG94RVNDRVRSMndYUnBlNVlBbzNXMXNUbWpsN3hFaWx0Y2NTRmVqLTFuZ2lEdHdLMlRLWDdJLWJ2N0V4ZFRsQUlNSFY0Q01lTzM5TXpCN0xrWTFsRnVlcFpUTlVCWlhOVVBLTTZJT0NF?oc=5"
+        },
+        {
+          "source": "Khmer Times",
+          "title": "Maybank Cambodia restricts web banking over cyberthreats",
+          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPeTAxaERsRUFWM2dSVU1UZE9OUlBfeWVydGlmYVp5ZmdSRGxSb04zZUh1c2dIT3FBNUJSeVU3OGw2WFczN3JGQ2lDcUY4YWtoRElnWnAwQnlRNTlpdWUzYUk4RjJJQ0IxVGlyek5hemt5bW5ZRklNODV5LUxlb3F4SEszMmJaN0lGcThvM1ZtSEd2NDRxaEdRS3haVXA?oc=5"
+        },
+        {
+          "source": "The Peninsula Qatar",
+          "title": "Maybank restricts web banking in Singapore after cyber breach",
+          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQYVB0akpuUDNwNmZYcFAweGt1QzdNTHFURFJ1QTNaUlkyZHBaSUdSRnVLTE12SWRRVjhkMWh1UFhmWkZyLVZDNjdST0xzbzd2czFqcmpUcE1iNkRoc1ZxeDZiRk1WVkZseWhSbEdjbGZmMERsOHc5ZG42UF9VZVJ2bVNjNFRSbEdSZEFZOHRSWDlvMzZWUmRVQU8taEZiV1BaNmM4NWZ5VGxWcnBOcjEw?oc=5"
+        },
+        {
+          "source": "MLQ.ai",
+          "title": "Maybank Singapore says web banking breach hit 1,160 customers",
+          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPSHFTVjRqN2Q2Sk5jYm11ZmszcWsyUTB2SWRSSkc4LXZoWm5zcS0wSmF5SWYwSFg1elB4WU9CVzJlOVFIdXh4djZ5RHN0ZWpoMlhwVlNtNmpfWFJLUHR3a3hfY3FtMDQ2Q2NvVzhpVmVkN1hJS2RUYUpIZU5FemZqYWh2S3JxOFg4?oc=5"
+        },
+        {
+          "source": "FinanceFeeds",
+          "title": "Maybank Singapore Hit by Cyberattack, Affecting 1,160 Customers and S$227,000 in Unauthorized Transfers",
+          "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPU3QyQWpPTnFoaUZ0QkZrOHJDUWppa1poWnVoU2M2Nmotanc0QUJWSHlfdWlWR2hSbXVSNEZ1cWJKQlMyUWtHSzRYY3JvLVhHTmUzdEw5dTQ5X2U2bDVhWWJ4Q1k3MW0wVUtUMFZBQWwzcHZ0UktSTE1UeWpES1hFYUFHQmNTQW4xd0JkRk1oUXB2SDgxTGVPV0ZCckppQ2Jna2EwMWFOYXJmbWpGeDJMVzJ6d0RibTl1RGZaQm44b3NYd2s?oc=5"
+        },
+        {
+          "source": "Mothership",
+          "title": "Cyberattack on Maybank S'pore: Over 1,000 customers affected, S$227,000 in unauthorised fund transfers made",
+          "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1vNHlKTExWcG9yc0tLM1htUTB4OFpJcmtQSHJzZFNTMzFoM3lvUEg5QjFDcVlIV1NxN19HUTdYd0ZWcURRRGs2ZzV5c1JQWEUyRktUUVpLUms1aHBnMXBv?oc=5"
+        },
+        {
+          "source": "NewsBytes",
+          "title": "Maybank cyberattack leads to unauthorized transfers affecting 1,100 customers",
+          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQTi1yTjZiSjZiak9ucFB1WXFpZjM5M1hjcGo0YmtmaVpoMEs0RG1EYWpDNTBVVW9OU1NSajFERHNEckRIM0lwY3AxVG9ENEkyaDdyN2hWYW9kWV9jVF9lcE4xTVVIR3Y4UXZzbzRHdzZ4Vnlxb0s1SU9CSnZ1ZUFUYXR6d3JFZllMMVJOMUxVaTlSbEdtdHlESDhEOXB3dTlQWFc1dDZ2REh5N1I3TFNRVkJubHFTTE5oOTJBMWthbWdMTmlYdFE?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "cambodia",
+      "global": false,
+      "merged": [
+        "0d91b3a78c",
+        "266679042a",
+        "380ca0d272",
+        "65d5515669",
+        "6868d82e4e",
+        "83099b7aca",
+        "b371ff391b",
+        "ce3486ee2b",
+        "fef47da251"
+      ],
+      "updated": "2026-12-29T18:05:24+00:00",
       "photo_words": "none",
       "photo_tried": 5,
-      "published": "2026-12-31T07:49:03+00:00"
+      "title_km": "ធនាគារ Maybank Singapore រងការវាយប្រហារតាមបណ្តាញអ៊ីនធឺណិត",
+      "title_en": "Maybank Singapore Hit by Cyberattack",
+      "brief_km": "ធនាគារ Maybank Singapore (ធនាគារមួយនៅប្រទេសសិង្ហបុរី) បានរងការវាយប្រហារតាមបណ្តាញអ៊ីនធឺណិត។ ការវាយប្រហារនេះបានបណ្តាលឱ្យមានការផ្ទេរប្រាក់ដោយគ្មានការអនុញ្ញាតសរុបចំនួន ២២៧,០០០ ដុល្លារសិង្ហបុរី។ អតិថិជនប្រមាណ ១,១៦០ នាក់ត្រូវបានប៉ះពាល់ដោយសារហេតុការណ៍នេះ។",
+      "brief_en": "Maybank Singapore (a bank in Singapore) has been hit by a cyberattack. The attack resulted in unauthorised fund transfers totaling S$227,000. About 1,160 customers were affected by the incident.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-27T23:48:45+00:00"
     },
     {
       "key": "9b51e3f9f1",
@@ -701,11 +704,6 @@
           "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE81WDJsZi1BX2NBVXIzbGFxeEpDREpEbHpmdzVCdThwSW9KYkl4LW1TUDYxaThOUHEyWUNVQXhlbF9aTUdEbVFuNkRoOURSRWZlYzBpQ21XdlpHaWJfLUh6NUI0UDVQUGYyZDVwVTJmbVE4VUVmVFQ3Y3RB?oc=5"
         },
         {
-          "source": "NewsBytes",
-          "title": "Noida Airport to launch 1st international flights in early 2027",
-          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPTkVURmlURV92RldiM2JkVHR1OVdHUTVRLWY4SEVheFdHcEtLeDQ0UXR2Qm1YWWRiUjZSUkFwSmRSLUJwZ2FiSWNWalBYUUFRSmpybzZwQ0NjXzhfLUtfTklrQkdqS1dBMlpZSk5iSEd4ZmE5MldaaUJnLXYtVTgyWnlnY0ZxcUgzR19WcnVDNk1MTHhRd0I0a1N3LTBuMEVFSHVNOTVDV21CMWpa?oc=5"
-        },
-        {
           "source": "Livemint",
           "title": "Noida airport’s next big move: International flights by early 2027; which regions are in focus?",
           "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPMWVvN3oyOWJoTTZ3aEtZSllrZWZhNE1iZE4wcmUzZVAyVU1qT0VHbnNxeXpINndQNVVYeEVCTDA0N0pMQVNVMWp2N0RxUEhkMF8zbFF5TENTN25oVEY2ZTQ0MlE5Y1NoMHBJM29CREhkeVhuc3c5RjZ6a2hfVXZvT3V4dm1Ga3Vzd3VVd3JFUUZJWUpKYTRhZ041U1hqd2RjdEVCalVZQmZkSzF2dGR6a1FqR3E5SzNYRDRQWnVJZlgyOHYzbDhjR1J0aDJ6cVNUU3JldDN0bzdhN1NVdkNVMlhlQkNpMTA1OXJsZ0dOTkpWdmfSAfgBQVVfeXFMUG5VVWMySkh6Ty1zYVBSS0NZdVYtV1U3Z3Q1MVlqRDdwUW5WX3dTR2tXTGRQWVVFUDlGdkJDQXBmMkxKVWlRWTJVN05wX0w1N3RxZ2V2a19OUF8yV3pWcWNfQVMtSHFKV0l2Y1g2Sk1uQVlNak9CNkk2UnpycHhkNjI4dDN6c20xcTlGMXlZa1YtZ2U4LUdvZE1PMFJfbXgtUjFOTkhhNFl2aE55c0EzbURPMjBoTDdtNERQelNtSUNONUxMZkpiZ3ZybzJPQkZPRzhOMldUTjVBaGR2ZEFVVzZPQWlhMEtLQm1Xd3d3M1dCTnR0YkJuUzg?oc=5"
@@ -714,6 +712,11 @@
           "source": "ET TravelWorld",
           "title": "Noida International Airport eyes international flights in Q1 2027, bets on long-term aviation demand despite..",
           "link": "https://news.google.com/rss/articles/CBMitAJBVV95cUxOMW04WW11ZFhtWnE5bGJCaFZ2ZkdxVklBd05SQXVSR1BhSlQtRE5ranNCMDhRMDZCczlSZVowTjBUUGtuWU9KYkhhdGVYVTk2VG01U2JzUXJjUE5nY0c5UzR3WDNTdkk1ZHNWZDJXOENNZU9mUEIyRU4xMDhpMVpVbDJrV0d2ektmTDFzcW9zRFJwRzk2OFROckp1bmJvWWN3RVp0eTZGY3E0b0dMTnB1VUlhM2xHcU92YjNOUm13bjk1cklfYU0wbmxwR0tYTUxxWXA1VkRoZ2NpZFprcVZVTG5QMjRGNzJYOEdyTnJsU3FzaFpEOXJsbDZBNDZOdkFwcS1uRVVuRTViWTJmYW01YUZCaUpIYWFVUkg5LThtRFplMTV1YVZEck5GSlM2NUZXWVBNOdIBtAJBVV95cUxOMW04WW11ZFhtWnE5bGJCaFZ2ZkdxVklBd05SQXVSR1BhSlQtRE5ranNCMDhRMDZCczlSZVowTjBUUGtuWU9KYkhhdGVYVTk2VG01U2JzUXJjUE5nY0c5UzR3WDNTdkk1ZHNWZDJXOENNZU9mUEIyRU4xMDhpMVpVbDJrV0d2ektmTDFzcW9zRFJwRzk2OFROckp1bmJvWWN3RVp0eTZGY3E0b0dMTnB1VUlhM2xHcU92YjNOUm13bjk1cklfYU0wbmxwR0tYTUxxWXA1VkRoZ2NpZFprcVZVTG5QMjRGNzJYOEdyTnJsU3FzaFpEOXJsbDZBNDZOdkFwcS1uRVVuRTViWTJmYW01YUZCaUpIYWFVUkg5LThtRFplMTV1YVZEck5GSlM2NUZXWVBNOQ?oc=5"
+        },
+        {
+          "source": "NewsBytes",
+          "title": "Noida Airport to launch 1st international flights in early 2027",
+          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPTkVURmlURV92RldiM2JkVHR1OVdHUTVRLWY4SEVheFdHcEtLeDQ0UXR2Qm1YWWRiUjZSUkFwSmRSLUJwZ2FiSWNWalBYUUFRSmpybzZwQ0NjXzhfLUtfTklrQkdqS1dBMlpZSk5iSEd4ZmE5MldaaUJnLXYtVTgyWnlnY0ZxcUgzR19WcnVDNk1MTHhRd0I0a1N3LTBuMEVFSHVNOTVDV21CMWpa?oc=5"
         }
       ],
       "media": [],
@@ -831,7 +834,7 @@
       "yt": {
         "link": "https://www.youtube.com/watch?v=DVoshYdnO48",
         "source": "CNA",
-        "views": 9542
+        "views": 10970
       },
       "global": false,
       "merged": [
@@ -926,6 +929,8 @@
       "media": [],
       "region": "western",
       "global": true,
+      "photo_words": "none",
+      "photo_tried": 5,
       "title_km": "ការវាយតម្លៃក្លែងក្លាយលើ Google Maps បោកបញ្ឆោតអ្នកទេសចរឱ្យទៅមើលថ្លុកទឹកនៅ Manchester",
       "title_en": "Fake Google Reviews Trick Tourists into Visiting Manchester Puddle",
       "brief_km": "ក្រុមអ្នកលេងសើចបានប្រើប្រាស់ការវាយតម្លៃក្លែងក្លាយនៅលើ Google Maps ដើម្បីទាក់ទាញអ្នកទេសចរឱ្យធ្វើដំណើរទៅកាន់ទីក្រុង Manchester។ អ្នកទេសចរបានធ្វើដំណើរទៅកាន់ទីនោះដោយរំពឹងថានឹងបានឃើញទឹកធ្លាក់មួយ។ ទោះជាយ៉ាងណា ទីតាំងនោះតាមពិតគឺជាថ្លុកទឹកដ៏តូចមួយប៉ុណ្ណោះ។",
@@ -933,9 +938,56 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "photo_words": "none",
-      "photo_tried": 5,
       "published": "2026-12-31T07:49:03+00:00"
+    },
+    {
+      "key": "ef57077b70",
+      "lang": "en",
+      "title": "Police probe BTS-linked ticket scams involving 118 victims",
+      "outlets": 2,
+      "topics": [
+        "useful"
+      ],
+      "countries": [
+        "indonesia"
+      ],
+      "official": false,
+      "latest": "2026-12-30T13:40:27+00:00",
+      "first": "2026-12-27T09:56:32+00:00",
+      "refs": [
+        {
+          "source": "Antara",
+          "title": "Police probe BTS-linked ticket scams involving 118 victims",
+          "link": "https://en.antaranews.com/news/451592/police-probe-bts-linked-ticket-scams-involving-118-victims",
+          "snip": "Greater Jakarta Police are investigating three reports of alleged fraud and embezzlement involving BTS concert ticket ..."
+        },
+        {
+          "source": "Borneo Bulletin",
+          "title": "Six detained in Indonesia over MYR750K BTS ticket scam",
+          "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1HM3ZpRC1ORlk2dnRjRkhEZVNwNUVEZTBneFhKdEctNlNHRXcycXhDb3ZHaGJMOXlNWS11Y2sxMjFyeUJRWU9pczVPQ0VzVzIwRVg3UnBmOU9xeXlKc0E?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "single": true,
+      "critical": true,
+      "global": false,
+      "bg_km": "BTS គឺជាក្រុមតន្ត្រីបុរសដ៏ល្បីល្បាញរបស់កូរ៉េខាងត្បូង។",
+      "bg_en": "BTS is a well-known South Korean boy band.",
+      "title_km": "នគរបាលឥណ្ឌូណេស៊ីស៊ើបអង្កេតការឆបោកសំបុត្រប្រគំតន្ត្រី BTS ដែលមានជនរងគ្រោះ ១១៨ នាក់",
+      "title_en": "Indonesian Police Investigate BTS Ticket Scams Involving 118 Victims",
+      "brief_km": "នគរបាល Greater Jakarta កំពុងធ្វើការស៊ើបអង្កេតលើរបាយការណ៍ចំនួន ៣ ពាក់ព័ន្ធនឹងការចោទប្រកាន់ពីបទឆបោក និងការកេងបន្លំ។ BTS គឺជាក្រុមតន្ត្រីបុរសដ៏ល្បីល្បាញរបស់កូរ៉េខាងត្បូង។ ករណីទាំងនេះពាក់ព័ន្ធនឹងការឆបោកសំបុត្រដែលភ្ជាប់ទៅនឹងការប្រគំតន្ត្រី BTS។ ការឆបោកដែលត្រូវបានរាយការណ៍ទាំងនេះបានប៉ះពាល់ដល់ជនរងគ្រោះសរុបចំនួន ១១៨ នាក់។",
+      "brief_en": "The Greater Jakarta Police are investigating three reports of alleged fraud and embezzlement. BTS is a well-known South Korean boy band. The cases involve ticket scams linked to a BTS concert. The reported scams have affected a total of 118 victims.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "concert ticket",
+      "photo_tried": 5,
+      "published": "2026-12-28T07:49:23+00:00",
+      "merged": [
+        "408cc07b12"
+      ],
+      "updated": "2026-12-30T13:40:27+00:00"
     },
     {
       "key": "6f3725e880",
@@ -1226,12 +1278,9 @@
       "title": "Seoul Police Repatriate 272 Overseas Fugitives",
       "outlets": 4,
       "topics": [
-        "invest",
-        "useful"
+        "invest"
       ],
-      "countries": [
-        "philippines"
-      ],
+      "countries": [],
       "official": false,
       "latest": "2026-12-30T03:54:35+00:00",
       "first": "2026-12-30T03:54:35+00:00",
@@ -1242,6 +1291,11 @@
           "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOMHJBekdGLXFhU2FYVHV6MjVtVDdMNHVvT1l6UVROSFlnM2Q2QWdudGQ3eUE3cDBEekxjUURrX2FTbHJJcWsyZ1QwRVdWMUxaZndJRVdzdHpfRnk2SU56ajFYQnJNNE8zMHIydlN5aE1UREdtUFhsOXYxcC1kNno3Wm9nWnJLVDNX?oc=5"
         },
         {
+          "source": "아시아경제",
+          "title": "Seoul Metropolitan Police Agency Steps Up 'Tracking' of Suspects Hiding Abroad... Repatriates 272 to South Korea This Year",
+          "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5yMzZzYU0xZ0ZuaTRhRk5OZ3piZjdQcUFOcUs0dHhJNDVUQkEyRGZKbFNFb2t4b2hoZkhOU1hlZU1JY1B1R3hrUlhqb2gxXzZ3alAxeVdHSFR0b1RGQUxVZndrTHU?oc=5"
+        },
+        {
           "source": "Seoul Economic Daily",
           "title": "Seoul Police Repatriate Fugitive in 10 Billion Won Philippine Scam",
           "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOR2RxVUxOa0FQcXRTR1JOc3pYUFlMYnNIV1U3RFAxY09aNFF5Q2l6TVRrWjdfc2VsMjk3SUcycjFtLTNSdkFFb3NSbUNUX25NRGYtVHYwRzRJOTgwajQ4X1ZoZGVBUzNQYV83azZXdEF4d3VGekJsYk1qMzVHZjQybGdxQ0xCcHd5aEQtX3h4ajBUQ3ExR2pB?oc=5"
@@ -1250,16 +1304,11 @@
           "source": "SBS 뉴스",
           "title": "No Place to Hide: Seoul Metropolitan Police Agency Helps Repatriate 272 Fugitives",
           "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE41TWZFbVdGOFgwVFBIdDlhaV9sWXFDY1ZQcTZ2eTRmV0RVM0lsZzBOU3pqVUxHckNRbEZCNVZOSHdKcDZ5dGJNNm1IQXdteDFrZ3hqMnhvLXgyV0lMdW9UaU5lenNhNUNGLU1TTVNB0gFmQVVfeXFMTXlXVEVkekRxb0dGbmhRQjRaTEZjeUdSendaSTNSSzNUOTBvT2VYQm9fcks0a1dydDR3XzZEY25EM3lUUFVyUFZnNGlITnE4aXI5cHZrTXhpdFdYYjQtQV94Qk5sMVd3?oc=5"
-        },
-        {
-          "source": "아시아경제",
-          "title": "Seoul Metropolitan Police Agency Steps Up 'Tracking' of Suspects Hiding Abroad... Repatriates 272 to South Korea This Year",
-          "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9zZ0VVd1cyUzBKempqdVZvY21tSGhRQUEyMVdVSTQ4T1BBckZYQS1la2RpT2JrSVp0OGRRWFNPa0xxWk1jWVRLWWlJdU1POTc4czNKSzlVSE1fSEpIdVp1MmZVQ1dfMmVvRVdxVkNhWHpmZ290TTRfQw?oc=5"
         }
       ],
       "media": [],
       "region": "asia",
-      "global": false,
+      "global": true,
       "merged": [
         "71edf52c9a"
       ],
@@ -3202,55 +3251,6 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-27T07:48:50+00:00"
-    },
-    {
-      "key": "ef57077b70",
-      "lang": "en",
-      "title": "Police probe BTS-linked ticket scams involving 118 victims",
-      "outlets": 2,
-      "topics": [
-        "useful"
-      ],
-      "countries": [
-        "indonesia"
-      ],
-      "official": false,
-      "latest": "2026-12-30T13:40:27+00:00",
-      "first": "2026-12-27T09:56:32+00:00",
-      "refs": [
-        {
-          "source": "Antara",
-          "title": "Police probe BTS-linked ticket scams involving 118 victims",
-          "link": "https://en.antaranews.com/news/451592/police-probe-bts-linked-ticket-scams-involving-118-victims",
-          "snip": "Greater Jakarta Police are investigating three reports of alleged fraud and embezzlement involving BTS concert ticket ..."
-        },
-        {
-          "source": "Borneo Bulletin",
-          "title": "Six detained in Indonesia over MYR750K BTS ticket scam",
-          "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1HM3ZpRC1ORlk2dnRjRkhEZVNwNUVEZTBneFhKdEctNlNHRXcycXhDb3ZHaGJMOXlNWS11Y2sxMjFyeUJRWU9pczVPQ0VzVzIwRVg3UnBmOU9xeXlKc0E?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "single": true,
-      "critical": true,
-      "global": false,
-      "bg_km": "BTS គឺជាក្រុមតន្ត្រីបុរសដ៏ល្បីល្បាញរបស់កូរ៉េខាងត្បូង។",
-      "bg_en": "BTS is a well-known South Korean boy band.",
-      "title_km": "នគរបាលឥណ្ឌូណេស៊ីស៊ើបអង្កេតការឆបោកសំបុត្រប្រគំតន្ត្រី BTS ដែលមានជនរងគ្រោះ ១១៨ នាក់",
-      "title_en": "Indonesian Police Investigate BTS Ticket Scams Involving 118 Victims",
-      "brief_km": "នគរបាល Greater Jakarta កំពុងធ្វើការស៊ើបអង្កេតលើរបាយការណ៍ចំនួន ៣ ពាក់ព័ន្ធនឹងការចោទប្រកាន់ពីបទឆបោក និងការកេងបន្លំ។ BTS គឺជាក្រុមតន្ត្រីបុរសដ៏ល្បីល្បាញរបស់កូរ៉េខាងត្បូង។ ករណីទាំងនេះពាក់ព័ន្ធនឹងការឆបោកសំបុត្រដែលភ្ជាប់ទៅនឹងការប្រគំតន្ត្រី BTS។ ការឆបោកដែលត្រូវបានរាយការណ៍ទាំងនេះបានប៉ះពាល់ដល់ជនរងគ្រោះសរុបចំនួន ១១៨ នាក់។",
-      "brief_en": "The Greater Jakarta Police are investigating three reports of alleged fraud and embezzlement. BTS is a well-known South Korean boy band. The cases involve ticket scams linked to a BTS concert. The reported scams have affected a total of 118 victims.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "concert ticket",
-      "photo_tried": 5,
-      "published": "2026-12-28T07:49:23+00:00",
-      "merged": [
-        "408cc07b12"
-      ],
-      "updated": "2026-12-30T13:40:27+00:00"
     },
     {
       "key": "e5f5cfc79e",
@@ -9591,155 +9591,7 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-17T11:48:46+00:00"
-    },
-    {
-      "key": "255229cbbd",
-      "lang": "en",
-      "title": "Southeast Asia Stocks Set for Bear Market on Chip Curbs, Dollar",
-      "outlets": 5,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "asean"
-      ],
-      "official": false,
-      "latest": "2026-12-17T09:57:58+00:00",
-      "first": "2026-12-17T05:44:18+00:00",
-      "refs": [
-        {
-          "source": "Bloomberg",
-          "title": "Southeast Asia Stocks Set for Bear Market on Chip Curbs, Dollar",
-          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPWkliakJJWFZXWFlBeFhRUkt5U0ZsSjlVVmRmeEw1QzZVdlBhWW43OHMyamdWNFdQNkxhcnJwMXNnVjFmYkZWMC14Q0VpV2pzb18yTTEycW13aXYtb1ZIQVFDWW1yWk9zMmI4RzFDZE5oMXc2eG9Zc085S1d3dHFnVXNLOTZYVDlXNEQ2Z2pIYU5rMFB5S2VlcUI2TkhubGJjdjhWSUI0YWRPUlMwVXBmRlB1Yw?oc=5"
-        },
-        {
-          "source": "KLSE Screener",
-          "title": "Southeast Asian stocks set for bear market on chip curbs, dollar",
-          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQM0VsQWJOc3pFb0swVlJ1U1l0RThtMlVtMURuMDktYnQ2WlFaR3JJQ3JtcEc0bFZFWnhXU09QWFFVN3hQaVpmcWh1ekMtUUctd21qYkUtZ3FfMzNEaXZ5N1EzQXRQNmw3bGhtN0cyQXF6ZVZZTEEzT3doVDZNSzZmRGFRUnNKLVZLblhCNWpOa1dqaTFHTGZjQk1lc0RsZjI1aHJodzhla0JhYllWNmpiSjRxOA?oc=5"
-        },
-        {
-          "source": "Bloomberg.com",
-          "title": "Southeast Asia Stocks Set for Bear Market on Chip Curbs, Dollar",
-          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPWkliakJJWFZXWFlBeFhRUkt5U0ZsSjlVVmRmeEw1QzZVdlBhWW43OHMyamdWNFdQNkxhcnJwMXNnVjFmYkZWMC14Q0VpV2pzb18yTTEycW13aXYtb1ZIQVFDWW1yWk9zMmI4RzFDZE5oMXc2eG9Zc085S1d3dHFnVXNLOTZYVDlXNEQ2Z2pIYU5rMFB5S2VlcUI2TkhubGJjdjhWSUI0YWRPUlMwVXBmRlB1Yw?oc=5"
-        },
-        {
-          "source": "NAI500",
-          "title": "Asean Stocks Slip Into Bear Market as Dollar Bites",
-          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQOVpOM3ZxU0pzXzgwSlVJMERvX184bFEtbTVxQlJwREZvT1E5Yk9VN1NUa1JPY3Rjb1h1VHhpNzVjMllqek8tRE9DelVDUW1LY1N4TEx1cHdOeDU3elVnM1VUMVlXQ0h2LWJiTjlMSDdrWkxPaXQ3STZvWDMxcmZYeG1VYkd3OU0tLURF?oc=5"
-        },
-        {
-          "source": "联合早报",
-          "title": "ASEAN stocks on brink of bear market as stronger US dollar and chip export curbs take toll",
-          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPa0dHbVdSa0ZmQVgweHVlUzN6X1JEQjBHVmxoRHEzaUhLaW00UnRRQzFUdDk3aHVnZEE0MmVrRGNxRW9pVnk5NXF2bl9XRkZYLVlvMHN4MkU3VUxTTUVabGtvT24zTll2SHU5eWMwbWQ5cm5fdTdJcmI2ekVxT0dlNGJkemh2VzlhZFFKQVdLUWZvbkQ5SFZ6RUswcUlFcmRVTW00SzYyQjBJbE45Y0FxdXIwbkZGSXRhUVRtel8tbWFaZw?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "merged": [
-        "551d16527e",
-        "7c92ab3d26"
-      ],
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1560221328-12fe60f83ab8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8M3x8c3RvY2slMjBtYXJrZXQlMjBib2FyZHxlbnwxfDB8fHwxNzk3MDYyMTg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/close-up-photo-of-monitor-displaying-graph-Wb63zqJ5gnE?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Nicholas Cappello",
-        "author_page": "https://unsplash.com/@bash__profile?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "close-up photo of monitor displaying graph",
-        "kind": "topic",
-        "words": "stock market board",
-        "v": 5
-      },
-      "photo_words": "stock market board",
-      "photo_tried": 5,
-      "title_km": "ភាគហ៊ុននៅអាស៊ីអាគ្នេយ៍ខិតជិតដល់ទីផ្សារធ្លាក់ចុះ ដោយសារប្រាក់ដុល្លារអាមេរិកឡើងថ្លៃ និងការរឹតបន្តឹងការនាំចេញបន្ទះឈីប",
-      "title_en": "Southeast Asian Stocks Near Bear Market Due to Strong US Dollar and Chip Export Restrictions",
-      "brief_km": "ទីផ្សារភាគហ៊ុននៅតំបន់អាស៊ីអាគ្នេយ៍កំពុងខិតជិតដល់ទីផ្សារធ្លាក់ចុះ (bear market) ខណៈដែលតម្លៃភាគហ៊ុនជួបប្រទះការធ្លាក់ចុះ។ ទីផ្សារធ្លាក់ចុះ (bear market) គឺជាកំឡុងពេលដែលតម្លៃភាគហ៊ុននៅក្នុងទីផ្សារហិរញ្ញវត្ថុជួបប្រទះការធ្លាក់ចុះជាបន្តបន្ទាប់។ ការធ្លាក់ចុះនៃតម្លៃភាគហ៊ុននេះ ត្រូវបានរុញច្រានដោយការឡើងថ្លៃនៃប្រាក់ដុល្លារអាមេរិក។ ការរឹតបន្តឹងលើការនាំចេញបន្ទះឈីប ក៏កំពុងដាក់សម្ពាធបន្ថែមលើទីផ្សារភាគហ៊ុននៅក្នុងបណ្តាប្រទេសអាស៊ានផងដែរ។",
-      "brief_en": "Stock markets across Southeast Asia are approaching a bear market as share prices face downward pressure. A bear market is a financial period when stock market prices experience a prolonged decline. The decline in stock values is being driven by a strengthening US dollar. Restrictions on semiconductor chip exports are also placing additional pressure on equity markets in ASEAN countries.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-17T07:48:44+00:00"
-    },
-    {
-      "key": "271c6aa2b6",
-      "lang": "en",
-      "title": "Indonesia central bank hikes key interest rate anew to support rupiah",
-      "outlets": 8,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "indonesia"
-      ],
-      "official": false,
-      "latest": "2026-12-17T08:22:10+00:00",
-      "first": "2026-12-16T10:56:24+00:00",
-      "refs": [
-        {
-          "source": "ICIS",
-          "title": "Indonesia central bank hikes key interest rate anew to support rupiah",
-          "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNLVZrZ1htRm92OW1ubXFsdDdVc3dTM2ZoVmJUZXU4bWxOUmZnTmVxbm5TUTJlbERSZXo1QWpETER0azVNTjlOQlJPdVoyZWtNTXlNb2pMamZpYi1QbWZReEFaN1NZMnlXS2VjMEQwYVpYMk5RNWlFamZxaTVzMXRsNmdyamtoTnI1UWtUV1ZVeUZReHV1aGxScGMwS1JsOEVQYjk2Y3ZvYWN4TnA5T3BrT09rR0VKUmZyVnZidlBiM1MzMWMtVWFjbGhfVFFVZw?oc=5"
-        },
-        {
-          "source": "US News Money",
-          "title": "Indonesia Central Bank Hikes Rates Again to Defend Rupiah",
-          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPVHNpQm9vUE96S3EtYTJVWGVfRWYtVTlVdjNPbDlxamdzcS0zS3pva3FINUt6U012Q2ZhTTRCUnpVOGYzUG0telVaclFsYUJtNUpwSlB5UGhtU2RSWmp4QTAzdG5jOFBiN1otTHlUbkE3OGZGQklSRnVDRzctMFhuZ0JtbFR2WUU5MDFLVlZWRTFLZHAwWHdzeEhHVW80SW8xbXduNE5XdmpsYlJmU2tCR2wybVhVMFQydVE?oc=5"
-        },
-        {
-          "source": "The Business Times",
-          "title": "Indonesia’s central bank hikes rates again to defend rupiah",
-          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNT1dBblRqVnpKbmlxRnFCa1BpSEdKV0lHY1RqRTdhZHhOM2o5M2ZQMFEtYmVHaXRiUkN0Q1ZsYnFwdzhPeWh1TXZUQjFwdndPSE1uZWZTY1YxMFVmNGFocTZKTWNOWnA0VFNiMktHSFA5c2hTbV9HVld1eWdINDFQVlBYNTY5Xy1SQU53T0ZTS3BwYVd4MXZoNG0weGNTRkxZd2hWWHR6SElJbTR1?oc=5"
-        },
-        {
-          "source": "TradingView",
-          "title": "Indonesia Central Bank Hikes Rates Again to Defend Rupiah",
-          "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9PcktMSWZfVWEtN1RGeW9oTzFubk1sVm82cUhkOUZiMmVneTR0X3NsUTVhenpyWTl4SkVtbnFQYW5yTW9tMng2RWcyM3lmYXIyRDg1MmVvVWZZOWI2emlSMi1RcDlKa2c?oc=5",
-          "weak": true
-        },
-        {
-          "source": "The Lufkin Daily News",
-          "title": "Indonesia central bank hikes rates again to defend rupiah",
-          "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPQTBFbTJMSG1fRUM1dWN6SmllVlJqaldPcmQxUVg2dXl6bEFsMGU2RjZQU3FDUHdrVXZJaV9pd1ctQlNKX2pNZGpFYjNkS1ZfVG9IdFdfNnFKNVVPaVlGMnlPMDd0YXpFSVRZazYwbldVS3dZQmtoTU9XUUdRVnFnVmppNkd4RkV6Ul9Ya2Vmclk4cFh6c2I2ekFOOUhLWkx4OGNReU1TT1BIUUJyaklHVVJiVUlvYk51T0pFZWUycTRjRzhpdFR5TGd2bk1SOUZVZHYwUGRpRUppOXA0XzNLVnJ2R0RjbmpiWU5WLXFn?oc=5"
-        },
-        {
-          "source": "Reuters",
-          "title": "Indonesia central bank surprises with rate hike to defend 'too cheap' rupiah",
-          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPNUl2UWYtQVdHVG9DWGxWMC1HVl94OG0wenpiVWNjT1JzX3c3Wi1ROXhKWHFITmZIcWwxbFRIVjhldG93OENNeWdfWUpWaVZOeWIwLWhBZWVlekZQVE10T1JEV3lmdWN2VjNpTGxEWnd4cF9fNTZabFpLUkNHUDkxSVptcEZhY1NQQUZYOWo5QXdSeXRoTWg1VlJqRTAxR2dIZnZNRU52a0d3RGhRLTlv?oc=5"
-        },
-        {
-          "source": "Yahoo Finance",
-          "title": "Indonesia central bank hikes rates again to support rupiah",
-          "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQT2lzVkhxZzdMdVI5Wm5FSGpJSFR4RDh4MjZPWVZJdFJsLWU0SUZraXBHS0FGRzRUSUF1ZDBuU3haLW5oWGU5UEZIMXdzNzd6NkZWWE9ESHA2RW1RZjJHejdzenJWOTNBNHRicE1lWlhreUViVlBqUnpralVWU3RaRXRCQUtDdUM2ck1xbHVGWDd6aXRnVDJ3Z0hjZmxQZGMt?oc=5",
-          "weak": true
-        },
-        {
-          "source": "Bellingham Herald",
-          "title": "Indonesia central bank surprises with rate hike to defend 'too cheap' rupiah",
-          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPYnU0VzFiTVVwVWlWRVlZc0UxUUE5Y0tpRm93Rmo0SjVwZWZqeEpkVFRoejJUeHdTaFFKZjVIV0plNHpYYXpNVWx6SjVjN2cxMGtLdmg4RDE4RERVVkZjVWFsNWdrb2lpR1RZMy00QUFMRFFLVWkxNVZyNkU3UUdDWHJ5b0JfVGFa?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "photo_words": "none",
-      "photo_tried": 5,
-      "title_km": "ធនាគារកណ្តាលឥណ្ឌូណេស៊ីដំឡើងអត្រាការប្រាក់ម្តងទៀតដើម្បីការពារប្រាក់រូពី",
-      "title_en": "Indonesia Central Bank Hikes Interest Rates Again to Defend Rupiah",
-      "brief_km": "ធនាគារកណ្តាលឥណ្ឌូណេស៊ីបានដំឡើងអត្រាការប្រាក់គោលសារជាថ្មី ដើម្បីគាំទ្រ និងការពាររូបិយវត្ថុជាតិ គឺប្រាក់រូពី។ ការដំឡើងអត្រាការប្រាក់នេះត្រូវបានធ្វើឡើងគួរឱ្យភ្ញាក់ផ្អើល ដើម្បីការពារប្រាក់រូពីដែលត្រូវបានរៀបរាប់ថា «ថោកពេក»។ ប្រទេសឥណ្ឌូណេស៊ីគឺជាសមាជិក អាស៊ាន ដូច្នេះការផ្លាស់ប្តូរនយោបាយរូបិយវត្ថុរបស់ប្រទេសនេះអាចប៉ះពាល់ដល់ស្ថិរភាពហិរញ្ញវត្ថុ និងពាណិជ្ជកម្មនៅទូទាំងតំបន់អាស៊ីអាគ្នេយ៍។",
-      "brief_en": "Indonesia's central bank has raised its key interest rate again to defend and support the country's currency, the rupiah. The rate hike came as a surprise move to protect the rupiah, which was described as being too cheap. Indonesia is an ASEAN member, so shifts in its monetary policy can affect financial stability and trade across Southeast Asia.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-16T11:48:53+00:00",
-      "merged": [
-        "931e437c16"
-      ],
-      "updated": "2026-12-17T08:22:10+00:00"
     }
   ],
-  "new": 7
+  "new": 0
 }
