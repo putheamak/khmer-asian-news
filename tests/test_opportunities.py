@@ -38,6 +38,7 @@ def test_a_new_call_waits_for_mak():
     first = {"opp-unops-umci3-2027", "opp-us-cpaig-2027", "opp-viethope-lmna-2027", "opp-fid-open", "opp-us-susi-2027", "opp-us-ugrad-2027",
              "opp-jds-2027", "opp-hungary-2027", "opp-cks-fellowship-2027", "opp-australia-awards-2028"}      # 29 Dec 2026, 21:29
     first |= {"opp-riverpreneur-2027", "opp-jds-phd-2027"}      # 30 Dec 2026: Mak checked both official pages and said "publish now"
+    first |= {"opp-modra-cohort3-2027", "opp-easia-agri-2027"}      # 31 Dec 2026: Mak sent screenshots of both official pages and said to post them
     assert {p["id"] for p in D["items"] if "public" in p} <= first
 
 

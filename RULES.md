@@ -1966,6 +1966,7 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
   Never add `public: true` to a new entry (a test stops it). Editing a waiting call does not publish it. What he hides stays hidden for readers.
 - `/opportunities.json` can be read by its address, so nothing secret goes in it. `/api/opps` gives readers only approved and hidden marks.
 - 30 Dec (Mak, in chat, after checking the official pages): "publish now" for Riverpreneur and the JDS doctoral call. Only these two got `public`, and the test names them. Every other new call still waits.
+- 31 Dec (Mak, in chat, with screenshots of the official pages): "move on live now" for MODRA cohort 3 and "ok to post" for e-ASIA Agriculture. Only these two got `public`. e-ASIA closes on the card on 1 March (first application to MISTI, required), not 31 March.
 - 30 Dec (Mak): whenever a call does not name Cambodia, its card says so and tells readers to ask the organisers before applying. The exact words are in `OPPORTUNITIES-DAILY.md`.
 - 30 Dec (Mak: "move it to the main page as it is almost closed"): the main-page box shows the 4 calls closing first (it was 3), so The Earth Prize is seen next to Learning Planet.
 - 30 Dec (Mak: "once the deadline past the post shall be hide too. No need to save on the database"; he agreed to the plan): a call hides itself at its closing time; the next daily run
