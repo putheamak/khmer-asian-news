@@ -27,6 +27,10 @@ with sync_playwright() as p:
                 except Exception as x: print(tag, "open failed", str(x)[:150]); continue
                 g.wait_for_timeout(5000)
                 print(tag, n, "posts", g.locator("#col .post").count(), "buttons", g.locator("#bottom .ni").count(), "HL", g.evaluate("typeof HL"), "wide", g.evaluate("[document.documentElement.scrollWidth,innerWidth]"))
+            if g.locator("#nybox").count():      # New Year scene, until 3 Jan 2027
+                print(tag, "NEWYEAR", g.inner_text("#nybox").replace("\n", " "))
+                for n in ("fire", "wish", "lotus"): g.locator(f"#nybox [data-n={n}]").tap(timeout=5000)
+                g.wait_for_timeout(900)
             t = f"{dev.replace(' ', '')}{'-ed' if ed else ''}"
             g.screenshot(path=f"shots/{t}-home.png")
             for v in ("talk", "watch", "bayon"):
