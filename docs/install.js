@@ -20,6 +20,7 @@
    cr:"If you see “Open in app” in the bar above, Taprom is already on this computer: click it to open.\nIf not: ⋮ → “Cast, save, and share” → “Install page as app…”",ed:"If Taprom is already on this computer, open it from Start or the desktop.\nIf not: ⋯ → “More tools” → “Apps” → “Install this site as an app”",cra:"If Taprom is already on your home screen, open it there.\nIf not: ⋮ → “Add to Home screen” → “Install”",
    inapp:"This app cannot install it. Tap ⋯ or ⋮ in the top corner, choose “Open in browser”, then press Install again",ok:"Installed ✅ Open “Taprom” from your screen"}};
  const L=()=>T[D.documentElement.lang==="en"?"en":"km"];
+ let NYW=0;
  const css=`.insb{position:fixed;z-index:480;right:16px;bottom:16px;width:min(400px,calc(100vw - 24px));box-sizing:border-box;background:#0d1a4d;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:16px;box-shadow:0 12px 40px rgba(5,12,45,.38);font-family:"Kantumruy Pro",sans-serif;display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:4px 12px;align-items:start;animation:insb .28s ease-out}
  .insb img{width:52px;height:52px;border-radius:13px;display:block}.insb b{font-size:16px;line-height:1.5;display:block}.insb p{margin:2px 0 0;font-size:14px;line-height:1.7;color:#d5dcf7;white-space:pre-line}
  .insb .ix{width:44px;height:44px;margin:-8px -8px 0 0;border:0;border-radius:50%;background:none;color:#d5dcf7;font-size:20px;cursor:pointer}.insb .ix:hover{background:rgba(255,255,255,.12)}
@@ -32,6 +33,7 @@
  function hide(keep){if(box){box.remove();box=null}if(!keep)mem(sessionStorage,"kan_inst_x","1")}
  function steps(){return inApp?"inapp":iosDev?"ios":macSafari?"mac":ff?(android?"ffa":"ffd"):null}
  function show(){if(box||closed()||!D.body)return;if(W.Orders&&W.Orders.open())return;   // a waiting order is more important than this message (24 Dec 22:23)
+  {const n=D.querySelector("#nybox"),r=n&&n.getBoundingClientRect();if(r&&r.bottom>60&&r.bottom>innerHeight-400&&NYW++<5){setTimeout(show,4000);return}}   // 31 Dec 2026: on small phones it covered the New Year icons: wait up to 20 s while they are on screen
   if(D.querySelector("dialog[open]")){setTimeout(show,4000);return}   // not over an open window
   const t=L(),s=D.createElement("style");s.textContent=css;box=D.createElement("section");box.className="insb"+(D.getElementById("fab")?" insb-pen":"");box.setAttribute("aria-label",t.h);
   box.innerHTML=`<img src="/icon-192.png" alt="" width="52" height="52"><div><b></b><p class="tx"></p></div><button type="button" class="ix">✕</button><button type="button" class="ib"></button>`;box.append(s);

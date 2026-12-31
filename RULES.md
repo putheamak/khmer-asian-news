@@ -2047,3 +2047,4 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Drawn in code, no pictures, no sound, nothing sent. Only this scene: the gold 2027 on the logo and the burst on Like were offered, not asked for. Khmer New Year (April) gets its own design.
 - Test: `tools/local/check_newyear.py`. After 3 January the code (`nyHTML`, `nyMount`, `nyClose`, `newyear.js`) can be removed.
 - Lesson: a block kept through redraws (`KEEPSEL`) must sit INSIDE another element; a direct child of the column is thrown away with the old page.
+- The install message waits up to 20 s while the scene is on screen of a small phone (it covered the three icons); it still comes at every visit (`docs/install.js`, NYW). `tools/phone_live.py` taps the icons on the live site.
