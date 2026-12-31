@@ -1,19 +1,29 @@
 {
-  "updated": "2026-12-31T11:49:08+00:00",
+  "updated": "2026-12-31T23:48:46+00:00",
   "stories": [
     {
       "key": "37b1eb4663",
       "lang": "en",
-      "title": "Trump hits refined copper imports with 15% tariff",
-      "outlets": 3,
+      "title": "Trump imposes 15pc import duty on refined copper from today",
+      "outlets": 5,
       "topics": [
         "economy"
       ],
       "countries": [],
       "official": false,
-      "latest": "2026-12-31T10:28:00+00:00",
+      "latest": "2026-12-31T21:05:13+00:00",
       "first": "2026-12-31T06:05:00+00:00",
       "refs": [
+        {
+          "source": "Borneo Bulletin",
+          "title": "Trump imposes 15pc import duty on refined copper from today",
+          "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1MRlpoLS1CdkpaZjlzV25KOFB2UlI0TVFZQ0o0bGFKLUdyZ1NSZnBJcGZTOGNhenBVa194ZWZnYTZ0T2p3cDBxQVUzcEVLQnVJOG9nTXJzUXlsb05QLVE?oc=5"
+        },
+        {
+          "source": "The Sun Malaysia",
+          "title": "Copper prices soar as Trump imposes new import tariff",
+          "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5LaWI1b1l6UzZBOFF1SDJEZWJJbjNxU3VZSHl3NzNCYTRNYlR0dW1SeVhRX0U4UURLZ2lnaGF1Rm12STJ3anZrcDVLYVZaemxLcVF4eFphYmxrMnhBTC1OaGllejFzdThDRXQtQ3NEelFhNEw4X1JoNXVhejJ6Zw?oc=5"
+        },
         {
           "source": "CNA Business",
           "title": "Trump hits refined copper imports with 15% tariff",
@@ -35,7 +45,8 @@
       "region": "western",
       "global": true,
       "merged": [
-        "63d5e6a93a"
+        "63d5e6a93a",
+        "fb0813953d"
       ],
       "photo": {
         "src": "https://images.unsplash.com/photo-1707409464255-e78eb873298a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NHx8Y29wcGVyJTIwbWV0YWx8ZW58MXwwfHx8MTc5ODcwNDU2OHww&ixlib=rb-4.1.0&q=80&w=1080",
@@ -60,6 +71,84 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-31T07:49:03+00:00"
+    },
+    {
+      "key": "a7b387e86d",
+      "lang": "en",
+      "title": "Noida Airport Eyes Middle East and Southeast Asia for International Flights",
+      "outlets": 6,
+      "topics": [
+        "economy",
+        "travel"
+      ],
+      "countries": [
+        "asean"
+      ],
+      "official": false,
+      "latest": "2026-12-31T14:24:01+00:00",
+      "first": "2026-12-30T18:27:45+00:00",
+      "refs": [
+        {
+          "source": "The 420.in",
+          "title": "Noida Airport Eyes Middle East and Southeast Asia for International Flights",
+          "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9JbndLWkhPMGFtN3hJVXktZmZUOXZfRjNXOXIyaXBWay1JbllscV9YUEFtRndPQUNFVzUwRk1FTVRQdFJBOEhoT2RudEc3S0RCaVNlb1djLXVMSmNNRl9TVkJwS3haM0ZmejVQZFBxakpXd0R4TFFJcjVzUmk?oc=5"
+        },
+        {
+          "source": "Aviation A2Z",
+          "title": "Noida Airport Eyes Overseas Airlines for 2027 Launch, Middle East and Southeast Asia in Focus",
+          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQMUNVS2VFb205bmNQZmR2ZFY4MFVSWFpvNXNPU2J4cTR4NU5rY3JQX3NVbzJqUUpoalV4Z2tURHluNzExZDdvZE1qSkR6QkstbGIzc2IxdHRqODRZN2s3c0d6Y1lEcGZUbnpRbEZtMXhXVVZ2UXFZVXhUWU9kb0drT0VwOEZmSUdqQVdDbGNiWmVlLUNLNENaU1lFOHJQOWM?oc=5"
+        },
+        {
+          "source": "Urban Acres",
+          "title": "Noida International Airport targets overseas flights in 2027",
+          "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE81WDJsZi1BX2NBVXIzbGFxeEpDREpEbHpmdzVCdThwSW9KYkl4LW1TUDYxaThOUHEyWUNVQXhlbF9aTUdEbVFuNkRoOURSRWZlYzBpQ21XdlpHaWJfLUh6NUI0UDVQUGYyZDVwVTJmbVE4VUVmVFQ3Y3RB?oc=5"
+        },
+        {
+          "source": "NewsBytes",
+          "title": "Noida Airport to launch 1st international flights in early 2027",
+          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPTkVURmlURV92RldiM2JkVHR1OVdHUTVRLWY4SEVheFdHcEtLeDQ0UXR2Qm1YWWRiUjZSUkFwSmRSLUJwZ2FiSWNWalBYUUFRSmpybzZwQ0NjXzhfLUtfTklrQkdqS1dBMlpZSk5iSEd4ZmE5MldaaUJnLXYtVTgyWnlnY0ZxcUgzR19WcnVDNk1MTHhRd0I0a1N3LTBuMEVFSHVNOTVDV21CMWpa?oc=5"
+        },
+        {
+          "source": "Livemint",
+          "title": "Noida airport’s next big move: International flights by early 2027; which regions are in focus?",
+          "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPMWVvN3oyOWJoTTZ3aEtZSllrZWZhNE1iZE4wcmUzZVAyVU1qT0VHbnNxeXpINndQNVVYeEVCTDA0N0pMQVNVMWp2N0RxUEhkMF8zbFF5TENTN25oVEY2ZTQ0MlE5Y1NoMHBJM29CREhkeVhuc3c5RjZ6a2hfVXZvT3V4dm1Ga3Vzd3VVd3JFUUZJWUpKYTRhZ041U1hqd2RjdEVCalVZQmZkSzF2dGR6a1FqR3E5SzNYRDRQWnVJZlgyOHYzbDhjR1J0aDJ6cVNUU3JldDN0bzdhN1NVdkNVMlhlQkNpMTA1OXJsZ0dOTkpWdmfSAfgBQVVfeXFMUG5VVWMySkh6Ty1zYVBSS0NZdVYtV1U3Z3Q1MVlqRDdwUW5WX3dTR2tXTGRQWVVFUDlGdkJDQXBmMkxKVWlRWTJVN05wX0w1N3RxZ2V2a19OUF8yV3pWcWNfQVMtSHFKV0l2Y1g2Sk1uQVlNak9CNkk2UnpycHhkNjI4dDN6c20xcTlGMXlZa1YtZ2U4LUdvZE1PMFJfbXgtUjFOTkhhNFl2aE55c0EzbURPMjBoTDdtNERQelNtSUNONUxMZkpiZ3ZybzJPQkZPRzhOMldUTjVBaGR2ZEFVVzZPQWlhMEtLQm1Xd3d3M1dCTnR0YkJuUzg?oc=5"
+        },
+        {
+          "source": "ET TravelWorld",
+          "title": "Noida International Airport eyes international flights in Q1 2027, bets on long-term aviation demand despite..",
+          "link": "https://news.google.com/rss/articles/CBMitAJBVV95cUxOMW04WW11ZFhtWnE5bGJCaFZ2ZkdxVklBd05SQXVSR1BhSlQtRE5ranNCMDhRMDZCczlSZVowTjBUUGtuWU9KYkhhdGVYVTk2VG01U2JzUXJjUE5nY0c5UzR3WDNTdkk1ZHNWZDJXOENNZU9mUEIyRU4xMDhpMVpVbDJrV0d2ektmTDFzcW9zRFJwRzk2OFROckp1bmJvWWN3RVp0eTZGY3E0b0dMTnB1VUlhM2xHcU92YjNOUm13bjk1cklfYU0wbmxwR0tYTUxxWXA1VkRoZ2NpZFprcVZVTG5QMjRGNzJYOEdyTnJsU3FzaFpEOXJsbDZBNDZOdkFwcS1uRVVuRTViWTJmYW01YUZCaUpIYWFVUkg5LThtRFplMTV1YVZEck5GSlM2NUZXWVBNOdIBtAJBVV95cUxOMW04WW11ZFhtWnE5bGJCaFZ2ZkdxVklBd05SQXVSR1BhSlQtRE5ranNCMDhRMDZCczlSZVowTjBUUGtuWU9KYkhhdGVYVTk2VG01U2JzUXJjUE5nY0c5UzR3WDNTdkk1ZHNWZDJXOENNZU9mUEIyRU4xMDhpMVpVbDJrV0d2ektmTDFzcW9zRFJwRzk2OFROckp1bmJvWWN3RVp0eTZGY3E0b0dMTnB1VUlhM2xHcU92YjNOUm13bjk1cklfYU0wbmxwR0tYTUxxWXA1VkRoZ2NpZFprcVZVTG5QMjRGNzJYOEdyTnJsU3FzaFpEOXJsbDZBNDZOdkFwcS1uRVVuRTViWTJmYW01YUZCaUpIYWFVUkg5LThtRFplMTV1YVZEck5GSlM2NUZXWVBNOQ?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "merged": [
+        "3c835816f3",
+        "5a3c4cd45b"
+      ],
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1750259051416-358589f5409c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Nnx8YWlycG9ydCUyMHBsYW5lJTIwdGVybWluYWx8ZW58MXwwfHx8MTc5ODY3NTc4Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/airport-terminal-with-a-plane-taking-off-RbifWZK_3sw?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Kaden Taylor",
+        "author_page": "https://unsplash.com/@kaden_t?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "Airport terminal with a plane taking off",
+        "kind": "topic",
+        "words": "airport plane terminal",
+        "v": 5
+      },
+      "photo_words": "airport plane terminal",
+      "photo_tried": 5,
+      "title_km": "អាកាសយានដ្ឋានអន្តរជាតិ Noida គ្រោងចាប់ផ្តើមជើងហោះហើរអន្តរជាតិដំបូងនៅដើមឆ្នាំ ២០២៧",
+      "title_en": "Noida International Airport Plans First International Flights by Early 2027",
+      "brief_km": "អាកាសយានដ្ឋានអន្តរជាតិ Noida (អាកាសយានដ្ឋាននៅក្នុងប្រទេសឥណ្ឌា) គ្រោងនឹងចាប់ផ្តើមជើងហោះហើរអន្តរជាតិដំបូងបង្អស់របស់ខ្លួននៅដើមឆ្នាំ ២០២៧ ឬនៅក្នុងត្រីមាសទី១ នៃឆ្នាំ ២០២៧។ ការបើកផ្លូវហោះហើរអន្តរជាតិនេះ ត្រូវបានចាត់ទុកថាជាជំហានដ៏ធំបន្ទាប់ក្នុងការពង្រីកប្រតិបត្តិការរបស់អាកាសយានដ្ឋាន។ អាកាសយានដ្ឋាននេះកំពុងពឹងផ្អែកលើតម្រូវការអាកាសចរណ៍រយៈពេលវែង ដើម្បីគាំទ្រដល់ការរីកចម្រើនរបស់ខ្លួន។",
+      "brief_en": "Noida International Airport (an airport in India) plans to launch its first international flights by early 2027, or in the first quarter of 2027. The launch of international routes is described as the airport's next major step in expanding its operations. The airport is relying on long-term aviation demand to support its growth.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-30T23:48:51+00:00"
     },
     {
       "key": "c9fe381fe1",
@@ -379,8 +468,7 @@
       "title": "Singapore’s economy beats expectations for third year, says PM Wong; Budget 2027 to give more support to households",
       "outlets": 7,
       "topics": [
-        "economy",
-        "invest"
+        "economy"
       ],
       "countries": [
         "singapore"
@@ -400,19 +488,19 @@
           "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQOTdDalBzanBTS19tcU5aZDlBc2c4SWJDX2IzWWdhcTcwV28yV2d0QjFBTjhEZFM2akxkeDlZOTViblpHNk5mTU56QXh1eEhzS3c3MmVFU2J3MWZKYldQaGNuZ3RZakFPblJYMF9lMUZOYlRmMzN2X25YZjJQb1owS3NsWVlOMlJWZjFMcG5CZ002MmVXVlo2VW55QUpyNjNubGwwM1VmVmxxXzM4dG1hMkpPek1tX3haZ2I4dTFmSVJNdVdVOG5HQmZn?oc=5"
         },
         {
-          "source": "Goody Feed",
-          "title": "Budget 2027 to Provide Additional Support for Singapore Households & Businesses: PM Wong",
-          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNX0ZVZjRJZ2tpcUQ0Q0xLRDM2djVvRTA4czVKdEtUR1BiaGN4Wm15bXVmUGhtNGlXTFhwaWFLbTU0NG5VV0lsUE5oMEhRQVZOenFSU0VVVUNUd1dKRGVIY3JydzEwd051NEt2eHNPNlVpTko2VmNlU2Znd3FpYjBONzJ6ZlpBb0JVamR4MTVuMXRDQm9WSXFoZ2ItUjZseHVUVml1emFnQlRpRnFI?oc=5"
-        },
-        {
           "source": "The Straits Times",
           "title": "Households, businesses to get additional support at Budget 2027: PM Wong",
-          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxON0FaYnZhb2U3REtjVjV0MElEbDBVNjVoNXN0NndMZEx5OUFrdk1WRENtNHJ6c0FNYzFhbE1ydThzWW1qWXRXTFZXNV9rWWhLUUhhUmprX1ZMdUdILVVuYmlOUXhzWm9WZ1ZvQ00zRHoxNzJ6MWVKa3ZJNmxOcS1CbUhWWnZXWUdkOE1pRTVFRVVjRmZMQld3cWtGU3h6NVZnaHRONnQ2MExPNjl3S0ZJdHhBMkk5WWZlNEE?oc=5"
+          "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxObnB0YXRoNU53MXNIOGdzNjdCMHF2V1lIRHVRNzdiSDZseF9BRmducmRfNGVrLXBLbDVnc0cyZHgtSnpyZUR4bGlCNEhkX1FuN0Zjb1BJdUo1U2pDQno3VUE3QkhLcV9PNlBHcmd5cGpOejFMZFdHN1VWQ29WR21SY19Lelc5UnEyWXFYN2g2N0pDZy1rWkwxZVNpQkFxV0E4Wmw0V2JCWWZpNVByTzhLY3pvMmxKNUZSazUzMWEyVGQwTHR5Q2dDMGlDTjgtNFJNMlg3RGdR?oc=5"
         },
         {
           "source": "联合早报",
           "title": "PM Wong: Budget to offer more support as Singapore economy beats expectations for third straight year",
           "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQa3gta2ZvWG1WZUhCQ2dUd284NkxLbzNKQU5PT014QnE4TnpWYUR2ODl5emRFQ1k3WU82OXAxSlRqdnZwaWFoTlFYMW5fdkNRVWxWd2g5TXNSbnZSZ19KZTJRQXdVRld0ZjM1anliRmFTTHBfVEV2ZVBkNVVTblNaMTRDdGxrT2laY1Q0TWRRYWczdnhQclV5bnJnMU9fRGwyekYwYXhnbVVpWkdEbEZVRUNFbzgxOVFlR19zU3VQTWtDWk5GdkluMXJmU29RNFU?oc=5"
+        },
+        {
+          "source": "Goody Feed",
+          "title": "Budget 2027 to Provide Additional Support for Singapore Households & Businesses: PM Wong",
+          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNX0ZVZjRJZ2tpcUQ0Q0xLRDM2djVvRTA4czVKdEtUR1BiaGN4Wm15bXVmUGhtNGlXTFhwaWFLbTU0NG5VV0lsUE5oMEhRQVZOenFSU0VVVUNUd1dKRGVIY3JydzEwd051NEt2eHNPNlVpTko2VmNlU2Znd3FpYjBONzJ6ZlpBb0JVamR4MTVuMXRDQm9WSXFoZ2ItUjZseHVUVml1emFnQlRpRnFI?oc=5"
         },
         {
           "source": "AsiaOne.com",
@@ -628,128 +716,6 @@
       "published": "2026-12-31T07:49:03+00:00"
     },
     {
-      "key": "3d1631593d",
-      "lang": "en",
-      "title": "Indonesia says it does not re-export Nvidia chips",
-      "outlets": 5,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "indonesia"
-      ],
-      "official": false,
-      "latest": "2026-12-31T00:44:42+00:00",
-      "first": "2026-12-30T10:55:02+00:00",
-      "refs": [
-        {
-          "source": "ET Manufacturing",
-          "title": "Indonesia says it does not re-export Nvidia chips",
-          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPamV5M0c2T2dfcEJRTmc1eVc4YWlhajU3enFLWHd6bFJVMElHNHhrSDkzb1pUVXhRYmNzYzNka3FlSm93akkxWmtfU3JVSU1aeVpDOWhORUdUd1lyMFd0aXRsWE9PdUxsd09oajB5ekE2S2RlbmtFZExBbV9LWDNRMXYtWXdPeWdlV2s5aTkwa2F4U3N0Q2M3QWtjWXRsRE9LVzJsLXNyYnRLeXFBMHp1M3FDS2NZdHAxTGYzQ1JxX1DSAcYBQVVfeXFMUEZIdmV3aFp4eDhiQWVaZGtOdWhUSEExOFFLWUhTWWQ2cjlrUG5wSXFUc0Uwc3BGQ2UyRzExa3BDRHUzUEZSS0R5TU5WSV9vb3N0X0tZMXhjWVo3SDFtWWVpSkVIX3BkbkpoV2V1ZWIyY1dSZkx3UzA4MU5LWUVWSUdrSlFvek1vS055WG9TTjFHQWxIY09YeTJGRGE4aEpjUHhnRzNuQk1heVBLbno2QWhBMDBxbG9fWlZ1Ti1veEZuT3U5Z1dR?oc=5"
-        },
-        {
-          "source": "CNA Asia",
-          "title": "Indonesia says it does not re-export Nvidia chips",
-          "link": "https://www.channelnewsasia.com/asia/indonesia-says-does-not-re-export-nvidia-chips-6742836",
-          "snip": "Indonesia's chief economic minister also said that the country is preparing regulations governing the use of high-performance computing hardware in data centres."
-        },
-        {
-          "source": "Straits Times – Asia",
-          "title": "Indonesia says it does not re-export Nvidia chips",
-          "link": "https://www.straitstimes.com/asia/indonesia-says-it-does-not-re-export-nvidia-chips",
-          "snip": "Indonesia was also preparing regulations to strengthen its national digital ecosystem."
-        },
-        {
-          "source": "The Jakarta Post",
-          "title": "Indonesia says it does not re-export Nvidia chips",
-          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQSVJmclpJSklVVUhkTTRobzlXOUE1TkVreXJuQ1BlQnVNaW90ZjNWb2MtRVFBSUdNbDBBQ3h5RlFhTkplOTZPRW54TkRzVjBWa3dpbnJNMlhpdG1YSmE0YUhLSG5mMVFrTXM2bmlCRGlGZFhUUm01eTlaVFZxQ3MtcHdXMlNUdXkzS1piMHBJOHF6eWg1eUdQYkZfTTFkb2VVUVE?oc=5"
-        },
-        {
-          "source": "BNN Bloomberg",
-          "title": "Indonesia says it does not re-export Nvidia chips",
-          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPek5yMkZWYUx2RzY2a1ptVnZtSFRPdUR5cmxlNWpUUExsWDYzaVo4bS11S1ZNOFQ1MUp6ZFlBWWZJWmMwS0xIX000aHllMFlyNTdsdFBLZk95TXBvd3Q0WUFIT2FZcUUzNnJiZGNiUVZsX19wX3BzcVcwOXhYcm84eGdNOS1Db3pnTnNvR2VvWXI4bm1mOVNkR2RfWUJTQUc4U2VOdlZhV3IxanRWVG9nTw?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "photo_words": "data centre server",
-      "photo_tried": 5,
-      "title_km": "ឥណ្ឌូណេស៊ីបញ្ជាក់ថាមិនបាននាំចេញបន្តនូវបន្ទះឈីប Nvidia នោះទេ",
-      "title_en": "Indonesia Says It Does Not Re-Export Nvidia Chips",
-      "brief_km": "ប្រទេសឥណ្ឌូណេស៊ីបានថ្លែងថា ខ្លួនមិនបាននាំចេញបន្តនូវបន្ទះឈីប Nvidia នោះទេ។ រដ្ឋមន្ត្រីប្រធានសេដ្ឋកិច្ចរបស់ប្រទេសនេះបាននិយាយថា ឥណ្ឌូណេស៊ីកំពុងរៀបចំបទប្បញ្ញត្តិគ្រប់គ្រងការប្រើប្រាស់ហាតវែរគណនាសមត្ថភាពខ្ពស់នៅក្នុងមជ្ឈមណ្ឌលទិន្នន័យ។ លោកបានបន្ថែមថា បទប្បញ្ញត្តិទាំងនេះត្រូវបានរៀបចំឡើងដើម្បីពង្រឹងប្រព័ន្ធអេកូឡូស៊ីឌីជីថលជាតិរបស់ប្រទេស។",
-      "brief_en": "Indonesia has stated that it does not re-export Nvidia chips. The country's chief economic minister said Indonesia is preparing regulations governing the use of high-performance computing hardware in data centres. He added that these measures are being prepared to strengthen the national digital ecosystem.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-30T11:49:00+00:00"
-    },
-    {
-      "key": "a7b387e86d",
-      "lang": "en",
-      "title": "Noida airport targets international flights in early 2027",
-      "outlets": 4,
-      "topics": [
-        "economy",
-        "travel"
-      ],
-      "countries": [],
-      "official": false,
-      "latest": "2026-12-30T19:56:49+00:00",
-      "first": "2026-12-30T18:27:45+00:00",
-      "refs": [
-        {
-          "source": "Urban Acres",
-          "title": "Noida airport targets international flights in early 2027",
-          "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE81WDJsZi1BX2NBVXIzbGFxeEpDREpEbHpmdzVCdThwSW9KYkl4LW1TUDYxaThOUHEyWUNVQXhlbF9aTUdEbVFuNkRoOURSRWZlYzBpQ21XdlpHaWJfLUh6NUI0UDVQUGYyZDVwVTJmbVE4VUVmVFQ3Y3RB?oc=5"
-        },
-        {
-          "source": "Livemint",
-          "title": "Noida airport’s next big move: International flights by early 2027; which regions are in focus?",
-          "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPMWVvN3oyOWJoTTZ3aEtZSllrZWZhNE1iZE4wcmUzZVAyVU1qT0VHbnNxeXpINndQNVVYeEVCTDA0N0pMQVNVMWp2N0RxUEhkMF8zbFF5TENTN25oVEY2ZTQ0MlE5Y1NoMHBJM29CREhkeVhuc3c5RjZ6a2hfVXZvT3V4dm1Ga3Vzd3VVd3JFUUZJWUpKYTRhZ041U1hqd2RjdEVCalVZQmZkSzF2dGR6a1FqR3E5SzNYRDRQWnVJZlgyOHYzbDhjR1J0aDJ6cVNUU3JldDN0bzdhN1NVdkNVMlhlQkNpMTA1OXJsZ0dOTkpWdmfSAfgBQVVfeXFMUG5VVWMySkh6Ty1zYVBSS0NZdVYtV1U3Z3Q1MVlqRDdwUW5WX3dTR2tXTGRQWVVFUDlGdkJDQXBmMkxKVWlRWTJVN05wX0w1N3RxZ2V2a19OUF8yV3pWcWNfQVMtSHFKV0l2Y1g2Sk1uQVlNak9CNkk2UnpycHhkNjI4dDN6c20xcTlGMXlZa1YtZ2U4LUdvZE1PMFJfbXgtUjFOTkhhNFl2aE55c0EzbURPMjBoTDdtNERQelNtSUNONUxMZkpiZ3ZybzJPQkZPRzhOMldUTjVBaGR2ZEFVVzZPQWlhMEtLQm1Xd3d3M1dCTnR0YkJuUzg?oc=5"
-        },
-        {
-          "source": "ET TravelWorld",
-          "title": "Noida International Airport eyes international flights in Q1 2027, bets on long-term aviation demand despite..",
-          "link": "https://news.google.com/rss/articles/CBMitAJBVV95cUxOMW04WW11ZFhtWnE5bGJCaFZ2ZkdxVklBd05SQXVSR1BhSlQtRE5ranNCMDhRMDZCczlSZVowTjBUUGtuWU9KYkhhdGVYVTk2VG01U2JzUXJjUE5nY0c5UzR3WDNTdkk1ZHNWZDJXOENNZU9mUEIyRU4xMDhpMVpVbDJrV0d2ektmTDFzcW9zRFJwRzk2OFROckp1bmJvWWN3RVp0eTZGY3E0b0dMTnB1VUlhM2xHcU92YjNOUm13bjk1cklfYU0wbmxwR0tYTUxxWXA1VkRoZ2NpZFprcVZVTG5QMjRGNzJYOEdyTnJsU3FzaFpEOXJsbDZBNDZOdkFwcS1uRVVuRTViWTJmYW01YUZCaUpIYWFVUkg5LThtRFplMTV1YVZEck5GSlM2NUZXWVBNOdIBtAJBVV95cUxOMW04WW11ZFhtWnE5bGJCaFZ2ZkdxVklBd05SQXVSR1BhSlQtRE5ranNCMDhRMDZCczlSZVowTjBUUGtuWU9KYkhhdGVYVTk2VG01U2JzUXJjUE5nY0c5UzR3WDNTdkk1ZHNWZDJXOENNZU9mUEIyRU4xMDhpMVpVbDJrV0d2ektmTDFzcW9zRFJwRzk2OFROckp1bmJvWWN3RVp0eTZGY3E0b0dMTnB1VUlhM2xHcU92YjNOUm13bjk1cklfYU0wbmxwR0tYTUxxWXA1VkRoZ2NpZFprcVZVTG5QMjRGNzJYOEdyTnJsU3FzaFpEOXJsbDZBNDZOdkFwcS1uRVVuRTViWTJmYW01YUZCaUpIYWFVUkg5LThtRFplMTV1YVZEck5GSlM2NUZXWVBNOQ?oc=5"
-        },
-        {
-          "source": "NewsBytes",
-          "title": "Noida Airport to launch 1st international flights in early 2027",
-          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPTkVURmlURV92RldiM2JkVHR1OVdHUTVRLWY4SEVheFdHcEtLeDQ0UXR2Qm1YWWRiUjZSUkFwSmRSLUJwZ2FiSWNWalBYUUFRSmpybzZwQ0NjXzhfLUtfTklrQkdqS1dBMlpZSk5iSEd4ZmE5MldaaUJnLXYtVTgyWnlnY0ZxcUgzR19WcnVDNk1MTHhRd0I0a1N3LTBuMEVFSHVNOTVDV21CMWpa?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "western",
-      "global": true,
-      "merged": [
-        "5a3c4cd45b"
-      ],
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1750259051416-358589f5409c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Nnx8YWlycG9ydCUyMHBsYW5lJTIwdGVybWluYWx8ZW58MXwwfHx8MTc5ODY3NTc4Nnww&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/airport-terminal-with-a-plane-taking-off-RbifWZK_3sw?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Kaden Taylor",
-        "author_page": "https://unsplash.com/@kaden_t?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "Airport terminal with a plane taking off",
-        "kind": "topic",
-        "words": "airport plane terminal",
-        "v": 5
-      },
-      "photo_words": "airport plane terminal",
-      "photo_tried": 5,
-      "title_km": "អាកាសយានដ្ឋានអន្តរជាតិ Noida គ្រោងចាប់ផ្តើមជើងហោះហើរអន្តរជាតិដំបូងនៅដើមឆ្នាំ ២០២៧",
-      "title_en": "Noida International Airport Plans First International Flights by Early 2027",
-      "brief_km": "អាកាសយានដ្ឋានអន្តរជាតិ Noida (អាកាសយានដ្ឋាននៅក្នុងប្រទេសឥណ្ឌា) គ្រោងនឹងចាប់ផ្តើមជើងហោះហើរអន្តរជាតិដំបូងបង្អស់របស់ខ្លួននៅដើមឆ្នាំ ២០២៧ ឬនៅក្នុងត្រីមាសទី១ នៃឆ្នាំ ២០២៧។ ការបើកផ្លូវហោះហើរអន្តរជាតិនេះ ត្រូវបានចាត់ទុកថាជាជំហានដ៏ធំបន្ទាប់ក្នុងការពង្រីកប្រតិបត្តិការរបស់អាកាសយានដ្ឋាន។ អាកាសយានដ្ឋាននេះកំពុងពឹងផ្អែកលើតម្រូវការអាកាសចរណ៍រយៈពេលវែង ដើម្បីគាំទ្រដល់ការរីកចម្រើនរបស់ខ្លួន។",
-      "brief_en": "Noida International Airport (an airport in India) plans to launch its first international flights by early 2027, or in the first quarter of 2027. The launch of international routes is described as the airport's next major step in expanding its operations. The airport is relying on long-term aviation demand to support its growth.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-30T23:48:51+00:00"
-    },
-    {
       "key": "69d68aec06",
       "lang": "en",
       "title": "FXTM Clone on Malaysia Alert List",
@@ -822,25 +788,13 @@
           "link": "https://www.youtube.com/watch?v=DVoshYdnO48"
         }
       ],
-      "media": [
-        {
-          "type": "photo",
-          "link": "https://t.me/cnalatest/23714",
-          "source": "CNA",
-          "published": "2026-12-30T04:15:41+00:00"
-        }
-      ],
+      "media": [],
       "region": "asia",
-      "yt": {
-        "link": "https://www.youtube.com/watch?v=DVoshYdnO48",
-        "source": "CNA",
-        "views": 10970
-      },
       "global": false,
       "merged": [
         "484cfd1b54"
       ],
-      "photo_words": "electricity meter",
+      "photo_words": "none",
       "title_km": "សិង្ហបុរីនឹងដំឡើងថ្លៃអគ្គិសនី និងឧស្ម័ននៅក្នុងត្រីមាសទី ១ ឆ្នាំ ២០២៧",
       "title_en": "Singapore to Raise Electricity and Gas Tariffs in Q1 2027",
       "brief_km": "ថ្លៃអគ្គិសនី និងឧស្ម័ននៅប្រទេសសិង្ហបុរី នឹងត្រូវដំឡើងនៅក្នុងត្រីមាសទី ១ នៃឆ្នាំ ២០២៧។ សិង្ហបុរី គឺជាប្រទេសកោះមួយនៅតំបន់អាស៊ីអាគ្នេយ៍ និងជាសមាជិកអាស៊ាន។ ប្រជាពលរដ្ឋតាមខ្នងផ្ទះក្នុងប្រទេសនេះ នឹងត្រូវចំណាយប្រាក់បន្ថែមទៀតលើការប្រើប្រាស់អគ្គិសនី និងឧស្ម័ន។ ការដំឡើងថ្លៃសេវានេះ គឺបណ្តាលមកពីការកើនឡើងនៃថ្លៃដើមថាមពល។",
@@ -848,7 +802,8 @@
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
-      "published": "2026-12-30T23:48:51+00:00"
+      "published": "2026-12-30T23:48:51+00:00",
+      "photo_tried": 5
     },
     {
       "key": "6fa1e41c59",
@@ -901,7 +856,7 @@
       "key": "eabc586744",
       "lang": "en",
       "title": "Tourists tricked by fake Google Maps reviews into visiting 'puddle'",
-      "outlets": 3,
+      "outlets": 4,
       "topics": [
         "travel"
       ],
@@ -914,6 +869,11 @@
           "source": "Yorkshire Live",
           "title": "Tourists tricked by fake Google Maps reviews into visiting 'puddle'",
           "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQNmMtTnhTbTVCa1BERks1NTFoUFhGS0t5eFZmbG8zOG55NXA0SkJQdXdqd0pnbXF6X2paX3JMOS1DclNzSmlXUkVEeFJaR3BobFVFalU0LU1PbXlHRzBhNGRZVFkyOWo1dEI0ckp5WVFTWTV5RWUzUUZueWZ2Y3lQSjEyaWJCVWx1WnV1bFo0aGlDOHJIbDBN0gGcAUFVX3lxTE0yM1ROZ2x2djRYdmhGOG03emF5dnFwTDlQNmJxWS1OT3ZSYk50NzVnb2JwbTV3RmFvQVVmSzI1NzlHcVFhQy1kbnh2Tkl2U282eERZR1A4NHhkSS1VRUktVzI4MVliVF96dEZ1TWhyb2RwbG9lbnBNS3k2UlIxSkswQTdMdzY3d0tid1EyZm9jZWNRUmhSM2lZemFtYQ?oc=5"
+        },
+        {
+          "source": "Vietnam.vn",
+          "title": "A 5-star review on Google Maps has drawn tourists to England to see... a puddle of water.",
+          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNelJmUUhwbk9rUnc4Sk1JME01TXJWQzBOWXBuNURjVDU5SENjWWJRb203ZzI0akhSWTdCVUhvRXlwdE9IVmpHalFld0FlRldJUEk1Rno3ZV90Wng1aXpSMGhDYjRVQVFYYlhhcE5hQ2pQVW85SjN0MmxhVVcwOTJHQzlmd1NkWEFTMmUwX3RGWHhWQXhYczJ5X3JCX082VDhxVWc?oc=5"
         },
         {
           "source": "www.techtimes.co.uk",
@@ -1123,6 +1083,63 @@
       "title_en": "Permanent Deputy PM Vongsey Vissoth leads retreat to set 2027 priorities for Khmer Culture Committee",
       "brief_km": "ឯកឧត្តម វង្សី វិស្សុត ឧបនាយករដ្ឋមន្ត្រីប្រចាំការ រដ្ឋមន្ត្រីទទួលបន្ទុកទីស្តីការគណៈរដ្ឋមន្ត្រី និងជាប្រធានគណៈកម្មាធិការជាតិវប្បធម៌ ប្រវត្តិសាស្ត្រ និងអារ្យធម៌ខ្មែរ (គ.វ.ប.អ.) បានដឹកនាំកិច្ចប្រជុំវិបស្សនារបស់គណៈកម្មាធិការនេះ។ កិច្ចប្រជុំបានប្រព្រឹត្តទៅនៅព្រឹកថ្ងៃទី៣០ ខែធ្នូ ឆ្នាំ២០២៦។ កិច្ចប្រជុំនេះរៀបចំឡើងដើម្បីកំណត់ផែនការសកម្មភាពអាទិភាពរបស់ គ.វ.ប.អ. សម្រាប់ឆ្នាំ២០២៧។",
       "brief_en": "Permanent Deputy Prime Minister Vongsey Vissoth, Minister in charge of the Office of the Council of Ministers and Chairman of the National Committee for Khmer Culture, History, and Civilization, led a retreat meeting of the committee. The meeting was held on the morning of 30 December 2026. The gathering aimed to set the committee's priority action plan for 2027.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-30T11:49:00+00:00"
+    },
+    {
+      "key": "3d1631593d",
+      "lang": "en",
+      "title": "Indonesia says it does not re-export Nvidia chips",
+      "outlets": 5,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "indonesia"
+      ],
+      "official": false,
+      "latest": "2026-12-30T11:03:23+00:00",
+      "first": "2026-12-30T10:55:02+00:00",
+      "refs": [
+        {
+          "source": "The Jakarta Post",
+          "title": "Indonesia says it does not re-export Nvidia chips",
+          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQSVJmclpJSklVVUhkTTRobzlXOUE1TkVreXJuQ1BlQnVNaW90ZjNWb2MtRVFBSUdNbDBBQ3h5RlFhTkplOTZPRW54TkRzVjBWa3dpbnJNMlhpdG1YSmE0YUhLSG5mMVFrTXM2bmlCRGlGZFhUUm01eTlaVFZxQ3MtcHdXMlNUdXkzS1piMHBJOHF6eWg1eUdQYkZfTTFkb2VVUVE?oc=5"
+        },
+        {
+          "source": "BNN Bloomberg",
+          "title": "Indonesia says it does not re-export Nvidia chips",
+          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPek5yMkZWYUx2RzY2a1ptVnZtSFRPdUR5cmxlNWpUUExsWDYzaVo4bS11S1ZNOFQ1MUp6ZFlBWWZJWmMwS0xIX000aHllMFlyNTdsdFBLZk95TXBvd3Q0WUFIT2FZcUUzNnJiZGNiUVZsX19wX3BzcVcwOXhYcm84eGdNOS1Db3pnTnNvR2VvWXI4bm1mOVNkR2RfWUJTQUc4U2VOdlZhV3IxanRWVG9nTw?oc=5"
+        },
+        {
+          "source": "CNA Asia",
+          "title": "Indonesia says it does not re-export Nvidia chips",
+          "link": "https://www.channelnewsasia.com/asia/indonesia-says-does-not-re-export-nvidia-chips-6742836",
+          "snip": "Indonesia's chief economic minister also said that the country is preparing regulations governing the use of high-performance computing hardware in data centres."
+        },
+        {
+          "source": "Straits Times – Asia",
+          "title": "Indonesia says it does not re-export Nvidia chips",
+          "link": "https://www.straitstimes.com/asia/indonesia-says-it-does-not-re-export-nvidia-chips",
+          "snip": "Indonesia was also preparing regulations to strengthen its national digital ecosystem."
+        },
+        {
+          "source": "ET Manufacturing",
+          "title": "Indonesia says it does not re-export Nvidia chips",
+          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPamV5M0c2T2dfcEJRTmc1eVc4YWlhajU3enFLWHd6bFJVMElHNHhrSDkzb1pUVXhRYmNzYzNka3FlSm93akkxWmtfU3JVSU1aeVpDOWhORUdUd1lyMFd0aXRsWE9PdUxsd09oajB5ekE2S2RlbmtFZExBbV9LWDNRMXYtWXdPeWdlV2s5aTkwa2F4U3N0Q2M3QWtjWXRsRE9LVzJsLXNyYnRLeXFBMHp1M3FDS2NZdHAxTGYzQ1JxX1DSAcYBQVVfeXFMUEZIdmV3aFp4eDhiQWVaZGtOdWhUSEExOFFLWUhTWWQ2cjlrUG5wSXFUc0Uwc3BGQ2UyRzExa3BDRHUzUEZSS0R5TU5WSV9vb3N0X0tZMXhjWVo3SDFtWWVpSkVIX3BkbkpoV2V1ZWIyY1dSZkx3UzA4MU5LWUVWSUdrSlFvek1vS055WG9TTjFHQWxIY09YeTJGRGE4aEpjUHhnRzNuQk1heVBLbno2QWhBMDBxbG9fWlZ1Ti1veEZuT3U5Z1dR?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "photo_words": "data centre server",
+      "photo_tried": 5,
+      "title_km": "ឥណ្ឌូណេស៊ីបញ្ជាក់ថាមិនបាននាំចេញបន្តនូវបន្ទះឈីប Nvidia នោះទេ",
+      "title_en": "Indonesia Says It Does Not Re-Export Nvidia Chips",
+      "brief_km": "ប្រទេសឥណ្ឌូណេស៊ីបានថ្លែងថា ខ្លួនមិនបាននាំចេញបន្តនូវបន្ទះឈីប Nvidia នោះទេ។ រដ្ឋមន្ត្រីប្រធានសេដ្ឋកិច្ចរបស់ប្រទេសនេះបាននិយាយថា ឥណ្ឌូណេស៊ីកំពុងរៀបចំបទប្បញ្ញត្តិគ្រប់គ្រងការប្រើប្រាស់ហាតវែរគណនាសមត្ថភាពខ្ពស់នៅក្នុងមជ្ឈមណ្ឌលទិន្នន័យ។ លោកបានបន្ថែមថា បទប្បញ្ញត្តិទាំងនេះត្រូវបានរៀបចំឡើងដើម្បីពង្រឹងប្រព័ន្ធអេកូឡូស៊ីឌីជីថលជាតិរបស់ប្រទេស។",
+      "brief_en": "Indonesia has stated that it does not re-export Nvidia chips. The country's chief economic minister said Indonesia is preparing regulations governing the use of high-performance computing hardware in data centres. He added that these measures are being prepared to strengthen the national digital ecosystem.",
       "ai": "gemini-3.6-flash",
       "checked": true,
       "check_v": 2,
@@ -9329,268 +9346,6 @@
         "v": 5
       },
       "published": "2026-12-18T07:48:53+00:00"
-    },
-    {
-      "key": "be0b69d2d6",
-      "lang": "en",
-      "title": "Stocks surge, Nasdaq jumps about 4% as tech powers rally",
-      "outlets": 2,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "official": false,
-      "latest": "2026-12-17T21:39:59+00:00",
-      "first": "2026-12-17T21:39:59+00:00",
-      "refs": [
-        {
-          "source": "Straits Times – Business",
-          "title": "Stocks surge, Nasdaq jumps about 4% as tech powers rally",
-          "link": "https://www.straitstimes.com/business/companies-markets/stocks-surge-nasdaq-jumps-about-4-as-tech-powers-rally",
-          "snip": "Nvidia shares surged about 12% for their biggest daily percentage gain since Nov 23."
-        },
-        {
-          "source": "CNA Business",
-          "title": "Stocks surge, Nasdaq jumps about 4% as tech powers rally",
-          "link": "https://www.channelnewsasia.com/business/stocks-surge-nasdaq-jumps-about-4-tech-powers-rally-6724121",
-          "snip": "The S&P 500 technology index was also the biggest gainer of the 11 major S&P sectors."
-        }
-      ],
-      "media": [],
-      "region": "western",
-      "global": true,
-      "bg_km": "Nasdaq និង S&P 500 គឺជាសន្ទស្សន៍ទីផ្សារភាគហ៊ុនសំខាន់ៗនៅក្នុងសហរដ្ឋអាមេរិក។",
-      "bg_en": "The Nasdaq and S&P 500 are major stock market indices in the United States.",
-      "title_km": "ទីផ្សារភាគហ៊ុនហក់ឡើង ខណៈ Nasdaq កើនឡើងប្រហែល ៤% ដោយសារភាគហ៊ុនបច្ចេកវិទ្យា",
-      "title_en": "Stocks Surge as Nasdaq Jumps About 4% Powered by Tech Rally",
-      "brief_km": "ទីផ្សារភាគហ៊ុនបានហក់ឡើងយ៉ាងខ្លាំង ដោយសារការស្ទុះងើបឡើងនៃភាគហ៊ុនបច្ចេកវិទ្យា។ Nasdaq និង S&P 500 គឺជាសន្ទស្សន៍ទីផ្សារភាគហ៊ុនសំខាន់ៗនៅក្នុងសហរដ្ឋអាមេរិក។ សន្ទស្សន៍ Nasdaq បានកើនឡើងប្រហែល ៤% ខណៈភាគហ៊ុនរបស់ក្រុមហ៊ុន Nvidia (ក្រុមហ៊ុនបច្ចេកវិទ្យាអាមេរិក) បានហក់ឡើងប្រហែល ១២%។ ការកើនឡើងរបស់ Nvidia នេះគឺជាការកើនឡើងភាគរយប្រចាំថ្ងៃធំបំផុតរបស់ខ្លួន ចាប់តាំងពីថ្ងៃទី២៣ ខែវិច្ឆិកា។ សន្ទស្សន៍ផ្នែកបច្ចេកវិទ្យា S&P 500 ក៏ជាវិស័យដែលកើនឡើងខ្លាំងជាងគេ ក្នុងចំណោមវិស័យសំខាន់ៗទាំង ១១ នៃ S&P ផងដែរ។",
-      "brief_en": "Stock markets surged as technology shares powered a market rally. The Nasdaq and S&P 500 are major stock market indices in the United States. The Nasdaq index jumped about 4%, while shares of Nvidia (a US technology firm) surged about 12%. The rise in Nvidia shares marked its largest daily percentage gain since Nov 23. The S&P 500 technology index was also the biggest gainer among the 11 major S&P sectors.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "none",
-      "photo_tried": 5,
-      "published": "2026-12-17T23:48:50+00:00"
-    },
-    {
-      "key": "3034e546f1",
-      "lang": "en",
-      "title": "ADB appoints Safdar Parvez to oversee SEA operations",
-      "outlets": 3,
-      "topics": [
-        "economy",
-        "invest"
-      ],
-      "countries": [
-        "asean"
-      ],
-      "official": false,
-      "latest": "2026-12-17T17:20:53+00:00",
-      "first": "2026-12-17T17:20:53+00:00",
-      "refs": [
-        {
-          "source": "Khmer Times",
-          "title": "ADB appoints Safdar Parvez to oversee SEA operations",
-          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQMDJvc19IYkJSNjZqLUt2bEhfZXQ5RFdlekN1OGRxSXZxNU04TmRiMFQxMlp0U2FQRW5aOERwSXpEWHZyUGRKQ3FyaXRoT3c2U0UtSDVfWGMwNmJ0YVBqVkt0TDF6ZTFFdFNJM0hfOWtiX01ZWWxrLXJZSnRocHdfXzRyb0xLd2ZuellYRVJVZjdiVTFiMjdZ?oc=5"
-        },
-        {
-          "source": "WE News English",
-          "title": "Pakistani Economist Safdar Parvez Appointed ADB Regional Chief",
-          "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNMUdJNDl5V2xyTGdGc2dBQ3pNZDdLTEt4eFJZNlROS09XUldyZ2V3OHp3YkpYaXo5dTVkbUp2WG9aWXdTV0s3VjhVNnhSY1h6MFUxcGgxSS14bzhpaEZnWlpZeHY2d0pwRUpFdzlNdDlueUFWZVVJenJmOHpNaFFfdw?oc=5"
-        },
-        {
-          "source": "Investify",
-          "title": "Pakistani national Safdar Parvez appointed ADB director general for Southeast Asia",
-          "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOMDlwS0E5M2hJX3ZfM25DUExqaWVTaXNjeUNBR0E0cmgwM2o5R01VTXVjSFFBVU92cWZWRG14a3hfdTBJdVhISW9OSDcwSDRQQXJHa2dHemV3ZEFBaXgzci0tM0lLQkJrczJ2TVZmNWJRTnNwek5nbUpsSTRBNDByak1nNTl2LUJKSXpKZ1B4WjBkZ2UxTENQbldHbE5hVld0TnBQRHAybFl6ODltTkhLaVpzN2Z4UXpNQVRjS09hcHRpeE0?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "bg_km": "ធនាគារអភិវឌ្ឍន៍អាស៊ី គឺជាធនាគារអភិវឌ្ឍន៍ក្នុងតំបន់ដែលគាំទ្រដល់ការអភិវឌ្ឍសេដ្ឋកិច្ច និងសង្គមនៅក្នុងតំបន់អាស៊ី។",
-      "bg_en": "The Asian Development Bank is a regional development bank supporting economic and social development in Asia.",
-      "title_km": "ធនាគារអភិវឌ្ឍន៍អាស៊ី តែងតាំងលោក Safdar Parvez ជាអគ្គនាយកប្រចាំតំបន់អាស៊ីអាគ្នេយ៍",
-      "title_en": "ADB Appoints Safdar Parvez as Director General for Southeast Asia",
-      "brief_km": "ធនាគារអភិវឌ្ឍន៍អាស៊ី (ADB) បានតែងតាំងលោក Safdar Parvez ដែលជាអ្នកសេដ្ឋកិច្ចជនជាតិប៉ាគីស្ថាន ជាអគ្គនាយកប្រចាំតំបន់អាស៊ីអាគ្នេយ៍។ ធនាគារអភិវឌ្ឍន៍អាស៊ី គឺជាធនាគារអភិវឌ្ឍន៍ក្នុងតំបន់ដែលគាំទ្រដល់ការអភិវឌ្ឍសេដ្ឋកិច្ច និងសង្គមនៅក្នុងតំបន់អាស៊ី។ នៅក្នុងតួនាទីថ្មីនេះ លោក Parvez នឹងដឹកនាំ និងត្រួតពិនិត្យប្រតិបត្តិការរបស់ធនាគារនៅទូទាំងតំបន់អាស៊ីអាគ្នេយ៍។ ដោយសារកម្ពុជាស្ថិតនៅក្នុងតំបន់អាស៊ីអាគ្នេយ៍ ប្រតិបត្តិការប្រចាំតំបន់របស់ ADB អាចជះឥទ្ធិពលដល់កម្មវិធីអភិវឌ្ឍន៍ និងជំនួយហិរញ្ញវត្ថុនៅក្នុងប្រទេស។",
-      "brief_en": "The Asian Development Bank (ADB) has appointed Pakistani economist Safdar Parvez as its Director General for Southeast Asia. The Asian Development Bank is a regional development bank supporting economic and social development in Asia. In his new role, Parvez will oversee the bank's operations across the Southeast Asian region. As Cambodia is located in Southeast Asia, ADB's regional operations can affect development programs and financial assistance in the country.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "none",
-      "photo_tried": 5,
-      "published": "2026-12-17T23:48:50+00:00"
-    },
-    {
-      "key": "8cb19f0a31",
-      "lang": "km",
-      "title": "១១ខែឆ្នាំនេះ ទំហំពាណិជ្ជកម្មកម្ពុជា-អង់គ្លេស សម្រេចបានជាង ១ ពាន់លានដុល្លារ",
-      "outlets": 4,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "official": true,
-      "latest": "2026-12-17T15:40:45+00:00",
-      "first": "2026-12-17T07:18:58+00:00",
-      "refs": [
-        {
-          "source": "TVK",
-          "title": "១១ខែឆ្នាំនេះ ទំហំពាណិជ្ជកម្មកម្ពុជា-អង់គ្លេស សម្រេចបានជាង ១ ពាន់លានដុល្លារ",
-          "link": "https://t.me/TVKCambodia/143947",
-          "snip": "👉 Facebook 👉 Telegram 👉 YouTube 👉 TikTok"
-        },
-        {
-          "source": "Kampuchea Thmey",
-          "title": "ទំហំពាណិជ្ជកម្មអន្តរជាតិរបស់កម្ពុជាក្នុងរយៈពេល ១១ ខែ ឆ្នាំ ២០២៦ សម្រេចបានទឹកប្រាក់ប្រមាណ ៧១ ពាន់លានដុល្លារអាមេរិក ខណៈការនាំចេញមានកំណើនជាង ១៧% ដែលបង្ហាញពីសន្ទុះកើនឡើងនៃសកម្មភាពពាណិជ្ជកម្ម និងសមត្ថភាពប្",
-          "link": "https://t.me/kampucheathmeytv/22412",
-          "snip": "នេះបើតាមលោកស្រី ចម និម្មល រដ្ឋមន្ត្រីក្រសួងពាណិជ្ជកម្មថ្លែងនៅក្នុងពិធីបើកពិព័រណ៍ពាណិជ្ជកម្មកម្ពុជា នាព្រឹកថ្ងៃទី១៧ ខែធ្នូ ឆ្នាំ២០២៦។ ជាមួយគ្នានេះ លោកស្រីក៏បានគូសបញ្ជាក់ពីការធ្វើពិពិធកម្មផលិតផលនាំចេញរបស់កម្ពុជា…"
-        },
-        {
-          "source": "BTV",
-          "title": "[WATCH] កម្ពុជា សម្ពោធពិព័រណ៍ពាណិជ្ជកម្មលើកទី១៩ ខណៈទំហំពាណិជ្ជកម្មកើនដល់ ៧១ពាន់លានដុល្លារ",
-          "link": "https://t.me/btvnewscambodia/356609",
-          "snip": "Website | Facebook | Telegram | TikTok"
-        },
-        {
-          "source": "Thmey Thmey",
-          "title": "កម្ពុជា សម្រេចបានទំហំពាណិជ្ជកម្មប្រមាណ ៧១ពាន់លានដុល្លារ ក្នុង១១ខែ ឆ្នាំ២០២៦",
-          "link": "https://t.me/thmeythmeymedia/96604",
-          "snip": "@thmeythmeymedia"
-        }
-      ],
-      "media": [
-        {
-          "type": "video",
-          "link": "https://t.me/TVKCambodia/143947",
-          "source": "TVK",
-          "published": "2026-12-17T10:09:08+00:00"
-        }
-      ],
-      "region": "cambodia",
-      "global": false,
-      "merged": [
-        "2568c7b8da",
-        "c81bd6aceb"
-      ],
-      "photo_words": "cargo shipping port",
-      "title_km": "ទំហំពាណិជ្ជកម្មអន្តរជាតិរបស់កម្ពុជាសម្រេចបាន ៧១ ពាន់លានដុល្លារក្នុងរយៈពេល ១១ ខែ ឆ្នាំ ២០២៦",
-      "title_en": "Cambodia's International Trade Reaches $71 Billion in 11 Months of 2026",
-      "brief_km": "ទំហំពាណិជ្ជកម្មអន្តរជាតិរបស់កម្ពុជាក្នុងរយៈពេល ១១ ខែ ឆ្នាំ ២០២៦ សម្រេចបានប្រមាណ ៧១ ពាន់លានដុល្លារអាមេរិក ដោយការនាំចេញកើនឡើងជាង ១៧ ភាគរយ។ ក្រសួងពាណិជ្ជកម្ម គឺជាស្ថាប័នរាជរដ្ឋាភិបាលទទួលបន្ទុកគ្រប់គ្រង និងអភិវឌ្ឍន៍វិស័យពាណិជ្ជកម្មនៅកម្ពុជា។ លោកស្រី ចម និម្មល រដ្ឋមន្ត្រីក្រសួងពាណិជ្ជកម្ម បានថ្លែងព័ត៌មាននេះនៅក្នុងពិធីបើកពិព័រណ៍ពាណិជ្ជកម្មកម្ពុជា នាព្រឹកថ្ងៃទី១៧ ខែធ្នូ ឆ្នាំ២០២៦។ លោកស្រីរដ្ឋមន្ត្រីបានគូសបញ្ជាក់ថា កម្ពុជាកំពុងធ្វើពិពិធកម្មផលិតផលនាំចេញ ដោយមិនពឹងផ្អែកតែលើផលិតផលប្រពៃណី ដូចជាសម្លៀកបំពាក់ ស្បែកជើង និងផលិតផលវាយនភណ្ឌនោះទេ។ ជាមួយគ្នានេះ ទំហំពាណិជ្ជកម្មរវាងកម្ពុជា និងអង់គ្លេស ក្នុងរយៈពេល ១១ ខែឆ្នាំនេះ សម្រេចបានជាង ១ ពាន់លានដុល្លារ។",
-      "brief_en": "Cambodia's international trade volume reached approximately 71 billion US dollars in the first 11 months of 2026, with exports growing by more than 17 percent. The Ministry of Commerce is the government body responsible for managing and developing trade activities in Cambodia. Cham Nimul, Minister of the Ministry of Commerce, stated this during the opening of the Cambodia Trade Fair on the morning of 17 December 2026. The minister highlighted that Cambodia is diversifying its exports beyond traditional items such as clothing, footwear, and textile products. Meanwhile, trade volume between Cambodia and the United Kingdom reached over 1 billion dollars during the 11-month period.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-17T07:48:44+00:00",
-      "updated": "2026-12-17T15:40:45+00:00"
-    },
-    {
-      "key": "a73433d509",
-      "lang": "en",
-      "title": "16-year-old among 239 people under probe for suspected roles in scams with S$3.3mil in losses",
-      "outlets": 2,
-      "topics": [
-        "useful"
-      ],
-      "countries": [],
-      "official": false,
-      "latest": "2026-12-17T14:23:00+00:00",
-      "first": "2026-12-17T14:23:00+00:00",
-      "refs": [
-        {
-          "source": "The Star",
-          "title": "16-year-old among 239 people under probe for suspected roles in scams with S$3.3mil in losses",
-          "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPTzF1ZjNHd2N3cW43NkRpcVNGLURwOHZHcjBEVzRTOEFIWktRY3BuNDBQZi1oQzhFUldDcnFocFV2WmQ1NFZYTGRqa3YtWGNQdXVvUmxFMXdjYklHMUNzV05hdUE5QXZrUk0tN1N6bVNIdWU5YUk1Y05Wb0IxVnJfaUZVS3dJdE1uZ29wZm9CVFByVWlveHhJT3F6Z2ZMbDRlOUFrTzIxNFNMQy0yWGZsdVBlS3VnaGQwT3AtVnBqd0Rlajh3VGFka0dnU3E3QzlBMWYxZVROcWRWdEZTWXBvMWxhWGVYSDR0U1E?oc=5"
-        },
-        {
-          "source": "The Straits Times",
-          "title": "16-year-old among 239 people under probe for suspected roles in scams with $3.3m in losses",
-          "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQdy0tdmxDYzVpU01URXdXT240TzB5Vk13b2xtcUJIcUtHWEI5d2ZkNVZNOEtXcnc0VjEyM2dZdDFhYmc1MUhnYXZLbkRibFFQMjhvQXpaUVlfWG5TNkZtNVZpalFRM0kwTnAzWktJVTZVZm5RT05OZW1pQ2NDNko3QzNpVldPYmJoRXZ6dXVWYUJDdzd2RXo4RzhVeE9nNWxrSGp5RHNZUWFUeDU5X2VqQkNrYXBqSW1NWHB3UkZVWlN2YkYwT2dj?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "western",
-      "global": true,
-      "photo_words": "none",
-      "photo_tried": 5,
-      "title_km": "មនុស្ស ២៣៩ នាក់ រួមទាំងយុវជនអាយុ ១៦ ឆ្នាំម្នាក់ កំពុងរងការស៊ើបអង្កេតជុំវិញការឆបោកបាត់បង់ប្រាក់ ៣,៣ លានដុល្លារសិង្ហបុរី",
-      "title_en": "239 People Including 16-Year-Old Investigated Over S$3.3Mil Scam Losses",
-      "brief_km": "អាជ្ញាធរកំពុងស៊ើបអង្កេតលើមនុស្សចំនួន ២៣៩ នាក់ ជុំវិញការសង្ស័យថាមានពាក់ព័ន្ធនឹងករណីការឆបោក។ ករណីការឆបោកទាំងនេះបានបណ្តាលឱ្យខាតបង់ប្រាក់សរុបចំនួន ៣,៣ លានដុល្លារសិង្ហបុរី។ ក្នុងចំណោមមនុស្សដែលកំពុងរងការស៊ើបអង្កេតទាំងនោះ ក៏មានយុវជនអាយុ ១៦ ឆ្នាំម្នាក់ផងដែរ។",
-      "brief_en": "Authorities are investigating 239 people for their suspected roles in scam operations. The scams have caused total financial losses of S$3.3mil. A 16-year-old is among the individuals currently under probe.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-17T23:48:50+00:00"
-    },
-    {
-      "key": "855efc5044",
-      "lang": "km",
-      "title": "[WATCH] ការនាំចេញវាយនភណ្ឌកម្ពុជាកើន ដល់១៦ពាន់ លានដុល្លារនៅឆ្នាំមុន ខណៈរំពឹងកើនដល់ ១៧ពាន់លានដុល្លារ",
-      "outlets": 5,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "official": false,
-      "latest": "2026-12-17T14:03:24+00:00",
-      "first": "2026-12-17T10:30:58+00:00",
-      "refs": [
-        {
-          "source": "BTV",
-          "title": "[WATCH] ការនាំចេញវាយនភណ្ឌកម្ពុជាកើន ដល់១៦ពាន់ លានដុល្លារនៅឆ្នាំមុន ខណៈរំពឹងកើនដល់ ១៧ពាន់លានដុល្លារ",
-          "link": "https://t.me/btvnewscambodia/356601",
-          "snip": "Website | Facebook | Telegram | TikTok"
-        },
-        {
-          "source": "Kampuchea Thmey",
-          "title": "ជាមួយទំហំនាំចេញ ១៦ពាន់លានដុល្លារ កម្ពុជាបន្តឈរនៅលំដាប់ទី៧ ក្នុងចំណោមប្រទេសកំពុងអភិវឌ្ឍសម្រាប់ការនាំចេញវាយនភណ្ឌ សម្លៀកបំពាក់ស្បែកជើង និងផលិតផលធ្វើដំណើរ។",
-          "link": "https://t.me/kampucheathmeytv/22420",
-          "snip": "😀 Telegram ​| 🎥 TikTok | 🎞 YouTube"
-        },
-        {
-          "source": "Vayo FM",
-          "title": "សម្ដេចធិបតី៖កម្ពុជាឈរលំដាប់ទី៧ក្នុងចំណោមប្រទេសកំពុងអភិវឌ្ឍសម្រាប់​ការនាំចេញ​ផលិតផលវាយនភណ្ឌ!",
-          "link": "https://t.me/vayofm/67493",
-          "snip": "ឧស្សាហកម្មវាយនភណ្ឌ និងកាត់ដេរកម្ពុជា បានរីកចម្រើនយ៉ាងឆាប់រហ័សក្នុងរយៈពេលបីទសវត្សចុងក្រោយ​។ នេះបើតាមការបញ្ជាក់របស់សម្ដេចធិបតី ហ៊ុន ម៉ាណែត នាយករដ្ឋមន្ដ្រីកម្ពុជា ដោយយោងតាមរបាយការណ៍របស់សមាគមវាយនភណ្ឌ សម្លៀកបំពាក់ ស្បែកជើង…"
-        },
-        {
-          "source": "Fresh News",
-          "title": "WATCH VIDEO: សម្តេចធិបតី ហ៊ុន ម៉ាណែត៖ ឆ្នាំ២០២៥ កម្ពុជានាំចេញសម្លៀកបំពាក់ ស្បែកជើង និងផលិតផលធ្វើដំណើរ ១៦ពាន់លានដុល្លារ",
-          "link": "https://t.me/freshnewsasia/313521",
-          "snip": "Join Channel & Reel CoolApp"
-        },
-        {
-          "source": "CNC",
-          "title": "វីដេអូ៖ សម្តេចធិបតី ហ៊ុន ម៉ាណែត៖ ឆ្នាំមុន ឧស្សាហកម្មសម្លៀកបំពាក់ ស្បែកជើង និងផលិតផលធ្វើដំណើរ បានរួមចំណែកក្នុងផលិតនាំចេញ ជាង៥១ភាគរយ",
-          "link": "https://t.me/cnc_hotnews/131265",
-          "snip": "(ពិធីអបអរសាទរខួបគម្រប់៣០ឆ្នាំ របស់សមាគមវាយនភណ្ឌ សម្លៀកបំពាក់ ស្បែកជើង និងផលិតផលធ្វើដំណើរនៅកម្ពុជា, ១៧ ធ្នូ ២០២៦) ដកស្រង់៖ សន ពិសិដ្ឋ"
-        }
-      ],
-      "media": [
-        {
-          "type": "video",
-          "link": "https://www.youtube.com/watch?v=54_cyB96PUw",
-          "source": "BTV",
-          "published": "2026-12-17T12:18:00+00:00"
-        }
-      ],
-      "region": "cambodia",
-      "global": false,
-      "merged": [
-        "d939faaa60"
-      ],
-      "photo_words": "garment factory clothing",
-      "title_km": "កម្ពុជាឈរលំដាប់ទី៧ក្នុងចំណោមប្រទេសកំពុងអភិវឌ្ឍសម្រាប់ការនាំចេញផលិតផលវាយនភណ្ឌ",
-      "title_en": "Cambodia Ranks 7th Among Developing Nations in Textile Exports",
-      "brief_km": "កាលពីថ្ងៃទី១៧ ខែធ្នូ ឆ្នាំ២០២៦ សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត បានអញ្ជើញចូលរួមក្នុងពិធីអបអរសាទរខួបគម្រប់ ៣០ ឆ្នាំ នៃសមាគមវាយនភណ្ឌ សម្លៀកបំពាក់ ស្បែកជើង និងផលិតផលធ្វើដំណើរនៅកម្ពុជា។ វិស័យវាយនភណ្ឌ និងកាត់ដេរ គឺជាសមាសភាគសំខាន់មួយនៃសេដ្ឋកិច្ចផ្អែកលើការនាំចេញរបស់កម្ពុជា។ ដោយផ្អែកលើរបាយការណ៍របស់សមាគម សម្តេចធិបតីបានបញ្ជាក់ថា កម្ពុជាបន្តឈរនៅលំដាប់ទី៧ ក្នុងចំណោមប្រទេសកំពុងអភិវឌ្ឍ សម្រាប់ការនាំចេញវាយនភណ្ឌ សម្លៀកបំពាក់ ស្បែកជើង និងផលិតផលធ្វើដំណើរ។ សម្តេចធិបតីបានលើកឡើងថា ទំហំនាំចេញក្នុងវិស័យនេះបានកើនដល់ ១៦ ពាន់លានដុល្លារក្នុងឆ្នាំ២០២៥ ដោយបង្ហាញពីការរីកចម្រើនយ៉ាងឆាប់រហ័ស។ ឧស្សាហកម្មសម្លៀកបំពាក់ ស្បែកជើង និងផលិតផលធ្វើដំណើរនេះ បានរួមចំណែកជាង ៥១ ភាគរយ នៃផលិតផលនាំចេញសរុបរបស់កម្ពុជាកាលពីឆ្នាំមុន។",
-      "brief_en": "On 17 December 2026, Samdech Moha Borvor Thipadei Hun Manet attended the 30th anniversary celebration of the Textile, Apparel, Footwear and Travel Goods Association in Cambodia. The garment and textile sector is a key component of Cambodia's export-driven economy. Citing a report by the association, he stated that Cambodia ranks 7th among developing countries for the export of textile, garment, footwear, and travel products. He noted that export volume in this sector reached 16 billion USD in 2025, reflecting rapid growth. The garment, footwear, and travel products industry accounted for over 51 percent of Cambodia's total export products last year.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-17T11:48:46+00:00"
     }
   ],
   "new": 0

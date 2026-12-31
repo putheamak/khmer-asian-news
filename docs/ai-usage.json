@@ -1,7 +1,7 @@
 {
   "note": "Gemini use by Khmer-Asian News, per day (Cambodia time). Tokens are the numbers Google returns with every answer (usageMetadata); cost uses the prices in config.yaml.",
-  "price_in": 0.75,
-  "price_out": 3.75,
+  "price_in": 1.5,
+  "price_out": 7.5,
   "days": {
     "2026-12-04": {
       "calls": 98,
@@ -994,6 +994,21 @@
           "out": 6
         }
       }
+    },
+    "2027-01-01": {
+      "calls": 0,
+      "in": 0,
+      "out": 0,
+      "usd": 0.0,
+      "stories": 0,
+      "runs": 1,
+      "flex_calls": 0,
+      "passed": 0,
+      "failed": 9,
+      "rewritten": 0,
+      "rechecked_rewritten": 0,
+      "fact_checks": 0,
+      "tasks": {}
     }
   }
 }
