@@ -7,6 +7,7 @@
 
 const DAY = 86400;
 const SESSION_DAYS = 60;
+const SIGN_FRESH = 15 * 60;
 const MAX_TEXT = 1000;
 const POSTS_PER_DAY = 10;
 const REPORTS_TO_HIDE = 3;
@@ -281,6 +282,7 @@ async function dispatch(wf, env) {
 export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil(startJob(event.scheduledTime, env));
+    ctx.waitUntil(hideSessions(env).catch((e) => console.log("sessions", e)));      // 31 Dec
     ctx.waitUntil(fixFbLinks(env).catch((e) => console.log("fb links", e)));
     ctx.waitUntil(cardsMissing(env).catch((e) => console.log("link cards", e)));      // 30 Dec
     ctx.waitUntil(docsTidy(env).catch((e) => console.log("documents", e)));
@@ -402,7 +404,8 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
     const pf = await env.DB.prepare("SELECT page FROM page_follows WHERE user_id = ?").bind(me.id).all();
     return json({ user: { ...publicUser(me, env, true), following: f.results.map((r) => r.followee), following_pages: pf.results.map((r) => r.page) } });
   }
-  if (p === "/api/desk" || p.startsWith("/api/desk/")) return deskRoute(req, env, me, m, p, { owner: isEditor(me, env), json,
+  if (p === "/api/desk" || p.startsWith("/api/desk/")) return deskRoute(req, env, me, m, p, { owner: isEditor(me, env), json, send: (chat, text) => tgSend(env, chat, text),
+    origins: env.LINK_LOCAL ? ["https://taprom.com", "http://localhost:8000"] : ["https://taprom.com"],
     tell: (text) => { for (const chat of String(env.EDITOR_TG_IDS || "").split(",").map((x) => x.trim()).filter(Boolean)) ctx.waitUntil(tgSend(env, chat, text).catch(() => false)); } });
   if (m === "POST" && p === "/api/logout") return logout(req, env);
   if (m === "POST" && p === "/api/fix-links") return json(await fixFbLinks(env));
@@ -510,7 +513,8 @@ export async function checkTelegram(data, botToken, nowSec = now()) {
   const secret = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(botToken));
   const hash = await hmacHex(secret, check);
   if (hash !== String(data.hash).toLowerCase()) return false;
-  return nowSec - Number(data.auth_date) < DAY;
+  const age = nowSec - Number(data.auth_date);
+  return age < SIGN_FRESH && age > -300;                     // 31 Dec: was a whole day; the answer of Telegram travels in an address, so an old one must be worth nothing
 }
 
 async function signInTelegram(req, env) {
@@ -525,7 +529,7 @@ async function signInTelegram(req, env) {
     .bind(String(data.id), name, data.username || null, data.photo_url || null, now()).run();
   const user = await db.prepare(`${USER_SQL} WHERE u.tg_id = ?`).bind(String(data.id)).first();
   const token = [...crypto.getRandomValues(new Uint8Array(24))].map((b) => b.toString(16).padStart(2, "0")).join("");
-  await db.prepare("INSERT INTO sessions (token, user_id, expires) VALUES (?, ?, ?)").bind(token, user.id, now() + SESSION_DAYS * DAY).run();
+  await db.prepare("INSERT INTO sessions (token, user_id, expires) VALUES (?, ?, ?)").bind(await sessionKey(token), user.id, now() + SESSION_DAYS * DAY).run();
   await db.prepare("DELETE FROM sessions WHERE expires < ?").bind(now()).run();
   return json({ token, user: publicUser(user, env, true) });
 }
@@ -556,16 +560,27 @@ async function saveProfile(req, env, me) {
   return json({ user: publicUser(u, env, true) });
 }
 
+// 31 Dec (security): the database keeps only the fingerprint of a sign-in ("h:" + SHA-256). Whoever reads the database cannot sign in with it.
+// Sign-ins from before today are kept as they were; each is changed to its fingerprint at its next visit, and the hourly timer changes the rest.
+const TOKEN = /^[0-9a-f]{48}$/;
+const sessionKey = async (token) => "h:" + [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+async function hideSessions(env) {
+  const { results } = await env.DB.prepare("SELECT token FROM sessions WHERE token NOT LIKE 'h:%' LIMIT 40").all();
+  if (results.length) await env.DB.batch(await Promise.all(results.map(async (x) => env.DB.prepare("UPDATE OR REPLACE sessions SET token = ? WHERE token = ?").bind(await sessionKey(x.token), x.token))));
+}
 async function currentUser(req, env) {
   const h = req.headers.get("Authorization") || "";
-  const token = h.startsWith("Bearer ") ? h.slice(7) : "";
-  if (!token) return null;
-  return env.DB.prepare(`SELECT u.*, pr.bio, pr.updated AS setup_at, bd.kind AS badge, cs.adult FROM sessions s JOIN users u ON u.id = s.user_id
+  const raw = h.startsWith("Bearer ") ? h.slice(7) : "";
+  if (!TOKEN.test(raw)) return null;
+  const token = await sessionKey(raw);
+  return env.DB.prepare(`SELECT s.token AS s_token, u.*, pr.bio, pr.updated AS setup_at, bd.kind AS badge, cs.adult FROM sessions s JOIN users u ON u.id = s.user_id
       LEFT JOIN profiles pr ON pr.user_id = u.id LEFT JOIN badges bd ON bd.user_id = u.id LEFT JOIN consents cs ON cs.user_id = u.id
-      WHERE s.token = ? AND s.expires > ?`)
-    .bind(token, now()).first().then(async (u) => {
+      WHERE s.token IN (?, ?) AND s.expires > ?`)
+    .bind(token, raw, now()).first().then(async (u) => {
       // 16 Dec (Mak: "it left by itself"): a sign-in that is being used renews itself — 60 days from the last visit,
       // like Facebook. Written at most once a day per sign-in (cheap).
+      if (u && u.s_token === raw) await env.DB.prepare("UPDATE OR REPLACE sessions SET token = ? WHERE token = ?").bind(token, raw).run().catch(() => {});
+      if (u) delete u.s_token;
       if (u) await env.DB.prepare("UPDATE sessions SET expires = ? WHERE token = ? AND expires < ?")
         .bind(now() + SESSION_DAYS * DAY, token, now() + (SESSION_DAYS - 1) * DAY).run().catch(() => {});
       return u;
@@ -574,7 +589,7 @@ async function currentUser(req, env) {
 
 async function logout(req, env) {
   const token = (req.headers.get("Authorization") || "").slice(7);
-  if (token) await env.DB.prepare("DELETE FROM sessions WHERE token = ?").bind(token).run();
+  if (TOKEN.test(token)) await env.DB.prepare("DELETE FROM sessions WHERE token IN (?, ?)").bind(await sessionKey(token), token).run();
   return json({ ok: true });
 }
 
@@ -2110,6 +2125,8 @@ async function deleteMe(req, env, me) {
     db.prepare("DELETE FROM profiles WHERE user_id = ?").bind(uid),
     db.prepare("DELETE FROM consents WHERE user_id = ?").bind(uid),
     db.prepare("DELETE FROM desk_people WHERE user_id = ?").bind(uid),
+    db.prepare("DELETE FROM desk_doors WHERE user_id = ?").bind(uid),
+    db.prepare("DELETE FROM desk_codes WHERE user_id = ?").bind(uid),
     db.prepare("DELETE FROM desk_drafts WHERE by_user = ?").bind(uid),
     db.prepare("UPDATE desk_log SET by_user = NULL WHERE by_user = ?").bind(uid),
     db.prepare("DELETE FROM badges WHERE user_id = ?").bind(uid),
@@ -2228,7 +2245,7 @@ async function modBadges(env) {
 // Telegram alerts to the editor (hourly at :47 when something new waits; a summary every evening at 21:47 Cambodia)
 async function tgSend(env, chat, text) {
   if (!env.TELEGRAM_BOT_TOKEN || !chat) return false;
-  const r = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" },
+  const r = await fetch(`${env.TG_BASE || "https://api.telegram.org"}/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ chat_id: chat, text, disable_web_page_preview: true }) }).catch(() => null);
   return !!(r && r.ok);
 }

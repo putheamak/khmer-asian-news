@@ -34,6 +34,7 @@ class H(http.server.BaseHTTPRequestHandler):
         if self.path.startswith("/ask-services.json"): return self.send(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "docs", "ask-services.json"), encoding="utf-8")))
         if self.path.startswith("/osm/search"):             # OpenStreetMap stand-in (26 Dec)
             return self.send([{"name": "AEON Mall 2", "display_name": "AEON Mall 2, Street 1003, Sangkat Phnom Penh Thmei, Khan Sen Sok, Phnom Penh, 120801, Cambodia", "lat": "11.60", "lon": "104.88", "osm_type": "way", "osm_id": 1, "extratags": {"website": "https://www.aeonmall-sensokcity.com/"}}] if "AEON" in self.path else [])
+        if self.path.startswith("/tg-last/"): return self.send({"text": getattr(H, "tg", {}).get(self.path[9:], "")})      # 31 Dec: the last message "sent" by Telegram
         if self.path == "/web-asked": return self.send(getattr(H, "web", []))
         if self.path.startswith("/oa/works"): return self.send({"results": [{"title": "Tonle Sap Lake, Cambodia", "publication_year": 2015}]})
         if self.path.startswith("/ask-library.json"): return self.send(LIB)
@@ -74,6 +75,9 @@ class H(http.server.BaseHTTPRequestHandler):
         return "MODE: general\nANSWER:\nAngkor Wat was built in the early 12th century [3].\nNEXT:\n- Who built Angkor Wat?\n- How do I get there from Phnom Penh?\n- When is the best time to visit?"
     def do_POST(self):
         b = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        if self.path.startswith("/bot") and self.path.endswith("/sendMessage"):      # Telegram stand-in (31 Dec); person 999 never pressed START
+            if str(b.get("chat_id", "")).startswith("999"): self.send_response(403); self.end_headers(); return
+            H.tg = {**getattr(H, "tg", {}), str(b.get("chat_id")): b.get("text", "")}; return self.send({"ok": True})
         if self.path == "/search":                           # Tavily stand-in (26 Dec 14:36)
             q = b["query"].lower(); H.web = getattr(H, "web", []) + [b["query"]]
             hit = {"petrol": ("Petrol price in Cambodia", "https://www.oknha.news/social-eco/268592", "Regular petrol costs 3,900 riel a litre from 21 December to 1 January, the ministry said on Sunday."),

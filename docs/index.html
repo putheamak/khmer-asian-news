@@ -1943,8 +1943,9 @@ const TGBACK=(()=>{try{const qs=new URLSearchParams(location.search);if(!qs.get(
  history.replaceState(null,"",location.pathname+h);if(back)try{localStorage.removeItem("kan_signback")}catch(e){}
  return u.id&&u.hash?u:{bad:1}}catch(e){return null}})();
 function tgBackIn(){if(!TGBACK)return;if(TGBACK.bad){toast(t("pSignFail"));return}toast(t("pSigning"));window.kanTgAuth(TGBACK)}
+function deskBack(){let t0=0;try{t0=+localStorage.getItem("kan_desk")||0;localStorage.removeItem("kan_desk")}catch(e){}if(Date.now()-t0>900000)return false;location.href="/desk/";return true}
 window.kanTgAuth=async u=>{try{const r=await fetch(API+"/api/auth/telegram",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(u)});const d=await r.json();if(!r.ok)throw new Error(d.error);
- SESSION=d.token;localStorage.setItem("kan_session",SESSION);ME=d.user;await loadMod();if(CMP){CMP.need=false;if(CMP.kind==="signin")CMP=null;drawComposer()}toast(t("pSignedIn"));loadMyReposts().then(()=>patchAllActs());
+ SESSION=d.token;localStorage.setItem("kan_session",SESSION);ME=d.user;if(deskBack())return;await loadMod();if(CMP){CMP.need=false;if(CMP.kind==="signin")CMP=null;drawComposer()}toast(t("pSignedIn"));loadMyReposts().then(()=>patchAllActs());
  const moved=AFTER_SIGN==="mypage"?false:signBack();if(!ME.setup)askSetup();else if(AFTER_SIGN==="mypage"){AFTER_SIGN=null;goMyPage();return}if(!moved)render()}catch(e){toast(t("pSignFail"))}};
 const BKINDS=["journalist","official","business","organisation"];
 function vbadge(u){return u&&u.badge?`<span class="vbadge" title="${esc(t("bdgVer"))}">✔ ${esc(t("bdg_"+u.badge))}</span>`:""}
@@ -3142,6 +3143,9 @@ function screenSig(){return JSON.stringify([ME&&[ME.id,ME.name,ME.photo,ME.setup
    already open (before, only the address changed). «#mod» (the Telegram alert's "Open" link) opens Moderation for an
    editor (before: Home); for anyone else it is ignored. */
 function hashGo(h,boot){if(!h)return;
+ if(h==="desk-signin"){history.replaceState(history.state,"",location.pathname+location.search);try{localStorage.setItem("kan_desk",String(Date.now()))}catch(e){}      // 31 Dec: from the Desk; after signing in the reader goes back there
+  const go=()=>{if(ME)deskBack();else{CMP={kind:"signin",need:true};drawComposer()}};postsIn.then(go,go);return}
+ if(h==="desk-news"||h==="desk-bayon"){history.replaceState(history.state,"",location.pathname+location.search);view=h==="desk-news"?"talk":"bayon";thread=null;render();scrollTo(0,0);if(view==="bayon")loadBayon();return}
  if(h==="mod"||h==="mod-deals"){const go=()=>{if(h==="mod-deals")MTAB="deals";history.replaceState(history.state,"",location.pathname+location.search);if(!(ME&&ME.editor))return;
    view="mod";thread=null;topicF=null;clearCtx();MUSER=null;render();scrollTo(0,0);Promise.all([loadMod(),loadFlags(),loadBadges(),MTAB==="members"?loadMembers():MTAB==="deals"?loadModDeals():null]).then(render)};
   postsIn.then(go,go);return}

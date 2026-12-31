@@ -36,6 +36,47 @@ export function cleanOpp(d, { own, strict }) {
 }
 const KINDS = { opp: { id: /^opp-[a-z0-9-]{3,56}$/, clean: cleanOpp } };
 
+// ---- the second lock (31 Dec 17:44, Mak: security first) ----
+// Being signed in to Taprom is not enough: the Desk also needs a 6-digit code sent to the person's OWN Telegram. It then stays open 12 hours in that
+// browser with a cookie that no script can read (HttpOnly), that other sites cannot use (SameSite=Strict) and that is sent to /api/desk only.
+const OPEN = 12 * 3600, CODE = 600;
+const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+const sha = async (t) => hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)));
+const cookieOf = (req) => (/(?:^|;\s*)__Secure-desk=([0-9a-f]{64})(?:;|$)/.exec(req.headers.get("Cookie") || "") || [])[1] || "";
+const setCookie = (v, age) => `__Secure-desk=${v}; Path=/api/desk; Max-Age=${age}; HttpOnly; Secure; SameSite=Strict`;
+async function door(req, env, me, { json, send }) {
+  const db = env.DB, b = await req.json().catch(() => ({})), t = now(), hour = Math.floor(t / 3600);
+  if (b.do === "code") {
+    const had = await db.prepare("SELECT * FROM desk_codes WHERE user_id = ?").bind(me.id).first();
+    if (had && t - had.sent < 45) throw err("slow", 429);
+    if (had && had.hour === hour && had.n >= 6) throw err("later", 429);
+    let x; do x = crypto.getRandomValues(new Uint32Array(1))[0]; while (x >= 4294000000);      // every code equally likely
+    const code = String(x % 1000000).padStart(6, "0");
+    await db.prepare("INSERT INTO desk_codes (user_id, code, tries, expires, sent, hour, n) VALUES (?1, ?2, 0, ?3, ?4, ?5, 1) ON CONFLICT(user_id) DO UPDATE SET code = ?2, tries = 0, expires = ?3, sent = ?4, n = CASE WHEN hour = ?5 THEN n + 1 ELSE 1 END, hour = ?5")
+      .bind(me.id, await sha(`${me.id}:${code}:${env.TELEGRAM_BOT_TOKEN}`), t + CODE, t, hour).run();
+    if (!(await send(me.tg_id, `🔐 ${code}\n\nលេខកូដបើក «ការិយាល័យ តាព្រហ្ម» (១០ នាទី)។ កុំប្រាប់លេខនេះដល់នរណាម្នាក់ ទោះជាអ្នកនិយាយថាជាបុគ្គលិកតាព្រហ្មក៏ដោយ។\nCode to open the Taprom Desk (10 minutes). Never tell it to anyone.`))) {
+      await db.prepare("UPDATE desk_codes SET expires = 0, sent = 0 WHERE user_id = ?").bind(me.id).run();
+      throw err("bot", 502);
+    }
+    return json({ ok: true });
+  }
+  if (b.do === "open") {
+    // the try is counted before the code is compared, in one step: many guesses at once cannot slip through
+    const c = await db.prepare("UPDATE desk_codes SET tries = tries + 1 WHERE user_id = ? AND tries < 5 AND expires > ? RETURNING code").bind(me.id, t).first();
+    if (!c) throw err("old", 401);
+    if (c.code !== (await sha(`${me.id}:${String(b.code || "").replace(/\D/g, "")}:${env.TELEGRAM_BOT_TOKEN}`))) throw err("code", 401);
+    const key = hex(crypto.getRandomValues(new Uint8Array(32)));
+    await db.batch([db.prepare("UPDATE desk_codes SET expires = 0 WHERE user_id = ?").bind(me.id), db.prepare("DELETE FROM desk_doors WHERE expires < ?").bind(t),
+      db.prepare("INSERT INTO desk_doors (h, user_id, created, expires) VALUES (?, ?, ?, ?)").bind(await sha(key), me.id, t, t + OPEN), logRow(db, "door", String(me.id), null, "open", null, me.id)]);
+    return json({ ok: true }, 200, { "Set-Cookie": setCookie(key, OPEN) });
+  }
+  if (b.do === "close") {
+    await db.prepare(b.all ? "DELETE FROM desk_doors WHERE user_id = ?2 OR h = ?1" : "DELETE FROM desk_doors WHERE h = ?1 AND user_id = ?2").bind(await sha(cookieOf(req)), me.id).run();
+    return json({ ok: true }, 200, { "Set-Cookie": setCookie("0", 0) });
+  }
+  throw err("missing", 404);
+}
+
 const parse = (s) => { try { return JSON.parse(s); } catch { return {}; } };
 async function snap(db, kind, id) {
   const [i, m, t] = await db.batch([
@@ -64,10 +105,14 @@ export async function deskOver(env, all) {
   return r.results.map((x) => ({ id: x.id, own: !!x.own, data: parse(x.data) }));
 }
 
-export async function deskRoute(req, env, me, m, p, { owner, json, tell }) {
+export async function deskRoute(req, env, me, m, p, { owner, json, tell, send, origins }) {
   const db = env.DB;
   if (!me) throw err("signin", 401);
   if (!owner && !(await db.prepare("SELECT role FROM desk_people WHERE user_id = ?").bind(me.id).first())) throw err("closed", 403);
+  if (m !== "GET" && !origins.includes(req.headers.get("Origin") || "")) throw err("origin", 403);      // only from the Desk page itself
+  if (m === "POST" && p === "/api/desk/door") return door(req, env, me, { json, send });
+  const key = cookieOf(req);
+  if (!key || !(await db.prepare("SELECT 1 AS x FROM desk_doors WHERE h = ? AND user_id = ? AND expires > ?").bind(await sha(key), me.id, now()).first())) throw err("door", 401);
   let mm;
   if (m === "GET" && p === "/api/desk") {
     const q = [
@@ -87,7 +132,7 @@ export async function deskRoute(req, env, me, m, p, { owner, json, tell }) {
     if (!owner) throw err("owner", 403);
     if (b.remove) {
       const u = await db.prepare("SELECT name FROM users WHERE id = ?").bind(+b.remove).first();
-      await db.batch([db.prepare("DELETE FROM desk_people WHERE user_id = ?").bind(+b.remove), logRow(db, "people", String(+b.remove), u?.name, "person_out", null, me.id)]);
+      await db.batch([db.prepare("DELETE FROM desk_people WHERE user_id = ?").bind(+b.remove), db.prepare("DELETE FROM desk_doors WHERE user_id = ?").bind(+b.remove), logRow(db, "people", String(+b.remove), u?.name, "person_out", null, me.id)]);
       return json({ ok: true });
     }
     const name = String(b.username || "").trim().replace(/^@/, "").toLowerCase();

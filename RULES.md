@@ -2059,3 +2059,14 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - New content = one entry in KINDS (server) + one form (page). Proposed order, waits for Mak: 2. phone numbers, offices and the five guide pages; 3. answers of Ask Taprom (exams first, rule of 25 Dec 22:59); 4. Watch tonight and Bayon.
 - Chosen over a ready-made CMS (WordPress, Directus…): stays on the free plan, one sign-in, the robots and the site keep working as they are.
 - Tests: server test "31 Dec: the Desk…", `tools/local/check_desk.py`. Run check_opportunities.py on a clean database (the server tests leave entries in it).
+
+### 31 Dec 2026, 17:44 — Security first (Mak: "I could not log in Desk… make sure data and system security… for hacker")
+- **Division of work (Mak):** people update ALL content by hand through the Desk, never through code; Claude is the engineer for the system, the technology and its security.
+- He could not sign in: the Desk only said "sign in on the main page". Now it leads to Telegram itself and comes back, says which account is signed in and offers another one. It works at taprom.com only (other addresses are sent there).
+- **Second lock of the Desk:** a 6-digit code to the person's own Telegram (10 minutes, 5 tries, 45 s between codes, 6 an hour); open 12 hours in that browser. Cookie HttpOnly + Secure + SameSite=Strict, path /api/desk;
+  writing only from https://taprom.com. Never weaken it without Mak's word. No script of another company in docs/desk/ (own file desk.js, CSP in docs/_headers).
+- Sign-ins are kept in the database only as fingerprints (SHA-256); a Telegram answer is good for 15 minutes (was a day).
+- docs/_headers: only Telegram may show our pages in a frame (its web version needs it for Phsar's order form); https always; no camera, microphone, payment.
+- tests/test_security.py keeps these rules and looks for keys in the files. Checked 31 Dec: no key was ever in the repository's history.
+- Known and told to Mak: Moderation still opens with the ordinary editor sign-in (no code); the accounts of Telegram, GitHub, Cloudflare and Namecheap need two-step verification, which only he can turn on.
+- Lesson: never run a check that mixes several databases' leftovers: fresh database → server tests → browser checks. Compare with the version before the change from the SAME state.

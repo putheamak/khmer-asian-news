@@ -566,3 +566,7 @@ CREATE TABLE IF NOT EXISTS desk_drafts (kind TEXT NOT NULL, id TEXT NOT NULL, ow
 CREATE TABLE IF NOT EXISTS desk_log (n INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, id TEXT NOT NULL, title TEXT, action TEXT NOT NULL, before TEXT, by_user INTEGER, created INTEGER NOT NULL);
 -- helpers: they write and send; only editors (EDITOR_TG_IDS) publish
 CREATE TABLE IF NOT EXISTS desk_people (user_id INTEGER PRIMARY KEY, role TEXT NOT NULL DEFAULT 'writer', added_by INTEGER, created INTEGER NOT NULL);
+-- 31 Dec 2026, 17:44 (Mak: "make sure data and system security"): the Desk's second lock. A one-time code to the person's own Telegram opens it for 12 hours.
+-- Only fingerprints (SHA-256) are kept, never the code or the key itself.
+CREATE TABLE IF NOT EXISTS desk_codes (user_id INTEGER PRIMARY KEY, code TEXT NOT NULL, tries INTEGER NOT NULL DEFAULT 0, expires INTEGER NOT NULL, sent INTEGER NOT NULL, hour INTEGER NOT NULL, n INTEGER NOT NULL DEFAULT 1);
+CREATE TABLE IF NOT EXISTS desk_doors (h TEXT PRIMARY KEY, user_id INTEGER NOT NULL, created INTEGER NOT NULL, expires INTEGER NOT NULL);

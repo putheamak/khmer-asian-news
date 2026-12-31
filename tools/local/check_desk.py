@@ -6,6 +6,34 @@ def call(path, body=None, token=None):
     h = {"Content-Type": "application/json"}
     if token: h["Authorization"] = "Bearer " + token
     return json.load(urllib.request.urlopen(urllib.request.Request(LOCAL + path, data=json.dumps(body).encode() if body is not None else None, headers=h, method="POST" if body is not None else "GET")))
+ORI = "https://taprom.com"      # the lock belongs to this address: the test plays taprom.com, with the rules of docs/_headers
+def csp(path):
+    out, on = [], False
+    for l in open(DOCS + "/_headers", encoding="utf-8"):
+        if l.startswith("/"): on = l.strip() == "/*" or (l.strip().endswith("/*") and path.startswith(l.strip()[:-1]))
+        elif on and "Content-Security-Policy:" in l: out.append(l.split(":", 1)[1].strip())
+    return ", ".join(out)
+def code(tg):
+    import re
+    return re.search(r"\d{6}", json.load(urllib.request.urlopen(f"http://127.0.0.1:8790/tg-last/{tg}"))["text"]).group()
+def desk(tk):
+    h = {"Authorization": "Bearer " + tk, "Cookie": "; ".join(f"{c['name']}={c['value']}" for c in JAR[tk] if c["name"] == "__Secure-desk")}
+    return json.load(urllib.request.urlopen(urllib.request.Request(LOCAL + "/api/desk", headers=h)))
+def serve(r, j=None):      # taprom.com = the files of docs/ + the local post server
+    from urllib.parse import urlparse
+    import mimetypes
+    u = urlparse(r.request.url)
+    if u.path.startswith(("/api/", "/m/")):
+        h = {k: v for k, v in r.request.all_headers().items() if not k.startswith(":") and k not in ("host", "content-length")}
+        q = urllib.request.Request(LOCAL + u.path + ("?" + u.query if u.query else ""), data=r.request.post_data_buffer, headers=h, method=r.request.method)
+        try: a = urllib.request.urlopen(q)
+        except urllib.error.HTTPError as e: a = e
+        return r.fulfill(status=a.status, headers={k.lower(): v for k, v in a.headers.items() if k.lower() in ("content-type", "set-cookie", "cache-control")}, body=a.read())
+    if j is not None and u.path == "/opportunities.json": return r.fulfill(json=j)
+    f = DOCS + u.path + ("index.html" if u.path.endswith("/") else "")
+    if not os.path.isfile(f): return r.fulfill(status=404, body="")
+    return r.fulfill(status=200, headers={"content-type": (mimetypes.guess_type(f)[0] or "application/octet-stream") + "; charset=utf-8", "content-security-policy": csp(u.path)}, body=open(f, "rb").read())
+JAR = {}
 def sign(tg, name):
     d = {"id": str(tg), "first_name": name, "username": "u" + str(tg), "auth_date": str(int(time.time()))}
     c = "\n".join(f"{k}={d[k]}" for k in sorted(d)); d["hash"] = hmac.new(hashlib.sha256(b"123456:TESTTOKEN").digest(), c.encode(), hashlib.sha256).hexdigest()
@@ -21,23 +49,33 @@ def chk(label, ok, extra=""):
 with sync_playwright() as p:
     b = p.chromium.launch()
     def page(token, w=412, h=915, path="/desk/", lang="km"):
-        ctx = b.new_context(viewport={"width": w, "height": h}); g = ctx.new_page(); errs = []; g.on("pageerror", lambda e: errs.append(str(e)[:200]))
+        ctx = b.new_context(viewport={"width": w, "height": h}, service_workers="block"); g = ctx.new_page(); errs = []; g.on("pageerror", lambda e: errs.append(str(e)[:200]))
+        g.on("console", lambda m: "Content Security Policy" in m.text and errs.append(m.text[:200]))
+        if token in JAR: ctx.add_cookies(JAR[token])
         def route(r):
             u = r.request.url
-            if u.startswith(LIVE): return r.fulfill(response=r.fetch(url=LOCAL + u[len(LIVE):]))
-            if "/opportunities.json" in u: return r.fulfill(json=J)
-            return r.continue_() if u.startswith("http://localhost:8000") else r.abort()
+            return serve(r, J) if u.startswith(ORI + "/") else r.abort()
         g.route("**/*", route)
-        g.add_init_script(f"try{{if(!localStorage.getItem('kan2'))localStorage.setItem('kan2',JSON.stringify({{lang:'{lang}'}}));" + (f"localStorage.setItem('kan_session',{json.dumps(token)})" if token else "") + "}catch(e){}")
-        g.goto("http://localhost:8000" + path, wait_until="load"); g.wait_for_timeout(1500); return g, errs
+        g.add_init_script(f"try{{if(!localStorage.getItem('kan2'))localStorage.setItem('kan2',JSON.stringify({{lang:'{lang}'}}));" + (f"if(!localStorage.getItem('t1')){{localStorage.setItem('t1','1');localStorage.setItem('kan_session',{json.dumps(token)})}}" if token else "") + "}catch(e){}")
+        g.goto("https://taprom.com" + path, wait_until="load"); g.wait_for_timeout(1500); return g, errs
     txt = lambda g: g.inner_text("main"); fits = lambda g: g.evaluate("document.documentElement.scrollWidth<=innerWidth")
     g, e = page(None); chk("no sign-in: asked to sign in", "ចូលគណនី" in txt(g) and not g.is_visible("nav"))
-    g, e = page(rd); chk("an ordinary member: closed", "អ្នកជួយប៉ុណ្ណោះ" in txt(g))
+    chk("sign-in button leads to Telegram", g.locator("a[href='/#desk-signin']").count() == 1); g.click("main a.btn"); g.wait_for_timeout(2500); chk("main page opens the sign-in window", g.locator("#tgLogin").count() == 1, g.url)
+    d = {"id": "1001", "first_name": "Mak", "username": "u1001", "auth_date": str(int(time.time()))}; c_ = "\n".join(f"{k}={d[k]}" for k in sorted(d)); d["hash"] = hmac.new(hashlib.sha256(b"123456:TESTTOKEN").digest(), c_.encode(), hashlib.sha256).hexdigest()
+    g.evaluate("u=>window.kanTgAuth(u)", d); g.wait_for_url("**/desk/", timeout=8000); g.wait_for_timeout(1500); chk("after Telegram: straight back to the Desk, step 2", "ជំហានទី ២" in txt(g) and "Mak" in txt(g))
+    g, e = page(rd); chk("an ordinary member: told which account, can change it", "«Reader»" in txt(g) and g.locator("[data-a=other]").count() == 1); g.click("[data-a=other]"); g.wait_for_timeout(2500); chk("change account: signed out, sign-in window", g.locator("#tgLogin").count() == 1 and not g.evaluate("localStorage.getItem('kan_session')"))
+    def unlock(token, tg, name):
+        g, e = page(token); chk(name + ": closed until the code", g.locator("[data-a=code]").count() == 1 and not g.is_visible("nav")); g.click("[data-a=code]"); g.wait_for_timeout(900)
+        if g.locator("#cf").count() == 0: chk(name + ": code box", False, g.inner_text("#toast")); return
+        g.fill("#cf input", "12"); g.click("#cf .pri"); g.wait_for_timeout(300); bad = "មិនត្រឹមត្រូវ" in g.inner_text("#ce"); g.screenshot(path="/tmp/desk-door.png")
+        g.fill("#cf input", " ".join(["".join(chr(0x17E0 + int(x)) for x in code(tg))[:3], "".join(chr(0x17E0 + int(x)) for x in code(tg))[3:]])); g.click("#cf .pri"); g.wait_for_timeout(1500)
+        chk(name + ": opens with the code (also in Khmer digits, with a space)", bad and g.is_visible("nav"), f"{bad} {e} {g.inner_text('#toast')} {txt(g)[:120]!r}"); JAR[token] = g.context.cookies(); chk(name + ": no script can read the key", "__Secure-desk" not in g.evaluate("document.cookie") and any(c["name"] == "__Secure-desk" and c["httpOnly"] and c["sameSite"] == "Strict" for c in JAR[token])); return g
+    unlock(ed, 1001, "editor")
     # the editor names a helper
     g, e = page(ed, path="/desk/#people"); g.fill("[name=u]", "@nobody-x"); g.click("#pf .pri"); g.wait_for_timeout(700); chk("unknown helper: said in plain words", "រកមិនឃើញឈ្មោះ" in g.inner_text("#toast"))
     g.fill("[name=u]", f"@u{HT}"); g.click("#pf .pri"); g.wait_for_timeout(1200); chk("helper added", "Sokha" in txt(g)); chk("editor: no page errors", not e, str(e))
     # the helper writes a new one on a small phone
-    h, he = page(hp, 360, 740); chk("helper: two tabs only, no moderation", h.locator("nav a").count() == 2 and "ការត្រួតពិនិត្យ (" not in txt(h))
+    unlock(hp, HT, "helper"); h, he = page(hp, 360, 740); chk("helper: two tabs only, no moderation", h.locator("nav a").count() == 2 and "ការត្រួតពិនិត្យ (" not in txt(h))
     h.click("text=បន្ថែមឱកាសថ្មី"); h.wait_for_timeout(300); h.click("[data-a=go]"); h.wait_for_timeout(300)
     chk("empty form: every missing place is marked in red", h.locator(".f.bad").count() == 8, str(h.locator(".f.bad").count()))
     chk("helper has «send», not «publish»", "ផ្ញើឱ្យពិនិត្យ" in h.inner_text(".bar") and "ផ្សាយ" not in h.inner_text(".bar"))
@@ -53,22 +91,22 @@ with sync_playwright() as p:
     o, oe = page(rd, path="/opportunities/"); chk("readers see nothing yet", V["title_km"] not in o.inner_text("#list") and f"ពីម៉ាស៊ីន {R}" not in o.inner_text("#list"))
     # the editor: home, sends back, publishes
     g, e = page(ed); chk("editor's home: what waits, the robots", "អ្នកជួយបានផ្ញើមក" in txt(g) and "ដំណើរការ" in txt(g) or "យឺត" in txt(g)); g.wait_for_timeout(500); g.screenshot(path="/tmp/desk-home.png", full_page=True); chk("home fits", fits(g))
-    g.goto("http://localhost:8000/desk/#opp/" + NID); g.wait_for_timeout(1500); g.fill("#bn", "សូមដាក់ឈ្មោះអង្គការពេញ"); g.click("[data-a=back]"); g.wait_for_timeout(1300)
-    h.goto("http://localhost:8000/desk/#opp/" + NID); h.reload(); h.wait_for_timeout(1500); chk("helper reads the editor's note", "សូមដាក់ឈ្មោះអង្គការពេញ" in txt(h)); h.fill("[name=org]", "អង្គការសាកល្បង ពេញ"); h.click("[data-a=go]"); h.wait_for_timeout(1300)
-    g.goto("http://localhost:8000/desk/#opp/" + NID); g.reload(); g.wait_for_timeout(1500); g.click("[data-a=go]"); g.wait_for_timeout(400); chk("publish asks once more", "ចុចម្ដងទៀត" in g.inner_text(".bar") and any(x["id"] == NID for x in call("/api/desk", None, ed)["drafts"]))
+    g.goto("https://taprom.com/desk/#opp/" + NID); g.wait_for_timeout(1500); g.fill("#bn", "សូមដាក់ឈ្មោះអង្គការពេញ"); g.click("[data-a=back]"); g.wait_for_timeout(1300)
+    h.goto("https://taprom.com/desk/#opp/" + NID); h.reload(); h.wait_for_timeout(1500); chk("helper reads the editor's note", "សូមដាក់ឈ្មោះអង្គការពេញ" in txt(h)); h.fill("[name=org]", "អង្គការសាកល្បង ពេញ"); h.click("[data-a=go]"); h.wait_for_timeout(1300)
+    g.goto("https://taprom.com/desk/#opp/" + NID); g.reload(); g.wait_for_timeout(1500); g.click("[data-a=go]"); g.wait_for_timeout(400); chk("publish asks once more", "ចុចម្ដងទៀត" in g.inner_text(".bar") and any(x["id"] == NID for x in desk(ed)["drafts"]))
     g.click("[data-a=go]"); g.wait_for_timeout(1500); chk("published", "បានផ្សាយ" in g.inner_text("#toast"))
     o, oe = page(rd, path="/opportunities/"); c = o.locator("#" + NID); chk("readers see it on Opportunities", c.count() == 1 and "អង្គការសាកល្បង ពេញ" in c.inner_text() and "AI" not in c.inner_text() and "<b>" in c.inner_text(), str(oe))
     o.click("[data-l=en]"); o.wait_for_timeout(300); chk("English reader: Khmer text where no English", "ជំនួយសម្រាប់ភូមិ" in c.inner_text() and "undefined" not in c.inner_text() and "USD 5,000" in c.inner_text())
     m, me_ = page(rd, path="/"); m.wait_for_timeout(1500); chk("main page still draws its box", m.locator(".oppbox,.opps,section").count() > 0 and not me_, str(me_))
     # a call of the daily search: change one thing, publish; the rest still follows the file
-    RID = f"opp-new-{R}"; g.goto("http://localhost:8000/desk/#opp/" + RID); g.reload(); g.wait_for_timeout(1500); g.fill("[name=amount_km]", V["amount_km"]); g.click("[data-a=go]"); g.wait_for_timeout(200); g.click("[data-a=go]"); g.wait_for_timeout(1500)
-    it = next((x for x in call("/api/desk", None, ed)["items"] if x["id"] == RID), None); chk("only the changed field is kept", it and sorted(it["data"]) == ["amount_km", "checked", "hand"], str(it and it["data"]))
+    RID = f"opp-new-{R}"; g.goto("https://taprom.com/desk/#opp/" + RID); g.reload(); g.wait_for_timeout(1500); g.fill("[name=amount_km]", V["amount_km"]); g.click("[data-a=go]"); g.wait_for_timeout(200); g.click("[data-a=go]"); g.wait_for_timeout(1500)
+    it = next((x for x in desk(ed)["items"] if x["id"] == RID), None); chk("only the changed field is kept", it and sorted(it["data"]) == ["amount_km", "checked", "hand"], str(it and it["data"]))
     J["items"][-1]["who_km"] = "ថ្មីពីម៉ាស៊ីន"; o, _ = page(rd, path="/opportunities/"); s = o.inner_text("#" + RID); chk("the file's later correction and the person's text are both shown", "ថ្មីពីម៉ាស៊ីន" in s and "៥,០០០" in s)
     # undo from the history
-    g.goto("http://localhost:8000/desk/#log"); g.wait_for_timeout(900); g.screenshot(path="/tmp/desk-log.png"); u = g.locator("[data-a=undo]").first; u.click(); g.wait_for_timeout(200); g.locator("[data-a=undo]").first.click(); g.wait_for_timeout(1400)
+    g.goto("https://taprom.com/desk/#log"); g.wait_for_timeout(900); g.screenshot(path="/tmp/desk-log.png"); u = g.locator("[data-a=undo]").first; u.click(); g.wait_for_timeout(200); g.locator("[data-a=undo]").first.click(); g.wait_for_timeout(1400)
     chk("undo", "ដូចមុន" in g.inner_text("#toast") and not any(x["id"] == RID for x in call("/api/opps")["desk"])); o, _ = page(rd, path="/opportunities/"); chk("readers: the call waits again", o.locator("#" + RID).count() == 0)
     # hide
-    g.goto("http://localhost:8000/desk/#opp/" + NID); g.wait_for_timeout(700); g.click("[data-a=hide]"); g.wait_for_timeout(200); g.click("[data-a=hide]"); g.wait_for_timeout(1300); chk("hidden, can be shown again", g.locator("[data-a=show]").count() == 1); o, _ = page(rd, path="/opportunities/"); chk("readers: gone", o.locator("#" + NID).count() == 0)
+    g.goto("https://taprom.com/desk/#opp/" + NID); g.wait_for_timeout(700); g.click("[data-a=hide]"); g.wait_for_timeout(200); g.click("[data-a=hide]"); g.wait_for_timeout(1300); chk("hidden, can be shown again", g.locator("[data-a=show]").count() == 1); o, _ = page(rd, path="/opportunities/"); chk("readers: gone", o.locator("#" + NID).count() == 0)
     chk("editor: no errors", not e, str(e))
     for w_, h_ in ((320, 640), (820, 1180), (1440, 900)):
         for hs in ("home", "opp", "opp/" + NID, "log", "people"):
@@ -77,6 +115,7 @@ with sync_playwright() as p:
                 if not fits(g) or e or "undefined" in txt(g): chk(f"{w_} {hs} {lg}", False, str(e) + str(fits(g)))
         chk(f"{w_}: all pages fit in both languages", True)
     g, e = page(ed, 1440, 900, "/desk/#opp", "en"); g.screenshot(path="/tmp/desk-list.png")
+    g, e = page(ed, path="/desk/"); g.screenshot(path="/tmp/desk-home.png", full_page=True); g.click("#lock"); g.wait_for_timeout(1300); chk("closed by hand", g.locator("[data-a=code]").count() == 1 and not g.is_visible("nav")); g.reload(); g.wait_for_timeout(1200); chk("…and stays closed", not g.is_visible("nav"))
     m, _ = page(ed, 1440, 900, "/"); chk("menu: Desk for the editor", m.locator("#navItems a[href='/desk/']").count() == 1); m, _ = page(rd, 1440, 900, "/"); chk("menu: not for readers", m.locator("a[href='/desk/']").count() == 0)
     b.close()
 print("ALL PASS" if not fails else f"{len(fails)} FAILED: {fails}"); sys.exit(bool(fails))

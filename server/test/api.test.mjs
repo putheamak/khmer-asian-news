@@ -1424,8 +1424,57 @@ test("Ask: district governors of the whole country", async () => {
   const h = await ask("សាលាស្រុកល្វាឯមនៅឯណា?"); assert.match(h.map, /11\.49751/); assert.equal(h.sources[0].kind, "osm");
 });
 
+// 31 Dec 17:44: the Desk's second lock: the code from Telegram (stand-in: fakegem.py) and the cookie
+function deskApi() {
+  const jar = {};
+  const call = async (path, { method = "GET", body, token, origin = "https://taprom.com" } = {}) => {
+    const headers = { "Content-Type": "application/json", Origin: origin }; if (token) { headers.Authorization = "Bearer " + token; if (jar[token] && path.startsWith("/api/desk")) headers.Cookie = jar[token]; }
+    const r = await fetch(BASE + path, { method, headers, body: body ? JSON.stringify(body) : undefined }), sc = r.headers.get("Set-Cookie");
+    if (sc && token) jar[token] = sc.split(";")[0]; return { status: r.status, data: await r.json().catch(() => null), headers: r.headers, sc };
+  };
+  const code = async (tg) => (/\d{6}/.exec((await (await fetch("http://127.0.0.1:8790/tg-last/" + tg)).json()).text) || [])[0];
+  const door = (token, body, origin) => call("/api/desk/door", { method: "POST", token, body, origin });
+  const openDesk = async (token, tg) => { let a = await door(token, { do: "code" }); if (a.data.error === "desk:slow") { await new Promise((r) => setTimeout(r, 46000)); a = await door(token, { do: "code" }); } assert.equal(a.status, 200, JSON.stringify(a.data)); const r = await door(token, { do: "open", code: await code(tg) }); assert.equal(r.status, 200, JSON.stringify(r.data)); return r; };
+  return { api: call, openDesk, door, code, jar };
+}
+test("31 Dec: the Desk's second lock: code, tries, cookie, other sites, closing", async () => {
+  const { api, door, code, jar } = deskApi(), tg = 730000 + run, w = await signIn(tg, "Writer"), ed = await signIn(1001, "Mak"), get = async (t) => (await api("/api/desk", { token: t }));
+  assert.equal((await door(w, { do: "code" })).data.error, "desk:closed");                 // not a helper: no code at all
+  const other = deskApi(); assert.equal((await other.door(ed, { do: "code" })).status, 200); const c = await code(1001);
+  assert.equal((await other.door(ed, { do: "code" })).data.error, "desk:slow");
+  assert.equal((await other.door(ed, { do: "open", code: c }, "https://evil.example")).data.error, "desk:origin");
+  const wrong = String((+c + 1) % 1000000).padStart(6, "0");
+  assert.equal((await other.door(ed, { do: "open", code: wrong })).data.error, "desk:code");
+  const o = await other.door(ed, { do: "open", code: c }); assert.equal(o.status, 200);
+  for (const x of ["HttpOnly", "Secure", "SameSite=Strict", "Path=/api/desk"]) assert.ok(o.sc.includes(x), x);
+  assert.equal((await other.door(ed, { do: "open", code: c })).data.error, "desk:old");      // one code opens once
+  assert.equal((await other.api("/api/desk", { token: ed })).status, 200);
+  assert.equal((await get(ed)).data.error, "desk:door");                                   // another browser with the same sign-in: closed
+  jar[w] = other.jar[ed]; assert.equal((await get(w)).status, 403);
+  await other.api("/api/desk/people", { method: "POST", token: ed, body: { username: "u" + tg } });
+  assert.equal((await get(w)).data.error, "desk:door");                                    // Mak's key in somebody else's hands opens nothing
+  assert.equal((await other.api("/api/desk/people", { method: "POST", token: ed, body: { username: "x" }, origin: "https://evil.example" })).data.error, "desk:origin");
+  // five wrong tries, also all at once, and the right code is worth nothing
+  assert.equal((await door(w, { do: "code" })).status, 200); const c2 = await code(tg), bad = String((+c2 + 7) % 1000000).padStart(6, "0");
+  const many = await Promise.all(Array.from({ length: 12 }, () => door(w, { do: "open", code: bad }))); assert.ok(many.filter((r) => r.data.error === "desk:code").length <= 5);
+  assert.equal((await door(w, { do: "open", code: c2 })).data.error, "desk:old");
+  // Telegram cannot reach the person
+  const mute = 99900000 + run, m = await signIn(mute, "Mute"); await other.api("/api/desk/people", { method: "POST", token: ed, body: { username: "u" + mute } });
+  assert.equal((await door(m, { do: "code" })).data.error, "desk:bot");
+  await other.door(ed, { do: "close", all: true }); assert.equal((await other.api("/api/desk", { token: ed })).data.error, "desk:door");
+});
+test("31 Dec: an old Telegram answer is refused, a made-up or stored key signs nobody in", async () => {
+  const old = tgLogin(740000 + run, "Old"); old.auth_date = String(+old.auth_date - 3600); delete old.hash;
+  const check = Object.keys(old).sort().map((k) => `${k}=${old[k]}`).join("\n"); old.hash = createHmac("sha256", createHash("sha256").update(BOT).digest()).update(check).digest("hex");
+  assert.equal((await api("/api/auth/telegram", { method: "POST", body: old })).status, 401);
+  const t = await signIn(740000 + run, "Now"), h = "h:" + createHash("sha256").update(t).digest("hex");
+  assert.ok((await api("/api/me", { token: t })).data.user);
+  for (const x of [h, h.slice(2), "0".repeat(48), t + "0"]) assert.equal((await api("/api/me", { token: x })).data.user, null);      // what the database holds is no key
+  await api("/api/logout", { method: "POST", token: t }); assert.equal((await api("/api/me", { token: t })).data.user, null);
+});
+
 test("31 Dec: the Desk: helpers write, only an editor publishes, everything can be undone", async () => {
-  const ed = await signIn(1001, "Mak"), hid = 710000 + run, helper = await signIn(hid, "Helper"), other = await signIn(720000 + run, "Other");
+  const { api, openDesk } = deskApi(); const ed = await signIn(1001, "Mak"), hid = 710000 + run, helper = await signIn(hid, "Helper"), other = await signIn(720000 + run, "Other");
   const D = (body, token, id = "new") => api("/api/desk/opp/" + id, { method: "POST", token, body }), get = async (token = ed) => (await api("/api/desk", { token })).data;
   const pub = async (id) => { const d = (await api("/api/opps")).data; return { m: d.marks.find((x) => x.pub === id), d: d.desk.find((x) => x.id === id) }; };
   const full = { tab: "fund", org: "UNDP", title: "Small grants", title_km: "ជំនួយតូច", url: "https://undp.org/x", closes: "2027-03-01T23:59:00+07:00", who_km: "អង្គការ", amount_km: "៥ ០០០ ដុល្លារ", sum_km: "សាកល្បង។" };
@@ -1433,9 +1482,12 @@ test("31 Dec: the Desk: helpers write, only an editor publishes, everything can 
   assert.equal((await api("/api/desk")).status, 401);
   assert.equal((await api("/api/desk", { token: helper })).status, 403);
   assert.equal((await D({ do: "publish", data: full }, other)).status, 403);
+  assert.equal((await api("/api/desk", { token: ed })).data.error, "desk:door");             // an editor's sign-in alone does not open it
+  await openDesk(ed, 1001);
   assert.equal((await api("/api/desk/people", { method: "POST", token: helper, body: { username: "u" + hid } })).status, 403);
   assert.equal((await api("/api/desk/people", { method: "POST", token: ed, body: { username: "nobody-here" } })).status, 404);
   assert.equal((await api("/api/desk/people", { method: "POST", token: ed, body: { username: "@U" + hid } })).status, 200);
+  await openDesk(helper, hid);
   // a helper: draft, send; nothing else
   let r = await D({ do: "draft", data: { ...full, sum_km: "", closes: null } }, helper); const id = r.data.id;
   assert.equal(r.status, 200, JSON.stringify(r.data)); assert.match(id, /^opp-d[a-z0-9]+$/);
@@ -1476,6 +1528,7 @@ test("31 Dec: the Desk: helpers write, only an editor publishes, everything can 
   await api("/api/pubs/" + rid, { method: "POST", token: ed, body: { state: "ok", title_km: "ចំណងជើង", sum_km: "ខ្ញុំ" } });
   await api("/api/pubs/" + rid, { method: "POST", token: ed, body: { state: "hide" } });
   L = await logs(rid); await undo(L[0].n); v = await pub(rid); assert.equal(v.m.state, "ok"); assert.equal(v.m.sum_km, "ខ្ញុំ"); assert.equal(v.m.title_km, "ចំណងជើង");
+  await D({ do: "hide" }, ed, id); await api("/api/pubs/" + rid, { method: "POST", token: ed, body: { state: "hide" } });      // leaves nothing public for the browser checks
   // the helper leaves
   const uid = (await get()).people.find((x) => x.username === "u" + hid).id;
   assert.equal((await api("/api/desk/people", { method: "POST", token: ed, body: { remove: uid } })).status, 200);
