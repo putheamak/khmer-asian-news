@@ -296,7 +296,7 @@ def blocked_line() -> str:
 # Free mode (Mak, 1 Jan 2027: pause the paid Gemini, "can any ways be for free?"). config `brief: free`; radar.yml then gives the radar ONLY the free
 # key (a Google project without billing), so it can cost nothing. Google counts each model apart: about 20 calls a day on each good model and 500 on
 # each light one, 5 and 15 a minute; the day starts again at midnight in California (15:00 in Cambodia). So: one good model writes, the OTHER one
-# checks, the light ones do the small jobs (repeats, photos, cutting). A model whose day is used up rests until the run ends. Same rules for publishing.
+# (five good ones, tried 1 Jan) checks, the light ones do the small jobs (repeats, photos, cutting). A model whose day is used up rests until the run ends. Same rules for publishing.
 FREE = {"on": False, "good": [], "light": [], "gap": {}, "last": {}, "dry": {}, "slow": {}, "until": 0.0, "timeout": 75}
 
 
@@ -304,7 +304,7 @@ def set_free(bc: dict) -> None:
     f = bc.get("free") or {}
     if not FREE["until"]:                            # the clock of the run starts once
         FREE["until"] = time.monotonic() + 60 * f.get("max_minutes", 25)
-    FREE.update(on=f.get("enabled") is True, timeout=f.get("timeout_seconds", 75), good=[bc.get("model", "gemini-3.6-flash")] + list(bc.get("fallback_models", ["gemini-3.8-flash"])),
+    FREE.update(on=f.get("enabled") is True, timeout=f.get("timeout_seconds", 75), good=list(f.get("good_models") or [bc.get("model", "gemini-3.6-flash")] + list(bc.get("fallback_models", ["gemini-3.8-flash"]))),
                 light=list(f.get("light_models") or []), gap={"good": f.get("good_gap_seconds", 13), "light": f.get("light_gap_seconds", 5)})
 
 
@@ -315,9 +315,16 @@ def free_model(model: str, light: bool) -> str:
     return model
 
 
+def writers() -> list[str]:
+    """The good free models that still work, the best first; one that rests now comes after those that are ready."""
+    now = time.monotonic()
+    ok = [m for m in FREE["good"] if m not in FREE["dry"]]
+    return sorted(ok, key=lambda m: FREE["last"].get(m, -1e9) + FREE["gap"].get("good", 0) > now + 1)
+
+
 def checker(model: str) -> str:
     """Who checks a summary written by `model`: in free mode the other good model (a second pair of eyes, and its own daily number)."""
-    other = [m for m in FREE["good"] if m != model and m not in FREE["dry"]] if FREE["on"] else []
+    other = [m for m in writers() if m != model] if FREE["on"] else []
     return other[0] if other else model
 
 
@@ -341,11 +348,14 @@ def _free_send(send, model: str, light: bool, body: dict) -> dict:
                 said = e.read().decode("utf-8", "replace")
             except Exception:  # noqa: BLE001
                 said = ""
-            if e.code == 429 and ("PerDay" in said or not again):
-                FREE["dry"][model] = 1
-                log.warning("Free model %s: today's number is used up", model)
-                raise
-            if e.code != 429:                        # busy: this model rests 30 s, the caller goes to the other one at once (1 Jan: waiting cost 20 minutes)
+            if e.code == 429:
+                ids = sorted(set(re.findall(r'"quotaId":\s*"([^"]+)"', said)))
+                if "PerDay" in said:
+                    FREE["dry"][model] = 1
+                    log.warning("Free model %s: today's number is used up (%s)", model, ", ".join(ids))
+                    raise
+                log.info("Free model %s: too many at once (%s)", model, ", ".join(ids) or "no reason given")
+            if e.code != 429 or len(FREE["good"]) > 2 or not again:      # busy: this model rests 30 s, the caller goes to the other one at once (1 Jan: waiting cost 20 minutes)
                 FREE["last"][model] = time.monotonic() + 30
                 raise
             log.info("Free model %s busy (HTTP %s): once more in 40 s", model, e.code)
@@ -629,7 +639,7 @@ def trim(model: str, key: str, items: str, out: dict, probs: list[str], least: i
 def ai_check(model: str, key: str, items: str, brief: dict, names: str) -> list[str]:
     summary = "\n".join(f"{k}: {brief[k]}" for k in ("title_km", "title_en", "brief_km", "brief_en", "background_km", "background_en") if brief.get(k))
     first, out = checker(model), None
-    for m in dict.fromkeys([first] + ([x for x in FREE["good"] if x not in FREE["dry"]] if FREE["on"] else [])):
+    for m in dict.fromkeys([first] + (writers()[:3] if FREE["on"] else [])):
         try:
             out = _post(m, key, CHECK.format(items=items, summary=summary, names=names), task="check", level=THINK["check"])
             break
@@ -852,7 +862,7 @@ def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> in
         for attempt in (1, 2):
             prompt = PROMPT.format(n=len(s["refs"]), items=items, names=nb, fix=fix)
             out = model_used = None
-            for model in models * (2 if FREE["on"] else 1):
+            for model in writers()[:4] if FREE["on"] else models:
                 try:
                     out = _call(model, key, prompt)
                 except Exception as e:  # noqa: BLE001

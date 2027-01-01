@@ -72,7 +72,8 @@ brief:
   # FREE MODE (Mak, 1 Jan 2027: the paid Gemini is paused, too many other costs). The radar has only the free key (.github/workflows/radar.yml), so nothing can
   # be charged. The same good models write and check; about 20 calls a day each, so fewer stories (about 6 to 9 a day). Back to paid: enabled: false here
   # AND GEMINI_API_KEY in radar.yml back to secrets.GEMINI_API_KEY.
-  free: {enabled: true, light_models: [gemini-3.5-flash-lite, gemini-3.1-flash-lite], good_gap_seconds: 13, light_gap_seconds: 5, timeout_seconds: 75, max_minutes: 30}
+  # good_models: tried on real Khmer on 1 Jan, the best first. Gemini 4 Hydrogen gave no answer in 75 s: left out.
+  free: {enabled: true, good_models: [gemini-3.6-flash, gemini-3.8-flash, gemini-3.7-flash, gemini-3.5-flash, gemini-3-flash-preview], light_models: [gemini-3.5-flash-lite, gemini-3.1-flash-lite], good_gap_seconds: 13, light_gap_seconds: 5, timeout_seconds: 75, max_minutes: 30}
   # Thinking (Mak, 9 Dec 22:10): lighter thinking for writing and checking to save money; quality is still a must —
   # every summary still passes the code check + AI fact check (one rewrite), and Mak corrects by hand after it is live.
   # medium = about half the thinking of the normal setting. Back to full: remove these two lines. Watch passed/failed in ai-usage.
