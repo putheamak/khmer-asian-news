@@ -2116,3 +2116,9 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 ### 1 Jan 2027, 22:35 — covers belong to the top 30 (Mak)
 - Approved by name and shown: #1 កម្មខ្ញុំមែនទេ, #6 រាត្រីនៅឡុងប៊ិច, #26 បេះដូងគ្មានអ្វីជំនួសអូន, #30 យប់អើយយប់ (config `chart_show`; his «លាក់» still hides them). Other covers, Khmer songs with a foreign melody and songs new on the chart go to his review list at every run. Foreign songs, remixes, AI songs: not in (#17 stays out until he says otherwise).
 - An open page reads a new chart by itself (`sgFresh`). Lesson: a page that needs new data is published AFTER or together with the data, never before it.
+
+### 1 Jan 2027, 22:42 — an open page never refreshes itself (Mak); replaces the automatic switches of 16 and 18 Dec
+- His computer stopped the song when a new version came. Cause: every device checks by itself and switched after 15 s without touch, on focus and on changing page; the song did not count as "in use". Not the phone's press.
+- **Now a new version is taken in only on the device where someone presses «🔄 មានកំណែថ្មី…»** (or pulls down / taps Home again there, and not while music or a video plays). ✕ hides the message until the next visit. A page that is just being OPENED still takes the newest at once (first 8 s, nothing playing).
+- New stories, counts and the song chart still come in without a refresh. Test: tools/local/check_update.py.
+- Publish code in few steps: every change of index.html shows the message to all open readers.

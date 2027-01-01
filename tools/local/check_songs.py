@@ -42,7 +42,7 @@ with sync_playwright() as p:
         if SHOT: pg.screenshot(path=f"{SHOT}/songs-{w}-playing.png")
         pg.evaluate("document.querySelectorAll('#mus .musl button')[27].click()"); pg.wait_for_timeout(200); chk("choose #28", fr.evaluate("log")[-1], SONGS[27]["id"])
         pg.click("#mus [data-song=non]"); n = fr.evaluate("log.length"); fr.evaluate("end()"); pg.wait_for_timeout(300); chk("non-stop off: stops at the end", fr.evaluate("log.length"), n)
-        pg.click("#mus [data-song=non]"); pg.click("#mus [data-song=next]"); pg.wait_for_timeout(200); chk("last → first", fr.evaluate("log")[-1], SONGS[28]["id"]); pg.click("#mus [data-song=next]"); pg.wait_for_timeout(200); chk("round again", fr.evaluate("log")[-1], SONGS[0]["id"])
+        pg.click("#mus [data-song=non]"); pg.evaluate("[...document.querySelectorAll('#mus .musl button')].pop().click()"); pg.wait_for_timeout(200); chk("the last one", fr.evaluate("log")[-1], SONGS[-1]["id"]); pg.click("#mus [data-song=next]"); pg.wait_for_timeout(200); chk("round again", fr.evaluate("log")[-1], SONGS[0]["id"])
         pg.evaluate("document.body.insertAdjacentHTML('beforeend','<iframe src=\"https://www.youtube-nocookie.com/embed/xxxxxxxxxxx?autoplay=1\"></iframe>')"); pg.wait_for_timeout(300); chk("another video pauses the song", pg.inner_text("#mus .musp"), "▶")
         pg.evaluate("document.querySelector('[data-lang=en]').click()"); pg.wait_for_timeout(300); chk("English", pg.inner_text("#mus .mush span"), "🎵 Most visited songs"); chk("language change keeps the player", pg.locator("#mus iframe").count(), 1)
         pg.click("#mus [data-song=close]"); chk("closed", pg.locator("#mus iframe").count(), 0); chk("page errors", pg.errs, [])
