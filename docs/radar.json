@@ -1,6 +1,170 @@
 {
-  "updated": "2027-01-01T10:27:24+00:00",
+  "updated": "2027-01-01T10:54:57+00:00",
   "stories": [
+    {
+      "key": "d565aab460",
+      "lang": "en",
+      "title": "At least four dead and 13 missing after floods hit Indonesia’s Sulawesi island",
+      "outlets": 3,
+      "topics": [
+        "people"
+      ],
+      "countries": [
+        "indonesia"
+      ],
+      "official": false,
+      "latest": "2027-01-01T09:37:00+00:00",
+      "first": "2027-01-01T09:37:00+00:00",
+      "refs": [
+        {
+          "source": "Straits Times – Asia",
+          "title": "At least four dead and 13 missing after floods hit Indonesia’s Sulawesi island",
+          "link": "https://www.straitstimes.com/asia/se-asia/at-least-four-dead-and-13-missing-after-floods-hit-indonesias-sulawesi-island",
+          "snip": "Heavy rainfall caused a river to overflow, inundating houses and cutting off access via a bridge."
+        },
+        {
+          "source": "CNA Asia",
+          "title": "Flash floods hit Indonesia’s Sulawesi island, leaving at least 4 people dead and 13 missing",
+          "link": "https://www.channelnewsasia.com/asia/indonesia-sulawesi-island-flash-floods-dead-missing-6745681",
+          "snip": "The floods struck three villages in the Parigi Moutong district of Central Sulawesi province."
+        },
+        {
+          "source": "U.S. News (AP)",
+          "title": "Flash Floods Hit Indonesia's Sulawesi Island, Leaving at Least 4 People Dead and 13 Missing",
+          "link": "https://www.usnews.com/news/world/articles/2027-01-01/flash-floods-hit-indonesias-sulawesi-island-leaving-at-least-4-people-dead-and-13-missing"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "title_km": "ទឹកជំនន់នៅកោះស៊ូឡាវេស៊ី ឥណ្ឌូណេស៊ី សម្លាប់មនុស្សយ៉ាងតិច ៤ នាក់ និងបាត់ខ្លួន ១៣ នាក់",
+      "title_en": "Floods on Indonesia's Sulawesi Island Leave at Least 4 Dead and 13 Missing",
+      "brief_km": "ទឹកជំនន់ភ្លាមៗនៅកោះស៊ូឡាវេស៊ី ប្រទេសឥណ្ឌូណេស៊ី បានសម្លាប់មនុស្សយ៉ាងតិច ៤ នាក់ និងធ្វើឱ្យមនុស្ស ១៣ នាក់បាត់ខ្លួន។ ភ្លៀងខ្លាំងបានធ្វើឱ្យទឹកទន្លេឡើងលិចភូមិ ៣ ក្នុងស្រុក Parigi Moutong ខេត្តស៊ូឡាវេស៊ីកណ្តាល កាលពីរសៀលថ្ងៃព្រហស្បតិ៍។ ទឹកបានគួចផ្ទះ និងស្ពាន ហើយកាត់ផ្តាច់ផ្លូវទៅកាន់សហគមន៍មួយចំនួន។ ក្រុមសង្គ្រោះកំពុងបន្តស្វែងរកអ្នកបាត់ខ្លួន។",
+      "brief_en": "Flash floods on Indonesia's Sulawesi island have killed at least 4 people and left 13 missing. Heavy rain made rivers overflow into 3 villages in the Parigi Moutong district of Central Sulawesi province on Thursday afternoon. The water washed away houses and bridges and cut off access to some communities. Rescue teams are still searching for the missing people.",
+      "ai": "claude",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "flooded river rain",
+      "photo_tried": 5,
+      "published": "2027-01-01T10:54:57+00:00"
+    },
+    {
+      "key": "92301631ab",
+      "lang": "en",
+      "title": "EU-Indonesia Tariff Relief, Investment Deals Take Provisional Effect",
+      "outlets": 3,
+      "topics": [
+        "economy",
+        "invest"
+      ],
+      "countries": [
+        "indonesia"
+      ],
+      "official": false,
+      "latest": "2027-01-01T09:14:18+00:00",
+      "first": "2027-01-01T09:14:18+00:00",
+      "refs": [
+        {
+          "source": "www.marketscreener.com",
+          "title": "EU-Indonesia Tariff Relief, Investment Deals Take Provisional Effect",
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOWFByWWh4RmxvZlhIS0tqYUJkSkVmWHp4RTRya2hidnNid0VkaWZPak0xakw4eTM4U2tXWFpaZmpuMDdYcmZyMmg4RW5xbDBRZHoydzRLMFpCaGI4YThtN3NPMHlOZlh2VEhsRFNTNnlWRG8ybzM3b1ZVeGtSaGFmSWtrTzk5bjdwaVhLZWwtY1hvRG1YY2d4X3dKTnhsSUhldkxDOXpnck9NNk9uR3g4c2x2czFnRGtKdFA1Qw?oc=5"
+        },
+        {
+          "source": "MLQ.ai",
+          "title": "EU-Indonesia trade deal takes effect, cutting tariffs on 98.5% of lines",
+          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPY1MzQ1J0T3AtazRRVmdFa0ptT1FwUnBEaWNETWtOOERWSkJtb2JlUkEydmoyNUdxelh3enhzdUg3TmRkSTJBckxFeVlSSU9PRms3bzg3R240b29DUXQydXhCcVM3VTdfUVdHM2JFS3VkQnY3Vkk2aWVIOEFFTU5WVDR4VG1xTzVXNUF6U3JXYzdIRFk?oc=5"
+        },
+        {
+          "source": "Mirage News",
+          "title": "EU-Indonesia Trade Agreements Take Effect",
+          "link": "https://www.miragenews.com/eu-indonesia-trade-agreements-take-effect-1801341/"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "title_km": "កិច្ចព្រមព្រៀងពាណិជ្ជកម្ម EU និងឥណ្ឌូណេស៊ី ចាប់ផ្តើមអនុវត្ត កាត់ពន្ធលើទំនិញភាគច្រើន",
+      "title_en": "EU-Indonesia Trade Deal Takes Effect, Cutting Duties on Most Goods",
+      "brief_km": "កិច្ចព្រមព្រៀងពាណិជ្ជកម្មរវាងសហភាពអឺរ៉ុប (EU) និងឥណ្ឌូណេស៊ី បានចាប់ផ្តើមអនុវត្តជាបណ្តោះអាសន្ន នៅថ្ងៃទី១ ខែមករា។ គណៈកម្មការអឺរ៉ុប (ស្ថាប័នប្រតិបត្តិរបស់ EU) ថ្លែងថា កិច្ចព្រមព្រៀងនេះលុបពន្ធនាំចូលលើ ៩៨,៥% នៃប្រភេទទំនិញរបស់ EU ដែលនាំចូលទៅឥណ្ឌូណេស៊ី។ ក្រសួងពាណិជ្ជកម្មឥណ្ឌូណេស៊ីថា ពន្ធរបស់ EU លើ ៩០,៤២% នៃប្រភេទទំនិញ ចុះមកសូន្យតាំងពីដំបូង រួមមានប្រេងដូង កៅស៊ូ វាយនភណ្ឌ និងស្បែកជើង។ កម្ពុជាក៏នាំចេញសម្លៀកបំពាក់ និងស្បែកជើងទៅ EU ដែរ ដូច្នេះទំនិញឥណ្ឌូណេស៊ីអាចប្រកួតប្រជែងខ្លាំងជាងមុននៅទីនោះ។",
+      "brief_en": "A trade agreement between the European Union (EU) and Indonesia started to apply provisionally on January 1. The European Commission (the EU's executive body) says the deal removes import duties on 98.5% of types of EU goods going to Indonesia. Indonesia's trade ministry says EU duties on 90.42% of types of goods fall to zero at the start, including palm oil, rubber, textiles and footwear. Cambodia also exports garments and footwear to the EU, so Indonesian goods can compete more strongly there.",
+      "ai": "claude",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "container port ship",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1578575437130-527eed3abbec?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8Y29udGFpbmVyJTIwcG9ydCUyMHNoaXB8ZW58MXwwfHx8MTc5ODgwMDkxNXww&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/cargo-ships-docked-at-the-pier-during-day-CpsTAUPoScw?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Andy Li",
+        "author_page": "https://unsplash.com/@andylid0?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "cargo ships docked at the pier during day",
+        "kind": "topic",
+        "words": "container port ship",
+        "v": 5
+      },
+      "published": "2027-01-01T10:54:57+00:00"
+    },
+    {
+      "key": "a5a5ad5e5e",
+      "lang": "en",
+      "title": "DA hikes imported rice tariff to 20%",
+      "outlets": 3,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "philippines"
+      ],
+      "official": false,
+      "latest": "2027-01-01T08:48:00+00:00",
+      "first": "2027-01-01T08:48:00+00:00",
+      "refs": [
+        {
+          "source": "Philippine News Agency",
+          "title": "DA hikes imported rice tariff to 20%",
+          "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE03SnhSVzZvdFFpYmdvUHZaenRmN2FSbHNsUFlKejZ1ZklHVTRuQ2hQYUFyX29iYmdlNVgzUG5lajBaQ1A3WkRpUkFPUHlybmNrTklQeXlGR1JnMkVmenp1dWtKa0ZsNFd4OHhuclVRbDZNcU91?oc=5"
+        },
+        {
+          "source": "GMA Network",
+          "title": "DA increases tariff for imported rice to 20%",
+          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNSEdCNmR2OV8tUkgySDlXYVRUWG96T3BKUmRNSkpfQnByblZ4aWx6VVhYN2hKVE5FQjZya1ZaVi1KVVF6QnJldVNQQWJQdk10cFJDYy1NY2FCN0hBRXVrRi1hTGtPaWhNYXVET3lQY05DdFlnQ1NmSzNiNC1rVkRJblAtcHB3SWhCZVZuX2VxN21nYnBoX29kNWoxUjBzbGxEOENIaWpZeWtTQ0t10gGyAUFVX3lxTE5YdDNCMjBxSXlUZkdGYVF3eXhISjhWc2Npazl6b01wZTFnaHN2WFJmNXJ6elpyWHRHM1MyMWhjYkJ4Z1RJTWJ5NjJjY3FrWG53QTRsM3dQc01aN2VMUFlVRXIxRmNvSHU0aUVOWVNoRFYyVVdocDl4YW1QN2RZUnRDWFd2THNsYnpXMmtYVXMxXzZBeXNHb1M3Z19oWVJKUnhJQk9LTGZRVUdQTzJoVE4xUmc?oc=5"
+        },
+        {
+          "source": "Philstar",
+          "title": "Philippines raises rice tariffs to 20% amid weak farm incomes",
+          "link": "https://www.philstar.com/business/agriculture/2027/01/01/2580364/philippines-raises-rice-tariffs-20-amid-weak-farm-incomes"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": true,
+      "title_km": "ហ្វីលីពីនដំឡើងពន្ធលើអង្ករនាំចូលពី ១៥% ដល់ ២០%",
+      "title_en": "Philippines Raises Duty on Imported Rice to 20% from 15%",
+      "brief_km": "ក្រសួងកសិកម្មហ្វីលីពីនបានប្រកាសនៅថ្ងៃទី១ ខែមករា ដំឡើងពន្ធលើអង្ករនាំចូលពី ១៥% ដល់ ២០%។ រដ្ឋមន្ត្រីកសិកម្ម Francisco Tiu Laurel Jr. បាននិយាយថា វិធានការនេះចាំបាច់ដើម្បីការពារកសិករក្នុងស្រុក ពីការបាត់បង់ចំណូលដោយសារអង្ករនាំចូលថោកជាង។ ការស៊ើបអង្កេតរបស់គណៈកម្មការពន្ធគយហ្វីលីពីនរកឃើញថា ការនាំចូលកាន់តែច្រើនបានធ្វើឱ្យការផលិត ការលក់ និងប្រាក់ចំណេញរបស់កសិករចុះខ្សោយ។ ក្រសួងរំពឹងថា អង្ករនាំចូលក្នុងឆ្នាំ២០២៧ នឹងលើសពី ៦ លានតោន ដែលជាចំនួនច្រើនបំផុតមិនធ្លាប់មាន។",
+      "brief_en": "The Philippine Department of Agriculture announced on January 1 that the duty on imported rice rises to 20% from 15%. Agriculture Secretary Francisco Tiu Laurel Jr. said the step is needed to protect local farmers from income losses caused by cheaper imports. A Tariff Commission investigation found that rising imports had weakened local rice production, sales and farmers' profits. The department expects rice imports to exceed a record 6 million tons in 2027.",
+      "ai": "claude",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "rice sacks market",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1775259608525-cf332eaf89d3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8cmljZSUyMHNhY2tzJTIwbWFya2V0fGVufDF8MHx8fDE3OTg4MDA5MTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/colorful-bags-of-grains-and-legumes-at-a-market-xiV6ld82kI0?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Haydn",
+        "author_page": "https://unsplash.com/@hgpound?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "Colorful bags of grains and legumes at a market",
+        "kind": "topic",
+        "words": "rice sacks market",
+        "v": 5
+      },
+      "published": "2027-01-01T10:54:57+00:00"
+    },
     {
       "key": "3d1631593d",
       "lang": "en",
@@ -70,6 +234,51 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-30T11:49:00+00:00"
+    },
+    {
+      "key": "a8f385f09e",
+      "lang": "en",
+      "title": "Trump signs legislation to ban Chinese cars through at least 2042",
+      "outlets": 3,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2027-01-01T01:00:00+00:00",
+      "first": "2027-01-01T01:00:00+00:00",
+      "refs": [
+        {
+          "source": "VnExpress – Business",
+          "title": "Trump signs legislation to ban Chinese cars through at least 2042",
+          "link": "https://e.vnexpress.net/news/business/economy/trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042-5162545.html",
+          "snip": "President Donald Trump signed legislation on Wednesday to ban Chinese cars through at least 2042, a White House official told Reuters."
+        },
+        {
+          "source": "Bangkok Post – Business",
+          "title": "Trump extends US ban on Chinese cars through 2042",
+          "link": "https://www.bangkokpost.com/business/general/3380162/trump-extends-us-ban-on-chinese-cars-through-2042",
+          "snip": "WASHINGTON - President Donald Trump signed legislation on Wednesday to ban Chinese cars through at least 2042 after US lawmakers sounded the alarm on national security and job concerns, a White House official told…"
+        },
+        {
+          "source": "CNBC",
+          "title": "Trump signs legislation to ban Chinese cars through at least 2042",
+          "link": "https://www.cnbc.com/2026/12/31/trump-car-ban-china-2042-legislation.html"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": true,
+      "title_km": "អាមេរិកហាមរថយន្តចិនចូលទីផ្សារ យ៉ាងហោចណាស់ដល់ឆ្នាំ២០៤២",
+      "title_en": "US Bans Chinese Cars Through at Least 2042",
+      "brief_km": "ប្រធានាធិបតីសហរដ្ឋអាមេរិក លោក ដូណាល់ ត្រាំ បានចុះហត្ថលេខាកាលពីថ្ងៃពុធ លើច្បាប់ហាមរថយន្តចិន យ៉ាងហោចណាស់ដល់ឆ្នាំ២០៤២។ មុននោះ សមាជិកសភាអាមេរិកបានព្រមានអំពីបញ្ហាសន្តិសុខជាតិ និងការងារ។ ច្បាប់នេះអនុញ្ញាតឱ្យក្រសួងពាណិជ្ជកម្មអាមេរិក ពន្យារការហាមនេះដោយគ្មានកំណត់។ ក្រសួងការបរទេសចិនហៅការហាមនេះថា ជាវិធានការគាំពារនិយម (ការពារក្រុមហ៊ុនក្នុងស្រុកពីការប្រកួតប្រជែង)។",
+      "brief_en": "US President Donald Trump signed a law on Wednesday that bans Chinese cars through at least 2042. US lawmakers had raised the alarm over national security and jobs. The law lets the US Commerce Department extend the ban indefinitely. China's foreign ministry called the ban protectionist (shielding local companies from competition).",
+      "ai": "claude",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "none",
+      "photo_tried": 5,
+      "published": "2027-01-01T10:54:57+00:00"
     },
     {
       "key": "37b1eb4663",
@@ -224,6 +433,118 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-30T23:48:51+00:00"
+    },
+    {
+      "key": "536e2e7d76",
+      "lang": "en",
+      "title": "NORTH KOREAN NATIONAL CHARGED IN ONLINE SCAM AND MONEY LAUNDERING CASE INVOLVING OVER $1.2 BILLION IN TRANSACTIONS",
+      "outlets": 4,
+      "topics": [
+        "useful"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "official": false,
+      "latest": "2026-12-31T11:55:38+00:00",
+      "first": "2026-12-31T11:55:38+00:00",
+      "refs": [
+        {
+          "source": "BTV",
+          "title": "NORTH KOREAN NATIONAL CHARGED IN ONLINE SCAM AND MONEY LAUNDERING CASE INVOLVING OVER $1.2 BILLION IN TRANSACTIONS",
+          "link": "https://t.me/BTVNEWSGlobal/10247",
+          "snip": "December 31, 2026 - A 25-year-old North Korean national has been charged in connection with an online scam, Bitcoin trading and money laundering case involving over $1.2 billion in transactions, following an…"
+        },
+        {
+          "source": "Cambodianess",
+          "title": "North Korean Held in $1.2B Scam and Money Laundering Case",
+          "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQYWxsb3BaUTBxeGpiOVB0dVFyQWdtbTUtRXUtRjNIcjdMck9uX0ZIckpqX2NlTEdXR2xfSDY2Wl8zUTNLMkYxejNSRDJkMDhlcU85bktEUFZzbGZESkd6MG9jVldTZVBoTFUxd3JpM0FlMzVHbTVweDYzZjJFV1BZN0dXSFh2SzdGVnR5aUxMRnRJUQ?oc=5"
+        },
+        {
+          "source": "联合日报",
+          "title": "North Korean Man Arrested in Cambodia for Telecom Fraud and Money Laundering Involving Over $1.2 Billion",
+          "link": "https://news.google.com/rss/articles/CBMi7wJBVV95cUxOTmtKSnJaZF9qbnVxSlFfQWh5TUEzUjBxTld4WmJIdy1XQlEzZWEtSlFaNmpmZWpmOFh2WlhwbG5HTHRlVXdDd2p5MGh2LUFrZXlZS3dSTUJRekppaXRXOTh6Z2hSQ3pqV29qdklCbGNNMjdha0J0N3ViazlVT2x6bGtkcWNPbHNXUGpieUU5blQ5WFFhVVhuSTl4TlBhSXNua1R3NnRzdVpVZWVxV1RsY0o4OW5SV0FXZlRMbk9PS3VVVUdZT2kwVVZ6NHpoUENKYW5GZ1FCU2wzSU5XVG1Nd0k1NjRkM3ZwbUNhN01BZ2swQkYwSERyRXFnaklGWDdDTnpYb2xLVjVuX0ZsZGJlTGFMQ0dMdTZsV0xZSVBpTHhFaU56Sm9RRWQ5cUFCWjJGN0hMcnYtZDB2UktxWFlyYXVQc3hKMXowLXFzR0xLSFhBM2ZabEh6c3NZSXRDdE5uT1JVOUVta2hZeFpDTTcw?oc=5"
+        },
+        {
+          "source": "South China Morning Post",
+          "title": "Cambodia arrests North Korean over US$1.2 billion cryptocurrency fraud",
+          "link": "https://www.scmp.com/news/asia/southeast-asia/article/3379902/cambodia-arrests-north-korean-over-us12-billion-cryptocurrency-fraud"
+        }
+      ],
+      "media": [
+        {
+          "type": "photo",
+          "link": "https://t.me/BTVNEWSGlobal/10247",
+          "source": "BTV",
+          "published": "2026-12-31T11:55:38+00:00"
+        }
+      ],
+      "region": "cambodia",
+      "global": false,
+      "bg_km": "តាមច្បាប់កម្ពុជា អ្នកដែលត្រូវបានចោទប្រកាន់ នៅតែត្រូវទុកជាគ្មានទោស រហូតដល់តុលាការកាត់ទោស។",
+      "bg_en": "Under Cambodian law, a person who is charged is presumed innocent until a court convicts them.",
+      "title_km": "តុលាការភ្នំពេញឃុំខ្លួនជនជាតិកូរ៉េខាងជើងម្នាក់ ក្នុងសំណុំរឿងឆបោក និងលាងលុយជាង ១,២ ពាន់លានដុល្លារ",
+      "title_en": "Phnom Penh Court Detains North Korean in $1.2 Billion Scam and Money Laundering Case",
+      "brief_km": "សាលាដំបូងរាជធានីភ្នំពេញបានចោទប្រកាន់ និងឃុំខ្លួនបុរសជនជាតិកូរ៉េខាងជើងអាយុ ២៥ ឆ្នាំម្នាក់ ពីបទឆបោកតាមអនឡាញ លាងលុយ និងប្រើលិខិតឆ្លងដែនក្លែងក្លាយ។ តាមច្បាប់កម្ពុជា អ្នកដែលត្រូវបានចោទប្រកាន់ នៅតែត្រូវទុកជាគ្មានទោស រហូតដល់តុលាការកាត់ទោស។ សំណុំរឿងនេះទាក់ទងនឹងប្រតិបត្តិការរូបិយប័ណ្ណគ្រីបតូ (ប្រាក់ឌីជីថល) ដែលមានតម្លៃជាង ១,២ ពាន់លានដុល្លារ។ លេខាធិការដ្ឋានគណៈកម្មការចំពោះកិច្ចប្រយុទ្ធប្រឆាំងការឆបោកតាមប្រព័ន្ធបច្ចេកវិទ្យា ជាអ្នកស៊ើបអង្កេតរឿងនេះ។ សំណុំរឿងនេះជាប់ពាក់ព័ន្ធនឹងក្រុមឆបោកតាមអនឡាញជាច្រើន ដែលមានគោលដៅលើជនជាតិអាមេរិក និងកាណាដា។",
+      "brief_en": "The Phnom Penh Court of First Instance has charged and detained a 25-year-old North Korean man over online scams, money laundering and the use of a fake passport. Under Cambodian law, a person who is charged is presumed innocent until a court convicts them. The case involves cryptocurrency (digital money) transactions worth more than $1.2 billion. It was investigated by the Secretariat of the Commission on Combating Online Scams (CCOS). The case is linked to several online scam groups that targeted Americans and Canadians.",
+      "ai": "claude",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "computer keyboard dark",
+      "published": "2027-01-01T10:54:57+00:00"
+    },
+    {
+      "key": "f4de3cd652",
+      "lang": "en",
+      "title": "Xi says China attains year's major economic goals, expects growth of about 4.6%",
+      "outlets": 2,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2026-12-31T10:38:00+00:00",
+      "first": "2026-12-31T10:38:00+00:00",
+      "refs": [
+        {
+          "source": "CNA Asia",
+          "title": "Xi says China attains year's major economic goals, expects growth of about 4.6%",
+          "link": "https://www.channelnewsasia.com/east-asia/xi-says-china-attains-major-economic-goals-6744661",
+          "snip": "China's booming exports have helped sustain economic growth despite weak domestic consumption and a prolonged property market downturn."
+        },
+        {
+          "source": "Straits Times – Asia",
+          "title": "Xi says China attains year's major economic goals, expects growth of about 4.6%",
+          "link": "https://www.straitstimes.com/asia/xi-says-china-attains-years-major-economic-goals-expects-growth-of-about-4-6",
+          "snip": "BEIJING, Dec 31 - China has met its main economic and social development goals in 2026, with growth expected at around 4.6%, President Xi Jinping said on Thursday, indicating that the economy had achieved its official…"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": true,
+      "title_km": "លោក ស៊ី ជីនពីង៖ ចិនសម្រេចគោលដៅសេដ្ឋកិច្ចឆ្នាំ២០២៦ កំណើនប្រហែល ៤,៦%",
+      "title_en": "Xi Says China Met Its 2026 Economic Goals, With Growth of About 4.6%",
+      "brief_km": "ប្រធានាធិបតីចិន លោក ស៊ី ជីនពីង បានថ្លែងនៅថ្ងៃទី៣១ ខែធ្នូថា ចិនបានសម្រេចគោលដៅសំខាន់ៗផ្នែកសេដ្ឋកិច្ច និងសង្គមសម្រាប់ឆ្នាំ២០២៦។ កំណើនសេដ្ឋកិច្ចត្រូវបានរំពឹងថាមានប្រហែល ៤,៦%។ ការនាំចេញខ្លាំងបានជួយទ្រទ្រង់កំណើន ខណៈការចាយវាយក្នុងស្រុកនៅខ្សោយ និងទីផ្សារអចលនទ្រព្យធ្លាក់ចុះអស់រយៈពេលយូរ។ ចិនជាដៃគូពាណិជ្ជកម្មដ៏សំខាន់មួយរបស់កម្ពុជា ដូច្នេះកំណើនរបស់ចិនអាចប៉ះពាល់ដល់ពាណិជ្ជកម្ម និងការវិនិយោគនៅកម្ពុជា។",
+      "brief_en": "Chinese President Xi Jinping said on December 31 that China met its main economic and social goals for 2026. Economic growth is expected to be about 4.6%. Strong exports helped sustain growth while spending at home stayed weak and the property market was in a long downturn. China is one of Cambodia's main trading partners, so its growth can affect trade and investment in Cambodia.",
+      "ai": "claude",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "shanghai skyline city",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1627484986972-e544190b8abb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8c2hhbmdoYWklMjBza3lsaW5lJTIwY2l0eXxlbnwxfDB8fHwxNzk4ODAwOTAxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/shanghai-skyline-at-night-7tFFO6Mq5L4?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Zhou Xian",
+        "author_page": "https://unsplash.com/@zhou_xian?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "Aerial view of the illuminated Shanghai skyline at night with the Huangpu River",
+        "kind": "topic",
+        "words": "shanghai skyline city",
+        "v": 5
+      },
+      "published": "2027-01-01T10:54:57+00:00"
     },
     {
       "key": "c9fe381fe1",
@@ -8828,62 +9149,7 @@
         "v": 5
       },
       "published": "2026-12-18T23:48:54+00:00"
-    },
-    {
-      "key": "b186975a32",
-      "lang": "en",
-      "title": "PSEi jumps 1.21% amid Sara Duterte conviction",
-      "outlets": 2,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "philippines"
-      ],
-      "official": false,
-      "latest": "2026-12-18T10:29:42+00:00",
-      "first": "2026-12-18T10:29:42+00:00",
-      "refs": [
-        {
-          "source": "Inquirer – Business",
-          "title": "PSEi jumps 1.21% amid Sara Duterte conviction",
-          "link": "https://business.inquirer.net/627078/psei-jumps-1-21-amid-sara-duterte-conviction",
-          "snip": "MANILA, Philippines — Local stocks rallied in early trading on Friday as investors assessed Vice President Sara Duterte’s conviction in her Senate impeachment trial. The benchmark Philippine Stock Exchange Index (PSEi)…"
-        },
-        {
-          "source": "Rappler – Business",
-          "title": "Business group: Sara Duterte’s conviction ‘significant step forward for country’",
-          "link": "https://www.rappler.com/business/list-business-group-statements-sara-duterte-conviction/",
-          "snip": "'This development presents an important opportunity to restore public confidence in our institutions and reinforce a culture of good governance,' the Makati Business Club says about the Vice President's conviction"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1672617195387-1a890be98e28?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Nnx8c3RvY2slMjBleGNoYW5nZSUyMGJvYXJkfGVufDF8MHx8fDE3OTc1ODA2MjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/a-close-up-of-a-cell-phone-with-a-stock-chart-on-it-vxnFasPu2Z8?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Dimitri Karastelev",
-        "author_page": "https://unsplash.com/@dkfra19?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "a close up of a cell phone with a stock chart on it",
-        "kind": "topic",
-        "words": "stock exchange board",
-        "v": 5
-      },
-      "photo_words": "stock exchange board",
-      "photo_tried": 5,
-      "title_km": "ផ្សារភាគហ៊ុនហ្វីលីពីនកើនឡើង ហើយក្រុមធុរកិច្ចស្វាគមន៍ការផ្តន្ទាទោសអនុប្រធានាធិបតី Sara Duterte",
-      "title_en": "Philippine Stocks Rise and Business Group Welcomes Conviction of Vice President Sara Duterte",
-      "brief_km": "ភាគហ៊ុនក្នុងស្រុករបស់ប្រទេសហ្វីលីពីនបានកើនឡើងនៅព្រឹកថ្ងៃសុក្រ នៅពេលដែលវិនិយោគិនបានវាយតម្លៃលើការផ្តន្ទាទោសអនុប្រធានាធិបតី Sara Duterte នៅក្នុងសវនាការចោទប្រកាន់របស់ព្រឹទ្ធសភា។ សន្ទស្សន៍ផ្សារភាគហ៊ុនហ្វីលីពីន គឺជាសន្ទស្សន៍គោលចម្បងដែលតាមដានទីផ្សារភាគហ៊ុនក្នុងប្រទេសហ្វីលីពីន។ សន្ទស្សន៍ផ្សារភាគហ៊ុនហ្វីលីពីន (PSEi) បានកើនឡើង ១,២១ ភាគរយ ឬ ៦៧,១៦ ពិន្ទុ ដល់ ៥,៦២៣.៩២ នៅវេលាម៉ោង ១០:០៥ ព្រឹក។ ក្រុមធុរកិច្ច Makati Business Club (សមាគមធុរកិច្ចនៅប្រទេសហ្វីលីពីន) បានពិពណ៌នាថា ការផ្តន្ទាទោសនេះគឺជាជំហានទៅមុខដ៏សំខាន់មួយសម្រាប់ប្រទេស។ ក្រុមនេះបានថ្លែងថា ព្រឹត្តិការណ៍នេះផ្តល់ឱកាសក្នុងការស្តារទំនុកចិត្តសាធារណៈលើស្ថាប័ននានា និងពង្រឹងវប្បធម៌នៃការគ្រប់គ្រងល្អ។",
-      "brief_en": "Local stocks in the Philippines rallied on Friday morning as investors assessed the conviction of Vice President Sara Duterte in her Senate impeachment trial. The Philippine Stock Exchange Index is the main benchmark tracking the equity market in the Philippines. The benchmark Philippine Stock Exchange Index gained 1.21 percent, or 67.16 points, reaching 5,623.92 as of 10:05 a.m. The Makati Business Club (a business association in the Philippines) described the conviction as a significant step forward for the country. The group stated that the development presents an opportunity to restore public confidence in institutions and reinforce good governance.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-18T07:48:53+00:00"
     }
   ],
-  "new": 0
+  "new": 6
 }
