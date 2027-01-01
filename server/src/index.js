@@ -161,6 +161,7 @@ import { askForecast, askHotline, oneCite, tidyKhmer, keepChecked } from "./askf
 import { aboutChunk, isAbout, isTemple, templeChunk, khmerLetters, ABOUT_RULES } from "./askabout.js";
 import { srcText, FORMAT, ASK_TOPICS, ASK_OFFICIAL, ASK_MAKE, askIsSmall, ASK_NEWS, askCore, askTopicsOf, askPick, askPrompt, askCites } from "./asklib.js";
 import { linkCard, safeUrl } from "./linkcard.js";
+import { kitCount, kitItem, kitPicture, kitRoute, kitWords, serveKitCard } from "./kit.js";
 import { deskRoute, deskOver, deskBefore } from "./desk.js";      // 31 Dec: the Desk (content kept by people)
 export const RED_WORDS = [
   // gambling and betting (never on the site)
@@ -333,7 +334,8 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
   // 20 Dec: readers' share cards (under /m/ so taprom.com's Workers route already reaches them)
   if ((m === "GET" || m === "HEAD") && (mm0 = p.match(/^\/m\/rc\/(u\d{1,9}(?:\.en)?)\.jpg$/))) return serveReaderCard(req, env, mm0[1]);
   if ((m === "GET" || m === "HEAD") && p.startsWith("/m/")) return serveMedia(req, env, p.slice(3));
-  if ((m === "GET" || m === "HEAD") && p.startsWith("/s/")) return sharePage(req, env, decodeURIComponent(p.slice(3)));
+  if ((m === "GET" || m === "HEAD") && (mm0 = p.match(/^\/s\/(opp-[a-z0-9-]{3,56})\.jpg$/))) return serveKitCard(req, env, mm0[1]);      // 2 Jan 2027: Share kit
+  if ((m === "GET" || m === "HEAD") && p.startsWith("/s/")) return sharePage(req, env, decodeURIComponent(p.slice(3)), ctx);
   if ((m === "GET" || m === "HEAD") && (mm0 = p.match(/^\/c\/(\d{1,12})\.jpg$/))) return serveCard(req, env, +mm0[1]);
   if (p === "/api/job/cards" || p.startsWith("/api/job/cards/")) return jobCards(req, env, decodeURIComponent(p.slice("/api/job/cards/".length)));
   if (p === "/api/job/docs" || (mm0 = p.match(/^\/api\/job\/docs\/(u\d+\/[a-f0-9]{20}\.pdf)$/))) return jobDocs(req, env, p === "/api/job/docs" ? null : mm0[1]);      // 30 Dec
@@ -366,6 +368,10 @@ async function route(req, env, ctx = { waitUntil: (p) => p }) {
     return json({ marks: r.results.map((x) => (x.state === "ok" ? x : { pub: x.pub, state: "hide" })), desk: await deskOver(env, false) }, 200, { "Cache-Control": "max-age=30" });
   }
   const me = await currentUser(req, env);
+  if (p === "/api/kit" || p.startsWith("/api/kit/")) {
+    if (!isEditor(me, env)) throw fail("editors only", 403);
+    return kitRoute(req, env, me, m, p, { json, fail, item: (id) => kitItem(env, env.SITE || SITE_DEFAULT, id, siteJSON) });
+  }
   if (m === "GET" && p === "/api/link") return cardAsk(env, me, String(url.searchParams.get("url") || ""));      // 30 Dec
   if (m === "GET" && p === "/api/deals") return dealsList(url, env, me);   // 21 Dec: deals test page
   if (m === "POST" && (mm = p.match(/^\/api\/deals\/(\d{1,9})\/tap$/))) return dealTap(req, env, +mm[1]);   // 24 Dec
@@ -2460,6 +2466,15 @@ async function shareInfo(req, env, id, en) {
     info.title = clip(a.t || b.t, 150);
     info.desc = clip(a.d || b.d || "", 220);
     info.image = (await cardURL(site, cardId + sfx)) || (await cardURL(site, cardId)) || info.image;
+  } else if (id === "opps") {
+    info.title = "ឱកាស៖ មូលនិធិ អាហាររូបករណ៍ និងការងារ · តាព្រហ្ម"; info.desc = "ជាភាសាខ្មែរ ជាមួយថ្ងៃផុតកំណត់ និងតំណទៅប្រភពផ្លូវការ។ មិនគិតប្រាក់ទេ។";
+  } else if (id.startsWith("opp-")) {
+    const o = await kitItem(env, site, id, siteJSON);
+    if (o) {
+      const w = kitWords(o), v = await kitPicture(env, id);
+      info.title = clip(w.title, 150); info.desc = clip(w.desc, 220);
+      if (v) { info.image = `${new URL(req.url).origin}/s/${id}.jpg?v=${v}`; info.card = true; }
+    }
   } else if ((mm = id.match(/^by-([\w-]{11})$/))) {
     // a Bayon video (Mak, 13 Dec): YouTube's own picture of the video (preview rule 3), our title + credit
     const by = await siteJSON(site, "bayon.json");
@@ -2512,11 +2527,17 @@ async function shareInfo(req, env, id, en) {
   return info;
 }
 
-async function sharePage(req, env, id) {
+async function sharePage(req, env, id, ctx) {
   id = String(id || "").slice(0, 60);
   const site = env.SITE || SITE_DEFAULT;
+  const kit = id === "opps" || id.startsWith("opp-");               // 2 Jan 2027: links of the Share kit, /s/opp-…?f=fb
+  if (kit && !BOT.test(req.headers.get("User-Agent") || "")) {
+    const open = id === "opps" || (await kitItem(env, site, id, siteJSON));
+    if (open && req.method === "GET") ctx.waitUntil(kitCount(env, id, new URL(req.url).searchParams.get("f")).catch(() => {}));
+    return new Response(null, { status: 302, headers: { Location: site + "opportunities/" + (id === "opps" ? "" : "#" + id), "Cache-Control": "no-store" } });
+  }
   const hash = id.startsWith("bsd-") ? "s" + id : id;               // Bang Sport Daily stories are "#sbsd-…" on the site
-  const target = site + (new URL(req.url).searchParams.get("l") === "en" ? "?lang=en" : "") + (hash ? "#" + encodeURIComponent(hash).replace(/%2D/g, "-") : "");
+  const target = kit ? site + "opportunities/" + (id === "opps" ? "" : "#" + id) : site + (new URL(req.url).searchParams.get("l") === "en" ? "?lang=en" : "") + (hash ? "#" + encodeURIComponent(hash).replace(/%2D/g, "-") : "");
   const ua = req.headers.get("User-Agent") || "";
   if (!BOT.test(ua)) return new Response(null, { status: 302, headers: { Location: target, "Cache-Control": "no-store" } });
   const en = new URL(req.url).searchParams.get("l") === "en";

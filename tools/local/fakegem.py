@@ -39,6 +39,10 @@ class H(http.server.BaseHTTPRequestHandler):
         if self.path.startswith("/oa/works"): return self.send({"results": [{"title": "Tonle Sap Lake, Cambodia", "publication_year": 2015}]})
         if self.path.startswith("/ask-library.json"): return self.send(LIB)
         if self.path.startswith("/radar-new.json"): return self.send(RADAR)
+        if self.path.startswith("/opportunities.json"):              # 2 Jan 2027: the Share kit; two calls of its own that never close
+            base = {"tab": "fund", "org": "Test Org", "url": "https://example.org/x", "who_km": "អ្នកណាក៏បាន", "amount_km": "១,០០០ ដុល្លារ", "sum_km": "សង្ខេប។", "deadline": "2099-03-08", "closes": "2099-03-08T17:00:00+07:00"}
+            return self.send({"items": [{**base, "id": "opp-kit-open", "title_km": "ឱកាសសាកល្បង", "title": "Test call", "public": True, "deadline": "2099-03-07"}, {**base, "id": "opp-kit-waits", "title_km": "រង់ចាំ", "title": "Waiting"},
+                                        {**base, "id": "opp-kit-closed", "title_km": "ចប់", "title": "Closed", "public": True, "closes": "2020-01-01T00:00:00+07:00"}]})
         if self.path.startswith("/publications.json"):               # the real list (25 Dec)
             import pathlib
             return self.send(json.loads((pathlib.Path(__file__).resolve().parents[2] / "docs/publications.json").read_text(encoding="utf-8")))

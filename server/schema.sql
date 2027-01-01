@@ -570,3 +570,9 @@ CREATE TABLE IF NOT EXISTS desk_people (user_id INTEGER PRIMARY KEY, role TEXT N
 -- Only fingerprints (SHA-256) are kept, never the code or the key itself.
 CREATE TABLE IF NOT EXISTS desk_codes (user_id INTEGER PRIMARY KEY, code TEXT NOT NULL, tries INTEGER NOT NULL DEFAULT 0, expires INTEGER NOT NULL, sent INTEGER NOT NULL, hour INTEGER NOT NULL, n INTEGER NOT NULL DEFAULT 1);
 CREATE TABLE IF NOT EXISTS desk_doors (h TEXT PRIMARY KEY, user_id INTEGER NOT NULL, created INTEGER NOT NULL, expires INTEGER NOT NULL);
+
+-- 2 Jan 2027 (Mak): the Share kit (docs/kit/, editors only). Only numbers are kept: which opportunity, which channel, which day. Nothing about the person.
+CREATE TABLE IF NOT EXISTS kit_hits (id TEXT NOT NULL, ch TEXT NOT NULL, day TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (id, ch, day));
+-- what was posted by hand already, and the preview picture of each opportunity's own link (R2: kit/<id>.jpg; sig = the facts it was drawn from)
+CREATE TABLE IF NOT EXISTS kit_posts (id TEXT NOT NULL, ch TEXT NOT NULL, at INTEGER NOT NULL, by_user INTEGER, PRIMARY KEY (id, ch));
+CREATE TABLE IF NOT EXISTS kit_cards (id TEXT PRIMARY KEY, v INTEGER NOT NULL, sig TEXT);
