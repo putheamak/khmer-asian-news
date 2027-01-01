@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T07:49:15+00:00",
+  "updated": "2027-01-01T09:10:10+00:00",
   "lists": {
     "km": [
       {
@@ -16,7 +16,7 @@
           "cambodia"
         ],
         "sensitive": false,
-        "heat": 8.87,
+        "heat": 8.75,
         "latest": "2027-01-01T06:12:22+00:00",
         "refs": [
           {
@@ -85,7 +85,7 @@
           "cambodia"
         ],
         "sensitive": false,
-        "heat": 6.62,
+        "heat": 6.5,
         "latest": "2027-01-01T03:12:18+00:00",
         "refs": [
           {
@@ -168,7 +168,7 @@
           "cambodia"
         ],
         "sensitive": false,
-        "heat": 6.47,
+        "heat": 6.36,
         "latest": "2027-01-01T01:28:51+00:00",
         "refs": [
           {
@@ -203,7 +203,7 @@
         "title": "Noida Airport Eyes Middle East and Southeast Asia for International Flights",
         "lang": "en",
         "outlets": 6,
-        "growth": 1,
+        "growth": 0,
         "tips": 0,
         "topics": [
           "economy",
@@ -213,7 +213,7 @@
           "asean"
         ],
         "sensitive": false,
-        "heat": 17.05,
+        "heat": 15.44,
         "latest": "2026-12-31T14:24:01+00:00",
         "refs": [
           {
@@ -266,17 +266,18 @@
         "key": "7be97eb7ff",
         "title": "Singapore’s economy beats expectations for third year, says PM Wong; Budget 2027 to give more support to households",
         "lang": "en",
-        "outlets": 5,
+        "outlets": 6,
         "growth": 1,
         "tips": 0,
         "topics": [
-          "economy"
+          "economy",
+          "invest"
         ],
         "countries": [
           "singapore"
         ],
         "sensitive": false,
-        "heat": 11.5,
+        "heat": 13.5,
         "latest": "2026-12-31T02:44:52+00:00",
         "refs": [
           {
@@ -313,6 +314,13 @@
             "title": "PM Wong: Budget to offer more support as Singapore economy beats expectations for third straight year",
             "origin": "news",
             "summary": ""
+          },
+          {
+            "source": "AsiaOne.com",
+            "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNanBURkJENm8xb2d0ampaTDZZbVFwUUxqOWxLUDJhQ19wLWRrMk1Vb3YzcEhtN2Q2YjVVWmRsUVRNMFYySDRQeDJNdE16ZmQ3S3FsdTFfa0E3eklTOFpZUm01am9wb1d6aGxUSk5uSGVrdHV0dVJrT0RYRGExR2ZSanhySTBMWGhIOFk5VVQwZ1I2SlU?oc=5",
+            "title": "Budget 2027 will provide more support to households and businesses, invest in long-term priorities: PM Wong",
+            "origin": "news",
+            "summary": ""
           }
         ],
         "media": [],
@@ -323,7 +331,7 @@
         "title": "Authentication Flaws and 2FA Bypass Hit Maybank Singapore: Inside the MAS & CSA Investigation + Video",
         "lang": "en",
         "outlets": 4,
-        "growth": -2,
+        "growth": 0,
         "tips": 0,
         "topics": [
           "invest",
@@ -333,7 +341,7 @@
           "singapore"
         ],
         "sensitive": false,
-        "heat": 8.83,
+        "heat": 8.71,
         "latest": "2026-12-31T17:43:22+00:00",
         "refs": [
           {
@@ -373,7 +381,7 @@
           },
           {
             "source": "The Straits Times",
-            "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPOUZ3NnJUNUxUMUhOTDNPRWxCUHN1dVdyaFFCdTZWQndwUHhCLThod0Q0eUpvNkw2aldXRU9wd00ydGNmQnU0djZObk9hOUVZUFpack9meHRPWVNfbTVkd0RsT0Q4QThEZkZSZEVkVHJpSDhnejlEUjdLWTVraGY2V01waE9jNkxNT0tkX1ZSNGl5TTRnSVpBZTFfdXUyWXlUNFYwS1JRenNVS1pvLTYyMFhBUDI1ZGRLZjItNElxODllWnFudVd6ZXhvbw?oc=5",
+            "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1LcXFkQlpVWS1tNG5ZSzhHaU1QNTh2dDNZTzZuNVlqSDBzMHRuRFRTbUJmV1M1ZWF2VGtBTVZka015d1doVThQZ1pyYUpDRUo2WFAxdFlqZ0RTdW5fclJGWHRfZjEtellkZXFJYzR1eVNwYk11cWs1eXRxemM?oc=5",
             "title": "Maybank cyberbreach stemmed from weakness in bank’s authentication process: MAS, CSA",
             "origin": "news",
             "summary": ""
@@ -396,7 +404,7 @@
           "cambodia"
         ],
         "sensitive": false,
-        "heat": 7.34,
+        "heat": 7.23,
         "latest": "2026-12-31T11:55:38+00:00",
         "refs": [
           {
@@ -432,6 +440,55 @@
         "official": false
       },
       {
+        "key": "105cd47bb8",
+        "title": "Before Angkor, there was Isanapura: Sambor Prei Kuk bears witness to an ancient capital",
+        "lang": "en",
+        "outlets": 2,
+        "growth": 0,
+        "tips": 0,
+        "topics": [
+          "travel"
+        ],
+        "countries": [
+          "cambodia"
+        ],
+        "sensitive": false,
+        "heat": 6.94,
+        "latest": "2027-01-01T08:29:00+00:00",
+        "refs": [
+          {
+            "source": "The Star",
+            "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPY0pjNTRZNHp2VW9iRDBGQ3locVBfZmxpbXRwV3ljQV9IYVRERVhlTk9ycEt6QVdfX3dMLXNmTWczSXhmNUNiSnJrZzN0U1NReWtpRlhaUWhzcEp0ejRrdHk3OV9HX2pUWjNGSF9pdG45Mm1lTGJwX1FPZVRaR3lhejUtbU93eUpXOFNXUGRkNV91M25PeE5VXy1pc3MzNEpscXRYVnBYZFlLb3EtZkp2U2g3M085dXNWN1BfblN2QkREM2p5RjVYdm52aDVOQ2FYNUd0MnRVQWtNOGJqU090cEpn?oc=5",
+            "title": "Before Angkor, there was Isanapura: Sambor Prei Kuk bears witness to an ancient capital",
+            "origin": "news",
+            "summary": ""
+          },
+          {
+            "source": "Phnom Penh Post",
+            "link": "https://t.me/thephnompenhpost/35472",
+            "title": "Before Angkor, there was Isanapura: Sambor Prei Kuk bears witness to an ancient capital",
+            "origin": "telegram",
+            "summary": "Towering trees shade the ancient brick temples scattered across Sambor Prei Kuk, in Kampong Thom province. These structures are more than religious monuments left behind by Cambodia’s ancestors. They are the remnants of a former capital that was once home to more than 20,000 people, according to anc"
+          },
+          {
+            "source": "Phnom Penh Post",
+            "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxON2xLaVI4REc0QmhjVjNUc2J4VnFEWV90dHFPTWtuNl9BaC10QXVIOWNqNEw4M1ZFVWNldXVzX3c0RDBRY1gyZ3hsUTVHc3d3RjRQa21aSm9iRC1heGUwQ3dMODFzQ0dTRWRsUjd0NUd6cEdUam02N0hWRFo0X0pEU051ejNPZ2RqZTNSckNFV0I3cUFKeGUyRGgyY0NhcDBNekE0VGZibHpWZE9FbDloVDRram1ObkhLa1FHR19B?oc=5",
+            "title": "Before Angkor, there was Isanapura: Sambor Prei Kuk bears witness to an ancient capital",
+            "origin": "news",
+            "summary": ""
+          }
+        ],
+        "media": [
+          {
+            "type": "photo",
+            "link": "https://t.me/thephnompenhpost/35472",
+            "source": "Phnom Penh Post",
+            "published": "2026-12-31T07:31:02+00:00"
+          }
+        ],
+        "official": false
+      },
+      {
         "key": "6f3d393b33",
         "title": "Award-winning Rohingya film brings plight of refugee children to Phnom Penh",
         "lang": "en",
@@ -446,7 +503,7 @@
           "malaysia"
         ],
         "sensitive": false,
-        "heat": 6.71,
+        "heat": 6.6,
         "latest": "2027-01-01T04:24:00+00:00",
         "refs": [
           {
@@ -479,42 +536,6 @@
             "published": "2026-12-31T11:00:58+00:00"
           }
         ],
-        "official": false
-      },
-      {
-        "key": "4fe4396d42",
-        "title": "Cambodia steps up Mekong dolphin conservation efforts",
-        "lang": "en",
-        "outlets": 2,
-        "growth": 0,
-        "tips": 0,
-        "topics": [
-          "people",
-          "economy"
-        ],
-        "countries": [
-          "cambodia"
-        ],
-        "sensitive": false,
-        "heat": 6.02,
-        "latest": "2026-12-31T20:01:00+00:00",
-        "refs": [
-          {
-            "source": "Borneo Bulletin",
-            "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNUXVtSlNxSGg4WVNFMXE1RThPVDFsRFBPUU9ERGZIMWNoQTMxdHBhbXdKc3NMVjEwQmU5ZGJtbnpvSEZzTWxFMzVHVzJhNlBrRFo4b05HN25YN0IwUTJid2Zqc05GcU9zSEdqWWd1WTVTWkVjYmN0ZzJ5S0ZSWW5tbDk5N014dVEzd2habA?oc=5",
-            "title": "Cambodia steps up Mekong dolphin conservation efforts",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "Phnom Penh Post",
-            "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNTEl3RWM2b2tiMUNTb3BpMjY4YmN4Y1lkY0VXUFZfUDVOdjFheFg1NlVwNzBWSEFSQ0NacmprYXByQXdKYXJWeXgzQ1VXMldsMGJNbmFYMTNFRzNUaHNhTExJdXBQLXJJVkVLQm5hU3lHX1FGSVBBdWczbGF2LU90Nk5nWkd6alI1U1FiVkt6eTdXaW1TZTQ3dEM4MUUxdHJQdFBTa0o1aFREWXQyMXpBanBDZFVGVkg5SVpPeHFidw?oc=5",
-            "title": "Dolphin conservation efforts saw more than 50km of fishing nets, longlines seized in ‘26",
-            "origin": "news",
-            "summary": ""
-          }
-        ],
-        "media": [],
         "official": false
       },
       {
@@ -606,38 +627,33 @@
         "official": false
       },
       {
-        "key": "eabc586744",
-        "title": "Tourists tricked by fake Google Maps reviews into visiting 'puddle'",
+        "key": "ae2a0e007e",
+        "title": "Unique Bruneian communication culture highlighted at public speaking workshop",
         "lang": "en",
-        "outlets": 3,
+        "outlets": 2,
         "growth": 0,
         "tips": 0,
         "topics": [
-          "travel"
+          "people"
         ],
-        "countries": [],
+        "countries": [
+          "brunei"
+        ],
         "sensitive": false,
-        "heat": 6.0,
-        "latest": "2026-12-30T14:09:00+00:00",
+        "heat": 5.89,
+        "latest": "2027-01-01T07:50:00+00:00",
         "refs": [
           {
-            "source": "Yorkshire Live",
-            "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQNmMtTnhTbTVCa1BERks1NTFoUFhGS0t5eFZmbG8zOG55NXA0SkJQdXdqd0pnbXF6X2paX3JMOS1DclNzSmlXUkVEeFJaR3BobFVFalU0LU1PbXlHRzBhNGRZVFkyOWo1dEI0ckp5WVFTWTV5RWUzUUZueWZ2Y3lQSjEyaWJCVWx1WnV1bFo0aGlDOHJIbDBN0gGcAUFVX3lxTE0yM1ROZ2x2djRYdmhGOG03emF5dnFwTDlQNmJxWS1OT3ZSYk50NzVnb2JwbTV3RmFvQVVmSzI1NzlHcVFhQy1kbnh2Tkl2U282eERZR1A4NHhkSS1VRUktVzI4MVliVF96dEZ1TWhyb2RwbG9lbnBNS3k2UlIxSkswQTdMdzY3d0tid1EyZm9jZWNRUmhSM2lZemFtYQ?oc=5",
-            "title": "Tourists tricked by fake Google Maps reviews into visiting 'puddle'",
+            "source": "The Star",
+            "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPR0hzTXpMc2NfWDV5aVBVZlAwaVlsbXRmTGpOUDZ1NjZuTjU0c3ZMdmFabWljNzJKdnRvNEpCeEZlSDZwcjBCM0xzSVN6THJsMUw3Z3F1RTRFZ3hCZ1V1bVJJa1h2YTdJU0dMekN4QjFvb2h2SEFsYmZ5bVNrd3QxMTI1TjBXeEV5QzllNDBtTm5fTHdsbXYyRW43UDBQczVEY0xzWkk5VEotc3hqOUJlRU03Ym1BLUVXWHZ6VjRJcmtZTVBwQ0FaVU90NEpGUHUzN0tHVjJXbw?oc=5",
+            "title": "Unique Bruneian communication culture highlighted at public speaking workshop",
             "origin": "news",
             "summary": ""
           },
           {
-            "source": "Vietnam.vn",
-            "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNelJmUUhwbk9rUnc4Sk1JME01TXJWQzBOWXBuNURjVDU5SENjWWJRb203ZzI0akhSWTdCVUhvRXlwdE9IVmpHalFld0FlRldJUEk1Rno3ZV90Wng1aXpSMGhDYjRVQVFYYlhhcE5hQ2pQVW85SjN0MmxhVVcwOTJHQzlmd1NkWEFTMmUwX3RGWHhWQXhYczJ5X3JCX082VDhxVWc?oc=5",
-            "title": "A 5-star review on Google Maps has drawn tourists to England to see... a puddle of water.",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "www.techtimes.co.uk",
-            "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOaS02Q1J1aTFfY1VOOTZ2LWVmcUVXSnRfU2hsMDRMX0ZKRXF5Xzd5QURuMFVOemdVaVZ6TEhyTTA3SzQwWWNycWJ0dW9SZmJ0cDRDUE0xNmNPQXIxcTlpY0NRZUZfVEdWRTlOb1gtWkNvbUJmMnp2ZUlpai0tQjY2MzJkU2t4TmhZbFhSbnZfRlBTMkhjaWc?oc=5",
-            "title": "Pranksters Used Fake Google Reviews to Lure Tourists to a Manchester Waterfall That Was Really a Tiny Puddle",
+            "source": "Borneo Bulletin",
+            "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE8waXN1ZWJLa2M1QWpuSnRBWFR6cHRDYUtpVWNkdGxkZ3BBaHBUVkROdjNGMUctblloVDROaXNaeXFHM3o3bEJtY3d0YTVuaUNzSUhxVUlFUXZJYXRPS3p6RWN0TmxmZw?oc=5",
+            "title": "Unique Bruneian communication culture highlighted at public speaking workshop",
             "origin": "news",
             "summary": ""
           }
@@ -649,6 +665,119 @@
   },
   "tips": [],
   "singles": [
+    {
+      "key": "6a62db5702",
+      "title": "Police identify Kelantan housing project linked to suspected gold investment scam",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "invest",
+        "useful"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.94,
+      "latest": "2027-01-01T08:27:00+00:00",
+      "refs": [
+        {
+          "source": "The Star",
+          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOWi1RZWVhQmxoNVFqWlRIU0c3TFd6NG5DenRMNV9qZHdrdi1rU0JUV3lsZC1iSXRJZWo4V0ktbG4tUUhOSzZNRTBHNm1WQVFnbFl2MVczVkJwdjBxTWIxSURsQVBrOTUxUlRGcUk0Q01oM0NFdmhuTlp4SzVqZDlRdmF5eE9kOXF2UFpYUFVjNnppM0lkVm9wbE1KeWdrX2VKYUg1QUtPLUVzVXpSRThVLVVRNFZoVVBlUGc0RnVYS0NWOUY4M0xsZ3hjbw?oc=5",
+          "title": "Police identify Kelantan housing project linked to suspected gold investment scam",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "e599d70a8e",
+      "title": "Government launches online cannabis export notification system",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "thailand"
+      ],
+      "sensitive": false,
+      "heat": 3.91,
+      "latest": "2027-01-01T08:03:00+00:00",
+      "refs": [
+        {
+          "source": "Bangkok Post – Thailand",
+          "link": "https://www.bangkokpost.com/thailand/general/3380395/government-launches-online-cannabis-export-notification-system",
+          "title": "Government launches online cannabis export notification system",
+          "origin": "news",
+          "summary": "Thailand has launched an online system for notifying cannabis exports, aiming to streamline procedures for licensed exporters and strengthen controls against illegal shipments."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "1b3615d9c3",
+      "title": "Public transport users reach 16.86 million during Christmas holidays",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "travel"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.9,
+      "latest": "2027-01-01T07:58:22+00:00",
+      "refs": [
+        {
+          "source": "Antara",
+          "link": "https://en.antaranews.com/news/452319/public-transport-users-reach-1686-million-during-christmas-holidays",
+          "title": "Public transport users reach 16.86 million during Christmas holidays",
+          "origin": "news",
+          "summary": "The Ministry of Transportation recorded 16,865,512 people using public transport between December 18 and 30, 2026, or ..."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "f627f5a96e",
+      "title": "Malaysian chain Ahmad's Fried Chicken's licensee only learns of brand's closure through social media",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "invest"
+      ],
+      "countries": [
+        "malaysia"
+      ],
+      "sensitive": false,
+      "heat": 3.88,
+      "latest": "2027-01-01T07:45:11+00:00",
+      "refs": [
+        {
+          "source": "VnExpress – Business",
+          "link": "https://e.vnexpress.net/news/business/companies/malaysian-chain-ahmad-s-fried-chicken-s-licensee-only-learns-of-brand-s-closure-through-social-media-5161527.html",
+          "title": "Malaysian chain Ahmad's Fried Chicken's licensee only learns of brand's closure through social media",
+          "origin": "news",
+          "summary": "The licensed operator of an Ahmad's Fried Chicken outlet in Malaysia has said she was never informed of the fast-food chain's nationwide closure in advance and only found out through social media."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
     {
       "key": "79f52ef345",
       "title": "Regional economic activity drives 2026 national growth: BPS",
@@ -663,7 +792,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 3.92,
+      "heat": 3.81,
       "latest": "2027-01-01T06:53:18+00:00",
       "refs": [
         {
@@ -690,7 +819,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.89,
+      "heat": 3.77,
       "latest": "2027-01-01T06:26:44+00:00",
       "refs": [
         {
@@ -719,7 +848,7 @@
         "vietnam"
       ],
       "sensitive": false,
-      "heat": 3.86,
+      "heat": 3.75,
       "latest": "2027-01-01T06:11:18+00:00",
       "refs": [
         {
@@ -748,7 +877,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 3.85,
+      "heat": 3.74,
       "latest": "2027-01-01T06:02:01+00:00",
       "refs": [
         {
@@ -784,7 +913,7 @@
         "brunei"
       ],
       "sensitive": false,
-      "heat": 3.81,
+      "heat": 3.69,
       "latest": "2027-01-01T05:29:00+00:00",
       "refs": [
         {
@@ -813,7 +942,7 @@
         "thailand"
       ],
       "sensitive": false,
-      "heat": 3.8,
+      "heat": 3.69,
       "latest": "2027-01-01T05:27:00+00:00",
       "refs": [
         {
@@ -842,7 +971,7 @@
         "thailand"
       ],
       "sensitive": false,
-      "heat": 3.76,
+      "heat": 3.65,
       "latest": "2027-01-01T05:00:00+00:00",
       "refs": [
         {
@@ -871,7 +1000,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 3.71,
+      "heat": 3.6,
       "latest": "2027-01-01T04:23:23+00:00",
       "refs": [
         {
@@ -900,7 +1029,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 3.71,
+      "heat": 3.6,
       "latest": "2027-01-01T04:19:27+00:00",
       "refs": [
         {
@@ -929,7 +1058,7 @@
         "malaysia"
       ],
       "sensitive": false,
-      "heat": 3.66,
+      "heat": 3.55,
       "latest": "2027-01-01T03:48:00+00:00",
       "refs": [
         {
@@ -938,6 +1067,33 @@
           "title": "Malaysia plans to leverage specialised tourism to weather global uncertainties",
           "origin": "news",
           "summary": "Its focus would include education tourism, healthcare tourism and special-interest tourism."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "3031a0e9c6",
+      "title": "Global AI boom fuels China’s technology exports",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.53,
+      "latest": "2027-01-01T03:30:55+00:00",
+      "refs": [
+        {
+          "source": "Borneo Bulletin",
+          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOQlZCbmZ5M2NjSU92OEF2Z2RBQ1ZuSHRfSjl0MjdaV2QwNUUxelFFM1lrd1JZVnhKYlRSQTRBRGMyakR3Q0p1cnFvVlEtOEVfVGl1ZDhScTJPMWk0WThyUTYtUFI0VFFvN2VJV1FHTEh5MUxmUndGY2hUeEZiZzFPb2ptdw?oc=5",
+          "title": "Global AI boom fuels China’s technology exports",
+          "origin": "news",
+          "summary": ""
         }
       ],
       "media": [],
@@ -956,7 +1112,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.63,
+      "heat": 3.52,
       "latest": "2027-01-01T03:26:00+00:00",
       "refs": [
         {
@@ -983,7 +1139,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.62,
+      "heat": 3.51,
       "latest": "2027-01-01T03:14:23+00:00",
       "refs": [
         {
@@ -1010,7 +1166,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.6,
+      "heat": 3.49,
       "latest": "2027-01-01T03:00:00+00:00",
       "refs": [
         {
@@ -1039,7 +1195,7 @@
         "vietnam"
       ],
       "sensitive": false,
-      "heat": 3.58,
+      "heat": 3.47,
       "latest": "2027-01-01T02:49:20+00:00",
       "refs": [
         {
@@ -1066,7 +1222,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.56,
+      "heat": 3.45,
       "latest": "2027-01-01T02:33:00+00:00",
       "refs": [
         {
@@ -1093,7 +1249,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.54,
+      "heat": 3.43,
       "latest": "2027-01-01T02:17:52+00:00",
       "refs": [
         {
@@ -1120,7 +1276,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.5,
+      "heat": 3.39,
       "latest": "2027-01-01T01:50:00+00:00",
       "refs": [
         {
@@ -1147,7 +1303,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.48,
+      "heat": 3.37,
       "latest": "2027-01-01T01:37:56+00:00",
       "refs": [
         {
@@ -1174,7 +1330,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.47,
+      "heat": 3.36,
       "latest": "2027-01-01T01:30:13+00:00",
       "refs": [
         {
@@ -1201,7 +1357,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.44,
+      "heat": 3.32,
       "latest": "2027-01-01T01:04:00+00:00",
       "refs": [
         {
@@ -1228,7 +1384,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.43,
+      "heat": 3.32,
       "latest": "2027-01-01T01:00:01+00:00",
       "refs": [
         {
@@ -1255,7 +1411,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.4,
+      "heat": 3.3,
       "latest": "2026-12-31T15:13:47+00:00",
       "refs": [
         {
@@ -1272,14 +1428,14 @@
           "link": "https://www.youtube.com/watch?v=rA7vNZmfO2o",
           "source": "CNA",
           "published": "2026-12-31T15:13:47+00:00",
-          "views": 8303
+          "views": 8420
         }
       ],
       "official": false,
       "youtube": {
         "link": "https://www.youtube.com/watch?v=rA7vNZmfO2o",
         "source": "CNA",
-        "views": 8303
+        "views": 8420
       },
       "single": true
     },
@@ -1297,7 +1453,7 @@
         "thailand"
       ],
       "sensitive": false,
-      "heat": 3.37,
+      "heat": 3.26,
       "latest": "2027-01-01T00:18:00+00:00",
       "refs": [
         {
@@ -1326,7 +1482,7 @@
         "thailand"
       ],
       "sensitive": false,
-      "heat": 3.37,
+      "heat": 3.25,
       "latest": "2027-01-01T00:13:00+00:00",
       "refs": [
         {
@@ -1353,7 +1509,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.37,
+      "heat": 3.25,
       "latest": "2027-01-01T00:12:36+00:00",
       "refs": [
         {
@@ -1380,7 +1536,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.34,
+      "heat": 3.23,
       "latest": "2026-12-31T23:56:00+00:00",
       "refs": [
         {
@@ -1409,7 +1565,7 @@
         "thailand"
       ],
       "sensitive": false,
-      "heat": 3.31,
+      "heat": 3.19,
       "latest": "2026-12-31T23:30:00+00:00",
       "refs": [
         {
@@ -1436,7 +1592,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.31,
+      "heat": 3.19,
       "latest": "2026-12-31T23:29:00+00:00",
       "refs": [
         {
@@ -1463,7 +1619,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.3,
+      "heat": 3.19,
       "latest": "2026-12-31T23:28:00+00:00",
       "refs": [
         {
@@ -1490,7 +1646,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.3,
+      "heat": 3.19,
       "latest": "2026-12-31T23:27:00+00:00",
       "refs": [
         {
@@ -1519,7 +1675,7 @@
         "thailand"
       ],
       "sensitive": false,
-      "heat": 3.27,
+      "heat": 3.16,
       "latest": "2026-12-31T23:03:55+00:00",
       "refs": [
         {
@@ -1546,7 +1702,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.27,
+      "heat": 3.16,
       "latest": "2026-12-31T23:02:27+00:00",
       "refs": [
         {
@@ -1573,7 +1729,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.27,
+      "heat": 3.15,
       "latest": "2026-12-31T23:01:00+00:00",
       "refs": [
         {
@@ -1600,7 +1756,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.19,
+      "heat": 3.08,
       "latest": "2026-12-31T22:07:36+00:00",
       "refs": [
         {
@@ -1627,7 +1783,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.19,
+      "heat": 3.08,
       "latest": "2026-12-31T22:04:54+00:00",
       "refs": [
         {
@@ -1654,7 +1810,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.19,
+      "heat": 3.08,
       "latest": "2026-12-31T22:04:54+00:00",
       "refs": [
         {
@@ -1663,35 +1819,6 @@
           "title": "MKH Oil Palm expects resilient FY27 showing amid firm CPO prices",
           "origin": "news",
           "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "b7e399b77d",
-      "title": "Swimming 3km in crocodile-inhabited waters: The Indonesian women risking their lives to make a living",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "people"
-      ],
-      "countries": [
-        "indonesia"
-      ],
-      "sensitive": false,
-      "heat": 3.18,
-      "latest": "2026-12-31T22:00:00+00:00",
-      "refs": [
-        {
-          "source": "CNA Asia",
-          "link": "https://www.channelnewsasia.com/asia/indonesia-women-water-gatherers-passauq-wai-sulawesi-6738436",
-          "title": "Swimming 3km in crocodile-inhabited waters: The Indonesian women risking their lives to make a living",
-          "origin": "news",
-          "summary": "For generations, women in Indonesia’s West Sulawesi have made a living collecting and selling river water. But the physically demanding tradition could soon disappear."
         }
       ],
       "media": [],
@@ -1712,7 +1839,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 3.18,
+      "heat": 3.07,
       "latest": "2026-12-31T22:00:00+00:00",
       "refs": [
         {
@@ -1721,6 +1848,35 @@
           "title": "Man who retired at 35, Singapore’s hidden youth and more: 10 CNA stories from 2026",
           "origin": "news",
           "summary": "From the safety of children’s toys to the habits leaving young adults exhausted, CNA explored everyday concerns, extraordinary personal journeys and the challenges facing communities across Asia and beyond."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "b7e399b77d",
+      "title": "Swimming 3km in crocodile-inhabited waters: The Indonesian women risking their lives to make a living",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "people"
+      ],
+      "countries": [
+        "indonesia"
+      ],
+      "sensitive": false,
+      "heat": 3.07,
+      "latest": "2026-12-31T22:00:00+00:00",
+      "refs": [
+        {
+          "source": "CNA Asia",
+          "link": "https://www.channelnewsasia.com/asia/indonesia-women-water-gatherers-passauq-wai-sulawesi-6738436",
+          "title": "Swimming 3km in crocodile-inhabited waters: The Indonesian women risking their lives to make a living",
+          "origin": "news",
+          "summary": "For generations, women in Indonesia’s West Sulawesi have made a living collecting and selling river water. But the physically demanding tradition could soon disappear."
         }
       ],
       "media": [],
@@ -1739,7 +1895,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.18,
+      "heat": 3.07,
       "latest": "2026-12-31T22:00:00+00:00",
       "refs": [
         {
@@ -1766,7 +1922,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.14,
+      "heat": 3.03,
       "latest": "2026-12-31T21:29:10+00:00",
       "refs": [
         {
@@ -1782,26 +1938,25 @@
       "single": true
     },
     {
-      "key": "75a3672726",
-      "title": "Why Singapore’s upbeat 2027 hiring outlook feels like a mirage to workers",
+      "key": "d568ec6104",
+      "title": "Investors eye space as extension of AI infrastructure bets",
       "lang": "en",
       "outlets": 1,
       "growth": 0,
       "tips": 0,
       "topics": [
+        "economy",
         "invest"
       ],
-      "countries": [
-        "singapore"
-      ],
+      "countries": [],
       "sensitive": false,
-      "heat": 3.1,
-      "latest": "2026-12-31T21:00:00+00:00",
+      "heat": 3.0,
+      "latest": "2026-12-31T21:07:45+00:00",
       "refs": [
         {
-          "source": "The Straits Times",
-          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNSTlqMkppam12Y0RrVWJNdnNnV2R6WkZ4Y3BMb0dXWG1LeUFtWF91cUhZZjJTUWF5MlBiSzFmVmFmNThMTzBhbTMxa2hlbExURUJiNjg2WURCeUY4NlNJckpkelFEckJzY3U3azNXU01QUkpUR0g4SmRxRFJpUU9TYjR2QlNQZTh4eG1lbXFyZUZpRVY1YkcxOExHcGlRZ1BEdm03LWFNbVlpWlRYLXc?oc=5",
-          "title": "Why Singapore’s upbeat 2027 hiring outlook feels like a mirage to workers",
+          "source": "Borneo Bulletin",
+          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNNDFEX1gtTExNYkRpVzBWZDR1QXlyS2xLTkZaZlBTWWlTVEVkTGJkLTJiUnp4M2tMX25qcG5pVTNicUxkMVd1ZHNnckVmaU1JdnJCSklHOTVVRVg2ak0wSHN6ZGJMamEzeWFvZF9MODEwR3JXMjk5UjdieVY2MDVab3lCTmxMNC04VUtyOU42UkZwVkk?oc=5",
+          "title": "Investors eye space as extension of AI infrastructure bets",
           "origin": "news",
           "summary": ""
         }
@@ -1822,7 +1977,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.1,
+      "heat": 2.99,
       "latest": "2026-12-31T21:00:00+00:00",
       "refs": [
         {
@@ -1831,35 +1986,6 @@
           "title": "AI instils the fear of becoming obsolete among the young",
           "origin": "news",
           "summary": "Many young graduates worry that AI-powered systems, including robots, can make their skills obsolete."
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "ae2a0e007e",
-      "title": "Unique Bruneian communication culture highlighted at public speaking workshop",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "people"
-      ],
-      "countries": [
-        "brunei"
-      ],
-      "sensitive": false,
-      "heat": 3.02,
-      "latest": "2026-12-31T20:02:07+00:00",
-      "refs": [
-        {
-          "source": "Borneo Bulletin",
-          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE8waXN1ZWJLa2M1QWpuSnRBWFR6cHRDYUtpVWNkdGxkZ3BBaHBUVkROdjNGMUctblloVDROaXNaeXFHM3o3bEJtY3d0YTVuaUNzSUhxVUlFUXZJYXRPS3p6RWN0TmxmZw?oc=5",
-          "title": "Unique Bruneian communication culture highlighted at public speaking workshop",
-          "origin": "news",
-          "summary": ""
         }
       ],
       "media": [],
@@ -1878,7 +2004,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.01,
+      "heat": 2.89,
       "latest": "2026-12-31T19:53:46+00:00",
       "refs": [
         {
@@ -1905,40 +2031,13 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.96,
+      "heat": 2.84,
       "latest": "2026-12-31T19:17:33+00:00",
       "refs": [
         {
           "source": "CNA Business",
           "link": "https://www.channelnewsasia.com/business/faa-finalizes-deal-potential-stake-in-ai-startup-air-space-intelligence-6745221",
           "title": "FAA finalizes deal for potential stake in AI startup Air Space Intelligence",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "a335d50e10",
-      "title": "Egypt's GDP reaches 123 bln USD in Q1 of FY 2026/27",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 2.95,
-      "latest": "2026-12-31T19:14:00+00:00",
-      "refs": [
-        {
-          "source": "The Star",
-          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOVldYZUphTWFadmNjZHo1MlRzN3hrblpjaVJXODZPdTR4Q1hCOEpYTHNRNlJrbW5EYW9yX0ROODZWVS1oalp4UFVVbF9XNk4zMnNZTHlyMGtobzNrU3NzV3owUWpvaC03Q0dPTnFkSnJacV9adjVYanVkaDNkT0FPREY3WHk0WHRJSWZFUDA5dTgxZFZxR1VXdHFIbzV6ZDMxeWJ3?oc=5",
-          "title": "Egypt's GDP reaches 123 bln USD in Q1 of FY 2026/27",
           "origin": "news",
           "summary": ""
         }
@@ -1959,7 +2058,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.84,
+      "heat": 2.73,
       "latest": "2026-12-31T17:57:13+00:00",
       "refs": [
         {
@@ -1986,7 +2085,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.75,
+      "heat": 2.63,
       "latest": "2026-12-31T16:47:00+00:00",
       "refs": [
         {
@@ -2015,7 +2114,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 2.73,
+      "heat": 2.62,
       "latest": "2026-12-31T16:36:58+00:00",
       "refs": [
         {
@@ -2024,6 +2123,35 @@
           "title": "Indonesia prepares new economic policies for January 1 rollout",
           "origin": "news",
           "summary": "The government has confirmed its readiness to implement several economic policies scheduled to take effect on January ..."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "86d6475218",
+      "title": "Singapore, Argentina deepen trade ties as key South American trade pact enters into force",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "singapore"
+      ],
+      "sensitive": false,
+      "heat": 2.57,
+      "latest": "2026-12-31T16:01:00+00:00",
+      "refs": [
+        {
+          "source": "The Business Times",
+          "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOQTNNeHcwSlI1MHJxUmNQRjl1ejZub21NOExrSXpXNXZMYWdCTkhsSFFkbTJWalAxUEIxUUh6b1NFb1RidVBnRVM1ZjFtMDk4ajA5UlBxQkptcExkcVprMFg1Q2Y2dXBqc1lTa1VFWnJ3NG5WckpQYk52Nm0zWVMtRGppRjZfSXdoMXJYcGNiX3NOeDFqSHJCVTBOZzIxdWJOcjhCODdjZzZFNnN6T0R6UlBXZFB1Ny1jS2kxZkV5MGpvX2xVN01XTUNjOGU3SnJicEZpMw?oc=5",
+          "title": "Singapore, Argentina deepen trade ties as key South American trade pact enters into force",
+          "origin": "news",
+          "summary": ""
         }
       ],
       "media": [],
@@ -2042,7 +2170,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.68,
+      "heat": 2.57,
       "latest": "2026-12-31T16:00:00+00:00",
       "refs": [
         {
@@ -2069,7 +2197,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.68,
+      "heat": 2.57,
       "latest": "2026-12-31T16:00:00+00:00",
       "refs": [
         {
@@ -2096,7 +2224,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.68,
+      "heat": 2.57,
       "latest": "2026-12-31T15:57:46+00:00",
       "refs": [
         {
@@ -2126,7 +2254,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 2.59,
+      "heat": 2.48,
       "latest": "2026-12-31T14:55:11+00:00",
       "refs": [
         {
@@ -2154,7 +2282,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.58,
+      "heat": 2.47,
       "latest": "2026-12-31T14:50:05+00:00",
       "refs": [
         {
@@ -2181,7 +2309,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.57,
+      "heat": 2.45,
       "latest": "2026-12-31T14:36:08+00:00",
       "refs": [
         {
@@ -2208,7 +2336,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.54,
+      "heat": 2.43,
       "latest": "2026-12-31T14:18:42+00:00",
       "refs": [
         {
@@ -2235,7 +2363,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.49,
+      "heat": 2.38,
       "latest": "2026-12-31T13:45:00+00:00",
       "refs": [
         {
@@ -2262,7 +2390,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.49,
+      "heat": 2.38,
       "latest": "2026-12-31T13:44:19+00:00",
       "refs": [
         {
@@ -2292,7 +2420,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 2.39,
+      "heat": 2.28,
       "latest": "2026-12-31T12:29:26+00:00",
       "refs": [
         {
@@ -2333,7 +2461,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.37,
+      "heat": 2.26,
       "latest": "2026-12-31T12:15:00+00:00",
       "refs": [
         {
@@ -2362,7 +2490,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 2.34,
+      "heat": 2.23,
       "latest": "2026-12-31T11:53:42+00:00",
       "refs": [
         {
@@ -2396,7 +2524,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.32,
+      "heat": 2.21,
       "latest": "2026-12-31T11:43:00+00:00",
       "refs": [
         {
@@ -2423,7 +2551,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.32,
+      "heat": 2.21,
       "latest": "2026-12-31T11:42:49+00:00",
       "refs": [
         {
@@ -2451,7 +2579,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.32,
+      "heat": 2.21,
       "latest": "2026-12-31T11:38:52+00:00",
       "refs": [
         {
@@ -2480,7 +2608,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 2.29,
+      "heat": 2.18,
       "latest": "2026-12-31T11:19:13+00:00",
       "refs": [
         {
@@ -2509,7 +2637,7 @@
         "vietnam"
       ],
       "sensitive": false,
-      "heat": 2.28,
+      "heat": 2.16,
       "latest": "2026-12-31T11:07:49+00:00",
       "refs": [
         {
@@ -2545,7 +2673,7 @@
         "thailand"
       ],
       "sensitive": false,
-      "heat": 2.26,
+      "heat": 2.15,
       "latest": "2026-12-31T11:00:00+00:00",
       "refs": [
         {
@@ -2579,7 +2707,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.24,
+      "heat": 2.13,
       "latest": "2026-12-31T10:41:00+00:00",
       "refs": [
         {
@@ -2595,8 +2723,8 @@
       "single": true
     },
     {
-      "key": "b6561b2e37",
-      "title": "Asia Pacific poised for resilient growth, but gains remain uneven: Mastercard Economics Institute 2027 Outlook",
+      "key": "0b03110b02",
+      "title": "Will Thailand ever become stronger? | The Next Move EP45",
       "lang": "en",
       "outlets": 1,
       "growth": 0,
@@ -2604,17 +2732,19 @@
       "topics": [
         "economy"
       ],
-      "countries": [],
+      "countries": [
+        "thailand"
+      ],
       "sensitive": false,
-      "heat": 2.23,
-      "latest": "2026-12-31T10:32:29+00:00",
+      "heat": 2.1,
+      "latest": "2026-12-31T10:23:00+00:00",
       "refs": [
         {
-          "source": "Antara",
-          "link": "https://en.antaranews.com/news/452227/asia-pacific-poised-for-resilient-growth-but-gains-remain-uneven-mastercard-economics-institute-2027-outlook",
-          "title": "Asia Pacific poised for resilient growth, but gains remain uneven: Mastercard Economics Institute 2027 Outlook",
+          "source": "Nation Thailand",
+          "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5zam11TEZ3S29CVUctVUt6eGc5Wm03bjRyZVhFeWFOYko1V2dlQ0dpeFNFMWZMUVBnaTRQdWRxNzlRai1aOUdzaFpYTVMtNE5qOFdIMEZWU3Z0bVRYUmRIM3JaMHZGNkpX?oc=5",
+          "title": "Will Thailand ever become stronger? | The Next Move EP45",
           "origin": "news",
-          "summary": "The Mastercard Economics Institute (MEI) today released its annual economic outlook for 2027, revealing that ..."
+          "summary": ""
         }
       ],
       "media": [],
@@ -2633,7 +2763,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.21,
+      "heat": 2.09,
       "latest": "2026-12-31T10:18:23+00:00",
       "refs": [
         {
@@ -2662,7 +2792,7 @@
         "vietnam"
       ],
       "sensitive": false,
-      "heat": 2.2,
+      "heat": 2.09,
       "latest": "2026-12-31T10:15:00+00:00",
       "refs": [
         {
@@ -2689,7 +2819,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.19,
+      "heat": 2.08,
       "latest": "2026-12-31T10:05:00+00:00",
       "refs": [
         {
@@ -2718,13 +2848,40 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 2.18,
+      "heat": 2.07,
       "latest": "2026-12-31T10:00:00+00:00",
       "refs": [
         {
           "source": "The Business Times",
           "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOME9VdHAwSE9yLXZMRmE0dVQ0OEZrNmd4eDJsVlJfTFZQVS1SZEVnM3dEVW1LYmtkWEhTRHU5YjBIQ3d5YzVJRUFHRHY4VEhNVFhsNzVoMC1Ua3o5VGE2M29mdUxHczFnaU9ORGFBSXUtUVNqcUlyM0JzWUxabUJiTzU5OTBmak83aGdfMzYzNzh1ZEhKRm9ySXlXLTVMdVlVM0dFbUhnZHdFWTRSN1lYQ3AxSkdnZDhmQWRIdU5McEZ0MzBaSlplbkdHZVFlSnc?oc=5",
           "title": "Singapore's economy has performed better than expected, but pace may not continue indefinitely: PM Wong",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "b6d19ff9f3",
+      "title": "S’pore ‘mobilising all resources’ against cyberthreats, must prepare for more sophisticated attacks: PM Wong",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "invest"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 2.07,
+      "latest": "2026-12-31T10:00:00+00:00",
+      "refs": [
+        {
+          "source": "The Straits Times",
+          "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNZEtod3VKSTZKaGlseEwwdXRJRmtubURsQ1p1Y2Z1cDRKQXk3SjBFYzZLb1AzQUlYcjd2bTJ2WHFWczd3NlBVVzh6a0VEM1VJM3dUUFg2SkxfTFhHUjZ2MmsySFZ2VVc0VER1bnZzZnJLSHJXeHpjdXI1a2FHOGdkVUU0a0FPV0xRcWplVkVuVno5TzJsZ0ZadEl3dk50bFl6TlZrZXVwX08xVW51T3c0eklsY2x3N1Fld1pmSFp3RFh4MS1VX1lFT1JrSHRCUVVPWTE2cDhyZkdOY3RQUkNv?oc=5",
+          "title": "S’pore ‘mobilising all resources’ against cyberthreats, must prepare for more sophisticated attacks: PM Wong",
           "origin": "news",
           "summary": ""
         }
@@ -2747,7 +2904,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 2.16,
+      "heat": 2.04,
       "latest": "2026-12-31T09:42:03+00:00",
       "refs": [
         {
@@ -2774,7 +2931,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.15,
+      "heat": 2.03,
       "latest": "2026-12-31T09:34:38+00:00",
       "refs": [
         {
@@ -2788,156 +2945,39 @@
       "media": [],
       "official": false,
       "single": true
-    },
-    {
-      "key": "2577b8fb88",
-      "title": "Downstreaming raises added value of Indonesias exports in 2026: BPS",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "indonesia"
-      ],
-      "sensitive": false,
-      "heat": 2.14,
-      "latest": "2026-12-31T09:31:35+00:00",
-      "refs": [
-        {
-          "source": "ANTARA News",
-          "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPQXBjUTd0MG5KbU9keHUzaThpbGFjTHNEUFJaSlBFeXJVOExWV2hCQTd6SWFOLTRnaXQxWVJvR1FzMmYxT0FXdDhVeTFrdngyeWR5WDQ3RF9nTnl3Y0VIdGp5MXNuREV6bllyLUlPZFVrZ0taREs2dUZGeFVXMzQ1Q3lXcnE5UldrRWE1bHNWcTFGMHU5RVR4OTFYaFEwVFdjYzhsd1B2RdIBrAFBVV95cUxNWHpBTjlhZXBkOWVRZExpeGlROUNfdVdWeE1YZjFkc0xNSGNMVXlrYmhGeDByb3B5N3VkRE5QT0o5cFJPVTY1WGlhWnUwYjQ5c1g2d2paUXNXV1lDazEzV0sxTzJNWS1GTzdDYk1MZHpibUpQRDBFNmVhZG42aGJMczlQZUJZX0duU0dVUklVaUdsMlNvYWhKd21BRFZZRHFxVHUtTVZPZGJLR05u?oc=5",
-          "title": "Downstreaming raises added value of Indonesias exports in 2026: BPS",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "Antara",
-          "link": "https://en.antaranews.com/news/452191/downstreaming-raises-added-value-of-indonesias-exports-in-2026-bps",
-          "title": "Downstreaming raises added value of Indonesia's exports in 2026: BPS",
-          "origin": "news",
-          "summary": "The Head of Statistics Agency (BPS), Amalia Adininggar Widyasanti, said downstreaming had contributed to increasing the ..."
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "1a2c88ceb6",
-      "title": "South Korea plans work visa route for foreign STEM graduates as 70% of foreign graduates leave",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "travel"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 2.14,
-      "latest": "2026-12-31T09:28:23+00:00",
-      "refs": [
-        {
-          "source": "VnExpress – News",
-          "link": "https://e.vnexpress.net/news/news/education/south-korea-plans-work-visa-route-for-foreign-stem-graduates-as-70-of-foreign-graduates-leave-5162320.html",
-          "title": "South Korea plans work visa route for foreign STEM graduates as 70% of foreign graduates leave",
-          "origin": "news",
-          "summary": "South Korea plans a new visa route to move foreign science and engineering graduates into skilled jobs in manufacturing and other short-staffed sectors, as only about a third of all foreign graduates who stay in the country obtain work status."
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "79b9dd114b",
-      "title": "Viettel IDC receives 18 domestic and international honors in 2026",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "vietnam"
-      ],
-      "sensitive": false,
-      "heat": 2.1,
-      "latest": "2026-12-31T09:00:00+00:00",
-      "refs": [
-        {
-          "source": "VnExpress – Business",
-          "link": "https://e.vnexpress.net/news/business/viettel-idc-receives-18-domestic-and-international-honors-in-2026-5162263.html",
-          "title": "Viettel IDC receives 18 domestic and international honors in 2026",
-          "origin": "news",
-          "summary": "Viettel IDC received 18 awards, certifications and other recognitions in 2026, including Vietnam’s first DCOS:2021 Maturity Level 4 certification for data center operations, awarded to its Hoa Lac 3 facility."
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "2784ee1eb7",
-      "title": "Despite difficult environment, S’pore economy performed better than expected: PM Wong",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy",
-        "people"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 2.09,
-      "latest": "2026-12-31T08:50:53+00:00",
-      "refs": [
-        {
-          "source": "The Straits Times",
-          "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9IXzEwMi1tdnJjOVF4QUdKdDBicGMxMDFfaFo2SUo5ZWRoY0ZxQlZGZ2Fhc1RobW1DazdneUJKRDhmM00zb0ROcXh3VnFkQ3owZUZpWnlLaUt6Y2w5OWc?oc=5",
-          "title": "Despite difficult environment, S’pore economy performed better than expected: PM Wong",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "b77003321c",
-      "title": "Italy's Brunello Cucinelli says data stolen in cyberattack, receives payment demand",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 2.07,
-      "latest": "2026-12-31T08:42:54+00:00",
-      "refs": [
-        {
-          "source": "CNA Business",
-          "link": "https://www.channelnewsasia.com/business/italys-brunello-cucinelli-says-data-stolen-in-cyberattack-receives-payment-demand-6744556",
-          "title": "Italy's Brunello Cucinelli says data stolen in cyberattack, receives payment demand",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
     }
   ],
-  "critical": [],
+  "critical": [
+    {
+      "key": "6a62db5702",
+      "title": "Police identify Kelantan housing project linked to suspected gold investment scam",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "invest",
+        "useful"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.94,
+      "latest": "2027-01-01T08:27:00+00:00",
+      "refs": [
+        {
+          "source": "The Star",
+          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOWi1RZWVhQmxoNVFqWlRIU0c3TFd6NG5DenRMNV9qZHdrdi1rU0JUV3lsZC1iSXRJZWo4V0ktbG4tUUhOSzZNRTBHNm1WQVFnbFl2MVczVkJwdjBxTWIxSURsQVBrOTUxUlRGcUk0Q01oM0NFdmhuTlp4SzVqZDlRdmF5eE9kOXF2UFpYUFVjNnppM0lkVm9wbE1KeWdrX2VKYUg1QUtPLUVzVXpSRThVLVVRNFZoVVBlUGc0RnVYS0NWOUY4M0xsZ3hjbw?oc=5",
+          "title": "Police identify Kelantan housing project linked to suspected gold investment scam",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true,
+      "critical": true
+    }
+  ],
   "all": [
     {
       "key": "3c835816f3",
@@ -2945,10 +2985,10 @@
     },
     {
       "key": "7be97eb7ff",
-      "outlets": 5
+      "outlets": 6
     },
     {
-      "key": "3d1631593d",
+      "key": "fceb64505a",
       "outlets": 5
     },
     {
@@ -2964,8 +3004,16 @@
       "outlets": 4
     },
     {
+      "key": "3d1631593d",
+      "outlets": 4
+    },
+    {
       "key": "536e2e7d76",
       "outlets": 3
+    },
+    {
+      "key": "105cd47bb8",
+      "outlets": 2
     },
     {
       "key": "6f3d393b33",
@@ -2977,10 +3025,6 @@
     },
     {
       "key": "1160e0c460",
-      "outlets": 2
-    },
-    {
-      "key": "4fe4396d42",
       "outlets": 2
     },
     {
@@ -2998,6 +3042,18 @@
     {
       "key": "eabc586744",
       "outlets": 3
+    },
+    {
+      "key": "a5a5ad5e5e",
+      "outlets": 2
+    },
+    {
+      "key": "4fe4396d42",
+      "outlets": 2
+    },
+    {
+      "key": "ae2a0e007e",
+      "outlets": 2
     },
     {
       "key": "43ec0c255f",
@@ -3028,10 +3084,6 @@
       "outlets": 2
     },
     {
-      "key": "5be7e9f65e",
-      "outlets": 2
-    },
-    {
       "key": "a8f385f09e",
       "outlets": 2
     },
@@ -3053,6 +3105,10 @@
     },
     {
       "key": "1454a682be",
+      "outlets": 2
+    },
+    {
+      "key": "5be7e9f65e",
       "outlets": 2
     },
     {
@@ -3104,7 +3160,7 @@
       "outlets": 2
     },
     {
-      "key": "ba0a2cbd2b",
+      "key": "fdd97d7c33",
       "outlets": 2
     }
   ],
@@ -3114,7 +3170,7 @@
       "title": "Noida Airport Eyes Middle East and Southeast Asia for International Flights",
       "lang": "en",
       "outlets": 6,
-      "growth": 1,
+      "growth": 0,
       "tips": 0,
       "topics": [
         "economy",
@@ -3124,7 +3180,7 @@
         "asean"
       ],
       "sensitive": false,
-      "heat": 17.05,
+      "heat": 15.44,
       "latest": "2026-12-31T14:24:01+00:00",
       "refs": [
         {
@@ -3177,17 +3233,18 @@
       "key": "7be97eb7ff",
       "title": "Singapore’s economy beats expectations for third year, says PM Wong; Budget 2027 to give more support to households",
       "lang": "en",
-      "outlets": 5,
+      "outlets": 6,
       "growth": 1,
       "tips": 0,
       "topics": [
-        "economy"
+        "economy",
+        "invest"
       ],
       "countries": [
         "singapore"
       ],
       "sensitive": false,
-      "heat": 11.5,
+      "heat": 13.5,
       "latest": "2026-12-31T02:44:52+00:00",
       "refs": [
         {
@@ -3224,62 +3281,70 @@
           "title": "PM Wong: Budget to offer more support as Singapore economy beats expectations for third straight year",
           "origin": "news",
           "summary": ""
+        },
+        {
+          "source": "AsiaOne.com",
+          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNanBURkJENm8xb2d0ampaTDZZbVFwUUxqOWxLUDJhQ19wLWRrMk1Vb3YzcEhtN2Q2YjVVWmRsUVRNMFYySDRQeDJNdE16ZmQ3S3FsdTFfa0E3eklTOFpZUm01am9wb1d6aGxUSk5uSGVrdHV0dVJrT0RYRGExR2ZSanhySTBMWGhIOFk5VVQwZ1I2SlU?oc=5",
+          "title": "Budget 2027 will provide more support to households and businesses, invest in long-term priorities: PM Wong",
+          "origin": "news",
+          "summary": ""
         }
       ],
       "media": [],
       "official": false
     },
     {
-      "key": "3d1631593d",
-      "title": "Indonesia says it does not re-export Nvidia chips",
+      "key": "fceb64505a",
+      "title": "Singapore Economic Outlook 2027",
       "lang": "en",
       "outlets": 5,
-      "growth": 1,
+      "growth": 0,
       "tips": 0,
       "topics": [
-        "economy"
+        "economy",
+        "invest"
       ],
       "countries": [
-        "indonesia"
+        "singapore"
       ],
       "sensitive": false,
-      "heat": 11.5,
-      "latest": "2026-12-31T00:44:42+00:00",
+      "heat": 11.88,
+      "latest": "2027-01-01T07:46:38+00:00",
       "refs": [
         {
-          "source": "ET Manufacturing",
-          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPamV5M0c2T2dfcEJRTmc1eVc4YWlhajU3enFLWHd6bFJVMElHNHhrSDkzb1pUVXhRYmNzYzNka3FlSm93akkxWmtfU3JVSU1aeVpDOWhORUdUd1lyMFd0aXRsWE9PdUxsd09oajB5ekE2S2RlbmtFZExBbV9LWDNRMXYtWXdPeWdlV2s5aTkwa2F4U3N0Q2M3QWtjWXRsRE9LVzJsLXNyYnRLeXFBMHp1M3FDS2NZdHAxTGYzQ1JxX1DSAcYBQVVfeXFMUEZIdmV3aFp4eDhiQWVaZGtOdWhUSEExOFFLWUhTWWQ2cjlrUG5wSXFUc0Uwc3BGQ2UyRzExa3BDRHUzUEZSS0R5TU5WSV9vb3N0X0tZMXhjWVo3SDFtWWVpSkVIX3BkbkpoV2V1ZWIyY1dSZkx3UzA4MU5LWUVWSUdrSlFvek1vS055WG9TTjFHQWxIY09YeTJGRGE4aEpjUHhnRzNuQk1heVBLbno2QWhBMDBxbG9fWlZ1Ti1veEZuT3U5Z1dR?oc=5",
-          "title": "Indonesia says it does not re-export Nvidia chips",
+          "source": "Business News This Week",
+          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOeGFuRklkSVV0eXluM0FHQ3daMlJsUXNTYVhaZkFXbUVEMXFfRTQyZE16UGE0SGh3anB5TGdJek5seS1renFWUW1MaVNlQ0RyUFpRMS0wQVI4Nk1ib05lcHdIeWc5ZEplNjdDVXVyQ2NxYkNnNllxdUtTNVVmeUdjWW5XRURrUXF3M09NQml4RWhibnkzSk93Q3VUNTNUZzN4dFQ0RXlaMGZaTVFtc0lLTW94MWNmRVhiMUxoT2ZWX2M2WGpnUXBNUlFzdW4?oc=5",
+          "title": "Singapore Economic Outlook 2027",
           "origin": "news",
           "summary": ""
         },
         {
-          "source": "electronics.economictimes.indiatimes.com",
-          "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPSE5aQ2dqODBGRERFTkxEaGF1S2xhX3dOVUJtZjczRjYwVmNRcm40N2ZQOE1IQ3lxZUFTTUZBUHZkalRvaEhCQWo3RHhRa0FscWtCWFdtZEE5a2xpQ2o4aGd4QlNmMmhsTURqWnZCMU9rV1NlMFM2eTFlck5MdnBPam1oZHotOWdzLVNyMDlEMGxKZTJ5X3R2UUxiY1hjdElZT2hIMHJfNlpxQlZCREx1S3BvWE5Eblo0R2NCWXNySXpwdlF4M1FN0gHMAUFVX3lxTFBMczBxQXdHNnYwNVN3WlZvRHRpb3hGLVpkbUR4OHFTNXlmd09uVmR6Ti1TbVNqUGdDMXFwRFJ6V0E3b1lWUy1wekdUODF3ZDB0eGdsRHpTTVRSUU51Y2U2NUUtSnJ0V1BQUjdCUWhiMjFUZjAwN3ByUjdfVl9CWXhtZENBeHBJRXVzYXRSYU84LXBlX3ZlR1VHQ2JtZVR3ZFd1MVVsVUNsUWhFZ2NuaWFScjJEOVhvOEZWd3ZFaTM5NzhnX1g3ZEZfWkJ0VQ?oc=5",
-          "title": "Indonesia says it does not re-export Nvidia chips",
+          "source": "The Straits Times",
+          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNSTlqMkppam12Y0RrVWJNdnNnV2R6WkZ4Y3BMb0dXWG1LeUFtWF91cUhZZjJTUWF5MlBiSzFmVmFmNThMTzBhbTMxa2hlbExURUJiNjg2WURCeUY4NlNJckpkelFEckJzY3U3azNXU01QUkpUR0g4SmRxRFJpUU9TYjR2QlNQZTh4eG1lbXFyZUZpRVY1YkcxOExHcGlRZ1BEdm03LWFNbVlpWlRYLXc?oc=5",
+          "title": "Why Singapore’s upbeat 2027 hiring outlook feels like a mirage to workers",
           "origin": "news",
           "summary": ""
         },
         {
-          "source": "The Jakarta Post",
-          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQSVJmclpJSklVVUhkTTRobzlXOUE1TkVreXJuQ1BlQnVNaW90ZjNWb2MtRVFBSUdNbDBBQ3h5RlFhTkplOTZPRW54TkRzVjBWa3dpbnJNMlhpdG1YSmE0YUhLSG5mMVFrTXM2bmlCRGlGZFhUUm01eTlaVFZxQ3MtcHdXMlNUdXkzS1piMHBJOHF6eWg1eUdQYkZfTTFkb2VVUVE?oc=5",
-          "title": "Indonesia says it does not re-export Nvidia chips",
+          "source": "Borneo Bulletin",
+          "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBwUVVPQWpINXRsWnlQMGhGYXJWNk8tdklMR0JQZFpJNmZWbWluc2FtZU1iQ00tbEg2dVlGbnkwZFV1VWJuc2dxWUwwQ1JZcTVpanNEZjZWUElZLVZIU2N0cFBNcGVIbFpDV01kVUNFVHZOZw?oc=5",
+          "title": "Economic outlook remains positive",
           "origin": "news",
           "summary": ""
         },
         {
-          "source": "CNA Asia",
-          "link": "https://www.channelnewsasia.com/asia/indonesia-says-does-not-re-export-nvidia-chips-6742836",
-          "title": "Indonesia says it does not re-export Nvidia chips",
+          "source": "Antara",
+          "link": "https://en.antaranews.com/news/452227/asia-pacific-poised-for-resilient-growth-but-gains-remain-uneven-mastercard-economics-institute-2027-outlook",
+          "title": "Asia Pacific poised for resilient growth, but gains remain uneven: Mastercard Economics Institute 2027 Outlook",
           "origin": "news",
-          "summary": "Indonesia's chief economic minister also said that the country is preparing regulations governing the use of high-performance computing hardware in data centres."
+          "summary": "The Mastercard Economics Institute (MEI) today released its annual economic outlook for 2027, revealing that ..."
         },
         {
-          "source": "Straits Times – Asia",
-          "link": "https://www.straitstimes.com/asia/indonesia-says-it-does-not-re-export-nvidia-chips",
-          "title": "Indonesia says it does not re-export Nvidia chips",
+          "source": "联合早报",
+          "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPYkZacGZIc1h0UVp3WUpfQnUyZlF2YkRPdi01ZnIwa0JUc214Qk5tMnIyS0puU245a29YY2QtVXctTzc4NnpKMko2dWJLallvX09IeXFTT3UyQkNieDU0RmlBdVlXSjQ4UERyYktMN1gyRUZyUUxacV80d3BYMU5OTzRheVE1NnNkeXgzbVZkUDRSV1Bua2ZJQ25KWUZWbnB3RG9RR180V1NDQzRtN0FLWFZpbVBGbGNFQlJLdFhjMzl6TGd1OFF6SEd0NlZKbTJtZllMYzFtWnRla1E?oc=5",
+          "title": "[Finance Talk] 2027 investment outlook: How will interest rates, AI and bank stocks shape Singapore’s market?",
           "origin": "news",
-          "summary": "Indonesia was also preparing regulations to strengthen its national digital ecosystem."
+          "summary": ""
         }
       ],
       "media": [],
@@ -3297,7 +3362,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 11.11,
+      "heat": 10.99,
       "latest": "2026-12-31T21:05:13+00:00",
       "refs": [
         {
@@ -3353,7 +3418,7 @@
         "cambodia"
       ],
       "sensitive": false,
-      "heat": 8.87,
+      "heat": 8.75,
       "latest": "2027-01-01T06:12:22+00:00",
       "refs": [
         {
@@ -3412,7 +3477,7 @@
       "title": "Authentication Flaws and 2FA Bypass Hit Maybank Singapore: Inside the MAS & CSA Investigation + Video",
       "lang": "en",
       "outlets": 4,
-      "growth": -2,
+      "growth": 0,
       "tips": 0,
       "topics": [
         "invest",
@@ -3422,7 +3487,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 8.83,
+      "heat": 8.71,
       "latest": "2026-12-31T17:43:22+00:00",
       "refs": [
         {
@@ -3462,10 +3527,59 @@
         },
         {
           "source": "The Straits Times",
-          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPOUZ3NnJUNUxUMUhOTDNPRWxCUHN1dVdyaFFCdTZWQndwUHhCLThod0Q0eUpvNkw2aldXRU9wd00ydGNmQnU0djZObk9hOUVZUFpack9meHRPWVNfbTVkd0RsT0Q4QThEZkZSZEVkVHJpSDhnejlEUjdLWTVraGY2V01waE9jNkxNT0tkX1ZSNGl5TTRnSVpBZTFfdXUyWXlUNFYwS1JRenNVS1pvLTYyMFhBUDI1ZGRLZjItNElxODllWnFudVd6ZXhvbw?oc=5",
+          "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1LcXFkQlpVWS1tNG5ZSzhHaU1QNTh2dDNZTzZuNVlqSDBzMHRuRFRTbUJmV1M1ZWF2VGtBTVZka015d1doVThQZ1pyYUpDRUo2WFAxdFlqZ0RTdW5fclJGWHRfZjEtellkZXFJYzR1eVNwYk11cWs1eXRxemM?oc=5",
           "title": "Maybank cyberbreach stemmed from weakness in bank’s authentication process: MAS, CSA",
           "origin": "news",
           "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false
+    },
+    {
+      "key": "3d1631593d",
+      "title": "Indonesia says it does not re-export Nvidia chips",
+      "lang": "en",
+      "outlets": 4,
+      "growth": -1,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "indonesia"
+      ],
+      "sensitive": false,
+      "heat": 8.0,
+      "latest": "2026-12-31T00:44:42+00:00",
+      "refs": [
+        {
+          "source": "ET Manufacturing",
+          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPamV5M0c2T2dfcEJRTmc1eVc4YWlhajU3enFLWHd6bFJVMElHNHhrSDkzb1pUVXhRYmNzYzNka3FlSm93akkxWmtfU3JVSU1aeVpDOWhORUdUd1lyMFd0aXRsWE9PdUxsd09oajB5ekE2S2RlbmtFZExBbV9LWDNRMXYtWXdPeWdlV2s5aTkwa2F4U3N0Q2M3QWtjWXRsRE9LVzJsLXNyYnRLeXFBMHp1M3FDS2NZdHAxTGYzQ1JxX1DSAcYBQVVfeXFMUEZIdmV3aFp4eDhiQWVaZGtOdWhUSEExOFFLWUhTWWQ2cjlrUG5wSXFUc0Uwc3BGQ2UyRzExa3BDRHUzUEZSS0R5TU5WSV9vb3N0X0tZMXhjWVo3SDFtWWVpSkVIX3BkbkpoV2V1ZWIyY1dSZkx3UzA4MU5LWUVWSUdrSlFvek1vS055WG9TTjFHQWxIY09YeTJGRGE4aEpjUHhnRzNuQk1heVBLbno2QWhBMDBxbG9fWlZ1Ti1veEZuT3U5Z1dR?oc=5",
+          "title": "Indonesia says it does not re-export Nvidia chips",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "electronics.economictimes.indiatimes.com",
+          "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPSE5aQ2dqODBGRERFTkxEaGF1S2xhX3dOVUJtZjczRjYwVmNRcm40N2ZQOE1IQ3lxZUFTTUZBUHZkalRvaEhCQWo3RHhRa0FscWtCWFdtZEE5a2xpQ2o4aGd4QlNmMmhsTURqWnZCMU9rV1NlMFM2eTFlck5MdnBPam1oZHotOWdzLVNyMDlEMGxKZTJ5X3R2UUxiY1hjdElZT2hIMHJfNlpxQlZCREx1S3BvWE5Eblo0R2NCWXNySXpwdlF4M1FN0gHMAUFVX3lxTFBMczBxQXdHNnYwNVN3WlZvRHRpb3hGLVpkbUR4OHFTNXlmd09uVmR6Ti1TbVNqUGdDMXFwRFJ6V0E3b1lWUy1wekdUODF3ZDB0eGdsRHpTTVRSUU51Y2U2NUUtSnJ0V1BQUjdCUWhiMjFUZjAwN3ByUjdfVl9CWXhtZENBeHBJRXVzYXRSYU84LXBlX3ZlR1VHQ2JtZVR3ZFd1MVVsVUNsUWhFZ2NuaWFScjJEOVhvOEZWd3ZFaTM5NzhnX1g3ZEZfWkJ0VQ?oc=5",
+          "title": "Indonesia says it does not re-export Nvidia chips",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "The Jakarta Post",
+          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQSVJmclpJSklVVUhkTTRobzlXOUE1TkVreXJuQ1BlQnVNaW90ZjNWb2MtRVFBSUdNbDBBQ3h5RlFhTkplOTZPRW54TkRzVjBWa3dpbnJNMlhpdG1YSmE0YUhLSG5mMVFrTXM2bmlCRGlGZFhUUm01eTlaVFZxQ3MtcHdXMlNUdXkzS1piMHBJOHF6eWg1eUdQYkZfTTFkb2VVUVE?oc=5",
+          "title": "Indonesia says it does not re-export Nvidia chips",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "CNA Asia",
+          "link": "https://www.channelnewsasia.com/asia/indonesia-says-does-not-re-export-nvidia-chips-6742836",
+          "title": "Indonesia says it does not re-export Nvidia chips",
+          "origin": "news",
+          "summary": "Indonesia's chief economic minister also said that the country is preparing regulations governing the use of high-performance computing hardware in data centres."
         }
       ],
       "media": [],
@@ -3485,7 +3599,7 @@
         "cambodia"
       ],
       "sensitive": false,
-      "heat": 7.34,
+      "heat": 7.23,
       "latest": "2026-12-31T11:55:38+00:00",
       "refs": [
         {
@@ -3521,6 +3635,55 @@
       "official": false
     },
     {
+      "key": "105cd47bb8",
+      "title": "Before Angkor, there was Isanapura: Sambor Prei Kuk bears witness to an ancient capital",
+      "lang": "en",
+      "outlets": 2,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "travel"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "sensitive": false,
+      "heat": 6.94,
+      "latest": "2027-01-01T08:29:00+00:00",
+      "refs": [
+        {
+          "source": "The Star",
+          "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPY0pjNTRZNHp2VW9iRDBGQ3locVBfZmxpbXRwV3ljQV9IYVRERVhlTk9ycEt6QVdfX3dMLXNmTWczSXhmNUNiSnJrZzN0U1NReWtpRlhaUWhzcEp0ejRrdHk3OV9HX2pUWjNGSF9pdG45Mm1lTGJwX1FPZVRaR3lhejUtbU93eUpXOFNXUGRkNV91M25PeE5VXy1pc3MzNEpscXRYVnBYZFlLb3EtZkp2U2g3M085dXNWN1BfblN2QkREM2p5RjVYdm52aDVOQ2FYNUd0MnRVQWtNOGJqU090cEpn?oc=5",
+          "title": "Before Angkor, there was Isanapura: Sambor Prei Kuk bears witness to an ancient capital",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "Phnom Penh Post",
+          "link": "https://t.me/thephnompenhpost/35472",
+          "title": "Before Angkor, there was Isanapura: Sambor Prei Kuk bears witness to an ancient capital",
+          "origin": "telegram",
+          "summary": "Towering trees shade the ancient brick temples scattered across Sambor Prei Kuk, in Kampong Thom province. These structures are more than religious monuments left behind by Cambodia’s ancestors. They are the remnants of a former capital that was once home to more than 20,000 people, according to anc"
+        },
+        {
+          "source": "Phnom Penh Post",
+          "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxON2xLaVI4REc0QmhjVjNUc2J4VnFEWV90dHFPTWtuNl9BaC10QXVIOWNqNEw4M1ZFVWNldXVzX3c0RDBRY1gyZ3hsUTVHc3d3RjRQa21aSm9iRC1heGUwQ3dMODFzQ0dTRWRsUjd0NUd6cEdUam02N0hWRFo0X0pEU051ejNPZ2RqZTNSckNFV0I3cUFKeGUyRGgyY0NhcDBNekE0VGZibHpWZE9FbDloVDRram1ObkhLa1FHR19B?oc=5",
+          "title": "Before Angkor, there was Isanapura: Sambor Prei Kuk bears witness to an ancient capital",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [
+        {
+          "type": "photo",
+          "link": "https://t.me/thephnompenhpost/35472",
+          "source": "Phnom Penh Post",
+          "published": "2026-12-31T07:31:02+00:00"
+        }
+      ],
+      "official": false
+    },
+    {
       "key": "6f3d393b33",
       "title": "Award-winning Rohingya film brings plight of refugee children to Phnom Penh",
       "lang": "en",
@@ -3535,7 +3698,7 @@
         "malaysia"
       ],
       "sensitive": false,
-      "heat": 6.71,
+      "heat": 6.6,
       "latest": "2027-01-01T04:24:00+00:00",
       "refs": [
         {
@@ -3585,7 +3748,7 @@
         "cambodia"
       ],
       "sensitive": false,
-      "heat": 6.62,
+      "heat": 6.5,
       "latest": "2027-01-01T03:12:18+00:00",
       "refs": [
         {
@@ -3668,7 +3831,7 @@
         "cambodia"
       ],
       "sensitive": false,
-      "heat": 6.47,
+      "heat": 6.36,
       "latest": "2027-01-01T01:28:51+00:00",
       "refs": [
         {
@@ -3689,42 +3852,6 @@
           "source": "Construction & Property News",
           "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPeldkLVprWUFDbExGWkxoTHZ2WTZJcHp0bms3UUNNZExrSXgySzBZV2Z4M3N0Mko0bS1QS0dLWUtKbTE2dkFWS0NybkZHQUlwYVc1bE5UWDRkcmFOOHBuTmdLOGdrTWdSckM1TUpQbERrbFh0UGdRSkR1SjF0VEV4c2JkZmRob3llZWExV01PempTbjM2NkxmUkxEdnhQdS1EYnc?oc=5",
           "title": "Chinese Tourism Giant Eyes Investment in Cambodia’s Tourism Sector",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false
-    },
-    {
-      "key": "4fe4396d42",
-      "title": "Cambodia steps up Mekong dolphin conservation efforts",
-      "lang": "en",
-      "outlets": 2,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "people",
-        "economy"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "sensitive": false,
-      "heat": 6.02,
-      "latest": "2026-12-31T20:01:00+00:00",
-      "refs": [
-        {
-          "source": "Borneo Bulletin",
-          "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNUXVtSlNxSGg4WVNFMXE1RThPVDFsRFBPUU9ERGZIMWNoQTMxdHBhbXdKc3NMVjEwQmU5ZGJtbnpvSEZzTWxFMzVHVzJhNlBrRFo4b05HN25YN0IwUTJid2Zqc05GcU9zSEdqWWd1WTVTWkVjYmN0ZzJ5S0ZSWW5tbDk5N014dVEzd2habA?oc=5",
-          "title": "Cambodia steps up Mekong dolphin conservation efforts",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "Phnom Penh Post",
-          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNTEl3RWM2b2tiMUNTb3BpMjY4YmN4Y1lkY0VXUFZfUDVOdjFheFg1NlVwNzBWSEFSQ0NacmprYXByQXdKYXJWeXgzQ1VXMldsMGJNbmFYMTNFRzNUaHNhTExJdXBQLXJJVkVLQm5hU3lHX1FGSVBBdWczbGF2LU90Nk5nWkd6alI1U1FiVkt6eTdXaW1TZTQ3dEM4MUUxdHJQdFBTa0o1aFREWXQyMXpBanBDZFVGVkg5SVpPeHFidw?oc=5",
-          "title": "Dolphin conservation efforts saw more than 50km of fishing nets, longlines seized in ‘26",
           "origin": "news",
           "summary": ""
         }
@@ -3785,7 +3912,7 @@
       "title": "MAS, CSA to strengthen banks' cyber defences as Maybank incident linked to authentication flaw",
       "lang": "en",
       "outlets": 3,
-      "growth": -1,
+      "growth": 0,
       "tips": 0,
       "topics": [
         "invest"
@@ -3903,6 +4030,110 @@
       "official": false
     },
     {
+      "key": "a5a5ad5e5e",
+      "title": "DA hikes imported rice tariff to 20%",
+      "lang": "en",
+      "outlets": 2,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 5.97,
+      "latest": "2027-01-01T08:48:00+00:00",
+      "refs": [
+        {
+          "source": "Philippine News Agency",
+          "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE03SnhSVzZvdFFpYmdvUHZaenRmN2FSbHNsUFlKejZ1ZklHVTRuQ2hQYUFyX29iYmdlNVgzUG5lajBaQ1A3WkRpUkFPUHlybmNrTklQeXlGR1JnMkVmenp1dWtKa0ZsNFd4OHhuclVRbDZNcU91?oc=5",
+          "title": "DA hikes imported rice tariff to 20%",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "GMA Network",
+          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNSEdCNmR2OV8tUkgySDlXYVRUWG96T3BKUmRNSkpfQnByblZ4aWx6VVhYN2hKVE5FQjZya1ZaVi1KVVF6QnJldVNQQWJQdk10cFJDYy1NY2FCN0hBRXVrRi1hTGtPaWhNYXVET3lQY05DdFlnQ1NmSzNiNC1rVkRJblAtcHB3SWhCZVZuX2VxN21nYnBoX29kNWoxUjBzbGxEOENIaWpZeWtTQ0t10gGyAUFVX3lxTE5YdDNCMjBxSXlUZkdGYVF3eXhISjhWc2Npazl6b01wZTFnaHN2WFJmNXJ6elpyWHRHM1MyMWhjYkJ4Z1RJTWJ5NjJjY3FrWG53QTRsM3dQc01aN2VMUFlVRXIxRmNvSHU0aUVOWVNoRFYyVVdocDl4YW1QN2RZUnRDWFd2THNsYnpXMmtYVXMxXzZBeXNHb1M3Z19oWVJKUnhJQk9LTGZRVUdQTzJoVE4xUmc?oc=5",
+          "title": "DA increases tariff for imported rice to 20%",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false
+    },
+    {
+      "key": "4fe4396d42",
+      "title": "Cambodia steps up Mekong dolphin conservation efforts",
+      "lang": "en",
+      "outlets": 2,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "people",
+        "economy"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "sensitive": false,
+      "heat": 5.9,
+      "latest": "2026-12-31T20:01:00+00:00",
+      "refs": [
+        {
+          "source": "Borneo Bulletin",
+          "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNUXVtSlNxSGg4WVNFMXE1RThPVDFsRFBPUU9ERGZIMWNoQTMxdHBhbXdKc3NMVjEwQmU5ZGJtbnpvSEZzTWxFMzVHVzJhNlBrRFo4b05HN25YN0IwUTJid2Zqc05GcU9zSEdqWWd1WTVTWkVjYmN0ZzJ5S0ZSWW5tbDk5N014dVEzd2habA?oc=5",
+          "title": "Cambodia steps up Mekong dolphin conservation efforts",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "Phnom Penh Post",
+          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNTEl3RWM2b2tiMUNTb3BpMjY4YmN4Y1lkY0VXUFZfUDVOdjFheFg1NlVwNzBWSEFSQ0NacmprYXByQXdKYXJWeXgzQ1VXMldsMGJNbmFYMTNFRzNUaHNhTExJdXBQLXJJVkVLQm5hU3lHX1FGSVBBdWczbGF2LU90Nk5nWkd6alI1U1FiVkt6eTdXaW1TZTQ3dEM4MUUxdHJQdFBTa0o1aFREWXQyMXpBanBDZFVGVkg5SVpPeHFidw?oc=5",
+          "title": "Dolphin conservation efforts saw more than 50km of fishing nets, longlines seized in ‘26",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false
+    },
+    {
+      "key": "ae2a0e007e",
+      "title": "Unique Bruneian communication culture highlighted at public speaking workshop",
+      "lang": "en",
+      "outlets": 2,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "people"
+      ],
+      "countries": [
+        "brunei"
+      ],
+      "sensitive": false,
+      "heat": 5.89,
+      "latest": "2027-01-01T07:50:00+00:00",
+      "refs": [
+        {
+          "source": "The Star",
+          "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPR0hzTXpMc2NfWDV5aVBVZlAwaVlsbXRmTGpOUDZ1NjZuTjU0c3ZMdmFabWljNzJKdnRvNEpCeEZlSDZwcjBCM0xzSVN6THJsMUw3Z3F1RTRFZ3hCZ1V1bVJJa1h2YTdJU0dMekN4QjFvb2h2SEFsYmZ5bVNrd3QxMTI1TjBXeEV5QzllNDBtTm5fTHdsbXYyRW43UDBQczVEY0xzWkk5VEotc3hqOUJlRU03Ym1BLUVXWHZ6VjRJcmtZTVBwQ0FaVU90NEpGUHUzN0tHVjJXbw?oc=5",
+          "title": "Unique Bruneian communication culture highlighted at public speaking workshop",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "Borneo Bulletin",
+          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE8waXN1ZWJLa2M1QWpuSnRBWFR6cHRDYUtpVWNkdGxkZ3BBaHBUVkROdjNGMUctblloVDROaXNaeXFHM3o3bEJtY3d0YTVuaUNzSUhxVUlFUXZJYXRPS3p6RWN0TmxmZw?oc=5",
+          "title": "Unique Bruneian communication culture highlighted at public speaking workshop",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false
+    },
+    {
       "key": "43ec0c255f",
       "title": "CDL launches luxury apartments in Shanghai’s Xintiandi at average $4,076 psf",
       "lang": "en",
@@ -3916,7 +4147,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 5.96,
+      "heat": 5.85,
       "latest": "2027-01-01T07:20:00+00:00",
       "refs": [
         {
@@ -3950,7 +4181,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 5.96,
+      "heat": 5.84,
       "latest": "2027-01-01T07:18:11+00:00",
       "refs": [
         {
@@ -3983,7 +4214,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 5.95,
+      "heat": 5.84,
       "latest": "2027-01-01T07:15:00+00:00",
       "refs": [
         {
@@ -4017,7 +4248,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 5.91,
+      "heat": 5.79,
       "latest": "2027-01-01T06:41:00+00:00",
       "refs": [
         {
@@ -4050,7 +4281,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 5.83,
+      "heat": 5.72,
       "latest": "2027-01-01T05:48:11+00:00",
       "refs": [
         {
@@ -4098,7 +4329,7 @@
         "malaysia"
       ],
       "sensitive": false,
-      "heat": 5.73,
+      "heat": 5.62,
       "latest": "2027-01-01T04:35:00+00:00",
       "refs": [
         {
@@ -4131,7 +4362,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 5.6,
+      "heat": 5.49,
       "latest": "2027-01-01T03:02:00+00:00",
       "refs": [
         {
@@ -4160,40 +4391,6 @@
       "official": false
     },
     {
-      "key": "5be7e9f65e",
-      "title": "APD bank issues update on depositor payouts",
-      "lang": "en",
-      "outlets": 2,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy",
-        "people"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 5.55,
-      "latest": "2027-01-01T02:25:09+00:00",
-      "refs": [
-        {
-          "source": "Khmer Times",
-          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPazRfLUhmS0NudloxT0FZdEZfODRON2ZvY3M5eXZ4aG14VWJ3NGl1TGJCSjZQM2tUU19obWNYMFZyWFdYQjJNM1EyZnVIa0o1NnJmdDJLQlFNNU1jamVRdVMwckQ2X0NVOWRONUJLUDJJMkN0d2NuVGVLSVR0OTNWaDFHSWtPa1dJd0tR?oc=5",
-          "title": "APD bank issues update on depositor payouts",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "Kiripost",
-          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPbEpoSkZpQ29VVWEyMzg0SjN5TF82VmIyLTNVU1BieEFSVzBzTmdnOW9JSmcxNUZUR2NjVjdoXzFSSUd1SDNYQWJXSElQRHJna0F3TlhYaTJocmgtTHlDQzZJbVVoaVM4NUprZUYzaVFBV3dkQ0dFZXlaekE5UW9aWjNsVG1RSXVwSTJfbVFEeFpweElMX1FPT1RfXzJaanA4THVJVWUtdEpDNldvN29DOUI3RVRyZw?oc=5",
-          "title": "APD Bank to Resume Depositor Payouts on January 5, Expects $200 Million from Asset Sales",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false
-    },
-    {
       "key": "a8f385f09e",
       "title": "Trump signs legislation to ban Chinese cars through at least 2042",
       "lang": "en",
@@ -4205,7 +4402,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 5.43,
+      "heat": 5.32,
       "latest": "2027-01-01T01:00:00+00:00",
       "refs": [
         {
@@ -4240,7 +4437,7 @@
         "cambodia"
       ],
       "sensitive": false,
-      "heat": 5.4,
+      "heat": 5.28,
       "latest": "2026-12-31T12:34:11+00:00",
       "refs": [
         {
@@ -4282,19 +4479,19 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 5.35,
+      "heat": 5.24,
       "latest": "2027-01-01T00:00:16+00:00",
       "refs": [
         {
           "source": "South China Morning Post",
-          "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPTzhHUDI3MldycHlRckR1dEFKNDkyVFFJaWVYa0VyS2d6X21qekRVdGNObEVwYzNMOEtXWk5tU1dzd2N2TjBBUDU3Ni1DcDRDeTY2WFYwTTRUcnpnMGFESDF4S0NLUU5SMXVmZk1NVDE5QW1jZXRKREd2b2phRGxmSXk2eVhNdDI4ZHhQUnJhMVdlX2NQdVJjd1VJWUJqclptMTVORDNZUDZIT0NZUHppQnhzenQ3R2ZCa0FPZDB0aE1YeWpXZk9TUVdqZ3dpMGxZ?oc=5",
+          "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPTzhHUDI3MldycHlRckR1dEFKNDkyVFFJaWVYa0VyS2d6X21qekRVdGNObEVwYzNMOEtXWk5tU1dzd2N2TjBBUDU3Ni1DcDRDeTY2WFYwTTRUcnpnMGFESDF4S0NLUU5SMXVmZk1NVDE5QW1jZXRKREd2b2phRGxmSXk2eVhNdDI4ZHhQUnJhMVdlX2NQdVJjd1VJWUJqclptMTVORDNZUDZIT0NZUHppQnhzenQ3R2ZCa0FPZDB0aE1YeWpXZk9TUVdqZ3dpMGxZ0gHQAUFVX3lxTE1kV0tCaGNlQTl1a3R2MHRsLVdWb2ItNlFfZ0xVa2lDbjR5cjFfV1E0N2p2R1RRR0s1U1JFQXpMUG4yZ2JPSEEwN19oREMwSkdzeDlXT2ZqYWN1TXVmZkIzcE1jaXpMN2dlWHY0WHFBRlo1ak1hOEUzU2F6X0VMY0FEcE5WT1lkZTNOZDRucEtXb0dMTUpUZjgzeGQ3a2g5LU9ibXRiUU1YSE50WkZ2TE0wVzhaZVBqbTRIb0tiT1p4SFNzZXBQQ1d6dHNZS2NNSFM?oc=5",
           "title": "Why the cyberattack on Maybank Singapore has security experts worried",
           "origin": "news",
           "summary": ""
         },
         {
           "source": "The Straits Times",
-          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNd2lyaWdmN3prUUdvLXFOd3VpUXJTNDhGV1FQN05FQVJpLXFySUJKZWxYWi1vejRNSWwyU2syTjdZNWlqS3c2bk8tRW15RnZoWGxmOVlaT3hESGw1ZXhXZmJ0b2xRX3R0YkVobEc2MDk2VHQ3TjVyU1RaZnI2SFdUR3dLWU9LanFVM0k0?oc=5",
+          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPSWpYeGxFOS16dFNDd3VRRkR2Ri1odGpOTDhLRTBHS1o3VlNIa2dkMklHVHNZSGREcVdDTWZwSGF6WTFuNkJTdnRjQzEtLXE2SFRXNEZWaTY5WlFPem85NUxZQXJhSTVkcHoyRVh4eVhhN21YOWlxYlM4eFYzanVUQWhBc1k5c05zSkV6VkVwYlNDekdzdThiNA?oc=5",
           "title": "Maybank Singapore cyberattack: CSA",
           "origin": "news",
           "summary": ""
@@ -4315,7 +4512,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 5.17,
+      "heat": 5.06,
       "latest": "2026-12-31T21:54:30+00:00",
       "refs": [
         {
@@ -4351,7 +4548,7 @@
         "vietnam"
       ],
       "sensitive": false,
-      "heat": 5.11,
+      "heat": 5.0,
       "latest": "2026-12-31T21:10:42+00:00",
       "refs": [
         {
@@ -4406,27 +4603,47 @@
         },
         {
           "source": "Phnom Penh Post",
-          "link": "https://t.me/thephnompenhpost/35459",
-          "title": "Cambodian customs seize almost two tonnes of narcotics at Laos border in past month",
-          "origin": "telegram",
-          "summary": "Cambodian customs officials, in cooperation with immigration police and border checkpoint authorities, have seized nearly 1.9 tonnes of suspected ketamine and methamphetamine in three separate drug trafficking cases at the Trapeang Kriel International Border Checkpoint in Stung Treng province."
-        },
-        {
-          "source": "Phnom Penh Post",
           "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQVUJSZXM3NWEteloxanJWQmtXekdodVVFWGVfV1dPR2NOWERWbTIwc3FpNFlpOF9fX0dfa191cE9SdVVheDNOWDJXYVRWZHE2enBZM3BEZzVSaDFaLWtOSDlVejJWSlpLcGlvU0YyZDBLYXpIZzZzdUV5RXM5Z0JyNkIzN3NnOUExekdkVUpTMVlFTHM2QU1uVFBrR1Q4ZE96ZGhMcGZGQlhuNWtoMFpqbm56aHN4OGJRZ1JN?oc=5",
           "title": "Cambodian customs seize almost two tonnes of narcotics at Laos border in past month",
           "origin": "news",
           "summary": ""
         }
       ],
-      "media": [
+      "media": [],
+      "official": false
+    },
+    {
+      "key": "5be7e9f65e",
+      "title": "APD bank issues update on depositor payouts",
+      "lang": "en",
+      "outlets": 2,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy",
+        "people"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 4.66,
+      "latest": "2026-12-31T17:04:33+00:00",
+      "refs": [
         {
-          "type": "photo",
-          "link": "https://t.me/thephnompenhpost/35459",
-          "source": "Phnom Penh Post",
-          "published": "2026-12-30T10:12:15+00:00"
+          "source": "Khmer Times",
+          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPazRfLUhmS0NudloxT0FZdEZfODRON2ZvY3M5eXZ4aG14VWJ3NGl1TGJCSjZQM2tUU19obWNYMFZyWFdYQjJNM1EyZnVIa0o1NnJmdDJLQlFNNU1jamVRdVMwckQ2X0NVOWRONUJLUDJJMkN0d2NuVGVLSVR0OTNWaDFHSWtPa1dJd0tR?oc=5",
+          "title": "APD bank issues update on depositor payouts",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "Kiripost",
+          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPbEpoSkZpQ29VVWEyMzg0SjN5TF82VmIyLTNVU1BieEFSVzBzTmdnOW9JSmcxNUZUR2NjVjdoXzFSSUd1SDNYQWJXSElQRHJna0F3TlhYaTJocmgtTHlDQzZJbVVoaVM4NUprZUYzaVFBV3dkQ0dFZXlaekE5UW9aWjNsVG1RSXVwSTJfbVFEeFpweElMX1FPT1RfXzJaanA4THVJVWUtdEpDNldvN29DOUI3RVRyZw?oc=5",
+          "title": "APD Bank to Resume Depositor Payouts on January 5, Expects $200 Million from Asset Sales",
+          "origin": "news",
+          "summary": ""
         }
       ],
+      "media": [],
       "official": false
     },
     {
@@ -4441,7 +4658,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 4.42,
+      "heat": 4.31,
       "latest": "2026-12-31T12:52:40+00:00",
       "refs": [
         {
@@ -4474,7 +4691,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 4.42,
+      "heat": 4.31,
       "latest": "2026-12-31T12:50:00+00:00",
       "refs": [
         {
@@ -4507,7 +4724,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 4.27,
+      "heat": 4.16,
       "latest": "2026-12-31T11:04:38+00:00",
       "refs": [
         {
@@ -4540,7 +4757,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 4.27,
+      "heat": 4.16,
       "latest": "2026-12-31T11:02:30+00:00",
       "refs": [
         {
@@ -4573,7 +4790,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 4.23,
+      "heat": 4.12,
       "latest": "2026-12-31T10:38:00+00:00",
       "refs": [
         {
@@ -4606,7 +4823,7 @@
       ],
       "countries": [],
       "sensitive": true,
-      "heat": 4.06,
+      "heat": 4.0,
       "latest": "2026-12-31T08:34:21+00:00",
       "refs": [
         {
@@ -4841,35 +5058,36 @@
       "official": false
     },
     {
-      "key": "ba0a2cbd2b",
-      "title": "Investbanq Expands Global Partner Network to Bring Singapore-Built AI to More Markets",
+      "key": "fdd97d7c33",
+      "title": "US, Iran blame each other over Thailand tourists",
       "lang": "en",
       "outlets": 2,
       "growth": 0,
       "tips": 0,
       "topics": [
-        "invest"
+        "travel",
+        "economy"
       ],
       "countries": [
-        "singapore"
+        "thailand"
       ],
       "sensitive": false,
       "heat": 4.0,
-      "latest": "2026-12-30T09:40:13+00:00",
+      "latest": "2026-12-30T18:00:00+00:00",
       "refs": [
         {
-          "source": "The Malaysian Reserve",
-          "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNb3ktTjdsckRBVXpxS21PcGY3LUtWa2pIYTNyekp4N3RhSy1CeGdSWEg4VG5zOWxVZWhRVVRXeUpRcGhoWlhVUjFKSE1XRUdOb0JrQVg5U2w4Z3dOeVNYYmxRQXExbDhMR1doZkdTZmVXLUhWV0VXc1lVSDZUTGhfYXNTX01zZUVZczRhdjFTNDlfdXNhdWg5RmlpMG1JQWJ4UXpSWXI3WGx2WGl3aURtMV80Y2dmVjhxNHMwMUNuX203M3ZUWndDVA?oc=5",
-          "title": "Investbanq Expands Global Partner Network to Bring Singapore-Built AI to More Markets",
+          "source": "New Age BD",
+          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQUVJtak9kZUV4ckgyaUVhUlZ5R0NZaWFRQmZLZXEwdjQtX2QyWmRMZlRGQ2drVnEzQV8xMlFucm5aaGNWdG5mcE5xcEFvMGJINERFSExjVUgtbVZuVUNwb085MlZ2MFh6RW43UHg0a2NraWlqcEFKT1lJaEc0RlhNY2FRYnViMzBScVVSc0Q3cW5tRHM?oc=5",
+          "title": "US, Iran blame each other over Thailand tourists",
           "origin": "news",
           "summary": ""
         },
         {
-          "source": "巴士的報",
-          "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQM0RWOGVaWXY2SkxWUlp0NVhhM2g1M1dieWZObWljWnlKOUowWDJ6a3hPbXJKTk9qSWZjZFRERkVtaWFkSnAtQldRWXAxVmNpWmw2ZGdGZlgwREdWSlM5eVdSR3Q2UHRJTV8yUVk0MHd4UEg2Q2dMY1NoYzVidHVNbHV0aGVhaEtndDBnYjRmNUltVHZWZ05qOHBwb1U5UV91R0NnbUxnbXRUaTMxcmhDQ2pXM3RxYmw0Mm1iMWw0d2NVWDdmMEVRSVh3cFg3Q2VqeHJn?oc=5",
-          "title": "Investbanq Expands Global Partner Network to Bring Singapore-Built AI to More Markets",
+          "source": "Straits Times – Asia",
+          "link": "https://www.straitstimes.com/asia/se-asia/us-iran-trade-accusations-over-thailand-tourists",
+          "title": "US, Iran trade accusations over Thailand tourists",
           "origin": "news",
-          "summary": ""
+          "summary": "Thailand grounded flights by US- and EU-sanctioned Iranian airline Mahan Air in December."
         }
       ],
       "media": [],

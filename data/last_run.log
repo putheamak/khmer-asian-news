@@ -1,261 +1,249 @@
-2027-01-01 07:48:19,351 INFO Google News – កម្ពុជា (Cambodia, Khmer)       49 items
-2027-01-01 07:48:19,733 INFO Google News – ខ្មែរ (Khmer)                   65 items
-2027-01-01 07:48:20,126 INFO Google News – Cambodia economy                60 items
-2027-01-01 07:48:20,508 INFO Google News – Cambodia investment             64 items
-2027-01-01 07:48:20,879 INFO Google News – Cambodia tourism                65 items
-2027-01-01 07:48:21,073 INFO Google News – Cambodian workers abroad         2 items
-2027-01-01 07:48:21,413 INFO Google News – Cambodia scams & payments       55 items
-2027-01-01 07:48:21,788 INFO Google News – Khmer Times business           100 items
-2027-01-01 07:48:22,017 INFO Google News – Phnom Penh Post business        20 items
-2027-01-01 07:48:22,216 INFO Google News – Kiripost / Cambodianess         25 items
-2027-01-01 07:48:22,551 INFO Google News – ASEAN economy                   52 items
-2027-01-01 07:48:23,027 INFO Google News – SEA countries economy           87 items
-2027-01-01 07:48:23,477 INFO Google News – Singapore business             100 items
-2027-01-01 07:48:23,812 INFO Google News – Southeast Asia investment       40 items
-2027-01-01 07:48:24,243 INFO Google News – The Star (Malaysia)            100 items
-2027-01-01 07:48:24,441 INFO Google News – Jakarta Post                    32 items
-2027-01-01 07:48:24,824 INFO Google News – Borneo Bulletin                 97 items
-2027-01-01 07:48:25,211 INFO Google News – Southeast Asia travel           62 items
-2027-01-01 07:48:25,454 INFO Google News – Mekong & climate                22 items
-2027-01-01 07:48:25,699 INFO Google News – Migrant workers in ASEAN         6 items
-2027-01-01 07:48:26,439 INFO Koh Santepheap                                 1 items
-2027-01-01 07:48:27,269 INFO Kampuchea Thmey                                8 items
-2027-01-01 07:48:29,774 INFO DAP News                                      10 items
-2027-01-01 07:48:29,927 INFO CNA Asia                                      20 items
-2027-01-01 07:48:30,026 INFO CNA Business                                  20 items
-2027-01-01 07:48:31,342 INFO VnExpress – Business                          19 items
-2027-01-01 07:48:32,273 INFO VnExpress – News                              21 items
-2027-01-01 07:48:34,479 INFO Bangkok Post – Business                       10 items
-2027-01-01 07:48:40,932 INFO Bangkok Post – Thailand                       10 items
-2027-01-01 07:48:42,368 INFO Rappler – Business                             7 items
-2027-01-01 07:48:42,481 WARNING Feed unreadable Inquirer – Business: <unknown>:2:1326: not well-formed (invalid token)
-2027-01-01 07:48:42,888 INFO Inquirer – Global Nation                      31 items
-2027-01-01 07:48:43,089 INFO Straits Times – Asia                          50 items
-2027-01-01 07:48:43,327 INFO Straits Times – Business                      18 items
-2027-01-01 07:48:43,949 INFO Antara                                        50 items
-2027-01-01 07:48:45,911 INFO TVK website                                   10 items
-2027-01-01 07:48:46,470 INFO Laotian Times                                 13 items
-2027-01-01 07:48:47,517 INFO Telegram – Fresh News                         20 items
-2027-01-01 07:48:48,415 INFO Telegram – Thmey Thmey                         7 items
-2027-01-01 07:48:49,414 INFO Telegram – Kampuchea Thmey                    20 items
-2027-01-01 07:48:50,261 INFO Telegram – Post Khmer                          4 items
-2027-01-01 07:48:51,171 INFO Telegram – CNC                                19 items
-2027-01-01 07:48:52,134 INFO Telegram – Khmer Times                        20 items
-2027-01-01 07:48:53,143 INFO Telegram – BTV News Cambodia                  16 items
-2027-01-01 07:48:54,196 INFO Telegram – BTV News Global                    20 items
-2027-01-01 07:48:55,261 INFO Telegram – Bayon TV                           10 items
-2027-01-01 07:48:56,223 INFO Telegram – Phnom Penh Post                    20 items
-2027-01-01 07:48:57,306 INFO Telegram – Vayo FM                            10 items
-2027-01-01 07:48:58,252 INFO Telegram – Hang Meas HDTV                     20 items
-2027-01-01 07:48:59,260 INFO Telegram – TVK                                20 items
-2027-01-01 07:49:00,193 INFO Telegram – CNA                                20 items
-2027-01-01 07:49:00,975 WARNING YouTube feed failed BTV News Cambodia: HTTP Error 503: Service Unavailable
-2027-01-01 07:49:01,172 INFO YouTube – BTV News Cambodia: read from the official API instead
-2027-01-01 07:49:01,175 INFO YouTube – BTV News Cambodia                   15 items
-2027-01-01 07:49:01,178 INFO YouTube – BTV News Cambodia                   15 items
-2027-01-01 07:49:01,336 WARNING YouTube feed failed Hang Meas Flash News: HTTP Error 503: Service Unavailable
-2027-01-01 07:49:02,761 INFO YouTube – Hang Meas Flash News: read from the official API instead
-2027-01-01 07:49:02,764 INFO YouTube – Hang Meas Flash News                10 items
-2027-01-01 07:49:02,767 INFO YouTube – Hang Meas Flash News                10 items
-2027-01-01 07:49:02,855 WARNING YouTube feed failed Hang Meas HDTV: HTTP Error 503: Service Unavailable
-2027-01-01 07:49:04,790 INFO YouTube – Hang Meas HDTV: read from the official API instead
-2027-01-01 07:49:04,793 INFO YouTube – Hang Meas HDTV                       0 items
-2027-01-01 07:49:04,796 INFO YouTube – Hang Meas HDTV                       0 items
-2027-01-01 07:49:05,183 WARNING YouTube feed failed TVK: HTTP Error 503: Service Unavailable
-2027-01-01 07:49:08,484 INFO YouTube – TVK: read from the official API instead
-2027-01-01 07:49:08,487 INFO YouTube – TVK                                 10 items
-2027-01-01 07:49:08,489 INFO YouTube – TVK                                 10 items
-2027-01-01 07:49:08,962 WARNING YouTube feed failed Bayon Television: HTTP Error 503: Service Unavailable
-2027-01-01 07:49:09,713 INFO YouTube – Bayon Television: read from the official API instead
-2027-01-01 07:49:09,716 INFO YouTube – Bayon Television                     5 items
-2027-01-01 07:49:09,719 INFO YouTube – Bayon Television                     5 items
-2027-01-01 07:49:10,164 WARNING YouTube feed failed CNC: HTTP Error 503: Service Unavailable
-2027-01-01 07:49:11,352 INFO YouTube – CNC: read from the official API instead
-2027-01-01 07:49:11,355 INFO YouTube – CNC                                  3 items
-2027-01-01 07:49:11,358 INFO YouTube – CNC                                  3 items
-2027-01-01 07:49:11,844 WARNING YouTube feed failed CTN: HTTP Error 503: Service Unavailable
-2027-01-01 07:49:13,365 INFO YouTube – CTN: read from the official API instead
-2027-01-01 07:49:13,368 INFO YouTube – CTN                                  1 items
-2027-01-01 07:49:13,371 INFO YouTube – CTN                                  1 items
-2027-01-01 07:49:13,871 WARNING YouTube feed failed PNN: HTTP Error 503: Service Unavailable
-2027-01-01 07:49:14,391 INFO YouTube – PNN: read from the official API instead
-2027-01-01 07:49:14,394 INFO YouTube – PNN                                  0 items
-2027-01-01 07:49:14,396 INFO YouTube – PNN                                  0 items
-2027-01-01 07:49:15,074 WARNING YouTube feed failed CNA: HTTP Error 503: Service Unavailable
-2027-01-01 07:49:15,261 INFO YouTube – CNA: read from the official API instead
-2027-01-01 07:49:15,264 INFO YouTube – CNA                                 15 items
-2027-01-01 07:49:15,266 INFO YouTube – CNA                                 15 items
-2027-01-01 07:49:15,267 INFO Facebook tips                                  0 items
-2027-01-01 07:49:15,268 INFO Headlines collected: 1501
-2027-01-01 07:49:15,288 INFO Skipped (crime): Cambodia arrests North Korean man for allegedly laundering $1.2B in bitcoin
-2027-01-01 07:49:15,328 INFO Skipped (financial_tips): North Korean man arrested in Cambodia for online fraud; 1.6 trillion won in Bitcoin traded
-2027-01-01 07:49:15,351 INFO Skipped (sport): Fall River soccer club becomes New England Champions, moving on to Nationals
-2027-01-01 07:49:15,353 INFO Skipped (crime): Canton police officer placed on leave after arrest on breaking and entering, assault charg
-2027-01-01 07:49:15,356 INFO Skipped (crime): Fall River Police make arrest in reported double stabbing
-2027-01-01 07:49:15,362 INFO Skipped (crime): Somerset man released on personal recognizance after fatal wrong-way highway crash
-2027-01-01 07:49:15,368 INFO Skipped (crime): Pedestrian struck and killed by train in Providence headed to Boston
-2027-01-01 07:49:15,376 INFO Skipped (sport): Fall River MMA fighter to take 3 fight win streak against UFC vet who has fought for title
-2027-01-01 07:49:15,379 INFO Skipped (crime): 38-year-old man held on bail after alleged robbery at Dartmouth motel
-2027-01-01 07:49:15,388 INFO Skipped (crime): Fall River Police arrest 19-year-old on drug and firearm charges after investigation
-2027-01-01 07:49:15,390 INFO Skipped (crime): ICE arrests Massachusetts ride share driver after release on low bail on Kidnapping, Assau
-2027-01-01 07:49:15,392 INFO Skipped (crime): Crash on Attleboro highway involves 6 vehicles, several people injured
-2027-01-01 07:49:15,397 INFO Skipped (crime): Fall River man sentenced to prison after investigation into fatal drug overdose
-2027-01-01 07:49:15,402 INFO Skipped (crime): Trial date set for former Fall River police officer who allegedly arranged to meet teen fo
-2027-01-01 07:49:15,404 INFO Skipped (betting): Federal judge blocks deportation of Massachusetts lottery winner Ariel Velasquez-Morales w
-2027-01-01 07:49:15,406 INFO Skipped (crime): Authorities arrest suspect in murder of 19-year-old Lakeville teen
-2027-01-01 07:49:15,409 INFO Skipped (crime): Massachusetts State Police make arrest after seizure of nearly 20 pounds of drugs
-2027-01-01 07:49:15,424 INFO Skipped (crime): Several media outlets: Santos goalkeeper dies in speedboat accident, aged just 25
-2027-01-01 07:49:15,453 INFO Skipped (financial_tips): North Korean citizen detained in Cambodia over $1.2 billion crypto scam
-2027-01-01 07:49:15,454 INFO Skipped (financial_tips): Cambodia detains North Korean on $1.2 billion cryptocurrency fraud charges
-2027-01-01 07:49:15,457 INFO Skipped (financial_tips): Cambodia charges North Korean over $1.2 billion crypto fraud
-2027-01-01 07:49:15,467 INFO Skipped (crime): Two Arrested, Referred to Prosecutors Over Drug Smuggling, Including 'Cambodian Drug Kingp
-2027-01-01 07:49:15,473 INFO Skipped (crime): "Cambodian Drug Kingpin" and Others Referred to Prosecution; 18 Billion Won Smuggling and 
-2027-01-01 07:49:15,474 INFO Skipped (crime): Two arrested for smuggling 45.85kg of narcotics from Cambodia
-2027-01-01 07:49:15,477 INFO Skipped (financial_tips): Cambodia detains North Korean on $1.2 billion cryptocurrency fraud charges
-2027-01-01 07:49:15,479 INFO Skipped (financial_tips): Cambodia crypto fraud case: what the $1.21B counts
-2027-01-01 07:49:15,483 INFO Skipped (financial_tips): $1.2B in Bitcoin transactions uncovered as Cambodia charges North Korean
-2027-01-01 07:49:15,486 INFO Skipped (financial_tips): North Korean Man Arrested in Cambodia Over Alleged $1.21 Billion Crypto Scam
-2027-01-01 07:49:15,492 INFO Skipped (financial_tips): Cambodia charges North Korean national in fraud probe that uncovered $1.2 billion in Bitco
-2027-01-01 07:49:15,496 INFO Skipped (financial_tips): Cambodia Arrests North Korean National Over $1.2bn Cryptocurrency Money Laundering and Onl
-2027-01-01 07:49:15,499 INFO Skipped (financial_tips): Cambodia detains North Korean on $1.2 billion cryptocurrency fraud charges, Asia News
-2027-01-01 07:49:15,503 INFO Skipped (financial_tips): Cambodia detains suspect in fraud case linked to $1.2 billion in bitcoin transfers
-2027-01-01 07:49:15,510 INFO Skipped (financial_tips): Cambodia detains North Korean on $1.2 billion cryptocurrency fraud charges
-2027-01-01 07:49:15,512 INFO Skipped (sport): Cambodia Explores Golf Tourism Talks With Guangxi, Eyeing a Potential 2027 Tournament
-2027-01-01 07:49:15,515 INFO Skipped (financial_tips): Cambodia Traces US$1.21B in Bitcoin Transfers in Fraud Probe
-2027-01-01 07:49:15,516 INFO Skipped (financial_tips): North Korean Charged in Cambodia Over $1.2B Bitcoin Scam
-2027-01-01 07:49:15,517 INFO Skipped (crime): Arrest in Cambodia Tied to $1.21B in Bitcoin Transactions: What Is the Suspect Accused Of?
-2027-01-01 07:49:15,526 INFO Skipped (sport): NOCC charts bold road to Olympics and Asian Youth Games
-2027-01-01 07:49:15,534 INFO Skipped (sport): Siem Reap FC women pause 2027 league bid
-2027-01-01 07:49:15,536 INFO Skipped (crime): Nearly Two Tonnes of Drugs Seized in Three Cases at Cambodia–Laos Border
-2027-01-01 07:49:15,550 INFO Skipped (outside_region): Uber data reveals India’s evolving road travel preferences
-2027-01-01 07:49:15,566 INFO Skipped (financial_tips): Cambodia detains North Korean on $1.2 billion cryptocurrency fraud charges
-2027-01-01 07:49:15,569 INFO Skipped (financial_tips): Cambodia detains North Korean man over fraud, money laundering charges linked to $1.2 bill
-2027-01-01 07:49:15,572 INFO Skipped (financial_tips): Cambodia Detains North Korean in $1.2 Billion Crypto Fraud Case
-2027-01-01 07:49:15,573 INFO Skipped (financial_tips): Cambodia Detains North Korean National in Fraud Investigation Involving $1.21 Billion in B
-2027-01-01 07:49:15,576 INFO Skipped (financial_tips): Cambodia Detains North Korean National Over Alleged $1.2 Billion Crypto Fraud
-2027-01-01 07:49:15,577 INFO Skipped (financial_tips): Cambodia Holds North Korean in Crypto Fraud Case Tied to Scams on Americans
-2027-01-01 07:49:15,580 INFO Skipped (financial_tips): Cambodia charges North Korean in $1.2B Bitcoin case amid scam crackdown doubts
-2027-01-01 07:49:15,581 INFO Skipped (financial_tips): Cambodia detains North Korean man on fraud and laundering charges tied to 1,154 crypto tra
-2027-01-01 07:49:15,584 INFO Skipped (financial_tips): Cambodia Detains North Korean Crypto Suspect Over $1.2 Billion in Bitcoin Transfers
-2027-01-01 07:49:15,588 INFO Skipped (financial_tips): Cambodian court links North Korean fraud suspect to $1.21 billion in bitcoin transfers
-2027-01-01 07:49:15,589 INFO Skipped (financial_tips): Cambodia detains North Korean on $1.2 billion cryptocurrency fraud charges
-2027-01-01 07:49:15,590 INFO Skipped (financial_tips): Cambodia charges North Korean over $1.2 billion crypto fraud
-2027-01-01 07:49:15,591 INFO Skipped (crime): Cambodia arrests North Korean man in $1.2 billion crypto money-laundering case
-2027-01-01 07:49:15,593 INFO Skipped (financial_tips): North Korean Man Arrested in Cambodia Over Alleged $1.21 Billion Crypto Scam
-2027-01-01 07:49:15,596 INFO Skipped (financial_tips): Phnom Penh Court Links North Korean Scam Suspect to $1.2B in Bitcoin Transactions
-2027-01-01 07:49:15,598 INFO Skipped (financial_tips): Online Scam Suspect in $1.2B Bitcoin Deals Turns Out to Be North Korean National
-2027-01-01 07:49:15,600 INFO Skipped (financial_tips): Cambodia charges North Korean over online fraud, $1.2 billion in crypto transactions
-2027-01-01 07:49:15,601 INFO Skipped (financial_tips): North Korean man detained in Cambodia over suspected US$1.2 billion cryptocurrency fraud
-2027-01-01 07:49:15,604 INFO Skipped (financial_tips): North Korean citizen detained in Cambodia in $1.2 billion crypto fraud case — Channel News
-2027-01-01 07:49:15,605 INFO Skipped (financial_tips): Cambodia charges North Korean in $1.2bn Bitcoin case
-2027-01-01 07:49:15,607 INFO Skipped (financial_tips): “1.6 Trillion Won in Bitcoin Transactions”: 25-Year-Old North Korean Man Detained in Cambo
-2027-01-01 07:49:15,609 INFO Skipped (outside_region): Pakistan-Bangladesh link in Ahmedabad digital arrest case: ₹100 crore cyber fraud network 
-2027-01-01 07:49:15,613 INFO Skipped (financial_tips): Cambodia detains North Korean man over $1.2 billion crypto fraud
-2027-01-01 07:49:15,617 INFO Skipped (financial_tips): Cambodia Detains North Korean in Fraud Case Linked to $1.21 Billion in Bitcoin Trades
-2027-01-01 07:49:15,618 INFO Skipped (financial_tips): Cambodia Detains North Korean Man Over $1.2 Billion Crypto Scam
-2027-01-01 07:49:15,619 INFO Skipped (financial_tips): Cambodian Court Details $1.2 Billion in Bitcoin Transfers in Fraud Case
-2027-01-01 07:49:15,621 INFO Skipped (financial_tips): Cambodian Court Orders Detention in $1.21 Billion Bitcoin Case
-2027-01-01 07:49:15,622 INFO Skipped (outside_region): Calcutta High Court Upholds Life Sentence In Rs 1 Crore Digital Arrest Scam
-2027-01-01 07:49:15,624 INFO Skipped (outside_region): Mumbai Police Raises Cyber Fraud Investigation Threshold To Rs 1 Crore
-2027-01-01 07:49:15,652 INFO Skipped (crime): More than 60 feared killed in Indian Kashmir avalanche
-2027-01-01 07:49:15,656 INFO Skipped (celebrity): Phnom Penh holds concerts and fireworks at five major locations for New Year countdown
-2027-01-01 07:49:15,665 INFO Skipped (party_politics): Kuy community disavows Boh villagers’ land protest
-2027-01-01 07:49:15,680 INFO Skipped (outside_region): India-backed restoration brings Ta Prohm’s southern gate back to life
-2027-01-01 07:49:15,690 INFO Skipped (crime): Speed cause of most road accidents as 159 people killed in December
-2027-01-01 07:49:15,697 INFO Skipped (sport): Man United Wins Again, Arsenal Extends Lead at Top of the Premier League, Liverpool Victor
-2027-01-01 07:49:15,733 INFO Skipped (outside_region): Selective Regionalism: Deficits, Investment, and India’s Evolving Indo-Pacific Trade Agree
-2027-01-01 07:49:15,743 INFO Skipped (outside_region): Evaluating India’s Trade Agreements Under a Common Framework: Lessons from Old and New Tra
-2027-01-01 07:49:15,754 INFO Skipped (outside_region): India pushes rupee-based trade settlements to help countries facing hard currency shortage
-2027-01-01 07:49:15,759 INFO Skipped (outside_region): US-India trade deal could be signed in 3-4 months, says US official
-2027-01-01 07:49:15,849 INFO Skipped (financial_tips): Vietnam to launch first cryptocurrency exchange next week to develop digital asset market
-2027-01-01 07:49:15,978 INFO Skipped (crime): Digital bank robbery in Singapore! 138 customers' accounts were emptied
-2027-01-01 07:49:16,018 INFO Skipped (outside_region): Arunachal now China's 'core interest': What it means for India
-2027-01-01 07:49:16,027 INFO Skipped (outside_region): Mumbai Crime Branch Likely To Initiate LOC Process Against 4 Singapore Nationals In Allege
-2027-01-01 07:49:16,030 INFO Skipped (outside_region): China Plus One: India's Manufacturing Prowess No Longer in Contention
-2027-01-01 07:49:16,061 INFO Skipped (financial_tips): Cambodia charges North Korean over online fraud, US$1.bil in crypto transactions
-2027-01-01 07:49:16,081 INFO Skipped (outside_region): India-backed restoration brings Ta Prohm’s southern gate back to life
-2027-01-01 07:49:16,087 INFO Skipped (financial_tips): North Korean man detained over billion-dollar crypto scams
-2027-01-01 07:49:16,094 INFO Skipped (sport): Golf tourism and local cuisine among S'wak's areas of interest, says state minister
-2027-01-01 07:49:16,169 INFO Skipped (outside_region): Struggling Indian airline SpiceJet extends flight suspension
-2027-01-01 07:49:16,174 INFO Skipped (crime): Man arrested over series of house break-ins in Malaysia’s Kajang
-2027-01-01 07:49:16,241 INFO Skipped (outside_region): Japan’s Sumitomo Mitsui to take control of India’s Yes Bank in USD5.7B deal
-2027-01-01 07:49:16,248 INFO Skipped (crime): Man charged with murder after blast flattens building
-2027-01-01 07:49:16,265 INFO Skipped (party_politics): Anti-coup protests in Sudan amid turmoil after PM resigns
-2027-01-01 07:49:16,270 INFO Skipped (crime): Bangladesh arrests ex-cricket captain for attack on police
-2027-01-01 07:49:16,284 INFO Skipped (sport): China’s Winter Olympics town draws Southeast Asian visitors to chase snow
-2027-01-01 07:49:16,287 INFO Skipped (outside_region): Air India seems to drop in-flight streaming; A320neos have no TVs
-2027-01-01 07:49:16,307 INFO Skipped (celebrity): A Class Apart; BTS Draws 4.83 Million Concertgoers on World Tour This Year
-2027-01-01 07:49:16,320 INFO Skipped (outside_region): Pricing, AMR & Ethics in India's Medical Value Travel
-2027-01-01 07:49:16,322 INFO Skipped (celebrity): BTS Draws 92,000 Fans to 'ARIRANG' Show in Kuala Lumpur, Wrapping Up the Year with 4.83 Mi
-2027-01-01 07:49:16,327 INFO Skipped (outside_region): Air India to Continue 1,200+ International Flights Monthly Through August 2026
-2027-01-01 07:49:16,331 INFO Skipped (outside_region): Air India Maharaja Points Now Valid on Air India Express Flights
-2027-01-01 07:49:16,333 INFO Skipped (outside_region): Air India Maharaja Club Wins Freddie Award 2026
-2027-01-01 07:49:16,410 INFO Skipped (outside_region): At least 65 dead in avalanche in Indian Kashmir amid worst snowfall in decades
-2027-01-01 07:49:16,412 INFO Skipped (financial_tips): Cambodia detains North Korean on US$1.2 billion cryptocurrency fraud charges
-2027-01-01 07:49:16,422 INFO Skipped (party_politics): Malaysia’s UMNO defers decision on Cabinet positions offered by PM Anwar to Jan 9
-2027-01-01 07:49:16,427 INFO Skipped (outside_region): Bangladesh launches security crackdown after Sheikh Hasina's failed return from India
-2027-01-01 07:49:16,437 INFO Skipped (outside_region): India delays UPI market-share cap, easing path for PhonePe, Google Pay
-2027-01-01 07:49:16,481 INFO Skipped (outside_region): At least 65 dead as avalanche buries village in Indian Kashmir
-2027-01-01 07:49:16,525 INFO Skipped (party_politics): Senate case 'threatens' ruling party
-2027-01-01 07:49:16,526 INFO Skipped (crime): Another arrest in trafficking probe
-2027-01-01 07:49:16,549 INFO Skipped (crime): US sanctions on ICC a big worry for PH drug war victims
-2027-01-01 07:49:16,557 INFO Skipped (crime): New Year tour bus crash in Turkey kills 23
-2027-01-01 07:49:16,586 INFO Skipped (crime): Four, including two children, killed in Yong Peng crash in Johor
-2027-01-01 07:49:16,596 INFO Skipped (party_politics): Will Anwar be forced to call an early election?
-2027-01-01 07:49:16,597 INFO Skipped (crime): Pakistan military says 18 soldiers killed in clashes with militants in south-west
-2027-01-01 07:49:16,600 INFO Skipped (outside_region): Israel aims to revive India-Middle East-Europe economic corridor plan
-2027-01-01 07:49:16,604 INFO Skipped (party_politics): All UMNO ministers to resume duties except chairman Zahid: Anwar
-2027-01-01 07:49:16,616 INFO Skipped (outside_region): Dozens feared buried under avalanche in Indian Kashmir, official says
-2027-01-01 07:49:16,622 INFO Skipped (financial_tips): Cambodia detains North Korean on US$1.2 billion cryptocurrency fraud charges
-2027-01-01 07:49:16,627 INFO Skipped (party_politics): Malaysia's UMNO delays decision on remaining in government to January
-2027-01-01 07:49:16,635 INFO Skipped (party_politics): UMNO kicks decision to return to Anwar’s Cabinet to Jan 9
-2027-01-01 07:49:16,664 INFO Skipped (outside_region): Japan’s SMBC set to invest up to $7.4b in India’s Yes Bank in record cross-border deal
-2027-01-01 07:49:16,800 INFO Skipped (party_politics): សម្ដេចតេជោ ហ៊ុន សែន ប្រធានគណបក្សប្រជាជនកម្ពុជាសូមក្រាបបង្គំទូលថ្វាយព្រះពរ ព្រះករុណាជាអម្ចា
-2027-01-01 07:49:16,803 INFO Skipped (celebrity): ចម្រៀងបទ៖ ស្ពានឆ្លងទន្លេ មរតកតេជោធិបតី(ខេត្តក្រចេះ)
-2027-01-01 07:49:16,817 INFO Skipped (crime): ឆ្នាំ២០២៦៖ មនុស្ស ១ ៦៤៦នាក់ស្លាប់ដោយគ្រោះថ្នាក់ចរាចរណ៍ កើន១២ភាគរយ​ ធៀបនឹងឆ្នាំ២០២៥
-2027-01-01 07:49:16,835 INFO Skipped (sport): Messi ឈរកំពូលតារាង ខណៈ Marquinhos, Dani Alves និងវីរបុរសបាល់ទាត់អេហ្ស៊ីប ស្ថិតក្នុងចំណោមកី
-2027-01-01 07:49:16,840 INFO Skipped (sport): វត្តមាន​កីឡាករ​គុន​ខ្មែរ​​ លន បញ្ញា ជា​ផ្នែក​មួយ​ជួយ​​ធ្វើ​ឲ្យស្ថាប័ន​ K-1 ទទួល​បាន​ជោគជ័យ
-2027-01-01 07:49:16,849 INFO Skipped (sport): ភាពខ្លាំង ៦ យ៉ាង ធ្វើឲ្យ Ran Takahashi ស្ថិតនៅលេខ ៤ ជាកំពូលកីឡាករបាល់ទះក្នុងលោក ប្រចាំឆ្នា
-2027-01-01 07:49:16,884 INFO Skipped (crime): អ៊ីរ៉ង់ ចោទប្រកាន់អាម៉េរិកថា ការវាយប្រហារលើគុយបា ជាភស្តុតាងថ្មីនៃការរំលោភបំពានច្បាប់អន្តរជ
-2027-01-01 07:49:16,888 INFO Skipped (crime): 92 officials, security personnel test positive for drugs in 2026
-2027-01-01 07:49:16,891 INFO Skipped (betting): Esports federation threatens legal action over gambling
-2027-01-01 07:49:16,981 INFO Skipped (sport): 🏆 🇰🇭 អបអរសាទរ ក្លិបបាល់ទាត់ អឹម អូ អាយ កំពង់ដេវ៉ា ឡើងទៅកាន់វគ្គ ១/៤ ផ្តាច់ព្រ័ត្រ (៨ ក្រុម
-2027-01-01 07:49:16,982 INFO Skipped (sport): 🏆 🇰🇭 អបអរសាទរ ក្លិបបាល់ទាត់ ណាហ្គាវើលដ៍ ឡើងទៅកាន់វគ្គ ១/៤ ផ្តាច់ព្រ័ត្រ (៨ ក្រុមចុងក្រោយ) 
-2027-01-01 07:49:16,984 INFO Skipped (sport): 🏆 🇰🇭 អបអរសាទរ ក្លិបបាល់ទាត់ វិសាខា ឡើងទៅកាន់វគ្គ ១/៤ ផ្តាច់ព្រ័ត្រ (៨ ក្រុមចុងក្រោយ) នៃពាន
-2027-01-01 07:49:16,991 INFO Skipped (crime): Speed cause of most road accidents as 159 people killed in December
-2027-01-01 07:49:16,992 INFO Skipped (financial_tips): Cambodia charges North Korean over online fraud, $1.2 billion in crypto transactions
-2027-01-01 07:49:16,998 INFO Skipped (outside_region): India-backed restoration brings Ta Prohm’s southern gate back to life
-2027-01-01 07:49:17,061 INFO Skipped (celebrity): ចម្រៀងចម្រុះ ៖ ជាតិសាសន៍ សម្រាប់អបអរ ការឆ្លងឆ្នាំថ្មី ២០២៦-២០២៧
-2027-01-01 07:49:17,074 INFO Skipped (party_politics): សម្ដេចអគ្គមហាសេនាបតីតេជោ ហ៊ុន សែន ប្រធានគណបក្សប្រជាជនកម្ពុជាសូមក្រាបបង្គំទូលថ្វាយ សារលិខិត
-2027-01-01 07:49:17,154 INFO Skipped (sport): គុនខ្មែរអន្តរជាតិបង្ហាញពីស្មារតីស្រឡាញ់សន្តិភាព-លើកកម្ពស់មរតកវប្បធម៌ជាតិ | Flash News (30-
-2027-01-01 07:49:17,162 INFO Skipped (sport): ព្រឹត្តិការប្រដាល់អន្តរជាតិសង្វៀន KRUD KUN KHMER អបអរសាទរ ឆ្លងឆ្នាំសកល មុខសាលាខេត្តត្បូងឃ្
-2027-01-01 07:49:17,163 INFO Skipped (sport): ព្រឹត្តិការប្រដាល់អន្តរជាតិសង្វៀន KRUD KUN KHMER អបអរសាទរ ឆ្លងឆ្នាំសកល មុខសាលាខេត្តត្បូងឃ្
-2027-01-01 07:50:53,449 WARNING Flex call failed (HTTP 402): using the normal mode
-2027-01-01 07:50:53,529 WARNING Gemini gemini-3.6-flash failed for 43ec0c255f: HTTP Error 402: Payment Required
-2027-01-01 07:50:53,615 WARNING Flex call failed (HTTP 402): using the normal mode for the next 120 s
-2027-01-01 07:50:53,699 WARNING Gemini gemini-3.8-flash failed for 43ec0c255f: HTTP Error 402: Payment Required
-2027-01-01 07:50:53,782 WARNING Gemini gemini-3.6-flash failed for 5a1f443c6c: HTTP Error 402: Payment Required
-2027-01-01 07:50:53,876 WARNING Gemini gemini-3.8-flash failed for 5a1f443c6c: HTTP Error 402: Payment Required
-2027-01-01 07:50:53,956 WARNING Gemini gemini-3.6-flash failed for 371263533e: HTTP Error 402: Payment Required
-2027-01-01 07:50:54,038 WARNING Gemini gemini-3.8-flash failed for 371263533e: HTTP Error 402: Payment Required
-2027-01-01 07:50:54,121 WARNING Gemini gemini-3.6-flash failed for 8a502ef770: HTTP Error 402: Payment Required
-2027-01-01 07:50:54,196 WARNING Gemini gemini-3.8-flash failed for 8a502ef770: HTTP Error 402: Payment Required
-2027-01-01 07:50:54,276 WARNING Gemini gemini-3.6-flash failed for 4d023717a8: HTTP Error 402: Payment Required
-2027-01-01 07:50:54,360 WARNING Gemini gemini-3.8-flash failed for 4d023717a8: HTTP Error 402: Payment Required
-2027-01-01 07:50:54,452 WARNING Gemini gemini-3.6-flash failed for a8f385f09e: HTTP Error 402: Payment Required
-2027-01-01 07:50:54,539 WARNING Gemini gemini-3.8-flash failed for a8f385f09e: HTTP Error 402: Payment Required
-2027-01-01 07:50:54,619 WARNING Gemini gemini-3.6-flash failed for 536e2e7d76: HTTP Error 402: Payment Required
-2027-01-01 07:50:54,711 WARNING Gemini gemini-3.8-flash failed for 536e2e7d76: HTTP Error 402: Payment Required
-2027-01-01 07:50:54,771 WARNING Gemini gemini-3.6-flash failed for 6e2688f112: HTTP Error 402: Payment Required
-2027-01-01 07:50:54,834 WARNING Gemini gemini-3.8-flash failed for 6e2688f112: HTTP Error 402: Payment Required
-2027-01-01 07:50:54,917 WARNING Gemini gemini-3.6-flash failed for aafab11f02: HTTP Error 402: Payment Required
-2027-01-01 07:50:54,998 WARNING Gemini gemini-3.8-flash failed for aafab11f02: HTTP Error 402: Payment Required
-2027-01-01 07:50:54,999 INFO AI summaries written and checked: 0
-2027-01-01 07:50:56,599 WARNING Duplicate check failed (gemini-3.6-flash): HTTP Error 402: Payment Required
-2027-01-01 07:50:56,677 WARNING Duplicate check failed (gemini-3.8-flash): HTTP Error 402: Payment Required
-2027-01-01 07:50:56,734 INFO Place photos added: 0
-2027-01-01 07:50:57,011 INFO 
-ℹ️ No new stories this run: nothing new passed the rules (2+ outlets, not a repeat)
+2027-01-01 09:09:31,558 INFO Google News – កម្ពុជា (Cambodia, Khmer)       49 items
+2027-01-01 09:09:31,891 INFO Google News – ខ្មែរ (Khmer)                   64 items
+2027-01-01 09:09:32,310 INFO Google News – Cambodia economy                62 items
+2027-01-01 09:09:32,734 INFO Google News – Cambodia investment             64 items
+2027-01-01 09:09:33,140 INFO Google News – Cambodia tourism                62 items
+2027-01-01 09:09:33,329 INFO Google News – Cambodian workers abroad         1 items
+2027-01-01 09:09:33,691 INFO Google News – Cambodia scams & payments       54 items
+2027-01-01 09:09:34,084 INFO Google News – Khmer Times business           100 items
+2027-01-01 09:09:34,363 INFO Google News – Phnom Penh Post business        22 items
+2027-01-01 09:09:34,605 INFO Google News – Kiripost / Cambodianess         24 items
+2027-01-01 09:09:34,967 INFO Google News – ASEAN economy                   53 items
+2027-01-01 09:09:35,480 INFO Google News – SEA countries economy           90 items
+2027-01-01 09:09:35,945 INFO Google News – Singapore business             100 items
+2027-01-01 09:09:36,281 INFO Google News – Southeast Asia investment       44 items
+2027-01-01 09:09:36,902 INFO Google News – The Star (Malaysia)            100 items
+2027-01-01 09:09:37,126 INFO Google News – Jakarta Post                    34 items
+2027-01-01 09:09:37,567 INFO Google News – Borneo Bulletin                 98 items
+2027-01-01 09:09:37,973 INFO Google News – Southeast Asia travel           64 items
+2027-01-01 09:09:38,223 INFO Google News – Mekong & climate                19 items
+2027-01-01 09:09:38,490 INFO Google News – Migrant workers in ASEAN         7 items
+2027-01-01 09:09:39,144 INFO Koh Santepheap                                 1 items
+2027-01-01 09:09:39,615 INFO Kampuchea Thmey                                8 items
+2027-01-01 09:09:41,782 INFO DAP News                                      10 items
+2027-01-01 09:09:41,863 INFO CNA Asia                                      18 items
+2027-01-01 09:09:41,901 INFO CNA Business                                  20 items
+2027-01-01 09:09:43,271 INFO VnExpress – Business                          19 items
+2027-01-01 09:09:44,613 INFO VnExpress – News                              22 items
+2027-01-01 09:09:46,309 INFO Bangkok Post – Business                       10 items
+2027-01-01 09:09:47,551 INFO Bangkok Post – Thailand                       10 items
+2027-01-01 09:09:49,078 INFO Rappler – Business                             6 items
+2027-01-01 09:09:49,217 WARNING Feed unreadable Inquirer – Business: <unknown>:2:1326: not well-formed (invalid token)
+2027-01-01 09:09:49,715 INFO Inquirer – Global Nation                      30 items
+2027-01-01 09:09:49,798 INFO Straits Times – Asia                          50 items
+2027-01-01 09:09:49,890 INFO Straits Times – Business                      18 items
+2027-01-01 09:09:50,497 INFO Antara                                        50 items
+2027-01-01 09:09:52,306 INFO TVK website                                   10 items
+2027-01-01 09:09:52,881 INFO Laotian Times                                 13 items
+2027-01-01 09:09:53,752 INFO Telegram – Fresh News                         20 items
+2027-01-01 09:09:54,540 INFO Telegram – Thmey Thmey                         7 items
+2027-01-01 09:09:55,475 INFO Telegram – Kampuchea Thmey                    20 items
+2027-01-01 09:09:56,361 INFO Telegram – Post Khmer                          4 items
+2027-01-01 09:09:57,269 INFO Telegram – CNC                                19 items
+2027-01-01 09:09:58,159 INFO Telegram – Khmer Times                        20 items
+2027-01-01 09:09:59,144 INFO Telegram – BTV News Cambodia                  19 items
+2027-01-01 09:10:00,058 INFO Telegram – BTV News Global                    20 items
+2027-01-01 09:10:01,103 INFO Telegram – Bayon TV                            9 items
+2027-01-01 09:10:02,048 INFO Telegram – Phnom Penh Post                    20 items
+2027-01-01 09:10:02,943 INFO Telegram – Vayo FM                             6 items
+2027-01-01 09:10:03,914 INFO Telegram – Hang Meas HDTV                     20 items
+2027-01-01 09:10:04,902 INFO Telegram – TVK                                20 items
+2027-01-01 09:10:05,807 INFO Telegram – CNA                                19 items
+2027-01-01 09:10:06,696 INFO YouTube – BTV News Cambodia                   15 items
+2027-01-01 09:10:06,709 INFO YouTube – BTV News Cambodia                   15 items
+2027-01-01 09:10:06,924 INFO YouTube – Hang Meas Flash News                 9 items
+2027-01-01 09:10:06,939 INFO YouTube – Hang Meas Flash News                 9 items
+2027-01-01 09:10:07,140 INFO YouTube – Hang Meas HDTV                       0 items
+2027-01-01 09:10:07,153 INFO YouTube – Hang Meas HDTV                       0 items
+2027-01-01 09:10:07,658 INFO YouTube – TVK                                 10 items
+2027-01-01 09:10:07,672 INFO YouTube – TVK                                 10 items
+2027-01-01 09:10:08,206 INFO YouTube – Bayon Television                     3 items
+2027-01-01 09:10:08,220 INFO YouTube – Bayon Television                     3 items
+2027-01-01 09:10:08,751 INFO YouTube – CNC                                  3 items
+2027-01-01 09:10:08,766 INFO YouTube – CNC                                  3 items
+2027-01-01 09:10:09,361 INFO YouTube – CTN                                  1 items
+2027-01-01 09:10:09,375 INFO YouTube – CTN                                  1 items
+2027-01-01 09:10:10,038 INFO YouTube – PNN                                  0 items
+2027-01-01 09:10:10,052 INFO YouTube – PNN                                  0 items
+2027-01-01 09:10:10,735 INFO YouTube – CNA                                 15 items
+2027-01-01 09:10:10,748 INFO YouTube – CNA                                 15 items
+2027-01-01 09:10:10,749 INFO Facebook tips                                  0 items
+2027-01-01 09:10:10,749 INFO Headlines collected: 1497
+2027-01-01 09:10:10,777 INFO Skipped (crime): Cambodia arrests North Korean man for allegedly laundering $1.2B in bitcoin
+2027-01-01 09:10:10,833 INFO Skipped (financial_tips): North Korean man arrested in Cambodia for online fraud; 1.6 trillion won in Bitcoin traded
+2027-01-01 09:10:10,862 INFO Skipped (sport): Fall River soccer club becomes New England Champions, moving on to Nationals
+2027-01-01 09:10:10,863 INFO Skipped (crime): Canton police officer placed on leave after arrest on breaking and entering, assault charg
+2027-01-01 09:10:10,865 INFO Skipped (crime): Fall River brothers arrested at Dartmouth motel on warrants, drug and firearm charges
+2027-01-01 09:10:10,868 INFO Skipped (crime): Fall River Police make arrest in reported double stabbing
+2027-01-01 09:10:10,876 INFO Skipped (crime): Somerset man released on personal recognizance after fatal wrong-way highway crash
+2027-01-01 09:10:10,894 INFO Skipped (sport): Fall River MMA fighter to take 3 fight win streak against UFC vet who has fought for title
+2027-01-01 09:10:10,899 INFO Skipped (crime): 38-year-old man held on bail after alleged robbery at Dartmouth motel
+2027-01-01 09:10:10,910 INFO Skipped (crime): Fall River Police arrest 19-year-old on drug and firearm charges after investigation
+2027-01-01 09:10:10,912 INFO Skipped (crime): ICE arrests Massachusetts ride share driver after release on low bail on Kidnapping, Assau
+2027-01-01 09:10:10,915 INFO Skipped (crime): Crash on Attleboro highway involves 6 vehicles, several people injured
+2027-01-01 09:10:10,920 INFO Skipped (crime): 4 arrested after 41 rounds fired into residence with young children inside in Rhode Island
+2027-01-01 09:10:10,924 INFO Skipped (crime): Fall River man sentenced to prison after investigation into fatal drug overdose
+2027-01-01 09:10:10,929 INFO Skipped (crime): 19-year-old killed in fiery crash on I-495 remembered as kindhearted, hardworking
+2027-01-01 09:10:10,930 INFO Skipped (betting): Federal judge blocks deportation of Massachusetts lottery winner Ariel Velasquez-Morales w
+2027-01-01 09:10:10,932 INFO Skipped (crime): Authorities arrest suspect in murder of 19-year-old Lakeville teen
+2027-01-01 09:10:10,937 INFO Skipped (crime): Massachusetts State Police make arrest after seizure of nearly 20 pounds of drugs
+2027-01-01 09:10:10,957 INFO Skipped (crime): Several media outlets: Santos goalkeeper dies in speedboat accident, aged just 25
+2027-01-01 09:10:10,998 INFO Skipped (financial_tips): North Korean citizen detained in Cambodia over $1.2 billion crypto scam
+2027-01-01 09:10:11,000 INFO Skipped (financial_tips): Cambodia detains North Korean on $1.2 billion cryptocurrency fraud charges
+2027-01-01 09:10:11,015 INFO Skipped (crime): Two Arrested, Referred to Prosecutors Over Drug Smuggling, Including 'Cambodian Drug Kingp
+2027-01-01 09:10:11,022 INFO Skipped (crime): "Cambodian Drug Kingpin" and Others Referred to Prosecution; 18 Billion Won Smuggling and 
+2027-01-01 09:10:11,026 INFO Skipped (crime): Two arrested for smuggling 45.85kg of narcotics from Cambodia
+2027-01-01 09:10:11,027 INFO Skipped (financial_tips): Cambodia detains North Korean on $1.2 billion cryptocurrency fraud charges
+2027-01-01 09:10:11,033 INFO Skipped (financial_tips): Cambodia crypto fraud case: what the $1.21B counts
+2027-01-01 09:10:11,038 INFO Skipped (financial_tips): $1.2B in Bitcoin transactions uncovered as Cambodia charges North Korean
+2027-01-01 09:10:11,043 INFO Skipped (financial_tips): North Korean Man Arrested in Cambodia Over Alleged $1.21 Billion Crypto Scam
+2027-01-01 09:10:11,051 INFO Skipped (financial_tips): Cambodia charges North Korean national in fraud probe that uncovered $1.2 billion in Bitco
+2027-01-01 09:10:11,054 INFO Skipped (financial_tips): Cambodia charges North Korean over $1.2 billion crypto fraud
+2027-01-01 09:10:11,057 INFO Skipped (financial_tips): Cambodia Arrests North Korean National Over $1.2bn Cryptocurrency Money Laundering and Onl
+2027-01-01 09:10:11,060 INFO Skipped (financial_tips): Cambodia detains North Korean on $1.5b cryptocurrency fraud charges, Asia News
+2027-01-01 09:10:11,066 INFO Skipped (financial_tips): Cambodia detains suspect in fraud case linked to $1.2 billion in bitcoin transfers
+2027-01-01 09:10:11,075 INFO Skipped (financial_tips): Cambodia detains North Korean on $1.2 billion cryptocurrency fraud charges
+2027-01-01 09:10:11,078 INFO Skipped (sport): Cambodia Explores Golf Tourism Talks With Guangxi, Eyeing a Potential 2027 Tournament
+2027-01-01 09:10:11,081 INFO Skipped (financial_tips): Cambodia Traces US$1.21B in Bitcoin Transfers in Fraud Probe
+2027-01-01 09:10:11,082 INFO Skipped (financial_tips): North Korean Charged in Cambodia Over $1.2B Bitcoin Scam
+2027-01-01 09:10:11,084 INFO Skipped (crime): Arrest in Cambodia Tied to $1.21B in Bitcoin Transactions: What Is the Suspect Accused Of?
+2027-01-01 09:10:11,104 INFO Skipped (sport): Siem Reap FC women pause 2027 league bid
+2027-01-01 09:10:11,107 INFO Skipped (sport): NOCC charts bold road to Olympics and Asian Youth Games
+2027-01-01 09:10:11,109 INFO Skipped (crime): Nearly Two Tonnes of Drugs Seized in Three Cases at Cambodia–Laos Border
+2027-01-01 09:10:11,117 INFO Skipped (outside_region): 7 Budget-Friendly International Destinations To Visit From Delhi In January 2027
+2027-01-01 09:10:11,128 INFO Skipped (outside_region): Uber data reveals India’s evolving road travel preferences
+2027-01-01 09:10:11,143 INFO Skipped (financial_tips): Cambodia detains North Korean on $1.2 billion cryptocurrency fraud charges
+2027-01-01 09:10:11,148 INFO Skipped (financial_tips): Cambodia Detains North Korean in $1.2 Billion Crypto Fraud Case
+2027-01-01 09:10:11,150 INFO Skipped (financial_tips): Cambodia detains North Korean man over fraud, money laundering charges linked to $1.2 bill
+2027-01-01 09:10:11,152 INFO Skipped (financial_tips): Cambodia Holds North Korean in $1.21B Bitcoin Fraud Probe
+2027-01-01 09:10:11,155 INFO Skipped (financial_tips): Cambodia Detains North Korean National Over Alleged $1.2 Billion Crypto Fraud
+2027-01-01 09:10:11,157 INFO Skipped (financial_tips): Cambodia Holds North Korean in Crypto Fraud Case Tied to Scams on Americans
+2027-01-01 09:10:11,162 INFO Skipped (financial_tips): Cambodia charges North Korean in $1.2B Bitcoin case amid scam crackdown doubts
+2027-01-01 09:10:11,163 INFO Skipped (financial_tips): Cambodia detains North Korean man on fraud and laundering charges tied to 1,154 crypto tra
+2027-01-01 09:10:11,165 INFO Skipped (financial_tips): Cambodia Detains North Korean Crypto Suspect Over $1.2 Billion in Bitcoin Transfers
+2027-01-01 09:10:11,167 INFO Skipped (financial_tips): Cambodia charges North Korean over $1.2 billion crypto fraud
+2027-01-01 09:10:11,170 INFO Skipped (financial_tips): Cambodian court links North Korean fraud suspect to $1.21 billion in bitcoin transfers
+2027-01-01 09:10:11,173 INFO Skipped (financial_tips): Cambodia detains North Korean on $1.2 billion cryptocurrency fraud charges
+2027-01-01 09:10:11,175 INFO Skipped (financial_tips): North Korean Man Arrested in Cambodia Over Alleged $1.21 Billion Crypto Scam
+2027-01-01 09:10:11,176 INFO Skipped (crime): Cambodia arrests North Korean man in $1.2 billion crypto money-laundering case
+2027-01-01 09:10:11,180 INFO Skipped (financial_tips): Phnom Penh Court Links North Korean Scam Suspect to $1.2B in Bitcoin Transactions
+2027-01-01 09:10:11,183 INFO Skipped (financial_tips): Online Scam Suspect in $1.2B Bitcoin Deals Turns Out to Be North Korean National
+2027-01-01 09:10:11,185 INFO Skipped (financial_tips): Cambodia charges North Korean over online fraud, $1.2 billion in crypto transactions
+2027-01-01 09:10:11,187 INFO Skipped (financial_tips): North Korean man detained in Cambodia over suspected US$1.2 billion cryptocurrency fraud
+2027-01-01 09:10:11,190 INFO Skipped (financial_tips): North Korean citizen detained in Cambodia in $1.2 billion crypto fraud case — Channel News
+2027-01-01 09:10:11,192 INFO Skipped (financial_tips): Cambodia charges North Korean in $1.2bn Bitcoin case
+2027-01-01 09:10:11,194 INFO Skipped (financial_tips): “1.6 Trillion Won in Bitcoin Transactions”: 25-Year-Old North Korean Man Detained in Cambo
+2027-01-01 09:10:11,196 INFO Skipped (outside_region): Pakistan-Bangladesh link in Ahmedabad digital arrest case: ₹100 crore cyber fraud network 
+2027-01-01 09:10:11,199 INFO Skipped (financial_tips): Cambodia detains North Korean man over $1.2 billion crypto fraud
+2027-01-01 09:10:11,204 INFO Skipped (financial_tips): Cambodia Detains North Korean in Fraud Case Linked to $1.21 Billion in Bitcoin Trades
+2027-01-01 09:10:11,206 INFO Skipped (financial_tips): Cambodia Detains North Korean Man Over $1.2 Billion Crypto Scam
+2027-01-01 09:10:11,208 INFO Skipped (financial_tips): Cambodian Court Details $1.2 Billion in Bitcoin Transfers in Fraud Case
+2027-01-01 09:10:11,209 INFO Skipped (financial_tips): Cambodian Court Orders Detention in $1.21 Billion Bitcoin Case
+2027-01-01 09:10:11,211 INFO Skipped (outside_region): Calcutta High Court Upholds Life Sentence In Rs 1 Crore Digital Arrest Scam
+2027-01-01 09:10:11,213 INFO Skipped (outside_region): Mumbai Police Raises Cyber Fraud Investigation Threshold To Rs 1 Crore
+2027-01-01 09:10:11,249 INFO Skipped (crime): More than 60 feared killed in Indian Kashmir avalanche
+2027-01-01 09:10:11,255 INFO Skipped (celebrity): Phnom Penh holds concerts and fireworks at five major locations for New Year countdown
+2027-01-01 09:10:11,265 INFO Skipped (party_politics): Kuy community disavows Boh villagers’ land protest
+2027-01-01 09:10:11,285 INFO Skipped (outside_region): India-backed restoration brings Ta Prohm’s southern gate back to life
+2027-01-01 09:10:11,301 INFO Skipped (crime): Speed cause of most road accidents as 159 people killed in December
+2027-01-01 09:10:11,311 INFO Skipped (sport): Man United Wins Again, Arsenal Extends Lead at Top of the Premier League, Liverpool Victor
+2027-01-01 09:10:11,357 INFO Skipped (outside_region): Selective Regionalism: Deficits, Investment, and India’s Evolving Indo-Pacific Trade Agree
+2027-01-01 09:10:11,369 INFO Skipped (outside_region): Evaluating India’s Trade Agreements Under a Common Framework: Lessons from Old and New Tra
+2027-01-01 09:10:11,386 INFO Skipped (outside_region): India pushes rupee-based trade settlements to help countries facing hard currency shortage
+2027-01-01 09:10:11,394 INFO Skipped (outside_region): US-India trade deal could be signed in 3-4 months, says US official
+2027-01-01 09:10:11,519 INFO Skipped (financial_tips): Vietnam to launch first cryptocurrency exchange next week to develop digital asset market
+2027-01-01 09:10:11,690 INFO Skipped (crime): Digital bank robbery in Singapore! 138 customers' accounts were emptied
+2027-01-01 09:10:11,750 INFO Skipped (outside_region): Arunachal now China's 'core interest': What it means for India
+2027-01-01 09:10:11,763 INFO Skipped (outside_region): Mumbai Crime Branch Likely To Initiate LOC Process Against 4 Singapore Nationals In Allege
+2027-01-01 09:10:11,766 INFO Skipped (outside_region): China Plus One: India's Manufacturing Prowess No Longer in Contention
+2027-01-01 09:10:11,806 INFO Skipped (financial_tips): Cambodia charges North Korean over online fraud, US$1.bil in crypto transactions
+2027-01-01 09:10:11,824 INFO Skipped (financial_tips): Vietnam adds cryptoassets to international investment statistics from Jan 1
+2027-01-01 09:10:11,833 INFO Skipped (outside_region): India-backed restoration brings Ta Prohm’s southern gate back to life
+2027-01-01 09:10:11,841 INFO Skipped (financial_tips): North Korean man detained over billion-dollar crypto scams
+2027-01-01 09:10:11,850 INFO Skipped (sport): Golf tourism and local cuisine among S'wak's areas of interest, says state minister
+2027-01-01 09:10:11,953 INFO Skipped (outside_region): Struggling Indian airline SpiceJet extends flight suspension
+2027-01-01 09:10:11,958 INFO Skipped (sport): Brunei badminton players win five medals in Manila
+2027-01-01 09:10:12,041 INFO Skipped (outside_region): Japan’s Sumitomo Mitsui to take control of India’s Yes Bank in USD5.7B deal
+2027-01-01 09:10:12,052 INFO Skipped (crime): Man charged with murder after blast flattens building
+2027-01-01 09:10:12,076 INFO Skipped (party_politics): Anti-coup protests in Sudan amid turmoil after PM resigns
+2027-01-01 09:10:12,083 INFO Skipped (crime): Bangladesh arrests ex-cricket captain for attack on police
+2027-01-01 09:10:12,106 INFO Skipped (sport): China’s Winter Olympics town draws Southeast Asian visitors to chase snow
+2027-01-01 09:10:12,110 INFO Skipped (outside_region): Air India seems to drop in-flight streaming; A320neos have no TVs
+2027-01-01 09:10:12,119 INFO Skipped (celebrity): A Class Apart; BTS Draws 4.83 Million Concertgoers on World Tour This Year
+2027-01-01 09:10:12,156 INFO Skipped (outside_region): Pricing, AMR & Ethics in India's Medical Value Travel
+2027-01-01 09:10:12,161 INFO Skipped (celebrity): BTS Draws 92,000 Fans to 'ARIRANG' Show in Kuala Lumpur, Wrapping Up the Year with 4.83 Mi
+2027-01-01 09:10:12,168 INFO Skipped (outside_region): Air India to Continue 1,200+ International Flights Monthly Through August 2026
+2027-01-01 09:10:12,266 INFO Skipped (outside_region): At least 65 dead in avalanche in Indian Kashmir amid worst snowfall in decades
+2027-01-01 09:10:12,267 INFO Skipped (financial_tips): Cambodia detains North Korean on US$1.2 billion cryptocurrency fraud charges
+2027-01-01 09:10:12,281 INFO Skipped (party_politics): Malaysia’s UMNO defers decision on Cabinet positions offered by PM Anwar to Jan 9
+2027-01-01 09:10:12,298 INFO Skipped (outside_region): India delays UPI market-share cap, easing path for PhonePe, Google Pay
+2027-01-01 09:10:12,358 INFO Skipped (outside_region): At least 65 dead as avalanche buries village in Indian Kashmir
+2027-01-01 09:10:12,405 INFO Skipped (crime): New Year road accidents claim 109 lives so far
+2027-01-01 09:10:12,420 INFO Skipped (party_politics): Senate case 'threatens' ruling party
+2027-01-01 09:10:12,447 INFO Skipped (crime): US sanctions on ICC a big worry for PH drug war victims
+2027-01-01 09:10:12,459 INFO Skipped (crime): New Year tour bus crash in Turkey kills 23
+2027-01-01 09:10:12,490 INFO Skipped (party_politics): South Korean voting-systems exporter probed over election woes
+2027-01-01 09:10:12,493 INFO Skipped (betting): Macau gambling hub records slowest post-Covid growth
+2027-01-01 09:10:12,501 INFO Skipped (crime): Four, including two children, killed in Yong Peng crash in Johor
+2027-01-01 09:10:12,514 INFO Skipped (party_politics): Will Anwar be forced to call an early election?
+2027-01-01 09:10:12,516 INFO Skipped (crime): Pakistan military says 18 soldiers killed in clashes with militants in south-west
+2027-01-01 09:10:12,519 INFO Skipped (outside_region): Israel aims to revive India-Middle East-Europe economic corridor plan
+2027-01-01 09:10:12,524 INFO Skipped (party_politics): All UMNO ministers to resume duties except chairman Zahid: Anwar
+2027-01-01 09:10:12,539 INFO Skipped (outside_region): Dozens feared buried under avalanche in Indian Kashmir, official says
+2027-01-01 09:10:12,548 INFO Skipped (financial_tips): Cambodia detains North Korean on US$1.2 billion cryptocurrency fraud charges
+2027-01-01 09:10:12,554 INFO Skipped (party_politics): Malaysia's UMNO delays decision on remaining in government to January
+2027-01-01 09:10:12,565 INFO Skipped (party_politics): UMNO kicks decision to return to Anwar’s Cabinet to Jan 9
+2027-01-01 09:10:12,596 INFO Skipped (outside_region): Japan’s SMBC set to invest up to $7.4b in India’s Yes Bank in record cross-border deal
+2027-01-01 09:10:12,756 INFO Skipped (party_politics): សម្ដេចតេជោ ហ៊ុន សែន ប្រធានគណបក្សប្រជាជនកម្ពុជាសូមក្រាបបង្គំទូលថ្វាយព្រះពរ ព្រះករុណាជាអម្ចា
+2027-01-01 09:10:12,760 INFO Skipped (celebrity): ចម្រៀងបទ៖ ស្ពានឆ្លងទន្លេ មរតកតេជោធិបតី(ខេត្តក្រចេះ)
+2027-01-01 09:10:12,789 INFO Skipped (crime): ឆ្នាំ២០២៦៖ មនុស្ស ១ ៦៤៦នាក់ស្លាប់ដោយគ្រោះថ្នាក់ចរាចរណ៍ កើន១២ភាគរយ​ ធៀបនឹងឆ្នាំ២០២៥
+2027-01-01 09:10:12,818 INFO Skipped (sport): Messi ឈរកំពូលតារាង ខណៈ Marquinhos, Dani Alves និងវីរបុរសបាល់ទាត់អេហ្ស៊ីប ស្ថិតក្នុងចំណោមកី
+2027-01-01 09:10:12,824 INFO Skipped (sport): វត្តមាន​កីឡាករ​គុន​ខ្មែរ​​ លន បញ្ញា ជា​ផ្នែក​មួយ​ជួយ​​ធ្វើ​ឲ្យស្ថាប័ន​ K-1 ទទួល​បាន​ជោគជ័យ
+2027-01-01 09:10:12,835 INFO Skipped (sport): ភាពខ្លាំង ៦ យ៉ាង ធ្វើឲ្យ Ran Takahashi ស្ថិតនៅលេខ ៤ ជាកំពូលកីឡាករបាល់ទះក្នុងលោក ប្រចាំឆ្នា
+2027-01-01 09:10:12,880 INFO Skipped (crime): អ៊ីរ៉ង់ ចោទប្រកាន់អាម៉េរិកថា ការវាយប្រហារលើគុយបា ជាភស្តុតាងថ្មីនៃការរំលោភបំពានច្បាប់អន្តរជ
+2027-01-01 09:10:12,906 INFO Skipped (crime): Speeding leading cause of crashes in December
+2027-01-01 09:10:13,011 INFO Skipped (sport): 🏆 🇰🇭 អបអរសាទរ ក្លិបបាល់ទាត់ អឹម អូ អាយ កំពង់ដេវ៉ា ឡើងទៅកាន់វគ្គ ១/៤ ផ្តាច់ព្រ័ត្រ (៨ ក្រុម
+2027-01-01 09:10:13,013 INFO Skipped (sport): 🏆 🇰🇭 អបអរសាទរ ក្លិបបាល់ទាត់ ណាហ្គាវើលដ៍ ឡើងទៅកាន់វគ្គ ១/៤ ផ្តាច់ព្រ័ត្រ (៨ ក្រុមចុងក្រោយ) 
+2027-01-01 09:10:13,015 INFO Skipped (sport): 🏆 🇰🇭 អបអរសាទរ ក្លិបបាល់ទាត់ វិសាខា ឡើងទៅកាន់វគ្គ ១/៤ ផ្តាច់ព្រ័ត្រ (៨ ក្រុមចុងក្រោយ) នៃពាន
+2027-01-01 09:10:13,022 INFO Skipped (crime): Speed cause of most road accidents as 159 people killed in December
+2027-01-01 09:10:13,024 INFO Skipped (financial_tips): Cambodia charges North Korean over online fraud, $1.2 billion in crypto transactions
+2027-01-01 09:10:13,032 INFO Skipped (outside_region): India-backed restoration brings Ta Prohm’s southern gate back to life
+2027-01-01 09:10:13,120 INFO Skipped (party_politics): សម្ដេចអគ្គមហាសេនាបតីតេជោ ហ៊ុន សែន ប្រធានគណបក្សប្រជាជនកម្ពុជាសូមក្រាបបង្គំទូលថ្វាយ សារលិខិត
+2027-01-01 09:10:13,230 INFO Skipped (sport): គុនខ្មែរអន្តរជាតិបង្ហាញពីស្មារតីស្រឡាញ់សន្តិភាព-លើកកម្ពស់មរតកវប្បធម៌ជាតិ | Flash News (30-
+2027-01-01 09:10:13,239 INFO Skipped (sport): ព្រឹត្តិការប្រដាល់អន្តរជាតិសង្វៀន KRUD KUN KHMER អបអរសាទរ ឆ្លងឆ្នាំសកល មុខសាលាខេត្តត្បូងឃ្
+2027-01-01 09:10:13,240 INFO Skipped (sport): ព្រឹត្តិការប្រដាល់អន្តរជាតិសង្វៀន KRUD KUN KHMER អបអរសាទរ ឆ្លងឆ្នាំសកល មុខសាលាខេត្តត្បូងឃ្
+2027-01-01 09:12:25,324 ERROR Google refuses the AI: HTTP 402. No summaries until this is solved.
+2027-01-01 09:12:25,324 WARNING Flex call failed (HTTP 402): using the normal mode
+2027-01-01 09:12:25,325 WARNING Gemini gemini-3.6-flash failed for 6a62db5702: HTTP Error 402: not asked again in this run
+2027-01-01 09:12:25,325 WARNING Flex call failed (HTTP 402): using the normal mode for the next 120 s
+2027-01-01 09:12:25,325 WARNING Gemini gemini-3.8-flash failed for 6a62db5702: HTTP Error 402: not asked again in this run
+2027-01-01 09:12:25,326 WARNING Gemini gemini-3.6-flash failed for ae2a0e007e: HTTP Error 402: not asked again in this run
+2027-01-01 09:12:25,326 WARNING Gemini gemini-3.8-flash failed for ae2a0e007e: HTTP Error 402: not asked again in this run
+2027-01-01 09:12:25,326 WARNING Gemini gemini-3.6-flash failed for 5a1f443c6c: HTTP Error 402: not asked again in this run
+2027-01-01 09:12:25,327 WARNING Gemini gemini-3.8-flash failed for 5a1f443c6c: HTTP Error 402: not asked again in this run
+2027-01-01 09:12:25,327 WARNING Gemini gemini-3.6-flash failed for a5a5ad5e5e: HTTP Error 402: not asked again in this run
+2027-01-01 09:12:25,327 WARNING Gemini gemini-3.8-flash failed for a5a5ad5e5e: HTTP Error 402: not asked again in this run
+2027-01-01 09:12:25,328 WARNING Gemini gemini-3.6-flash failed for fceb64505a: HTTP Error 402: not asked again in this run
+2027-01-01 09:12:25,328 WARNING Gemini gemini-3.8-flash failed for fceb64505a: HTTP Error 402: not asked again in this run
+2027-01-01 09:12:25,328 WARNING Gemini gemini-3.6-flash failed for 4d023717a8: HTTP Error 402: not asked again in this run
+2027-01-01 09:12:25,328 WARNING Gemini gemini-3.8-flash failed for 4d023717a8: HTTP Error 402: not asked again in this run
+2027-01-01 09:12:25,329 WARNING Gemini gemini-3.6-flash failed for 43ec0c255f: HTTP Error 402: not asked again in this run
+2027-01-01 09:12:25,329 WARNING Gemini gemini-3.8-flash failed for 43ec0c255f: HTTP Error 402: not asked again in this run
+2027-01-01 09:12:25,329 WARNING Gemini gemini-3.6-flash failed for 536e2e7d76: HTTP Error 402: not asked again in this run
+2027-01-01 09:12:25,330 WARNING Gemini gemini-3.8-flash failed for 536e2e7d76: HTTP Error 402: not asked again in this run
+2027-01-01 09:12:25,330 WARNING Gemini gemini-3.6-flash failed for 371263533e: HTTP Error 402: not asked again in this run
+2027-01-01 09:12:25,330 WARNING Gemini gemini-3.8-flash failed for 371263533e: HTTP Error 402: not asked again in this run
+2027-01-01 09:12:25,331 WARNING Gemini gemini-3.6-flash failed for aafab11f02: HTTP Error 402: not asked again in this run
+2027-01-01 09:12:25,331 WARNING Gemini gemini-3.8-flash failed for aafab11f02: HTTP Error 402: not asked again in this run
+2027-01-01 09:12:25,331 INFO AI summaries written and checked: 0
+2027-01-01 09:12:27,261 WARNING Duplicate check failed (gemini-3.6-flash): HTTP Error 402: not asked again in this run
+2027-01-01 09:12:27,261 WARNING Duplicate check failed (gemini-3.8-flash): HTTP Error 402: not asked again in this run
+2027-01-01 09:12:27,319 INFO Place photos added: 0
+2027-01-01 09:12:27,531 INFO 
+🔴 ព័ត៌មានថ្មីឈប់ផ្សាយ៖ ឥណទាន Gemini (Google AI) អស់ហើយ។ សូមបញ្ចូលប្រាក់៖ https://ai.studio/projects
+🔴 NEWS HAS STOPPED: the prepaid Gemini credit is used up. Buy credits (and turn on auto-reload) at the link above. The next run then publishes again by itself.
+
+ℹ️ No new stories this run
 
 📰 KHMER-ASIAN NEWS · TALKING POINTS
 
@@ -278,12 +266,12 @@
 🇬🇧 English
 
 4. Noida Airport Eyes Middle East and Southeast Asia for International Flights
-   6 outlet(s), +1 since last scan · Economy · Travel SEA · ASEAN
+   6 outlet(s) · Economy · Travel SEA · ASEAN
    The 420.in, Aviation A2Z, https://safariindia.com/, Urban Acres, NewsBytes, Livemint
 
 5. Singapore’s economy beats expectations for third year, says PM Wong; Budget 2027 to give more support to households
-   5 outlet(s), +1 since last scan · Economy · Singapore
-   The Online Citizen, https://www.tabla.com.sg/, Goody Feed, The Straits Times, 联合早报
+   6 outlet(s), +1 since last scan · Economy · Invest & trade · Singapore
+   The Online Citizen, https://www.tabla.com.sg/, Goody Feed, The Straits Times, 联合早报, AsiaOne.com
 
 6. Authentication Flaws and 2FA Bypass Hit Maybank Singapore: Inside the MAS & CSA Investigation + Video
    4 outlet(s) · Invest & trade · Economy · Singapore
@@ -294,24 +282,25 @@
    BTV, Cambodianess, 联合日报
    📷 https://t.me/BTVNEWSGlobal/10247
 
-8. Award-winning Rohingya film brings plight of refugee children to Phnom Penh
-   2 outlet(s) · People & positive · Cambodia, Malaysia
+8. Before Angkor, there was Isanapura: Sambor Prei Kuk bears witness to an ancient capital
+   2 outlet(s) · Travel SEA · Cambodia
    The Star, Phnom Penh Post
-   📷 https://t.me/thephnompenhpost/35476
+   📷 https://t.me/thephnompenhpost/35472
 
 Full list with links: data/radar.md in the repository.
 
-🤖 AI summaries this run: 0 published after the checks, 10 kept headline-only
-❌ CDL launches luxury apartments in Shanghai’s Xintiandi at average $4,0 — headline only: the AI did not answer
+🤖 AI summaries this run: 0 published after the checks, 11 kept headline-only
+❌ Police identify Kelantan housing project linked to suspected gold inve — headline only: the AI did not answer
+❌ Unique Bruneian communication culture highlighted at public speaking w — headline only: the AI did not answer
 ❌ ក្រសួងពាណិជ្ជកម្ម ជូនដំណឹងពីតម្លៃប្រេងឥន្ធនៈនៅតាមស្ថានីយចាប់ពីថ្ងៃទី១  — headline only: the AI did not answer
-❌ Column: Five years on, RCEP delivers tangible dividends amid global tr — headline only: the AI did not answer
-❌ Malaysia rings in 2027 with gifts for arriving tourists — headline only: the AI did not answer
+❌ DA hikes imported rice tariff to 20% — headline only: the AI did not answer
+❌ Singapore Economic Outlook 2027 — headline only: the AI did not answer
 ❌ សម្ដេចអគ្គមហាសេនាបតីតេជោ ហ៊ុន សែន សារលិខិតជូនពរជូនសម្តេចមហាបវរធិបតី ហ៊ — headline only: the AI did not answer
-❌ Trump signs legislation to ban Chinese cars through at least 2042 — headline only: the AI did not answer
+❌ CDL launches luxury apartments in Shanghai’s Xintiandi at average $4,0 — headline only: the AI did not answer
 ❌ NORTH KOREAN NATIONAL CHARGED IN ONLINE SCAM AND MONEY LAUNDERING CASE — headline only: the AI did not answer
-❌ Anutin’s 2027 agenda pledges stability and growth — headline only: the AI did not answer
+❌ Column: Five years on, RCEP delivers tangible dividends amid global tr — headline only: the AI did not answer
 ❌ Authentication Flaws and 2FA Bypass Hit Maybank Singapore: Inside the  — headline only: the AI did not answer
-🚫 Not published (no checked summary): 9
+🚫 Not published (no checked summary): 10
 
 ⚑ Reported by readers (hidden summaries wait for you in Review):
 - 764e6ac9b1: 0 report(s), removed
