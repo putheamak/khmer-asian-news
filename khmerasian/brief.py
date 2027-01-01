@@ -297,12 +297,14 @@ def blocked_line() -> str:
 # key (a Google project without billing), so it can cost nothing. Google counts each model apart: about 20 calls a day on each good model and 500 on
 # each light one, 5 and 15 a minute; the day starts again at midnight in California (15:00 in Cambodia). So: one good model writes, the OTHER one
 # checks, the light ones do the small jobs (repeats, photos, cutting). A model whose day is used up rests until the run ends. Same rules for publishing.
-FREE = {"on": False, "good": [], "light": [], "gap": {}, "last": {}, "dry": {}}
+FREE = {"on": False, "good": [], "light": [], "gap": {}, "last": {}, "dry": {}, "slow": {}, "until": 0.0, "timeout": 75}
 
 
 def set_free(bc: dict) -> None:
     f = bc.get("free") or {}
-    FREE.update(on=f.get("enabled") is True, good=[bc.get("model", "gemini-3.6-flash")] + list(bc.get("fallback_models", ["gemini-3.8-flash"])),
+    if not FREE["until"]:                            # the clock of the run starts once
+        FREE["until"] = time.monotonic() + 60 * f.get("max_minutes", 25)
+    FREE.update(on=f.get("enabled") is True, timeout=f.get("timeout_seconds", 75), good=[bc.get("model", "gemini-3.6-flash")] + list(bc.get("fallback_models", ["gemini-3.8-flash"])),
                 light=list(f.get("light_models") or []), gap={"good": f.get("good_gap_seconds", 13), "light": f.get("light_gap_seconds", 5)})
 
 
@@ -329,7 +331,9 @@ def _free_send(send, model: str, light: bool, body: dict) -> dict:
             time.sleep(wait)
         FREE["last"][model] = time.monotonic()
         try:
-            return send(body, 120)
+            d = send(body, FREE["timeout"])
+            FREE["slow"].pop(model, None)
+            return d
         except urllib.error.HTTPError as e:
             if e.code not in (429, 500, 503):
                 raise
@@ -341,10 +345,17 @@ def _free_send(send, model: str, light: bool, body: dict) -> dict:
                 FREE["dry"][model] = 1
                 log.warning("Free model %s: today's number is used up", model)
                 raise
-            if not again:
+            if e.code != 429:                        # busy: this model rests 30 s, the caller goes to the other one at once (1 Jan: waiting cost 20 minutes)
+                FREE["last"][model] = time.monotonic() + 30
                 raise
             log.info("Free model %s busy (HTTP %s): once more in 40 s", model, e.code)
             time.sleep(40)
+        except (OSError, http.client.HTTPException):     # free calls can hang for minutes (26 Dec): two in a row and the model rests for this run
+            FREE["slow"][model] = FREE["slow"].get(model, 0) + 1
+            log.warning("Free model %s gave no answer in %s s", model, FREE["timeout"])
+            if FREE["slow"][model] >= 2:
+                FREE["dry"][model] = 1
+            raise
     raise RuntimeError("not reached")
 
 
@@ -353,7 +364,7 @@ def free_line() -> str:
     if not FREE["on"]:
         return ""
     return "\n   🆓 Free mode: $0. Calls by model: " + (" · ".join(f"{m.replace('gemini-', '')} {n}" for m, n in (USAGE.get("models") or {}).items()) or "none") + (
-        f"\n   Used up for today (again from 15:00): {', '.join(FREE['dry'])}" if FREE["dry"] else "")
+        f"\n   Used up (again from 15:00) or too slow: {', '.join(FREE['dry'])}" if FREE["dry"] else "")
 
 
 def _post(model: str, key: str, prompt: str, task: str = "write", light: bool = False, level: str | None = None) -> dict:
@@ -617,7 +628,16 @@ def trim(model: str, key: str, items: str, out: dict, probs: list[str], least: i
 
 def ai_check(model: str, key: str, items: str, brief: dict, names: str) -> list[str]:
     summary = "\n".join(f"{k}: {brief[k]}" for k in ("title_km", "title_en", "brief_km", "brief_en", "background_km", "background_en") if brief.get(k))
-    out = _post(checker(model), key, CHECK.format(items=items, summary=summary, names=names), task="check", level=THINK["check"])
+    first, out = checker(model), None
+    for m in dict.fromkeys([first] + ([x for x in FREE["good"] if x not in FREE["dry"]] if FREE["on"] else [])):
+        try:
+            out = _post(m, key, CHECK.format(items=items, summary=summary, names=names), task="check", level=THINK["check"])
+            break
+        except Exception:  # noqa: BLE001
+            if not FREE["on"]:
+                raise
+    if out is None:
+        raise RuntimeError("no free model could check")      # no check = no publish
     probs = [str(p) for p in (out.get("problems") or []) if str(p).strip()]
     if out.get("ok") is not True and not probs:
         probs = ["the checker did not confirm the summary"]
@@ -822,8 +842,8 @@ def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> in
             if not any("budget" in x for x in report):
                 report.append(f"💰 Daily AI budget (${daily_budget(cfg):.2f} up to this run) reached: no more summaries in this run")
             break
-        if FREE["on"] and all(m in FREE["dry"] for m in FREE["good"]):
-            report.append("🆓 Today's free number of AI calls is used up: no more summaries in this run")
+        if FREE["on"] and (all(m in FREE["dry"] for m in FREE["good"]) or time.monotonic() > FREE["until"]):
+            report.append("🆓 The free AI calls or the time of this run are used up: no more summaries in this run")
             break
         items = "\n".join(f"- {r['source']}: {r['title']}" + (f" | {r.get('summary') or r.get('snip')}" if r.get("summary") or r.get("snip") else "")
                           for r in s["refs"])
@@ -832,11 +852,13 @@ def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> in
         for attempt in (1, 2):
             prompt = PROMPT.format(n=len(s["refs"]), items=items, names=nb, fix=fix)
             out = model_used = None
-            for model in models:
+            for model in models * (2 if FREE["on"] else 1):
                 try:
                     out = _call(model, key, prompt)
                 except Exception as e:  # noqa: BLE001
                     log.warning("Gemini %s failed for %s: %s", model, s["key"], e)
+                    if FREE["on"] and time.monotonic() > FREE["until"]:
+                        break
                     continue
                 if out:
                     model_used = model

@@ -14,7 +14,7 @@ from khmerasian.common import load_config
 @pytest.fixture
 def free(monkeypatch):
     monkeypatch.setattr(brief.time, "sleep", lambda s: None)
-    for k, v in {"on": True, "good": ["good-1", "good-2"], "light": ["light-1", "light-2"], "gap": {"good": 0, "light": 0}, "last": {}, "dry": {}}.items():
+    for k, v in {"on": True, "good": ["good-1", "good-2"], "light": ["light-1", "light-2"], "gap": {"good": 0, "light": 0}, "last": {}, "dry": {}, "slow": {}, "until": 9e9, "timeout": 75}.items():
         monkeypatch.setitem(brief.FREE, k, v)
     monkeypatch.setitem(brief.BLOCKED, "code", 0)
     monkeypatch.setattr(brief, "USAGE", {"calls": 0, "in": 0, "out": 0, "tasks": {}})
@@ -63,6 +63,34 @@ def test_only_too_fast_is_asked_once_more(free, monkeypatch):
     with pytest.raises(urllib.error.HTTPError):
         brief._post("good-1", "k", "x")
     assert len(asked) == 2
+
+
+def test_busy_checker_the_other_one_checks_at_once(free, monkeypatch):
+    asked = []
+
+    def post(m, *a, **k):
+        asked.append(m)
+        if m == "good-2":
+            raise urllib.error.HTTPError("u", 503, "busy", None, None)
+        return {"ok": True}
+    monkeypatch.setattr(brief, "_post", post)
+    assert brief.ai_check("good-1", "k", "x", {"title_km": "a"}, "") == [] and asked == ["good-2", "good-1"]
+    monkeypatch.setattr(brief, "_post", lambda *a, **k: (_ for _ in ()).throw(TimeoutError()))
+    with pytest.raises(RuntimeError):
+        brief.ai_check("good-1", "k", "x", {"title_km": "a"}, "")
+
+
+def test_a_model_that_hangs_twice_rests(free, monkeypatch):
+    n = []
+
+    def hang(req, timeout=0):
+        n.append(timeout)
+        raise TimeoutError("timed out")
+    monkeypatch.setattr(urllib.request, "urlopen", hang)
+    for _ in range(3):
+        with pytest.raises(Exception):
+            brief._post("good-1", "k", "x")
+    assert n == [75, 75] and "good-1" in free["dry"]
 
 
 def test_the_radar_cannot_reach_the_paid_key():
