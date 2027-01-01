@@ -1,0 +1,23 @@
+name: Song chart now (read only)
+# 1 Jan 2027: prints YouTube's music chart in Cambodia with fresh numbers. Changes nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "YouTube ids to describe, space between (optional)"
+        required: false
+        default: ""
+permissions:
+  contents: read
+jobs:
+  chart:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -q -r requirements.txt
+      - env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          VIDEO: ${{ inputs.video }}
+        run: python tools/song_chart.py $VIDEO
