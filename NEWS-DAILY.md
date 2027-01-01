@@ -20,7 +20,7 @@ Nobody watches this run: ask nothing. Never use a paid AI or a paid key. No suba
 7. Read every story once more against its pages, word by word, as a stranger: numbers, dates, who did it, Khmer = English. Doubt = take it out.
 8. `python -m pytest -q`, commit only `data/hand_briefs.json`, `git pull --rebase`, push to main (never force).
 9. Publish: `gh api -X POST repos/putheamak/khmer-asian-news/actions/workflows/radar.yml/dispatches -f ref=main -f "inputs[hand]=true"`. Do not do this between 5 minutes before and 20 minutes after 06:47, 14:47 and 18:47. It adds photos and share cards and updates the site (some minutes).
-10. Prove it: wait for the run and for "Site to Cloudflare Pages (taprom.com)", `git pull`, look for the keys with `"ai": "claude"` in docs/radar.json, and run `bash tools/run.sh domain-check.yml` (line `Z RADAR`). Not proven = say so.
+10. Prove it: wait for the run and for "Site to Cloudflare Pages (taprom.com)", `git pull`, look for the keys with `"ai": "claude"` in docs/radar.json, and run `bash tools/run.sh domain-check.yml` (line `RADAR https://taprom.com`: "by Claude, last 24 h" lists the titles readers really get; read it with `gh run view ID --log | grep RADAR`). Not proven = say so.
 11. Message to Mak (SendUserMessage), plain English, short: how many stories are live, their titles, anything he should look at, anything that failed.
 
 Keys older than 20 days leave data/hand_briefs.json by themselves. Change nothing else in the repository in this run.
