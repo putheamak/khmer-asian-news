@@ -4,12 +4,15 @@ permissions: { contents: read }
 jobs:
   raw:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - if: inputs.models == 'list'
         run: python3 -u tools/free_models.py
         env: { GEMINI_API_KEY: "${{ secrets.GEMINI_FREE_KEY }}" }
-      - if: inputs.models != 'list'
+      - if: startsWith(inputs.models, 'trial')
+        run: pip install -q -r requirements.txt && M="${MODELS#trial }" && WRITERS="${M%%/*}" CHECKERS="${M##*/}" python3 -u tools/free_trial.py
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_FREE_KEY }}", MODELS: "${{ inputs.models }}" }
+      - if: inputs.models != 'list' && !startsWith(inputs.models, 'trial')
         run: node tools/ask_raw.mjs
         env: { GEMINI_API_KEY: "${{ secrets.GEMINI_FREE_KEY }}", MODELS: "${{ inputs.models }}" }

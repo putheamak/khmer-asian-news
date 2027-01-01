@@ -429,7 +429,8 @@ def _post(model: str, key: str, prompt: str, task: str = "write", light: bool = 
             u_["flex_calls"] = u_.get("flex_calls", 0) + 1
             u_["flex_in"] = u_.get("flex_in", 0) + t_in
             u_["flex_out"] = u_.get("flex_out", 0) + t_out
-    return json.loads(d["candidates"][0]["content"]["parts"][0]["text"])
+    parts = [x for x in d["candidates"][0]["content"]["parts"] if x.get("text") and not x.get("thought")]
+    return json.loads(re.sub(r"^```(?:json)?\s*|\s*```$", "", parts[0]["text"].strip()))
 
 
 # Google's "Flex" mode (Mak, 25 Dec): the same model at half price, but slower and sometimes refused. Google never moves a
