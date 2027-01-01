@@ -347,17 +347,19 @@ def chart_name(title: str, cfg: dict) -> str:
     return (m.group(1) if m else t).strip(" .…-")[:70]
 
 
-def trending(cfg: dict, api=None, chart: list | None = None) -> list[dict]:
+def trending(cfg: dict, api=None, chart: list | None = None, songs_only: bool = False) -> list[dict]:
     """27 Dec 14:50 (Mak): trending songs, Khmer and English (YouTube's music chart in Cambodia, 1 API unit) and new videos about Cambodia (travel, food, culture;
-    100 units a search) for his review in «Skills». Never by itself on the site. Left out: remixes, covers, AI songs, long mixes, border/politics/crime."""
+    100 units a search) for his review in «Skills». Never by itself on the site. Left out: remixes, AI songs, long mixes, border/politics/crime.
+    1 Jan 2027 (Mak): covers and Khmer songs with a foreign melody are songs of the chart too (`song_allow`); songs_only = only the chart."""
     api, out = api or yt_api, []
 
     def add(sn, vid, topic, views=0):
         title, desc, ch = (html.unescape(sn.get(k, "")) for k in ("title", "description", "channelTitle"))
         low = f"{title}\n{ch}".lower()
-        if any(has_word(low, w) for w in cfg.get("trend_skip", [])) or skip_reason(title, desc[:300], cfg, None) or any(has_word(low, w) for w in cfg.get("news_words", [])):
+        skip = [w for w in cfg.get("trend_skip", []) if topic != "songs" or w not in cfg.get("song_allow", [])]
+        if any(has_word(low, w) for w in skip) or skip_reason(title, desc[:300], cfg, None) or any(has_word(low, w) for w in cfg.get("news_words", [])):
             return
-        if FOREIGN.search(title) or (topic == "songs" and FOREIGN.search(f"{ch} {desc[:200]}") and not is_khmer(f"{title} {ch} {desc[:500]}")) \
+        if FOREIGN.search(title) and not (topic == "songs" and is_khmer(title)) or (topic == "songs" and FOREIGN.search(f"{ch} {desc[:200]}") and not is_khmer(f"{title} {ch} {desc[:500]}")) \
                 or (topic == "cambodia" and not any(has_word(low, w) for w in cfg.get("cambodia_words", ["cambodia", "កម្ពុជា"]))):
             return
         if any(o["id"] == vid for o in out) or topic != "songs" and sum(o["channel"] == ch for o in out) >= 2:      # at most 2 of one channel a day; songs: the chart as it is
@@ -372,6 +374,8 @@ def trending(cfg: dict, api=None, chart: list | None = None) -> list[dict]:
                 add(it.get("snippet") or {}, it["id"], "songs", int((it.get("statistics") or {}).get("viewCount") or 0))
     except Exception as e:  # noqa: BLE001
         log.warning("Bayon song chart failed: %s", e)
+    if songs_only:
+        return out
     qs, n = cfg.get("cambodia_search", []), int(cfg.get("cambodia_search_max", 2))
     at = _now().toordinal() * n % max(1, len(qs))
     since = (_now() - timedelta(days=int(cfg.get("cambodia_days", 45)))).strftime("%Y-%m-%dT00:00:00Z")
@@ -525,8 +529,13 @@ def run(cfg_all: dict, fetch=None, playable=None, short=None) -> dict:
                 ch = editor_choices()                             # songs and Cambodia videos that nobody showed for 30 days leave the review list
                 if ch is not None:
                     old = (now - timedelta(days=int(cfg.get("trend_days", 30)))).isoformat(timespec="seconds")
-                    for v in [v for v in lib.values() if v.get("found") == "trend" and v.get("added", "") < old and v["id"] not in ch.get("show", [])]:
+                    for v in [v for v in lib.values() if v.get("found") == "trend" and v.get("added", "") < old and v["id"] not in ch.get("show", []) and v["id"] not in cfg.get("chart_show", [])]:
                         lib.pop(v["id"], None)
+        elif cfg.get("trend_songs"):                           # later runs of the day: a song that is new on the chart waits for Mak at once
+            for v in trending(cfg, songs_only=True):
+                if v["id"] not in lib and v["id"] not in cfg.get("hide", []):
+                    lib[v["id"]] = dict(v, tier="B", lang="km" if is_khmer(v["title"]) else "en", priv=True, pl_topic="songs", short=False, added=now.isoformat(timespec="seconds"))
+                    found += 1
         if cfg.get("trend_songs"):
             chart_now(state, lib, now)
         if state.get("searched") != day and cfg.get("skills_search"):
@@ -689,7 +698,7 @@ def write_skills(state: dict, cfg: dict, now: datetime, fields: tuple) -> None:
     for v in sorted([v for v in lib.values() if v.get("priv") and not v.get("course")], key=lambda v: v.get("score", 0), reverse=True):
         if not v.get("secs"):
             continue
-        wait = v.get("found") == "trend" or not (rel and v.get("added", "9") <= rel) and (bool(v.get("found")) or v.get("tier") != "A")
+        wait = v["id"] not in cfg.get("chart_show", []) and (v.get("found") == "trend" or not (rel and v.get("added", "9") <= rel) and (bool(v.get("found")) or v.get("tier") != "A"))
         if v["topic"] == "songs" and v.get("found") == "trend" and v["id"] not in month and v.get("added", "") < month_ago:
             continue                                         # a month without a place in the Cambodia chart: no longer "most listened"
         k = (v["topic"] if v.get("found") else "channels", wait)

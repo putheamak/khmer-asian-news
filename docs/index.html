@@ -1542,6 +1542,12 @@ function sgOut(){const out=[...(LIFE.chart_out||[]),...lfAll().filter(v=>v.topic
  return out.length?t("sgOut").replace("{l}",()=>out.map(v=>"#"+knum(v.rk)+(v.title?" "+v.title.split(/\s*[|\[]/)[0]:"")).join(", ")):""}
 function songsHTML(vs){muLoad(true);const now=vs.filter(v=>v.rk).sort((a,b)=>a.rk-b.rk).map(v=>({...v,no:v.rk})),old=vs.filter(v=>!v.rk).sort((a,b)=>(a.wk||999)-(b.wk||999)||b.published.localeCompare(a.published));
  return lfGroup("songs",t("sgTop"),now,t("sgNote").replace("{t}",sgTime(LIFE.chart_at||LIFE.updated)).replace("{o}",()=>sgOut()),`<p class="sgall"><button class="pbtn" data-song="all">▶ ${esc(t("sgAll"))}</button></p>`)+lfGroup("songs",t("sgOld"),old)}
+/* 1 Jan 2027 22:35 (Mak: "has not yet updated"): a page that stays open reads the small songs.json again (every 5 minutes, on return, on opening the songs) and takes a new chart in */
+let SGT=Date.now(),SGA="";
+async function sgFresh(){if(document.hidden||!MU.asked&&!(view==="bayon"&&BYLF==="songs")||Date.now()-SGT<120000)return;SGT=Date.now();
+ try{const j=await(await fetch("songs.json",{cache:"no-cache"})).json();if(!j.songs||!j.updated||j.updated===(SGA||(LIFE&&LIFE.updated)))return;SGA=j.updated;if(MU.asked)MU.all=j.songs;
+  if(LIFE&&LIFE!=="…"){const n=await(await fetch("bayon-life.json",{cache:"no-cache"})).json();if(n.videos){LIFE={watching:{},...n};if(view==="bayon"&&BYLF==="songs"&&!document.querySelector(".byx"))render()}}muPaint()}catch(e){}}
+setInterval(sgFresh,300000);document.addEventListener("visibilitychange",sgFresh);
 /* the button under a song story: opens the song page (#songs) and tells the song's place at this moment */
 function songGo(p){if(!p.song)return"";try{setTimeout(()=>muLoad(true),0)}catch(e){}return `<a class="sggo" href="#songs" data-sggo><span>🎵 ${esc(t("sgGo"))}<small data-sgnow="${esc(p.song)}">${sgNow(p.song)}</small></span><b aria-hidden="true">›</b></a>`}
 function sgNow(id){try{const v=MU.all.find(x=>x.id===id);return v&&v.rk&&bySeen(v)?esc(`${v.title.replace(/\s*\[.*$/,"")} · ${t("sgNow")} ${knum(v.rk)}`):""}catch(e){return""}}
@@ -1708,7 +1714,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a=cpaste]"
 // play only what is tapped; a Short that scrolls away goes back to its picture (stops the video, saves data)
 document.addEventListener("click",async e=>{const el=e.target.closest("[data-a=bylf],[data-a=byps],[data-a=bycr],[data-a=bysk],[data-a=skopen],[data-a=skplay],[data-a=skback],[data-a=byplay],[data-a=byopen],[data-a=byopen1],[data-a=byxplay],[data-a=byxclose],[data-a=byxdclose],.byx [data-a=reply],[data-a=byset],[data-a=byrev],[data-bymode],[data-bylang],[data-bytop]");if(!el)return;e.stopImmediatePropagation();
  const d=el.dataset;
- if(d.a==="bylf"){BYLF=BYLF===d.k?"":d.k;BYPS=BYSK=BYCR=BYREV=false;SKC=null;render();bySee();return}
+ if(d.a==="bylf"){BYLF=BYLF===d.k?"":d.k;sgFresh();BYPS=BYSK=BYCR=BYREV=false;SKC=null;render();bySee();return}
  if(d.a==="byps"){BYPS=!BYPS;BYSK=BYCR=BYREV=false;BYLF="";SKC=null;render();bySee();return}   // phones: the chosen chip stays in sight
  if(d.a==="bysk"){BYSK=!BYSK;BYCR=BYPS=false;BYLF="";SKC=null;BYREV=false;if(BYSK)loadLife();render();bySee();return}
  if(d.a==="bycr"){BYCR=!BYCR;BYSK=BYPS=false;BYLF="";SKC=null;BYREV=false;if(BYCR)loadCourses();render();bySee();return}

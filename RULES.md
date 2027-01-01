@@ -2112,3 +2112,7 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 
 ### 1 Jan 2027, 22:25 — the song page names the songs that are missing (Mak)
 - Not "covers and foreign songs" in general: the note lists them, «ដូចជា បទចម្រៀង #១ …, #៦ …», and changes by itself with each chart (`chart_out`). A song that Mak hid or has not checked yet is listed too. A title with a border/war/gambling word: number only.
+
+### 1 Jan 2027, 22:35 — covers belong to the top 30 (Mak)
+- Approved by name and shown: #1 កម្មខ្ញុំមែនទេ, #6 រាត្រីនៅឡុងប៊ិច, #26 បេះដូងគ្មានអ្វីជំនួសអូន, #30 យប់អើយយប់ (config `chart_show`; his «លាក់» still hides them). Other covers, Khmer songs with a foreign melody and songs new on the chart go to his review list at every run. Foreign songs, remixes, AI songs: not in (#17 stays out until he says otherwise).
+- An open page reads a new chart by itself (`sgFresh`). Lesson: a page that needs new data is published AFTER or together with the data, never before it.

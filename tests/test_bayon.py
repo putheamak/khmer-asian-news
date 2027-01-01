@@ -304,3 +304,17 @@ def test_song_numbers_are_the_places_of_today_and_are_read_again(tmp_path):
     assert bayon.chart_name("A war song", {"chart_name_skip": ["war"]}) == "" and bayon.chart_name("X | By N | Y", {}) == "X"
     bayon.chart_now(state, lib, now, api=lambda *a, **k: 1 / 0)          # YouTube does not answer: the last chart stays
     assert state["song_chart"]["2027-01-01"] == ["cover", "new", "hit"]
+
+
+def test_covers_of_the_chart_wait_for_mak_and_his_four_are_shown(tmp_path):
+    """1 Jan 2027 22:35 (Mak): covers, Khmer songs with a foreign melody and songs new today belong to the top 30; foreign songs stay out."""
+    import datetime as dt
+    c = {"trend_skip": ["remix", "cover", "លំនាំបទ", "war"], "song_allow": ["cover", "លំនាំបទ"], "chart_show": ["yes0"]}
+    it = lambda i, t: {"id": i, "snippet": {"title": t, "channelTitle": "C", "description": "", "publishedAt": "2026-12-30T00:00:00Z"}, "contentDetails": {"duration": "PT4M"}, "statistics": {"viewCount": "3"}}
+    got = bayon.trending(c, songs_only=True, api=lambda *a, **k: {"items": [it("yes0", "កម្មខ្ញុំមែនទេ Khmer Cover Song"), it("wait", "បេះដូង លំនាំបទ 暗里着迷"), it("cn00", "怎麼一晃眼"), it("mix0", "បទ Remix"), it("war0", "បទ war cover")]})
+    assert [v["id"] for v in got] == ["yes0", "wait"]
+    now = dt.datetime(2027, 1, 1, 15, tzinfo=dt.timezone.utc)
+    lib = {v["id"]: dict(v, lang="km", priv=True, secs=200, added="2027-01-01") for v in got}
+    bayon.write_skills({"videos": lib, "courses": {}, "song_chart": {"2027-01-01": ["yes0", "wait"]}}, c, now, ())
+    v = {x["id"]: x for x in json.loads((tmp_path / "life.json").read_text(encoding="utf-8"))["videos"]}
+    assert "r" not in v["yes0"] and v["wait"]["r"] == 1 and v["yes0"]["rk"] == 1
