@@ -12,6 +12,7 @@
 - Current stage (29 Dec): live at taprom.com — radar with AI summaries, reader posts, Pages, Bayon, Watch, five guide pages; Opportunities (new calls wait in a private box for Mak); Phsar Thmei, Ask and Cambodia Publications are private tests (before any change to Ask: RULES.md 25 Dec 22:59). First copied from
   putheamak/bang-sport-daily, but this repository never shares data with it.
 - **News summaries (1 Jan 2027):** Claude writes them twice a day (07:46 and 16:46), NEWS-DAILY.md; the paid Gemini stays off until Mak says "yes, we go paid again".
+- **Share kit** (2 Jan, docs/kit/, private): pictures, words and counted links to share opportunities by hand; RULES.md 2 Jan 01:11.
 - **The Desk** (31 Dec, docs/desk/, private): content kept by people with forms; RULES.md 31 Dec 16:40. What a person wrote there wins over the files.
 - The radar never covers sport (Bang Sport Daily does), party politics, crime, celebrities, betting, or financial tips.
   Readers MAY post sport (topic "កីឡា / Sport", 6 Dec); Cambodian stories from bangsportdaily.com may be linked later.

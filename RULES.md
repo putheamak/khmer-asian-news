@@ -2122,3 +2122,10 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - **Now a new version is taken in only on the device where someone presses «🔄 មានកំណែថ្មី…»** (or pulls down / taps Home again there, and not while music or a video plays). ✕ hides the message until the next visit. A page that is just being OPENED still takes the newest at once (first 8 s, nothing playing).
 - New stories, counts and the song chart still come in without a refresh. Test: tools/local/check_update.py.
 - Publish code in few steps: every change of index.html shows the message to all open readers.
+
+### 2 Jan 2027, 01:11 — the Share kit: opportunities are shared BY HAND (Mak)
+- He wants posts by hand, not automatic. docs/kit/ (taprom.com/kit/, editors only, PRIVATE): for each public opportunity a picture (post and Story size), Khmer words for Facebook Page, groups, Telegram, TikTok and other page owners, the first comment with the link, «posted» marks, and clicks by channel. It never posts anything. Opened from the editor's buttons on Opportunities.
+- Link of one opportunity: taprom.com/s/opp-…?f=fb|gr|tg|tt|pt (server/src/kit.js): its own preview; only numbers are counted (day, channel), robots not; waiting, hidden and closed calls tell nothing.
+- Dates in pictures, words and previews = day AND hour in Cambodia, both from `closes` (not `deadline`: Global UGRAD closes 11 Jan in the US = 12 Jan 11:59 here).
+- Words: no "tag a friend / share to win" (Facebook shows such posts less); link in the first comment; no links in the comments of big pages; 2–3 groups a day.
+- Mak creates the Facebook Page himself (cover, name, texts are in the kit). Review after 4 weeks (about 30 Jan): keep the channels that bring people. Tests: server/test/kit.test.mjs, tools/local/check_kit.py.
