@@ -927,7 +927,8 @@ def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> in
             done += 1
             report.append(f"✅ {title}" + (" (rewritten once)" if attempt == 2 else " (wrong detail cut out, checked again)" if cut else "") + (" (+1 background sentence)" if bgk and bge else ""))
         else:
-            if out:                                  # 1 Jan: only a summary that was written and refused counts; "the AI did not answer" is tried again
+            judged = bool(out) and not any("could not run" in p for p in probs)
+            if judged:                               # 1 Jan: only a summary that was written, checked and refused counts; "no answer" is tried again
                 s["ai_failed"] = s.get("ai_failed", 0) + 1
                 failed[s["key"]] = {"refs": len(s["refs"]), "v": PROMPT_V, "day": today()}
             why = probs[0] if out and probs else "the AI did not answer"
