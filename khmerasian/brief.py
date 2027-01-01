@@ -293,10 +293,75 @@ def blocked_line() -> str:
             f"🔴 NEWS HAS STOPPED: Google refuses our Gemini key (HTTP {c}). Please tell Claude.\n\n")
 
 
+# Free mode (Mak, 1 Jan 2027: pause the paid Gemini, "can any ways be for free?"). config `brief: free`; radar.yml then gives the radar ONLY the free
+# key (a Google project without billing), so it can cost nothing. Google counts each model apart: about 20 calls a day on each good model and 500 on
+# each light one, 5 and 15 a minute; the day starts again at midnight in California (15:00 in Cambodia). So: one good model writes, the OTHER one
+# checks, the light ones do the small jobs (repeats, photos, cutting). A model whose day is used up rests until the run ends. Same rules for publishing.
+FREE = {"on": False, "good": [], "light": [], "gap": {}, "last": {}, "dry": {}}
+
+
+def set_free(bc: dict) -> None:
+    f = bc.get("free") or {}
+    FREE.update(on=f.get("enabled") is True, good=[bc.get("model", "gemini-3.6-flash")] + list(bc.get("fallback_models", ["gemini-3.8-flash"])),
+                light=list(f.get("light_models") or []), gap={"good": f.get("good_gap_seconds", 13), "light": f.get("light_gap_seconds", 5)})
+
+
+def free_model(model: str, light: bool) -> str:
+    """The free model for this job: a small job asked of the first (second…) good model goes to the first (second…) light one."""
+    if light and FREE["light"] and model in FREE["good"]:
+        return FREE["light"][min(FREE["good"].index(model), len(FREE["light"]) - 1)]
+    return model
+
+
+def checker(model: str) -> str:
+    """Who checks a summary written by `model`: in free mode the other good model (a second pair of eyes, and its own daily number)."""
+    other = [m for m in FREE["good"] if m != model and m not in FREE["dry"]] if FREE["on"] else []
+    return other[0] if other else model
+
+
+def _free_send(send, model: str, light: bool, body: dict) -> dict:
+    """One free call: not faster than Google allows; asked once more when it was only too fast or busy."""
+    if model in FREE["dry"]:
+        raise RuntimeError(f"{model}: the free number of today is used up")
+    for again in (True, False):
+        wait = FREE["last"].get(model, -1e9) + FREE["gap"]["light" if light else "good"] - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        FREE["last"][model] = time.monotonic()
+        try:
+            return send(body, 120)
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 503):
+                raise
+            try:
+                said = e.read().decode("utf-8", "replace")
+            except Exception:  # noqa: BLE001
+                said = ""
+            if e.code == 429 and ("PerDay" in said or not again):
+                FREE["dry"][model] = 1
+                log.warning("Free model %s: today's number is used up", model)
+                raise
+            if not again:
+                raise
+            log.info("Free model %s busy (HTTP %s): once more in 40 s", model, e.code)
+            time.sleep(40)
+    raise RuntimeError("not reached")
+
+
+def free_line() -> str:
+    """One line for the editor's Telegram."""
+    if not FREE["on"]:
+        return ""
+    return "\n   🆓 Free mode: $0. Calls by model: " + (" · ".join(f"{m.replace('gemini-', '')} {n}" for m, n in (USAGE.get("models") or {}).items()) or "none") + (
+        f"\n   Used up for today (again from 15:00): {', '.join(FREE['dry'])}" if FREE["dry"] else "")
+
+
 def _post(model: str, key: str, prompt: str, task: str = "write", light: bool = False, level: str | None = None) -> dict:
     """One Gemini call (JSON answer). light=True: little "thinking" (Mak, 4 Dec 2026) for simple jobs such as
     choosing a photo or spotting repeats; writing and fact-checking keep full thinking. Tokens are counted per task."""
     gen = {"temperature": 0.1, "responseMimeType": "application/json"}
+    if FREE["on"]:
+        model = free_model(model, light)
     if light:
         gen["thinkingConfig"] = {"thinkingLevel": LIGHT_LEVEL} if model.startswith("gemini-3") else {"thinkingBudget": 0}
     elif level:                                      # writing / checking (Mak, 9 Dec 22:10): lighter thinking, same quality rules
@@ -316,10 +381,10 @@ def _post(model: str, key: str, prompt: str, task: str = "write", light: bool = 
                 BLOCKED["code"] = e.code
                 log.error("Google refuses the AI: HTTP %s. No summaries until this is solved.", e.code)
             raise
-    d = _flex(send, body)                            # half price (Mak, 25 Dec); None = use the normal mode
+    d = None if FREE["on"] else _flex(send, body)    # half price (Mak, 25 Dec); None = use the normal mode
     flex = d is not None
     try:
-        d = d if flex else send(body)
+        d = d if flex else _free_send(send, model, light, body) if FREE["on"] else send(body)
     except urllib.error.HTTPError as e:
         if e.code != 400 or "thinkingConfig" not in gen:
             raise
@@ -330,6 +395,8 @@ def _post(model: str, key: str, prompt: str, task: str = "write", light: bool = 
     t_in = int(u.get("promptTokenCount") or 0)
     t_out = int(u.get("candidatesTokenCount") or 0) + int(u.get("thoughtsTokenCount") or 0)
     USAGE["calls"] += 1
+    m_ = USAGE.setdefault("models", {})
+    m_[model] = m_.get(model, 0) + 1
     USAGE["in"] += t_in
     USAGE["out"] += t_out
     k = USAGE["tasks"].setdefault(task, {"calls": 0, "in": 0, "out": 0})
@@ -443,6 +510,8 @@ def daily_budget(cfg: dict, now=None) -> float:
 
 
 def cost(cfg: dict, u: dict | None = None, day: str | None = None) -> float:
+    if FREE["on"]:
+        return 0.0
     u = u or USAGE
     p_in, p_out = prices(cfg, day)
     return ((u["in"] - u.get("flex_in", 0) / 2) * p_in + (u["out"] - u.get("flex_out", 0) / 2) * p_out) / 1e6
@@ -548,7 +617,7 @@ def trim(model: str, key: str, items: str, out: dict, probs: list[str], least: i
 
 def ai_check(model: str, key: str, items: str, brief: dict, names: str) -> list[str]:
     summary = "\n".join(f"{k}: {brief[k]}" for k in ("title_km", "title_en", "brief_km", "brief_en", "background_km", "background_en") if brief.get(k))
-    out = _post(model, key, CHECK.format(items=items, summary=summary, names=names), task="check", level=THINK["check"])
+    out = _post(checker(model), key, CHECK.format(items=items, summary=summary, names=names), task="check", level=THINK["check"])
     probs = [str(p) for p in (out.get("problems") or []) if str(p).strip()]
     if out.get("ok") is not True and not probs:
         probs = ["the checker did not confirm the summary"]
@@ -662,6 +731,7 @@ def recheck(stories: list[dict], cfg: dict, report: list) -> int:
     bc = cfg.get("brief") or {}
     set_thinking(bc)
     set_flex(bc)
+    set_free(bc)
     if not key:
         return 0
     nb = names_block(cfg.get("names") or []) + terms_block(cfg.get("terms") or []) + facts_block(cfg.get("facts") or [])
@@ -725,6 +795,7 @@ def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> in
     bc = cfg.get("brief") or {}
     set_thinking(bc)
     set_flex(bc)
+    set_free(bc)
     if not key or bc.get("enabled", True) is False:
         return 0
     models = [bc.get("model", "gemini-3.6-flash")] + list(bc.get("fallback_models", ["gemini-3.8-flash"]))
@@ -740,6 +811,8 @@ def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> in
         if target is not None and done >= target:
             report.append(f"🎯 {target} new summaries published: this run's number is reached, the rest is not paid for")
             break
+        if s.get("ai_failed") and s["key"] not in failed:
+            s.pop("ai_failed")                       # counted while Google gave no answer (31 Dec, 1 Jan)
         if s.get("brief_km") or s.get("ai_failed", 0) >= 2 or done >= bc.get("max_per_run", 20):
             continue
         f = failed.get(s["key"])
@@ -748,6 +821,9 @@ def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> in
         if usage_today(cfg)["usd"] >= daily_budget(cfg):
             if not any("budget" in x for x in report):
                 report.append(f"💰 Daily AI budget (${daily_budget(cfg):.2f} up to this run) reached: no more summaries in this run")
+            break
+        if FREE["on"] and all(m in FREE["dry"] for m in FREE["good"]):
+            report.append("🆓 Today's free number of AI calls is used up: no more summaries in this run")
             break
         items = "\n".join(f"- {r['source']}: {r['title']}" + (f" | {r.get('summary') or r.get('snip')}" if r.get("summary") or r.get("snip") else "")
                           for r in s["refs"])
@@ -829,8 +905,8 @@ def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> in
             done += 1
             report.append(f"✅ {title}" + (" (rewritten once)" if attempt == 2 else " (wrong detail cut out, checked again)" if cut else "") + (" (+1 background sentence)" if bgk and bge else ""))
         else:
-            s["ai_failed"] = s.get("ai_failed", 0) + 1
-            if out:
+            if out:                                  # 1 Jan: only a summary that was written and refused counts; "the AI did not answer" is tried again
+                s["ai_failed"] = s.get("ai_failed", 0) + 1
                 failed[s["key"]] = {"refs": len(s["refs"]), "v": PROMPT_V, "day": today()}
             why = probs[0] if out and probs else "the AI did not answer"
             report.append(f"❌ {title} — headline only: {why}")

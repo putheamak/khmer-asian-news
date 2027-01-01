@@ -65,7 +65,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # AI summaries (optional)
+          GEMINI_API_KEY: ${{ secrets.GEMINI_FREE_KEY }}   # 1 Jan 2027 (Mak): the FREE key only, never the paid one (config.yaml brief: free)
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}   # topic photos (optional)
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}             # topic photos, backup (optional)
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}           # news channels when YouTube's public feed does not answer (30 Dec, free)
