@@ -1,7 +1,49 @@
 {
-  "updated": "2027-01-01T09:54:55+00:00",
+  "updated": "2027-01-01T10:09:41+00:00",
   "lists": {
     "km": [
+      {
+        "key": "daebd54415",
+        "title": "តម្លៃប្រេង ចាប់ពី ថ្ងៃទី១ដល់១១ មករា សាំងធម្មតា ៤ ០៥០រៀល និងម៉ាស៊ូត ៤ ២៥០ រៀល ក្នុង១លីត្រ",
+        "lang": "km",
+        "outlets": 2,
+        "growth": 0,
+        "tips": 0,
+        "topics": [
+          "economy"
+        ],
+        "countries": [
+          "cambodia"
+        ],
+        "sensitive": false,
+        "heat": 6.67,
+        "latest": "2027-01-01T06:08:34+00:00",
+        "refs": [
+          {
+            "source": "DAP News",
+            "link": "https://dap-news.com/national/2027/01/01/658795/",
+            "title": "តម្លៃប្រេង ចាប់ពី ថ្ងៃទី១ដល់១១ មករា សាំងធម្មតា ៤ ០៥០រៀល និងម៉ាស៊ូត ៤ ២៥០ រៀល ក្នុង១លីត្រ",
+            "origin": "news",
+            "summary": "ភ្នំពេញ៖ ក្រសួងពាណិជ្ជកម្ម ចេញសេចក្តីជូនដំណឹង ពីតម្លៃប្រេងឥន្ធនៈនៅតាមស្ថានីយ ដោយអនុវត្តចាប់ពីថ្ងៃទី១ ខែមករា ដល់ថ្ងៃទី១១ ខែមករា ឆ្នាំ២០២៧។ បើតាមសេចក្ដីជូនដំណឹង បានឱ្យដឹងថា៖ -សាំងធម្មតា តម្លៃ ៤ ០៥០ រៀល/លីត្រ-ម៉ាស៊ូត តម្លៃ ៤ ២៥០ រៀល/លីត្រ"
+          },
+          {
+            "source": "Vayo FM",
+            "link": "https://t.me/vayofm/67953",
+            "title": "ក្រសួងពាណិជ្ជកម្ម៖«ចាប់ពីថ្ងៃទី១ដល់១១ខែមករា ឆ្នាំ២០២៧ ប្រេងសាំងធម្មតាថ្លៃ ៤ ០៥០រៀល/លីត្រ និងប្រេងម៉ាស៊ូតថ្លៃ ៤ ២៥០រៀល/លីត្រ",
+            "origin": "telegram",
+            "summary": ""
+          }
+        ],
+        "media": [
+          {
+            "type": "photo",
+            "link": "https://t.me/vayofm/67953",
+            "source": "Vayo FM",
+            "published": "2027-01-01T05:27:29+00:00"
+          }
+        ],
+        "official": false
+      },
       {
         "key": "4d023717a8",
         "title": "សម្ដេចអគ្គមហាសេនាបតីតេជោ ហ៊ុន សែន សារលិខិតជូនពរជូនសម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត នាយករដ្ឋមន្ត្រី នៃព្រះរាជាណាចក្រកម្ពុជា ក្នុងអភិលក្ខិតកាលដ៏មង្គលាភិរម្យឧត្តុង្គឧត្តមប្រពៃ នៃពិធីបុណ្យចូលឆ្នាំថ្មី ឆ្នាំស",
@@ -17,7 +59,7 @@
           "cambodia"
         ],
         "sensitive": false,
-        "heat": 6.44,
+        "heat": 6.42,
         "latest": "2027-01-01T03:12:18+00:00",
         "refs": [
           {
@@ -100,7 +142,7 @@
           "cambodia"
         ],
         "sensitive": false,
-        "heat": 6.3,
+        "heat": 6.28,
         "latest": "2027-01-01T01:28:51+00:00",
         "refs": [
           {
@@ -145,7 +187,7 @@
           "asean"
         ],
         "sensitive": false,
-        "heat": 15.37,
+        "heat": 15.35,
         "latest": "2026-12-31T14:24:01+00:00",
         "refs": [
           {
@@ -273,7 +315,7 @@
           "singapore"
         ],
         "sensitive": false,
-        "heat": 8.65,
+        "heat": 8.63,
         "latest": "2026-12-31T17:43:22+00:00",
         "refs": [
           {
@@ -336,7 +378,7 @@
           "cambodia"
         ],
         "sensitive": false,
-        "heat": 7.17,
+        "heat": 7.15,
         "latest": "2026-12-31T11:55:38+00:00",
         "refs": [
           {
@@ -385,7 +427,7 @@
           "cambodia"
         ],
         "sensitive": false,
-        "heat": 6.88,
+        "heat": 6.86,
         "latest": "2027-01-01T08:29:00+00:00",
         "refs": [
           {
@@ -435,7 +477,7 @@
           "malaysia"
         ],
         "sensitive": false,
-        "heat": 6.54,
+        "heat": 6.52,
         "latest": "2027-01-01T04:24:00+00:00",
         "refs": [
           {
@@ -572,7 +614,7 @@
           "indonesia"
         ],
         "sensitive": false,
-        "heat": 5.98,
+        "heat": 5.95,
         "latest": "2027-01-01T09:37:00+00:00",
         "refs": [
           {
@@ -598,6 +640,33 @@
   "tips": [],
   "singles": [
     {
+      "key": "8ef74f5a79",
+      "title": "BYD sells 4.6 million vehicles in 2026 as growth stays flat",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.97,
+      "latest": "2027-01-01T09:47:48+00:00",
+      "refs": [
+        {
+          "source": "CNA Business",
+          "link": "https://www.channelnewsasia.com/business/byd-sells-46-million-vehicles-in-2026-growth-stays-flat-6745746",
+          "title": "BYD sells 4.6 million vehicles in 2026 as growth stays flat",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
       "key": "0617e36d32",
       "title": "Retail investors pour S$7.7 billion into Singapore stocks in 2026",
       "lang": "en",
@@ -611,7 +680,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 3.97,
+      "heat": 3.95,
       "latest": "2027-01-01T09:34:00+00:00",
       "refs": [
         {
@@ -640,7 +709,7 @@
         "malaysia"
       ],
       "sensitive": false,
-      "heat": 3.94,
+      "heat": 3.92,
       "latest": "2027-01-01T09:15:00+00:00",
       "refs": [
         {
@@ -667,7 +736,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.92,
+      "heat": 3.9,
       "latest": "2027-01-01T09:00:00+00:00",
       "refs": [
         {
@@ -695,7 +764,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.88,
+      "heat": 3.86,
       "latest": "2027-01-01T08:27:00+00:00",
       "refs": [
         {
@@ -724,7 +793,7 @@
         "thailand"
       ],
       "sensitive": false,
-      "heat": 3.84,
+      "heat": 3.82,
       "latest": "2027-01-01T08:03:00+00:00",
       "refs": [
         {
@@ -751,7 +820,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.84,
+      "heat": 3.82,
       "latest": "2027-01-01T07:58:22+00:00",
       "refs": [
         {
@@ -780,7 +849,7 @@
         "malaysia"
       ],
       "sensitive": false,
-      "heat": 3.82,
+      "heat": 3.8,
       "latest": "2027-01-01T07:45:11+00:00",
       "refs": [
         {
@@ -809,7 +878,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 3.75,
+      "heat": 3.73,
       "latest": "2027-01-01T06:53:18+00:00",
       "refs": [
         {
@@ -818,6 +887,33 @@
           "title": "Regional economic activity drives 2026 national growth: BPS",
           "origin": "news",
           "summary": "Statistics Indonesia (BPS) said economic activity across the regions was one of the main pillars supporting national ..."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "086f318d52",
+      "title": "2026: The year the Lopez empire was redrawn",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.69,
+      "latest": "2027-01-01T06:26:44+00:00",
+      "refs": [
+        {
+          "source": "Rappler – Business",
+          "link": "https://www.rappler.com/business/year-lopez-family-empire-redrawn-2026/",
+          "title": "2026: The year the Lopez empire was redrawn",
+          "origin": "news",
+          "summary": "The most consequential outcome of the Lopez war is that the cousins no longer have to agree on everything for the businesses their fathers built together to move forward"
         }
       ],
       "media": [],
@@ -838,7 +934,7 @@
         "vietnam"
       ],
       "sensitive": false,
-      "heat": 3.69,
+      "heat": 3.67,
       "latest": "2027-01-01T06:11:18+00:00",
       "refs": [
         {
@@ -867,7 +963,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 3.68,
+      "heat": 3.66,
       "latest": "2027-01-01T06:02:01+00:00",
       "refs": [
         {
@@ -903,7 +999,7 @@
         "brunei"
       ],
       "sensitive": false,
-      "heat": 3.63,
+      "heat": 3.61,
       "latest": "2027-01-01T05:29:00+00:00",
       "refs": [
         {
@@ -932,7 +1028,7 @@
         "thailand"
       ],
       "sensitive": false,
-      "heat": 3.63,
+      "heat": 3.61,
       "latest": "2027-01-01T05:27:00+00:00",
       "refs": [
         {
@@ -961,7 +1057,7 @@
         "thailand"
       ],
       "sensitive": false,
-      "heat": 3.59,
+      "heat": 3.57,
       "latest": "2027-01-01T05:00:00+00:00",
       "refs": [
         {
@@ -990,7 +1086,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 3.54,
+      "heat": 3.52,
       "latest": "2027-01-01T04:23:23+00:00",
       "refs": [
         {
@@ -1019,7 +1115,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 3.53,
+      "heat": 3.51,
       "latest": "2027-01-01T04:19:27+00:00",
       "refs": [
         {
@@ -1048,7 +1144,7 @@
         "malaysia"
       ],
       "sensitive": false,
-      "heat": 3.49,
+      "heat": 3.47,
       "latest": "2027-01-01T03:48:00+00:00",
       "refs": [
         {
@@ -1075,7 +1171,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.47,
+      "heat": 3.45,
       "latest": "2027-01-01T03:30:55+00:00",
       "refs": [
         {
@@ -1102,7 +1198,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.46,
+      "heat": 3.44,
       "latest": "2027-01-01T03:26:00+00:00",
       "refs": [
         {
@@ -1129,7 +1225,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.44,
+      "heat": 3.42,
       "latest": "2027-01-01T03:14:23+00:00",
       "refs": [
         {
@@ -1156,7 +1252,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.42,
+      "heat": 3.4,
       "latest": "2027-01-01T03:00:00+00:00",
       "refs": [
         {
@@ -1185,7 +1281,7 @@
         "vietnam"
       ],
       "sensitive": false,
-      "heat": 3.41,
+      "heat": 3.39,
       "latest": "2027-01-01T02:49:20+00:00",
       "refs": [
         {
@@ -1201,8 +1297,8 @@
       "single": true
     },
     {
-      "key": "b4c9ba0ba9",
-      "title": "Golden State Warriors say goodbye to Draymond Green as NBA trade for Anthony Davis finalised",
+      "key": "84332610a5",
+      "title": "[Market Rider] Behind the divestment deals of Ayala Corp. and JG Summit",
       "lang": "en",
       "outlets": 1,
       "growth": 0,
@@ -1212,15 +1308,15 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.39,
-      "latest": "2027-01-01T02:33:00+00:00",
+      "heat": 3.34,
+      "latest": "2027-01-01T02:17:52+00:00",
       "refs": [
         {
-          "source": "The Straits Times",
-          "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQeU9yTUxMNnROZzFUa0FqOUU5MzRjVzMzRkw2WFNQaFFqam1PbHMxWWszT1NwMXdvSk1JQUczQlY4czlMSXBQTUJKOUEzTGQxamk4MDN1RC15TmRNZUJLX0xSZUpkVmV5cFBnbmc4VGk0MVRPaUpxNS1ZMHZWcDN0MGVzNmVMMmFZYThpb0VDMUdQUm13amJFLW5GdGwzQ1hRcExiRzlXRTFjbGZCd0RZVW16X0stbmZYcmV1eHRHNFFxTHBWT0o4NmNVM0Y3ekwwZWx2Zg?oc=5",
-          "title": "Golden State Warriors say goodbye to Draymond Green as NBA trade for Anthony Davis finalised",
+          "source": "Rappler – Business",
+          "link": "https://www.rappler.com/business/market-rider-question-behind-divestment-deals-ayala-corp-imi-jg-summit/",
+          "title": "[Market Rider] Behind the divestment deals of Ayala Corp. and JG Summit",
           "origin": "news",
-          "summary": ""
+          "summary": "Ayala’s experience and that of JG Summit’s would hopefully trigger faster and greater resolve in the country’s program to lower power costs and improve the competitiveness of our domestic companies"
         }
       ],
       "media": [],
@@ -1239,7 +1335,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.33,
+      "heat": 3.31,
       "latest": "2027-01-01T01:50:00+00:00",
       "refs": [
         {
@@ -1266,7 +1362,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.31,
+      "heat": 3.29,
       "latest": "2027-01-01T01:37:56+00:00",
       "refs": [
         {
@@ -1293,7 +1389,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.3,
+      "heat": 3.28,
       "latest": "2027-01-01T01:30:13+00:00",
       "refs": [
         {
@@ -1320,7 +1416,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.26,
+      "heat": 3.24,
       "latest": "2027-01-01T01:04:00+00:00",
       "refs": [
         {
@@ -1347,7 +1443,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.26,
+      "heat": 3.24,
       "latest": "2027-01-01T01:00:01+00:00",
       "refs": [
         {
@@ -1374,7 +1470,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.23,
+      "heat": 3.21,
       "latest": "2026-12-31T15:13:47+00:00",
       "refs": [
         {
@@ -1391,14 +1487,14 @@
           "link": "https://www.youtube.com/watch?v=rA7vNZmfO2o",
           "source": "CNA",
           "published": "2026-12-31T15:13:47+00:00",
-          "views": 8490
+          "views": 8511
         }
       ],
       "official": false,
       "youtube": {
         "link": "https://www.youtube.com/watch?v=rA7vNZmfO2o",
         "source": "CNA",
-        "views": 8490
+        "views": 8511
       },
       "single": true
     },
@@ -1416,7 +1512,7 @@
         "thailand"
       ],
       "sensitive": false,
-      "heat": 3.2,
+      "heat": 3.18,
       "latest": "2027-01-01T00:18:00+00:00",
       "refs": [
         {
@@ -1445,7 +1541,7 @@
         "thailand"
       ],
       "sensitive": false,
-      "heat": 3.19,
+      "heat": 3.17,
       "latest": "2027-01-01T00:13:00+00:00",
       "refs": [
         {
@@ -1472,7 +1568,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.19,
+      "heat": 3.17,
       "latest": "2027-01-01T00:12:36+00:00",
       "refs": [
         {
@@ -1499,7 +1595,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.17,
+      "heat": 3.15,
       "latest": "2026-12-31T23:56:00+00:00",
       "refs": [
         {
@@ -1528,7 +1624,7 @@
         "thailand"
       ],
       "sensitive": false,
-      "heat": 3.13,
+      "heat": 3.11,
       "latest": "2026-12-31T23:30:00+00:00",
       "refs": [
         {
@@ -1555,7 +1651,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.13,
+      "heat": 3.11,
       "latest": "2026-12-31T23:29:00+00:00",
       "refs": [
         {
@@ -1582,7 +1678,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.13,
+      "heat": 3.11,
       "latest": "2026-12-31T23:28:00+00:00",
       "refs": [
         {
@@ -1609,7 +1705,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.13,
+      "heat": 3.11,
       "latest": "2026-12-31T23:27:00+00:00",
       "refs": [
         {
@@ -1638,7 +1734,7 @@
         "thailand"
       ],
       "sensitive": false,
-      "heat": 3.1,
+      "heat": 3.08,
       "latest": "2026-12-31T23:03:55+00:00",
       "refs": [
         {
@@ -1665,7 +1761,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.09,
+      "heat": 3.07,
       "latest": "2026-12-31T23:02:27+00:00",
       "refs": [
         {
@@ -1692,7 +1788,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.09,
+      "heat": 3.07,
       "latest": "2026-12-31T23:01:00+00:00",
       "refs": [
         {
@@ -1719,13 +1815,40 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.02,
+      "heat": 3.0,
       "latest": "2026-12-31T22:07:36+00:00",
       "refs": [
         {
           "source": "Borneo Bulletin",
           "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBNSXJJT2dYR25iZDl3ZUo2S3lHQ2h2cHJXd2JCODFjSDNXdGVDcFZmYVFmbzdCaWF5cE52LUJLU3VQTGM0VEJ6NzJUeV85bjZsalZlQVZUYjJWZw?oc=5",
           "title": "Flood, avalanche warnings posted as California braces for year-end storms",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "3123896b14",
+      "title": "Judge rejects Google, Meta, TikTok bid to block California youth social media law",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "people"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.0,
+      "latest": "2026-12-31T22:06:37+00:00",
+      "refs": [
+        {
+          "source": "Borneo Bulletin",
+          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOcElTTTdVeEhwd1VXOVVkXzZTRFFGRVVSdHpKZHByVHM4UlVkQUFfUWk2LU50SDVETDZwZFp6d2JOektMT1F4Ym9QNDZCOGJ0VzBsVmFpU1JFYmlMWE5VdXFSUWp4T3lkeGxHSlFCdDFHWW11elBzRXN5bXJCQ3U1ZF9PTWUzelBUSENMUUhyVUcxN1hFQ1BxMEdyTUc3NUVzZEpoUEZiVnFHaFZOM1U4?oc=5",
+          "title": "Judge rejects Google, Meta, TikTok bid to block California youth social media law",
           "origin": "news",
           "summary": ""
         }
@@ -1746,7 +1869,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.01,
+      "heat": 2.99,
       "latest": "2026-12-31T22:04:54+00:00",
       "refs": [
         {
@@ -1773,7 +1896,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.01,
+      "heat": 2.99,
       "latest": "2026-12-31T22:04:54+00:00",
       "refs": [
         {
@@ -1802,7 +1925,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 3.01,
+      "heat": 2.99,
       "latest": "2026-12-31T22:00:00+00:00",
       "refs": [
         {
@@ -1831,7 +1954,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 3.01,
+      "heat": 2.99,
       "latest": "2026-12-31T22:00:00+00:00",
       "refs": [
         {
@@ -1858,7 +1981,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.01,
+      "heat": 2.99,
       "latest": "2026-12-31T22:00:00+00:00",
       "refs": [
         {
@@ -1885,7 +2008,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.96,
+      "heat": 2.94,
       "latest": "2026-12-31T21:29:10+00:00",
       "refs": [
         {
@@ -1913,7 +2036,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.93,
+      "heat": 2.91,
       "latest": "2026-12-31T21:07:45+00:00",
       "refs": [
         {
@@ -1940,7 +2063,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.92,
+      "heat": 2.9,
       "latest": "2026-12-31T21:00:00+00:00",
       "refs": [
         {
@@ -1960,7 +2083,7 @@
       "title": "Unique Bruneian communication culture highlighted at public speaking workshop",
       "lang": "en",
       "outlets": 1,
-      "growth": -1,
+      "growth": 0,
       "tips": 0,
       "topics": [
         "people"
@@ -1969,7 +2092,7 @@
         "brunei"
       ],
       "sensitive": false,
-      "heat": 2.84,
+      "heat": 2.82,
       "latest": "2026-12-31T20:02:07+00:00",
       "refs": [
         {
@@ -1996,7 +2119,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.83,
+      "heat": 2.81,
       "latest": "2026-12-31T19:53:46+00:00",
       "refs": [
         {
@@ -2023,7 +2146,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.78,
+      "heat": 2.76,
       "latest": "2026-12-31T19:17:33+00:00",
       "refs": [
         {
@@ -2050,7 +2173,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.67,
+      "heat": 2.65,
       "latest": "2026-12-31T17:57:13+00:00",
       "refs": [
         {
@@ -2077,7 +2200,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.57,
+      "heat": 2.55,
       "latest": "2026-12-31T16:47:00+00:00",
       "refs": [
         {
@@ -2106,7 +2229,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 2.56,
+      "heat": 2.54,
       "latest": "2026-12-31T16:36:58+00:00",
       "refs": [
         {
@@ -2135,7 +2258,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 2.51,
+      "heat": 2.49,
       "latest": "2026-12-31T16:01:00+00:00",
       "refs": [
         {
@@ -2162,7 +2285,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.51,
+      "heat": 2.49,
       "latest": "2026-12-31T16:00:00+00:00",
       "refs": [
         {
@@ -2189,7 +2312,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.51,
+      "heat": 2.49,
       "latest": "2026-12-31T16:00:00+00:00",
       "refs": [
         {
@@ -2216,7 +2339,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.5,
+      "heat": 2.48,
       "latest": "2026-12-31T15:57:46+00:00",
       "refs": [
         {
@@ -2246,7 +2369,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 2.42,
+      "heat": 2.4,
       "latest": "2026-12-31T14:55:11+00:00",
       "refs": [
         {
@@ -2274,7 +2397,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.41,
+      "heat": 2.39,
       "latest": "2026-12-31T14:50:05+00:00",
       "refs": [
         {
@@ -2301,7 +2424,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.39,
+      "heat": 2.37,
       "latest": "2026-12-31T14:36:08+00:00",
       "refs": [
         {
@@ -2328,7 +2451,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.37,
+      "heat": 2.35,
       "latest": "2026-12-31T14:18:42+00:00",
       "refs": [
         {
@@ -2355,7 +2478,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.32,
+      "heat": 2.3,
       "latest": "2026-12-31T13:45:00+00:00",
       "refs": [
         {
@@ -2382,7 +2505,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.32,
+      "heat": 2.3,
       "latest": "2026-12-31T13:44:19+00:00",
       "refs": [
         {
@@ -2391,6 +2514,33 @@
           "title": "The invisible borders of online shopping",
           "origin": "news",
           "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "234d9f46cd",
+      "title": "Oil prices up 6% after report that US is weighing new Iran strikes",
+      "lang": "en",
+      "outlets": 1,
+      "growth": -1,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 2.22,
+      "latest": "2026-12-31T12:50:00+00:00",
+      "refs": [
+        {
+          "source": "Straits Times – Business",
+          "link": "https://www.straitstimes.com/business/oil-prices-up-6-after-report-that-us-is-weighing-new-iran-strikes",
+          "title": "Oil prices up 6% after report that US is weighing new Iran strikes",
+          "origin": "news",
+          "summary": "Both the Brent crude and US West Texas Intermediate futures were on track for their biggest annual gains since 2021."
         }
       ],
       "media": [],
@@ -2412,7 +2562,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 2.21,
+      "heat": 2.19,
       "latest": "2026-12-31T12:29:26+00:00",
       "refs": [
         {
@@ -2453,7 +2603,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.19,
+      "heat": 2.17,
       "latest": "2026-12-31T12:15:00+00:00",
       "refs": [
         {
@@ -2482,7 +2632,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 2.16,
+      "heat": 2.14,
       "latest": "2026-12-31T11:53:42+00:00",
       "refs": [
         {
@@ -2516,7 +2666,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.15,
+      "heat": 2.13,
       "latest": "2026-12-31T11:43:00+00:00",
       "refs": [
         {
@@ -2543,7 +2693,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.15,
+      "heat": 2.13,
       "latest": "2026-12-31T11:42:49+00:00",
       "refs": [
         {
@@ -2571,7 +2721,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.14,
+      "heat": 2.12,
       "latest": "2026-12-31T11:38:52+00:00",
       "refs": [
         {
@@ -2600,7 +2750,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 2.12,
+      "heat": 2.1,
       "latest": "2026-12-31T11:19:13+00:00",
       "refs": [
         {
@@ -2629,7 +2779,7 @@
         "vietnam"
       ],
       "sensitive": false,
-      "heat": 2.1,
+      "heat": 2.08,
       "latest": "2026-12-31T11:07:49+00:00",
       "refs": [
         {
@@ -2665,7 +2815,7 @@
         "thailand"
       ],
       "sensitive": false,
-      "heat": 2.09,
+      "heat": 2.07,
       "latest": "2026-12-31T11:00:00+00:00",
       "refs": [
         {
@@ -2699,7 +2849,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.06,
+      "heat": 2.04,
       "latest": "2026-12-31T10:41:00+00:00",
       "refs": [
         {
@@ -2726,7 +2876,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.03,
+      "heat": 2.01,
       "latest": "2026-12-31T10:18:23+00:00",
       "refs": [
         {
@@ -2755,7 +2905,7 @@
         "vietnam"
       ],
       "sensitive": false,
-      "heat": 2.03,
+      "heat": 2.01,
       "latest": "2026-12-31T10:15:00+00:00",
       "refs": [
         {
@@ -2764,62 +2914,6 @@
           "title": "Over 1.2 billion HD Securities shares begin trading on HoSE",
           "origin": "news",
           "summary": "More than 1.21 billion HD Securities shares debuted on the Ho Chi Minh Stock Exchange (HoSE) on Thursday at a reference price of VND38,900 each, valuing the brokerage at nearly VND47.4 trillion (US$1.8 billion)."
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "3901a947c5",
-      "title": "Daily Debrief: What Happened Today (Dec 31, 2026)",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "invest"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 2.01,
-      "latest": "2026-12-31T10:05:00+00:00",
-      "refs": [
-        {
-          "source": "The Business Times",
-          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQbmFYY3FNNldlSUFzZ1IxdzFCTXJtamZjS2JMMkt3RjY0TzBOWHN5dUprTUxZTVJadmt2Ri15VVIteFVwWnJGSWFjR0Qxa0E0OHBwaGxHbzBXNUxtNkY3bTZpX2FvNUhmQk9NMnJDXzNDVDlvQUl6b3ZrbFdweXF4cTA0dE5LZURRaVkyVHJvRTNBT1B5dXFreHBIN2FXQQ?oc=5",
-          "title": "Daily Debrief: What Happened Today (Dec 31, 2026)",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "3eec9073fb",
-      "title": "Singapore's economy has performed better than expected, but pace may not continue indefinitely: PM Wong",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "singapore"
-      ],
-      "sensitive": false,
-      "heat": 2.01,
-      "latest": "2026-12-31T10:00:00+00:00",
-      "refs": [
-        {
-          "source": "The Business Times",
-          "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOME9VdHAwSE9yLXZMRmE0dVQ0OEZrNmd4eDJsVlJfTFZQVS1SZEVnM3dEVW1LYmtkWEhTRHU5YjBIQ3d5YzVJRUFHRHY4VEhNVFhsNzVoMC1Ua3o5VGE2M29mdUxHczFnaU9ORGFBSXUtUVNqcUlyM0JzWUxabUJiTzU5OTBmak83aGdfMzYzNzh1ZEhKRm9ySXlXLTVMdVlVM0dFbUhnZHdFWTRSN1lYQ3AxSkdnZDhmQWRIdU5McEZ0MzBaSlplbkdHZVFlSnc?oc=5",
-          "title": "Singapore's economy has performed better than expected, but pace may not continue indefinitely: PM Wong",
-          "origin": "news",
-          "summary": ""
         }
       ],
       "media": [],
@@ -2841,7 +2935,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.88,
+      "heat": 3.86,
       "latest": "2027-01-01T08:27:00+00:00",
       "refs": [
         {
@@ -2880,11 +2974,19 @@
       "outlets": 4
     },
     {
+      "key": "6d066d96b8",
+      "outlets": 3
+    },
+    {
       "key": "536e2e7d76",
       "outlets": 3
     },
     {
       "key": "105cd47bb8",
+      "outlets": 2
+    },
+    {
+      "key": "daebd54415",
       "outlets": 2
     },
     {
@@ -2913,10 +3015,6 @@
     },
     {
       "key": "eabc586744",
-      "outlets": 3
-    },
-    {
-      "key": "3d1631593d",
       "outlets": 3
     },
     {
@@ -2976,11 +3074,11 @@
       "outlets": 2
     },
     {
-      "key": "50da1a7597",
+      "key": "1454a682be",
       "outlets": 2
     },
     {
-      "key": "1454a682be",
+      "key": "50da1a7597",
       "outlets": 2
     },
     {
@@ -2993,10 +3091,6 @@
     },
     {
       "key": "c44e321619",
-      "outlets": 2
-    },
-    {
-      "key": "234d9f46cd",
       "outlets": 2
     },
     {
@@ -3038,10 +3132,6 @@
     {
       "key": "484cfd1b54",
       "outlets": 2
-    },
-    {
-      "key": "fdd97d7c33",
-      "outlets": 2
     }
   ],
   "pool": [
@@ -3060,7 +3150,7 @@
         "asean"
       ],
       "sensitive": false,
-      "heat": 15.37,
+      "heat": 15.35,
       "latest": "2026-12-31T14:24:01+00:00",
       "refs": [
         {
@@ -3188,7 +3278,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 11.82,
+      "heat": 11.8,
       "latest": "2027-01-01T07:46:38+00:00",
       "refs": [
         {
@@ -3242,7 +3332,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 10.93,
+      "heat": 10.91,
       "latest": "2026-12-31T21:05:13+00:00",
       "refs": [
         {
@@ -3299,7 +3389,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 8.65,
+      "heat": 8.63,
       "latest": "2026-12-31T17:43:22+00:00",
       "refs": [
         {
@@ -3349,6 +3439,48 @@
       "official": false
     },
     {
+      "key": "6d066d96b8",
+      "title": "Indonesia denies Nvidia chip re-exports amid US scrutiny",
+      "lang": "en",
+      "outlets": 3,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "indonesia"
+      ],
+      "sensitive": false,
+      "heat": 7.84,
+      "latest": "2027-01-01T08:11:02+00:00",
+      "refs": [
+        {
+          "source": "ET CIO SEA",
+          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNUGIzQk5EN3RmS0Z5bUxpUGY1aDBXcmltbGNJbWMzNUlGTWRyeGtJUUdlQ3dOV3lUbElJdWdqZ1JWcU5pNG43TUkwVVJHOWpjdmNiUXRHVHNXM3JBTHVubnR0Vkp1WlUtN0E4NmhkZ2pUSi1xTVdEZWlQLUFmQUFQaU5CRFVUUGhxMy0xaEpsNElBS3I0VjM1OXd4MnNOTmk5cEJvR1RTT0lvbTF2c2NETlBFai1zMVFxNmttM1pfUQ?oc=5",
+          "title": "Indonesia denies Nvidia chip re-exports amid US scrutiny",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "The Jakarta Post",
+          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQSVJmclpJSklVVUhkTTRobzlXOUE1TkVreXJuQ1BlQnVNaW90ZjNWb2MtRVFBSUdNbDBBQ3h5RlFhTkplOTZPRW54TkRzVjBWa3dpbnJNMlhpdG1YSmE0YUhLSG5mMVFrTXM2bmlCRGlGZFhUUm01eTlaVFZxQ3MtcHdXMlNUdXkzS1piMHBJOHF6eWg1eUdQYkZfTTFkb2VVUVE?oc=5",
+          "title": "Indonesia says it does not re-export Nvidia chips",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "BNN Bloomberg",
+          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPek5yMkZWYUx2RzY2a1ptVnZtSFRPdUR5cmxlNWpUUExsWDYzaVo4bS11S1ZNOFQ1MUp6ZFlBWWZJWmMwS0xIX000aHllMFlyNTdsdFBLZk95TXBvd3Q0WUFIT2FZcUUzNnJiZGNiUVZsX19wX3BzcVcwOXhYcm84eGdNOS1Db3pnTnNvR2VvWXI4bm1mOVNkR2RfWUJTQUc4U2VOdlZhV3IxanRWVG9nTw?oc=5",
+          "title": "Indonesia says it does not re-export Nvidia chips",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false
+    },
+    {
       "key": "536e2e7d76",
       "title": "NORTH KOREAN NATIONAL CHARGED IN ONLINE SCAM AND MONEY LAUNDERING CASE INVOLVING OVER $1.2 BILLION IN TRANSACTIONS",
       "lang": "en",
@@ -3362,7 +3494,7 @@
         "cambodia"
       ],
       "sensitive": false,
-      "heat": 7.17,
+      "heat": 7.15,
       "latest": "2026-12-31T11:55:38+00:00",
       "refs": [
         {
@@ -3411,7 +3543,7 @@
         "cambodia"
       ],
       "sensitive": false,
-      "heat": 6.88,
+      "heat": 6.86,
       "latest": "2027-01-01T08:29:00+00:00",
       "refs": [
         {
@@ -3447,6 +3579,48 @@
       "official": false
     },
     {
+      "key": "daebd54415",
+      "title": "តម្លៃប្រេង ចាប់ពី ថ្ងៃទី១ដល់១១ មករា សាំងធម្មតា ៤ ០៥០រៀល និងម៉ាស៊ូត ៤ ២៥០ រៀល ក្នុង១លីត្រ",
+      "lang": "km",
+      "outlets": 2,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "sensitive": false,
+      "heat": 6.67,
+      "latest": "2027-01-01T06:08:34+00:00",
+      "refs": [
+        {
+          "source": "DAP News",
+          "link": "https://dap-news.com/national/2027/01/01/658795/",
+          "title": "តម្លៃប្រេង ចាប់ពី ថ្ងៃទី១ដល់១១ មករា សាំងធម្មតា ៤ ០៥០រៀល និងម៉ាស៊ូត ៤ ២៥០ រៀល ក្នុង១លីត្រ",
+          "origin": "news",
+          "summary": "ភ្នំពេញ៖ ក្រសួងពាណិជ្ជកម្ម ចេញសេចក្តីជូនដំណឹង ពីតម្លៃប្រេងឥន្ធនៈនៅតាមស្ថានីយ ដោយអនុវត្តចាប់ពីថ្ងៃទី១ ខែមករា ដល់ថ្ងៃទី១១ ខែមករា ឆ្នាំ២០២៧។ បើតាមសេចក្ដីជូនដំណឹង បានឱ្យដឹងថា៖ -សាំងធម្មតា តម្លៃ ៤ ០៥០ រៀល/លីត្រ-ម៉ាស៊ូត តម្លៃ ៤ ២៥០ រៀល/លីត្រ"
+        },
+        {
+          "source": "Vayo FM",
+          "link": "https://t.me/vayofm/67953",
+          "title": "ក្រសួងពាណិជ្ជកម្ម៖«ចាប់ពីថ្ងៃទី១ដល់១១ខែមករា ឆ្នាំ២០២៧ ប្រេងសាំងធម្មតាថ្លៃ ៤ ០៥០រៀល/លីត្រ និងប្រេងម៉ាស៊ូតថ្លៃ ៤ ២៥០រៀល/លីត្រ",
+          "origin": "telegram",
+          "summary": ""
+        }
+      ],
+      "media": [
+        {
+          "type": "photo",
+          "link": "https://t.me/vayofm/67953",
+          "source": "Vayo FM",
+          "published": "2027-01-01T05:27:29+00:00"
+        }
+      ],
+      "official": false
+    },
+    {
       "key": "6f3d393b33",
       "title": "Award-winning Rohingya film brings plight of refugee children to Phnom Penh",
       "lang": "en",
@@ -3461,7 +3635,7 @@
         "malaysia"
       ],
       "sensitive": false,
-      "heat": 6.54,
+      "heat": 6.52,
       "latest": "2027-01-01T04:24:00+00:00",
       "refs": [
         {
@@ -3511,7 +3685,7 @@
         "cambodia"
       ],
       "sensitive": false,
-      "heat": 6.44,
+      "heat": 6.42,
       "latest": "2027-01-01T03:12:18+00:00",
       "refs": [
         {
@@ -3594,7 +3768,7 @@
         "cambodia"
       ],
       "sensitive": false,
-      "heat": 6.3,
+      "heat": 6.28,
       "latest": "2027-01-01T01:28:51+00:00",
       "refs": [
         {
@@ -3793,48 +3967,6 @@
       "official": false
     },
     {
-      "key": "3d1631593d",
-      "title": "Indonesia says it does not re-export Nvidia chips",
-      "lang": "en",
-      "outlets": 3,
-      "growth": -1,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "indonesia"
-      ],
-      "sensitive": false,
-      "heat": 6.0,
-      "latest": "2026-12-30T11:03:23+00:00",
-      "refs": [
-        {
-          "source": "The Jakarta Post",
-          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQSVJmclpJSklVVUhkTTRobzlXOUE1TkVreXJuQ1BlQnVNaW90ZjNWb2MtRVFBSUdNbDBBQ3h5RlFhTkplOTZPRW54TkRzVjBWa3dpbnJNMlhpdG1YSmE0YUhLSG5mMVFrTXM2bmlCRGlGZFhUUm01eTlaVFZxQ3MtcHdXMlNUdXkzS1piMHBJOHF6eWg1eUdQYkZfTTFkb2VVUVE?oc=5",
-          "title": "Indonesia says it does not re-export Nvidia chips",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "BNN Bloomberg",
-          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPek5yMkZWYUx2RzY2a1ptVnZtSFRPdUR5cmxlNWpUUExsWDYzaVo4bS11S1ZNOFQ1MUp6ZFlBWWZJWmMwS0xIX000aHllMFlyNTdsdFBLZk95TXBvd3Q0WUFIT2FZcUUzNnJiZGNiUVZsX19wX3BzcVcwOXhYcm84eGdNOS1Db3pnTnNvR2VvWXI4bm1mOVNkR2RfWUJTQUc4U2VOdlZhV3IxanRWVG9nTw?oc=5",
-          "title": "Indonesia says it does not re-export Nvidia chips",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "CNA Asia",
-          "link": "https://www.channelnewsasia.com/asia/indonesia-says-does-not-re-export-nvidia-chips-6742836",
-          "title": "Indonesia says it does not re-export Nvidia chips",
-          "origin": "news",
-          "summary": "Indonesia's chief economic minister also said that the country is preparing regulations governing the use of high-performance computing hardware in data centres."
-        }
-      ],
-      "media": [],
-      "official": false
-    },
-    {
       "key": "d565aab460",
       "title": "At least four dead and 13 missing after floods hit Indonesia’s Sulawesi island",
       "lang": "en",
@@ -3848,7 +3980,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 5.98,
+      "heat": 5.95,
       "latest": "2027-01-01T09:37:00+00:00",
       "refs": [
         {
@@ -3884,7 +4016,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 5.94,
+      "heat": 5.92,
       "latest": "2027-01-01T09:14:18+00:00",
       "refs": [
         {
@@ -3917,7 +4049,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 5.91,
+      "heat": 5.89,
       "latest": "2027-01-01T08:48:00+00:00",
       "refs": [
         {
@@ -3953,7 +4085,7 @@
         "cambodia"
       ],
       "sensitive": false,
-      "heat": 5.84,
+      "heat": 5.82,
       "latest": "2026-12-31T20:01:00+00:00",
       "refs": [
         {
@@ -3989,7 +4121,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 5.8,
+      "heat": 5.78,
       "latest": "2027-01-01T07:28:00+00:00",
       "refs": [
         {
@@ -4024,7 +4156,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 5.78,
+      "heat": 5.76,
       "latest": "2027-01-01T07:20:00+00:00",
       "refs": [
         {
@@ -4058,7 +4190,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 5.78,
+      "heat": 5.76,
       "latest": "2027-01-01T07:18:11+00:00",
       "refs": [
         {
@@ -4091,7 +4223,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 5.78,
+      "heat": 5.76,
       "latest": "2027-01-01T07:15:00+00:00",
       "refs": [
         {
@@ -4125,7 +4257,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 5.73,
+      "heat": 5.71,
       "latest": "2027-01-01T06:41:00+00:00",
       "refs": [
         {
@@ -4160,7 +4292,7 @@
         "malaysia"
       ],
       "sensitive": false,
-      "heat": 5.56,
+      "heat": 5.54,
       "latest": "2027-01-01T04:35:00+00:00",
       "refs": [
         {
@@ -4193,7 +4325,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 5.43,
+      "heat": 5.41,
       "latest": "2027-01-01T03:02:00+00:00",
       "refs": [
         {
@@ -4233,7 +4365,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 5.26,
+      "heat": 5.24,
       "latest": "2027-01-01T01:00:00+00:00",
       "refs": [
         {
@@ -4268,7 +4400,7 @@
         "cambodia"
       ],
       "sensitive": false,
-      "heat": 5.22,
+      "heat": 5.2,
       "latest": "2026-12-31T12:34:11+00:00",
       "refs": [
         {
@@ -4310,7 +4442,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 5.17,
+      "heat": 5.15,
       "latest": "2027-01-01T00:00:16+00:00",
       "refs": [
         {
@@ -4326,39 +4458,6 @@
           "title": "Maybank Singapore cyberattack: CSA",
           "origin": "news",
           "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false
-    },
-    {
-      "key": "50da1a7597",
-      "title": "US stocks stumble to end 2026, down for fourth straight day",
-      "lang": "en",
-      "outlets": 2,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 5.0,
-      "latest": "2026-12-31T21:54:30+00:00",
-      "refs": [
-        {
-          "source": "Straits Times – Business",
-          "link": "https://www.straitstimes.com/business/companies-markets/us-stocks-stumble-to-end-2026-down-for-fourth-straight-day",
-          "title": "US stocks stumble to end 2026, down for fourth straight day",
-          "origin": "news",
-          "summary": "The Dow Jones Industrial Average fell 441.73 points, or 0.88%, to 49,520.78."
-        },
-        {
-          "source": "CNA Business",
-          "link": "https://www.channelnewsasia.com/business/us-stocks-stumble-end-2026-ai-6745316",
-          "title": "US stocks stumble to end 2026, down for fourth straight day",
-          "origin": "news",
-          "summary": "Much of Wall Street's concern in the latter stages of the year surrounded the durability of the AI boom."
         }
       ],
       "media": [],
@@ -4401,6 +4500,39 @@
       "official": false
     },
     {
+      "key": "50da1a7597",
+      "title": "US stocks stumble to end 2026, down for fourth straight day",
+      "lang": "en",
+      "outlets": 2,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 4.98,
+      "latest": "2026-12-31T21:54:30+00:00",
+      "refs": [
+        {
+          "source": "Straits Times – Business",
+          "link": "https://www.straitstimes.com/business/companies-markets/us-stocks-stumble-to-end-2026-down-for-fourth-straight-day",
+          "title": "US stocks stumble to end 2026, down for fourth straight day",
+          "origin": "news",
+          "summary": "The Dow Jones Industrial Average fell 441.73 points, or 0.88%, to 49,520.78."
+        },
+        {
+          "source": "CNA Business",
+          "link": "https://www.channelnewsasia.com/business/us-stocks-stumble-end-2026-ai-6745316",
+          "title": "US stocks stumble to end 2026, down for fourth straight day",
+          "origin": "news",
+          "summary": "Much of Wall Street's concern in the latter stages of the year surrounded the durability of the AI boom."
+        }
+      ],
+      "media": [],
+      "official": false
+    },
+    {
       "key": "928eac53af",
       "title": "Thailand’s exports on track to top USD400B for first time",
       "lang": "en",
@@ -4415,7 +4547,7 @@
         "vietnam"
       ],
       "sensitive": false,
-      "heat": 4.94,
+      "heat": 4.92,
       "latest": "2026-12-31T21:10:42+00:00",
       "refs": [
         {
@@ -4456,7 +4588,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 4.6,
+      "heat": 4.58,
       "latest": "2026-12-31T17:04:33+00:00",
       "refs": [
         {
@@ -4489,7 +4621,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 4.25,
+      "heat": 4.23,
       "latest": "2026-12-31T12:52:40+00:00",
       "refs": [
         {
@@ -4511,39 +4643,6 @@
       "official": false
     },
     {
-      "key": "234d9f46cd",
-      "title": "Oil prices up 6% after report that US is weighing new Iran strikes",
-      "lang": "en",
-      "outlets": 2,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 4.24,
-      "latest": "2026-12-31T12:50:00+00:00",
-      "refs": [
-        {
-          "source": "Straits Times – Business",
-          "link": "https://www.straitstimes.com/business/oil-prices-up-6-after-report-that-us-is-weighing-new-iran-strikes",
-          "title": "Oil prices up 6% after report that US is weighing new Iran strikes",
-          "origin": "news",
-          "summary": "Both the Brent crude and US West Texas Intermediate futures were on track for their biggest annual gains since 2021."
-        },
-        {
-          "source": "CNA Business",
-          "link": "https://www.channelnewsasia.com/business/oil-surges-7-trump-weighs-resuming-iran-strikes-6744011",
-          "title": "Oil surges 7% as Trump weighs resuming Iran strikes",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false
-    },
-    {
       "key": "9ceba23624",
       "title": "Bacolod Rises As PH Sports Tourism Hub In 2026 — 35,800 Batang Pinoy Delegates, Major Events And Travel Tips",
       "lang": "en",
@@ -4555,7 +4654,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 4.1,
+      "heat": 4.08,
       "latest": "2026-12-31T11:04:38+00:00",
       "refs": [
         {
@@ -4588,7 +4687,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 4.09,
+      "heat": 4.07,
       "latest": "2026-12-31T11:02:30+00:00",
       "refs": [
         {
@@ -4621,7 +4720,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 4.06,
+      "heat": 4.04,
       "latest": "2026-12-31T10:38:00+00:00",
       "refs": [
         {
@@ -4883,42 +4982,6 @@
           "title": "Singapore Hikes Electricity, Gas Tariffs for Q1 2027",
           "origin": "news",
           "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false
-    },
-    {
-      "key": "fdd97d7c33",
-      "title": "US, Iran blame each other over Thailand tourists",
-      "lang": "en",
-      "outlets": 2,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "travel",
-        "economy"
-      ],
-      "countries": [
-        "thailand"
-      ],
-      "sensitive": false,
-      "heat": 4.0,
-      "latest": "2026-12-30T18:00:00+00:00",
-      "refs": [
-        {
-          "source": "New Age BD",
-          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQUVJtak9kZUV4ckgyaUVhUlZ5R0NZaWFRQmZLZXEwdjQtX2QyWmRMZlRGQ2drVnEzQV8xMlFucm5aaGNWdG5mcE5xcEFvMGJINERFSExjVUgtbVZuVUNwb085MlZ2MFh6RW43UHg0a2NraWlqcEFKT1lJaEc0RlhNY2FRYnViMzBScVVSc0Q3cW5tRHM?oc=5",
-          "title": "US, Iran blame each other over Thailand tourists",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "Straits Times – Asia",
-          "link": "https://www.straitstimes.com/asia/se-asia/us-iran-trade-accusations-over-thailand-tourists",
-          "title": "US, Iran trade accusations over Thailand tourists",
-          "origin": "news",
-          "summary": "Thailand grounded flights by US- and EU-sanctioned Iranian airline Mahan Air in December."
         }
       ],
       "media": [],

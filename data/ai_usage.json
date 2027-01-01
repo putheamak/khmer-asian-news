@@ -992,24 +992,24 @@
     }
   },
   "2027-01-01": {
-    "calls": 4,
-    "in": 6966,
-    "out": 5939,
+    "calls": 5,
+    "in": 9118,
+    "out": 8555,
     "usd": 0.0,
     "stories": 0,
-    "runs": 4,
+    "runs": 5,
     "blocked": 0,
     "flex_calls": 0,
     "passed": 0,
-    "failed": 30,
+    "failed": 32,
     "rewritten": 0,
     "rechecked_rewritten": 0,
     "fact_checks": 1,
     "tasks": {
       "write": {
-        "calls": 2,
-        "in": 4726,
-        "out": 4239
+        "calls": 3,
+        "in": 6878,
+        "out": 6855
       },
       "check": {
         "calls": 1,
