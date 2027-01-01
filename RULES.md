@@ -2109,3 +2109,6 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - A story's number belongs to its hour and grows old. So every song story names the time and has the button «🎵 ស្តាប់ចម្រៀងពេញនិយមថ្ងៃនេះ» (field `song`), which opens the song page (taprom.com/#songs) and shows the place NOW.
 - «▶ ចាក់ទាំងអស់ / Play all» on the song page: on phones and tablets a small player above the bottom buttons (picture always in sight, 200 px, YouTube's terms), on computers the left bar.
 - One song summary a week, Friday 17:36: SONGS-WEEKLY.md. (The three open questions of 18:40 are answered.)
+
+### 1 Jan 2027, 22:25 — the song page names the songs that are missing (Mak)
+- Not "covers and foreign songs" in general: the note lists them, «ដូចជា បទចម្រៀង #១ …, #៦ …», and changes by itself with each chart (`chart_out`). A song that Mak hid or has not checked yet is listed too. A title with a border/war/gambling word: number only.

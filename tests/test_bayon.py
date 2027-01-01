@@ -293,11 +293,14 @@ def test_song_numbers_are_the_places_of_today_and_are_read_again(tmp_path):
     now = dt.datetime(2027, 1, 1, 14, tzinfo=dt.timezone.utc)
     lib = {i: {"id": i, "title": i, "channel": "C", "topic": "songs", "lang": "km", "secs": 200, "priv": True, "found": "trend", "added": "2026-12-30", "published": "2026-12-31", "views": 5} for i in ("hit", "new", "gone")}
     state = {"videos": lib, "courses": {}, "song_chart": {"2026-12-31": ["hit", "gone"], "2027-01-01": ["cover", "hit", "x", "new"]}}
-    bayon.chart_now(state, lib, now, api=lambda *a, **k: {"items": [{"id": i, "statistics": {"viewCount": "9"}} for i in ("cover", "new", "hit")]})
+    bayon.chart_now(state, lib, now, api=lambda *a, **k: {"items": [{"id": i, "snippet": {"title": {"cover": "បទ Khmer Cover Song សំនៀង..."}.get(i, i)}, "statistics": {"viewCount": "9"}} for i in ("cover", "new", "hit")]})
     bayon.write_skills(state, {}, now, ())
     v = {x["id"]: x for x in json.loads((tmp_path / "life.json").read_text(encoding="utf-8"))["videos"]}
     assert (v["new"]["rk"], v["hit"]["rk"], v["gone"].get("rk")) == (2, 3, None) and v["new"]["views"] == 9
     s = json.loads((tmp_path / "songs.json").read_text(encoding="utf-8"))
     assert [(x["id"], x.get("rk")) for x in s["songs"]] == [("new", 2), ("hit", 3), ("gone", None)] and s["chart_n"] == 3 and s["chart_at"].startswith("2027-01-01T14")
+    out = json.loads((tmp_path / "life.json").read_text(encoding="utf-8"))["chart_out"]            # 22:25: the missing numbers are named
+    assert out == [{"id": "cover", "rk": 1, "title": "បទ Khmer Cover Song"}]
+    assert bayon.chart_name("A war song", {"chart_name_skip": ["war"]}) == "" and bayon.chart_name("X | By N | Y", {}) == "X"
     bayon.chart_now(state, lib, now, api=lambda *a, **k: 1 / 0)          # YouTube does not answer: the last chart stays
     assert state["song_chart"]["2027-01-01"] == ["cover", "new", "hit"]

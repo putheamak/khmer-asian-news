@@ -325,16 +325,26 @@ def song_ranks(charts: dict, now: datetime, days: int) -> list[str]:
 def chart_now(state: dict, lib: dict, now: datetime, api=None) -> None:
     """1 Jan 2027 21:40 (Mak): the numbers on the song page are the places in the chart of TODAY, read again at every run (1 unit), not once a day."""
     try:
-        items = (api or yt_api)("videos", part="statistics", chart="mostPopular", regionCode="KH", videoCategoryId="10", maxResults=50).get("items") or []
+        items = (api or yt_api)("videos", part="snippet,statistics", chart="mostPopular", regionCode="KH", videoCategoryId="10", maxResults=50).get("items") or []
     except Exception as e:  # noqa: BLE001
         log.warning("Bayon song chart (again today) failed: %s", e)
         return
     if items:
         state.setdefault("song_chart", {})[now.strftime("%Y-%m-%d")] = [x["id"] for x in items]
         state["chart_at"] = now.isoformat(timespec="seconds")
+        state["chart_names"] = {x["id"]: html.unescape((x.get("snippet") or {}).get("title", "")) for x in items}
         for x in items:
             if x["id"] in lib:
                 lib[x["id"]]["views"] = max(lib[x["id"]].get("views", 0), int((x.get("statistics") or {}).get("viewCount") or 0))
+
+
+def chart_name(title: str, cfg: dict) -> str:
+    """A short title for the note on the song page; "" (only the number) when the title has a word that never goes on the site."""
+    if skip_reason(title, "", cfg, None) or any(has_word(title.lower(), w) for w in cfg.get("chart_name_skip", [])):
+        return ""
+    t = re.split(r"\s*[|\[]", title)[0]
+    m = re.match(r"(.*?cover song)\b", t, re.I)
+    return (m.group(1) if m else t).strip(" .…-")[:70]
 
 
 def trending(cfg: dict, api=None, chart: list | None = None) -> list[dict]:
@@ -517,7 +527,7 @@ def run(cfg_all: dict, fetch=None, playable=None, short=None) -> dict:
                     old = (now - timedelta(days=int(cfg.get("trend_days", 30)))).isoformat(timespec="seconds")
                     for v in [v for v in lib.values() if v.get("found") == "trend" and v.get("added", "") < old and v["id"] not in ch.get("show", [])]:
                         lib.pop(v["id"], None)
-        elif cfg.get("trend_songs"):
+        if cfg.get("trend_songs"):
             chart_now(state, lib, now)
         if state.get("searched") != day and cfg.get("skills_search"):
             for v in search_skills(cfg):
@@ -699,6 +709,8 @@ def write_skills(state: dict, cfg: dict, now: datetime, fields: tuple) -> None:
         life.append(x)
     out = {"updated": now.isoformat(timespec="seconds"), "courses": shown}
     chart_info = {"chart_at": state.get("chart_at") or "", "chart_n": len(today)}
+    on_page, names = {x["id"] for x in life}, state.get("chart_names") or {}
+    chart_info["chart_out"] = [{"id": i, "rk": n, "title": chart_name(names[i], cfg)} for i, n in today.items() if i not in on_page and names.get(i)]   # 1 Jan 22:25 (Mak): name the songs we do not show
     LIFE_OUT.write_text(json.dumps({"updated": out["updated"], "song_days": min(sdays, max(1, len(charts))), **chart_info, "videos": life, "watching": state.get("watching", {})}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     # 1 Jan 2027 (Mak): the song player in the left bar: only the songs, in their own small file, same order as the tab «ចម្រៀង»
     songs = sorted((x for x in life if x["topic"] == "songs"), key=lambda x: x["published"], reverse=True)

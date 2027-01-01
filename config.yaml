@@ -702,6 +702,7 @@ bayon:
   cambodia_days: 45
   cambodia_search: ["Cambodia travel", "Cambodia street food", "ទេសចរណ៍ កម្ពុជា", "Angkor Wat Siem Reap", "Cambodia province village life", "វប្បធម៌ខ្មែរ ប្រពៃណី"]
   cambodia_words: [cambodia, cambodian, khmer, angkor, phnom penh, siem reap, battambang, kampot, kep, sihanoukville, mondulkiri, ratanakiri, កម្ពុជា, ខ្មែរ, អង្គរ, ភ្នំពេញ, សៀមរាប, បាត់ដំបង, កំពត]
+  chart_name_skip: [border, thai, thailand, siam, war, army, military, soldier, casino, ព្រំដែន, ថៃ, សៀម, ទ័ព, ទាហាន, សង្គ្រាម]   # 1 Jan 2027: a missing chart song with such a word in its title is shown as a number only
   trend_skip: [remix, cover, mashup, remake, nonstop, non stop, karaoke, collection, playlist, ai, "ai cover", reaction, lyrics video compilation, រីមិច, រីមិក្ស, លំនាំបទ, បទកំពុងល្បីក្នុង, ជម្រើសបទ, ប្រជុំបទ,
     border, thai, thailand, siam, war, army, military, soldier, landmine, ព្រំដែន, ថៃ, សៀម, ទ័ព, ទាហាន, សង្គ្រាម, scam, casino, trafficking, prostitute, nightlife, ladyboy, "red light", girls, bar, killed, arrested, ishowspeed]
   # 27 Dec: whole courses for Mak's review (shown to readers only after his «បង្ហាញ»)
