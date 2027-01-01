@@ -419,7 +419,7 @@ def merge_languages(stories: list[dict], cfg: dict) -> list[dict]:
     return sorted(keep, key=lambda s: s["latest"] or "", reverse=True)
 
 
-def publish(data: dict, cfg: dict) -> dict:
+def publish(data: dict, cfg: dict, only_hand: bool = False) -> dict:
     """docs/radar.json: the talking points shown on the website (ព័ត៌មានថ្មីៗ). Only what the site needs.
     ⚠️ sensitive stories (border, military, land…) stay off the site unless `radar: publish_sensitive: true`."""
     from .dedupe import dedupe, pick_by_quota, region
@@ -474,6 +474,13 @@ def publish(data: dict, cfg: dict) -> dict:
                 continue
             chosen.append({**c, "region": region(c, cfg), "_known": False})
             used += 1
+    # 1 Jan 2027: stories Claude wrote a summary for (data/hand_briefs.json) always get their place
+    from .hand import FILE as HAND, apply as hand_apply, waiting
+    hand = set(read_json(HAND, {}))
+    have = {c["key"] for c in chosen}
+    chosen += [{**c, "_known": False} for c in waiting(cfg, data, written=True) if c["key"] in hand and c["key"] not in have]
+    if only_hand:                                    # no search and no AI writing in this run: only the written ones are new
+        chosen = [c for c in chosen if c["_known"] or c["key"] in hand]
     for s in chosen:
         lang = s["lang"]
         if True:
@@ -554,7 +561,9 @@ def publish(data: dict, cfg: dict) -> dict:
     report: list[str] = []
     from .brief import recheck
     recheck(stories, cfg, report)                    # summaries made under older rules are checked again
-    add_briefs(stories, cfg, report)
+    hand_apply(stories, report)
+    if not only_hand:
+        add_briefs(stories, cfg, report)
     for s in stories:
         fix_facts(s)                                 # 27 Dec: ASEAN has 11 members, older stories too
     stories = merge_languages(stories, cfg)
@@ -675,6 +684,19 @@ def check_report(site: dict, cfg: dict) -> str:
         out += ["", "⚑ Reported by readers (hidden summaries wait for you in Review):"]
         out += [f"- {titles.get(f['key'], f['key'])}: {f.get('reports', 0)} report(s), {f.get('state') or 'shown'}" for f in flags]
     return "\n".join(out)
+
+
+def run_hand(cfg: dict, send: bool = True) -> dict:
+    """Publish the summaries Claude wrote (Mak, 1 Jan 2027): the headlines of the last radar run, no new search, no AI writing."""
+    from .brief import set_free
+    set_free(cfg.get("brief") or {})                 # the small jobs (photo choice, repeats) on the free light model
+    data = {**read_json(RADAR, {}), "updated": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    site = publish(data, cfg, only_hand=True)
+    text = f"🆕 {site.get('new', 0)} stories written by Claude are going onto taprom.com now. Please read them when you can (⋯ → ✏️ to correct).\n\n" + (check_report(site, cfg) or "")
+    log.info("\n%s", text)
+    if send:
+        send_message(text)
+    return site
 
 
 def run(cfg: dict, send: bool = True) -> dict:

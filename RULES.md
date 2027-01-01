@@ -2082,3 +2082,10 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - A light model writes, the other light one checks, a good model must approve; without that yes nothing is published (quality stays a must). Up to about 10 stories a day; some days fewer, because free Google is often busy.
 - Ask shares the same free key and its good models; it falls back to the light ones.
 - Lessons of this day: stopping a run loses what it had finished and used; measure the free number first; "PerDay" of several models runs out together.
+
+### 1 Jan 2027, 17:45 — paid Gemini paused until Mak says "yes, we go paid again"; Claude writes the summaries once a day
+- His words: "pause the plan for paid plan for gemini until I say yes, we go paid again… summery once a day from today onward."
+- Every day at 07:46 (Cambodia) a scheduled task of Claude writes 4 to 8 stories: NEWS-DAILY.md. Same bar as always (outlets, no repeats, no sport/politics…), same code check; Claude reads the articles themselves, not only headlines.
+- Written summaries wait in data/hand_briefs.json; `radar.yml` with `hand=true` publishes them (photo, share card, site) without a new search. The normal radar runs and the free Google stories go on as extras.
+- No AI bill. It uses part of Mak's Claude plan.
+- Lesson: the waiting list had a Maybank story that was already on the site twice under other words. Read the "ALREADY ON THE SITE" list for every choice.

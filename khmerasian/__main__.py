@@ -34,6 +34,10 @@ def main() -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("radar")
     r.add_argument("--no-send", action="store_true")
+    r.add_argument("--hand", action="store_true", help="only publish the summaries Claude wrote (data/hand_briefs.json)")
+    sub.add_parser("news-list", help="stories that wait for a summary (NEWS-DAILY.md)")
+    ns = sub.add_parser("news-save", help="check and keep written summaries (NEWS-DAILY.md)")
+    ns.add_argument("file")
     fc = sub.add_parser("feedcheck")
     fc.add_argument("--probe", action="store_true")
     w = sub.add_parser("watch")
@@ -55,6 +59,17 @@ def main() -> None:
     t.add_argument("--note", default="")
     t.add_argument("--page", default="")
     a = ap.parse_args()
+    if a.cmd == "news-list":
+        from .hand import show
+        show(load_config())
+        return
+    if a.cmd == "news-save":
+        from .hand import save
+        raise SystemExit(save(load_config(), a.file))
+    if a.cmd == "radar" and a.hand:
+        from .radar import run_hand
+        run_hand(load_config(), send=not a.no_send)
+        return
     if a.cmd == "radar":
         from .radar import run
         log_to_file()

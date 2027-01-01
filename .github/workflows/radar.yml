@@ -24,6 +24,10 @@ on:
         description: "Started by the Cloudflare timer (skips if it already ran)"
         required: false
         default: "false"
+      hand:
+        description: "true = only publish the summaries written by Claude (data/hand_briefs.json), no new search"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
@@ -69,9 +73,9 @@ jobs:
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}   # topic photos (optional)
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}             # topic photos, backup (optional)
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}           # news channels when YouTube's public feed does not answer (30 Dec, free)
-        run: python -m khmerasian radar
+        run: python -m khmerasian radar ${{ inputs.hand == 'true' && '--hand' || '' }}
       - name: Bayon videos (knowledge library, 12 Dec)
-        if: steps.recent.outputs.skip != 'true'
+        if: steps.recent.outputs.skip != 'true' && inputs.hand != 'true'
         continue-on-error: true          # never holds up the news
         timeout-minutes: 10
         env:
