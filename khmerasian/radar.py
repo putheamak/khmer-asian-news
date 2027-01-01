@@ -503,7 +503,7 @@ def publish(data: dict, cfg: dict, only_hand: bool = False) -> dict:
                         # one photo per story: an original post we may embed (photos.py: Telegram photo > YouTube > Telegram video)
                         "media": pick_embed(s["media"]), "region": s["region"], **({"single": True} if s.get("single") else {}),
                         **({"critical": True} if s.get("critical") else {}),
-                        **({"own": True} if s.get("own") else {}), **({"yt": s["youtube"]} if s.get("youtube") else {})})
+                        **({"own": True} if s.get("own") else {}), **({"song": s["song"]} if s.get("song") else {}), **({"yt": s["youtube"]} if s.get("youtube") else {})})
     for s in out:
         s["outlets"] = len(s["refs"])                # the number readers can count in the list
         s["global"] = not (set(s["countries"]) & sea)

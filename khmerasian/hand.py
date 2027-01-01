@@ -45,10 +45,11 @@ def waiting(cfg: dict, data: dict | None = None, written: bool = False) -> list[
 
 
 def own_stories() -> list[dict]:
-    """Stories Mak asked for himself that no news outlet reports (first: the song chart, 1 Jan 2027). Entry field `own` = {topics, countries, refs, media}.
+    """Stories Mak asked for himself that no news outlet reports (first: the song chart, 1 Jan 2027). Entry field `own` = {topics, countries, refs, media, song?}
+    (song = YouTube id: a button to the song page with the song's place now; "1" = the button alone).
     Only on his word, never chosen by Claude: the 2-outlet rule stays for everything else."""
     return [{"key": k, "title": b["title_km"], "lang": "km", "outlets": len(b["own"]["refs"]), "topics": b["own"]["topics"], "countries": b["own"]["countries"], "region": "cambodia",
-             "sensitive": False, "official": False, "refs": b["own"]["refs"], "media": b["own"].get("media") or [], "latest": b["written"], "first": b["written"], "own": True}
+             "sensitive": False, "official": False, "refs": b["own"]["refs"], "media": b["own"].get("media") or [], "latest": b["written"], "first": b["written"], "own": True, **({"song": b["own"]["song"]} if b["own"].get("song") else {})}
             for k, b in read_json(FILE, {}).items() if b.get("own")]
 
 
@@ -133,3 +134,19 @@ def apply(stories: list[dict], report: list) -> int:
     if n:
         log.info("Summaries written by Claude: %d", n)
     return n
+
+
+def song_week(state: dict | None = None) -> str:
+    """The facts for the weekly song summary: each song's place on every stored day of the last 7 (the last chart read that day), newest chart first."""
+    st = state or read_json(DATA / "bayon.json", {})
+    charts, lib = st.get("song_chart") or {}, st.get("videos") or {}
+    days = sorted(charts)[-7:]
+    if not days:
+        return "no chart stored"
+    last, before = charts[days[-1]], {i for d in sorted(charts)[:-7] for i in charts[d]}
+    out = [f"chart read at {st.get('chart_at')} (UTC) | {len(last)} songs | days: {', '.join(d[5:] for d in days)}", "place now | places per day | days as #1 | days on the chart | NEW = never on a stored chart before these days"]
+    for i in dict.fromkeys(last + [i for d in reversed(days) for i in charts[d]]):       # each song once
+        v, p = lib.get(i) or {}, [charts[d].index(i) + 1 if i in charts[d] else 0 for d in days]
+        out.append(f"{'#%d' % (last.index(i) + 1) if i in last else 'out'} | {' '.join(str(x) if x else '-' for x in p)} | {p.count(1)} | {sum(map(bool, p))} | {'NEW' if before and i not in before else ''} | {i} | "
+                   + (f"{v['title']} | {v.get('channel')} | posted {str(v.get('published'))[:16]} | {v.get('views')} views worldwide" if v else "not on our page (cover, foreign…): name it only after reading its YouTube title"))
+    return "\n".join(out)

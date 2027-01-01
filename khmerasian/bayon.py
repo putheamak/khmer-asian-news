@@ -322,6 +322,21 @@ def song_ranks(charts: dict, now: datetime, days: int) -> list[str]:
     return sorted(pts, key=lambda i: -pts[i])
 
 
+def chart_now(state: dict, lib: dict, now: datetime, api=None) -> None:
+    """1 Jan 2027 21:40 (Mak): the numbers on the song page are the places in the chart of TODAY, read again at every run (1 unit), not once a day."""
+    try:
+        items = (api or yt_api)("videos", part="statistics", chart="mostPopular", regionCode="KH", videoCategoryId="10", maxResults=50).get("items") or []
+    except Exception as e:  # noqa: BLE001
+        log.warning("Bayon song chart (again today) failed: %s", e)
+        return
+    if items:
+        state.setdefault("song_chart", {})[now.strftime("%Y-%m-%d")] = [x["id"] for x in items]
+        state["chart_at"] = now.isoformat(timespec="seconds")
+        for x in items:
+            if x["id"] in lib:
+                lib[x["id"]]["views"] = max(lib[x["id"]].get("views", 0), int((x.get("statistics") or {}).get("viewCount") or 0))
+
+
 def trending(cfg: dict, api=None, chart: list | None = None) -> list[dict]:
     """27 Dec 14:50 (Mak): trending songs, Khmer and English (YouTube's music chart in Cambodia, 1 API unit) and new videos about Cambodia (travel, food, culture;
     100 units a search) for his review in «Skills». Never by itself on the site. Left out: remixes, covers, AI songs, long mixes, border/politics/crime."""
@@ -487,6 +502,7 @@ def run(cfg_all: dict, fetch=None, playable=None, short=None) -> dict:
             if chart:
                 keep = (now - timedelta(days=40)).strftime("%Y-%m-%d")
                 state["song_chart"] = {**{d: x for d, x in state.get("song_chart", {}).items() if d > keep}, now.strftime("%Y-%m-%d"): chart}
+                state["chart_at"] = now.isoformat(timespec="seconds")
             for v in fresh:
                 if v["id"] in lib:
                     lib[v["id"]]["views"] = max(lib[v["id"]].get("views", 0), v["views"])
@@ -501,6 +517,8 @@ def run(cfg_all: dict, fetch=None, playable=None, short=None) -> dict:
                     old = (now - timedelta(days=int(cfg.get("trend_days", 30)))).isoformat(timespec="seconds")
                     for v in [v for v in lib.values() if v.get("found") == "trend" and v.get("added", "") < old and v["id"] not in ch.get("show", [])]:
                         lib.pop(v["id"], None)
+        elif cfg.get("trend_songs"):
+            chart_now(state, lib, now)
         if state.get("searched") != day and cfg.get("skills_search"):
             for v in search_skills(cfg):
                 if v["id"] in lib or v["id"] in cfg.get("hide", []) or skip_reason(v["title"], v["desc"], cfg, "skills"):
@@ -656,6 +674,7 @@ def write_skills(state: dict, cfg: dict, now: datetime, fields: tuple) -> None:
     charts, sdays = state.get("song_chart", {}), int(cfg.get("song_days", 7))
     week, month = song_ranks(charts, now, sdays), set(song_ranks(charts, now, 30))
     place = {i: n for n, i in enumerate(week + [i for i in song_ranks(charts, now, 30) if i not in week], 1)}
+    today = {i: n for n, i in enumerate(charts[max(charts)], 1)} if charts else {}      # 1 Jan 2027 21:40 (Mak): #1, #2… = the real place in the newest chart
     month_ago = (now - timedelta(days=30)).isoformat(timespec="seconds")
     for v in sorted([v for v in lib.values() if v.get("priv") and not v.get("course")], key=lambda v: v.get("score", 0), reverse=True):
         if not v.get("secs"):
@@ -673,16 +692,19 @@ def write_skills(state: dict, cfg: dict, now: datetime, fields: tuple) -> None:
                  g=v["topic"] if v.get("found") == "trend" else (v.get("g") or groups.get(v.get("q")) or "other") if v.get("found") else "moeys" if v.get("lang") == "km" else "en", **({"r": 1} if wait else {}))
         if v["id"] in lesson_of:
             x["c"] = lesson_of[v["id"]]
-        if v["topic"] == "songs" and v["id"] in place:
-            x["rk"] = place[v["id"]]
+        if v["topic"] == "songs" and v["id"] in today:
+            x["rk"] = today[v["id"]]
+        elif v["topic"] == "songs" and v["id"] in place:
+            x["wk"] = place[v["id"]]                         # not in the chart any more: under «hits of the last days», without a number
         life.append(x)
     out = {"updated": now.isoformat(timespec="seconds"), "courses": shown}
-    LIFE_OUT.write_text(json.dumps({"updated": out["updated"], "song_days": min(sdays, max(1, len(charts))), "videos": life, "watching": state.get("watching", {})}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    chart_info = {"chart_at": state.get("chart_at") or "", "chart_n": len(today)}
+    LIFE_OUT.write_text(json.dumps({"updated": out["updated"], "song_days": min(sdays, max(1, len(charts))), **chart_info, "videos": life, "watching": state.get("watching", {})}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     # 1 Jan 2027 (Mak): the song player in the left bar: only the songs, in their own small file, same order as the tab «ចម្រៀង»
     songs = sorted((x for x in life if x["topic"] == "songs"), key=lambda x: x["published"], reverse=True)
-    songs.sort(key=lambda x: x.get("rk", 999))
-    (LIFE_OUT.parent / "songs.json").write_text(json.dumps({"updated": out["updated"], "song_days": min(sdays, max(1, len(charts))),
-        "songs": [{k: x[k] for k in ("id", "title", "channel", "secs", "r") if k in x} for x in songs]}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    songs.sort(key=lambda x: x.get("rk") or 100 + x.get("wk", 900))
+    (LIFE_OUT.parent / "songs.json").write_text(json.dumps({"updated": out["updated"], **chart_info,
+        "songs": [{k: x[k] for k in ("id", "title", "channel", "secs", "r", "rk") if k in x} for x in songs]}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     # 22 Dec 20:25 (Mak: "go ahead with courses"): the COURSES are public — readers get only them, in their own file
     COURSES_OUT.write_text(json.dumps({"updated": out["updated"], "courses": out["courses"]}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 

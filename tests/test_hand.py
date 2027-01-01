@@ -75,3 +75,9 @@ def test_a_story_mak_ordered_is_offered_with_its_video(tmp_path, monkeypatch):
     assert hand.save(cfg, str(f)) == 0
     s, = hand.own_stories()
     assert s["own"] and s["media"] and hand.apply([s], []) == 1 and s["brief_km"]
+
+
+def test_song_week_gives_places_per_day():
+    st = {"chart_at": "x", "song_chart": {"2027-01-01": ["a", "b"], "2027-01-02": ["c", "a"]}, "videos": {"a": {"title": "A song", "channel": "Ch", "published": "2026-12-31", "views": 9}}}
+    t = hand.song_week(st).splitlines()
+    assert t[2].startswith("#1 | - 1 | 1 | 1 |") and "not on our page" in t[2] and t[3].startswith("#2 | 1 2 | 1 | 2 |") and "A song" in t[3] and t[4].startswith("out | 2 - |")

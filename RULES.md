@@ -2101,4 +2101,11 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - **Player in the left bar** (`#mus` in docs/index.html, data docs/songs.json, written with Bayon's files at each radar run; a new chart once a day): same songs, order and numbers as Bayon › «ចម្រៀង»; what Mak hides there leaves the player too.
   Nothing plays before ▶. «ចាក់បន្ត / Non-stop» is on at first, each reader can switch it off; after the last song it starts again. It goes on while the reader moves inside the app; another video pauses it.
   It is YouTube's own player, always visible and at least 200×200 px (YouTube's terms; never hide the picture or play only the sound). So: computers from 980 px wide, not on phones. Test: tools/local/check_songs.py.
-- Waits for Mak: order by 7 days or by today's chart; a player for phones; a song summary every week.
+- (Answered 21:40, see below.)
+
+### 1 Jan 2027, 21:40 — songs: the summary and the page say the same number (Mak)
+- He saw #9 in the summary and #28 on the page for the same song: the page counted places over 7 days, and only among the songs it shows. **Now the number on the page, in the player and in a story = the song's real place on YouTube's Cambodia chart of today.** `song_days` is used only for songs that left the chart («ពេញនិយមនៅថ្ងៃមុនៗ», without a number).
+- The chart is read again at every radar run (1 unit); the page says the time it was read. Numbers can be missing: covers and foreign songs are not shown; the note says so.
+- A story's number belongs to its hour and grows old. So every song story names the time and has the button «🎵 ស្តាប់ចម្រៀងពេញនិយមថ្ងៃនេះ» (field `song`), which opens the song page (taprom.com/#songs) and shows the place NOW.
+- «▶ ចាក់ទាំងអស់ / Play all» on the song page: on phones and tablets a small player above the bottom buttons (picture always in sight, 200 px, YouTube's terms), on computers the left bar.
+- One song summary a week, Friday 17:36: SONGS-WEEKLY.md. (The three open questions of 18:40 are answered.)

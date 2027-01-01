@@ -36,6 +36,7 @@ def main() -> None:
     r.add_argument("--no-send", action="store_true")
     r.add_argument("--hand", action="store_true", help="only publish the summaries Claude wrote (data/hand_briefs.json)")
     sub.add_parser("news-list", help="stories that wait for a summary (NEWS-DAILY.md)")
+    sub.add_parser("song-week", help="the song chart of the last 7 days (SONGS-WEEKLY.md)")
     ns = sub.add_parser("news-save", help="check and keep written summaries (NEWS-DAILY.md)")
     ns.add_argument("file")
     fc = sub.add_parser("feedcheck")
@@ -62,6 +63,10 @@ def main() -> None:
     if a.cmd == "news-list":
         from .hand import show
         show(load_config())
+        return
+    if a.cmd == "song-week":
+        from .hand import song_week
+        print(song_week())
         return
     if a.cmd == "news-save":
         from .hand import save
