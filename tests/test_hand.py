@@ -62,3 +62,16 @@ def test_the_publishing_run_sends_mak_a_message(monkeypatch):
     monkeypatch.setattr(radar, "publish", lambda data, cfg, only_hand=False: {"new": 2, "report": []})
     radar.run_hand(load_config(), send=True)
     assert sent and "2 stories written by Claude" in sent[0]
+
+
+def test_a_story_mak_ordered_is_offered_with_its_video(tmp_path, monkeypatch):
+    """1 Jan, 18:40: the song chart. No news outlet reports it; only his own orders may do that."""
+    cfg = setup(tmp_path, monkeypatch, [])
+    f = tmp_path / "x.json"
+    own = {"topics": ["people"], "countries": ["cambodia"], "refs": story("z", 1)["refs"], "media": [{"type": "video", "link": "https://www.youtube.com/watch?v=OVB_ywCnidY"}]}
+    f.write_text(json.dumps({"song": GOOD}))
+    assert hand.save(cfg, str(f)) == 1               # without `own` it is refused like any unknown story
+    f.write_text(json.dumps({"song": {**GOOD, "own": own}}))
+    assert hand.save(cfg, str(f)) == 0
+    s, = hand.own_stories()
+    assert s["own"] and s["media"] and hand.apply([s], []) == 1 and s["brief_km"]

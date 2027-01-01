@@ -44,6 +44,14 @@ def waiting(cfg: dict, data: dict | None = None, written: bool = False) -> list[
     return out
 
 
+def own_stories() -> list[dict]:
+    """Stories Mak asked for himself that no news outlet reports (first: the song chart, 1 Jan 2027). Entry field `own` = {topics, countries, refs, media}.
+    Only on his word, never chosen by Claude: the 2-outlet rule stays for everything else."""
+    return [{"key": k, "title": b["title_km"], "lang": "km", "outlets": len(b["own"]["refs"]), "topics": b["own"]["topics"], "countries": b["own"]["countries"], "region": "cambodia",
+             "sensitive": False, "official": False, "refs": b["own"]["refs"], "media": b["own"].get("media") or [], "latest": b["written"], "first": b["written"], "own": True}
+            for k, b in read_json(FILE, {}).items() if b.get("own")]
+
+
 def show(cfg: dict) -> None:
     old = sorted(read_json(DATA.parent / "docs" / "radar.json", {}).get("stories") or [], key=lambda o: o.get("published") or "", reverse=True)
     print("# ALREADY ON THE SITE (never write the same news again)")
@@ -81,7 +89,7 @@ def save(cfg: dict, path: str) -> int:
     from pathlib import Path
     new, by_key, bad = json.loads(Path(path).read_text(encoding="utf-8")), {s["key"]: s for s in waiting(cfg)}, 0
     for k, b in new.items():
-        p = problems(b, by_key[k], cfg) if k in by_key else ["this story does not wait for a summary (see news-list)"]
+        p = problems(b, b["own"] if b.get("own") else by_key[k], cfg) if k in by_key or b.get("own") else ["this story does not wait for a summary (see news-list)"]
         print(("✅ " if not p else "❌ ") + k + " " + str(b.get("title_en"))[:70] + "".join(f"\n   - {x}" for x in p))
         bad += bool(p)
     if bad:
@@ -91,7 +99,7 @@ def save(cfg: dict, path: str) -> int:
     now = datetime.now(timezone.utc)
     for k, b in new.items():
         have[k] = {**{x: str(b.get(x) or "").strip() for x in NEED + ("background_km", "background_en", "photo_words")}, "by": "claude", "written": now.isoformat(timespec="seconds"),
-                   **({"countries": b["countries"]} if b.get("countries") else {}),
+                   **({"own": b["own"]} if b.get("own") else {}), **({"countries": b["countries"]} if b.get("countries") else {}),
                    **({"read": [{"source": r["source"], "title": r["title"], "link": r["link"]} for r in b["read"]]} if b.get("read") else {})}
     old = (now - timedelta(days=20)).isoformat()
     write_json(FILE, {k: v for k, v in have.items() if v.get("written", "9") >= old})

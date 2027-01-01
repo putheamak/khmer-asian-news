@@ -475,10 +475,11 @@ def publish(data: dict, cfg: dict, only_hand: bool = False) -> dict:
             chosen.append({**c, "region": region(c, cfg), "_known": False})
             used += 1
     # 1 Jan 2027: stories Claude wrote a summary for (data/hand_briefs.json) always get their place
-    from .hand import FILE as HAND, apply as hand_apply, waiting
+    from .hand import FILE as HAND, apply as hand_apply, own_stories, waiting
     hand = set(read_json(HAND, {}))
     have = {c["key"] for c in chosen}
     chosen += [{**c, "_known": False} for c in waiting(cfg, data, written=True) if c["key"] in hand and c["key"] not in have]
+    chosen += [{**o, "_known": False} for o in own_stories() if o["key"] not in known_keys]   # 1 Jan 18:40: a story Mak ordered himself (the song chart)
     if only_hand:                                    # no search and no AI writing in this run: only the written ones are new
         chosen = [c for c in chosen if c["_known"] or c["key"] in hand]
     for s in chosen:
@@ -502,7 +503,7 @@ def publish(data: dict, cfg: dict, only_hand: bool = False) -> dict:
                         # one photo per story: an original post we may embed (photos.py: Telegram photo > YouTube > Telegram video)
                         "media": pick_embed(s["media"]), "region": s["region"], **({"single": True} if s.get("single") else {}),
                         **({"critical": True} if s.get("critical") else {}),
-                        **({"yt": s["youtube"]} if s.get("youtube") else {})})
+                        **({"own": True} if s.get("own") else {}), **({"yt": s["youtube"]} if s.get("youtube") else {})})
     for s in out:
         s["outlets"] = len(s["refs"])                # the number readers can count in the list
         s["global"] = not (set(s["countries"]) & sea)
@@ -533,12 +534,12 @@ def publish(data: dict, cfg: dict, only_hand: bool = False) -> dict:
             for f in ("merged", "updated", "photo", "photo_words", "photo_tried"):
                 if o.get(f) and not n.get(f):
                     n[f] = o[f]
-        elif (real_outlets(o.get("refs") or [], cfg) < (1 if o.get("critical") else rc.get("min_outlets_site", 2))
+        elif (not o.get("own") and real_outlets(o.get("refs") or [], cfg) < (1 if o.get("critical") else rc.get("min_outlets_site", 2))
               and not ({o["key"], *(o.get("merged") or [])} & kept)   # Mak's hand-corrected story stays (9 Dec 22:49)
               # stories already on the site before the weak-source rule keep the old count (Mak, 9 Dec 22:56: keep them)
               and not ((o.get("published") or o.get("first") or "9") < rc.get("weak_rule_since", "") and len(o.get("refs") or []) >= rc.get("min_outlets_site", 2))):
             pass                                     # Mak, 5 Dec: every story on the site needs 2+ independent outlets
-        elif skip_reason(" ".join([o.get("title") or "", o.get("title_en") or ""] + [r["title"] for r in o["refs"]]), cfg):
+        elif not o.get("own") and skip_reason(" ".join([o.get("title") or "", o.get("title_en") or ""] + [r["title"] for r in o["refs"]]), cfg):
             pass                                     # a story our rules now exclude (e.g. party politics) leaves the site
         elif (o.get("latest") or "") >= cutoff and (rc.get("publish_sensitive", False) or not hits(
                 cfg.get("sensitive") or [], " ".join([o.get("title") or "", o.get("title_en") or ""] + [r["title"] for r in o["refs"]]))):

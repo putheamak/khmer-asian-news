@@ -2093,3 +2093,8 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 ### 1 Jan 2027, 18:21 — summaries by Claude TWICE a day: 07:46 and 16:46 (replaces "once a day" above)
 - Mak: "Ok 2 times as recommendations, however, the schedule shall be 07:46 and 4:46PM." About 5 stories each time, about 10 a day.
 - One scheduled task runs at both times. If his Claude plan's limit runs out too fast, go back to one on his word.
+
+### 1 Jan 2027, 18:40 — the most listened songs: a news-style summary and a player in the left bar (Mak)
+- Mak ordered a summary of the song chart with VannDa's new song. It has no news outlets behind it and is about a singer: an exception on HIS word only (`own` in data/hand_briefs.json). The rules "2+ outlets" and "no celebrities" stay for all other stories; Claude never uses `own` by itself.
+- Say "YouTube's popular music chart for Cambodia" and give the time of the numbers; views are worldwide. Never "most listened by Cambodians: N times". No lyrics, ever.
+- #28 on the Songs tab was the place over 6 days; the day's own chart had the song at #10, then #9. Fresh numbers: workflow "Song chart now (read only)".
