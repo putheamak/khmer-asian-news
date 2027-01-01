@@ -695,7 +695,7 @@ def run(cfg: dict, send: bool = True) -> dict:
     from .brief import blocked_line
     n_new = site.get("new", 0)                       # Mak, 5 Dec: say plainly what this run put live
     text = (f"🆕 {n_new} new stories are live on the website now (marked 🆕, first in ថ្មីបំផុត)\n\n" if n_new
-            else "ℹ️ No new stories this run\n\n" if blocked_line() else "ℹ️ No new stories this run: nothing new passed the rules (2+ outlets, not a repeat)\n\n") + text
+            else "ℹ️ No new stories this run\n\n" if blocked_line() else "ℹ️ No new stories this run: Google's free AI had no answers left (it starts again at 15:00)\n\n" if any(x.startswith("🆓") for x in site.get("report") or []) else "ℹ️ No new stories this run: nothing new passed the rules (2+ outlets, not a repeat)\n\n") + text
     text = blocked_line() + text                     # 1 Jan 2027: no credit at Google = the first thing Mak reads
     rep = check_report(site, cfg)
     if rep:
