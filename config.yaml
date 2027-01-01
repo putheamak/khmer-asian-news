@@ -323,6 +323,7 @@ sensitive: [war, fighters, mercenary, mercenaries, ukraine, សង្គ្រ�
 # Weak sources (Mak, 9 Dec 22:35: quality first): they may show as extra links under a story but NEVER count toward
 # the "at least 2 real outlets" rule. Words found in the outlet name or website. Add more when you spot them.
 weak_sources:
+  - wikipedia.org            # 1 Jan 2027: background only, never an outlet
   # investing / finance apps and price sites
   - beansprout
   - syfe

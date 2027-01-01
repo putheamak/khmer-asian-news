@@ -24,7 +24,8 @@
         {
           "source": "Wikipedia",
           "title": "Vannda",
-          "link": "https://en.wikipedia.org/wiki/Vannda"
+          "link": "https://en.wikipedia.org/wiki/Vannda",
+          "weak": true
         }
       ],
       "media": [
@@ -48,44 +49,6 @@
       "checked": true,
       "check_v": 2,
       "photo_words": "none",
-      "published": "2027-01-01T11:49:04+00:00"
-    },
-    {
-      "key": "57ea1b58d9",
-      "lang": "en",
-      "title": "Indonesia deploys 188 personnel after Central Sulawesi flash flood",
-      "outlets": 1,
-      "topics": [
-        "people"
-      ],
-      "countries": [
-        "indonesia"
-      ],
-      "official": false,
-      "latest": "2027-01-01T11:06:07+00:00",
-      "first": "2027-01-01T11:06:07+00:00",
-      "refs": [
-        {
-          "source": "Antara",
-          "title": "Indonesia deploys 188 personnel after Central Sulawesi flash flood",
-          "link": "https://en.antaranews.com/news/452339/indonesia-deploys-188-personnel-after-central-sulawesi-flash-flood",
-          "snip": "Indonesian authorities have deployed around 188 personnel from various institutions to conduct search and rescue ..."
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "single": true,
-      "critical": true,
-      "global": false,
-      "title_km": "ប្រទេសឥណ្ឌូនេស៊ីដាក់ពង្រាយបុគ្គលិកចំនួន ១៨៨ នាក់ បន្ទាប់ពីមានទឹកជំនន់ឆាប់រហ័សនៅខេត្តស៊ូលាវ៉េស៊ីកណ្តាល",
-      "title_en": "Indonesia deploys 188 personnel after Central Sulawesi flash flood",
-      "brief_km": "អាជ្ញាធរឥណ្ឌូនេស៊ីបានដាក់ពង្រាយបុគ្គលិកប្រហែល ១៨៨ នាក់ បន្ទាប់ពីមានទឹកជំនន់ឆាប់រហ័សនៅខេត្តស៊ូលាវ៉េស៊ីកណ្តាល។ បុគ្គលិកទាំងនោះមកពីស្ថាប័នផ្សេងៗគ្នា។ ពួកគេត្រូវបានដាក់ពង្រាយដើម្បីធ្វើប្រតិបត្តិការស្វែងរក និងសង្គ្រោះ។",
-      "brief_en": "Indonesian authorities have deployed around 188 personnel following a flash flood in Central Sulawesi. The personnel come from various institutions. They are deployed to conduct search and rescue operations.",
-      "ai": "gemini-3.5-flash-lite",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "rescue workers disaster",
-      "photo_tried": 5,
       "published": "2027-01-01T11:49:04+00:00"
     },
     {
@@ -206,7 +169,8 @@
       "check_v": 2,
       "published": "2027-01-01T10:54:57+00:00",
       "merged": [
-        "2b10467bfe"
+        "2b10467bfe",
+        "57ea1b58d9"
       ],
       "updated": "2027-01-01T11:15:54+00:00"
     },
