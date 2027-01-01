@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-31T11:48+00:00",
+ "updated": "2027-01-01T11:48+00:00",
  "opens": "19:00",
  "tonight": {
-  "date": "2026-12-31",
-  "id": "pwc9mm4GD-0"
+  "date": "2027-01-01",
+  "id": "rWI9C-E6Icw"
  },
  "days": [
   {
@@ -1413,22 +1413,22 @@
      "shows": [
       {
        "at": "19:00",
-       "id": "MA-q0pl9OWg",
-       "title": "Defense: Secret Escort",
-       "link": "https://www.youtube.com/watch?v=MA-q0pl9OWg",
+       "id": "Lnfg4hnKBwA",
+       "title": "The Ouija Board Mystery",
+       "link": "https://www.youtube.com/watch?v=Lnfg4hnKBwA",
        "channel": "Youku Movie",
        "country": "cn",
        "kind": "film",
        "khmer_made": false,
        "audio": "zh",
-       "minutes": 76,
-       "published": "2026-09-04T12:00:28Z",
+       "minutes": 89,
+       "published": "2026-11-15T02:00:07Z",
        "genre": "action",
        "age": 13,
-       "views": 5762
+       "views": 5001
       },
       {
-       "at": "20:30",
+       "at": "20:40",
        "id": "agJklg6QNVY",
        "title": "Charge Forward",
        "link": "https://www.youtube.com/watch?v=agJklg6QNVY",
@@ -1444,7 +1444,7 @@
        "views": 6535
       },
       {
-       "at": "22:10",
+       "at": "22:20",
        "id": "2kiVJlFTxEU",
        "title": "Prime Angel",
        "link": "https://www.youtube.com/watch?v=2kiVJlFTxEU",
@@ -1457,7 +1457,7 @@
        "published": "2026-09-17T12:00:35Z",
        "genre": "",
        "age": 13,
-       "views": 5070
+       "views": 5071
       }
      ]
     },
@@ -1483,22 +1483,157 @@
       },
       {
        "at": "19:45",
-       "id": "34KZ1UkOLAQ",
-       "title": "Step Daughter - កូនចុង",
-       "link": "https://www.youtube.com/watch?v=34KZ1UkOLAQ",
+       "id": "rWI9C-E6Icw",
+       "title": "The Hand · សងដៃខ្ញុំវិញ",
+       "link": "https://www.youtube.com/watch?v=rWI9C-E6Icw",
        "channel": "Sastra Film",
        "country": "kh",
        "kind": "film",
        "khmer_made": true,
        "audio": "km",
-       "minutes": 40,
-       "published": "2024-09-22T13:00:07Z",
-       "genre": "",
+       "minutes": 97,
+       "published": "2026-05-17T23:24:25Z",
+       "genre": "horror",
+       "age": 16,
+       "views": 2408710
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2027-01-02",
+   "halls": [
+    {
+     "id": "series",
+     "shows": [
+      {
+       "at": "19:00",
+       "channel": "KOOL Drama (Khmer Dub)",
+       "country": "cn",
+       "khmer_made": false,
+       "audio": "km",
+       "title": "ចាញ់ស្នេហ៍មេបញ្ជាការ (Destined to Love You)",
+       "kind": "series",
+       "id": "rW6pi0fymqQ",
+       "series": "VKg-GwyMsdg",
+       "ep": 9,
+       "eps": 41,
+       "total": null,
+       "minutes": 44,
        "age": 13,
-       "views": 812105
+       "genre": "series"
       },
       {
-       "at": "20:35",
+       "at": "19:55",
+       "channel": "TVB Cambodia",
+       "country": "hk",
+       "khmer_made": false,
+       "audio": "km",
+       "title": "ថ្វីមាត់អណ្ដាតប្រាក់ (Return of the Silver Tongue)",
+       "kind": "series",
+       "id": "K4f6-GHuOQs",
+       "series": "KtqHiGCjwtA",
+       "ep": 5,
+       "eps": 6,
+       "total": 25,
+       "minutes": 44,
+       "age": 13,
+       "genre": "series"
+      }
+     ]
+    },
+    {
+     "id": "films",
+     "shows": [
+      {
+       "at": "19:00",
+       "id": "RfZpj9ZiFLA",
+       "title": "The Monster in the Abyss",
+       "link": "https://www.youtube.com/watch?v=RfZpj9ZiFLA",
+       "channel": "Youku Movie",
+       "country": "cn",
+       "kind": "film",
+       "khmer_made": false,
+       "audio": "zh",
+       "minutes": 71,
+       "published": "2026-10-23T12:00:17Z",
+       "genre": "adventure",
+       "age": 13,
+       "views": 5258
+      },
+      {
+       "at": "20:25",
+       "id": "HdiwFrTG230",
+       "title": "Hot-Blooded Tribe",
+       "link": "https://www.youtube.com/watch?v=HdiwFrTG230",
+       "channel": "Youku Movie",
+       "country": "cn",
+       "kind": "film",
+       "khmer_made": false,
+       "audio": "zh",
+       "minutes": 64,
+       "published": "2026-09-22T08:00:08Z",
+       "genre": "adventure",
+       "age": 13,
+       "views": 131085
+      },
+      {
+       "at": "21:40",
+       "id": "8nXSIXCn0p4",
+       "title": "Di Renjie: Under the Tower",
+       "link": "https://www.youtube.com/watch?v=8nXSIXCn0p4",
+       "channel": "Youku Movie",
+       "country": "cn",
+       "kind": "film",
+       "khmer_made": false,
+       "audio": "zh",
+       "minutes": 88,
+       "published": "2026-10-06T10:00:05Z",
+       "genre": "",
+       "age": 13,
+       "views": 23241
+      }
+     ]
+    },
+    {
+     "id": "khmer",
+     "shows": [
+      {
+       "at": "19:00",
+       "channel": "Hang Meas Khmer Drama",
+       "country": "kh",
+       "khmer_made": true,
+       "audio": "km",
+       "title": "ប្អូនធម៌",
+       "kind": "series",
+       "id": "Cr3-mV_M2fI",
+       "series": "wDqW52fHZmc",
+       "ep": 5,
+       "eps": 6,
+       "total": null,
+       "minutes": 32,
+       "age": 13,
+       "genre": "series"
+      },
+      {
+       "at": "19:45",
+       "id": "wtBjtarCmeM",
+       "title": "The Unseen Star - តួត្លុក",
+       "link": "https://www.youtube.com/watch?v=wtBjtarCmeM",
+       "channel": "Sastra Film",
+       "country": "kh",
+       "kind": "film",
+       "khmer_made": true,
+       "audio": "km",
+       "minutes": 44,
+       "published": "2024-10-14T14:01:01Z",
+       "genre": "",
+       "age": 13,
+       "views": 226811
+      },
+      {
+       "at": "20:40",
        "id": "-v129AWc21A",
        "title": "8 Legs",
        "link": "https://www.youtube.com/watch?v=-v129AWc21A",
@@ -1511,7 +1646,7 @@
        "published": "2026-08-31T14:00:07Z",
        "genre": "horror",
        "age": 16,
-       "views": 1730074
+       "views": 1734861
       }
      ]
     }
@@ -1527,6 +1662,7 @@
   "iuOKSRT72P4",
   "Ck18DwAShQI",
   "8W6vGW2kM2M",
-  "pwc9mm4GD-0"
+  "pwc9mm4GD-0",
+  "rWI9C-E6Icw"
  ]
 }

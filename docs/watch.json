@@ -1,7 +1,7 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "opens": "19:00",
- "updated": "2026-12-31T11:48+00:00",
+ "updated": "2027-01-01T11:48+00:00",
  "picks": [
   {
    "id": "wDqW52fHZmc",
@@ -329,23 +329,23 @@
    "genre": null
   },
   {
-   "id": "pwc9mm4GD-0",
-   "title": "Novoland: The Castle in the Sky",
-   "link": "https://www.youtube.com/watch?v=pwc9mm4GD-0",
-   "channel": "WeTV Movie (Tencent)",
-   "country": "cn",
+   "id": "rWI9C-E6Icw",
+   "title": "The Hand · សងដៃខ្ញុំវិញ",
+   "link": "https://www.youtube.com/watch?v=rWI9C-E6Icw",
+   "channel": "Sastra Film",
+   "country": "kh",
    "kind": "film",
-   "khmer_made": false,
-   "published": "2025-06-17T13:01:35Z",
+   "khmer_made": true,
+   "published": "2026-05-17T23:24:25Z",
    "total": null,
    "complete": null,
    "episodes": null,
    "start": null,
-   "audio": "zh",
+   "audio": "km",
    "host": null,
-   "minutes": 91,
-   "age": 13,
-   "genre": "action"
+   "minutes": 97,
+   "age": 16,
+   "genre": "horror"
   },
   {
    "id": "yW3DHx51x-o",
@@ -365,29 +365,10 @@
    "minutes": null,
    "age": null,
    "genre": null
-  },
-  {
-   "id": "SLiWA0DIMQw",
-   "title": "JUMANJI: OPEN WORLD - Final Trailer (4K)",
-   "link": "https://www.youtube.com/watch?v=SLiWA0DIMQw",
-   "channel": "Sony Pictures",
-   "country": "us",
-   "kind": "trailer",
-   "khmer_made": false,
-   "published": "2026-12-17T17:10:38+00:00",
-   "total": null,
-   "complete": null,
-   "episodes": null,
-   "start": null,
-   "audio": "en",
-   "host": null,
-   "minutes": null,
-   "age": null,
-   "genre": null
   }
  ],
  "previous": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "picks": [
    {
     "id": "wDqW52fHZmc",
@@ -715,23 +696,23 @@
     "genre": null
    },
    {
-    "id": "8W6vGW2kM2M",
-    "title": "ដន្លងមាន ដន្លងក្រ",
-    "link": "https://www.youtube.com/watch?v=8W6vGW2kM2M",
-    "channel": "Sastra Film",
-    "country": "kh",
+    "id": "pwc9mm4GD-0",
+    "title": "Novoland: The Castle in the Sky",
+    "link": "https://www.youtube.com/watch?v=pwc9mm4GD-0",
+    "channel": "WeTV Movie (Tencent)",
+    "country": "cn",
     "kind": "film",
-    "khmer_made": true,
-    "published": "2024-08-04T13:00:11Z",
+    "khmer_made": false,
+    "published": "2025-06-17T13:01:35Z",
     "total": null,
     "complete": null,
     "episodes": null,
     "start": null,
-    "audio": "km",
+    "audio": "zh",
     "host": null,
-    "minutes": 42,
+    "minutes": 91,
     "age": 13,
-    "genre": ""
+    "genre": "action"
    },
    {
     "id": "yW3DHx51x-o",
@@ -854,6 +835,7 @@
   "iuOKSRT72P4",
   "Ck18DwAShQI",
   "8W6vGW2kM2M",
-  "pwc9mm4GD-0"
+  "pwc9mm4GD-0",
+  "rWI9C-E6Icw"
  ]
 }
