@@ -690,9 +690,11 @@ def run(cfg: dict, send: bool = True) -> dict:
     site = publish(data, cfg)
     save_md(data, cfg)
     text = message(data, cfg)
+    from .brief import blocked_line
     n_new = site.get("new", 0)                       # Mak, 5 Dec: say plainly what this run put live
     text = (f"🆕 {n_new} new stories are live on the website now (marked 🆕, first in ថ្មីបំផុត)\n\n" if n_new
-            else "ℹ️ No new stories this run: nothing new passed the rules (2+ outlets, not a repeat)\n\n") + text
+            else "ℹ️ No new stories this run\n\n" if blocked_line() else "ℹ️ No new stories this run: nothing new passed the rules (2+ outlets, not a repeat)\n\n") + text
+    text = blocked_line() + text                     # 1 Jan 2027: no credit at Google = the first thing Mak reads
     rep = check_report(site, cfg)
     if rep:
         text += "\n\n" + rep

@@ -275,6 +275,24 @@ def code_check(brief: dict, refs: list[dict], names: list[dict] | None = None, c
     return list(dict.fromkeys(problems))
 
 
+# 1 Jan 2027: the prepaid Gemini credit ran out on 31 Dec 15:24 and the radar only said "no new stories": Mak found out a day later.
+# 402 = no credit left, 401/403 = the key is refused. Asking again is useless until Mak acts, so the run stops asking and says it loudly.
+BLOCKED = {"code": 0}
+
+
+def blocked_line() -> str:
+    """The first lines of the editor's Telegram message when Google refuses to work for us; "" when all is well."""
+    c = BLOCKED["code"]
+    if not c:
+        return ""
+    if c == 402:
+        return ("🔴 ព័ត៌មានថ្មីឈប់ផ្សាយ៖ ឥណទាន Gemini (Google AI) អស់ហើយ។ សូមបញ្ចូលប្រាក់៖ https://ai.studio/projects\n"
+                "🔴 NEWS HAS STOPPED: the prepaid Gemini credit is used up. Buy credits (and turn on auto-reload) at the link above. "
+                "The next run then publishes again by itself.\n\n")
+    return (f"🔴 ព័ត៌មានថ្មីឈប់ផ្សាយ៖ Google មិនទទួលសោ Gemini ទេ (HTTP {c})។ សូមប្រាប់ Claude។\n"
+            f"🔴 NEWS HAS STOPPED: Google refuses our Gemini key (HTTP {c}). Please tell Claude.\n\n")
+
+
 def _post(model: str, key: str, prompt: str, task: str = "write", light: bool = False, level: str | None = None) -> dict:
     """One Gemini call (JSON answer). light=True: little "thinking" (Mak, 4 Dec 2026) for simple jobs such as
     choosing a photo or spotting repeats; writing and fact-checking keep full thinking. Tokens are counted per task."""
@@ -288,8 +306,16 @@ def _post(model: str, key: str, prompt: str, task: str = "write", light: bool = 
     def send(b: dict, timeout: float = 60) -> dict:
         req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                                      data=json.dumps(b).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": key})
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return json.loads(r.read())
+        if BLOCKED["code"]:
+            raise urllib.error.HTTPError(req.full_url, BLOCKED["code"], "not asked again in this run", None, None)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 402, 403):
+                BLOCKED["code"] = e.code
+                log.error("Google refuses the AI: HTTP %s. No summaries until this is solved.", e.code)
+            raise
     d = _flex(send, body)                            # half price (Mak, 25 Dec); None = use the normal mode
     flex = d is not None
     try:
@@ -441,6 +467,7 @@ def save_usage(cfg: dict, stories_published: int, report: list | None = None) ->
     new = {"calls": old["calls"] + USAGE["calls"], "in": old["in"] + USAGE["in"], "out": old["out"] + USAGE["out"],
            "usd": round(old.get("usd", 0.0) + cost(cfg, day=t["day"]), 4), "stories": old.get("stories", 0) + stories_published,
            "runs": old.get("runs", 0) + 1,
+           "blocked": BLOCKED["code"],                 # of the newest run: the Desk shows it (1 Jan)
            "flex_calls": old.get("flex_calls", 0) + USAGE.get("flex_calls", 0),   # half-price calls (25 Dec)
            # fact-check record (Mak, 5 Dec): how many summaries passed, failed, needed a rewrite, were checked again
            "passed": old.get("passed", 0) + sum(1 for x in report or [] if x.startswith("✅")),

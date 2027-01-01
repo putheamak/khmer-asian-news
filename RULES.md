@@ -2070,3 +2070,9 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - tests/test_security.py keeps these rules and looks for keys in the files. Checked 31 Dec: no key was ever in the repository's history.
 - Known and told to Mak: Moderation still opens with the ordinary editor sign-in (no code); the accounts of Telegram, GitHub, Cloudflare and Namecheap need two-step verification, which only he can turn on.
 - Lesson: never run a check that mixes several databases' leftovers: fresh database → server tests → browser checks. Compare with the version before the change from the SAME state.
+
+### 1 Jan 2027, 16:06 — "why no update recent news stories today": the prepaid Gemini credit was used up
+- From 31 Dec 15:24 Google answered HTTP 402 to every AI call. The radar ran on time, but without a checked summary no story is published (rule). The runs were "success" and the message only said "nothing new passed the rules": Mak had to find it himself.
+- Now: 401/402/403 from Google = 🔴 in the first line of his Telegram message with the link to pay, the run stops asking, `blocked` in docs/ai-usage.json, and a red note on the Desk. The Desk shows the age of the newest STORY, not of the last run.
+- Only Mak can pay (AI Studio → Billing; auto-reload is his choice). After he pays the next run publishes by itself; a run can be started by hand with the workflow "Talking points radar".
+- Lesson: "the job succeeded" is not "readers got something". Check what came out.
