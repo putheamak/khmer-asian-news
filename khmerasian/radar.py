@@ -689,6 +689,7 @@ def check_report(site: dict, cfg: dict) -> str:
 def run_hand(cfg: dict, send: bool = True) -> dict:
     """Publish the summaries Claude wrote (Mak, 1 Jan 2027): the headlines of the last radar run, no new search, no AI writing."""
     from .brief import set_free
+    from .telegram import send_message
     set_free(cfg.get("brief") or {})                 # the small jobs (photo choice, repeats) on the free light model
     data = {**read_json(RADAR, {}), "updated": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     site = publish(data, cfg, only_hand=True)

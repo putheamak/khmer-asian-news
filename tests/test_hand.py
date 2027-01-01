@@ -52,3 +52,13 @@ def test_written_summary_is_used_and_never_replaces_one(tmp_path, monkeypatch):
     a, b = story("k1"), {**story("k1"), "brief_km": "មាន"}
     assert hand.apply([a, b], []) == 1
     assert a["ai"] == "claude" and a["checked"] and a["outlets"] == 3 and b["brief_km"] == "មាន"
+
+
+def test_the_publishing_run_sends_mak_a_message(monkeypatch):
+    """1 Jan: the run stopped at its last step because only the rehearsal without a message had been tried."""
+    from khmerasian import radar
+    sent = []
+    monkeypatch.setattr("khmerasian.telegram.send_message", lambda t: sent.append(t) or True)
+    monkeypatch.setattr(radar, "publish", lambda data, cfg, only_hand=False: {"new": 2, "report": []})
+    radar.run_hand(load_config(), send=True)
+    assert sent and "2 stories written by Claude" in sent[0]
