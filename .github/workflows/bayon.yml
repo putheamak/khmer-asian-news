@@ -32,7 +32,7 @@ jobs:
         run: |
           git config user.name  "khmerasian-bot"
           git config user.email "khmerasian-bot@users.noreply.github.com"
-          git add data/bayon.json docs/bayon.json; [ -f docs/bayon-courses.json ] && git add docs/bayon-courses.json docs/bayon-life.json || true
+          git add data/bayon.json docs/bayon.json; [ -f docs/bayon-courses.json ] && git add docs/bayon-courses.json docs/bayon-life.json docs/songs.json || true
           [ -f docs/bayon-public.json ] && git add docs/bayon-public.json || true
           git diff --cached --quiet || git commit -m "Bayon videos"
           for i in 1 2 3; do

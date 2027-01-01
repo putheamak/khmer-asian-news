@@ -678,6 +678,11 @@ def write_skills(state: dict, cfg: dict, now: datetime, fields: tuple) -> None:
         life.append(x)
     out = {"updated": now.isoformat(timespec="seconds"), "courses": shown}
     LIFE_OUT.write_text(json.dumps({"updated": out["updated"], "song_days": min(sdays, max(1, len(charts))), "videos": life, "watching": state.get("watching", {})}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # 1 Jan 2027 (Mak): the song player in the left bar: only the songs, in their own small file, same order as the tab «ចម្រៀង»
+    songs = sorted((x for x in life if x["topic"] == "songs"), key=lambda x: x["published"], reverse=True)
+    songs.sort(key=lambda x: x.get("rk", 999))
+    (LIFE_OUT.parent / "songs.json").write_text(json.dumps({"updated": out["updated"], "song_days": min(sdays, max(1, len(charts))),
+        "songs": [{k: x[k] for k in ("id", "title", "channel", "secs", "r") if k in x} for x in songs]}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     # 22 Dec 20:25 (Mak: "go ahead with courses"): the COURSES are public — readers get only them, in their own file
     COURSES_OUT.write_text(json.dumps({"updated": out["updated"], "courses": out["courses"]}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 

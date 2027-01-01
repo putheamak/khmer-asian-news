@@ -668,6 +668,19 @@ body:has(#bmore:not([hidden])) .fab{display:none}
 @media(max-height:500px) and (orientation:landscape){.wplay.on{position:fixed;inset:0;z-index:60;border-radius:0;aspect-ratio:auto;margin:0;background:#000}.wplay.on iframe{width:100%;height:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .nybox{min-height:284px;margin:10px 12px 14px;border-radius:14px;background:#06251f;contain:layout}
+/* 1 Jan 2027 (Mak): song player in the left bar, «ស្តាប់ច្រើនបំផុត», non-stop. Computers only (YouTube's player needs 200 px); stays in sight at the bottom of the menu */
+.mus{display:none}
+@media(min-width:980px){.mus.has{display:block;position:sticky;bottom:0;margin-top:10px;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.08)}}
+.mush{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px 2px;font-size:13px;font-weight:700}.mush button{border:0;background:none;color:var(--mute);font-size:15px;cursor:pointer;width:28px;height:28px;border-radius:50%}
+.musv{height:200px;background:#000}.musv:empty{display:none}.musv iframe{width:100%;height:100%;border:0;display:block}
+.musn{display:grid;grid-template-columns:44px minmax(0,1fr) 40px;gap:10px;align-items:center;width:100%;padding:6px 10px 10px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.musn img{width:44px;height:44px;object-fit:cover;border-radius:8px}.musn b,.musl b{display:block;font-size:13px;line-height:1.5;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.musn small,.musl small{display:block;font-size:11.5px;line-height:1.5;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.musn b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.55}
+.musp{width:40px;height:40px;border-radius:50%;background:#0a2f9e;color:#fff;display:grid;place-items:center;font-size:15px}
+.musc{display:flex;align-items:center;gap:4px;padding:0 8px 8px}.musc button{border:0;background:var(--soft);color:var(--ink);cursor:pointer;height:34px;min-width:34px;border-radius:17px;font:inherit;font-size:12px;line-height:1.6;font-weight:600;white-space:nowrap;padding:0 9px}.musc .musns{margin-left:auto}.musc [aria-pressed=true]{background:#0a2f9e;color:#fff}
+.musl{list-style:none;margin:0;padding:0 4px 6px;max-height:min(176px,19vh);overflow-y:auto;overscroll-behavior:contain;border-top:1px solid var(--line)}.musl[hidden],.musc[hidden]{display:none}
+.musl button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px;align-items:center;width:100%;padding:5px 6px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.musl i{font:700 12px/1 system-ui,sans-serif;color:var(--mute);text-align:center}.musl button[aria-current=true]{background:var(--blue2)}
+.mus button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 </style>
 </head>
 <body>
@@ -681,6 +694,7 @@ body:has(#bmore:not([hidden])) .fab{display:none}
   <div class="brand"><svg class="mark"><use href="#logo"/></svg><span class="bstack"><b>តាព្រហ្ម</b><small>ខ្មែរ-អាស៊ី</small></span></div>
   <div class="lang" role="group" aria-label="Language"><button data-lang="km">ខ្មែរ</button><button data-lang="en">EN</button></div>
   <div id="navItems"></div>
+  <section class="mus" id="mus"></section>
  </div></nav>
  <main class="col" id="col"></main>
  <aside class="right"><div class="rin">
@@ -1554,6 +1568,51 @@ function byTopOf(list,day,tp,avoid){const ord=byOrder(list,day).filter(v=>!avoid
  return out.length<BYTOPN?out.concat(take(ord.filter(v=>!ids.has(v.id))).slice(0,BYTOPN-out.length)):out}
 function byDaily(list,tp,tpY){const day=byDay(0),y=new Set(byTopOf(list,byDay(1),tpY,new Set()).map(v=>v.id)),top=byTopOf(list,day,tp,y),ids=new Set(top.map(v=>v.id));
  return top.concat(byOrder(list,day).filter(v=>!ids.has(v.id)))}
+/* ===== Song player in the left bar (Mak, 1 Jan 2027: "play right away with option non-stop") =====
+   songs.json = YouTube's Cambodia chart, same songs, order and numbers as Bayon › «ចម្រៀង» (new every day; what Mak hides there leaves here too).
+   Nothing plays until someone presses ▶ (rule of 18 Dec). It is YouTube's own visible player, so the artist gets the view. It keeps playing while the
+   reader moves about the app; another video starting on the page pauses it. A song YouTube will not play here is skipped. */
+Object.assign(T.km,{muH:"ចម្រៀងស្តាប់ច្រើនបំផុត",muPlay:"ចាក់",muPrev:"បទមុន",muNext:"បទបន្ទាប់",muStop:"ចាក់បន្ត",muList:"បញ្ជីចម្រៀង",muClose:"បិទ"});
+Object.assign(T.en,{muH:"Most visited songs",muPlay:"Play",muPrev:"Previous song",muNext:"Next song",muStop:"Non-stop",muList:"Song list",muClose:"Close"});
+const MU={all:[],at:0,on:false,state:-1,bad:0,list:false,non:true};try{MU.non=localStorage.getItem("kan_mu_non")!=="0"}catch(e){}
+const muSongs=()=>MU.all.filter(bySeen),muEl=()=>document.getElementById("mus"),muFrame=()=>document.querySelector("#mus .musv iframe");
+function muCmd(func,args){const f=muFrame();if(f)f.contentWindow.postMessage(JSON.stringify({event:"command",func,args:args||[],id:"mus",channel:"widget"}),"https://www.youtube-nocookie.com")}
+function muPaint(){const el=muEl(),L=muSongs();if(!el)return;el.classList.toggle("has",L.length>0);if(!L.length)return;
+ if(MU.cur){const i=L.findIndex(v=>v.id===MU.cur);if(i>=0)MU.at=i}if(MU.at>=L.length)MU.at=0;const v=L[MU.at],go=MU.on&&(MU.state===1||MU.state===3);
+ if(!el.firstChild)el.innerHTML=`<div class="mush"><span></span><button data-song="close" hidden>✕</button></div><div class="musv"></div><button class="musn" data-song="toggle"><img alt=""><span><b></b><small></small></span><span class="musp" aria-hidden="true"></span></button><div class="musc" hidden><button data-song="prev">⏮</button><button data-song="next">⏭</button><button data-song="list">☰</button><button class="musns" data-song="non"></button></div><ol class="musl" hidden></ol>`;
+ const q=s=>el.querySelector(s),lab=(s,x)=>{const b=q(s);b.setAttribute("aria-label",x);b.title=x};
+ el.setAttribute("aria-label",t("muH"));q(".mush span").textContent="🎵 "+t("muH");q("[data-song=close]").hidden=!MU.on;lab("[data-song=close]",t("muClose"));
+ const im=byThumb(v).replace("hqdefault","mqdefault");if(q(".musn img").getAttribute("src")!==im)q(".musn img").src=im;
+ q(".musn b").textContent=v.title;q(".musn small").textContent=`#${knum(MU.at+1)} · ${v.channel}`;q(".musp").textContent=go?"❚❚":"▶";lab(".musn",(go?"❚❚ ":t("muPlay")+": ")+v.title);
+ q(".musc").hidden=!MU.on;lab("[data-song=prev]",t("muPrev"));lab("[data-song=next]",t("muNext"));lab("[data-song=list]",t("muList"));q("[data-song=list]").setAttribute("aria-pressed",MU.list);
+ q("[data-song=non]").textContent="🔁 "+t("muStop");q("[data-song=non]").setAttribute("aria-pressed",MU.non);
+ const ol=q(".musl");ol.hidden=!(MU.on&&MU.list);if(!ol.hidden){const key=L.map(x=>x.id).join()+lang;if(ol.dataset.k!==key){ol.dataset.k=key;ol.innerHTML=L.map((x,i)=>`<li><button data-song="go" data-i="${i}"><i>${knum(i+1)}</i><span><b>${esc(x.title)}</b><small>${esc(x.channel)}</small></span></button></li>`).join("")}
+  ol.querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-current",i===MU.at))}}
+function muGo(i){const L=muSongs();if(!L.length)return;MU.at=(i+L.length)%L.length;const v=L[MU.at];MU.cur=v.id;MU.state=3;
+ if(!MU.on){MU.on=true;try{wStop()}catch(e){}muPaint();
+  muEl().querySelector(".musv").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" title="${esc(t("muH"))}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  muFrame().addEventListener("load",()=>{const f=muFrame();if(!f)return;f.contentWindow.postMessage(JSON.stringify({event:"listening",id:"mus",channel:"widget"}),"https://www.youtube-nocookie.com");["onStateChange","onError"].forEach(n=>muCmd("addEventListener",[n]))})}
+ else muCmd("loadVideoById",[v.id]);
+ muPaint()}
+function muClose(){MU.on=false;MU.state=-1;const b=muEl()&&muEl().querySelector(".musv");if(b)b.innerHTML="";muPaint()}
+function muState(s){if(s===MU.state)return;const was=MU.state;MU.state=s;if(s===1)MU.bad=0;
+ if(s===0&&was!==0&&MU.non){muGo(MU.at+1);return}muPaint()}
+addEventListener("message",e=>{const f=muFrame();if(!f||e.source!==f.contentWindow||e.origin!=="https://www.youtube-nocookie.com")return;let d=e.data;if(typeof d==="string"){try{d=JSON.parse(d)}catch(x){return}}if(!d)return;
+ if(d.event==="onStateChange")muState(+d.info);
+ else if(d.event==="onError"&&MU.bad++<5)setTimeout(()=>MU.on&&muGo(MU.at+1),900)});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-song]");if(!b)return;const a=b.dataset.song;
+ if(a==="toggle"){if(!MU.on||MU.state===0)muGo(MU.at);else muCmd(MU.state===1||MU.state===3?"pauseVideo":"playVideo")}
+ else if(a==="next")muGo(MU.at+1);else if(a==="prev")muGo(MU.at-1);else if(a==="go")muGo(+b.dataset.i);else if(a==="close")muClose();
+ else if(a==="list"){MU.list=!MU.list;muPaint()}
+ else if(a==="non"){MU.non=!MU.non;try{localStorage.setItem("kan_mu_non",MU.non?"1":"0")}catch(x){}muPaint()}});
+// one sound at a time: a video that starts elsewhere on the page pauses the song
+{const other=f=>f&&f.tagName==="IFRAME"&&!f.closest("#mus")&&/youtube|tiktok\.com\/player|archive\.org|plugins\/video/.test(f.src||""),hush=()=>{if(MU.on&&(MU.state===1||MU.state===3))muCmd("pauseVideo")};
+ new MutationObserver(ms=>{if(MU.on&&ms.some(m=>[...m.addedNodes].some(n=>n.nodeType===1&&[n,...n.querySelectorAll("iframe")].some(f=>other(f)&&/autoplay=(1|true)/.test(f.src)))))hush()}).observe(document.body,{childList:true,subtree:true});
+ addEventListener("blur",()=>setTimeout(()=>{if(other(document.activeElement))hush()},0));
+ document.addEventListener("play",e=>{if(e.target.tagName==="VIDEO"&&!e.target.muted)hush()},true)}
+function muLoad(){if(MU.asked||!matchMedia("(min-width:980px)").matches)return;MU.asked=true;
+ Promise.all([fetch("songs.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({})),API&&!TEST?api("/api/bayon").catch(()=>null):null]).then(([j,d])=>{if(d)BYD={...d,show:d.show||[],hide:d.hide||[]};MU.all=j.songs||[];muPaint()})}
+setTimeout(muLoad,1500);matchMedia("(min-width:980px)").addEventListener("change",()=>{muLoad();if(!matchMedia("(min-width:980px)").matches&&MU.on)muClose()});
 function bayonHTML(){if(!LIFE)setTimeout(loadLife,1200);   // later than the page itself: only the song / Cambodia tabs wait for it
  if(!BY){loadBayon();return `<div class="byv"><p class="empty">…</p></div>`}
  const rev=ME&&ME.editor?BY.filter(byWait):[];if(BYREV&&!rev.length)BYREV=false;
@@ -1641,7 +1700,7 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-a=b
  if(d.a==="byxdclose"){byxDiscClose();return}
  if(d.a==="reply"){byxDisc(d.id);return}
  if(d.a==="byplay"){const v=(BY||[]).find(x=>x.id===d.vid);if(!v)return;document.querySelectorAll(".byfr iframe").forEach(f=>{const fr=f.closest(".byfr"),o=(BY||[]).find(x=>x.id===fr.parentElement.dataset.vid);if(o)fr.innerHTML=`<button class="byplay" data-a="byplay" data-vid="${o.id}" aria-label="${esc(o.title)}"><img src="${byThumb(o)}" alt=""><span class="bypi">▶</span></button>`});el.parentElement.innerHTML=byIframe(v);return}
- if(d.a==="byset"){try{BYD=await api("/api/bayon/"+d.vid,{method:"POST",body:{action:d.act}});render()}catch(err){toast(err.message)}return}
+ if(d.a==="byset"){try{BYD=await api("/api/bayon/"+d.vid,{method:"POST",body:{action:d.act}});render();muPaint()}catch(err){toast(err.message)}return}
  if(d.a==="byrev"){BYREV=!BYREV;render();return}
  if(d.bymode!==undefined){BYMODE=d.bymode;BYREV=BYPS=false;BYLF="";render();scrollTo(0,0);return}
  if(d.bylang!==undefined){BYL=d.bylang;render();return}
@@ -2963,6 +3022,7 @@ function render2(){
  document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
  document.querySelectorAll("[data-tp]").forEach(el=>el.placeholder=t(el.dataset.tp));
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+ try{muPaint()}catch(e){}
  try{paintRunCount()}catch(e){}   // 21 Dec: the tab title follows the language
 const ICO_PHSAR=`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.6v2.2"/><path d="M10.9 4.6h2.2"/><path d="M6.5 12.5a5.5 5.5 0 0 1 11 0"/><path d="M12 7v5.5M9.3 7.7l1 4.8M14.7 7.7l-1 4.8"/><path d="M6.5 12.5h11"/><path d="M6.5 12.5v7M17.5 12.5v7"/><path d="M6.5 14.6H3.8l-1.2 4.9M17.5 14.6h2.7l1.2 4.9"/><path d="M10.8 19.5v-2.6h2.4v2.6"/><path d="M2 19.5h20"/></svg>`;   // 23 Dec (Mak): Phsar Thmei — the Central Market: ribbed dome, lantern, two low wings
 const ICO_MUSEUM=`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1.4v2.4"/><path d="M11.2 3.8h1.6"/><path d="M7.6 11 12 3.8 16.4 11"/><path d="M7.6 11l-1-.8M16.4 11l1-.8"/><path d="M2.4 13.4 5.6 9l2.6 2.6M21.6 13.4 18.4 9l-2.6 2.6"/><path d="M2.4 13.4l-.8-.9M21.6 13.4l.8-.9"/><path d="M4 13.4V20h16v-6.6"/><path d="M4 13.4h16"/><path d="M7.2 13.4V20M16.8 13.4V20"/><path d="M10.3 20v-3.2a1.7 1.7 0 0 1 3.4 0V20"/><path d="M1.8 20.5h20.4"/></svg>`;   // 23 Dec (Mak): Ask Taprom — the National Museum: central spire gable between two side gables

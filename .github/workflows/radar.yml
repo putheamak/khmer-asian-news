@@ -97,6 +97,7 @@ jobs:
           git add data/ docs/radar.json docs/radar-new.json docs/radar-old.json docs/ai-usage.json
           if [ -f docs/bayon.json ]; then git add docs/bayon.json; fi
           if [ -f docs/bayon-courses.json ]; then git add docs/bayon-courses.json docs/bayon-life.json; fi
+          if [ -f docs/songs.json ]; then git add docs/songs.json; fi
           if [ -f docs/bayon-public.json ]; then git add docs/bayon-public.json; fi
           if [ -d docs/cards ]; then git add -A docs/cards; fi
           git diff --cached --quiet || git commit -m "Talking points radar"

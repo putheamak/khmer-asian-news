@@ -2098,3 +2098,7 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Mak ordered a summary of the song chart with VannDa's new song. It has no news outlets behind it and is about a singer: an exception on HIS word only (`own` in data/hand_briefs.json). The rules "2+ outlets" and "no celebrities" stay for all other stories; Claude never uses `own` by itself.
 - Say "YouTube's popular music chart for Cambodia" and give the time of the numbers; views are worldwide. Never "most listened by Cambodians: N times". No lyrics, ever.
 - #28 on the Songs tab was the place over 6 days; the day's own chart had the song at #10, then #9. Fresh numbers: workflow "Song chart now (read only)".
+- **Player in the left bar** (`#mus` in docs/index.html, data docs/songs.json, written with Bayon's files at each radar run; a new chart once a day): same songs, order and numbers as Bayon › «ចម្រៀង»; what Mak hides there leaves the player too.
+  Nothing plays before ▶. «ចាក់បន្ត / Non-stop» is on at first, each reader can switch it off; after the last song it starts again. It goes on while the reader moves inside the app; another video pauses it.
+  It is YouTube's own player, always visible and at least 200×200 px (YouTube's terms; never hide the picture or play only the sound). So: computers from 980 px wide, not on phones. Test: tools/local/check_songs.py.
+- Waits for Mak: order by 7 days or by today's chart; a player for phones; a song summary every week.
