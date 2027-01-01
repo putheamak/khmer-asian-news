@@ -294,9 +294,10 @@ def blocked_line() -> str:
 
 
 # Free mode (Mak, 1 Jan 2027: pause the paid Gemini, "can any ways be for free?"). config `brief: free`; radar.yml then gives the radar ONLY the free
-# key (a Google project without billing), so it can cost nothing. Google counts each model apart: about 20 calls a day on each good model and 500 on
-# each light one, 5 and 15 a minute; the day starts again at midnight in California (15:00 in Cambodia). So: one good model writes, the OTHER one
-# (five good ones, tried 1 Jan) checks, the light ones do the small jobs (repeats, photos, cutting). A model whose day is used up rests until the run ends. Same rules for publishing.
+# key (a Google project without billing), so it can cost nothing. Measured that day: the good models together answer only about 20 times a day, the light
+# ones about 500 each. The light ones write decent Khmer but pass each other's wrong words ("ពិនិត្យពិច័យ" for "scrutiny"). So: a light model writes, the
+# other light one checks, and a GOOD model must say yes at the end (about one good call a story). No good yes = not published, tried again next run.
+# The day starts again at midnight in California (15:00 in Cambodia).
 FREE = {"on": False, "good": [], "light": [], "gap": {}, "last": {}, "dry": {}, "slow": {}, "until": 0.0, "timeout": 75}
 
 
@@ -323,8 +324,8 @@ def writers() -> list[str]:
 
 
 def checker(model: str) -> str:
-    """Who checks a summary written by `model`: in free mode the other good model (a second pair of eyes, and its own daily number)."""
-    other = [m for m in writers() if m != model] if FREE["on"] else []
+    """Free mode: the light model that did NOT write the summary looks at it first."""
+    other = [m for m in FREE["light"] if m != model]
     return other[0] if other else model
 
 
@@ -363,7 +364,7 @@ def _free_send(send, model: str, light: bool, body: dict) -> dict:
         except (OSError, http.client.HTTPException):     # free calls can hang for minutes (26 Dec): two in a row and the model rests for this run
             FREE["slow"][model] = FREE["slow"].get(model, 0) + 1
             log.warning("Free model %s gave no answer in %s s", model, FREE["timeout"])
-            if FREE["slow"][model] >= 2:
+            if FREE["slow"][model] >= 2 and model in FREE["good"]:
                 FREE["dry"][model] = 1
             raise
     raise RuntimeError("not reached")
@@ -639,20 +640,25 @@ def trim(model: str, key: str, items: str, out: dict, probs: list[str], least: i
 
 def ai_check(model: str, key: str, items: str, brief: dict, names: str) -> list[str]:
     summary = "\n".join(f"{k}: {brief[k]}" for k in ("title_km", "title_en", "brief_km", "brief_en", "background_km", "background_en") if brief.get(k))
-    first, out = checker(model), None
-    for m in dict.fromkeys([first] + (writers()[:3] if FREE["on"] else [])):
+    text = CHECK.format(items=items, summary=summary, names=names)
+
+    def verdict(out: dict) -> list[str]:
+        probs = [str(p) for p in (out.get("problems") or []) if str(p).strip()]
+        if out.get("ok") is not True and not probs:
+            probs = ["the checker did not confirm the summary"]
+        return probs
+    if not FREE["on"]:
+        return verdict(_post(model, key, text, task="check", level=THINK["check"]))
+    # free mode: first the other light model (many calls a day) finds the plain mistakes; only what passes goes to a GOOD model, whose yes is needed
+    probs = verdict(_post(checker(model), key, text, task="check", level=THINK["check"]))
+    if probs:
+        return probs
+    for m in writers()[:4]:
         try:
-            out = _post(m, key, CHECK.format(items=items, summary=summary, names=names), task="check", level=THINK["check"])
-            break
-        except Exception:  # noqa: BLE001
-            if not FREE["on"]:
-                raise
-    if out is None:
-        raise RuntimeError("no free model could check")      # no check = no publish
-    probs = [str(p) for p in (out.get("problems") or []) if str(p).strip()]
-    if out.get("ok") is not True and not probs:
-        probs = ["the checker did not confirm the summary"]
-    return probs if out.get("ok") is not True or probs else []
+            return verdict(_post(m, key, text, task="final", level=THINK["check"]))
+        except Exception as e:  # noqa: BLE001
+            log.warning("Final check: %s gave no answer (%s)", m, e.__class__.__name__)
+    raise RuntimeError("no good free model could check")      # no good check = no publish
 
 
 def terms_block(terms: list[dict]) -> str:
@@ -860,10 +866,10 @@ def add_briefs(stories: list[dict], cfg: dict, report: list | None = None) -> in
                           for r in s["refs"])
         title = s.get("title", "")[:70]
         fix, result = "", None
-        for attempt in (1, 2):
+        for attempt in (1, 2, 3) if FREE["on"] else (1, 2):      # light calls are plenty: one more try
             prompt = PROMPT.format(n=len(s["refs"]), items=items, names=nb, fix=fix)
             out = model_used = None
-            for model in writers()[:4] if FREE["on"] else models:
+            for model in FREE["light"] if FREE["on"] else models:
                 try:
                     out = _call(model, key, prompt)
                 except Exception as e:  # noqa: BLE001

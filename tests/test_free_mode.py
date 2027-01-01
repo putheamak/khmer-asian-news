@@ -43,8 +43,8 @@ def test_jobs_go_to_the_right_model(free, monkeypatch):
     brief._post("good-1", "k", "x")
     brief._post("good-1", "k", "x", light=True)
     brief._post("good-2", "k", "x", light=True)
-    assert brief.ai_check("good-1", "k", "x", {"title_km": "a"}, "") == []
-    assert [m for m, _ in asked] == ["good-1", "light-1", "light-2", "good-2"]
+    assert brief.ai_check("light-1", "k", "x", {"title_km": "a"}, "") == []
+    assert [m for m, _ in asked] == ["good-1", "light-1", "light-2", "light-2", "good-1"]      # the other light one, then a good one
     assert all("service_tier" not in b for _, b in asked)
     assert brief.cost({}) == 0.0 and "$0" in brief.free_line()
 
@@ -54,8 +54,7 @@ def test_used_up_model_rests_and_the_other_works_alone(free, monkeypatch):
     for _ in range(2):
         with pytest.raises(Exception):
             brief._post("good-2", "k", "x")
-    assert len(asked) == 1 and "good-2" in free["dry"]
-    assert brief.checker("good-1") == "good-1"
+    assert len(asked) == 1 and "good-2" in free["dry"] and brief.writers() == ["good-1"]
 
 
 def test_only_too_fast_is_asked_once_more(free, monkeypatch):
@@ -65,19 +64,22 @@ def test_only_too_fast_is_asked_once_more(free, monkeypatch):
     assert len(asked) == 2
 
 
-def test_busy_checker_the_other_one_checks_at_once(free, monkeypatch):
-    asked = []
+def test_no_story_without_the_yes_of_a_good_model(free, monkeypatch):
+    asked, say = [], {"light-2": {"ok": True}, "good-1": None, "good-2": {"ok": False, "problems": ["wrong word"]}}
 
     def post(m, *a, **k):
         asked.append(m)
-        if m == "good-2":
+        if say[m] is None:
             raise urllib.error.HTTPError("u", 503, "busy", None, None)
-        return {"ok": True}
+        return say[m]
     monkeypatch.setattr(brief, "_post", post)
-    assert brief.ai_check("good-1", "k", "x", {"title_km": "a"}, "") == [] and asked == ["good-2", "good-1"]
-    monkeypatch.setattr(brief, "_post", lambda *a, **k: (_ for _ in ()).throw(TimeoutError()))
+    assert brief.ai_check("light-1", "k", "x", {"title_km": "a"}, "") == ["wrong word"] and asked == ["light-2", "good-1", "good-2"]
+    say["good-2"] = None
     with pytest.raises(RuntimeError):
-        brief.ai_check("good-1", "k", "x", {"title_km": "a"}, "")
+        brief.ai_check("light-1", "k", "x", {"title_km": "a"}, "")
+    asked.clear()
+    say["light-2"] = {"ok": False, "problems": ["a name"]}
+    assert brief.ai_check("light-1", "k", "x", {"title_km": "a"}, "") == ["a name"] and asked == ["light-2"]      # a plain mistake costs no good call
 
 
 def test_a_model_that_hangs_twice_rests(free, monkeypatch):

@@ -2076,3 +2076,9 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Now: 401/402/403 from Google = 🔴 in the first line of his Telegram message with the link to pay, the run stops asking, `blocked` in docs/ai-usage.json, and a red note on the Desk. The Desk shows the age of the newest STORY, not of the last run.
 - Only Mak can pay (AI Studio → Billing; auto-reload is his choice). After he pays the next run publishes by itself; a run can be started by hand with the workflow "Talking points radar".
 - Lesson: "the job succeeded" is not "readers got something". Check what came out.
+
+### 1 Jan 2027, 16:15 — the paid Gemini is PAUSED (Mak: "I want to pause it because there many things to cover spending… can any ways be for free")
+- The radar uses only the free key (`secrets.GEMINI_FREE_KEY` in radar.yml, `brief: free` in config.yaml). Never give it the paid key again without Mak's word. Cost $0.
+- A light model writes, the other light one checks, a good model must approve; without that yes nothing is published (quality stays a must). Up to about 10 stories a day; some days fewer, because free Google is often busy.
+- Ask shares the same free key and its good models; it falls back to the light ones.
+- Lessons of this day: stopping a run loses what it had finished and used; measure the free number first; "PerDay" of several models runs out together.
