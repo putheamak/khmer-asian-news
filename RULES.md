@@ -2089,3 +2089,7 @@ Mak: "better but not what I expected — make a rule to enhance the site speed m
 - Written summaries wait in data/hand_briefs.json; `radar.yml` with `hand=true` publishes them (photo, share card, site) without a new search. The normal radar runs and the free Google stories go on as extras.
 - No AI bill. It uses part of Mak's Claude plan.
 - Lesson: the waiting list had a Maybank story that was already on the site twice under other words. Read the "ALREADY ON THE SITE" list for every choice.
+
+### 1 Jan 2027, 18:21 — summaries by Claude TWICE a day: 07:46 and 16:46 (replaces "once a day" above)
+- Mak: "Ok 2 times as recommendations, however, the schedule shall be 07:46 and 4:46PM." About 5 stories each time, about 10 a day.
+- One scheduled task runs at both times. If his Claude plan's limit runs out too fast, go back to one on his word.
