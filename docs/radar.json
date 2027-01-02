@@ -1,10 +1,10 @@
 {
-  "updated": "2027-01-02T00:55:44+00:00",
+  "updated": "2027-01-02T07:49:05+00:00",
   "stories": [
     {
       "key": "a5a5ad5e5e",
       "lang": "en",
-      "title": "Philippines raising rice tariffs even with record imports ahead",
+      "title": "DA raises tariff on imported rice to 20%",
       "outlets": 8,
       "topics": [
         "economy",
@@ -14,18 +14,24 @@
         "philippines"
       ],
       "official": false,
-      "latest": "2027-01-01T21:38:19+00:00",
+      "latest": "2027-01-02T02:09:00+00:00",
       "first": "2027-01-01T08:48:00+00:00",
       "refs": [
+        {
+          "source": "Inquirer – Business",
+          "title": "DA raises tariff on imported rice to 20%",
+          "link": "https://business.inquirer.net/628612/da-raises-tariff-on-imported-rice-to-20",
+          "snip": "MANILA, Philippines — The Department of Agriculture (DA) has imposed an additional 5-percentage-point levy on imported rice, bringing the tariff to 20 percent, in a bid to shield the Philippine rice industry from the…"
+        },
         {
           "source": "Manila Bulletin",
           "title": "Philippines raising rice tariffs even with record imports ahead",
           "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNYWtyWmRwTEZ4b1ZMQjY4bnVOcmdCOWF5UEdIWGVPaGRlYmNtZ3dLRHhlNzV3YnJmQl8wZTRQNFpyNGZ1Q2MyeHh0VlNvZjV6M1FIUEVWc2RfTElxdDNwNENMd09fbzlkWE03OHdkMmtPZWgtRlVWS2c0a1RNOTRZMDZhSzJMSWZ5ZDh4WDFsLXRWNjFua29r?oc=5"
         },
         {
-          "source": "Inquirer.net",
-          "title": "DA raises tariff on imported rice to 20%",
-          "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPRVQ2Z1FIcHdRYnpYTkZQNUdFLWVQdXQ1YkNncUUyWWxFRG1UTmx4WmFndExsanlPUXRuTjNDOXhGZEl2bUpCSnRldEltTkxmZ1FzREdpb3lVaHNnaEN4UFJHY2RvaHVPREFvb3c1ZWNYRW1WYUEyVERLSDUwVUxHWWlB0gGHAUFVX3lxTE9XSmRDYlNicWhhMzlQeFFIQ1B0YnZ3b0k1cVpId2FDV1BvSGNfbVE5Q2FOd0NGTk9vdnVjSlBoME9ocUVNeXAyeWdscDUxYkZSME9TM0liQzZUYXBOU3hja3dNYWRUZHQ3SUZQWGttNzZTVXFBTzd5TlRvNDRiNkNtUVVGMWJGbw?oc=5"
+          "source": "Daily Tribune",
+          "title": "Rice import surge forces tariff hike",
+          "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1EeFdjaDdPU01SbzQ0T2hfNS1MaVUxOEhBc2w2ZDRrcE9nR1c3LTJ0MVg3X1lCM3NsaUJoamZuOHEtRjREMWx0eVFfNV9lLU5jY1ZXa2dZZTJuZmlSZVVGTHdxWk9malR0ZlQwbHBoMVlXcmlFNXJjQW1n?oc=5"
         },
         {
           "source": "Newswav",
@@ -52,11 +58,6 @@
           "source": "astig.ph",
           "title": "Imported rice now faces a 20 percent tariff as the DA moves to keep farmers planting",
           "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBCX0h2STRqbXpDRU9GSnhtejhCTENzR3l2Y3I1YVhKSjVndXFwYW02ODh0LVRsbzlMMEUwV2M2V1dMR0ZuYU1hVnRqeU5TbjMyVVlTaWhIOEdhc3Fwb2pBZy11a19ualdZckk5LWJ1MmtWdmF6?oc=5"
-        },
-        {
-          "source": "Philippine News Agency",
-          "title": "DA hikes imported rice tariff to 20%",
-          "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE03SnhSVzZvdFFpYmdvUHZaenRmN2FSbHNsUFlKejZ1ZklHVTRuQ2hQYUFyX29iYmdlNVgzUG5lajBaQ1A3WkRpUkFPUHlybmNrTklQeXlGR1JnMkVmenp1dWtKa0ZsNFd4OHhuclVRbDZNcU91?oc=5"
         }
       ],
       "media": [],
@@ -64,6 +65,7 @@
       "global": false,
       "merged": [
         "0ab4d59f87",
+        "3e47fd696e",
         "cc310f94d5"
       ],
       "photo": {
@@ -89,6 +91,93 @@
       "checked": true,
       "check_v": 2,
       "published": "2027-01-01T10:54:57+00:00"
+    },
+    {
+      "key": "1ad236d048",
+      "lang": "en",
+      "title": "Maybank Singapore Hit by Cyberattack, Affecting 1,160 Customers and S$227,000 in Unauthorized Transfers",
+      "outlets": 8,
+      "topics": [
+        "invest"
+      ],
+      "countries": [
+        "singapore"
+      ],
+      "official": false,
+      "latest": "2027-01-01T15:28:26+00:00",
+      "first": "2026-12-27T19:35:00+00:00",
+      "refs": [
+        {
+          "source": "FinanceFeeds",
+          "title": "Maybank Singapore Hit by Cyberattack, Affecting 1,160 Customers and S$227,000 in Unauthorized Transfers",
+          "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPU3QyQWpPTnFoaUZ0QkZrOHJDUWppa1poWnVoU2M2Nmotanc0QUJWSHlfdWlWR2hSbXVSNEZ1cWJKQlMyUWtHSzRYY3JvLVhHTmUzdEw5dTQ5X2U2bDVhWWJ4Q1k3MW0wVUtUMFZBQWwzcHZ0UktSTE1UeWpES1hFYUFHQmNTQW4xd0JkRk1oUXB2SDgxTGVPV0ZCckppQ2Jna2EwMWFOYXJmbWpGeDJMVzJ6d0RibTl1RGZaQm44b3NYd2s?oc=5"
+        },
+        {
+          "source": "Tekedia",
+          "title": "Maybank Singapore Cyberattack Exposes Banking Authentication Weaknesses, Affects 1,160 Customers",
+          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOQmZmYzBCU3pPZ082dHFkQks4MUdSTXBLdkQwWXdIRVBuN2NQZjNGR2Z2SDdiZkpSTWxoc2lPd0hKR2ViZmFpNnhjZExCcE5pNWl3V1FwaTVoYTR0T3hkVkdWaVhESUFEb0NFZHFGRGROeWRtTHQ3WUVXV0VxRHR2TUdwZkxzdGppYldvNk81eU1JZlpHNWoxVzBwZC02OGp1U1hNdWJzN0lCQWphVGlWRUNzRm5ib0toRVBB?oc=5"
+        },
+        {
+          "source": "Newswav",
+          "title": "Maybank SG cyberattack caused by authentication flaws",
+          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNQTQ5clJfWTh6andDd3hYWXc4cmpLYU1xbnZMVm9YWEUzR1BkZkJxNjM5WE9GQmgwbDBtUWwwZkxBYVJEdjV5THZkUHB4dFV3VWU1QnVaVTAxMFB5OWxvOU1xeTlHWDI0NW9CaHh5YXdQZmRQVklLbzNXeUJnUkRfdkYwakJHN3d1MC1RNXdhdjVDMUpDWVBpenln?oc=5",
+          "weak": true
+        },
+        {
+          "source": "https://internationalfinance.com/",
+          "title": "Maybank Singapore cyberattack: MAS cites 'authentication flaws' behind unauthorised transfers",
+          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPU2tubUwxZ3ZMSDJsT3kxNFN6NlpESnFuRVRRczJ0TkdqOXM0d05BekdNdjNoMkVRYURWLVExMzlhTWdtbUlxSHJOdXYzUENUUlBNekM0M0ZqNVQyVl9CQ295S2p5N1BCb0ljN0JqQ2pQRmh1V3lGWW9qYUlUaGxDRHJWdGpzOE5MNU80aWNSUEVhRzZtVnlhTjdpLVBkWjZEVG5iS2VxbDgySVl0SWRqcXpDRG82SW1RbFl4VWF6RGxudFN0R3U2OHR6emM?oc=5"
+        },
+        {
+          "source": "AsiaOne.com",
+          "title": "MAS, CSA to strengthen banks' cyber defences as Maybank incident linked to authentication flaw",
+          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOR2dLVGZNU2tyZEZxcnQyYURraURmVmhLbUE1QjRWWjJjQXljRjZwYk03dWFhQmlHaWZyQm8zQTNud1kySFA2SjAxaFFpemRKZTdLd21GN1d3NmRLNmtZM1Nfak93Zy1jNXlTcWRJNWFqZWdTc0ZlR2VEUXV5SE9yNVJkR2dxNlVZUEhnSUFCR25KNXJDYjlXWlNxRFdTXy1QX3YwUlEzOUxhQQ?oc=5"
+        },
+        {
+          "source": "Sarawak Tribune",
+          "title": "Maybank Singapore Cyber Incident Due To Authentication Weaknesses",
+          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOaEgtZFRJR3UzejdxLWlFaDZkcm9MY0xPcWJXWEc2bmZka3gxSG1McVltYjBVTXRISXNOYkZXbjJfTm9kWjJZV2tJeWl0bW9kMXhaWWNTbGpTM0pVNkVKbTZVeFY2dnU2X2xGNW8zTDFxbnhoMVBObHRRdGZ1eWdQMkRNSGNYQ3pOaXJpQXBoZndfTThtcTVPSmJJcjRPQQ?oc=5"
+        },
+        {
+          "source": "The Online Citizen",
+          "title": "MAS and CSA say Maybank cyber incident stemmed from authentication weaknesses specific to its banking app",
+          "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNTWhOclpLeFRkRk5GN0s1LXhZSUMxdXFIdGpIRjFONDF3dUVzZzk3TmhRaGFsQUxiSjcxbTY2TGQ2SXk0V2c3RFp6Zm1FdkxZNTdfQ0Rybm5YUHdiQWo5VE5XN2VzVmpVU3dlUUw0eHZxdmRJWVRyYnFaR2ZINWthN2hhazJGckx4V2FmYThGdkpRTUxZYXBWWFQzOGJvTDk1SEtlNGViU2hxQ3BtY1hsN1VoaDVjS3VaV0laUUY4dU5ld1NjYnR1czQ5Z3dLZUpZblB2YVdHZjFWQ0hyZjhtUG4tT1o?oc=5"
+        },
+        {
+          "source": "BusinessToday Malaysia",
+          "title": "Maybank Singapore Cyberattack Linked To Authentication Flaws, MAS Says",
+          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPY056azdjeHgzajdlN2lFaE9uRnRvZzhHbWliTElLMF9ndndaazZ3ejZVT0RReU5ZbVR1Wl9jWGg5eGhsYzFWUThpcXFGSDZLWVVZZ1Fqdk56aGwzaFBwaE5WMlVOSDFQNHAxejh6UGFLZWtvX3VqaFdfZGhSZDBuZXJIYUhoOWlDbERpTGtCNzRxT3JTanZfZ2dvVnhTR3pZY2NXeVBPTTZUN05SVVlORDM0bGs?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "merged": [
+        "0d91b3a78c",
+        "266679042a",
+        "380b17de98",
+        "380ca0d272",
+        "3f9ee622fd",
+        "65d5515669",
+        "6868d82e4e",
+        "744fa959fc",
+        "83099b7aca",
+        "b371ff391b",
+        "c109faa3f1",
+        "ce3486ee2b",
+        "fef47da251"
+      ],
+      "updated": "2026-12-31T16:04:00+00:00",
+      "photo_words": "none",
+      "photo_tried": 5,
+      "title_km": "ធនាគារ Maybank Singapore រងការវាយប្រហារតាមបណ្តាញអ៊ីនធឺណិត",
+      "title_en": "Maybank Singapore Hit by Cyberattack",
+      "brief_km": "ធនាគារ Maybank Singapore (ធនាគារមួយនៅប្រទេសសិង្ហបុរី) បានរងការវាយប្រហារតាមបណ្តាញអ៊ីនធឺណិត។ ការវាយប្រហារនេះបានបណ្តាលឱ្យមានការផ្ទេរប្រាក់ដោយគ្មានការអនុញ្ញាតសរុបចំនួន ២២៧,០០០ ដុល្លារសិង្ហបុរី។ អតិថិជនប្រមាណ ១,១៦០ នាក់ត្រូវបានប៉ះពាល់ដោយសារហេតុការណ៍នេះ។",
+      "brief_en": "Maybank Singapore (a bank in Singapore) has been hit by a cyberattack. The attack resulted in unauthorised fund transfers totaling S$227,000. About 1,160 customers were affected by the incident.",
+      "ai": "gemini-3.6-flash",
+      "checked": true,
+      "check_v": 2,
+      "published": "2026-12-27T23:48:45+00:00"
     },
     {
       "key": "song-vannda-round1-20270101",
@@ -179,6 +268,8 @@
       "media": [],
       "region": "western",
       "global": true,
+      "photo_words": "none",
+      "photo_tried": 5,
       "title_km": "អាមេរិកដំឡើងពន្ធលើរថយន្ត និងគ្រឿងបន្លាស់ពីកាណាដា ដល់ ៣៥%",
       "title_en": "US Raises Tariffs on Canadian Cars and Auto Parts to 35%",
       "brief_km": "ប្រធានាធិបតីសហរដ្ឋអាមេរិក លោក ដូណាល់ ត្រាំ កាលពីថ្ងៃព្រហស្បតិ៍ ទី៣១ ខែធ្នូ បានដំឡើងពន្ធលើរថយន្តដឹកអ្នកដំណើរ និងគ្រឿងបន្លាស់រថយន្តពីប្រទេសកាណាដា ពី ២៥% ដល់ ៣៥%។ អត្រាថ្មីនេះនឹងចូលជាធរមានក្នុងរយៈពេលមួយសប្តាហ៍ បន្ទាប់ពីចុះផ្សាយក្នុង Federal Register (ទស្សនាវដ្តីផ្លូវការរបស់រដ្ឋាភិបាលអាមេរិក)។ ចំពោះរថយន្តដែលបំពេញលក្ខខណ្ឌនៃកិច្ចព្រមព្រៀងពាណិជ្ជកម្ម USMCA (រវាងអាមេរិក ម៉ិកស៊ិក និងកាណាដា) ពន្ធនេះគិតតែលើតម្លៃនៃផ្នែកដែលមិនមែនផលិតនៅអាមេរិក។ វិមានសេតវិមានថា វិធានការនេះមានគោលបំណងការពារសន្តិសុខជាតិ និងឆ្លើយតបនឹងពន្ធសងសឹករបស់កាណាដាលើឧស្សាហកម្មរថយន្តអាមេរិក។ នាយករដ្ឋមន្ត្រីកាណាដា លោក Mark Carney បានហៅពន្ធនេះថា «គ្មានហេតុផលសមស្របទាល់តែសោះ» ហើយថាបើពន្ធនេះចូលជាធរមាន កាណាដានឹងមិនស្ទាក់ស្ទើរចាត់វិធានការការពារកម្មករ និងអាជីវកម្មរបស់ខ្លួនឡើយ។",
@@ -186,8 +277,6 @@
       "ai": "claude",
       "checked": true,
       "check_v": 2,
-      "photo_words": "none",
-      "photo_tried": 5,
       "published": "2027-01-02T00:55:44+00:00"
     },
     {
@@ -381,14 +470,11 @@
       "key": "e82637ad19",
       "lang": "en",
       "title": "Higher wages bring New Year cheer to women workers in Asia but rising cost threaten gains",
-      "outlets": 5,
+      "outlets": 4,
       "topics": [
         "people"
       ],
-      "countries": [
-        "cambodia",
-        "laos"
-      ],
+      "countries": [],
       "official": false,
       "latest": "2027-01-01T09:00:00+00:00",
       "first": "2027-01-01T09:00:00+00:00",
@@ -409,28 +495,14 @@
           "link": "https://www.bernama.com/en/world/news.php?id=2654012"
         },
         {
-          "source": "The Star (Xinhua)",
-          "title": "Cambodia raises monthly minimum wage for garment workers to US$212 for 2027",
-          "link": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/09/30/cambodia-raises-monthly-minimum-wage-for-garment-workers-to-us212-for-2027"
-        },
-        {
           "source": "Laotian Times",
           "title": "Laos to Raise Private Sector Minimum Wage to LAK 3.4 Million from January 2027",
           "link": "https://laotiantimes.com/2026/10/28/laos-to-raise-private-sector-minimum-wage-to-lak-3-4-million-from-january-2027/"
         }
       ],
       "media": [],
-      "region": "cambodia",
+      "region": "asia",
       "global": true,
-      "title_km": "ប្រាក់ឈ្នួលអប្បបរមានៅកម្ពុជា និងឡាវ ឡើងចាប់ពីខែមករា ប៉ុន្តែតម្លៃទំនិញក៏ឡើងដែរ",
-      "title_en": "Minimum Wages Rise in Cambodia and Laos From January, but Prices Are Rising Too",
-      "brief_km": "ចាប់ពីថ្ងៃទី១ ខែមករា ប្រាក់ឈ្នួលអប្បបរមារបស់កម្មករកាត់ដេរ វាយនភណ្ឌ ស្បែកជើង និងផលិតផលធ្វើដំណើរនៅកម្ពុជា គឺ ២១២ ដុល្លារក្នុងមួយខែ កើន ២ ដុល្លារពីឆ្នាំមុន។ សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត បានថ្លែងថា បើរួមទាំងអត្ថប្រយោជន៍ផ្សេងៗ ប្រាក់នេះនឹងមានចន្លោះពី ២៣១,៥ ដុល្លារ ដល់ ២៤២,៥ ដុល្លារក្នុងមួយខែ។ អ្នកស្រាវជ្រាវកម្ពុជាម្នាក់បានប្រាប់ទីភ្នាក់ងារ Bernama (ទីភ្នាក់ងារព័ត៌មានជាតិម៉ាឡេស៊ី) ថា ការកើននេះស្មើប្រហែល ១% ខណៈមូលនិធិរូបិយវត្ថុអន្តរជាតិ (IMF) ព្យាករអតិផរណា ៣,១% នៅកម្ពុជាក្នុងឆ្នាំ២០២៧ ដូច្នេះលទ្ធភាពទិញរបស់កម្មករអាចថយប្រហែល ២%។ នៅប្រទេសឡាវ ប្រាក់ឈ្នួលអប្បបរមាសម្រាប់កម្មករក្នុងវិស័យឯកជន ក៏ឡើងចាប់ពីខែមករាដែរ ពី ២,៥ លានគីប (១១០ ដុល្លារ) ដល់ ៣,៤ លានគីប (១៥០ ដុល្លារ) ក្នុងមួយខែ។",
-      "brief_en": "From January 1, the minimum wage for garment, textile, footwear and travel goods workers in Cambodia is $212 a month, up $2 from last year. Samdech Moha Borvor Thipadei Hun Manet said that with other benefits included, this pay will range from $231.5 to $242.5 a month. A Cambodian researcher told Bernama (Malaysia's national news agency) that the rise is about 1%, while the International Monetary Fund (IMF) forecasts inflation of 3.1% in Cambodia in 2027, so workers' purchasing power could fall by about 2%. In Laos, the minimum wage for private-sector workers also rises from January, from 2.5 million kip ($110) to 3.4 million kip ($150) a month.",
-      "ai": "claude",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "sewing machine factory",
-      "photo_tried": 5,
       "photo": {
         "src": "https://images.unsplash.com/photo-1739117441029-9f2a8e59e8b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NHx8c2V3aW5nJTIwbWFjaGluZSUyMGZhY3Rvcnl8ZW58MXwwfHx8MTc5ODg1MTM1M3ww&ixlib=rb-4.1.0&q=80&w=1080",
         "page": "https://unsplash.com/photos/a-woman-using-a-sewing-machine-to-sew-fabric-I_niNcbya1Y?utm_source=khmer_asian_news&utm_medium=referral",
@@ -444,13 +516,60 @@
         "words": "sewing machine factory",
         "v": 5
       },
+      "photo_words": "sewing machine factory",
+      "photo_tried": 5,
+      "title_km": "ប្រាក់ឈ្នួលអប្បបរមានៅកម្ពុជា និងឡាវ ឡើងចាប់ពីខែមករា ប៉ុន្តែតម្លៃទំនិញក៏ឡើងដែរ",
+      "title_en": "Minimum Wages Rise in Cambodia and Laos From January, but Prices Are Rising Too",
+      "brief_km": "ចាប់ពីថ្ងៃទី១ ខែមករា ប្រាក់ឈ្នួលអប្បបរមារបស់កម្មករកាត់ដេរ វាយនភណ្ឌ ស្បែកជើង និងផលិតផលធ្វើដំណើរនៅកម្ពុជា គឺ ២១២ ដុល្លារក្នុងមួយខែ កើន ២ ដុល្លារពីឆ្នាំមុន។ សម្តេចមហាបវរធិបតី ហ៊ុន ម៉ាណែត បានថ្លែងថា បើរួមទាំងអត្ថប្រយោជន៍ផ្សេងៗ ប្រាក់នេះនឹងមានចន្លោះពី ២៣១,៥ ដុល្លារ ដល់ ២៤២,៥ ដុល្លារក្នុងមួយខែ។ អ្នកស្រាវជ្រាវកម្ពុជាម្នាក់បានប្រាប់ទីភ្នាក់ងារ Bernama (ទីភ្នាក់ងារព័ត៌មានជាតិម៉ាឡេស៊ី) ថា ការកើននេះស្មើប្រហែល ១% ខណៈមូលនិធិរូបិយវត្ថុអន្តរជាតិ (IMF) ព្យាករអតិផរណា ៣,១% នៅកម្ពុជាក្នុងឆ្នាំ២០២៧ ដូច្នេះលទ្ធភាពទិញរបស់កម្មករអាចថយប្រហែល ២%។ នៅប្រទេសឡាវ ប្រាក់ឈ្នួលអប្បបរមាសម្រាប់កម្មករក្នុងវិស័យឯកជន ក៏ឡើងចាប់ពីខែមករាដែរ ពី ២,៥ លានគីប (១១០ ដុល្លារ) ដល់ ៣,៤ លានគីប (១៥០ ដុល្លារ) ក្នុងមួយខែ។",
+      "brief_en": "From January 1, the minimum wage for garment, textile, footwear and travel goods workers in Cambodia is $212 a month, up $2 from last year. Samdech Moha Borvor Thipadei Hun Manet said that with other benefits included, this pay will range from $231.5 to $242.5 a month. A Cambodian researcher told Bernama (Malaysia's national news agency) that the rise is about 1%, while the International Monetary Fund (IMF) forecasts inflation of 3.1% in Cambodia in 2027, so workers' purchasing power could fall by about 2%. In Laos, the minimum wage for private-sector workers also rises from January, from 2.5 million kip ($110) to 3.4 million kip ($150) a month.",
+      "ai": "claude",
+      "checked": true,
+      "check_v": 2,
       "published": "2027-01-02T00:55:44+00:00"
+    },
+    {
+      "key": "6a62db5702",
+      "lang": "en",
+      "title": "Police identify Kelantan housing project linked to suspected gold investment scam",
+      "outlets": 1,
+      "topics": [
+        "invest",
+        "useful"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2027-01-01T08:27:00+00:00",
+      "first": "2027-01-01T08:27:00+00:00",
+      "refs": [
+        {
+          "source": "The Star",
+          "title": "Police identify Kelantan housing project linked to suspected gold investment scam",
+          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOWi1RZWVhQmxoNVFqWlRIU0c3TFd6NG5DenRMNV9qZHdrdi1rU0JUV3lsZC1iSXRJZWo4V0ktbG4tUUhOSzZNRTBHNm1WQVFnbFl2MVczVkJwdjBxTWIxSURsQVBrOTUxUlRGcUk0Q01oM0NFdmhuTlp4SzVqZDlRdmF5eE9kOXF2UFpYUFVjNnppM0lkVm9wbE1KeWdrX2VKYUg1QUtPLUVzVXpSRThVLVVRNFZoVVBlUGc0RnVYS0NWOUY4M0xsZ3hjbw?oc=5"
+        }
+      ],
+      "media": [],
+      "region": "western",
+      "single": true,
+      "critical": true,
+      "global": true,
+      "bg_km": "រដ្ឋកែល័ន គឺជាផ្នែកមួយនៃប្រទេសម៉ាឡេស៊ី។",
+      "bg_en": "Kelantan is a state in Malaysia.",
+      "title_km": "ប៉ូលិសកំណត់អត្តសញ្ញាណគម្រោងលំនៅឋាននៅរដ្ឋកែល័ន ពាក់ព័ន្ធនឹងការសង្ស័យលើការឆបោកការវិនិយោគមាស",
+      "title_en": "Police identify Kelantan housing project linked to suspected gold investment scam",
+      "brief_km": "ប៉ូលិសបានកំណត់អត្តសញ្ញាណគម្រោងលំនៅឋានមួយ។ រដ្ឋកែល័ន គឺជាផ្នែកមួយនៃប្រទេសម៉ាឡេស៊ី។ គម្រោងនេះស្ថិតនៅក្នុងរដ្ឋកែល័ន (Kelantan)។ គម្រោងនេះមានជាប់ពាក់ព័ន្ធនឹងការសង្ស័យលើការឆបោកការវិនិយោគមាស។",
+      "brief_en": "Police have identified a housing project. Kelantan is a state in Malaysia. The project is located in the state of Kelantan. This project is linked to a suspected gold investment scam.",
+      "ai": "gemini-3.1-flash-lite",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "none",
+      "photo_tried": 5,
+      "published": "2027-01-02T07:49:05+00:00"
     },
     {
       "key": "8a502ef770",
       "lang": "en",
       "title": "Malaysia rings in 2027 with gifts for arriving tourists",
-      "outlets": 4,
+      "outlets": 3,
       "topics": [
         "travel"
       ],
@@ -473,11 +592,6 @@
           "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNUHZYaUZPckloaWtocDU5emd2LV9OVFdrUmFnVWNMbnZ5V3J2OG53ank0N1BZZmpoLXE4OUJuT09hbGUtTlctVnNzXy1KWFhxellzWjZ3ZzZJejJOdDQ1VGxRUENNX1FKRE1faktWZnZMZzllX3h4YW04LW9lckR6c2hTbTVzcHpkZGZFWUdHSTBZVmgwSWpadTBoZkt1UkhjX01ZRnF1eng?oc=5"
         },
         {
-          "source": "The Star (Malaysia)",
-          "title": "Malaysia eyes 47 million international visitor arrivals this year",
-          "link": "https://www.thestar.com.my/news/nation/2027/01/01/malaysia-eyes-47-million-international-visitor-arrivals-this-year"
-        },
-        {
           "source": "Daily Express (Bernama)",
           "title": "Malaysia expects 43 Million visitor arrivals in 2026, eyes 47 Million this year",
           "link": "https://www.dailyexpress.com.my/news/294016/malaysia-expects-43-million-visitor-arrivals-in-2026-eyes-47-million-this-year"
@@ -486,15 +600,6 @@
       "media": [],
       "region": "asia",
       "global": false,
-      "title_km": "ម៉ាឡេស៊ីកំណត់គោលដៅទទួលភ្ញៀវអន្តរជាតិ ៤៧ លាននាក់ ក្នុងឆ្នាំ២០២៧",
-      "title_en": "Malaysia Targets 47 Million International Visitors in 2027",
-      "brief_km": "ម៉ាឡេស៊ីមានគោលដៅទទួលភ្ញៀវអន្តរជាតិចំនួន ៤៧ លាននាក់ក្នុងឆ្នាំ២០២៧ នេះបើតាមអគ្គលេខាធិការក្រសួងទេសចរណ៍ សិល្បៈ និងវប្បធម៌របស់ប្រទេសនេះ។ គិតត្រឹមខែវិច្ឆិកា ឆ្នាំ២០២៦ ម៉ាឡេស៊ីទទួលបានភ្ញៀវ ៣៩,៥ លាននាក់ ហើយក្រសួងរំពឹងថា ចំនួនពេញមួយឆ្នាំនឹងលើសពី ៤០ លាននាក់ គឺអាចដល់ ៤៣ លាននាក់។ ស្ថិតិផ្លូវការសម្រាប់ពេញមួយឆ្នាំនឹងចេញក្នុងរយៈពេល ២ សប្តាហ៍។ នៅថ្ងៃទី១ ខែមករា ភ្ញៀវដែលមកដល់ត្រូវបានស្វាគមន៍នៅអាកាសយានដ្ឋាន ១២ ទូទាំងប្រទេស។ យុទ្ធនាការទេសចរណ៍ «Visit Malaysia 2026» ត្រូវបានបន្តរហូតដល់ចុងឆ្នាំ២០២៧។",
-      "brief_en": "Malaysia aims to receive 47 million international visitors in 2027, according to the secretary-general of its Ministry of Tourism, Arts and Culture. It recorded 39.5 million arrivals up to November 2026, and the ministry expects the full-year number to pass 40 million and possibly reach 43 million. Official statistics for the full year are due within 2 weeks. On January 1, arriving visitors were welcomed at 12 airports across the country. The \"Visit Malaysia 2026\" tourism campaign has been extended to the end of 2027.",
-      "ai": "claude",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "Kuala Lumpur skyline",
-      "photo_tried": 5,
       "photo": {
         "src": "https://images.unsplash.com/photo-1566914447826-bf04e54bf1be?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8M3x8S3VhbGElMjBMdW1wdXIlMjBza3lsaW5lfGVufDF8MHx8fDE3OTg4NTEzNDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
         "page": "https://unsplash.com/photos/petronas-twin-towers-malaysia-arO-dPwRolA?utm_source=khmer_asian_news&utm_medium=referral",
@@ -508,72 +613,16 @@
         "words": "Kuala Lumpur skyline",
         "v": 5
       },
-      "published": "2027-01-02T00:55:44+00:00"
-    },
-    {
-      "key": "536e2e7d76",
-      "lang": "en",
-      "title": "North Korean accused of $1.8bn scams detained",
-      "outlets": 6,
-      "topics": [
-        "useful",
-        "invest"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "official": false,
-      "latest": "2027-01-01T01:54:16+00:00",
-      "first": "2026-12-31T11:55:38+00:00",
-      "refs": [
-        {
-          "source": "The Australian",
-          "title": "North Korean accused of $1.8bn scams detained",
-          "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNQ3lWUzlHak9ET01qUUVtT0RvNG1UVXI0UXRoWkhiMXBLSlJtQ0tHSlZQaGtMMWpKb01KOGY2M25MUzJuMi1NZGpwZ05IQVhUQWI3X25ucm45bXdsUWpLWE1zQW52ei1reDBaM1FuNzl6dWhWMGl5WGg1TnBhcG80M0s3QXRfRHd2R1BlUEVGMGVibWx6bGttRlcwSnh1RkxHYnZWT1ZIamd1VFBqTVlHbHNfNnMxckNacUFaTS15dG1SYlNpdnJtbElJb0g5Y0ctRjFiSEhLdHk5WTVtLVlrRzZzYm9mdzRtc0FJcnloSndLSEk?oc=5"
-        },
-        {
-          "source": "Cambodianess",
-          "title": "North Korean Held in $1.2B Scam and Money Laundering Case",
-          "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQYWxsb3BaUTBxeGpiOVB0dVFyQWdtbTUtRXUtRjNIcjdMck9uX0ZIckpqX2NlTEdXR2xfSDY2Wl8zUTNLMkYxejNSRDJkMDhlcU85bktEUFZzbGZESkd6MG9jVldTZVBoTFUxd3JpM0FlMzVHbTVweDYzZjJFV1BZN0dXSFh2SzdGVnR5aUxMRnRJUQ?oc=5"
-        },
-        {
-          "source": "联合日报",
-          "title": "North Korean Man Arrested in Cambodia for Telecom Fraud and Money Laundering Involving Over $1.2 Billion",
-          "link": "https://news.google.com/rss/articles/CBMi7wJBVV95cUxOTmtKSnJaZF9qbnVxSlFfQWh5TUEzUjBxTld4WmJIdy1XQlEzZWEtSlFaNmpmZWpmOFh2WlhwbG5HTHRlVXdDd2p5MGh2LUFrZXlZS3dSTUJRekppaXRXOTh6Z2hSQ3pqV29qdklCbGNNMjdha0J0N3ViazlVT2x6bGtkcWNPbHNXUGpieUU5blQ5WFFhVVhuSTl4TlBhSXNua1R3NnRzdVpVZWVxV1RsY0o4OW5SV0FXZlRMbk9PS3VVVUdZT2kwVVZ6NHpoUENKYW5GZ1FCU2wzSU5XVG1Nd0k1NjRkM3ZwbUNhN01BZ2swQkYwSERyRXFnaklGWDdDTnpYb2xLVjVuX0ZsZGJlTGFMQ0dMdTZsV0xZSVBpTHhFaU56Sm9RRWQ5cUFCWjJGN0hMcnYtZDB2UktxWFlyYXVQc3hKMXowLXFzR0xLSFhBM2ZabEh6c3NZSXRDdE5uT1JVOUVta2hZeFpDTTcw?oc=5"
-        },
-        {
-          "source": "The News International",
-          "title": "Cambodia detains North Korean national: Report",
-          "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPaVFqZUVHV2RPOEVJbXZoQkdjWXZESnV5VTN6Tl9pTG5zUkNMQ2VVMFNOalQ5aHFVZ1JIbWJRZXl5bzBVcTFjc2ZvNVhGcmNwVHR3eGVCb1NNR2QwSmVTaTNHWEJPd0pJLVhiYlRnNV9BcFpqVktnWEtRdDVjdWxsQmxBckk5UjA1dnVmT2FQQmbSAYwBQVVfeXFMUEc4cGFvNGM2YmZlYmlKakFHWGtNUG9NbFcxMnNnUnBZeTBXdFE3SzJtX1NFWlR3aTJVdEVyX0h1SmxHN0FBd1ZZdjNZTkE0TkRqR3c4YWJDZmtKYkpXSThqck96Z3ZLV0dWdW1hZ3U1T253c3pwMU5MWEFIS3JybWpuNEJhZWxSY25XN1I?oc=5"
-        },
-        {
-          "source": "BTV",
-          "title": "NORTH KOREAN NATIONAL CHARGED IN ONLINE SCAM AND MONEY LAUNDERING CASE INVOLVING OVER $1.2 BILLION IN TRANSACTIONS",
-          "link": "https://t.me/BTVNEWSGlobal/10247",
-          "snip": "December 31, 2026 - A 25-year-old North Korean national has been charged in connection with an online scam, Bitcoin trading and money laundering case involving over $1.2 billion in transactions, following an…"
-        },
-        {
-          "source": "South China Morning Post",
-          "title": "Cambodia arrests North Korean over US$1.2 billion cryptocurrency fraud",
-          "link": "https://www.scmp.com/news/asia/southeast-asia/article/3379902/cambodia-arrests-north-korean-over-us12-billion-cryptocurrency-fraud"
-        }
-      ],
-      "media": [],
-      "region": "cambodia",
-      "global": false,
-      "merged": [
-        "6ae81c8502"
-      ],
-      "photo_words": "none",
+      "photo_words": "Kuala Lumpur skyline",
       "photo_tried": 5,
-      "title_km": "តុលាការភ្នំពេញឃុំខ្លួនជនជាតិកូរ៉េខាងជើងម្នាក់ ក្នុងសំណុំរឿងឆបោក និងលាងលុយជាង ១,២ ពាន់លានដុល្លារ",
-      "title_en": "Phnom Penh Court Detains North Korean in $1.2 Billion Scam and Money Laundering Case",
-      "brief_km": "សាលាដំបូងរាជធានីភ្នំពេញបានចោទប្រកាន់ និងឃុំខ្លួនបុរសជនជាតិកូរ៉េខាងជើងអាយុ ២៥ ឆ្នាំម្នាក់ ពីបទឆបោកតាមអនឡាញ លាងលុយ និងប្រើលិខិតឆ្លងដែនក្លែងក្លាយ។ តាមច្បាប់កម្ពុជា អ្នកដែលត្រូវបានចោទប្រកាន់ នៅតែត្រូវទុកជាគ្មានទោស រហូតដល់តុលាការកាត់ទោស។ សំណុំរឿងនេះទាក់ទងនឹងប្រតិបត្តិការរូបិយប័ណ្ណគ្រីបតូ (ប្រាក់ឌីជីថល) ដែលមានតម្លៃជាង ១,២ ពាន់លានដុល្លារ។ លេខាធិការដ្ឋានគណៈកម្មការចំពោះកិច្ចប្រយុទ្ធប្រឆាំងការឆបោកតាមប្រព័ន្ធបច្ចេកវិទ្យា ជាអ្នកស៊ើបអង្កេតរឿងនេះ។ សំណុំរឿងនេះជាប់ពាក់ព័ន្ធនឹងក្រុមឆបោកតាមអនឡាញជាច្រើន ដែលមានគោលដៅលើជនជាតិអាមេរិក និងកាណាដា។",
-      "brief_en": "The Phnom Penh Court of First Instance has charged and detained a 25-year-old North Korean man over online scams, money laundering and the use of a fake passport. Under Cambodian law, a person who is charged is presumed innocent until a court convicts them. The case involves cryptocurrency (digital money) transactions worth more than $1.2 billion. It was investigated by the Secretariat of the Commission on Combating Online Scams (CCOS). The case is linked to several online scam groups that targeted Americans and Canadians.",
+      "title_km": "ម៉ាឡេស៊ីកំណត់គោលដៅទទួលភ្ញៀវអន្តរជាតិ ៤៧ លាននាក់ ក្នុងឆ្នាំ២០២៧",
+      "title_en": "Malaysia Targets 47 Million International Visitors in 2027",
+      "brief_km": "ម៉ាឡេស៊ីមានគោលដៅទទួលភ្ញៀវអន្តរជាតិចំនួន ៤៧ លាននាក់ក្នុងឆ្នាំ២០២៧ នេះបើតាមអគ្គលេខាធិការក្រសួងទេសចរណ៍ សិល្បៈ និងវប្បធម៌របស់ប្រទេសនេះ។ គិតត្រឹមខែវិច្ឆិកា ឆ្នាំ២០២៦ ម៉ាឡេស៊ីទទួលបានភ្ញៀវ ៣៩,៥ លាននាក់ ហើយក្រសួងរំពឹងថា ចំនួនពេញមួយឆ្នាំនឹងលើសពី ៤០ លាននាក់ គឺអាចដល់ ៤៣ លាននាក់។ ស្ថិតិផ្លូវការសម្រាប់ពេញមួយឆ្នាំនឹងចេញក្នុងរយៈពេល ២ សប្តាហ៍។ នៅថ្ងៃទី១ ខែមករា ភ្ញៀវដែលមកដល់ត្រូវបានស្វាគមន៍នៅអាកាសយានដ្ឋាន ១២ ទូទាំងប្រទេស។ យុទ្ធនាការទេសចរណ៍ «Visit Malaysia 2026» ត្រូវបានបន្តរហូតដល់ចុងឆ្នាំ២០២៧។",
+      "brief_en": "Malaysia aims to receive 47 million international visitors in 2027, according to the secretary-general of its Ministry of Tourism, Arts and Culture. It recorded 39.5 million arrivals up to November 2026, and the ministry expects the full-year number to pass 40 million and possibly reach 43 million. Official statistics for the full year are due within 2 weeks. On January 1, arriving visitors were welcomed at 12 airports across the country. The \"Visit Malaysia 2026\" tourism campaign has been extended to the end of 2027.",
       "ai": "claude",
       "checked": true,
       "check_v": 2,
-      "published": "2027-01-01T10:54:57+00:00"
+      "published": "2027-01-02T00:55:44+00:00"
     },
     {
       "key": "a8f385f09e",
@@ -690,93 +739,6 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-31T07:49:03+00:00"
-    },
-    {
-      "key": "1ad236d048",
-      "lang": "en",
-      "title": "Maybank SG cyberattack caused by authentication flaws",
-      "outlets": 8,
-      "topics": [
-        "invest"
-      ],
-      "countries": [
-        "singapore"
-      ],
-      "official": false,
-      "latest": "2026-12-31T16:04:00+00:00",
-      "first": "2026-12-27T19:35:00+00:00",
-      "refs": [
-        {
-          "source": "Newswav",
-          "title": "Maybank SG cyberattack caused by authentication flaws",
-          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNQTQ5clJfWTh6andDd3hYWXc4cmpLYU1xbnZMVm9YWEUzR1BkZkJxNjM5WE9GQmgwbDBtUWwwZkxBYVJEdjV5THZkUHB4dFV3VWU1QnVaVTAxMFB5OWxvOU1xeTlHWDI0NW9CaHh5YXdQZmRQVklLbzNXeUJnUkRfdkYwakJHN3d1MC1RNXdhdjVDMUpDWVBpenln?oc=5",
-          "weak": true
-        },
-        {
-          "source": "https://internationalfinance.com/",
-          "title": "Maybank Singapore cyberattack: MAS cites 'authentication flaws' behind unauthorised transfers",
-          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPU2tubUwxZ3ZMSDJsT3kxNFN6NlpESnFuRVRRczJ0TkdqOXM0d05BekdNdjNoMkVRYURWLVExMzlhTWdtbUlxSHJOdXYzUENUUlBNekM0M0ZqNVQyVl9CQ295S2p5N1BCb0ljN0JqQ2pQRmh1V3lGWW9qYUlUaGxDRHJWdGpzOE5MNU80aWNSUEVhRzZtVnlhTjdpLVBkWjZEVG5iS2VxbDgySVl0SWRqcXpDRG82SW1RbFl4VWF6RGxudFN0R3U2OHR6emM?oc=5"
-        },
-        {
-          "source": "AsiaOne.com",
-          "title": "MAS, CSA to strengthen banks' cyber defences as Maybank incident linked to authentication flaw",
-          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOR2dLVGZNU2tyZEZxcnQyYURraURmVmhLbUE1QjRWWjJjQXljRjZwYk03dWFhQmlHaWZyQm8zQTNud1kySFA2SjAxaFFpemRKZTdLd21GN1d3NmRLNmtZM1Nfak93Zy1jNXlTcWRJNWFqZWdTc0ZlR2VEUXV5SE9yNVJkR2dxNlVZUEhnSUFCR25KNXJDYjlXWlNxRFdTXy1QX3YwUlEzOUxhQQ?oc=5"
-        },
-        {
-          "source": "Sarawak Tribune",
-          "title": "Maybank Singapore Cyber Incident Due To Authentication Weaknesses",
-          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOaEgtZFRJR3UzejdxLWlFaDZkcm9MY0xPcWJXWEc2bmZka3gxSG1McVltYjBVTXRISXNOYkZXbjJfTm9kWjJZV2tJeWl0bW9kMXhaWWNTbGpTM0pVNkVKbTZVeFY2dnU2X2xGNW8zTDFxbnhoMVBObHRRdGZ1eWdQMkRNSGNYQ3pOaXJpQXBoZndfTThtcTVPSmJJcjRPQQ?oc=5"
-        },
-        {
-          "source": "The Online Citizen",
-          "title": "MAS and CSA say Maybank cyber incident stemmed from authentication weaknesses specific to its banking app",
-          "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNTWhOclpLeFRkRk5GN0s1LXhZSUMxdXFIdGpIRjFONDF3dUVzZzk3TmhRaGFsQUxiSjcxbTY2TGQ2SXk0V2c3RFp6Zm1FdkxZNTdfQ0Rybm5YUHdiQWo5VE5XN2VzVmpVU3dlUUw0eHZxdmRJWVRyYnFaR2ZINWthN2hhazJGckx4V2FmYThGdkpRTUxZYXBWWFQzOGJvTDk1SEtlNGViU2hxQ3BtY1hsN1VoaDVjS3VaV0laUUY4dU5ld1NjYnR1czQ5Z3dLZUpZblB2YVdHZjFWQ0hyZjhtUG4tT1o?oc=5"
-        },
-        {
-          "source": "BusinessToday Malaysia",
-          "title": "Maybank Singapore Cyberattack Linked To Authentication Flaws, MAS Says",
-          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPY056azdjeHgzajdlN2lFaE9uRnRvZzhHbWliTElLMF9ndndaazZ3ejZVT0RReU5ZbVR1Wl9jWGg5eGhsYzFWUThpcXFGSDZLWVVZZ1Fqdk56aGwzaFBwaE5WMlVOSDFQNHAxejh6UGFLZWtvX3VqaFdfZGhSZDBuZXJIYUhoOWlDbERpTGtCNzRxT3JTanZfZ2dvVnhTR3pZY2NXeVBPTTZUN05SVVlORDM0bGs?oc=5"
-        },
-        {
-          "source": "SoyaCincau",
-          "title": "MAS and CSA trace SGD 227,000 Maybank Singapore breach to two flaws, customers reimbursed",
-          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNRkJ0Szh1cVFJZm5oZjNzZFg5TnBnYWxRSm5zTzBMZ0JzWG9aQ1JMMlBLTS1sNjlneF9wRlVlaGV3aTVSamNHQTUwbEpUVUdSaHhSamNMSVpsRWdEa3JVWWwzTnJRbzFVMVdqcUdCbGpNaTRBWTFFdUtMSTNTTEk2UjNQZXhaZWxWeDNaRVNZWk9xdFdmYlRoSVV4emE3Sm9ET2lrN0F5RXl0enFTMEhNaGFKMGtlbnhFbmYtbG5law?oc=5"
-        },
-        {
-          "source": "MLQ.ai",
-          "title": "Maybank Singapore breach came from two login flaws, MAS and CSA say",
-          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPSHFTVjRqN2Q2Sk5jYm11ZmszcWsyUTB2SWRSSkc4LXZoWm5zcS0wSmF5SWYwSFg1elB4WU9CVzJlOVFIdXh4djZ5RHN0ZWpoMlhwVlNtNmpfWFJLUHR3a3hfY3FtMDQ2Q2NvVzhpVmVkN1hJS2RUYUpIZU5FemZqYWh2S3JxOFg4?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "merged": [
-        "0d91b3a78c",
-        "266679042a",
-        "380b17de98",
-        "380ca0d272",
-        "3f9ee622fd",
-        "65d5515669",
-        "6868d82e4e",
-        "744fa959fc",
-        "83099b7aca",
-        "b371ff391b",
-        "c109faa3f1",
-        "ce3486ee2b",
-        "fef47da251"
-      ],
-      "updated": "2026-12-31T16:04:00+00:00",
-      "photo_words": "none",
-      "photo_tried": 5,
-      "title_km": "ធនាគារ Maybank Singapore រងការវាយប្រហារតាមបណ្តាញអ៊ីនធឺណិត",
-      "title_en": "Maybank Singapore Hit by Cyberattack",
-      "brief_km": "ធនាគារ Maybank Singapore (ធនាគារមួយនៅប្រទេសសិង្ហបុរី) បានរងការវាយប្រហារតាមបណ្តាញអ៊ីនធឺណិត។ ការវាយប្រហារនេះបានបណ្តាលឱ្យមានការផ្ទេរប្រាក់ដោយគ្មានការអនុញ្ញាតសរុបចំនួន ២២៧,០០០ ដុល្លារសិង្ហបុរី។ អតិថិជនប្រមាណ ១,១៦០ នាក់ត្រូវបានប៉ះពាល់ដោយសារហេតុការណ៍នេះ។",
-      "brief_en": "Maybank Singapore (a bank in Singapore) has been hit by a cyberattack. The attack resulted in unauthorised fund transfers totaling S$227,000. About 1,160 customers were affected by the incident.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-27T23:48:45+00:00"
     },
     {
       "key": "a7b387e86d",
@@ -8772,142 +8734,7 @@
       "photo_words": "drought dry ground",
       "photo_tried": 5,
       "published": "2026-12-19T23:48:54+00:00"
-    },
-    {
-      "key": "c8eb63c15e",
-      "lang": "en",
-      "title": "ADB upbeat about Vietnam’s economic growth prospects in 2027",
-      "outlets": 2,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "vietnam"
-      ],
-      "official": false,
-      "latest": "2026-12-19T07:45:00+00:00",
-      "first": "2026-12-19T07:45:00+00:00",
-      "refs": [
-        {
-          "source": "Báo VietNamNet",
-          "title": "ADB upbeat about Vietnam’s economic growth prospects in 2027",
-          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQY1NHSmdNa0FrYVNTbEZCTG1ycUh6M3dIZ25QeEpqdjhiRXZLQXhqUzBIdnRkZGVjNGRPdnJvYmwwV0hZTF9zVDRhenJjY3BzWG8yT2FDMHJtbTE5bFJsb3JDX2c0Tm5pZ3V5UTRzLWJKLTJfeGJXVXUzUEZjTjB4TXBfbEY1dVE4cEtDZ0hQLXhYdWdhSk9UMF91ak9aOXM?oc=5"
-        },
-        {
-          "source": "Vietnam.vn",
-          "title": "ADB gives a positive assessment of Vietnam's economic growth prospects.",
-          "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOVURTWXVyeWVFTTRKdzBjUkxNeWVHWURhd2gyNWxVZWtfZG9UV1ExUVR3YXhVMDFqMDdjR01ROG5neDFmbHgzbmF3ZDhRQVlqZ1FxUk5tMXdkOTFadlRVR0V6Nl9pMkpSSGtqS2tvZW5aX1AzcnZlRVVEYnVPMnJOck1IUC1peDIybGlyeko0THE?oc=5"
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "bg_km": "ធនាគារអភិវឌ្ឍន៍អាស៊ី គឺជាគ្រឹះស្ថានហិរញ្ញវត្ថុតំបន់ដែលគាំទ្រដល់ការអភិវឌ្ឍសេដ្ឋកិច្ចនៅក្នុងតំបន់អាស៊ី។",
-      "bg_en": "The Asian Development Bank is a regional financial institution that supports economic development in Asia.",
-      "title_km": "ធនាគារអភិវឌ្ឍន៍អាស៊ី វាយតម្លៃវិជ្ជមានលើលទ្ធភាពកំណើនសេដ្ឋកិច្ចរបស់វៀតណាម",
-      "title_en": "ADB Gives Positive Assessment of Vietnam's Economic Growth Prospects",
-      "brief_km": "ធនាគារអភិវឌ្ឍន៍អាស៊ី បានផ្ដល់ការវាយតម្លៃវិជ្ជមានចំពោះលទ្ធភាពកំណើនសេដ្ឋកិច្ចរបស់ប្រទេសវៀតណាម។ ធនាគារអភិវឌ្ឍន៍អាស៊ី គឺជាគ្រឹះស្ថានហិរញ្ញវត្ថុតំបន់ដែលគាំទ្រដល់ការអភិវឌ្ឍសេដ្ឋកិច្ចនៅក្នុងតំបន់អាស៊ី។ ស្ថាប័ននេះមានទស្សនវិស័យវិជ្ជមានចំពោះការរំពឹងទុកនៃកំណើនសេដ្ឋកិច្ចរបស់ប្រទេសនេះសម្រាប់ឆ្នាំ ២០២៧។ ប្រទេសវៀតណាម គឺជាសមាជិកអាស៊ាន ដូច្នេះកំណើនសេដ្ឋកិច្ចរបស់ប្រទេសនេះ អាចជះឥទ្ធិពលដល់សកម្មភាពសេដ្ឋកិច្ច និងពាណិជ្ជកម្មនៅតំបន់អាស៊ីអាគ្នេយ៍។",
-      "brief_en": "The Asian Development Bank (ADB) has given a positive assessment of Vietnam's economic growth prospects. The Asian Development Bank is a regional financial institution that supports economic development in Asia. The institution is upbeat regarding the country's economic growth outlook for 2027. Vietnam is an ASEAN member, so its economic growth can affect economic activity and trade in Southeast Asia.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "none",
-      "photo_tried": 5,
-      "published": "2026-12-19T11:49:01+00:00"
-    },
-    {
-      "key": "f85c1c41af",
-      "lang": "en",
-      "title": "Malaysia’s exports grow at record pace in November on tech boom",
-      "outlets": 8,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "malaysia"
-      ],
-      "official": false,
-      "latest": "2026-12-19T02:24:00+00:00",
-      "first": "2026-12-18T06:56:00+00:00",
-      "refs": [
-        {
-          "source": "The Business Times",
-          "title": "Malaysia’s exports grow at record pace in November on tech boom",
-          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOSU5DM19ra2oxbW1lM3NHdmFJLWNmYmVaaWFxTjhjMUU1anFWd1pTNTBPbHdTSlVGWkNoNWFZS1pTOEJlaEdJdThQUHVmWmd6UlFZTWptNzJyajhldzNNcFYzUW41c2FiaFAzX0hZTUNhOG80Um9BX09yZnItVmwzOE5NbFFITXowOThkZVVlMlBFcmNUZ1lHLVoxc09KNERKblE?oc=5"
-        },
-        {
-          "source": "联合早报",
-          "title": "Global AI boom drives 75.4% surge in Malaysia’s November exports",
-          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPdUFQZjBRT0lacjJkX1BzT3VSX2w2WGJSVnpIb2g1OS1PZGExTlV6VjV5aXNqZDktMnU1MGRhVHVKMUdyUVdUV3RnZ1BaNURqRWdPM1JIR2pJZ0RES0pTR0I4azJ1N0FHTkljTFQ3ZFJyVzdnb2VYWnVqTXIySkt0eFF3X0hJTVg3NG5Jblk2bVVpejhWSXpzc3lUYS1sQQ?oc=5"
-        },
-        {
-          "source": "The Straits Times",
-          "title": "Malaysia’s November exports rise 75.4% on year, largest monthly gain in decades",
-          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNblRWaE5tMkJpMnNhUkdkZEo1VVdISEx6M0dtdHV2aUxMdk13T285QXd2OTNjOFhyUVFubUhSV3BNMWs0UzEyX3hMeEN6U3NaclpFcmRpVDdtT1BSaEhfQ28zMWc0dmV4RGpkYWVmQ2s4d0QwRVhMODVpYnh0THdDclhZQnl3MkJnN2pIQndicmZjeGo4NnNfVklEUmloQTlSQUMwa21ZSy1EUk54eFZvcVQ5LTI?oc=5"
-        },
-        {
-          "source": "AsiaOne.com",
-          "title": "Malaysia's November exports rise 75.4% on year, largest monthly gain in decades",
-          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNN3V3TGxTaHlVTFdLd09WU1ltNDFqWEZCaXZTUzdxT2c2cU9jelk1VG96Zm1TbEFrNkZKM3F6bGZjTXZBLV9aUVNvYjdoOW5Qcm1yQUF1SGtyeS1LdGs3bWFzc3dpYmZKMTRNQnBVRnJad2JtbGpaQ0hrbk1GSy1GU3lmd19uX0VIT19OOHktNl8xWXhDX25nVGZZRWFoZDlWeW5zYg?oc=5"
-        },
-        {
-          "source": "Reuters",
-          "title": "Malaysia's November exports rise 75.4% on year, largest monthly gain in decades",
-          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPOU1icXdrSFF1MjB5eUthOHZxZ2oyTDl0dk56aDR3LTcxMzgxcGF4NUgxZlFtaG0tYVoyMEZabEhodDhtTGFKV0ZGSEtXcXRENU5VeXJiYXlsdmhEYktQa1M2TklrRVZkRm1ESmlkSXEtbmNuY0JLX290aUtucXB1OEszSGVPSXBHT24tVHMzeVE3UmNHRGhkemNpSUFUTDIxRDF1M3JfNGl1emhPb01mQ0IzbTVLM2kwenc?oc=5"
-        },
-        {
-          "source": "www.marketscreener.com",
-          "title": "Malaysia's November exports rise 75.4% on year, largest monthly gain in decades",
-          "link": "https://news.google.com/rss/articles/CBMizAJBVV95cUxNald0elc4cTEwSE92VVgtUmdCaTdaR2xYR3F1WndPbjZXRW50UTdTRi1TZEdjR0pRUlVRa29RYXlwUkxlZEJnNkx2aTJzSEpBVW5zbTZJR3JZOWswbEkxTVJHcURjVzNtcHhyb3VJSlg2X05aQkN5S1lFYm1QZnJpeGtuREl2T3hBRmdMeHRRR2FmdHpwSWdST1pjZkRSbldmWWtyNEpIUkxlNG4wVjlSTXczYk9hSlRTeVlnanZnNklZRXBzS2l0eFcxdXRiM3ZLSFNZYlR2SzJTTG9qN0NxbC1MMDh3Q3VkSTV1RlVfQzl3ajREVjQ2T21PcVhMSmxnNU85UmF1Qk1IZUpoLWk0bWFqSjRhaG1aSWcxNTk2Wk11V2duc25YZUtGRUdaTHl2WVhrTjN6ZlpQMGRUVnh1SlRVVmR4aklXNzhndQ?oc=5"
-        },
-        {
-          "source": "CNA",
-          "title": "Malaysia's November exports rise 75.4% on year, largest monthly gain in decades",
-          "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNbzNiQmpfY2hHM2MwTzdKdU9JckZ2WFpXZnZ4LUZkalBWUGNXSXdXV3FvMmRDS0l4OHUyX2t3ZlZibnhFTmFaZmVranBQZS1lNnA1aUdaTUd3SDgyUlY4LXJpTkYxMjdvSlpva09mRlpnODhOTnJuSG1PUGNRdEJQNjFZZDZ6U2F3ZExNUnZLZ24?oc=5"
-        },
-        {
-          "source": "TradingView",
-          "title": "Malaysia's November exports rise 75.4% on year, largest monthly gain in decades",
-          "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQT25jdHJKY3hWd3dKcHg1WVdvTTE3T0J5Y3A1WXE3blR5M1dqRUtTZW9qTWI4SXNyWWViYUZfSHI5aUNNbjV6TTAtVS12N1lvS21PcVNHcTVDT0s0S0xFRXdZM1k2RGVxT1VtTDhsd1RJTVA5eVJpYThsc2J1UHVldWh0Z0t4VmEyQTNUR05neFZDRE5CQlFhR3NVQ1BxdXY3Tml1UE1jVENwSml5MjBra3ZkOEtoN3dHV2VyZ09qODZfREtIRGNBQzdtTDJLRWRRQ3VYLXFZVEExUFJtNVN0Xw?oc=5",
-          "weak": true
-        }
-      ],
-      "media": [],
-      "region": "asia",
-      "global": false,
-      "merged": [
-        "1027d5f61c",
-        "394944c886",
-        "6f54165088",
-        "b060be537f",
-        "d8741cec70",
-        "e097a93b45"
-      ],
-      "updated": "2026-12-19T02:24:00+00:00",
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1678182451047-196f22a4143e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8MXx8Y2FyZ28lMjBzaGlwJTIwcG9ydHxlbnwxfDB8fHwxNzk3MTE5NjEyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-        "page": "https://unsplash.com/photos/a-large-amount-of-containers-are-stacked-on-top-of-each-other-Annl9CjEaEs?utm_source=khmer_asian_news&utm_medium=referral",
-        "author": "Ali Mkumbwa",
-        "author_page": "https://unsplash.com/@mkumbwajr?utm_source=khmer_asian_news&utm_medium=referral",
-        "licence": "Unsplash License",
-        "site": "Unsplash",
-        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
-        "title": "a large amount of containers are stacked on top of each other",
-        "kind": "topic",
-        "words": "cargo ship port",
-        "v": 5
-      },
-      "photo_words": "cargo ship port",
-      "photo_tried": 5,
-      "title_km": "ការនាំចេញរបស់ម៉ាឡេស៊ីក្នុងខែវិច្ឆិកាកើនឡើង ៧៥,៤% ដែលជាការកើនឡើងប្រចាំខែធំបំផុតក្នុងពេលច្រើនទសវត្សរ៍",
-      "title_en": "Malaysia's November exports rise 75.4%, largest monthly gain in decades",
-      "brief_km": "ការនាំចេញរបស់ប្រទេសម៉ាឡេស៊ីក្នុងខែវិច្ឆិកាបានកើនឡើង ៧៥,៤% ធៀបនឹងរយៈពេលដូចគ្នាកាលពីឆ្នាំមុន។ ប្រទេសម៉ាឡេស៊ី គឺជាប្រទេសជួញដូរដ៏សំខាន់មួយនៅអាស៊ីអាគ្នេយ៍ និងជាសមាជិកអាស៊ាន។ ការកើនឡើងនេះគឺជាការកើនឡើងប្រចាំខែធំបំផុតរបស់ប្រទេសនេះក្នុងរយៈពេលច្រើនទសវត្សរ៍។ កម្ពុជា និងម៉ាឡេស៊ី សុទ្ធតែជាសមាជិកអាស៊ាន ដូច្នេះនិន្នាការពាណិជ្ជកម្មនៅក្នុងប្រទេសសេដ្ឋកិច្ចធំៗក្នុងតំបន់អាចមានឥទ្ធិពលលើពាណិជ្ជកម្មនៅអាស៊ីអាគ្នេយ៍។",
-      "brief_en": "Malaysia recorded a 75.4% year-on-year increase in its exports for the month of November. Malaysia is a major trading nation in Southeast Asia and a member of ASEAN. The rise marks the country's largest monthly export gain in decades. Cambodia and Malaysia are both ASEAN members, so trade trends in major regional economies can influence commerce across Southeast Asia.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "published": "2026-12-18T07:48:53+00:00"
     }
   ],
-  "new": 3
+  "new": 1
 }

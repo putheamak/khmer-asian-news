@@ -1034,49 +1034,49 @@
     }
   },
   "2027-01-02": {
-    "calls": 17,
-    "in": 29309,
-    "out": 20133,
+    "calls": 43,
+    "in": 76088,
+    "out": 56451,
     "usd": 0.0,
-    "stories": 0,
-    "runs": 1,
+    "stories": 1,
+    "runs": 2,
     "blocked": 0,
     "flex_calls": 0,
-    "passed": 0,
-    "failed": 2,
+    "passed": 1,
+    "failed": 4,
     "rewritten": 0,
     "rechecked_rewritten": 0,
-    "fact_checks": 6,
+    "fact_checks": 15,
     "tasks": {
       "write": {
-        "calls": 6,
-        "in": 14727,
-        "out": 10670
+        "calls": 15,
+        "in": 36452,
+        "out": 26677
       },
       "check": {
-        "calls": 6,
-        "in": 11315,
-        "out": 4979
+        "calls": 15,
+        "in": 27822,
+        "out": 11810
       },
       "final": {
-        "calls": 1,
-        "in": 1757,
-        "out": 4339
+        "calls": 5,
+        "in": 8866,
+        "out": 17763
       },
       "trim": {
-        "calls": 2,
-        "in": 934,
-        "out": 130
+        "calls": 4,
+        "in": 1819,
+        "out": 168
       },
       "repeats": {
-        "calls": 1,
-        "in": 309,
-        "out": 6
+        "calls": 2,
+        "in": 621,
+        "out": 15
       },
       "photo": {
-        "calls": 1,
-        "in": 267,
-        "out": 9
+        "calls": 2,
+        "in": 508,
+        "out": 18
       }
     }
   }
