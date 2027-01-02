@@ -1,6 +1,113 @@
 {
-  "updated": "2027-01-02T07:49:05+00:00",
+  "updated": "2027-01-02T09:50:10+00:00",
   "stories": [
+    {
+      "key": "6673711339",
+      "lang": "en",
+      "title": "Malaysia’s KLIA advises passengers to check flight status amid Middle East airspace closures",
+      "outlets": 3,
+      "topics": [
+        "travel"
+      ],
+      "countries": [
+        "malaysia"
+      ],
+      "official": false,
+      "latest": "2027-01-02T06:44:00+00:00",
+      "first": "2027-01-02T06:44:00+00:00",
+      "refs": [
+        {
+          "source": "Straits Times – Asia",
+          "title": "Malaysia’s KLIA advises passengers to check flight status amid Middle East airspace closures",
+          "link": "https://www.straitstimes.com/asia/se-asia/malaysias-klia-advises-passengers-to-check-flight-status-amid-middle-east-airspace-closures",
+          "snip": "Airspace closures in the region could affect flight operations and travel arrangements."
+        },
+        {
+          "source": "The Star",
+          "title": "KLIA advises passengers to check flight status amid Middle East airspace closures",
+          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQRmxYSjVtU2RYbk9Rd0lObnZ1UXJMVFBPUUY0eXIzRXExQjFiOXUwdGxGNEZPLTU0OUwwSEZkZ2R0aWtINE5PTll6dThrc1hOZm5ncmZqR19CakpKUGRUM2VjeWI5Nk10WFpKTHIyLTZ3UFdGcDNMbVEyQzJuVVgtWnZ4VmVDWUhQQWVIMU1IOHVPTW5nMDhEajZrWnN0b3dtTnM5ajRuQnRoOTZPVzFwVHhUMVZzbVF5UldZRzFsdDI2U3JkSHFHa0Zpdw?oc=5"
+        },
+        {
+          "source": "Free Malaysia Today",
+          "title": "Check schedules first before going to airport, KLIA tells those bound for Mideast",
+          "link": "https://www.freemalaysiatoday.com/category/nation/2027/01/02/check-schedules-first-before-going-to-airport-klia-tells-those-bound-for-mideast"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "title_km": "អាកាសយានដ្ឋាន KLIA ណែនាំអ្នកដំណើរទៅមជ្ឈិមបូព៌ា ឱ្យពិនិត្យកាលវិភាគជើងហោះហើរជាមុន",
+      "title_en": "KLIA Advises Passengers Flying to the Middle East to Check Flight Schedules First",
+      "brief_km": "អាកាសយានដ្ឋានអន្តរជាតិកូឡាឡាំពួ (KLIA ជាអាកាសយានដ្ឋានធំជាងគេរបស់ម៉ាឡេស៊ី) ណែនាំអ្នកដំណើរដែលធ្វើដំណើរទៅមជ្ឈិមបូព៌ា ឱ្យពិនិត្យកាលវិភាគជើងហោះហើរចុងក្រោយជាមួយក្រុមហ៊ុនអាកាសចរណ៍របស់ខ្លួន មុនពេលទៅអាកាសយានដ្ឋាន។ ការណែនាំនេះធ្វើឡើង ខណៈមានការបិទដែនអាកាសក្នុងតំបន់នោះ ដែលអាចប៉ះពាល់ដល់ជើងហោះហើរ និងការធ្វើដំណើរ។ ការបិទដែនអាកាសនេះកើតឡើងក្រោយការវាយប្រហារថ្មីរបស់សហរដ្ឋអាមេរិក និងអ៊ីស្រាអែលលើអ៊ីរ៉ង់។ KLIA បញ្ជាក់ថា ខ្លួននឹងផ្តល់ព័ត៌មានបន្ថែម នៅពេលមានព័ត៌មានថ្មី។ អ្នកដំណើរពីកម្ពុជាដែលប្តូរយន្តហោះនៅកូឡាឡាំពួ ដើម្បីបន្តទៅមជ្ឈិមបូព៌ា ក៏អាចរងផលប៉ះពាល់ដែរ។",
+      "brief_en": "Kuala Lumpur International Airport (KLIA, Malaysia's largest airport) has advised passengers travelling to the Middle East to check the latest flight schedules with their airlines before going to the airport. The advice comes amid airspace closures in that region, which could affect flights and travel plans. The airspace closures followed new attacks by the United States and Israel on Iran. KLIA said it will share further updates as more information becomes available. Travellers from Cambodia who change planes in Kuala Lumpur to continue to the Middle East may also be affected.",
+      "ai": "claude",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "airport departure board",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1490430657723-4d607c1503fc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8Mnx8YWlycG9ydCUyMGRlcGFydHVyZSUyMGJvYXJkfGVufDF8MHx8fDE3OTg4ODM0MTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-low-angle-shot-of-a-departure-board-at-an-airport-9qQTUYm4ss4?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "JESHOOTS.COM",
+        "author_page": "https://unsplash.com/@jeshoots?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "A low-angle shot of a departure board at an airport",
+        "kind": "topic",
+        "words": "airport departure board",
+        "v": 5
+      },
+      "published": "2027-01-02T09:50:10+00:00"
+    },
+    {
+      "key": "a04c0fface",
+      "lang": "en",
+      "title": "Singapore Takes ASEAN Chair With Cross-Border Payments and Power on the Agenda",
+      "outlets": 3,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "singapore",
+        "asean"
+      ],
+      "official": false,
+      "latest": "2027-01-02T05:42:37+00:00",
+      "first": "2027-01-02T05:42:37+00:00",
+      "refs": [
+        {
+          "source": "International Business Times",
+          "title": "Singapore Takes ASEAN Chair With Cross-Border Payments and Power on the Agenda",
+          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQOVNpTUtpdmVScGFXOUZQY18yNHV1cDRzRDNMb01CamZKRVRmd2xNMl81anJGQlRYdG8xT3l2TWNIeDY5M0YybzdsN1NvbjRWTEdBb1BaQW9najQzOGMxb1ZMNDhfMjgzUTV4V3UxVm9zaXpfa2xheHB1aVdDOUJRcmFsNmxOZWZLajRoVndraDBJVlhIa1E?oc=5"
+        },
+        {
+          "source": "BusinessToday Malaysia",
+          "title": "Singapore Assumes ASEAN Chair In 2027",
+          "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPVzlGd0dwMUR6UXlHNnB3UEZtRFl6Y0g3aVg0NDZyZFZQM3VKR0NYWGFPUHZ2dFRsdTFOTVY1M3lCWkRsQU92R2xOaEVYNUVtSU05ZGRvTVZISVdHZnVoaHNMS29TRTBvTi1HVjhsb3VTNTdpSm5KNHBELThoa2NqZ1V0djZnTjJQYWc?oc=5"
+        },
+        {
+          "source": "Malay Mail (Bernama)",
+          "title": "Singapore takes the Asean chair as the bloc turns 60 — can it keep the family together?",
+          "link": "https://www.malaymail.com/news/singapore/2027/01/02/singapore-takes-the-asean-chair-as-the-bloc-turns-60-can-it-keep-the-family-together/249184"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": false,
+      "bg_km": "អាស៊ានជាអង្គការតំបន់ដែលមានប្រទេសសមាជិកចំនួន ១១ នៅអាស៊ីអាគ្នេយ៍ រួមទាំងកម្ពុជា។",
+      "bg_en": "ASEAN is a regional organisation of 11 Southeast Asian countries, including Cambodia.",
+      "title_km": "សិង្ហបុរីចាប់ផ្តើមធ្វើជាប្រធានអាស៊ានឆ្នាំ២០២៧",
+      "title_en": "Singapore Begins Its Year as ASEAN Chair for 2027",
+      "brief_km": "សិង្ហបុរីបានក្លាយជាប្រធានអាស៊ានសម្រាប់ឆ្នាំ២០២៧ ក្រោមប្រធានបទ «សមាហរណកម្មកាន់តែស៊ីជម្រៅ ភាពជាដៃគូកាន់តែទូលំទូលាយ»។ អាស៊ានជាអង្គការតំបន់ដែលមានប្រទេសសមាជិកចំនួន ១១ នៅអាស៊ីអាគ្នេយ៍ រួមទាំងកម្ពុជា។ នាយករដ្ឋមន្ត្រីសិង្ហបុរី លោក Lawrence Wong បានទទួលញញួរដែលជានិមិត្តរូបនៃតួនាទីនេះ ពីប្រធានាធិបតីហ្វីលីពីន លោក Ferdinand Marcos Jr. នៅពេលបិទកិច្ចប្រជុំកំពូលអាស៊ានលើកទី៤៩។ លោក Wong ចង់ពង្រឹងការតភ្ជាប់ក្នុងតំបន់លើវិស័យហិរញ្ញវត្ថុ បច្ចេកវិទ្យាឌីជីថល និងថាមពល។ កិច្ចព្រមព្រៀងអាស៊ានស្តីពីសេដ្ឋកិច្ចឌីជីថល (DEFA) ដែលបានបញ្ចប់ការចរចាក្នុងឆ្នាំ២០២៦ ត្រូវបានរំពឹងថានឹងធ្វើឱ្យវិធានស្តីពីពាណិជ្ជកម្មឌីជីថល ការទូទាត់ប្រាក់ និងទិន្នន័យ មានភាពស៊ីគ្នា ហើយក៏មានចែងអំពីបញ្ហាឆបោកឆ្លងប្រទេសផងដែរ។",
+      "brief_en": "Singapore has become the chair of ASEAN for 2027, under the theme \"Deeper Integration, Wider Partnerships\". ASEAN is a regional organisation of 11 Southeast Asian countries, including Cambodia. Singapore's Prime Minister Lawrence Wong received the gavel, a symbol of the role, from Philippine President Ferdinand Marcos Jr. at the close of the 49th ASEAN summit. Mr Wong wants to strengthen regional links in finance, digital technology and energy. ASEAN's digital economy agreement (DEFA), concluded in 2026, is expected to bring rules on digital trade, payments and data into line with each other, and it also addresses cross-border scams.",
+      "ai": "claude",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "none",
+      "photo_tried": 5,
+      "published": "2027-01-02T09:50:10+00:00"
+    },
     {
       "key": "a5a5ad5e5e",
       "lang": "en",
@@ -91,6 +198,67 @@
       "checked": true,
       "check_v": 2,
       "published": "2027-01-01T10:54:57+00:00"
+    },
+    {
+      "key": "5fc06b2541",
+      "lang": "en",
+      "title": "AI chip boom drives exports to 53-year high",
+      "outlets": 4,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "official": false,
+      "latest": "2027-01-02T00:45:29+00:00",
+      "first": "2027-01-02T00:45:29+00:00",
+      "refs": [
+        {
+          "source": "The Star",
+          "title": "AI chip boom drives exports to 53-year high",
+          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPTUYwYWpnM0V5T2NROEplSlFoY2ZSNF94WnZxNWFlcDJhQ0pIWGp4d1JzWjdXQnl2cFFEbXB3NU0yVk5JUVFPOTZQS1V0ZHpaNmFpclZxaGtYNERzQ2tQNW85QXlLSlYxY053VzJkaC1TM0ZlRkN2NHhTZC1pVkF5a1M3M1EzSXFDVzdfdFFnZW5aNnZXVFJiZjA1Vm1ZWWpuZVVNc3k1Rm5QUQ?oc=5"
+        },
+        {
+          "source": "The Edge Malaysia",
+          "title": "AI chip boom drives South Korean exports to 53-year high",
+          "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1ka0VnenE1UU42NDZCanlHU3BLRldOX2NQSG82TC03dkRqSEdxOEsxeTg5N0s1aVZaQ21yNHVEcm5LQmZLUWxPdWpDZ1ZOWjBI?oc=5"
+        },
+        {
+          "source": "Free Malaysia Today (AFP)",
+          "title": "AI chip boom drives South Korea's exports to 53-year high",
+          "link": "https://www.freemalaysiatoday.com/category/business/2027/01/01/ai-chip-boom-drives-south-korea-exports-to-53-year-high"
+        },
+        {
+          "source": "Business Recorder (Reuters)",
+          "title": "South Korea exports post best year in more than half a century on AI boom",
+          "link": "https://www.brecorder.com/news/40456318/south-korea-exports-post-best-year-in-more-than-half-a-century-on-ai-boom"
+        }
+      ],
+      "media": [],
+      "region": "asia",
+      "global": true,
+      "title_km": "ការនាំចេញរបស់កូរ៉េខាងត្បូងកើនលឿនបំផុតក្នុងរយៈពេល ៥៣ ឆ្នាំ ដោយសារតម្រូវការបន្ទះឈីប AI",
+      "title_en": "South Korea's Exports Grow at Fastest Pace in 53 Years on AI Chip Demand",
+      "brief_km": "ការនាំចេញរបស់កូរ៉េខាងត្បូងក្នុងឆ្នាំ២០២៦ បានកើនឡើង ៦៨,២% ដល់ ១,១៩ ទ្រីលានដុល្លារ នេះបើតាមទិន្នន័យរដ្ឋាភិបាលដែលចេញផ្សាយនៅថ្ងៃសុក្រ។ តែក្នុងខែធ្នូមួយខែ ការនាំចេញកើនឡើង ១០៣,៣% បើធៀបនឹងខែដដែលឆ្នាំមុន ដល់ ១៤១,៣ ពាន់លានដុល្លារ ដែលជាកំណត់ត្រាប្រចាំខែខ្ពស់បំផុត។ ការនាំចេញបន្ទះឈីបក្នុងខែធ្នូកើនឡើង ២៥៨,៥% ដល់ ៧៤,៤៥ ពាន់លានដុល្លារ ដោយមួយផ្នែកមកពីតម្រូវការបន្ទះឈីបសម្រាប់ប្រព័ន្ធបញ្ញាសិប្បនិម្មិត (AI)។ ក្នុងខែដដែល ការនាំចេញទៅអាស៊ីអាគ្នេយ៍កើនឡើង ១១១% ខណៈការនាំចេញទៅមជ្ឈិមបូព៌ាធ្លាក់ចុះ ១៥%។ រដ្ឋមន្ត្រីពាណិជ្ជកម្មកូរ៉េខាងត្បូងបានលើកឡើងថា លក្ខខណ្ឌនាំចេញក្នុងឆ្នាំ២០២៧ ទំនងជានៅតែមានការប្រឈម ដោយសារគោលនយោបាយការពារទីផ្សារក្នុងស្រុករបស់ប្រទេសនានា ភាពមិនប្រាកដប្រជានៃភូមិសាស្ត្រនយោបាយ និងការប្រកួតប្រជែងបច្ចេកវិទ្យា។",
+      "brief_en": "South Korea's exports rose 68.2% in 2026 to $1.19 trillion, according to government data released on Friday. In December alone, exports rose 103.3% from the same month a year earlier to $141.3 billion, a monthly record. Chip exports in December rose 258.5% to $74.45 billion, driven partly by demand for chips for artificial intelligence (AI) systems. In the same month, exports to Southeast Asia rose 111%, while exports to the Middle East fell 15%. South Korea's trade minister said export conditions in 2027 will likely remain challenging because of countries' policies to protect their own markets, geopolitical uncertainty and technological rivalry.",
+      "ai": "claude",
+      "checked": true,
+      "check_v": 2,
+      "photo_words": "computer chip circuit",
+      "photo_tried": 5,
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1697577418970-95d99b5a55cf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNzE0fDB8MXxzZWFyY2h8NHx8Y29tcHV0ZXIlMjBjaGlwJTIwY2lyY3VpdHxlbnwxfDB8fHwxNzk4ODgzNDEzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+        "page": "https://unsplash.com/photos/a-computer-chip-with-the-letter-a-on-top-of-it-eGGFZ5X2LnA?utm_source=khmer_asian_news&utm_medium=referral",
+        "author": "Igor Omilaev",
+        "author_page": "https://unsplash.com/@omilaev?utm_source=khmer_asian_news&utm_medium=referral",
+        "licence": "Unsplash License",
+        "site": "Unsplash",
+        "site_page": "https://unsplash.com/?utm_source=khmer_asian_news&utm_medium=referral",
+        "title": "a computer chip with the letter a on top of it",
+        "kind": "topic",
+        "words": "computer chip circuit",
+        "v": 5
+      },
+      "published": "2027-01-02T09:50:10+00:00"
     },
     {
       "key": "1ad236d048",
@@ -8640,101 +8808,7 @@
       "checked": true,
       "check_v": 2,
       "published": "2026-12-19T23:48:54+00:00"
-    },
-    {
-      "key": "f0f8bb9d42",
-      "lang": "km",
-      "title": "រដ្ឋបាលរាជធានីភ្នំពេញ ស្នើសុំយោគយល់ និងការចូលរួមពីប្រជាពលរដ្ឋ ចំពោះគម្រោងផ្លូវ​សម្រាប់​ជិះកង់​ និងកង់​អគ្គីសនី​នៅតាមបណ្ដោយចិញ្ចើមមហាវិថីមួយចំនួន",
-      "outlets": 3,
-      "topics": [
-        "invest"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "official": true,
-      "latest": "2026-12-19T09:19:03+00:00",
-      "first": "2026-12-19T09:19:03+00:00",
-      "refs": [
-        {
-          "source": "Fresh News",
-          "title": "រដ្ឋបាលរាជធានីភ្នំពេញ ស្នើសុំយោគយល់ និងការចូលរួមពីប្រជាពលរដ្ឋ ចំពោះគម្រោងផ្លូវ​សម្រាប់​ជិះកង់​ និងកង់​អគ្គីសនី​នៅតាមបណ្ដោយចិញ្ចើមមហាវិថីមួយចំនួន",
-          "link": "https://t.me/freshnewsasia/313787",
-          "snip": "Join Channel & Reel CoolApp"
-        },
-        {
-          "source": "TVK",
-          "title": "រដ្ឋបាលរាជធានីភ្នំពេញស្នើសុំឱ្យយោគយល់និងមានការចូលរួមពីប្រជាពលរដ្ឋចំពោះគម្រោងផ្លូវ​សម្រាប់​ជិះកង់​និងកង់​អគ្គីសនី​នៅតាមបណ្ដោយចិញ្ចើមមហាវិថីមួយចំនួន",
-          "link": "https://t.me/TVKCambodia/144101",
-          "snip": "អានអត្ថបទពេញ 🔗 JOIN TVK"
-        },
-        {
-          "source": "DAP News",
-          "title": "រដ្ឋបាលរាជធានីភ្នំពេញ​ សុំការយោគយល់ និងចូលរួមពីប្រជាពលរដ្ឋ ​ចំពោះគម្រោងផ្លូវ​​ជិះកង់ ​និងកង់​អគ្គីសនី ​នៅតាមចិញ្ចើមមហាវិថី",
-          "link": "https://dap-news.com/national/2026/12/19/655787/",
-          "snip": "ភ្នំពេញ ៖ ប៉ុន្មាន​ថ្ងៃ​ចុងក្រោយ​នេះ​ រដ្ឋបាលរាជធានីភ្នំពេញ សង្កេត​ឃើញ​មាន​ការ​វែកញែក ​អំពី​តម្រាយផ្លូវ​សម្រាប់​ជិះកង់​ ឬកង់​អគ្គីសនី​ ដែល​រដ្ឋបាលរាជធានីភ្នំពេញ​កំពុង​រៀបចំ​ ដោយក្នុង​នោះ​មាន​មតិយោបល់​សាទរ​ លើក​ទឹកចិត្ត​…"
-        }
-      ],
-      "media": [
-        {
-          "type": "photo",
-          "link": "https://t.me/freshnewsasia/313787",
-          "source": "Fresh News",
-          "published": "2026-12-19T09:19:03+00:00"
-        }
-      ],
-      "region": "cambodia",
-      "global": false,
-      "bg_km": "ភ្នំពេញ គឺជា រាជធានី និង ជា ទីក្រុង ធំ បំផុត នៃ ប្រទេស កម្ពុជា។",
-      "bg_en": "Phnom Penh is the capital and largest city of Cambodia.",
-      "title_km": "រដ្ឋបាលរាជធានីភ្នំពេញ ស្នើសុំការយោគយល់ពីប្រជាពលរដ្ឋ ចំពោះគម្រោងផ្លូវជិះកង់តាមចិញ្ចើមមហាវិថី",
-      "title_en": "Phnom Penh Capital Administration Requests Public Understanding Over Boulevard Bicycle Lane Project",
-      "brief_km": "រដ្ឋបាលរាជធានីភ្នំពេញ បានស្នើសុំការយោគយល់ និងការចូលរួមពីប្រជាពលរដ្ឋ ចំពោះគម្រោងរៀបចំផ្លូវសម្រាប់ជិះកង់ និងកង់អគ្គិសនី នៅតាមបណ្តោយចិញ្ចើមមហាវិថីមួយចំនួន។ ភ្នំពេញ គឺជា រាជធានី និង ជា ទីក្រុង ធំ បំផុត នៃ ប្រទេស កម្ពុជា។ ការស្នើសុំនេះធ្វើឡើងបន្ទាប់ពីរដ្ឋបាលរាជធានីភ្នំពេញ សង្កេតឃើញមានការពិភាក្សា និងវែកញែកក្នុងចំណោមសាធារណជននាពេលថ្មីៗនេះ អំពីតម្រាយផ្លូវជិះកង់ដែលកំពុងរៀបចំ។ អាជ្ញាធរបានឱ្យដឹងថា មានមតិខ្លះបានសម្តែងការសាទរ និងលើកទឹកចិត្ត ខណៈប្រជាពលរដ្ឋមួយចំនួនទៀតក៏បានបញ្ចេញមតិយោបល់ផ្សេងៗផងដែរ។",
-      "brief_en": "The Phnom Penh Capital Administration has requested public understanding and cooperation regarding a project to construct paths for bicycles and electric bicycles along the sidewalks of several boulevards. Phnom Penh is the capital and largest city of Cambodia. The request comes after the administration observed recent public debate surrounding the alignment of the planned bicycle paths. Authorities noted that while some citizens expressed support and positive encouragement, others voiced different opinions.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "city bicycle path",
-      "published": "2026-12-19T11:49:01+00:00"
-    },
-    {
-      "key": "44a2c3b4ed",
-      "lang": "en",
-      "title": "Drought-hit Fiji extends state of disaster by 30 days",
-      "outlets": 1,
-      "topics": [
-        "people"
-      ],
-      "countries": [],
-      "official": false,
-      "latest": "2026-12-19T07:53:00+00:00",
-      "first": "2026-12-19T07:53:00+00:00",
-      "refs": [
-        {
-          "source": "Straits Times – Asia",
-          "title": "Drought-hit Fiji extends state of disaster by 30 days",
-          "link": "https://www.straitstimes.com/asia/australianz/drought-hit-fiji-extends-state-of-disaster-by-30-days",
-          "snip": "It said 29 of the 44 water sources monitored by the Water Authority of Fiji are at critical levels."
-        }
-      ],
-      "media": [],
-      "region": "western",
-      "single": true,
-      "critical": true,
-      "global": true,
-      "bg_km": "ហ្វ៊ីជី គឺជាប្រទេសដែនកោះមួយស្ថិតនៅក្នុងមហាសមុទ្រប៉ាស៊ីហ្វិកខាងត្បូង។",
-      "bg_en": "Fiji is an island nation located in the South Pacific Ocean.",
-      "title_km": "ប្រទេសហ្វ៊ីជីពន្យារពេលប្រកាសអាសន្នគ្រោះមហន្តរាយចំនួន ៣០ ថ្ងៃ ដោយសារគ្រោះរាំងស្ងួត",
-      "title_en": "Fiji extends state of disaster by 30 days due to drought",
-      "brief_km": "ប្រទេសហ្វ៊ីជីដែលកំពុងរងគ្រោះដោយសារគ្រោះរាំងស្ងួត បានពន្យារពេលប្រកាសអាសន្នគ្រោះមហន្តរាយចំនួន ៣០ ថ្ងៃ។ ហ្វ៊ីជី គឺជាប្រទេសដែនកោះមួយស្ថិតនៅក្នុងមហាសមុទ្រប៉ាស៊ីហ្វិកខាងត្បូង។ អាជ្ញាធរទឹកនៃប្រទេសហ្វ៊ីជី បាននិងកំពុងតាមដានប្រភពទឹកចំនួន ៤៤ កន្លែងនៅក្នុងប្រទេស។ បច្ចុប្បន្ន ប្រភពទឹកចំនួន ២៩ ក្នុងចំណោម ៤៤ កន្លែងដែលត្រូវបានតាមដាននោះ គឺស្ថិតនៅក្នុងកម្រិតប្រកាសអាសន្នធ្ងន់ធ្ងរ។",
-      "brief_en": "Drought-hit Fiji has extended its state of disaster by 30 days. Fiji is an island nation located in the South Pacific Ocean. The Water Authority of Fiji monitors 44 water sources across the country. Currently, 29 of those 44 monitored water sources have reached critical levels.",
-      "ai": "gemini-3.6-flash",
-      "checked": true,
-      "check_v": 2,
-      "photo_words": "drought dry ground",
-      "photo_tried": 5,
-      "published": "2026-12-19T23:48:54+00:00"
     }
   ],
-  "new": 1
+  "new": 3
 }
