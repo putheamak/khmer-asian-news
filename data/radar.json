@@ -1,14 +1,108 @@
 {
-  "updated": "2027-01-02T07:49:05+00:00",
+  "updated": "2027-01-02T11:48:50+00:00",
   "lists": {
-    "km": [],
+    "km": [
+      {
+        "key": "7017463e5c",
+        "title": "ក្រសួងការងារ៖ ខេត្តតាកែវមានឱកាសការងារជាង ៨ពាន់កន្លែង កំពុងរង់ចាំអតីតពលករត្រឡប់មកពីថៃ និងអ្នកកំពុងស្វែងរកការងារធ្វើ",
+        "lang": "km",
+        "outlets": 2,
+        "growth": 0,
+        "tips": 0,
+        "topics": [
+          "useful"
+        ],
+        "countries": [
+          "cambodia",
+          "thailand"
+        ],
+        "sensitive": false,
+        "heat": 6.88,
+        "latest": "2027-01-02T10:23:24+00:00",
+        "refs": [
+          {
+            "source": "CNC",
+            "link": "https://t.me/cnc_hotnews/132352",
+            "title": "ក្រសួងការងារ៖ ខេត្តតាកែវមានឱកាសការងារជាង ៨ពាន់កន្លែង កំពុងរង់ចាំអតីតពលករត្រឡប់មកពីថៃ និងអ្នកកំពុងស្វែងរកការងារធ្វើ",
+            "origin": "telegram",
+            "summary": ""
+          },
+          {
+            "source": "Kampuchea Thmey",
+            "link": "https://www.kampucheathmey.com/local-news/1237415",
+            "title": "ខេត្តចំនួន៤ នៅភូមិភាគឦសាន្ត មានឱកាសការងារជាង៥ពាន់កន្លែង សម្រាប់អតីតពលករត្រឡប់ពីថៃ និងអ្នកស្វែងរកការងារ",
+            "origin": "news",
+            "summary": "ខេត្តទាំង៤ រួមមាន ខេត្តក្រចេះ ស្ទឹងត្រែង រតនគិរី និងមណ្ឌលគិរី មានឱកាសការងារសរុបចំនួន ៥,៦២៥ កន្លែង ក្នុងវិស័យឧស្សាហកម្ម កសិកម្ម និងសេវាកម្ម។ \n The post ខេត្តចំនួន៤ នៅភូមិភាគឦសាន្ត មានឱកាសការងារជាង៥ពាន់កន្លែង សម្រាប់អតីតពលករត្រឡប់ពីថៃ និងអ្នកស្វែងរកការងារ appeared first on Kampuchea Thmey Daily ."
+          }
+        ],
+        "media": [
+          {
+            "type": "photo",
+            "link": "https://t.me/cnc_hotnews/132352",
+            "source": "CNC",
+            "published": "2027-01-02T10:23:24+00:00"
+          }
+        ],
+        "official": false
+      },
+      {
+        "key": "fe2b463253",
+        "title": "២ឆ្នាំ! ក្រសួងបរិស្ថានទប់ស្កាត់សំណល់រាវកខ្វក់ជិត៤៧លានម៉ែត្រគូបចេញពីរោងចក្រសហគ្រាសនៅទូទាំងប្រទេស",
+        "lang": "km",
+        "outlets": 2,
+        "growth": 0,
+        "tips": 0,
+        "topics": [
+          "economy",
+          "invest",
+          "people"
+        ],
+        "countries": [
+          "cambodia"
+        ],
+        "sensitive": false,
+        "heat": 6.69,
+        "latest": "2027-01-02T08:09:05+00:00",
+        "refs": [
+          {
+            "source": "Vayo FM",
+            "link": "https://t.me/vayofm/68003",
+            "title": "២ឆ្នាំ! ក្រសួងបរិស្ថានទប់ស្កាត់សំណល់រាវកខ្វក់ជិត៤៧លានម៉ែត្រគូបចេញពីរោងចក្រសហគ្រាសនៅទូទាំងប្រទេស",
+            "origin": "telegram",
+            "summary": "សំណល់រាវកខ្វក់ចេញពីរោងចក្រ និងសហគ្រាសនានា សរុបចំនួន ៤៦ ៦០៩ ៩៤២ ម៉ែត្រគូប (ជិត ៤៧លានម៉ែត្រគូប) ត្រូវបានក្រសួងបរិស្ថានទប់ស្កាត់មិនឱ្យហូរចូលទៅបំពុលតំបន់ទឹកសាធារណៈ និងបរិស្ថាន ក្នុងរយៈពេល២ឆ្នាំ។ តាមក្រសួងបរិស្ថាន គ្រាន់តែក្នុងរយៈពេល១២ខែពេញនៃឆ្នាំ២០២៦ បរិមាណសំណល់រាវដែលបានសម្អាត និងគ្រប់គ្រងបានមានចំនួនសរុ"
+          },
+          {
+            "source": "Thmey Thmey",
+            "link": "https://t.me/thmeythmeymedia/97305",
+            "title": "សំណល់រាវកខ្វក់ជិត៤៧លានម៉ែត្រគូប ត្រូវបានទប់ស្កាត់មិនឱ្យបំពុលប្រភពទឹក និងបរិស្ថាន ក្នុង២ឆ្នាំនេះ",
+            "origin": "telegram",
+            "summary": "@thmeythmeymedia"
+          }
+        ],
+        "media": [
+          {
+            "type": "photo",
+            "link": "https://t.me/vayofm/68003",
+            "source": "Vayo FM",
+            "published": "2027-01-02T08:09:05+00:00"
+          },
+          {
+            "type": "photo",
+            "link": "https://t.me/thmeythmeymedia/97305",
+            "source": "Thmey Thmey",
+            "published": "2027-01-02T05:13:23+00:00"
+          }
+        ],
+        "official": false
+      }
+    ],
     "en": [
       {
         "key": "3e47fd696e",
         "title": "DA raises tariff on imported rice to 20%",
         "lang": "en",
-        "outlets": 9,
-        "growth": 0,
+        "outlets": 8,
+        "growth": -1,
         "tips": 0,
         "topics": [
           "economy",
@@ -18,7 +112,7 @@
           "philippines"
         ],
         "sensitive": false,
-        "heat": 19.53,
+        "heat": 17.19,
         "latest": "2027-01-02T02:09:00+00:00",
         "refs": [
           {
@@ -53,13 +147,6 @@
             "source": "Philstar.com",
             "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQZFE1ejRwdTh2bGVJRzAxS3A2cHhyRnRYZVN6b0EwN3oyRkpfZXlLUmY4Ty1CUWE4R2ZDcDNzdEFtOTJZbFBIQWRlZlFJWXdocmtwWWxCUUIwOV9jU1JVczVibTZrT1BvalFYM2ZmR3ZuN3lMOUJxVnBRMG5jUXRWUDFid0VKYTRTczNrNERKdGNrMmJTV1BJ0gGeAUFVX3lxTE1yamM1QlZ6QW1WOExQR3g3bkZxcnNtdkhSRXdoeGxkZm1YWUpsb19ORlFLZVR1WXhHeFkzelRzckpLUEd1WjBONXlPVC1ud1huY2lBSHVpeXE0dXYyLV9GYVdjRzhHWWNIZ1hGc1RQcjFIejE1cElxM01wdlJFdVkyUUh4SDZrZDl0R1EzUlN0aWc4bmc4RHF5SENnQk9n?oc=5",
             "title": "DA slaps additional tariff on rice imports",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "Facebook",
-            "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNT0w3T1djN3lGY1VBY0U5X05QLVJoaHo4Vzl3cnM5OHA3QmdsdFJhSkk2cUk5c1lMWGtRSTRYbVYzRUU2QXVaUlBidzF3cnUyUFB3MERzQnpuVFFuTmQ2UUQ2T3QxMmpybWcwanZlVjRkUzRRWWVaTHhsOXIzY1dKVXc5UG5wZFNGYU1pNWZnOUg5T25Ld3dFaGRucGg5dUZNRTVyTW1YZGVKN2tmTFQ5MFdQVm1HVkg4WDlUNmlrTS12M3NpaGtvNThNNlRaTUlzQTM5Tg?oc=5",
-            "title": "The Department of Agriculture (DA) on Friday raised the tariff on imported milled rice to 20% from 15% under Department Order 36, a policy that could be in effect for at least four years.",
             "origin": "news",
             "summary": ""
           },
@@ -110,8 +197,8 @@
         "official": false
       },
       {
-        "key": "323d5d9fc7",
-        "title": "ChatGPT Helped Chinese Man Flee $15,000 Cambodia Scam Sale",
+        "key": "6b19034285",
+        "title": "Facing sale for $15,000, a man trapped in a Cambodian scam compound turned to ChatGPT",
         "lang": "en",
         "outlets": 4,
         "growth": 0,
@@ -123,9 +210,16 @@
           "cambodia"
         ],
         "sensitive": false,
-        "heat": 10.51,
-        "latest": "2027-01-02T01:58:04+00:00",
+        "heat": 10.63,
+        "latest": "2027-01-02T07:20:22+00:00",
         "refs": [
+          {
+            "source": "Arageek",
+            "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQQ1JIWmNEcG5wUXBzZC1pWWJuNDNKMnNBS3ZoRFc4Y08tbkkydEpSdGRmT29aTXg4Q1hpVkhucnZDc2pudDFpUFNGSUp6MXNYbEVmckhxQkZzUDVrSjRqRWJfT2tya3U5MHNEVlkteEtxcVUwZ3VWalhfR3UtRnkzeVoxYmtYTGtfLXQ4ZXI5cFZOWDI2UnhNQWlRUWdVS3ppR2tZNVVMZndON1V4bEE?oc=5",
+            "title": "Facing sale for $15,000, a man trapped in a Cambodian scam compound turned to ChatGPT",
+            "origin": "news",
+            "summary": ""
+          },
           {
             "source": "AI Weekly",
             "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOSkl4NXVRWHJielBNMXJpbmxqcDJRRGMtOHRSUGxMSS1TRC1OSFdvY1lyTjFhVXU5c05OanNQMzBLY2IwT09DUGJuN0pyOU9vUERqcFdCMUlod1JHM3k2bjhkNHlOTk9qbFB6Zi1DdXpFLXREUzQzXzJLOTBtZDZQQjRwWEVITUU5clNr?oc=5",
@@ -144,13 +238,6 @@
             "source": "Gadget Review",
             "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNRnVlaUMyaEdralpwcXRUTmpjWkZwRDNrMlBzUnJKbGRvenVnMzVGQ1lHdE9lX3lSMXo2bzRDNXJkaHpsOW9idlJKWFB4MVRzMmszTGVCTTVWeVktanZBOTRWNnRFeUtSSFMtclNqTlZEcTE0ZkdLZlA3SWxOV1dNTlprWVZyOV9ENzdGMjR3ajZZTWM2SGdUUGU0SzM?oc=5",
             "title": "Trapped in a Cambodian Scam Compound, He Turned to ChatGPT to Escape",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "PBS",
-            "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1hRTJOdnJMMTFyZ0F5NXFTSVBfUTRIT3lKTnFjS0tDWUpvV3lkeC1NVk1VODRwMHcxWmhnWXFPaG9XaWZHTDdpRnpQVGpjYjZPRklKVUpjdkJlbjI0b254VjdobmFOeWd3Uk5jYkc5YVJFeVQ3WjVIZ1E0Zi1HTWs?oc=5",
-            "title": "Trapped in a Scam Compound in Cambodia, He Could Think of Only One Place To Go for Help: ChatGPT",
             "origin": "news",
             "summary": ""
           }
@@ -172,7 +259,7 @@
           "malaysia"
         ],
         "sensitive": false,
-        "heat": 9.68,
+        "heat": 9.34,
         "latest": "2027-01-02T03:56:04+00:00",
         "refs": [
           {
@@ -215,38 +302,69 @@
         "official": false
       },
       {
-        "key": "ff617c66c1",
-        "title": "CT Group breaks ground on VND 2,109 billion digital technology complex in Mekong Delta, aiming to gather 5,000 engineers",
+        "key": "767bec1702",
+        "title": "Cambodia looks to finalise draft press law in 2027; claims threats against journalists declining",
         "lang": "en",
-        "outlets": 3,
+        "outlets": 2,
         "growth": 0,
         "tips": 0,
         "topics": [
-          "people"
+          "travel",
+          "economy"
         ],
-        "countries": [],
+        "countries": [
+          "cambodia"
+        ],
         "sensitive": false,
-        "heat": 6.64,
-        "latest": "2027-01-01T15:30:00+00:00",
+        "heat": 6.73,
+        "latest": "2027-01-02T08:35:00+00:00",
         "refs": [
           {
-            "source": "index.vn",
-            "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQTmxEVzdUZkxHeVdQdnJfOFduTWNfdzhsNWdFMnlDQjRqdXlzRjh4Qkx1UWRhcE9BU0Q5Ry1oaFVpYVpEdnZjQy1hcVU5Y3hweENCU3BjQkViWFlWTTVMY0FEUzg3c0VsV3FJalBtSkREbjdPeWVJWmV5Rmd5dklxb1NxZ0tzem5tb0lLQ0hBX3FqMWJPME41SjI2SXhqa0VocjU2VWczU1pCWHM3ZWZidjUxeWE4R0N6dkpJa0dnbXVxZTFLQkVRbnJhRGJMUV95d2ljSktqMXViQQ?oc=5",
-            "title": "CT Group breaks ground on VND 2,109 billion digital technology complex in Mekong Delta, aiming to gather 5,000 engineers",
+            "source": "The Star",
+            "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNcy01SlJqM1RTQU1Nd240WlphaEZDLVU4NFQ1Zmd1cHI1cHBVMkMzSlBFV3dIZzMta2Z3bFMxcWRzdTMzNEhfYWliOU5UbkJNbVNkYnRPTkYySG9EZzhULWU4c29ZVVZydUtDQWdzb1pFZW5RZVY1UjQ3aE5rT1dMcF9Rc2VsMHRJR1M1VjJuckVpVmIwdzFycW4xNG9iaERxeFJyaGpkd09pTTJnWHRlTFJVbFdldzZkb3hObUlnb3IzVGxUSnhMY1NMSGY4eThwN0FQUm9iQ04tcUZDVVBDNG9HekJJVlJNbUJnRzg2QQ?oc=5",
+            "title": "Cambodia looks to finalise draft press law in 2027; claims threats against journalists declining",
             "origin": "news",
             "summary": ""
           },
           {
-            "source": "The Manila Times",
-            "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOSGhfVjRVN3l6V3REQlEzUWlqOEw5QVk1Wm1VZWMwSVZEc0RsUGNHVWhtUERESkRuWmFTUWdDYzBiUWZWMWZzc2ZrR0cwemV3dFJlRHRjQWFZdE9OeEw2Z0dHbVV3Sm5CYi1pcjNNMTRWZ09MeHBqZEZhblFLZ0hkTEJnNEN5OTliRTZtQzFIME4ta0NxMHhjOXVsV2V3M0RibURZVEJuYWVOSFRvRUFFbnp0UFE2SERzam5GbFdmNGRtVm5lMk1KZTNPVmx3ZHRIYzdrbG1EU3l6NXcxdUZUbjBJQUJGbnBWbWN0WVNKVm8tdFFpN2NPLXZpb9IBgAJBVV95cUxPdVJQaGQ2NFdMTlB1bXlzQV9fRHBCMTZOSnl2ME9NWXVHRDB0bTZ0WHBhOHUtS0pOZHQ1SWFldkREci1nY2dkVXk3VzQxclBqQW1ITmx4REdDdnZDaUpZVk1XRmFndnl0QkxvMG56R19FN3pOX08xR056T1dwbGZaSWg3TVE5OG13SzZkUzM5V1FLZlBSeUxEVVl0V0VSbWtSNHBrTGVfRmNHQlFWSVhjd1FncWZpaE5jSVVOeG5YZlVlX2JnaVRudXlNNWVlTUg5Tjc1SnB6NDFUQWowMXg0c28tc2hRcjBKX2xYakdrb2VvNXQwQjM3ZWtRMGFpcWVs?oc=5",
-            "title": "The Mekong Delta’s Aspirations with the CT Group Hi-Tech Digital Technology Industrial Complex",
+            "source": "Phnom Penh Post",
+            "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPZjhadUZ6THBxa1ZlTzVkYjItdW16SlRybUFmTlFMR0c4dGRNeHNXR3otem5MakxBNUwxMUp1ZmZfckJOSktlS0c0TTREM3VxazJhQUM1ZFVFY19odUg3U05MRHMtMXQ4bi1tVGdUVGVNN0w0Q1JPVldqZ0l2azNCQ1JyYkszMzkwLTRHNHRERzFneWpjRS1JNGNoT1BQTDRCenIyR2NxZk1jQ3B3aFNtOTc4ZmNXaGVGTkQzQzE1cFplODFxd3VCNjZzUQ?oc=5",
+            "title": "Cambodia looks to finalise draft press law in 2027; claims threats against journalists declining",
+            "origin": "news",
+            "summary": ""
+          }
+        ],
+        "media": [],
+        "official": false
+      },
+      {
+        "key": "9daf506c22",
+        "title": "Foreign arrivals to Cambodia's Angkor park slide 18.3 pct in 2026",
+        "lang": "en",
+        "outlets": 2,
+        "growth": 0,
+        "tips": 0,
+        "topics": [
+          "travel"
+        ],
+        "countries": [
+          "cambodia"
+        ],
+        "sensitive": false,
+        "heat": 6.61,
+        "latest": "2027-01-02T07:11:28+00:00",
+        "refs": [
+          {
+            "source": "Khaosod English",
+            "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQVlRNcFNCczhSdHF3ZUJEYkVudVpLQVBhQVhVeUdkOGU5enNMTFRFUTF0bGVRQzRseVlYUUF0UTlkOGF2MnBjOW0yOEY5Mzloa3V6Y2NwMXRObjJtellQM3lVTm41cVNoUEEyNFJCdlZMaGlIaFIyNGNaNGRjTnF1R21SSXR0ZWdaazY0Nm92a0FDTXE3V0N6aHQ2LXpEMzZHaDNaT0hYWnVsX3ZtbTZsSTRuR0hmLUM5Z2fSAb8BQVVfeXFMTzVBNndteUdVQ1BKc0YweDlzTUY4RjRpTzU2bkJVTlgxU1lmaVVjckZSbmp1Vi1HN2ZpaTFYM2p4OUdxUVYzeE1vSTF6NUU0UlBhaHRlLTEyamdzc3YyWUZySjhiQTU2aHp5WlgyY2J0eWctVTJ2NTRCRy1pd2lSSDVkZHB2WDZ4X0dYZ2VPekJMZm9XV3pFdWhVa0tHMTZOd3RtQm9MRDJVUkRuWVRrNGU0aFdkM2NGY1g0eG1NcUk?oc=5",
+            "title": "Foreign arrivals to Cambodia's Angkor park slide 18.3 pct in 2026",
             "origin": "news",
             "summary": ""
           },
           {
-            "source": "Vietnam.vn",
-            "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQdVVQTnVSOWNFQ3FNbkVuc0hGTFZFZnQ3N0hBVkNDbTRUUEJXWnhxNFZGN1pkakl3SW1za2EtTVdQT1NaQ0VOOF9GTkY4M2FNd0J6Nm9MV0tMNU10bEtZUmZ2eGZiY1o4YnFVdzRXaVp4SExrWnEwTXlDSnBzTzdSUmpDUzVXQmxGTU5iNFVRc1pOMXRCOXh3anRiSVk4X1AyNG9hWTJSUlBjMFBGenR2SEw4VHJWUFE1TUZHNXZMTWJEVmc?oc=5",
-            "title": "The aspiration for advancement of the Mekong Delta from the CT Group Hi-Tech digital technology industrial complex.",
+            "source": "The Star",
+            "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNSnZmZklJQ0tXazhnT0c5UmNBeVNRTzZKeVlXQnNkNlRhOElFcFUyaHl0b2cySDlLV3k0OXpHS0l3Zy1LQXNEcUV0R0hFUkM4SG51NXoyNkx6MmhwbjlSaTBCNVdsYk1WcWJfNHdiNThYY1pjbDJnb3lVTmtkMUZSc01mdTBqRnhwcmE5T0FGcGhKQUZKdmFUTTBOUWFUZnM3aV96b0NIR1huSzFybVBrdjlfRDdEVEU4UHR3dkphaUZ2cmNzME0zOE9kZThxZms?oc=5",
+            "title": "Foreign arrivals to Cambodia's Angkor park slide 18.3 per cent in 2026",
             "origin": "news",
             "summary": ""
           }
@@ -297,41 +415,6 @@
         "official": false
       },
       {
-        "key": "6673711339",
-        "title": "Malaysia’s KLIA advises passengers to check flight status amid Middle East airspace closures",
-        "lang": "en",
-        "outlets": 2,
-        "growth": 0,
-        "tips": 0,
-        "topics": [
-          "travel"
-        ],
-        "countries": [
-          "malaysia"
-        ],
-        "sensitive": false,
-        "heat": 5.91,
-        "latest": "2027-01-02T06:44:00+00:00",
-        "refs": [
-          {
-            "source": "Straits Times – Asia",
-            "link": "https://www.straitstimes.com/asia/se-asia/malaysias-klia-advises-passengers-to-check-flight-status-amid-middle-east-airspace-closures",
-            "title": "Malaysia’s KLIA advises passengers to check flight status amid Middle East airspace closures",
-            "origin": "news",
-            "summary": "Airspace closures in the region could affect flight operations and travel arrangements."
-          },
-          {
-            "source": "The Star",
-            "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQRmxYSjVtU2RYbk9Rd0lObnZ1UXJMVFBPUUY0eXIzRXExQjFiOXUwdGxGNEZPLTU0OUwwSEZkZ2R0aWtINE5PTll6dThrc1hOZm5ncmZqR19CakpKUGRUM2VjeWI5Nk10WFpKTHIyLTZ3UFdGcDNMbVEyQzJuVVgtWnZ4VmVDWUhQQWVIMU1IOHVPTW5nMDhEajZrWnN0b3dtTnM5ajRuQnRoOTZPVzFwVHhUMVZzbVF5UldZRzFsdDI2U3JkSHFHa0Zpdw?oc=5",
-            "title": "KLIA advises passengers to check flight status amid Middle East airspace closures",
-            "origin": "news",
-            "summary": ""
-          }
-        ],
-        "media": [],
-        "official": false
-      },
-      {
         "key": "98e912dce9",
         "title": "A Scam Center Was About to Sell Him for $15,000. He Asked ChatGPT for Help",
         "lang": "en",
@@ -343,7 +426,7 @@
         ],
         "countries": [],
         "sensitive": false,
-        "heat": 5.5,
+        "heat": 5.17,
         "latest": "2027-01-02T01:51:45+00:00",
         "refs": [
           {
@@ -365,41 +448,31 @@
         "official": false
       },
       {
-        "key": "4fe4396d42",
-        "title": "Cambodia steps up Mekong dolphin conservation efforts",
+        "key": "ff617c66c1",
+        "title": "CT Group breaks ground on VND 2,109 billion digital technology complex in Mekong Delta, aiming to gather 5,000 engineers",
         "lang": "en",
         "outlets": 2,
-        "growth": 0,
+        "growth": -1,
         "tips": 0,
         "topics": [
-          "people",
-          "economy"
+          "people"
         ],
-        "countries": [
-          "cambodia"
-        ],
+        "countries": [],
         "sensitive": false,
-        "heat": 5.0,
-        "latest": "2026-12-31T20:01:00+00:00",
+        "heat": 4.31,
+        "latest": "2027-01-01T15:30:00+00:00",
         "refs": [
           {
-            "source": "Borneo Bulletin",
-            "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBpcG1OblRWZ1NEVl9idHNzOGk1czBfRUtLLXpNUHpXMjN6NHR3NEdldVQtT2Zkckh1U0oyZXhiUzRSYzAwNG5XRzM5dURjeGNFU29UWW12U19zbDdmUldB?oc=5",
-            "title": "Cambodia steps up Mekong dolphin conservation efforts",
+            "source": "index.vn",
+            "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQTmxEVzdUZkxHeVdQdnJfOFduTWNfdzhsNWdFMnlDQjRqdXlzRjh4Qkx1UWRhcE9BU0Q5Ry1oaFVpYVpEdnZjQy1hcVU5Y3hweENCU3BjQkViWFlWTTVMY0FEUzg3c0VsV3FJalBtSkREbjdPeWVJWmV5Rmd5dklxb1NxZ0tzem5tb0lLQ0hBX3FqMWJPME41SjI2SXhqa0VocjU2VWczU1pCWHM3ZWZidjUxeWE4R0N6dkpJa0dnbXVxZTFLQkVRbnJhRGJMUV95d2ljSktqMXViQQ?oc=5",
+            "title": "CT Group breaks ground on VND 2,109 billion digital technology complex in Mekong Delta, aiming to gather 5,000 engineers",
             "origin": "news",
             "summary": ""
           },
           {
-            "source": "Phnom Penh Post",
-            "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNTEl3RWM2b2tiMUNTb3BpMjY4YmN4Y1lkY0VXUFZfUDVOdjFheFg1NlVwNzBWSEFSQ0NacmprYXByQXdKYXJWeXgzQ1VXMldsMGJNbmFYMTNFRzNUaHNhTExJdXBQLXJJVkVLQm5hU3lHX1FGSVBBdWczbGF2LU90Nk5nWkd6alI1U1FiVkt6eTdXaW1TZTQ3dEM4MUUxdHJQdFBTa0o1aFREWXQyMXpBanBDZFVGVkg5SVpPeHFidw?oc=5",
-            "title": "Dolphin conservation efforts saw more than 50km of fishing nets, longlines seized in ‘26",
-            "origin": "news",
-            "summary": ""
-          },
-          {
-            "source": "Borneo Bulletin",
-            "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNUXVtSlNxSGg4WVNFMXE1RThPVDFsRFBPUU9ERGZIMWNoQTMxdHBhbXdKc3NMVjEwQmU5ZGJtbnpvSEZzTWxFMzVHVzJhNlBrRFo4b05HN25YN0IwUTJid2Zqc05GcU9zSEdqWWd1WTVTWkVjYmN0ZzJ5S0ZSWW5tbDk5N014dVEzd2habA?oc=5",
-            "title": "Cambodia steps up Mekong dolphin conservation efforts",
+            "source": "Macau Business",
+            "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVXNkSUU2MjFlRUQ2bDg3bnlvbTZvNm05dXV3M2VNNVBLeXNMVkdLa0hEZkZUYnF2OFEwSFM5NEFnVkhKOXNCZVB0NHgwTEl2WTR5SllDVmp5SElaT3dWZ3FDTmJzRHFDdEJvd2VxM3RCUUpadXRZTGZmRjNmSjFnRjBmVGRVYU1tTXkwVktHTjJmTzdUdHoyODdhNHBiV1dKZEVMTmxleC12Y0wxWFo4SU03d0lfcWJ0eEswVw?oc=5",
+            "title": "The Mekong Delta’s Aspirations with the CT Group Hi-Tech Digital Technology Industrial Complex",
             "origin": "news",
             "summary": ""
           }
@@ -408,8 +481,8 @@
         "official": false
       },
       {
-        "key": "1ad236d048",
-        "title": "Maybank Singapore Hit by Cyberattack, Affecting 1,160 Customers and S$227,000 in Unauthorized Transfers",
+        "key": "ac8c9bc925",
+        "title": "Retail investors pour $7.7b into Singapore stocks in 2026",
         "lang": "en",
         "outlets": 2,
         "growth": 0,
@@ -421,22 +494,57 @@
           "singapore"
         ],
         "sensitive": false,
-        "heat": 4.64,
-        "latest": "2027-01-01T15:28:26+00:00",
+        "heat": 4.23,
+        "latest": "2027-01-01T14:37:00+00:00",
         "refs": [
           {
-            "source": "FinanceFeeds",
-            "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPU3QyQWpPTnFoaUZ0QkZrOHJDUWppa1poWnVoU2M2Nmotanc0QUJWSHlfdWlWR2hSbXVSNEZ1cWJKQlMyUWtHSzRYY3JvLVhHTmUzdEw5dTQ5X2U2bDVhWWJ4Q1k3MW0wVUtUMFZBQWwzcHZ0UktSTE1UeWpES1hFYUFHQmNTQW4xd0JkRk1oUXB2SDgxTGVPV0ZCckppQ2Jna2EwMWFOYXJmbWpGeDJMVzJ6d0RibTl1RGZaQm44b3NYd2s?oc=5",
-            "title": "Maybank Singapore Hit by Cyberattack, Affecting 1,160 Customers and S$227,000 in Unauthorized Transfers",
+            "source": "Straits Times – Business",
+            "link": "https://www.straitstimes.com/business/companies-markets/retail-investors-pour-7-7b-into-singapore-stocks-in-2026",
+            "title": "Retail investors pour $7.7b into Singapore stocks in 2026",
             "origin": "news",
-            "summary": ""
+            "summary": "It's the most since since 2020’s $9.3 billion, and almost treble the $2.6 billion recorded in 2025."
           },
           {
-            "source": "Tekedia",
-            "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOQmZmYzBCU3pPZ082dHFkQks4MUdSTXBLdkQwWXdIRVBuN2NQZjNGR2Z2SDdiZkpSTWxoc2lPd0hKR2ViZmFpNnhjZExCcE5pNWl3V1FwaTVoYTR0T3hkVkdWaVhESUFEb0NFZHFGRGROeWRtTHQ3WUVXV0VxRHR2TUdwZkxzdGppYldvNk81eU1JZlpHNWoxVzBwZC02OGp1U1hNdWJzN0lCQWphVGlWRUNzRm5ib0toRVBB?oc=5",
-            "title": "Maybank Singapore Cyberattack Exposes Banking Authentication Weaknesses, Affects 1,160 Customers",
+            "source": "The Business Times",
+            "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNMzA2TVE4Rjd5V3hBeGp3aVhmZG9kVXhoT08tamtpd0w1RzRiTjhwcjhmZWEtYTRHTC04TVhqY2hWQ291Q2xuVlRlcVlrMlhIYXlGc3F0aEJjYzNHOVhyclBsc1I3WklJQmZMbUtjNi1mNFU2Q3VBQjZBSTk3a1NBbzRLOGNGRjgyTVU4aU5GTHdpVklkczQzOUFwZ0wyaHByQ2VVdExtQUdxdVE?oc=5",
+            "title": "Retail investors pour S$7.7 billion into Singapore stocks in 2026",
             "origin": "news",
             "summary": ""
+          }
+        ],
+        "media": [],
+        "official": false
+      },
+      {
+        "key": "d565aab460",
+        "title": "At least four dead and 13 missing after floods hit Indonesia’s Sulawesi island",
+        "lang": "en",
+        "outlets": 2,
+        "growth": 0,
+        "tips": 0,
+        "topics": [
+          "people"
+        ],
+        "countries": [
+          "indonesia"
+        ],
+        "sensitive": false,
+        "heat": 4.0,
+        "latest": "2027-01-01T09:37:00+00:00",
+        "refs": [
+          {
+            "source": "Straits Times – Asia",
+            "link": "https://www.straitstimes.com/asia/se-asia/at-least-four-dead-and-13-missing-after-floods-hit-indonesias-sulawesi-island",
+            "title": "At least four dead and 13 missing after floods hit Indonesia’s Sulawesi island",
+            "origin": "news",
+            "summary": "Heavy rainfall caused a river to overflow, inundating houses and cutting off access via a bridge."
+          },
+          {
+            "source": "CNA Asia",
+            "link": "https://www.channelnewsasia.com/asia/indonesia-sulawesi-island-flash-floods-dead-missing-6745681",
+            "title": "Flash floods hit Indonesia’s Sulawesi island, leaving at least 4 people dead and 13 missing",
+            "origin": "news",
+            "summary": "The floods struck three villages in the Parigi Moutong district of Central Sulawesi province."
           }
         ],
         "media": [],
@@ -462,7 +570,7 @@
         "asean"
       ],
       "sensitive": false,
-      "heat": 6.27,
+      "heat": 5.93,
       "latest": "2027-01-01T23:00:00+00:00",
       "refs": [
         {
@@ -478,8 +586,8 @@
       "single": true
     },
     {
-      "key": "ab3d75aaa0",
-      "title": "Foreign arrivals to Cambodia's Angkor park slide 18.3 per cent in 2026",
+      "key": "b48cc5a5fd",
+      "title": "Middle East-bound travelers urged: Check first if flights will proceed",
       "lang": "en",
       "outlets": 1,
       "growth": 0,
@@ -488,18 +596,18 @@
         "travel"
       ],
       "countries": [
-        "cambodia"
+        "philippines"
       ],
       "sensitive": false,
-      "heat": 4.69,
-      "latest": "2027-01-02T04:04:00+00:00",
+      "heat": 4.65,
+      "latest": "2027-01-02T19:33:26+00:00",
       "refs": [
         {
-          "source": "The Star",
-          "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNSnZmZklJQ0tXazhnT0c5UmNBeVNRTzZKeVlXQnNkNlRhOElFcFUyaHl0b2cySDlLV3k0OXpHS0l3Zy1LQXNEcUV0R0hFUkM4SG51NXoyNkx6MmhwbjlSaTBCNVdsYk1WcWJfNHdiNThYY1pjbDJnb3lVTmtkMUZSc01mdTBqRnhwcmE5T0FGcGhKQUZKdmFUTTBOUWFUZnM3aV96b0NIR1huSzFybVBrdjlfRDdEVEU4UHR3dkphaUZ2cmNzME0zOE9kZThxZms?oc=5",
-          "title": "Foreign arrivals to Cambodia's Angkor park slide 18.3 per cent in 2026",
+          "source": "Inquirer – Global Nation",
+          "link": "https://globalnation.inquirer.net/354549/middle-east-bound-travelers-urged-check-first-if-flights-will-proceed",
+          "title": "Middle East-bound travelers urged: Check first if flights will proceed",
           "origin": "news",
-          "summary": ""
+          "summary": "MANILA, Philippines — The Ninoy Aquino International Airport (Naia) management has urged travelers bound for or who will fly over the Middle East to check with their respective airline companies if their flights will proceed as scheduled, in the wake of cancellations due to the security situation in"
         }
       ],
       "media": [],
@@ -507,43 +615,30 @@
       "single": true
     },
     {
-      "key": "a58e83a831",
-      "title": "Explosion and smoke seen from the direction of the Mehrabad airport in Tehran",
+      "key": "a3b8959912",
+      "title": "Jin Air resumes daily Seoul-Bohol flights on first 2027 operation",
       "lang": "en",
       "outlets": 1,
       "growth": 0,
       "tips": 0,
       "topics": [
-        "economy"
+        "travel"
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 4.47,
-      "latest": "2027-01-02T04:46:54+00:00",
+      "heat": 4.6,
+      "latest": "2027-01-02T19:02:24+00:00",
       "refs": [
         {
-          "source": "CNA",
-          "link": "https://www.youtube.com/watch?v=1GJ0ZtinDgE",
-          "title": "Explosion and smoke seen from the direction of the Mehrabad airport in Tehran",
-          "origin": "youtube",
-          "summary": ""
+          "source": "Inquirer – Global Nation",
+          "link": "https://globalnation.inquirer.net/354540/jin-air-resumes-daily-seoul-bohol-flights-on-first-2027-operation",
+          "title": "Jin Air resumes daily Seoul-Bohol flights on first 2027 operation",
+          "origin": "news",
+          "summary": "TAGBILARAN CITY — South Korean airline Jin Air has resumed its daily direct flights between Seoul and Bohol, opening 2027 with renewed international air connectivity for the province. Jin Air flight LJ043 from Incheon International Airport landed at the Bohol-Panglao International Airport (BPIA) at "
         }
       ],
-      "media": [
-        {
-          "type": "video",
-          "link": "https://www.youtube.com/watch?v=1GJ0ZtinDgE",
-          "source": "CNA",
-          "published": "2027-01-02T04:46:54+00:00",
-          "views": 4181
-        }
-      ],
+      "media": [],
       "official": false,
-      "youtube": {
-        "link": "https://www.youtube.com/watch?v=1GJ0ZtinDgE",
-        "source": "CNA",
-        "views": 4181
-      },
       "single": true
     },
     {
@@ -558,12 +653,12 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 4.46,
+      "heat": 4.22,
       "latest": "2027-01-02T05:57:21+00:00",
       "refs": [
         {
           "source": "CNA",
-          "link": "https://www.youtube.com/watch?v=YEWblmOdMkU",
+          "link": "https://www.youtube.com/shorts/YEWblmOdMkU",
           "title": "Airlines warn of cancellations & delays amid fresh US-Israeli attacks on Iran",
           "origin": "youtube",
           "summary": ""
@@ -572,18 +667,344 @@
       "media": [
         {
           "type": "video",
-          "link": "https://www.youtube.com/watch?v=YEWblmOdMkU",
+          "link": "https://www.youtube.com/shorts/YEWblmOdMkU",
           "source": "CNA",
           "published": "2027-01-02T05:57:21+00:00",
-          "views": 1312
+          "views": 3554
         }
       ],
       "official": false,
       "youtube": {
-        "link": "https://www.youtube.com/watch?v=YEWblmOdMkU",
+        "link": "https://www.youtube.com/shorts/YEWblmOdMkU",
         "source": "CNA",
-        "views": 1312
+        "views": 3554
       },
+      "single": true
+    },
+    {
+      "key": "a58e83a831",
+      "title": "Explosion and smoke seen from the direction of the Mehrabad airport in Tehran",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 4.19,
+      "latest": "2027-01-02T04:46:54+00:00",
+      "refs": [
+        {
+          "source": "CNA",
+          "link": "https://www.youtube.com/shorts/1GJ0ZtinDgE",
+          "title": "Explosion and smoke seen from the direction of the Mehrabad airport in Tehran",
+          "origin": "youtube",
+          "summary": ""
+        }
+      ],
+      "media": [
+        {
+          "type": "video",
+          "link": "https://www.youtube.com/shorts/1GJ0ZtinDgE",
+          "source": "CNA",
+          "published": "2027-01-02T04:46:54+00:00",
+          "views": 7927
+        }
+      ],
+      "official": false,
+      "youtube": {
+        "link": "https://www.youtube.com/shorts/1GJ0ZtinDgE",
+        "source": "CNA",
+        "views": 7927
+      },
+      "single": true
+    },
+    {
+      "key": "5ede22e5ef",
+      "title": "PAL, Cebu Pacific cancel Middle East flights amid renewed US-Israel strikes on Iran",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "travel"
+      ],
+      "countries": [
+        "philippines"
+      ],
+      "sensitive": false,
+      "heat": 3.92,
+      "latest": "2027-01-02T10:49:03+00:00",
+      "refs": [
+        {
+          "source": "Rappler – Business",
+          "link": "https://www.rappler.com/business/flight-cancellations-us-israel-strikes-iran-january-2027/",
+          "title": "PAL, Cebu Pacific cancel Middle East flights amid renewed US-Israel strikes on Iran",
+          "origin": "news",
+          "summary": "Renewed tension in the Middle East affect flights from Dubai and Doha to Manila and vice versa on January 2 and 3"
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "3f5a3c11f9",
+      "title": "Oil price spike feared as US-Iran conflict resumes",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "singapore"
+      ],
+      "sensitive": false,
+      "heat": 3.91,
+      "latest": "2027-01-02T10:42:00+00:00",
+      "refs": [
+        {
+          "source": "Bangkok Post – Business",
+          "link": "https://www.bangkokpost.com/business/general/3380639/oil-price-spike-feared-as-usiran-conflict-resumes",
+          "title": "Oil price spike feared as US-Iran conflict resumes",
+          "origin": "news",
+          "summary": "SINGAPORE - US and Israeli airstrikes on Iran mark a major escalation in the 10-month-old war, putting fresh upward pressure on oil prices after their surge in 2026, with markets closely watching for any Iranian attacks on regional energy infrastructure."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "bbb86e600b",
+      "title": "2 Malaysians confirmed dead in Nepal floods after DNA tests, families informed, says KL",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "people"
+      ],
+      "countries": [
+        "malaysia"
+      ],
+      "sensitive": false,
+      "heat": 3.88,
+      "latest": "2027-01-02T10:19:00+00:00",
+      "refs": [
+        {
+          "source": "Straits Times – Asia",
+          "link": "https://www.straitstimes.com/asia/se-asia/2-malaysians-confirmed-dead-in-nepal-floods-after-dna-tests-families-informed-says-kl",
+          "title": "2 Malaysians confirmed dead in Nepal floods after DNA tests, families informed, says KL",
+          "origin": "news",
+          "summary": "They had previously been reported as uncontactable following floods and landslides in Nepal and China."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "e208d180c4",
+      "title": "Tourism Ministry welcomes first 2027 tourists at three gateways",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "travel"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.82,
+      "latest": "2027-01-02T09:41:39+00:00",
+      "refs": [
+        {
+          "source": "Antara",
+          "link": "https://en.antaranews.com/news/452483/tourism-ministry-welcomes-first-2027-tourists-at-three-gateways",
+          "title": "Tourism Ministry welcomes first 2027 tourists at three gateways",
+          "origin": "news",
+          "summary": "The Tourism Ministry simultaneously welcomed the first foreign tourists of 2027 at Soekarno-Hatta International Airport ..."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "5438341c46",
+      "title": "Umrah pilgrims in Malaysia have to postpone trip after flights cancelled over Middle East conflict",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "travel"
+      ],
+      "countries": [
+        "malaysia"
+      ],
+      "sensitive": false,
+      "heat": 3.81,
+      "latest": "2027-01-02T09:35:00+00:00",
+      "refs": [
+        {
+          "source": "Straits Times – Asia",
+          "link": "https://www.straitstimes.com/asia/se-asia/umrah-pilgrims-in-malaysia-have-to-postpone-trip-after-flights-cancelled-over-middle-east-conflict",
+          "title": "Umrah pilgrims in Malaysia have to postpone trip after flights cancelled over Middle East conflict",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "d2c1e896e3",
+      "title": "Police expand search for 14 missing after Sulawesi floods",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "people"
+      ],
+      "countries": [
+        "indonesia"
+      ],
+      "sensitive": false,
+      "heat": 3.71,
+      "latest": "2027-01-02T08:20:06+00:00",
+      "refs": [
+        {
+          "source": "Antara",
+          "link": "https://en.antaranews.com/news/452471/police-expand-search-for-14-missing-after-sulawesi-floods",
+          "title": "Police expand search for 14 missing after Sulawesi floods",
+          "origin": "news",
+          "summary": "Central Sulawesi police have expanded the search for residents missing after flash floods struck Palasa Subdistrict in ..."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "76aadca6f9",
+      "title": "Indonesia's VP Amran urges university alumni to help drive growth",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "indonesia"
+      ],
+      "sensitive": false,
+      "heat": 3.71,
+      "latest": "2027-01-02T08:17:55+00:00",
+      "refs": [
+        {
+          "source": "Antara",
+          "link": "https://en.antaranews.com/news/452463/indonesias-vp-amran-urges-university-alumni-to-help-drive-growth",
+          "title": "Indonesia's VP Amran urges university alumni to help drive growth",
+          "origin": "news",
+          "summary": "Vice President Andi Amran Sulaiman urged university alumni nationwide to work together to drive development, saying ..."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "6f6aab5c91",
+      "title": "Food aid reaches flood-hit Parigi Moutong: Bulog",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "people"
+      ],
+      "countries": [
+        "indonesia"
+      ],
+      "sensitive": false,
+      "heat": 3.7,
+      "latest": "2027-01-02T08:14:31+00:00",
+      "refs": [
+        {
+          "source": "Antara",
+          "link": "https://en.antaranews.com/news/452459/food-aid-reaches-flood-hit-parigi-moutong-bulog",
+          "title": "Food aid reaches flood-hit Parigi Moutong: Bulog",
+          "origin": "news",
+          "summary": "Government food aid has reached flash flood-hit Parigi Moutong District in Central Sulawesi, where floods killed four ..."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "2784ee1eb7",
+      "title": "Despite difficult environment, S’pore economy performed better than expected: PM Wong",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy",
+        "people"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.7,
+      "latest": "2027-01-02T08:14:01+00:00",
+      "refs": [
+        {
+          "source": "The Straits Times",
+          "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9IXzEwMi1tdnJjOVF4QUdKdDBicGMxMDFfaFo2SUo5ZWRoY0ZxQlZGZ2Fhc1RobW1DazdneUJKRDhmM00zb0ROcXh3VnFkQ3owZUZpWnlLaUt6Y2w5OWc?oc=5",
+          "title": "Despite difficult environment, S’pore economy performed better than expected: PM Wong",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "27389a081c",
+      "title": "VP Sulaiman calls for faster investment realization to drive growth",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy",
+        "invest"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.7,
+      "latest": "2027-01-02T08:12:17+00:00",
+      "refs": [
+        {
+          "source": "Antara",
+          "link": "https://en.antaranews.com/news/452451/vp-sulaiman-calls-for-faster-investment-realization-to-drive-growth",
+          "title": "VP Sulaiman calls for faster investment realization to drive growth",
+          "origin": "news",
+          "summary": "Vice President Andi Amran Sulaiman stressed the need to accelerate investment realization, saying that investment ..."
+        }
+      ],
+      "media": [],
+      "official": false,
       "single": true
     },
     {
@@ -598,7 +1019,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.97,
+      "heat": 3.64,
       "latest": "2027-01-02T07:30:01+00:00",
       "refs": [
         {
@@ -607,6 +1028,65 @@
           "title": "Highland Papua pushes forest reforestation in eight districts",
           "origin": "news",
           "summary": "Highland Papua plans to reforest degraded areas across its eight districts with Rp13.6 billion (about US$736,000) in ..."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "c076f7b683",
+      "title": "International awards give Vietnam tourism a boost",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "travel",
+        "people"
+      ],
+      "countries": [
+        "vietnam"
+      ],
+      "sensitive": false,
+      "heat": 3.6,
+      "latest": "2027-01-02T07:01:00+00:00",
+      "refs": [
+        {
+          "source": "The Star",
+          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNWUNoblVsTDhEbkN6SGphbzdyLVh2Y2NRakJNQWg4MTJSSklLMVVRNFlUVTJoYU9YdDRBTjhtandvT1JGTVk0STA0ZjhmdHliUFR0M1lvYkdCdHZvTURFTWx5VkRLSG14dllRUDNzVzBOVDE0M09HSXI0M01BSG1oT0EzbHB1MXlsNWNxVXJ2UEJjNFVRYzBBX1gzRXJMTGtTdVY0anJRWTNTaFVoWG5FYjVR?oc=5",
+          "title": "International awards give Vietnam tourism a boost",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "6673711339",
+      "title": "Malaysia’s KLIA advises passengers to check flight status amid Middle East airspace closures",
+      "lang": "en",
+      "outlets": 1,
+      "growth": -1,
+      "tips": 0,
+      "topics": [
+        "travel"
+      ],
+      "countries": [
+        "malaysia"
+      ],
+      "sensitive": false,
+      "heat": 3.58,
+      "latest": "2027-01-02T06:44:00+00:00",
+      "refs": [
+        {
+          "source": "Straits Times – Asia",
+          "link": "https://www.straitstimes.com/asia/se-asia/malaysias-klia-advises-passengers-to-check-flight-status-amid-middle-east-airspace-closures",
+          "title": "Malaysia’s KLIA advises passengers to check flight status amid Middle East airspace closures",
+          "origin": "news",
+          "summary": "Airspace closures in the region could affect flight operations and travel arrangements."
         }
       ],
       "media": [],
@@ -627,7 +1107,7 @@
         "vietnam"
       ],
       "sensitive": false,
-      "heat": 3.9,
+      "heat": 3.56,
       "latest": "2027-01-02T06:34:10+00:00",
       "refs": [
         {
@@ -656,7 +1136,7 @@
         "vietnam"
       ],
       "sensitive": false,
-      "heat": 3.9,
+      "heat": 3.56,
       "latest": "2027-01-02T06:33:55+00:00",
       "refs": [
         {
@@ -685,7 +1165,7 @@
         "vietnam"
       ],
       "sensitive": false,
-      "heat": 3.89,
+      "heat": 3.56,
       "latest": "2027-01-02T06:33:16+00:00",
       "refs": [
         {
@@ -694,13 +1174,6 @@
           "title": "4 major expressway projects strengthen connectivity to Long Thanh Airport",
           "origin": "news",
           "summary": "Four key transport projects, including the expanded Ho Chi Minh City–Long Thanh Expressway, Ben Luc–Long Thanh Expressway, Bien Hoa–Vung Tau Expressway and elevated Ring Road 3, are transforming southern Vietnam's road network and improving access to Long Thanh International Airport."
-        },
-        {
-          "source": "VnExpress – News",
-          "link": "https://e.vnexpress.net/photo/traffic/from-long-thanh-airport-to-hanoi-ring-roads-major-vietnam-infrastructure-projects-miss-2026-deadlines-5162298.html",
-          "title": "From Long Thanh airport to Hanoi ring roads: Major Vietnam infrastructure projects miss 2026 deadlines",
-          "origin": "news",
-          "summary": "Several major infrastructure projects, including Long Thanh Airport, Hanoi's ring roads, Ho Chi Minh City's major interchange and canal renovations, have fallen behind schedule and will not be completed this year as scheduled."
         }
       ],
       "media": [],
@@ -719,7 +1192,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.89,
+      "heat": 3.56,
       "latest": "2027-01-02T06:30:00+00:00",
       "refs": [
         {
@@ -748,7 +1221,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 3.88,
+      "heat": 3.55,
       "latest": "2027-01-02T06:23:28+00:00",
       "refs": [
         {
@@ -777,7 +1250,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 3.85,
+      "heat": 3.52,
       "latest": "2027-01-02T06:01:02+00:00",
       "refs": [
         {
@@ -811,7 +1284,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.81,
+      "heat": 3.47,
       "latest": "2027-01-02T05:30:42+00:00",
       "refs": [
         {
@@ -838,7 +1311,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.81,
+      "heat": 3.47,
       "latest": "2027-01-02T05:30:00+00:00",
       "refs": [
         {
@@ -867,7 +1340,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 3.8,
+      "heat": 3.47,
       "latest": "2027-01-02T05:25:06+00:00",
       "refs": [
         {
@@ -876,33 +1349,6 @@
           "title": "DMW helps OFWs return home amid limited Saudi flights",
           "origin": "news",
           "summary": "Nearly 3,000 overseas Filipino workers (OFWs) have been brought home from Saudi Arabia since an October attack on Riyadh’s international airport disrupted commercial flights between the kingdom and the Philippines. The latest batch of 340 migrant workers and nine dependents arrived at Ninoy Aquino I"
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "5cc5b0ccf1",
-      "title": "PM Anwar: New US, Israel strikes on Iran deplorable",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "travel"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 3.8,
-      "latest": "2027-01-02T05:25:00+00:00",
-      "refs": [
-        {
-          "source": "The Star",
-          "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPbzNFUlNha0tqQXF4QVZLTGlGVmJHX0kyZTBMc01pNUJ0YllUWkFWS3c3VUdjdGtiOThwd1V0YjNkQzFGS2R6N3gtTnVvWTRzMFc2bmdYUEduMFBOVklSMnNabG9DNFNicGd0UlBHd3RldVJfQ0VzN0NhLWxnRWJ5LWtlTmtxRUZOQVpnUmVOaGhxQkE0NEJZVkxsZ0Jucjhv?oc=5",
-          "title": "PM Anwar: New US, Israel strikes on Iran deplorable",
-          "origin": "news",
-          "summary": ""
         }
       ],
       "media": [],
@@ -923,7 +1369,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 3.78,
+      "heat": 3.45,
       "latest": "2027-01-02T05:10:24+00:00",
       "refs": [
         {
@@ -950,7 +1396,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.77,
+      "heat": 3.44,
       "latest": "2027-01-02T05:05:25+00:00",
       "refs": [
         {
@@ -977,7 +1423,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.6,
+      "heat": 3.27,
       "latest": "2027-01-02T03:00:00+00:00",
       "refs": [
         {
@@ -1004,7 +1450,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.56,
+      "heat": 3.23,
       "latest": "2027-01-02T02:35:13+00:00",
       "refs": [
         {
@@ -1031,7 +1477,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.56,
+      "heat": 3.22,
       "latest": "2027-01-02T02:30:21+00:00",
       "refs": [
         {
@@ -1040,6 +1486,33 @@
           "title": "Baduy tourism area sees few visitors during New Year holiday",
           "origin": "news",
           "summary": "Visitor numbers at the Baduy tourism area in Lebak District, Banten, were lower than a year earlier during the 2027 New ..."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "ebffb41e61",
+      "title": "China rolls out incentives to encourage marriage",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "invest"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.22,
+      "latest": "2027-01-02T02:30:06+00:00",
+      "refs": [
+        {
+          "source": "Borneo Bulletin",
+          "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNZzJNSi01bFNKZm1HNXd3UFlFN2R3cXQxa3dLaGhQcDhEbnI1ejJqQ1oyVWtHZ1djVV83MUpCQjliUlVEY0EyM1RoTnVTbVFlMmo3OF83VmdVWEdiUU56cTByb0JBbUpDZG9tNXQ3Y0RnUjk5YV9yTlNMZmpLTmszSUx6QzBhUQ?oc=5",
+          "title": "China rolls out incentives to encourage marriage",
+          "origin": "news",
+          "summary": ""
         }
       ],
       "media": [],
@@ -1058,7 +1531,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.55,
+      "heat": 3.22,
       "latest": "2027-01-02T02:26:00+00:00",
       "refs": [
         {
@@ -1088,7 +1561,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 3.55,
+      "heat": 3.22,
       "latest": "2027-01-02T02:25:06+00:00",
       "refs": [
         {
@@ -1115,7 +1588,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.55,
+      "heat": 3.21,
       "latest": "2027-01-02T02:22:05+00:00",
       "refs": [
         {
@@ -1128,49 +1601,6 @@
       ],
       "media": [],
       "official": false,
-      "single": true
-    },
-    {
-      "key": "2bbd4cb845",
-      "title": "Some Singapore travellers face tech glitches as Malaysia Digital Arrival Card requirement kicks in",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "travel"
-      ],
-      "countries": [
-        "malaysia",
-        "singapore"
-      ],
-      "sensitive": false,
-      "heat": 3.54,
-      "latest": "2027-01-01T14:58:29+00:00",
-      "refs": [
-        {
-          "source": "CNA",
-          "link": "https://www.youtube.com/watch?v=2gjHdeh-0o4",
-          "title": "Some Singapore travellers face tech glitches as Malaysia Digital Arrival Card requirement kicks in",
-          "origin": "youtube",
-          "summary": ""
-        }
-      ],
-      "media": [
-        {
-          "type": "video",
-          "link": "https://www.youtube.com/watch?v=2gjHdeh-0o4",
-          "source": "CNA",
-          "published": "2027-01-01T14:58:29+00:00",
-          "views": 53037
-        }
-      ],
-      "official": false,
-      "youtube": {
-        "link": "https://www.youtube.com/watch?v=2gjHdeh-0o4",
-        "source": "CNA",
-        "views": 53037
-      },
       "single": true
     },
     {
@@ -1187,7 +1617,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 3.53,
+      "heat": 3.2,
       "latest": "2027-01-02T02:10:00+00:00",
       "refs": [
         {
@@ -1216,7 +1646,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 3.53,
+      "heat": 3.19,
       "latest": "2027-01-02T02:08:00+00:00",
       "refs": [
         {
@@ -1245,7 +1675,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 3.52,
+      "heat": 3.19,
       "latest": "2027-01-02T02:07:00+00:00",
       "refs": [
         {
@@ -1274,7 +1704,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 3.52,
+      "heat": 3.19,
       "latest": "2027-01-02T02:06:00+00:00",
       "refs": [
         {
@@ -1303,7 +1733,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 3.52,
+      "heat": 3.19,
       "latest": "2027-01-02T02:05:00+00:00",
       "refs": [
         {
@@ -1332,7 +1762,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 3.52,
+      "heat": 3.19,
       "latest": "2027-01-02T02:04:00+00:00",
       "refs": [
         {
@@ -1361,7 +1791,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 3.52,
+      "heat": 3.18,
       "latest": "2027-01-02T02:02:00+00:00",
       "refs": [
         {
@@ -1390,7 +1820,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 3.52,
+      "heat": 3.18,
       "latest": "2027-01-02T02:01:00+00:00",
       "refs": [
         {
@@ -1420,7 +1850,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 3.51,
+      "heat": 3.17,
       "latest": "2027-01-02T01:53:40+00:00",
       "refs": [
         {
@@ -1447,7 +1877,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.5,
+      "heat": 3.16,
       "latest": "2027-01-02T01:45:57+00:00",
       "refs": [
         {
@@ -1476,7 +1906,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 3.49,
+      "heat": 3.15,
       "latest": "2027-01-02T01:38:46+00:00",
       "refs": [
         {
@@ -1485,6 +1915,36 @@
           "title": "Singapore developer Bukit Sembawang eyes $776M site linked to OCBC founding family",
           "origin": "news",
           "summary": "Singapore property developer Bukit Sembawang plans to acquire part of Kallang Distripark from an entity linked to the billionaire Lee family, one of OCBC's founding families, at an estimated total land cost of S$1 billion (US$776 million)."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "d30e406fdf",
+      "title": "Thailand warned of price competition as Vietnam-US trade deal advances",
+      "lang": "en",
+      "outlets": 1,
+      "growth": -1,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [
+        "thailand",
+        "vietnam"
+      ],
+      "sensitive": false,
+      "heat": 3.13,
+      "latest": "2027-01-02T01:19:00+00:00",
+      "refs": [
+        {
+          "source": "Nation Thailand",
+          "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBjWGtLR1gxY2pKMkVsamVQMlBsUGpJWWhmbGJSYmRSZ0FHUUdvUnVrRFp4SEdPNG1GZ0VUX3VJU3RYbVVXbUpIczM5bTBJV0N2Ymh2TkY5UHpNWkpNSXhN?oc=5",
+          "title": "Thailand warned of price competition as Vietnam-US trade deal advances",
+          "origin": "news",
+          "summary": ""
         }
       ],
       "media": [],
@@ -1503,7 +1963,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.46,
+      "heat": 3.12,
       "latest": "2027-01-02T01:17:13+00:00",
       "refs": [
         {
@@ -1532,7 +1992,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 3.44,
+      "heat": 3.11,
       "latest": "2027-01-02T01:06:41+00:00",
       "refs": [
         {
@@ -1559,7 +2019,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.43,
+      "heat": 3.1,
       "latest": "2027-01-02T01:02:00+00:00",
       "refs": [
         {
@@ -1568,6 +2028,33 @@
           "title": "[Vantage Point] Nuvali’s malls: Who pays for progress?",
           "origin": "news",
           "summary": "Bumper-to-bumper crawl along Santa Rosa–Tagaytay Road raises an uncomfortable question: how much of this prosperity is consumed by congestion?"
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "11bfcb5aef",
+      "title": "From factory gloom to boom town",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 3.07,
+      "latest": "2027-01-02T00:38:15+00:00",
+      "refs": [
+        {
+          "source": "The Star",
+          "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNRVUzYml2a2tSaUJhUk12M01SLVVhOGpOWTZsX3FIRFhuZ1Q3VVN0VDBhVGZvWkFxMEZLckFnLTB2TmNXU2dhVzJ4T2tpM3k2THhrZXh2NEpXWUlpLW1lUk5LOXBWNkstQUlHbkEzMXBwRjh4RGNaWXBXRkU2ZG9vbjhhUVJnNDA?oc=5",
+          "title": "From factory gloom to boom town",
+          "origin": "news",
+          "summary": ""
         }
       ],
       "media": [],
@@ -1588,7 +2075,7 @@
         "thailand"
       ],
       "sensitive": false,
-      "heat": 3.4,
+      "heat": 3.07,
       "latest": "2027-01-02T00:37:00+00:00",
       "refs": [
         {
@@ -1615,7 +2102,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.35,
+      "heat": 3.02,
       "latest": "2027-01-02T00:04:25+00:00",
       "refs": [
         {
@@ -1642,40 +2129,13 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.35,
+      "heat": 3.01,
       "latest": "2027-01-01T23:59:28+00:00",
       "refs": [
         {
           "source": "The Star",
           "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOVF9XVFB3bVd4X0VMQUlSeU1fSDVrd0tsczVNaEJKeF9EM25BNUJHVldhLW9NRUVfQzJ1dWszYnk5X1VNeUViOEVoclRWLTVwa2wwZHZ5bDZTTzJTaUl2ZURJWnFIYUlFZ1pwa000Mnh0MkxRSTEyTDNCeVhVVkRKcldoLTBFVG5rY3NIY05EeXZpcEd4?oc=5",
           "title": "‘No more parking woes at Larkin Jaya’",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "364f277143",
-      "title": "Touch down and ready to hit all the popular tourist spots",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "travel"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 3.29,
-      "latest": "2027-01-01T23:15:48+00:00",
-      "refs": [
-        {
-          "source": "The Star",
-          "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNamx2eVhodVNlYkJEdE1SeElfckR2OWhsT2c4Wkh1Zl9sRDFYYWxmOTZldVBkY1N0NmtxWlA4clFKekMyUk5ETFY0UFhzeFIzYVRoSldRNUNXTFgxc0t4Q1RPZG55TVBYZkdWX1VnUUg1YWVIQ1B4U1owYWJ2czhTQ3VsQlk3X216NnRXLWphZXVNTkJFSmhBbnJxRDFoQ2x4ZmRkNEphMFNlbFU?oc=5",
-          "title": "Touch down and ready to hit all the popular tourist spots",
           "origin": "news",
           "summary": ""
         }
@@ -1698,40 +2158,13 @@
         "malaysia"
       ],
       "sensitive": false,
-      "heat": 3.29,
+      "heat": 2.95,
       "latest": "2027-01-01T23:15:17+00:00",
       "refs": [
         {
           "source": "The Star",
           "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQeFpONFlKckNpU21ieXlLN3NXeVFnX1Z5enZ4cTN0TTlCNndsc3p1a1lXVnk3cEpTV3k3UEstTWF3S0JTMGt3TFR6VEVSbGtJbHZsVGZhM3BHOWRoeS1EQnJmYlRrRDAwREhhNEw5UEtPX2s2STN1RlBjUGl0dFN4eE9mSWV0MVJpbGpKZWVSWng5ZF90SWUwNkRlXzZ1Q3RjU2RzRQ?oc=5",
           "title": "Penang Hill cable car to take tourism to new heights",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "593f84439d",
-      "title": "Nine tonnes of trash after a ton of fun",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "travel"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 3.29,
-      "latest": "2027-01-01T23:14:29+00:00",
-      "refs": [
-        {
-          "source": "The Star",
-          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQLUNFcVJZYUFXWGNPZkVmR3lWWUlxdU1uTk56WHNyMXdHbExrUGRZUUVfZnlsLXpnVWFycHE4cV81emxMSVNBSHp4bTJDTWdvb0JmSTMzYWdUOWJvc19hOHROS0VRWHpJbHM0TDBnRm1xR2RNbW1MUXdXa0hjUThWSUczZU5mZXpmbGl0aUhxWUd2QlE?oc=5",
-          "title": "Nine tonnes of trash after a ton of fun",
           "origin": "news",
           "summary": ""
         }
@@ -1753,7 +2186,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.28,
+      "heat": 2.94,
       "latest": "2027-01-01T23:09:00+00:00",
       "refs": [
         {
@@ -1780,7 +2213,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.28,
+      "heat": 2.94,
       "latest": "2027-01-01T23:07:12+00:00",
       "refs": [
         {
@@ -1807,7 +2240,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.27,
+      "heat": 2.94,
       "latest": "2027-01-01T23:04:18+00:00",
       "refs": [
         {
@@ -1836,7 +2269,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 3.27,
+      "heat": 2.93,
       "latest": "2027-01-01T23:00:00+00:00",
       "refs": [
         {
@@ -1865,7 +2298,7 @@
         "thailand"
       ],
       "sensitive": false,
-      "heat": 3.27,
+      "heat": 2.93,
       "latest": "2027-01-01T23:00:00+00:00",
       "refs": [
         {
@@ -1892,13 +2325,40 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.23,
+      "heat": 2.9,
       "latest": "2027-01-01T22:36:00+00:00",
       "refs": [
         {
           "source": "The Straits Times",
           "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPOE9MeGJHQWhrcDU5MmdGb3FDcmV3R2kxcms0amdvaklFTEVBUktCMy02aWw5VDZTYlpKS2J0R1Z6UjRDNGhpazlmenNTOV9ENDFLRDJDQmRqWWx3VnppYjA5aEpUWS1HMk5icFJLYnFteG5na3E0UWNIYTNwYkxsMS0wd0tMMEtOX1k4dHF0Q29JMGNFSzRYM0NPd2JWdDFwdFYzaGxFazhYSlJyVURha2F1SE01a1lybGo1Sg?oc=5",
           "title": "US chip curbs on China set to become law, risking renewed trade tensions",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "8a937b8a6d",
+      "title": "Iran renews threats to hit global economy if US strikes again",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 2.89,
+      "latest": "2027-01-01T22:30:00+00:00",
+      "refs": [
+        {
+          "source": "The Straits Times",
+          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNUXdqUTg4QzdJTEUtc3ZDck1zVVUtNXQzblFXNXU1R3Q5aENJQ0ZBZFZOSERRcWdnemsyendqOEVad0haZkZfc3d5UnZWVW1lak9sQlM5SmVzUlAwTTFmS1FzZjVDa0dMT1N1RC12YXV5UWE0ZlJXeVIxbGZtTklIZ0p1aFBoZy1sU1Z3NXJmTWJtZS16N2hFcC1CTzBjOEdmc1JoTkZFanBGRDAw?oc=5",
+          "title": "Iran renews threats to hit global economy if US strikes again",
           "origin": "news",
           "summary": ""
         }
@@ -1919,7 +2379,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.2,
+      "heat": 2.87,
       "latest": "2027-01-01T22:12:49+00:00",
       "refs": [
         {
@@ -1946,7 +2406,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.1,
+      "heat": 2.77,
       "latest": "2027-01-01T21:00:00+00:00",
       "refs": [
         {
@@ -1973,7 +2433,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.06,
+      "heat": 2.72,
       "latest": "2027-01-01T20:30:24+00:00",
       "refs": [
         {
@@ -2000,7 +2460,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.9,
+      "heat": 2.56,
       "latest": "2027-01-01T18:34:24+00:00",
       "refs": [
         {
@@ -2027,7 +2487,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.74,
+      "heat": 2.4,
       "latest": "2027-01-01T16:38:27+00:00",
       "refs": [
         {
@@ -2056,7 +2516,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 2.66,
+      "heat": 2.33,
       "latest": "2027-01-01T15:46:08+00:00",
       "refs": [
         {
@@ -2065,6 +2525,34 @@
           "title": "Mixed fuel prices changes seen in first week of January",
           "origin": "news",
           "summary": "MANILA, Philippines — Motorists face mixed fuel price adjustments in the first full week of 2027, with diesel set for a rollback and gasoline for a hike of up to P2 a liter amid supply shifts in Asia. An industry source projected a diesel rollback of P1.80 to P2 per liter for the week of Jan."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "84380ebd5e",
+      "title": "China’s Sichuan urges private enterprises to embrace innovation for growth",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "economy",
+        "people"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 2.32,
+      "latest": "2027-01-01T15:41:55+00:00",
+      "refs": [
+        {
+          "source": "Borneo Bulletin",
+          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE96MVJPcFRiMU1KU29ZU0sxSVpha2I1aExQQXYxME5rSVlnUmJ6VXVzbmEzTWdZMDNLTzBjcjV4ang0NHJPV0ZMTl9QNFhyNGVHTVJUVHNGbHBTVTdWbFlwTlk5ZTgzdw?oc=5",
+          "title": "China’s Sichuan urges private enterprises to embrace innovation for growth",
+          "origin": "news",
+          "summary": ""
         }
       ],
       "media": [],
@@ -2083,7 +2571,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.59,
+      "heat": 2.26,
       "latest": "2027-01-01T14:55:36+00:00",
       "refs": [
         {
@@ -2112,7 +2600,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 2.55,
+      "heat": 2.21,
       "latest": "2027-01-01T14:21:52+00:00",
       "refs": [
         {
@@ -2139,7 +2627,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.53,
+      "heat": 2.2,
       "latest": "2027-01-01T14:13:03+00:00",
       "refs": [
         {
@@ -2166,40 +2654,13 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 2.47,
+      "heat": 2.13,
       "latest": "2027-01-01T13:25:00+00:00",
       "refs": [
         {
           "source": "The Star",
           "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPMGVDazlib2RaV2pQUWZleTd0cURpT1FzSTZhZm5GT3Fqb3J6UWFmLUk4a3FTRVZ0ZHIwa2VtRGwtY1YzS2pmQU5rQUxWSW5IRFdXWGpLNVc3SFdMZXdIa01Bb3djcU9YVDZhZVJfSk1CcFRHQWRDZU8wVlRvWGU2SzFKQVdzbS1vQkJ0TTJPaHFyZDZkb3dWMHkzcEFsdERBTU9CNFZpOE5fc0xpYll5ZXlGbjgza0ZaS2hoTUtLWno4cjRBemNZV3RVZjJuaVphbnIwRGdfY3ZhOEVlTF9V?oc=5",
           "title": "More couples say \"I do\" on New Year's Day as China's \"sweet economy\" gains momentum",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "0de4828e68",
-      "title": "Woman dies of suspected heart attack at Pesta Pulau Pinang",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "travel"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 2.45,
-      "latest": "2027-01-01T13:12:00+00:00",
-      "refs": [
-        {
-          "source": "The Star",
-          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOVlVmTi1mSXdXN2FOdDlKZmI2YWdzSUQzeVFfeVUyVmlCNjdTWExaQ2U3bmhIcUhncXZzQ3NwNFgzWERyNzVtVXZGbnRENlZzQ0JWMnItS01iekI5WFp2Wm9INVJLY0t6aG9UUnozdmpUbTQ5TXFKQ1pEUFM0bzR0QlB3RUpxQ0RzcDN3RHV4R0x5TE1hUjNwTG1zNUN0Z1hoRFgwUk9kbS0xNGRS?oc=5",
-          "title": "Woman dies of suspected heart attack at Pesta Pulau Pinang",
           "origin": "news",
           "summary": ""
         }
@@ -2222,7 +2683,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 2.44,
+      "heat": 2.1,
       "latest": "2027-01-01T13:02:47+00:00",
       "refs": [
         {
@@ -2231,6 +2692,35 @@
           "title": "Indonesia-Romania trade surges 152 percent to US$647.3 million in 2026",
           "origin": "news",
           "summary": "Indonesia-Romania trade surged 152 percent to more than US$647.3 million in the January-October 2026 period, according ..."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true
+    },
+    {
+      "key": "dc20e586f6",
+      "title": "19 of 52 Singaporeans detained in Guangxi over pyramid-selling activities released",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "invest"
+      ],
+      "countries": [
+        "singapore"
+      ],
+      "sensitive": false,
+      "heat": 2.08,
+      "latest": "2027-01-01T12:50:00+00:00",
+      "refs": [
+        {
+          "source": "The Straits Times",
+          "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQQ0NKRkc5a0dENU1zT2pDNlA1WG56ZzBkMmdzTHFQdWtoU3FzRHp5Q1lIcl94Wkx2eDJvZDZzaW9ZVUNuQVVaYXlNdjJRUTZRaEhKdVVSTnhSd2o4aWxsZkFNaTBieDFsS2ZzYlFRYzdZVl9FVXliZDRWeWtKR25ESmF4ZFhPUEJObUJ4NDU4VWx3Mm44NXY3Q3hzUWdoZHlKVmNfamtiUE1vbWxGRkZ1bWF3YWpCWEZEY21jeXpR?oc=5",
+          "title": "19 of 52 Singaporeans detained in Guangxi over pyramid-selling activities released",
+          "origin": "news",
+          "summary": ""
         }
       ],
       "media": [],
@@ -2251,7 +2741,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 2.35,
+      "heat": 2.02,
       "latest": "2027-01-01T12:00:21+00:00",
       "refs": [
         {
@@ -2280,7 +2770,7 @@
         "thailand"
       ],
       "sensitive": false,
-      "heat": 2.35,
+      "heat": 2.02,
       "latest": "2027-01-01T12:00:00+00:00",
       "refs": [
         {
@@ -2294,286 +2784,99 @@
       "media": [],
       "official": false,
       "single": true
-    },
+    }
+  ],
+  "critical": [
     {
-      "key": "2b10467bfe",
-      "title": "Central Sulawesi flood death toll rises to five, 12 still missing",
+      "key": "bbb86e600b",
+      "title": "2 Malaysians confirmed dead in Nepal floods after DNA tests, families informed, says KL",
       "lang": "en",
       "outlets": 1,
       "growth": 0,
       "tips": 0,
       "topics": [
         "people"
-      ],
-      "countries": [
-        "indonesia"
-      ],
-      "sensitive": false,
-      "heat": 2.29,
-      "latest": "2027-01-01T11:15:54+00:00",
-      "refs": [
-        {
-          "source": "Antara",
-          "link": "https://en.antaranews.com/news/452343/central-sulawesi-flood-death-toll-rises-to-five-12-still-missing",
-          "title": "Central Sulawesi flood death toll rises to five, 12 still missing",
-          "origin": "news",
-          "summary": "Indonesia's National Search and Rescue Agency (Basarnas) reported that the death toll from a flash flood in Parigi ..."
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "916b9d020d",
-      "title": "New York’s AI safety law takes effect, requiring developers to report critical incidents within 72 hours",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 2.28,
-      "latest": "2027-01-01T11:10:12+00:00",
-      "refs": [
-        {
-          "source": "CNA Business",
-          "link": "https://www.channelnewsasia.com/business/new-yorks-ai-safety-law-takes-effect-requiring-developers-report-critical-incidents-within-72-hours-6745791",
-          "title": "New York’s AI safety law takes effect, requiring developers to report critical incidents within 72 hours",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "57ea1b58d9",
-      "title": "Indonesia deploys 188 personnel after Central Sulawesi flash flood",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "people"
-      ],
-      "countries": [
-        "indonesia"
-      ],
-      "sensitive": false,
-      "heat": 2.27,
-      "latest": "2027-01-01T11:06:07+00:00",
-      "refs": [
-        {
-          "source": "Antara",
-          "link": "https://en.antaranews.com/news/452339/indonesia-deploys-188-personnel-after-central-sulawesi-flash-flood",
-          "title": "Indonesia deploys 188 personnel after Central Sulawesi flash flood",
-          "origin": "news",
-          "summary": "Indonesian authorities have deployed around 188 personnel from various institutions to conduct search and rescue ..."
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "8ef74f5a79",
-      "title": "BYD sells 4.6 million vehicles in 2026 as growth stays flat",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 2.16,
-      "latest": "2027-01-01T09:47:48+00:00",
-      "refs": [
-        {
-          "source": "CNA Business",
-          "link": "https://www.channelnewsasia.com/business/byd-sells-46-million-vehicles-in-2026-growth-stays-flat-6745746",
-          "title": "BYD sells 4.6 million vehicles in 2026 as growth stays flat",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "0c6a9ac6ea",
-      "title": "Tourism Malaysia wants more tourists to know Senai, Johor under VM2027",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "travel"
       ],
       "countries": [
         "malaysia"
       ],
       "sensitive": false,
-      "heat": 2.12,
-      "latest": "2027-01-01T09:15:00+00:00",
+      "heat": 3.88,
+      "latest": "2027-01-02T10:19:00+00:00",
       "refs": [
         {
-          "source": "The Star",
-          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPbGJ5aDltcThnM3ptanlWVDJzdEt2N21rLXB2VG9ndlZkaUppZzBvQndmY3l1bjlLUzdYRXIwclR1cEVkVkd2OU1fcE5JXzJ6eFNWRjJHb0QwVklwM3dDVGFPQkxkQlZsRFZtZHR5T1hTZktyNGtiUWZSdTkzb1JYbDFVam9lQUVHSEtxdFFDUVFpeHVESEdJUGtGOEIyQjFmaVJJb1RBN2Vob2xzNkY1QlNSS2JWbkZfZHl3?oc=5",
-          "title": "Tourism Malaysia wants more tourists to know Senai, Johor under VM2027",
+          "source": "Straits Times – Asia",
+          "link": "https://www.straitstimes.com/asia/se-asia/2-malaysians-confirmed-dead-in-nepal-floods-after-dna-tests-families-informed-says-kl",
+          "title": "2 Malaysians confirmed dead in Nepal floods after DNA tests, families informed, says KL",
           "origin": "news",
-          "summary": ""
+          "summary": "They had previously been reported as uncontactable following floods and landslides in Nepal and China."
         }
       ],
       "media": [],
       "official": false,
-      "single": true
+      "single": true,
+      "critical": true
     },
     {
-      "key": "0727b7a2be",
-      "title": "AutoFlight’s 2-Ton-Class eVTOL Sets New World Range Record with 905.6 km Flight",
+      "key": "d2c1e896e3",
+      "title": "Police expand search for 14 missing after Sulawesi floods",
       "lang": "en",
       "outlets": 1,
       "growth": 0,
       "tips": 0,
       "topics": [
-        "travel"
+        "people"
       ],
-      "countries": [],
+      "countries": [
+        "indonesia"
+      ],
       "sensitive": false,
-      "heat": 2.11,
-      "latest": "2027-01-01T09:06:00+00:00",
-      "refs": [
-        {
-          "source": "Laotian Times",
-          "link": "https://laotiantimes.com/2027/01/01/autoflights-2-ton-class-evtol-sets-new-world-range-record-with-905-6-km-flight/",
-          "title": "AutoFlight’s 2-Ton-Class eVTOL Sets New World Range Record with 905.6 km Flight",
-          "origin": "news",
-          "summary": "World Record: Completed a continuous 905.6 km flight in 4 hours and 27 minutes, at an average airspeed of 206 km/h. Hybrid Technology: Powered by an aviation-grade range extender and a high-power hybrid battery system specially developed by CATL for the aircraft. Expanding Possibilities: Demonstrate"
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "105cd47bb8",
-      "title": "Before Angkor, there was Isanapura: Sambor Prei Kuk bears witness to an ancient capital",
-      "lang": "en",
-      "outlets": 1,
-      "growth": -1,
-      "tips": 0,
-      "topics": [
-        "travel"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 2.06,
-      "latest": "2027-01-01T08:29:00+00:00",
-      "refs": [
-        {
-          "source": "The Star",
-          "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPY0pjNTRZNHp2VW9iRDBGQ3locVBfZmxpbXRwV3ljQV9IYVRERVhlTk9ycEt6QVdfX3dMLXNmTWczSXhmNUNiSnJrZzN0U1NReWtpRlhaUWhzcEp0ejRrdHk3OV9HX2pUWjNGSF9pdG45Mm1lTGJwX1FPZVRaR3lhejUtbU93eUpXOFNXUGRkNV91M25PeE5VXy1pc3MzNEpscXRYVnBYZFlLb3EtZkp2U2g3M085dXNWN1BfblN2QkREM2p5RjVYdm52aDVOQ2FYNUd0MnRVQWtNOGJqU090cEpn?oc=5",
-          "title": "Before Angkor, there was Isanapura: Sambor Prei Kuk bears witness to an ancient capital",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "6a62db5702",
-      "title": "Police identify Kelantan housing project linked to suspected gold investment scam",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "invest",
-        "useful"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 2.05,
-      "latest": "2027-01-01T08:27:00+00:00",
-      "refs": [
-        {
-          "source": "The Star",
-          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOWi1RZWVhQmxoNVFqWlRIU0c3TFd6NG5DenRMNV9qZHdrdi1rU0JUV3lsZC1iSXRJZWo4V0ktbG4tUUhOSzZNRTBHNm1WQVFnbFl2MVczVkJwdjBxTWIxSURsQVBrOTUxUlRGcUk0Q01oM0NFdmhuTlp4SzVqZDlRdmF5eE9kOXF2UFpYUFVjNnppM0lkVm9wbE1KeWdrX2VKYUg1QUtPLUVzVXpSRThVLVVRNFZoVVBlUGc0RnVYS0NWOUY4M0xsZ3hjbw?oc=5",
-          "title": "Police identify Kelantan housing project linked to suspected gold investment scam",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "5e08cad6b6",
-      "title": "CNA938 Rewind - Market Watch (01/10): Asian markets traded mixed; Tech led gains #SGToday",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 2.04,
-      "latest": "2027-01-01T08:20:57+00:00",
-      "refs": [
-        {
-          "source": "CNA",
-          "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPY21pcEdPSGpLMjJYUTBuU2stNmRUVF9qNWdyb3Z0WnN2TC1WUG5YNDFNa2Yyc0xhRmtMRGhtTzRqdE0wNnNjaG1rUWQ0YlVveEYwcWZPdGFiNnZWT1NDdUhTMGNNSEVJd0lpZl9IZ0lNVHVvTDhMcGpiVnc1eFRMTHBjS0dTOTBpbWsyX1NNRFZLaVo4cVVQdENNcFJzMGNyY3Y1cV9PYVBmUjV2bzlVZUNwZmhvWlhFUXJUeUVoa2kyMHR0TkVKNzdkdjRKTE9LYTlWTlAyeW1rWWpyWDZ0aEF6WURlVm82S1JUa1c2Y3kxUEc1?oc=5",
-          "title": "CNA938 Rewind - Market Watch (01/10): Asian markets traded mixed; Tech led gains #SGToday",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true
-    },
-    {
-      "key": "1b3615d9c3",
-      "title": "Public transport users reach 16.86 million during Christmas holidays",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "travel"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 2.01,
-      "latest": "2027-01-01T07:58:22+00:00",
+      "heat": 3.71,
+      "latest": "2027-01-02T08:20:06+00:00",
       "refs": [
         {
           "source": "Antara",
-          "link": "https://en.antaranews.com/news/452319/public-transport-users-reach-1686-million-during-christmas-holidays",
-          "title": "Public transport users reach 16.86 million during Christmas holidays",
+          "link": "https://en.antaranews.com/news/452471/police-expand-search-for-14-missing-after-sulawesi-floods",
+          "title": "Police expand search for 14 missing after Sulawesi floods",
           "origin": "news",
-          "summary": "The Ministry of Transportation recorded 16,865,512 people using public transport between December 18 and 30, 2026, or ..."
+          "summary": "Central Sulawesi police have expanded the search for residents missing after flash floods struck Palasa Subdistrict in ..."
         }
       ],
       "media": [],
       "official": false,
-      "single": true
-    }
-  ],
-  "critical": [
+      "single": true,
+      "critical": true
+    },
+    {
+      "key": "6f6aab5c91",
+      "title": "Food aid reaches flood-hit Parigi Moutong: Bulog",
+      "lang": "en",
+      "outlets": 1,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "people"
+      ],
+      "countries": [
+        "indonesia"
+      ],
+      "sensitive": false,
+      "heat": 3.7,
+      "latest": "2027-01-02T08:14:31+00:00",
+      "refs": [
+        {
+          "source": "Antara",
+          "link": "https://en.antaranews.com/news/452459/food-aid-reaches-flood-hit-parigi-moutong-bulog",
+          "title": "Food aid reaches flood-hit Parigi Moutong: Bulog",
+          "origin": "news",
+          "summary": "Government food aid has reached flash flood-hit Parigi Moutong District in Central Sulawesi, where floods killed four ..."
+        }
+      ],
+      "media": [],
+      "official": false,
+      "single": true,
+      "critical": true
+    },
     {
       "key": "bea0a300a6",
       "title": "KLIA issues Middle East travel advisory",
@@ -2586,7 +2889,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 3.81,
+      "heat": 3.47,
       "latest": "2027-01-02T05:30:42+00:00",
       "refs": [
         {
@@ -2601,104 +2904,15 @@
       "official": false,
       "single": true,
       "critical": true
-    },
-    {
-      "key": "2b10467bfe",
-      "title": "Central Sulawesi flood death toll rises to five, 12 still missing",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "people"
-      ],
-      "countries": [
-        "indonesia"
-      ],
-      "sensitive": false,
-      "heat": 2.29,
-      "latest": "2027-01-01T11:15:54+00:00",
-      "refs": [
-        {
-          "source": "Antara",
-          "link": "https://en.antaranews.com/news/452343/central-sulawesi-flood-death-toll-rises-to-five-12-still-missing",
-          "title": "Central Sulawesi flood death toll rises to five, 12 still missing",
-          "origin": "news",
-          "summary": "Indonesia's National Search and Rescue Agency (Basarnas) reported that the death toll from a flash flood in Parigi ..."
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true,
-      "critical": true
-    },
-    {
-      "key": "57ea1b58d9",
-      "title": "Indonesia deploys 188 personnel after Central Sulawesi flash flood",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "people"
-      ],
-      "countries": [
-        "indonesia"
-      ],
-      "sensitive": false,
-      "heat": 2.27,
-      "latest": "2027-01-01T11:06:07+00:00",
-      "refs": [
-        {
-          "source": "Antara",
-          "link": "https://en.antaranews.com/news/452339/indonesia-deploys-188-personnel-after-central-sulawesi-flash-flood",
-          "title": "Indonesia deploys 188 personnel after Central Sulawesi flash flood",
-          "origin": "news",
-          "summary": "Indonesian authorities have deployed around 188 personnel from various institutions to conduct search and rescue ..."
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true,
-      "critical": true
-    },
-    {
-      "key": "6a62db5702",
-      "title": "Police identify Kelantan housing project linked to suspected gold investment scam",
-      "lang": "en",
-      "outlets": 1,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "invest",
-        "useful"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 2.05,
-      "latest": "2027-01-01T08:27:00+00:00",
-      "refs": [
-        {
-          "source": "The Star",
-          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOWi1RZWVhQmxoNVFqWlRIU0c3TFd6NG5DenRMNV9qZHdrdi1rU0JUV3lsZC1iSXRJZWo4V0ktbG4tUUhOSzZNRTBHNm1WQVFnbFl2MVczVkJwdjBxTWIxSURsQVBrOTUxUlRGcUk0Q01oM0NFdmhuTlp4SzVqZDlRdmF5eE9kOXF2UFpYUFVjNnppM0lkVm9wbE1KeWdrX2VKYUg1QUtPLUVzVXpSRThVLVVRNFZoVVBlUGc0RnVYS0NWOUY4M0xsZ3hjbw?oc=5",
-          "title": "Police identify Kelantan housing project linked to suspected gold investment scam",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false,
-      "single": true,
-      "critical": true
     }
   ],
   "all": [
     {
       "key": "3e47fd696e",
-      "outlets": 9
+      "outlets": 8
     },
     {
-      "key": "323d5d9fc7",
+      "key": "6b19034285",
       "outlets": 4
     },
     {
@@ -2710,31 +2924,31 @@
       "outlets": 2
     },
     {
-      "key": "bccd8cbf45",
+      "key": "069e871dd8",
       "outlets": 3
     },
     {
-      "key": "3c835816f3",
+      "key": "7017463e5c",
       "outlets": 2
     },
     {
-      "key": "ff617c66c1",
-      "outlets": 3
+      "key": "767bec1702",
+      "outlets": 2
+    },
+    {
+      "key": "fe2b463253",
+      "outlets": 2
+    },
+    {
+      "key": "9daf506c22",
+      "outlets": 2
     },
     {
       "key": "0b57a9c1ac",
       "outlets": 3
     },
     {
-      "key": "fb0813953d",
-      "outlets": 3
-    },
-    {
-      "key": "6673711339",
-      "outlets": 2
-    },
-    {
-      "key": "d30e406fdf",
+      "key": "5b75104e09",
       "outlets": 2
     },
     {
@@ -2754,27 +2968,11 @@
       "outlets": 2
     },
     {
-      "key": "6f3d393b33",
-      "outlets": 2
-    },
-    {
-      "key": "4fe4396d42",
-      "outlets": 2
-    },
-    {
-      "key": "54bd6d7e9f",
-      "outlets": 2
-    },
-    {
-      "key": "1ad236d048",
+      "key": "ff617c66c1",
       "outlets": 2
     },
     {
       "key": "ac8c9bc925",
-      "outlets": 2
-    },
-    {
-      "key": "50d0d32777",
       "outlets": 2
     },
     {
@@ -2795,14 +2993,6 @@
     },
     {
       "key": "e82637ad19",
-      "outlets": 2
-    },
-    {
-      "key": "175660e0dd",
-      "outlets": 2
-    },
-    {
-      "key": "fceb64505a",
       "outlets": 2
     },
     {
@@ -2830,15 +3020,11 @@
       "outlets": 2
     },
     {
+      "key": "fb0813953d",
+      "outlets": 2
+    },
+    {
       "key": "5be7e9f65e",
-      "outlets": 2
-    },
-    {
-      "key": "e9d4a76411",
-      "outlets": 2
-    },
-    {
-      "key": "f4de3cd652",
       "outlets": 2
     }
   ],
@@ -2847,8 +3033,8 @@
       "key": "3e47fd696e",
       "title": "DA raises tariff on imported rice to 20%",
       "lang": "en",
-      "outlets": 9,
-      "growth": 0,
+      "outlets": 8,
+      "growth": -1,
       "tips": 0,
       "topics": [
         "economy",
@@ -2858,7 +3044,7 @@
         "philippines"
       ],
       "sensitive": false,
-      "heat": 19.53,
+      "heat": 17.19,
       "latest": "2027-01-02T02:09:00+00:00",
       "refs": [
         {
@@ -2893,13 +3079,6 @@
           "source": "Philstar.com",
           "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQZFE1ejRwdTh2bGVJRzAxS3A2cHhyRnRYZVN6b0EwN3oyRkpfZXlLUmY4Ty1CUWE4R2ZDcDNzdEFtOTJZbFBIQWRlZlFJWXdocmtwWWxCUUIwOV9jU1JVczVibTZrT1BvalFYM2ZmR3ZuN3lMOUJxVnBRMG5jUXRWUDFid0VKYTRTczNrNERKdGNrMmJTV1BJ0gGeAUFVX3lxTE1yamM1QlZ6QW1WOExQR3g3bkZxcnNtdkhSRXdoeGxkZm1YWUpsb19ORlFLZVR1WXhHeFkzelRzckpLUEd1WjBONXlPVC1ud1huY2lBSHVpeXE0dXYyLV9GYVdjRzhHWWNIZ1hGc1RQcjFIejE1cElxM01wdlJFdVkyUUh4SDZrZDl0R1EzUlN0aWc4bmc4RHF5SENnQk9n?oc=5",
           "title": "DA slaps additional tariff on rice imports",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "Facebook",
-          "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNT0w3T1djN3lGY1VBY0U5X05QLVJoaHo4Vzl3cnM5OHA3QmdsdFJhSkk2cUk5c1lMWGtRSTRYbVYzRUU2QXVaUlBidzF3cnUyUFB3MERzQnpuVFFuTmQ2UUQ2T3QxMmpybWcwanZlVjRkUzRRWWVaTHhsOXIzY1dKVXc5UG5wZFNGYU1pNWZnOUg5T25Ld3dFaGRucGg5dUZNRTVyTW1YZGVKN2tmTFQ5MFdQVm1HVkg4WDlUNmlrTS12M3NpaGtvNThNNlRaTUlzQTM5Tg?oc=5",
-          "title": "The Department of Agriculture (DA) on Friday raised the tariff on imported milled rice to 20% from 15% under Department Order 36, a policy that could be in effect for at least four years.",
           "origin": "news",
           "summary": ""
         },
@@ -2950,8 +3129,8 @@
       "official": false
     },
     {
-      "key": "323d5d9fc7",
-      "title": "ChatGPT Helped Chinese Man Flee $15,000 Cambodia Scam Sale",
+      "key": "6b19034285",
+      "title": "Facing sale for $15,000, a man trapped in a Cambodian scam compound turned to ChatGPT",
       "lang": "en",
       "outlets": 4,
       "growth": 0,
@@ -2963,9 +3142,16 @@
         "cambodia"
       ],
       "sensitive": false,
-      "heat": 10.51,
-      "latest": "2027-01-02T01:58:04+00:00",
+      "heat": 10.63,
+      "latest": "2027-01-02T07:20:22+00:00",
       "refs": [
+        {
+          "source": "Arageek",
+          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQQ1JIWmNEcG5wUXBzZC1pWWJuNDNKMnNBS3ZoRFc4Y08tbkkydEpSdGRmT29aTXg4Q1hpVkhucnZDc2pudDFpUFNGSUp6MXNYbEVmckhxQkZzUDVrSjRqRWJfT2tya3U5MHNEVlkteEtxcVUwZ3VWalhfR3UtRnkzeVoxYmtYTGtfLXQ4ZXI5cFZOWDI2UnhNQWlRUWdVS3ppR2tZNVVMZndON1V4bEE?oc=5",
+          "title": "Facing sale for $15,000, a man trapped in a Cambodian scam compound turned to ChatGPT",
+          "origin": "news",
+          "summary": ""
+        },
         {
           "source": "AI Weekly",
           "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOSkl4NXVRWHJielBNMXJpbmxqcDJRRGMtOHRSUGxMSS1TRC1OSFdvY1lyTjFhVXU5c05OanNQMzBLY2IwT09DUGJuN0pyOU9vUERqcFdCMUlod1JHM3k2bjhkNHlOTk9qbFB6Zi1DdXpFLXREUzQzXzJLOTBtZDZQQjRwWEVITUU5clNr?oc=5",
@@ -2984,13 +3170,6 @@
           "source": "Gadget Review",
           "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNRnVlaUMyaEdralpwcXRUTmpjWkZwRDNrMlBzUnJKbGRvenVnMzVGQ1lHdE9lX3lSMXo2bzRDNXJkaHpsOW9idlJKWFB4MVRzMmszTGVCTTVWeVktanZBOTRWNnRFeUtSSFMtclNqTlZEcTE0ZkdLZlA3SWxOV1dNTlprWVZyOV9ENzdGMjR3ajZZTWM2SGdUUGU0SzM?oc=5",
           "title": "Trapped in a Cambodian Scam Compound, He Turned to ChatGPT to Escape",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "PBS",
-          "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1hRTJOdnJMMTFyZ0F5NXFTSVBfUTRIT3lKTnFjS0tDWUpvV3lkeC1NVk1VODRwMHcxWmhnWXFPaG9XaWZHTDdpRnpQVGpjYjZPRklKVUpjdkJlbjI0b254VjdobmFOeWd3Uk5jYkc5YVJFeVQ3WjVIZ1E0Zi1HTWs?oc=5",
-          "title": "Trapped in a Scam Compound in Cambodia, He Could Think of Only One Place To Go for Help: ChatGPT",
           "origin": "news",
           "summary": ""
         }
@@ -3012,7 +3191,7 @@
         "malaysia"
       ],
       "sensitive": false,
-      "heat": 9.68,
+      "heat": 9.34,
       "latest": "2027-01-02T03:56:04+00:00",
       "refs": [
         {
@@ -3069,7 +3248,7 @@
         "asean"
       ],
       "sensitive": false,
-      "heat": 8.82,
+      "heat": 8.49,
       "latest": "2027-01-02T05:42:37+00:00",
       "refs": [
         {
@@ -3091,40 +3270,134 @@
       "official": false
     },
     {
-      "key": "bccd8cbf45",
-      "title": "Gyeongju Official and Interpreter Freed After Detention in Cambodia",
+      "key": "069e871dd8",
+      "title": "The outlook for the Singapore economy | ST-BT Budget 2020 Roundtable (Highlights)",
       "lang": "en",
       "outlets": 3,
-      "growth": 1,
+      "growth": 0,
       "tips": 0,
       "topics": [
+        "economy",
+        "invest"
+      ],
+      "countries": [
+        "singapore"
+      ],
+      "sensitive": false,
+      "heat": 7.8,
+      "latest": "2027-01-02T09:25:21+00:00",
+      "refs": [
+        {
+          "source": "The Straits Times",
+          "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9FTm5lalZIVUkwaTlNbEtkSlNJNHdEQXZ5azB0ZnpVM2tjbGJzUGRUQklRQUlYNlpEUm9tbVphbnJqYi05clh5Q2l1bzM3WEl5RjA4ZkRydUhEQ2RwMFE?oc=5",
+          "title": "The outlook for the Singapore economy | ST-BT Budget 2020 Roundtable (Highlights)",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "Business News This Week",
+          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOeGFuRklkSVV0eXluM0FHQ3daMlJsUXNTYVhaZkFXbUVEMXFfRTQyZE16UGE0SGh3anB5TGdJek5seS1renFWUW1MaVNlQ0RyUFpRMS0wQVI4Nk1ib05lcHdIeWc5ZEplNjdDVXVyQ2NxYkNnNllxdUtTNVVmeUdjWW5XRURrUXF3M09NQml4RWhibnkzSk93Q3VUNTNUZzN4dFQ0RXlaMGZaTVFtc0lLTW94MWNmRVhiMUxoT2ZWX2M2WGpnUXBNUlFzdW4?oc=5",
+          "title": "Singapore Economic Outlook 2027",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "Borneo Bulletin",
+          "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBwUVVPQWpINXRsWnlQMGhGYXJWNk8tdklMR0JQZFpJNmZWbWluc2FtZU1iQ00tbEg2dVlGbnkwZFV1VWJuc2dxWUwwQ1JZcTVpanNEZjZWUElZLVZIU2N0cFBNcGVIbFpDV01kVUNFVHZOZw?oc=5",
+          "title": "Economic outlook remains positive",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "The Straits Times",
+          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNSTlqMkppam12Y0RrVWJNdnNnV2R6WkZ4Y3BMb0dXWG1LeUFtWF91cUhZZjJTUWF5MlBiSzFmVmFmNThMTzBhbTMxa2hlbExURUJiNjg2WURCeUY4NlNJckpkelFEckJzY3U3azNXU01QUkpUR0g4SmRxRFJpUU9TYjR2QlNQZTh4eG1lbXFyZUZpRVY1YkcxOExHcGlRZ1BEdm03LWFNbVlpWlRYLXc?oc=5",
+          "title": "Why Singapore’s upbeat 2027 hiring outlook feels like a mirage to workers",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "Borneo Bulletin",
+          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE8yUm1TS1p4OTBYV1hYTmxCcl9DRC1WWVJMaTZSSXNFUE5TV1lNWURrZTFMa3FVYkwta3FrZU00UlFGSXA3bWsxYWNXNTJBa2RJMnFtNzhTR1J6R3hnZmtjZmlyREVzTFp3Q1E?oc=5",
+          "title": "Economic outlook remains positive",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false
+    },
+    {
+      "key": "7017463e5c",
+      "title": "ក្រសួងការងារ៖ ខេត្តតាកែវមានឱកាសការងារជាង ៨ពាន់កន្លែង កំពុងរង់ចាំអតីតពលករត្រឡប់មកពីថៃ និងអ្នកកំពុងស្វែងរកការងារធ្វើ",
+      "lang": "km",
+      "outlets": 2,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "useful"
+      ],
+      "countries": [
+        "cambodia",
+        "thailand"
+      ],
+      "sensitive": false,
+      "heat": 6.88,
+      "latest": "2027-01-02T10:23:24+00:00",
+      "refs": [
+        {
+          "source": "CNC",
+          "link": "https://t.me/cnc_hotnews/132352",
+          "title": "ក្រសួងការងារ៖ ខេត្តតាកែវមានឱកាសការងារជាង ៨ពាន់កន្លែង កំពុងរង់ចាំអតីតពលករត្រឡប់មកពីថៃ និងអ្នកកំពុងស្វែងរកការងារធ្វើ",
+          "origin": "telegram",
+          "summary": ""
+        },
+        {
+          "source": "Kampuchea Thmey",
+          "link": "https://www.kampucheathmey.com/local-news/1237415",
+          "title": "ខេត្តចំនួន៤ នៅភូមិភាគឦសាន្ត មានឱកាសការងារជាង៥ពាន់កន្លែង សម្រាប់អតីតពលករត្រឡប់ពីថៃ និងអ្នកស្វែងរកការងារ",
+          "origin": "news",
+          "summary": "ខេត្តទាំង៤ រួមមាន ខេត្តក្រចេះ ស្ទឹងត្រែង រតនគិរី និងមណ្ឌលគិរី មានឱកាសការងារសរុបចំនួន ៥,៦២៥ កន្លែង ក្នុងវិស័យឧស្សាហកម្ម កសិកម្ម និងសេវាកម្ម។ \n The post ខេត្តចំនួន៤ នៅភូមិភាគឦសាន្ត មានឱកាសការងារជាង៥ពាន់កន្លែង សម្រាប់អតីតពលករត្រឡប់ពីថៃ និងអ្នកស្វែងរកការងារ appeared first on Kampuchea Thmey Daily ."
+        }
+      ],
+      "media": [
+        {
+          "type": "photo",
+          "link": "https://t.me/cnc_hotnews/132352",
+          "source": "CNC",
+          "published": "2027-01-02T10:23:24+00:00"
+        }
+      ],
+      "official": false
+    },
+    {
+      "key": "767bec1702",
+      "title": "Cambodia looks to finalise draft press law in 2027; claims threats against journalists declining",
+      "lang": "en",
+      "outlets": 2,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "travel",
         "economy"
       ],
       "countries": [
         "cambodia"
       ],
       "sensitive": false,
-      "heat": 8.5,
-      "latest": "2026-12-31T12:34:11+00:00",
+      "heat": 6.73,
+      "latest": "2027-01-02T08:35:00+00:00",
       "refs": [
         {
-          "source": "국민일보",
-          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE0tU1BfZDJRSVBWenF0UDdlXzlXRnhWQUUydWNMR1dYamEtQXJKVVVOYXVoWWJyLU5OOHJvRFZ5dERWb0tLS0dXOWlheVJoZHR0S3RNNDZ3QWhyTDhF?oc=5",
-          "title": "Gyeongju Official and Interpreter Freed After Detention in Cambodia",
+          "source": "The Star",
+          "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNcy01SlJqM1RTQU1Nd240WlphaEZDLVU4NFQ1Zmd1cHI1cHBVMkMzSlBFV3dIZzMta2Z3bFMxcWRzdTMzNEhfYWliOU5UbkJNbVNkYnRPTkYySG9EZzhULWU4c29ZVVZydUtDQWdzb1pFZW5RZVY1UjQ3aE5rT1dMcF9Rc2VsMHRJR1M1VjJuckVpVmIwdzFycW4xNG9iaERxeFJyaGpkd09pTTJnWHRlTFJVbFdldzZkb3hObUlnb3IzVGxUSnhMY1NMSGY4eThwN0FQUm9iQ04tcUZDVVBDNG9HekJJVlJNbUJnRzg2QQ?oc=5",
+          "title": "Cambodia looks to finalise draft press law in 2027; claims threats against journalists declining",
           "origin": "news",
           "summary": ""
         },
         {
-          "source": "news.sbs.co.kr",
-          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5sNUJ5Ym5fQW5QWFp1ajdzd0VnblEwalo5a3Bubmd5THhFb1U0bUpCTkF1OEdSWGdBNXN0WVFVRUtndXMySnYzek16U1llSmhPMkdRYXEzbnFiRlVSbEF1MFZseDA4dw?oc=5",
-          "title": "2 South Koreans, Including Gyeongju City Official, Released After 18 Days in Detention in Cambodia",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "Seoul Economic Daily",
-          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQ3ZCN2dLZGRDWjlueVFzTVJJa2NiaDIxOUVmVXJndU5hYnJtUXQ5UWpQZWx4dnNxc2U1bjM1WmR2dGN0ZDdKZ01xTmVodFRzTEh1T3VkVXNyQ3FJQk1Sak1nRWZTV3RwWUw5RTRrWllTVUdhNHY0Ni10WmlJY3NuMnI4eFlGdkw1cGNkZldhQjR1dUxjZXZkRGEyVXlsWnhtMUE?oc=5",
-          "title": "Gyeongju Official Detained in Cambodia Freed After 18 Days",
+          "source": "Phnom Penh Post",
+          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPZjhadUZ6THBxa1ZlTzVkYjItdW16SlRybUFmTlFMR0c4dGRNeHNXR3otem5MakxBNUwxMUp1ZmZfckJOSktlS0c0TTREM3VxazJhQUM1ZFVFY19odUg3U05MRHMtMXQ4bi1tVGdUVGVNN0w0Q1JPVldqZ0l2azNCQ1JyYkszMzkwLTRHNHRERzFneWpjRS1JNGNoT1BQTDRCenIyR2NxZk1jQ3B3aFNtOTc4ZmNXaGVGTkQzQzE1cFplODFxd3VCNjZzUQ?oc=5",
+          "title": "Cambodia looks to finalise draft press law in 2027; claims threats against journalists declining",
           "origin": "news",
           "summary": ""
         }
@@ -3133,74 +3406,83 @@
       "official": false
     },
     {
-      "key": "3c835816f3",
-      "title": "Noida Airport Eyes Middle East and Southeast Asia for International Flights",
-      "lang": "en",
+      "key": "fe2b463253",
+      "title": "២ឆ្នាំ! ក្រសួងបរិស្ថានទប់ស្កាត់សំណល់រាវកខ្វក់ជិត៤៧លានម៉ែត្រគូបចេញពីរោងចក្រសហគ្រាសនៅទូទាំងប្រទេស",
+      "lang": "km",
       "outlets": 2,
-      "growth": -1,
-      "tips": 0,
-      "topics": [
-        "economy",
-        "travel"
-      ],
-      "countries": [
-        "asean"
-      ],
-      "sensitive": false,
-      "heat": 7.0,
-      "latest": "2026-12-31T14:24:01+00:00",
-      "refs": [
-        {
-          "source": "The 420.in",
-          "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9JbndLWkhPMGFtN3hJVXktZmZUOXZfRjNXOXIyaXBWay1JbllscV9YUEFtRndPQUNFVzUwRk1FTVRQdFJBOEhoT2RudEc3S0RCaVNlb1djLXVMSmNNRl9TVkJwS3haM0ZmejVQZFBxakpXd0R4TFFJcjVzUmk?oc=5",
-          "title": "Noida Airport Eyes Middle East and Southeast Asia for International Flights",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "Aviation A2Z",
-          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQMUNVS2VFb205bmNQZmR2ZFY4MFVSWFpvNXNPU2J4cTR4NU5rY3JQX3NVbzJqUUpoalV4Z2tURHluNzExZDdvZE1qSkR6QkstbGIzc2IxdHRqODRZN2s3c0d6Y1lEcGZUbnpRbEZtMXhXVVZ2UXFZVXhUWU9kb0drT0VwOEZmSUdqQVdDbGNiWmVlLUNLNENaU1lFOHJQOWM?oc=5",
-          "title": "Noida Airport Eyes Overseas Airlines for 2027 Launch, Middle East and Southeast Asia in Focus",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false
-    },
-    {
-      "key": "ff617c66c1",
-      "title": "CT Group breaks ground on VND 2,109 billion digital technology complex in Mekong Delta, aiming to gather 5,000 engineers",
-      "lang": "en",
-      "outlets": 3,
       "growth": 0,
       "tips": 0,
       "topics": [
+        "economy",
+        "invest",
         "people"
       ],
-      "countries": [],
+      "countries": [
+        "cambodia"
+      ],
       "sensitive": false,
-      "heat": 6.64,
-      "latest": "2027-01-01T15:30:00+00:00",
+      "heat": 6.69,
+      "latest": "2027-01-02T08:09:05+00:00",
       "refs": [
         {
-          "source": "index.vn",
-          "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQTmxEVzdUZkxHeVdQdnJfOFduTWNfdzhsNWdFMnlDQjRqdXlzRjh4Qkx1UWRhcE9BU0Q5Ry1oaFVpYVpEdnZjQy1hcVU5Y3hweENCU3BjQkViWFlWTTVMY0FEUzg3c0VsV3FJalBtSkREbjdPeWVJWmV5Rmd5dklxb1NxZ0tzem5tb0lLQ0hBX3FqMWJPME41SjI2SXhqa0VocjU2VWczU1pCWHM3ZWZidjUxeWE4R0N6dkpJa0dnbXVxZTFLQkVRbnJhRGJMUV95d2ljSktqMXViQQ?oc=5",
-          "title": "CT Group breaks ground on VND 2,109 billion digital technology complex in Mekong Delta, aiming to gather 5,000 engineers",
+          "source": "Vayo FM",
+          "link": "https://t.me/vayofm/68003",
+          "title": "២ឆ្នាំ! ក្រសួងបរិស្ថានទប់ស្កាត់សំណល់រាវកខ្វក់ជិត៤៧លានម៉ែត្រគូបចេញពីរោងចក្រសហគ្រាសនៅទូទាំងប្រទេស",
+          "origin": "telegram",
+          "summary": "សំណល់រាវកខ្វក់ចេញពីរោងចក្រ និងសហគ្រាសនានា សរុបចំនួន ៤៦ ៦០៩ ៩៤២ ម៉ែត្រគូប (ជិត ៤៧លានម៉ែត្រគូប) ត្រូវបានក្រសួងបរិស្ថានទប់ស្កាត់មិនឱ្យហូរចូលទៅបំពុលតំបន់ទឹកសាធារណៈ និងបរិស្ថាន ក្នុងរយៈពេល២ឆ្នាំ។ តាមក្រសួងបរិស្ថាន គ្រាន់តែក្នុងរយៈពេល១២ខែពេញនៃឆ្នាំ២០២៦ បរិមាណសំណល់រាវដែលបានសម្អាត និងគ្រប់គ្រងបានមានចំនួនសរុ"
+        },
+        {
+          "source": "Thmey Thmey",
+          "link": "https://t.me/thmeythmeymedia/97305",
+          "title": "សំណល់រាវកខ្វក់ជិត៤៧លានម៉ែត្រគូប ត្រូវបានទប់ស្កាត់មិនឱ្យបំពុលប្រភពទឹក និងបរិស្ថាន ក្នុង២ឆ្នាំនេះ",
+          "origin": "telegram",
+          "summary": "@thmeythmeymedia"
+        }
+      ],
+      "media": [
+        {
+          "type": "photo",
+          "link": "https://t.me/vayofm/68003",
+          "source": "Vayo FM",
+          "published": "2027-01-02T08:09:05+00:00"
+        },
+        {
+          "type": "photo",
+          "link": "https://t.me/thmeythmeymedia/97305",
+          "source": "Thmey Thmey",
+          "published": "2027-01-02T05:13:23+00:00"
+        }
+      ],
+      "official": false
+    },
+    {
+      "key": "9daf506c22",
+      "title": "Foreign arrivals to Cambodia's Angkor park slide 18.3 pct in 2026",
+      "lang": "en",
+      "outlets": 2,
+      "growth": 0,
+      "tips": 0,
+      "topics": [
+        "travel"
+      ],
+      "countries": [
+        "cambodia"
+      ],
+      "sensitive": false,
+      "heat": 6.61,
+      "latest": "2027-01-02T07:11:28+00:00",
+      "refs": [
+        {
+          "source": "Khaosod English",
+          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQVlRNcFNCczhSdHF3ZUJEYkVudVpLQVBhQVhVeUdkOGU5enNMTFRFUTF0bGVRQzRseVlYUUF0UTlkOGF2MnBjOW0yOEY5Mzloa3V6Y2NwMXRObjJtellQM3lVTm41cVNoUEEyNFJCdlZMaGlIaFIyNGNaNGRjTnF1R21SSXR0ZWdaazY0Nm92a0FDTXE3V0N6aHQ2LXpEMzZHaDNaT0hYWnVsX3ZtbTZsSTRuR0hmLUM5Z2fSAb8BQVVfeXFMTzVBNndteUdVQ1BKc0YweDlzTUY4RjRpTzU2bkJVTlgxU1lmaVVjckZSbmp1Vi1HN2ZpaTFYM2p4OUdxUVYzeE1vSTF6NUU0UlBhaHRlLTEyamdzc3YyWUZySjhiQTU2aHp5WlgyY2J0eWctVTJ2NTRCRy1pd2lSSDVkZHB2WDZ4X0dYZ2VPekJMZm9XV3pFdWhVa0tHMTZOd3RtQm9MRDJVUkRuWVRrNGU0aFdkM2NGY1g0eG1NcUk?oc=5",
+          "title": "Foreign arrivals to Cambodia's Angkor park slide 18.3 pct in 2026",
           "origin": "news",
           "summary": ""
         },
         {
-          "source": "The Manila Times",
-          "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOSGhfVjRVN3l6V3REQlEzUWlqOEw5QVk1Wm1VZWMwSVZEc0RsUGNHVWhtUERESkRuWmFTUWdDYzBiUWZWMWZzc2ZrR0cwemV3dFJlRHRjQWFZdE9OeEw2Z0dHbVV3Sm5CYi1pcjNNMTRWZ09MeHBqZEZhblFLZ0hkTEJnNEN5OTliRTZtQzFIME4ta0NxMHhjOXVsV2V3M0RibURZVEJuYWVOSFRvRUFFbnp0UFE2SERzam5GbFdmNGRtVm5lMk1KZTNPVmx3ZHRIYzdrbG1EU3l6NXcxdUZUbjBJQUJGbnBWbWN0WVNKVm8tdFFpN2NPLXZpb9IBgAJBVV95cUxPdVJQaGQ2NFdMTlB1bXlzQV9fRHBCMTZOSnl2ME9NWXVHRDB0bTZ0WHBhOHUtS0pOZHQ1SWFldkREci1nY2dkVXk3VzQxclBqQW1ITmx4REdDdnZDaUpZVk1XRmFndnl0QkxvMG56R19FN3pOX08xR056T1dwbGZaSWg3TVE5OG13SzZkUzM5V1FLZlBSeUxEVVl0V0VSbWtSNHBrTGVfRmNHQlFWSVhjd1FncWZpaE5jSVVOeG5YZlVlX2JnaVRudXlNNWVlTUg5Tjc1SnB6NDFUQWowMXg0c28tc2hRcjBKX2xYakdrb2VvNXQwQjM3ZWtRMGFpcWVs?oc=5",
-          "title": "The Mekong Delta’s Aspirations with the CT Group Hi-Tech Digital Technology Industrial Complex",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "Vietnam.vn",
-          "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQdVVQTnVSOWNFQ3FNbkVuc0hGTFZFZnQ3N0hBVkNDbTRUUEJXWnhxNFZGN1pkakl3SW1za2EtTVdQT1NaQ0VOOF9GTkY4M2FNd0J6Nm9MV0tMNU10bEtZUmZ2eGZiY1o4YnFVdzRXaVp4SExrWnEwTXlDSnBzTzdSUmpDUzVXQmxGTU5iNFVRc1pOMXRCOXh3anRiSVk4X1AyNG9hWTJSUlBjMFBGenR2SEw4VHJWUFE1TUZHNXZMTWJEVmc?oc=5",
-          "title": "The aspiration for advancement of the Mekong Delta from the CT Group Hi-Tech digital technology industrial complex.",
+          "source": "The Star",
+          "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNSnZmZklJQ0tXazhnT0c5UmNBeVNRTzZKeVlXQnNkNlRhOElFcFUyaHl0b2cySDlLV3k0OXpHS0l3Zy1LQXNEcUV0R0hFUkM4SG51NXoyNkx6MmhwbjlSaTBCNVdsYk1WcWJfNHdiNThYY1pjbDJnb3lVTmtkMUZSc01mdTBqRnhwcmE5T0FGcGhKQUZKdmFUTTBOUWFUZnM3aV96b0NIR1huSzFybVBrdjlfRDdEVEU4UHR3dkphaUZ2cmNzME0zOE9kZThxZms?oc=5",
+          "title": "Foreign arrivals to Cambodia's Angkor park slide 18.3 per cent in 2026",
           "origin": "news",
           "summary": ""
         }
@@ -3251,83 +3533,8 @@
       "official": false
     },
     {
-      "key": "fb0813953d",
-      "title": "Trump imposes 15pc import duty on refined copper from today",
-      "lang": "en",
-      "outlets": 3,
-      "growth": -2,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 6.0,
-      "latest": "2026-12-31T21:05:13+00:00",
-      "refs": [
-        {
-          "source": "Borneo Bulletin",
-          "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1MRlpoLS1CdkpaZjlzV25KOFB2UlI0TVFZQ0o0bGFKLUdyZ1NSZnBJcGZTOGNhenBVa194ZWZnYTZ0T2p3cDBxQVUzcEVLQnVJOG9nTXJzUXlsb05QLVE?oc=5",
-          "title": "Trump imposes 15pc import duty on refined copper from today",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "The Sun Malaysia",
-          "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5LaWI1b1l6UzZBOFF1SDJEZWJJbjNxU3VZSHl3NzNCYTRNYlR0dW1SeVhRX0U4UURLZ2lnaGF1Rm12STJ3anZrcDVLYVZaemxLcVF4eFphYmxrMnhBTC1OaGllejFzdThDRXQtQ3NEelFhNEw4X1JoNXVhejJ6Zw?oc=5",
-          "title": "Copper prices soar as Trump imposes new import tariff",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "CNA Business",
-          "link": "https://www.channelnewsasia.com/world/trump-15-cent-import-duty-refined-copper-jan-1-6744571",
-          "title": "Trump hits refined copper imports with 15% tariff",
-          "origin": "news",
-          "summary": "Global copper prices surged following US President Donald Trump's tariff announcement, raising concerns over tighter supplies and higher costs for manufacturers worldwide."
-        }
-      ],
-      "media": [],
-      "official": false
-    },
-    {
-      "key": "6673711339",
-      "title": "Malaysia’s KLIA advises passengers to check flight status amid Middle East airspace closures",
-      "lang": "en",
-      "outlets": 2,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "travel"
-      ],
-      "countries": [
-        "malaysia"
-      ],
-      "sensitive": false,
-      "heat": 5.91,
-      "latest": "2027-01-02T06:44:00+00:00",
-      "refs": [
-        {
-          "source": "Straits Times – Asia",
-          "link": "https://www.straitstimes.com/asia/se-asia/malaysias-klia-advises-passengers-to-check-flight-status-amid-middle-east-airspace-closures",
-          "title": "Malaysia’s KLIA advises passengers to check flight status amid Middle East airspace closures",
-          "origin": "news",
-          "summary": "Airspace closures in the region could affect flight operations and travel arrangements."
-        },
-        {
-          "source": "The Star",
-          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQRmxYSjVtU2RYbk9Rd0lObnZ1UXJMVFBPUUY0eXIzRXExQjFiOXUwdGxGNEZPLTU0OUwwSEZkZ2R0aWtINE5PTll6dThrc1hOZm5ncmZqR19CakpKUGRUM2VjeWI5Nk10WFpKTHIyLTZ3UFdGcDNMbVEyQzJuVVgtWnZ4VmVDWUhQQWVIMU1IOHVPTW5nMDhEajZrWnN0b3dtTnM5ajRuQnRoOTZPVzFwVHhUMVZzbVF5UldZRzFsdDI2U3JkSHFHa0Zpdw?oc=5",
-          "title": "KLIA advises passengers to check flight status amid Middle East airspace closures",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false
-    },
-    {
-      "key": "d30e406fdf",
-      "title": "Thailand warned of price competition as Vietnam-US trade deal advances",
+      "key": "5b75104e09",
+      "title": "EU and Indonesia reduce trade barriers",
       "lang": "en",
       "outlets": 2,
       "growth": 0,
@@ -3336,24 +3543,23 @@
         "economy"
       ],
       "countries": [
-        "thailand",
-        "vietnam"
+        "indonesia"
       ],
       "sensitive": false,
-      "heat": 5.66,
-      "latest": "2027-01-02T03:47:52+00:00",
+      "heat": 5.68,
+      "latest": "2027-01-02T08:00:00+00:00",
       "refs": [
         {
-          "source": "jiji press",
-          "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4ydDZ3VVd2OHhPb3p5Z1QxQlNvTE9tMXBQX3dMT01oWDRDaVFlTm03VVF0N2JqU192RFNWcE41RTBmSWdKeGRsWXp3WFpENnhOV0FpYUVBbHFDVTZqQ0N4YS1vNDFpQWVxTExucWZ3?oc=5",
-          "title": "Thailand warned of price competition as Vietnam-US trade deal advances",
+          "source": "Free Malaysia Today",
+          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQd3NrUEtERmZYWEowRHdmaDRaNDZyMWhEdDV1N3VHeklyRjRuejlLTE1oRWJrMDY3WHlJUGs5Tkk5NVYwMGpjMENudmVwS3JJZmRJTFJhcVdyamFidWpmTVVvb0NXZWtUbmNXVUgySm5oS3VkRnJKckZhamFnamo4TkNGcVJOWkVNRl9lRzNIcjU3MzRXUDFRSHZzWndobEx0SE5R?oc=5",
+          "title": "EU and Indonesia reduce trade barriers",
           "origin": "news",
           "summary": ""
         },
         {
-          "source": "Nation Thailand",
-          "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBjWGtLR1gxY2pKMkVsamVQMlBsUGpJWWhmbGJSYmRSZ0FHUUdvUnVrRFp4SEdPNG1GZ0VUX3VJU3RYbVVXbUpIczM5bTBJV0N2Ymh2TkY5UHpNWkpNSXhN?oc=5",
-          "title": "Thailand warned of price competition as Vietnam-US trade deal advances",
+          "source": "The Canberra Times",
+          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPcElBX3Uyd2tEQmlpWGxiN2IzanRSQzQ3LWFraWdkUG5MYnRYZDBabWRJSU9UUXVtTTF5UE1Ja2U2QWRGVE9pd3NwNFY1SGxueElRRm84SmFBakl2M2Q1UTZXNmJmc3AxOHhUa0F2b05qd2dKWHYyNmxCYkRhbXlOeE9MWDE1WUdQakFFNUtwdTFnRkZySnBnT2lkNS1oRnZ4Tjcw?oc=5",
+          "title": "Indonesia, European Union act to reduce trade barriers",
           "origin": "news",
           "summary": ""
         }
@@ -3373,7 +3579,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 5.5,
+      "heat": 5.17,
       "latest": "2027-01-02T01:51:45+00:00",
       "refs": [
         {
@@ -3406,7 +3612,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 5.41,
+      "heat": 5.08,
       "latest": "2027-01-02T00:45:29+00:00",
       "refs": [
         {
@@ -3441,7 +3647,7 @@
         "cambodia"
       ],
       "sensitive": false,
-      "heat": 5.3,
+      "heat": 5.0,
       "latest": "2027-01-01T11:23:00+00:00",
       "refs": [
         {
@@ -3477,7 +3683,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 5.11,
+      "heat": 4.78,
       "latest": "2027-01-01T21:06:51+00:00",
       "refs": [
         {
@@ -3499,175 +3705,31 @@
       "official": false
     },
     {
-      "key": "6f3d393b33",
-      "title": "Award-winning Rohingya film brings plight of refugee children to Phnom Penh",
+      "key": "ff617c66c1",
+      "title": "CT Group breaks ground on VND 2,109 billion digital technology complex in Mekong Delta, aiming to gather 5,000 engineers",
       "lang": "en",
       "outlets": 2,
-      "growth": 0,
+      "growth": -1,
       "tips": 0,
       "topics": [
         "people"
       ],
-      "countries": [
-        "cambodia",
-        "malaysia"
-      ],
+      "countries": [],
       "sensitive": false,
-      "heat": 5.0,
-      "latest": "2027-01-01T04:24:00+00:00",
+      "heat": 4.31,
+      "latest": "2027-01-01T15:30:00+00:00",
       "refs": [
         {
-          "source": "The Star",
-          "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPeXlDdjJYeFZsZjJzVDdTOTE1YVplRHVGa25WRzhfRWJ6S0tWRHdlbmZGY3M1MDFyZXUyOUlZbnplUDQ3QkJCMGpldzZROFhpZk01R1V5UmtvZ3NoZVlobExGeWF4LTVYQ1g3TTk3S2EteFNaQzJIc2g0eWtSUENiSkN0TW9nSmpfeFFPNUI1czUzWWdQYjItLVZZZk5SWU45WHFsbTMzWGkyMzhReFRmSU1CTGlUeUkxeHFyaUp5eEVsXzFMNmlSQmhkX2dqejd4b1BOXw?oc=5",
-          "title": "Award-winning Rohingya film brings plight of refugee children to Phnom Penh",
+          "source": "index.vn",
+          "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQTmxEVzdUZkxHeVdQdnJfOFduTWNfdzhsNWdFMnlDQjRqdXlzRjh4Qkx1UWRhcE9BU0Q5Ry1oaFVpYVpEdnZjQy1hcVU5Y3hweENCU3BjQkViWFlWTTVMY0FEUzg3c0VsV3FJalBtSkREbjdPeWVJWmV5Rmd5dklxb1NxZ0tzem5tb0lLQ0hBX3FqMWJPME41SjI2SXhqa0VocjU2VWczU1pCWHM3ZWZidjUxeWE4R0N6dkpJa0dnbXVxZTFLQkVRbnJhRGJMUV95d2ljSktqMXViQQ?oc=5",
+          "title": "CT Group breaks ground on VND 2,109 billion digital technology complex in Mekong Delta, aiming to gather 5,000 engineers",
           "origin": "news",
           "summary": ""
         },
         {
-          "source": "Phnom Penh Post",
-          "link": "https://t.me/thephnompenhpost/35476",
-          "title": "Award-winning Rohingya film brings plight of refugee children to Phnom Penh",
-          "origin": "telegram",
-          "summary": "An internationally acclaimed film depicting the perilous journey of two Rohingya children in search of safety and a place to call home will be screened in Phnom Penh on January 10. A portion of the cost of admission will contribute to supporting refugee children’s education in Malaysia."
-        },
-        {
-          "source": "Phnom Penh Post",
-          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNaVl5X0hLMmhJa2EydVBHcDFYNU1CbjFZMWdEVnhid2gyaG1Mb21aNEFIQkJVWnZyNU16dGZOSTRzeS0tN2tDNldTdTM3ZFYwNEFPWUkxQkUycS1mSlN5aVpHNG85RjVVOHFjY3hJUG94X0dMVXhPN0dsbmVlaDdDRnFvUXBHZnV0a3VaVzc1a1RYaThxSkwwVmxYM2xramlZQmVHWXpjUlFwQ1pHUlhmbA?oc=5",
-          "title": "Award-winning Rohingya film brings plight of refugee children to Phnom Penh",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [
-        {
-          "type": "photo",
-          "link": "https://t.me/thephnompenhpost/35476",
-          "source": "Phnom Penh Post",
-          "published": "2026-12-31T11:00:58+00:00"
-        }
-      ],
-      "official": false
-    },
-    {
-      "key": "4fe4396d42",
-      "title": "Cambodia steps up Mekong dolphin conservation efforts",
-      "lang": "en",
-      "outlets": 2,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "people",
-        "economy"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "sensitive": false,
-      "heat": 5.0,
-      "latest": "2026-12-31T20:01:00+00:00",
-      "refs": [
-        {
-          "source": "Borneo Bulletin",
-          "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBpcG1OblRWZ1NEVl9idHNzOGk1czBfRUtLLXpNUHpXMjN6NHR3NEdldVQtT2Zkckh1U0oyZXhiUzRSYzAwNG5XRzM5dURjeGNFU29UWW12U19zbDdmUldB?oc=5",
-          "title": "Cambodia steps up Mekong dolphin conservation efforts",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "Phnom Penh Post",
-          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNTEl3RWM2b2tiMUNTb3BpMjY4YmN4Y1lkY0VXUFZfUDVOdjFheFg1NlVwNzBWSEFSQ0NacmprYXByQXdKYXJWeXgzQ1VXMldsMGJNbmFYMTNFRzNUaHNhTExJdXBQLXJJVkVLQm5hU3lHX1FGSVBBdWczbGF2LU90Nk5nWkd6alI1U1FiVkt6eTdXaW1TZTQ3dEM4MUUxdHJQdFBTa0o1aFREWXQyMXpBanBDZFVGVkg5SVpPeHFidw?oc=5",
-          "title": "Dolphin conservation efforts saw more than 50km of fishing nets, longlines seized in ‘26",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "Borneo Bulletin",
-          "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNUXVtSlNxSGg4WVNFMXE1RThPVDFsRFBPUU9ERGZIMWNoQTMxdHBhbXdKc3NMVjEwQmU5ZGJtbnpvSEZzTWxFMzVHVzJhNlBrRFo4b05HN25YN0IwUTJid2Zqc05GcU9zSEdqWWd1WTVTWkVjYmN0ZzJ5S0ZSWW5tbDk5N014dVEzd2habA?oc=5",
-          "title": "Cambodia steps up Mekong dolphin conservation efforts",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false
-    },
-    {
-      "key": "54bd6d7e9f",
-      "title": "Digital training equips over 5,000 Cambodian farmers with new skills",
-      "lang": "en",
-      "outlets": 2,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "people"
-      ],
-      "countries": [
-        "cambodia"
-      ],
-      "sensitive": false,
-      "heat": 5.0,
-      "latest": "2026-12-31T13:24:40+00:00",
-      "refs": [
-        {
-          "source": "Khmer Times",
-          "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNbTYzYkpNRGhmc2Z5ZlFHODlRdU1wMmFvUWhlcDVwS1Rvc1djWXQwRFpqN1haOG0tWmtEYkJjajMxVTlZREpCbzNLZGUxY00wZWtTZkctWHYxc2J5MDBiNFdmalByZV9WQ3I3Z1NoeVBvb0lhMFlJbFpuWnFqZ1V4UVUyWk4xM1p0dEFISXpfdWVuRG9md0hIMEFVN2dOLVFmeGhka09sQWxWek0?oc=5",
-          "title": "Digital training equips over 5,000 Cambodian farmers with new skills",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "Phnom Penh Post",
-          "link": "https://t.me/thephnompenhpost/35475",
-          "title": "IFAD presents digital skills training report on Cambodian farmers",
-          "origin": "telegram",
-          "summary": "The International Fund for Agricultural Development (IFAD) has presented its final report of a regional project aimed at empowering smallholder farmers through digital technology to the Royal Government, with promising results."
-        },
-        {
-          "source": "Phnom Penh Post",
-          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPNk4wTHRnTkxEUUJ0ZGcycEVjRlNyR1lKS29UR18xUGsycDVZZk1aSzFsWFJfVWFXYTVib3VUVXFhUVpmU3hDcmdCYU5rc0VlRC11TkVOd09rbTI3NFUxQUlKM1otNlRIdVljX3VZclRWYWF5eFBwWGNiME1rQmVzYUgwZzlvemdIMlFxTGtnTXRNRmlVUHFYUF91YXZ6VFgyZmM4?oc=5",
-          "title": "IFAD presents digital skills training report on Cambodian farmers",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [
-        {
-          "type": "photo",
-          "link": "https://t.me/thephnompenhpost/35475",
-          "source": "Phnom Penh Post",
-          "published": "2026-12-31T10:27:40+00:00"
-        }
-      ],
-      "official": false
-    },
-    {
-      "key": "1ad236d048",
-      "title": "Maybank Singapore Hit by Cyberattack, Affecting 1,160 Customers and S$227,000 in Unauthorized Transfers",
-      "lang": "en",
-      "outlets": 2,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "invest"
-      ],
-      "countries": [
-        "singapore"
-      ],
-      "sensitive": false,
-      "heat": 4.64,
-      "latest": "2027-01-01T15:28:26+00:00",
-      "refs": [
-        {
-          "source": "FinanceFeeds",
-          "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPU3QyQWpPTnFoaUZ0QkZrOHJDUWppa1poWnVoU2M2Nmotanc0QUJWSHlfdWlWR2hSbXVSNEZ1cWJKQlMyUWtHSzRYY3JvLVhHTmUzdEw5dTQ5X2U2bDVhWWJ4Q1k3MW0wVUtUMFZBQWwzcHZ0UktSTE1UeWpES1hFYUFHQmNTQW4xd0JkRk1oUXB2SDgxTGVPV0ZCckppQ2Jna2EwMWFOYXJmbWpGeDJMVzJ6d0RibTl1RGZaQm44b3NYd2s?oc=5",
-          "title": "Maybank Singapore Hit by Cyberattack, Affecting 1,160 Customers and S$227,000 in Unauthorized Transfers",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "Tekedia",
-          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOQmZmYzBCU3pPZ082dHFkQks4MUdSTXBLdkQwWXdIRVBuN2NQZjNGR2Z2SDdiZkpSTWxoc2lPd0hKR2ViZmFpNnhjZExCcE5pNWl3V1FwaTVoYTR0T3hkVkdWaVhESUFEb0NFZHFGRGROeWRtTHQ3WUVXV0VxRHR2TUdwZkxzdGppYldvNk81eU1JZlpHNWoxVzBwZC02OGp1U1hNdWJzN0lCQWphVGlWRUNzRm5ib0toRVBB?oc=5",
-          "title": "Maybank Singapore Cyberattack Exposes Banking Authentication Weaknesses, Affects 1,160 Customers",
+          "source": "Macau Business",
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVXNkSUU2MjFlRUQ2bDg3bnlvbTZvNm05dXV3M2VNNVBLeXNMVkdLa0hEZkZUYnF2OFEwSFM5NEFnVkhKOXNCZVB0NHgwTEl2WTR5SllDVmp5SElaT3dWZ3FDTmJzRHFDdEJvd2VxM3RCUUpadXRZTGZmRjNmSjFnRjBmVGRVYU1tTXkwVktHTjJmTzdUdHoyODdhNHBiV1dKZEVMTmxleC12Y0wxWFo4SU03d0lfcWJ0eEswVw?oc=5",
+          "title": "The Mekong Delta’s Aspirations with the CT Group Hi-Tech Digital Technology Industrial Complex",
           "origin": "news",
           "summary": ""
         }
@@ -3689,7 +3751,7 @@
         "singapore"
       ],
       "sensitive": false,
-      "heat": 4.57,
+      "heat": 4.23,
       "latest": "2027-01-01T14:37:00+00:00",
       "refs": [
         {
@@ -3711,48 +3773,6 @@
       "official": false
     },
     {
-      "key": "50d0d32777",
-      "title": "Brunei's economic outlook remains positive: central bank",
-      "lang": "en",
-      "outlets": 2,
-      "growth": -1,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "brunei"
-      ],
-      "sensitive": false,
-      "heat": 4.36,
-      "latest": "2027-01-01T12:10:07+00:00",
-      "refs": [
-        {
-          "source": "www.nampa.org",
-          "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE14T2hjRGNrb1AwMm4ydlhOWkhZMFN6Z0ctaW9ObFJONVg5R3NlUkFSTHEtMXdSRnNuanFQTVNPTUNqUmt3aWM2bTdKUQ?oc=5",
-          "title": "Brunei's economic outlook remains positive: central bank",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "Borneo Bulletin",
-          "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBwUVVPQWpINXRsWnlQMGhGYXJWNk8tdklMR0JQZFpJNmZWbWluc2FtZU1iQ00tbEg2dVlGbnkwZFV1VWJuc2dxWUwwQ1JZcTVpanNEZjZWUElZLVZIU2N0cFBNcGVIbFpDV01kVUNFVHZOZw?oc=5",
-          "title": "Economic outlook remains positive",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "Borneo Bulletin",
-          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE8yUm1TS1p4OTBYV1hYTmxCcl9DRC1WWVJMaTZSSXNFUE5TV1lNWURrZTFMa3FVYkwta3FrZU00UlFGSXA3bWsxYWNXNTJBa2RJMnFtNzhTR1J6R3hnZmtjZmlyREVzTFp3Q1E?oc=5",
-          "title": "Economic outlook remains positive",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false
-    },
-    {
       "key": "79f52ef345",
       "title": "BPS: Regional Economic Activity Drives National Growth in 2026",
       "lang": "en",
@@ -3766,7 +3786,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 4.22,
+      "heat": 4.0,
       "latest": "2027-01-01T10:28:02+00:00",
       "refs": [
         {
@@ -3799,7 +3819,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 4.16,
+      "heat": 4.0,
       "latest": "2027-01-01T09:46:50+00:00",
       "refs": [
         {
@@ -3834,7 +3854,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 4.15,
+      "heat": 4.0,
       "latest": "2027-01-01T09:37:00+00:00",
       "refs": [
         {
@@ -3870,7 +3890,7 @@
         "indonesia"
       ],
       "sensitive": false,
-      "heat": 4.12,
+      "heat": 4.0,
       "latest": "2027-01-01T09:14:18+00:00",
       "refs": [
         {
@@ -3903,7 +3923,7 @@
       ],
       "countries": [],
       "sensitive": false,
-      "heat": 4.1,
+      "heat": 4.0,
       "latest": "2027-01-01T09:00:00+00:00",
       "refs": [
         {
@@ -3917,76 +3937,6 @@
           "source": "BernamaBiz",
           "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5Bd255MU8xdzE4TjBDTTFxblJsSDUxVHZGYXkyU2NkM09sZURsa1pfM0dYOG1PZVA1SmsySEpITUtDY0ZYUDk4WnpuZGJXcjREa2Z6Xw?oc=5",
           "title": "Higher Wages Bring New Year Cheer To Women Workers In Parts Of Asia, But Rising Costs Threaten Gains",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false
-    },
-    {
-      "key": "175660e0dd",
-      "title": "Beijing Vows 'Countermeasures' After US Bans Chinese Car Sales",
-      "lang": "en",
-      "outlets": 2,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "people",
-        "invest"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 4.04,
-      "latest": "2027-01-01T08:18:20+00:00",
-      "refs": [
-        {
-          "source": "Cambodianess",
-          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOcFFkSUtvTENMNHdDWGFvTTNYeWtKa2tzbE9WVm5LNzR0T3ExTmxtYUdzTVRQclJsZlh6X1l5VnlUN2k2QmttdWJ4LVc3bWNETGZrUWR0WnUwT0dLYkwtVFFWNUdJQVhVR0t0YnV6WXZxQzhvR2xoX2hQNFFnRjFCa0VWbWVVaWZfeFJIblVXWDh6TExhQ3h6Xw?oc=5",
-          "title": "Beijing Vows 'Countermeasures' After US Bans Chinese Car Sales",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "Retail News Asia",
-          "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFB0NUZiMXNtSUx6NzZNWVpRZlBBVmZpUFZheWRtbERoaG44aDBScndDUjNNZ0ZWNTZZR0pQY3pWeE5DOGpHeEZWRjFOelRBcU9YcHJmNWxvc0NDWFZibGZyVzRXWjBVMVFpX2xGYmZuTDlCTnRQU3VtTUpRNA?oc=5",
-          "title": "US Bans Chinese Car Sales Through At Least 2042",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false
-    },
-    {
-      "key": "fceb64505a",
-      "title": "Singapore Economic Outlook 2027",
-      "lang": "en",
-      "outlets": 2,
-      "growth": -1,
-      "tips": 0,
-      "topics": [
-        "economy",
-        "invest"
-      ],
-      "countries": [
-        "singapore"
-      ],
-      "sensitive": false,
-      "heat": 4.02,
-      "latest": "2027-01-01T08:01:21+00:00",
-      "refs": [
-        {
-          "source": "Business News This Week",
-          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOeGFuRklkSVV0eXluM0FHQ3daMlJsUXNTYVhaZkFXbUVEMXFfRTQyZE16UGE0SGh3anB5TGdJek5seS1renFWUW1MaVNlQ0RyUFpRMS0wQVI4Nk1ib05lcHdIeWc5ZEplNjdDVXVyQ2NxYkNnNllxdUtTNVVmeUdjWW5XRURrUXF3M09NQml4RWhibnkzSk93Q3VUNTNUZzN4dFQ0RXlaMGZaTVFtc0lLTW94MWNmRVhiMUxoT2ZWX2M2WGpnUXBNUlFzdW4?oc=5",
-          "title": "Singapore Economic Outlook 2027",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "The Straits Times",
-          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNSTlqMkppam12Y0RrVWJNdnNnV2R6WkZ4Y3BMb0dXWG1LeUFtWF91cUhZZjJTUWF5MlBiSzFmVmFmNThMTzBhbTMxa2hlbExURUJiNjg2WURCeUY4NlNJckpkelFEckJzY3U3azNXU01QUkpUR0g4SmRxRFJpUU9TYjR2QlNQZTh4eG1lbXFyZUZpRVY1YkcxOExHcGlRZ1BEdm03LWFNbVlpWlRYLXc?oc=5",
-          "title": "Why Singapore’s upbeat 2027 hiring outlook feels like a mirage to workers",
           "origin": "news",
           "summary": ""
         }
@@ -4081,7 +4031,7 @@
       "refs": [
         {
           "source": "The Straits Times",
-          "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOdWJrNW9SRndxaXNocXc5dFNMV2xOckh0RXVJUC1GdDlHamhON0cwdDFiQnliTUZXajNpTnhhZl9YaFYwdFVadElxd09zRVp3S1lfbDI1RHJJQ0I1WEh1UV9FNXJ2Umd1ZGJVeGtUNWYxVE94dXJycTZrSWUzQXlNUFU1eFVrSTNzaWxVbFJReUlxck5IQXpQSExNMVhWZWdwRk9rWDl4MlFsT2JlOHdJc2drY0h2WFh6TUk3Ymc1WDR1SmtVaVhRXw?oc=5",
+          "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOeHJfQm5Nd3ZwVUFSelhOckZHU0d1dXRUVG9LemxMQlQ0NTAyTVJhcnNpQjJsV3k0dENMRHQzajNORGpvcTM4ZFU0Tm1faFliNVFXWE9wS0x4bGk2VVdMeWE1UGZwUUp5Qk1HRUMzRUhOREVIbUNYWkpsRXo3QVFEMGZyY2xycHMyb29CVzJONkllZjhqRUhuSDkzeXZaZmc5YzlSeU43NW5abzVad2o5dGh1SWwxLW9IVVNtWl9GWWM0THhLWW8taV9KazZxMmZGT0JVUnpKNA?oc=5",
           "title": "M1-StarHub merger a ‘good trade’ for Keppel, non-cash loss does not suggest weaker returns: CEO",
           "origin": "news",
           "summary": ""
@@ -4204,6 +4154,39 @@
       "official": false
     },
     {
+      "key": "fb0813953d",
+      "title": "Trump imposes 15pc import duty on refined copper from today",
+      "lang": "en",
+      "outlets": 2,
+      "growth": -1,
+      "tips": 0,
+      "topics": [
+        "economy"
+      ],
+      "countries": [],
+      "sensitive": false,
+      "heat": 4.0,
+      "latest": "2026-12-31T21:05:13+00:00",
+      "refs": [
+        {
+          "source": "Borneo Bulletin",
+          "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1MRlpoLS1CdkpaZjlzV25KOFB2UlI0TVFZQ0o0bGFKLUdyZ1NSZnBJcGZTOGNhenBVa194ZWZnYTZ0T2p3cDBxQVUzcEVLQnVJOG9nTXJzUXlsb05QLVE?oc=5",
+          "title": "Trump imposes 15pc import duty on refined copper from today",
+          "origin": "news",
+          "summary": ""
+        },
+        {
+          "source": "The Sun Malaysia",
+          "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5LaWI1b1l6UzZBOFF1SDJEZWJJbjNxU3VZSHl3NzNCYTRNYlR0dW1SeVhRX0U4UURLZ2lnaGF1Rm12STJ3anZrcDVLYVZaemxLcVF4eFphYmxrMnhBTC1OaGllejFzdThDRXQtQ3NEelFhNEw4X1JoNXVhejJ6Zw?oc=5",
+          "title": "Copper prices soar as Trump imposes new import tariff",
+          "origin": "news",
+          "summary": ""
+        }
+      ],
+      "media": [],
+      "official": false
+    },
+    {
       "key": "5be7e9f65e",
       "title": "APD bank issues update on depositor payouts",
       "lang": "en",
@@ -4232,74 +4215,6 @@
           "title": "APD Bank to Resume Depositor Payouts on January 5, Expects $200 Million from Asset Sales",
           "origin": "news",
           "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false
-    },
-    {
-      "key": "e9d4a76411",
-      "title": "Malaysia Ends 2026 With Strong Economy Despite Global Turmoil - PM Anwar",
-      "lang": "en",
-      "outlets": 2,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [
-        "malaysia"
-      ],
-      "sensitive": false,
-      "heat": 4.0,
-      "latest": "2026-12-31T13:43:29+00:00",
-      "refs": [
-        {
-          "source": "BernamaBiz",
-          "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5EcUpWaXEtaUZjWFExQ3ZPeTlwa1Q3UG1mRlpfdk1mRkJuaVI2dF85VUlzc0JVN0t5dzEweW5YMVJHcFRybDRqVXUtWVV4Z2NFTVB4Ng?oc=5",
-          "title": "Malaysia Ends 2026 With Strong Economy Despite Global Turmoil - PM Anwar",
-          "origin": "news",
-          "summary": ""
-        },
-        {
-          "source": "Bernama",
-          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1jMTB3a2ZBdHVXdHRVck8zV2tpX3pFaUxuY0lNWFluYk5lUU9TdmxiV1NMaWN3N1BES3p4WUhVSHltLUt0VzlKWDNwU0p1T3NiZE9GdU5UUE9IUQ?oc=5",
-          "title": "Malaysia Ends 2026 With Strong Economy Despite Global Turmoil - PM Anwar",
-          "origin": "news",
-          "summary": ""
-        }
-      ],
-      "media": [],
-      "official": false
-    },
-    {
-      "key": "f4de3cd652",
-      "title": "Xi says China attains year's major economic goals, expects growth of about 4.6%",
-      "lang": "en",
-      "outlets": 2,
-      "growth": 0,
-      "tips": 0,
-      "topics": [
-        "economy"
-      ],
-      "countries": [],
-      "sensitive": false,
-      "heat": 4.0,
-      "latest": "2026-12-31T10:38:00+00:00",
-      "refs": [
-        {
-          "source": "CNA Asia",
-          "link": "https://www.channelnewsasia.com/east-asia/xi-says-china-attains-major-economic-goals-6744661",
-          "title": "Xi says China attains year's major economic goals, expects growth of about 4.6%",
-          "origin": "news",
-          "summary": "China's booming exports have helped sustain economic growth despite weak domestic consumption and a prolonged property market downturn."
-        },
-        {
-          "source": "Straits Times – Asia",
-          "link": "https://www.straitstimes.com/asia/xi-says-china-attains-years-major-economic-goals-expects-growth-of-about-4-6",
-          "title": "Xi says China attains year's major economic goals, expects growth of about 4.6%",
-          "origin": "news",
-          "summary": "BEIJING, Dec 31 - China has met its main economic and social development goals in 2026, with growth expected at around 4.6%, President Xi Jinping said on Thursday, indicating that the economy had achieved its official growth target despite slowing momentum towards the end of the year."
         }
       ],
       "media": [],
