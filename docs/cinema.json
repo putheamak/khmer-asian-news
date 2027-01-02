@@ -1,9 +1,9 @@
 {
- "updated": "2027-01-01T11:48+00:00",
+ "updated": "2027-01-02T11:48+00:00",
  "opens": "19:00",
  "tonight": {
-  "date": "2027-01-01",
-  "id": "rWI9C-E6Icw"
+  "date": "2027-01-02",
+  "id": "-v129AWc21A"
  },
  "days": [
   {
@@ -1513,29 +1513,29 @@
        "country": "cn",
        "khmer_made": false,
        "audio": "km",
-       "title": "ចាញ់ស្នេហ៍មេបញ្ជាការ (Destined to Love You)",
+       "title": "កូនក្រមុំជំនួស (Fated to Love You)",
        "kind": "series",
-       "id": "rW6pi0fymqQ",
-       "series": "VKg-GwyMsdg",
-       "ep": 9,
-       "eps": 41,
+       "id": "spMux4AT2a8",
+       "series": "9vii2sCDxhc",
+       "ep": 5,
+       "eps": 8,
        "total": null,
-       "minutes": 44,
+       "minutes": 35,
        "age": 13,
        "genre": "series"
       },
       {
-       "at": "19:55",
+       "at": "19:45",
        "channel": "TVB Cambodia",
        "country": "hk",
        "khmer_made": false,
        "audio": "km",
-       "title": "ថ្វីមាត់អណ្ដាតប្រាក់ (Return of the Silver Tongue)",
+       "title": "បេសកកម្មក្រុមកាំភ្លើងឯក (Sniper Standoff)",
        "kind": "series",
-       "id": "K4f6-GHuOQs",
-       "series": "KtqHiGCjwtA",
-       "ep": 5,
-       "eps": 6,
+       "id": "HUdr62YdF3E",
+       "series": "8YQ2EZ6fx_8",
+       "ep": 13,
+       "eps": 15,
        "total": 25,
        "minutes": 44,
        "age": 13,
@@ -1560,7 +1560,7 @@
        "published": "2026-10-23T12:00:17Z",
        "genre": "adventure",
        "age": 13,
-       "views": 5258
+       "views": 5260
       },
       {
        "at": "20:25",
@@ -1576,7 +1576,7 @@
        "published": "2026-09-22T08:00:08Z",
        "genre": "adventure",
        "age": 13,
-       "views": 131085
+       "views": 131131
       },
       {
        "at": "21:40",
@@ -1592,7 +1592,7 @@
        "published": "2026-10-06T10:00:05Z",
        "genre": "",
        "age": 13,
-       "views": 23241
+       "views": 23268
       }
      ]
     },
@@ -1605,14 +1605,149 @@
        "country": "kh",
        "khmer_made": true,
        "audio": "km",
-       "title": "ប្អូនធម៌",
+       "title": "បងធម៌",
        "kind": "series",
-       "id": "Cr3-mV_M2fI",
-       "series": "wDqW52fHZmc",
-       "ep": 5,
+       "id": "1Y-bCn__dT0",
+       "series": "1Y-bCn__dT0",
+       "ep": 1,
        "eps": 6,
        "total": null,
-       "minutes": 32,
+       "minutes": 33,
+       "age": 13,
+       "genre": "series"
+      },
+      {
+       "at": "19:45",
+       "id": "-v129AWc21A",
+       "title": "8 Legs",
+       "link": "https://www.youtube.com/watch?v=-v129AWc21A",
+       "channel": "Sastra Film",
+       "country": "kh",
+       "kind": "film",
+       "khmer_made": true,
+       "audio": "km",
+       "minutes": 74,
+       "published": "2026-08-31T14:00:07Z",
+       "genre": "horror",
+       "age": 16,
+       "views": 1739749
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2027-01-03",
+   "halls": [
+    {
+     "id": "series",
+     "shows": [
+      {
+       "at": "19:00",
+       "channel": "KOOL Drama (Khmer Dub)",
+       "country": "cn",
+       "khmer_made": false,
+       "audio": "km",
+       "title": "កូនក្រមុំជំនួស (Fated to Love You)",
+       "kind": "series",
+       "id": "BsOEAxpbRBY",
+       "series": "9vii2sCDxhc",
+       "ep": 6,
+       "eps": 8,
+       "total": null,
+       "minutes": 36,
+       "age": 13,
+       "genre": "series"
+      },
+      {
+       "at": "19:50",
+       "channel": "TVB Cambodia",
+       "country": "hk",
+       "khmer_made": false,
+       "audio": "km",
+       "title": "បេសកកម្មក្រុមកាំភ្លើងឯក (Sniper Standoff)",
+       "kind": "series",
+       "id": "-He7xn9z484",
+       "series": "8YQ2EZ6fx_8",
+       "ep": 14,
+       "eps": 15,
+       "total": 25,
+       "minutes": 44,
+       "age": 13,
+       "genre": "series"
+      }
+     ]
+    },
+    {
+     "id": "films",
+     "shows": [
+      {
+       "at": "19:00",
+       "id": "4pgu4ey7WrM",
+       "title": "Second Life",
+       "link": "https://www.youtube.com/watch?v=4pgu4ey7WrM",
+       "channel": "WeTV Movie (Tencent)",
+       "country": "cn",
+       "kind": "film",
+       "khmer_made": false,
+       "audio": "zh",
+       "minutes": 106,
+       "published": "2025-07-30T13:00:06Z",
+       "genre": "action",
+       "age": 13,
+       "views": 13208
+      },
+      {
+       "at": "21:00",
+       "id": "_-D8IFZdmsg",
+       "title": "Cold Hunt",
+       "link": "https://www.youtube.com/watch?v=_-D8IFZdmsg",
+       "channel": "Youku Movie",
+       "country": "cn",
+       "kind": "film",
+       "khmer_made": false,
+       "audio": "zh",
+       "minutes": 114,
+       "published": "2026-09-15T12:00:23Z",
+       "genre": "",
+       "age": 13,
+       "views": 11407
+      },
+      {
+       "at": "23:05",
+       "id": "ErgmSsMWvsw",
+       "title": "Peria Revenge",
+       "link": "https://www.youtube.com/watch?v=ErgmSsMWvsw",
+       "channel": "Youku Movie",
+       "country": "cn",
+       "kind": "film",
+       "khmer_made": false,
+       "audio": "zh",
+       "minutes": 68,
+       "published": "2026-09-25T12:00:20Z",
+       "genre": "",
+       "age": 13,
+       "views": 7809
+      }
+     ]
+    },
+    {
+     "id": "khmer",
+     "shows": [
+      {
+       "at": "19:00",
+       "channel": "Hang Meas Khmer Drama",
+       "country": "kh",
+       "khmer_made": true,
+       "audio": "km",
+       "title": "បងធម៌",
+       "kind": "series",
+       "id": "59dqtYZVi4k",
+       "series": "1Y-bCn__dT0",
+       "ep": 2,
+       "eps": 6,
+       "total": null,
+       "minutes": 31,
        "age": 13,
        "genre": "series"
       },
@@ -1630,23 +1765,23 @@
        "published": "2024-10-14T14:01:01Z",
        "genre": "",
        "age": 13,
-       "views": 226811
+       "views": 227073
       },
       {
        "at": "20:40",
-       "id": "-v129AWc21A",
-       "title": "8 Legs",
-       "link": "https://www.youtube.com/watch?v=-v129AWc21A",
+       "id": "ZI7S88Cer_0",
+       "title": "Not A Lover - បង្ខំកូនការ",
+       "link": "https://www.youtube.com/watch?v=ZI7S88Cer_0",
        "channel": "Sastra Film",
        "country": "kh",
        "kind": "film",
        "khmer_made": true,
        "audio": "km",
-       "minutes": 74,
-       "published": "2026-08-31T14:00:07Z",
-       "genre": "horror",
-       "age": 16,
-       "views": 1734861
+       "minutes": 40,
+       "published": "2023-11-19T12:00:10Z",
+       "genre": "romance",
+       "age": 13,
+       "views": 532545
       }
      ]
     }
@@ -1663,6 +1798,7 @@
   "Ck18DwAShQI",
   "8W6vGW2kM2M",
   "pwc9mm4GD-0",
-  "rWI9C-E6Icw"
+  "rWI9C-E6Icw",
+  "-v129AWc21A"
  ]
 }
